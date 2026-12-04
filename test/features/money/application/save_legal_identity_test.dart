@@ -112,4 +112,63 @@ void main() {
         reason: 'the rest of the design is carried through, or this '
             'screen silently discards the editor\'s work');
   });
+
+  test('a template that was not read is not written: the identity is saved '
+      'and the stored design stays', () async {
+    const stored = InvoicePdfTemplate(
+      header: 'Association Pézenas',
+      addressWindow: AddressWindow.right,
+    );
+    final money = DemoMoney()..pdfTemplate = stored;
+    final workspace = FakeWorkspaceRepository.withWorkspace();
+
+    await LegalIdentity(money.reportTemplates, workspace)
+        .save(_request, currentTemplate: null);
+
+    expect(identical(money.pdfTemplate, stored), isTrue,
+        reason: 'nothing may stand in for a design nobody read');
+    expect(workspace.workspaces.single.vatRegime, 'subject');
+  });
+
+  test('a window left as stored writes no template', () async {
+    const stored = InvoicePdfTemplate(addressWindow: AddressWindow.left);
+    final money = DemoMoney()..pdfTemplate = stored;
+    final workspace = FakeWorkspaceRepository.withWorkspace();
+
+    await LegalIdentity(money.reportTemplates, workspace)
+        .save(_request, currentTemplate: stored);
+
+    expect(identical(money.pdfTemplate, stored), isTrue);
+    expect(workspace.workspaces.single.vatRegime, 'subject');
+  });
+
+  test('"follow the country" clears the stored window and keeps the design',
+      () async {
+    const stored = InvoicePdfTemplate(
+      header: 'Association Pézenas',
+      addressWindow: AddressWindow.right,
+    );
+    final money = DemoMoney()..pdfTemplate = stored;
+    final workspace = FakeWorkspaceRepository.withWorkspace();
+
+    await LegalIdentity(money.reportTemplates, workspace).save(
+      (
+        workspaceId: _request.workspaceId,
+        vatRegime: _request.vatRegime,
+        vatId: _request.vatId,
+        legalId: _request.legalId,
+        taxExemptionReason: _request.taxExemptionReason,
+        street: _request.street,
+        city: _request.city,
+        postalCode: _request.postalCode,
+        vatAccount: _request.vatAccount,
+        invoiceLegal: _request.invoiceLegal,
+        addressWindow: null,
+      ),
+      currentTemplate: stored,
+    );
+
+    expect(money.pdfTemplate.addressWindow, isNull);
+    expect(money.pdfTemplate.header, 'Association Pézenas');
+  });
 }

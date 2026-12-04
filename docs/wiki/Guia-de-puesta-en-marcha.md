@@ -772,8 +772,8 @@ Vende mercancías o lleva existencias y quiere saber dónde están los artículo
 
 | # | Haga esto | Dónde está después |
 |---|---|---|
-| 1 | Active **Existencias: artículos, ubicaciones, entregas, movimientos** (bajo **Servicios**). | Aparece un menú **Existencias**: Existencias, Movimientos, Traspasos, Artículos, Ubicaciones, Ajustes de existencias. |
-| 2 | Añada su primera ubicación: **Existencias → Ubicaciones → Añadir una ubicación** (por ejemplo el almacén principal, luego las estanterías dentro). | **Existencias → Ubicaciones** |
+| 1 | Active **Existencias: artículos, ubicaciones, entregas, movimientos** (bajo **Servicios**). | Aparece un grupo **Existencias** en el menú: Existencias, Movimientos, Traspasos y Artículos de inmediato, Ubicaciones y Ajustes de existencias en **Configuración**. |
+| 2 | Añada su primera ubicación: **Existencias → Configuración → Ubicaciones → Añadir una ubicación** (por ejemplo el almacén principal, luego las estanterías dentro). | **Existencias → Configuración → Ubicaciones** |
 | 3 | Añada su primer artículo: **Existencias → Artículos → Añadir un artículo**. Un artículo es un servicio que mantiene en existencias: elíjalo y sus ajustes de existencias se abren con el ajuste ya activado (su unidad, unidades de embalaje, códigos). Añada antes el servicio en **Servicios** si no existe. | **Existencias → Artículos** |
 | 4 | Active **Compras** y **Pedir a proveedores** para pedir mercancías, luego **Recepción en existencias** para guardar una entrega desde su pedido. | **Compras y proveedores → Pedidos**, luego **Registrar la entrega** |
 | 5 | Active **Salida de mercancías** para lo que sale (vendido, usado, perdido), **Lotes y caducidad** para mercancías con lotes o fecha de caducidad y **Puntos de reposición** para saber qué está bajo. | **Existencias → Movimientos** (salida), **Existencias → Reposición** |

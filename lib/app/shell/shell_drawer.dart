@@ -244,12 +244,10 @@ class ShellDrawer extends ConsumerWidget {
         onHouse: (house) => unawaited(enterSpace(context, ref, house)),
       );
     }
-    // #3603 — a group is open while it or one of its sub-groups is current.
-    bool current(NavGroup g) =>
-        groupIsCurrent(g.id, g.entries, path) || g.sub.any(current);
+    // A group, then its second levels: each open as the table says.
     Widget group(NavGroup g) => DrawerGroup(
       id: g.id, title: g.title, icon: g.icon, entries: g.entries,
-      path: path, tile: tile, active: current(g),
+      tile: tile, expanded: g.opensAt(path),
       after: [for (final s in g.sub) if (!s.isEmpty) group(s)],
     );
 

@@ -81,6 +81,7 @@ class _BillingCustomerForm {
   String? _regionError;
   String? capacity;
   bool _capacityChanged = false;
+  final _attempt = BillingCustomerCreateAttempt();
 
   BillingPartyDraft read() => BillingPartyDraft(
     courtesy: fields.text('courtesy'),
@@ -116,7 +117,7 @@ class _BillingCustomerForm {
     final stated = canSetCapacity && _capacityChanged ? capacity : null;
     final saved = existing;
     final outcome = saved == null
-        ? await commands.create(workspaceId, read(), capacity: stated)
+        ? await commands.create(workspaceId, read(), capacity: stated, attempt: _attempt)
         : await commands.save(workspaceId, saved, read(), capacity: stated);
     return switch (outcome) {
       CommandDone() => null,

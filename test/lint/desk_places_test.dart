@@ -38,8 +38,12 @@ Set<String> _knownPlaces() {
       r"ShellNav\(\s*'(\w+)',[^)]*location:",
     ).allMatches(destinations))
       'drawer-nav-${m.group(1)}',
-    // The groups: `NavGroup('id'` and `pick('id'`.
-    for (final m in RegExp(r"(?:NavGroup|pick)\(\s*'(\w+)'").allMatches(groups))
+    // The groups: `NavGroup('id'` and `group('id'`. A second level
+    // (`<group>-operations`, `-reports`, `-setup`) is not a place: it is
+    // absent for a person the group shows one level only.
+    for (final m in RegExp(
+      r"\b(?:NavGroup|group)\(\s*'(\w+)'",
+    ).allMatches(groups))
       m.group(1)!,
   };
 }
@@ -49,7 +53,7 @@ void main() {
     final known = _knownPlaces();
     expect(
       known,
-      containsAll(['drawer-members', 'drawer-tab-3', 'reporting']),
+      containsAll(['drawer-members', 'drawer-tab-3', 'reporting', 'sales']),
       reason: 'the sources moved: update the patterns above',
     );
     final missing = [
@@ -66,6 +70,16 @@ void main() {
       unknown,
       isEmpty,
       reason: 'a place is an entry key or a group id that exists today',
+    );
+    final onLevel = [
+      for (final r in routeRules)
+        if (RegExp(r'-(operations|reports|setup)$').hasMatch(r.place ?? ''))
+          '${r.pattern} → ${r.place}',
+    ];
+    expect(
+      onLevel,
+      isEmpty,
+      reason: 'place a route on an entry or on a group, never on a level',
     );
   });
 
