@@ -5065,6 +5065,45 @@
   "decorWindow": "Fenster",
   "defaultPeriodNone": "Keine Präferenz (ganzer Tag)",
   "defaultPeriodTitle": "Standard-Buchungszeitraum",
+  "deliveryNoteDeliveredOn": "Geliefert am {date}",
+  "@deliveryNoteDeliveredOn": {
+    "description": "#4561 the delivery note",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "deliveryNoteDeliveredOnLabel": "Geliefert am",
+  "@deliveryNoteDeliveredOnLabel": {
+    "description": "#4561 the delivery note"
+  },
+  "deliveryNoteFor": "Zu {source}",
+  "@deliveryNoteFor": {
+    "description": "#4561 the delivery note",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "deliveryNoteForLabel": "Zu",
+  "@deliveryNoteForLabel": {
+    "description": "#4561 the delivery note"
+  },
+  "deliveryNoteLeft": "{left} noch zu liefern",
+  "@deliveryNoteLeft": {
+    "description": "#4561 the delivery note",
+    "placeholders": {
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "deliveryNoteLeftLabel": "Noch zu liefern",
+  "@deliveryNoteLeftLabel": {
+    "description": "#4561 the delivery note"
+  },
   "demoEntryAction": "Den Demobereich erkunden",
   "@demoEntryAction": {
     "description": "#1379 demo entry: demoEntryAction"
@@ -18722,6 +18761,19 @@
     "description": "#3673 customer statement: reportDocCustomerStatement"
   },
   "reportDocCustomerStatementPeriod": "Kontoauszug für einen Zeitraum",
+  "reportDocDeliveryNote": "Lieferschein",
+  "@reportDocDeliveryNote": {
+    "description": "#4561 the delivery note"
+  },
+  "reportDocDeliveryNoteTitle": "Lieferschein {source}",
+  "@reportDocDeliveryNoteTitle": {
+    "description": "#4561 the delivery note",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
   "reportDocGeneralLedger": "Hauptbuch",
   "reportDocJournals": "Journale",
   "reportDocPayments": "Zahlungsbericht",

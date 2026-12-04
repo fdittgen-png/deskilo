@@ -48,6 +48,10 @@ LetterStrings _letterStringsOf(AppLocalizations l10n, {bool salesTax = false}) =
       expectedOn: l10n.reportExpectedDelivery,
       quote: l10n.reportDocQuote,
       validUntil: l10n.quoteFieldValidUntil,
+      deliveryNote: l10n.reportDocDeliveryNote,
+      deliveredOn: l10n.deliveryNoteDeliveredOnLabel,
+      deliveredFor: l10n.deliveryNoteForLabel,
+      left: l10n.deliveryNoteLeftLabel,
     );
 
 /// [resolveLayoutXml] with the app's words and the owner's BANDS

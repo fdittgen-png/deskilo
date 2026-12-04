@@ -11850,6 +11850,45 @@
   "@defaultPeriodTitle": {
     "description": "Shown as the title in settings screen (profile), and 1 other place."
   },
+  "deliveryNoteDeliveredOn": "Delivered on {date}",
+  "@deliveryNoteDeliveredOn": {
+    "description": "#4561 the delivery note",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "deliveryNoteDeliveredOnLabel": "Delivered on",
+  "@deliveryNoteDeliveredOnLabel": {
+    "description": "#4561 the delivery note"
+  },
+  "deliveryNoteFor": "For {source}",
+  "@deliveryNoteFor": {
+    "description": "#4561 the delivery note",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "deliveryNoteForLabel": "For",
+  "@deliveryNoteForLabel": {
+    "description": "#4561 the delivery note"
+  },
+  "deliveryNoteLeft": "{left} left to deliver",
+  "@deliveryNoteLeft": {
+    "description": "#4561 the delivery note",
+    "placeholders": {
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "deliveryNoteLeftLabel": "Left to deliver",
+  "@deliveryNoteLeftLabel": {
+    "description": "#4561 the delivery note"
+  },
   "demoEntryAction": "Explore the demo workspace",
   "@demoEntryAction": {
     "description": "#1379 demo entry: demoEntryAction"
@@ -42288,6 +42327,19 @@
   "reportDocCustomerStatementPeriod": "Statement for a period",
   "@reportDocCustomerStatementPeriod": {
     "description": "the document kind (#3839)"
+  },
+  "reportDocDeliveryNote": "Delivery note",
+  "@reportDocDeliveryNote": {
+    "description": "#4561 the delivery note"
+  },
+  "reportDocDeliveryNoteTitle": "Delivery note {source}",
+  "@reportDocDeliveryNoteTitle": {
+    "description": "#4561 the delivery note",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
   },
   "reportDocGeneralLedger": "General ledger",
   "@reportDocGeneralLedger": {
