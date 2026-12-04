@@ -24,3 +24,6 @@ extern cfg_t g_cfg;
 esp_err_t cfg_load(void);                  // reads the namespace; false fields stay empty
 bool cfg_complete(void);                   // everything a board needs to sell or show the roll
 esp_err_t cfg_erase(void);
+// #4600 -- whether the screen is turned tall: the published layout's orientation, kept so the board starts turned
+bool cfg_tall(void);
+esp_err_t cfg_set_tall(bool tall);

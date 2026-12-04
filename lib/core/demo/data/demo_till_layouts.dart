@@ -60,7 +60,12 @@ class DemoTillLayouts implements TillLayoutPort {
     if (current != expectedVersion) throw const TillLayoutRefused(TillLayoutRefusalKind.stale);
     final problems = validateTillLayout(layout, maxCells: maxCells, knownItems: _items);
     if (problems.isNotEmpty) throw TillLayoutRefused(TillLayoutRefusalKind.invalid, problems.first.toString());
-    final saved = TillLayout(name: layout.name.trim(), pages: layout.pages, version: current + 1);
+    final saved = TillLayout(
+      name: layout.name.trim(),
+      pages: layout.pages,
+      version: current + 1,
+      orientation: layout.orientation,
+    );
     _drafts[tillId] = saved;
     return _answered[requestId] = saved.version;
   }
@@ -82,7 +87,13 @@ class DemoTillLayouts implements TillLayoutPort {
     final problems = validateTillLayout(draft, maxCells: maxCells, knownItems: _items);
     if (problems.isNotEmpty) throw TillLayoutRefused(TillLayoutRefusalKind.invalid, problems.first.toString());
     final version = (_published[tillId]?.version ?? 0) + 1;
-    _published[tillId] = TillLayout(name: draft.name, pages: draft.pages, version: version, status: TillLayoutStatus.published);
+    _published[tillId] = TillLayout(
+      name: draft.name,
+      pages: draft.pages,
+      version: version,
+      status: TillLayoutStatus.published,
+      orientation: draft.orientation,
+    );
     return _answered[requestId] = version;
   }
 }
