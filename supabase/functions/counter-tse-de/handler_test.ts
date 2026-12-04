@@ -82,8 +82,12 @@ function fiskaly(script: Partial<Record<string, (call: Call) => Response | "unre
 /** The fake database: the cashier's begin answers [begun]; the service role's calls are kept. */
 function database(begun: { status: number; body: unknown }) {
   const rpcs: { fn: string; args: Record<string, unknown> }[] = [];
+  const asked: { fn: string; args: Record<string, unknown> }[] = [];
   const deps = (fetchImpl: typeof fetch): Deps => ({
-    asCashier: (_fn, _args, bearer) => Promise.resolve(bearer === "cashier-token" ? begun : { status: 401, body: { message: "JWT" } }),
+    asCashier: (fn, args, bearer) => {
+      asked.push({ fn, args });
+      return Promise.resolve(bearer === "cashier-token" ? begun : { status: 401, body: { message: "JWT" } });
+    },
     rpc: (fn, args) => {
       rpcs.push({ fn, args });
       if (fn === "counter_tse_credentials_resolved") {
@@ -96,7 +100,7 @@ function database(begun: { status: number; body: unknown }) {
     fetchImpl,
     newId: () => CLIENT,
   });
-  return { rpcs, deps };
+  return { rpcs, asked, deps };
 }
 
 const begun = (state: string, clientId: string | null = CLIENT, signed: unknown = null) => ({
@@ -232,5 +236,33 @@ Deno.test("the business's secret never appears in an answer", async () => {
     const text = await (await handle(sign(), db.deps(f.fetchImpl))).text();
     assertEquals(text.includes(SECRET), false);
     assertStringIncludes(text, '"state"');
+  }
+});
+
+// #4611 -- a correction is signed like a sale: its transaction asked by the cashier with the correction itself
+const CORRECTION = {
+  request_id: "6f1c2d3e-4b5a-4c6d-8e7f-9a0b1c2d3e4f",
+  original_id: RECEIPT,
+  body: { reason: "returned", lines: [{ corrects_line_id: "0c1d2e3f-4a5b-4c6d-8e7f-a0b1c2d3e4f5", quantity: "1" }] },
+};
+
+Deno.test("a correction's transaction is asked with the correction, then signed at the TSE like a sale", async () => {
+  const f = fiskaly();
+  const db = database(begun("requested"));
+  const out = await (await handle(sign("cashier-token", { workspace_id: WS, correction: CORRECTION }), db.deps(f.fetchImpl))).json();
+  assertEquals(out.state, "signed");
+  assertEquals(db.asked, [{
+    fn: "counter_tse_correction_begin_v1",
+    args: { p_workspace_id: WS, p_request_id: CORRECTION.request_id, p_original_id: RECEIPT, p_body: CORRECTION.body },
+  }]);
+  assertEquals(recorded(db.rpcs), ["signed"]);
+});
+
+Deno.test("a correction without its request, its original or its lines is refused before the database", async () => {
+  for (const correction of [{ ...CORRECTION, request_id: "x" }, { ...CORRECTION, original_id: 1 }, { ...CORRECTION, body: [] }, "c"]) {
+    const db = database(begun("requested"));
+    const res = await handle(sign("cashier-token", { workspace_id: WS, correction }), db.deps(fiskaly().fetchImpl));
+    assertEquals(res.status, 400);
+    assertEquals(db.asked, []);
   }
 });
