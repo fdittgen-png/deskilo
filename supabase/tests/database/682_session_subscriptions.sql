@@ -4,7 +4,7 @@
 -- invoice to be settled, then active with the month's own dates; a pause or a cancel is dated, refused at a revision that
 -- moved, and answered again the same; a pass is never a monthly subscription; a member opens none. Rolled back.
 begin;
-select plan(14);
+select plan(17);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00003635' || lpad(n::text, 4, '0'))::uuid;
@@ -122,5 +122,14 @@ select is(pg_temp.f(pg_temp.change(2102, pg_temp.f(current_setting('t.s'), 'subs
   'asked again: the same dated outcome');
 select is((select count(*)::int from public.session_entitlements where id = split_part(current_setting('t.p'), ',', 2)::uuid and state = 'active'),
   1, 'the month billed stays as it is');
+
+-- ── what they hold, in their data export ──
+select is(pg_temp.run_as(3, format('select (select count(*) from jsonb_array_elements(public.export_my_data(%L) -> ''session_entitlements''))::text', pg_temp.u(101))),
+          (select count(*)::text from public.session_entitlements where member_id = pg_temp.u(203)),
+          'a person exports what they hold');
+select is(pg_temp.run_as(3, format('select (public.export_my_data(%L) -> ''session_subscriptions'' -> 0 ->> ''state'') || '' '' || jsonb_array_length(public.export_my_data(%L) -> ''session_subscription_periods'') || '' '' || jsonb_array_length(public.export_my_data(%L) -> ''session_subscription_changes'')', pg_temp.u(101), pg_temp.u(101), pg_temp.u(101))),
+          'cancelled 1 1', 'their subscription, its billed month and its dated cancellation');
+select is(pg_temp.run_as(2, format('select jsonb_array_length(public.export_my_data(%L) -> ''session_entitlements'') + jsonb_array_length(public.export_my_data(%L) -> ''session_subscriptions'')', pg_temp.u(101), pg_temp.u(101))),
+          '0', 'never another person''s');
 select * from finish();
 rollback;
