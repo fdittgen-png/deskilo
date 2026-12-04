@@ -10,6 +10,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/demo/data/workspace_export_repository.dart';
 import 'package:deskilo/core/files/file_saver.dart';
@@ -253,6 +254,8 @@ void main() {
         of(PgCode.insufficientPrivilege, 'privacy_self_service_off: file a rights request instead'),
         WorkspaceExportFailure.selfServiceOff,
       );
+      // #3632 — a server since 1080 gives it its code; the older reading above stays for a server before it
+      expect(of(DkCode.dkz01, 'privacy_self_service_off: file a rights request instead'), WorkspaceExportFailure.selfServiceOff);
       expect(
         of(PgCode.raiseException, 'not a member of this workspace'),
         WorkspaceExportFailure.forbidden,

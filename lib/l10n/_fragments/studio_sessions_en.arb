@@ -381,6 +381,123 @@
   "@refusalSessionRequestReused": {
     "description": "#3632 a session booking refused"
   },
+  "sessionBookingTitle": "Classes",
+  "@sessionBookingTitle": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingSubtitle": "The classes of the next two weeks. Book a place, join the waiting list of a full class, or cancel.",
+  "@sessionBookingSubtitle": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingNone": "No class is planned in the next two weeks.",
+  "@sessionBookingNone": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingYouAreIn": "You have a place",
+  "@sessionBookingYouAreIn": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingWaitingAt": "{position, plural, one{On the waiting list, number {position}} other{On the waiting list, number {position}}}",
+  "@sessionBookingWaitingAt": {
+    "description": "#3632 the booking page",
+    "placeholders": {
+      "position": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionBookingHeldForYou": "A place is held for you until {time}",
+  "@sessionBookingHeldForYou": {
+    "description": "#3632 the booking page",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionBookingPlacesLeft": "{count, plural, one{{count} place left} other{{count} places left}}",
+  "@sessionBookingPlacesLeft": {
+    "description": "#3632 the booking page",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionBookingFull": "{waiting, plural, =0{Full} one{Full · {waiting} waiting} other{Full · {waiting} waiting}}",
+  "@sessionBookingFull": {
+    "description": "#3632 the booking page",
+    "placeholders": {
+      "waiting": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionBookingLeaveList": "Leave the list",
+  "@sessionBookingLeaveList": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingCancel": "Cancel booking",
+  "@sessionBookingCancel": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingTakePlace": "Take the place",
+  "@sessionBookingTakePlace": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingBook": "Book",
+  "@sessionBookingBook": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingJoinList": "Join the waiting list",
+  "@sessionBookingJoinList": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingLateTitle": "Cancel this late?",
+  "@sessionBookingLateTitle": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingLateBody": "The time to cancel in time has passed. Under the business's rule, the session this booking used may stay spent.",
+  "@sessionBookingLateBody": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingKeep": "Keep my place",
+  "@sessionBookingKeep": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingJoined": "{position, plural, one{You are on the waiting list, number {position}. You are told if a place frees up.} other{You are on the waiting list, number {position}. You are told if a place frees up.}}",
+  "@sessionBookingJoined": {
+    "description": "#3632 the booking page",
+    "placeholders": {
+      "position": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionBookingCancelledLate": "Cancelled late.",
+  "@sessionBookingCancelledLate": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingCancelled": "Cancelled in time.",
+  "@sessionBookingCancelled": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingBooked": "Your place is booked.",
+  "@sessionBookingBooked": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingFailed": "That did not work. Try again.",
+  "@sessionBookingFailed": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingLost": "The answer did not arrive. Sending it again is safe: nothing is booked twice.",
+  "@sessionBookingLost": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingSendAgain": "Send again",
+  "@sessionBookingSendAgain": {
+    "description": "#3632 the booking page"
+  },
   "settingLabelSessionsBookingOpensDays": "Classes: booking opens (days before)",
   "@settingLabelSessionsBookingOpensDays": {
     "description": "#3632 a booking rule in the settings"

@@ -86,6 +86,15 @@
   "@billingAccessRevoke": {
     "description": "the billing access of a customer to their own invoices (#4164)"
   },
+  "billingAccessRevokeAsk": "End this access to the invoices of {name}? From now on the account no longer reads them. Nothing is erased.",
+  "@billingAccessRevokeAsk": {
+    "description": "the billing access of a customer (#4625): the question asked before an access is ended; {name} is the customer",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "billingAccessRevokeNote": "Ending access erases nothing: the invoices and their history stay as they are.",
   "@billingAccessRevokeNote": {
     "description": "the billing access of a customer to their own invoices (#4164)"

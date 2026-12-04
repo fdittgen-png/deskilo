@@ -719,6 +719,26 @@ You keep what your business sells to pay for its sessions: a pass of a number of
 
 **See also:** [Session rooms](help:user.sessions.rooms)
 
+<!-- anchor: user.sessions.booking -->
+### Classes
+
+**Audience:** Member · Administrator · Owner
+
+You book a place in the business's classes of the next two weeks, join the waiting list of a full class, and cancel.
+
+**Steps**
+
+1. Open **Classes**. Each class shows its day and hour and how many places are left, or how many people wait.
+2. Tap **Book** for a place, or **Join the waiting list** when the class is full.
+3. To give a place back, tap **Cancel booking**; on the waiting list, **Leave the list**.
+
+**Good to know**
+
+- When a place frees up, the first person waiting takes it. If something must be paid first, the place is held for them for a while: **Take the place** books it; after that time it goes to the next person.
+- A cancellation after the business's deadline is late: you are asked first, and under the business's rule the session the booking used may stay spent. A booking keeps the rule it was made under.
+- If the answer does not arrive, **Send again** is safe: nothing is booked twice.
+- A course is booked whole: every one of its sessions, or none.
+
 <!-- anchor: user.workspace.settings.privacy-records -->
 ### Privacy records
 

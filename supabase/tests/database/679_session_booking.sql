@@ -6,7 +6,7 @@
 -- else; booking opens and closes on the rule; a booking keeps the rule and the deadline it was made under; in time what
 -- paid comes back, late the rule decides; a freed place goes to the first person waiting. Rolled back.
 begin;
-select plan(45);
+select plan(51);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00003632' || lpad(n::text, 4, '0'))::uuid;
@@ -217,10 +217,26 @@ select is((select count(*)::int from public.session_bookings where member_id = p
 select is(pg_temp.f(pg_temp.run_as(3, format('select public.book_course_once(%L, %L, %L, %L)::text', pg_temp.u(101), pg_temp.u(1031),
           pg_temp.u(801), pg_temp.u(203))), 'sessions'), 'ERR DKO08 {"reason": "full"}', 'the same for anyone while it is full');
 
--- ── nobody books for a person who left the business ──
+-- ── a person's own sessions are in their data export (1080) ──
+select is(pg_temp.run_as(3, format('select (select count(*) from jsonb_array_elements(public.export_my_data(%L) -> ''session_bookings''))::text', pg_temp.u(101))),
+          (select count(*)::text from public.session_bookings where member_id = pg_temp.u(203)),
+          'a person exports every booking they hold or held');
+select is(pg_temp.run_as(3, format('select (select count(*) from jsonb_array_elements(public.export_my_data(%L) -> ''session_notices''))::text', pg_temp.u(101))),
+          (select count(*)::text from public.session_notices where member_id = pg_temp.u(203)),
+          'and what they were told about them');
+select is(pg_temp.run_as(3, format('select public.export_my_data(%L) -> ''session_bookings'' @> jsonb_build_array(jsonb_build_object(''member_id'', %L))', pg_temp.u(101), pg_temp.u(202))),
+          'false', 'never another person''s');
+
+select is(pg_temp.run_as(2, format('select taken || ''/'' || waiting from public.session_places_v1(%L, now(), now() + interval ''30 days'') where session_id = %L', pg_temp.u(101), pg_temp.u(713))),
+          '1/0', 'a member reads how many places of a session are taken');
+select is(pg_temp.run_as(2, format('select count(*)::text from public.session_places_v1(%L, now(), now() + interval ''1 year'')', pg_temp.u(101))),
+          '0', 'never more than two months at once');
+
 update public.members set status = 'exited' where id = pg_temp.u(204);
+select is(pg_temp.run_as(4, format('select count(*)::text from public.session_places_v1(%L, now(), now() + interval ''30 days'')', pg_temp.u(101))),
+          '0', 'a person who left the business reads no places');
 select is(pg_temp.run_as(1, format('select public.book_session_once(%L, %L, %L, %L)::text', pg_temp.u(101), pg_temp.u(1040), pg_temp.u(712), pg_temp.u(204))),
-          'ERR DKO08 {"reason": "not_allowed"}', 'an owner cannot book for a person who left');
+          'ERR DKO08 {"reason": "not_allowed"}', 'and nobody books for them');
 
 select * from finish();
 rollback;

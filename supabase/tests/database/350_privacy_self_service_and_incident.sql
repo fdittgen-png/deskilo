@@ -3,7 +3,7 @@
 -- #3278 (0666) -- direct access, and the privacy incident.
 --   * with privacy.member_self_service on (the default) a member exports their
 --     own data; with it off the SERVER refuses the export and the erasure
---     (42501, privacy_self_service_off) while an owner, an admin through
+--     (42501, privacy_self_service_off; the export DKZ01 since 1080) while an owner, an admin through
 --     viewPersonalData and a Personal Data Admin are never blocked, and filing a
 --     rights request stays open;
 --   * record_privacy_incident: an owner or a managePrivacy holder only; an
@@ -99,7 +99,8 @@ select is(pg_temp.export_as('c2'), '', 'default: a member exports their own data
 select pg_temp.act_as(pg_temp.u('c1'));
 select public.set_setting(pg_temp.ws(), 'privacy.member_self_service', 'false'::jsonb, 'test');
 reset role;
-select ok(pg_temp.export_as('c2') like '42501 privacy_self_service_off:%',
+-- #3632 (1080): the export's refusal carries the privacy family's code; the erasure keeps 42501 until it is restated
+select ok(pg_temp.export_as('c2') like 'DKZ01 privacy_self_service_off:%',
   'off: a member''s export is refused by the server');
 select ok(pg_temp.erase_as('c2') like '42501 privacy_self_service_off:%',
   'off: a member''s erasure is refused by the server');

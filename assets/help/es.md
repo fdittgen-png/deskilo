@@ -3021,13 +3021,13 @@ Elija **Ver pagos pendientes del proveedor** para consultar sus facturas y los i
 
 Abra **Ventas y cobros** y luego **Clientes facturados**. Aquí guarda las personas y empresas a las que factura, con o sin cuenta. No son miembros: no tienen cuenta, no ven nada de su negocio y no cuentan entre sus miembros.
 
-Elija **Añadir un cliente** e indique una empresa o un nombre, la dirección postal, el país (cualquier país, elegido de una lista en su idioma; si el país tiene una lista de regiones, la región también se elige de ella), el número de IVA y un correo para la factura. El número de IVA solo se comprueba en su forma, nunca se verifica. **Facturado como** (empresa o particular) determina las menciones legales y el tratamiento fiscal; solo quien puede emitir facturas puede cambiarlo. Elija un cliente para editarlo. Si alguien más lo cambió desde que lo abrió, no se guarda nada y se le pide abrirlo de nuevo. Si no se puede leer la lista, reintente en lugar de darla por vacía. Cambiar un cliente nunca reescribe una factura ya emitida: cada una conserva el nombre y la dirección con los que se emitió.
+Elija **Añadir un cliente** e indique una empresa o un nombre, la dirección postal, el país (cualquier país, elegido de una lista en su idioma; si el país tiene una lista de regiones, la región también se elige de ella), el número de IVA y un correo para la factura. El número de IVA solo se comprueba en su forma, nunca se verifica. **Facturado como** (empresa o particular) determina las menciones legales y el tratamiento fiscal; solo quien puede emitir facturas puede cambiarlo. Elija un cliente para abrir su ficha y después **Editar** para cambiarlo. Si alguien más lo cambió desde que lo abrió, no se guarda nada y se le pide abrirlo de nuevo. Si no se puede leer la lista, reintente en lugar de darla por vacía. Cambiar un cliente nunca reescribe una factura ya emitida: cada una conserva el nombre y la dirección con los que se emitió.
 
 ### Acceso por cuenta de un cliente facturado
 
 **Público:** Administrador/a · Propietario
 
-Abra **Ventas y cobros** y después **Clientes facturados**, y elija la llave junto a un cliente (**Acceso por cuenta**). Aquí permite que un cliente lea sus propias facturas desde su propia cuenta, sin hacerlo miembro. Necesita el derecho de gestionar los clientes facturados.
+Abra **Ventas y cobros** y después **Clientes facturados**, abra un cliente y elija **Gestionar** en **Acceso por cuenta**. Aquí permite que un cliente lea sus propias facturas desde su propia cuenta, sin hacerlo miembro. Necesita el derecho de gestionar los clientes facturados.
 
 Elija **Crear un código de invitación**. El código se muestra una sola vez, con su último día: entréguelo al cliente enseguida, porque no puede leerse de nuevo. El cliente lo introduce en **Usar un código de facturación**, en **Mis finanzas**, comprueba quién lo invita y acepta. Hasta entonces la invitación solo espera. Un código sirve para una cuenta; un cliente puede ser leído por varias cuentas, cada una invitada por separado, y una cuenta puede leer varios clientes: quien compra a título personal y para una empresa conserva dos deudores distintos.
 
@@ -3044,7 +3044,7 @@ Cuando un cliente al que factura es una empresa que también usa la aplicación,
 **Pasos**
 
 1. Pida al cliente un código de vínculo. Un administrador de esa empresa abre **Espacio de coworking** y después **Códigos de vínculo para proveedores**, elige **Crear un código** y lo copia con **Copiar el código**. El código solo se muestra entonces; sirve una vez, durante dos semanas.
-2. Abra **Ventas y cobros** y después **Clientes facturados**, y elija el vínculo junto al cliente (**Vincular con su empresa**). Necesita el derecho de gestionar los clientes facturados.
+2. Abra **Ventas y cobros** y después **Clientes facturados**, abra el cliente y elija **Gestionar** en **Vínculo de empresa**. Necesita el derecho de gestionar los clientes facturados.
 3. Escriba o pegue el código y elija **Solicitar a la empresa**. Cuando la empresa confirma, el cliente muestra **Empresa verificada**.
 4. En la empresa solicitada, el propietario recibe un aviso en su bandeja de entrada. Un administrador abre **Espacio de coworking** y después **Vínculos de cliente solicitados a esta empresa**, lee quién solicita y para qué cliente, y elige **Confirmar** o **Rechazar**.
 
@@ -4456,6 +4456,25 @@ Lleva lo que su negocio vende para pagar sus sesiones: un bono de varias sesione
 - Un producto nunca se borra: toque **Retirar** para dejar de venderlo, y **Recuperar** desde la lista **Retirados**.
 
 **Véase también:** [Salas de sesiones](help:user.sessions.rooms)
+
+### Clases
+
+**Público:** Miembro · Administrador/a · Propietario
+
+Reserva una plaza en las clases de las próximas dos semanas, se apunta a la lista de espera de una clase completa y cancela.
+
+**Pasos**
+
+1. Abra **Clases**. Cada clase muestra su día y hora, y cuántas plazas quedan o cuántas personas esperan.
+2. Toque **Reservar** para una plaza, o **Lista de espera** cuando la clase está completa.
+3. Para devolver una plaza, toque **Cancelar la reserva**; en la lista de espera, **Salir de la lista**.
+
+**Bueno saber**
+
+- Cuando se libera una plaza, la primera persona en espera la toma. Si antes hay que pagar, la plaza se le reserva un tiempo: **Tomar la plaza** la reserva; pasado ese tiempo, pasa a la siguiente persona.
+- Una cancelación después del plazo de la empresa es tardía: se le pregunta antes, y según la regla de la empresa la sesión usada puede quedar gastada. Una reserva conserva la regla con la que se hizo.
+- Si la respuesta no llega, **Enviar de nuevo** es seguro: nada se reserva dos veces.
+- Un curso se reserva entero: todas sus sesiones, o ninguna.
 
 ### Registros de privacidad
 

@@ -16,6 +16,7 @@
   "engagementFromInvoice": "De la facture {number}",
   "engagementDirect": "Engagée directement",
   "engagementBilledOn": "Facturée sur",
+  "engagementLastStep": "Dernière étape",
   "engagementPaidOf": "{paid} payés sur {total}",
   "engagementCorrectedBy": "Corrigée par {number}",
   "engagementNoInvoice": "Pas encore facturée. Suivre le travail ne change rien aux comptes.",
@@ -89,6 +90,9 @@
   },
   "@engagementBilledOn": {
     "description": "service engagements (#4178)"
+  },
+  "@engagementLastStep": {
+    "description": "service engagements: the title of the column holding the day of the last step an engagement took"
   },
   "@engagementPaidOf": {
     "description": "service engagements (#4178)",

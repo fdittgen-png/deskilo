@@ -13,7 +13,7 @@
 
       "lib/core/demo/data/demo_till_drawer.dart": 525,
 
-      "lib/core/demo/demo_space_routing.dart": 525,
+      "lib/core/demo/demo_space_routing.dart": 523,
 
       "lib/core/demo/data/messenger_repository.dart": 590,
 
@@ -985,7 +985,6 @@
 
       "lib/features/money/presentation/till_drawer/till_day_screen.dart": 1,
 
-      "lib/features/money/presentation/till_drawer/till_drawer_screen.dart": 1,
 
       "lib/features/money/presentation/till_screen.dart": 1,
 

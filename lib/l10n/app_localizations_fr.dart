@@ -5453,6 +5453,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get billingAccessRevoke => 'Mettre fin à l\'accès';
 
   @override
+  String billingAccessRevokeAsk(String name) {
+    return 'Mettre fin à cet accès aux factures de $name ? À partir de maintenant, le compte ne les lit plus. Rien n\'est effacé.';
+  }
+
+  @override
   String get billingAccessRevokeNote =>
       'Mettre fin à l\'accès n\'efface rien : les factures et leur historique restent tels quels.';
 
@@ -5557,6 +5562,9 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ce client n\'est plus l\'un des vôtres. Rien n\'a été enregistré.';
 
   @override
+  String get billingCustomerIdentity => 'Identité';
+
+  @override
   String get billingCustomerLastName => 'Nom';
 
   @override
@@ -5574,11 +5582,19 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cette demande de liaison a déjà été envoyée avec d\'autres informations. Rien n\'a été enregistré.';
 
   @override
+  String billingCustomerLinkEndAsk(String name) {
+    return 'Mettre fin au lien entre $name et son entreprise ? Le client n\'est plus marqué comme entreprise vérifiée. Les factures et l\'accès par compte restent tels quels.';
+  }
+
+  @override
   String get billingCustomerLinkIntro =>
       'Si le client est une entreprise qui utilise cette application, demandez-lui un code de liaison : elle confirme ou refuse. Un lien n’accorde rien à aucune des deux parties.';
 
   @override
   String get billingCustomerLinkNone => 'Non lié à une entreprise.';
+
+  @override
+  String get billingCustomerLinkSection => 'Lien entreprise';
 
   @override
   String get billingCustomerLinkSend => 'Demander à l’entreprise';
@@ -5589,6 +5605,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get billingCustomerLinkVerified => 'Entreprise vérifiée';
+
+  @override
+  String get billingCustomerManage => 'Gérer';
 
   @override
   String get billingCustomerNameNeeded => 'Saisissez une société ou un nom.';
@@ -11093,6 +11112,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String engagementFromQuote(String reference) {
     return 'Du devis $reference';
   }
+
+  @override
+  String get engagementLastStep => 'Dernière étape';
 
   @override
   String get engagementNoInvoice =>
@@ -35044,6 +35066,116 @@ class AppLocalizationsFr extends AppLocalizations {
   String servicesUsualCapacityRange(String max) {
     return 'Une capacité de 1 à $max.';
   }
+
+  @override
+  String get sessionBookingBook => 'Réserver';
+
+  @override
+  String get sessionBookingBooked => 'Votre place est réservée.';
+
+  @override
+  String get sessionBookingCancel => 'Annuler la réservation';
+
+  @override
+  String get sessionBookingCancelled => 'Annulé à temps.';
+
+  @override
+  String get sessionBookingCancelledLate => 'Annulé tardivement.';
+
+  @override
+  String get sessionBookingFailed => 'Cela n\'a pas fonctionné. Réessayez.';
+
+  @override
+  String sessionBookingFull(int waiting) {
+    String _temp0 = intl.Intl.pluralLogic(
+      waiting,
+      locale: localeName,
+      other: 'Complet · $waiting en attente',
+      one: 'Complet · $waiting en attente',
+      zero: 'Complet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sessionBookingHeldForYou(String time) {
+    return 'Une place vous est réservée jusqu\'à $time';
+  }
+
+  @override
+  String get sessionBookingJoinList => 'Liste d\'attente';
+
+  @override
+  String sessionBookingJoined(int position) {
+    String _temp0 = intl.Intl.pluralLogic(
+      position,
+      locale: localeName,
+      other:
+          'Vous êtes sur la liste d\'attente, numéro $position. Vous serez prévenu si une place se libère.',
+      one:
+          'Vous êtes sur la liste d\'attente, numéro $position. Vous serez prévenu si une place se libère.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionBookingKeep => 'Garder ma place';
+
+  @override
+  String get sessionBookingLateBody =>
+      'Le délai d\'annulation est dépassé. Selon la règle de l\'entreprise, la séance utilisée par cette réservation peut rester décomptée.';
+
+  @override
+  String get sessionBookingLateTitle => 'Annuler si tard ?';
+
+  @override
+  String get sessionBookingLeaveList => 'Quitter la liste';
+
+  @override
+  String get sessionBookingLost =>
+      'La réponse n\'est pas arrivée. Renvoyer est sans risque : rien n\'est réservé deux fois.';
+
+  @override
+  String get sessionBookingNone =>
+      'Aucun cours n\'est prévu dans les deux prochaines semaines.';
+
+  @override
+  String sessionBookingPlacesLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count places restantes',
+      one: '$count place restante',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionBookingSendAgain => 'Renvoyer';
+
+  @override
+  String get sessionBookingSubtitle =>
+      'Les cours des deux prochaines semaines. Réservez une place, inscrivez-vous sur la liste d\'attente d\'un cours complet, ou annulez.';
+
+  @override
+  String get sessionBookingTakePlace => 'Prendre la place';
+
+  @override
+  String get sessionBookingTitle => 'Cours';
+
+  @override
+  String sessionBookingWaitingAt(int position) {
+    String _temp0 = intl.Intl.pluralLogic(
+      position,
+      locale: localeName,
+      other: 'Sur la liste d\'attente, numéro $position',
+      one: 'Sur la liste d\'attente, numéro $position',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionBookingYouAreIn => 'Vous avez une place';
 
   @override
   String get sessionHoursAdd => 'Ajouter des horaires';
