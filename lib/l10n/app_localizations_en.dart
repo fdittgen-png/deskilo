@@ -31351,8 +31351,27 @@ class AppLocalizationsEn extends AppLocalizations {
       'An appointment is for one person.';
 
   @override
+  String get refusalSessionAppointmentNotTimetabled =>
+      'An appointment is not put on the timetable: it is taken in the practitioner\'s free time.';
+
+  @override
+  String get refusalSessionBookedChangeWaits =>
+      'Booked sessions are kept as they are for now: moving or cancelling them comes with the messages to the people who booked.';
+
+  @override
+  String get refusalSessionClosedDay => 'The business is closed on that day.';
+
+  @override
   String get refusalSessionConsent =>
       'Only the practitioner can agree to appear on the public page.';
+
+  @override
+  String get refusalSessionCourseSeriesRequired =>
+      'A course is put on the timetable as its series.';
+
+  @override
+  String get refusalSessionEntryChanged =>
+      'This timetable entry was changed meanwhile: open it again to see what it holds now.';
 
   @override
   String get refusalSessionFreezeOverlap =>
@@ -31368,6 +31387,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get refusalSessionMemberLink =>
       'A practitioner is linked to a member from the member\'s own record.';
+
+  @override
+  String get refusalSessionNotARecurrence =>
+      'This entry has no session on that day.';
 
   @override
   String get refusalSessionNothingToTake =>
@@ -31407,6 +31430,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get refusalSessionServiceNotOffered =>
       'This service is not offered as a class, an appointment or a course.';
+
+  @override
+  String get refusalSessionSharedRoomPending =>
+      'This room is shared with the places that are booked: it cannot hold timetabled sessions yet.';
 
   @override
   String get refusalStockConfig =>

@@ -3,7 +3,9 @@
 // #3630 (studio S1) -- the words of the session model's refusals (1065): DKO01 a rule of a room, a practitioner or a session,
 // the detail naming which; DKO02 a practitioner or a room already occupied for that time. #3633 (1073): DKO03 nothing a
 // person holds pays for a session; DKO04 a freeze of what they hold refused, the detail's reason naming why. (1075):
-// DKO05 a sale or a grant of a session product refused.
+// DKO07 a sale or a grant of a session product refused.
+// #3631 (1074) -- the timetable's: DKO05 the entry changed since it was read, DKO06 moving or cancelling booked
+// sessions waits for their messages.
 import '../../../core/codes/dk_code.dart';
 import '../../../core/trace/feature_refusals.dart';
 import '../../../l10n/app_localizations.dart';
@@ -14,7 +16,7 @@ String? _sessionWords(AppLocalizations l10n, String code, String? details) => sw
   DkCode.dko01 => _ruleWords(l10n, details),
   DkCode.dko02 => details == _roomTaken ? l10n.refusalSessionRoomTaken : l10n.refusalSessionPractitionerTaken,
   DkCode.dko03 => l10n.refusalSessionNothingToTake,
-  DkCode.dko05 => switch (_reasonOf(details)) {
+  DkCode.dko07 => switch (_reasonOf(details)) {
     _saleCurrency => l10n.refusalSessionSaleCurrency,
     _creditReason || _grantReason => l10n.refusalSessionSaleReason,
     _ => l10n.refusalSessionSaleRefused,
@@ -24,6 +26,8 @@ String? _sessionWords(AppLocalizations l10n, String code, String? details) => sw
     _freezeInThePast => l10n.refusalSessionFreezePast,
     _ => l10n.refusalSessionFreezeRefused,
   },
+  DkCode.dko05 => l10n.refusalSessionEntryChanged,
+  DkCode.dko06 => l10n.refusalSessionBookedChangeWaits,
   _ => null,
 };
 
@@ -34,6 +38,11 @@ String _ruleWords(AppLocalizations l10n, String? details) => switch (details) {
   _serviceNotOffered => l10n.refusalSessionServiceNotOffered,
   _memberLinkElsewhere => l10n.refusalSessionMemberLink,
   _consentSelfOnly => l10n.refusalSessionConsent,
+  _appointmentNotTimetabled => l10n.refusalSessionAppointmentNotTimetabled,
+  _courseSeriesRequired => l10n.refusalSessionCourseSeriesRequired,
+  _sharedRoomPending => l10n.refusalSessionSharedRoomPending,
+  _notARecurrence => l10n.refusalSessionNotARecurrence,
+  _closedDay => l10n.refusalSessionClosedDay,
   _ => l10n.refusalSessionRule,
 };
 
@@ -55,3 +64,9 @@ const _freezeInThePast = 'in_the_past';
 const _saleCurrency = 'currency';
 const _creditReason = 'credit_reason';
 const _grantReason = 'grant_reason';
+// and those 1074 raises
+const _appointmentNotTimetabled = 'appointment_not_timetabled';
+const _courseSeriesRequired = 'course_series_required';
+const _sharedRoomPending = 'shared_room_pending';
+const _notARecurrence = 'not_a_recurrence';
+const _closedDay = 'closed_day';

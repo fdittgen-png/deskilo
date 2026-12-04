@@ -19,7 +19,7 @@ declare
   v_line_id uuid;
 begin
   if p_request_id is null or v_policy not in ('settled', 'credit') then
-    perform public.refuse('DKO05', '{"reason": "sale_shape"}'::jsonb, 'a sale names its request and its policy');
+    perform public.refuse('DKO07', '{"reason": "sale_shape"}'::jsonb, 'a sale names its request and its policy');
   end if;
   select * into v_e from public.session_entitlements e where e.workspace_id = p_workspace_id and e.request_id = p_request_id;
   if v_e.id is not null then
@@ -27,14 +27,14 @@ begin
   end if;
   v_p := public.session_entitlement_product_for_sale(p_workspace_id, p_product_id, p_holder);
   if v_p.currency is distinct from (select w.currency_code from public.workspaces w where w.id = p_workspace_id) then
-    perform public.refuse('DKO05', '{"reason": "currency"}'::jsonb, 'a product is sold in the business''s currency');
+    perform public.refuse('DKO07', '{"reason": "currency"}'::jsonb, 'a product is sold in the business''s currency');
   end if;
   if v_policy = 'credit' then
     if not public.has_permission(p_workspace_id, 'manageBilling') then
       perform public.refuse('DKN01', null, 'a sale on credit is decided by whoever manages the billing');
     end if;
     if btrim(coalesce(p_reason, '')) = '' then
-      perform public.refuse('DKO05', '{"reason": "credit_reason"}'::jsonb, 'a sale on credit says why');
+      perform public.refuse('DKO07', '{"reason": "credit_reason"}'::jsonb, 'a sale on credit says why');
     end if;
   end if;
   select m.id into v_me from public.members m where m.workspace_id = p_workspace_id and m.user_id = auth.uid();

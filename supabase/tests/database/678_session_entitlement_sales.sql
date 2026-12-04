@@ -104,7 +104,7 @@ select is((select (valid_from = public.workspace_today(pg_temp.u(101)))::text ||
 select is(pg_temp.state_of(pg_temp.f(current_setting('t.s2'), 'entitlement_id')), 'pending', 'the other sale still waits for its own invoice');
 
 -- ── on credit, and the grant ──
-select is(pg_temp.sell(1, 1103, 203, 901, 'credit', ''), 'ERR DKO05 {"reason": "credit_reason"}', 'a sale on credit says why');
+select is(pg_temp.sell(1, 1103, 203, 901, 'credit', ''), 'ERR DKO07 {"reason": "credit_reason"}', 'a sale on credit says why');
 select set_config('t.c', pg_temp.sell(1, 1104, 203, 901, 'credit', 'pays at the end of the month'), false);
 select is((select e.state || ' ' || (e.credit_by_member_id = pg_temp.u(201))::text || ' ' || e.credit_reason
              from public.session_entitlements e where e.id = pg_temp.f(current_setting('t.c'), 'entitlement_id')::uuid),

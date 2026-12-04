@@ -16,7 +16,7 @@ begin
     perform public.refuse('DKN01', null, 'a session product is granted by whoever manages the services');
   end if;
   if p_request_id is null or btrim(coalesce(p_reason, '')) = '' then
-    perform public.refuse('DKO05', '{"reason": "grant_reason"}'::jsonb, 'a grant names its request and says why');
+    perform public.refuse('DKO07', '{"reason": "grant_reason"}'::jsonb, 'a grant names its request and says why');
   end if;
   select * into v_e from public.session_entitlements e where e.workspace_id = p_workspace_id and e.request_id = p_request_id;
   if v_e.id is not null then

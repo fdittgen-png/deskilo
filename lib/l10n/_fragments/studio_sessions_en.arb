@@ -308,5 +308,33 @@
   "sessionHoursInvalid": "Some hours need a correction.",
   "@sessionHoursInvalid": {
     "description": "#3630 a practitioner's weekly hours and exceptions: sessionHoursInvalid"
+  },
+  "refusalSessionEntryChanged": "This timetable entry was changed meanwhile: open it again to see what it holds now.",
+  "@refusalSessionEntryChanged": {
+    "description": "#3631 a refusal of the timetable: refusalSessionEntryChanged"
+  },
+  "refusalSessionBookedChangeWaits": "Booked sessions are kept as they are for now: moving or cancelling them comes with the messages to the people who booked.",
+  "@refusalSessionBookedChangeWaits": {
+    "description": "#3631 a refusal of the timetable: refusalSessionBookedChangeWaits"
+  },
+  "refusalSessionAppointmentNotTimetabled": "An appointment is not put on the timetable: it is taken in the practitioner's free time.",
+  "@refusalSessionAppointmentNotTimetabled": {
+    "description": "#3631 a refusal of the timetable: refusalSessionAppointmentNotTimetabled"
+  },
+  "refusalSessionCourseSeriesRequired": "A course is put on the timetable as its series.",
+  "@refusalSessionCourseSeriesRequired": {
+    "description": "#3631 a refusal of the timetable: refusalSessionCourseSeriesRequired"
+  },
+  "refusalSessionSharedRoomPending": "This room is shared with the places that are booked: it cannot hold timetabled sessions yet.",
+  "@refusalSessionSharedRoomPending": {
+    "description": "#3631 a refusal of the timetable: refusalSessionSharedRoomPending"
+  },
+  "refusalSessionNotARecurrence": "This entry has no session on that day.",
+  "@refusalSessionNotARecurrence": {
+    "description": "#3631 a refusal of the timetable: refusalSessionNotARecurrence"
+  },
+  "refusalSessionClosedDay": "The business is closed on that day.",
+  "@refusalSessionClosedDay": {
+    "description": "#3631 a refusal of the timetable: refusalSessionClosedDay"
   }
 }

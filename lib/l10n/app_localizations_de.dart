@@ -31666,8 +31666,28 @@ class AppLocalizationsDe extends AppLocalizations {
       'Ein Termin ist für eine Person.';
 
   @override
+  String get refusalSessionAppointmentNotTimetabled =>
+      'Ein Termin kommt nicht in den Stundenplan: Er wird in der freien Zeit der Fachkraft vereinbart.';
+
+  @override
+  String get refusalSessionBookedChangeWaits =>
+      'Gebuchte Sitzungen bleiben vorerst, wie sie sind: Verschieben oder Absagen kommt mit den Nachrichten an die Gebuchten.';
+
+  @override
+  String get refusalSessionClosedDay =>
+      'Das Unternehmen ist an diesem Tag geschlossen.';
+
+  @override
   String get refusalSessionConsent =>
       'Nur die Fachkraft selbst kann zustimmen, auf der öffentlichen Seite zu erscheinen.';
+
+  @override
+  String get refusalSessionCourseSeriesRequired =>
+      'Eine Kursreihe kommt mit ihrer Reihe in den Stundenplan.';
+
+  @override
+  String get refusalSessionEntryChanged =>
+      'Dieser Eintrag des Stundenplans wurde inzwischen geändert: Öffnen Sie ihn erneut.';
 
   @override
   String get refusalSessionFreezeOverlap =>
@@ -31684,6 +31704,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get refusalSessionMemberLink =>
       'Eine Fachkraft wird über den Eintrag des Mitglieds mit ihm verknüpft.';
+
+  @override
+  String get refusalSessionNotARecurrence =>
+      'Dieser Eintrag hat an diesem Tag keine Sitzung.';
 
   @override
   String get refusalSessionNothingToTake =>
@@ -31724,6 +31748,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get refusalSessionServiceNotOffered =>
       'Diese Leistung wird weder als Kurs noch als Termin oder Kursreihe angeboten.';
+
+  @override
+  String get refusalSessionSharedRoomPending =>
+      'Dieser Raum wird mit den buchbaren Plätzen geteilt: Er kann noch keine Sitzungen des Stundenplans aufnehmen.';
 
   @override
   String get refusalStockConfig =>

@@ -17,7 +17,7 @@
 --     as visible debt, with who decided and why (the right to manage billing beside issuing).
 --   * session_entitlement_grant_v1: whoever manages the services grants a product for free -- active at once, no invoice
 --     (a free grant makes no zero invoice), with who granted and why.
--- Refusals: DKO05 a sale or a grant refused (the detail names why); DKN01 a right is missing or the feature is off; the
+-- Refusals: DKO07 a sale or a grant refused (the detail names why); DKN01 a right is missing or the feature is off; the
 -- standalone invoice's own (DKI01) pass through.
 
 -- ── where a sold entitlement came from, and the request that made it ─────────────────────────────────────
@@ -58,10 +58,10 @@ begin
   end if;
   select * into v_p from public.session_entitlement_products p where p.workspace_id = p_workspace_id and p.id = p_product_id;
   if v_p.id is null or not v_p.active then
-    perform public.refuse('DKO05', '{"reason": "product_unknown"}'::jsonb, 'no such product on sale');
+    perform public.refuse('DKO07', '{"reason": "product_unknown"}'::jsonb, 'no such product on sale');
   end if;
   if not exists (select 1 from public.members m where m.workspace_id = p_workspace_id and m.id = p_holder) then
-    perform public.refuse('DKO05', '{"reason": "holder_unknown"}'::jsonb, 'no such person in this business');
+    perform public.refuse('DKO07', '{"reason": "holder_unknown"}'::jsonb, 'no such person in this business');
   end if;
   return v_p;
 end;
@@ -85,7 +85,7 @@ declare
   v_line_id uuid;
 begin
   if p_request_id is null or v_policy not in ('settled', 'credit') then
-    perform public.refuse('DKO05', '{"reason": "sale_shape"}'::jsonb, 'a sale names its request and its policy');
+    perform public.refuse('DKO07', '{"reason": "sale_shape"}'::jsonb, 'a sale names its request and its policy');
   end if;
   select * into v_e from public.session_entitlements e where e.workspace_id = p_workspace_id and e.request_id = p_request_id;
   if v_e.id is not null then
@@ -93,14 +93,14 @@ begin
   end if;
   v_p := public.session_entitlement_product_for_sale(p_workspace_id, p_product_id, p_holder);
   if v_p.currency is distinct from (select w.currency_code from public.workspaces w where w.id = p_workspace_id) then
-    perform public.refuse('DKO05', '{"reason": "currency"}'::jsonb, 'a product is sold in the business''s currency');
+    perform public.refuse('DKO07', '{"reason": "currency"}'::jsonb, 'a product is sold in the business''s currency');
   end if;
   if v_policy = 'credit' then
     if not public.has_permission(p_workspace_id, 'manageBilling') then
       perform public.refuse('DKN01', null, 'a sale on credit is decided by whoever manages the billing');
     end if;
     if btrim(coalesce(p_reason, '')) = '' then
-      perform public.refuse('DKO05', '{"reason": "credit_reason"}'::jsonb, 'a sale on credit says why');
+      perform public.refuse('DKO07', '{"reason": "credit_reason"}'::jsonb, 'a sale on credit says why');
     end if;
   end if;
   select m.id into v_me from public.members m where m.workspace_id = p_workspace_id and m.user_id = auth.uid();
@@ -148,7 +148,7 @@ begin
     perform public.refuse('DKN01', null, 'a session product is granted by whoever manages the services');
   end if;
   if p_request_id is null or btrim(coalesce(p_reason, '')) = '' then
-    perform public.refuse('DKO05', '{"reason": "grant_reason"}'::jsonb, 'a grant names its request and says why');
+    perform public.refuse('DKO07', '{"reason": "grant_reason"}'::jsonb, 'a grant names its request and says why');
   end if;
   select * into v_e from public.session_entitlements e where e.workspace_id = p_workspace_id and e.request_id = p_request_id;
   if v_e.id is not null then
