@@ -99,6 +99,7 @@ create table public.session_timetable_exceptions (
 select public.ensure_system_columns('session_timetable_exceptions');
 
 -- ── the occurrence key on sessions ─────────────────────────────────────────────────────────────────────
+-- audience: all row readers (whoever reads a session reads which entry, date and revision made it)
 alter table public.sessions
   add column entry_id uuid,
   add column recurrence_date date,
