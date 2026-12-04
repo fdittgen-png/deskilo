@@ -35135,9 +35135,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sessionProductNew => 'Neue Karte oder Mitgliedschaft';
 
   @override
-  String get sessionProductPrice => 'Preis';
-
-  @override
   String get sessionProductQuota => 'Termine pro Zeitraum';
 
   @override

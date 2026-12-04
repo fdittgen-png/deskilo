@@ -38,7 +38,7 @@ class SessionProductsScreen extends ConsumerWidget {
           ? null
           : FloatingActionButton.extended(
               key: const ValueKey('session-product-add'),
-              onPressed: () => openSessionProductSheet(context, ref, workspace.id, workspace.currencyCode, null),
+              onPressed: () => SessionProductSheet.open(context, ref, workspace.id, workspace.currencyCode, null),
               icon: const Icon(Icons.add),
               label: Text(l10n.sessionProductAdd),
             ),
@@ -106,7 +106,7 @@ class _Products extends ConsumerWidget {
         key: ValueKey('session-product-open-${p.id}'),
         title: Text(p.name),
         subtitle: Text(line(p)),
-        onTap: p.active ? () => openSessionProductSheet(context, ref, workspaceId, currency, p) : null,
+        onTap: p.active ? () => SessionProductSheet.open(context, ref, workspaceId, currency, p) : null,
         trailing: p.active
             ? IconButton(
                 key: ValueKey('session-product-archive-${p.id}'),

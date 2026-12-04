@@ -116,10 +116,6 @@
       }
     }
   },
-  "sessionProductPrice": "Price",
-  "@sessionProductPrice": {
-    "description": "#3633 the session products editor"
-  },
   "sessionProductCategories": "Service categories it covers",
   "@sessionProductCategories": {
     "description": "#3633 the session products editor"

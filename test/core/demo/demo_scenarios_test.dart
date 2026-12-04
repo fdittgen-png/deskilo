@@ -105,7 +105,6 @@ import 'package:deskilo/features/profile/data/in_memory_privacy_record_repositor
 import 'package:deskilo/features/reservations/domain/reservation.dart';
 import 'package:deskilo/features/sessions/domain/session_products.dart';
 import 'package:deskilo/features/sessions/domain/session_resources.dart';
-import 'package:deskilo/features/sessions/providers/session_product_providers.dart' show InMemorySessionProducts;
 import 'package:deskilo/features/sessions/providers/session_providers.dart';
 import 'package:deskilo/features/stock/application/port_stock_labels.dart';
 import 'package:deskilo/features/stock/domain/handling_units.dart';
@@ -1683,8 +1682,8 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
       var stale = false;
       try {
         await repo.saveProduct(demoFirstSpaceId, ten.draft, id: ten.id, expectedRevision: ten.revision);
-      } on SessionProductMoved {
-        stale = true;
+      } on PostgrestException catch (e) {
+        stale = e.code == sessionProductMovedCode;
       }
       final trial = (await repo.products(demoFirstSpaceId)).firstWhere((p) => p.id == 'demo-product-trial');
       var itemTaken = false;

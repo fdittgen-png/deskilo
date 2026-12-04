@@ -20776,7 +20776,6 @@
   "sessionProductLine": "{kind} · {terms} · {price}",
   "sessionProductMoved": "Qualcuno ha modificato questo prodotto da quando lo ha aperto: è stato riletto.",
   "sessionProductNew": "Nuovo carnet o abbonamento",
-  "sessionProductPrice": "Prezzo",
   "sessionProductQuota": "Sessioni per periodo",
   "sessionProductQuotaLabel": "Sessioni consentite",
   "sessionProductQuotaMonth": "Al mese",

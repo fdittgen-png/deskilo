@@ -27,7 +27,6 @@
   "sessionProductQuotaMonth": "Pro Monat",
   "sessionProductQuota": "Termine pro Zeitraum",
   "sessionProductRange": "Eine Zahl von 1 bis {max}.",
-  "sessionProductPrice": "Preis",
   "sessionProductCategories": "Abgedeckte Leistungskategorien",
   "sessionProductCategoriesHint": "Keine gewählt: jede Terminleistung.",
   "sessionProductItem": "An der Kasse verkauft als",

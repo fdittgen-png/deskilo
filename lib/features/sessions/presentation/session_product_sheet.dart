@@ -23,8 +23,19 @@ import '../domain/session_products.dart';
 import '../providers/session_product_providers.dart';
 import 'session_product_words.dart';
 
-/// Opens the sheet of [product] (a new one when null) of [workspaceId], priced in [currency] when new.
-Future<void> openSessionProductSheet(
+/// The sheet of a product.
+abstract final class SessionProductSheet {
+  /// Opens the sheet of [product] (a new one when null) of [workspaceId], priced in [currency] when new.
+  static Future<void> open(
+    BuildContext context,
+    WidgetRef ref,
+    String workspaceId,
+    String currency,
+    SessionProduct? product,
+  ) => _open(context, ref, workspaceId, currency, product);
+}
+
+Future<void> _open(
   BuildContext context,
   WidgetRef ref,
   String workspaceId,
@@ -125,7 +136,7 @@ class _ProductForm {
         key: const ValueKey('session-product-price'),
         controller: fields['productPrice'],
         fieldKey: 'productPrice',
-        label: l10n.sessionProductPrice,
+        label: l10n.servicesPrice,
         currency: currency,
         allowNegative: false,
         isRequired: true,
@@ -193,6 +204,7 @@ class _ProductForm {
         builder: (context, ref, _) => AppFilterChips<String>(
           key: const ValueKey('session-product-categories'),
           choices: [
+            // empty-ok: a picker offers nothing while its list loads; the product's own categories are kept as they are
             for (final ServiceCategory c in ref.watch(serviceCategoriesProvider(workspaceId)).value ?? const [])
               AppChoice(value: c.id, label: c.label, key: ValueKey('session-product-category-${c.id}')),
           ],
@@ -213,6 +225,7 @@ class _ProductForm {
       value: item,
       items: [
         (null, l10n.sessionProductItemNone),
+        // empty-ok: a picker offers nothing while its list loads; the product's own item is kept as it is
         for (final ServiceItem s in ref.watch(allServicesProvider).value ?? const [])
           if (s.active || s.id == item) (s.id, s.name),
       ],

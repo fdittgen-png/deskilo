@@ -27,7 +27,6 @@
   "sessionProductQuotaMonth": "Al mese",
   "sessionProductQuota": "Sessioni per periodo",
   "sessionProductRange": "Un numero da 1 a {max}.",
-  "sessionProductPrice": "Prezzo",
   "sessionProductCategories": "Categorie di servizi coperte",
   "sessionProductCategoriesHint": "Nessuna scelta: tutti i servizi a sessione.",
   "sessionProductItem": "Venduto in cassa come",

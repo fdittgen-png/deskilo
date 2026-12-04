@@ -20776,7 +20776,6 @@
   "sessionProductLine": "{kind} · {terms} · {price}",
   "sessionProductMoved": "Jemand hat dieses Produkt geändert, seit Sie es geöffnet haben: Es wurde neu geladen.",
   "sessionProductNew": "Neue Karte oder Mitgliedschaft",
-  "sessionProductPrice": "Preis",
   "sessionProductQuota": "Termine pro Zeitraum",
   "sessionProductQuotaLabel": "Erlaubte Termine",
   "sessionProductQuotaMonth": "Pro Monat",

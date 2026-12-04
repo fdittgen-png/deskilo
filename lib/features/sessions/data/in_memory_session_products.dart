@@ -41,7 +41,7 @@ class InMemorySessionProducts implements SessionProductRepository {
     }
     final at = id == null ? -1 : all.indexWhere((p) => p.id == id);
     if (id != null && (at < 0 || all[at].revision != expectedRevision)) {
-      throw const SessionProductMoved();
+      throw const PostgrestException(message: 'session product moved', code: sessionProductMovedCode);
     }
     final saved = SessionProduct(
       id: id ?? 'session-product-${++_next}',
@@ -77,7 +77,7 @@ class InMemorySessionProducts implements SessionProductRepository {
     final all = _products.putIfAbsent(workspaceId, () => []);
     final at = all.indexWhere((p) => p.id == id);
     if (at < 0 || all[at].revision != expectedRevision) {
-      throw const SessionProductMoved();
+      throw const PostgrestException(message: 'session product moved', code: sessionProductMovedCode);
     }
     final p = all[at];
     final saved = SessionProduct(

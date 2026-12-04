@@ -15589,7 +15589,6 @@ const Set<String> uiLabelKeys = {
   'sessionProductKindTrial',
   'sessionProductMoved',
   'sessionProductNew',
-  'sessionProductPrice',
   'sessionProductQuota',
   'sessionProductQuotaLabel',
   'sessionProductQuotaMonth',

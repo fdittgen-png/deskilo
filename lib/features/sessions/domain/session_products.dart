@@ -220,7 +220,8 @@ abstract interface class SessionProductRepository {
   /// The products of [workspaceId], archived ones included.
   Future<List<SessionProduct>> products(String workspaceId);
 
-  /// A new product (no [id]), or the new terms of [id] at the [expectedRevision] the person read; answers it as saved.
+  /// A new product (no [id]), or the new terms of [id] at the [expectedRevision] the person read; answers it as saved. A
+  /// change over a revision that moved is refused with [sessionProductMovedCode].
   Future<SessionProduct> saveProduct(
     String workspaceId,
     SessionProductDraft draft, {
@@ -237,7 +238,6 @@ abstract interface class SessionProductRepository {
   });
 }
 
-/// A change of a product made over a revision that moved: someone else changed it since it was read.
-class SessionProductMoved implements Exception {
-  const SessionProductMoved();
-}
+/// The code a change of a product made over a revision that moved is refused with (someone else changed it since it was
+/// read): the update matched no row at that revision.
+const sessionProductMovedCode = '55000';

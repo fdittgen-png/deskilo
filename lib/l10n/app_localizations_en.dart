@@ -34779,9 +34779,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionProductNew => 'New pass or membership';
 
   @override
-  String get sessionProductPrice => 'Price';
-
-  @override
   String get sessionProductQuota => 'Sessions per period';
 
   @override

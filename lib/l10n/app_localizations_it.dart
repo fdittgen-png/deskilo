@@ -35081,9 +35081,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get sessionProductNew => 'Nuovo carnet o abbonamento';
 
   @override
-  String get sessionProductPrice => 'Prezzo';
-
-  @override
   String get sessionProductQuota => 'Sessioni per periodo';
 
   @override

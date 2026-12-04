@@ -45439,10 +45439,6 @@
   "@sessionProductNew": {
     "description": "#3633 the session products editor"
   },
-  "sessionProductPrice": "Price",
-  "@sessionProductPrice": {
-    "description": "#3633 the session products editor"
-  },
   "sessionProductQuota": "Sessions per period",
   "@sessionProductQuota": {
     "description": "#3633 the session products editor"

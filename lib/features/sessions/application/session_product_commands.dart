@@ -66,7 +66,7 @@ class SessionProductCommands {
         await action();
       },
       problem: (e) => switch (e) {
-        SessionProductMoved() => SessionProductRefusal.moved.name,
+        _ when serverErrorCode(e) == sessionProductMovedCode => SessionProductRefusal.moved.name,
         _ when serverErrorCode(e) == PgCode.uniqueViolation =>
           SessionProductRefusal.itemTaken.name,
         _ => SessionProductRefusal.failed.name,

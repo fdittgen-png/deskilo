@@ -91,8 +91,7 @@ void main() {
         findsOneWidget,
       );
 
-      await tester.tap(_key('session-product-archive-${saved.id}'));
-      await tester.pumpAndSettle();
+      await _tap(tester, _key('session-product-archive-${saved.id}'));
       expect((await repo.products('ws-1')).single.active, isFalse);
       await _tap(tester, _key('session-product-restore-${saved.id}'));
       expect((await repo.products('ws-1')).single.active, isTrue);

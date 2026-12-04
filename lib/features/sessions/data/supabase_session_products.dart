@@ -69,7 +69,9 @@ class SupabaseSessionProducts implements SessionProductRepository {
         .eq('id', id)
         .eq('revision', expectedRevision)
         .select();
-    if (rows.isEmpty) throw const SessionProductMoved();
+    if (rows.isEmpty) {
+      throw const PostgrestException(message: 'session product moved', code: sessionProductMovedCode);
+    }
     return SessionProduct.fromRow(rows.first)!;
   }
 }

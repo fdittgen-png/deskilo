@@ -7439,7 +7439,6 @@ Map<String, _Getter> _part15() => {
   'schemaUpdateTitle': (l) => l.schemaUpdateTitle,
   'seatDayAhead': (l) => l.seatDayAhead,
   'sessionPractitionerNew': (l) => l.sessionPractitionerNew,
-  'sessionProductPrice': (l) => l.sessionProductPrice,
   'sessionProductsTitle': (l) => l.sessionProductsTitle,
   'sessionRoomKindHint': (l) => l.sessionRoomKindHint,
   'settingHintTraceReportsPerHour': (l) => l.settingHintTraceReportsPerHour,

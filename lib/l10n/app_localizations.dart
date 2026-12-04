@@ -55647,12 +55647,6 @@ abstract class AppLocalizations {
   /// #3633 the session products editor
   ///
   /// In en, this message translates to:
-  /// **'Price'**
-  String get sessionProductPrice;
-
-  /// #3633 the session products editor
-  ///
-  /// In en, this message translates to:
   /// **'Sessions per period'**
   String get sessionProductQuota;
 

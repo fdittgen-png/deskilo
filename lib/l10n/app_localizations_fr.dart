@@ -35186,9 +35186,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sessionProductNew => 'Nouvelle carte ou abonnement';
 
   @override
-  String get sessionProductPrice => 'Prix';
-
-  @override
   String get sessionProductQuota => 'Séances par période';
 
   @override
@@ -35217,13 +35214,13 @@ class AppLocalizationsFr extends AppLocalizations {
       sessions,
       locale: localeName,
       other: '$sessions séances',
-      one: '1 séance',
+      one: '$sessions séance',
     );
     String _temp1 = intl.Intl.pluralLogic(
       days,
       locale: localeName,
       other: '$days jours',
-      one: '1 jour',
+      one: '$days jour',
     );
     return '$_temp0, valable $_temp1';
   }
@@ -35234,7 +35231,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count séances par mois',
-      one: '1 séance par mois',
+      one: '$count séance par mois',
     );
     return '$_temp0';
   }
@@ -35248,7 +35245,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count séances par semaine',
-      one: '1 séance par semaine',
+      one: '$count séance par semaine',
     );
     return '$_temp0';
   }

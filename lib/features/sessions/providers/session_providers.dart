@@ -11,6 +11,7 @@ import '../data/supabase_session_resources.dart';
 import '../domain/session_resources.dart';
 
 export '../data/in_memory_session_resources.dart' show InMemorySessionResources;
+export 'session_product_providers.dart'; // #3633: the products beside the rooms and practitioners
 
 /// The repository of rooms and practitioners. The Demo overrides it.
 final sessionResourceRepositoryProvider = Provider<SessionResourceRepository>(

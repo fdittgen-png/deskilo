@@ -20776,7 +20776,6 @@
   "sessionProductLine": "{kind} · {terms} · {price}",
   "sessionProductMoved": "Alguien cambió este producto desde que lo abrió: se ha vuelto a leer.",
   "sessionProductNew": "Nuevo bono o membresía",
-  "sessionProductPrice": "Precio",
   "sessionProductQuota": "Sesiones por periodo",
   "sessionProductQuotaLabel": "Sesiones permitidas",
   "sessionProductQuotaMonth": "Por mes",
