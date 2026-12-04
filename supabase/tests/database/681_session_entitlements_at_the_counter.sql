@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- #3633 (1076, studio S4.B2): a session product sold at the counter. A counter line of the service a product names holds
+-- #3633 (1077, studio S4.B2): a session product sold at the counter. A counter line of the service a product names holds
 -- that product for the receipt's customer, once per unit, active once the sale is final; a finalize asked again holds
 -- nothing more; a sale of one to nobody, or a part of a pass, is refused; a correction of the line revokes what it takes
 -- back, the unused first, and the uses already made stay. Rolled back.

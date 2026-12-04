@@ -96,4 +96,4 @@ create trigger session_entitlements_on_counter_correction after insert on public
 
 notify pgrst, 'reload schema';
 
-select public.set_deskilo_schema_version(1076);
+select public.set_deskilo_schema_version(1077);
