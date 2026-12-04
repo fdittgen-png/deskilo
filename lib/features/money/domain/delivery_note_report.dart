@@ -17,18 +17,24 @@ typedef DeliveryNoteFormats = ({
   String Function(String decimal) quantity,
 });
 
+/// Who the note is from and to, and what it delivers: the document's number or reference ([source]), the customer, the
+/// issuer, the customer's order reference and the letterhead (the space's name and address).
+typedef DeliveryNoteHeading = ({
+  String source,
+  ({String name, String address}) customer,
+  String issuedBy,
+  String purchaseOrder,
+  Map<String, Object?> letterhead,
+});
+
 /// The data of [delivery] for the `delivery_note` kind. [goods] are the document's goods lines, [deliveries] all its
-/// deliveries oldest first (this one among them), [source] the document's number or reference.
+/// deliveries oldest first (this one among them).
 Map<String, Object?> deliveryNoteReportData(
   GoodsDelivery delivery, {
   required List<GoodsLine> goods,
   required List<GoodsDelivery> deliveries,
-  required String source,
-  required ({String name, String address}) customer,
+  required DeliveryNoteHeading heading,
   required DeliveryNoteFormats format,
-  required String issuedBy,
-  String purchaseOrder = '',
-  Map<String, Object?> letterhead = const {},
 }) {
   // what was left of each line once this delivery and the ones before it were made
   final upTo = [...deliveries.takeWhile((d) => d.id != delivery.id), delivery];
@@ -36,13 +42,13 @@ Map<String, Object?> deliveryNoteReportData(
     for (final l in deliverableLines(goods, upTo)) l.lineId: l.left,
   };
   return {
-    ...letterhead,
+    ...heading.letterhead,
     'delivered': format.date(delivery.deliveredAt),
-    'source': source,
-    'purchase_order': purchaseOrder,
-    'issued_by': issuedBy,
-    'client_name': customer.name,
-    'client_address': customer.address,
+    'source': heading.source,
+    'purchase_order': heading.purchaseOrder,
+    'issued_by': heading.issuedBy,
+    'client_name': heading.customer.name,
+    'client_address': heading.customer.address,
     'lines': [
       for (final g in goods)
         if (delivery.lines[g.lineId] case final ExactQuantity qty)

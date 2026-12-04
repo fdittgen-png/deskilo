@@ -236,8 +236,7 @@ $simpleLines
     </table>''',
     // #3307 — the order the space sends its supplier, at the supplier's
     // address in the window.
-    'purchase_order' || 'quote' => _salesBody(kindId, s, title, linesTable),
-    'delivery_note' => _deliveryNoteBody(s, title),
+    'purchase_order' || 'quote' || 'delivery_note' => _salesBody(kindId, s, title, linesTable),
     'status' => '''
     <text style="heading">$title — {{ status_from }} → {{ status_to }}</text>
     <text style="small">{{ workspace }} · {{ issued }}</text>
@@ -343,11 +342,12 @@ String _letterTitle(String kindId, LetterStrings s, int level) =>
     };
 
 /// The body of the document a business sends before or after trading: a
-/// purchase order to a supplier, a quote to a customer.
-String _salesBody(String kindId, LetterStrings s, String title, String lines) =>
-    kindId == 'quote'
-    ? _quoteBody(s, title, lines)
-    : _purchaseOrderBody(s, title, lines);
+/// purchase order to a supplier, a quote to a customer, the note that goes with goods delivered.
+String _salesBody(String kindId, LetterStrings s, String title, String lines) => switch (kindId) {
+  'quote' => _quoteBody(s, title, lines),
+  'delivery_note' => _deliveryNoteBody(s, title), // #4561
+  _ => _purchaseOrderBody(s, title, lines),
+};
 
 /// The two columns of a totals table: the label and its amount.
 const _valueColumns = '''

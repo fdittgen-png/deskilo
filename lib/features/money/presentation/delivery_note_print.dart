@@ -43,17 +43,20 @@ class DeliveryNotePrint {
       delivery,
       goods: goods,
       deliveries: deliveries,
-      source: source,
-      customer: customer,
+      heading: (
+        source: source,
+        customer: customer,
+        issuedBy: letterhead.name,
+        purchaseOrder: '',
+        letterhead: {
+          'workspace': letterhead.name,
+          'workspace_address': letterhead.address,
+        },
+      ),
       format: (
         date: DateFormat.yMMMd(locale.language).format,
         quantity: (text) => quantity.format(num.tryParse(text) ?? 0),
       ),
-      issuedBy: letterhead.name,
-      letterhead: {
-        'workspace': letterhead.name,
-        'workspace_address': letterhead.address,
-      },
     );
     final rendered = renderLetterDoc(
       context,

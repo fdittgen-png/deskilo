@@ -30,13 +30,20 @@ void main() {
     d,
     goods: goods,
     deliveries: [first, second],
-    source: 'F-2026-0042',
-    customer: (name: 'Bruno Kessler', address: '1 rue de la Paix\n75002 Paris'),
+    heading: (
+      source: 'F-2026-0042',
+      customer: (
+        name: 'Bruno Kessler',
+        address: '1 rue de la Paix\n75002 Paris',
+      ),
+      issuedBy: 'Atelier du Marché',
+      purchaseOrder: '',
+      letterhead: const {},
+    ),
     format: (
       date: (day) => '${day.day}/${day.month}/${day.year}',
       quantity: (t) => t,
     ),
-    issuedBy: 'Atelier du Marché',
   );
 
   test('the first note: what it took and what was left then', () {
