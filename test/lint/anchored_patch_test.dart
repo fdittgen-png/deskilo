@@ -33,6 +33,10 @@ const _reviewed = {
   // 79bc879977735a6a2c4066cd0f6fbc72): its logic equals the snapshot's (only comments differ), so every earlier patch is
   // carried; it adds the three session keys and the privacy refusal's DKZ01 (sentence kept); probed on dev, rolled back.
   'export_my_data@1080',
+  // #3633/1081 restates export_my_data from 1080's whole body, whose base is the LIVE dev body that pair names (md5
+  // 79bc879977735a6a2c4066cd0f6fbc72 again at schema 1079: no patch since); it adds only the six keys of what a person
+  // holds (migration_share: 25 of 186 lines); probed on dev, rolled back.
+  'export_my_data@1081',
   // #4614/1071 restates counter_cash_entry_v1 from the LIVE dev body (pg_get_functiondef at schema 1067, md5
   // 42339a6f0edaa283d05524b18ec7e1f6, equal to its snapshot: 0907's text with 0999's cash reasons carried) and adds only
   // the German TSE check before the insert and a DK code for a malformed request; probed on dev, rolled back.
