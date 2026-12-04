@@ -18,6 +18,7 @@ import '../features/money/data/supabase_counter_till.dart';
 import '../features/money/data/supabase_till_drawer.dart';
 import '../features/money/data/supabase_till_journal.dart';
 import '../features/money/data/supabase_till_layouts.dart';
+import '../features/money/data/supabase_tse_connection.dart';
 import '../features/money/domain/counter_till.dart' show TillCustomer;
 import '../features/money/domain/till_drawer.dart';
 import '../features/money/providers/counter_book_providers.dart';
@@ -57,6 +58,11 @@ final Override tillTagReaderFromApp = tillTagReaderProvider.overrideWith((ref) {
   if (!on.contains(WorkspaceFeature.counterTagSales) || !on.contains(WorkspaceFeature.stockTags)) return null;
   return (onTag) => StockNfcButton(key: const ValueKey('till-nfc'), onUid: onTag);
 });
+
+/// #4369 -- the business's TSE connection, on the same server.
+final Override tseConnectionPortFromApp = tseConnectionPortProvider.overrideWith(
+  (ref) => SupabaseTseConnection(ref.watch(selectedWorkspaceClientProvider)),
+);
 
 /// #4373 -- the offline sales go to the same server.
 final Override tillOfflinePortFromApp = tillOfflinePortProvider.overrideWith(

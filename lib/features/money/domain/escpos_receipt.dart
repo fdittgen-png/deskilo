@@ -98,6 +98,7 @@ class ReceiptPrint {
     this.qr = '',
     this.note = '',
     this.customer = '',
+    this.fiscal = const [],
   });
 
   final String business;
@@ -130,6 +131,10 @@ class ReceiptPrint {
 
   /// What the QR code carries (for instance the address that shows the receipt); empty for none.
   final String qr;
+
+  /// #4369 -- what the fiscal record of the sale prints under the payment (a German TSE's values, or its outage), each a
+  /// line as the TSE returned it; empty where none is printed.
+  final List<String> fiscal;
 }
 
 const _esc = 0x1B;
@@ -169,6 +174,10 @@ Uint8List encodeReceipt(ReceiptPrint receipt, EscposProfile profile) {
   }
   if (receipt.change.isNotEmpty) out.pair(receipt.changeLabel, receipt.change, cols);
   if (receipt.note.isNotEmpty) out.line('\n${receipt.note}');
+  if (receipt.fiscal.isNotEmpty) out.line('');
+  for (final f in receipt.fiscal) {
+    out.line(f);
+  }
   if (receipt.footer.isNotEmpty || receipt.qr.isNotEmpty) out.align(1);
   if (receipt.footer.isNotEmpty) out.line('\n${receipt.footer}');
   if (receipt.qr.isNotEmpty) out.qr(receipt.qr);

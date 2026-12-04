@@ -633,6 +633,8 @@ I dati anagrafici sono gli elenchi con cui è configurata l’attività e che i 
 
 **Ubicazioni**, dove si conservano le merci, e **Casse**: le casse al banco, ciascuna con la disposizione dei suoi tasti, e **Dispositivi**: i terminali di cassa, ciascuno collegato tramite il codice QR o il codice (vedi [Dispositivi](help:user.workspace.settings.devices)).
 
+**Sale delle sessioni**: vedi [Sale delle sessioni](help:user.sessions.rooms).
+
 <!-- anchor: user.workspace.master-data.partners -->
 #### Partner commerciali
 
@@ -643,7 +645,55 @@ I dati anagrafici sono gli elenchi con cui è configurata l’attività e che i 
 
 **Sedi**: gli indirizzi dell’attività e i piani di ciascuno.
 
+**Professionisti**: vedi [Professionisti](help:user.sessions.practitioners).
+
 **Politiche di conservazione** e **Archivi di dati**, quando l’attività tiene i propri registri della privacy (vedi [Registri della privacy](help:user.workspace.settings.privacy-records)).
+
+<!-- anchor: user.sessions.rooms -->
+### Sale delle sessioni
+
+**Destinatari:** Amministratore · Proprietario
+
+Tiene le sale in cui si svolgono le sessioni: il loro tipo e quante persone accoglie ciascuna.
+
+**Passaggi**
+
+1. Apra **Dati anagrafici** e tocchi **Sale delle sessioni**.
+2. Tocchi **Aggiungi una sala**, dia alla sala un nome, il suo **Tipo di sala** e la sua **Capienza**, e salvi.
+
+**Da sapere**
+
+- La scheda compare quando la funzione **Lezioni e appuntamenti** è attiva e può gestire i servizi.
+- Due sale in uso non hanno mai lo stesso nome. Una sala non si elimina mai: la ritiri e la ripristini dall'elenco delle ritirate.
+- Il **Tipo di sala** si confronta con il tipo di sala che un servizio richiede; lo lasci vuoto per qualsiasi tipo.
+
+**Vedi anche:** [Professionisti](help:user.sessions.practitioners)
+
+<!-- anchor: user.sessions.practitioners -->
+### Professionisti
+
+**Destinatari:** Amministratore · Proprietario
+
+Tiene chi svolge le sessioni, i servizi di ciascuno e quando lavora.
+
+**Passaggi**
+
+1. Apra **Dati anagrafici** e tocchi **Professionisti**.
+2. Tocchi **Aggiungi un professionista**, compili **Nome mostrato** e **Qualche riga di presentazione**, e scelga i **Servizi offerti**.
+3. Aggiunga orari ed eccezioni (sotto) e salvi.
+
+**Da sapere**
+
+- Si possono scegliere solo servizi offerti come sessione: se non ce ne sono, la scheda lo dice.
+- La pagina pubblica mostra un professionista solo dopo che ha acconsentito lui stesso; cambiare il nome o le righe lo richiede di nuovo.
+- Un professionista non si elimina mai: lo ritiri e lo ripristini dall'elenco dei ritirati.
+
+<!-- anchor: user.sessions.practitioners.hours -->
+#### Orari ed eccezioni
+
+**Orari settimanali**: ogni riga è un giorno con un inizio e una fine; **Aggiungi orari** aggiunge il giorno seguente con la giornata lavorativa dell'attività. **Eccezioni**: una data con un inizio e una fine, e **Lavora in questi orari** attivo per ore in più o spento per ore non lavorate. Due righe dello stesso giorno possono toccarsi (9:00–12:00 e 12:00–14:00) ma mai sovrapporsi; un'eccezione ha bisogno della sua data. Una riga che viola una regola lo dice sotto di sé, e nulla si salva prima della correzione.
+
+**Vedi anche:** [Sale delle sessioni](help:user.sessions.rooms) · [Offerto come sessione](help:user.money.services.session)
 
 <!-- anchor: user.workspace.settings.privacy-records -->
 ### Registri della privacy

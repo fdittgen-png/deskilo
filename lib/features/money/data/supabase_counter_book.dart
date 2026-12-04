@@ -3,8 +3,9 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/data/paged_fetch.dart';
 import '../../../core/trace/trace_logger.dart';
+import '../../../core/trace/tse_refusal.dart';
 import '../domain/counter_book.dart';
-import 'supabase_counter_till.dart' show counterReceiptsTable;
+import 'supabase_counter_till.dart' show counterReceiptsTable, tseFunction;
 import 'supabase_till_drawer.dart' show counterTillSessionsTable;
 
 /// #4185 -- the counter's book behind the port: the receipts, their lines, tenders and refunds are read under their
@@ -180,15 +181,32 @@ class SupabaseCounterBook implements CounterBookPort {
     }
   }
 
+  /// #4611 -- the correction; a German one the TSE has not signed yet is signed once (`counter-tse-de`) and made once
+  /// more with the same request. Still unsigned, the second refusal is the answer: never a loop.
   @override
   Future<String> correct(String workspaceId, {required String requestId, required String originalId, required List<CounterBookQuantity> lines, required String reason}) async {
-    final out = await _call('counter_receipt_correct_v1', {
-      'p_workspace_id': workspaceId,
-      'p_request_id': requestId,
-      'p_original_id': originalId,
-      'p_body': {'lines': [for (final l in lines) l.toJson()], 'reason': reason},
-    });
+    final body = {'lines': [for (final l in lines) l.toJson()], 'reason': reason};
+    final params = {'p_workspace_id': workspaceId, 'p_request_id': requestId, 'p_original_id': originalId, 'p_body': body};
+    Object? out;
+    try {
+      out = await _call('counter_receipt_correct_v1', params);
+    } on Object catch (e, st) {
+      if (!isTseUnsigned(e)) Error.throwWithStackTrace(e, st);
+      await _signAtTse(workspaceId, {'request_id': requestId, 'original_id': originalId, 'body': body});
+      out = await _call('counter_receipt_correct_v1', params);
+    }
     return '${(out as Map)['number'] ?? ''}';
+  }
+
+  /// #4611 -- the correction signed by the business's TSE, by the cashier's own session: what the TSE answered is
+  /// recorded by the server, signed or failed (the outage procedure); a call that fails is logged and the correction says
+  /// the rest.
+  Future<void> _signAtTse(String workspaceId, Map<String, Object?> correction) async {
+    try {
+      await _client.functions.invoke(tseFunction, body: {'workspace_id': workspaceId, 'correction': correction});
+    } on Object catch (e, stack) {
+      TraceLogger.instance.warn('money', 'the TSE was not asked to sign the correction', error: e, stackTrace: stack);
+    }
   }
 
   @override

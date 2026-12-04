@@ -437,6 +437,10 @@ const List<ExportSource> workspaceExportSources = [
   ExportSource.everyColumn('stock_lots'),
   ExportSource.everyColumn('stock_movements'),
   ExportSource.everyColumn('stock_balances'),
+  // #4561 — the deliveries that took goods out, their lines and the movements each line took.
+  ExportSource.everyColumn('goods_deliveries'),
+  ExportSource.everyColumn('goods_delivery_lines'),
+  ExportSource.everyColumn('goods_delivery_movements'),
   ExportSource.everyColumn('outgoing_payments'),
   ExportSource.everyColumn('expense_schedules'),
   ExportSource.everyColumn('expense_occurrences'),

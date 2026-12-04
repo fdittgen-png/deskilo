@@ -4,6 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/data/paged_fetch.dart';
 import '../../../core/trace/trace_logger.dart';
+import '../../../core/trace/tse_refusal.dart';
 import '../domain/counter_receipt_document.dart';
 import '../domain/counter_till.dart';
 
@@ -12,6 +13,9 @@ import '../domain/counter_till.dart';
 /// A refusal is thrown as the server sent it (`knownRefusalText` reads its code); an answer of the wrong shape throws.
 /// The table of the counter's receipts, read by this file and by the counter's book.
 const String counterReceiptsTable = 'counter_receipts';
+
+/// #4369 -- the edge function that signs a German sale, or a correction (#4611), at the business's TSE.
+const String tseFunction = 'counter-tse-de';
 
 class SupabaseCounterTill implements TillPort, TillCopyPort, TillLotsPort, TillStockPort, TillDiscountApprovalPort {
   SupabaseCounterTill(this._client);
@@ -113,15 +117,40 @@ class SupabaseCounterTill implements TillPort, TillCopyPort, TillLotsPort, TillS
         'p_body': {'lines': [for (final l in lines) l.toJson()], ...header.toJson()},
       }));
 
+  /// #4369 -- the finalize; a German sale the TSE has not signed yet is signed once (`counter-tse-de`) and finalized
+  /// once more. Still unsigned, the second refusal is the answer: never a loop.
   @override
-  Future<TillSold> finalize(String workspaceId, {required String requestId, required String receiptId, required int expectedRevision, required List<TillTender> tenders}) async =>
-      TillSold.fromJson(await _call('counter_receipt_finalize_v1', {
-        'p_workspace_id': workspaceId,
-        'p_request_id': requestId,
-        'p_receipt_id': receiptId,
-        'p_expected_revision': expectedRevision,
-        'p_tenders': [for (final t in tenders) t.toJson()],
-      }));
+  Future<TillSold> finalize(String workspaceId, {required String requestId, required String receiptId, required int expectedRevision, required List<TillTender> tenders}) async {
+    final params = {
+      'p_workspace_id': workspaceId,
+      'p_request_id': requestId,
+      'p_receipt_id': receiptId,
+      'p_expected_revision': expectedRevision,
+      'p_tenders': [for (final t in tenders) t.toJson()],
+    };
+    try {
+      return TillSold.fromJson(await _call('counter_receipt_finalize_v1', params));
+    } on Object catch (e, st) {
+      if (!isTseUnsigned(e)) Error.throwWithStackTrace(e, st);
+    }
+    await _signAtTse(workspaceId, receiptId, expectedRevision, tenders);
+    return TillSold.fromJson(await _call('counter_receipt_finalize_v1', params));
+  }
+
+  /// #4369 -- the sale signed by the business's TSE, by the cashier's own session: what the TSE answered is recorded by
+  /// the server, signed or failed (the outage procedure); a call that fails is logged and the finalize says the rest.
+  Future<void> _signAtTse(String workspaceId, String receiptId, int revision, List<TillTender> tenders) async {
+    try {
+      await _client.functions.invoke(tseFunction, body: {
+        'workspace_id': workspaceId,
+        'receipt_id': receiptId,
+        'revision': revision,
+        'tenders': [for (final t in tenders) {'kind': t.kind, 'amount_minor': t.amountMinor}],
+      });
+    } on Object catch (e, stack) {
+      TraceLogger.instance.warn('money', 'the TSE was not asked to sign the sale', error: e, stackTrace: stack);
+    }
+  }
 
   @override
   Future<TillCardAsked> requestCard(String workspaceId, {required String requestId, required String receiptId, required int amountMinor}) async =>

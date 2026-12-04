@@ -21000,6 +21000,18 @@ abstract class AppLocalizations {
   /// **'Till sessions and day close'**
   String get featureCounterTillSessionsTitle;
 
+  /// #4369 what the feature does
+  ///
+  /// In en, this message translates to:
+  /// **'A German till has each sale signed by a cloud TSE (fiskaly SIGN DE): the owner connects the TSS under “Till drawer”, and the receipt prints what the TSE signed, or the outage.'**
+  String get featureCounterTseDeDesc;
+
+  /// #4369 the feature: the German TSE at the till
+  ///
+  /// In en, this message translates to:
+  /// **'TSE at the till (Germany)'**
+  String get featureCounterTseDeTitle;
+
   /// #2454 feature availability by country
   ///
   /// In en, this message translates to:
@@ -21341,6 +21353,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Help hints'**
   String get featureFormHelpHintsTitle;
+
+  /// #4561 the goods delivery feature: what it does
+  ///
+  /// In en, this message translates to:
+  /// **'An invoice can be issued before its goods leave: goods leave on a delivery of their own, a delivery may take part of a line, and goods delivered from an accepted quote are not taken out again by its invoice. Off, goods leave when their invoice is issued.'**
+  String get featureGoodsDeliveryDesc;
+
+  /// #4561 the goods delivery feature: its title
+  ///
+  /// In en, this message translates to:
+  /// **'Goods deliveries'**
+  String get featureGoodsDeliveryTitle;
 
   /// #1835 guest participation: the feature's description
   ///
@@ -54996,6 +55020,90 @@ abstract class AppLocalizations {
   /// **'A capacity from 1 to {max}.'**
   String servicesUsualCapacityRange(String max);
 
+  /// #3630 a practitioner's weekly hours and exceptions: sessionHoursAdd
+  ///
+  /// In en, this message translates to:
+  /// **'Add hours'**
+  String get sessionHoursAdd;
+
+  /// #3630 a practitioner's weekly hours and exceptions: sessionHoursDateRequired
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the date.'**
+  String get sessionHoursDateRequired;
+
+  /// #3630 a practitioner's weekly hours and exceptions: sessionHoursEndNotAfterStart
+  ///
+  /// In en, this message translates to:
+  /// **'The end comes after the start.'**
+  String get sessionHoursEndNotAfterStart;
+
+  /// #3630 a practitioner's weekly hours and exceptions: sessionHoursExceptionAdd
+  ///
+  /// In en, this message translates to:
+  /// **'Add an exception'**
+  String get sessionHoursExceptionAdd;
+
+  /// #3630 a practitioner's weekly hours and exceptions: sessionHoursExceptionDate
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get sessionHoursExceptionDate;
+
+  /// #3630 a practitioner's weekly hours and exceptions: sessionHoursExceptionWorks
+  ///
+  /// In en, this message translates to:
+  /// **'Works in these hours'**
+  String get sessionHoursExceptionWorks;
+
+  /// #3630 a practitioner's weekly hours and exceptions: sessionHoursExceptions
+  ///
+  /// In en, this message translates to:
+  /// **'Exceptions'**
+  String get sessionHoursExceptions;
+
+  /// #3630 a practitioner's weekly hours and exceptions: sessionHoursFrom
+  ///
+  /// In en, this message translates to:
+  /// **'From {time}'**
+  String sessionHoursFrom(String time);
+
+  /// #3630 a practitioner's weekly hours and exceptions: sessionHoursInvalid
+  ///
+  /// In en, this message translates to:
+  /// **'Some hours need a correction.'**
+  String get sessionHoursInvalid;
+
+  /// #3630 a practitioner's weekly hours and exceptions: sessionHoursNone
+  ///
+  /// In en, this message translates to:
+  /// **'No weekly hours yet.'**
+  String get sessionHoursNone;
+
+  /// #3630 a practitioner's weekly hours and exceptions: sessionHoursOverlap
+  ///
+  /// In en, this message translates to:
+  /// **'These hours meet other hours of the same day.'**
+  String get sessionHoursOverlap;
+
+  /// #3630 a practitioner's weekly hours and exceptions: sessionHoursTo
+  ///
+  /// In en, this message translates to:
+  /// **'To {time}'**
+  String sessionHoursTo(String time);
+
+  /// #3630 a practitioner's weekly hours and exceptions: sessionHoursWeekday
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get sessionHoursWeekday;
+
+  /// #3630 a practitioner's weekly hours and exceptions: sessionHoursWeekly
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly hours'**
+  String get sessionHoursWeekly;
+
   /// #3630 the rooms and practitioners editors: sessionNameRequired
   ///
   /// In en, this message translates to:
@@ -72580,6 +72688,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Piece {code}'**
   String tillTrackPiece(String code);
+
+  /// #4369 the owner's TSE connection sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Admin PIN of the TSS'**
+  String get tillTseAdminPin;
+
+  /// #4369 the owner's TSE connection sheet
+  ///
+  /// In en, this message translates to:
+  /// **'API key'**
+  String get tillTseApiKey;
+
+  /// #4369 the owner's TSE connection sheet
+  ///
+  /// In en, this message translates to:
+  /// **'API secret'**
+  String get tillTseApiSecret;
+
+  /// #4369 a German receipt's TSE line, printed as the TSE returned the value
+  ///
+  /// In en, this message translates to:
+  /// **'Till serial: {serial}'**
+  String tillTseClient(String serial);
+
+  /// #4369 the owner's TSE connection sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Connect the TSE'**
+  String get tillTseConnect;
+
+  /// #4369 the owner's TSE connection sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Connected: {clients, plural, one{{clients} till signing} other{{clients} tills signing}}, {outages, plural, one{{outages} TSE outage open} other{{outages} TSE outages open}}.'**
+  String tillTseConnected(int clients, int outages);
+
+  /// #4369 the owner's TSE connection sheet
+  ///
+  /// In en, this message translates to:
+  /// **'TSE (Germany)'**
+  String get tillTseConnectionTitle;
+
+  /// #4369 a German receipt's TSE line, printed as the TSE returned the value
+  ///
+  /// In en, this message translates to:
+  /// **'Signature counter: {counter}'**
+  String tillTseCounter(String counter);
+
+  /// #4369 a German receipt's TSE line, printed as the TSE returned the value
+  ///
+  /// In en, this message translates to:
+  /// **'End: {time}'**
+  String tillTseEnd(String time);
+
+  /// #4369 a German receipt's TSE line, printed as the TSE returned the value
+  ///
+  /// In en, this message translates to:
+  /// **'TSE failure: this receipt is not signed by the TSE'**
+  String get tillTseFailed;
+
+  /// #4369 the owner's TSE connection sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Live'**
+  String get tillTseLive;
+
+  /// #4369 the owner's TSE connection sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Not connected: in Germany a sale is final once a TSE signs it.'**
+  String get tillTseNotConnected;
+
+  /// #4369 the owner's TSE connection sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Only the owner connects the TSE.'**
+  String get tillTseOwnerOnly;
+
+  /// #4369 the owner's TSE connection sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Enter it once: it is kept on the server and never shown again.'**
+  String get tillTseSecretMissing;
+
+  /// #4369 the owner's TSE connection sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Set. Leave it empty to keep it.'**
+  String get tillTseSecretSet;
+
+  /// #4369 a German receipt's TSE line, printed as the TSE returned the value
+  ///
+  /// In en, this message translates to:
+  /// **'TSE serial: {serial}'**
+  String tillTseSerial(String serial);
+
+  /// #4369 a German receipt's TSE line, printed as the TSE returned the value
+  ///
+  /// In en, this message translates to:
+  /// **'Signature: {signature}'**
+  String tillTseSignature(String signature);
+
+  /// #4369 a German receipt's TSE line, printed as the TSE returned the value
+  ///
+  /// In en, this message translates to:
+  /// **'Start: {time}'**
+  String tillTseStart(String time);
+
+  /// #4369 the owner's TSE connection sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Test'**
+  String get tillTseTest;
+
+  /// #4369 a German receipt's TSE line: the transaction number, a reference printed as the TSE returned it
+  ///
+  /// In en, this message translates to:
+  /// **'TSE transaction: {number}'**
+  String tillTseTransaction(String number);
+
+  /// #4369 the owner's TSE connection sheet
+  ///
+  /// In en, this message translates to:
+  /// **'TSS ID'**
+  String get tillTseTssId;
+
+  /// #4369 the owner's TSE connection sheet
+  ///
+  /// In en, this message translates to:
+  /// **'The TSS ID is the id fiskaly shows for the TSS (a UUID).'**
+  String get tillTseTssInvalid;
 
   /// #4574 a weighed item sold by price
   ///

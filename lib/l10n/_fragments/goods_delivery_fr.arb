@@ -1,0 +1,4 @@
+{
+  "featureGoodsDeliveryTitle": "Livraisons de marchandises",
+  "featureGoodsDeliveryDesc": "Une facture peut être émise avant que ses marchandises ne sortent : elles sortent sur une livraison qui leur est propre, une livraison peut ne prendre qu'une partie d'une ligne, et la facture d'un devis accepté ne ressort pas les marchandises déjà livrées. Désactivé, les marchandises sortent à l'émission de leur facture."
+}

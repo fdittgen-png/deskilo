@@ -3584,6 +3584,13 @@ A count that differs from the expected cash is closed only with its reason, whic
 
 **Save on A4 for the books** saves the report as a PDF on an A4 sheet, on every device and whatever the till prints on. In the Demo, the front counter's Saturday is already closed: opened with 150.00, twenty sales (nineteen in cash, one by card whose answer was lost and read back from the terminal's journal; two with beans weighed at the scale, one with a discount a supervisor approved), 12.40 of oat milk paid out for its bill, and 952.14 counted against 952.64 expected, the 0.50 missing closed with **Coin dropped**.
 
+<!-- anchor: user.money.till-drawer.tse -->
+#### TSE (Germany)
+
+In Germany a till's sale is final once a TSE (technical security system) signs it. With **TSE at the till (Germany)** on, a German business connects its cloud TSE from fiskaly SIGN DE: the till drawer offers **TSE (Germany)** to whom manages the sites, and only the owner connects it. The owner enters the **TSS ID** fiskaly shows for the TSS, chooses **Test** or **Live**, and enters the **API key**, the **API secret** and the **Admin PIN of the TSS** once: they are kept on the server and never shown again. Opened again, each says it is set; left empty it keeps the one set. Someone else who manages the sites sees whether the TSE is connected, how many tills sign and how many TSE outages are open, and is told that only the owner connects it.
+
+Each sale of a German till is then signed when it is finalized; when the till has not reached the TSE yet, it asks it once more before it refuses the sale, never in a loop. The receipt prints the TSE transaction, its start and end, the signature counter, the signature, the TSE serial and the till serial, and the TSE's QR code. When the TSE cannot be reached the sale is still final, the outage is recorded, and the receipt prints **TSE failure: this receipt is not signed by the TSE**. A correction of a German sale (a return or a void of its lines) is signed the same way, as its own transaction with the amounts it credits, negative, and its receipt prints them; with the TSE out of reach it is final with its outage. In the Demo, the Leipzig house's till is German: one mug signed by the TSE and taken back, the return signed too, and a second one sold while the TSE was out of reach.
+
 <!-- anchor: user.money.till-categories -->
 ### Group the till's keys in categories
 
@@ -4573,6 +4580,8 @@ Master data is the lists your business is set up with and that its pickers read:
 
 **Places**, where the goods are kept, and **Tills**: the tills at the counter, each with its key layout, and **Devices**: the till boards, each connected by its QR code or its code (see [Devices](#devices)).
 
+**Session rooms**: see [Session rooms](#session-rooms).
+
 <!-- anchor: user.workspace.master-data.partners -->
 #### Partners
 
@@ -4583,7 +4592,55 @@ Master data is the lists your business is set up with and that its pickers read:
 
 **Sites**: the business's addresses and the levels at each.
 
+**Practitioners**: see [Practitioners](#practitioners).
+
 **Retention policies** and **Data stores**, when the business keeps its privacy records (see [Privacy records](#privacy-records)).
+
+<!-- anchor: user.sessions.rooms -->
+### Session rooms
+
+**Audience:** Administrator · Owner
+
+You keep the rooms your sessions are given in: their kind and how many people each holds.
+
+**Steps**
+
+1. Open **Master data** and tap **Session rooms**.
+2. Tap **Add a room**, give the room a name, its **Kind of room** and its **Capacity**, and save.
+
+**Good to know**
+
+- The card shows when the **Classes and appointments** feature is on and you may manage the services.
+- Two rooms in use never share a name. A room is never deleted: retire it, and bring it back from the retired list.
+- **Kind of room** is matched with the kind of room a service asks for; leave it empty for any kind.
+
+**See also:** [Practitioners](#practitioners)
+
+<!-- anchor: user.sessions.practitioners -->
+### Practitioners
+
+**Audience:** Administrator · Owner
+
+You keep who gives your sessions, the services each one gives, and when they work.
+
+**Steps**
+
+1. Open **Master data** and tap **Practitioners**.
+2. Tap **Add a practitioner**, fill in **Name shown** and **A few lines about them**, and choose the **Services they give**.
+3. Add their hours and exceptions (below), and save.
+
+**Good to know**
+
+- Only services offered as a session can be chosen: with none, the sheet says so.
+- The public page shows a practitioner only once they agreed to it themselves; changing the name or the lines asks again.
+- A practitioner is never deleted: retire them, and bring them back from the retired list.
+
+<!-- anchor: user.sessions.practitioners.hours -->
+#### Hours and exceptions
+
+**Weekly hours**: each line is a day with a start and an end; **Add hours** adds the next day over the business's working day. **Exceptions**: a date with a start and an end, and **Works in these hours** switched on for extra hours or off for hours not worked. Two lines of one day may touch (9:00–12:00 and 12:00–14:00) but never overlap; an exception needs its date. A line that breaks a rule says so under it, and nothing is saved until it is corrected.
+
+**See also:** [Session rooms](#session-rooms) · [Offered as a session](#offered-as-a-session)
 
 <!-- anchor: user.workspace.settings.privacy-records -->
 ### Privacy records
@@ -5811,6 +5868,11 @@ Where the VAT on this service is due. **Connected with the premises**, the defau
 #### Active
 
 When editing a service, the **Active** switch decides whether it can still be sold. Switch it off for something discontinued; the list greys it and writes **Inactive**.
+
+<!-- anchor: user.money.services.session -->
+#### Offered as a session
+
+With the **Classes and appointments** feature on, **Offered as** says whether the service is **A class**, **An appointment** or **A course**, or **Not a session**. A session has a duration, and **Usual capacity** is between 1 and 1000. **Level**, **Kind of room** and **Given online** are optional. A way of offering this version does not know shows as **Offered in another way** and is kept as it is.
 
 <!-- anchor: user.money.accessories -->
 ### Accessories

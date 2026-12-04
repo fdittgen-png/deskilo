@@ -39,7 +39,11 @@ void main() {
     final ws = DemoFixture.build().workspaces.workspaces.singleWhere(
       (w) => w.id == demoSecondSpaceId,
     );
-    expect(ws.featureFlags, defaultFeatureFlagsForNewWorkspace());
+    // #4369 -- and the German TSE at its till with its chain: the organisation's one German house performs its scenario
+    expect(ws.featureFlags, {
+      ...defaultFeatureFlagsForNewWorkspace(),
+      for (final f in [WorkspaceFeature.counterTseDe, ...requirementChain(WorkspaceFeature.counterTseDe)]) f.dbKey: true,
+    });
     final on = effectiveFeatures(
       resolveEnabledFeatures(ws.featureFlags),
       country: 'DE',

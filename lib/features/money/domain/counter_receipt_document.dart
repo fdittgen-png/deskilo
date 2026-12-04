@@ -10,6 +10,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 
 import '../../../core/failure/app_failure.dart' show TypedRefusal;
 
+import 'counter_receipt_tse.dart';
 import 'counter_till.dart';
 
 /// The frozen document is not one this reader knows: another version, or a version 1 missing what it must carry.
@@ -172,6 +173,7 @@ class CounterReceiptDocument {
     this.corrects,
     this.note = '',
     this.customerId,
+    this.tse,
   });
 
   /// The one version this reader reads.
@@ -200,6 +202,9 @@ class CounterReceiptDocument {
 
   /// #4583 -- the member the sale was made to (the document's `financial_subject_id`); null for a sale to nobody named.
   final String? customerId;
+
+  /// #4369 -- what the TSE signed for a German sale, or its outage; null where no TSE signs.
+  final CounterReceiptTse? tse;
 
   /// Reads [frozen]: version 1, or [CounterReceiptUnreadable]. Keys a later version adds are not read. [note] is the
   /// customer's note the receipt keeps beside its document.
@@ -238,6 +243,7 @@ class CounterReceiptDocument {
             ),
       note: note,
       customerId: r.textOrAbsent('financial_subject_id'),
+      tse: CounterReceiptTse.read(r.objectOrAbsent('tse').json),
     );
   }
 

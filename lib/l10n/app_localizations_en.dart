@@ -12985,6 +12985,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get featureCounterTillSessionsTitle => 'Till sessions and day close';
 
   @override
+  String get featureCounterTseDeDesc =>
+      'A German till has each sale signed by a cloud TSE (fiskaly SIGN DE): the owner connects the TSS under “Till drawer”, and the receipt prints what the TSE signed, or the outage.';
+
+  @override
+  String get featureCounterTseDeTitle => 'TSE at the till (Germany)';
+
+  @override
   String get featureCountriesEuName => 'the European Union';
 
   @override
@@ -13184,6 +13191,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get featureFormHelpHintsTitle => 'Help hints';
+
+  @override
+  String get featureGoodsDeliveryDesc =>
+      'An invoice can be issued before its goods leave: goods leave on a delivery of their own, a delivery may take part of a line, and goods delivered from an accepted quote are not taken out again by its invoice. Off, goods leave when their invoice is issued.';
+
+  @override
+  String get featureGoodsDeliveryTitle => 'Goods deliveries';
 
   @override
   String get featureGuestParticipationDesc =>
@@ -34370,6 +34384,53 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get sessionHoursAdd => 'Add hours';
+
+  @override
+  String get sessionHoursDateRequired => 'Choose the date.';
+
+  @override
+  String get sessionHoursEndNotAfterStart => 'The end comes after the start.';
+
+  @override
+  String get sessionHoursExceptionAdd => 'Add an exception';
+
+  @override
+  String get sessionHoursExceptionDate => 'Date';
+
+  @override
+  String get sessionHoursExceptionWorks => 'Works in these hours';
+
+  @override
+  String get sessionHoursExceptions => 'Exceptions';
+
+  @override
+  String sessionHoursFrom(String time) {
+    return 'From $time';
+  }
+
+  @override
+  String get sessionHoursInvalid => 'Some hours need a correction.';
+
+  @override
+  String get sessionHoursNone => 'No weekly hours yet.';
+
+  @override
+  String get sessionHoursOverlap =>
+      'These hours meet other hours of the same day.';
+
+  @override
+  String sessionHoursTo(String time) {
+    return 'To $time';
+  }
+
+  @override
+  String get sessionHoursWeekday => 'Day';
+
+  @override
+  String get sessionHoursWeekly => 'Weekly hours';
+
+  @override
   String get sessionNameRequired => 'Give it a name.';
 
   @override
@@ -45160,6 +45221,104 @@ class AppLocalizationsEn extends AppLocalizations {
   String tillTrackPiece(String code) {
     return 'Piece $code';
   }
+
+  @override
+  String get tillTseAdminPin => 'Admin PIN of the TSS';
+
+  @override
+  String get tillTseApiKey => 'API key';
+
+  @override
+  String get tillTseApiSecret => 'API secret';
+
+  @override
+  String tillTseClient(String serial) {
+    return 'Till serial: $serial';
+  }
+
+  @override
+  String get tillTseConnect => 'Connect the TSE';
+
+  @override
+  String tillTseConnected(int clients, int outages) {
+    String _temp0 = intl.Intl.pluralLogic(
+      clients,
+      locale: localeName,
+      other: '$clients tills signing',
+      one: '$clients till signing',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      outages,
+      locale: localeName,
+      other: '$outages TSE outages open',
+      one: '$outages TSE outage open',
+    );
+    return 'Connected: $_temp0, $_temp1.';
+  }
+
+  @override
+  String get tillTseConnectionTitle => 'TSE (Germany)';
+
+  @override
+  String tillTseCounter(String counter) {
+    return 'Signature counter: $counter';
+  }
+
+  @override
+  String tillTseEnd(String time) {
+    return 'End: $time';
+  }
+
+  @override
+  String get tillTseFailed =>
+      'TSE failure: this receipt is not signed by the TSE';
+
+  @override
+  String get tillTseLive => 'Live';
+
+  @override
+  String get tillTseNotConnected =>
+      'Not connected: in Germany a sale is final once a TSE signs it.';
+
+  @override
+  String get tillTseOwnerOnly => 'Only the owner connects the TSE.';
+
+  @override
+  String get tillTseSecretMissing =>
+      'Enter it once: it is kept on the server and never shown again.';
+
+  @override
+  String get tillTseSecretSet => 'Set. Leave it empty to keep it.';
+
+  @override
+  String tillTseSerial(String serial) {
+    return 'TSE serial: $serial';
+  }
+
+  @override
+  String tillTseSignature(String signature) {
+    return 'Signature: $signature';
+  }
+
+  @override
+  String tillTseStart(String time) {
+    return 'Start: $time';
+  }
+
+  @override
+  String get tillTseTest => 'Test';
+
+  @override
+  String tillTseTransaction(String number) {
+    return 'TSE transaction: $number';
+  }
+
+  @override
+  String get tillTseTssId => 'TSS ID';
+
+  @override
+  String get tillTseTssInvalid =>
+      'The TSS ID is the id fiskaly shows for the TSS (a UUID).';
 
   @override
   String get tillWeighByPrice => 'By price';

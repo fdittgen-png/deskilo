@@ -107,6 +107,9 @@ class _TillDrawerRoute extends ConsumerWidget {
         printer: ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.counterReceiptPrinter),
         terminal: ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.counterEmbeddedTerminal),
       ),
+      // #4369 -- the German TSE, where the business offers it, to whom manages the sites; only the owner connects it
+      showTse: manages && ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.counterTseDe),
+      ownsTse: ref.watch(myMemberProvider).value?.isOwner ?? false,
     );
   }
 }

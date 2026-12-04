@@ -5,10 +5,19 @@ import '../../../core/codes/dk_code.dart';
 import '../../../core/data/server_error.dart';
 import '../domain/till_day.dart';
 import '../domain/till_drawer.dart';
+import '../domain/tse_connection.dart';
 
 /// #4367 -- the cash drawer's server: tills, sessions, cash entries and the count. The app wires the live one
 /// (`tillDrawerPortFromApp`); the Demo and the tests replace it.
 final tillDrawerPortProvider = Provider<TillDrawerPort>((ref) => throw UnimplementedError('the till drawer port is wired by the app'));
+
+/// #4369 -- the business's TSE connection: wired by the app (`tseConnectionPortFromApp`); the Demo and the tests replace it.
+final tseConnectionPortProvider = Provider<TseConnectionPort>((ref) => throw UnimplementedError('the TSE connection port is wired by the app'));
+
+/// #4369 -- the connection as the server tells it.
+final tseStatusProvider = FutureProvider.autoDispose.family<TseStatus, String>(
+  (ref, workspaceId) => ref.watch(tseConnectionPortProvider).status(workspaceId),
+);
 
 /// #4367 -- the tills of the business with the session open on each, read again when a screen opens or an act changes them.
 final tillDrawerProvider = FutureProvider.autoDispose.family<List<DrawerTill>, String>(

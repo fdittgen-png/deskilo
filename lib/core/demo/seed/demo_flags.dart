@@ -31,9 +31,15 @@ const Map<WorkspaceFeature, String> demoFeaturesLeftOff = {
   WorkspaceFeature.stockTagReads:
       '#4364: the server side is delivered first; its Demo scenario arrives with the screens, '
       'which turn the feature on and add it',
+  WorkspaceFeature.goodsDelivery:
+      '#4561: the server side is delivered first; its Demo scenario arrives with the delivery screens, '
+      'which turn the feature on and add it; until then the Demo\'s goods leave at issue',
   WorkspaceFeature.mtdSubmission:
       'UK only: off in the head, on in the London house (ws-3), where its '
       'scenario is performed (#4009); left off in the other houses',
+  WorkspaceFeature.counterTseDe:
+      'Germany only: off in the head (FR), on in the Leipzig house (ws-2), '
+      'where its scenario is performed (#4369); left off in the other houses',
   WorkspaceFeature.recordingPrivacy:
       'recording privacy is the mode itself, not a switch beside it: on, '
       'every name the Demo prints is replaced by an invented one from the '
@@ -59,6 +65,15 @@ final Map<String, Object?> demoOtherSpacesFeatureFlags = {
   WorkspaceFeature.webMcp.dbKey: false,
 };
 
-/// ws-2: exactly what a space created today is given.
-final Map<String, bool> demoSecondSpaceFeatureFlags =
-    defaultFeatureFlagsForNewWorkspace();
+/// #4369 -- whether the Demo gives a till in [country] its TSE: where the feature's countries offer it.
+bool demoTseOffered(String? country) {
+  final where = featureManifest[WorkspaceFeature.counterTseDe]?.availableIn;
+  return where != null && (country ?? '').trim().isNotEmpty && featureAvailableIn(where, country);
+}
+
+/// ws-2: exactly what a space created today is given, and the German TSE at its till with what that needs (#4369): the
+/// organisation's one house in Germany, where the TSE's scenario is performed.
+final Map<String, bool> demoSecondSpaceFeatureFlags = {
+  ...defaultFeatureFlagsForNewWorkspace(),
+  for (final f in [WorkspaceFeature.counterTseDe, ...requirementChain(WorkspaceFeature.counterTseDe)]) f.dbKey: true,
+};

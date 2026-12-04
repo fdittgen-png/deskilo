@@ -63,8 +63,8 @@ select is((select count(*)::int from public.counter_country_operations), 32, 'th
 select is((select string_agg(country_code, ',' order by country_code) from (select distinct country_code from public.counter_country_operations where outcome = 'supported') s), 'DE,ES,FR',
   'only FR, DE and ES have a supported operation: Italy has none');
 select is((select string_agg(country_code || ':' || operation || ':' || adapter, ',' order by operation, country_code) from public.counter_country_operations where outcome = 'supported' and regime <> 'none'),
-  'FR:correct_receipt:isca_fr_v1,DE:issue_receipt:fiskaly_sign_de_v2,FR:issue_receipt:isca_fr_v1,DE:reconcile_tender:fiskaly_sign_de_v2,FR:reconcile_tender:isca_fr_v1,DE:sign_fiscal:fiskaly_sign_de_v2',
-  'under a declared fiscal register only an adapter that signs or chains serves: Germany''s cloud TSE (1067) and France''s journal (#4371), nothing else');
+  'DE:correct_receipt:fiskaly_sign_de_v2,FR:correct_receipt:isca_fr_v1,DE:issue_receipt:fiskaly_sign_de_v2,FR:issue_receipt:isca_fr_v1,DE:reconcile_tender:fiskaly_sign_de_v2,FR:reconcile_tender:isca_fr_v1,DE:sign_fiscal:fiskaly_sign_de_v2',
+  'under a declared fiscal register only an adapter that signs or chains serves: Germany''s cloud TSE (1067; its corrections 1070) and France''s journal (#4371), nothing else');
 select is((select count(*)::int from public.counter_country_operations where outcome = 'supported' and (adapter is null or evidence = '')), 0, 'a supported row names its adapter and its evidence');
 select is((select count(*)::int from public.counter_country_operations where confirmed), 0, 'no row claims a confirmation no tax professional gave');
 

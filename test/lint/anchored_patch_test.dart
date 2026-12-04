@@ -29,6 +29,22 @@ import 'lint_sources.dart';
 /// `function` re-created after being patched, each verified by hand.
 /// Recorded as `function@recreating-migration`.
 const _reviewed = {
+  // #4611/1070 restates counter_receipt_correct_v1 from the LIVE dev body (pg_get_functiondef at schema 1067, md5
+  // 181ef537604f6752554c59fef509a010, equal to its snapshot: 0894's text with 0973's returned-deposit negation carried) and
+  // adds only the German TSE check before the insert and a DK code for a malformed request; probed on dev, rolled back.
+  'counter_receipt_correct_v1@1070',
+  // #4561/1068 restates standalone_invoice_goods_post from the LIVE dev body (pg_get_functiondef at schema 1066, md5
+  // 01b4fa5ada72eb66a8b868ffef484419: 0942's text with 0945's track freeze and 0983's sale place carried) and adds only
+  // the goodsDelivery skip after the goods_off refusal. The predicted snapshot differs from the live body by those four
+  // lines only; the migration ran on dev with 1067, rolled back.
+  'standalone_invoice_goods_post@1068',
+  // #4561/1068 restates stock_apply_lines from the LIVE dev body (pg_get_functiondef at schema 1066, md5
+  // f3bd637701b075bd3a82dc966412b15f: 0847's text with its seven anchored patches carried) and adds only a delivery as a
+  // sale's document, counted only when the delivery command set `deskilo.delivery_links` and the delivery exists in the
+  // space (pgTAP 670 shows stock_move_v1 refused with one); its two catch-all handlers now name the four piece refusals they
+  // rewrite (DKG22/23/25/26), the same behaviour. The predicted snapshot differs from the live body by those lines only;
+  // pgTAP 670 and the stock suites ran on dev with it, rolled back.
+  'stock_apply_lines@1068',
   // #4522/1062 restates invoice_legal_snapshot from the LIVE dev body (pg_get_functiondef at schema 1059, md5
   // c29dbdeda64fbd531bcdcdeaffec1d3c, line for line 0794's text, so every rule an earlier patch carried into 0794 is in it)
   // and adds only the payment-term profile in force as `terms`. pgTAP 665 green on dev with 1062 (9 of 9), rolled back; the
@@ -378,7 +394,6 @@ const _overPatchCeiling = <String, int>{
   'save_stock_item_v1': 8,
   'set_role_permissions': 3,
   'settle_invoices': 3,
-  'stock_apply_lines': 7,
   'stock_put_away_apply': 4,
   'stock_record': 3,
   'sweep_billing_invoices': 3,

@@ -1632,6 +1632,12 @@
       "capabilities": []
     },
     {
+      "key": "counterTseDe",
+      "maturity": "beta",
+      "lifecycle": "active",
+      "capabilities": []
+    },
+    {
       "key": "customFields",
       "maturity": "beta",
       "lifecycle": "active",
@@ -1771,6 +1777,12 @@
     },
     {
       "key": "formHelpHints",
+      "maturity": "beta",
+      "lifecycle": "active",
+      "capabilities": []
+    },
+    {
+      "key": "goodsDelivery",
       "maturity": "beta",
       "lifecycle": "active",
       "capabilities": []

@@ -3,11 +3,13 @@
 // #4369 (CS7, slice 2) -- a German till sale signed by its cloud TSE before the finalize.
 //
 //   POST { workspace_id, receipt_id, revision, tenders }   + the cashier's bearer
+//   POST { workspace_id, correction: { request_id, original_id, body } }   (#4611: a correction, signed like a sale)
 //
 // 1. The cashier asks, with their own access token, for the sale's transaction (`counter_tse_begin_v1`, 1068): the
 //    database checks their right, the draft at this revision, the business's connection, and that the tenders pay the
 //    sale; it makes the transaction once and says what to sign. A transaction signed or failed already is answered as
-//    it is, and nothing reaches the TSE.
+//    it is, and nothing reaches the TSE. A correction's transaction is asked the same way
+//    (`counter_tse_correction_begin_v1`, 1070): the database computes what the correction credits and signs that.
 // 2. The service role reads the business's secrets (`counter_tse_credentials_resolved`): they never leave this
 //    function, and no log line names them.
 // 3. fiskaly: the access token; the till's client registered once (admin PIN) and kept (`counter_tse_client_v1`); the
@@ -61,6 +63,35 @@ function refusal(code: string, status: number, detail?: unknown): Response {
   return ok({ error: code, ...(detail === undefined ? {} : { detail }) }, status);
 }
 
+/** What the cashier asks to begin: a sale's transaction, or a correction's (#4611); null for a body that is neither. */
+function beginCall(
+  ws: string,
+  body: { receipt_id?: unknown; revision?: unknown; tenders?: unknown; correction?: unknown },
+): { fn: string; args: Record<string, unknown> } | null {
+  const c = body.correction;
+  if (c !== undefined) {
+    if (typeof c !== "object" || c === null) return null;
+    const { request_id, original_id, body: lines } = c as Record<string, unknown>;
+    if (typeof request_id !== "string" || !UUID.test(request_id) || typeof original_id !== "string" ||
+        !UUID.test(original_id) || typeof lines !== "object" || lines === null || Array.isArray(lines)) {
+      return null;
+    }
+    return {
+      fn: "counter_tse_correction_begin_v1",
+      args: { p_workspace_id: ws, p_request_id: request_id, p_original_id: original_id, p_body: lines },
+    };
+  }
+  const receipt = body.receipt_id, revision = body.revision;
+  if (typeof receipt !== "string" || !UUID.test(receipt) || typeof revision !== "number" ||
+      !Number.isInteger(revision) || revision < 1 || !Array.isArray(body.tenders)) {
+    return null;
+  }
+  return {
+    fn: "counter_tse_begin_v1",
+    args: { p_workspace_id: ws, p_receipt_id: receipt, p_expected_revision: revision, p_tenders: body.tenders },
+  };
+}
+
 export async function handle(req: Request, deps: Deps, requestId = ""): Promise<Response> {
   if (req.method === "OPTIONS") return ok({});
   if (req.method !== "POST") return refusal("method", 405);
@@ -68,25 +99,19 @@ export async function handle(req: Request, deps: Deps, requestId = ""): Promise<
   if (delegated) return delegated;
   const bearer = (req.headers.get("authorization") ?? "").replace(/^Bearer\s+/i, "");
   if (!bearer) return refusal("unauthenticated", 401);
-  let body: { workspace_id?: unknown; receipt_id?: unknown; revision?: unknown; tenders?: unknown };
+  let body: { workspace_id?: unknown; receipt_id?: unknown; revision?: unknown; tenders?: unknown; correction?: unknown };
   try {
     body = await req.json();
   } catch (_) { // handled: a body that is not JSON is refused as malformed
     return refusal("malformed", 400);
   }
-  const ws = body.workspace_id, receipt = body.receipt_id, revision = body.revision;
-  if (typeof ws !== "string" || !UUID.test(ws) || typeof receipt !== "string" || !UUID.test(receipt) ||
-      typeof revision !== "number" || !Number.isInteger(revision) || revision < 1 || !Array.isArray(body.tenders)) {
-    return refusal("malformed", 400);
-  }
+  const ws = body.workspace_id;
+  if (typeof ws !== "string" || !UUID.test(ws)) return refusal("malformed", 400);
+  const asked = beginCall(ws, body);
+  if (!asked) return refusal("malformed", 400);
 
-  // 1. the sale's transaction, asked by the cashier
-  const begun = await deps.asCashier("counter_tse_begin_v1", {
-    p_workspace_id: ws,
-    p_receipt_id: receipt,
-    p_expected_revision: revision,
-    p_tenders: body.tenders,
-  }, bearer);
+  // 1. the sale's or the correction's transaction, asked by the cashier
+  const begun = await deps.asCashier(asked.fn, asked.args, bearer);
   if (begun.status !== 200) return ok(begun.body, begun.status);
   const tx = begun.body as Begun;
   if (tx.state === "signed" || tx.state === "failed") {
