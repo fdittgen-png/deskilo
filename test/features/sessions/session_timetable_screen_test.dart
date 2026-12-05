@@ -9,7 +9,6 @@ import 'dart:async';
 
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/features/money/domain/service_item.dart';
-import 'package:deskilo/features/sessions/domain/session_resources.dart';
 import 'package:deskilo/features/sessions/domain/session_timetable.dart';
 import 'package:deskilo/features/sessions/providers/session_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';

@@ -762,6 +762,26 @@ Vous réservez une place dans les cours des deux prochaines semaines, vous inscr
 - Si la réponse n'arrive pas, **Renvoyer** est sans risque : rien n'est réservé deux fois.
 - Un cycle se réserve en entier : toutes ses séances, ou aucune.
 
+<!-- anchor: user.sessions.held -->
+### Mes cartes et abonnements
+
+**Public:** Membre · Administrateur·rice · Propriétaire
+
+Vos cartes, cours d'essai, séances à l'unité et abonnements dans l'entreprise où vous êtes : ce qu'il reste et jusqu'à quand, et vos abonnements mensuels.
+
+**Étapes**
+
+1. Ouvrez **Cours** et touchez **Mes cartes et abonnements**, ou touchez-le dans **Mes finances**.
+2. Chaque carte montre les séances restantes sur celles vendues, et le jour jusqu'auquel elle est valable ; un abonnement avec un quota montre les séances utilisées cette semaine ou ce mois-ci.
+3. Sous **Abonnements mensuels**, chacun montre son prix par mois, le prochain mois facturé, et le jour où une suspension, une résiliation ou une fin prend effet.
+
+**Bon à savoir**
+
+- Ce que vous détenez garde les conditions de sa vente : un changement ultérieur du produit n'y change rien.
+- Une carte vendue et pas encore payée affiche **En attente de son paiement** ; elle paie une séance une fois son paiement réglé.
+- Des dates de gel repoussent la fin d'une carte d'autant de jours ; une séance à ces dates n'est pas payée par elle.
+- Pour suspendre ou résilier un abonnement, adressez-vous à l'entreprise : elle fait le changement, et la facturation le suit.
+
 <!-- anchor: user.workspace.settings.privacy-records -->
 ### Registres de confidentialité
 

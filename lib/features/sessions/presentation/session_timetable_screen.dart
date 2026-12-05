@@ -23,8 +23,6 @@ import '../../money/domain/service_item.dart';
 import '../../money/providers/money_providers.dart' show allServicesProvider;
 import '../../workspace/providers/workspace_providers.dart'
     show currentWorkspaceProvider;
-import '../domain/session_resources.dart';
-import '../domain/session_timetable.dart';
 import '../providers/session_providers.dart';
 import 'session_timetable_editor.dart';
 

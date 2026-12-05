@@ -55590,6 +55590,84 @@ abstract class AppLocalizations {
   /// **'You have a place'**
   String get sessionBookingYouAreIn;
 
+  /// #3633 what I hold
+  ///
+  /// In en, this message translates to:
+  /// **'Ended on {date}'**
+  String sessionHeldEnded(String date);
+
+  /// #3633 what I hold
+  ///
+  /// In en, this message translates to:
+  /// **'Frozen from {from} to {to}'**
+  String sessionHeldFrozen(String from, String to);
+
+  /// #3633 what I hold [not a count: total] -- the pass's own size, read after 'of'; it takes no noun
+  ///
+  /// In en, this message translates to:
+  /// **'{left, plural, one{1 session left} other{{left} sessions left}} of {total}'**
+  String sessionHeldLeft(int left, int total);
+
+  /// #3633 what I hold
+  ///
+  /// In en, this message translates to:
+  /// **'No end date'**
+  String get sessionHeldOpenEnd;
+
+  /// #3633 what I hold
+  ///
+  /// In en, this message translates to:
+  /// **'Over'**
+  String get sessionHeldOverSection;
+
+  /// #3633 what I hold
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for its payment'**
+  String get sessionHeldPending;
+
+  /// #3633 what I hold
+  ///
+  /// In en, this message translates to:
+  /// **'Withdrawn by the business'**
+  String get sessionHeldRevoked;
+
+  /// #3633 what I hold
+  ///
+  /// In en, this message translates to:
+  /// **'Valid until {date}'**
+  String sessionHeldUntil(String date);
+
+  /// #3633 what I hold [not a count: quota] -- the quota's size, read after 'of'; it takes no noun
+  ///
+  /// In en, this message translates to:
+  /// **'This month: {used, plural, one{1 session} other{{used} sessions}} of {quota}'**
+  String sessionHeldUsedThisMonth(int used, int quota);
+
+  /// #3633 what I hold [not a count: quota] -- the quota's size, read after 'of'; it takes no noun
+  ///
+  /// In en, this message translates to:
+  /// **'This week: {used, plural, one{1 session} other{{used} sessions}} of {quota}'**
+  String sessionHeldUsedThisWeek(int used, int quota);
+
+  /// #3633 what I hold
+  ///
+  /// In en, this message translates to:
+  /// **'You hold no pass or membership here.'**
+  String get sessionHoldingsEmpty;
+
+  /// #3633 what I hold
+  ///
+  /// In en, this message translates to:
+  /// **'Your passes and memberships in this business: what is left and until when.'**
+  String get sessionHoldingsSubtitle;
+
+  /// #3633 what I hold
+  ///
+  /// In en, this message translates to:
+  /// **'What I hold'**
+  String get sessionHoldingsTitle;
+
   /// #3630 a practitioner's weekly hours and exceptions: sessionHoursAdd
   ///
   /// In en, this message translates to:
@@ -56021,6 +56099,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'It could not be saved.'**
   String get sessionSaveFailed;
+
+  /// #3633 what I hold
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled from {date}'**
+  String sessionSubscriptionCancelledFrom(String date);
+
+  /// #3633 what I hold
+  ///
+  /// In en, this message translates to:
+  /// **'Ends on {date}'**
+  String sessionSubscriptionEndsOn(String date);
+
+  /// #3633 what I hold
+  ///
+  /// In en, this message translates to:
+  /// **'To pause or cancel a subscription, ask the business: it makes the change, and billing follows it.'**
+  String get sessionSubscriptionHowToChange;
+
+  /// #3633 what I hold
+  ///
+  /// In en, this message translates to:
+  /// **'Next month billed: {month}'**
+  String sessionSubscriptionNext(String month);
+
+  /// #3633 what I hold
+  ///
+  /// In en, this message translates to:
+  /// **'No further month will be billed'**
+  String get sessionSubscriptionNoNext;
+
+  /// #3633 what I hold
+  ///
+  /// In en, this message translates to:
+  /// **'Paused from {date}'**
+  String sessionSubscriptionPausedFrom(String date);
+
+  /// #3633 what I hold
+  ///
+  /// In en, this message translates to:
+  /// **'{price} a month'**
+  String sessionSubscriptionPrice(String price);
+
+  /// #3633 what I hold
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly subscriptions'**
+  String get sessionSubscriptionsSection;
 
   /// #3631 the timetable: sessionTimetableAdd
   ///

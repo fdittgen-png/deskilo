@@ -35038,6 +35038,76 @@ class AppLocalizationsEs extends AppLocalizations {
   String get sessionBookingYouAreIn => 'Tiene una plaza';
 
   @override
+  String sessionHeldEnded(String date) {
+    return 'Terminó el $date';
+  }
+
+  @override
+  String sessionHeldFrozen(String from, String to) {
+    return 'Congelado del $from al $to';
+  }
+
+  @override
+  String sessionHeldLeft(int left, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: 'Quedan $left sesiones',
+      one: 'Queda 1 sesión',
+    );
+    return '$_temp0 de $total';
+  }
+
+  @override
+  String get sessionHeldOpenEnd => 'Sin fecha de fin';
+
+  @override
+  String get sessionHeldOverSection => 'Terminados';
+
+  @override
+  String get sessionHeldPending => 'Pendiente de pago';
+
+  @override
+  String get sessionHeldRevoked => 'Retirado por el negocio';
+
+  @override
+  String sessionHeldUntil(String date) {
+    return 'Válido hasta el $date';
+  }
+
+  @override
+  String sessionHeldUsedThisMonth(int used, int quota) {
+    String _temp0 = intl.Intl.pluralLogic(
+      used,
+      locale: localeName,
+      other: '$used sesiones',
+      one: '1 sesión',
+    );
+    return 'Este mes: $_temp0 de $quota';
+  }
+
+  @override
+  String sessionHeldUsedThisWeek(int used, int quota) {
+    String _temp0 = intl.Intl.pluralLogic(
+      used,
+      locale: localeName,
+      other: '$used sesiones',
+      one: '1 sesión',
+    );
+    return 'Esta semana: $_temp0 de $quota';
+  }
+
+  @override
+  String get sessionHoldingsEmpty => 'Aquí no tiene ningún bono ni abono.';
+
+  @override
+  String get sessionHoldingsSubtitle =>
+      'Sus bonos y abonos en este negocio: lo que queda y hasta cuándo.';
+
+  @override
+  String get sessionHoldingsTitle => 'Mis bonos y abonos';
+
+  @override
   String get sessionHoursAdd => 'Añadir horario';
 
   @override
@@ -35319,6 +35389,41 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sessionSaveFailed => 'No se pudo guardar.';
+
+  @override
+  String sessionSubscriptionCancelledFrom(String date) {
+    return 'Cancelado desde el $date';
+  }
+
+  @override
+  String sessionSubscriptionEndsOn(String date) {
+    return 'Termina el $date';
+  }
+
+  @override
+  String get sessionSubscriptionHowToChange =>
+      'Para pausar o cancelar un abono, diríjase al negocio: hace el cambio, y la facturación lo sigue.';
+
+  @override
+  String sessionSubscriptionNext(String month) {
+    return 'Próximo mes facturado: $month';
+  }
+
+  @override
+  String get sessionSubscriptionNoNext => 'No se facturará ningún otro mes';
+
+  @override
+  String sessionSubscriptionPausedFrom(String date) {
+    return 'En pausa desde el $date';
+  }
+
+  @override
+  String sessionSubscriptionPrice(String price) {
+    return '$price al mes';
+  }
+
+  @override
+  String get sessionSubscriptionsSection => 'Abonos mensuales';
 
   @override
   String get sessionTimetableAdd => 'Añadir una clase a la semana';

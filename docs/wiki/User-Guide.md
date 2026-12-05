@@ -4733,6 +4733,26 @@ You book a place in the business's classes of the next two weeks, join the waiti
 - If the answer does not arrive, **Send again** is safe: nothing is booked twice.
 - A course is booked whole: every one of its sessions, or none.
 
+<!-- anchor: user.sessions.held -->
+### What I hold
+
+**Audience:** Member · Administrator · Owner
+
+Your passes, trials, single sessions and memberships in the business you are in: what is left and until when, and your monthly subscriptions.
+
+**Steps**
+
+1. Open **Classes** and tap **What I hold**, or tap it in **My finances**.
+2. Each pass shows the sessions left of those it was sold with, and the day it is valid until; a membership with a quota shows the sessions used this week or this month.
+3. Under **Monthly subscriptions**, each shows its price a month, the next month billed, and the day a pause, a cancellation or an end takes effect.
+
+**Good to know**
+
+- What you hold keeps the terms it was sold with: a later change of the product changes nothing here.
+- A pass sold and not yet paid shows **Waiting for its payment**; it pays for a session once its payment is settled.
+- Frozen dates move the end of a pass by as many days; a session on those dates is not paid from it.
+- To pause or cancel a subscription, ask the business: it makes the change, and billing follows it.
+
 <!-- anchor: user.workspace.settings.privacy-records -->
 ### Privacy records
 

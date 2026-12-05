@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/navigation/routes.dart';
 import '../../features/sessions/presentation/session_booking_screen.dart';
+import '../../features/sessions/presentation/session_holdings_screen.dart';
 import '../../features/sessions/presentation/session_practitioners_screen.dart';
 import '../../features/sessions/presentation/session_products_screen.dart';
 import '../../features/sessions/presentation/session_rooms_screen.dart';
@@ -57,5 +58,11 @@ List<RouteBase> sessionRoutes(RouteEnv env) => [
       const RouteAccess(permission: WorkspacePermission.makeReservations, features: [WorkspaceFeature.sessions]),
     ),
     builder: (context, state) => const SessionBookingScreen(),
+  ),
+  // #3633 -- what a person holds: every member reads their own
+  GoRoute(
+    path: Routes.sessionHoldings,
+    redirect: env.guard(const RouteAccess(features: [WorkspaceFeature.sessions, WorkspaceFeature.sessionPasses])),
+    builder: (context, state) => const SessionHoldingsScreen(),
   ),
 ];
