@@ -3,9 +3,10 @@
 // #4455 -- a board of till_terminals_v1 as the app reads it: the payment it keeps and has not settled, with every digit
 // of its amount and since when (migration 1061), or none.
 import 'package:deskilo/core/devices/data/supabase_device_boards.dart';
+import 'package:deskilo/core/devices/device_board.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-Map<String, Object?> _row({Object? pending, Object? lastSeen}) => {
+Map<String, Object?> _row({Object? pending, Object? lastSeen, Map<String, Object?> more = const {}}) => {
   'id': 'b1',
   'till_id': 't1',
   'till_name': 'Front counter',
@@ -18,6 +19,7 @@ Map<String, Object?> _row({Object? pending, Object? lastSeen}) => {
   'lease': null,
   'pending': pending,
   'last_seen_at': lastSeen,
+  ...more,
 };
 
 void main() {
@@ -45,5 +47,13 @@ void main() {
   test('when the server last heard from a board, or that it never did', () {
     expect(SupabaseTillBoards.boardOf(_row(lastSeen: '2026-12-03T09:15:00Z'))!.lastSeen, DateTime.utc(2026, 12, 3, 9, 15));
     expect(SupabaseTillBoards.boardOf(_row())!.lastSeen, isNull);
+  });
+  test('#4472 a price tag and the item it shows; a row without a purpose is a till', () {
+    final tag = SupabaseTillBoards.boardOf(
+      _row(more: {'purpose': 'price_tag', 'tag_item_id': 'i1', 'tag_item_name': 'Espresso'}),
+    )!;
+    expect((tag.purpose, tag.tagItemId, tag.tagItemName), (TillBoardPurpose.priceTag, 'i1', 'Espresso'));
+    expect(SupabaseTillBoards.boardOf(_row())!.purpose, TillBoardPurpose.till);
+    expect(SupabaseTillBoards.boardOf(_row(more: {'purpose': 'a_later_purpose'}))!.purpose, TillBoardPurpose.till);
   });
 }

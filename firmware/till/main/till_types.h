@@ -27,6 +27,9 @@ enum { CMD_TAP, CMD_NEXT, CMD_REPORT, CMD_PAY, CMD_CASH, CMD_RETRY, CMD_REFRESH,
 // waits and nothing is sold here.
 enum { PH_SELL, PH_CASH, PH_PAYING, PH_PAID, PH_UNCERTAIN, PH_BLOCKED };
 
+// #4472 the one item a price tag shows: its name, its price and the business's currency
+typedef struct { char name[64]; int64_t price_minor; char currency[4]; } tag_item_t;
+
 // What the screen shows: a copy of the network task's state, taken under its lock.
 typedef struct {
     char status[96];     // what the board is doing, or what went wrong
@@ -48,5 +51,9 @@ typedef struct {
     char fingerprint[10];
     // #4589 the published layout's version the board holds (the layout itself is read through the screen's port)
     uint32_t layout_rev;
+    // #4472 a price tag: whether it has read its item, the item, and for how many minutes it could not read it again (-1: current)
+    bool has_tag;
+    tag_item_t tag;
+    int tag_stale_min;
     uint32_t version;
 } shared_t;

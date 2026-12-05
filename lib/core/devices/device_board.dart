@@ -18,6 +18,18 @@ enum TillBoardStatus {
   static TillBoardStatus? of(String? wire) => values.where((s) => s.wire == wire).firstOrNull;
 }
 
+/// #4472 -- what a board is for: a till sells as a cashier; a price tag shows one item and sells nothing.
+enum TillBoardPurpose {
+  till('till'),
+  priceTag('price_tag');
+
+  const TillBoardPurpose(this.wire);
+  final String wire;
+
+  /// A purpose this app does not know reads as a till: the board's own screens decide what it shows.
+  static TillBoardPurpose of(String? wire) => values.where((p) => p.wire == wire).firstOrNull ?? till;
+}
+
 @immutable
 class TillBoard {
   const TillBoard({
@@ -33,6 +45,9 @@ class TillBoard {
     this.lease,
     this.pending,
     this.lastSeen,
+    this.purpose = TillBoardPurpose.till,
+    this.tagItemId,
+    this.tagItemName,
   });
 
   final String id;
@@ -58,6 +73,11 @@ class TillBoard {
   /// #4455 -- when the server last heard from the board; null when it never did. A time, never a claim that it is online.
   final DateTime? lastSeen;
 
+  /// #4472 -- what the board is for, and for a price tag the item it shows (null until the owner chooses one).
+  final TillBoardPurpose purpose;
+  final String? tagItemId;
+  final String? tagItemName;
+
   /// The same board with another status or lease.
   TillBoard copyWith({TillBoardStatus? status, bool? cashierAsked, TillBoardLease? Function()? lease}) => TillBoard(
     id: id,
@@ -72,6 +92,9 @@ class TillBoard {
     lease: lease == null ? this.lease : lease(),
     pending: pending,
     lastSeen: lastSeen,
+    purpose: purpose,
+    tagItemId: tagItemId,
+    tagItemName: tagItemName,
   );
 
   /// The first eight characters of the board's id, as its code and its screen show them.
@@ -135,7 +158,7 @@ class TillBoardCode {
 }
 
 /// Why the server refused a board command, in the contract's words.
-enum TillBoardRefusal { notAllowed, scope, proof, used, pending }
+enum TillBoardRefusal { notAllowed, scope, proof, used, pending, item }
 
 class TillBoardRefused implements TypedRefusal {
   const TillBoardRefused(this.reason);
@@ -160,6 +183,10 @@ abstract interface class TillBoardPort {
 
   /// Revokes a board; false when it was revoked already.
   Future<bool> revoke(String boardId);
+
+  /// #4472 -- makes [boardId] a till, or the price tag of [itemId]; false when the board was removed already. Throws
+  /// [TillBoardRefused] (`item` for an item this business does not sell).
+  Future<bool> setPurpose(String boardId, TillBoardPurpose purpose, {String? itemId});
 
   /// #4517 -- the paired boards, for whom may sell: whether each asks for a cashier and who sells on it.
   Future<List<TillBoard>> cashierBoards(String workspaceId);

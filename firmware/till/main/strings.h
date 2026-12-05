@@ -89,6 +89,10 @@ typedef enum {
     S_WHY_LAYOUT_PAGES,
     S_WHY_LAYOUT_KEYS,
     S_ST_STAGED,
+    S_TITLE_TAG,
+    S_ST_TAG_NONE,
+    S_ST_TAG_STALE,
+    S_ST_TAG_TILL,
     S__COUNT
 } str_id_t;
 

@@ -20,6 +20,7 @@ begin
   elsif terminal.status = 'revoked' then reason := 'device_revoked';
   elsif terminal.status <> 'paired' then reason := 'pair_pending';
   elsif not public.feature_effective(terminal.workspace_id, 'counterEmbeddedTerminal') then reason := 'feature_off';
+  elsif terminal.purpose <> 'till' then reason := 'purpose_price_tag';
   end if;
 end;
 $function$

@@ -9544,6 +9544,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get devicePairingGetCode => 'Get a connection code';
 
   @override
+  String get devicePairingItemRefused =>
+      'This item is not sold in this business.';
+
+  @override
   String devicePairingLastContact(String when) {
     return 'Last contact: $when';
   }
@@ -9645,6 +9649,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String devicePairingPreviewTitle(String till) {
     return 'On the board: $till';
   }
+
+  @override
+  String get devicePairingPriceTagNoItem => 'Price tag: no item chosen';
+
+  @override
+  String devicePairingPriceTagOf(String item) {
+    return 'Price tag: $item';
+  }
+
+  @override
+  String get devicePairingPurpose => 'What it is for';
+
+  @override
+  String get devicePairingPurposeItem => 'Item shown';
+
+  @override
+  String get devicePairingPurposeItemRequired =>
+      'Choose the item the tag shows';
+
+  @override
+  String get devicePairingPurposePriceTag => 'Price tag';
 
   @override
   String get devicePairingRefusedAlphabet =>

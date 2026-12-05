@@ -91,6 +91,10 @@ static const char *const TEXTS[5][S__COUNT] = {
         "This till's layout has more than %d pages: the board draws none of it",
         "A page of this till's layout has more than %d keys: the board draws none of it",
         "Changes apply with the next customer",
+        "Price",
+        "No item chosen for this tag",
+        "Not updated for %d min",
+        "This board is a till in Deskilo: choose Price tag under Devices",
     },
     { /* de */
         "DesKilo Kasse",
@@ -179,6 +183,10 @@ static const char *const TEXTS[5][S__COUNT] = {
         "Das Layout dieser Kasse hat mehr als %d Seiten: das Board zeigt nichts davon",
         "Eine Seite im Layout dieser Kasse hat mehr als %d Tasten: das Board zeigt nichts davon",
         "Änderungen gelten ab dem nächsten Kunden",
+        "Preis",
+        "Kein Artikel für dieses Schild gewählt",
+        "Seit %d Min. nicht aktualisiert",
+        "Dieses Terminal ist in Deskilo eine Kasse: unter Geräte Preisschild wählen",
     },
     { /* fr */
         "Caisse DesKilo",
@@ -267,6 +275,10 @@ static const char *const TEXTS[5][S__COUNT] = {
         "La disposition de cette caisse a plus de %d pages : la carte n'en affiche rien",
         "Une page de la disposition de cette caisse a plus de %d touches : la carte n'en affiche rien",
         "Les changements s'appliquent au client suivant",
+        "Prix",
+        "Aucun article choisi pour cette étiquette",
+        "Pas mis à jour depuis %d min",
+        "Ce terminal est une caisse dans Deskilo : choisissez Étiquette de prix sous Appareils",
     },
     { /* es */
         "Caja DesKilo",
@@ -355,6 +367,10 @@ static const char *const TEXTS[5][S__COUNT] = {
         "El diseño de esta caja tiene más de %d páginas: la placa no muestra nada de él",
         "Una página del diseño de esta caja tiene más de %d teclas: la placa no muestra nada de él",
         "Los cambios se aplican con el siguiente cliente",
+        "Precio",
+        "Ningún artículo elegido para esta etiqueta",
+        "Sin actualizar desde hace %d min",
+        "Este terminal es una caja en Deskilo: elija Etiqueta de precio en Dispositivos",
     },
     { /* it */
         "Cassa DesKilo",
@@ -443,6 +459,10 @@ static const char *const TEXTS[5][S__COUNT] = {
         "Il layout di questa cassa ha più di %d pagine: la scheda non ne mostra nulla",
         "Una pagina del layout di questa cassa ha più di %d tasti: la scheda non ne mostra nulla",
         "Le modifiche valgono dal prossimo cliente",
+        "Prezzo",
+        "Nessun articolo scelto per questo cartellino",
+        "Non aggiornato da %d min",
+        "Questo terminale è una cassa in Deskilo: scegli Cartellino prezzo in Dispositivi",
     },
 };
 

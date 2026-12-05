@@ -54,5 +54,12 @@
   "devicePairingPendingRefused": "Dieses Terminal hält eine nicht geklärte Zahlung: es wird mit einer anderen Kasse verbunden, sobald diese Zahlung geklärt ist.",
   "devicePairingFirmware": "Firmware-Version {version}",
   "devicePairingLastContact": "Letzter Kontakt: {when}",
-  "devicePairingNoContact": "Noch kein Kontakt"
+  "devicePairingNoContact": "Noch kein Kontakt",
+  "devicePairingPurpose": "Verwendung",
+  "devicePairingPurposePriceTag": "Preisschild",
+  "devicePairingPriceTagOf": "Preisschild: {item}",
+  "devicePairingPriceTagNoItem": "Preisschild: kein Artikel gewählt",
+  "devicePairingPurposeItem": "Angezeigter Artikel",
+  "devicePairingPurposeItemRequired": "Wählen Sie den Artikel, den das Schild zeigt",
+  "devicePairingItemRefused": "Dieser Artikel wird in diesem Unternehmen nicht verkauft."
 }
