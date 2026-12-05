@@ -11,5 +11,6 @@
   "refusalVatRateVersioned": "Dieser Satz steht bereits auf ausgestellten Rechnungen, sein Prozentsatz bleibt daher unverändert. Nutzen Sie „Änderung per Gesetz“, um den neuen Wert ab einem Datum festzulegen. Es wurde nichts gespeichert.",
   "@refusalVatRateVersioned": {
     "description": "#2356: refusalVatRateVersioned"
-  }
+  },
+  "refusalCalendarRange": "Der Kalender zeigt einen kürzeren Zeitraum auf einmal. Wählen Sie weniger Tage."
 }

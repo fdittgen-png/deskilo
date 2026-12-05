@@ -17,11 +17,15 @@ void seedDemoCalendar(
   required DemoMoney money,
   required FakeEventRepository events,
   String currency = 'EUR',
+  List<CalendarItem> Function()? sessions,
 }) {
   // #3291 — read live, like calendar_items: a booking made, moved or
   // cancelled in the session shows in the calendar at once.
-  void fill() => _fillDemoCalendar(calendar,
-      reservations: reservations, money: money, events: events, currency: currency);
+  // #3636 -- and the classes the persona booked, from the Demo's book of sessions.
+  void fill() {
+    _fillDemoCalendar(calendar, reservations: reservations, money: money, events: events, currency: currency);
+    calendar.items.addAll(sessions?.call() ?? const []);
+  }
   fill();
   calendar.beforeRead = fill;
 }

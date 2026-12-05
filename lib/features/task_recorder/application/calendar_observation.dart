@@ -33,6 +33,7 @@ String? calendarOpenedKind(CalendarItem item) => switch (item.link) {
   EventLink() => item.kind == CalendarKind.validation ? 'decision' : 'alert',
   LedgerLink() => 'payment',
   InvoiceLink() => 'invoice',
+  SessionLink() => 'session',
 };
 
 /// Which way a step through the dates went.
