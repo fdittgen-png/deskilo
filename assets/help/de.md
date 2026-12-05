@@ -3182,7 +3182,7 @@ Wird ein Schritt abgelehnt, weil sich der Auftrag inzwischen geändert hat, wird
 
 **Ware umlagern.** Unter **Umlagerungen** nimmt **Ware umlagern** einen Artikel von einem Platz und legt ihn auf einen anderen. Zwei Plätze desselben Standorts bewegen die Ware sofort; Plätze verschiedener Standorte verladen sie auf den Weg, und sie bleibt dort, sichtbar unter **Umlagerungen**, bis der andere Standort sie empfängt. **Empfangen** bei einer Ladung nimmt alles oder einen Teil davon auf einen Platz des Zielstandorts; was Sie auslassen, bleibt unterwegs. Eine Menge gilt genau so, wie Sie sie eingeben, und eine Anfrage über mehr als vorrätig ist, wird ganz abgelehnt: nichts bewegt sich.
 
-**Ware entnehmen.** Ist die Funktion *Ware entnehmen* eingeschaltet und darf Ihre Rolle Bestände bewegen, erfasst **Ware entnehmen**, was der Betrieb verbraucht hat oder was verloren ging; es verlässt den Bestand endgültig.
+**Ware entnehmen.** Ist die Funktion *Ware entnehmen* eingeschaltet und darf Ihre Rolle Bestände bewegen, erfasst **Ware entnehmen**, was der Betrieb verbraucht hat oder was verloren ging; es verlässt den Bestand endgültig. Ein Verlust nennt seinen Grund: Wählen Sie ihn – abgelaufen, beschädigt, verdorben, fehlt oder Sonstiges – und fügen Sie bei Bedarf eine Notiz hinzu; ein Verlust ohne Grund wird nicht erfasst. Grund und Notiz stehen bei der Bewegung.
 
 Ein Verkauf, der nicht bestätigt werden kann, weil das Hauptlager weniger enthält als verlangt, nennt, was das Lager enthält, und bietet **Lager öffnen** für diesen Artikel an.
 

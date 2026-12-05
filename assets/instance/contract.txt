@@ -3023,6 +3023,8 @@ constraint stock_movements.stock_movements_counter_line_fkey FOREIGN KEY (worksp
 constraint stock_movements.stock_movements_counter_receipt_fkey FOREIGN KEY (workspace_id, counter_receipt_id) REFERENCES counter_receipts(workspace_id, id)
 constraint stock_movements.stock_movements_entered_quantity_check CHECK ((entered_quantity > (0)::numeric))
 constraint stock_movements.stock_movements_line_no_check CHECK (((line_no >= 1) AND (line_no <= 200)))
+constraint stock_movements.stock_movements_loss_cause_check CHECK (((loss_cause IS NULL) OR ((reason = 'loss'::text) AND stock_loss_cause_ok(loss_cause))))
+constraint stock_movements.stock_movements_loss_note_check CHECK (((loss_note IS NULL) OR ((loss_cause IS NOT NULL) AND ((char_length(loss_note) >= 1) AND (char_length(loss_note) <= 500)))))
 constraint stock_movements.stock_movements_part_check CHECK ((part >= 1))
 constraint stock_movements.stock_movements_pkey PRIMARY KEY (id)
 constraint stock_movements.stock_movements_quantity_check CHECK ((quantity > (0)::numeric))
@@ -5464,7 +5466,9 @@ routine public.stock_label_items_v1(p_workspace_id uuid, p_item_ids uuid[]) -> j
 routine public.stock_locations_address() -> trigger | function | invoker | volatile | exec:service_role | body:431f5aea467c
 routine public.stock_locations_address_follow() -> trigger | function | invoker | volatile | exec:service_role | body:af7484d9fbf7
 routine public.stock_locations_keep_history() -> trigger | function | invoker | volatile | exec:service_role | body:1826d91a77de
+routine public.stock_loss_cause_ok(p_cause text) -> boolean | function | invoker | immutable | exec:service_role | body:28dcb9bc39e4
 routine public.stock_loss_v1(p_workspace_id uuid, p_request_id uuid, p_lines jsonb, p_occurred_at timestamp with time zone) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:f0cc69109af4
+routine public.stock_loss_v2(p_workspace_id uuid, p_request_id uuid, p_lines jsonb, p_cause text, p_note text, p_occurred_at timestamp with time zone) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:b1209f9faab0
 routine public.stock_lot_expired(p_lot_id uuid, p_today date) -> boolean | function | definer | stable | exec:service_role | body:055f120d07b7
 routine public.stock_low_rows(p_workspace_id uuid, p_site_id uuid) -> TABLE(point_id uuid, item_id uuid, item_name text, unit text, variant_id uuid, site_id uuid, site_code text, on_hand numeric, reorder_point numeric, proposed numeric, since timestamp with time zone) | function | definer | stable | exec:service_role | body:2bc321a04c67
 routine public.stock_low_v1(p_workspace_id uuid, p_site_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:3d2533bcbc41
@@ -5473,7 +5477,7 @@ routine public.stock_movement_details_append_only() -> trigger | function | invo
 routine public.stock_movement_trace_v1(p_workspace_id uuid, p_movement_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:3d441a273701
 routine public.stock_movements_append_only() -> trigger | function | invoker | volatile | exec:service_role | body:1b7b1f624968
 routine public.stock_movements_apply() -> trigger | function | definer | volatile | exec:service_role | body:f4ceeeff72de
-routine public.stock_movements_page_v1(p_workspace_id uuid, p_item_id uuid, p_location_id uuid, p_limit integer, p_after jsonb, p_movement_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:97db76dce2dc
+routine public.stock_movements_page_v1(p_workspace_id uuid, p_item_id uuid, p_location_id uuid, p_limit integer, p_after jsonb, p_movement_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:d09d5dd4ced8
 routine public.stock_movements_reorder() -> trigger | function | definer | volatile | exec:service_role | body:2c5756f5e5b1
 routine public.stock_on_hand_page_v1(p_workspace_id uuid, p_item_id uuid, p_location_id uuid, p_limit integer, p_after jsonb) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:8a28ced3022e
 routine public.stock_on_hand_v1(p_workspace_id uuid, p_item_id uuid, p_location_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:6e8f0d5539cc
@@ -5495,7 +5499,7 @@ routine public.stock_read_invalid(p_codes text[]) -> jsonb | function | invoker 
 routine public.stock_reader(p_workspace_id uuid) -> void | function | definer | stable | exec:service_role | body:9b17f67f1969
 routine public.stock_real_site(p_location_id uuid) -> uuid | function | definer | stable | exec:service_role | body:22dfe760af5d
 routine public.stock_receiving_actor(p_workspace_id uuid) -> uuid | function | definer | stable | exec:service_role | body:02f36cd0aeb5
-routine public.stock_record(p_workspace_id uuid, p_item_id uuid, p_lot_id uuid, p_from uuid, p_to uuid, p_quantity numeric, p_entered_unit text, p_entered_quantity numeric, p_occurred_at timestamp with time zone, p_reason text, p_actor uuid, p_request_id uuid, p_line_no integer, p_part integer, p_links jsonb, p_variant_id uuid) -> uuid | function | definer | volatile | exec:service_role | body:1eebb71866fb
+routine public.stock_record(p_workspace_id uuid, p_item_id uuid, p_lot_id uuid, p_from uuid, p_to uuid, p_quantity numeric, p_entered_unit text, p_entered_quantity numeric, p_occurred_at timestamp with time zone, p_reason text, p_actor uuid, p_request_id uuid, p_line_no integer, p_part integer, p_links jsonb, p_variant_id uuid) -> uuid | function | definer | volatile | exec:service_role | body:b0f0b88f465a
 routine public.stock_registry_page_v1(p_workspace_id uuid, p_location_id uuid, p_no_home boolean, p_limit integer, p_after jsonb) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:9572c81a6d1e
 routine public.stock_reorder_check(p_point_id uuid) -> void | function | definer | volatile | exec:service_role | body:ae171724a26b
 routine public.stock_reorder_quantity(p_obj jsonb, p_key text, p_default numeric) -> numeric | function | invoker | immutable | exec:service_role | body:0b131a38cdb8
@@ -5521,7 +5525,7 @@ routine public.stock_tag_retire_v1(p_workspace_id uuid, p_request_id uuid, p_cod
 routine public.stock_tags_v1(p_workspace_id uuid, p_owner jsonb) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:7d58398d4bf5
 routine public.stock_take(p_workspace_id uuid, p_item_id uuid, p_location_id uuid, p_quantity numeric, p_variant_id uuid) -> TABLE(lot_id uuid, quantity numeric) | function | definer | stable | exec:service_role | body:ffff382dca6c
 routine public.stock_take_in_tree(p_workspace_id uuid, p_item_id uuid, p_root uuid, p_quantity numeric) -> TABLE(location_id uuid, lot_id uuid, quantity numeric) | function | definer | volatile | exec:service_role | body:8caba843359a
-routine public.stock_take_out(p_workspace_id uuid, p_request_id uuid, p_lines jsonb, p_reason text, p_occurred_at timestamp with time zone) -> jsonb | function | definer | volatile | exec:service_role | body:073e036ff9f3
+routine public.stock_take_out(p_workspace_id uuid, p_request_id uuid, p_lines jsonb, p_reason text, p_occurred_at timestamp with time zone, p_facts jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:3ef212ad99c4
 routine public.stock_to_inventory(p_item_id uuid, p_unit text, p_quantity numeric) -> numeric | function | definer | stable | exec:service_role | body:0de855070b7e
 routine public.stock_trace_bills(p_workspace_id uuid, p_order_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:f3570ce0afd3
 routine public.stock_trace_chain_v1(p_workspace_id uuid, p_lot_id uuid, p_piece_id uuid, p_movement_id uuid, p_counter_line_id uuid, p_limit integer) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:8b53d85da128

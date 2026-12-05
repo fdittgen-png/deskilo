@@ -920,7 +920,7 @@ Ouvrez **Stock** dans le menu, juste sous **Achats et fournisseurs**. Tout ce qu
 
 **Déplacer des marchandises.** Sur **Transferts**, **Déplacer des marchandises** prend un article d'un emplacement pour le mettre sur un autre. Deux emplacements d'un même site déplacent les marchandises immédiatement ; des emplacements de sites différents les chargent « en route », et elles y restent, visibles sur **Transferts**, jusqu'à leur réception par l'autre site. **Réceptionner** sur un chargement en prend tout ou partie sur un emplacement du site de destination ; ce que vous laissez de côté reste en route. Une quantité est exacte telle que vous la saisissez, et une demande de plus que le stock disponible est refusée en entier : rien ne bouge.
 
-**Sortir des marchandises.** Lorsque la fonction *Sortir des marchandises* est activée et que votre rôle peut déplacer le stock, **Sortir des marchandises** enregistre ce que l'entreprise a utilisé ou perdu, et cela quitte le stock définitivement.
+**Sortir des marchandises.** Lorsque la fonction *Sortir des marchandises* est activée et que votre rôle peut déplacer le stock, **Sortir des marchandises** enregistre ce que l'entreprise a utilisé ou perdu, et cela quitte le stock définitivement. Une perte dit pourquoi : choisissez sa cause — date dépassée, abîmée, avariée, manquante ou autre — et ajoutez une remarque si vous le souhaitez ; une perte sans cause n'est pas enregistrée. La cause et la remarque s'affichent avec le mouvement.
 
 Une vente qui ne peut pas être confirmée parce que le magasin principal contient moins que demandé indique ce que contient le magasin et propose **Ouvrir le stock** pour cet article.
 

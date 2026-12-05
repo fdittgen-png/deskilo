@@ -3331,7 +3331,7 @@ Abra **Existencias** en el menú, justo debajo de **Compras y proveedores**. Tod
 
 **Mover mercancía.** En **Traslados**, **Mover mercancía** lleva un artículo de un lugar a otro. Dos lugares de una misma sede mueven la mercancía de inmediato; lugares de sedes distintas la cargan «en camino», y allí queda, visible en **Traslados**, hasta que la otra sede la reciba. **Recibir** en una carga toma todo o parte en un lugar de la sede de destino; lo que deje fuera sigue en camino. Una cantidad es exacta tal como la escribe, y una solicitud de más de lo disponible se rechaza entera: nada se mueve.
 
-**Retirar mercancía.** Cuando la función *Retirar mercancía* está activada y su rol puede mover existencias, **Retirar mercancía** registra lo que el negocio consumió o perdió, y sale de las existencias de forma definitiva.
+**Retirar mercancía.** Cuando la función *Retirar mercancía* está activada y su rol puede mover existencias, **Retirar mercancía** registra lo que el negocio consumió o perdió, y sale de las existencias de forma definitiva. Una pérdida dice por qué: elija su causa —caducada, dañada, estropeada, falta u otra— y añada una nota si lo desea; una pérdida sin causa no se registra. La causa y la nota se muestran con el movimiento.
 
 Una venta que no puede confirmarse porque el almacén principal tiene menos de lo que pide indica lo que tiene el almacén y ofrece **Abrir las existencias** de ese artículo.
 
