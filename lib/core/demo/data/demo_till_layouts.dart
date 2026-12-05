@@ -120,7 +120,8 @@ TillLayout _withItems(TillLayout layout) {
 TillLayout _withPasses(TillLayout layout) {
   final page = layout.pages.first;
   final grids = {for (final e in page.grids.entries) e.key: addCell(e.value, TillWidgetKind.studioPasses) ?? e.value};
-  return TillLayout(name: layout.name, version: layout.version, status: layout.status, pages: [TillPage(name: page.name, grids: grids), ...layout.pages.skip(1)]);
+  final pages = [TillPage(name: page.name, grids: grids), ...layout.pages.skip(1)];
+  return TillLayout(name: layout.name, version: layout.version, status: layout.status, pages: pages);
 }
 
 @visibleForTesting
