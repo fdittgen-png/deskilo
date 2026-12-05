@@ -19,6 +19,7 @@ PROFILES = {
     "CONFIG_DESKILO_BOARD_E32R40T": "lcdwiki_e32r40t_v1",
     "CONFIG_DESKILO_BOARD_IDEASPARK": "ideaspark_st7789_v1",
     "CONFIG_DESKILO_BOARD_E32R28T": "lcdwiki_e32r28t_v1",
+    "CONFIG_DESKILO_BOARD_CROWPANEL_P4": "elecrow_p4_101_v1",   # #4675
 }
 MAC = re.compile(r"^([0-9a-f]{2}:){5}[0-9a-f]{2}$")
 
@@ -57,12 +58,20 @@ def decide(mac, profile, known, register=None):
     return True, "board %s registered as %s" % (mac, register), register
 
 
+def image_chip(build_dir):
+    """#4675 -- the chip an image was built for (esptool's name: esp32, esp32p4), read from its build's sdkconfig.h; esp32
+    for a build that names none, as every board before the ESP32-P4 was one."""
+    with open(os.path.join(build_dir, "config", "sdkconfig.h")) as f:
+        m = re.search(r'^#define CONFIG_IDF_TARGET "([a-z0-9]+)"$', f.read(), re.M)
+    return m.group(1) if m else "esp32"
+
+
 def register_path():
     return os.environ.get("DESKILO_TILL_BOARDS") or os.path.expanduser("~/.config/deskilo/till_boards.json")
 
 
-def read_mac(port):
-    out = subprocess.run(["esptool.py", "--port", port, "--chip", "esp32", "read_mac"], capture_output=True, text=True)
+def read_mac(port, chip):
+    out = subprocess.run(["esptool.py", "--port", port, "--chip", chip, "read_mac"], capture_output=True, text=True)
     m = re.search(r"MAC: ((?:[0-9a-f]{2}:){5}[0-9a-f]{2})", out.stdout + out.stderr)
     return m.group(1) if m else None
 
@@ -74,9 +83,10 @@ def main():
     ap.add_argument("--register", help="the profile of a board this machine has never flashed")
     a = ap.parse_args()
     profile = image_profile(a.build)
+    chip = image_chip(a.build)
     path = register_path()
     known = json.load(open(path)) if os.path.exists(path) else {}
-    mac = read_mac(a.port)
+    mac = read_mac(a.port, chip)
     ok, reason, record = decide(mac, profile, known, a.register)
     print(("flash: " if ok else "refused: ") + reason)
     if not ok:
@@ -86,7 +96,7 @@ def main():
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "w") as f:
             json.dump(known, f, indent=2, sort_keys=True)
-    return subprocess.run(["esptool.py", "--chip", "esp32", "--port", a.port, "-b", "460800", "--before", "default_reset",
+    return subprocess.run(["esptool.py", "--chip", chip, "--port", a.port, "-b", "460800", "--before", "default_reset",
                            "--after", "hard_reset", "write_flash", "@flash_args"], cwd=a.build).returncode
 
 

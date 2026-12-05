@@ -1,0 +1,37 @@
+# #4675 -- the Elecrow CrowPanel Advance 10.1 in (ESP32-P4 with an ESP32-C6 for Wi-Fi), on ESP-IDF v5.5 (build:
+# idf.py -B build-crowpanel-p4 -D SDKCONFIG=sdkconfig.crowpanel-p4
+# -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.crowpanel-p4" set-target esp32p4 build)
+CONFIG_IDF_TARGET="esp32p4"
+CONFIG_DESKILO_BOARD_CROWPANEL_P4=y
+# the V1.x boards carry a P4 below chip revision v3 (Elecrow's support selects it so)
+CONFIG_ESP32P4_SELECTS_REV_LESS_V3=y
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_360=y
+# 16 MB flash with larger update slots (partitions_p4.csv); the 1024 x 600 frame lives in the 32 MB PSRAM
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+CONFIG_ESPTOOLPY_FLASHFREQ_80M=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions_p4.csv"
+CONFIG_PARTITION_TABLE_FILENAME="partitions_p4.csv"
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_MODE_HEX=y
+CONFIG_SPIRAM_SPEED_80M=y
+# the DPI frame takes RGB565 in the CPU's order: LVGL's byte swap is for the SPI panels only
+CONFIG_LV_COLOR_16_SWAP=n
+
+# ---- the Wi-Fi: esp_hosted on the ESP32-C6 over SDIO slot 1 (esp_wifi_remote keeps the esp_wifi API) ----
+CONFIG_SLAVE_IDF_TARGET_ESP32C6=y
+CONFIG_ESP_HOSTED_ENABLED=y
+CONFIG_ESP_HOSTED_P4_DEV_BOARD_NONE=y
+CONFIG_ESP_HOSTED_SDIO_HOST_INTERFACE=y
+CONFIG_ESP_HOSTED_SDIO_SLOT_1=y
+CONFIG_ESP_HOSTED_SDIO_CLOCK_FREQ_KHZ=40000
+CONFIG_ESP_HOSTED_SDIO_RESET_ACTIVE_HIGH=y
+# The board's revision decides these lines alone (Elecrow's support, Lesson17): V1.2 and V1.3 below. V1.1: the reset
+# on IO32. V1.0: a 1-bit bus (CONFIG_ESP_HOSTED_SDIO_1_BIT_BUS=y, D0 on IO14, D1 on IO15) and the reset on IO32.
+CONFIG_ESP_HOSTED_SDIO_4_BIT_BUS=y
+CONFIG_ESP_HOSTED_PRIV_SDIO_PIN_CMD_SLOT_1=19
+CONFIG_ESP_HOSTED_PRIV_SDIO_PIN_CLK_SLOT_1=18
+CONFIG_ESP_HOSTED_PRIV_SDIO_PIN_D0_SLOT_1=17
+CONFIG_ESP_HOSTED_PRIV_SDIO_PIN_D1_4BIT_BUS_SLOT_1=16
+CONFIG_ESP_HOSTED_PRIV_SDIO_PIN_D2_4BIT_BUS_SLOT_1=15
+CONFIG_ESP_HOSTED_PRIV_SDIO_PIN_D3_4BIT_BUS_SLOT_1=14
+CONFIG_ESP_HOSTED_SDIO_GPIO_RESET_SLAVE=54
