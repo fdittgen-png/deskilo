@@ -414,7 +414,6 @@ const _overPatchCeiling = <String, int>{
   'set_role_permissions': 3,
   'settle_invoices': 3,
   'stock_put_away_apply': 4,
-  'stock_record': 3,
   'sweep_billing_invoices': 3,
   'tax_reference_valid': 4,
   'template_publication_rules': 5,
