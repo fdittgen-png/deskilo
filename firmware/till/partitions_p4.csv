@@ -1,0 +1,10 @@
+# Name,   Type, SubType, Offset,   Size,    Flags
+# #4675 -- the CrowPanel P4's 16 MB: the same parts as partitions.csv (E05, E08, E09), its two update slots 4 MB each
+# for the image with the MIPI-DSI panel and the hosted Wi-Fi.
+nvs,      data, nvs,     0x9000,   0x6000,
+otadata,  data, ota,     0xf000,   0x2000,
+phy_init, data, phy,     0x11000,  0x1000,
+ota_0,    app,  ota_0,   0x20000,  0x400000,
+ota_1,    app,  ota_1,   0x420000, 0x400000,
+attempts, data, nvs,     0x820000, 0x6000,
+journal,  data, 0x40,    0x826000, 0xBA000,

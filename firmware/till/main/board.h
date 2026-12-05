@@ -24,6 +24,21 @@
 #define PIN_LCD_DC   2
 #define PIN_LCD_RST  4
 #define PIN_LCD_BL   32
+#elif CONFIG_DESKILO_BOARD_CROWPANEL_P4
+// #4675 -- Elecrow CrowPanel Advance 10.1 in (ESP32-P4, V1.2/V1.3): an EK79007 1024x600 on two-lane MIPI-DSI, a GT911
+// capacitive touch on I2C, the backlight's PWM on IO31; its Wi-Fi is the ESP32-C6 beside it (esp_hosted over SDIO, the
+// pins in sdkconfig.defaults.crowpanel-p4). Values as Elecrow's V1.2 board support sets them.
+#define BOARD_PROFILE "elecrow_p4_101_v1"
+#define BOARD_PROFILE_CODE 3   // #4466: the profile in the readable pairing code -- the last of its four values
+#define BOARD_LCD_W 1024
+#define BOARD_LCD_H 600
+#define BOARD_HAS_TOUCH 1
+#define PIN_LCD_BL   31   // LEDC PWM, 30 kHz
+#define PIN_TOUCH_SDA 45
+#define PIN_TOUCH_SCL 46
+#define PIN_TOUCH_RST 40
+#define PIN_TOUCH_IRQ 42
+#define PIN_DRAWER   -1   // no drawer output on this board
 #elif CONFIG_DESKILO_BOARD_E32R28T
 // LCDWiki E32R28T: an ESP32-32E with a 2.8 in ILI9341 240x320, used landscape, on SPI2 shared with its XPT2046 touch -- the
 // E32R40T's bus and pins, with the backlight on IO21 (where the E32R40T has its drawer output) and no drawer output.
@@ -64,7 +79,12 @@
 
 // #4474 -- one signal per pin: a profile that gives two signals the same pin does not build.
 #define BOARD_PIN_DISTINCT(a, b) _Static_assert((a) < 0 || (a) != (b), "two board signals on one pin: " #a " and " #b)
-#if CONFIG_DESKILO_BOARD_IDEASPARK
+#if CONFIG_DESKILO_BOARD_CROWPANEL_P4
+BOARD_PIN_DISTINCT(PIN_LCD_BL, PIN_TOUCH_SDA); BOARD_PIN_DISTINCT(PIN_LCD_BL, PIN_TOUCH_SCL); BOARD_PIN_DISTINCT(PIN_LCD_BL, PIN_TOUCH_RST);
+BOARD_PIN_DISTINCT(PIN_LCD_BL, PIN_TOUCH_IRQ); BOARD_PIN_DISTINCT(PIN_TOUCH_SDA, PIN_TOUCH_SCL); BOARD_PIN_DISTINCT(PIN_TOUCH_SDA, PIN_TOUCH_RST);
+BOARD_PIN_DISTINCT(PIN_TOUCH_SDA, PIN_TOUCH_IRQ); BOARD_PIN_DISTINCT(PIN_TOUCH_SCL, PIN_TOUCH_RST); BOARD_PIN_DISTINCT(PIN_TOUCH_SCL, PIN_TOUCH_IRQ);
+BOARD_PIN_DISTINCT(PIN_TOUCH_RST, PIN_TOUCH_IRQ);
+#elif CONFIG_DESKILO_BOARD_IDEASPARK
 BOARD_PIN_DISTINCT(PIN_LCD_MOSI, PIN_LCD_SCLK); BOARD_PIN_DISTINCT(PIN_LCD_MOSI, PIN_LCD_CS); BOARD_PIN_DISTINCT(PIN_LCD_MOSI, PIN_LCD_DC);
 BOARD_PIN_DISTINCT(PIN_LCD_MOSI, PIN_LCD_RST); BOARD_PIN_DISTINCT(PIN_LCD_MOSI, PIN_LCD_BL); BOARD_PIN_DISTINCT(PIN_LCD_SCLK, PIN_LCD_CS);
 BOARD_PIN_DISTINCT(PIN_LCD_SCLK, PIN_LCD_DC); BOARD_PIN_DISTINCT(PIN_LCD_SCLK, PIN_LCD_RST); BOARD_PIN_DISTINCT(PIN_LCD_SCLK, PIN_LCD_BL);
@@ -86,7 +106,11 @@ BOARD_PIN_DISTINCT(PIN_LCD_DC, PIN_TOUCH_CS); BOARD_PIN_DISTINCT(PIN_LCD_DC, PIN
 BOARD_PIN_DISTINCT(PIN_LCD_BL, PIN_TOUCH_CS); BOARD_PIN_DISTINCT(PIN_LCD_BL, PIN_TOUCH_IRQ); BOARD_PIN_DISTINCT(PIN_LCD_BL, PIN_DRAWER);
 BOARD_PIN_DISTINCT(PIN_TOUCH_CS, PIN_TOUCH_IRQ); BOARD_PIN_DISTINCT(PIN_TOUCH_CS, PIN_DRAWER); BOARD_PIN_DISTINCT(PIN_TOUCH_IRQ, PIN_DRAWER);
 #endif
-#if !CONFIG_ESPTOOLPY_FLASHSIZE_4MB
+#if CONFIG_DESKILO_BOARD_CROWPANEL_P4
+#if !CONFIG_ESPTOOLPY_FLASHSIZE_16MB || !CONFIG_SPIRAM
+#error "the CrowPanel P4's table (partitions_p4.csv) is laid out for its 16 MB flash, and its frame lives in its PSRAM"
+#endif
+#elif !CONFIG_ESPTOOLPY_FLASHSIZE_4MB
 #error "the partition table (partitions.csv) is laid out for the boards' 4 MB flash"
 #endif
 
