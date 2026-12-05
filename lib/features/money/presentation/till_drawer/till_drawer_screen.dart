@@ -69,7 +69,11 @@ class TillDrawerScreen extends ConsumerWidget {
     // The doors are worded where the desk's crumbs carry the page's name; a narrower bar keeps its title whole and holds
     // them in one menu.
     final worded = window.atLeast(WindowClass.large);
-    final add = canManage && workspaceId != null ? () => showTillEditSheet(context, ref.read(tillDrawerCommandsProvider(workspaceId))) : null;
+    final add = canManage && workspaceId != null ? () => showTillEditSheet(
+            context,
+            ref.read(tillDrawerCommandsProvider(workspaceId)),
+            offerSellingPlace: ref.read(tillSellingPlaceOfferedProvider),
+          ) : null;
     const addKey = ValueKey('drawer-add-till');
     // On a phone the worded main action has no room beside the title: it stands in the bar under the thumb.
     final addBelow = window == WindowClass.compact;

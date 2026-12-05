@@ -922,6 +922,8 @@
  "optCells": "{n} Zellen",
  "counterMaxDiscount": "Größter Rabatt an der Kasse",
  "counterMaxDiscountHint": "Der größte Rabatt, den eine Kasse auf eine Zeile geben darf. In den Einstellungen der App festgelegt.",
+ "counterSellingPlace": "Ort, von dem die Kasse verkauft",
+ "counterSellingPlaceHint": "Der Code eines Orts mit Bestand, zum Beispiel MAIN. Ein Verkauf an der Kasse nimmt die Ware von diesem Ort und von allen Orten darunter, das früheste Datum zuerst; von einem Ort daneben, etwa einem Lager, wird nicht verkauft. Eine Kasse kann in der App einen eigenen Ort nennen.",
  "counterTerminalPairMinutes": "Verbindungscode eines Geräts: Gültigkeit",
  "counterTerminalPairMinutesHint": "Wie lange der Code gilt, der ein Kassengerät verbindet. In den Einstellungen der App festgelegt.",
  "counterTerminalPairAttempts": "Verbindungscode eines Geräts: Versuche",

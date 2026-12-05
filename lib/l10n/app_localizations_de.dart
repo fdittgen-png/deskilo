@@ -35898,6 +35898,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Der größte Betrag in Untereinheiten der Betriebswährung (Cent), den eine Entnahme aus der Schublade ohne jemanden haben darf, der ausgehende Zahlungen erfassen darf. 0 heißt keine Grenze.';
 
   @override
+  String get settingHintCounterSellingPlace =>
+      'Der Code eines Orts des Unternehmens, der Bestand führt, zum Beispiel MAIN. Ein Verkauf an der Kasse nimmt die Ware von diesem Ort und von allen Orten darunter; eine Kasse kann einen eigenen Ort nennen.';
+
+  @override
   String get settingHintCounterTerminalOperatorMinutes =>
       'Wie lange ein Kassierer, der ein Kassenterminal freigegeben hat, darauf verkauft, bevor er es erneut freigibt; nie länger als seine eigene Anmeldung.';
 
@@ -36427,6 +36431,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settingLabelCounterPaidOutLimit => 'Größte Entnahme ohne Freigabe';
+
+  @override
+  String get settingLabelCounterSellingPlace =>
+      'Ort, von dem die Kasse verkauft';
 
   @override
   String get settingLabelCounterTerminalOperatorMinutes =>
@@ -45724,12 +45732,32 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieser Grund steht nicht auf der Liste des Betriebs. Wählen Sie einen aus der Liste.';
 
   @override
+  String get tillDrawerRefusalSellingPlace =>
+      'Von diesem Ort kann eine Kasse nicht verkaufen. Wählen Sie einen genutzten Ort, der Bestand führt.';
+
+  @override
   String get tillDrawerRefusalSessionGone =>
       'Diese Sitzung ist nicht mehr offen.';
 
   @override
   String get tillDrawerRefusalTillUnknown =>
       'Das ist keine aktive Kasse dieses Betriebs.';
+
+  @override
+  String get tillDrawerSellingPlace => 'Verkaufsort';
+
+  @override
+  String tillDrawerSellingPlaceBusiness(String code) {
+    return 'Der Verkaufsort des Betriebs ($code)';
+  }
+
+  @override
+  String get tillDrawerSellingPlaceNote =>
+      'Ein Verkauf an dieser Kasse nimmt die Ware von diesem Ort und von allen Orten darunter, das früheste Datum zuerst. Von einem Ort daneben, etwa einem Lager, wird nicht verkauft.';
+
+  @override
+  String get tillDrawerSellingPlaceStored =>
+      'Ein Ort, der nicht mehr genutzt wird';
 
   @override
   String get tillDrawerStateClosed => 'Geschlossen';
