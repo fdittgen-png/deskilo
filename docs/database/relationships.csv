@@ -173,6 +173,7 @@ defined,public.counter_till_sessions,workspace_id opened_by_member_id,public.mem
 defined,public.counter_till_sessions,workspace_id till_id,public.counter_tills,workspace_id id,counter_till_sessions_workspace_id_till_id_fkey,NO ACTION,NO ACTION,true
 defined,public.counter_tills,site_id,public.sites,id,counter_tills_site_id_fkey,NO ACTION,NO ACTION,true
 defined,public.counter_tills,workspace_id,public.workspaces,id,counter_tills_workspace_id_fkey,CASCADE,NO ACTION,true
+defined,public.counter_tills,workspace_id selling_place_id,public.stock_locations,workspace_id id,counter_tills_selling_place_fk,NO ACTION,NO ACTION,true
 defined,public.counter_tse_clients,workspace_id,public.workspaces,id,counter_tse_clients_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.counter_tse_clients,workspace_id till_id,public.counter_tills,workspace_id id,counter_tse_clients_workspace_id_till_id_fkey,NO ACTION,NO ACTION,true
 defined,public.counter_tse_connections,workspace_id,public.workspaces,id,counter_tse_connections_workspace_id_fkey,CASCADE,NO ACTION,true
