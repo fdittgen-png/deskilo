@@ -82,17 +82,18 @@ const _branchIds = {
 /// leads with what it works with: Overview, Clients, Invoices, Messages,
 /// then the Calendar; Services stay inside Invoices (Sales).
 /// #4620 — the person's main activities that are destinations here lead,
-/// in their role's order, as they lead the menu; the rest keep their place.
+/// in their role's order ([lead]: what the business puts first), as they lead the menu; the rest keep their place.
 List<ShellNav> shellNavFor(
   Set<WorkspaceFeature> features,
-  Set<WorkspacePermission> permissions,
-) {
+  Set<WorkspacePermission> permissions, {
+  MainActivityLead lead = MainActivityLead.none,
+}) {
   final navs = _destinationsFor(features, permissions);
-  final lead = [
-    for (final a in mainActivitiesFor(features, permissions))
+  final first = [
+    for (final a in mainActivitiesFor(features, permissions, lead: lead))
       ...navs.where((n) => n.id == a.name),
   ];
-  return [...lead, ...navs.where((n) => !lead.contains(n))];
+  return [...first, ...navs.where((n) => !first.contains(n))];
 }
 
 List<ShellNav> _destinationsFor(
