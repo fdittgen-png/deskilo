@@ -79,7 +79,7 @@ class DeviceFirstActivity extends AsyncNotifier<MainActivity?> {
 }
 
 /// The name an activity has in the menu.
-String mainActivityLabel(
+String _activityLabel(
   BuildContext context,
   AppLocalizations l10n,
   MainActivity a,
@@ -123,7 +123,7 @@ Widget? mainActivityFirstTile(BuildContext context, WidgetRef ref) {
     subtitle: Text(
       current == null
           ? l10n.mainActivityFirstBusiness
-          : mainActivityLabel(context, l10n, current),
+          : _activityLabel(context, l10n, current),
     ),
     onTap: () => showDialog<void>(
       context: context,
@@ -161,7 +161,7 @@ class _FirstActivityDialog extends ConsumerWidget {
                 RadioListTile<MainActivity?>(
                   key: ValueKey('first-activity-${a.name}'),
                   value: a,
-                  title: Text(mainActivityLabel(context, l10n, a)),
+                  title: Text(_activityLabel(context, l10n, a)),
                 ),
             ],
           ),
