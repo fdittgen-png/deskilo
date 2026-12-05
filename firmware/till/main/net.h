@@ -22,6 +22,8 @@ bool api_claim(const char *code, char *status, int status_cap, char *why, int ca
 // The board's status with the server; true with [status] when the server knows it, and the business and till it serves
 // set from the answer. False with the server's reason in [why_reason] (pair_proof_invalid: a board to connect).
 bool api_status(char *status, int status_cap, char *why_reason, int reason_cap);
+// #4472 a price tag's one item: 1 with it in [out], 0 when the owner chose none or it is no longer sold, -1 with the reason
+int api_tag(tag_item_t *out, char *why_reason, int reason_cap);
 // Asks for a cashier with a new lease token (kept in memory only); true when the server took the request.
 bool api_ask_cashier(char *why_reason, int reason_cap);
 // Whether a cashier took the board: true once the lease's command answers. The server's reason otherwise.

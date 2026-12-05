@@ -15091,6 +15091,12 @@ abstract class AppLocalizations {
   /// **'Get a connection code'**
   String get devicePairingGetCode;
 
+  /// #4472 Settings › Devices: a board is a till or the price tag of one item
+  ///
+  /// In en, this message translates to:
+  /// **'This item is not sold in this business.'**
+  String get devicePairingItemRefused;
+
   /// #4455 Settings › Devices: when the server last heard from a till board; when arrives formatted
   ///
   /// In en, this message translates to:
@@ -15196,6 +15202,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'On the board: {till}'**
   String devicePairingPreviewTitle(String till);
+
+  /// #4472 Settings › Devices: a board is a till or the price tag of one item
+  ///
+  /// In en, this message translates to:
+  /// **'Price tag: no item chosen'**
+  String get devicePairingPriceTagNoItem;
+
+  /// #4472 Settings › Devices: a board is a till or the price tag of one item
+  ///
+  /// In en, this message translates to:
+  /// **'Price tag: {item}'**
+  String devicePairingPriceTagOf(String item);
+
+  /// #4472 Settings › Devices: a board is a till or the price tag of one item
+  ///
+  /// In en, this message translates to:
+  /// **'What it is for'**
+  String get devicePairingPurpose;
+
+  /// #4472 Settings › Devices: a board is a till or the price tag of one item
+  ///
+  /// In en, this message translates to:
+  /// **'Item shown'**
+  String get devicePairingPurposeItem;
+
+  /// #4472 Settings › Devices: a board is a till or the price tag of one item
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the item the tag shows'**
+  String get devicePairingPurposeItemRequired;
+
+  /// #4472 Settings › Devices: a board is a till or the price tag of one item
+  ///
+  /// In en, this message translates to:
+  /// **'Price tag'**
+  String get devicePairingPurposePriceTag;
 
   /// #4466 Settings › Devices: connecting a till board by its QR code or its typed code
   ///

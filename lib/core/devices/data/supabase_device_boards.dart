@@ -39,6 +39,7 @@ class SupabaseTillBoards implements TillBoardPort {
       'till' => TillBoardRefusal.scope,
       'used' => TillBoardRefusal.used,
       'pending_payment' => TillBoardRefusal.pending,
+      'item' || 'purpose' => TillBoardRefusal.item, // #4472
       _ => TillBoardRefusal.proof,
     },
     _ => null,
@@ -102,8 +103,17 @@ class SupabaseTillBoards implements TillBoardPort {
               since: DateTime.parse(pending.string('since')),
             ),
       lastSeen: lastSeen == null ? null : DateTime.parse(lastSeen),
+      purpose: TillBoardPurpose.of(r.stringOrNull('purpose')),
+      tagItemId: r.stringOrNull('tag_item_id'),
+      tagItemName: r.stringOrNull('tag_item_name'),
     );
   }
+
+  /// #4472 -- till_terminal_purpose_set_v1 (migration 1089).
+  @override
+  Future<bool> setPurpose(String boardId, TillBoardPurpose purpose, {String? itemId}) async =>
+      await _call('till_terminal_purpose_set_v1', {'p_terminal_id': boardId, 'p_purpose': purpose.wire, 'p_item_id': itemId}) ==
+      true;
 
   @override
   Future<List<TillBoard>> cashierBoards(String workspaceId) async {

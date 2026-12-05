@@ -58,7 +58,7 @@ def esp_tools():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--port", required=True)
-    ap.add_argument("--role", choices=["till", "roll"], required=True)
+    ap.add_argument("--role", choices=["till", "roll", "tag"], required=True, help="tag: a price tag (#4472), connected with tools/till_code.py")
     ap.add_argument("--url", default=DEFAULT_URL)
     ap.add_argument("--lang", choices=["en", "de", "fr", "es", "it"], default="en", help="the language of the board's screen")
     ap.add_argument("--anon", default=os.environ.get("SUPABASE_ANON_KEY"), help="the project's public (publishable) key")
@@ -89,7 +89,8 @@ def main():
         subprocess.check_call([py, "-m", "esptool", "--chip", "esp32", "--port", a.port, "--baud", "460800", "write_flash", hex(NVS_OFFSET), binf])
     finally:
         shutil.rmtree(work, ignore_errors=True)
-    print(f"\nBoard provisioned as '{a.role}'. Reset it (EN button), then connect it: get its code in Deskilo > Devices and type it on the board.")
+    how = ("send it with tools/till_code.py" if a.role == "tag" else "type it on the board")
+    print(f"\nBoard provisioned as '{a.role}'. Reset it (EN button), then connect it: get its code in Deskilo > Devices and {how}.")
 
 
 if __name__ == "__main__":

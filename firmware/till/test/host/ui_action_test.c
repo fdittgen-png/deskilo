@@ -490,6 +490,53 @@ static void calibration(void) {
 }
 
 
+// #4472 -- the price tag on the ideaspark's 170 x 320 glass: the item's name and its price, large and inside the glass;
+// no item chosen says so; a read that failed keeps the price and says for how long.
+static lv_disp_draw_buf_t draw_tag;
+static lv_color_t buf_tag[170 * 40];
+static lv_disp_drv_t disp_tag;
+static void price_tag(void) {
+    s_lang = "tag";
+    strings_set_lang("en");
+    lv_disp_draw_buf_init(&draw_tag, buf_tag, NULL, 170 * 40);
+    lv_disp_drv_init(&disp_tag);
+    disp_tag.hor_res = 170; disp_tag.ver_res = 320; disp_tag.flush_cb = flush; disp_tag.draw_buf = &draw_tag;
+    lv_disp_set_default(lv_disp_drv_register(&disp_tag));
+    lv_obj_t *scr = lv_obj_create(NULL);
+    lv_scr_load(scr);
+    ui_build_tag();
+    static shared_t s;
+    memset(&s, 0, sizeof s);
+    s.link = LINK_SELLING;
+    s.has_tag = true;
+    s.tag_stale_min = -1;
+    snprintf(s.tag.name, sizeof s.tag.name, "Espresso");
+    snprintf(s.tag.currency, sizeof s.tag.currency, "EUR");
+    s.tag.price_minor = 250;
+    ui_refresh(&s); pump(50);
+    lv_obj_update_layout(scr);
+    lv_obj_t *name = find(scr, "Espresso"), *price = find_prefix(scr, "2.50");
+    if (!price) price = find_prefix(scr, "EUR");
+    CHECK(name != NULL && price != NULL, "the tag shows its item's name and its price");
+    if (name && price) {
+        lv_area_t n, p;
+        lv_obj_get_coords(name, &n);
+        lv_obj_get_coords(price, &p);
+        CHECK(n.x1 >= 0 && n.x2 <= 170 && p.x1 >= 0 && p.x2 <= 170 && p.y2 <= 320, "both fit on the 170 x 320 glass");
+        CHECK(n.y2 <= p.y1, "the name stands above the price");
+    }
+    s.has_tag = false;
+    snprintf(s.status, sizeof s.status, "%s", T(S_ST_TAG_NONE));
+    ui_refresh(&s); pump(50);
+    CHECK(find(scr, T(S_ST_TAG_NONE)) && !find(scr, "Espresso"), "no item chosen: said, and no old price stands");
+    s.has_tag = true;
+    s.tag_stale_min = 4;
+    snprintf(s.status, sizeof s.status, T(S_ST_TAG_STALE), 4);
+    ui_refresh(&s); pump(50);
+    CHECK(find(scr, "Espresso") && find(scr, "Not updated for 4 min"), "a failed read keeps the price and says for how long");
+}
+
+
 int main(void) {
     lv_init();
     lv_disp_draw_buf_init(&draw, buf, NULL, 480 * 40);
@@ -506,6 +553,7 @@ int main(void) {
     pairing();
     portrait_pairing();
     large_glass_till();
+    price_tag();
     printf("%d passed, %d failed\n", passed, failed);
     return failed ? 1 : 0;
 }
