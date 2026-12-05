@@ -148,6 +148,7 @@
         "kioskMode": false,
         "letterStandard": false,
         "levelBooking": false,
+        "mainActivitiesOrder": false,
         "managedProfileAccess": false,
         "managedProfiles": false,
         "mcpAccess": false,

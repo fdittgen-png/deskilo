@@ -1,0 +1,26 @@
+{
+  "featureMainActivitiesOrderTitle": "Main activity first",
+  "@featureMainActivitiesOrderTitle": {
+    "description": "#4620 the feature: the business chooses the main activity that comes first"
+  },
+  "featureMainActivitiesOrderDesc": "The business chooses which main activity opens the menu and the bar: one for its staff, one for its members. Off, each role keeps its own order.",
+  "@featureMainActivitiesOrderDesc": {
+    "description": "#4620 what the feature does"
+  },
+  "settingLabelMenuStaffFirstActivity": "Menu: what the staff see first",
+  "@settingLabelMenuStaffFirstActivity": {
+    "description": "#4620 a setting: the staff's first main activity"
+  },
+  "settingHintMenuStaffFirstActivity": "calendar, reserve, classes or till: the main activity that opens the menu and the bar for the staff, and for the owners after the overview. The others follow in the usual order.",
+  "@settingHintMenuStaffFirstActivity": {
+    "description": "#4620 a setting: the staff's first main activity"
+  },
+  "settingLabelMenuMemberFirstActivity": "Menu: what members see first",
+  "@settingLabelMenuMemberFirstActivity": {
+    "description": "#4620 a setting: a member's first main activity"
+  },
+  "settingHintMenuMemberFirstActivity": "reserve, calendar or classes: the main activity that opens the menu and the bar for a member. The others follow in the usual order.",
+  "@settingHintMenuMemberFirstActivity": {
+    "description": "#4620 a setting: a member's first main activity"
+  }
+}

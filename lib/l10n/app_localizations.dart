@@ -21732,6 +21732,18 @@ abstract class AppLocalizations {
   /// **'Retired'**
   String get featureLifecycleRetired;
 
+  /// #4620 what the feature does
+  ///
+  /// In en, this message translates to:
+  /// **'The business chooses which main activity opens the menu and the bar: one for its staff, one for its members. Off, each role keeps its own order.'**
+  String get featureMainActivitiesOrderDesc;
+
+  /// #4620 the feature: the business chooses the main activity that comes first
+  ///
+  /// In en, this message translates to:
+  /// **'Main activity first'**
+  String get featureMainActivitiesOrderTitle;
+
   /// #914 managed profile access: name
   ///
   /// In en, this message translates to:
@@ -56856,6 +56868,18 @@ abstract class AppLocalizations {
   /// **'Fixed by the platform: the longest window one assistant read may ask for. It bounds the query; it is not a permission to scan more.'**
   String get settingHintMcpReadRangeDays;
 
+  /// #4620 a setting: a member's first main activity
+  ///
+  /// In en, this message translates to:
+  /// **'reserve, calendar or classes: the main activity that opens the menu and the bar for a member. The others follow in the usual order.'**
+  String get settingHintMenuMemberFirstActivity;
+
+  /// #4620 a setting: the staff's first main activity
+  ///
+  /// In en, this message translates to:
+  /// **'calendar, reserve, classes or till: the main activity that opens the menu and the bar for the staff, and for the owners after the overview. The others follow in the usual order.'**
+  String get settingHintMenuStaffFirstActivity;
+
   /// #2487 settings: Setting hint.
   ///
   /// In en, this message translates to:
@@ -57683,6 +57707,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Assistant read range'**
   String get settingLabelMcpReadRangeDays;
+
+  /// #4620 a setting: a member's first main activity
+  ///
+  /// In en, this message translates to:
+  /// **'Menu: what members see first'**
+  String get settingLabelMenuMemberFirstActivity;
+
+  /// #4620 a setting: the staff's first main activity
+  ///
+  /// In en, this message translates to:
+  /// **'Menu: what the staff see first'**
+  String get settingLabelMenuStaffFirstActivity;
 
   /// #2487 settings: Setting label.
   ///

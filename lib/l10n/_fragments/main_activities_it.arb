@@ -1,0 +1,8 @@
+{
+  "featureMainActivitiesOrderTitle": "Attività principale per prima",
+  "featureMainActivitiesOrderDesc": "L'azienda sceglie quale attività principale apre il menu e la barra: una per il suo staff, una per i suoi membri. Disattivato, ogni ruolo mantiene il proprio ordine.",
+  "settingLabelMenuStaffFirstActivity": "Menu: cosa vede per primo lo staff",
+  "settingHintMenuStaffFirstActivity": "calendar, reserve, classes o till: l'attività principale che apre il menu e la barra per lo staff, e per i titolari dopo la panoramica. Le altre seguono nell'ordine consueto.",
+  "settingLabelMenuMemberFirstActivity": "Menu: cosa vedono per primo i membri",
+  "settingHintMenuMemberFirstActivity": "reserve, calendar o classes: l'attività principale che apre il menu e la barra per un membro. Le altre seguono nell'ordine consueto."
+}

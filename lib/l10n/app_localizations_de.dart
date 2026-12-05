@@ -13551,6 +13551,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get featureLifecycleRetired => 'Eingestellt';
 
   @override
+  String get featureMainActivitiesOrderDesc =>
+      'Das Unternehmen wählt, welche Hauptaktivität das Menü und die Leiste eröffnet: eine für sein Team, eine für seine Mitglieder. Aus behält jede Rolle ihre eigene Reihenfolge.';
+
+  @override
+  String get featureMainActivitiesOrderTitle => 'Hauptaktivität zuerst';
+
+  @override
   String get featureManagedProfileAccess => 'Wer ein Profil verwaltet';
 
   @override
@@ -35988,6 +35995,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'Von der Plattform festgelegt: das längste Zeitfenster, das eine Assistenten-Abfrage anfordern darf. Es begrenzt die Abfrage; es ist keine Erlaubnis, mehr zu lesen.';
 
   @override
+  String get settingHintMenuMemberFirstActivity =>
+      'reserve, calendar oder classes: die Hauptaktivität, die das Menü und die Leiste für ein Mitglied eröffnet. Die anderen folgen in der gewohnten Reihenfolge.';
+
+  @override
+  String get settingHintMenuStaffFirstActivity =>
+      'calendar, reserve, classes oder till: die Hauptaktivität, die das Menü und die Leiste für das Team eröffnet, und für die Inhaber nach der Übersicht. Die anderen folgen in der gewohnten Reihenfolge.';
+
+  @override
   String get settingHintMessagingEditWindowMinutes =>
       'Minuten nach dem Senden, in denen der Absender eine Nachricht noch korrigieren darf. Eine Nachricht eines Arbeitsbereichs liest den Wert ihres Arbeitsbereichs, eine persönliche oder Gruppennachricht den Plattformwert.';
 
@@ -36500,6 +36515,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settingLabelMcpReadRangeDays => 'Lesezeitraum des Assistenten';
+
+  @override
+  String get settingLabelMenuMemberFirstActivity =>
+      'Menü: was Mitglieder zuerst sehen';
+
+  @override
+  String get settingLabelMenuStaffFirstActivity =>
+      'Menü: was das Team zuerst sieht';
 
   @override
   String get settingLabelMessagingEditWindowMinutes =>
