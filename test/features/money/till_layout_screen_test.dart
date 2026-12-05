@@ -53,14 +53,14 @@ void main() {
         (tester) async {
       await _open(tester, DemoTillLayouts(), const Size(1024, 900), passes: passes);
       await _tap(tester, const ValueKey('till-layout-template-bakery'));
-      await tester.pumpAndSettle(); // the editor is in place before Add is pressed
+      await tester.pump(const Duration(milliseconds: 600)); // the editor is in place before Add is pressed
       await _tap(tester, const ValueKey('till-layout-add'));
       await tester.pumpAndSettle();
       expect(find.byKey(const ValueKey('till-layout-add-calculator')), findsOneWidget);
       // the catalogue builds its tiles as they scroll in: scroll to its end before judging the last kind
       final list = find.ancestor(of: find.byKey(const ValueKey('till-layout-add-calculator')), matching: find.byType(Scrollable)).first;
       await tester.drag(list, const Offset(0, -2000));
-      await tester.pumpAndSettle();
+      await tester.pump(const Duration(milliseconds: 600));
       expect(find.byKey(const ValueKey('till-layout-add-studio_passes')), passes ? findsOneWidget : findsNothing);
     });
   }
