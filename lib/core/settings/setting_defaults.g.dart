@@ -92,6 +92,8 @@ abstract final class SettingDefaults {
   static const int counterOfflinePriceTolerancePercent = 0;
   /// `counter.paid_out_limit_minor`
   static const int counterPaidOutLimitMinor = 0;
+  /// `counter.selling_place`
+  static const String counterSellingPlace = 'MAIN';
   /// `counter.terminal_operator_minutes`
   static const int counterTerminalOperatorMinutes = 30;
   /// `counter.terminal_pair_attempts`
@@ -140,6 +142,10 @@ abstract final class SettingDefaults {
   static const int mcpProbeFreshnessMinutes = 15;
   /// `mcp.read_range_days`
   static const int mcpReadRangeDays = 31;
+  /// `menu.member_first_activity`
+  static const String menuMemberFirstActivity = 'reserve';
+  /// `menu.staff_first_activity`
+  static const String menuStaffFirstActivity = 'calendar';
   /// `messaging.edit_window_minutes`
   static const int messagingEditWindowMinutes = 15;
   /// `messaging.group_creation_per_hour`

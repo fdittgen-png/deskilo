@@ -8047,6 +8047,8 @@
   "featureLifecycleActive": "Aktiv",
   "featureLifecycleDeprecated": "Veraltet",
   "featureLifecycleRetired": "Eingestellt",
+  "featureMainActivitiesOrderDesc": "Das Unternehmen wählt, welche Hauptaktivität das Menü und die Leiste eröffnet: eine für sein Team, eine für seine Mitglieder. Aus behält jede Rolle ihre eigene Reihenfolge.",
+  "featureMainActivitiesOrderTitle": "Hauptaktivität zuerst",
   "featureManagedProfileAccess": "Wer ein Profil verwaltet",
   "@featureManagedProfileAccess": {
     "description": "#914 managed profile access: name"
@@ -21291,6 +21293,7 @@
     "description": "#4373 setting hint"
   },
   "settingHintCounterPaidOutLimit": "Der größte Betrag in Untereinheiten der Betriebswährung (Cent), den eine Entnahme aus der Schublade ohne jemanden haben darf, der ausgehende Zahlungen erfassen darf. 0 heißt keine Grenze.",
+  "settingHintCounterSellingPlace": "Der Code eines Orts des Unternehmens, der Bestand führt, zum Beispiel MAIN. Ein Verkauf an der Kasse nimmt die Ware von diesem Ort und von allen Orten darunter; eine Kasse kann einen eigenen Ort nennen.",
   "settingHintCounterTerminalOperatorMinutes": "Wie lange ein Kassierer, der ein Kassenterminal freigegeben hat, darauf verkauft, bevor er es erneut freigibt; nie länger als seine eigene Anmeldung.",
   "settingHintCounterTerminalPairAttempts": "Wie oft ein Code mit einem falschen Gerät oder Nachweis vorgelegt werden darf, bevor er verbraucht ist.",
   "settingHintCounterTerminalPairMinutes": "Wie lange der Code gilt, der ein Kassengerät verbindet. Eine Änderung gilt für den nächsten Code, nicht für einen bereits vergebenen.",
@@ -21342,6 +21345,8 @@
   "@settingHintMcpReadRangeDays": {
     "description": "#2487 settings: Setting hint."
   },
+  "settingHintMenuMemberFirstActivity": "reserve, calendar oder classes: die Hauptaktivität, die das Menü und die Leiste für ein Mitglied eröffnet. Die anderen folgen in der gewohnten Reihenfolge.",
+  "settingHintMenuStaffFirstActivity": "calendar, reserve, classes oder till: die Hauptaktivität, die das Menü und die Leiste für das Team eröffnet, und für die Inhaber nach der Übersicht. Die anderen folgen in der gewohnten Reihenfolge.",
   "settingHintMessagingEditWindowMinutes": "Minuten nach dem Senden, in denen der Absender eine Nachricht noch korrigieren darf. Eine Nachricht eines Arbeitsbereichs liest den Wert ihres Arbeitsbereichs, eine persönliche oder Gruppennachricht den Plattformwert.",
   "@settingHintMessagingEditWindowMinutes": {
     "description": "#2487 settings: Setting hint."
@@ -21606,6 +21611,7 @@
     "description": "#4373 setting label"
   },
   "settingLabelCounterPaidOutLimit": "Größte Entnahme ohne Freigabe",
+  "settingLabelCounterSellingPlace": "Ort, von dem die Kasse verkauft",
   "settingLabelCounterTerminalOperatorMinutes": "Kassierer eines Geräts: Minuten",
   "settingLabelCounterTerminalPairAttempts": "Verbindungscode eines Geräts: Versuche",
   "settingLabelCounterTerminalPairMinutes": "Verbindungscode eines Geräts: Minuten",
@@ -21657,6 +21663,8 @@
   "@settingLabelMcpReadRangeDays": {
     "description": "#2487 settings: Setting label."
   },
+  "settingLabelMenuMemberFirstActivity": "Menü: was Mitglieder zuerst sehen",
+  "settingLabelMenuStaffFirstActivity": "Menü: was das Team zuerst sieht",
   "settingLabelMessagingEditWindowMinutes": "Bearbeitungsfenster für Nachrichten",
   "@settingLabelMessagingEditWindowMinutes": {
     "description": "#2487 settings: Setting label."
@@ -26732,8 +26740,13 @@
   "tillDrawerRefusalNameTaken": "Eine andere Kasse dieses Betriebs hat diesen Namen schon.",
   "tillDrawerRefusalOpenFirst": "Öffnen Sie zuerst die Kasse: Ein Verkauf braucht eine offene Sitzung an seiner Kasse.",
   "tillDrawerRefusalReasonUnknown": "Dieser Grund steht nicht auf der Liste des Betriebs. Wählen Sie einen aus der Liste.",
+  "tillDrawerRefusalSellingPlace": "Von diesem Ort kann eine Kasse nicht verkaufen. Wählen Sie einen genutzten Ort, der Bestand führt.",
   "tillDrawerRefusalSessionGone": "Diese Sitzung ist nicht mehr offen.",
   "tillDrawerRefusalTillUnknown": "Das ist keine aktive Kasse dieses Betriebs.",
+  "tillDrawerSellingPlace": "Verkaufsort",
+  "tillDrawerSellingPlaceBusiness": "Der Verkaufsort des Betriebs ({code})",
+  "tillDrawerSellingPlaceNote": "Ein Verkauf an dieser Kasse nimmt die Ware von diesem Ort und von allen Orten darunter, das früheste Datum zuerst. Von einem Ort daneben, etwa einem Lager, wird nicht verkauft.",
+  "tillDrawerSellingPlaceStored": "Ein Ort, der nicht mehr genutzt wird",
   "tillDrawerStateClosed": "Geschlossen",
   "tillDrawerStateOff": "Abgeschaltet",
   "tillDrawerStateOpen": "Offen · Wechselgeld {float}",

@@ -1,0 +1,8 @@
+{
+  "featureMainActivitiesOrderTitle": "Hauptaktivität zuerst",
+  "featureMainActivitiesOrderDesc": "Das Unternehmen wählt, welche Hauptaktivität das Menü und die Leiste eröffnet: eine für sein Team, eine für seine Mitglieder. Aus behält jede Rolle ihre eigene Reihenfolge.",
+  "settingLabelMenuStaffFirstActivity": "Menü: was das Team zuerst sieht",
+  "settingHintMenuStaffFirstActivity": "calendar, reserve, classes oder till: die Hauptaktivität, die das Menü und die Leiste für das Team eröffnet, und für die Inhaber nach der Übersicht. Die anderen folgen in der gewohnten Reihenfolge.",
+  "settingLabelMenuMemberFirstActivity": "Menü: was Mitglieder zuerst sehen",
+  "settingHintMenuMemberFirstActivity": "reserve, calendar oder classes: die Hauptaktivität, die das Menü und die Leiste für ein Mitglied eröffnet. Die anderen folgen in der gewohnten Reihenfolge."
+}

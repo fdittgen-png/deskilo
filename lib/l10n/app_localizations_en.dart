@@ -13419,6 +13419,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get featureLifecycleRetired => 'Retired';
 
   @override
+  String get featureMainActivitiesOrderDesc =>
+      'The business chooses which main activity opens the menu and the bar: one for its staff, one for its members. Off, each role keeps its own order.';
+
+  @override
+  String get featureMainActivitiesOrderTitle => 'Main activity first';
+
+  @override
   String get featureManagedProfileAccess => 'Who administers a profile';
 
   @override
@@ -35522,6 +35529,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The largest amount, in minor units of the business currency (cents), that a paid-out from the drawer may be without someone who may record outgoing payments. 0 means no limit.';
 
   @override
+  String get settingHintCounterSellingPlace =>
+      'The code of a place of the business that holds stock, for example MAIN. A sale at the till takes goods from this place and from every place below it; a till can name a place of its own.';
+
+  @override
   String get settingHintCounterTerminalOperatorMinutes =>
       'How long a cashier who authorized a till board sells on it before authorizing it again; never longer than their own sign-in.';
 
@@ -35616,6 +35627,14 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingHintMcpReadRangeDays =>
       'Fixed by the platform: the longest window one assistant read may ask for. It bounds the query; it is not a permission to scan more.';
+
+  @override
+  String get settingHintMenuMemberFirstActivity =>
+      'reserve, calendar or classes: the main activity that opens the menu and the bar for a member. The others follow in the usual order.';
+
+  @override
+  String get settingHintMenuStaffFirstActivity =>
+      'calendar, reserve, classes or till: the main activity that opens the menu and the bar for the staff, and for the owners after the overview. The others follow in the usual order.';
 
   @override
   String get settingHintMessagingEditWindowMinutes =>
@@ -36044,6 +36063,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Largest paid-out without approval';
 
   @override
+  String get settingLabelCounterSellingPlace => 'Place the till sells from';
+
+  @override
   String get settingLabelCounterTerminalOperatorMinutes =>
       'Board cashier: minutes';
 
@@ -36127,6 +36149,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingLabelMcpReadRangeDays => 'Assistant read range';
+
+  @override
+  String get settingLabelMenuMemberFirstActivity =>
+      'Menu: what members see first';
+
+  @override
+  String get settingLabelMenuStaffFirstActivity =>
+      'Menu: what the staff see first';
 
   @override
   String get settingLabelMessagingEditWindowMinutes => 'Message edit window';
@@ -45181,12 +45211,31 @@ class AppLocalizationsEn extends AppLocalizations {
       'This reason is not on the business\'s list. Choose one from the list.';
 
   @override
+  String get tillDrawerRefusalSellingPlace =>
+      'A till cannot sell from this place. Choose a place that holds stock and is in use.';
+
+  @override
   String get tillDrawerRefusalSessionGone =>
       'This session is not open any more.';
 
   @override
   String get tillDrawerRefusalTillUnknown =>
       'This is not an active till of this business.';
+
+  @override
+  String get tillDrawerSellingPlace => 'Selling place';
+
+  @override
+  String tillDrawerSellingPlaceBusiness(String code) {
+    return 'The business’s selling place ($code)';
+  }
+
+  @override
+  String get tillDrawerSellingPlaceNote =>
+      'A sale at this till takes goods from this place and from every place below it, the first to expire first. A place beside it, such as a back store, is not sold from.';
+
+  @override
+  String get tillDrawerSellingPlaceStored => 'A place no longer in use';
 
   @override
   String get tillDrawerStateClosed => 'Closed';

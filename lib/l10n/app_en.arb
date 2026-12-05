@@ -17821,6 +17821,14 @@
   "@featureLifecycleRetired": {
     "description": "#1850 lifecycle: retired, key kept"
   },
+  "featureMainActivitiesOrderDesc": "The business chooses which main activity opens the menu and the bar: one for its staff, one for its members. Off, each role keeps its own order.",
+  "@featureMainActivitiesOrderDesc": {
+    "description": "#4620 what the feature does"
+  },
+  "featureMainActivitiesOrderTitle": "Main activity first",
+  "@featureMainActivitiesOrderTitle": {
+    "description": "#4620 the feature: the business chooses the main activity that comes first"
+  },
   "featureManagedProfileAccess": "Who administers a profile",
   "@featureManagedProfileAccess": {
     "description": "#914 managed profile access: name"
@@ -46346,6 +46354,10 @@
   "@settingHintCounterPaidOutLimit": {
     "description": "#4367 setting label/hint or refusal"
   },
+  "settingHintCounterSellingPlace": "The code of a place of the business that holds stock, for example MAIN. A sale at the till takes goods from this place and from every place below it; a till can name a place of its own.",
+  "@settingHintCounterSellingPlace": {
+    "description": "#4492 the place a till sells from: the setting counter.selling_place"
+  },
   "settingHintCounterTerminalOperatorMinutes": "How long a cashier who authorized a till board sells on it before authorizing it again; never longer than their own sign-in.",
   "@settingHintCounterTerminalOperatorMinutes": {
     "description": "#4454 the setting counter.terminal_operator_minutes in the business settings"
@@ -46441,6 +46453,14 @@
   "settingHintMcpReadRangeDays": "Fixed by the platform: the longest window one assistant read may ask for. It bounds the query; it is not a permission to scan more.",
   "@settingHintMcpReadRangeDays": {
     "description": "#2487 settings: Setting hint."
+  },
+  "settingHintMenuMemberFirstActivity": "reserve, calendar or classes: the main activity that opens the menu and the bar for a member. The others follow in the usual order.",
+  "@settingHintMenuMemberFirstActivity": {
+    "description": "#4620 a setting: a member's first main activity"
+  },
+  "settingHintMenuStaffFirstActivity": "calendar, reserve, classes or till: the main activity that opens the menu and the bar for the staff, and for the owners after the overview. The others follow in the usual order.",
+  "@settingHintMenuStaffFirstActivity": {
+    "description": "#4620 a setting: the staff's first main activity"
   },
   "settingHintMessagingEditWindowMinutes": "Minutes after sending in which the author may still correct a message. A workspace message reads its workspace, a personal or group message the platform value.",
   "@settingHintMessagingEditWindowMinutes": {
@@ -46898,6 +46918,10 @@
   "@settingLabelCounterPaidOutLimit": {
     "description": "#4367 setting label/hint or refusal"
   },
+  "settingLabelCounterSellingPlace": "Place the till sells from",
+  "@settingLabelCounterSellingPlace": {
+    "description": "#4492 the place a till sells from: the setting counter.selling_place"
+  },
   "settingLabelCounterTerminalOperatorMinutes": "Board cashier: minutes",
   "@settingLabelCounterTerminalOperatorMinutes": {
     "description": "#4454 the setting counter.terminal_operator_minutes in the business settings"
@@ -46993,6 +47017,14 @@
   "settingLabelMcpReadRangeDays": "Assistant read range",
   "@settingLabelMcpReadRangeDays": {
     "description": "#2487 settings: Setting label."
+  },
+  "settingLabelMenuMemberFirstActivity": "Menu: what members see first",
+  "@settingLabelMenuMemberFirstActivity": {
+    "description": "#4620 a setting: a member's first main activity"
+  },
+  "settingLabelMenuStaffFirstActivity": "Menu: what the staff see first",
+  "@settingLabelMenuStaffFirstActivity": {
+    "description": "#4620 a setting: the staff's first main activity"
   },
   "settingLabelMessagingEditWindowMinutes": "Message edit window",
   "@settingLabelMessagingEditWindowMinutes": {
@@ -58810,6 +58842,10 @@
   "@tillDrawerRefusalReasonUnknown": {
     "description": "#4367 till sessions: the cash drawer"
   },
+  "tillDrawerRefusalSellingPlace": "A till cannot sell from this place. Choose a place that holds stock and is in use.",
+  "@tillDrawerRefusalSellingPlace": {
+    "description": "#4492 the place a till sells from: the server refused the place chosen for a till"
+  },
   "tillDrawerRefusalSessionGone": "This session is not open any more.",
   "@tillDrawerRefusalSessionGone": {
     "description": "#4367 till sessions: the cash drawer"
@@ -58817,6 +58853,27 @@
   "tillDrawerRefusalTillUnknown": "This is not an active till of this business.",
   "@tillDrawerRefusalTillUnknown": {
     "description": "#4367 till sessions: the cash drawer"
+  },
+  "tillDrawerSellingPlace": "Selling place",
+  "@tillDrawerSellingPlace": {
+    "description": "#4492 the place a till sells from: the label of the choice on a till's sheet"
+  },
+  "tillDrawerSellingPlaceBusiness": "The business’s selling place ({code})",
+  "@tillDrawerSellingPlaceBusiness": {
+    "description": "#4492 the place a till sells from: the choice that gives a till no place of its own; code is the code of the place the business sells from, for example MAIN",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "tillDrawerSellingPlaceNote": "A sale at this till takes goods from this place and from every place below it, the first to expire first. A place beside it, such as a back store, is not sold from.",
+  "@tillDrawerSellingPlaceNote": {
+    "description": "#4492 the place a till sells from: the sentence under the choice"
+  },
+  "tillDrawerSellingPlaceStored": "A place no longer in use",
+  "@tillDrawerSellingPlaceStored": {
+    "description": "#4492 the place a till sells from: the place a till still has although the list no longer offers it"
   },
   "tillDrawerStateClosed": "Closed",
   "@tillDrawerStateClosed": {

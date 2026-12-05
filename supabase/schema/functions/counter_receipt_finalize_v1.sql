@@ -45,6 +45,9 @@ declare
   v_items uuid[];
   v_taken jsonb := '{}'::jsonb;
   v_key text;
+  v_till uuid;
+  v_below boolean;
+  v_place uuid;
 begin
   v_me := public.counter_actor(p_workspace_id);
   if p_request_id is null or p_receipt_id is null or coalesce(jsonb_typeof(p_tenders), '') <> 'array' then
@@ -185,6 +188,9 @@ begin
   -- without moving anything again. #4436: a lot-tracked line without a lot leaves from the lots on hand, one movement per lot.
   v_goods := '[]'::jsonb;
   v_gno := 0;
+  -- the place this sale takes from is its till's: the session of the receipt names the till; a receipt without a
+  -- session sells from the business's selling place
+  select s.till_id into v_till from public.counter_till_sessions s where s.id = v_rec.till_session_id;
   -- the goods items are locked BEFORE their lots are planned, in id order as the stock path locks them (0847): a sale on
   -- another till waits here, then plans from what the first one left, and two tills never draw the same lot twice
   v_items := array(select distinct (x ->> 'item_id')::uuid from jsonb_array_elements(v_calc -> 'lines') x
@@ -193,13 +199,12 @@ begin
   perform 1 from public.services where id = any (v_items) and workspace_id = p_workspace_id order by id for update;
   for r in select value from jsonb_array_elements(v_calc -> 'lines') loop
     v_gno := v_gno + 1;
-    -- #4478: a returned deposit comes back into stock, from the customer to the place a sale takes from
+    -- a returned deposit comes back into stock, from the customer to the selling place itself
     if r #>> '{line,supply}' = 'goods' and r #>> '{line,kind}' = 'deposit_return' then
       if not public.feature_effective(p_workspace_id, 'stockManagement') then
         raise exception 'goods are not sold here: the goods ledger is off' using errcode = 'DKL07', detail = 'goods_off';
       end if;
-      v_main := coalesce(nullif(r #>> '{input,from_location_id}', '')::uuid,
-                         (select sl.id from public.stock_locations sl where sl.workspace_id = p_workspace_id and sl.code = 'MAIN' limit 1));
+      v_main := coalesce(nullif(r #>> '{input,from_location_id}', '')::uuid, public.counter_selling_place(p_workspace_id, v_till));
       if v_main is null then
         raise exception 'no place to take the goods back to' using errcode = 'DKL07', detail = 'from_place';
       end if;
@@ -211,24 +216,26 @@ begin
       if not public.feature_effective(p_workspace_id, 'stockManagement') then
         raise exception 'goods are not sold here: the goods ledger is off' using errcode = 'DKL07', detail = 'goods_off';
       end if;
-      v_main := coalesce(nullif(r #>> '{input,from_location_id}', '')::uuid,
-                         (select sl.id from public.stock_locations sl where sl.workspace_id = p_workspace_id and sl.code = 'MAIN' limit 1));
+      v_main := coalesce(nullif(r #>> '{input,from_location_id}', '')::uuid, public.counter_selling_place(p_workspace_id, v_till));
       if v_main is null then
         raise exception 'no place to take the goods from' using errcode = 'DKL07', detail = 'from_place';
       end if;
       select x.id into v_line_id from public.counter_receipt_lines x where x.receipt_id = v_rec.id and x.line_no = v_gno;
-      -- what the earlier lines of this sale already take from each lot here is planned around, not drawn twice
+      -- a line that names its place leaves from that place alone; any other from the selling place and every place
+      -- below it. What the earlier lines of this sale already take at each place is planned around, not drawn twice
+      v_below := nullif(r #>> '{input,from_location_id}', '') is null;
       for p in select value from jsonb_array_elements(public.counter_goods_parts(p_workspace_id, (r ->> 'item_id')::uuid,
                  nullif(r #>> '{input,variant_id}', '')::uuid, v_main, r #>> '{line,commercial,quantity}',
-                 r #>> '{line,commercial,unit,code}', r -> 'input', v_taken)) loop
-        if p ->> 'lot_id' is not null and p ? 'taken' then
-          v_key := v_main::text || ':' || (p ->> 'lot_id');
+                 r #>> '{line,commercial,unit,code}', r -> 'input', v_taken, v_below)) loop
+        v_place := coalesce(nullif(p ->> 'from', '')::uuid, v_main);
+        if p ? 'taken' then
+          v_key := v_place::text || ':' || coalesce(p ->> 'lot_id', '-');
           v_taken := v_taken || jsonb_build_object(v_key, (coalesce((v_taken ->> v_key)::numeric, 0) + (p ->> 'taken')::numeric)::text);
         end if;
         v_goods := v_goods || jsonb_build_array(jsonb_strip_nulls(jsonb_build_object(
           'item_id', r ->> 'item_id', 'variant_id', nullif(r #>> '{input,variant_id}', ''),
           'quantity', p ->> 'quantity', 'unit', p ->> 'unit',
-          'from', v_main, 'to', public.stock_place(p_workspace_id, 'customer'), 'lot_id', p ->> 'lot_id',
+          'from', v_place, 'to', public.stock_place(p_workspace_id, 'customer'), 'lot_id', p ->> 'lot_id',
           'units', p -> 'units', 'counter_line_id', v_line_id)));
       end loop;
     end if;

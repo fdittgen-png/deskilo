@@ -11,11 +11,16 @@ import 'shell_drawer_entries.dart';
 import 'shell_sales_entries.dart';
 import 'shell_session_entries.dart';
 
+export 'main_activities.dart' show MainActivityLead;
+
 /// The main activities' entries.
 extension MainActivityEntries on DrawerEntries {
   /// The entries of this person's main activities, in their role's order, taken from [destinations] and the groups'
-  /// pages; an activity whose entry is not offered is left out.
-  List<DrawerEntry> mainActivityEntries(List<DrawerEntry> destinations) {
+  /// pages; an activity whose entry is not offered is left out. [lead] is what the business puts first.
+  List<DrawerEntry> mainActivityEntries(
+    List<DrawerEntry> destinations, {
+    MainActivityLead lead = MainActivityLead.none,
+  }) {
     final overview = DrawerEntry(
       'drawer-nav-overview',
       Icons.space_dashboard_outlined,
@@ -33,7 +38,7 @@ extension MainActivityEntries on DrawerEntries {
         e.key: e,
     };
     return [
-      for (final a in mainActivitiesFor(features, permissions))
+      for (final a in mainActivitiesFor(features, permissions, lead: lead))
         ?offered[switch (a) {
           MainActivity.overview => 'drawer-nav-overview',
           MainActivity.reserve => 'drawer-reserve',

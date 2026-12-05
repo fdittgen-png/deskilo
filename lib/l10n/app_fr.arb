@@ -8047,6 +8047,8 @@
   "featureLifecycleActive": "Active",
   "featureLifecycleDeprecated": "Dépréciée",
   "featureLifecycleRetired": "Retirée",
+  "featureMainActivitiesOrderDesc": "L'entreprise choisit l'activité principale qui ouvre le menu et la barre : une pour son équipe, une pour ses membres. Désactivé, chaque rôle garde son propre ordre.",
+  "featureMainActivitiesOrderTitle": "Activité principale en tête",
   "featureManagedProfileAccess": "Qui administre un profil",
   "@featureManagedProfileAccess": {
     "description": "#914 managed profile access: name"
@@ -21291,6 +21293,7 @@
     "description": "#4373 setting hint"
   },
   "settingHintCounterPaidOutLimit": "Le plus grand montant, en unités mineures de la devise de l'entreprise (centimes), d'un retrait du tiroir sans une personne pouvant enregistrer des paiements sortants. 0 signifie aucune limite.",
+  "settingHintCounterSellingPlace": "Le code d’un lieu de l’entreprise qui détient du stock, par exemple MAIN. Une vente en caisse prend les marchandises dans ce lieu et dans tous les lieux qui en dépendent ; une caisse peut nommer son propre lieu.",
   "settingHintCounterTerminalOperatorMinutes": "Combien de temps un caissier qui a autorisé un terminal de caisse y vend avant de l'autoriser à nouveau ; jamais plus longtemps que sa propre connexion.",
   "settingHintCounterTerminalPairAttempts": "Combien de fois un code peut être présenté avec un mauvais appareil ou une mauvaise preuve avant d'être épuisé.",
   "settingHintCounterTerminalPairMinutes": "Durée de validité du code qui relie un appareil de caisse. Un changement vaut pour le prochain code, pas pour un code déjà donné.",
@@ -21342,6 +21345,8 @@
   "@settingHintMcpReadRangeDays": {
     "description": "#2487 settings: Setting hint."
   },
+  "settingHintMenuMemberFirstActivity": "reserve, calendar ou classes : l'activité principale qui ouvre le menu et la barre pour un membre. Les autres suivent dans l'ordre habituel.",
+  "settingHintMenuStaffFirstActivity": "calendar, reserve, classes ou till : l'activité principale qui ouvre le menu et la barre pour l'équipe, et pour les propriétaires après la vue d'ensemble. Les autres suivent dans l'ordre habituel.",
   "settingHintMessagingEditWindowMinutes": "Minutes après l'envoi pendant lesquelles l'auteur peut encore corriger un message. Un message d'espace lit son espace, un message personnel ou de groupe la valeur de la plateforme.",
   "@settingHintMessagingEditWindowMinutes": {
     "description": "#2487 settings: Setting hint."
@@ -21606,6 +21611,7 @@
     "description": "#4373 setting label"
   },
   "settingLabelCounterPaidOutLimit": "Plus grand retrait sans autorisation",
+  "settingLabelCounterSellingPlace": "Lieu d’où la caisse vend",
   "settingLabelCounterTerminalOperatorMinutes": "Caissier d'un appareil : minutes",
   "settingLabelCounterTerminalPairAttempts": "Code de connexion d'un appareil : essais",
   "settingLabelCounterTerminalPairMinutes": "Code de connexion d'un appareil : minutes",
@@ -21657,6 +21663,8 @@
   "@settingLabelMcpReadRangeDays": {
     "description": "#2487 settings: Setting label."
   },
+  "settingLabelMenuMemberFirstActivity": "Menu : ce que les membres voient d'abord",
+  "settingLabelMenuStaffFirstActivity": "Menu : ce que l'équipe voit d'abord",
   "settingLabelMessagingEditWindowMinutes": "Délai de modification d'un message",
   "@settingLabelMessagingEditWindowMinutes": {
     "description": "#2487 settings: Setting label."
@@ -26732,8 +26740,13 @@
   "tillDrawerRefusalNameTaken": "Une autre caisse de cette entreprise porte déjà ce nom.",
   "tillDrawerRefusalOpenFirst": "Ouvrez d'abord la caisse : une vente demande une session ouverte sur sa caisse.",
   "tillDrawerRefusalReasonUnknown": "Ce motif n'est pas dans la liste de l'entreprise. Choisissez-en un dans la liste.",
+  "tillDrawerRefusalSellingPlace": "Une caisse ne peut pas vendre depuis ce lieu. Choisissez un lieu en service qui détient du stock.",
   "tillDrawerRefusalSessionGone": "Cette session n'est plus ouverte.",
   "tillDrawerRefusalTillUnknown": "Ce n'est pas une caisse active de cette entreprise.",
+  "tillDrawerSellingPlace": "Lieu de vente",
+  "tillDrawerSellingPlaceBusiness": "Le lieu de vente de l’entreprise ({code})",
+  "tillDrawerSellingPlaceNote": "Une vente à cette caisse prend les marchandises dans ce lieu et dans tous les lieux qui en dépendent, la date la plus proche d’abord. Un lieu voisin, comme une réserve, ne sert pas à la vente.",
+  "tillDrawerSellingPlaceStored": "Un lieu qui n’est plus utilisé",
   "tillDrawerStateClosed": "Fermée",
   "tillDrawerStateOff": "Désactivée",
   "tillDrawerStateOpen": "Ouverte · fond de caisse {float}",

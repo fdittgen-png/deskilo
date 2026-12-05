@@ -13513,6 +13513,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get featureLifecycleRetired => 'Retirada';
 
   @override
+  String get featureMainActivitiesOrderDesc =>
+      'La empresa elige qué actividad principal abre el menú y la barra: una para su equipo y otra para sus miembros. Desactivado, cada rol mantiene su propio orden.';
+
+  @override
+  String get featureMainActivitiesOrderTitle => 'Actividad principal primero';
+
+  @override
   String get featureManagedProfileAccess => 'Quién administra un perfil';
 
   @override
@@ -35783,6 +35790,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'El mayor importe, en unidades menores de la moneda del negocio (céntimos), de una salida del cajón sin alguien que pueda registrar pagos salientes. 0 significa sin límite.';
 
   @override
+  String get settingHintCounterSellingPlace =>
+      'El código de un lugar de la empresa que tiene existencias, por ejemplo MAIN. Una venta en caja toma la mercancía de este lugar y de todos los que dependen de él; una caja puede indicar un lugar propio.';
+
+  @override
   String get settingHintCounterTerminalOperatorMinutes =>
       'Cuánto tiempo vende un cajero que autorizó un terminal de caja antes de autorizarlo de nuevo; nunca más que su propia sesión.';
 
@@ -35877,6 +35888,14 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get settingHintMcpReadRangeDays =>
       'Fijado por la plataforma: la ventana más larga que puede pedir una lectura del asistente. Acota la consulta; no es un permiso para leer más.';
+
+  @override
+  String get settingHintMenuMemberFirstActivity =>
+      'reserve, calendar o classes: la actividad principal que abre el menú y la barra para un miembro. Las demás siguen en el orden habitual.';
+
+  @override
+  String get settingHintMenuStaffFirstActivity =>
+      'calendar, reserve, classes o till: la actividad principal que abre el menú y la barra para el equipo, y para los propietarios después del resumen. Las demás siguen en el orden habitual.';
 
   @override
   String get settingHintMessagingEditWindowMinutes =>
@@ -36315,6 +36334,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get settingLabelCounterPaidOutLimit => 'Mayor salida sin autorización';
 
   @override
+  String get settingLabelCounterSellingPlace =>
+      'Lugar desde el que vende la caja';
+
+  @override
   String get settingLabelCounterTerminalOperatorMinutes =>
       'Cajero de un dispositivo: minutos';
 
@@ -36406,6 +36429,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settingLabelMcpReadRangeDays => 'Periodo de lectura del asistente';
+
+  @override
+  String get settingLabelMenuMemberFirstActivity =>
+      'Menú: lo que los miembros ven primero';
+
+  @override
+  String get settingLabelMenuStaffFirstActivity =>
+      'Menú: lo que el equipo ve primero';
 
   @override
   String get settingLabelMessagingEditWindowMinutes =>
@@ -45548,11 +45579,30 @@ class AppLocalizationsEs extends AppLocalizations {
       'Este motivo no está en la lista del negocio. Elija uno de la lista.';
 
   @override
+  String get tillDrawerRefusalSellingPlace =>
+      'Una caja no puede vender desde este lugar. Elija un lugar en uso que tenga existencias.';
+
+  @override
   String get tillDrawerRefusalSessionGone => 'Esta sesión ya no está abierta.';
 
   @override
   String get tillDrawerRefusalTillUnknown =>
       'No es una caja activa de este negocio.';
+
+  @override
+  String get tillDrawerSellingPlace => 'Lugar de venta';
+
+  @override
+  String tillDrawerSellingPlaceBusiness(String code) {
+    return 'El lugar de venta del negocio ($code)';
+  }
+
+  @override
+  String get tillDrawerSellingPlaceNote =>
+      'Una venta en esta caja toma la mercancía de este lugar y de todos los lugares que dependen de él, primero la que caduca antes. De un lugar contiguo, como una trastienda, no se vende.';
+
+  @override
+  String get tillDrawerSellingPlaceStored => 'Un lugar que ya no se usa';
 
   @override
   String get tillDrawerStateClosed => 'Cerrada';

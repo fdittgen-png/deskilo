@@ -106,6 +106,49 @@ void main() {
       expect(classesOpenTimetable(_member), isFalse);
     },
   );
+
+  test('the business puts one activity first for its staff and its members, '
+      'only while it chooses the order', () {
+    const lead = MainActivityLead(staff: _A.till, member: _A.classes);
+    const chosen = {..._both, _F.mainActivitiesOrder};
+    expect(mainActivitiesFor(chosen, _member, lead: lead), [
+      _A.classes,
+      _A.reserve,
+      _A.calendar,
+    ]);
+    expect(mainActivitiesFor(chosen, _clerk, lead: lead), [
+      _A.till,
+      _A.calendar,
+      _A.reserve,
+      _A.classes,
+    ]);
+    expect(
+      mainActivitiesFor(chosen, _owner, lead: lead).take(2),
+      [_A.overview, _A.till],
+      reason: 'the owner keeps the overview first',
+    );
+    expect(
+      mainActivitiesFor(_both, _clerk, lead: lead),
+      mainActivitiesFor(_both, _clerk),
+      reason: 'without the feature the role keeps its order',
+    );
+    expect(
+      mainActivitiesFor(
+        {...chosen}..remove(_F.counterReceipts),
+        _clerk,
+        lead: lead,
+      ).first,
+      _A.calendar,
+      reason: 'a lead the person cannot open is left out',
+    );
+  });
+
+  test('a code no activity carries is no choice', () {
+    expect(
+      MainActivityLead.fromCodes(staff: 'bogus', member: 'calendar'),
+      const MainActivityLead(member: _A.calendar),
+    );
+  });
 }
 
 const _activityFeatures = {

@@ -13543,6 +13543,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get featureLifecycleRetired => 'Eingestellt';
 
   @override
+  String get featureMainActivitiesOrderDesc =>
+      'Das Unternehmen wählt, welche Hauptaktivität das Menü und die Leiste eröffnet: eine für sein Team, eine für seine Mitglieder. Aus behält jede Rolle ihre eigene Reihenfolge.';
+
+  @override
+  String get featureMainActivitiesOrderTitle => 'Hauptaktivität zuerst';
+
+  @override
   String get featureManagedProfileAccess => 'Wer ein Profil verwaltet';
 
   @override
@@ -35884,6 +35891,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Der größte Betrag in Untereinheiten der Betriebswährung (Cent), den eine Entnahme aus der Schublade ohne jemanden haben darf, der ausgehende Zahlungen erfassen darf. 0 heißt keine Grenze.';
 
   @override
+  String get settingHintCounterSellingPlace =>
+      'Der Code eines Orts des Unternehmens, der Bestand führt, zum Beispiel MAIN. Ein Verkauf an der Kasse nimmt die Ware von diesem Ort und von allen Orten darunter; eine Kasse kann einen eigenen Ort nennen.';
+
+  @override
   String get settingHintCounterTerminalOperatorMinutes =>
       'Wie lange ein Kassierer, der ein Kassenterminal freigegeben hat, darauf verkauft, bevor er es erneut freigibt; nie länger als seine eigene Anmeldung.';
 
@@ -35978,6 +35989,14 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get settingHintMcpReadRangeDays =>
       'Von der Plattform festgelegt: das längste Zeitfenster, das eine Assistenten-Abfrage anfordern darf. Es begrenzt die Abfrage; es ist keine Erlaubnis, mehr zu lesen.';
+
+  @override
+  String get settingHintMenuMemberFirstActivity =>
+      'reserve, calendar oder classes: die Hauptaktivität, die das Menü und die Leiste für ein Mitglied eröffnet. Die anderen folgen in der gewohnten Reihenfolge.';
+
+  @override
+  String get settingHintMenuStaffFirstActivity =>
+      'calendar, reserve, classes oder till: die Hauptaktivität, die das Menü und die Leiste für das Team eröffnet, und für die Inhaber nach der Übersicht. Die anderen folgen in der gewohnten Reihenfolge.';
 
   @override
   String get settingHintMessagingEditWindowMinutes =>
@@ -36407,6 +36426,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get settingLabelCounterPaidOutLimit => 'Größte Entnahme ohne Freigabe';
 
   @override
+  String get settingLabelCounterSellingPlace =>
+      'Ort, von dem die Kasse verkauft';
+
+  @override
   String get settingLabelCounterTerminalOperatorMinutes =>
       'Kassierer eines Geräts: Minuten';
 
@@ -36492,6 +36515,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settingLabelMcpReadRangeDays => 'Lesezeitraum des Assistenten';
+
+  @override
+  String get settingLabelMenuMemberFirstActivity =>
+      'Menü: was Mitglieder zuerst sehen';
+
+  @override
+  String get settingLabelMenuStaffFirstActivity =>
+      'Menü: was das Team zuerst sieht';
 
   @override
   String get settingLabelMessagingEditWindowMinutes =>
@@ -45694,12 +45725,32 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieser Grund steht nicht auf der Liste des Betriebs. Wählen Sie einen aus der Liste.';
 
   @override
+  String get tillDrawerRefusalSellingPlace =>
+      'Von diesem Ort kann eine Kasse nicht verkaufen. Wählen Sie einen genutzten Ort, der Bestand führt.';
+
+  @override
   String get tillDrawerRefusalSessionGone =>
       'Diese Sitzung ist nicht mehr offen.';
 
   @override
   String get tillDrawerRefusalTillUnknown =>
       'Das ist keine aktive Kasse dieses Betriebs.';
+
+  @override
+  String get tillDrawerSellingPlace => 'Verkaufsort';
+
+  @override
+  String tillDrawerSellingPlaceBusiness(String code) {
+    return 'Der Verkaufsort des Betriebs ($code)';
+  }
+
+  @override
+  String get tillDrawerSellingPlaceNote =>
+      'Ein Verkauf an dieser Kasse nimmt die Ware von diesem Ort und von allen Orten darunter, das früheste Datum zuerst. Von einem Ort daneben, etwa einem Lager, wird nicht verkauft.';
+
+  @override
+  String get tillDrawerSellingPlaceStored =>
+      'Ein Ort, der nicht mehr genutzt wird';
 
   @override
   String get tillDrawerStateClosed => 'Geschlossen';

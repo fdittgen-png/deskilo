@@ -13520,6 +13520,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get featureLifecycleRetired => 'Ritirata';
 
   @override
+  String get featureMainActivitiesOrderDesc =>
+      'L\'azienda sceglie quale attività principale apre il menu e la barra: una per il suo staff, una per i suoi membri. Disattivato, ogni ruolo mantiene il proprio ordine.';
+
+  @override
+  String get featureMainActivitiesOrderTitle => 'Attività principale per prima';
+
+  @override
   String get featureManagedProfileAccess => 'Chi amministra un profilo';
 
   @override
@@ -35824,6 +35831,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'L\'importo massimo, in unità minori della valuta dell\'attività (centesimi), di un prelievo dal cassetto senza qualcuno che possa registrare pagamenti in uscita. 0 significa nessun limite.';
 
   @override
+  String get settingHintCounterSellingPlace =>
+      'Il codice di un luogo dell’attività che detiene scorte, per esempio MAIN. Una vendita in cassa prende la merce da questo luogo e da tutti i luoghi sottostanti; una cassa può indicare un luogo proprio.';
+
+  @override
   String get settingHintCounterTerminalOperatorMinutes =>
       'Per quanto tempo un cassiere che ha autorizzato un terminale di cassa vi vende prima di autorizzarlo di nuovo; mai più a lungo del proprio accesso.';
 
@@ -35918,6 +35929,14 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get settingHintMcpReadRangeDays =>
       'Fissato dalla piattaforma: la finestra più lunga che una lettura dell’assistente può richiedere. Delimita la richiesta; non è un permesso di leggere di più.';
+
+  @override
+  String get settingHintMenuMemberFirstActivity =>
+      'reserve, calendar o classes: l\'attività principale che apre il menu e la barra per un membro. Le altre seguono nell\'ordine consueto.';
+
+  @override
+  String get settingHintMenuStaffFirstActivity =>
+      'calendar, reserve, classes o till: l\'attività principale che apre il menu e la barra per lo staff, e per i titolari dopo la panoramica. Le altre seguono nell\'ordine consueto.';
 
   @override
   String get settingHintMessagingEditWindowMinutes =>
@@ -36354,6 +36373,9 @@ class AppLocalizationsIt extends AppLocalizations {
       'Prelievo massimo senza autorizzazione';
 
   @override
+  String get settingLabelCounterSellingPlace => 'Luogo da cui vende la cassa';
+
+  @override
   String get settingLabelCounterTerminalOperatorMinutes =>
       'Cassiere di un dispositivo: minuti';
 
@@ -36446,6 +36468,14 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get settingLabelMcpReadRangeDays =>
       'Periodo di lettura dell’assistente';
+
+  @override
+  String get settingLabelMenuMemberFirstActivity =>
+      'Menu: cosa vedono per primo i membri';
+
+  @override
+  String get settingLabelMenuStaffFirstActivity =>
+      'Menu: cosa vede per primo lo staff';
 
   @override
   String get settingLabelMessagingEditWindowMinutes =>
@@ -45601,12 +45631,31 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questo motivo non è nell\'elenco dell\'attività. Sceglierne uno dall\'elenco.';
 
   @override
+  String get tillDrawerRefusalSellingPlace =>
+      'Una cassa non può vendere da questo luogo. Scegli un luogo in uso che detiene scorte.';
+
+  @override
   String get tillDrawerRefusalSessionGone =>
       'Questa sessione non è più aperta.';
 
   @override
   String get tillDrawerRefusalTillUnknown =>
       'Non è una cassa attiva di questa attività.';
+
+  @override
+  String get tillDrawerSellingPlace => 'Luogo di vendita';
+
+  @override
+  String tillDrawerSellingPlaceBusiness(String code) {
+    return 'Il luogo di vendita dell’attività ($code)';
+  }
+
+  @override
+  String get tillDrawerSellingPlaceNote =>
+      'Una vendita a questa cassa prende la merce da questo luogo e da tutti i luoghi sottostanti, prima quella che scade prima. Da un luogo accanto, come un retrobottega, non si vende.';
+
+  @override
+  String get tillDrawerSellingPlaceStored => 'Un luogo non più in uso';
 
   @override
   String get tillDrawerStateClosed => 'Chiusa';

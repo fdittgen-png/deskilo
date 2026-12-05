@@ -19,6 +19,7 @@ lib/features/workspace/domain/workspace_feature.dart :: #4561: goodsDelivery (+1
 lib/features/workspace/domain/workspace_feature.dart :: #4369: counterTseDe (+1), as the budget's reason says
 lib/core/demo/demo_space_routing.dart :: #4369: the Demo's TSE signer, the Leipzig house's TSE till and the TSE connection's override beside the other tills (+9), as the budget's reason says
 lib/core/demo/demo_space_routing.dart :: #4561: the goods deliveries wired beside the invoices' commands and the ledger they sell from (+4), as the budget's reason says
-lib/core/demo/data/demo_till_drawer.dart :: #4614: a German drawer's entries signed by its TSE, and the Leipzig float seeded (+23), as the budget's reason says
+lib/core/demo/data/demo_till_drawer.dart :: #4668: a till's selling place, checked as the server checks it (+22), as the budget's reason says
 lib/features/workspace/domain/workspace_feature.dart :: #4371: counterIscaFr (+1), as the budget's reason says
 lib/features/workspace/domain/workspace_feature.dart :: #3633: sessionPasses (+1), as the budget's reason says
+lib/features/workspace/domain/workspace_feature.dart :: #4620: mainActivitiesOrder (+1), as the budget's reason says

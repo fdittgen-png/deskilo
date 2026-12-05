@@ -41,6 +41,11 @@ const _reviewed = {
   // 1081, md5 1eebb71866fb04dfe3edf876d398e87d: 0837 as patched by 0840, 0896 and 0941, unchanged since that port was
   // written) and adds only the two facts of a loss to the insert; probed on dev, rolled back.
   'stock_record@1082',
+  // #4668/1084 (ported from #4492's 0980) restates counter_receipt_finalize_v1 from the LIVE dev body (pg_get_functiondef
+  // at schema 1082, md5 ef62bdcefa83...: 0947 as patched by 0973's four anchors, unchanged since that port was written)
+  // and changes only the place a goods line leaves from and a returned deposit comes back to: the selling place of the
+  // receipt's till, planned over it and the places below it; probed on dev, rolled back.
+  'counter_receipt_finalize_v1@1084',
   // #4614/1071 restates counter_cash_entry_v1 from the LIVE dev body (pg_get_functiondef at schema 1067, md5
   // 42339a6f0edaa283d05524b18ec7e1f6, equal to its snapshot: 0907's text with 0999's cash reasons carried) and adds only
   // the German TSE check before the insert and a DK code for a malformed request; probed on dev, rolled back.

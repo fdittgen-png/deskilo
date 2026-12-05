@@ -138,6 +138,7 @@ import '../../helpers/demo_credit_note_journey.dart';
 import '../../helpers/demo_documents_journeys.dart';
 import '../../helpers/demo_goods_delivery_journey.dart';
 import '../../helpers/demo_house_journeys.dart';
+import '../../helpers/demo_main_activities_journey.dart';
 import '../../helpers/demo_outbox_journeys.dart';
 import '../../helpers/demo_pass_einvoice_journeys.dart';
 import '../../helpers/demo_payment_journeys.dart';
@@ -1699,6 +1700,13 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
       return tenAtTill.revision == 2 && tenAtTill.priceMinor == 13000 && stale && itemTaken &&
           all.where((p) => !p.active).single.id == 'demo-product-five-old';
     },
+  ),
+  // #4620 — the main activity first: Ada puts the classes first for the members; the staff keep the calendar first.
+  WorkspaceFeature.mainActivitiesOrder: _action(
+    _owner,
+    'Ada puts the classes first for the members: Bruno opens the app on the classes, then Reserve and the calendar; '
+        'the staff still open it on the calendar, then Reserve',
+    (_) => mainActivitiesJourney(),
   ),
   // #4532 — accounting export profiles: the DATEV numbers are kept per issuer; a second profile for the same issuer is refused.
   WorkspaceFeature.accountingExportProfiles: _action(
