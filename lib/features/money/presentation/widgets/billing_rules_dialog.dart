@@ -8,6 +8,7 @@ import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/time/clock.dart';
+import '../../../../core/trace/refusal_text.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -57,15 +58,16 @@ class _BillingDialogState extends ConsumerState<_BillingDialog> {
     try {
       await ref
           .read(billingRulesRepositoryProvider)
-          .setBillingRules(workspace.id, _rules);
+          .setBillingRules(workspace.id, _rules, read: widget.initial);
     } on Object catch (e, st) {
       TraceLogger.instance.error('money', 'set billing rules failed',
           error: e, stackTrace: st);
       if (!mounted) return;
       setState(() => _busy = false);
+      // #4674 — DK409: someone changed the rules meanwhile; nothing was saved, what was chosen stays on screen.
       AppSnack.error(
         context,
-        l10n.workspaceGenericError,
+        knownRefusalOf(e) == KnownRefusal.changedMeanwhile ? l10n.workspaceSettingsConflict : l10n.workspaceGenericError,
       );
       return;
     }

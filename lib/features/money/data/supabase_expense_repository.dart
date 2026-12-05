@@ -3,6 +3,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/data/paged_fetch.dart';
+import '../../../core/data/retry.dart';
 import '../domain/expense_repository.dart';
 import '../domain/expense_schedule.dart';
 
@@ -23,19 +24,15 @@ class SupabaseExpenseRepository implements ExpenseRepository {
     required List<RepartitionShare> shares,
     String? sourceEventId,
   }) async {
-    final id = await _client.rpc<dynamic>(
-      'distribute_expense',
-      params: {
-        'p_workspace_id': workspaceId,
-        'p_title': title,
-        'p_amount_cents': amountCents,
-        'p_method': method.name,
-        'p_period': period,
-        'p_shares': [for (final s in shares) s.toJson()],
-        'p_source_event_id': sourceEventId,
-      },
-    );
-    return id as String;
+    return _once('distribute_expense', {
+      'p_workspace_id': workspaceId,
+      'p_title': title,
+      'p_amount_cents': amountCents,
+      'p_method': method.name,
+      'p_period': period,
+      'p_shares': [for (final s in shares) s.toJson()],
+      'p_source_event_id': sourceEventId,
+    });
   }
 
   @override
@@ -175,19 +172,26 @@ class SupabaseExpenseRepository implements ExpenseRepository {
     Map<String, Object?>? supply,
     Map<String, Object?>? vat,
   }) async {
-    final result = await _client.rpc<dynamic>(
-      'submit_expense',
-      params: {
-        'p_workspace_id': workspaceId,
-        'p_amount_cents': amountCents,
-        'p_category': category,
-        'p_description': description,
-        // #731 — a supply: {name | service_id, quantity, unit_price_cents}.
-        'p_supply': supply,
-        // #2357 — sent only with VAT, so an older server still answers.
-        'p_vat': ?vat,
-      },
+    return _once('submit_expense', {
+      'p_workspace_id': workspaceId,
+      'p_amount_cents': amountCents,
+      'p_category': category,
+      'p_description': description,
+      // #731 — a supply: {name | service_id, quantity, unit_price_cents}.
+      'p_supply': supply,
+      // #2357 — sent only with VAT, so an older server still answers.
+      'p_vat': ?vat,
+    });
+  }
+
+  /// #4674 — [command] once per request: one request id, drawn here once, so a retry after a lost answer gets the
+  /// first answer (1087's `<command>_once`), never a second act.
+  Future<String> _once(String command, Map<String, Object?> params) async {
+    final requestId = newRequestId();
+    final answer = await retryTransient(
+      command,
+      () => _client.rpc<dynamic>('${command}_once', params: {...params, 'p_request_id': requestId}),
     );
-    return result as String;
+    return (answer as Map)['id'] as String;
   }
 }

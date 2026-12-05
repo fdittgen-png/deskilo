@@ -1,8 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/workspace_status_computation.dart';
 import 'package:deskilo/features/money/domain/billing_rules.dart';
 import 'package:deskilo/features/money/domain/billing_rules_repository.dart';
 import 'package:deskilo/features/money/domain/workspace_status.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../demo_money.dart';
 
@@ -39,7 +41,12 @@ class DemoBillingRules implements BillingRulesRepository {
   }
 
   @override
-  Future<void> setBillingRules(String workspaceId, BillingRules rules) async {
+  Future<void> setBillingRules(String workspaceId, BillingRules rules, {required BillingRules read}) async {
+    // #4674 — as the server: rules changed since they were read are refused, a repeat of the same save is no change.
+    if (_m.billingRules == rules) return;
+    if (_m.billingRules != read) {
+      throw const PostgrestException(message: 'the billing rules changed since they were read', code: DkCode.dk409);
+    }
     _m.billingRules = rules;
   }
 
