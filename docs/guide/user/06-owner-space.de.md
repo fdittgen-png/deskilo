@@ -695,6 +695,29 @@ Sie führen, wer Ihre Sitzungen gibt, welche Leistungen jede Person gibt und wan
 
 **Siehe auch:** [Kursräume](help:user.sessions.rooms) · [Als Sitzung angeboten](help:user.money.services.session)
 
+<!-- anchor: user.sessions.timetable -->
+### Stundenplan
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Sie tragen Ihre Kurse einmal in die Woche ein; ihre Sitzungen werden für die kommenden Wochen angelegt.
+
+**Schritte**
+
+1. Öffnen Sie **Stammdaten** und tippen Sie auf **Stundenplan**.
+2. Tippen Sie auf **Kurs zur Woche hinzufügen**, wählen Sie **Kurs**, **Fachkraft**, **Raum** und **Tag** und stellen Sie die Uhrzeit ein.
+3. Prüfen Sie **Dauer in Minuten** und **Plätze** (aus dem Kurs übernommen) und den **Erster Tag**, dann speichern: Die Seite sagt, wie viele Sitzungen angelegt wurden.
+
+**Gut zu wissen**
+
+- An einem Schließtag oder Feiertag wird keine Sitzung angelegt; ein Kurs am Samstag oder Sonntag wird wie jeder andere angelegt.
+- Tippen Sie oben auf die Zeile mit den Wochen im Voraus, dann auf **Wochen im Voraus**, um zu ändern, wie viele Wochen im Voraus Sitzungen angelegt werden; jede Stunde kommen die nächsten hinzu.
+- Eine Fachkraft oder ein Raum, die zu der Zeit schon belegt sind, werden abgelehnt, und die Meldung nennt den Tag.
+- **Wenn an dem Tag die Uhr umgestellt wird** entscheidet über eine Uhrzeit, die die Umstellung überspringt oder wiederholt: **Zeit vor der Umstellung** oder **Zeit nach der Umstellung**.
+- Wird ein Eintrag außer Betrieb genommen, entfallen seine Sitzungen ohne Buchung; eine gebuchte Sitzung bleibt, wie sie ist.
+
+**Siehe auch:** [Fachkräfte](help:user.sessions.practitioners) · [Kursräume](help:user.sessions.rooms)
+
 <!-- anchor: user.sessions.products -->
 ### Karten und Mitgliedschaften
 
@@ -738,6 +761,26 @@ Sie buchen einen Platz in den Kursen der nächsten zwei Wochen, setzen sich auf 
 - Eine Stornierung nach der Frist des Unternehmens ist verspätet: Sie werden zuerst gefragt, und nach der Regel des Unternehmens kann die genutzte Sitzung verbraucht bleiben. Eine Buchung behält die Regel, unter der sie gemacht wurde.
 - Kommt die Antwort nicht an, ist **Erneut senden** sicher: nichts wird doppelt gebucht.
 - Ein Kursblock wird ganz gebucht: alle seine Sitzungen oder keine.
+
+<!-- anchor: user.sessions.held -->
+### Meine Karten und Mitgliedschaften
+
+**Zielgruppe:** Mitglied · Administrator:in · Inhaber
+
+Ihre Karten, Probestunden, Einzelstunden und Mitgliedschaften im Betrieb, in dem Sie sind: was übrig ist und bis wann, und Ihre monatlichen Abonnements.
+
+**Schritte**
+
+1. Öffnen Sie **Kurse** und tippen Sie auf **Meine Karten und Mitgliedschaften**, oder tippen Sie es in **Meine Finanzen** an.
+2. Jede Karte zeigt die übrigen von den verkauften Einheiten und den Tag, bis zu dem sie gilt; eine Mitgliedschaft mit Kontingent zeigt die in dieser Woche oder diesem Monat genutzten Einheiten.
+3. Unter **Monatliche Abonnements** zeigt jedes seinen Preis pro Monat, den nächsten abgerechneten Monat und den Tag, an dem eine Pause, eine Kündigung oder ein Ende wirkt.
+
+**Gut zu wissen**
+
+- Was Sie haben, behält die Bedingungen seines Verkaufs: eine spätere Änderung des Produkts ändert hier nichts.
+- Eine verkaufte, noch nicht bezahlte Karte zeigt **Wartet auf die Zahlung**; sie bezahlt eine Einheit, sobald ihre Zahlung beglichen ist.
+- Pausierte Tage verschieben das Ende einer Karte um ebenso viele Tage; eine Einheit an diesen Tagen wird nicht von ihr bezahlt.
+- Um ein Abonnement zu pausieren oder zu kündigen, wenden Sie sich an den Betrieb: Er nimmt die Änderung vor, und die Abrechnung folgt ihr.
 
 <!-- anchor: user.workspace.settings.privacy-records -->
 ### Datenschutzverzeichnisse

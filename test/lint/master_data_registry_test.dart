@@ -39,6 +39,7 @@ const Map<String, String> _masterDataEditors = {
   '/sessions/rooms': '#3630 the rooms sessions are given in',
   '/sessions/products': '#3633 the passes and memberships that pay for the sessions',
   '/sessions/practitioners': '#3630 who gives the sessions, and the services each gives',
+  '/sessions/timetable': '#3631 the weekly classes and the sessions they make',
   '/settings/sites': '#945 the sites',
 };
 

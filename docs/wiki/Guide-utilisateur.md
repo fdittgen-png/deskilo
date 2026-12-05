@@ -420,6 +420,7 @@ Vous êtes dans un espace et voulez atteindre un écran. Tout est dans un seul m
 **Bon à savoir**
 
 - Les destinations vont et viennent selon les fonctionnalités que le propriétaire a activées et selon votre rôle. Un simple membre ne voit aucun des groupes d'administration.
+- Le menu et la barre commencent par vos activités principales, dans l'ordre où votre rôle travaille : un membre commence par **Réserver**, puis le **Calendrier** et les cours ; l'équipe commence par le **Calendrier**, puis **Réserver**, les cours et la caisse ; les propriétaires commencent par la vue d'ensemble. Avec **Activité principale en tête** activé, l'entreprise choisit dans les paramètres celle qui vient en premier pour son équipe et pour ses membres.
 - Lorsque votre espace a activé Événements, **Événements** en haut à droite (l'icône de plateau avec un compteur) rassemble ce qui s'est passé et ce qui attend votre décision ; lorsque le Calendrier contient les alertes, utilisez sa vue **Alertes**. **Scanner un code d'espace** et **Modifier l'espace** apparaissent sur l'écran Réserver quand vous pouvez les utiliser.
 - Sur une fenêtre large, le menu reste ouvert en barre latérale. Une fenêtre étroite ou un texte agrandi utilisent le menu ☰.
 - Dans les applications pour téléphones et ordinateurs, le [Style de navigation](#style-de-navigation) dans Réglages permet de choisir la barre classique en bas avec le bouton rond **Réserver**. Faites glisser cette barre vers le bas pour un affichage plein écran ; faites glisser vers le haut, ou appuyez longuement sur le bouton **Réserver**, pour la faire revenir. Un navigateur utilise toujours le menu.
@@ -1104,6 +1105,7 @@ La liste est longue et vous ne cherchez que des réservations. Les pastilles sou
 
 - Plusieurs pastilles peuvent être actives en même temps.
 - Les pastilles proposées dépendent de ce que votre espace a activé, par exemple les validations.
+- Avec les cours activés, la puce **Cours** montre les cours que vous avez réservés ou attendez, avec leur salle et leur heure; qui organise les cours voit aussi tous ceux qui sont planifiés. Un cours ouvre la liste des cours, ou le planning pour qui les organise.
 
 **Voir aussi:** [L'onglet Calendrier](#longlet-calendrier) · [Agenda, Semaine et Mois dans le Calendrier](#agenda-semaine-et-mois-dans-le-calendrier)
 
@@ -3331,7 +3333,7 @@ Ouvrez **Stock** dans le menu, juste sous **Achats et fournisseurs**. Tout ce qu
 
 **Déplacer des marchandises.** Sur **Transferts**, **Déplacer des marchandises** prend un article d'un emplacement pour le mettre sur un autre. Deux emplacements d'un même site déplacent les marchandises immédiatement ; des emplacements de sites différents les chargent « en route », et elles y restent, visibles sur **Transferts**, jusqu'à leur réception par l'autre site. **Réceptionner** sur un chargement en prend tout ou partie sur un emplacement du site de destination ; ce que vous laissez de côté reste en route. Une quantité est exacte telle que vous la saisissez, et une demande de plus que le stock disponible est refusée en entier : rien ne bouge.
 
-**Sortir des marchandises.** Lorsque la fonction *Sortir des marchandises* est activée et que votre rôle peut déplacer le stock, **Sortir des marchandises** enregistre ce que l'entreprise a utilisé ou perdu, et cela quitte le stock définitivement.
+**Sortir des marchandises.** Lorsque la fonction *Sortir des marchandises* est activée et que votre rôle peut déplacer le stock, **Sortir des marchandises** enregistre ce que l'entreprise a utilisé ou perdu, et cela quitte le stock définitivement. Une perte dit pourquoi : choisissez sa cause — date dépassée, abîmée, avariée, manquante ou autre — et ajoutez une remarque si vous le souhaitez ; une perte sans cause n'est pas enregistrée. La cause et la remarque s'affichent avec le mouvement.
 
 Une vente qui ne peut pas être confirmée parce que le magasin principal contient moins que demandé indique ce que contient le magasin et propose **Ouvrir le stock** pour cet article.
 
@@ -3509,7 +3511,7 @@ Appuyez sur **Encaisser en espèces** et saisissez les **Espèces remises** (ou 
 
 Là où votre pays n'autorise pas encore la caisse, elle nomme l'opération manquante et ne propose rien : rien n'est numéroté ni encaissé. Une ligne de marchandise demande la gestion de stock ; un refus du serveur est dit en mots.
 
-Un article tracé indique d'où il a été pris. Quand vous vendez un article suivi par lot sans choisir de lot, la vente le prend dans les lots en stock, celui qui expire le premier d'abord et jamais un lot périmé ; sous la ligne vendue, la caisse affiche le code de chaque lot tel qu'il a été reçu, avec la quantité prise, par exemple **Lot SUP-A × 2 · Lot SUP-B × 1**, et chaque pièce par son étiquette. Si l'entreprise utilise un lecteur, scannez l'étiquette d'une pièce pour l'ajouter : la vente prend exactement les pièces scannées, et la même pièce deux fois est refusée. Ces identifiants de traçabilité sont figés avec le ticket : modifier plus tard un lot ou une étiquette ne change jamais un ticket déjà émis. Dans le stock, la traçabilité d'un lot ou d'une pièce indique le ticket qui l'a vendu.
+Un article tracé indique d'où il a été pris. Quand vous vendez un article suivi par lot sans choisir de lot, la vente le prend dans les lots en stock, celui qui expire le premier d'abord et jamais un lot périmé ; sous la ligne vendue, la caisse affiche le code de chaque lot tel qu'il a été reçu, avec la quantité prise, par exemple **Lot SUP-A × 2 · Lot SUP-B × 1**, et chaque pièce par son étiquette. Si l'entreprise utilise un lecteur, scannez l'étiquette d'une pièce pour l'ajouter : la vente prend exactement les pièces scannées, et la même pièce deux fois est refusée. Ces identifiants de traçabilité sont figés avec le ticket : modifier plus tard un lot ou une étiquette ne change jamais un ticket déjà émis. Dans le stock, la traçabilité d'un lot ou d'une pièce indique le ticket qui l'a vendu. La caisse prend les marchandises dans son lieu de vente et dans tous les lieux qui en dépendent — le magasin principal `MAIN`, sauf si vous en choisissez un autre : par caisse en modifiant la caisse, ou pour toute l'entreprise dans le réglage *Lieu d'où la caisse vend*. Un lieu voisin, comme une réserve, ne sert pas à la vente.
 
 Pour choisir le lot vous-même, appuyez sur **Choisir le lot** sur la ligne : les lots en stock sont listés avec leur date et ce qu'il en reste, le premier à expirer en premier. Un lot dont la date est dépassée est affiché et ne peut pas être choisi. **Le premier à expirer (choisi par le stock)** rend le choix au stock. Un article qui n'est pas suivi par lot dit qu'il n'a pas de lot à choisir.
 
@@ -4666,6 +4668,29 @@ Vous tenez qui donne vos séances, les prestations de chacun et ses horaires.
 
 **Voir aussi:** [Salles des séances](#salles-des-séances) · [Proposée en séance](#proposée-en-séance)
 
+<!-- anchor: user.sessions.timetable -->
+### Emploi du temps
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous mettez vos cours une fois dans la semaine ; leurs séances sont créées pour les semaines à venir.
+
+**Étapes**
+
+1. Ouvrez **Données de base** et touchez **Emploi du temps**.
+2. Touchez **Ajouter un cours à la semaine**, choisissez le **Cours**, l'**Intervenant**, la **Salle** et le **Jour**, puis l'heure.
+3. Vérifiez **Durée en minutes** et **Places** (repris du cours) et le **Premier jour**, puis enregistrez : la page dit combien de séances ont été créées.
+
+**Bon à savoir**
+
+- Aucune séance n'est créée un jour de fermeture ni un jour férié ; un cours du samedi ou du dimanche est créé comme les autres.
+- Touchez la ligne du haut qui dit combien de semaines à l'avance, puis **Semaines à l'avance**, pour changer combien de semaines à l'avance les séances sont créées ; chaque heure, les suivantes s'ajoutent.
+- Un intervenant ou une salle déjà occupés à cette heure sont refusés, et le message nomme le jour.
+- **Quand l'heure change ce jour-là** décide d'une heure que le changement d'heure saute ou répète : **Heure d'avant le changement** ou **Heure d'après le changement**.
+- Retirer une ligne enlève ses séances que personne n'a réservées ; une séance réservée reste telle quelle.
+
+**Voir aussi:** [Intervenants](#intervenants) · [Salles des séances](#salles-des-séances)
+
 <!-- anchor: user.sessions.products -->
 ### Cartes et abonnements
 
@@ -4709,6 +4734,26 @@ Vous réservez une place dans les cours des deux prochaines semaines, vous inscr
 - Une annulation après le délai de l'entreprise est tardive : on vous le demande d'abord, et selon la règle de l'entreprise la séance utilisée peut rester décomptée. Une réservation garde la règle sous laquelle elle a été faite.
 - Si la réponse n'arrive pas, **Renvoyer** est sans risque : rien n'est réservé deux fois.
 - Un cycle se réserve en entier : toutes ses séances, ou aucune.
+
+<!-- anchor: user.sessions.held -->
+### Mes cartes et abonnements
+
+**Public:** Membre · Administrateur·rice · Propriétaire
+
+Vos cartes, cours d'essai, séances à l'unité et abonnements dans l'entreprise où vous êtes : ce qu'il reste et jusqu'à quand, et vos abonnements mensuels.
+
+**Étapes**
+
+1. Ouvrez **Cours** et touchez **Mes cartes et abonnements**, ou touchez-le dans **Mes finances**.
+2. Chaque carte montre les séances restantes sur celles vendues, et le jour jusqu'auquel elle est valable ; un abonnement avec un quota montre les séances utilisées cette semaine ou ce mois-ci.
+3. Sous **Abonnements mensuels**, chacun montre son prix par mois, le prochain mois facturé, et le jour où une suspension, une résiliation ou une fin prend effet.
+
+**Bon à savoir**
+
+- Ce que vous détenez garde les conditions de sa vente : un changement ultérieur du produit n'y change rien.
+- Une carte vendue et pas encore payée affiche **En attente de son paiement** ; elle paie une séance une fois son paiement réglé.
+- Des dates de gel repoussent la fin d'une carte d'autant de jours ; une séance à ces dates n'est pas payée par elle.
+- Pour suspendre ou résilier un abonnement, adressez-vous à l'entreprise : elle fait le changement, et la facturation le suit.
 
 <!-- anchor: user.workspace.settings.privacy-records -->
 ### Registres de confidentialité

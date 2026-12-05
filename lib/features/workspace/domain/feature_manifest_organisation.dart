@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'workspace_feature.dart';
 
+export 'feature_manifest_shell.dart';
+
 /// #4004 — the organisation of a customer's businesses (decision 0052), and
 /// (#4164) the billing customers, after the registry's parts and the stock
 /// flags, in display order.

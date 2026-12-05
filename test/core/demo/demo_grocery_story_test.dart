@@ -115,7 +115,7 @@ void main() {
     expect(await held(_mugs, shelf), onShelf + _q('2'));
 
     // 9. waste: a mug is written off from the shelf
-    await c.read(stockOperationsProvider).takeOut(ws, StockTakeOutReason.loss, [StockLineDraft(itemId: _mugs, quantity: '1', fromLocationId: shelf)], 'grocery-story-loss');
+    await c.read(stockOperationsProvider).takeOut(ws, StockTakeOutReason.loss, [StockLineDraft(itemId: _mugs, quantity: '1', fromLocationId: shelf)], 'grocery-story-loss', loss: const StockLoss(cause: StockLossCause.damaged));
     expect((await queries.movementsPage(ws, limit: 5)).rows.first.reason, 'loss');
 
     // 5. where is it: every place of the mugs, what was sold and what was written off, and the places add up

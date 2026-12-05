@@ -11,7 +11,7 @@
 
       "lib/core/demo/data/demo_till.dart": 791,
 
-      "lib/core/demo/data/demo_till_drawer.dart": 525,
+      "lib/core/demo/data/demo_till_drawer.dart": 547,
 
       "lib/core/demo/demo_space_routing.dart": 523,
 
@@ -35,7 +35,7 @@
 
       "lib/features/auth/presentation/screens/auth_screen.dart": 525,
 
-      "lib/features/calendar/presentation/screens/calendar_hub_screen.dart": 657,
+      "lib/features/calendar/presentation/screens/calendar_hub_screen.dart": 662,
 
       "lib/features/calendar/presentation/screens/calendar_screen.dart": 576,
 
@@ -1031,7 +1031,7 @@
 
       "reservations": 38,
 
-      "sessions": 3,
+      "sessions": 2,
 
       "stock": 72,
 

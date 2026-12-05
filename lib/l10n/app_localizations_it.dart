@@ -7125,6 +7125,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get calendarKindScheduled => 'Spese programmate';
 
   @override
+  String get calendarKindSession => 'Lezioni';
+
+  @override
   String get calendarKindValidation => 'Convalide';
 
   @override
@@ -7188,6 +7191,11 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String calendarScheduledTitle(String name) {
     return 'Spesa programmata · $name';
+  }
+
+  @override
+  String calendarSessionInRoom(String name, String room) {
+    return '$name · $room';
   }
 
   @override
@@ -13664,6 +13672,13 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get featureLifecycleRetired => 'Ritirata';
+
+  @override
+  String get featureMainActivitiesOrderDesc =>
+      'L\'azienda sceglie quale attività principale apre il menu e la barra: una per il suo staff, una per i suoi membri. Disattivato, ogni ruolo mantiene il proprio ordine.';
+
+  @override
+  String get featureMainActivitiesOrderTitle => 'Attività principale per prima';
 
   @override
   String get featureManagedProfileAccess => 'Chi amministra un profilo';
@@ -22889,6 +22904,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get masterDataSessionRoomsDesc => 'Le sale delle sessioni.';
 
   @override
+  String get masterDataSessionTimetableDesc =>
+      'Le lezioni della settimana e le loro sessioni.';
+
+  @override
   String get masterDataSitesDesc => 'Gli indirizzi e i piani di ciascuno';
 
   @override
@@ -31096,6 +31115,11 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String quotePageTitle(String number) {
+    return 'Preventivo $number';
+  }
+
+  @override
   String get quoteRecordAnswer => 'Registrare la risposta';
 
   @override
@@ -31703,6 +31727,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get refusalBooksClosedPeriodDated =>
       'Questa data è compresa in un periodo contabile chiuso: nulla è stato registrato. È possibile una data del periodo aperto; solo il proprietario può riaprire il periodo.';
+
+  @override
+  String get refusalCalendarRange =>
+      'Il calendario mostra un periodo più breve alla volta. Scegli meno giorni.';
 
   @override
   String get refusalChangedMeanwhile =>
@@ -35220,6 +35248,76 @@ class AppLocalizationsIt extends AppLocalizations {
   String get sessionBookingYouAreIn => 'Ha un posto';
 
   @override
+  String sessionHeldEnded(String date) {
+    return 'Terminato il $date';
+  }
+
+  @override
+  String sessionHeldFrozen(String from, String to) {
+    return 'Sospeso dal $from al $to';
+  }
+
+  @override
+  String sessionHeldLeft(int left, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: 'Restano $left lezioni',
+      one: 'Resta 1 lezione',
+    );
+    return '$_temp0 su $total';
+  }
+
+  @override
+  String get sessionHeldOpenEnd => 'Senza data di fine';
+
+  @override
+  String get sessionHeldOverSection => 'Terminati';
+
+  @override
+  String get sessionHeldPending => 'In attesa del pagamento';
+
+  @override
+  String get sessionHeldRevoked => 'Ritirato dall\'attività';
+
+  @override
+  String sessionHeldUntil(String date) {
+    return 'Valido fino al $date';
+  }
+
+  @override
+  String sessionHeldUsedThisMonth(int used, int quota) {
+    String _temp0 = intl.Intl.pluralLogic(
+      used,
+      locale: localeName,
+      other: '$used lezioni',
+      one: '1 lezione',
+    );
+    return 'Questo mese: $_temp0 su $quota';
+  }
+
+  @override
+  String sessionHeldUsedThisWeek(int used, int quota) {
+    String _temp0 = intl.Intl.pluralLogic(
+      used,
+      locale: localeName,
+      other: '$used lezioni',
+      one: '1 lezione',
+    );
+    return 'Questa settimana: $_temp0 su $quota';
+  }
+
+  @override
+  String get sessionHoldingsEmpty => 'Qui non ha nessun carnet né abbonamento.';
+
+  @override
+  String get sessionHoldingsSubtitle =>
+      'I suoi carnet e abbonamenti in questa attività: cosa resta e fino a quando.';
+
+  @override
+  String get sessionHoldingsTitle => 'I miei carnet e abbonamenti';
+
+  @override
   String get sessionHoursAdd => 'Aggiungi orari';
 
   @override
@@ -35504,6 +35602,170 @@ class AppLocalizationsIt extends AppLocalizations {
   String get sessionSaveFailed => 'Non è stato possibile salvare.';
 
   @override
+  String sessionSubscriptionCancelledFrom(String date) {
+    return 'Disdetto dal $date';
+  }
+
+  @override
+  String sessionSubscriptionEndsOn(String date) {
+    return 'Termina il $date';
+  }
+
+  @override
+  String get sessionSubscriptionHowToChange =>
+      'Per sospendere o disdire un abbonamento, si rivolga all\'attività: fa la modifica, e la fatturazione la segue.';
+
+  @override
+  String sessionSubscriptionNext(String month) {
+    return 'Prossimo mese fatturato: $month';
+  }
+
+  @override
+  String get sessionSubscriptionNoNext => 'Nessun altro mese sarà fatturato';
+
+  @override
+  String sessionSubscriptionPausedFrom(String date) {
+    return 'Sospeso dal $date';
+  }
+
+  @override
+  String sessionSubscriptionPrice(String price) {
+    return '$price al mese';
+  }
+
+  @override
+  String get sessionSubscriptionsSection => 'Abbonamenti mensili';
+
+  @override
+  String get sessionTimetableAdd => 'Aggiungi una lezione alla settimana';
+
+  @override
+  String get sessionTimetableCapacity => 'Posti';
+
+  @override
+  String sessionTimetableCapacityRange(String max) {
+    return 'Posti da 1 a $max.';
+  }
+
+  @override
+  String get sessionTimetableChoosePractitioner => 'Scegli un professionista.';
+
+  @override
+  String get sessionTimetableChooseRoom => 'Scegli una sala.';
+
+  @override
+  String get sessionTimetableChooseService => 'Scegli una lezione.';
+
+  @override
+  String get sessionTimetableClockAfter => 'Ora dopo il cambio';
+
+  @override
+  String get sessionTimetableClockBefore => 'Ora prima del cambio';
+
+  @override
+  String get sessionTimetableClockChange => 'Quando l\'ora cambia quel giorno';
+
+  @override
+  String get sessionTimetableDuration => 'Durata in minuti';
+
+  @override
+  String sessionTimetableDurationRange(String min, String max) {
+    return 'Da $min a $max minuti.';
+  }
+
+  @override
+  String get sessionTimetableEdit => 'Modifica la voce dell\'orario';
+
+  @override
+  String get sessionTimetableEmpty => 'Ancora nessuna lezione nell\'orario.';
+
+  @override
+  String get sessionTimetableFrom => 'Primo giorno';
+
+  @override
+  String get sessionTimetableNew => 'Nuova voce dell\'orario';
+
+  @override
+  String get sessionTimetableNoClasses =>
+      'Nessun servizio è ancora offerto come lezione: sceglilo nella sua scheda.';
+
+  @override
+  String sessionTimetablePlaces(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count posti',
+      one: '1 posto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionTimetablePractitioner => 'Professionista';
+
+  @override
+  String sessionTimetableRefusedOn(String words, String day) {
+    return '$words ($day)';
+  }
+
+  @override
+  String get sessionTimetableRoom => 'Sala';
+
+  @override
+  String sessionTimetableSaved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Salvato: $count sessioni per le prossime settimane.',
+      one: 'Salvato: 1 sessione per le prossime settimane.',
+      zero: 'Salvato: nessuna sessione nelle prossime settimane.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionTimetableService => 'Lezione';
+
+  @override
+  String sessionTimetableStarts(String time) {
+    return 'Inizia alle $time';
+  }
+
+  @override
+  String get sessionTimetableSubtitle =>
+      'Le lezioni della settimana e le sessioni che creano per le prossime settimane.';
+
+  @override
+  String get sessionTimetableTitle => 'Orario';
+
+  @override
+  String get sessionTimetableUntil => 'Ultimo giorno (facoltativo)';
+
+  @override
+  String get sessionTimetableUntilBeforeFrom =>
+      'L\'ultimo giorno viene dopo il primo.';
+
+  @override
+  String get sessionTimetableWeekday => 'Giorno';
+
+  @override
+  String sessionTimetableWeeksAhead(int weeks) {
+    String _temp0 = intl.Intl.pluralLogic(
+      weeks,
+      locale: localeName,
+      other: 'Le sessioni si creano con $weeks settimane di anticipo',
+      one: 'Le sessioni si creano con 1 settimana di anticipo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionTimetableWeeksLabel => 'Settimane di anticipo';
+
+  @override
+  String get sessionTimetableWeeksRange => 'Da 1 a 52 settimane.';
+
+  @override
   String get settingCouldNotSave => 'Impossibile salvare l\'impostazione';
 
   @override
@@ -35727,6 +35989,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'L\'importo massimo, in unità minori della valuta dell\'attività (centesimi), di un prelievo dal cassetto senza qualcuno che possa registrare pagamenti in uscita. 0 significa nessun limite.';
 
   @override
+  String get settingHintCounterSellingPlace =>
+      'Il codice di un luogo dell’attività che detiene scorte, per esempio MAIN. Una vendita in cassa prende la merce da questo luogo e da tutti i luoghi sottostanti; una cassa può indicare un luogo proprio.';
+
+  @override
   String get settingHintCounterTerminalOperatorMinutes =>
       'Per quanto tempo un cassiere che ha autorizzato un terminale di cassa vi vende prima di autorizzarlo di nuovo; mai più a lungo del proprio accesso.';
 
@@ -35821,6 +36087,14 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get settingHintMcpReadRangeDays =>
       'Fissato dalla piattaforma: la finestra più lunga che una lettura dell’assistente può richiedere. Delimita la richiesta; non è un permesso di leggere di più.';
+
+  @override
+  String get settingHintMenuMemberFirstActivity =>
+      'reserve, calendar o classes: l\'attività principale che apre il menu e la barra per un membro. Le altre seguono nell\'ordine consueto.';
+
+  @override
+  String get settingHintMenuStaffFirstActivity =>
+      'calendar, reserve, classes o till: l\'attività principale che apre il menu e la barra per lo staff, e per i titolari dopo la panoramica. Le altre seguono nell\'ordine consueto.';
 
   @override
   String get settingHintMessagingEditWindowMinutes =>
@@ -36257,6 +36531,9 @@ class AppLocalizationsIt extends AppLocalizations {
       'Prelievo massimo senza autorizzazione';
 
   @override
+  String get settingLabelCounterSellingPlace => 'Luogo da cui vende la cassa';
+
+  @override
   String get settingLabelCounterTerminalOperatorMinutes =>
       'Cassiere di un dispositivo: minuti';
 
@@ -36349,6 +36626,14 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get settingLabelMcpReadRangeDays =>
       'Periodo di lettura dell’assistente';
+
+  @override
+  String get settingLabelMenuMemberFirstActivity =>
+      'Menu: cosa vedono per primo i membri';
+
+  @override
+  String get settingLabelMenuStaffFirstActivity =>
+      'Menu: cosa vede per primo lo staff';
 
   @override
   String get settingLabelMessagingEditWindowMinutes =>
@@ -40481,6 +40766,39 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get stockItemsTitle => 'Articoli';
+
+  @override
+  String get stockLossCauseDamaged => 'Danneggiata';
+
+  @override
+  String get stockLossCauseExpired => 'Scaduta';
+
+  @override
+  String get stockLossCauseLabel => 'Causa della perdita';
+
+  @override
+  String get stockLossCauseMissing => 'Mancante';
+
+  @override
+  String get stockLossCauseNone => 'Non registrata';
+
+  @override
+  String get stockLossCauseOther => 'Altro';
+
+  @override
+  String get stockLossCauseRequired => 'Indica perché la merce è andata persa.';
+
+  @override
+  String get stockLossCauseSpoiled => 'Deteriorata';
+
+  @override
+  String get stockLossNoteLabel => 'Nota (facoltativa)';
+
+  @override
+  String get stockLossNoteRow => 'Nota';
+
+  @override
+  String get stockLossNoteTooLong => 'La nota è troppo lunga.';
 
   @override
   String stockLotLabel(String code) {
@@ -45471,12 +45789,31 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questo motivo non è nell\'elenco dell\'attività. Sceglierne uno dall\'elenco.';
 
   @override
+  String get tillDrawerRefusalSellingPlace =>
+      'Una cassa non può vendere da questo luogo. Scegli un luogo in uso che detiene scorte.';
+
+  @override
   String get tillDrawerRefusalSessionGone =>
       'Questa sessione non è più aperta.';
 
   @override
   String get tillDrawerRefusalTillUnknown =>
       'Non è una cassa attiva di questa attività.';
+
+  @override
+  String get tillDrawerSellingPlace => 'Luogo di vendita';
+
+  @override
+  String tillDrawerSellingPlaceBusiness(String code) {
+    return 'Il luogo di vendita dell’attività ($code)';
+  }
+
+  @override
+  String get tillDrawerSellingPlaceNote =>
+      'Una vendita a questa cassa prende la merce da questo luogo e da tutti i luoghi sottostanti, prima quella che scade prima. Da un luogo accanto, come un retrobottega, non si vende.';
+
+  @override
+  String get tillDrawerSellingPlaceStored => 'Un luogo non più in uso';
 
   @override
   String get tillDrawerStateClosed => 'Chiusa';

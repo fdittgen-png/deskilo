@@ -695,6 +695,29 @@ Vous tenez qui donne vos séances, les prestations de chacun et ses horaires.
 
 **Voir aussi:** [Salles des séances](help:user.sessions.rooms) · [Proposée en séance](help:user.money.services.session)
 
+<!-- anchor: user.sessions.timetable -->
+### Emploi du temps
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous mettez vos cours une fois dans la semaine ; leurs séances sont créées pour les semaines à venir.
+
+**Étapes**
+
+1. Ouvrez **Données de base** et touchez **Emploi du temps**.
+2. Touchez **Ajouter un cours à la semaine**, choisissez le **Cours**, l'**Intervenant**, la **Salle** et le **Jour**, puis l'heure.
+3. Vérifiez **Durée en minutes** et **Places** (repris du cours) et le **Premier jour**, puis enregistrez : la page dit combien de séances ont été créées.
+
+**Bon à savoir**
+
+- Aucune séance n'est créée un jour de fermeture ni un jour férié ; un cours du samedi ou du dimanche est créé comme les autres.
+- Touchez la ligne du haut qui dit combien de semaines à l'avance, puis **Semaines à l'avance**, pour changer combien de semaines à l'avance les séances sont créées ; chaque heure, les suivantes s'ajoutent.
+- Un intervenant ou une salle déjà occupés à cette heure sont refusés, et le message nomme le jour.
+- **Quand l'heure change ce jour-là** décide d'une heure que le changement d'heure saute ou répète : **Heure d'avant le changement** ou **Heure d'après le changement**.
+- Retirer une ligne enlève ses séances que personne n'a réservées ; une séance réservée reste telle quelle.
+
+**Voir aussi:** [Intervenants](help:user.sessions.practitioners) · [Salles des séances](help:user.sessions.rooms)
+
 <!-- anchor: user.sessions.products -->
 ### Cartes et abonnements
 
@@ -738,6 +761,26 @@ Vous réservez une place dans les cours des deux prochaines semaines, vous inscr
 - Une annulation après le délai de l'entreprise est tardive : on vous le demande d'abord, et selon la règle de l'entreprise la séance utilisée peut rester décomptée. Une réservation garde la règle sous laquelle elle a été faite.
 - Si la réponse n'arrive pas, **Renvoyer** est sans risque : rien n'est réservé deux fois.
 - Un cycle se réserve en entier : toutes ses séances, ou aucune.
+
+<!-- anchor: user.sessions.held -->
+### Mes cartes et abonnements
+
+**Public:** Membre · Administrateur·rice · Propriétaire
+
+Vos cartes, cours d'essai, séances à l'unité et abonnements dans l'entreprise où vous êtes : ce qu'il reste et jusqu'à quand, et vos abonnements mensuels.
+
+**Étapes**
+
+1. Ouvrez **Cours** et touchez **Mes cartes et abonnements**, ou touchez-le dans **Mes finances**.
+2. Chaque carte montre les séances restantes sur celles vendues, et le jour jusqu'auquel elle est valable ; un abonnement avec un quota montre les séances utilisées cette semaine ou ce mois-ci.
+3. Sous **Abonnements mensuels**, chacun montre son prix par mois, le prochain mois facturé, et le jour où une suspension, une résiliation ou une fin prend effet.
+
+**Bon à savoir**
+
+- Ce que vous détenez garde les conditions de sa vente : un changement ultérieur du produit n'y change rien.
+- Une carte vendue et pas encore payée affiche **En attente de son paiement** ; elle paie une séance une fois son paiement réglé.
+- Des dates de gel repoussent la fin d'une carte d'autant de jours ; une séance à ces dates n'est pas payée par elle.
+- Pour suspendre ou résilier un abonnement, adressez-vous à l'entreprise : elle fait le changement, et la facturation le suit.
 
 <!-- anchor: user.workspace.settings.privacy-records -->
 ### Registres de confidentialité

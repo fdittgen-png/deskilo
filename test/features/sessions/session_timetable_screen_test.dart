@@ -1,0 +1,212 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #3631 (studio S2) -- Master data › Timetable while the sessions are on: with no class offered the sheet says where to offer
+// one; at the desk a class is put on the week with its practitioner, room, day and time, its duration and places taken from
+// the service, and the page says how many sessions it made; on a phone a sheet saved with nothing chosen names what is
+// missing and stores nothing; a change from an old revision is refused in its words and nothing is stored; the weeks ahead
+// are changed from the page.
+import 'dart:async';
+
+import 'package:deskilo/app/app.dart';
+import 'package:deskilo/features/money/domain/service_item.dart';
+import 'package:deskilo/features/sessions/domain/session_timetable.dart';
+import 'package:deskilo/features/sessions/providers/session_providers.dart';
+import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
+import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:timezone/timezone.dart' as tz;
+
+import '../../helpers/demo_money.dart';
+import '../../helpers/mock_providers.dart';
+
+Finder _key(String k) => find.byKey(ValueKey(k));
+
+Future<void> _tap(WidgetTester tester, Finder finder) async {
+  await Scrollable.ensureVisible(tester.element(finder), alignment: 0.5);
+  await tester.pumpAndSettle();
+  await tester.tap(finder);
+  await tester.pumpAndSettle();
+}
+
+/// The page, with [classes] services offered as a class that Ana gives in Studio 1.
+Future<(InMemorySessionTimetable, List<String>)> _pump(
+  WidgetTester tester, {
+  Size size = const Size(1440, 1000),
+  List<String> classes = const [],
+  List<TimetableEntry> entries = const [],
+}) async {
+  tester.view.physicalSize = size;
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+  final money = DemoMoney();
+  final ids = <String>[];
+  for (final name in classes) {
+    final made = await money.commercialTerms.createService(
+      'ws-1',
+      name: name,
+      priceCents: 1500,
+      details: const ServiceDetails(durationMinutes: 60),
+    );
+    await money.commercialTerms.updateService(
+      made.id,
+      const ServiceChange(
+        session: ServiceSessionFacts(
+          offeredAs: ServiceOffer.klass,
+          usualCapacity: 12,
+        ),
+      ),
+    );
+    ids.add(made.id);
+  }
+  final resources = InMemorySessionResources(
+    offered: (_, _) async => true,
+    rooms: {
+      'ws-1': const [SessionRoom(id: 'room-1', name: 'Studio 1', capacity: 14)],
+    },
+    practitioners: {
+      'ws-1': [
+        SessionPractitioner(
+          id: 'ana',
+          displayName: 'Ana',
+          serviceIds: {...ids},
+        ),
+      ],
+    },
+  );
+  final timetable = InMemorySessionTimetable(
+    today: () => DateTime(2026, 3, 2),
+    location: () => tz.UTC,
+    entries: {'ws-1': entries},
+  );
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [
+        ...standardTestOverrides(
+          money: money,
+          sessionResources: resources,
+          sessionTimetable: timetable,
+        ),
+        enabledFeaturesSyncProvider.overrideWithValue(
+          WorkspaceFeature.values.toSet(),
+        ),
+      ],
+      child: const DeskiloApp(),
+    ),
+  );
+  await tester.pumpAndSettle();
+  unawaited(
+    GoRouter.of(tester.element(find.byType(Scaffold).first))
+        .push('/sessions/timetable'),
+  );
+  await tester.pumpAndSettle();
+  return (timetable, ids);
+}
+
+void main() {
+  testWidgets('with no class offered, the sheet says where to offer one', (
+    tester,
+  ) async {
+    await _pump(tester);
+    expect(_key('session-timetable-none'), findsOneWidget);
+    await tester.tap(_key('session-timetable-add'));
+    await tester.pumpAndSettle();
+    expect(_key('session-timetable-no-classes'), findsOneWidget);
+  });
+
+  testWidgets(
+    'at the desk a class is put on the week, and the page says how many sessions it made',
+    (tester) async {
+      final (timetable, ids) = await _pump(tester, classes: ['Yoga']);
+      await tester.tap(_key('session-timetable-add'));
+      await tester.pumpAndSettle();
+      await _tap(tester, _key('session-timetable-service-${ids.single}'));
+      await _tap(tester, _key('session-timetable-practitioner-ana'));
+      await _tap(tester, _key('session-timetable-room-room-1'));
+      await _tap(tester, _key('session-timetable-day-2'));
+      await _tap(tester, _key('session-timetable-save'));
+
+      final entry = (await timetable.entries('ws-1')).single;
+      expect(entry.serviceId, ids.single);
+      expect(entry.weekday, 2);
+      expect(
+        entry.durationMinutes,
+        60,
+        reason: 'the duration comes from the service',
+      );
+      expect(entry.capacity, 12, reason: 'the places from its usual capacity');
+      expect(find.textContaining('Saved:'), findsOneWidget);
+      expect(_key('session-timetable-entry-${entry.id}'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'on a phone, a sheet saved with nothing chosen names what is missing and stores nothing',
+    (tester) async {
+      final (timetable, _) = await _pump(
+        tester,
+        size: const Size(390, 844),
+        classes: ['Yoga'],
+      );
+      await tester.tap(_key('session-timetable-add'));
+      await tester.pumpAndSettle();
+      await _tap(tester, _key('session-timetable-save'));
+      expect(find.text('Choose a class.'), findsWidgets);
+      expect(await timetable.entries('ws-1'), isEmpty);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'a change from an old revision is refused in its words and nothing is stored',
+    (tester) async {
+      final (timetable, ids) = await _pump(tester, classes: ['Yoga']);
+      final saved = await timetable.saveEntry(
+        'ws-1',
+        TimetableEntryDraft(
+          serviceId: ids.single,
+          practitionerId: 'ana',
+          roomId: 'room-1',
+          weekday: 2,
+          startMinute: 600,
+          durationMinutes: 60,
+          capacity: 12,
+          validFrom: DateTime(2026, 3, 2),
+        ),
+      );
+      ProviderScope.containerOf(tester.element(find.byType(Scaffold).last))
+          .invalidate(sessionTimetableProvider('ws-1'));
+      await tester.pumpAndSettle();
+      await _tap(tester, _key('session-timetable-open-${saved.entryId}'));
+      // meanwhile someone else changes it
+      final held = (await timetable.entries('ws-1')).single;
+      await timetable.saveEntry(
+        'ws-1',
+        held.draft,
+        id: held.id,
+        expectedRevision: held.revision,
+      );
+      await _tap(tester, _key('session-timetable-day-3'));
+      await _tap(tester, _key('session-timetable-save'));
+      expect(find.textContaining('was changed meanwhile'), findsWidgets);
+      expect(
+        (await timetable.entries('ws-1')).single.weekday,
+        2,
+        reason: 'nothing is stored',
+      );
+    },
+  );
+
+  testWidgets('the weeks ahead are changed from the page', (tester) async {
+    final (timetable, _) = await _pump(tester);
+    expect(find.text('Sessions are made 8 weeks ahead'), findsOneWidget);
+    await _tap(tester, _key('session-timetable-weeks'));
+    await tester.enterText(_key('session-timetable-weeks-field'), '4');
+    await _tap(tester, _key('session-timetable-weeks-save'));
+    expect(await timetable.weeksAhead('ws-1'), 4);
+    expect(find.text('Sessions are made 4 weeks ahead'), findsOneWidget);
+  });
+}

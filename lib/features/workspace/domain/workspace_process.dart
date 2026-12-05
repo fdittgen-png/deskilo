@@ -350,6 +350,8 @@ const workspaceProcesses = <WorkspaceProcess>[
       // #1598 — beside navigationStyle, for the same reason: it decides
       // what the navigation offers a member, not what anyone may do.
       WorkspaceFeature.memberAccountMenu,
+      // #4620 — beside them: which main activity opens the menu, not a right.
+      WorkspaceFeature.mainActivitiesOrder,
       WorkspaceFeature.demoMode,
     ]),
   ]),

@@ -1,0 +1,189 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #3631 (studio S2) -- the sheet of a timetable entry: the class, who gives it, in which room (none for an online class),
+// the day and the time, the duration and the places, the first and the last day, and what the session does on a day the
+// clock changes. Saved from the revision read; what the server refused is said in its own words, with the day a clash falls
+// on. And the sheet of how many weeks ahead the sessions are made.
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show FilteringTextInputFormatter;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../core/i18n/format_controller.dart';
+import '../../../core/i18n/week_start.dart';
+import '../../../core/l10n/context_l10n.dart';
+import '../../../core/trace/feature_refusals.dart';
+import '../../../core/ui/app_snack.dart';
+import '../../../core/ui/form_kit.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../money/providers/business_day_provider.dart';
+import '../application/session_timetable_commands.dart';
+import '../domain/session_timetable.dart';
+import '../providers/session_providers.dart';
+import 'session_timetable_fields.dart';
+
+/// What the timetable's page does: the sheet of an entry, retiring one, and the weeks ahead.
+abstract final class TimetableEditor {
+  /// Says the outcome of a save, and reads the timetable again.
+  static void _saved(
+    BuildContext context,
+    WidgetRef ref,
+    String workspaceId,
+    TimetableSaved saved,
+  ) {
+    ref.invalidate(sessionTimetableProvider(workspaceId));
+    if (context.mounted) {
+      AppSnack.success(
+        context,
+        context.l10n.sessionTimetableSaved(saved.made + saved.changed),
+      );
+    }
+  }
+
+  /// The words of a refusal: the server's, with the day it names.
+  static String _refusalWords(
+    AppLocalizations l10n,
+    TimetableRefusal? refusal,
+  ) {
+    final words =
+        FeatureRefusals.wordsFor(l10n, refusal?.code ?? '', refusal?.details) ??
+        l10n.sessionSaveFailed;
+    return switch (refusal?.day) {
+      final day? when day.isNotEmpty => l10n.sessionTimetableRefusedOn(
+        words,
+        day,
+      ),
+      _ => words,
+    };
+  }
+
+  /// Retires [entry] or brings it back.
+  static Future<void> setRetired(
+    BuildContext context,
+    WidgetRef ref,
+    String workspaceId,
+    TimetableEntry entry, {
+    required bool retired,
+  }) async {
+    final outcome = await ref
+        .read(sessionTimetableCommandsProvider)
+        .saveEntry(
+          workspaceId,
+          entry.draft.retiredAs(retired: retired),
+          id: entry.id,
+          revision: entry.revision,
+        );
+    if (!context.mounted) return;
+    switch (outcome) {
+      case (saved: final saved?, refusal: _):
+        _saved(context, ref, workspaceId, saved);
+      case (saved: null, :final refusal):
+        ref.invalidate(sessionTimetableProvider(workspaceId));
+        AppSnack.error(context, _refusalWords(context.l10n, refusal));
+    }
+  }
+
+  /// The sheet of how many weeks ahead the sessions are made.
+  static Future<void> openWeeks(
+    BuildContext context,
+    WidgetRef ref,
+    String workspaceId,
+    int weeks,
+  ) async {
+    final l10n = context.l10n;
+    final fields = FormControllers({'weeksAhead': '$weeks'});
+    await showAppFormSheet(
+      context,
+      AppFormSheet(
+        title: l10n.sessionTimetableWeeksLabel,
+        submitLabel: MaterialLocalizations.of(context).saveButtonLabel,
+        submitKey: const ValueKey('session-timetable-weeks-save'),
+        onDispose: fields.dispose,
+        validate: () => {
+          if (int.tryParse(fields.text('weeksAhead')) case final n
+              when n == null || n < 1 || n > 52)
+            'weeksAhead': l10n.sessionTimetableWeeksRange,
+        },
+        onSubmit: () async {
+          final ok = await ref
+              .read(sessionTimetableCommandsProvider)
+              .setWeeksAhead(workspaceId, int.parse(fields.text('weeksAhead')));
+          ref.invalidate(sessionWeeksAheadProvider(workspaceId));
+          return ok || !context.mounted ? null : context.l10n.sessionSaveFailed;
+        },
+        builder: (context, refresh) => [
+          AppTextField(
+            key: const ValueKey('session-timetable-weeks-field'),
+            controller: fields['weeksAhead'],
+            fieldKey: 'weeksAhead',
+            label: l10n.sessionTimetableWeeksLabel,
+            keyboardType: TextInputType.number,
+            inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// The sheet of a new entry ([held] null) or of [held].
+  static Future<void> open(
+    BuildContext context,
+    WidgetRef ref,
+    String workspaceId,
+    TimetableEntry? held,
+  ) async {
+    final l10n = context.l10n;
+    final today = ref.read(businessDayProvider);
+    final draft = TimetableSheetDraft.of(held, today);
+    final fields = FormControllers({
+      'entryDuration': held == null ? '' : '${held.durationMinutes}',
+      'entryCapacity': held == null ? '' : '${held.capacity}',
+    });
+    final format = appFormatOf(context);
+    final first = weekStartOf(format);
+    final days = [
+      for (final (i, h) in weekdayHeaders(format).indexed)
+        (weekday: (first - 1 + i) % 7 + 1, name: h.full),
+    ];
+    TimetableSaved? done;
+    await showAppFormSheet(
+      context,
+      AppFormSheet(
+        title: held == null
+            ? l10n.sessionTimetableNew
+            : l10n.sessionTimetableEdit,
+        submitLabel: MaterialLocalizations.of(context).saveButtonLabel,
+        submitKey: const ValueKey('session-timetable-save'),
+        onDispose: fields.dispose,
+        validate: () => draft.problems(fields, l10n),
+        onSubmit: () async {
+          final outcome = await ref
+              .read(sessionTimetableCommandsProvider)
+              .saveEntry(
+                workspaceId,
+                draft.build(fields),
+                id: held?.id,
+                revision: held?.revision,
+              );
+          if (!context.mounted) return null;
+          if (outcome.saved case final saved?) {
+            done = saved;
+            return null;
+          }
+          return _refusalWords(context.l10n, outcome.refusal);
+        },
+        builder: (context, refresh) => [
+          TimetableEntryFields(
+            workspaceId: workspaceId,
+            draft: draft,
+            fields: fields,
+            days: days,
+            refresh: refresh,
+          ),
+        ],
+      ),
+    );
+    if (done case final saved? when context.mounted) {
+      _saved(context, ref, workspaceId, saved);
+    }
+  }
+}

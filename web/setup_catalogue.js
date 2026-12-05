@@ -812,6 +812,10 @@ window.SETUP_REGISTRY={
    false
   ],
   [
+   "mainActivitiesOrder",
+   false
+  ],
+  [
    "businessesSummary",
    true
   ]
@@ -2256,6 +2260,7 @@ window.SETUP_PROCESSES=[
      "regionalFormats",
      "navigationStyle",
      "memberAccountMenu",
+     "mainActivitiesOrder",
      "demoMode"
     ]
    }
@@ -2697,7 +2702,8 @@ window.SETUP_LEVELS={
      "features": [
       "decisionSurface",
       "biReportDesigner",
-      "workspaceOverview"
+      "workspaceOverview",
+      "mainActivitiesOrder"
      ],
      "needs": {}
     },

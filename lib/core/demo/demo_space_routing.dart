@@ -302,7 +302,7 @@ List<Override> _moneyPortOverrides(DemoMoney Function(Ref ref) money, _DemoStock
     (ref) => money(ref).taxReporting,
   ),
   commercialTermsProvider.overrideWith((ref) => money(ref).commercialTerms),
-  ...demoSessionOverrides(money), // #3630, #3632
+  ...demoSessionOverrides(money, (ref) => ref.read(currentWorkspaceProvider).value?.timezone), // #3630, #3631, #3632
   expenseRepositoryProvider.overrideWith((ref) => money(ref).expenses),
   dunningRepositoryProvider.overrideWith((ref) => money(ref).dunning),
   billingRulesRepositoryProvider.overrideWith((ref) => money(ref).billing),

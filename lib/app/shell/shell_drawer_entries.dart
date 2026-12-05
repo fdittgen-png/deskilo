@@ -18,7 +18,10 @@ import '../../features/workspace/domain/workspace_permission.dart';
 import '../../l10n/app_localizations.dart';
 import '../master_data/master_data_kinds.dart';
 import '../route_classes.dart' show placeOf;
+import 'shell_attention_entries.dart';
 import 'shell_destinations.dart';
+import 'shell_main_entries.dart';
+import 'shell_nav_entries.dart';
 
 /// One destination of the drawer.
 class DrawerEntry {
@@ -121,7 +124,11 @@ class DrawerEntries {
       may(p) &&
       (also == null || features.contains(also));
 
-  List<DrawerEntry> navigation() {
+  /// #4620 — search on a narrow window, the main activities (shell_main_entries.dart),
+  /// then the other destinations; a main activity is never also in its group.
+  List<DrawerEntry> navigation({MainActivityLead lead = MainActivityLead.none}) {
+    final destinations = _destinations();
+    final main = mainActivityEntries(destinations, lead: lead);
     return <DrawerEntry>[
       // #3610 — on a narrow window search is the drawer's first entry: the
       // bar keeps its controls. The desk has its bar's button.
@@ -131,6 +138,15 @@ class DrawerEntries {
           Navigator.of(context).pop();
           open?.call();
         }),
+      ...main,
+      for (final e in destinations)
+        if (!main.any((m) => m.key == e.key)) e,
+    ];
+  }
+
+  /// The destinations of the bar and the drawer, in their own order.
+  List<DrawerEntry> _destinations() {
+    return <DrawerEntry>[
       if (mayOnPlaces(WorkspacePermission.makeReservations))
         DrawerEntry(
           'drawer-reserve',
@@ -146,31 +162,8 @@ class DrawerEntries {
           },
           selected: currentIndex == ShellBranch.reserve,
         ),
-      for (final nav in navs ??
-          [for (final b in visibleBranches) ShellNav('$b', b)])
-        if (nav.location == null)
-          DrawerEntry(
-            'drawer-tab-${nav.branch}',
-            shellBranchIcon(nav.branch),
-            tabTitles[nav.branch],
-            () {
-              if (!permanent) Navigator.of(context).pop();
-              onBranch(nav.branch);
-            },
-            selected: currentIndex == nav.branch,
-          )
-        else
-          DrawerEntry(
-            'drawer-nav-${nav.id}',
-            nav.id == 'overview'
-                ? Icons.space_dashboard_outlined
-                : shellBranchIcon(nav.branch),
-            nav.id == 'overview' ? l10n.overviewTitle : tabTitles[nav.branch],
-            () => go(nav.location!, push: false),
-            // #3603 — a page placed in the tab selects it here too.
-            selected: nav.selectedAt(branch: currentIndex, path: path) ||
-                placeOf(path) == 'drawer-tab-${nav.branch}',
-          ),
+      // #4673 — what needs the person, right after Classes (after Reserve without them).
+      ...withAttention(navTableEntries()),
       // Events live in the calendar when it holds the alerts: no entry then.
       if (features.contains(WorkspaceFeature.eventsTab) &&
           !calendarHoldsAlerts(features) &&

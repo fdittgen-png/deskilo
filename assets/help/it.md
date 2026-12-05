@@ -402,6 +402,7 @@ Un account può appartenere a molti spazi. Ogni spazio le dà un profilo: il suo
 **Da sapere**
 
 - Le destinazioni vanno e vengono con le funzioni attivate dal proprietario e con il suo ruolo. Un semplice membro non vede nessuno dei gruppi di amministrazione.
+- Il menu e la barra iniziano con le vostre attività principali, nell'ordine in cui lavora il vostro ruolo: un membro inizia con **Prenota**, poi il **Calendario** e i corsi; lo staff inizia con il **Calendario**, poi **Prenota**, i corsi e la cassa; i titolari iniziano con la panoramica. Con **Attività principale per prima** attivata, l'azienda sceglie nelle impostazioni quale viene per prima per il suo staff e per i suoi membri.
 - Se il suo spazio ha attivato gli Eventi, **Eventi** in alto a destra (l'icona del vassoio con un conteggio) raccoglie ciò che è successo e ciò che attende la sua decisione; quando il Calendario contiene gli avvisi, usi la sua vista **Avvisi**. **Scansiona un codice spazio** e **Modifica spazio** compaiono nella schermata Prenota quando può usarli.
 - In una finestra larga, il menu resta aperto come barra laterale. Una finestra stretta o un testo ingrandito usano il menu ☰.
 - Nelle app per telefoni e computer, lo [Stile di navigazione](help:user.profile.settings.navigation) nelle Impostazioni le permette di scegliere la classica barra in basso con il pulsante rotondo **Prenota**. Faccia scorrere quella barra verso il basso per una vista a schermo intero; verso l'alto, o con una pressione lunga sul pulsante **Prenota**, per riportarla. Un browser usa sempre il menu.
@@ -1059,6 +1060,7 @@ L'elenco è lungo e Lei cerca solo prenotazioni. I chip sotto la barra lo restri
 
 - Più chip possono essere attivi insieme.
 - I chip offerti dipendono da ciò che il suo spazio ha attivato, per esempio le convalide.
+- Con le lezioni attive, il chip **Lezioni** mostra le lezioni che hai prenotato o attendi, con sala e orario; chi organizza le lezioni vede anche tutte quelle in programma. Una lezione apre l'elenco delle lezioni, o il calendario per chi le organizza.
 
 **Vedi anche:** [La scheda Calendario](help:user.reserve.calendar) · [Agenda, Settimana e Mese nel Calendario](help:user.reserve.calendar-views)
 
@@ -3182,7 +3184,7 @@ Aprite **Magazzino** nel menu, subito sotto **Acquisti e fornitori**. Tutto ciò
 
 **Spostare merce.** In **Trasferimenti**, **Spostare merce** porta un articolo da un luogo a un altro. Due luoghi della stessa sede spostano la merce subito; luoghi di sedi diverse la caricano «in viaggio», dove resta, visibile in **Trasferimenti**, finché l'altra sede non la riceve. **Ricevere** su un carico ne prende tutto o una parte su un luogo della sede di destinazione; ciò che si lascia da parte resta in viaggio. Una quantità è esatta come la si digita, e una richiesta di più di quanto disponibile viene rifiutata per intero: nulla si sposta.
 
-**Prelevare merce.** Quando la funzione *Prelevare merce* è attiva e il vostro ruolo può muovere le giacenze, **Prelevare merce** registra ciò che l'attività ha consumato o perso, e che esce definitivamente dalle giacenze.
+**Prelevare merce.** Quando la funzione *Prelevare merce* è attiva e il vostro ruolo può muovere le giacenze, **Prelevare merce** registra ciò che l'attività ha consumato o perso, e che esce definitivamente dalle giacenze. Una perdita dice perché: scegliete la causa — scaduta, danneggiata, deteriorata, mancante o altro — e aggiungete una nota se volete; una perdita senza causa non viene registrata. La causa e la nota sono mostrate con il movimento.
 
 Una vendita che non si può confermare perché il magazzino principale contiene meno del richiesto indica ciò che il magazzino contiene e propone **Aprire il magazzino** per quell'articolo.
 
@@ -3352,7 +3354,7 @@ Prema **Incassare in contanti** e digiti i **Contanti dati** (o **Importo esatto
 
 Dove il suo paese non consente ancora la cassa, questa indica l'operazione mancante e non offre nulla: nulla viene numerato né incassato. Una riga di merce richiede la gestione del magazzino; un rifiuto del server è detto a parole.
 
-Un articolo tracciato indica da dove è stato preso. Quando vende un articolo gestito a lotti senza scegliere un lotto, la vendita lo preleva dai lotti in giacenza, prima quello che scade per primo e mai uno scaduto; sotto la riga venduta la cassa mostra il codice di ogni lotto come è stato ricevuto, con la quantità prelevata, per esempio **Lotto SUP-A × 2 · Lotto SUP-B × 1**, e ogni pezzo con la sua etichetta. Se l'azienda usa un lettore, scansioni l'etichetta di un pezzo per aggiungerlo: la vendita preleva esattamente i pezzi scansionati, e lo stesso pezzo due volte viene rifiutato. Questi identificativi di tracciabilità sono fissati con lo scontrino: modificare in seguito un lotto o un'etichetta non altera mai uno scontrino già emesso. Nel magazzino, la tracciabilità di un lotto o di un pezzo indica lo scontrino che lo ha venduto.
+Un articolo tracciato indica da dove è stato preso. Quando vende un articolo gestito a lotti senza scegliere un lotto, la vendita lo preleva dai lotti in giacenza, prima quello che scade per primo e mai uno scaduto; sotto la riga venduta la cassa mostra il codice di ogni lotto come è stato ricevuto, con la quantità prelevata, per esempio **Lotto SUP-A × 2 · Lotto SUP-B × 1**, e ogni pezzo con la sua etichetta. Se l'azienda usa un lettore, scansioni l'etichetta di un pezzo per aggiungerlo: la vendita preleva esattamente i pezzi scansionati, e lo stesso pezzo due volte viene rifiutato. Questi identificativi di tracciabilità sono fissati con lo scontrino: modificare in seguito un lotto o un'etichetta non altera mai uno scontrino già emesso. Nel magazzino, la tracciabilità di un lotto o di un pezzo indica lo scontrino che lo ha venduto. La cassa prende la merce dal suo luogo di vendita e da tutti i luoghi sottostanti: il magazzino principale `MAIN`, salvo che ne scelga un altro, per cassa modificando la cassa o per tutta l'attività nell'impostazione *Luogo da cui vende la cassa*. Da un luogo accanto, come un retrobottega, non si vende.
 
 Per scegliere il lotto da sé, prema **Scegliere il lotto** sulla riga: i lotti disponibili sono elencati con la data e quanto resta, il primo a scadere per primo. Un lotto scaduto è mostrato e non può essere scelto. **Il primo a scadere (scelto dal magazzino)** restituisce la scelta al magazzino. Un articolo non tracciato per lotto dice che non ha un lotto da scegliere.
 
@@ -4434,6 +4436,28 @@ Tiene chi svolge le sessioni, i servizi di ciascuno e quando lavora.
 
 **Vedi anche:** [Sale delle sessioni](help:user.sessions.rooms) · [Offerto come sessione](help:user.money.services.session)
 
+### Orario
+
+**Destinatari:** Amministratore · Proprietario
+
+Metti le lezioni una volta nella settimana; le loro sessioni si creano per le prossime settimane.
+
+**Passaggi**
+
+1. Apri **Dati anagrafici** e tocca **Orario**.
+2. Tocca **Aggiungi una lezione alla settimana**, scegli la **Lezione**, il **Professionista**, la **Sala** e il **Giorno**, e l'ora.
+3. Controlla **Durata in minuti** e **Posti** (presi dalla lezione) e il **Primo giorno**, poi salva: la pagina dice quante sessioni sono state create.
+
+**Da sapere**
+
+- Nessuna sessione si crea in un giorno di chiusura o festivo; una lezione del sabato o della domenica si crea come le altre.
+- Tocca la riga in alto che dice con quante settimane di anticipo, poi **Settimane di anticipo**, per cambiare con quante settimane di anticipo si creano le sessioni; ogni ora si aggiungono le successive.
+- Un professionista o una sala già occupati a quell'ora vengono rifiutati, e il messaggio dice il giorno.
+- **Quando l'ora cambia quel giorno** decide un'ora che il cambio d'ora salta o ripete: **Ora prima del cambio** o **Ora dopo il cambio**.
+- Ritirare una voce toglie le sue sessioni senza prenotazioni; una sessione prenotata resta com'è.
+
+**Vedi anche:** [Professionisti](help:user.sessions.practitioners) · [Sale delle sessioni](help:user.sessions.rooms)
+
 ### Carnet e abbonamenti
 
 **Destinatari:** Amministratore · Proprietario
@@ -4475,6 +4499,25 @@ Prenota un posto nelle lezioni delle prossime due settimane, si iscrive alla lis
 - Un annullamento dopo il termine dell'attività è tardivo: le viene chiesto prima, e secondo la regola dell'attività la sessione usata può restare consumata. Una prenotazione mantiene la regola con cui è stata fatta.
 - Se la risposta non arriva, **Invia di nuovo** è sicuro: niente viene prenotato due volte.
 - Un corso si prenota intero: tutte le sue sessioni, o nessuna.
+
+### I miei carnet e abbonamenti
+
+**Destinatari:** Membro · Amministratore · Proprietario
+
+I suoi carnet, lezioni di prova, lezioni singole e abbonamenti nell'attività in cui si trova: cosa resta e fino a quando, e i suoi abbonamenti mensili.
+
+**Passaggi**
+
+1. Apra **Lezioni** e tocchi **I miei carnet e abbonamenti**, oppure lo tocchi in **Le mie finanze**.
+2. Ogni carnet mostra le lezioni rimaste su quelle vendute e il giorno fino al quale è valido; un abbonamento con una quota mostra le lezioni usate questa settimana o questo mese.
+3. In **Abbonamenti mensili**, ciascuno mostra il prezzo al mese, il prossimo mese fatturato e il giorno in cui una sospensione, una disdetta o una fine ha effetto.
+
+**Da sapere**
+
+- Ciò che possiede mantiene le condizioni della sua vendita: una modifica successiva del prodotto non cambia nulla qui.
+- Un carnet venduto e non ancora pagato mostra **In attesa del pagamento**; paga una lezione una volta saldato il suo pagamento.
+- Le date sospese spostano la fine di un carnet di altrettanti giorni; una lezione in quelle date non è pagata con esso.
+- Per sospendere o disdire un abbonamento, si rivolga all'attività: fa la modifica, e la fatturazione la segue.
 
 ### Registri della privacy
 

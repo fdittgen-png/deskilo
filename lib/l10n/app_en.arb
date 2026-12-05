@@ -9235,6 +9235,10 @@
   "@calendarKindScheduled": {
     "description": "Shown as a text in calendar kind labels (core)."
   },
+  "calendarKindSession": "Classes",
+  "@calendarKindSession": {
+    "description": "#3636 the calendar's kind for classes, on its filter chip"
+  },
   "calendarKindValidation": "Validations",
   "@calendarKindValidation": {
     "description": "#843 - calendar kind chip: decisions taken on events"
@@ -9333,6 +9337,18 @@
     "description": "Shown as a text in calendar item row (calendar). Placeholders: {name} (String).",
     "placeholders": {
       "name": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarSessionInRoom": "{name} · {room}",
+  "@calendarSessionInRoom": {
+    "description": "#3636 a class in the calendar: its name and its room",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "room": {
         "type": "String"
       }
     }
@@ -17958,6 +17974,14 @@
   "featureLifecycleRetired": "Retired",
   "@featureLifecycleRetired": {
     "description": "#1850 lifecycle: retired, key kept"
+  },
+  "featureMainActivitiesOrderDesc": "The business chooses which main activity opens the menu and the bar: one for its staff, one for its members. Off, each role keeps its own order.",
+  "@featureMainActivitiesOrderDesc": {
+    "description": "#4620 what the feature does"
+  },
+  "featureMainActivitiesOrderTitle": "Main activity first",
+  "@featureMainActivitiesOrderTitle": {
+    "description": "#4620 the feature: the business chooses the main activity that comes first"
   },
   "featureManagedProfileAccess": "Who administers a profile",
   "@featureManagedProfileAccess": {
@@ -29928,6 +29952,10 @@
   "@masterDataSessionRoomsDesc": {
     "description": "#3630 the rooms and practitioners editors: masterDataSessionRoomsDesc"
   },
+  "masterDataSessionTimetableDesc": "The weekly classes and the sessions they make.",
+  "@masterDataSessionTimetableDesc": {
+    "description": "#3631 the timetable: masterDataSessionTimetableDesc"
+  },
   "masterDataSitesDesc": "Your addresses and the levels at each",
   "@masterDataSitesDesc": {
     "description": "#4485 one line under the Sites card"
@@ -40557,6 +40585,15 @@
       }
     }
   },
+  "quotePageTitle": "Quote {number}",
+  "@quotePageTitle": {
+    "description": "the name of one quote's page in its bar: the word and the quote's number, a reference such as QUO-0001 (#4492)",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
   "quoteRecordAnswer": "Record the answer",
   "@quoteRecordAnswer": {
     "description": "customer quotes: the answer and the conversion (#4166)"
@@ -41309,6 +41346,10 @@
   "refusalBooksClosedPeriodDated": "This date lies inside a closed period of the books: nothing was recorded. A date in the open period is possible; only the owner can reopen the period.",
   "@refusalBooksClosedPeriodDated": {
     "description": "#4492 Refusal DKB08: a goods movement or a payment is dated inside a closed period of the books."
+  },
+  "refusalCalendarRange": "The calendar shows a shorter period at once. Choose fewer days.",
+  "@refusalCalendarRange": {
+    "description": "#3636 DKO12: the calendar was asked for more days than it shows at once"
   },
   "refusalChangedMeanwhile": "This changed in the meantime. Reopen it to see where it stands.",
   "@refusalChangedMeanwhile": {
@@ -45545,6 +45586,100 @@
   "@sessionBookingYouAreIn": {
     "description": "#3632 the booking page"
   },
+  "sessionHeldEnded": "Ended on {date}",
+  "@sessionHeldEnded": {
+    "description": "#3633 what I hold",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionHeldFrozen": "Frozen from {from} to {to}",
+  "@sessionHeldFrozen": {
+    "description": "#3633 what I hold",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionHeldLeft": "{left, plural, one{1 session left} other{{left} sessions left}} of {total}",
+  "@sessionHeldLeft": {
+    "description": "#3633 what I hold [not a count: total] -- the pass's own size, read after 'of'; it takes no noun",
+    "placeholders": {
+      "left": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionHeldOpenEnd": "No end date",
+  "@sessionHeldOpenEnd": {
+    "description": "#3633 what I hold"
+  },
+  "sessionHeldOverSection": "Over",
+  "@sessionHeldOverSection": {
+    "description": "#3633 what I hold"
+  },
+  "sessionHeldPending": "Waiting for its payment",
+  "@sessionHeldPending": {
+    "description": "#3633 what I hold"
+  },
+  "sessionHeldRevoked": "Withdrawn by the business",
+  "@sessionHeldRevoked": {
+    "description": "#3633 what I hold"
+  },
+  "sessionHeldUntil": "Valid until {date}",
+  "@sessionHeldUntil": {
+    "description": "#3633 what I hold",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionHeldUsedThisMonth": "This month: {used, plural, one{1 session} other{{used} sessions}} of {quota}",
+  "@sessionHeldUsedThisMonth": {
+    "description": "#3633 what I hold [not a count: quota] -- the quota's size, read after 'of'; it takes no noun",
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "quota": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionHeldUsedThisWeek": "This week: {used, plural, one{1 session} other{{used} sessions}} of {quota}",
+  "@sessionHeldUsedThisWeek": {
+    "description": "#3633 what I hold [not a count: quota] -- the quota's size, read after 'of'; it takes no noun",
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "quota": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionHoldingsEmpty": "You hold no pass or membership here.",
+  "@sessionHoldingsEmpty": {
+    "description": "#3633 what I hold"
+  },
+  "sessionHoldingsSubtitle": "Your passes and memberships in this business: what is left and until when.",
+  "@sessionHoldingsSubtitle": {
+    "description": "#3633 what I hold"
+  },
+  "sessionHoldingsTitle": "What I hold",
+  "@sessionHoldingsTitle": {
+    "description": "#3633 what I hold"
+  },
   "sessionHoursAdd": "Add hours",
   "@sessionHoursAdd": {
     "description": "#3630 a practitioner's weekly hours and exceptions: sessionHoursAdd"
@@ -45899,6 +46034,228 @@
   "@sessionSaveFailed": {
     "description": "#3630 the rooms and practitioners editors: sessionSaveFailed"
   },
+  "sessionSubscriptionCancelledFrom": "Cancelled from {date}",
+  "@sessionSubscriptionCancelledFrom": {
+    "description": "#3633 what I hold",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionSubscriptionEndsOn": "Ends on {date}",
+  "@sessionSubscriptionEndsOn": {
+    "description": "#3633 what I hold",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionSubscriptionHowToChange": "To pause or cancel a subscription, ask the business: it makes the change, and billing follows it.",
+  "@sessionSubscriptionHowToChange": {
+    "description": "#3633 what I hold"
+  },
+  "sessionSubscriptionNext": "Next month billed: {month}",
+  "@sessionSubscriptionNext": {
+    "description": "#3633 what I hold",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionSubscriptionNoNext": "No further month will be billed",
+  "@sessionSubscriptionNoNext": {
+    "description": "#3633 what I hold"
+  },
+  "sessionSubscriptionPausedFrom": "Paused from {date}",
+  "@sessionSubscriptionPausedFrom": {
+    "description": "#3633 what I hold",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionSubscriptionPrice": "{price} a month",
+  "@sessionSubscriptionPrice": {
+    "description": "#3633 what I hold",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionSubscriptionsSection": "Monthly subscriptions",
+  "@sessionSubscriptionsSection": {
+    "description": "#3633 what I hold"
+  },
+  "sessionTimetableAdd": "Add a class to the week",
+  "@sessionTimetableAdd": {
+    "description": "#3631 the timetable: sessionTimetableAdd"
+  },
+  "sessionTimetableCapacity": "Places",
+  "@sessionTimetableCapacity": {
+    "description": "#3631 the timetable: sessionTimetableCapacity"
+  },
+  "sessionTimetableCapacityRange": "Places from 1 to {max}.",
+  "@sessionTimetableCapacityRange": {
+    "description": "#3631 the timetable: sessionTimetableCapacityRange",
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionTimetableChoosePractitioner": "Choose a practitioner.",
+  "@sessionTimetableChoosePractitioner": {
+    "description": "#3631 the timetable: sessionTimetableChoosePractitioner"
+  },
+  "sessionTimetableChooseRoom": "Choose a room.",
+  "@sessionTimetableChooseRoom": {
+    "description": "#3631 the timetable: sessionTimetableChooseRoom"
+  },
+  "sessionTimetableChooseService": "Choose a class.",
+  "@sessionTimetableChooseService": {
+    "description": "#3631 the timetable: sessionTimetableChooseService"
+  },
+  "sessionTimetableClockAfter": "Time after the change",
+  "@sessionTimetableClockAfter": {
+    "description": "#3631 the timetable: sessionTimetableClockAfter"
+  },
+  "sessionTimetableClockBefore": "Time before the change",
+  "@sessionTimetableClockBefore": {
+    "description": "#3631 the timetable: sessionTimetableClockBefore"
+  },
+  "sessionTimetableClockChange": "When the clock changes on that day",
+  "@sessionTimetableClockChange": {
+    "description": "#3631 the timetable: sessionTimetableClockChange"
+  },
+  "sessionTimetableDuration": "Duration in minutes",
+  "@sessionTimetableDuration": {
+    "description": "#3631 the timetable: sessionTimetableDuration"
+  },
+  "sessionTimetableDurationRange": "From {min} to {max} minutes.",
+  "@sessionTimetableDurationRange": {
+    "description": "#3631 the timetable: sessionTimetableDurationRange",
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionTimetableEdit": "Edit the timetable entry",
+  "@sessionTimetableEdit": {
+    "description": "#3631 the timetable: sessionTimetableEdit"
+  },
+  "sessionTimetableEmpty": "No class on the timetable yet.",
+  "@sessionTimetableEmpty": {
+    "description": "#3631 the timetable: sessionTimetableEmpty"
+  },
+  "sessionTimetableFrom": "First day",
+  "@sessionTimetableFrom": {
+    "description": "#3631 the timetable: sessionTimetableFrom"
+  },
+  "sessionTimetableNew": "New timetable entry",
+  "@sessionTimetableNew": {
+    "description": "#3631 the timetable: sessionTimetableNew"
+  },
+  "sessionTimetableNoClasses": "No service is offered as a class yet: choose how one is offered in its sheet.",
+  "@sessionTimetableNoClasses": {
+    "description": "#3631 the timetable: sessionTimetableNoClasses"
+  },
+  "sessionTimetablePlaces": "{count, plural, one{1 place} other{{count} places}}",
+  "@sessionTimetablePlaces": {
+    "description": "#3631 the timetable: sessionTimetablePlaces",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionTimetablePractitioner": "Practitioner",
+  "@sessionTimetablePractitioner": {
+    "description": "#3631 the timetable: sessionTimetablePractitioner"
+  },
+  "sessionTimetableRefusedOn": "{words} ({day})",
+  "@sessionTimetableRefusedOn": {
+    "description": "#3631 the timetable: sessionTimetableRefusedOn",
+    "placeholders": {
+      "words": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionTimetableRoom": "Room",
+  "@sessionTimetableRoom": {
+    "description": "#3631 the timetable: sessionTimetableRoom"
+  },
+  "sessionTimetableSaved": "{count, plural, =0{Saved: no session to make in the coming weeks.} one{Saved: 1 session for the coming weeks.} other{Saved: {count} sessions for the coming weeks.}}",
+  "@sessionTimetableSaved": {
+    "description": "#3631 the timetable: sessionTimetableSaved",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionTimetableService": "Class",
+  "@sessionTimetableService": {
+    "description": "#3631 the timetable: sessionTimetableService"
+  },
+  "sessionTimetableStarts": "Starts at {time}",
+  "@sessionTimetableStarts": {
+    "description": "#3631 the timetable: sessionTimetableStarts",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionTimetableSubtitle": "The weekly classes, and the sessions they make for the coming weeks.",
+  "@sessionTimetableSubtitle": {
+    "description": "#3631 the timetable: sessionTimetableSubtitle"
+  },
+  "sessionTimetableTitle": "Timetable",
+  "@sessionTimetableTitle": {
+    "description": "#3631 the timetable: sessionTimetableTitle"
+  },
+  "sessionTimetableUntil": "Last day (optional)",
+  "@sessionTimetableUntil": {
+    "description": "#3631 the timetable: sessionTimetableUntil"
+  },
+  "sessionTimetableUntilBeforeFrom": "The last day comes after the first.",
+  "@sessionTimetableUntilBeforeFrom": {
+    "description": "#3631 the timetable: sessionTimetableUntilBeforeFrom"
+  },
+  "sessionTimetableWeekday": "Day",
+  "@sessionTimetableWeekday": {
+    "description": "#3631 the timetable: sessionTimetableWeekday"
+  },
+  "sessionTimetableWeeksAhead": "{weeks, plural, one{Sessions are made 1 week ahead} other{Sessions are made {weeks} weeks ahead}}",
+  "@sessionTimetableWeeksAhead": {
+    "description": "#3631 the timetable: sessionTimetableWeeksAhead",
+    "placeholders": {
+      "weeks": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionTimetableWeeksLabel": "Weeks ahead",
+  "@sessionTimetableWeeksLabel": {
+    "description": "#3631 the timetable: sessionTimetableWeeksLabel"
+  },
+  "sessionTimetableWeeksRange": "From 1 to 52 weeks.",
+  "@sessionTimetableWeeksRange": {
+    "description": "#3631 the timetable: sessionTimetableWeeksRange"
+  },
   "settingCouldNotSave": "The setting could not be saved",
   "@settingCouldNotSave": {
     "description": "#2484 settings: Snackbar."
@@ -46155,6 +46512,10 @@
   "@settingHintCounterPaidOutLimit": {
     "description": "#4367 setting label/hint or refusal"
   },
+  "settingHintCounterSellingPlace": "The code of a place of the business that holds stock, for example MAIN. A sale at the till takes goods from this place and from every place below it; a till can name a place of its own.",
+  "@settingHintCounterSellingPlace": {
+    "description": "#4492 the place a till sells from: the setting counter.selling_place"
+  },
   "settingHintCounterTerminalOperatorMinutes": "How long a cashier who authorized a till board sells on it before authorizing it again; never longer than their own sign-in.",
   "@settingHintCounterTerminalOperatorMinutes": {
     "description": "#4454 the setting counter.terminal_operator_minutes in the business settings"
@@ -46250,6 +46611,14 @@
   "settingHintMcpReadRangeDays": "Fixed by the platform: the longest window one assistant read may ask for. It bounds the query; it is not a permission to scan more.",
   "@settingHintMcpReadRangeDays": {
     "description": "#2487 settings: Setting hint."
+  },
+  "settingHintMenuMemberFirstActivity": "reserve, calendar or classes: the main activity that opens the menu and the bar for a member. The others follow in the usual order.",
+  "@settingHintMenuMemberFirstActivity": {
+    "description": "#4620 a setting: a member's first main activity"
+  },
+  "settingHintMenuStaffFirstActivity": "calendar, reserve, classes or till: the main activity that opens the menu and the bar for the staff, and for the owners after the overview. The others follow in the usual order.",
+  "@settingHintMenuStaffFirstActivity": {
+    "description": "#4620 a setting: the staff's first main activity"
   },
   "settingHintMessagingEditWindowMinutes": "Minutes after sending in which the author may still correct a message. A workspace message reads its workspace, a personal or group message the platform value.",
   "@settingHintMessagingEditWindowMinutes": {
@@ -46707,6 +47076,10 @@
   "@settingLabelCounterPaidOutLimit": {
     "description": "#4367 setting label/hint or refusal"
   },
+  "settingLabelCounterSellingPlace": "Place the till sells from",
+  "@settingLabelCounterSellingPlace": {
+    "description": "#4492 the place a till sells from: the setting counter.selling_place"
+  },
   "settingLabelCounterTerminalOperatorMinutes": "Board cashier: minutes",
   "@settingLabelCounterTerminalOperatorMinutes": {
     "description": "#4454 the setting counter.terminal_operator_minutes in the business settings"
@@ -46802,6 +47175,14 @@
   "settingLabelMcpReadRangeDays": "Assistant read range",
   "@settingLabelMcpReadRangeDays": {
     "description": "#2487 settings: Setting label."
+  },
+  "settingLabelMenuMemberFirstActivity": "Menu: what members see first",
+  "@settingLabelMenuMemberFirstActivity": {
+    "description": "#4620 a setting: a member's first main activity"
+  },
+  "settingLabelMenuStaffFirstActivity": "Menu: what the staff see first",
+  "@settingLabelMenuStaffFirstActivity": {
+    "description": "#4620 a setting: the staff's first main activity"
   },
   "settingLabelMessagingEditWindowMinutes": "Message edit window",
   "@settingLabelMessagingEditWindowMinutes": {
@@ -52028,6 +52409,50 @@
   "stockItemsTitle": "Items",
   "@stockItemsTitle": {
     "description": "the stock pages and group (#4299)"
+  },
+  "stockLossCauseDamaged": "Damaged",
+  "@stockLossCauseDamaged": {
+    "description": "#4492 a loss says why: the goods were broken or damaged"
+  },
+  "stockLossCauseExpired": "Past its date",
+  "@stockLossCauseExpired": {
+    "description": "#4492 a loss says why: the goods passed their best-before or use-by date"
+  },
+  "stockLossCauseLabel": "Cause of the loss",
+  "@stockLossCauseLabel": {
+    "description": "#4492 a loss says why: the label of the choice on the take-out sheet and of the row on a movement"
+  },
+  "stockLossCauseMissing": "Missing",
+  "@stockLossCauseMissing": {
+    "description": "#4492 a loss says why: the goods are no longer there (stolen, lost, never found)"
+  },
+  "stockLossCauseNone": "Not recorded",
+  "@stockLossCauseNone": {
+    "description": "#4492 a loss says why: the cause row of a loss that was recorded without a cause (before causes existed, or by an older app)"
+  },
+  "stockLossCauseOther": "Other",
+  "@stockLossCauseOther": {
+    "description": "#4492 a loss says why: a cause that is none of the others; the note says which"
+  },
+  "stockLossCauseRequired": "Say why the goods were lost.",
+  "@stockLossCauseRequired": {
+    "description": "#4492 a loss says why: shown under the choice when a loss is filed without its cause"
+  },
+  "stockLossCauseSpoiled": "Spoiled",
+  "@stockLossCauseSpoiled": {
+    "description": "#4492 a loss says why: the goods went bad before their date"
+  },
+  "stockLossNoteLabel": "Note (optional)",
+  "@stockLossNoteLabel": {
+    "description": "#4492 a loss says why: the label of the note field on the take-out sheet"
+  },
+  "stockLossNoteRow": "Note",
+  "@stockLossNoteRow": {
+    "description": "#4492 a loss says why: the label of the note row on a movement"
+  },
+  "stockLossNoteTooLong": "The note is too long.",
+  "@stockLossNoteTooLong": {
+    "description": "#4492 a loss says why: shown under the note field"
   },
   "stockLotLabel": "Lot {code}",
   "@stockLotLabel": {
@@ -58575,6 +59000,10 @@
   "@tillDrawerRefusalReasonUnknown": {
     "description": "#4367 till sessions: the cash drawer"
   },
+  "tillDrawerRefusalSellingPlace": "A till cannot sell from this place. Choose a place that holds stock and is in use.",
+  "@tillDrawerRefusalSellingPlace": {
+    "description": "#4492 the place a till sells from: the server refused the place chosen for a till"
+  },
   "tillDrawerRefusalSessionGone": "This session is not open any more.",
   "@tillDrawerRefusalSessionGone": {
     "description": "#4367 till sessions: the cash drawer"
@@ -58582,6 +59011,27 @@
   "tillDrawerRefusalTillUnknown": "This is not an active till of this business.",
   "@tillDrawerRefusalTillUnknown": {
     "description": "#4367 till sessions: the cash drawer"
+  },
+  "tillDrawerSellingPlace": "Selling place",
+  "@tillDrawerSellingPlace": {
+    "description": "#4492 the place a till sells from: the label of the choice on a till's sheet"
+  },
+  "tillDrawerSellingPlaceBusiness": "The business’s selling place ({code})",
+  "@tillDrawerSellingPlaceBusiness": {
+    "description": "#4492 the place a till sells from: the choice that gives a till no place of its own; code is the code of the place the business sells from, for example MAIN",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "tillDrawerSellingPlaceNote": "A sale at this till takes goods from this place and from every place below it, the first to expire first. A place beside it, such as a back store, is not sold from.",
+  "@tillDrawerSellingPlaceNote": {
+    "description": "#4492 the place a till sells from: the sentence under the choice"
+  },
+  "tillDrawerSellingPlaceStored": "A place no longer in use",
+  "@tillDrawerSellingPlaceStored": {
+    "description": "#4492 the place a till sells from: the place a till still has although the list no longer offers it"
   },
   "tillDrawerStateClosed": "Closed",
   "@tillDrawerStateClosed": {

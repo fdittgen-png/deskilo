@@ -49,6 +49,7 @@ class RouteRule {
     this.kind, {
     this._chrome,
     this.place,
+    this.openedFrom,
     this.measure = PageMeasure.framed,
     this.namesRole = false,
   });
@@ -63,6 +64,11 @@ class RouteRule {
   /// and names it in the breadcrumb and the window title; every desk route
   /// declares one (test/lint/desk_places_test.dart).
   final String? place;
+
+  /// #4673 — the route this page is opened from when no menu entry opens it and the route of its [place]'s entry is
+  /// not its parent: a page of that route links to it. A detail (`/x/:id`) is opened from its list without saying so.
+  /// Every page is reachable from the menu (test/lint/route_reachability_test.dart).
+  final String? openedFrom;
 
   /// #3604 — the measure the page is drawn in, applied by the frame
   /// (page_frame.dart): today's frame unless the route declares its own.
@@ -328,10 +334,12 @@ const List<RouteRule> routeRules = [
   RouteRule('/money/service-categories', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.form), // #4529
   RouteRule('/money/accounting-export-profiles', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.form), // #4532
   RouteRule('/money/vat-filing-profiles', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.form), // #4533
-  RouteRule('/sessions/rooms', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.form), // #3630
-  RouteRule('/sessions/practitioners', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.form), // #3630
-  RouteRule('/sessions/products', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.form), // #3633
-  RouteRule('/sessions/book', RouteClass.workspace, place: 'drawer-reserve', measure: PageMeasure.form), // #3632
+  RouteRule('/sessions/rooms', RouteClass.workspace, namesRole: true, place: 'drawer-session-rooms', measure: PageMeasure.form), // #3630
+  RouteRule('/sessions/practitioners', RouteClass.workspace, namesRole: true, place: 'drawer-session-practitioners', measure: PageMeasure.form), // #3630
+  RouteRule('/sessions/timetable', RouteClass.workspace, namesRole: true, place: 'drawer-session-timetable', measure: PageMeasure.form), // #3631
+  RouteRule('/sessions/products', RouteClass.workspace, namesRole: true, place: 'drawer-session-products', measure: PageMeasure.form), // #3633
+  RouteRule('/sessions/book', RouteClass.workspace, place: 'drawer-nav-classes', measure: PageMeasure.form), // #3632
+  RouteRule('/sessions/held', RouteClass.workspace, place: 'drawer-reserve', measure: PageMeasure.form), // #3633
   RouteRule('/money/payment-term-profiles', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.form), // #4522
   RouteRule('/money/supplier-contact-roles', RouteClass.workspace, namesRole: true, place: 'drawer-suppliers', measure: PageMeasure.form), // #4518
   RouteRule('/money/accounting', RouteClass.workspace, namesRole: true, place: 'drawer-accounting', measure: PageMeasure.work), // #3616: a dashboard
@@ -347,7 +355,7 @@ const List<RouteRule> routeRules = [
   RouteRule('/settings/devices', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.form), // #4466
   RouteRule('/settings/customer-links', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.reading), // #4168
   RouteRule('/settings/master-data', RouteClass.workspace, namesRole: true, place: 'drawer-master-data', measure: PageMeasure.work), // #4485
-  RouteRule('/attention', RouteClass.workspace, place: 'drawer-events', measure: PageMeasure.work),
+  RouteRule('/attention', RouteClass.workspace, place: 'drawer-attention', measure: PageMeasure.work),
   RouteRule('/reservations/period', RouteClass.workspace, place: 'drawer-bi', measure: PageMeasure.work),
   RouteRule(
     '/workspace-overview',
@@ -376,6 +384,7 @@ const List<RouteRule> routeRules = [
   RouteRule('/reports', RouteClass.workspace, place: 'reporting', measure: PageMeasure.work),
   RouteRule('/validation', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.work),
   RouteRule('/availability', RouteClass.workspace, place: 'drawer-availability', measure: PageMeasure.work), // #3892: a settings form
+  RouteRule('/opening-days', RouteClass.workspace, place: 'drawer-availability', measure: PageMeasure.form), // #3631
   RouteRule(
     '/bi',
     RouteClass.workspace,

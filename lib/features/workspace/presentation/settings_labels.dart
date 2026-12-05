@@ -101,6 +101,7 @@ String _counterSettingLabel(AppLocalizations l10n, String key) => switch (key) {
       'counter.offline_max_minutes' => l10n.settingLabelCounterOfflineMaxMinutes,
       'counter.offline_max_sales' => l10n.settingLabelCounterOfflineMaxSales,
       'counter.offline_price_tolerance_percent' => l10n.settingLabelCounterOfflinePriceTolerance,
+      'counter.selling_place' => l10n.settingLabelCounterSellingPlace,
       _ => _itemGroupSettingLabel(l10n, key),
     };
 
@@ -190,6 +191,8 @@ String _sessionSettingLabel(AppLocalizations l10n, String key) => switch (key) {
       'sessions.offer_hold_minutes' => l10n.settingLabelSessionsOfferHoldMinutes,
       'sessions.min_participants' => l10n.settingLabelSessionsMinParticipants,
       'sessions.min_participants_check_hours' => l10n.settingLabelSessionsMinParticipantsCheckHours,
+      'menu.staff_first_activity' => l10n.settingLabelMenuStaffFirstActivity, // #4620
+      'menu.member_first_activity' => l10n.settingLabelMenuMemberFirstActivity,
       _ => _regionSettingLabel(l10n, key),
     };
 
@@ -284,6 +287,7 @@ String? _counterSettingHint(AppLocalizations l10n, String key) => switch (key) {
       'counter.offline_max_minutes' => l10n.settingHintCounterOfflineMaxMinutes,
       'counter.offline_max_sales' => l10n.settingHintCounterOfflineMaxSales,
       'counter.offline_price_tolerance_percent' => l10n.settingHintCounterOfflinePriceTolerance,
+      'counter.selling_place' => l10n.settingHintCounterSellingPlace,
       _ => _itemGroupSettingHint(l10n, key),
     };
 
@@ -363,6 +367,8 @@ String? _sessionSettingHint(AppLocalizations l10n, String key) => switch (key) {
       'sessions.offer_hold_minutes' => l10n.settingHintSessionsOfferHoldMinutes,
       'sessions.min_participants' => l10n.settingHintSessionsMinParticipants,
       'sessions.min_participants_check_hours' => l10n.settingHintSessionsMinParticipantsCheckHours,
+      'menu.staff_first_activity' => l10n.settingHintMenuStaffFirstActivity, // #4620
+      'menu.member_first_activity' => l10n.settingHintMenuMemberFirstActivity,
       _ => _regionSettingHint(l10n, key),
     };
 

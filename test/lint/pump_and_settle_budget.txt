@@ -60,7 +60,7 @@
 19 test/app/desk_members/members_desk_test.dart
 11 test/app/entry_intents_flow_test.dart
 27 test/app/shell/desk_routes_test.dart
-14 test/app/shell/nav_levels_renderings_test.dart
+13 test/app/shell/nav_levels_renderings_test.dart
 10 test/app/shell/shell_bar_drag_test.dart
 26 test/app/shell/shell_drawer_test.dart
 10 test/core/capture/capture_shield_test.dart

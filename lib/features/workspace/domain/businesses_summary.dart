@@ -125,7 +125,7 @@ List<SummaryCurrencyTotal> summaryTotalsOf(List<BusinessSummary> rows) {
   ];
 }
 
-/// The rights of running a business, besides owning or administering it (the server's list in 1082).
+/// The rights of running a business, besides owning or administering it (the server's list in 1086).
 const _runningRights = {
   WorkspacePermission.manageReservations,
   WorkspacePermission.manageServices,

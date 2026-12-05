@@ -1915,6 +1915,12 @@
       "capabilities": []
     },
     {
+      "key": "mainActivitiesOrder",
+      "maturity": "beta",
+      "lifecycle": "active",
+      "capabilities": []
+    },
+    {
       "key": "managedProfileAccess",
       "maturity": "beta",
       "lifecycle": "active",

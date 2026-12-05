@@ -695,6 +695,29 @@ Tiene chi svolge le sessioni, i servizi di ciascuno e quando lavora.
 
 **Vedi anche:** [Sale delle sessioni](help:user.sessions.rooms) · [Offerto come sessione](help:user.money.services.session)
 
+<!-- anchor: user.sessions.timetable -->
+### Orario
+
+**Destinatari:** Amministratore · Proprietario
+
+Metti le lezioni una volta nella settimana; le loro sessioni si creano per le prossime settimane.
+
+**Passaggi**
+
+1. Apri **Dati anagrafici** e tocca **Orario**.
+2. Tocca **Aggiungi una lezione alla settimana**, scegli la **Lezione**, il **Professionista**, la **Sala** e il **Giorno**, e l'ora.
+3. Controlla **Durata in minuti** e **Posti** (presi dalla lezione) e il **Primo giorno**, poi salva: la pagina dice quante sessioni sono state create.
+
+**Da sapere**
+
+- Nessuna sessione si crea in un giorno di chiusura o festivo; una lezione del sabato o della domenica si crea come le altre.
+- Tocca la riga in alto che dice con quante settimane di anticipo, poi **Settimane di anticipo**, per cambiare con quante settimane di anticipo si creano le sessioni; ogni ora si aggiungono le successive.
+- Un professionista o una sala già occupati a quell'ora vengono rifiutati, e il messaggio dice il giorno.
+- **Quando l'ora cambia quel giorno** decide un'ora che il cambio d'ora salta o ripete: **Ora prima del cambio** o **Ora dopo il cambio**.
+- Ritirare una voce toglie le sue sessioni senza prenotazioni; una sessione prenotata resta com'è.
+
+**Vedi anche:** [Professionisti](help:user.sessions.practitioners) · [Sale delle sessioni](help:user.sessions.rooms)
+
 <!-- anchor: user.sessions.products -->
 ### Carnet e abbonamenti
 
@@ -738,6 +761,26 @@ Prenota un posto nelle lezioni delle prossime due settimane, si iscrive alla lis
 - Un annullamento dopo il termine dell'attività è tardivo: le viene chiesto prima, e secondo la regola dell'attività la sessione usata può restare consumata. Una prenotazione mantiene la regola con cui è stata fatta.
 - Se la risposta non arriva, **Invia di nuovo** è sicuro: niente viene prenotato due volte.
 - Un corso si prenota intero: tutte le sue sessioni, o nessuna.
+
+<!-- anchor: user.sessions.held -->
+### I miei carnet e abbonamenti
+
+**Destinatari:** Membro · Amministratore · Proprietario
+
+I suoi carnet, lezioni di prova, lezioni singole e abbonamenti nell'attività in cui si trova: cosa resta e fino a quando, e i suoi abbonamenti mensili.
+
+**Passaggi**
+
+1. Apra **Lezioni** e tocchi **I miei carnet e abbonamenti**, oppure lo tocchi in **Le mie finanze**.
+2. Ogni carnet mostra le lezioni rimaste su quelle vendute e il giorno fino al quale è valido; un abbonamento con una quota mostra le lezioni usate questa settimana o questo mese.
+3. In **Abbonamenti mensili**, ciascuno mostra il prezzo al mese, il prossimo mese fatturato e il giorno in cui una sospensione, una disdetta o una fine ha effetto.
+
+**Da sapere**
+
+- Ciò che possiede mantiene le condizioni della sua vendita: una modifica successiva del prodotto non cambia nulla qui.
+- Un carnet venduto e non ancora pagato mostra **In attesa del pagamento**; paga una lezione una volta saldato il suo pagamento.
+- Le date sospese spostano la fine di un carnet di altrettanti giorni; una lezione in quelle date non è pagata con esso.
+- Per sospendere o disdire un abbonamento, si rivolga all'attività: fa la modifica, e la fatturazione la segue.
 
 <!-- anchor: user.workspace.settings.privacy-records -->
 ### Registri della privacy

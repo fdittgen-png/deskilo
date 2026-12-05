@@ -695,6 +695,29 @@ You keep who gives your sessions, the services each one gives, and when they wor
 
 **See also:** [Session rooms](help:user.sessions.rooms) · [Offered as a session](help:user.money.services.session)
 
+<!-- anchor: user.sessions.timetable -->
+### Timetable
+
+**Audience:** Administrator · Owner
+
+You put your classes on the week once; their sessions are made for the coming weeks.
+
+**Steps**
+
+1. Open **Master data** and tap **Timetable**.
+2. Tap **Add a class to the week**, choose the **Class**, the **Practitioner**, the **Room** and the **Day**, and set the time.
+3. Check **Duration in minutes** and **Places** (they start from the class's own) and the **First day**, then save: the page says how many sessions were made.
+
+**Good to know**
+
+- A session is never made on a closure day or a public holiday; a Saturday or Sunday class is made like any other.
+- Tap the line at the top that says how many weeks ahead sessions are made, then **Weeks ahead**, to change how many weeks ahead the sessions are made; every hour the next ones are added.
+- A practitioner or a room already busy at that time is refused, and the message names the day.
+- **When the clock changes on that day** decides a time the clock skips or repeats: **Time before the change** or **Time after the change**.
+- Retiring an entry takes away its sessions nobody booked; a booked session stays as it is.
+
+**See also:** [Practitioners](help:user.sessions.practitioners) · [Session rooms](help:user.sessions.rooms)
+
 <!-- anchor: user.sessions.products -->
 ### Passes and memberships
 
@@ -738,6 +761,26 @@ You book a place in the business's classes of the next two weeks, join the waiti
 - A cancellation after the business's deadline is late: you are asked first, and under the business's rule the session the booking used may stay spent. A booking keeps the rule it was made under.
 - If the answer does not arrive, **Send again** is safe: nothing is booked twice.
 - A course is booked whole: every one of its sessions, or none.
+
+<!-- anchor: user.sessions.held -->
+### What I hold
+
+**Audience:** Member · Administrator · Owner
+
+Your passes, trials, single sessions and memberships in the business you are in: what is left and until when, and your monthly subscriptions.
+
+**Steps**
+
+1. Open **Classes** and tap **What I hold**, or tap it in **My finances**.
+2. Each pass shows the sessions left of those it was sold with, and the day it is valid until; a membership with a quota shows the sessions used this week or this month.
+3. Under **Monthly subscriptions**, each shows its price a month, the next month billed, and the day a pause, a cancellation or an end takes effect.
+
+**Good to know**
+
+- What you hold keeps the terms it was sold with: a later change of the product changes nothing here.
+- A pass sold and not yet paid shows **Waiting for its payment**; it pays for a session once its payment is settled.
+- Frozen dates move the end of a pass by as many days; a session on those dates is not paid from it.
+- To pause or cancel a subscription, ask the business: it makes the change, and billing follows it.
 
 <!-- anchor: user.workspace.settings.privacy-records -->
 ### Privacy records

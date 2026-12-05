@@ -13,6 +13,7 @@ import '../../features/money/presentation/widgets/invoice_form_sheet.dart';
 import '../../features/workspace/providers/conversation_providers.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
 import 'desk_scaffold.dart';
+import 'main_activity_lead.dart';
 import 'shell_bar_visibility.dart';
 import 'shell_bottom_bar.dart';
 import 'shell_destinations.dart';
@@ -60,7 +61,11 @@ class ShellScreen extends ConsumerWidget {
     // render: a business with places keeps its branch list exactly; one
     // without leads with Overview, Clients, Invoices, Messages.
     final permissions = ref.watch(myPermissionsProvider);
-    final navs = shellNavFor(features, permissions);
+    final navs = shellNavFor(
+      features,
+      permissions,
+      lead: ref.watch(mainActivityLeadProvider),
+    );
     final visibleBranches = [for (final n in navs) n.branch];
     // Unknown permissions (the membership did not load) hide nothing: the
     // hub itself explains what went wrong.
@@ -184,11 +189,11 @@ class ShellScreen extends ConsumerWidget {
               onDestinationSelected: (position) => openNav(navs[position]),
               destinations: [
                 for (final nav in navs)
-                  if (nav.id == 'overview')
+                  if (shellPageNavLabel(nav, l10n) case final label?)
                     ShellDestination(
-                      icon: const Icon(Icons.space_dashboard_outlined),
-                      selectedIcon: const Icon(Icons.space_dashboard),
-                      label: l10n.overviewTitle,
+                      icon: Icon(shellPageNavIcon(nav)),
+                      selectedIcon: Icon(shellPageNavIcon(nav, selected: true)),
+                      label: label,
                     )
                   else
                     shellDestinationFor(

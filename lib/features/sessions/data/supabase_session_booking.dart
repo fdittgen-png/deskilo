@@ -70,7 +70,7 @@ class SupabaseSessionBooking implements SessionBookingPort {
           .select()
           .eq('workspace_id', workspaceId)
           .eq('member_id', memberId)
-          .order('created_at', ascending: false)
+          .order('created_datetime', ascending: false)
           .limit(_rowCap),
     );
     return [for (final row in rows) MySessionBooking.fromRow(row)];

@@ -468,6 +468,10 @@ void main() {
     expect(find.byType(Tooltip), findsWidgets);
     expect(find.text(_en.settingsTitle), findsWidgets);
     await tester.pumpAndSettle(const Duration(seconds: 2));
+    await tester.ensureVisible(
+      find.byKey(const ValueKey('rail-group-people'), skipOffstage: false),
+    );
+    await tester.pump();
     await tester.tap(_key('rail-group-people'));
     await tester.pumpAndSettle();
     expect(_key('rail-drawer-members'), findsOneWidget);
@@ -502,6 +506,9 @@ void main() {
 
     unawaited(router.push('/member/member-1'));
     await tester.pumpAndSettle();
+    // #4620 -- the main activities open the sidebar: the People group may stand below the fold.
+    await tester.ensureVisible(_key('drawer-members'));
+    await tester.pump();
     await tester.tap(_key('drawer-members'));
     await tester.pumpAndSettle();
     expect(router.state.uri.path, '/members');

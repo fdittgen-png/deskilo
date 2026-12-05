@@ -160,6 +160,7 @@ import 'package:deskilo/features/reservations/providers/place_feedback_providers
 import 'package:deskilo/features/reservations/providers/reservation_providers.dart';
 import 'package:deskilo/features/sessions/domain/session_products.dart';
 import 'package:deskilo/features/sessions/domain/session_resources.dart';
+import 'package:deskilo/features/sessions/domain/session_timetable.dart';
 import 'package:deskilo/features/sessions/providers/session_providers.dart';
 import 'package:deskilo/features/task_recorder/providers/recorder_providers.dart';
 import 'package:deskilo/features/visits/providers/visits_providers.dart';
@@ -200,6 +201,7 @@ import 'package:deskilo/features/workspace/providers/workspace_roles_providers.d
 import 'package:flutter/foundation.dart' show ValueChanged;
 import 'package:flutter/widgets.dart' show Center, Color, ColoredBox, Text, Widget;
 import 'package:flutter_riverpod/misc.dart';
+import 'package:timezone/timezone.dart' as tz;
 
 import 'demo_money.dart';
 import 'fake_accessory_repository.dart';
@@ -286,6 +288,7 @@ List<Override> standardTestOverrides({
   SupplierContactRepository? supplierContacts,
   // #3630 -- the rooms and practitioners; none unless a test gives some
   SessionResourceRepository? sessionResources,
+  SessionTimetableRepository? sessionTimetable,
   // #3633 -- the passes and memberships; none unless a test gives some
   SessionProductRepository? sessionProducts,
   // #3632 -- the bookings; the Demo's book on the test clock unless a test gives one
@@ -419,6 +422,10 @@ List<Override> standardTestOverrides({
     paymentTermProfileRepositoryProvider.overrideWith((ref) => paymentTermProfiles ?? InMemoryPaymentTermProfiles()),
     sessionResourceRepositoryProvider.overrideWith(
       (ref) => sessionResources ?? InMemorySessionResources(offered: (_, _) async => false),
+    ),
+    // #3631 -- the timetable, in memory: none until a test gives some.
+    sessionTimetableRepositoryProvider.overrideWith(
+      (ref) => sessionTimetable ?? InMemorySessionTimetable(today: () => DateTime(2026, 3, 2), location: () => tz.UTC),
     ),
     sessionProductRepositoryProvider.overrideWith((ref) => sessionProducts ?? InMemorySessionProducts()), // #3633
     sessionBookingPortProvider.overrideWith((ref) => sessionBooking ?? DemoSessionBooking(() => kTestNow)),

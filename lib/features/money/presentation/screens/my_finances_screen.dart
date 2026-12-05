@@ -44,6 +44,7 @@ import '../widgets/my_businesses_face.dart';
 import '../widgets/my_finances_parts.dart';
 import '../widgets/own_finance_export_menu.dart';
 import '../widgets/personal_payment_provider.dart';
+import '../widgets/session_holdings_button.dart';
 import 'account_activity_screen.dart';
 
 class MyFinancesScreen extends ConsumerStatefulWidget {
@@ -124,7 +125,7 @@ class _MyFinancesState extends ConsumerState<MyFinancesScreen> {
         bottomNavigationBar: const FinanceSelectionBar(),
         appBar: AppBar(leading: PageBackButton.fallback(context),
           title: PageTitle(l10n.tabMoney),
-          actions: [const InvoiceProcessHelpButton(),
+          actions: [const InvoiceProcessHelpButton(), const SessionHoldingsButton(), // #3633
             if (overview.hasValue) OwnFinanceExportMenu(overview: all)], // #2557 C3
           bottom: AppTabBar.bottom(
             context,

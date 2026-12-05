@@ -11,5 +11,6 @@
   "refusalVatRateVersioned": "Ce taux figure déjà sur des factures émises : son pourcentage reste tel quel. Utilisez « Changement par la loi » pour fixer la nouvelle valeur à partir d’une date. Rien n’a été enregistré.",
   "@refusalVatRateVersioned": {
     "description": "#2356: refusalVatRateVersioned"
-  }
+  },
+  "refusalCalendarRange": "Le calendrier affiche une période plus courte à la fois. Choisissez moins de jours."
 }

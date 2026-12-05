@@ -11,6 +11,7 @@ import '../data/supabase_session_products.dart';
 import '../domain/session_products.dart';
 
 export '../data/in_memory_session_products.dart' show InMemorySessionProducts;
+export '../domain/session_products.dart' show SessionProduct, SessionProductKind, SessionQuotaPeriod;
 
 /// The repository of the products. The Demo overrides it.
 final sessionProductRepositoryProvider = Provider<SessionProductRepository>(
