@@ -13,6 +13,7 @@
 //   POST { action: "operator.authorize", terminal_id }  + the cashier's bearer      a cashier attaches themselves
 //   POST { action: "command", device_id, secret, lease_token, op, args }            the board sells as that cashier
 //   POST { action: "pending.report", device_id, secret, pending }                  #4455 the payment it keeps, or null
+//   POST { action: "tag.read", device_id, secret }                                 #4472 a price tag's one item
 // A command is one of COMMANDS: the workspace and the till come from the lease, never from the board, and the call goes
 // to the till's existing function with the cashier's own access token (stored encrypted, AES-GCM, by this function's
 // key), so the function checks the cashier's rights and the features as for any person. Numbers keep every digit
@@ -253,6 +254,14 @@ export async function handle(req: Request, deps: Deps): Promise<Response> {
       const device = str(body.device_id), secret = str(body.secret);
       if (!UUID.test(device) || !HEX64.test(secret)) return refused("pair_proof_invalid", 400);
       fn = "till_terminal_status_v1";
+      args = { p_device_id: device, p_secret: secret };
+      break;
+    }
+    case "tag.read": {
+      // #4472 -- a price tag reads its one item: name, price, currency (till_terminal_tag_v1, migration 1089)
+      const device = str(body.device_id), secret = str(body.secret);
+      if (!UUID.test(device) || !HEX64.test(secret)) return refused("pair_proof_invalid", 400);
+      fn = "till_terminal_tag_v1";
       args = { p_device_id: device, p_secret: secret };
       break;
     }

@@ -3340,9 +3340,12 @@ constraint till_terminals.till_terminals_firmware_check CHECK ((firmware ~ '^[!-
 constraint till_terminals.till_terminals_pending_since CHECK (((pending_payment IS NULL) = (pending_since IS NULL)))
 constraint till_terminals.till_terminals_pkey PRIMARY KEY (id)
 constraint till_terminals.till_terminals_protocol_check CHECK ((protocol ~ '^v[0-9]{1,3}$'::text))
+constraint till_terminals.till_terminals_purpose_check CHECK ((purpose = ANY (ARRAY['till'::text, 'price_tag'::text])))
 constraint till_terminals.till_terminals_revoked_by_fkey FOREIGN KEY (revoked_by) REFERENCES members(id) ON DELETE SET NULL
 constraint till_terminals.till_terminals_secret_hash_check CHECK ((secret_hash ~ '^[0-9a-f]{64}$'::text))
 constraint till_terminals.till_terminals_status_check CHECK ((status = ANY (ARRAY['pending_approval'::text, 'paired'::text, 'revoked'::text])))
+constraint till_terminals.till_terminals_tag_item FOREIGN KEY (workspace_id, tag_item_id) REFERENCES services(workspace_id, id) ON DELETE SET NULL (tag_item_id)
+constraint till_terminals.till_terminals_tag_item_purpose CHECK (((tag_item_id IS NULL) OR (purpose = 'price_tag'::text)))
 constraint till_terminals.till_terminals_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
 constraint till_terminals.till_terminals_workspace_id_till_id_fkey FOREIGN KEY (workspace_id, till_id) REFERENCES counter_tills(workspace_id, id) ON DELETE CASCADE
 constraint trace_reports.system_columns_order CHECK ((modified_datetime >= created_datetime))
@@ -5641,7 +5644,7 @@ routine public.till_layout_reset_v1(p_workspace_id uuid, p_request_id uuid, p_ti
 routine public.till_layout_save_v1(p_workspace_id uuid, p_request_id uuid, p_till_id uuid, p_name text, p_expected_version integer, p_layout jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:5ae3fc7e2d12
 routine public.till_terminal_approve_v1(p_terminal_id uuid, p_fingerprint text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:7c11a3828256
 routine public.till_terminal_cashier_asked(p_terminal_id uuid) -> boolean | function | definer | stable | exec:service_role | body:c1de93ce315c
-routine public.till_terminal_cashier_boards_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:ddcea42590ab
+routine public.till_terminal_cashier_boards_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:c7c757fa5b36
 routine public.till_terminal_claim_v1(p_code text, p_device_id uuid, p_secret_hash text, p_firmware text, p_protocol text, p_claim_request_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:94cdd4c47b69
 routine public.till_terminal_code_cancel_v1(p_code_id uuid) -> boolean | function | definer | volatile | exec:authenticated,service_role | body:f6e5ee285df5
 routine public.till_terminal_code_create_v1(p_workspace_id uuid, p_till_id uuid, p_device_id uuid, p_board_profile text, p_secret_hash text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:384499d9681b
@@ -5657,10 +5660,12 @@ routine public.till_terminal_leases_end() -> trigger | function | definer | vola
 routine public.till_terminal_new_code() -> text | function | invoker | volatile | exec:service_role | body:bb016e7bfab5
 routine public.till_terminal_owner(p_workspace_id uuid) -> uuid | function | definer | stable | exec:service_role | body:1a0fd4f9f3bb
 routine public.till_terminal_pending_report_v1(p_device_id uuid, p_secret text, p_pending jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:8c6bebb0785c
-routine public.till_terminal_proven(p_device_id uuid, p_secret text, OUT terminal till_terminals, OUT reason text) -> record | function | invoker | stable | exec:service_role | body:d3f6942d6958
+routine public.till_terminal_proven(p_device_id uuid, p_secret text, OUT terminal till_terminals, OUT reason text) -> record | function | invoker | stable | exec:service_role | body:652591f4e99a
+routine public.till_terminal_purpose_set_v1(p_terminal_id uuid, p_purpose text, p_item_id uuid) -> boolean | function | definer | volatile | exec:authenticated,service_role | body:d4634edd2d15
 routine public.till_terminal_revoke_v1(p_terminal_id uuid) -> boolean | function | definer | volatile | exec:authenticated,service_role | body:7c1401c37ead
 routine public.till_terminal_status_v1(p_device_id uuid, p_secret text) -> jsonb | function | definer | volatile | exec:service_role | body:a7e35177dd77
-routine public.till_terminals_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:72ef16f5814c
+routine public.till_terminal_tag_v1(p_device_id uuid, p_secret text) -> jsonb | function | definer | volatile | exec:service_role | body:578afcfc33fa
+routine public.till_terminals_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:85f3434d9b9c
 routine public.toggle_message_star(p_kind text, p_message_id uuid) -> boolean | function | definer | volatile | exec:authenticated,service_role | body:88ca42478a05
 routine public.touch_conversation() -> trigger | function | definer | volatile | exec:authenticated,service_role | body:1a8384fd9011
 routine public.touch_last_seen() -> void | function | definer | volatile | exec:authenticated,service_role | body:2d50fbe02f88

@@ -8,12 +8,16 @@ import 'package:meta/meta.dart' show visibleForTesting;
 import '../../devices/device_board.dart';
 import '../../devices/device_code.dart';
 import '../../settings/setting_defaults.g.dart';
+import 'demo_stock_registry.dart';
 
 /// #4455 -- how long ago the seeded front board took the payment it keeps.
 const Duration _pendingAge = Duration(minutes: 20);
 
 /// #4455 -- how long ago the server last heard from the seeded front board.
 const Duration _contactAge = Duration(minutes: 2);
+
+/// #4472 -- the Demo's price tag: a second board at the front counter, showing the gift basket.
+const demoPriceTagBoardId = 'demo-board-tag';
 
 /// The QR code the Demo's till board shows (the tests scan it).
 @visibleForTesting
@@ -29,8 +33,9 @@ class DemoTillBoards implements TillBoardPort {
   final _codes = <String, DateTime>{};
   var _next = 0;
 
-  /// The front counter's board, paired.
+  /// The front counter's board, paired, and its price tag (#4472).
   void seed() {
+    _seedTag();
     final scanned = readDeviceCode(demoTillBoardQr);
     if (scanned is! DeviceCodeOk) return;
     _boards['demo-board-front'] = TillBoard(
@@ -53,6 +58,48 @@ class DemoTillBoards implements TillBoardPort {
         since: _now().subtract(_pendingAge),
       ),
     );
+  }
+
+  /// #4472 -- the price tag beside the front counter's board, paired and showing one item.
+  void _seedTag() => _boards[demoPriceTagBoardId] = TillBoard(
+    id: demoPriceTagBoardId,
+    tillId: 'demo-till-front',
+    tillName: 'Front counter',
+    deviceId: '22222222-2222-4222-8222-222222222222',
+    profile: BoardProfile.ideaspark,
+    fingerprint: 'EF56-AB78',
+    firmware: '1.0.3',
+    status: TillBoardStatus.paired,
+    lastSeen: _now().subtract(_contactAge),
+    purpose: TillBoardPurpose.priceTag,
+    tagItemId: 'demo-item-basket',
+    tagItemName: 'Gift basket',
+  );
+
+  @override
+  Future<bool> setPurpose(String boardId, TillBoardPurpose purpose, {String? itemId}) async {
+    final b = _boards[boardId];
+    if (b == null) return false;
+    if ((purpose == TillBoardPurpose.till) != (itemId == null)) throw const TillBoardRefused(TillBoardRefusal.item);
+    if (purpose == TillBoardPurpose.priceTag && b.pending != null) throw const TillBoardRefused(TillBoardRefusal.pending);
+    _boards[boardId] = TillBoard(
+      id: b.id,
+      tillId: b.tillId,
+      tillName: b.tillName,
+      deviceId: b.deviceId,
+      profile: b.profile,
+      fingerprint: b.fingerprint,
+      firmware: b.firmware,
+      status: b.status,
+      cashierAsked: purpose == TillBoardPurpose.till && b.cashierAsked,
+      lease: purpose == TillBoardPurpose.till ? b.lease : null, // a tag asks for no cashier: its lease ends
+      pending: b.pending,
+      lastSeen: b.lastSeen,
+      purpose: purpose,
+      tagItemId: itemId,
+      tagItemName: itemId == null ? null : DemoStockRegistry.catalogue[itemId]?.$1 ?? itemId,
+    );
+    return true;
   }
 
   @override
@@ -99,7 +146,7 @@ class DemoTillBoards implements TillBoardPort {
   @override
   Future<List<TillBoard>> cashierBoards(String workspaceId) async => [
     for (final b in _boards.values)
-      if (b.status == TillBoardStatus.paired)
+      if (b.status == TillBoardStatus.paired && b.purpose == TillBoardPurpose.till) // #4472 -- a price tag sells nothing
         if (b.lease != null && !b.lease!.expiresAt.isAfter(_now())) b.copyWith(lease: () => null) else b,
   ];
 

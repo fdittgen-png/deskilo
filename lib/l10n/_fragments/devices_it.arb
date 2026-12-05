@@ -54,5 +54,13 @@
   "devicePairingPendingRefused": "Questo terminale tiene un pagamento non risolto: si collega a un'altra cassa una volta risolto quel pagamento.",
   "devicePairingFirmware": "Versione del firmware {version}",
   "devicePairingLastContact": "Ultimo contatto: {when}",
-  "devicePairingNoContact": "Nessun contatto finora"
+  "devicePairingNoContact": "Nessun contatto finora",
+  "devicePairingPurpose": "Uso",
+  "devicePairingPurposeTill": "Cassa",
+  "devicePairingPurposePriceTag": "Cartellino prezzo",
+  "devicePairingPriceTagOf": "Cartellino prezzo: {item}",
+  "devicePairingPriceTagNoItem": "Cartellino prezzo: nessun articolo scelto",
+  "devicePairingPurposeItem": "Articolo mostrato",
+  "devicePairingPurposeItemRequired": "Scegli l’articolo che il cartellino mostra",
+  "devicePairingItemRefused": "Questo articolo non è venduto in questa attività."
 }

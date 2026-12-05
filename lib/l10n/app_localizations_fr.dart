@@ -9633,6 +9633,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get devicePairingGetCode => 'Obtenir un code de connexion';
 
   @override
+  String get devicePairingItemRefused =>
+      'Cet article n’est pas vendu dans cette entreprise.';
+
+  @override
   String devicePairingLastContact(String when) {
     return 'Dernier contact : $when';
   }
@@ -9735,6 +9739,31 @@ class AppLocalizationsFr extends AppLocalizations {
   String devicePairingPreviewTitle(String till) {
     return 'Sur le terminal : $till';
   }
+
+  @override
+  String get devicePairingPriceTagNoItem =>
+      'Étiquette de prix : aucun article choisi';
+
+  @override
+  String devicePairingPriceTagOf(String item) {
+    return 'Étiquette de prix : $item';
+  }
+
+  @override
+  String get devicePairingPurpose => 'Usage';
+
+  @override
+  String get devicePairingPurposeItem => 'Article affiché';
+
+  @override
+  String get devicePairingPurposeItemRequired =>
+      'Choisissez l’article que l’étiquette affiche';
+
+  @override
+  String get devicePairingPurposePriceTag => 'Étiquette de prix';
+
+  @override
+  String get devicePairingPurposeTill => 'Caisse';
 
   @override
   String get devicePairingRefusedAlphabet =>

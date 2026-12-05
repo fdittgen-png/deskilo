@@ -9595,6 +9595,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get devicePairingGetCode => 'Ottenere un codice di collegamento';
 
   @override
+  String get devicePairingItemRefused =>
+      'Questo articolo non è venduto in questa attività.';
+
+  @override
   String devicePairingLastContact(String when) {
     return 'Ultimo contatto: $when';
   }
@@ -9696,6 +9700,31 @@ class AppLocalizationsIt extends AppLocalizations {
   String devicePairingPreviewTitle(String till) {
     return 'Sul terminale: $till';
   }
+
+  @override
+  String get devicePairingPriceTagNoItem =>
+      'Cartellino prezzo: nessun articolo scelto';
+
+  @override
+  String devicePairingPriceTagOf(String item) {
+    return 'Cartellino prezzo: $item';
+  }
+
+  @override
+  String get devicePairingPurpose => 'Uso';
+
+  @override
+  String get devicePairingPurposeItem => 'Articolo mostrato';
+
+  @override
+  String get devicePairingPurposeItemRequired =>
+      'Scegli l’articolo che il cartellino mostra';
+
+  @override
+  String get devicePairingPurposePriceTag => 'Cartellino prezzo';
+
+  @override
+  String get devicePairingPurposeTill => 'Cassa';
 
   @override
   String get devicePairingRefusedAlphabet =>

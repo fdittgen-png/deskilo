@@ -20,6 +20,7 @@ import '../../domain/till_board_bounds.dart';
 import '../../providers/till_layout_providers.dart';
 import '../till_layout/till_board_preview.dart';
 import 'till_board_cashier.dart';
+import 'till_board_purpose.dart';
 
 /// The words for a refusal of a board command, or for a server that did not answer.
 String tillBoardFailureText(AppLocalizations l10n, Object error) => switch (error) {
@@ -28,6 +29,7 @@ String tillBoardFailureText(AppLocalizations l10n, Object error) => switch (erro
   TillBoardRefused(reason: TillBoardRefusal.proof) => l10n.devicePairingWrongFingerprint,
   TillBoardRefused(reason: TillBoardRefusal.used) => l10n.devicePairingNotWaiting,
   TillBoardRefused(reason: TillBoardRefusal.pending) => l10n.devicePairingPendingRefused,
+  TillBoardRefused(reason: TillBoardRefusal.item) => l10n.devicePairingItemRefused, // #4472
   _ => l10n.devicePairingFailed,
 };
 
@@ -118,6 +120,9 @@ class _BoardCard extends ConsumerWidget {
             Text(l10n.devicePairingBoard(board.shortId, model), style: theme.textTheme.titleMedium),
             Text(l10n.devicePairingTill(board.tillName)),
             Text(waiting ? l10n.devicePairingStatusPending : l10n.devicePairingStatusPaired),
+            // #4472 -- a price tag names its item
+            if (tillBoardPurposeLine(context, board) case final String line)
+              Text(line, key: ValueKey('device-board-purpose-line-${board.shortId}')),
             Text(l10n.devicePairingFingerprint(board.fingerprint), style: theme.textTheme.bodySmall),
             // #4455 -- the firmware it runs, and when the server last heard from it: a time, never "online"
             if (board.firmware.isNotEmpty) Text(l10n.devicePairingFirmware(board.firmware), style: theme.textTheme.bodySmall),
@@ -158,6 +163,12 @@ class _BoardCard extends ConsumerWidget {
                   child: Text(l10n.devicePairingPreview),
                 ),
                 if (owner) ...[
+                  if (!waiting)
+                    TextButton(
+                      key: ValueKey('device-board-purpose-${board.shortId}'),
+                      onPressed: () => showTillBoardPurposeSheet(context, ref, workspaceId: workspaceId, board: board),
+                      child: Text(l10n.devicePairingPurpose),
+                    ),
                   TextButton(
                     key: ValueKey('device-board-revoke-${board.shortId}'),
                     onPressed: () async {

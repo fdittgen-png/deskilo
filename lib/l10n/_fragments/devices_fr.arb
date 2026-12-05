@@ -54,5 +54,13 @@
   "devicePairingPendingRefused": "Ce terminal garde un paiement non réglé : il est relié à une autre caisse une fois ce paiement réglé.",
   "devicePairingFirmware": "Micrologiciel {version}",
   "devicePairingLastContact": "Dernier contact : {when}",
-  "devicePairingNoContact": "Aucun contact pour l'instant"
+  "devicePairingNoContact": "Aucun contact pour l'instant",
+  "devicePairingPurpose": "Usage",
+  "devicePairingPurposeTill": "Caisse",
+  "devicePairingPurposePriceTag": "Étiquette de prix",
+  "devicePairingPriceTagOf": "Étiquette de prix : {item}",
+  "devicePairingPriceTagNoItem": "Étiquette de prix : aucun article choisi",
+  "devicePairingPurposeItem": "Article affiché",
+  "devicePairingPurposeItemRequired": "Choisissez l’article que l’étiquette affiche",
+  "devicePairingItemRefused": "Cet article n’est pas vendu dans cette entreprise."
 }

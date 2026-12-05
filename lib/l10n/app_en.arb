@@ -12656,6 +12656,10 @@
   "@devicePairingGetCode": {
     "description": "#4454 Settings › Devices: the till boards stored, approved and removed, and the code that connects one"
   },
+  "devicePairingItemRefused": "This item is not sold in this business.",
+  "@devicePairingItemRefused": {
+    "description": "#4472 Settings › Devices: a board is a till or the price tag of one item"
+  },
   "devicePairingLastContact": "Last contact: {when}",
   "@devicePairingLastContact": {
     "description": "#4455 Settings › Devices: when the server last heard from a till board; when arrives formatted",
@@ -12768,6 +12772,39 @@
         "type": "String"
       }
     }
+  },
+  "devicePairingPriceTagNoItem": "Price tag: no item chosen",
+  "@devicePairingPriceTagNoItem": {
+    "description": "#4472 Settings › Devices: a board is a till or the price tag of one item"
+  },
+  "devicePairingPriceTagOf": "Price tag: {item}",
+  "@devicePairingPriceTagOf": {
+    "description": "#4472 Settings › Devices: a board is a till or the price tag of one item",
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "devicePairingPurpose": "What it is for",
+  "@devicePairingPurpose": {
+    "description": "#4472 Settings › Devices: a board is a till or the price tag of one item"
+  },
+  "devicePairingPurposeItem": "Item shown",
+  "@devicePairingPurposeItem": {
+    "description": "#4472 Settings › Devices: a board is a till or the price tag of one item"
+  },
+  "devicePairingPurposeItemRequired": "Choose the item the tag shows",
+  "@devicePairingPurposeItemRequired": {
+    "description": "#4472 Settings › Devices: a board is a till or the price tag of one item"
+  },
+  "devicePairingPurposePriceTag": "Price tag",
+  "@devicePairingPurposePriceTag": {
+    "description": "#4472 Settings › Devices: a board is a till or the price tag of one item"
+  },
+  "devicePairingPurposeTill": "Till",
+  "@devicePairingPurposeTill": {
+    "description": "#4472 Settings › Devices: a board is a till or the price tag of one item"
   },
   "devicePairingRefusedAlphabet": "A board's code never holds 0, O, 1, I or L, nor other signs: check the character on the board.",
   "@devicePairingRefusedAlphabet": {

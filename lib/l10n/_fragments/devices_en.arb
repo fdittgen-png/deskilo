@@ -320,5 +320,42 @@
   "devicePairingNoContact": "No contact yet",
   "@devicePairingNoContact": {
     "description": "#4455 Settings › Devices: a till board the server has not heard from yet"
+  },
+  "devicePairingPurpose": "What it is for",
+  "@devicePairingPurpose": {
+    "description": "#4472 Settings › Devices: a board is a till or the price tag of one item"
+  },
+  "devicePairingPurposeTill": "Till",
+  "@devicePairingPurposeTill": {
+    "description": "#4472 Settings › Devices: a board is a till or the price tag of one item"
+  },
+  "devicePairingPurposePriceTag": "Price tag",
+  "@devicePairingPurposePriceTag": {
+    "description": "#4472 Settings › Devices: a board is a till or the price tag of one item"
+  },
+  "devicePairingPriceTagOf": "Price tag: {item}",
+  "@devicePairingPriceTagOf": {
+    "description": "#4472 Settings › Devices: a board is a till or the price tag of one item",
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "devicePairingPriceTagNoItem": "Price tag: no item chosen",
+  "@devicePairingPriceTagNoItem": {
+    "description": "#4472 Settings › Devices: a board is a till or the price tag of one item"
+  },
+  "devicePairingPurposeItem": "Item shown",
+  "@devicePairingPurposeItem": {
+    "description": "#4472 Settings › Devices: a board is a till or the price tag of one item"
+  },
+  "devicePairingPurposeItemRequired": "Choose the item the tag shows",
+  "@devicePairingPurposeItemRequired": {
+    "description": "#4472 Settings › Devices: a board is a till or the price tag of one item"
+  },
+  "devicePairingItemRefused": "This item is not sold in this business.",
+  "@devicePairingItemRefused": {
+    "description": "#4472 Settings › Devices: a board is a till or the price tag of one item"
   }
 }
