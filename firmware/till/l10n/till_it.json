@@ -84,5 +84,9 @@
   "why_scope": "La risposta riguardava un'altra vendita (%s)",
   "why_layout_pages": "Il layout di questa cassa ha più di %d pagine: la scheda non ne mostra nulla",
   "why_layout_keys": "Una pagina del layout di questa cassa ha più di %d tasti: la scheda non ne mostra nulla",
-  "st_staged": "Le modifiche valgono dal prossimo cliente"
+  "st_staged": "Le modifiche valgono dal prossimo cliente",
+  "title_tag": "Prezzo",
+  "st_tag_none": "Nessun articolo scelto per questo cartellino",
+  "st_tag_stale": "Non aggiornato da %d min",
+  "st_tag_till": "Questo terminale è una cassa in Deskilo: scegli Cartellino prezzo in Dispositivi"
 }

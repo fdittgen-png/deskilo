@@ -84,5 +84,9 @@
   "why_scope": "La réponse concernait une autre vente (%s)",
   "why_layout_pages": "La disposition de cette caisse a plus de %d pages : la carte n'en affiche rien",
   "why_layout_keys": "Une page de la disposition de cette caisse a plus de %d touches : la carte n'en affiche rien",
-  "st_staged": "Les changements s'appliquent au client suivant"
+  "st_staged": "Les changements s'appliquent au client suivant",
+  "title_tag": "Prix",
+  "st_tag_none": "Aucun article choisi pour cette étiquette",
+  "st_tag_stale": "Pas mis à jour depuis %d min",
+  "st_tag_till": "Ce terminal est une caisse dans Deskilo : choisissez Étiquette de prix sous Appareils"
 }

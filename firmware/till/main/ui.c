@@ -849,11 +849,50 @@ static void basket_rows(lv_obj_t *list, const shared_t *cp) {
     }
 }
 
+// ---- #4472 the price tag: one item's name and price, large; what went wrong in small under it ----
+static lv_obj_t *s_tag_name, *s_tag_price;
+
+void ui_build_tag(void) {
+    lv_obj_t *scr = lv_scr_act();
+    lv_coord_t w = lv_disp_get_hor_res(NULL);
+    lv_obj_set_style_bg_color(scr, lv_color_white(), 0);
+    s_tag_name = lv_label_create(scr);
+    lv_obj_set_style_text_font(s_tag_name, &till_font_20, 0);
+    lv_obj_set_style_text_align(s_tag_name, LV_TEXT_ALIGN_CENTER, 0);
+    lv_label_set_long_mode(s_tag_name, LV_LABEL_LONG_WRAP);
+    lv_obj_set_width(s_tag_name, w - 16);
+    lv_obj_align(s_tag_name, LV_ALIGN_TOP_MID, 0, 24);
+    lv_label_set_text(s_tag_name, T(S_TITLE_TAG));
+    s_tag_price = lv_label_create(scr);
+    lv_obj_set_style_text_font(s_tag_price, &till_font_28, 0);
+    lv_obj_set_style_text_align(s_tag_price, LV_TEXT_ALIGN_CENTER, 0);
+    lv_obj_set_width(s_tag_price, w - 16);
+    lv_obj_align(s_tag_price, LV_ALIGN_CENTER, 0, 20);
+    lv_label_set_text(s_tag_price, "");
+    s_status = lv_label_create(scr);
+    lv_obj_set_style_text_font(s_status, &till_font_14, 0);
+    lv_obj_set_style_text_color(s_status, lv_color_hex(0xb00020), 0);
+    lv_obj_set_style_text_align(s_status, LV_TEXT_ALIGN_CENTER, 0);
+    lv_label_set_long_mode(s_status, LV_LABEL_LONG_WRAP);
+    lv_obj_set_width(s_status, w - 16);
+    lv_obj_align(s_status, LV_ALIGN_BOTTOM_MID, 0, -8);
+    lv_label_set_text(s_status, "");
+}
+
+static void tag_refresh(const shared_t *cp) {
+    if (!cp->has_tag) { lv_label_set_text(s_tag_name, T(S_TITLE_TAG)); lv_label_set_text(s_tag_price, ""); return; }
+    char m[40];
+    money(m, sizeof m, cp->tag.price_minor, cp->tag.currency);
+    lv_label_set_text(s_tag_name, cp->tag.name);
+    lv_label_set_text(s_tag_price, m);
+}
+
 void ui_refresh(const shared_t *cp) {
     // #4589: [cp] is the caller's own static copy (refresh_cb, ui_send): read in place, never copied onto this stack
     s_last = cp;
     link_refresh(cp);   // #4519
     lv_label_set_text(s_status, cp->status);
+    if (s_tag_name) { tag_refresh(cp); return; }   // #4472
     char m[40];
     if (s_roll_list) {   // roll
         basket_rows(s_roll_list, cp);
