@@ -11,5 +11,6 @@
   "refusalVatRateVersioned": "Este tipo ya figura en facturas emitidas, así que su porcentaje se mantiene. Use «Cambio por ley» para fijar el nuevo valor a partir de una fecha. No se ha guardado nada.",
   "@refusalVatRateVersioned": {
     "description": "#2356: refusalVatRateVersioned"
-  }
+  },
+  "refusalCalendarRange": "El calendario muestra un periodo más corto a la vez. Elija menos días."
 }

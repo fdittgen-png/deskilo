@@ -48,6 +48,9 @@ enum KnownRefusal {
   /// workspace.
   personalHomeHostsNoWorkspace,
 
+  /// #3636 — DKO12: the calendar was asked for more days than it shows at once.
+  calendarRange,
+
   /// #4184 (0893) -- DKL01: an operation of the counter that the country, under the case the owner declared,
   /// does not support (nothing was numbered, nothing handed over).
   counterUnsupported,
@@ -119,6 +122,9 @@ const Map<String, KnownRefusal> _codedRefusals = {
   DkCode.dki06: KnownRefusal.changedMeanwhile,
   DkCode.dkd01: KnownRefusal.alreadyDecided,
   DkCode.dkr01: KnownRefusal.personalHomeHostsNoWorkspace,
+  // #3636 — the calendar's range (DKO12), and a member of another business (DKO13): this person may not read it.
+  DkCode.dko12: KnownRefusal.calendarRange,
+  DkCode.dko13: KnownRefusal.permission,
   // #3821 — a business refusal: this person may not do this (0745).
   DkCode.dkn01: KnownRefusal.permission,
   DkCode.dkl01: KnownRefusal.counterUnsupported,
@@ -218,6 +224,7 @@ String? _counterRefusalText(AppLocalizations l10n, KnownRefusal refusal) => swit
       KnownRefusal.counterOfflineConflict => l10n.refusalCounterOfflineConflict,
       KnownRefusal.memberReturnsAsNew => l10n.refusalMemberReturnsAsNew,
       KnownRefusal.choiceInUse => l10n.refusalChoiceInUse,
+      KnownRefusal.calendarRange => l10n.refusalCalendarRange,
       _ => null,
     };
 

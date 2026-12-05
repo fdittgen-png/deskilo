@@ -6941,6 +6941,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get calendarKindScheduled => 'Scheduled expenses';
 
   @override
+  String get calendarKindSession => 'Classes';
+
+  @override
   String get calendarKindValidation => 'Validations';
 
   @override
@@ -7004,6 +7007,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String calendarScheduledTitle(String name) {
     return 'Scheduled expense · $name';
+  }
+
+  @override
+  String calendarSessionInRoom(String name, String room) {
+    return '$name · $room';
   }
 
   @override
@@ -31308,6 +31316,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get refusalBooksClosedPeriodDated =>
       'This date lies inside a closed period of the books: nothing was recorded. A date in the open period is possible; only the owner can reopen the period.';
+
+  @override
+  String get refusalCalendarRange =>
+      'The calendar shows a shorter period at once. Choose fewer days.';
 
   @override
   String get refusalChangedMeanwhile =>

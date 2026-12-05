@@ -6998,6 +6998,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get calendarKindScheduled => 'Geplante Ausgaben';
 
   @override
+  String get calendarKindSession => 'Kurse';
+
+  @override
   String get calendarKindValidation => 'Freigaben';
 
   @override
@@ -7061,6 +7064,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String calendarScheduledTitle(String name) {
     return 'Geplante Ausgabe · $name';
+  }
+
+  @override
+  String calendarSessionInRoom(String name, String room) {
+    return '$name · $room';
   }
 
   @override
@@ -31623,6 +31631,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get refusalBooksClosedPeriodDated =>
       'Dieses Datum liegt in einem abgeschlossenen Buchungszeitraum: Es wurde nichts erfasst. Ein Datum im offenen Zeitraum ist möglich; nur der Inhaber kann den Zeitraum wieder öffnen.';
+
+  @override
+  String get refusalCalendarRange =>
+      'Der Kalender zeigt einen kürzeren Zeitraum auf einmal. Wählen Sie weniger Tage.';
 
   @override
   String get refusalChangedMeanwhile =>

@@ -9105,6 +9105,10 @@
   "@calendarKindScheduled": {
     "description": "Shown as a text in calendar kind labels (core)."
   },
+  "calendarKindSession": "Classes",
+  "@calendarKindSession": {
+    "description": "#3636 the calendar's kind for classes, on its filter chip"
+  },
   "calendarKindValidation": "Validations",
   "@calendarKindValidation": {
     "description": "#843 - calendar kind chip: decisions taken on events"
@@ -9203,6 +9207,18 @@
     "description": "Shown as a text in calendar item row (calendar). Placeholders: {name} (String).",
     "placeholders": {
       "name": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarSessionInRoom": "{name} · {room}",
+  "@calendarSessionInRoom": {
+    "description": "#3636 a class in the calendar: its name and its room",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "room": {
         "type": "String"
       }
     }
@@ -41192,6 +41208,10 @@
   "refusalBooksClosedPeriodDated": "This date lies inside a closed period of the books: nothing was recorded. A date in the open period is possible; only the owner can reopen the period.",
   "@refusalBooksClosedPeriodDated": {
     "description": "#4492 Refusal DKB08: a goods movement or a payment is dated inside a closed period of the books."
+  },
+  "refusalCalendarRange": "The calendar shows a shorter period at once. Choose fewer days.",
+  "@refusalCalendarRange": {
+    "description": "#3636 DKO12: the calendar was asked for more days than it shows at once"
   },
   "refusalChangedMeanwhile": "This changed in the meantime. Reopen it to see where it stands.",
   "@refusalChangedMeanwhile": {

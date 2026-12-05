@@ -239,5 +239,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "calendarKindSession": "Kurse",
+  "calendarSessionInRoom": "{name} · {room}"
 }
