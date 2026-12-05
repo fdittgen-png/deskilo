@@ -387,5 +387,13 @@
   "featureCounterReceiptPrinterTitle": "Impresora de tiques",
   "featureCounterReceiptPrinterDesc": "Imprimir el tique de caja en una impresora de tiques de la red local (80 o 58 mm) y abrir el cajón que controla tras una venta en efectivo. Cada caja configura su propia impresora. Desactivado, el tique se muestra y se comparte, no se imprime nada.",
   "featureCounterEmbeddedTerminalTitle": "Terminales de caja",
-  "featureCounterEmbeddedTerminalDesc": "Conectar un terminal de caja, la pequeña pantalla del mostrador que cobra, a esta empresa: Ajustes › Dispositivos lee su código QR o su código escrito y muestra qué terminal es. Desactivado: sin página de dispositivos."
+  "featureCounterEmbeddedTerminalDesc": "Conectar un terminal de caja, la pequeña pantalla del mostrador que cobra, a esta empresa: Ajustes › Dispositivos lee su código QR o su código escrito y muestra qué terminal es. Desactivado: sin página de dispositivos.",
+  "featureBusinessesSummaryTitle": "Resumen de mis negocios",
+  "@featureBusinessesSummaryTitle": {
+    "description": "#4621 the summary of my businesses"
+  },
+  "featureBusinessesSummaryDesc": "Quien dirige dos o más negocios abre la aplicación en un resumen de todos: las reservas y sesiones del día, lo que le espera y lo que se le debe, cada uno en su moneda. Un toque abre un negocio. Desactivado, la aplicación se abre en el último negocio usado.",
+  "@featureBusinessesSummaryDesc": {
+    "description": "#4621 the summary of my businesses"
+  }
 }

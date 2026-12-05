@@ -1,6 +1,7 @@
 bookForOthers
 bookingGate
 bookingPolicies
+businessesSummary
 calendarFileExport
 calendarHub
 calendarTab

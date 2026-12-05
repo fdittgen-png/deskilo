@@ -85,6 +85,7 @@
         "bookForOthers": true,
         "bookingGate": true,
         "bookingPolicies": true,
+        "businessesSummary": true,
         "calendarFileExport": true,
         "calendarHub": true,
         "calendarTab": true,

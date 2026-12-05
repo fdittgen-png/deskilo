@@ -135,6 +135,7 @@ const helpAnchorIndex = <String>{
   HelpAnchor.sessionRooms,
   HelpAnchor.sessionPractitioners,
   HelpAnchor.sessionBooking,
+  HelpAnchor.businessesSummary,
   HelpAnchor.sessionPractitionerHours,
   HelpAnchor.sessionProducts,
   HelpAnchor.sessionHoldings,

@@ -1,0 +1,133 @@
+{
+  "@@locale": "es",
+  "businessesSummaryTitle": "Mis negocios",
+  "@businessesSummaryTitle": {
+    "description": "#4621 the summary of my businesses"
+  },
+  "businessesSummarySubtitle": "Cómo está cada negocio hoy. Toque uno para abrirlo.",
+  "@businessesSummarySubtitle": {
+    "description": "#4621 the summary of my businesses"
+  },
+  "businessesSummaryBookingsToday": "{bookings, plural, =0{Ninguna reserva hoy} one{{bookings} reserva hoy} other{{bookings} reservas hoy}}",
+  "@businessesSummaryBookingsToday": {
+    "description": "#4621 the summary of my businesses",
+    "placeholders": {
+      "bookings": {
+        "type": "int"
+      }
+    }
+  },
+  "businessesSummaryToday": "Hoy: {bookings, plural, one{{bookings} reserva} other{{bookings} reservas}}, {sessions, plural, one{{sessions} sesión} other{{sessions} sesiones}}",
+  "@businessesSummaryToday": {
+    "description": "#4621 the summary of my businesses",
+    "placeholders": {
+      "bookings": {
+        "type": "int"
+      },
+      "sessions": {
+        "type": "int"
+      }
+    }
+  },
+  "businessesSummaryDecisions": "{count, plural, one{{count} decisión le espera} other{{count} decisiones le esperan}}",
+  "@businessesSummaryDecisions": {
+    "description": "#4621 the summary of my businesses",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "businessesSummaryDecisionsNone": "Ninguna decisión le espera",
+  "@businessesSummaryDecisionsNone": {
+    "description": "#4621 the summary of my businesses"
+  },
+  "businessesSummaryDecisionsReading": "Leyendo lo que le espera…",
+  "@businessesSummaryDecisionsReading": {
+    "description": "#4621 the summary of my businesses"
+  },
+  "businessesSummaryDecisionsFailed": "No se pudo leer lo que le espera. Reintentar",
+  "@businessesSummaryDecisionsFailed": {
+    "description": "#4621 the summary of my businesses"
+  },
+  "businessesSummaryUnpaid": "{count, plural, =0{Nada por cobrar} one{{count} factura por cobrar} other{{count} facturas por cobrar}}",
+  "@businessesSummaryUnpaid": {
+    "description": "#4621 the summary of my businesses",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "businessesSummaryOverdue": "{count, plural, one{{count} vencida: {amount}} other{{count} vencidas: {amount}}}",
+  "@businessesSummaryOverdue": {
+    "description": "#4621 the summary of my businesses; amount arrives formatted in its currency",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "businessesSummaryOverdueCount": "{count, plural, one{{count} vencida} other{{count} vencidas}}",
+  "@businessesSummaryOverdueCount": {
+    "description": "#4621 the summary of my businesses",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "businessesSummaryNotPermitted": "Sus cifras no están abiertas para usted.",
+  "@businessesSummaryNotPermitted": {
+    "description": "#4621 the summary of my businesses"
+  },
+  "businessesSummaryNotEnabled": "Su vista general está desactivada.",
+  "@businessesSummaryNotEnabled": {
+    "description": "#4621 the summary of my businesses"
+  },
+  "businessesSummaryNotAnswered": "Este negocio no respondió.",
+  "@businessesSummaryNotAnswered": {
+    "description": "#4621 the summary of my businesses"
+  },
+  "businessesSummaryTotal": "{currency}, {businesses, plural, one{{businesses} negocio} other{{businesses} negocios}}: {amount} vencido",
+  "@businessesSummaryTotal": {
+    "description": "#4621 the summary of my businesses; amount arrives formatted in its currency",
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "businesses": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "businessesSummaryTotalIncomplete": "{currency}, {businesses, plural, one{{businesses} negocio} other{{businesses} negocios}}: {amount} vencido, sin los que no dieron cifra",
+  "@businessesSummaryTotalIncomplete": {
+    "description": "#4621 the summary of my businesses; amount arrives formatted in its currency",
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "businesses": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "businessesSummaryOpenLast": "Abrir en el último negocio usado",
+  "@businessesSummaryOpenLast": {
+    "description": "#4621 the summary of my businesses"
+  },
+  "businessesSummaryOpenLastHint": "Desactivado, la aplicación se abre en este resumen. Guardado en este dispositivo.",
+  "@businessesSummaryOpenLastHint": {
+    "description": "#4621 the summary of my businesses"
+  }
+}

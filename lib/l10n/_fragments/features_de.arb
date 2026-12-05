@@ -387,5 +387,13 @@
   "featureCounterReceiptPrinterTitle": "Bondrucker",
   "featureCounterReceiptPrinterDesc": "Den Kassenbon auf einem Bondrucker im lokalen Netz drucken (80 oder 58 mm) und nach einem Barverkauf die angeschlossene Kassenlade öffnen. Jede Kasse stellt ihren eigenen Drucker ein. Aus: Der Beleg wird gezeigt und geteilt, nichts wird gedruckt.",
   "featureCounterEmbeddedTerminalTitle": "Kassenterminals",
-  "featureCounterEmbeddedTerminalDesc": "Ein Kassenterminal, den kleinen Bildschirm an der Theke, der Zahlungen annimmt, mit diesem Unternehmen verbinden: Einstellungen › Geräte liest seinen QR-Code oder seinen eingetippten Code und zeigt, welches Terminal es ist. Aus: keine Geräteseite."
+  "featureCounterEmbeddedTerminalDesc": "Ein Kassenterminal, den kleinen Bildschirm an der Theke, der Zahlungen annimmt, mit diesem Unternehmen verbinden: Einstellungen › Geräte liest seinen QR-Code oder seinen eingetippten Code und zeigt, welches Terminal es ist. Aus: keine Geräteseite.",
+  "featureBusinessesSummaryTitle": "Übersicht meiner Unternehmen",
+  "@featureBusinessesSummaryTitle": {
+    "description": "#4621 the summary of my businesses"
+  },
+  "featureBusinessesSummaryDesc": "Wer zwei oder mehr Unternehmen führt, öffnet die App auf einer Übersicht aller: die Buchungen und Sitzungen des Tages, was auf einen wartet, und die offenen Beträge, jeweils in der eigenen Währung. Ein Tippen öffnet ein Unternehmen. Ausgeschaltet öffnet die App im zuletzt genutzten Unternehmen.",
+  "@featureBusinessesSummaryDesc": {
+    "description": "#4621 the summary of my businesses"
+  }
 }

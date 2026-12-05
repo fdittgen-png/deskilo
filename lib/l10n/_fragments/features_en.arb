@@ -1001,5 +1001,13 @@
   "featureCounterEmbeddedTerminalDesc": "Connect a till board, the small screen at the counter that takes payments, to this business: Settings › Devices reads its QR code or its typed code and shows which board it is. Off: no devices page.",
   "@featureCounterEmbeddedTerminalDesc": {
     "description": "#4466 the till boards feature"
+  },
+  "featureBusinessesSummaryTitle": "Summary of my businesses",
+  "@featureBusinessesSummaryTitle": {
+    "description": "#4621 the summary of my businesses"
+  },
+  "featureBusinessesSummaryDesc": "A person who runs two or more businesses opens the app on a summary of them all: today's bookings and sessions, what needs them, and the money owed, each in its own currency. One tap opens a business. Off, the app opens in the last business used.",
+  "@featureBusinessesSummaryDesc": {
+    "description": "#4621 the summary of my businesses"
   }
 }
