@@ -468,6 +468,8 @@ void main() {
     expect(find.byType(Tooltip), findsWidgets);
     expect(find.text(_en.settingsTitle), findsWidgets);
     await tester.pumpAndSettle(const Duration(seconds: 2));
+    await tester.ensureVisible(_key('rail-group-people'));
+    await tester.pumpAndSettle();
     await tester.tap(_key('rail-group-people'));
     await tester.pumpAndSettle();
     expect(_key('rail-drawer-members'), findsOneWidget);
