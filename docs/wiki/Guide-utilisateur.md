@@ -1104,7 +1104,7 @@ La liste est longue et vous ne cherchez que des réservations. Les pastilles sou
 
 - Plusieurs pastilles peuvent être actives en même temps.
 - Les pastilles proposées dépendent de ce que votre espace a activé, par exemple les validations.
-- Avec les cours activés, la puce **Cours** montre les cours que vous avez réservés ou attendez, avec leur salle et leur heure; qui organise les cours voit aussi tous ceux qui sont planifiés. Un cours ouvre la liste des cours, ou le planning pour qui les organise (#3636).
+- Avec les cours activés, la puce **Cours** montre les cours que vous avez réservés ou attendez, avec leur salle et leur heure; qui organise les cours voit aussi tous ceux qui sont planifiés. Un cours ouvre la liste des cours, ou le planning pour qui les organise.
 
 **Voir aussi:** [L'onglet Calendrier](#longlet-calendrier) · [Agenda, Semaine et Mois dans le Calendrier](#agenda-semaine-et-mois-dans-le-calendrier)
 

@@ -1059,7 +1059,7 @@ La lista es larga y usted solo busca reservas. Los chips bajo la barra la acotan
 
 - Pueden estar activados varios chips a la vez.
 - Los chips que se ofrecen dependen de lo que su espacio tenga activado, por ejemplo las validaciones.
-- Con las clases activadas, la ficha **Clases** muestra las clases que reservó o espera, con su sala y su hora; quien organiza las clases ve además todas las programadas. Una clase abre la lista de clases, o el horario para quien las organiza (#3636).
+- Con las clases activadas, la ficha **Clases** muestra las clases que reservó o espera, con su sala y su hora; quien organiza las clases ve además todas las programadas. Una clase abre la lista de clases, o el horario para quien las organiza.
 
 **Véase también:** [La pestaña Calendario](help:user.reserve.calendar) · [Agenda, Semana y Mes en el Calendario](help:user.reserve.calendar-views)
 

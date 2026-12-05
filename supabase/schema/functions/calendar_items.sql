@@ -26,11 +26,13 @@ begin
                                      'message','invoice','payment','consumption','reminder',
                                      'due','scheduled','validation','lease','session']);
   if p_to <= p_from or p_to - p_from > make_interval(days => (public.setting_value(null, 'calendar.range_days') #>> '{}')::int) then
-    raise exception 'calendar range must be positive and at most % days', (public.setting_value(null, 'calendar.range_days') #>> '{}')::int;
+    perform public.refuse('DKO12',
+      jsonb_build_object('reason', 'calendar_range', 'max_days', (public.setting_value(null, 'calendar.range_days') #>> '{}')::int),
+      format('calendar range must be positive and at most %s days', (public.setting_value(null, 'calendar.range_days') #>> '{}')::int));
   end if;
   if not exists (select 1 from public.members where id = v_subject
                    and workspace_id = p_workspace_id) then
-    raise exception 'no such member';
+    perform public.refuse('DKO13', '{"reason": "member_unknown"}'::jsonb, 'no such member');
   end if;
 
   -- reservations, check-ins, check-outs ────────────────────────────
@@ -300,7 +302,7 @@ begin
         'kind', 'session', 'id', b.id, 'at', s.starts_at, 'until', s.ends_at,
         'member_id', b.member_id, 'title', coalesce(sv.name, ''), 'body', coalesce(r.name, ''),
         'status', b.state,
-        'link', jsonb_build_object('type', 'session', 'id', s.id, 'staff', false)) x
+        'link', jsonb_build_object('type', 'session', 'id', s.id)) x
         from public.session_bookings b
         join public.sessions s on s.id = b.session_id
         left join public.services sv on sv.id = s.service_id
@@ -314,7 +316,7 @@ begin
         'kind', 'session', 'id', s.id, 'at', s.starts_at, 'until', s.ends_at,
         'member_id', v_subject, 'title', coalesce(sv.name, ''), 'body', coalesce(r.name, ''),
         'status', s.state,
-        'link', jsonb_build_object('type', 'session', 'id', s.id, 'staff', true))
+        'link', jsonb_build_object('type', 'timetable', 'id', s.id))
         from public.sessions s
         left join public.services sv on sv.id = s.service_id
         left join public.session_rooms r on r.id = s.room_id

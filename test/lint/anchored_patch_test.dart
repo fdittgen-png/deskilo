@@ -29,6 +29,10 @@ import 'lint_sources.dart';
 /// `function` re-created after being patched, each verified by hand.
 /// Recorded as `function@recreating-migration`.
 const _reviewed = {
+  // #3636/1085 restates calendar_items from the LIVE dev body (pg_get_functiondef at schema 1080): its logic md5, comments
+  // and whitespace aside, equals the snapshot's (9ad37e4e…), so every earlier patch is carried; it adds the kind
+  // 'session', codes its two refusals (DKO12, DKO13, sentences kept) and revokes anon; probed on dev, rolled back.
+  'calendar_items@1085',
   // #3632/1080 restates export_my_data from the LIVE dev body (pg_get_functiondef at schema 1077, md5
   // 79bc879977735a6a2c4066cd0f6fbc72): its logic equals the snapshot's (only comments differ), so every earlier patch is
   // carried; it adds the three session keys and the privacy refusal's DKZ01 (sentence kept); probed on dev, rolled back.
@@ -384,7 +388,6 @@ const _overPatchCeiling = <String, int>{
   'admin_create_reservation_for': 6,
   'apply_validated_decision_0181': 5,
   'apply_workspace_template': 4,
-  'calendar_items': 8,
   'cancel_reservation': 3,
   'compute_postings': 5,
   'create_invoice': 33,

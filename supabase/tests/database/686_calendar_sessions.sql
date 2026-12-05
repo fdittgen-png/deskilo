@@ -17,7 +17,7 @@ begin
   perform set_config('request.jwt.claims',
     jsonb_build_object('sub', pg_temp.u(n), 'role', 'authenticated', 'aal', 'aal2')::text, true);
   execute 'set local role authenticated';
-  select coalesce(string_agg(i->>'title' || '/' || (i->>'body') || '/' || (i->>'status') || '/' || (i->'link'->>'staff'),
+  select coalesce(string_agg(i->>'title' || '/' || (i->>'body') || '/' || (i->>'status') || '/' || (i->'link'->>'type'),
                              ', ' order by i->>'at', i->>'title'), '')
     into v
     from jsonb_array_elements((public.calendar_items(pg_temp.u(p_ws), '2030-03-02 00:00Z', '2030-03-09 00:00Z', p_kinds,
@@ -69,25 +69,25 @@ insert into public.session_bookings (id, workspace_id, session_id, member_id, st
 update public.workspaces set feature_flags = '{"services": true, "sessions": false}' where id = pg_temp.u(102);
 
 -- ── a member ──
-select is(pg_temp.sessions_seen(2, 101), 'Yoga/Studio 1/booked/false',
+select is(pg_temp.sessions_seen(2, 101), 'Yoga/Studio 1/booked/session',
           'a member sees the class they booked, its room and state, and never the one they cancelled');
-select is(pg_temp.sessions_seen(2, 101, null, array['session']), 'Yoga/Studio 1/booked/false', 'asked for alone, the same');
+select is(pg_temp.sessions_seen(2, 101, null, array['session']), 'Yoga/Studio 1/booked/session', 'asked for alone, the same');
 select is(pg_temp.sessions_seen(2, 101, null, array['reservation','event']), '', 'asked for other kinds, none');
 select is(pg_temp.sessions_seen(3, 101), '', 'a member who booked nothing sees no class');
 update public.session_bookings set state = 'waiting', waiting_position = 1 where id = pg_temp.u(801);
-select is(pg_temp.sessions_seen(2, 101), 'Yoga/Studio 1/waiting/false', 'a class they wait for is in their calendar too');
+select is(pg_temp.sessions_seen(2, 101), 'Yoga/Studio 1/waiting/session', 'a class they wait for is in their calendar too');
 update public.session_bookings set state = 'booked', waiting_position = null where id = pg_temp.u(801);
 select is(pg_temp.sessions_seen(3, 101, 202), '', 'a plain member never reads another member''s classes');
 
 -- ── who manages the services ──
-select is(pg_temp.sessions_seen(1, 101), 'Yoga/Studio 1/scheduled/true, Pilates/Studio 1/booked/false',
+select is(pg_temp.sessions_seen(1, 101), 'Yoga/Studio 1/scheduled/timetable, Pilates/Studio 1/booked/session',
           'the owner sees every scheduled session, their own booking as theirs, once, and never a draft');
 select is((select count(*)::int from jsonb_array_elements(
              (select public.calendar_items(pg_temp.u(101), '2030-03-02 00:00Z', '2030-03-09 00:00Z', array['session'], null)
                from (select set_config('request.jwt.claims',
                        jsonb_build_object('sub', pg_temp.u(1), 'role', 'authenticated')::text, true)) c)->'items')),
           2, 'two rows: the scheduled yoga and the owner''s pilates');
-select is(pg_temp.sessions_seen(1, 101, 202), 'Yoga/Studio 1/booked/false',
+select is(pg_temp.sessions_seen(1, 101, 202), 'Yoga/Studio 1/booked/session',
           'in a member''s calendar, the owner sees that member''s classes, and none of the business''s');
 
 -- ── the sessions off ──

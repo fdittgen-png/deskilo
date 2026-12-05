@@ -19,7 +19,7 @@ void main() {
       'title': 'Yoga',
       'body': 'Studio 1',
       'status': 'booked',
-      'link': {'type': 'session', 'id': 's-1', 'staff': false},
+      'link': {'type': 'session', 'id': 's-1'},
     });
     expect(booked.kind, CalendarKind.session);
     expect(booked.kind.group, CalendarGroup.bookings);
@@ -40,7 +40,7 @@ void main() {
       'at': '2030-03-04T08:00:00Z',
       'member_id': 'm-1',
       'title': 'Yoga',
-      'link': {'type': 'session', 'id': 's-1', 'staff': true},
+      'link': {'type': 'timetable', 'id': 's-1'},
     });
     expect(
       scheduled.link,

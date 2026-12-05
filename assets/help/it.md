@@ -1059,7 +1059,7 @@ L'elenco è lungo e Lei cerca solo prenotazioni. I chip sotto la barra lo restri
 
 - Più chip possono essere attivi insieme.
 - I chip offerti dipendono da ciò che il suo spazio ha attivato, per esempio le convalide.
-- Con le lezioni attive, il chip **Lezioni** mostra le lezioni che hai prenotato o attendi, con sala e orario; chi organizza le lezioni vede anche tutte quelle in programma. Una lezione apre l'elenco delle lezioni, o il calendario per chi le organizza (#3636).
+- Con le lezioni attive, il chip **Lezioni** mostra le lezioni che hai prenotato o attendi, con sala e orario; chi organizza le lezioni vede anche tutte quelle in programma. Una lezione apre l'elenco delle lezioni, o il calendario per chi le organizza.
 
 **Vedi anche:** [La scheda Calendario](help:user.reserve.calendar) · [Agenda, Settimana e Mese nel Calendario](help:user.reserve.calendar-views)
 

@@ -79,13 +79,16 @@ sealed class CalendarLink {
 
   static CalendarLink? fromJson(Map<String, dynamic>? json) {
     if (json == null) return null;
-    return switch (json['type']) {
-      'reservation' => ReservationLink(json['id'] as String),
-      'conversation' => ConversationLink(json['id'] as String),
-      'event' => EventLink(json['id'] as String),
-      'invoice' => InvoiceLink(json['id'] as String),
-      'ledger' => LedgerLink(json['period'] as String),
-      'session' => SessionLink(json['id'] as String, staff: json['staff'] == true),
+    final id = json['id'] as String?;
+    return switch ((json['type'], id)) {
+      ('reservation', final String id) => ReservationLink(id),
+      ('conversation', final String id) => ConversationLink(id),
+      ('event', final String id) => EventLink(id),
+      ('invoice', final String id) => InvoiceLink(id),
+      ('ledger', _) => LedgerLink(json['period'] as String),
+      // #3636 — a class: the classes for whoever booked it, the timetable for who runs it.
+      ('session', final String id) => SessionLink(id),
+      ('timetable', final String id) => SessionLink(id, staff: true),
       _ => null,
     };
   }
