@@ -172,9 +172,7 @@ class _Week extends ConsumerWidget {
           context,
           ref,
           span,
-          sessions,
-          rooms,
-          practitioners,
+          (sessions: sessions, rooms: rooms, practitioners: practitioners),
           hours,
           (
             // the timetable and the draft read for editing: until they are, the week is read only
@@ -196,58 +194,27 @@ class _Week extends ConsumerWidget {
     };
   }
 
-  Widget _loaded(
-    BuildContext context,
-    WidgetRef ref,
-    DeskSpan span,
-    List<PlannedSession> sessions,
-    List<SessionRoom> rooms,
-    List<SessionPractitioner> practitioners,
-    WorkHours hours,
-    _Editing editing,
-  ) {
-    final columns = planColumnsOf(address.columns, rooms: rooms, practitioners: practitioners, sessions: sessions);
+  Widget _loaded(BuildContext context, WidgetRef ref, DeskSpan span, _Read read, WorkHours hours, _Editing editing) {
+    final columns = planColumnsOf(
+      address.columns,
+      rooms: read.rooms,
+      practitioners: read.practitioners,
+      sessions: read.sessions,
+    );
     if (columns.isEmpty) {
       return Center(child: Text(context.l10n.sessionPlannerEmpty, key: const ValueKey('planner-empty')));
     }
     final days = [for (var d = span.from; d.isBefore(span.to); d = DateTime(d.year, d.month, d.day + 1)) d];
-    // the open hours, widened to hold every session of the week, so a session outside them is drawn rather than dropped
-    var start = hours.startMinutes;
-    var end = hours.endMinutes;
-    for (final s in sessions) {
-      final from = calendar.wall(s.startsAt);
-      final to = calendar.wall(s.endsAt);
-      final fromMinutes = from.hour * Duration.minutesPerHour;
-      final toMinutes = calendar.dateOf(s.endsAt) == calendar.dateOf(s.startsAt)
-          ? (to.hour + (to.minute > 0 ? 1 : 0)) * Duration.minutesPerHour
-          : Duration.minutesPerDay;
-      if (fromMinutes < start) start = fromMinutes;
-      if (toMinutes > end) end = toMinutes;
-    }
-    final axes = [
-      for (final d in days)
-        buildDayAxis(
-          calendar.location,
-          d,
-          startMinutes: start,
-          endMinutes: end > Duration.minutesPerDay ? Duration.minutesPerDay : end,
-        ),
-    ];
-    final roomNames = {for (final r in rooms) r.id: r.name};
-    final practitionerNames = {for (final p in practitioners) p.id: p.displayName};
-    final online = context.l10n.sessionPlannerOnline;
-    int minuteOf(DateTime instant) {
-      final wall = calendar.wall(instant);
-      return wall.hour * Duration.minutesPerHour + wall.minute;
-    }
-
     final source = address.columns;
+    final roomNames = {for (final r in read.rooms) r.id: r.name};
+    final practitionerNames = {for (final p in read.practitioners) p.id: p.displayName};
+    final online = context.l10n.sessionPlannerOnline;
     final grid = DeskPlannerGrid(
       days: days,
-      axes: axes,
+      axes: _axes(days, read.sessions, hours),
       columns: columns,
       source: source,
-      sessions: sessions,
+      sessions: read.sessions,
       dayOf: calendar.dateOf,
       otherName: (s) => switch (source) {
         PlanColumnSource.rooms => practitionerNames[s.practitionerId] ?? '',
@@ -255,50 +222,20 @@ class _Week extends ConsumerWidget {
       },
       actions: !editing.ready
           ? null
-          : PlannerActions(
-              onFreeTap: (day, column, at) => PlannerEdits.newEntry(
-                context,
-                ref,
-                workspaceId,
-                day: day,
-                minute: minuteOf(at),
-                roomId: source == PlanColumnSource.rooms ? column.id : null,
-                practitionerId: source == PlanColumnSource.practitioners ? column.id : null,
+          : PlannerEditor(
+              context: context,
+              ref: ref,
+              workspaceId: workspaceId,
+              week: (
+                days: days,
+                rooms: read.rooms,
+                practitioners: read.practitioners,
+                source: source,
+                minuteOf: _minuteOf,
+                dateOf: calendar.dateOf,
               ),
-              onSessionTap: (s) async {
-                if (editing.entries[s.entryId] case final entry?) {
-                  await PlannerEdits.session(
-                    context,
-                    ref,
-                    workspaceId,
-                    session: s,
-                    entry: entry,
-                    days: days,
-                    sessionDay: calendar.dateOf(s.startsAt),
-                    sessionMinute: minuteOf(s.startsAt),
-                    rooms: rooms,
-                    practitioners: practitioners,
-                  );
-                }
-              },
-              onDrop: (s, day, column, at) async {
-                if (editing.entries[s.entryId] case final entry?) {
-                  await PlannerEdits.drop(
-                    context,
-                    ref,
-                    workspaceId,
-                    session: s,
-                    entry: entry,
-                    day: day,
-                    minute: minuteOf(at),
-                    column: column,
-                    source: source,
-                    sessionMinute: minuteOf(s.startsAt),
-                    sessionDay: calendar.dateOf(s.startsAt),
-                  );
-                }
-              },
-            ),
+              entries: editing.entries,
+            ).actions,
     );
     if (!editing.ready) return grid;
     final words = PlanChangeWords(
@@ -315,7 +252,41 @@ class _Week extends ConsumerWidget {
       ],
     );
   }
+
+  /// The minutes past midnight of [instant] on the business's clock.
+  int _minuteOf(DateTime instant) {
+    final wall = calendar.wall(instant);
+    return wall.hour * Duration.minutesPerHour + wall.minute;
+  }
+
+  /// Each day's axis over the open hours, widened to hold every session of the week, so a session outside them is drawn
+  /// rather than dropped.
+  List<DayAxis> _axes(List<DateTime> days, List<PlannedSession> sessions, WorkHours hours) {
+    var start = hours.startMinutes;
+    var end = hours.endMinutes;
+    for (final s in sessions) {
+      final to = calendar.wall(s.endsAt);
+      final fromMinutes = calendar.wall(s.startsAt).hour * Duration.minutesPerHour;
+      final toMinutes = calendar.dateOf(s.endsAt) == calendar.dateOf(s.startsAt)
+          ? (to.hour + (to.minute > 0 ? 1 : 0)) * Duration.minutesPerHour
+          : Duration.minutesPerDay;
+      if (fromMinutes < start) start = fromMinutes;
+      if (toMinutes > end) end = toMinutes;
+    }
+    return [
+      for (final d in days)
+        buildDayAxis(
+          calendar.location,
+          d,
+          startMinutes: start,
+          endMinutes: end > Duration.minutesPerDay ? Duration.minutesPerDay : end,
+        ),
+    ];
+  }
 }
+
+/// The week as read: its sessions, the business's rooms and practitioners.
+typedef _Read = ({List<PlannedSession> sessions, List<SessionRoom> rooms, List<SessionPractitioner> practitioners});
 
 /// What editing the week reads beside it: the timetable's entries by id, the business's draft, the service names.
 typedef _Editing = ({

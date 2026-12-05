@@ -23,6 +23,7 @@ import '../../features/sessions/presentation/session_timetable_fields.dart';
 import '../../features/sessions/providers/session_plan_providers.dart';
 import '../../features/sessions/providers/session_providers.dart';
 import '../../l10n/app_localizations.dart';
+import 'desk_planner_grid.dart' show PlannerActions;
 
 /// The words of a planned change: what it does to which class, on which day and at what time.
 class PlanChangeWords {
@@ -101,28 +102,19 @@ abstract final class PlannerEdits {
     }
   }
 
-  /// A new weekly class (N, or a click on a free time: its day, its hour and its column taken as given).
-  static Future<void> newEntry(
-    BuildContext context,
-    WidgetRef ref,
-    String workspaceId, {
-    DateTime? day,
-    int? minute,
-    String? roomId,
-    String? practitionerId,
-  }) async {
+  /// A new weekly class (N, or a click on a free time: its day, its hour and its column taken as given in [at]).
+  static Future<void> newEntry(BuildContext context, WidgetRef ref, String workspaceId, [NewClassAt? at]) async {
     final l10n = context.l10n;
-    final draft = TimetableSheetDraft.of(null, day ?? ref.read(businessDayProvider));
-    if (minute != null) draft.startMinute = minute;
-    if (roomId != null) draft.roomId = roomId;
-    if (practitionerId != null) draft.practitionerId = practitionerId;
+    final draft = TimetableSheetDraft.of(null, at?.day ?? ref.read(businessDayProvider));
+    if (at?.minute case final minute?) draft.startMinute = minute;
+    if (at?.roomId case final roomId?) draft.roomId = roomId;
+    if (at?.practitionerId case final practitionerId?) draft.practitionerId = practitionerId;
     final fields = FormControllers({'entryDuration': '', 'entryCapacity': ''});
     final format = appFormatOf(context);
     final first = weekStartOf(format);
     final days = [
       for (final (i, h) in weekdayHeaders(format).indexed) (weekday: (first - 1 + i) % 7 + 1, name: h.full),
     ];
-    var refused = false;
     await showAppFormSheet(
       context,
       AppFormSheet(
@@ -132,191 +124,11 @@ abstract final class PlannerEdits {
         onDispose: fields.dispose,
         validate: () => draft.problems(fields, l10n),
         onSubmit: () async {
-          refused = await plan(ref, workspaceId, EntryPlanned(draft.build(fields))) != null;
+          final refused = await plan(ref, workspaceId, EntryPlanned(draft.build(fields))) != null;
           return refused && context.mounted ? context.l10n.sessionSaveFailed : null;
         },
         builder: (context, refresh) => [
           TimetableEntryFields(workspaceId: workspaceId, draft: draft, fields: fields, days: days, refresh: refresh),
-        ],
-      ),
-    );
-  }
-
-  /// [session] dropped on [day] at [minute] in [column]: its date moved (or only restaffed when it keeps its time).
-  static Future<void> drop(
-    BuildContext context,
-    WidgetRef ref,
-    String workspaceId, {
-    required PlannedSession session,
-    required TimetableEntry entry,
-    required DateTime day,
-    required int minute,
-    required PlanColumn column,
-    required PlanColumnSource source,
-    required int sessionMinute,
-    required DateTime sessionDay,
-  }) async {
-    final roomId = source == PlanColumnSource.rooms && !column.online && column.id != session.roomId ? column.id : null;
-    final practitionerId =
-        source == PlanColumnSource.practitioners && column.id != session.practitionerId ? column.id : null;
-    final sameTime = day == sessionDay && minute == sessionMinute;
-    if (sameTime && roomId == null && practitionerId == null) return;
-    await _planAndSay(
-      context,
-      ref,
-      workspaceId,
-      DatePlanned(
-        entryId: entry.id,
-        expectedRevision: entry.revision,
-        recurrenceDate: session.recurrenceDate!,
-        change: sameTime
-            ? DateRestaffed(practitionerId: practitionerId, roomId: roomId)
-            : DateMoved(date: day, startMinute: minute, practitionerId: practitionerId, roomId: roomId),
-      ),
-    );
-  }
-
-  /// The form of [session]'s date: another day of [days], another hour, room or practitioner, or the date cancelled.
-  static Future<void> session(
-    BuildContext context,
-    WidgetRef ref,
-    String workspaceId, {
-    required PlannedSession session,
-    required TimetableEntry entry,
-    required List<DateTime> days,
-    required DateTime sessionDay,
-    required int sessionMinute,
-    required List<SessionRoom> rooms,
-    required List<SessionPractitioner> practitioners,
-  }) async {
-    final l10n = context.l10n;
-    final format = appFormatOf(context);
-    var day = sessionDay;
-    var minute = sessionMinute;
-    var roomId = session.roomId;
-    var practitionerId = session.practitionerId;
-    var cancel = false;
-    await showAppFormSheet(
-      context,
-      AppFormSheet(
-        title: l10n.sessionPlannerSessionTitle(session.serviceName, format.dates(DateShape.weekdayMonthDay).format(sessionDay)),
-        submitLabel: l10n.sessionPlannerAddToDraft,
-        submitKey: const ValueKey('planner-session-add'),
-        onSubmit: () async {
-          final moved = day != sessionDay || minute != sessionMinute;
-          final staff = (
-            room: roomId != session.roomId ? roomId : null,
-            practitioner: practitionerId != session.practitionerId ? practitionerId : null,
-          );
-          final DateChange? change = cancel
-              ? const DateCancelled()
-              : moved
-              ? DateMoved(date: day, startMinute: minute, practitionerId: staff.practitioner, roomId: staff.room)
-              : staff.room != null || staff.practitioner != null
-              ? DateRestaffed(practitionerId: staff.practitioner, roomId: staff.room)
-              : null;
-          if (change == null) return null;
-          final refused = await plan(
-            ref,
-            workspaceId,
-            DatePlanned(
-              entryId: entry.id,
-              expectedRevision: entry.revision,
-              recurrenceDate: session.recurrenceDate!,
-              change: change,
-            ),
-          );
-          return refused != null && context.mounted ? context.l10n.sessionSaveFailed : null;
-        },
-        builder: (context, refresh) => [
-          AppSwitchRow(
-            key: const ValueKey('planner-session-cancel'),
-            title: l10n.sessionPlannerCancelDate,
-            value: cancel,
-            onChanged: (v) {
-              cancel = v;
-              refresh();
-            },
-          ),
-          if (!cancel) ...[
-            const FormGap(),
-            Text(l10n.sessionTimetableWeekday, style: Theme.of(context).textTheme.titleSmall),
-            AppChoiceChips<DateTime>(
-              key: const ValueKey('planner-session-days'),
-              choices: [
-                for (final d in days)
-                  AppChoice(
-                    value: d,
-                    label: format.dates(DateShape.weekdayMonthDay).format(d),
-                    key: ValueKey('planner-session-day-${d.day}'),
-                  ),
-              ],
-              selected: day,
-              onSelected: (d) {
-                day = d;
-                refresh();
-              },
-            ),
-            const FormGap(),
-            Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: TextButton.icon(
-                key: const ValueKey('planner-session-starts'),
-                icon: const Icon(Icons.schedule_outlined),
-                label: Text(
-                  l10n.sessionTimetableStarts(
-                    MaterialLocalizations.of(context).formatTimeOfDay(
-                      TimeOfDay(hour: minute ~/ Duration.minutesPerHour, minute: minute % Duration.minutesPerHour),
-                    ),
-                  ),
-                ),
-                onPressed: () async {
-                  final picked = await showTimePicker(
-                    context: context,
-                    initialTime: TimeOfDay(
-                      hour: minute ~/ Duration.minutesPerHour,
-                      minute: minute % Duration.minutesPerHour,
-                    ),
-                  );
-                  if (picked == null) return;
-                  minute = picked.hour * Duration.minutesPerHour + picked.minute;
-                  refresh();
-                },
-              ),
-            ),
-            if (session.roomId != null && rooms.isNotEmpty) ...[
-              const FormGap(),
-              Text(l10n.sessionRoomsTitle, style: Theme.of(context).textTheme.titleSmall),
-              AppChoiceChips<String>(
-                key: const ValueKey('planner-session-rooms'),
-                choices: [
-                  for (final r in rooms)
-                    if (!r.retired || r.id == session.roomId)
-                      AppChoice(value: r.id, label: r.name, key: ValueKey('planner-session-room-${r.id}')),
-                ],
-                selected: roomId,
-                onSelected: (id) {
-                  roomId = id;
-                  refresh();
-                },
-              ),
-            ],
-            const FormGap(),
-            Text(l10n.sessionPractitionersTitle, style: Theme.of(context).textTheme.titleSmall),
-            AppChoiceChips<String>(
-              key: const ValueKey('planner-session-practitioners'),
-              choices: [
-                for (final p in practitioners)
-                  if (!p.retired || p.id == session.practitionerId)
-                    AppChoice(value: p.id, label: p.displayName, key: ValueKey('planner-session-practitioner-${p.id}')),
-              ],
-              selected: practitionerId,
-              onSelected: (id) {
-                practitionerId = id;
-                refresh();
-              },
-            ),
-          ],
         ],
       ),
     );
@@ -382,4 +194,234 @@ abstract final class PlannerEdits {
     }
     ref.invalidate(sessionPlanDraftProvider(workspaceId));
   }
+}
+
+/// Where a new class was clicked: its day, its hour and its room or practitioner.
+typedef NewClassAt = ({DateTime day, int minute, String? roomId, String? practitionerId});
+
+/// What a week's edits read: its days, its rooms and practitioners, its columns, and the wall time of an instant.
+typedef PlannerWeek = ({
+  List<DateTime> days,
+  List<SessionRoom> rooms,
+  List<SessionPractitioner> practitioners,
+  PlanColumnSource source,
+  int Function(DateTime instant) minuteOf,
+  DateTime Function(DateTime instant) dateOf,
+});
+
+/// One week's editing: a click, a tap and a drop turned into one change of the draft.
+class PlannerEditor {
+  const PlannerEditor({
+    required this.context,
+    required this.ref,
+    required this.workspaceId,
+    required this.week,
+    required this.entries,
+  });
+
+  final BuildContext context;
+  final WidgetRef ref;
+  final String workspaceId;
+  final PlannerWeek week;
+
+  /// The timetable's entries by id, at the revision read.
+  final Map<String, TimetableEntry> entries;
+
+  PlannerActions get actions => PlannerActions(onFreeTap: _newAt, onSessionTap: _open, onDrop: _drop);
+
+  Future<void> _newAt(DateTime day, PlanColumn column, DateTime at) => PlannerEdits.newEntry(context, ref, workspaceId, (
+    day: day,
+    minute: week.minuteOf(at),
+    roomId: week.source == PlanColumnSource.rooms ? column.id : null,
+    practitionerId: week.source == PlanColumnSource.practitioners ? column.id : null,
+  ));
+
+  /// [session] dropped on [day] at [at] in [column]: its date moved (or only restaffed when it keeps its time).
+  Future<void> _drop(PlannedSession session, DateTime day, PlanColumn column, DateTime at) async {
+    final entry = entries[session.entryId];
+    if (entry == null) return;
+    final form = _DateForm.of(session, week)
+      ..day = day
+      ..minute = week.minuteOf(at);
+    if (week.source == PlanColumnSource.rooms && !column.online) form.roomId = column.id;
+    if (week.source == PlanColumnSource.practitioners) form.practitionerId = column.id ?? session.practitionerId;
+    final change = form.change(session);
+    if (change == null) return;
+    await PlannerEdits._planAndSay(context, ref, workspaceId, form.planned(session, entry, change));
+  }
+
+  /// The form of [session]'s date: another day of the week, another hour, room or practitioner, or the date cancelled.
+  Future<void> _open(PlannedSession session) async {
+    final entry = entries[session.entryId];
+    if (entry == null) return;
+    final l10n = context.l10n;
+    final form = _DateForm.of(session, week);
+    await showAppFormSheet(
+      context,
+      AppFormSheet(
+        title: l10n.sessionPlannerSessionTitle(
+          session.serviceName,
+          appFormatOf(context).dates(DateShape.weekdayMonthDay).format(form.day),
+        ),
+        submitLabel: l10n.sessionPlannerAddToDraft,
+        submitKey: const ValueKey('planner-session-add'),
+        onSubmit: () async {
+          final change = form.change(session);
+          if (change == null) return null;
+          final refused = await PlannerEdits.plan(ref, workspaceId, form.planned(session, entry, change));
+          return refused != null && context.mounted ? context.l10n.sessionSaveFailed : null;
+        },
+        builder: (context, refresh) => [_DateFields(form: form, session: session, week: week, refresh: refresh)],
+      ),
+    );
+  }
+}
+
+/// What a date of a class becomes, as the form or a drop leaves it.
+class _DateForm {
+  _DateForm.of(PlannedSession session, PlannerWeek week)
+    : sessionDay = week.dateOf(session.startsAt),
+      sessionMinute = week.minuteOf(session.startsAt),
+      day = week.dateOf(session.startsAt),
+      minute = week.minuteOf(session.startsAt),
+      roomId = session.roomId,
+      practitionerId = session.practitionerId;
+
+  final DateTime sessionDay;
+  final int sessionMinute;
+  DateTime day;
+  int minute;
+  String? roomId;
+  String practitionerId;
+  bool cancel = false;
+
+  /// The change, or null when nothing changed.
+  DateChange? change(PlannedSession session) {
+    if (cancel) return const DateCancelled();
+    final room = roomId != session.roomId ? roomId : null;
+    final practitioner = practitionerId != session.practitionerId ? practitionerId : null;
+    if (day != sessionDay || minute != sessionMinute) {
+      return DateMoved(date: day, startMinute: minute, practitionerId: practitioner, roomId: room);
+    }
+    if (room == null && practitioner == null) return null;
+    return DateRestaffed(practitionerId: practitioner, roomId: room);
+  }
+
+  DatePlanned planned(PlannedSession session, TimetableEntry entry, DateChange change) => DatePlanned(
+    entryId: entry.id,
+    expectedRevision: entry.revision,
+    recurrenceDate: session.recurrenceDate!,
+    change: change,
+  );
+}
+
+/// The date form's fields: cancel the date, or its day, hour, room and practitioner.
+class _DateFields extends StatelessWidget {
+  const _DateFields({required this.form, required this.session, required this.week, required this.refresh});
+
+  final _DateForm form;
+  final PlannedSession session;
+  final PlannerWeek week;
+  final VoidCallback refresh;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final title = Theme.of(context).textTheme.titleSmall;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        AppSwitchRow(
+          key: const ValueKey('planner-session-cancel'),
+          title: l10n.sessionPlannerCancelDate,
+          value: form.cancel,
+          onChanged: (v) {
+            form.cancel = v;
+            refresh();
+          },
+        ),
+        if (!form.cancel) ...[
+          const FormGap(),
+          Text(l10n.sessionTimetableWeekday, style: title),
+          _days(context),
+          const FormGap(),
+          _starts(context),
+          if (session.roomId != null && week.rooms.isNotEmpty) ...[
+            const FormGap(),
+            Text(l10n.sessionRoomsTitle, style: title),
+            _rooms(),
+          ],
+          const FormGap(),
+          Text(l10n.sessionPractitionersTitle, style: title),
+          _practitioners(),
+        ],
+      ],
+    );
+  }
+
+  Widget _days(BuildContext context) {
+    final format = appFormatOf(context);
+    return AppChoiceChips<DateTime>(
+      key: const ValueKey('planner-session-days'),
+      choices: [
+        for (final d in week.days)
+          AppChoice(
+            value: d,
+            label: format.dates(DateShape.weekdayMonthDay).format(d),
+            key: ValueKey('planner-session-day-${d.day}'),
+          ),
+      ],
+      selected: form.day,
+      onSelected: (d) {
+        form.day = d;
+        refresh();
+      },
+    );
+  }
+
+  Widget _starts(BuildContext context) {
+    final at = TimeOfDay(hour: form.minute ~/ Duration.minutesPerHour, minute: form.minute % Duration.minutesPerHour);
+    return Align(
+      alignment: AlignmentDirectional.centerStart,
+      child: TextButton.icon(
+        key: const ValueKey('planner-session-starts'),
+        icon: const Icon(Icons.schedule_outlined),
+        label: Text(context.l10n.sessionTimetableStarts(MaterialLocalizations.of(context).formatTimeOfDay(at))),
+        onPressed: () async {
+          final picked = await showTimePicker(context: context, initialTime: at);
+          if (picked == null) return;
+          form.minute = picked.hour * Duration.minutesPerHour + picked.minute;
+          refresh();
+        },
+      ),
+    );
+  }
+
+  Widget _rooms() => AppChoiceChips<String>(
+    key: const ValueKey('planner-session-rooms'),
+    choices: [
+      for (final r in week.rooms)
+        if (!r.retired || r.id == session.roomId)
+          AppChoice(value: r.id, label: r.name, key: ValueKey('planner-session-room-${r.id}')),
+    ],
+    selected: form.roomId,
+    onSelected: (id) {
+      form.roomId = id;
+      refresh();
+    },
+  );
+
+  Widget _practitioners() => AppChoiceChips<String>(
+    key: const ValueKey('planner-session-practitioners'),
+    choices: [
+      for (final p in week.practitioners)
+        if (!p.retired || p.id == session.practitionerId)
+          AppChoice(value: p.id, label: p.displayName, key: ValueKey('planner-session-practitioner-${p.id}')),
+    ],
+    selected: form.practitionerId,
+    onSelected: (id) {
+      form.practitionerId = id;
+      refresh();
+    },
+  );
 }
