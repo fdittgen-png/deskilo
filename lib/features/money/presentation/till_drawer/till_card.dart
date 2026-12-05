@@ -168,6 +168,7 @@ class TillCard extends ConsumerWidget {
             till: till,
             currency: currency,
             drawers: drawerTransports,
+            offerSellingPlace: ref.read(tillSellingPlaceOfferedProvider),
           ),
         ),
       if (ref.watch(mayLayOutTillsProvider))
