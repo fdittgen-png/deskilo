@@ -5,6 +5,7 @@ import '../../core/navigation/routes.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/domain/workspace_permission.dart';
 import '../../l10n/app_localizations.dart';
+import 'main_activities.dart';
 import 'shell_branch.dart';
 
 export 'shell_branch.dart';
@@ -78,12 +79,26 @@ const _branchIds = {
 };
 
 /// #3551 — THE destinations, in bar order. A business that books places
-/// keeps exactly the branch list of [visibleShellBranches]. One that books
-/// none leads with what it works with: Overview, Clients, Invoices,
-/// Messages, then the Calendar; Services stay inside Invoices (Sales).
-/// Classes, where the business gives sessions and the person may book, come
-/// first in both (#4620: the main activities first), beside the Reserve hub.
+/// keeps the branch list of [visibleShellBranches]. One that books none
+/// leads with what it works with: Overview, Clients, Invoices, Messages,
+/// then the Calendar; Services stay inside Invoices (Sales).
+/// #4620 — the person's main activities that are destinations here lead,
+/// in their role's order, as they lead the menu; the rest keep their place.
+/// Classes, where the business gives sessions and the person may book, are a destination (`classes`) beside the
+/// Reserve hub.
 List<ShellNav> shellNavFor(
+  Set<WorkspaceFeature> features,
+  Set<WorkspacePermission> permissions,
+) {
+  final navs = _destinationsFor(features, permissions);
+  final lead = [
+    for (final a in mainActivitiesFor(features, permissions))
+      ...navs.where((n) => n.id == a.name),
+  ];
+  return [...lead, ...navs.where((n) => !lead.contains(n))];
+}
+
+List<ShellNav> _destinationsFor(
   Set<WorkspaceFeature> features,
   Set<WorkspacePermission> permissions,
 ) {
