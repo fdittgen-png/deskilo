@@ -326,10 +326,10 @@ const List<RouteRule> routeRules = [
   RouteRule('/money/service-categories', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.form), // #4529
   RouteRule('/money/accounting-export-profiles', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.form), // #4532
   RouteRule('/money/vat-filing-profiles', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.form), // #4533
-  RouteRule('/sessions/rooms', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.form), // #3630
-  RouteRule('/sessions/practitioners', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.form), // #3630
-  RouteRule('/sessions/timetable', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.form), // #3631
-  RouteRule('/sessions/products', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.form), // #3633
+  RouteRule('/sessions/rooms', RouteClass.workspace, namesRole: true, place: 'drawer-session-rooms', measure: PageMeasure.form), // #3630
+  RouteRule('/sessions/practitioners', RouteClass.workspace, namesRole: true, place: 'drawer-session-practitioners', measure: PageMeasure.form), // #3630
+  RouteRule('/sessions/timetable', RouteClass.workspace, namesRole: true, place: 'drawer-session-timetable', measure: PageMeasure.form), // #3631
+  RouteRule('/sessions/products', RouteClass.workspace, namesRole: true, place: 'drawer-session-products', measure: PageMeasure.form), // #3633
   RouteRule('/sessions/book', RouteClass.workspace, place: 'drawer-reserve', measure: PageMeasure.form), // #3632
   RouteRule('/sessions/held', RouteClass.workspace, place: 'drawer-reserve', measure: PageMeasure.form), // #3633
   RouteRule('/money/payment-term-profiles', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.form), // #4522

@@ -11,6 +11,7 @@ import '../../l10n/app_localizations.dart';
 import 'shell_cash_entries.dart';
 import 'shell_drawer_entries.dart';
 import 'shell_sales_entries.dart';
+import 'shell_session_entries.dart';
 import 'shell_stock_entries.dart';
 
 /// One titled group of entries, with its second levels.
@@ -100,6 +101,14 @@ List<_GroupSpec> _groupSpecs(AppLocalizations labels) {
       Icons.group_outlined,
       operations: ['drawer-members'],
       setup: ['drawer-roles', 'drawer-nfc-config'],
+    ),
+    // #4620 -- the classes and appointments: what is booked and given, then what the staff set up.
+    group(
+      'studio',
+      labels.featureSessionsTitle,
+      Icons.self_improvement_outlined,
+      operations: ['drawer-session-timetable'],
+      setup: ['drawer-session-rooms', 'drawer-session-practitioners', 'drawer-session-products'],
     ),
     group(
       'sales',
@@ -212,14 +221,16 @@ NavGroup _grouped(
 }
 
 /// The groups after the destinations, in menu order: reporting, people,
-/// sales, purchases, stock, finance, workspace. Each names its entries by
+/// studio, sales, purchases, stock, finance, workspace. Each names its entries by
 /// key under the level they belong to, in the order they are shown, and
 /// holds only those [entries] offers this person: a financial permission
-/// does not depend on an unrelated administration door.
+/// does not depend on an unrelated administration door. An entry [shown]
+/// already among the main activities (#4620) is not repeated in its group.
 List<NavGroup> navGroupsOf(
   DrawerEntries entries, {
   required List<DrawerEntry> administration,
   required List<DrawerEntry> reporting,
+  Set<String> shown = const {},
 }) {
   final labels = entries.l10n;
   final offered = {
@@ -227,6 +238,7 @@ List<NavGroup> navGroupsOf(
       ...entries.money(),
       ...entries.salesPages(),
       ...entries.stockPages(),
+      ...entries.sessionPages(),
       ...entries.cashPages(),
       ...entries.accounting(),
       ...administration,
@@ -234,7 +246,8 @@ List<NavGroup> navGroupsOf(
       e.key: e,
   };
   List<DrawerEntry> pick(List<String> keys) => [
-    for (final key in keys) ?offered[key],
+    for (final key in keys)
+      if (!shown.contains(key)) ?offered[key],
   ];
   return [
     // The reports of the whole business, one list.

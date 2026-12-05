@@ -213,6 +213,10 @@ void main() {
       'setup open when asked', (tester) async {
     final router = await _pump(tester, _rail);
     await _go(tester, router, '/reserve');
+    await tester.ensureVisible(
+      find.byKey(const ValueKey('rail-group-sales'), skipOffstage: false),
+    );
+    await tester.pump();
     await tester.tap(_key('rail-group-sales'));
     await tester.pumpAndSettle();
     expect(_key('rail-drawer-quotes'), findsOneWidget);
@@ -255,6 +259,10 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
     final narrow = await _pump(tester, _rail);
     await _go(tester, narrow, '/payment-methods');
+    await tester.ensureVisible(
+      find.byKey(const ValueKey('rail-group-sales'), skipOffstage: false),
+    );
+    await tester.pump();
     await tester.tap(_key('rail-group-sales'));
     await tester.pumpAndSettle();
     expect(
