@@ -9345,6 +9345,7 @@ const Set<String> uiLabelKeys = {
   'calendarKindReminder',
   'calendarKindReservation',
   'calendarKindScheduled',
+  'calendarKindSession',
   'calendarKindValidation',
   'calendarListView',
   'calendarMemberMe',

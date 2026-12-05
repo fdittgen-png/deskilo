@@ -23,6 +23,7 @@ import 'data/calendar_repository.dart';
 import 'data/credit_repository.dart';
 import 'data/decision_effects.dart';
 import 'data/demo_money.dart';
+import 'data/demo_sessions.dart' show demoSessionCalendar;
 import 'data/deployment_repository.dart';
 import 'data/device_prefs.dart';
 import 'data/event_repository.dart';
@@ -234,7 +235,8 @@ class DemoFixture implements DemoSpaceParts {
     seedDemoNegotiations(money, today);
     seedDemoVatDeclarations(money, today);
     seedDemoCalendar(calendar,
-        reservations: reservations, money: money, events: events);
+        reservations: reservations, money: money, events: events,
+        sessions: () => demoSessionCalendar(money, actor.memberId)); // #3636
     wireDecisionEffects(events,
         reservations: reservations, workspaces: workspaces, money: money, now: () => today);
     // #2327 — the processes that reach beyond the space: its twin, the

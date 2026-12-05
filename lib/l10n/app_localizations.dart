@@ -10925,6 +10925,12 @@ abstract class AppLocalizations {
   /// **'Scheduled expenses'**
   String get calendarKindScheduled;
 
+  /// #3636 the calendar's kind for classes, on its filter chip
+  ///
+  /// In en, this message translates to:
+  /// **'Classes'**
+  String get calendarKindSession;
+
   /// #843 - calendar kind chip: decisions taken on events
   ///
   /// In en, this message translates to:
@@ -11032,6 +11038,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Scheduled expense · {name}'**
   String calendarScheduledTitle(String name);
+
+  /// #3636 a class in the calendar: its name and its room
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · {room}'**
+  String calendarSessionInRoom(String name, String room);
 
   /// Reservation detail sheet button jumping to the Plan tab with the seat's level shown and the seat highlighted (#182)
   ///

@@ -23,6 +23,7 @@ IconData calendarKindIcon(CalendarKind kind) => switch (kind) {
   CalendarKind.validation => Icons.how_to_reg_outlined,
   CalendarKind.scheduled => Icons.event_repeat_outlined,
   CalendarKind.lease => Icons.vpn_key_outlined,
+  CalendarKind.session => Icons.self_improvement_outlined,
 };
 
 String calendarKindLabel(AppLocalizations l10n, CalendarKind kind) =>
@@ -39,5 +40,6 @@ String calendarKindLabel(AppLocalizations l10n, CalendarKind kind) =>
       CalendarKind.due => l10n.calendarKindDue,
       CalendarKind.scheduled => l10n.calendarKindScheduled,
       CalendarKind.lease => l10n.calendarKindLease,
+      CalendarKind.session => l10n.calendarKindSession,
       CalendarKind.validation => l10n.calendarKindValidation,
     };

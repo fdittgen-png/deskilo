@@ -1104,6 +1104,7 @@ Die Liste ist lang, und Sie suchen nur Buchungen. Die Chips unter der Leiste gre
 
 - Mehrere Chips können gleichzeitig aktiv sein.
 - Welche Chips angeboten werden, hängt davon ab, was Ihr Space eingeschaltet hat, zum Beispiel Validierungen.
+- Sind Kurse eingeschaltet, zeigt der Chip **Kurse** die Kurse, die Sie gebucht haben oder auf die Sie warten, mit Raum und Uhrzeit; wer die Kurse leitet, sieht auch jeden geplanten Kurs. Ein Kurs öffnet die Kursliste oder, für die Kursleitung, den Stundenplan (#3636).
 
 **Siehe auch:** [Der Kalender-Tab](#der-kalender-tab) · [Agenda, Woche und Monat im Kalender](#agenda-woche-und-monat-im-kalender)
 

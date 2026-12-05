@@ -25,6 +25,10 @@ enum CalendarKind {
   /// responsible for it.
   lease('lease'),
 
+  /// #3636 — a class: one the person booked or waits for, or, for who may
+  /// manage the services, a scheduled session of the business.
+  session('session'),
+
   /// #843 — somebody decided about an event: validated or refused. It
   /// sits at the moment of the DECISION, not of the event, because the
   /// two are often days apart and "when was this released" is the
@@ -48,7 +52,7 @@ enum CalendarKind {
 
   /// #818 — the three families the views colour and the legend names.
   CalendarGroup get group => switch (this) {
-        reservation || checkIn || checkOut || reminder =>
+        reservation || checkIn || checkOut || reminder || session =>
           CalendarGroup.bookings,
         event || message || validation => CalendarGroup.activity,
         invoice || payment || consumption || due || scheduled || lease =>
@@ -73,6 +77,7 @@ sealed class CalendarLink {
       'event' => EventLink(json['id'] as String),
       'invoice' => InvoiceLink(json['id'] as String),
       'ledger' => LedgerLink(json['period'] as String),
+      'session' => SessionLink(json['id'] as String, staff: json['staff'] == true),
       _ => null,
     };
   }
@@ -103,6 +108,14 @@ class LedgerLink extends CalendarLink {
 
   /// `yyyy-MM` — the Money tab opens on that month.
   final String period;
+}
+
+/// #3636 — a class: the timetable for who runs it ([staff]), else the classes
+/// to book.
+class SessionLink extends CalendarLink {
+  const SessionLink(this.id, {this.staff = false});
+  final String id;
+  final bool staff;
 }
 
 /// #4418 -- the verb of an event or a decision row's `type.action` title:

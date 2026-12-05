@@ -6998,6 +6998,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get calendarKindScheduled => 'Geplante Ausgaben';
 
   @override
+  String get calendarKindSession => 'Kurse';
+
+  @override
   String get calendarKindValidation => 'Freigaben';
 
   @override
@@ -7061,6 +7064,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String calendarScheduledTitle(String name) {
     return 'Geplante Ausgabe · $name';
+  }
+
+  @override
+  String calendarSessionInRoom(String name, String room) {
+    return '$name · $room';
   }
 
   @override

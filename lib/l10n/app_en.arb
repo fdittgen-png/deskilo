@@ -9105,6 +9105,10 @@
   "@calendarKindScheduled": {
     "description": "Shown as a text in calendar kind labels (core)."
   },
+  "calendarKindSession": "Classes",
+  "@calendarKindSession": {
+    "description": "#3636 the calendar's kind for classes, on its filter chip"
+  },
   "calendarKindValidation": "Validations",
   "@calendarKindValidation": {
     "description": "#843 - calendar kind chip: decisions taken on events"
@@ -9203,6 +9207,18 @@
     "description": "Shown as a text in calendar item row (calendar). Placeholders: {name} (String).",
     "placeholders": {
       "name": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarSessionInRoom": "{name} · {room}",
+  "@calendarSessionInRoom": {
+    "description": "#3636 a class in the calendar: its name and its room",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "room": {
         "type": "String"
       }
     }

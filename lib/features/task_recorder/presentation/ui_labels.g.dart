@@ -10955,6 +10955,7 @@ Map<String, _Getter> _part23() => {
   'bookingRecoveryUnknown': (l) => l.bookingRecoveryUnknown,
   'businessKindNamePractice': (l) => l.businessKindNamePractice,
   'businessLinkCodeExpired': (l) => l.businessLinkCodeExpired,
+  'calendarKindSession': (l) => l.calendarKindSession,
   'capabilityBrowserPrefer': (l) => l.capabilityBrowserPrefer,
   'carnetName': (l) => l.carnetName,
   'chBareLetting': (l) => l.chBareLetting,

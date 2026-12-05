@@ -11,6 +11,7 @@ import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/i18n/week_start.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/navigation/routes.dart';
 import '../../../../core/text/collation.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
@@ -256,6 +257,9 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> {
         }
         // Alerts live in this calendar now: show them here.
         setState(() => _alerts = true);
+      // #3636 — a class: the timetable for who runs it, the classes to book for whoever booked it.
+      case SessionLink(:final staff):
+        unawaited(context.push(staff ? Routes.sessionTimetable : Routes.sessionBooking));
       case LedgerLink(:final period):
         // #720 — a payment lands on the Payments face of that month.
         ref.read(moneyFaceControllerProvider.notifier).show(MoneyFace.payments);
@@ -311,7 +315,9 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> {
       // either.
       offered: [
         for (final kind in CalendarKind.values)
-          if (kind != CalendarKind.validation || _validationsOn) kind,
+          if ((kind != CalendarKind.validation || _validationsOn) &&
+              (kind != CalendarKind.session || ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.sessions)))
+            kind,
       ],
       onKinds: (next) {
         final change = calendarKindChange(_kinds, next); // #1881 B
