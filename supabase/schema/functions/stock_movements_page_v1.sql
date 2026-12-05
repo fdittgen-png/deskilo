@@ -18,7 +18,8 @@ begin
       v_at := (p_after->>'occurred_at')::timestamptz;
       v_id := (p_after->>'id')::uuid;
       if v_at is null or v_id is null then raise exception 'invalid cursor' using errcode = 'DKG09'; end if;
-    exception when others then
+    -- a cursor whose date or id is no date or id: the one thing these two casts can raise
+    exception when data_exception then
       raise exception 'invalid cursor' using errcode = 'DKG09';
     end;
   end if;
@@ -26,7 +27,7 @@ begin
     select m.id, m.item_id, m.variant_id, s.name as item_name, s.inventory_unit as unit, m.lot_id, t.lot_code,
            m.from_location_id, lf.code as from_code, m.to_location_id, lt.code as to_code,
            m.quantity, m.entered_quantity, m.entered_unit, m.occurred_at, m.reason, m.unit_cost,
-           m.actor_member_id, m.receipt_line_id, m.purchase_line_id, m.event_id, m.invoice_id
+           m.actor_member_id, m.receipt_line_id, m.purchase_line_id, m.event_id, m.invoice_id, m.loss_cause, m.loss_note
       from public.stock_movements m
       join public.services s on s.id = m.item_id
       join public.stock_locations lf on lf.id = m.from_location_id
@@ -52,6 +53,8 @@ begin
            'receipt_line_id', case when v_cost then receipt_line_id end,
            'purchase_line_id', case when v_cost then purchase_line_id end,
            'event_id', event_id, 'invoice_id', invoice_id)
+           -- the cause and the note of a loss, on the movements that have them: a row without them is the row it was
+           || jsonb_strip_nulls(jsonb_build_object('loss_cause', loss_cause, 'loss_note', loss_note))
            order by occurred_at desc, id desc), '[]'::jsonb)
     into v_n, v_rows from page;
   if v_n > p_limit then

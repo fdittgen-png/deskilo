@@ -2,8 +2,10 @@
 //
 // #3551 — the shell as one table from (features, permissions) to the
 // destinations in order, the one selected for a location, the landing and the
-// centre action. A business with places keeps exactly its branch list; one
-// without leads with Overview, Clients, Invoices, Messages, then Calendar.
+// centre action. A business with places keeps its branch list; one without
+// leads with Overview, Clients, Invoices, Messages, then Calendar. #4620: the
+// person's main activities among them (overview, calendar) lead, in their
+// role's order.
 import 'package:deskilo/app/shell/shell_destinations.dart';
 import 'package:deskilo/features/workspace/domain/bi_modules.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
@@ -27,6 +29,7 @@ const _owner = {
   WorkspacePermission.viewFinances,
   WorkspacePermission.issueInvoices,
   WorkspacePermission.makeReservations,
+  WorkspacePermission.workspaceSettings,
 };
 
 Set<WorkspaceFeature> _without(WorkspaceFeature f) => {..._all}..remove(f);
@@ -36,28 +39,35 @@ List<String> _ids(Set<WorkspaceFeature> f, Set<WorkspacePermission> p) => [
 ];
 
 void main() {
-  test('a business with places keeps its branch list exactly', () {
+  test('a business with places keeps its branches; the calendar leads', () {
     for (final perms in [
       _owner,
       {WorkspacePermission.useMessages},
       {WorkspacePermission.viewFinances, WorkspacePermission.viewDirectory},
     ]) {
       expect(
-        [for (final n in shellNavFor(_all, perms)) n.branch],
-        visibleShellBranches(_all, perms),
+        {for (final n in shellNavFor(_all, perms)) n.branch},
+        visibleShellBranches(_all, perms).toSet(),
       );
       expect(shellNavFor(_all, perms).every((n) => n.location == null), isTrue);
     }
+    expect(_ids(_all, _owner), ['calendar', 'messages', 'directory', 'money']);
+    expect(
+      _ids(_all, {WorkspacePermission.useMessages}),
+      ['messages'],
+      reason: 'without the calendar right nothing moves',
+    );
   });
 
-  test('without places: Overview, Clients, Invoices, Messages, Calendar', () {
+  test('without places: Overview and Calendar lead, then Clients, Invoices, '
+      'Messages', () {
     final noPlaces = _without(WorkspaceFeature.placeBooking);
     expect(_ids(noPlaces, _owner), [
       'overview',
+      'calendar',
       'directory',
       'money',
       'messages',
-      'calendar',
     ]);
     // Each destination appears only with what gives it.
     expect(
@@ -66,7 +76,7 @@ void main() {
     );
     expect(
       _ids({...noPlaces}..remove(WorkspaceFeature.workspaceOverview), _owner),
-      ['directory', 'money', 'messages', 'calendar'],
+      ['calendar', 'directory', 'money', 'messages'],
     );
   });
 

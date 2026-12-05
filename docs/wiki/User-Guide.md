@@ -3332,7 +3332,7 @@ Open **Stock** in the menu, directly below **Purchases & suppliers**. Everything
 
 **Moving goods.** On **Transfers**, **Move goods** takes an item from one place to another. Two places of the same site move the goods at once; places of different sites load them onto the way, and they stay on the way, visible on **Transfers**, until the other site receives them. **Receive** on a load takes all or part of it onto a place of the destination site; what you leave out stays on the way. A quantity is exact as you type it, and a request that asks for more than is on hand is refused whole: nothing moves.
 
-**Taking goods out.** When the feature *Take out goods* is on and your role may move stock, **Take out goods** records goods used by the business or lost, and they leave the stock for good.
+**Taking goods out.** When the feature *Take out goods* is on and your role may move stock, **Take out goods** records goods used by the business or lost, and they leave the stock for good. A loss says why: choose its cause — past its date, damaged, spoiled, missing or other — and add a note if you wish; a loss without a cause is not recorded. The cause and the note are shown with the movement.
 
 A sale that cannot be confirmed because the main store holds less than it asks for says what the store holds and offers **Open the stock** for that item.
 
