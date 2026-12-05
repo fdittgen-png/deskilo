@@ -2596,6 +2596,18 @@ constraint session_bookings.session_bookings_workspace_id_member_id_fkey FOREIGN
 constraint session_bookings.session_bookings_workspace_id_session_id_fkey FOREIGN KEY (workspace_id, session_id) REFERENCES sessions(workspace_id, id)
 constraint session_bookings.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint session_bookings.system_company_present CHECK ((company_id IS NOT NULL))
+constraint session_change_sets.session_change_sets_check CHECK (((state = 'published'::text) = (published_at IS NOT NULL)))
+constraint session_change_sets.session_change_sets_check1 CHECK (((state = 'published'::text) = (published_request_id IS NOT NULL)))
+constraint session_change_sets.session_change_sets_check2 CHECK (((state = 'published'::text) = (publish_outcome IS NOT NULL)))
+constraint session_change_sets.session_change_sets_items_check CHECK (((jsonb_typeof(items) = 'array'::text) AND (jsonb_array_length(items) <= 500)))
+constraint session_change_sets.session_change_sets_pkey PRIMARY KEY (id)
+constraint session_change_sets.session_change_sets_revision_check CHECK ((revision >= 1))
+constraint session_change_sets.session_change_sets_state_check CHECK ((state = ANY (ARRAY['draft'::text, 'published'::text])))
+constraint session_change_sets.session_change_sets_title_check CHECK ((char_length(title) <= 120))
+constraint session_change_sets.session_change_sets_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+constraint session_change_sets.session_change_sets_workspace_id_id_key UNIQUE (workspace_id, id)
+constraint session_change_sets.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint session_change_sets.system_company_present CHECK ((company_id IS NOT NULL))
 constraint session_course_series.session_course_series_occurrences_check CHECK (((occurrences >= 1) AND (occurrences <= 200)))
 constraint session_course_series.session_course_series_pkey PRIMARY KEY (id)
 constraint session_course_series.session_course_series_title_check CHECK (((char_length(btrim(title)) >= 1) AND (char_length(btrim(title)) <= 120)))
@@ -5247,6 +5259,9 @@ routine public.services_tax_guard() -> trigger | function | definer | volatile |
 routine public.services_units_known() -> trigger | function | definer | volatile | exec:service_role | body:1562e2ce330e
 routine public.session_book_core(p_workspace_id uuid, p_session_id uuid, p_member_id uuid, p_may_wait boolean) -> session_bookings | function | definer | volatile | exec:service_role | body:89bf8aeb66e7
 routine public.session_booking_rules(p_workspace_id uuid, p_service_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:8a2f5d95bb7c
+routine public.session_change_item_check(p_item jsonb, p_position integer) -> void | function | invoker | immutable | exec:service_role | body:b7e7496ffc5f
+routine public.session_change_set_publish(p_workspace_id uuid, p_set_id uuid, p_expected_revision integer, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:b7284a204ec5
+routine public.session_change_set_save(p_workspace_id uuid, p_set_id uuid, p_expected_revision integer, p_title text, p_items jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:4df34c769f36
 routine public.session_entitlement_freeze_v1(p_workspace_id uuid, p_request_id uuid, p_entitlement_id uuid, p_from date, p_to date) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:8ba8da53381b
 routine public.session_entitlement_give_back(p_workspace_id uuid, p_booking_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:e4188c0b9a7c
 routine public.session_entitlement_grant_v1(p_workspace_id uuid, p_request_id uuid, p_holder uuid, p_product_id uuid, p_reason text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:aa3ff22cb98d
@@ -6357,6 +6372,7 @@ trigger services.stock_home_check CREATE TRIGGER stock_home_check BEFORE INSERT 
 trigger services.vat_rate_in_business CREATE TRIGGER vat_rate_in_business BEFORE INSERT OR UPDATE OF vat_rate_id, workspace_id ON public.services FOR EACH ROW EXECUTE FUNCTION vat_rate_in_business('vat_rate_id', 'workspace_id')
 trigger services.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.services FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger session_bookings.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.session_bookings FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger session_change_sets.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.session_change_sets FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger session_course_series.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.session_course_series FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger session_enrolments.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.session_enrolments FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger session_entitlement_freezes.session_entitlement_freezes_rules CREATE TRIGGER session_entitlement_freezes_rules BEFORE INSERT OR DELETE OR UPDATE ON public.session_entitlement_freezes FOR EACH ROW EXECUTE FUNCTION session_entitlement_rules()

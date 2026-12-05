@@ -586,6 +586,8 @@ public.services.services_write_permitted
 public.session_bookings.mcp_delegated_deny
 public.session_bookings.session_bookings_own
 public.session_bookings.session_bookings_select
+public.session_change_sets.mcp_delegated_deny
+public.session_change_sets.session_change_sets_select
 public.session_course_series.mcp_delegated_deny
 public.session_course_series.session_course_series_select
 public.session_enrolments.mcp_delegated_deny
