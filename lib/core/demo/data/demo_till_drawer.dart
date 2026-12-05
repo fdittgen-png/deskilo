@@ -15,6 +15,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 import '../../codes/dk_code.dart';
 import '../../codes/pg_code.dart';
 import '../demo_table.dart';
+import 'demo_stock_ids.dart';
 import 'demo_tse_signer.dart';
 
 /// #4530 -- the Demo shop's till categories, the shelves its items sit on (demo_stock_ledger.dart names them by code).
@@ -104,9 +105,9 @@ class DemoTillDrawer implements TillDrawerPort {
 
   /// The places a till may be given: those of the Demo's main store that hold stock (demo_stock_config_commands.dart).
   TillSellingPlaces Function() places = () => const TillSellingPlaces(defaultCode: 'MAIN', places: [
-    TillSellingPlace(id: 'demo-place-main', code: 'MAIN', name: 'Main store', path: ['MAIN']),
-    TillSellingPlace(id: 'demo-place-sales', code: 'SALES', name: 'Sales floor', path: ['MAIN', 'SALES']),
-    TillSellingPlace(id: 'demo-place-shelf', code: 'SHELF-A', name: 'Shelf A', path: ['MAIN', 'SHELF-A']),
+    TillSellingPlace(id: DemoStockPlace.main, code: 'MAIN', name: 'Main store', path: ['MAIN']),
+    TillSellingPlace(id: DemoStockPlace.sales, code: 'SALES', name: 'Sales floor', path: ['MAIN', 'SALES']),
+    TillSellingPlace(id: DemoStockPlace.shelf, code: 'SHELF-A', name: 'Shelf A', path: ['MAIN', 'SHELF-A']),
   ]);
 
   final List<DrawerTill> _tills;
@@ -186,7 +187,9 @@ class DemoTillDrawer implements TillDrawerPort {
     if (_answered[requestId] != null) return _replayed(requestId);
     final DrawerTillEdit(:tillId, :siteId, :active, :sellingPlaceId) = till;
     final clean = till.name.trim();
-    if (clean.isEmpty || clean.length > kTillNameMaxLength) throw _refused(DkCode.dkl12, 'a till has a name', reason: 'name');
+    if (clean.isEmpty || clean.length > kTillNameMaxLength) {
+      throw _refused(DkCode.dkl12, 'a till has a name', reason: 'name');
+    }
     final taken = _tills.any((t) => t.id != tillId && t.name.toLowerCase() == clean.toLowerCase());
     if (taken) throw _refused(DkCode.dkl12, 'a till of this business already has this name', reason: 'name_taken');
     // a place the till already has is saved as it was read; a new one is a place a till may be given
@@ -195,7 +198,8 @@ class DemoTillDrawer implements TillDrawerPort {
       throw _refused(DkCode.dkl12, 'not a place this business can sell from', reason: 'selling_place_unknown');
     }
     if (tillId == null) {
-      final made = DrawerTill(id: _id('till'), name: clean, active: active, siteId: siteId, sellingPlaceId: sellingPlaceId);
+      final made =
+          DrawerTill(id: _id('till'), name: clean, active: active, siteId: siteId, sellingPlaceId: sellingPlaceId);
       _tills.add(made);
       return _answered[requestId] = made;
     }
@@ -204,7 +208,8 @@ class DemoTillDrawer implements TillDrawerPort {
     if (!active && _openOn(tillId) != null) throw _refused(DkCode.dkl12, 'a till with an open session is closed first', reason: 'already_open');
     final was = _tills[at];
     final saved = DrawerTill(id: tillId, name: clean, active: active, siteId: siteId,
-        denominations: was.denominations, receiptOffer: was.receiptOffer, drawerTransport: was.drawerTransport, sellingPlaceId: sellingPlaceId);
+        denominations: was.denominations, receiptOffer: was.receiptOffer, drawerTransport: was.drawerTransport,
+        sellingPlaceId: sellingPlaceId);
     _tills[at] = saved;
     return _answered[requestId] = saved;
   }
