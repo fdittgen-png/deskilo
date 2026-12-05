@@ -35604,6 +35604,18 @@ abstract class AppLocalizations {
   /// **'the e-mail provider answered {status}'**
   String mailRefusalProvider(String status);
 
+  /// #4620 the choice that keeps the business's order
+  ///
+  /// In en, this message translates to:
+  /// **'As your business set it'**
+  String get mainActivityFirstBusiness;
+
+  /// #4620 the Settings row: the main activity this device puts first
+  ///
+  /// In en, this message translates to:
+  /// **'What opens your menu'**
+  String get mainActivityFirstTitle;
+
   /// #914 managed profile access: managedAccessAdmins
   ///
   /// In en, this message translates to:

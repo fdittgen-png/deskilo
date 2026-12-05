@@ -6,6 +6,7 @@ import 'package:deskilo/app/feature_sheets_wiring.dart';
 import 'package:deskilo/app/realtime_invalidations.dart';
 import 'package:deskilo/app/recorder_target_wiring.dart';
 import 'package:deskilo/app/shell/desk_navigation.dart';
+import 'package:deskilo/app/shell/main_activity_device.dart';
 import 'package:deskilo/app/shell/shell_bar_visibility.dart';
 import 'package:deskilo/app/shell/shell_drawer.dart' show navigationDefaultProvider;
 import 'package:deskilo/core/backend/app_floor.dart';
@@ -28,6 +29,7 @@ import 'package:deskilo/core/demo/data/company_lookup_repository.dart';
 import 'package:deskilo/core/demo/data/connected_installations.dart';
 import 'package:deskilo/core/demo/data/demo_kiosk_devices.dart';
 import 'package:deskilo/core/demo/data/demo_sessions.dart';
+import 'package:deskilo/core/demo/data/device_prefs.dart' show InMemoryMainActivityFirstStore;
 import 'package:deskilo/core/demo/data/fake_organisation_repository.dart';
 import 'package:deskilo/core/demo/data/finance_kpi_repository.dart'
     show DemoRecordedPaymentsRepository;
@@ -484,6 +486,7 @@ List<Override> standardTestOverrides({
     // #969/#970 — the per-device preferences, in memory by default.
     navigationStyleStoreProvider.overrideWithValue(
         navigationStyle ?? InMemoryNavigationStyleStore()),
+    mainActivityFirstStoreProvider.overrideWithValue(InMemoryMainActivityFirstStore()),
     // #2414 — the device default depends on the screen and the role; the
     // suite was written against the bar, so a test that is about the
     // default overrides this or tests defaultNavigationStyle directly.
