@@ -754,5 +754,29 @@
   "sessionBookingSendAgain": "Send again",
   "@sessionBookingSendAgain": {
     "description": "#3632 the booking page"
+  },
+  "sessionPlannerTitle": "Week planner",
+  "@sessionPlannerTitle": {
+    "description": "#3636 the week planner at the desk"
+  },
+  "sessionPlannerOnline": "Online",
+  "@sessionPlannerOnline": {
+    "description": "#3636 the week planner at the desk"
+  },
+  "sessionPlannerEmpty": "No rooms or practitioners to plan with yet.",
+  "@sessionPlannerEmpty": {
+    "description": "#3636 the week planner at the desk"
+  },
+  "sessionPlannerCancelled": "Cancelled",
+  "@sessionPlannerCancelled": {
+    "description": "#3636 the week planner at the desk"
+  },
+  "calendarBoardPlaces": "Places",
+  "@calendarBoardPlaces": {
+    "description": "#3636 the week planner at the desk"
+  },
+  "calendarBoardSessions": "Classes",
+  "@calendarBoardSessions": {
+    "description": "#3636 the week planner at the desk"
   }
 }

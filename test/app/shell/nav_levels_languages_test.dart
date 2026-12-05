@@ -74,7 +74,7 @@ Future<List<String>> _cutHeadings(WidgetTester tester) async {
     for (final shape in tree.values)
       if (shape is Map) ...shape.keys.cast<String>(),
   ];
-  expect(levels, hasLength(11), reason: 'every level of the menu is drawn');
+  expect(levels, hasLength(13), reason: 'every level of the menu is drawn (#3636: the studio has two)');
   return [
     for (final id in levels)
       if (tester

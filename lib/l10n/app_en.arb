@@ -8929,6 +8929,14 @@
   "@calendarAllLevels": {
     "description": "First chip of the timeline level selector: stacks every level's rows under level-name headers on one shared axis (#221)"
   },
+  "calendarBoardPlaces": "Places",
+  "@calendarBoardPlaces": {
+    "description": "#3636 the week planner at the desk"
+  },
+  "calendarBoardSessions": "Classes",
+  "@calendarBoardSessions": {
+    "description": "#3636 the week planner at the desk"
+  },
   "calendarCancelFollowing": "Cancel this and following",
   "@calendarCancelFollowing": {
     "description": "Series cancel scope: the tapped instance and all later ones"
@@ -45797,6 +45805,22 @@
   "sessionNameRequired": "Give it a name.",
   "@sessionNameRequired": {
     "description": "#3630 the rooms and practitioners editors: sessionNameRequired"
+  },
+  "sessionPlannerCancelled": "Cancelled",
+  "@sessionPlannerCancelled": {
+    "description": "#3636 the week planner at the desk"
+  },
+  "sessionPlannerEmpty": "No rooms or practitioners to plan with yet.",
+  "@sessionPlannerEmpty": {
+    "description": "#3636 the week planner at the desk"
+  },
+  "sessionPlannerOnline": "Online",
+  "@sessionPlannerOnline": {
+    "description": "#3636 the week planner at the desk"
+  },
+  "sessionPlannerTitle": "Week planner",
+  "@sessionPlannerTitle": {
+    "description": "#3636 the week planner at the desk"
   },
   "sessionPractitionerAdd": "Add a practitioner",
   "@sessionPractitionerAdd": {
