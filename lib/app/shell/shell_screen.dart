@@ -189,11 +189,11 @@ class ShellScreen extends ConsumerWidget {
               onDestinationSelected: (position) => openNav(navs[position]),
               destinations: [
                 for (final nav in navs)
-                  if (nav.id == 'overview')
+                  if (shellPageNavLabel(nav, l10n) case final label?)
                     ShellDestination(
-                      icon: const Icon(Icons.space_dashboard_outlined),
-                      selectedIcon: const Icon(Icons.space_dashboard),
-                      label: l10n.overviewTitle,
+                      icon: Icon(shellPageNavIcon(nav)),
+                      selectedIcon: Icon(shellPageNavIcon(nav, selected: true)),
+                      label: label,
                     )
                   else
                     shellDestinationFor(

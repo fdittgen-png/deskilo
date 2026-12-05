@@ -4,10 +4,13 @@
 
 import 'package:go_router/go_router.dart';
 
+import '../../core/navigation/routes.dart';
 import '../../features/members/presentation/screens/directory_screen.dart';
 import '../../features/money/presentation/screens/money_screen.dart';
 import '../../features/reservations/presentation/screens/reserve_screen.dart';
+import '../../features/sessions/presentation/session_booking_screen.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
+import '../../features/workspace/domain/workspace_permission.dart';
 import '../../features/workspace/presentation/screens/inbox_screen.dart';
 import '../../features/workspace/presentation/screens/workspace_overview_screen.dart';
 import '../desk_calendar/desk_calendar_branch.dart';
@@ -52,6 +55,15 @@ StatefulShellRoute shellRoute(RouteEnv env) => StatefulShellRoute.indexedStack(
             ),
           ),
           builder: (context, state) => const WorkspaceOverviewScreen(),
+        ),
+        // #3632 — the classes to book: whoever may book books for themselves; the server decides every rule. In the
+        // shell, beside the overview, so Classes is a destination of the bar and the menu.
+        GoRoute(
+          path: Routes.sessionBooking,
+          redirect: env.guard(
+            const RouteAccess(permission: WorkspacePermission.makeReservations, features: [WorkspaceFeature.sessions]),
+          ),
+          builder: (context, state) => const SessionBookingScreen(),
         ),
       ],
     ),
