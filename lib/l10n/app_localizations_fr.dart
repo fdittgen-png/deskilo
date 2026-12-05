@@ -13571,6 +13571,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get featureLifecycleRetired => 'Retirée';
 
   @override
+  String get featureMainActivitiesOrderDesc =>
+      'L\'entreprise choisit l\'activité principale qui ouvre le menu et la barre : une pour son équipe, une pour ses membres. Désactivé, chaque rôle garde son propre ordre.';
+
+  @override
+  String get featureMainActivitiesOrderTitle => 'Activité principale en tête';
+
+  @override
   String get featureManagedProfileAccess => 'Qui administre un profil';
 
   @override
@@ -36032,6 +36039,14 @@ class AppLocalizationsFr extends AppLocalizations {
       'Fixée par la plateforme : la fenêtre la plus longue qu’une lecture de l’assistant peut demander. Elle borne la requête ; ce n’est pas une autorisation d’en lire davantage.';
 
   @override
+  String get settingHintMenuMemberFirstActivity =>
+      'reserve, calendar ou classes : l\'activité principale qui ouvre le menu et la barre pour un membre. Les autres suivent dans l\'ordre habituel.';
+
+  @override
+  String get settingHintMenuStaffFirstActivity =>
+      'calendar, reserve, classes ou till : l\'activité principale qui ouvre le menu et la barre pour l\'équipe, et pour les propriétaires après la vue d\'ensemble. Les autres suivent dans l\'ordre habituel.';
+
+  @override
   String get settingHintMessagingEditWindowMinutes =>
       'Minutes après l\'envoi pendant lesquelles l\'auteur peut encore corriger un message. Un message d\'espace lit son espace, un message personnel ou de groupe la valeur de la plateforme.';
 
@@ -36560,6 +36575,14 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get settingLabelMcpReadRangeDays =>
       'Période de lecture de l’assistant';
+
+  @override
+  String get settingLabelMenuMemberFirstActivity =>
+      'Menu : ce que les membres voient d\'abord';
+
+  @override
+  String get settingLabelMenuStaffFirstActivity =>
+      'Menu : ce que l\'équipe voit d\'abord';
 
   @override
   String get settingLabelMessagingEditWindowMinutes =>

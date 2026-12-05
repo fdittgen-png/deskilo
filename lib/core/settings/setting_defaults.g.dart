@@ -142,6 +142,10 @@ abstract final class SettingDefaults {
   static const int mcpProbeFreshnessMinutes = 15;
   /// `mcp.read_range_days`
   static const int mcpReadRangeDays = 31;
+  /// `menu.member_first_activity`
+  static const String menuMemberFirstActivity = 'reserve';
+  /// `menu.staff_first_activity`
+  static const String menuStaffFirstActivity = 'calendar';
   /// `messaging.edit_window_minutes`
   static const int messagingEditWindowMinutes = 15;
   /// `messaging.group_creation_per_hour`

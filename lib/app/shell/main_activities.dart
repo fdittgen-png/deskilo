@@ -66,13 +66,56 @@ const _orderOf = {
   ],
 };
 
+/// What the business puts first: for its staff (and its owners, after the overview) and for its members. It counts
+/// only while the business chooses the order (WorkspaceFeature.mainActivitiesOrder); null keeps the role's order.
+class MainActivityLead {
+  const MainActivityLead({this.staff, this.member});
+
+  /// Nothing chosen: every role keeps its own order.
+  static const none = MainActivityLead();
+
+  /// The activity the staff and the owners see first.
+  final MainActivity? staff;
+
+  /// The activity a member sees first.
+  final MainActivity? member;
+
+  /// The lead the settings name: a code no activity carries is no choice.
+  factory MainActivityLead.fromCodes({String? staff, String? member}) {
+    MainActivity? of(String? code) =>
+        MainActivity.values.where((a) => a.name == code).firstOrNull;
+    return MainActivityLead(staff: of(staff), member: of(member));
+  }
+
+  @override
+  bool operator ==(Object other) =>
+      other is MainActivityLead && other.staff == staff && other.member == member;
+
+  @override
+  int get hashCode => Object.hash(staff, member);
+}
+
+/// [order] with [first] moved to its front, the overview kept before it.
+List<MainActivity> _ledBy(List<MainActivity> order, MainActivity? first) {
+  if (first == null || first == MainActivity.overview || !order.contains(first)) {
+    return order;
+  }
+  final overview = order.where((a) => a == MainActivity.overview);
+  return [...overview, first, ...order.where((a) => a != first && a != MainActivity.overview)];
+}
+
 /// The main activities of a person holding [permissions] in a business with [features] on, in their role's order:
-/// each one only while its feature is on and its page is open to them.
+/// each one only while its feature is on and its page is open to them. While the business chooses the order, [lead]'s
+/// activity for the person's role comes first (after the overview).
 List<MainActivity> mainActivitiesFor(
   Set<WorkspaceFeature> features,
-  Set<WorkspacePermission> permissions,
-) {
+  Set<WorkspacePermission> permissions, {
+  MainActivityLead lead = MainActivityLead.none,
+}) {
   final role = _menuRoleOf(permissions);
+  final chosen = features.contains(WorkspaceFeature.mainActivitiesOrder)
+      ? (role == _MenuRole.member ? lead.member : lead.staff)
+      : null;
   bool on(WorkspaceFeature f) => features.contains(f);
   bool may(WorkspacePermission p) => permissions.contains(p);
   bool offered(MainActivity a) => switch (a) {
@@ -91,7 +134,7 @@ List<MainActivity> mainActivitiesFor(
           may(WorkspacePermission.issueInvoices),
   };
   return [
-    for (final a in _orderOf[role]!)
+    for (final a in _ledBy(_orderOf[role]!, chosen))
       if (offered(a)) a,
   ];
 }

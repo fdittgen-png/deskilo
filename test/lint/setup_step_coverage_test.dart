@@ -24,6 +24,9 @@ const _withoutStepBaseline = 0;
 /// (#2871). Every other level feature is a step's own or taken in by a
 /// step's page (`setupStepTakesIn`).
 const _switches = <WorkspaceFeature>{
+  // #4620 — which main activity comes first: on, each role keeps its order
+  // until the business picks one in the settings; nothing to set up.
+  WorkspaceFeature.mainActivitiesOrder,
   // #3610 — search and keys: how the app is driven, nothing to set up.
   WorkspaceFeature.quickSearch,
   // #4004 — the organisation: an owner makes one from the head business
