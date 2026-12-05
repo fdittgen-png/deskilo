@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4621 -- the summary of every business a person runs, read on the personal client (`my_businesses_summary_v1`,
-// 1086), retried on a dropped connection.
+// 1088), retried on a dropped connection.
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/data/retry.dart';
