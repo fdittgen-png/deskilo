@@ -1020,7 +1020,7 @@ Vuole che l'app usi le sue parole: un altro nome per un posto, per uno stato sul
 - La parola del prodotto resta mostrata sotto la sua, così vede ciò che sostituisce.
 - **Azzera** rimuove la sua parola invece di copiare quella del prodotto. Il termine segue allora il prodotto quando la sua terminologia cambia.
 - I termini sono raggruppati in base a dove compaiono: **Legenda**, **Lo spazio**, **Navigazione**, **Prenotazione**, e **Sessioni** quando la sua attività offre sessioni.
-- **Sessioni** raccoglie ciò che offre e chi lo tiene. Il suo tipo di attività porta le proprie parole: chi tiene le lezioni in uno studio è un insegnante; uno studio professionale dà appuntamenti con terapeuti; un salone dà appuntamenti con stilisti. Una parola che lei digita sostituisce quella del suo tipo di attività (#3641).
+- **Sessioni** raccoglie ciò che offre e chi lo tiene. Il suo tipo di attività porta le proprie parole: chi tiene le lezioni in uno studio è un insegnante; uno studio professionale dà appuntamenti con terapeuti; un salone dà appuntamenti con stilisti. Una parola che lei digita sostituisce quella del suo tipo di attività.
 
 **Vedi anche:** [Colori](help:user.workspace.settings.colours)
 

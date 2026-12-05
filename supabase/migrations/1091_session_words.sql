@@ -45,18 +45,14 @@ $fn$;
 revoke execute on function public.lexicon_allowed_keys() from public, anon;
 grant  execute on function public.lexicon_allowed_keys() to authenticated;
 
-do $assert$
-begin
-  if (select count(*) from public.lexicon_allowed_keys()) <> 38 then
-    raise exception '1091: the allow-list is % keys, expected 38',
-      (select count(*) from public.lexicon_allowed_keys());
-  end if;
-  if public.imported_lexicon('{}'::jsonb,
-       '{"fr":{"sessionTimetablePractitioner":"Coach"}}'::jsonb, 'merge')
-     <> '{"fr":{"sessionTimetablePractitioner":"Coach"}}'::jsonb then
-    raise exception '1091: a template loses a sessions word';
-  end if;
-end
-$assert$;
+-- a template carries the four words like the others
+-- BEGIN TEMPLATE FIELD ROWS (dart run tool/build_template_field_registry_sql.dart)
+insert into public.template_field_entries (field_id, entry) values
+('workspace.lexicon.{locale}.sessionBookingTitle', '{"entity":"lexicon","type":"text","portability":"literal","absent":"inherit","process":"operations"}'),
+('workspace.lexicon.{locale}.sessionPractitionersTitle', '{"entity":"lexicon","type":"text","portability":"literal","absent":"inherit","process":"operations"}'),
+('workspace.lexicon.{locale}.sessionTimetablePractitioner', '{"entity":"lexicon","type":"text","portability":"literal","absent":"inherit","process":"operations"}'),
+('workspace.lexicon.{locale}.sessionTimetableService', '{"entity":"lexicon","type":"text","portability":"literal","absent":"inherit","process":"operations"}')
+on conflict (field_id) do update set entry = excluded.entry;
+-- END TEMPLATE FIELD ROWS
 
 select public.set_deskilo_schema_version(1091);

@@ -4748,7 +4748,7 @@ You want the app to use your words: another name for a seat, for a status on the
 - The product's word stays shown beneath yours, so you see what you replace.
 - **Reset** removes your word instead of copying the product's. The term then follows the product when its wording changes.
 - Terms are grouped by where they appear: **Legend**, **The space**, **Navigation**, **Booking**, and **Sessions** while your business gives sessions.
-- **Sessions** holds what you give and who gives it. Your business kind brings its own words for them: a studio's practitioners are teachers; a practice gives appointments with therapists; a salon gives appointments with stylists. A word you type replaces your kind's word (#3641).
+- **Sessions** holds what you give and who gives it. Your business kind brings its own words for them: a studio's practitioners are teachers; a practice gives appointments with therapists; a salon gives appointments with stylists. A word you type replaces your kind's word.
 
 **See also:** [Colours](help:user.workspace.settings.colours)
 

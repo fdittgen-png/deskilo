@@ -22413,10 +22413,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get lexiconWordAppointments => 'Termine';
 
   @override
-  String get lexiconWordStylist => 'Stylist';
+  String get lexiconWordStylist => 'Friseur';
 
   @override
-  String get lexiconWordStylists => 'Stylisten';
+  String get lexiconWordStylists => 'Friseure';
 
   @override
   String get lexiconWordTeacher => 'Lehrkraft';

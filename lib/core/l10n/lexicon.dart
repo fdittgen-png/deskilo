@@ -2,6 +2,7 @@
 import 'package:flutter/widgets.dart';
 
 import '../../l10n/app_localizations.dart';
+import 'context_l10n.dart';
 
 /// Where a term shows up, so the editor can browse by surface rather
 /// than by key — and so that two keys sharing an English word
@@ -204,8 +205,7 @@ String lexiconText(
   required String fallback,
 }) {
   if (context == null) return fallback;
-  final l10n = AppLocalizations.of(context);
   return Lexicon.term(Localizations.localeOf(context).languageCode, key) ??
-      (l10n == null ? null : Lexicon.kindWord(l10n, key)) ??
+      Lexicon.kindWord(context.l10n, key) ??
       fallback;
 }
