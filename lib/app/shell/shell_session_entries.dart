@@ -1,0 +1,50 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #4620 -- the studio group's entries: the timetable, the rooms, the practitioners and the passes the staff keep, each
+// for whoever may use its page, in a business that gives classes and appointments.
+// Each asks what its route asks (route_access.dart, session_routes.dart), so the entry, the link and the page agree.
+import 'package:flutter/material.dart';
+
+import '../../core/navigation/routes.dart';
+import '../../features/workspace/domain/workspace_feature.dart';
+import '../../features/workspace/domain/workspace_permission.dart';
+import 'shell_drawer_entries.dart';
+
+/// The studio group's entries.
+extension SessionEntries on DrawerEntries {
+  List<DrawerEntry> sessionPages() {
+    if (!features.contains(WorkspaceFeature.sessions)) return const [];
+    final staff = may(WorkspacePermission.manageServices);
+    DrawerEntry page(String key, IconData icon, String label, String route) =>
+        DrawerEntry(key, icon, label, () => go(route), route: route);
+    return [
+      if (staff) ...[
+        page(
+          'drawer-session-timetable',
+          Icons.view_week_outlined,
+          l10n.sessionTimetableTitle,
+          Routes.sessionTimetable,
+        ),
+        page(
+          'drawer-session-rooms',
+          Icons.meeting_room_outlined,
+          l10n.sessionRoomsTitle,
+          Routes.sessionRooms,
+        ),
+        page(
+          'drawer-session-practitioners',
+          Icons.badge_outlined,
+          l10n.sessionPractitionersTitle,
+          Routes.sessionPractitioners,
+        ),
+        if (features.contains(WorkspaceFeature.sessionPasses))
+          page(
+            'drawer-session-products',
+            Icons.card_membership_outlined,
+            l10n.sessionProductsTitle,
+            Routes.sessionProducts,
+          ),
+      ],
+    ];
+  }
+}

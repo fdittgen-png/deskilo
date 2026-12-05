@@ -18,7 +18,10 @@ import '../../features/workspace/domain/workspace_permission.dart';
 import '../../l10n/app_localizations.dart';
 import '../master_data/master_data_kinds.dart';
 import '../route_classes.dart' show placeOf;
+import 'main_activities.dart';
 import 'shell_destinations.dart';
+import 'shell_sales_entries.dart';
+import 'shell_session_entries.dart';
 
 /// One destination of the drawer.
 class DrawerEntry {
@@ -121,7 +124,34 @@ class DrawerEntries {
       may(p) &&
       (also == null || features.contains(also));
 
+  /// #4620 — the navigation: search on a narrow window, then the person's main
+  /// activities in their role's order (main_activities.dart), then the other
+  /// destinations. An entry of a group that is a main activity is shown here
+  /// only, never also in its group ([navGroupsOf] leaves out what is shown).
   List<DrawerEntry> navigation() {
+    final destinations = _destinations();
+    final overview = DrawerEntry(
+      'drawer-nav-overview',
+      Icons.space_dashboard_outlined,
+      l10n.overviewTitle,
+      () => go(Routes.workspaceOverview, push: false),
+      route: Routes.workspaceOverview,
+    );
+    final offered = {
+      for (final e in [overview, ...sessionPages(), ...salesPages(), ...destinations]) e.key: e,
+    };
+    final main = [
+      for (final a in mainActivitiesFor(features, permissions))
+        ?offered[switch (a) {
+          MainActivity.overview => 'drawer-nav-overview',
+          MainActivity.reserve => 'drawer-reserve',
+          MainActivity.calendar => 'drawer-tab-${ShellBranch.calendar}',
+          MainActivity.classes =>
+            classesOpenTimetable(permissions) ? 'drawer-session-timetable' : 'drawer-nav-classes',
+          MainActivity.till => 'drawer-till',
+        }],
+    ];
+    final first = {for (final e in main) e.key};
     return <DrawerEntry>[
       // #3610 — on a narrow window search is the drawer's first entry: the
       // bar keeps its controls. The desk has its bar's button.
@@ -131,6 +161,15 @@ class DrawerEntries {
           Navigator.of(context).pop();
           open?.call();
         }),
+      ...main,
+      for (final e in destinations)
+        if (!first.contains(e.key)) e,
+    ];
+  }
+
+  /// The destinations of the bar and the drawer, in their own order.
+  List<DrawerEntry> _destinations() {
+    return <DrawerEntry>[
       if (mayOnPlaces(WorkspacePermission.makeReservations))
         DrawerEntry(
           'drawer-reserve',
