@@ -55596,7 +55596,7 @@ abstract class AppLocalizations {
   /// **'Frozen from {from} to {to}'**
   String sessionHeldFrozen(String from, String to);
 
-  /// #3633 what I hold
+  /// #3633 what I hold [not a count: total] -- the pass's own size, read after 'of'; it takes no noun
   ///
   /// In en, this message translates to:
   /// **'{left, plural, one{1 session left} other{{left} sessions left}} of {total}'**
@@ -55632,13 +55632,13 @@ abstract class AppLocalizations {
   /// **'Valid until {date}'**
   String sessionHeldUntil(String date);
 
-  /// #3633 what I hold
+  /// #3633 what I hold [not a count: quota] -- the quota's size, read after 'of'; it takes no noun
   ///
   /// In en, this message translates to:
   /// **'This month: {used, plural, one{1 session} other{{used} sessions}} of {quota}'**
   String sessionHeldUsedThisMonth(int used, int quota);
 
-  /// #3633 what I hold
+  /// #3633 what I hold [not a count: quota] -- the quota's size, read after 'of'; it takes no noun
   ///
   /// In en, this message translates to:
   /// **'This week: {used, plural, one{1 session} other{{used} sessions}} of {quota}'**

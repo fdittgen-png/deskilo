@@ -4715,7 +4715,7 @@ Prenota un posto nelle lezioni delle prossime due settimane, si iscrive alla lis
 
 **Destinatari:** Membro · Amministratore · Proprietario
 
-I suoi carnet, lezioni di prova, lezioni singole e abbonamenti nell'attività in cui si trova (#3633): cosa resta e fino a quando, e i suoi abbonamenti mensili.
+I suoi carnet, lezioni di prova, lezioni singole e abbonamenti nell'attività in cui si trova: cosa resta e fino a quando, e i suoi abbonamenti mensili.
 
 **Passaggi**
 

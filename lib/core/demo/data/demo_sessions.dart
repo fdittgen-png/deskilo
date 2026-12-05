@@ -50,6 +50,7 @@ List<Override> demoSessionOverrides(DemoMoney Function(Ref ref) money) => [
 /// #3633 -- what a person of the reference business holds on [today]: the ten-class pass part used, with a week frozen
 /// ahead; the membership of two classes a week, one used this week, from its monthly subscription billed to this month;
 /// and a trial class used and over.
+@visibleForTesting
 SessionHoldings demoSessionHoldings(DateTime today) {
   DateTime day(int offset) => DateTime(today.year, today.month, today.day + offset);
   final month = DateTime(today.year, today.month);

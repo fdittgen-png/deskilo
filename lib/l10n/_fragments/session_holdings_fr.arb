@@ -19,7 +19,7 @@
   "@sessionHeldRevoked": {
     "description": "#3633 what I hold"
   },
-  "sessionHeldLeft": "{left, plural, one{1 séance restante} other{{left} séances restantes}} sur {total}",
+  "sessionHeldLeft": "{left, plural, one{{left} séance restante} other{{left} séances restantes}} sur {total}",
   "@sessionHeldLeft": {
     "description": "#3633 what I hold",
     "placeholders": {
@@ -31,7 +31,7 @@
       }
     }
   },
-  "sessionHeldUsedThisWeek": "Cette semaine : {used, plural, one{1 séance} other{{used} séances}} sur {quota}",
+  "sessionHeldUsedThisWeek": "Cette semaine : {used, plural, one{{used} séance} other{{used} séances}} sur {quota}",
   "@sessionHeldUsedThisWeek": {
     "description": "#3633 what I hold",
     "placeholders": {
@@ -43,7 +43,7 @@
       }
     }
   },
-  "sessionHeldUsedThisMonth": "Ce mois-ci : {used, plural, one{1 séance} other{{used} séances}} sur {quota}",
+  "sessionHeldUsedThisMonth": "Ce mois-ci : {used, plural, one{{used} séance} other{{used} séances}} sur {quota}",
   "@sessionHeldUsedThisMonth": {
     "description": "#3633 what I hold",
     "placeholders": {

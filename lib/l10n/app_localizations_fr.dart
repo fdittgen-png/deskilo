@@ -35193,7 +35193,7 @@ class AppLocalizationsFr extends AppLocalizations {
       left,
       locale: localeName,
       other: '$left séances restantes',
-      one: '1 séance restante',
+      one: '$left séance restante',
     );
     return '$_temp0 sur $total';
   }
@@ -35221,7 +35221,7 @@ class AppLocalizationsFr extends AppLocalizations {
       used,
       locale: localeName,
       other: '$used séances',
-      one: '1 séance',
+      one: '$used séance',
     );
     return 'Ce mois-ci : $_temp0 sur $quota';
   }
@@ -35232,7 +35232,7 @@ class AppLocalizationsFr extends AppLocalizations {
       used,
       locale: localeName,
       other: '$used séances',
-      one: '1 séance',
+      one: '$used séance',
     );
     return 'Cette semaine : $_temp0 sur $quota';
   }

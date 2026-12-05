@@ -73,7 +73,6 @@ void main() {
     // Sunday the 10th is last week; Monday the 11th starts this one
     expect(membership(SessionQuotaPeriod.week).usedInPeriodOf(today), 2);
     expect(membership(SessionQuotaPeriod.month).usedInPeriodOf(today), 3);
-    expect(quotaPeriodStart(SessionQuotaPeriod.week, _d(2026, 5, 17)), _d(2026, 5, 11));
     final unlimited = HeldEntitlement(
       id: 'u',
       kind: SessionProductKind.membership,

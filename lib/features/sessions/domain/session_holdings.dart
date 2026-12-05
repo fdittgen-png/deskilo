@@ -5,7 +5,7 @@
 // membership's quota has used in its week or month; and their monthly subscriptions (`session_subscriptions`, 1079) with
 // the months billed and the next one billing will take. Each held thing keeps the product as it was sold (its snapshot),
 // so a later change of the product changes nothing here. A person reads only their own rows (the `_own` policies).
-import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader, yearMonth;
 import 'package:meta/meta.dart';
 
 import 'session_products.dart';
@@ -20,9 +20,13 @@ DateTime? _dayOrNull(String? text) => text == null ? null : _day(text);
 
 SessionQuotaPeriod? _period(String? wire) => SessionQuotaPeriod.values.where((p) => p.name == wire).firstOrNull;
 
-/// The first day of [day]'s [period]: its Monday (an ISO week, as the server counts it) or the first of its month.
-DateTime quotaPeriodStart(SessionQuotaPeriod period, DateTime day) => switch (period) {
-  SessionQuotaPeriod.week => DateTime(day.year, day.month, day.day - (day.weekday - DateTime.monday)),
+/// The weekday a quota's week starts on: the server counts ISO weeks (`date_trunc('week', ...)`, Monday), whatever
+/// week the reader's calendar shows.
+const _quotaWeekStart = 1;
+
+/// The first day of [day]'s [period]: the first day of its ISO week, or the first of its month.
+DateTime _quotaPeriodStart(SessionQuotaPeriod period, DateTime day) => switch (period) {
+  SessionQuotaPeriod.week => DateTime(day.year, day.month, day.day - (day.weekday - _quotaWeekStart + 7) % 7),
   SessionQuotaPeriod.month => DateTime(day.year, day.month),
 };
 
@@ -143,8 +147,8 @@ class HeldEntitlement {
   int? usedInPeriodOf(DateTime today) {
     final period = quotaPeriod;
     if (period == null || quota == null) return null;
-    final start = quotaPeriodStart(period, today);
-    return usedOn.where((d) => quotaPeriodStart(period, d) == start).length;
+    final start = _quotaPeriodStart(period, today);
+    return usedOn.where((d) => _quotaPeriodStart(period, d) == start).length;
   }
 }
 
@@ -158,7 +162,7 @@ enum HeldSubscriptionState {
 }
 
 /// A month, `YYYY-MM`, as the server names a billed period.
-String billingMonth(DateTime day) => '${day.year.toString().padLeft(4, '0')}-${day.month.toString().padLeft(2, '0')}';
+String billingMonth(DateTime day) => yearMonth(day.year, day.month);
 
 /// One monthly subscription of a person: billed a month at a time by the business.
 @immutable
@@ -229,10 +233,10 @@ class HeldSubscription {
     return true;
   }
 
-  /// The first day of the next month billing will take from [today], or null when no month is left to bill (it
-  /// ends, is paused or cancelled first). A month already billed is not taken again.
-  DateTime? nextBilledMonth(DateTime today) {
-    final first = DateTime(today.year, today.month);
+  /// The first day of the next month billing will take from the business's day [businessDay], or null when no month
+  /// is left to bill (it ends, is paused or cancelled first). A month already billed is not taken again.
+  DateTime? nextBilledMonth(DateTime businessDay) {
+    final first = DateTime(businessDay.year, businessDay.month);
     final from = startDate.isAfter(first) ? DateTime(startDate.year, startDate.month) : first;
     // a month is billed once; two months ahead is the furthest billing can have run (its advance window)
     for (var i = 0; i < 3; i++) {

@@ -744,7 +744,7 @@ Reserva una plaza en las clases de las próximas dos semanas, se apunta a la lis
 
 **Público:** Miembro · Administrador/a · Propietario
 
-Sus bonos, clases de prueba, sesiones sueltas y abonos en el negocio en el que está (#3633): lo que queda y hasta cuándo, y sus abonos mensuales.
+Sus bonos, clases de prueba, sesiones sueltas y abonos en el negocio en el que está: lo que queda y hasta cuándo, y sus abonos mensuales.
 
 **Pasos**
 

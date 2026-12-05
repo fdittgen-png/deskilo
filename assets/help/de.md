@@ -4480,7 +4480,7 @@ Sie buchen einen Platz in den Kursen der nächsten zwei Wochen, setzen sich auf 
 
 **Zielgruppe:** Mitglied · Administrator:in · Inhaber
 
-Ihre Karten, Probestunden, Einzelstunden und Mitgliedschaften im Betrieb, in dem Sie sind (#3633): was übrig ist und bis wann, und Ihre monatlichen Abonnements.
+Ihre Karten, Probestunden, Einzelstunden und Mitgliedschaften im Betrieb, in dem Sie sind: was übrig ist und bis wann, und Ihre monatlichen Abonnements.
 
 **Schritte**
 

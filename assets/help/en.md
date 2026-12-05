@@ -4480,7 +4480,7 @@ You book a place in the business's classes of the next two weeks, join the waiti
 
 **Audience:** Member · Administrator · Owner
 
-Your passes, trials, single sessions and memberships in the business you are in (#3633): what is left and until when, and your monthly subscriptions.
+Your passes, trials, single sessions and memberships in the business you are in: what is left and until when, and your monthly subscriptions.
 
 **Steps**
 

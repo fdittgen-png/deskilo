@@ -8,8 +8,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
-import '../../../workspace/domain/workspace_feature.dart';
-import '../../../workspace/providers/workspace_providers.dart' show enabledFeaturesSyncProvider;
+import '../../providers/bank_statement_providers.dart' show WorkspaceFeature, enabledFeaturesSyncProvider;
 
 class SessionHoldingsButton extends ConsumerWidget {
   const SessionHoldingsButton({super.key});

@@ -4480,7 +4480,7 @@ Vous réservez une place dans les cours des deux prochaines semaines, vous inscr
 
 **Public:** Membre · Administrateur·rice · Propriétaire
 
-Vos cartes, cours d'essai, séances à l'unité et abonnements dans l'entreprise où vous êtes (#3633) : ce qu'il reste et jusqu'à quand, et vos abonnements mensuels.
+Vos cartes, cours d'essai, séances à l'unité et abonnements dans l'entreprise où vous êtes : ce qu'il reste et jusqu'à quand, et vos abonnements mensuels.
 
 **Étapes**
 

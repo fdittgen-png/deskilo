@@ -45430,7 +45430,7 @@
   },
   "sessionHeldLeft": "{left, plural, one{1 session left} other{{left} sessions left}} of {total}",
   "@sessionHeldLeft": {
-    "description": "#3633 what I hold",
+    "description": "#3633 what I hold [not a count: total] -- the pass's own size, read after 'of'; it takes no noun",
     "placeholders": {
       "left": {
         "type": "int"
@@ -45467,7 +45467,7 @@
   },
   "sessionHeldUsedThisMonth": "This month: {used, plural, one{1 session} other{{used} sessions}} of {quota}",
   "@sessionHeldUsedThisMonth": {
-    "description": "#3633 what I hold",
+    "description": "#3633 what I hold [not a count: quota] -- the quota's size, read after 'of'; it takes no noun",
     "placeholders": {
       "used": {
         "type": "int"
@@ -45479,7 +45479,7 @@
   },
   "sessionHeldUsedThisWeek": "This week: {used, plural, one{1 session} other{{used} sessions}} of {quota}",
   "@sessionHeldUsedThisWeek": {
-    "description": "#3633 what I hold",
+    "description": "#3633 what I hold [not a count: quota] -- the quota's size, read after 'of'; it takes no noun",
     "placeholders": {
       "used": {
         "type": "int"
