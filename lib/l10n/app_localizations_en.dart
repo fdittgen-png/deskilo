@@ -38803,10 +38803,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get setupStepTitleSessionPractitioners => 'Teachers and their hours';
 
   @override
-  String get setupStepTitleSessionRooms => 'Rooms';
+  String get setupStepTitleSessionRooms => 'Rooms for classes';
 
   @override
-  String get setupStepTitleSessionRules => 'Booking rules';
+  String get setupStepTitleSessionRules => 'Booking and cancellation rules';
 
   @override
   String get setupStepTitleSessionServices => 'Classes and appointments';

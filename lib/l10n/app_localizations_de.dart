@@ -39215,10 +39215,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get setupStepTitleSessionPractitioners => 'Kursleitung und Zeiten';
 
   @override
-  String get setupStepTitleSessionRooms => 'Räume';
+  String get setupStepTitleSessionRooms => 'Kursräume';
 
   @override
-  String get setupStepTitleSessionRules => 'Buchungsregeln';
+  String get setupStepTitleSessionRules => 'Buchungs- und Stornoregeln';
 
   @override
   String get setupStepTitleSessionServices => 'Kurse und Termine';

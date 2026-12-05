@@ -97,12 +97,12 @@
   "setupStepHintSessionServices": "Un servicio ofrecido como clase o cita, con su duración y su precio.",
   "setupStepTitleSessionPractitioners": "Profesores y horarios",
   "setupStepHintSessionPractitioners": "Quién imparte cada clase o cita, y su horario semanal.",
-  "setupStepTitleSessionRooms": "Salas",
+  "setupStepTitleSessionRooms": "Salas de clases",
   "setupStepHintSessionRooms": "Dónde tienen lugar las sesiones; una sesión en línea no necesita sala.",
   "setupStepTitleSessionTimetable": "Horario semanal",
   "setupStepHintSessionTimetable": "Las clases de cada semana, repetidas a partir del horario.",
   "setupStepTitleSessionPasses": "Bonos y abonos",
   "setupStepHintSessionPasses": "Bonos de clases y abonos vendidos para pagar las sesiones.",
-  "setupStepTitleSessionRules": "Reglas de reserva",
+  "setupStepTitleSessionRules": "Reglas de reserva y cancelación",
   "setupStepHintSessionRules": "Con cuánta antelación se abre una sesión, cuándo se cierra la reserva y hasta cuándo es gratis cancelar."
 }

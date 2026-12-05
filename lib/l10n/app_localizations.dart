@@ -61722,13 +61722,13 @@ abstract class AppLocalizations {
   /// #3641 setupStepTitle: the label for case 'session_rooms'.
   ///
   /// In en, this message translates to:
-  /// **'Rooms'**
+  /// **'Rooms for classes'**
   String get setupStepTitleSessionRooms;
 
   /// #3641 setupStepTitle: the label for case 'session_rules'.
   ///
   /// In en, this message translates to:
-  /// **'Booking rules'**
+  /// **'Booking and cancellation rules'**
   String get setupStepTitleSessionRules;
 
   /// #3641 setupStepTitle: the label for case 'session_services'.

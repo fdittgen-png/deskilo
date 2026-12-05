@@ -39156,10 +39156,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get setupStepTitleSessionPractitioners => 'Insegnanti e orari';
 
   @override
-  String get setupStepTitleSessionRooms => 'Sale';
+  String get setupStepTitleSessionRooms => 'Sale dei corsi';
 
   @override
-  String get setupStepTitleSessionRules => 'Regole di prenotazione';
+  String get setupStepTitleSessionRules =>
+      'Regole di prenotazione e cancellazione';
 
   @override
   String get setupStepTitleSessionServices => 'Lezioni e appuntamenti';

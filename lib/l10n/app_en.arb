@@ -50268,11 +50268,11 @@
   "@setupStepTitleSessionPractitioners": {
     "description": "#3641 setupStepTitle: the label for case 'session_practitioners'."
   },
-  "setupStepTitleSessionRooms": "Rooms",
+  "setupStepTitleSessionRooms": "Rooms for classes",
   "@setupStepTitleSessionRooms": {
     "description": "#3641 setupStepTitle: the label for case 'session_rooms'."
   },
-  "setupStepTitleSessionRules": "Booking rules",
+  "setupStepTitleSessionRules": "Booking and cancellation rules",
   "@setupStepTitleSessionRules": {
     "description": "#3641 setupStepTitle: the label for case 'session_rules'."
   },

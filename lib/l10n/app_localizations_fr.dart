@@ -39286,10 +39286,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get setupStepTitleSessionPractitioners => 'Intervenants et horaires';
 
   @override
-  String get setupStepTitleSessionRooms => 'Salles';
+  String get setupStepTitleSessionRooms => 'Salles des cours';
 
   @override
-  String get setupStepTitleSessionRules => 'Règles de réservation';
+  String get setupStepTitleSessionRules =>
+      'Règles de réservation et d\'annulation';
 
   @override
   String get setupStepTitleSessionServices => 'Cours et rendez-vous';

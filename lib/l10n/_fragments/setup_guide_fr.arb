@@ -97,12 +97,12 @@
   "setupStepHintSessionServices": "Une prestation proposée en cours ou en rendez-vous, avec sa durée et son prix.",
   "setupStepTitleSessionPractitioners": "Intervenants et horaires",
   "setupStepHintSessionPractitioners": "Qui assure chaque cours ou rendez-vous, et ses horaires de la semaine.",
-  "setupStepTitleSessionRooms": "Salles",
+  "setupStepTitleSessionRooms": "Salles des cours",
   "setupStepHintSessionRooms": "Où se déroulent les séances; une séance en ligne n'en demande pas.",
   "setupStepTitleSessionTimetable": "Planning hebdomadaire",
   "setupStepHintSessionTimetable": "Les cours de chaque semaine, répétés à partir du planning.",
   "setupStepTitleSessionPasses": "Cartes et abonnements",
   "setupStepHintSessionPasses": "Cartes de cours et abonnements vendus pour payer les séances.",
-  "setupStepTitleSessionRules": "Règles de réservation",
+  "setupStepTitleSessionRules": "Règles de réservation et d'annulation",
   "setupStepHintSessionRules": "Combien de temps à l'avance une séance ouvre, quand la réservation ferme et jusqu'à quand l'annulation est gratuite."
 }

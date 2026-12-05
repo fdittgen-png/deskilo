@@ -1,6 +1,6 @@
 # #4423 -- literal row-key subscripts per file outside data/ and domain/*from_json*.
 # Only falls: test/lint/row_key_budget_test.dart explains and records.
-# total 1580 in 269 files
+# total 1502 in 243 files
 6 lib/app/desk_calendar/desk_calendar.dart
 8 lib/app/entry_intents.dart
 1 lib/app/resume_places.dart
@@ -9,13 +9,12 @@
 3 lib/app/routes/directory_routes.dart
 2 lib/app/routes/help_routes.dart
 2 lib/app/routes/mcp_routes.dart
-3 lib/app/routes/me_adapters.dart
-10 lib/app/routes/me_routes.dart
+2 lib/app/routes/me_adapters.dart
+9 lib/app/routes/me_routes.dart
 1 lib/app/routes/members_routes.dart
 10 lib/app/routes/money_routes.dart
 2 lib/app/routes/profile_routes.dart
 5 lib/app/routes/reservations_routes.dart
-2 lib/app/routes/setup_pages.dart
 5 lib/app/routes/stock_routes.dart
 6 lib/app/routes/workspace_routes.dart
 1 lib/app/shell/chrome_role.dart
@@ -48,13 +47,9 @@
 1 lib/core/demo/demo_payment_approval.dart
 2 lib/core/demo/demo_reload_marker.dart
 1 lib/core/demo/demo_space_routing.dart
-1 lib/core/demo/seed/demo_book_period_seed.dart
 1 lib/core/demo/seed/demo_einvoice_seed.dart
-7 lib/core/demo/seed/demo_network_seed.dart
-1 lib/core/demo/seed/demo_newcomers_seed.dart
+2 lib/core/demo/seed/demo_network_seed.dart
 5 lib/core/demo/seed/demo_public_offer.dart
-1 lib/core/demo/seed/demo_second_space_seed.dart
-2 lib/core/demo/seed/demo_twin_seed.dart
 4 lib/core/diagnostics/support_evidence.dart
 4 lib/core/i18n/format_prefs.dart
 1 lib/core/instance/app_url_setting.dart
@@ -64,14 +59,12 @@
 8 lib/core/instance/instance_bundle.dart
 1 lib/core/instance/instance_bundle_asset.dart
 1 lib/core/instance/instance_doctor.dart
-2 lib/core/instance/instance_network.dart
 3 lib/core/instance/instance_readiness.dart
 7 lib/core/instance/instance_security_checks.dart
 18 lib/core/instance/management_api.dart
 24 lib/core/instance/mcp_auth_checks.dart
 16 lib/core/instance/mcp_pilot.dart
 34 lib/core/instance/mcp_readiness_checks.dart
-2 lib/core/mcp/mcp_operations.dart
 1 lib/core/navigation/list_detail_route.dart
 12 lib/core/public_network/public_network_negotiator.dart
 8 lib/core/push/notification_reference.dart
@@ -79,7 +72,6 @@
 1 lib/core/realtime/realtime_sync.dart
 1 lib/core/roles/audience_roles.dart
 12 lib/core/storage/space_prefs_store.dart
-5 lib/core/webmcp/webmcp_context_web.dart
 1 lib/core/webmcp/webmcp_registry.dart
 5 lib/features/calendar/domain/calendar_repository.dart
 2 lib/features/calendar/providers/calendar_view_request.dart
@@ -97,7 +89,6 @@
 4 lib/features/events/presentation/event_stock_low_line.dart
 2 lib/features/events/presentation/screens/events_screen.dart
 1 lib/features/events/presentation/widgets/event_validation_trail.dart
-3 lib/features/events/providers/realtime_invalidations.dart
 2 lib/features/mcp/domain/action_confirmation.dart
 29 lib/features/mcp/presentation/mcp_confirmation_screen.dart
 13 lib/features/mcp/presentation/mcp_setup_change_text.dart
@@ -106,7 +97,6 @@
 4 lib/features/me/domain/visibility.dart
 2 lib/features/me/domain/workspace_export.dart
 7 lib/features/members/presentation/widgets/privacy_admin_sheets.dart
-1 lib/features/members/providers/realtime_invalidations.dart
 4 lib/features/money/domain/accounting_sign_in_return.dart
 1 lib/features/money/domain/bank/bank_match.dart
 2 lib/features/money/domain/bill_pdf.dart
@@ -119,7 +109,6 @@
 30 lib/features/money/domain/expense_schedule.dart
 2 lib/features/money/domain/finance_invoice.dart
 1 lib/features/money/domain/fr_ereporting_supply.dart
-9 lib/features/money/domain/gobd_tables.dart
 6 lib/features/money/domain/invoice_issue_draft.dart
 6 lib/features/money/domain/invoice_line_text.dart
 7 lib/features/money/domain/invoice_original.dart
@@ -139,8 +128,6 @@
 6 lib/features/money/presentation/engagements/direct_engagement_sheet.dart
 1 lib/features/money/presentation/invoice_einvoice_actions.dart
 4 lib/features/money/presentation/invoice_journey.dart
-1 lib/features/money/presentation/report_design_actions.dart
-1 lib/features/money/presentation/report_layout_design_actions.dart
 8 lib/features/money/presentation/screens/einvoice_config_screen.dart
 6 lib/features/money/presentation/screens/guest_passes_screen.dart
 6 lib/features/money/presentation/settlement_texts.dart
@@ -153,12 +140,10 @@
 1 lib/features/money/presentation/vat_register_actions.dart
 6 lib/features/money/presentation/widgets/accounting_connection_dialogs.dart
 10 lib/features/money/presentation/widgets/accounting_token_dialog.dart
-1 lib/features/money/presentation/widgets/asset_valuation_dialogs.dart
 11 lib/features/money/presentation/widgets/bank_csv_mapping_sheet.dart
 2 lib/features/money/presentation/widgets/bill_view.dart
 9 lib/features/money/presentation/widgets/billing_customer_sheet.dart
 1 lib/features/money/presentation/widgets/book_profile_sheet.dart
-1 lib/features/money/presentation/widgets/einvoice_inbox_section.dart
 8 lib/features/money/presentation/widgets/expense_sheet.dart
 8 lib/features/money/presentation/widgets/purchase_order_form.dart
 6 lib/features/money/presentation/widgets/purchase_order_mail_sheet.dart
@@ -177,11 +162,9 @@
 1 lib/features/money/presentation/widgets/tax_reference_sales_fields.dart
 13 lib/features/money/presentation/widgets/tax_reference_sheets.dart
 5 lib/features/money/presentation/widgets/wizard_steps_payments.dart
-5 lib/features/money/providers/realtime_invalidations.dart
 1 lib/features/plan/domain/floor_plan_repository.dart
-1 lib/features/plan/providers/realtime_invalidations.dart
 17 lib/features/profile/domain/profile.dart
-3 lib/features/profile/domain/profile_projection.dart
+2 lib/features/profile/domain/profile_projection.dart
 4 lib/features/reservations/domain/booking_intent.dart
 2 lib/features/reservations/domain/reservation_refusal.dart
 3 lib/features/reservations/domain/space_code.dart
@@ -217,22 +200,17 @@
 3 lib/features/workspace/application/template_sheets.dart
 7 lib/features/workspace/domain/bi_query.dart
 1 lib/features/workspace/domain/bi_report_pdf.dart
-1 lib/features/workspace/domain/bi_result.dart
 10 lib/features/workspace/domain/bi_saved_view.dart
 6 lib/features/workspace/domain/configuration_refusal.dart
 17 lib/features/workspace/domain/conversation.dart
 11 lib/features/workspace/domain/deployment.dart
 7 lib/features/workspace/domain/feature_assessment_evidence.dart
-3 lib/features/workspace/domain/feature_assessment_operations.dart
 6 lib/features/workspace/domain/feature_registry_sql.dart
 4 lib/features/workspace/domain/holiday_import.dart
 6 lib/features/workspace/domain/instance_responsibles.dart
 1 lib/features/workspace/domain/invitation_answer.dart
 7 lib/features/workspace/domain/invite_uri.dart
-28 lib/features/workspace/domain/kpi_contract.dart
-1 lib/features/workspace/domain/kpi_costs.dart
-1 lib/features/workspace/domain/kpi_overview.dart
-1 lib/features/workspace/domain/kpi_purchases.dart
+27 lib/features/workspace/domain/kpi_contract.dart
 9 lib/features/workspace/domain/local_setup.dart
 2 lib/features/workspace/domain/managed_access.dart
 9 lib/features/workspace/domain/member_badge.dart
@@ -243,10 +221,8 @@
 9 lib/features/workspace/domain/public_holidays.dart
 1 lib/features/workspace/domain/role_assignment.dart
 3 lib/features/workspace/domain/sample_data.dart
-10 lib/features/workspace/domain/setup_steps.dart
 13 lib/features/workspace/domain/site.dart
 1 lib/features/workspace/domain/template_feature_profile.dart
-1 lib/features/workspace/domain/template_field_registry.dart
 6 lib/features/workspace/domain/template_inspection.dart
 4 lib/features/workspace/domain/template_preview.dart
 1 lib/features/workspace/domain/template_search_page.dart
@@ -256,11 +232,10 @@
 7 lib/features/workspace/domain/workspace_field_answer.dart
 10 lib/features/workspace/domain/workspace_overview.dart
 12 lib/features/workspace/domain/workspace_readiness.dart
-21 lib/features/workspace/domain/workspace_template.dart
+19 lib/features/workspace/domain/workspace_template.dart
 2 lib/features/workspace/domain/workspace_xml_configuration.dart
 3 lib/features/workspace/presentation/member_einvoice_address_tile.dart
 1 lib/features/workspace/presentation/screens/bi_screen.dart
-1 lib/features/workspace/presentation/screens/workspace_settings_restore.dart
 12 lib/features/workspace/presentation/widgets/add_house_form.dart
 2 lib/features/workspace/presentation/widgets/bi_print_layout_sheet.dart
 1 lib/features/workspace/presentation/widgets/bi_print_preview.dart
@@ -269,4 +244,3 @@
 1 lib/features/workspace/presentation/widgets/settings_editor.dart
 1 lib/features/workspace/presentation/widgets/setup_look_step.dart
 6 lib/features/workspace/presentation/widgets/workspace_fields_section.dart
-9 lib/features/workspace/providers/realtime_invalidations.dart
