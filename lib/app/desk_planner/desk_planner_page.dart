@@ -2,7 +2,8 @@
 //
 // #3636 (studio S7) -- the timetable planner at the desk: the week's sessions with the rooms or the practitioners as
 // columns and the hours down, read from the sessions the timetable made. The week and the columns are the address
-// (`/calendar?board=sessions&day=…&cols=…`); the keys T and ← → come from the registry the place calendar uses.
+// (`/calendar?board=sessions&day=…&cols=…`); the keys T and ← → come from the registry the place calendar uses, N plans a
+// new class. The week is edited into the business's draft (desk_planner_edits.dart) and published from the panel beside it.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -20,11 +21,17 @@ import '../../core/time/work_hours.dart';
 import '../../core/time/workspace_calendar.dart';
 import '../../core/ui/async_read_body.dart';
 import '../../core/ui/loading_view.dart';
+import '../../features/money/domain/service_item.dart';
+import '../../features/money/providers/money_providers.dart' show allServicesProvider;
+import '../../features/sessions/domain/session_change_set.dart';
 import '../../features/sessions/domain/session_plan.dart';
+import '../../features/sessions/providers/session_plan_providers.dart';
 import '../../features/sessions/providers/session_providers.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
 import '../desk_calendar/desk_calendar.dart' show DeskSpan, DeskView, deskSpanOf, shiftDeskAnchor;
 import 'desk_planner.dart';
+import 'desk_planner_draft.dart';
+import 'desk_planner_edits.dart';
 import 'desk_planner_grid.dart';
 
 /// The key of the column source choice (rooms, practitioners).
@@ -54,6 +61,7 @@ class DeskPlannerPage extends ConsumerWidget {
         AppShortcutId.today: () => go(address.copyWith(day: today)),
         AppShortcutId.previousPeriod: () => go(address.copyWith(day: shift(-1))),
         AppShortcutId.nextPeriod: () => go(address.copyWith(day: shift(1))),
+        AppShortcutId.newRecord: () => PlannerEdits.newEntry(context, ref, workspaceId),
       },
       child: Scaffold(
         body: Column(
@@ -155,9 +163,27 @@ class _Week extends ConsumerWidget {
     final practitioners = ref.watch(sessionPractitionersProvider(workspaceId));
     // the default hours draw the week until the business's own are read; the axis widens to hold every session
     final hours = ref.watch(workHoursProvider).value ?? WorkHours.defaults; // empty-ok: default hours, not an empty list
+    final entries = ref.watch(sessionTimetableProvider(workspaceId));
+    final draft = ref.watch(sessionPlanDraftProvider(workspaceId));
+    final services = ref.watch(allServicesProvider);
     return switch ((week, rooms, practitioners)) {
       (AsyncData(value: final sessions), AsyncData(value: final rooms), AsyncData(value: final practitioners)) =>
-        _loaded(context, span, sessions, rooms, practitioners, hours),
+        _loaded(
+          context,
+          ref,
+          span,
+          sessions,
+          rooms,
+          practitioners,
+          hours,
+          (
+            // the timetable and the draft read for editing: until they are, the week is read only
+            entries: {for (final e in entries.value ?? const <TimetableEntry>[]) e.id: e}, // empty-ok: read only until read
+            draft: draft.value,
+            ready: entries.hasValue && draft.hasValue,
+            services: {for (final s in services.value ?? const <ServiceItem>[]) s.id: s.name}, // empty-ok: a name shows once read
+          ),
+        ),
       (AsyncError(:final error), _, _) || (_, AsyncError(:final error), _) || (_, _, AsyncError(:final error)) =>
         ReadFailureBanner(
           error: error,
@@ -172,11 +198,13 @@ class _Week extends ConsumerWidget {
 
   Widget _loaded(
     BuildContext context,
+    WidgetRef ref,
     DeskSpan span,
     List<PlannedSession> sessions,
     List<SessionRoom> rooms,
     List<SessionPractitioner> practitioners,
     WorkHours hours,
+    _Editing editing,
   ) {
     final columns = planColumnsOf(address.columns, rooms: rooms, practitioners: practitioners, sessions: sessions);
     if (columns.isEmpty) {
@@ -208,20 +236,94 @@ class _Week extends ConsumerWidget {
     final roomNames = {for (final r in rooms) r.id: r.name};
     final practitionerNames = {for (final p in practitioners) p.id: p.displayName};
     final online = context.l10n.sessionPlannerOnline;
-    return DeskPlannerGrid(
+    int minuteOf(DateTime instant) {
+      final wall = calendar.wall(instant);
+      return wall.hour * Duration.minutesPerHour + wall.minute;
+    }
+
+    final source = address.columns;
+    final grid = DeskPlannerGrid(
       days: days,
       axes: axes,
       columns: columns,
-      source: address.columns,
+      source: source,
       sessions: sessions,
       dayOf: calendar.dateOf,
-      otherName: (s) => switch (address.columns) {
+      otherName: (s) => switch (source) {
         PlanColumnSource.rooms => practitionerNames[s.practitionerId] ?? '',
         PlanColumnSource.practitioners => s.roomId == null ? online : roomNames[s.roomId] ?? '',
       },
+      actions: !editing.ready
+          ? null
+          : PlannerActions(
+              onFreeTap: (day, column, at) => PlannerEdits.newEntry(
+                context,
+                ref,
+                workspaceId,
+                day: day,
+                minute: minuteOf(at),
+                roomId: source == PlanColumnSource.rooms ? column.id : null,
+                practitionerId: source == PlanColumnSource.practitioners ? column.id : null,
+              ),
+              onSessionTap: (s) async {
+                if (editing.entries[s.entryId] case final entry?) {
+                  await PlannerEdits.session(
+                    context,
+                    ref,
+                    workspaceId,
+                    session: s,
+                    entry: entry,
+                    days: days,
+                    sessionDay: calendar.dateOf(s.startsAt),
+                    sessionMinute: minuteOf(s.startsAt),
+                    rooms: rooms,
+                    practitioners: practitioners,
+                  );
+                }
+              },
+              onDrop: (s, day, column, at) async {
+                if (editing.entries[s.entryId] case final entry?) {
+                  await PlannerEdits.drop(
+                    context,
+                    ref,
+                    workspaceId,
+                    session: s,
+                    entry: entry,
+                    day: day,
+                    minute: minuteOf(at),
+                    column: column,
+                    source: source,
+                    sessionMinute: minuteOf(s.startsAt),
+                    sessionDay: calendar.dateOf(s.startsAt),
+                  );
+                }
+              },
+            ),
+    );
+    if (!editing.ready) return grid;
+    final words = PlanChangeWords(
+      l10n: context.l10n,
+      format: appFormatOf(context),
+      services: editing.services,
+      entries: editing.entries,
+    );
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Expanded(child: grid),
+        PlannerDraftPanel(workspaceId: workspaceId, draft: editing.draft, words: words),
+      ],
     );
   }
 }
+
+/// What editing the week reads beside it: the timetable's entries by id, the business's draft, the service names.
+typedef _Editing = ({
+  Map<String, TimetableEntry> entries,
+  SessionChangeSet? draft,
+  bool ready,
+  Map<String, String> services,
+});
 
 /// The places-or-sessions switch at the head of either board, when the business has both.
 class CalendarBoardSwitch extends StatelessWidget {

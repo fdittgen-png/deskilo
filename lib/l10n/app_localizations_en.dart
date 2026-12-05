@@ -35109,14 +35109,120 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionNameRequired => 'Give it a name.';
 
   @override
+  String get sessionPlannerAddToDraft => 'Add to the draft';
+
+  @override
+  String get sessionPlannerBackToDraft => 'Back to the draft';
+
+  @override
+  String get sessionPlannerCancelDate => 'Cancel this date';
+
+  @override
   String get sessionPlannerCancelled => 'Cancelled';
+
+  @override
+  String sessionPlannerChangeCancelled(String service, String date) {
+    return '$service of $date: cancelled';
+  }
+
+  @override
+  String sessionPlannerChangeEntry(String service, String day, String time) {
+    return 'Changed: $service, $day $time';
+  }
+
+  @override
+  String sessionPlannerChangeMoved(
+    String service,
+    String date,
+    String day,
+    String time,
+  ) {
+    return '$service of $date: to $day $time';
+  }
+
+  @override
+  String sessionPlannerChangeNew(String service, String day, String time) {
+    return 'New: $service, $day $time';
+  }
+
+  @override
+  String sessionPlannerChangeRestaffed(String service, String date) {
+    return '$service of $date: another room or practitioner';
+  }
+
+  @override
+  String sessionPlannerChangeRestored(String service, String date) {
+    return '$service of $date: as on the timetable';
+  }
+
+  @override
+  String sessionPlannerConflictChange(int position, String what) {
+    return 'Change $position: $what';
+  }
+
+  @override
+  String get sessionPlannerConflictNothing =>
+      'Nothing of the draft was applied; it is kept as it was.';
+
+  @override
+  String get sessionPlannerConflictTitle => 'The draft was not published';
+
+  @override
+  String get sessionPlannerDiscard => 'Discard the draft';
+
+  @override
+  String sessionPlannerDraftCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count changes to publish',
+      one: '1 change to publish',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionPlannerDraftEmpty =>
+      'Nothing planned yet. Click a free time, drag a class or press N.';
+
+  @override
+  String get sessionPlannerDraftTitle => 'Draft';
 
   @override
   String get sessionPlannerEmpty =>
       'No rooms or practitioners to plan with yet.';
 
   @override
+  String get sessionPlannerNew => 'New class';
+
+  @override
   String get sessionPlannerOnline => 'Online';
+
+  @override
+  String get sessionPlannerPublish => 'Publish';
+
+  @override
+  String get sessionPlannerPublishLost =>
+      'No answer came back. Publish again: nothing is applied twice.';
+
+  @override
+  String sessionPlannerPublished(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count changes published',
+      one: '1 change published',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionPlannerRemoveChange => 'Remove this change';
+
+  @override
+  String sessionPlannerSessionTitle(String service, String date) {
+    return '$service on $date';
+  }
 
   @override
   String get sessionPlannerTitle => 'Week planner';

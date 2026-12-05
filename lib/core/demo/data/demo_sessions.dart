@@ -12,6 +12,7 @@
 // the first person waiting, a cancellation after the deadline marked late, and the same request answering the same
 // booking. Whoever reads their bookings the first time finds each state once: booked, waiting, a place given to them
 // from the list, cancelled in time and cancelled late.
+import 'package:deskilo/features/sessions/providers/session_plan_providers.dart';
 import 'package:deskilo/features/sessions/providers/session_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart' show Ref;
 import 'package:flutter_riverpod/misc.dart' show Override;
@@ -60,6 +61,10 @@ List<Override> demoSessionOverrides(
     (ref) => TimetableSessionPlan(
       timetable: ref.watch(sessionTimetableRepositoryProvider),
       location: () => workspaceLocationOf(zone(ref) ?? 'UTC'),
+      dateChanges: switch (ref.watch(sessionTimetableRepositoryProvider)) {
+        final InMemorySessionTimetable t => t.dateChangesOf,
+        _ => null,
+      },
       serviceName: (ws, id) async =>
           (await money(ref).commercialTerms.fetchServices(ws, includeInactive: true))
               .where((s) => s.id == id)
@@ -67,6 +72,13 @@ List<Override> demoSessionOverrides(
               ?.name ??
           '',
     ),
+  ),
+  // #3636 -- the planner's drafts, published onto the Demo's timetable
+  sessionChangeSetPortProvider.overrideWith(
+    (ref) => switch (ref.watch(sessionTimetableRepositoryProvider)) {
+      final InMemorySessionTimetable t => InMemorySessionChangeSets(t),
+      _ => throw StateError('the Demo keeps its timetable in memory'),
+    },
   ),
   // #3633 -- what each person holds in the reference business
   sessionHoldingsPortProvider.overrideWith((ref) {

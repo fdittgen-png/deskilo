@@ -35522,14 +35522,120 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sessionNameRequired => 'Donnez-lui un nom.';
 
   @override
+  String get sessionPlannerAddToDraft => 'Ajouter au brouillon';
+
+  @override
+  String get sessionPlannerBackToDraft => 'Retour au brouillon';
+
+  @override
+  String get sessionPlannerCancelDate => 'Annuler cette date';
+
+  @override
   String get sessionPlannerCancelled => 'Annulée';
+
+  @override
+  String sessionPlannerChangeCancelled(String service, String date) {
+    return '$service du $date : annulé';
+  }
+
+  @override
+  String sessionPlannerChangeEntry(String service, String day, String time) {
+    return 'Modifié : $service, $day $time';
+  }
+
+  @override
+  String sessionPlannerChangeMoved(
+    String service,
+    String date,
+    String day,
+    String time,
+  ) {
+    return '$service du $date : au $day $time';
+  }
+
+  @override
+  String sessionPlannerChangeNew(String service, String day, String time) {
+    return 'Nouveau : $service, $day $time';
+  }
+
+  @override
+  String sessionPlannerChangeRestaffed(String service, String date) {
+    return '$service du $date : une autre salle ou un autre intervenant';
+  }
+
+  @override
+  String sessionPlannerChangeRestored(String service, String date) {
+    return '$service du $date : comme au planning';
+  }
+
+  @override
+  String sessionPlannerConflictChange(int position, String what) {
+    return 'Modification $position : $what';
+  }
+
+  @override
+  String get sessionPlannerConflictNothing =>
+      'Rien du brouillon n\'a été appliqué ; il est conservé tel quel.';
+
+  @override
+  String get sessionPlannerConflictTitle => 'Le brouillon n\'a pas été publié';
+
+  @override
+  String get sessionPlannerDiscard => 'Abandonner le brouillon';
+
+  @override
+  String sessionPlannerDraftCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count modifications à publier',
+      one: '1 modification à publier',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionPlannerDraftEmpty =>
+      'Rien de prévu pour l’instant. Cliquez sur un créneau libre, déplacez un cours ou appuyez sur N.';
+
+  @override
+  String get sessionPlannerDraftTitle => 'Brouillon';
 
   @override
   String get sessionPlannerEmpty =>
       'Aucune salle ni aucun intervenant pour planifier pour l\'instant.';
 
   @override
+  String get sessionPlannerNew => 'Nouveau cours';
+
+  @override
   String get sessionPlannerOnline => 'En ligne';
+
+  @override
+  String get sessionPlannerPublish => 'Publier';
+
+  @override
+  String get sessionPlannerPublishLost =>
+      'Aucune réponse n\'est revenue. Publiez à nouveau : rien n\'est appliqué deux fois.';
+
+  @override
+  String sessionPlannerPublished(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count modifications publiées',
+      one: '1 modification publiée',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionPlannerRemoveChange => 'Retirer cette modification';
+
+  @override
+  String sessionPlannerSessionTitle(String service, String date) {
+    return '$service le $date';
+  }
 
   @override
   String get sessionPlannerTitle => 'Planning de la semaine';

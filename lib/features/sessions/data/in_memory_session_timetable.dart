@@ -2,12 +2,14 @@
 //
 // #3631 (studio S2) -- the timetable kept in memory (the Demo's, and the tests'): entries and their revision, under the
 // rules the server applies (1074) that a fake can hold -- a change from an old revision is refused (DKO05), the bounds of
-// the table are checked; the sessions it would make are counted with the same walk the form previews.
+// the table are checked; the sessions it would make are counted with the same walk the form previews. #3636 -- and the
+// dates of an entry moved, restaffed or cancelled (session_exception_save), each raising the entry's revision.
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 import 'package:timezone/timezone.dart' as tz;
 
 import '../../../core/codes/dk_code.dart';
 import '../../../core/codes/pg_code.dart';
+import '../domain/session_change_set.dart';
 import '../domain/session_timetable.dart';
 
 class InMemorySessionTimetable implements SessionTimetableRepository {
@@ -29,6 +31,9 @@ class InMemorySessionTimetable implements SessionTimetableRepository {
   final int productWeeksAhead;
   final Map<String, List<TimetableEntry>> _entries;
   final Map<String, int> _weeks = {};
+
+  /// What becomes of a date of an entry, by entry id and recurrence date.
+  final Map<String, Map<DateTime, DateChange>> _dates = {};
   int _next = 0;
 
   PostgrestException _check(String what) => PostgrestException(
@@ -114,4 +119,57 @@ class InMemorySessionTimetable implements SessionTimetableRepository {
     if (weeks < 1 || weeks > 52) throw _check('generate_weeks_ahead');
     _weeks[workspaceId] = weeks;
   }
+
+  /// The dates of [entryId] that changed, by recurrence date.
+  Map<DateTime, DateChange> dateChangesOf(String entryId) => {...?_dates[entryId]};
+
+  /// One date of [entryId] changed ([change]) or given back ([change] null), from [expectedRevision]; the entry's
+  /// revision rises (session_exception_save).
+  Future<int> saveDate(
+    String workspaceId,
+    String entryId, {
+    required int expectedRevision,
+    required DateTime recurrenceDate,
+    required DateChange? change,
+  }) async {
+    final all = _entries[workspaceId] ?? const <TimetableEntry>[];
+    final at = all.indexWhere((e) => e.id == entryId);
+    if (at < 0) {
+      throw const PostgrestException(message: 'no such timetable entry', code: DkCode.dko01, details: 'entry_unknown');
+    }
+    final entry = all[at];
+    if (entry.revision != expectedRevision) {
+      throw PostgrestException(message: 'the entry changed', code: DkCode.dko05, details: '${entry.revision}');
+    }
+    if (recurrenceDate.weekday != entry.weekday) {
+      throw const PostgrestException(message: 'the entry has no session that day', code: DkCode.dko01, details: 'not_a_recurrence');
+    }
+    final dates = _dates.putIfAbsent(entryId, () => {});
+    if (change == null) {
+      dates.remove(recurrenceDate);
+    } else {
+      dates[recurrenceDate] = change;
+    }
+    all[at] = _withRevision(entry, entry.revision + 1);
+    return entry.revision + 1;
+  }
 }
+
+TimetableEntry _withRevision(TimetableEntry e, int revision) => TimetableEntry(
+  id: e.id,
+  serviceId: e.serviceId,
+  practitionerId: e.practitionerId,
+  roomId: e.roomId,
+  courseSeriesId: e.courseSeriesId,
+  weekday: e.weekday,
+  startMinute: e.startMinute,
+  durationMinutes: e.durationMinutes,
+  bufferBeforeMinutes: e.bufferBeforeMinutes,
+  bufferAfterMinutes: e.bufferAfterMinutes,
+  capacity: e.capacity,
+  validFrom: e.validFrom,
+  validUntil: e.validUntil,
+  dstPolicy: e.dstPolicy,
+  retired: e.retired,
+  revision: revision,
+);

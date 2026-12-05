@@ -2,8 +2,9 @@
 //
 // #3636 (studio S7) -- the planner's week: the days across, within each day a column per room or practitioner, the hours
 // down. A position down a day is elapsed time on that day's axis (DayAxis), so the day the clocks change keeps its
-// missing or repeated hour, marked on its own lines. Read only: a click, a drag and the keys that change a session come
-// with the change set.
+// missing or repeated hour, marked on its own lines. With [PlannerActions] the week is edited: a click on a free time,
+// a session tapped (or reached with Tab and opened with Enter), a session dragged to another day, hour or column -- each
+// handed to the page, which makes the one change the draft takes.
 import 'package:flutter/material.dart';
 
 import '../../core/i18n/app_format.dart';
@@ -21,6 +22,15 @@ Key _sessionKey(String id) => ValueKey('planner-session-$id');
 /// The key of a day's header.
 Key _dayKey(DateTime day) => ValueKey('planner-day-${day.year}-${day.month}-${day.day}');
 
+/// What the page does with a click, a tap and a drop; the instants are where on the day's axis they fell.
+class PlannerActions {
+  const PlannerActions({required this.onFreeTap, required this.onSessionTap, required this.onDrop});
+
+  final void Function(DateTime day, PlanColumn column, DateTime at) onFreeTap;
+  final void Function(PlannedSession session) onSessionTap;
+  final void Function(PlannedSession session, DateTime day, PlanColumn column, DateTime at) onDrop;
+}
+
 /// The grid's measures: fits of content, never postures of the window.
 abstract final class _Metrics {
   // content-fit: the hour labels of the ruler
@@ -32,6 +42,8 @@ abstract final class _Metrics {
   static const double minColumn = 96;
   // content-fit: an hour holds a block of 45 minutes with two lines
   static const double pixelsPerMinute = 1;
+  // content-fit: a click or a drop lands on the quarter hour
+  static const int snapMinutes = 15;
 }
 
 class DeskPlannerGrid extends StatelessWidget {
@@ -43,6 +55,7 @@ class DeskPlannerGrid extends StatelessWidget {
     required this.sessions,
     required this.dayOf,
     required this.otherName,
+    this.actions,
     super.key,
   });
 
@@ -58,6 +71,9 @@ class DeskPlannerGrid extends StatelessWidget {
 
   /// The name a block shows under its class: the practitioner by room, the room by practitioner.
   final String Function(PlannedSession session) otherName;
+
+  /// null: the week is read only.
+  final PlannerActions? actions;
 
   @override
   Widget build(BuildContext context) {
@@ -85,6 +101,8 @@ class DeskPlannerGrid extends StatelessWidget {
                           _Ruler(axis: axes.first, height: height),
                           for (final (i, day) in days.indexed)
                             _Day(
+                              day: day,
+                              actions: actions,
                               axis: axes[i],
                               columns: columns,
                               source: source,
@@ -212,6 +230,8 @@ class _Ruler extends StatelessWidget {
 
 class _Day extends StatelessWidget {
   const _Day({
+    required this.day,
+    required this.actions,
     required this.axis,
     required this.columns,
     required this.source,
@@ -221,6 +241,8 @@ class _Day extends StatelessWidget {
     required this.otherName,
   });
 
+  final DateTime day;
+  final PlannerActions? actions;
   final DayAxis axis;
   final List<PlanColumn> columns;
   final PlanColumnSource source;
@@ -229,8 +251,39 @@ class _Day extends StatelessWidget {
   final double height;
   final String Function(PlannedSession session) otherName;
 
+  /// The column and the instant a point of this day falls on, on the quarter hour.
+  (PlanColumn, DateTime)? _at(Offset local) {
+    if (columns.isEmpty) return null;
+    final at = (local.dx / column).floor().clamp(0, columns.length - 1);
+    final elapsed = (local.dy / _Metrics.pixelsPerMinute).clamp(0, axis.minutes - _Metrics.snapMinutes).toDouble();
+    final snapped = (elapsed / _Metrics.snapMinutes).round() * _Metrics.snapMinutes;
+    return (columns[at], axis.instantAt(snapped));
+  }
+
   @override
   Widget build(BuildContext context) {
+    final actions = this.actions;
+    final grid = _grid(context);
+    if (actions == null) return grid;
+    return DragTarget<PlannedSession>(
+      onAcceptWithDetails: (details) {
+        final box = context.findRenderObject() as RenderBox?;
+        if (box == null) return;
+        if (_at(box.globalToLocal(details.offset)) case (final c, final at)) {
+          actions.onDrop(details.data, day, c, at);
+        }
+      },
+      builder: (context, candidates, _) => GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTapUp: (details) {
+          if (_at(details.localPosition) case (final c, final at)) actions.onFreeTap(day, c, at);
+        },
+        child: grid,
+      ),
+    );
+  }
+
+  Widget _grid(BuildContext context) {
     final theme = Theme.of(context);
     final format = appFormatOf(context);
     final l10n = context.l10n;
@@ -263,7 +316,13 @@ class _Day extends StatelessWidget {
                 width: column - AppSpacing.xs,
                 height: ((axis.offsetOf(s.endsAt) - axis.offsetOf(s.startsAt)) * _Metrics.pixelsPerMinute)
                     .clamp(AppSpacing.lg, height),
-                child: _Block(session: s, other: otherName(s), format: format),
+                child: _Movable(
+                  session: s,
+                  actions: actions,
+                  size: Size(column - AppSpacing.xs, ((axis.offsetOf(s.endsAt) - axis.offsetOf(s.startsAt)) * _Metrics.pixelsPerMinute)
+                      .clamp(AppSpacing.lg, height)),
+                  child: _Block(session: s, other: otherName(s), format: format),
+                ),
               ),
         ],
       ),
@@ -314,6 +373,33 @@ class _Block extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// A session that can be opened (a tap, or Enter once reached with Tab) and dragged: only one the timetable made, still
+/// running; any other is shown as it is.
+class _Movable extends StatelessWidget {
+  const _Movable({required this.session, required this.actions, required this.size, required this.child});
+
+  final PlannedSession session;
+  final PlannerActions? actions;
+  final Size size;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final actions = this.actions;
+    if (actions == null || session.entryId == null || session.state.isOff) return child;
+    final open = InkWell(onTap: () => actions.onSessionTap(session), child: child);
+    return Draggable<PlannedSession>(
+      data: session,
+      feedback: Material(
+        color: Colors.transparent,
+        child: SizedBox.fromSize(size: size, child: Opacity(opacity: 0.8, child: child)),
+      ),
+      childWhenDragging: Opacity(opacity: 0.3, child: child),
+      child: open,
     );
   }
 }

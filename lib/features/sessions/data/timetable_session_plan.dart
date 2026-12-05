@@ -2,9 +2,10 @@
 //
 // #3636 (studio S7) -- the planner's week made from a timetable kept in memory (the Demo's, and the tests'): the sessions
 // its entries make, walked as the server makes them (occurrencesOf, as session_generate in 1074), so the planner, the
-// timetable's preview and the classes agree on one week.
+// timetable's preview and the classes agree on one week; a date moved, restaffed or cancelled is drawn as it was changed.
 import 'package:timezone/timezone.dart' as tz;
 
+import '../domain/session_change_set.dart';
 import '../domain/session_plan.dart';
 import '../domain/session_timetable.dart';
 
@@ -14,11 +15,15 @@ class TimetableSessionPlan implements SessionPlanReader {
     required this.timetable,
     required this.location,
     required this.serviceName,
+    this.dateChanges,
   });
 
   final SessionTimetableRepository timetable;
   final tz.Location Function() location;
   final Future<String> Function(String workspaceId, String serviceId) serviceName;
+
+  /// What became of the dates of an entry, by recurrence date (the timetable's exceptions).
+  final Map<DateTime, DateChange> Function(String entryId)? dateChanges;
 
   @override
   Future<List<PlannedSession>> sessions(String workspaceId, {required DateTime from, required DateTime to}) async {
@@ -35,18 +40,51 @@ class TimetableSessionPlan implements SessionPlanReader {
     for (final entry in await timetable.entries(workspaceId)) {
       if (entry.retired) continue;
       final name = names[entry.serviceId] ??= await serviceName(workspaceId, entry.serviceId);
-      for (final o in occurrencesOf(entry.draft, location: zone, from: first, until: last)) {
-        if (o.startsAt.isBefore(from) || !o.startsAt.isBefore(to)) continue;
+      final changed = dateChanges?.call(entry.id) ?? const <DateTime, DateChange>{};
+      // a week earlier and later too: a date moved into this week from another one
+      final walked = occurrencesOf(
+        entry.draft,
+        location: zone,
+        from: first.subtract(const Duration(days: 7)),
+        until: last.add(const Duration(days: 7)),
+      );
+      for (final o in walked) {
+        var startsAt = o.startsAt;
+        var practitionerId = entry.practitionerId;
+        var roomId = entry.roomId;
+        switch (changed[o.recurrenceDate]) {
+          case DateCancelled():
+            continue;
+          case DateMoved(:final date, :final startMinute, practitionerId: final p, roomId: final r):
+            startsAt = tz.TZDateTime(
+              zone,
+              date.year,
+              date.month,
+              date.day,
+              startMinute ~/ Duration.minutesPerHour,
+              startMinute % Duration.minutesPerHour,
+            ).toUtc();
+            practitionerId = p ?? practitionerId;
+            roomId = r ?? roomId;
+          case DateRestaffed(practitionerId: final p, roomId: final r):
+            practitionerId = p ?? practitionerId;
+            roomId = r ?? roomId;
+          case null:
+            break;
+        }
+        if (startsAt.isBefore(from) || !startsAt.isBefore(to)) continue;
         out.add(
           PlannedSession(
             id: '${entry.id}@${o.recurrenceDate.toIso8601String().substring(0, 10)}',
             serviceId: entry.serviceId,
             serviceName: name,
-            practitionerId: entry.practitionerId,
-            roomId: entry.roomId,
-            startsAt: o.startsAt,
-            endsAt: o.endsAt,
+            practitionerId: practitionerId,
+            roomId: roomId,
+            startsAt: startsAt,
+            endsAt: startsAt.add(Duration(minutes: entry.durationMinutes)),
             capacity: entry.capacity,
+            entryId: entry.id,
+            recurrenceDate: o.recurrenceDate,
           ),
         );
       }
