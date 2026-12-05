@@ -9,6 +9,7 @@ import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/l10n/lexicon.dart';
 import '../../../core/text/collation.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/form_choice_controls.dart';
@@ -110,7 +111,7 @@ class _WhoAndWhere extends ConsumerWidget {
       children: [
         _ChipGroup(
           key: const ValueKey('session-timetable-service-group'),
-          title: l10n.sessionTimetableService,
+          title: lexiconText(context, key: 'sessionTimetableService', fallback: l10n.sessionTimetableService),
           fieldKey: 'service',
           choices: {for (final s in services) s.id: s.name},
           selected: draft.serviceId,
@@ -120,7 +121,7 @@ class _WhoAndWhere extends ConsumerWidget {
         const FormGap(),
         _ChipGroup(
           key: const ValueKey('session-timetable-practitioner-group'),
-          title: l10n.sessionTimetablePractitioner,
+          title: lexiconText(context, key: 'sessionTimetablePractitioner', fallback: l10n.sessionTimetablePractitioner),
           fieldKey: 'practitioner',
           choices: {
             for (final p in practitioners)

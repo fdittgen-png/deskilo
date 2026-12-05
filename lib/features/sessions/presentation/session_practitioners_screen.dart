@@ -13,6 +13,7 @@ import '../../../core/help/help_dot.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/i18n/week_start.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/l10n/lexicon.dart';
 import '../../../core/text/collation.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/time/work_hours.dart';
@@ -40,7 +41,9 @@ class SessionPractitionersScreen extends ConsumerWidget {
     final workspace = ref.watch(currentWorkspaceProvider).value;
     return Scaffold(
       appBar: AppBar(leading: PageBackButton.fallback(context),
-        title: PageTitle(l10n.sessionPractitionersTitle),
+        title: PageTitle(
+          lexiconText(context, key: 'sessionPractitionersTitle', fallback: l10n.sessionPractitionersTitle),
+        ),
         actions: [HelpDot(l10n.sessionPractitionersTitle, anchor: HelpAnchor.sessionPractitioners)],
       ),
       floatingActionButton: workspace == null

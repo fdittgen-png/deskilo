@@ -29327,6 +29327,38 @@
   "@levelSupplementLabel": {
     "description": "Shown as a text in report strings l10n (money), and 1 other place."
   },
+  "lexiconWordAppointment": "Appointment",
+  "@lexiconWordAppointment": {
+    "description": "#3641 the word a business kind gives its sessions"
+  },
+  "lexiconWordAppointments": "Appointments",
+  "@lexiconWordAppointments": {
+    "description": "#3641 the word a business kind gives its sessions"
+  },
+  "lexiconWordStylist": "Stylist",
+  "@lexiconWordStylist": {
+    "description": "#3641 the word a business kind gives its sessions"
+  },
+  "lexiconWordStylists": "Stylists",
+  "@lexiconWordStylists": {
+    "description": "#3641 the word a business kind gives its sessions"
+  },
+  "lexiconWordTeacher": "Teacher",
+  "@lexiconWordTeacher": {
+    "description": "#3641 the word a business kind gives its sessions"
+  },
+  "lexiconWordTeachers": "Teachers",
+  "@lexiconWordTeachers": {
+    "description": "#3641 the word a business kind gives its sessions"
+  },
+  "lexiconWordTherapist": "Therapist",
+  "@lexiconWordTherapist": {
+    "description": "#3641 the word a business kind gives its sessions"
+  },
+  "lexiconWordTherapists": "Therapists",
+  "@lexiconWordTherapists": {
+    "description": "#3641 the word a business kind gives its sessions"
+  },
   "libraryAppliedChanges": "{count, plural, one{1 change applied.} other{{count} changes applied.}}",
   "@libraryAppliedChanges": {
     "description": "Template apply preview (#1280): libraryAppliedChanges",
@@ -64128,6 +64160,10 @@
   "wordingSurfacePlan": "The space",
   "@wordingSurfacePlan": {
     "description": "#1277 the wording editor: surface name, what a space is made of"
+  },
+  "wordingSurfaceSessions": "Sessions",
+  "@wordingSurfaceSessions": {
+    "description": "#3641 the wording editor: the sessions surface"
   },
   "wordingTitle": "Wording",
   "@wordingTitle": {

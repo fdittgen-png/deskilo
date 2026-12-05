@@ -1,0 +1,12 @@
+{
+  "@@locale": "fr",
+  "lexiconWordAppointment": "Rendez-vous",
+  "lexiconWordAppointments": "Rendez-vous",
+  "lexiconWordTeacher": "Professeur",
+  "lexiconWordTeachers": "Professeurs",
+  "lexiconWordTherapist": "Thérapeute",
+  "lexiconWordTherapists": "Thérapeutes",
+  "lexiconWordStylist": "Coiffeur",
+  "lexiconWordStylists": "Coiffeurs",
+  "wordingSurfaceSessions": "Séances"
+}

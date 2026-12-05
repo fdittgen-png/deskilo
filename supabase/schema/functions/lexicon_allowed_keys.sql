@@ -29,6 +29,9 @@ AS $function$
     ('planBookForLabel','{}'::text[]),('planCheckInTitle','{}'::text[]),
     ('planCheckInButton','{}'::text[]),
     ('reserveMonthView','{}'::text[]),('reserveDayView','{}'::text[]),
-    ('reserveWeekView','{}'::text[]),('reserveFullDayChip','{}'::text[])
+    ('reserveWeekView','{}'::text[]),('reserveFullDayChip','{}'::text[]),
+    -- #3641: the sessions, what is given and who gives it
+    ('sessionBookingTitle','{}'::text[]),('sessionTimetableService','{}'::text[]),
+    ('sessionPractitionersTitle','{}'::text[]),('sessionTimetablePractitioner','{}'::text[])
   ) as t(key, placeholders);
 $function$

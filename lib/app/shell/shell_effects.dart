@@ -32,7 +32,9 @@ import '../../features/plan/providers/floor_plan_providers.dart';
 import '../../features/reservations/domain/check_in_reminders.dart';
 import '../../features/reservations/providers/reservation_providers.dart';
 import '../../features/workspace/domain/member_note.dart';
+import '../../features/workspace/presentation/kind_words.dart';
 import '../../features/workspace/providers/conversation_providers.dart';
+import '../../features/workspace/providers/my_business_kind_providers.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
 import '../../l10n/app_localizations.dart';
 import '../webmcp_confirmation_sheet.dart';
@@ -256,6 +258,11 @@ void _installWorkspaceAmbients(WidgetRef ref) {
   // reason: the legend, the shell destinations and the booking sheet
   // all render deep inside widgets that were never handed a `ref`.
   Lexicon.install(ref.watch(lexiconProvider).value);
+  // #3641 — and its kind's words for the sessions, under those overrides.
+  final kindOwner = ref.watch(currentWorkspaceProvider).value?.id;
+  Lexicon.installKindWords(
+    kindWordsOf(ref.watch(myBusinessKindsProvider).value?[kindOwner]),
+  );
 
   // #1077 — and the currency's GRAIN, for the same reason again: the
   // major-unit editor helpers are called from three dozen forms, and a

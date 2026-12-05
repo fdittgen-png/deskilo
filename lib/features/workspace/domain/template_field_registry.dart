@@ -129,7 +129,8 @@ const _templateLexiconTerms = ['legendFree', 'legendReserved', 'legendOccupied',
   'shellReserveButton', 'planReserveButton', 'levelReserveButton', 'planMorningChip',
   'planAfternoonChip', 'planFromLabel', 'planDurationLabel', 'planBookForLabel',
   'planCheckInTitle', 'planCheckInButton', 'reserveMonthView', 'reserveDayView',
-  'reserveWeekView', 'reserveFullDayChip'];
+  'reserveWeekView', 'reserveFullDayChip', 'sessionBookingTitle', 'sessionTimetableService',
+  'sessionPractitionersTitle', 'sessionTimetablePractitioner'];
 
 const _ownIdentity = "the source's own identity";
 const _people = 'names people, who do not exist where a template is applied';
