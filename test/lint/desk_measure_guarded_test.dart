@@ -30,6 +30,7 @@ const _notGuardedYet = <String, String>{
   '/money/payment-term-profiles': '#4522 a list and a sheet: its widget tests render it at phone and desk widths',
   '/money/service-categories': '#4529 a list and a sheet: its widget tests render it at phone and desk widths',
   '/sessions/rooms': '#3630 a list and a sheet: its widget tests render it at desk width, the practitioners at phone width; joins the guards with the sessions guard (S2)',
+  '/sessions/products': '#3633 a list and a sheet: session_products_screen_test renders it at desk width and on a phone; joins the guards with the sessions guard (S2)',
   '/sessions/practitioners': '#3630 a list and a sheet: its widget tests render it at phone width, the rooms at desk width; joins the guards with the sessions guard (S2)',
   '/opening-days': '#3631 the closure days of the availability page on their own: opening_days_screen_test renders them at phone and desk widths',
   '/sessions/timetable': '#3631 a list by day and a sheet: its widget tests render it at phone and desk widths; joins the guards with the sessions guard (S7)',

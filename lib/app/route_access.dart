@@ -107,6 +107,7 @@ const Map<String, Set<WorkspacePermission>> routePermissions = {
   '/sessions/rooms': {_P.manageServices}, // #3630
   '/sessions/practitioners': {_P.manageServices}, // #3630
   '/sessions/timetable': {_P.manageServices}, // #3631
+  '/sessions/products': {_P.manageServices}, // #3633
   '/money/accounting-export-profiles': {_P.workspaceSettings}, // #4532
   '/money/vat-filing-profiles': {_P.workspaceSettings}, // #4533
   '/money/payment-term-profiles': {_P.workspaceSettings}, // #4522

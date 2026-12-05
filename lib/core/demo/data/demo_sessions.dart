@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #3630, #3632 -- the Demo's sessions: the reference business's rooms and practitioners (a service is offered as a
-// session when the money fake's service says so), and its bookings, one book per business on the Demo's clock.
+// #3630, #3632, #3633 -- the Demo's sessions: the reference business's rooms and practitioners (a service is offered as a
+// session when the money fake's service says so), its bookings, one book per business on the Demo's clock, and the
+// passes and memberships it sells.
 //
 // #3631 (studio S2) -- its timetable, in memory: the sessions are made from the business's day in its zone, starting
 // from the Demo's own timetable, Yoga twice a week.
@@ -41,6 +42,9 @@ List<Override> demoSessionOverrides(
   ),
   sessionBookingPortProvider.overrideWith(
     (ref) => _demoSessionBookingOf(money(ref), money(ref).clock),
+  ),  // #3633 -- the passes and memberships the studio sells
+  sessionProductRepositoryProvider.overrideWith(
+    (ref) => InMemorySessionProducts(products: demoSessionProducts),
   ),
   sessionTimetableRepositoryProvider.overrideWith(
     (ref) => InMemorySessionTimetable(

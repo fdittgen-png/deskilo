@@ -38,5 +38,159 @@
   "refusalSessionSubscriptionMoved": "This subscription changed since you opened it: reload it and try again.",
   "@refusalSessionSubscriptionMoved": {
     "description": "#3633 a subscription change at a revision that moved (1079)"
+  },
+  "sessionProductsTitle": "Passes and memberships",
+  "@sessionProductsTitle": {
+    "description": "#3633 the session products editor"
+  },
+  "sessionProductsSubtitle": "What the business sells to pay for its sessions. A change applies to the next sale; what a person already holds keeps the terms it was sold with.",
+  "@sessionProductsSubtitle": {
+    "description": "#3633 the session products editor"
+  },
+  "sessionProductsEmpty": "No pass or membership yet.",
+  "@sessionProductsEmpty": {
+    "description": "#3633 the session products editor"
+  },
+  "sessionProductAdd": "Add a product",
+  "@sessionProductAdd": {
+    "description": "#3633 the session products editor"
+  },
+  "sessionProductNew": "New pass or membership",
+  "@sessionProductNew": {
+    "description": "#3633 the session products editor"
+  },
+  "sessionProductEdit": "Edit the product",
+  "@sessionProductEdit": {
+    "description": "#3633 the session products editor"
+  },
+  "sessionProductKindPass": "Pass",
+  "@sessionProductKindPass": {
+    "description": "#3633 the session products editor"
+  },
+  "sessionProductKindTrial": "Trial",
+  "@sessionProductKindTrial": {
+    "description": "#3633 the session products editor"
+  },
+  "sessionProductKindSingle": "Single session",
+  "@sessionProductKindSingle": {
+    "description": "#3633 the session products editor"
+  },
+  "sessionProductKindMembership": "Membership",
+  "@sessionProductKindMembership": {
+    "description": "#3633 the session products editor"
+  },
+  "sessionProductSessions": "Sessions",
+  "@sessionProductSessions": {
+    "description": "#3633 the session products editor"
+  },
+  "sessionProductValidity": "Valid for (days from its activation)",
+  "@sessionProductValidity": {
+    "description": "#3633 the session products editor"
+  },
+  "sessionProductQuotaLabel": "Sessions allowed",
+  "@sessionProductQuotaLabel": {
+    "description": "#3633 the session products editor"
+  },
+  "sessionProductQuotaUnlimited": "Unlimited",
+  "@sessionProductQuotaUnlimited": {
+    "description": "#3633 the session products editor"
+  },
+  "sessionProductQuotaWeek": "Per week",
+  "@sessionProductQuotaWeek": {
+    "description": "#3633 the session products editor"
+  },
+  "sessionProductQuotaMonth": "Per month",
+  "@sessionProductQuotaMonth": {
+    "description": "#3633 the session products editor"
+  },
+  "sessionProductQuota": "Sessions per period",
+  "@sessionProductQuota": {
+    "description": "#3633 the session products editor"
+  },
+  "sessionProductRange": "A number from 1 to {max}.",
+  "@sessionProductRange": {
+    "description": "#3633 the session products editor",
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionProductCategories": "Service categories it covers",
+  "@sessionProductCategories": {
+    "description": "#3633 the session products editor"
+  },
+  "sessionProductCategoriesHint": "None chosen: every session service.",
+  "@sessionProductCategoriesHint": {
+    "description": "#3633 the session products editor"
+  },
+  "sessionProductItem": "Sold at the till as",
+  "@sessionProductItem": {
+    "description": "#3633 the session products editor"
+  },
+  "sessionProductItemNone": "Not sold at the till",
+  "@sessionProductItemNone": {
+    "description": "#3633 the session products editor"
+  },
+  "sessionProductItemTaken": "Another active product is already sold as this item.",
+  "@sessionProductItemTaken": {
+    "description": "#3633 the session products editor"
+  },
+  "sessionProductMoved": "Someone changed this product since you opened it: it has been read again.",
+  "@sessionProductMoved": {
+    "description": "#3633 the session products editor"
+  },
+  "sessionProductTermsWeekly": "{count, plural, one{1 session a week} other{{count} sessions a week}}",
+  "@sessionProductTermsWeekly": {
+    "description": "#3633 the session products editor",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionProductTermsMonthly": "{count, plural, one{1 session a month} other{{count} sessions a month}}",
+  "@sessionProductTermsMonthly": {
+    "description": "#3633 the session products editor",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionProductTermsUnlimited": "unlimited sessions",
+  "@sessionProductTermsUnlimited": {
+    "description": "#3633 the session products editor"
+  },
+  "sessionProductTermsCounted": "{sessions, plural, one{1 session} other{{sessions} sessions}}, valid {days, plural, one{1 day} other{{days} days}}",
+  "@sessionProductTermsCounted": {
+    "description": "#3633 the session products editor",
+    "placeholders": {
+      "sessions": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionProductLine": "{kind} · {terms} · {price}",
+  "@sessionProductLine": {
+    "description": "#3633 the session products editor",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "terms": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "masterDataSessionProductsDesc": "What the business sells to pay for its sessions.",
+  "@masterDataSessionProductsDesc": {
+    "description": "#3633 the session products editor"
   }
 }

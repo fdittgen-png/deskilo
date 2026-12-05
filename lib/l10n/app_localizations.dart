@@ -35820,6 +35820,12 @@ abstract class AppLocalizations {
   /// **'Who gives the sessions.'**
   String get masterDataSessionPractitionersDesc;
 
+  /// #3633 the session products editor
+  ///
+  /// In en, this message translates to:
+  /// **'What the business sells to pay for its sessions.'**
+  String get masterDataSessionProductsDesc;
+
   /// #3630 the rooms and practitioners editors: masterDataSessionRoomsDesc
   ///
   /// In en, this message translates to:
@@ -55745,6 +55751,180 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Practitioners'**
   String get sessionPractitionersTitle;
+
+  /// #3633 the session products editor
+  ///
+  /// In en, this message translates to:
+  /// **'Add a product'**
+  String get sessionProductAdd;
+
+  /// #3633 the session products editor
+  ///
+  /// In en, this message translates to:
+  /// **'Service categories it covers'**
+  String get sessionProductCategories;
+
+  /// #3633 the session products editor
+  ///
+  /// In en, this message translates to:
+  /// **'None chosen: every session service.'**
+  String get sessionProductCategoriesHint;
+
+  /// #3633 the session products editor
+  ///
+  /// In en, this message translates to:
+  /// **'Edit the product'**
+  String get sessionProductEdit;
+
+  /// #3633 the session products editor
+  ///
+  /// In en, this message translates to:
+  /// **'Sold at the till as'**
+  String get sessionProductItem;
+
+  /// #3633 the session products editor
+  ///
+  /// In en, this message translates to:
+  /// **'Not sold at the till'**
+  String get sessionProductItemNone;
+
+  /// #3633 the session products editor
+  ///
+  /// In en, this message translates to:
+  /// **'Another active product is already sold as this item.'**
+  String get sessionProductItemTaken;
+
+  /// #3633 the session products editor
+  ///
+  /// In en, this message translates to:
+  /// **'Membership'**
+  String get sessionProductKindMembership;
+
+  /// #3633 the session products editor
+  ///
+  /// In en, this message translates to:
+  /// **'Pass'**
+  String get sessionProductKindPass;
+
+  /// #3633 the session products editor
+  ///
+  /// In en, this message translates to:
+  /// **'Single session'**
+  String get sessionProductKindSingle;
+
+  /// #3633 the session products editor
+  ///
+  /// In en, this message translates to:
+  /// **'Trial'**
+  String get sessionProductKindTrial;
+
+  /// #3633 the session products editor
+  ///
+  /// In en, this message translates to:
+  /// **'{kind} · {terms} · {price}'**
+  String sessionProductLine(String kind, String terms, String price);
+
+  /// #3633 the session products editor
+  ///
+  /// In en, this message translates to:
+  /// **'Someone changed this product since you opened it: it has been read again.'**
+  String get sessionProductMoved;
+
+  /// #3633 the session products editor
+  ///
+  /// In en, this message translates to:
+  /// **'New pass or membership'**
+  String get sessionProductNew;
+
+  /// #3633 the session products editor
+  ///
+  /// In en, this message translates to:
+  /// **'Sessions per period'**
+  String get sessionProductQuota;
+
+  /// #3633 the session products editor
+  ///
+  /// In en, this message translates to:
+  /// **'Sessions allowed'**
+  String get sessionProductQuotaLabel;
+
+  /// #3633 the session products editor
+  ///
+  /// In en, this message translates to:
+  /// **'Per month'**
+  String get sessionProductQuotaMonth;
+
+  /// #3633 the session products editor
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited'**
+  String get sessionProductQuotaUnlimited;
+
+  /// #3633 the session products editor
+  ///
+  /// In en, this message translates to:
+  /// **'Per week'**
+  String get sessionProductQuotaWeek;
+
+  /// #3633 the session products editor
+  ///
+  /// In en, this message translates to:
+  /// **'A number from 1 to {max}.'**
+  String sessionProductRange(String max);
+
+  /// #3633 the session products editor
+  ///
+  /// In en, this message translates to:
+  /// **'Sessions'**
+  String get sessionProductSessions;
+
+  /// #3633 the session products editor
+  ///
+  /// In en, this message translates to:
+  /// **'{sessions, plural, one{1 session} other{{sessions} sessions}}, valid {days, plural, one{1 day} other{{days} days}}'**
+  String sessionProductTermsCounted(int sessions, int days);
+
+  /// #3633 the session products editor
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 session a month} other{{count} sessions a month}}'**
+  String sessionProductTermsMonthly(int count);
+
+  /// #3633 the session products editor
+  ///
+  /// In en, this message translates to:
+  /// **'unlimited sessions'**
+  String get sessionProductTermsUnlimited;
+
+  /// #3633 the session products editor
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 session a week} other{{count} sessions a week}}'**
+  String sessionProductTermsWeekly(int count);
+
+  /// #3633 the session products editor
+  ///
+  /// In en, this message translates to:
+  /// **'Valid for (days from its activation)'**
+  String get sessionProductValidity;
+
+  /// #3633 the session products editor
+  ///
+  /// In en, this message translates to:
+  /// **'No pass or membership yet.'**
+  String get sessionProductsEmpty;
+
+  /// #3633 the session products editor
+  ///
+  /// In en, this message translates to:
+  /// **'What the business sells to pay for its sessions. A change applies to the next sale; what a person already holds keeps the terms it was sold with.'**
+  String get sessionProductsSubtitle;
+
+  /// #3633 the session products editor
+  ///
+  /// In en, this message translates to:
+  /// **'Passes and memberships'**
+  String get sessionProductsTitle;
 
   /// #3630 the rooms and practitioners editors: sessionRestore
   ///

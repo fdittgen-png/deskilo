@@ -19,6 +19,7 @@ export '../data/in_memory_session_timetable.dart' show InMemorySessionTimetable;
 export '../domain/session_booking.dart';
 export '../domain/session_booking_refusal.dart' show SessionBookingRefusal;
 export 'session_booking_providers.dart' show sessionBookingPortProvider;
+export 'session_product_providers.dart'; // #3633: the products beside the rooms and practitioners
 
 /// The repository of rooms and practitioners. The Demo overrides it.
 final sessionResourceRepositoryProvider = Provider<SessionResourceRepository>(

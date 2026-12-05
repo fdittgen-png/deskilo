@@ -4689,6 +4689,30 @@ Pone sus clases una vez en la semana; sus sesiones se crean para las próximas s
 
 **Véase también:** [Profesionales](#profesionales) · [Salas de sesiones](#salas-de-sesiones)
 
+<!-- anchor: user.sessions.products -->
+### Bonos y membresías
+
+**Público:** Administrador/a · Propietario
+
+Lleva lo que su negocio vende para pagar sus sesiones: un bono de varias sesiones, una prueba, una sesión suelta o una membresía.
+
+**Pasos**
+
+1. Abra **Datos maestros** y toque **Bonos y membresías**.
+2. Toque **Añadir un producto** y elija su tipo: **Bono**, **Prueba**, **Sesión suelta** o **Membresía**.
+3. Dele un nombre y lo que da: para un bono o una prueba, sus **Sesiones** y cuántos días es **Válido** desde la activación; para una membresía, las **Sesiones permitidas** (ilimitadas, por semana o por mes).
+4. Indique su **Precio**, elija las **Categorías de servicios que cubre** (ninguna: todos los servicios por sesión) y, si la caja lo vende, el artículo como el que se **Vende en caja**. Guarde.
+
+**Conviene saber**
+
+- La tarjeta aparece cuando la función **Bonos de sesiones** está activa y puede gestionar los servicios.
+- Un cambio vale para la próxima venta. Lo que una persona ya tiene conserva las condiciones con que se vendió.
+- Dos productos activos nunca se venden como el mismo artículo de caja.
+- Si alguien cambió el producto desde que lo abrió, su cambio se rechaza y la lista se vuelve a leer.
+- Un producto nunca se borra: toque **Retirar** para dejar de venderlo, y **Recuperar** desde la lista **Retirados**.
+
+**Véase también:** [Salas de sesiones](#salas-de-sesiones)
+
 <!-- anchor: user.sessions.booking -->
 ### Clases
 

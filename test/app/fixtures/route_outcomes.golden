@@ -133,6 +133,7 @@ signed-out on  /server/new-instance/first-start -> /server
 signed-out on  /services -> /auth
 signed-out on  /sessions/book -> /auth
 signed-out on  /sessions/practitioners -> /auth
+signed-out on  /sessions/products -> /auth
 signed-out on  /sessions/rooms -> /auth
 signed-out on  /sessions/timetable -> /auth
 signed-out on  /settings -> /auth
@@ -335,6 +336,7 @@ signed-out off /server/new-instance/first-start -> /server
 signed-out off /services -> /auth
 signed-out off /sessions/book -> /auth
 signed-out off /sessions/practitioners -> /auth
+signed-out off /sessions/products -> /auth
 signed-out off /sessions/rooms -> /auth
 signed-out off /sessions/timetable -> /auth
 signed-out off /settings -> /auth
@@ -537,6 +539,7 @@ no-space on  /server/new-instance/first-start -> /server
 no-space on  /services -> /me
 no-space on  /sessions/book -> /me
 no-space on  /sessions/practitioners -> /me
+no-space on  /sessions/products -> /me
 no-space on  /sessions/rooms -> /me
 no-space on  /sessions/timetable -> /me
 no-space on  /settings -> (open)
@@ -739,6 +742,7 @@ no-space off /server/new-instance/first-start -> /server
 no-space off /services -> /me
 no-space off /sessions/book -> /me
 no-space off /sessions/practitioners -> /me
+no-space off /sessions/products -> /me
 no-space off /sessions/rooms -> /me
 no-space off /sessions/timetable -> /me
 no-space off /settings -> (open)
@@ -941,6 +945,7 @@ member on  /server/new-instance/first-start -> /server
 member on  /services -> /calendar
 member on  /sessions/book -> /calendar
 member on  /sessions/practitioners -> /calendar
+member on  /sessions/products -> /calendar
 member on  /sessions/rooms -> /calendar
 member on  /sessions/timetable -> /calendar
 member on  /settings -> (open)
@@ -1143,6 +1148,7 @@ member off /server/new-instance/first-start -> /server
 member off /services -> /messages
 member off /sessions/book -> /messages
 member off /sessions/practitioners -> /messages
+member off /sessions/products -> /messages
 member off /sessions/rooms -> /messages
 member off /sessions/timetable -> /messages
 member off /settings -> (open)
@@ -1345,6 +1351,7 @@ admin on  /server/new-instance/first-start -> /server
 admin on  /services -> (open)
 admin on  /sessions/book -> /calendar
 admin on  /sessions/practitioners -> /calendar
+admin on  /sessions/products -> /calendar
 admin on  /sessions/rooms -> /calendar
 admin on  /sessions/timetable -> /calendar
 admin on  /settings -> (open)
@@ -1548,6 +1555,7 @@ admin off /server/new-instance/first-start -> /server
 admin off /services -> /messages
 admin off /sessions/book -> /messages
 admin off /sessions/practitioners -> /messages
+admin off /sessions/products -> /messages
 admin off /sessions/rooms -> /messages
 admin off /sessions/timetable -> /messages
 admin off /settings -> (open)
@@ -1750,6 +1758,7 @@ owner on  /server/new-instance/first-start -> /server
 owner on  /services -> (open)
 owner on  /sessions/book -> /calendar
 owner on  /sessions/practitioners -> /calendar
+owner on  /sessions/products -> /calendar
 owner on  /sessions/rooms -> /calendar
 owner on  /sessions/timetable -> /calendar
 owner on  /settings -> (open)
@@ -1953,6 +1962,7 @@ owner off /server/new-instance/first-start -> /server
 owner off /services -> /messages
 owner off /sessions/book -> /messages
 owner off /sessions/practitioners -> /messages
+owner off /sessions/products -> /messages
 owner off /sessions/rooms -> /messages
 owner off /sessions/timetable -> /messages
 owner off /settings -> (open)

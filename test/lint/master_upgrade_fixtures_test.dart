@@ -43,6 +43,7 @@ const Map<String, List<String>> _masterTables = {
   'expenseCategories': ['expense_categories'],
   'serviceCategories': ['service_categories'],
   'sessionRooms': ['session_rooms'], // #3630
+  'sessionProducts': ['session_entitlement_products'], // #3633
   'sessionPractitioners': ['session_practitioners', 'session_practitioner_services', 'session_practitioner_hours'], // #3630
   'sessionTimetable': ['session_timetable_entries', 'session_timetable_exceptions', 'session_settings'], // #3631
   'accountingExportProfiles': ['accounting_export_profiles'],

@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/navigation/routes.dart';
 import '../../features/sessions/presentation/session_booking_screen.dart';
 import '../../features/sessions/presentation/session_practitioners_screen.dart';
+import '../../features/sessions/presentation/session_products_screen.dart';
 import '../../features/sessions/presentation/session_rooms_screen.dart';
 import '../../features/sessions/presentation/session_timetable_screen.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
@@ -37,6 +38,17 @@ List<RouteBase> sessionRoutes(RouteEnv env) => [
       const RouteAccess(permission: WorkspacePermission.manageServices, features: [WorkspaceFeature.sessions]),
     ),
     builder: (context, state) => const SessionTimetableScreen(),
+  ),
+  // #3633 -- the passes and memberships the business sells
+  GoRoute(
+    path: Routes.sessionProducts,
+    redirect: env.guard(
+      const RouteAccess(
+        permission: WorkspacePermission.manageServices,
+        features: [WorkspaceFeature.sessions, WorkspaceFeature.sessionPasses],
+      ),
+    ),
+    builder: (context, state) => const SessionProductsScreen(),
   ),
   // #3632 — whoever may book books for themselves; the server decides every rule
   GoRoute(
