@@ -32,7 +32,7 @@ begin
     update public.till_terminal_leases set revoked_at = now(), revoked_reason = 'by_owner', token_ciphertext = null, token_nonce = null
      where terminal_id = v_row.id and revoked_at is null;
   end if;
-  update public.till_terminals set purpose = p_purpose, tag_item_id = p_item_id where id = v_row.id;
+  update public.till_terminals set purpose = p_purpose, tag_item_id = p_item_id, place_kind = null, place_id = null where id = v_row.id;
   return true;
 end;
 $function$

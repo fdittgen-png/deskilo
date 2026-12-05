@@ -78,6 +78,14 @@ Deno.test("a price tag reads its one item through the tag function, with its own
   assertEquals(d.calls[0], { fn: "till_terminal_tag_v1", args: { p_device_id: DEVICE, p_secret: HASH } });
 });
 
+Deno.test("a seat display reads its one place through the seat function, with its own proof only (#4473)", async () => {
+  const place = { ok: true, place: { kind: "seat", id: DEVICE, name: "Window seat", workspace_id: REQUEST }, now: null, next: { from: "14:00", to: "15:00" } };
+  const d = db(place);
+  const res = await handle(post({ action: "seat.read", device_id: DEVICE, secret: HASH }), d.deps);
+  assertEquals([res.status, await res.json()], [200, place]);
+  assertEquals(d.calls[0], { fn: "till_terminal_seat_v1", args: { p_device_id: DEVICE, p_secret: HASH } });
+});
+
 Deno.test("what is not a board's request is refused before the database", async () => {
   const cases: [Request, number, string][] = [
     [new Request("http://x", { method: "GET" }), 405, "protocol_unsupported"],
@@ -96,6 +104,7 @@ Deno.test("what is not a board's request is refused before the database", async 
     [post({ ...claim, claim_request_id: 7 }), 400, "pair_proof_invalid"],
     [post({ action: "enrollment.status", device_id: DEVICE, secret: "short" }), 400, "pair_proof_invalid"],
     [post({ action: "tag.read", device_id: "not-a-uuid", secret: HASH }), 400, "pair_proof_invalid"],
+    [post({ action: "seat.read", device_id: DEVICE, secret: "short" }), 400, "pair_proof_invalid"],
   ];
   for (const [req, status, reason] of cases) {
     const d = db();
