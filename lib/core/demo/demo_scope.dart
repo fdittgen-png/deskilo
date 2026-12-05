@@ -298,8 +298,7 @@ List<Override> demoOverrides(DemoFixture fixture) {
       // requests: three interfaces, one in-memory directory.
       publicDiscoveryRepositoryProvider.overrideWith((ref)=>directory),
       publicationRepositoryProvider.overrideWith((ref)=>directory),
-      directoryParticipantRepositoryProvider.overrideWith((ref)=>directory),
-      businessesSummaryPortProvider.overrideWith((ref) => DemoBusinessesSummary(fixture)), // #4621
+      directoryParticipantRepositoryProvider.overrideWith((ref)=>directory), businessesSummaryPortProvider.overrideWith((ref) => DemoBusinessesSummary(fixture)), // #4621 the summary
       meRepositoryProvider.overrideWith((ref) => _demoMe(fixture)), linkedMeRepositoryProvider.overrideWith((ref) => FakeLinkedMeRepository()), organisationRepositoryProvider.overrideWith((ref) => FakeOrganisationRepository.from(() => demoOrganisations(fixture.workspaces), businesses: () => demoBusinessesAsHouses(fixture.workspaces), createBusiness: (r) => revealDemoHouse(fixture, name: r.name), onlyHouse: (country: demoHouseCountry, currency: demoHouseCurrency), joinableSource: () => demoJoinableHouses(fixture), join: (id, {required welcome}) => demoJoinHouse(fixture, id, welcome: welcome), welcoming: fixture.houseWelcomes, overviewOf: (organisation, month) => demoOrganisationOverview(fixture, organisation, month))), houseCountryProposalProvider.overrideWithValue(demoHouseCountry), workspaceAccessRepositoryProvider.overrideWith((ref) => FakeMeRepository()), workspaceExportRepositoryProvider.overrideWith((ref) => demoWorkspaceExports(fixture)), // #1823, #2563, #2557 C3
       // #1835 — the visitor's own visits, in memory (#2327: seeded).
       guestParticipationRepositoryProvider.overrideWithValue(fixture.guests),

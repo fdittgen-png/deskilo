@@ -36,16 +36,3 @@ class PrefsStartPageStore implements StartPageStore {
   Future<void> write(String account, StartPage page) =>
       _of(account).write(page == StartPage.summary ? null : page.wire);
 }
-
-/// Test double, and the store of a platform without shared preferences.
-class InMemoryStartPageStore implements StartPageStore {
-  final Map<String, StartPage> pages = {};
-
-  @override
-  Future<StartPage> read(String account) async =>
-      pages[account] ?? StartPage.summary;
-
-  @override
-  Future<void> write(String account, StartPage page) async =>
-      pages[account] = page;
-}
