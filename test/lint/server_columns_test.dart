@@ -11,6 +11,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../tool/consumer_contract.dart';
 import '../../tool/consumer_contract/extract.dart';
+import 'lint_sources.dart';
 import 'server_columns.dart';
 
 Map<String, ({Set<String> columns, Map<String, String> sites})> _touched(
@@ -21,10 +22,7 @@ Map<String, ({Set<String> columns, Map<String, String> sites})> _touched(
 
 void main() {
   final migrations = [
-    for (final f in Directory(
-      'supabase/migrations',
-    ).listSync().whereType<File>())
-      if (f.path.endsWith('.sql')) f.readAsStringSync(),
+    for (final f in sqlFiles('supabase/migrations')) f.readAsStringSync(),
   ];
   final system = {
     for (final m in RegExp(r"'([a-z_]+)'").allMatches(
