@@ -83,6 +83,8 @@ abstract final class Routes {
   static const sessionPractitioners = '/sessions/practitioners';
   /// #3631 -- the timetable of the weekly classes.
   static const sessionTimetable = '/sessions/timetable';
+  // #4621 — the summary of every business a person runs, the page they open on
+  static const businesses = '/businesses';
   static const sessionProducts = '/sessions/products'; // #3633
   // #3632 — the classes of the next two weeks, to book
   static const sessionBooking = '/sessions/book';

@@ -387,5 +387,13 @@
   "featureCounterReceiptPrinterTitle": "Imprimante de tickets",
   "featureCounterReceiptPrinterDesc": "Imprimer le ticket de caisse sur une imprimante de tickets du réseau local (80 ou 58 mm) et ouvrir le tiroir-caisse qu'elle commande après une vente en espèces. Chaque caisse règle sa propre imprimante. Désactivé, le ticket est affiché et partagé, rien n'est imprimé.",
   "featureCounterEmbeddedTerminalTitle": "Terminaux de caisse",
-  "featureCounterEmbeddedTerminalDesc": "Relier un terminal de caisse, le petit écran du comptoir qui encaisse, à cette entreprise : Paramètres › Appareils lit son code QR ou son code saisi et indique de quel terminal il s'agit. Désactivé : pas de page des appareils."
+  "featureCounterEmbeddedTerminalDesc": "Relier un terminal de caisse, le petit écran du comptoir qui encaisse, à cette entreprise : Paramètres › Appareils lit son code QR ou son code saisi et indique de quel terminal il s'agit. Désactivé : pas de page des appareils.",
+  "featureBusinessesSummaryTitle": "Synthèse de mes entreprises",
+  "@featureBusinessesSummaryTitle": {
+    "description": "#4621 the summary of my businesses"
+  },
+  "featureBusinessesSummaryDesc": "Une personne qui gère deux entreprises ou plus ouvre l'application sur une synthèse de toutes : les réservations et séances du jour, ce qui l'attend et les sommes dues, chacune dans sa devise. Un appui ouvre une entreprise. Désactivée, l'application s'ouvre dans la dernière entreprise utilisée.",
+  "@featureBusinessesSummaryDesc": {
+    "description": "#4621 the summary of my businesses"
+  }
 }

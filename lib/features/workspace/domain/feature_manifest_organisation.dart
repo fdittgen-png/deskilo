@@ -49,4 +49,12 @@ const Map<WorkspaceFeature, FeatureManifestEntry> organisationFeatureManifest =
         requires: WorkspaceFeature.billingCustomers,
         defaultOn: false,
       ),
+      // #4621 — a person who runs two or more businesses opens on a summary of them all: today, what needs them, the
+      // figures. On by default, in the core tier: a person with one business never sees it, and switching it off
+      // keeps the landing in the last business.
+      WorkspaceFeature.businessesSummary: FeatureManifestEntry(
+        feature: WorkspaceFeature.businessesSummary,
+        surface: FeatureSurface.everywhere,
+        tier: FeatureTier.core,
+      ),
     };

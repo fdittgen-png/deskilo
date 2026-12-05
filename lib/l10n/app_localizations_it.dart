@@ -6684,6 +6684,145 @@ class AppLocalizationsIt extends AppLocalizations {
       'Invio e-mail, nelle impostazioni dell\'attività';
 
   @override
+  String businessesSummaryBookingsToday(int bookings) {
+    String _temp0 = intl.Intl.pluralLogic(
+      bookings,
+      locale: localeName,
+      other: '$bookings prenotazioni oggi',
+      one: '$bookings prenotazione oggi',
+      zero: 'Nessuna prenotazione oggi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String businessesSummaryDecisions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count decisioni la attendono',
+      one: '$count decisione la attende',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get businessesSummaryDecisionsFailed =>
+      'Non è stato possibile leggere ciò che la attende. Riprova';
+
+  @override
+  String get businessesSummaryDecisionsNone => 'Nessuna decisione la attende';
+
+  @override
+  String get businessesSummaryDecisionsReading =>
+      'Lettura di ciò che la attende…';
+
+  @override
+  String get businessesSummaryNotAnswered => 'Questa attività non ha risposto.';
+
+  @override
+  String get businessesSummaryNotEnabled => 'La sua panoramica è disattivata.';
+
+  @override
+  String get businessesSummaryNotPermitted =>
+      'Le sue cifre non le sono aperte.';
+
+  @override
+  String get businessesSummaryOpenLast => 'Aprire sull\'ultima attività usata';
+
+  @override
+  String get businessesSummaryOpenLastHint =>
+      'Disattivato, l\'app si apre su questo riepilogo. Salvato su questo dispositivo.';
+
+  @override
+  String businessesSummaryOverdue(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count scadute: $amount',
+      one: '$count scaduta: $amount',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String businessesSummaryOverdueCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count scadute',
+      one: '$count scaduta',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get businessesSummarySubtitle =>
+      'A che punto è ogni attività oggi. Ne tocchi una per aprirla.';
+
+  @override
+  String get businessesSummaryTitle => 'Le mie attività';
+
+  @override
+  String businessesSummaryToday(int bookings, int sessions) {
+    String _temp0 = intl.Intl.pluralLogic(
+      bookings,
+      locale: localeName,
+      other: '$bookings prenotazioni',
+      one: '$bookings prenotazione',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      sessions,
+      locale: localeName,
+      other: '$sessions sessioni',
+      one: '$sessions sessione',
+    );
+    return 'Oggi: $_temp0, $_temp1';
+  }
+
+  @override
+  String businessesSummaryTotal(
+    String currency,
+    int businesses,
+    String amount,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      businesses,
+      locale: localeName,
+      other: '$businesses attività',
+      one: '$businesses attività',
+    );
+    return '$currency, $_temp0: $amount scaduto';
+  }
+
+  @override
+  String businessesSummaryTotalIncomplete(
+    String currency,
+    int businesses,
+    String amount,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      businesses,
+      locale: localeName,
+      other: '$businesses attività',
+      one: '$businesses attività',
+    );
+    return '$currency, $_temp0: $amount scaduto, senza quelle che non hanno dato cifre';
+  }
+
+  @override
+  String businessesSummaryUnpaid(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fatture da incassare',
+      one: '$count fattura da incassare',
+      zero: 'Niente da incassare',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get buyPackageButton => 'Acquista un pacchetto';
 
   @override
@@ -13000,6 +13139,13 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get featureBookingPoliciesTitle => 'Regole di prenotazione';
+
+  @override
+  String get featureBusinessesSummaryDesc =>
+      'Chi gestisce due o più attività apre l\'app su un riepilogo di tutte: le prenotazioni e le sessioni del giorno, ciò che lo attende e quanto è dovuto, ciascuna nella propria valuta. Un tocco apre un\'attività. Disattivato, l\'app si apre nell\'ultima attività usata.';
+
+  @override
+  String get featureBusinessesSummaryTitle => 'Riepilogo delle mie attività';
 
   @override
   String get featureCalendarFileExportDesc =>

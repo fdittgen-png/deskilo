@@ -1,0 +1,133 @@
+{
+  "@@locale": "it",
+  "businessesSummaryTitle": "Le mie attività",
+  "@businessesSummaryTitle": {
+    "description": "#4621 the summary of my businesses"
+  },
+  "businessesSummarySubtitle": "A che punto è ogni attività oggi. Ne tocchi una per aprirla.",
+  "@businessesSummarySubtitle": {
+    "description": "#4621 the summary of my businesses"
+  },
+  "businessesSummaryBookingsToday": "{bookings, plural, =0{Nessuna prenotazione oggi} one{{bookings} prenotazione oggi} other{{bookings} prenotazioni oggi}}",
+  "@businessesSummaryBookingsToday": {
+    "description": "#4621 the summary of my businesses",
+    "placeholders": {
+      "bookings": {
+        "type": "int"
+      }
+    }
+  },
+  "businessesSummaryToday": "Oggi: {bookings, plural, one{{bookings} prenotazione} other{{bookings} prenotazioni}}, {sessions, plural, one{{sessions} sessione} other{{sessions} sessioni}}",
+  "@businessesSummaryToday": {
+    "description": "#4621 the summary of my businesses",
+    "placeholders": {
+      "bookings": {
+        "type": "int"
+      },
+      "sessions": {
+        "type": "int"
+      }
+    }
+  },
+  "businessesSummaryDecisions": "{count, plural, one{{count} decisione la attende} other{{count} decisioni la attendono}}",
+  "@businessesSummaryDecisions": {
+    "description": "#4621 the summary of my businesses",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "businessesSummaryDecisionsNone": "Nessuna decisione la attende",
+  "@businessesSummaryDecisionsNone": {
+    "description": "#4621 the summary of my businesses"
+  },
+  "businessesSummaryDecisionsReading": "Lettura di ciò che la attende…",
+  "@businessesSummaryDecisionsReading": {
+    "description": "#4621 the summary of my businesses"
+  },
+  "businessesSummaryDecisionsFailed": "Non è stato possibile leggere ciò che la attende. Riprova",
+  "@businessesSummaryDecisionsFailed": {
+    "description": "#4621 the summary of my businesses"
+  },
+  "businessesSummaryUnpaid": "{count, plural, =0{Niente da incassare} one{{count} fattura da incassare} other{{count} fatture da incassare}}",
+  "@businessesSummaryUnpaid": {
+    "description": "#4621 the summary of my businesses",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "businessesSummaryOverdue": "{count, plural, one{{count} scaduta: {amount}} other{{count} scadute: {amount}}}",
+  "@businessesSummaryOverdue": {
+    "description": "#4621 the summary of my businesses; amount arrives formatted in its currency",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "businessesSummaryOverdueCount": "{count, plural, one{{count} scaduta} other{{count} scadute}}",
+  "@businessesSummaryOverdueCount": {
+    "description": "#4621 the summary of my businesses",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "businessesSummaryNotPermitted": "Le sue cifre non le sono aperte.",
+  "@businessesSummaryNotPermitted": {
+    "description": "#4621 the summary of my businesses"
+  },
+  "businessesSummaryNotEnabled": "La sua panoramica è disattivata.",
+  "@businessesSummaryNotEnabled": {
+    "description": "#4621 the summary of my businesses"
+  },
+  "businessesSummaryNotAnswered": "Questa attività non ha risposto.",
+  "@businessesSummaryNotAnswered": {
+    "description": "#4621 the summary of my businesses"
+  },
+  "businessesSummaryTotal": "{currency}, {businesses, plural, one{{businesses} attività} other{{businesses} attività}}: {amount} scaduto",
+  "@businessesSummaryTotal": {
+    "description": "#4621 the summary of my businesses; amount arrives formatted in its currency",
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "businesses": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "businessesSummaryTotalIncomplete": "{currency}, {businesses, plural, one{{businesses} attività} other{{businesses} attività}}: {amount} scaduto, senza quelle che non hanno dato cifre",
+  "@businessesSummaryTotalIncomplete": {
+    "description": "#4621 the summary of my businesses; amount arrives formatted in its currency",
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "businesses": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "businessesSummaryOpenLast": "Aprire sull'ultima attività usata",
+  "@businessesSummaryOpenLast": {
+    "description": "#4621 the summary of my businesses"
+  },
+  "businessesSummaryOpenLastHint": "Disattivato, l'app si apre su questo riepilogo. Salvato su questo dispositivo.",
+  "@businessesSummaryOpenLastHint": {
+    "description": "#4621 the summary of my businesses"
+  }
+}

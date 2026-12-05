@@ -27,6 +27,8 @@ const _switches = <WorkspaceFeature>{
   // #4620 — which main activity comes first: on, each role keeps its order
   // until the business picks one in the settings; nothing to set up.
   WorkspaceFeature.mainActivitiesOrder,
+  // #4621 — the summary of several businesses: where a person opens, nothing to set up.
+  WorkspaceFeature.businessesSummary,
   // #3610 — search and keys: how the app is driven, nothing to set up.
   WorkspaceFeature.quickSearch,
   // #4004 — the organisation: an owner makes one from the head business

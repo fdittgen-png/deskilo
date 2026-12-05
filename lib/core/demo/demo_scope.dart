@@ -46,6 +46,7 @@ import 'package:deskilo/core/demo/data/settings_repository.dart';
 import 'package:deskilo/core/demo/data/tax_reference_repository.dart';
 import 'package:deskilo/core/demo/data/workspace_application_repository.dart';
 import 'package:deskilo/core/demo/demo_assistant_overrides.dart';
+import 'package:deskilo/core/demo/demo_businesses_summary.dart';
 import 'package:deskilo/core/demo/demo_finances.dart';
 import 'package:deskilo/core/demo/demo_payment_approval.dart';
 import 'package:deskilo/core/demo/demo_setting_seed.dart';
@@ -301,7 +302,7 @@ List<Override> demoOverrides(DemoFixture fixture) {
       meRepositoryProvider.overrideWith((ref) => _demoMe(fixture)), linkedMeRepositoryProvider.overrideWith((ref) => FakeLinkedMeRepository()), organisationRepositoryProvider.overrideWith((ref) => FakeOrganisationRepository.from(() => demoOrganisations(fixture.workspaces), businesses: () => demoBusinessesAsHouses(fixture.workspaces), createBusiness: (r) => revealDemoHouse(fixture, name: r.name), onlyHouse: (country: demoHouseCountry, currency: demoHouseCurrency), joinableSource: () => demoJoinableHouses(fixture), join: (id, {required welcome}) => demoJoinHouse(fixture, id, welcome: welcome), welcoming: fixture.houseWelcomes, overviewOf: (organisation, month) => demoOrganisationOverview(fixture, organisation, month))), houseCountryProposalProvider.overrideWithValue(demoHouseCountry), workspaceAccessRepositoryProvider.overrideWith((ref) => FakeMeRepository()), workspaceExportRepositoryProvider.overrideWith((ref) => demoWorkspaceExports(fixture)), // #1823, #2563, #2557 C3
       // #1835 — the visitor's own visits, in memory (#2327: seeded).
       guestParticipationRepositoryProvider.overrideWithValue(fixture.guests),
-      ..._demoContacts(fixture), // #2472
+      ..._demoContacts(fixture), ...demoBusinessesSummaryOverrides(fixture), // #2472 #4621
       // #1824 — the messenger of every server, one in-memory one each.
       // #2327 — this server's is the fixture's, seeded; any other is empty.
       // #2405 — this server named by its origin is this server too, as

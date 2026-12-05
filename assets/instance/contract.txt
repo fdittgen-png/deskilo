@@ -4726,6 +4726,7 @@ routine public.my_active_member(p_workspace_id uuid) -> members | function | def
 routine public.my_admin_visibility(p_workspace uuid, p_visible boolean) -> boolean | function | definer | volatile | exec:authenticated,service_role | body:fad683dd1673
 routine public.my_blocks() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:1c3692eef29f
 routine public.my_business_kinds_v1() -> TABLE(workspace_id uuid, kind text) | function | definer | stable | exec:authenticated,service_role | body:71b5b3e800a1
+routine public.my_businesses_summary_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:82f7bb5da93d
 routine public.my_contact_availability() -> boolean | function | definer | stable | exec:authenticated,service_role | body:2fe523696cc8
 routine public.my_conversation_flags() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:12716e793587
 routine public.my_conversations(p_workspace_id uuid, p_include_archived boolean) -> TABLE(id uuid, kind text, title text, avatar_path text, other_member_id uuid, last_body text, last_at timestamp with time zone, last_from_member_id uuid, unread integer, participant_count integer, pinned_at timestamp with time zone, muted boolean, archived_at timestamp with time zone) | function | definer | stable | exec:authenticated,service_role | body:4299164a173c
@@ -5384,7 +5385,7 @@ routine public.setup_current_levels(p_flags jsonb, p_country text) -> jsonb | fu
 routine public.setup_hours_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:4f359045c81a
 routine public.setup_invitation_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:5852379a5e56
 routine public.setup_level_arguments() -> text[] | function | invoker | immutable | exec:service_role | body:7f746fc5ea32
-routine public.setup_level_catalogue() -> jsonb | function | invoker | immutable | exec:service_role | body:e0e55a3f63a8
+routine public.setup_level_catalogue() -> jsonb | function | invoker | immutable | exec:service_role | body:8a2a718a6dce
 routine public.setup_level_rank(p_process text, p_level text) -> integer | function | invoker | immutable | exec:service_role | body:a54edb860b1c
 routine public.setup_levels_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:c01c658a9993
 routine public.setup_member_rights_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:fa33dc1d0dfa

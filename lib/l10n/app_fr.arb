@@ -3736,6 +3736,136 @@
   "businessLinksAskedTitle": "Liens clients demandés à cette entreprise",
   "businessMailSenderSubtitle": "L'expéditeur de vos bons de commande et de vos relances par e-mail",
   "businessMailSenderWhere": "Envoi d'e-mails, dans les paramètres de l'entreprise",
+  "businessesSummaryBookingsToday": "{bookings, plural, =0{Aucune réservation aujourd'hui} one{{bookings} réservation aujourd'hui} other{{bookings} réservations aujourd'hui}}",
+  "@businessesSummaryBookingsToday": {
+    "description": "#4621 the summary of my businesses",
+    "placeholders": {
+      "bookings": {
+        "type": "int"
+      }
+    }
+  },
+  "businessesSummaryDecisions": "{count, plural, one{{count} décision vous attend} other{{count} décisions vous attendent}}",
+  "@businessesSummaryDecisions": {
+    "description": "#4621 the summary of my businesses",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "businessesSummaryDecisionsFailed": "Ce qui vous attend n'a pas pu être lu. Réessayer",
+  "@businessesSummaryDecisionsFailed": {
+    "description": "#4621 the summary of my businesses"
+  },
+  "businessesSummaryDecisionsNone": "Aucune décision ne vous attend",
+  "@businessesSummaryDecisionsNone": {
+    "description": "#4621 the summary of my businesses"
+  },
+  "businessesSummaryDecisionsReading": "Lecture de ce qui vous attend…",
+  "@businessesSummaryDecisionsReading": {
+    "description": "#4621 the summary of my businesses"
+  },
+  "businessesSummaryNotAnswered": "Cette entreprise n'a pas répondu.",
+  "@businessesSummaryNotAnswered": {
+    "description": "#4621 the summary of my businesses"
+  },
+  "businessesSummaryNotEnabled": "Sa vue d'ensemble est désactivée.",
+  "@businessesSummaryNotEnabled": {
+    "description": "#4621 the summary of my businesses"
+  },
+  "businessesSummaryNotPermitted": "Ses chiffres ne vous sont pas ouverts.",
+  "@businessesSummaryNotPermitted": {
+    "description": "#4621 the summary of my businesses"
+  },
+  "businessesSummaryOpenLast": "Ouvrir sur la dernière entreprise utilisée",
+  "@businessesSummaryOpenLast": {
+    "description": "#4621 the summary of my businesses"
+  },
+  "businessesSummaryOpenLastHint": "Désactivé, l'application s'ouvre sur cette synthèse. Gardé sur cet appareil.",
+  "@businessesSummaryOpenLastHint": {
+    "description": "#4621 the summary of my businesses"
+  },
+  "businessesSummaryOverdue": "{count, plural, one{{count} en retard : {amount}} other{{count} en retard : {amount}}}",
+  "@businessesSummaryOverdue": {
+    "description": "#4621 the summary of my businesses; amount arrives formatted in its currency",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "businessesSummaryOverdueCount": "{count, plural, one{{count} en retard} other{{count} en retard}}",
+  "@businessesSummaryOverdueCount": {
+    "description": "#4621 the summary of my businesses",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "businessesSummarySubtitle": "Où en est chaque entreprise aujourd'hui. Touchez-en une pour l'ouvrir.",
+  "@businessesSummarySubtitle": {
+    "description": "#4621 the summary of my businesses"
+  },
+  "businessesSummaryTitle": "Mes entreprises",
+  "@businessesSummaryTitle": {
+    "description": "#4621 the summary of my businesses"
+  },
+  "businessesSummaryToday": "Aujourd'hui : {bookings, plural, one{{bookings} réservation} other{{bookings} réservations}}, {sessions, plural, one{{sessions} séance} other{{sessions} séances}}",
+  "@businessesSummaryToday": {
+    "description": "#4621 the summary of my businesses",
+    "placeholders": {
+      "bookings": {
+        "type": "int"
+      },
+      "sessions": {
+        "type": "int"
+      }
+    }
+  },
+  "businessesSummaryTotal": "{currency}, {businesses, plural, one{{businesses} entreprise} other{{businesses} entreprises}} : {amount} en retard",
+  "@businessesSummaryTotal": {
+    "description": "#4621 the summary of my businesses; amount arrives formatted in its currency",
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "businesses": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "businessesSummaryTotalIncomplete": "{currency}, {businesses, plural, one{{businesses} entreprise} other{{businesses} entreprises}} : {amount} en retard, sans celles qui n'ont pas donné de chiffre",
+  "@businessesSummaryTotalIncomplete": {
+    "description": "#4621 the summary of my businesses; amount arrives formatted in its currency",
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "businesses": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "businessesSummaryUnpaid": "{count, plural, =0{Rien à encaisser} one{{count} facture à encaisser} other{{count} factures à encaisser}}",
+  "@businessesSummaryUnpaid": {
+    "description": "#4621 the summary of my businesses",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "buyPackageButton": "Acheter un forfait",
   "buyPackageDays": "{days, plural, one{{days} jour} other{{days} jours}}",
   "buyPackageDone": "Jours ajoutés — profitez-en.",
@@ -7724,6 +7854,14 @@
   "featureBookingGateTitle": "Garde-fou de réservation",
   "featureBookingPoliciesDesc": "Comportement de réservation configurable : réservations passées, réservations à la minute hors heures, check-out par un admin.",
   "featureBookingPoliciesTitle": "Règles de réservation",
+  "featureBusinessesSummaryDesc": "Une personne qui gère deux entreprises ou plus ouvre l'application sur une synthèse de toutes : les réservations et séances du jour, ce qui l'attend et les sommes dues, chacune dans sa devise. Un appui ouvre une entreprise. Désactivée, l'application s'ouvre dans la dernière entreprise utilisée.",
+  "@featureBusinessesSummaryDesc": {
+    "description": "#4621 the summary of my businesses"
+  },
+  "featureBusinessesSummaryTitle": "Synthèse de mes entreprises",
+  "@featureBusinessesSummaryTitle": {
+    "description": "#4621 the summary of my businesses"
+  },
   "featureCalendarFileExportDesc": "Permet à un membre d’enregistrer l’une de ses propres réservations sous forme de fichier calendrier standard (.ics) pour l’agenda qu’il utilise déjà. Le fichier ne contient que l’horaire, l’espace réservé et le nom de l’espace de coworking — ni montant, ni nom, ni note, ni lien — et c’est un instantané : une modification ultérieure de la réservation ne met pas à jour un fichier déjà enregistré. Rien n’est écrit dans un agenda et rien ne se synchronise. Désactivée, elle masque le bouton.",
   "@featureCalendarFileExportDesc": {
     "description": "#1643 calendar file: featureCalendarFileExportDesc"

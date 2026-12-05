@@ -87,6 +87,7 @@ import 'package:deskilo/core/storage/notification_filter_store.dart';
 import 'package:deskilo/core/storage/pane_width_store.dart';
 import 'package:deskilo/core/storage/resume_place_store.dart';
 import 'package:deskilo/core/storage/space_prefs_store.dart';
+import 'package:deskilo/core/storage/start_page_store.dart';
 import 'package:deskilo/core/time/business_day_providers.dart';
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/auth/domain/auth_repository.dart';
@@ -183,6 +184,7 @@ import 'package:deskilo/features/workspace/domain/workspace_host.dart';
 import 'package:deskilo/features/workspace/domain/workspace_repository.dart';
 import 'package:deskilo/features/workspace/domain/workspace_roles_repository.dart';
 import 'package:deskilo/features/workspace/providers/bi_providers.dart';
+import 'package:deskilo/features/workspace/providers/businesses_summary_providers.dart' show startPageStoreProvider;
 import 'package:deskilo/features/workspace/providers/customer_kpi_providers.dart';
 import 'package:deskilo/features/workspace/providers/deployment_providers.dart';
 import 'package:deskilo/features/workspace/providers/instance_providers.dart';
@@ -730,6 +732,8 @@ List<Override> standardTestOverrides({
     // every test has a store that answers.
     spacePrefsStoreProvider
         .overrideWithValue(spacePrefs ?? InMemorySpacePrefsStore()),
+    // #4621 — where a person who runs several businesses opens: in memory, per test.
+    startPageStoreProvider.overrideWithValue(InMemoryStartPageStore()),
     // #1636 — the pending creation draft: in memory, per test.
     creationDraftStoreProvider
         .overrideWithValue(creationDraft ?? InMemoryCreationDraftStore()),

@@ -37,6 +37,7 @@ const Map<String, String> _noLayoutOfItsOwn = {
   '/stock/groups': '#4361 a list of groups and a sheet; its widget tests render it at phone and desk widths',
   '/stock/cycle-counts': '#4295 tabs of lists and a sheet; its widget tests render it at phone and desk widths',
   '/stock/cycle-counts/:taskId': '#4295 a list of lines and two sheets; its widget tests render it at phone and desk widths',
+  '/businesses': '#4621 a card per business; businesses_summary_page_test renders it at phone and desk widths',
   '/till': '#4366 keys, a basket, two dialogs; widget tests render it at phone, tablet and desk',
   '/till/reasons': '#4514 a list of reasons and its sheet; widget tests render it at phone and desk',
   '/till/categories': '#4530 a list of till categories and its sheet; widget tests render it at phone and desk',
