@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../app/route_classes.dart';
+import '../../../../app/shell/main_activity_device.dart' show mainActivityFirstTile;
 import '../../../../app/shell/shell_drawer.dart' show navigationDefaultProvider;
 import '../../../../core/country/country_catalog.dart';
 import '../../../../core/files/file_drop.dart';
