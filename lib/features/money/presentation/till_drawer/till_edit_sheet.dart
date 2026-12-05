@@ -46,21 +46,8 @@ Future<bool> showTillEditSheet(
   final before = till == null ? all : tillCashValues(currency, till.denominations);
   final carried = {...before};
   final choices = _TillChoices(till);
-  var sellingPlaceId = till?.sellingPlaceId;
-  TillSellingPlaces? places;
-  Object? placesError;
-
-  Future<void> readPlaces() async {
-    try {
-      places = await commands.sellingPlaces();
-      placesError = null;
-    } on Object catch (e, st) {
-      TraceLogger.instance.warn('money', 'the places a till may sell from were not read', error: e, stackTrace: st);
-      placesError = e;
-    }
-  }
-
-  if (offerSellingPlace) await readPlaces();
+  final place = _SellingPlaceChoice(commands, till);
+  if (offerSellingPlace) await place.read();
   if (!context.mounted) return false;
   return showAppFormSheet(
     context,
@@ -73,16 +60,13 @@ Future<bool> showTillEditSheet(
       onSubmit: () async {
         try {
           await commands.saveTill(
-            requestId: intent.idFor('${fields.text('name')}|$active|${sellingPlaceId ?? ''}'),
-            till: DrawerTillEdit(tillId: till?.id, name: fields.text('name'), siteId: till?.siteId, active: active, sellingPlaceId: sellingPlaceId),
+            requestId: intent.idFor('${fields.text('name')}|$active|${place.id ?? ''}'),
+            till: DrawerTillEdit(tillId: till?.id, name: fields.text('name'), siteId: till?.siteId, active: active, sellingPlaceId: place.id),
           );
-          if (till != null && all.isNotEmpty && !_same(carried, before)) {
-            await commands.setTillDenominations(
-              tillId: till.id,
-              values: carried.length == all.length ? const [] : [for (final v in all) if (carried.contains(v)) v],
-            );
+          if (till != null) {
+            await _saveCarried(commands, till.id, all, before, carried);
+            await choices.save(commands, till.id);
           }
-          if (till != null) await choices.save(commands, till.id);
           return null;
         } on Object catch (e, st) {
       TraceLogger.instance.warn('money', 'the till drawer refused', error: e, stackTrace: st);
@@ -98,33 +82,7 @@ Future<bool> showTillEditSheet(
           maxLength: kTillNameMaxLength,
           autofocus: true,
         ),
-        if (placesError case final error?) ...[
-          const FormGap(),
-          ReadFailureBanner(
-            error: error,
-            retryKey: const ValueKey('drawer-till-places-retry'),
-            onRetry: () => unawaited(readPlaces().whenComplete(refresh)),
-          ),
-        ] else if (places case final offered?) ...[
-          const FormGap(),
-          AppDropdownField<String>(
-            key: const ValueKey('drawer-till-selling-place'),
-            label: l10n.tillDrawerSellingPlace,
-            value: sellingPlaceId ?? _businessPlace,
-            items: [
-              (_businessPlace, l10n.tillDrawerSellingPlaceBusiness(offered.defaultCode)),
-              for (final p in offered.places) (p.id, p.label),
-              // the place the till has, when the list no longer offers it: shown and saved as it was read
-              if (sellingPlaceId case final stored? when !offered.places.any((p) => p.id == stored)) (stored, l10n.tillDrawerSellingPlaceStored),
-            ],
-            onChanged: (v) {
-              sellingPlaceId = v == null || v == _businessPlace ? null : v;
-              refresh();
-            },
-          ),
-          const FormGap.small(),
-          Text(l10n.tillDrawerSellingPlaceNote, style: Theme.of(context).textTheme.bodySmall),
-        ],
+        ...place.fields(context, refresh),
         if (till != null)
           AppSwitchRow(
             key: const ValueKey('drawer-till-active'),
@@ -140,6 +98,74 @@ Future<bool> showTillEditSheet(
       ],
     ),
   );
+}
+
+/// #4511 -- the notes and coins an existing till's drawer carries, saved only when they changed; all of them is none.
+Future<void> _saveCarried(TillDrawerCommands commands, String tillId, List<int> all, List<int> before, Set<int> carried) async {
+  if (all.isEmpty || _same(carried, before)) return;
+  await commands.setTillDenominations(
+    tillId: tillId,
+    values: carried.length == all.length ? const [] : [for (final v in all) if (carried.contains(v)) v],
+  );
+}
+
+/// #4668 -- the place a till sells from: read when the sheet opens, picked, and saved with the till. When the places
+/// cannot be read the sheet says so and offers to ask again; the till is then saved with the place it has.
+class _SellingPlaceChoice {
+  _SellingPlaceChoice(this._commands, DrawerTill? till) : id = till?.sellingPlaceId;
+
+  final TillDrawerCommands _commands;
+
+  /// The place picked; null is the business's selling place.
+  String? id;
+  TillSellingPlaces? _places;
+  Object? _error;
+
+  Future<void> read() async {
+    try {
+      _places = await _commands.sellingPlaces();
+      _error = null;
+    } on Object catch (e, st) {
+      TraceLogger.instance.warn('money', 'the places a till may sell from were not read', error: e, stackTrace: st);
+      _error = e;
+    }
+  }
+
+  List<Widget> fields(BuildContext context, VoidCallback refresh) {
+    final l10n = context.l10n;
+    if (_error case final error?) {
+      return [
+        const FormGap(),
+        ReadFailureBanner(
+          error: error,
+          retryKey: const ValueKey('drawer-till-places-retry'),
+          onRetry: () => unawaited(read().whenComplete(refresh)),
+        ),
+      ];
+    }
+    final offered = _places;
+    if (offered == null) return const [];
+    return [
+      const FormGap(),
+      AppDropdownField<String>(
+        key: const ValueKey('drawer-till-selling-place'),
+        label: l10n.tillDrawerSellingPlace,
+        value: id ?? _businessPlace,
+        items: [
+          (_businessPlace, l10n.tillDrawerSellingPlaceBusiness(offered.defaultCode)),
+          for (final p in offered.places) (p.id, p.label),
+          // the place the till has, when the list no longer offers it: shown and saved as it was read
+          if (id case final stored? when !offered.places.any((p) => p.id == stored)) (stored, l10n.tillDrawerSellingPlaceStored),
+        ],
+        onChanged: (v) {
+          id = v == null || v == _businessPlace ? null : v;
+          refresh();
+        },
+      ),
+      const FormGap.small(),
+      Text(l10n.tillDrawerSellingPlaceNote, style: Theme.of(context).textTheme.bodySmall),
+    ];
+  }
 }
 
 /// The receipt and drawer pickers' choice of none of the till's own: the device's printer setting decides.
