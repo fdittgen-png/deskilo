@@ -39006,6 +39006,30 @@ class AppLocalizationsEs extends AppLocalizations {
       'Café, impresión, taquillas: lo que los miembros pueden añadir.';
 
   @override
+  String get setupStepHintSessionPasses =>
+      'Bonos de clases y abonos vendidos para pagar las sesiones.';
+
+  @override
+  String get setupStepHintSessionPractitioners =>
+      'Quién imparte cada clase o cita, y su horario semanal.';
+
+  @override
+  String get setupStepHintSessionRooms =>
+      'Dónde tienen lugar las sesiones; una sesión en línea no necesita sala.';
+
+  @override
+  String get setupStepHintSessionRules =>
+      'Con cuánta antelación se abre una sesión, cuándo se cierra la reserva y hasta cuándo es gratis cancelar.';
+
+  @override
+  String get setupStepHintSessionServices =>
+      'Un servicio ofrecido como clase o cita, con su duración y su precio.';
+
+  @override
+  String get setupStepHintSessionTimetable =>
+      'Las clases de cada semana, repetidas a partir del horario.';
+
+  @override
   String get setupStepHintVat => 'Los tipos que aplica y sus declaraciones.';
 
   @override
@@ -39112,6 +39136,24 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get setupStepTitleServices => 'Servicios';
+
+  @override
+  String get setupStepTitleSessionPasses => 'Bonos y abonos';
+
+  @override
+  String get setupStepTitleSessionPractitioners => 'Profesores y horarios';
+
+  @override
+  String get setupStepTitleSessionRooms => 'Salas de clases';
+
+  @override
+  String get setupStepTitleSessionRules => 'Reglas de reserva y cancelación';
+
+  @override
+  String get setupStepTitleSessionServices => 'Clases y citas';
+
+  @override
+  String get setupStepTitleSessionTimetable => 'Horario semanal';
 
   @override
   String get setupStepTitleVat => 'IVA';

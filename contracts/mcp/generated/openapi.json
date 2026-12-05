@@ -2945,6 +2945,9 @@
             "enum": [
               "invite",
               "services",
+              "session_rooms",
+              "session_passes",
+              "session_rules",
               "new_members",
               "notifications",
               "limits",

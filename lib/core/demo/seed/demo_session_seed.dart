@@ -99,3 +99,14 @@ const demoSessionProducts = <String, List<SessionProduct>>{
     ),
   ],
 };
+
+/// #3641 -- what the Demo business [workspaceId] has set up of its sessions, as `workspace_setup_status` reads it:
+/// who gives them with their hours, a room, the weekly timetable and the passes it sells.
+Map<String, bool> demoSessionSetupEvidence(String workspaceId, DateTime today) => {
+  'session_practitioners': (demoSessionPractitioners[workspaceId] ?? const []).any(
+    (p) => !p.retired && p.hours.isNotEmpty,
+  ),
+  'session_rooms': (demoSessionRooms[workspaceId] ?? const []).any((r) => !r.retired),
+  'session_timetable': (demoSessionTimetable(today)[workspaceId] ?? const []).any((e) => !e.retired),
+  'session_passes': (demoSessionProducts[workspaceId] ?? const []).any((p) => p.active),
+};

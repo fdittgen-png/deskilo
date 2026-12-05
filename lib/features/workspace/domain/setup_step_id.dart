@@ -36,6 +36,13 @@ enum SetupStepId {
   firstBooking('first_booking'),
   recovery('recovery'),
   assistant('assistant'),
+  // #3641 — the sessions a business gives
+  sessionServices('session_services'),
+  sessionPractitioners('session_practitioners'),
+  sessionRooms('session_rooms'),
+  sessionTimetable('session_timetable'),
+  sessionPasses('session_passes'),
+  sessionRules('session_rules'),
 
   /// A step this app does not know.
   unknown('');

@@ -29,6 +29,10 @@ import 'lint_sources.dart';
 /// `function` re-created after being patched, each verified by hand.
 /// Recorded as `function@recreating-migration`.
 const _reviewed = {
+  // #3641/1090 restates workspace_setup_status from the LIVE dev body (pg_get_functiondef at schema 1085): its logic md5,
+  // comments and whitespace aside, equals the snapshot's (3da40716…), so every earlier patch is carried; it adds the five
+  // session detectors and codes the refusal DKN01 (sentence kept); probed on dev with pgTAP 691, rolled back.
+  'workspace_setup_status@1090',
   // #3636/1085 restates calendar_items from the LIVE dev body (pg_get_functiondef at schema 1080): its logic md5, comments
   // and whitespace aside, equals the snapshot's (9ad37e4e…), so every earlier patch is carried; it adds the kind
   // 'session', codes its two refusals (DKO12, DKO13, sentences kept) and revokes anon; probed on dev, rolled back.

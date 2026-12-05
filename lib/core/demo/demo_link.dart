@@ -50,6 +50,11 @@ const demoLinkRoutes = {
   '/settings/payment-terms',
   '/settings/assistant-setup',
   '/stock', // #4161 — the stock records
+  // #3641 — the screens the session steps open.
+  '/sessions/practitioners',
+  '/sessions/rooms',
+  '/sessions/timetable',
+  '/sessions/products',
 };
 
 /// A screen the demo may start on: one of [demoLinkRoutes], or a setup
