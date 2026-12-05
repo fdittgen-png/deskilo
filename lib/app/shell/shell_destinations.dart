@@ -88,7 +88,7 @@ List<ShellNav> shellNavFor(
   Set<WorkspacePermission> permissions,
 ) {
   final branches = visibleShellBranches(features, permissions);
-  final classes = offersClasses(features, permissions);
+  final classes = _offersClasses(features, permissions);
   if (features.contains(WorkspaceFeature.placeBooking)) {
     return [
       if (classes) _classes,
@@ -122,7 +122,7 @@ const _classes = ShellNav('classes', ShellBranch.messages, location: Routes.sess
 /// Whether the business gives sessions and the person may book one: the
 /// rule of the classes' route (session_routes.dart), so the entry and the
 /// page agree.
-bool offersClasses(
+bool _offersClasses(
   Set<WorkspaceFeature> features,
   Set<WorkspacePermission> permissions,
 ) =>

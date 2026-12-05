@@ -60,6 +60,7 @@ Future<void> _pump(WidgetTester tester, {required bool places, bool web = false}
               'workspaceOverview': true,
               'invoicing': true,
               'moneyTab': true,
+              'decisionSurface': true,
             },
           ),
         ),
@@ -104,9 +105,15 @@ void main() {
     await tester.pumpAndSettle();
     final reserve = find.byKey(const ValueKey('drawer-reserve'));
     final classes = find.byKey(const ValueKey('drawer-nav-classes'));
+    final attention = find.byKey(const ValueKey('drawer-attention'));
     expect(reserve, findsOneWidget);
     expect(classes, findsOneWidget);
+    expect(attention, findsOneWidget, reason: 'what needs the person is in the menu while the decision surface is on');
     expect(tester.getTopLeft(reserve).dy, lessThan(tester.getTopLeft(classes).dy));
+    expect(tester.getTopLeft(classes).dy, lessThan(tester.getTopLeft(attention).dy));
+    await tester.tap(attention);
+    await tester.pumpAndSettle();
+    expect(GoRouter.of(tester.element(find.byType(Scaffold).first)).routeInformationProvider.value.uri.path, '/attention');
   });
 
   testWidgets('a studio without places still shows Classes', (tester) async {
