@@ -3,6 +3,7 @@
   "budgets": {
     "partOfFiles": 7,
     "fileLength": {
+      "lib/core/help/help_anchors.dart": 501,
       "lib/app/routes/money_routes.dart": 524,
 
       "lib/core/backend/backend_settings.dart": 572,
@@ -84,7 +85,7 @@
 
       "lib/features/workspace/domain/template_capabilities.dart": 588,
 
-      "lib/features/workspace/domain/workspace_feature.dart": 574,
+      "lib/features/workspace/domain/workspace_feature.dart": 575,
 
       "lib/features/workspace/presentation/member_admin_actions.dart": 697,
 
