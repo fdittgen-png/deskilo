@@ -2,6 +2,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/codes/dk_code.dart';
+import '../../../../core/data/server_error.dart';
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/i18n/app_format.dart';
@@ -14,7 +16,6 @@ import '../../../../l10n/app_localizations.dart';
 import '../../../workspace/domain/workspace_feature.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../domain/billing_rules.dart';
-import '../../domain/billing_rules_repository.dart';
 import '../../providers/money_providers.dart';
 
 /// Owner dialog for the two automatic invoice runs (#802).
@@ -59,21 +60,15 @@ class _BillingDialogState extends ConsumerState<_BillingDialog> {
       await ref
           .read(billingRulesRepositoryProvider)
           .setBillingRules(workspace.id, _rules, read: widget.initial);
-    } on BillingRulesConflict catch (e, st) {
-      // #4674 — someone changed the rules meanwhile: nothing was saved, what was chosen stays on screen.
-      TraceLogger.instance.log(TraceLevel.info, 'money', 'billing rules changed meanwhile', error: e, stackTrace: st);
-      if (!mounted) return;
-      setState(() => _busy = false);
-      AppSnack.error(context, l10n.workspaceSettingsConflict);
-      return;
     } on Object catch (e, st) {
       TraceLogger.instance.error('money', 'set billing rules failed',
           error: e, stackTrace: st);
       if (!mounted) return;
       setState(() => _busy = false);
+      // #4674 — DK409: someone changed the rules meanwhile; nothing was saved, what was chosen stays on screen.
       AppSnack.error(
         context,
-        l10n.workspaceGenericError,
+        serverErrorCode(e) == DkCode.dk409 ? l10n.workspaceSettingsConflict : l10n.workspaceGenericError,
       );
       return;
     }
