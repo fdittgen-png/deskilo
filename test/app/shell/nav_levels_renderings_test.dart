@@ -39,7 +39,7 @@ Future<void> _railShows(WidgetTester tester, String key) async {
     100,
     scrollable: find.descendant(of: find.byType(DeskRail), matching: find.byType(Scrollable)).first,
   );
-  await tester.pumpAndSettle();
+  await tester.pump();
 }
 
 /// The app for an owner of a business with every feature, at [size].
