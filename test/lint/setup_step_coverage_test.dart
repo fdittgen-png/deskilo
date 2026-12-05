@@ -24,6 +24,8 @@ const _withoutStepBaseline = 0;
 /// (#2871). Every other level feature is a step's own or taken in by a
 /// step's page (`setupStepTakesIn`).
 const _switches = <WorkspaceFeature>{
+  // #4621 — the summary of several businesses: where a person opens, nothing to set up.
+  WorkspaceFeature.businessesSummary,
   // #3610 — search and keys: how the app is driven, nothing to set up.
   WorkspaceFeature.quickSearch,
   // #4004 — the organisation: an owner makes one from the head business

@@ -3788,7 +3788,7 @@
   },
   "businessesSummaryOverdue": "{count, plural, one{{count} überfällig: {amount}} other{{count} überfällig: {amount}}}",
   "@businessesSummaryOverdue": {
-    "description": "#4621 the summary of my businesses",
+    "description": "#4621 the summary of my businesses; amount arrives formatted in its currency",
     "placeholders": {
       "count": {
         "type": "int"
@@ -3829,7 +3829,7 @@
   },
   "businessesSummaryTotal": "{currency}, {businesses, plural, one{{businesses} Unternehmen} other{{businesses} Unternehmen}}: {amount} überfällig",
   "@businessesSummaryTotal": {
-    "description": "#4621 the summary of my businesses",
+    "description": "#4621 the summary of my businesses; amount arrives formatted in its currency",
     "placeholders": {
       "currency": {
         "type": "String"
@@ -3844,7 +3844,7 @@
   },
   "businessesSummaryTotalIncomplete": "{currency}, {businesses, plural, one{{businesses} Unternehmen} other{{businesses} Unternehmen}}: {amount} überfällig, ohne die ohne Zahl",
   "@businessesSummaryTotalIncomplete": {
-    "description": "#4621 the summary of my businesses",
+    "description": "#4621 the summary of my businesses; amount arrives formatted in its currency",
     "placeholders": {
       "currency": {
         "type": "String"

@@ -7599,6 +7599,7 @@ const Set<String> uiRoutes = {
   '/task-workbench',
   '/account-activity',
   '/organisation/:id/overview',
+  '/businesses',
   '/linked-accounts',
   '/discover/workspace',
   '/account-messages/thread',

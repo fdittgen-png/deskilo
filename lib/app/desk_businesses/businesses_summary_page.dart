@@ -25,6 +25,7 @@ import '../../features/workspace/providers/active_workspace_providers.dart';
 import '../../features/workspace/providers/businesses_summary_providers.dart';
 import '../../l10n/app_localizations.dart';
 import '../route_classes.dart' show kDefaultHome;
+import 'business_decisions.dart';
 
 /// The width a card takes in the grid.
 const double _cardWidth = 360;
@@ -200,6 +201,7 @@ class _Decisions extends ConsumerWidget {
     final l10n = context.l10n;
     return ref.watch(businessDecisionsProvider(row.workspaceId)).when(
       loading: () => Text(l10n.businessesSummaryDecisionsReading),
+      // #4414 kept: one line of a card; a failed read says so there and keeps its Try again, the card stays.
       error: (_, _) => TextButton(
         key: ValueKey('business-decisions-retry-${row.workspaceId}'),
         onPressed: () => ref.invalidate(businessDecisionsProvider(row.workspaceId)),

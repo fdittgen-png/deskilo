@@ -17,7 +17,11 @@ declare
   v_unpaid int;
   v_withheld text;
 begin
-  if auth.uid() is null or public.mcp_is_delegated() then
+  -- a personal read across businesses: no one, or an assistant acting for someone, reads nothing
+  if auth.uid() is null then
+    return v_out;
+  end if;
+  if public.mcp_is_delegated() then
     return v_out;
   end if;
   for v_ws in

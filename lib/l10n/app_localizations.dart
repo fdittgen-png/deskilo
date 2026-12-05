@@ -10535,7 +10535,7 @@ abstract class AppLocalizations {
   /// **'Off, the app opens on this summary. Kept on this device.'**
   String get businessesSummaryOpenLastHint;
 
-  /// #4621 the summary of my businesses
+  /// #4621 the summary of my businesses; amount arrives formatted in its currency
   ///
   /// In en, this message translates to:
   /// **'{count, plural, one{{count} overdue: {amount}} other{{count} overdue: {amount}}}'**
@@ -10565,13 +10565,13 @@ abstract class AppLocalizations {
   /// **'Today: {bookings, plural, one{{bookings} booking} other{{bookings} bookings}}, {sessions, plural, one{{sessions} session} other{{sessions} sessions}}'**
   String businessesSummaryToday(int bookings, int sessions);
 
-  /// #4621 the summary of my businesses
+  /// #4621 the summary of my businesses; amount arrives formatted in its currency
   ///
   /// In en, this message translates to:
   /// **'{currency}, {businesses, plural, one{{businesses} business} other{{businesses} businesses}}: {amount} overdue'**
   String businessesSummaryTotal(String currency, int businesses, String amount);
 
-  /// #4621 the summary of my businesses
+  /// #4621 the summary of my businesses; amount arrives formatted in its currency
   ///
   /// In en, this message translates to:
   /// **'{currency}, {businesses, plural, one{{businesses} business} other{{businesses} businesses}}: {amount} overdue, without the ones that gave no figure'**

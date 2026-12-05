@@ -9,6 +9,7 @@ import 'package:meta/meta.dart';
 
 import 'member.dart';
 import 'workspace.dart';
+import 'workspace_feature.dart';
 import 'workspace_permission.dart';
 
 /// Why a business's figures are not shown.
@@ -125,7 +126,7 @@ List<SummaryCurrencyTotal> summaryTotalsOf(List<BusinessSummary> rows) {
 }
 
 /// The rights of running a business, besides owning or administering it (the server's list in 1082).
-const runningRights = {
+const _runningRights = {
   WorkspacePermission.manageReservations,
   WorkspacePermission.manageServices,
   WorkspacePermission.viewFinances,
@@ -136,8 +137,19 @@ int businessesRunBy(List<Member> members, List<Workspace> workspaces) => members
   if (m.status != MemberStatus.active) return false;
   if (m.isOwner || m.isAdmin) return true;
   final workspace = workspaces.where((w) => w.id == m.workspaceId).firstOrNull;
-  return effectivePermissions(m, workspace).intersection(runningRights).isNotEmpty;
+  return effectivePermissions(m, workspace).intersection(_runningRights).isNotEmpty;
 }).length;
+
+/// Why [member] reads no money figures of [workspace], as the server decides: the overview's rights first, then the
+/// overview itself.
+SummaryWithheld summaryWithheldFor(Member member, Workspace workspace) {
+  final rights = effectivePermissions(member, workspace);
+  if (!rights.contains(WorkspacePermission.viewFinances) || !rights.contains(WorkspacePermission.viewAnalytics)) {
+    return SummaryWithheld.notPermitted;
+  }
+  final features = effectiveFeatures(resolveEnabledFeatures(workspace.featureFlags));
+  return features.contains(WorkspaceFeature.workspaceOverview) ? SummaryWithheld.none : SummaryWithheld.notEnabled;
+}
 
 /// Whether the person opens on the summary: it is on where they were last, they run two businesses or more, and they
 /// did not choose to open in the last business.

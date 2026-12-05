@@ -1,19 +1,18 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4621 -- what the summary of a person's businesses reads: the businesses with their figures (one read on the
-// personal client), the decision lines waiting for the person in each business (read per business with the inbox's
-// own rule, each on its own: one that fails never hides the others), where the person chose to open, and whether
-// they open on the summary. The Demo overrides the port.
+// personal client), where the person chose to open, and whether they open on the summary. The Demo overrides the
+// port; the decisions waiting in each business are read beside the page (lib/app/desk_businesses).
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/backend/context_client_providers.dart' show personalClientProvider;
 import '../../../core/storage/start_page_store.dart';
-import '../../events/domain/workspace_event.dart' show eventsAwaitingDecisionBy;
-import '../../events/providers/event_providers.dart' show eventRepositoryProvider;
 import '../data/supabase_businesses_summary.dart';
 import '../domain/businesses_summary.dart';
 import '../domain/workspace_feature.dart';
 import 'workspace_providers.dart';
+
+export '../domain/businesses_summary.dart' show BusinessSummary, BusinessesSummaryPort, businessesRunBy, summaryWithheldFor;
 
 /// Where the summary is read. The Demo overrides it.
 final businessesSummaryPortProvider = Provider<BusinessesSummaryPort>(
@@ -25,32 +24,21 @@ final businessesSummaryProvider = FutureProvider.autoDispose<List<BusinessSummar
   (ref) => ref.watch(businessesSummaryPortProvider).read(),
 );
 
-/// How many events of [workspaceId] wait for the person's decision: the inbox's own rule, read for that business.
-final businessDecisionsProvider = FutureProvider.autoDispose.family<int, String>((ref, workspaceId) async {
-  final member = (await ref.watch(myMembershipsProvider.future)).where((m) => m.workspaceId == workspaceId).firstOrNull;
-  if (member == null) return 0;
-  final repository = ref.watch(eventRepositoryProvider);
-  final events = await repository.fetchEvents(workspaceId);
-  final policies = await repository.fetchValidationPolicies(workspaceId);
-  final decisions = await repository.fetchDecisions(workspaceId, [for (final e in events) e.id]);
-  return eventsAwaitingDecisionBy(member, events, policies: policies, decisions: decisions).length;
-});
-
 /// Where a person who runs several businesses opens on this device.
-final startPageStoreProvider = Provider<StartPageStore>((ref) => const PrefsStartPageStore());
+final _startPageStoreProvider = Provider<StartPageStore>((ref) => const PrefsStartPageStore());
 
 /// The person's choice of where to open; the summary until they choose otherwise.
 final startPageProvider = FutureProvider<StartPage>((ref) async {
   final account = ref.watch(currentAccountIdProvider);
   if (account == null) return StartPage.summary;
-  return ref.watch(startPageStoreProvider).read(account);
+  return ref.watch(_startPageStoreProvider).read(account);
 });
 
 /// Keeps the person's choice of where to open.
 Future<void> chooseStartPage(WidgetRef ref, StartPage page) async {
   final account = ref.read(currentAccountIdProvider);
   if (account == null) return;
-  await ref.read(startPageStoreProvider).write(account, page);
+  await ref.read(_startPageStoreProvider).write(account, page);
   ref.invalidate(startPageProvider);
 }
 
@@ -64,7 +52,7 @@ final opensOnSummaryProvider = Provider<bool?>((ref) {
   if (memberships.isLoading || workspaces.isLoading || page.isLoading) return null;
   return opensOnSummary(
     featureOn: ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.businessesSummary),
-    businessesRun: businessesRunBy(memberships.value ?? const [], workspaces.value ?? const []),
+    businessesRun: businessesRunBy(memberships.requireValue, workspaces.requireValue),
     lastBusinessChosen: page.value == StartPage.lastBusiness,
   );
 });

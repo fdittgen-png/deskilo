@@ -3788,7 +3788,7 @@
   },
   "businessesSummaryOverdue": "{count, plural, one{{count} vencida: {amount}} other{{count} vencidas: {amount}}}",
   "@businessesSummaryOverdue": {
-    "description": "#4621 the summary of my businesses",
+    "description": "#4621 the summary of my businesses; amount arrives formatted in its currency",
     "placeholders": {
       "count": {
         "type": "int"
@@ -3829,7 +3829,7 @@
   },
   "businessesSummaryTotal": "{currency}, {businesses, plural, one{{businesses} negocio} other{{businesses} negocios}}: {amount} vencido",
   "@businessesSummaryTotal": {
-    "description": "#4621 the summary of my businesses",
+    "description": "#4621 the summary of my businesses; amount arrives formatted in its currency",
     "placeholders": {
       "currency": {
         "type": "String"
@@ -3844,7 +3844,7 @@
   },
   "businessesSummaryTotalIncomplete": "{currency}, {businesses, plural, one{{businesses} negocio} other{{businesses} negocios}}: {amount} vencido, sin los que no dieron cifra",
   "@businessesSummaryTotalIncomplete": {
-    "description": "#4621 the summary of my businesses",
+    "description": "#4621 the summary of my businesses; amount arrives formatted in its currency",
     "placeholders": {
       "currency": {
         "type": "String"

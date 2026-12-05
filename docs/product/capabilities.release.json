@@ -1508,6 +1508,12 @@
       ]
     },
     {
+      "key": "businessesSummary",
+      "maturity": "beta",
+      "lifecycle": "active",
+      "capabilities": []
+    },
+    {
       "key": "calendarFileExport",
       "maturity": "beta",
       "lifecycle": "active",
