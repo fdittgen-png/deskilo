@@ -80,6 +80,17 @@ class _BoardCard extends ConsumerWidget {
     ref.invalidate(connectedTillBoardsProvider(workspaceId));
   }
 
+  /// #4472, #4473 -- the owner's choice for the board: a seat display's place, or a till's or price tag's purpose.
+  Future<void> _savePurpose(WidgetRef ref, TillBoardChoice choice) async {
+    final port = ref.read(tillBoardPortProvider);
+    if (choice.place case final TillBoardPlace place) {
+      await port.setPlace(board.id, place);
+    } else {
+      await port.setPurpose(board.id, choice.purpose, itemId: choice.itemId);
+    }
+    ref.invalidate(connectedTillBoardsProvider(workspaceId));
+  }
+
   Future<bool> _confirm(BuildContext context, String title, String body, String action) async =>
       await showDialog<bool>(
         context: context,
@@ -170,15 +181,7 @@ class _BoardCard extends ConsumerWidget {
                       onPressed: () => showTillBoardPurposeSheet(
                         context,
                         board: board,
-                        save: (choice) async {
-                          final port = ref.read(tillBoardPortProvider);
-                          if (choice.place case final TillBoardPlace place) {
-                            await port.setPlace(board.id, place);
-                          } else {
-                            await port.setPurpose(board.id, choice.purpose, itemId: choice.itemId);
-                          }
-                          ref.invalidate(connectedTillBoardsProvider(workspaceId));
-                        },
+                        save: (choice) => _savePurpose(ref, choice),
                       ),
                       child: Text(l10n.devicePairingPurpose),
                     ),
