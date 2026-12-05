@@ -4458,6 +4458,7 @@ You put your classes on the week once; their sessions are made for the coming we
 - A practitioner or a room already busy at that time is refused, and the message names the day.
 - **When the clock changes on that day** decides a time the clock skips or repeats: **Time before the change** or **Time after the change**.
 - Retiring an entry takes away its sessions nobody booked; a booked session stays as it is.
+- On a wide screen, **Week planner** in **Classes and appointments** shows the week's sessions with the **Session rooms** or the **Practitioners** as columns and the hours down; the arrows and **Today** move the week. A business that also books places switches between the two with **Places** and **Classes** at the top of the **Calendar**.
 
 **See also:** [Practitioners](help:user.sessions.practitioners) · [Session rooms](help:user.sessions.rooms)
 

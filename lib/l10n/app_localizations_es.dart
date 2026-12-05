@@ -6906,6 +6906,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get calendarAllLevels => 'Todas las plantas';
 
   @override
+  String get calendarBoardPlaces => 'Plazas';
+
+  @override
+  String get calendarBoardSessions => 'Clases';
+
+  @override
   String get calendarCancelFollowing => 'Cancelar esta y las siguientes';
 
   @override
@@ -35366,6 +35372,19 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sessionNameRequired => 'Dale un nombre.';
+
+  @override
+  String get sessionPlannerCancelled => 'Cancelada';
+
+  @override
+  String get sessionPlannerEmpty =>
+      'Aún no hay salas ni profesionales para planificar.';
+
+  @override
+  String get sessionPlannerOnline => 'En línea';
+
+  @override
+  String get sessionPlannerTitle => 'Planificador semanal';
 
   @override
   String get sessionPractitionerAdd => 'Añadir un profesional';

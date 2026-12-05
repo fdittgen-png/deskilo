@@ -79,6 +79,8 @@ const _keysBefore = <String>{
   'drawer-session-rooms',
   'drawer-session-practitioners',
   'drawer-session-products',
+  // #3636 -- the week planner.
+  'drawer-session-planner',
 };
 
 /// #4620 -- the entries that are main activities of who holds every right: they open the menu, in no group.

@@ -14,25 +14,38 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/ui/adaptive/window_class.dart';
 import '../../features/calendar/presentation/screens/calendar_branch.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
+import '../../features/workspace/domain/workspace_permission.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
+import '../desk_planner/desk_planner.dart';
+import '../desk_planner/desk_planner_page.dart';
 import 'desk_calendar_page.dart';
 
 class DeskCalendarBranch extends ConsumerWidget {
   const DeskCalendarBranch({this.query = const {}, super.key});
 
-  /// The address' query: the view, the day and the open booking.
+  /// The address' query: the board, the view, the day and the open booking or week.
   final Map<String, String> query;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final features = ref.watch(enabledFeaturesSyncProvider);
+    final desk = features.contains(WorkspaceFeature.calendarHub) &&
+        WindowClass.of(context).atLeast(WindowClass.expanded);
     // #3863 — the desk's grids are places down the side: a business
     // without places keeps the calendar it has on every window.
-    final hub =
-        features.contains(WorkspaceFeature.calendarHub) &&
-        features.contains(WorkspaceFeature.placeBooking);
-    return hub && WindowClass.of(context).atLeast(WindowClass.expanded)
-        ? DeskCalendarPage(query: query)
-        : const CalendarBranch();
+    // #3636 — a business planning sessions has the planner, to whoever may
+    // manage its services; with places too, a switch chooses the board.
+    final boards = calendarBoardsOf(
+      places: features.contains(WorkspaceFeature.placeBooking),
+      sessions: features.contains(WorkspaceFeature.sessions) &&
+          ref.watch(myPermissionsProvider).contains(WorkspacePermission.manageServices),
+    );
+    if (!desk || boards.isEmpty) return const CalendarBranch();
+    final board = CalendarBoard.of(query, boards);
+    final boardSwitch = boards.length > 1 ? CalendarBoardSwitch(board: board) : null;
+    return switch (board) {
+      CalendarBoard.places => DeskCalendarPage(query: query, boardSwitch: boardSwitch),
+      CalendarBoard.sessions => DeskPlannerPage(query: query, boardSwitch: boardSwitch),
+    };
   }
 }
