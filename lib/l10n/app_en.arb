@@ -12802,10 +12802,6 @@
   "@devicePairingPurposePriceTag": {
     "description": "#4472 Settings › Devices: a board is a till or the price tag of one item"
   },
-  "devicePairingPurposeTill": "Till",
-  "@devicePairingPurposeTill": {
-    "description": "#4472 Settings › Devices: a board is a till or the price tag of one item"
-  },
   "devicePairingRefusedAlphabet": "A board's code never holds 0, O, 1, I or L, nor other signs: check the character on the board.",
   "@devicePairingRefusedAlphabet": {
     "description": "#4466 Settings › Devices: connecting a till board by its QR code or its typed code"

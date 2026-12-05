@@ -15227,12 +15227,6 @@ abstract class AppLocalizations {
   /// **'Price tag'**
   String get devicePairingPurposePriceTag;
 
-  /// #4472 Settings › Devices: a board is a till or the price tag of one item
-  ///
-  /// In en, this message translates to:
-  /// **'Till'**
-  String get devicePairingPurposeTill;
-
   /// #4466 Settings › Devices: connecting a till board by its QR code or its typed code
   ///
   /// In en, this message translates to:

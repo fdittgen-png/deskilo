@@ -17,7 +17,7 @@ const Duration _pendingAge = Duration(minutes: 20);
 const Duration _contactAge = Duration(minutes: 2);
 
 /// #4472 -- the Demo's price tag: a second board at the front counter, showing the gift basket.
-const demoPriceTagBoardId = 'demo-board-tag';
+const _priceTagBoardId = 'demo-board-tag';
 
 /// The QR code the Demo's till board shows (the tests scan it).
 @visibleForTesting
@@ -61,8 +61,8 @@ class DemoTillBoards implements TillBoardPort {
   }
 
   /// #4472 -- the price tag beside the front counter's board, paired and showing one item.
-  void _seedTag() => _boards[demoPriceTagBoardId] = TillBoard(
-    id: demoPriceTagBoardId,
+  void _seedTag() => _boards[_priceTagBoardId] = TillBoard(
+    id: _priceTagBoardId,
     tillId: 'demo-till-front',
     tillName: 'Front counter',
     deviceId: '22222222-2222-4222-8222-222222222222',
@@ -81,7 +81,9 @@ class DemoTillBoards implements TillBoardPort {
     final b = _boards[boardId];
     if (b == null) return false;
     if ((purpose == TillBoardPurpose.till) != (itemId == null)) throw const TillBoardRefused(TillBoardRefusal.item);
-    if (purpose == TillBoardPurpose.priceTag && b.pending != null) throw const TillBoardRefused(TillBoardRefusal.pending);
+    if (purpose == TillBoardPurpose.priceTag && b.pending != null) {
+      throw const TillBoardRefused(TillBoardRefusal.pending);
+    }
     _boards[boardId] = TillBoard(
       id: b.id,
       tillId: b.tillId,
@@ -146,7 +148,8 @@ class DemoTillBoards implements TillBoardPort {
   @override
   Future<List<TillBoard>> cashierBoards(String workspaceId) async => [
     for (final b in _boards.values)
-      if (b.status == TillBoardStatus.paired && b.purpose == TillBoardPurpose.till) // #4472 -- a price tag sells nothing
+      // #4472 -- a price tag sells nothing
+      if (b.status == TillBoardStatus.paired && b.purpose == TillBoardPurpose.till)
         if (b.lease != null && !b.lease!.expiresAt.isAfter(_now())) b.copyWith(lease: () => null) else b,
   ];
 

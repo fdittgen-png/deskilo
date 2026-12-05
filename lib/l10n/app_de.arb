@@ -5701,7 +5701,6 @@
   "devicePairingPurposeItem": "Angezeigter Artikel",
   "devicePairingPurposeItemRequired": "Wählen Sie den Artikel, den das Schild zeigt",
   "devicePairingPurposePriceTag": "Preisschild",
-  "devicePairingPurposeTill": "Kasse",
   "devicePairingRefusedAlphabet": "Der Code eines Terminals enthält nie 0, O, 1, I oder L und keine anderen Zeichen: prüfen Sie das Zeichen auf dem Terminal.",
   "devicePairingRefusedCheck": "Kein Terminal zeigt diesen Code: ein Zeichen ist falsch, oder zwei sind vertauscht. Vergleichen Sie ihn mit dem Terminal.",
   "devicePairingRefusedLength": "Der Code eines Terminals hat 10 Zeichen, etwa XXXXX-XXXXX.",

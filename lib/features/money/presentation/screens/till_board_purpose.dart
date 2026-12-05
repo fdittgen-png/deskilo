@@ -5,7 +5,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/devices/connected_boards_provider.dart';
 import '../../../../core/devices/device_board.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/trace/trace_logger.dart';
@@ -26,12 +25,12 @@ String? tillBoardPurposeLine(BuildContext context, TillBoard board) => switch (b
   },
 };
 
-/// Opens the purpose of [board]; true when it was saved.
+/// Opens the purpose of [board]; [save] sends the choice (the item only for a price tag) and throws the server's
+/// refusal. True when it was saved.
 Future<bool> showTillBoardPurposeSheet(
-  BuildContext context,
-  WidgetRef ref, {
-  required String workspaceId,
+  BuildContext context, {
   required TillBoard board,
+  required Future<void> Function(TillBoardPurpose purpose, String? itemId) save,
 }) {
   final l10n = context.l10n;
   var purpose = board.purpose;
@@ -47,14 +46,8 @@ Future<bool> showTillBoardPurposeSheet(
           : const {},
       onSubmit: () async {
         try {
-          await ref
-              .read(tillBoardPortProvider)
-              .setPurpose(board.id, purpose, itemId: purpose == TillBoardPurpose.priceTag ? item : null);
-          ref.invalidate(connectedTillBoardsProvider(workspaceId));
+          await save(purpose, purpose == TillBoardPurpose.priceTag ? item : null);
           return null;
-        } on TillBoardRefused catch (e, st) {
-          TraceLogger.instance.log(TraceLevel.info, 'till', 'a board purpose refused', error: e, stackTrace: st);
-          return e.reason == TillBoardRefusal.item ? l10n.devicePairingItemRefused : tillBoardFailureText(l10n, e);
         } on Object catch (e, st) {
           TraceLogger.instance.log(TraceLevel.info, 'till', 'a board purpose not saved', error: e, stackTrace: st);
           return tillBoardFailureText(l10n, e);
@@ -66,7 +59,7 @@ Future<bool> showTillBoardPurposeSheet(
           choices: [
             AppChoice(
               value: TillBoardPurpose.till,
-              label: l10n.devicePairingPurposeTill,
+              label: l10n.tillTitle,
               key: const ValueKey('device-board-purpose-till'),
             ),
             AppChoice(
@@ -84,6 +77,7 @@ Future<bool> showTillBoardPurposeSheet(
         if (purpose == TillBoardPurpose.priceTag) ...[
           const FormGap(),
           _ItemPicker(
+            key: const ValueKey('device-board-purpose-items'),
             value: item,
             onChanged: (v) {
               item = v;
@@ -98,7 +92,7 @@ Future<bool> showTillBoardPurposeSheet(
 
 /// The business's sellable items, by name; a chosen item no longer among them is not offered.
 class _ItemPicker extends ConsumerWidget {
-  const _ItemPicker({required this.value, required this.onChanged});
+  const _ItemPicker({super.key, required this.value, required this.onChanged});
 
   final String? value;
   final ValueChanged<String?> onChanged;

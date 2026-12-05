@@ -325,10 +325,6 @@
   "@devicePairingPurpose": {
     "description": "#4472 Settings › Devices: a board is a till or the price tag of one item"
   },
-  "devicePairingPurposeTill": "Till",
-  "@devicePairingPurposeTill": {
-    "description": "#4472 Settings › Devices: a board is a till or the price tag of one item"
-  },
   "devicePairingPurposePriceTag": "Price tag",
   "@devicePairingPurposePriceTag": {
     "description": "#4472 Settings › Devices: a board is a till or the price tag of one item"

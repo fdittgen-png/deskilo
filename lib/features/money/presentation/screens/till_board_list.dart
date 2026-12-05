@@ -166,7 +166,14 @@ class _BoardCard extends ConsumerWidget {
                   if (!waiting)
                     TextButton(
                       key: ValueKey('device-board-purpose-${board.shortId}'),
-                      onPressed: () => showTillBoardPurposeSheet(context, ref, workspaceId: workspaceId, board: board),
+                      onPressed: () => showTillBoardPurposeSheet(
+                        context,
+                        board: board,
+                        save: (purpose, item) async {
+                          await ref.read(tillBoardPortProvider).setPurpose(board.id, purpose, itemId: item);
+                          ref.invalidate(connectedTillBoardsProvider(workspaceId));
+                        },
+                      ),
                       child: Text(l10n.devicePairingPurpose),
                     ),
                   TextButton(

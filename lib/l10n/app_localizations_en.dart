@@ -9666,9 +9666,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get devicePairingPurposePriceTag => 'Price tag';
 
   @override
-  String get devicePairingPurposeTill => 'Till';
-
-  @override
   String get devicePairingRefusedAlphabet =>
       'A board\'s code never holds 0, O, 1, I or L, nor other signs: check the character on the board.';
 

@@ -1,5 +1,7 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- risk: additive
+-- apps: additive
+-- (two columns on the till boards, a till by default; three functions restated from their live definitions at 1085)
 --
 -- #4472 -- a till board may be a price tag: it shows one item of its business, its name and its price, and sells
 -- nothing. The owner chooses a board's purpose and, for a tag, the item (till_terminal_purpose_set_v1). The board reads
@@ -125,6 +127,7 @@ begin
   end if;
 end;
 $function$;
+revoke execute on function public.till_terminal_proven(uuid, text) from public, anon, authenticated;
 
 -- the owner's list names each board's purpose and its item
 -- restates 1061 (till_terminals_v1, its live definition at 1085): the purpose and the item added to each row
@@ -155,6 +158,8 @@ begin
      where d.workspace_id = p_workspace_id and d.status <> 'revoked'), '[]'::jsonb);
 end;
 $function$;
+revoke execute on function public.till_terminals_v1(uuid) from public, anon;
+grant execute on function public.till_terminals_v1(uuid) to authenticated;
 
 -- whom may sell sees the tills only: a price tag sells nothing
 -- restates 1002 (till_terminal_cashier_boards_v1, its live definition at 1085): price tags left out
@@ -182,5 +187,7 @@ begin
      where d.workspace_id = p_workspace_id and d.status = 'paired' and d.purpose = 'till'), '[]'::jsonb);
 end;
 $function$;
+revoke execute on function public.till_terminal_cashier_boards_v1(uuid) from public, anon;
+grant execute on function public.till_terminal_cashier_boards_v1(uuid) to authenticated;
 
 select public.set_deskilo_schema_version(1089);

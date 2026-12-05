@@ -56,7 +56,6 @@
   "devicePairingLastContact": "Letzter Kontakt: {when}",
   "devicePairingNoContact": "Noch kein Kontakt",
   "devicePairingPurpose": "Verwendung",
-  "devicePairingPurposeTill": "Kasse",
   "devicePairingPurposePriceTag": "Preisschild",
   "devicePairingPriceTagOf": "Preisschild: {item}",
   "devicePairingPriceTagNoItem": "Preisschild: kein Artikel gewählt",

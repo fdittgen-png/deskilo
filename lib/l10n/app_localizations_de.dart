@@ -9748,9 +9748,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get devicePairingPurposePriceTag => 'Preisschild';
 
   @override
-  String get devicePairingPurposeTill => 'Kasse';
-
-  @override
   String get devicePairingRefusedAlphabet =>
       'Der Code eines Terminals enthält nie 0, O, 1, I oder L und keine anderen Zeichen: prüfen Sie das Zeichen auf dem Terminal.';
 

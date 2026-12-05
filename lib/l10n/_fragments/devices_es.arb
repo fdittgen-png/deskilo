@@ -56,7 +56,6 @@
   "devicePairingLastContact": "Último contacto: {when}",
   "devicePairingNoContact": "Aún sin contacto",
   "devicePairingPurpose": "Uso",
-  "devicePairingPurposeTill": "Caja",
   "devicePairingPurposePriceTag": "Etiqueta de precio",
   "devicePairingPriceTagOf": "Etiqueta de precio: {item}",
   "devicePairingPriceTagNoItem": "Etiqueta de precio: ningún artículo elegido",

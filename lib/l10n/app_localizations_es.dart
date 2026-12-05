@@ -9719,9 +9719,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get devicePairingPurposePriceTag => 'Etiqueta de precio';
 
   @override
-  String get devicePairingPurposeTill => 'Caja';
-
-  @override
   String get devicePairingRefusedAlphabet =>
       'El código de un terminal nunca contiene 0, O, 1, I ni L, ni otros signos: compruebe el carácter en el terminal.';
 

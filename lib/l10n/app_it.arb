@@ -5701,7 +5701,6 @@
   "devicePairingPurposeItem": "Articolo mostrato",
   "devicePairingPurposeItemRequired": "Scegli l’articolo che il cartellino mostra",
   "devicePairingPurposePriceTag": "Cartellino prezzo",
-  "devicePairingPurposeTill": "Cassa",
   "devicePairingRefusedAlphabet": "Il codice di un terminale non contiene mai 0, O, 1, I o L, né altri segni: verifichi il carattere sul terminale.",
   "devicePairingRefusedCheck": "Nessun terminale mostra questo codice: un carattere è errato o due sono invertiti. Lo confronti con il terminale.",
   "devicePairingRefusedLength": "Il codice di un terminale ha 10 caratteri, come XXXXX-XXXXX.",

@@ -5701,7 +5701,6 @@
   "devicePairingPurposeItem": "Artículo mostrado",
   "devicePairingPurposeItemRequired": "Elija el artículo que muestra la etiqueta",
   "devicePairingPurposePriceTag": "Etiqueta de precio",
-  "devicePairingPurposeTill": "Caja",
   "devicePairingRefusedAlphabet": "El código de un terminal nunca contiene 0, O, 1, I ni L, ni otros signos: compruebe el carácter en el terminal.",
   "devicePairingRefusedCheck": "Ningún terminal muestra este código: un carácter es incorrecto o dos están intercambiados. Compárelo con el terminal.",
   "devicePairingRefusedLength": "El código de un terminal tiene 10 caracteres, como XXXXX-XXXXX.",
