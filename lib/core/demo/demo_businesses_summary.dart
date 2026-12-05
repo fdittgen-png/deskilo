@@ -8,6 +8,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show yearMonth;
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:meta/meta.dart' show visibleForTesting;
 
+import '../storage/start_page_store.dart';
 import '../text/collation.dart';
 import 'data/demo_overview_kpi_repository.dart';
 import 'demo_fixture.dart';
@@ -16,6 +17,7 @@ import 'demo_spaces.dart';
 /// The Demo's summary in place of the server's.
 List<Override> demoBusinessesSummaryOverrides(DemoFixture fixture) => [
   businessesSummaryPortProvider.overrideWith((ref) => DemoBusinessesSummary(fixture)),
+  startPageStoreProvider.overrideWithValue(InMemoryStartPageStore()),
 ];
 
 /// The businesses the persona of [fixture] runs, by name.

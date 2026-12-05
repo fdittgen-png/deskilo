@@ -36,3 +36,14 @@ class PrefsStartPageStore implements StartPageStore {
   Future<void> write(String account, StartPage page) =>
       _of(account).write(page == StartPage.summary ? null : page.wire);
 }
+
+/// Where the Demo and the tests keep the choice: in memory, for the session.
+class InMemoryStartPageStore implements StartPageStore {
+  final Map<String, StartPage> _pages = {};
+
+  @override
+  Future<StartPage> read(String account) async => _pages[account] ?? StartPage.summary;
+
+  @override
+  Future<void> write(String account, StartPage page) async => _pages[account] = page;
+}

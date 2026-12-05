@@ -24,21 +24,21 @@ final businessesSummaryProvider = FutureProvider.autoDispose<List<BusinessSummar
   (ref) => ref.watch(businessesSummaryPortProvider).read(),
 );
 
-/// Where a person who runs several businesses opens on this device.
-final _startPageStoreProvider = Provider<StartPageStore>((ref) => const PrefsStartPageStore());
+/// Where a person who runs several businesses opens on this device. The Demo keeps it in memory.
+final startPageStoreProvider = Provider<StartPageStore>((ref) => const PrefsStartPageStore());
 
 /// The person's choice of where to open; the summary until they choose otherwise.
 final startPageProvider = FutureProvider<StartPage>((ref) async {
   final account = ref.watch(currentAccountIdProvider);
   if (account == null) return StartPage.summary;
-  return ref.watch(_startPageStoreProvider).read(account);
+  return ref.watch(startPageStoreProvider).read(account);
 });
 
 /// Keeps the person's choice of where to open.
 Future<void> chooseStartPage(WidgetRef ref, StartPage page) async {
   final account = ref.read(currentAccountIdProvider);
   if (account == null) return;
-  await ref.read(_startPageStoreProvider).write(account, page);
+  await ref.read(startPageStoreProvider).write(account, page);
   ref.invalidate(startPageProvider);
 }
 
@@ -47,11 +47,13 @@ final opensOnSummaryProvider = Provider<bool?>((ref) {
   final memberships = ref.watch(myMembershipsProvider);
   final workspaces = ref.watch(myWorkspacesProvider);
   final page = ref.watch(startPageProvider);
+  // the workspace's own features, never the defaults that stand in while they load
+  final features = ref.watch(enabledFeaturesProvider);
   // a source that failed opens where the person opened before
-  if (memberships.hasError || workspaces.hasError || page.hasError) return false;
-  if (memberships.isLoading || workspaces.isLoading || page.isLoading) return null;
+  if (memberships.hasError || workspaces.hasError || page.hasError || features.hasError) return false;
+  if (memberships.isLoading || workspaces.isLoading || page.isLoading || features.isLoading) return null;
   return opensOnSummary(
-    featureOn: ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.businessesSummary),
+    featureOn: features.requireValue.contains(WorkspaceFeature.businessesSummary),
     businessesRun: businessesRunBy(memberships.requireValue, workspaces.requireValue),
     lastBusinessChosen: page.value == StartPage.lastBusiness,
   );
