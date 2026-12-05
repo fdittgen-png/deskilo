@@ -8047,6 +8047,8 @@
   "featureLifecycleActive": "Activa",
   "featureLifecycleDeprecated": "Obsoleta",
   "featureLifecycleRetired": "Retirada",
+  "featureMainActivitiesOrderDesc": "La empresa elige qué actividad principal abre el menú y la barra: una para su equipo y otra para sus miembros. Desactivado, cada rol mantiene su propio orden.",
+  "featureMainActivitiesOrderTitle": "Actividad principal primero",
   "featureManagedProfileAccess": "Quién administra un perfil",
   "@featureManagedProfileAccess": {
     "description": "#914 managed profile access: name"
@@ -21342,6 +21344,8 @@
   "@settingHintMcpReadRangeDays": {
     "description": "#2487 settings: Setting hint."
   },
+  "settingHintMenuMemberFirstActivity": "reserve, calendar o classes: la actividad principal que abre el menú y la barra para un miembro. Las demás siguen en el orden habitual.",
+  "settingHintMenuStaffFirstActivity": "calendar, reserve, classes o till: la actividad principal que abre el menú y la barra para el equipo, y para los propietarios después del resumen. Las demás siguen en el orden habitual.",
   "settingHintMessagingEditWindowMinutes": "Minutos tras el envío durante los que el autor aún puede corregir un mensaje. Un mensaje de un espacio lee el valor de su espacio, uno personal o de grupo el valor de la plataforma.",
   "@settingHintMessagingEditWindowMinutes": {
     "description": "#2487 settings: Setting hint."
@@ -21657,6 +21661,8 @@
   "@settingLabelMcpReadRangeDays": {
     "description": "#2487 settings: Setting label."
   },
+  "settingLabelMenuMemberFirstActivity": "Menú: lo que los miembros ven primero",
+  "settingLabelMenuStaffFirstActivity": "Menú: lo que el equipo ve primero",
   "settingLabelMessagingEditWindowMinutes": "Plazo para editar un mensaje",
   "@settingLabelMessagingEditWindowMinutes": {
     "description": "#2487 settings: Setting label."

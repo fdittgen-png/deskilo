@@ -402,6 +402,7 @@ You are in a space and want to reach a screen. Everything is in one menu, and a 
 **Good to know**
 
 - Destinations come and go with the features the owner switched on and with your role. A plain member sees none of the administration groups.
+- The menu and the bar open with your main activities, in the order your role works in: a member starts with **Reserve**, then the **Calendar** and the classes; the staff start with the **Calendar**, then **Reserve**, the classes and the till; the owners start with the overview. With **Main activity first** switched on, the business chooses which one comes first for its staff and for its members in the settings.
 - When your space has Events switched on, **Events** at the top right (the tray icon with a count) collects what happened and what awaits your decision; when the Calendar holds the alerts, use its **Alerts** view. **Scan a space code** and **Edit workspace** appear on the Reserve screen when you may use them.
 - On a wide window, the menu stays open as a sidebar. A narrow window or enlarged text uses the ☰ menu.
 - In the apps for phones and computers, [Navigation style](help:user.profile.settings.navigation) in Settings lets you choose the classic bottom bar with the round **Reserve** button. Swipe that bar down for a full-screen view; swipe up, or long-press the **Reserve** button, to bring it back. A browser always uses the menu.
