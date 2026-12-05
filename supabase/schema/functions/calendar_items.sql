@@ -24,13 +24,15 @@ begin
   v_money := v_self or public.may_view_member_finances(v_subject);
   v_want := coalesce(p_kinds, array['reservation','checkin','checkout','event',
                                      'message','invoice','payment','consumption','reminder',
-                                     'due','scheduled','validation','lease']);
+                                     'due','scheduled','validation','lease','session']);
   if p_to <= p_from or p_to - p_from > make_interval(days => (public.setting_value(null, 'calendar.range_days') #>> '{}')::int) then
-    raise exception 'calendar range must be positive and at most % days', (public.setting_value(null, 'calendar.range_days') #>> '{}')::int;
+    perform public.refuse('DKO12',
+      jsonb_build_object('reason', 'calendar_range', 'max_days', (public.setting_value(null, 'calendar.range_days') #>> '{}')::int),
+      format('calendar range must be positive and at most %s days', (public.setting_value(null, 'calendar.range_days') #>> '{}')::int));
   end if;
   if not exists (select 1 from public.members where id = v_subject
                    and workspace_id = p_workspace_id) then
-    raise exception 'no such member';
+    perform public.refuse('DKO13', '{"reason": "member_unknown"}'::jsonb, 'no such member');
   end if;
 
   -- reservations, check-ins, check-outs ────────────────────────────
@@ -289,6 +291,42 @@ begin
          and (coalesce(l.effective_end, l.fixed_until)::timestamp at time zone w.timezone) >= p_from
          and (coalesce(l.effective_end, l.fixed_until)::timestamp at time zone w.timezone) < p_to
     ) s;
+    v_items := v_items || v_rows;
+  end if;
+
+  -- #3636 -- the classes, while the sessions are on: the ones the person booked, waits for or holds (seen by them, or by
+  -- who manages the bookings), and every scheduled one of the business for who may manage the services.
+  if 'session' = any(v_want) and public.feature_effective(p_workspace_id, 'sessions') then
+    select coalesce(jsonb_agg(x order by x->>'at'), '[]'::jsonb) into v_rows from (
+      select jsonb_build_object(
+        'kind', 'session', 'id', b.id, 'at', s.starts_at, 'until', s.ends_at,
+        'member_id', b.member_id, 'title', coalesce(sv.name, ''), 'body', coalesce(r.name, ''),
+        'status', b.state,
+        'link', jsonb_build_object('type', 'session', 'id', s.id)) x
+        from public.session_bookings b
+        join public.sessions s on s.id = b.session_id
+        left join public.services sv on sv.id = s.service_id
+        left join public.session_rooms r on r.id = s.room_id
+       where b.workspace_id = p_workspace_id and b.member_id = v_subject
+         and (v_self or v_admin)
+         and b.state <> 'cancelled'
+         and s.starts_at < p_to and s.ends_at > p_from
+      union all
+      select jsonb_build_object(
+        'kind', 'session', 'id', s.id, 'at', s.starts_at, 'until', s.ends_at,
+        'member_id', v_subject, 'title', coalesce(sv.name, ''), 'body', coalesce(r.name, ''),
+        'status', s.state,
+        'link', jsonb_build_object('type', 'timetable', 'id', s.id))
+        from public.sessions s
+        left join public.services sv on sv.id = s.service_id
+        left join public.session_rooms r on r.id = s.room_id
+       where s.workspace_id = p_workspace_id and v_self
+         and public.has_permission(p_workspace_id, 'manageServices')
+         and s.state = 'scheduled'
+         and s.starts_at < p_to and s.ends_at > p_from
+         and not exists (select 1 from public.session_bookings b
+                          where b.session_id = s.id and b.member_id = v_subject and b.state <> 'cancelled')
+    ) q;
     v_items := v_items || v_rows;
   end if;
 

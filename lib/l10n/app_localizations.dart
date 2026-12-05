@@ -10925,6 +10925,12 @@ abstract class AppLocalizations {
   /// **'Scheduled expenses'**
   String get calendarKindScheduled;
 
+  /// #3636 the calendar's kind for classes, on its filter chip
+  ///
+  /// In en, this message translates to:
+  /// **'Classes'**
+  String get calendarKindSession;
+
   /// #843 - calendar kind chip: decisions taken on events
   ///
   /// In en, this message translates to:
@@ -11032,6 +11038,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Scheduled expense · {name}'**
   String calendarScheduledTitle(String name);
+
+  /// #3636 a class in the calendar: its name and its room
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · {room}'**
+  String calendarSessionInRoom(String name, String room);
 
   /// Reservation detail sheet button jumping to the Plan tab with the seat's level shown and the seat highlighted (#182)
   ///
@@ -50087,6 +50099,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This date lies inside a closed period of the books: nothing was recorded. A date in the open period is possible; only the owner can reopen the period.'**
   String get refusalBooksClosedPeriodDated;
+
+  /// #3636 DKO12: the calendar was asked for more days than it shows at once
+  ///
+  /// In en, this message translates to:
+  /// **'The calendar shows a shorter period at once. Choose fewer days.'**
+  String get refusalCalendarRange;
 
   /// #1305 Shown when an invoice changed state before the action reached the server
   ///
