@@ -74,7 +74,9 @@ String? _name(Element e) => switch (e.widget.key) {
 /// second levels by id. A level drawn open is a heading followed by its
 /// entries; one that opens when asked is a submenu, opened here to be read.
 Future<Object> _flyoutOf(WidgetTester tester, String group) async {
-  await tester.ensureVisible(_key('rail-group-$group'));
+  await tester.ensureVisible(
+    find.byKey(ValueKey('rail-group-$group'), skipOffstage: false),
+  );
   await tester.pumpAndSettle();
   await tester.tap(_key('rail-group-$group'));
   await tester.pumpAndSettle();
