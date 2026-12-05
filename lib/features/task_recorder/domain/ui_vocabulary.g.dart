@@ -1478,6 +1478,7 @@ const Set<String> uiKeys = {
   'drawer-accounting',
   'drawer-accounting-export',
   'drawer-add-till',
+  'drawer-attention',
   'drawer-availability',
   'drawer-back-to-me',
   'drawer-bank-statements',
