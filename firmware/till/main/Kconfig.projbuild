@@ -11,5 +11,8 @@ menu "DesKilo board"
             bool "ideaspark ESP32: 1.9 in ST7789 170x320, no touch, BOOT button"
         config DESKILO_BOARD_E32R28T
             bool "LCDWiki E32R28T (ESP32-32E, 2.8 in): ILI9341 320x240, XPT2046 touch"
+        config DESKILO_BOARD_CROWPANEL_P4
+            bool "Elecrow CrowPanel Advance 10.1 in (ESP32-P4, V1.2/V1.3): EK79007 1024x600 MIPI-DSI, GT911 touch, C6 Wi-Fi"
+            depends on IDF_TARGET_ESP32P4
     endchoice
 endmenu
