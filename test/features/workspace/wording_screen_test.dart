@@ -12,6 +12,7 @@
 //     takes null for exactly this, and the screen must send null.
 import 'package:deskilo/core/l10n/lexicon.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
+import 'package:deskilo/features/workspace/presentation/kind_words.dart';
 import 'package:deskilo/features/workspace/presentation/screens/wording_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -106,5 +107,30 @@ void main() {
             'group — either the allow-list or the surface list is wrong',
       );
     }
+  });
+
+  // #3641 — the sessions' words are offered while the business gives
+  // sessions, each beside its kind's word: a practice gives appointments.
+  testWidgets('the sessions surface follows the switch and shows the kind word', (tester) async {
+    Future<void> open({required bool sessions}) async {
+      final workspace = FakeWorkspaceRepository.withWorkspace(
+        featureFlags: {
+          WorkspaceFeature.workspaceVocabulary.name: true,
+          WorkspaceFeature.sessions.name: sessions,
+        },
+      );
+      await pumpApp(tester, const WordingScreen(), overrides: [...standardTestOverrides(workspace: workspace)]);
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byKey(const ValueKey('wording-search')), 'appoint');
+      await tester.pumpAndSettle();
+    }
+
+    Lexicon.installKindWords(kindWordsOf('practice'));
+    await open(sessions: false);
+    expect(find.byKey(const ValueKey('wording-term-sessionBookingTitle')), findsNothing);
+
+    await open(sessions: true);
+    expect(find.byKey(const ValueKey('wording-term-sessionBookingTitle')), findsOneWidget);
+    expect(find.textContaining('Appointments'), findsWidgets);
   });
 }

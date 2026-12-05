@@ -4752,7 +4752,8 @@ Sie möchten, dass die App Ihre Wörter verwendet: einen anderen Namen für eine
 
 - Das Wort des Produkts bleibt unter Ihrem sichtbar, sodass Sie sehen, was Sie ersetzen.
 - **Zurücksetzen** entfernt Ihr Wort, statt das des Produkts zu kopieren. Der Begriff folgt dann dem Produkt, wenn sich dessen Wortlaut ändert.
-- Die Begriffe sind danach gruppiert, wo sie erscheinen: **Legende**, **Der Bereich**, **Navigation**, **Buchung**.
+- Die Begriffe sind danach gruppiert, wo sie erscheinen: **Legende**, **Der Bereich**, **Navigation**, **Buchung** und **Termine und Kurse**, wenn Ihr Unternehmen Termine oder Kurse anbietet.
+- **Termine und Kurse** enthält, was Sie anbieten und wer es gibt. Ihre Unternehmensart bringt eigene Wörter mit: Die Leitenden eines Studios sind Lehrkräfte; eine Praxis gibt Termine bei Therapeuten; ein Salon gibt Termine bei Friseuren. Ein Wort, das Sie eingeben, ersetzt das Ihrer Unternehmensart.
 
 **Siehe auch:** [Farben](help:user.workspace.settings.colours)
 

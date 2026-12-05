@@ -95,7 +95,11 @@ String _activityLabel(
     key: 'tabCalendar',
     fallback: l10n.tabCalendar,
   ),
-  MainActivity.classes => l10n.sessionBookingTitle,
+  MainActivity.classes => lexiconText(
+    context,
+    key: 'sessionBookingTitle',
+    fallback: l10n.sessionBookingTitle,
+  ),
   MainActivity.till => l10n.tillTitle,
 };
 

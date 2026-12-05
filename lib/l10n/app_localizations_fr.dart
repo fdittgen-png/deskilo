@@ -22497,6 +22497,30 @@ class AppLocalizationsFr extends AppLocalizations {
   String get levelSupplementLabel => 'Réservations de niveau';
 
   @override
+  String get lexiconWordAppointment => 'Rendez-vous';
+
+  @override
+  String get lexiconWordAppointments => 'Rendez-vous';
+
+  @override
+  String get lexiconWordStylist => 'Coiffeur';
+
+  @override
+  String get lexiconWordStylists => 'Coiffeurs';
+
+  @override
+  String get lexiconWordTeacher => 'Professeur';
+
+  @override
+  String get lexiconWordTeachers => 'Professeurs';
+
+  @override
+  String get lexiconWordTherapist => 'Thérapeute';
+
+  @override
+  String get lexiconWordTherapists => 'Thérapeutes';
+
+  @override
   String libraryAppliedChanges(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -49816,6 +49840,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get wordingSurfacePlan => 'L\'espace';
+
+  @override
+  String get wordingSurfaceSessions => 'Séances';
 
   @override
   String get wordingTitle => 'Vocabulaire';

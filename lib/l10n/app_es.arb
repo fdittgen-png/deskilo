@@ -13603,6 +13603,14 @@
   "levelReorderStale": "Los niveles cambiaron mientras tanto. No se guardó nada; se muestra el orden actual.",
   "levelReserveButton": "Reservar la planta",
   "levelSupplementLabel": "Reservas de planta",
+  "lexiconWordAppointment": "Cita",
+  "lexiconWordAppointments": "Citas",
+  "lexiconWordStylist": "Estilista",
+  "lexiconWordStylists": "Estilistas",
+  "lexiconWordTeacher": "Profesor",
+  "lexiconWordTeachers": "Profesores",
+  "lexiconWordTherapist": "Terapeuta",
+  "lexiconWordTherapists": "Terapeutas",
   "libraryAppliedChanges": "{count, plural, one{1 cambio aplicado.} other{{count} cambios aplicados.}}",
   "libraryApplyChanges": "{count, plural, =0{Nada seleccionado} one{Aplicar 1 cambio} other{Aplicar {count} cambios}}",
   "libraryCarriesSettings": "con sus ajustes",
@@ -29467,6 +29475,7 @@
   "@wordingSurfacePlan": {
     "description": "#1277 the wording editor: surface name, what a space is made of"
   },
+  "wordingSurfaceSessions": "Sesiones",
   "wordingTitle": "Vocabulario",
   "@wordingTitle": {
     "description": "#1277 the wording editor: screen title"

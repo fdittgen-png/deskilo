@@ -1022,7 +1022,8 @@ Vous voulez que l'application emploie vos mots : un autre nom pour une place, po
 
 - Le mot du produit reste affiché sous le vôtre, pour que vous voyiez ce que vous remplacez.
 - **Réinitialiser** supprime votre mot au lieu de copier celui du produit. Le terme suit alors le produit quand son vocabulaire change.
-- Les termes sont regroupés selon l'endroit où ils apparaissent : **Légende**, **L'espace**, **Navigation**, **Réservation**.
+- Les termes sont regroupés selon l'endroit où ils apparaissent : **Légende**, **L'espace**, **Navigation**, **Réservation**, et **Séances** quand votre activité propose des séances.
+- **Séances** regroupe ce que vous proposez et qui le donne. Votre type d'activité apporte ses propres mots : les intervenants d'un studio sont des professeurs ; un cabinet donne des rendez-vous avec des thérapeutes ; un salon donne des rendez-vous avec des coiffeurs. Un mot que vous saisissez remplace celui de votre type d'activité.
 
 **Voir aussi:** [Couleurs](help:user.workspace.settings.colours)
 
