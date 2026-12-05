@@ -4,13 +4,13 @@
             "enums": 0,
             "views": 0,
             "tables": 369,
-            "columns": 5837,
+            "columns": 5840,
             "domains": 0,
             "partitions": 0,
-            "foreignKeys": 945
+            "foreignKeys": 946
         },
         "source": "PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay",
-        "checksum": "1c3479e1683f0f7a9480ca63ca1cabfa1bd19dc6f5946701e09b86cfa198587f",
+        "checksum": "f556e07a94e84a32aff6b16a27a9defbcfcb583bdfafa5951ebebb31b90dc204",
         "excluded": [
             "pg_catalog",
             "information_schema",
@@ -19,7 +19,7 @@
             "managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations",
             "row values, function bodies, view definitions"
         ],
-        "schemaMarker": 1079,
+        "schemaMarker": 1085,
         "postgresMajor": 17,
         "applicationSchema": "public"
     },
@@ -17896,6 +17896,13 @@
                     "type": "text",
                     "notNull": false,
                     "position": 13
+                },
+                {
+                    "name": "selling_place_id",
+                    "type": "uuid",
+                    "comment": "The place this till sells from, with every place below it. Null: the business's selling place (counter.selling_place, default MAIN).",
+                    "notNull": false,
+                    "position": 14
                 }
             ],
             "indexes": [
@@ -17976,6 +17983,31 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "CHECK (((receipt_offer IS NULL) OR (receipt_offer = ANY (ARRAY['print'::text, 'share'::text, 'none'::text]))))"
+                },
+                {
+                    "name": "counter_tills_selling_place_fk",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "selling_place_id"
+                    ],
+                    "onDelete": "NO ACTION",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, selling_place_id) REFERENCES stock_locations(workspace_id, id)",
+                    "references": {
+                        "table": "stock_locations",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
                 },
                 {
                     "name": "counter_tills_site_id_fkey",
@@ -83402,6 +83434,20 @@
                     "comment": "#4433 -- the line (commercial line_id) of the invoice a sale or a return of goods was made for; set with invoice_id only",
                     "notNull": false,
                     "position": 32
+                },
+                {
+                    "name": "loss_cause",
+                    "type": "text",
+                    "comment": "Why the goods of a loss were lost: expired, damaged, spoiled, missing, other. Null on every other movement and on a loss recorded without one.",
+                    "notNull": false,
+                    "position": 33
+                },
+                {
+                    "name": "loss_note",
+                    "type": "text",
+                    "comment": "What the person wrote beside the cause of a loss; null without one.",
+                    "notNull": false,
+                    "position": 34
                 }
             ],
             "indexes": [
@@ -83539,6 +83585,30 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "CHECK (((line_no >= 1) AND (line_no <= 200)))"
+                },
+                {
+                    "name": "stock_movements_loss_cause_check",
+                    "type": "check",
+                    "columns": [
+                        "loss_cause",
+                        "reason"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((loss_cause IS NULL) OR ((reason = 'loss'::text) AND stock_loss_cause_ok(loss_cause))))"
+                },
+                {
+                    "name": "stock_movements_loss_note_check",
+                    "type": "check",
+                    "columns": [
+                        "loss_note",
+                        "loss_cause"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((loss_note IS NULL) OR ((loss_cause IS NOT NULL) AND ((char_length(loss_note) >= 1) AND (char_length(loss_note) <= 500)))))"
                 },
                 {
                     "name": "stock_movements_part_check",
