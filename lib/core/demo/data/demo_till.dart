@@ -18,6 +18,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../codes/dk_code.dart';
 import '../../jurisdiction/installed_invoice_mentions.dart';
+import 'demo_money.dart' show demoStudioPassTenId, demoStudioPassTrialId;
 import 'demo_stock_registry.dart';
 import 'demo_till_drawer.dart';
 import 'demo_till_lots.dart';
@@ -32,7 +33,8 @@ PostgrestException _refused(String code, String message, {String? reason, int? m
 const _beansName = 'Coffee beans';
 
 /// The prices, in cents, of Demo items the stock registry does not carry (the variants' T-shirt, the counter's day desk).
-const _unstocked = <String, int>{'demo-item-shirt': 1900, 'demo-item-basket': 3900, 'demo-item-apples': 1800, demoDayDeskItem: 2500};
+const _unstocked = <String, int>{'demo-item-shirt': 1900, 'demo-item-basket': 3900, 'demo-item-apples': 1800, demoDayDeskItem: 2500,
+  demoStudioPassTenId: 12000, demoStudioPassTrialId: 1500}; // #4578 the studio's passes, as the till sells them
 
 /// #4185 -- the service the Demo's counter sells: a day at a hot desk, no stock behind it.
 @visibleForTesting

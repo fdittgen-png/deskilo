@@ -13,6 +13,7 @@ import 'package:deskilo/features/money/domain/till_layout.dart';
 import 'package:deskilo/features/money/presentation/till_layout/till_layout_screen.dart';
 import 'package:deskilo/features/money/providers/till_drawer_providers.dart';
 import 'package:deskilo/features/money/providers/till_layout_providers.dart';
+import 'package:deskilo/features/money/providers/till_providers.dart' show tillPassesOfferedProvider;
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -23,7 +24,7 @@ import '../../helpers/pump_app.dart';
 final _en = AppLocalizationsEn();
 const _till = 'till-1';
 
-Future<void> _open(WidgetTester tester, DemoTillLayouts store, Size size, {List<TillBoard>? boards}) async {
+Future<void> _open(WidgetTester tester, DemoTillLayouts store, Size size, {List<TillBoard>? boards, bool passes = false}) async {
   await pumpApp(
     tester,
     const TillLayoutScreen(workspaceId: 'ws-1', tillId: _till, tillName: 'Front counter'),
@@ -32,6 +33,7 @@ Future<void> _open(WidgetTester tester, DemoTillLayouts store, Size size, {List<
       ...standardTestOverrides(),
       tillLayoutPortProvider.overrideWithValue(store),
       if (boards != null) connectedTillBoardsProvider('ws-1').overrideWith((ref) async => boards),
+      tillPassesOfferedProvider.overrideWithValue(passes),   // #4578
     ],
   );
   await tester.pump();
@@ -45,6 +47,19 @@ Future<void> _tap(WidgetTester tester, Key key) async {
 }
 
 void main() {
+  // #4578 -- the studio's passes are offered to a layout only while the business's session passes are on
+  for (final passes in const [true, false]) {
+    testWidgets('the catalogue ${passes ? 'offers' : 'does not offer'} the passes tile while the passes are ${passes ? 'on' : 'off'}',
+        (tester) async {
+      await _open(tester, DemoTillLayouts(), const Size(1024, 900), passes: passes);
+      await _tap(tester, const ValueKey('till-layout-template-bakery'));
+      await _tap(tester, const ValueKey('till-layout-add'));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('till-layout-add-studio_passes')), passes ? findsOneWidget : findsNothing);
+      expect(find.byKey(const ValueKey('till-layout-add-calculator')), findsOneWidget);
+    });
+  }
+
   for (final size in const [Size(390, 800), Size(1024, 900), Size(1440, 900)]) {
     group('the layout editor at ${size.width.toInt()}', () {
       testWidgets('a bakery layout with a calculator is built with buttons, saved and published', (tester) async {

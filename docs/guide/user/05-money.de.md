@@ -1256,6 +1256,8 @@ Jedes Element liegt auf dem Raster der darüber gewählten Breite. Drücken Sie 
 
 An der Kasse folgen diese Elemente dem Verkauf. **Summe und Rückgeld** zeigt den zu zahlenden Betrag und, sobald ein Verkauf bar bezahlt ist, das Rückgeld. Der Warenkorb zeigt, wie viele Positionen der Verkauf hat und was sie ergeben; die Positionen ändern Sie im Warenkorb neben den Tasten. **Vorgeschlagene Scheine** bietet die Scheine an, die ein Kunde geben kann: Tippen Sie auf einen, wird der Verkauf damit bar bezahlt, und die Kasse nennt das Rückgeld. Das Scanfeld sitzt in seinem Element; ein Layout ohne dieses behält das Scanfeld über den Tasten.
 
+**Studiokarten** zeigt eine Taste für jede Karte, Probestunde oder Einzelstunde, die der Betrieb an der Kasse verkauft, wenn die Funktion **Sitzungskarten** eingeschaltet ist. Ein Produkt erscheint erst, wenn es den Artikel nennt, als den es **An der Kasse verkauft als** wird (Stammdaten › Karten und Mitgliedschaften). Ein Tippen bucht es wie einen Artikel; wählen Sie zuerst den Kunden, denn die Karte gehört ihm, sobald der Verkauf bezahlt ist.
+
 <!-- anchor: user.money.till-layout.preview -->
 #### Vorschau
 

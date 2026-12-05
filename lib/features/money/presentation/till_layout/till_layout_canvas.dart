@@ -257,7 +257,9 @@ Future<T?> _choose<T>(BuildContext context, List<(T, String, String)> choices, {
 );
 
 /// Asks which widget to add: a tool, a function key with its function, or an item key with an item of the business.
-Future<TillPickedWidget?> showTillWidgetPicker(BuildContext context, Future<List<ServiceItem>> Function() loadItems, {List<String> pages = const []}) async {
+/// #4578 -- with [passes], the studio's passes too (while the business's session passes are on).
+Future<TillPickedWidget?> showTillWidgetPicker(BuildContext context, Future<List<ServiceItem>> Function() loadItems,
+    {List<String> pages = const [], bool passes = false}) async {
   final l10n = context.l10n;
   final kind = await _choose(
     context,
@@ -265,7 +267,8 @@ Future<TillPickedWidget?> showTillWidgetPicker(BuildContext context, Future<List
     help: HelpDot(l10n.tillLayoutCatalogueHelp, anchor: HelpAnchor.moneyTillLayoutCatalogue),
     [
     for (final k in TillWidgetKind.values)
-      if (k.onTill && (k != TillWidgetKind.categoryKey || pages.length > 1)) (k, 'till-layout-add-${k.wire}', tillWidgetName(l10n, k)),
+      if ((k.onTill || (passes && k == TillWidgetKind.studioPasses)) && (k != TillWidgetKind.categoryKey || pages.length > 1))
+        (k, 'till-layout-add-${k.wire}', tillWidgetName(l10n, k)),
   ]);
   if (kind == null || !context.mounted) return null;
   return switch (kind) {

@@ -18245,8 +18245,16 @@
   "refusalSessionRoomTaken": "La sala ya está ocupada a esa hora.",
   "refusalSessionRule": "Este cambio incumple una regla de las clases y citas.",
   "refusalSessionSaleCurrency": "Un producto de sesiones se vende en la moneda del negocio.",
+  "refusalSessionSaleHolder": "Un bono se vende a la persona que lo usará: elija primero el cliente.",
+  "@refusalSessionSaleHolder": {
+    "description": "#4578 a session product rung up at the till without a customer (DKO07 holder_required, 1077)"
+  },
   "refusalSessionSaleReason": "Indique por qué: una venta a crédito o una concesión necesita un motivo.",
   "refusalSessionSaleRefused": "Este producto de sesiones no se puede vender ni conceder aquí.",
+  "refusalSessionSaleWhole": "Un bono se vende entero: uno o varios, nunca una parte.",
+  "@refusalSessionSaleWhole": {
+    "description": "#4578 a session product rung up at the till in a part of one (DKO07 whole_units, 1077)"
+  },
   "refusalSessionServiceNotOffered": "Este servicio no se ofrece como clase, cita ni curso.",
   "refusalSessionSharedRoomPending": "Esta sala se comparte con los puestos reservables: todavía no puede acoger sesiones del horario.",
   "refusalSessionSubscriptionMoved": "Esta suscripción cambió desde que la abrió: vuelva a cargarla e inténtelo de nuevo.",

@@ -2,8 +2,8 @@
 //
 // #4448 -- the Demo's till layouts, kept in memory with the server's rules: the same validation as `till_layout_save_v1`
 // (validateTillLayout, the cell cap of the settings, the items the Demo sells), the version the editor read, the request
-// id that answers the same version again. The front counter starts on the Retail template; the bakery counter on the
-// Bakery template with a keypad and a calculator.
+// id that answers the same version again. The front counter starts on the Retail template, with the studio's passes
+// (#4578); the bakery counter on the Bakery template with a keypad and a calculator.
 import 'package:flutter/foundation.dart' show visibleForTesting;
 
 import '../../../features/money/domain/till_layout.dart';
@@ -40,7 +40,8 @@ class DemoTillLayouts implements TillLayoutPort {
       TillTemplatePage.desk => 'Desk',
     };
     // a template names no item: the Demo's counters carry the Demo's goods as keys, so they sell from the first tap
-    final retail = _withItems(TillLayoutTemplate.retail.build('Front counter', pageName: name));
+    // #4578 -- the front counter also sells the studio's passes from its passes tile
+    final retail = _withPasses(_withItems(TillLayoutTemplate.retail.build('Front counter', pageName: name)));
     final bakery = _withItems(withCalculator(TillLayoutTemplate.bakery.build('Bakery counter', pageName: name)));
     _published[_frontTill] = TillLayout(name: retail.name, pages: retail.pages, version: 1, status: TillLayoutStatus.published);
     _published[demoBakeryTill] = TillLayout(name: bakery.name, pages: bakery.pages, version: 1, status: TillLayoutStatus.published);
@@ -112,6 +113,13 @@ TillLayout _withItems(TillLayout layout) {
     }
     grids[e.key] = g;
   }
+  return TillLayout(name: layout.name, version: layout.version, status: layout.status, pages: [TillPage(name: page.name, grids: grids), ...layout.pages.skip(1)]);
+}
+
+/// #4578 -- [layout] with the studio's passes tile on every grid of its first page, at the first free place it fits.
+TillLayout _withPasses(TillLayout layout) {
+  final page = layout.pages.first;
+  final grids = {for (final e in page.grids.entries) e.key: addCell(e.value, TillWidgetKind.studioPasses) ?? e.value};
   return TillLayout(name: layout.name, version: layout.version, status: layout.status, pages: [TillPage(name: page.name, grids: grids), ...layout.pages.skip(1)]);
 }
 

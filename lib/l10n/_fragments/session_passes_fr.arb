@@ -38,5 +38,13 @@
   "sessionProductTermsUnlimited": "séances illimitées",
   "sessionProductTermsCounted": "{sessions, plural, one{{sessions} séance} other{{sessions} séances}}, valable {days, plural, one{{days} jour} other{{days} jours}}",
   "sessionProductLine": "{kind} · {terms} · {price}",
-  "masterDataSessionProductsDesc": "Ce que l’entreprise vend pour payer ses séances."
+  "masterDataSessionProductsDesc": "Ce que l’entreprise vend pour payer ses séances.",
+  "refusalSessionSaleHolder": "Une carte se vend à la personne qui l'utilisera : choisissez d'abord le client.",
+  "@refusalSessionSaleHolder": {
+    "description": "#4578 a session product rung up at the till without a customer (DKO07 holder_required, 1077)"
+  },
+  "refusalSessionSaleWhole": "Une carte se vend entière : une ou plusieurs, jamais une fraction.",
+  "@refusalSessionSaleWhole": {
+    "description": "#4578 a session product rung up at the till in a part of one (DKO07 whole_units, 1077)"
+  }
 }

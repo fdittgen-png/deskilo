@@ -19,14 +19,16 @@ import '../features/money/data/supabase_till_drawer.dart';
 import '../features/money/data/supabase_till_journal.dart';
 import '../features/money/data/supabase_till_layouts.dart';
 import '../features/money/data/supabase_tse_connection.dart';
-import '../features/money/domain/counter_till.dart' show TillCustomer;
+import '../features/money/domain/counter_till.dart' show TillCustomer, TillKey;
 import '../features/money/domain/till_drawer.dart';
 import '../features/money/providers/counter_book_providers.dart';
+import '../features/money/providers/money_providers.dart' show servicesProvider;
 import '../features/money/providers/till_drawer_providers.dart';
 import '../features/money/providers/till_journal_providers.dart';
 import '../features/money/providers/till_layout_providers.dart';
 import '../features/money/providers/till_printer_providers.dart';
 import '../features/money/providers/till_providers.dart';
+import '../features/sessions/providers/session_product_providers.dart' show sessionProductsProvider;
 import '../features/stock/presentation/stock_nfc_button.dart';
 import '../features/workspace/domain/workspace_feature.dart';
 import '../features/workspace/domain/workspace_permission.dart';
@@ -77,6 +79,24 @@ final Override tillSessionsFromApp = tillSessionsEnabledProvider.overrideWith(
 /// A till is given its selling place where the business keeps goods.
 final Override tillSellingPlaceFromApp = tillSellingPlaceOfferedProvider.overrideWith(
   (ref) => ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.stockManagement),
+);
+
+/// #4578 -- the studio's passes at the till: each active session product the business sells as a till catalogue item,
+/// named by the product and priced as its item, while the session passes are on. Selling one activates what the customer
+/// holds when the receipt is final (#3633, 1077); the server refuses a pass sold without a customer.
+final Override tillPassKeysFromApp = tillPassKeysProvider.overrideWith((ref, workspaceId) {
+  if (!ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.sessionPasses)) return const [];
+  final items = {for (final s in [...?ref.watch(servicesProvider).value]) s.id: s};
+  return [
+    for (final p in [...?ref.watch(sessionProductsProvider(workspaceId)).value])
+      if (p.catalogueItemId case final itemId? when p.active && (items[itemId]?.active ?? false))
+        TillKey(id: itemId, name: p.name, unit: '', grossMinor: items[itemId]!.priceCents),
+  ];
+});
+
+/// #4578 -- a till layout may hold the studio's passes while the session passes are on.
+final Override tillPassesOfferedFromApp = tillPassesOfferedProvider.overrideWith(
+  (ref) => ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.sessionPasses),
 );
 
 /// #4367 -- how this business counts its drawer, read from its settings (the registry default stands where it set nothing).
