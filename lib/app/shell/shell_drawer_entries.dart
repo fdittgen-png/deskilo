@@ -18,7 +18,7 @@ import '../../features/workspace/domain/workspace_permission.dart';
 import '../../l10n/app_localizations.dart';
 import '../master_data/master_data_kinds.dart';
 import '../route_classes.dart' show placeOf;
-import 'shell_attention_entry.dart';
+import 'shell_attention_entries.dart';
 import 'shell_destinations.dart';
 
 /// One destination of the drawer.
