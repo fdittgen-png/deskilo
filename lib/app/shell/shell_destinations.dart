@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../../core/navigation/routes.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/domain/workspace_permission.dart';
+import 'main_activities.dart';
 import 'shell_branch.dart';
 
 export 'shell_branch.dart';
@@ -77,10 +78,24 @@ const _branchIds = {
 };
 
 /// #3551 — THE destinations, in bar order. A business that books places
-/// keeps exactly the branch list of [visibleShellBranches]. One that books
-/// none leads with what it works with: Overview, Clients, Invoices,
-/// Messages, then the Calendar; Services stay inside Invoices (Sales).
+/// keeps the branch list of [visibleShellBranches]. One that books none
+/// leads with what it works with: Overview, Clients, Invoices, Messages,
+/// then the Calendar; Services stay inside Invoices (Sales).
+/// #4620 — the person's main activities that are destinations here lead,
+/// in their role's order, as they lead the menu; the rest keep their place.
 List<ShellNav> shellNavFor(
+  Set<WorkspaceFeature> features,
+  Set<WorkspacePermission> permissions,
+) {
+  final navs = _destinationsFor(features, permissions);
+  final lead = [
+    for (final a in mainActivitiesFor(features, permissions))
+      ...navs.where((n) => n.id == a.name),
+  ];
+  return [...lead, ...navs.where((n) => !lead.contains(n))];
+}
+
+List<ShellNav> _destinationsFor(
   Set<WorkspaceFeature> features,
   Set<WorkspacePermission> permissions,
 ) {
