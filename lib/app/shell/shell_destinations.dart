@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../../core/navigation/routes.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/domain/workspace_permission.dart';
+import '../../l10n/app_localizations.dart';
 import 'shell_branch.dart';
 
 export 'shell_branch.dart';
@@ -80,15 +81,24 @@ const _branchIds = {
 /// keeps exactly the branch list of [visibleShellBranches]. One that books
 /// none leads with what it works with: Overview, Clients, Invoices,
 /// Messages, then the Calendar; Services stay inside Invoices (Sales).
+/// Classes, where the business gives sessions and the person may book, come
+/// first in both (#4620: the main activities first), beside the Reserve hub.
 List<ShellNav> shellNavFor(
   Set<WorkspaceFeature> features,
   Set<WorkspacePermission> permissions,
 ) {
   final branches = visibleShellBranches(features, permissions);
+  final classes = offersClasses(features, permissions);
   if (features.contains(WorkspaceFeature.placeBooking)) {
-    return [for (final b in branches) ShellNav(_branchIds[b]!, b)];
+    return [
+      if (classes) _classes,
+      for (final b in branches)
+        // Classes share branch 0: the messages are then selected by their location.
+        ShellNav(_branchIds[b]!, b, location: classes && b == ShellBranch.messages ? Routes.messages : null),
+    ];
   }
   return [
+    if (classes) _classes,
     if (features.contains(WorkspaceFeature.workspaceOverview))
       const ShellNav(
         'overview',
@@ -105,6 +115,35 @@ List<ShellNav> shellNavFor(
       const ShellNav('calendar', ShellBranch.calendar),
   ];
 }
+
+/// The classes to book, a page of branch 0 like the overview.
+const _classes = ShellNav('classes', ShellBranch.messages, location: Routes.sessionBooking);
+
+/// Whether the business gives sessions and the person may book one: the
+/// rule of the classes' route (session_routes.dart), so the entry and the
+/// page agree.
+bool offersClasses(
+  Set<WorkspaceFeature> features,
+  Set<WorkspacePermission> permissions,
+) =>
+    features.contains(WorkspaceFeature.sessions) &&
+    permissions.contains(WorkspacePermission.makeReservations);
+
+/// A destination that is a page of its own rather than a branch: its icon.
+IconData? shellPageNavIcon(ShellNav nav, {bool selected = false}) =>
+    switch (nav.id) {
+      'overview' => selected ? Icons.space_dashboard : Icons.space_dashboard_outlined,
+      'classes' => selected ? Icons.self_improvement : Icons.self_improvement_outlined,
+      _ => null,
+    };
+
+/// A destination that is a page of its own rather than a branch: its label.
+String? shellPageNavLabel(ShellNav nav, AppLocalizations l10n) =>
+    switch (nav.id) {
+      'overview' => l10n.overviewTitle,
+      'classes' => l10n.sessionBookingTitle,
+      _ => null,
+    };
 
 /// #3551 — what the raised centre button does.
 enum ShellCenterAction { reserve, newInvoice, none }

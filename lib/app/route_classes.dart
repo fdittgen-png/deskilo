@@ -328,7 +328,7 @@ const List<RouteRule> routeRules = [
   RouteRule('/money/vat-filing-profiles', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.form), // #4533
   RouteRule('/sessions/rooms', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.form), // #3630
   RouteRule('/sessions/practitioners', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.form), // #3630
-  RouteRule('/sessions/book', RouteClass.workspace, place: 'drawer-reserve', measure: PageMeasure.form), // #3632
+  RouteRule('/sessions/book', RouteClass.workspace, place: 'drawer-nav-classes', measure: PageMeasure.form), // #3632
   RouteRule('/money/payment-term-profiles', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.form), // #4522
   RouteRule('/money/supplier-contact-roles', RouteClass.workspace, namesRole: true, place: 'drawer-suppliers', measure: PageMeasure.form), // #4518
   RouteRule('/money/accounting', RouteClass.workspace, namesRole: true, place: 'drawer-accounting', measure: PageMeasure.work), // #3616: a dashboard

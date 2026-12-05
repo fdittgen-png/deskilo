@@ -1513,6 +1513,7 @@ const Set<String> uiKeys = {
   'drawer-legal-identity',
   'drawer-master-data',
   'drawer-members',
+  'drawer-nav-classes',
   'drawer-nav-overview',
   'drawer-nfc-config',
   'drawer-no-tills',

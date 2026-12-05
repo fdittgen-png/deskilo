@@ -162,10 +162,8 @@ class DrawerEntries {
         else
           DrawerEntry(
             'drawer-nav-${nav.id}',
-            nav.id == 'overview'
-                ? Icons.space_dashboard_outlined
-                : shellBranchIcon(nav.branch),
-            nav.id == 'overview' ? l10n.overviewTitle : tabTitles[nav.branch],
+            shellPageNavIcon(nav) ?? shellBranchIcon(nav.branch),
+            shellPageNavLabel(nav, l10n) ?? tabTitles[nav.branch],
             () => go(nav.location!, push: false),
             // #3603 — a page placed in the tab selects it here too.
             selected: nav.selectedAt(branch: currentIndex, path: path) ||
