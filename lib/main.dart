@@ -153,6 +153,7 @@ Future<void> main() async {
         tillDrawerPortFromApp, tseConnectionPortFromApp, tillJournalPortFromApp, // #4367, #4369, #4371
         tillSessionsFromApp, // #4367
         tillTagReaderFromApp, tillSellingPlaceFromApp, tillPassKeysFromApp, tillPassesOfferedFromApp, // #4578
+        tillBoardPlacesFromApp, // #4473
         drawerSettingsFromApp, // #4367
         tillOfflinePortFromApp, // #4373
         tillOfflineStoreFromApp, // #4373

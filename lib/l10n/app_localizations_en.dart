@@ -9606,6 +9606,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'This board keeps a payment not settled: it is connected to another till once that payment is settled.';
 
   @override
+  String get devicePairingPlaceRefused =>
+      'This place is not on this business’s plan.';
+
+  @override
   String get devicePairingPreview => 'Preview on the board';
 
   @override
@@ -9669,7 +9673,17 @@ class AppLocalizationsEn extends AppLocalizations {
       'Choose the item the tag shows';
 
   @override
+  String get devicePairingPurposePlace => 'Place shown';
+
+  @override
+  String get devicePairingPurposePlaceRequired =>
+      'Choose the place the display shows';
+
+  @override
   String get devicePairingPurposePriceTag => 'Price tag';
+
+  @override
+  String get devicePairingPurposeSeat => 'Seat display';
 
   @override
   String get devicePairingRefusedAlphabet =>
@@ -9710,6 +9724,14 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get devicePairingScanToConnect =>
       'To connect this board, scan its QR code.';
+
+  @override
+  String get devicePairingSeatNoPlace => 'Seat display: no place chosen';
+
+  @override
+  String devicePairingSeatOf(String place) {
+    return 'Seat display: $place';
+  }
 
   @override
   String get devicePairingStatusPaired => 'Connected';

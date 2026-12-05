@@ -30,6 +30,7 @@ String tillBoardFailureText(AppLocalizations l10n, Object error) => switch (erro
   TillBoardRefused(reason: TillBoardRefusal.used) => l10n.devicePairingNotWaiting,
   TillBoardRefused(reason: TillBoardRefusal.pending) => l10n.devicePairingPendingRefused,
   TillBoardRefused(reason: TillBoardRefusal.item) => l10n.devicePairingItemRefused, // #4472
+  TillBoardRefused(reason: TillBoardRefusal.place) => l10n.devicePairingPlaceRefused, // #4473
   _ => l10n.devicePairingFailed,
 };
 
@@ -169,8 +170,13 @@ class _BoardCard extends ConsumerWidget {
                       onPressed: () => showTillBoardPurposeSheet(
                         context,
                         board: board,
-                        save: (purpose, item) async {
-                          await ref.read(tillBoardPortProvider).setPurpose(board.id, purpose, itemId: item);
+                        save: (choice) async {
+                          final port = ref.read(tillBoardPortProvider);
+                          if (choice.place case final TillBoardPlace place) {
+                            await port.setPlace(board.id, place);
+                          } else {
+                            await port.setPurpose(board.id, choice.purpose, itemId: choice.itemId);
+                          }
                           ref.invalidate(connectedTillBoardsProvider(workspaceId));
                         },
                       ),

@@ -61,5 +61,11 @@
   "devicePairingPriceTagNoItem": "Étiquette de prix : aucun article choisi",
   "devicePairingPurposeItem": "Article affiché",
   "devicePairingPurposeItemRequired": "Choisissez l’article que l’étiquette affiche",
-  "devicePairingItemRefused": "Cet article n’est pas vendu dans cette entreprise."
+  "devicePairingItemRefused": "Cet article n’est pas vendu dans cette entreprise.",
+  "devicePairingPurposeSeat": "Afficheur de place",
+  "devicePairingSeatOf": "Afficheur de place : {place}",
+  "devicePairingSeatNoPlace": "Afficheur de place : aucune place choisie",
+  "devicePairingPurposePlace": "Place affichée",
+  "devicePairingPurposePlaceRequired": "Choisissez la place que l’afficheur montre",
+  "devicePairingPlaceRefused": "Cette place n’est pas sur le plan de cette entreprise."
 }

@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import '../core/backend/auth_secret_store.dart';
 import '../core/devices/connected_boards_provider.dart';
 import '../core/devices/data/supabase_device_boards.dart';
+import '../core/devices/device_board.dart' show TillBoardPlace;
 import '../core/settings/settings.dart' show SettingScope;
 import '../core/text/collation.dart' show compareNames;
 import '../features/money/data/secure_offline_store.dart';
@@ -28,6 +29,7 @@ import '../features/money/providers/till_journal_providers.dart';
 import '../features/money/providers/till_layout_providers.dart';
 import '../features/money/providers/till_printer_providers.dart';
 import '../features/money/providers/till_providers.dart';
+import '../features/plan/providers/floor_plan_providers.dart' show floorPlanProvider, levelsProvider;
 import '../features/sessions/providers/session_product_providers.dart' show sessionProductsProvider;
 import '../features/stock/presentation/stock_nfc_button.dart';
 import '../features/workspace/domain/workspace_feature.dart';
@@ -98,6 +100,27 @@ final Override tillPassKeysFromApp = tillPassKeysProvider.overrideWith((ref, wor
 final Override tillPassesOfferedFromApp = tillPassesOfferedProvider.overrideWith(
   (ref) => ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.sessionPasses),
 );
+
+/// #4473 -- the places a seat display may show: each level, then its rooms, desks and seats, named by their path.
+final Override tillBoardPlacesFromApp = tillBoardPlacesProvider.overrideWith((ref) async {
+  final places = <TillBoardPlace>[];
+  for (final level in await ref.watch(levelsProvider.future)) {
+    final plan = await ref.watch(floorPlanProvider(level.id).future);
+    places.add(TillBoardPlace(kind: 'level', id: level.id, label: level.name));
+    for (final office in plan.offices.where((o) => o.levelId == level.id)) {
+      final room = '${level.name} › ${office.name}';
+      places.add(TillBoardPlace(kind: 'office', id: office.id, label: room));
+      for (final desk in plan.desks.where((d) => d.officeId == office.id)) {
+        final table = '$room › ${desk.name}';
+        places.add(TillBoardPlace(kind: 'desk', id: desk.id, label: table));
+        for (final seat in plan.seats.where((s) => s.deskId == desk.id)) {
+          places.add(TillBoardPlace(kind: 'seat', id: seat.id, label: '$table › ${seat.name}'));
+        }
+      }
+    }
+  }
+  return places;
+});
 
 /// #4367 -- how this business counts its drawer, read from its settings (the registry default stands where it set nothing).
 final Override drawerSettingsFromApp = drawerSettingsProvider.overrideWith((ref) async {

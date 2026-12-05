@@ -9686,6 +9686,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieses Terminal hält eine nicht geklärte Zahlung: es wird mit einer anderen Kasse verbunden, sobald diese Zahlung geklärt ist.';
 
   @override
+  String get devicePairingPlaceRefused =>
+      'Dieser Platz ist nicht auf dem Plan dieses Unternehmens.';
+
+  @override
   String get devicePairingPreview => 'Vorschau auf dem Terminal';
 
   @override
@@ -9751,7 +9755,17 @@ class AppLocalizationsDe extends AppLocalizations {
       'Wählen Sie den Artikel, den das Schild zeigt';
 
   @override
+  String get devicePairingPurposePlace => 'Angezeigter Platz';
+
+  @override
+  String get devicePairingPurposePlaceRequired =>
+      'Wählen Sie den Platz, den die Anzeige zeigt';
+
+  @override
   String get devicePairingPurposePriceTag => 'Preisschild';
+
+  @override
+  String get devicePairingPurposeSeat => 'Platzanzeige';
 
   @override
   String get devicePairingRefusedAlphabet =>
@@ -9792,6 +9806,14 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get devicePairingScanToConnect =>
       'Um dieses Gerät zu verbinden, scannen Sie seinen QR-Code.';
+
+  @override
+  String get devicePairingSeatNoPlace => 'Platzanzeige: kein Platz gewählt';
+
+  @override
+  String devicePairingSeatOf(String place) {
+    return 'Platzanzeige: $place';
+  }
 
   @override
   String get devicePairingStatusPaired => 'Verbunden';

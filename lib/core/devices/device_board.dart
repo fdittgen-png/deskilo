@@ -18,10 +18,12 @@ enum TillBoardStatus {
   static TillBoardStatus? of(String? wire) => values.where((s) => s.wire == wire).firstOrNull;
 }
 
-/// #4472 -- what a board is for: a till sells as a cashier; a price tag shows one item and sells nothing.
+/// #4472 -- what a board is for: a till sells as a cashier; a price tag shows one item and sells nothing; #4473 a seat
+/// display shows one place, free or taken.
 enum TillBoardPurpose {
   till('till'),
-  priceTag('price_tag');
+  priceTag('price_tag'),
+  seatDisplay('seat_display');
 
   const TillBoardPurpose(this.wire);
   final String wire;
@@ -48,6 +50,7 @@ class TillBoard {
     this.purpose = TillBoardPurpose.till,
     this.tagItemId,
     this.tagItemName,
+    this.place,
   });
 
   final String id;
@@ -78,6 +81,9 @@ class TillBoard {
   final String? tagItemId;
   final String? tagItemName;
 
+  /// #4473 -- for a seat display, the place it shows (null until the owner chooses one, or once it is removed).
+  final TillBoardPlace? place;
+
   /// The same board with another status or lease.
   TillBoard copyWith({TillBoardStatus? status, bool? cashierAsked, TillBoardLease? Function()? lease}) => TillBoard(
     id: id,
@@ -95,10 +101,28 @@ class TillBoard {
     purpose: purpose,
     tagItemId: tagItemId,
     tagItemName: tagItemName,
+    place: place,
   );
 
   /// The first eight characters of the board's id, as its code and its screen show them.
   String get shortId => deviceId.substring(0, 8).toUpperCase();
+}
+
+/// #4473 -- a place of the business a seat display shows: its kind (seat, desk, office or level, the server's words),
+/// its id and how the owner reads it (its path on the plan, or the name the server gives).
+@immutable
+class TillBoardPlace {
+  const TillBoardPlace({required this.kind, required this.id, required this.label});
+
+  final String kind;
+  final String id;
+  final String label;
+
+  @override
+  bool operator ==(Object other) => other is TillBoardPlace && other.kind == kind && other.id == id;
+
+  @override
+  int get hashCode => Object.hash(kind, id);
 }
 
 /// #4517 -- a cashier's lease on a board: who sells on it, until when, and whether it is the reader's own.
@@ -158,7 +182,7 @@ class TillBoardCode {
 }
 
 /// Why the server refused a board command, in the contract's words.
-enum TillBoardRefusal { notAllowed, scope, proof, used, pending, item }
+enum TillBoardRefusal { notAllowed, scope, proof, used, pending, item, place }
 
 class TillBoardRefused implements TypedRefusal {
   const TillBoardRefused(this.reason);
@@ -187,6 +211,10 @@ abstract interface class TillBoardPort {
   /// #4472 -- makes [boardId] a till, or the price tag of [itemId]; false when the board was removed already. Throws
   /// [TillBoardRefused] (`item` for an item this business does not sell).
   Future<bool> setPurpose(String boardId, TillBoardPurpose purpose, {String? itemId});
+
+  /// #4473 -- makes [boardId] the seat display of [place]; false when the board was removed already. Throws
+  /// [TillBoardRefused] (`place` for a place this business does not have).
+  Future<bool> setPlace(String boardId, TillBoardPlace place);
 
   /// #4517 -- the paired boards, for whom may sell: whether each asks for a cashier and who sells on it.
   Future<List<TillBoard>> cashierBoards(String workspaceId);
