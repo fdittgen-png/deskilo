@@ -100,6 +100,7 @@ revoke execute on function public.till_terminal_tag_v1(uuid, text) from public, 
 grant execute on function public.till_terminal_tag_v1(uuid, text) to service_role;
 
 -- a price tag asks for no cashier: no lease, no command
+-- restates 0995 (till_terminal_proven, its live definition at 1085): a price tag is refused a lease
 create or replace function public.till_terminal_proven(p_device_id uuid, p_secret text, OUT terminal public.till_terminals, OUT reason text)
  RETURNS record
  LANGUAGE plpgsql
@@ -126,6 +127,7 @@ end;
 $function$;
 
 -- the owner's list names each board's purpose and its item
+-- restates 1061 (till_terminals_v1, its live definition at 1085): the purpose and the item added to each row
 CREATE OR REPLACE FUNCTION public.till_terminals_v1(p_workspace_id uuid)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -155,6 +157,7 @@ end;
 $function$;
 
 -- whom may sell sees the tills only: a price tag sells nothing
+-- restates 1002 (till_terminal_cashier_boards_v1, its live definition at 1085): price tags left out
 CREATE OR REPLACE FUNCTION public.till_terminal_cashier_boards_v1(p_workspace_id uuid)
  RETURNS jsonb
  LANGUAGE plpgsql
