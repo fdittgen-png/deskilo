@@ -1385,6 +1385,8 @@ jobs:
           bash scripts/till_last_weight_race.sh "$DB_URL"
           # #4668 — a void, a refund and a settlement asked by two sessions under two request ids: one of each.
           bash scripts/invoice_twice_race.sh "$DB_URL"
+          # #4674 — the same request twice under one request id is one act (G1-G4), and a save from stale billing rules is refused DK409 (G5).
+          bash scripts/twice_is_once_check.sh "$DB_URL"
 
       # #1329 — the feature-flag write compares its read-set and merges
       # under ONE row lock. Two real sessions prove there is no window
