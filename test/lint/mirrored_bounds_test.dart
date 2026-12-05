@@ -67,6 +67,9 @@ const _mirrors = <Mirror>[
   // #4530 -- a till category's name is at most this many characters, checked before the save.
   Mirror('kTillCategoryNameMaxLength (1019)', 'lib/features/money/domain/till_category.dart', 'kTillCategoryNameMaxLength',
       r'name text not null check \(char_length\(btrim\(name\)\) between 1 and (\d+)\)', migration: '1019'),
+  // #4668 -- the note of a loss: the app refuses a longer one under its field, the table refuses it whatever door is used.
+  Mirror('kStockLossNoteMaxLength (1082)', 'lib/features/stock/domain/stock_operations.dart', 'kStockLossNoteMaxLength',
+      r'char_length\(loss_note\) between 1 and (\d+)', migration: '1082'),
   // #3556 -- the app refuses a selection over the payment function's limit before anything is sent.
   Mirror('maxClaimedInvoices (create-payment-order)', 'lib/features/money/domain/payment_claims.dart',
       'maxClaimedInvoices', r'export const MAX_CLAIMED_INVOICES = (\d+);',

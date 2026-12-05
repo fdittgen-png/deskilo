@@ -21,14 +21,17 @@ begin
     (workspace_id, item_id, variant_id, lot_id, from_location_id, to_location_id, quantity,
      entered_unit, entered_quantity, occurred_at, reason, unit_cost, actor_member_id,
      request_id, line_no, part, receipt_line_id, purchase_line_id, event_id, invoice_id, counter_receipt_id, counter_line_id, invoice_line_id,
-     entered_factor_num, entered_factor_den)
+     entered_factor_num, entered_factor_den, loss_cause, loss_note)
   values
     (p_workspace_id, p_item_id, p_variant_id, p_lot_id, p_from, p_to, p_quantity,
      p_entered_unit, p_entered_quantity, p_occurred_at, p_reason, v_cost, p_actor,
      p_request_id, p_line_no, p_part,
      nullif(p_links ->> 'receipt_line_id', '')::uuid, nullif(p_links ->> 'purchase_line_id', '')::uuid,
      nullif(p_links ->> 'event_id', '')::uuid, nullif(p_links ->> 'invoice_id', '')::uuid, nullif(p_links ->> 'counter_receipt_id', '')::uuid, nullif(p_links ->> 'counter_line_id', '')::uuid, nullif(p_links ->> 'invoice_line_id', '')::uuid,
-     v_num, v_den)
+     v_num, v_den,
+     -- why the goods were lost, and the note beside it: facts of a loss, written by the loss command alone
+     case when p_reason = 'loss' then nullif(p_links ->> 'loss_cause', '') end,
+     case when p_reason = 'loss' then nullif(p_links ->> 'loss_note', '') end)
   returning id into v_id;
   return v_id;
 end;
