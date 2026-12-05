@@ -2,14 +2,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/codes/dk_code.dart';
-import '../../../../core/data/server_error.dart';
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/time/clock.dart';
+import '../../../../core/trace/refusal_text.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -68,7 +67,7 @@ class _BillingDialogState extends ConsumerState<_BillingDialog> {
       // #4674 — DK409: someone changed the rules meanwhile; nothing was saved, what was chosen stays on screen.
       AppSnack.error(
         context,
-        serverErrorCode(e) == DkCode.dk409 ? l10n.workspaceSettingsConflict : l10n.workspaceGenericError,
+        knownRefusalOf(e) == KnownRefusal.changedMeanwhile ? l10n.workspaceSettingsConflict : l10n.workspaceGenericError,
       );
       return;
     }
