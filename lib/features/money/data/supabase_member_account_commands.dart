@@ -2,7 +2,7 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../../../core/ids/request_id.dart';
+import '../../../core/data/retry.dart';
 import '../domain/member_account_commands.dart';
 import '../domain/payment_claims.dart';
 import '../domain/payment_method.dart';
@@ -168,11 +168,16 @@ class SupabaseMemberAccountCommands implements MemberAccountCommands {
 
   @override
   Future<String> buyPackage(String workspaceId, String packageId) async {
-    final result = await _client.rpc<dynamic>(
+    // #4674 — one request id per purchase, drawn once: a retry after a lost answer gets the first package.
+    final requestId = newRequestId();
+    final answer = await retryTransient(
       'buy_package',
-      params: {'p_workspace_id': workspaceId, 'p_package_id': packageId},
+      () => _client.rpc<dynamic>(
+        'buy_package_once',
+        params: {'p_workspace_id': workspaceId, 'p_package_id': packageId, 'p_request_id': requestId},
+      ),
     );
-    return result as String;
+    return (answer as Map)['id'] as String;
   }
 
   @override

@@ -117,6 +117,8 @@ const Map<String, KnownRefusal> _codedRefusals = {
   DkCode.dki04: KnownRefusal.changedMeanwhile,
   DkCode.dki05: KnownRefusal.changedMeanwhile,
   DkCode.dki06: KnownRefusal.changedMeanwhile,
+  // #4674 (1087) — a request id that holds another request: the action changed since it was first sent.
+  DkCode.dkg30: KnownRefusal.changedMeanwhile,
   DkCode.dkd01: KnownRefusal.alreadyDecided,
   DkCode.dkr01: KnownRefusal.personalHomeHostsNoWorkspace,
   // #3821 — a business refusal: this person may not do this (0745).

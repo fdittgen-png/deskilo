@@ -39,7 +39,10 @@ class DemoBillingRules implements BillingRulesRepository {
   }
 
   @override
-  Future<void> setBillingRules(String workspaceId, BillingRules rules) async {
+  Future<void> setBillingRules(String workspaceId, BillingRules rules, {required BillingRules read}) async {
+    // #4674 — as the server: rules changed since they were read are refused, a repeat of the same save is no change.
+    if (_m.billingRules == rules) return;
+    if (_m.billingRules != read) throw const BillingRulesConflict();
     _m.billingRules = rules;
   }
 

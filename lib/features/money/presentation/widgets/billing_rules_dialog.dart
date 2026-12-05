@@ -14,6 +14,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../../workspace/domain/workspace_feature.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../domain/billing_rules.dart';
+import '../../domain/billing_rules_repository.dart';
 import '../../providers/money_providers.dart';
 
 /// Owner dialog for the two automatic invoice runs (#802).
@@ -57,7 +58,14 @@ class _BillingDialogState extends ConsumerState<_BillingDialog> {
     try {
       await ref
           .read(billingRulesRepositoryProvider)
-          .setBillingRules(workspace.id, _rules);
+          .setBillingRules(workspace.id, _rules, read: widget.initial);
+    } on BillingRulesConflict catch (e, st) {
+      // #4674 — someone changed the rules meanwhile: nothing was saved, what was chosen stays on screen.
+      TraceLogger.instance.log(TraceLevel.info, 'money', 'billing rules changed meanwhile', error: e, stackTrace: st);
+      if (!mounted) return;
+      setState(() => _busy = false);
+      AppSnack.error(context, l10n.workspaceSettingsConflict);
+      return;
     } on Object catch (e, st) {
       TraceLogger.instance.error('money', 'set billing rules failed',
           error: e, stackTrace: st);

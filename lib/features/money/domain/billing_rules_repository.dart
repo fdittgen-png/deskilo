@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import '../../../core/codes/dk_code.dart';
 import 'billing_rules.dart';
 import 'workspace_status.dart';
 
@@ -22,8 +23,9 @@ abstract interface class BillingRulesRepository {
   /// #934 — remember the rule the wizard was adjusted to.
   Future<void> setRepartitionRule(String workspaceId, RepartitionRule rule);
 
-  /// Owner/admin only, server-enforced.
-  Future<void> setBillingRules(String workspaceId, BillingRules rules);
+  /// Owner/admin only, server-enforced. #4674 — saved over [read], the rules the form opened with: rules someone
+  /// changed meanwhile throw [BillingRulesConflict] and nothing is written.
+  Future<void> setBillingRules(String workspaceId, BillingRules rules, {required BillingRules read});
 
   /// Runs both invoice runs for this workspace NOW instead of waiting for
   /// the nightly clock, and answers how many documents it raised.
@@ -32,4 +34,15 @@ abstract interface class BillingRulesRepository {
   /// #3633 — bills the studio's monthly subscriptions that are due (the month each is in, the coming one in the advance
   /// window), apart from the community's runs; answers how many months it billed.
   Future<int> sweepSessionSubscriptions(String workspaceId);
+}
+
+/// #4674 — the billing rules changed on the server since the form read them; nothing was saved.
+class BillingRulesConflict implements Exception {
+  const BillingRulesConflict();
+
+  /// The SQLSTATE `set_billing_rules_v2` raises.
+  static const String sqlState = DkCode.dk409;
+
+  @override
+  String toString() => 'BillingRulesConflict: the billing rules changed since they were read';
 }

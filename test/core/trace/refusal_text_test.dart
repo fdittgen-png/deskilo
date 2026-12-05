@@ -166,6 +166,9 @@ void main() {
           KnownRefusal.alreadyDecided);
       expect(knownRefusalOf(_pg('invoice is voided', code: DkCode.dki03)),
           KnownRefusal.changedMeanwhile);
+      // #4674 — a request id reused for another request (1087)
+      expect(knownRefusalOf(_pg('this request id already holds another request', code: DkCode.dkg30)),
+          KnownRefusal.changedMeanwhile);
       // The sentence alone is no longer read: the code decides.
       expect(knownRefusalOf(_pg('invoice is voided')), isNull);
     });

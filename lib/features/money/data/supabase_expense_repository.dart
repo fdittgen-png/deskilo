@@ -3,6 +3,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/data/paged_fetch.dart';
+import '../../../core/data/retry.dart';
 import '../domain/expense_repository.dart';
 import '../domain/expense_schedule.dart';
 
@@ -23,9 +24,12 @@ class SupabaseExpenseRepository implements ExpenseRepository {
     required List<RepartitionShare> shares,
     String? sourceEventId,
   }) async {
-    final id = await _client.rpc<dynamic>(
-      'distribute_expense',
+    // #4674 — one request id per distribution, drawn once: a retry after a lost answer gets the first one.
+    final requestId = newRequestId();
+    final answer = await retryTransient('distribute_expense', () => _client.rpc<dynamic>(
+      'distribute_expense_once',
       params: {
+        'p_request_id': requestId,
         'p_workspace_id': workspaceId,
         'p_title': title,
         'p_amount_cents': amountCents,
@@ -34,8 +38,8 @@ class SupabaseExpenseRepository implements ExpenseRepository {
         'p_shares': [for (final s in shares) s.toJson()],
         'p_source_event_id': sourceEventId,
       },
-    );
-    return id as String;
+    ));
+    return (answer as Map)['id'] as String;
   }
 
   @override
@@ -175,9 +179,12 @@ class SupabaseExpenseRepository implements ExpenseRepository {
     Map<String, Object?>? supply,
     Map<String, Object?>? vat,
   }) async {
-    final result = await _client.rpc<dynamic>(
-      'submit_expense',
+    // #4674 — one request id per expense, drawn once: a retry after a lost answer gets the first request.
+    final requestId = newRequestId();
+    final answer = await retryTransient('submit_expense', () => _client.rpc<dynamic>(
+      'submit_expense_once',
       params: {
+        'p_request_id': requestId,
         'p_workspace_id': workspaceId,
         'p_amount_cents': amountCents,
         'p_category': category,
@@ -187,7 +194,7 @@ class SupabaseExpenseRepository implements ExpenseRepository {
         // #2357 — sent only with VAT, so an older server still answers.
         'p_vat': ?vat,
       },
-    );
-    return result as String;
+    ));
+    return (answer as Map)['id'] as String;
   }
 }

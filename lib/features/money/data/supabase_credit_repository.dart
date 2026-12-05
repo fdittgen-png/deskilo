@@ -2,6 +2,7 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/data/paged_fetch.dart';
+import '../../../core/data/retry.dart';
 import '../domain/credit_product.dart';
 
 /// #1279 — carnets over Supabase (0236, 0238).
@@ -49,12 +50,18 @@ class SupabaseCreditRepository implements CreditRepository {
   @override
   Future<String> sellCredit(
       String workspaceId, String memberId, String productId) async {
-    final id = await _client.rpc<dynamic>('sell_credit', params: {
-      'p_workspace_id': workspaceId,
-      'p_member_id': memberId,
-      'p_product_id': productId,
-    });
-    return id as String;
+    // #4674 — one request id per sale, drawn once: a retry after a lost answer gets the first carnet, not a second.
+    final requestId = newRequestId();
+    final answer = await retryTransient(
+      'sell_credit',
+      () => _client.rpc<dynamic>('sell_credit_once', params: {
+        'p_workspace_id': workspaceId,
+        'p_member_id': memberId,
+        'p_product_id': productId,
+        'p_request_id': requestId,
+      }),
+    );
+    return (answer as Map)['id'] as String;
   }
 
   @override

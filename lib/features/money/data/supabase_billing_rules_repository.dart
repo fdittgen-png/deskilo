@@ -64,13 +64,22 @@ class SupabaseBillingRulesRepository implements BillingRulesRepository {
   }
 
   @override
-  Future<void> setBillingRules(String workspaceId, BillingRules rules) async {
+  Future<void> setBillingRules(String workspaceId, BillingRules rules, {required BillingRules read}) async {
     // #816 — through the RPC gated on the `workspaceSettings` permission
     // (0144); the row's RLS was owner-only and ignored the matrix.
-    await _client.rpc<void>(
-      'set_billing_rules',
-      params: {'p_workspace_id': workspaceId, 'p_rules': rules.toJson()},
-    );
+    // #4674 — saved over what the form read, merged into the stored rules.
+    try {
+      await _client.rpc<dynamic>(
+        'set_billing_rules_v2',
+        params: {'p_workspace_id': workspaceId, 'p_expected': read.toJson(), 'p_rules': rules.toJson()},
+      );
+    } on PostgrestException catch (e, st) {
+      // trace-exempt: a conflict is rethrown typed with its stack; the dialog traces and explains it.
+      if (e.code == BillingRulesConflict.sqlState) {
+        Error.throwWithStackTrace(const BillingRulesConflict(), st);
+      }
+      rethrow;
+    }
   }
 
   @override
