@@ -95,5 +95,15 @@ String mcpOperationLabel(AppLocalizations l10n, String op) =>
         l10n.mcpOpMembershipPlan,
       McpOperationId.setPaymentInstructions =>
         l10n.mcpOpPaymentInstructions,
+      McpOperationId.listSessions =>
+        l10n.mcpOpListSessions,
+      McpOperationId.bookSession =>
+        l10n.mcpOpBookSession,
+      McpOperationId.cancelSessionBooking =>
+        l10n.mcpOpCancelSessionBooking,
+      McpOperationId.listMySessionBookings =>
+        l10n.mcpOpMySessionBookings,
+      McpOperationId.listMySessionHoldings =>
+        l10n.mcpOpMySessionHoldings,
       null => op,
     };

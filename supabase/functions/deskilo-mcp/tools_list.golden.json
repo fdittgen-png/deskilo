@@ -419,7 +419,7 @@
       "idempotentHint": true,
       "openWorldHint": false
     },
-    "input": "912827c23382fa07",
+    "input": "80c4a6ba9c142d59",
     "output": "a17d819e76025b35"
   },
   "set_workspace_basics": {
@@ -525,5 +525,64 @@
     },
     "input": "046ab0626a4a76ff",
     "output": "83a5717b9565cac6"
+  },
+  "list_sessions": {
+    "name": "deskilo_list_sessions",
+    "title": "List the sessions",
+    "annotations": {
+      "title": "List the sessions",
+      "readOnlyHint": true,
+      "openWorldHint": false
+    },
+    "input": "603fc5f2a4880521",
+    "output": "5b2e79e852c41115"
+  },
+  "book_session": {
+    "name": "deskilo_book_session",
+    "title": "Book a session",
+    "annotations": {
+      "title": "Book a session",
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "input": "abb24248a647af20",
+    "output": "47e4edae5993df17"
+  },
+  "cancel_session_booking": {
+    "name": "deskilo_cancel_session_booking",
+    "title": "Cancel a session booking",
+    "annotations": {
+      "title": "Cancel a session booking",
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "input": "cfd722ecb34a20cd",
+    "output": "80254dbe4e9424e6"
+  },
+  "list_my_session_bookings": {
+    "name": "deskilo_list_my_session_bookings",
+    "title": "List my session bookings",
+    "annotations": {
+      "title": "List my session bookings",
+      "readOnlyHint": true,
+      "openWorldHint": false
+    },
+    "input": "603fc5f2a4880521",
+    "output": "e85b882bb3cfb87a"
+  },
+  "list_my_session_holdings": {
+    "name": "deskilo_list_my_session_holdings",
+    "title": "List my passes and memberships",
+    "annotations": {
+      "title": "List my passes and memberships",
+      "readOnlyHint": true,
+      "openWorldHint": false
+    },
+    "input": "09338a5eebae270a",
+    "output": "67367205b8e22e09"
   }
 }

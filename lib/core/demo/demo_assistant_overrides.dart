@@ -34,6 +34,10 @@ const _operations = [
   'create_reservation',
   'respond_to_validation',
   'get_my_statement',
+  // #3641 — Pézenas gives classes: its assistant lists and books them.
+  'list_sessions',
+  'book_session',
+  'list_my_session_bookings',
 ];
 
 /// The Demo's assistant, as the connection page lists it.

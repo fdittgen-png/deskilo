@@ -23637,8 +23637,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mcpOpAvailability => 'Ver plazas libres';
 
   @override
+  String get mcpOpBookSession => 'Reservar una clase o una cita para usted';
+
+  @override
   String get mcpOpCancelReservation =>
       'Cancelar sus reservas que aún no han empezado';
+
+  @override
+  String get mcpOpCancelSessionBooking =>
+      'Cancelar su reserva de una clase o una cita';
 
   @override
   String get mcpOpCancelTermChange => 'Cancelar un cambio aún no aplicado';
@@ -23671,6 +23678,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mcpOpListMyFavorites => 'Sus lugares favoritos';
 
   @override
+  String get mcpOpListSessions => 'Ver las clases y las citas';
+
+  @override
   String get mcpOpListTermChanges =>
       'Leer los cambios programados de un miembro';
 
@@ -23691,6 +23701,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get mcpOpMyReservations => 'Ver sus reservas';
+
+  @override
+  String get mcpOpMySessionBookings => 'Ver sus reservas de clases y citas';
+
+  @override
+  String get mcpOpMySessionHoldings => 'Ver sus bonos y abonos';
 
   @override
   String get mcpOpMyStatement => 'Ver su estado de cuenta';
