@@ -80,11 +80,11 @@ void main() {
   });
 
   test('a refusal names its change (from 0) and keeps the day a clash falls on', () {
-    final r = PublishRefusal.of(code: 'DKO02', details: 'room_taken', hint: 'item:3 2026-12-09');
-    expect((r.position, r.day, r.code, r.details), (2, '2026-12-09', 'DKO02', 'room_taken'));
-    expect(PublishRefusal.of(code: 'DKO05', hint: 'item:1').position, 0);
-    expect(PublishRefusal.of(code: 'DKO02', hint: '2026-12-09').position, isNull);
-    expect(PublishRefusal.of(code: 'DKO02', hint: '2026-12-09').day, '2026-12-09');
+    final r = PublishRefusal.of(code: DkCode.dko02, details: 'room_taken', hint: 'item:3 2026-12-09');
+    expect((r.position, r.day, r.code, r.details), (2, '2026-12-09', DkCode.dko02, 'room_taken'));
+    expect(PublishRefusal.of(code: DkCode.dko05, hint: 'item:1').position, 0);
+    expect(PublishRefusal.of(code: DkCode.dko02, hint: '2026-12-09').position, isNull);
+    expect(PublishRefusal.of(code: DkCode.dko02, hint: '2026-12-09').day, '2026-12-09');
   });
 
   test('the Demo publishes all or none: a stale second change leaves the first unapplied', () async {

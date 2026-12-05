@@ -35593,7 +35593,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String sessionPlannerConflictChange(int position, String what) {
+  String sessionPlannerConflictChange(String position, String what) {
     return 'Modification $position : $what';
   }
 
@@ -35613,7 +35613,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count modifications à publier',
-      one: '1 modification à publier',
+      one: '$count modification à publier',
     );
     return '$_temp0';
   }
@@ -35621,9 +35621,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get sessionPlannerDraftEmpty =>
       'Rien de prévu pour l’instant. Cliquez sur un créneau libre, déplacez un cours ou appuyez sur N.';
-
-  @override
-  String get sessionPlannerDraftTitle => 'Brouillon';
 
   @override
   String get sessionPlannerEmpty =>
@@ -35648,7 +35645,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count modifications publiées',
-      one: '1 modification publiée',
+      one: '$count modification publiée',
     );
     return '$_temp0';
   }

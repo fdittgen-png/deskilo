@@ -13,6 +13,7 @@ import '../../features/sessions/providers/session_plan_providers.dart';
 import 'desk_planner_edits.dart';
 
 /// The key of the Publish button.
+@visibleForTesting
 const Key deskPlannerPublishKey = ValueKey('planner-publish');
 
 /// The draft panel's measures: fits of content, never postures of the window.
@@ -41,7 +42,7 @@ class PlannerDraftPanel extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(l10n.sessionPlannerDraftTitle, style: theme.textTheme.titleMedium),
+          Text(l10n.invoicingStatusDraft, style: theme.textTheme.titleMedium),
           const SizedBox(height: AppSpacing.xs),
           Text(
             changes.isEmpty ? l10n.sessionPlannerDraftEmpty : l10n.sessionPlannerDraftCount(changes.length),

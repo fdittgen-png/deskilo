@@ -15791,7 +15791,6 @@ const Set<String> uiLabelKeys = {
   'sessionPlannerConflictTitle',
   'sessionPlannerDiscard',
   'sessionPlannerDraftEmpty',
-  'sessionPlannerDraftTitle',
   'sessionPlannerEmpty',
   'sessionPlannerNew',
   'sessionPlannerOnline',

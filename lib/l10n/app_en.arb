@@ -45944,7 +45944,7 @@
     "description": "#3636 the week planner at the desk: its draft and its publication",
     "placeholders": {
       "position": {
-        "type": "int"
+        "type": "String"
       },
       "what": {
         "type": "String"
@@ -45963,7 +45963,7 @@
   "@sessionPlannerDiscard": {
     "description": "#3636 the week planner at the desk: its draft and its publication"
   },
-  "sessionPlannerDraftCount": "{count, plural, =1{1 change to publish} other{{count} changes to publish}}",
+  "sessionPlannerDraftCount": "{count, plural, one{{count} change to publish} other{{count} changes to publish}}",
   "@sessionPlannerDraftCount": {
     "description": "#3636 the week planner at the desk: its draft and its publication",
     "placeholders": {
@@ -45974,10 +45974,6 @@
   },
   "sessionPlannerDraftEmpty": "Nothing planned yet. Click a free time, drag a class or press N.",
   "@sessionPlannerDraftEmpty": {
-    "description": "#3636 the week planner at the desk: its draft and its publication"
-  },
-  "sessionPlannerDraftTitle": "Draft",
-  "@sessionPlannerDraftTitle": {
     "description": "#3636 the week planner at the desk: its draft and its publication"
   },
   "sessionPlannerEmpty": "No rooms or practitioners to plan with yet.",
@@ -46000,7 +45996,7 @@
   "@sessionPlannerPublishLost": {
     "description": "#3636 the week planner at the desk: its draft and its publication"
   },
-  "sessionPlannerPublished": "{count, plural, =1{1 change published} other{{count} changes published}}",
+  "sessionPlannerPublished": "{count, plural, one{{count} change published} other{{count} changes published}}",
   "@sessionPlannerPublished": {
     "description": "#3636 the week planner at the desk: its draft and its publication",
     "placeholders": {

@@ -9,6 +9,9 @@ import '../domain/session_change_set.dart';
 import '../domain/session_plan.dart';
 import '../domain/session_timetable.dart';
 
+/// A week: how far a date may be moved into the one drawn.
+const _week = Duration(days: DateTime.daysPerWeek);
+
 class TimetableSessionPlan implements SessionPlanReader {
   /// [timetable] holds the entries; [location] is the business's zone; [serviceName] names a service by its id.
   TimetableSessionPlan({
@@ -45,8 +48,8 @@ class TimetableSessionPlan implements SessionPlanReader {
       final walked = occurrencesOf(
         entry.draft,
         location: zone,
-        from: first.subtract(const Duration(days: 7)),
-        until: last.add(const Duration(days: 7)),
+        from: first.subtract(_week),
+        until: last.add(_week),
       );
       for (final o in walked) {
         var startsAt = o.startsAt;

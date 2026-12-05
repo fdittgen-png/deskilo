@@ -6,7 +6,6 @@
 import 'package:deskilo/app/desk_planner/desk_planner_draft.dart';
 import 'package:deskilo/app/desk_planner/desk_planner_page.dart';
 import 'package:deskilo/features/sessions/domain/session_change_set.dart';
-import 'package:deskilo/features/sessions/providers/session_plan_providers.dart';
 import 'package:deskilo/features/sessions/providers/session_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';

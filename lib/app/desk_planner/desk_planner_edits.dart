@@ -164,12 +164,13 @@ abstract final class PlannerEdits {
       context: context,
       builder: (context) => AlertDialog(
         key: const ValueKey('planner-conflict'),
+        scrollable: true,
         title: Text(l10n.sessionPlannerConflictTitle),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            if (named) Text(l10n.sessionPlannerConflictChange(position + 1, words.of(draft.changes[position]))),
+            if (named) Text(l10n.sessionPlannerConflictChange('${position + 1}', words.of(draft.changes[position]))),
             Text(refusalWords(l10n, refusal)),
             Text(l10n.sessionPlannerConflictNothing),
           ],

@@ -779,7 +779,7 @@
   "@calendarBoardSessions": {
     "description": "#3636 the week planner at the desk"
   },
-  "sessionPlannerDraftCount": "{count, plural, =1{1 change to publish} other{{count} changes to publish}}",
+  "sessionPlannerDraftCount": "{count, plural, one{{count} change to publish} other{{count} changes to publish}}",
   "@sessionPlannerDraftCount": {
     "description": "#3636 the week planner at the desk: its draft and its publication",
     "placeholders": {
@@ -796,7 +796,7 @@
   "@sessionPlannerDiscard": {
     "description": "#3636 the week planner at the desk: its draft and its publication"
   },
-  "sessionPlannerPublished": "{count, plural, =1{1 change published} other{{count} changes published}}",
+  "sessionPlannerPublished": "{count, plural, one{{count} change published} other{{count} changes published}}",
   "@sessionPlannerPublished": {
     "description": "#3636 the week planner at the desk: its draft and its publication",
     "placeholders": {
@@ -818,7 +818,7 @@
     "description": "#3636 the week planner at the desk: its draft and its publication",
     "placeholders": {
       "position": {
-        "type": "int"
+        "type": "String"
       },
       "what": {
         "type": "String"
@@ -835,10 +835,6 @@
   },
   "sessionPlannerBackToDraft": "Back to the draft",
   "@sessionPlannerBackToDraft": {
-    "description": "#3636 the week planner at the desk: its draft and its publication"
-  },
-  "sessionPlannerDraftTitle": "Draft",
-  "@sessionPlannerDraftTitle": {
     "description": "#3636 the week planner at the desk: its draft and its publication"
   },
   "sessionPlannerDraftEmpty": "Nothing planned yet. Click a free time, drag a class or press N.",

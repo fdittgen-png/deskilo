@@ -1328,7 +1328,6 @@ Map<String, _Getter> _part2() => {
   'servicesPrice': (l) => l.servicesPrice,
   'sessionHoursExceptionAdd': (l) => l.sessionHoursExceptionAdd,
   'sessionPlannerBackToDraft': (l) => l.sessionPlannerBackToDraft,
-  'sessionPlannerDraftTitle': (l) => l.sessionPlannerDraftTitle,
   'sessionPlannerOnline': (l) => l.sessionPlannerOnline,
   'sessionTimetableUntil': (l) => l.sessionTimetableUntil,
   'settingGroupCompatibility': (l) => l.settingGroupCompatibility,

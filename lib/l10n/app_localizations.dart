@@ -56113,7 +56113,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'Change {position}: {what}'**
-  String sessionPlannerConflictChange(int position, String what);
+  String sessionPlannerConflictChange(String position, String what);
 
   /// #3636 the week planner at the desk: its draft and its publication
   ///
@@ -56136,7 +56136,7 @@ abstract class AppLocalizations {
   /// #3636 the week planner at the desk: its draft and its publication
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{1 change to publish} other{{count} changes to publish}}'**
+  /// **'{count, plural, one{{count} change to publish} other{{count} changes to publish}}'**
   String sessionPlannerDraftCount(int count);
 
   /// #3636 the week planner at the desk: its draft and its publication
@@ -56144,12 +56144,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Nothing planned yet. Click a free time, drag a class or press N.'**
   String get sessionPlannerDraftEmpty;
-
-  /// #3636 the week planner at the desk: its draft and its publication
-  ///
-  /// In en, this message translates to:
-  /// **'Draft'**
-  String get sessionPlannerDraftTitle;
 
   /// #3636 the week planner at the desk
   ///
@@ -56184,7 +56178,7 @@ abstract class AppLocalizations {
   /// #3636 the week planner at the desk: its draft and its publication
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{1 change published} other{{count} changes published}}'**
+  /// **'{count, plural, one{{count} change published} other{{count} changes published}}'**
   String sessionPlannerPublished(int count);
 
   /// #3636 the week planner at the desk: its draft and its publication

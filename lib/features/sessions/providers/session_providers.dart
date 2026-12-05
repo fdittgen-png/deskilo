@@ -27,6 +27,7 @@ export '../domain/session_resources.dart' show SessionPractitioner, SessionRoom;
 export '../domain/session_timetable.dart' show TimetableEntry;
 export 'session_booking_providers.dart' show sessionBookingPortProvider;
 export 'session_holding_providers.dart'; // #3633: what a person holds
+export 'session_plan_providers.dart' show InMemorySessionChangeSets, sessionChangeSetPortProvider; // #3636: the drafts
 export 'session_product_providers.dart'; // #3633: the products beside the rooms and practitioners
 
 /// The repository of rooms and practitioners. The Demo overrides it.

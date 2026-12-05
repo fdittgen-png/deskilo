@@ -35445,7 +35445,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String sessionPlannerConflictChange(int position, String what) {
+  String sessionPlannerConflictChange(String position, String what) {
     return 'Cambio $position: $what';
   }
 
@@ -35465,7 +35465,7 @@ class AppLocalizationsEs extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count cambios por publicar',
-      one: '1 cambio por publicar',
+      one: '$count cambio por publicar',
     );
     return '$_temp0';
   }
@@ -35473,9 +35473,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get sessionPlannerDraftEmpty =>
       'Nada planificado todavía. Haga clic en un hueco libre, arrastre una clase o pulse N.';
-
-  @override
-  String get sessionPlannerDraftTitle => 'Borrador';
 
   @override
   String get sessionPlannerEmpty =>
@@ -35500,7 +35497,7 @@ class AppLocalizationsEs extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count cambios publicados',
-      one: '1 cambio publicado',
+      one: '$count cambio publicado',
     );
     return '$_temp0';
   }
