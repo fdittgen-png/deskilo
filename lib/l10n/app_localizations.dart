@@ -10475,6 +10475,118 @@ abstract class AppLocalizations {
   /// **'E-mail sending, in the business settings'**
   String get businessMailSenderWhere;
 
+  /// #4621 the summary of my businesses
+  ///
+  /// In en, this message translates to:
+  /// **'{bookings, plural, =0{No booking today} one{{bookings} booking today} other{{bookings} bookings today}}'**
+  String businessesSummaryBookingsToday(int bookings);
+
+  /// #4621 the summary of my businesses
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} decision waits for you} other{{count} decisions wait for you}}'**
+  String businessesSummaryDecisions(int count);
+
+  /// #4621 the summary of my businesses
+  ///
+  /// In en, this message translates to:
+  /// **'What waits for you could not be read. Try again'**
+  String get businessesSummaryDecisionsFailed;
+
+  /// #4621 the summary of my businesses
+  ///
+  /// In en, this message translates to:
+  /// **'No decision waits for you'**
+  String get businessesSummaryDecisionsNone;
+
+  /// #4621 the summary of my businesses
+  ///
+  /// In en, this message translates to:
+  /// **'Reading what waits for you…'**
+  String get businessesSummaryDecisionsReading;
+
+  /// #4621 the summary of my businesses
+  ///
+  /// In en, this message translates to:
+  /// **'This business did not answer.'**
+  String get businessesSummaryNotAnswered;
+
+  /// #4621 the summary of my businesses
+  ///
+  /// In en, this message translates to:
+  /// **'Its overview is switched off.'**
+  String get businessesSummaryNotEnabled;
+
+  /// #4621 the summary of my businesses
+  ///
+  /// In en, this message translates to:
+  /// **'Its figures are not yours to read.'**
+  String get businessesSummaryNotPermitted;
+
+  /// #4621 the summary of my businesses
+  ///
+  /// In en, this message translates to:
+  /// **'Open on the last business I used'**
+  String get businessesSummaryOpenLast;
+
+  /// #4621 the summary of my businesses
+  ///
+  /// In en, this message translates to:
+  /// **'Off, the app opens on this summary. Kept on this device.'**
+  String get businessesSummaryOpenLastHint;
+
+  /// #4621 the summary of my businesses; amount arrives formatted in its currency
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} overdue: {amount}} other{{count} overdue: {amount}}}'**
+  String businessesSummaryOverdue(int count, String amount);
+
+  /// #4621 the summary of my businesses
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} overdue} other{{count} overdue}}'**
+  String businessesSummaryOverdueCount(int count);
+
+  /// #4621 the summary of my businesses
+  ///
+  /// In en, this message translates to:
+  /// **'Where each business stands today. Tap one to open it.'**
+  String get businessesSummarySubtitle;
+
+  /// #4621 the summary of my businesses
+  ///
+  /// In en, this message translates to:
+  /// **'My businesses'**
+  String get businessesSummaryTitle;
+
+  /// #4621 the summary of my businesses
+  ///
+  /// In en, this message translates to:
+  /// **'Today: {bookings, plural, one{{bookings} booking} other{{bookings} bookings}}, {sessions, plural, one{{sessions} session} other{{sessions} sessions}}'**
+  String businessesSummaryToday(int bookings, int sessions);
+
+  /// #4621 the summary of my businesses; amount arrives formatted in its currency
+  ///
+  /// In en, this message translates to:
+  /// **'{currency}, {businesses, plural, one{{businesses} business} other{{businesses} businesses}}: {amount} overdue'**
+  String businessesSummaryTotal(String currency, int businesses, String amount);
+
+  /// #4621 the summary of my businesses; amount arrives formatted in its currency
+  ///
+  /// In en, this message translates to:
+  /// **'{currency}, {businesses, plural, one{{businesses} business} other{{businesses} businesses}}: {amount} overdue, without the ones that gave no figure'**
+  String businessesSummaryTotalIncomplete(
+    String currency,
+    int businesses,
+    String amount,
+  );
+
+  /// #4621 the summary of my businesses
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Nothing to collect} one{{count} invoice to collect} other{{count} invoices to collect}}'**
+  String businessesSummaryUnpaid(int count);
+
   /// Money-tab button opening the package buy sheet (package-plan members)
   ///
   /// In en, this message translates to:
@@ -20843,6 +20955,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Booking policies'**
   String get featureBookingPoliciesTitle;
+
+  /// #4621 the summary of my businesses
+  ///
+  /// In en, this message translates to:
+  /// **'A person who runs two or more businesses opens the app on a summary of them all: today\'s bookings and sessions, what needs them, and the money owed, each in its own currency. One tap opens a business. Off, the app opens in the last business used.'**
+  String get featureBusinessesSummaryDesc;
+
+  /// #4621 the summary of my businesses
+  ///
+  /// In en, this message translates to:
+  /// **'Summary of my businesses'**
+  String get featureBusinessesSummaryTitle;
 
   /// #1643 calendar file: featureCalendarFileExportDesc
   ///
@@ -35603,6 +35727,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'the e-mail provider answered {status}'**
   String mailRefusalProvider(String status);
+
+  /// #4620 the choice that keeps the business's order
+  ///
+  /// In en, this message translates to:
+  /// **'As your business set it'**
+  String get mainActivityFirstBusiness;
+
+  /// #4620 the Settings row: the main activity this device puts first
+  ///
+  /// In en, this message translates to:
+  /// **'What opens your menu'**
+  String get mainActivityFirstTitle;
 
   /// #914 managed profile access: managedAccessAdmins
   ///

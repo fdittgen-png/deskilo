@@ -23,6 +23,7 @@
 // live on the fixture, which settles the lifetime for free — they
 // survive a persona switch (same fixture), come back canonical on Reset
 // (new fixture) and are dropped on Leave (the fixture is dropped).
+import 'package:deskilo/app/shell/main_activity_device.dart';
 import 'package:deskilo/app/shell/shell_bar_visibility.dart';
 import 'package:deskilo/core/locale/locale_controller.dart';
 import 'package:deskilo/core/navigation/navigation_style.dart';
@@ -112,6 +113,15 @@ class InMemoryPaneWidthStore implements PaneWidthStore {
       width == null ? widths.remove(list) : widths[list] = width;
 }
 
+/// #4620 — the main activity this device puts first, in memory.
+class InMemoryMainActivityFirstStore implements MainActivityFirstStore {
+  String? activity;
+  @override
+  Future<String?> read() async => activity;
+  @override
+  Future<void> write(String? activity) async => this.activity = activity;
+}
+
 /// #1173 — one of the two shell flags (bar swiped away, swipe hint seen).
 class InMemoryShellFlagStore implements ShellFlagStore {
   InMemoryShellFlagStore({this.value = false});
@@ -173,6 +183,7 @@ class DemoDevicePrefs {
   /// #3603 — the desk's sidebar starts with its labels.
   final InMemoryShellFlagStore deskRailCollapsed = InMemoryShellFlagStore();
   final InMemoryPaneWidthStore paneWidths = InMemoryPaneWidthStore();
+  final InMemoryMainActivityFirstStore mainActivityFirst = InMemoryMainActivityFirstStore();
 
   /// #4359 — the scanner's device settings.
   final InMemoryScanPrefsStore scanPrefs = InMemoryScanPrefsStore();

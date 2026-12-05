@@ -6,6 +6,7 @@ import 'package:deskilo/app/feature_sheets_wiring.dart';
 import 'package:deskilo/app/realtime_invalidations.dart';
 import 'package:deskilo/app/recorder_target_wiring.dart';
 import 'package:deskilo/app/shell/desk_navigation.dart';
+import 'package:deskilo/app/shell/main_activity_device.dart';
 import 'package:deskilo/app/shell/shell_bar_visibility.dart';
 import 'package:deskilo/app/shell/shell_drawer.dart' show navigationDefaultProvider;
 import 'package:deskilo/core/backend/app_floor.dart';
@@ -28,6 +29,7 @@ import 'package:deskilo/core/demo/data/company_lookup_repository.dart';
 import 'package:deskilo/core/demo/data/connected_installations.dart';
 import 'package:deskilo/core/demo/data/demo_kiosk_devices.dart';
 import 'package:deskilo/core/demo/data/demo_sessions.dart';
+import 'package:deskilo/core/demo/data/device_prefs.dart' show InMemoryMainActivityFirstStore;
 import 'package:deskilo/core/demo/data/fake_organisation_repository.dart';
 import 'package:deskilo/core/demo/data/finance_kpi_repository.dart'
     show DemoRecordedPaymentsRepository;
@@ -85,6 +87,7 @@ import 'package:deskilo/core/storage/notification_filter_store.dart';
 import 'package:deskilo/core/storage/pane_width_store.dart';
 import 'package:deskilo/core/storage/resume_place_store.dart';
 import 'package:deskilo/core/storage/space_prefs_store.dart';
+import 'package:deskilo/core/storage/start_page_store.dart';
 import 'package:deskilo/core/time/business_day_providers.dart';
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/auth/domain/auth_repository.dart';
@@ -181,6 +184,7 @@ import 'package:deskilo/features/workspace/domain/workspace_host.dart';
 import 'package:deskilo/features/workspace/domain/workspace_repository.dart';
 import 'package:deskilo/features/workspace/domain/workspace_roles_repository.dart';
 import 'package:deskilo/features/workspace/providers/bi_providers.dart';
+import 'package:deskilo/features/workspace/providers/businesses_summary_providers.dart' show startPageStoreProvider;
 import 'package:deskilo/features/workspace/providers/customer_kpi_providers.dart';
 import 'package:deskilo/features/workspace/providers/deployment_providers.dart';
 import 'package:deskilo/features/workspace/providers/instance_providers.dart';
@@ -484,6 +488,7 @@ List<Override> standardTestOverrides({
     // #969/#970 — the per-device preferences, in memory by default.
     navigationStyleStoreProvider.overrideWithValue(
         navigationStyle ?? InMemoryNavigationStyleStore()),
+    mainActivityFirstStoreProvider.overrideWithValue(InMemoryMainActivityFirstStore()),
     // #2414 — the device default depends on the screen and the role; the
     // suite was written against the bar, so a test that is about the
     // default overrides this or tests defaultNavigationStyle directly.
@@ -727,6 +732,8 @@ List<Override> standardTestOverrides({
     // every test has a store that answers.
     spacePrefsStoreProvider
         .overrideWithValue(spacePrefs ?? InMemorySpacePrefsStore()),
+    // #4621 — where a person who runs several businesses opens: in memory, per test.
+    startPageStoreProvider.overrideWithValue(InMemoryStartPageStore()),
     // #1636 — the pending creation draft: in memory, per test.
     creationDraftStoreProvider
         .overrideWithValue(creationDraft ?? InMemoryCreationDraftStore()),

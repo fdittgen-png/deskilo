@@ -1924,6 +1924,7 @@ Vous préférez la barre du bas, ou le menu que vous connaissez du web.
 **Bon à savoir**
 
 - La ligne est masquée dans la version web, qui utilise toujours le menu, et n'apparaît que si votre espace la propose.
+- Quand votre entreprise permet de choisir l'ordre des activités principales, les Paramètres d'un espace montrent aussi **Ce qui ouvre votre menu** : mettez l'une de vos activités principales en tête sur cet appareil, ou gardez **Comme votre entreprise l'a réglé**.
 
 **Voir aussi:** [Comment les Réglages sont organisés](help:user.settings.organisation)
 
@@ -4619,6 +4620,28 @@ Votre entreprise a des sites à l'étranger, dans un autre pays ou une autre dev
 - Seul un propriétaire de l'entreprise et de la tête peut modifier l'organisation.
 
 **Voir aussi:** [Pays](help:user.workspace.settings.country)
+
+### Mes entreprises
+
+**Public:** Propriétaire · Administrateur·rice
+
+Vous gérez deux entreprises ou plus et voulez voir d'un coup d'œil où en est chacune aujourd'hui. L'application s'ouvre sur **Mes entreprises**.
+
+**Étapes**
+
+1. Ouvrez l'application : une personne qui gère deux entreprises ou plus arrive sur **Mes entreprises**, une carte par entreprise.
+2. Chaque carte montre les réservations du jour (et les séances), les décisions qui vous attendent et les factures à encaisser, avec celles en retard et leur montant dans la devise de l'entreprise.
+3. Touchez une carte pour ouvrir cette entreprise ; touchez les décisions pour les ouvrir, ou la ligne en retard pour ouvrir ses factures.
+
+**Bon à savoir**
+
+- Les montants de devises différentes ne sont jamais additionnés. Les entreprises d'une même devise ont leur propre total, qui dit quand l'une d'elles n'a pas donné de chiffre.
+- Une entreprise dont vous ne pouvez pas lire les chiffres le dit, et une entreprise qui n'a pas répondu garde son **Réessayer**. Les autres cartes s'affichent quand même.
+- Aujourd'hui est le jour de chaque entreprise, dans son fuseau horaire.
+- Activez **Ouvrir sur la dernière entreprise utilisée** pour ouvrir dans la dernière entreprise utilisée, comme avant. Ce choix est gardé sur cet appareil.
+- Une personne qui n'a qu'une entreprise continue de s'ouvrir dedans. Le propriétaire peut désactiver la page avec la fonctionnalité **Synthèse de mes entreprises**.
+
+**Voir aussi:** [Organisation](help:user.workspace.settings.organisation)
 
 ### Adresse d'en-tête
 

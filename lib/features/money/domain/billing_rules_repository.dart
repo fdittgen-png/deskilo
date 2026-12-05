@@ -22,8 +22,9 @@ abstract interface class BillingRulesRepository {
   /// #934 — remember the rule the wizard was adjusted to.
   Future<void> setRepartitionRule(String workspaceId, RepartitionRule rule);
 
-  /// Owner/admin only, server-enforced.
-  Future<void> setBillingRules(String workspaceId, BillingRules rules);
+  /// Owner/admin only, server-enforced. #4674 — saved over [read], the rules the form opened with: rules someone
+  /// changed meanwhile are refused with DK409 (`DkCode.dk409`) and nothing is written.
+  Future<void> setBillingRules(String workspaceId, BillingRules rules, {required BillingRules read});
 
   /// Runs both invoice runs for this workspace NOW instead of waiting for
   /// the nightly clock, and answers how many documents it raised.

@@ -814,6 +814,10 @@ window.SETUP_REGISTRY={
   [
    "mainActivitiesOrder",
    false
+  ],
+  [
+   "businessesSummary",
+   true
   ]
  ],
  "requires": {
@@ -2233,6 +2237,7 @@ window.SETUP_PROCESSES=[
      "workspaceStatus",
      "environmentPairs",
      "organisation",
+     "businessesSummary",
      "deployments",
      "configurationTransfer",
      "configurableSettings",
@@ -2687,7 +2692,8 @@ window.SETUP_LEVELS={
       "dataReport",
       "quickSearch",
       "organisation",
-      "privacyRecords"
+      "privacyRecords",
+      "businessesSummary"
      ],
      "needs": {}
     },

@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/backend/backend_uri.dart';
+import '../../core/navigation/routes.dart';
 import '../../features/auth/presentation/screens/app_update_screen.dart';
 import '../../features/auth/providers/auth_providers.dart';
 import '../../features/auth/providers/sign_out.dart';
@@ -24,6 +25,7 @@ import '../../features/profile/presentation/screens/settings_screen.dart';
 import '../../features/profile/presentation/widgets/regional_formats_section.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/presentation/screens/organisation_overview_screen.dart';
+import '../desk_businesses/businesses_summary_page.dart';
 import '../route_access.dart';
 import '../route_env.dart';
 import '../schema_gate.dart';
@@ -127,6 +129,12 @@ List<RouteBase> profileRoutes(RouteEnv env) {
       path: '/organisation/:id/overview',
       builder: (context, state) =>
           OrganisationOverviewScreen(organisationId: state.pathParameters['id']!),
+    ),
+    // #4621 — every business the person runs, the page they open on: across businesses, the account's own page.
+    GoRoute(
+      path: Routes.businesses,
+      redirect: env.guard(const RouteAccess(features: [WorkspaceFeature.businessesSummary])),
+      builder: (context, state) => const BusinessesSummaryPage(),
     ),
     // #1312 — where a server older than this app sends every route.
     GoRoute(

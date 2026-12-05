@@ -3,6 +3,8 @@
   "budgets": {
     "partOfFiles": 7,
     "fileLength": {
+      "lib/core/help/help_anchors.dart": 501,
+
       "lib/app/routes/money_routes.dart": 524,
 
       "lib/core/backend/backend_settings.dart": 572,
@@ -71,7 +73,7 @@
 
       "lib/features/task_recorder/application/recorder_controller.dart": 548,
 
-      "lib/features/task_recorder/domain/coverage_manifest.dart": 522,
+      "lib/features/task_recorder/domain/coverage_manifest.dart": 523,
 
       "lib/features/task_recorder/export/docx/docx_writer.dart": 524,
 
@@ -84,7 +86,7 @@
 
       "lib/features/workspace/domain/template_capabilities.dart": 588,
 
-      "lib/features/workspace/domain/workspace_feature.dart": 574,
+      "lib/features/workspace/domain/workspace_feature.dart": 575,
 
       "lib/features/workspace/presentation/member_admin_actions.dart": 697,
 
@@ -1037,7 +1039,7 @@
 
       "visits": 3,
 
-      "workspace": 292
+      "workspace": 293
     }
   },
   "functions": [
@@ -1120,7 +1122,7 @@
     {"id":"lib/features/money/data/supabase_book_profile_repository.dart#SupabaseBookProfileRepository.saveBookMapping({required String workspaceId,required String issuerSiteId,required BookRole role,required String accountId,required DateTime effectiveFrom,required int expectedRevision,String? qualifier})","cog":4,"cyc":4,"len":30,"params":7},
     {"id":"lib/features/money/data/supabase_commercial_terms_repository.dart#SupabaseCommercialTermsRepository.proposePriceNegotiation({required String memberId,int? feeCents,int? overageFeeCents,double? discountPercent,String note,DateTime? validFrom,int? subscriptionPct,Map<String, Map<String, int>> items})","cog":0,"cyc":1,"len":23,"params":8},
     {"id":"lib/features/money/data/supabase_einvoice_transmissions.dart#SupabaseEInvoiceTransmissions.sendEInvoice({required String workspaceId,required String invoiceId,required String fileName,required String mimeType,required List<int> bytes,String environment,String destination,String format,String receiverScheme,String receiverId})","cog":4,"cyc":5,"len":39,"params":10},
-    {"id":"lib/features/money/data/supabase_expense_repository.dart#SupabaseExpenseRepository.distributeExpense({required String workspaceId,required String title,required int amountCents,required RepartitionMethod method,required String period,required List<RepartitionShare> shares,String? sourceEventId})","cog":1,"cyc":2,"len":24,"params":7},
+    {"id":"lib/features/money/data/supabase_expense_repository.dart#SupabaseExpenseRepository.distributeExpense({required String workspaceId,required String title,required int amountCents,required RepartitionMethod method,required String period,required List<RepartitionShare> shares,String? sourceEventId})","cog":1,"cyc":2,"len":20,"params":7},
     {"id":"lib/features/money/data/supabase_expense_repository.dart#SupabaseExpenseRepository.createExpenseSchedule({required String workspaceId,required String title,required int amountCents,required DateTime startsOn,required ScheduleUnit unit,int every,int? repeatCount,DateTime? endsOn,String description})","cog":0,"cyc":1,"len":28,"params":9},
     {"id":"lib/features/money/data/supabase_guest_pass_repository.dart#SupabaseGuestPassRepository.saveOffer(String workspaceId,{String? id,required String name,required GuestPassUnit unit,required int priceCents,String? vatRateId,bool active})","cog":0,"cyc":1,"len":19,"params":7},
     {"id":"lib/features/money/data/supabase_invoice_commands.dart#SupabaseInvoiceCommands.createInvoice({required String workspaceId,required String memberId,required String period,String? replacesId,bool detailed,InvoiceKind kind,String buyerReference,String purchaseOrder,String correctionReason})","cog":3,"cyc":4,"len":47,"params":9},

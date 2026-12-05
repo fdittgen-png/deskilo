@@ -6696,6 +6696,149 @@ class AppLocalizationsDe extends AppLocalizations {
       'E-Mail-Versand, in den Unternehmenseinstellungen';
 
   @override
+  String businessesSummaryBookingsToday(int bookings) {
+    String _temp0 = intl.Intl.pluralLogic(
+      bookings,
+      locale: localeName,
+      other: 'Heute $bookings Buchungen',
+      one: 'Heute $bookings Buchung',
+      zero: 'Heute keine Buchung',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String businessesSummaryDecisions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Entscheidungen warten auf Sie',
+      one: '$count Entscheidung wartet auf Sie',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get businessesSummaryDecisionsFailed =>
+      'Was auf Sie wartet, konnte nicht gelesen werden. Erneut versuchen';
+
+  @override
+  String get businessesSummaryDecisionsNone =>
+      'Keine Entscheidung wartet auf Sie';
+
+  @override
+  String get businessesSummaryDecisionsReading =>
+      'Was auf Sie wartet, wird gelesen…';
+
+  @override
+  String get businessesSummaryNotAnswered =>
+      'Dieses Unternehmen hat nicht geantwortet.';
+
+  @override
+  String get businessesSummaryNotEnabled =>
+      'Seine Übersicht ist ausgeschaltet.';
+
+  @override
+  String get businessesSummaryNotPermitted =>
+      'Seine Zahlen sind für Sie nicht freigegeben.';
+
+  @override
+  String get businessesSummaryOpenLast =>
+      'Im zuletzt genutzten Unternehmen öffnen';
+
+  @override
+  String get businessesSummaryOpenLastHint =>
+      'Ausgeschaltet öffnet die App diese Übersicht. Auf diesem Gerät gespeichert.';
+
+  @override
+  String businessesSummaryOverdue(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count überfällig: $amount',
+      one: '$count überfällig: $amount',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String businessesSummaryOverdueCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count überfällig',
+      one: '$count überfällig',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get businessesSummarySubtitle =>
+      'Wo jedes Unternehmen heute steht. Tippen Sie auf eines, um es zu öffnen.';
+
+  @override
+  String get businessesSummaryTitle => 'Meine Unternehmen';
+
+  @override
+  String businessesSummaryToday(int bookings, int sessions) {
+    String _temp0 = intl.Intl.pluralLogic(
+      bookings,
+      locale: localeName,
+      other: '$bookings Buchungen',
+      one: '$bookings Buchung',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      sessions,
+      locale: localeName,
+      other: '$sessions Sitzungen',
+      one: '$sessions Sitzung',
+    );
+    return 'Heute: $_temp0, $_temp1';
+  }
+
+  @override
+  String businessesSummaryTotal(
+    String currency,
+    int businesses,
+    String amount,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      businesses,
+      locale: localeName,
+      other: '$businesses Unternehmen',
+      one: '$businesses Unternehmen',
+    );
+    return '$currency, $_temp0: $amount überfällig';
+  }
+
+  @override
+  String businessesSummaryTotalIncomplete(
+    String currency,
+    int businesses,
+    String amount,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      businesses,
+      locale: localeName,
+      other: '$businesses Unternehmen',
+      one: '$businesses Unternehmen',
+    );
+    return '$currency, $_temp0: $amount überfällig, ohne die ohne Zahl';
+  }
+
+  @override
+  String businessesSummaryUnpaid(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Rechnungen offen',
+      one: '$count Rechnung offen',
+      zero: 'Nichts einzuziehen',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get buyPackageButton => 'Paket kaufen';
 
   @override
@@ -13026,6 +13169,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get featureBookingPoliciesTitle => 'Buchungsregeln';
+
+  @override
+  String get featureBusinessesSummaryDesc =>
+      'Wer zwei oder mehr Unternehmen führt, öffnet die App auf einer Übersicht aller: die Buchungen und Sitzungen des Tages, was auf einen wartet, und die offenen Beträge, jeweils in der eigenen Währung. Ein Tippen öffnet ein Unternehmen. Ausgeschaltet öffnet die App im zuletzt genutzten Unternehmen.';
+
+  @override
+  String get featureBusinessesSummaryTitle => 'Übersicht meiner Unternehmen';
 
   @override
   String get featureCalendarFileExportDesc =>
@@ -22644,6 +22794,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String mailRefusalProvider(String status) {
     return 'der E-Mail-Anbieter antwortete $status';
   }
+
+  @override
+  String get mainActivityFirstBusiness =>
+      'Wie Ihr Unternehmen es festgelegt hat';
+
+  @override
+  String get mainActivityFirstTitle => 'Was Ihr Menü eröffnet';
 
   @override
   String get managedAccessAdmins => 'Admins';

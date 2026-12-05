@@ -52,6 +52,9 @@ class TouchedTable {
   TouchedTable(this.name);
   final String name;
   final Set<String> columns = {};
+
+  /// #4677 -- where each column is first named (`path:line`), so a lint can point at it.
+  final Map<String, String> sites = {};
 }
 
 class ConsumerContract {
@@ -333,6 +336,9 @@ class _Collector extends RecursiveAstVisitor<void> {
     void add(Iterable<String> cols) {
       for (final t in tables) {
         t.columns.addAll(cols);
+        for (final c in cols) {
+          t.sites.putIfAbsent(c, () => '$path:${_line(call)}');
+        }
       }
     }
 
@@ -379,7 +385,11 @@ class _Collector extends RecursiveAstVisitor<void> {
           'ilike' ||
           'contains':
         final first = args.firstOrNull;
-        if (first is SimpleStringLiteral && _isColumn(first.value)) {
+        // #4677 -- `order('unit', referencedTable: 'item_units')` names a column of the embedded table, not this one.
+        final embedded = call.argumentList.arguments.whereType<NamedArgument>().any(
+          (a) => a.name.lexeme == 'referencedTable' || a.name.lexeme == 'foreignTable',
+        );
+        if (!embedded && first is SimpleStringLiteral && _isColumn(first.value)) {
           add([first.value]);
         }
     }

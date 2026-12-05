@@ -51,6 +51,7 @@ import 'package:deskilo/core/demo/data/premises_lease_repository.dart';
 import 'package:deskilo/core/demo/data/purchase_order_repository.dart';
 import 'package:deskilo/core/demo/data/room_rental_repository.dart';
 import 'package:deskilo/core/demo/data/workspace_asset_repository.dart';
+import 'package:deskilo/core/demo/demo_businesses_summary.dart';
 import 'package:deskilo/core/demo/demo_dataset.dart' show demoKioskDevice;
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_london_space.dart';
@@ -1705,8 +1706,18 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
   WorkspaceFeature.mainActivitiesOrder: _action(
     _owner,
     'Ada puts the classes first for the members: Bruno opens the app on the classes, then Reserve and the calendar; '
-        'the staff still open it on the calendar, then Reserve',
+        'the staff still open it on the calendar, then Reserve; on his own phone Bruno puts the calendar first',
     (_) => mainActivitiesJourney(),
+  ),
+  // #4621 — the summary of the businesses Ada runs: one card each, in its own currency.
+  WorkspaceFeature.businessesSummary: _action(
+    _owner,
+    'Ada opens on the summary of the businesses she runs: a card for each, Zurich in francs and Milan in euros, '
+        'never added together',
+    (w) async {
+      final rows = await DemoBusinessesSummary(w.f).read();
+      return rows.length >= 2 && {for (final r in rows) r.currency}.containsAll({'CHF', 'EUR'});
+    },
   ),
   // #4532 — accounting export profiles: the DATEV numbers are kept per issuer; a second profile for the same issuer is refused.
   WorkspaceFeature.accountingExportProfiles: _action(

@@ -2008,6 +2008,7 @@ Preferisce la barra in basso, oppure il menu che conosce dal web.
 **Da sapere**
 
 - La riga è nascosta nella versione web, che usa sempre il menu, e compare solo quando il suo spazio di lavoro la offre.
+- Quando la Sua azienda permette di scegliere l'ordine delle attività principali, le Impostazioni di uno spazio mostrano anche **Cosa apre il Suo menu**: metta una delle Sue attività principali per prima su questo dispositivo, oppure mantenga **Come l'ha impostato la Sua azienda**.
 
 **Vedi anche:** [Come sono organizzate le Impostazioni](#come-sono-organizzate-le-impostazioni)
 
@@ -4859,6 +4860,29 @@ La Sua attività ha sedi all'estero, in un altro paese o in un'altra valuta. Ogn
 - Solo un titolare dell'attività e della sede può modificare l'organizzazione.
 
 **Vedi anche:** [Paese](#paese)
+
+<!-- anchor: user.businesses.summary -->
+### Le mie attività
+
+**Destinatari:** Proprietario · Amministratore
+
+Gestisce due o più attività e vuole vedere a colpo d'occhio a che punto è ciascuna oggi. L'app si apre su **Le mie attività**.
+
+**Passaggi**
+
+1. Apra l'app: chi gestisce due o più attività arriva su **Le mie attività**, una scheda per attività.
+2. Ogni scheda mostra le prenotazioni del giorno (e le sessioni), le decisioni che la attendono e le fatture da incassare, con quelle scadute e il loro importo nella valuta dell'attività.
+3. Tocchi una scheda per aprire quell'attività; tocchi le decisioni per aprirle, o la riga scaduta per aprirne le fatture.
+
+**Da sapere**
+
+- Gli importi in valute diverse non vengono mai sommati. Le attività con la stessa valuta hanno un totale proprio, che dice quando una di esse non ha dato cifre.
+- Un'attività di cui non può leggere le cifre lo dice, e una che non ha risposto conserva il suo **Riprova**. Le altre schede sono mostrate comunque.
+- Oggi è il giorno di ciascuna attività, nel suo fuso orario.
+- Attivi **Aprire sull'ultima attività usata** per aprire nell'ultima attività usata, come prima. Questa scelta resta su questo dispositivo.
+- Chi ha una sola attività continua ad aprirsi in essa. Il proprietario può disattivare la pagina con la funzione **Riepilogo delle mie attività**.
+
+**Vedi anche:** [Organizzazione](#organizzazione-1)
 
 <!-- anchor: user.workspace.settings.address -->
 ### Indirizzo dell'intestazione

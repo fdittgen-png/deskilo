@@ -188,6 +188,14 @@ class DemoOverviewKpiRepository implements OverviewKpiRepository {
     computedAt: now,
   );
 
+  /// #4621 -- the issued invoices of [workspaceId] with something still to collect on [today], as the server's summary
+  /// counts them (the same invoices and the same collectible remainder as the overdue figure).
+  int unpaidCount(String workspaceId, DateTime today) => money.invoices
+      .where((i) => i.workspaceId == workspaceId && i.voidedAt == null)
+      .where((i) => i.kind != InvoiceKind.settlement && i.totalCents > 0)
+      .where((i) => _dunningFactsOf(i, money, today).phase != _DunningPhase.settled)
+      .length;
+
   OverviewFigure _overdue(String workspaceId, bool current, DateTime today) {
     final currency =
         workspaces.workspaces

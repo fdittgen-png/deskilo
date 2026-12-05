@@ -1,3 +1,22 @@
 dependencies:
-  idf: ">=5.3.1,<5.4"
+  # #4675 -- the ESP32 boards build on the pinned v5.3.1; the ESP32-P4 board (MIPI-DSI, esp_hosted) on a pinned v5.5
+  idf: ">=5.3.1,<5.6"
   lvgl/lvgl: "8.3.11"
+  # #4675 -- the Elecrow CrowPanel Advance 10.1 in: its panel, its touch and its Wi-Fi through the ESP32-C6, the versions
+  # of Elecrow's V1.2 board support; none of them is fetched for the ESP32 boards
+  espressif/esp_lcd_ek79007:
+    version: "1.0.2"
+    rules:
+      - if: "target == esp32p4"
+  espressif/esp_lcd_touch_gt911:
+    version: "1.1.3"
+    rules:
+      - if: "target == esp32p4"
+  espressif/esp_hosted:
+    version: "2.7.0"
+    rules:
+      - if: "target == esp32p4"
+  espressif/esp_wifi_remote:
+    version: "0.16.1"
+    rules:
+      - if: "target == esp32p4"
