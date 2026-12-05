@@ -165,7 +165,7 @@ static void link_until_selling(void) {
         }
         if (s_link == LINK_PENDING) { vTaskDelay(pdMS_TO_TICKS(3000)); continue; }
         // #4472 -- a price tag is connected once approved: it asks for no cashier
-        if (s_link == LINK_ASKING && !strcmp(g_cfg.role, "tag")) { set_link(LINK_SELLING); return; }
+        if (s_link == LINK_ASKING && (!strcmp(g_cfg.role, "tag") || !strcmp(g_cfg.role, "seat"))) { set_link(LINK_SELLING); return; }
         if (s_link == LINK_ASKING) {
             if (!asked) {
                 reason[0] = 0;
@@ -292,6 +292,38 @@ static void tag_loop(void) {
     }
 }
 
+// #4473 -- a seat display: its place read again every 30 seconds. A read that fails keeps what the screen showed and
+// says for how long; a place never read shows no state at all, so it is never shown free unread.
+#define SEAT_EVERY_MS 30000
+static void seat_loop(void) {
+    static seat_state_t st;
+    char why[32];
+    int64_t last_ok = esp_timer_get_time();
+    for (;;) {
+        why[0] = 0;
+        int got = api_seat(&st, why, sizeof why);
+        if (got >= 0) last_ok = esp_timer_get_time();
+        int stale = (int)((esp_timer_get_time() - last_ok) / 60000000);
+        xSemaphoreTake(s_lock, portMAX_DELAY);
+        if (got == 1) { S.seat = st; S.has_seat = true; S.seat_stale_min = -1; S.status[0] = 0; }
+        else if (got == 0) { S.has_seat = false; S.seat_stale_min = -1; snprintf(S.status, sizeof S.status, "%s", T(S_ST_SEAT_NONE)); }
+        else if (!strcmp(why, "purpose_other")) { S.has_seat = false; snprintf(S.status, sizeof S.status, "%s", T(S_ST_SEAT_OTHER)); }
+        else if (S.has_seat) { S.seat_stale_min = stale; snprintf(S.status, sizeof S.status, T(S_ST_TAG_STALE), stale); }
+        else snprintf(S.status, sizeof S.status, "%s", why);
+        S.version++;
+        xSemaphoreGive(s_lock);
+        if (got < 0) fail("seat", why);
+        if (!strcmp(why, "device_revoked") || !strcmp(why, "pair_proof_invalid") || !strcmp(why, "pair_pending")) {
+            set_link(!strcmp(why, "pair_pending") ? LINK_PENDING : LINK_ENROLL);
+            link_until_selling();
+            continue;
+        }
+        cmd_t c;
+        if (xQueueReceive(s_cmd, &c, pdMS_TO_TICKS(SEAT_EVERY_MS)) == pdTRUE && c.kind == CMD_REPORT)
+            set_status(api_report(g_cfg.role, "till.traces_sent", "") ? T(S_ST_TRACES_SENT) : T(S_ST_TRACES_NOT_SENT));
+    }
+}
+
 static void net_task(void *arg) {
     static roll_t roll;
     static product_t prods[MAX_PRODUCTS];
@@ -305,6 +337,7 @@ static void net_task(void *arg) {
     link_until_selling();
     xSemaphoreTake(s_lock, portMAX_DELAY); S.online = true; xSemaphoreGive(s_lock);
     if (!strcmp(g_cfg.role, "tag")) tag_loop();   // never returns
+    if (!strcmp(g_cfg.role, "seat")) seat_loop();   // never returns
     if (!strcmp(g_cfg.role, "till")) {
         profile_t prof;
         int n = api_products(prods, MAX_PRODUCTS, &s_layout_read, &prof, why, sizeof why);
@@ -594,14 +627,15 @@ void app_main(void) {
     static const ui_port_t port = {.send = ui_send, .factory_reset = ui_reset, .raw_touch = board_touch_raw, .save_cal = save_cal, .layout = ui_layout};
     ui_init(&port);
     s_cmd = xQueueCreate(8, sizeof(cmd_t));
-    // a board without touch has no till or roll screen: it is a price tag (#4472) or shows its code
-    bool tag = !strcmp(g_cfg.role, "tag");
-    if (!cfg_complete() || (!BOARD_HAS_TOUCH && !tag)) {
+    // a board without touch has no till or roll screen: it is a price tag (#4472), a seat display (#4473) or shows its code
+    bool tag = !strcmp(g_cfg.role, "tag"), seat = !strcmp(g_cfg.role, "seat");
+    if (!cfg_complete() || (!BOARD_HAS_TOUCH && !tag && !seat)) {
         ui_build_not_set_up();
         ui_toggle_pairing(s_pairing, s_device.fingerprint, s_readable);   // a board not set up shows its code by itself
         trace("not set up: no settings on this board");
     } else {
         if (tag) { ui_build_tag(); serial_code_start(ui_send); }
+        else if (seat) { ui_build_seat(); serial_code_start(ui_send); }
         else if (!strcmp(g_cfg.role, "till")) ui_build_till(); else ui_build_roll();
         lv_timer_create(refresh_cb, 200, NULL);
         xTaskCreatePinnedToCore(net_task, "net", 12288, NULL, 4, NULL, 0);

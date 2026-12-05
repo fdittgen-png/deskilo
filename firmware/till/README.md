@@ -94,6 +94,12 @@ BOOT for 3 seconds to show its QR code, scan it in Deskilo › Devices and send 
 the item on its card. The board reads that item's name and price every 30 seconds (`tag.read`); when it cannot, it
 keeps the last price and says for how many minutes it was not updated. It asks for no cashier and sells nothing.
 
+**A seat display** (#4473): provision it with `--role seat` and connect it the same way, then choose **What it is for ›
+Seat display** and the place on its card. Every 30 seconds it reads its place (`seat.read`): its name, **Free** or
+**Taken** with the booking's time, and the next booking today; never who booked. It shows the place's space code
+(`deskilo://space?ws=…&kind=…&id=…`, as the printed place labels): whoever scans it in the Deskilo app checks in or books
+there as themselves. A place never read shows no state at all, never **Free**.
+
 The firmware version shown in the pairing code is ESP-IDF's: `git describe` of the source, with `-dirty` when the
 tree had changes. The CI workflow `.github/workflows/till-firmware.yml` runs the host tests, builds the three ESP32
 images and, in a job of its own on the P4's ESP-IDF, the CrowPanel image, and keeps them as artifacts for 30 days.
