@@ -132,9 +132,9 @@ jobs:
           . "$RUNNER_TEMP/esp-idf/export.sh"
           cd firmware/till
           locked=$([ -f dependencies.lock.esp32p4 ] && echo yes || echo no)
-          idf.py -B build-crowpanel-p4 -D SDKCONFIG=sdkconfig.crowpanel-p4 -D DEPENDENCIES_LOCK="$PWD/dependencies.lock.esp32p4" \
+          idf.py -B build-crowpanel-p4 -D SDKCONFIG=sdkconfig.crowpanel-p4 \
             -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.crowpanel-p4" set-target esp32p4 build
-          idf.py -B build-crowpanel-p4 -D SDKCONFIG=sdkconfig.crowpanel-p4 -D DEPENDENCIES_LOCK="$PWD/dependencies.lock.esp32p4" \
+          idf.py -B build-crowpanel-p4 -D SDKCONFIG=sdkconfig.crowpanel-p4 \
             size > build-crowpanel-p4/size-report.txt
           grep -q '^#define CONFIG_DESKILO_BOARD_CROWPANEL_P4 1$' build-crowpanel-p4/config/sdkconfig.h
           find . -maxdepth 2 -name 'dependencies.lock*' -newer main/idf_component.yml -print

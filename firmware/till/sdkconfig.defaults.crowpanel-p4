@@ -1,5 +1,5 @@
 # #4675 -- the Elecrow CrowPanel Advance 10.1 in (ESP32-P4 with an ESP32-C6 for Wi-Fi), on ESP-IDF v5.5 (build:
-# idf.py -B build-crowpanel-p4 -D SDKCONFIG=sdkconfig.crowpanel-p4 -D DEPENDENCIES_LOCK="$PWD/dependencies.lock.esp32p4"
+# idf.py -B build-crowpanel-p4 -D SDKCONFIG=sdkconfig.crowpanel-p4
 # -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.crowpanel-p4" set-target esp32p4 build)
 CONFIG_IDF_TARGET="esp32p4"
 CONFIG_DESKILO_BOARD_CROWPANEL_P4=y
