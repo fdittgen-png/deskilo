@@ -1003,7 +1003,7 @@ public,counter_till_sessions,table,22,site_id,uuid,false,,,,false,,
 public,counter_till_sessions,table,23,created_by_user,uuid,false,,,,false,,
 public,counter_till_sessions,table,24,modified_by_user,uuid,false,,,,false,,
 public,counter_tills,table,1,id,uuid,true,gen_random_uuid(),,,true,,
-public,counter_tills,table,2,workspace_id,uuid,true,,,,false,public.workspaces.id,
+public,counter_tills,table,2,workspace_id,uuid,true,,,,false,public.stock_locations.workspace_id; public.workspaces.id,
 public,counter_tills,table,3,site_id,uuid,false,,,,false,public.sites.id,
 public,counter_tills,table,4,name,text,true,,,,false,,
 public,counter_tills,table,5,active,boolean,true,true,,,false,,
@@ -1015,6 +1015,7 @@ public,counter_tills,table,10,modified_by_user,uuid,false,,,,false,,
 public,counter_tills,table,11,denominations,bigint[],false,,,,false,,
 public,counter_tills,table,12,receipt_offer,text,false,,,,false,,
 public,counter_tills,table,13,drawer_transport,text,false,,,,false,,
+public,counter_tills,table,14,selling_place_id,uuid,false,,,,false,public.stock_locations.id,"The place this till sells from, with every place below it. Null: the business's selling place (counter.selling_place, default MAIN)."
 public,counter_tse_clients,table,1,workspace_id,uuid,true,,,,true,public.workspaces.id; public.counter_tills.workspace_id,
 public,counter_tse_clients,table,2,till_id,uuid,true,,,,true,public.counter_tills.id,
 public,counter_tse_clients,table,3,client_id,uuid,true,,,,false,,
@@ -4835,6 +4836,8 @@ public,stock_movements,table,29,variant_id,uuid,false,,,,false,public.item_varia
 public,stock_movements,table,30,counter_receipt_id,uuid,false,,,,false,public.counter_receipts.id,
 public,stock_movements,table,31,counter_line_id,uuid,false,,,,false,public.counter_receipt_lines.id,
 public,stock_movements,table,32,invoice_line_id,uuid,false,,,,false,,#4433 -- the line (commercial line_id) of the invoice a sale or a return of goods was made for; set with invoice_id only
+public,stock_movements,table,33,loss_cause,text,false,,,,false,,"Why the goods of a loss were lost: expired, damaged, spoiled, missing, other. Null on every other movement and on a loss recorded without one."
+public,stock_movements,table,34,loss_note,text,false,,,,false,,What the person wrote beside the cause of a loss; null without one.
 public,stock_reasons,table,1,key,text,true,,,,true,,
 public,stock_reasons,table,2,sort_order,integer,true,,,,false,,
 public,stock_reasons,table,3,created_datetime,timestamp with time zone,true,now(),,,false,,
