@@ -406,6 +406,58 @@ static void portrait_pairing(void) {
     lv_disp_set_default(was);
 }
 
+// #4675 -- the till on the 10.1 in 1024 x 600 glass: the keys fill its left, the basket's lines stand on its right, each
+// line with its quantity, label and amount, none over a key and all on the glass; a small glass keeps its total line only.
+static lv_disp_draw_buf_t draw3;
+static lv_color_t buf3[1024 * 40];
+static lv_disp_drv_t disp3;
+static void large_glass_till(void) {
+    s_lang = "large";
+    strings_set_lang("en");
+    lv_disp_draw_buf_init(&draw3, buf3, NULL, 1024 * 40);
+    lv_disp_drv_init(&disp3);
+    disp3.hor_res = 1024; disp3.ver_res = 600; disp3.flush_cb = flush; disp3.draw_buf = &draw3;
+    lv_disp_t *d = lv_disp_drv_register(&disp3);
+    lv_disp_t *was = lv_disp_get_default();
+    lv_disp_set_default(d);
+    lv_obj_t *scr = lv_obj_create(NULL);
+    lv_scr_load(scr);
+    static const ui_port_t port = {.send = rec_send, .factory_reset = rec_reset, .raw_touch = rec_raw, .save_cal = rec_save_cal, .layout = rec_layout};
+    ui_init(&port);
+    ui_build_till();
+    shared_t s = state(PH_SELL, 250);
+    snprintf(s.roll.lines[0].label, sizeof s.roll.lines[0].label, "Coffee");
+    ui_refresh(&s); pump(50);
+    lv_obj_update_layout(scr);
+    lv_obj_t *key = find_prefix(scr, "Coffee\n"), *line = find_prefix(scr, "1 x Coffee");
+    CHECK(key != NULL && line != NULL, "the key and the basket's line are both shown");
+    if (key && line) {
+        lv_area_t k, l;
+        lv_obj_get_coords(lv_obj_get_parent(key), &k);
+        lv_obj_get_coords(line, &l);
+        CHECK(k.x2 < l.x1, "the line stands right of the keys, never over one");
+        CHECK(k.x2 - k.x1 > 112, "the keys are larger than on the 4 in glass");
+        CHECK(l.x2 < 1024 && l.y2 < 600 && k.y2 < 600, "the keys and the line fit on the 1024 x 600 glass");
+    }
+    // a published layout takes the screen: the basket's lines go with the fixed keys
+    memset(&test_layout, 0, sizeof test_layout);
+    test_layout.n_pages = 1;
+    bl_page_t *p = &test_layout.pages[0];
+    snprintf(p->name, sizeof p->name, "Drinks");
+    p->cols = 2; p->rows = 2;
+    p->cells[p->n++] = cell(BL_ITEM, 0, 0, 1, 1, 0, BL_FN_OTHER, -1);
+    p->cells[p->n++] = cell(BL_FUNCTION, 1, 0, 1, 1, -1, BL_FN_PAY_CASH, -1);
+    p->cells[p->n++] = cell(BL_FUNCTION, 0, 1, 2, 1, -1, BL_FN_NEXT, -1);
+    CHECK(board_layout_sells(&test_layout), "the layout sells");
+    s.layout_rev = 7;
+    ui_refresh(&s); pump(50);
+    // the finders skip what is hidden: the line is not shown any more, the layout's key is
+    CHECK(find(scr, T(S_BTN_PAY)) != NULL, "the published layout is drawn");
+    CHECK(!find_prefix(scr, "1 x Coffee"), "under a published layout the basket's lines are hidden with the fixed keys");
+    memset(&test_layout, 0, sizeof test_layout);
+    lv_disp_set_default(was);
+}
+
 // #4455 terminal_pending_record_guard: the settings' Clear setup erases nothing while a payment is not settled, and says so
 static void reset_guard(void) {
     s_lang = "reset_guard";
@@ -453,6 +505,7 @@ int main(void) {
     calibration();
     pairing();
     portrait_pairing();
+    large_glass_till();
     printf("%d passed, %d failed\n", passed, failed);
     return failed ? 1 : 0;
 }

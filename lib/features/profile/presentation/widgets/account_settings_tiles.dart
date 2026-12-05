@@ -427,6 +427,8 @@ List<Widget> spaceAccountTiles(BuildContext context, WidgetRef ref) {
     // #2414 — the navigation is changed where the person stands, in the
     // space too, not only in Me.
     ?_navigationTile(context, ref),
+    // #4620 — what opens the menu on this device, while the business lets the order be chosen.
+    ?mainActivityFirstTile(context, ref),
     const PreferenceScopeControls(),
     if (scoped) ...[
       _languageTile(context, ref, defaultsOnly: false),

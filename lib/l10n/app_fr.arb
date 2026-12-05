@@ -13766,6 +13766,8 @@
       }
     }
   },
+  "mainActivityFirstBusiness": "Comme votre entreprise l'a réglé",
+  "mainActivityFirstTitle": "Ce qui ouvre votre menu",
   "managedAccessAdmins": "Les admins",
   "@managedAccessAdmins": {
     "description": "#914 managed profile access: managedAccessAdmins"

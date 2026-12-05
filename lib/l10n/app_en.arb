@@ -29779,6 +29779,14 @@
       }
     }
   },
+  "mainActivityFirstBusiness": "As your business set it",
+  "@mainActivityFirstBusiness": {
+    "description": "#4620 the choice that keeps the business's order"
+  },
+  "mainActivityFirstTitle": "What opens your menu",
+  "@mainActivityFirstTitle": {
+    "description": "#4620 the Settings row: the main activity this device puts first"
+  },
   "managedAccessAdmins": "Admins",
   "@managedAccessAdmins": {
     "description": "#914 managed profile access: managedAccessAdmins"

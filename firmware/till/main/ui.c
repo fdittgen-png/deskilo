@@ -21,6 +21,12 @@ LV_FONT_DECLARE(till_font_28)
 static ui_port_t s_port;
 
 static lv_obj_t *s_status, *s_total, *s_roll_list, *s_basket_label;
+// #4675 -- a large glass (the 10.1 in 1024 x 600) shows the basket's lines beside the keys; a small one only its total
+static lv_obj_t *s_till_lines;
+#define LARGE_GLASS_W 800   // the width from which the basket's lines stand beside the keys
+static bool large_glass(void) { return lv_disp_get_hor_res(NULL) >= LARGE_GLASS_W; }
+// the width the keys take on a large glass: the rest is the basket's
+static int keys_width(void) { return lv_disp_get_hor_res(NULL) * 58 / 100; }
 #define FIXED_KEYS 8   // the fixed screen's product keys; a published layout may sell more (#4589)
 static lv_obj_t *s_keys[FIXED_KEYS];
 static lv_obj_t *s_pay, *s_retry, *s_next, *s_cash, *s_cash_text, *s_cash_ok;
@@ -508,15 +514,18 @@ void ui_build_till(void) {
     s_page = 0;
     s_lay_pay = s_lay_basket = s_lay_total = NULL;
     lv_obj_t *scr = lv_scr_act();
+    // the keys: 112 x 70 on the 480 x 320 glass; on a large one they fill the left of the screen, four to a row
+    bool large = large_glass();
+    int kw = large ? (keys_width() - 6 * 5) / 4 : 112, kh = large ? 110 : 70;
     for (int i = 0; i < FIXED_KEYS; i++) {
         s_keys[i] = lv_btn_create(scr);
-        lv_obj_set_size(s_keys[i], 112, 70);
-        lv_obj_align(s_keys[i], LV_ALIGN_TOP_LEFT, 6 + (i % 4) * 118, 46 + (i / 4) * 76);
+        lv_obj_set_size(s_keys[i], kw, kh);
+        lv_obj_align(s_keys[i], LV_ALIGN_TOP_LEFT, 6 + (i % 4) * (kw + 6), 46 + (i / 4) * (kh + 6));
         lv_obj_add_event_cb(s_keys[i], key_cb, LV_EVENT_CLICKED, (void *)(intptr_t)i);
         lv_obj_add_flag(s_keys[i], LV_OBJ_FLAG_HIDDEN);
         lv_obj_t *l = lv_label_create(s_keys[i]);
         lv_label_set_long_mode(l, LV_LABEL_LONG_DOT);
-        lv_obj_set_width(l, 100);
+        lv_obj_set_width(l, kw - 12);
         lv_obj_set_style_text_align(l, LV_TEXT_ALIGN_CENTER, 0);
         lv_obj_center(l);
     }
@@ -545,7 +554,16 @@ void ui_build_till(void) {
     s_switch_label = lv_label_create(sw);
     lv_obj_center(s_switch_label);
     qty_show();
-    build_trace_box(198, 58);
+    if (large) {   // #4675 -- the basket's lines, right of the keys, above the pay row
+        int x = keys_width() + 6, W = lv_disp_get_hor_res(NULL), H = lv_disp_get_ver_res(NULL);
+        s_till_lines = lv_obj_create(scr);
+        lv_obj_set_size(s_till_lines, W - x - 8, H - 46 - 70);
+        lv_obj_align(s_till_lines, LV_ALIGN_TOP_LEFT, x, 46);
+        lv_obj_set_style_bg_color(s_till_lines, lv_color_hex(0xFAF7EE), 0);
+        lv_obj_set_style_text_color(s_till_lines, lv_color_hex(0x202020), 0);
+        lv_obj_set_flex_flow(s_till_lines, LV_FLEX_FLOW_COLUMN);
+    }
+    build_trace_box(large ? 46 + 3 * (kh + 6) : 198, 58);
     s_basket_label = lv_label_create(scr);
     lv_obj_set_style_text_color(s_basket_label, lv_color_white(), 0);
     lv_obj_set_style_text_font(s_basket_label, &till_font_28, 0);
@@ -733,7 +751,7 @@ static void lay_apply(const shared_t *c) {
     s_port.layout(&s_lay);
     s_lay_on = s_lay.n_pages > 0 && board_layout_sells(&s_lay);
     lv_obj_clean(s_lay_tabs);
-    lv_obj_t *fixed[] = {s_pay, s_next, s_basket_label, s_trace_box};
+    lv_obj_t *fixed[] = {s_pay, s_next, s_basket_label, s_trace_box, s_till_lines};
     for (size_t i = 0; i < sizeof fixed / sizeof fixed[0]; i++) {
         if (!fixed[i]) continue;
         if (s_lay_on) lv_obj_add_flag(fixed[i], LV_OBJ_FLAG_HIDDEN); else lv_obj_clear_flag(fixed[i], LV_OBJ_FLAG_HIDDEN);
@@ -817,6 +835,20 @@ static void lay_refresh(const shared_t *c, bool payable) {
     }
 }
 
+// The basket's lines, one row each: quantity, label and amount (the roll, and the till on a large glass).
+static void basket_rows(lv_obj_t *list, const shared_t *cp) {
+    lv_obj_clean(list);
+    if (!cp->has_roll) return;
+    for (int i = 0; i < cp->roll.n; i++) {
+        char a[24], row[120];
+        money(a, sizeof a, cp->roll.lines[i].gross_minor, cp->roll.currency);
+        snprintf(row, sizeof row, "%s x %s   %s", cp->roll.lines[i].qty, cp->roll.lines[i].label, a);
+        lv_obj_t *l = lv_label_create(list);
+        lv_obj_set_style_text_font(l, &till_font_16, 0);
+        lv_label_set_text(l, row);
+    }
+}
+
 void ui_refresh(const shared_t *cp) {
     // #4589: [cp] is the caller's own static copy (refresh_cb, ui_send): read in place, never copied onto this stack
     s_last = cp;
@@ -824,16 +856,8 @@ void ui_refresh(const shared_t *cp) {
     lv_label_set_text(s_status, cp->status);
     char m[40];
     if (s_roll_list) {   // roll
-        lv_obj_clean(s_roll_list);
+        basket_rows(s_roll_list, cp);
         if (cp->has_roll) {
-            for (int i = 0; i < cp->roll.n; i++) {
-                char a[24], row[120];
-                money(a, sizeof a, cp->roll.lines[i].gross_minor, cp->roll.currency);
-                snprintf(row, sizeof row, "%s x %s   %s", cp->roll.lines[i].qty, cp->roll.lines[i].label, a);
-                lv_obj_t *l = lv_label_create(s_roll_list);
-                lv_obj_set_style_text_font(l, &till_font_16, 0);
-                lv_label_set_text(l, row);
-            }
             money(m, sizeof m, cp->roll.total_minor, cp->roll.currency);
             char tt[64]; snprintf(tt, sizeof tt, T(S_TOTAL), m);
             lv_label_set_text(s_total, tt);
@@ -841,6 +865,7 @@ void ui_refresh(const shared_t *cp) {
         return;
     }
     lay_apply(cp);   // #4589
+    if (s_till_lines) basket_rows(s_till_lines, cp);   // #4675
     s_products = cp->n_products < FIXED_KEYS ? cp->n_products : FIXED_KEYS;
     for (int i = 0; i < FIXED_KEYS; i++) {   // till
         if (i < cp->n_products) {

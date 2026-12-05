@@ -7,7 +7,10 @@ enum BoardProfile {
   e32r40t('lcdwiki_e32r40t_v1', 'LCDwiki E32R40T', 480, 320),
   ideaspark('ideaspark_st7789_v1', 'ideaspark ST7789', 170, 320),
   // #4474 -- the 2.8 in board (ESP32-32E, ILI9341)
-  e32r28t('lcdwiki_e32r28t_v1', 'LCDwiki E32R28T', 320, 240);
+  e32r28t('lcdwiki_e32r28t_v1', 'LCDwiki E32R28T', 320, 240),
+  // #4675 -- the 10.1 in Elecrow CrowPanel Advance (ESP32-P4): the readable code's fourth and last profile value, so a fifth
+  // board widens the code first
+  crowpanelP4('elecrow_p4_101_v1', 'Elecrow CrowPanel Advance 10.1', 1024, 600);
 
   const BoardProfile(this.key, this.model, this.screenWidth, this.screenHeight);
 

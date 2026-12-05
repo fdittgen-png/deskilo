@@ -82,6 +82,7 @@ import '../../app/feature_sheets_wiring.dart';
 import '../../app/realtime_invalidations.dart';
 import '../../app/recorder_target_wiring.dart';
 import '../../app/shell/desk_navigation.dart';
+import '../../app/shell/main_activity_device.dart';
 import '../../app/shell/shell_bar_visibility.dart';
 import '../../features/auth/providers/auth_providers.dart';
 import '../../features/auth/providers/oauth_consent_providers.dart';
@@ -454,5 +455,6 @@ List<Override> _shellPrefOverrides(DemoDevicePrefs prefs) => [
   shellSwipeCoachStoreProvider.overrideWithValue(prefs.shellSwipeCoach),
   deskRailCollapsedStoreProvider.overrideWithValue(prefs.deskRailCollapsed),
   paneWidthStoreProvider.overrideWithValue(prefs.paneWidths),
+  mainActivityFirstStoreProvider.overrideWithValue(prefs.mainActivityFirst),
   scanPrefsStoreProvider.overrideWithValue(prefs.scanPrefs),
 ];
