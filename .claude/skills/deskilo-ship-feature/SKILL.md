@@ -60,7 +60,10 @@ Edit ALL of these in the same commit:
 7. **A migration** carrying the rows `dart run tool/build_feature_registry_sql.dart` prints
    (the server's copy of the manifest, #1333; a row insert since 0949, never a restated function). A server gate calls
    `public.feature_effective(ws, 'key')`, never reads the flag by hand.
-8. Routes: `lib/app/router.dart` GoRoute with a `featureEnabled(...)` redirect + a RouteRule.
+8. Routes: `lib/app/router.dart` GoRoute with a `featureEnabled(...)` redirect + a RouteRule. Every page is reachable
+   from the menu (#4673, `test/lint/route_reachability_test.dart`): a menu entry opens it and its `place:` is that
+   entry, or its parent's page links it and the RouteRule names that parent (`openedFrom:`, or a place whose entry
+   opens the parent). A page no entry opens and no page links is the bug the lint finds.
 9. Budgets: use `dart run tool/code_health.dart --baseline` and its current
    reviewed rules. Do not hand-edit a budget or disconnect a configured consumer
    just to satisfy a numeric limit; use a cohesive value/contract instead.
