@@ -23836,6 +23836,17 @@
   "@stockItemsTitle": {
     "description": "the stock pages and group (#4299)"
   },
+  "stockLossCauseDamaged": "Abîmée",
+  "stockLossCauseExpired": "Date dépassée",
+  "stockLossCauseLabel": "Cause de la perte",
+  "stockLossCauseMissing": "Manquante",
+  "stockLossCauseNone": "Non enregistrée",
+  "stockLossCauseOther": "Autre",
+  "stockLossCauseRequired": "Indiquez pourquoi la marchandise est perdue.",
+  "stockLossCauseSpoiled": "Avariée",
+  "stockLossNoteLabel": "Remarque (facultative)",
+  "stockLossNoteRow": "Remarque",
+  "stockLossNoteTooLong": "La remarque est trop longue.",
   "stockLotLabel": "Lot {code}",
   "stockLotTitle": "Lot",
   "stockMappingAdd": "Ajouter un article fournisseur",

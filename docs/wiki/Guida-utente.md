@@ -3331,7 +3331,7 @@ Aprite **Magazzino** nel menu, subito sotto **Acquisti e fornitori**. Tutto ciò
 
 **Spostare merce.** In **Trasferimenti**, **Spostare merce** porta un articolo da un luogo a un altro. Due luoghi della stessa sede spostano la merce subito; luoghi di sedi diverse la caricano «in viaggio», dove resta, visibile in **Trasferimenti**, finché l'altra sede non la riceve. **Ricevere** su un carico ne prende tutto o una parte su un luogo della sede di destinazione; ciò che si lascia da parte resta in viaggio. Una quantità è esatta come la si digita, e una richiesta di più di quanto disponibile viene rifiutata per intero: nulla si sposta.
 
-**Prelevare merce.** Quando la funzione *Prelevare merce* è attiva e il vostro ruolo può muovere le giacenze, **Prelevare merce** registra ciò che l'attività ha consumato o perso, e che esce definitivamente dalle giacenze.
+**Prelevare merce.** Quando la funzione *Prelevare merce* è attiva e il vostro ruolo può muovere le giacenze, **Prelevare merce** registra ciò che l'attività ha consumato o perso, e che esce definitivamente dalle giacenze. Una perdita dice perché: scegliete la causa — scaduta, danneggiata, deteriorata, mancante o altro — e aggiungete una nota se volete; una perdita senza causa non viene registrata. La causa e la nota sono mostrate con il movimento.
 
 Una vendita che non si può confermare perché il magazzino principale contiene meno del richiesto indica ciò che il magazzino contiene e propone **Aprire il magazzino** per quell'articolo.
 

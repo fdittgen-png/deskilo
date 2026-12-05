@@ -37,6 +37,10 @@ const _reviewed = {
   // 79bc879977735a6a2c4066cd0f6fbc72 again at schema 1079: no patch since); it adds only the six keys of what a person
   // holds (migration_share: 25 of 186 lines); probed on dev, rolled back.
   'export_my_data@1081',
+  // #4668/1082 (ported from #4492's 0981) restates stock_record from the LIVE dev body (pg_get_functiondef at schema
+  // 1081, md5 1eebb71866fb04dfe3edf876d398e87d: 0837 as patched by 0840, 0896 and 0941, unchanged since that port was
+  // written) and adds only the two facts of a loss to the insert; probed on dev, rolled back.
+  'stock_record@1082',
   // #4614/1071 restates counter_cash_entry_v1 from the LIVE dev body (pg_get_functiondef at schema 1067, md5
   // 42339a6f0edaa283d05524b18ec7e1f6, equal to its snapshot: 0907's text with 0999's cash reasons carried) and adds only
   // the German TSE check before the insert and a DK code for a malformed request; probed on dev, rolled back.
