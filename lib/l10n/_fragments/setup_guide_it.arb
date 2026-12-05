@@ -92,5 +92,17 @@
   "setupGuideReturn": "Torna alla guida di configurazione",
   "setupGuideAddMore": "Aggiunga altro al suo spazio",
   "setupGuideNotInSetup": "Non nella sua configurazione",
-  "setupGuideAddIt": "Lo aggiunga"
+  "setupGuideAddIt": "Lo aggiunga",
+  "setupStepTitleSessionServices": "Lezioni e appuntamenti",
+  "setupStepHintSessionServices": "Un servizio offerto come lezione o appuntamento, con durata e prezzo.",
+  "setupStepTitleSessionPractitioners": "Insegnanti e orari",
+  "setupStepHintSessionPractitioners": "Chi tiene ogni lezione o appuntamento, e i suoi orari settimanali.",
+  "setupStepTitleSessionRooms": "Sale",
+  "setupStepHintSessionRooms": "Dove si svolgono le sessioni; una sessione online non ne ha bisogno.",
+  "setupStepTitleSessionTimetable": "Orario settimanale",
+  "setupStepHintSessionTimetable": "Le lezioni di ogni settimana, ripetute dall'orario.",
+  "setupStepTitleSessionPasses": "Carnet e abbonamenti",
+  "setupStepHintSessionPasses": "Carnet di lezioni e abbonamenti venduti per pagare le sessioni.",
+  "setupStepTitleSessionRules": "Regole di prenotazione",
+  "setupStepHintSessionRules": "Con quanto anticipo apre una sessione, quando chiude la prenotazione e fino a quando la cancellazione è gratuita."
 }

@@ -92,5 +92,17 @@
   "setupGuideReturn": "Zurück zum Einrichtungsleitfaden",
   "setupGuideAddMore": "Mehr zu Ihrem Bereich hinzufügen",
   "setupGuideNotInSetup": "Nicht in Ihrer Einrichtung",
-  "setupGuideAddIt": "Hinzufügen"
+  "setupGuideAddIt": "Hinzufügen",
+  "setupStepTitleSessionServices": "Kurse und Termine",
+  "setupStepHintSessionServices": "Eine Leistung als Kurs oder Termin, mit Dauer und Preis.",
+  "setupStepTitleSessionPractitioners": "Kursleitung und Zeiten",
+  "setupStepHintSessionPractitioners": "Wer jeden Kurs oder Termin gibt und zu welchen Wochenzeiten.",
+  "setupStepTitleSessionRooms": "Räume",
+  "setupStepHintSessionRooms": "Wo die Einheiten stattfinden; eine Online-Einheit braucht keinen Raum.",
+  "setupStepTitleSessionTimetable": "Wochenplan",
+  "setupStepHintSessionTimetable": "Die Kurse jeder Woche, aus dem Wochenplan wiederholt.",
+  "setupStepTitleSessionPasses": "Karten und Mitgliedschaften",
+  "setupStepHintSessionPasses": "Kurskarten und Mitgliedschaften, mit denen Einheiten bezahlt werden.",
+  "setupStepTitleSessionRules": "Buchungsregeln",
+  "setupStepHintSessionRules": "Wie weit im Voraus eine Einheit öffnet, wann die Buchung schließt und bis wann eine Stornierung kostenlos ist."
 }

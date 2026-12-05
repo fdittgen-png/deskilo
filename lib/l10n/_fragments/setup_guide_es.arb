@@ -92,5 +92,17 @@
   "setupGuideReturn": "Volver a la guía de configuración",
   "setupGuideAddMore": "Añadir más a su espacio",
   "setupGuideNotInSetup": "No está en su configuración",
-  "setupGuideAddIt": "Añadirlo"
+  "setupGuideAddIt": "Añadirlo",
+  "setupStepTitleSessionServices": "Clases y citas",
+  "setupStepHintSessionServices": "Un servicio ofrecido como clase o cita, con su duración y su precio.",
+  "setupStepTitleSessionPractitioners": "Profesores y horarios",
+  "setupStepHintSessionPractitioners": "Quién imparte cada clase o cita, y su horario semanal.",
+  "setupStepTitleSessionRooms": "Salas",
+  "setupStepHintSessionRooms": "Dónde tienen lugar las sesiones; una sesión en línea no necesita sala.",
+  "setupStepTitleSessionTimetable": "Horario semanal",
+  "setupStepHintSessionTimetable": "Las clases de cada semana, repetidas a partir del horario.",
+  "setupStepTitleSessionPasses": "Bonos y abonos",
+  "setupStepHintSessionPasses": "Bonos de clases y abonos vendidos para pagar las sesiones.",
+  "setupStepTitleSessionRules": "Reglas de reserva",
+  "setupStepHintSessionRules": "Con cuánta antelación se abre una sesión, cuándo se cierra la reserva y hasta cuándo es gratis cancelar."
 }

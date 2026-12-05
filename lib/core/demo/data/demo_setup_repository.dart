@@ -14,6 +14,7 @@ import '../../../features/workspace/domain/member.dart';
 import '../../../features/workspace/domain/setup_status.dart';
 import '../../../features/workspace/domain/setup_steps.dart';
 import '../../../features/workspace/domain/workspace.dart';
+import '../seed/demo_session_seed.dart' show demoSessionSetupEvidence;
 import '../seed/demo_setup_status.dart';
 import 'book_profile_repository.dart';
 import 'demo_money.dart';
@@ -192,6 +193,9 @@ Map<String, bool> _fixtureEvidence(String id, DemoSetupSources s) {
     'invite': members.length > 1,
     'pricing': money.feeBands.any((b) => b.workspaceId == id),
     'services': money.services.any((x) => x.workspaceId == id && x.active),
+    // #3641 -- the sessions: a service offered as a class or an appointment, and what the seed sets up
+    'session_services': money.services.any((x) => x.workspaceId == id && x.active && x.session.offered),
+    ...demoSessionSetupEvidence(id, money.clock()),
     'approvals': !s.events.policies.any(
       (p) => p.workspaceId == id && _tooFewValidators(p, members),
     ),

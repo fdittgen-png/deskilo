@@ -98,6 +98,94 @@
     "secret": false
   },
   {
+    "id": "session_services",
+    "group": "run",
+    "milestone": "bookable",
+    "route": "/services",
+    "evidence": "session_services",
+    "feature": "sessions",
+    "required": true,
+    "depends_on": [
+      "basics"
+    ],
+    "actor": "owner",
+    "estimate_minutes": 5,
+    "secret": false
+  },
+  {
+    "id": "session_practitioners",
+    "group": "run",
+    "milestone": "bookable",
+    "route": "/sessions/practitioners",
+    "evidence": "session_practitioners",
+    "feature": "sessions",
+    "required": true,
+    "depends_on": [
+      "session_services"
+    ],
+    "actor": "owner",
+    "estimate_minutes": 5,
+    "secret": false
+  },
+  {
+    "id": "session_rooms",
+    "group": "run",
+    "milestone": "bookable",
+    "route": "/sessions/rooms",
+    "evidence": "session_rooms",
+    "feature": "sessions",
+    "required": false,
+    "depends_on": [],
+    "actor": "owner",
+    "estimate_minutes": 3,
+    "secret": false
+  },
+  {
+    "id": "session_timetable",
+    "group": "run",
+    "milestone": "bookable",
+    "route": "/sessions/timetable",
+    "evidence": "session_timetable",
+    "feature": "sessions",
+    "required": true,
+    "depends_on": [
+      "session_practitioners"
+    ],
+    "actor": "owner",
+    "estimate_minutes": 10,
+    "secret": false
+  },
+  {
+    "id": "session_passes",
+    "group": "run",
+    "milestone": "money",
+    "route": "/sessions/products",
+    "evidence": "session_passes",
+    "feature": "sessionPasses",
+    "required": false,
+    "depends_on": [
+      "session_services"
+    ],
+    "actor": "owner",
+    "estimate_minutes": 5,
+    "secret": false
+  },
+  {
+    "id": "session_rules",
+    "group": "run",
+    "milestone": "bookable",
+    "route": "/services",
+    "evidence": "manual",
+    "feature": "sessions",
+    "required": false,
+    "depends_on": [
+      "session_services"
+    ],
+    "actor": "owner",
+    "estimate_minutes": 3,
+    "secret": false
+  },
+  {
     "id": "payment_methods",
     "group": "run",
     "milestone": "money",

@@ -39076,6 +39076,30 @@ class AppLocalizationsDe extends AppLocalizations {
       'Kaffee, Drucken, Schließfächer: was Mitglieder dazunehmen können.';
 
   @override
+  String get setupStepHintSessionPasses =>
+      'Kurskarten und Mitgliedschaften, mit denen Einheiten bezahlt werden.';
+
+  @override
+  String get setupStepHintSessionPractitioners =>
+      'Wer jeden Kurs oder Termin gibt und zu welchen Wochenzeiten.';
+
+  @override
+  String get setupStepHintSessionRooms =>
+      'Wo die Einheiten stattfinden; eine Online-Einheit braucht keinen Raum.';
+
+  @override
+  String get setupStepHintSessionRules =>
+      'Wie weit im Voraus eine Einheit öffnet, wann die Buchung schließt und bis wann eine Stornierung kostenlos ist.';
+
+  @override
+  String get setupStepHintSessionServices =>
+      'Eine Leistung als Kurs oder Termin, mit Dauer und Preis.';
+
+  @override
+  String get setupStepHintSessionTimetable =>
+      'Die Kurse jeder Woche, aus dem Wochenplan wiederholt.';
+
+  @override
   String get setupStepHintVat =>
       'Die Sätze, die Sie berechnen, und Ihre Voranmeldungen.';
 
@@ -39183,6 +39207,24 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get setupStepTitleServices => 'Leistungen';
+
+  @override
+  String get setupStepTitleSessionPasses => 'Karten und Mitgliedschaften';
+
+  @override
+  String get setupStepTitleSessionPractitioners => 'Kursleitung und Zeiten';
+
+  @override
+  String get setupStepTitleSessionRooms => 'Räume';
+
+  @override
+  String get setupStepTitleSessionRules => 'Buchungsregeln';
+
+  @override
+  String get setupStepTitleSessionServices => 'Kurse und Termine';
+
+  @override
+  String get setupStepTitleSessionTimetable => 'Wochenplan';
 
   @override
   String get setupStepTitleVat => 'Umsatzsteuer';
