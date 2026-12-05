@@ -19,6 +19,7 @@ import '../../l10n/app_localizations.dart';
 import '../master_data/master_data_kinds.dart';
 import '../route_classes.dart' show placeOf;
 import 'shell_destinations.dart';
+import 'shell_main_entries.dart';
 
 /// One destination of the drawer.
 class DrawerEntry {
@@ -121,7 +122,11 @@ class DrawerEntries {
       may(p) &&
       (also == null || features.contains(also));
 
+  /// #4620 — search on a narrow window, the main activities (shell_main_entries.dart),
+  /// then the other destinations; a main activity is never also in its group.
   List<DrawerEntry> navigation() {
+    final destinations = _destinations();
+    final main = mainActivityEntries(destinations);
     return <DrawerEntry>[
       // #3610 — on a narrow window search is the drawer's first entry: the
       // bar keeps its controls. The desk has its bar's button.
@@ -131,6 +136,15 @@ class DrawerEntries {
           Navigator.of(context).pop();
           open?.call();
         }),
+      ...main,
+      for (final e in destinations)
+        if (!main.any((m) => m.key == e.key)) e,
+    ];
+  }
+
+  /// The destinations of the bar and the drawer, in their own order.
+  List<DrawerEntry> _destinations() {
+    return <DrawerEntry>[
       if (mayOnPlaces(WorkspacePermission.makeReservations))
         DrawerEntry(
           'drawer-reserve',
