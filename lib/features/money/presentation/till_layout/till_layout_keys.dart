@@ -158,6 +158,7 @@ class _TillKeysOrLayoutState extends ConsumerState<TillKeysOrLayout> {
         copies: ref.watch(tillCopyPortProvider),
         onOpenDrawer: ref.watch(tillPrinterOnProvider) ? () => unawaited(_openDrawer(context, ref)) : null,
         scan: widget.scan,
+        passes: ref.watch(tillPassKeysProvider(widget.workspaceId)),   // #4578
       ),
       onTap: widget.onTap,
       onPayCash: widget.onPayCash,
@@ -197,7 +198,7 @@ class _TillKeysOrLayoutState extends ConsumerState<TillKeysOrLayout> {
   }
 }
 
-typedef _Extras = ({TillCopyPort? copies, VoidCallback? onOpenDrawer, Widget? scan});
+typedef _Extras = ({TillCopyPort? copies, VoidCallback? onOpenDrawer, Widget? scan, List<TillKey> passes});
 
 class _LaidOut extends StatefulWidget {
   const _LaidOut({
@@ -437,8 +438,21 @@ class _LaidOutState extends State<_LaidOut> {
         return TillCashNotesTool(key: key, state: widget.session.state, onGiven: widget.onPayCash);
       case TillWidgetKind.customerNote:
         return TillNoteTool(key: key, session: widget.session);
-      case TillWidgetKind.studioPasses || TillWidgetKind.unknown:
-        // nothing on the till is behind these yet (TillWidgetKind.onTill): the cell stays empty, never a dead key
+      case TillWidgetKind.studioPasses:
+        // #4578 -- the studio's passes, a key each, rung up as their catalogue item; none while the passes are off
+        return SingleChildScrollView(
+          key: key,
+          child: Wrap(
+            spacing: AppSpacing.xs,
+            runSpacing: AppSpacing.xs,
+            children: [
+              for (final p in widget.extras.passes)
+                FilledButton.tonal(key: ValueKey('till-pass-${p.id}'), onPressed: () => _item(p), child: Text(p.name, textAlign: TextAlign.center)),
+            ],
+          ),
+        );
+      case TillWidgetKind.unknown:
+        // a kind this app does not know (a newer layout): the cell stays empty, never a dead key
         return SizedBox.shrink(key: key);
     }
   }

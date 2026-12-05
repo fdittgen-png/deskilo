@@ -3670,6 +3670,8 @@ Chaque élément est placé sur la grille de la largeur choisie au-dessus. Faite
 
 À la caisse, ces éléments suivent la vente. **Total et monnaie** affiche le total à payer, puis la monnaie à rendre une fois la vente payée en espèces. Le panier affiche le nombre de lignes de la vente et leur montant ; les lignes se modifient dans le panier à côté des touches. **Billets suggérés** propose les billets qu'un client peut tendre : touchez-en un et la vente est payée en espèces avec ce billet, et la caisse indique la monnaie. Le champ de scan prend la place de son élément ; une disposition sans lui garde le champ de scan au-dessus des touches.
 
+**Abonnements du studio** montre une touche par carte, cours d'essai ou séance à l'unité que l'entreprise vend en caisse, lorsque la fonction **Cartes de séances** est activée. Un produit n'apparaît qu'une fois qu'il indique l'article sous lequel il est **Vendu en caisse comme** (Données de base › Cartes et abonnements). Une touche l'ajoute comme un article ; choisissez d'abord le client, car la carte lui revient une fois la vente payée.
+
 <!-- anchor: user.money.till-layout.preview -->
 #### Aperçu
 

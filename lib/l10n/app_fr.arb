@@ -18390,8 +18390,16 @@
   "refusalSessionRoomTaken": "La salle est déjà prise à ce moment-là.",
   "refusalSessionRule": "Cette modification enfreint une règle des cours et rendez-vous.",
   "refusalSessionSaleCurrency": "Un produit de séances se vend dans la devise de l'entreprise.",
+  "refusalSessionSaleHolder": "Une carte se vend à la personne qui l'utilisera : choisissez d'abord le client.",
+  "@refusalSessionSaleHolder": {
+    "description": "#4578 a session product rung up at the till without a customer (DKO07 holder_required, 1077)"
+  },
   "refusalSessionSaleReason": "Indiquez pourquoi : une vente à crédit ou une attribution a besoin d'un motif.",
   "refusalSessionSaleRefused": "Ce produit de séances ne peut pas être vendu ou attribué ici.",
+  "refusalSessionSaleWhole": "Une carte se vend entière : une ou plusieurs, jamais une fraction.",
+  "@refusalSessionSaleWhole": {
+    "description": "#4578 a session product rung up at the till in a part of one (DKO07 whole_units, 1077)"
+  },
   "refusalSessionServiceNotOffered": "Cette prestation n'est proposée ni en cours, ni en rendez-vous, ni en cycle.",
   "refusalSessionSharedRoomPending": "Cette salle est partagée avec les places réservables : elle ne peut pas encore accueillir de séances à l'emploi du temps.",
   "refusalSessionSubscriptionMoved": "Cet abonnement a changé depuis que vous l'avez ouvert : rechargez-le et réessayez.",

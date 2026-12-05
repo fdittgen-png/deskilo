@@ -41652,6 +41652,10 @@
   "@refusalSessionSaleCurrency": {
     "description": "#3633 the words of a refused sale or grant of a session product (1075)"
   },
+  "refusalSessionSaleHolder": "A pass is sold to the person who will hold it: choose the customer first.",
+  "@refusalSessionSaleHolder": {
+    "description": "#4578 a session product rung up at the till without a customer (DKO07 holder_required, 1077)"
+  },
   "refusalSessionSaleReason": "Say why: a sale on credit or a grant needs a reason.",
   "@refusalSessionSaleReason": {
     "description": "#3633 the words of a refused sale or grant of a session product (1075)"
@@ -41659,6 +41663,10 @@
   "refusalSessionSaleRefused": "This session product cannot be sold or granted here.",
   "@refusalSessionSaleRefused": {
     "description": "#3633 the words of a refused sale or grant of a session product (1075)"
+  },
+  "refusalSessionSaleWhole": "A pass is sold whole: one or more, never a part of one.",
+  "@refusalSessionSaleWhole": {
+    "description": "#4578 a session product rung up at the till in a part of one (DKO07 whole_units, 1077)"
   },
   "refusalSessionServiceNotOffered": "This service is not offered as a class, an appointment or a course.",
   "@refusalSessionServiceNotOffered": {
