@@ -42,10 +42,13 @@ const Key _deskViewKey = ValueKey('desk-view');
 const Key _deskModeKey = ValueKey('desk-mode');
 
 class DeskCalendarPage extends ConsumerWidget {
-  const DeskCalendarPage({required this.query, super.key});
+  const DeskCalendarPage({required this.query, this.boardSwitch, super.key});
 
   /// The address' query (`view`, `day`, `mode`, `res`).
   final Map<String, String> query;
+
+  /// #3636 — the places-or-sessions switch, when the business has both.
+  final Widget? boardSwitch;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -84,7 +87,7 @@ class DeskCalendarPage extends ConsumerWidget {
       child: Scaffold(
         body: Column(
           children: [
-            _Header(address: address, today: today, go: go),
+            _Header(address: address, today: today, go: go, boardSwitch: boardSwitch),
             Expanded(
               child: address.mode.isFeed
                   ? CalendarHubScreen(
@@ -101,11 +104,17 @@ class DeskCalendarPage extends ConsumerWidget {
 
 /// Period, view and mode: the controls above the grid.
 class _Header extends ConsumerWidget {
-  const _Header({required this.address, required this.today, required this.go});
+  const _Header({
+    required this.address,
+    required this.today,
+    required this.go,
+    required this.boardSwitch,
+  });
 
   final DeskCalendarAddress address;
   final DateTime today;
   final void Function(DeskCalendarAddress next) go;
+  final Widget? boardSwitch;
 
   String _label(BuildContext context, AppFormat format, int firstWeekday) {
     final span = deskSpanOf(address.view, address.day, firstWeekday);
@@ -136,6 +145,7 @@ class _Header extends ConsumerWidget {
         runSpacing: AppSpacing.sm,
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
+          ?boardSwitch,
           if (!agenda) ...[
             IconButton(
               key: const ValueKey('calendar-prev'),

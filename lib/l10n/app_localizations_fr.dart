@@ -6795,6 +6795,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get calendarAllLevels => 'Tous les étages';
 
   @override
+  String get calendarBoardPlaces => 'Emplacements';
+
+  @override
+  String get calendarBoardSessions => 'Cours';
+
+  @override
   String get calendarCancelFollowing => 'Annuler celle-ci et les suivantes';
 
   @override
@@ -35331,6 +35337,19 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get sessionNameRequired => 'Donnez-lui un nom.';
+
+  @override
+  String get sessionPlannerCancelled => 'Annulée';
+
+  @override
+  String get sessionPlannerEmpty =>
+      'Aucune salle ni aucun intervenant pour planifier pour l\'instant.';
+
+  @override
+  String get sessionPlannerOnline => 'En ligne';
+
+  @override
+  String get sessionPlannerTitle => 'Planning de la semaine';
 
   @override
   String get sessionPractitionerAdd => 'Ajouter un intervenant';

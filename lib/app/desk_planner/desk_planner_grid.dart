@@ -1,0 +1,317 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #3636 (studio S7) -- the planner's week: the days across, within each day a column per room or practitioner, the hours
+// down. A position down a day is elapsed time on that day's axis (DayAxis), so the day the clocks change keeps its
+// missing or repeated hour, marked on its own lines. Read only: a click, a drag and the keys that change a session come
+// with the change set.
+import 'package:flutter/material.dart';
+
+import '../../core/i18n/app_format.dart';
+import '../../core/i18n/format_controller.dart';
+import '../../core/l10n/context_l10n.dart';
+import '../../core/theme/app_spacing.dart';
+import '../../core/time/day_axis.dart';
+import '../../features/sessions/domain/session_plan.dart';
+
+/// The key of a session's block.
+Key _sessionKey(String id) => ValueKey('planner-session-$id');
+
+/// The key of a day's header.
+Key _dayKey(DateTime day) => ValueKey('planner-day-${day.year}-${day.month}-${day.day}');
+
+/// The grid's measures: fits of content, never postures of the window.
+abstract final class _Metrics {
+  // content-fit: the hour labels of the ruler
+  static const double ruler = 56;
+  // content-fit: a day's name, then a room's or a practitioner's name
+  static const double dayHeader = 32;
+  static const double columnHeader = 28;
+  // content-fit: a block holds a class's name and its hours
+  static const double minColumn = 96;
+  // content-fit: an hour holds a block of 45 minutes with two lines
+  static const double pixelsPerMinute = 1;
+}
+
+class DeskPlannerGrid extends StatelessWidget {
+  const DeskPlannerGrid({
+    required this.days,
+    required this.axes,
+    required this.columns,
+    required this.source,
+    required this.sessions,
+    required this.dayOf,
+    required this.otherName,
+    super.key,
+  });
+
+  /// The seven days, first column first (date-only), and the axis of each.
+  final List<DateTime> days;
+  final List<DayAxis> axes;
+  final List<PlanColumn> columns;
+  final PlanColumnSource source;
+  final List<PlannedSession> sessions;
+
+  /// The business day of an instant.
+  final DateTime Function(DateTime instant) dayOf;
+
+  /// The name a block shows under its class: the practitioner by room, the room by practitioner.
+  final String Function(PlannedSession session) otherName;
+
+  @override
+  Widget build(BuildContext context) {
+    final height = axes.fold(0, (h, a) => a.minutes > h ? a.minutes : h) * _Metrics.pixelsPerMinute;
+    return LayoutBuilder(
+      builder: (context, box) {
+        final cells = days.length * (columns.isEmpty ? 1 : columns.length);
+        final fit = (box.maxWidth - _Metrics.ruler) / cells;
+        final column = fit > _Metrics.minColumn ? fit : _Metrics.minColumn;
+        final dayWidth = column * (columns.isEmpty ? 1 : columns.length);
+        return SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: SizedBox(
+            width: _Metrics.ruler + dayWidth * days.length,
+            child: Column(
+              children: [
+                _Headers(days: days, axes: axes, columns: columns, dayWidth: dayWidth, column: column),
+                Expanded(
+                  child: SingleChildScrollView(
+                    child: SizedBox(
+                      height: height,
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          _Ruler(axis: axes.first, height: height),
+                          for (final (i, day) in days.indexed)
+                            _Day(
+                              axis: axes[i],
+                              columns: columns,
+                              source: source,
+                              sessions: [for (final s in sessions) if (dayOf(s.startsAt) == day) s],
+                              column: column,
+                              height: height,
+                              otherName: otherName,
+                            ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _Headers extends StatelessWidget {
+  const _Headers({
+    required this.days,
+    required this.axes,
+    required this.columns,
+    required this.dayWidth,
+    required this.column,
+  });
+
+  final List<DateTime> days;
+  final List<DayAxis> axes;
+  final List<PlanColumn> columns;
+  final double dayWidth;
+  final double column;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final format = appFormatOf(context);
+    final l10n = context.l10n;
+    return Row(
+      children: [
+        const SizedBox(width: _Metrics.ruler),
+        for (final (i, day) in days.indexed)
+          SizedBox(
+            width: dayWidth,
+            child: Column(
+              children: [
+                SizedBox(
+                  key: _dayKey(day),
+                  height: _Metrics.dayHeader,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(format.dates(DateShape.weekdayMonthDay).format(day), style: theme.textTheme.titleSmall),
+                      if (axes[i].hasClockChange)
+                        Padding(
+                          padding: const EdgeInsets.only(left: AppSpacing.xs),
+                          child: Tooltip(
+                            message: l10n.sessionTimetableClockChange,
+                            child: Icon(Icons.schedule, size: 16, color: theme.colorScheme.error),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+                SizedBox(
+                  height: _Metrics.columnHeader,
+                  child: Row(
+                    children: [
+                      for (final c in columns)
+                        SizedBox(
+                          width: column,
+                          child: Text(
+                            c.online ? l10n.sessionPlannerOnline : c.name,
+                            textAlign: TextAlign.center,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: theme.textTheme.labelMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+/// The hours of the week's first day down the side; a day whose clock changes marks its own lines.
+class _Ruler extends StatelessWidget {
+  const _Ruler({required this.axis, required this.height});
+
+  final DayAxis axis;
+  final double height;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final format = appFormatOf(context);
+    return SizedBox(
+      width: _Metrics.ruler,
+      height: height,
+      child: Stack(
+        children: [
+          for (final t in axis.ticks)
+            Positioned(
+              top: axis.offsetOf(t.instant) * _Metrics.pixelsPerMinute,
+              left: AppSpacing.xs,
+              child: Text(
+                format.time(t.instant),
+                style: theme.textTheme.labelSmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Day extends StatelessWidget {
+  const _Day({
+    required this.axis,
+    required this.columns,
+    required this.source,
+    required this.sessions,
+    required this.column,
+    required this.height,
+    required this.otherName,
+  });
+
+  final DayAxis axis;
+  final List<PlanColumn> columns;
+  final PlanColumnSource source;
+  final List<PlannedSession> sessions;
+  final double column;
+  final double height;
+  final String Function(PlannedSession session) otherName;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final format = appFormatOf(context);
+    final l10n = context.l10n;
+    final line = theme.colorScheme.outlineVariant;
+    return Container(
+      width: column * (columns.isEmpty ? 1 : columns.length),
+      height: height,
+      decoration: BoxDecoration(border: Border(left: BorderSide(color: line))),
+      child: Stack(
+        children: [
+          for (final t in axis.ticks)
+            Positioned(
+              top: axis.offsetOf(t.instant) * _Metrics.pixelsPerMinute,
+              left: 0,
+              right: 0,
+              child: Container(
+                height: 1,
+                color: t.afterGap || t.repeated ? theme.colorScheme.error : line,
+                // the day the clocks change says it on the line: the hour repeated, the hour missing
+                child: t.repeated
+                    ? Semantics(label: l10n.calendarDeskRepeatedHour(format.time(t.instant)))
+                    : null,
+              ),
+            ),
+          for (final s in sessions)
+            if (columns.indexWhere((c) => c.id == planColumnIdOf(source, s)) case final at when at >= 0)
+              Positioned(
+                top: axis.offsetOf(s.startsAt) * _Metrics.pixelsPerMinute,
+                left: at * column + AppSpacing.xs / 2,
+                width: column - AppSpacing.xs,
+                height: ((axis.offsetOf(s.endsAt) - axis.offsetOf(s.startsAt)) * _Metrics.pixelsPerMinute)
+                    .clamp(AppSpacing.lg, height),
+                child: _Block(session: s, other: otherName(s), format: format),
+              ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Block extends StatelessWidget {
+  const _Block({required this.session, required this.other, required this.format});
+
+  final PlannedSession session;
+  final String other;
+  final AppFormat format;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final l10n = context.l10n;
+    final off = session.state.isOff;
+    final hours = '${format.time(session.startsAt)} – ${format.time(session.endsAt)}';
+    final style = theme.textTheme.labelSmall?.copyWith(
+      color: off ? theme.colorScheme.onSurfaceVariant : theme.colorScheme.onPrimaryContainer,
+      decoration: off ? TextDecoration.lineThrough : null,
+    );
+    return Semantics(
+      key: _sessionKey(session.id),
+      label: [
+        session.serviceName,
+        hours,
+        if (other.isNotEmpty) other,
+        if (off) l10n.sessionPlannerCancelled,
+      ].join(', '),
+      excludeSemantics: true,
+      child: Container(
+        padding: const EdgeInsets.all(AppSpacing.xs),
+        decoration: BoxDecoration(
+          color: off ? theme.colorScheme.surfaceContainerHighest : theme.colorScheme.primaryContainer,
+          borderRadius: BorderRadius.circular(AppSpacing.xs),
+        ),
+        child: ClipRect(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(session.serviceName, maxLines: 1, overflow: TextOverflow.ellipsis, style: style?.copyWith(fontWeight: FontWeight.w600)),
+              Text(hours, maxLines: 1, overflow: TextOverflow.ellipsis, style: style),
+              if (other.isNotEmpty) Text(other, maxLines: 1, overflow: TextOverflow.ellipsis, style: style),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

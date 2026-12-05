@@ -4689,6 +4689,7 @@ Pone sus clases una vez en la semana; sus sesiones se crean para las próximas s
 - Un profesional o una sala ya ocupados a esa hora se rechazan, y el mensaje dice el día.
 - **Cuando cambia la hora ese día** decide una hora que el cambio de hora salta o repite: **Hora de antes del cambio** o **Hora de después del cambio**.
 - Retirar una entrada quita sus sesiones sin reservas; una sesión reservada se queda como está.
+- En una pantalla ancha, **Planificador semanal** en **Clases y citas** muestra las sesiones de la semana con las **Salas de sesiones** o los **Profesionales** como columnas y las horas hacia abajo; las flechas y **Hoy** cambian de semana. Un negocio que también reserva plazas pasa de uno a otro con **Plazas** y **Clases** arriba del **Calendario**.
 
 **Véase también:** [Profesionales](#profesionales) · [Salas de sesiones](#salas-de-sesiones)
 

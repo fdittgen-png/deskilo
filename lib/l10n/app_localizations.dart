@@ -10571,6 +10571,18 @@ abstract class AppLocalizations {
   /// **'All levels'**
   String get calendarAllLevels;
 
+  /// #3636 the week planner at the desk
+  ///
+  /// In en, this message translates to:
+  /// **'Places'**
+  String get calendarBoardPlaces;
+
+  /// #3636 the week planner at the desk
+  ///
+  /// In en, this message translates to:
+  /// **'Classes'**
+  String get calendarBoardSessions;
+
   /// Series cancel scope: the tapped instance and all later ones
   ///
   /// In en, this message translates to:
@@ -55805,6 +55817,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Give it a name.'**
   String get sessionNameRequired;
+
+  /// #3636 the week planner at the desk
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get sessionPlannerCancelled;
+
+  /// #3636 the week planner at the desk
+  ///
+  /// In en, this message translates to:
+  /// **'No rooms or practitioners to plan with yet.'**
+  String get sessionPlannerEmpty;
+
+  /// #3636 the week planner at the desk
+  ///
+  /// In en, this message translates to:
+  /// **'Online'**
+  String get sessionPlannerOnline;
+
+  /// #3636 the week planner at the desk
+  ///
+  /// In en, this message translates to:
+  /// **'Week planner'**
+  String get sessionPlannerTitle;
 
   /// #3630 the rooms and practitioners editors: sessionPractitionerAdd
   ///

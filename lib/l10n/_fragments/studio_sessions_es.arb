@@ -354,5 +354,11 @@
   "sessionBookingSendAgain": "Enviar de nuevo",
   "@sessionBookingSendAgain": {
     "description": "#3632 the booking page"
-  }
+  },
+  "sessionPlannerTitle": "Planificador semanal",
+  "sessionPlannerOnline": "En línea",
+  "sessionPlannerEmpty": "Aún no hay salas ni profesionales para planificar.",
+  "sessionPlannerCancelled": "Cancelada",
+  "calendarBoardPlaces": "Plazas",
+  "calendarBoardSessions": "Clases"
 }
