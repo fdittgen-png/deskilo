@@ -6,15 +6,20 @@
 // opens a registered workspace screen -- never a personal /settings page --
 // the "bookable" outcome waits for exactly the four required steps the
 // server counts, and the booking step waits for the resource and the
-// members' right and for nothing else.
+// members' right and for nothing else. A business that gives sessions has
+// their own bookable steps (#3641, pgTAP 691); they are not this path.
 import 'package:deskilo/app/route_classes.dart';
 import 'package:deskilo/features/workspace/domain/setup_steps.dart';
+import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   final path = [
     for (final s in setupSteps)
-      if (s.milestone == SetupMilestone.bookable || s.id == 'first_booking') s,
+      if ((s.milestone == SetupMilestone.bookable &&
+              s.feature != WorkspaceFeature.sessions) ||
+          s.id == 'first_booking')
+        s,
   ];
 
   test('the first-booking path is the steps the server evidences', () {
