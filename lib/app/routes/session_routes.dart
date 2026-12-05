@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #3630 (studio S1) -- the sessions' route list: the rooms and the practitioners of a business that gives sessions
-// (Master data), asking the right to manage the services, and the classes to book (#3632), asking the right to book.
+// (Master data), asking the right to manage the services. The classes to book (#3632) are a page of the shell's
+// first branch (shell_routes.dart), so the bar and the menu stay around them.
 // Each asks the sessions; router.dart composes the list.
 import 'package:go_router/go_router.dart';
 
 import '../../core/navigation/routes.dart';
-import '../../features/sessions/presentation/session_booking_screen.dart';
 import '../../features/sessions/presentation/session_practitioners_screen.dart';
 import '../../features/sessions/presentation/session_rooms_screen.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
@@ -29,13 +29,5 @@ List<RouteBase> sessionRoutes(RouteEnv env) => [
       const RouteAccess(permission: WorkspacePermission.manageServices, features: [WorkspaceFeature.sessions]),
     ),
     builder: (context, state) => const SessionPractitionersScreen(),
-  ),
-  // #3632 — whoever may book books for themselves; the server decides every rule
-  GoRoute(
-    path: Routes.sessionBooking,
-    redirect: env.guard(
-      const RouteAccess(permission: WorkspacePermission.makeReservations, features: [WorkspaceFeature.sessions]),
-    ),
-    builder: (context, state) => const SessionBookingScreen(),
   ),
 ];

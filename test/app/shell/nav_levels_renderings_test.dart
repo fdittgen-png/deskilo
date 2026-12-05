@@ -9,6 +9,7 @@
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/app/router.dart';
 import 'package:deskilo/app/shell/desk_breadcrumb.dart';
+import 'package:deskilo/app/shell/desk_rail.dart';
 import 'package:deskilo/app/shell/shell_drawer.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
@@ -30,6 +31,16 @@ const _rail = Size(1024, 768);
 const _sidebar = Size(1440, 900);
 
 Finder _key(String k) => find.byKey(ValueKey(k));
+
+/// Scrolls the rail until [key] is built: the rail is a lazy list, and every feature on fills it past the window.
+Future<void> _railShows(WidgetTester tester, String key) async {
+  await tester.scrollUntilVisible(
+    _key(key),
+    100,
+    scrollable: find.descendant(of: find.byType(DeskRail), matching: find.byType(Scrollable)).first,
+  );
+  await tester.pump();
+}
 
 /// The app for an owner of a business with every feature, at [size].
 Future<GoRouter> _pump(WidgetTester tester, Size size) async {
@@ -213,6 +224,7 @@ void main() {
       'setup open when asked', (tester) async {
     final router = await _pump(tester, _rail);
     await _go(tester, router, '/reserve');
+    await _railShows(tester, 'rail-group-sales');
     await tester.tap(_key('rail-group-sales'));
     await tester.pumpAndSettle();
     expect(_key('rail-drawer-quotes'), findsOneWidget);
@@ -255,6 +267,7 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
     final narrow = await _pump(tester, _rail);
     await _go(tester, narrow, '/payment-methods');
+    await _railShows(tester, 'rail-group-sales');
     await tester.tap(_key('rail-group-sales'));
     await tester.pumpAndSettle();
     expect(
