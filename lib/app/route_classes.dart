@@ -49,6 +49,7 @@ class RouteRule {
     this.kind, {
     this._chrome,
     this.place,
+    this.openedFrom,
     this.measure = PageMeasure.framed,
     this.namesRole = false,
   });
@@ -63,6 +64,11 @@ class RouteRule {
   /// and names it in the breadcrumb and the window title; every desk route
   /// declares one (test/lint/desk_places_test.dart).
   final String? place;
+
+  /// #4673 — the route this page is opened from when no menu entry opens it and the route of its [place]'s entry is
+  /// not its parent: a page of that route links to it. A detail (`/x/:id`) is opened from its list without saying so.
+  /// Every page is reachable from the menu (test/lint/route_reachability_test.dart).
+  final String? openedFrom;
 
   /// #3604 — the measure the page is drawn in, applied by the frame
   /// (page_frame.dart): today's frame unless the route declares its own.
