@@ -1,5 +1,11 @@
 set(board_src "board.c")
+set(board_requires "")
 if(CONFIG_DESKILO_BOARD_IDEASPARK)
     set(board_src "board_ideaspark.c")
+elseif(CONFIG_DESKILO_BOARD_CROWPANEL_P4)
+    # #4675 -- MIPI-DSI panel, I2C touch, PWM backlight, the PHY's LDO; the panel and touch drivers come from the
+    # component manager (idf_component.yml, for the esp32p4 target only)
+    set(board_src "board_crowpanel_p4.c")
+    set(board_requires esp_driver_i2c esp_driver_ledc esp_hw_support)
 endif()
-idf_component_register(SRCS "main.c" ${board_src} "cfg.c" "server_url.c" "net.c" "trace.c" "pending.c" "pending_report.c" "pay_logic.c" "basket.c" "layout_keys.c" "board_layout.c" "profile.c" "device.c" "boot_button.c" "pairing_code.c" "readable_code.c" "enroll.c" "touch_cal.c" "strings.c" "ui.c" "money_text.c" "text_copy.c" "till_font_14.c" "till_font_16.c" "till_font_20.c" "till_font_28.c" INCLUDE_DIRS "." PRIV_REQUIRES driver esp_lcd esp_driver_gpio esp_driver_spi esp_system nvs_flash esp_wifi esp_event esp_netif esp_http_client esp-tls mbedtls json lwip esp_timer esp_app_format app_update)
+idf_component_register(SRCS "main.c" ${board_src} "cfg.c" "server_url.c" "net.c" "trace.c" "pending.c" "pending_report.c" "pay_logic.c" "basket.c" "layout_keys.c" "board_layout.c" "profile.c" "device.c" "boot_button.c" "pairing_code.c" "readable_code.c" "enroll.c" "touch_cal.c" "strings.c" "ui.c" "money_text.c" "text_copy.c" "till_font_14.c" "till_font_16.c" "till_font_20.c" "till_font_28.c" INCLUDE_DIRS "." PRIV_REQUIRES ${board_requires} driver esp_lcd esp_driver_gpio esp_driver_spi esp_system nvs_flash esp_wifi esp_event esp_netif esp_http_client esp-tls mbedtls json lwip esp_timer esp_app_format app_update)

@@ -10,18 +10,24 @@ and the app share is `contracts/embedded_till/v1`.
 One image per board profile, chosen at build time (`main/Kconfig.projbuild`); the profile is named in the pairing
 code, so the app knows which board it reads.
 
-| | LCDWiki E32R40T (`lcdwiki_e32r40t_v1`) | ideaspark ST7789 (`ideaspark_st7789_v1`) | LCDWiki E32R28T (`lcdwiki_e32r28t_v1`) |
-| --- | --- | --- | --- |
-| Chip, flash | ESP32-D0WD-V3, 4 MB, no PSRAM assumed | ESP-WROOM-32, 4 MB | ESP32-32E (ESP32-D0WD-V3), 4 MB; labelled "2.8\" LCD Display 240x320" |
-| Display | ST7796S 480 × 320 landscape, RGB565 | ST7789 170 × 320 portrait | ILI9341 320 × 240 landscape, RGB565 |
-| SPI | SCK 14, MOSI 13, MISO 12; display and touch share the bus | SCK 18, MOSI 23 | as the E32R40T |
-| LCD | CS 15, DC 2, backlight 27; reset is the board's EN (`-1`) | CS 15, DC 2, reset 4, backlight 32 | CS 15, DC 2, backlight 21; reset is the board's EN |
-| Touch | XPT2046, CS 33, IRQ 36; five-cross calibration | none: BOOT (IO0) is its one button | as the E32R40T |
-| Drawer | GPIO21 held as an input with its pull-down, never driven | none | none (IO21 is its backlight) |
-| Rendering | two partial buffers of 480 × 32 pixels (60 KiB) | the same | two of 320 × 32 pixels |
+| | LCDWiki E32R40T (`lcdwiki_e32r40t_v1`) | ideaspark ST7789 (`ideaspark_st7789_v1`) | LCDWiki E32R28T (`lcdwiki_e32r28t_v1`) | Elecrow CrowPanel Advance 10.1 in (`elecrow_p4_101_v1`) |
+| --- | --- | --- | --- | --- |
+| Chip, flash | ESP32-D0WD-V3, 4 MB, no PSRAM assumed | ESP-WROOM-32, 4 MB | ESP32-32E (ESP32-D0WD-V3), 4 MB; labelled "2.8\" LCD Display 240x320" | ESP32-P4 (below chip revision v3), 16 MB, 32 MB PSRAM; board V1.2/V1.3 |
+| Display | ST7796S 480 × 320 landscape, RGB565 | ST7789 170 × 320 portrait | ILI9341 320 × 240 landscape, RGB565 | EK79007 1024 × 600 on two-lane MIPI-DSI (900 Mbps a lane, 51 MHz pixel clock), RGB565 |
+| SPI | SCK 14, MOSI 13, MISO 12; display and touch share the bus | SCK 18, MOSI 23 | as the E32R40T | none: the panel is MIPI-DSI, its PHY on LDO3 (2.5 V), the panel on LDO4 (3.3 V) |
+| LCD | CS 15, DC 2, backlight 27; reset is the board's EN (`-1`) | CS 15, DC 2, reset 4, backlight 32 | CS 15, DC 2, backlight 21; reset is the board's EN | backlight PWM 31 (30 kHz) |
+| Touch | XPT2046, CS 33, IRQ 36; five-cross calibration | none: BOOT (IO0) is its one button | as the E32R40T | GT911 on I2C (SDA 45, SCL 46), reset 40, interrupt 42; reports pixels, no calibration needed |
+| Drawer | GPIO21 held as an input with its pull-down, never driven | none | none (IO21 is its backlight) | none |
+| Rendering | two partial buffers of 480 × 32 pixels (60 KiB) | the same | two of 320 × 32 pixels | two of 1024 × 32 pixels, copied into the frame in PSRAM; the basket's lines beside the keys |
 
 `main/board.h` refuses to build a profile that puts two signals on one pin, or a flash size other than 4 MB
-(the partition table is laid out for it).
+(the partition table is laid out for it); the CrowPanel P4 builds with 16 MB and its PSRAM (`partitions_p4.csv`).
+
+The CrowPanel's Wi-Fi is its ESP32-C6, reached through `esp_hosted` over SDIO and `esp_wifi_remote` (the C6 runs
+Elecrow's hosted firmware). The pins of that link differ by board revision: `sdkconfig.defaults.crowpanel-p4` is for
+V1.2/V1.3 and names the lines to change for V1.0/V1.1. A board V2.0 (P4 chip revision v3) is not covered yet. The
+readable pairing code keeps the profile in two bits: this is its fourth and last value, so a fifth board widens the
+code first.
 
 **Keep a cash drawer and its relay physically disconnected.** A pull-down on an input cannot set the state of an
 unknown external circuit; the drawer's pinout, drive stage and pulse are not yet measured (E10, #4461).
@@ -60,7 +66,8 @@ stuck past the watchdog restarts the board with its backtrace on the serial line
 
 ## Build, test and flash
 
-ESP-IDF **v5.3.1** and the components in `dependencies.lock` (LVGL 8.3.11).
+ESP-IDF **v5.3.1** and the components in `dependencies.lock` (LVGL 8.3.11) for the three ESP32 boards; ESP-IDF
+**v5.5.6** and `dependencies.lock.esp32p4` for the CrowPanel P4.
 
 ```bash
 . ~/esp/esp-idf/export.sh
@@ -70,6 +77,9 @@ idf.py -B build-ideaspark -D SDKCONFIG=sdkconfig.ideaspark \
   -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.ideaspark" build
 idf.py -B build-e32r28t -D SDKCONFIG=sdkconfig.e32r28t \
   -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.e32r28t" build   # E32R28T (2.8 in)
+# CrowPanel P4 (10.1 in), with ESP-IDF v5.5.6's export.sh:
+idf.py -B build-crowpanel-p4 -D SDKCONFIG=sdkconfig.crowpanel-p4 \
+  -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.crowpanel-p4" set-target esp32p4 build
 bash test/host/run.sh       # payment, board, pairing code, calibration, server address and text rules on the host
 bash test/host/run_ui.sh    # the screens in five languages (needs the LVGL of one build above)
 python3 ../../tools/build_till_strings.py --check       # the board's texts (l10n/till_*.json) are generated
@@ -79,8 +89,9 @@ python3 ../../tools/till_provision.py --port <port> --role till --anon <the proj
 ```
 
 The firmware version shown in the pairing code is ESP-IDF's: `git describe` of the source, with `-dirty` when the
-tree had changes. The CI workflow `.github/workflows/till-firmware.yml` runs the host tests, builds both images and
-keeps them as an artifact for 30 days.
+tree had changes. The CI workflow `.github/workflows/till-firmware.yml` runs the host tests, builds the three ESP32
+images and, in a job of its own on the P4's ESP-IDF, the CrowPanel image, and keeps them as artifacts for 30 days.
+`tools/till_flash.py` reads the image's chip from its build and passes it to esptool.
 
 ## Licences
 

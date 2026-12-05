@@ -5,7 +5,7 @@ is refused, an unknown board is flashed only once its profile is named, and the 
 import os, sys, tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from till_flash import decide, image_profile  # noqa: E402
+from till_flash import decide, image_chip, image_profile  # noqa: E402
 
 E40, E28, IDEA = "lcdwiki_e32r40t_v1", "lcdwiki_e32r28t_v1", "ideaspark_st7789_v1"
 A, B = "d4:e9:f4:08:44:24", "b4:a6:4a:a3:70:20"
@@ -41,6 +41,14 @@ with tempfile.TemporaryDirectory() as d:
     with open(os.path.join(d, "config", "sdkconfig.h"), "w") as f:
         f.write("#define CONFIG_FOO 1\n")
     check(image_profile(d) is None, "a build that names no board has no profile")
+    check(image_chip(d) == "esp32", "a build that names no target is an ESP32's")
+    # #4675 -- the CrowPanel P4: its profile and its chip are read from its build, and esptool is told the chip
+    with open(os.path.join(d, "config", "sdkconfig.h"), "w") as f:
+        f.write('#define CONFIG_IDF_TARGET "esp32p4"\n#define CONFIG_DESKILO_BOARD_CROWPANEL_P4 1\n')
+    check(image_profile(d) == "elecrow_p4_101_v1", "the CrowPanel P4's profile is read from its build")
+    check(image_chip(d) == "esp32p4", "and its chip, esp32p4")
+    p4 = {"aa:bb:cc:dd:ee:11": "elecrow_p4_101_v1"}
+    check(not decide("aa:bb:cc:dd:ee:11", E40, p4)[0], "a registered CrowPanel refuses an ESP32 board's image")
 
 print("till_flash: %d failed" % fails)
 sys.exit(1 if fails else 0)

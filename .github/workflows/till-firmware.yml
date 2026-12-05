@@ -34,6 +34,10 @@ concurrency:
 env:
   IDF_TAG: v5.3.1
   IDF_COMMIT: c8fc5f643b7a7b0d3b182d3df610844e3dc9bd74
+  # #4675 -- the ESP32-P4 board (MIPI-DSI panel, Wi-Fi through its ESP32-C6) builds on its own pinned ESP-IDF: Elecrow's
+  # board support needs v5.4.2 or later, and the three ESP32 boards stay on v5.3.1
+  IDF_P4_TAG: v5.5.6
+  IDF_P4_COMMIT: 880a203ae603d08a94d06aa01e0d6761958e5e9e
 
 jobs:
   firmware:
@@ -103,3 +107,53 @@ jobs:
             firmware/till/build-e32r28t/deskilo_till.elf
             firmware/till/build-e32r28t/size-report.txt
             firmware/till/third_party/
+
+  # #4675 -- the Elecrow CrowPanel Advance 10.1 in (ESP32-P4): its image on the P4's own pinned ESP-IDF. Its components are
+  # locked in dependencies.lock.esp32p4, solved on that ESP-IDF; a run without the file writes it and keeps it with the
+  # image, to be committed.
+  crowpanel-p4:
+    name: till · firmware · CrowPanel P4
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install the P4's pinned ESP-IDF
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --branch "$IDF_P4_TAG" --recursive --shallow-submodules https://github.com/espressif/esp-idf.git "$RUNNER_TEMP/esp-idf"
+          test "$(git -C "$RUNNER_TEMP/esp-idf" rev-parse HEAD)" = "$IDF_P4_COMMIT"
+          IDF_TOOLS_PATH="$RUNNER_TEMP/idf-tools" "$RUNNER_TEMP/esp-idf/install.sh" esp32p4
+      - name: Build the CrowPanel P4 image
+        run: |
+          set -euo pipefail
+          export IDF_TOOLS_PATH="$RUNNER_TEMP/idf-tools"
+          . "$RUNNER_TEMP/esp-idf/export.sh"
+          cd firmware/till
+          locked=$([ -f dependencies.lock.esp32p4 ] && echo yes || echo no)
+          idf.py -B build-crowpanel-p4 -D SDKCONFIG=sdkconfig.crowpanel-p4 \
+            -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.crowpanel-p4" set-target esp32p4 build
+          idf.py -B build-crowpanel-p4 -D SDKCONFIG=sdkconfig.crowpanel-p4 \
+            size > build-crowpanel-p4/size-report.txt
+          grep -q '^#define CONFIG_DESKILO_BOARD_CROWPANEL_P4 1$' build-crowpanel-p4/config/sdkconfig.h
+          find . -maxdepth 2 -name 'dependencies.lock*' -newer main/idf_component.yml -print
+          cp dependencies.lock.esp32p4 build-crowpanel-p4/
+          git diff --exit-code -- dependencies.lock   # the ESP32 boards' lock is not touched by the P4's build
+          if [ "$locked" = yes ]; then git diff --exit-code -- dependencies.lock.esp32p4; fi
+      - name: Keep the image
+        uses: actions/upload-artifact@v4
+        with:
+          name: till-firmware-crowpanel-p4-${{ github.sha }}
+          if-no-files-found: error
+          retention-days: 30
+          path: |
+            firmware/till/build-crowpanel-p4/flasher_args.json
+            firmware/till/build-crowpanel-p4/flash_args
+            firmware/till/build-crowpanel-p4/bootloader/bootloader.bin
+            firmware/till/build-crowpanel-p4/partition_table/partition-table.bin
+            firmware/till/build-crowpanel-p4/ota_data_initial.bin
+            firmware/till/build-crowpanel-p4/deskilo_till.bin
+            firmware/till/build-crowpanel-p4/deskilo_till.elf
+            firmware/till/build-crowpanel-p4/size-report.txt
+            firmware/till/build-crowpanel-p4/dependencies.lock.esp32p4
