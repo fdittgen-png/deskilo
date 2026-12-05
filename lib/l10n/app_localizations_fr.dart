@@ -35064,6 +35064,116 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get sessionBookingBook => 'Réserver';
+
+  @override
+  String get sessionBookingBooked => 'Votre place est réservée.';
+
+  @override
+  String get sessionBookingCancel => 'Annuler la réservation';
+
+  @override
+  String get sessionBookingCancelled => 'Annulé à temps.';
+
+  @override
+  String get sessionBookingCancelledLate => 'Annulé tardivement.';
+
+  @override
+  String get sessionBookingFailed => 'Cela n\'a pas fonctionné. Réessayez.';
+
+  @override
+  String sessionBookingFull(int waiting) {
+    String _temp0 = intl.Intl.pluralLogic(
+      waiting,
+      locale: localeName,
+      other: 'Complet · $waiting en attente',
+      one: 'Complet · $waiting en attente',
+      zero: 'Complet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sessionBookingHeldForYou(String time) {
+    return 'Une place vous est réservée jusqu\'à $time';
+  }
+
+  @override
+  String get sessionBookingJoinList => 'Liste d\'attente';
+
+  @override
+  String sessionBookingJoined(int position) {
+    String _temp0 = intl.Intl.pluralLogic(
+      position,
+      locale: localeName,
+      other:
+          'Vous êtes sur la liste d\'attente, numéro $position. Vous serez prévenu si une place se libère.',
+      one:
+          'Vous êtes sur la liste d\'attente, numéro $position. Vous serez prévenu si une place se libère.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionBookingKeep => 'Garder ma place';
+
+  @override
+  String get sessionBookingLateBody =>
+      'Le délai d\'annulation est dépassé. Selon la règle de l\'entreprise, la séance utilisée par cette réservation peut rester décomptée.';
+
+  @override
+  String get sessionBookingLateTitle => 'Annuler si tard ?';
+
+  @override
+  String get sessionBookingLeaveList => 'Quitter la liste';
+
+  @override
+  String get sessionBookingLost =>
+      'La réponse n\'est pas arrivée. Renvoyer est sans risque : rien n\'est réservé deux fois.';
+
+  @override
+  String get sessionBookingNone =>
+      'Aucun cours n\'est prévu dans les deux prochaines semaines.';
+
+  @override
+  String sessionBookingPlacesLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count places restantes',
+      one: '$count place restante',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionBookingSendAgain => 'Renvoyer';
+
+  @override
+  String get sessionBookingSubtitle =>
+      'Les cours des deux prochaines semaines. Réservez une place, inscrivez-vous sur la liste d\'attente d\'un cours complet, ou annulez.';
+
+  @override
+  String get sessionBookingTakePlace => 'Prendre la place';
+
+  @override
+  String get sessionBookingTitle => 'Cours';
+
+  @override
+  String sessionBookingWaitingAt(int position) {
+    String _temp0 = intl.Intl.pluralLogic(
+      position,
+      locale: localeName,
+      other: 'Sur la liste d\'attente, numéro $position',
+      one: 'Sur la liste d\'attente, numéro $position',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionBookingYouAreIn => 'Vous avez une place';
+
+  @override
   String get sessionHoursAdd => 'Ajouter des horaires';
 
   @override

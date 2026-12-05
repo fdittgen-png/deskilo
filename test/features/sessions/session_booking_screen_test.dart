@@ -1,0 +1,142 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #3632 (studio S3) -- Classes: the next two weeks with their places; a place is booked, a full class's waiting list is
+// joined, a booking is cancelled in time, a late cancellation is asked first, a refusal is said in words, and the page
+// fits a phone.
+import 'dart:async';
+
+import 'package:deskilo/app/app.dart';
+import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/demo/data/demo_sessions.dart';
+import 'package:deskilo/core/navigation/routes.dart';
+import 'package:deskilo/core/time/clock.dart';
+import 'package:deskilo/features/sessions/domain/session_booking.dart';
+import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
+import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
+
+import '../../helpers/mock_providers.dart';
+
+Future<DemoSessionBooking> _pump(WidgetTester tester, {Size size = const Size(800, 1400), _Moving? clock}) async {
+  tester.view.physicalSize = size;
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+  final at = clock ?? _Moving(kTestNow);
+  final book = DemoSessionBooking(at.now);
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [
+        ...standardTestOverrides(sessionBooking: book, clock: at),
+        enabledFeaturesSyncProvider.overrideWithValue(WorkspaceFeature.values.toSet()),
+      ],
+      child: const DeskiloApp(),
+    ),
+  );
+  await tester.pumpAndSettle();
+  unawaited(GoRouter.of(tester.element(find.byType(Scaffold).first)).push(Routes.sessionBooking));
+  await tester.pumpAndSettle();
+  return book;
+}
+
+Finder _key(String k) => find.byKey(ValueKey(k));
+
+Future<void> _tap(WidgetTester tester, Finder finder) async {
+  await tester.scrollUntilVisible(finder, 200, scrollable: find.byType(Scrollable).first);
+  await tester.pumpAndSettle();
+  await tester.tap(finder);
+  await tester.pumpAndSettle();
+}
+
+void main() {
+  for (final size in const [Size(800, 1400), Size(390, 844)]) {
+    testWidgets('at ${size.width.toInt()}: a place is booked, and a full class takes the person on its list', (tester) async {
+      final book = await _pump(tester, size: size);
+      expect(find.text('Classes'), findsWidgets);
+      await _tap(tester, _key('session-book-demo-session-yoga-3'));
+      expect(find.text('Your place is booked.'), findsOneWidget);
+      expect(_key('session-cancel-demo-session-yoga-3'), findsOneWidget);
+      await _tap(tester, _key('session-book-demo-session-pilates-6'));
+      // the tile says it (the notice waits behind the booking's)
+      expect(find.descendant(of: _key('session-demo-session-pilates-6'), matching: find.textContaining('On the waiting list, number')), findsOneWidget);
+      expect(_key('session-cancel-demo-session-pilates-6'), findsOneWidget);
+      final all = await book.upcoming('ws-1', from: kTestNow, to: kTestNow.add(const Duration(days: 14)));
+      expect(all.firstWhere((s) => s.id == 'demo-session-pilates-6').waiting, greaterThan(0));
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  testWidgets('a booking cancelled in time is said so; one after its deadline is asked first and marked late', (tester) async {
+    await _pump(tester);
+    // yoga-2 is booked for every Demo person; it starts in two days, so it is cancelled in time
+    await _tap(tester, _key('session-cancel-demo-session-yoga-2'));
+    expect(find.text('Cancelled in time.'), findsOneWidget);
+  });
+
+  testWidgets('a late cancellation asks first, and keeping the place cancels nothing', (tester) async {
+    final clock = _Moving(kTestNow);
+    final book = await _pump(tester, clock: clock);
+    await _tap(tester, _key('session-book-demo-session-yoga-1'));
+    // eleven hours before yoga-1 starts: past its twelve-hour deadline
+    final yoga = (await book.upcoming('ws-1', from: kTestNow, to: kTestNow.add(const Duration(days: 2))))
+        .firstWhere((s) => s.id == 'demo-session-yoga-1');
+    clock.at = yoga.startsAt.subtract(const Duration(hours: 11));
+    await _tap(tester, _key('session-cancel-demo-session-yoga-1'));
+    expect(find.text('Cancel this late?'), findsOneWidget);
+    await tester.tap(find.text('Keep my place'));
+    await tester.pumpAndSettle();
+    expect(_key('session-cancel-demo-session-yoga-1'), findsOneWidget);
+    await _tap(tester, _key('session-cancel-demo-session-yoga-1'));
+    await tester.tap(_key('session-cancel-late'));
+    await tester.pumpAndSettle();
+    // the notice waits behind the booking's: the tile and the book say it
+    expect(_key('session-book-demo-session-yoga-1'), findsOneWidget);
+    final me = ProviderScope.containerOf(tester.element(find.byType(Scaffold).last)).read(myMemberProvider).value!.id;
+    final mine = await book.bookingsOf('ws-1', me);
+    final cancelled = mine.where((b) => b.sessionId == 'demo-session-yoga-1' && b.state == SessionBookingState.cancelled);
+    expect(cancelled.where((b) => b.cancelledLate), hasLength(2), reason: 'the seeded late one, and this one');
+  });
+
+  testWidgets('a refusal is said in words', (tester) async {
+    tester.view.physicalSize = const Size(800, 1400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          ...standardTestOverrides(sessionBooking: _Closing(() => kTestNow)),
+          enabledFeaturesSyncProvider.overrideWithValue(WorkspaceFeature.values.toSet()),
+        ],
+        child: const DeskiloApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+    unawaited(GoRouter.of(tester.element(find.byType(Scaffold).first)).push(Routes.sessionBooking));
+    await tester.pumpAndSettle();
+    await _tap(tester, _key('session-book-demo-session-yoga-3'));
+    expect(find.text('Booking this session is closed: it starts too soon.'), findsOneWidget);
+    expect(_key('session-book-demo-session-yoga-3'), findsOneWidget, reason: 'nothing was booked');
+  });
+}
+
+/// The Demo's book, where every booking is closed: the server's refusal as it raises it.
+class _Closing extends DemoSessionBooking {
+  _Closing(super.now);
+
+  @override
+  Future<SessionBookingAnswer> book(String w, {required String requestId, required String sessionId, required String memberId}) =>
+      Future.error(const PostgrestException(message: 'refused', code: DkCode.dko08, details: '{"reason": "closed"}'));
+}
+
+/// The time of the page and of the Demo's book, moved by the test.
+class _Moving implements Clock {
+  _Moving(this.at);
+
+  DateTime at;
+
+  @override
+  DateTime now() => at;
+}

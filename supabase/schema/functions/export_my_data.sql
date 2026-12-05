@@ -13,8 +13,9 @@ begin
   -- #3278: a workspace may turn direct access off; its controllers never are.
   if not coalesce((public.setting_value(p_workspace_id, 'privacy.member_self_service') #>> '{}')::boolean, true)
      and not public.rights_controller(p_workspace_id) then
-    raise exception 'privacy_self_service_off: file a rights request instead'
-      using errcode = '42501';
+    -- DKZ01, the privacy family's first code: the sentence stays for an app that reads it (#3632)
+    perform public.refuse('DKZ01', '{"reason": "privacy_self_service_off"}'::jsonb,
+      'privacy_self_service_off: file a rights request instead');
   end if;
   -- #3858: their dated plan changes and the terms of their invoiced periods
   return jsonb_build_object('term_changes',
@@ -112,7 +113,6 @@ begin
                   and public.booking_event_visible(e.workspace_id, e.reservation_id)),
     'access_log', (select coalesce(jsonb_agg(to_jsonb(a)), '[]') from public.data_access_log a
                     where a.subject_member_id = v_me.id),
-    -- #1238 — the six added.
     'price_negotiations', (select coalesce(jsonb_agg(to_jsonb(n)), '[]')
                             from public.price_negotiations n
                             where n.member_id = v_me.id),
@@ -128,8 +128,6 @@ begin
     'decisions_i_made', (select coalesce(jsonb_agg(to_jsonb(d)), '[]')
                           from public.event_decisions d
                           where d.member_id = v_me.id),
-    -- The FACT of a credential, never the credential. A hash in an
-    -- export is a hash on somebody's laptop.
     'badges', (select coalesce(jsonb_agg(jsonb_build_object(
                         'id', b.id,
                         'kind', b.kind,
@@ -138,7 +136,6 @@ begin
                         'revoked_at', b.revoked_at)), '[]')
                 from public.member_badges b
                 where b.member_id = v_me.id),
-    -- #1279 — the carnets bought or given to them, and what they spent.
     'member_credits', (select coalesce(jsonb_agg(to_jsonb(c)), '[]')
                         from public.member_credits c
                         where c.member_id = v_me.id),
@@ -146,6 +143,17 @@ begin
                             from public.member_credit_uses u
                             join public.member_credits c on c.id = u.credit_id
                             where c.member_id = v_me.id)
+  ) || jsonb_build_object(
+    -- #3632 -- the sessions they booked, the courses they are enrolled in, and what they were told about them.
+    'session_bookings', (select coalesce(jsonb_agg(to_jsonb(b)), '[]'::jsonb)
+                           from public.session_bookings b
+                          where b.workspace_id = p_workspace_id and b.member_id = v_me.id),
+    'session_enrolments', (select coalesce(jsonb_agg(to_jsonb(e)), '[]'::jsonb)
+                             from public.session_enrolments e
+                            where e.workspace_id = p_workspace_id and e.member_id = v_me.id),
+    'session_notices', (select coalesce(jsonb_agg(to_jsonb(n)), '[]'::jsonb)
+                          from public.session_notices n
+                         where n.workspace_id = p_workspace_id and n.member_id = v_me.id)
   ) || jsonb_build_object(
     'tax_exemption_certificates', (select coalesce(jsonb_agg(to_jsonb(c)), '[]'::jsonb)
                                      from public.tax_exemption_certificates c

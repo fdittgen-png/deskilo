@@ -20745,6 +20745,123 @@
   "servicesTitle": "Leistungen",
   "servicesUsualCapacity": "Übliche Teilnehmerzahl",
   "servicesUsualCapacityRange": "Eine Teilnehmerzahl von 1 bis {max}.",
+  "sessionBookingBook": "Buchen",
+  "@sessionBookingBook": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingBooked": "Ihr Platz ist gebucht.",
+  "@sessionBookingBooked": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingCancel": "Buchung stornieren",
+  "@sessionBookingCancel": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingCancelled": "Rechtzeitig storniert.",
+  "@sessionBookingCancelled": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingCancelledLate": "Verspätet storniert.",
+  "@sessionBookingCancelledLate": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingFailed": "Das hat nicht geklappt. Versuchen Sie es erneut.",
+  "@sessionBookingFailed": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingFull": "{waiting, plural, =0{Voll} one{Voll · {waiting} wartet} other{Voll · {waiting} warten}}",
+  "@sessionBookingFull": {
+    "description": "#3632 the booking page",
+    "placeholders": {
+      "waiting": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionBookingHeldForYou": "Ein Platz ist für Sie bis {time} reserviert",
+  "@sessionBookingHeldForYou": {
+    "description": "#3632 the booking page",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionBookingJoinList": "Auf die Warteliste",
+  "@sessionBookingJoinList": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingJoined": "{position, plural, one{Sie stehen auf der Warteliste, Nummer {position}. Sie werden benachrichtigt, wenn ein Platz frei wird.} other{Sie stehen auf der Warteliste, Nummer {position}. Sie werden benachrichtigt, wenn ein Platz frei wird.}}",
+  "@sessionBookingJoined": {
+    "description": "#3632 the booking page",
+    "placeholders": {
+      "position": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionBookingKeep": "Platz behalten",
+  "@sessionBookingKeep": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingLateBody": "Die Frist für eine rechtzeitige Stornierung ist vorbei. Nach der Regel des Unternehmens kann die von dieser Buchung genutzte Sitzung verbraucht bleiben.",
+  "@sessionBookingLateBody": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingLateTitle": "So spät stornieren?",
+  "@sessionBookingLateTitle": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingLeaveList": "Liste verlassen",
+  "@sessionBookingLeaveList": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingLost": "Die Antwort kam nicht an. Erneut senden ist sicher: nichts wird doppelt gebucht.",
+  "@sessionBookingLost": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingNone": "In den nächsten zwei Wochen ist kein Kurs geplant.",
+  "@sessionBookingNone": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingPlacesLeft": "{count, plural, one{{count} Platz frei} other{{count} Plätze frei}}",
+  "@sessionBookingPlacesLeft": {
+    "description": "#3632 the booking page",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionBookingSendAgain": "Erneut senden",
+  "@sessionBookingSendAgain": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingSubtitle": "Die Kurse der nächsten zwei Wochen. Buchen Sie einen Platz, setzen Sie sich auf die Warteliste eines vollen Kurses oder stornieren Sie.",
+  "@sessionBookingSubtitle": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingTakePlace": "Platz nehmen",
+  "@sessionBookingTakePlace": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingTitle": "Kurse",
+  "@sessionBookingTitle": {
+    "description": "#3632 the booking page"
+  },
+  "sessionBookingWaitingAt": "{position, plural, one{Auf der Warteliste, Nummer {position}} other{Auf der Warteliste, Nummer {position}}}",
+  "@sessionBookingWaitingAt": {
+    "description": "#3632 the booking page",
+    "placeholders": {
+      "position": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionBookingYouAreIn": "Sie haben einen Platz",
+  "@sessionBookingYouAreIn": {
+    "description": "#3632 the booking page"
+  },
   "sessionHoursAdd": "Zeiten hinzufügen",
   "sessionHoursDateRequired": "Wählen Sie das Datum.",
   "sessionHoursEndNotAfterStart": "Das Ende liegt nach dem Beginn.",

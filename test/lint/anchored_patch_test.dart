@@ -29,6 +29,10 @@ import 'lint_sources.dart';
 /// `function` re-created after being patched, each verified by hand.
 /// Recorded as `function@recreating-migration`.
 const _reviewed = {
+  // #3632/1080 restates export_my_data from the LIVE dev body (pg_get_functiondef at schema 1077, md5
+  // 79bc879977735a6a2c4066cd0f6fbc72): its logic equals the snapshot's (only comments differ), so every earlier patch is
+  // carried; it adds the three session keys and the privacy refusal's DKZ01 (sentence kept); probed on dev, rolled back.
+  'export_my_data@1080',
   // #4614/1071 restates counter_cash_entry_v1 from the LIVE dev body (pg_get_functiondef at schema 1067, md5
   // 42339a6f0edaa283d05524b18ec7e1f6, equal to its snapshot: 0907's text with 0999's cash reasons carried) and adds only
   // the German TSE check before the insert and a DK code for a malformed request; probed on dev, rolled back.
@@ -383,7 +387,6 @@ const _overPatchCeiling = <String, int>{
   'delete_plan_object': 3,
   'deployable_entities': 7,
   'erase_my_membership': 4,
-  'export_my_data': 27,
   'export_my_personal_data_v1': 3,
   'export_workspace_configuration': 15,
   'import_floor_plan_v3': 3,

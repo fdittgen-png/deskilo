@@ -1,0 +1,164 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #3632 (studio S3) -- what a person books: the sessions to come with their places, their own bookings, the answer of a
+// booking or a cancellation (1078), and the port the app, the kiosk and the Demo answer it through. The server decides
+// every rule; nothing here judges a booking.
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
+import 'package:meta/meta.dart';
+
+/// The state of one booking (1065, 1078). [unknown] answers a state this app does not know.
+enum SessionBookingState {
+  booked('booked'),
+  waiting('waiting'),
+  offered('offered'),
+  held('held'),
+  cancelled('cancelled'),
+  unknown('');
+
+  const SessionBookingState(this.wire);
+
+  final String wire;
+
+  static SessionBookingState of(String? wire) =>
+      values.where((s) => s != unknown && s.wire == wire).firstOrNull ?? unknown;
+
+  /// The booking holds a place (or a place is held for the person).
+  bool get holdsPlace => this == booked || this == held || this == offered;
+}
+
+/// A session to come, as the booking page lists it.
+@immutable
+class BookableSession {
+  const BookableSession({
+    required this.id,
+    required this.serviceName,
+    required this.startsAt,
+    required this.endsAt,
+    required this.capacity,
+    this.taken = 0,
+    this.waiting = 0,
+    this.priced = false,
+    this.courseSeriesId,
+  });
+
+  final String id;
+  final String serviceName;
+  final DateTime startsAt;
+  final DateTime endsAt;
+  final int capacity;
+
+  /// Places held by bookings, and people on the waiting list (`session_places_v1`).
+  final int taken;
+  final int waiting;
+
+  /// A use of a session pass pays for it.
+  final bool priced;
+
+  /// Set when the session belongs to a course, booked whole.
+  final String? courseSeriesId;
+
+  int get placesLeft => capacity - taken < 0 ? 0 : capacity - taken;
+
+  BookableSession withPlaces({required int taken, required int waiting}) => BookableSession(
+    id: id,
+    serviceName: serviceName,
+    startsAt: startsAt,
+    endsAt: endsAt,
+    capacity: capacity,
+    taken: taken,
+    waiting: waiting,
+    priced: priced,
+    courseSeriesId: courseSeriesId,
+  );
+}
+
+/// One booking of the person.
+@immutable
+class MySessionBooking {
+  const MySessionBooking({
+    required this.id,
+    required this.sessionId,
+    required this.state,
+    this.waitingPosition,
+    this.cancelDeadline,
+    this.offeredUntil,
+    this.cancelledLate = false,
+  });
+
+  factory MySessionBooking.fromRow(Map<String, Object?> row) {
+    final r = JsonReader.of(row, context: 'session_bookings');
+    return MySessionBooking(
+      id: r.string('id'),
+      sessionId: r.string('session_id'),
+      state: SessionBookingState.of(r.stringOrNull('state')),
+      waitingPosition: r.intOrNull('waiting_position'),
+      cancelDeadline: r.dateTimeOrNull('cancel_deadline'),
+      offeredUntil: r.dateTimeOrNull('offered_until'),
+      cancelledLate: r.boolOr('cancelled_late', fallback: false),
+    );
+  }
+
+  final String id;
+  final String sessionId;
+  final SessionBookingState state;
+  final int? waitingPosition;
+
+  /// Until when a cancellation is in time, as the rule the booking was made under said.
+  final DateTime? cancelDeadline;
+
+  /// Until when a place held for the person waits for them.
+  final DateTime? offeredUntil;
+  final bool cancelledLate;
+
+  /// A cancellation now is late: what paid stays spent where the rule says so.
+  bool lateAt(DateTime now) => state == SessionBookingState.booked && cancelDeadline != null && now.isAfter(cancelDeadline!);
+}
+
+/// The server's answer to a booking or a cancellation. [replayed] when the same request was answered before.
+@immutable
+class SessionBookingAnswer {
+  const SessionBookingAnswer({
+    required this.bookingId,
+    required this.state,
+    this.waitingPosition,
+    this.late = false,
+    this.replayed = false,
+  });
+
+  factory SessionBookingAnswer.fromJson(Object? json) {
+    final r = JsonReader.of(json, context: 'session_booking_answer');
+    return SessionBookingAnswer(
+      bookingId: r.string('booking_id'),
+      state: SessionBookingState.of(r.stringOrNull('state')),
+      waitingPosition: r.intOrNull('waiting_position'),
+      late: r.boolOr('late', fallback: false),
+      replayed: r.boolOr('replayed', fallback: false),
+    );
+  }
+
+  final String bookingId;
+  final SessionBookingState state;
+  final int? waitingPosition;
+  final bool late;
+  final bool replayed;
+}
+
+/// Where bookings are read and made: the server, or the Demo.
+abstract interface class SessionBookingPort {
+  /// The scheduled sessions of [workspaceId] starting in [from] .. [to], with their places, by start.
+  Future<List<BookableSession>> upcoming(String workspaceId, {required DateTime from, required DateTime to});
+
+  /// The bookings of [memberId] (every state), newest session first.
+  Future<List<MySessionBooking>> bookingsOf(String workspaceId, String memberId);
+
+  /// Books a place for [memberId], or the waiting list where the session is full and keeps one.
+  Future<SessionBookingAnswer> book(
+    String workspaceId, {
+    required String requestId,
+    required String sessionId,
+    required String memberId,
+  });
+
+  /// Cancels [bookingId]; a place it frees goes to the first person waiting.
+  Future<SessionBookingAnswer> cancel(String workspaceId, {required String requestId, required String bookingId});
+}

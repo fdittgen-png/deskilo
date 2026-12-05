@@ -1,0 +1,44 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #3632 -- the Demo holds each state of a booking: booked, waiting, given a place from the list, cancelled in time and
+// cancelled late; a full class takes the next person on its list, and a freed place goes to the first person waiting.
+import 'package:deskilo/core/demo/data/demo_sessions.dart';
+import 'package:deskilo/features/sessions/domain/session_booking.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  final now = DateTime(2026, 12, 4, 10);
+
+  test('a person finds each state once', () async {
+    final demo = DemoSessionBooking(() => now);
+    final mine = await demo.bookingsOf('ws-1', 'm-1');
+    expect(mine.where((b) => b.state == SessionBookingState.booked), hasLength(2), reason: 'booked, and given from the list');
+    expect(mine.where((b) => b.state == SessionBookingState.waiting).single.waitingPosition, 1);
+    final cancelled = mine.where((b) => b.state == SessionBookingState.cancelled);
+    expect(cancelled.where((b) => b.cancelledLate), hasLength(1));
+    expect(cancelled.where((b) => !b.cancelledLate), hasLength(1));
+    expect(await demo.bookingsOf('ws-1', 'm-1'), hasLength(mine.length), reason: 'seeded once');
+  });
+
+  test('the next two weeks of classes; a full one takes the next person on its list', () async {
+    final demo = DemoSessionBooking(() => now);
+    final all = await demo.upcoming('ws-1', from: now, to: now.add(const Duration(days: 14)));
+    expect(all, isNotEmpty);
+    expect(all.map((s) => s.startsAt), orderedEquals([...all.map((s) => s.startsAt)]..sort()));
+    final pilates = all.firstWhere((s) => s.id == 'demo-session-pilates-6');
+    expect(pilates.placesLeft, 0);
+    final answer = await demo.book('ws-1', requestId: 'r1', sessionId: pilates.id, memberId: 'm-2');
+    expect(answer.state, SessionBookingState.waiting);
+    expect(answer.waitingPosition, pilates.waiting + 1);
+  });
+
+  test('cancelling after the deadline is late; before it, in time', () async {
+    final demo = DemoSessionBooking(() => now);
+    final soon = await demo.book('ws-1', requestId: 'r1', sessionId: 'demo-session-yoga-1', memberId: 'm-3');
+    // yoga-1 starts tomorrow at 9:00; the deadline is 12 hours before, so at 10:00 today it is still in time
+    expect((await demo.cancel('ws-1', requestId: 'r2', bookingId: soon.bookingId)).late, isFalse);
+    final later = DemoSessionBooking(() => DateTime(2026, 12, 4, 22));
+    final b = await later.book('ws-1', requestId: 'r1', sessionId: 'demo-session-yoga-1', memberId: 'm-3');
+    expect((await later.cancel('ws-1', requestId: 'r2', bookingId: b.bookingId)).late, isTrue);
+  });
+}
