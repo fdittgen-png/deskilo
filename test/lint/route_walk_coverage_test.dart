@@ -51,6 +51,7 @@ const Map<String, String> _noLayoutOfItsOwn = {
   '/sessions/products': '#3633 products and their sheet; session_products_screen_test, desk width and phone',
   '/sessions/practitioners': '#3630 the practitioners and a sheet; session_resources_screens_test renders them at phone',
   '/sessions/book': '#3632 the classes to book; session_booking_screen_test renders them at phone and desk',
+  '/sessions/held': '#3633 what a person holds; session_holdings_screen_test, desk width and phone',
   '/money/accounting-export-profiles': '#4532 the profiles and a sheet; its widget tests render them at phone and desk',
   '/money/vat-filing-profiles': '#4533 the profiles and a sheet; its widget tests render them at phone and desk',
   '/settings/retention-policies': '#4534 the policies and a sheet; privacy_records_screen_test renders them at phone and desk',

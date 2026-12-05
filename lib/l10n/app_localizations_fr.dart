@@ -35178,6 +35178,77 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sessionBookingYouAreIn => 'Vous avez une place';
 
   @override
+  String sessionHeldEnded(String date) {
+    return 'Terminé le $date';
+  }
+
+  @override
+  String sessionHeldFrozen(String from, String to) {
+    return 'Gelé du $from au $to';
+  }
+
+  @override
+  String sessionHeldLeft(int left, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left séances restantes',
+      one: '1 séance restante',
+    );
+    return '$_temp0 sur $total';
+  }
+
+  @override
+  String get sessionHeldOpenEnd => 'Sans date de fin';
+
+  @override
+  String get sessionHeldOverSection => 'Terminés';
+
+  @override
+  String get sessionHeldPending => 'En attente de son paiement';
+
+  @override
+  String get sessionHeldRevoked => 'Retiré par l\'entreprise';
+
+  @override
+  String sessionHeldUntil(String date) {
+    return 'Valable jusqu\'au $date';
+  }
+
+  @override
+  String sessionHeldUsedThisMonth(int used, int quota) {
+    String _temp0 = intl.Intl.pluralLogic(
+      used,
+      locale: localeName,
+      other: '$used séances',
+      one: '1 séance',
+    );
+    return 'Ce mois-ci : $_temp0 sur $quota';
+  }
+
+  @override
+  String sessionHeldUsedThisWeek(int used, int quota) {
+    String _temp0 = intl.Intl.pluralLogic(
+      used,
+      locale: localeName,
+      other: '$used séances',
+      one: '1 séance',
+    );
+    return 'Cette semaine : $_temp0 sur $quota';
+  }
+
+  @override
+  String get sessionHoldingsEmpty =>
+      'Vous n\'avez ici aucune carte ni aucun abonnement.';
+
+  @override
+  String get sessionHoldingsSubtitle =>
+      'Vos cartes et abonnements dans cette entreprise : ce qu\'il reste et jusqu\'à quand.';
+
+  @override
+  String get sessionHoldingsTitle => 'Mes cartes et abonnements';
+
+  @override
   String get sessionHoursAdd => 'Ajouter des horaires';
 
   @override
@@ -35462,6 +35533,41 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get sessionSaveFailed => 'L\'enregistrement a échoué.';
+
+  @override
+  String sessionSubscriptionCancelledFrom(String date) {
+    return 'Résilié à partir du $date';
+  }
+
+  @override
+  String sessionSubscriptionEndsOn(String date) {
+    return 'Se termine le $date';
+  }
+
+  @override
+  String get sessionSubscriptionHowToChange =>
+      'Pour suspendre ou résilier un abonnement, adressez-vous à l\'entreprise : elle fait le changement, et la facturation le suit.';
+
+  @override
+  String sessionSubscriptionNext(String month) {
+    return 'Prochain mois facturé : $month';
+  }
+
+  @override
+  String get sessionSubscriptionNoNext => 'Aucun autre mois ne sera facturé';
+
+  @override
+  String sessionSubscriptionPausedFrom(String date) {
+    return 'Suspendu à partir du $date';
+  }
+
+  @override
+  String sessionSubscriptionPrice(String price) {
+    return '$price par mois';
+  }
+
+  @override
+  String get sessionSubscriptionsSection => 'Abonnements mensuels';
 
   @override
   String get settingCouldNotSave => 'Le réglage n\'a pas pu être enregistré';

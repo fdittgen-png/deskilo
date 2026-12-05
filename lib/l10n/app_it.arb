@@ -20863,6 +20863,100 @@
   "@sessionBookingYouAreIn": {
     "description": "#3632 the booking page"
   },
+  "sessionHeldEnded": "Terminato il {date}",
+  "@sessionHeldEnded": {
+    "description": "#3633 what I hold",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionHeldFrozen": "Sospeso dal {from} al {to}",
+  "@sessionHeldFrozen": {
+    "description": "#3633 what I hold",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionHeldLeft": "{left, plural, one{Resta 1 lezione} other{Restano {left} lezioni}} su {total}",
+  "@sessionHeldLeft": {
+    "description": "#3633 what I hold",
+    "placeholders": {
+      "left": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionHeldOpenEnd": "Senza data di fine",
+  "@sessionHeldOpenEnd": {
+    "description": "#3633 what I hold"
+  },
+  "sessionHeldOverSection": "Terminati",
+  "@sessionHeldOverSection": {
+    "description": "#3633 what I hold"
+  },
+  "sessionHeldPending": "In attesa del pagamento",
+  "@sessionHeldPending": {
+    "description": "#3633 what I hold"
+  },
+  "sessionHeldRevoked": "Ritirato dall'attività",
+  "@sessionHeldRevoked": {
+    "description": "#3633 what I hold"
+  },
+  "sessionHeldUntil": "Valido fino al {date}",
+  "@sessionHeldUntil": {
+    "description": "#3633 what I hold",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionHeldUsedThisMonth": "Questo mese: {used, plural, one{1 lezione} other{{used} lezioni}} su {quota}",
+  "@sessionHeldUsedThisMonth": {
+    "description": "#3633 what I hold",
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "quota": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionHeldUsedThisWeek": "Questa settimana: {used, plural, one{1 lezione} other{{used} lezioni}} su {quota}",
+  "@sessionHeldUsedThisWeek": {
+    "description": "#3633 what I hold",
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "quota": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionHoldingsEmpty": "Qui non ha nessun carnet né abbonamento.",
+  "@sessionHoldingsEmpty": {
+    "description": "#3633 what I hold"
+  },
+  "sessionHoldingsSubtitle": "I suoi carnet e abbonamenti in questa attività: cosa resta e fino a quando.",
+  "@sessionHoldingsSubtitle": {
+    "description": "#3633 what I hold"
+  },
+  "sessionHoldingsTitle": "I miei carnet e abbonamenti",
+  "@sessionHoldingsTitle": {
+    "description": "#3633 what I hold"
+  },
   "sessionHoursAdd": "Aggiungi orari",
   "sessionHoursDateRequired": "Scegli la data.",
   "sessionHoursEndNotAfterStart": "La fine viene dopo l'inizio.",
@@ -20935,6 +21029,63 @@
   "sessionRoomsSubtitle": "Le sale in cui si tengono le sessioni, con il loro tipo e il numero di persone che accolgono.",
   "sessionRoomsTitle": "Sale delle sessioni",
   "sessionSaveFailed": "Non è stato possibile salvare.",
+  "sessionSubscriptionCancelledFrom": "Disdetto dal {date}",
+  "@sessionSubscriptionCancelledFrom": {
+    "description": "#3633 what I hold",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionSubscriptionEndsOn": "Termina il {date}",
+  "@sessionSubscriptionEndsOn": {
+    "description": "#3633 what I hold",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionSubscriptionHowToChange": "Per sospendere o disdire un abbonamento, si rivolga all'attività: fa la modifica, e la fatturazione la segue.",
+  "@sessionSubscriptionHowToChange": {
+    "description": "#3633 what I hold"
+  },
+  "sessionSubscriptionNext": "Prossimo mese fatturato: {month}",
+  "@sessionSubscriptionNext": {
+    "description": "#3633 what I hold",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionSubscriptionNoNext": "Nessun altro mese sarà fatturato",
+  "@sessionSubscriptionNoNext": {
+    "description": "#3633 what I hold"
+  },
+  "sessionSubscriptionPausedFrom": "Sospeso dal {date}",
+  "@sessionSubscriptionPausedFrom": {
+    "description": "#3633 what I hold",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionSubscriptionPrice": "{price} al mese",
+  "@sessionSubscriptionPrice": {
+    "description": "#3633 what I hold",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionSubscriptionsSection": "Abbonamenti mensili",
+  "@sessionSubscriptionsSection": {
+    "description": "#3633 what I hold"
+  },
   "settingCouldNotSave": "Impossibile salvare l'impostazione",
   "@settingCouldNotSave": {
     "description": "#2484 settings: Snackbar."

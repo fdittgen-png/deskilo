@@ -4710,6 +4710,26 @@ Reserva una plaza en las clases de las próximas dos semanas, se apunta a la lis
 - Si la respuesta no llega, **Enviar de nuevo** es seguro: nada se reserva dos veces.
 - Un curso se reserva entero: todas sus sesiones, o ninguna.
 
+<!-- anchor: user.sessions.held -->
+### Mis bonos y abonos
+
+**Público:** Miembro · Administrador/a · Propietario
+
+Sus bonos, clases de prueba, sesiones sueltas y abonos en el negocio en el que está (#3633): lo que queda y hasta cuándo, y sus abonos mensuales.
+
+**Pasos**
+
+1. Abra **Clases** y toque **Mis bonos y abonos**, o tóquelo en **Mis finanzas**.
+2. Cada bono muestra las sesiones que quedan de las vendidas y el día hasta el que es válido; un abono con cupo muestra las sesiones usadas esta semana o este mes.
+3. En **Abonos mensuales**, cada uno muestra su precio al mes, el próximo mes facturado y el día en que una pausa, una cancelación o un fin tiene efecto.
+
+**Conviene saber**
+
+- Lo que tiene conserva las condiciones de su venta: un cambio posterior del producto no cambia nada aquí.
+- Un bono vendido y aún no pagado muestra **Pendiente de pago**; paga una sesión una vez liquidado su pago.
+- Las fechas congeladas retrasan el fin de un bono otros tantos días; una sesión en esas fechas no se paga con él.
+- Para pausar o cancelar un abono, diríjase al negocio: hace el cambio, y la facturación lo sigue.
+
 <!-- anchor: user.workspace.settings.privacy-records -->
 ### Registros de privacidad
 

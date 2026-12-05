@@ -45407,6 +45407,100 @@
   "@sessionBookingYouAreIn": {
     "description": "#3632 the booking page"
   },
+  "sessionHeldEnded": "Ended on {date}",
+  "@sessionHeldEnded": {
+    "description": "#3633 what I hold",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionHeldFrozen": "Frozen from {from} to {to}",
+  "@sessionHeldFrozen": {
+    "description": "#3633 what I hold",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionHeldLeft": "{left, plural, one{1 session left} other{{left} sessions left}} of {total}",
+  "@sessionHeldLeft": {
+    "description": "#3633 what I hold",
+    "placeholders": {
+      "left": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionHeldOpenEnd": "No end date",
+  "@sessionHeldOpenEnd": {
+    "description": "#3633 what I hold"
+  },
+  "sessionHeldOverSection": "Over",
+  "@sessionHeldOverSection": {
+    "description": "#3633 what I hold"
+  },
+  "sessionHeldPending": "Waiting for its payment",
+  "@sessionHeldPending": {
+    "description": "#3633 what I hold"
+  },
+  "sessionHeldRevoked": "Withdrawn by the business",
+  "@sessionHeldRevoked": {
+    "description": "#3633 what I hold"
+  },
+  "sessionHeldUntil": "Valid until {date}",
+  "@sessionHeldUntil": {
+    "description": "#3633 what I hold",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionHeldUsedThisMonth": "This month: {used, plural, one{1 session} other{{used} sessions}} of {quota}",
+  "@sessionHeldUsedThisMonth": {
+    "description": "#3633 what I hold",
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "quota": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionHeldUsedThisWeek": "This week: {used, plural, one{1 session} other{{used} sessions}} of {quota}",
+  "@sessionHeldUsedThisWeek": {
+    "description": "#3633 what I hold",
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "quota": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionHoldingsEmpty": "You hold no pass or membership here.",
+  "@sessionHoldingsEmpty": {
+    "description": "#3633 what I hold"
+  },
+  "sessionHoldingsSubtitle": "Your passes and memberships in this business: what is left and until when.",
+  "@sessionHoldingsSubtitle": {
+    "description": "#3633 what I hold"
+  },
+  "sessionHoldingsTitle": "What I hold",
+  "@sessionHoldingsTitle": {
+    "description": "#3633 what I hold"
+  },
   "sessionHoursAdd": "Add hours",
   "@sessionHoursAdd": {
     "description": "#3630 a practitioner's weekly hours and exceptions: sessionHoursAdd"
@@ -45760,6 +45854,63 @@
   "sessionSaveFailed": "It could not be saved.",
   "@sessionSaveFailed": {
     "description": "#3630 the rooms and practitioners editors: sessionSaveFailed"
+  },
+  "sessionSubscriptionCancelledFrom": "Cancelled from {date}",
+  "@sessionSubscriptionCancelledFrom": {
+    "description": "#3633 what I hold",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionSubscriptionEndsOn": "Ends on {date}",
+  "@sessionSubscriptionEndsOn": {
+    "description": "#3633 what I hold",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionSubscriptionHowToChange": "To pause or cancel a subscription, ask the business: it makes the change, and billing follows it.",
+  "@sessionSubscriptionHowToChange": {
+    "description": "#3633 what I hold"
+  },
+  "sessionSubscriptionNext": "Next month billed: {month}",
+  "@sessionSubscriptionNext": {
+    "description": "#3633 what I hold",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionSubscriptionNoNext": "No further month will be billed",
+  "@sessionSubscriptionNoNext": {
+    "description": "#3633 what I hold"
+  },
+  "sessionSubscriptionPausedFrom": "Paused from {date}",
+  "@sessionSubscriptionPausedFrom": {
+    "description": "#3633 what I hold",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionSubscriptionPrice": "{price} a month",
+  "@sessionSubscriptionPrice": {
+    "description": "#3633 what I hold",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionSubscriptionsSection": "Monthly subscriptions",
+  "@sessionSubscriptionsSection": {
+    "description": "#3633 what I hold"
   },
   "settingCouldNotSave": "The setting could not be saved",
   "@settingCouldNotSave": {

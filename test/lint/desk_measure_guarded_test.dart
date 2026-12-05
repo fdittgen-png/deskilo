@@ -33,6 +33,7 @@ const _notGuardedYet = <String, String>{
   '/sessions/products': '#3633 a list and a sheet: session_products_screen_test renders it at desk width and on a phone; joins the guards with the sessions guard (S2)',
   '/sessions/practitioners': '#3630 a list and a sheet: its widget tests render it at phone width, the rooms at desk width; joins the guards with the sessions guard (S2)',
   '/sessions/book': '#3632 a list of classes: session_booking_screen_test renders it at phone and desk widths; joins the guards with the sessions guard (S2)',
+  '/sessions/held': '#3633 a list: session_holdings_screen_test renders it at desk width and on a phone; joins the guards with the sessions guard (S2)',
   '/money/accounting-export-profiles': '#4532 a list and a sheet: its widget tests render it at phone and desk widths',
   '/settings/customer-links': '#4168 a list of requests with their answers: its widget tests render it at 390 and 1440',
   '/settings/retention-policies': '#4534 a list and a sheet: privacy_records_screen_test renders it at phone and desk widths',

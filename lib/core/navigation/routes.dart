@@ -82,6 +82,7 @@ abstract final class Routes {
   static const sessionProducts = '/sessions/products'; // #3633
   // #3632 — the classes of the next two weeks, to book
   static const sessionBooking = '/sessions/book';
+  static const sessionHoldings = '/sessions/held'; // #3633 what a person holds
   /// #4518 -- the roles of a supplier's contacts.
   static const moneySupplierContactRoles = '/money/supplier-contact-roles';
   static const nfcConfig = '/nfc-config';

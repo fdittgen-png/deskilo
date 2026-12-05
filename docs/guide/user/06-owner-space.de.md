@@ -739,6 +739,26 @@ Sie buchen einen Platz in den Kursen der nächsten zwei Wochen, setzen sich auf 
 - Kommt die Antwort nicht an, ist **Erneut senden** sicher: nichts wird doppelt gebucht.
 - Ein Kursblock wird ganz gebucht: alle seine Sitzungen oder keine.
 
+<!-- anchor: user.sessions.held -->
+### Meine Karten und Mitgliedschaften
+
+**Zielgruppe:** Mitglied · Administrator:in · Inhaber
+
+Ihre Karten, Probestunden, Einzelstunden und Mitgliedschaften im Betrieb, in dem Sie sind (#3633): was übrig ist und bis wann, und Ihre monatlichen Abonnements.
+
+**Schritte**
+
+1. Öffnen Sie **Kurse** und tippen Sie auf **Meine Karten und Mitgliedschaften**, oder tippen Sie es in **Meine Finanzen** an.
+2. Jede Karte zeigt die übrigen von den verkauften Einheiten und den Tag, bis zu dem sie gilt; eine Mitgliedschaft mit Kontingent zeigt die in dieser Woche oder diesem Monat genutzten Einheiten.
+3. Unter **Monatliche Abonnements** zeigt jedes seinen Preis pro Monat, den nächsten abgerechneten Monat und den Tag, an dem eine Pause, eine Kündigung oder ein Ende wirkt.
+
+**Gut zu wissen**
+
+- Was Sie haben, behält die Bedingungen seines Verkaufs: eine spätere Änderung des Produkts ändert hier nichts.
+- Eine verkaufte, noch nicht bezahlte Karte zeigt **Wartet auf die Zahlung**; sie bezahlt eine Einheit, sobald ihre Zahlung beglichen ist.
+- Pausierte Tage verschieben das Ende einer Karte um ebenso viele Tage; eine Einheit an diesen Tagen wird nicht von ihr bezahlt.
+- Um ein Abonnement zu pausieren oder zu kündigen, wenden Sie sich an den Betrieb: Er nimmt die Änderung vor, und die Abrechnung folgt ihr.
+
 <!-- anchor: user.workspace.settings.privacy-records -->
 ### Datenschutzverzeichnisse
 

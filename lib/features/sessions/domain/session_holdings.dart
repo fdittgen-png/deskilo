@@ -1,0 +1,281 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #3633 (studio S4, PR 4) -- what a person holds in a business: their passes, trials, single sessions and memberships
+// (`session_entitlements`, 1073) with the sessions left, the dates they are valid and frozen, and the sessions a
+// membership's quota has used in its week or month; and their monthly subscriptions (`session_subscriptions`, 1079) with
+// the months billed and the next one billing will take. Each held thing keeps the product as it was sold (its snapshot),
+// so a later change of the product changes nothing here. A person reads only their own rows (the `_own` policies).
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
+import 'package:meta/meta.dart';
+
+import 'session_products.dart';
+
+/// A calendar date of the business (`date` columns), as a date-only value.
+DateTime _day(String text) {
+  final d = DateTime.parse(text);
+  return DateTime(d.year, d.month, d.day);
+}
+
+DateTime? _dayOrNull(String? text) => text == null ? null : _day(text);
+
+SessionQuotaPeriod? _period(String? wire) => SessionQuotaPeriod.values.where((p) => p.name == wire).firstOrNull;
+
+/// The first day of [day]'s [period]: its Monday (an ISO week, as the server counts it) or the first of its month.
+DateTime quotaPeriodStart(SessionQuotaPeriod period, DateTime day) => switch (period) {
+  SessionQuotaPeriod.week => DateTime(day.year, day.month, day.day - (day.weekday - DateTime.monday)),
+  SessionQuotaPeriod.month => DateTime(day.year, day.month),
+};
+
+/// Where a held thing stands.
+enum HeldState {
+  /// Sold, waiting for its payment to settle.
+  pending,
+  active,
+
+  /// Taken back by the business.
+  revoked;
+
+  static HeldState? of(String wire) => values.where((s) => s.name == wire).firstOrNull;
+}
+
+/// Dates a held thing is frozen: it cannot be used, and its end moved by as many days.
+@immutable
+class HeldFreeze {
+  const HeldFreeze({required this.from, required this.to});
+
+  final DateTime from;
+  final DateTime to;
+
+  bool covers(DateTime day) => !day.isBefore(from) && !day.isAfter(to);
+}
+
+/// One thing a person holds: a pass, a trial, a single session or a membership's month.
+@immutable
+class HeldEntitlement {
+  const HeldEntitlement({
+    required this.id,
+    required this.kind,
+    required this.name,
+    required this.state,
+    required this.validFrom,
+    this.validUntil,
+    this.sessions,
+    this.sessionsLeft,
+    this.quotaPeriod,
+    this.quota,
+    this.freezes = const [],
+    this.usedOn = const [],
+  });
+
+  /// A row of `session_entitlements` with its freezes and the days of its uses still counted; null when its kind or
+  /// state is one this app does not know.
+  static HeldEntitlement? fromRow(
+    Map<String, Object?> row, {
+    List<HeldFreeze> freezes = const [],
+    List<DateTime> usedOn = const [],
+  }) {
+    final r = JsonReader.of(row, context: 'session_entitlements');
+    final product = JsonReader.of(r.objectOrEmpty('product'), context: 'session_entitlements.product');
+    final kind = SessionProductKind.of(product.stringOr('kind'));
+    final state = HeldState.of(r.stringOr('state'));
+    if (kind == null || state == null) return null;
+    return HeldEntitlement(
+      id: r.string('id'),
+      kind: kind,
+      name: product.stringOr('name'),
+      state: state,
+      validFrom: _day(r.string('valid_from')),
+      validUntil: _dayOrNull(r.stringOrNull('valid_until')),
+      sessions: product.intOrNull('sessions'),
+      sessionsLeft: r.intOrNull('sessions_left'),
+      quotaPeriod: _period(product.stringOrNull('quota_period')),
+      quota: product.intOrNull('quota'),
+      freezes: freezes,
+      usedOn: usedOn,
+    );
+  }
+
+  final String id;
+  final SessionProductKind kind;
+
+  /// The product's name when it was sold.
+  final String name;
+  final HeldState state;
+  final DateTime validFrom;
+
+  /// Its last valid day; null: it runs until the business ends it.
+  final DateTime? validUntil;
+
+  /// The sessions it was sold with and those left; null for a membership.
+  final int? sessions;
+  final int? sessionsLeft;
+
+  /// A membership's quota: [quota] sessions per [quotaPeriod]; both null when it is unlimited.
+  final SessionQuotaPeriod? quotaPeriod;
+  final int? quota;
+
+  /// Its freezes, earliest first.
+  final List<HeldFreeze> freezes;
+
+  /// The business days of the sessions it paid for and still counts (a session given back is not one of them).
+  final List<DateTime> usedOn;
+
+  bool endedOn(DateTime today) => validUntil != null && validUntil!.isBefore(today);
+
+  bool get usedUp => kind.counted && sessionsLeft == 0;
+
+  /// Whether it can still pay for a session on or after [today]: active, not ended and not used up.
+  bool currentOn(DateTime today) => state == HeldState.active && !endedOn(today) && !usedUp;
+
+  /// Whether it is still to come or in use: [currentOn], or sold and waiting for its payment.
+  bool heldOn(DateTime today) => currentOn(today) || (state == HeldState.pending && !endedOn(today));
+
+  /// The freeze [today] falls in, if any.
+  HeldFreeze? frozenOn(DateTime today) => freezes.where((f) => f.covers(today)).firstOrNull;
+
+  /// The freezes not over yet on [today].
+  List<HeldFreeze> freezesFrom(DateTime today) => [
+    for (final f in freezes)
+      if (!f.to.isBefore(today)) f,
+  ];
+
+  /// The sessions its quota has counted in [today]'s week or month; null when it has no quota.
+  int? usedInPeriodOf(DateTime today) {
+    final period = quotaPeriod;
+    if (period == null || quota == null) return null;
+    final start = quotaPeriodStart(period, today);
+    return usedOn.where((d) => quotaPeriodStart(period, d) == start).length;
+  }
+}
+
+/// Where a monthly subscription stands.
+enum HeldSubscriptionState {
+  active,
+  paused,
+  cancelled;
+
+  static HeldSubscriptionState? of(String wire) => values.where((s) => s.name == wire).firstOrNull;
+}
+
+/// A month, `YYYY-MM`, as the server names a billed period.
+String billingMonth(DateTime day) => '${day.year.toString().padLeft(4, '0')}-${day.month.toString().padLeft(2, '0')}';
+
+/// One monthly subscription of a person: billed a month at a time by the business.
+@immutable
+class HeldSubscription {
+  const HeldSubscription({
+    required this.id,
+    required this.name,
+    required this.priceMinor,
+    required this.currency,
+    required this.startDate,
+    required this.state,
+    this.endDate,
+    this.stateFrom,
+    this.quotaPeriod,
+    this.quota,
+    this.billed = const {},
+  });
+
+  /// A row of `session_subscriptions` with the months billed (`session_subscription_periods`); null when its state is
+  /// one this app does not know.
+  static HeldSubscription? fromRow(Map<String, Object?> row, {Set<String> billed = const {}}) {
+    final r = JsonReader.of(row, context: 'session_subscriptions');
+    final product = JsonReader.of(r.objectOrEmpty('product'), context: 'session_subscriptions.product');
+    final state = HeldSubscriptionState.of(r.stringOr('state'));
+    if (state == null) return null;
+    return HeldSubscription(
+      id: r.string('id'),
+      name: product.stringOr('name'),
+      priceMinor: product.intOrNull('price_minor') ?? 0,
+      currency: product.stringOr('currency'),
+      startDate: _day(r.string('start_date')),
+      endDate: _dayOrNull(r.stringOrNull('end_date')),
+      state: state,
+      stateFrom: _dayOrNull(r.stringOrNull('state_from')),
+      quotaPeriod: _period(product.stringOrNull('quota_period')),
+      quota: product.intOrNull('quota'),
+      billed: billed,
+    );
+  }
+
+  final String id;
+
+  /// The product's name and monthly price when it was opened.
+  final String name;
+  final int priceMinor;
+  final String currency;
+  final DateTime startDate;
+
+  /// Its last day, once the business set one.
+  final DateTime? endDate;
+  final HeldSubscriptionState state;
+
+  /// The day a pause or a cancellation takes effect; null while it is active.
+  final DateTime? stateFrom;
+  final SessionQuotaPeriod? quotaPeriod;
+  final int? quota;
+
+  /// The months billed (`YYYY-MM`).
+  final Set<String> billed;
+
+  /// Whether billing takes the month starting on [month] (1079's rule): it is not over before the start, not after the
+  /// end, and not on or after a pause or a cancellation.
+  bool _bills(DateTime month) {
+    final last = DateTime(month.year, month.month + 1, 0);
+    if (last.isBefore(startDate)) return false;
+    if (endDate case final end? when month.isAfter(end)) return false;
+    if (state != HeldSubscriptionState.active && stateFrom != null && !stateFrom!.isAfter(month)) return false;
+    return true;
+  }
+
+  /// The first day of the next month billing will take from [today], or null when no month is left to bill (it
+  /// ends, is paused or cancelled first). A month already billed is not taken again.
+  DateTime? nextBilledMonth(DateTime today) {
+    final first = DateTime(today.year, today.month);
+    final from = startDate.isAfter(first) ? DateTime(startDate.year, startDate.month) : first;
+    // a month is billed once; two months ahead is the furthest billing can have run (its advance window)
+    for (var i = 0; i < 3; i++) {
+      final month = DateTime(from.year, from.month + i);
+      if (billed.contains(billingMonth(month))) continue;
+      return _bills(month) ? month : null;
+    }
+    return null;
+  }
+}
+
+/// Everything a person holds in one business.
+@immutable
+class SessionHoldings {
+  const SessionHoldings({this.entitlements = const [], this.subscriptions = const []});
+
+  final List<HeldEntitlement> entitlements;
+  final List<HeldSubscription> subscriptions;
+
+  bool get isEmpty => entitlements.isEmpty && subscriptions.isEmpty;
+
+  /// What is held on [today], the one that ends first first (an open end last).
+  List<HeldEntitlement> heldOn(DateTime today) => [
+    for (final e in entitlements)
+      if (e.heldOn(today)) e,
+  ]..sort(_byEnd);
+
+  /// What is over on [today]: ended, used up or taken back, the latest first.
+  List<HeldEntitlement> overOn(DateTime today) => [
+    for (final e in entitlements)
+      if (!e.heldOn(today)) e,
+  ]..sort((a, b) => _byEnd(b, a));
+
+  static int _byEnd(HeldEntitlement a, HeldEntitlement b) {
+    final (x, y) = (a.validUntil, b.validUntil);
+    if (x == null || y == null) return x == y ? a.validFrom.compareTo(b.validFrom) : (x == null ? 1 : -1);
+    final c = x.compareTo(y);
+    return c != 0 ? c : a.validFrom.compareTo(b.validFrom);
+  }
+}
+
+/// Where a person's holdings are read. The Demo overrides it.
+abstract interface class SessionHoldingsPort {
+  /// What [memberId] holds in [workspaceId].
+  Future<SessionHoldings> holdingsOf(String workspaceId, String memberId);
+}

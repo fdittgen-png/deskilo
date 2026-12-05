@@ -15,6 +15,7 @@ export '../data/in_memory_session_resources.dart' show InMemorySessionResources;
 export '../domain/session_booking.dart';
 export '../domain/session_booking_refusal.dart' show SessionBookingRefusal;
 export 'session_booking_providers.dart' show sessionBookingPortProvider;
+export 'session_holding_providers.dart'; // #3633: what a person holds
 export 'session_product_providers.dart'; // #3633: the products beside the rooms and practitioners
 
 /// The repository of rooms and practitioners. The Demo overrides it.

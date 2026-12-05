@@ -403,6 +403,7 @@ abstract final class HelpAnchor {
   static const sessionBooking = 'user.sessions.booking'; // #3632
   static const sessionPractitionerHours = 'user.sessions.practitioners.hours';
   static const sessionProducts = 'user.sessions.products'; // #3633
+  static const sessionHoldings = 'user.sessions.held'; // #3633
   static const serviceSession = 'user.money.services.session';
 
   /// The free-text address a paper document prints.
