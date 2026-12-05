@@ -60,6 +60,14 @@ enum CalendarKind {
       };
 }
 
+/// Whether the calendar offers [kind]'s chip: the decisions while they are on the timeline (#843), the classes while
+/// the sessions are on (#3636), every other kind always.
+bool calendarKindOffered(CalendarKind kind, {required bool validations, required bool sessions}) => switch (kind) {
+  CalendarKind.validation => validations,
+  CalendarKind.session => sessions,
+  _ => true,
+};
+
 /// #818 — what a marker on a day means at a glance: a booking or a
 /// presence, an alert or a message, money.
 enum CalendarGroup { bookings, activity, money }

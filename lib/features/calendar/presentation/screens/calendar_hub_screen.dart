@@ -115,6 +115,8 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> {
   /// Whose bookings and which kinds the calendar shows.
   void _whose(String? memberId, Set<CalendarKind>? kinds) => setState(() { _memberId = memberId; _kinds = kinds; });
 
+  bool _on(WorkspaceFeature f) => ref.watch(enabledFeaturesSyncProvider).contains(f);
+
   bool get _viewsOn => ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.calendarViews);
 
   /// #843 — decisions on the timeline. Off, the chip is gone and the query never asks for the kind, so the server sends none.
@@ -257,8 +259,7 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> {
         }
         // Alerts live in this calendar now: show them here.
         setState(() => _alerts = true);
-      // #3636 — a class: the timetable for who runs it, the classes to book for whoever booked it.
-      case SessionLink(:final staff):
+      case SessionLink(:final staff): // #3636 the timetable for who runs the class, else the classes
         unawaited(context.push(staff ? Routes.sessionTimetable : Routes.sessionBooking));
       case LedgerLink(:final period):
         // #720 — a payment lands on the Payments face of that month.
@@ -315,9 +316,7 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> {
       // either.
       offered: [
         for (final kind in CalendarKind.values)
-          if ((kind != CalendarKind.validation || _validationsOn) &&
-              (kind != CalendarKind.session || ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.sessions)))
-            kind,
+          if (calendarKindOffered(kind, validations: _validationsOn, sessions: _on(WorkspaceFeature.sessions))) kind,
       ],
       onKinds: (next) {
         final change = calendarKindChange(_kinds, next); // #1881 B

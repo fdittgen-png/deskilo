@@ -234,9 +234,8 @@ class DemoFixture implements DemoSpaceParts {
     seedDemoConversations(workspaces, today);
     seedDemoNegotiations(money, today);
     seedDemoVatDeclarations(money, today);
-    seedDemoCalendar(calendar,
-        reservations: reservations, money: money, events: events,
-        sessions: () => demoSessionCalendar(money, actor.memberId)); // #3636
+    seedDemoCalendar(calendar, reservations: reservations, money: money, events: events,
+        sessions: () => demoSessionCalendar(money, actor.memberId)); // #3636 the persona's classes
     wireDecisionEffects(events,
         reservations: reservations, workspaces: workspaces, money: money, now: () => today);
     // #2327 — the processes that reach beyond the space: its twin, the
