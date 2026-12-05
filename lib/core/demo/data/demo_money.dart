@@ -75,6 +75,15 @@ const demoStudioClass = ServiceItem(
   ),
 );
 
+/// #4578 -- the studio's passes as the till sells them: a catalogue item each, priced as the pass (demo_session_seed.dart
+/// names them as the products' till items), added with the class.
+const demoStudioPassTenId = 'demo-service-pass-ten';
+const demoStudioPassTrialId = 'demo-service-pass-trial';
+const demoStudioPasses = [
+  ServiceItem(id: demoStudioPassTenId, workspaceId: 'ws-1', name: 'Carte 10 cours', priceCents: 12000, active: true),
+  ServiceItem(id: demoStudioPassTrialId, workspaceId: 'ws-1', name: "Cours d'essai", priceCents: 1500, active: true),
+];
+
 /// #4569 -- the Demo's in-memory money: the store every money port adapter reads and writes, and the adapters
 /// themselves; recorded payments are captured for assertions (they only become ledger credits after confirmation).
 class DemoMoney with DemoClaimsStore {

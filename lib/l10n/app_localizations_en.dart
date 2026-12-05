@@ -31721,12 +31721,20 @@ class AppLocalizationsEn extends AppLocalizations {
       'A session product is sold in the business\'s currency.';
 
   @override
+  String get refusalSessionSaleHolder =>
+      'A pass is sold to the person who will hold it: choose the customer first.';
+
+  @override
   String get refusalSessionSaleReason =>
       'Say why: a sale on credit or a grant needs a reason.';
 
   @override
   String get refusalSessionSaleRefused =>
       'This session product cannot be sold or granted here.';
+
+  @override
+  String get refusalSessionSaleWhole =>
+      'A pass is sold whole: one or more, never a part of one.';
 
   @override
   String get refusalSessionServiceNotOffered =>

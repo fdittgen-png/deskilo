@@ -3497,6 +3497,8 @@ Ogni elemento si trova sulla griglia della larghezza scelta sopra. Tenga premuto
 
 Alla cassa questi elementi seguono la vendita. **Totale e resto** mostra il totale da pagare e, una volta pagata la vendita in contanti, il resto. Il carrello mostra quante righe ha la vendita e il loro importo; le righe si modificano nel carrello accanto ai tasti. **Banconote suggerite** propone le banconote che un cliente può dare: ne tocchi una e la vendita viene pagata in contanti con quella, e la cassa indica il resto. Il campo di scansione occupa il suo elemento; una disposizione senza di esso mantiene il campo di scansione sopra i tasti.
 
+**Abbonamenti dello studio** mostra un tasto per ogni carnet, lezione di prova o lezione singola che l'attività vende in cassa, quando la funzione **Carnet di sessioni** è attiva. Un prodotto compare solo quando indica l'articolo con cui è **Venduto in cassa come** (Dati anagrafici › Carnet e abbonamenti). Un tocco lo aggiunge come un articolo; scelga prima il cliente, perché il carnet diventa suo quando la vendita è pagata.
+
 #### Anteprima
 
 L'anteprima mostra la pagina alla larghezza scelta come la cassa la dispone, con le proporzioni della cassa, e non reagisce a nessun tocco. Su uno schermo largo sta accanto alla griglia; su un telefono, **Mostra l'anteprima** la apre sotto la griglia.

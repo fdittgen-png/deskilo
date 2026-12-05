@@ -31,6 +31,7 @@ import '../../domain/till_layout_templates.dart';
 import '../../providers/money_providers.dart' show servicesProvider;
 import '../../providers/till_drawer_providers.dart';
 import '../../providers/till_layout_providers.dart';
+import '../../providers/till_providers.dart' show tillPassesOfferedProvider;
 import 'till_layout_canvas.dart';
 import 'till_layout_editing.dart';
 import 'till_layout_preview.dart';
@@ -83,7 +84,8 @@ class _TillLayoutScreenState extends ConsumerState<TillLayoutScreen> {
   Future<void> _add() async {
     final grid = _edit.grid;
     if (grid == null) return;
-    final picked = await showTillWidgetPicker(context, _items, pages: [for (final p in _edit.layout!.pages) p.name]);
+    final picked = await showTillWidgetPicker(context, _items,
+        pages: [for (final p in _edit.layout!.pages) p.name], passes: ref.read(tillPassesOfferedProvider));
     if (picked == null || !mounted) return;
     final added = addCell(grid, picked.kind, params: picked.params);
     if (added == null) {

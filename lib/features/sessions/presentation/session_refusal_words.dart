@@ -21,6 +21,8 @@ String? _sessionWords(AppLocalizations l10n, String code, String? details) => sw
   DkCode.dko07 => switch (_reasonOf(details)) {
     _saleCurrency => l10n.refusalSessionSaleCurrency,
     _creditReason || _grantReason => l10n.refusalSessionSaleReason,
+    _holderRequired => l10n.refusalSessionSaleHolder,   // #4578: a pass rung up at the till without a customer
+    _wholeUnits => l10n.refusalSessionSaleWhole,
     _ => l10n.refusalSessionSaleRefused,
   },
   DkCode.dko04 => switch (_reasonOf(details)) {
@@ -84,6 +86,9 @@ const _freezeInThePast = 'in_the_past';
 const _saleCurrency = 'currency';
 const _creditReason = 'credit_reason';
 const _grantReason = 'grant_reason';
+// #4578 -- the counter's (1077)
+const _holderRequired = 'holder_required';
+const _wholeUnits = 'whole_units';
 // and those 1074 raises
 const _appointmentNotTimetabled = 'appointment_not_timetabled';
 const _courseSeriesRequired = 'course_series_required';

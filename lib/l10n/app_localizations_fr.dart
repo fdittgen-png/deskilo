@@ -32083,12 +32083,20 @@ class AppLocalizationsFr extends AppLocalizations {
       'Un produit de séances se vend dans la devise de l\'entreprise.';
 
   @override
+  String get refusalSessionSaleHolder =>
+      'Une carte se vend à la personne qui l\'utilisera : choisissez d\'abord le client.';
+
+  @override
   String get refusalSessionSaleReason =>
       'Indiquez pourquoi : une vente à crédit ou une attribution a besoin d\'un motif.';
 
   @override
   String get refusalSessionSaleRefused =>
       'Ce produit de séances ne peut pas être vendu ou attribué ici.';
+
+  @override
+  String get refusalSessionSaleWhole =>
+      'Une carte se vend entière : une ou plusieurs, jamais une fraction.';
 
   @override
   String get refusalSessionServiceNotOffered =>

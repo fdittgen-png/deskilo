@@ -31955,12 +31955,20 @@ class AppLocalizationsEs extends AppLocalizations {
       'Un producto de sesiones se vende en la moneda del negocio.';
 
   @override
+  String get refusalSessionSaleHolder =>
+      'Un bono se vende a la persona que lo usará: elija primero el cliente.';
+
+  @override
   String get refusalSessionSaleReason =>
       'Indique por qué: una venta a crédito o una concesión necesita un motivo.';
 
   @override
   String get refusalSessionSaleRefused =>
       'Este producto de sesiones no se puede vender ni conceder aquí.';
+
+  @override
+  String get refusalSessionSaleWhole =>
+      'Un bono se vende entero: uno o varios, nunca una parte.';
 
   @override
   String get refusalSessionServiceNotOffered =>
