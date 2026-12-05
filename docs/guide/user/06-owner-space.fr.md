@@ -695,6 +695,30 @@ Vous tenez qui donne vos séances, les prestations de chacun et ses horaires.
 
 **Voir aussi:** [Salles des séances](help:user.sessions.rooms) · [Proposée en séance](help:user.money.services.session)
 
+<!-- anchor: user.sessions.products -->
+### Cartes et abonnements
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous tenez ce que votre entreprise vend pour payer ses séances : une carte de plusieurs séances, un essai, une séance unique ou un abonnement.
+
+**Étapes**
+
+1. Ouvrez **Données de base** et touchez **Cartes et abonnements**.
+2. Touchez **Ajouter un produit** et choisissez son type : **Carte**, **Essai**, **Séance unique** ou **Abonnement**.
+3. Donnez-lui un nom et ce qu'il donne : pour une carte ou un essai, ses **Séances** et le nombre de jours où il est **Valable** à partir de l'activation ; pour un abonnement, les **Séances permises** (illimitées, par semaine ou par mois).
+4. Indiquez son **Prix**, choisissez les **Catégories de services couvertes** (aucune : tous les services en séance) et, si la caisse le vend, l'article sous lequel il est **Vendu en caisse**. Enregistrez.
+
+**Bon à savoir**
+
+- La carte apparaît quand la fonction **Cartes de séances** est active et que vous pouvez gérer les prestations.
+- Une modification vaut pour la prochaine vente. Ce qu'une personne détient déjà garde les conditions de sa vente.
+- Deux produits actifs ne sont jamais vendus comme le même article de caisse.
+- Si quelqu'un a modifié le produit depuis que vous l'avez ouvert, votre modification est refusée et la liste est relue.
+- Un produit n'est jamais supprimé : touchez **Retirer** pour ne plus le vendre, et **Rétablir** depuis la liste **Retirés**.
+
+**Voir aussi:** [Salles des séances](help:user.sessions.rooms)
+
 <!-- anchor: user.sessions.booking -->
 ### Cours
 

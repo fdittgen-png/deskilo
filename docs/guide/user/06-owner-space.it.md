@@ -695,6 +695,30 @@ Tiene chi svolge le sessioni, i servizi di ciascuno e quando lavora.
 
 **Vedi anche:** [Sale delle sessioni](help:user.sessions.rooms) · [Offerto come sessione](help:user.money.services.session)
 
+<!-- anchor: user.sessions.products -->
+### Carnet e abbonamenti
+
+**Destinatari:** Amministratore · Proprietario
+
+Tiene ciò che l'attività vende per pagare le sue sessioni: un carnet di più sessioni, una prova, una sessione singola o un abbonamento.
+
+**Passaggi**
+
+1. Apra **Dati anagrafici** e tocchi **Carnet e abbonamenti**.
+2. Tocchi **Aggiungi un prodotto** e ne scelga il tipo: **Carnet**, **Prova**, **Sessione singola** o **Abbonamento**.
+3. Gli dia un nome e ciò che offre: per un carnet o una prova, le **Sessioni** e per quanti giorni è **Valido** dall'attivazione; per un abbonamento, le **Sessioni consentite** (illimitate, a settimana o al mese).
+4. Indichi il **Prezzo**, scelga le **Categorie di servizi coperte** (nessuna: tutti i servizi a sessione) e, se la cassa lo vende, l'articolo come cui è **Venduto in cassa**. Salvi.
+
+**Da sapere**
+
+- La scheda compare quando la funzione **Carnet di sessioni** è attiva e può gestire i servizi.
+- Una modifica vale per la prossima vendita. Ciò che una persona possiede già conserva le condizioni con cui è stato venduto.
+- Due prodotti attivi non sono mai venduti come lo stesso articolo di cassa.
+- Se qualcuno ha modificato il prodotto da quando lo ha aperto, la modifica viene rifiutata e l'elenco viene riletto.
+- Un prodotto non si elimina mai: tocchi **Ritira** per non venderlo più, e **Ripristina** dall'elenco **Ritirati**.
+
+**Vedi anche:** [Sale delle sessioni](help:user.sessions.rooms)
+
 <!-- anchor: user.sessions.booking -->
 ### Lezioni
 

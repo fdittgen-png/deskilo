@@ -67,6 +67,13 @@ enum MasterDataKind {
     Icons.room_service_outlined,
     [WorkspaceFeature.services],
   ),
+  // #3633 -- the passes and memberships that pay for the sessions
+  sessionProducts(
+    MasterDataGroup.catalogue,
+    Routes.sessionProducts,
+    Icons.confirmation_number_outlined,
+    [WorkspaceFeature.sessionPasses],
+  ),
   places(
     MasterDataGroup.placesAndStock,
     Routes.stockPlaces,
@@ -224,6 +231,7 @@ enum MasterDataKind {
     vatFilingProfiles => l10n.featureVatFilingProfilesTitle,
     sessionRooms => l10n.sessionRoomsTitle,
     sessionPractitioners => l10n.sessionPractitionersTitle,
+    sessionProducts => l10n.sessionProductsTitle,
     sites => l10n.featureMultiSite,
   };
 
@@ -252,6 +260,7 @@ enum MasterDataKind {
     vatFilingProfiles => l10n.vatFilingProfilesSubtitle,
     sessionRooms => l10n.masterDataSessionRoomsDesc,
     sessionPractitioners => l10n.masterDataSessionPractitionersDesc,
+    sessionProducts => l10n.masterDataSessionProductsDesc,
     sites => l10n.masterDataSitesDesc,
   };
 

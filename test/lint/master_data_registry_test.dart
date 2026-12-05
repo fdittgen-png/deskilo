@@ -37,6 +37,7 @@ const Map<String, String> _masterDataEditors = {
   '/settings/data-stores': '#4534 where personal data is kept, for what purpose, under which policy',
   '/money/supplier-contact-roles': '#4518 the roles of a supplier\'s contacts',
   '/sessions/rooms': '#3630 the rooms sessions are given in',
+  '/sessions/products': '#3633 the passes and memberships that pay for the sessions',
   '/sessions/practitioners': '#3630 who gives the sessions, and the services each gives',
   '/settings/sites': '#945 the sites',
 };

@@ -16,6 +16,7 @@ import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/money/providers/service_category_providers.dart';
 import 'package:deskilo/features/money/providers/supplier_providers.dart';
 import 'package:deskilo/features/money/providers/till_drawer_providers.dart';
+import 'package:deskilo/features/sessions/providers/session_product_providers.dart' show sessionProductsProvider;
 import 'package:deskilo/features/sessions/providers/session_providers.dart' show sessionPractitionersProvider, sessionRoomsProvider;
 import 'package:deskilo/features/stock/domain/workspace_units.dart';
 import 'package:deskilo/features/stock/providers/stock_providers.dart';
@@ -75,6 +76,7 @@ List<Override> _reads({Exception? unitsFail}) => [
   accountingExportProfilesProvider(_ws).overrideWith((ref) async => const []),
   sessionRoomsProvider(_ws).overrideWith((ref) async => const []), // #3630
   sessionPractitionersProvider(_ws).overrideWith((ref) async => const []), // #3630
+  sessionProductsProvider(_ws).overrideWith((ref) async => const []), // #3633
 ];
 
 Future<GoRouter> _open(

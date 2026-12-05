@@ -4666,6 +4666,30 @@ You keep who gives your sessions, the services each one gives, and when they wor
 
 **See also:** [Session rooms](#session-rooms) · [Offered as a session](#offered-as-a-session)
 
+<!-- anchor: user.sessions.products -->
+### Passes and memberships
+
+**Audience:** Administrator · Owner
+
+You keep what your business sells to pay for its sessions: a pass of a number of sessions, a trial, a single session, or a membership.
+
+**Steps**
+
+1. Open **Master data** and tap **Passes and memberships**.
+2. Tap **Add a product** and choose its kind: **Pass**, **Trial**, **Single session** or **Membership**.
+3. Give it a name and what it gives: for a pass or a trial, its **Sessions** and how many days it is **Valid for** from its activation; for a membership, the **Sessions allowed** (unlimited, per week or per month).
+4. Fill in its **Price**, choose the **Service categories it covers** (none: every session service), and, if the till sells it, the item it is **Sold at the till as**. Save.
+
+**Good to know**
+
+- The card shows when the **Session passes** feature is on and you may manage the services.
+- A change applies to the next sale. What a person already holds keeps the terms it was sold with.
+- Two active products are never sold as the same till item.
+- If someone changed the product since you opened it, your change is refused and the list is read again.
+- A product is never deleted: tap **Retire** to stop selling it, and **Bring back** from the **Retired** list.
+
+**See also:** [Session rooms](#session-rooms)
+
 <!-- anchor: user.sessions.booking -->
 ### Classes
 

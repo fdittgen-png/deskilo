@@ -22699,6 +22699,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get masterDataSessionPractitionersDesc => 'Who gives the sessions.';
 
   @override
+  String get masterDataSessionProductsDesc =>
+      'What the business sells to pay for its sessions.';
+
+  @override
   String get masterDataSessionRoomsDesc => 'The rooms sessions are given in.';
 
   @override
@@ -35008,6 +35012,131 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sessionPractitionersTitle => 'Practitioners';
+
+  @override
+  String get sessionProductAdd => 'Add a product';
+
+  @override
+  String get sessionProductCategories => 'Service categories it covers';
+
+  @override
+  String get sessionProductCategoriesHint =>
+      'None chosen: every session service.';
+
+  @override
+  String get sessionProductEdit => 'Edit the product';
+
+  @override
+  String get sessionProductItem => 'Sold at the till as';
+
+  @override
+  String get sessionProductItemNone => 'Not sold at the till';
+
+  @override
+  String get sessionProductItemTaken =>
+      'Another active product is already sold as this item.';
+
+  @override
+  String get sessionProductKindMembership => 'Membership';
+
+  @override
+  String get sessionProductKindPass => 'Pass';
+
+  @override
+  String get sessionProductKindSingle => 'Single session';
+
+  @override
+  String get sessionProductKindTrial => 'Trial';
+
+  @override
+  String sessionProductLine(String kind, String terms, String price) {
+    return '$kind · $terms · $price';
+  }
+
+  @override
+  String get sessionProductMoved =>
+      'Someone changed this product since you opened it: it has been read again.';
+
+  @override
+  String get sessionProductNew => 'New pass or membership';
+
+  @override
+  String get sessionProductQuota => 'Sessions per period';
+
+  @override
+  String get sessionProductQuotaLabel => 'Sessions allowed';
+
+  @override
+  String get sessionProductQuotaMonth => 'Per month';
+
+  @override
+  String get sessionProductQuotaUnlimited => 'Unlimited';
+
+  @override
+  String get sessionProductQuotaWeek => 'Per week';
+
+  @override
+  String sessionProductRange(String max) {
+    return 'A number from 1 to $max.';
+  }
+
+  @override
+  String get sessionProductSessions => 'Sessions';
+
+  @override
+  String sessionProductTermsCounted(int sessions, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      sessions,
+      locale: localeName,
+      other: '$sessions sessions',
+      one: '1 session',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    return '$_temp0, valid $_temp1';
+  }
+
+  @override
+  String sessionProductTermsMonthly(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sessions a month',
+      one: '1 session a month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionProductTermsUnlimited => 'unlimited sessions';
+
+  @override
+  String sessionProductTermsWeekly(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sessions a week',
+      one: '1 session a week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionProductValidity => 'Valid for (days from its activation)';
+
+  @override
+  String get sessionProductsEmpty => 'No pass or membership yet.';
+
+  @override
+  String get sessionProductsSubtitle =>
+      'What the business sells to pay for its sessions. A change applies to the next sale; what a person already holds keeps the terms it was sold with.';
+
+  @override
+  String get sessionProductsTitle => 'Passes and memberships';
 
   @override
   String get sessionRestore => 'Bring back';
