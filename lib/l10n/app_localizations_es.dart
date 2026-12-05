@@ -22723,6 +22723,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get masterDataSessionRoomsDesc => 'Las salas de las sesiones.';
 
   @override
+  String get masterDataSessionTimetableDesc =>
+      'Las clases de la semana y sus sesiones.';
+
+  @override
   String get masterDataSitesDesc => 'Sus direcciones y las plantas de cada una';
 
   @override
@@ -35420,6 +35424,135 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sessionSubscriptionsSection => 'Abonos mensuales';
+
+  @override
+  String get sessionTimetableAdd => 'Añadir una clase a la semana';
+
+  @override
+  String get sessionTimetableCapacity => 'Plazas';
+
+  @override
+  String sessionTimetableCapacityRange(String max) {
+    return 'Plazas de 1 a $max.';
+  }
+
+  @override
+  String get sessionTimetableChoosePractitioner => 'Elija un profesional.';
+
+  @override
+  String get sessionTimetableChooseRoom => 'Elija una sala.';
+
+  @override
+  String get sessionTimetableChooseService => 'Elija una clase.';
+
+  @override
+  String get sessionTimetableClockAfter => 'Hora de después del cambio';
+
+  @override
+  String get sessionTimetableClockBefore => 'Hora de antes del cambio';
+
+  @override
+  String get sessionTimetableClockChange => 'Cuando cambia la hora ese día';
+
+  @override
+  String get sessionTimetableDuration => 'Duración en minutos';
+
+  @override
+  String sessionTimetableDurationRange(String min, String max) {
+    return 'De $min a $max minutos.';
+  }
+
+  @override
+  String get sessionTimetableEdit => 'Editar la entrada del horario';
+
+  @override
+  String get sessionTimetableEmpty => 'Aún no hay clases en el horario.';
+
+  @override
+  String get sessionTimetableFrom => 'Primer día';
+
+  @override
+  String get sessionTimetableNew => 'Nueva entrada del horario';
+
+  @override
+  String get sessionTimetableNoClasses =>
+      'Ningún servicio se ofrece aún como clase: elíjalo en su ficha.';
+
+  @override
+  String sessionTimetablePlaces(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count plazas',
+      one: '1 plaza',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionTimetablePractitioner => 'Profesional';
+
+  @override
+  String sessionTimetableRefusedOn(String words, String day) {
+    return '$words ($day)';
+  }
+
+  @override
+  String get sessionTimetableRoom => 'Sala';
+
+  @override
+  String sessionTimetableSaved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Guardado: $count sesiones para las próximas semanas.',
+      one: 'Guardado: 1 sesión para las próximas semanas.',
+      zero: 'Guardado: ninguna sesión en las próximas semanas.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionTimetableService => 'Clase';
+
+  @override
+  String sessionTimetableStarts(String time) {
+    return 'Empieza a las $time';
+  }
+
+  @override
+  String get sessionTimetableSubtitle =>
+      'Las clases de la semana y las sesiones que crean para las próximas semanas.';
+
+  @override
+  String get sessionTimetableTitle => 'Horario';
+
+  @override
+  String get sessionTimetableUntil => 'Último día (opcional)';
+
+  @override
+  String get sessionTimetableUntilBeforeFrom =>
+      'El último día va después del primero.';
+
+  @override
+  String get sessionTimetableWeekday => 'Día';
+
+  @override
+  String sessionTimetableWeeksAhead(int weeks) {
+    String _temp0 = intl.Intl.pluralLogic(
+      weeks,
+      locale: localeName,
+      other: 'Las sesiones se crean con $weeks semanas de antelación',
+      one: 'Las sesiones se crean con 1 semana de antelación',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionTimetableWeeksLabel => 'Semanas de antelación';
+
+  @override
+  String get sessionTimetableWeeksRange => 'De 1 a 52 semanas.';
 
   @override
   String get settingCouldNotSave => 'No se pudo guardar el ajuste';

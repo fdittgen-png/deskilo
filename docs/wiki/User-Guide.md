@@ -4666,6 +4666,29 @@ You keep who gives your sessions, the services each one gives, and when they wor
 
 **See also:** [Session rooms](#session-rooms) · [Offered as a session](#offered-as-a-session)
 
+<!-- anchor: user.sessions.timetable -->
+### Timetable
+
+**Audience:** Administrator · Owner
+
+You put your classes on the week once; their sessions are made for the coming weeks.
+
+**Steps**
+
+1. Open **Master data** and tap **Timetable**.
+2. Tap **Add a class to the week**, choose the **Class**, the **Practitioner**, the **Room** and the **Day**, and set the time.
+3. Check **Duration in minutes** and **Places** (they start from the class's own) and the **First day**, then save: the page says how many sessions were made.
+
+**Good to know**
+
+- A session is never made on a closure day or a public holiday; a Saturday or Sunday class is made like any other.
+- Tap the line at the top that says how many weeks ahead sessions are made, then **Weeks ahead**, to change how many weeks ahead the sessions are made; every hour the next ones are added.
+- A practitioner or a room already busy at that time is refused, and the message names the day.
+- **When the clock changes on that day** decides a time the clock skips or repeats: **Time before the change** or **Time after the change**.
+- Retiring an entry takes away its sessions nobody booked; a booked session stays as it is.
+
+**See also:** [Practitioners](#practitioners) · [Session rooms](#session-rooms)
+
 <!-- anchor: user.sessions.products -->
 ### Passes and memberships
 

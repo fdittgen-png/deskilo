@@ -22815,6 +22815,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get masterDataSessionRoomsDesc => 'Les salles des séances.';
 
   @override
+  String get masterDataSessionTimetableDesc =>
+      'Les cours de la semaine et les séances qu\'ils créent.';
+
+  @override
   String get masterDataSitesDesc => 'Vos adresses et les niveaux de chacune';
 
   @override
@@ -35568,6 +35572,136 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get sessionSubscriptionsSection => 'Abonnements mensuels';
+
+  @override
+  String get sessionTimetableAdd => 'Ajouter un cours à la semaine';
+
+  @override
+  String get sessionTimetableCapacity => 'Nombre de places';
+
+  @override
+  String sessionTimetableCapacityRange(String max) {
+    return 'Places de 1 à $max.';
+  }
+
+  @override
+  String get sessionTimetableChoosePractitioner => 'Choisissez un intervenant.';
+
+  @override
+  String get sessionTimetableChooseRoom => 'Choisissez une salle.';
+
+  @override
+  String get sessionTimetableChooseService => 'Choisissez un cours.';
+
+  @override
+  String get sessionTimetableClockAfter => 'Heure d\'après le changement';
+
+  @override
+  String get sessionTimetableClockBefore => 'Heure d\'avant le changement';
+
+  @override
+  String get sessionTimetableClockChange => 'Quand l\'heure change ce jour-là';
+
+  @override
+  String get sessionTimetableDuration => 'Durée en minutes';
+
+  @override
+  String sessionTimetableDurationRange(String min, String max) {
+    return 'De $min à $max minutes.';
+  }
+
+  @override
+  String get sessionTimetableEdit => 'Modifier la ligne de l\'emploi du temps';
+
+  @override
+  String get sessionTimetableEmpty =>
+      'Aucun cours à l\'emploi du temps pour l\'instant.';
+
+  @override
+  String get sessionTimetableFrom => 'Premier jour';
+
+  @override
+  String get sessionTimetableNew => 'Nouvelle ligne de l\'emploi du temps';
+
+  @override
+  String get sessionTimetableNoClasses =>
+      'Aucune prestation n\'est encore proposée en cours collectif : choisissez-le dans sa fiche.';
+
+  @override
+  String sessionTimetablePlaces(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count places',
+      one: '$count place',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionTimetablePractitioner => 'Intervenant';
+
+  @override
+  String sessionTimetableRefusedOn(String words, String day) {
+    return '$words ($day)';
+  }
+
+  @override
+  String get sessionTimetableRoom => 'Salle';
+
+  @override
+  String sessionTimetableSaved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Enregistré : $count séances pour les semaines à venir.',
+      one: 'Enregistré : 1 séance pour les semaines à venir.',
+      zero: 'Enregistré : aucune séance à créer dans les semaines à venir.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionTimetableService => 'Cours';
+
+  @override
+  String sessionTimetableStarts(String time) {
+    return 'Commence à $time';
+  }
+
+  @override
+  String get sessionTimetableSubtitle =>
+      'Les cours de la semaine, et les séances qu\'ils créent pour les semaines à venir.';
+
+  @override
+  String get sessionTimetableTitle => 'Emploi du temps';
+
+  @override
+  String get sessionTimetableUntil => 'Dernier jour (facultatif)';
+
+  @override
+  String get sessionTimetableUntilBeforeFrom =>
+      'Le dernier jour vient après le premier.';
+
+  @override
+  String get sessionTimetableWeekday => 'Jour';
+
+  @override
+  String sessionTimetableWeeksAhead(int weeks) {
+    String _temp0 = intl.Intl.pluralLogic(
+      weeks,
+      locale: localeName,
+      other: 'Les séances sont créées $weeks semaines à l\'avance',
+      one: 'Les séances sont créées $weeks semaine à l\'avance',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionTimetableWeeksLabel => 'Semaines à l\'avance';
+
+  @override
+  String get sessionTimetableWeeksRange => 'De 1 à 52 semaines.';
 
   @override
   String get settingCouldNotSave => 'Le réglage n\'a pas pu être enregistré';

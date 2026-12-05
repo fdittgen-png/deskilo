@@ -4434,6 +4434,28 @@ Lleva quién da sus sesiones, los servicios de cada uno y cuándo trabaja.
 
 **Véase también:** [Salas de sesiones](help:user.sessions.rooms) · [Ofrecido como sesión](help:user.money.services.session)
 
+### Horario
+
+**Público:** Administrador/a · Propietario
+
+Pone sus clases una vez en la semana; sus sesiones se crean para las próximas semanas.
+
+**Pasos**
+
+1. Abra **Datos maestros** y toque **Horario**.
+2. Toque **Añadir una clase a la semana**, elija la **Clase**, el **Profesional**, la **Sala** y el **Día**, y la hora.
+3. Revise **Duración en minutos** y **Plazas** (tomadas de la clase) y el **Primer día**, y guarde: la página dice cuántas sesiones se crearon.
+
+**Conviene saber**
+
+- No se crea ninguna sesión en un día de cierre ni en un festivo; una clase de sábado o domingo se crea como cualquier otra.
+- Toque la línea de arriba que dice con cuántas semanas de antelación, y luego **Semanas de antelación**, para cambiar con cuántas semanas de antelación se crean las sesiones; cada hora se añaden las siguientes.
+- Un profesional o una sala ya ocupados a esa hora se rechazan, y el mensaje dice el día.
+- **Cuando cambia la hora ese día** decide una hora que el cambio de hora salta o repite: **Hora de antes del cambio** o **Hora de después del cambio**.
+- Retirar una entrada quita sus sesiones sin reservas; una sesión reservada se queda como está.
+
+**Véase también:** [Profesionales](help:user.sessions.practitioners) · [Salas de sesiones](help:user.sessions.rooms)
+
 ### Bonos y membresías
 
 **Público:** Administrador/a · Propietario

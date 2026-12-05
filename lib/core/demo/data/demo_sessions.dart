@@ -4,6 +4,9 @@
 // session when the money fake's service says so), its bookings, one book per business on the Demo's clock, and the
 // passes and memberships it sells, and what a person holds of them.
 //
+// #3631 (studio S2) -- its timetable, in memory: the sessions are made from the business's day in its zone, starting
+// from the Demo's own timetable, Yoga twice a week.
+//
 // #3632 (studio S3) -- the Demo's session bookings, as 1078 keeps them: the next two weeks of the reference
 // business's classes, a place per booking up to the class's size, a waiting list behind it, a freed place going to
 // the first person waiting, a cancellation after the deadline marked late, and the same request answering the same
@@ -16,12 +19,16 @@ import 'package:meta/meta.dart' show visibleForTesting;
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../codes/dk_code.dart';
+import '../../time/workspace_calendar.dart' show workspaceLocationOf;
 import '../demo_table.dart';
 import '../seed/demo_session_seed.dart';
 import 'demo_money.dart';
 
-/// The overrides of the sessions in the business whose money is [money].
-List<Override> demoSessionOverrides(DemoMoney Function(Ref ref) money) => [
+/// The overrides of the sessions in the business whose money is [money] and whose time zone is named by [zone].
+List<Override> demoSessionOverrides(
+  DemoMoney Function(Ref ref) money,
+  String? Function(Ref ref) zone,
+) => [
   sessionResourceRepositoryProvider.overrideWith(
     (ref) => InMemorySessionResources(
       rooms: demoSessionRooms,
@@ -39,6 +46,13 @@ List<Override> demoSessionOverrides(DemoMoney Function(Ref ref) money) => [
   // #3633 -- the passes and memberships the studio sells
   sessionProductRepositoryProvider.overrideWith(
     (ref) => InMemorySessionProducts(products: demoSessionProducts),
+  ),
+  sessionTimetableRepositoryProvider.overrideWith(
+    (ref) => InMemorySessionTimetable(
+      today: money(ref).clock,
+      location: () => workspaceLocationOf(zone(ref) ?? 'UTC'),
+      entries: demoSessionTimetable(money(ref).clock()),
+    ),
   ),
   // #3633 -- what each person holds in the reference business
   sessionHoldingsPortProvider.overrideWith((ref) {

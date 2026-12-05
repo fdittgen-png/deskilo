@@ -2,7 +2,7 @@
 //
 // #3601 -- the last steps of the Demo's money, in one place: the year of
 // invoices, their VAT, the register's order and the plan prices the live
-// statement charges.
+// statement charges; the studio's class before the VAT (#3631).
 import '../data/demo_money.dart';
 import 'demo_money_seed.dart' show alignDemoBandsWithPlans;
 import 'demo_year_seed.dart' show applyDemoVat, seedDemoYearOfMoney;
@@ -31,6 +31,7 @@ void _orderDemoRegister(DemoMoney money, {String owner = 'member-1'}) {
 /// register's order and the plan prices the live statement charges (#3601).
 void finishDemoMoney(DemoMoney money, DateTime now) {
   seedDemoYearOfMoney(money, now);
+  if (!money.services.any((s) => s.id == demoStudioClassId)) money.services.add(demoStudioClass);
   applyDemoVat(money);
   _orderDemoRegister(money);
   alignDemoBandsWithPlans(money, now);

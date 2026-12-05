@@ -11,6 +11,7 @@ import '../../features/sessions/presentation/session_holdings_screen.dart';
 import '../../features/sessions/presentation/session_practitioners_screen.dart';
 import '../../features/sessions/presentation/session_products_screen.dart';
 import '../../features/sessions/presentation/session_rooms_screen.dart';
+import '../../features/sessions/presentation/session_timetable_screen.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/domain/workspace_permission.dart';
 import '../route_access.dart';
@@ -31,6 +32,13 @@ List<RouteBase> sessionRoutes(RouteEnv env) => [
       const RouteAccess(permission: WorkspacePermission.manageServices, features: [WorkspaceFeature.sessions]),
     ),
     builder: (context, state) => const SessionPractitionersScreen(),
+  ),
+  GoRoute(
+    path: Routes.sessionTimetable,
+    redirect: env.guard(
+      const RouteAccess(permission: WorkspacePermission.manageServices, features: [WorkspaceFeature.sessions]),
+    ),
+    builder: (context, state) => const SessionTimetableScreen(),
   ),
   // #3633 -- the passes and memberships the business sells
   GoRoute(

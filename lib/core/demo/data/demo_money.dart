@@ -57,6 +57,24 @@ export 'money/demo_report_template_repository.dart';
 export 'money/demo_standalone_invoice_commands.dart';
 export 'money/demo_tax_reporting_repository.dart';
 
+/// #3631 -- the reference business's class: Yoga, a class for twelve in the studio, added with the last money steps.
+const demoStudioClassId = 'demo-service-yoga';
+
+const demoStudioClass = ServiceItem(
+  id: demoStudioClassId,
+  workspaceId: 'ws-1',
+  name: 'Yoga',
+  priceCents: 1800,
+  active: true,
+  durationMinutes: 60,
+  session: ServiceSessionFacts(
+    offeredAs: ServiceOffer.klass,
+    usualCapacity: 12,
+    roomKind: 'Studio',
+    delivery: ServiceDelivery.onSite,
+  ),
+);
+
 /// #4569 -- the Demo's in-memory money: the store every money port adapter reads and writes, and the adapters
 /// themselves; recorded payments are captured for assertions (they only become ledger credits after confirmation).
 class DemoMoney with DemoClaimsStore {

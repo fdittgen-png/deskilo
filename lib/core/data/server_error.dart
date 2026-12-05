@@ -51,6 +51,12 @@ String? serverErrorDetails(Object error) => switch (error) {
       _ => null,
     };
 
+/// The `hint` the database attached to its error, or null: #3631, the day a timetable clash falls on.
+String? serverErrorHint(Object error) => switch (error) {
+      PostgrestException(:final hint) => hint?.toString(),
+      _ => null,
+    };
+
 /// #1849 — an authentication failure that is only the network failing to
 /// answer (the SDK's own retryable-fetch class), not a refusal.
 bool isAuthTransportError(Object error) => error is AuthRetryableFetchException;

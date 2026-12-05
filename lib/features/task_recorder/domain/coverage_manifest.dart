@@ -392,7 +392,7 @@ const List<RouteCoverage> routeCoverage = [
   RouteCoverage('/settings/devices', CoverageStatus.planned, owner: '#1884'), RouteCoverage('/settings/customer-links', CoverageStatus.planned, owner: '#1884'),
   RouteCoverage('/money/bank-accounts', CoverageStatus.planned, owner: '#1884'),
   RouteCoverage('/money/expense-categories', CoverageStatus.planned, owner: '#1884'), RouteCoverage('/money/supplier-contact-roles', CoverageStatus.planned, owner: '#1884'),
-  RouteCoverage('/money/service-categories', CoverageStatus.planned, owner: '#1884'), RouteCoverage('/sessions/rooms', CoverageStatus.planned, owner: '#1884'), RouteCoverage('/sessions/practitioners', CoverageStatus.planned, owner: '#1884'), RouteCoverage('/sessions/products', CoverageStatus.planned, owner: '#1884'), RouteCoverage('/sessions/book', CoverageStatus.planned, owner: '#1884'), RouteCoverage('/sessions/held', CoverageStatus.planned, owner: '#1884'), RouteCoverage('/money/payment-term-profiles', CoverageStatus.planned, owner: '#1884'), RouteCoverage('/settings/master-data', CoverageStatus.planned, owner: '#1884'),
+  RouteCoverage('/money/service-categories', CoverageStatus.planned, owner: '#1884'), RouteCoverage('/sessions/rooms', CoverageStatus.planned, owner: '#1884'), RouteCoverage('/sessions/timetable', CoverageStatus.planned, owner: '#1884'), RouteCoverage('/sessions/practitioners', CoverageStatus.planned, owner: '#1884'), RouteCoverage('/sessions/products', CoverageStatus.planned, owner: '#1884'), RouteCoverage('/sessions/book', CoverageStatus.planned, owner: '#1884'), RouteCoverage('/sessions/held', CoverageStatus.planned, owner: '#1884'), RouteCoverage('/money/payment-term-profiles', CoverageStatus.planned, owner: '#1884'), RouteCoverage('/settings/master-data', CoverageStatus.planned, owner: '#1884'),
   RouteCoverage('/stock/items', CoverageStatus.planned, owner: '#1884'),
   // #4480 -- one item at its own address, beside the list on a wide window.
   RouteCoverage('/stock/items/:itemId', CoverageStatus.planned, owner: '#1884'),
@@ -506,7 +506,7 @@ const List<RouteCoverage> routeCoverage = [
   RouteCoverage('/workspace-settings', CoverageStatus.planned, owner: '#1884'),
   RouteCoverage('/reports', CoverageStatus.planned, owner: '#1884'),
   RouteCoverage('/validation', CoverageStatus.recorded),
-  RouteCoverage('/availability', CoverageStatus.planned, owner: '#1884'),
+  RouteCoverage('/availability', CoverageStatus.planned, owner: '#1884'), RouteCoverage('/opening-days', CoverageStatus.planned, owner: '#1884'),
   RouteCoverage('/bi', CoverageStatus.planned, owner: '#1884'),
   RouteCoverage('/bi/report/:id', CoverageStatus.planned, owner: '#1884'),
   RouteCoverage('/members', CoverageStatus.planned, owner: '#1884'),

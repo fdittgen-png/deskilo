@@ -328,6 +328,7 @@ const List<RouteRule> routeRules = [
   RouteRule('/money/vat-filing-profiles', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.form), // #4533
   RouteRule('/sessions/rooms', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.form), // #3630
   RouteRule('/sessions/practitioners', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.form), // #3630
+  RouteRule('/sessions/timetable', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.form), // #3631
   RouteRule('/sessions/products', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.form), // #3633
   RouteRule('/sessions/book', RouteClass.workspace, place: 'drawer-reserve', measure: PageMeasure.form), // #3632
   RouteRule('/sessions/held', RouteClass.workspace, place: 'drawer-reserve', measure: PageMeasure.form), // #3633
@@ -375,6 +376,7 @@ const List<RouteRule> routeRules = [
   RouteRule('/reports', RouteClass.workspace, place: 'reporting', measure: PageMeasure.work),
   RouteRule('/validation', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.work),
   RouteRule('/availability', RouteClass.workspace, place: 'drawer-availability', measure: PageMeasure.work), // #3892: a settings form
+  RouteRule('/opening-days', RouteClass.workspace, place: 'drawer-availability', measure: PageMeasure.form), // #3631
   RouteRule(
     '/bi',
     RouteClass.workspace,

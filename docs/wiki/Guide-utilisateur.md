@@ -4666,6 +4666,29 @@ Vous tenez qui donne vos séances, les prestations de chacun et ses horaires.
 
 **Voir aussi:** [Salles des séances](#salles-des-séances) · [Proposée en séance](#proposée-en-séance)
 
+<!-- anchor: user.sessions.timetable -->
+### Emploi du temps
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous mettez vos cours une fois dans la semaine ; leurs séances sont créées pour les semaines à venir.
+
+**Étapes**
+
+1. Ouvrez **Données de base** et touchez **Emploi du temps**.
+2. Touchez **Ajouter un cours à la semaine**, choisissez le **Cours**, l'**Intervenant**, la **Salle** et le **Jour**, puis l'heure.
+3. Vérifiez **Durée en minutes** et **Places** (repris du cours) et le **Premier jour**, puis enregistrez : la page dit combien de séances ont été créées.
+
+**Bon à savoir**
+
+- Aucune séance n'est créée un jour de fermeture ni un jour férié ; un cours du samedi ou du dimanche est créé comme les autres.
+- Touchez la ligne du haut qui dit combien de semaines à l'avance, puis **Semaines à l'avance**, pour changer combien de semaines à l'avance les séances sont créées ; chaque heure, les suivantes s'ajoutent.
+- Un intervenant ou une salle déjà occupés à cette heure sont refusés, et le message nomme le jour.
+- **Quand l'heure change ce jour-là** décide d'une heure que le changement d'heure saute ou répète : **Heure d'avant le changement** ou **Heure d'après le changement**.
+- Retirer une ligne enlève ses séances que personne n'a réservées ; une séance réservée reste telle quelle.
+
+**Voir aussi:** [Intervenants](#intervenants) · [Salles des séances](#salles-des-séances)
+
 <!-- anchor: user.sessions.products -->
 ### Cartes et abonnements
 
