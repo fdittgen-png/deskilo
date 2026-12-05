@@ -1,13 +1,16 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #3632 (studio S3) -- bookings on the server: the sessions to come (`sessions` with their service's name) and their
-// places (`session_places_v1`, 1080), the person's own bookings, and the two commands of 1078. A read is retried on a
+// places (`session_places_v1`, 1080), the person's own bookings, and the two commands of 1078. #3636 (studio S7) -- the
+// planner's week read from the same table: the one file that reads `sessions`. A read is retried on a
 // dropped connection; a command never is here -- the commands resend it with the same request id (recovery).
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
+import 'package:meta/meta.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/data/retry.dart';
 import '../domain/session_booking.dart';
+import '../domain/session_plan.dart';
 
 /// The most rows one read answers: two weeks of a business's sessions, or a person's bookings, stay far below it.
 const _rowCap = 1000;
@@ -100,4 +103,50 @@ class SupabaseSessionBooking implements SessionBookingPort {
           'p_booking_id': bookingId,
         }),
       );
+}
+
+/// A week holds far fewer; the cap keeps a runaway read bounded.
+const _planRowCap = 2000;
+
+/// #3636 -- the planner's week: every member reads the business's sessions (sessions_select), the planner's route asks
+/// the right to manage the services. Drafts are left out.
+class SupabaseSessionPlan implements SessionPlanReader {
+  SupabaseSessionPlan(this._client);
+
+  final SupabaseClient _client;
+
+  @override
+  Future<List<PlannedSession>> sessions(String workspaceId, {required DateTime from, required DateTime to}) async {
+    final rows = await retryTransient(
+      'session_plan_week',
+      () => _client
+          .from('sessions')
+          .select('id, service_id, practitioner_id, room_id, starts_at, ends_at, capacity, state, revision, services(name)')
+          .eq('workspace_id', workspaceId)
+          .neq('state', PlannedSessionState.draft.wire)
+          .gte('starts_at', from.toUtc().toIso8601String())
+          .lt('starts_at', to.toUtc().toIso8601String())
+          .order('starts_at', ascending: true)
+          .limit(_planRowCap),
+    );
+    return [for (final row in rows) plannedSessionOf(row)];
+  }
+}
+
+/// A row of `sessions` (1065) with its service's name (`services(name)`); an unknown state reads as unknown.
+@visibleForTesting
+PlannedSession plannedSessionOf(Map<String, Object?> row) {
+  final r = JsonReader.of(row, context: 'sessions');
+  return PlannedSession(
+    id: r.string('id'),
+    serviceId: r.string('service_id'),
+    serviceName: JsonReader.of(row['services'] ?? const {}, context: 'services').stringOr('name'),
+    practitionerId: r.string('practitioner_id'),
+    roomId: r.stringOrNull('room_id'),
+    startsAt: r.dateTime('starts_at'),
+    endsAt: r.dateTime('ends_at'),
+    capacity: r.intOrNull('capacity') ?? 0,
+    state: PlannedSessionState.of(r.stringOrNull('state')),
+    revision: r.intOrNull('revision') ?? 1,
+  );
 }

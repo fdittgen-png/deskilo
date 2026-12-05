@@ -7,6 +7,11 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
 
 import '../../features/sessions/domain/session_plan.dart';
 
+/// The address' parameters: the board, the week's day and the columns -- apart from a booking's (`res`, `member`).
+const _board = 'board';
+const _day = 'day';
+const _cols = 'cols';
+
 /// What `/calendar` shows at the desk: the places booked, or the sessions planned.
 enum CalendarBoard {
   places('places'),
@@ -18,7 +23,7 @@ enum CalendarBoard {
 
   /// The board [query] names; [offered] are those the business has, the first of them by default.
   static CalendarBoard of(Map<String, String> query, List<CalendarBoard> offered) {
-    final named = values.where((b) => b.wire == query['board']).firstOrNull;
+    final named = values.where((b) => b.wire == query[_board]).firstOrNull;
     return named != null && offered.contains(named) ? named : offered.first;
   }
 }
@@ -41,8 +46,8 @@ class DeskPlannerAddress {
 
   /// The address [query] names; anything missing or malformed reads as the default (the week of [today], by room).
   factory DeskPlannerAddress.parse(Map<String, String> query, {required DateTime today}) => DeskPlannerAddress(
-    day: _dayOf(query['day']) ?? today,
-    columns: PlanColumnSource.of(query['cols']),
+    day: _dayOf(query[_day]) ?? today,
+    columns: PlanColumnSource.of(query[_cols]),
   );
 
   static DateTime? _dayOf(String? text) {
@@ -60,13 +65,13 @@ class DeskPlannerAddress {
   String get location => Uri(
     path: path,
     queryParameters: {
-      'board': CalendarBoard.sessions.wire,
-      'day': isoDay(day),
-      if (columns != PlanColumnSource.rooms) 'cols': columns.wire,
+      _board: CalendarBoard.sessions.wire,
+      _day: isoDay(day),
+      if (columns != PlanColumnSource.rooms) _cols: columns.wire,
     },
   ).toString();
 }
 
 /// The location of [board] at the desk.
 String calendarBoardLocation(CalendarBoard board) =>
-    Uri(path: DeskPlannerAddress.path, queryParameters: {'board': board.wire}).toString();
+    Uri(path: DeskPlannerAddress.path, queryParameters: {_board: board.wire}).toString();

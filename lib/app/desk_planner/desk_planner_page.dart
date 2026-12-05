@@ -28,6 +28,7 @@ import 'desk_planner.dart';
 import 'desk_planner_grid.dart';
 
 /// The key of the column source choice (rooms, practitioners).
+@visibleForTesting
 const Key deskPlannerColumnsKey = ValueKey('planner-columns');
 
 class DeskPlannerPage extends ConsumerWidget {
@@ -152,7 +153,8 @@ class _Week extends ConsumerWidget {
     final week = ref.watch(sessionPlanWeekProvider(key));
     final rooms = ref.watch(sessionRoomsProvider(workspaceId));
     final practitioners = ref.watch(sessionPractitionersProvider(workspaceId));
-    final hours = ref.watch(workHoursProvider).value ?? WorkHours.defaults;
+    // the default hours draw the week until the business's own are read; the axis widens to hold every session
+    final hours = ref.watch(workHoursProvider).value ?? WorkHours.defaults; // empty-ok: default hours, not an empty list
     return switch ((week, rooms, practitioners)) {
       (AsyncData(value: final sessions), AsyncData(value: final rooms), AsyncData(value: final practitioners)) =>
         _loaded(context, span, sessions, rooms, practitioners, hours),

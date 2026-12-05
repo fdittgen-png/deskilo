@@ -6,6 +6,7 @@
 import 'package:deskilo/core/demo/seed/demo_session_seed.dart';
 import 'package:deskilo/core/time/workspace_calendar.dart' show workspaceLocationOf;
 import 'package:deskilo/features/sessions/data/in_memory_session_timetable.dart';
+import 'package:deskilo/features/sessions/data/supabase_session_booking.dart' show plannedSessionOf;
 import 'package:deskilo/features/sessions/data/timetable_session_plan.dart';
 import 'package:deskilo/features/sessions/domain/session_plan.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -28,7 +29,7 @@ void main() {
   final practitioners = demoSessionPractitioners['ws-1']!;
 
   test('a session row is read as the server writes it, an unknown state as unknown', () {
-    final s = PlannedSession.fromRow(const {
+    final s = plannedSessionOf(const {
       'id': 's1',
       'service_id': 'svc',
       'practitioner_id': 'p1',

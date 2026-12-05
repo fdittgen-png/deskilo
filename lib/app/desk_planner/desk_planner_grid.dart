@@ -9,7 +9,9 @@ import 'package:flutter/material.dart';
 import '../../core/i18n/app_format.dart';
 import '../../core/i18n/format_controller.dart';
 import '../../core/l10n/context_l10n.dart';
+import '../../core/theme/app_radius.dart';
 import '../../core/theme/app_spacing.dart';
+import '../../core/theme/app_typography.dart';
 import '../../core/time/day_axis.dart';
 import '../../features/sessions/domain/session_plan.dart';
 
@@ -299,13 +301,13 @@ class _Block extends StatelessWidget {
         padding: const EdgeInsets.all(AppSpacing.xs),
         decoration: BoxDecoration(
           color: off ? theme.colorScheme.surfaceContainerHighest : theme.colorScheme.primaryContainer,
-          borderRadius: BorderRadius.circular(AppSpacing.xs),
+          borderRadius: AppRadius.smAll,
         ),
         child: ClipRect(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(session.serviceName, maxLines: 1, overflow: TextOverflow.ellipsis, style: style?.copyWith(fontWeight: FontWeight.w600)),
+              Text(session.serviceName, maxLines: 1, overflow: TextOverflow.ellipsis, style: style?.emphasised),
               Text(hours, maxLines: 1, overflow: TextOverflow.ellipsis, style: style),
               if (other.isNotEmpty) Text(other, maxLines: 1, overflow: TextOverflow.ellipsis, style: style),
             ],

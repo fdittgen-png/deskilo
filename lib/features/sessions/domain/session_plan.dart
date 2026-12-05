@@ -4,7 +4,6 @@
 // practitioner each runs with, and the columns the week is drawn in -- the rooms or the practitioners. The column source
 // is a parameter, so S9's practitioner columns are this grid with another source. Read only: the draft week and its
 // publication come with the change set (S7 PR 2).
-import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:meta/meta.dart';
 
 import 'session_resources.dart';
@@ -45,23 +44,6 @@ class PlannedSession {
     this.state = PlannedSessionState.scheduled,
     this.revision = 1,
   });
-
-  /// A row of `sessions` with its service's name (`services(name)`).
-  factory PlannedSession.fromRow(Map<String, Object?> row) {
-    final r = JsonReader.of(row, context: 'sessions');
-    return PlannedSession(
-      id: r.string('id'),
-      serviceId: r.string('service_id'),
-      serviceName: JsonReader.of(row['services'] ?? const {}, context: 'services').stringOr('name'),
-      practitionerId: r.string('practitioner_id'),
-      roomId: r.stringOrNull('room_id'),
-      startsAt: r.dateTime('starts_at'),
-      endsAt: r.dateTime('ends_at'),
-      capacity: r.intOrNull('capacity') ?? 0,
-      state: PlannedSessionState.of(r.stringOrNull('state')),
-      revision: r.intOrNull('revision') ?? 1,
-    );
-  }
 
   final String id;
   final String serviceId;

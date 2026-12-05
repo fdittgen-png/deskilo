@@ -8,7 +8,7 @@ import '../../../core/time/clock.dart';
 import '../../workspace/providers/operation_context_providers.dart' show selectedWorkspaceClientProvider;
 import '../application/session_resource_commands.dart';
 import '../application/session_timetable_commands.dart';
-import '../data/supabase_session_plan.dart';
+import '../data/supabase_session_booking.dart' show SupabaseSessionPlan;
 import '../data/supabase_session_resources.dart';
 import '../data/supabase_session_timetable.dart';
 import '../domain/session_plan.dart';
@@ -74,10 +74,8 @@ final sessionPlanReaderProvider = Provider<SessionPlanReader>(
   (ref) => SupabaseSessionPlan(ref.watch(selectedWorkspaceClientProvider)),
 );
 
-/// The week a planner shows: the business and the instants it spans, half-open.
-typedef SessionPlanWeekKey = ({String workspaceId, DateTime from, DateTime to});
-
-/// The sessions of a planner's week, drafts left out, by start.
-final sessionPlanWeekProvider = FutureProvider.autoDispose.family<List<PlannedSession>, SessionPlanWeekKey>(
+/// The sessions of a planner's week (the business and the instants it spans, half-open), drafts left out, by start.
+final sessionPlanWeekProvider = FutureProvider.autoDispose
+    .family<List<PlannedSession>, ({String workspaceId, DateTime from, DateTime to})>(
   (ref, key) => ref.watch(sessionPlanReaderProvider).sessions(key.workspaceId, from: key.from, to: key.to),
 );
