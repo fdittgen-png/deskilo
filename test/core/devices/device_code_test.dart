@@ -75,7 +75,16 @@ void main() {
     expect((readDeviceCode('https://example.org') as DeviceCodeRefused).reason, DeviceCodeRefusal.length);
     const other = 'deskilo-device:v1?id=11111111-1111-4111-8111-111111111111&board=other_v9&fp=AB12-CD34';
     expect((readDeviceCode(other) as DeviceCodeRefused).reason, DeviceCodeRefusal.profile);
-    expect((readDeviceCode(readableDeviceCode(0x1234, 3, 0)) as DeviceCodeRefused).reason, DeviceCodeRefusal.profile);
+  });
+
+  // #4675 -- profile 3, the readable code's last value, is the CrowPanel P4 (board.h BOARD_PROFILE_CODE 3)
+  test('a readable code of profile 3 is the CrowPanel P4, its 1024 x 600 glass', () {
+    final read = readDeviceCode(readableDeviceCode(0x1234, 3, 0));
+    expect(read, isA<DeviceCodeOk>());
+    final code = (read as DeviceCodeOk).code;
+    expect(code.profile, BoardProfile.crowpanelP4);
+    expect((code.profile.key, code.profile.screenWidth, code.profile.screenHeight), ('elecrow_p4_101_v1', 1024, 600));
+    expect(BoardProfile.values, hasLength(4), reason: 'two bits hold four profiles: a fifth board widens the code first');
   });
 
   test("the secret's hash in a QR must give the fingerprint the QR shows; without one the board is read but not connectable", () {
