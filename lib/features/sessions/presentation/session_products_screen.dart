@@ -17,7 +17,6 @@ import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/kit/page_title.dart';
 import '../../workspace/providers/workspace_providers.dart' show currentWorkspaceProvider;
-import '../domain/session_products.dart';
 import '../providers/session_product_providers.dart';
 import 'session_product_sheet.dart';
 import 'session_product_words.dart';

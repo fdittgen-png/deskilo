@@ -18,6 +18,9 @@ export '../data/in_memory_session_timetable.dart' show InMemorySessionTimetable;
 // #3632 -- what the Demo's book of bookings needs, through the one import the Demo makes of the sessions
 export '../domain/session_booking.dart';
 export '../domain/session_booking_refusal.dart' show SessionBookingRefusal;
+// #3631 -- what the Demo's seed builds its rooms, practitioners and timetable from, through the same one import
+export '../domain/session_resources.dart' show SessionPractitioner, SessionRoom;
+export '../domain/session_timetable.dart' show TimetableEntry;
 export 'session_booking_providers.dart' show sessionBookingPortProvider;
 export 'session_product_providers.dart'; // #3633: the products beside the rooms and practitioners
 

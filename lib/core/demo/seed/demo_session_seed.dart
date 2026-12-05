@@ -3,9 +3,7 @@
 // #3630 (studio S1) -- the rooms and the practitioners the Demo's reference business starts with: two rooms of two kinds and
 // a retired one, and two practitioners, one of whom agreed to be shown on the public page. Nobody here is a real person.
 // #3631 (studio S2) -- its class, Yoga, and the timetable that gives it twice a week within Inès's hours.
-import '../../../features/sessions/domain/session_products.dart';
-import '../../../features/sessions/domain/session_resources.dart';
-import '../../../features/sessions/domain/session_timetable.dart';
+import '../../../features/sessions/providers/session_providers.dart';
 import '../data/demo_money.dart';
 
 /// The rooms of the reference business.
