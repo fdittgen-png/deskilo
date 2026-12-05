@@ -22,5 +22,13 @@
   "settingHintMenuMemberFirstActivity": "reserve, calendar or classes: the main activity that opens the menu and the bar for a member. The others follow in the usual order.",
   "@settingHintMenuMemberFirstActivity": {
     "description": "#4620 a setting: a member's first main activity"
+  },
+  "mainActivityFirstTitle": "What opens your menu",
+  "mainActivityFirstBusiness": "As your business set it",
+  "@mainActivityFirstTitle": {
+    "description": "#4620 the Settings row: the main activity this device puts first"
+  },
+  "@mainActivityFirstBusiness": {
+    "description": "#4620 the choice that keeps the business's order"
   }
 }

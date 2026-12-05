@@ -8,9 +8,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/settings/active_settings.dart';
 import '../../core/settings/setting_defaults.g.dart';
 import 'main_activities.dart';
+import 'main_activity_device.dart';
 
-/// The active business's lead.
+/// The active business's lead, or this device's own first activity when it has one.
 final mainActivityLeadProvider = Provider<MainActivityLead>((ref) {
+  // #4620 -- what this device puts first wins over the business's choice.
+  final own = ref.watch(deviceFirstActivityProvider).value;
+  if (own != null) return MainActivityLead(staff: own, member: own);
   final settings = ref.watch(activeSettingsProvider);
   String code(String key, String fallback) =>
       settings != null && settings.definitions.containsKey(key)

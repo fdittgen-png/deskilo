@@ -1924,6 +1924,7 @@ Vous préférez la barre du bas, ou le menu que vous connaissez du web.
 **Bon à savoir**
 
 - La ligne est masquée dans la version web, qui utilise toujours le menu, et n'apparaît que si votre espace la propose.
+- Quand votre entreprise permet de choisir l'ordre des activités principales, les Paramètres d'un espace montrent aussi **Ce qui ouvre votre menu** : mettez l'une de vos activités principales en tête sur cet appareil, ou gardez **Comme votre entreprise l'a réglé**.
 
 **Voir aussi:** [Comment les Réglages sont organisés](help:user.settings.organisation)
 
