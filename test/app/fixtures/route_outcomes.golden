@@ -110,6 +110,7 @@ signed-out on  /money/vat-filing-profiles -> /auth
 signed-out on  /nfc-config -> /auth
 signed-out on  /oauth/consent -> /auth
 signed-out on  /onboarding -> /auth
+signed-out on  /opening-days -> /auth
 signed-out on  /organisation/:id/overview -> /auth
 signed-out on  /p/:id -> (open)
 signed-out on  /payment-config -> /auth
@@ -131,8 +132,11 @@ signed-out on  /server/new-instance -> (open)
 signed-out on  /server/new-instance/first-start -> /server
 signed-out on  /services -> /auth
 signed-out on  /sessions/book -> /auth
+signed-out on  /sessions/held -> /auth
 signed-out on  /sessions/practitioners -> /auth
+signed-out on  /sessions/products -> /auth
 signed-out on  /sessions/rooms -> /auth
+signed-out on  /sessions/timetable -> /auth
 signed-out on  /settings -> /auth
 signed-out on  /settings/assistant-setup -> /auth
 signed-out on  /settings/assistants -> /auth
@@ -310,6 +314,7 @@ signed-out off /money/vat-filing-profiles -> /auth
 signed-out off /nfc-config -> /auth
 signed-out off /oauth/consent -> /auth
 signed-out off /onboarding -> /auth
+signed-out off /opening-days -> /auth
 signed-out off /organisation/:id/overview -> /auth
 signed-out off /p/:id -> (open)
 signed-out off /payment-config -> /auth
@@ -331,8 +336,11 @@ signed-out off /server/new-instance -> (open)
 signed-out off /server/new-instance/first-start -> /server
 signed-out off /services -> /auth
 signed-out off /sessions/book -> /auth
+signed-out off /sessions/held -> /auth
 signed-out off /sessions/practitioners -> /auth
+signed-out off /sessions/products -> /auth
 signed-out off /sessions/rooms -> /auth
+signed-out off /sessions/timetable -> /auth
 signed-out off /settings -> /auth
 signed-out off /settings/assistant-setup -> /auth
 signed-out off /settings/assistants -> /auth
@@ -510,6 +518,7 @@ no-space on  /money/vat-filing-profiles -> /me
 no-space on  /nfc-config -> /me
 no-space on  /oauth/consent -> (open)
 no-space on  /onboarding -> (open)
+no-space on  /opening-days -> /me
 no-space on  /organisation/:id/overview -> (open)
 no-space on  /p/:id -> (open)
 no-space on  /payment-config -> /me
@@ -531,8 +540,11 @@ no-space on  /server/new-instance -> (open)
 no-space on  /server/new-instance/first-start -> /server
 no-space on  /services -> /me
 no-space on  /sessions/book -> /me
+no-space on  /sessions/held -> /me
 no-space on  /sessions/practitioners -> /me
+no-space on  /sessions/products -> /me
 no-space on  /sessions/rooms -> /me
+no-space on  /sessions/timetable -> /me
 no-space on  /settings -> (open)
 no-space on  /settings/assistant-setup -> /me
 no-space on  /settings/assistants -> /me
@@ -710,6 +722,7 @@ no-space off /money/vat-filing-profiles -> /me
 no-space off /nfc-config -> /me
 no-space off /oauth/consent -> (open)
 no-space off /onboarding -> (open)
+no-space off /opening-days -> /me
 no-space off /organisation/:id/overview -> (open)
 no-space off /p/:id -> (open)
 no-space off /payment-config -> /me
@@ -731,8 +744,11 @@ no-space off /server/new-instance -> (open)
 no-space off /server/new-instance/first-start -> /server
 no-space off /services -> /me
 no-space off /sessions/book -> /me
+no-space off /sessions/held -> /me
 no-space off /sessions/practitioners -> /me
+no-space off /sessions/products -> /me
 no-space off /sessions/rooms -> /me
+no-space off /sessions/timetable -> /me
 no-space off /settings -> (open)
 no-space off /settings/assistant-setup -> /me
 no-space off /settings/assistants -> /me
@@ -910,6 +926,7 @@ member on  /money/vat-filing-profiles -> /calendar
 member on  /nfc-config -> /calendar
 member on  /oauth/consent -> (open)
 member on  /onboarding -> (open)
+member on  /opening-days -> /calendar
 member on  /organisation/:id/overview -> (open)
 member on  /p/:id -> (open)
 member on  /payment-config -> /calendar
@@ -931,8 +948,11 @@ member on  /server/new-instance -> (open)
 member on  /server/new-instance/first-start -> /server
 member on  /services -> /calendar
 member on  /sessions/book -> /calendar
+member on  /sessions/held -> /calendar
 member on  /sessions/practitioners -> /calendar
+member on  /sessions/products -> /calendar
 member on  /sessions/rooms -> /calendar
+member on  /sessions/timetable -> /calendar
 member on  /settings -> (open)
 member on  /settings/assistant-setup -> /calendar
 member on  /settings/assistants -> /calendar
@@ -1110,6 +1130,7 @@ member off /money/vat-filing-profiles -> /messages
 member off /nfc-config -> /messages
 member off /oauth/consent -> (open)
 member off /onboarding -> (open)
+member off /opening-days -> /messages
 member off /organisation/:id/overview -> (open)
 member off /p/:id -> (open)
 member off /payment-config -> /messages
@@ -1131,8 +1152,11 @@ member off /server/new-instance -> /server
 member off /server/new-instance/first-start -> /server
 member off /services -> /messages
 member off /sessions/book -> /messages
+member off /sessions/held -> /messages
 member off /sessions/practitioners -> /messages
+member off /sessions/products -> /messages
 member off /sessions/rooms -> /messages
+member off /sessions/timetable -> /messages
 member off /settings -> (open)
 member off /settings/assistant-setup -> /messages
 member off /settings/assistants -> /messages
@@ -1310,6 +1334,7 @@ admin on  /money/vat-filing-profiles -> /calendar
 admin on  /nfc-config -> (open)
 admin on  /oauth/consent -> (open)
 admin on  /onboarding -> (open)
+admin on  /opening-days -> /calendar
 admin on  /organisation/:id/overview -> (open)
 admin on  /p/:id -> (open)
 admin on  /payment-config -> /calendar
@@ -1331,8 +1356,11 @@ admin on  /server/new-instance -> (open)
 admin on  /server/new-instance/first-start -> /server
 admin on  /services -> (open)
 admin on  /sessions/book -> /calendar
+admin on  /sessions/held -> /calendar
 admin on  /sessions/practitioners -> /calendar
+admin on  /sessions/products -> /calendar
 admin on  /sessions/rooms -> /calendar
+admin on  /sessions/timetable -> /calendar
 admin on  /settings -> (open)
 admin on  /settings/assistant-setup -> /calendar
 admin on  /settings/assistants -> /calendar
@@ -1511,6 +1539,7 @@ admin off /money/vat-filing-profiles -> /messages
 admin off /nfc-config -> /messages
 admin off /oauth/consent -> (open)
 admin off /onboarding -> (open)
+admin off /opening-days -> /messages
 admin off /organisation/:id/overview -> (open)
 admin off /p/:id -> (open)
 admin off /payment-config -> /messages
@@ -1532,8 +1561,11 @@ admin off /server/new-instance -> /server
 admin off /server/new-instance/first-start -> /server
 admin off /services -> /messages
 admin off /sessions/book -> /messages
+admin off /sessions/held -> /messages
 admin off /sessions/practitioners -> /messages
+admin off /sessions/products -> /messages
 admin off /sessions/rooms -> /messages
+admin off /sessions/timetable -> /messages
 admin off /settings -> (open)
 admin off /settings/assistant-setup -> /messages
 admin off /settings/assistants -> /messages
@@ -1711,6 +1743,7 @@ owner on  /money/vat-filing-profiles -> /money
 owner on  /nfc-config -> (open)
 owner on  /oauth/consent -> (open)
 owner on  /onboarding -> (open)
+owner on  /opening-days -> (open)
 owner on  /organisation/:id/overview -> (open)
 owner on  /p/:id -> (open)
 owner on  /payment-config -> /calendar
@@ -1732,8 +1765,11 @@ owner on  /server/new-instance -> (open)
 owner on  /server/new-instance/first-start -> /server
 owner on  /services -> (open)
 owner on  /sessions/book -> /calendar
+owner on  /sessions/held -> /calendar
 owner on  /sessions/practitioners -> /calendar
+owner on  /sessions/products -> /calendar
 owner on  /sessions/rooms -> /calendar
+owner on  /sessions/timetable -> /calendar
 owner on  /settings -> (open)
 owner on  /settings/assistant-setup -> (open)
 owner on  /settings/assistants -> (open)
@@ -1912,6 +1948,7 @@ owner off /money/vat-filing-profiles -> /messages
 owner off /nfc-config -> /messages
 owner off /oauth/consent -> (open)
 owner off /onboarding -> (open)
+owner off /opening-days -> /messages
 owner off /organisation/:id/overview -> (open)
 owner off /p/:id -> (open)
 owner off /payment-config -> /messages
@@ -1933,8 +1970,11 @@ owner off /server/new-instance -> /server
 owner off /server/new-instance/first-start -> /server
 owner off /services -> /messages
 owner off /sessions/book -> /messages
+owner off /sessions/held -> /messages
 owner off /sessions/practitioners -> /messages
+owner off /sessions/products -> /messages
 owner off /sessions/rooms -> /messages
+owner off /sessions/timetable -> /messages
 owner off /settings -> (open)
 owner off /settings/assistant-setup -> (open)
 owner off /settings/assistants -> (open)

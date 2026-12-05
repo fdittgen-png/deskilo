@@ -20,6 +20,7 @@ import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/kit/page_title.dart';
+import '../../money/presentation/widgets/session_holdings_button.dart';
 import '../../workspace/providers/workspace_providers.dart' show currentWorkspaceProvider, myMemberProvider;
 import '../application/session_booking_commands.dart';
 import '../domain/session_booking.dart';
@@ -36,7 +37,7 @@ class SessionBookingScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         title: PageTitle(l10n.sessionBookingTitle),
-        actions: [HelpDot(l10n.sessionBookingTitle, anchor: HelpAnchor.sessionBooking)],
+        actions: [const SessionHoldingsButton(), HelpDot(l10n.sessionBookingTitle, anchor: HelpAnchor.sessionBooking)],
       ),
       body: workspaceId == null || memberId == null
           ? const SizedBox.shrink()

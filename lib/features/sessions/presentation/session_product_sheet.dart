@@ -1,0 +1,241 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #3633 (studio S4, PR 4) -- the sheet of a session product: what it is, what it gives (its sessions and days, or a
+// membership's quota), its price, the service categories it covers and the till item it is sold as. It checks the table's
+// rules before it saves (SessionProductRules); the server checks them again.
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show FilteringTextInputFormatter;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../core/format/amount_input.dart' show readAmountInput;
+import '../../../core/i18n/format_controller.dart';
+import '../../../core/l10n/context_l10n.dart';
+import '../../../core/ui/dropdown_field.dart';
+import '../../../core/ui/form_choice_controls.dart';
+import '../../../core/ui/form_kit.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../money/domain/service_category.dart';
+import '../../money/domain/service_item.dart';
+import '../../money/providers/money_providers.dart' show allServicesProvider;
+import '../../money/providers/service_category_providers.dart' show serviceCategoriesProvider;
+import '../application/session_product_commands.dart';
+import '../domain/session_products.dart';
+import '../providers/session_product_providers.dart';
+import 'session_product_words.dart';
+
+/// The sheet of a product.
+abstract final class SessionProductSheet {
+  /// Opens the sheet of [product] (a new one when null) of [workspaceId], priced in [currency] when new.
+  static Future<void> open(
+    BuildContext context,
+    WidgetRef ref,
+    String workspaceId,
+    String currency,
+    SessionProduct? product,
+  ) async {
+    final l10n = context.l10n;
+    final commands = ref.read(sessionProductCommandsProvider);
+    final form = _ProductForm(product, currency: product?.currency ?? currency, locale: appFormatOf(context).locale);
+    await showAppFormSheet(
+      context,
+      AppFormSheet(
+        title: product == null ? l10n.sessionProductNew : l10n.sessionProductEdit,
+        submitLabel: MaterialLocalizations.of(context).saveButtonLabel,
+        submitKey: const ValueKey('session-product-save'),
+        onDispose: form.fields.dispose,
+        validate: () => form.problems(l10n),
+        onSubmit: () async {
+          final refusal = await commands.save(workspaceId, form.draft(), id: product?.id, expectedRevision: product?.revision);
+          ref.invalidate(sessionProductsProvider(workspaceId));
+          return refusal == null || !context.mounted ? null : sessionProductRefusalText(l10n, refusal);
+        },
+        builder: (context, refresh) => form.build(context, workspaceId, refresh),
+      ),
+    );
+  }
+}
+
+/// What the sheet holds while it is open.
+class _ProductForm {
+  _ProductForm(SessionProduct? product, {required this.currency, required this.locale})
+    : kind = product?.kind ?? SessionProductKind.sessionPass,
+      period = product?.quotaPeriod,
+      categories = {...?product?.categoryIds},
+      item = product?.catalogueItemId,
+      fields = FormControllers({
+        'productName': product?.name ?? '',
+        'productSessions': '${product?.sessions ?? 10}',
+        'productValidity': '${product?.validityDays ?? 180}',
+        'productQuota': '${product?.quota ?? 2}',
+        'productPrice': product == null ? '' : amountInputText(product.priceMinor, currency: product.currency, locale: locale),
+      });
+
+  final String currency;
+  final String locale;
+  final FormControllers fields;
+  SessionProductKind kind;
+  SessionQuotaPeriod? period;
+  final Set<String> categories;
+  String? item;
+
+  int? _number(String key) => int.tryParse(fields.text(key).trim());
+
+  AmountRead _price() => readAmountInput(fields.text('productPrice'), locale: locale, currency: currency, allowNegative: false);
+
+  SessionProductDraft draft() => SessionProductDraft(
+    kind: kind,
+    name: fields.text('productName'),
+    sessions: _number('productSessions'),
+    validityDays: _number('productValidity'),
+    quotaPeriod: period,
+    quota: period == null ? null : _number('productQuota'),
+    categoryIds: categories,
+    priceMinor: _price().minor ?? -1,
+    currency: currency,
+    catalogueItemId: item,
+  );
+
+  FieldErrors problems(AppLocalizations l10n) {
+    final found = SessionProductRules.problems(draft());
+    String range(int max) => l10n.sessionProductRange('$max');
+    return {
+      if (found.contains(SessionProductProblem.name)) 'productName': l10n.sessionNameRequired,
+      if (found.contains(SessionProductProblem.sessions)) 'productSessions': range(SessionProductLimits.maxSessions),
+      if (found.contains(SessionProductProblem.validity)) 'productValidity': range(SessionProductLimits.maxValidityDays),
+      if (found.contains(SessionProductProblem.quota)) 'productQuota': range(SessionProductLimits.maxQuota),
+      if (_price() case (minor: null, problem: final p))
+        'productPrice': p == null ? l10n.fieldProblemRequired : amountInputProblemText(l10n, p, currency: currency),
+    };
+  }
+
+  List<Widget> build(BuildContext context, String workspaceId, VoidCallback refresh) {
+    final l10n = context.l10n;
+    return [
+      _kindChips(l10n, refresh),
+      const FormGap(),
+      AppTextField(
+        key: const ValueKey('session-product-name'),
+        controller: fields['productName'],
+        fieldKey: 'productName',
+        label: l10n.servicesName,
+        maxLength: SessionProductLimits.nameMaxLength,
+      ),
+      if (kind == SessionProductKind.sessionPass || kind == SessionProductKind.trial)
+        _numberField('productSessions', l10n.sessionProductSessions),
+      if (kind.counted) _numberField('productValidity', l10n.sessionProductValidity),
+      if (kind == SessionProductKind.membership) ..._quota(context, refresh),
+      AppAmountField(
+        key: const ValueKey('session-product-price'),
+        controller: fields['productPrice'],
+        fieldKey: 'productPrice',
+        label: l10n.servicesPrice,
+        currency: currency,
+        allowNegative: false,
+        isRequired: true,
+      ),
+      const FormGap(),
+      ..._categories(context, workspaceId, refresh),
+      const FormGap(),
+      _item(l10n, refresh),
+    ];
+  }
+
+  Widget _kindChips(AppLocalizations l10n, VoidCallback refresh) => AppChoiceChips<SessionProductKind>(
+    key: const ValueKey('session-product-kind'),
+    choices: [
+      for (final k in SessionProductKind.values)
+        AppChoice(value: k, label: sessionProductKindName(l10n, k), key: ValueKey('session-product-kind-${k.wire}')),
+    ],
+    selected: kind,
+    onSelected: (k) {
+      kind = k;
+      refresh();
+    },
+  );
+
+  Widget _numberField(String key, String label) => AppTextField(
+    key: ValueKey('session-product-$key'),
+    controller: fields[key],
+    fieldKey: key,
+    label: label,
+    keyboardType: TextInputType.number,
+    inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+  );
+
+  List<Widget> _quota(BuildContext context, VoidCallback refresh) {
+    final l10n = context.l10n;
+    return [
+      Text(l10n.sessionProductQuotaLabel, style: Theme.of(context).textTheme.titleSmall),
+      const FormGap.small(),
+      AppChoiceChips<SessionQuotaPeriod?>(
+        key: const ValueKey('session-product-quota'),
+        choices: [
+          AppChoice(value: null, label: l10n.sessionProductQuotaUnlimited, key: const ValueKey('session-product-quota-none')),
+          AppChoice(value: SessionQuotaPeriod.week, label: l10n.sessionProductQuotaWeek, key: const ValueKey('session-product-quota-week')),
+          AppChoice(value: SessionQuotaPeriod.month, label: l10n.sessionProductQuotaMonth, key: const ValueKey('session-product-quota-month')),
+        ],
+        selected: period,
+        onSelected: (p) {
+          period = p;
+          refresh();
+        },
+      ),
+      const FormGap(),
+      if (period != null) _numberField('productQuota', l10n.sessionProductQuota),
+    ];
+  }
+
+  List<Widget> _categories(BuildContext context, String workspaceId, VoidCallback refresh) {
+    final l10n = context.l10n;
+    final text = Theme.of(context).textTheme;
+    return [
+      Text(l10n.sessionProductCategories, style: text.titleSmall),
+      Text(l10n.sessionProductCategoriesHint, style: text.bodySmall),
+      const FormGap.small(),
+      Consumer(
+        builder: (context, ref, _) {
+          // a picker offers nothing while its list loads; the product's own categories are kept as they are
+          final read = ref.watch(serviceCategoriesProvider(workspaceId));
+          final List<ServiceCategory> all = read.value ?? const []; // empty-ok: loading picker
+          return AppFilterChips<String>(
+            key: const ValueKey('session-product-categories'),
+            choices: [
+              for (final c in all)
+                AppChoice(value: c.id, label: c.label, key: ValueKey('session-product-category-${c.id}')),
+            ],
+            selected: categories,
+            onToggled: (id) {
+              if (!categories.remove(id)) categories.add(id);
+              refresh();
+            },
+          );
+        },
+      ),
+    ];
+  }
+
+  Widget _item(AppLocalizations l10n, VoidCallback refresh) => Consumer(
+    builder: (context, ref, _) => AppDropdownField<String?>(
+      key: const ValueKey('session-product-item'),
+      label: l10n.sessionProductItem,
+      value: item,
+      items: [
+        (null, l10n.sessionProductItemNone),
+        // a picker offers nothing while its list loads; the product's own item is kept as it is
+        for (final ServiceItem s in ref.watch(allServicesProvider).value ?? const []) // empty-ok: loading picker
+          if (s.active || s.id == item) (s.id, s.name),
+      ],
+      onChanged: (v) {
+        item = v;
+        refresh();
+      },
+    ),
+  );
+}
+
+/// What a refusal says.
+String sessionProductRefusalText(AppLocalizations l10n, SessionProductRefusal refusal) => switch (refusal) {
+  SessionProductRefusal.itemTaken => l10n.sessionProductItemTaken,
+  SessionProductRefusal.moved => l10n.sessionProductMoved,
+  SessionProductRefusal.failed => l10n.sessionSaveFailed,
+};

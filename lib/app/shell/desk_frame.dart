@@ -23,6 +23,7 @@ import '../route_classes.dart';
 import 'chrome_role.dart';
 import 'desk_breadcrumb.dart';
 import 'desk_scaffold.dart';
+import 'main_activity_lead.dart';
 import 'shell_app_bar.dart';
 import 'shell_destinations.dart';
 import 'shell_drawer.dart';
@@ -116,6 +117,7 @@ String _branchLocation(List<List<String>> tabs, int branch) =>
   final navs = shellNavFor(
     ref.watch(enabledFeaturesSyncProvider),
     ref.watch(myPermissionsProvider),
+    lead: ref.watch(mainActivityLeadProvider),
   );
   final paths = _tabPaths(router);
   final branch = _branchOf(paths, path);

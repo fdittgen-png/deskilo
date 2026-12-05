@@ -6941,6 +6941,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get calendarKindScheduled => 'Scheduled expenses';
 
   @override
+  String get calendarKindSession => 'Classes';
+
+  @override
   String get calendarKindValidation => 'Validations';
 
   @override
@@ -7004,6 +7007,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String calendarScheduledTitle(String name) {
     return 'Scheduled expense · $name';
+  }
+
+  @override
+  String calendarSessionInRoom(String name, String room) {
+    return '$name · $room';
   }
 
   @override
@@ -13417,6 +13425,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get featureLifecycleRetired => 'Retired';
+
+  @override
+  String get featureMainActivitiesOrderDesc =>
+      'The business chooses which main activity opens the menu and the bar: one for its staff, one for its members. Off, each role keeps its own order.';
+
+  @override
+  String get featureMainActivitiesOrderTitle => 'Main activity first';
 
   @override
   String get featureManagedProfileAccess => 'Who administers a profile';
@@ -22554,7 +22569,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get masterDataSessionPractitionersDesc => 'Who gives the sessions.';
 
   @override
+  String get masterDataSessionProductsDesc =>
+      'What the business sells to pay for its sessions.';
+
+  @override
   String get masterDataSessionRoomsDesc => 'The rooms sessions are given in.';
+
+  @override
+  String get masterDataSessionTimetableDesc =>
+      'The weekly classes and the sessions they make.';
 
   @override
   String get masterDataSitesDesc => 'Your addresses and the levels at each';
@@ -30686,6 +30709,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String quotePageTitle(String number) {
+    return 'Quote $number';
+  }
+
+  @override
   String get quoteRecordAnswer => 'Record the answer';
 
   @override
@@ -31288,6 +31316,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get refusalBooksClosedPeriodDated =>
       'This date lies inside a closed period of the books: nothing was recorded. A date in the open period is possible; only the owner can reopen the period.';
+
+  @override
+  String get refusalCalendarRange =>
+      'The calendar shows a shorter period at once. Choose fewer days.';
 
   @override
   String get refusalChangedMeanwhile =>
@@ -34767,6 +34799,76 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionBookingYouAreIn => 'You have a place';
 
   @override
+  String sessionHeldEnded(String date) {
+    return 'Ended on $date';
+  }
+
+  @override
+  String sessionHeldFrozen(String from, String to) {
+    return 'Frozen from $from to $to';
+  }
+
+  @override
+  String sessionHeldLeft(int left, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left sessions left',
+      one: '1 session left',
+    );
+    return '$_temp0 of $total';
+  }
+
+  @override
+  String get sessionHeldOpenEnd => 'No end date';
+
+  @override
+  String get sessionHeldOverSection => 'Over';
+
+  @override
+  String get sessionHeldPending => 'Waiting for its payment';
+
+  @override
+  String get sessionHeldRevoked => 'Withdrawn by the business';
+
+  @override
+  String sessionHeldUntil(String date) {
+    return 'Valid until $date';
+  }
+
+  @override
+  String sessionHeldUsedThisMonth(int used, int quota) {
+    String _temp0 = intl.Intl.pluralLogic(
+      used,
+      locale: localeName,
+      other: '$used sessions',
+      one: '1 session',
+    );
+    return 'This month: $_temp0 of $quota';
+  }
+
+  @override
+  String sessionHeldUsedThisWeek(int used, int quota) {
+    String _temp0 = intl.Intl.pluralLogic(
+      used,
+      locale: localeName,
+      other: '$used sessions',
+      one: '1 session',
+    );
+    return 'This week: $_temp0 of $quota';
+  }
+
+  @override
+  String get sessionHoldingsEmpty => 'You hold no pass or membership here.';
+
+  @override
+  String get sessionHoldingsSubtitle =>
+      'Your passes and memberships in this business: what is left and until when.';
+
+  @override
+  String get sessionHoldingsTitle => 'What I hold';
+
+  @override
   String get sessionHoursAdd => 'Add hours';
 
   @override
@@ -34865,6 +34967,131 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionPractitionersTitle => 'Practitioners';
 
   @override
+  String get sessionProductAdd => 'Add a product';
+
+  @override
+  String get sessionProductCategories => 'Service categories it covers';
+
+  @override
+  String get sessionProductCategoriesHint =>
+      'None chosen: every session service.';
+
+  @override
+  String get sessionProductEdit => 'Edit the product';
+
+  @override
+  String get sessionProductItem => 'Sold at the till as';
+
+  @override
+  String get sessionProductItemNone => 'Not sold at the till';
+
+  @override
+  String get sessionProductItemTaken =>
+      'Another active product is already sold as this item.';
+
+  @override
+  String get sessionProductKindMembership => 'Membership';
+
+  @override
+  String get sessionProductKindPass => 'Pass';
+
+  @override
+  String get sessionProductKindSingle => 'Single session';
+
+  @override
+  String get sessionProductKindTrial => 'Trial';
+
+  @override
+  String sessionProductLine(String kind, String terms, String price) {
+    return '$kind · $terms · $price';
+  }
+
+  @override
+  String get sessionProductMoved =>
+      'Someone changed this product since you opened it: it has been read again.';
+
+  @override
+  String get sessionProductNew => 'New pass or membership';
+
+  @override
+  String get sessionProductQuota => 'Sessions per period';
+
+  @override
+  String get sessionProductQuotaLabel => 'Sessions allowed';
+
+  @override
+  String get sessionProductQuotaMonth => 'Per month';
+
+  @override
+  String get sessionProductQuotaUnlimited => 'Unlimited';
+
+  @override
+  String get sessionProductQuotaWeek => 'Per week';
+
+  @override
+  String sessionProductRange(String max) {
+    return 'A number from 1 to $max.';
+  }
+
+  @override
+  String get sessionProductSessions => 'Sessions';
+
+  @override
+  String sessionProductTermsCounted(int sessions, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      sessions,
+      locale: localeName,
+      other: '$sessions sessions',
+      one: '1 session',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    return '$_temp0, valid $_temp1';
+  }
+
+  @override
+  String sessionProductTermsMonthly(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sessions a month',
+      one: '1 session a month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionProductTermsUnlimited => 'unlimited sessions';
+
+  @override
+  String sessionProductTermsWeekly(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sessions a week',
+      one: '1 session a week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionProductValidity => 'Valid for (days from its activation)';
+
+  @override
+  String get sessionProductsEmpty => 'No pass or membership yet.';
+
+  @override
+  String get sessionProductsSubtitle =>
+      'What the business sells to pay for its sessions. A change applies to the next sale; what a person already holds keeps the terms it was sold with.';
+
+  @override
+  String get sessionProductsTitle => 'Passes and memberships';
+
+  @override
   String get sessionRestore => 'Bring back';
 
   @override
@@ -34924,6 +35151,171 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sessionSaveFailed => 'It could not be saved.';
+
+  @override
+  String sessionSubscriptionCancelledFrom(String date) {
+    return 'Cancelled from $date';
+  }
+
+  @override
+  String sessionSubscriptionEndsOn(String date) {
+    return 'Ends on $date';
+  }
+
+  @override
+  String get sessionSubscriptionHowToChange =>
+      'To pause or cancel a subscription, ask the business: it makes the change, and billing follows it.';
+
+  @override
+  String sessionSubscriptionNext(String month) {
+    return 'Next month billed: $month';
+  }
+
+  @override
+  String get sessionSubscriptionNoNext => 'No further month will be billed';
+
+  @override
+  String sessionSubscriptionPausedFrom(String date) {
+    return 'Paused from $date';
+  }
+
+  @override
+  String sessionSubscriptionPrice(String price) {
+    return '$price a month';
+  }
+
+  @override
+  String get sessionSubscriptionsSection => 'Monthly subscriptions';
+
+  @override
+  String get sessionTimetableAdd => 'Add a class to the week';
+
+  @override
+  String get sessionTimetableCapacity => 'Places';
+
+  @override
+  String sessionTimetableCapacityRange(String max) {
+    return 'Places from 1 to $max.';
+  }
+
+  @override
+  String get sessionTimetableChoosePractitioner => 'Choose a practitioner.';
+
+  @override
+  String get sessionTimetableChooseRoom => 'Choose a room.';
+
+  @override
+  String get sessionTimetableChooseService => 'Choose a class.';
+
+  @override
+  String get sessionTimetableClockAfter => 'Time after the change';
+
+  @override
+  String get sessionTimetableClockBefore => 'Time before the change';
+
+  @override
+  String get sessionTimetableClockChange =>
+      'When the clock changes on that day';
+
+  @override
+  String get sessionTimetableDuration => 'Duration in minutes';
+
+  @override
+  String sessionTimetableDurationRange(String min, String max) {
+    return 'From $min to $max minutes.';
+  }
+
+  @override
+  String get sessionTimetableEdit => 'Edit the timetable entry';
+
+  @override
+  String get sessionTimetableEmpty => 'No class on the timetable yet.';
+
+  @override
+  String get sessionTimetableFrom => 'First day';
+
+  @override
+  String get sessionTimetableNew => 'New timetable entry';
+
+  @override
+  String get sessionTimetableNoClasses =>
+      'No service is offered as a class yet: choose how one is offered in its sheet.';
+
+  @override
+  String sessionTimetablePlaces(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count places',
+      one: '1 place',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionTimetablePractitioner => 'Practitioner';
+
+  @override
+  String sessionTimetableRefusedOn(String words, String day) {
+    return '$words ($day)';
+  }
+
+  @override
+  String get sessionTimetableRoom => 'Room';
+
+  @override
+  String sessionTimetableSaved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Saved: $count sessions for the coming weeks.',
+      one: 'Saved: 1 session for the coming weeks.',
+      zero: 'Saved: no session to make in the coming weeks.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionTimetableService => 'Class';
+
+  @override
+  String sessionTimetableStarts(String time) {
+    return 'Starts at $time';
+  }
+
+  @override
+  String get sessionTimetableSubtitle =>
+      'The weekly classes, and the sessions they make for the coming weeks.';
+
+  @override
+  String get sessionTimetableTitle => 'Timetable';
+
+  @override
+  String get sessionTimetableUntil => 'Last day (optional)';
+
+  @override
+  String get sessionTimetableUntilBeforeFrom =>
+      'The last day comes after the first.';
+
+  @override
+  String get sessionTimetableWeekday => 'Day';
+
+  @override
+  String sessionTimetableWeeksAhead(int weeks) {
+    String _temp0 = intl.Intl.pluralLogic(
+      weeks,
+      locale: localeName,
+      other: 'Sessions are made $weeks weeks ahead',
+      one: 'Sessions are made 1 week ahead',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionTimetableWeeksLabel => 'Weeks ahead';
+
+  @override
+  String get sessionTimetableWeeksRange => 'From 1 to 52 weeks.';
 
   @override
   String get settingCouldNotSave => 'The setting could not be saved';
@@ -35149,6 +35541,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The largest amount, in minor units of the business currency (cents), that a paid-out from the drawer may be without someone who may record outgoing payments. 0 means no limit.';
 
   @override
+  String get settingHintCounterSellingPlace =>
+      'The code of a place of the business that holds stock, for example MAIN. A sale at the till takes goods from this place and from every place below it; a till can name a place of its own.';
+
+  @override
   String get settingHintCounterTerminalOperatorMinutes =>
       'How long a cashier who authorized a till board sells on it before authorizing it again; never longer than their own sign-in.';
 
@@ -35243,6 +35639,14 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingHintMcpReadRangeDays =>
       'Fixed by the platform: the longest window one assistant read may ask for. It bounds the query; it is not a permission to scan more.';
+
+  @override
+  String get settingHintMenuMemberFirstActivity =>
+      'reserve, calendar or classes: the main activity that opens the menu and the bar for a member. The others follow in the usual order.';
+
+  @override
+  String get settingHintMenuStaffFirstActivity =>
+      'calendar, reserve, classes or till: the main activity that opens the menu and the bar for the staff, and for the owners after the overview. The others follow in the usual order.';
 
   @override
   String get settingHintMessagingEditWindowMinutes =>
@@ -35671,6 +36075,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Largest paid-out without approval';
 
   @override
+  String get settingLabelCounterSellingPlace => 'Place the till sells from';
+
+  @override
   String get settingLabelCounterTerminalOperatorMinutes =>
       'Board cashier: minutes';
 
@@ -35754,6 +36161,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingLabelMcpReadRangeDays => 'Assistant read range';
+
+  @override
+  String get settingLabelMenuMemberFirstActivity =>
+      'Menu: what members see first';
+
+  @override
+  String get settingLabelMenuStaffFirstActivity =>
+      'Menu: what the staff see first';
 
   @override
   String get settingLabelMessagingEditWindowMinutes => 'Message edit window';
@@ -39839,6 +40254,39 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stockItemsTitle => 'Items';
+
+  @override
+  String get stockLossCauseDamaged => 'Damaged';
+
+  @override
+  String get stockLossCauseExpired => 'Past its date';
+
+  @override
+  String get stockLossCauseLabel => 'Cause of the loss';
+
+  @override
+  String get stockLossCauseMissing => 'Missing';
+
+  @override
+  String get stockLossCauseNone => 'Not recorded';
+
+  @override
+  String get stockLossCauseOther => 'Other';
+
+  @override
+  String get stockLossCauseRequired => 'Say why the goods were lost.';
+
+  @override
+  String get stockLossCauseSpoiled => 'Spoiled';
+
+  @override
+  String get stockLossNoteLabel => 'Note (optional)';
+
+  @override
+  String get stockLossNoteRow => 'Note';
+
+  @override
+  String get stockLossNoteTooLong => 'The note is too long.';
 
   @override
   String stockLotLabel(String code) {
@@ -44775,12 +45223,31 @@ class AppLocalizationsEn extends AppLocalizations {
       'This reason is not on the business\'s list. Choose one from the list.';
 
   @override
+  String get tillDrawerRefusalSellingPlace =>
+      'A till cannot sell from this place. Choose a place that holds stock and is in use.';
+
+  @override
   String get tillDrawerRefusalSessionGone =>
       'This session is not open any more.';
 
   @override
   String get tillDrawerRefusalTillUnknown =>
       'This is not an active till of this business.';
+
+  @override
+  String get tillDrawerSellingPlace => 'Selling place';
+
+  @override
+  String tillDrawerSellingPlaceBusiness(String code) {
+    return 'The business’s selling place ($code)';
+  }
+
+  @override
+  String get tillDrawerSellingPlaceNote =>
+      'A sale at this till takes goods from this place and from every place below it, the first to expire first. A place beside it, such as a back store, is not sold from.';
+
+  @override
+  String get tillDrawerSellingPlaceStored => 'A place no longer in use';
 
   @override
   String get tillDrawerStateClosed => 'Closed';

@@ -43,7 +43,9 @@ const Map<String, List<String>> _masterTables = {
   'expenseCategories': ['expense_categories'],
   'serviceCategories': ['service_categories'],
   'sessionRooms': ['session_rooms'], // #3630
+  'sessionProducts': ['session_entitlement_products'], // #3633
   'sessionPractitioners': ['session_practitioners', 'session_practitioner_services', 'session_practitioner_hours'], // #3630
+  'sessionTimetable': ['session_timetable_entries', 'session_timetable_exceptions', 'session_settings'], // #3631
   'accountingExportProfiles': ['accounting_export_profiles'],
   'retentionPolicies': ['retention_policies'],
   'dataStores': ['privacy_data_stores'],
@@ -152,6 +154,12 @@ const Map<String, _Proof> _shapeChanges = {
   ),
   '1063_counter_till_drawer_transport.sql': _NoOwnerRows(
     '#4368 a new column on the tills, empty; its write is the drawer-transport command',
+  ),
+  '1084_counter_selling_place.sql': _NoOwnerRows(
+    '#4668 a new column on the tills, empty; its write is counter_till_save_v2',
+  ),
+  '1074_studio_timetable.sql': _NoOwnerRows(
+    '#3631 new tables and empty columns on the sessions; their writes are the timetable commands',
   ),
 };
 

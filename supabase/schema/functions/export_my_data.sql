@@ -153,7 +153,31 @@ begin
                             where e.workspace_id = p_workspace_id and e.member_id = v_me.id),
     'session_notices', (select coalesce(jsonb_agg(to_jsonb(n)), '[]'::jsonb)
                           from public.session_notices n
-                         where n.workspace_id = p_workspace_id and n.member_id = v_me.id)
+                         where n.workspace_id = p_workspace_id and n.member_id = v_me.id),
+    -- #3633 -- what they hold: their passes and memberships, what each paid for, the dates frozen, and their monthly
+    -- subscriptions with the months billed and the changes dated on them.
+    'session_entitlements', (select coalesce(jsonb_agg(to_jsonb(e)), '[]'::jsonb)
+                               from public.session_entitlements e
+                              where e.workspace_id = p_workspace_id and e.member_id = v_me.id),
+    'session_entitlement_uses', (select coalesce(jsonb_agg(to_jsonb(u)), '[]'::jsonb)
+                                   from public.session_entitlement_uses u
+                                   join public.session_entitlements e on e.workspace_id = u.workspace_id and e.id = u.entitlement_id
+                                  where u.workspace_id = p_workspace_id and e.member_id = v_me.id),
+    'session_entitlement_freezes', (select coalesce(jsonb_agg(to_jsonb(f)), '[]'::jsonb)
+                                      from public.session_entitlement_freezes f
+                                      join public.session_entitlements e on e.workspace_id = f.workspace_id and e.id = f.entitlement_id
+                                     where f.workspace_id = p_workspace_id and e.member_id = v_me.id),
+    'session_subscriptions', (select coalesce(jsonb_agg(to_jsonb(s)), '[]'::jsonb)
+                                from public.session_subscriptions s
+                               where s.workspace_id = p_workspace_id and s.member_id = v_me.id),
+    'session_subscription_periods', (select coalesce(jsonb_agg(to_jsonb(p)), '[]'::jsonb)
+                                       from public.session_subscription_periods p
+                                       join public.session_subscriptions s on s.workspace_id = p.workspace_id and s.id = p.subscription_id
+                                      where p.workspace_id = p_workspace_id and s.member_id = v_me.id),
+    'session_subscription_changes', (select coalesce(jsonb_agg(to_jsonb(c)), '[]'::jsonb)
+                                       from public.session_subscription_changes c
+                                       join public.session_subscriptions s on s.workspace_id = c.workspace_id and s.id = c.subscription_id
+                                      where c.workspace_id = p_workspace_id and s.member_id = v_me.id)
   ) || jsonb_build_object(
     'tax_exemption_certificates', (select coalesce(jsonb_agg(to_jsonb(c)), '[]'::jsonb)
                                      from public.tax_exemption_certificates c

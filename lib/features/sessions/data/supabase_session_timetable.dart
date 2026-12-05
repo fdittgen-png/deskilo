@@ -1,0 +1,65 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #3631 (studio S2) -- the timetable of a business: its entries read from their table, written through the server's command
+// (1074, session_entry_save), which makes their sessions in the same transaction; how many weeks ahead, in its setting.
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+import '../../../core/data/paged_fetch.dart' show fetchAllPages;
+import '../domain/session_timetable.dart';
+
+const _entries = 'session_timetable_entries';
+const _settings = 'session_settings';
+
+class SupabaseSessionTimetable implements SessionTimetableRepository {
+  SupabaseSessionTimetable(this._client);
+
+  final SupabaseClient _client;
+
+  @override
+  Future<List<TimetableEntry>> entries(String workspaceId) async {
+    final rows = await fetchAllPages(
+      table: _entries,
+      build: () => _client
+          .from(_entries)
+          .select()
+          .eq('workspace_id', workspaceId)
+          .order('weekday', ascending: true)
+          .order('starts_local', ascending: true)
+          .order('id', ascending: true),
+    );
+    return [for (final row in rows) TimetableEntry.fromRow(row)];
+  }
+
+  @override
+  Future<TimetableSaved> saveEntry(
+    String workspaceId,
+    TimetableEntryDraft draft, {
+    String? id,
+    int? expectedRevision,
+  }) async {
+    final answer = await _client.rpc<Object?>(
+      'session_entry_save',
+      params: {
+        'p_workspace_id': workspaceId,
+        'p_entry_id': id,
+        'p_expected_revision': expectedRevision,
+        'p_entry': draft.toPayload(),
+      },
+    );
+    return TimetableSaved.fromJson((answer as Map).cast<String, Object?>());
+  }
+
+  @override
+  Future<int> weeksAhead(String workspaceId) async {
+    final answer = await _client.rpc<Object?>(
+      'session_weeks_ahead',
+      params: {'p_workspace_id': workspaceId},
+    );
+    return (answer as num).toInt();
+  }
+
+  @override
+  Future<void> setWeeksAhead(String workspaceId, int weeks) => _client
+      .from(_settings)
+      .upsert({'workspace_id': workspaceId, 'generate_weeks_ahead': weeks});
+}

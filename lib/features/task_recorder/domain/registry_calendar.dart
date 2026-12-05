@@ -30,6 +30,7 @@ const Set<String> calendarKindKeys = {
   'due',
   'scheduled',
   'lease',
+  'session',
   'validation',
 };
 

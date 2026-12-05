@@ -1,7 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #3630, #3632 -- the Demo's sessions: the reference business's rooms and practitioners (a service is offered as a
-// session when the money fake's service says so), and its bookings, one book per business on the Demo's clock.
+// #3630, #3632, #3633 -- the Demo's sessions: the reference business's rooms and practitioners (a service is offered as a
+// session when the money fake's service says so), its bookings, one book per business on the Demo's clock, and the
+// passes and memberships it sells, and what a person holds of them.
+//
+// #3631 (studio S2) -- its timetable, in memory: the sessions are made from the business's day in its zone, starting
+// from the Demo's own timetable, Yoga twice a week.
 //
 // #3632 (studio S3) -- the Demo's session bookings, as 1078 keeps them: the next two weeks of the reference
 // business's classes, a place per booking up to the class's size, a waiting list behind it, a freed place going to
@@ -14,13 +18,18 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:meta/meta.dart' show visibleForTesting;
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
+import '../../calendar/calendar_item.dart';
 import '../../codes/dk_code.dart';
+import '../../time/workspace_calendar.dart' show workspaceLocationOf;
 import '../demo_table.dart';
 import '../seed/demo_session_seed.dart';
 import 'demo_money.dart';
 
-/// The overrides of the sessions in the business whose money is [money].
-List<Override> demoSessionOverrides(DemoMoney Function(Ref ref) money) => [
+/// The overrides of the sessions in the business whose money is [money] and whose time zone is named by [zone].
+List<Override> demoSessionOverrides(
+  DemoMoney Function(Ref ref) money,
+  String? Function(Ref ref) zone,
+) => [
   sessionResourceRepositoryProvider.overrideWith(
     (ref) => InMemorySessionResources(
       rooms: demoSessionRooms,
@@ -35,7 +44,83 @@ List<Override> demoSessionOverrides(DemoMoney Function(Ref ref) money) => [
   sessionBookingPortProvider.overrideWith(
     (ref) => _demoSessionBookingOf(money(ref), money(ref).clock),
   ),
+  // #3633 -- the passes and memberships the studio sells
+  sessionProductRepositoryProvider.overrideWith(
+    (ref) => InMemorySessionProducts(products: demoSessionProducts),
+  ),
+  sessionTimetableRepositoryProvider.overrideWith(
+    (ref) => InMemorySessionTimetable(
+      today: money(ref).clock,
+      location: () => workspaceLocationOf(zone(ref) ?? 'UTC'),
+      entries: demoSessionTimetable(money(ref).clock()),
+    ),
+  ),
+  // #3633 -- what each person holds in the reference business
+  sessionHoldingsPortProvider.overrideWith((ref) {
+    final now = money(ref).clock();
+    return InMemorySessionHoldings((_, _) => demoSessionHoldings(DateTime(now.year, now.month, now.day)));
+  }),
 ];
+
+/// #3633 -- what a person of the reference business holds on [today]: the ten-class pass part used, with a week frozen
+/// ahead; the membership of two classes a week, one used this week, from its monthly subscription billed to this month;
+/// and a trial class used and over.
+@visibleForTesting
+SessionHoldings demoSessionHoldings(DateTime today) {
+  DateTime day(int offset) => DateTime(today.year, today.month, today.day + offset);
+  final month = DateTime(today.year, today.month);
+  return SessionHoldings(
+    entitlements: [
+      HeldEntitlement(
+        id: 'demo-held-ten',
+        kind: SessionProductKind.sessionPass,
+        name: 'Carte 10 cours',
+        state: HeldState.active,
+        validFrom: day(-30),
+        validUntil: day(157),
+        sessions: 10,
+        sessionsLeft: 7,
+        freezes: [HeldFreeze(from: day(10), to: day(16))],
+        usedOn: [day(-21), day(-14), day(-7)],
+      ),
+      HeldEntitlement(
+        id: 'demo-held-membership',
+        kind: SessionProductKind.membership,
+        name: 'Deux cours par semaine',
+        state: HeldState.active,
+        validFrom: month,
+        validUntil: DateTime(today.year, today.month + 1, 0),
+        quotaPeriod: SessionQuotaPeriod.week,
+        quota: 2,
+        usedOn: [today],
+      ),
+      HeldEntitlement(
+        id: 'demo-held-trial',
+        kind: SessionProductKind.trial,
+        name: "Cours d'essai",
+        state: HeldState.active,
+        validFrom: day(-75),
+        validUntil: day(-45),
+        sessions: 1,
+        sessionsLeft: 0,
+        usedOn: [day(-70)],
+      ),
+    ],
+    subscriptions: [
+      HeldSubscription(
+        id: 'demo-subscription-membership',
+        name: 'Deux cours par semaine',
+        priceMinor: 5900,
+        currency: 'EUR',
+        startDate: DateTime(today.year, today.month - 2),
+        state: HeldSubscriptionState.active,
+        quotaPeriod: SessionQuotaPeriod.week,
+        quota: 2,
+        billed: {for (var i = -2; i <= 0; i++) billingMonth(DateTime(today.year, today.month + i))},
+      ),
+    ],
+  );
+}
 
 /// Hours before a class its booking is cancelled in time (the default of `sessions.cancel_deadline_hours`).
 const _cancelHours = 12;
@@ -130,6 +215,27 @@ class DemoSessionBooking implements SessionBookingPort {
     keep('pilates-5', SessionBookingState.booked);
     keep('barre-4', SessionBookingState.cancelled);
     keep('yoga-1', SessionBookingState.cancelled, late: true);
+  }
+
+  /// #3636 -- [memberId]'s classes as `calendar_items` answers them: the ones booked, waited for, offered or held,
+  /// never a cancelled one.
+  List<CalendarItem> calendarOf(String memberId) {
+    _seed(memberId);
+    return [
+      for (final b in _bookings)
+        if (b.memberId == memberId && b.booking.state != SessionBookingState.cancelled)
+          if (_sessions.byId(b.booking.sessionId) case final s?)
+            CalendarItem(
+              kind: CalendarKind.session,
+              id: b.booking.id,
+              at: s.startsAt,
+              until: s.endsAt,
+              memberId: memberId,
+              title: s.serviceName,
+              status: b.booking.state.wire,
+              link: SessionLink(s.id),
+            ),
+    ];
   }
 
   @override
@@ -258,6 +364,10 @@ class DemoSessionBooking implements SessionBookingPort {
 }
 
 final _books = Expando<DemoSessionBooking>('demo session bookings');
+
+/// #3636 -- the classes [memberId] holds in the Demo business whose money is [money], for its calendar.
+List<CalendarItem> demoSessionCalendar(DemoMoney money, String memberId) =>
+    _demoSessionBookingOf(money, money.clock).calendarOf(memberId);
 
 /// The bookings of one Demo business ([owner], its money): one book for the session, on the Demo's clock.
 DemoSessionBooking _demoSessionBookingOf(

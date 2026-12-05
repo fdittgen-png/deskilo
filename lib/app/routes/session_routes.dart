@@ -7,8 +7,11 @@
 import 'package:go_router/go_router.dart';
 
 import '../../core/navigation/routes.dart';
+import '../../features/sessions/presentation/session_holdings_screen.dart';
 import '../../features/sessions/presentation/session_practitioners_screen.dart';
+import '../../features/sessions/presentation/session_products_screen.dart';
 import '../../features/sessions/presentation/session_rooms_screen.dart';
+import '../../features/sessions/presentation/session_timetable_screen.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/domain/workspace_permission.dart';
 import '../route_access.dart';
@@ -29,5 +32,29 @@ List<RouteBase> sessionRoutes(RouteEnv env) => [
       const RouteAccess(permission: WorkspacePermission.manageServices, features: [WorkspaceFeature.sessions]),
     ),
     builder: (context, state) => const SessionPractitionersScreen(),
+  ),
+  GoRoute(
+    path: Routes.sessionTimetable,
+    redirect: env.guard(
+      const RouteAccess(permission: WorkspacePermission.manageServices, features: [WorkspaceFeature.sessions]),
+    ),
+    builder: (context, state) => const SessionTimetableScreen(),
+  ),
+  // #3633 -- the passes and memberships the business sells
+  GoRoute(
+    path: Routes.sessionProducts,
+    redirect: env.guard(
+      const RouteAccess(
+        permission: WorkspacePermission.manageServices,
+        features: [WorkspaceFeature.sessions, WorkspaceFeature.sessionPasses],
+      ),
+    ),
+    builder: (context, state) => const SessionProductsScreen(),
+  ),
+  // #3633 -- what a person holds: every member reads their own
+  GoRoute(
+    path: Routes.sessionHoldings,
+    redirect: env.guard(const RouteAccess(features: [WorkspaceFeature.sessions, WorkspaceFeature.sessionPasses])),
+    builder: (context, state) => const SessionHoldingsScreen(),
   ),
 ];

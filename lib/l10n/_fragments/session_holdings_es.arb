@@ -1,0 +1,153 @@
+{
+  "sessionHoldingsTitle": "Mis bonos y abonos",
+  "@sessionHoldingsTitle": {
+    "description": "#3633 what I hold"
+  },
+  "sessionHoldingsSubtitle": "Sus bonos y abonos en este negocio: lo que queda y hasta cuándo.",
+  "@sessionHoldingsSubtitle": {
+    "description": "#3633 what I hold"
+  },
+  "sessionHoldingsEmpty": "Aquí no tiene ningún bono ni abono.",
+  "@sessionHoldingsEmpty": {
+    "description": "#3633 what I hold"
+  },
+  "sessionHeldPending": "Pendiente de pago",
+  "@sessionHeldPending": {
+    "description": "#3633 what I hold"
+  },
+  "sessionHeldRevoked": "Retirado por el negocio",
+  "@sessionHeldRevoked": {
+    "description": "#3633 what I hold"
+  },
+  "sessionHeldLeft": "{left, plural, one{Queda 1 sesión} other{Quedan {left} sesiones}} de {total}",
+  "@sessionHeldLeft": {
+    "description": "#3633 what I hold",
+    "placeholders": {
+      "left": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionHeldUsedThisWeek": "Esta semana: {used, plural, one{1 sesión} other{{used} sesiones}} de {quota}",
+  "@sessionHeldUsedThisWeek": {
+    "description": "#3633 what I hold",
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "quota": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionHeldUsedThisMonth": "Este mes: {used, plural, one{1 sesión} other{{used} sesiones}} de {quota}",
+  "@sessionHeldUsedThisMonth": {
+    "description": "#3633 what I hold",
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "quota": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionHeldUntil": "Válido hasta el {date}",
+  "@sessionHeldUntil": {
+    "description": "#3633 what I hold",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionHeldEnded": "Terminó el {date}",
+  "@sessionHeldEnded": {
+    "description": "#3633 what I hold",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionHeldOpenEnd": "Sin fecha de fin",
+  "@sessionHeldOpenEnd": {
+    "description": "#3633 what I hold"
+  },
+  "sessionHeldFrozen": "Congelado del {from} al {to}",
+  "@sessionHeldFrozen": {
+    "description": "#3633 what I hold",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionHeldOverSection": "Terminados",
+  "@sessionHeldOverSection": {
+    "description": "#3633 what I hold"
+  },
+  "sessionSubscriptionsSection": "Abonos mensuales",
+  "@sessionSubscriptionsSection": {
+    "description": "#3633 what I hold"
+  },
+  "sessionSubscriptionHowToChange": "Para pausar o cancelar un abono, diríjase al negocio: hace el cambio, y la facturación lo sigue.",
+  "@sessionSubscriptionHowToChange": {
+    "description": "#3633 what I hold"
+  },
+  "sessionSubscriptionPrice": "{price} al mes",
+  "@sessionSubscriptionPrice": {
+    "description": "#3633 what I hold",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionSubscriptionNext": "Próximo mes facturado: {month}",
+  "@sessionSubscriptionNext": {
+    "description": "#3633 what I hold",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionSubscriptionNoNext": "No se facturará ningún otro mes",
+  "@sessionSubscriptionNoNext": {
+    "description": "#3633 what I hold"
+  },
+  "sessionSubscriptionPausedFrom": "En pausa desde el {date}",
+  "@sessionSubscriptionPausedFrom": {
+    "description": "#3633 what I hold",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionSubscriptionCancelledFrom": "Cancelado desde el {date}",
+  "@sessionSubscriptionCancelledFrom": {
+    "description": "#3633 what I hold",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionSubscriptionEndsOn": "Termina el {date}",
+  "@sessionSubscriptionEndsOn": {
+    "description": "#3633 what I hold",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  }
+}

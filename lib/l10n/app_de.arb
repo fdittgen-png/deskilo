@@ -3889,6 +3889,7 @@
     "description": "#718/#719 - calendar hub"
   },
   "calendarKindScheduled": "Geplante Ausgaben",
+  "calendarKindSession": "Kurse",
   "calendarKindValidation": "Freigaben",
   "calendarLeaseEnd": "Mietvertrag · Ende {name}",
   "@calendarLeaseEnd": {
@@ -3953,6 +3954,7 @@
       }
     }
   },
+  "calendarSessionInRoom": "{name} · {room}",
   "calendarShowOnPlan": "Auf dem Plan anzeigen",
   "calendarTimelineAllEmpty": "Auf keiner Etage gibt es an diesem Tag Reservierungen.",
   "calendarTimelineEmpty": "Keine Reservierungen auf dieser Etage an diesem Tag.",
@@ -8047,6 +8049,8 @@
   "featureLifecycleActive": "Aktiv",
   "featureLifecycleDeprecated": "Veraltet",
   "featureLifecycleRetired": "Eingestellt",
+  "featureMainActivitiesOrderDesc": "Das Unternehmen wählt, welche Hauptaktivität das Menü und die Leiste eröffnet: eine für sein Team, eine für seine Mitglieder. Aus behält jede Rolle ihre eigene Reihenfolge.",
+  "featureMainActivitiesOrderTitle": "Hauptaktivität zuerst",
   "featureManagedProfileAccess": "Wer ein Profil verwaltet",
   "@featureManagedProfileAccess": {
     "description": "#914 managed profile access: name"
@@ -13742,7 +13746,9 @@
   },
   "masterDataServicesDesc": "Die Leistungen, die Sie verkaufen",
   "masterDataSessionPractitionersDesc": "Wer die Sitzungen gibt.",
+  "masterDataSessionProductsDesc": "Was das Unternehmen verkauft, um seine Termine zu bezahlen.",
   "masterDataSessionRoomsDesc": "Die Räume der Sitzungen.",
+  "masterDataSessionTimetableDesc": "Die wöchentlichen Kurse und ihre Sitzungen.",
   "masterDataSitesDesc": "Ihre Adressen und die Ebenen an jeder",
   "masterDataSupplierContactRolesDesc": "Die Rollen der Lieferantenkontakte: Bestellungen, Rechnungen, Lieferung, Buchhaltung, eigene.",
   "@masterDataSupplierContactRolesDesc": {
@@ -17848,6 +17854,7 @@
   "quoteNoCustomers": "Legen Sie zuerst einen Rechnungskunden an: ein Angebot gilt einem solchen.",
   "quoteNotAllowedAction": "Sie dürfen das mit Angeboten in diesem Unternehmen nicht tun.",
   "quoteOrderLine": "Bestellnummer: {value}",
+  "quotePageTitle": "Angebot {number}",
   "quoteRecordAnswer": "Antwort festhalten",
   "quoteReferenceLine": "Referenz des Kunden: {value}",
   "quoteRevisionLine": "Revision {revision} · {status}",
@@ -18086,6 +18093,7 @@
   "@refusalBooksClosedPeriodDated": {
     "description": "#4492 Refusal DKB08: a goods movement or a payment is dated inside a closed period of the books."
   },
+  "refusalCalendarRange": "Der Kalender zeigt einen kürzeren Zeitraum auf einmal. Wählen Sie weniger Tage.",
   "refusalChangedMeanwhile": "Das hat sich inzwischen geändert. Öffnen Sie es erneut, um den aktuellen Stand zu sehen.",
   "refusalChoiceInUse": "Eine bereits gewählte Auswahl kann nicht entfernt oder umbenannt werden: Stellen Sie sie stattdessen ein, dann bleibt sie bei den Antworten erhalten, die sie enthalten.",
   "@refusalChoiceInUse": {
@@ -20862,6 +20870,100 @@
   "@sessionBookingYouAreIn": {
     "description": "#3632 the booking page"
   },
+  "sessionHeldEnded": "Abgelaufen am {date}",
+  "@sessionHeldEnded": {
+    "description": "#3633 what I hold",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionHeldFrozen": "Pausiert vom {from} bis {to}",
+  "@sessionHeldFrozen": {
+    "description": "#3633 what I hold",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionHeldLeft": "{left, plural, one{1 Einheit übrig} other{{left} Einheiten übrig}} von {total}",
+  "@sessionHeldLeft": {
+    "description": "#3633 what I hold",
+    "placeholders": {
+      "left": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionHeldOpenEnd": "Ohne Enddatum",
+  "@sessionHeldOpenEnd": {
+    "description": "#3633 what I hold"
+  },
+  "sessionHeldOverSection": "Beendet",
+  "@sessionHeldOverSection": {
+    "description": "#3633 what I hold"
+  },
+  "sessionHeldPending": "Wartet auf die Zahlung",
+  "@sessionHeldPending": {
+    "description": "#3633 what I hold"
+  },
+  "sessionHeldRevoked": "Vom Betrieb zurückgenommen",
+  "@sessionHeldRevoked": {
+    "description": "#3633 what I hold"
+  },
+  "sessionHeldUntil": "Gültig bis {date}",
+  "@sessionHeldUntil": {
+    "description": "#3633 what I hold",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionHeldUsedThisMonth": "Diesen Monat: {used, plural, one{1 Einheit} other{{used} Einheiten}} von {quota}",
+  "@sessionHeldUsedThisMonth": {
+    "description": "#3633 what I hold",
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "quota": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionHeldUsedThisWeek": "Diese Woche: {used, plural, one{1 Einheit} other{{used} Einheiten}} von {quota}",
+  "@sessionHeldUsedThisWeek": {
+    "description": "#3633 what I hold",
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "quota": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionHoldingsEmpty": "Sie haben hier keine Karte und keine Mitgliedschaft.",
+  "@sessionHoldingsEmpty": {
+    "description": "#3633 what I hold"
+  },
+  "sessionHoldingsSubtitle": "Ihre Karten und Mitgliedschaften in diesem Betrieb: was übrig ist und bis wann.",
+  "@sessionHoldingsSubtitle": {
+    "description": "#3633 what I hold"
+  },
+  "sessionHoldingsTitle": "Meine Karten und Mitgliedschaften",
+  "@sessionHoldingsTitle": {
+    "description": "#3633 what I hold"
+  },
   "sessionHoursAdd": "Zeiten hinzufügen",
   "sessionHoursDateRequired": "Wählen Sie das Datum.",
   "sessionHoursEndNotAfterStart": "Das Ende liegt nach dem Beginn.",
@@ -20889,6 +20991,35 @@
   "sessionPractitionersEmpty": "Noch keine Fachkraft.",
   "sessionPractitionersSubtitle": "Wer die Sitzungen gibt und welche Leistungen jede Person anbietet.",
   "sessionPractitionersTitle": "Fachkräfte",
+  "sessionProductAdd": "Produkt hinzufügen",
+  "sessionProductCategories": "Abgedeckte Leistungskategorien",
+  "sessionProductCategoriesHint": "Keine gewählt: jede Terminleistung.",
+  "sessionProductEdit": "Produkt bearbeiten",
+  "sessionProductItem": "An der Kasse verkauft als",
+  "sessionProductItemNone": "Nicht an der Kasse verkauft",
+  "sessionProductItemTaken": "Ein anderes aktives Produkt wird bereits als dieser Artikel verkauft.",
+  "sessionProductKindMembership": "Mitgliedschaft",
+  "sessionProductKindPass": "Mehrfachkarte",
+  "sessionProductKindSingle": "Einzeltermin",
+  "sessionProductKindTrial": "Probestunde",
+  "sessionProductLine": "{kind} · {terms} · {price}",
+  "sessionProductMoved": "Jemand hat dieses Produkt geändert, seit Sie es geöffnet haben: Es wurde neu geladen.",
+  "sessionProductNew": "Neue Karte oder Mitgliedschaft",
+  "sessionProductQuota": "Termine pro Zeitraum",
+  "sessionProductQuotaLabel": "Erlaubte Termine",
+  "sessionProductQuotaMonth": "Pro Monat",
+  "sessionProductQuotaUnlimited": "Unbegrenzt",
+  "sessionProductQuotaWeek": "Pro Woche",
+  "sessionProductRange": "Eine Zahl von 1 bis {max}.",
+  "sessionProductSessions": "Termine",
+  "sessionProductTermsCounted": "{sessions, plural, one{1 Termin} other{{sessions} Termine}}, {days, plural, one{1 Tag} other{{days} Tage}} gültig",
+  "sessionProductTermsMonthly": "{count, plural, one{1 Termin pro Monat} other{{count} Termine pro Monat}}",
+  "sessionProductTermsUnlimited": "unbegrenzte Termine",
+  "sessionProductTermsWeekly": "{count, plural, one{1 Termin pro Woche} other{{count} Termine pro Woche}}",
+  "sessionProductValidity": "Gültig (Tage ab der Aktivierung)",
+  "sessionProductsEmpty": "Noch keine Karte und keine Mitgliedschaft.",
+  "sessionProductsSubtitle": "Was das Unternehmen verkauft, um seine Termine zu bezahlen. Eine Änderung gilt ab dem nächsten Verkauf; was jemand bereits besitzt, behält die Bedingungen, zu denen es verkauft wurde.",
+  "sessionProductsTitle": "Karten und Mitgliedschaften",
   "sessionRestore": "Zurückholen",
   "sessionRetire": "Ausmustern",
   "sessionRetiredSection": "Ausgemustert",
@@ -20905,6 +21036,94 @@
   "sessionRoomsSubtitle": "Die Räume, in denen Sitzungen stattfinden, mit ihrer Art und der Zahl der Personen, die sie fassen.",
   "sessionRoomsTitle": "Kursräume",
   "sessionSaveFailed": "Es konnte nicht gespeichert werden.",
+  "sessionSubscriptionCancelledFrom": "Gekündigt ab {date}",
+  "@sessionSubscriptionCancelledFrom": {
+    "description": "#3633 what I hold",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionSubscriptionEndsOn": "Endet am {date}",
+  "@sessionSubscriptionEndsOn": {
+    "description": "#3633 what I hold",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionSubscriptionHowToChange": "Um ein Abonnement zu pausieren oder zu kündigen, wenden Sie sich an den Betrieb: Er nimmt die Änderung vor, und die Abrechnung folgt ihr.",
+  "@sessionSubscriptionHowToChange": {
+    "description": "#3633 what I hold"
+  },
+  "sessionSubscriptionNext": "Nächster abgerechneter Monat: {month}",
+  "@sessionSubscriptionNext": {
+    "description": "#3633 what I hold",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionSubscriptionNoNext": "Kein weiterer Monat wird abgerechnet",
+  "@sessionSubscriptionNoNext": {
+    "description": "#3633 what I hold"
+  },
+  "sessionSubscriptionPausedFrom": "Pausiert ab {date}",
+  "@sessionSubscriptionPausedFrom": {
+    "description": "#3633 what I hold",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionSubscriptionPrice": "{price} pro Monat",
+  "@sessionSubscriptionPrice": {
+    "description": "#3633 what I hold",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionSubscriptionsSection": "Monatliche Abonnements",
+  "@sessionSubscriptionsSection": {
+    "description": "#3633 what I hold"
+  },
+  "sessionTimetableAdd": "Kurs zur Woche hinzufügen",
+  "sessionTimetableCapacity": "Plätze",
+  "sessionTimetableCapacityRange": "Plätze von 1 bis {max}.",
+  "sessionTimetableChoosePractitioner": "Wählen Sie eine Fachkraft.",
+  "sessionTimetableChooseRoom": "Wählen Sie einen Raum.",
+  "sessionTimetableChooseService": "Wählen Sie einen Kurs.",
+  "sessionTimetableClockAfter": "Zeit nach der Umstellung",
+  "sessionTimetableClockBefore": "Zeit vor der Umstellung",
+  "sessionTimetableClockChange": "Wenn an dem Tag die Uhr umgestellt wird",
+  "sessionTimetableDuration": "Dauer in Minuten",
+  "sessionTimetableDurationRange": "Von {min} bis {max} Minuten.",
+  "sessionTimetableEdit": "Eintrag im Stundenplan bearbeiten",
+  "sessionTimetableEmpty": "Noch kein Kurs im Stundenplan.",
+  "sessionTimetableFrom": "Erster Tag",
+  "sessionTimetableNew": "Neuer Eintrag im Stundenplan",
+  "sessionTimetableNoClasses": "Noch keine Leistung wird als Kurs angeboten: Wählen Sie es in ihrem Blatt.",
+  "sessionTimetablePlaces": "{count, plural, one{1 Platz} other{{count} Plätze}}",
+  "sessionTimetablePractitioner": "Fachkraft",
+  "sessionTimetableRefusedOn": "{words} ({day})",
+  "sessionTimetableRoom": "Raum",
+  "sessionTimetableSaved": "{count, plural, =0{Gespeichert: keine Sitzung in den kommenden Wochen.} one{Gespeichert: 1 Sitzung für die kommenden Wochen.} other{Gespeichert: {count} Sitzungen für die kommenden Wochen.}}",
+  "sessionTimetableService": "Kurs",
+  "sessionTimetableStarts": "Beginnt um {time}",
+  "sessionTimetableSubtitle": "Die wöchentlichen Kurse und die Sitzungen, die sie für die kommenden Wochen anlegen.",
+  "sessionTimetableTitle": "Stundenplan",
+  "sessionTimetableUntil": "Letzter Tag (optional)",
+  "sessionTimetableUntilBeforeFrom": "Der letzte Tag liegt nach dem ersten.",
+  "sessionTimetableWeekday": "Tag",
+  "sessionTimetableWeeksAhead": "{weeks, plural, one{Sitzungen werden 1 Woche im Voraus angelegt} other{Sitzungen werden {weeks} Wochen im Voraus angelegt}}",
+  "sessionTimetableWeeksLabel": "Wochen im Voraus",
+  "sessionTimetableWeeksRange": "Von 1 bis 52 Wochen.",
   "settingCouldNotSave": "Die Einstellung konnte nicht gespeichert werden",
   "@settingCouldNotSave": {
     "description": "#2484 settings: Snackbar."
@@ -21077,6 +21296,7 @@
     "description": "#4373 setting hint"
   },
   "settingHintCounterPaidOutLimit": "Der größte Betrag in Untereinheiten der Betriebswährung (Cent), den eine Entnahme aus der Schublade ohne jemanden haben darf, der ausgehende Zahlungen erfassen darf. 0 heißt keine Grenze.",
+  "settingHintCounterSellingPlace": "Der Code eines Orts des Unternehmens, der Bestand führt, zum Beispiel MAIN. Ein Verkauf an der Kasse nimmt die Ware von diesem Ort und von allen Orten darunter; eine Kasse kann einen eigenen Ort nennen.",
   "settingHintCounterTerminalOperatorMinutes": "Wie lange ein Kassierer, der ein Kassenterminal freigegeben hat, darauf verkauft, bevor er es erneut freigibt; nie länger als seine eigene Anmeldung.",
   "settingHintCounterTerminalPairAttempts": "Wie oft ein Code mit einem falschen Gerät oder Nachweis vorgelegt werden darf, bevor er verbraucht ist.",
   "settingHintCounterTerminalPairMinutes": "Wie lange der Code gilt, der ein Kassengerät verbindet. Eine Änderung gilt für den nächsten Code, nicht für einen bereits vergebenen.",
@@ -21128,6 +21348,8 @@
   "@settingHintMcpReadRangeDays": {
     "description": "#2487 settings: Setting hint."
   },
+  "settingHintMenuMemberFirstActivity": "reserve, calendar oder classes: die Hauptaktivität, die das Menü und die Leiste für ein Mitglied eröffnet. Die anderen folgen in der gewohnten Reihenfolge.",
+  "settingHintMenuStaffFirstActivity": "calendar, reserve, classes oder till: die Hauptaktivität, die das Menü und die Leiste für das Team eröffnet, und für die Inhaber nach der Übersicht. Die anderen folgen in der gewohnten Reihenfolge.",
   "settingHintMessagingEditWindowMinutes": "Minuten nach dem Senden, in denen der Absender eine Nachricht noch korrigieren darf. Eine Nachricht eines Arbeitsbereichs liest den Wert ihres Arbeitsbereichs, eine persönliche oder Gruppennachricht den Plattformwert.",
   "@settingHintMessagingEditWindowMinutes": {
     "description": "#2487 settings: Setting hint."
@@ -21392,6 +21614,7 @@
     "description": "#4373 setting label"
   },
   "settingLabelCounterPaidOutLimit": "Größte Entnahme ohne Freigabe",
+  "settingLabelCounterSellingPlace": "Ort, von dem die Kasse verkauft",
   "settingLabelCounterTerminalOperatorMinutes": "Kassierer eines Geräts: Minuten",
   "settingLabelCounterTerminalPairAttempts": "Verbindungscode eines Geräts: Versuche",
   "settingLabelCounterTerminalPairMinutes": "Verbindungscode eines Geräts: Minuten",
@@ -21443,6 +21666,8 @@
   "@settingLabelMcpReadRangeDays": {
     "description": "#2487 settings: Setting label."
   },
+  "settingLabelMenuMemberFirstActivity": "Menü: was Mitglieder zuerst sehen",
+  "settingLabelMenuStaffFirstActivity": "Menü: was das Team zuerst sieht",
   "settingLabelMessagingEditWindowMinutes": "Bearbeitungsfenster für Nachrichten",
   "@settingLabelMessagingEditWindowMinutes": {
     "description": "#2487 settings: Setting label."
@@ -23623,6 +23848,17 @@
   "@stockItemsTitle": {
     "description": "the stock pages and group (#4299)"
   },
+  "stockLossCauseDamaged": "Beschädigt",
+  "stockLossCauseExpired": "Abgelaufen",
+  "stockLossCauseLabel": "Grund des Verlusts",
+  "stockLossCauseMissing": "Fehlt",
+  "stockLossCauseNone": "Nicht erfasst",
+  "stockLossCauseOther": "Sonstiges",
+  "stockLossCauseRequired": "Geben Sie an, warum die Ware verloren ist.",
+  "stockLossCauseSpoiled": "Verdorben",
+  "stockLossNoteLabel": "Notiz (optional)",
+  "stockLossNoteRow": "Notiz",
+  "stockLossNoteTooLong": "Die Notiz ist zu lang.",
   "stockLotLabel": "Charge {code}",
   "stockLotTitle": "Charge",
   "stockMappingAdd": "Lieferantenartikel hinzufügen",
@@ -26507,8 +26743,13 @@
   "tillDrawerRefusalNameTaken": "Eine andere Kasse dieses Betriebs hat diesen Namen schon.",
   "tillDrawerRefusalOpenFirst": "Öffnen Sie zuerst die Kasse: Ein Verkauf braucht eine offene Sitzung an seiner Kasse.",
   "tillDrawerRefusalReasonUnknown": "Dieser Grund steht nicht auf der Liste des Betriebs. Wählen Sie einen aus der Liste.",
+  "tillDrawerRefusalSellingPlace": "Von diesem Ort kann eine Kasse nicht verkaufen. Wählen Sie einen genutzten Ort, der Bestand führt.",
   "tillDrawerRefusalSessionGone": "Diese Sitzung ist nicht mehr offen.",
   "tillDrawerRefusalTillUnknown": "Das ist keine aktive Kasse dieses Betriebs.",
+  "tillDrawerSellingPlace": "Verkaufsort",
+  "tillDrawerSellingPlaceBusiness": "Der Verkaufsort des Betriebs ({code})",
+  "tillDrawerSellingPlaceNote": "Ein Verkauf an dieser Kasse nimmt die Ware von diesem Ort und von allen Orten darunter, das früheste Datum zuerst. Von einem Ort daneben, etwa einem Lager, wird nicht verkauft.",
+  "tillDrawerSellingPlaceStored": "Ein Ort, der nicht mehr genutzt wird",
   "tillDrawerStateClosed": "Geschlossen",
   "tillDrawerStateOff": "Abgeschaltet",
   "tillDrawerStateOpen": "Offen · Wechselgeld {float}",

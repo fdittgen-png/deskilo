@@ -10925,6 +10925,12 @@ abstract class AppLocalizations {
   /// **'Scheduled expenses'**
   String get calendarKindScheduled;
 
+  /// #3636 the calendar's kind for classes, on its filter chip
+  ///
+  /// In en, this message translates to:
+  /// **'Classes'**
+  String get calendarKindSession;
+
   /// #843 - calendar kind chip: decisions taken on events
   ///
   /// In en, this message translates to:
@@ -11032,6 +11038,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Scheduled expense · {name}'**
   String calendarScheduledTitle(String name);
+
+  /// #3636 a class in the calendar: its name and its room
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · {room}'**
+  String calendarSessionInRoom(String name, String room);
 
   /// Reservation detail sheet button jumping to the Plan tab with the seat's level shown and the seat highlighted (#182)
   ///
@@ -21719,6 +21731,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Retired'**
   String get featureLifecycleRetired;
+
+  /// #4620 what the feature does
+  ///
+  /// In en, this message translates to:
+  /// **'The business chooses which main activity opens the menu and the bar: one for its staff, one for its members. Off, each role keeps its own order.'**
+  String get featureMainActivitiesOrderDesc;
+
+  /// #4620 the feature: the business chooses the main activity that comes first
+  ///
+  /// In en, this message translates to:
+  /// **'Main activity first'**
+  String get featureMainActivitiesOrderTitle;
 
   /// #914 managed profile access: name
   ///
@@ -35820,11 +35844,23 @@ abstract class AppLocalizations {
   /// **'Who gives the sessions.'**
   String get masterDataSessionPractitionersDesc;
 
+  /// #3633 the session products editor
+  ///
+  /// In en, this message translates to:
+  /// **'What the business sells to pay for its sessions.'**
+  String get masterDataSessionProductsDesc;
+
   /// #3630 the rooms and practitioners editors: masterDataSessionRoomsDesc
   ///
   /// In en, this message translates to:
   /// **'The rooms sessions are given in.'**
   String get masterDataSessionRoomsDesc;
+
+  /// #3631 the timetable: masterDataSessionTimetableDesc
+  ///
+  /// In en, this message translates to:
+  /// **'The weekly classes and the sessions they make.'**
+  String get masterDataSessionTimetableDesc;
 
   /// #4485 one line under the Sites card
   ///
@@ -49116,6 +49152,12 @@ abstract class AppLocalizations {
   /// **'Order number: {value}'**
   String quoteOrderLine(String value);
 
+  /// the name of one quote's page in its bar: the word and the quote's number, a reference such as QUO-0001 (#4492)
+  ///
+  /// In en, this message translates to:
+  /// **'Quote {number}'**
+  String quotePageTitle(String number);
+
   /// customer quotes: the answer and the conversion (#4166)
   ///
   /// In en, this message translates to:
@@ -50057,6 +50099,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This date lies inside a closed period of the books: nothing was recorded. A date in the open period is possible; only the owner can reopen the period.'**
   String get refusalBooksClosedPeriodDated;
+
+  /// #3636 DKO12: the calendar was asked for more days than it shows at once
+  ///
+  /// In en, this message translates to:
+  /// **'The calendar shows a shorter period at once. Choose fewer days.'**
+  String get refusalCalendarRange;
 
   /// #1305 Shown when an invoice changed state before the action reached the server
   ///
@@ -55578,6 +55626,84 @@ abstract class AppLocalizations {
   /// **'You have a place'**
   String get sessionBookingYouAreIn;
 
+  /// #3633 what I hold
+  ///
+  /// In en, this message translates to:
+  /// **'Ended on {date}'**
+  String sessionHeldEnded(String date);
+
+  /// #3633 what I hold
+  ///
+  /// In en, this message translates to:
+  /// **'Frozen from {from} to {to}'**
+  String sessionHeldFrozen(String from, String to);
+
+  /// #3633 what I hold [not a count: total] -- the pass's own size, read after 'of'; it takes no noun
+  ///
+  /// In en, this message translates to:
+  /// **'{left, plural, one{1 session left} other{{left} sessions left}} of {total}'**
+  String sessionHeldLeft(int left, int total);
+
+  /// #3633 what I hold
+  ///
+  /// In en, this message translates to:
+  /// **'No end date'**
+  String get sessionHeldOpenEnd;
+
+  /// #3633 what I hold
+  ///
+  /// In en, this message translates to:
+  /// **'Over'**
+  String get sessionHeldOverSection;
+
+  /// #3633 what I hold
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for its payment'**
+  String get sessionHeldPending;
+
+  /// #3633 what I hold
+  ///
+  /// In en, this message translates to:
+  /// **'Withdrawn by the business'**
+  String get sessionHeldRevoked;
+
+  /// #3633 what I hold
+  ///
+  /// In en, this message translates to:
+  /// **'Valid until {date}'**
+  String sessionHeldUntil(String date);
+
+  /// #3633 what I hold [not a count: quota] -- the quota's size, read after 'of'; it takes no noun
+  ///
+  /// In en, this message translates to:
+  /// **'This month: {used, plural, one{1 session} other{{used} sessions}} of {quota}'**
+  String sessionHeldUsedThisMonth(int used, int quota);
+
+  /// #3633 what I hold [not a count: quota] -- the quota's size, read after 'of'; it takes no noun
+  ///
+  /// In en, this message translates to:
+  /// **'This week: {used, plural, one{1 session} other{{used} sessions}} of {quota}'**
+  String sessionHeldUsedThisWeek(int used, int quota);
+
+  /// #3633 what I hold
+  ///
+  /// In en, this message translates to:
+  /// **'You hold no pass or membership here.'**
+  String get sessionHoldingsEmpty;
+
+  /// #3633 what I hold
+  ///
+  /// In en, this message translates to:
+  /// **'Your passes and memberships in this business: what is left and until when.'**
+  String get sessionHoldingsSubtitle;
+
+  /// #3633 what I hold
+  ///
+  /// In en, this message translates to:
+  /// **'What I hold'**
+  String get sessionHoldingsTitle;
+
   /// #3630 a practitioner's weekly hours and exceptions: sessionHoursAdd
   ///
   /// In en, this message translates to:
@@ -55740,6 +55866,180 @@ abstract class AppLocalizations {
   /// **'Practitioners'**
   String get sessionPractitionersTitle;
 
+  /// #3633 the session products editor
+  ///
+  /// In en, this message translates to:
+  /// **'Add a product'**
+  String get sessionProductAdd;
+
+  /// #3633 the session products editor
+  ///
+  /// In en, this message translates to:
+  /// **'Service categories it covers'**
+  String get sessionProductCategories;
+
+  /// #3633 the session products editor
+  ///
+  /// In en, this message translates to:
+  /// **'None chosen: every session service.'**
+  String get sessionProductCategoriesHint;
+
+  /// #3633 the session products editor
+  ///
+  /// In en, this message translates to:
+  /// **'Edit the product'**
+  String get sessionProductEdit;
+
+  /// #3633 the session products editor
+  ///
+  /// In en, this message translates to:
+  /// **'Sold at the till as'**
+  String get sessionProductItem;
+
+  /// #3633 the session products editor
+  ///
+  /// In en, this message translates to:
+  /// **'Not sold at the till'**
+  String get sessionProductItemNone;
+
+  /// #3633 the session products editor
+  ///
+  /// In en, this message translates to:
+  /// **'Another active product is already sold as this item.'**
+  String get sessionProductItemTaken;
+
+  /// #3633 the session products editor
+  ///
+  /// In en, this message translates to:
+  /// **'Membership'**
+  String get sessionProductKindMembership;
+
+  /// #3633 the session products editor
+  ///
+  /// In en, this message translates to:
+  /// **'Pass'**
+  String get sessionProductKindPass;
+
+  /// #3633 the session products editor
+  ///
+  /// In en, this message translates to:
+  /// **'Single session'**
+  String get sessionProductKindSingle;
+
+  /// #3633 the session products editor
+  ///
+  /// In en, this message translates to:
+  /// **'Trial'**
+  String get sessionProductKindTrial;
+
+  /// #3633 the session products editor
+  ///
+  /// In en, this message translates to:
+  /// **'{kind} · {terms} · {price}'**
+  String sessionProductLine(String kind, String terms, String price);
+
+  /// #3633 the session products editor
+  ///
+  /// In en, this message translates to:
+  /// **'Someone changed this product since you opened it: it has been read again.'**
+  String get sessionProductMoved;
+
+  /// #3633 the session products editor
+  ///
+  /// In en, this message translates to:
+  /// **'New pass or membership'**
+  String get sessionProductNew;
+
+  /// #3633 the session products editor
+  ///
+  /// In en, this message translates to:
+  /// **'Sessions per period'**
+  String get sessionProductQuota;
+
+  /// #3633 the session products editor
+  ///
+  /// In en, this message translates to:
+  /// **'Sessions allowed'**
+  String get sessionProductQuotaLabel;
+
+  /// #3633 the session products editor
+  ///
+  /// In en, this message translates to:
+  /// **'Per month'**
+  String get sessionProductQuotaMonth;
+
+  /// #3633 the session products editor
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited'**
+  String get sessionProductQuotaUnlimited;
+
+  /// #3633 the session products editor
+  ///
+  /// In en, this message translates to:
+  /// **'Per week'**
+  String get sessionProductQuotaWeek;
+
+  /// #3633 the session products editor
+  ///
+  /// In en, this message translates to:
+  /// **'A number from 1 to {max}.'**
+  String sessionProductRange(String max);
+
+  /// #3633 the session products editor
+  ///
+  /// In en, this message translates to:
+  /// **'Sessions'**
+  String get sessionProductSessions;
+
+  /// #3633 the session products editor
+  ///
+  /// In en, this message translates to:
+  /// **'{sessions, plural, one{1 session} other{{sessions} sessions}}, valid {days, plural, one{1 day} other{{days} days}}'**
+  String sessionProductTermsCounted(int sessions, int days);
+
+  /// #3633 the session products editor
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 session a month} other{{count} sessions a month}}'**
+  String sessionProductTermsMonthly(int count);
+
+  /// #3633 the session products editor
+  ///
+  /// In en, this message translates to:
+  /// **'unlimited sessions'**
+  String get sessionProductTermsUnlimited;
+
+  /// #3633 the session products editor
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 session a week} other{{count} sessions a week}}'**
+  String sessionProductTermsWeekly(int count);
+
+  /// #3633 the session products editor
+  ///
+  /// In en, this message translates to:
+  /// **'Valid for (days from its activation)'**
+  String get sessionProductValidity;
+
+  /// #3633 the session products editor
+  ///
+  /// In en, this message translates to:
+  /// **'No pass or membership yet.'**
+  String get sessionProductsEmpty;
+
+  /// #3633 the session products editor
+  ///
+  /// In en, this message translates to:
+  /// **'What the business sells to pay for its sessions. A change applies to the next sale; what a person already holds keeps the terms it was sold with.'**
+  String get sessionProductsSubtitle;
+
+  /// #3633 the session products editor
+  ///
+  /// In en, this message translates to:
+  /// **'Passes and memberships'**
+  String get sessionProductsTitle;
+
   /// #3630 the rooms and practitioners editors: sessionRestore
   ///
   /// In en, this message translates to:
@@ -55835,6 +56135,240 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'It could not be saved.'**
   String get sessionSaveFailed;
+
+  /// #3633 what I hold
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled from {date}'**
+  String sessionSubscriptionCancelledFrom(String date);
+
+  /// #3633 what I hold
+  ///
+  /// In en, this message translates to:
+  /// **'Ends on {date}'**
+  String sessionSubscriptionEndsOn(String date);
+
+  /// #3633 what I hold
+  ///
+  /// In en, this message translates to:
+  /// **'To pause or cancel a subscription, ask the business: it makes the change, and billing follows it.'**
+  String get sessionSubscriptionHowToChange;
+
+  /// #3633 what I hold
+  ///
+  /// In en, this message translates to:
+  /// **'Next month billed: {month}'**
+  String sessionSubscriptionNext(String month);
+
+  /// #3633 what I hold
+  ///
+  /// In en, this message translates to:
+  /// **'No further month will be billed'**
+  String get sessionSubscriptionNoNext;
+
+  /// #3633 what I hold
+  ///
+  /// In en, this message translates to:
+  /// **'Paused from {date}'**
+  String sessionSubscriptionPausedFrom(String date);
+
+  /// #3633 what I hold
+  ///
+  /// In en, this message translates to:
+  /// **'{price} a month'**
+  String sessionSubscriptionPrice(String price);
+
+  /// #3633 what I hold
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly subscriptions'**
+  String get sessionSubscriptionsSection;
+
+  /// #3631 the timetable: sessionTimetableAdd
+  ///
+  /// In en, this message translates to:
+  /// **'Add a class to the week'**
+  String get sessionTimetableAdd;
+
+  /// #3631 the timetable: sessionTimetableCapacity
+  ///
+  /// In en, this message translates to:
+  /// **'Places'**
+  String get sessionTimetableCapacity;
+
+  /// #3631 the timetable: sessionTimetableCapacityRange
+  ///
+  /// In en, this message translates to:
+  /// **'Places from 1 to {max}.'**
+  String sessionTimetableCapacityRange(String max);
+
+  /// #3631 the timetable: sessionTimetableChoosePractitioner
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a practitioner.'**
+  String get sessionTimetableChoosePractitioner;
+
+  /// #3631 the timetable: sessionTimetableChooseRoom
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a room.'**
+  String get sessionTimetableChooseRoom;
+
+  /// #3631 the timetable: sessionTimetableChooseService
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a class.'**
+  String get sessionTimetableChooseService;
+
+  /// #3631 the timetable: sessionTimetableClockAfter
+  ///
+  /// In en, this message translates to:
+  /// **'Time after the change'**
+  String get sessionTimetableClockAfter;
+
+  /// #3631 the timetable: sessionTimetableClockBefore
+  ///
+  /// In en, this message translates to:
+  /// **'Time before the change'**
+  String get sessionTimetableClockBefore;
+
+  /// #3631 the timetable: sessionTimetableClockChange
+  ///
+  /// In en, this message translates to:
+  /// **'When the clock changes on that day'**
+  String get sessionTimetableClockChange;
+
+  /// #3631 the timetable: sessionTimetableDuration
+  ///
+  /// In en, this message translates to:
+  /// **'Duration in minutes'**
+  String get sessionTimetableDuration;
+
+  /// #3631 the timetable: sessionTimetableDurationRange
+  ///
+  /// In en, this message translates to:
+  /// **'From {min} to {max} minutes.'**
+  String sessionTimetableDurationRange(String min, String max);
+
+  /// #3631 the timetable: sessionTimetableEdit
+  ///
+  /// In en, this message translates to:
+  /// **'Edit the timetable entry'**
+  String get sessionTimetableEdit;
+
+  /// #3631 the timetable: sessionTimetableEmpty
+  ///
+  /// In en, this message translates to:
+  /// **'No class on the timetable yet.'**
+  String get sessionTimetableEmpty;
+
+  /// #3631 the timetable: sessionTimetableFrom
+  ///
+  /// In en, this message translates to:
+  /// **'First day'**
+  String get sessionTimetableFrom;
+
+  /// #3631 the timetable: sessionTimetableNew
+  ///
+  /// In en, this message translates to:
+  /// **'New timetable entry'**
+  String get sessionTimetableNew;
+
+  /// #3631 the timetable: sessionTimetableNoClasses
+  ///
+  /// In en, this message translates to:
+  /// **'No service is offered as a class yet: choose how one is offered in its sheet.'**
+  String get sessionTimetableNoClasses;
+
+  /// #3631 the timetable: sessionTimetablePlaces
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 place} other{{count} places}}'**
+  String sessionTimetablePlaces(int count);
+
+  /// #3631 the timetable: sessionTimetablePractitioner
+  ///
+  /// In en, this message translates to:
+  /// **'Practitioner'**
+  String get sessionTimetablePractitioner;
+
+  /// #3631 the timetable: sessionTimetableRefusedOn
+  ///
+  /// In en, this message translates to:
+  /// **'{words} ({day})'**
+  String sessionTimetableRefusedOn(String words, String day);
+
+  /// #3631 the timetable: sessionTimetableRoom
+  ///
+  /// In en, this message translates to:
+  /// **'Room'**
+  String get sessionTimetableRoom;
+
+  /// #3631 the timetable: sessionTimetableSaved
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Saved: no session to make in the coming weeks.} one{Saved: 1 session for the coming weeks.} other{Saved: {count} sessions for the coming weeks.}}'**
+  String sessionTimetableSaved(int count);
+
+  /// #3631 the timetable: sessionTimetableService
+  ///
+  /// In en, this message translates to:
+  /// **'Class'**
+  String get sessionTimetableService;
+
+  /// #3631 the timetable: sessionTimetableStarts
+  ///
+  /// In en, this message translates to:
+  /// **'Starts at {time}'**
+  String sessionTimetableStarts(String time);
+
+  /// #3631 the timetable: sessionTimetableSubtitle
+  ///
+  /// In en, this message translates to:
+  /// **'The weekly classes, and the sessions they make for the coming weeks.'**
+  String get sessionTimetableSubtitle;
+
+  /// #3631 the timetable: sessionTimetableTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Timetable'**
+  String get sessionTimetableTitle;
+
+  /// #3631 the timetable: sessionTimetableUntil
+  ///
+  /// In en, this message translates to:
+  /// **'Last day (optional)'**
+  String get sessionTimetableUntil;
+
+  /// #3631 the timetable: sessionTimetableUntilBeforeFrom
+  ///
+  /// In en, this message translates to:
+  /// **'The last day comes after the first.'**
+  String get sessionTimetableUntilBeforeFrom;
+
+  /// #3631 the timetable: sessionTimetableWeekday
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get sessionTimetableWeekday;
+
+  /// #3631 the timetable: sessionTimetableWeeksAhead
+  ///
+  /// In en, this message translates to:
+  /// **'{weeks, plural, one{Sessions are made 1 week ahead} other{Sessions are made {weeks} weeks ahead}}'**
+  String sessionTimetableWeeksAhead(int weeks);
+
+  /// #3631 the timetable: sessionTimetableWeeksLabel
+  ///
+  /// In en, this message translates to:
+  /// **'Weeks ahead'**
+  String get sessionTimetableWeeksLabel;
+
+  /// #3631 the timetable: sessionTimetableWeeksRange
+  ///
+  /// In en, this message translates to:
+  /// **'From 1 to 52 weeks.'**
+  String get sessionTimetableWeeksRange;
 
   /// #2484 settings: Snackbar.
   ///
@@ -56196,6 +56730,12 @@ abstract class AppLocalizations {
   /// **'The largest amount, in minor units of the business currency (cents), that a paid-out from the drawer may be without someone who may record outgoing payments. 0 means no limit.'**
   String get settingHintCounterPaidOutLimit;
 
+  /// #4492 the place a till sells from: the setting counter.selling_place
+  ///
+  /// In en, this message translates to:
+  /// **'The code of a place of the business that holds stock, for example MAIN. A sale at the till takes goods from this place and from every place below it; a till can name a place of its own.'**
+  String get settingHintCounterSellingPlace;
+
   /// #4454 the setting counter.terminal_operator_minutes in the business settings
   ///
   /// In en, this message translates to:
@@ -56339,6 +56879,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Fixed by the platform: the longest window one assistant read may ask for. It bounds the query; it is not a permission to scan more.'**
   String get settingHintMcpReadRangeDays;
+
+  /// #4620 a setting: a member's first main activity
+  ///
+  /// In en, this message translates to:
+  /// **'reserve, calendar or classes: the main activity that opens the menu and the bar for a member. The others follow in the usual order.'**
+  String get settingHintMenuMemberFirstActivity;
+
+  /// #4620 a setting: the staff's first main activity
+  ///
+  /// In en, this message translates to:
+  /// **'calendar, reserve, classes or till: the main activity that opens the menu and the bar for the staff, and for the owners after the overview. The others follow in the usual order.'**
+  String get settingHintMenuStaffFirstActivity;
 
   /// #2487 settings: Setting hint.
   ///
@@ -57024,6 +57576,12 @@ abstract class AppLocalizations {
   /// **'Largest paid-out without approval'**
   String get settingLabelCounterPaidOutLimit;
 
+  /// #4492 the place a till sells from: the setting counter.selling_place
+  ///
+  /// In en, this message translates to:
+  /// **'Place the till sells from'**
+  String get settingLabelCounterSellingPlace;
+
   /// #4454 the setting counter.terminal_operator_minutes in the business settings
   ///
   /// In en, this message translates to:
@@ -57167,6 +57725,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Assistant read range'**
   String get settingLabelMcpReadRangeDays;
+
+  /// #4620 a setting: a member's first main activity
+  ///
+  /// In en, this message translates to:
+  /// **'Menu: what members see first'**
+  String get settingLabelMenuMemberFirstActivity;
+
+  /// #4620 a setting: the staff's first main activity
+  ///
+  /// In en, this message translates to:
+  /// **'Menu: what the staff see first'**
+  String get settingLabelMenuStaffFirstActivity;
 
   /// #2487 settings: Setting label.
   ///
@@ -63688,6 +64258,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Items'**
   String get stockItemsTitle;
+
+  /// #4492 a loss says why: the goods were broken or damaged
+  ///
+  /// In en, this message translates to:
+  /// **'Damaged'**
+  String get stockLossCauseDamaged;
+
+  /// #4492 a loss says why: the goods passed their best-before or use-by date
+  ///
+  /// In en, this message translates to:
+  /// **'Past its date'**
+  String get stockLossCauseExpired;
+
+  /// #4492 a loss says why: the label of the choice on the take-out sheet and of the row on a movement
+  ///
+  /// In en, this message translates to:
+  /// **'Cause of the loss'**
+  String get stockLossCauseLabel;
+
+  /// #4492 a loss says why: the goods are no longer there (stolen, lost, never found)
+  ///
+  /// In en, this message translates to:
+  /// **'Missing'**
+  String get stockLossCauseMissing;
+
+  /// #4492 a loss says why: the cause row of a loss that was recorded without a cause (before causes existed, or by an older app)
+  ///
+  /// In en, this message translates to:
+  /// **'Not recorded'**
+  String get stockLossCauseNone;
+
+  /// #4492 a loss says why: a cause that is none of the others; the note says which
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get stockLossCauseOther;
+
+  /// #4492 a loss says why: shown under the choice when a loss is filed without its cause
+  ///
+  /// In en, this message translates to:
+  /// **'Say why the goods were lost.'**
+  String get stockLossCauseRequired;
+
+  /// #4492 a loss says why: the goods went bad before their date
+  ///
+  /// In en, this message translates to:
+  /// **'Spoiled'**
+  String get stockLossCauseSpoiled;
+
+  /// #4492 a loss says why: the label of the note field on the take-out sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Note (optional)'**
+  String get stockLossNoteLabel;
+
+  /// #4492 a loss says why: the label of the note row on a movement
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get stockLossNoteRow;
+
+  /// #4492 a loss says why: shown under the note field
+  ///
+  /// In en, this message translates to:
+  /// **'The note is too long.'**
+  String get stockLossNoteTooLong;
 
   /// #4161 a lot, by its code
   ///
@@ -71906,6 +72542,12 @@ abstract class AppLocalizations {
   /// **'This reason is not on the business\'s list. Choose one from the list.'**
   String get tillDrawerRefusalReasonUnknown;
 
+  /// #4492 the place a till sells from: the server refused the place chosen for a till
+  ///
+  /// In en, this message translates to:
+  /// **'A till cannot sell from this place. Choose a place that holds stock and is in use.'**
+  String get tillDrawerRefusalSellingPlace;
+
   /// #4367 till sessions: the cash drawer
   ///
   /// In en, this message translates to:
@@ -71917,6 +72559,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This is not an active till of this business.'**
   String get tillDrawerRefusalTillUnknown;
+
+  /// #4492 the place a till sells from: the label of the choice on a till's sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Selling place'**
+  String get tillDrawerSellingPlace;
+
+  /// #4492 the place a till sells from: the choice that gives a till no place of its own; code is the code of the place the business sells from, for example MAIN
+  ///
+  /// In en, this message translates to:
+  /// **'The business’s selling place ({code})'**
+  String tillDrawerSellingPlaceBusiness(String code);
+
+  /// #4492 the place a till sells from: the sentence under the choice
+  ///
+  /// In en, this message translates to:
+  /// **'A sale at this till takes goods from this place and from every place below it, the first to expire first. A place beside it, such as a back store, is not sold from.'**
+  String get tillDrawerSellingPlaceNote;
+
+  /// #4492 the place a till sells from: the place a till still has although the list no longer offers it
+  ///
+  /// In en, this message translates to:
+  /// **'A place no longer in use'**
+  String get tillDrawerSellingPlaceStored;
 
   /// #4367 till sessions: the cash drawer
   ///

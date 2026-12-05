@@ -357,7 +357,7 @@ const Map<SetupProcess, List<SetupLevel>> setupLevels = {
       features: {
         WorkspaceFeature.workspaceOverview,
         WorkspaceFeature.decisionSurface,
-        WorkspaceFeature.biReportDesigner,
+        WorkspaceFeature.biReportDesigner, WorkspaceFeature.mainActivitiesOrder, // #4620 the main activity first
       },
     ),
     SetupLevel(

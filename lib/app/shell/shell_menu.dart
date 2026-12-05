@@ -17,6 +17,7 @@ import '../../features/workspace/presentation/widgets/setup_resume_banner.dart'
 import '../../features/workspace/presentation/widgets/workspace_reports.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
 import '../route_classes.dart' show placeOf;
+import 'main_activity_lead.dart';
 import 'shell_destinations.dart';
 import 'shell_drawer_entries.dart';
 import 'shell_nav_groups.dart';
@@ -120,8 +121,11 @@ class ShellMenu {
       sections: sections,
       onSection: onSection,
     );
+    final navigation = entries.navigation(
+      lead: ref.watch(mainActivityLeadProvider),
+    );
     return ShellMenu._(
-      navigation: entries.navigation(),
+      navigation: navigation,
       administration: administration,
       reporting: reporting,
       account: entries.account(),
@@ -129,6 +133,7 @@ class ShellMenu {
         entries,
         administration: administration,
         reporting: reporting,
+        shown: {for (final e in navigation) e.key},
       ),
     );
   }

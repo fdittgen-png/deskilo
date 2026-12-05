@@ -420,6 +420,7 @@ Usted está en un espacio y quiere llegar a una pantalla. Todo está en un únic
 **Conviene saber**
 
 - Los destinos aparecen y desaparecen según las funciones que el propietario haya activado y según su rol. Un miembro sin más no ve ninguno de los grupos de administración.
+- El menú y la barra empiezan por sus actividades principales, en el orden en que trabaja su rol: un miembro empieza por **Reservar**, luego el **Calendario** y las clases; el equipo empieza por el **Calendario**, luego **Reservar**, las clases y la caja; los propietarios empiezan por el resumen. Con **Actividad principal primero** activada, la empresa elige en la configuración cuál va primero para su equipo y para sus miembros.
 - Si su espacio tiene activados los Eventos, **Eventos**, arriba a la derecha (el icono de bandeja con un contador), reúne lo ocurrido y lo que espera su decisión; cuando el Calendario contiene las alertas, use su vista **Alertas**. **Escanear un código de espacio** y **Editar espacio** aparecen en la pantalla Reservar cuando puede usarlos.
 - En una ventana ancha, el menú permanece abierto como barra lateral. Una ventana estrecha o un texto ampliado usan el menú ☰.
 - En las apps para teléfonos y ordenadores, [Estilo de navegación](#estilo-de-navegación) en Ajustes le permite elegir la barra inferior clásica con el botón redondo **Reservar**. Deslice esa barra hacia abajo para una vista de pantalla completa; deslice hacia arriba, o mantenga pulsado el botón **Reservar**, para recuperarla. Un navegador usa siempre el menú.
@@ -1104,6 +1105,7 @@ La lista es larga y usted solo busca reservas. Los chips bajo la barra la acotan
 
 - Pueden estar activados varios chips a la vez.
 - Los chips que se ofrecen dependen de lo que su espacio tenga activado, por ejemplo las validaciones.
+- Con las clases activadas, la ficha **Clases** muestra las clases que reservó o espera, con su sala y su hora; quien organiza las clases ve además todas las programadas. Una clase abre la lista de clases, o el horario para quien las organiza.
 
 **Véase también:** [La pestaña Calendario](#la-pestaña-calendario) · [Agenda, Semana y Mes en el Calendario](#agenda-semana-y-mes-en-el-calendario)
 
@@ -3331,7 +3333,7 @@ Abra **Existencias** en el menú, justo debajo de **Compras y proveedores**. Tod
 
 **Mover mercancía.** En **Traslados**, **Mover mercancía** lleva un artículo de un lugar a otro. Dos lugares de una misma sede mueven la mercancía de inmediato; lugares de sedes distintas la cargan «en camino», y allí queda, visible en **Traslados**, hasta que la otra sede la reciba. **Recibir** en una carga toma todo o parte en un lugar de la sede de destino; lo que deje fuera sigue en camino. Una cantidad es exacta tal como la escribe, y una solicitud de más de lo disponible se rechaza entera: nada se mueve.
 
-**Retirar mercancía.** Cuando la función *Retirar mercancía* está activada y su rol puede mover existencias, **Retirar mercancía** registra lo que el negocio consumió o perdió, y sale de las existencias de forma definitiva.
+**Retirar mercancía.** Cuando la función *Retirar mercancía* está activada y su rol puede mover existencias, **Retirar mercancía** registra lo que el negocio consumió o perdió, y sale de las existencias de forma definitiva. Una pérdida dice por qué: elija su causa —caducada, dañada, estropeada, falta u otra— y añada una nota si lo desea; una pérdida sin causa no se registra. La causa y la nota se muestran con el movimiento.
 
 Una venta que no puede confirmarse porque el almacén principal tiene menos de lo que pide indica lo que tiene el almacén y ofrece **Abrir las existencias** de ese artículo.
 
@@ -3509,7 +3511,7 @@ Pulse **Cobrar en efectivo** y escriba el **Efectivo entregado** (o **Importe ex
 
 Donde su país aún no permite la caja, esta nombra la operación que falta y no ofrece nada: nada se numera ni se cobra. Una línea de mercancía necesita la gestión de stock; el rechazo del servidor se dice con palabras.
 
-Un artículo trazado indica de dónde se tomó. Cuando vende un artículo seguido por lote sin elegir un lote, la venta lo toma de los lotes en existencia, primero el que caduca antes y nunca uno caducado; bajo la línea vendida, la caja muestra el código de cada lote tal como se recibió, con la cantidad tomada, por ejemplo **Lote SUP-A × 2 · Lote SUP-B × 1**, y cada pieza por su etiqueta. Si la empresa usa un lector, escanee la etiqueta de una pieza para añadirla: la venta toma exactamente las piezas escaneadas, y la misma pieza dos veces se rechaza. Estos identificadores de trazabilidad quedan fijados con el ticket: cambiar más tarde un lote o una etiqueta nunca altera un ticket ya emitido. En las existencias, la trazabilidad de un lote o de una pieza indica el ticket que lo vendió.
+Un artículo trazado indica de dónde se tomó. Cuando vende un artículo seguido por lote sin elegir un lote, la venta lo toma de los lotes en existencia, primero el que caduca antes y nunca uno caducado; bajo la línea vendida, la caja muestra el código de cada lote tal como se recibió, con la cantidad tomada, por ejemplo **Lote SUP-A × 2 · Lote SUP-B × 1**, y cada pieza por su etiqueta. Si la empresa usa un lector, escanee la etiqueta de una pieza para añadirla: la venta toma exactamente las piezas escaneadas, y la misma pieza dos veces se rechaza. Estos identificadores de trazabilidad quedan fijados con el ticket: cambiar más tarde un lote o una etiqueta nunca altera un ticket ya emitido. En las existencias, la trazabilidad de un lote o de una pieza indica el ticket que lo vendió. La caja toma la mercancía de su lugar de venta y de todos los lugares que dependen de él: el almacén principal `MAIN`, salvo que elija otro, por caja al editar la caja o para todo el negocio en el ajuste *Lugar desde el que vende la caja*. De un lugar contiguo, como una trastienda, no se vende.
 
 Para elegir el lote usted mismo, pulse **Elegir el lote** en la línea: los lotes en existencia aparecen con su fecha y lo que queda, el primero en caducar primero. Un lote caducado se muestra y no se puede elegir. **El primero en caducar (elegido por el stock)** devuelve la elección al stock. Un artículo que no se sigue por lote dice que no tiene lote que elegir.
 
@@ -4666,6 +4668,53 @@ Lleva quién da sus sesiones, los servicios de cada uno y cuándo trabaja.
 
 **Véase también:** [Salas de sesiones](#salas-de-sesiones) · [Ofrecido como sesión](#ofrecido-como-sesión)
 
+<!-- anchor: user.sessions.timetable -->
+### Horario
+
+**Público:** Administrador/a · Propietario
+
+Pone sus clases una vez en la semana; sus sesiones se crean para las próximas semanas.
+
+**Pasos**
+
+1. Abra **Datos maestros** y toque **Horario**.
+2. Toque **Añadir una clase a la semana**, elija la **Clase**, el **Profesional**, la **Sala** y el **Día**, y la hora.
+3. Revise **Duración en minutos** y **Plazas** (tomadas de la clase) y el **Primer día**, y guarde: la página dice cuántas sesiones se crearon.
+
+**Conviene saber**
+
+- No se crea ninguna sesión en un día de cierre ni en un festivo; una clase de sábado o domingo se crea como cualquier otra.
+- Toque la línea de arriba que dice con cuántas semanas de antelación, y luego **Semanas de antelación**, para cambiar con cuántas semanas de antelación se crean las sesiones; cada hora se añaden las siguientes.
+- Un profesional o una sala ya ocupados a esa hora se rechazan, y el mensaje dice el día.
+- **Cuando cambia la hora ese día** decide una hora que el cambio de hora salta o repite: **Hora de antes del cambio** o **Hora de después del cambio**.
+- Retirar una entrada quita sus sesiones sin reservas; una sesión reservada se queda como está.
+
+**Véase también:** [Profesionales](#profesionales) · [Salas de sesiones](#salas-de-sesiones)
+
+<!-- anchor: user.sessions.products -->
+### Bonos y membresías
+
+**Público:** Administrador/a · Propietario
+
+Lleva lo que su negocio vende para pagar sus sesiones: un bono de varias sesiones, una prueba, una sesión suelta o una membresía.
+
+**Pasos**
+
+1. Abra **Datos maestros** y toque **Bonos y membresías**.
+2. Toque **Añadir un producto** y elija su tipo: **Bono**, **Prueba**, **Sesión suelta** o **Membresía**.
+3. Dele un nombre y lo que da: para un bono o una prueba, sus **Sesiones** y cuántos días es **Válido** desde la activación; para una membresía, las **Sesiones permitidas** (ilimitadas, por semana o por mes).
+4. Indique su **Precio**, elija las **Categorías de servicios que cubre** (ninguna: todos los servicios por sesión) y, si la caja lo vende, el artículo como el que se **Vende en caja**. Guarde.
+
+**Conviene saber**
+
+- La tarjeta aparece cuando la función **Bonos de sesiones** está activa y puede gestionar los servicios.
+- Un cambio vale para la próxima venta. Lo que una persona ya tiene conserva las condiciones con que se vendió.
+- Dos productos activos nunca se venden como el mismo artículo de caja.
+- Si alguien cambió el producto desde que lo abrió, su cambio se rechaza y la lista se vuelve a leer.
+- Un producto nunca se borra: toque **Retirar** para dejar de venderlo, y **Recuperar** desde la lista **Retirados**.
+
+**Véase también:** [Salas de sesiones](#salas-de-sesiones)
+
 <!-- anchor: user.sessions.booking -->
 ### Clases
 
@@ -4685,6 +4734,26 @@ Reserva una plaza en las clases de las próximas dos semanas, se apunta a la lis
 - Una cancelación después del plazo de la empresa es tardía: se le pregunta antes, y según la regla de la empresa la sesión usada puede quedar gastada. Una reserva conserva la regla con la que se hizo.
 - Si la respuesta no llega, **Enviar de nuevo** es seguro: nada se reserva dos veces.
 - Un curso se reserva entero: todas sus sesiones, o ninguna.
+
+<!-- anchor: user.sessions.held -->
+### Mis bonos y abonos
+
+**Público:** Miembro · Administrador/a · Propietario
+
+Sus bonos, clases de prueba, sesiones sueltas y abonos en el negocio en el que está: lo que queda y hasta cuándo, y sus abonos mensuales.
+
+**Pasos**
+
+1. Abra **Clases** y toque **Mis bonos y abonos**, o tóquelo en **Mis finanzas**.
+2. Cada bono muestra las sesiones que quedan de las vendidas y el día hasta el que es válido; un abono con cupo muestra las sesiones usadas esta semana o este mes.
+3. En **Abonos mensuales**, cada uno muestra su precio al mes, el próximo mes facturado y el día en que una pausa, una cancelación o un fin tiene efecto.
+
+**Conviene saber**
+
+- Lo que tiene conserva las condiciones de su venta: un cambio posterior del producto no cambia nada aquí.
+- Un bono vendido y aún no pagado muestra **Pendiente de pago**; paga una sesión una vez liquidado su pago.
+- Las fechas congeladas retrasan el fin de un bono otros tantos días; una sesión en esas fechas no se paga con él.
+- Para pausar o cancelar un abono, diríjase al negocio: hace el cambio, y la facturación lo sigue.
 
 <!-- anchor: user.workspace.settings.privacy-records -->
 ### Registros de privacidad

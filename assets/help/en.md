@@ -402,6 +402,7 @@ You are in a space and want to reach a screen. Everything is in one menu, and a 
 **Good to know**
 
 - Destinations come and go with the features the owner switched on and with your role. A plain member sees none of the administration groups.
+- The menu and the bar open with your main activities, in the order your role works in: a member starts with **Reserve**, then the **Calendar** and the classes; the staff start with the **Calendar**, then **Reserve**, the classes and the till; the owners start with the overview. With **Main activity first** switched on, the business chooses which one comes first for its staff and for its members in the settings.
 - When your space has Events switched on, **Events** at the top right (the tray icon with a count) collects what happened and what awaits your decision; when the Calendar holds the alerts, use its **Alerts** view. **Scan a space code** and **Edit workspace** appear on the Reserve screen when you may use them.
 - On a wide window, the menu stays open as a sidebar. A narrow window or enlarged text uses the ☰ menu.
 - In the apps for phones and computers, [Navigation style](help:user.profile.settings.navigation) in Settings lets you choose the classic bottom bar with the round **Reserve** button. Swipe that bar down for a full-screen view; swipe up, or long-press the **Reserve** button, to bring it back. A browser always uses the menu.
@@ -1059,6 +1060,7 @@ The list is long and you only look for bookings. The chips under the bar narrow 
 
 - Several chips can be on at once.
 - Which chips are offered depends on what your space has switched on, for example validations.
+- With classes on, the **Classes** chip shows the classes you booked or wait for, with their room and time; whoever runs the classes also sees every scheduled one. A class opens the class list, or the timetable for whoever runs them.
 
 **See also:** [The Calendar tab](help:user.reserve.calendar) · [Agenda, Week and Month in the Calendar](help:user.reserve.calendar-views)
 
@@ -3182,7 +3184,7 @@ Open **Stock** in the menu, directly below **Purchases & suppliers**. Everything
 
 **Moving goods.** On **Transfers**, **Move goods** takes an item from one place to another. Two places of the same site move the goods at once; places of different sites load them onto the way, and they stay on the way, visible on **Transfers**, until the other site receives them. **Receive** on a load takes all or part of it onto a place of the destination site; what you leave out stays on the way. A quantity is exact as you type it, and a request that asks for more than is on hand is refused whole: nothing moves.
 
-**Taking goods out.** When the feature *Take out goods* is on and your role may move stock, **Take out goods** records goods used by the business or lost, and they leave the stock for good.
+**Taking goods out.** When the feature *Take out goods* is on and your role may move stock, **Take out goods** records goods used by the business or lost, and they leave the stock for good. A loss says why: choose its cause — past its date, damaged, spoiled, missing or other — and add a note if you wish; a loss without a cause is not recorded. The cause and the note are shown with the movement.
 
 A sale that cannot be confirmed because the main store holds less than it asks for says what the store holds and offers **Open the stock** for that item.
 
@@ -3352,7 +3354,7 @@ Press **Take cash** and type the **Cash given** (or **Exact amount**). Less than
 
 Where your country does not yet allow the counter, the till says which operation is missing and offers nothing: nothing is numbered and nothing is taken. A goods line needs stock management on; a refusal of the server is shown in words.
 
-A traced good names what it was taken from. When you sell an item tracked by lot without choosing a lot, the sale takes it from the lots on hand, the first to expire first and never an expired one; under the sold line the till shows each lot's code as received with the quantity taken from it, for example **Lot SUP-A × 2 · Lot SUP-B × 1**, and each piece by its tag. Where the business uses a scanner, scan a piece's tag to ring up that piece: the sale takes exactly the pieces scanned, and the same piece twice is refused. These track IDs are frozen with the receipt: changing a lot or a tag later never alters a receipt already issued. In the stock, the trace of a lot or a piece names the receipt that sold it.
+A traced good names what it was taken from. When you sell an item tracked by lot without choosing a lot, the sale takes it from the lots on hand, the first to expire first and never an expired one; under the sold line the till shows each lot's code as received with the quantity taken from it, for example **Lot SUP-A × 2 · Lot SUP-B × 1**, and each piece by its tag. Where the business uses a scanner, scan a piece's tag to ring up that piece: the sale takes exactly the pieces scanned, and the same piece twice is refused. These track IDs are frozen with the receipt: changing a lot or a tag later never alters a receipt already issued. In the stock, the trace of a lot or a piece names the receipt that sold it. The till takes goods from its selling place and from every place below it — the main store `MAIN` unless you choose another: per till when you edit the till, or for the whole business in the setting *Place the till sells from*. A place beside it, such as a back store, is not sold from.
 
 To choose the lot yourself, press **Choose the lot** on the line: the lots on hand are listed with their date and what is left, the first to expire first. A lot past its date is shown and cannot be chosen. **The first to expire (chosen by the stock)** leaves the choice to the stock again. An item that is not tracked by lot says it has no lot to choose.
 
@@ -4434,6 +4436,51 @@ You keep who gives your sessions, the services each one gives, and when they wor
 
 **See also:** [Session rooms](help:user.sessions.rooms) · [Offered as a session](help:user.money.services.session)
 
+### Timetable
+
+**Audience:** Administrator · Owner
+
+You put your classes on the week once; their sessions are made for the coming weeks.
+
+**Steps**
+
+1. Open **Master data** and tap **Timetable**.
+2. Tap **Add a class to the week**, choose the **Class**, the **Practitioner**, the **Room** and the **Day**, and set the time.
+3. Check **Duration in minutes** and **Places** (they start from the class's own) and the **First day**, then save: the page says how many sessions were made.
+
+**Good to know**
+
+- A session is never made on a closure day or a public holiday; a Saturday or Sunday class is made like any other.
+- Tap the line at the top that says how many weeks ahead sessions are made, then **Weeks ahead**, to change how many weeks ahead the sessions are made; every hour the next ones are added.
+- A practitioner or a room already busy at that time is refused, and the message names the day.
+- **When the clock changes on that day** decides a time the clock skips or repeats: **Time before the change** or **Time after the change**.
+- Retiring an entry takes away its sessions nobody booked; a booked session stays as it is.
+
+**See also:** [Practitioners](help:user.sessions.practitioners) · [Session rooms](help:user.sessions.rooms)
+
+### Passes and memberships
+
+**Audience:** Administrator · Owner
+
+You keep what your business sells to pay for its sessions: a pass of a number of sessions, a trial, a single session, or a membership.
+
+**Steps**
+
+1. Open **Master data** and tap **Passes and memberships**.
+2. Tap **Add a product** and choose its kind: **Pass**, **Trial**, **Single session** or **Membership**.
+3. Give it a name and what it gives: for a pass or a trial, its **Sessions** and how many days it is **Valid for** from its activation; for a membership, the **Sessions allowed** (unlimited, per week or per month).
+4. Fill in its **Price**, choose the **Service categories it covers** (none: every session service), and, if the till sells it, the item it is **Sold at the till as**. Save.
+
+**Good to know**
+
+- The card shows when the **Session passes** feature is on and you may manage the services.
+- A change applies to the next sale. What a person already holds keeps the terms it was sold with.
+- Two active products are never sold as the same till item.
+- If someone changed the product since you opened it, your change is refused and the list is read again.
+- A product is never deleted: tap **Retire** to stop selling it, and **Bring back** from the **Retired** list.
+
+**See also:** [Session rooms](help:user.sessions.rooms)
+
 ### Classes
 
 **Audience:** Member · Administrator · Owner
@@ -4452,6 +4499,25 @@ You book a place in the business's classes of the next two weeks, join the waiti
 - A cancellation after the business's deadline is late: you are asked first, and under the business's rule the session the booking used may stay spent. A booking keeps the rule it was made under.
 - If the answer does not arrive, **Send again** is safe: nothing is booked twice.
 - A course is booked whole: every one of its sessions, or none.
+
+### What I hold
+
+**Audience:** Member · Administrator · Owner
+
+Your passes, trials, single sessions and memberships in the business you are in: what is left and until when, and your monthly subscriptions.
+
+**Steps**
+
+1. Open **Classes** and tap **What I hold**, or tap it in **My finances**.
+2. Each pass shows the sessions left of those it was sold with, and the day it is valid until; a membership with a quota shows the sessions used this week or this month.
+3. Under **Monthly subscriptions**, each shows its price a month, the next month billed, and the day a pause, a cancellation or an end takes effect.
+
+**Good to know**
+
+- What you hold keeps the terms it was sold with: a later change of the product changes nothing here.
+- A pass sold and not yet paid shows **Waiting for its payment**; it pays for a session once its payment is settled.
+- Frozen dates move the end of a pass by as many days; a session on those dates is not paid from it.
+- To pause or cancel a subscription, ask the business: it makes the change, and billing follows it.
 
 ### Privacy records
 

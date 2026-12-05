@@ -118,6 +118,126 @@
   "@refusalSessionRequestReused": {
     "description": "#3632 a session booking refused"
   },
+  "sessionTimetableTitle": "Horario",
+  "sessionTimetableSubtitle": "Las clases de la semana y las sesiones que crean para las próximas semanas.",
+  "sessionTimetableAdd": "Añadir una clase a la semana",
+  "sessionTimetableNew": "Nueva entrada del horario",
+  "sessionTimetableEdit": "Editar la entrada del horario",
+  "sessionTimetableEmpty": "Aún no hay clases en el horario.",
+  "sessionTimetableNoClasses": "Ningún servicio se ofrece aún como clase: elíjalo en su ficha.",
+  "sessionTimetableService": "Clase",
+  "sessionTimetablePractitioner": "Profesional",
+  "sessionTimetableRoom": "Sala",
+  "sessionTimetableWeekday": "Día",
+  "sessionTimetableStarts": "Empieza a las {time}",
+  "sessionTimetableDuration": "Duración en minutos",
+  "sessionTimetableCapacity": "Plazas",
+  "sessionTimetableFrom": "Primer día",
+  "sessionTimetableUntil": "Último día (opcional)",
+  "sessionTimetableClockChange": "Cuando cambia la hora ese día",
+  "sessionTimetableClockBefore": "Hora de antes del cambio",
+  "sessionTimetableClockAfter": "Hora de después del cambio",
+  "sessionTimetablePlaces": "{count, plural, one{1 plaza} other{{count} plazas}}",
+  "sessionTimetableSaved": "{count, plural, =0{Guardado: ninguna sesión en las próximas semanas.} one{Guardado: 1 sesión para las próximas semanas.} other{Guardado: {count} sesiones para las próximas semanas.}}",
+  "sessionTimetableWeeksAhead": "{weeks, plural, one{Las sesiones se crean con 1 semana de antelación} other{Las sesiones se crean con {weeks} semanas de antelación}}",
+  "sessionTimetableWeeksLabel": "Semanas de antelación",
+  "sessionTimetableWeeksRange": "De 1 a 52 semanas.",
+  "sessionTimetableChooseService": "Elija una clase.",
+  "sessionTimetableChoosePractitioner": "Elija un profesional.",
+  "sessionTimetableChooseRoom": "Elija una sala.",
+  "sessionTimetableUntilBeforeFrom": "El último día va después del primero.",
+  "sessionTimetableCapacityRange": "Plazas de 1 a {max}.",
+  "sessionTimetableDurationRange": "De {min} a {max} minutos.",
+  "sessionTimetableRefusedOn": "{words} ({day})",
+  "masterDataSessionTimetableDesc": "Las clases de la semana y sus sesiones.",
+  "settingLabelSessionsBookingOpensDays": "Clases: apertura de reservas (días antes)",
+  "@settingLabelSessionsBookingOpensDays": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingHintSessionsBookingOpensDays": "Cuántos días antes de una clase se puede reservar.",
+  "@settingHintSessionsBookingOpensDays": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingLabelSessionsBookingClosesMinutes": "Clases: cierre de reservas (minutos antes)",
+  "@settingLabelSessionsBookingClosesMinutes": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingHintSessionsBookingClosesMinutes": "Cuántos minutos antes de una clase se cierran las reservas. 0 las deja abiertas hasta el inicio.",
+  "@settingHintSessionsBookingClosesMinutes": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingLabelSessionsCancelDeadlineHours": "Clases: cancelar a tiempo hasta (horas antes)",
+  "@settingLabelSessionsCancelDeadlineHours": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingHintSessionsCancelDeadlineHours": "Hasta cuántas horas antes de una clase una cancelación es a tiempo. Una reserva conserva el plazo con el que se hizo.",
+  "@settingHintSessionsCancelDeadlineHours": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingLabelSessionsLateCancelCost": "Clases: coste de una cancelación tardía",
+  "@settingLabelSessionsLateCancelCost": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingHintSessionsLateCancelCost": "credit: la sesión usada queda gastada; nothing: se devuelve.",
+  "@settingHintSessionsLateCancelCost": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingLabelSessionsNoShowCost": "Clases: coste de una reserva sin asistencia",
+  "@settingLabelSessionsNoShowCost": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingHintSessionsNoShowCost": "credit: la sesión usada queda gastada; nothing: se devuelve.",
+  "@settingHintSessionsNoShowCost": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingLabelSessionsMaxPlacesPerPerson": "Clases: plazas por persona",
+  "@settingLabelSessionsMaxPlacesPerPerson": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingHintSessionsMaxPlacesPerPerson": "Cuántas clases próximas puede tener una persona a la vez. 0 no fija límite.",
+  "@settingHintSessionsMaxPlacesPerPerson": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingLabelSessionsWaitingList": "Clases: lista de espera en una clase completa",
+  "@settingLabelSessionsWaitingList": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingHintSessionsWaitingList": "Una plaza liberada pasa a la primera persona en espera.",
+  "@settingHintSessionsWaitingList": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingLabelSessionsWaitingPromoteUntilMinutes": "Clases: una plaza liberada se asigna hasta (minutos antes)",
+  "@settingLabelSessionsWaitingPromoteUntilMinutes": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingHintSessionsWaitingPromoteUntilMinutes": "Después, nadie entra desde la lista sin pedirlo.",
+  "@settingHintSessionsWaitingPromoteUntilMinutes": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingLabelSessionsOfferHoldMinutes": "Clases: una plaza ofrecida se reserva durante",
+  "@settingLabelSessionsOfferHoldMinutes": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingHintSessionsOfferHoldMinutes": "Cuánto tiempo se reserva una plaza a una persona en espera que debe pagar antes.",
+  "@settingHintSessionsOfferHoldMinutes": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingLabelSessionsMinParticipants": "Clases: el grupo más pequeño",
+  "@settingLabelSessionsMinParticipants": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingHintSessionsMinParticipants": "El mínimo de participantes para que una clase se dé. 0 mantiene todas.",
+  "@settingHintSessionsMinParticipants": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingLabelSessionsMinParticipantsCheckHours": "Clases: el mínimo se comprueba (horas antes)",
+  "@settingLabelSessionsMinParticipantsCheckHours": {
+    "description": "#3632 a booking rule in the settings"
+  },
+  "settingHintSessionsMinParticipantsCheckHours": "Cuántas horas antes de una clase se compara su número de participantes con el mínimo.",
+  "@settingHintSessionsMinParticipantsCheckHours": {
+    "description": "#3632 a booking rule in the settings"
+  },
   "sessionBookingTitle": "Clases",
   "@sessionBookingTitle": {
     "description": "#3632 the booking page"
@@ -234,93 +354,5 @@
   "sessionBookingSendAgain": "Enviar de nuevo",
   "@sessionBookingSendAgain": {
     "description": "#3632 the booking page"
-  },
-  "settingLabelSessionsBookingOpensDays": "Clases: apertura de reservas (días antes)",
-  "@settingLabelSessionsBookingOpensDays": {
-    "description": "#3632 a booking rule in the settings"
-  },
-  "settingHintSessionsBookingOpensDays": "Cuántos días antes de una clase se puede reservar.",
-  "@settingHintSessionsBookingOpensDays": {
-    "description": "#3632 a booking rule in the settings"
-  },
-  "settingLabelSessionsBookingClosesMinutes": "Clases: cierre de reservas (minutos antes)",
-  "@settingLabelSessionsBookingClosesMinutes": {
-    "description": "#3632 a booking rule in the settings"
-  },
-  "settingHintSessionsBookingClosesMinutes": "Cuántos minutos antes de una clase se cierran las reservas. 0 las deja abiertas hasta el inicio.",
-  "@settingHintSessionsBookingClosesMinutes": {
-    "description": "#3632 a booking rule in the settings"
-  },
-  "settingLabelSessionsCancelDeadlineHours": "Clases: cancelar a tiempo hasta (horas antes)",
-  "@settingLabelSessionsCancelDeadlineHours": {
-    "description": "#3632 a booking rule in the settings"
-  },
-  "settingHintSessionsCancelDeadlineHours": "Hasta cuántas horas antes de una clase una cancelación es a tiempo. Una reserva conserva el plazo con el que se hizo.",
-  "@settingHintSessionsCancelDeadlineHours": {
-    "description": "#3632 a booking rule in the settings"
-  },
-  "settingLabelSessionsLateCancelCost": "Clases: coste de una cancelación tardía",
-  "@settingLabelSessionsLateCancelCost": {
-    "description": "#3632 a booking rule in the settings"
-  },
-  "settingHintSessionsLateCancelCost": "credit: la sesión usada queda gastada; nothing: se devuelve.",
-  "@settingHintSessionsLateCancelCost": {
-    "description": "#3632 a booking rule in the settings"
-  },
-  "settingLabelSessionsNoShowCost": "Clases: coste de una reserva sin asistencia",
-  "@settingLabelSessionsNoShowCost": {
-    "description": "#3632 a booking rule in the settings"
-  },
-  "settingHintSessionsNoShowCost": "credit: la sesión usada queda gastada; nothing: se devuelve.",
-  "@settingHintSessionsNoShowCost": {
-    "description": "#3632 a booking rule in the settings"
-  },
-  "settingLabelSessionsMaxPlacesPerPerson": "Clases: plazas por persona",
-  "@settingLabelSessionsMaxPlacesPerPerson": {
-    "description": "#3632 a booking rule in the settings"
-  },
-  "settingHintSessionsMaxPlacesPerPerson": "Cuántas clases próximas puede tener una persona a la vez. 0 no fija límite.",
-  "@settingHintSessionsMaxPlacesPerPerson": {
-    "description": "#3632 a booking rule in the settings"
-  },
-  "settingLabelSessionsWaitingList": "Clases: lista de espera en una clase completa",
-  "@settingLabelSessionsWaitingList": {
-    "description": "#3632 a booking rule in the settings"
-  },
-  "settingHintSessionsWaitingList": "Una plaza liberada pasa a la primera persona en espera.",
-  "@settingHintSessionsWaitingList": {
-    "description": "#3632 a booking rule in the settings"
-  },
-  "settingLabelSessionsWaitingPromoteUntilMinutes": "Clases: una plaza liberada se asigna hasta (minutos antes)",
-  "@settingLabelSessionsWaitingPromoteUntilMinutes": {
-    "description": "#3632 a booking rule in the settings"
-  },
-  "settingHintSessionsWaitingPromoteUntilMinutes": "Después, nadie entra desde la lista sin pedirlo.",
-  "@settingHintSessionsWaitingPromoteUntilMinutes": {
-    "description": "#3632 a booking rule in the settings"
-  },
-  "settingLabelSessionsOfferHoldMinutes": "Clases: una plaza ofrecida se reserva durante",
-  "@settingLabelSessionsOfferHoldMinutes": {
-    "description": "#3632 a booking rule in the settings"
-  },
-  "settingHintSessionsOfferHoldMinutes": "Cuánto tiempo se reserva una plaza a una persona en espera que debe pagar antes.",
-  "@settingHintSessionsOfferHoldMinutes": {
-    "description": "#3632 a booking rule in the settings"
-  },
-  "settingLabelSessionsMinParticipants": "Clases: el grupo más pequeño",
-  "@settingLabelSessionsMinParticipants": {
-    "description": "#3632 a booking rule in the settings"
-  },
-  "settingHintSessionsMinParticipants": "El mínimo de participantes para que una clase se dé. 0 mantiene todas.",
-  "@settingHintSessionsMinParticipants": {
-    "description": "#3632 a booking rule in the settings"
-  },
-  "settingLabelSessionsMinParticipantsCheckHours": "Clases: el mínimo se comprueba (horas antes)",
-  "@settingLabelSessionsMinParticipantsCheckHours": {
-    "description": "#3632 a booking rule in the settings"
-  },
-  "settingHintSessionsMinParticipantsCheckHours": "Cuántas horas antes de una clase se compara su número de participantes con el mínimo.",
-  "@settingHintSessionsMinParticipantsCheckHours": {
-    "description": "#3632 a booking rule in the settings"
   }
 }
