@@ -61,6 +61,7 @@ Future<bool> mainActivitiesJourney() async {
   final container = ProviderContainer(
     overrides: [mainActivityFirstStoreProvider.overrideWithValue(device)],
   );
+  await container.read(deviceFirstActivityProvider.future);
   await container
       .read(deviceFirstActivityProvider.notifier)
       .set(MainActivity.calendar);
