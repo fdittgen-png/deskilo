@@ -1923,6 +1923,7 @@ Sie bevorzugen die untere Leiste oder das Menü, das Sie vom Web kennen.
 **Gut zu wissen**
 
 - Die Zeile ist in der Webversion ausgeblendet, die immer das Menü nutzt, und erscheint nur, wenn Ihr Workspace sie anbietet.
+- Wenn Ihr Unternehmen die Reihenfolge der Hauptaktivitäten wählen lässt, zeigen die Einstellungen eines Bereichs auch **Was Ihr Menü eröffnet**: Stellen Sie eine Ihrer Hauptaktivitäten auf diesem Gerät an den Anfang oder behalten Sie **Wie Ihr Unternehmen es festgelegt hat**.
 
 **Siehe auch:** [Wie die Einstellungen aufgebaut sind](help:user.settings.organisation)
 

@@ -1923,6 +1923,7 @@ You prefer the bottom bar, or the menu you know from the web.
 **Good to know**
 
 - The row is hidden in the web version, which always uses the menu, and appears only when your workspace offers it.
+- When your business lets the order of the main activities be chosen, a space's Settings also show **What opens your menu**: put one of your main activities first on this device, or keep **As your business set it**.
 
 **See also:** [How Settings is organised](help:user.settings.organisation)
 

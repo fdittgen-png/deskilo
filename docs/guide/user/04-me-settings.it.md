@@ -344,6 +344,7 @@ Preferisce la barra in basso, oppure il menu che conosce dal web.
 **Da sapere**
 
 - La riga è nascosta nella versione web, che usa sempre il menu, e compare solo quando il suo spazio di lavoro la offre.
+- Quando la vostra azienda permette di scegliere l'ordine delle attività principali, le Impostazioni di uno spazio mostrano anche **Cosa apre il vostro menu**: mettete una delle vostre attività principali per prima su questo dispositivo, oppure mantenete **Come l'ha impostato la vostra azienda**.
 
 **Vedi anche:** [Come sono organizzate le Impostazioni](help:user.settings.organisation)
 

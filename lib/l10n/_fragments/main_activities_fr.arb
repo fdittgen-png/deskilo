@@ -4,5 +4,7 @@
   "settingLabelMenuStaffFirstActivity": "Menu : ce que l'équipe voit d'abord",
   "settingHintMenuStaffFirstActivity": "calendar, reserve, classes ou till : l'activité principale qui ouvre le menu et la barre pour l'équipe, et pour les propriétaires après la vue d'ensemble. Les autres suivent dans l'ordre habituel.",
   "settingLabelMenuMemberFirstActivity": "Menu : ce que les membres voient d'abord",
-  "settingHintMenuMemberFirstActivity": "reserve, calendar ou classes : l'activité principale qui ouvre le menu et la barre pour un membre. Les autres suivent dans l'ordre habituel."
+  "settingHintMenuMemberFirstActivity": "reserve, calendar ou classes : l'activité principale qui ouvre le menu et la barre pour un membre. Les autres suivent dans l'ordre habituel.",
+  "mainActivityFirstTitle": "Ce qui ouvre votre menu",
+  "mainActivityFirstBusiness": "Comme votre entreprise l'a réglé"
 }

@@ -22601,6 +22601,13 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get mainActivityFirstBusiness =>
+      'Come l\'ha impostato la vostra azienda';
+
+  @override
+  String get mainActivityFirstTitle => 'Cosa apre il vostro menu';
+
+  @override
   String get managedAccessAdmins => 'Admin';
 
   @override

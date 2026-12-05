@@ -1923,6 +1923,7 @@ Usted prefiere la barra inferior, o el menú que conoce de la web.
 **Conviene saber**
 
 - La fila está oculta en la versión web, que usa siempre el menú, y solo aparece cuando su espacio la ofrece.
+- Cuando su empresa permite elegir el orden de las actividades principales, la Configuración de un espacio muestra también **Lo que abre su menú**: ponga una de sus actividades principales primero en este dispositivo, o mantenga **Como lo configuró su empresa**.
 
 **Véase también:** [Cómo se organizan los Ajustes](help:user.settings.organisation)
 
