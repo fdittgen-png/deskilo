@@ -4,6 +4,7 @@
     "partOfFiles": 7,
     "fileLength": {
       "lib/core/help/help_anchors.dart": 501,
+
       "lib/app/routes/money_routes.dart": 524,
 
       "lib/core/backend/backend_settings.dart": 572,

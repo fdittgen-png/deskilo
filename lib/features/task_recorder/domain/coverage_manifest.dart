@@ -138,7 +138,7 @@ const List<RouteCoverage> routeCoverage = [
   RouteCoverage('/task-workbench', CoverageStatus.recorder),
   RouteCoverage('/account-activity', CoverageStatus.planned, owner: '#1881 B'),
   RouteCoverage('/organisation/:id/overview', CoverageStatus.planned, owner: '#1881 B'),
-  RouteCoverage('/businesses', CoverageStatus.planned, owner: '#4621'),
+  RouteCoverage('/businesses', CoverageStatus.planned, owner: '#1881 B'), // #4621
   RouteCoverage(
     '/linked-accounts',
     CoverageStatus.excluded,

@@ -6,6 +6,7 @@
 import 'package:deskilo/features/workspace/providers/businesses_summary_providers.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show yearMonth;
 import 'package:flutter_riverpod/misc.dart' show Override;
+import 'package:meta/meta.dart' show visibleForTesting;
 
 import '../text/collation.dart';
 import 'data/demo_overview_kpi_repository.dart';
@@ -18,6 +19,7 @@ List<Override> demoBusinessesSummaryOverrides(DemoFixture fixture) => [
 ];
 
 /// The businesses the persona of [fixture] runs, by name.
+@visibleForTesting
 class DemoBusinessesSummary implements BusinessesSummaryPort {
   DemoBusinessesSummary(this._fixture);
 
