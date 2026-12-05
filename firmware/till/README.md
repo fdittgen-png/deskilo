@@ -78,7 +78,7 @@ idf.py -B build-ideaspark -D SDKCONFIG=sdkconfig.ideaspark \
 idf.py -B build-e32r28t -D SDKCONFIG=sdkconfig.e32r28t \
   -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.e32r28t" build   # E32R28T (2.8 in)
 # CrowPanel P4 (10.1 in), with ESP-IDF v5.5.6's export.sh:
-idf.py -B build-crowpanel-p4 -D SDKCONFIG=sdkconfig.crowpanel-p4 -D DEPENDENCIES_LOCK=dependencies.lock.esp32p4 \
+idf.py -B build-crowpanel-p4 -D SDKCONFIG=sdkconfig.crowpanel-p4 -D DEPENDENCIES_LOCK="$PWD/dependencies.lock.esp32p4" \
   -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.crowpanel-p4" set-target esp32p4 build
 bash test/host/run.sh       # payment, board, pairing code, calibration, server address and text rules on the host
 bash test/host/run_ui.sh    # the screens in five languages (needs the LVGL of one build above)
