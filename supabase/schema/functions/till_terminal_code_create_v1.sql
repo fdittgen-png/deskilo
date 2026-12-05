@@ -18,7 +18,7 @@ begin
     raise exception 'not an active till of this business' using errcode = 'DKL02', detail = '{"reason": "till"}';
   end if;
   if p_device_id is null or p_board_profile is null
-     or p_board_profile not in ('lcdwiki_e32r40t_v1', 'ideaspark_st7789_v1', 'lcdwiki_e32r28t_v1')
+     or p_board_profile not in ('lcdwiki_e32r40t_v1', 'ideaspark_st7789_v1', 'lcdwiki_e32r28t_v1', 'elecrow_p4_101_v1')
      or coalesce(p_secret_hash, '') !~ '^[0-9a-f]{64}$' then
     raise exception 'not a till board''s QR code' using errcode = 'DKL02', detail = '{"reason": "board"}';
   end if;

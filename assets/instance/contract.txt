@@ -3305,7 +3305,7 @@ constraint till_layouts.till_layouts_workspace_id_fkey FOREIGN KEY (workspace_id
 constraint till_terminal_codes.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint till_terminal_codes.system_company_present CHECK ((company_id IS NOT NULL))
 constraint till_terminal_codes.till_terminal_codes_attempts_left_check CHECK ((attempts_left >= 0))
-constraint till_terminal_codes.till_terminal_codes_board_profile_check CHECK ((board_profile = ANY (ARRAY['lcdwiki_e32r40t_v1'::text, 'ideaspark_st7789_v1'::text, 'lcdwiki_e32r28t_v1'::text])))
+constraint till_terminal_codes.till_terminal_codes_board_profile_check CHECK ((board_profile = ANY (ARRAY['lcdwiki_e32r40t_v1'::text, 'ideaspark_st7789_v1'::text, 'lcdwiki_e32r28t_v1'::text, 'elecrow_p4_101_v1'::text])))
 constraint till_terminal_codes.till_terminal_codes_claim_secret_hash_check CHECK ((claim_secret_hash ~ '^[0-9a-f]{64}$'::text))
 constraint till_terminal_codes.till_terminal_codes_code_hash_check CHECK ((code_hash ~ '^[0-9a-f]{64}$'::text))
 constraint till_terminal_codes.till_terminal_codes_code_hash_key UNIQUE (code_hash)
@@ -3331,7 +3331,7 @@ constraint till_terminal_leases.till_terminal_leases_workspace_id_till_id_fkey F
 constraint till_terminals.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint till_terminals.system_company_present CHECK ((company_id IS NOT NULL))
 constraint till_terminals.till_terminals_approved_by_fkey FOREIGN KEY (approved_by) REFERENCES members(id) ON DELETE SET NULL
-constraint till_terminals.till_terminals_board_profile_check CHECK ((board_profile = ANY (ARRAY['lcdwiki_e32r40t_v1'::text, 'ideaspark_st7789_v1'::text, 'lcdwiki_e32r28t_v1'::text])))
+constraint till_terminals.till_terminals_board_profile_check CHECK ((board_profile = ANY (ARRAY['lcdwiki_e32r40t_v1'::text, 'ideaspark_st7789_v1'::text, 'lcdwiki_e32r28t_v1'::text, 'elecrow_p4_101_v1'::text])))
 constraint till_terminals.till_terminals_check CHECK (((status = 'paired'::text) = ((approved_at IS NOT NULL) AND (revoked_at IS NULL))))
 constraint till_terminals.till_terminals_check1 CHECK (((status = 'revoked'::text) = (revoked_at IS NOT NULL)))
 constraint till_terminals.till_terminals_code_id_fkey FOREIGN KEY (code_id) REFERENCES till_terminal_codes(id) ON DELETE SET NULL
@@ -5643,7 +5643,7 @@ routine public.till_terminal_cashier_asked(p_terminal_id uuid) -> boolean | func
 routine public.till_terminal_cashier_boards_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:ddcea42590ab
 routine public.till_terminal_claim_v1(p_code text, p_device_id uuid, p_secret_hash text, p_firmware text, p_protocol text, p_claim_request_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:94cdd4c47b69
 routine public.till_terminal_code_cancel_v1(p_code_id uuid) -> boolean | function | definer | volatile | exec:authenticated,service_role | body:f6e5ee285df5
-routine public.till_terminal_code_create_v1(p_workspace_id uuid, p_till_id uuid, p_device_id uuid, p_board_profile text, p_secret_hash text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:4bf17f0b1316
+routine public.till_terminal_code_create_v1(p_workspace_id uuid, p_till_id uuid, p_device_id uuid, p_board_profile text, p_secret_hash text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:384499d9681b
 routine public.till_terminal_code_normal(p_code text) -> text | function | invoker | immutable | exec:service_role | body:3313a21d56bb
 routine public.till_terminal_current_lease(p_terminal_id uuid) -> till_terminal_leases | function | definer | stable | exec:service_role | body:5beb62dad1cf
 routine public.till_terminal_fingerprint(p_secret_hash text) -> text | function | invoker | immutable | exec:service_role | body:96803719c623
