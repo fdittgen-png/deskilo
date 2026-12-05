@@ -111,6 +111,24 @@ Map<String, Set<String>> menuTargets(
 }) {
   final targets = <String, Set<String>>{};
   for (final src in entrySources) {
+    // A local maker of entries (`DrawerEntry page(String key, …, String route) => DrawerEntry(…)`): each call names
+    // its key first and the route among its arguments.
+    for (final maker in RegExp(r'DrawerEntry (\w+)\(').allMatches(src)) {
+      for (final call in callBodies(src, maker.group(1)!)) {
+        final args = argumentsOf(call);
+        final key = args.isEmpty
+            ? null
+            : RegExp(r"^'([a-z0-9-]+)'$").firstMatch(args.first)?.group(1);
+        if (key == null) continue;
+        for (final a in args.skip(1)) {
+          final path = pathOf(a, routeConstants, names, roots, branches);
+          if (path != null) {
+            (targets[key] ??= {}).add(path.split('?').first);
+            break;
+          }
+        }
+      }
+    }
     for (final body in callBodies(src, 'DrawerEntry')) {
       final key = RegExp(r"^\s*'([a-z0-9-]+)'").firstMatch(body)?.group(1);
       if (key == null) continue;
@@ -138,6 +156,33 @@ Map<String, Set<String>> menuTargets(
     }
   }
   return targets;
+}
+
+/// The top-level arguments of a call's [body], split at its commas.
+List<String> argumentsOf(String body) {
+  final parts = <String>[];
+  var start = 0;
+  var i = 0;
+  while (i < body.length) {
+    final c = body[i];
+    if ('([{'.contains(c)) {
+      i = closingOf(body, i) + 1;
+      continue;
+    }
+    if (c == "'" || c == '"') {
+      final end = body.indexOf(c, i + 1);
+      i = end < 0 ? body.length : end + 1;
+      continue;
+    }
+    if (c == ',') {
+      parts.add(body.substring(start, i).trim());
+      start = i + 1;
+    }
+    i++;
+  }
+  final last = body.substring(start).trim();
+  if (last.isNotEmpty) parts.add(last);
+  return parts;
 }
 
 /// The literal prefix of [pattern] up to its first parameter: `/stock/where/:itemId` gives `/stock/where/`.
@@ -236,7 +281,15 @@ List<String> reachProblems(
       final onGroup =
           place != null &&
           (groups[place]?.intersection(entries).isNotEmpty ?? false);
-      if (place != null && !entries.contains(place) && !onGroup) {
+      // A place naming another entry still leads there when that entry's page links it.
+      final placeLeads =
+          place != null &&
+          (menu[place] ?? const {}).isNotEmpty &&
+          linked(r.pattern);
+      if (place != null &&
+          !entries.contains(place) &&
+          !onGroup &&
+          !placeLeads) {
         problems.add(
           '${r.pattern}: placed on $place, but the menu opens it from ${(entries.toList()..sort()).join(', ')}',
         );

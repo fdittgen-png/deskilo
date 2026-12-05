@@ -31,6 +31,12 @@ const _notNavigation = [
   'lib/l10n/',
 ];
 
+/// Routes that are not pages: a link from outside the app that opens a sheet of a page the person reaches in the app.
+/// Each says which. The list only shrinks.
+const _landings = {
+  '/space/:kind/:id': 'a space link in a mirrored message: opens the booking sheet of the space over Reserve, as the plan does',
+};
+
 String _read(String path) => File(path).readAsStringSync();
 
 void main() {
@@ -122,10 +128,28 @@ void main() {
       names: names,
     ),
   );
+  // A route that only redirects (`GoRoute(path: '/suppliers', redirect: …)`, no builder) is an old address, not a page.
+  final aliases = {
+    for (final f in filesWithExtension('lib/app/routes', '.dart'))
+      for (final body in callBodies(f.readAsStringSync(), 'GoRoute'))
+        if (!body.contains('builder:') &&
+            !body.contains('Builder:') &&
+            body.contains('redirect:'))
+          if (RegExp(r"^\s*path:\s*'([^']+)'").firstMatch(body) case final m?)
+            m.group(1)!,
+  };
   String place(String? declared) => (declared ?? '').replaceAllMapped(
     RegExp(r'\$\{ShellBranch\.(\w+)\}'),
     (m) => '${branches[m.group(1)]}',
   );
+
+  test('each landing is still a route of the table', () {
+    expect(
+      _landings.keys.where((p) => !routeRules.any((r) => r.pattern == p)),
+      isEmpty,
+      reason: 'drop a landing the table no longer has',
+    );
+  });
 
   test('the sources are read: the entries, the branches and the links', () {
     expect(menu['drawer-members'], contains('/members'));
@@ -136,12 +160,19 @@ void main() {
       reason: 'the entry opens what configureWorkspaceRoute gives',
     );
     expect(linked('/members/managed'), isTrue);
+    expect(
+      aliases,
+      contains('/suppliers'),
+      reason: 'an old address that only redirects',
+    );
   });
 
   test('every page of the business is reachable from the menu (#4673)', () {
     final desk = [
       for (final r in routeRules)
-        if (r.chrome == RouteChrome.desk)
+        if (r.chrome == RouteChrome.desk &&
+            !aliases.contains(r.pattern) &&
+            !_landings.containsKey(r.pattern))
           (
             pattern: r.pattern,
             place: r.place == null ? null : place(r.place),

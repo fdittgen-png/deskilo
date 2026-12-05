@@ -279,7 +279,7 @@ const List<RouteRule> routeRules = [
   RouteRule('/settings/sites', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.form), // #3948: a settings form
   RouteRule('/settings/retention-policies', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.form), // #4534
   RouteRule('/settings/data-stores', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.form), // #4534
-  RouteRule('/money/status', RouteClass.workspace, namesRole: true, place: 'drawer-tab-${ShellBranch.money}', measure: PageMeasure.work),
+  RouteRule('/money/status', RouteClass.workspace, namesRole: true, place: 'drawer-cash-in-out', measure: PageMeasure.work),
   RouteRule('/money/purchases', RouteClass.workspace, namesRole: true, place: 'drawer-purchases', measure: PageMeasure.work), // #3615
   RouteRule('/money/purchases/doc/:id', RouteClass.workspace, namesRole: true, place: 'drawer-purchases', measure: PageMeasure.work), // #3615
   RouteRule('/money/guest-passes', RouteClass.workspace, namesRole: true, place: 'drawer-guest-passes', measure: PageMeasure.work), // #3614
