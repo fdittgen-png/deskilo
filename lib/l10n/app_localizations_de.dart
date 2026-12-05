@@ -32063,12 +32063,20 @@ class AppLocalizationsDe extends AppLocalizations {
       'Ein Sitzungsprodukt wird in der Währung des Betriebs verkauft.';
 
   @override
+  String get refusalSessionSaleHolder =>
+      'Eine Karte wird an die Person verkauft, die sie nutzt: Wählen Sie zuerst den Kunden.';
+
+  @override
   String get refusalSessionSaleReason =>
       'Geben Sie den Grund an: ein Verkauf auf Rechnung oder eine Gutschrift braucht einen Grund.';
 
   @override
   String get refusalSessionSaleRefused =>
       'Dieses Sitzungsprodukt kann hier nicht verkauft oder vergeben werden.';
+
+  @override
+  String get refusalSessionSaleWhole =>
+      'Eine Karte wird ganz verkauft: eine oder mehrere, nie ein Teil davon.';
 
   @override
   String get refusalSessionServiceNotOffered =>

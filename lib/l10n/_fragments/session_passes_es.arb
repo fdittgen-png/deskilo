@@ -38,5 +38,13 @@
   "sessionProductTermsUnlimited": "sesiones ilimitadas",
   "sessionProductTermsCounted": "{sessions, plural, one{1 sesión} other{{sessions} sesiones}}, válido {days, plural, one{1 día} other{{days} días}}",
   "sessionProductLine": "{kind} · {terms} · {price}",
-  "masterDataSessionProductsDesc": "Lo que el negocio vende para pagar sus sesiones."
+  "masterDataSessionProductsDesc": "Lo que el negocio vende para pagar sus sesiones.",
+  "refusalSessionSaleHolder": "Un bono se vende a la persona que lo usará: elija primero el cliente.",
+  "@refusalSessionSaleHolder": {
+    "description": "#4578 a session product rung up at the till without a customer (DKO07 holder_required, 1077)"
+  },
+  "refusalSessionSaleWhole": "Un bono se vende entero: uno o varios, nunca una parte.",
+  "@refusalSessionSaleWhole": {
+    "description": "#4578 a session product rung up at the till in a part of one (DKO07 whole_units, 1077)"
+  }
 }

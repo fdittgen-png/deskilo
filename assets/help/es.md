@@ -3497,6 +3497,8 @@ Cada elemento está en la cuadrícula del ancho elegido encima. Mantenga pulsado
 
 En la caja, estos elementos siguen la venta. **Total y cambio** muestra el total que pagar y, una vez pagada la venta en efectivo, el cambio. La cesta muestra cuántas líneas tiene la venta y su importe; las líneas se cambian en la cesta junto a las teclas. **Billetes sugeridos** ofrece los billetes que un cliente puede entregar: toque uno y la venta se paga en efectivo con él, y la caja indica el cambio. El campo de escaneo ocupa su elemento; una disposición sin él mantiene el campo de escaneo encima de las teclas.
 
+**Bonos del estudio** muestra una tecla por cada bono, clase de prueba o sesión suelta que el negocio vende en caja, cuando la función **Bonos de sesiones** está activada. Un producto solo aparece cuando indica el artículo con el que se vende (**Vendido en caja como**, en Datos maestros › Bonos y membresías). Un toque lo añade como un artículo; elija primero el cliente, porque el bono pasa a ser suyo al pagarse la venta.
+
 #### Vista previa
 
 La vista previa muestra la página en el ancho elegido tal como la caja la dispone, con las proporciones de la caja, y no responde a ningún toque. En una pantalla ancha está junto a la cuadrícula; en un teléfono, **Mostrar la vista previa** la abre bajo la cuadrícula.

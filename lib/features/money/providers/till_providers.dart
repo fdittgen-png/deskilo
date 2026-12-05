@@ -18,6 +18,14 @@ final tillTagReaderProvider = Provider<Widget Function(ValueChanged<String> onTa
 
 final tillPortProvider = Provider<TillPort>((ref) => throw UnimplementedError('the till port is wired by the app'));
 
+/// #4578 -- the studio's session products the till sells, as keys of their catalogue item named by the product: those a
+/// business sells while its session passes are on (#3633). The app composes them (`tillPassKeysFromApp`): the products are
+/// the sessions'. Selling one activates what the customer holds when the receipt is final; none where nothing is composed.
+final tillPassKeysProvider = Provider.family<List<TillKey>, String>((ref, workspaceId) => const []);
+
+/// #4578 -- whether a till layout may hold the studio's passes: the editor offers the tile only then (the app composes it).
+final tillPassesOfferedProvider = Provider<bool>((ref) => false);
+
 /// #4476 -- the till's copies of a receipt: the till port itself where it prints them, null where it does not.
 final tillCopyPortProvider = Provider<TillCopyPort?>((ref) => switch (ref.watch(tillPortProvider)) {
   final TillCopyPort copies => copies,

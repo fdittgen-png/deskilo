@@ -56,7 +56,8 @@ Map<String, List<TimetableEntry>> demoSessionTimetable(DateTime today) {
   };
 }
 /// #3633 -- the passes and memberships the reference business sells: a pass of ten classes, a trial class, and a membership
-/// of two classes a week (billed monthly), with an archived pass that is no longer sold.
+/// of two classes a week (billed monthly), with an archived pass that is no longer sold. #4578: the pass and the trial are
+/// sold at the till as their catalogue items.
 const demoSessionProducts = <String, List<SessionProduct>>{
   'ws-1': [
     SessionProduct(
@@ -67,6 +68,7 @@ const demoSessionProducts = <String, List<SessionProduct>>{
       validityDays: 180,
       priceMinor: 12000,
       currency: 'EUR',
+      catalogueItemId: demoStudioPassTenId,   // #4578 -- sold at the till as its item
     ),
     SessionProduct(
       id: 'demo-product-trial',
@@ -76,6 +78,7 @@ const demoSessionProducts = <String, List<SessionProduct>>{
       validityDays: 30,
       priceMinor: 1500,
       currency: 'EUR',
+      catalogueItemId: demoStudioPassTrialId,
     ),
     SessionProduct(
       id: 'demo-product-membership',

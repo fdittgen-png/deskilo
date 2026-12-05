@@ -18391,8 +18391,16 @@
   "refusalSessionRoomTaken": "La sala è già occupata a quell'ora.",
   "refusalSessionRule": "Questa modifica viola una regola di lezioni e appuntamenti.",
   "refusalSessionSaleCurrency": "Un prodotto di sessioni si vende nella valuta dell'attività.",
+  "refusalSessionSaleHolder": "Un carnet si vende alla persona che lo userà: scelga prima il cliente.",
+  "@refusalSessionSaleHolder": {
+    "description": "#4578 a session product rung up at the till without a customer (DKO07 holder_required, 1077)"
+  },
   "refusalSessionSaleReason": "Indica il motivo: una vendita a credito o un'assegnazione ha bisogno di un motivo.",
   "refusalSessionSaleRefused": "Questo prodotto di sessioni non può essere venduto o assegnato qui.",
+  "refusalSessionSaleWhole": "Un carnet si vende intero: uno o più, mai una parte.",
+  "@refusalSessionSaleWhole": {
+    "description": "#4578 a session product rung up at the till in a part of one (DKO07 whole_units, 1077)"
+  },
   "refusalSessionServiceNotOffered": "Questo servizio non è offerto come lezione, appuntamento o corso.",
   "refusalSessionSharedRoomPending": "Questa sala è condivisa con i posti prenotabili: non può ancora ospitare sessioni dell'orario.",
   "refusalSessionSubscriptionMoved": "Questo abbonamento è cambiato da quando lo ha aperto: lo ricarichi e riprovi.",

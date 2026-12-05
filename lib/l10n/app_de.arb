@@ -18391,8 +18391,16 @@
   "refusalSessionRoomTaken": "Der Raum ist zu dieser Zeit schon belegt.",
   "refusalSessionRule": "Diese Änderung verstößt gegen eine Regel der Kurse und Termine.",
   "refusalSessionSaleCurrency": "Ein Sitzungsprodukt wird in der Währung des Betriebs verkauft.",
+  "refusalSessionSaleHolder": "Eine Karte wird an die Person verkauft, die sie nutzt: Wählen Sie zuerst den Kunden.",
+  "@refusalSessionSaleHolder": {
+    "description": "#4578 a session product rung up at the till without a customer (DKO07 holder_required, 1077)"
+  },
   "refusalSessionSaleReason": "Geben Sie den Grund an: ein Verkauf auf Rechnung oder eine Gutschrift braucht einen Grund.",
   "refusalSessionSaleRefused": "Dieses Sitzungsprodukt kann hier nicht verkauft oder vergeben werden.",
+  "refusalSessionSaleWhole": "Eine Karte wird ganz verkauft: eine oder mehrere, nie ein Teil davon.",
+  "@refusalSessionSaleWhole": {
+    "description": "#4578 a session product rung up at the till in a part of one (DKO07 whole_units, 1077)"
+  },
   "refusalSessionServiceNotOffered": "Diese Leistung wird weder als Kurs noch als Termin oder Kursreihe angeboten.",
   "refusalSessionSharedRoomPending": "Dieser Raum wird mit den buchbaren Plätzen geteilt: Er kann noch keine Sitzungen des Stundenplans aufnehmen.",
   "refusalSessionSubscriptionMoved": "Dieses Abo hat sich geändert, seit Sie es geöffnet haben: Laden Sie es neu und versuchen Sie es noch einmal.",

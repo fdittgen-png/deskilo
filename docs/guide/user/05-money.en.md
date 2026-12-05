@@ -1256,6 +1256,8 @@ Each widget sits on the grid of the width chosen above it. Long press a widget a
 
 At the till these follow the sale. **Total and change** shows the total to pay, and the change once a sale is paid in cash. The basket shows how many lines the sale has and what they come to; you change the lines in the basket beside the keys. **Suggested cash notes** offers the notes a customer may hand over: tap one and the sale is paid in cash with it, and the till says the change. The scan field sits in its widget; a layout without one keeps the scan field above the keys.
 
+**Studio passes** shows a key for each pass, trial or single session the business sells at the till, when the **Session passes** feature is on. A product shows only once it names the item it is **Sold at the till as** (Master data › Passes and memberships). A tap rings it up like an item; choose the customer first, because the pass becomes theirs when the sale is paid.
+
 <!-- anchor: user.money.till-layout.preview -->
 #### Preview
 

@@ -50656,6 +50656,12 @@ abstract class AppLocalizations {
   /// **'A session product is sold in the business\'s currency.'**
   String get refusalSessionSaleCurrency;
 
+  /// #4578 a session product rung up at the till without a customer (DKO07 holder_required, 1077)
+  ///
+  /// In en, this message translates to:
+  /// **'A pass is sold to the person who will hold it: choose the customer first.'**
+  String get refusalSessionSaleHolder;
+
   /// #3633 the words of a refused sale or grant of a session product (1075)
   ///
   /// In en, this message translates to:
@@ -50667,6 +50673,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This session product cannot be sold or granted here.'**
   String get refusalSessionSaleRefused;
+
+  /// #4578 a session product rung up at the till in a part of one (DKO07 whole_units, 1077)
+  ///
+  /// In en, this message translates to:
+  /// **'A pass is sold whole: one or more, never a part of one.'**
+  String get refusalSessionSaleWhole;
 
   /// #3630 the refusal of the session model (1065): refusalSessionServiceNotOffered
   ///

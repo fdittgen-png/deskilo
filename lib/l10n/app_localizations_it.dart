@@ -32006,12 +32006,20 @@ class AppLocalizationsIt extends AppLocalizations {
       'Un prodotto di sessioni si vende nella valuta dell\'attività.';
 
   @override
+  String get refusalSessionSaleHolder =>
+      'Un carnet si vende alla persona che lo userà: scelga prima il cliente.';
+
+  @override
   String get refusalSessionSaleReason =>
       'Indica il motivo: una vendita a credito o un\'assegnazione ha bisogno di un motivo.';
 
   @override
   String get refusalSessionSaleRefused =>
       'Questo prodotto di sessioni non può essere venduto o assegnato qui.';
+
+  @override
+  String get refusalSessionSaleWhole =>
+      'Un carnet si vende intero: uno o più, mai una parte.';
 
   @override
   String get refusalSessionServiceNotOffered =>

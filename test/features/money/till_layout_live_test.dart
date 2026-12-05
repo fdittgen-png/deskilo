@@ -101,6 +101,7 @@ Future<void> _open(
   DemoTillLayouts store,
   Size size, {
   bool on = true,
+  List<TillKey> passes = const [],
 }) async {
   final till = DemoTill(country: 'FR', currency: 'EUR', vatPercent: 20);
   _session = TillSession(port: till, workspaceId: 'ws-1');
@@ -125,6 +126,7 @@ Future<void> _open(
       tillLayoutPortProvider.overrideWithValue(store),
       tillLayoutsOnProvider.overrideWithValue(on),
       tillPortProvider.overrideWithValue(till),
+      tillPassKeysProvider.overrideWith((ref, workspaceId) => passes),   // #4578
     ],
   );
   await tester.pump();
@@ -151,6 +153,22 @@ void main() {
     };
     expect(kinds.every((k) => k.onTill), isTrue, reason: '$kinds');
     expect(validateTillLayout(studio, maxCells: 200), isEmpty);
+  });
+
+  // #4578 -- the passes tile: a key for each pass the till sells, rung up as its catalogue item; none composed, none shown
+  testWidgets('the passes tile shows a key per pass and rings up its catalogue item', (tester) async {
+    const ten = TillKey(id: 'demo-service-pass-ten', name: 'Carte 10 cours', unit: '', grossMinor: 12000);
+    const trial = TillKey(id: 'demo-service-pass-trial', name: "Cours d'essai", unit: '', grossMinor: 1500);
+    await _open(
+      tester,
+      await tester.runAsync(() => _published([_tool(TillWidgetKind.studioPasses, 0, 4, rowSpan: 2)])) as DemoTillLayouts,
+      const Size(1024, 768),
+      passes: const [ten, trial],
+    );
+    expect(find.byKey(const ValueKey('till-pass-demo-service-pass-trial')), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('till-pass-demo-service-pass-ten')));
+    await _settle(tester);
+    expect([for (final l in _session.state.value.lines) (l.itemId, l.name)], [('demo-service-pass-ten', 'Carte 10 cours')]);
   });
 
   for (final size in const [Size(390, 844), Size(1024, 768), Size(1440, 900)]) {
