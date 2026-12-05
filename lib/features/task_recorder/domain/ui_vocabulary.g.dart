@@ -14856,6 +14856,7 @@ const Set<String> uiLabelKeys = {
   'refusalBankMatchSeveralPayments',
   'refusalBankMatchUndoLaterFirst',
   'refusalBooksClosedPeriodDated',
+  'refusalCalendarRange',
   'refusalChangedMeanwhile',
   'refusalChoiceInUse',
   'refusalCounterCashEntry',

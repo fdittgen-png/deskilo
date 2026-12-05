@@ -31318,6 +31318,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'This date lies inside a closed period of the books: nothing was recorded. A date in the open period is possible; only the owner can reopen the period.';
 
   @override
+  String get refusalCalendarRange =>
+      'The calendar shows a shorter period at once. Choose fewer days.';
+
+  @override
   String get refusalChangedMeanwhile =>
       'This changed in the meantime. Reopen it to see where it stands.';
 

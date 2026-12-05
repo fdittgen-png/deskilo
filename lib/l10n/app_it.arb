@@ -18093,6 +18093,7 @@
   "@refusalBooksClosedPeriodDated": {
     "description": "#4492 Refusal DKB08: a goods movement or a payment is dated inside a closed period of the books."
   },
+  "refusalCalendarRange": "Il calendario mostra un periodo più breve alla volta. Scegli meno giorni.",
   "refusalChangedMeanwhile": "Nel frattempo è cambiato. Lo riapra per vedere a che punto è.",
   "refusalChoiceInUse": "Una scelta già fatta non può essere rimossa né rinominata: ritiratela, e resterà sulle risposte che la contengono.",
   "@refusalChoiceInUse": {

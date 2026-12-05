@@ -50100,6 +50100,12 @@ abstract class AppLocalizations {
   /// **'This date lies inside a closed period of the books: nothing was recorded. A date in the open period is possible; only the owner can reopen the period.'**
   String get refusalBooksClosedPeriodDated;
 
+  /// #3636 DKO12: the calendar was asked for more days than it shows at once
+  ///
+  /// In en, this message translates to:
+  /// **'The calendar shows a shorter period at once. Choose fewer days.'**
+  String get refusalCalendarRange;
+
   /// #1305 Shown when an invoice changed state before the action reached the server
   ///
   /// In en, this message translates to:

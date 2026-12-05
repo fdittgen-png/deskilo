@@ -41209,6 +41209,10 @@
   "@refusalBooksClosedPeriodDated": {
     "description": "#4492 Refusal DKB08: a goods movement or a payment is dated inside a closed period of the books."
   },
+  "refusalCalendarRange": "The calendar shows a shorter period at once. Choose fewer days.",
+  "@refusalCalendarRange": {
+    "description": "#3636 DKO12: the calendar was asked for more days than it shows at once"
+  },
   "refusalChangedMeanwhile": "This changed in the meantime. Reopen it to see where it stands.",
   "@refusalChangedMeanwhile": {
     "description": "#1305 Shown when an invoice changed state before the action reached the server"

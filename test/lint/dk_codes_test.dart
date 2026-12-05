@@ -15,12 +15,6 @@ import 'lint_sources.dart';
 /// Codes the app does not read, each with its reason. A name here must be
 /// raised by some migration and read by no app file.
 const _notForTheApp = <String, String>{
-  'DKO12':
-      'calendar_items refuses a range longer than calendar.range_days (1085): the calendar asks for a day, a week or a '
-      'month, always inside it',
-  'DKO13':
-      'calendar_items refuses a member of another business (1085): the calendar asks for the person or a member it '
-      'listed from the same business',
   'DKL03':
       'the server\'s guard that a finalized counter receipt, its lines and a tender\'s amount are never edited: '
       'no screen edits them, and a correction is a new receipt (0893); the same guard code for what only the server\'s '

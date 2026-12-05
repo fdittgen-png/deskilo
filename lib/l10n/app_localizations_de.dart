@@ -31633,6 +31633,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieses Datum liegt in einem abgeschlossenen Buchungszeitraum: Es wurde nichts erfasst. Ein Datum im offenen Zeitraum ist möglich; nur der Inhaber kann den Zeitraum wieder öffnen.';
 
   @override
+  String get refusalCalendarRange =>
+      'Der Kalender zeigt einen kürzeren Zeitraum auf einmal. Wählen Sie weniger Tage.';
+
+  @override
   String get refusalChangedMeanwhile =>
       'Das hat sich inzwischen geändert. Öffnen Sie es erneut, um den aktuellen Stand zu sehen.';
 

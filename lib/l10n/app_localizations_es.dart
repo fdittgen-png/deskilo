@@ -31550,6 +31550,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Esta fecha está dentro de un periodo contable cerrado: no se registró nada. Es posible una fecha del periodo abierto; solo el propietario puede reabrir el periodo.';
 
   @override
+  String get refusalCalendarRange =>
+      'El calendario muestra un periodo más corto a la vez. Elija menos días.';
+
+  @override
   String get refusalChangedMeanwhile =>
       'Esto ha cambiado mientras tanto. Vuelva a abrirlo para ver cómo está.';
 
