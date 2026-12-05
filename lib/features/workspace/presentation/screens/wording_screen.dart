@@ -188,13 +188,7 @@ class _WordingScreenState extends ConsumerState<WordingScreen> {
               foldForSearch(override ?? '').contains(query);
         }
 
-        final bySurface = <LexiconSurface, List<String>>{};
-        for (final entry in lexiconAllowList.entries) {
-          if (!matches(entry.key)) continue;
-          // #3641 — the sessions' words, while the business gives sessions.
-          if (entry.value.surface == LexiconSurface.sessions && !sessionsOn) continue;
-          bySurface.putIfAbsent(entry.value.surface, () => []).add(entry.key);
-        }
+        final bySurface = _bySurface(matches, sessionsOn: sessionsOn);
 
         return ListView(
           padding: AppSpacing.lgAll,
@@ -248,6 +242,21 @@ class _WordingScreenState extends ConsumerState<WordingScreen> {
         );
       },
     );
+  }
+
+  /// The terms [matches] keeps, by surface; the sessions' words only while
+  /// the business gives sessions (#3641).
+  Map<LexiconSurface, List<String>> _bySurface(
+    bool Function(String key) matches, {
+    required bool sessionsOn,
+  }) {
+    final bySurface = <LexiconSurface, List<String>>{};
+    for (final entry in lexiconAllowList.entries) {
+      if (!matches(entry.key)) continue;
+      if (entry.value.surface == LexiconSurface.sessions && !sessionsOn) continue;
+      bySurface.putIfAbsent(entry.value.surface, () => []).add(entry.key);
+    }
+    return bySurface;
   }
 
   /// The word a key has without an override: the business kind's, else the

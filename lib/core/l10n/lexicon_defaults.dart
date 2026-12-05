@@ -49,9 +49,14 @@ String lexiconDefault(AppLocalizations l10n, String key) => switch (key) {
       'reserveDayView' => l10n.reserveDayView,
       'reserveWeekView' => l10n.reserveWeekView,
       'reserveFullDayChip' => l10n.reserveFullDayChip,
+      _ => _sessionsDefault(l10n, key) ?? key,
+    };
+
+/// #3641 — the sessions surface's product words.
+String? _sessionsDefault(AppLocalizations l10n, String key) => switch (key) {
       'sessionBookingTitle' => l10n.sessionBookingTitle,
       'sessionTimetableService' => l10n.sessionTimetableService,
       'sessionPractitionersTitle' => l10n.sessionPractitionersTitle,
       'sessionTimetablePractitioner' => l10n.sessionTimetablePractitioner,
-      _ => key,
+      _ => null,
     };
