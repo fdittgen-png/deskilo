@@ -18,6 +18,7 @@ import '../../features/workspace/domain/workspace_permission.dart';
 import '../../l10n/app_localizations.dart';
 import '../master_data/master_data_kinds.dart';
 import '../route_classes.dart' show placeOf;
+import 'shell_attention_entries.dart';
 import 'shell_destinations.dart';
 import 'shell_main_entries.dart';
 
@@ -136,7 +137,8 @@ class DrawerEntries {
           Navigator.of(context).pop();
           open?.call();
         }),
-      ...main,
+      // #4673 — what needs the person, right after the main activities.
+      ...withAttention(main),
       for (final e in destinations)
         if (!main.any((m) => m.key == e.key)) e,
     ];
@@ -176,10 +178,8 @@ class DrawerEntries {
         else
           DrawerEntry(
             'drawer-nav-${nav.id}',
-            nav.id == 'overview'
-                ? Icons.space_dashboard_outlined
-                : shellBranchIcon(nav.branch),
-            nav.id == 'overview' ? l10n.overviewTitle : tabTitles[nav.branch],
+            shellPageNavIcon(nav) ?? shellBranchIcon(nav.branch),
+            shellPageNavLabel(nav, l10n) ?? tabTitles[nav.branch],
             () => go(nav.location!, push: false),
             // #3603 — a page placed in the tab selects it here too.
             selected: nav.selectedAt(branch: currentIndex, path: path) ||
