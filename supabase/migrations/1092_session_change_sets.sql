@@ -153,7 +153,10 @@ begin
         v_result := public.session_exception_save(p_workspace_id, v_entry, v_expected,
                                                   (v_item ->> 'recurrence_date')::date, v_item -> 'change');
       end if;
-    exception when others then
+    -- the refusals of the timetable's commands, and a change whose values its table refuses
+    exception when sqlstate 'DKO01' or sqlstate 'DKO02' or sqlstate 'DKO05' or sqlstate 'DKO06' or check_violation
+                   or not_null_violation or foreign_key_violation or invalid_text_representation
+                   or invalid_datetime_format or datetime_field_overflow then
       get stacked diagnostics v_state = returned_sqlstate, v_message = message_text, v_detail = pg_exception_detail,
                               v_hint = pg_exception_hint;
       -- the change's own code and detail; its position first in the hint, then the change's own hint (a day taken)

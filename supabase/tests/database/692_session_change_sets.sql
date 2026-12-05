@@ -30,7 +30,7 @@ begin
   return coalesce(v, 'null');
 end $f$;
 -- the day the plan starts on: a week from today, its weekday the entries'
-create function pg_temp.d() returns date language sql stable as $$ select current_date + 7 $$;
+create function pg_temp.d() returns date language sql stable as $$ select public.workspace_today(pg_temp.u(101)) + 7 $$;
 create function pg_temp.dow() returns int language sql stable as $$ select extract(isodow from pg_temp.d())::int $$;
 -- an entry's whole shape, as the timetable's save takes it
 create function pg_temp.entry(p_practitioner int, p_room int, p_at text) returns jsonb language sql stable as $$
