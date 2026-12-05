@@ -35152,6 +35152,54 @@ abstract class AppLocalizations {
   /// **'Level reservations'**
   String get levelSupplementLabel;
 
+  /// #3641 the word a business kind gives its sessions
+  ///
+  /// In en, this message translates to:
+  /// **'Appointment'**
+  String get lexiconWordAppointment;
+
+  /// #3641 the word a business kind gives its sessions
+  ///
+  /// In en, this message translates to:
+  /// **'Appointments'**
+  String get lexiconWordAppointments;
+
+  /// #3641 the word a business kind gives its sessions
+  ///
+  /// In en, this message translates to:
+  /// **'Stylist'**
+  String get lexiconWordStylist;
+
+  /// #3641 the word a business kind gives its sessions
+  ///
+  /// In en, this message translates to:
+  /// **'Stylists'**
+  String get lexiconWordStylists;
+
+  /// #3641 the word a business kind gives its sessions
+  ///
+  /// In en, this message translates to:
+  /// **'Teacher'**
+  String get lexiconWordTeacher;
+
+  /// #3641 the word a business kind gives its sessions
+  ///
+  /// In en, this message translates to:
+  /// **'Teachers'**
+  String get lexiconWordTeachers;
+
+  /// #3641 the word a business kind gives its sessions
+  ///
+  /// In en, this message translates to:
+  /// **'Therapist'**
+  String get lexiconWordTherapist;
+
+  /// #3641 the word a business kind gives its sessions
+  ///
+  /// In en, this message translates to:
+  /// **'Therapists'**
+  String get lexiconWordTherapists;
+
   /// Template apply preview (#1280): libraryAppliedChanges
   ///
   /// In en, this message translates to:
@@ -78685,6 +78733,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The space'**
   String get wordingSurfacePlan;
+
+  /// #3641 the wording editor: the sessions surface
+  ///
+  /// In en, this message translates to:
+  /// **'Sessions'**
+  String get wordingSurfaceSessions;
 
   /// #1277 the wording editor: screen title
   ///

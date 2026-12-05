@@ -13588,6 +13588,14 @@
   "levelReorderStale": "Les niveaux ont changé entre-temps. Rien n'a été enregistré ; l'ordre actuel est affiché.",
   "levelReserveButton": "Réserver le niveau",
   "levelSupplementLabel": "Réservations de niveau",
+  "lexiconWordAppointment": "Rendez-vous",
+  "lexiconWordAppointments": "Rendez-vous",
+  "lexiconWordStylist": "Coiffeur",
+  "lexiconWordStylists": "Coiffeurs",
+  "lexiconWordTeacher": "Professeur",
+  "lexiconWordTeachers": "Professeurs",
+  "lexiconWordTherapist": "Thérapeute",
+  "lexiconWordTherapists": "Thérapeutes",
   "libraryAppliedChanges": "{count, plural, one{{count} changement appliqué.} other{{count} changements appliqués.}}",
   "libraryApplyChanges": "{count, plural, =0{Rien de sélectionné} one{Appliquer 1 changement} other{Appliquer {count} changements}}",
   "libraryCarriesSettings": "avec ses réglages",
@@ -29440,6 +29448,7 @@
   "@wordingSurfacePlan": {
     "description": "#1277 the wording editor: surface name, what a space is made of"
   },
+  "wordingSurfaceSessions": "Séances",
   "wordingTitle": "Vocabulaire",
   "@wordingTitle": {
     "description": "#1277 the wording editor: screen title"

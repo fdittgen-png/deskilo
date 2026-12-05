@@ -49,5 +49,9 @@ String lexiconDefault(AppLocalizations l10n, String key) => switch (key) {
       'reserveDayView' => l10n.reserveDayView,
       'reserveWeekView' => l10n.reserveWeekView,
       'reserveFullDayChip' => l10n.reserveFullDayChip,
+      'sessionBookingTitle' => l10n.sessionBookingTitle,
+      'sessionTimetableService' => l10n.sessionTimetableService,
+      'sessionPractitionersTitle' => l10n.sessionPractitionersTitle,
+      'sessionTimetablePractitioner' => l10n.sessionTimetablePractitioner,
       _ => key,
     };

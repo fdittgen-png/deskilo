@@ -13588,6 +13588,14 @@
   "levelReorderStale": "I livelli sono cambiati nel frattempo. Non è stato salvato nulla; viene mostrato l'ordine attuale.",
   "levelReserveButton": "Prenota il piano",
   "levelSupplementLabel": "Prenotazioni del piano",
+  "lexiconWordAppointment": "Appuntamento",
+  "lexiconWordAppointments": "Appuntamenti",
+  "lexiconWordStylist": "Stilista",
+  "lexiconWordStylists": "Stilisti",
+  "lexiconWordTeacher": "Insegnante",
+  "lexiconWordTeachers": "Insegnanti",
+  "lexiconWordTherapist": "Terapeuta",
+  "lexiconWordTherapists": "Terapeuti",
   "libraryAppliedChanges": "{count, plural, one{1 modifica applicata.} other{{count} modifiche applicate.}}",
   "libraryApplyChanges": "{count, plural, =0{Niente selezionato} one{Applica 1 modifica} other{Applica {count} modifiche}}",
   "libraryCarriesSettings": "con le sue impostazioni",
@@ -29440,6 +29448,7 @@
   "@wordingSurfacePlan": {
     "description": "#1277 the wording editor: surface name, what a space is made of"
   },
+  "wordingSurfaceSessions": "Sessioni",
   "wordingTitle": "Lessico",
   "@wordingTitle": {
     "description": "#1277 the wording editor: screen title"
