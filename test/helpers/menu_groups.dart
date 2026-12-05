@@ -108,11 +108,12 @@ Map<String, Object> menuTargetTree({required bool desk}) => {
     'people-operations': ['members'],
     'people-setup': ['roles', 'nfc-config'],
   },
+  // #4620 -- the timetable and the till are main activities of who may use them: they open the menu, not their group.
+  'studio': ['session-rooms', 'session-practitioners', 'session-products'],
   'sales': {
     'sales-operations': [
       'quotes',
       'invoices',
-      'till',
       'till-drawer',
       'engagements',
       'guest-passes',

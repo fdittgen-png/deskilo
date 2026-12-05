@@ -120,8 +120,9 @@ class ShellMenu {
       sections: sections,
       onSection: onSection,
     );
+    final navigation = entries.navigation();
     return ShellMenu._(
-      navigation: entries.navigation(),
+      navigation: navigation,
       administration: administration,
       reporting: reporting,
       account: entries.account(),
@@ -129,6 +130,7 @@ class ShellMenu {
         entries,
         administration: administration,
         reporting: reporting,
+        shown: {for (final e in navigation) e.key},
       ),
     );
   }

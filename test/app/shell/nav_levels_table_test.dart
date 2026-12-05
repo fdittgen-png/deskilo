@@ -9,6 +9,7 @@ import 'package:deskilo/app/shell/shell_cash_entries.dart';
 import 'package:deskilo/app/shell/shell_drawer_entries.dart';
 import 'package:deskilo/app/shell/shell_nav_groups.dart';
 import 'package:deskilo/app/shell/shell_sales_entries.dart';
+import 'package:deskilo/app/shell/shell_session_entries.dart';
 import 'package:deskilo/app/shell/shell_stock_entries.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
@@ -73,7 +74,15 @@ const _keysBefore = <String>{
   'drawer-setup-guide',
   'drawer-master-data',
   'drawer-availability',
+  // #4620 -- the studio group.
+  'drawer-session-timetable',
+  'drawer-session-rooms',
+  'drawer-session-practitioners',
+  'drawer-session-products',
 };
+
+/// #4620 -- the entries that are main activities of who holds every right: they open the menu, in no group.
+const _mainKeys = {'drawer-till', 'drawer-session-timetable'};
 
 /// The menu's table for one person, and the keys its sources offer them.
 typedef _Menu = ({List<NavGroup> groups, Set<String> offered});
@@ -114,23 +123,26 @@ Future<_Menu> _menu(
           sections: const ['finance', 'documents', 'analytics', 'templates'],
           onSection: (_) => false,
         );
+        final shown = {for (final e in entries.navigation()) e.key};
         menu = (
           groups: navGroupsOf(
             entries,
             administration: administration,
             reporting: reporting,
+            shown: shown,
           ),
           offered: {
             for (final e in [
               ...entries.money(),
               ...entries.salesPages(),
               ...entries.stockPages(),
+              ...entries.sessionPages(),
               ...entries.cashPages(),
               ...entries.accounting(),
               ...administration,
               ...reporting,
             ])
-              e.key,
+              if (!shown.contains(e.key)) e.key,
           },
         );
         return const SizedBox();
@@ -235,7 +247,7 @@ void main() {
     }
     expect(
       {...placed(desk), ...placed(phone)},
-      _keysBefore,
+      _keysBefore.difference(_mainKeys),
       reason: 'an entry of the one-level menu is gone',
     );
   });
