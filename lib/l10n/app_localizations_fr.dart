@@ -39166,6 +39166,30 @@ class AppLocalizationsFr extends AppLocalizations {
       'Café, impressions, casiers : ce que les membres peuvent ajouter.';
 
   @override
+  String get setupStepHintSessionPasses =>
+      'Cartes de cours et abonnements vendus pour payer les séances.';
+
+  @override
+  String get setupStepHintSessionPractitioners =>
+      'Qui assure chaque cours ou rendez-vous, et ses horaires de la semaine.';
+
+  @override
+  String get setupStepHintSessionRooms =>
+      'Où se déroulent les séances; une séance en ligne n\'en demande pas.';
+
+  @override
+  String get setupStepHintSessionRules =>
+      'Combien de temps à l\'avance une séance ouvre, quand la réservation ferme et jusqu\'à quand l\'annulation est gratuite.';
+
+  @override
+  String get setupStepHintSessionServices =>
+      'Une prestation proposée en cours ou en rendez-vous, avec sa durée et son prix.';
+
+  @override
+  String get setupStepHintSessionTimetable =>
+      'Les cours de chaque semaine, répétés à partir du planning.';
+
+  @override
   String get setupStepHintVat =>
       'Les taux que vous appliquez et vos déclarations.';
 
@@ -39273,6 +39297,25 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get setupStepTitleServices => 'Services';
+
+  @override
+  String get setupStepTitleSessionPasses => 'Cartes et abonnements';
+
+  @override
+  String get setupStepTitleSessionPractitioners => 'Intervenants et horaires';
+
+  @override
+  String get setupStepTitleSessionRooms => 'Salles des cours';
+
+  @override
+  String get setupStepTitleSessionRules =>
+      'Règles de réservation et d\'annulation';
+
+  @override
+  String get setupStepTitleSessionServices => 'Cours et rendez-vous';
+
+  @override
+  String get setupStepTitleSessionTimetable => 'Planning hebdomadaire';
 
   @override
   String get setupStepTitleVat => 'TVA';

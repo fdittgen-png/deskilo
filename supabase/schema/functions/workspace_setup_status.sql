@@ -27,7 +27,7 @@ declare
   v_rank int;
 begin
   if auth.uid() is null or not public.has_permission(p_workspace_id, 'manageConfiguration') then
-    raise exception 'only someone who configures this workspace sees how ready it is';
+    raise exception 'only someone who configures this workspace sees how ready it is' using errcode = 'DKN01';
   end if;
   select * into w from public.workspaces where id = p_workspace_id;
   v_sections := public.workspace_readiness(p_workspace_id);
@@ -48,6 +48,21 @@ begin
     'pricing', exists (select 1 from jsonb_array_elements(v_sections) s
                         where s->>'section' = 'pricing' and s->>'state' = 'ready'),
     'services', exists (select 1 from public.services where workspace_id = p_workspace_id and active),
+    -- #3641 the sessions a business gives: a service offered as one, who gives it with weekly hours, a room, the
+    -- weekly timetable and the passes it sells
+    'session_services', exists (select 1 from public.services where workspace_id = p_workspace_id and active
+                                  and offered_as is not null),
+    'session_practitioners', exists (select 1 from public.session_practitioners p
+                                       where p.workspace_id = p_workspace_id and p.retired_at is null
+                                         and exists (select 1 from public.session_practitioner_hours h
+                                                      where h.practitioner_id = p.id and h.available)),
+    'session_rooms', exists (select 1 from public.session_rooms where workspace_id = p_workspace_id and retired_at is null),
+    'session_timetable', exists (select 1 from public.session_timetable_entries
+                                   where workspace_id = p_workspace_id and retired_at is null)
+                         or exists (select 1 from public.sessions where workspace_id = p_workspace_id
+                                      and state = 'scheduled' and starts_at > now()),
+    'session_passes', exists (select 1 from public.session_entitlement_products
+                                where workspace_id = p_workspace_id and active),
     'payment_methods', exists (select 1 from jsonb_array_elements(v_sections) s
                                 where s->>'section' = 'payments' and s->>'state' = 'ready'),
     'online_payments', exists (select 1 from jsonb_array_elements(v_local) l

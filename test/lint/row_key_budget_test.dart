@@ -24,8 +24,9 @@ import 'literal_ratchet.dart' show codeLines;
 
 const _budgetFile = 'test/lint/row_key_budget.txt';
 
-/// `x['snake_case']`: a literal key subscript.
-final _rowKey = RegExp(r"\[\s*'([a-z][a-z0-9_]*)'\s*\]");
+/// `x['snake_case']`: a literal key subscript (after an expression, so a
+/// one-element list literal such as `dependsOn: ['basics']` is not one).
+final _rowKey = RegExp(r"(?<=[\w)\]?!])\[\s*'([a-z][a-z0-9_]*)'\s*\]");
 
 /// Whether [path] is where a row is read: a data layer, or a domain reader
 /// of a server row.

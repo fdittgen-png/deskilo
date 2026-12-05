@@ -420,5 +420,53 @@
   "setupGuideAddIt": "Add it",
   "@setupGuideAddIt": {
     "description": "#2869 setup guide: opens the levels screen to add the step's part of the space"
+  },
+  "setupStepTitleSessionServices": "Classes and appointments",
+  "@setupStepTitleSessionServices": {
+    "description": "#3641 setupStepTitle: the label for case 'session_services'."
+  },
+  "setupStepHintSessionServices": "A service offered as a class or an appointment, with its length and its price.",
+  "@setupStepHintSessionServices": {
+    "description": "#3641 setupStepHint: the label for case 'session_services'."
+  },
+  "setupStepTitleSessionPractitioners": "Teachers and their hours",
+  "@setupStepTitleSessionPractitioners": {
+    "description": "#3641 setupStepTitle: the label for case 'session_practitioners'."
+  },
+  "setupStepHintSessionPractitioners": "Who gives each class or appointment, and the weekly hours they work.",
+  "@setupStepHintSessionPractitioners": {
+    "description": "#3641 setupStepHint: the label for case 'session_practitioners'."
+  },
+  "setupStepTitleSessionRooms": "Rooms for classes",
+  "@setupStepTitleSessionRooms": {
+    "description": "#3641 setupStepTitle: the label for case 'session_rooms'."
+  },
+  "setupStepHintSessionRooms": "Where the sessions take place; an online session needs none.",
+  "@setupStepHintSessionRooms": {
+    "description": "#3641 setupStepHint: the label for case 'session_rooms'."
+  },
+  "setupStepTitleSessionTimetable": "Weekly timetable",
+  "@setupStepTitleSessionTimetable": {
+    "description": "#3641 setupStepTitle: the label for case 'session_timetable'."
+  },
+  "setupStepHintSessionTimetable": "The classes of each week, repeated from the timetable.",
+  "@setupStepHintSessionTimetable": {
+    "description": "#3641 setupStepHint: the label for case 'session_timetable'."
+  },
+  "setupStepTitleSessionPasses": "Passes and memberships",
+  "@setupStepTitleSessionPasses": {
+    "description": "#3641 setupStepTitle: the label for case 'session_passes'."
+  },
+  "setupStepHintSessionPasses": "Class passes and memberships sold to pay for sessions.",
+  "@setupStepHintSessionPasses": {
+    "description": "#3641 setupStepHint: the label for case 'session_passes'."
+  },
+  "setupStepTitleSessionRules": "Booking and cancellation rules",
+  "@setupStepTitleSessionRules": {
+    "description": "#3641 setupStepTitle: the label for case 'session_rules'."
+  },
+  "setupStepHintSessionRules": "How far ahead a session opens, when booking closes and how late a cancellation is free.",
+  "@setupStepHintSessionRules": {
+    "description": "#3641 setupStepHint: the label for case 'session_rules'."
   }
 }

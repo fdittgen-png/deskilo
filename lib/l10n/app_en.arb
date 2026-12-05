@@ -50109,6 +50109,30 @@
   "@setupStepHintServices": {
     "description": "#3485 setupStepHint: the label for case 'services'."
   },
+  "setupStepHintSessionPasses": "Class passes and memberships sold to pay for sessions.",
+  "@setupStepHintSessionPasses": {
+    "description": "#3641 setupStepHint: the label for case 'session_passes'."
+  },
+  "setupStepHintSessionPractitioners": "Who gives each class or appointment, and the weekly hours they work.",
+  "@setupStepHintSessionPractitioners": {
+    "description": "#3641 setupStepHint: the label for case 'session_practitioners'."
+  },
+  "setupStepHintSessionRooms": "Where the sessions take place; an online session needs none.",
+  "@setupStepHintSessionRooms": {
+    "description": "#3641 setupStepHint: the label for case 'session_rooms'."
+  },
+  "setupStepHintSessionRules": "How far ahead a session opens, when booking closes and how late a cancellation is free.",
+  "@setupStepHintSessionRules": {
+    "description": "#3641 setupStepHint: the label for case 'session_rules'."
+  },
+  "setupStepHintSessionServices": "A service offered as a class or an appointment, with its length and its price.",
+  "@setupStepHintSessionServices": {
+    "description": "#3641 setupStepHint: the label for case 'session_services'."
+  },
+  "setupStepHintSessionTimetable": "The classes of each week, repeated from the timetable.",
+  "@setupStepHintSessionTimetable": {
+    "description": "#3641 setupStepHint: the label for case 'session_timetable'."
+  },
   "setupStepHintVat": "The rates you charge and your VAT returns.",
   "@setupStepHintVat": {
     "description": "#3485 setupStepHint: the label for case 'vat'."
@@ -50259,6 +50283,30 @@
   "setupStepTitleServices": "Services",
   "@setupStepTitleServices": {
     "description": "#3485 setupStepTitle: the label for case 'services'."
+  },
+  "setupStepTitleSessionPasses": "Passes and memberships",
+  "@setupStepTitleSessionPasses": {
+    "description": "#3641 setupStepTitle: the label for case 'session_passes'."
+  },
+  "setupStepTitleSessionPractitioners": "Teachers and their hours",
+  "@setupStepTitleSessionPractitioners": {
+    "description": "#3641 setupStepTitle: the label for case 'session_practitioners'."
+  },
+  "setupStepTitleSessionRooms": "Rooms for classes",
+  "@setupStepTitleSessionRooms": {
+    "description": "#3641 setupStepTitle: the label for case 'session_rooms'."
+  },
+  "setupStepTitleSessionRules": "Booking and cancellation rules",
+  "@setupStepTitleSessionRules": {
+    "description": "#3641 setupStepTitle: the label for case 'session_rules'."
+  },
+  "setupStepTitleSessionServices": "Classes and appointments",
+  "@setupStepTitleSessionServices": {
+    "description": "#3641 setupStepTitle: the label for case 'session_services'."
+  },
+  "setupStepTitleSessionTimetable": "Weekly timetable",
+  "@setupStepTitleSessionTimetable": {
+    "description": "#3641 setupStepTitle: the label for case 'session_timetable'."
   },
   "setupStepTitleVat": "VAT",
   "@setupStepTitleVat": {

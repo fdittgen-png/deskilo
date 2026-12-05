@@ -61497,6 +61497,42 @@ abstract class AppLocalizations {
   /// **'Coffee, printing, lockers: what members can add.'**
   String get setupStepHintServices;
 
+  /// #3641 setupStepHint: the label for case 'session_passes'.
+  ///
+  /// In en, this message translates to:
+  /// **'Class passes and memberships sold to pay for sessions.'**
+  String get setupStepHintSessionPasses;
+
+  /// #3641 setupStepHint: the label for case 'session_practitioners'.
+  ///
+  /// In en, this message translates to:
+  /// **'Who gives each class or appointment, and the weekly hours they work.'**
+  String get setupStepHintSessionPractitioners;
+
+  /// #3641 setupStepHint: the label for case 'session_rooms'.
+  ///
+  /// In en, this message translates to:
+  /// **'Where the sessions take place; an online session needs none.'**
+  String get setupStepHintSessionRooms;
+
+  /// #3641 setupStepHint: the label for case 'session_rules'.
+  ///
+  /// In en, this message translates to:
+  /// **'How far ahead a session opens, when booking closes and how late a cancellation is free.'**
+  String get setupStepHintSessionRules;
+
+  /// #3641 setupStepHint: the label for case 'session_services'.
+  ///
+  /// In en, this message translates to:
+  /// **'A service offered as a class or an appointment, with its length and its price.'**
+  String get setupStepHintSessionServices;
+
+  /// #3641 setupStepHint: the label for case 'session_timetable'.
+  ///
+  /// In en, this message translates to:
+  /// **'The classes of each week, repeated from the timetable.'**
+  String get setupStepHintSessionTimetable;
+
   /// #3485 setupStepHint: the label for case 'vat'.
   ///
   /// In en, this message translates to:
@@ -61706,6 +61742,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Services'**
   String get setupStepTitleServices;
+
+  /// #3641 setupStepTitle: the label for case 'session_passes'.
+  ///
+  /// In en, this message translates to:
+  /// **'Passes and memberships'**
+  String get setupStepTitleSessionPasses;
+
+  /// #3641 setupStepTitle: the label for case 'session_practitioners'.
+  ///
+  /// In en, this message translates to:
+  /// **'Teachers and their hours'**
+  String get setupStepTitleSessionPractitioners;
+
+  /// #3641 setupStepTitle: the label for case 'session_rooms'.
+  ///
+  /// In en, this message translates to:
+  /// **'Rooms for classes'**
+  String get setupStepTitleSessionRooms;
+
+  /// #3641 setupStepTitle: the label for case 'session_rules'.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking and cancellation rules'**
+  String get setupStepTitleSessionRules;
+
+  /// #3641 setupStepTitle: the label for case 'session_services'.
+  ///
+  /// In en, this message translates to:
+  /// **'Classes and appointments'**
+  String get setupStepTitleSessionServices;
+
+  /// #3641 setupStepTitle: the label for case 'session_timetable'.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly timetable'**
+  String get setupStepTitleSessionTimetable;
 
   /// #3485 setupStepTitle: the label for case 'vat'.
   ///

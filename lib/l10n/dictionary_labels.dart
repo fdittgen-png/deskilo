@@ -560,6 +560,12 @@ extension DictionaryLabels on AppLocalizations {
     'first_booking' => setupStepHintFirstBooking,
     'recovery' => setupStepHintRecovery,
     'assistant' => setupStepHintAssistant,
+    'session_services' => setupStepHintSessionServices,
+    'session_practitioners' => setupStepHintSessionPractitioners,
+    'session_rooms' => setupStepHintSessionRooms,
+    'session_timetable' => setupStepHintSessionTimetable,
+    'session_passes' => setupStepHintSessionPasses,
+    'session_rules' => setupStepHintSessionRules,
     _ => key,
   };
 
@@ -594,6 +600,12 @@ extension DictionaryLabels on AppLocalizations {
     'first_booking' => setupStepTitleFirstBooking,
     'recovery' => setupStepTitleRecovery,
     'assistant' => setupStepTitleAssistant,
+    'session_services' => setupStepTitleSessionServices,
+    'session_practitioners' => setupStepTitleSessionPractitioners,
+    'session_rooms' => setupStepTitleSessionRooms,
+    'session_timetable' => setupStepTitleSessionTimetable,
+    'session_passes' => setupStepTitleSessionPasses,
+    'session_rules' => setupStepTitleSessionRules,
     _ => key,
   };
 
