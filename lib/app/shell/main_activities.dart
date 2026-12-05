@@ -26,13 +26,13 @@ enum MainActivity {
 
 /// How a person works, read from what they may do: the owner or an administrator runs the business, the staff serve
 /// others, a member serves themselves.
-enum MenuRole { member, staff, owner }
+enum _MenuRole { member, staff, owner }
 
 /// The role [permissions] give.
-MenuRole menuRoleOf(Set<WorkspacePermission> permissions) {
+_MenuRole _menuRoleOf(Set<WorkspacePermission> permissions) {
   if (permissions.contains(WorkspacePermission.workspaceSettings) ||
       permissions.contains(WorkspacePermission.manageMembers)) {
-    return MenuRole.owner;
+    return _MenuRole.owner;
   }
   const serving = {
     WorkspacePermission.manageReservations,
@@ -40,24 +40,24 @@ MenuRole menuRoleOf(Set<WorkspacePermission> permissions) {
     WorkspacePermission.manageServices,
     WorkspacePermission.operateKiosk,
   };
-  return permissions.any(serving.contains) ? MenuRole.staff : MenuRole.member;
+  return permissions.any(serving.contains) ? _MenuRole.staff : _MenuRole.member;
 }
 
 /// The order each role takes its activities in: a member books, then looks at the calendar; the staff plan from the
 /// calendar, book for others and sell; the owner starts from the overview, then works as the staff do.
 const _orderOf = {
-  MenuRole.member: [
+  _MenuRole.member: [
     MainActivity.reserve,
     MainActivity.calendar,
     MainActivity.classes,
   ],
-  MenuRole.staff: [
+  _MenuRole.staff: [
     MainActivity.calendar,
     MainActivity.reserve,
     MainActivity.classes,
     MainActivity.till,
   ],
-  MenuRole.owner: [
+  _MenuRole.owner: [
     MainActivity.overview,
     MainActivity.calendar,
     MainActivity.reserve,
@@ -72,7 +72,7 @@ List<MainActivity> mainActivitiesFor(
   Set<WorkspaceFeature> features,
   Set<WorkspacePermission> permissions,
 ) {
-  final role = menuRoleOf(permissions);
+  final role = _menuRoleOf(permissions);
   bool on(WorkspaceFeature f) => features.contains(f);
   bool may(WorkspacePermission p) => permissions.contains(p);
   bool offered(MainActivity a) => switch (a) {

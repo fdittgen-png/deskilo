@@ -216,7 +216,7 @@ void main() {
     await tester.ensureVisible(
       find.byKey(const ValueKey('rail-group-sales'), skipOffstage: false),
     );
-    await tester.pumpAndSettle();
+    await tester.pump();
     await tester.tap(_key('rail-group-sales'));
     await tester.pumpAndSettle();
     expect(_key('rail-drawer-quotes'), findsOneWidget);
@@ -262,7 +262,7 @@ void main() {
     await tester.ensureVisible(
       find.byKey(const ValueKey('rail-group-sales'), skipOffstage: false),
     );
-    await tester.pumpAndSettle();
+    await tester.pump();
     await tester.tap(_key('rail-group-sales'));
     await tester.pumpAndSettle();
     expect(

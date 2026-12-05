@@ -32,13 +32,6 @@ const _both = {
 };
 
 void main() {
-  test('each role is read from what it may do', () {
-    expect(menuRoleOf(_member), MenuRole.member);
-    expect(menuRoleOf(_clerk), MenuRole.staff);
-    expect(menuRoleOf(_studioStaff), MenuRole.staff);
-    expect(menuRoleOf(_owner), MenuRole.owner);
-  });
-
   final table =
       <
         (
