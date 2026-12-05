@@ -161,3 +161,4 @@ fileLength lib/core/demo/demo_space_routing.dart // #4561 the invoices' commands
 fileLength lib/features/workspace/domain/workspace_feature.dart // #3633 the enum gains `sessionPasses`, one value a line; the file stood at 572 (after #4371 counterIscaFr)
 fileLength lib/features/workspace/domain/workspace_feature.dart // #4621 the enum gains `businessesSummary`, one value a line; the file stood at 573 (after #3633 sessionPasses)
 demoFeatureImports workspace // #4621 the Demo's summary of the businesses (demo_businesses_summary.dart) imports its new domain's providers, which export the port it implements: one import of the new businesses-summary domain (the owner's standing allowance for a new domain's Demo fake), 292 -> 293
+fileLength lib/features/task_recorder/domain/coverage_manifest.dart // #4621 the manifest gains `/businesses`, one route a line; the file stood at 522

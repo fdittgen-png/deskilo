@@ -23,3 +23,4 @@ lib/core/demo/data/demo_till_drawer.dart :: #4614: a German drawer's entries sig
 lib/features/workspace/domain/workspace_feature.dart :: #4371: counterIscaFr (+1), as the budget's reason says
 lib/features/workspace/domain/workspace_feature.dart :: #3633: sessionPasses (+1), as the budget's reason says
 lib/features/workspace/domain/workspace_feature.dart :: #4621: businessesSummary (+1), as the budget's reason says
+lib/features/task_recorder/domain/coverage_manifest.dart :: #4621: /businesses (+1), as the budget's reason says

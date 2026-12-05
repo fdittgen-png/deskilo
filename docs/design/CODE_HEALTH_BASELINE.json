@@ -71,7 +71,7 @@
 
       "lib/features/task_recorder/application/recorder_controller.dart": 548,
 
-      "lib/features/task_recorder/domain/coverage_manifest.dart": 522,
+      "lib/features/task_recorder/domain/coverage_manifest.dart": 523,
 
       "lib/features/task_recorder/export/docx/docx_writer.dart": 524,
 
