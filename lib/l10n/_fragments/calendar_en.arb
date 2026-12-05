@@ -413,5 +413,17 @@
         "type": "String"
       }
     }
+  },
+  "calendarKindSession": "Classes",
+  "@calendarKindSession": {
+    "description": "#3636 the calendar's kind for classes, on its filter chip"
+  },
+  "calendarSessionInRoom": "{name} · {room}",
+  "@calendarSessionInRoom": {
+    "description": "#3636 a class in the calendar: its name and its room",
+    "placeholders": {
+      "name": {"type": "String"},
+      "room": {"type": "String"}
+    }
   }
 }

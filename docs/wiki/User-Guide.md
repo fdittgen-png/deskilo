@@ -1105,6 +1105,7 @@ The list is long and you only look for bookings. The chips under the bar narrow 
 
 - Several chips can be on at once.
 - Which chips are offered depends on what your space has switched on, for example validations.
+- With classes on, the **Classes** chip shows the classes you booked or wait for, with their room and time; whoever runs the classes also sees every scheduled one. A class opens the class list, or the timetable for whoever runs them.
 
 **See also:** [The Calendar tab](#the-calendar-tab) · [Agenda, Week and Month in the Calendar](#agenda-week-and-month-in-the-calendar)
 

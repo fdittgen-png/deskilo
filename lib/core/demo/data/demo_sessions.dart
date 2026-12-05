@@ -18,6 +18,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:meta/meta.dart' show visibleForTesting;
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
+import '../../calendar/calendar_item.dart';
 import '../../codes/dk_code.dart';
 import '../../time/workspace_calendar.dart' show workspaceLocationOf;
 import '../demo_table.dart';
@@ -216,6 +217,27 @@ class DemoSessionBooking implements SessionBookingPort {
     keep('yoga-1', SessionBookingState.cancelled, late: true);
   }
 
+  /// #3636 -- [memberId]'s classes as `calendar_items` answers them: the ones booked, waited for, offered or held,
+  /// never a cancelled one.
+  List<CalendarItem> calendarOf(String memberId) {
+    _seed(memberId);
+    return [
+      for (final b in _bookings)
+        if (b.memberId == memberId && b.booking.state != SessionBookingState.cancelled)
+          if (_sessions.byId(b.booking.sessionId) case final s?)
+            CalendarItem(
+              kind: CalendarKind.session,
+              id: b.booking.id,
+              at: s.startsAt,
+              until: s.endsAt,
+              memberId: memberId,
+              title: s.serviceName,
+              status: b.booking.state.wire,
+              link: SessionLink(s.id),
+            ),
+    ];
+  }
+
   @override
   Future<List<BookableSession>> upcoming(
     String workspaceId, {
@@ -342,6 +364,10 @@ class DemoSessionBooking implements SessionBookingPort {
 }
 
 final _books = Expando<DemoSessionBooking>('demo session bookings');
+
+/// #3636 -- the classes [memberId] holds in the Demo business whose money is [money], for its calendar.
+List<CalendarItem> demoSessionCalendar(DemoMoney money, String memberId) =>
+    _demoSessionBookingOf(money, money.clock).calendarOf(memberId);
 
 /// The bookings of one Demo business ([owner], its money): one book for the session, on the Demo's clock.
 DemoSessionBooking _demoSessionBookingOf(

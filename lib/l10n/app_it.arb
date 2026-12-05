@@ -3889,6 +3889,7 @@
     "description": "#718/#719 - calendar hub"
   },
   "calendarKindScheduled": "Spese programmate",
+  "calendarKindSession": "Lezioni",
   "calendarKindValidation": "Convalide",
   "calendarLeaseEnd": "Locazione · termina {name}",
   "@calendarLeaseEnd": {
@@ -3953,6 +3954,7 @@
       }
     }
   },
+  "calendarSessionInRoom": "{name} · {room}",
   "calendarShowOnPlan": "Mostra sulla pianta",
   "calendarTimelineAllEmpty": "Nessuna prenotazione su nessun piano in questo giorno.",
   "calendarTimelineEmpty": "Nessuna prenotazione su questo piano in questo giorno.",
@@ -18093,6 +18095,7 @@
   "@refusalBooksClosedPeriodDated": {
     "description": "#4492 Refusal DKB08: a goods movement or a payment is dated inside a closed period of the books."
   },
+  "refusalCalendarRange": "Il calendario mostra un periodo più breve alla volta. Scegli meno giorni.",
   "refusalChangedMeanwhile": "Nel frattempo è cambiato. Lo riapra per vedere a che punto è.",
   "refusalChoiceInUse": "Una scelta già fatta non può essere rimossa né rinominata: ritiratela, e resterà sulle risposte che la contengono.",
   "@refusalChoiceInUse": {
