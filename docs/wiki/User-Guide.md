@@ -4862,6 +4862,29 @@ Your business has sites abroad, in another country or another currency. Each of 
 
 **See also:** [Country](#country)
 
+<!-- anchor: user.businesses.summary -->
+### My businesses
+
+**Audience:** Owner · Administrator
+
+You run two businesses or more and want to see at a glance where each stands today. The app opens on **My businesses**.
+
+**Steps**
+
+1. Open the app: a person who runs two businesses or more lands on **My businesses**, one card per business.
+2. Each card shows today's bookings (and sessions), the decisions waiting for you, and the invoices still to collect, with those overdue and their amount in that business's own currency.
+3. Tap a card to open that business; tap the decisions to open them, or the overdue line to open its invoices.
+
+**Good to know**
+
+- Amounts in different currencies are never added up. Businesses that share a currency get a total of their own, and it says when one of them gave no figure.
+- A business whose figures you may not read says so, and one that did not answer keeps its **Try again**. The other cards are shown all the same.
+- Today is each business's own day, in its time zone.
+- Switch on **Open on the last business I used** to open in the business you last used, as before. This choice is kept on this device.
+- A person with one business keeps opening in it. The owner can switch the page off with the **Summary of my businesses** feature.
+
+**See also:** [Organisation](#organisation-1)
+
 <!-- anchor: user.workspace.settings.address -->
 ### Letterhead address
 
