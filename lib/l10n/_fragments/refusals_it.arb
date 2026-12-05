@@ -11,5 +11,6 @@
   "refusalVatRateVersioned": "Questa aliquota compare già su fatture emesse, quindi la sua percentuale resta invariata. Usi «Modifica per legge» per fissare il nuovo valore da una data. Non è stato salvato nulla.",
   "@refusalVatRateVersioned": {
     "description": "#2356: refusalVatRateVersioned"
-  }
+  },
+  "refusalCalendarRange": "Il calendario mostra un periodo più breve alla volta. Scegli meno giorni."
 }
