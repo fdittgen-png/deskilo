@@ -24,22 +24,15 @@ class SupabaseExpenseRepository implements ExpenseRepository {
     required List<RepartitionShare> shares,
     String? sourceEventId,
   }) async {
-    // #4674 — one request id per distribution, drawn once: a retry after a lost answer gets the first one.
-    final requestId = newRequestId();
-    final answer = await retryTransient('distribute_expense', () => _client.rpc<dynamic>(
-      'distribute_expense_once',
-      params: {
-        'p_request_id': requestId,
-        'p_workspace_id': workspaceId,
-        'p_title': title,
-        'p_amount_cents': amountCents,
-        'p_method': method.name,
-        'p_period': period,
-        'p_shares': [for (final s in shares) s.toJson()],
-        'p_source_event_id': sourceEventId,
-      },
-    ));
-    return (answer as Map)['id'] as String;
+    return _once('distribute_expense', {
+      'p_workspace_id': workspaceId,
+      'p_title': title,
+      'p_amount_cents': amountCents,
+      'p_method': method.name,
+      'p_period': period,
+      'p_shares': [for (final s in shares) s.toJson()],
+      'p_source_event_id': sourceEventId,
+    });
   }
 
   @override
@@ -179,22 +172,26 @@ class SupabaseExpenseRepository implements ExpenseRepository {
     Map<String, Object?>? supply,
     Map<String, Object?>? vat,
   }) async {
-    // #4674 — one request id per expense, drawn once: a retry after a lost answer gets the first request.
+    return _once('submit_expense', {
+      'p_workspace_id': workspaceId,
+      'p_amount_cents': amountCents,
+      'p_category': category,
+      'p_description': description,
+      // #731 — a supply: {name | service_id, quantity, unit_price_cents}.
+      'p_supply': supply,
+      // #2357 — sent only with VAT, so an older server still answers.
+      'p_vat': ?vat,
+    });
+  }
+
+  /// #4674 — [command] once per request: one request id, drawn here once, so a retry after a lost answer gets the
+  /// first answer (1087's `<command>_once`), never a second act.
+  Future<String> _once(String command, Map<String, Object?> params) async {
     final requestId = newRequestId();
-    final answer = await retryTransient('submit_expense', () => _client.rpc<dynamic>(
-      'submit_expense_once',
-      params: {
-        'p_request_id': requestId,
-        'p_workspace_id': workspaceId,
-        'p_amount_cents': amountCents,
-        'p_category': category,
-        'p_description': description,
-        // #731 — a supply: {name | service_id, quantity, unit_price_cents}.
-        'p_supply': supply,
-        // #2357 — sent only with VAT, so an older server still answers.
-        'p_vat': ?vat,
-      },
-    ));
+    final answer = await retryTransient(
+      command,
+      () => _client.rpc<dynamic>('${command}_once', params: {...params, 'p_request_id': requestId}),
+    );
     return (answer as Map)['id'] as String;
   }
 }
