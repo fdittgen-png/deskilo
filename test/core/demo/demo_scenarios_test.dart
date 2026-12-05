@@ -1705,7 +1705,7 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
   WorkspaceFeature.mainActivitiesOrder: _action(
     _owner,
     'Ada puts the classes first for the members: Bruno opens the app on the classes, then Reserve and the calendar; '
-        'the staff still open it on the calendar, then Reserve',
+        'the staff still open it on the calendar, then Reserve; on his own phone Bruno puts the calendar first',
     (_) => mainActivitiesJourney(),
   ),
   // #4532 — accounting export profiles: the DATEV numbers are kept per issuer; a second profile for the same issuer is refused.

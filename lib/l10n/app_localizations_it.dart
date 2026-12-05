@@ -22601,11 +22601,10 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get mainActivityFirstBusiness =>
-      'Come l\'ha impostato la vostra azienda';
+  String get mainActivityFirstBusiness => 'Come l\'ha impostato la Sua azienda';
 
   @override
-  String get mainActivityFirstTitle => 'Cosa apre il vostro menu';
+  String get mainActivityFirstTitle => 'Cosa apre il Suo menu';
 
   @override
   String get managedAccessAdmins => 'Admin';

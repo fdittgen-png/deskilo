@@ -8,12 +8,16 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:deskilo/app/shell/main_activities.dart';
+import 'package:deskilo/app/shell/main_activity_device.dart';
+import 'package:deskilo/app/shell/main_activity_lead.dart';
+import 'package:deskilo/core/demo/data/device_prefs.dart';
 import 'package:deskilo/core/demo/data/settings_repository.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
 import 'package:deskilo/core/demo/seed/demo_flags.dart';
 import 'package:deskilo/core/settings/settings.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 const _memberRights = {
   WorkspacePermission.makeReservations,
@@ -52,13 +56,33 @@ Future<bool> mainActivitiesJourney() async {
   );
   final member = mainActivitiesFor(features, _memberRights, lead: lead);
   final clerk = mainActivitiesFor(features, _clerkRights, lead: lead);
+  // On his own phone Bruno puts the calendar first: his device wins over the business's choice.
+  final device = InMemoryMainActivityFirstStore();
+  final container = ProviderContainer(
+    overrides: [mainActivityFirstStoreProvider.overrideWithValue(device)],
+  );
+  await container
+      .read(deviceFirstActivityProvider.notifier)
+      .set(MainActivity.calendar);
+  final own = mainActivitiesFor(
+    features,
+    _memberRights,
+    lead: container.read(mainActivityLeadProvider),
+  );
+  container.dispose();
   return features.contains(WorkspaceFeature.mainActivitiesOrder) &&
       _starts(member, [
         MainActivity.classes,
         MainActivity.reserve,
         MainActivity.calendar,
       ]) &&
-      _starts(clerk, [MainActivity.calendar, MainActivity.reserve]);
+      _starts(clerk, [MainActivity.calendar, MainActivity.reserve]) &&
+      device.activity == 'calendar' &&
+      _starts(own, [
+        MainActivity.calendar,
+        MainActivity.reserve,
+        MainActivity.classes,
+      ]);
 }
 
 bool _starts(List<MainActivity> order, List<MainActivity> head) =>
