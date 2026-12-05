@@ -124,9 +124,9 @@ class DrawerEntries {
 
   /// #4620 — search on a narrow window, the main activities (shell_main_entries.dart),
   /// then the other destinations; a main activity is never also in its group.
-  List<DrawerEntry> navigation() {
+  List<DrawerEntry> navigation({MainActivityLead lead = MainActivityLead.none}) {
     final destinations = _destinations();
-    final main = mainActivityEntries(destinations);
+    final main = mainActivityEntries(destinations, lead: lead);
     return <DrawerEntry>[
       // #3610 — on a narrow window search is the drawer's first entry: the
       // bar keeps its controls. The desk has its bar's button.

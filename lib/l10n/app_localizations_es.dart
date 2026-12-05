@@ -13513,6 +13513,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get featureLifecycleRetired => 'Retirada';
 
   @override
+  String get featureMainActivitiesOrderDesc =>
+      'La empresa elige qué actividad principal abre el menú y la barra: una para su equipo y otra para sus miembros. Desactivado, cada rol mantiene su propio orden.';
+
+  @override
+  String get featureMainActivitiesOrderTitle => 'Actividad principal primero';
+
+  @override
   String get featureManagedProfileAccess => 'Quién administra un perfil';
 
   @override
@@ -35879,6 +35886,14 @@ class AppLocalizationsEs extends AppLocalizations {
       'Fijado por la plataforma: la ventana más larga que puede pedir una lectura del asistente. Acota la consulta; no es un permiso para leer más.';
 
   @override
+  String get settingHintMenuMemberFirstActivity =>
+      'reserve, calendar o classes: la actividad principal que abre el menú y la barra para un miembro. Las demás siguen en el orden habitual.';
+
+  @override
+  String get settingHintMenuStaffFirstActivity =>
+      'calendar, reserve, classes o till: la actividad principal que abre el menú y la barra para el equipo, y para los propietarios después del resumen. Las demás siguen en el orden habitual.';
+
+  @override
   String get settingHintMessagingEditWindowMinutes =>
       'Minutos tras el envío durante los que el autor aún puede corregir un mensaje. Un mensaje de un espacio lee el valor de su espacio, uno personal o de grupo el valor de la plataforma.';
 
@@ -36406,6 +36421,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settingLabelMcpReadRangeDays => 'Periodo de lectura del asistente';
+
+  @override
+  String get settingLabelMenuMemberFirstActivity =>
+      'Menú: lo que los miembros ven primero';
+
+  @override
+  String get settingLabelMenuStaffFirstActivity =>
+      'Menú: lo que el equipo ve primero';
 
   @override
   String get settingLabelMessagingEditWindowMinutes =>

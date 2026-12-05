@@ -17821,6 +17821,14 @@
   "@featureLifecycleRetired": {
     "description": "#1850 lifecycle: retired, key kept"
   },
+  "featureMainActivitiesOrderDesc": "The business chooses which main activity opens the menu and the bar: one for its staff, one for its members. Off, each role keeps its own order.",
+  "@featureMainActivitiesOrderDesc": {
+    "description": "#4620 what the feature does"
+  },
+  "featureMainActivitiesOrderTitle": "Main activity first",
+  "@featureMainActivitiesOrderTitle": {
+    "description": "#4620 the feature: the business chooses the main activity that comes first"
+  },
   "featureManagedProfileAccess": "Who administers a profile",
   "@featureManagedProfileAccess": {
     "description": "#914 managed profile access: name"
@@ -46442,6 +46450,14 @@
   "@settingHintMcpReadRangeDays": {
     "description": "#2487 settings: Setting hint."
   },
+  "settingHintMenuMemberFirstActivity": "reserve, calendar or classes: the main activity that opens the menu and the bar for a member. The others follow in the usual order.",
+  "@settingHintMenuMemberFirstActivity": {
+    "description": "#4620 a setting: a member's first main activity"
+  },
+  "settingHintMenuStaffFirstActivity": "calendar, reserve, classes or till: the main activity that opens the menu and the bar for the staff, and for the owners after the overview. The others follow in the usual order.",
+  "@settingHintMenuStaffFirstActivity": {
+    "description": "#4620 a setting: the staff's first main activity"
+  },
   "settingHintMessagingEditWindowMinutes": "Minutes after sending in which the author may still correct a message. A workspace message reads its workspace, a personal or group message the platform value.",
   "@settingHintMessagingEditWindowMinutes": {
     "description": "#2487 settings: Setting hint."
@@ -46993,6 +47009,14 @@
   "settingLabelMcpReadRangeDays": "Assistant read range",
   "@settingLabelMcpReadRangeDays": {
     "description": "#2487 settings: Setting label."
+  },
+  "settingLabelMenuMemberFirstActivity": "Menu: what members see first",
+  "@settingLabelMenuMemberFirstActivity": {
+    "description": "#4620 a setting: a member's first main activity"
+  },
+  "settingLabelMenuStaffFirstActivity": "Menu: what the staff see first",
+  "@settingLabelMenuStaffFirstActivity": {
+    "description": "#4620 a setting: the staff's first main activity"
   },
   "settingLabelMessagingEditWindowMinutes": "Message edit window",
   "@settingLabelMessagingEditWindowMinutes": {

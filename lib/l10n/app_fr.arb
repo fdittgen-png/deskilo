@@ -8047,6 +8047,8 @@
   "featureLifecycleActive": "Active",
   "featureLifecycleDeprecated": "Dépréciée",
   "featureLifecycleRetired": "Retirée",
+  "featureMainActivitiesOrderDesc": "L'entreprise choisit l'activité principale qui ouvre le menu et la barre : une pour son équipe, une pour ses membres. Désactivé, chaque rôle garde son propre ordre.",
+  "featureMainActivitiesOrderTitle": "Activité principale en tête",
   "featureManagedProfileAccess": "Qui administre un profil",
   "@featureManagedProfileAccess": {
     "description": "#914 managed profile access: name"
@@ -21342,6 +21344,8 @@
   "@settingHintMcpReadRangeDays": {
     "description": "#2487 settings: Setting hint."
   },
+  "settingHintMenuMemberFirstActivity": "reserve, calendar ou classes : l'activité principale qui ouvre le menu et la barre pour un membre. Les autres suivent dans l'ordre habituel.",
+  "settingHintMenuStaffFirstActivity": "calendar, reserve, classes ou till : l'activité principale qui ouvre le menu et la barre pour l'équipe, et pour les propriétaires après la vue d'ensemble. Les autres suivent dans l'ordre habituel.",
   "settingHintMessagingEditWindowMinutes": "Minutes après l'envoi pendant lesquelles l'auteur peut encore corriger un message. Un message d'espace lit son espace, un message personnel ou de groupe la valeur de la plateforme.",
   "@settingHintMessagingEditWindowMinutes": {
     "description": "#2487 settings: Setting hint."
@@ -21657,6 +21661,8 @@
   "@settingLabelMcpReadRangeDays": {
     "description": "#2487 settings: Setting label."
   },
+  "settingLabelMenuMemberFirstActivity": "Menu : ce que les membres voient d'abord",
+  "settingLabelMenuStaffFirstActivity": "Menu : ce que l'équipe voit d'abord",
   "settingLabelMessagingEditWindowMinutes": "Délai de modification d'un message",
   "@settingLabelMessagingEditWindowMinutes": {
     "description": "#2487 settings: Setting label."

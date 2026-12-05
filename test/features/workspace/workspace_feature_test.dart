@@ -21,6 +21,8 @@ const Set<WorkspaceFeature> defaultOffFeatures = {
   WorkspaceFeature.sessions,
   // #3633 — what pays for a session is asked for, under the sessions.
   WorkspaceFeature.sessionPasses,
+  // #4620 — which main activity comes first is a business's own choice.
+  WorkspaceFeature.mainActivitiesOrder,
   // #1279 — selling carnets is an offer a workspace makes on purpose.
   WorkspaceFeature.carnets,
   // #1289 — colours are a statement a workspace makes on purpose.
@@ -332,6 +334,7 @@ void main() {
       'invoiceCreditNotes': true,
       'sessions': true, // #3630
       'sessionPasses': true, // #3633
+      'mainActivitiesOrder': true, // #4620
       'goodsDelivery': true,
       'standaloneInvoicing': true,
       'billingCustomers': true,

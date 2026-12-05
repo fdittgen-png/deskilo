@@ -810,6 +810,10 @@ window.SETUP_REGISTRY={
   [
    "sessionPasses",
    false
+  ],
+  [
+   "mainActivitiesOrder",
+   false
   ]
  ],
  "requires": {
@@ -2251,6 +2255,7 @@ window.SETUP_PROCESSES=[
      "regionalFormats",
      "navigationStyle",
      "memberAccountMenu",
+     "mainActivitiesOrder",
      "demoMode"
     ]
    }
@@ -2691,7 +2696,8 @@ window.SETUP_LEVELS={
      "features": [
       "decisionSurface",
       "biReportDesigner",
-      "workspaceOverview"
+      "workspaceOverview",
+      "mainActivitiesOrder"
      ],
      "needs": {}
     },

@@ -914,6 +914,16 @@ window.SETUP_L10N={
    "counterLayoutMaxCellsHint": "The most cells one till layout may hold. Set in the app's settings.",
    "counterLayoutCashierReorder": "Cashiers reorder the keys",
    "counterLayoutCashierReorderHint": "A cashier may reorder a till's keys on their own device. Set in the app's settings.",
+   "menuStaffFirst": "What the staff see first",
+   "menuStaffFirstHint": "The main activity that opens the menu and the bar for the staff, and for the owners after the overview. Set in the app's settings.",
+   "menuMemberFirst": "What members see first",
+   "menuMemberFirstHint": "The main activity that opens the menu and the bar for a member. Set in the app's settings.",
+   "optActivityCalendar": "Calendar",
+   "optActivityCalendarDefault": "Calendar (default)",
+   "optActivityReserve": "Reserve",
+   "optActivityReserveDefault": "Reserve (default)",
+   "optActivityClasses": "Classes",
+   "optActivityTill": "Till",
    "optCells": "{n} cells",
    "counterMaxDiscount": "Largest discount at the till",
    "counterMaxDiscountHint": "The largest discount a cashier may give on a till line. Set in the app's settings.",
@@ -1789,6 +1799,10 @@ window.SETUP_L10N={
    "sessionPasses": [
     "Session passes",
     "What pays for a session: passes, trials, single sessions and memberships a person holds, spent by the booking in the order the business sets; a pass can be frozen for dates."
+   ],
+   "mainActivitiesOrder": [
+    "Main activity first",
+    "The business chooses which main activity opens the menu and the bar: one for its staff, one for its members. Off, each role keeps its own order."
    ]
   },
   "process": {
@@ -3123,6 +3137,16 @@ window.SETUP_L10N={
    "counterLayoutMaxCellsHint": "Le nombre maximal de cases d'une disposition de caisse. Réglé dans les paramètres de l'application.",
    "counterLayoutCashierReorder": "Les caissiers réordonnent les touches",
    "counterLayoutCashierReorderHint": "Un caissier peut réordonner les touches d'une caisse sur son appareil. Réglé dans les paramètres de l'application.",
+   "menuStaffFirst": "Ce que l'équipe voit d'abord",
+   "menuStaffFirstHint": "L'activité principale qui ouvre le menu et la barre pour l'équipe, et pour les propriétaires après la vue d'ensemble. Réglé dans les paramètres de l'application.",
+   "menuMemberFirst": "Ce que les membres voient d'abord",
+   "menuMemberFirstHint": "L'activité principale qui ouvre le menu et la barre pour un membre. Réglé dans les paramètres de l'application.",
+   "optActivityCalendar": "Calendrier",
+   "optActivityCalendarDefault": "Calendrier (par défaut)",
+   "optActivityReserve": "Réserver",
+   "optActivityReserveDefault": "Réserver (par défaut)",
+   "optActivityClasses": "Cours",
+   "optActivityTill": "Caisse",
    "optCells": "{n} cases",
    "counterMaxDiscount": "Remise maximale à la caisse",
    "counterMaxDiscountHint": "La remise maximale qu'un caissier peut accorder sur une ligne. Réglée dans les paramètres de l'application.",
@@ -3998,6 +4022,10 @@ window.SETUP_L10N={
    "sessionPasses": [
     "Cartes de séances",
     "Ce qui paie une séance : cartes, essais, séances à l'unité et abonnements qu'une personne détient, consommés par la réservation dans l'ordre que l'entreprise fixe ; une carte peut être gelée pour des dates."
+   ],
+   "mainActivitiesOrder": [
+    "Activité principale en tête",
+    "L'entreprise choisit l'activité principale qui ouvre le menu et la barre : une pour son équipe, une pour ses membres. Désactivé, chaque rôle garde son propre ordre."
    ]
   },
   "process": {
@@ -5332,6 +5360,16 @@ window.SETUP_L10N={
    "counterLayoutMaxCellsHint": "Die meisten Zellen eines Kassenlayouts. In den Einstellungen der App festgelegt.",
    "counterLayoutCashierReorder": "Kassierer ordnen die Tasten",
    "counterLayoutCashierReorderHint": "Ein Kassierer darf die Tasten einer Kasse auf seinem Gerät umordnen. In den Einstellungen der App festgelegt.",
+   "menuStaffFirst": "Was das Team zuerst sieht",
+   "menuStaffFirstHint": "Die Hauptaktivität, die das Menü und die Leiste für das Team eröffnet, und für die Inhaber nach der Übersicht. Wird in den Einstellungen der App festgelegt.",
+   "menuMemberFirst": "Was Mitglieder zuerst sehen",
+   "menuMemberFirstHint": "Die Hauptaktivität, die das Menü und die Leiste für ein Mitglied eröffnet. Wird in den Einstellungen der App festgelegt.",
+   "optActivityCalendar": "Kalender",
+   "optActivityCalendarDefault": "Kalender (Standard)",
+   "optActivityReserve": "Reservieren",
+   "optActivityReserveDefault": "Reservieren (Standard)",
+   "optActivityClasses": "Kurse",
+   "optActivityTill": "Kasse",
    "optCells": "{n} Zellen",
    "counterMaxDiscount": "Größter Rabatt an der Kasse",
    "counterMaxDiscountHint": "Der größte Rabatt, den eine Kasse auf eine Zeile geben darf. In den Einstellungen der App festgelegt.",
@@ -6207,6 +6245,10 @@ window.SETUP_L10N={
    "sessionPasses": [
     "Sitzungskarten",
     "Was eine Sitzung bezahlt: Karten, Probestunden, Einzelstunden und Mitgliedschaften, die eine Person hält, von der Buchung in der Reihenfolge verbraucht, die der Betrieb festlegt; eine Karte kann für Daten eingefroren werden."
+   ],
+   "mainActivitiesOrder": [
+    "Hauptaktivität zuerst",
+    "Das Unternehmen wählt, welche Hauptaktivität das Menü und die Leiste eröffnet: eine für sein Team, eine für seine Mitglieder. Aus behält jede Rolle ihre eigene Reihenfolge."
    ]
   },
   "process": {
@@ -7541,6 +7583,16 @@ window.SETUP_L10N={
    "counterLayoutMaxCellsHint": "El máximo de celdas de un diseño de caja. Se ajusta en la configuración de la aplicación.",
    "counterLayoutCashierReorder": "Los cajeros reordenan las teclas",
    "counterLayoutCashierReorderHint": "Un cajero puede reordenar las teclas de una caja en su dispositivo. Se ajusta en la configuración de la aplicación.",
+   "menuStaffFirst": "Lo que el equipo ve primero",
+   "menuStaffFirstHint": "La actividad principal que abre el menú y la barra para el equipo, y para los propietarios después del resumen. Se ajusta en la configuración de la aplicación.",
+   "menuMemberFirst": "Lo que los miembros ven primero",
+   "menuMemberFirstHint": "La actividad principal que abre el menú y la barra para un miembro. Se ajusta en la configuración de la aplicación.",
+   "optActivityCalendar": "Calendario",
+   "optActivityCalendarDefault": "Calendario (predeterminado)",
+   "optActivityReserve": "Reservar",
+   "optActivityReserveDefault": "Reservar (predeterminado)",
+   "optActivityClasses": "Clases",
+   "optActivityTill": "Caja",
    "optCells": "{n} celdas",
    "counterMaxDiscount": "Descuento máximo en la caja",
    "counterMaxDiscountHint": "El descuento máximo que un cajero puede aplicar a una línea. Se ajusta en la configuración de la aplicación.",
@@ -8416,6 +8468,10 @@ window.SETUP_L10N={
    "sessionPasses": [
     "Bonos de sesiones",
     "Lo que paga una sesión: bonos, pruebas, sesiones sueltas y membresías que tiene una persona, consumidos por la reserva en el orden que fija el negocio; un bono puede congelarse para unas fechas."
+   ],
+   "mainActivitiesOrder": [
+    "Actividad principal primero",
+    "La empresa elige qué actividad principal abre el menú y la barra: una para su equipo y otra para sus miembros. Desactivado, cada rol mantiene su propio orden."
    ]
   },
   "process": {
@@ -9750,6 +9806,16 @@ window.SETUP_L10N={
    "counterLayoutMaxCellsHint": "Il numero massimo di celle di un layout di cassa. Impostato nelle impostazioni dell'app.",
    "counterLayoutCashierReorder": "I cassieri riordinano i tasti",
    "counterLayoutCashierReorderHint": "Un cassiere può riordinare i tasti di una cassa sul proprio dispositivo. Impostato nelle impostazioni dell'app.",
+   "menuStaffFirst": "Cosa vede per primo lo staff",
+   "menuStaffFirstHint": "L'attività principale che apre il menu e la barra per lo staff, e per i titolari dopo la panoramica. Si imposta nelle impostazioni dell'app.",
+   "menuMemberFirst": "Cosa vedono per primo i membri",
+   "menuMemberFirstHint": "L'attività principale che apre il menu e la barra per un membro. Si imposta nelle impostazioni dell'app.",
+   "optActivityCalendar": "Calendario",
+   "optActivityCalendarDefault": "Calendario (predefinito)",
+   "optActivityReserve": "Prenota",
+   "optActivityReserveDefault": "Prenota (predefinito)",
+   "optActivityClasses": "Corsi",
+   "optActivityTill": "Cassa",
    "optCells": "{n} celle",
    "counterMaxDiscount": "Sconto massimo alla cassa",
    "counterMaxDiscountHint": "Lo sconto massimo che un cassiere può applicare a una riga. Impostato nelle impostazioni dell'app.",
@@ -10625,6 +10691,10 @@ window.SETUP_L10N={
    "sessionPasses": [
     "Carnet di sessioni",
     "Ciò che paga una sessione: carnet, prove, sessioni singole e abbonamenti che una persona possiede, consumati dalla prenotazione nell'ordine che l'attività stabilisce; un carnet può essere congelato per alcune date."
+   ],
+   "mainActivitiesOrder": [
+    "Attività principale per prima",
+    "L'azienda sceglie quale attività principale apre il menu e la barra: una per il suo staff, una per i suoi membri. Disattivato, ogni ruolo mantiene il proprio ordine."
    ]
   },
   "process": {
