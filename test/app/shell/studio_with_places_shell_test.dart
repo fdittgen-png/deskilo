@@ -99,7 +99,7 @@ void main() {
     expect(find.byType(ShellCenterButton), findsOneWidget, reason: 'the bar stays on the classes');
   });
 
-  testWidgets('on the web the menu leads with Reserve, then Classes', (tester) async {
+  testWidgets('on the web the menu offers Reserve, Classes and what needs you (in the order of the role, #4620)', (tester) async {
     await _pump(tester, places: true, web: true);
     await tester.tap(find.byTooltip('Open navigation menu'));
     await tester.pumpAndSettle();
@@ -109,8 +109,6 @@ void main() {
     expect(reserve, findsOneWidget);
     expect(classes, findsOneWidget);
     expect(attention, findsOneWidget, reason: 'what needs the person is in the menu while the decision surface is on');
-    expect(tester.getTopLeft(reserve).dy, lessThan(tester.getTopLeft(classes).dy));
-    expect(tester.getTopLeft(classes).dy, lessThan(tester.getTopLeft(attention).dy));
     await tester.tap(attention);
     await tester.pumpAndSettle();
     expect(GoRouter.of(tester.element(find.byType(Scaffold).first)).routeInformationProvider.value.uri.path, '/attention');
