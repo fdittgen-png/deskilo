@@ -98,6 +98,7 @@ class ShellMenu {
       currentIndex: currentIndex,
       onBranch: onBranch,
       go: go,
+      actsAsOwner: ref.watch(myMemberProvider).value?.actsAsOwner ?? false,
       setupOpen: setupGuideOpenFor(ref, workspace?.id),
       openToPay: openToPay,
       openBankStatements: openBankStatements,

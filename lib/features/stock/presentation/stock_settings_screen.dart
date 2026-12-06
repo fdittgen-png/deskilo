@@ -63,7 +63,9 @@ class StockSettingsScreen extends ConsumerWidget {
                 scope: SettingScope.workspace,
                 workspaceId: workspaceId,
                 keyPrefix: 'stock.',
-                canEdit: held.contains(WorkspacePermission.workspaceSettings),
+                // #4655 -- each rule is offered to who holds its own right; the others say which right changes them
+                canEdit: true,
+                held: held,
               ),
             ],
           ),

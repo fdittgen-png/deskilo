@@ -7191,6 +7191,28 @@
   "@billingBandsInvalid": {
     "description": "Validation error blocking the band save"
   },
+  "billingCustomerArchive": "Archive",
+  "@billingCustomerArchive": {
+    "description": "#4642 the act that archives a billing customer added by mistake."
+  },
+  "billingCustomerArchiveAsk": "Archive {name}? It is no longer offered for a new quote, engagement or invoice; the documents already made keep naming it.",
+  "@billingCustomerArchiveAsk": {
+    "description": "#4642 the question before a customer is archived.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Test entry SARL"
+      }
+    }
+  },
+  "billingCustomerArchivedMark": "Archived",
+  "@billingCustomerArchivedMark": {
+    "description": "#4642 marks an archived customer in the list."
+  },
+  "billingCustomerArchivedNote": "Archived: offered for nothing new.",
+  "@billingCustomerArchivedNote": {
+    "description": "#4642 on the record of an archived customer."
+  },
   "billingCustomerBusiness": "Business",
   "@billingCustomerBusiness": {
     "description": "the billing customers screen and editor (#4164)"
@@ -7318,6 +7340,10 @@
   "@billingCustomerManage": {
     "description": "the billing customer record (#4625): the button of the Business link and Account access groups; it opens the task where the link or the access is asked for, read and ended"
   },
+  "billingCustomerMemberMark": "Member",
+  "@billingCustomerMemberMark": {
+    "description": "#4642 marks a member who chose a billing identity, in the list of billing customers."
+  },
   "billingCustomerNameNeeded": "Enter a company or a name.",
   "@billingCustomerNameNeeded": {
     "description": "the billing customers screen and editor (#4164)"
@@ -7346,6 +7372,10 @@
   "@billingCustomerStreet": {
     "description": "the billing customers screen and editor (#4164)"
   },
+  "billingCustomerUnarchive": "Take back",
+  "@billingCustomerUnarchive": {
+    "description": "#4642 the act that offers an archived billing customer again."
+  },
   "billingCustomerUnstated": "Not stated",
   "@billingCustomerUnstated": {
     "description": "the billing customers screen and editor (#4164)"
@@ -7365,6 +7395,10 @@
   "billingCustomersEmpty": "No billing customers yet. Add the first one to invoice it without asking it to create an account.",
   "@billingCustomersEmpty": {
     "description": "the billing customers screen and editor (#4164)"
+  },
+  "billingCustomersEmptyReader": "No billing customers yet.",
+  "@billingCustomersEmptyReader": {
+    "description": "#4642 the empty list said to someone who reads the customers but may not add one."
   },
   "billingCustomersNoAccount": "The people and businesses you invoice. They are not members and see nothing of your business, unless you invite them to read their own invoices from their own account.",
   "@billingCustomersNoAccount": {
@@ -9675,6 +9709,14 @@
         "type": "int"
       }
     }
+  },
+  "carnetEdit": "Correct the carnet",
+  "@carnetEdit": {
+    "description": "Title of the sheet, and the tooltip of the button, that corrects a carnet."
+  },
+  "carnetEditNote": "A carnet already sold keeps the half-days and the price it was sold with.",
+  "@carnetEditNote": {
+    "description": "Note at the top of the carnet correction sheet: past sales keep what they were sold with."
   },
   "carnetHalfDays": "Half-days",
   "@carnetHalfDays": {
@@ -46966,6 +47008,15 @@
   "@settingEdit": {
     "description": "#2484 settings: Edit button."
   },
+  "settingEditWithheld": "Changed by whoever holds the right: {right}",
+  "@settingEditWithheld": {
+    "description": "#4655 settings: a setting the person may not change says which right changes it.",
+    "placeholders": {
+      "right": {
+        "type": "String"
+      }
+    }
+  },
   "settingFloorNote": "Security floor: never below {floor} {unit}.",
   "@settingFloorNote": {
     "description": "#2484 settings: Security floor.",
@@ -63074,6 +63125,10 @@
         "type": "String"
       }
     }
+  },
+  "vatDeclOwnerFiles": "Declarations are prepared and filed by the owner; you can read them and export their files.",
+  "@vatDeclOwnerFiles": {
+    "description": "#4655 VAT declarations: a reader who may not prepare or file is told who does."
   },
   "vatDeclPayable": "VAT payable",
   "@vatDeclPayable": {

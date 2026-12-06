@@ -5495,6 +5495,21 @@ class AppLocalizationsEs extends AppLocalizations {
       'Los tramos deben ser crecientes y terminar en 100 %.';
 
   @override
+  String get billingCustomerArchive => 'Archivar';
+
+  @override
+  String billingCustomerArchiveAsk(String name) {
+    return '¿Archivar $name? Ya no se ofrece para un nuevo presupuesto, servicio o factura; los documentos ya hechos lo siguen nombrando.';
+  }
+
+  @override
+  String get billingCustomerArchivedMark => 'Archivado';
+
+  @override
+  String get billingCustomerArchivedNote =>
+      'Archivado: no se ofrece para nada nuevo.';
+
+  @override
   String get billingCustomerBusiness => 'Empresa';
 
   @override
@@ -5592,6 +5607,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get billingCustomerManage => 'Gestionar';
 
   @override
+  String get billingCustomerMemberMark => 'Miembro';
+
+  @override
   String get billingCustomerNameNeeded => 'Introduzca una empresa o un nombre.';
 
   @override
@@ -5616,6 +5634,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get billingCustomerStreet => 'Calle y número';
 
   @override
+  String get billingCustomerUnarchive => 'Recuperar';
+
+  @override
   String get billingCustomerUnstated => 'Sin indicar';
 
   @override
@@ -5631,6 +5652,9 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get billingCustomersEmpty =>
       'Aún no hay clientes facturados. Añada el primero para facturarle sin pedirle que cree una cuenta.';
+
+  @override
+  String get billingCustomersEmptyReader => 'Aún no hay clientes facturados.';
 
   @override
   String get billingCustomersNoAccount =>
@@ -7429,6 +7453,13 @@ class AppLocalizationsEs extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get carnetEdit => 'Corregir el carnet';
+
+  @override
+  String get carnetEditNote =>
+      'Un carnet ya vendido conserva las medias jornadas y el precio con que se vendió.';
 
   @override
   String get carnetHalfDays => 'Medias jornadas';
@@ -36264,6 +36295,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get settingEdit => 'Cambiar';
 
   @override
+  String settingEditWithheld(String right) {
+    return 'Lo cambia quien tiene el derecho: $right';
+  }
+
+  @override
   String settingFloorNote(String floor, String unit) {
     return 'Mínimo de seguridad: nunca por debajo de $floor $unit.';
   }
@@ -48944,6 +48980,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String vatDeclNetAmount(String amount) {
     return 'Base imponible $amount';
   }
+
+  @override
+  String get vatDeclOwnerFiles =>
+      'Las declaraciones las prepara y presenta el propietario; usted puede leerlas y exportar sus archivos.';
 
   @override
   String get vatDeclPayable => 'IVA a ingresar';

@@ -5460,6 +5460,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get billingBandsInvalid => 'Bands must increase and end at 100%.';
 
   @override
+  String get billingCustomerArchive => 'Archive';
+
+  @override
+  String billingCustomerArchiveAsk(String name) {
+    return 'Archive $name? It is no longer offered for a new quote, engagement or invoice; the documents already made keep naming it.';
+  }
+
+  @override
+  String get billingCustomerArchivedMark => 'Archived';
+
+  @override
+  String get billingCustomerArchivedNote =>
+      'Archived: offered for nothing new.';
+
+  @override
   String get billingCustomerBusiness => 'Business';
 
   @override
@@ -5558,6 +5573,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get billingCustomerManage => 'Manage';
 
   @override
+  String get billingCustomerMemberMark => 'Member';
+
+  @override
   String get billingCustomerNameNeeded => 'Enter a company or a name.';
 
   @override
@@ -5582,6 +5600,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get billingCustomerStreet => 'Street and number';
 
   @override
+  String get billingCustomerUnarchive => 'Take back';
+
+  @override
   String get billingCustomerUnstated => 'Not stated';
 
   @override
@@ -5597,6 +5618,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get billingCustomersEmpty =>
       'No billing customers yet. Add the first one to invoice it without asking it to create an account.';
+
+  @override
+  String get billingCustomersEmptyReader => 'No billing customers yet.';
 
   @override
   String get billingCustomersNoAccount =>
@@ -7382,6 +7406,13 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get carnetEdit => 'Correct the carnet';
+
+  @override
+  String get carnetEditNote =>
+      'A carnet already sold keeps the half-days and the price it was sold with.';
 
   @override
   String get carnetHalfDays => 'Half-days';
@@ -35996,6 +36027,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingEdit => 'Change';
 
   @override
+  String settingEditWithheld(String right) {
+    return 'Changed by whoever holds the right: $right';
+  }
+
+  @override
   String settingFloorNote(String floor, String unit) {
     return 'Security floor: never below $floor $unit.';
   }
@@ -48551,6 +48587,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String vatDeclNetAmount(String amount) {
     return 'Net base $amount';
   }
+
+  @override
+  String get vatDeclOwnerFiles =>
+      'Declarations are prepared and filed by the owner; you can read them and export their files.';
 
   @override
   String get vatDeclPayable => 'VAT payable';

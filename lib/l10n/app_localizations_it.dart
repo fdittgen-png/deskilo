@@ -5494,6 +5494,21 @@ class AppLocalizationsIt extends AppLocalizations {
       'Le fasce devono crescere e terminare al 100%.';
 
   @override
+  String get billingCustomerArchive => 'Archivia';
+
+  @override
+  String billingCustomerArchiveAsk(String name) {
+    return 'Archiviare $name? Non viene più proposto per un nuovo preventivo, servizio o fattura; i documenti già fatti continuano a nominarlo.';
+  }
+
+  @override
+  String get billingCustomerArchivedMark => 'Archiviato';
+
+  @override
+  String get billingCustomerArchivedNote =>
+      'Archiviato: non proposto per nulla di nuovo.';
+
+  @override
   String get billingCustomerBusiness => 'Azienda';
 
   @override
@@ -5592,6 +5607,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get billingCustomerManage => 'Gestire';
 
   @override
+  String get billingCustomerMemberMark => 'Membro';
+
+  @override
   String get billingCustomerNameNeeded => 'Inserire un\'azienda o un nome.';
 
   @override
@@ -5616,6 +5634,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get billingCustomerStreet => 'Via e numero';
 
   @override
+  String get billingCustomerUnarchive => 'Ripristina';
+
+  @override
   String get billingCustomerUnstated => 'Non indicato';
 
   @override
@@ -5631,6 +5652,9 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get billingCustomersEmpty =>
       'Nessun cliente fatturato per ora. Si aggiunga il primo per fatturargli senza chiedergli di creare un account.';
+
+  @override
+  String get billingCustomersEmptyReader => 'Nessun cliente fatturato per ora.';
 
   @override
   String get billingCustomersNoAccount =>
@@ -7431,6 +7455,13 @@ class AppLocalizationsIt extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get carnetEdit => 'Correggere il carnet';
+
+  @override
+  String get carnetEditNote =>
+      'Un carnet già venduto mantiene le mezze giornate e il prezzo a cui è stato venduto.';
 
   @override
   String get carnetHalfDays => 'Mezze giornate';
@@ -36308,6 +36339,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get settingEdit => 'Modifica';
 
   @override
+  String settingEditWithheld(String right) {
+    return 'Lo modifica chi ha il diritto: $right';
+  }
+
+  @override
   String settingFloorNote(String floor, String unit) {
     return 'Soglia di sicurezza: mai sotto $floor $unit.';
   }
@@ -49006,6 +49042,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String vatDeclNetAmount(String amount) {
     return 'Imponibile $amount';
   }
+
+  @override
+  String get vatDeclOwnerFiles =>
+      'Le dichiarazioni le prepara e le presenta il proprietario; può leggerle ed esportarne i file.';
 
   @override
   String get vatDeclPayable => 'IVA a debito netta';

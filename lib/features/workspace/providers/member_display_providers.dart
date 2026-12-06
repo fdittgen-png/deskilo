@@ -98,3 +98,8 @@ bool mayIssueInvoices(Ref ref) =>
 final mayManageBillingCustomersProvider = Provider<bool>(
   (ref) => ref.watch(myPermissionsProvider).contains(WorkspacePermission.manageBillingCustomers),
 );
+
+/// #4655 -- whether the person reads the finances in the active workspace (the VAT declarations page opens to them).
+final mayViewFinancesProvider = Provider<bool>(
+  (ref) => ref.watch(myPermissionsProvider).contains(WorkspacePermission.viewFinances),
+);

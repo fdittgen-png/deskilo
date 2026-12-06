@@ -3113,6 +3113,10 @@
   "billingBandOverage": "Mehrverbrauch",
   "billingBandTo": "Bis %",
   "billingBandsInvalid": "Die Bänder müssen ansteigen und bei 100 % enden.",
+  "billingCustomerArchive": "Archivieren",
+  "billingCustomerArchiveAsk": "{name} archivieren? Der Kunde wird für kein neues Angebot, keinen neuen Auftrag und keine neue Rechnung mehr angeboten; bereits erstellte Dokumente nennen ihn weiter.",
+  "billingCustomerArchivedMark": "Archiviert",
+  "billingCustomerArchivedNote": "Archiviert: für nichts Neues angeboten.",
   "billingCustomerBusiness": "Unternehmen",
   "billingCustomerCapacity": "Abgerechnet als",
   "billingCustomerCapacityHelper": "Bestimmt die Pflichtangaben und die steuerliche Behandlung. Nur wer Rechnungen ausstellen darf, kann es ändern.",
@@ -3142,6 +3146,7 @@
   "billingCustomerLinkVerified": "Bestätigtes Unternehmen",
   "billingCustomerLinkedTo": "Verknüpft mit {business}",
   "billingCustomerManage": "Verwalten",
+  "billingCustomerMemberMark": "Mitglied",
   "billingCustomerNameNeeded": "Geben Sie eine Firma oder einen Namen ein.",
   "billingCustomerNewTitle": "Neuer Rechnungskunde",
   "billingCustomerNotAllowed": "Sie dürfen hier keine Rechnungskunden verwalten. Nichts wurde gespeichert.",
@@ -3149,11 +3154,13 @@
   "billingCustomerSaveFailed": "Der Kunde konnte nicht gespeichert werden. Versuchen Sie es erneut.",
   "billingCustomerStale": "Dieser Kunde wurde seit dem Öffnen geändert. Schließen Sie ihn und öffnen Sie ihn erneut; nichts wurde gespeichert.",
   "billingCustomerStreet": "Straße und Hausnummer",
+  "billingCustomerUnarchive": "Zurückholen",
   "billingCustomerUnstated": "Nicht angegeben",
   "billingCustomerVatId": "USt-IdNr.",
   "billingCustomerVatInvalid": "Das sieht nicht wie eine USt-IdNr. aus. Geprüft wird nur die Form, nicht das Bestehen.",
   "billingCustomersAdd": "Kunden hinzufügen",
   "billingCustomersEmpty": "Noch keine Rechnungskunden. Legen Sie den ersten an, um ihm eine Rechnung zu stellen, ohne dass er ein Konto anlegen muss.",
+  "billingCustomersEmptyReader": "Noch keine Rechnungskunden.",
   "billingCustomersNoAccount": "Die Personen und Unternehmen, denen Sie Rechnungen stellen. Sie sind keine Mitglieder und sehen nichts von Ihrem Betrieb, es sei denn, Sie laden sie ein, ihre eigenen Rechnungen in ihrem eigenen Konto zu lesen.",
   "billingCustomersRetry": "Erneut versuchen",
   "billingCustomersSearch": "Kunden suchen",
@@ -4276,6 +4283,14 @@
   "captureWebNotice": "Ihr Browser kann Bildschirmfotos dieser Unterhaltung nicht verhindern.",
   "carnetAdd": "Mehrfachkarte hinzufügen",
   "carnetBalance": "{count, plural, =0{Keine Halbtage übrig} one{1 Halbtag übrig} other{{count} Halbtage übrig}}",
+  "carnetEdit": "Carnet korrigieren",
+  "@carnetEdit": {
+    "description": "Title of the sheet, and the tooltip of the button, that corrects a carnet."
+  },
+  "carnetEditNote": "Ein bereits verkaufter Carnet behält die halben Tage und den Preis, zu denen er verkauft wurde.",
+  "@carnetEditNote": {
+    "description": "Note at the top of the carnet correction sheet: past sales keep what they were sold with."
+  },
   "carnetHalfDays": "Halbtage",
   "carnetHalfDaysRange": "Von 1 bis 500 halben Tagen.",
   "@carnetHalfDaysRange": {
@@ -21490,6 +21505,15 @@
   "@settingEdit": {
     "description": "#2484 settings: Edit button."
   },
+  "settingEditWithheld": "Geändert von wem das Recht hat: {right}",
+  "@settingEditWithheld": {
+    "description": "#4655 settings: a setting the person may not change says which right changes it.",
+    "placeholders": {
+      "right": {
+        "type": "String"
+      }
+    }
+  },
   "settingFloorNote": "Sicherheitsuntergrenze: nie unter {floor} {unit}.",
   "@settingFloorNote": {
     "description": "#2484 settings: Security floor.",
@@ -28856,6 +28880,7 @@
     "description": "Net taxable base column"
   },
   "vatDeclNetAmount": "Bemessungsgrundlage {amount}",
+  "vatDeclOwnerFiles": "Erklärungen erstellt und reicht der Eigentümer ein; Sie können sie lesen und ihre Dateien exportieren.",
   "vatDeclPayable": "Zahllast",
   "@vatDeclPayable": {
     "description": "#2357 input VAT: vatDeclPayable"

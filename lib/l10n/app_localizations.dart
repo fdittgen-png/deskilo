@@ -8567,6 +8567,30 @@ abstract class AppLocalizations {
   /// **'Bands must increase and end at 100%.'**
   String get billingBandsInvalid;
 
+  /// #4642 the act that archives a billing customer added by mistake.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive'**
+  String get billingCustomerArchive;
+
+  /// #4642 the question before a customer is archived.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive {name}? It is no longer offered for a new quote, engagement or invoice; the documents already made keep naming it.'**
+  String billingCustomerArchiveAsk(String name);
+
+  /// #4642 marks an archived customer in the list.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get billingCustomerArchivedMark;
+
+  /// #4642 on the record of an archived customer.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived: offered for nothing new.'**
+  String get billingCustomerArchivedNote;
+
   /// the billing customers screen and editor (#4164)
   ///
   /// In en, this message translates to:
@@ -8741,6 +8765,12 @@ abstract class AppLocalizations {
   /// **'Manage'**
   String get billingCustomerManage;
 
+  /// #4642 marks a member who chose a billing identity, in the list of billing customers.
+  ///
+  /// In en, this message translates to:
+  /// **'Member'**
+  String get billingCustomerMemberMark;
+
   /// the billing customers screen and editor (#4164)
   ///
   /// In en, this message translates to:
@@ -8783,6 +8813,12 @@ abstract class AppLocalizations {
   /// **'Street and number'**
   String get billingCustomerStreet;
 
+  /// #4642 the act that offers an archived billing customer again.
+  ///
+  /// In en, this message translates to:
+  /// **'Take back'**
+  String get billingCustomerUnarchive;
+
   /// the billing customers screen and editor (#4164)
   ///
   /// In en, this message translates to:
@@ -8812,6 +8848,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No billing customers yet. Add the first one to invoice it without asking it to create an account.'**
   String get billingCustomersEmpty;
+
+  /// #4642 the empty list said to someone who reads the customers but may not add one.
+  ///
+  /// In en, this message translates to:
+  /// **'No billing customers yet.'**
+  String get billingCustomersEmptyReader;
 
   /// the billing customers screen and editor (#4164)
   ///
@@ -11528,6 +11570,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =0{No half-days left} one{1 half-day left} other{{count} half-days left}}'**
   String carnetBalance(int count);
+
+  /// Title of the sheet, and the tooltip of the button, that corrects a carnet.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct the carnet'**
+  String get carnetEdit;
+
+  /// Note at the top of the carnet correction sheet: past sales keep what they were sold with.
+  ///
+  /// In en, this message translates to:
+  /// **'A carnet already sold keeps the half-days and the price it was sold with.'**
+  String get carnetEditNote;
 
   /// #1279 carnets: carnetHalfDays
   ///
@@ -57321,6 +57375,12 @@ abstract class AppLocalizations {
   /// **'Change'**
   String get settingEdit;
 
+  /// #4655 settings: a setting the person may not change says which right changes it.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed by whoever holds the right: {right}'**
+  String settingEditWithheld(String right);
+
   /// #2484 settings: Security floor.
   ///
   /// In en, this message translates to:
@@ -77659,6 +77719,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Net base {amount}'**
   String vatDeclNetAmount(String amount);
+
+  /// #4655 VAT declarations: a reader who may not prepare or file is told who does.
+  ///
+  /// In en, this message translates to:
+  /// **'Declarations are prepared and filed by the owner; you can read them and export their files.'**
+  String get vatDeclOwnerFiles;
 
   /// #2357 input VAT: vatDeclPayable
   ///

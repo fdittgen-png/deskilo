@@ -195,6 +195,60 @@ void main() {
     expect(repo.of(workspace.id).single.revision, 4);
   });
 
+  // #4642 -- a customer added by mistake is archived, asked first, and taken back
+  testWidgets('a customer is archived after a question, marked, and taken back', (tester) async {
+    final (repo, container) = await _open(tester);
+    final workspace = container.read(currentWorkspaceProvider).value!;
+    await tester.tap(find.byKey(const ValueKey('billing-customer-row-c-1')));
+    await _frames(tester);
+    await tester.tap(find.byKey(const ValueKey('billing-customer-archive')));
+    await _frames(tester);
+    expect(find.text(_en.billingCustomerArchiveAsk('Atelier Lumi')), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('billing-customer-archive-keep')));
+    await _frames(tester);
+    expect(repo.of(workspace.id).single.archived, isFalse, reason: 'kept: nothing changes');
+
+    await tester.tap(find.byKey(const ValueKey('billing-customer-archive')));
+    await _frames(tester);
+    await tester.tap(find.byKey(const ValueKey('billing-customer-archive-confirm')));
+    await _frames(tester);
+    expect(repo.of(workspace.id).single.archived, isTrue);
+    expect(repo.of(workspace.id), hasLength(1), reason: 'nothing is deleted');
+    expect(find.byKey(const ValueKey('billing-customer-archived-note')), findsOneWidget);
+
+    await tester.tap(find.byKey(const ValueKey('billing-customer-archive')));
+    await _frames(tester);
+    expect(repo.of(workspace.id).single.archived, isFalse, reason: 'taken back without a question');
+    expect(find.byKey(const ValueKey('billing-customer-archived-note')), findsNothing);
+  });
+
+  testWidgets('a member with a billing identity is marked and has no archive act', (tester) async {
+    final (repo, container) = await _open(tester, seeded: false);
+    final workspace = container.read(currentWorkspaceProvider).value!;
+    repo
+      ..seed(
+        workspace.id,
+        const BillingParty(subjectId: 'm-1', revision: 1, status: 'active', draft: BillingPartyDraft(company: 'Member Studio')),
+      )
+      ..seed(
+        workspace.id,
+        const BillingParty(subjectId: 'c-2', revision: 1, archived: true, draft: BillingPartyDraft(company: 'Test entry SARL')),
+      );
+    container.invalidate(billingCustomersProvider(workspace.id));
+    await _frames(tester);
+    expect(find.byKey(const ValueKey('billing-customer-member-m-1')), findsOneWidget);
+    expect(find.byKey(const ValueKey('billing-customer-archived-c-2')), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('billing-customer-row-m-1')));
+    await _frames(tester);
+    expect(find.byKey(const ValueKey('billing-customer-archive')), findsNothing);
+  });
+
+  testWidgets('to a reader, the empty list does not ask to add one', (tester) async {
+    await _open(tester, seeded: false, permissions: {WorkspacePermission.viewFinances});
+    expect(find.text(_en.billingCustomersEmptyReader), findsOneWidget);
+    expect(find.text(_en.billingCustomersEmpty), findsNothing);
+  });
+
   // #4643 -- "Billed as" is the kit's choice control
   testWidgets('a new customer is billed as a business through its choice', (tester) async {
     final (repo, container) = await _open(

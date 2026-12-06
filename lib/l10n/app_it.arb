@@ -3113,6 +3113,10 @@
   "billingBandOverage": "Eccedenza",
   "billingBandTo": "Fino a %",
   "billingBandsInvalid": "Le fasce devono crescere e terminare al 100%.",
+  "billingCustomerArchive": "Archivia",
+  "billingCustomerArchiveAsk": "Archiviare {name}? Non viene più proposto per un nuovo preventivo, servizio o fattura; i documenti già fatti continuano a nominarlo.",
+  "billingCustomerArchivedMark": "Archiviato",
+  "billingCustomerArchivedNote": "Archiviato: non proposto per nulla di nuovo.",
   "billingCustomerBusiness": "Azienda",
   "billingCustomerCapacity": "Fatturato come",
   "billingCustomerCapacityHelper": "Determina le diciture legali e il trattamento fiscale. Solo chi può emettere fatture può modificarlo.",
@@ -3142,6 +3146,7 @@
   "billingCustomerLinkVerified": "Azienda verificata",
   "billingCustomerLinkedTo": "Collegato a {business}",
   "billingCustomerManage": "Gestire",
+  "billingCustomerMemberMark": "Membro",
   "billingCustomerNameNeeded": "Inserire un'azienda o un nome.",
   "billingCustomerNewTitle": "Nuovo cliente fatturato",
   "billingCustomerNotAllowed": "Non è consentito gestire i clienti fatturati qui. Non è stato salvato nulla.",
@@ -3149,11 +3154,13 @@
   "billingCustomerSaveFailed": "Non è stato possibile salvare il cliente. Riprovare.",
   "billingCustomerStale": "Questo cliente è cambiato dopo l'apertura. Lo si chiuda e lo si riapra; non è stato salvato nulla.",
   "billingCustomerStreet": "Via e numero",
+  "billingCustomerUnarchive": "Ripristina",
   "billingCustomerUnstated": "Non indicato",
   "billingCustomerVatId": "Partita IVA",
   "billingCustomerVatInvalid": "Non sembra una partita IVA. Si controlla solo la forma, non l'esistenza.",
   "billingCustomersAdd": "Aggiungere un cliente",
   "billingCustomersEmpty": "Nessun cliente fatturato per ora. Si aggiunga il primo per fatturargli senza chiedergli di creare un account.",
+  "billingCustomersEmptyReader": "Nessun cliente fatturato per ora.",
   "billingCustomersNoAccount": "Le persone e le aziende a cui si fattura. Non sono membri e non vedono nulla dell'attività, a meno che non le si inviti a leggere le proprie fatture dal proprio account.",
   "billingCustomersRetry": "Riprovare",
   "billingCustomersSearch": "Cercare un cliente",
@@ -4276,6 +4283,14 @@
   "captureWebNotice": "Il suo browser non può impedire gli screenshot di questa conversazione.",
   "carnetAdd": "Aggiungi carnet",
   "carnetBalance": "{count, plural, =0{Nessuna mezza giornata rimasta} one{1 mezza giornata rimasta} other{{count} mezze giornate rimaste}}",
+  "carnetEdit": "Correggere il carnet",
+  "@carnetEdit": {
+    "description": "Title of the sheet, and the tooltip of the button, that corrects a carnet."
+  },
+  "carnetEditNote": "Un carnet già venduto mantiene le mezze giornate e il prezzo a cui è stato venduto.",
+  "@carnetEditNote": {
+    "description": "Note at the top of the carnet correction sheet: past sales keep what they were sold with."
+  },
   "carnetHalfDays": "Mezze giornate",
   "carnetHalfDaysRange": "Da 1 a 500 mezze giornate.",
   "@carnetHalfDaysRange": {
@@ -21490,6 +21505,15 @@
   "@settingEdit": {
     "description": "#2484 settings: Edit button."
   },
+  "settingEditWithheld": "Lo modifica chi ha il diritto: {right}",
+  "@settingEditWithheld": {
+    "description": "#4655 settings: a setting the person may not change says which right changes it.",
+    "placeholders": {
+      "right": {
+        "type": "String"
+      }
+    }
+  },
   "settingFloorNote": "Soglia di sicurezza: mai sotto {floor} {unit}.",
   "@settingFloorNote": {
     "description": "#2484 settings: Security floor.",
@@ -28856,6 +28880,7 @@
     "description": "Net taxable base column"
   },
   "vatDeclNetAmount": "Imponibile {amount}",
+  "vatDeclOwnerFiles": "Le dichiarazioni le prepara e le presenta il proprietario; può leggerle ed esportarne i file.",
   "vatDeclPayable": "IVA a debito netta",
   "@vatDeclPayable": {
     "description": "#2357 input VAT: vatDeclPayable"
