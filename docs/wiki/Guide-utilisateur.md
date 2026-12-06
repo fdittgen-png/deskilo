@@ -3334,7 +3334,7 @@ Ouvrez **Stock** dans le menu, juste sous **Achats et fournisseurs**. Tout ce qu
 - **Transferts** montre les marchandises en route entre deux sites ; c'est là que vous déplacez des marchandises, réceptionnez ce qui est arrivé et sortez des marchandises.
 - **Articles** est le registre des articles : les réglages de stock de chacun, ses variantes et ses articles fournisseur.
 - **Emplacements** réunit les sites, zones, étagères et bacs avec leurs adresses.
-- **Réglages du stock** garde tous les paramètres du stock sur une page : les fonctions du stock avec leurs interrupteurs, et les règles du stock. Un réglage du stock trouvé ailleurs renvoie ici.
+- **Réglages du stock** garde tous les paramètres du stock sur une page : les fonctions du stock avec leurs interrupteurs, et les règles du stock. Un réglage du stock trouvé ailleurs renvoie ici. Chaque règle se change avec son propre droit (la plupart avec **Modifier les réglages de l'espace**, les règles de comptage et de péremption avec **Entrer et sortir des marchandises du stock**) ; une règle que vous ne pouvez pas changer montre sa valeur et nomme le droit qui la change.
 
 **Déplacer des marchandises.** Sur **Transferts**, **Déplacer des marchandises** prend un article d'un emplacement pour le mettre sur un autre. Deux emplacements d'un même site déplacent les marchandises immédiatement ; des emplacements de sites différents les chargent « en route », et elles y restent, visibles sur **Transferts**, jusqu'à leur réception par l'autre site. **Réceptionner** sur un chargement en prend tout ou partie sur un emplacement du site de destination ; ce que vous laissez de côté reste en route. Une quantité est exacte telle que vous la saisissez, et une demande de plus que le stock disponible est refusée en entier : rien ne bouge.
 
@@ -6813,7 +6813,7 @@ Un taux change à partir d'une date donnée. Les anciennes prestations gardent l
 
 **Public:** Propriétaire
 
-Vous voulez la TVA d'une période calculée à partir de vos factures et de vos encaissements, prête à déposer auprès de l'administration fiscale ou à remettre à votre comptable.
+Vous voulez la TVA d'une période calculée à partir de vos factures et de vos encaissements, prête à déposer auprès de l'administration fiscale ou à remettre à votre comptable. Qui lit les finances ouvre la page, lit les déclarations et en exporte les fichiers ; seul le propriétaire prépare et dépose une déclaration.
 
 <p><img src="images/user-money-vat-declaration.fr.b8fa17aa9.jpg" width="280"></p>
 

@@ -76,7 +76,10 @@ extension StockEntries on DrawerEntries {
       // #4361 — item groups: shared settings, for who reads the stock.
       if (features.contains(WorkspaceFeature.stockItemGroups) && reads)
         DrawerEntry('drawer-stock-groups', Icons.folder_copy_outlined, l10n.itemGroupsTitle, () => go('/stock/groups'), route: '/stock/groups'),
-      if (may(WorkspacePermission.manageStock) || may(WorkspacePermission.manageConfiguration))
+      // #4655 — the page's own rights (route_access), the rules' right among them.
+      if (may(WorkspacePermission.manageStock) ||
+          may(WorkspacePermission.manageConfiguration) ||
+          may(WorkspacePermission.workspaceSettings))
         DrawerEntry(
           'drawer-stock-settings',
           Icons.tune_outlined,

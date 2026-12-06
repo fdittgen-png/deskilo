@@ -3185,7 +3185,7 @@ Aprite **Magazzino** nel menu, subito sotto **Acquisti e fornitori**. Tutto ciò
 - **Trasferimenti** mostra la merce in viaggio tra due sedi; da qui si sposta la merce, si riceve ciò che è arrivato e si preleva merce.
 - **Articoli** è il registro degli articoli: le impostazioni di magazzino di ciascuno, le sue varianti e i suoi articoli del fornitore.
 - **Ubicazioni** raccoglie i siti, le zone, gli scaffali e i contenitori con i loro indirizzi.
-- **Impostazioni del magazzino** tiene ogni parametro del magazzino in una pagina: le funzioni del magazzino con i loro interruttori e le regole del magazzino. Un'impostazione del magazzino trovata altrove rimanda qui.
+- **Impostazioni del magazzino** tiene ogni parametro del magazzino in una pagina: le funzioni del magazzino con i loro interruttori e le regole del magazzino. Un'impostazione del magazzino trovata altrove rimanda qui. Ogni regola la cambia chi ha il suo diritto (la maggior parte **Modificare le impostazioni dello spazio**, le regole di conteggio e di scadenza **Movimentare la merce in entrata e in uscita**); una regola che non può cambiare mostra il suo valore e dice quale diritto la cambia.
 
 **Spostare merce.** In **Trasferimenti**, **Spostare merce** porta un articolo da un luogo a un altro. Due luoghi della stessa sede spostano la merce subito; luoghi di sedi diverse la caricano «in viaggio», dove resta, visibile in **Trasferimenti**, finché l'altra sede non la riceve. **Ricevere** su un carico ne prende tutto o una parte su un luogo della sede di destinazione; ciò che si lascia da parte resta in viaggio. Una quantità è esatta come la si digita, e una richiesta di più di quanto disponibile viene rifiutata per intero: nulla si sposta.
 
@@ -6467,7 +6467,7 @@ Un'aliquota cambia a partire da una data. Le operazioni passate conservano il ve
 
 **Destinatari:** Proprietario
 
-Vuole l'IVA di un periodo calcolata dalle Sue fatture e dagli incassi, pronta da presentare all'amministrazione finanziaria o da consegnare al Suo commercialista.
+Vuole l'IVA di un periodo calcolata dalle Sue fatture e dagli incassi, pronta da presentare all'amministrazione finanziaria o da consegnare al Suo commercialista. Chi legge le finanze apre la pagina, legge le dichiarazioni ed esporta i loro file; solo il proprietario prepara e presenta una dichiarazione.
 
 ![](assets/help/images/user-money-vat-declaration.it.b8fa17aa9.jpg)
 

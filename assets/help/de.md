@@ -3185,7 +3185,7 @@ Wird ein Schritt abgelehnt, weil sich der Auftrag inzwischen geändert hat, wird
 - **Umlagerungen** zeigt die Ware, die zwischen zwei Standorten unterwegs ist; hier lagern Sie Ware um, empfangen, was angekommen ist, und entnehmen Ware.
 - **Artikel** ist das Artikelregister: die Lagereinstellungen jedes Artikels, seine Varianten und seine Lieferantenartikel.
 - **Lagerorte** enthält die Standorte, Zonen, Regale und Fächer mit ihren Adressen.
-- **Lagereinstellungen** hält jeden Lagerparameter auf einer Seite: die Lagerfunktionen mit ihren Schaltern und die Lagerregeln. Eine Lagereinstellung, die Sie anderswo finden, verweist hierher.
+- **Lagereinstellungen** hält jeden Lagerparameter auf einer Seite: die Lagerfunktionen mit ihren Schaltern und die Lagerregeln. Eine Lagereinstellung, die Sie anderswo finden, verweist hierher. Jede Regel ändert, wer ihr eigenes Recht hat (die meisten **Workspace-Einstellungen bearbeiten**, die Zähl- und Ablaufregeln **Waren ein- und auslagern**); eine Regel, die Sie nicht ändern dürfen, zeigt ihren Wert und nennt das Recht, das sie ändert.
 
 **Ware umlagern.** Unter **Umlagerungen** nimmt **Ware umlagern** einen Artikel von einem Platz und legt ihn auf einen anderen. Zwei Plätze desselben Standorts bewegen die Ware sofort; Plätze verschiedener Standorte verladen sie auf den Weg, und sie bleibt dort, sichtbar unter **Umlagerungen**, bis der andere Standort sie empfängt. **Empfangen** bei einer Ladung nimmt alles oder einen Teil davon auf einen Platz des Zielstandorts; was Sie auslassen, bleibt unterwegs. Eine Menge gilt genau so, wie Sie sie eingeben, und eine Anfrage über mehr als vorrätig ist, wird ganz abgelehnt: nichts bewegt sich.
 
@@ -6467,7 +6467,7 @@ Ein Satz ändert sich ab einem bestimmten Datum. Frühere Leistungen behalten de
 
 **Zielgruppe:** Inhaber
 
-Sie möchten die Umsatzsteuer eines Zeitraums aus Ihren Rechnungen und Zahlungseingängen berechnet haben, bereit zur Abgabe beim Finanzamt oder zur Übergabe an Ihre Buchhaltung.
+Sie möchten die Umsatzsteuer eines Zeitraums aus Ihren Rechnungen und Zahlungseingängen berechnet haben, bereit zur Abgabe beim Finanzamt oder zur Übergabe an Ihre Buchhaltung. Wer die Finanzen lesen darf, öffnet die Seite, liest die Erklärungen und exportiert ihre Dateien; nur der Eigentümer erstellt und reicht eine Erklärung ein.
 
 ![](assets/help/images/user-money-vat-declaration.de.b8fa17aa9.jpg)
 

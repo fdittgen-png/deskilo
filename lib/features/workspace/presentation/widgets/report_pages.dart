@@ -100,9 +100,8 @@ List<ReportPage> reportPagesFor({
       ),
     if (on(WorkspaceFeature.invoicing) &&
         on(WorkspaceFeature.vatDeclarations) &&
-        actsAsOwner &&
-        (may(WorkspacePermission.manageBilling) ||
-            may(WorkspacePermission.viewFinances)))
+        // #4655 — the route's gate: the owner, or who reads the finances.
+        (actsAsOwner || may(WorkspacePermission.viewFinances)))
       const ReportPage(
         kind: ReportPageKind.vat,
         section: ReportSection.finance,

@@ -21526,6 +21526,15 @@
   "@settingEdit": {
     "description": "#2484 settings: Edit button."
   },
+  "settingEditWithheld": "Modifié par qui détient le droit : {right}",
+  "@settingEditWithheld": {
+    "description": "#4655 settings: a setting the person may not change says which right changes it.",
+    "placeholders": {
+      "right": {
+        "type": "String"
+      }
+    }
+  },
   "settingFloorNote": "Plancher de sécurité : jamais en dessous de {floor} {unit}.",
   "@settingFloorNote": {
     "description": "#2484 settings: Security floor.",
@@ -28892,6 +28901,7 @@
     "description": "Net taxable base column"
   },
   "vatDeclNetAmount": "Base HT {amount}",
+  "vatDeclOwnerFiles": "Les déclarations sont préparées et déposées par le propriétaire ; vous pouvez les lire et en exporter les fichiers.",
   "vatDeclPayable": "TVA à payer",
   "@vatDeclPayable": {
     "description": "#2357 input VAT: vatDeclPayable"
