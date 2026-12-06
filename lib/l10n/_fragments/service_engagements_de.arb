@@ -164,5 +164,29 @@
   "engagementCancelReasonMissing": "Geben Sie an, warum storniert wird.",
   "engagementSaidStarted": "Der Auftrag ist begonnen.",
   "engagementSaidDone": "Der Auftrag ist erledigt.",
-  "engagementSaidCancelled": "Der Auftrag ist storniert."
+  "engagementSaidCancelled": "Der Auftrag ist storniert.",
+  "engagementInvoiceIt": "Abrechnen",
+  "@engagementInvoiceIt": {
+    "description": "#4636 the act that opens the standalone invoice written from a direct engagement."
+  },
+  "engagementLinkInvoice": "Rechnung verknüpfen",
+  "@engagementLinkInvoice": {
+    "description": "#4636 the act (and its dialog's title) that links a direct engagement to the invoice line that billed it."
+  },
+  "engagementLinkChoose": "Welche Rechnungsposition hat diesen Auftrag abgerechnet?",
+  "@engagementLinkChoose": {
+    "description": "#4636 the question above the invoice lines offered for a link."
+  },
+  "engagementLinkNone": "Keine an diesen Kunden ausgestellte Rechnung hat eine Position, die noch verknüpft werden kann.",
+  "@engagementLinkNone": {
+    "description": "#4636 said when no invoice line may be linked."
+  },
+  "engagementSaidLinked": "Der Auftrag ist mit der Rechnung verknüpft.",
+  "@engagementSaidLinked": {
+    "description": "#4636 said once the engagement is linked to an invoice line."
+  },
+  "engagementLinkLater": "Die Rechnung ist ausgestellt, konnte aber nicht verknüpft werden: verknüpfen Sie sie im Auftrag.",
+  "@engagementLinkLater": {
+    "description": "#4636 said when the invoice is issued but the link was not made."
+  }
 }
