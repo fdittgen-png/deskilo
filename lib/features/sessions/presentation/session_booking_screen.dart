@@ -101,7 +101,7 @@ class _SessionTile extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final format = appFormatOf(context);
+    final format = businessClockFormatOf(context);
     final when = format.datesAndTime(DateShape.weekdayDate, session.startsAt);
     final booking = mine;
     final status = switch (booking?.state) {

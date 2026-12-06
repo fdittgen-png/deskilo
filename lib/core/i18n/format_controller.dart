@@ -135,6 +135,12 @@ RegionDefaults _regionDefaults(Ref ref) {
 AppFormat appFormatOf(BuildContext context) =>
     _formatOf(context, appFormatProvider);
 
+/// #4688 -- [appFormatOf] for a time the business keeps (a class, its roster, a booking of it): on the business's own
+/// clock whatever clock the reader chose, as Reserve shows a booking's hours. A reader hours away sees a class at the
+/// hour it starts where it is held, and on that day.
+AppFormat businessClockFormatOf(BuildContext context) =>
+    appFormatOf(context).copyWith(timeZoneMode: TimeZoneMode.workspace);
+
 /// [personalFormatProvider] from a widget that has no `ref`: what every
 /// file of a personal surface reads.
 AppFormat personalFormatOf(BuildContext context) =>
