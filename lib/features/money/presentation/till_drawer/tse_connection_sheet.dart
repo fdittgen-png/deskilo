@@ -3,7 +3,8 @@
 // #4369 -- the owner connects the business's cloud TSE (fiskaly SIGN DE): the TSS's id, test or live, and the three
 // secrets fiskaly gave them (the API key, the API secret, the TSS's admin PIN). The secrets go to the server once, are
 // kept there out of reach, and never come back: the sheet shows which are set, never their values; a blank one keeps
-// what is set. Only the owner connects; who manages the sites sees the status.
+// what is set. Only the owner connects; who manages the sites sees the status. #4630: without the right to connect the
+// sheet is the status alone, with the sentence saying who connects: no field to fill in first.
 import 'package:flutter/material.dart';
 
 import '../../../../core/help/help_anchors.dart';
@@ -33,6 +34,8 @@ Future<bool> showTseConnectionSheet(
   connect,
 }) {
   final l10n = context.l10n;
+  final act = connect;
+  if (act == null) return _showStatus(context, status);
   final fields = FormControllers({
     _tssField: status.tssId,
     for (final k in TseSecret.values) k.wire: '',
@@ -55,8 +58,6 @@ Future<bool> showTseConnectionSheet(
               k.wire: l10n.tillTseSecretMissing,
       },
       onSubmit: () async {
-        final act = connect;
-        if (act == null) return l10n.tillTseOwnerOnly;
         try {
           await act(fields[_tssField].text.trim(), environment, {
             for (final k in TseSecret.values) k.wire: fields[k.wire].text,
@@ -73,22 +74,7 @@ Future<bool> showTseConnectionSheet(
         }
       },
       builder: (context, refresh) => [
-        Row(
-          children: [
-            Expanded(
-              child: Text(
-                key: const ValueKey('tse-status'),
-                status.connected
-                    ? l10n.tillTseConnected(status.clients, status.openOutages)
-                    : l10n.tillTseNotConnected,
-              ),
-            ),
-            HelpDot(
-              l10n.tillTseConnectionTitle,
-              anchor: HelpAnchor.moneyTillDrawerTse,
-            ),
-          ],
-        ),
+        _StatusLine(status: status),
         const FormGap(),
         AppTextField(
           key: const ValueKey('tse-tss-id'),
@@ -137,4 +123,47 @@ Future<bool> showTseConnectionSheet(
       ],
     ),
   );
+}
+
+/// #4630 -- the status for who may not connect: read, with who connects, and Close. Answers false: nothing was connected.
+Future<bool> _showStatus(BuildContext context, TseStatus status) async {
+  final l10n = context.l10n;
+  await showAppFormSheet(
+    context,
+    AppFormSheet(
+      title: l10n.tillTseConnectionTitle,
+      submitLabel: MaterialLocalizations.of(context).closeButtonLabel,
+      submitKey: const ValueKey('tse-close'),
+      onSubmit: () async => null,
+      builder: (context, refresh) => [
+        _StatusLine(status: status),
+        const FormGap(),
+        Text(l10n.tillTseOwnerOnly, key: const ValueKey('tse-owner-only')),
+      ],
+    ),
+  );
+  return false;
+}
+
+/// The TSE's state, with its help.
+class _StatusLine extends StatelessWidget {
+  const _StatusLine({required this.status});
+
+  final TseStatus status;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Row(
+      children: [
+        Expanded(
+          child: Text(
+            key: const ValueKey('tse-status'),
+            status.connected ? l10n.tillTseConnected(status.clients, status.openOutages) : l10n.tillTseNotConnected,
+          ),
+        ),
+        HelpDot(l10n.tillTseConnectionTitle, anchor: HelpAnchor.moneyTillDrawerTse),
+      ],
+    );
+  }
 }
