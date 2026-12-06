@@ -10,6 +10,7 @@
 --
 -- DKO01 already_copied: the session named was already copied into that date
 
+-- audience: all row readers (whoever reads the timetable reads where a copied class came from)
 alter table public.session_timetable_entries
   add column copied_from_entry_id uuid,
   add column copied_from_date date,
