@@ -269,52 +269,61 @@ class _Content extends ConsumerWidget {
             title: Text(engagementStateLabel(l10n, s.to)),
             subtitle: Text([engagementDate(context, s.at), if (s.reason.isNotEmpty) s.reason].join(' · ')),
           ),
-        const FormGap(),
-        Text(l10n.engagementBilledOn, style: theme.textTheme.titleSmall),
-        if (item.invoices.isEmpty)
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
-            child: Text(l10n.engagementNoInvoice, key: const ValueKey('engagement-no-invoice')),
-          ),
-        // #4636 -- a direct engagement is invoiced here, or linked to the invoice line that billed it
-        if (canAct && item.source.origin == CommercialSourceKind.direct && item.state != FulfilmentState.cancelled)
-          Wrap(
-            spacing: AppSpacing.sm,
-            runSpacing: AppSpacing.sm,
-            children: [
-              if (canInvoice && item.invoices.isEmpty)
-                FilledButton.tonal(
-                  key: const ValueKey('engagement-invoice-it'),
-                  onPressed: busy ? null : () => context.push('${Routes.invoicingStandaloneNew}?engagement=${item.id}'),
-                  child: Text(l10n.engagementInvoiceIt),
-                ),
-              OutlinedButton(
-                key: const ValueKey('engagement-link-invoice'),
-                onPressed: busy ? null : onLink,
-                child: Text(l10n.engagementLinkInvoice),
-              ),
-            ],
-          ),
-        for (final i in item.invoices) ...[
-          ListTile(
-            key: ValueKey('engagement-invoice-${i.invoiceId}'),
-            dense: true,
-            // #4636 -- the invoice opens
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => context.push('$invoicesPath/${i.invoiceId}'),
-            title: Text(i.number),
-            subtitle: Text(
-              l10n.engagementPaidOf(engagementAmount(context, i.paidCents, i.currency), engagementAmount(context, i.totalCents, i.currency)),
-            ),
-          ),
-          for (final c in i.corrections)
-            Padding(
-              padding: const EdgeInsets.only(left: AppSpacing.md),
-              child: Text(l10n.engagementCorrectedBy(c.number)),
-            ),
-        ],
+        ..._billed(context),
       ],
     );
+  }
+
+  /// What the engagement is billed on, and (#4636) the acts that bill a direct one.
+  List<Widget> _billed(BuildContext context) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    return [
+      const FormGap(),
+      Text(l10n.engagementBilledOn, style: theme.textTheme.titleSmall),
+      if (item.invoices.isEmpty)
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+          child: Text(l10n.engagementNoInvoice, key: const ValueKey('engagement-no-invoice')),
+        ),
+      // #4636 -- a direct engagement is invoiced here, or linked to the invoice line that billed it
+      if (canAct && item.source.origin == CommercialSourceKind.direct && item.state != FulfilmentState.cancelled)
+        Wrap(
+          spacing: AppSpacing.sm,
+          runSpacing: AppSpacing.sm,
+          children: [
+            if (canInvoice && item.invoices.isEmpty)
+              FilledButton.tonal(
+                key: const ValueKey('engagement-invoice-it'),
+                onPressed: busy ? null : () => context.push('${Routes.invoicingStandaloneNew}?engagement=${item.id}'),
+                child: Text(l10n.engagementInvoiceIt),
+              ),
+            OutlinedButton(
+              key: const ValueKey('engagement-link-invoice'),
+              onPressed: busy ? null : onLink,
+              child: Text(l10n.engagementLinkInvoice),
+            ),
+          ],
+        ),
+      for (final i in item.invoices) ...[
+        ListTile(
+          key: ValueKey('engagement-invoice-${i.invoiceId}'),
+          dense: true,
+          // #4636 -- the invoice opens
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => context.push('$invoicesPath/${i.invoiceId}'),
+          title: Text(i.number),
+          subtitle: Text(
+            l10n.engagementPaidOf(engagementAmount(context, i.paidCents, i.currency), engagementAmount(context, i.totalCents, i.currency)),
+          ),
+        ),
+        for (final c in i.corrections)
+          Padding(
+            padding: const EdgeInsets.only(left: AppSpacing.md),
+            child: Text(l10n.engagementCorrectedBy(c.number)),
+          ),
+      ],
+    ];
   }
 }
 
