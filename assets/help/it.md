@@ -7532,6 +7532,7 @@ Vuole che il Suo assistente lavori con le Sue prenotazioni e il Suo account.
 - Il collegamento richiede la funzione **Interfaccia MCP** nello spazio. Se è disattivata, la schermata Le indica Assistenti.
 - Non funziona? **Prova la connessione** dice che cosa sta ancora aspettando.
 - **Disconnetti** rimuove l'assistente da ogni spazio di questo database. Ciò che ha già letto non viene ritirato.
+- Se la sua attività offre corsi o appuntamenti, il suo assistente può elencarli, prenotarne uno per lei (o metterla in lista d'attesa), annullare la sua prenotazione ed elencare le sue prenotazioni e i suoi carnet. Agisce solo per lei, con le stesse regole dell'app: un corso non ancora aperto, uno pieno senza lista d'attesa o uno che nulla di ciò che possiede paga viene rifiutato, con il motivo.
 
 **Vedi anche:** [Approvazioni](help:user.advanced.assistants-approve)
 

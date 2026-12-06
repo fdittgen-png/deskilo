@@ -41,5 +41,10 @@
   "mcpOpSetupClosures": "Aggiungere giorni di chiusura",
   "mcpOpSetupNumbering": "Impostare la numerazione dei documenti",
   "mcpOpMembershipPlan": "Offrire un nuovo piano di abbonamento",
-  "mcpOpPaymentInstructions": "Modificare il conto bancario dello spazio"
+  "mcpOpPaymentInstructions": "Modificare il conto bancario dello spazio",
+  "mcpOpListSessions": "Vedere i corsi e gli appuntamenti",
+  "mcpOpBookSession": "Prenotare un corso o un appuntamento per lei",
+  "mcpOpCancelSessionBooking": "Annullare la sua prenotazione di un corso o di un appuntamento",
+  "mcpOpMySessionBookings": "Vedere le sue prenotazioni di corsi e appuntamenti",
+  "mcpOpMySessionHoldings": "Vedere i suoi carnet e abbonamenti"
 }
