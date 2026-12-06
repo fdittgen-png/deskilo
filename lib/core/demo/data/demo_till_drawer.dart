@@ -197,9 +197,12 @@ class DemoTillDrawer implements TillDrawerPort {
     if (sellingPlaceId != null && !kept && !places().places.any((p) => p.id == sellingPlaceId)) {
       throw _refused(DkCode.dkl12, 'not a place this business can sell from', reason: 'selling_place_unknown');
     }
+    // #4631 (1098) -- the drawer settings are checked before anything is written, and saved with the till
+    final picked = _denominationsOf(till.settings.denominations);
     if (tillId == null) {
-      final made =
-          DrawerTill(id: _id('till'), name: clean, active: active, siteId: siteId, sellingPlaceId: sellingPlaceId);
+      final made = _settled(
+          DrawerTill(id: _id('till'), name: clean, active: active, siteId: siteId, sellingPlaceId: sellingPlaceId),
+          till.settings, picked);
       _tills.add(made);
       return _answered[requestId] = made;
     }
@@ -207,9 +210,9 @@ class DemoTillDrawer implements TillDrawerPort {
     if (at < 0) throw _refused(DkCode.dkl12, 'not a till of this business', reason: 'till_unknown');
     if (!active && _openOn(tillId) != null) throw _refused(DkCode.dkl12, 'a till with an open session is closed first', reason: 'already_open');
     final was = _tills[at];
-    final saved = DrawerTill(id: tillId, name: clean, active: active, siteId: siteId,
+    final saved = _settled(DrawerTill(id: tillId, name: clean, active: active, siteId: siteId,
         denominations: was.denominations, receiptOffer: was.receiptOffer, drawerTransport: was.drawerTransport,
-        sellingPlaceId: sellingPlaceId);
+        sellingPlaceId: sellingPlaceId), till.settings, picked);
     _tills[at] = saved;
     return _answered[requestId] = saved;
   }
@@ -217,38 +220,23 @@ class DemoTillDrawer implements TillDrawerPort {
   /// Where [tillId] is in the list, or -1.
   int _tillAt(String tillId) => _tills.indexWhere((t) => t.id == tillId);
 
-  @override
-  Future<List<int>?> setTillDenominations(String workspaceId, {required String tillId, required List<int> values}) async {
-    final at = _tillAt(tillId);
-    if (at < 0) throw _refused(DkCode.dkl02, 'no such till in this business', reason: 'till');
+  /// #4631 -- the notes and coins a save names, as the server keeps them: none sent is no change (the outer null), an
+  /// empty list every current one of the currency (null); a value the currency has no note or coin of is refused.
+  ({List<int>? values})? _denominationsOf(List<int>? sent) {
+    if (sent == null) return null;
     final current = cashValuesOf(currency);
-    for (final v in values) {
+    for (final v in sent) {
       if (!current.contains(v)) throw _refused(DkCode.dkl02, 'a value the currency has no note or coin of', reason: 'denomination');
     }
-    final picked = values.isEmpty ? null : [for (final v in current) if (values.contains(v)) v];
-    _tills[at] = _tills[at].withSettings(denominations: () => picked);
-    return picked;
+    return (values: sent.isEmpty ? null : [for (final v in current) if (sent.contains(v)) v]);
   }
 
-  /// #4366 (1054) -- what a till offers of the receipt; the server's refusal for a till of another business.
-  @override
-  Future<TillReceiptOffer?> setTillReceiptOffer(String workspaceId,
-      {required String tillId, required TillReceiptOffer? offer}) async {
-    final at = _tillAt(tillId);
-    if (at < 0) throw _refused(DkCode.dkl02, 'no such till in this business', reason: 'till');
-    _tills[at] = _tills[at].withSettings(receiptOffer: () => offer);
-    return offer;
-  }
-
-  /// #4368 (1063) -- what opens a till's cash drawer; the server's refusal for a till of another business.
-  @override
-  Future<TillDrawerTransport?> setTillDrawerTransport(String workspaceId,
-      {required String tillId, required TillDrawerTransport? transport}) async {
-    final at = _tillAt(tillId);
-    if (at < 0) throw _refused(DkCode.dkl02, 'no such till in this business', reason: 'till');
-    _tills[at] = _tills[at].withSettings(drawerTransport: () => transport);
-    return transport;
-  }
+  /// [till] with the settings a save names; what it leaves out stays.
+  DrawerTill _settled(DrawerTill till, TillSettingsEdit settings, ({List<int>? values})? picked) => till.withSettings(
+    denominations: picked == null ? null : () => picked.values,
+    receiptOffer: settings.receiptOffer == null ? null : () => settings.receiptOffer!.to,
+    drawerTransport: settings.drawerTransport == null ? null : () => settings.drawerTransport!.to,
+  );
 
   /// #4511 (0997) -- a count names only the till's notes and coins; a currency not listed takes any value.
   void _countedInTill(String tillId, Denominations? counted) {

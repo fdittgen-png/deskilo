@@ -27036,8 +27036,16 @@
   },
   "tillDrawerTillName": "Nome della cassa",
   "tillDrawerTillNewTitle": "Nuova cassa",
+  "tillDrawerTillNoSite": "Nessuna sede",
+  "@tillDrawerTillNoSite": {
+    "description": "#4631 the till sheet: the site choice of a till at no site"
+  },
   "tillDrawerTillNotes": "Banconote e monete di questo cassetto",
   "tillDrawerTillNotesHint": "Il cassetto viene contato con queste. Nessuna disattivata: tutte quelle della valuta.",
+  "tillDrawerTillNotesKeepOne": "Un cassetto conserva almeno una banconota o una moneta.",
+  "@tillDrawerTillNotesKeepOne": {
+    "description": "#4631 the till sheet: said when the last note or coin is switched off"
+  },
   "tillDrawerTillReceipt": "Scontrino dopo una vendita",
   "@tillDrawerTillReceipt": {
     "description": "#4366 the till sheet: what the till offers of the receipt once a sale is made"

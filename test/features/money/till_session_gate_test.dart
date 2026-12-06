@@ -10,7 +10,7 @@ import 'package:deskilo/core/demo/data/demo_stock_ledger.dart';
 import 'package:deskilo/core/demo/data/demo_stock_queries.dart';
 import 'package:deskilo/core/demo/data/demo_till.dart';
 import 'package:deskilo/core/demo/data/demo_till_drawer.dart';
-import 'package:deskilo/features/money/domain/till_drawer.dart' show TillReceiptOffer;
+import 'package:deskilo/features/money/domain/till_drawer.dart' show DrawerTillEdit, TillReceiptOffer, TillSettingsEdit;
 import 'package:deskilo/features/money/providers/till_drawer_providers.dart';
 import 'package:deskilo/features/money/providers/till_providers.dart';
 import 'package:deskilo/features/stock/providers/stock_providers.dart';
@@ -66,7 +66,7 @@ void main() {
       for (final offer in const [TillReceiptOffer.share, null]) {
         testWidgets('a till ${offer == null ? 'following its device keeps the receipt shut' : 'set to share opens the receipt as the sale is made'}', (tester) async {
           final drawer = DemoTillDrawer();
-          await drawer.setTillReceiptOffer('ws-1', tillId: 'demo-till-front', offer: offer);
+          await _frontWith(drawer, 'offer', TillSettingsEdit(receiptOffer: (to: offer)));
           await drawer.openSession('ws-1', requestId: 'o', tillId: 'demo-till-front', floatMinor: 1000);
           await _open(tester, drawer, size);
           for (final key in ['till-key-demo-item-milk', 'till-pay', 'till-cash-exact']) {
@@ -93,4 +93,10 @@ void main() {
       });
     });
   }
+}
+
+/// #4631 -- the Demo's front till saved again with [settings], as the till sheet saves it.
+Future<void> _frontWith(DemoTillDrawer drawer, String requestId, TillSettingsEdit settings) async {
+  final t = (await drawer.tills('ws-1')).firstWhere((t) => t.id == 'demo-till-front');
+  await drawer.saveTill('ws-1', requestId: requestId, till: DrawerTillEdit(tillId: t.id, name: t.name, siteId: t.siteId, active: t.active, sellingPlaceId: t.sellingPlaceId, settings: settings));
 }

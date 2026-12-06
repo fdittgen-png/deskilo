@@ -728,5 +728,13 @@
   "tillDrawerTillDrawerHint": "One choice for the till, so a printer and a board never open the same drawer.",
   "@tillDrawerTillDrawerHint": {
     "description": "#4368 the till sheet: what opens the till's cash drawer"
+  },
+  "tillDrawerTillNoSite": "No site",
+  "@tillDrawerTillNoSite": {
+    "description": "#4631 the till sheet: the site choice of a till at no site"
+  },
+  "tillDrawerTillNotesKeepOne": "A drawer keeps at least one note or coin.",
+  "@tillDrawerTillNotesKeepOne": {
+    "description": "#4631 the till sheet: said when the last note or coin is switched off"
   }
 }

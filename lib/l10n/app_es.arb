@@ -27036,8 +27036,16 @@
   },
   "tillDrawerTillName": "Nombre de la caja",
   "tillDrawerTillNewTitle": "Caja nueva",
+  "tillDrawerTillNoSite": "Sin sede",
+  "@tillDrawerTillNoSite": {
+    "description": "#4631 the till sheet: the site choice of a till at no site"
+  },
   "tillDrawerTillNotes": "Billetes y monedas de este cajón",
   "tillDrawerTillNotesHint": "El cajón se cuenta con estos. Ninguno desactivado: todos los de la moneda.",
+  "tillDrawerTillNotesKeepOne": "Un cajón conserva al menos un billete o una moneda.",
+  "@tillDrawerTillNotesKeepOne": {
+    "description": "#4631 the till sheet: said when the last note or coin is switched off"
+  },
   "tillDrawerTillReceipt": "Tique tras una venta",
   "@tillDrawerTillReceipt": {
     "description": "#4366 the till sheet: what the till offers of the receipt once a sale is made"
