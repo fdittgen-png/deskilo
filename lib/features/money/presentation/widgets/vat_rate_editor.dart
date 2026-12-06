@@ -2,10 +2,10 @@
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:intl/intl.dart' show NumberFormat;
 
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
+import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/text/text_limits.dart';
@@ -63,7 +63,7 @@ class VatRateDraft {
 /// '20', '5.5' — what the owner typed, not '20.0'.
 /// #4652 -- a rate's percent as the reader writes it (5,5 in French, 5.5 in English), without trailing zeros.
 String vatPercentText(double percent, {String locale = 'en'}) =>
-    (NumberFormat.decimalPattern(locale)..maximumFractionDigits = 3).format(percent);
+    AppFormat(locale: locale, currencyCode: '').number(percent);
 
 /// The group's name in the reader's language.
 String _vatGroupName(AppLocalizations l10n, VatGroup g) => switch (g) {
