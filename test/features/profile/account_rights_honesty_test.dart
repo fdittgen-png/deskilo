@@ -268,8 +268,8 @@ void main() {
       final erase = find.byKey(const ValueKey('privacy-erase'));
       expect(erase, findsOneWidget, reason: 'leaving and being erased does not depend on the export');
       await tester.ensureVisible(erase);
+      // Two taps before the question is up: one question.
       await tester.tap(erase);
-      await tester.pump();
       await tester.tap(erase, warnIfMissed: false);
       await frames();
       expect(find.byType(AlertDialog), findsOneWidget, reason: 'one question, however many taps');

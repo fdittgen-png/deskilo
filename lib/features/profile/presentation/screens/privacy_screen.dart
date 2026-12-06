@@ -252,6 +252,8 @@ class _PrivacyEraseTileState extends ConsumerState<PrivacyEraseTile> {
   }
 
   Future<void> _erase() async {
+    // Two taps in one frame both arrive before the row is rebuilt without its action.
+    if (_busy) return;
     setState(() => _busy = true);
     try {
       await _ask();
@@ -269,6 +271,8 @@ class _PrivacyEraseTileState extends ConsumerState<PrivacyEraseTile> {
     if (!mounted) return;
     final confirmed = await showDialog<bool>(
       context: context,
+      // An irreversible question is closed by Cancel, never by a stray tap beside it.
+      barrierDismissible: false,
       builder: (_) =>
           _EraseQuestion(spaceName: workspace.name, preview: preview),
     );
