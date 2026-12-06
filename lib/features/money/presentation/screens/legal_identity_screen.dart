@@ -28,6 +28,7 @@ import '../../../workspace/providers/workspace_providers.dart';
 import '../../application/jurisdiction/installed_vat_filings.dart';
 import '../../application/save_legal_identity.dart' show LegalIdentityRequest;
 import '../../domain/address_window.dart';
+import '../../domain/vat_rates_in_force.dart';
 import '../../providers/money_providers.dart';
 import '../invoice_actions.dart' show watchWorkspaceTaxReference, workspaceTaxReference;
 import '../widgets/address_window_field.dart';
@@ -279,7 +280,7 @@ class _LegalIdentityScreenState extends ConsumerState<LegalIdentityScreen> {
   /// What a VAT-registered space adds: the rates are a link, a warning only without a rate (#3680: of rates read).
   List<Widget> _vatFields(AppLocalizations l10n) {
     if (readsStandIn(ref, [vatRatesProvider]) case final s?) return [s];
-    final rates = ref.watch(vatRatesProvider).requireValue;
+    final rates = ref.watch(vatRatesProvider).requireValue.inForce; // #4658 only a rate in force is a rate
     return [
           // Only a VAT-charging workspace without a rate is in trouble — the rest is a link.
           // #895 — the customer's tax, across the border.

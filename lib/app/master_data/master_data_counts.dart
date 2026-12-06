@@ -33,7 +33,7 @@ ProviderBase<AsyncValue<List<Object?>>> masterDataSource(
   String workspaceId,
 ) => switch (kind) {
   MasterDataKind.units => workspaceUnitListProvider(workspaceId),
-  MasterDataKind.vatRates => vatRatesProvider,
+  MasterDataKind.vatRates => vatRatesInForceProvider, // #4658 a rate switched off is not counted
   MasterDataKind.items => stockItemsProvider(workspaceId),
   MasterDataKind.itemGroups => itemGroupListProvider(workspaceId),
   MasterDataKind.services => serviceCatalogueProvider, // #4547 the services, not the products

@@ -37,6 +37,7 @@ import '../domain/price_negotiation.dart';
 import '../domain/service_item.dart';
 import '../domain/statement.dart';
 import '../domain/subscription_levels.dart';
+import '../domain/vat_rates_in_force.dart';
 import '../domain/workspace_status.dart';
 import 'money_queries_providers.dart';
 
@@ -265,6 +266,12 @@ Future<List<VatRate>> vatRates(Ref ref) async {
   if (workspace == null) return const [];
   return repository.fetchVatRates(workspace.id);
 }
+
+/// #4658 -- the rates in force: what is counted and what tells a business it has a rate. [vatRatesProvider] keeps every
+/// rate, for the documents that name one switched off since.
+final vatRatesInForceProvider = Provider<AsyncValue<List<VatRate>>>(
+  (ref) => ref.watch(vatRatesProvider).whenData((rates) => rates.inForce),
+);
 
 /// The invoice archive (0060): RLS scopes rows — members their own,
 /// admins the whole workspace.
