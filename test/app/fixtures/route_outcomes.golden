@@ -1442,8 +1442,8 @@ admin on  /till/reasons -> /calendar
 admin on  /till/receipts -> /money
 admin on  /validation -> /calendar
 admin on  /vat -> /calendar
-admin on  /vat-declarations -> /money
-admin on  /vat-declarations/:id -> /money
+admin on  /vat-declarations -> (open)
+admin on  /vat-declarations/:id -> (open)
 admin on  /workspace-code -> /calendar
 admin on  /workspace-overview -> /calendar
 admin on  /workspace-settings -> /calendar

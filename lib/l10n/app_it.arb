@@ -21499,6 +21499,15 @@
   "@settingEdit": {
     "description": "#2484 settings: Edit button."
   },
+  "settingEditWithheld": "Lo modifica chi ha il diritto: {right}",
+  "@settingEditWithheld": {
+    "description": "#4655 settings: a setting the person may not change says which right changes it.",
+    "placeholders": {
+      "right": {
+        "type": "String"
+      }
+    }
+  },
   "settingFloorNote": "Soglia di sicurezza: mai sotto {floor} {unit}.",
   "@settingFloorNote": {
     "description": "#2484 settings: Security floor.",
@@ -28865,6 +28874,7 @@
     "description": "Net taxable base column"
   },
   "vatDeclNetAmount": "Imponibile {amount}",
+  "vatDeclOwnerFiles": "Le dichiarazioni le prepara e le presenta il proprietario; può leggerle ed esportarne i file.",
   "vatDeclPayable": "IVA a debito netta",
   "@vatDeclPayable": {
     "description": "#2357 input VAT: vatDeclPayable"

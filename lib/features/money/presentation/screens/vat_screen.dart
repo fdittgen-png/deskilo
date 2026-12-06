@@ -337,7 +337,8 @@ class _VatScreenState extends ConsumerState<VatScreen> {
         ],
         actions: [
           // The periodic return, one tap from where VAT lives.
-          if (declarationsOn) _declarationsButton(),
+          // #4655 — the declarations open for the owner or who reads the finances.
+          if (declarationsOn && _readsDeclarations) _declarationsButton(),
           // #4646 -- offered only when a rate differs from what is stored
           ListenableBuilder(
             listenable: changes,
@@ -406,6 +407,11 @@ class _VatScreenState extends ConsumerState<VatScreen> {
         ),
     ]);
   }
+
+  /// #4655 — whether the declarations page opens for the person: the owner, or who reads the finances.
+  bool get _readsDeclarations =>
+      (ref.watch(myMemberProvider).value?.actsAsOwner ?? false) ||
+      ref.watch(mayViewFinancesProvider);
 
   Widget _declarationsButton() {
     final l10n = context.l10n;

@@ -371,5 +371,6 @@
   "vatDeclDisclaimerWithBasis": "{basis} Aus den ausgestellten Rechnungen des Zeitraums erzeugt. Vor der Abgabe mit der Buchhaltung abgleichen — eine Abgabehilfe, keine Steuerberatung.",
   "vatDeclNetAmount": "Bemessungsgrundlage {amount}",
   "vatDeclVatAmount": "USt {amount}",
-  "vatDeclTotalsLine": "Summen: {net} · USt {vat} · {count, plural, one{1 Rechnung} other{{count} Rechnungen}}"
+  "vatDeclTotalsLine": "Summen: {net} · USt {vat} · {count, plural, one{1 Rechnung} other{{count} Rechnungen}}",
+  "vatDeclOwnerFiles": "Erklärungen erstellt und reicht der Eigentümer ein; Sie können sie lesen und ihre Dateien exportieren."
 }
