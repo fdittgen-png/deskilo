@@ -76,7 +76,6 @@ class _DevicesScreenState extends ConsumerState<DevicesScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final camera = widget.cameraAvailable ?? qrScanSupported;
     final scope = ref.watch(deviceScopeProvider);
     final workspaceId = widget.workspaceId ?? scope.workspaceId;
     final owner = widget.owner ?? scope.owner;
@@ -84,14 +83,13 @@ class _DevicesScreenState extends ConsumerState<DevicesScreen> {
     final panes = ref.watch(paneWidthStoreProvider);
     return ValueListenableBuilder<String?>(
       valueListenable: _open,
-      builder: (context, openId, _) => _page(context, camera: camera, workspaceId: workspaceId, owner: owner, read: read, panes: panes, openId: openId),
+      builder: (context, openId, _) => _page(context, workspaceId: workspaceId, owner: owner, read: read, panes: panes, openId: openId),
     );
   }
 
   /// The table, and the record of [openId] beside it at the desk or as the page below it.
   Widget _page(
     BuildContext context, {
-    required bool camera,
     required String? workspaceId,
     required bool owner,
     required AsyncValue<List<TillBoard>>? read,
@@ -99,6 +97,7 @@ class _DevicesScreenState extends ConsumerState<DevicesScreen> {
     required String? openId,
   }) {
     final l10n = context.l10n;
+    final camera = widget.cameraAvailable ?? qrScanSupported;
     final open = read?.value?.where((b) => b.id == openId).firstOrNull; // empty-ok: a board no longer listed closes its record
     // Below a large window the open record is the page: its bar leads back.
     final asPage = open != null && !recordBesideList(context);
