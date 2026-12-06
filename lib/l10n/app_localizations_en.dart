@@ -9842,6 +9842,15 @@ class AppLocalizationsEn extends AppLocalizations {
       'The fingerprint does not match this board.';
 
   @override
+  String get devicesColBoard => 'Board';
+
+  @override
+  String get devicesColContact => 'Last contact';
+
+  @override
+  String get devicesColStatus => 'Status';
+
+  @override
   String get directoryApproximate => 'Approximate address location';
 
   @override
@@ -29143,6 +29152,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get privacyEraseOwner =>
       'An owner hands the workspace over first (Members & plans → Co-ownership).';
+
+  @override
+  String get privacyErasePhraseLabel => 'Confirmation word';
 
   @override
   String privacyEraseTarget(String space) {

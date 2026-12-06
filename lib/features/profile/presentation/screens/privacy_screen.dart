@@ -26,6 +26,7 @@ import '../../../calendar/providers/calendar_providers.dart';
 import '../../../workspace/domain/workspace_feature.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../application/rights_requests.dart';
+import '../../domain/rights_request.dart' show ErasurePreview;
 import '../widgets/erasure_preview_view.dart';
 import '../widgets/privacy_choice_tiles.dart';
 import '../widgets/rights_requests_tile.dart';
@@ -64,10 +65,8 @@ class PrivacyScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final theme = Theme.of(context);
     final features = ref.watch(enabledFeaturesSyncProvider);
     final exportOn = features.contains(WorkspaceFeature.memberDataExport);
-    final isOwner = ref.watch(myMemberProvider).value?.isOwner ?? false;
 
     return Scaffold(
       appBar: pageBar(context, title: l10n.privacyTitle),
@@ -116,27 +115,8 @@ class PrivacyScreen extends ConsumerWidget {
             subtitle: Text(l10n.privacyExportHint),
             onTap: () => _export(context, ref),
           ),
-        if (exportOn)
-          ListTile(
-            key: const ValueKey('privacy-erase'),
-            leading: Icon(Icons.person_remove_outlined,
-                color: theme.colorScheme.error),
-            // #1185 — the destructive row keeps its error colour AND the
-            // shared title widget: HelpDotTitle takes a style, so the
-            // hand-rolled Row that drifted the dot to the far right when
-            // the title wrapped is not needed.
-            title: HelpDotTitle(
-              l10n.privacyErase,
-              l10n.helpHintPrivacyTopic,
-              anchor: HelpAnchor.privacyErase,
-              style: TextStyle(color: theme.colorScheme.error),
-            ),
-            subtitle: Text(isOwner
-                ? (l10n.privacyEraseOwner)
-                : (l10n.privacyEraseHint)),
-            enabled: !isOwner,
-            onTap: isOwner ? null : () => _erase(context, ref),
-          ),
+        // #4661 — erasure whatever the export feature says: the server asks only the self-service setting.
+        const PrivacyEraseTile(),
             ],
           ),
           PageSection(
@@ -223,7 +203,8 @@ class PrivacyScreen extends ConsumerWidget {
         data = await ref.read(calendarRepositoryProvider).exportMyData(workspace.id);
       },
     );
-    if (!ok || data == null) return;
+    // #4661 — the page may have closed during the read: nothing is shared from a page no longer shown
+    if (!ok || data == null || !context.mounted) return;
     final now = ref.read(clockProvider).now();
     final bytes = Uint8List.fromList(
       utf8.encode(const JsonEncoder.withIndent('  ').convert(data)),
@@ -235,62 +216,67 @@ class PrivacyScreen extends ConsumerWidget {
       text: l10n.privacyExportShareText,
     );
   }
+}
 
-  Future<void> _erase(BuildContext context, WidgetRef ref) async {
+/// The erase row of the privacy page: disabled for the owner, who hands the space over first.
+class PrivacyEraseTile extends ConsumerStatefulWidget {
+  const PrivacyEraseTile({super.key});
+
+  @override
+  ConsumerState<PrivacyEraseTile> createState() => _PrivacyEraseTileState();
+}
+
+class _PrivacyEraseTileState extends ConsumerState<PrivacyEraseTile> {
+  /// A question is being prepared or asked: a second tap opens nothing.
+  bool _busy = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final error = Theme.of(context).colorScheme.error;
+    final isOwner = ref.watch(myMemberProvider).value?.isOwner ?? false;
+    return ListTile(
+      key: const ValueKey('privacy-erase'),
+      leading: Icon(Icons.person_remove_outlined, color: error),
+      // #1185 — the destructive row keeps its error colour AND the shared title widget.
+      title: HelpDotTitle(
+        l10n.privacyErase,
+        l10n.helpHintPrivacyTopic,
+        anchor: HelpAnchor.privacyErase,
+        style: TextStyle(color: error),
+      ),
+      subtitle: Text(isOwner ? l10n.privacyEraseOwner : l10n.privacyEraseHint),
+      enabled: !isOwner,
+      onTap: isOwner || _busy ? null : _erase,
+    );
+  }
+
+  Future<void> _erase() async {
+    // Two taps in one frame both arrive before the row is rebuilt without its action.
+    if (_busy) return;
+    setState(() => _busy = true);
+    try {
+      await _ask();
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _ask() async {
     final l10n = context.l10n;
     final workspace = ref.read(currentWorkspaceProvider).value;
     if (workspace == null) return;
     // #1915 — say what goes and what stays before anything is asked.
     final preview = await previewErasureOrNull(ref, workspace.id);
-    if (!context.mounted) return;
-    // Irreversible — typed confirmation, like the workspace reset.
-    final controller = TextEditingController();
-    final phrase = l10n.privacyEraseConfirmPhrase;
+    if (!mounted) return;
     final confirmed = await showDialog<bool>(
       context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: Text(l10n.privacyErase),
-        content: SingleChildScrollView(
-            child: Column(mainAxisSize: MainAxisSize.min, children: [
-          // #2558 — the one space this erases, by name: not the account,
-          // not the person's other spaces or installations.
-          Text(
-            l10n.privacyEraseTarget(workspace.name),
-            key: const ValueKey('privacy-erase-target'),
-          ),
-          const SizedBox(height: AppSpacing.md),
-          if (preview != null) ...[
-            ErasurePreviewView(preview: preview),
-            const SizedBox(height: AppSpacing.md),
-          ],
-          Text(l10n.privacyEraseConfirmHint(phrase)),
-          const SizedBox(height: AppSpacing.md),
-          TextField(
-            key: const ValueKey('privacy-erase-phrase'),
-            controller: controller,
-            autofocus: true,
-            decoration: InputDecoration(hintText: phrase),
-          ),
-        ])),
-        actions: [
-          TextButton(
-            key: const ValueKey('privacy-directory-close'),
-            onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: Text(l10n.directoryClose),
-          ),
-          FilledButton(
-            key: const ValueKey('privacy-erase-confirm'),
-            style: FilledButton.styleFrom(
-              backgroundColor: Theme.of(context).colorScheme.error,
-            ),
-            onPressed: () => Navigator.of(dialogContext)
-                .pop(controller.text.trim() == phrase),
-            child: Text(l10n.privacyEraseConfirmButton),
-          ),
-        ],
-      ),
+      // An irreversible question is closed by Cancel, never by a stray tap beside it.
+      barrierDismissible: false,
+      builder: (_) =>
+          _EraseQuestion(spaceName: workspace.name, preview: preview),
     );
-    if (confirmed != true || !context.mounted) return;
+    if (confirmed != true || !mounted) return;
     final ok = await runGuarded(
       context,
       domain: 'privacy',
@@ -299,9 +285,87 @@ class PrivacyScreen extends ConsumerWidget {
       action: () =>
           ref.read(calendarRepositoryProvider).eraseMyMembership(workspace.id),
     );
-    if (!ok || !context.mounted) return;
+    if (!ok || !mounted) return;
     AppSnack.success(context, l10n.privacyErasedIn(workspace.name));
     await signOutAndForget(ref);
-    if (context.mounted) context.go(Routes.auth);
+    if (mounted) context.go(Routes.auth);
+  }
+}
+
+/// The irreversible question, typed like the workspace reset: its confirm is offered only once the phrase matches.
+class _EraseQuestion extends StatefulWidget {
+  const _EraseQuestion({required this.spaceName, required this.preview});
+
+  final String spaceName;
+  final ErasurePreview? preview;
+
+  @override
+  State<_EraseQuestion> createState() => _EraseQuestionState();
+}
+
+class _EraseQuestionState extends State<_EraseQuestion> {
+  final _phrase = TextEditingController();
+
+  @override
+  void dispose() {
+    _phrase.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final phrase = l10n.privacyEraseConfirmPhrase;
+    return AlertDialog(
+      title: Text(l10n.privacyErase),
+      content: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            // #2558 — the one space this erases, by name: not the account, not the person's other spaces.
+            Text(
+              l10n.privacyEraseTarget(widget.spaceName),
+              key: const ValueKey('privacy-erase-target'),
+            ),
+            const SizedBox(height: AppSpacing.md),
+            if (widget.preview case final preview?) ...[
+              ErasurePreviewView(preview: preview),
+              const SizedBox(height: AppSpacing.md),
+            ],
+            Text(l10n.privacyEraseConfirmHint(phrase)),
+            const SizedBox(height: AppSpacing.md),
+            TextField(
+              key: const ValueKey('privacy-erase-phrase'),
+              controller: _phrase,
+              autofocus: true,
+              decoration: InputDecoration(
+                labelText: l10n.privacyErasePhraseLabel,
+                hintText: phrase,
+              ),
+            ),
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(
+          key: const ValueKey('privacy-erase-cancel'),
+          onPressed: () => Navigator.of(context).pop(false),
+          child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
+        ),
+        ValueListenableBuilder(
+          valueListenable: _phrase,
+          builder: (context, value, _) => FilledButton(
+            key: const ValueKey('privacy-erase-confirm'),
+            style: FilledButton.styleFrom(
+              backgroundColor: Theme.of(context).colorScheme.error,
+            ),
+            onPressed: value.text.trim() == phrase
+                ? () => Navigator.of(context).pop(true)
+                : null,
+            child: Text(l10n.privacyEraseConfirmButton),
+          ),
+        ),
+      ],
+    );
   }
 }

@@ -9898,6 +9898,15 @@ class AppLocalizationsEs extends AppLocalizations {
       'La huella no corresponde a este dispositivo.';
 
   @override
+  String get devicesColBoard => 'Placa';
+
+  @override
+  String get devicesColContact => 'Último contacto';
+
+  @override
+  String get devicesColStatus => 'Estado';
+
+  @override
   String get directoryApproximate => 'Ubicación aproximada de la dirección';
 
   @override
@@ -29355,6 +29364,9 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get privacyEraseOwner =>
       'Un propietario transfiere primero el espacio (Miembros y planes → Copropiedad).';
+
+  @override
+  String get privacyErasePhraseLabel => 'Palabra de confirmación';
 
   @override
   String privacyEraseTarget(String space) {
