@@ -39,6 +39,20 @@ returns integer language sql stable security definer set search_path = public as
 $fn$;
 revoke execute on function public.item_promo_price(public.services) from public, anon, authenticated;
 
+-- a house in another currency never takes an amount of the head as a bare number: the promotional price is fenced like
+-- the price. The configuration a house is born with carries no promotion (export_workspace_configuration names the
+-- price, not the promotion), so a house starts with none of its own.
+-- restates 0992 (organisation_house_fenced_amounts, its live definition at 1092): promo_price_cents beside price_cents
+create or replace function public.organisation_house_fenced_amounts()
+returns jsonb language sql immutable set search_path = public as $fn$
+  select '{"services": ["price_cents", "default_sale_price_cents", "promo_price_cents"],
+           "packages": ["price_cents"],
+           "validation_policies": ["min_amount_cents"],
+           "closure_days": []}'::jsonb
+$fn$;
+revoke execute on function public.organisation_house_fenced_amounts() from public, anon;
+grant execute on function public.organisation_house_fenced_amounts() to authenticated;
+
 -- ── 3. the till prices an item at its price of the day ──
 -- the list price is the promotion while it runs (counter_line_prices, its live definition at 1092)
 -- restates 1057: 5 of 175 lines change
