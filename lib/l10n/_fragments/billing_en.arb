@@ -437,5 +437,17 @@
   "billingShowSwitchedOff": "Show the switched-off ones",
   "@billingShowSwitchedOff": {
     "description": "#4650 billing: billingShowSwitchedOff"
+  },
+  "masterDataDayPackagesDesc": "Days a member buys at once, at their own price.",
+  "@masterDataDayPackagesDesc": {
+    "description": "#4653 master data card: masterDataDayPackagesDesc"
+  },
+  "masterDataCarnetsDesc": "Bundles of half-days a member buys and spends on bookings.",
+  "@masterDataCarnetsDesc": {
+    "description": "#4653 master data card: masterDataCarnetsDesc"
+  },
+  "masterDataFeeBandsDesc": "What a subscription costs at each share of the month.",
+  "@masterDataFeeBandsDesc": {
+    "description": "#4653 master data card: masterDataFeeBandsDesc"
   }
 }

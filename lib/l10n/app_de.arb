@@ -13908,15 +13908,27 @@
   "@masterDataAccountingExportProfilesDesc": {
     "description": "#4532 accounting export profiles: masterDataAccountingExportProfilesDesc"
   },
+  "masterDataCarnetsDesc": "Pakete halber Tage, die ein Mitglied kauft und für Buchungen einlöst.",
+  "@masterDataCarnetsDesc": {
+    "description": "#4653 master data card: masterDataCarnetsDesc"
+  },
   "masterDataCount": "{count, plural, =0{Keine Einträge} one{{count} Eintrag} other{{count} Einträge}}",
   "masterDataCustomersDesc": "Wem Sie Rechnungen stellen",
   "masterDataDataStoresDesc": "Die Orte, an denen das Unternehmen personenbezogene Daten speichert, mit ihrem Zweck und der Aufbewahrungsrichtlinie, der sie folgen.",
   "@masterDataDataStoresDesc": {
     "description": "#4534 privacy records: masterDataDataStoresDesc"
   },
+  "masterDataDayPackagesDesc": "Tage, die ein Mitglied auf einmal kauft, zu ihrem eigenen Preis.",
+  "@masterDataDayPackagesDesc": {
+    "description": "#4653 master data card: masterDataDayPackagesDesc"
+  },
   "masterDataExpenseCategoriesDesc": "Die Kategorien, unter denen eine Ausgabe oder ein Beleg erfasst wird: Ihre eigene Liste, in Ihren eigenen Worten.",
   "@masterDataExpenseCategoriesDesc": {
     "description": "#4512 expense categories: masterDataExpenseCategoriesDesc"
+  },
+  "masterDataFeeBandsDesc": "Was ein Abonnement bei jedem Anteil des Monats kostet.",
+  "@masterDataFeeBandsDesc": {
+    "description": "#4653 master data card: masterDataFeeBandsDesc"
   },
   "masterDataGroupCatalogue": "Verkaufskatalog",
   "masterDataGroupMeasures": "Maße und Steuern",

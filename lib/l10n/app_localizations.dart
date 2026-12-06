@@ -36058,6 +36058,12 @@ abstract class AppLocalizations {
   /// **'The DATEV consultant and client numbers and the account structure, kept once for each issuer instead of typed on every export.'**
   String get masterDataAccountingExportProfilesDesc;
 
+  /// #4653 master data card: masterDataCarnetsDesc
+  ///
+  /// In en, this message translates to:
+  /// **'Bundles of half-days a member buys and spends on bookings.'**
+  String get masterDataCarnetsDesc;
+
   /// #4485 how many records a kind of master data holds, on its card
   ///
   /// In en, this message translates to:
@@ -36076,11 +36082,23 @@ abstract class AppLocalizations {
   /// **'The places the business keeps personal data in, with their purpose and the retention policy they follow.'**
   String get masterDataDataStoresDesc;
 
+  /// #4653 master data card: masterDataDayPackagesDesc
+  ///
+  /// In en, this message translates to:
+  /// **'Days a member buys at once, at their own price.'**
+  String get masterDataDayPackagesDesc;
+
   /// #4512 expense categories: masterDataExpenseCategoriesDesc
   ///
   /// In en, this message translates to:
   /// **'The categories an expense or a receipt is filed under: your own list, in your own words.'**
   String get masterDataExpenseCategoriesDesc;
+
+  /// #4653 master data card: masterDataFeeBandsDesc
+  ///
+  /// In en, this message translates to:
+  /// **'What a subscription costs at each share of the month.'**
+  String get masterDataFeeBandsDesc;
 
   /// #4485 group of the Master data page: items, item groups, services
   ///

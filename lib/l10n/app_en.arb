@@ -30009,6 +30009,10 @@
   "@masterDataAccountingExportProfilesDesc": {
     "description": "#4532 accounting export profiles: masterDataAccountingExportProfilesDesc"
   },
+  "masterDataCarnetsDesc": "Bundles of half-days a member buys and spends on bookings.",
+  "@masterDataCarnetsDesc": {
+    "description": "#4653 master data card: masterDataCarnetsDesc"
+  },
   "masterDataCount": "{count, plural, =0{No records} one{{count} record} other{{count} records}}",
   "@masterDataCount": {
     "description": "#4485 how many records a kind of master data holds, on its card",
@@ -30026,9 +30030,17 @@
   "@masterDataDataStoresDesc": {
     "description": "#4534 privacy records: masterDataDataStoresDesc"
   },
+  "masterDataDayPackagesDesc": "Days a member buys at once, at their own price.",
+  "@masterDataDayPackagesDesc": {
+    "description": "#4653 master data card: masterDataDayPackagesDesc"
+  },
   "masterDataExpenseCategoriesDesc": "The categories an expense or a receipt is filed under: your own list, in your own words.",
   "@masterDataExpenseCategoriesDesc": {
     "description": "#4512 expense categories: masterDataExpenseCategoriesDesc"
+  },
+  "masterDataFeeBandsDesc": "What a subscription costs at each share of the month.",
+  "@masterDataFeeBandsDesc": {
+    "description": "#4653 master data card: masterDataFeeBandsDesc"
   },
   "masterDataGroupCatalogue": "Catalogue",
   "@masterDataGroupCatalogue": {

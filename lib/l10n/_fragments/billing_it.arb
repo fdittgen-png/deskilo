@@ -160,5 +160,17 @@
   "billingShowSwitchedOff": "Mostrare quelli disattivati",
   "@billingShowSwitchedOff": {
     "description": "#4650 billing: billingShowSwitchedOff"
+  },
+  "masterDataDayPackagesDesc": "Giorni che un membro acquista in una volta, al loro prezzo.",
+  "@masterDataDayPackagesDesc": {
+    "description": "#4653 master data card: masterDataDayPackagesDesc"
+  },
+  "masterDataCarnetsDesc": "Pacchetti di mezze giornate che un membro acquista e spende in prenotazioni.",
+  "@masterDataCarnetsDesc": {
+    "description": "#4653 master data card: masterDataCarnetsDesc"
+  },
+  "masterDataFeeBandsDesc": "Quanto costa un abbonamento a ogni quota del mese.",
+  "@masterDataFeeBandsDesc": {
+    "description": "#4653 master data card: masterDataFeeBandsDesc"
   }
 }

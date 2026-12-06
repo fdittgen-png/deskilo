@@ -22979,6 +22979,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die DATEV-Berater- und Mandantennummer und die Kontenstruktur, einmal je Aussteller festgehalten statt bei jedem Export eingetippt.';
 
   @override
+  String get masterDataCarnetsDesc =>
+      'Pakete halber Tage, die ein Mitglied kauft und für Buchungen einlöst.';
+
+  @override
   String masterDataCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -22998,8 +23002,16 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Orte, an denen das Unternehmen personenbezogene Daten speichert, mit ihrem Zweck und der Aufbewahrungsrichtlinie, der sie folgen.';
 
   @override
+  String get masterDataDayPackagesDesc =>
+      'Tage, die ein Mitglied auf einmal kauft, zu ihrem eigenen Preis.';
+
+  @override
   String get masterDataExpenseCategoriesDesc =>
       'Die Kategorien, unter denen eine Ausgabe oder ein Beleg erfasst wird: Ihre eigene Liste, in Ihren eigenen Worten.';
+
+  @override
+  String get masterDataFeeBandsDesc =>
+      'Was ein Abonnement bei jedem Anteil des Monats kostet.';
 
   @override
   String get masterDataGroupCatalogue => 'Verkaufskatalog';

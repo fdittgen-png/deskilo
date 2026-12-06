@@ -160,5 +160,17 @@
   "billingShowSwitchedOff": "Abgeschaltete anzeigen",
   "@billingShowSwitchedOff": {
     "description": "#4650 billing: billingShowSwitchedOff"
+  },
+  "masterDataDayPackagesDesc": "Tage, die ein Mitglied auf einmal kauft, zu ihrem eigenen Preis.",
+  "@masterDataDayPackagesDesc": {
+    "description": "#4653 master data card: masterDataDayPackagesDesc"
+  },
+  "masterDataCarnetsDesc": "Pakete halber Tage, die ein Mitglied kauft und für Buchungen einlöst.",
+  "@masterDataCarnetsDesc": {
+    "description": "#4653 master data card: masterDataCarnetsDesc"
+  },
+  "masterDataFeeBandsDesc": "Was ein Abonnement bei jedem Anteil des Monats kostet.",
+  "@masterDataFeeBandsDesc": {
+    "description": "#4653 master data card: masterDataFeeBandsDesc"
   }
 }

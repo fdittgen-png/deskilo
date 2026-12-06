@@ -22755,6 +22755,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The DATEV consultant and client numbers and the account structure, kept once for each issuer instead of typed on every export.';
 
   @override
+  String get masterDataCarnetsDesc =>
+      'Bundles of half-days a member buys and spends on bookings.';
+
+  @override
   String masterDataCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -22774,8 +22778,16 @@ class AppLocalizationsEn extends AppLocalizations {
       'The places the business keeps personal data in, with their purpose and the retention policy they follow.';
 
   @override
+  String get masterDataDayPackagesDesc =>
+      'Days a member buys at once, at their own price.';
+
+  @override
   String get masterDataExpenseCategoriesDesc =>
       'The categories an expense or a receipt is filed under: your own list, in your own words.';
+
+  @override
+  String get masterDataFeeBandsDesc =>
+      'What a subscription costs at each share of the month.';
 
   @override
   String get masterDataGroupCatalogue => 'Catalogue';
