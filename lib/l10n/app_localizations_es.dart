@@ -5653,6 +5653,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get billingFeeBands => 'Tramos de tarifas';
 
   @override
+  String get billingLevelRange => 'Un porcentaje de 1 a 100.';
+
+  @override
   String get billingLevelValue => 'Nivel (1–100)';
 
   @override
@@ -5665,7 +5668,22 @@ class AppLocalizationsEs extends AppLocalizations {
   String get billingPackageDays => 'Días';
 
   @override
+  String get billingPackageDaysInvalid =>
+      'Un número entero de días, al menos 1.';
+
+  @override
+  String get billingPackageEdit => 'Corregir el paquete';
+
+  @override
+  String get billingPackageEditNote =>
+      'Un paquete ya comprado conserva el nombre, los días y el precio con que se compró.';
+
+  @override
   String get billingPackageName => 'Nombre';
+
+  @override
+  String get billingPackageNotSaved =>
+      'El paquete no se guardó. Inténtelo de nuevo.';
 
   @override
   String billingPackageSummary(int days, String price) {
@@ -5705,6 +5723,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get billingSaved => 'Guardado.';
+
+  @override
+  String get billingShowSwitchedOff => 'Mostrar los desactivados';
 
   @override
   String get billingSubscriptionAuto => 'Emitir automáticamente';
@@ -7413,7 +7434,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get carnetHalfDays => 'Medias jornadas';
 
   @override
+  String get carnetHalfDaysRange => 'De 1 a 500 medias jornadas.';
+
+  @override
   String get carnetName => 'Nombre';
+
+  @override
+  String get carnetNotSaved => 'El carnet no se guardó. Inténtelo de nuevo.';
 
   @override
   String get carnetSell => 'Vender un bono';
@@ -7435,6 +7462,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get carnetValidity => 'Validez (meses, vacío = no caduca)';
+
+  @override
+  String get carnetValidityInvalid =>
+      'Un número entero de meses, o nada para sin fin.';
 
   @override
   String get carnetsEmpty => 'Aún no hay bonos.';
@@ -22922,6 +22953,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Los números de asesor y de cliente de DATEV y la estructura de cuentas, guardados una vez por emisor en lugar de escritos en cada exportación.';
 
   @override
+  String get masterDataCarnetsDesc =>
+      'Lotes de medias jornadas que un miembro compra y gasta en reservas.';
+
+  @override
   String masterDataCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -22941,8 +22976,16 @@ class AppLocalizationsEs extends AppLocalizations {
       'Los lugares donde la empresa conserva datos personales, con su finalidad y la política de conservación que siguen.';
 
   @override
+  String get masterDataDayPackagesDesc =>
+      'Días que un miembro compra de una vez, a su propio precio.';
+
+  @override
   String get masterDataExpenseCategoriesDesc =>
       'Las categorías bajo las que se registra un gasto o un justificante: su propia lista, con sus propias palabras.';
+
+  @override
+  String get masterDataFeeBandsDesc =>
+      'Lo que cuesta una suscripción en cada parte del mes.';
 
   @override
   String get masterDataGroupCatalogue => 'Catálogo';

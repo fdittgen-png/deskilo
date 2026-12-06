@@ -53,8 +53,6 @@
 
       "lib/features/money/presentation/report_defaults.dart": 637,
 
-      "lib/features/money/presentation/screens/billing_screen.dart": 584,
-
       "lib/features/money/presentation/screens/legal_identity_screen.dart": 560,
 
       "lib/features/money/presentation/till_screen.dart": 502,
@@ -145,7 +143,7 @@
 
       "lib/features/kiosk/presentation/widgets/kiosk_act_sheet.dart": 6,
 
-      "lib/features/money/presentation/screens/billing_screen.dart": 12,
+      "lib/features/money/presentation/screens/billing_screen.dart": 11,
 
       "lib/features/money/presentation/screens/legal_identity_screen.dart": 9,
 

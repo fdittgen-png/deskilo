@@ -3160,6 +3160,10 @@
   "billingCustomersTitle": "Clientes facturados",
   "billingCustomersUnavailable": "Los clientes facturados aún no están disponibles en esta instalación. No se cambió nada.",
   "billingFeeBands": "Tramos de tarifas",
+  "billingLevelRange": "Un porcentaje de 1 a 100.",
+  "@billingLevelRange": {
+    "description": "Pricing page, under the new subscription level field: the value typed is not a percentage the page accepts."
+  },
   "billingLevelValue": "Nivel (1–100)",
   "billingLevels": "Niveles de suscripción",
   "billingNewPackage": "Nuevo bono",
@@ -3167,7 +3171,23 @@
     "description": "Title above the new-day-pack form on the billing screen (#537)"
   },
   "billingPackageDays": "Días",
+  "billingPackageDaysInvalid": "Un número entero de días, al menos 1.",
+  "@billingPackageDaysInvalid": {
+    "description": "Pricing page, under a day package's number of days: what was typed is not a whole number of at least one."
+  },
+  "billingPackageEdit": "Corregir el paquete",
+  "@billingPackageEdit": {
+    "description": "Title of the sheet that corrects a day package's name, days and price."
+  },
+  "billingPackageEditNote": "Un paquete ya comprado conserva el nombre, los días y el precio con que se compró.",
+  "@billingPackageEditNote": {
+    "description": "Note at the top of the package correction sheet: past purchases keep what they were bought at."
+  },
   "billingPackageName": "Nombre",
+  "billingPackageNotSaved": "El paquete no se guardó. Inténtelo de nuevo.",
+  "@billingPackageNotSaved": {
+    "description": "Said when saving it failed: what was not saved, and to try again."
+  },
   "billingPackageSummary": "{days, plural, one{{days} día · {price}} other{{days} días · {price}}}",
   "billingPackages": "Paquetes de días",
   "billingPackagesHint": "Los miembros con plan de paquetes los compran cuando se les acaban los días.",
@@ -3185,6 +3205,10 @@
   "billingRulesSubtitle": "Cuándo salen las facturas de suscripción y de fin de mes",
   "billingRulesTitle": "Calendario de facturación",
   "billingSaved": "Guardado.",
+  "billingShowSwitchedOff": "Mostrar los desactivados",
+  "@billingShowSwitchedOff": {
+    "description": "Switch under a list of packages or carnets that also shows the ones switched off."
+  },
   "billingSubscriptionAuto": "Emitir automáticamente",
   "billingSubscriptionOff": "Active «Facturas de suscripción» en Funciones para usarlo.",
   "billingSubscriptionSection": "Suscripción, por adelantado",
@@ -4253,11 +4277,23 @@
   "carnetAdd": "Añadir bono",
   "carnetBalance": "{count, plural, =0{No quedan medias jornadas} one{Queda 1 media jornada} other{Quedan {count} medias jornadas}}",
   "carnetHalfDays": "Medias jornadas",
+  "carnetHalfDaysRange": "De 1 a 500 medias jornadas.",
+  "@carnetHalfDaysRange": {
+    "description": "Pricing page, under a new carnet's number of half-days: the value must be from 1 to 500."
+  },
   "carnetName": "Nombre",
+  "carnetNotSaved": "El carnet no se guardó. Inténtelo de nuevo.",
+  "@carnetNotSaved": {
+    "description": "Said when saving it failed: what was not saved, and to try again."
+  },
   "carnetSell": "Vender un bono",
   "carnetSold": "Bono vendido — cobrado una vez en la factura del mes.",
   "carnetSummary": "{halfDays, plural, one{{halfDays} media jornada · {price}} other{{halfDays} medias jornadas · {price}}}",
   "carnetValidity": "Validez (meses, vacío = no caduca)",
+  "carnetValidityInvalid": "Un número entero de meses, o nada para sin fin.",
+  "@carnetValidityInvalid": {
+    "description": "Pricing page, under a new carnet's validity in months: a whole number, or empty for a carnet that never ends."
+  },
   "carnetsEmpty": "Aún no hay bonos.",
   "carnetsTitle": "Bonos",
   "cashHubInOut": "Entradas y salidas por mes",
@@ -13888,15 +13924,27 @@
   "@masterDataAccountingExportProfilesDesc": {
     "description": "#4532 accounting export profiles: masterDataAccountingExportProfilesDesc"
   },
+  "masterDataCarnetsDesc": "Lotes de medias jornadas que un miembro compra y gasta en reservas.",
+  "@masterDataCarnetsDesc": {
+    "description": "Line under the Carnets card on the Master data page: what a carnet is."
+  },
   "masterDataCount": "{count, plural, =0{Ningún registro} one{{count} registro} other{{count} registros}}",
   "masterDataCustomersDesc": "A quién factura",
   "masterDataDataStoresDesc": "Los lugares donde la empresa conserva datos personales, con su finalidad y la política de conservación que siguen.",
   "@masterDataDataStoresDesc": {
     "description": "#4534 privacy records: masterDataDataStoresDesc"
   },
+  "masterDataDayPackagesDesc": "Días que un miembro compra de una vez, a su propio precio.",
+  "@masterDataDayPackagesDesc": {
+    "description": "Line under the Day packages card on the Master data page: what a day package is."
+  },
   "masterDataExpenseCategoriesDesc": "Las categorías bajo las que se registra un gasto o un justificante: su propia lista, con sus propias palabras.",
   "@masterDataExpenseCategoriesDesc": {
     "description": "#4512 expense categories: masterDataExpenseCategoriesDesc"
+  },
+  "masterDataFeeBandsDesc": "Lo que cuesta una suscripción en cada parte del mes.",
+  "@masterDataFeeBandsDesc": {
+    "description": "Line under the Fee bands card on the Master data page: what the fee bands set."
   },
   "masterDataGroupCatalogue": "Catálogo",
   "masterDataGroupMeasures": "Medidas e impuestos",

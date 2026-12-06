@@ -5664,6 +5664,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get billingFeeBands => 'Gebührenbänder';
 
   @override
+  String get billingLevelRange => 'Ein Prozentsatz von 1 bis 100.';
+
+  @override
   String get billingLevelValue => 'Stufe (1–100)';
 
   @override
@@ -5676,7 +5679,22 @@ class AppLocalizationsDe extends AppLocalizations {
   String get billingPackageDays => 'Tage';
 
   @override
+  String get billingPackageDaysInvalid =>
+      'Eine ganze Zahl von Tagen, mindestens 1.';
+
+  @override
+  String get billingPackageEdit => 'Paket korrigieren';
+
+  @override
+  String get billingPackageEditNote =>
+      'Ein bereits gekauftes Paket behält den Namen, die Tage und den Preis, zu denen es gekauft wurde.';
+
+  @override
   String get billingPackageName => 'Name';
+
+  @override
+  String get billingPackageNotSaved =>
+      'Das Paket wurde nicht gespeichert. Bitte erneut versuchen.';
 
   @override
   String billingPackageSummary(int days, String price) {
@@ -5716,6 +5734,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get billingSaved => 'Gespeichert.';
+
+  @override
+  String get billingShowSwitchedOff => 'Abgeschaltete anzeigen';
 
   @override
   String get billingSubscriptionAuto => 'Automatisch erstellen';
@@ -7432,7 +7453,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get carnetHalfDays => 'Halbtage';
 
   @override
+  String get carnetHalfDaysRange => 'Von 1 bis 500 halben Tagen.';
+
+  @override
   String get carnetName => 'Name';
+
+  @override
+  String get carnetNotSaved =>
+      'Der Carnet wurde nicht gespeichert. Bitte erneut versuchen.';
 
   @override
   String get carnetSell => 'Mehrfachkarte verkaufen';
@@ -7454,6 +7482,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get carnetValidity => 'Gültig (Monate, leer = läuft nie ab)';
+
+  @override
+  String get carnetValidityInvalid =>
+      'Eine ganze Zahl von Monaten, oder nichts für kein Ende.';
 
   @override
   String get carnetsEmpty => 'Noch keine Mehrfachkarte.';
@@ -22983,6 +23015,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die DATEV-Berater- und Mandantennummer und die Kontenstruktur, einmal je Aussteller festgehalten statt bei jedem Export eingetippt.';
 
   @override
+  String get masterDataCarnetsDesc =>
+      'Pakete halber Tage, die ein Mitglied kauft und für Buchungen einlöst.';
+
+  @override
   String masterDataCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -23002,8 +23038,16 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Orte, an denen das Unternehmen personenbezogene Daten speichert, mit ihrem Zweck und der Aufbewahrungsrichtlinie, der sie folgen.';
 
   @override
+  String get masterDataDayPackagesDesc =>
+      'Tage, die ein Mitglied auf einmal kauft, zu ihrem eigenen Preis.';
+
+  @override
   String get masterDataExpenseCategoriesDesc =>
       'Die Kategorien, unter denen eine Ausgabe oder ein Beleg erfasst wird: Ihre eigene Liste, in Ihren eigenen Worten.';
+
+  @override
+  String get masterDataFeeBandsDesc =>
+      'Was ein Abonnement bei jedem Anteil des Monats kostet.';
 
   @override
   String get masterDataGroupCatalogue => 'Verkaufskatalog';
