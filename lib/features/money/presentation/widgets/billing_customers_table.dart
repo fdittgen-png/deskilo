@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/i18n/country_names.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/parties/customer_capacity.dart';
+import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/window_class.dart';
 import '../../../../core/ui/empty_state.dart';
 import '../../../../core/ui/kit/records_table.dart';
@@ -58,8 +59,12 @@ class BillingCustomersTable extends StatelessWidget {
     required this.customers,
     required this.links,
     required this.onOpen,
+    this.canAdd = true,
     super.key,
   });
+
+  /// #4642 -- whether the person may add a customer: the empty list asks only them to.
+  final bool canAdd;
 
   final List<BillingParty> customers;
   final Map<String, BillingPartyLinkState> links;
@@ -91,8 +96,8 @@ class BillingCustomersTable extends StatelessWidget {
       empty: EmptyState(
         key: const ValueKey('billing-customers-empty'),
         icon: Icons.storefront_outlined,
-        title: l10n.billingCustomersEmpty,
-        subtitle: l10n.billingCustomersNoAccount,
+        title: canAdd ? l10n.billingCustomersEmpty : l10n.billingCustomersEmptyReader,
+        subtitle: canAdd ? l10n.billingCustomersNoAccount : null,
       ),
       columns: _columns(l10n),
       cardBuilder: (context, p) => _card(l10n, p),
@@ -108,6 +113,7 @@ class BillingCustomersTable extends StatelessWidget {
       d.countryCode,
       billingCapacityWord(l10n, p),
       if (_verifiedKey(p) != null) l10n.billingCustomerLinkVerified,
+      ..._marks(l10n, p).map((m) => m.label),
     ].where((s) => s.isNotEmpty).join(' · ');
     return ListTile(
       key: ValueKey('billing-customer-row-${p.subjectId}'),
@@ -117,6 +123,22 @@ class BillingCustomersTable extends StatelessWidget {
     );
   }
 
+  /// #4642 -- a member who chose a billing identity, and an archived customer, are told apart from the rest.
+  List<StatusChip> _marks(AppLocalizations l10n, BillingParty p) => [
+    if (!p.isCustomerOnly)
+      StatusChip(
+        key: ValueKey('billing-customer-member-${p.subjectId}'),
+        label: l10n.billingCustomerMemberMark,
+        tone: StatusTone.info,
+      ),
+    if (p.archived)
+      StatusChip(
+        key: ValueKey('billing-customer-archived-${p.subjectId}'),
+        label: l10n.billingCustomerArchivedMark,
+        tone: StatusTone.neutral,
+      ),
+  ];
+
   List<RecordColumn<BillingParty>> _columns(AppLocalizations l10n) => [
     RecordColumn(
       id: 'name',
@@ -124,10 +146,19 @@ class BillingCustomersTable extends StatelessWidget {
       flex: 4,
       hideable: false,
       sortKey: (p) => p.displayName.toLowerCase(),
-      cell: (_, p) => Text(
-        p.displayName,
-        key: ValueKey('billing-customer-row-${p.subjectId}'),
-        overflow: TextOverflow.ellipsis,
+      cell: (_, p) => Row(
+        children: [
+          Flexible(
+            flex: 2,
+            child: Text(
+              p.displayName,
+              key: ValueKey('billing-customer-row-${p.subjectId}'),
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+          // a narrow column shortens the marks before it hides the name
+          for (final m in _marks(l10n, p)) ...[const SizedBox(width: AppSpacing.xs), Flexible(child: m)],
+        ],
       ),
     ),
     RecordColumn(

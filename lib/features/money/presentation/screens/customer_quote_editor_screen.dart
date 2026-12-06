@@ -317,7 +317,11 @@ class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
             notesLabel: l10n.quoteFieldNotes,
             noCustomers: l10n.quoteNoCustomers,
           ),
-          customers: [for (final c in customers) (id: c.subjectId, name: c.displayName)],
+          // #4642 -- an archived customer is offered for nothing new; the quote's own stays named
+          customers: [
+            for (final c in customers)
+              if (!c.archived || c.subjectId == doc.subject) (id: c.subjectId, name: c.displayName),
+          ],
           startShown: doc.startOn(today),
           endShown: doc.endOn(today, validity.defaultEnd),
           locked: locked,

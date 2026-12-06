@@ -69,6 +69,7 @@ class BillingParty {
     required this.draft,
     this.status = customerOnly,
     this.capacity,
+    this.archived = false,
   });
 
   /// The status of a subject that is billed and nothing else: no login, no
@@ -99,8 +100,12 @@ class BillingParty {
         email: r.stringOr('email'),
         phone: r.stringOr('phone'),
       ),
+      archived: r.isTrue('archived'),
     );
   }
+
+  /// #4642 -- archived: offered for nothing new; its documents keep naming it (1102).
+  final bool archived;
 
   /// The seller-local financial subject (`members.id`): what invoices and the
   /// ledger key on.
@@ -219,6 +224,15 @@ abstract class BillingCustomerRepository {
     BillingPartyDraft draft, {
     required String requestId,
     String? capacity,
+  });
+
+  /// #4642 -- archives [subjectId] ([archived] true) or takes it back, when the
+  /// stored revision is still [expectedRevision] (1102).
+  Future<void> archive(
+    String workspaceId,
+    String subjectId, {
+    required bool archived,
+    required int expectedRevision,
   });
 
   /// Edits the fields of [draft] on [subjectId], when the stored revision is

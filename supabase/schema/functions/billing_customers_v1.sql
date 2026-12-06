@@ -13,7 +13,8 @@ begin
   return coalesce((
     select jsonb_agg(public.billing_party_json(b)
                      || jsonb_build_object('status', m.status, 'capacity', m.customer_capacity,
-                                           'customer_only', m.status = 'customer')
+                                           'customer_only', m.status = 'customer',
+                                           'archived', b.archived_at is not null)
                      order by lower(b.company), lower(b.last_name), b.member_id)
       from public.billing_parties b join public.members m on m.id = b.member_id
      where b.workspace_id = p_workspace), '[]'::jsonb);
