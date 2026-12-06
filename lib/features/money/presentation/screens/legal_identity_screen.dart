@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
@@ -114,8 +115,9 @@ class _LegalIdentityScreenState extends ConsumerState<LegalIdentityScreen> {
 
         workspaceId: workspace.id,
         vatRegime: vatRegimeWire(_regime),
-        vatId: _vatId.text,
-        legalId: _legalId.text,
+        // #4656 -- only the identifier the regime shows: one typed before the regime changed is not sent
+        vatId: _regime.requiresVatId ? _vatId.text : '',
+        legalId: _legalIdShown(workspace.countryCode) ? _legalId.text : '',
         taxExemptionReason: _reason.text,
         street: _street.text,
         city: _city.text,
@@ -147,6 +149,15 @@ class _LegalIdentityScreenState extends ConsumerState<LegalIdentityScreen> {
 
   String? _stored;
 
+  /// #4656 -- the e-invoice block, brought on screen when it refuses a save.
+  final _einvoiceAt = GlobalKey();
+
+  /// The registration number is asked where the regime takes no VAT number, and in Canada beside it as the QST number.
+  bool _legalIdShown(String country) =>
+      !_regime.requiresVatId ||
+      (_regime == VatRegime.vatRegistered &&
+          (vatFilingOf(country)?.legalIdentityFields ?? const <String>{}).contains('canadaTax'));
+
   bool get _dirty => switch ((ref.read(currentWorkspaceProvider).value, _stored)) {
     (final workspace?, final stored?) => _signature(workspace) != stored,
     _ => false,
@@ -155,7 +166,15 @@ class _LegalIdentityScreenState extends ConsumerState<LegalIdentityScreen> {
   Future<void> _save() async {
     final l10n = context.l10n;
     final workspace = ref.read(currentWorkspaceProvider).value;
-    if (workspace == null || !_einvoice.regionAccepted(workspace.countryCode, l10n) || !_einvoice.addressAccepted(l10n)) return;
+    if (workspace == null) return;
+    // both checked, so each field shows its own problem; the first is brought on screen and said (#4656)
+    final region = _einvoice.regionAccepted(workspace.countryCode, l10n);
+    final address = _einvoice.addressAccepted(l10n);
+    if (!region || !address) {
+      if (_einvoiceAt.currentContext case final at?) unawaited(Scrollable.ensureVisible(at, alignment: 0.1));
+      AppSnack.error(context, _einvoice.regionError.value ?? _einvoice.addressError.value ?? l10n.workspaceGenericError);
+      return;
+    }
     setState(() => _saving = true);
     final layout = ref.read(invoicePdfTemplateProvider).value;
     final saved = await runGuarded(
@@ -429,7 +448,10 @@ class _LegalIdentityScreenState extends ConsumerState<LegalIdentityScreen> {
               qstNumber: _legalId,
             ),
           if (ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.invoicing))
-            EInvoiceIdentityFields(key: const ValueKey('legal-identity-einvoice'), form: _einvoice, country: country ?? ''),
+            KeyedSubtree(
+              key: _einvoiceAt,
+              child: EInvoiceIdentityFields(key: const ValueKey('legal-identity-einvoice'), form: _einvoice, country: country ?? ''),
+            ),
     ];
   }
 

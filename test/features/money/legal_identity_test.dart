@@ -124,6 +124,39 @@ void main() {
     expect(saved.taxExemptionReason, 'Franchise en base de TVA');
   });
 
+  // #4656 -- a registration number typed before the regime changed is not sent with the VAT number that replaced it.
+  testWidgets('switching the regime after typing saves only the identifier shown', (tester) async {
+    final workspace = await pumpIdentity(tester);
+    await tester.enterText(find.byKey(const ValueKey('legal-identity-legal-id')), '812345678');
+    await tester.tap(find.byKey(const ValueKey('legal-identity-regime')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('VAT-exempt (small-business scheme)').last);
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const ValueKey('legal-identity-vat-id')), 'FR12812345678');
+    await reveal(tester, const ValueKey('legal-identity-save'));
+    await tester.tap(find.byKey(const ValueKey('legal-identity-save')));
+    await tester.pumpAndSettle();
+
+    final saved = workspace.workspaces.single;
+    expect(saved.vatId, 'FR12812345678');
+    expect(saved.legalId, isEmpty, reason: 'the hidden registration number is not sent');
+  });
+
+  // #4656 -- a refused e-invoice address is said where the person is, not only on its field far above.
+  testWidgets('a refused save says its first problem on screen', (tester) async {
+    final workspace = await pumpIdentity(tester);
+    await reveal(tester, const ValueKey('legal-identity-einvoice-scheme'));
+    await tester.enterText(find.byKey(const ValueKey('legal-identity-einvoice-scheme')), '9999');
+    await tester.enterText(find.byKey(const ValueKey('legal-identity-einvoice-endpoint')), 'x');
+    await reveal(tester, const ValueKey('legal-identity-save'));
+    await tester.tap(find.byKey(const ValueKey('legal-identity-save')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+
+    expect(find.byType(SnackBar), findsOneWidget, reason: 'the refusal is said at the button');
+    expect(workspace.workspaces.single.invoiceLegal['einvoice_endpoint_id'], isNot('x'), reason: 'nothing was saved');
+  });
+
   testWidgets(
       'declaring a VAT-charging workspace warns that the XML export stays '
       'off — the app cannot break VAT down per position', (tester) async {
