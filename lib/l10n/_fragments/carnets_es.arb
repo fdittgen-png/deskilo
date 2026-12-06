@@ -13,10 +13,14 @@
   "carnetSold": "Bono vendido — cobrado una vez en la factura del mes.",
   "carnetHalfDaysRange": "De 1 a 500 medias jornadas.",
   "@carnetHalfDaysRange": {
-    "description": "#4650 carnets: carnetHalfDaysRange"
+    "description": "Pricing page, under a new carnet's number of half-days: the value must be from 1 to 500."
   },
   "carnetValidityInvalid": "Un número entero de meses, o nada para sin fin.",
   "@carnetValidityInvalid": {
-    "description": "#4650 carnets: carnetValidityInvalid"
+    "description": "Pricing page, under a new carnet's validity in months: a whole number, or empty for a carnet that never ends."
+  },
+  "carnetNotSaved": "El carnet no se guardó. Inténtelo de nuevo.",
+  "@carnetNotSaved": {
+    "description": "Said when saving it failed: what was not saved, and to try again."
   }
 }

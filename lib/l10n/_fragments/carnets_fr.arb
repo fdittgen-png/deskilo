@@ -13,10 +13,14 @@
   "carnetSold": "Carnet vendu — facturé une fois sur la facture du mois.",
   "carnetHalfDaysRange": "De 1 à 500 demi-journées.",
   "@carnetHalfDaysRange": {
-    "description": "#4650 carnets: carnetHalfDaysRange"
+    "description": "Pricing page, under a new carnet's number of half-days: the value must be from 1 to 500."
   },
   "carnetValidityInvalid": "Un nombre entier de mois, ou rien pour sans fin.",
   "@carnetValidityInvalid": {
-    "description": "#4650 carnets: carnetValidityInvalid"
+    "description": "Pricing page, under a new carnet's validity in months: a whole number, or empty for a carnet that never ends."
+  },
+  "carnetNotSaved": "Le carnet n’a pas été enregistré. Réessayez.",
+  "@carnetNotSaved": {
+    "description": "Said when saving it failed: what was not saved, and to try again."
   }
 }

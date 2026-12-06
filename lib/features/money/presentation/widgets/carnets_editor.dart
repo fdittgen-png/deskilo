@@ -17,6 +17,14 @@ import '../../providers/credit_providers.dart';
 /// with its switch, and a form to add one. A carnet already sold is
 /// switched off rather than edited, like a day package: the price a member
 /// paid stays the price of what they bought.
+/// #4650 -- the fields of a new carnet, by the key a problem is filed under.
+abstract final class _F {
+  static const name = 'name';
+  static const halfDays = 'halfDays';
+  static const price = 'price';
+  static const validity = 'validity';
+}
+
 class CarnetsEditor extends ConsumerStatefulWidget {
   const CarnetsEditor({super.key});
 
@@ -54,10 +62,10 @@ class _CarnetsEditorState extends ConsumerState<CarnetsEditor> {
     final validity = validityRaw.isEmpty ? null : int.tryParse(validityRaw);
     // #4650 -- each field that does not hold is said under it; one press adds one carnet
     final errors = {
-      if (name.isEmpty) 'name': l10n.sessionNameRequired,
-      if (halfDays == null || halfDays < 1 || halfDays > 500) 'halfDays': l10n.carnetHalfDaysRange,
-      if (price == null) 'price': l10n.fieldProblemNotANumber,
-      if (validityRaw.isNotEmpty && validity == null) 'validity': l10n.carnetValidityInvalid,
+      if (name.isEmpty) _F.name: l10n.sessionNameRequired,
+      if (halfDays == null || halfDays < 1 || halfDays > 500) _F.halfDays: l10n.carnetHalfDaysRange,
+      if (price == null) _F.price: l10n.fieldProblemNotANumber,
+      if (validityRaw.isNotEmpty && validity == null) _F.validity: l10n.carnetValidityInvalid,
     };
     setState(() {
       _errors = errors;
@@ -68,7 +76,7 @@ class _CarnetsEditorState extends ConsumerState<CarnetsEditor> {
       context,
       domain: 'money',
       message: 'carnet create failed',
-      errorText: l10n.workspaceGenericError,
+      errorText: l10n.carnetNotSaved,
       action: () => addCarnet(ref,
           name: name,
           halfDays: halfDays,
@@ -121,7 +129,7 @@ class _CarnetsEditorState extends ConsumerState<CarnetsEditor> {
               context,
               domain: 'money',
               message: 'carnet toggle failed',
-              errorText: l10n.workspaceGenericError,
+              errorText: l10n.carnetNotSaved,
               action: () => setCarnetActive(ref, p.id, active: on),
             ),
           ),
@@ -137,7 +145,7 @@ class _CarnetsEditorState extends ConsumerState<CarnetsEditor> {
           key: const ValueKey('carnet-name'),
           controller: _name,
           label: l10n.carnetName,
-          error: _errors['name'],
+          error: _errors[_F.name],
         ),
         Row(children: [
           Expanded(
@@ -146,7 +154,7 @@ class _CarnetsEditorState extends ConsumerState<CarnetsEditor> {
               controller: _halfDays,
               keyboardType: TextInputType.number,
               label: l10n.carnetHalfDays,
-              error: _errors['halfDays'],
+              error: _errors[_F.halfDays],
             ),
           ),
           const SizedBox(width: AppSpacing.sm),
@@ -158,7 +166,7 @@ class _CarnetsEditorState extends ConsumerState<CarnetsEditor> {
                   const TextInputType.numberWithOptions(decimal: true),
               label: l10n.servicesPrice,
               suffixText: money.currencySymbol,
-              error: _errors['price'],
+              error: _errors[_F.price],
             ),
           ),
         ]),
@@ -167,7 +175,7 @@ class _CarnetsEditorState extends ConsumerState<CarnetsEditor> {
           controller: _validity,
           keyboardType: TextInputType.number,
           label: l10n.carnetValidity,
-          error: _errors['validity'],
+          error: _errors[_F.validity],
         ),
         const SizedBox(height: AppSpacing.sm),
         Align(

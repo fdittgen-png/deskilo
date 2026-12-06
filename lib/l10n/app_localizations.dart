@@ -8843,7 +8843,7 @@ abstract class AppLocalizations {
   /// **'Fee bands'**
   String get billingFeeBands;
 
-  /// #4650 billing: billingLevelRange
+  /// Pricing page, under the new subscription level field: the value typed is not a percentage the page accepts.
   ///
   /// In en, this message translates to:
   /// **'A percentage from 1 to 100.'**
@@ -8873,19 +8873,19 @@ abstract class AppLocalizations {
   /// **'Days'**
   String get billingPackageDays;
 
-  /// #4650 billing: billingPackageDaysInvalid
+  /// Pricing page, under a day package's number of days: what was typed is not a whole number of at least one.
   ///
   /// In en, this message translates to:
   /// **'A whole number of days, at least 1.'**
   String get billingPackageDaysInvalid;
 
-  /// #4650 billing: billingPackageEdit
+  /// Title of the sheet that corrects a day package's name, days and price.
   ///
   /// In en, this message translates to:
   /// **'Correct the package'**
   String get billingPackageEdit;
 
-  /// #4650 billing: billingPackageEditNote
+  /// Note at the top of the package correction sheet: past purchases keep what they were bought at.
   ///
   /// In en, this message translates to:
   /// **'A package already bought keeps the name, the days and the price it was bought at.'**
@@ -8896,6 +8896,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Name'**
   String get billingPackageName;
+
+  /// Said when saving it failed: what was not saved, and to try again.
+  ///
+  /// In en, this message translates to:
+  /// **'The package was not saved. Try again.'**
+  String get billingPackageNotSaved;
 
   /// Summary line under a package name in the editor: day count and formatted price
   ///
@@ -8951,7 +8957,7 @@ abstract class AppLocalizations {
   /// **'Saved.'**
   String get billingSaved;
 
-  /// #4650 billing: billingShowSwitchedOff
+  /// Switch under a list of packages or carnets that also shows the ones switched off.
   ///
   /// In en, this message translates to:
   /// **'Show the switched-off ones'**
@@ -11517,7 +11523,7 @@ abstract class AppLocalizations {
   /// **'Half-days'**
   String get carnetHalfDays;
 
-  /// #4650 carnets: carnetHalfDaysRange
+  /// Pricing page, under a new carnet's number of half-days: the value must be from 1 to 500.
   ///
   /// In en, this message translates to:
   /// **'From 1 to 500 half-days.'**
@@ -11528,6 +11534,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Name'**
   String get carnetName;
+
+  /// Said when saving it failed: what was not saved, and to try again.
+  ///
+  /// In en, this message translates to:
+  /// **'The carnet was not saved. Try again.'**
+  String get carnetNotSaved;
 
   /// #1279 carnets: carnetSell
   ///
@@ -11553,7 +11565,7 @@ abstract class AppLocalizations {
   /// **'Valid for (months, empty = never expires)'**
   String get carnetValidity;
 
-  /// #4650 carnets: carnetValidityInvalid
+  /// Pricing page, under a new carnet's validity in months: a whole number, or empty for a carnet that never ends.
   ///
   /// In en, this message translates to:
   /// **'A whole number of months, or nothing for no end.'**
@@ -36058,7 +36070,7 @@ abstract class AppLocalizations {
   /// **'The DATEV consultant and client numbers and the account structure, kept once for each issuer instead of typed on every export.'**
   String get masterDataAccountingExportProfilesDesc;
 
-  /// #4653 master data card: masterDataCarnetsDesc
+  /// Line under the Carnets card on the Master data page: what a carnet is.
   ///
   /// In en, this message translates to:
   /// **'Bundles of half-days a member buys and spends on bookings.'**
@@ -36082,7 +36094,7 @@ abstract class AppLocalizations {
   /// **'The places the business keeps personal data in, with their purpose and the retention policy they follow.'**
   String get masterDataDataStoresDesc;
 
-  /// #4653 master data card: masterDataDayPackagesDesc
+  /// Line under the Day packages card on the Master data page: what a day package is.
   ///
   /// In en, this message translates to:
   /// **'Days a member buys at once, at their own price.'**
@@ -36094,7 +36106,7 @@ abstract class AppLocalizations {
   /// **'The categories an expense or a receipt is filed under: your own list, in your own words.'**
   String get masterDataExpenseCategoriesDesc;
 
-  /// #4653 master data card: masterDataFeeBandsDesc
+  /// Line under the Fee bands card on the Master data page: what the fee bands set.
   ///
   /// In en, this message translates to:
   /// **'What a subscription costs at each share of the month.'**

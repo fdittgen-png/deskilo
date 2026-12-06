@@ -3161,7 +3161,7 @@
   "billingFeeBands": "Fasce tariffarie",
   "billingLevelRange": "Una percentuale da 1 a 100.",
   "@billingLevelRange": {
-    "description": "#4650 billing: billingLevelRange"
+    "description": "Pricing page, under the new subscription level field: the value typed is not a percentage the page accepts."
   },
   "billingLevelValue": "Livello (1–100)",
   "billingLevels": "Livelli di abbonamento",
@@ -3172,17 +3172,21 @@
   "billingPackageDays": "Giorni",
   "billingPackageDaysInvalid": "Un numero intero di giorni, almeno 1.",
   "@billingPackageDaysInvalid": {
-    "description": "#4650 billing: billingPackageDaysInvalid"
+    "description": "Pricing page, under a day package's number of days: what was typed is not a whole number of at least one."
   },
   "billingPackageEdit": "Correggere il pacchetto",
   "@billingPackageEdit": {
-    "description": "#4650 billing: billingPackageEdit"
+    "description": "Title of the sheet that corrects a day package's name, days and price."
   },
   "billingPackageEditNote": "Un pacchetto già acquistato mantiene il nome, i giorni e il prezzo a cui è stato acquistato.",
   "@billingPackageEditNote": {
-    "description": "#4650 billing: billingPackageEditNote"
+    "description": "Note at the top of the package correction sheet: past purchases keep what they were bought at."
   },
   "billingPackageName": "Nome",
+  "billingPackageNotSaved": "Il pacchetto non è stato salvato. Riprovi.",
+  "@billingPackageNotSaved": {
+    "description": "Said when saving it failed: what was not saved, and to try again."
+  },
   "billingPackageSummary": "{days, plural, one{{days} giorno · {price}} other{{days} giorni · {price}}}",
   "billingPackages": "Pacchetti di giorni",
   "billingPackagesHint": "I membri con piano a pacchetto li acquistano quando finiscono i giorni.",
@@ -3202,7 +3206,7 @@
   "billingSaved": "Salvato.",
   "billingShowSwitchedOff": "Mostrare quelli disattivati",
   "@billingShowSwitchedOff": {
-    "description": "#4650 billing: billingShowSwitchedOff"
+    "description": "Switch under a list of packages or carnets that also shows the ones switched off."
   },
   "billingSubscriptionAuto": "Emetti automaticamente",
   "billingSubscriptionOff": "Attivi «Fatture di abbonamento» in Funzionalità per usarlo.",
@@ -4273,16 +4277,20 @@
   "carnetHalfDays": "Mezze giornate",
   "carnetHalfDaysRange": "Da 1 a 500 mezze giornate.",
   "@carnetHalfDaysRange": {
-    "description": "#4650 carnets: carnetHalfDaysRange"
+    "description": "Pricing page, under a new carnet's number of half-days: the value must be from 1 to 500."
   },
   "carnetName": "Nome",
+  "carnetNotSaved": "Il carnet non è stato salvato. Riprovi.",
+  "@carnetNotSaved": {
+    "description": "Said when saving it failed: what was not saved, and to try again."
+  },
   "carnetSell": "Vendi un carnet",
   "carnetSold": "Carnet venduto — addebitato una volta sulla fattura del mese.",
   "carnetSummary": "{halfDays, plural, one{{halfDays} mezza giornata · {price}} other{{halfDays} mezze giornate · {price}}}",
   "carnetValidity": "Validità (mesi, vuoto = non scade mai)",
   "carnetValidityInvalid": "Un numero intero di mesi, o niente per nessuna scadenza.",
   "@carnetValidityInvalid": {
-    "description": "#4650 carnets: carnetValidityInvalid"
+    "description": "Pricing page, under a new carnet's validity in months: a whole number, or empty for a carnet that never ends."
   },
   "carnetsEmpty": "Nessun carnet per ora.",
   "carnetsTitle": "Carnet",
@@ -13910,7 +13918,7 @@
   },
   "masterDataCarnetsDesc": "Pacchetti di mezze giornate che un membro acquista e spende in prenotazioni.",
   "@masterDataCarnetsDesc": {
-    "description": "#4653 master data card: masterDataCarnetsDesc"
+    "description": "Line under the Carnets card on the Master data page: what a carnet is."
   },
   "masterDataCount": "{count, plural, =0{Nessuna voce} one{{count} voce} other{{count} voci}}",
   "masterDataCustomersDesc": "A chi si fattura",
@@ -13920,7 +13928,7 @@
   },
   "masterDataDayPackagesDesc": "Giorni che un membro acquista in una volta, al loro prezzo.",
   "@masterDataDayPackagesDesc": {
-    "description": "#4653 master data card: masterDataDayPackagesDesc"
+    "description": "Line under the Day packages card on the Master data page: what a day package is."
   },
   "masterDataExpenseCategoriesDesc": "Le categorie sotto cui si registra una spesa o un giustificativo: un elenco proprio, con parole proprie.",
   "@masterDataExpenseCategoriesDesc": {
@@ -13928,7 +13936,7 @@
   },
   "masterDataFeeBandsDesc": "Quanto costa un abbonamento a ogni quota del mese.",
   "@masterDataFeeBandsDesc": {
-    "description": "#4653 master data card: masterDataFeeBandsDesc"
+    "description": "Line under the Fee bands card on the Master data page: what the fee bands set."
   },
   "masterDataGroupCatalogue": "Catalogo",
   "masterDataGroupMeasures": "Misure e imposte",

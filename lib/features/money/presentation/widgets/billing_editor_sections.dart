@@ -214,6 +214,13 @@ class BillingPackageTile extends StatelessWidget {
   }
 }
 
+/// #4650 -- the fields of a package as written or corrected, by the key a problem is filed under.
+abstract final class PackageField {
+  static const name = 'name';
+  static const days = 'days';
+  static const price = 'price';
+}
+
 /// The new-package fields: name, day count, price, and the add button.
 class BillingNewPackageRow extends StatelessWidget {
   const BillingNewPackageRow({
@@ -227,7 +234,7 @@ class BillingNewPackageRow extends StatelessWidget {
     this.busy = false,
   });
 
-  /// #4650 -- what is wrong, by field (`name`, `days`, `price`), under each.
+  /// #4650 -- what is wrong, by [PackageField], under each.
   final Map<String, String> errors;
 
   /// #4650 -- while the package is being added: one press makes one package.
@@ -252,7 +259,7 @@ class BillingNewPackageRow extends StatelessWidget {
             key: const ValueKey('billing-package-name'),
             controller: name,
             label: l10n.billingPackageName,
-            error: errors['name'],
+            error: errors[PackageField.name],
           ),
         ),
         const SizedBox(width: AppSpacing.sm),
@@ -262,7 +269,7 @@ class BillingNewPackageRow extends StatelessWidget {
             controller: days,
             keyboardType: TextInputType.number,
             label: l10n.billingPackageDays,
-            error: errors['days'],
+            error: errors[PackageField.days],
           ),
         ),
         const SizedBox(width: AppSpacing.sm),
@@ -273,7 +280,7 @@ class BillingNewPackageRow extends StatelessWidget {
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
             label: l10n.servicesPrice,
             suffixText: currencySymbol,
-            error: errors['price'],
+            error: errors[PackageField.price],
           ),
         ),
         IconButton(

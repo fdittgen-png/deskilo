@@ -13,10 +13,14 @@
   "carnetSold": "Mehrfachkarte verkauft — einmal auf der Monatsabrechnung berechnet.",
   "carnetHalfDaysRange": "Von 1 bis 500 halben Tagen.",
   "@carnetHalfDaysRange": {
-    "description": "#4650 carnets: carnetHalfDaysRange"
+    "description": "Pricing page, under a new carnet's number of half-days: the value must be from 1 to 500."
   },
   "carnetValidityInvalid": "Eine ganze Zahl von Monaten, oder nichts für kein Ende.",
   "@carnetValidityInvalid": {
-    "description": "#4650 carnets: carnetValidityInvalid"
+    "description": "Pricing page, under a new carnet's validity in months: a whole number, or empty for a carnet that never ends."
+  },
+  "carnetNotSaved": "Der Carnet wurde nicht gespeichert. Bitte erneut versuchen.",
+  "@carnetNotSaved": {
+    "description": "Said when saving it failed: what was not saved, and to try again."
   }
 }

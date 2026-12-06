@@ -5677,6 +5677,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get billingPackageName => 'Nome';
 
   @override
+  String get billingPackageNotSaved =>
+      'Il pacchetto non è stato salvato. Riprovi.';
+
+  @override
   String billingPackageSummary(int days, String price) {
     String _temp0 = intl.Intl.pluralLogic(
       days,
@@ -7427,6 +7431,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get carnetName => 'Nome';
+
+  @override
+  String get carnetNotSaved => 'Il carnet non è stato salvato. Riprovi.';
 
   @override
   String get carnetSell => 'Vendi un carnet';

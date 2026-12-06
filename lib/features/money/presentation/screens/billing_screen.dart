@@ -448,6 +448,7 @@ class _BillingEditorState extends ConsumerState<_BillingEditor> {
         const Divider(height: 32),
         // #4650 -- the packages, their filter and the add row keep their own state
         BillingPackagesSection(
+          workspaceId: workspace?.id,
           packages: widget.packages,
           currencyCode: workspace?.currencyCode ?? '',
           currencySymbol: currencySymbol,

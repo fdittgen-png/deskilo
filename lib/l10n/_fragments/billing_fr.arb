@@ -143,34 +143,38 @@
   },
   "billingLevelRange": "Un pourcentage de 1 à 100.",
   "@billingLevelRange": {
-    "description": "#4650 billing: billingLevelRange"
+    "description": "Pricing page, under the new subscription level field: the value typed is not a percentage the page accepts."
   },
   "billingPackageDaysInvalid": "Un nombre entier de jours, au moins 1.",
   "@billingPackageDaysInvalid": {
-    "description": "#4650 billing: billingPackageDaysInvalid"
+    "description": "Pricing page, under a day package's number of days: what was typed is not a whole number of at least one."
   },
   "billingPackageEdit": "Corriger le forfait",
   "@billingPackageEdit": {
-    "description": "#4650 billing: billingPackageEdit"
+    "description": "Title of the sheet that corrects a day package's name, days and price."
   },
   "billingPackageEditNote": "Un forfait déjà acheté garde le nom, les jours et le prix auxquels il a été acheté.",
   "@billingPackageEditNote": {
-    "description": "#4650 billing: billingPackageEditNote"
+    "description": "Note at the top of the package correction sheet: past purchases keep what they were bought at."
   },
   "billingShowSwitchedOff": "Afficher ceux qui sont désactivés",
   "@billingShowSwitchedOff": {
-    "description": "#4650 billing: billingShowSwitchedOff"
+    "description": "Switch under a list of packages or carnets that also shows the ones switched off."
   },
   "masterDataDayPackagesDesc": "Des jours qu’un membre achète d’un coup, à leur propre prix.",
   "@masterDataDayPackagesDesc": {
-    "description": "#4653 master data card: masterDataDayPackagesDesc"
+    "description": "Line under the Day packages card on the Master data page: what a day package is."
   },
   "masterDataCarnetsDesc": "Des lots de demi-journées qu’un membre achète et dépense en réservations.",
   "@masterDataCarnetsDesc": {
-    "description": "#4653 master data card: masterDataCarnetsDesc"
+    "description": "Line under the Carnets card on the Master data page: what a carnet is."
   },
   "masterDataFeeBandsDesc": "Ce que coûte un abonnement à chaque part du mois.",
   "@masterDataFeeBandsDesc": {
-    "description": "#4653 master data card: masterDataFeeBandsDesc"
+    "description": "Line under the Fee bands card on the Master data page: what the fee bands set."
+  },
+  "billingPackageNotSaved": "Le forfait n’a pas été enregistré. Réessayez.",
+  "@billingPackageNotSaved": {
+    "description": "Said when saving it failed: what was not saved, and to try again."
   }
 }

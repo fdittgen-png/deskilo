@@ -13,7 +13,6 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
-import '../../../workspace/providers/workspace_providers.dart' show currentWorkspaceProvider;
 import '../../domain/package.dart';
 import '../../providers/money_providers.dart';
 import 'billing_editor_sections.dart';
@@ -23,6 +22,7 @@ import 'vat_rate_field.dart';
 class BillingPackagesSection extends ConsumerStatefulWidget {
   const BillingPackagesSection({
     super.key,
+    required this.workspaceId,
     required this.packages,
     required this.currencyCode,
     required this.currencySymbol,
@@ -30,6 +30,8 @@ class BillingPackagesSection extends ConsumerStatefulWidget {
     required this.rates,
   });
 
+  /// The business the packages are added to; null while it is read.
+  final String? workspaceId;
   final List<Package> packages;
   final String currencyCode;
   final String currencySymbol;
@@ -66,7 +68,7 @@ class _BillingPackagesSectionState extends ConsumerState<BillingPackagesSection>
     context,
     domain: 'money',
     message: message,
-    errorText: context.l10n.workspaceGenericError,
+    errorText: context.l10n.billingPackageNotSaved,
     action: action,
   );
 
@@ -75,17 +77,17 @@ class _BillingPackagesSectionState extends ConsumerState<BillingPackagesSection>
     ..invalidate(packagesProvider);
 
   Future<void> _add() async {
-    final workspace = ref.read(currentWorkspaceProvider).value;
-    if (workspace == null || _busy) return;
+    final workspaceId = widget.workspaceId;
+    if (workspaceId == null || _busy) return;
     final l10n = context.l10n;
     final name = _name.text.trim();
     final days = int.tryParse(_days.text.trim());
     final price = appFormatOf(context).parseMinor(_price.text);
     // #4650 -- each field that does not hold is said under it; one press adds one package
     final errors = {
-      if (name.isEmpty) 'name': l10n.sessionNameRequired,
-      if (days == null || days < 1) 'days': l10n.billingPackageDaysInvalid,
-      if (price == null) 'price': l10n.fieldProblemNotANumber,
+      if (name.isEmpty) PackageField.name: l10n.sessionNameRequired,
+      if (days == null || days < 1) PackageField.days: l10n.billingPackageDaysInvalid,
+      if (price == null) PackageField.price: l10n.fieldProblemNotANumber,
     };
     setState(() {
       _errors = errors;
@@ -96,7 +98,7 @@ class _BillingPackagesSectionState extends ConsumerState<BillingPackagesSection>
       'package create failed',
       () => ref
           .read(commercialTermsProvider)
-          .createPackage(workspace.id, name: name, days: days, priceCents: price, vatRateId: _vatRateId),
+          .createPackage(workspaceId, name: name, days: days, priceCents: price, vatRateId: _vatRateId),
     );
     if (!mounted) return;
     setState(() => _busy = false);
@@ -114,7 +116,7 @@ class _BillingPackagesSectionState extends ConsumerState<BillingPackagesSection>
     final saved = await showPackageEditSheet(
       context,
       package: package,
-      currencySymbol: widget.currencySymbol,
+      currencyCode: widget.currencyCode,
       save: ({required name, required days, required priceCents}) =>
           ref.read(commercialTermsProvider).updatePackage(package.id, name: name, days: days, priceCents: priceCents),
     );
