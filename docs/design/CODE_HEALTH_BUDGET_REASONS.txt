@@ -168,3 +168,6 @@ fileLength lib/features/task_recorder/domain/coverage_manifest.dart // #4621 the
 fileLength lib/features/workspace/domain/workspace_feature.dart // #4621 the enum gains `businessesSummary` beside #4620's `mainActivitiesOrder`, one value a line; the file stood at 574
 fileLength lib/features/workspace/domain/workspace_feature.dart // #4681 the enum gains `promotions`, one value a line; the file stood at 575 (after #4621)
 fileLength lib/core/help/help_anchors.dart // #4621 the anchor of the businesses summary, one constant a line (the anchors are one registry); the file stood at 500; #3635 the roster's anchor, one more constant
+fileLength lib/app/routes/money_routes.dart // #4646 billing, legal identity and VAT ask before a menu entry leaves typed work: one onExit a route (+4); the file stood at 524
+fileLength lib/features/money/presentation/screens/billing_screen.dart // #4646 Save offered only on a change, the add rows guarded, the note that a pack's switch writes at once, the Save bar as its own method; the file stood at 576
+fileLength lib/features/money/presentation/screens/legal_identity_screen.dart // #4646 #4656 Save only on a change, leaving asks, only the identifier shown is sent, a refusal said on screen; one page of one form, split already into its sections; the file stood at 498

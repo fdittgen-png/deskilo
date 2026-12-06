@@ -560,24 +560,27 @@ class _BillingEditorState extends ConsumerState<_BillingEditor> {
       child: Scaffold(
         appBar: widget.appBar,
         body: fields,
-        bottomNavigationBar: Material(
-          elevation: 3,
-          child: SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.all(AppSpacing.md),
-              child: FilledButton.icon(
-                key: const ValueKey('billing-save'),
-                style: FilledButton.styleFrom(
-                  minimumSize: const Size.fromHeight(48),
-                ),
-                onPressed: _saving || !_unsaved ? null : _saveAll,
-                icon: Icon(_saving ? Icons.hourglass_top : Icons.save),
-                label: Text(l10n.commonSave),
-              ),
-            ),
-          ),
-        ),
+        bottomNavigationBar: _saveBar(l10n),
       ),
     );
   }
+
+  /// The one Save, offered only while a setting differs from what is stored (#4646).
+  Widget _saveBar(AppLocalizations l10n) => Material(
+        elevation: 3,
+        child: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(AppSpacing.md),
+            child: FilledButton.icon(
+              key: const ValueKey('billing-save'),
+              style: FilledButton.styleFrom(
+                minimumSize: const Size.fromHeight(48),
+              ),
+              onPressed: _saving || !_unsaved ? null : _saveAll,
+              icon: Icon(_saving ? Icons.hourglass_top : Icons.save),
+              label: Text(l10n.commonSave),
+            ),
+          ),
+        ),
+      );
 }
