@@ -37,7 +37,7 @@ class PlanChangeWords {
   final Map<String, TimetableEntry> entries;
 
   String _clock(int minute) =>
-      format.time(DateTime(2000, 1, 1, minute ~/ Duration.minutesPerHour, minute % Duration.minutesPerHour));
+      format.wallTime(DateTime(2000, 1, 1, minute ~/ Duration.minutesPerHour, minute % Duration.minutesPerHour));
 
   /// The name of ISO [weekday] (the headers run from the week's first day).
   String _weekday(int weekday) => weekdayHeaders(format)[(weekday - weekStartOf(format) + 7) % 7].full;
@@ -115,7 +115,7 @@ abstract final class PlannerEdits {
     if (at?.roomId case final roomId?) draft.roomId = roomId;
     if (at?.practitionerId case final practitionerId?) draft.practitionerId = practitionerId;
     final fields = FormControllers({'entryDuration': '', 'entryCapacity': ''});
-    final format = appFormatOf(context);
+    final format = businessClockFormatOf(context);
     final first = weekStartOf(format);
     final days = [
       for (final (i, h) in weekdayHeaders(format).indexed) (weekday: (first - 1 + i) % 7 + 1, name: h.full),
@@ -267,7 +267,7 @@ class PlannerEditor {
       AppFormSheet(
         title: l10n.sessionPlannerSessionTitle(
           session.serviceName,
-          appFormatOf(context).dates(DateShape.weekdayMonthDay).format(form.day),
+          businessClockFormatOf(context).dates(DateShape.weekdayMonthDay).format(form.day),
         ),
         submitLabel: l10n.sessionPlannerAddToDraft,
         submitKey: const ValueKey('planner-session-add'),
@@ -366,7 +366,7 @@ class _DateFields extends StatelessWidget {
   }
 
   Widget _days(BuildContext context) {
-    final format = appFormatOf(context);
+    final format = businessClockFormatOf(context);
     return AppChoiceChips<DateTime>(
       key: const ValueKey('planner-session-days'),
       choices: [
