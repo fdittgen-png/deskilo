@@ -8,6 +8,8 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
+import 'lint_sources.dart';
+
 /// Seams the Demo does not wire, and why: the provider's default is the Demo's behaviour.
 const _demoKeepsTheDefault = {
   'tillOfflineStoreFromApp': "the offline store writes the device's secure storage; a Demo session leaves no secret behind",
@@ -20,9 +22,7 @@ const _demoKeepsTheDefault = {
 final _seamName = RegExp(r'\b([a-z]\w*From[A-Z]\w*)\b');
 
 String _sources(String dir) => [
-  for (final f in Directory(dir).listSync(recursive: true))
-    if (f is File && f.path.endsWith('.dart') && !f.path.endsWith('.g.dart'))
-      f.readAsStringSync(),
+  for (final f in handWrittenDartFiles(dir)) f.readAsStringSync(),
 ].join('\n');
 
 void main() {

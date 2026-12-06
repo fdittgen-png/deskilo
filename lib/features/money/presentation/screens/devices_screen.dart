@@ -56,9 +56,15 @@ class DevicesScreen extends ConsumerStatefulWidget {
 
 class _DevicesScreenState extends ConsumerState<DevicesScreen> {
   /// #4689 -- the board whose record is open; null shows the table alone.
-  String? _open;
+  final _open = ValueNotifier<String?>(null);
 
-  void _close() => setState(() => _open = null);
+  void _close() => _open.value = null;
+
+  @override
+  void dispose() {
+    _open.dispose();
+    super.dispose();
+  }
 
   /// #4689 -- connecting a board is a task: a side panel at the desk, a sheet on a phone; the boards stay readable behind.
   Future<void> _connect({required bool camera, required String? workspaceId, required bool owner}) => showTask<void>(
@@ -70,13 +76,30 @@ class _DevicesScreenState extends ConsumerState<DevicesScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
     final camera = widget.cameraAvailable ?? qrScanSupported;
     final scope = ref.watch(deviceScopeProvider);
     final workspaceId = widget.workspaceId ?? scope.workspaceId;
     final owner = widget.owner ?? scope.owner;
     final read = workspaceId == null ? null : ref.watch(connectedTillBoardsProvider(workspaceId));
-    final open = read?.value?.where((b) => b.id == _open).firstOrNull; // empty-ok: a board no longer listed closes its record
+    final panes = ref.watch(paneWidthStoreProvider);
+    return ValueListenableBuilder<String?>(
+      valueListenable: _open,
+      builder: (context, openId, _) => _page(context, camera: camera, workspaceId: workspaceId, owner: owner, read: read, panes: panes, openId: openId),
+    );
+  }
+
+  /// The table, and the record of [openId] beside it at the desk or as the page below it.
+  Widget _page(
+    BuildContext context, {
+    required bool camera,
+    required String? workspaceId,
+    required bool owner,
+    required AsyncValue<List<TillBoard>>? read,
+    required PaneWidthStore panes,
+    required String? openId,
+  }) {
+    final l10n = context.l10n;
+    final open = read?.value?.where((b) => b.id == openId).firstOrNull; // empty-ok: a board no longer listed closes its record
     // Below a large window the open record is the page: its bar leads back.
     final asPage = open != null && !recordBesideList(context);
     final connect = asPage ? null : () => _connect(camera: camera, workspaceId: workspaceId, owner: owner);
@@ -125,11 +148,11 @@ class _DevicesScreenState extends ConsumerState<DevicesScreen> {
                       excluding: asPage,
                       child: ListDetailScaffold(
                         id: 'till-boards',
-                        paneStore: ref.watch(paneWidthStoreProvider),
+                        paneStore: panes,
                         list: AsyncReadBody<List<TillBoard>>(
                           value: read,
                           onRetry: () => ref.invalidate(connectedTillBoardsProvider(workspaceId!)),
-                          data: (boards) => TillBoardsTable(boards: boards, onOpen: (id) => setState(() => _open = id)),
+                          data: (boards) => TillBoardsTable(boards: boards, onOpen: (id) => _open.value = id),
                         ),
                         selected: asPage ? null : open?.id,
                         onClose: _close,

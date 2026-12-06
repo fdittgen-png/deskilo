@@ -21,16 +21,10 @@ import '../../app/till_wiring.dart'
         tillPrinterOnFromApp,
         tillSellingPlaceFromApp,
         tillSessionsFromApp;
-import '../../features/reservations/providers/reservation_providers.dart'
-    show audienceMembersFromReservations;
-import '../../features/workspace/providers/settings_providers.dart'
-    show activeSettingsFromWorkspace;
-import '../../features/workspace/providers/workspace_roles_providers.dart'
-    show audienceRolesFromWorkspace;
 
-/// The till's policies (its sessions, cash reasons, selling place, passes, board places, drawer settings, receipt
-/// channel, printer, layouts and the business it prints for), the members and roles a feature may name as an audience,
-/// and the settings the booking windows and the quote validity read.
+/// The till's policies: its sessions, cash reasons, selling place, passes, board places, drawer settings, receipt
+/// channel, printer, layouts and the business it prints for. The audience and the active settings are wired beside
+/// this list in demo_space_routing.dart, whose imports already reach them.
 final List<Override> demoAppSeams = [
   tillSessionsFromApp,
   cashReasonsEditableFromApp,
@@ -45,7 +39,4 @@ final List<Override> demoAppSeams = [
   tillPrinterOnFromApp,
   tillLayoutsOnFromApp,
   mayLayOutTillsFromApp,
-  audienceMembersFromReservations,
-  audienceRolesFromWorkspace,
-  activeSettingsFromWorkspace,
 ];

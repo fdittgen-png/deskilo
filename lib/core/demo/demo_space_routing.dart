@@ -46,7 +46,7 @@ import '../../features/stock/providers/workspace_units_providers.dart';
 import '../../features/workspace/domain/member.dart';
 import '../../features/workspace/domain/workspace_permission.dart';
 import '../../features/workspace/providers/kpi_providers.dart';
-import '../../features/workspace/providers/settings_providers.dart' show currentSettingsProvider;
+import '../../features/workspace/providers/settings_providers.dart' show activeSettingsFromWorkspace, currentSettingsProvider;
 import '../../features/workspace/providers/workspace_fields_providers.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
 import '../../features/workspace/providers/workspace_roles_providers.dart';
@@ -207,8 +207,8 @@ List<Override> demoSpaceOverrides(DemoFixture fixture) {
     businessDayFromApp,
     // #2552 XPRIV-01 — the persona's mask choice, as the app reads it.
     privateValuesFromAccount,
-    // The app's own derivations over the Demo's data: the till's policies, an audience, the active settings.
-    ...demoAppSeams,
+    // The app's own derivations over the Demo's data: the till's policies; an audience and the active settings.
+    ...demoAppSeams, audienceMembersFromReservations, audienceRolesFromWorkspace, activeSettingsFromWorkspace,
     // #2575
     seriesPreviewerProvider.overrideWith(
       (ref) => FakeSeriesPreviewer(open(ref).reservations),
