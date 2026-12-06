@@ -59527,10 +59527,6 @@
   "@tillDrawerEntryPurchase": {
     "description": "#4367 till sessions: the purchase document a paid-out paid"
   },
-  "tillDrawerEntryPurchaseNone": "No purchase",
-  "@tillDrawerEntryPurchaseNone": {
-    "description": "#4367 till sessions: a paid-out that names no purchase"
-  },
   "tillDrawerEntryPurchaseNoneToName": "No purchase in this currency to name.",
   "@tillDrawerEntryPurchaseNoneToName": {
     "description": "#4367 till sessions: a paid-out with no purchase in the currency to name"
@@ -59538,6 +59534,10 @@
   "tillDrawerEntryPurchaseNotAllowed": "Naming the purchase this paid for needs the right to see the finances or to manage purchases.",
   "@tillDrawerEntryPurchaseNotAllowed": {
     "description": "#4367 till sessions: why a paid-out offers no purchase to name"
+  },
+  "tillDrawerEntryPurchaseSearch": "Type the supplier or the reference.",
+  "@tillDrawerEntryPurchaseSearch": {
+    "description": "#4632 the paid-out purchase field: how a purchase is found"
   },
   "tillDrawerEntryReason": "Reason",
   "@tillDrawerEntryReason": {
@@ -59579,6 +59579,10 @@
   "tillDrawerFloatHelp": "The cash the drawer starts with, counted now.",
   "@tillDrawerFloatHelp": {
     "description": "#4367 till sessions: the cash drawer"
+  },
+  "tillDrawerJournal": "Till journal",
+  "@tillDrawerJournal": {
+    "description": "#4633 the tills page's button to the till journal (France)"
   },
   "tillDrawerKickFailed": "The drawer did not open. Check the printer it hangs on.",
   "@tillDrawerKickFailed": {
@@ -59803,9 +59807,9 @@
   "@tillDrawerTillSave": {
     "description": "#4367 till sessions: the cash drawer"
   },
-  "tillDrawerTitle": "Till drawer",
-  "@tillDrawerTitle": {
-    "description": "#4367 till sessions: the cash drawer"
+  "tillDrawerTse": "Signature unit",
+  "@tillDrawerTse": {
+    "description": "#4633 the tills page's button to the TSE, the signature unit (Germany)"
   },
   "tillFailed": "The till could not do that. Try again.",
   "@tillFailed": {

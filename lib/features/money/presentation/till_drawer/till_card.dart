@@ -26,6 +26,7 @@ import '../../application/till_drawer_commands.dart';
 import '../../domain/till_drawer.dart';
 import '../../domain/till_drawer_rules.dart';
 import '../../providers/purchase_providers.dart';
+import '../../providers/supplier_providers.dart' show suppliersProvider;
 import '../../providers/till_drawer_providers.dart';
 import '../../providers/till_layout_providers.dart';
 import '../../providers/till_providers.dart';
@@ -104,10 +105,8 @@ class TillCard extends ConsumerWidget {
         break;
     }
     try {
-      return PaidOutPurchases.of(
-        await ref.read(purchasesProvider(workspaceId).future),
-        currency,
-      );
+      final purchases = await ref.read(purchasesProvider(workspaceId).future);
+      return PaidOutPurchases.of(purchases, currency, supplierNames: await _supplierNames(ref));
     } on Object catch (e, st) {
       TraceLogger.instance.warn(
         'money',
@@ -116,6 +115,16 @@ class TillCard extends ConsumerWidget {
         stackTrace: st,
       );
       return const PaidOutPurchases.off();
+    }
+  }
+
+  /// #4632 -- the suppliers' names, how the cashier knows a purchase; none when they cannot be read (the reference stays).
+  Future<Map<String, String>> _supplierNames(WidgetRef ref) async {
+    try {
+      return {for (final s in await ref.read(suppliersProvider(workspaceId).future)) s.id: s.name};
+    } on Object catch (e, st) {
+      TraceLogger.instance.warn('money', 'the suppliers a paid-out names were not read', error: e, stackTrace: st);
+      return const {};
     }
   }
 
