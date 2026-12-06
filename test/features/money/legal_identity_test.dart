@@ -14,19 +14,21 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../helpers/demo_money.dart';
 import '../../helpers/installed_reference_shims.dart';
 import '../../helpers/mock_providers.dart';
 
 Future<FakeWorkspaceRepository> pumpIdentity(
   WidgetTester tester, {
   FakeWorkspaceRepository? workspace,
+  DemoMoney? money,
 }) async {
   workspace ??= FakeWorkspaceRepository.withWorkspace();
   await tester.binding.setSurfaceSize(const Size(800, 1600));
   addTearDown(() => tester.binding.setSurfaceSize(null));
   await tester.pumpWidget(
     ProviderScope(
-      overrides: standardTestOverrides(workspace: workspace),
+      overrides: standardTestOverrides(workspace: workspace, money: money),
       child: const DeskiloApp(),
     ),
   );
@@ -136,6 +138,24 @@ void main() {
 
     expect(find.byKey(const ValueKey('legal-identity-vat-warning')),
         findsOneWidget);
+  });
+
+  // #4658 -- a business whose only rate is switched off has no rate in force, and is warned as one without a rate.
+  testWidgets('a VAT-charging business whose only rate is switched off is '
+      'warned', (tester) async {
+    await pumpIdentity(
+      tester,
+      money: DemoMoney()
+        ..vatRates = const [
+          VatRate(id: 'v-old', label: 'Old standard', percent: 19.6, isDefault: true, active: false),
+        ],
+    );
+    await tester.tap(find.byKey(const ValueKey('legal-identity-regime')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('VAT-registered (charges VAT)').last);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('legal-identity-vat-warning')), findsOneWidget);
+    expect(find.textContaining('Old standard'), findsNothing);
   });
 
   testWidgets(
