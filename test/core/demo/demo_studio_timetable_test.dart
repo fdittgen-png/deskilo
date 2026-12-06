@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #3631 (studio S2) -- the Demo's timetable: Yoga is a class of the reference business, Inès gives it, and the timetable
-// places it twice a week in the studio, within her hours; the in-memory timetable starts from it.
+// places it twice a week in the studio, within her hours; the in-memory timetable starts from it. #3636 -- and once more on
+// the Tuesday of the week, for that date only.
 import 'package:deskilo/core/demo/data/demo_money.dart' show demoStudioClassId;
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/seed/demo_session_seed.dart';
@@ -32,7 +33,7 @@ void main() {
       (r) => r.id == 'demo-room-studio',
     );
     expect(ines.serviceIds, contains(demoStudioClassId));
-    expect(timetable, hasLength(2));
+    expect(timetable, hasLength(3));
     for (final e in timetable) {
       expect(e.serviceId, demoStudioClassId);
       expect(e.practitionerId, ines.id);
@@ -49,7 +50,7 @@ void main() {
         isTrue,
         reason: '${e.id} lies within one of her hours',
       );
-      expect(e.validFrom, DateTime(2026, 12));
+      expect(e.validFrom, e.validUntil ?? DateTime(2026, 12));
       expect(e.retired, isFalse);
     }
   });
@@ -65,9 +66,12 @@ void main() {
       final entries = await repo.entries('ws-1');
       expect(entries.map((e) => (e.weekday, e.startMinute)), [
         (2, 9 * 60 + 30),
+        (2, 11 * 60),
         (4, 18 * 60 + 30),
       ]);
       expect(await repo.entries('ws-2'), isEmpty);
+      final extra = entries[1];
+      expect((extra.validFrom, extra.validUntil), (DateTime(2026, 12), DateTime(2026, 12)), reason: 'the Tuesday of the week');
     },
   );
 }

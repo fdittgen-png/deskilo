@@ -50596,6 +50596,12 @@ abstract class AppLocalizations {
   /// **'Your session has ended. Sign in again, then retry.'**
   String get refusalSession;
 
+  /// #3636 a refusal of the timetable: a session copied into a day it was already copied into
+  ///
+  /// In en, this message translates to:
+  /// **'This class was already copied into that day.'**
+  String get refusalSessionAlreadyCopied;
+
   /// #3630 the refusal of the session model (1065): refusalSessionAppointmentCapacity
   ///
   /// In en, this message translates to:
@@ -56143,6 +56149,12 @@ abstract class AppLocalizations {
   /// #3636 the week planner at the desk: its draft and its publication
   ///
   /// In en, this message translates to:
+  /// **'Copied: {service}, {date} {time}'**
+  String sessionPlannerChangeCopied(String service, String date, String time);
+
+  /// #3636 the week planner at the desk: its draft and its publication
+  ///
+  /// In en, this message translates to:
   /// **'Changed: {service}, {day} {time}'**
   String sessionPlannerChangeEntry(String service, String day, String time);
 
@@ -56196,6 +56208,18 @@ abstract class AppLocalizations {
   /// #3636 the week planner at the desk: its draft and its publication
   ///
   /// In en, this message translates to:
+  /// **'{count, plural, one{{count} class copied into the draft} other{{count} classes copied into the draft}}'**
+  String sessionPlannerCopied(int count);
+
+  /// #3636 the week planner at the desk: its draft and its publication
+  ///
+  /// In en, this message translates to:
+  /// **'Copy last week'**
+  String get sessionPlannerCopyWeek;
+
+  /// #3636 the week planner at the desk: its draft and its publication
+  ///
+  /// In en, this message translates to:
   /// **'Discard the draft'**
   String get sessionPlannerDiscard;
 
@@ -56222,6 +56246,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'New class'**
   String get sessionPlannerNew;
+
+  /// #3636 the week planner at the desk: its draft and its publication
+  ///
+  /// In en, this message translates to:
+  /// **'Last week holds no class its timetable does not bring back.'**
+  String get sessionPlannerNothingToCopy;
 
   /// #3636 the week planner at the desk
   ///

@@ -31692,6 +31692,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your session has ended. Sign in again, then retry.';
 
   @override
+  String get refusalSessionAlreadyCopied =>
+      'This class was already copied into that day.';
+
+  @override
   String get refusalSessionAppointmentCapacity =>
       'An appointment is for one person.';
 
@@ -35189,6 +35193,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String sessionPlannerChangeCopied(String service, String date, String time) {
+    return 'Copied: $service, $date $time';
+  }
+
+  @override
   String sessionPlannerChangeEntry(String service, String day, String time) {
     return 'Changed: $service, $day $time';
   }
@@ -35231,6 +35240,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionPlannerConflictTitle => 'The draft was not published';
 
   @override
+  String sessionPlannerCopied(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count classes copied into the draft',
+      one: '$count class copied into the draft',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionPlannerCopyWeek => 'Copy last week';
+
+  @override
   String get sessionPlannerDiscard => 'Discard the draft';
 
   @override
@@ -35254,6 +35277,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sessionPlannerNew => 'New class';
+
+  @override
+  String get sessionPlannerNothingToCopy =>
+      'Last week holds no class its timetable does not bring back.';
 
   @override
   String get sessionPlannerOnline => 'Online';

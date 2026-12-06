@@ -31960,6 +31960,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'La sua sessione è scaduta. Acceda di nuovo, poi riprovi.';
 
   @override
+  String get refusalSessionAlreadyCopied =>
+      'Questa lezione è già stata copiata in quel giorno.';
+
+  @override
   String get refusalSessionAppointmentCapacity =>
       'Un appuntamento è per una sola persona.';
 
@@ -35495,6 +35499,11 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String sessionPlannerChangeCopied(String service, String date, String time) {
+    return 'Copiata: $service, $date $time';
+  }
+
+  @override
   String sessionPlannerChangeEntry(String service, String day, String time) {
     return 'Modificato: $service, $day $time';
   }
@@ -35537,6 +35546,20 @@ class AppLocalizationsIt extends AppLocalizations {
   String get sessionPlannerConflictTitle => 'La bozza non è stata pubblicata';
 
   @override
+  String sessionPlannerCopied(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lezioni copiate nella bozza',
+      one: '$count lezione copiata nella bozza',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionPlannerCopyWeek => 'Copia la settimana scorsa';
+
+  @override
   String get sessionPlannerDiscard => 'Scarta la bozza';
 
   @override
@@ -35560,6 +35583,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get sessionPlannerNew => 'Nuovo corso';
+
+  @override
+  String get sessionPlannerNothingToCopy =>
+      'La settimana scorsa non ha lezioni che il suo orario non riporti già.';
 
   @override
   String get sessionPlannerOnline => 'A distanza';

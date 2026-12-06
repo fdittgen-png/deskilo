@@ -31926,6 +31926,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Su sesión ha terminado. Vuelva a iniciar sesión e inténtelo de nuevo.';
 
   @override
+  String get refusalSessionAlreadyCopied =>
+      'Esta clase ya se copió en ese día.';
+
+  @override
   String get refusalSessionAppointmentCapacity =>
       'Una cita es para una sola persona.';
 
@@ -35454,6 +35458,11 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String sessionPlannerChangeCopied(String service, String date, String time) {
+    return 'Copiada: $service, $date $time';
+  }
+
+  @override
   String sessionPlannerChangeEntry(String service, String day, String time) {
     return 'Cambiado: $service, $day $time';
   }
@@ -35496,6 +35505,20 @@ class AppLocalizationsEs extends AppLocalizations {
   String get sessionPlannerConflictTitle => 'El borrador no se publicó';
 
   @override
+  String sessionPlannerCopied(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count clases copiadas en el borrador',
+      one: '$count clase copiada en el borrador',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionPlannerCopyWeek => 'Copiar la semana pasada';
+
+  @override
   String get sessionPlannerDiscard => 'Descartar el borrador';
 
   @override
@@ -35519,6 +35542,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sessionPlannerNew => 'Nueva clase';
+
+  @override
+  String get sessionPlannerNothingToCopy =>
+      'La semana pasada no tiene ninguna clase que su horario no repita ya.';
 
   @override
   String get sessionPlannerOnline => 'En línea';

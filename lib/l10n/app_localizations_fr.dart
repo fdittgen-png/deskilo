@@ -32055,6 +32055,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Votre session a expiré. Reconnectez-vous, puis réessayez.';
 
   @override
+  String get refusalSessionAlreadyCopied =>
+      'Ce cours a déjà été copié sur ce jour.';
+
+  @override
   String get refusalSessionAppointmentCapacity =>
       'Un rendez-vous est pour une seule personne.';
 
@@ -35604,6 +35608,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String sessionPlannerChangeCopied(String service, String date, String time) {
+    return 'Copié : $service, $date $time';
+  }
+
+  @override
   String sessionPlannerChangeEntry(String service, String day, String time) {
     return 'Modifié : $service, $day $time';
   }
@@ -35646,6 +35655,20 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sessionPlannerConflictTitle => 'Le brouillon n\'a pas été publié';
 
   @override
+  String sessionPlannerCopied(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cours copiés dans le brouillon',
+      one: '$count cours copié dans le brouillon',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionPlannerCopyWeek => 'Copier la semaine dernière';
+
+  @override
   String get sessionPlannerDiscard => 'Abandonner le brouillon';
 
   @override
@@ -35669,6 +35692,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get sessionPlannerNew => 'Nouveau cours';
+
+  @override
+  String get sessionPlannerNothingToCopy =>
+      'La semaine dernière n\'a aucun cours que son planning ne ramène déjà.';
 
   @override
   String get sessionPlannerOnline => 'En ligne';

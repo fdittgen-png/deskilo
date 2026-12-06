@@ -337,6 +337,10 @@
   "@refusalSessionClosedDay": {
     "description": "#3631 a refusal of the timetable: refusalSessionClosedDay"
   },
+  "refusalSessionAlreadyCopied": "This class was already copied into that day.",
+  "@refusalSessionAlreadyCopied": {
+    "description": "#3636 a refusal of the timetable: a session copied into a day it was already copied into"
+  },
   "refusalSessionBookingNotOpen": "Booking this session is not open yet: try again closer to the day.",
   "@refusalSessionBookingNotOpen": {
     "description": "#3632 a session booking refused"
@@ -948,5 +952,37 @@
   "sessionPlannerNew": "New class",
   "@sessionPlannerNew": {
     "description": "#3636 the week planner at the desk: its draft and its publication"
+  },
+  "sessionPlannerCopyWeek": "Copy last week",
+  "@sessionPlannerCopyWeek": {
+    "description": "#3636 the week planner at the desk: its draft and its publication"
+  },
+  "sessionPlannerCopied": "{count, plural, one{{count} class copied into the draft} other{{count} classes copied into the draft}}",
+  "@sessionPlannerCopied": {
+    "description": "#3636 the week planner at the desk: its draft and its publication",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionPlannerNothingToCopy": "Last week holds no class its timetable does not bring back.",
+  "@sessionPlannerNothingToCopy": {
+    "description": "#3636 the week planner at the desk: its draft and its publication"
+  },
+  "sessionPlannerChangeCopied": "Copied: {service}, {date} {time}",
+  "@sessionPlannerChangeCopied": {
+    "description": "#3636 the week planner at the desk: its draft and its publication",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
   }
 }

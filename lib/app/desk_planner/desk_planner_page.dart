@@ -248,7 +248,17 @@ class _Week extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Expanded(child: grid),
-        PlannerDraftPanel(workspaceId: workspaceId, draft: editing.draft, words: words),
+        PlannerDraftPanel(
+          workspaceId: workspaceId,
+          draft: editing.draft,
+          words: words,
+          copy: (
+            from: calendar.at(span.from.year, span.from.month, span.from.day - DateTime.daysPerWeek),
+            to: calendar.at(span.from.year, span.from.month, span.from.day),
+            entries: editing.entries.values.toList(),
+            wall: (dateOf: calendar.dateOf, minuteOf: _minuteOf),
+          ),
+        ),
       ],
     );
   }

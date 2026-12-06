@@ -74,6 +74,7 @@
   "refusalSessionSharedRoomPending": "Dieser Raum wird mit den buchbaren Plätzen geteilt: Er kann noch keine Sitzungen des Stundenplans aufnehmen.",
   "refusalSessionNotARecurrence": "Dieser Eintrag hat an diesem Tag keine Sitzung.",
   "refusalSessionClosedDay": "Das Unternehmen ist an diesem Tag geschlossen.",
+  "refusalSessionAlreadyCopied": "Dieser Kurs wurde bereits auf diesen Tag kopiert.",
   "refusalSessionBookingNotOpen": "Diese Sitzung kann noch nicht gebucht werden: versuchen Sie es näher am Termin.",
   "@refusalSessionBookingNotOpen": {
     "description": "#3632 a session booking refused"
@@ -381,5 +382,9 @@
   "sessionPlannerSessionTitle": "{service} am {date}",
   "sessionPlannerCancelDate": "Diesen Termin absagen",
   "sessionPlannerAddToDraft": "Zum Entwurf hinzufügen",
-  "sessionPlannerNew": "Neuer Kurs"
+  "sessionPlannerNew": "Neuer Kurs",
+  "sessionPlannerCopyWeek": "Letzte Woche kopieren",
+  "sessionPlannerCopied": "{count, plural, one{{count} Kurs in den Entwurf kopiert} other{{count} Kurse in den Entwurf kopiert}}",
+  "sessionPlannerNothingToCopy": "Die letzte Woche hat keinen Kurs, den ihr Stundenplan nicht ohnehin wiederbringt.",
+  "sessionPlannerChangeCopied": "Kopiert: {service}, {date} {time}"
 }
