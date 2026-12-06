@@ -29,6 +29,7 @@ import '../../../../l10n/dictionary_labels.dart';
 import '../../application/save_vat_rates.dart';
 import '../../domain/report_data_sample.dart';
 import '../../domain/vat_catalogue.dart';
+import '../../domain/vat_rates_in_force.dart';
 import '../../providers/money_providers.dart';
 
 class SetupVatStep extends ConsumerWidget {
@@ -51,7 +52,7 @@ class SetupVatStep extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) =>
       switch (ref.watch(vatRatesProvider)) {
         AsyncValue(hasValue: true, :final value) => SetupStepLayout(
-          form: _VatForm(step: this, rates: value ?? const []),
+          form: _VatForm(step: this, rates: (value ?? const []).inForce), // #4658 the rates in force
           preview: _VatPreview(
             percent: sampleVatPercentOf(vatRegime, value ?? const []),
             currencyCode: currencyCode,
