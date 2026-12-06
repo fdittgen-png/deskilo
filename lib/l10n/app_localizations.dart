@@ -11529,6 +11529,18 @@ abstract class AppLocalizations {
   /// **'{count, plural, =0{No half-days left} one{1 half-day left} other{{count} half-days left}}'**
   String carnetBalance(int count);
 
+  /// Title of the sheet, and the tooltip of the button, that corrects a carnet.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct the carnet'**
+  String get carnetEdit;
+
+  /// Note at the top of the carnet correction sheet: past sales keep what they were sold with.
+  ///
+  /// In en, this message translates to:
+  /// **'A carnet already sold keeps the half-days and the price it was sold with.'**
+  String get carnetEditNote;
+
   /// #1279 carnets: carnetHalfDays
   ///
   /// In en, this message translates to:

@@ -48,6 +48,21 @@ class SupabaseCreditRepository implements CreditRepository {
       .update({'active': active}).eq('id', productId);
 
   @override
+  Future<void> updateCreditProduct(
+    String productId, {
+    required String name,
+    required int halfDays,
+    required int priceCents,
+    int? validityMonths,
+  }) =>
+      _client.from('credit_products').update({
+        'name': name,
+        'half_days': halfDays,
+        'price_cents': priceCents,
+        'validity_months': validityMonths,
+      }).eq('id', productId);
+
+  @override
   Future<String> sellCredit(
       String workspaceId, String memberId, String productId) async {
     // #4674 — one request id per sale, drawn once: a retry after a lost answer gets the first carnet, not a second.
