@@ -49906,6 +49906,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'Benennen Sie eine kleine, freigegebene Auswahl an Produktbegriffen um. Alles Übrige behält die Formulierung des Produkts, und ein nicht umbenannter Begriff erscheint genau wie zuvor.';
 
   @override
+  String get wordingKindDefaultLabel => 'Begriff Ihrer Unternehmensart';
+
+  @override
   String get wordingLocale => 'Sprache';
 
   @override

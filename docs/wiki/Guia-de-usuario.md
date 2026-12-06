@@ -5003,7 +5003,7 @@ Usted quiere que la app use sus palabras: otro nombre para un asiento, para un e
 - La palabra del producto sigue visible debajo de la suya, de modo que ve lo que sustituye.
 - **Restablecer** quita su palabra en lugar de copiar la del producto. El término sigue entonces al producto cuando este cambia su redacción.
 - Los términos están agrupados según dónde aparecen: **Leyenda**, **El espacio**, **Navegación**, **Reserva**, y **Sesiones** cuando su negocio ofrece sesiones.
-- **Sesiones** reúne lo que usted ofrece y quién lo imparte. Su tipo de negocio aporta sus propias palabras: los profesionales de un estudio son profesores; una consulta da citas con terapeutas; un salón da citas con estilistas. Una palabra que usted escribe sustituye a la de su tipo de negocio.
+- **Sesiones** reúne lo que usted ofrece y quién lo imparte. Su tipo de negocio aporta sus propias palabras: los profesionales de un estudio son profesores; una consulta da citas con terapeutas; un salón da citas con estilistas. Una palabra que usted escribe sustituye a la de su tipo de negocio. Bajo cada palabra, **Palabra de su tipo de negocio** señala la de su tipo de negocio y **Palabra del producto** la del producto.
 
 **Véase también:** [Colores](#colores)
 

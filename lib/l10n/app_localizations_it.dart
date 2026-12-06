@@ -49811,6 +49811,9 @@ class AppLocalizationsIt extends AppLocalizations {
       'Rinomini un piccolo insieme approvato di parole del prodotto. Tutto il resto mantiene la formulazione del prodotto, e un termine non rinominato appare esattamente come prima.';
 
   @override
+  String get wordingKindDefaultLabel => 'Parola del suo tipo di attività';
+
+  @override
   String get wordingLocale => 'Lingua';
 
   @override

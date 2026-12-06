@@ -8156,6 +8156,7 @@ Map<String, _Getter> _part16() => {
   'visibilityPreviewNothing': (l) => l.visibilityPreviewNothing,
   'visibilityUnsupported': (l) => l.visibilityUnsupported,
   'visitGuestNote': (l) => l.visitGuestNote,
+  'wordingKindDefaultLabel': (l) => l.wordingKindDefaultLabel,
   'workspacePaperHelper': (l) => l.workspacePaperHelper,
   'workspaceXmlImportPreviewConfigurationSkipped': (l) => l.workspaceXmlImportPreviewConfigurationSkipped,
 };

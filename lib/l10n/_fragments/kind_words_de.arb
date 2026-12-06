@@ -8,5 +8,9 @@
   "lexiconWordTherapists": "Therapeuten",
   "lexiconWordStylist": "Friseur",
   "lexiconWordStylists": "Friseure",
-  "wordingSurfaceSessions": "Termine und Kurse"
+  "wordingSurfaceSessions": "Termine und Kurse",
+  "wordingKindDefaultLabel": "Begriff Ihrer Unternehmensart",
+  "@wordingKindDefaultLabel": {
+    "description": "#3641 the wording editor: the word the business kind gives a term, shown under it in place of the product's"
+  }
 }

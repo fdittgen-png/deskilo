@@ -64198,6 +64198,10 @@
   "@wordingIntro": {
     "description": "#1277 the wording editor: what it does"
   },
+  "wordingKindDefaultLabel": "Word of your kind of business",
+  "@wordingKindDefaultLabel": {
+    "description": "#3641 the wording editor: the word the business kind gives a term, shown under it in place of the product's"
+  },
   "wordingLocale": "Language",
   "@wordingLocale": {
     "description": "#1277 the wording editor: which language is being edited"

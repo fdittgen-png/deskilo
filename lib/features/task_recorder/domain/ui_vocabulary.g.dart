@@ -19116,6 +19116,7 @@ const Set<String> uiLabelKeys = {
   'wordingChangedOnly',
   'wordingDefaultLabel',
   'wordingIntro',
+  'wordingKindDefaultLabel',
   'wordingLocale',
   'wordingNone',
   'wordingReset',

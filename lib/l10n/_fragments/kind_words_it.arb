@@ -8,5 +8,9 @@
   "lexiconWordTherapists": "Terapeuti",
   "lexiconWordStylist": "Stilista",
   "lexiconWordStylists": "Stilisti",
-  "wordingSurfaceSessions": "Sessioni"
+  "wordingSurfaceSessions": "Sessioni",
+  "wordingKindDefaultLabel": "Parola del suo tipo di attività",
+  "@wordingKindDefaultLabel": {
+    "description": "#3641 the wording editor: the word the business kind gives a term, shown under it in place of the product's"
+  }
 }
