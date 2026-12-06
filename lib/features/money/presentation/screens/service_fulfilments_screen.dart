@@ -28,8 +28,6 @@ import '../../../../core/ui/kit/bottom_action_bar.dart';
 import '../../../../core/ui/kit/list_detail_scaffold.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/records_table.dart';
-import '../../../workspace/domain/workspace_permission.dart';
-import '../../../workspace/providers/workspace_providers.dart' show myPermissionsProvider;
 import '../../domain/billing_customer.dart';
 import '../../domain/service_fulfilment.dart';
 import '../../providers/billing_customer_providers.dart';
@@ -50,7 +48,7 @@ class ServiceFulfilmentsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final workspace = MoneyViewData.gates(ref).workspace;
-    final canIssue = ref.watch(myPermissionsProvider).contains(WorkspacePermission.issueInvoices);
+    final canIssue = MoneyViewData.mayIssueInvoices(ref);
     final add = canIssue && workspace != null ? () => _new(context, ref, workspace.id) : null;
     const addKey = ValueKey('engagement-new');
     // On a phone the worded main action has no room beside the title: it stands in the bar under the thumb.

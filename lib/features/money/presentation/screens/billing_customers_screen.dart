@@ -22,8 +22,6 @@ import '../../../../core/ui/kit/bottom_action_bar.dart';
 import '../../../../core/ui/kit/list_detail_scaffold.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/page_title.dart';
-import '../../../workspace/domain/workspace_permission.dart';
-import '../../../workspace/providers/workspace_providers.dart' show myPermissionsProvider;
 import '../../domain/billing_customer.dart';
 import '../../domain/billing_party_link.dart';
 import '../../providers/billing_customer_providers.dart';
@@ -65,9 +63,8 @@ class _BillingCustomersScreenState
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final workspace = MoneyViewData.gates(ref).workspace;
-    final held = ref.watch(myPermissionsProvider);
-    final canManage = held.contains(WorkspacePermission.manageBillingCustomers);
-    final canSetCapacity = held.contains(WorkspacePermission.issueInvoices);
+    final canManage = MoneyViewData.mayManageBillingCustomers(ref);
+    final canSetCapacity = MoneyViewData.mayIssueInvoices(ref);
     final customers = workspace == null
         ? null
         : ref.watch(billingCustomersProvider(workspace.id));

@@ -715,9 +715,7 @@
 
       "lib/features/money/presentation/standalone/standalone_line_form.dart": 1,
 
-      "lib/features/money/presentation/till_drawer/cash_entry_sheet.dart": 1,
 
-      "lib/features/money/presentation/till_drawer/drawer_inputs.dart": 1,
 
       "lib/features/money/presentation/widgets/account_card.dart": 1,
 
@@ -824,7 +822,6 @@
 
       "lib/features/money/presentation/standalone/standalone_line_form.dart": 1,
 
-      "lib/features/money/presentation/till_drawer/drawer_inputs.dart": 1,
 
       "lib/features/money/presentation/widgets/bill_view_cards.dart": 2,
 

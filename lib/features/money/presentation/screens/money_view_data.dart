@@ -135,6 +135,10 @@ class MoneyViewData {
   bool _holdsAny(Set<String> rights) => rights.any(permissionNames.contains);
 
   /// The permission names used by the purchase entry points.
+  /// #4643 -- the rights a money page asks, by their enum behind one door.
+  static bool mayIssueInvoices(WidgetRef ref) => ref.watch(mayIssueInvoicesProvider);
+  static bool mayManageBillingCustomers(WidgetRef ref) => ref.watch(mayManageBillingCustomersProvider);
+
   static Set<String> purchasePermissionNames(WidgetRef ref) => {
     for (final permission in ref.watch(myPermissionsProvider)) permission.wireName,
   };

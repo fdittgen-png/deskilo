@@ -8,6 +8,7 @@
 // name or a face.
 import 'dart:async';
 
+import 'package:flutter_riverpod/flutter_riverpod.dart' show Provider;
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/lifecycle/app_foreground.dart';
@@ -92,3 +93,8 @@ Future<String> accountMemberName(Ref ref, String userId) async {
 @riverpod
 bool mayIssueInvoices(Ref ref) =>
     ref.watch(myPermissionsProvider).contains(WorkspacePermission.issueInvoices);
+
+/// #4643 -- whether the person may manage the billing customers in the active workspace.
+final mayManageBillingCustomersProvider = Provider<bool>(
+  (ref) => ref.watch(myPermissionsProvider).contains(WorkspacePermission.manageBillingCustomers),
+);
