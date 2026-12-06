@@ -11352,6 +11352,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get engagementsNew => 'Nuovo servizio';
 
   @override
+  String get engagementsNoCustomer =>
+      'Ancora nessun cliente per un incarico: aggiungetene prima uno in Clienti fatturati.';
+
+  @override
   String get engagementsTitle => 'Servizi in corso';
 
   @override
@@ -46108,11 +46112,6 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String tillDrawerConsoleRevision(String revision) {
-    return 'Vendita aperta, modifica $revision';
-  }
-
-  @override
   String get tillDrawerConsoleTitle => 'Console del terminale';
 
   @override
@@ -46273,6 +46272,14 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get tillDrawerOpened => 'Il cassetto è aperto.';
+
+  @override
+  String get tillDrawerReasonsAsk =>
+      'Chi configura la cassa aggiunge i motivi.';
+
+  @override
+  String get tillDrawerReasonsNone =>
+      'Questa attività non ha ancora nessun motivo di questo tipo.';
 
   @override
   String get tillDrawerRefusalAboveLimit =>

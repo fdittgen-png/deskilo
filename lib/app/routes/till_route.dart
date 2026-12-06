@@ -107,6 +107,7 @@ class _TillDrawerRoute extends ConsumerWidget {
       canManage: manages,
       canCloseDay: held.contains(WorkspacePermission.viewFinances),
       showBoards: boards,
+      showConsole: boards, // #4627 the console reads what a till board rings up
       // #4368 -- the printer and the board are offered to open a till's drawer only where the business uses them
       drawerTransports: drawerTransportsOffered(
         printer: ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.counterReceiptPrinter),

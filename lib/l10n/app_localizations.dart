@@ -17913,6 +17913,12 @@ abstract class AppLocalizations {
   /// **'New engagement'**
   String get engagementsNew;
 
+  /// #4628 New engagement: no customer exists yet
+  ///
+  /// In en, this message translates to:
+  /// **'No customer to engage yet: add one in Billing customers first.'**
+  String get engagementsNoCustomer;
+
   /// service engagements (#4178)
   ///
   /// In en, this message translates to:
@@ -73115,12 +73121,6 @@ abstract class AppLocalizations {
   /// **'{quantity} × {label}'**
   String tillDrawerConsoleLine(String quantity, String label);
 
-  /// #4450 the terminal console of the till drawer: the open sale a terminal rings up; the revision is the draft's change counter, a reference
-  ///
-  /// In en, this message translates to:
-  /// **'Open sale, change {revision}'**
-  String tillDrawerConsoleRevision(String revision);
-
   /// #4450 the terminal console of the till drawer: the open sale a terminal rings up
   ///
   /// In en, this message translates to:
@@ -73396,6 +73396,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The drawer is open.'**
   String get tillDrawerOpened;
+
+  /// #4629 a drawer sheet: who adds the reasons, for whoever does not keep them
+  ///
+  /// In en, this message translates to:
+  /// **'Whoever sets up the till adds the reasons.'**
+  String get tillDrawerReasonsAsk;
+
+  /// #4629 a drawer sheet: no active reason of the kind asked
+  ///
+  /// In en, this message translates to:
+  /// **'This business keeps no reason of this kind yet.'**
+  String get tillDrawerReasonsNone;
 
   /// #4367 till sessions: the cash drawer
   ///

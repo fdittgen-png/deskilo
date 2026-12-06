@@ -20,6 +20,7 @@ import '../../domain/purchase.dart';
 import '../../domain/till_drawer.dart';
 import '../../domain/till_drawer_rules.dart';
 import 'cash_reason_text.dart';
+import 'cash_reasons_missing.dart';
 import 'drawer_text.dart';
 
 /// What the entry sheet is opened over: the session, the business's rules and reasons, and the purchases a paid-out may
@@ -125,18 +126,21 @@ class _EntryForm {
       const FormGap(),
       Text(_l10n.tillDrawerEntryReason, style: Theme.of(context).textTheme.titleSmall),
       const FormGap.small(),
-      AppChoiceChips<String>(
-        key: const ValueKey('drawer-entry-reasons'),
-        choices: [
-          for (final r in _offered())
-            AppChoice(value: r.code, key: ValueKey('drawer-entry-reason-${r.code}'), label: cashReasonLabel(_l10n, r)),
-        ],
-        selected: _reason,
-        onSelected: (r) {
-          _reason = r;
-          refresh();
-        },
-      ),
+      if (_offered().isEmpty)
+        const CashReasonsMissing(key: ValueKey('drawer-entry-reasons-none'))
+      else
+        AppChoiceChips<String>(
+          key: const ValueKey('drawer-entry-reasons'),
+          choices: [
+            for (final r in _offered())
+              AppChoice(value: r.code, key: ValueKey('drawer-entry-reason-${r.code}'), label: cashReasonLabel(_l10n, r)),
+          ],
+          selected: _reason,
+          onSelected: (r) {
+            _reason = r;
+            refresh();
+          },
+        ),
       // read under the sheet's own scope: the builder's context sits above it
       Builder(
         builder: (c) {

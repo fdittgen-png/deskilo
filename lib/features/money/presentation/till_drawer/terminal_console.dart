@@ -2,7 +2,9 @@
 //
 // #4450 -- the terminal console of the till drawer: what a till terminal is ringing up now. The business's newest open
 // draft is read again on a short beat, so a product chosen on the terminal appears here with the price, the tax and the
-// total the server gave it -- the same draft the terminal's receipt roll shows. Nothing is computed here.
+// total the server gave it -- the same draft the terminal's receipt roll shows. Nothing is computed here. #4627: a read
+// that failed is said on every beat until one succeeds; no read starts while one is in flight, while another page covers
+// the tills or while the app is not in front.
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -30,7 +32,17 @@ class _TerminalConsoleState extends ConsumerState<TerminalConsole> {
   @override
   void initState() {
     super.initState();
-    _beat = Timer.periodic(terminalConsoleBeat, (_) => ref.invalidate(counterOpenDraftProvider(widget.workspaceId)));
+    _beat = Timer.periodic(terminalConsoleBeat, (_) => _ask());
+  }
+
+  /// Reads the draft again, unless a read is in flight, the page is covered or the app is not in front.
+  void _ask() {
+    if (!mounted) return;
+    final covered = !(ModalRoute.of(context)?.isCurrent ?? true);
+    final state = WidgetsBinding.instance.lifecycleState;
+    final hidden = state != null && state != AppLifecycleState.resumed;
+    if (covered || hidden || ref.read(counterOpenDraftProvider(widget.workspaceId)).isLoading) return;
+    ref.invalidate(counterOpenDraftProvider(widget.workspaceId));
   }
 
   @override
@@ -62,7 +74,8 @@ class _TerminalConsoleState extends ConsumerState<TerminalConsole> {
               ],
             ),
             const SizedBox(height: AppSpacing.sm),
-            if (draft.hasError && !draft.isLoading)
+            // the last read failed: said on every beat, never the older sale nor "no sale"
+            if (draft.hasError)
               ReadFailureBanner(
                 key: const ValueKey('terminal-console-problem'),
                 error: draft.error!,
@@ -94,7 +107,6 @@ class _Draft extends StatelessWidget {
       key: ValueKey('terminal-console-draft-${draft.id}'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(l10n.tillDrawerConsoleRevision('${draft.revision}'), style: theme.textTheme.bodySmall),
         const Divider(),
         for (final line in draft.lines)
           Padding(

@@ -12,6 +12,7 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/i18n/money_format.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/loading_view.dart';
 import '../../../events/domain/workspace_event.dart';
 import '../../../events/providers/event_providers.dart';
 import '../../../workspace/domain/member.dart';
@@ -97,6 +98,10 @@ class MoneyViewData {
     ..invalidate(myLedgerProvider)
     ..invalidate(eventsProvider)
     ..invalidate(myPaymentIntentsProvider);
+
+  /// #4628 — what a page shows while its business is not read: the progress, or the failure with Try again; never a
+  /// blank page.
+  static Widget workspaceStandIn(WidgetRef ref) => readsStandIn(ref, [currentWorkspaceProvider]) ?? const LoadingView();
 
   /// #2577 — only the gates, for a page that shows doors and no statement:
   /// nothing of the month is read.

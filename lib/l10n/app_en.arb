@@ -14836,6 +14836,10 @@
   "@engagementsNew": {
     "description": "service engagements (#4178)"
   },
+  "engagementsNoCustomer": "No customer to engage yet: add one in Billing customers first.",
+  "@engagementsNoCustomer": {
+    "description": "#4628 New engagement: no customer exists yet"
+  },
   "engagementsTitle": "Service engagements",
   "@engagementsTitle": {
     "description": "service engagements (#4178)"
@@ -59414,15 +59418,6 @@
       }
     }
   },
-  "tillDrawerConsoleRevision": "Open sale, change {revision}",
-  "@tillDrawerConsoleRevision": {
-    "description": "#4450 the terminal console of the till drawer: the open sale a terminal rings up; the revision is the draft's change counter, a reference",
-    "placeholders": {
-      "revision": {
-        "type": "String"
-      }
-    }
-  },
   "tillDrawerConsoleTitle": "Terminal console",
   "@tillDrawerConsoleTitle": {
     "description": "#4450 the terminal console of the till drawer: the open sale a terminal rings up"
@@ -59631,6 +59626,14 @@
   "tillDrawerOpened": "The drawer is open.",
   "@tillDrawerOpened": {
     "description": "#4368 the Open drawer key"
+  },
+  "tillDrawerReasonsAsk": "Whoever sets up the till adds the reasons.",
+  "@tillDrawerReasonsAsk": {
+    "description": "#4629 a drawer sheet: who adds the reasons, for whoever does not keep them"
+  },
+  "tillDrawerReasonsNone": "This business keeps no reason of this kind yet.",
+  "@tillDrawerReasonsNone": {
+    "description": "#4629 a drawer sheet: no active reason of the kind asked"
   },
   "tillDrawerRefusalAboveLimit": "A paid-out this large is recorded by someone who may record outgoing payments.",
   "@tillDrawerRefusalAboveLimit": {

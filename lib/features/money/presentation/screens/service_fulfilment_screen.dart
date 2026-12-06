@@ -22,7 +22,6 @@ import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/page_back_button.dart';
 import '../../../../core/ui/kit/page_title.dart';
-import '../../../../core/ui/loading_view.dart';
 import '../../domain/service_fulfilment.dart';
 import '../../providers/billing_customer_providers.dart';
 import '../../providers/service_fulfilment_providers.dart';
@@ -107,7 +106,7 @@ class _State extends ConsumerState<ServiceFulfilmentScreen> {
         ),
       },
       body: workspace == null
-          ? const LoadingView()
+          ? MoneyViewData.workspaceStandIn(ref)
           : AsyncReadBody(
               value: ref.watch(serviceFulfilmentProvider((workspaceId: workspace.id, fulfilmentId: widget.fulfilmentId))),
               refusal: (error) => error is FulfilmentRefusal

@@ -6,6 +6,7 @@
 // reads a customer's record but has no door to change it, and a list that could
 // not be read is not an empty one.
 import 'package:deskilo/core/demo/data/fake_billing_customers.dart';
+import 'package:deskilo/core/ui/async_read_body.dart' show ReadFailureBanner;
 import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/presentation/screens/billing_customers_screen.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
@@ -200,5 +201,21 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('read-failure')), findsNothing);
     expect(find.text(_en.billingCustomersEmpty), findsOneWidget);
+  });
+
+  // #4628 -- a business that is not read is said with Try again, never a blank page under the bar
+  testWidgets('the customers of a business that is not read show the failure, not a blank page', (tester) async {
+    await pumpApp(
+      tester,
+      const BillingCustomersScreen(),
+      overrides: [
+        ...standardTestOverrides(),
+        currentWorkspaceProvider.overrideWith((ref) async => throw StateError('no business')),
+      ],
+    );
+    for (var i = 0; i < 6; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(find.byType(ReadFailureBanner), findsOneWidget);
   });
 }
