@@ -8,6 +8,7 @@ import 'package:meta/meta.dart' show visibleForTesting;
 import '../../devices/device_board.dart';
 import '../../devices/device_code.dart';
 import '../../settings/setting_defaults.g.dart';
+import '../seed/demo_space_seed.dart' show DemoSpace;
 import 'demo_stock_registry.dart';
 
 /// #4455 -- how long ago the seeded front board took the payment it keeps.
@@ -19,8 +20,11 @@ const Duration _contactAge = Duration(minutes: 2);
 /// #4472 -- the Demo's price tag: a second board at the front counter, showing the gift basket.
 const _priceTagBoardId = 'demo-board-tag';
 
-/// #4473 -- the Demo's seat display: a third board, waiting for its place on the plan.
+/// #4473 -- the Demo's seat display: a third board, showing the studio's second seat.
 const _seatBoardId = 'demo-board-seat';
+
+/// The place the Demo's seat display shows, as the plan names it (the Demo's data, like its item names).
+const _seatPlaceName = 'First floor › Studio › Team desk › S2';
 
 /// The QR code the Demo's till board shows (the tests scan it).
 @visibleForTesting
@@ -80,7 +84,7 @@ class DemoTillBoards implements TillBoardPort {
     tagItemName: 'Gift basket',
   );
 
-  /// #4473 -- a seat display not yet bound to a place: the owner picks one on the Demo's plan.
+  /// #4473 -- a seat display bound to the studio's second seat; the owner may move it to another place on the plan.
   void _seedSeat() => _boards[_seatBoardId] = TillBoard(
     id: _seatBoardId,
     tillId: 'demo-till-front',
@@ -92,6 +96,7 @@ class DemoTillBoards implements TillBoardPort {
     status: TillBoardStatus.paired,
     lastSeen: _now().subtract(_contactAge),
     purpose: TillBoardPurpose.seatDisplay,
+    place: TillBoardPlace(kind: 'seat', id: DemoSpace.studioSeats.last, label: _seatPlaceName),
   );
 
   @override

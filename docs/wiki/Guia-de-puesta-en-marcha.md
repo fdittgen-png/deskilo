@@ -89,7 +89,8 @@ Quiere que la aplicación se ajuste a su negocio antes de configurar nada. El pr
 - Nada cambia hasta **Guardar**. Elegir un tipo más tarde vuelve a proponer y nunca cambia nada en silencio.
 - **Espacio de coworking** no propone nada: el espacio se queda como estaba.
 - Una función aún no revisada como estable solo se activa si la marca; si no, actívela más tarde en **Funciones**.
-- La reserva de clases y citas no forma parte de esta versión. Hoy un negocio sin plazas obtiene sus servicios con precios, facturas, pago en línea, mensajes y su página pública.
+- Hoy un negocio sin plazas obtiene sus servicios con precios, facturas, pago en línea, mensajes y su página pública.
+- Con **Clases y citas**, los miembros reservan las clases del horario ([Clases](Guia-de-usuario#clases)); la reserva de una cita suelta no forma parte de esta versión. Con **Bonos de sesiones**, la caja vende bonos, pruebas y sesiones sueltas ([Bonos y membresías](Guia-de-usuario#bonos-y-membresías)); venderlos en factura o pagarlos en línea no forma parte de esta versión.
 
 **Véase también:** [¿Qué tipo de negocio es? (Guía de usuario)](Guia-de-usuario#qué-tipo-de-negocio-es) · [Activar o desactivar procesos enteros](Guia-de-usuario#activar-o-desactivar-procesos-enteros)
 

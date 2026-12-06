@@ -89,7 +89,8 @@ Vous voulez que l’application corresponde à votre activité avant de configur
 - Rien ne change avant **Enregistrer**. Choisir un genre plus tard propose de nouveau et ne change jamais rien en silence.
 - **Espace de coworking** ne propose rien : l’espace garde tout comme avant.
 - Une fonction pas encore revue comme stable n’est activée que si vous la cochez ; sinon, activez-la plus tard dans **Fonctions**.
-- La réservation de cours et de rendez-vous ne fait pas partie de cette version. Aujourd’hui, une activité sans places reçoit ses prestations avec leurs prix, les factures, le paiement en ligne, les messages et sa page publique.
+- Aujourd’hui, une activité sans places reçoit ses prestations avec leurs prix, les factures, le paiement en ligne, les messages et sa page publique.
+- Avec **Cours et rendez-vous**, les membres réservent les cours de l’emploi du temps ([Cours](Guide-utilisateur#cours)) ; la réservation d’un rendez-vous seul ne fait pas partie de cette version. Avec **Cartes de séances**, la caisse vend les cartes, les essais et les séances uniques ([Cartes et abonnements](Guide-utilisateur#cartes-et-abonnements)) ; les vendre sur facture ou les payer en ligne ne fait pas partie de cette version.
 
 **Voir aussi :** [Quel genre d’activité est-ce ? (Guide utilisateur)](Guide-utilisateur#quel-genre-dactivité-est-ce) · [Activer et désactiver des fonctions](Guide-utilisateur#activer-ou-désactiver-des-processus-entiers)
 
