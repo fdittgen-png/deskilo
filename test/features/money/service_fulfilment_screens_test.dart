@@ -538,6 +538,26 @@ void main() {
     expect(find.byType(ReadFailureBanner), findsOneWidget);
   });
 
+  // #4634 -- a choice the form needs shows its problem under it
+  testWidgets('saved without a customer, the customer field says what is missing', (tester) async {
+    final s = await _open(tester, const Size(1440, 900), '/money/engagements', seeded: false);
+    await _tap(tester, 'engagement-new');
+    await tester.enterText(find.byKey(const ValueKey('engagement-direct-description')), 'Workshop');
+    await _tap(tester, 'engagement-direct-save');
+
+    InputDecorator customer() => tester.widget<InputDecorator>(
+      find.descendant(of: find.byKey(const ValueKey('engagement-direct-customer')), matching: find.byType(InputDecorator)),
+    );
+    expect(customer().decoration.errorText, _en.quoteChooseCustomer);
+    expect(await s.repo.fulfilments(s.workspaceId), isEmpty, reason: 'nothing is sent');
+
+    await tester.tap(find.byKey(const ValueKey('engagement-direct-customer')));
+    await _settle(tester);
+    await tester.tap(find.text('Atelier Lumi').last);
+    await _settle(tester);
+    expect(customer().decoration.errorText, isNull, reason: 'a chosen customer clears it');
+  });
+
   // #4635 -- the request identity follows what the form asks
   group('after an answer that never came', () {
     testWidgets('the same content saved again is the one engagement it made', (tester) async {

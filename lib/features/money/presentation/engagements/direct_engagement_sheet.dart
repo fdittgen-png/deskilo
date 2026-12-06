@@ -75,6 +75,7 @@ Future<bool> showDirectEngagementSheet(
       builder: (context, refresh) => [
         AppDropdownField<String>(
           key: const ValueKey('engagement-direct-customer'),
+          fieldKey: 'customer',
           label: l10n.invoicingColCustomer,
           hint: l10n.quoteChooseCustomer,
           value: customer,
