@@ -46,7 +46,8 @@ import '../../features/stock/providers/workspace_units_providers.dart';
 import '../../features/workspace/domain/member.dart';
 import '../../features/workspace/domain/workspace_permission.dart';
 import '../../features/workspace/providers/kpi_providers.dart';
-import '../../features/workspace/providers/settings_providers.dart' show activeSettingsFromWorkspace, currentSettingsProvider;
+import '../../features/workspace/providers/settings_providers.dart'
+    show activeSettingsFromWorkspace, currentSettingsProvider;
 import '../../features/workspace/providers/workspace_fields_providers.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
 import '../../features/workspace/providers/workspace_roles_providers.dart';
