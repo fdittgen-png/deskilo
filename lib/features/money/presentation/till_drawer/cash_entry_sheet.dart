@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
+import '../../../../core/ids/request_id.dart' show SameIntent;
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/dropdown_field.dart';
@@ -20,7 +21,6 @@ import '../../domain/till_drawer.dart';
 import '../../domain/till_drawer_rules.dart';
 import 'cash_reason_text.dart';
 import 'cash_reasons_missing.dart';
-import 'drawer_inputs.dart';
 import 'drawer_text.dart';
 
 /// What the entry sheet is opened over: the session, the business's rules and reasons, and the purchases a paid-out may

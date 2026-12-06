@@ -3,8 +3,9 @@
 // #4178 (F4) -- commit a direct engagement: the customer, what is ordered and
 // how much of it, before any invoice exists. Nothing is invoiced or paid by it.
 // The quantity is read exactly, in the reader's number format; a mistake is
-// shown under its field and nothing is sent. One request identity per attempt:
-// a retry after a lost answer reuses it, so the server answers it once.
+// shown under its field and nothing is sent. #4635 -- the request identity
+// follows what is asked: the same content after a lost answer is the same
+// request, so the server answers it once; corrected content is a new request.
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -32,7 +33,7 @@ Future<bool> showDirectEngagementSheet(
   final locale = Localizations.localeOf(context).toLanguageTag();
   String? customer;
   var unit = '';
-  String? requestId;
+  var intent = SameIntent();
   var committed = false;
   return showAppFormSheet(
     context,
@@ -49,25 +50,26 @@ Future<bool> showDirectEngagementSheet(
       },
       onSubmit: () async {
         final quantity = exactQuantityFromInput(fields['quantity'].text, locale: locale).value!;
+        final input = DirectEngagementInput(
+          subjectId: customer!,
+          description: fields['description'].text.trim(),
+          quantity: quantity.text,
+          unit: unit,
+        );
         final outcome = await commands.openDirect(
           workspaceId,
-          requestId: requestId ??= newRequestId(),
-          input: DirectEngagementInput(
-            subjectId: customer!,
-            description: fields['description'].text.trim(),
-            quantity: quantity.text,
-            unit: unit,
-          ),
+          requestId: intent.idFor([input.subjectId, input.description, input.quantity, input.unit].join('\u001f')),
+          input: input,
         );
         switch (outcome) {
           case CommandDone():
             committed = true;
             return null;
           case CommandRefused(refusal: Refusal(cause: final FulfilmentRefusal refusal)):
-            requestId = null; // a refusal wrote nothing: the next try is a new request
+            intent = SameIntent(); // a refusal wrote nothing: the next try is a new request
             return engagementRefusalText(l10n, refusal);
           case _:
-            return l10n.engagementUnreached; // the same request identity is kept
+            return l10n.engagementUnreached; // the same content keeps its request identity
         }
       },
       builder: (context, refresh) => [
