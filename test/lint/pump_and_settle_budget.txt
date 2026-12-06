@@ -57,6 +57,7 @@
 # review {"path":"test/app/shell/nav_levels_renderings_test.dart","before":0,"after":14,"invariant":"#4622 the second levels of the menu through the app in its three renderings: each settle waits for the drawer, the sidebar or the rail flyout to open, a group or a level to expand, or a Tab move to land","cost":"seven tests of about 1 s each locally; each settle is one opening or expanding animation"}
 # review {"path":"test/app/shell/shell_drawer_test.dart","before":25,"after":26,"invariant":"#4622 the books group opens as a second level: the settle waits for its expansion where a fixed one-second pump stood","cost":"one settle in place of a fixed 1 s pump: no slower"}
 # review {"path":"test/features/money/legal_identity_test.dart","before":29,"after":31,"invariant":"the legal form is picked from a dropdown: the menu opens and closes with an animation before the capital is typed","cost":"two settles of a dropdown menu, under 100 ms each"}
+# review {"path":"test/features/money/legal_identity_test.dart","before":31,"after":33,"invariant":"a business whose only rate is switched off is warned: the regime dropdown opens and closes with an animation before the warning is read","cost":"two settles of a dropdown menu, under 100 ms each"}
 19 test/app/desk_members/members_desk_test.dart
 11 test/app/entry_intents_flow_test.dart
 27 test/app/shell/desk_routes_test.dart
@@ -132,7 +133,7 @@
 15 test/features/money/invoicing_list_detail_test.dart
 13 test/features/money/invoicing_navigation_ux_test.dart
 17 test/features/money/invoicing_wizard_test.dart
-31 test/features/money/legal_identity_test.dart
+33 test/features/money/legal_identity_test.dart
 13 test/features/money/member_tax_certificates_test.dart
 40 test/features/money/money_screen_test.dart
 44 test/features/money/my_finances_selection_test.dart
