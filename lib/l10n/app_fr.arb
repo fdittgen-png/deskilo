@@ -21262,7 +21262,7 @@
   "sessionRosterCheckIn": "Pointer",
   "sessionRosterCheckedIn": "{person} est pointé(e).",
   "sessionRosterClosedNote": "Les présences de cette séance sont closes : plus personne ne peut être pointé ni marqué.",
-  "sessionRosterCounts": "{attended} présents · {booked} inscrits sur {capacity}",
+  "sessionRosterCounts": "{attended, plural, one{{attended} présent} other{{attended} présents}} · {booked, plural, one{{booked} inscrit} other{{booked} inscrits}} sur {capacity, plural, one{{capacity} place} other{{capacity} places}}",
   "sessionRosterDidNotCome": "N'est pas venu",
   "sessionRosterFailed": "Cela n'a pas fonctionné. Rien n'a été modifié.",
   "sessionRosterLost": "La réponse n'est pas arrivée. Renvoyer est sans risque : personne n'est pointé deux fois.",

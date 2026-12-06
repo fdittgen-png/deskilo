@@ -46489,7 +46489,7 @@
   "@sessionRosterClosedNote": {
     "description": "#3635 the roster: the attendance of the session is closed"
   },
-  "sessionRosterCounts": "{attended} here · {booked} of {capacity} booked",
+  "sessionRosterCounts": "{attended, plural, one{{attended} here} other{{attended} here}} · {booked, plural, one{{booked} booked} other{{booked} booked}} of {capacity, plural, one{{capacity} place} other{{capacity} places}}",
   "@sessionRosterCounts": {
     "description": "#3635 the roster: how many came and are booked in a session",
     "placeholders": {

@@ -161,13 +161,10 @@ import 'package:deskilo/features/reservations/domain/reservation_repository.dart
 import 'package:deskilo/features/reservations/providers/default_period_controller.dart';
 import 'package:deskilo/features/reservations/providers/place_feedback_providers.dart';
 import 'package:deskilo/features/reservations/providers/reservation_providers.dart';
-import 'package:deskilo/features/sessions/data/in_memory_session_roster.dart';
 import 'package:deskilo/features/sessions/domain/session_products.dart';
 import 'package:deskilo/features/sessions/domain/session_resources.dart';
-import 'package:deskilo/features/sessions/domain/session_roster.dart';
 import 'package:deskilo/features/sessions/domain/session_timetable.dart';
 import 'package:deskilo/features/sessions/providers/session_providers.dart';
-import 'package:deskilo/features/sessions/providers/session_roster_providers.dart';
 import 'package:deskilo/features/task_recorder/providers/recorder_providers.dart';
 import 'package:deskilo/features/visits/providers/visits_providers.dart';
 import 'package:deskilo/features/workspace/application/creation_intent.dart';

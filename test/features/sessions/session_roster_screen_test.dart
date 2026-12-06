@@ -11,7 +11,6 @@ import 'package:deskilo/core/l10n/lexicon.dart';
 import 'package:deskilo/core/navigation/routes.dart';
 import 'package:deskilo/features/sessions/data/in_memory_session_roster.dart';
 import 'package:deskilo/features/sessions/domain/session_roster.dart';
-import 'package:deskilo/features/sessions/providers/session_roster_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/providers/my_business_kind_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
@@ -61,11 +60,10 @@ Future<InMemorySessionRoster> _pump(
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
-        ...standardTestOverrides(),
+        ...standardTestOverrides(sessionRoster: roster),
         enabledFeaturesSyncProvider.overrideWithValue(
           WorkspaceFeature.values.toSet(),
         ),
-        sessionRosterPortProvider.overrideWithValue(roster),
         if (kind != null)
           myBusinessKindsProvider.overrideWith((ref) async {
             final workspace = await ref.watch(currentWorkspaceProvider.future);
@@ -107,7 +105,7 @@ void main() {
       (tester) async {
         await _pump(tester, size: size);
         expect(_key('roster-session-$_yoga'), findsOneWidget);
-        expect(find.textContaining('1 here · 3 of 12 booked'), findsOneWidget);
+        expect(find.textContaining('1 here · 3 booked of 12 places'), findsOneWidget);
         expect(
           _key('roster-session-demo-roster-session-barre'),
           findsNothing,

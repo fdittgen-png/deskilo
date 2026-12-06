@@ -21262,7 +21262,7 @@
   "sessionRosterCheckIn": "Einchecken",
   "sessionRosterCheckedIn": "{person} ist eingecheckt.",
   "sessionRosterClosedNote": "Die Anwesenheit dieser Sitzung ist abgeschlossen: niemand kann mehr eingecheckt oder markiert werden.",
-  "sessionRosterCounts": "{attended} da · {booked} von {capacity} gebucht",
+  "sessionRosterCounts": "{attended, plural, one{{attended} da} other{{attended} da}} · {booked, plural, one{{booked} gebucht} other{{booked} gebucht}} von {capacity, plural, one{{capacity} Platz} other{{capacity} Plätzen}}",
   "sessionRosterDidNotCome": "Nicht erschienen",
   "sessionRosterFailed": "Das hat nicht funktioniert. Es wurde nichts geändert.",
   "sessionRosterLost": "Die Antwort ist nicht angekommen. Erneut senden ist sicher: niemand wird doppelt eingecheckt.",

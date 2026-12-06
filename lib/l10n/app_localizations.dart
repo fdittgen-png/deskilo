@@ -56760,7 +56760,7 @@ abstract class AppLocalizations {
   /// #3635 the roster: how many came and are booked in a session
   ///
   /// In en, this message translates to:
-  /// **'{attended} here · {booked} of {capacity} booked'**
+  /// **'{attended, plural, one{{attended} here} other{{attended} here}} · {booked, plural, one{{booked} booked} other{{booked} booked}} of {capacity, plural, one{{capacity} place} other{{capacity} places}}'**
   String sessionRosterCounts(int attended, int booked, int capacity);
 
   /// #3635 the roster: mark a person as not come

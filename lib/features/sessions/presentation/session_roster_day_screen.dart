@@ -13,6 +13,7 @@ import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/navigation/routes.dart';
 import '../../../core/theme/app_spacing.dart';
+import '../../../core/time/calendar_days.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/ui/adaptive/page_measures.dart';
 import '../../../core/ui/async_read_body.dart';
@@ -46,7 +47,7 @@ class _SessionRosterDayScreenState
     final today = ref.watch(businessDateOfProvider)(
       ref.watch(clockProvider).now(),
     );
-    final day = DateTime(today.year, today.month, today.day + _offset);
+    final day = addCalendarDays(today, _offset);
     return Scaffold(
       appBar: AppBar(
         title: PageTitle(l10n.sessionRosterTitle),

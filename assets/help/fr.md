@@ -4528,7 +4528,7 @@ Vos cartes, cours d'essai, séances à l'unité et abonnements dans l'entreprise
 
 ### Liste d'appel
 
-**Public :** Administrateur·rice · Propriétaire
+**Public:** Administrateur·rice · Propriétaire
 
 Les personnes inscrites à un cours, qui est venu et qui ne l'est pas : pointez-les à leur arrivée.
 

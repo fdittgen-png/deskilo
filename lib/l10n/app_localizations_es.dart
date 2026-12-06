@@ -35893,7 +35893,25 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String sessionRosterCounts(int attended, int booked, int capacity) {
-    return '$attended presentes · $booked de $capacity reservadas';
+    String _temp0 = intl.Intl.pluralLogic(
+      attended,
+      locale: localeName,
+      other: '$attended presentes',
+      one: '$attended presente',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      booked,
+      locale: localeName,
+      other: '$booked reservadas',
+      one: '$booked reservada',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      capacity,
+      locale: localeName,
+      other: '$capacity plazas',
+      one: '$capacity plaza',
+    );
+    return '$_temp0 · $_temp1 de $_temp2';
   }
 
   @override

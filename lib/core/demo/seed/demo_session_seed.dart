@@ -3,9 +3,12 @@
 // #3630 (studio S1) -- the rooms and the practitioners the Demo's reference business starts with: two rooms of two kinds and
 // a retired one, and two practitioners, one of whom agreed to be shown on the public page. Nobody here is a real person.
 // #3631 (studio S2) -- its class, Yoga, and the timetable that gives it twice a week within Inès's hours.
-import '../../../features/sessions/domain/session_roster.dart';
 import '../../../features/sessions/providers/session_providers.dart';
 import '../data/demo_money.dart';
+
+/// The Demo roster's class started this long ago; its first person arrived this much before it.
+const _rosterUnderWay = Duration(minutes: 30);
+const _rosterArrivedEarly = Duration(minutes: 5);
 
 /// The rooms of the reference business.
 const demoSessionRooms = <String, List<SessionRoom>>{
@@ -151,11 +154,11 @@ Map<String, bool> demoSessionSetupEvidence(String workspaceId, DateTime today) =
     capacity: capacity,
     places: places,
   );
-  final under = minute.subtract(const Duration(minutes: 30));
+  final under = minute.subtract(_rosterUnderWay);
   return (
     sessions: [
       session('yoga', 'Yoga flow', 'Inès Morel', under, 12, [
-        place('camille', 'Camille Roux', RosterPlaceState.attended, at: under.subtract(const Duration(minutes: 5))),
+        place('camille', 'Camille Roux', RosterPlaceState.attended, at: under.subtract(_rosterArrivedEarly)),
         place('hugo', 'Hugo Lambert', RosterPlaceState.noShow),
         place('jade', 'Jade Perrin', RosterPlaceState.booked),
       ]),

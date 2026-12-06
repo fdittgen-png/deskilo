@@ -6,6 +6,9 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:meta/meta.dart';
 
+/// The longest span a day list covers, as the server allows (session_my_day_v1).
+const Duration rosterDaySpan = Duration(days: 14);
+
 /// The state of one place of a session (1098). [unknown] answers a state this app does not know.
 enum RosterPlaceState {
   booked('booked'),

@@ -29,6 +29,10 @@ import 'lint_sources.dart';
 /// `function` re-created after being patched, each verified by hand.
 /// Recorded as `function@recreating-migration`.
 const _reviewed = {
+  // #3635/1098 restates has_permission_raw (and member_permission_raw) from the LIVE dev body (pg_get_functiondef at
+  // schema 1092, the snapshot of 1055's text): the body is carried verbatim, every earlier patch with it; it only adds
+  // viewRoster and checkInSessions to the admin defaults; probed on dev with pgTAP 474, 51 and 698, rolled back.
+  'has_permission_raw@1098',
   // #3641/1090 restates workspace_setup_status from the LIVE dev body (pg_get_functiondef at schema 1085): its logic md5,
   // comments and whitespace aside, equals the snapshot's (3da40716…), so every earlier patch is carried; it adds the five
   // session detectors and codes the refusal DKN01 (sentence kept); probed on dev with pgTAP 691, rolled back.

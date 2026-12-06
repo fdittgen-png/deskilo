@@ -54,7 +54,7 @@ class InMemorySessionRoster implements SessionRosterPort {
     required DateTime to,
     bool mine = true,
   }) async {
-    if (to.difference(from) > const Duration(days: 14)) {
+    if (to.difference(from) > rosterDaySpan) {
       throw _refused(DkCode.dko14, SessionRosterRefusal.span.wire);
     }
     return [

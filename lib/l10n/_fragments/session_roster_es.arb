@@ -18,7 +18,7 @@
   "sessionRosterPreviousDay": "Día anterior",
   "sessionRosterNextDay": "Día siguiente",
   "sessionRosterNone": "No hay clases este día.",
-  "sessionRosterCounts": "{attended} presentes · {booked} de {capacity} reservadas",
+  "sessionRosterCounts": "{attended, plural, one{{attended} presente} other{{attended} presentes}} · {booked, plural, one{{booked} reservada} other{{booked} reservadas}} de {capacity, plural, one{{capacity} plaza} other{{capacity} plazas}}",
   "sessionRosterPeopleNone": "Todavía no hay nadie reservado en esta sesión.",
   "sessionRosterStateBooked": "Reservado",
   "sessionRosterStateHeld": "Plaza reservada",

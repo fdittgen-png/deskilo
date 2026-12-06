@@ -21262,7 +21262,7 @@
   "sessionRosterCheckIn": "Registrar llegada",
   "sessionRosterCheckedIn": "{person} está registrado/a.",
   "sessionRosterClosedNote": "La asistencia de esta sesión está cerrada: ya no se puede registrar ni marcar a nadie.",
-  "sessionRosterCounts": "{attended} presentes · {booked} de {capacity} reservadas",
+  "sessionRosterCounts": "{attended, plural, one{{attended} presente} other{{attended} presentes}} · {booked, plural, one{{booked} reservada} other{{booked} reservadas}} de {capacity, plural, one{{capacity} plaza} other{{capacity} plazas}}",
   "sessionRosterDidNotCome": "No vino",
   "sessionRosterFailed": "No ha funcionado. No se ha cambiado nada.",
   "sessionRosterLost": "La respuesta no llegó. Volver a enviarla es seguro: nadie se registra dos veces.",
