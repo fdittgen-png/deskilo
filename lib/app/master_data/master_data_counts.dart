@@ -11,6 +11,7 @@ import '../../core/devices/connected_boards_provider.dart';
 import '../../features/money/providers/accounting_export_profile_providers.dart';
 import '../../features/money/providers/bank_statement_providers.dart';
 import '../../features/money/providers/billing_customer_providers.dart';
+import '../../features/money/providers/credit_providers.dart' show creditProductsProvider;
 import '../../features/money/providers/expense_category_providers.dart';
 import '../../features/money/providers/money_providers.dart';
 import '../../features/money/providers/payment_term_profile_providers.dart';
@@ -57,5 +58,8 @@ ProviderBase<AsyncValue<List<Object?>>> masterDataSource(
   MasterDataKind.sessionPractitioners => sessionPractitionersProvider(workspaceId),
   MasterDataKind.sessionTimetable => sessionTimetableProvider(workspaceId),
   MasterDataKind.sessionProducts => sessionProductsProvider(workspaceId),
+  MasterDataKind.dayPackages => allPackagesProvider, // #4653
+  MasterDataKind.carnets => creditProductsProvider,
+  MasterDataKind.feeBands => feeBandsProvider,
   MasterDataKind.sites => sitesProvider,
 };

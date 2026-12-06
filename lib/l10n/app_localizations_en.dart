@@ -5619,6 +5619,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get billingFeeBands => 'Fee bands';
 
   @override
+  String get billingLevelRange => 'A percentage from 1 to 100.';
+
+  @override
   String get billingLevelValue => 'Level (1–100)';
 
   @override
@@ -5631,7 +5634,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get billingPackageDays => 'Days';
 
   @override
+  String get billingPackageDaysInvalid => 'A whole number of days, at least 1.';
+
+  @override
+  String get billingPackageEdit => 'Correct the package';
+
+  @override
+  String get billingPackageEditNote =>
+      'A package already bought keeps the name, the days and the price it was bought at.';
+
+  @override
   String get billingPackageName => 'Name';
+
+  @override
+  String get billingPackageNotSaved => 'The package was not saved. Try again.';
 
   @override
   String billingPackageSummary(int days, String price) {
@@ -5671,6 +5687,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get billingSaved => 'Saved.';
+
+  @override
+  String get billingShowSwitchedOff => 'Show the switched-off ones';
 
   @override
   String get billingSubscriptionAuto => 'Issue automatically';
@@ -7364,7 +7383,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get carnetHalfDays => 'Half-days';
 
   @override
+  String get carnetHalfDaysRange => 'From 1 to 500 half-days.';
+
+  @override
   String get carnetName => 'Name';
+
+  @override
+  String get carnetNotSaved => 'The carnet was not saved. Try again.';
 
   @override
   String get carnetSell => 'Sell a carnet';
@@ -7385,6 +7410,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get carnetValidity => 'Valid for (months, empty = never expires)';
+
+  @override
+  String get carnetValidityInvalid =>
+      'A whole number of months, or nothing for no end.';
 
   @override
   String get carnetsEmpty => 'No carnet yet.';
@@ -22755,6 +22784,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The DATEV consultant and client numbers and the account structure, kept once for each issuer instead of typed on every export.';
 
   @override
+  String get masterDataCarnetsDesc =>
+      'Bundles of half-days a member buys and spends on bookings.';
+
+  @override
   String masterDataCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -22774,8 +22807,16 @@ class AppLocalizationsEn extends AppLocalizations {
       'The places the business keeps personal data in, with their purpose and the retention policy they follow.';
 
   @override
+  String get masterDataDayPackagesDesc =>
+      'Days a member buys at once, at their own price.';
+
+  @override
   String get masterDataExpenseCategoriesDesc =>
       'The categories an expense or a receipt is filed under: your own list, in your own words.';
+
+  @override
+  String get masterDataFeeBandsDesc =>
+      'What a subscription costs at each share of the month.';
 
   @override
   String get masterDataGroupCatalogue => 'Catalogue';

@@ -140,5 +140,41 @@
         "type": "int"
       }
     }
+  },
+  "billingLevelRange": "Un porcentaje de 1 a 100.",
+  "@billingLevelRange": {
+    "description": "Pricing page, under the new subscription level field: the value typed is not a percentage the page accepts."
+  },
+  "billingPackageDaysInvalid": "Un número entero de días, al menos 1.",
+  "@billingPackageDaysInvalid": {
+    "description": "Pricing page, under a day package's number of days: what was typed is not a whole number of at least one."
+  },
+  "billingPackageEdit": "Corregir el paquete",
+  "@billingPackageEdit": {
+    "description": "Title of the sheet that corrects a day package's name, days and price."
+  },
+  "billingPackageEditNote": "Un paquete ya comprado conserva el nombre, los días y el precio con que se compró.",
+  "@billingPackageEditNote": {
+    "description": "Note at the top of the package correction sheet: past purchases keep what they were bought at."
+  },
+  "billingShowSwitchedOff": "Mostrar los desactivados",
+  "@billingShowSwitchedOff": {
+    "description": "Switch under a list of packages or carnets that also shows the ones switched off."
+  },
+  "masterDataDayPackagesDesc": "Días que un miembro compra de una vez, a su propio precio.",
+  "@masterDataDayPackagesDesc": {
+    "description": "Line under the Day packages card on the Master data page: what a day package is."
+  },
+  "masterDataCarnetsDesc": "Lotes de medias jornadas que un miembro compra y gasta en reservas.",
+  "@masterDataCarnetsDesc": {
+    "description": "Line under the Carnets card on the Master data page: what a carnet is."
+  },
+  "masterDataFeeBandsDesc": "Lo que cuesta una suscripción en cada parte del mes.",
+  "@masterDataFeeBandsDesc": {
+    "description": "Line under the Fee bands card on the Master data page: what the fee bands set."
+  },
+  "billingPackageNotSaved": "El paquete no se guardó. Inténtelo de nuevo.",
+  "@billingPackageNotSaved": {
+    "description": "Said when saving it failed: what was not saved, and to try again."
   }
 }

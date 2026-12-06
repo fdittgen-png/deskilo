@@ -74,6 +74,15 @@ enum MasterDataKind {
     Icons.confirmation_number_outlined,
     [WorkspaceFeature.sessionPasses],
   ),
+  // #4653 -- what the business sells on its pricing page: day packages, carnets and the fee bands of its tariff
+  dayPackages(MasterDataGroup.catalogue, Routes.billing, Icons.inventory_2_outlined, [WorkspaceFeature.moneyTab]),
+  carnets(
+    MasterDataGroup.catalogue,
+    Routes.billing,
+    Icons.confirmation_number_outlined,
+    [WorkspaceFeature.moneyTab, WorkspaceFeature.placeBooking, WorkspaceFeature.carnets],
+  ),
+  feeBands(MasterDataGroup.catalogue, Routes.billing, Icons.stacked_bar_chart_outlined, [WorkspaceFeature.moneyTab]),
   places(
     MasterDataGroup.placesAndStock,
     Routes.stockPlaces,
@@ -240,6 +249,9 @@ enum MasterDataKind {
     sessionPractitioners => l10n.sessionPractitionersTitle,
     sessionTimetable => l10n.sessionTimetableTitle,
     sessionProducts => l10n.sessionProductsTitle,
+    dayPackages => l10n.billingPackages,
+    carnets => l10n.carnetsTitle,
+    feeBands => l10n.billingFeeBands,
     sites => l10n.featureMultiSite,
   };
 
@@ -270,6 +282,9 @@ enum MasterDataKind {
     sessionPractitioners => l10n.masterDataSessionPractitionersDesc,
     sessionTimetable => l10n.masterDataSessionTimetableDesc,
     sessionProducts => l10n.masterDataSessionProductsDesc,
+    dayPackages => l10n.masterDataDayPackagesDesc,
+    carnets => l10n.masterDataCarnetsDesc,
+    feeBands => l10n.masterDataFeeBandsDesc,
     sites => l10n.masterDataSitesDesc,
   };
 
