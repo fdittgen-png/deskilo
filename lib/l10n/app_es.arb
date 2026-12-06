@@ -21367,6 +21367,7 @@
   "sessionRosterCameAt": "Presente a las {time}",
   "sessionRosterCheckIn": "Registrar llegada",
   "sessionRosterCheckedIn": "{person} está registrado/a.",
+  "sessionRosterChooseOne": "Elija una sesión de la lista para ver quién ha reservado y quién ha venido.",
   "sessionRosterClosedNote": "La asistencia de esta sesión está cerrada: ya no se puede registrar ni marcar a nadie.",
   "sessionRosterCounts": "{attended, plural, one{{attended} presente} other{{attended} presentes}} · {booked, plural, one{{booked} reservada} other{{booked} reservadas}} de {capacity, plural, one{{capacity} plaza} other{{capacity} plazas}}",
   "sessionRosterDidNotCome": "No vino",

@@ -44,5 +44,6 @@
   "refusalSessionRosterBadgeUnknown": "Ce badge n'est pas reconnu.",
   "refusalSessionRosterNoBooking": "Aucune place n'est réservée dans une séance ouverte en ce moment.",
   "refusalSessionRosterSpan": "Cette période est trop longue : choisissez-en une plus courte.",
-  "refusalSessionRosterRefused": "La liste d'appel l'a refusé. Rien n'a été modifié."
+  "refusalSessionRosterRefused": "La liste d'appel l'a refusé. Rien n'a été modifié.",
+  "sessionRosterChooseOne": "Choisissez une séance dans la liste pour voir qui a réservé et qui est venu."
 }

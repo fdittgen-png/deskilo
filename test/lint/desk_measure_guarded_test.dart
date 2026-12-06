@@ -36,7 +36,7 @@ const _notGuardedYet = <String, String>{
   '/opening-days': '#3631 the closure days of the availability page on their own: opening_days_screen_test renders them at phone and desk widths',
   '/sessions/timetable': '#3631 a list by day and a sheet: its widget tests render it at phone and desk widths; joins the guards with the sessions guard (S7)',
   '/sessions/book': '#3632 a list of classes: session_booking_screen_test renders it at phone and desk widths; joins the guards with the sessions guard (S2)',
-  '/sessions/roster': '#3635 a day list: session_roster_screen_test renders it at phone and tablet widths',
+  '/sessions/roster': '#4691 the day\'s list beside a session\'s people: session_roster_screen_test renders it at phone width and at 1024, 1440 and 1920; joins the guards with the sessions guard',
   '/sessions/roster/:sessionId': '#3635 a list of people with their actions: session_roster_screen_test renders it at phone and tablet widths',
   '/sessions/held': '#3633 a list: session_holdings_screen_test renders it at desk width and on a phone; joins the guards with the sessions guard (S2)',
   '/money/accounting-export-profiles': '#4532 a list and a sheet: its widget tests render it at phone and desk widths',

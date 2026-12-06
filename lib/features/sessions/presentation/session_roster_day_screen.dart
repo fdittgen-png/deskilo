@@ -2,6 +2,7 @@
 //
 // #3635 (studio S6) -- Roster: the sessions of a day with how many came and how many are booked, mine or all of them
 // (the server answers all only to those who may see every practitioner's). A tap opens the session's people.
+// #4691 -- a person who gives no class opens on all of them; at the desk the chosen session's people stand beside the list.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -24,6 +25,7 @@ import '../../workspace/providers/workspace_providers.dart'
     show currentWorkspaceProvider;
 import '../domain/session_roster.dart';
 import '../providers/session_roster_providers.dart';
+import 'session_roster_screen.dart' show SessionRosterView;
 
 class SessionRosterDayScreen extends ConsumerStatefulWidget {
   const SessionRosterDayScreen({super.key});
@@ -37,17 +39,25 @@ class _SessionRosterDayScreenState
     extends ConsumerState<SessionRosterDayScreen> {
   /// Days away from today: the picker moves it forward and back.
   int _offset = 0;
-  bool _mine = true;
+
+  /// The scope the person chose; until then, theirs when they give classes, all of them when they give none.
+  bool? _mine;
+
+  /// At the desk, the session whose people stand beside the day's list.
+  String? _selected;
+
+  void _moveDay(int by) => setState(() {
+    _offset += by;
+    _selected = null;
+  });
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final format = appFormatOf(context);
     final workspaceId = ref.watch(currentWorkspaceProvider).value?.id;
     final today = ref.watch(businessDateOfProvider)(
       ref.watch(clockProvider).now(),
     );
-    final day = addCalendarDays(today, _offset);
     return Scaffold(
       appBar: AppBar(
         title: PageTitle(l10n.sessionRosterTitle),
@@ -57,69 +67,175 @@ class _SessionRosterDayScreenState
       ),
       body: workspaceId == null
           ? const SizedBox.shrink()
-          : SingleChildScrollView(
-              padding: AppSpacing.gutterAll,
-              child: Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: kFormColumnWidth),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Row(
-                        children: [
-                          IconButton(
-                            key: const ValueKey('roster-previous-day'),
-                            tooltip: l10n.sessionRosterPreviousDay,
-                            icon: const Icon(Icons.chevron_left),
-                            onPressed: () => setState(() => _offset--),
-                          ),
-                          Expanded(
-                            child: Text(
-                              format.datesAndTime(DateShape.weekdayDate, day),
-                              key: const ValueKey('roster-day'),
-                              textAlign: TextAlign.center,
-                              style: Theme.of(context).textTheme.titleMedium,
-                            ),
-                          ),
-                          IconButton(
-                            key: const ValueKey('roster-next-day'),
-                            tooltip: l10n.sessionRosterNextDay,
-                            icon: const Icon(Icons.chevron_right),
-                            onPressed: () => setState(() => _offset++),
-                          ),
-                        ],
-                      ),
-                      const FormGap(),
-                      SegmentedButton<bool>(
-                        key: const ValueKey('roster-scope'),
-                        showSelectedIcon: false,
-                        segments: [
-                          ButtonSegment(
-                            value: true,
-                            label: Text(
-                              l10n.sessionRosterMine,
-                              key: const ValueKey('roster-scope-mine'),
-                            ),
-                          ),
-                          ButtonSegment(
-                            value: false,
-                            label: Text(
-                              l10n.sessionRosterAll,
-                              key: const ValueKey('roster-scope-all'),
-                            ),
-                          ),
-                        ],
-                        selected: {_mine},
-                        onSelectionChanged: (s) =>
-                            setState(() => _mine = s.first),
-                      ),
-                      const FormGap(),
-                      _Day(workspaceId: workspaceId, day: day, mine: _mine),
-                    ],
-                  ),
+          : AsyncReadBody<bool>(
+              value: ref.watch(
+                rosterTeachesProvider((workspaceId: workspaceId, today: today)),
+              ),
+              onRetry: () => ref.invalidate(
+                rosterTeachesProvider((workspaceId: workspaceId, today: today)),
+              ),
+              data: (teaches) => LayoutBuilder(
+                builder: (context, box) => _layout(
+                  workspaceId: workspaceId,
+                  day: addCalendarDays(today, _offset),
+                  teaches: teaches,
+                  beside: box.maxWidth >= _besideFrom,
                 ),
               ),
             ),
+    );
+  }
+
+  /// #4691 -- below the desk a column, the session's people a page of their own; at the desk the day's classes as a
+  /// list beside the chosen one's people, the day switcher above the list.
+  Widget _layout({
+    required String workspaceId,
+    required DateTime day,
+    required bool teaches,
+    required bool beside,
+  }) {
+    final mine = teaches && (_mine ?? true);
+    final list = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _DaySwitcher(day: day, onMove: _moveDay),
+        // "Mine" is offered to someone who gives classes: to anyone else it is always empty.
+        if (teaches) ...[
+          const FormGap(),
+          _ScopeChoice(
+            mine: mine,
+            onChanged: (value) => setState(() {
+              _mine = value;
+              _selected = null;
+            }),
+          ),
+        ],
+        const FormGap(),
+        _Day(
+          workspaceId: workspaceId,
+          day: day,
+          mine: mine,
+          selected: beside ? _selected : null,
+          onOpen: beside ? (id) => setState(() => _selected = id) : null,
+        ),
+      ],
+    );
+    if (!beside) {
+      return SingleChildScrollView(
+        padding: AppSpacing.gutterAll,
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: kFormColumnWidth),
+            child: list,
+          ),
+        ),
+      );
+    }
+    final selected = _selected;
+    return Padding(
+      padding: AppSpacing.gutterAll,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SizedBox(
+            width: _listWidth,
+            child: SingleChildScrollView(child: list),
+          ),
+          const VerticalDivider(width: AppSpacing.xl),
+          Expanded(
+            child: SingleChildScrollView(
+              key: const ValueKey('roster-beside'),
+              child: selected == null
+                  ? Text(
+                      context.l10n.sessionRosterChooseOne,
+                      key: const ValueKey('roster-choose-one'),
+                    )
+                  : SessionRosterView(
+                      key: ValueKey('roster-beside-$selected'),
+                      workspaceId: workspaceId,
+                      sessionId: selected,
+                    ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// From this width the day's list and one session's people stand side by side.
+const double _besideFrom = 840;
+
+/// The day's list beside the people.
+const double _listWidth = 400;
+
+class _DaySwitcher extends StatelessWidget {
+  const _DaySwitcher({required this.day, required this.onMove});
+
+  final DateTime day;
+  final ValueChanged<int> onMove;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Row(
+      children: [
+        IconButton(
+          key: const ValueKey('roster-previous-day'),
+          tooltip: l10n.sessionRosterPreviousDay,
+          icon: const Icon(Icons.chevron_left),
+          onPressed: () => onMove(-1),
+        ),
+        Expanded(
+          child: Text(
+            // #4691 -- a business date: the day alone, never a midnight time.
+            appFormatOf(context).dates(DateShape.weekdayDate).format(day),
+            key: const ValueKey('roster-day'),
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+        ),
+        IconButton(
+          key: const ValueKey('roster-next-day'),
+          tooltip: l10n.sessionRosterNextDay,
+          icon: const Icon(Icons.chevron_right),
+          onPressed: () => onMove(1),
+        ),
+      ],
+    );
+  }
+}
+
+class _ScopeChoice extends StatelessWidget {
+  const _ScopeChoice({required this.mine, required this.onChanged});
+
+  final bool mine;
+  final ValueChanged<bool> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return SegmentedButton<bool>(
+      key: const ValueKey('roster-scope'),
+      showSelectedIcon: false,
+      segments: [
+        ButtonSegment(
+          value: true,
+          label: Text(
+            l10n.sessionRosterMine,
+            key: const ValueKey('roster-scope-mine'),
+          ),
+        ),
+        ButtonSegment(
+          value: false,
+          label: Text(
+            l10n.sessionRosterAll,
+            key: const ValueKey('roster-scope-all'),
+          ),
+        ),
+      ],
+      selected: {mine},
+      onSelectionChanged: (s) => onChanged(s.first),
     );
   }
 }
@@ -129,11 +245,17 @@ class _Day extends ConsumerWidget {
     required this.workspaceId,
     required this.day,
     required this.mine,
+    this.selected,
+    this.onOpen,
   });
 
   final String workspaceId;
   final DateTime day;
   final bool mine;
+
+  /// At the desk: the session shown beside the list, and how a tap chooses one (else a tap opens its page).
+  final String? selected;
+  final ValueChanged<String>? onOpen;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -147,16 +269,29 @@ class _Day extends ConsumerWidget {
               key: const ValueKey('roster-none'),
             )
           : Column(
-              children: [for (final s in sessions) _SessionTile(session: s)],
+              children: [
+                for (final s in sessions)
+                  _SessionTile(
+                    session: s,
+                    selected: s.id == selected,
+                    onOpen: onOpen,
+                  ),
+              ],
             ),
     );
   }
 }
 
 class _SessionTile extends StatelessWidget {
-  const _SessionTile({required this.session});
+  const _SessionTile({
+    required this.session,
+    required this.selected,
+    required this.onOpen,
+  });
 
   final RosterDaySession session;
+  final bool selected;
+  final ValueChanged<String>? onOpen;
 
   @override
   Widget build(BuildContext context) {
@@ -175,8 +310,12 @@ class _SessionTile extends StatelessWidget {
         '${l10n.sessionRosterCounts(session.attended, session.booked, session.capacity)}',
       ),
       isThreeLine: true,
-      trailing: const Icon(Icons.chevron_right),
-      onTap: () => context.push(Routes.sessionRosterOf(session.id)),
+      selected: selected,
+      trailing: onOpen == null ? const Icon(Icons.chevron_right) : null,
+      onTap: () => switch (onOpen) {
+        final open? => open(session.id),
+        null => context.push(Routes.sessionRosterOf(session.id)),
+      },
     );
   }
 }

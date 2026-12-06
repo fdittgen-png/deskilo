@@ -3,6 +3,8 @@
 // #3635 (studio S6) -- Roster: the day's sessions (mine, then all), a session's people with their state, a check-in that
 // changes the row, a person marked as not come and brought back, the attendance closed said and offering nothing, the
 // refusal said in words, the word for the people following the business kind, and both pages fit a phone and a tablet.
+// #4691 -- the day said without a time, someone who gives no class opened on all of them, and at the desk the day's list
+// beside the chosen session's people, a check-in one click in that pane.
 import 'dart:async';
 
 import 'package:deskilo/app/app.dart';
@@ -22,7 +24,10 @@ import 'package:go_router/go_router.dart';
 import '../../helpers/mock_providers.dart';
 
 const _yoga = 'demo-roster-session-yoga';
+const _barre = 'demo-roster-session-barre';
 const _phone = Size(390, 844);
+
+DateTime _yogaStart(List<SessionRoster> sessions) => sessions.firstWhere((s) => s.sessionId == _yoga).startsAt;
 const _tablet = Size(1024, 1366);
 
 Future<InMemorySessionRoster> _pump(
@@ -31,6 +36,7 @@ Future<InMemorySessionRoster> _pump(
   String route = Routes.sessionRoster,
   bool closed = false,
   String? kind,
+  Set<String>? mine,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -51,10 +57,24 @@ Future<InMemorySessionRoster> _pump(
             capacity: s.capacity,
             places: s.places,
           )
+        else if (s.sessionId == _barre)
+          // #4691 -- the day is the business's (Paris): two hours after the yoga keeps the barre on the same business
+          // day whatever the zone of the machine running the test.
+          SessionRoster(
+            sessionId: s.sessionId,
+            startsAt: _yogaStart(seed.sessions).add(const Duration(hours: 2)),
+            endsAt: _yogaStart(seed.sessions).add(const Duration(hours: 3)),
+            state: s.state,
+            service: s.service,
+            practitioner: s.practitioner,
+            room: s.room,
+            capacity: s.capacity,
+            places: s.places,
+          )
         else
           s,
     ],
-    mine: seed.mine,
+    mine: mine ?? seed.mine,
     now: () => kTestNow,
   );
   await tester.pumpWidget(
@@ -135,6 +155,39 @@ void main() {
         expect(tester.takeException(), isNull);
       },
     );
+  }
+
+  testWidgets('#4691: the day is said as a date, never with a midnight time', (tester) async {
+    await _pump(tester);
+    expect(_text(tester, 'roster-day'), isNot(matches(RegExp(r'\d:\d\d'))));
+  });
+
+  testWidgets('#4691: someone who gives no class opens on all of them, and is not offered "Mine"', (tester) async {
+    await _pump(tester, mine: const {});
+    expect(_key('roster-scope'), findsNothing);
+    expect(_key('roster-none'), findsNothing);
+    expect(_key('roster-session-$_yoga'), findsOneWidget);
+    expect(_key('roster-session-demo-roster-session-barre'), findsOneWidget);
+  });
+
+  for (final width in const [1024.0, 1440.0, 1920.0]) {
+    testWidgets('#4691 at ${width.toInt()}: the day\'s list beside the chosen session\'s people, a check-in one click', (
+      tester,
+    ) async {
+      await _pump(tester, size: Size(width, 900));
+      expect(_key('roster-choose-one'), findsOneWidget);
+      final listRight = tester.getTopRight(_key('roster-session-$_yoga')).dx;
+      await tester.tap(_key('roster-session-$_yoga'));
+      await tester.pumpAndSettle();
+      expect(_key('roster-beside-$_yoga'), findsOneWidget, reason: 'the people stand beside the list, no page is pushed');
+      expect(_key('roster-previous-day'), findsOneWidget, reason: 'the day switcher stays above the list');
+      final place = _key('roster-place-demo-roster-booking-jade');
+      expect(tester.getTopLeft(place).dx, greaterThan(listRight));
+      await tester.tap(_key('roster-checkin-demo-roster-booking-jade'));
+      await tester.pumpAndSettle();
+      expect(_text(tester, 'roster-state-demo-roster-booking-jade'), matches(RegExp(r'Came at \d\d:\d\d')));
+      expect(tester.takeException(), isNull);
+    });
   }
 
   testWidgets(

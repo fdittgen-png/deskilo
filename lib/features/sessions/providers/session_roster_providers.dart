@@ -4,6 +4,7 @@
 // of one session. The Demo overrides the port.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/time/workspace_time.dart';
 import '../../workspace/providers/operation_context_providers.dart'
     show selectedWorkspaceClientProvider;
 import '../application/session_roster_commands.dart';
@@ -30,10 +31,25 @@ final rosterDayProvider = FutureProvider.autoDispose
           .watch(sessionRosterPortProvider)
           .day(
             key.workspaceId,
-            from: key.day,
-            to: DateTime(key.day.year, key.day.month, key.day.day + 1),
+            // #4691 -- the business's own day, from its midnight to the next.
+            from: WorkspaceTime.at(key.day.year, key.day.month, key.day.day),
+            to: WorkspaceTime.at(key.day.year, key.day.month, key.day.day + 1),
             mine: key.mine,
           ),
+    );
+
+/// #4691 -- whether the caller gives classes of their own: any of theirs from six days before [today] (a business date)
+/// to a week after it, inside the fortnight the server answers. Someone who gives none opens the roster on all of them.
+final rosterTeachesProvider = FutureProvider.autoDispose
+    .family<bool, ({String workspaceId, DateTime today})>(
+      (ref, key) async => (await ref
+              .watch(sessionRosterPortProvider)
+              .day(
+                key.workspaceId,
+                from: WorkspaceTime.at(key.today.year, key.today.month, key.today.day - 6),
+                to: WorkspaceTime.at(key.today.year, key.today.month, key.today.day + 7),
+              ))
+          .isNotEmpty,
     );
 
 /// The people of one session.

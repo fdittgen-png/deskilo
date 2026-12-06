@@ -53,7 +53,7 @@ class SessionRosterScreen extends ConsumerWidget {
               child: Center(
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: kFormColumnWidth),
-                  child: _Roster(
+                  child: SessionRosterView(
                     workspaceId: workspaceId,
                     sessionId: sessionId,
                   ),
@@ -64,8 +64,13 @@ class SessionRosterScreen extends ConsumerWidget {
   }
 }
 
-class _Roster extends ConsumerWidget {
-  const _Roster({required this.workspaceId, required this.sessionId});
+/// One session's people and what staff do with them: the page's body, and the pane beside the day's classes at the desk.
+class SessionRosterView extends ConsumerWidget {
+  const SessionRosterView({
+    required this.workspaceId,
+    required this.sessionId,
+    super.key,
+  });
 
   final String workspaceId;
   final String sessionId;
@@ -109,7 +114,8 @@ class _Places extends ConsumerWidget {
           style: theme.textTheme.titleLarge,
         ),
         Text(
-          '${format.datesAndTime(DateShape.weekdayDate, roster.startsAt)} · '
+          // #4691 -- the day once, then the times: the start is not said twice.
+          '${format.dates(DateShape.weekdayDate).format(format.wall(roster.startsAt))} · '
           '${format.time(roster.startsAt)}–${format.time(roster.endsAt)}\n'
           '${where.where((w) => w.isNotEmpty).join(' · ')}',
         ),
