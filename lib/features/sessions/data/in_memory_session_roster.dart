@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #3635 (studio S6) -- the rosters in memory, for the Demo and the tests: the state rules of 1098 (check in from booked,
+// #3635 (studio S6) -- the rosters in memory, for the Demo and the tests: the state rules of 1097 (check in from booked,
 // held or no-show; mark not come; bring a no-show back to booked; nothing once the session is completed; nobody is marked
 // absent before the start; the same request answering the same), without the server's windows, which are settings.
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;

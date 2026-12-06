@@ -2,7 +2,7 @@
 //
 // #3635 (studio S6) -- checking people in and marking who did not come, with recovery after a lost answer: one request id
 // per intent (this booking, this action), kept until the server has answered. A dropped connection leaves it held, so the
-// next tap resends the same id and gets the first answer (1098 replays it) instead of acting twice. An answer or a refusal
+// next tap resends the same id and gets the first answer (1097 replays it) instead of acting twice. An answer or a refusal
 // ends the intent; the next tap is a new one.
 import '../../../core/ids/request_id.dart';
 import '../../../core/trace/trace_logger.dart';

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #3635 (studio S6) -- why the server refused a roster or a check-in (DKO14, 1098): the reason its detail names, decoded
+// #3635 (studio S6) -- why the server refused a roster or a check-in (DKO14, 1097): the reason its detail names, decoded
 // once. Pure: the detail may be a JSON text or a map; an unknown reason is named, never thrown.
 library;
 

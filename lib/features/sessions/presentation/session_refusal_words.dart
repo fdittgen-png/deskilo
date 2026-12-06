@@ -38,7 +38,7 @@ String? _sessionWords(AppLocalizations l10n, String code, String? details) => sw
   DkCode.dko09 => l10n.refusalSessionCancelUnknown,
   DkCode.dko10 => l10n.refusalSessionRequestReused,
   DkCode.dko11 => l10n.refusalSessionSubscriptionMoved,
-  // #3635 (1098): a roster, a check-in or an attendance mark refused, the reason naming why
+  // #3635 (1097): a roster, a check-in or an attendance mark refused, the reason naming why
   DkCode.dko14 => _rosterWords(l10n, details),
   _ => null,
 };
@@ -56,7 +56,7 @@ String _bookingWords(AppLocalizations l10n, String? details) => switch (SessionR
   SessionBookingRefusal.notBookable => l10n.refusalSessionBookingNotBookable,
 };
 
-/// A roster command refused (1098): the reason the detail names.
+/// A roster command refused (1097): the reason the detail names.
 String _rosterWords(AppLocalizations l10n, String? details) => switch (SessionRosterRefusal.ofDetails(details)) {
   SessionRosterRefusal.unknown => l10n.refusalSessionRosterUnknown,
   SessionRosterRefusal.closed => l10n.refusalSessionRosterClosed,

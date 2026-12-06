@@ -507,4 +507,4 @@ $function$;
 revoke execute on function public.lexicon_allowed_keys() from public, anon;
 grant  execute on function public.lexicon_allowed_keys() to authenticated;
 
-select public.set_deskilo_schema_version(1098);
+select public.set_deskilo_schema_version(1097);

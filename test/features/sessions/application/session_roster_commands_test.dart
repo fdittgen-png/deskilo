@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #3635 -- the state rules of a roster (in memory, as 1098 keeps them) and the recovery after a lost answer: the same tap
+// #3635 -- the state rules of a roster (in memory, as 1097 keeps them) and the recovery after a lost answer: the same tap
 // is sent again with the same request id and the first answer comes back; an answer or a refusal ends the intent.
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/seed/demo_session_seed.dart';

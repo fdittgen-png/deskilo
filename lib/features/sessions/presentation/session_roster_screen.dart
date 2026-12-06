@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #3635 (studio S6) -- one session's people: who is booked, who came, and the three things staff do: check a person in,
-// mark them as not come (after the start), bring a no-show back. Every rule is the server's (1098); a refusal is worded by
+// mark them as not come (after the start), bring a no-show back. Every rule is the server's (1097); a refusal is worded by
 // the sessions' refusal table, and an answer that never came is sent again with the same request (nobody acts twice).
 // Once the attendance is closed the page says so and offers nothing.
 import 'package:flutter/material.dart';

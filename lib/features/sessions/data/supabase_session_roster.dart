@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #3635 (studio S6) -- the rosters on the server (1098): the sessions of a day, a session's people, a check-in and the mark
+// #3635 (studio S6) -- the rosters on the server (1097): the sessions of a day, a session's people, a check-in and the mark
 // of who did not come. A read is retried on a dropped connection; a command never is here -- the commands resend it with
 // the same request id (recovery).
 import 'package:supabase_flutter/supabase_flutter.dart';

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #3635 (studio S6) -- a class roster with check-in: the sessions of a day, the people booked into one and who came, and
-// the port the app and the Demo answer it through (1098). The server decides every rule (the window, the close, who may);
+// the port the app and the Demo answer it through (1097). The server decides every rule (the window, the close, who may);
 // nothing here judges a check-in.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:meta/meta.dart';
@@ -9,7 +9,7 @@ import 'package:meta/meta.dart';
 /// The longest span a day list covers, as the server allows (session_my_day_v1).
 const Duration rosterDaySpan = Duration(days: 14);
 
-/// The state of one place of a session (1098). [unknown] answers a state this app does not know.
+/// The state of one place of a session (1097). [unknown] answers a state this app does not know.
 enum RosterPlaceState {
   booked('booked'),
   held('held'),
