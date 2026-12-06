@@ -74,6 +74,13 @@ Future<(FakeBillingCustomerRepository, ProviderContainer)> _open(
   );
 }
 
+/// #4639 -- an answer and a route's whole transition in fixed frames, never a settle (the file's settle budget).
+Future<void> _frames(WidgetTester tester) async {
+  for (var i = 0; i < 3; i++) {
+    await tester.pump(const Duration(milliseconds: 500));
+  }
+}
+
 void main() {
   testWidgets('the list shows the seller\'s customers and searches', (
     tester,
@@ -174,15 +181,15 @@ void main() {
     // #4639 -- closed and opened again, as the refusal says: the current
     // record is the one edited, and the save goes through
     await tester.tap(find.byKey(const ValueKey('form-sheet-cancel')));
-    await tester.pumpAndSettle();
+    await _frames(tester);
     if (find.byKey(const ValueKey('unsaved-changes-discard')).evaluate().isNotEmpty) {
       await tester.tap(find.byKey(const ValueKey('unsaved-changes-discard')));
-      await tester.pumpAndSettle();
+      await _frames(tester);
     }
     await tester.tap(find.byKey(const ValueKey('billing-customer-edit')));
-    await tester.pumpAndSettle();
+    await _frames(tester);
     await tester.tap(find.byKey(const ValueKey('billing-customer-save')));
-    await tester.pumpAndSettle();
+    await _frames(tester);
     expect(find.text(_en.billingCustomerStale), findsNothing);
     expect(find.byKey(const ValueKey('billing-customer-save')), findsNothing, reason: 'saved');
     expect(repo.of(workspace.id).single.revision, 4);
