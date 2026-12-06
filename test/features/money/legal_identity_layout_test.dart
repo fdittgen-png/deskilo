@@ -114,6 +114,7 @@ void main() {
       find.byKey(const ValueKey('legal-identity-legal-id')),
       '812345678',
     );
+    await tester.pump(); // Save is offered on the frame after the change
     await tester.tap(find.byKey(_save));
     await _frames(tester);
 
@@ -159,6 +160,7 @@ void main() {
       find.byKey(const ValueKey('legal-identity-legal-id')),
       '812345678',
     );
+    await tester.pump(); // Save is offered on the frame after the change
     await tester.tap(find.byKey(_save));
     await _frames(tester);
     expect(money.layoutWrites, isEmpty);
@@ -206,6 +208,7 @@ void main() {
       find.byKey(const ValueKey('legal-identity-legal-id')),
       '812345678',
     );
+    await tester.pump(); // Save is offered on the frame after the change
     await tester.tap(find.byKey(_save));
     await tester.pumpAndSettle();
 
