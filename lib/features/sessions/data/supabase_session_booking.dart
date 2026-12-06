@@ -22,7 +22,7 @@ class SupabaseSessionBooking implements SessionBookingPort {
 
   @override
   Future<List<BookableSession>> upcoming(String workspaceId, {required DateTime from, required DateTime to}) async {
-    // #4689 -- the room's name and the practitioner's id (1065); the practitioner's name is read through 1104
+    // #4689 -- the room's name and the practitioner's id (1065); the practitioner's name is read through 1103
     final rows = await retryTransient(
       'sessions_upcoming',
       () => _client

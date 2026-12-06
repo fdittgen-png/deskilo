@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- #4689 (1104): a member of the business reads the name of each teacher who agreed to be shown and is not retired --
+-- #4689 (1103): a member of the business reads the name of each teacher who agreed to be shown and is not retired --
 -- the name only. A teacher who did not agree, or retired, is not named; someone who is not a member reads nothing.
 -- Rolled back.
 begin;

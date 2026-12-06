@@ -6,7 +6,7 @@
 // table, and an answer that never came is sent again with the same request (it is never booked twice).
 //
 // #4689 -- at the desk the classes are a table (day, time, class, room, teacher, places, the act), not a phone column
-// stretched wide; on a phone each is a card. A teacher is named only when they agreed to be shown (1104).
+// stretched wide; on a phone each is a card. A teacher is named only when they agreed to be shown (1103).
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 

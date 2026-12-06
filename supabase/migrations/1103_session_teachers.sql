@@ -28,4 +28,4 @@ revoke execute on function public.session_teachers_v1(uuid) from public, anon;
 grant execute on function public.session_teachers_v1(uuid) to authenticated;
 
 notify pgrst, 'reload schema';
-select public.set_deskilo_schema_version(1104);
+select public.set_deskilo_schema_version(1103);
