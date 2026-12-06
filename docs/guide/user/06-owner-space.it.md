@@ -756,7 +756,7 @@ Prenota un posto nelle lezioni delle prossime due settimane, si iscrive alla lis
 
 **Passaggi**
 
-1. Apra **Lezioni**. Ogni lezione mostra giorno e ora, e quanti posti restano o quante persone attendono. Su un computer sono una tabella — il giorno, l'ora, il corso, la sala, l'operatore e i posti — e su un telefono ogni corso è una scheda. Un operatore è indicato solo se ha accettato di essere mostrato.
+1. Apra **Lezioni**. Ogni lezione mostra giorno e ora, e quanti posti restano o quante persone attendono. Su un computer sono una tabella — il giorno, l'ora, il corso, la sala, il professionista e i posti — e su un telefono ogni corso è una scheda. Un professionista è indicato solo se ha accettato di essere mostrato.
 2. Tocchi **Prenotare** per un posto, o **Lista d'attesa** quando la lezione è al completo.
 3. Per restituire un posto, tocchi **Annullare la prenotazione**; in lista d'attesa, **Lasciare la lista**.
 
