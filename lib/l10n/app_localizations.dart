@@ -8729,6 +8729,12 @@ abstract class AppLocalizations {
   /// **'Verified business'**
   String get billingCustomerLinkVerified;
 
+  /// #4640 a customer's link to the business that confirmed it, naming that business.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked to {business}'**
+  String billingCustomerLinkedTo(String business);
+
   /// the billing customer record (#4625): the button of the Business link and Account access groups; it opens the task where the link or the access is asked for, read and ended
   ///
   /// In en, this message translates to:

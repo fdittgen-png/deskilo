@@ -3140,6 +3140,7 @@
   "billingCustomerLinkSend": "Solicitar a la empresa",
   "billingCustomerLinkTarget": "Este código no abre ninguna solicitud: puede estar mal escrito, usado, caducado o revocado, o ser el de su propia empresa. Pida un código nuevo a la empresa. No se ha guardado nada.",
   "billingCustomerLinkVerified": "Empresa verificada",
+  "billingCustomerLinkedTo": "Vinculado a {business}",
   "billingCustomerManage": "Gestionar",
   "billingCustomerNameNeeded": "Introduzca una empresa o un nombre.",
   "billingCustomerNewTitle": "Nuevo cliente facturado",

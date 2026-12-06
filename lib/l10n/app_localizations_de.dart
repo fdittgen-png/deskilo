@@ -5594,6 +5594,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get billingCustomerLinkVerified => 'Bestätigtes Unternehmen';
 
   @override
+  String billingCustomerLinkedTo(String business) {
+    return 'Verknüpft mit $business';
+  }
+
+  @override
   String get billingCustomerManage => 'Verwalten';
 
   @override

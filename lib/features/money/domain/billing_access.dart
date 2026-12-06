@@ -37,6 +37,7 @@ class BillingAccessGrant {
     this.acceptedAt,
     this.revokedAt,
     this.revokeReason = '',
+    this.account = '',
   });
 
   factory BillingAccessGrant.fromJson(Object? raw) {
@@ -49,10 +50,15 @@ class BillingAccessGrant {
       acceptedAt: r.dateTimeOrNull('accepted_at'),
       revokedAt: r.dateTimeOrNull('revoked_at'),
       revokeReason: r.stringOr('revoke_reason'),
+      account: r.stringOr('account'),
     );
   }
 
   final String id;
+
+  /// #4640 -- the name of the account that accepted the grant (1101); empty
+  /// while it waits, and when the account has no name.
+  final String account;
 
   /// The seller-local financial subject the grant reaches.
   final String subjectId;

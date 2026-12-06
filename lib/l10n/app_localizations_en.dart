@@ -5550,6 +5550,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get billingCustomerLinkVerified => 'Verified business';
 
   @override
+  String billingCustomerLinkedTo(String business) {
+    return 'Linked to $business';
+  }
+
+  @override
   String get billingCustomerManage => 'Manage';
 
   @override

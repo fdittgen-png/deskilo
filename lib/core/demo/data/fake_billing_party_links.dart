@@ -108,7 +108,20 @@ class FakeBillingPartyLinkRepository implements BillingPartyLinkRepository {
     _check();
     return [
       for (final l in _links.reversed)
-        if (l.seller == workspaceId) l.link,
+        // #4640 -- a confirmed link names the business it reaches (1101)
+        if (l.seller == workspaceId && l.link.state == BillingPartyLinkState.confirmed)
+          BillingPartyLink(
+            id: l.link.id,
+            subjectId: l.link.subjectId,
+            targetWorkspaceId: l.link.targetWorkspaceId,
+            state: l.link.state,
+            requestedAt: l.link.requestedAt,
+            decidedAt: l.link.decidedAt,
+            revokedAt: l.link.revokedAt,
+            business: businesses[l.link.targetWorkspaceId] ?? '',
+          )
+        else if (l.seller == workspaceId)
+          l.link,
     ];
   }
 

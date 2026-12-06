@@ -197,5 +197,15 @@
   "billingCustomerLinkCodeField": "The link code it gave you",
   "@billingCustomerLinkCodeField": {
     "description": "#4565 the field where the seller types the link code a business gave it."
+  },
+  "billingCustomerLinkedTo": "Linked to {business}",
+  "@billingCustomerLinkedTo": {
+    "description": "#4640 a customer's link to the business that confirmed it, naming that business.",
+    "placeholders": {
+      "business": {
+        "type": "String",
+        "example": "Nordlicht GmbH"
+      }
+    }
   }
 }

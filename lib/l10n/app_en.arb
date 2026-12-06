@@ -7304,6 +7304,16 @@
   "@billingCustomerLinkVerified": {
     "description": "#4168 marks a customer whose business confirmed the link."
   },
+  "billingCustomerLinkedTo": "Linked to {business}",
+  "@billingCustomerLinkedTo": {
+    "description": "#4640 a customer's link to the business that confirmed it, naming that business.",
+    "placeholders": {
+      "business": {
+        "type": "String",
+        "example": "Nordlicht GmbH"
+      }
+    }
+  },
   "billingCustomerManage": "Manage",
   "@billingCustomerManage": {
     "description": "the billing customer record (#4625): the button of the Business link and Account access groups; it opens the task where the link or the access is asked for, read and ended"
