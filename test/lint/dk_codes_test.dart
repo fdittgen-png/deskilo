@@ -35,24 +35,6 @@ const _notForTheApp = <String, String>{
   'DKP01':
       'a probe marker: the membership-plan check raises it inside its '
       'own block and catches it there (0638)',
-  'DKP03':
-      'the guard behind the app\'s own check of the bank details (payment_details_check.dart, the same rules): '
-      'the app refuses under the field before it writes; the code answers the assistant by name (1103)',
-  'DKP04':
-      'the guard behind the app\'s own check of the bank details (payment_details_check.dart, the same rules): '
-      'the app refuses under the field before it writes; the code answers the assistant by name (1103)',
-  'DKP05':
-      'the guard behind the app\'s own check of the bank details (payment_details_check.dart, the same rules): '
-      'the app refuses under the field before it writes; the code answers the assistant by name (1103)',
-  'DKP06':
-      'the guard behind the app\'s own check of the bank details (payment_details_check.dart, the same rules): '
-      'the app refuses under the field before it writes; the code answers the assistant by name (1103)',
-  'DKP07':
-      'the guard behind the app\'s own check of the bank details (payment_details_check.dart, the same rules): '
-      'the app refuses under the field before it writes; the code answers the assistant by name (1103)',
-  'DKP08':
-      'the guard behind the app\'s own check of the bank details (payment_details_check.dart, the same rules): '
-      'the app refuses under the field before it writes; the code answers the assistant by name (1103)',
   'DKS01':
       'an answer to an assistant: a setup step that takes credentials '
       'is for the person in the app, never the assistant (0555)',

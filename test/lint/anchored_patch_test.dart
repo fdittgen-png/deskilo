@@ -29,6 +29,10 @@ import 'lint_sources.dart';
 /// `function` re-created after being patched, each verified by hand.
 /// Recorded as `function@recreating-migration`.
 const _reviewed = {
+  // #4647/1104 restates mcp_execute_v1 from the LIVE dev body (pg_get_functiondef at schema 1101, the snapshot): the body
+  // is carried verbatim with every earlier patch (the DKK, DKI/DKD and DKN lists); it adds the six DKP codes to the caught
+  // list and gives 'not authenticated' its DKN01; probed on dev with pgTAP 328, 327, 59, 61, 406 and 409, rolled back.
+  'mcp_execute_v1@1104',
   // #3635/1097 restates has_permission_raw (and member_permission_raw) from the LIVE dev body (pg_get_functiondef at
   // schema 1092, the snapshot of 1055's text): the body is carried verbatim, every earlier patch with it; it only adds
   // viewRoster and checkInSessions to the admin defaults; probed on dev with pgTAP 474, 51 and 697, rolled back.

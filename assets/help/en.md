@@ -9507,7 +9507,7 @@ You choose where a member's money goes, and how much of the work DesKilo does fo
 
 **Steps**
 
-1. Start with the free route: fill the [payment instructions](help:user.money.payments.methods): your IBAN and bank details, and any of PayPal.me, Wero, Lydia or Wise you accept, plus a reference hint. An IBAN, a BIC, a QR-IBAN or a bank code that is mistyped is refused under its field, with what is wrong, before anything is saved (#4647).
+1. Start with the free route: fill the [payment instructions](help:user.money.payments.methods): your IBAN and bank details, and any of PayPal.me, Wero, Lydia or Wise you accept, plus a reference hint. An IBAN, a BIC, a QR-IBAN or a bank code that is mistyped is refused under its field, with what is wrong, before anything is saved.
 2. Members see these details on an unpaid statement. When a payment reaches your account, you or a billing administrator [record it](help:user.money.payments.record).
 3. Only if you want members to pay inside the app, connect a provider in [Online payments](help:user.money.payments.provider): PayPal, Stripe or Mollie. It needs the **Online payments** feature and your own account at the provider.
 

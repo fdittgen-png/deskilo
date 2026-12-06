@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- #4647 (1103): the bank details members are told to pay into are checked when they are written, by the rules of the
+-- #4647 (1104): the bank details members are told to pay into are checked when they are written, by the rules of the
 -- app (payment_details_check.dart): an IBAN by its country's length and check digits, a BIC by its shape, a Swiss
 -- QR-IBAN by its bank number, a bank code by the country's scheme, a PayPal handle without spaces. Each refusal has
 -- its own code. Only the fields a write changes are checked: a value stored before the check never blocks another
@@ -40,6 +40,7 @@ select is(public.payment_detail_problem('{"bank_code": "021000022"}', 'us'), 'ba
 select is(public.payment_detail_problem('{"bank_code": "12345-003"}', 'ca'), null, 'a transit and institution number');
 select is(public.payment_detail_problem('{"bank_code": "30004"}', 'sepa'), null, 'an IBAN country''s bank code is part of its IBAN');
 select is(public.payment_detail_problem('{"paypal_me": "atelier du marche"}', 'sepa'), 'paypal_space', 'a PayPal handle with spaces');
+-- utc-date: any day the catalogue's Swiss entry is in force will do; no business is read here
 select is(public.banking_scheme_of('CH', current_date), 'ch', 'the scheme is the country catalogue''s');
 
 -- ── a write is refused by its code ──────────────────────────────────────
