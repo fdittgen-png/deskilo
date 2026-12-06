@@ -3319,6 +3319,8 @@ Ouvrez le suivi d'une ligne de devis accepté avec **Suivre cette prestation** s
 
 Le devis, la facture et les paiements restent exactement tels quels à côté : la prestation montre les factures sur lesquelles elle est facturée, ce qui a été payé et toute correction, mais suivre le travail ne facture, n'encaisse et ne change rien. Il n'existe qu'une prestation par ligne commandée, quel que soit le chemin : depuis le devis, ou depuis la facture qui l'a facturée.
 
+Une prestation engagée directement se facture depuis sa page. **La facturer** ouvre une nouvelle facture où le client et la ligne de la prestation sont déjà écrits : indiquez le prix, vérifiez-la et **Émettre la facture** ; la ligne émise est liée à la prestation, qui s'ouvre de nouveau avec la facture sous **Facturée sur**. Si vous l'avez facturée autrement, **Lier une facture** liste les lignes des factures émises à ce client : choisissez celle qui l'a facturée. Une ligne déjà liée à une autre prestation, ou celle d'un autre client, est refusée, et rien n'est lié.
+
 Si une étape est refusée parce que la prestation a évolué entre-temps, elle est relue et vous réessayez ; si aucune réponse n'est arrivée, la même demande est renvoyée et le serveur ne la traite qu'une fois.
 <!-- anchor: user.money.stock -->
 ### Stock
