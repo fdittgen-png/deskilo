@@ -9710,6 +9710,14 @@
       }
     }
   },
+  "carnetEdit": "Correct the carnet",
+  "@carnetEdit": {
+    "description": "Title of the sheet, and the tooltip of the button, that corrects a carnet."
+  },
+  "carnetEditNote": "A carnet already sold keeps the half-days and the price it was sold with.",
+  "@carnetEditNote": {
+    "description": "Note at the top of the carnet correction sheet: past sales keep what they were sold with."
+  },
   "carnetHalfDays": "Half-days",
   "@carnetHalfDays": {
     "description": "#1279 carnets: carnetHalfDays"

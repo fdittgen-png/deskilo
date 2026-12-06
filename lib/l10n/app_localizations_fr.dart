@@ -7490,6 +7490,13 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get carnetEdit => 'Corriger le carnet';
+
+  @override
+  String get carnetEditNote =>
+      'Un carnet déjà vendu garde les demi-journées et le prix auxquels il a été vendu.';
+
+  @override
   String get carnetHalfDays => 'Demi-journées';
 
   @override
