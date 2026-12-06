@@ -64,6 +64,24 @@ class _Repo extends FakeServiceFulfilmentRepository {
   /// The request identities steps were taken under, in order.
   final stepRequests = <String>[];
 
+  /// #4635 -- what the next direct engagement's caller hears after it was made: its answer is lost on the way back.
+  Exception? loseNextDirect;
+
+  @override
+  Future<FulfilmentOpened> openDirect(
+    String workspaceId, {
+    required String requestId,
+    required DirectEngagementInput input,
+  }) async {
+    final opened = await super.openDirect(workspaceId, requestId: requestId, input: input);
+    final lost = loseNextDirect;
+    if (lost != null) {
+      loseNextDirect = null;
+      throw lost;
+    }
+    return opened;
+  }
+
   @override
   Future<ServiceFulfilment> transition(
     String workspaceId,
@@ -226,6 +244,16 @@ Future<void> _tap(WidgetTester tester, String key) async {
   await tester.ensureVisible(target);
   await tester.tap(target);
   await _settle(tester);
+}
+
+/// The new engagement's form: the customer chosen, [description] and a quantity of two.
+Future<void> _fillDirect(WidgetTester tester, String description) async {
+  await tester.tap(find.byKey(const ValueKey('engagement-direct-customer')));
+  await _settle(tester);
+  await tester.tap(find.text('Atelier Lumi').last);
+  await _settle(tester);
+  await tester.enterText(find.byKey(const ValueKey('engagement-direct-description')), description);
+  await tester.enterText(find.byKey(const ValueKey('engagement-direct-quantity')), '2');
 }
 
 void main() {
@@ -484,4 +512,39 @@ void main() {
       );
     });
   }
+
+  // #4635 -- the request identity follows what the form asks
+  group('after an answer that never came', () {
+    testWidgets('the same content saved again is the one engagement it made', (tester) async {
+      final s = await _open(tester, const Size(1440, 900), '/money/engagements', seeded: false);
+      await _tap(tester, 'engagement-new');
+      await _fillDirect(tester, 'Workshop');
+      s.repo.loseNextDirect = Exception('the connection is lost');
+      await _tap(tester, 'engagement-direct-save');
+      expect(find.text(_en.engagementUnreached), findsOneWidget);
+
+      await _tap(tester, 'engagement-direct-save');
+
+      expect((await s.repo.fulfilments(s.workspaceId)).map((e) => e.scope.description), ['Workshop']);
+      expect(find.byKey(const ValueKey('engagement-direct-save')), findsNothing, reason: 'the sheet is done');
+    });
+
+    testWidgets('corrected content is a new request and is accepted', (tester) async {
+      final s = await _open(tester, const Size(1440, 900), '/money/engagements', seeded: false);
+      await _tap(tester, 'engagement-new');
+      await _fillDirect(tester, 'Workshop');
+      s.repo.loseNextDirect = Exception('the connection is lost');
+      await _tap(tester, 'engagement-direct-save');
+
+      await tester.enterText(find.byKey(const ValueKey('engagement-direct-description')), 'Workshop, two days');
+      await _tap(tester, 'engagement-direct-save');
+
+      expect(find.text(_en.engagementRefusedReused), findsNothing);
+      expect(
+        (await s.repo.fulfilments(s.workspaceId)).map((e) => e.scope.description),
+        unorderedEquals(['Workshop', 'Workshop, two days']),
+      );
+      expect(find.byKey(const ValueKey('engagement-direct-save')), findsNothing);
+    });
+  });
 }

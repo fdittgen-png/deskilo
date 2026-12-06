@@ -185,8 +185,9 @@ void main() {
     (int, Object?) refused(String code) =>
         (400, {'code': code, 'message': 'refused', 'details': null});
 
-    test('list, create and edit call the 0821 functions with their own '
-        'argument names; the capacity is sent only when stated', () async {
+    test('list, create and edit call their functions with their own '
+        'argument names (the create once per request, 1099); the capacity is '
+        'sent only when stated', () async {
       final r = repo((rpc, body) {
         return switch (rpc) {
           'billing_customers_v1' => (
@@ -200,17 +201,18 @@ void main() {
               },
             ],
           ),
-          'billing_customer_create_v1' => (200, 's2'),
+          'billing_customer_create_once' => (200, {'id': 's2'}),
           _ => (200, {'subject_id': 's1', 'revision': 3, 'company': 'Lumi2'}),
         };
       });
       expect((await r.fetch('ws-1')).single.revision, 2);
       expect(seen.last.$2, {'p_workspace': 'ws-1'});
 
-      expect(await r.create('ws-1', _lumi), 's2');
-      expect(seen.last.$2.keys, unorderedEquals(['p_workspace', 'p_party']));
+      expect(await r.create('ws-1', _lumi, requestId: 'r-1'), 's2');
+      expect(seen.last.$2.keys, unorderedEquals(['p_workspace', 'p_party', 'p_request_id']));
+      expect(seen.last.$2['p_request_id'], 'r-1');
       expect((seen.last.$2['p_party'] as Map)['country_code'], 'FR');
-      await r.create('ws-1', _lumi, capacity: 'business');
+      await r.create('ws-1', _lumi, requestId: 'r-2', capacity: 'business');
       expect(seen.last.$2['p_capacity'], 'business');
 
       final saved = await r.save(

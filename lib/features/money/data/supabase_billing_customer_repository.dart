@@ -29,19 +29,23 @@ class SupabaseBillingCustomerRepository implements BillingCustomerRepository {
   Future<String> create(
     String workspaceId,
     BillingPartyDraft draft, {
+    required String requestId,
     String? capacity,
   }) async {
-    final id = await _asRefusal(
+    // #4641 -- once per request (1099): a create sent again after a lost
+    // answer is answered with the first customer
+    final answer = await _asRefusal(
       () => _client.rpc<Object?>(
-        'billing_customer_create_v1',
+        'billing_customer_create_once',
         params: {
           'p_workspace': workspaceId,
           'p_party': draft.toWire(),
+          'p_request_id': requestId,
           'p_capacity': ?capacity,
         },
       ),
     );
-    return id as String;
+    return (answer! as Map<String, Object?>)['id']! as String;
   }
 
   @override
@@ -82,6 +86,8 @@ class SupabaseBillingCustomerRepository implements BillingCustomerRepository {
         DkCode.dku05 => BillingCustomerRefusalKind.stale,
         DkCode.dku04 => BillingCustomerRefusalKind.unknownCustomer,
         DkCode.dku03 => BillingCustomerRefusalKind.nameNeeded,
+        // a request id that holds another create (1099)
+        DkCode.dkg30 => BillingCustomerRefusalKind.other,
         _ => null,
       };
       if (kind == null) rethrow;

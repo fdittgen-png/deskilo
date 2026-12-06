@@ -10,6 +10,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show cashValuesO
 import 'package:flutter/material.dart';
 
 import '../../../../core/i18n/format_controller.dart';
+import '../../../../core/ids/request_id.dart' show SameIntent;
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/async_read_body.dart';
@@ -20,7 +21,6 @@ import '../../../../l10n/app_localizations.dart';
 import '../../application/till_drawer_commands.dart';
 import '../../domain/till_drawer.dart';
 import '../../domain/till_drawer_rules.dart';
-import 'drawer_inputs.dart';
 import 'drawer_text.dart';
 
 /// The dropdown's value for "the business's selling place": a till that names no place of its own.

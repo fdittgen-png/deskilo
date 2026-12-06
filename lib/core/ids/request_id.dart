@@ -20,3 +20,18 @@ String newRequestId() {
 }
 
 final _secure = Random.secure();
+
+/// The request id of one intent: the same content keeps the id (a retry after a lost answer is answered once, never
+/// made twice), other content is another intent with its own id. [key] is the content as one comparable text.
+class SameIntent {
+  String? _key;
+  String? _id;
+
+  String idFor(String key) {
+    if (key != _key || _id == null) {
+      _key = key;
+      _id = newRequestId();
+    }
+    return _id!;
+  }
+}
