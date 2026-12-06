@@ -9,6 +9,8 @@ AS $function$
 declare
   v_done jsonb;
 begin
+  -- who may, before the request is looked up
+  perform public.issuing_member(p_workspace_id);
   v_done := public.command_request_begin(p_workspace_id, p_request_id, 'distribute_expense',
     md5(jsonb_build_array(auth.uid(), p_title, p_amount_cents, p_method, p_period, p_shares, p_source_event_id)::text));
   if v_done is not null then return v_done; end if;
