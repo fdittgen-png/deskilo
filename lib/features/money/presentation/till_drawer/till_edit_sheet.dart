@@ -39,7 +39,6 @@ Future<bool> showTillEditSheet(
   String currency = '',
   List<TillDrawerTransport> drawers = const [TillDrawerTransport.none],
   bool offerSellingPlace = false,
-  Map<String, String> sites = const {},
 }) async {
   final l10n = context.l10n;
   final fields = FormControllers({'name': till?.name ?? ''});
@@ -51,6 +50,7 @@ Future<bool> showTillEditSheet(
   final keepsOne = ValueNotifier(false);
   final choices = _TillChoices(till);
   var site = till?.siteId;
+  final sites = commands.siteNames;
   final place = _SellingPlaceChoice(commands, till);
   if (offerSellingPlace) await place.read();
   if (!context.mounted) return false;

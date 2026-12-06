@@ -6,6 +6,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../domain/till_drawer.dart';
+import '../providers/lease_site_names_provider.dart';
 import '../providers/till_drawer_providers.dart';
 
 class TillDrawerCommands {
@@ -15,6 +16,9 @@ class TillDrawerCommands {
   final String workspaceId;
 
   TillDrawerPort get _port => _ref.read(tillDrawerPortProvider);
+
+  /// #4631 -- the names of the business's sites by id, offered as a till's site.
+  Map<String, String> get siteNames => _ref.read(leaseSiteNamesProvider);
 
   /// A new till or the edit of one, saved whole in one command with the place it sells from and its drawer settings (#4631).
   Future<DrawerTill> saveTill({required String requestId, required DrawerTillEdit till}) async {
