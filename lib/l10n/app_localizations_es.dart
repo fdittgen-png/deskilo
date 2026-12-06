@@ -46129,15 +46129,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tillDrawerEntryPurchase => 'Pagado por la compra';
 
   @override
-  String get tillDrawerEntryPurchaseNone => 'Ninguna compra';
-
-  @override
   String get tillDrawerEntryPurchaseNoneToName =>
       'Ninguna compra en esta moneda que nombrar.';
 
   @override
   String get tillDrawerEntryPurchaseNotAllowed =>
       'Nombrar la compra pagada requiere el derecho de ver las finanzas o de gestionar las compras.';
+
+  @override
+  String get tillDrawerEntryPurchaseSearch =>
+      'Escriba el proveedor o la referencia.';
 
   @override
   String get tillDrawerEntryReason => 'Motivo';
@@ -46169,6 +46170,9 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get tillDrawerFloatHelp =>
       'El efectivo con el que empieza el cajón, contado ahora.';
+
+  @override
+  String get tillDrawerJournal => 'Diario de caja';
 
   @override
   String get tillDrawerKickFailed =>
@@ -46357,7 +46361,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tillDrawerTillSave => 'Guardar la caja';
 
   @override
-  String get tillDrawerTitle => 'Cajón de caja';
+  String get tillDrawerTse => 'Unidad de firma';
 
   @override
   String get tillFailed => 'La caja no pudo hacerlo. Inténtelo de nuevo.';

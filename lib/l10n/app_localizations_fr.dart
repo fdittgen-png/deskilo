@@ -46323,15 +46323,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get tillDrawerEntryPurchase => 'Payé pour l\'achat';
 
   @override
-  String get tillDrawerEntryPurchaseNone => 'Aucun achat';
-
-  @override
   String get tillDrawerEntryPurchaseNoneToName =>
       'Aucun achat dans cette devise à nommer.';
 
   @override
   String get tillDrawerEntryPurchaseNotAllowed =>
       'Nommer l\'achat payé demande le droit de voir les finances ou de gérer les achats.';
+
+  @override
+  String get tillDrawerEntryPurchaseSearch =>
+      'Tapez le fournisseur ou la référence.';
 
   @override
   String get tillDrawerEntryReason => 'Motif';
@@ -46363,6 +46364,9 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get tillDrawerFloatHelp =>
       'Les espèces avec lesquelles le tiroir démarre, comptées maintenant.';
+
+  @override
+  String get tillDrawerJournal => 'Journal de caisse';
 
   @override
   String get tillDrawerKickFailed =>
@@ -46552,7 +46556,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get tillDrawerTillSave => 'Enregistrer la caisse';
 
   @override
-  String get tillDrawerTitle => 'Tiroir-caisse';
+  String get tillDrawerTse => 'Module de signature';
 
   @override
   String get tillFailed => 'La caisse n\'a pas pu le faire. Réessayez.';
