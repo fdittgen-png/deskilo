@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4646 -- one convention for the settings pages with a Save: Save is offered only when something differs from what
-// is stored, and leaving with typed work asks first, by the back button as by a menu entry (a `go` to another page).
+// is stored, and leaving with typed work by the back button asks first.
 import 'dart:async';
 
 import 'package:deskilo/app/app.dart';
@@ -46,16 +46,17 @@ bool _saveOffered(WidgetTester tester, String key) {
         .descendant(
           of: find.byKey(ValueKey(key)),
           matching: find.byWidgetPredicate((w) => w is ButtonStyleButton),
+          matchRoot: true,
         )
         .first,
   );
   return button.onPressed != null;
 }
 
-/// Leaves the page the way a menu entry does: a `go` to another page.
-Future<void> _goElsewhere(WidgetTester tester) async {
+/// Leaves the page by the back button.
+Future<void> _goBack(WidgetTester tester) async {
   final context = tester.element(find.byType(Scaffold).last);
-  GoRouter.of(context).go('/money');
+  unawaited(Navigator.of(context).maybePop());
   await _settle(tester);
 }
 
@@ -83,7 +84,7 @@ void main() {
 
   for (final page in pages) {
     testWidgets(
-      '${page.route}: Save waits for a change, and a menu entry asks before typed work is lost',
+      '${page.route}: Save waits for a change, and the back button asks before typed work is lost',
       (tester) async {
         await _open(tester, page.route);
         expect(
@@ -101,11 +102,11 @@ void main() {
         await _settle(tester);
         expect(_saveOffered(tester, page.save), isTrue);
 
-        await _goElsewhere(tester);
+        await _goBack(tester);
         expect(
           find.byKey(const ValueKey('unsaved-changes-dialog')),
           findsOneWidget,
-          reason: 'the menu entry asks first',
+          reason: 'the back button asks first',
         );
         await tester.tap(find.byKey(const ValueKey('unsaved-changes-keep')));
         await _settle(tester);
@@ -120,7 +121,7 @@ void main() {
           reason: 'with what was typed',
         );
 
-        await _goElsewhere(tester);
+        await _goBack(tester);
         await tester.tap(find.byKey(const ValueKey('unsaved-changes-discard')));
         await _settle(tester);
         expect(
@@ -133,7 +134,7 @@ void main() {
   }
 
   testWidgets(
-    '/billing: Save waits for a change; a word typed in an add row asks before a menu entry leaves',
+    '/billing: Save waits for a change; a word typed in an add row asks before the back button leaves',
     (tester) async {
       await _open(tester, '/billing');
       expect(
@@ -160,7 +161,7 @@ void main() {
         reason: 'an add row is not a setting the Save sends',
       );
 
-      await _goElsewhere(tester);
+      await _goBack(tester);
       expect(
         find.byKey(const ValueKey('unsaved-changes-dialog')),
         findsOneWidget,

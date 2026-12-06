@@ -485,7 +485,6 @@ class _LegalIdentityScreenState extends ConsumerState<LegalIdentityScreen> {
     return UnsavedChangesGuard(
       isDirty: () => _dirty,
       refreshOn: _changes,
-      route: Routes.legalIdentity,
       child: Scaffold(
       appBar: pageBar(context,
         title: l10n.legalIdentityTitle,

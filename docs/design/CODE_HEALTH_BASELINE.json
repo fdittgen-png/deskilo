@@ -5,7 +5,7 @@
     "fileLength": {
       "lib/core/help/help_anchors.dart": 502,
 
-      "lib/app/routes/money_routes.dart": 528,
+      "lib/app/routes/money_routes.dart": 524,
 
       "lib/core/backend/backend_settings.dart": 572,
 
@@ -53,9 +53,9 @@
 
       "lib/features/money/presentation/report_defaults.dart": 637,
 
-      "lib/features/money/presentation/screens/billing_screen.dart": 586,
+      "lib/features/money/presentation/screens/billing_screen.dart": 584,
 
-      "lib/features/money/presentation/screens/legal_identity_screen.dart": 561,
+      "lib/features/money/presentation/screens/legal_identity_screen.dart": 560,
 
       "lib/features/money/presentation/till_screen.dart": 502,
 

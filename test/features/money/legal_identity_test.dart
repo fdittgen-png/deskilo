@@ -153,8 +153,8 @@ void main() {
   // #4656 -- a refused e-invoice address is said where the person is, not only on its field far above.
   testWidgets('a refused save says its first problem on screen', (tester) async {
     final workspace = await pumpIdentity(tester);
-    await reveal(tester, const ValueKey('legal-identity-einvoice-scheme'));
-    await tester.enterText(find.byKey(const ValueKey('legal-identity-einvoice-scheme')), '9999');
+    // an identifier with no scheme of the list is refused
+    await reveal(tester, const ValueKey('legal-identity-einvoice-endpoint'));
     await tester.enterText(find.byKey(const ValueKey('legal-identity-einvoice-endpoint')), 'x');
     await reveal(tester, const ValueKey('legal-identity-save'));
     await tester.tap(find.byKey(const ValueKey('legal-identity-save')));

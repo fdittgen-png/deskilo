@@ -52,8 +52,12 @@ class _StockScanSettingsState extends ConsumerState<StockScanSettings> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     // #4649 -- a failed read of the device's scanner settings says so, with Try again; never an empty card
-    if (readsStandIn(ref, [scanPrefsProvider]) case final standIn?) return standIn;
-    final prefs = ref.watch(scanPrefsProvider).requireValue;
+    final read = ref.watch(scanPrefsProvider);
+    if (read.hasError && !read.hasValue) {
+      return ReadFailureBanner(error: read.error!, onRetry: () => ref.invalidate(scanPrefsProvider));
+    }
+    final prefs = read.value;
+    if (prefs == null) return const SizedBox.shrink(); // a device read takes a moment: nothing is shown until it lands
     if (!_seeded) {
       _seeded = true;
       _interval.text = '${prefs.intervalMs}';

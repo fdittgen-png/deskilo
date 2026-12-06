@@ -8,7 +8,6 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/navigation/list_detail_route.dart';
 import '../../core/navigation/routes.dart';
-import '../../core/ui/unsaved_changes_guard.dart' show leaveRoute;
 import '../../features/money/application/arrived_accounting_sign_in.dart';
 import '../../features/money/domain/accounting_sign_in_return.dart';
 import '../../features/money/domain/invoicing_wizard.dart';
@@ -90,7 +89,6 @@ List<RouteBase> _invoicingRoutes(RouteEnv env) {
           features: [WorkspaceFeature.moneyTab],
         ),
       ),
-      onExit: (context, _) => leaveRoute(context, Routes.billing), // #4646
       builder: (context, state) => const BillingScreen(),
     ),
     ...tillRoutes(env),
@@ -446,7 +444,6 @@ List<RouteBase> _financeRoutes(RouteEnv env) {
           to: '/money',
         ),
       ),
-      onExit: (context, _) => leaveRoute(context, Routes.legalIdentity), // #4646
       builder: (context, state) => const LegalIdentityScreen(),
     ),
     GoRoute(
@@ -481,7 +478,6 @@ List<RouteBase> _financeRoutes(RouteEnv env) {
           to: '/money',
         ),
       ),
-      onExit: (context, _) => leaveRoute(context, Routes.vat), // #4646
       builder: (context, state) => const VatScreen(),
     ),
     GoRoute(

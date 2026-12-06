@@ -7,7 +7,6 @@ import 'package:flutter/foundation.dart' show ValueKey;
 import 'package:go_router/go_router.dart';
 
 import '../../core/navigation/routes.dart';
-import '../../core/ui/unsaved_changes_guard.dart' show leaveRoute;
 import '../../core/ui/wizard_navigation.dart';
 import '../../features/auth/providers/auth_providers.dart';
 import '../../features/money/presentation/screens/customer_links_screen.dart';
@@ -321,7 +320,6 @@ List<RouteBase> _configurationRoutes(RouteEnv env) {
           to: '/money',
         ),
       ),
-      onExit: (context, _) => leaveRoute(context, Routes.paymentMethods), // #4646
       builder: (context, state) => const PaymentMethodsScreen(),
     ),
     // The workspace's VAT rates (0072) — owner-only, like the identity

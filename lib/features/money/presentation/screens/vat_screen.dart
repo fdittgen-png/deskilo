@@ -282,7 +282,6 @@ class _VatScreenState extends ConsumerState<VatScreen> {
     return UnsavedChangesGuard(
       isDirty: () => _dirty,
       refreshOn: changes,
-      route: Routes.vat,
       child: Scaffold(
       appBar: pageBar(context, title: title),
       body: SectionedPage(

@@ -7,7 +7,6 @@ import '../../../../core/format/cents.dart';
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
@@ -556,7 +555,6 @@ class _BillingEditorState extends ConsumerState<_BillingEditor> {
     return UnsavedChangesGuard(
       isDirty: () => _dirty,
       refreshOn: Listenable.merge([_newLevel, _pkgName, _pkgDays, _pkgPrice]),
-      route: Routes.billing,
       child: Scaffold(
         appBar: widget.appBar,
         body: fields,
