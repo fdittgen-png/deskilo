@@ -386,6 +386,9 @@ class MoneyActionSet {
     ];
   }
 
+  /// #4655 — the owner, or an active co-owner: the legal identity is theirs, and the declarations theirs to file.
+  static bool _actsAsOwner(MoneyViewData data) => data.member?.actsAsOwner ?? false;
+
   /// The accounting side's doors, for the accounting page: the books'
   /// periods, the accounting systems and their transfers, the bank
   /// statements. Each keeps the gate it had on the purchases page.
@@ -398,8 +401,7 @@ class MoneyActionSet {
     final held = {for (final p in ref.watch(myPermissionsProvider)) p.wireName};
     bool has(List<String> any) =>
         (data.member?.isOwner ?? false) || any.any(held.contains);
-    // #4655 — the owner, or an active co-owner: the legal identity is theirs, and the declarations theirs to file.
-    final owner = data.member?.actsAsOwner ?? false;
+    final owner = _actsAsOwner(data);
     Widget door(String key, IconData icon, String title, String route) =>
         ListTile(
           key: ValueKey(key),
