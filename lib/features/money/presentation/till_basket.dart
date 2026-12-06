@@ -320,26 +320,31 @@ class _Footer extends StatelessWidget {
           OutlinedButton(key: const ValueKey('till-discount-ask'), onPressed: onAskApproval, child: Text(l10n.tillDiscountApproveAsk)),
         ],
         const FormGap(),
-        if (!laid.contains(TillFunction.payCash))
-          FilledButton(
-            key: const ValueKey('till-pay'),
-            style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56)),
-            onPressed: draft == null || state.busy ? null : onPay,
-            child: Text(l10n.tillPayCash),
-          ),
-        if (onCard != null && !laid.contains(TillFunction.payCard)) ...[
-          const FormGap.small(),
-          OutlinedButton(
-            key: const ValueKey('till-pay-card'),
-            style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(56)),
-            onPressed: draft == null || state.busy ? null : onCard,
-            child: Text(l10n.counterSalePayCard),
-          ),
-        ],
+        ..._pay(l10n, laid, payable: draft != null && !state.busy),
       ],
     ),
     );
   }
+
+  /// Take cash and Take card, but not the ones the till's layout already holds.
+  List<Widget> _pay(AppLocalizations l10n, Set<Enum> laid, {required bool payable}) => [
+    if (!laid.contains(TillFunction.payCash))
+      FilledButton(
+        key: const ValueKey('till-pay'),
+        style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56)),
+        onPressed: payable ? onPay : null,
+        child: Text(l10n.tillPayCash),
+      ),
+    if (onCard != null && !laid.contains(TillFunction.payCard)) ...[
+      const FormGap.small(),
+      OutlinedButton(
+        key: const ValueKey('till-pay-card'),
+        style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(56)),
+        onPressed: payable ? onCard : null,
+        child: Text(l10n.counterSalePayCard),
+      ),
+    ],
+  ];
 }
 
 class _Sold extends StatelessWidget {
