@@ -314,6 +314,39 @@ void main() {
     expect(find.text('Saved.'), findsOneWidget);
   });
 
+  // #4650 -- a wrong value is said under its field, and two quick presses add one package
+  testWidgets('a package without its values says which, and adds nothing', (tester) async {
+    final money = await pumpBilling(tester);
+    await tester.enterText(find.byKey(const ValueKey('billing-package-days')), 'x');
+    await tester.enterText(find.widgetWithText(TextField, 'Price'), 'abc');
+    await tester.tap(find.byTooltip('Add package'));
+    await _settle(tester);
+    expect(find.text('Give it a name.'), findsOneWidget);
+    expect(find.text('A whole number of days, at least 1.'), findsOneWidget);
+    expect(find.text('A number, please.'), findsOneWidget);
+    expect(money.packages, hasLength(1));
+  });
+
+  testWidgets('two quick presses of Add package add one package', (tester) async {
+    final money = await pumpBilling(tester);
+    await tester.enterText(find.byKey(const ValueKey('billing-package-name')), '10-day pack');
+    await tester.enterText(find.byKey(const ValueKey('billing-package-days')), '10');
+    await tester.enterText(find.widgetWithText(TextField, 'Price'), '70');
+    await tester.tap(find.byTooltip('Add package'));
+    await tester.tap(find.byTooltip('Add package'), warnIfMissed: false);
+    await _settle(tester);
+    expect(money.packages, hasLength(2));
+  });
+
+  // #4650 -- a level outside 1 to 100 is said under its field
+  testWidgets('a level outside 1 to 100 says so', (tester) async {
+    await pumpBilling(tester);
+    await tester.enterText(find.byKey(const ValueKey('billing-level-value')), '250');
+    await tester.tap(find.byKey(const ValueKey('billing-add-level')));
+    await tester.pump();
+    expect(find.text('A percentage from 1 to 100.'), findsOneWidget);
+  });
+
   testWidgets('toggling a package off deactivates it (0042)', (tester) async {
     final money = await pumpBilling(tester);
 

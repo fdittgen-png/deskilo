@@ -10,5 +10,13 @@
   "carnetSummary": "{halfDays, plural, one{{halfDays} mezza giornata · {price}} other{{halfDays} mezze giornate · {price}}}",
   "carnetBalance": "{count, plural, =0{Nessuna mezza giornata rimasta} one{1 mezza giornata rimasta} other{{count} mezze giornate rimaste}}",
   "carnetSell": "Vendi un carnet",
-  "carnetSold": "Carnet venduto — addebitato una volta sulla fattura del mese."
+  "carnetSold": "Carnet venduto — addebitato una volta sulla fattura del mese.",
+  "carnetHalfDaysRange": "Da 1 a 500 mezze giornate.",
+  "@carnetHalfDaysRange": {
+    "description": "#4650 carnets: carnetHalfDaysRange"
+  },
+  "carnetValidityInvalid": "Un numero intero di mesi, o niente per nessuna scadenza.",
+  "@carnetValidityInvalid": {
+    "description": "#4650 carnets: carnetValidityInvalid"
+  }
 }

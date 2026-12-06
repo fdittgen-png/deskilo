@@ -3159,6 +3159,10 @@
   "billingCustomersTitle": "Clients facturés",
   "billingCustomersUnavailable": "Les clients facturés ne sont pas encore disponibles sur cette installation. Rien n'a été modifié.",
   "billingFeeBands": "Paliers tarifaires",
+  "billingLevelRange": "Un pourcentage de 1 à 100.",
+  "@billingLevelRange": {
+    "description": "#4650 billing: billingLevelRange"
+  },
   "billingLevelValue": "Niveau (1–100)",
   "billingLevels": "Niveaux d'abonnement",
   "billingNewPackage": "Nouveau forfait",
@@ -3166,6 +3170,10 @@
     "description": "Title above the new-day-pack form on the billing screen (#537)"
   },
   "billingPackageDays": "Jours",
+  "billingPackageDaysInvalid": "Un nombre entier de jours, au moins 1.",
+  "@billingPackageDaysInvalid": {
+    "description": "#4650 billing: billingPackageDaysInvalid"
+  },
   "billingPackageName": "Nom",
   "billingPackageSummary": "{days, plural, one{{days} jour · {price}} other{{days} jours · {price}}}",
   "billingPackages": "Forfaits de jours",
@@ -4251,11 +4259,19 @@
   "carnetAdd": "Ajouter un carnet",
   "carnetBalance": "{count, plural, =0{Plus de demi-journée} one{1 demi-journée restante} other{{count} demi-journées restantes}}",
   "carnetHalfDays": "Demi-journées",
+  "carnetHalfDaysRange": "De 1 à 500 demi-journées.",
+  "@carnetHalfDaysRange": {
+    "description": "#4650 carnets: carnetHalfDaysRange"
+  },
   "carnetName": "Nom",
   "carnetSell": "Vendre un carnet",
   "carnetSold": "Carnet vendu — facturé une fois sur la facture du mois.",
   "carnetSummary": "{halfDays, plural, one{{halfDays} demi-journée · {price}} other{{halfDays} demi-journées · {price}}}",
   "carnetValidity": "Validité (mois, vide = n'expire jamais)",
+  "carnetValidityInvalid": "Un nombre entier de mois, ou rien pour sans fin.",
+  "@carnetValidityInvalid": {
+    "description": "#4650 carnets: carnetValidityInvalid"
+  },
   "carnetsEmpty": "Aucun carnet pour l'instant.",
   "carnetsTitle": "Carnets",
   "cashHubInOut": "Entrées et sorties par mois",

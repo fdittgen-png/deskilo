@@ -7,6 +7,7 @@ import '../../../../core/i18n/workspace_currency.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
+import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../application/carnets.dart';
@@ -29,6 +30,10 @@ class _CarnetsEditorState extends ConsumerState<CarnetsEditor> {
   final _price = TextEditingController();
   final _validity = TextEditingController();
 
+  /// #4650 -- what is wrong, by field (`name`, `halfDays`, `price`, `validity`), and whether a carnet is being added.
+  Map<String, String> _errors = const {};
+  bool _busy = false;
+
   @override
   void dispose() {
     _name.dispose();
@@ -39,29 +44,38 @@ class _CarnetsEditorState extends ConsumerState<CarnetsEditor> {
   }
 
   Future<void> _add() async {
+    if (_busy) return;
+    final l10n = context.l10n;
     final name = _name.text.trim();
     final halfDays = int.tryParse(_halfDays.text.trim());
     final price = appFormatOf(context).parseMinor(_price.text);
     final validityRaw = _validity.text.trim();
     final validity = validityRaw.isEmpty ? null : int.tryParse(validityRaw);
-    if (name.isEmpty ||
-        halfDays == null ||
-        halfDays < 1 ||
-        halfDays > 500 ||
-        price == null ||
-        (validityRaw.isNotEmpty && validity == null)) {
-      return;
-    }
+    // #4650 -- each field that does not hold is said under it; one press adds one carnet
+    final errors = {
+      if (name.isEmpty) 'name': l10n.sessionNameRequired,
+      if (halfDays == null || halfDays < 1 || halfDays > 500) 'halfDays': l10n.carnetHalfDaysRange,
+      if (price == null) 'price': l10n.fieldProblemNotANumber,
+      if (validityRaw.isNotEmpty && validity == null) 'validity': l10n.carnetValidityInvalid,
+    };
+    setState(() {
+      _errors = errors;
+      _busy = errors.isEmpty;
+    });
+    if (errors.isNotEmpty || halfDays == null || price == null) return;
     final ok = await runGuarded(
       context,
       domain: 'money',
       message: 'carnet create failed',
+      errorText: l10n.workspaceGenericError,
       action: () => addCarnet(ref,
           name: name,
           halfDays: halfDays,
           priceCents: price,
           validityMonths: validity),
     );
+    if (mounted) setState(() => _busy = false);
+    if (ok && mounted) AppSnack.success(context, l10n.billingSaved);
     if (ok) {
       _name.clear();
       _halfDays.clear();
@@ -104,6 +118,7 @@ class _CarnetsEditorState extends ConsumerState<CarnetsEditor> {
               context,
               domain: 'money',
               message: 'carnet toggle failed',
+              errorText: l10n.workspaceGenericError,
               action: () => setCarnetActive(ref, p.id, active: on),
             ),
           ),
@@ -111,6 +126,7 @@ class _CarnetsEditorState extends ConsumerState<CarnetsEditor> {
           key: const ValueKey('carnet-name'),
           controller: _name,
           label: l10n.carnetName,
+          error: _errors['name'],
         ),
         Row(children: [
           Expanded(
@@ -119,6 +135,7 @@ class _CarnetsEditorState extends ConsumerState<CarnetsEditor> {
               controller: _halfDays,
               keyboardType: TextInputType.number,
               label: l10n.carnetHalfDays,
+              error: _errors['halfDays'],
             ),
           ),
           const SizedBox(width: AppSpacing.sm),
@@ -130,6 +147,7 @@ class _CarnetsEditorState extends ConsumerState<CarnetsEditor> {
                   const TextInputType.numberWithOptions(decimal: true),
               label: l10n.servicesPrice,
               suffixText: money.currencySymbol,
+              error: _errors['price'],
             ),
           ),
         ]),
@@ -138,13 +156,14 @@ class _CarnetsEditorState extends ConsumerState<CarnetsEditor> {
           controller: _validity,
           keyboardType: TextInputType.number,
           label: l10n.carnetValidity,
+          error: _errors['validity'],
         ),
         const SizedBox(height: AppSpacing.sm),
         Align(
           alignment: Alignment.centerLeft,
           child: FilledButton.tonalIcon(
             key: const ValueKey('carnet-add'),
-            onPressed: _add,
+            onPressed: _busy ? null : _add,
             icon: const Icon(Icons.add),
             label: Text(l10n.carnetAdd),
           ),

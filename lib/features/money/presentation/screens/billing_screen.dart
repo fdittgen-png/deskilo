@@ -108,6 +108,11 @@ class _BillingEditorState extends ConsumerState<_BillingEditor> {
   /// rather than re-taxed.
   String _pkgVatRateId = '';
 
+  /// #4650 -- what is wrong with a level or a package as typed, and whether a package is being added.
+  String? _levelError;
+  Map<String, String> _pkgErrors = const {};
+  bool _pkgBusy = false;
+
   /// Unsaved tariff-rate pick (#542); null = show the stored one.
   String? _tariffVatRateDraft;
 
@@ -314,8 +319,13 @@ class _BillingEditorState extends ConsumerState<_BillingEditor> {
 
   void _addLevel() {
     final value = int.tryParse(_newLevel.text.trim());
-    if (value == null || value < 1 || value > 100) return;
+    // #4650 -- a value that is not a level is said under the field
+    if (value == null || value < 1 || value > 100) {
+      setState(() => _levelError = context.l10n.billingLevelRange);
+      return;
+    }
     setState(() {
+      _levelError = null;
       if (SubscriptionLevels.presets.contains(value)) {
         _enabledPresets.add(value);
       } else if (!_extraLevels.contains(value)) {
@@ -331,12 +341,23 @@ class _BillingEditorState extends ConsumerState<_BillingEditor> {
 
   Future<void> _addPackage() async {
     final workspace = ref.read(currentWorkspaceProvider).value;
-    if (workspace == null) return;
+    if (workspace == null || _pkgBusy) return;
+    final l10n = context.l10n;
     final name = _pkgName.text.trim();
     final days = int.tryParse(_pkgDays.text.trim());
     final price = appFormatOf(context).parseMinor(_pkgPrice.text);
-    if (name.isEmpty || days == null || days < 1 || price == null) return;
-    if (!await _run(
+    // #4650 -- each field that does not hold is said under it; one press adds one package
+    final errors = {
+      if (name.isEmpty) 'name': l10n.sessionNameRequired,
+      if (days == null || days < 1) 'days': l10n.billingPackageDaysInvalid,
+      if (price == null) 'price': l10n.fieldProblemNotANumber,
+    };
+    setState(() {
+      _pkgErrors = errors;
+      _pkgBusy = errors.isEmpty;
+    });
+    if (errors.isNotEmpty || days == null || price == null) return;
+    final added = await _run(
       'package create failed',
       () => ref.read(commercialTermsProvider).createPackage(
             workspace.id,
@@ -345,9 +366,9 @@ class _BillingEditorState extends ConsumerState<_BillingEditor> {
             priceCents: price,
             vatRateId: _pkgVatRateId,
           ),
-    )) {
-      return;
-    }
+    );
+    if (mounted) setState(() => _pkgBusy = false);
+    if (!added) return;
     _pkgName.clear();
     _pkgDays.clear();
     _pkgPrice.clear();
@@ -485,7 +506,7 @@ class _BillingEditorState extends ConsumerState<_BillingEditor> {
           onExtraDeleted: (level) =>
               setState(() => _extraLevels.remove(level)),
         ),
-        BillingNewLevelRow(controller: _newLevel, onAdd: _addLevel),
+        BillingNewLevelRow(controller: _newLevel, onAdd: _addLevel, error: _levelError),
         SwitchListTile(
           key: const ValueKey('billing-allow-custom'),
           contentPadding: EdgeInsets.zero,
@@ -524,6 +545,8 @@ class _BillingEditorState extends ConsumerState<_BillingEditor> {
           days: _pkgDays,
           price: _pkgPrice,
           onAdd: _addPackage,
+          errors: _pkgErrors,
+          busy: _pkgBusy,
         ),
         VatRateField(
           key: const ValueKey('billing-vat-rate-field'),

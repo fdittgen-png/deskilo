@@ -59,5 +59,13 @@
   "carnetSold": "Carnet sold — charged once on this month's bill.",
   "@carnetSold": {
     "description": "#1279 carnets: carnetSold"
+  },
+  "carnetHalfDaysRange": "From 1 to 500 half-days.",
+  "@carnetHalfDaysRange": {
+    "description": "#4650 carnets: carnetHalfDaysRange"
+  },
+  "carnetValidityInvalid": "A whole number of months, or nothing for no end.",
+  "@carnetValidityInvalid": {
+    "description": "#4650 carnets: carnetValidityInvalid"
   }
 }

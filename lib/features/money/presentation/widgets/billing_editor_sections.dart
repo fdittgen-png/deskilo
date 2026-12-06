@@ -129,10 +129,14 @@ class BillingNewLevelRow extends StatelessWidget {
     super.key,
     required this.controller,
     required this.onAdd,
+    this.error,
   });
 
   final TextEditingController controller;
   final VoidCallback onAdd;
+
+  /// #4650 -- what is wrong with the value typed, under it.
+  final String? error;
 
   @override
   Widget build(BuildContext context) {
@@ -145,6 +149,7 @@ class BillingNewLevelRow extends StatelessWidget {
             controller: controller,
             keyboardType: TextInputType.number,
             label: l10n.billingLevelValue,
+            error: error,
             onSubmitted: (_) => onAdd(),
           ),
         ),
@@ -213,7 +218,15 @@ class BillingNewPackageRow extends StatelessWidget {
     required this.days,
     required this.price,
     required this.onAdd,
+    this.errors = const {},
+    this.busy = false,
   });
+
+  /// #4650 -- what is wrong, by field (`name`, `days`, `price`), under each.
+  final Map<String, String> errors;
+
+  /// #4650 -- while the package is being added: one press makes one package.
+  final bool busy;
 
   /// The workspace currency's symbol, beside the price (#3072).
   final String currencySymbol;
@@ -231,16 +244,20 @@ class BillingNewPackageRow extends StatelessWidget {
         Expanded(
           flex: 3,
           child: AppTextField(
+            key: const ValueKey('billing-package-name'),
             controller: name,
             label: l10n.billingPackageName,
+            error: errors['name'],
           ),
         ),
         const SizedBox(width: AppSpacing.sm),
         Expanded(
           child: AppTextField(
+            key: const ValueKey('billing-package-days'),
             controller: days,
             keyboardType: TextInputType.number,
             label: l10n.billingPackageDays,
+            error: errors['days'],
           ),
         ),
         const SizedBox(width: AppSpacing.sm),
@@ -251,13 +268,14 @@ class BillingNewPackageRow extends StatelessWidget {
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
             label: l10n.servicesPrice,
             suffixText: currencySymbol,
+            error: errors['price'],
           ),
         ),
         IconButton(
           key: const ValueKey('billing-add-package'),
           icon: const Icon(Icons.add_circle_outline),
           tooltip: l10n.billingAddPackage,
-          onPressed: onAdd,
+          onPressed: busy ? null : onAdd,
         ),
       ],
     );

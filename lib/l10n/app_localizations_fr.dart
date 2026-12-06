@@ -5671,6 +5671,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get billingFeeBands => 'Paliers tarifaires';
 
   @override
+  String get billingLevelRange => 'Un pourcentage de 1 à 100.';
+
+  @override
   String get billingLevelValue => 'Niveau (1–100)';
 
   @override
@@ -5681,6 +5684,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get billingPackageDays => 'Jours';
+
+  @override
+  String get billingPackageDaysInvalid =>
+      'Un nombre entier de jours, au moins 1.';
 
   @override
   String get billingPackageName => 'Nom';
@@ -7438,6 +7445,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get carnetHalfDays => 'Demi-journées';
 
   @override
+  String get carnetHalfDaysRange => 'De 1 à 500 demi-journées.';
+
+  @override
   String get carnetName => 'Nom';
 
   @override
@@ -7460,6 +7470,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get carnetValidity => 'Validité (mois, vide = n\'expire jamais)';
+
+  @override
+  String get carnetValidityInvalid =>
+      'Un nombre entier de mois, ou rien pour sans fin.';
 
   @override
   String get carnetsEmpty => 'Aucun carnet pour l\'instant.';

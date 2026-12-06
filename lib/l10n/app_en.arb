@@ -7380,6 +7380,10 @@
   "@billingFeeBands": {
     "description": "Section header of the fee-band editor"
   },
+  "billingLevelRange": "A percentage from 1 to 100.",
+  "@billingLevelRange": {
+    "description": "#4650 billing: billingLevelRange"
+  },
   "billingLevelValue": "Level (1–100)",
   "@billingLevelValue": {
     "description": "Label of the new-level percentage input"
@@ -7395,6 +7399,10 @@
   "billingPackageDays": "Days",
   "@billingPackageDays": {
     "description": "Label of the new-package day-count field"
+  },
+  "billingPackageDaysInvalid": "A whole number of days, at least 1.",
+  "@billingPackageDaysInvalid": {
+    "description": "#4650 billing: billingPackageDaysInvalid"
   },
   "billingPackageName": "Name",
   "@billingPackageName": {
@@ -9642,6 +9650,10 @@
   "@carnetHalfDays": {
     "description": "#1279 carnets: carnetHalfDays"
   },
+  "carnetHalfDaysRange": "From 1 to 500 half-days.",
+  "@carnetHalfDaysRange": {
+    "description": "#4650 carnets: carnetHalfDaysRange"
+  },
   "carnetName": "Name",
   "@carnetName": {
     "description": "#1279 carnets: carnetName"
@@ -9669,6 +9681,10 @@
   "carnetValidity": "Valid for (months, empty = never expires)",
   "@carnetValidity": {
     "description": "#1279 carnets: carnetValidity"
+  },
+  "carnetValidityInvalid": "A whole number of months, or nothing for no end.",
+  "@carnetValidityInvalid": {
+    "description": "#4650 carnets: carnetValidityInvalid"
   },
   "carnetsEmpty": "No carnet yet.",
   "@carnetsEmpty": {

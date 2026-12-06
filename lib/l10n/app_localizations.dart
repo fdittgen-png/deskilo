@@ -8843,6 +8843,12 @@ abstract class AppLocalizations {
   /// **'Fee bands'**
   String get billingFeeBands;
 
+  /// #4650 billing: billingLevelRange
+  ///
+  /// In en, this message translates to:
+  /// **'A percentage from 1 to 100.'**
+  String get billingLevelRange;
+
   /// Label of the new-level percentage input
   ///
   /// In en, this message translates to:
@@ -8866,6 +8872,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Days'**
   String get billingPackageDays;
+
+  /// #4650 billing: billingPackageDaysInvalid
+  ///
+  /// In en, this message translates to:
+  /// **'A whole number of days, at least 1.'**
+  String get billingPackageDaysInvalid;
 
   /// Label of the new-package name field
   ///
@@ -11487,6 +11499,12 @@ abstract class AppLocalizations {
   /// **'Half-days'**
   String get carnetHalfDays;
 
+  /// #4650 carnets: carnetHalfDaysRange
+  ///
+  /// In en, this message translates to:
+  /// **'From 1 to 500 half-days.'**
+  String get carnetHalfDaysRange;
+
   /// #1279 carnets: carnetName
   ///
   /// In en, this message translates to:
@@ -11516,6 +11534,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Valid for (months, empty = never expires)'**
   String get carnetValidity;
+
+  /// #4650 carnets: carnetValidityInvalid
+  ///
+  /// In en, this message translates to:
+  /// **'A whole number of months, or nothing for no end.'**
+  String get carnetValidityInvalid;
 
   /// #1279 carnets: carnetsEmpty
   ///

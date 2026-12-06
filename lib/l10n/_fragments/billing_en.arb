@@ -417,5 +417,13 @@
         "type": "int"
       }
     }
+  },
+  "billingLevelRange": "A percentage from 1 to 100.",
+  "@billingLevelRange": {
+    "description": "#4650 billing: billingLevelRange"
+  },
+  "billingPackageDaysInvalid": "A whole number of days, at least 1.",
+  "@billingPackageDaysInvalid": {
+    "description": "#4650 billing: billingPackageDaysInvalid"
   }
 }

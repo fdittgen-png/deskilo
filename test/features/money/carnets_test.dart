@@ -65,6 +65,22 @@ void main() {
     expect(credits.products.single.active, isFalse);
   });
 
+  // #4650 -- a carnet with a wrong value says which field, and adds nothing
+  testWidgets('a carnet whose price cannot be read says so under the price', (tester) async {
+    final credits = FakeCreditRepository();
+    await _pumpBilling(tester, credits, carnetsOn: true);
+    await tester.ensureVisible(find.byKey(const ValueKey('carnets-editor')));
+    await tester.enterText(find.byKey(const ValueKey('carnet-name')), 'Carnet 10');
+    await tester.enterText(find.byKey(const ValueKey('carnet-half-days')), '900');
+    await tester.enterText(find.byKey(const ValueKey('carnet-price')), 'abc');
+    await tester.ensureVisible(find.byKey(const ValueKey('carnet-add')));
+    await tester.tap(find.byKey(const ValueKey('carnet-add')));
+    await tester.pump();
+    expect(find.text('From 1 to 500 half-days.'), findsOneWidget);
+    expect(find.text('A number, please.'), findsOneWidget);
+    expect(credits.products, isEmpty);
+  });
+
   Future<void> pumpMemberPage(WidgetTester tester, FakeCreditRepository credits,
       {bool admin = true}) async {
     await tester.binding.setSurfaceSize(const Size(800, 2400));

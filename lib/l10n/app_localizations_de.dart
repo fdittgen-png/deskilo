@@ -5659,6 +5659,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get billingFeeBands => 'Gebührenbänder';
 
   @override
+  String get billingLevelRange => 'Ein Prozentsatz von 1 bis 100.';
+
+  @override
   String get billingLevelValue => 'Stufe (1–100)';
 
   @override
@@ -5669,6 +5672,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get billingPackageDays => 'Tage';
+
+  @override
+  String get billingPackageDaysInvalid =>
+      'Eine ganze Zahl von Tagen, mindestens 1.';
 
   @override
   String get billingPackageName => 'Name';
@@ -7423,6 +7430,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get carnetHalfDays => 'Halbtage';
 
   @override
+  String get carnetHalfDaysRange => 'Von 1 bis 500 halben Tagen.';
+
+  @override
   String get carnetName => 'Name';
 
   @override
@@ -7445,6 +7455,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get carnetValidity => 'Gültig (Monate, leer = läuft nie ab)';
+
+  @override
+  String get carnetValidityInvalid =>
+      'Eine ganze Zahl von Monaten, oder nichts für kein Ende.';
 
   @override
   String get carnetsEmpty => 'Noch keine Mehrfachkarte.';
