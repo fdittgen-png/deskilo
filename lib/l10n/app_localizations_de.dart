@@ -49022,6 +49022,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get vatDeclOwnerFiles =>
+      'Erklärungen erstellt und reicht der Eigentümer ein; Sie können sie lesen und ihre Dateien exportieren.';
+
+  @override
   String get vatDeclPayable => 'Zahllast';
 
   @override

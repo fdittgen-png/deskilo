@@ -6809,7 +6809,7 @@ Un taux change à partir d'une date donnée. Les anciennes prestations gardent l
 
 **Public:** Propriétaire
 
-Vous voulez la TVA d'une période calculée à partir de vos factures et de vos encaissements, prête à déposer auprès de l'administration fiscale ou à remettre à votre comptable.
+Vous voulez la TVA d'une période calculée à partir de vos factures et de vos encaissements, prête à déposer auprès de l'administration fiscale ou à remettre à votre comptable. Qui lit les finances ouvre la page, lit les déclarations et en exporte les fichiers ; seul le propriétaire prépare et dépose une déclaration.
 
 <p><img src="images/user-money-vat-declaration.fr.b8fa17aa9.jpg" width="280"></p>
 

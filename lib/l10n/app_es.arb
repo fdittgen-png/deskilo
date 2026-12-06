@@ -28796,6 +28796,7 @@
     "description": "Net taxable base column"
   },
   "vatDeclNetAmount": "Base imponible {amount}",
+  "vatDeclOwnerFiles": "Las declaraciones las prepara y presenta el propietario; usted puede leerlas y exportar sus archivos.",
   "vatDeclPayable": "IVA a ingresar",
   "@vatDeclPayable": {
     "description": "#2357 input VAT: vatDeclPayable"

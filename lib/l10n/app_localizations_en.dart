@@ -48477,6 +48477,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get vatDeclOwnerFiles =>
+      'Declarations are prepared and filed by the owner; you can read them and export their files.';
+
+  @override
   String get vatDeclPayable => 'VAT payable';
 
   @override

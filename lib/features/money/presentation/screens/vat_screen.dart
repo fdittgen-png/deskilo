@@ -20,6 +20,7 @@ import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/sectioned_page.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../workspace/domain/workspace_feature.dart';
+import '../../../workspace/domain/workspace_permission.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../application/save_vat_rates.dart';
 import '../../domain/vat_catalogue.dart';
@@ -324,7 +325,8 @@ class _VatScreenState extends ConsumerState<VatScreen> {
         ],
         actions: [
           // The periodic return, one tap from where VAT lives.
-          if (declarationsOn) _declarationsButton(),
+          // #4655 — the declarations open for the owner or who reads the finances.
+          if (declarationsOn && _readsDeclarations) _declarationsButton(),
           FilledButton(
             key: const ValueKey('vat-save'),
             onPressed: _saving ? null : _save,
@@ -388,6 +390,11 @@ class _VatScreenState extends ConsumerState<VatScreen> {
         ),
     ]);
   }
+
+  /// #4655 — whether the declarations page opens for the person: the owner, or who reads the finances.
+  bool get _readsDeclarations =>
+      (ref.watch(myMemberProvider).value?.actsAsOwner ?? false) ||
+      ref.watch(myPermissionsProvider).contains(WorkspacePermission.viewFinances);
 
   Widget _declarationsButton() {
     final l10n = context.l10n;

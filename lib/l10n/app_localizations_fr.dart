@@ -49076,6 +49076,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get vatDeclOwnerFiles =>
+      'Les déclarations sont préparées et déposées par le propriétaire ; vous pouvez les lire et en exporter les fichiers.';
+
+  @override
   String get vatDeclPayable => 'TVA à payer';
 
   @override

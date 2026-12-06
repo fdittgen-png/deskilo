@@ -1,8 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #4655 -- one gate per page: for each person, the menu offers the legal identity and the stock settings exactly
-// when the router opens them. The legal identity is the owner's (the server's column guard on workspaces); the
-// stock settings open for who manages the stock or the configuration, and for who changes the stock rules.
+// #4655 -- one gate per page, decided by what the server allows: for each person, the menu offers the legal identity,
+// the stock settings, the VAT declarations and the payment instructions exactly when the router opens them. The legal
+// identity is the owner's (the server's column guard on workspaces); the stock settings open for who manages the stock
+// or the configuration, and for who changes the stock rules; the declarations for the owner and who reads the
+// finances; the payment instructions for who manages the integrations.
 import 'package:deskilo/app/shell/shell_drawer_entries.dart';
 import 'package:deskilo/app/shell/shell_stock_entries.dart';
 import 'package:deskilo/core/demo/data/auth_repository.dart';
@@ -67,17 +69,37 @@ const _people = <_Person>[
     admin: false,
     extra: [WorkspacePermission.manageConfiguration],
   ),
+  (
+    name: 'finance reader',
+    owner: false,
+    admin: false,
+    extra: [WorkspacePermission.viewFinances],
+  ),
+  (
+    name: 'biller',
+    owner: false,
+    admin: false,
+    extra: [WorkspacePermission.manageBilling],
+  ),
+  (
+    name: 'integrator',
+    owner: false,
+    admin: false,
+    extra: [WorkspacePermission.manageIntegrations],
+  ),
 ];
 
 const _pages = {
   '/legal-identity': 'drawer-legal-identity',
   '/stock/settings': 'drawer-stock-settings',
+  '/vat-declarations': 'drawer-vat-declarations',
+  '/payment-methods': 'drawer-payment-methods',
 };
 
 void main() {
   for (final person in _people) {
     testWidgets(
-      '${person.name}: the menu offers the legal identity and the stock settings exactly when they open',
+      '${person.name}: the menu offers each settings page exactly when it opens',
       (tester) async {
         final app = await bootRouter(
           tester,
@@ -100,7 +122,11 @@ void main() {
               container.read(myMemberProvider).value?.actsAsOwner ?? false,
         );
         final offered = {
-          for (final e in [...entries.accounting(), ...entries.stockPages()])
+          for (final e in [
+            ...entries.accounting(),
+            ...entries.stockPages(),
+            ...entries.administration(),
+          ])
             e.key,
         };
         for (final MapEntry(key: page, value: entry) in _pages.entries) {
@@ -121,6 +147,20 @@ void main() {
             await resolveRoute(app, '/stock/settings'),
             '/stock/settings',
             reason: 'the stock rules are theirs',
+          );
+        }
+        if (person.name == 'finance reader') {
+          expect(
+            await resolveRoute(app, '/vat-declarations'),
+            '/vat-declarations',
+            reason: 'the server lets them read the declarations',
+          );
+        }
+        if (person.name == 'integrator') {
+          expect(
+            await resolveRoute(app, '/payment-methods'),
+            '/payment-methods',
+            reason: 'the server lets them write the payment instructions',
           );
         }
         if (person.name == 'owner') {

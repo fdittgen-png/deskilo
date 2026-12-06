@@ -424,7 +424,8 @@ class MoneyActionSet {
             '/vat'),
       if (data.invoicingOn &&
           data.vatDeclarationsOn &&
-          has(['manageBilling', 'viewFinances']))
+          // #4655 — the route's gate: the owner, or who reads the finances.
+          ((data.member?.actsAsOwner ?? false) || has(['viewFinances'])))
         door('accounting-hub-vat-declarations', Icons.receipt_long_outlined,
             l10n.vatDeclTitle, '/vat-declarations'),
       if (data.numberSequencesOn && has(['manageBilling']))

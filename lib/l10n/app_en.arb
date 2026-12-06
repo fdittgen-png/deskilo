@@ -62982,6 +62982,10 @@
       }
     }
   },
+  "vatDeclOwnerFiles": "Declarations are prepared and filed by the owner; you can read them and export their files.",
+  "@vatDeclOwnerFiles": {
+    "description": "#4655 VAT declarations: a reader who may not prepare or file is told who does."
+  },
   "vatDeclPayable": "VAT payable",
   "@vatDeclPayable": {
     "description": "#2357 input VAT: vatDeclPayable"

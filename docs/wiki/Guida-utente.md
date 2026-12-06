@@ -6809,7 +6809,7 @@ Un'aliquota cambia a partire da una data. Le operazioni passate conservano il ve
 
 **Destinatari:** Proprietario
 
-Vuole l'IVA di un periodo calcolata dalle Sue fatture e dagli incassi, pronta da presentare all'amministrazione finanziaria o da consegnare al Suo commercialista.
+Vuole l'IVA di un periodo calcolata dalle Sue fatture e dagli incassi, pronta da presentare all'amministrazione finanziaria o da consegnare al Suo commercialista. Chi legge le finanze apre la pagina, legge le dichiarazioni ed esporta i loro file; solo il proprietario prepara e presenta una dichiarazione.
 
 <p><img src="images/user-money-vat-declaration.it.b8fa17aa9.jpg" width="280"></p>
 

@@ -6809,7 +6809,7 @@ Un tipo cambia a partir de una fecha determinada. Las operaciones antiguas conse
 
 **Público:** Propietario
 
-Quiere el IVA de un periodo calculado a partir de sus facturas y cobros, listo para presentarlo ante la administración tributaria o entregarlo a su gestor.
+Quiere el IVA de un periodo calculado a partir de sus facturas y cobros, listo para presentarlo ante la administración tributaria o entregarlo a su gestor. Quien lee las finanzas abre la página, lee las declaraciones y exporta sus archivos; solo el propietario prepara y presenta una declaración.
 
 <p><img src="images/user-money-vat-declaration.es.b8fa17aa9.jpg" width="280"></p>
 

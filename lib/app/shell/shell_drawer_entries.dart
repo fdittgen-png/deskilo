@@ -274,7 +274,8 @@ class DrawerEntries {
             route: '/vat'),
       if (invoicing &&
           features.contains(WorkspaceFeature.vatDeclarations) &&
-          (billing || may(WorkspacePermission.viewFinances)))
+          // #4655 — the route's gate: the owner, or who reads the finances.
+          (actsAsOwner || may(WorkspacePermission.viewFinances)))
         DrawerEntry('drawer-vat-declarations', Icons.receipt_long_outlined,
             l10n.vatDeclTitle, () => go('/vat-declarations'),
             route: '/vat-declarations'),

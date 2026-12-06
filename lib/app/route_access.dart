@@ -169,8 +169,9 @@ const Map<String, Set<WorkspacePermission>> routePermissions = {
   '/billing': {_P.manageBilling},
   '/settings/number-sequences': {_P.manageBilling},
   '/vat': {_P.manageBilling},
-  '/vat-declarations': {_P.manageBilling, _P.viewFinances},
-  '/vat-declarations/:id': {_P.manageBilling, _P.viewFinances},
+  // #4655 — the declarations are read under the finances (the server's read); the owner prepares and files them.
+  '/vat-declarations': {_P.viewFinances},
+  '/vat-declarations/:id': {_P.viewFinances},
   '/services': {_P.manageServices},
   '/accessories': {_P.manageServices},
   '/payment-methods': {_P.manageIntegrations},

@@ -77522,6 +77522,12 @@ abstract class AppLocalizations {
   /// **'Net base {amount}'**
   String vatDeclNetAmount(String amount);
 
+  /// #4655 VAT declarations: a reader who may not prepare or file is told who does.
+  ///
+  /// In en, this message translates to:
+  /// **'Declarations are prepared and filed by the owner; you can read them and export their files.'**
+  String get vatDeclOwnerFiles;
+
   /// #2357 input VAT: vatDeclPayable
   ///
   /// In en, this message translates to:

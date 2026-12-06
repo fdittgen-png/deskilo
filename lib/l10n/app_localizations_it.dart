@@ -48929,6 +48929,10 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get vatDeclOwnerFiles =>
+      'Le dichiarazioni le prepara e le presenta il proprietario; può leggerle ed esportarne i file.';
+
+  @override
   String get vatDeclPayable => 'IVA a debito netta';
 
   @override

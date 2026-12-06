@@ -310,7 +310,8 @@ List<RouteBase> _configurationRoutes(RouteEnv env) {
       ),
       builder: (context, state) => const KioskDevicesScreen(),
     ),
-    // The workspace's manual payment methods (#486) — owner-only.
+    // The workspace's manual payment methods (#486) — #4655: for who manages the integrations (and the owner, who
+    // holds every right), as the server's workspaces_delegated_columns lets them write payment_instructions.
     GoRoute(
       path: '/payment-methods',
       redirect: env.guard(

@@ -454,6 +454,9 @@ List<RouteBase> _financeRoutes(RouteEnv env) {
             WorkspaceFeature.invoicing,
             WorkspaceFeature.vatDeclarations,
           ],
+          // #4655 — read by who reads the finances (vat_declarations_select); prepared and filed by the owner
+          // (save_vat_declaration, mark_vat_declaration_submitted), whose buttons the page shows them alone.
+          permission: WorkspacePermission.viewFinances,
           bypass: RoleBypass.owner,
           to: '/money',
         ),

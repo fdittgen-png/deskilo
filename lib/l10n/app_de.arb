@@ -28796,6 +28796,7 @@
     "description": "Net taxable base column"
   },
   "vatDeclNetAmount": "Bemessungsgrundlage {amount}",
+  "vatDeclOwnerFiles": "Erklärungen erstellt und reicht der Eigentümer ein; Sie können sie lesen und ihre Dateien exportieren.",
   "vatDeclPayable": "Zahllast",
   "@vatDeclPayable": {
     "description": "#2357 input VAT: vatDeclPayable"
