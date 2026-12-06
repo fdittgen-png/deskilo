@@ -5782,6 +5782,9 @@
   "devicePairingTypeHelper": "I 10 caratteri accanto al codice QR del terminale, per esempio 3DNGP-UN9CG.",
   "devicePairingWithdraw": "Ritirare il codice",
   "devicePairingWrongFingerprint": "L'impronta non corrisponde a questo dispositivo.",
+  "devicesColBoard": "Scheda",
+  "devicesColContact": "Ultimo contatto",
+  "devicesColStatus": "Stato",
   "directoryApproximate": "Posizione approssimativa dell’indirizzo",
   "directoryCheckedIn": "Presente",
   "directoryCheckedInSeat": "Presente · {seat}",
@@ -16795,6 +16798,10 @@
   "privacyEraseOwner": "Un proprietario prima cede lo spazio (Membri e piani → Comproprietà).",
   "@privacyEraseOwner": {
     "description": "#719 - privacy & data"
+  },
+  "privacyErasePhraseLabel": "Parola di conferma",
+  "@privacyErasePhraseLabel": {
+    "description": "#4661 privacy: the label of the field where the erase phrase is typed."
   },
   "privacyEraseTarget": "Questo cancella i Suoi dati solo in {space}. I Suoi altri spazi e le altre installazioni conservano i propri dati.",
   "@privacyEraseTarget": {

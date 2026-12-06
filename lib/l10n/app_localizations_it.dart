@@ -9903,6 +9903,15 @@ class AppLocalizationsIt extends AppLocalizations {
       'L\'impronta non corrisponde a questo dispositivo.';
 
   @override
+  String get devicesColBoard => 'Scheda';
+
+  @override
+  String get devicesColContact => 'Ultimo contatto';
+
+  @override
+  String get devicesColStatus => 'Stato';
+
+  @override
   String get directoryApproximate => 'Posizione approssimativa dell’indirizzo';
 
   @override
@@ -29396,6 +29405,9 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get privacyEraseOwner =>
       'Un proprietario prima cede lo spazio (Membri e piani → Comproprietà).';
+
+  @override
+  String get privacyErasePhraseLabel => 'Parola di conferma';
 
   @override
   String privacyEraseTarget(String space) {

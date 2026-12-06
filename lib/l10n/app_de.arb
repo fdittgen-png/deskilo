@@ -5782,6 +5782,9 @@
   "devicePairingTypeHelper": "Die 10 Zeichen neben dem QR-Code des Terminals, zum Beispiel 3DNGP-UN9CG.",
   "devicePairingWithdraw": "Code zurückziehen",
   "devicePairingWrongFingerprint": "Der Fingerabdruck passt nicht zu diesem Gerät.",
+  "devicesColBoard": "Platine",
+  "devicesColContact": "Letzter Kontakt",
+  "devicesColStatus": "Zustand",
   "directoryApproximate": "Ungefähre Lage der Adresse",
   "directoryCheckedIn": "Eingecheckt",
   "directoryCheckedInSeat": "Eingecheckt · {seat}",
@@ -16795,6 +16798,10 @@
   "privacyEraseOwner": "Ein Eigentümer übergibt den Bereich zuerst (Mitglieder & Tarife → Miteigentum).",
   "@privacyEraseOwner": {
     "description": "#719 - privacy & data"
+  },
+  "privacyErasePhraseLabel": "Bestätigungswort",
+  "@privacyErasePhraseLabel": {
+    "description": "#4661 privacy: the label of the field where the erase phrase is typed."
   },
   "privacyEraseTarget": "Dies löscht Ihre Daten nur in {space}. Ihre anderen Bereiche und andere Installationen behalten ihre eigenen Daten.",
   "@privacyEraseTarget": {

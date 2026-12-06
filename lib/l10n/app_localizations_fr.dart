@@ -9943,6 +9943,15 @@ class AppLocalizationsFr extends AppLocalizations {
       'L\'empreinte ne correspond pas à cet appareil.';
 
   @override
+  String get devicesColBoard => 'Carte';
+
+  @override
+  String get devicesColContact => 'Dernier contact';
+
+  @override
+  String get devicesColStatus => 'État';
+
+  @override
   String get directoryApproximate => 'Position approximative de l’adresse';
 
   @override
@@ -29485,6 +29494,9 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get privacyEraseOwner =>
       'Un propriétaire transmet d\'abord l\'espace (Membres et forfaits → Copropriété).';
+
+  @override
+  String get privacyErasePhraseLabel => 'Mot de confirmation';
 
   @override
   String privacyEraseTarget(String space) {

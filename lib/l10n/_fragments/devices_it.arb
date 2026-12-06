@@ -67,5 +67,8 @@
   "devicePairingSeatNoPlace": "Display del posto: nessun posto scelto",
   "devicePairingPurposePlace": "Posto mostrato",
   "devicePairingPurposePlaceRequired": "Scegli il posto che il display mostra",
-  "devicePairingPlaceRefused": "Questo posto non è nella pianta di questa attività."
+  "devicePairingPlaceRefused": "Questo posto non è nella pianta di questa attività.",
+  "devicesColBoard": "Scheda",
+  "devicesColStatus": "Stato",
+  "devicesColContact": "Ultimo contatto"
 }

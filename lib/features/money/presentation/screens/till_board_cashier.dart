@@ -39,7 +39,7 @@ String boardAuthorizeFailureText(AppLocalizations l10n, Object error) =>
 /// Who sells on [lease] until when, in words.
 String boardLeaseText(BuildContext context, TillBoardLease lease) {
   final l10n = context.l10n;
-  final time = appFormatOf(context).time(lease.expiresAt);
+  final time = businessClockFormatOf(context).time(lease.expiresAt);
   if (lease.mine) return l10n.boardCashierMine(time);
   return lease.memberName.isEmpty
       ? l10n.boardCashierSoldByUnnamed(time)
@@ -80,7 +80,7 @@ class TillBoardCashierCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
-    final format = appFormatOf(context);
+    final format = businessClockFormatOf(context);
     return Card(
       key: const ValueKey('board-cashier'),
       margin: const EdgeInsets.only(bottom: AppSpacing.md),
