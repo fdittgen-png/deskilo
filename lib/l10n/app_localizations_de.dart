@@ -11386,7 +11386,25 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get engagementInvoiceIt => 'Abrechnen';
+
+  @override
   String get engagementLastStep => 'Letzter Schritt';
+
+  @override
+  String get engagementLinkChoose =>
+      'Welche Rechnungsposition hat diesen Auftrag abgerechnet?';
+
+  @override
+  String get engagementLinkInvoice => 'Rechnung verknüpfen';
+
+  @override
+  String get engagementLinkLater =>
+      'Die Rechnung ist ausgestellt, konnte aber nicht verknüpft werden: verknüpfen Sie sie im Auftrag.';
+
+  @override
+  String get engagementLinkNone =>
+      'Keine an diesen Kunden ausgestellte Rechnung hat eine Position, die noch verknüpft werden kann.';
 
   @override
   String get engagementNoInvoice =>
@@ -11438,6 +11456,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get engagementSaidDone => 'Der Auftrag ist erledigt.';
+
+  @override
+  String get engagementSaidLinked =>
+      'Der Auftrag ist mit der Rechnung verknüpft.';
 
   @override
   String get engagementSaidStarted => 'Der Auftrag ist begonnen.';

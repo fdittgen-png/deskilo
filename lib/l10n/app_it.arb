@@ -6746,9 +6746,29 @@
       }
     }
   },
+  "engagementInvoiceIt": "Fatturarlo",
+  "@engagementInvoiceIt": {
+    "description": "#4636 the act that opens the standalone invoice written from a direct engagement."
+  },
   "engagementLastStep": "Ultimo passo",
   "@engagementLastStep": {
     "description": "service engagements: the title of the column holding the day of the last step an engagement took"
+  },
+  "engagementLinkChoose": "Quale riga di fattura ha fatturato questo servizio?",
+  "@engagementLinkChoose": {
+    "description": "#4636 the question above the invoice lines offered for a link."
+  },
+  "engagementLinkInvoice": "Collega una fattura",
+  "@engagementLinkInvoice": {
+    "description": "#4636 the act (and its dialog's title) that links a direct engagement to the invoice line that billed it."
+  },
+  "engagementLinkLater": "La fattura è emessa, ma non è stato possibile collegarla: collegala dal servizio.",
+  "@engagementLinkLater": {
+    "description": "#4636 said when the invoice is issued but the link was not made."
+  },
+  "engagementLinkNone": "Nessuna fattura emessa a questo cliente ha una riga da collegare.",
+  "@engagementLinkNone": {
+    "description": "#4636 said when no invoice line may be linked."
   },
   "engagementNoInvoice": "Non ancora fatturato. Seguire il lavoro non cambia nulla nei conti.",
   "@engagementNoInvoice": {
@@ -6805,6 +6825,10 @@
   },
   "engagementSaidCancelled": "Il servizio è annullato.",
   "engagementSaidDone": "Il servizio è concluso.",
+  "engagementSaidLinked": "Il servizio è collegato alla fattura.",
+  "@engagementSaidLinked": {
+    "description": "#4636 said once the engagement is linked to an invoice line."
+  },
   "engagementSaidStarted": "Il servizio è avviato.",
   "engagementSave": "Aggiungi il servizio",
   "@engagementSave": {

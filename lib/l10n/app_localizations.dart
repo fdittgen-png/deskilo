@@ -17931,11 +17931,41 @@ abstract class AppLocalizations {
   /// **'From quote {reference}'**
   String engagementFromQuote(String reference);
 
+  /// #4636 the act that opens the standalone invoice written from a direct engagement.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice it'**
+  String get engagementInvoiceIt;
+
   /// service engagements: the title of the column holding the day of the last step an engagement took
   ///
   /// In en, this message translates to:
   /// **'Last step'**
   String get engagementLastStep;
+
+  /// #4636 the question above the invoice lines offered for a link.
+  ///
+  /// In en, this message translates to:
+  /// **'Which invoice line billed this engagement?'**
+  String get engagementLinkChoose;
+
+  /// #4636 the act (and its dialog's title) that links a direct engagement to the invoice line that billed it.
+  ///
+  /// In en, this message translates to:
+  /// **'Link an invoice'**
+  String get engagementLinkInvoice;
+
+  /// #4636 said when the invoice is issued but the link was not made.
+  ///
+  /// In en, this message translates to:
+  /// **'The invoice is issued, but it could not be linked: link it from the engagement.'**
+  String get engagementLinkLater;
+
+  /// #4636 said when no invoice line may be linked.
+  ///
+  /// In en, this message translates to:
+  /// **'No invoice issued to this customer has a line left to link.'**
+  String get engagementLinkNone;
 
   /// service engagements (#4178)
   ///
@@ -18020,6 +18050,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The engagement is done.'**
   String get engagementSaidDone;
+
+  /// #4636 said once the engagement is linked to an invoice line.
+  ///
+  /// In en, this message translates to:
+  /// **'The engagement is linked to the invoice.'**
+  String get engagementSaidLinked;
 
   /// #4638 said once an engagement was started.
   ///
