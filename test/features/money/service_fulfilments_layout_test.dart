@@ -395,7 +395,8 @@ void main() {
 
     tester.view.physicalSize = const Size(390, 844);
     await _settle(tester);
-    expect(find.text('2 day · Workshop on site'), findsOneWidget);
+    // #4638 -- as a page, its line also names the bar
+    expect(find.text('2 day · Workshop on site'), findsNWidgets(2));
     expect(_key('engagement-step-done'), findsOneWidget);
     expect(tester.takeException(), isNull);
 

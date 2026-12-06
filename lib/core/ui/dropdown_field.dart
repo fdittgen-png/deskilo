@@ -2,11 +2,16 @@
 //
 // #4178 -- one choice out of a list inside a form: a labelled dropdown with its
 // problem under it, the kit's own control for it. A task body picks a value
-// through this and never builds the raw platform control itself.
+// through this and never builds the raw platform control itself. #4634 -- with
+// a [fieldKey] it shows the enclosing form's problem for that key, as the
+// kit's text field does: under the field, focused and announced as the first
+// problem, cleared once another value is chosen.
 import 'package:flutter/material.dart';
 
+import 'form_kit.dart' show FormErrorsScope;
+
 /// One value of [T] chosen from [items], with a [hint] while none is and an
-/// [error] under the field.
+/// [error] under the field (or, with [fieldKey], the form's error for it).
 class AppDropdownField<T> extends StatelessWidget {
   const AppDropdownField({
     super.key,
@@ -16,7 +21,11 @@ class AppDropdownField<T> extends StatelessWidget {
     this.value,
     this.hint,
     this.error,
+    this.fieldKey,
   });
+
+  /// The key of the form's error this field shows ([FormErrorsScope]).
+  final String? fieldKey;
 
   final String label;
   final T? value;
@@ -28,15 +37,26 @@ class AppDropdownField<T> extends StatelessWidget {
   final ValueChanged<T?>? onChanged;
 
   @override
-  Widget build(BuildContext context) => DropdownButtonFormField<T>(
-    isExpanded: true,
-    initialValue: value,
-    decoration: InputDecoration(labelText: label, errorText: error),
-    hint: hint == null ? null : Text(hint!),
-    items: [
-      for (final (v, text) in items)
-        DropdownMenuItem<T>(value: v, child: Text(text, overflow: TextOverflow.ellipsis)),
-    ],
-    onChanged: onChanged,
-  );
+  Widget build(BuildContext context) {
+    final scope = fieldKey == null ? null : FormErrorsScope.maybeOf(context);
+    final shown = error ?? scope?.errors[fieldKey];
+    final change = onChanged;
+    return DropdownButtonFormField<T>(
+      isExpanded: true,
+      initialValue: value,
+      focusNode: fieldKey == null ? null : scope?.focusNodeFor?.call(fieldKey!),
+      decoration: InputDecoration(labelText: label, errorText: shown),
+      hint: hint == null ? null : Text(hint!),
+      items: [
+        for (final (v, text) in items)
+          DropdownMenuItem<T>(value: v, child: Text(text, overflow: TextOverflow.ellipsis)),
+      ],
+      onChanged: change == null
+          ? null
+          : (v) {
+              if (scope != null && shown != null && error == null) scope.onEdit(fieldKey!);
+              change(v);
+            },
+    );
+  }
 }

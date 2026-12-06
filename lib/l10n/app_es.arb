@@ -3140,6 +3140,7 @@
   "billingCustomerLinkSend": "Solicitar a la empresa",
   "billingCustomerLinkTarget": "Este código no abre ninguna solicitud: puede estar mal escrito, usado, caducado o revocado, o ser el de su propia empresa. Pida un código nuevo a la empresa. No se ha guardado nada.",
   "billingCustomerLinkVerified": "Empresa verificada",
+  "billingCustomerLinkedTo": "Vinculado a {business}",
   "billingCustomerManage": "Gestionar",
   "billingCustomerNameNeeded": "Introduzca una empresa o un nombre.",
   "billingCustomerNewTitle": "Nuevo cliente facturado",
@@ -6646,6 +6647,7 @@
   "@engagementCancelReason": {
     "description": "service engagements (#4178)"
   },
+  "engagementCancelReasonMissing": "Indique por qué se cancela.",
   "engagementCorrectedBy": "Corregido por {number}",
   "@engagementCorrectedBy": {
     "description": "service engagements (#4178)",
@@ -6655,7 +6657,8 @@
       }
     }
   },
-  "engagementDirect": "Acordado directamente",
+  "engagementDescriptionMissing": "Indique qué se ha pedido.",
+  "engagementDirect": "Añadido directamente",
   "@engagementDirect": {
     "description": "service engagements (#4178)"
   },
@@ -6717,6 +6720,7 @@
       }
     }
   },
+  "engagementQuantityMissing": "Indique una cantidad mayor que cero.",
   "engagementRefusedDenied": "Su rol no lo permite.",
   "@engagementRefusedDenied": {
     "description": "service engagements (#4178)"
@@ -6745,7 +6749,10 @@
   "@engagementRefusedUnknown": {
     "description": "service engagements (#4178)"
   },
-  "engagementSave": "Acordar",
+  "engagementSaidCancelled": "El servicio está cancelado.",
+  "engagementSaidDone": "El servicio está terminado.",
+  "engagementSaidStarted": "El servicio está iniciado.",
+  "engagementSave": "Añadir el servicio",
   "@engagementSave": {
     "description": "service engagements (#4178)"
   },

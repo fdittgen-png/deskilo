@@ -14,7 +14,7 @@
   "engagementCancelReason": "Why it is cancelled",
   "engagementFromQuote": "From quote {reference}",
   "engagementFromInvoice": "From invoice {number}",
-  "engagementDirect": "Committed directly",
+  "engagementDirect": "Added directly",
   "engagementBilledOn": "Billed on",
   "engagementLastStep": "Last step",
   "engagementPaidOf": "{paid} of {total} paid",
@@ -24,7 +24,7 @@
   "engagementOpenExisting": "Open its engagement",
   "engagementDirectTitle": "New engagement",
   "engagementFieldDescription": "What is ordered",
-  "engagementSave": "Commit",
+  "engagementSave": "Add the engagement",
   "engagementRefusedStale": "The engagement moved on meanwhile. It was read again: check it and retry.",
   "engagementRefusedState": "That step is not possible from where the engagement stands.",
   "engagementRefusedReused": "That request was already used for something else. Start again.",
@@ -158,5 +158,29 @@
   "engagementsNoCustomer": "No customer to engage yet: add one in Billing customers first.",
   "@engagementsNoCustomer": {
     "description": "#4628 New engagement: no customer exists yet"
+  },
+  "engagementDescriptionMissing": "Say what is ordered.",
+  "@engagementDescriptionMissing": {
+    "description": "#4638 under the description of a new engagement left empty."
+  },
+  "engagementQuantityMissing": "Give a quantity above zero.",
+  "@engagementQuantityMissing": {
+    "description": "#4638 under the quantity of a new engagement that is missing or not above zero."
+  },
+  "engagementCancelReasonMissing": "Say why it is cancelled.",
+  "@engagementCancelReasonMissing": {
+    "description": "#4638 when an engagement is cancelled without a reason."
+  },
+  "engagementSaidStarted": "The engagement is started.",
+  "@engagementSaidStarted": {
+    "description": "#4638 said once an engagement was started."
+  },
+  "engagementSaidDone": "The engagement is done.",
+  "@engagementSaidDone": {
+    "description": "#4638 said once an engagement was finished."
+  },
+  "engagementSaidCancelled": "The engagement is cancelled.",
+  "@engagementSaidCancelled": {
+    "description": "#4638 said once an engagement was cancelled."
   }
 }

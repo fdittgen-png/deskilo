@@ -196,9 +196,15 @@ class _BillingPartyLinkDialogState
                     key: ValueKey('billing-link-live-${live.id}'),
                     contentPadding: EdgeInsets.zero,
                     title: Text(
-                      live.state == BillingPartyLinkState.confirmed
-                          ? l10n.billingCustomerLinkVerified
-                          : billingPartyLinkStateText(l10n, live.state),
+                      switch (live) {
+                        // #4640 -- a confirmed link names the business (1101)
+                        BillingPartyLink(state: BillingPartyLinkState.confirmed, :final business)
+                            when business.isNotEmpty =>
+                          l10n.billingCustomerLinkedTo(business),
+                        BillingPartyLink(state: BillingPartyLinkState.confirmed) => l10n.billingCustomerLinkVerified,
+                        _ => billingPartyLinkStateText(l10n, live.state),
+                      },
+                      key: const ValueKey('billing-link-live-title'),
                     ),
                     subtitle: Text(
                       l10n.businessLinkAskedOn(dates.format(live.requestedAt)),

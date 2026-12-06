@@ -7304,6 +7304,16 @@
   "@billingCustomerLinkVerified": {
     "description": "#4168 marks a customer whose business confirmed the link."
   },
+  "billingCustomerLinkedTo": "Linked to {business}",
+  "@billingCustomerLinkedTo": {
+    "description": "#4640 a customer's link to the business that confirmed it, naming that business.",
+    "placeholders": {
+      "business": {
+        "type": "String",
+        "example": "Nordlicht GmbH"
+      }
+    }
+  },
   "billingCustomerManage": "Manage",
   "@billingCustomerManage": {
     "description": "the billing customer record (#4625): the button of the Business link and Account access groups; it opens the task where the link or the access is asked for, read and ended"
@@ -14701,6 +14711,10 @@
   "@engagementCancelReason": {
     "description": "service engagements (#4178)"
   },
+  "engagementCancelReasonMissing": "Say why it is cancelled.",
+  "@engagementCancelReasonMissing": {
+    "description": "#4638 when an engagement is cancelled without a reason."
+  },
   "engagementCorrectedBy": "Corrected by {number}",
   "@engagementCorrectedBy": {
     "description": "service engagements (#4178)",
@@ -14710,7 +14724,11 @@
       }
     }
   },
-  "engagementDirect": "Committed directly",
+  "engagementDescriptionMissing": "Say what is ordered.",
+  "@engagementDescriptionMissing": {
+    "description": "#4638 under the description of a new engagement left empty."
+  },
+  "engagementDirect": "Added directly",
   "@engagementDirect": {
     "description": "service engagements (#4178)"
   },
@@ -14772,6 +14790,10 @@
       }
     }
   },
+  "engagementQuantityMissing": "Give a quantity above zero.",
+  "@engagementQuantityMissing": {
+    "description": "#4638 under the quantity of a new engagement that is missing or not above zero."
+  },
   "engagementRefusedDenied": "Your role does not allow this.",
   "@engagementRefusedDenied": {
     "description": "service engagements (#4178)"
@@ -14800,7 +14822,19 @@
   "@engagementRefusedUnknown": {
     "description": "service engagements (#4178)"
   },
-  "engagementSave": "Commit",
+  "engagementSaidCancelled": "The engagement is cancelled.",
+  "@engagementSaidCancelled": {
+    "description": "#4638 said once an engagement was cancelled."
+  },
+  "engagementSaidDone": "The engagement is done.",
+  "@engagementSaidDone": {
+    "description": "#4638 said once an engagement was finished."
+  },
+  "engagementSaidStarted": "The engagement is started.",
+  "@engagementSaidStarted": {
+    "description": "#4638 said once an engagement was started."
+  },
+  "engagementSave": "Add the engagement",
   "@engagementSave": {
     "description": "service engagements (#4178)"
   },

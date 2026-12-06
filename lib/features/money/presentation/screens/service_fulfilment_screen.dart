@@ -18,6 +18,7 @@ import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/page_measures.dart';
+import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/page_back_button.dart';
@@ -63,6 +64,13 @@ class _State extends ConsumerState<ServiceFulfilmentScreen> {
       case CommandDone():
         _pending.remove(intent);
         _said = null;
+        // #4638 -- a step taken is said
+        AppSnack.success(context, switch (to) {
+          FulfilmentState.started => l10n.engagementSaidStarted,
+          FulfilmentState.done => l10n.engagementSaidDone,
+          FulfilmentState.cancelled => l10n.engagementSaidCancelled,
+          FulfilmentState.ordered => engagementStateLabel(l10n, to),
+        });
         ref
           ..invalidate(serviceFulfilmentProvider((workspaceId: workspaceId, fulfilmentId: e.id)))
           ..invalidate(serviceFulfilmentsProvider(workspaceId));
@@ -82,11 +90,16 @@ class _State extends ConsumerState<ServiceFulfilmentScreen> {
     final reason = await showDialog<String>(context: context, builder: (_) => const _ReasonDialog());
     if (reason == null || !mounted) return;
     if (reason.isEmpty) {
-      setState(() => _said = l10n.engagementRefusedIncomplete);
+      setState(() => _said = l10n.engagementCancelReasonMissing);
       return;
     }
     await _step(workspaceId, e, FulfilmentState.cancelled, reason: reason);
   }
+
+  /// The engagement once it is read, for the page's title.
+  ServiceFulfilment? _shown(String? workspaceId) => workspaceId == null
+      ? null
+      : ref.watch(serviceFulfilmentProvider((workspaceId: workspaceId, fulfilmentId: widget.fulfilmentId))).value;
 
   @override
   Widget build(BuildContext context) {
@@ -101,7 +114,11 @@ class _State extends ConsumerState<ServiceFulfilmentScreen> {
           actions: [CloseButton(key: const ValueKey('engagement-close'), onPressed: close)],
         ),
         null => AppBar(leading: PageBackButton.fallback(context),
-          title: PageTitle(l10n.engagementsTitle),
+          // #4638 -- the record's own line names the page, the list's title while it is read
+          title: PageTitle(switch (_shown(workspace?.id)) {
+            final e? => engagementScopeLine(context, e.scope),
+            null => l10n.engagementsTitle,
+          }),
           actions: [HelpDot(l10n.engagementsTitle, anchor: HelpAnchor.moneyEngagements)],
         ),
       },

@@ -3843,6 +3843,7 @@ routine public.bi_views_gate(p_workspace_id uuid) -> void | function | definer |
 routine public.bi_views_list(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:e5197bc3183b
 routine public.bi_views_team_writer(p_workspace_id uuid) -> boolean | function | invoker | stable | exec:service_role | body:5446e2613be5
 routine public.billing_access_accept_v1(p_code text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:b8a62f798142
+routine public.billing_access_grants_v1(p_workspace_id uuid, p_subject_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:97b7f4ffb056
 routine public.billing_access_invite_v1(p_workspace uuid, p_subject uuid, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:51aa5f49b215
 routine public.billing_access_preview_v1(p_code text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:bbee23010629
 routine public.billing_access_revoke_v1(p_grant_id uuid, p_reason text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:424033b9b914
@@ -3863,6 +3864,7 @@ routine public.billing_party_link_code_hash(p_code text) -> text | function | in
 routine public.billing_party_link_ends_notice() -> trigger | function | definer | volatile | exec:service_role | body:bdb74dd75b8a
 routine public.billing_party_link_tells_target() -> trigger | function | definer | volatile | exec:service_role | body:1637d5df420f
 routine public.billing_party_links_asked_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:17b49d17ce91
+routine public.billing_party_links_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:0a6501b90c84
 routine public.billing_party_save_v1(p_workspace uuid, p_subject uuid, p_party jsonb, p_expected_revision integer, p_capacity text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:1ad0cc335926
 routine public.block_account(p_user uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:2c1298a0c4c0
 routine public.book_actor(p_workspace_id uuid, p_owner boolean) -> uuid | function | definer | stable | exec:service_role | body:dfbffead3f5e

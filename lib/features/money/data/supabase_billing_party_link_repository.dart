@@ -24,6 +24,7 @@ class SupabaseBillingPartyLinkRepository implements BillingPartyLinkRepository {
         requestedAt: r.dateTime('requested_at'),
         decidedAt: r.dateTimeOrNull('decided_at'),
         revokedAt: r.dateTimeOrNull('revoked_at'),
+        business: r.stringOr('business'),
       );
 
   static AskedBillingPartyLink _askedOf(JsonReader r) => AskedBillingPartyLink(
@@ -38,20 +39,16 @@ class SupabaseBillingPartyLinkRepository implements BillingPartyLinkRepository {
 
   @override
   Future<List<BillingPartyLink>> linksOf(String workspaceId) async {
-    final rows = await fetchAllPages(
-      table: 'billing_party_links',
-      build: () => _client
-          .from('billing_party_links')
-          .select(
-            'id, member_id, target_workspace_id, state, requested_at, decided_at, revoked_at',
-          )
-          .eq('workspace_id', workspaceId)
-          .order('requested_at', ascending: false)
-          .order('id', ascending: true),
+    // #4640 -- through its reader (1101): each link with the name of the
+    // business that confirmed it, which the table does not let a seller read
+    final rows = await _client.rpc<Object?>(
+      'billing_party_links_v1',
+      params: {'p_workspace_id': workspaceId},
     );
+    if (rows is! List) return const [];
     return [
       for (final row in rows)
-        _linkOf(JsonReader(row, context: 'billing_party_links')),
+        _linkOf(JsonReader.of(row, context: 'billing_party_links_v1')),
     ];
   }
 

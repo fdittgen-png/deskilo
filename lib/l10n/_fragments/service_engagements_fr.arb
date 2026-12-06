@@ -14,7 +14,7 @@
   "engagementCancelReason": "Pourquoi elle est annulée",
   "engagementFromQuote": "Du devis {reference}",
   "engagementFromInvoice": "De la facture {number}",
-  "engagementDirect": "Engagée directement",
+  "engagementDirect": "Ajoutée directement",
   "engagementBilledOn": "Facturée sur",
   "engagementLastStep": "Dernière étape",
   "engagementPaidOf": "{paid} payés sur {total}",
@@ -24,7 +24,7 @@
   "engagementOpenExisting": "Ouvrir son suivi",
   "engagementDirectTitle": "Nouvelle prestation",
   "engagementFieldDescription": "Ce qui est commandé",
-  "engagementSave": "Engager",
+  "engagementSave": "Ajouter la prestation",
   "engagementRefusedStale": "La prestation a évolué entre-temps. Elle a été relue : vérifiez et réessayez.",
   "engagementRefusedState": "Cette étape n'est pas possible dans l'état actuel de la prestation.",
   "engagementRefusedReused": "Cette demande a déjà servi à autre chose. Recommencez.",
@@ -158,5 +158,11 @@
   "engagementsNoCustomer": "Aucun client à engager pour l’instant : ajoutez-en un d’abord dans Clients facturés.",
   "@engagementsNoCustomer": {
     "description": "#4628 New engagement: no customer exists yet"
-  }
+  },
+  "engagementDescriptionMissing": "Indiquez ce qui est commandé.",
+  "engagementQuantityMissing": "Indiquez une quantité supérieure à zéro.",
+  "engagementCancelReasonMissing": "Indiquez pourquoi elle est annulée.",
+  "engagementSaidStarted": "La prestation est commencée.",
+  "engagementSaidDone": "La prestation est terminée.",
+  "engagementSaidCancelled": "La prestation est annulée."
 }

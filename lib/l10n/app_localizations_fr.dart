@@ -5607,6 +5607,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get billingCustomerLinkVerified => 'Entreprise vérifiée';
 
   @override
+  String billingCustomerLinkedTo(String business) {
+    return 'Lié à $business';
+  }
+
+  @override
   String get billingCustomerManage => 'Gérer';
 
   @override
@@ -11296,12 +11301,19 @@ class AppLocalizationsFr extends AppLocalizations {
   String get engagementCancelReason => 'Pourquoi elle est annulée';
 
   @override
+  String get engagementCancelReasonMissing =>
+      'Indiquez pourquoi elle est annulée.';
+
+  @override
   String engagementCorrectedBy(String number) {
     return 'Corrigée par $number';
   }
 
   @override
-  String get engagementDirect => 'Engagée directement';
+  String get engagementDescriptionMissing => 'Indiquez ce qui est commandé.';
+
+  @override
+  String get engagementDirect => 'Ajoutée directement';
 
   @override
   String get engagementDirectTitle => 'Nouvelle prestation';
@@ -11341,6 +11353,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get engagementQuantityMissing =>
+      'Indiquez une quantité supérieure à zéro.';
+
+  @override
   String get engagementRefusedDenied => 'Votre rôle ne le permet pas.';
 
   @override
@@ -11368,7 +11384,16 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cette prestation, ce devis, cette facture ou ce client est introuvable.';
 
   @override
-  String get engagementSave => 'Engager';
+  String get engagementSaidCancelled => 'La prestation est annulée.';
+
+  @override
+  String get engagementSaidDone => 'La prestation est terminée.';
+
+  @override
+  String get engagementSaidStarted => 'La prestation est commencée.';
+
+  @override
+  String get engagementSave => 'Ajouter la prestation';
 
   @override
   String get engagementStart => 'Commencer';
