@@ -1559,7 +1559,7 @@ Sie bestimmen, wohin das Geld eines Mitglieds fließt und wie viel Arbeit DesKil
 
 **Schritte**
 
-1. Beginnen Sie mit dem kostenlosen Weg: Tragen Sie die [Zahlungsanweisungen](Benutzerhandbuch#zahlungsarten-und-zahlungshinweise) ein, also Ihre IBAN und Bankverbindung sowie, was Sie akzeptieren, PayPal.me, Wero, Lydia oder Wise, dazu einen Hinweis zum Verwendungszweck.
+1. Beginnen Sie mit dem kostenlosen Weg: Tragen Sie die [Zahlungsanweisungen](Benutzerhandbuch#zahlungsarten-und-zahlungshinweise) ein, also Ihre IBAN und Bankverbindung sowie, was Sie akzeptieren, PayPal.me, Wero, Lydia oder Wise, dazu einen Hinweis zum Verwendungszweck. Eine vertippte IBAN, BIC, QR-IBAN oder Bankleitzahl wird unter ihrem Feld abgelehnt, mit dem, was nicht stimmt, bevor etwas gespeichert wird (#4647).
 2. Mitglieder sehen diese Angaben auf einem unbezahlten Kontoauszug. Wenn eine Zahlung auf Ihrem Konto eingeht, [erfassen](Benutzerhandbuch#eine-zahlung-erfassen) Sie oder ein Abrechnungsadministrator sie.
 3. Nur wenn Mitglieder in der App bezahlen sollen, verbinden Sie unter [Online-Zahlungen](Benutzerhandbuch#der-zahlungsanbieter) einen Anbieter: PayPal, Stripe oder Mollie. Dafür brauchen Sie die Funktion **Online-Zahlungen** und ein eigenes Konto beim Anbieter.
 
