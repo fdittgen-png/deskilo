@@ -49925,6 +49925,9 @@ class AppLocalizationsFr extends AppLocalizations {
       'Renommez un petit ensemble approuvé de mots du produit. Tout le reste conserve les mots du produit, et un terme que vous n\'avez pas renommé s\'affiche exactement comme avant.';
 
   @override
+  String get wordingKindDefaultLabel => 'Mot de votre genre d’activité';
+
+  @override
   String get wordingLocale => 'Langue';
 
   @override

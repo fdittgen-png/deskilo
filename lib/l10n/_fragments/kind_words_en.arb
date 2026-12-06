@@ -35,5 +35,9 @@
   "wordingSurfaceSessions": "Sessions",
   "@wordingSurfaceSessions": {
     "description": "#3641 the wording editor: the sessions surface"
+  },
+  "wordingKindDefaultLabel": "Word of your kind of business",
+  "@wordingKindDefaultLabel": {
+    "description": "#3641 the wording editor: the word the business kind gives a term, shown under it in place of the product's"
   }
 }

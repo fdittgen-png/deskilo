@@ -49717,6 +49717,9 @@ class AppLocalizationsEs extends AppLocalizations {
       'Renombre un conjunto reducido y aprobado de palabras del producto. Todo lo demás conserva la redacción del producto, y un término que no haya renombrado se muestra exactamente igual que antes.';
 
   @override
+  String get wordingKindDefaultLabel => 'Palabra de su tipo de negocio';
+
+  @override
   String get wordingLocale => 'Idioma';
 
   @override

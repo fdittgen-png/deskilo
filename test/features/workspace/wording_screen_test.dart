@@ -133,4 +133,32 @@ void main() {
     expect(find.byKey(const ValueKey('wording-term-sessionBookingTitle')), findsOneWidget);
     expect(find.textContaining('Appointments'), findsWidgets);
   });
+
+  // #3641 — a word the business kind gives is labelled as the kind's, not as
+  // the product's; a term the kind leaves alone keeps the product's label.
+  testWidgets('a kind word is labelled as the kind of business word', (tester) async {
+    Future<void> open(String search) async {
+      final workspace = FakeWorkspaceRepository.withWorkspace(
+        featureFlags: {
+          WorkspaceFeature.workspaceVocabulary.name: true,
+          WorkspaceFeature.sessions.name: true,
+        },
+      );
+      await pumpApp(tester, const WordingScreen(), overrides: [...standardTestOverrides(workspace: workspace)]);
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byKey(const ValueKey('wording-search')), search);
+      await tester.pumpAndSettle();
+    }
+
+    Lexicon.installKindWords(kindWordsOf('practice'));
+    await open('appoint');
+    expect(find.textContaining('Word of your kind of business: Appointments'), findsOneWidget);
+    expect(find.textContaining('Product default'), findsNothing);
+
+    Lexicon.installKindWords(null);
+    await open('class');
+    expect(find.byKey(const ValueKey('wording-term-sessionBookingTitle')), findsOneWidget);
+    expect(find.textContaining('Product default'), findsWidgets);
+    expect(find.textContaining('Word of your kind of business'), findsNothing);
+  });
 }

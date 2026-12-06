@@ -49314,6 +49314,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Rename a small, approved set of product words. Everything else keeps the product\'s own wording, and a term you have not renamed shows exactly as before.';
 
   @override
+  String get wordingKindDefaultLabel => 'Word of your kind of business';
+
+  @override
   String get wordingLocale => 'Language';
 
   @override

@@ -78949,6 +78949,12 @@ abstract class AppLocalizations {
   /// **'Rename a small, approved set of product words. Everything else keeps the product\'s own wording, and a term you have not renamed shows exactly as before.'**
   String get wordingIntro;
 
+  /// #3641 the wording editor: the word the business kind gives a term, shown under it in place of the product's
+  ///
+  /// In en, this message translates to:
+  /// **'Word of your kind of business'**
+  String get wordingKindDefaultLabel;
+
   /// #1277 the wording editor: which language is being edited
   ///
   /// In en, this message translates to:
