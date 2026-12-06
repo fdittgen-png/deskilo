@@ -35605,6 +35605,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get sessionPlannerCopyWeek => 'Copiar la semana pasada';
 
   @override
+  String get sessionPlannerDayEmpty => 'Ninguna clase ese día.';
+
+  @override
   String get sessionPlannerDiscard => 'Descartar el borrador';
 
   @override
