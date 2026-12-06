@@ -405,6 +405,7 @@ abstract final class HelpAnchor {
   static const sessionPractitionerHours = 'user.sessions.practitioners.hours';
   static const sessionProducts = 'user.sessions.products'; // #3633
   static const sessionHoldings = 'user.sessions.held'; // #3633
+  static const sessionRoster = 'user.sessions.roster'; // #3635
   static const serviceSession = 'user.money.services.session';
   /// #3631 -- the timetable of the weekly classes.
   static const sessionTimetable = 'user.sessions.timetable';

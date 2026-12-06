@@ -1026,7 +1026,9 @@ window.SETUP_REGISTRY={
   "countStock",
   "configureTill",
   "overrideTillPrice",
-  "approveCounterDiscounts"
+  "approveCounterDiscounts",
+  "viewRoster",
+  "checkInSessions"
  ],
  "defaultMatrix": {
   "co_owner": [
@@ -1072,7 +1074,9 @@ window.SETUP_REGISTRY={
    "countStock",
    "configureTill",
    "overrideTillPrice",
-   "approveCounterDiscounts"
+   "approveCounterDiscounts",
+   "viewRoster",
+   "checkInSessions"
   ],
   "admin": [
    "manageMembers",
@@ -1094,6 +1098,8 @@ window.SETUP_REGISTRY={
    "configureTill",
    "overrideTillPrice",
    "approveCounterDiscounts",
+   "viewRoster",
+   "checkInSessions",
    "useMessages",
    "makeReservations",
    "viewCalendar",

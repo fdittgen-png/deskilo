@@ -11,11 +11,16 @@ import '../../features/sessions/presentation/session_holdings_screen.dart';
 import '../../features/sessions/presentation/session_practitioners_screen.dart';
 import '../../features/sessions/presentation/session_products_screen.dart';
 import '../../features/sessions/presentation/session_rooms_screen.dart';
+import '../../features/sessions/presentation/session_roster_day_screen.dart';
+import '../../features/sessions/presentation/session_roster_screen.dart';
 import '../../features/sessions/presentation/session_timetable_screen.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/domain/workspace_permission.dart';
 import '../route_access.dart';
 import '../route_env.dart';
+
+/// The path parameter of [Routes.sessionRosterOne].
+const _sessionIdParam = 'sessionId';
 
 /// Routes of the sessions feature.
 List<RouteBase> sessionRoutes(RouteEnv env) => [
@@ -56,5 +61,16 @@ List<RouteBase> sessionRoutes(RouteEnv env) => [
     path: Routes.sessionHoldings,
     redirect: env.guard(const RouteAccess(features: [WorkspaceFeature.sessions, WorkspaceFeature.sessionPasses])),
     builder: (context, state) => const SessionHoldingsScreen(),
+  ),
+  // #3635 -- the roster of the day and one session's people: whoever may see the rosters
+  GoRoute(
+    path: Routes.sessionRoster,
+    redirect: env.guard(const RouteAccess(permission: WorkspacePermission.viewRoster, features: [WorkspaceFeature.sessions])),
+    builder: (context, state) => const SessionRosterDayScreen(),
+  ),
+  GoRoute(
+    path: Routes.sessionRosterOne,
+    redirect: env.guard(const RouteAccess(permission: WorkspacePermission.viewRoster, features: [WorkspaceFeature.sessions])),
+    builder: (context, state) => SessionRosterScreen(sessionId: state.pathParameters[_sessionIdParam] ?? ''),
   ),
 ];

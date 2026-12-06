@@ -1,0 +1,186 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #3635 (studio S6) -- the rosters in memory, for the Demo and the tests: the state rules of 1098 (check in from booked,
+// held or no-show; mark not come; bring a no-show back to booked; nothing once the session is completed; nobody is marked
+// absent before the start; the same request answering the same), without the server's windows, which are settings.
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
+
+import '../../../core/codes/dk_code.dart';
+import '../domain/session_roster.dart';
+import '../domain/session_roster_refusal.dart';
+
+class InMemorySessionRoster implements SessionRosterPort {
+  /// [sessions] with their places; [mine] the ids of those the caller's practitioner gives; [now] the clock.
+  InMemorySessionRoster({
+    required List<SessionRoster> sessions,
+    required this._mine,
+    required this._now,
+  }) {
+    for (final s in sessions) {
+      _sessions[s.sessionId] = s;
+    }
+  }
+
+  final Set<String> _mine;
+  final DateTime Function() _now;
+  final Map<String, SessionRoster> _sessions = {};
+  final Map<String, RosterAnswer> _answers = {};
+
+  /// The request ids this port answered, for a test that proves a resend.
+  int get answered => _answers.length;
+
+  /// The attendance of [sessionId] closes, as the server's tick does: the session is completed and nothing moves in it.
+  void close(String sessionId) {
+    final s = _sessions[sessionId];
+    if (s == null) return;
+    _sessions[sessionId] = SessionRoster(
+      sessionId: s.sessionId,
+      startsAt: s.startsAt,
+      endsAt: s.endsAt,
+      state: RosterSessionState.completed,
+      service: s.service,
+      practitioner: s.practitioner,
+      room: s.room,
+      capacity: s.capacity,
+      closesAt: s.closesAt,
+      places: s.places,
+    );
+  }
+
+  @override
+  Future<List<RosterDaySession>> day(
+    String workspaceId, {
+    required DateTime from,
+    required DateTime to,
+    bool mine = true,
+  }) async {
+    if (to.difference(from) > const Duration(days: 14)) {
+      throw _refused(DkCode.dko14, SessionRosterRefusal.span.wire);
+    }
+    return [
+      for (final s in [
+        ..._sessions.values,
+      ]..sort((a, b) => a.startsAt.compareTo(b.startsAt)))
+        if (!s.startsAt.isBefore(from) &&
+            s.startsAt.isBefore(to) &&
+            (!mine || _mine.contains(s.sessionId)))
+          RosterDaySession(
+            id: s.sessionId,
+            startsAt: s.startsAt,
+            endsAt: s.endsAt,
+            state: s.state,
+            service: s.service,
+            practitioner: s.practitioner,
+            room: s.room,
+            capacity: s.capacity,
+            booked: s.places.length,
+            attended: s.places
+                .where((p) => p.state == RosterPlaceState.attended)
+                .length,
+          ),
+    ];
+  }
+
+  @override
+  Future<SessionRoster> roster(String workspaceId, String sessionId) async =>
+      _sessions[sessionId] ??
+      (throw _refused(DkCode.dko14, SessionRosterRefusal.unknown.wire));
+
+  @override
+  Future<RosterAnswer> checkIn(
+    String workspaceId, {
+    required String requestId,
+    required String bookingId,
+  }) async {
+    if (_answers[requestId] case final a?) return _replay(a);
+    final (session, place) = _find(bookingId);
+    if (session.closed) {
+      throw _refused(DkCode.dko14, SessionRosterRefusal.closed.wire);
+    }
+    if (place.state == RosterPlaceState.attended) {
+      return _answers[requestId] = RosterAnswer(
+        bookingId: bookingId,
+        state: place.state,
+        checkedInAt: place.checkedInAt,
+      );
+    }
+    if (!place.state.canCheckIn) {
+      throw _refused(DkCode.dko14, SessionRosterRefusal.notBooked.wire);
+    }
+    final at = _now();
+    _put(
+      session,
+      place.withState(
+        RosterPlaceState.attended,
+        checkedInAt: at,
+        via: 'roster',
+      ),
+    );
+    return _answers[requestId] = RosterAnswer(
+      bookingId: bookingId,
+      state: RosterPlaceState.attended,
+      checkedInAt: at,
+    );
+  }
+
+  @override
+  Future<RosterAnswer> markAttendance(
+    String workspaceId, {
+    required String requestId,
+    required String bookingId,
+    required bool came,
+  }) async {
+    if (_answers[requestId] case final a?) return _replay(a);
+    final (session, place) = _find(bookingId);
+    if (session.closed) {
+      throw _refused(DkCode.dko14, SessionRosterRefusal.closed.wire);
+    }
+    if (_now().isBefore(session.startsAt)) {
+      throw _refused(DkCode.dko14, SessionRosterRefusal.tooEarly.wire);
+    }
+    final next = came ? RosterPlaceState.booked : RosterPlaceState.noShow;
+    // the same state, or a person who came and "came": nothing changes
+    final unchanged =
+        place.state == next ||
+        (came && place.state == RosterPlaceState.attended);
+    if (!unchanged) {
+      if (place.state == RosterPlaceState.unknown) {
+        throw _refused(DkCode.dko14, SessionRosterRefusal.notBooked.wire);
+      }
+      _put(session, place.withState(next));
+    }
+    return _answers[requestId] = RosterAnswer(
+      bookingId: bookingId,
+      state: unchanged ? place.state : next,
+    );
+  }
+
+  (SessionRoster, RosterPlace) _find(String bookingId) {
+    for (final s in _sessions.values) {
+      for (final p in s.places) {
+        if (p.bookingId == bookingId) return (s, p);
+      }
+    }
+    throw _refused(DkCode.dko14, SessionRosterRefusal.unknown.wire);
+  }
+
+  void _put(SessionRoster session, RosterPlace place) =>
+      _sessions[session.sessionId] = session.withPlaces([
+        for (final p in session.places)
+          if (p.bookingId == place.bookingId) place else p,
+      ]);
+
+  static RosterAnswer _replay(RosterAnswer a) => RosterAnswer(
+    bookingId: a.bookingId,
+    state: a.state,
+    checkedInAt: a.checkedInAt,
+    replayed: true,
+  );
+
+  static PostgrestException _refused(String code, String reason) =>
+      PostgrestException(
+        message: 'refused',
+        code: code,
+        details: '{"reason": "$reason"}',
+      );
+}

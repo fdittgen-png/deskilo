@@ -11,6 +11,7 @@ import '../../../core/trace/feature_refusals.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/session_booking_refusal.dart';
 import '../domain/session_refusal.dart';
+import '../domain/session_roster_refusal.dart';
 
 void registerSessionRefusals() => FeatureRefusals.register(_sessionWords);
 
@@ -37,6 +38,8 @@ String? _sessionWords(AppLocalizations l10n, String code, String? details) => sw
   DkCode.dko09 => l10n.refusalSessionCancelUnknown,
   DkCode.dko10 => l10n.refusalSessionRequestReused,
   DkCode.dko11 => l10n.refusalSessionSubscriptionMoved,
+  // #3635 (1098): a roster, a check-in or an attendance mark refused, the reason naming why
+  DkCode.dko14 => _rosterWords(l10n, details),
   _ => null,
 };
 
@@ -51,6 +54,20 @@ String _bookingWords(AppLocalizations l10n, String? details) => switch (SessionR
   SessionBookingRefusal.notAllowed => l10n.refusalSessionBookingNotAllowed,
   SessionBookingRefusal.offerExpired => l10n.refusalSessionOfferExpired,
   SessionBookingRefusal.notBookable => l10n.refusalSessionBookingNotBookable,
+};
+
+/// A roster command refused (1098): the reason the detail names.
+String _rosterWords(AppLocalizations l10n, String? details) => switch (SessionRosterRefusal.ofDetails(details)) {
+  SessionRosterRefusal.unknown => l10n.refusalSessionRosterUnknown,
+  SessionRosterRefusal.closed => l10n.refusalSessionRosterClosed,
+  SessionRosterRefusal.notHeld => l10n.refusalSessionRosterNotHeld,
+  SessionRosterRefusal.tooEarly => l10n.refusalSessionRosterTooEarly,
+  SessionRosterRefusal.notBooked => l10n.refusalSessionRosterNotBooked,
+  SessionRosterRefusal.notFromMe => l10n.refusalSessionRosterNotFromMe,
+  SessionRosterRefusal.badgeUnknown => l10n.refusalSessionRosterBadgeUnknown,
+  SessionRosterRefusal.noBooking => l10n.refusalSessionRosterNoBooking,
+  SessionRosterRefusal.span => l10n.refusalSessionRosterSpan,
+  SessionRosterRefusal.refused => l10n.refusalSessionRosterRefused,
 };
 
 String _ruleWords(AppLocalizations l10n, String? details) => switch (details) {

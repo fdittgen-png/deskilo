@@ -13,7 +13,8 @@
 --     session_check_in_door_v1 (an enrolled tablet with the person's badge) share one core: a booked, held or
 --     not-come place becomes attended, with when, by whom and by which path. Asked again, the same answer.
 --     The windows are settings: staff and the door from sessions.check_in_opens_minutes before the start, the person
---     from sessions.self_check_in_minutes before it (0: not from Me); everyone until the attendance closes.
+--     from sessions.self_check_in_minutes before it (0: not from Me) until its end, and never over a place staff marked
+--     not come; staff and the door until the attendance closes.
 --   * session_mark_attendance_v1 (checkInSessions): before the close, a booked or attended place is marked not come,
 --     or brought back to booked.
 --   * session_roster_v1 and session_my_day_v1 (viewRoster): a session's places with the person's name, and the
@@ -101,6 +102,15 @@ revoke execute on function public.role_permission_catalog() from public, anon;
 revoke execute on function public.has_permission_raw(uuid, text) from public, anon;
 revoke execute on function public.member_permission_raw(uuid, text) from public, anon;
 
+-- BEGIN TEMPLATE FIELD ROWS (dart run tool/build_template_field_registry_sql.dart)
+insert into public.template_field_entries (field_id, entry) values
+('tables.workspace_roles[].permissions', '{"entity":"workspace_roles","type":"list","portability":"literal","absent":"inherit","key":"key","values":["manageRoles","manageMembers","manageValidation","workspaceSettings","issueInvoices","viewFinances","manageDocuments","manageServices","approveExpenses","viewNegotiations","manageNegotiations","paymentTermsEdit","manageSites","manageBilling","manageReservations","operateKiosk","exportData","designDocuments","viewPersonalData","manageIntegrations","manageConfiguration","deployToProd","deployToDev","accessProd","viewAnalytics","useMessages","makeReservations","viewCalendar","viewDirectory","viewMyMoney","viewDocuments","managePurchases","recordOutgoingPayments","manageLease","managePrivacy","viewStock","manageStock","approveStockAdjustments","manageBillingCustomers","countStock","configureTill","overrideTillPrice","approveCounterDiscounts","viewRoster","checkInSessions"],"process":"workspaceAccess"}'),
+('workspace.role_permissions.admin', '{"entity":"roles","type":"list","portability":"literal","absent":"registry_default","values":["manageRoles","manageMembers","manageValidation","workspaceSettings","issueInvoices","viewFinances","manageDocuments","manageServices","approveExpenses","viewNegotiations","manageNegotiations","paymentTermsEdit","manageSites","manageBilling","manageReservations","operateKiosk","exportData","designDocuments","viewPersonalData","manageIntegrations","manageConfiguration","deployToProd","deployToDev","accessProd","viewAnalytics","useMessages","makeReservations","viewCalendar","viewDirectory","viewMyMoney","viewDocuments","managePurchases","recordOutgoingPayments","manageLease","managePrivacy","viewStock","manageStock","approveStockAdjustments","manageBillingCustomers","countStock","configureTill","overrideTillPrice","approveCounterDiscounts","viewRoster","checkInSessions"],"process":"workspaceAccess"}'),
+('workspace.role_permissions.co_owner', '{"entity":"roles","type":"list","portability":"literal","absent":"registry_default","values":["manageRoles","manageMembers","manageValidation","workspaceSettings","issueInvoices","viewFinances","manageDocuments","manageServices","approveExpenses","viewNegotiations","manageNegotiations","paymentTermsEdit","manageSites","manageBilling","manageReservations","operateKiosk","exportData","designDocuments","viewPersonalData","manageIntegrations","manageConfiguration","deployToProd","deployToDev","accessProd","viewAnalytics","useMessages","makeReservations","viewCalendar","viewDirectory","viewMyMoney","viewDocuments","managePurchases","recordOutgoingPayments","manageLease","managePrivacy","viewStock","manageStock","approveStockAdjustments","manageBillingCustomers","countStock","configureTill","overrideTillPrice","approveCounterDiscounts","viewRoster","checkInSessions"],"process":"workspaceAccess"}'),
+('workspace.role_permissions.member', '{"entity":"roles","type":"list","portability":"literal","absent":"registry_default","values":["manageRoles","manageMembers","manageValidation","workspaceSettings","issueInvoices","viewFinances","manageDocuments","manageServices","approveExpenses","viewNegotiations","manageNegotiations","paymentTermsEdit","manageSites","manageBilling","manageReservations","operateKiosk","exportData","designDocuments","viewPersonalData","manageIntegrations","manageConfiguration","deployToProd","deployToDev","accessProd","viewAnalytics","useMessages","makeReservations","viewCalendar","viewDirectory","viewMyMoney","viewDocuments","managePurchases","recordOutgoingPayments","manageLease","managePrivacy","viewStock","manageStock","approveStockAdjustments","manageBillingCustomers","countStock","configureTill","overrideTillPrice","approveCounterDiscounts","viewRoster","checkInSessions"],"process":"workspaceAccess"}')
+on conflict (field_id) do update set entry = excluded.entry;
+-- END TEMPLATE FIELD ROWS
+
 -- ── 2. the settings ────────────────────────────────────────────────────────────────────────────────────────────────
 -- BEGIN GENERATED SEED (dart run tool/build_settings_seed.dart)
 insert into public.setting_definitions
@@ -175,6 +185,13 @@ begin
   if v_b.state not in ('booked', 'held', 'no_show') then
     perform public.refuse('DKO14', jsonb_build_object('reason', 'not_booked', 'state', v_b.state),
       'this place is not booked');
+  end if;
+  -- the person never undoes what staff marked, and checks in only while the session is on
+  if p_via = 'me' and v_b.state = 'no_show' then
+    perform public.refuse('DKO14', '{"reason": "marked_absent"}'::jsonb, 'staff marked this place as not come');
+  end if;
+  if p_via = 'me' and now() > v_s.ends_at then
+    perform public.refuse('DKO14', '{"reason": "closed"}'::jsonb, 'this session is over');
   end if;
   select m.id into v_me from public.members m
    where m.workspace_id = p_workspace_id and m.user_id = auth.uid() and m.status = 'active';

@@ -2002,7 +2002,9 @@ window.SETUP_L10N={
    "countStock": "Count stock, blind",
    "configureTill": "Lay out the tills",
    "overrideTillPrice": "Change a price at the till",
-   "approveCounterDiscounts": "Approve a discount above the limit at the till"
+   "approveCounterDiscounts": "Approve a discount above the limit at the till",
+   "viewRoster": "See the rosters of classes",
+   "checkInSessions": "Check people in to classes"
   },
   "domain": {
    "payment": "Payment",
@@ -4231,7 +4233,9 @@ window.SETUP_L10N={
    "countStock": "Compter le stock, à l’aveugle",
    "configureTill": "Disposer les caisses",
    "overrideTillPrice": "Modifier un prix à la caisse",
-   "approveCounterDiscounts": "Accorder une remise au-delà de la limite à la caisse"
+   "approveCounterDiscounts": "Accorder une remise au-delà de la limite à la caisse",
+   "viewRoster": "Voir les listes de présence des cours",
+   "checkInSessions": "Pointer les présences aux cours"
   },
   "domain": {
    "payment": "Paiement",
@@ -6460,7 +6464,9 @@ window.SETUP_L10N={
    "countStock": "Bestand blind zählen",
    "configureTill": "Kassen gestalten",
    "overrideTillPrice": "Preis an der Kasse ändern",
-   "approveCounterDiscounts": "Rabatt über der Grenze an der Kasse freigeben"
+   "approveCounterDiscounts": "Rabatt über der Grenze an der Kasse freigeben",
+   "viewRoster": "Teilnehmerlisten der Kurse sehen",
+   "checkInSessions": "Anwesenheit in Kursen erfassen"
   },
   "domain": {
    "payment": "Zahlung",
@@ -8689,7 +8695,9 @@ window.SETUP_L10N={
    "countStock": "Contar el stock a ciegas",
    "configureTill": "Organizar las cajas",
    "overrideTillPrice": "Cambiar un precio en la caja",
-   "approveCounterDiscounts": "Aprobar un descuento por encima del límite en la caja"
+   "approveCounterDiscounts": "Aprobar un descuento por encima del límite en la caja",
+   "viewRoster": "Ver las listas de asistencia de las clases",
+   "checkInSessions": "Registrar la asistencia a las clases"
   },
   "domain": {
    "payment": "Pago",
@@ -10918,7 +10926,9 @@ window.SETUP_L10N={
    "countStock": "Contare il magazzino alla cieca",
    "configureTill": "Organizzare le casse",
    "overrideTillPrice": "Modificare un prezzo alla cassa",
-   "approveCounterDiscounts": "Approvare uno sconto oltre il limite alla cassa"
+   "approveCounterDiscounts": "Approvare uno sconto oltre il limite alla cassa",
+   "viewRoster": "Vedere gli elenchi dei partecipanti delle lezioni",
+   "checkInSessions": "Registrare le presenze alle lezioni"
   },
   "domain": {
    "payment": "Pagamento",

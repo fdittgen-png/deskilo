@@ -76,6 +76,9 @@ void main() {
           WorkspacePermission.overrideTillPrice,
           // #4575 — admins approve a discount above the limit at the till.
           WorkspacePermission.approveCounterDiscounts,
+          // #3635 — admins read the rosters and check people in.
+          WorkspacePermission.viewRoster,
+          WorkspacePermission.checkInSessions,
         },
       );
       expect(defaultPermissionsFor(PermissionRole.member), isEmpty);

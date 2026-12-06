@@ -41757,6 +41757,46 @@
   "@refusalSessionRoomTaken": {
     "description": "#3630 the refusal of the session model (1065): refusalSessionRoomTaken"
   },
+  "refusalSessionRosterBadgeUnknown": "This badge is not known.",
+  "@refusalSessionRosterBadgeUnknown": {
+    "description": "#3635 refusal DKO14 badge_unknown"
+  },
+  "refusalSessionRosterClosed": "The attendance of this session is closed.",
+  "@refusalSessionRosterClosed": {
+    "description": "#3635 refusal DKO14 closed"
+  },
+  "refusalSessionRosterNoBooking": "No place is booked in a session that is open now.",
+  "@refusalSessionRosterNoBooking": {
+    "description": "#3635 refusal DKO14 no_booking"
+  },
+  "refusalSessionRosterNotBooked": "This person has no booked place in this session.",
+  "@refusalSessionRosterNotBooked": {
+    "description": "#3635 refusal DKO14 not_booked"
+  },
+  "refusalSessionRosterNotFromMe": "Checking in from the app is not open for this session.",
+  "@refusalSessionRosterNotFromMe": {
+    "description": "#3635 refusal DKO14 not_from_me"
+  },
+  "refusalSessionRosterNotHeld": "This place is not held, so nobody can check in to it.",
+  "@refusalSessionRosterNotHeld": {
+    "description": "#3635 refusal DKO14 not_held"
+  },
+  "refusalSessionRosterRefused": "The roster refused this. Nothing was changed.",
+  "@refusalSessionRosterRefused": {
+    "description": "#3635 refusal DKO14 any other reason"
+  },
+  "refusalSessionRosterSpan": "That period is too long to list: choose a shorter one.",
+  "@refusalSessionRosterSpan": {
+    "description": "#3635 refusal DKO14 span"
+  },
+  "refusalSessionRosterTooEarly": "Too early: check-in opens shortly before the start, and nobody is marked as not come before it.",
+  "@refusalSessionRosterTooEarly": {
+    "description": "#3635 refusal DKO14 too_early"
+  },
+  "refusalSessionRosterUnknown": "This session or place no longer exists.",
+  "@refusalSessionRosterUnknown": {
+    "description": "#3635 refusal DKO14 unknown"
+  },
   "refusalSessionRule": "This change breaks a rule of the classes and appointments.",
   "@refusalSessionRule": {
     "description": "#3630 the refusal of the session model (1065): refusalSessionRule"
@@ -46410,9 +46450,132 @@
   "@sessionRoomsTitle": {
     "description": "#3630 the rooms and practitioners editors: sessionRoomsTitle"
   },
+  "sessionRosterAll": "All",
+  "@sessionRosterAll": {
+    "description": "#3635 the roster: the day list of every session"
+  },
+  "sessionRosterBookedAgain": "{person} is booked again.",
+  "@sessionRosterBookedAgain": {
+    "description": "#3635 the roster: a no-show was brought back to booked",
+    "placeholders": {
+      "person": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionRosterCameAt": "Came at {time}",
+  "@sessionRosterCameAt": {
+    "description": "#3635 the roster: when a person was checked in",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionRosterCheckIn": "Check in",
+  "@sessionRosterCheckIn": {
+    "description": "#3635 the roster: check a person in"
+  },
+  "sessionRosterCheckedIn": "{person} is checked in.",
+  "@sessionRosterCheckedIn": {
+    "description": "#3635 the roster: a person was checked in",
+    "placeholders": {
+      "person": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionRosterClosedNote": "Attendance is closed for this session: nobody can be checked in or marked any more.",
+  "@sessionRosterClosedNote": {
+    "description": "#3635 the roster: the attendance of the session is closed"
+  },
+  "sessionRosterCounts": "{attended} here · {booked} of {capacity} booked",
+  "@sessionRosterCounts": {
+    "description": "#3635 the roster: how many came and are booked in a session",
+    "placeholders": {
+      "attended": {
+        "type": "int"
+      },
+      "booked": {
+        "type": "int"
+      },
+      "capacity": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionRosterDidNotCome": "Did not come",
+  "@sessionRosterDidNotCome": {
+    "description": "#3635 the roster: mark a person as not come"
+  },
+  "sessionRosterFailed": "That did not work. Nothing was changed.",
+  "@sessionRosterFailed": {
+    "description": "#3635 the roster: a command failed"
+  },
+  "sessionRosterLost": "The answer did not arrive. Sending it again is safe: nobody is checked in twice.",
+  "@sessionRosterLost": {
+    "description": "#3635 the roster: the answer of a command did not arrive"
+  },
+  "sessionRosterMarkedAbsent": "{person} is marked as not come.",
+  "@sessionRosterMarkedAbsent": {
+    "description": "#3635 the roster: a person was marked as not come",
+    "placeholders": {
+      "person": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionRosterMine": "Mine",
+  "@sessionRosterMine": {
+    "description": "#3635 the roster: the day list of my own sessions"
+  },
+  "sessionRosterNextDay": "Next day",
+  "@sessionRosterNextDay": {
+    "description": "#3635 the roster: next day button"
+  },
+  "sessionRosterNone": "No class on this day.",
+  "@sessionRosterNone": {
+    "description": "#3635 the roster: a day without a session"
+  },
   "sessionRosterParticipants": "Participants",
   "@sessionRosterParticipants": {
     "description": "#3635 the roster: the people of a session (a lexicon key of the sessions surface)"
+  },
+  "sessionRosterPeopleNone": "Nobody is booked into this session yet.",
+  "@sessionRosterPeopleNone": {
+    "description": "#3635 the roster: a session nobody is booked into"
+  },
+  "sessionRosterPreviousDay": "Previous day",
+  "@sessionRosterPreviousDay": {
+    "description": "#3635 the roster: previous day button"
+  },
+  "sessionRosterSendAgain": "Send again",
+  "@sessionRosterSendAgain": {
+    "description": "#3635 the roster: send a command again"
+  },
+  "sessionRosterStateAttended": "Came",
+  "@sessionRosterStateAttended": {
+    "description": "#3635 the roster: state of a place"
+  },
+  "sessionRosterStateBooked": "Booked",
+  "@sessionRosterStateBooked": {
+    "description": "#3635 the roster: state of a place"
+  },
+  "sessionRosterStateHeld": "Place held",
+  "@sessionRosterStateHeld": {
+    "description": "#3635 the roster: state of a place"
+  },
+  "sessionRosterStateNoShow": "Did not come",
+  "@sessionRosterStateNoShow": {
+    "description": "#3635 the roster: state of a place"
+  },
+  "sessionRosterTitle": "Roster",
+  "@sessionRosterTitle": {
+    "description": "#3635 the roster: page title and menu entry"
+  },
+  "sessionRosterUndo": "Undo",
+  "@sessionRosterUndo": {
+    "description": "#3635 the roster: bring a no-show back to booked"
   },
   "sessionSaveFailed": "It could not be saved.",
   "@sessionSaveFailed": {

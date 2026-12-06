@@ -50800,6 +50800,66 @@ abstract class AppLocalizations {
   /// **'The room is already taken at that time.'**
   String get refusalSessionRoomTaken;
 
+  /// #3635 refusal DKO14 badge_unknown
+  ///
+  /// In en, this message translates to:
+  /// **'This badge is not known.'**
+  String get refusalSessionRosterBadgeUnknown;
+
+  /// #3635 refusal DKO14 closed
+  ///
+  /// In en, this message translates to:
+  /// **'The attendance of this session is closed.'**
+  String get refusalSessionRosterClosed;
+
+  /// #3635 refusal DKO14 no_booking
+  ///
+  /// In en, this message translates to:
+  /// **'No place is booked in a session that is open now.'**
+  String get refusalSessionRosterNoBooking;
+
+  /// #3635 refusal DKO14 not_booked
+  ///
+  /// In en, this message translates to:
+  /// **'This person has no booked place in this session.'**
+  String get refusalSessionRosterNotBooked;
+
+  /// #3635 refusal DKO14 not_from_me
+  ///
+  /// In en, this message translates to:
+  /// **'Checking in from the app is not open for this session.'**
+  String get refusalSessionRosterNotFromMe;
+
+  /// #3635 refusal DKO14 not_held
+  ///
+  /// In en, this message translates to:
+  /// **'This place is not held, so nobody can check in to it.'**
+  String get refusalSessionRosterNotHeld;
+
+  /// #3635 refusal DKO14 any other reason
+  ///
+  /// In en, this message translates to:
+  /// **'The roster refused this. Nothing was changed.'**
+  String get refusalSessionRosterRefused;
+
+  /// #3635 refusal DKO14 span
+  ///
+  /// In en, this message translates to:
+  /// **'That period is too long to list: choose a shorter one.'**
+  String get refusalSessionRosterSpan;
+
+  /// #3635 refusal DKO14 too_early
+  ///
+  /// In en, this message translates to:
+  /// **'Too early: check-in opens shortly before the start, and nobody is marked as not come before it.'**
+  String get refusalSessionRosterTooEarly;
+
+  /// #3635 refusal DKO14 unknown
+  ///
+  /// In en, this message translates to:
+  /// **'This session or place no longer exists.'**
+  String get refusalSessionRosterUnknown;
+
   /// #3630 the refusal of the session model (1065): refusalSessionRule
   ///
   /// In en, this message translates to:
@@ -56661,11 +56721,149 @@ abstract class AppLocalizations {
   /// **'Session rooms'**
   String get sessionRoomsTitle;
 
+  /// #3635 the roster: the day list of every session
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get sessionRosterAll;
+
+  /// #3635 the roster: a no-show was brought back to booked
+  ///
+  /// In en, this message translates to:
+  /// **'{person} is booked again.'**
+  String sessionRosterBookedAgain(String person);
+
+  /// #3635 the roster: when a person was checked in
+  ///
+  /// In en, this message translates to:
+  /// **'Came at {time}'**
+  String sessionRosterCameAt(String time);
+
+  /// #3635 the roster: check a person in
+  ///
+  /// In en, this message translates to:
+  /// **'Check in'**
+  String get sessionRosterCheckIn;
+
+  /// #3635 the roster: a person was checked in
+  ///
+  /// In en, this message translates to:
+  /// **'{person} is checked in.'**
+  String sessionRosterCheckedIn(String person);
+
+  /// #3635 the roster: the attendance of the session is closed
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance is closed for this session: nobody can be checked in or marked any more.'**
+  String get sessionRosterClosedNote;
+
+  /// #3635 the roster: how many came and are booked in a session
+  ///
+  /// In en, this message translates to:
+  /// **'{attended} here · {booked} of {capacity} booked'**
+  String sessionRosterCounts(int attended, int booked, int capacity);
+
+  /// #3635 the roster: mark a person as not come
+  ///
+  /// In en, this message translates to:
+  /// **'Did not come'**
+  String get sessionRosterDidNotCome;
+
+  /// #3635 the roster: a command failed
+  ///
+  /// In en, this message translates to:
+  /// **'That did not work. Nothing was changed.'**
+  String get sessionRosterFailed;
+
+  /// #3635 the roster: the answer of a command did not arrive
+  ///
+  /// In en, this message translates to:
+  /// **'The answer did not arrive. Sending it again is safe: nobody is checked in twice.'**
+  String get sessionRosterLost;
+
+  /// #3635 the roster: a person was marked as not come
+  ///
+  /// In en, this message translates to:
+  /// **'{person} is marked as not come.'**
+  String sessionRosterMarkedAbsent(String person);
+
+  /// #3635 the roster: the day list of my own sessions
+  ///
+  /// In en, this message translates to:
+  /// **'Mine'**
+  String get sessionRosterMine;
+
+  /// #3635 the roster: next day button
+  ///
+  /// In en, this message translates to:
+  /// **'Next day'**
+  String get sessionRosterNextDay;
+
+  /// #3635 the roster: a day without a session
+  ///
+  /// In en, this message translates to:
+  /// **'No class on this day.'**
+  String get sessionRosterNone;
+
   /// #3635 the roster: the people of a session (a lexicon key of the sessions surface)
   ///
   /// In en, this message translates to:
   /// **'Participants'**
   String get sessionRosterParticipants;
+
+  /// #3635 the roster: a session nobody is booked into
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody is booked into this session yet.'**
+  String get sessionRosterPeopleNone;
+
+  /// #3635 the roster: previous day button
+  ///
+  /// In en, this message translates to:
+  /// **'Previous day'**
+  String get sessionRosterPreviousDay;
+
+  /// #3635 the roster: send a command again
+  ///
+  /// In en, this message translates to:
+  /// **'Send again'**
+  String get sessionRosterSendAgain;
+
+  /// #3635 the roster: state of a place
+  ///
+  /// In en, this message translates to:
+  /// **'Came'**
+  String get sessionRosterStateAttended;
+
+  /// #3635 the roster: state of a place
+  ///
+  /// In en, this message translates to:
+  /// **'Booked'**
+  String get sessionRosterStateBooked;
+
+  /// #3635 the roster: state of a place
+  ///
+  /// In en, this message translates to:
+  /// **'Place held'**
+  String get sessionRosterStateHeld;
+
+  /// #3635 the roster: state of a place
+  ///
+  /// In en, this message translates to:
+  /// **'Did not come'**
+  String get sessionRosterStateNoShow;
+
+  /// #3635 the roster: page title and menu entry
+  ///
+  /// In en, this message translates to:
+  /// **'Roster'**
+  String get sessionRosterTitle;
+
+  /// #3635 the roster: bring a no-show back to booked
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get sessionRosterUndo;
 
   /// #3630 the rooms and practitioners editors: sessionSaveFailed
   ///

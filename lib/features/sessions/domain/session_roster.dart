@@ -1,0 +1,253 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #3635 (studio S6) -- a class roster with check-in: the sessions of a day, the people booked into one and who came, and
+// the port the app and the Demo answer it through (1098). The server decides every rule (the window, the close, who may);
+// nothing here judges a check-in.
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
+import 'package:meta/meta.dart';
+
+/// The state of one place of a session (1098). [unknown] answers a state this app does not know.
+enum RosterPlaceState {
+  booked('booked'),
+  held('held'),
+  attended('attended'),
+  noShow('no_show'),
+  unknown('');
+
+  const RosterPlaceState(this.wire);
+
+  final String wire;
+
+  static RosterPlaceState of(String? wire) =>
+      values.where((s) => s != unknown && s.wire == wire).firstOrNull ??
+      unknown;
+
+  /// The person may be checked in from this state.
+  bool get canCheckIn => this == booked || this == held || this == noShow;
+
+  /// The person may be marked as not come from this state.
+  bool get canMarkAbsent => this == booked || this == attended;
+}
+
+/// Whether the session's attendance is still open ('scheduled') or closed ('completed').
+enum RosterSessionState {
+  scheduled('scheduled'),
+  completed('completed'),
+  unknown('');
+
+  const RosterSessionState(this.wire);
+
+  final String wire;
+
+  static RosterSessionState of(String? wire) =>
+      values.where((s) => s != unknown && s.wire == wire).firstOrNull ??
+      unknown;
+}
+
+/// A session of a day, as `session_my_day_v1` lists it.
+@immutable
+class RosterDaySession {
+  const RosterDaySession({
+    required this.id,
+    required this.startsAt,
+    required this.endsAt,
+    required this.state,
+    required this.service,
+    required this.practitioner,
+    required this.capacity,
+    required this.booked,
+    required this.attended,
+    this.room,
+  });
+
+  factory RosterDaySession.fromJson(Object? json) {
+    final r = JsonReader.of(json, context: 'session_my_day_v1');
+    return RosterDaySession(
+      id: r.string('session_id'),
+      startsAt: r.dateTime('starts_at'),
+      endsAt: r.dateTime('ends_at'),
+      state: RosterSessionState.of(r.stringOrNull('state')),
+      service: r.stringOr('service'),
+      practitioner: r.stringOr('practitioner'),
+      room: r.stringOrNull('room'),
+      capacity: r.intOrNull('capacity') ?? 0,
+      booked: r.intOrNull('booked') ?? 0,
+      attended: r.intOrNull('attended') ?? 0,
+    );
+  }
+
+  final String id;
+  final DateTime startsAt;
+  final DateTime endsAt;
+  final RosterSessionState state;
+  final String service;
+  final String practitioner;
+  final String? room;
+  final int capacity;
+  final int booked;
+  final int attended;
+}
+
+/// One person's place in a session.
+@immutable
+class RosterPlace {
+  const RosterPlace({
+    required this.bookingId,
+    required this.memberId,
+    required this.person,
+    required this.state,
+    this.checkedInAt,
+    this.checkedInVia,
+  });
+
+  factory RosterPlace.fromJson(Object? json) {
+    final r = JsonReader.of(json, context: 'session_roster_v1.places');
+    return RosterPlace(
+      bookingId: r.string('booking_id'),
+      memberId: r.string('member_id'),
+      person: r.stringOr('person'),
+      state: RosterPlaceState.of(r.stringOrNull('state')),
+      checkedInAt: r.dateTimeOrNull('checked_in_at'),
+      checkedInVia: r.stringOrNull('checked_in_via'),
+    );
+  }
+
+  final String bookingId;
+  final String memberId;
+  final String person;
+  final RosterPlaceState state;
+  final DateTime? checkedInAt;
+
+  /// 'roster', 'me' or 'door'; null when not checked in.
+  final String? checkedInVia;
+
+  RosterPlace withState(
+    RosterPlaceState next, {
+    DateTime? checkedInAt,
+    String? via,
+  }) => RosterPlace(
+    bookingId: bookingId,
+    memberId: memberId,
+    person: person,
+    state: next,
+    checkedInAt: next == RosterPlaceState.attended ? checkedInAt : null,
+    checkedInVia: next == RosterPlaceState.attended ? via : null,
+  );
+}
+
+/// A session with the people booked into it (`session_roster_v1`).
+@immutable
+class SessionRoster {
+  const SessionRoster({
+    required this.sessionId,
+    required this.startsAt,
+    required this.endsAt,
+    required this.state,
+    required this.service,
+    required this.practitioner,
+    required this.capacity,
+    required this.places,
+    this.room,
+    this.closesAt,
+  });
+
+  factory SessionRoster.fromJson(Object? json) {
+    final r = JsonReader.of(json, context: 'session_roster_v1');
+    return SessionRoster(
+      sessionId: r.string('session_id'),
+      startsAt: r.dateTime('starts_at'),
+      endsAt: r.dateTime('ends_at'),
+      state: RosterSessionState.of(r.stringOrNull('state')),
+      service: r.stringOr('service'),
+      practitioner: r.stringOr('practitioner'),
+      room: r.stringOrNull('room'),
+      capacity: r.intOrNull('capacity') ?? 0,
+      closesAt: r.dateTimeOrNull('closes_at'),
+      places: [for (final p in r.list('places')) RosterPlace.fromJson(p)],
+    );
+  }
+
+  final String sessionId;
+  final DateTime startsAt;
+  final DateTime endsAt;
+  final RosterSessionState state;
+  final String service;
+  final String practitioner;
+  final String? room;
+  final int capacity;
+
+  /// When the attendance closes; null when the server did not say.
+  final DateTime? closesAt;
+  final List<RosterPlace> places;
+
+  /// Attendance is closed: nobody is checked in or marked any more.
+  bool get closed => state == RosterSessionState.completed;
+
+  SessionRoster withPlaces(List<RosterPlace> next) => SessionRoster(
+    sessionId: sessionId,
+    startsAt: startsAt,
+    endsAt: endsAt,
+    state: state,
+    service: service,
+    practitioner: practitioner,
+    room: room,
+    capacity: capacity,
+    closesAt: closesAt,
+    places: next,
+  );
+}
+
+/// The answer of a check-in or an attendance mark. [replayed] when the same request was answered before.
+@immutable
+class RosterAnswer {
+  const RosterAnswer({
+    required this.bookingId,
+    required this.state,
+    this.checkedInAt,
+    this.replayed = false,
+  });
+
+  factory RosterAnswer.fromJson(Object? json) {
+    final r = JsonReader.of(json, context: 'session_roster_answer');
+    return RosterAnswer(
+      bookingId: r.string('booking_id'),
+      state: RosterPlaceState.of(r.stringOrNull('state')),
+      checkedInAt: r.dateTimeOrNull('checked_in_at'),
+      replayed: r.boolOr('replayed', fallback: false),
+    );
+  }
+
+  final String bookingId;
+  final RosterPlaceState state;
+  final DateTime? checkedInAt;
+  final bool replayed;
+}
+
+/// Where rosters are read and attendance is written: the server, or the Demo.
+abstract interface class SessionRosterPort {
+  /// The sessions starting in [from] .. [to] (at most 14 days); [mine] only those of the caller's practitioner.
+  Future<List<RosterDaySession>> day(
+    String workspaceId, {
+    required DateTime from,
+    required DateTime to,
+    bool mine = true,
+  });
+
+  /// The people of [sessionId] and their state.
+  Future<SessionRoster> roster(String workspaceId, String sessionId);
+
+  /// Checks [bookingId] in.
+  Future<RosterAnswer> checkIn(
+    String workspaceId, {
+    required String requestId,
+    required String bookingId,
+  });
+
+  /// Marks [bookingId] as not come ([came] false) or books a no-show again ([came] true).
+  Future<RosterAnswer> markAttendance(
+    String workspaceId, {
+    required String requestId,
+    required String bookingId,
+    required bool came,
+  });
+}

@@ -19,6 +19,9 @@ extension SessionEntries on DrawerEntries {
     DrawerEntry page(String key, IconData icon, String label, String route) =>
         DrawerEntry(key, icon, label, () => go(route), route: route);
     return [
+      // #3635 -- the roster of the day, for whoever may read rosters (the instructors, not only the planners)
+      if (may(WorkspacePermission.viewRoster))
+        page('drawer-session-roster', Icons.fact_check_outlined, l10n.sessionRosterTitle, Routes.sessionRoster),
       if (staff) ...[
         // #3636 -- the week planner, at the calendar's address
         if (features.contains(WorkspaceFeature.calendarTab))

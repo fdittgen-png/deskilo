@@ -3,6 +3,7 @@
 // #3630 (studio S1) -- the rooms and the practitioners the Demo's reference business starts with: two rooms of two kinds and
 // a retired one, and two practitioners, one of whom agreed to be shown on the public page. Nobody here is a real person.
 // #3631 (studio S2) -- its class, Yoga, and the timetable that gives it twice a week within Inès's hours.
+import '../../../features/sessions/domain/session_roster.dart';
 import '../../../features/sessions/providers/session_providers.dart';
 import '../data/demo_money.dart';
 
@@ -117,3 +118,55 @@ Map<String, bool> demoSessionSetupEvidence(String workspaceId, DateTime today) =
   'session_timetable': (demoSessionTimetable(today)[workspaceId] ?? const []).any((e) => !e.retired),
   'session_passes': (demoSessionProducts[workspaceId] ?? const []).any((p) => p.active),
 };
+
+/// #3635 -- the rosters of the reference business on [now]'s day: a class under way whose roster holds each state once
+/// (one person checked in, one marked as not come, one still booked), a later class of the same practitioner, and one
+/// of the other practitioner that only "All" lists. [mine] holds the ids of the sessions of the practitioner the signed-in
+/// person is.
+({List<SessionRoster> sessions, Set<String> mine}) demoSessionRosters(DateTime now) {
+  final minute = DateTime(now.year, now.month, now.day, now.hour, now.minute);
+  RosterPlace place(String id, String person, RosterPlaceState state, {DateTime? at}) => RosterPlace(
+    bookingId: 'demo-roster-booking-$id',
+    memberId: 'demo-roster-member-$id',
+    person: person,
+    state: state,
+    checkedInAt: at,
+    checkedInVia: at == null ? null : 'roster',
+  );
+  SessionRoster session(
+    String id,
+    String service,
+    String practitioner,
+    DateTime start,
+    int capacity,
+    List<RosterPlace> places,
+  ) => SessionRoster(
+    sessionId: 'demo-roster-session-$id',
+    startsAt: start,
+    endsAt: start.add(const Duration(hours: 1)),
+    state: RosterSessionState.scheduled,
+    service: service,
+    practitioner: practitioner,
+    room: 'Studio Lumière',
+    capacity: capacity,
+    places: places,
+  );
+  final under = minute.subtract(const Duration(minutes: 30));
+  return (
+    sessions: [
+      session('yoga', 'Yoga flow', 'Inès Morel', under, 12, [
+        place('camille', 'Camille Roux', RosterPlaceState.attended, at: under.subtract(const Duration(minutes: 5))),
+        place('hugo', 'Hugo Lambert', RosterPlaceState.noShow),
+        place('jade', 'Jade Perrin', RosterPlaceState.booked),
+      ]),
+      session('pilates', 'Pilates', 'Inès Morel', minute.add(const Duration(hours: 3)), 6, [
+        place('louis', 'Louis Fabre', RosterPlaceState.booked),
+        place('nina', 'Nina Garnier', RosterPlaceState.held),
+      ]),
+      session('barre', 'Barre', 'Tom Vidal', minute.add(const Duration(hours: 5)), 8, [
+        place('emma', 'Emma Colin', RosterPlaceState.booked),
+      ]),
+    ],
+    mine: {'demo-roster-session-yoga', 'demo-roster-session-pilates'},
+  );
+}

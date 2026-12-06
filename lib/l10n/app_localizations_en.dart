@@ -31822,6 +31822,45 @@ class AppLocalizationsEn extends AppLocalizations {
       'The room is already taken at that time.';
 
   @override
+  String get refusalSessionRosterBadgeUnknown => 'This badge is not known.';
+
+  @override
+  String get refusalSessionRosterClosed =>
+      'The attendance of this session is closed.';
+
+  @override
+  String get refusalSessionRosterNoBooking =>
+      'No place is booked in a session that is open now.';
+
+  @override
+  String get refusalSessionRosterNotBooked =>
+      'This person has no booked place in this session.';
+
+  @override
+  String get refusalSessionRosterNotFromMe =>
+      'Checking in from the app is not open for this session.';
+
+  @override
+  String get refusalSessionRosterNotHeld =>
+      'This place is not held, so nobody can check in to it.';
+
+  @override
+  String get refusalSessionRosterRefused =>
+      'The roster refused this. Nothing was changed.';
+
+  @override
+  String get refusalSessionRosterSpan =>
+      'That period is too long to list: choose a shorter one.';
+
+  @override
+  String get refusalSessionRosterTooEarly =>
+      'Too early: check-in opens shortly before the start, and nobody is marked as not come before it.';
+
+  @override
+  String get refusalSessionRosterUnknown =>
+      'This session or place no longer exists.';
+
+  @override
   String get refusalSessionRule =>
       'This change breaks a rule of the classes and appointments.';
 
@@ -35563,7 +35602,89 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionRoomsTitle => 'Session rooms';
 
   @override
+  String get sessionRosterAll => 'All';
+
+  @override
+  String sessionRosterBookedAgain(String person) {
+    return '$person is booked again.';
+  }
+
+  @override
+  String sessionRosterCameAt(String time) {
+    return 'Came at $time';
+  }
+
+  @override
+  String get sessionRosterCheckIn => 'Check in';
+
+  @override
+  String sessionRosterCheckedIn(String person) {
+    return '$person is checked in.';
+  }
+
+  @override
+  String get sessionRosterClosedNote =>
+      'Attendance is closed for this session: nobody can be checked in or marked any more.';
+
+  @override
+  String sessionRosterCounts(int attended, int booked, int capacity) {
+    return '$attended here · $booked of $capacity booked';
+  }
+
+  @override
+  String get sessionRosterDidNotCome => 'Did not come';
+
+  @override
+  String get sessionRosterFailed => 'That did not work. Nothing was changed.';
+
+  @override
+  String get sessionRosterLost =>
+      'The answer did not arrive. Sending it again is safe: nobody is checked in twice.';
+
+  @override
+  String sessionRosterMarkedAbsent(String person) {
+    return '$person is marked as not come.';
+  }
+
+  @override
+  String get sessionRosterMine => 'Mine';
+
+  @override
+  String get sessionRosterNextDay => 'Next day';
+
+  @override
+  String get sessionRosterNone => 'No class on this day.';
+
+  @override
   String get sessionRosterParticipants => 'Participants';
+
+  @override
+  String get sessionRosterPeopleNone =>
+      'Nobody is booked into this session yet.';
+
+  @override
+  String get sessionRosterPreviousDay => 'Previous day';
+
+  @override
+  String get sessionRosterSendAgain => 'Send again';
+
+  @override
+  String get sessionRosterStateAttended => 'Came';
+
+  @override
+  String get sessionRosterStateBooked => 'Booked';
+
+  @override
+  String get sessionRosterStateHeld => 'Place held';
+
+  @override
+  String get sessionRosterStateNoShow => 'Did not come';
+
+  @override
+  String get sessionRosterTitle => 'Roster';
+
+  @override
+  String get sessionRosterUndo => 'Undo';
 
   @override
   String get sessionSaveFailed => 'It could not be saved.';

@@ -126,6 +126,8 @@ insert into listed (sig, reason) values
    'by one subject id, under an explicit finance or customer right: a customer-only subject is a legitimate target, the seller bills it'),
   ('schedule_member_share_change(uuid,integer,date,uuid)',
    'a community attribute of one subject id: refused for a customer-only row by members_customer_frozen (role, plan, door, limits) or by the grant-table triggers'),
+  ('session_roster_v1(uuid,uuid)',
+   'a session''s roster under viewRoster: each booked person''s name, a customer-only subject included, since the business books it'),
   ('set_managed_access(uuid,jsonb)',
    'the managed-profile handover of one subject id: refused for a customer-only row (its managed columns are frozen by members_customer_frozen)'),
   ('set_member_customer_capacity(uuid,text)',
@@ -228,7 +230,7 @@ select is((select string_agg(r.sig || ':' || r.tier, ', ' order by r.sig) from p
   'a reader is found whatever its name''s form and however it became definer; each rule is seen in its source');
 select ok((select count(*) from pg_temp.readers() where tier = 'service') > 50, 'the service-only readers are read');
 select ok((select count(*) from pg_temp.readers() where tier in ('own row', 'status gate')) > 100, 'the own-row and status-gated readers are read');
-select ok((select count(*) from listed) = 68, 'the list holds 68 reasoned exceptions');
+select ok((select count(*) from listed) = 69, 'the list holds 69 reasoned exceptions');
 
 select * from finish();
 rollback;

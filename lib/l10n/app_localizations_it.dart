@@ -32092,6 +32092,46 @@ class AppLocalizationsIt extends AppLocalizations {
   String get refusalSessionRoomTaken => 'La sala è già occupata a quell\'ora.';
 
   @override
+  String get refusalSessionRosterBadgeUnknown =>
+      'Questo badge non è riconosciuto.';
+
+  @override
+  String get refusalSessionRosterClosed =>
+      'La presenza di questa sessione è chiusa.';
+
+  @override
+  String get refusalSessionRosterNoBooking =>
+      'Nessun posto è prenotato in una sessione aperta adesso.';
+
+  @override
+  String get refusalSessionRosterNotBooked =>
+      'Questa persona non ha un posto prenotato in questa sessione.';
+
+  @override
+  String get refusalSessionRosterNotFromMe =>
+      'La registrazione dall\'app non è aperta per questa sessione.';
+
+  @override
+  String get refusalSessionRosterNotHeld =>
+      'Questo posto non è riservato, quindi nessuno può registrarsi.';
+
+  @override
+  String get refusalSessionRosterRefused =>
+      'L\'elenco lo ha rifiutato. Non è stato modificato nulla.';
+
+  @override
+  String get refusalSessionRosterSpan =>
+      'Quel periodo è troppo lungo: ne scelga uno più breve.';
+
+  @override
+  String get refusalSessionRosterTooEarly =>
+      'Troppo presto: la registrazione si apre poco prima dell\'inizio e nessuno viene segnato assente prima.';
+
+  @override
+  String get refusalSessionRosterUnknown =>
+      'Questa sessione o questo posto non esiste più.';
+
+  @override
   String get refusalSessionRule =>
       'Questa modifica viola una regola di lezioni e appuntamenti.';
 
@@ -35870,7 +35910,90 @@ class AppLocalizationsIt extends AppLocalizations {
   String get sessionRoomsTitle => 'Sale delle sessioni';
 
   @override
+  String get sessionRosterAll => 'Tutte';
+
+  @override
+  String sessionRosterBookedAgain(String person) {
+    return '$person è di nuovo prenotato/a.';
+  }
+
+  @override
+  String sessionRosterCameAt(String time) {
+    return 'Presente alle $time';
+  }
+
+  @override
+  String get sessionRosterCheckIn => 'Registra presenza';
+
+  @override
+  String sessionRosterCheckedIn(String person) {
+    return '$person è registrato/a.';
+  }
+
+  @override
+  String get sessionRosterClosedNote =>
+      'La presenza di questa sessione è chiusa: nessuno può più essere registrato o segnato.';
+
+  @override
+  String sessionRosterCounts(int attended, int booked, int capacity) {
+    return '$attended presenti · $booked su $capacity prenotati';
+  }
+
+  @override
+  String get sessionRosterDidNotCome => 'Non è venuto';
+
+  @override
+  String get sessionRosterFailed =>
+      'Non ha funzionato. Non è stato modificato nulla.';
+
+  @override
+  String get sessionRosterLost =>
+      'La risposta non è arrivata. Reinviare è sicuro: nessuno viene registrato due volte.';
+
+  @override
+  String sessionRosterMarkedAbsent(String person) {
+    return '$person è segnato/a come assente.';
+  }
+
+  @override
+  String get sessionRosterMine => 'Le mie';
+
+  @override
+  String get sessionRosterNextDay => 'Giorno successivo';
+
+  @override
+  String get sessionRosterNone => 'Nessun corso in questo giorno.';
+
+  @override
   String get sessionRosterParticipants => 'Partecipanti';
+
+  @override
+  String get sessionRosterPeopleNone =>
+      'Nessuno è ancora prenotato per questa sessione.';
+
+  @override
+  String get sessionRosterPreviousDay => 'Giorno precedente';
+
+  @override
+  String get sessionRosterSendAgain => 'Invia di nuovo';
+
+  @override
+  String get sessionRosterStateAttended => 'Presente';
+
+  @override
+  String get sessionRosterStateBooked => 'Prenotato';
+
+  @override
+  String get sessionRosterStateHeld => 'Posto riservato';
+
+  @override
+  String get sessionRosterStateNoShow => 'Non è venuto';
+
+  @override
+  String get sessionRosterTitle => 'Elenco presenze';
+
+  @override
+  String get sessionRosterUndo => 'Annulla';
 
   @override
   String get sessionSaveFailed => 'Non è stato possibile salvare.';
