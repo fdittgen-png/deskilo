@@ -28,7 +28,7 @@ Future<void> runTillAct(BuildContext context, String key, Future<void> Function(
       ReadFailure.transient => l10n.readStateOffline,
       ReadFailure.denied => l10n.readStateDenied,
       ReadFailure.other => l10n.readStateFailed,
-    }, action: SnackBarAction(label: l10n.commonRetry, onPressed: () => runTillAct(context, key, act)));
+    }, action: SnackBarAction(key: ValueKey('till-act-retry-$key'), label: l10n.commonRetry, onPressed: () => runTillAct(context, key, act)));
   } finally {
     running.remove(key);
   }

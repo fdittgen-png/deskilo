@@ -80,7 +80,7 @@ class ServiceFulfilmentsScreen extends ConsumerWidget {
         AppSnack.error(
           context,
           context.l10n.readStateFailed,
-          action: SnackBarAction(label: context.l10n.commonRetry, onPressed: () => _new(context, ref, workspaceId)),
+          action: SnackBarAction(key: const ValueKey('engagement-new-retry'), label: context.l10n.commonRetry, onPressed: () => _new(context, ref, workspaceId)),
         );
       }
       return;
@@ -90,7 +90,7 @@ class ServiceFulfilmentsScreen extends ConsumerWidget {
       AppSnack.info(
         context,
         context.l10n.engagementsNoCustomer,
-        action: SnackBarAction(label: context.l10n.billingCustomersTitle, onPressed: () => context.push(Routes.moneyCustomers)),
+        action: SnackBarAction(key: const ValueKey('engagement-new-customers'), label: context.l10n.billingCustomersTitle, onPressed: () => context.push(Routes.moneyCustomers)),
       );
       return;
     }
