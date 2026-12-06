@@ -4,7 +4,7 @@
 -- needs an id; two ids are two customers; spaces around a field are the same request. Who may: as the create (a
 -- coworker is refused and leaves no request behind). Rolled back.
 begin;
-select plan(9);
+select plan(10);
 
 create function pg_temp.u(n int) returns uuid language sql as $$
   select ('00000000-0000-4000-8000-00004641' || lpad(n::text, 4, '0'))::uuid;
@@ -53,6 +53,7 @@ select is(pg_temp.customers(), 1, 'and makes nothing');
 select is(pg_temp.q(1, format($s$select public.billing_customer_create_once(%L, '{"company": "X"}'::jsonb, null)::text$s$,
             pg_temp.u(101))), 'ERR DKG11', 'a create needs a request id');
 select is(pg_temp.create(2, 902, 'Atelier Mer'), 'ERR DKN01', 'a coworker creates no customer');
+select is(pg_temp.create(2, 901, 'Atelier Lumi'), 'ERR DKN01', 'nor reads the answer of another person''s request');
 select is(pg_temp.create(1, 902, 'Atelier Mer') is distinct from (select a::text from first), true,
           'the coworker''s refused request left nothing behind: another create with that id makes its customer');
 

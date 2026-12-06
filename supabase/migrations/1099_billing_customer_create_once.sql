@@ -8,7 +8,8 @@
 -- command, unchanged, run once per request id through command_request (1087): the same id again answers the first
 -- customer (replayed) and makes nothing; the same id with another party or capacity is refused (DKG30) and makes nothing.
 -- The party is compared as it is stored (billing_party_clean), so spaces around a field do not make it another request.
--- Who may: what billing_customer_create_v1 asks (billing_manage_guard; issueInvoices to state the capacity).
+-- Who may: what billing_customer_create_v1 asks (billing_manage_guard; issueInvoices to state the capacity), asked
+-- before the request is looked up, so a repeat answers only whoever may make the customer.
 -- Refusals: DKG11 no request id; DKG30 a request id that holds another request; the create's own (DKN01, DKU03, 22023).
 
 alter table public.command_request drop constraint command_request_command_check,
@@ -21,6 +22,10 @@ returns jsonb language plpgsql volatile security definer set search_path = publi
 declare
   v_done jsonb;
 begin
+  perform public.billing_manage_guard(p_workspace);
+  if p_capacity is not null and not public.has_permission(p_workspace, 'issueInvoices') then
+    raise exception 'setting the customer capacity needs the right to issue invoices' using errcode = 'DKN01';
+  end if;
   v_done := public.command_request_begin(p_workspace, p_request_id, 'billing_customer_create',
     md5(jsonb_build_array(public.billing_party_clean(p_party), p_capacity)::text));
   if v_done is not null then return v_done; end if;
