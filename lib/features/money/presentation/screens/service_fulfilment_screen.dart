@@ -8,11 +8,13 @@
 // answer never came is retried under the SAME request identity. On a large
 // window it stands beside its list, which gives it the way to close; below it,
 // it is a page of its own.
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show CommercialSourceKind;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/failure/app_failure.dart';
+import '../../../../core/features/enabled_feature_keys.dart';
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/ids/request_id.dart';
@@ -28,6 +30,7 @@ import '../../../../core/ui/kit/page_title.dart';
 import '../../domain/service_fulfilment.dart';
 import '../../providers/billing_customer_providers.dart';
 import '../../providers/service_fulfilment_providers.dart';
+import '../engagements/engagement_invoice_link.dart';
 import '../engagements/engagement_text.dart';
 import '../invoicing/invoicing_customer_actions.dart' show invoicesPath;
 import '../quotes/quote_text.dart';
@@ -94,6 +97,35 @@ class _State extends ConsumerState<ServiceFulfilmentScreen> {
     await _step(workspaceId, e, FulfilmentState.cancelled, reason: reason);
   }
 
+  /// #4636 -- links the invoice line the person picks; the server decides, and a lost answer is simply asked again (the
+  /// same link twice is the one link).
+  Future<void> _link(String workspaceId, ServiceFulfilment e) async {
+    final line = await showDialog<LinkableLine>(context: context, builder: (_) => EngagementLinkDialog(engagement: e));
+    if (line == null || !mounted) return;
+    final l10n = context.l10n;
+    setState(() {
+      _busy = true;
+      _said = null;
+    });
+    final outcome = await ref
+        .read(serviceFulfilmentCommandProvider)
+        .linkInvoice(workspaceId, e.id, invoiceId: line.invoiceId, lineId: line.lineId);
+    if (!mounted) return;
+    switch (outcome) {
+      case CommandDone():
+        AppSnack.success(context, l10n.engagementSaidLinked);
+        ref
+          ..invalidate(serviceFulfilmentProvider((workspaceId: workspaceId, fulfilmentId: e.id)))
+          ..invalidate(serviceFulfilmentsProvider(workspaceId));
+      case CommandRefused(refusal: Refusal(cause: final FulfilmentRefusal refusal)):
+        _said = engagementRefusalText(l10n, refusal);
+        ref.invalidate(serviceFulfilmentProvider((workspaceId: workspaceId, fulfilmentId: e.id)));
+      case _:
+        _said = l10n.engagementUnreached;
+    }
+    setState(() => _busy = false);
+  }
+
   /// The engagement once it is read, for the page's title.
   ServiceFulfilment? _shown(String? workspaceId) => workspaceId == null
       ? null
@@ -104,6 +136,8 @@ class _State extends ConsumerState<ServiceFulfilmentScreen> {
     final l10n = context.l10n;
     final workspace = MoneyViewData.gates(ref).workspace;
     final canIssue = MoneyViewData.mayIssueInvoices(ref);
+    // #4636 -- a direct engagement is invoiced through the standalone invoice
+    final canInvoice = featureOn(ref.watch(enabledFeatureKeysProvider), 'standaloneInvoicing', byDefault: false);
     return Scaffold(
       appBar: switch (widget.onClose) {
         // beside its list, whose bar names the page and holds the help: this one only closes the engagement
@@ -140,6 +174,8 @@ class _State extends ConsumerState<ServiceFulfilmentScreen> {
                     busy: _busy,
                     said: _said,
                     onStep: (to) => to == FulfilmentState.cancelled ? _cancel(workspace.id, e) : _step(workspace.id, e, to),
+                    canInvoice: canInvoice,
+                    onLink: () => _link(workspace.id, e),
                   ),
                 ),
               ),
@@ -156,6 +192,8 @@ class _Content extends ConsumerWidget {
     required this.busy,
     required this.said,
     required this.onStep,
+    required this.canInvoice,
+    required this.onLink,
   });
 
   final String workspaceId;
@@ -164,6 +202,8 @@ class _Content extends ConsumerWidget {
   final bool busy;
   final String? said;
   final void Function(FulfilmentState to) onStep;
+  final bool canInvoice;
+  final VoidCallback onLink;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -235,6 +275,25 @@ class _Content extends ConsumerWidget {
           Padding(
             padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
             child: Text(l10n.engagementNoInvoice, key: const ValueKey('engagement-no-invoice')),
+          ),
+        // #4636 -- a direct engagement is invoiced here, or linked to the invoice line that billed it
+        if (canAct && item.source.origin == CommercialSourceKind.direct && item.state != FulfilmentState.cancelled)
+          Wrap(
+            spacing: AppSpacing.sm,
+            runSpacing: AppSpacing.sm,
+            children: [
+              if (canInvoice && item.invoices.isEmpty)
+                FilledButton.tonal(
+                  key: const ValueKey('engagement-invoice-it'),
+                  onPressed: busy ? null : () => context.push('${Routes.invoicingStandaloneNew}?engagement=${item.id}'),
+                  child: Text(l10n.engagementInvoiceIt),
+                ),
+              OutlinedButton(
+                key: const ValueKey('engagement-link-invoice'),
+                onPressed: busy ? null : onLink,
+                child: Text(l10n.engagementLinkInvoice),
+              ),
+            ],
           ),
         for (final i in item.invoices) ...[
           ListTile(

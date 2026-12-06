@@ -14832,9 +14832,29 @@
       }
     }
   },
+  "engagementInvoiceIt": "Invoice it",
+  "@engagementInvoiceIt": {
+    "description": "#4636 the act that opens the standalone invoice written from a direct engagement."
+  },
   "engagementLastStep": "Last step",
   "@engagementLastStep": {
     "description": "service engagements: the title of the column holding the day of the last step an engagement took"
+  },
+  "engagementLinkChoose": "Which invoice line billed this engagement?",
+  "@engagementLinkChoose": {
+    "description": "#4636 the question above the invoice lines offered for a link."
+  },
+  "engagementLinkInvoice": "Link an invoice",
+  "@engagementLinkInvoice": {
+    "description": "#4636 the act (and its dialog's title) that links a direct engagement to the invoice line that billed it."
+  },
+  "engagementLinkLater": "The invoice is issued, but it could not be linked: link it from the engagement.",
+  "@engagementLinkLater": {
+    "description": "#4636 said when the invoice is issued but the link was not made."
+  },
+  "engagementLinkNone": "No invoice issued to this customer has a line left to link.",
+  "@engagementLinkNone": {
+    "description": "#4636 said when no invoice line may be linked."
   },
   "engagementNoInvoice": "Not invoiced yet. Following the work changes nothing in the books.",
   "@engagementNoInvoice": {
@@ -14899,6 +14919,10 @@
   "engagementSaidDone": "The engagement is done.",
   "@engagementSaidDone": {
     "description": "#4638 said once an engagement was finished."
+  },
+  "engagementSaidLinked": "The engagement is linked to the invoice.",
+  "@engagementSaidLinked": {
+    "description": "#4636 said once the engagement is linked to an invoice line."
   },
   "engagementSaidStarted": "The engagement is started.",
   "@engagementSaidStarted": {

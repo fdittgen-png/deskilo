@@ -6735,9 +6735,29 @@
       }
     }
   },
+  "engagementInvoiceIt": "La facturer",
+  "@engagementInvoiceIt": {
+    "description": "#4636 the act that opens the standalone invoice written from a direct engagement."
+  },
   "engagementLastStep": "Dernière étape",
   "@engagementLastStep": {
     "description": "service engagements: the title of the column holding the day of the last step an engagement took"
+  },
+  "engagementLinkChoose": "Quelle ligne de facture a facturé cette prestation ?",
+  "@engagementLinkChoose": {
+    "description": "#4636 the question above the invoice lines offered for a link."
+  },
+  "engagementLinkInvoice": "Lier une facture",
+  "@engagementLinkInvoice": {
+    "description": "#4636 the act (and its dialog's title) that links a direct engagement to the invoice line that billed it."
+  },
+  "engagementLinkLater": "La facture est émise, mais n'a pas pu être liée : liez-la depuis la prestation.",
+  "@engagementLinkLater": {
+    "description": "#4636 said when the invoice is issued but the link was not made."
+  },
+  "engagementLinkNone": "Aucune facture émise à ce client n'a de ligne à lier.",
+  "@engagementLinkNone": {
+    "description": "#4636 said when no invoice line may be linked."
   },
   "engagementNoInvoice": "Pas encore facturée. Suivre le travail ne change rien aux comptes.",
   "@engagementNoInvoice": {
@@ -6794,6 +6814,10 @@
   },
   "engagementSaidCancelled": "La prestation est annulée.",
   "engagementSaidDone": "La prestation est terminée.",
+  "engagementSaidLinked": "La prestation est liée à la facture.",
+  "@engagementSaidLinked": {
+    "description": "#4636 said once the engagement is linked to an invoice line."
+  },
   "engagementSaidStarted": "La prestation est commencée.",
   "engagementSave": "Ajouter la prestation",
   "@engagementSave": {

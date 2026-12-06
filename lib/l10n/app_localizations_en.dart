@@ -11257,7 +11257,25 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get engagementInvoiceIt => 'Invoice it';
+
+  @override
   String get engagementLastStep => 'Last step';
+
+  @override
+  String get engagementLinkChoose =>
+      'Which invoice line billed this engagement?';
+
+  @override
+  String get engagementLinkInvoice => 'Link an invoice';
+
+  @override
+  String get engagementLinkLater =>
+      'The invoice is issued, but it could not be linked: link it from the engagement.';
+
+  @override
+  String get engagementLinkNone =>
+      'No invoice issued to this customer has a line left to link.';
 
   @override
   String get engagementNoInvoice =>
@@ -11309,6 +11327,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get engagementSaidDone => 'The engagement is done.';
+
+  @override
+  String get engagementSaidLinked => 'The engagement is linked to the invoice.';
 
   @override
   String get engagementSaidStarted => 'The engagement is started.';

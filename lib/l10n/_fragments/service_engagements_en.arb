@@ -182,5 +182,29 @@
   "engagementSaidCancelled": "The engagement is cancelled.",
   "@engagementSaidCancelled": {
     "description": "#4638 said once an engagement was cancelled."
+  },
+  "engagementInvoiceIt": "Invoice it",
+  "@engagementInvoiceIt": {
+    "description": "#4636 the act that opens the standalone invoice written from a direct engagement."
+  },
+  "engagementLinkInvoice": "Link an invoice",
+  "@engagementLinkInvoice": {
+    "description": "#4636 the act (and its dialog's title) that links a direct engagement to the invoice line that billed it."
+  },
+  "engagementLinkChoose": "Which invoice line billed this engagement?",
+  "@engagementLinkChoose": {
+    "description": "#4636 the question above the invoice lines offered for a link."
+  },
+  "engagementLinkNone": "No invoice issued to this customer has a line left to link.",
+  "@engagementLinkNone": {
+    "description": "#4636 said when no invoice line may be linked."
+  },
+  "engagementSaidLinked": "The engagement is linked to the invoice.",
+  "@engagementSaidLinked": {
+    "description": "#4636 said once the engagement is linked to an invoice line."
+  },
+  "engagementLinkLater": "The invoice is issued, but it could not be linked: link it from the engagement.",
+  "@engagementLinkLater": {
+    "description": "#4636 said when the invoice is issued but the link was not made."
   }
 }

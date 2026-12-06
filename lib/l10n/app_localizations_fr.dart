@@ -11391,7 +11391,25 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get engagementInvoiceIt => 'La facturer';
+
+  @override
   String get engagementLastStep => 'Dernière étape';
+
+  @override
+  String get engagementLinkChoose =>
+      'Quelle ligne de facture a facturé cette prestation ?';
+
+  @override
+  String get engagementLinkInvoice => 'Lier une facture';
+
+  @override
+  String get engagementLinkLater =>
+      'La facture est émise, mais n\'a pas pu être liée : liez-la depuis la prestation.';
+
+  @override
+  String get engagementLinkNone =>
+      'Aucune facture émise à ce client n\'a de ligne à lier.';
 
   @override
   String get engagementNoInvoice =>
@@ -11444,6 +11462,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get engagementSaidDone => 'La prestation est terminée.';
+
+  @override
+  String get engagementSaidLinked => 'La prestation est liée à la facture.';
 
   @override
   String get engagementSaidStarted => 'La prestation est commencée.';
