@@ -7474,6 +7474,13 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get carnetEdit => 'Carnet korrigieren';
+
+  @override
+  String get carnetEditNote =>
+      'Ein bereits verkaufter Carnet behält die halben Tage und den Preis, zu denen er verkauft wurde.';
+
+  @override
   String get carnetHalfDays => 'Halbtage';
 
   @override
