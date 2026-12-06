@@ -72,6 +72,9 @@ class TillDrawerScreen extends ConsumerWidget {
     final add = canManage && workspaceId != null ? () => showTillEditSheet(
             context,
             ref.read(tillDrawerCommandsProvider(workspaceId)),
+            // #4631 -- a new till is set up whole: its site, its receipt, its drawer and its notes and coins
+            currency: currency,
+            drawers: drawerTransports,
             offerSellingPlace: ref.read(tillSellingPlaceOfferedProvider),
           ) : null;
     const addKey = ValueKey('drawer-add-till');

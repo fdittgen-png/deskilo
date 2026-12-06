@@ -27081,8 +27081,16 @@
   },
   "tillDrawerTillName": "Nom de la caisse",
   "tillDrawerTillNewTitle": "Nouvelle caisse",
+  "tillDrawerTillNoSite": "Aucun site",
+  "@tillDrawerTillNoSite": {
+    "description": "#4631 the till sheet: the site choice of a till at no site"
+  },
   "tillDrawerTillNotes": "Billets et pièces de ce tiroir",
   "tillDrawerTillNotesHint": "Le tiroir est compté avec ceux-ci. Aucun désactivé : tous ceux de la devise.",
+  "tillDrawerTillNotesKeepOne": "Un tiroir garde au moins un billet ou une pièce.",
+  "@tillDrawerTillNotesKeepOne": {
+    "description": "#4631 the till sheet: said when the last note or coin is switched off"
+  },
   "tillDrawerTillReceipt": "Ticket après une vente",
   "@tillDrawerTillReceipt": {
     "description": "#4366 the till sheet: what the till offers of the receipt once a sale is made"

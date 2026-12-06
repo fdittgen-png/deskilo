@@ -73553,6 +73553,12 @@ abstract class AppLocalizations {
   /// **'New till'**
   String get tillDrawerTillNewTitle;
 
+  /// #4631 the till sheet: the site choice of a till at no site
+  ///
+  /// In en, this message translates to:
+  /// **'No site'**
+  String get tillDrawerTillNoSite;
+
   /// #4511 the section of the till sheet listing the notes and coins its drawer carries
   ///
   /// In en, this message translates to:
@@ -73564,6 +73570,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The drawer is counted in these. None switched off: all of the currency\'s.'**
   String get tillDrawerTillNotesHint;
+
+  /// #4631 the till sheet: said when the last note or coin is switched off
+  ///
+  /// In en, this message translates to:
+  /// **'A drawer keeps at least one note or coin.'**
+  String get tillDrawerTillNotesKeepOne;
 
   /// #4366 the till sheet: what the till offers of the receipt once a sale is made
   ///

@@ -4045,6 +4045,7 @@ routine public.counter_till_or_finance_actor(p_workspace_id uuid) -> uuid | func
 routine public.counter_till_receipt_offer_set_v1(p_workspace_id uuid, p_till_id uuid, p_offer text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:c0abeae26fb6
 routine public.counter_till_save_v1(p_workspace_id uuid, p_request_id uuid, p_till_id uuid, p_name text, p_site_id uuid, p_active boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:98c2a4d6aa78
 routine public.counter_till_save_v2(p_workspace_id uuid, p_request_id uuid, p_till_id uuid, p_name text, p_site_id uuid, p_active boolean, p_selling_place_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:764e0ff0d78a
+routine public.counter_till_save_v3(p_workspace_id uuid, p_request_id uuid, p_till_id uuid, p_name text, p_site_id uuid, p_active boolean, p_selling_place_id uuid, p_settings jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:d61fbd6c7297
 routine public.counter_till_sessions_counted_in_till() -> trigger | function | definer | volatile | exec:service_role | body:620eb58c9a98
 routine public.counter_till_sessions_difference_reason() -> trigger | function | definer | volatile | exec:service_role | body:60e63a4fd66d
 routine public.counter_till_stock_v1(p_workspace_id uuid, p_till_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:ae51967d48b5

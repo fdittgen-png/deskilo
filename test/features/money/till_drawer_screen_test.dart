@@ -11,6 +11,7 @@ import 'package:deskilo/features/money/domain/till_drawer.dart';
 import 'package:deskilo/features/money/domain/till_offline.dart';
 import 'package:deskilo/features/money/presentation/till_drawer/till_drawer_screen.dart';
 import 'package:deskilo/features/money/presentation/till_text.dart';
+import 'package:deskilo/features/money/providers/lease_site_names_provider.dart';
 import 'package:deskilo/features/money/providers/purchase_providers.dart';
 import 'package:deskilo/features/money/providers/till_drawer_providers.dart';
 import 'package:deskilo/features/money/providers/till_providers.dart';
@@ -59,6 +60,7 @@ Future<void> _open(
   TillOfflinePort? offline,
   List<PurchaseSummary> purchases = const [],
   Set<WorkspacePermission>? permissions,
+  Map<String, String> sites = const {},
 }) async {
   drawer.rules = () => settings;
   await pumpApp(
@@ -70,6 +72,7 @@ Future<void> _open(
       drawerSettingsProvider.overrideWith((ref) => settings),
       if (offline != null) tillOfflinePortProvider.overrideWithValue(offline),
       purchasesProvider.overrideWith((ref, id) async => purchases),
+      leaseSiteNamesProvider.overrideWithValue(sites),
       if (permissions != null) ...[
         enabledFeaturesSyncProvider.overrideWithValue({WorkspaceFeature.purchases}),
         myPermissionsProvider.overrideWithValue(permissions),
@@ -77,6 +80,17 @@ Future<void> _open(
     ],
   );
   await _settle(tester);
+}
+
+/// #4631 -- the drawer that counts the till saves it is asked for.
+class _CountingSaves extends DemoTillDrawer {
+  int saves = 0;
+
+  @override
+  Future<DrawerTill> saveTill(String workspaceId, {required String requestId, required DrawerTillEdit till}) {
+    saves++;
+    return super.saveTill(workspaceId, requestId: requestId, till: till);
+  }
 }
 
 /// The drawer that keeps the last entry it was given, to read what a paid-out named.
@@ -153,6 +167,38 @@ void main() {
         await _tap(tester, 'drawer-open-demo-till-front');
         expect(find.byKey(ValueKey('drawer-denom-count-${cashValuesOf('EUR').length - 3}')), findsOneWidget);
         expect(find.byKey(ValueKey('drawer-denom-count-${cashValuesOf('EUR').length - 2}')), findsNothing, reason: 'no 1 and 2 cents');
+      });
+
+      // #4631 -- a new till is set up whole and saved in one command
+      testWidgets('a new till takes its site, its receipt and its notes before its first save, in one save', (tester) async {
+        final drawer = _CountingSaves();
+        await _open(tester, drawer, size, sites: const {'site-hall': 'Market hall'});
+        await _tap(tester, 'drawer-add-till');
+        await _type(tester, 'drawer-till-name', 'Kiosk');
+        await _tap(tester, 'drawer-till-site');
+        await tester.tap(find.text('Market hall').last);
+        await _settle(tester);
+        await _tap(tester, 'drawer-till-receipt');
+        await tester.tap(find.text(_en.tillDrawerTillReceiptShare).last);
+        await _settle(tester);
+        await _tap(tester, 'drawer-till-note-1');
+        await _tap(tester, 'drawer-till-save');
+        final kiosk = (await drawer.tills('ws-1')).firstWhere((t) => t.name == 'Kiosk');
+        expect(drawer.saves, 1, reason: 'one command for the whole till');
+        expect([kiosk.siteId, kiosk.receiptOffer], ['site-hall', TillReceiptOffer.share]);
+        expect(kiosk.denominations, [for (final v in cashValuesOf('EUR')) if (v != 1) v]);
+      });
+
+      testWidgets('switching off the last note or coin says a drawer keeps one, and keeps it', (tester) async {
+        final drawer = DemoTillDrawer();
+        await _frontWith(drawer, 'one', const TillSettingsEdit(denominations: [5000]));
+        await _open(tester, drawer, size);
+        await _tap(tester, 'drawer-edit-demo-till-front');
+        expect(find.byKey(const ValueKey('drawer-till-notes-keep-one')), findsNothing);
+        await _tap(tester, 'drawer-till-note-5000');
+        expect(find.text(_en.tillDrawerTillNotesKeepOne), findsOneWidget);
+        await _tap(tester, 'drawer-till-save');
+        expect((await drawer.tills('ws-1')).firstWhere((t) => t.id == 'demo-till-front').denominations, [5000]);
       });
 
       // #4366 -- what the till offers of the receipt once a sale is made, set in its sheet and given back to the device
@@ -390,7 +436,7 @@ void _offlineReview() {
 void _demoRefusesOutsideThePick() {
   test('a float naming a coin the till does not carry is refused; a currency not listed takes any value', () async {
     final drawer = DemoTillDrawer();
-    await drawer.setTillDenominations('ws-1', tillId: 'demo-till-front', values: const [5000, 1000]);
+    await _frontWith(drawer, 'pick', const TillSettingsEdit(denominations: [5000, 1000]));
     await expectLater(
       drawer.openSession('ws-1', requestId: 'r1', tillId: 'demo-till-front', floatMinor: 5001, denominations: const Denominations({5000: 1, 1: 1})),
       throwsA(isA<Object>()),
@@ -399,6 +445,12 @@ void _demoRefusesOutsideThePick() {
       await drawer.openSession('ws-1', requestId: 'r2', tillId: 'demo-till-front', floatMinor: 6000, denominations: const Denominations({5000: 1, 1000: 1})),
       isNotNull,
     );
-    await expectLater(drawer.setTillDenominations('ws-1', tillId: 'demo-till-front', values: const [300]), throwsA(isA<Object>()));
+    await expectLater(_frontWith(drawer, 'bad', const TillSettingsEdit(denominations: [300])), throwsA(isA<Object>()));
   });
+}
+
+/// #4631 -- the Demo's front till saved again with [settings], as the till sheet saves it.
+Future<void> _frontWith(DemoTillDrawer drawer, String requestId, TillSettingsEdit settings) async {
+  final t = (await drawer.tills('ws-1')).firstWhere((t) => t.id == 'demo-till-front');
+  await drawer.saveTill('ws-1', requestId: requestId, till: DrawerTillEdit(tillId: t.id, name: t.name, siteId: t.siteId, active: t.active, sellingPlaceId: t.sellingPlaceId, settings: settings));
 }
