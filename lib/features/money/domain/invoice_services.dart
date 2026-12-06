@@ -26,7 +26,6 @@ class InvoiceService {
       priceCents: r.integer('price_cents'),
       vatRateId: r.stringOrNull('vat_rate_id'),
       supply: r.stringOr('supply_class', 'property') == 'general' ? 'general' : 'property',
-      promotion: json is Map<String, dynamic> ? ItemPromotion.fromRow(json) : ItemPromotion.none,
     );
   }
 
@@ -50,6 +49,10 @@ class InvoiceService {
   InvoiceService on(DateTime day, {required bool promotionsOn}) => promotionsOn && promotion.runsOn(day)
       ? InvoiceService(id: id, name: name, priceCents: promotion.priceCents!, vatRateId: vatRateId, supply: supply)
       : this;
+
+  /// The same service carrying [p], as its row is read.
+  InvoiceService promoted(ItemPromotion p) =>
+      InvoiceService(id: id, name: name, priceCents: priceCents, vatRateId: vatRateId, supply: supply, promotion: p);
 }
 
 /// Reads the services a business has on offer that are not kept in stock.

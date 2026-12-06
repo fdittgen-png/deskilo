@@ -3,6 +3,7 @@
 // #4681 -- an item's promotion runs on the business dates within its days, an open end being no limit; it is what the
 // server's check refuses, as a problem of the draft; a quote or an invoice line picked on a day it runs takes its price.
 import 'package:deskilo/features/money/application/save_service.dart';
+import 'package:deskilo/features/money/data/item_promotion_row.dart';
 import 'package:deskilo/features/money/domain/invoice_services.dart';
 import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -74,9 +75,9 @@ void main() {
 
   test('written as the row the server checks, and read back', () {
     final p = ItemPromotion(priceCents: 800, from: _mon, until: _sun);
-    expect(p.toRow(), {'promo_price_cents': 800, 'promo_from': '2026-12-07', 'promo_until': '2026-12-13'});
-    expect(ItemPromotion.fromRow(p.toRow()), p);
-    expect(ItemPromotion.none.toRow(), {'promo_price_cents': null, 'promo_from': null, 'promo_until': null});
-    expect(ItemPromotion.fromRow(const {'promo_price_cents': null}), ItemPromotion.none);
+    expect(itemPromotionRow(p), {'promo_price_cents': 800, 'promo_from': '2026-12-07', 'promo_until': '2026-12-13'});
+    expect(itemPromotionFromRow(itemPromotionRow(p)), p);
+    expect(itemPromotionRow(ItemPromotion.none), {'promo_price_cents': null, 'promo_from': null, 'promo_until': null});
+    expect(itemPromotionFromRow(const {'promo_price_cents': null}), ItemPromotion.none);
   });
 }

@@ -35229,7 +35229,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Un prix promotionnel est supérieur à zéro et inférieur au prix normal.';
 
   @override
-  String get servicePromoSection => 'Promotion';
+  String get servicePromoSection => 'Offre promotionnelle';
 
   @override
   String get servicePromoUntilBeforeFrom =>

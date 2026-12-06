@@ -72,8 +72,8 @@ select 'workspace', pg_temp.u(100 + w), 'counter.fiscal_obligation', '"none"'::j
 insert into public.setting_values (scope, workspace_id, key, value)
 values ('workspace', pg_temp.u(101), 'counter.max_discount_percent', '50'::jsonb);
 insert into public.services (id, workspace_id, name, price_cents, promo_price_cents, promo_from, promo_until) values
-  (pg_temp.u(301), pg_temp.u(101), 'Gift basket', 1000, 800, current_date - 1, current_date + 1),
-  (pg_temp.u(302), pg_temp.u(102), 'Gift basket', 1000, 800, current_date - 1, current_date + 1),
+  (pg_temp.u(301), pg_temp.u(101), 'Gift basket', 1000, 800, public.workspace_today(pg_temp.u(101)) - 1, public.workspace_today(pg_temp.u(101)) + 1),
+  (pg_temp.u(302), pg_temp.u(102), 'Gift basket', 1000, 800, public.workspace_today(pg_temp.u(102)) - 1, public.workspace_today(pg_temp.u(102)) + 1),
   (pg_temp.u(303), pg_temp.u(103), 'Gift basket', 1000, 800, null, null);
 insert into public.counter_tills (id, workspace_id, name, active) values (pg_temp.u(401), pg_temp.u(103), 'Front counter', true);
 insert into public.till_terminals (id, workspace_id, till_id, device_id, board_profile, fingerprint, firmware, protocol, secret_hash, status, approved_at, purpose, tag_item_id)

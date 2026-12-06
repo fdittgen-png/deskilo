@@ -4,11 +4,13 @@
 // one, and the first and last day it runs on the business's own calendar; an empty price is no promotion. The sheet
 // checks it with the server's rules before it sends it.
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../domain/item_promotion.dart';
+import '../../providers/credit_providers.dart' show spaceCurrencyProvider;
 
 /// What the promotion fields hold while the sheet is open; the sheet reads [promotion] when it saves.
 class ServicePromotionDraft extends ChangeNotifier {
@@ -50,7 +52,7 @@ class ServicePromotionDraft extends ChangeNotifier {
 }
 
 /// The promotion fields of the service sheet.
-class ServicePromotionFields extends StatelessWidget {
+class ServicePromotionFields extends ConsumerWidget {
   const ServicePromotionFields({super.key, required this.draft, this.priceProblem = false, this.datesProblem = false});
 
   final ServicePromotionDraft draft;
@@ -58,27 +60,30 @@ class ServicePromotionFields extends StatelessWidget {
   final bool datesProblem;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     return ListenableBuilder(
       listenable: draft,
       builder: (context, _) => FormSection(
         title: l10n.servicePromoSection,
         children: [
-          AppTextField(
+          AppAmountField(
             key: const ValueKey('services-promo-price'),
             controller: draft.price,
             label: l10n.servicePromoPrice,
-            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            currency: ref.watch(spaceCurrencyProvider) ?? '',
+            allowNegative: false,
             error: priceProblem ? l10n.servicePromoPriceBelow : null,
             helper: l10n.priceGrossHint,
           ),
+          const FormGap(),
           AppDateField(
             key: const ValueKey('services-promo-from'),
             label: l10n.bookPeriodsFrom,
             value: draft.from,
             onChanged: (d) => draft.from = d.date,
           ),
+          const FormGap(),
           AppDateField(
             key: const ValueKey('services-promo-until'),
             label: l10n.bookPeriodsTo,

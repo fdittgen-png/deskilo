@@ -203,3 +203,4 @@ counterIscaFr | FR | n y n n n n n n n y
 sessionPasses | everywhere | y y y y y y y y y y
 mainActivitiesOrder | everywhere | y y y y y y y y y y
 businessesSummary | everywhere | y y y y y y y y y y
+promotions | everywhere | y y y y y y y y y y

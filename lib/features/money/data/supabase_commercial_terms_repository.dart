@@ -12,6 +12,7 @@ import '../domain/package.dart';
 import '../domain/price_negotiation.dart';
 import '../domain/service_item.dart';
 import '../domain/subscription_levels.dart';
+import 'item_promotion_row.dart';
 
 /// #2591 C4 — the commercial terms, with their own client. The bodies are
 /// the ones that lived in the money repository's part files.
@@ -145,7 +146,7 @@ class SupabaseCommercialTermsRepository implements CommercialTermsRepository {
         .update({
           ...?change.details?.toRow(),
           ...?change.session?.toRow(), // #3630
-          ...?change.promotion?.toRow(), // #4681
+          if (change.promotion case final p?) ...itemPromotionRow(p), // #4681
           'supply_class': ?change.supplyClass?.wire,
           'name': ?change.name,
           'price_cents': ?change.priceCents,
@@ -277,6 +278,6 @@ class SupabaseCommercialTermsRepository implements CommercialTermsRepository {
     stockable: row['stockable'] as bool? ?? false,
     sellable: row['sellable'] as bool? ?? true,
     session: ServiceSessionFacts.fromRow(row),
-    promotion: ItemPromotion.fromRow(row), // #4681
+    promotion: itemPromotionFromRow(row), // #4681
   );
 }

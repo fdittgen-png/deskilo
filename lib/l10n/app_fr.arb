@@ -20908,7 +20908,7 @@
   "@servicePromoPriceBelow": {
     "description": "#4681 promotional prices: servicePromoPriceBelow"
   },
-  "servicePromoSection": "Promotion",
+  "servicePromoSection": "Offre promotionnelle",
   "@servicePromoSection": {
     "description": "#4681 promotional prices: servicePromoSection"
   },

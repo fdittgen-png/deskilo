@@ -6,6 +6,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../core/data/paged_fetch.dart';
 import '../../../core/data/server_names.dart';
 import '../domain/invoice_services.dart';
+import 'item_promotion_row.dart';
 
 class SupabaseInvoiceServiceCatalogue implements InvoiceServiceCatalogue {
   SupabaseInvoiceServiceCatalogue(this._client);
@@ -21,6 +22,6 @@ class SupabaseInvoiceServiceCatalogue implements InvoiceServiceCatalogue {
         .eq('active', true)
         .order('name', ascending: true)
         .order('id', ascending: true));
-    return [for (final row in rows) InvoiceService.fromJson(row)];
+    return [for (final row in rows) InvoiceService.fromJson(row).promoted(itemPromotionFromRow(row))];
   }
 }
