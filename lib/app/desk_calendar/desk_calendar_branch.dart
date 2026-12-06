@@ -42,7 +42,7 @@ class DeskCalendarBranch extends ConsumerWidget {
           ref.watch(myPermissionsProvider).contains(WorkspacePermission.manageServices),
     );
     // #3636 -- on a phone the planner is its day as a list, at its own address
-    if (!desk && boards.contains(CalendarBoard.sessions) && query['board'] == CalendarBoard.sessions.wire) {
+    if (!desk && boards.contains(CalendarBoard.sessions) && CalendarBoard.named(query) == CalendarBoard.sessions) {
       return PlannerDayPage(query: query);
     }
     if (!desk || boards.isEmpty) return const CalendarBranch();
