@@ -6029,6 +6029,7 @@ const List<String> uiKeyPatterns = [
   'einvoice-resolve-{}',
   'einvoice-test-{}',
   'engagement-invoice-{}',
+  'engagement-quote-{}',
   'engagement-record-{}',
   'engagement-row-{}',
   'engagement-state-{}',
