@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- #4473 (1093): a till board may be a seat display of one place. The owner binds it; the board reads the place's
+-- #4473 (1094): a till board may be a seat display of one place. The owner binds it; the board reads the place's
 -- name, the booking that holds it now and the next one today, as local times, and never who booked. A booking of the
 -- desk that holds the seat holds it too; a cancelled booking does not. A place of another business, a non-owner, a
 -- till or price tag reading a place, another board's secret and a removed board are refused, and no client role

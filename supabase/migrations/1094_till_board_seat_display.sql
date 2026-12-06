@@ -223,4 +223,4 @@ $function$;
 revoke execute on function public.till_terminals_v1(uuid) from public, anon;
 grant execute on function public.till_terminals_v1(uuid) to authenticated;
 
-select public.set_deskilo_schema_version(1093);
+select public.set_deskilo_schema_version(1094);

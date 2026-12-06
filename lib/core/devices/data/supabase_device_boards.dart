@@ -120,7 +120,7 @@ class SupabaseTillBoards implements TillBoardPort {
       await _call('till_terminal_purpose_set_v1', {'p_terminal_id': boardId, 'p_purpose': purpose.wire, 'p_item_id': itemId}) ==
       true;
 
-  /// #4473 -- till_terminal_place_set_v1 (migration 1093).
+  /// #4473 -- till_terminal_place_set_v1 (migration 1094).
   @override
   Future<bool> setPlace(String boardId, TillBoardPlace place) async =>
       await _call('till_terminal_place_set_v1', {'p_terminal_id': boardId, 'p_place_kind': place.kind, 'p_place_id': place.id}) ==
