@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/settings/settings.dart';
@@ -178,7 +179,7 @@ class _SettingTile extends ConsumerWidget {
           Row(
             children: [
               Expanded(
-                child: Text(places == null ? l10n.settingCurrentValue('$value', unit) : placeSettingText(l10n, '$value', places)),
+                child: Text(places == null ? l10n.settingCurrentValue(_valueText(context, value), unit) : placeSettingText(l10n, '$value', places)),
               ),
               IconButton(
                 key: ValueKey('setting-history-${d.key}'),
@@ -317,3 +318,11 @@ Future<void> showSettingsEditorSheet(
         ],
       ),
     );
+
+/// #4652 -- a rule's value in words: yes or no, a number as the reader writes it, anything else as it is stored.
+String _valueText(BuildContext context, Object? value) => switch (value) {
+  true => context.l10n.compareYes,
+  false => context.l10n.compareNo,
+  final num n => appFormatOf(context).number(n),
+  _ => '$value',
+};
