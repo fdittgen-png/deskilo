@@ -38,7 +38,7 @@ static void grid(void) {
     int n = read_ids("{\"pages\":[{\"grids\":{"
         "\"phone\":{\"cells\":[{\"kind\":\"item_key\",\"col\":0,\"row\":0,\"params\":{\"item_id\":\"phone-item\"}}]},"
         "\"tablet\":{\"cells\":[{\"kind\":\"item_key\",\"col\":0,\"row\":0,\"params\":{\"item_id\":\"tablet-item\"}}]}}}]}", ids, 8);
-    CHECK(n == 1 && !strcmp(ids[0], "tablet-item"), "the tablet grid is the board's");
+    CHECK(n == 1 && !strcmp(ids[0], "phone-item"), "the phone grid is the board's: its screen is a phone's");
     n = read_ids("{\"pages\":[{\"grids\":{\"desk\":{\"cells\":[{\"kind\":\"item_key\",\"col\":0,\"row\":0,\"params\":{\"item_id\":\"d\"}}]},"
         "\"phone\":{\"cells\":[{\"kind\":\"item_key\",\"col\":0,\"row\":0,\"params\":{\"item_id\":\"p\"}}]}}}]}", ids, 8);
     CHECK(n == 1 && !strcmp(ids[0], "p"), "without one, the phone's before the desk's");
