@@ -2,12 +2,13 @@
 -- #3636 (1092, studio S7 PR 2): the planner's change set. A draft is saved whole over the revision read and never reaches
 -- the timetable or the sessions. Its publication applies its changes in order, all or none: a change refused (a
 -- practitioner taken, an entry changed since it was planned) refuses the whole publication with the change's own code and
--- its position, and leaves the timetable, the sessions and the draft as they were. The same request again answers the same
+-- its position, and leaves the timetable, the sessions and the draft as they were. A publication names the booked
+-- sessions it kept as they were (1100). The same request again answers the same
 -- publication and changes nothing; a published draft is never published or saved again. Two changes to one entry chain.
 -- Who may: whoever manages the services, with the sessions on; nobody writes a draft directly, and a member without the
 -- right reads none. Rolled back.
 begin;
-select plan(30);
+select plan(33);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00003636' || lpad(n::text, 4, '0'))::uuid;
@@ -133,6 +134,7 @@ select pg_temp.run_as(1, $s$select public.session_change_set_publish(pg_temp.u(1
                                 pg_temp.u(902))::text$s$)::jsonb r;
 grant select on published to authenticated;
 select is((select jsonb_array_length(r -> 'applied') from published), 2, 'both changes are applied');
+select is((select r -> 'kept' from published), '[]'::jsonb, 'nobody booked: the publication kept nothing');
 select is(pg_temp.hours(701), '11:00', 'Ana''s class is at 11:00');
 select is(pg_temp.entries(), 2, 'Ben''s class is on the timetable');
 select is((select revision from public.session_timetable_entries where id = pg_temp.u(701)), 2, 'Ana''s entry is at revision 2');
@@ -173,6 +175,19 @@ select is(pg_temp.run_as(2, $s$select count(*)::text from public.session_change_
 -- the stale draft went with its refused publication: the first draft and the chain stay
 select is(pg_temp.run_as(1, $s$select count(*)::text from public.session_change_sets$s$), '2',
           'whoever manages the services reads the business''s drafts');
+
+-- ── a booked class the change keeps (1100) ──
+create temp table booked as
+select s.id from public.sessions s where s.entry_id = pg_temp.u(701) and s.recurrence_date = pg_temp.d() + 14;
+insert into public.session_bookings (workspace_id, session_id, member_id, state)
+select pg_temp.u(101), id, pg_temp.u(202), 'booked' from booked;
+select is(pg_temp.run_as(1, format($s$select public.session_change_set_publish(pg_temp.u(101),
+    (public.session_change_set_save(pg_temp.u(101), null, null, 'later', %L::jsonb) ->> 'set_id')::uuid, 1,
+    pg_temp.u(906)) -> 'kept' -> 0 ->> 'session_id'$s$, jsonb_build_array(
+      jsonb_build_object('kind', 'entry', 'entry_id', pg_temp.u(701), 'expected_revision', 4,
+                         'entry', pg_temp.entry(501, 401, '13:00'))))),
+  (select id::text from booked), 'the publication names the booked session it kept');
+select is(pg_temp.hours(701), '12:00 13:00', 'the booked date keeps its hour, the others move');
 
 select * from finish();
 rollback;
