@@ -41,5 +41,12 @@
   "billingCustomerGone": "Este cliente ya no es suyo. No se guardó nada.",
   "billingCustomerSaveFailed": "No se pudo guardar el cliente. Inténtelo de nuevo.",
   "billingCustomerLinkTarget": "Este código no abre ninguna solicitud: puede estar mal escrito, usado, caducado o revocado, o ser el de su propia empresa. Pida un código nuevo a la empresa. No se ha guardado nada.",
-  "billingCustomerLinkConflict": "Esta solicitud de vinculación ya se envió con otros datos. No se ha guardado nada."
+  "billingCustomerLinkConflict": "Esta solicitud de vinculación ya se envió con otros datos. No se ha guardado nada.",
+  "billingCustomerArchive": "Archivar",
+  "billingCustomerUnarchive": "Recuperar",
+  "billingCustomerArchiveAsk": "¿Archivar {name}? Ya no se ofrece para un nuevo presupuesto, servicio o factura; los documentos ya hechos lo siguen nombrando.",
+  "billingCustomerArchivedNote": "Archivado: no se ofrece para nada nuevo.",
+  "billingCustomerArchivedMark": "Archivado",
+  "billingCustomerMemberMark": "Miembro",
+  "billingCustomersEmptyReader": "Aún no hay clientes facturados."
 }
