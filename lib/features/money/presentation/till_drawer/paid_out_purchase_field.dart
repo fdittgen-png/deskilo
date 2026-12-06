@@ -8,13 +8,13 @@ import 'package:flutter/material.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/text/collation.dart';
+import '../../../../core/ui/adaptive/page_measures.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../domain/purchase.dart';
 import '../../domain/till_drawer_rules.dart';
 
 /// The purchases of [purchases] that [query] names by supplier or reference, newest first; the newest when it is empty.
-@visibleForTesting
-List<PurchaseSummary> paidOutPurchasesMatching(PaidOutPurchases purchases, String query) {
+List<PurchaseSummary> _matching(PaidOutPurchases purchases, String query) {
   final q = foldForSearch(query.trim());
   return [
     for (final p in purchases.choices)
@@ -63,10 +63,11 @@ class _PaidOutPurchaseFieldState extends State<PaidOutPurchaseField> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return RawAutocomplete<PurchaseSummary>(
+      key: const ValueKey('drawer-entry-purchase-search'),
       textEditingController: _text,
       focusNode: _focus,
       displayStringForOption: (p) => _line(context, p),
-      optionsBuilder: (value) => paidOutPurchasesMatching(widget.purchases, value.text),
+      optionsBuilder: (value) => _matching(widget.purchases, value.text),
       onSelected: (p) => widget.onChanged(p.id),
       fieldViewBuilder: (context, controller, focusNode, onSubmit) => AppTextField(
         key: const ValueKey('drawer-entry-purchase'),
@@ -79,10 +80,10 @@ class _PaidOutPurchaseFieldState extends State<PaidOutPurchaseField> {
       ),
       optionsViewBuilder: (context, onSelected, options) => Align(
         alignment: AlignmentDirectional.topStart,
-        child: Material(
-          elevation: 4,
+        child: Card(
+          margin: EdgeInsets.zero,
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxHeight: 280, maxWidth: 480),
+            constraints: const BoxConstraints(maxHeight: 280, maxWidth: kMessageColumnWidth),
             child: ListView(
               padding: EdgeInsets.zero,
               shrinkWrap: true,

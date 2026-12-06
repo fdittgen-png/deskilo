@@ -166,6 +166,7 @@ class _EntryForm {
     }
     // #4632 -- found by its supplier or its reference, the older ones too
     return PaidOutPurchaseField(
+      key: const ValueKey('drawer-entry-purchase-field'),
       purchases: purchases,
       currency: _currency,
       onChanged: (id) => _purchase = id,
