@@ -3,9 +3,9 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/format/cents.dart';
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/i18n/format_controller.dart';
+import '../../../../core/i18n/workspace_currency.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
@@ -352,11 +352,11 @@ class _BillingEditorState extends ConsumerState<_BillingEditor> {
     return rate == null || rate.percent <= 0 ? null : rate.percent;
   }
 
-  /// "incl. VAT 41.67" for a gross amount at the tariff rate (#537).
+  /// "incl. VAT 41,67 €" for a gross amount at the tariff rate (#537), #4652 in the reader's format and currency.
   String? _vatShare(AppLocalizations l10n, int? cents) {
     final percent = _tariffVatPercent;
     if (percent == null || cents == null || cents <= 0) return null;
-    final share = centsToMajor(vatSplit(cents, percent).vatCents);
+    final share = appFormatOf(context).moneyIn(WorkspaceCurrency.code).formatMinor(vatSplit(cents, percent).vatCents);
     return l10n.vatShareAmount(share);
   }
 
