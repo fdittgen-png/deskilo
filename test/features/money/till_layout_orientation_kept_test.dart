@@ -88,23 +88,24 @@ void main() {
     },
   );
 
-  test('a board takes the grids of the way the till is held', () {
+  test('a board takes the phone grid the owner laid out, as the till is held', () {
+    // a board's screen is a phone's: the phone's grid first, the tablet's and the desk's only after it
     expect(tillBoardSizeOrder(_layout()), [
-      TillLayoutSize.tablet,
       TillLayoutSize.phone,
+      TillLayoutSize.tablet,
       TillLayoutSize.desk,
     ]);
-    expect(
-      tillBoardSizeOrder(_layout(held: TillOrientation.wide)).first,
-      TillLayoutSize.tablet,
-    );
-    expect(
-      tillBoardSizeOrder(_layout(held: TillOrientation.wide))[1],
+    expect(tillBoardSizeOrder(_layout(held: TillOrientation.wide)), [
       TillLayoutSize.phoneWide,
-    );
-    expect(
-      tillBoardSizeOrder(_layout(held: TillOrientation.tall)).first,
+      TillLayoutSize.phone,
+      TillLayoutSize.tablet,
+      TillLayoutSize.desk,
+    ]);
+    expect(tillBoardSizeOrder(_layout(held: TillOrientation.tall)), [
+      TillLayoutSize.phone,
       TillLayoutSize.tabletTall,
-    );
+      TillLayoutSize.tablet,
+      TillLayoutSize.desk,
+    ]);
   });
 }

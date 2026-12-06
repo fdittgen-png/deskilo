@@ -29,7 +29,6 @@ static int read_layout(const char *json) {
 static void grid_and_cells(void) {
     int n = read_layout("{\"pages\":[{\"name\":\"Boissons\",\"grids\":{"
         "\"desk\":{\"cols\":12,\"rows\":6,\"cells\":[]},"
-        "\"phone\":{\"cols\":4,\"rows\":8,\"cells\":[]},"
         "\"tablet\":{\"cols\":8,\"rows\":6,\"cells\":["
         "{\"kind\":\"basket\",\"col\":0,\"row\":0,\"col_span\":4,\"row_span\":4},"
         "{\"kind\":\"total_display\",\"col\":0,\"row\":4,\"col_span\":4,\"row_span\":1},"
@@ -41,7 +40,7 @@ static void grid_and_cells(void) {
     CHECK(n == 1, "one page");
     const bl_page_t *p = &L.pages[0];
     CHECK(!strcmp(p->name, "Boissons"), "the page keeps its name");
-    CHECK(p->cols == 8 && p->rows == 6, "the tablet grid, before the phone's and the desk's");
+    CHECK(p->cols == 8 && p->rows == 6, "without a phone grid, the tablet's before the desk's");
     CHECK(p->n == 7, "every cell, an unknown kind kept to be drawn greyed out");
     CHECK(p->cells[0].kind == BL_BASKET && p->cells[0].col_span == 4 && p->cells[0].row_span == 4, "the basket with its span");
     CHECK(p->cells[1].kind == BL_TOTAL && p->cells[1].row == 4, "the total at its row");
@@ -177,7 +176,7 @@ static void contract_cases(const char *path) {
     FILE *f = fopen(path, "rb");
     CHECK(f != NULL, "the contract's layout fixture is readable");
     if (!f) return;
-    static char text[65536];
+    static char text[262144];
     size_t n = fread(text, 1, sizeof text - 1, f);
     fclose(f);
     CHECK(n < sizeof text - 1, "the fixture fits the reader");
