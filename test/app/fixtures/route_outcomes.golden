@@ -137,6 +137,8 @@ signed-out on  /sessions/held -> /auth
 signed-out on  /sessions/practitioners -> /auth
 signed-out on  /sessions/products -> /auth
 signed-out on  /sessions/rooms -> /auth
+signed-out on  /sessions/roster -> /auth
+signed-out on  /sessions/roster/:sessionId -> /auth
 signed-out on  /sessions/timetable -> /auth
 signed-out on  /settings -> /auth
 signed-out on  /settings/assistant-setup -> /auth
@@ -342,6 +344,8 @@ signed-out off /sessions/held -> /auth
 signed-out off /sessions/practitioners -> /auth
 signed-out off /sessions/products -> /auth
 signed-out off /sessions/rooms -> /auth
+signed-out off /sessions/roster -> /auth
+signed-out off /sessions/roster/:sessionId -> /auth
 signed-out off /sessions/timetable -> /auth
 signed-out off /settings -> /auth
 signed-out off /settings/assistant-setup -> /auth
@@ -547,6 +551,8 @@ no-space on  /sessions/held -> /me
 no-space on  /sessions/practitioners -> /me
 no-space on  /sessions/products -> /me
 no-space on  /sessions/rooms -> /me
+no-space on  /sessions/roster -> /me
+no-space on  /sessions/roster/:sessionId -> /me
 no-space on  /sessions/timetable -> /me
 no-space on  /settings -> (open)
 no-space on  /settings/assistant-setup -> /me
@@ -752,6 +758,8 @@ no-space off /sessions/held -> /me
 no-space off /sessions/practitioners -> /me
 no-space off /sessions/products -> /me
 no-space off /sessions/rooms -> /me
+no-space off /sessions/roster -> /me
+no-space off /sessions/roster/:sessionId -> /me
 no-space off /sessions/timetable -> /me
 no-space off /settings -> (open)
 no-space off /settings/assistant-setup -> /me
@@ -957,6 +965,8 @@ member on  /sessions/held -> /calendar
 member on  /sessions/practitioners -> /calendar
 member on  /sessions/products -> /calendar
 member on  /sessions/rooms -> /calendar
+member on  /sessions/roster -> /calendar
+member on  /sessions/roster/:sessionId -> /calendar
 member on  /sessions/timetable -> /calendar
 member on  /settings -> (open)
 member on  /settings/assistant-setup -> /calendar
@@ -1162,6 +1172,8 @@ member off /sessions/held -> /messages
 member off /sessions/practitioners -> /messages
 member off /sessions/products -> /messages
 member off /sessions/rooms -> /messages
+member off /sessions/roster -> /messages
+member off /sessions/roster/:sessionId -> /messages
 member off /sessions/timetable -> /messages
 member off /settings -> (open)
 member off /settings/assistant-setup -> /messages
@@ -1367,6 +1379,8 @@ admin on  /sessions/held -> /calendar
 admin on  /sessions/practitioners -> /calendar
 admin on  /sessions/products -> /calendar
 admin on  /sessions/rooms -> /calendar
+admin on  /sessions/roster -> /calendar
+admin on  /sessions/roster/:sessionId -> /calendar
 admin on  /sessions/timetable -> /calendar
 admin on  /settings -> (open)
 admin on  /settings/assistant-setup -> /calendar
@@ -1573,6 +1587,8 @@ admin off /sessions/held -> /messages
 admin off /sessions/practitioners -> /messages
 admin off /sessions/products -> /messages
 admin off /sessions/rooms -> /messages
+admin off /sessions/roster -> /messages
+admin off /sessions/roster/:sessionId -> /messages
 admin off /sessions/timetable -> /messages
 admin off /settings -> (open)
 admin off /settings/assistant-setup -> /messages
@@ -1778,6 +1794,8 @@ owner on  /sessions/held -> /calendar
 owner on  /sessions/practitioners -> /calendar
 owner on  /sessions/products -> /calendar
 owner on  /sessions/rooms -> /calendar
+owner on  /sessions/roster -> /calendar
+owner on  /sessions/roster/:sessionId -> /calendar
 owner on  /sessions/timetable -> /calendar
 owner on  /settings -> (open)
 owner on  /settings/assistant-setup -> (open)
@@ -1984,6 +2002,8 @@ owner off /sessions/held -> /messages
 owner off /sessions/practitioners -> /messages
 owner off /sessions/products -> /messages
 owner off /sessions/rooms -> /messages
+owner off /sessions/roster -> /messages
+owner off /sessions/roster/:sessionId -> /messages
 owner off /sessions/timetable -> /messages
 owner off /settings -> (open)
 owner off /settings/assistant-setup -> (open)

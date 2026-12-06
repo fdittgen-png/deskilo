@@ -22510,6 +22510,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get lexiconWordAppointments => 'Rendez-vous';
 
   @override
+  String get lexiconWordClients => 'Clients';
+
+  @override
   String get lexiconWordStylist => 'Coiffeur';
 
   @override
@@ -27887,6 +27890,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Approuver l\'ajustement proposé par un inventaire.';
 
   @override
+  String get permAllowsCheckInSessions =>
+      'Pointer une personne à une séance et marquer qui n\'est pas venu, jusqu\'à la clôture des présences.';
+
+  @override
   String get permAllowsConfigureTill =>
       'Créer, publier, copier et réinitialiser la disposition d\'une caisse : ses touches, pages et outils. Les caissiers utilisent la disposition publiée sans ce droit.';
 
@@ -28033,6 +28040,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Consulter les e-mails, identités gérées et adresses postales des membres.';
 
   @override
+  String get permAllowsViewRoster =>
+      'Lire qui est inscrit à chaque séance du jour et qui est venu.';
+
+  @override
   String get permAllowsViewStock =>
       'Voir le stock : quoi est où, ses lots et ses mouvements.';
 
@@ -28050,6 +28061,9 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get permApproveStockAdjustments =>
       'Approuver les ajustements de stock';
+
+  @override
+  String get permCheckInSessions => 'Pointer les présences aux cours';
 
   @override
   String get permConfigureTill => 'Disposer les caisses';
@@ -28190,6 +28204,9 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get permViewPersonalData =>
       'Consulter les données personnelles des membres';
+
+  @override
+  String get permViewRoster => 'Voir les listes de présence des cours';
 
   @override
   String get permViewStock => 'Voir les stocks';
@@ -32177,6 +32194,45 @@ class AppLocalizationsFr extends AppLocalizations {
       'La salle est déjà prise à ce moment-là.';
 
   @override
+  String get refusalSessionRosterBadgeUnknown => 'Ce badge n\'est pas reconnu.';
+
+  @override
+  String get refusalSessionRosterClosed =>
+      'Les présences de cette séance sont closes.';
+
+  @override
+  String get refusalSessionRosterNoBooking =>
+      'Aucune place n\'est réservée dans une séance ouverte en ce moment.';
+
+  @override
+  String get refusalSessionRosterNotBooked =>
+      'Cette personne n\'a pas de place réservée dans cette séance.';
+
+  @override
+  String get refusalSessionRosterNotFromMe =>
+      'Le pointage depuis l\'app n\'est pas ouvert pour cette séance.';
+
+  @override
+  String get refusalSessionRosterNotHeld =>
+      'Cette place n\'est pas réservée : personne ne peut s\'y pointer.';
+
+  @override
+  String get refusalSessionRosterRefused =>
+      'La liste d\'appel l\'a refusé. Rien n\'a été modifié.';
+
+  @override
+  String get refusalSessionRosterSpan =>
+      'Cette période est trop longue : choisissez-en une plus courte.';
+
+  @override
+  String get refusalSessionRosterTooEarly =>
+      'Trop tôt : le pointage ouvre peu avant le début, et personne n\'est marqué absent avant.';
+
+  @override
+  String get refusalSessionRosterUnknown =>
+      'Cette séance ou cette place n\'existe plus.';
+
+  @override
   String get refusalSessionRule =>
       'Cette modification enfreint une règle des cours et rendez-vous.';
 
@@ -35995,6 +36051,110 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sessionRoomsTitle => 'Salles des séances';
 
   @override
+  String get sessionRosterAll => 'Toutes';
+
+  @override
+  String sessionRosterBookedAgain(String person) {
+    return '$person est de nouveau inscrit(e).';
+  }
+
+  @override
+  String sessionRosterCameAt(String time) {
+    return 'Présent à $time';
+  }
+
+  @override
+  String get sessionRosterCheckIn => 'Pointer';
+
+  @override
+  String sessionRosterCheckedIn(String person) {
+    return '$person est pointé(e).';
+  }
+
+  @override
+  String get sessionRosterClosedNote =>
+      'Les présences de cette séance sont closes : plus personne ne peut être pointé ni marqué.';
+
+  @override
+  String sessionRosterCounts(int attended, int booked, int capacity) {
+    String _temp0 = intl.Intl.pluralLogic(
+      attended,
+      locale: localeName,
+      other: '$attended présents',
+      one: '$attended présent',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      booked,
+      locale: localeName,
+      other: '$booked inscrits',
+      one: '$booked inscrit',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      capacity,
+      locale: localeName,
+      other: '$capacity places',
+      one: '$capacity place',
+    );
+    return '$_temp0 · $_temp1 sur $_temp2';
+  }
+
+  @override
+  String get sessionRosterDidNotCome => 'N\'est pas venu';
+
+  @override
+  String get sessionRosterFailed =>
+      'Cela n\'a pas fonctionné. Rien n\'a été modifié.';
+
+  @override
+  String get sessionRosterLost =>
+      'La réponse n\'est pas arrivée. Renvoyer est sans risque : personne n\'est pointé deux fois.';
+
+  @override
+  String sessionRosterMarkedAbsent(String person) {
+    return '$person est marqué(e) comme absent(e).';
+  }
+
+  @override
+  String get sessionRosterMine => 'Les miennes';
+
+  @override
+  String get sessionRosterNextDay => 'Jour suivant';
+
+  @override
+  String get sessionRosterNone => 'Aucun cours ce jour-là.';
+
+  @override
+  String get sessionRosterParticipants => 'Participants';
+
+  @override
+  String get sessionRosterPeopleNone =>
+      'Personne n\'est encore inscrit à cette séance.';
+
+  @override
+  String get sessionRosterPreviousDay => 'Jour précédent';
+
+  @override
+  String get sessionRosterSendAgain => 'Renvoyer';
+
+  @override
+  String get sessionRosterStateAttended => 'Présent';
+
+  @override
+  String get sessionRosterStateBooked => 'Inscrit';
+
+  @override
+  String get sessionRosterStateHeld => 'Place réservée';
+
+  @override
+  String get sessionRosterStateNoShow => 'N\'est pas venu';
+
+  @override
+  String get sessionRosterTitle => 'Liste d\'appel';
+
+  @override
+  String get sessionRosterUndo => 'Annuler';
+
+  @override
   String get sessionSaveFailed => 'L\'enregistrement a échoué.';
 
   @override
@@ -36654,6 +36814,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Jours pendant lesquels une invitation personnelle peut être utilisée après sa création. Les invitations déjà envoyées gardent leur date. Peut seulement être raccourcie.';
 
   @override
+  String get settingHintSessionsAttendanceCloseMinutes =>
+      'Combien de minutes après une séance ses présences sont closes : qui n\'est pas venu est alors absent.';
+
+  @override
   String get settingHintSessionsBookingClosesMinutes =>
       'Combien de minutes avant un cours les réservations ferment. 0 les laisse ouvertes jusqu\'au début.';
 
@@ -36664,6 +36828,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get settingHintSessionsCancelDeadlineHours =>
       'Jusqu\'à combien d\'heures avant un cours une annulation est à temps. Une réservation garde le délai sous lequel elle a été faite.';
+
+  @override
+  String get settingHintSessionsCheckInOpensMinutes =>
+      'Combien de minutes avant une séance l\'équipe et l\'entrée peuvent pointer les personnes.';
 
   @override
   String get settingHintSessionsLateCancelCost =>
@@ -36688,6 +36856,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get settingHintSessionsOfferHoldMinutes =>
       'Combien de temps une place proposée à une personne en attente qui doit d\'abord payer lui est réservée.';
+
+  @override
+  String get settingHintSessionsSelfCheckInMinutes =>
+      'Combien de minutes avant une séance une personne peut se pointer depuis l\'app. 0 : seuls l\'équipe et l\'entrée pointent.';
 
   @override
   String get settingHintSessionsWaitingList =>
@@ -37186,6 +37358,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Validité d\'une invitation';
 
   @override
+  String get settingLabelSessionsAttendanceCloseMinutes =>
+      'Cours : clôture des présences (minutes après)';
+
+  @override
   String get settingLabelSessionsBookingClosesMinutes =>
       'Cours : clôture des réservations (minutes avant)';
 
@@ -37196,6 +37372,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get settingLabelSessionsCancelDeadlineHours =>
       'Cours : annulation à temps jusqu\'à (heures avant)';
+
+  @override
+  String get settingLabelSessionsCheckInOpensMinutes =>
+      'Cours : ouverture du pointage (minutes avant)';
 
   @override
   String get settingLabelSessionsLateCancelCost =>
@@ -37220,6 +37400,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get settingLabelSessionsOfferHoldMinutes =>
       'Cours : une place proposée est réservée pendant';
+
+  @override
+  String get settingLabelSessionsSelfCheckInMinutes =>
+      'Cours : pointage par la personne (minutes avant)';
 
   @override
   String get settingLabelSessionsWaitingList =>

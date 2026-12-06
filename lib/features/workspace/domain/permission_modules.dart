@@ -54,6 +54,8 @@ PermissionModule _moduleOf(WorkspacePermission permission) =>
       WorkspacePermission.configureTill => PermissionModule.money,
       WorkspacePermission.overrideTillPrice => PermissionModule.money,
       WorkspacePermission.approveCounterDiscounts => PermissionModule.money,
+      WorkspacePermission.viewRoster ||
+      WorkspacePermission.checkInSessions => PermissionModule.places,
       WorkspacePermission.manageDocuments ||
       WorkspacePermission.designDocuments ||
       WorkspacePermission.exportData ||

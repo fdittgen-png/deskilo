@@ -65,7 +65,7 @@ end $f$;
 
 -- ── the catalog and the policy ──
 select ok('manageBillingCustomers' = any (public.role_permission_catalog()), 'the right is in the permission catalog');
-select is(cardinality(public.role_permission_catalog()), 43, 'and the catalog holds forty-three rights (#4448 configureTill, #4476 overrideTillPrice, #4575 approveCounterDiscounts)');
+select is(cardinality(public.role_permission_catalog()), 45, 'and the catalog holds forty-five rights (#4448 configureTill, #4476 overrideTillPrice, #4575 approveCounterDiscounts, #3635 viewRoster and checkInSessions)');
 select ok((select qual from pg_policies where tablename = 'members' and policyname = 'members_select') like '%customer%',
   'members_select leaves a customer-only row to those who read the billing customers');
 

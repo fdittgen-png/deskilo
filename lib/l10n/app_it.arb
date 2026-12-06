@@ -13613,6 +13613,7 @@
   "levelSupplementLabel": "Prenotazioni del piano",
   "lexiconWordAppointment": "Appuntamento",
   "lexiconWordAppointments": "Appuntamenti",
+  "lexiconWordClients": "Clienti",
   "lexiconWordStylist": "Stilista",
   "lexiconWordStylists": "Stilisti",
   "lexiconWordTeacher": "Insegnante",
@@ -16012,6 +16013,7 @@
   "permAllowsApproveCounterDiscounts": "Dare a una riga di cassa uno sconto oltre il limite dell'attività, o approvarlo per un altro cassiere con il proprio PIN.",
   "permAllowsApproveExpenses": "Approvare le spese presentate dai membri.",
   "permAllowsApproveStockAdjustments": "Approvare la rettifica proposta da un inventario.",
+  "permAllowsCheckInSessions": "Registrare una persona a una sessione e segnare chi non è venuto, fino alla chiusura delle presenze.",
   "permAllowsConfigureTill": "Creare, pubblicare, copiare e ripristinare il layout di una cassa: tasti, pagine e strumenti. I cassieri usano il layout pubblicato senza questo diritto.",
   "permAllowsCountStock": "Contare le righe di un compito di inventario ciclico senza vedere ciò che il registro contiene: i compiti e il conteggio di ogni riga, nient’altro.",
   "permAllowsDeployToDev": "Aggiornare lo spazio di sviluppo dalla produzione.",
@@ -16049,6 +16051,7 @@
   "permAllowsViewMyMoney": "Vedere il proprio conto, l'estratto e le fatture.",
   "permAllowsViewNegotiations": "Consultare l'accordo commerciale di un membro.",
   "permAllowsViewPersonalData": "Consultare e-mail, identità gestite e dati postali dei membri.",
+  "permAllowsViewRoster": "Leggere chi è prenotato in ogni sessione del giorno e chi è venuto.",
   "permAllowsViewStock": "Vedere il magazzino: cosa è dove, i lotti e i movimenti.",
   "permAllowsWorkspaceSettings": "Modificare l'identità dello spazio, le regole di prenotazione e le funzioni.",
   "permApproveCounterDiscounts": "Approvare uno sconto oltre il limite alla cassa",
@@ -16057,6 +16060,7 @@
     "description": "Permission label (#513)"
   },
   "permApproveStockAdjustments": "Approvare le rettifiche di magazzino",
+  "permCheckInSessions": "Registrare le presenze alle lezioni",
   "permConfigureTill": "Organizzare le casse",
   "permCountStock": "Contare il magazzino alla cieca",
   "permDeployToDev": "Distribuire in sviluppo",
@@ -16189,6 +16193,7 @@
   "@permViewPersonalData": {
     "description": "#982 permission catalog: permViewPersonalData"
   },
+  "permViewRoster": "Vedere gli elenchi dei partecipanti delle lezioni",
   "permViewStock": "Vedere le scorte",
   "permWorkspaceSettings": "Modificare le impostazioni dello spazio",
   "@permWorkspaceSettings": {
@@ -18418,6 +18423,16 @@
   },
   "refusalSessionRoomRequired": "Una sessione in sede ha bisogno della sua sala.",
   "refusalSessionRoomTaken": "La sala è già occupata a quell'ora.",
+  "refusalSessionRosterBadgeUnknown": "Questo badge non è riconosciuto.",
+  "refusalSessionRosterClosed": "La presenza di questa sessione è chiusa.",
+  "refusalSessionRosterNoBooking": "Nessun posto è prenotato in una sessione aperta adesso.",
+  "refusalSessionRosterNotBooked": "Questa persona non ha un posto prenotato in questa sessione.",
+  "refusalSessionRosterNotFromMe": "La registrazione dall'app non è aperta per questa sessione.",
+  "refusalSessionRosterNotHeld": "Questo posto non è riservato, quindi nessuno può registrarsi.",
+  "refusalSessionRosterRefused": "L'elenco lo ha rifiutato. Non è stato modificato nulla.",
+  "refusalSessionRosterSpan": "Quel periodo è troppo lungo: ne scelga uno più breve.",
+  "refusalSessionRosterTooEarly": "Troppo presto: la registrazione si apre poco prima dell'inizio e nessuno viene segnato assente prima.",
+  "refusalSessionRosterUnknown": "Questa sessione o questo posto non esiste più.",
   "refusalSessionRule": "Questa modifica viola una regola di lezioni e appuntamenti.",
   "refusalSessionSaleCurrency": "Un prodotto di sessioni si vende nella valuta dell'attività.",
   "refusalSessionSaleHolder": "Un carnet si vende alla persona che lo userà: scelga prima il cliente.",
@@ -21279,6 +21294,30 @@
   "sessionRoomsEmpty": "Ancora nessuna sala.",
   "sessionRoomsSubtitle": "Le sale in cui si tengono le sessioni, con il loro tipo e il numero di persone che accolgono.",
   "sessionRoomsTitle": "Sale delle sessioni",
+  "sessionRosterAll": "Tutte",
+  "sessionRosterBookedAgain": "{person} è di nuovo prenotato/a.",
+  "sessionRosterCameAt": "Presente alle {time}",
+  "sessionRosterCheckIn": "Registra presenza",
+  "sessionRosterCheckedIn": "{person} è registrato/a.",
+  "sessionRosterClosedNote": "La presenza di questa sessione è chiusa: nessuno può più essere registrato o segnato.",
+  "sessionRosterCounts": "{attended, plural, one{{attended} presente} other{{attended} presenti}} · {booked, plural, one{{booked} prenotato} other{{booked} prenotati}} su {capacity, plural, one{{capacity} posto} other{{capacity} posti}}",
+  "sessionRosterDidNotCome": "Non è venuto",
+  "sessionRosterFailed": "Non ha funzionato. Non è stato modificato nulla.",
+  "sessionRosterLost": "La risposta non è arrivata. Reinviare è sicuro: nessuno viene registrato due volte.",
+  "sessionRosterMarkedAbsent": "{person} è segnato/a come assente.",
+  "sessionRosterMine": "Le mie",
+  "sessionRosterNextDay": "Giorno successivo",
+  "sessionRosterNone": "Nessun corso in questo giorno.",
+  "sessionRosterParticipants": "Partecipanti",
+  "sessionRosterPeopleNone": "Nessuno è ancora prenotato per questa sessione.",
+  "sessionRosterPreviousDay": "Giorno precedente",
+  "sessionRosterSendAgain": "Invia di nuovo",
+  "sessionRosterStateAttended": "Presente",
+  "sessionRosterStateBooked": "Prenotato",
+  "sessionRosterStateHeld": "Posto riservato",
+  "sessionRosterStateNoShow": "Non è venuto",
+  "sessionRosterTitle": "Elenco presenze",
+  "sessionRosterUndo": "Annulla",
   "sessionSaveFailed": "Non è stato possibile salvare.",
   "sessionSubscriptionCancelledFrom": "Disdetto dal {date}",
   "@sessionSubscriptionCancelledFrom": {
@@ -21688,6 +21727,7 @@
   "@settingHintSecurityInvitationExpiryDays": {
     "description": "#2485 settings: Setting hint."
   },
+  "settingHintSessionsAttendanceCloseMinutes": "Quanti minuti dopo una sessione si chiudono le presenze: chi non è venuto risulta assente.",
   "settingHintSessionsBookingClosesMinutes": "Quanti minuti prima di una lezione si chiudono le prenotazioni. 0 le lascia aperte fino all'inizio.",
   "@settingHintSessionsBookingClosesMinutes": {
     "description": "#3632 a booking rule in the settings"
@@ -21700,6 +21740,7 @@
   "@settingHintSessionsCancelDeadlineHours": {
     "description": "#3632 a booking rule in the settings"
   },
+  "settingHintSessionsCheckInOpensMinutes": "Quanti minuti prima di una sessione il personale e l'ingresso possono registrare le persone.",
   "settingHintSessionsLateCancelCost": "credit: la sessione usata resta consumata; nothing: viene restituita.",
   "@settingHintSessionsLateCancelCost": {
     "description": "#3632 a booking rule in the settings"
@@ -21724,6 +21765,7 @@
   "@settingHintSessionsOfferHoldMinutes": {
     "description": "#3632 a booking rule in the settings"
   },
+  "settingHintSessionsSelfCheckInMinutes": "Quanti minuti prima di una sessione una persona può registrarsi dall'app. 0: registrano solo il personale e l'ingresso.",
   "settingHintSessionsWaitingList": "Un posto liberato va alla prima persona in attesa.",
   "@settingHintSessionsWaitingList": {
     "description": "#3632 a booking rule in the settings"
@@ -22006,6 +22048,7 @@
   "@settingLabelSecurityInvitationExpiryDays": {
     "description": "#2485 settings: Setting label."
   },
+  "settingLabelSessionsAttendanceCloseMinutes": "Lezioni: chiusura delle presenze (minuti dopo)",
   "settingLabelSessionsBookingClosesMinutes": "Lezioni: chiusura prenotazioni (minuti prima)",
   "@settingLabelSessionsBookingClosesMinutes": {
     "description": "#3632 a booking rule in the settings"
@@ -22018,6 +22061,7 @@
   "@settingLabelSessionsCancelDeadlineHours": {
     "description": "#3632 a booking rule in the settings"
   },
+  "settingLabelSessionsCheckInOpensMinutes": "Lezioni: apertura delle presenze (minuti prima)",
   "settingLabelSessionsLateCancelCost": "Lezioni: costo di un annullamento tardivo",
   "@settingLabelSessionsLateCancelCost": {
     "description": "#3632 a booking rule in the settings"
@@ -22042,6 +22086,7 @@
   "@settingLabelSessionsOfferHoldMinutes": {
     "description": "#3632 a booking rule in the settings"
   },
+  "settingLabelSessionsSelfCheckInMinutes": "Lezioni: registrazione autonoma (minuti prima)",
   "settingLabelSessionsWaitingList": "Lezioni: lista d'attesa per una lezione al completo",
   "@settingLabelSessionsWaitingList": {
     "description": "#3632 a booking rule in the settings"

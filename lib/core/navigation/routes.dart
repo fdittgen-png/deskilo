@@ -89,6 +89,9 @@ abstract final class Routes {
   // #3632 — the classes of the next two weeks, to book
   static const sessionBooking = '/sessions/book';
   static const sessionHoldings = '/sessions/held'; // #3633 what a person holds
+  /// #3635 -- the roster of the day, and one session's people with their check-in.
+  static const sessionRoster = '/sessions/roster';
+  static const sessionRosterOne = '/sessions/roster/:sessionId';
   // #1247 — one place that answers "does anything need me?"
   static const attention = '/attention';
   /// #4518 -- the roles of a supplier's contacts.
@@ -170,6 +173,7 @@ abstract final class Routes {
   static String moneyEngagement(String id) => '/money/engagements/$id';
   static String moneyQuote(String id) => '/money/quotes/$id';
   static String moneyQuoteEdit(String id) => '/money/quotes/$id/edit';
+  static String sessionRosterOf(String sessionId) => '/sessions/roster/$sessionId';
   static String reservation(String id) => '/res/$id';
   static String setupStep(String id) => '/setup/step/$id';
   static String stockCycleCount(String taskId) => '/stock/cycle-counts/$taskId';

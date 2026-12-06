@@ -402,6 +402,8 @@
    "configureTill",
    "overrideTillPrice",
    "approveCounterDiscounts",
+   "viewRoster",
+   "checkInSessions",
    "useMessages",
    "makeReservations",
    "viewCalendar",
@@ -452,7 +454,9 @@
    "countStock",
    "configureTill",
    "overrideTillPrice",
-   "approveCounterDiscounts"
+   "approveCounterDiscounts",
+   "viewRoster",
+   "checkInSessions"
   ],
   "member": [
    "useMessages",

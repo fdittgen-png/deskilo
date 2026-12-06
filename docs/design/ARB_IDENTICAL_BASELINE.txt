@@ -395,6 +395,7 @@ fr invoiceSentTestChip
 fr journeyStepConfirmation
 fr leaseFieldIndexation
 fr leaseTermKind
+fr lexiconWordClients
 fr mcpAssistantsTitle
 fr mcpConnectTabChatgpt
 fr mcpConnectTabClaude
@@ -463,6 +464,7 @@ fr searchKindAction
 fr searchKindPage
 fr servicesDescription
 fr servicesTitle
+fr sessionRosterParticipants
 fr settingUnitMinutes
 fr settingUnitPages
 fr settingsSectionAdministration
