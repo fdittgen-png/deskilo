@@ -5769,7 +5769,7 @@
   "devicePairingWrongFingerprint": "Der Fingerabdruck passt nicht zu diesem Gerät.",
   "devicesColBoard": "Platine",
   "devicesColContact": "Letzter Kontakt",
-  "devicesColStatus": "Status",
+  "devicesColStatus": "Zustand",
   "directoryApproximate": "Ungefähre Lage der Adresse",
   "directoryCheckedIn": "Eingecheckt",
   "directoryCheckedInSeat": "Eingecheckt · {seat}",

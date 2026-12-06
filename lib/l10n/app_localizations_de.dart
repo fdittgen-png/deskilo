@@ -9902,7 +9902,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get devicesColContact => 'Letzter Kontakt';
 
   @override
-  String get devicesColStatus => 'Status';
+  String get devicesColStatus => 'Zustand';
 
   @override
   String get directoryApproximate => 'Ungefähre Lage der Adresse';
