@@ -24,7 +24,7 @@ import '../../domain/subscription_levels.dart';
 import '../../providers/money_providers.dart';
 import '../widgets/billing_band_row.dart';
 import '../widgets/billing_editor_sections.dart';
-import '../widgets/billing_package_sheet.dart';
+import '../widgets/billing_packages_section.dart';
 import '../widgets/carnets_editor.dart';
 import '../widgets/vat_rate_field.dart';
 
@@ -98,22 +98,10 @@ class _BillingEditorState extends ConsumerState<_BillingEditor> {
   late String _savedBands, _savedLevels, _savedVat;
   bool _saving = false;
 
-  // New-package form (0042).
-  final _pkgName = TextEditingController();
-  final _pkgDays = TextEditingController();
-  final _pkgPrice = TextEditingController();
 
-  /// VAT rate of the package about to be added; '' = the workspace
-  /// default. Like the price and the day count, it belongs to the package
-  /// as created — a package already sold is deactivated and re-added
-  /// rather than re-taxed.
-  String _pkgVatRateId = '';
 
-  /// #4650 -- what is wrong with a level or a package as typed, and whether a package is being added.
+  /// #4650 -- what is wrong with a level as typed.
   String? _levelError;
-  Map<String, String> _pkgErrors = const {};
-  bool _pkgBusy = false;
-  bool _showOffPackages = false;
 
   /// Unsaved tariff-rate pick (#542); null = show the stored one.
   String? _tariffVatRateDraft;
@@ -155,9 +143,6 @@ class _BillingEditorState extends ConsumerState<_BillingEditor> {
   @override
   void dispose() {
     _newLevel.dispose();
-    _pkgName.dispose();
-    _pkgDays.dispose();
-    _pkgPrice.dispose();
     super.dispose();
   }
 
@@ -339,79 +324,6 @@ class _BillingEditorState extends ConsumerState<_BillingEditor> {
     });
   }
 
-  // ---- packages (0042) ----------------------------------------------------
-
-  Future<void> _addPackage() async {
-    final workspace = ref.read(currentWorkspaceProvider).value;
-    if (workspace == null || _pkgBusy) return;
-    final l10n = context.l10n;
-    final name = _pkgName.text.trim();
-    final days = int.tryParse(_pkgDays.text.trim());
-    final price = appFormatOf(context).parseMinor(_pkgPrice.text);
-    // #4650 -- each field that does not hold is said under it; one press adds one package
-    final errors = {
-      if (name.isEmpty) 'name': l10n.sessionNameRequired,
-      if (days == null || days < 1) 'days': l10n.billingPackageDaysInvalid,
-      if (price == null) 'price': l10n.fieldProblemNotANumber,
-    };
-    setState(() {
-      _pkgErrors = errors;
-      _pkgBusy = errors.isEmpty;
-    });
-    if (errors.isNotEmpty || days == null || price == null) return;
-    final added = await _run(
-      'package create failed',
-      () => ref.read(commercialTermsProvider).createPackage(
-            workspace.id,
-            name: name,
-            days: days,
-            priceCents: price,
-            vatRateId: _pkgVatRateId,
-          ),
-    );
-    if (mounted) setState(() => _pkgBusy = false);
-    if (!added) return;
-    _pkgName.clear();
-    _pkgDays.clear();
-    _pkgPrice.clear();
-    setState(() => _pkgVatRateId = '');
-    ref
-      ..invalidate(allPackagesProvider)
-      ..invalidate(packagesProvider);
-    if (!mounted) return;
-    _showSaved();
-  }
-
-  /// #4650 -- corrects [package]: a purchase already made keeps its own name, days and amount.
-  Future<void> _editPackage(Package package, String currencySymbol) async {
-    final saved = await showPackageEditSheet(
-      context,
-      package: package,
-      currencySymbol: currencySymbol,
-      save: ({required name, required days, required priceCents}) => ref
-          .read(commercialTermsProvider)
-          .updatePackage(package.id, name: name, days: days, priceCents: priceCents),
-    );
-    if (!saved || !mounted) return;
-    ref
-      ..invalidate(allPackagesProvider)
-      ..invalidate(packagesProvider);
-    _showSaved();
-  }
-
-  Future<void> _togglePackage(Package package) async {
-    if (!await _run(
-      'package toggle failed',
-      () => ref
-          .read(commercialTermsProvider)
-          .updatePackage(package.id, active: !package.active),
-    )) {
-      return;
-    }
-    ref
-      ..invalidate(allPackagesProvider)
-      ..invalidate(packagesProvider);
-  }
 
   // ---- build --------------------------------------------------------------
 
@@ -534,55 +446,13 @@ class _BillingEditorState extends ConsumerState<_BillingEditor> {
           onChanged: (v) => setState(() => _allowCustom = v),
         ),
         const Divider(height: 32),
-        BillingSectionHeader(
-          title: l10n.billingPackages,
-          anchor: HelpAnchor.billingPackages,
-        ),
-        Text(
-          l10n.billingPackagesHint,
-          style: Theme.of(context).textTheme.bodySmall,
-        ),
-        const SizedBox(height: AppSpacing.sm),
-        // #4650 -- the switched-off packages only when asked for
-        for (final package in widget.packages)
-          if (package.active || _showOffPackages)
-            // #537 — currency + the pack's own VAT rate on the row.
-            BillingPackageTile(
-              package: package,
-              currencyCode: workspace?.currencyCode ?? '',
-              chargesVat: chargesVat,
-              rates: rates,
-              onToggle: () => _togglePackage(package),
-              onEdit: () => _editPackage(package, currencySymbol),
-            ),
-        if (widget.packages.any((p) => !p.active))
-          SwitchListTile(
-            key: const ValueKey('billing-packages-show-off'),
-            contentPadding: EdgeInsets.zero,
-            title: Text(l10n.billingShowSwitchedOff),
-            value: _showOffPackages,
-            onChanged: (v) => setState(() => _showOffPackages = v),
-          ),
-        const SizedBox(height: AppSpacing.sm),
-        BillingSectionHeader(
-          title: l10n.billingNewPackage,
-          anchor: HelpAnchor.billingPackageNew,
-          small: true,
-        ),
-        BillingNewPackageRow(
+        // #4650 -- the packages, their filter and the add row keep their own state
+        BillingPackagesSection(
+          packages: widget.packages,
+          currencyCode: workspace?.currencyCode ?? '',
           currencySymbol: currencySymbol,
-          name: _pkgName,
-          days: _pkgDays,
-          price: _pkgPrice,
-          onAdd: _addPackage,
-          errors: _pkgErrors,
-          busy: _pkgBusy,
-        ),
-        VatRateField(
-          key: const ValueKey('billing-vat-rate-field'),
+          chargesVat: chargesVat,
           rates: rates,
-          value: _pkgVatRateId,
-          onChanged: (id) => setState(() => _pkgVatRateId = id),
         ),
         // #3863 — a carnet is spent by place bookings, so only with places.
         if (ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.placeBooking) &&
