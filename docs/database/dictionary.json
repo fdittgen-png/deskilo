@@ -3,14 +3,14 @@
         "counts": {
             "enums": 0,
             "views": 0,
-            "tables": 369,
-            "columns": 5840,
+            "tables": 371,
+            "columns": 5875,
             "domains": 0,
             "partitions": 0,
-            "foreignKeys": 946
+            "foreignKeys": 950
         },
         "source": "PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay",
-        "checksum": "f556e07a94e84a32aff6b16a27a9defbcfcb583bdfafa5951ebebb31b90dc204",
+        "checksum": "0fe143f587d62e01ecd7df3851c7889d97344964abbace00e3883d7f4b114dc5",
         "excluded": [
             "pg_catalog",
             "information_schema",
@@ -19,7 +19,7 @@
             "managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations",
             "row values, function bodies, view definitions"
         ],
-        "schemaMarker": 1085,
+        "schemaMarker": 1096,
         "postgresMajor": 17,
         "applicationSchema": "public"
     },
@@ -12062,6 +12062,161 @@
                 },
                 {
                     "name": "closure_days_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
+            "name": "command_request",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "request_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "command",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "digest",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "outcome",
+                    "type": "jsonb",
+                    "notNull": false,
+                    "position": 5
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 6
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 7
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 8
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 9
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 10
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 11
+                }
+            ],
+            "indexes": [
+                {
+                    "name": "command_request_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX command_request_pkey ON public.command_request USING btree (workspace_id, request_id)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "command_request_command_check",
+                    "type": "check",
+                    "columns": [
+                        "command"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((command = ANY (ARRAY['sell_credit'::text, 'buy_package'::text, 'submit_expense'::text, 'distribute_expense'::text])))"
+                },
+                {
+                    "name": "command_request_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "workspace_id",
+                        "request_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (workspace_id, request_id)"
+                },
+                {
+                    "name": "command_request_workspace_id_fkey",
                     "type": "foreign key",
                     "match": "SIMPLE",
                     "columns": [
@@ -70350,6 +70505,24 @@
                     "type": "integer",
                     "notNull": false,
                     "position": 68
+                },
+                {
+                    "name": "promo_price_cents",
+                    "type": "integer",
+                    "notNull": false,
+                    "position": 69
+                },
+                {
+                    "name": "promo_from",
+                    "type": "date",
+                    "notNull": false,
+                    "position": 70
+                },
+                {
+                    "name": "promo_until",
+                    "type": "date",
+                    "notNull": false,
+                    "position": 71
                 }
             ],
             "indexes": [
@@ -70858,6 +71031,20 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "CHECK ((price_cents >= 0))"
+                },
+                {
+                    "name": "services_promo_check",
+                    "type": "check",
+                    "columns": [
+                        "promo_price_cents",
+                        "promo_from",
+                        "promo_until",
+                        "price_cents"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((((promo_price_cents IS NULL) AND (promo_from IS NULL) AND (promo_until IS NULL)) OR ((promo_price_cents > 0) AND (promo_price_cents < price_cents) AND ((promo_from IS NULL) OR (promo_until IS NULL) OR (promo_until >= promo_from)))))"
                 },
                 {
                     "name": "services_quick_key_colour_check",
@@ -71583,6 +71770,277 @@
                     },
                     "onDeleteColumns": [
                     ]
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
+            "name": "session_change_sets",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "title",
+                    "type": "text",
+                    "default": "''::text",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "state",
+                    "type": "text",
+                    "default": "'draft'::text",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "items",
+                    "type": "jsonb",
+                    "default": "'[]'::jsonb",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "revision",
+                    "type": "integer",
+                    "default": "1",
+                    "notNull": true,
+                    "position": 6
+                },
+                {
+                    "name": "published_at",
+                    "type": "timestamp with time zone",
+                    "notNull": false,
+                    "position": 7
+                },
+                {
+                    "name": "published_request_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 8
+                },
+                {
+                    "name": "publish_outcome",
+                    "type": "jsonb",
+                    "notNull": false,
+                    "position": 9
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 10
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 11
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 12
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 13
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 14
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 15
+                }
+            ],
+            "indexes": [
+                {
+                    "name": "session_change_sets_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX session_change_sets_pkey ON public.session_change_sets USING btree (id)"
+                },
+                {
+                    "name": "session_change_sets_workspace_id_id_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX session_change_sets_workspace_id_id_key ON public.session_change_sets USING btree (workspace_id, id)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "session_change_sets_check",
+                    "type": "check",
+                    "columns": [
+                        "state",
+                        "published_at"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((state = 'published'::text) = (published_at IS NOT NULL)))"
+                },
+                {
+                    "name": "session_change_sets_check1",
+                    "type": "check",
+                    "columns": [
+                        "state",
+                        "published_request_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((state = 'published'::text) = (published_request_id IS NOT NULL)))"
+                },
+                {
+                    "name": "session_change_sets_check2",
+                    "type": "check",
+                    "columns": [
+                        "state",
+                        "publish_outcome"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((state = 'published'::text) = (publish_outcome IS NOT NULL)))"
+                },
+                {
+                    "name": "session_change_sets_items_check",
+                    "type": "check",
+                    "columns": [
+                        "items"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((jsonb_typeof(items) = 'array'::text) AND (jsonb_array_length(items) <= 500)))"
+                },
+                {
+                    "name": "session_change_sets_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "session_change_sets_revision_check",
+                    "type": "check",
+                    "columns": [
+                        "revision"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((revision >= 1))"
+                },
+                {
+                    "name": "session_change_sets_state_check",
+                    "type": "check",
+                    "columns": [
+                        "state"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((state = ANY (ARRAY['draft'::text, 'published'::text])))"
+                },
+                {
+                    "name": "session_change_sets_title_check",
+                    "type": "check",
+                    "columns": [
+                        "title"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((char_length(title) <= 120))"
+                },
+                {
+                    "name": "session_change_sets_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "session_change_sets_workspace_id_id_key",
+                    "type": "unique",
+                    "columns": [
+                        "workspace_id",
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (workspace_id, id)"
                 },
                 {
                     "name": "system_columns_order",
@@ -76272,9 +76730,28 @@
                     "type": "uuid",
                     "notNull": false,
                     "position": 25
+                },
+                {
+                    "name": "copied_from_entry_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 26
+                },
+                {
+                    "name": "copied_from_date",
+                    "type": "date",
+                    "notNull": false,
+                    "position": 27
                 }
             ],
             "indexes": [
+                {
+                    "name": "session_timetable_entries_copied_once",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX session_timetable_entries_copied_once ON public.session_timetable_entries USING btree (workspace_id, copied_from_entry_id, copied_from_date, valid_from) WHERE ((copied_from_entry_id IS NOT NULL) AND (retired_at IS NULL))"
+                },
                 {
                     "name": "session_timetable_entries_pkey",
                     "valid": true,
@@ -76358,6 +76835,43 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "CHECK (((valid_until IS NULL) OR (valid_until >= valid_from)))"
+                },
+                {
+                    "name": "session_timetable_entries_copied_from_check",
+                    "type": "check",
+                    "columns": [
+                        "copied_from_entry_id",
+                        "copied_from_date"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((copied_from_entry_id IS NULL) = (copied_from_date IS NULL)))"
+                },
+                {
+                    "name": "session_timetable_entries_copied_from_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "copied_from_entry_id"
+                    ],
+                    "onDelete": "NO ACTION",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, copied_from_entry_id) REFERENCES session_timetable_entries(workspace_id, id)",
+                    "references": {
+                        "table": "session_timetable_entries",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
                 },
                 {
                     "name": "session_timetable_entries_dst_policy_check",
@@ -90797,7 +91311,7 @@
                     "inherited": false,
                     "validated": true,
                     "deferrable": false,
-                    "definition": "CHECK ((board_profile = ANY (ARRAY['lcdwiki_e32r40t_v1'::text, 'ideaspark_st7789_v1'::text, 'lcdwiki_e32r28t_v1'::text])))"
+                    "definition": "CHECK ((board_profile = ANY (ARRAY['lcdwiki_e32r40t_v1'::text, 'ideaspark_st7789_v1'::text, 'lcdwiki_e32r28t_v1'::text, 'elecrow_p4_101_v1'::text])))"
                 },
                 {
                     "name": "till_terminal_codes_claim_secret_hash_check",
@@ -91479,6 +91993,33 @@
                     "type": "timestamp with time zone",
                     "notNull": false,
                     "position": 25
+                },
+                {
+                    "name": "purpose",
+                    "type": "text",
+                    "comment": "#4472 -- till: the board sells as a cashier; price_tag: it shows tag_item_id, its name and price, and sells nothing.",
+                    "default": "'till'::text",
+                    "notNull": true,
+                    "position": 26
+                },
+                {
+                    "name": "tag_item_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 27
+                },
+                {
+                    "name": "place_kind",
+                    "type": "text",
+                    "notNull": false,
+                    "position": 28
+                },
+                {
+                    "name": "place_id",
+                    "type": "uuid",
+                    "comment": "#4473 -- the place a seat display shows (place_kind names its table); null until the owner chooses one.",
+                    "notNull": false,
+                    "position": 29
                 }
             ],
             "comment": "#4454 -- the till boards of a business: pending approval, paired or revoked. Only the sha256 of a board's secret is kept.",
@@ -91568,7 +92109,7 @@
                     "inherited": false,
                     "validated": true,
                     "deferrable": false,
-                    "definition": "CHECK ((board_profile = ANY (ARRAY['lcdwiki_e32r40t_v1'::text, 'ideaspark_st7789_v1'::text, 'lcdwiki_e32r28t_v1'::text])))"
+                    "definition": "CHECK ((board_profile = ANY (ARRAY['lcdwiki_e32r40t_v1'::text, 'ideaspark_st7789_v1'::text, 'lcdwiki_e32r28t_v1'::text, 'elecrow_p4_101_v1'::text])))"
                 },
                 {
                     "name": "till_terminals_check",
@@ -91664,6 +92205,30 @@
                     "definition": "PRIMARY KEY (id)"
                 },
                 {
+                    "name": "till_terminals_place_kind_check",
+                    "type": "check",
+                    "columns": [
+                        "place_kind"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((place_kind = ANY (ARRAY['seat'::text, 'desk'::text, 'office'::text, 'level'::text])))"
+                },
+                {
+                    "name": "till_terminals_place_purpose",
+                    "type": "check",
+                    "columns": [
+                        "place_kind",
+                        "place_id",
+                        "purpose"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((((place_kind IS NULL) = (place_id IS NULL)) AND ((place_id IS NULL) OR (purpose = 'seat_display'::text))))"
+                },
+                {
                     "name": "till_terminals_protocol_check",
                     "type": "check",
                     "columns": [
@@ -91673,6 +92238,17 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "CHECK ((protocol ~ '^v[0-9]{1,3}$'::text))"
+                },
+                {
+                    "name": "till_terminals_purpose_check",
+                    "type": "check",
+                    "columns": [
+                        "purpose"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((purpose = ANY (ARRAY['till'::text, 'price_tag'::text, 'seat_display'::text])))"
                 },
                 {
                     "name": "till_terminals_revoked_by_fkey",
@@ -91718,6 +92294,44 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "CHECK ((status = ANY (ARRAY['pending_approval'::text, 'paired'::text, 'revoked'::text])))"
+                },
+                {
+                    "name": "till_terminals_tag_item",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "tag_item_id"
+                    ],
+                    "onDelete": "SET NULL",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, tag_item_id) REFERENCES services(workspace_id, id) ON DELETE SET NULL (tag_item_id)",
+                    "references": {
+                        "table": "services",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                        "tag_item_id"
+                    ]
+                },
+                {
+                    "name": "till_terminals_tag_item_purpose",
+                    "type": "check",
+                    "columns": [
+                        "tag_item_id",
+                        "purpose"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((tag_item_id IS NULL) OR (purpose = 'price_tag'::text)))"
                 },
                 {
                     "name": "till_terminals_workspace_id_fkey",

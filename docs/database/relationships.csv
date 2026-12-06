@@ -116,6 +116,7 @@ defined,public.charging_stations,accessory_id,public.accessories,id,charging_sta
 defined,public.charging_stations,seat_id,public.seats,id,charging_stations_seat_id_fkey,CASCADE,NO ACTION,true
 defined,public.charging_stations,workspace_id,public.workspaces,id,charging_stations_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.closure_days,workspace_id,public.workspaces,id,closure_days_workspace_id_fkey,CASCADE,NO ACTION,true
+defined,public.command_request,workspace_id,public.workspaces,id,command_request_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.configuration_choice_events,workspace_id,public.workspaces,id,configuration_choice_events_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.conversation_participants,conversation_id,public.conversations,id,conversation_participants_conversation_id_fkey,CASCADE,NO ACTION,true
 defined,public.conversation_participants,member_id,public.members,id,conversation_participants_member_id_fkey,CASCADE,NO ACTION,true
@@ -659,6 +660,7 @@ defined,public.session_bookings,workspace_id cancelled_by,public.members,workspa
 defined,public.session_bookings,workspace_id enrolment_id,public.session_enrolments,workspace_id id,session_bookings_workspace_id_enrolment_id_fkey,NO ACTION,NO ACTION,true
 defined,public.session_bookings,workspace_id member_id,public.members,workspace_id id,session_bookings_workspace_id_member_id_fkey,NO ACTION,NO ACTION,true
 defined,public.session_bookings,workspace_id session_id,public.sessions,workspace_id id,session_bookings_workspace_id_session_id_fkey,NO ACTION,NO ACTION,true
+defined,public.session_change_sets,workspace_id,public.workspaces,id,session_change_sets_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.session_course_series,workspace_id,public.workspaces,id,session_course_series_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.session_course_series,workspace_id service_id,public.services,workspace_id id,session_course_series_workspace_id_service_id_fkey,NO ACTION,NO ACTION,true
 defined,public.session_enrolments,workspace_id,public.workspaces,id,session_enrolments_workspace_id_fkey,CASCADE,NO ACTION,true
@@ -708,6 +710,7 @@ defined,public.session_subscriptions,workspace_id member_id,public.members,works
 defined,public.session_subscriptions,workspace_id opened_by_member_id,public.members,workspace_id id,session_subscriptions_workspace_id_opened_by_member_id_fkey,NO ACTION,NO ACTION,true
 defined,public.session_subscriptions,workspace_id product_id,public.session_entitlement_products,workspace_id id,session_subscriptions_workspace_id_product_id_fkey,NO ACTION,NO ACTION,true
 defined,public.session_timetable_entries,workspace_id,public.workspaces,id,session_timetable_entries_workspace_id_fkey,CASCADE,NO ACTION,true
+defined,public.session_timetable_entries,workspace_id copied_from_entry_id,public.session_timetable_entries,workspace_id id,session_timetable_entries_copied_from_fkey,NO ACTION,NO ACTION,true
 defined,public.session_timetable_entries,workspace_id course_series_id,public.session_course_series,workspace_id id,session_timetable_entries_workspace_id_course_series_id_fkey,NO ACTION,NO ACTION,true
 defined,public.session_timetable_entries,workspace_id practitioner_id,public.session_practitioners,workspace_id id,session_timetable_entries_workspace_id_practitioner_id_fkey,NO ACTION,NO ACTION,true
 defined,public.session_timetable_entries,workspace_id room_id,public.session_rooms,workspace_id id,session_timetable_entries_workspace_id_room_id_fkey,NO ACTION,NO ACTION,true
@@ -870,6 +873,7 @@ defined,public.till_terminals,approved_by,public.members,id,till_terminals_appro
 defined,public.till_terminals,code_id,public.till_terminal_codes,id,till_terminals_code_id_fkey,SET NULL,NO ACTION,true
 defined,public.till_terminals,revoked_by,public.members,id,till_terminals_revoked_by_fkey,SET NULL,NO ACTION,true
 defined,public.till_terminals,workspace_id,public.workspaces,id,till_terminals_workspace_id_fkey,CASCADE,NO ACTION,true
+defined,public.till_terminals,workspace_id tag_item_id,public.services,workspace_id id,till_terminals_tag_item,SET NULL (tag_item_id),NO ACTION,true
 defined,public.till_terminals,workspace_id till_id,public.counter_tills,workspace_id id,till_terminals_workspace_id_till_id_fkey,CASCADE,NO ACTION,true
 defined,public.unit_conversions,workspace_id,public.workspaces,id,unit_conversions_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.unit_conversions,workspace_id from_unit,public.workspace_units,workspace_id code,unit_conversions_workspace_id_from_unit_fkey,NO ACTION,NO ACTION,true
