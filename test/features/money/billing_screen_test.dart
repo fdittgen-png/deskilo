@@ -74,6 +74,7 @@ void main() {
       find.widgetWithText(TextField, '250'),
       '300',
     );
+    await tester.pump(); // #4646 -- Save is offered once the edit is drawn
     await tester.tap(find.text('Save').first);
     await tester.pumpAndSettle();
 
@@ -90,6 +91,7 @@ void main() {
 
     // Second band's upper boundary below the first band's 25.
     await tester.enterText(find.widgetWithText(TextField, '50'), '20');
+    await tester.pump(); // #4646 -- Save is offered once the edit is drawn
     await tester.tap(find.text('Save').first);
     await tester.pumpAndSettle();
 
@@ -104,6 +106,7 @@ void main() {
   testWidgets('a band mistake is said under its own field, and goes when corrected', (tester) async {
     await pumpBilling(tester);
     await tester.enterText(find.byKey(const ValueKey('billing-band-fee-0')), 'abc');
+    await tester.pump(); // #4646 -- Save is offered once the edit is drawn
     await tester.tap(find.byKey(const ValueKey('billing-save')));
     await _settle(tester);
     final fee = find.byKey(const ValueKey('billing-band-fee-0'));
@@ -136,6 +139,7 @@ void main() {
     // Midpoint of (50,100] is 75.
     expect(find.text('from 75%'), findsOneWidget);
 
+    await tester.pump(); // #4646 -- Save is offered once the edit is drawn
     await tester.tap(find.text('Save').first);
     await tester.pumpAndSettle();
     expect(money.feeBands, hasLength(4));
@@ -145,6 +149,7 @@ void main() {
     // into the previous band, (25,50] → (25,75].
     await tester.tap(find.byIcon(Icons.remove_circle_outline).at(2));
     await tester.pumpAndSettle();
+    await tester.pump(); // #4646 -- Save is offered once the edit is drawn
     await tester.tap(find.text('Save').first);
     await tester.pumpAndSettle();
     expect(money.feeBands, hasLength(3));
@@ -175,6 +180,7 @@ void main() {
     expect(find.widgetWithText(TextField, '150'), findsNothing);
     expect(find.widgetWithText(TextField, '8'), findsNothing);
 
+    await tester.pump(); // #4646 -- Save is offered once the edit is drawn
     await tester.tap(find.text('Save').first);
     await tester.pumpAndSettle();
     expect(money.feeBands, hasLength(2));
@@ -218,6 +224,7 @@ void main() {
     expect(find.widgetWithText(TextField, '250'), findsOneWidget);
     expect(find.widgetWithText(TextField, '15'), findsNothing);
 
+    await tester.pump(); // #4646 -- Save is offered once the edit is drawn
     await tester.tap(find.text('Save').first);
     await tester.pumpAndSettle();
     expect(money.feeBands, hasLength(2));
@@ -443,6 +450,7 @@ void main() {
 
     await tester.tap(find.byKey(const ValueKey('billing-percent-value-25')));
     await tester.enterText(find.widgetWithText(TextField, '50'), '20');
+    await tester.pump(); // #4646 -- Save is offered once the edit is drawn
     await tester.tap(find.byKey(const ValueKey('billing-save')));
     await _settle(tester);
 
