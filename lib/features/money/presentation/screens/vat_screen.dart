@@ -19,6 +19,7 @@ import '../../../../core/ui/inline_banner.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/sectioned_page.dart';
 import '../../../../core/ui/loading_view.dart';
+import '../../../../core/ui/unsaved_changes_guard.dart';
 import '../../../workspace/domain/workspace_feature.dart';
 import '../../../workspace/domain/workspace_permission.dart';
 import '../../../workspace/providers/workspace_providers.dart';
@@ -51,6 +52,13 @@ class _VatScreenState extends ConsumerState<VatScreen> {
   bool _loaded = false;
   bool _saving = false;
 
+  /// #4646 -- the rates as read: Save is offered, and leaving asks, only while the drafts differ from them.
+  String _stored = '';
+
+  String get _signature => [for (final draft in _drafts) draft.signature, '$_default'].join('\n');
+
+  bool get _dirty => _signature != _stored;
+
   @override
   void dispose() {
     for (final draft in _drafts) {
@@ -68,6 +76,7 @@ class _VatScreenState extends ConsumerState<VatScreen> {
     final inUse = [for (final rate in rates) if (rate.active) rate];
     _drafts = [for (final rate in inUse) VatRateDraft(rate)];
     _default = inUse.indexWhere((rate) => rate.isDefault);
+    _stored = _signature;
     // The rows of before may still hold their controllers in this frame.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       for (final draft in before) {
@@ -270,7 +279,11 @@ class _VatScreenState extends ConsumerState<VatScreen> {
         ref
             .watch(enabledFeaturesSyncProvider)
             .contains(WorkspaceFeature.vatDeclarations);
-    return Scaffold(
+    final changes = Listenable.merge([for (final draft in _drafts) draft.changes]);
+    return UnsavedChangesGuard(
+      isDirty: () => _dirty,
+      refreshOn: changes,
+      child: Scaffold(
       appBar: pageBar(context, title: title),
       body: SectionedPage(
         id: 'vat',
@@ -327,13 +340,18 @@ class _VatScreenState extends ConsumerState<VatScreen> {
           // The periodic return, one tap from where VAT lives.
           // #4655 — the declarations open for the owner or who reads the finances.
           if (declarationsOn && _readsDeclarations) _declarationsButton(),
-          FilledButton(
-            key: const ValueKey('vat-save'),
-            onPressed: _saving ? null : _save,
-            child: Text(l10n.commonSave),
+          // #4646 -- offered only when a rate differs from what is stored
+          ListenableBuilder(
+            listenable: changes,
+            builder: (context, _) => FilledButton(
+              key: const ValueKey('vat-save'),
+              onPressed: _saving || !_dirty ? null : _save,
+              child: Text(l10n.commonSave),
+            ),
           ),
         ],
       ),
+    ),
     );
   }
 

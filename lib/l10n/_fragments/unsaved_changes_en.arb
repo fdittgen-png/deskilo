@@ -14,5 +14,9 @@
   "unsavedChangesDiscard": "Discard changes",
   "@unsavedChangesDiscard": {
     "description": "#3072 button that leaves the form and drops the unsaved changes"
+  },
+  "billingSwitchesApplyAtOnce": "A package or a carnet switched on or off applies at once: it does not wait for Save.",
+  "@billingSwitchesApplyAtOnce": {
+    "description": "#4646 billing: the package and carnet switches write at once, unlike the page's Save"
   }
 }

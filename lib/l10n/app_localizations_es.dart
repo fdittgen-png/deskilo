@@ -5743,6 +5743,10 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get billingSwitchesApplyAtOnce =>
+      'Un paquete o un bono que se activa o desactiva se aplica al momento: no espera a Guardar.';
+
+  @override
   String billingTariffVatHint(String rate) {
     return 'Los precios son con IVA incluido — IVA $rate (tipo de las tarifas).';
   }

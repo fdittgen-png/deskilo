@@ -2,5 +2,6 @@
   "unsavedChangesTitle": "Uscire senza salvare?",
   "unsavedChangesBody": "Le modifiche fatte in questa pagina non sono ancora salvate.",
   "unsavedChangesKeep": "Continua a modificare",
-  "unsavedChangesDiscard": "Scarta le modifiche"
+  "unsavedChangesDiscard": "Scarta le modifiche",
+  "billingSwitchesApplyAtOnce": "Un pacchetto o un carnet attivato o disattivato vale subito: non attende Salva."
 }

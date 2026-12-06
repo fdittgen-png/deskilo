@@ -2,5 +2,6 @@
   "unsavedChangesTitle": "¿Salir sin guardar?",
   "unsavedChangesBody": "Lo que ha cambiado en esta página todavía no está guardado.",
   "unsavedChangesKeep": "Seguir editando",
-  "unsavedChangesDiscard": "Descartar los cambios"
+  "unsavedChangesDiscard": "Descartar los cambios",
+  "billingSwitchesApplyAtOnce": "Un paquete o un bono que se activa o desactiva se aplica al momento: no espera a Guardar."
 }

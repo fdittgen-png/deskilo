@@ -5743,6 +5743,10 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get billingSwitchesApplyAtOnce =>
+      'Un pacchetto o un carnet attivato o disattivato vale subito: non attende Salva.';
+
+  @override
   String billingTariffVatHint(String rate) {
     return 'I prezzi sono lordi — IVA $rate (aliquota delle tariffe) inclusa.';
   }

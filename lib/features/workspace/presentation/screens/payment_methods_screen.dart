@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'package:flutter/foundation.dart' show mapEquals;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -8,10 +9,11 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/kit/page_back_button.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/page_title.dart';
-import '../../../../core/ui/loading_view.dart';
+import '../../../../core/ui/unsaved_changes_guard.dart';
 import '../../application/save_payment_instructions.dart';
 import '../../domain/payment_instructions.dart';
 import '../../providers/workspace_providers.dart';
@@ -36,6 +38,14 @@ class _PaymentMethodsScreenState
   PaymentInstructionsDraft? _draft;
   bool _busy = false;
 
+  /// #4646 -- what is stored: Save is offered, and leaving asks, only while the fields differ from it.
+  PaymentInstructions? _stored;
+
+  bool get _dirty => switch ((_draft, _stored)) {
+    (final draft?, final stored?) => !mapEquals(draft.value.toDb(), stored.toDb()),
+    _ => false,
+  };
+
   @override
   void dispose() {
     _draft?.dispose();
@@ -56,6 +66,7 @@ class _PaymentMethodsScreenState
             .save(workspaceId, value);
         ref.invalidate(myWorkspacesProvider);
         if (!mounted) return;
+        setState(() => _stored = value);
         AppSnack.success(
           context,
           l10n.workspaceSettingsSaved,
@@ -68,19 +79,23 @@ class _PaymentMethodsScreenState
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    // #4649 -- loading, a failed read with Try again, and no business are three pictures, never one spinner
+    final standIn = readsStandIn(ref, [currentWorkspaceProvider]);
     final workspace = ref.watch(currentWorkspaceProvider).value;
-    if (workspace == null) {
+    if (standIn != null || workspace == null) {
       return Scaffold(
         appBar: pageBar(context,
           title: l10n.paymentInstructionsTitle,
         ),
-        body: const LoadingView(),
+        body: standIn ?? const SizedBox.shrink(),
       );
     }
-    final draft = _draft ??= PaymentInstructionsDraft(
-      PaymentInstructions.fromDb(workspace.paymentInstructions),
-    );
-    return Scaffold(
+    final stored = _stored ??= PaymentInstructions.fromDb(workspace.paymentInstructions);
+    final draft = _draft ??= PaymentInstructionsDraft(stored);
+    return UnsavedChangesGuard(
+      isDirty: () => _dirty,
+      refreshOn: draft.changes,
+      child: Scaffold(
       appBar: AppBar(leading: PageBackButton.fallback(context),
         title:
             PageTitle(l10n.paymentInstructionsTitle),
@@ -106,13 +121,18 @@ class _PaymentMethodsScreenState
             countryCode: workspace.countryCode,
             enabled: !_busy,
           ),
-          FilledButton(
-            key: const ValueKey('payment-methods-save'),
-            onPressed: _busy ? null : () => _save(workspace.id, draft.value),
-            child: Text(l10n.commonSave),
+          // #4646 -- offered only when a field differs from what is stored
+          ListenableBuilder(
+            listenable: draft.changes,
+            builder: (context, _) => FilledButton(
+              key: const ValueKey('payment-methods-save'),
+              onPressed: _busy || !_dirty ? null : () => _save(workspace.id, draft.value),
+              child: Text(l10n.commonSave),
+            ),
           ),
         ],
       ),
+    ),
     );
   }
 }
