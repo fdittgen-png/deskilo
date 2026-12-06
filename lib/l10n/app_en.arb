@@ -30944,9 +30944,17 @@
   "@mcpOpAvailability": {
     "description": "#2394 generated from contracts/mcp/operations.json (get_availability)"
   },
+  "mcpOpBookSession": "Book a class or an appointment for you",
+  "@mcpOpBookSession": {
+    "description": "#2394 generated from contracts/mcp/operations.json (book_session)"
+  },
   "mcpOpCancelReservation": "Cancel your bookings that have not started",
   "@mcpOpCancelReservation": {
     "description": "#2394 generated from contracts/mcp/operations.json (cancel_reservation)"
+  },
+  "mcpOpCancelSessionBooking": "Cancel your booking of a class or an appointment",
+  "@mcpOpCancelSessionBooking": {
+    "description": "#2394 generated from contracts/mcp/operations.json (cancel_session_booking)"
   },
   "mcpOpCancelTermChange": "Cancel a change not yet applied",
   "@mcpOpCancelTermChange": {
@@ -30988,6 +30996,10 @@
   "@mcpOpListMyFavorites": {
     "description": "#2394 generated from contracts/mcp/operations.json (list_my_favorites)"
   },
+  "mcpOpListSessions": "See the classes and appointments",
+  "@mcpOpListSessions": {
+    "description": "#2394 generated from contracts/mcp/operations.json (list_sessions)"
+  },
   "mcpOpListTermChanges": "Read a member's scheduled changes",
   "@mcpOpListTermChanges": {
     "description": "#2394 generated from contracts/mcp/operations.json (list_member_term_changes)"
@@ -31015,6 +31027,14 @@
   "mcpOpMyReservations": "See your reservations",
   "@mcpOpMyReservations": {
     "description": "#2394 generated from contracts/mcp/operations.json (list_my_reservations)"
+  },
+  "mcpOpMySessionBookings": "See your bookings of classes and appointments",
+  "@mcpOpMySessionBookings": {
+    "description": "#2394 generated from contracts/mcp/operations.json (list_my_session_bookings)"
+  },
+  "mcpOpMySessionHoldings": "See your passes and memberships",
+  "@mcpOpMySessionHoldings": {
+    "description": "#2394 generated from contracts/mcp/operations.json (list_my_session_holdings)"
   },
   "mcpOpMyStatement": "See your account statement",
   "@mcpOpMyStatement": {

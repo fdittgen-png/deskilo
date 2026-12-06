@@ -7977,6 +7977,7 @@ Sie möchten, dass Ihr Assistent mit Ihren eigenen Buchungen und Ihrem Konto arb
 - Zum Verbinden braucht der Workspace die Funktion **MCP-Schnittstelle**. Ist sie aus, schickt der Bildschirm Sie zu den Assistenten.
 - Es klappt nicht? **Verbindung testen** sagt, worauf noch gewartet wird.
 - **Trennen** entfernt den Assistenten aus jedem Workspace dieser Datenbank. Was er schon gelesen hat, wird nicht zurückgenommen.
+- Bietet Ihr Unternehmen Kurse oder Termine an, kann Ihr Assistent sie auflisten, einen für Sie buchen (oder Sie auf die Warteliste setzen), Ihre Buchung stornieren und Ihre Buchungen und Karten auflisten. Er handelt nur für Sie, nach denselben Regeln wie die App: Ein noch nicht geöffneter Kurs, ein voller Kurs ohne Warteliste oder ein Kurs, den nichts von Ihrem Guthaben bezahlt, wird mit Begründung abgelehnt.
 
 **Siehe auch:** [Freigaben](#freigaben-und-bestätigungen-für-assistenten)
 

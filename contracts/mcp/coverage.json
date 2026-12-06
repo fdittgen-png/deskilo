@@ -2,7 +2,7 @@
  "contract": "deskilo.mcp.coverage",
  "version": 1,
  "_comment": "#1632 \u2014 every implemented MCP tool mapped to the executable tests that prove it; checked by tool/mcp_coverage.dart and test/tool/mcp_coverage_test.dart. A change to contracts/mcp/operations.json changes contract_sha256: review this map, then record the new fingerprint.",
- "contract_sha256": "dce7e549609bca891b2c640f834e681ec9f01b736ec829fb153af79fe9675178",
+ "contract_sha256": "824b7de4c39a042c8bdc67e2e649a815fd13ca3496aba525d028f18969bdd253",
  "catalogue_tests": [
   "test/tool/mcp_contract_test.dart",
   "test/features/mcp/mcp_native_contract_parity_test.dart",
@@ -481,6 +481,52 @@
    ],
    "state": [
     "supabase/tests/database/470_mcp_dated_member_terms.sql"
+   ]
+  },
+  "list_sessions": {
+   "positive": [
+    "supabase/tests/database/693_mcp_session_operations.sql"
+   ],
+   "denial": [
+    "supabase/tests/database/693_mcp_session_operations.sql"
+   ]
+  },
+  "book_session": {
+   "positive": [
+    "supabase/tests/database/693_mcp_session_operations.sql"
+   ],
+   "denial": [
+    "supabase/tests/database/693_mcp_session_operations.sql"
+   ],
+   "state": [
+    "supabase/tests/database/693_mcp_session_operations.sql"
+   ]
+  },
+  "cancel_session_booking": {
+   "positive": [
+    "supabase/tests/database/693_mcp_session_operations.sql"
+   ],
+   "denial": [
+    "supabase/tests/database/693_mcp_session_operations.sql"
+   ],
+   "state": [
+    "supabase/tests/database/693_mcp_session_operations.sql"
+   ]
+  },
+  "list_my_session_bookings": {
+   "positive": [
+    "supabase/tests/database/693_mcp_session_operations.sql"
+   ],
+   "denial": [
+    "supabase/tests/database/693_mcp_session_operations.sql"
+   ]
+  },
+  "list_my_session_holdings": {
+   "positive": [
+    "supabase/tests/database/693_mcp_session_operations.sql"
+   ],
+   "denial": [
+    "supabase/tests/database/693_mcp_session_operations.sql"
    ]
   }
  }

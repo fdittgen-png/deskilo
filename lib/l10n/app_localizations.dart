@@ -37234,11 +37234,23 @@ abstract class AppLocalizations {
   /// **'See free places'**
   String get mcpOpAvailability;
 
+  /// #2394 generated from contracts/mcp/operations.json (book_session)
+  ///
+  /// In en, this message translates to:
+  /// **'Book a class or an appointment for you'**
+  String get mcpOpBookSession;
+
   /// #2394 generated from contracts/mcp/operations.json (cancel_reservation)
   ///
   /// In en, this message translates to:
   /// **'Cancel your bookings that have not started'**
   String get mcpOpCancelReservation;
+
+  /// #2394 generated from contracts/mcp/operations.json (cancel_session_booking)
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel your booking of a class or an appointment'**
+  String get mcpOpCancelSessionBooking;
 
   /// #2394 generated from contracts/mcp/operations.json (cancel_member_term_change)
   ///
@@ -37300,6 +37312,12 @@ abstract class AppLocalizations {
   /// **'Your favourite places'**
   String get mcpOpListMyFavorites;
 
+  /// #2394 generated from contracts/mcp/operations.json (list_sessions)
+  ///
+  /// In en, this message translates to:
+  /// **'See the classes and appointments'**
+  String get mcpOpListSessions;
+
   /// #2394 generated from contracts/mcp/operations.json (list_member_term_changes)
   ///
   /// In en, this message translates to:
@@ -37341,6 +37359,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'See your reservations'**
   String get mcpOpMyReservations;
+
+  /// #2394 generated from contracts/mcp/operations.json (list_my_session_bookings)
+  ///
+  /// In en, this message translates to:
+  /// **'See your bookings of classes and appointments'**
+  String get mcpOpMySessionBookings;
+
+  /// #2394 generated from contracts/mcp/operations.json (list_my_session_holdings)
+  ///
+  /// In en, this message translates to:
+  /// **'See your passes and memberships'**
+  String get mcpOpMySessionHoldings;
 
   /// #2394 generated from contracts/mcp/operations.json (get_my_statement)
   ///

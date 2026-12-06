@@ -41,5 +41,10 @@
   "mcpOpSetupClosures": "Schließtage hinzufügen",
   "mcpOpSetupNumbering": "Die Nummerierung der Belege festlegen",
   "mcpOpMembershipPlan": "Ein neues Abo-Modell anbieten",
-  "mcpOpPaymentInstructions": "Das Bankkonto des Arbeitsbereichs ändern"
+  "mcpOpPaymentInstructions": "Das Bankkonto des Arbeitsbereichs ändern",
+  "mcpOpListSessions": "Die Kurse und Termine sehen",
+  "mcpOpBookSession": "Einen Kurs oder Termin für Sie buchen",
+  "mcpOpCancelSessionBooking": "Ihre Buchung eines Kurses oder Termins stornieren",
+  "mcpOpMySessionBookings": "Ihre Buchungen von Kursen und Terminen sehen",
+  "mcpOpMySessionHoldings": "Ihre Karten und Mitgliedschaften sehen"
 }

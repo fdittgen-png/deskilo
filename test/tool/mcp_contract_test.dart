@@ -33,10 +33,10 @@ void main() {
     expect(renderMcpContract(source()), rendered, reason: 'deterministic');
   });
 
-  test('the fixed catalogue: forty-three operations, one prefix, no duplicates', () {
+  test('the fixed catalogue: forty-eight operations, one prefix, no duplicates', () {
     final ids = [for (final o in source()['operations'] as List) (o as Map)['id']];
     expect(ids.toSet(), hasLength(ids.length));
-    expect(ids, hasLength(43));
+    expect(ids, hasLength(48));
     expect(source()['tool_prefix'], 'deskilo_');
     expect(mcpOperations.keys.toList(), ids);
   });
