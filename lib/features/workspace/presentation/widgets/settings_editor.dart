@@ -64,6 +64,9 @@ class SettingsEditor extends ConsumerWidget {
   static WorkspacePermission? _right(SettingDefinition d) =>
       WorkspacePermission.values.where((p) => p.wireName == d.editPermission).firstOrNull;
 
+  /// The right that changes [d] when the person does not hold it; null when they do, or when nobody may.
+  WorkspacePermission? _withheld(SettingDefinition d) => d.editable && !_holds(d) ? _right(d) : null;
+
   bool _holds(SettingDefinition d) {
     final right = _right(d);
     return held == null || right == null || held!.contains(right);
@@ -114,7 +117,7 @@ class SettingsEditor extends ConsumerWidget {
                 set: set,
                 workspaceId: workspaceId,
                 canEdit: canEdit && !offline && d.editable && _holds(d),
-                withheldBy: d.editable && !_holds(d) ? _right(d) : null,
+                withheldBy: _withheld(d),
               ),
             ],
             if (keptElsewhere) ...[

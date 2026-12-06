@@ -398,6 +398,8 @@ class MoneyActionSet {
     final held = {for (final p in ref.watch(myPermissionsProvider)) p.wireName};
     bool has(List<String> any) =>
         (data.member?.isOwner ?? false) || any.any(held.contains);
+    // #4655 — the owner, or an active co-owner: the legal identity is theirs, and the declarations theirs to file.
+    final owner = data.member?.actsAsOwner ?? false;
     Widget door(String key, IconData icon, String title, String route) =>
         ListTile(
           key: ValueKey(key),
@@ -412,7 +414,7 @@ class MoneyActionSet {
         door('accounting-hub-export', Icons.file_download_outlined,
             l10n.invoiceAccountingExport, '/invoice-register'),
       // #4655 — the legal identity is the owner's (its route and the server's column guard).
-      if (data.invoicingOn && (data.member?.actsAsOwner ?? false))
+      if (data.invoicingOn && owner)
         door('accounting-hub-identity', Icons.badge_outlined,
             l10n.legalIdentityTitle, '/legal-identity'),
       ...AccountingJournalsDoor.of(
@@ -425,7 +427,7 @@ class MoneyActionSet {
       if (data.invoicingOn &&
           data.vatDeclarationsOn &&
           // #4655 — the route's gate: the owner, or who reads the finances.
-          ((data.member?.actsAsOwner ?? false) || has(['viewFinances'])))
+          (owner || has(['viewFinances'])))
         door('accounting-hub-vat-declarations', Icons.receipt_long_outlined,
             l10n.vatDeclTitle, '/vat-declarations'),
       if (data.numberSequencesOn && has(['manageBilling']))
