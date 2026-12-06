@@ -167,6 +167,8 @@ class DemoSessionBooking implements SessionBookingPort {
         date.add(const Duration(hours: 9)),
         12,
         taken: 4 + d % 5,
+        room: 'Studio Lumière',
+        practitionerId: 'demo-practitioner-ines',
       );
       _session(
         'pilates-$d',
@@ -175,9 +177,19 @@ class DemoSessionBooking implements SessionBookingPort {
         6,
         taken: 6,
         waiting: d % 3,
+        room: 'Cabine 2',
+        practitionerId: 'demo-practitioner-tom',
       );
       if (d.isEven) {
-        _session('barre-$d', 'Barre', date.add(const Duration(hours: 12, minutes: 30)), 8, taken: 2);
+        _session(
+          'barre-$d',
+          'Barre',
+          date.add(const Duration(hours: 12, minutes: 30)),
+          8,
+          taken: 2,
+          room: 'Studio Lumière',
+          practitionerId: 'demo-practitioner-ines',
+        );
       }
     }
   }
@@ -196,6 +208,8 @@ class DemoSessionBooking implements SessionBookingPort {
     int capacity, {
     int taken = 0,
     int waiting = 0,
+    String room = '',
+    String practitionerId = '',
   }) {
     _put(
       BookableSession(
@@ -206,6 +220,8 @@ class DemoSessionBooking implements SessionBookingPort {
         capacity: capacity,
         taken: taken,
         waiting: waiting,
+        roomName: room,
+        practitionerId: practitionerId,
       ),
     );
   }
@@ -279,6 +295,13 @@ class DemoSessionBooking implements SessionBookingPort {
     ]..sort((a, b) => a.startsAt.compareTo(b.startsAt)))
       if (!s.startsAt.isBefore(from) && s.startsAt.isBefore(to)) s,
   ];
+
+  /// #4689 -- as `session_teachers_v1`: the reference business's practitioners who agreed to be shown, and not retired.
+  @override
+  Future<Map<String, String>> teachers(String workspaceId) async => {
+    for (final p in demoSessionPractitioners[workspaceId] ?? const <SessionPractitioner>[])
+      if (p.publicConsent && !p.retired) p.id: p.displayName,
+  };
 
   @override
   Future<List<MySessionBooking>> bookingsOf(

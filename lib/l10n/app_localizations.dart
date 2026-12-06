@@ -56104,6 +56104,30 @@ abstract class AppLocalizations {
   /// **'Cancelled late.'**
   String get sessionBookingCancelledLate;
 
+  /// #4689 the classes table at the desk: the column of the class
+  ///
+  /// In en, this message translates to:
+  /// **'Class'**
+  String get sessionBookingColumnClass;
+
+  /// #4689 the classes table at the desk: the column of the day
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get sessionBookingColumnDay;
+
+  /// #4689 the classes table at the desk: the column of the places left or where the person stands
+  ///
+  /// In en, this message translates to:
+  /// **'Places'**
+  String get sessionBookingColumnPlaces;
+
+  /// #4689 the classes table at the desk: the column of the start and end time
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get sessionBookingColumnTime;
+
   /// #3632 the booking page
   ///
   /// In en, this message translates to:

@@ -39,6 +39,8 @@ class BookableSession {
     this.waiting = 0,
     this.priced = false,
     this.courseSeriesId,
+    this.roomName = '',
+    this.practitionerId = '',
   });
 
   final String id;
@@ -57,6 +59,11 @@ class BookableSession {
   /// Set when the session belongs to a course, booked whole.
   final String? courseSeriesId;
 
+  /// #4689 -- where it is held (empty online), and who gives it: named on Classes only when they agreed to be shown
+  /// ([SessionBookingPort.teachers]).
+  final String roomName;
+  final String practitionerId;
+
   int get placesLeft => capacity - taken < 0 ? 0 : capacity - taken;
 
   BookableSession withPlaces({required int taken, required int waiting}) => BookableSession(
@@ -69,6 +76,8 @@ class BookableSession {
     waiting: waiting,
     priced: priced,
     courseSeriesId: courseSeriesId,
+    roomName: roomName,
+    practitionerId: practitionerId,
   );
 }
 
@@ -147,6 +156,9 @@ class SessionBookingAnswer {
 abstract interface class SessionBookingPort {
   /// The scheduled sessions of [workspaceId] starting in [from] .. [to], with their places, by start.
   Future<List<BookableSession>> upcoming(String workspaceId, {required DateTime from, required DateTime to});
+
+  /// #4689 -- the names of the business's practitioners who agreed to be shown, by id (`session_teachers_v1`, 1104).
+  Future<Map<String, String>> teachers(String workspaceId);
 
   /// The bookings of [memberId] (every state), newest session first.
   Future<List<MySessionBooking>> bookingsOf(String workspaceId, String memberId);

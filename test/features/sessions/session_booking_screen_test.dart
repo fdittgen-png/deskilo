@@ -61,13 +61,28 @@ void main() {
       expect(_key('session-cancel-demo-session-yoga-3'), findsOneWidget);
       await _tap(tester, _key('session-book-demo-session-pilates-6'));
       // the tile says it (the notice waits behind the booking's)
-      expect(find.descendant(of: _key('session-demo-session-pilates-6'), matching: find.textContaining('On the waiting list, number')), findsOneWidget);
+      // #4689 -- a card on a phone, the places column of the table at a wider window
+      final where = size.width < 600 ? _key('session-demo-session-pilates-6') : _key('session-places-demo-session-pilates-6');
+      expect(find.descendant(of: where, matching: find.textContaining('On the waiting list, number')), findsOneWidget);
       expect(_key('session-cancel-demo-session-pilates-6'), findsOneWidget);
       final all = await book.upcoming('ws-1', from: kTestNow, to: kTestNow.add(const Duration(days: 14)));
       expect(all.firstWhere((s) => s.id == 'demo-session-pilates-6').waiting, greaterThan(0));
       expect(tester.takeException(), isNull);
     });
   }
+
+  // #4689 -- at the desk a table, not a phone column: the day, the time, the class, the room and the teacher who agreed
+  // to be shown; a teacher who did not is not named
+  testWidgets('at the desk the classes are a table with their room and their teacher', (tester) async {
+    await _pump(tester, size: const Size(1440, 900));
+    expect(_key('session-class-demo-session-yoga-3'), findsOneWidget);
+    expect(find.descendant(of: _key('session-teacher-demo-session-yoga-3'), matching: find.text('Inès Morel')), findsOneWidget);
+    expect(tester.widget<Text>(_key('session-teacher-demo-session-pilates-3')).data, '', reason: 'Tom did not agree to be shown');
+    expect(find.text('Cabine 2'), findsWidgets, reason: 'the room of the Pilates class');
+    final row = tester.getSize(_key('session-class-demo-session-yoga-3').hitTestable());
+    expect(row.width, lessThan(400), reason: 'a column of a table, not a stretched phone column');
+    expect(tester.takeException(), isNull);
+  });
 
   testWidgets('a booking cancelled in time is said so; one after its deadline is asked first and marked late', (tester) async {
     await _pump(tester);

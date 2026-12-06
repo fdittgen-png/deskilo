@@ -387,5 +387,21 @@
   "sessionPlannerCopied": "{count, plural, one{{count} cours copié dans le brouillon} other{{count} cours copiés dans le brouillon}}",
   "sessionPlannerNothingToCopy": "La semaine dernière n'a aucun cours que son planning ne ramène déjà.",
   "sessionPlannerChangeCopied": "Copié : {service}, {date} {time}",
-  "sessionPlannerDayEmpty": "Aucun cours ce jour-là."
+  "sessionPlannerDayEmpty": "Aucun cours ce jour-là.",
+  "sessionBookingColumnDay": "Jour",
+  "@sessionBookingColumnDay": {
+    "description": "#4689 the classes table at the desk: the column of the day"
+  },
+  "sessionBookingColumnTime": "Heure",
+  "@sessionBookingColumnTime": {
+    "description": "#4689 the classes table at the desk: the column of the start and end time"
+  },
+  "sessionBookingColumnClass": "Cours",
+  "@sessionBookingColumnClass": {
+    "description": "#4689 the classes table at the desk: the column of the class"
+  },
+  "sessionBookingColumnPlaces": "Places",
+  "@sessionBookingColumnPlaces": {
+    "description": "#4689 the classes table at the desk: the column of the places left or where the person stands"
+  }
 }
