@@ -294,6 +294,7 @@
   "user.money.services.supply": "Lugar de prestación de un servicio",
   "user.money.services.active": "Activo",
   "user.money.services.session": "Ofrecido como sesión",
+  "user.money.services.promotion": "Promoción",
   "user.money.accessories": "Accesorios",
   "user.money.payments.methods": "Medios de pago e instrucciones",
   "user.money.payments.provider": "El proveedor de pago",

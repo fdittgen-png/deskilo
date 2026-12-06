@@ -4471,7 +4471,8 @@ Vous tenez un studio, un cabinet ou un salon plutôt qu’un espace de coworking
 
 **Bon à savoir**
 
-- La réservation de cours et de rendez-vous ne fait pas partie de cette version. Aujourd’hui, vous avez : vos prestations avec leurs prix, les factures, le paiement en ligne, les messages et votre page publique.
+- Aujourd’hui, vous avez : vos prestations avec leurs prix, les factures, le paiement en ligne, les messages et votre page publique.
+- Avec **Cours et rendez-vous**, les membres réservent les cours de l’emploi du temps ([Cours](#cours)) ; la réservation d’un rendez-vous seul ne fait pas partie de cette version. Avec **Cartes de séances**, la caisse vend les cartes, les essais et les séances uniques ([Cartes et abonnements](#cartes-et-abonnements)) ; les vendre sur facture ou les payer en ligne ne fait pas partie de cette version.
 - Un genre sans places désactive tout ce qui concerne les places — sièges, plan, borne, salles. **Tout afficher** liste chaque fonction.
 - Rien ne change avant **Enregistrer** ; **Annuler** laisse tout tel quel. Choisir un genre plus tard propose à nouveau et ne change jamais rien en silence.
 - Une fonction pas encore stable n’est activée que si vous la cochez ; sinon activez-la plus tard dans **Fonctions**.
@@ -4692,6 +4693,8 @@ Vous mettez vos cours une fois dans la semaine ; leurs séances sont créées po
 - **Quand l'heure change ce jour-là** décide d'une heure que le changement d'heure saute ou répète : **Heure d'avant le changement** ou **Heure d'après le changement**.
 - Retirer une ligne enlève ses séances que personne n'a réservées ; une séance réservée reste telle quelle.
 - Sur un grand écran, **Planning de la semaine** dans **Cours et rendez-vous** montre les séances de la semaine avec les **Salles des séances** ou les **Intervenants** en colonnes et les heures vers le bas ; les flèches et **Aujourd'hui** changent de semaine. Une entreprise qui réserve aussi des places passe de l'un à l'autre avec **Emplacements** et **Cours** en haut du **Calendrier**.
+- Dans le **Planning de la semaine**, un clic sur un créneau libre (ou N) ajoute un nouveau cours, un cours déplacé vers un autre jour, une autre heure ou une autre colonne déplace cette date, et un appui sur un cours le déplace, lui donne une autre salle ou un autre intervenant, ou annule cette date. Chaque modification va dans le **Brouillon** à côté de la semaine, où elle peut être retirée ; rien n'atteint le planning ni les personnes qui réservent avant **Publier**, qui applique toutes les modifications ou aucune. Quand une modification ne peut plus être appliquée (le cours a changé entre-temps, une salle ou un intervenant est pris), le brouillon reste tel quel et le planning nomme cette modification, pour que vous puissiez la retirer ou revenir au brouillon.
+- **Copier la semaine dernière** ajoute au brouillon chaque cours de la semaine précédente que le planning ne ramène pas de lui-même (un cours donné à une seule date), à l'heure et dans la salle où il a eu lieu ; chaque copie nomme le cours dont elle vient, et un cours déjà copié sur ce jour ne l'est pas une seconde fois. Les cours hebdomadaires sont laissés de côté : ils reviennent d'eux-mêmes.
 
 **Voir aussi:** [Intervenants](#intervenants) · [Salles des séances](#salles-des-séances)
 
@@ -4831,6 +4834,7 @@ Un terminal de caisse est le petit écran du comptoir qui encaisse. Vous le reli
 - Un terminal affiche au plus 6 pages de la disposition de sa caisse, et 24 touches par page. Quand la disposition publiée est plus grande, la fiche du terminal dans **Appareils** le dit, et le terminal garde la disposition qu'il avait.
 - **Aperçu sur le terminal** montre ce qu'un terminal affiche de la disposition publiée de sa caisse, avant de relier un terminal (une fois la caisse choisie) et sur la fiche de chaque terminal : chaque page aux proportions du terminal, les touches qu'il exécute, et celles qu'il grise avec la raison : un article qui n'est plus vendu, une touche de catégorie dont il n'affiche pas la page, ou une touche qu'il n'exécute pas encore (seulement à la caisse de l'application).
 - **Étiquette de prix**. Sur la carte d'un terminal connecté, **Usage** en fait une **Caisse** ou une **Étiquette de prix**. Une étiquette affiche un article, choisi sous **Article affiché** parmi les articles que l'entreprise vend : son nom et son prix, relus chaque minute. Elle ne vend rien et ne demande aucun caissier. Un terminal qui garde un paiement reste une caisse jusqu'à ce que ce paiement soit réglé. Un article qui n'est plus vendu laisse l'étiquette vide ; quand le terminal n'atteint pas le serveur, il garde le dernier prix et dit depuis quand.
+- **Afficheur de place**. **Usage** peut aussi faire d'un terminal connecté l'**Afficheur de place** d'une place de votre plan, choisie sous **Place affichée** : un siège, un bureau, une salle ou un niveau. Le terminal affiche le nom de la place, libre ou occupée avec l'horaire de la réservation, et la prochaine réservation du jour ; une réservation du bureau, de la salle ou du niveau qui contient la place compte aussi. Il n'affiche jamais qui a réservé. Il affiche le code de la place : qui le scanne avec l'app Deskilo s'enregistre ou réserve sur place, en son propre nom. Quand le terminal n'atteint pas le serveur, il garde ce qu'il affichait et dit depuis combien de temps ; il n'affiche jamais une place libre qu'il n'a pas pu lire.
 - Un terminal qui garde un paiement qu'il n'a pas pu confirmer le dit sur sa fiche : le montant, le ticket et depuis quand. **Retirer** le retire quand même, une fois que vous avez confirmé après avoir lu quel ticket vérifier à la caisse ; un code qui le relierait à une autre caisse attend que ce paiement soit réglé.
 - La fiche de chaque terminal indique son micrologiciel et **Dernier contact** avec la date et l'heure où le serveur l'a entendu pour la dernière fois, ou **Aucun contact pour l'instant**. C'est une heure, pas le signe que le terminal est allumé : lisez-la en regardant l'horloge.
 - Un code ne contient jamais 0, O, 1, I ni L. Un caractère faux, ou deux inversés, est refusé aussitôt, en clair sous le champ ; majuscules, espaces et tirets ne comptent pas.
@@ -4998,7 +5002,7 @@ Vous voulez que l'application emploie vos mots : un autre nom pour une place, po
 - Le mot du produit reste affiché sous le vôtre, pour que vous voyiez ce que vous remplacez.
 - **Réinitialiser** supprime votre mot au lieu de copier celui du produit. Le terme suit alors le produit quand son vocabulaire change.
 - Les termes sont regroupés selon l'endroit où ils apparaissent : **Légende**, **L'espace**, **Navigation**, **Réservation**, et **Séances** quand votre activité propose des séances.
-- **Séances** regroupe ce que vous proposez et qui le donne. Votre type d'activité apporte ses propres mots : les intervenants d'un studio sont des professeurs ; un cabinet donne des rendez-vous avec des thérapeutes ; un salon donne des rendez-vous avec des coiffeurs. Un mot que vous saisissez remplace celui de votre type d'activité.
+- **Séances** regroupe ce que vous proposez et qui le donne. Votre type d'activité apporte ses propres mots : les intervenants d'un studio sont des professeurs ; un cabinet donne des rendez-vous avec des thérapeutes ; un salon donne des rendez-vous avec des coiffeurs. Un mot que vous saisissez remplace celui de votre type d'activité. Sous chaque mot, **Mot de votre genre d’activité** signale le mot de votre type d'activité et **Mot du produit** celui du produit.
 
 **Voir aussi:** [Couleurs](#couleurs)
 
@@ -6015,6 +6019,11 @@ Quand vous modifiez un service, l'interrupteur **Actif** décide s'il peut encor
 #### Proposée en séance
 
 Avec la fonction **Cours et rendez-vous** active, **Proposée en** dit si la prestation est **Un cours collectif**, **Un rendez-vous** ou **Un cycle**, ou **Pas une séance**. Une séance a une durée, et la **Capacité habituelle** va de 1 à 1000. **Niveau**, **Type de salle** et **Donnée en ligne** sont facultatifs. Une façon de proposer que cette version ne connaît pas s'affiche **Proposée autrement** et reste telle quelle.
+
+<!-- anchor: user.money.services.promotion -->
+#### Promotion
+
+Avec la fonction **Prix promotionnels** active, une prestation ou un article peut porter un **Prix promotionnel**, avec un **Premier jour** et un **Dernier jour**, tous deux facultatifs : vide, il n’y a pas de limite de ce côté. Tant que la date de votre entreprise est entre les deux, la caisse facture le prix promotionnel, une ligne de devis ou de facture choisie dans le catalogue le prend, et une étiquette de prix l’affiche avec le prix normal au-dessus, barré. Une remise à la caisse se calcule sur le prix promotionnel. Le prix promotionnel est supérieur à zéro et inférieur au prix normal, et le dernier jour tombe le premier jour ou après ; un prix normal abaissé en dessous est refusé. Un ticket ou une facture garde le prix facturé : une correction rembourse ce prix, la promotion terminée ou non. Videz le prix promotionnel pour mettre fin à une promotion.
 
 <!-- anchor: user.money.accessories -->
 ### Accessoires
@@ -7970,6 +7979,7 @@ Vous voulez que votre assistant travaille avec vos propres réservations et votr
 - La connexion demande la fonctionnalité **Interface MCP** dans l'espace. Si elle est désactivée, l'écran vous renvoie vers Assistants.
 - Ça ne marche pas ? **Tester la connexion** dit ce qu'elle attend encore.
 - **Déconnecter** retire l'assistant de tous les espaces de cette base de données. Ce qu'il a déjà lu n'est pas repris.
+- Si votre activité propose des cours ou des rendez-vous, votre assistant peut les lister, en réserver un pour vous (ou vous inscrire sur sa liste d'attente), annuler votre réservation et lister vos réservations et vos carnets. Il n'agit que pour vous, selon les mêmes règles que l'app : un cours pas encore ouvert, un cours complet sans liste d'attente ou un cours que rien de ce que vous détenez ne paie est refusé, avec la raison.
 
 **Voir aussi:** [Les autorisations](#autorisations-et-confirmations-pour-les-assistants)
 

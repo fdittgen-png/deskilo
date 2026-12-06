@@ -850,7 +850,7 @@ static void basket_rows(lv_obj_t *list, const shared_t *cp) {
 }
 
 // ---- #4472 the price tag: one item's name and price, large; what went wrong in small under it ----
-static lv_obj_t *s_tag_name, *s_tag_price;
+static lv_obj_t *s_tag_name, *s_tag_price, *s_tag_regular;
 
 void ui_build_tag(void) {
     lv_obj_t *scr = lv_scr_act();
@@ -869,6 +869,15 @@ void ui_build_tag(void) {
     lv_obj_set_width(s_tag_price, w - 16);
     lv_obj_align(s_tag_price, LV_ALIGN_CENTER, 0, 20);
     lv_label_set_text(s_tag_price, "");
+    // #4681 the regular price above a promotion's, struck through
+    s_tag_regular = lv_label_create(scr);
+    lv_obj_set_style_text_font(s_tag_regular, &till_font_20, 0);
+    lv_obj_set_style_text_align(s_tag_regular, LV_TEXT_ALIGN_CENTER, 0);
+    lv_obj_set_style_text_decor(s_tag_regular, LV_TEXT_DECOR_STRIKETHROUGH, 0);
+    lv_obj_set_style_text_color(s_tag_regular, lv_color_hex(0x616161), 0);
+    lv_obj_set_width(s_tag_regular, w - 16);
+    lv_obj_align(s_tag_regular, LV_ALIGN_CENTER, 0, -18);
+    lv_label_set_text(s_tag_regular, "");
     s_status = lv_label_create(scr);
     lv_obj_set_style_text_font(s_status, &till_font_14, 0);
     lv_obj_set_style_text_color(s_status, lv_color_hex(0xb00020), 0);
@@ -880,12 +889,88 @@ void ui_build_tag(void) {
 }
 
 static void tag_refresh(const shared_t *cp) {
-    if (!cp->has_tag) { lv_label_set_text(s_tag_name, T(S_TITLE_TAG)); lv_label_set_text(s_tag_price, ""); return; }
-    char m[40];
+    if (!cp->has_tag) {
+        lv_label_set_text(s_tag_name, T(S_TITLE_TAG)); lv_label_set_text(s_tag_price, ""); lv_label_set_text(s_tag_regular, "");
+        return;
+    }
+    char m[40], r[40] = "";
     money(m, sizeof m, cp->tag.price_minor, cp->tag.currency);
+    if (cp->tag.regular_minor > cp->tag.price_minor) money(r, sizeof r, cp->tag.regular_minor, cp->tag.currency);
     lv_label_set_text(s_tag_name, cp->tag.name);
     lv_label_set_text(s_tag_price, m);
+    lv_label_set_text(s_tag_regular, r);
 }
+
+// ---- #4473 the seat display: the place's name, Free or Taken with its time, the next booking, and its space code ----
+static lv_obj_t *s_seat_name, *s_seat_state, *s_seat_range, *s_seat_next, *s_seat_qr, *s_seat_scan;
+static char s_seat_code[128];
+
+static lv_obj_t *seat_label(lv_obj_t *scr, const lv_font_t *font, lv_coord_t y) {
+    lv_obj_t *l = lv_label_create(scr);
+    lv_obj_set_style_text_font(l, font, 0);
+    lv_obj_set_style_text_align(l, LV_TEXT_ALIGN_CENTER, 0);
+    lv_label_set_long_mode(l, LV_LABEL_LONG_WRAP);
+    lv_obj_set_width(l, lv_disp_get_hor_res(NULL) - 16);
+    lv_obj_align(l, LV_ALIGN_TOP_MID, 0, y);
+    lv_label_set_text(l, "");
+    return l;
+}
+
+void ui_build_seat(void) {
+    s_tag_name = s_tag_price = s_tag_regular = NULL;   // one display screen at a time
+    lv_obj_t *scr = lv_scr_act();
+    lv_obj_set_style_bg_color(scr, lv_color_white(), 0);
+    s_seat_name = seat_label(scr, &till_font_20, 16);
+    s_seat_state = seat_label(scr, &till_font_28, 52);
+    lv_obj_set_style_text_color(s_seat_state, lv_color_white(), 0);
+    lv_obj_set_style_bg_opa(s_seat_state, LV_OPA_COVER, 0);
+    lv_obj_set_style_bg_color(s_seat_state, lv_color_hex(0x9e9e9e), 0);
+    s_seat_range = seat_label(scr, &till_font_16, 92);
+    s_seat_next = seat_label(scr, &till_font_14, 116);
+    lv_coord_t side = LV_MIN(110, lv_disp_get_hor_res(NULL) - 40);
+    s_seat_qr = lv_qrcode_create(scr, side, lv_color_black(), lv_color_white());
+    lv_obj_align(s_seat_qr, LV_ALIGN_TOP_MID, 0, 146);
+    lv_obj_add_flag(s_seat_qr, LV_OBJ_FLAG_HIDDEN);
+    s_seat_scan = seat_label(scr, &till_font_14, 146 + side + 4);
+    s_status = seat_label(scr, &till_font_14, 0);
+    lv_obj_set_style_text_color(s_status, lv_color_hex(0xb00020), 0);
+    lv_obj_align(s_status, LV_ALIGN_BOTTOM_MID, 0, -6);
+}
+
+static void seat_refresh(const shared_t *cp) {
+    if (!cp->has_seat) {   // never read, or no place: no state at all, never "Free"
+        lv_label_set_text(s_seat_name, "");
+        lv_label_set_text(s_seat_state, "");
+        lv_obj_set_style_bg_opa(s_seat_state, LV_OPA_TRANSP, 0);
+        lv_label_set_text(s_seat_range, "");
+        lv_label_set_text(s_seat_next, "");
+        lv_label_set_text(s_seat_scan, "");
+        lv_obj_add_flag(s_seat_qr, LV_OBJ_FLAG_HIDDEN);
+        return;
+    }
+    const seat_state_t *st = &cp->seat;
+    char t[64];
+    lv_label_set_text(s_seat_name, st->name);
+    lv_label_set_text(s_seat_state, st->taken ? T(S_SEAT_TAKEN) : T(S_SEAT_FREE));
+    lv_obj_set_style_bg_opa(s_seat_state, LV_OPA_COVER, 0);
+    lv_obj_set_style_bg_color(s_seat_state, st->taken ? lv_color_hex(0xc62828) : lv_color_hex(0x2e7d32), 0);
+    if (st->taken) snprintf(t, sizeof t, T(S_SEAT_RANGE), st->now_from, st->now_to); else t[0] = 0;
+    lv_label_set_text(s_seat_range, t);
+    if (st->has_next) snprintf(t, sizeof t, T(S_SEAT_NEXT), st->next_from, st->next_to); else snprintf(t, sizeof t, "%s", T(S_SEAT_NO_NEXT));
+    lv_label_set_text(s_seat_next, t);
+    // the place's space code, as its printed label carries it (SpaceCodeCodec): the app opens the place from it
+    char code[sizeof s_seat_code];
+    snprintf(code, sizeof code, "deskilo://space?ws=%s&kind=%s&id=%s", st->ws, st->kind, st->id);
+    if (strcmp(code, s_seat_code) != 0) {
+        snprintf(s_seat_code, sizeof s_seat_code, "%s", code);
+        lv_qrcode_update(s_seat_qr, s_seat_code, strlen(s_seat_code));
+    }
+    lv_obj_clear_flag(s_seat_qr, LV_OBJ_FLAG_HIDDEN);
+    lv_label_set_text(s_seat_scan, T(S_SEAT_SCAN));
+}
+
+/// #4473 -- the space code the seat display shows ("" before its place is read): the host tests read it.
+const char *ui_seat_code(void) { return s_seat_code; }
 
 void ui_refresh(const shared_t *cp) {
     // #4589: [cp] is the caller's own static copy (refresh_cb, ui_send): read in place, never copied onto this stack
@@ -893,6 +978,7 @@ void ui_refresh(const shared_t *cp) {
     link_refresh(cp);   // #4519
     lv_label_set_text(s_status, cp->status);
     if (s_tag_name) { tag_refresh(cp); return; }   // #4472
+    if (s_seat_name) { seat_refresh(cp); return; }   // #4473
     char m[40];
     if (s_roll_list) {   // roll
         basket_rows(s_roll_list, cp);

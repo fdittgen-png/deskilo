@@ -5690,6 +5690,7 @@
   "devicePairingNotWaiting": "Este dispositivo ya no está pendiente de aprobación.",
   "devicePairingPendingPayment": "Conserva un pago sin resolver: {amount}, ticket {receipt}, desde {since}",
   "devicePairingPendingRefused": "Este terminal conserva un pago sin resolver: se conecta a otra caja una vez resuelto ese pago.",
+  "devicePairingPlaceRefused": "Este puesto no está en el plano de este negocio.",
   "devicePairingPreview": "Vista previa en el terminal",
   "devicePairingPreviewAppOnly": "En gris en el terminal, solo en la caja de la aplicación: {keys}",
   "devicePairingPreviewGone": "{count, plural, one{{count} tecla vende un artículo que ya no se vende: en gris} other{{count} teclas venden artículos que ya no se venden: en gris}}",
@@ -5702,7 +5703,10 @@
   "devicePairingPurpose": "Uso",
   "devicePairingPurposeItem": "Artículo mostrado",
   "devicePairingPurposeItemRequired": "Elija el artículo que muestra la etiqueta",
+  "devicePairingPurposePlace": "Puesto mostrado",
+  "devicePairingPurposePlaceRequired": "Elija el puesto que muestra la pantalla",
   "devicePairingPurposePriceTag": "Etiqueta de precio",
+  "devicePairingPurposeSeat": "Pantalla de puesto",
   "devicePairingRefusedAlphabet": "El código de un terminal nunca contiene 0, O, 1, I ni L, ni otros signos: compruebe el carácter en el terminal.",
   "devicePairingRefusedCheck": "Ningún terminal muestra este código: un carácter es incorrecto o dos están intercambiados. Compárelo con el terminal.",
   "devicePairingRefusedLength": "El código de un terminal tiene 10 caracteres, como XXXXX-XXXXX.",
@@ -5712,6 +5716,8 @@
   "devicePairingRevokePendingBody": "Este terminal conserva un pago sin resolver: {amount}, ticket {receipt}, desde {since}. Una vez quitado, ya no pregunta a Deskilo por él: compruebe ese ticket en la caja. ¿Quitarlo de todos modos?",
   "devicePairingScanHint": "Acerque el código QR del terminal a la cámara. Para mostrarlo, mantenga pulsado el botón BOOT del terminal 3 segundos.",
   "devicePairingScanToConnect": "Para conectar este dispositivo, escanee su código QR.",
+  "devicePairingSeatNoPlace": "Pantalla de puesto: ningún puesto elegido",
+  "devicePairingSeatOf": "Pantalla de puesto: {place}",
   "devicePairingStatusPaired": "Conectado",
   "devicePairingStatusPending": "Pendiente de su aprobación",
   "devicePairingSubtitle": "Terminales de caja: conectar uno por su código QR o su código",
@@ -8438,6 +8444,14 @@
   "featurePrivacyRecordsTitle": "Registros de privacidad",
   "@featurePrivacyRecordsTitle": {
     "description": "#4534 privacy records: featurePrivacyRecordsTitle"
+  },
+  "featurePromotionsDesc": "Un artículo puede llevar un precio promocional con una fecha de inicio y de fin. Mientras la fecha del negocio esté entre ambas, la caja, una línea de presupuesto o de factura y la etiqueta de precio toman el precio promocional; un tique o una factura conserva el precio cobrado.",
+  "@featurePromotionsDesc": {
+    "description": "#4681 promotional prices: featurePromotionsDesc"
+  },
+  "featurePromotionsTitle": "Precios promocionales",
+  "@featurePromotionsTitle": {
+    "description": "#4681 promotional prices: featurePromotionsTitle"
   },
   "featurePublicHolidaysDesc": "El propietario elige un año, ve los días festivos que se convertirían en días de cierre y confirma. Repetir un año no añade nada, y un mes que ya tiene factura se omite y se nombra: generar festivos nunca cambia una factura ya emitida.",
   "@featurePublicHolidaysDesc": {
@@ -14093,7 +14107,9 @@
   "mcpNextSignInGoogle": "Los asistentes usan su inicio de sesión con Google. Inicie sesión con Google para continuar.",
   "mcpNextUnavailable": "El servidor no pudo responder. No se supone nada; inténtelo más tarde.",
   "mcpOpAvailability": "Ver plazas libres",
+  "mcpOpBookSession": "Reservar una clase o una cita para usted",
   "mcpOpCancelReservation": "Cancelar sus reservas que aún no han empezado",
+  "mcpOpCancelSessionBooking": "Cancelar su reserva de una clase o una cita",
   "mcpOpCancelTermChange": "Cancelar un cambio aún no aplicado",
   "mcpOpCapabilities": "Ver qué puede hacer allí",
   "mcpOpCheckIn": "Registrar su entrada",
@@ -14104,6 +14120,7 @@
   "mcpOpInvoiceIssue": "Emitir una factura",
   "mcpOpInvoiceVoid": "Anular una factura",
   "mcpOpListMyFavorites": "Sus lugares favoritos",
+  "mcpOpListSessions": "Ver las clases y las citas",
   "mcpOpListTermChanges": "Leer los cambios programados de un miembro",
   "mcpOpListWorkspaces": "Ver qué espacios puede usar",
   "mcpOpMemberStatement": "Ver el estado de cuenta de un miembro",
@@ -14111,6 +14128,8 @@
   "mcpOpMembershipPlan": "Ofrecer un nuevo plan de membresía",
   "mcpOpMyInvoices": "Ver sus facturas",
   "mcpOpMyReservations": "Ver sus reservas",
+  "mcpOpMySessionBookings": "Ver sus reservas de clases y citas",
+  "mcpOpMySessionHoldings": "Ver sus bonos y abonos",
   "mcpOpMyStatement": "Ver su estado de cuenta",
   "mcpOpPaymentInstructions": "Cambiar la cuenta bancaria del espacio",
   "mcpOpPendingValidations": "Ver solicitudes de validación pendientes",
@@ -18337,6 +18356,7 @@
     "description": "#4529 service categories: refusalServiceCategory"
   },
   "refusalSession": "Su sesión ha terminado. Vuelva a iniciar sesión e inténtelo de nuevo.",
+  "refusalSessionAlreadyCopied": "Esta clase ya se copió en ese día.",
   "refusalSessionAppointmentCapacity": "Una cita es para una sola persona.",
   "refusalSessionAppointmentNotTimetabled": "Una cita no va en el horario: se toma en el tiempo libre del profesional.",
   "refusalSessionBookedChangeWaits": "Las sesiones reservadas se mantienen por ahora: moverlas o cancelarlas llegará con los mensajes a quienes reservaron.",
@@ -20868,6 +20888,35 @@
     }
   },
   "serviceOutOfStock": "Agotado",
+  "servicePromoClear": "Sin promoción",
+  "@servicePromoClear": {
+    "description": "#4681 promotional prices: servicePromoClear"
+  },
+  "servicePromoLine": "Promoción: {price}",
+  "@servicePromoLine": {
+    "description": "#4681 promotional prices: servicePromoLine",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "servicePromoPrice": "Precio promocional",
+  "@servicePromoPrice": {
+    "description": "#4681 promotional prices: servicePromoPrice"
+  },
+  "servicePromoPriceBelow": "Un precio promocional es mayor que cero y menor que el precio normal.",
+  "@servicePromoPriceBelow": {
+    "description": "#4681 promotional prices: servicePromoPriceBelow"
+  },
+  "servicePromoSection": "Promoción",
+  "@servicePromoSection": {
+    "description": "#4681 promotional prices: servicePromoSection"
+  },
+  "servicePromoUntilBeforeFrom": "El fin es el mismo día del inicio o posterior.",
+  "@servicePromoUntilBeforeFrom": {
+    "description": "#4681 promotional prices: servicePromoUntilBeforeFrom"
+  },
   "serviceStockCount": "{count} en stock",
   "servicesActive": "Activo",
   "servicesCategory": "Categoría",
@@ -21144,9 +21193,34 @@
   "sessionHoursWeekday": "Día",
   "sessionHoursWeekly": "Horario semanal",
   "sessionNameRequired": "Dale un nombre.",
+  "sessionPlannerAddToDraft": "Añadir al borrador",
+  "sessionPlannerBackToDraft": "Volver al borrador",
+  "sessionPlannerCancelDate": "Cancelar esta fecha",
   "sessionPlannerCancelled": "Cancelada",
+  "sessionPlannerChangeCancelled": "{service} del {date}: cancelada",
+  "sessionPlannerChangeCopied": "Copiada: {service}, {date} {time}",
+  "sessionPlannerChangeEntry": "Cambiado: {service}, {day} {time}",
+  "sessionPlannerChangeMoved": "{service} del {date}: al {day} {time}",
+  "sessionPlannerChangeNew": "Nuevo: {service}, {day} {time}",
+  "sessionPlannerChangeRestaffed": "{service} del {date}: otra sala u otro profesional",
+  "sessionPlannerChangeRestored": "{service} del {date}: como en el horario",
+  "sessionPlannerConflictChange": "Cambio {position}: {what}",
+  "sessionPlannerConflictNothing": "No se aplicó nada del borrador; se conserva tal cual.",
+  "sessionPlannerConflictTitle": "El borrador no se publicó",
+  "sessionPlannerCopied": "{count, plural, one{{count} clase copiada en el borrador} other{{count} clases copiadas en el borrador}}",
+  "sessionPlannerCopyWeek": "Copiar la semana pasada",
+  "sessionPlannerDiscard": "Descartar el borrador",
+  "sessionPlannerDraftCount": "{count, plural, one{{count} cambio por publicar} other{{count} cambios por publicar}}",
+  "sessionPlannerDraftEmpty": "Nada planificado todavía. Haga clic en un hueco libre, arrastre una clase o pulse N.",
   "sessionPlannerEmpty": "Aún no hay salas ni profesionales para planificar.",
+  "sessionPlannerNew": "Nueva clase",
+  "sessionPlannerNothingToCopy": "La semana pasada no tiene ninguna clase que su horario no repita ya.",
   "sessionPlannerOnline": "En línea",
+  "sessionPlannerPublish": "Publicar",
+  "sessionPlannerPublishLost": "No llegó ninguna respuesta. Publique de nuevo: nada se aplica dos veces.",
+  "sessionPlannerPublished": "{count, plural, one{{count} cambio publicado} other{{count} cambios publicados}}",
+  "sessionPlannerRemoveChange": "Quitar este cambio",
+  "sessionPlannerSessionTitle": "{service} el {date}",
   "sessionPlannerTitle": "Planificador semanal",
   "sessionPractitionerAdd": "Añadir un profesional",
   "sessionPractitionerEdit": "Editar el profesional",
@@ -29420,6 +29494,10 @@
   "wordingIntro": "Renombre un conjunto reducido y aprobado de palabras del producto. Todo lo demás conserva la redacción del producto, y un término que no haya renombrado se muestra exactamente igual que antes.",
   "@wordingIntro": {
     "description": "#1277 the wording editor: what it does"
+  },
+  "wordingKindDefaultLabel": "Palabra de su tipo de negocio",
+  "@wordingKindDefaultLabel": {
+    "description": "#3641 the wording editor: the word the business kind gives a term, shown under it in place of the product's"
   },
   "wordingLocale": "Idioma",
   "@wordingLocale": {

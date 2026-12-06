@@ -4252,7 +4252,8 @@ You run a studio, a practice or a salon rather than a coworking space, and want 
 
 **Good to know**
 
-- Booking of classes and appointments is not part of this version. Today you get: your services with prices, invoices, online payment, messages and your public page.
+- Today you get: your services with prices, invoices, online payment, messages and your public page.
+- With **Classes and appointments** on, members book the classes of the timetable ([Classes](help:user.sessions.booking)); booking a single appointment is not part of this version. With **Session passes** on, the till sells passes, trials and single sessions ([Passes and memberships](help:user.sessions.products)); selling them on an invoice or paying them online is not part of this version.
 - A kind without places switches off everything about places — seats, the floor plan, the kiosk, rooms. **Show all** lists every feature.
 - Nothing changes until **Save**; **Cancel** leaves everything as it is. Choosing a kind later proposes again and never switches anything silently.
 - A feature not yet reviewed as stable is switched on only if you tick it; switch it on later in **Features** otherwise.
@@ -4459,6 +4460,8 @@ You put your classes on the week once; their sessions are made for the coming we
 - **When the clock changes on that day** decides a time the clock skips or repeats: **Time before the change** or **Time after the change**.
 - Retiring an entry takes away its sessions nobody booked; a booked session stays as it is.
 - On a wide screen, **Week planner** in **Classes and appointments** shows the week's sessions with the **Session rooms** or the **Practitioners** as columns and the hours down; the arrows and **Today** move the week. A business that also books places switches between the two with **Places** and **Classes** at the top of the **Calendar**.
+- In the **Week planner**, a click on a free time (or N) adds a new class, a class dragged to another day, hour or column moves that date, and a tap on a class moves it, gives it another room or practitioner, or cancels that date. Each change goes into the **Draft** beside the week, where it can be taken out; nothing reaches the timetable or the people who book until **Publish**, which applies every change or none. When one change can no longer be applied (the class changed meanwhile, a room or a practitioner is taken), the draft stays as it was and the planner names that change, so you can take it out or go back to the draft.
+- **Copy last week** adds to the draft each class of the week before that the timetable does not bring back by itself (a class given on one date only), at the hour and in the room it ran; each copy names the class it was copied from, and a class already copied into that day is not copied again. The weekly classes are left out: they come back on their own.
 
 **See also:** [Practitioners](help:user.sessions.practitioners) · [Session rooms](help:user.sessions.rooms)
 
@@ -4592,6 +4595,7 @@ A till board is the small screen at the counter that takes payments. You connect
 - A board draws at most 6 pages of its till's layout, and 24 keys a page. When the published layout is larger, the board's card in **Devices** says so, and the board keeps the layout it had.
 - **Preview on the board** shows what a board draws of its till's published layout, before you connect a board (once a till is chosen) and on each board's card: every page at the board's proportions, the keys it runs, and the keys it greys out with why: an item no longer sold, a category key whose page it does not draw, or a key it does not run yet (only at the app's till).
 - **Price tag**. On a connected board's card, **What it is for** makes it a **Till** or a **Price tag**. A price tag shows one item, chosen under **Item shown** among the items the business sells: its name and its price, read again every minute. It sells nothing and asks for no cashier. A board that keeps a payment stays a till until that payment is settled. An item no longer sold leaves the tag empty; when the board cannot reach the server, it keeps the last price and says since when.
+- **Seat display**. **What it is for** can also make a connected board a **Seat display** of one place on your plan, chosen under **Place shown**: a seat, a desk, a room or a level. The board shows the place's name, **Free** or **Taken** with the booking's time, and the next booking of the day; a booking of the desk, room or level that holds the place counts too. It never shows who booked. It shows the place's code: whoever scans it with the Deskilo app checks in or books there, as themselves. When the board cannot reach the server, it keeps what it last showed and says for how long; it never shows **Free** for a place it could not read.
 - A board that keeps a payment it could not prove says so on its card: the amount, the receipt and since when. **Remove** still removes it, once you confirm after reading which receipt to check at the till; a code that would connect it to another till waits until that payment is settled.
 - Each board's card shows the firmware it runs and **Last contact** with the date and time the server last heard from it, or **No contact yet**. It is a time, not a sign that the board is on now: read it against the clock.
 - A code never holds 0, O, 1, I or L. One wrong character, or two swapped, is refused at once, in words under the field; capitals, spaces and dashes do not matter.
@@ -4752,7 +4756,7 @@ You want the app to use your words: another name for a seat, for a status on the
 - The product's word stays shown beneath yours, so you see what you replace.
 - **Reset** removes your word instead of copying the product's. The term then follows the product when its wording changes.
 - Terms are grouped by where they appear: **Legend**, **The space**, **Navigation**, **Booking**, and **Sessions** while your business gives sessions.
-- **Sessions** holds what you give and who gives it. Your business kind brings its own words for them: a studio's practitioners are teachers; a practice gives appointments with therapists; a salon gives appointments with stylists. A word you type replaces your kind's word.
+- **Sessions** holds what you give and who gives it. Your business kind brings its own words for them: a studio's practitioners are teachers; a practice gives appointments with therapists; a salon gives appointments with stylists. A word you type replaces your kind's word. Under each word, **Word of your kind of business** marks your kind's word and **Product default** the product's.
 
 **See also:** [Colours](help:user.workspace.settings.colours)
 
@@ -5711,6 +5715,10 @@ When editing a service, the **Active** switch decides whether it can still be so
 #### Offered as a session
 
 With the **Classes and appointments** feature on, **Offered as** says whether the service is **A class**, **An appointment** or **A course**, or **Not a session**. A session has a duration, and **Usual capacity** is between 1 and 1000. **Level**, **Kind of room** and **Given online** are optional. A way of offering this version does not know shows as **Offered in another way** and is kept as it is.
+
+#### Promotion
+
+With the **Promotional prices** feature on, a service or an item may carry a **Promotional price**, with a **First day** and a **Last day**, both optional: an empty one is no limit on that side. While your business's own date is within them, the till charges the promotional price, a quote or an invoice line picked from the catalogue takes it, and a price tag shows it with the regular price above it, struck through. A discount at the till is taken off the promotional price. The promotional price is above zero and below the regular price, and the last day is on or after the first; a regular price lowered below it is refused. A receipt or an invoice keeps the price it charged: a correction refunds that price, the promotion over or not. Empty the promotional price to end a promotion.
 
 ### Accessories
 
@@ -7529,6 +7537,7 @@ You want your assistant to work with your own bookings and account.
 - Connecting needs the **MCP interface** feature in the workspace. If it is off, the screen sends you to Assistants.
 - Not working? **Test the connection** says what it still waits for.
 - **Disconnect** removes the assistant from every workspace on this database. What it already read is not taken back.
+- Where your business gives classes or appointments, your assistant can list them, book one for you (or put you on its waiting list), cancel your booking and list your bookings and passes. It acts only for you, under the same rules as the app: a class not yet open, a full one without a waiting list or one nothing you hold pays for is refused, with the reason.
 
 **See also:** [Approvals](help:user.advanced.assistants-approve)
 
@@ -8050,7 +8059,8 @@ You want the app to match your business before you set anything up. The first st
 - Nothing changes until **Save**. Choosing a kind later proposes again and never switches anything silently.
 - **Coworking space** proposes nothing: the space keeps everything as it was.
 - A feature not yet reviewed as stable is switched on only if you tick it; otherwise switch it on later in **Features**.
-- Booking of classes and appointments is not part of this version. Today a business without places gets its services with prices, invoices, online payment, messages and its public page.
+- Today a business without places gets its services with prices, invoices, online payment, messages and its public page.
+- With **Classes and appointments** on, members book the classes of the timetable ([Classes](help:user.sessions.booking)); booking a single appointment is not part of this version. With **Session passes** on, the till sells passes, trials and single sessions ([Passes and memberships](help:user.sessions.products)); selling them on an invoice or paying them online is not part of this version.
 
 **See also:** [What kind of business is it? (User Guide)](help:user.workspace.settings.business-kind) · [Switch features on and off](help:user.features.processes)
 

@@ -41,5 +41,10 @@
   "mcpOpSetupClosures": "Añadir días de cierre",
   "mcpOpSetupNumbering": "Fijar la numeración de los documentos",
   "mcpOpMembershipPlan": "Ofrecer un nuevo plan de membresía",
-  "mcpOpPaymentInstructions": "Cambiar la cuenta bancaria del espacio"
+  "mcpOpPaymentInstructions": "Cambiar la cuenta bancaria del espacio",
+  "mcpOpListSessions": "Ver las clases y las citas",
+  "mcpOpBookSession": "Reservar una clase o una cita para usted",
+  "mcpOpCancelSessionBooking": "Cancelar su reserva de una clase o una cita",
+  "mcpOpMySessionBookings": "Ver sus reservas de clases y citas",
+  "mcpOpMySessionHoldings": "Ver sus bonos y abonos"
 }

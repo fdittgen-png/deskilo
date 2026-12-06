@@ -5690,6 +5690,7 @@
   "devicePairingNotWaiting": "Dieses Gerät wartet nicht mehr auf eine Freigabe.",
   "devicePairingPendingPayment": "Hält eine nicht geklärte Zahlung: {amount}, Beleg {receipt}, seit {since}",
   "devicePairingPendingRefused": "Dieses Terminal hält eine nicht geklärte Zahlung: es wird mit einer anderen Kasse verbunden, sobald diese Zahlung geklärt ist.",
+  "devicePairingPlaceRefused": "Dieser Platz ist nicht auf dem Plan dieses Unternehmens.",
   "devicePairingPreview": "Vorschau auf dem Terminal",
   "devicePairingPreviewAppOnly": "Auf dem Terminal ausgegraut, nur an der Kasse der App: {keys}",
   "devicePairingPreviewGone": "{count, plural, one{{count} Taste verkauft einen Artikel, der nicht mehr verkauft wird: ausgegraut} other{{count} Tasten verkaufen Artikel, die nicht mehr verkauft werden: ausgegraut}}",
@@ -5702,7 +5703,10 @@
   "devicePairingPurpose": "Verwendung",
   "devicePairingPurposeItem": "Angezeigter Artikel",
   "devicePairingPurposeItemRequired": "Wählen Sie den Artikel, den das Schild zeigt",
+  "devicePairingPurposePlace": "Angezeigter Platz",
+  "devicePairingPurposePlaceRequired": "Wählen Sie den Platz, den die Anzeige zeigt",
   "devicePairingPurposePriceTag": "Preisschild",
+  "devicePairingPurposeSeat": "Platzanzeige",
   "devicePairingRefusedAlphabet": "Der Code eines Terminals enthält nie 0, O, 1, I oder L und keine anderen Zeichen: prüfen Sie das Zeichen auf dem Terminal.",
   "devicePairingRefusedCheck": "Kein Terminal zeigt diesen Code: ein Zeichen ist falsch, oder zwei sind vertauscht. Vergleichen Sie ihn mit dem Terminal.",
   "devicePairingRefusedLength": "Der Code eines Terminals hat 10 Zeichen, etwa XXXXX-XXXXX.",
@@ -5712,6 +5716,8 @@
   "devicePairingRevokePendingBody": "Dieses Terminal hält eine nicht geklärte Zahlung: {amount}, Beleg {receipt}, seit {since}. Entfernt, fragt es Deskilo nicht mehr danach: prüfen Sie diesen Beleg an der Kasse. Trotzdem entfernen?",
   "devicePairingScanHint": "Halten Sie den QR-Code des Terminals vor die Kamera. Um ihn anzuzeigen, halten Sie die BOOT-Taste des Terminals 3 Sekunden gedrückt.",
   "devicePairingScanToConnect": "Um dieses Gerät zu verbinden, scannen Sie seinen QR-Code.",
+  "devicePairingSeatNoPlace": "Platzanzeige: kein Platz gewählt",
+  "devicePairingSeatOf": "Platzanzeige: {place}",
   "devicePairingStatusPaired": "Verbunden",
   "devicePairingStatusPending": "Wartet auf Ihre Freigabe",
   "devicePairingSubtitle": "Kassenterminals: eines per QR-Code oder Code verbinden",
@@ -8438,6 +8444,14 @@
   "featurePrivacyRecordsTitle": "Datenschutzverzeichnisse",
   "@featurePrivacyRecordsTitle": {
     "description": "#4534 privacy records: featurePrivacyRecordsTitle"
+  },
+  "featurePromotionsDesc": "Ein Artikel kann einen Aktionspreis mit Beginn und Ende tragen. Solange das Datum des Unternehmens dazwischen liegt, nehmen die Kasse, eine Angebots- oder Rechnungszeile und das Preisschild den Aktionspreis; ein Beleg oder eine Rechnung behält den berechneten Preis.",
+  "@featurePromotionsDesc": {
+    "description": "#4681 promotional prices: featurePromotionsDesc"
+  },
+  "featurePromotionsTitle": "Aktionspreise",
+  "@featurePromotionsTitle": {
+    "description": "#4681 promotional prices: featurePromotionsTitle"
   },
   "featurePublicHolidaysDesc": "Der Inhaber wählt ein Jahr, sieht die Feiertage, die zu Schließtagen würden, und bestätigt. Ein erneuter Lauf fügt nichts hinzu, und ein Monat mit bereits erstellter Rechnung wird übersprungen und benannt — erzeugte Feiertage ändern nie eine bereits gestellte Rechnung.",
   "@featurePublicHolidaysDesc": {
@@ -14093,7 +14107,9 @@
   "mcpNextSignInGoogle": "Assistenten verwenden Ihre Google-Anmeldung. Melden Sie sich mit Google an, um fortzufahren.",
   "mcpNextUnavailable": "Der Server konnte nicht antworten. Es wird nichts angenommen; versuchen Sie es später erneut.",
   "mcpOpAvailability": "Freie Plätze sehen",
+  "mcpOpBookSession": "Einen Kurs oder Termin für Sie buchen",
   "mcpOpCancelReservation": "Ihre noch nicht begonnenen Buchungen stornieren",
+  "mcpOpCancelSessionBooking": "Ihre Buchung eines Kurses oder Termins stornieren",
   "mcpOpCancelTermChange": "Eine noch nicht wirksame Änderung abbrechen",
   "mcpOpCapabilities": "Sehen, was er dort tun darf",
   "mcpOpCheckIn": "Sie einchecken",
@@ -14104,6 +14120,7 @@
   "mcpOpInvoiceIssue": "Rechnung ausstellen",
   "mcpOpInvoiceVoid": "Rechnung stornieren",
   "mcpOpListMyFavorites": "Ihre Lieblingsplätze",
+  "mcpOpListSessions": "Die Kurse und Termine sehen",
   "mcpOpListTermChanges": "Geplante Änderungen eines Mitglieds lesen",
   "mcpOpListWorkspaces": "Sehen, welche Arbeitsbereiche er nutzen darf",
   "mcpOpMemberStatement": "Den Kontoauszug eines Mitglieds sehen",
@@ -14111,6 +14128,8 @@
   "mcpOpMembershipPlan": "Ein neues Abo-Modell anbieten",
   "mcpOpMyInvoices": "Ihre Rechnungen sehen",
   "mcpOpMyReservations": "Ihre Reservierungen sehen",
+  "mcpOpMySessionBookings": "Ihre Buchungen von Kursen und Terminen sehen",
+  "mcpOpMySessionHoldings": "Ihre Karten und Mitgliedschaften sehen",
   "mcpOpMyStatement": "Ihren Kontoauszug sehen",
   "mcpOpPaymentInstructions": "Das Bankkonto des Arbeitsbereichs ändern",
   "mcpOpPendingValidations": "Offene Freigabeanfragen sehen",
@@ -18337,6 +18356,7 @@
     "description": "#4529 service categories: refusalServiceCategory"
   },
   "refusalSession": "Ihre Sitzung ist abgelaufen. Melden Sie sich erneut an und versuchen Sie es dann noch einmal.",
+  "refusalSessionAlreadyCopied": "Dieser Kurs wurde bereits auf diesen Tag kopiert.",
   "refusalSessionAppointmentCapacity": "Ein Termin ist für eine Person.",
   "refusalSessionAppointmentNotTimetabled": "Ein Termin kommt nicht in den Stundenplan: Er wird in der freien Zeit der Fachkraft vereinbart.",
   "refusalSessionBookedChangeWaits": "Gebuchte Sitzungen bleiben vorerst, wie sie sind: Verschieben oder Absagen kommt mit den Nachrichten an die Gebuchten.",
@@ -20868,6 +20888,35 @@
     }
   },
   "serviceOutOfStock": "Ausverkauft",
+  "servicePromoClear": "Keine Aktion",
+  "@servicePromoClear": {
+    "description": "#4681 promotional prices: servicePromoClear"
+  },
+  "servicePromoLine": "Aktion: {price}",
+  "@servicePromoLine": {
+    "description": "#4681 promotional prices: servicePromoLine",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "servicePromoPrice": "Aktionspreis",
+  "@servicePromoPrice": {
+    "description": "#4681 promotional prices: servicePromoPrice"
+  },
+  "servicePromoPriceBelow": "Ein Aktionspreis liegt über null und unter dem regulären Preis.",
+  "@servicePromoPriceBelow": {
+    "description": "#4681 promotional prices: servicePromoPriceBelow"
+  },
+  "servicePromoSection": "Aktion",
+  "@servicePromoSection": {
+    "description": "#4681 promotional prices: servicePromoSection"
+  },
+  "servicePromoUntilBeforeFrom": "Das Ende liegt am oder nach dem Beginn.",
+  "@servicePromoUntilBeforeFrom": {
+    "description": "#4681 promotional prices: servicePromoUntilBeforeFrom"
+  },
   "serviceStockCount": "{count} auf Lager",
   "servicesActive": "Aktiv",
   "servicesCategory": "Kategorie",
@@ -21144,9 +21193,34 @@
   "sessionHoursWeekday": "Tag",
   "sessionHoursWeekly": "Wochenzeiten",
   "sessionNameRequired": "Geben Sie einen Namen ein.",
+  "sessionPlannerAddToDraft": "Zum Entwurf hinzufügen",
+  "sessionPlannerBackToDraft": "Zurück zum Entwurf",
+  "sessionPlannerCancelDate": "Diesen Termin absagen",
   "sessionPlannerCancelled": "Abgesagt",
+  "sessionPlannerChangeCancelled": "{service} am {date}: abgesagt",
+  "sessionPlannerChangeCopied": "Kopiert: {service}, {date} {time}",
+  "sessionPlannerChangeEntry": "Geändert: {service}, {day} {time}",
+  "sessionPlannerChangeMoved": "{service} am {date}: auf {day} {time}",
+  "sessionPlannerChangeNew": "Neu: {service}, {day} {time}",
+  "sessionPlannerChangeRestaffed": "{service} am {date}: ein anderer Raum oder eine andere Fachkraft",
+  "sessionPlannerChangeRestored": "{service} am {date}: wie im Stundenplan",
+  "sessionPlannerConflictChange": "Änderung {position}: {what}",
+  "sessionPlannerConflictNothing": "Nichts aus dem Entwurf wurde angewendet; er bleibt, wie er war.",
+  "sessionPlannerConflictTitle": "Der Entwurf wurde nicht veröffentlicht",
+  "sessionPlannerCopied": "{count, plural, one{{count} Kurs in den Entwurf kopiert} other{{count} Kurse in den Entwurf kopiert}}",
+  "sessionPlannerCopyWeek": "Letzte Woche kopieren",
+  "sessionPlannerDiscard": "Entwurf verwerfen",
+  "sessionPlannerDraftCount": "{count, plural, one{{count} Änderung zu veröffentlichen} other{{count} Änderungen zu veröffentlichen}}",
+  "sessionPlannerDraftEmpty": "Noch nichts geplant. Klicken Sie auf eine freie Zeit, ziehen Sie einen Kurs oder drücken Sie N.",
   "sessionPlannerEmpty": "Noch keine Räume oder Fachkräfte zum Planen.",
+  "sessionPlannerNew": "Neuer Kurs",
+  "sessionPlannerNothingToCopy": "Die letzte Woche hat keinen Kurs, den ihr Stundenplan nicht ohnehin wiederbringt.",
   "sessionPlannerOnline": "Online-Kurse",
+  "sessionPlannerPublish": "Veröffentlichen",
+  "sessionPlannerPublishLost": "Es kam keine Antwort. Veröffentlichen Sie erneut: Nichts wird doppelt angewendet.",
+  "sessionPlannerPublished": "{count, plural, one{{count} Änderung veröffentlicht} other{{count} Änderungen veröffentlicht}}",
+  "sessionPlannerRemoveChange": "Diese Änderung entfernen",
+  "sessionPlannerSessionTitle": "{service} am {date}",
   "sessionPlannerTitle": "Wochenplanung",
   "sessionPractitionerAdd": "Fachkraft hinzufügen",
   "sessionPractitionerEdit": "Fachkraft bearbeiten",
@@ -29420,6 +29494,10 @@
   "wordingIntro": "Benennen Sie eine kleine, freigegebene Auswahl an Produktbegriffen um. Alles Übrige behält die Formulierung des Produkts, und ein nicht umbenannter Begriff erscheint genau wie zuvor.",
   "@wordingIntro": {
     "description": "#1277 the wording editor: what it does"
+  },
+  "wordingKindDefaultLabel": "Begriff Ihrer Unternehmensart",
+  "@wordingKindDefaultLabel": {
+    "description": "#3641 the wording editor: the word the business kind gives a term, shown under it in place of the product's"
   },
   "wordingLocale": "Sprache",
   "@wordingLocale": {

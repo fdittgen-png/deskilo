@@ -29,6 +29,7 @@ import '../../providers/money_providers.dart';
 import '../../providers/service_category_providers.dart';
 import '../../providers/service_sale_unit_provider.dart';
 import 'line_unit_picker.dart' show LineUnitPicker;
+import 'service_promotion_fields.dart';
 import 'service_session_fields.dart';
 import 'vat_rate_field.dart';
 
@@ -123,6 +124,8 @@ class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
   late SupplyClass _supplyClass;
   // #3630 -- how it is offered as a session, while the sessions are on
   late final ServiceSessionDraft _sessionDraft;
+  // #4681 -- its promotion, while the promotions are on
+  late final ServicePromotionDraft _promotionDraft;
   /// #3552 — each problem under its own field.
   Set<ServiceProblem> _problems = const {};
 
@@ -145,7 +148,14 @@ class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
     // #3864 — a new service starts from the business's own switches.
     _supplyClass = service?.supplyClass ?? newServiceSupplyClassIn(ref);
     _sessionDraft = ServiceSessionDraft(service?.session ?? ServiceSessionFacts.none);
+    final promotion = service?.promotion ?? ItemPromotion.none;
+    _promotionDraft = ServicePromotionDraft(
+      promotion,
+      priceText: promotion.priceCents == null ? '' : centsToMajor(promotion.priceCents!),
+    );
   }
+
+  bool get _promotionsOn => ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.promotions);
 
   bool get _sessionsOn => ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.sessions);
 
@@ -160,11 +170,14 @@ class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
     _duration.dispose();
     _category.dispose();
     _sessionDraft.dispose();
+    _promotionDraft.dispose();
     super.dispose();
   }
 
   void _submit() {
     final duration = _parseDuration(_duration.text);
+    // #4681 -- null while the promotions are off: the row keeps its own
+    final promotion = _promotionsOn ? _promotionDraft.promotion(appFormatOf(context)) : null;
     final draft = ServiceDraft(
       name: _name.text,
       priceCents: _price.text.trim().isEmpty
@@ -182,6 +195,8 @@ class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
         isPublic: _public,
       ),
       session: _session,
+      promotion: promotion,
+      promotionIsPrice: !_promotionsOn || promotion != null,
     );
     final problems = serviceProblems(draft);
     setState(() => _problems = problems);
@@ -298,6 +313,13 @@ class _ServiceSheetState extends ConsumerState<_ServiceSheet> {
                 key: const ValueKey('services-session-fields'),
                 draft: _sessionDraft,
                 capacityProblem: _problems.contains(ServiceProblem.usualCapacity),
+              ),
+            if (ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.promotions))
+              ServicePromotionFields(
+                key: const ValueKey('services-promotion-fields'),
+                draft: _promotionDraft,
+                priceProblem: _problems.contains(ServiceProblem.promotionPrice),
+                datesProblem: _problems.contains(ServiceProblem.promotionDates),
               ),
             SwitchListTile(
               key: const ValueKey('services-public'),

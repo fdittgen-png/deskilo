@@ -56,4 +56,11 @@ void main() {
     expect(SupabaseTillBoards.boardOf(_row())!.purpose, TillBoardPurpose.till);
     expect(SupabaseTillBoards.boardOf(_row(more: {'purpose': 'a_later_purpose'}))!.purpose, TillBoardPurpose.till);
   });
+  test('#4473 a seat display and the place it shows; a row without a place has none', () {
+    final b = SupabaseTillBoards.boardOf(
+      _row(more: {'purpose': 'seat_display', 'place_kind': 'seat', 'place_id': 's1', 'place_name': 'Window seat'}),
+    )!;
+    expect((b.purpose, b.place?.kind, b.place?.id, b.place?.label), (TillBoardPurpose.seatDisplay, 'seat', 's1', 'Window seat'));
+    expect(SupabaseTillBoards.boardOf(_row(more: {'purpose': 'seat_display'}))!.place, isNull);
+  });
 }

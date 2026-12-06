@@ -27,8 +27,22 @@ enum { CMD_TAP, CMD_NEXT, CMD_REPORT, CMD_PAY, CMD_CASH, CMD_RETRY, CMD_REFRESH,
 // waits and nothing is sold here.
 enum { PH_SELL, PH_CASH, PH_PAYING, PH_PAID, PH_UNCERTAIN, PH_BLOCKED };
 
-// #4472 the one item a price tag shows: its name, its price and the business's currency
-typedef struct { char name[64]; int64_t price_minor; char currency[4]; } tag_item_t;
+// #4472 the one item a price tag shows: its name, its price and the business's currency; #4681 while a promotion runs,
+// the regular price shown struck through beside it (-1: no promotion)
+typedef struct { char name[64]; int64_t price_minor; char currency[4]; int64_t regular_minor; } tag_item_t;
+
+// #4473 a seat display's place: its name and space code, the booking that holds it now and the next one today (local
+// times of the business, "HH:MM"); never who booked
+typedef struct {
+    char name[48];
+    char kind[8];
+    char id[40];
+    char ws[40];
+    bool taken;
+    char now_from[6], now_to[6];
+    bool has_next;
+    char next_from[6], next_to[6];
+} seat_state_t;
 
 // What the screen shows: a copy of the network task's state, taken under its lock.
 typedef struct {
@@ -55,5 +69,9 @@ typedef struct {
     bool has_tag;
     tag_item_t tag;
     int tag_stale_min;
+    // #4473 a seat display: whether it has read its place, the place, and for how many minutes it could not (-1: current)
+    bool has_seat;
+    seat_state_t seat;
+    int seat_stale_min;
     uint32_t version;
 } shared_t;

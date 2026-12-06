@@ -88,5 +88,13 @@
   "title_tag": "Price",
   "st_tag_none": "No item chosen for this tag",
   "st_tag_stale": "Not updated for %d min",
-  "st_tag_till": "This board is a till in Deskilo: choose Price tag under Devices"
+  "st_tag_till": "This board is a till in Deskilo: choose Price tag under Devices",
+  "seat_free": "Free",
+  "seat_taken": "Taken",
+  "seat_range": "%s - %s",
+  "seat_next": "Next: %s - %s",
+  "seat_no_next": "Nothing else booked today",
+  "seat_scan": "Scan to check in or book",
+  "st_seat_none": "No place chosen for this display",
+  "st_seat_other": "This board is not a seat display in Deskilo: choose Seat display under Devices"
 }

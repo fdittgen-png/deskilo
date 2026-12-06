@@ -231,6 +231,7 @@ class _WordingScreenState extends ConsumerState<WordingScreen> {
                   _TermTile(
                     termKey: key,
                     product: _shown(defaults, key),
+                    fromKind: Lexicon.kindWord(defaults, key) != null,
                     word: mine[key] as String?,
                     l10n: l10n,
                     onSave: (text) => _write(locale, key, text),
@@ -281,6 +282,7 @@ class _TermTile extends StatelessWidget {
   const _TermTile({
     required this.termKey,
     required this.product,
+    required this.fromKind,
     required this.word,
     required this.l10n,
     required this.onSave,
@@ -289,6 +291,10 @@ class _TermTile extends StatelessWidget {
 
   final String termKey;
   final String product;
+
+  /// Whether [product] is the business kind's word rather than the
+  /// product's own (#3641).
+  final bool fromKind;
   /// The workspace's own word, or null when it uses the
   /// product's. NOT named `override`: that is the annotation.
   final String? word;
@@ -304,7 +310,10 @@ class _TermTile extends StatelessWidget {
       contentPadding: EdgeInsets.zero,
       title: Text(renamed ? word! : product),
       subtitle: Text(
-        l10n.labelWithValue(l10n.wordingDefaultLabel, product),
+        l10n.labelWithValue(
+          fromKind ? l10n.wordingKindDefaultLabel : l10n.wordingDefaultLabel,
+          product,
+        ),
         style: Theme.of(context).textTheme.bodySmall,
       ),
       trailing: renamed

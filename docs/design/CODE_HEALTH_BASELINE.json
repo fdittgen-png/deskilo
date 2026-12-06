@@ -11,7 +11,7 @@
 
       "lib/core/backend/secondary_federation.dart": 528,
 
-      "lib/core/demo/data/demo_till.dart": 793,
+      "lib/core/demo/data/demo_till.dart": 794,
 
       "lib/core/demo/data/demo_till_drawer.dart": 547,
 
@@ -29,7 +29,7 @@
 
       "lib/core/instance/mcp_readiness_checks.dart": 554,
 
-      "lib/core/mcp/mcp_operations.dart": 574,
+      "lib/core/mcp/mcp_operations.dart": 607,
 
       "lib/core/ui/canvas_controls.dart": 504,
 
@@ -86,7 +86,7 @@
 
       "lib/features/workspace/domain/template_capabilities.dart": 588,
 
-      "lib/features/workspace/domain/workspace_feature.dart": 575,
+      "lib/features/workspace/domain/workspace_feature.dart": 576,
 
       "lib/features/workspace/presentation/member_admin_actions.dart": 697,
 

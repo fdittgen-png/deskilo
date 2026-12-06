@@ -1,0 +1,161 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #3636 (studio S7) -- the planner's draft: the changes to the timetable a business plans for a week, kept apart from the
+// timetable until they are published together (1092). A change is an entry made or changed (its whole shape, as the
+// timetable's form writes it), or one date of an entry moved, restaffed or cancelled; each is planned on the revision of
+// its entry. Drag, form and keys all make one of these; the server applies them in order, all or none.
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show clockFromMinutes, isoDay;
+import 'package:meta/meta.dart';
+
+import 'session_timetable.dart';
+
+/// What becomes of one date of an entry.
+@immutable
+sealed class DateChange {
+  const DateChange();
+
+  /// What the server's command reads (session_exception_save's p_change).
+  Map<String, Object?> toPayload();
+}
+
+/// The date has no session.
+final class DateCancelled extends DateChange {
+  const DateCancelled();
+
+  @override
+  Map<String, Object?> toPayload() => const {'kind': 'cancelled'};
+}
+
+/// The date's session runs on [date] at [startMinute], with another practitioner or room when given.
+final class DateMoved extends DateChange {
+  const DateMoved({required this.date, required this.startMinute, this.practitionerId, this.roomId});
+
+  final DateTime date;
+  final int startMinute;
+  final String? practitionerId;
+  final String? roomId;
+
+  @override
+  Map<String, Object?> toPayload() => {
+    'kind': 'moved',
+    'moved_to_date': isoDay(date),
+    'moved_to_time': clockFromMinutes(startMinute),
+    'practitioner_id': practitionerId,
+    'room_id': roomId,
+  };
+}
+
+/// The date's session keeps its time, with another practitioner or room.
+final class DateRestaffed extends DateChange {
+  const DateRestaffed({this.practitionerId, this.roomId}) : assert(practitionerId != null || roomId != null, 'a restaffed date names who or where');
+
+  final String? practitionerId;
+  final String? roomId;
+
+  @override
+  Map<String, Object?> toPayload() => {'kind': 'restaffed', 'practitioner_id': practitionerId, 'room_id': roomId};
+}
+
+/// One change of a draft.
+@immutable
+sealed class PlanChange {
+  const PlanChange();
+
+  /// The entry it changes; null for a new one.
+  String? get entryId;
+
+  /// What the server's draft holds (one element of session_change_sets.items).
+  Map<String, Object?> toItem();
+}
+
+/// An entry made ([entryId] null) or changed whole from [expectedRevision].
+final class EntryPlanned extends PlanChange {
+  const EntryPlanned(this.entry, {this.entryId, this.expectedRevision})
+    : assert((entryId == null) == (expectedRevision == null), 'a changed entry names the revision it was read at');
+
+  final TimetableEntryDraft entry;
+  @override
+  final String? entryId;
+  final int? expectedRevision;
+
+  @override
+  Map<String, Object?> toItem() => {
+    'kind': 'entry',
+    'entry_id': entryId,
+    'expected_revision': expectedRevision,
+    'entry': entry.toPayload(),
+  };
+}
+
+/// One date of an entry changed ([change]) or given back to the entry ([change] null), from [expectedRevision].
+final class DatePlanned extends PlanChange {
+  const DatePlanned({
+    required this.entryId,
+    required this.expectedRevision,
+    required this.recurrenceDate,
+    required this.change,
+  });
+
+  @override
+  final String entryId;
+  final int expectedRevision;
+  final DateTime recurrenceDate;
+  final DateChange? change;
+
+  @override
+  Map<String, Object?> toItem() => {
+    'kind': 'exception',
+    'entry_id': entryId,
+    'expected_revision': expectedRevision,
+    'recurrence_date': isoDay(recurrenceDate),
+    'change': change?.toPayload(),
+  };
+}
+
+/// A business's draft: its changes in the order they are applied, at the revision read.
+@immutable
+class SessionChangeSet {
+  const SessionChangeSet({required this.id, required this.revision, this.changes = const []});
+
+  final String id;
+  final int revision;
+  final List<PlanChange> changes;
+}
+
+/// What a publication refused: the refusal's own code and detail, the change it names (from 0), and the day a clash
+/// falls on.
+@immutable
+class PublishRefusal {
+  const PublishRefusal({this.code, this.details, this.position, this.day});
+
+  /// Reads the server's hint: `item:<n>` (from 1), then the refusal's own hint (a day).
+  factory PublishRefusal.of({String? code, String? details, String? hint}) {
+    final match = RegExp(r'^item:(\d+)\s*(.*)$').firstMatch(hint ?? '');
+    return PublishRefusal(
+      code: code,
+      details: details,
+      position: match == null ? null : int.parse(match.group(1)!) - 1,
+      day: switch (match?.group(2)) {
+        final d? when d.isNotEmpty => d,
+        _ => match == null ? hint : null,
+      },
+    );
+  }
+
+  final String? code;
+  final String? details;
+  final int? position;
+  final String? day;
+}
+
+/// Where a business's drafts are kept and published.
+abstract interface class SessionChangeSetPort {
+  /// The business's open draft, the latest; null when it has none.
+  Future<SessionChangeSet?> draft(String workspaceId);
+
+  /// [changes] saved whole as a new draft ([id] null) or over [revision].
+  Future<SessionChangeSet> save(String workspaceId, List<PlanChange> changes, {String? id, int? revision});
+
+  /// The draft applied, once per [requestId]; the number of changes applied.
+  Future<int> publish(String workspaceId, {required String id, required int revision, required String requestId});
+}

@@ -87,6 +87,11 @@ const _reviewed = {
   // after 1055) and adds only the amount asked of a weighed item read into the quantity. pgTAP 661, 659, 657 and 656
   // green on dev with 1055 and 1057, rolled back.
   'counter_line_prices@1057',
+  // #4681/1096 restates counter_line_prices from the LIVE dev body (pg_get_functiondef at schema 1092, the snapshot's 1057
+  // text) and changes only the item's list price to its price of the day (item_promo_price, else price_cents) in the list
+  // price, the weighed amount and the discount. pgTAP 696 and every counter suite that prices a line (520-532, 553-582,
+  // 659, 661, 690) green on dev with it, rolled back.
+  'counter_line_prices@1096',
   // #4583/1058 restates counter_receipt_draft_v1 from 1055's text (itself the LIVE dev body at schema 1053 with the
   // receipt named to the transaction) and adds only the customer's note: read, refused when longer than 500 characters or
   // holding a control character, kept on the receipt and answered back. pgTAP 660 green on dev with it, rolled back

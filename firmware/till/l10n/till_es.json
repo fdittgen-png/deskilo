@@ -88,5 +88,13 @@
   "title_tag": "Precio",
   "st_tag_none": "Ningún artículo elegido para esta etiqueta",
   "st_tag_stale": "Sin actualizar desde hace %d min",
-  "st_tag_till": "Este terminal es una caja en Deskilo: elija Etiqueta de precio en Dispositivos"
+  "st_tag_till": "Este terminal es una caja en Deskilo: elija Etiqueta de precio en Dispositivos",
+  "seat_free": "Libre",
+  "seat_taken": "Ocupado",
+  "seat_range": "%s - %s",
+  "seat_next": "Después: %s - %s",
+  "seat_no_next": "Nada más reservado hoy",
+  "seat_scan": "Escanee para llegar o reservar",
+  "st_seat_none": "Ningún puesto elegido para esta pantalla",
+  "st_seat_other": "Este terminal no es una pantalla de puesto en Deskilo: elija Pantalla de puesto en Dispositivos"
 }

@@ -19,6 +19,7 @@ import '../../features/money/presentation/till_drawer/till_drawer_screen.dart';
 import '../../features/money/presentation/till_drawer/till_journal_screen.dart';
 import '../../features/money/presentation/till_layout/till_layout_screen.dart';
 import '../../features/money/presentation/till_screen.dart';
+import '../../features/money/providers/business_day_provider.dart';
 import '../../features/money/providers/money_providers.dart' show servicesProvider, vatRatesProvider;
 import '../../features/money/providers/till_drawer_providers.dart' show tillCategoriesProvider;
 import '../../features/money/providers/till_providers.dart' show tillStockProvider;
@@ -41,7 +42,10 @@ class TillRoute extends ConsumerWidget {
     final workspaceId = workspace?.id;
     // the price of each item, gross: what the till falls back on when it sells offline (the server prices every online sale)
     final services = ref.watch(servicesProvider).value ?? const <ServiceItem>[]; // empty-ok: the prices only feed the offline fallback, the server prices every online sale
-    final prices = {for (final s in services) s.id: s.priceCents};
+    // #4681 -- at its price of the business's day: a promotion while it runs, as the server prices it online
+    final day = ref.watch(businessDayProvider);
+    final promotions = ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.promotions);
+    final prices = {for (final s in services) s.id: s.priceOn(day, promotionsOn: promotions)};
     // #4373 -- the VAT rate in each price, as an offline receipt states it; an item whose rate is not read prints no split
     final rates = {for (final r in [...?ref.watch(vatRatesProvider).value]) r.id: r.percent}; // empty-ok: the rates only feed the offline receipt's VAT split
     final vat = {for (final s in services) if (rates[s.vatRateId] case final p?) s.id: _percentText(p)};

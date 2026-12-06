@@ -513,6 +513,7 @@ static void price_tag(void) {
     snprintf(s.tag.name, sizeof s.tag.name, "Espresso");
     snprintf(s.tag.currency, sizeof s.tag.currency, "EUR");
     s.tag.price_minor = 250;
+    s.tag.regular_minor = -1;
     ui_refresh(&s); pump(50);
     lv_obj_update_layout(scr);
     lv_obj_t *name = find(scr, "Espresso"), *price = find_prefix(scr, "2.50");
@@ -534,6 +535,65 @@ static void price_tag(void) {
     snprintf(s.status, sizeof s.status, T(S_ST_TAG_STALE), 4);
     ui_refresh(&s); pump(50);
     CHECK(find(scr, "Espresso") && find(scr, "Not updated for 4 min"), "a failed read keeps the price and says for how long");
+    // #4681 a promotion: its price large, the regular price above it, struck through, both inside the glass
+    s.tag_stale_min = -1;
+    s.status[0] = 0;
+    s.tag.price_minor = 200;
+    s.tag.regular_minor = 250;
+    ui_refresh(&s); pump(50);
+    lv_obj_update_layout(scr);
+    lv_obj_t *promo = find_prefix(scr, "2.00"), *regular = find_prefix(scr, "2.50");
+    if (!promo) promo = find_prefix(scr, "EUR 2.00");
+    CHECK(promo != NULL && regular != NULL, "a promotion shows its price and the regular price");
+    if (promo && regular) {
+        lv_area_t a, b;
+        lv_obj_get_coords(regular, &a);
+        lv_obj_get_coords(promo, &b);
+        CHECK(a.y2 <= b.y1 && a.x1 >= 0 && a.x2 <= 170, "the regular price stands above the promotion's, inside the glass");
+        CHECK(lv_obj_get_style_text_decor(regular, 0) & LV_TEXT_DECOR_STRIKETHROUGH, "the regular price is struck through");
+    }
+    s.tag.regular_minor = -1;
+    ui_refresh(&s); pump(50);
+    CHECK(!find_prefix(scr, "2.50"), "the promotion over, the regular price is gone");
+}
+
+
+// #4473 -- the seat display on the same glass: a free place, its code; a taken one with its time and the next booking;
+// a place not read shows no state, never "Free".
+static void seat_display(void) {
+    s_lang = "seat";
+    strings_set_lang("en");
+    lv_obj_t *scr = lv_obj_create(NULL);
+    lv_scr_load(scr);
+    ui_build_seat();
+    static shared_t s;
+    memset(&s, 0, sizeof s);
+    s.link = LINK_SELLING;
+    s.seat_stale_min = -1;
+    ui_refresh(&s); pump(50);
+    CHECK(!find(scr, T(S_SEAT_FREE)) && !find(scr, T(S_SEAT_TAKEN)), "a place not read shows no state, never Free");
+    s.has_seat = true;
+    snprintf(s.seat.name, sizeof s.seat.name, "Window seat");
+    snprintf(s.seat.kind, sizeof s.seat.kind, "seat");
+    snprintf(s.seat.id, sizeof s.seat.id, "11111111-1111-4111-8111-111111111111");
+    snprintf(s.seat.ws, sizeof s.seat.ws, "22222222-2222-4222-8222-222222222222");
+    ui_refresh(&s); pump(50);
+    CHECK(find(scr, "Window seat") && find(scr, T(S_SEAT_FREE)) && find(scr, T(S_SEAT_NO_NEXT)), "a free place: its name, Free, nothing else today");
+    CHECK(!strcmp(ui_seat_code(), "deskilo://space?ws=22222222-2222-4222-8222-222222222222&kind=seat&id=11111111-1111-4111-8111-111111111111"),
+          "its QR is the place's space code, as the printed labels carry it");
+    s.seat.taken = true;
+    snprintf(s.seat.now_from, 6, "09:00"); snprintf(s.seat.now_to, 6, "12:30");
+    s.seat.has_next = true;
+    snprintf(s.seat.next_from, 6, "14:00"); snprintf(s.seat.next_to, 6, "15:00");
+    ui_refresh(&s); pump(50);
+    CHECK(find(scr, T(S_SEAT_TAKEN)) && find(scr, "09:00 - 12:30") && find(scr, "Next: 14:00 - 15:00"), "taken: its time and the next booking");
+    lv_obj_update_layout(scr);
+    lv_obj_t *qr = find_qr(scr);
+    if (qr) {
+        lv_area_t a;
+        lv_obj_get_coords(qr, &a);
+        CHECK(a.x1 >= 0 && a.x2 <= 170 && a.y2 <= 320, "the code fits on the 170 x 320 glass");
+    } else CHECK(false, "the code is shown");
 }
 
 
@@ -554,6 +614,7 @@ int main(void) {
     portrait_pairing();
     large_glass_till();
     price_tag();
+    seat_display();
     printf("%d passed, %d failed\n", passed, failed);
     return failed ? 1 : 0;
 }

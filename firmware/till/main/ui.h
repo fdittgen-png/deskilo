@@ -22,6 +22,8 @@ void ui_build_not_set_up(void);
 void ui_build_till(void);
 void ui_build_roll(void);
 void ui_build_tag(void);   // #4472
+void ui_build_seat(void);   // #4473
+const char *ui_seat_code(void);   // #4473
 // Shows [state]: the keys, the basket, the roll, the payment's phase and the cash count.
 void ui_refresh(const shared_t *state);
 // The touch calibration: four crosses, touched one after the other; the result goes to the port's save_cal.

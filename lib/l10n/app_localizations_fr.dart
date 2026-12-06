@@ -9701,6 +9701,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ce terminal garde un paiement non réglé : il est relié à une autre caisse une fois ce paiement réglé.';
 
   @override
+  String get devicePairingPlaceRefused =>
+      'Cette place n’est pas sur le plan de cette entreprise.';
+
+  @override
   String get devicePairingPreview => 'Aperçu sur le terminal';
 
   @override
@@ -9766,7 +9770,17 @@ class AppLocalizationsFr extends AppLocalizations {
       'Choisissez l’article que l’étiquette affiche';
 
   @override
+  String get devicePairingPurposePlace => 'Place affichée';
+
+  @override
+  String get devicePairingPurposePlaceRequired =>
+      'Choisissez la place que l’afficheur montre';
+
+  @override
   String get devicePairingPurposePriceTag => 'Étiquette de prix';
+
+  @override
+  String get devicePairingPurposeSeat => 'Afficheur de place';
 
   @override
   String get devicePairingRefusedAlphabet =>
@@ -9807,6 +9821,15 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get devicePairingScanToConnect =>
       'Pour relier cet appareil, scannez son code QR.';
+
+  @override
+  String get devicePairingSeatNoPlace =>
+      'Afficheur de place : aucune place choisie';
+
+  @override
+  String devicePairingSeatOf(String place) {
+    return 'Afficheur de place : $place';
+  }
 
   @override
   String get devicePairingStatusPaired => 'Connecté';
@@ -14125,6 +14148,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get featurePrivacyRecordsTitle => 'Registres de confidentialité';
+
+  @override
+  String get featurePromotionsDesc =>
+      'Un article peut porter un prix promotionnel avec une date de début et de fin. Tant que la date de l’entreprise est entre les deux, la caisse, une ligne de devis ou de facture et l’étiquette de prix prennent le prix promotionnel ; un ticket ou une facture garde le prix facturé.';
+
+  @override
+  String get featurePromotionsTitle => 'Prix promotionnels';
 
   @override
   String get featurePublicHolidaysDesc =>
@@ -23737,8 +23767,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get mcpOpAvailability => 'Voir les places libres';
 
   @override
+  String get mcpOpBookSession =>
+      'Réserver un cours ou un rendez-vous pour vous';
+
+  @override
   String get mcpOpCancelReservation =>
       'Annuler vos réservations qui n\'ont pas commencé';
+
+  @override
+  String get mcpOpCancelSessionBooking =>
+      'Annuler votre réservation d\'un cours ou d\'un rendez-vous';
 
   @override
   String get mcpOpCancelTermChange =>
@@ -23772,6 +23810,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get mcpOpListMyFavorites => 'Vos lieux favoris';
 
   @override
+  String get mcpOpListSessions => 'Voir les cours et les rendez-vous';
+
+  @override
   String get mcpOpListTermChanges =>
       'Lire les changements planifiés d\'un membre';
 
@@ -23793,6 +23834,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get mcpOpMyReservations => 'Voir vos réservations';
+
+  @override
+  String get mcpOpMySessionBookings =>
+      'Voir vos réservations de cours et de rendez-vous';
+
+  @override
+  String get mcpOpMySessionHoldings => 'Voir vos carnets et abonnements';
 
   @override
   String get mcpOpMyStatement => 'Voir votre relevé de compte';
@@ -32014,6 +32062,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Votre session a expiré. Reconnectez-vous, puis réessayez.';
 
   @override
+  String get refusalSessionAlreadyCopied =>
+      'Ce cours a déjà été copié sur ce jour.';
+
+  @override
   String get refusalSessionAppointmentCapacity =>
       'Un rendez-vous est pour une seule personne.';
 
@@ -35166,6 +35218,28 @@ class AppLocalizationsFr extends AppLocalizations {
   String get serviceOutOfStock => 'Épuisé';
 
   @override
+  String get servicePromoClear => 'Sans promotion';
+
+  @override
+  String servicePromoLine(String price) {
+    return 'Promotion : $price';
+  }
+
+  @override
+  String get servicePromoPrice => 'Prix promotionnel';
+
+  @override
+  String get servicePromoPriceBelow =>
+      'Un prix promotionnel est supérieur à zéro et inférieur au prix normal.';
+
+  @override
+  String get servicePromoSection => 'Offre promotionnelle';
+
+  @override
+  String get servicePromoUntilBeforeFrom =>
+      'La fin tombe le jour du début ou après.';
+
+  @override
   String serviceStockCount(int count) {
     return '$count en stock';
   }
@@ -35546,14 +35620,140 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sessionNameRequired => 'Donnez-lui un nom.';
 
   @override
+  String get sessionPlannerAddToDraft => 'Ajouter au brouillon';
+
+  @override
+  String get sessionPlannerBackToDraft => 'Retour au brouillon';
+
+  @override
+  String get sessionPlannerCancelDate => 'Annuler cette date';
+
+  @override
   String get sessionPlannerCancelled => 'Annulée';
+
+  @override
+  String sessionPlannerChangeCancelled(String service, String date) {
+    return '$service du $date : annulé';
+  }
+
+  @override
+  String sessionPlannerChangeCopied(String service, String date, String time) {
+    return 'Copié : $service, $date $time';
+  }
+
+  @override
+  String sessionPlannerChangeEntry(String service, String day, String time) {
+    return 'Modifié : $service, $day $time';
+  }
+
+  @override
+  String sessionPlannerChangeMoved(
+    String service,
+    String date,
+    String day,
+    String time,
+  ) {
+    return '$service du $date : au $day $time';
+  }
+
+  @override
+  String sessionPlannerChangeNew(String service, String day, String time) {
+    return 'Nouveau : $service, $day $time';
+  }
+
+  @override
+  String sessionPlannerChangeRestaffed(String service, String date) {
+    return '$service du $date : une autre salle ou un autre intervenant';
+  }
+
+  @override
+  String sessionPlannerChangeRestored(String service, String date) {
+    return '$service du $date : comme au planning';
+  }
+
+  @override
+  String sessionPlannerConflictChange(String position, String what) {
+    return 'Modification $position : $what';
+  }
+
+  @override
+  String get sessionPlannerConflictNothing =>
+      'Rien du brouillon n\'a été appliqué ; il est conservé tel quel.';
+
+  @override
+  String get sessionPlannerConflictTitle => 'Le brouillon n\'a pas été publié';
+
+  @override
+  String sessionPlannerCopied(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cours copiés dans le brouillon',
+      one: '$count cours copié dans le brouillon',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionPlannerCopyWeek => 'Copier la semaine dernière';
+
+  @override
+  String get sessionPlannerDiscard => 'Abandonner le brouillon';
+
+  @override
+  String sessionPlannerDraftCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count modifications à publier',
+      one: '$count modification à publier',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionPlannerDraftEmpty =>
+      'Rien de prévu pour l’instant. Cliquez sur un créneau libre, déplacez un cours ou appuyez sur N.';
 
   @override
   String get sessionPlannerEmpty =>
       'Aucune salle ni aucun intervenant pour planifier pour l\'instant.';
 
   @override
+  String get sessionPlannerNew => 'Nouveau cours';
+
+  @override
+  String get sessionPlannerNothingToCopy =>
+      'La semaine dernière n\'a aucun cours que son planning ne ramène déjà.';
+
+  @override
   String get sessionPlannerOnline => 'En ligne';
+
+  @override
+  String get sessionPlannerPublish => 'Publier';
+
+  @override
+  String get sessionPlannerPublishLost =>
+      'Aucune réponse n\'est revenue. Publiez à nouveau : rien n\'est appliqué deux fois.';
+
+  @override
+  String sessionPlannerPublished(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count modifications publiées',
+      one: '$count modification publiée',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionPlannerRemoveChange => 'Retirer cette modification';
+
+  @override
+  String sessionPlannerSessionTitle(String service, String date) {
+    return '$service le $date';
+  }
 
   @override
   String get sessionPlannerTitle => 'Planning de la semaine';
@@ -49779,6 +49979,9 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get wordingIntro =>
       'Renommez un petit ensemble approuvé de mots du produit. Tout le reste conserve les mots du produit, et un terme que vous n\'avez pas renommé s\'affiche exactement comme avant.';
+
+  @override
+  String get wordingKindDefaultLabel => 'Mot de votre genre d’activité';
 
   @override
   String get wordingLocale => 'Langue';

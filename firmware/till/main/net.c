@@ -340,8 +340,47 @@ int api_tag(tag_item_t *out, char *why_reason, int reason_cap) {
             utf8_copy(out->name, sizeof out->name, nm->valuestring);
             snprintf(out->currency, sizeof out->currency, "%s", cur->valuestring);
             out->price_minor = price;
+            // #4681 the regular price beside a promotion; an answer without one, or above nothing, is no promotion
+            int64_t regular;
+            out->regular_minor = pay_minor_from_json(cJSON_GetObjectItem(it, "regular_minor"), &regular) && regular > price ? regular : -1;
             got = 1;
         } else snprintf(why_reason, reason_cap, "unreadable");
+    } else if (st < 0) snprintf(why_reason, reason_cap, "uncertain");
+    else reason_of_answer(why_reason, reason_cap);
+    cJSON_Delete(j);
+    return got;
+}
+
+// a time of the answer ("HH:MM") into [out]; false when it is not one
+static bool hhmm(char out[6], const cJSON *v) {
+    if (!cJSON_IsString(v) || strlen(v->valuestring) != 5 || v->valuestring[2] != ':') return false;
+    memcpy(out, v->valuestring, 6);
+    return true;
+}
+
+int api_seat(seat_state_t *out, char *why_reason, int reason_cap) {
+    cJSON *b = cJSON_CreateObject();
+    put_str(b, "action", "seat.read");
+    if (!add_proof(b)) { cJSON_Delete(b); snprintf(why_reason, reason_cap, "no identity"); return -1; }
+    int st = edge(b);
+    cJSON *j = cJSON_Parse(s_resp);
+    int got = -1;
+    if (st == 200 && cJSON_IsTrue(j ? cJSON_GetObjectItem(j, "ok") : NULL)) {
+        const cJSON *p = cJSON_GetObjectItem(j, "place"), *now = cJSON_GetObjectItem(j, "now"), *next = cJSON_GetObjectItem(j, "next");
+        if (!cJSON_IsObject(p)) got = 0;
+        else {
+            seat_state_t s;
+            memset(&s, 0, sizeof s);
+            copy(s.name, sizeof s.name, cJSON_GetObjectItem(p, "name"));
+            copy(s.kind, sizeof s.kind, cJSON_GetObjectItem(p, "kind"));
+            copy(s.id, sizeof s.id, cJSON_GetObjectItem(p, "id"));
+            copy(s.ws, sizeof s.ws, cJSON_GetObjectItem(p, "workspace_id"));
+            s.taken = cJSON_IsObject(now) && hhmm(s.now_from, cJSON_GetObjectItem(now, "from")) && hhmm(s.now_to, cJSON_GetObjectItem(now, "to"));
+            s.has_next = cJSON_IsObject(next) && hhmm(s.next_from, cJSON_GetObjectItem(next, "from")) && hhmm(s.next_to, cJSON_GetObjectItem(next, "to"));
+            // a booking the board cannot read is no free place: an unreadable "now" is no answer
+            if (s.id[0] && s.ws[0] && (cJSON_IsNull(now) || s.taken)) { *out = s; got = 1; }
+            else snprintf(why_reason, reason_cap, "unreadable");
+        }
     } else if (st < 0) snprintf(why_reason, reason_cap, "uncertain");
     else reason_of_answer(why_reason, reason_cap);
     cJSON_Delete(j);

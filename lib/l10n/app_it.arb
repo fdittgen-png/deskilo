@@ -5690,6 +5690,7 @@
   "devicePairingNotWaiting": "Questo dispositivo non è più in attesa di approvazione.",
   "devicePairingPendingPayment": "Tiene un pagamento non risolto: {amount}, scontrino {receipt}, dal {since}",
   "devicePairingPendingRefused": "Questo terminale tiene un pagamento non risolto: si collega a un'altra cassa una volta risolto quel pagamento.",
+  "devicePairingPlaceRefused": "Questo posto non è nella pianta di questa attività.",
   "devicePairingPreview": "Anteprima sul terminale",
   "devicePairingPreviewAppOnly": "In grigio sul terminale, solo alla cassa dell'app: {keys}",
   "devicePairingPreviewGone": "{count, plural, one{{count} tasto vende un articolo non più in vendita: in grigio} other{{count} tasti vendono articoli non più in vendita: in grigio}}",
@@ -5702,7 +5703,10 @@
   "devicePairingPurpose": "Uso",
   "devicePairingPurposeItem": "Articolo mostrato",
   "devicePairingPurposeItemRequired": "Scegli l’articolo che il cartellino mostra",
+  "devicePairingPurposePlace": "Posto mostrato",
+  "devicePairingPurposePlaceRequired": "Scegli il posto che il display mostra",
   "devicePairingPurposePriceTag": "Cartellino prezzo",
+  "devicePairingPurposeSeat": "Display del posto",
   "devicePairingRefusedAlphabet": "Il codice di un terminale non contiene mai 0, O, 1, I o L, né altri segni: verifichi il carattere sul terminale.",
   "devicePairingRefusedCheck": "Nessun terminale mostra questo codice: un carattere è errato o due sono invertiti. Lo confronti con il terminale.",
   "devicePairingRefusedLength": "Il codice di un terminale ha 10 caratteri, come XXXXX-XXXXX.",
@@ -5712,6 +5716,8 @@
   "devicePairingRevokePendingBody": "Questo terminale tiene un pagamento non risolto: {amount}, scontrino {receipt}, dal {since}. Una volta rimosso, non chiede più a Deskilo: controlli quello scontrino alla cassa. Rimuoverlo comunque?",
   "devicePairingScanHint": "Avvicini il codice QR del terminale alla fotocamera. Per mostrarlo, tenga premuto il pulsante BOOT del terminale per 3 secondi.",
   "devicePairingScanToConnect": "Per collegare questo dispositivo, scansioni il suo codice QR.",
+  "devicePairingSeatNoPlace": "Display del posto: nessun posto scelto",
+  "devicePairingSeatOf": "Display del posto: {place}",
   "devicePairingStatusPaired": "Collegato",
   "devicePairingStatusPending": "In attesa della Sua approvazione",
   "devicePairingSubtitle": "Terminali di cassa: collegarne uno tramite il codice QR o il codice",
@@ -8438,6 +8444,14 @@
   "featurePrivacyRecordsTitle": "Registri della privacy",
   "@featurePrivacyRecordsTitle": {
     "description": "#4534 privacy records: featurePrivacyRecordsTitle"
+  },
+  "featurePromotionsDesc": "Un articolo può avere un prezzo promozionale con una data di inizio e di fine. Finché la data dell’attività è compresa tra le due, la cassa, una riga di preventivo o di fattura e l’etichetta del prezzo applicano il prezzo promozionale; uno scontrino o una fattura mantiene il prezzo addebitato.",
+  "@featurePromotionsDesc": {
+    "description": "#4681 promotional prices: featurePromotionsDesc"
+  },
+  "featurePromotionsTitle": "Prezzi promozionali",
+  "@featurePromotionsTitle": {
+    "description": "#4681 promotional prices: featurePromotionsTitle"
   },
   "featurePublicHolidaysDesc": "Il proprietario sceglie un anno, vede i giorni festivi che diventerebbero giorni di chiusura e conferma. Rilanciare un anno non aggiunge nulla, e un mese già fatturato viene saltato e nominato: generare i festivi non cambia mai una fattura già emessa.",
   "@featurePublicHolidaysDesc": {
@@ -14093,7 +14107,9 @@
   "mcpNextSignInGoogle": "Gli assistenti usano il suo accesso Google. Acceda con Google per continuare.",
   "mcpNextUnavailable": "Il server non ha potuto rispondere. Non si presume nulla; riprovi più tardi.",
   "mcpOpAvailability": "Vedere i posti liberi",
+  "mcpOpBookSession": "Prenotare un corso o un appuntamento per lei",
   "mcpOpCancelReservation": "Annullare le sue prenotazioni non ancora iniziate",
+  "mcpOpCancelSessionBooking": "Annullare la sua prenotazione di un corso o di un appuntamento",
   "mcpOpCancelTermChange": "Annullare una modifica non ancora applicata",
   "mcpOpCapabilities": "Vedere cosa può fare lì",
   "mcpOpCheckIn": "Registrare il suo arrivo",
@@ -14104,6 +14120,7 @@
   "mcpOpInvoiceIssue": "Emettere una fattura",
   "mcpOpInvoiceVoid": "Annullare una fattura",
   "mcpOpListMyFavorites": "I suoi posti preferiti",
+  "mcpOpListSessions": "Vedere i corsi e gli appuntamenti",
   "mcpOpListTermChanges": "Leggere le modifiche programmate di un membro",
   "mcpOpListWorkspaces": "Vedere quali spazi può usare",
   "mcpOpMemberStatement": "Vedere l'estratto conto di un membro",
@@ -14111,6 +14128,8 @@
   "mcpOpMembershipPlan": "Offrire un nuovo piano di abbonamento",
   "mcpOpMyInvoices": "Vedere le sue fatture",
   "mcpOpMyReservations": "Vedere le sue prenotazioni",
+  "mcpOpMySessionBookings": "Vedere le sue prenotazioni di corsi e appuntamenti",
+  "mcpOpMySessionHoldings": "Vedere i suoi carnet e abbonamenti",
   "mcpOpMyStatement": "Vedere il suo estratto conto",
   "mcpOpPaymentInstructions": "Modificare il conto bancario dello spazio",
   "mcpOpPendingValidations": "Vedere le richieste di convalida in sospeso",
@@ -18337,6 +18356,7 @@
     "description": "#4529 service categories: refusalServiceCategory"
   },
   "refusalSession": "La sua sessione è scaduta. Acceda di nuovo, poi riprovi.",
+  "refusalSessionAlreadyCopied": "Questa lezione è già stata copiata in quel giorno.",
   "refusalSessionAppointmentCapacity": "Un appuntamento è per una sola persona.",
   "refusalSessionAppointmentNotTimetabled": "Un appuntamento non va nell'orario: si prende nel tempo libero del professionista.",
   "refusalSessionBookedChangeWaits": "Le sessioni prenotate restano come sono per ora: spostarle o annullarle arriverà con i messaggi a chi ha prenotato.",
@@ -20868,6 +20888,35 @@
     }
   },
   "serviceOutOfStock": "Esaurito",
+  "servicePromoClear": "Nessuna promozione",
+  "@servicePromoClear": {
+    "description": "#4681 promotional prices: servicePromoClear"
+  },
+  "servicePromoLine": "Promozione: {price}",
+  "@servicePromoLine": {
+    "description": "#4681 promotional prices: servicePromoLine",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "servicePromoPrice": "Prezzo promozionale",
+  "@servicePromoPrice": {
+    "description": "#4681 promotional prices: servicePromoPrice"
+  },
+  "servicePromoPriceBelow": "Un prezzo promozionale è superiore a zero e inferiore al prezzo normale.",
+  "@servicePromoPriceBelow": {
+    "description": "#4681 promotional prices: servicePromoPriceBelow"
+  },
+  "servicePromoSection": "Promozione",
+  "@servicePromoSection": {
+    "description": "#4681 promotional prices: servicePromoSection"
+  },
+  "servicePromoUntilBeforeFrom": "La fine è lo stesso giorno dell’inizio o dopo.",
+  "@servicePromoUntilBeforeFrom": {
+    "description": "#4681 promotional prices: servicePromoUntilBeforeFrom"
+  },
   "serviceStockCount": "{count} in scorta",
   "servicesActive": "Attivo",
   "servicesCategory": "Categoria",
@@ -21144,9 +21193,34 @@
   "sessionHoursWeekday": "Giorno",
   "sessionHoursWeekly": "Orari settimanali",
   "sessionNameRequired": "Dagli un nome.",
+  "sessionPlannerAddToDraft": "Aggiungi alla bozza",
+  "sessionPlannerBackToDraft": "Torna alla bozza",
+  "sessionPlannerCancelDate": "Annulla questa data",
   "sessionPlannerCancelled": "Annullata",
+  "sessionPlannerChangeCancelled": "{service} del {date}: annullato",
+  "sessionPlannerChangeCopied": "Copiata: {service}, {date} {time}",
+  "sessionPlannerChangeEntry": "Modificato: {service}, {day} {time}",
+  "sessionPlannerChangeMoved": "{service} del {date}: a {day} {time}",
+  "sessionPlannerChangeNew": "Nuovo: {service}, {day} {time}",
+  "sessionPlannerChangeRestaffed": "{service} del {date}: un’altra sala o un altro operatore",
+  "sessionPlannerChangeRestored": "{service} del {date}: come da orario",
+  "sessionPlannerConflictChange": "Modifica {position}: {what}",
+  "sessionPlannerConflictNothing": "Nulla della bozza è stato applicato; resta com’era.",
+  "sessionPlannerConflictTitle": "La bozza non è stata pubblicata",
+  "sessionPlannerCopied": "{count, plural, one{{count} lezione copiata nella bozza} other{{count} lezioni copiate nella bozza}}",
+  "sessionPlannerCopyWeek": "Copia la settimana scorsa",
+  "sessionPlannerDiscard": "Scarta la bozza",
+  "sessionPlannerDraftCount": "{count, plural, one{{count} modifica da pubblicare} other{{count} modifiche da pubblicare}}",
+  "sessionPlannerDraftEmpty": "Ancora nulla di pianificato. Clicchi su un orario libero, trascini un corso o prema N.",
   "sessionPlannerEmpty": "Non ci sono ancora sale o professionisti da pianificare.",
+  "sessionPlannerNew": "Nuovo corso",
+  "sessionPlannerNothingToCopy": "La settimana scorsa non ha lezioni che il suo orario non riporti già.",
   "sessionPlannerOnline": "A distanza",
+  "sessionPlannerPublish": "Pubblica",
+  "sessionPlannerPublishLost": "Non è arrivata alcuna risposta. Pubblichi di nuovo: nulla viene applicato due volte.",
+  "sessionPlannerPublished": "{count, plural, one{{count} modifica pubblicata} other{{count} modifiche pubblicate}}",
+  "sessionPlannerRemoveChange": "Togli questa modifica",
+  "sessionPlannerSessionTitle": "{service} il {date}",
   "sessionPlannerTitle": "Pianificazione settimanale",
   "sessionPractitionerAdd": "Aggiungi un professionista",
   "sessionPractitionerEdit": "Modifica il professionista",
@@ -29420,6 +29494,10 @@
   "wordingIntro": "Rinomini un piccolo insieme approvato di parole del prodotto. Tutto il resto mantiene la formulazione del prodotto, e un termine non rinominato appare esattamente come prima.",
   "@wordingIntro": {
     "description": "#1277 the wording editor: what it does"
+  },
+  "wordingKindDefaultLabel": "Parola del suo tipo di attività",
+  "@wordingKindDefaultLabel": {
+    "description": "#3641 the wording editor: the word the business kind gives a term, shown under it in place of the product's"
   },
   "wordingLocale": "Lingua",
   "@wordingLocale": {

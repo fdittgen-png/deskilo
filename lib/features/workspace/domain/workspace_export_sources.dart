@@ -321,6 +321,7 @@ const List<ExportSource> workspaceExportSources = [
     'services',
     headers: {
       'price_cents': 'price',
+      'promo_price_cents': 'promo_price', // #4681
     },
     sheets: ['Service catalog'],
     columns: {
@@ -335,6 +336,8 @@ const List<ExportSource> workspaceExportSources = [
       // #3632 — the booking rules a service sets for itself.
       'session_opens_days', 'session_closes_minutes', 'session_cancel_hours', 'session_late_cost',
       'session_no_show_cost', 'session_max_places', 'session_waiting_list', 'session_promote_until_minutes',
+      // #4681 — its promotional price and its days.
+      'promo_price_cents', 'promo_from', 'promo_until',
       'session_min_participants',
     },
   ),

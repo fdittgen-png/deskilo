@@ -121,7 +121,10 @@ class SupabaseSessionPlan implements SessionPlanReader {
       'session_plan_week',
       () => _client
           .from('sessions')
-          .select('id, service_id, practitioner_id, room_id, starts_at, ends_at, capacity, state, revision, services(name)')
+          .select(
+            'id, service_id, practitioner_id, room_id, starts_at, ends_at, capacity, state, revision, entry_id, '
+            'recurrence_date, services(name)',
+          )
           .eq('workspace_id', workspaceId)
           .neq('state', PlannedSessionState.draft.wire)
           .gte('starts_at', from.toUtc().toIso8601String())
@@ -133,7 +136,8 @@ class SupabaseSessionPlan implements SessionPlanReader {
   }
 }
 
-/// A row of `sessions` (1065) with its service's name (`services(name)`); an unknown state reads as unknown.
+/// A row of `sessions` (1065; its entry and recurrence date, 1074) with its service's name (`services(name)`); an unknown
+/// state reads as unknown.
 @visibleForTesting
 PlannedSession plannedSessionOf(Map<String, Object?> row) {
   final r = JsonReader.of(row, context: 'sessions');
@@ -148,5 +152,10 @@ PlannedSession plannedSessionOf(Map<String, Object?> row) {
     capacity: r.intOrNull('capacity') ?? 0,
     state: PlannedSessionState.of(r.stringOrNull('state')),
     revision: r.intOrNull('revision') ?? 1,
+    entryId: r.stringOrNull('entry_id'),
+    recurrenceDate: switch (r.stringOrNull('recurrence_date')) {
+      final d? => DateTime.parse(d),
+      null => null,
+    },
   );
 }

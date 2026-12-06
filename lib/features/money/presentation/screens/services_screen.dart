@@ -340,6 +340,8 @@ class _ServiceTile extends StatelessWidget {
         [
           currency.formatMinor(service.priceCents),
           if (rate != null) l10n.priceVatIncluded(rate),
+          // #4681 -- its promotion, whatever its dates
+          if (service.promotion.priceCents case final promo?) l10n.servicePromoLine(currency.formatMinor(promo)),
           if (minutes != null) l10n.servicesDurationShort(minutes),
           ?stock,
           if (beyondPublicPage) l10n.servicesNotOnPublicPage,

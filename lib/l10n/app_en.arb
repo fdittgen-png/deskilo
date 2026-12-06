@@ -12733,6 +12733,10 @@
   "@devicePairingPendingRefused": {
     "description": "#4455 Settings › Devices: a till board that keeps a payment it has not settled"
   },
+  "devicePairingPlaceRefused": "This place is not on this business’s plan.",
+  "@devicePairingPlaceRefused": {
+    "description": "#4473 Settings › Devices: a board is the seat display of one place"
+  },
   "devicePairingPreview": "Preview on the board",
   "@devicePairingPreview": {
     "description": "#4455 Settings › Devices: the preview of what a till board draws of its till's published layout"
@@ -12806,9 +12810,21 @@
   "@devicePairingPurposeItemRequired": {
     "description": "#4472 Settings › Devices: a board is a till or the price tag of one item"
   },
+  "devicePairingPurposePlace": "Place shown",
+  "@devicePairingPurposePlace": {
+    "description": "#4473 Settings › Devices: a board is the seat display of one place"
+  },
+  "devicePairingPurposePlaceRequired": "Choose the place the display shows",
+  "@devicePairingPurposePlaceRequired": {
+    "description": "#4473 Settings › Devices: a board is the seat display of one place"
+  },
   "devicePairingPurposePriceTag": "Price tag",
   "@devicePairingPurposePriceTag": {
     "description": "#4472 Settings › Devices: a board is a till or the price tag of one item"
+  },
+  "devicePairingPurposeSeat": "Seat display",
+  "@devicePairingPurposeSeat": {
+    "description": "#4473 Settings › Devices: a board is the seat display of one place"
   },
   "devicePairingRefusedAlphabet": "A board's code never holds 0, O, 1, I or L, nor other signs: check the character on the board.",
   "@devicePairingRefusedAlphabet": {
@@ -12856,6 +12872,19 @@
   "devicePairingScanToConnect": "To connect this board, scan its QR code.",
   "@devicePairingScanToConnect": {
     "description": "#4454 Settings › Devices: the till boards stored, approved and removed, and the code that connects one"
+  },
+  "devicePairingSeatNoPlace": "Seat display: no place chosen",
+  "@devicePairingSeatNoPlace": {
+    "description": "#4473 Settings › Devices: a board is the seat display of one place"
+  },
+  "devicePairingSeatOf": "Seat display: {place}",
+  "@devicePairingSeatOf": {
+    "description": "#4473 Settings › Devices: a board is the seat display of one place",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
   },
   "devicePairingStatusPaired": "Connected",
   "@devicePairingStatusPaired": {
@@ -18452,6 +18481,14 @@
   "featurePrivacyRecordsTitle": "Privacy records",
   "@featurePrivacyRecordsTitle": {
     "description": "#4534 privacy records: featurePrivacyRecordsTitle"
+  },
+  "featurePromotionsDesc": "An item may carry a promotional price with a start and an end date. While the business's own date is within them, the till, a quote or an invoice line and the price tag take the promotional price; a receipt or an invoice keeps the price it charged.",
+  "@featurePromotionsDesc": {
+    "description": "#4681 promotional prices: featurePromotionsDesc"
+  },
+  "featurePromotionsTitle": "Promotional prices",
+  "@featurePromotionsTitle": {
+    "description": "#4681 promotional prices: featurePromotionsTitle"
   },
   "featurePublicHolidaysDesc": "An owner picks a year and sees the public holidays that would become closure days, then confirms. Re-running a year adds nothing, and a month that already carries an invoice is skipped and named — generating holidays never changes a bill that was already issued.",
   "@featurePublicHolidaysDesc": {
@@ -30907,9 +30944,17 @@
   "@mcpOpAvailability": {
     "description": "#2394 generated from contracts/mcp/operations.json (get_availability)"
   },
+  "mcpOpBookSession": "Book a class or an appointment for you",
+  "@mcpOpBookSession": {
+    "description": "#2394 generated from contracts/mcp/operations.json (book_session)"
+  },
   "mcpOpCancelReservation": "Cancel your bookings that have not started",
   "@mcpOpCancelReservation": {
     "description": "#2394 generated from contracts/mcp/operations.json (cancel_reservation)"
+  },
+  "mcpOpCancelSessionBooking": "Cancel your booking of a class or an appointment",
+  "@mcpOpCancelSessionBooking": {
+    "description": "#2394 generated from contracts/mcp/operations.json (cancel_session_booking)"
   },
   "mcpOpCancelTermChange": "Cancel a change not yet applied",
   "@mcpOpCancelTermChange": {
@@ -30951,6 +30996,10 @@
   "@mcpOpListMyFavorites": {
     "description": "#2394 generated from contracts/mcp/operations.json (list_my_favorites)"
   },
+  "mcpOpListSessions": "See the classes and appointments",
+  "@mcpOpListSessions": {
+    "description": "#2394 generated from contracts/mcp/operations.json (list_sessions)"
+  },
   "mcpOpListTermChanges": "Read a member's scheduled changes",
   "@mcpOpListTermChanges": {
     "description": "#2394 generated from contracts/mcp/operations.json (list_member_term_changes)"
@@ -30978,6 +31027,14 @@
   "mcpOpMyReservations": "See your reservations",
   "@mcpOpMyReservations": {
     "description": "#2394 generated from contracts/mcp/operations.json (list_my_reservations)"
+  },
+  "mcpOpMySessionBookings": "See your bookings of classes and appointments",
+  "@mcpOpMySessionBookings": {
+    "description": "#2394 generated from contracts/mcp/operations.json (list_my_session_bookings)"
+  },
+  "mcpOpMySessionHoldings": "See your passes and memberships",
+  "@mcpOpMySessionHoldings": {
+    "description": "#2394 generated from contracts/mcp/operations.json (list_my_session_holdings)"
   },
   "mcpOpMyStatement": "See your account statement",
   "@mcpOpMyStatement": {
@@ -41572,6 +41629,10 @@
   "@refusalSession": {
     "description": "#1305 Shown when the session expired during an action"
   },
+  "refusalSessionAlreadyCopied": "This class was already copied into that day.",
+  "@refusalSessionAlreadyCopied": {
+    "description": "#3636 a refusal of the timetable: a session copied into a day it was already copied into"
+  },
   "refusalSessionAppointmentCapacity": "An appointment is for one person.",
   "@refusalSessionAppointmentCapacity": {
     "description": "#3630 the refusal of the session model (1065): refusalSessionAppointmentCapacity"
@@ -45372,6 +45433,35 @@
   "@serviceOutOfStock": {
     "description": "Shown as a text in services screen (money), and 1 other place."
   },
+  "servicePromoClear": "No promotion",
+  "@servicePromoClear": {
+    "description": "#4681 promotional prices: servicePromoClear"
+  },
+  "servicePromoLine": "Promotion: {price}",
+  "@servicePromoLine": {
+    "description": "#4681 promotional prices: servicePromoLine",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "servicePromoPrice": "Promotional price",
+  "@servicePromoPrice": {
+    "description": "#4681 promotional prices: servicePromoPrice"
+  },
+  "servicePromoPriceBelow": "A promotional price is above zero and below the regular price.",
+  "@servicePromoPriceBelow": {
+    "description": "#4681 promotional prices: servicePromoPriceBelow"
+  },
+  "servicePromoSection": "Promotion",
+  "@servicePromoSection": {
+    "description": "#4681 promotional prices: servicePromoSection"
+  },
+  "servicePromoUntilBeforeFrom": "The end is on or after the start.",
+  "@servicePromoUntilBeforeFrom": {
+    "description": "#4681 promotional prices: servicePromoUntilBeforeFrom"
+  },
   "serviceStockCount": "{count} in stock",
   "@serviceStockCount": {
     "description": "Shown as a text in services screen (money), and 1 other place. Placeholders: {count} (int). The number is not a count: it is a bare figure before a phrase that never changes with the number, so the sentence has no noun to inflect. [not a count: count]",
@@ -45839,17 +45929,219 @@
   "@sessionNameRequired": {
     "description": "#3630 the rooms and practitioners editors: sessionNameRequired"
   },
+  "sessionPlannerAddToDraft": "Add to the draft",
+  "@sessionPlannerAddToDraft": {
+    "description": "#3636 the week planner at the desk: its draft and its publication"
+  },
+  "sessionPlannerBackToDraft": "Back to the draft",
+  "@sessionPlannerBackToDraft": {
+    "description": "#3636 the week planner at the desk: its draft and its publication"
+  },
+  "sessionPlannerCancelDate": "Cancel this date",
+  "@sessionPlannerCancelDate": {
+    "description": "#3636 the week planner at the desk: its draft and its publication"
+  },
   "sessionPlannerCancelled": "Cancelled",
   "@sessionPlannerCancelled": {
     "description": "#3636 the week planner at the desk"
+  },
+  "sessionPlannerChangeCancelled": "{service} of {date}: cancelled",
+  "@sessionPlannerChangeCancelled": {
+    "description": "#3636 the week planner at the desk: its draft and its publication",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionPlannerChangeCopied": "Copied: {service}, {date} {time}",
+  "@sessionPlannerChangeCopied": {
+    "description": "#3636 the week planner at the desk: its draft and its publication",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionPlannerChangeEntry": "Changed: {service}, {day} {time}",
+  "@sessionPlannerChangeEntry": {
+    "description": "#3636 the week planner at the desk: its draft and its publication",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionPlannerChangeMoved": "{service} of {date}: to {day} {time}",
+  "@sessionPlannerChangeMoved": {
+    "description": "#3636 the week planner at the desk: its draft and its publication",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionPlannerChangeNew": "New: {service}, {day} {time}",
+  "@sessionPlannerChangeNew": {
+    "description": "#3636 the week planner at the desk: its draft and its publication",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionPlannerChangeRestaffed": "{service} of {date}: another room or practitioner",
+  "@sessionPlannerChangeRestaffed": {
+    "description": "#3636 the week planner at the desk: its draft and its publication",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionPlannerChangeRestored": "{service} of {date}: as on the timetable",
+  "@sessionPlannerChangeRestored": {
+    "description": "#3636 the week planner at the desk: its draft and its publication",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionPlannerConflictChange": "Change {position}: {what}",
+  "@sessionPlannerConflictChange": {
+    "description": "#3636 the week planner at the desk: its draft and its publication",
+    "placeholders": {
+      "position": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionPlannerConflictNothing": "Nothing of the draft was applied; it is kept as it was.",
+  "@sessionPlannerConflictNothing": {
+    "description": "#3636 the week planner at the desk: its draft and its publication"
+  },
+  "sessionPlannerConflictTitle": "The draft was not published",
+  "@sessionPlannerConflictTitle": {
+    "description": "#3636 the week planner at the desk: its draft and its publication"
+  },
+  "sessionPlannerCopied": "{count, plural, one{{count} class copied into the draft} other{{count} classes copied into the draft}}",
+  "@sessionPlannerCopied": {
+    "description": "#3636 the week planner at the desk: its draft and its publication",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionPlannerCopyWeek": "Copy last week",
+  "@sessionPlannerCopyWeek": {
+    "description": "#3636 the week planner at the desk: its draft and its publication"
+  },
+  "sessionPlannerDiscard": "Discard the draft",
+  "@sessionPlannerDiscard": {
+    "description": "#3636 the week planner at the desk: its draft and its publication"
+  },
+  "sessionPlannerDraftCount": "{count, plural, one{{count} change to publish} other{{count} changes to publish}}",
+  "@sessionPlannerDraftCount": {
+    "description": "#3636 the week planner at the desk: its draft and its publication",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionPlannerDraftEmpty": "Nothing planned yet. Click a free time, drag a class or press N.",
+  "@sessionPlannerDraftEmpty": {
+    "description": "#3636 the week planner at the desk: its draft and its publication"
   },
   "sessionPlannerEmpty": "No rooms or practitioners to plan with yet.",
   "@sessionPlannerEmpty": {
     "description": "#3636 the week planner at the desk"
   },
+  "sessionPlannerNew": "New class",
+  "@sessionPlannerNew": {
+    "description": "#3636 the week planner at the desk: its draft and its publication"
+  },
+  "sessionPlannerNothingToCopy": "Last week holds no class its timetable does not bring back.",
+  "@sessionPlannerNothingToCopy": {
+    "description": "#3636 the week planner at the desk: its draft and its publication"
+  },
   "sessionPlannerOnline": "Online",
   "@sessionPlannerOnline": {
     "description": "#3636 the week planner at the desk"
+  },
+  "sessionPlannerPublish": "Publish",
+  "@sessionPlannerPublish": {
+    "description": "#3636 the week planner at the desk: its draft and its publication"
+  },
+  "sessionPlannerPublishLost": "No answer came back. Publish again: nothing is applied twice.",
+  "@sessionPlannerPublishLost": {
+    "description": "#3636 the week planner at the desk: its draft and its publication"
+  },
+  "sessionPlannerPublished": "{count, plural, one{{count} change published} other{{count} changes published}}",
+  "@sessionPlannerPublished": {
+    "description": "#3636 the week planner at the desk: its draft and its publication",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionPlannerRemoveChange": "Remove this change",
+  "@sessionPlannerRemoveChange": {
+    "description": "#3636 the week planner at the desk: its draft and its publication"
+  },
+  "sessionPlannerSessionTitle": "{service} on {date}",
+  "@sessionPlannerSessionTitle": {
+    "description": "#3636 the week planner at the desk: its draft and its publication",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
   },
   "sessionPlannerTitle": "Week planner",
   "@sessionPlannerTitle": {
@@ -63938,6 +64230,10 @@
   "wordingIntro": "Rename a small, approved set of product words. Everything else keeps the product's own wording, and a term you have not renamed shows exactly as before.",
   "@wordingIntro": {
     "description": "#1277 the wording editor: what it does"
+  },
+  "wordingKindDefaultLabel": "Word of your kind of business",
+  "@wordingKindDefaultLabel": {
+    "description": "#3641 the wording editor: the word the business kind gives a term, shown under it in place of the product's"
   },
   "wordingLocale": "Language",
   "@wordingLocale": {
