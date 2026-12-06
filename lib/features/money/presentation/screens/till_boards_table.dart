@@ -6,11 +6,11 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/devices/device_board.dart';
 import '../../../../core/i18n/app_format.dart';
+import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/empty_state.dart';
 import '../../../../core/ui/kit/records_table.dart';
 import '../../../../l10n/app_localizations.dart';
-import 'till_board_cashier.dart' show boardFormatOf;
 
 class TillBoardsTable extends StatelessWidget {
   const TillBoardsTable({super.key, required this.boards, required this.onOpen});
@@ -93,6 +93,6 @@ String _status(AppLocalizations l10n, TillBoard b) =>
 
 /// When the server last heard from it, at the business's clock (#4688); never a claim that it is online.
 String _contact(BuildContext context, TillBoard b) => switch (b.lastSeen) {
-  final DateTime at => boardFormatOf(context).datesAndTime(DateShape.date, at),
+  final DateTime at => businessClockFormatOf(context).datesAndTime(DateShape.date, at),
   null => context.l10n.devicePairingNoContact,
 };

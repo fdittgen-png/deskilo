@@ -13,6 +13,7 @@ import '../../../../core/devices/device_board.dart';
 import '../../../../core/devices/device_code.dart';
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
+import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/list_detail_route.dart';
 import '../../../../core/scan/qr_scan_widget.dart';
@@ -36,7 +37,6 @@ import '../../../../l10n/app_localizations.dart';
 import '../../domain/till_drawer.dart';
 import '../../providers/till_drawer_providers.dart';
 import '../till_layout/till_board_preview.dart';
-import 'till_board_cashier.dart' show boardFormatOf;
 import 'till_board_list.dart';
 import 'till_boards_table.dart';
 
@@ -439,7 +439,7 @@ class _GivenCode extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
-    final time = boardFormatOf(context).time(given.expiresAt);
+    final time = businessClockFormatOf(context).time(given.expiresAt);
     return Column(
       key: const ValueKey('device-pairing-code-given'),
       crossAxisAlignment: CrossAxisAlignment.start,

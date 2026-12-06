@@ -34,7 +34,7 @@ String tillBoardFailureText(AppLocalizations l10n, Object error) => switch (erro
 };
 
 String _amount(BuildContext context, TillBoardPending p) => appFormatOf(context).exactMinor(p.amountMinor, p.currency);
-String _since(BuildContext context, TillBoardPending p) => boardFormatOf(context).datesAndTime(DateShape.monthDay, p.since);
+String _since(BuildContext context, TillBoardPending p) => businessClockFormatOf(context).datesAndTime(DateShape.monthDay, p.since);
 
 /// #4689 -- one board's record: what it is, its till, what it shows, its fingerprint, firmware and last contact, a payment it
 /// keeps, and what the owner may do with it. Beside the boards' table at the desk, the page itself below.
@@ -116,7 +116,7 @@ class TillBoardRecord extends ConsumerWidget {
             if (board.firmware.isNotEmpty) Text(l10n.devicePairingFirmware(board.firmware), style: theme.textTheme.bodySmall),
             Text(
               switch (board.lastSeen) {
-                final DateTime at => l10n.devicePairingLastContact(boardFormatOf(context).datesAndTime(DateShape.date, at)),
+                final DateTime at => l10n.devicePairingLastContact(businessClockFormatOf(context).datesAndTime(DateShape.date, at)),
                 null => l10n.devicePairingNoContact,
               },
               key: ValueKey('device-board-contact-${board.shortId}'),
