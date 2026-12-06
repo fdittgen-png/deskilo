@@ -11162,12 +11162,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get engagementCancelReason => 'Why it is cancelled';
 
   @override
+  String get engagementCancelReasonMissing => 'Say why it is cancelled.';
+
+  @override
   String engagementCorrectedBy(String number) {
     return 'Corrected by $number';
   }
 
   @override
-  String get engagementDirect => 'Committed directly';
+  String get engagementDescriptionMissing => 'Say what is ordered.';
+
+  @override
+  String get engagementDirect => 'Added directly';
 
   @override
   String get engagementDirectTitle => 'New engagement';
@@ -11207,6 +11213,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get engagementQuantityMissing => 'Give a quantity above zero.';
+
+  @override
   String get engagementRefusedDenied => 'Your role does not allow this.';
 
   @override
@@ -11234,7 +11243,16 @@ class AppLocalizationsEn extends AppLocalizations {
       'That engagement, quote, invoice or customer was not found.';
 
   @override
-  String get engagementSave => 'Commit';
+  String get engagementSaidCancelled => 'The engagement is cancelled.';
+
+  @override
+  String get engagementSaidDone => 'The engagement is done.';
+
+  @override
+  String get engagementSaidStarted => 'The engagement is started.';
+
+  @override
+  String get engagementSave => 'Add the engagement';
 
   @override
   String get engagementStart => 'Start';

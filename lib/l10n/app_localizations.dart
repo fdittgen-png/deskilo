@@ -17739,16 +17739,28 @@ abstract class AppLocalizations {
   /// **'Why it is cancelled'**
   String get engagementCancelReason;
 
+  /// #4638 when an engagement is cancelled without a reason.
+  ///
+  /// In en, this message translates to:
+  /// **'Say why it is cancelled.'**
+  String get engagementCancelReasonMissing;
+
   /// service engagements (#4178)
   ///
   /// In en, this message translates to:
   /// **'Corrected by {number}'**
   String engagementCorrectedBy(String number);
 
+  /// #4638 under the description of a new engagement left empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Say what is ordered.'**
+  String get engagementDescriptionMissing;
+
   /// service engagements (#4178)
   ///
   /// In en, this message translates to:
-  /// **'Committed directly'**
+  /// **'Added directly'**
   String get engagementDirect;
 
   /// service engagements (#4178)
@@ -17811,6 +17823,12 @@ abstract class AppLocalizations {
   /// **'{paid} of {total} paid'**
   String engagementPaidOf(String paid, String total);
 
+  /// #4638 under the quantity of a new engagement that is missing or not above zero.
+  ///
+  /// In en, this message translates to:
+  /// **'Give a quantity above zero.'**
+  String get engagementQuantityMissing;
+
   /// service engagements (#4178)
   ///
   /// In en, this message translates to:
@@ -17853,10 +17871,28 @@ abstract class AppLocalizations {
   /// **'That engagement, quote, invoice or customer was not found.'**
   String get engagementRefusedUnknown;
 
+  /// #4638 said once an engagement was cancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'The engagement is cancelled.'**
+  String get engagementSaidCancelled;
+
+  /// #4638 said once an engagement was finished.
+  ///
+  /// In en, this message translates to:
+  /// **'The engagement is done.'**
+  String get engagementSaidDone;
+
+  /// #4638 said once an engagement was started.
+  ///
+  /// In en, this message translates to:
+  /// **'The engagement is started.'**
+  String get engagementSaidStarted;
+
   /// service engagements (#4178)
   ///
   /// In en, this message translates to:
-  /// **'Commit'**
+  /// **'Add the engagement'**
   String get engagementSave;
 
   /// service engagements (#4178)

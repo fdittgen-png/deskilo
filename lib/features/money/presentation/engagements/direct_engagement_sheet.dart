@@ -21,8 +21,8 @@ import '../../domain/service_fulfilment.dart';
 import '../widgets/line_unit_picker.dart';
 import 'engagement_text.dart';
 
-/// Opens the sheet; true when an engagement was committed.
-Future<bool> showDirectEngagementSheet(
+/// Opens the sheet; the id of the engagement it added, or null when none was.
+Future<String?> showDirectEngagementSheet(
   BuildContext context, {
   required ServiceFulfilmentCommands commands,
   required String workspaceId,
@@ -34,7 +34,7 @@ Future<bool> showDirectEngagementSheet(
   String? customer;
   var unit = '';
   var intent = SameIntent();
-  var committed = false;
+  String? added;
   return showAppFormSheet(
     context,
     AppFormSheet(
@@ -44,9 +44,9 @@ Future<bool> showDirectEngagementSheet(
       onDispose: fields.dispose,
       validate: () => {
         if (customer == null) 'customer': l10n.quoteChooseCustomer,
-        if (fields['description'].text.trim().isEmpty) 'description': l10n.engagementRefusedIncomplete,
+        if (fields['description'].text.trim().isEmpty) 'description': l10n.engagementDescriptionMissing,
         if (exactQuantityFromInput(fields['quantity'].text, locale: locale).value == null)
-          'quantity': l10n.engagementRefusedIncomplete,
+          'quantity': l10n.engagementQuantityMissing,
       },
       onSubmit: () async {
         final quantity = exactQuantityFromInput(fields['quantity'].text, locale: locale).value!;
@@ -62,8 +62,8 @@ Future<bool> showDirectEngagementSheet(
           input: input,
         );
         switch (outcome) {
-          case CommandDone():
-            committed = true;
+          case CommandDone(:final value):
+            added = value.fulfilment.id;
             return null;
           case CommandRefused(refusal: Refusal(cause: final FulfilmentRefusal refusal)):
             intent = SameIntent(); // a refusal wrote nothing: the next try is a new request
@@ -115,5 +115,5 @@ Future<bool> showDirectEngagementSheet(
         ),
       ],
     ),
-  ).then((_) => committed);
+  ).then((_) => added);
 }

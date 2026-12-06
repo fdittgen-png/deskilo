@@ -11271,12 +11271,19 @@ class AppLocalizationsDe extends AppLocalizations {
   String get engagementCancelReason => 'Warum storniert wird';
 
   @override
+  String get engagementCancelReasonMissing =>
+      'Geben Sie an, warum storniert wird.';
+
+  @override
   String engagementCorrectedBy(String number) {
     return 'Korrigiert durch $number';
   }
 
   @override
-  String get engagementDirect => 'Direkt vereinbart';
+  String get engagementDescriptionMissing => 'Geben Sie an, was bestellt ist.';
+
+  @override
+  String get engagementDirect => 'Direkt angelegt';
 
   @override
   String get engagementDirectTitle => 'Neuer Auftrag';
@@ -11316,6 +11323,9 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get engagementQuantityMissing => 'Geben Sie eine Menge über null an.';
+
+  @override
   String get engagementRefusedDenied => 'Ihre Rolle erlaubt das nicht.';
 
   @override
@@ -11343,7 +11353,16 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieser Auftrag, dieses Angebot, diese Rechnung oder dieser Kunde wurde nicht gefunden.';
 
   @override
-  String get engagementSave => 'Vereinbaren';
+  String get engagementSaidCancelled => 'Der Auftrag ist storniert.';
+
+  @override
+  String get engagementSaidDone => 'Der Auftrag ist erledigt.';
+
+  @override
+  String get engagementSaidStarted => 'Der Auftrag ist begonnen.';
+
+  @override
+  String get engagementSave => 'Auftrag anlegen';
 
   @override
   String get engagementStart => 'Beginnen';

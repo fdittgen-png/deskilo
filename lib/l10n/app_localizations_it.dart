@@ -11247,12 +11247,18 @@ class AppLocalizationsIt extends AppLocalizations {
   String get engagementCancelReason => 'Perché viene annullato';
 
   @override
+  String get engagementCancelReasonMissing => 'Indichi perché viene annullato.';
+
+  @override
   String engagementCorrectedBy(String number) {
     return 'Corretto da $number';
   }
 
   @override
-  String get engagementDirect => 'Concordato direttamente';
+  String get engagementDescriptionMissing => 'Indichi cosa è stato ordinato.';
+
+  @override
+  String get engagementDirect => 'Aggiunto direttamente';
 
   @override
   String get engagementDirectTitle => 'Nuovo servizio';
@@ -11292,6 +11298,10 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get engagementQuantityMissing =>
+      'Indichi una quantità maggiore di zero.';
+
+  @override
   String get engagementRefusedDenied => 'Il suo ruolo non lo consente.';
 
   @override
@@ -11319,7 +11329,16 @@ class AppLocalizationsIt extends AppLocalizations {
       'Quel servizio, preventivo, fattura o cliente non è stato trovato.';
 
   @override
-  String get engagementSave => 'Concordare';
+  String get engagementSaidCancelled => 'Il servizio è annullato.';
+
+  @override
+  String get engagementSaidDone => 'Il servizio è concluso.';
+
+  @override
+  String get engagementSaidStarted => 'Il servizio è avviato.';
+
+  @override
+  String get engagementSave => 'Aggiungi il servizio';
 
   @override
   String get engagementStart => 'Avviare';

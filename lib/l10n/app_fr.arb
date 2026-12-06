@@ -6645,6 +6645,7 @@
   "@engagementCancelReason": {
     "description": "service engagements (#4178)"
   },
+  "engagementCancelReasonMissing": "Indiquez pourquoi elle est annulée.",
   "engagementCorrectedBy": "Corrigée par {number}",
   "@engagementCorrectedBy": {
     "description": "service engagements (#4178)",
@@ -6654,7 +6655,8 @@
       }
     }
   },
-  "engagementDirect": "Engagée directement",
+  "engagementDescriptionMissing": "Indiquez ce qui est commandé.",
+  "engagementDirect": "Ajoutée directement",
   "@engagementDirect": {
     "description": "service engagements (#4178)"
   },
@@ -6716,6 +6718,7 @@
       }
     }
   },
+  "engagementQuantityMissing": "Indiquez une quantité supérieure à zéro.",
   "engagementRefusedDenied": "Votre rôle ne le permet pas.",
   "@engagementRefusedDenied": {
     "description": "service engagements (#4178)"
@@ -6744,7 +6747,10 @@
   "@engagementRefusedUnknown": {
     "description": "service engagements (#4178)"
   },
-  "engagementSave": "Engager",
+  "engagementSaidCancelled": "La prestation est annulée.",
+  "engagementSaidDone": "La prestation est terminée.",
+  "engagementSaidStarted": "La prestation est commencée.",
+  "engagementSave": "Ajouter la prestation",
   "@engagementSave": {
     "description": "service engagements (#4178)"
   },

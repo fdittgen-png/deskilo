@@ -355,10 +355,11 @@ void main() {
         expect(all.single.scope.description, 'Workshop');
         expect(all.single.scope.quantity, '2');
         expect(all.single.scope.unit, 'kg');
-        for (final word
-            in name == 'phone' ? ['2 kg · Workshop'] : ['2 kg', 'Workshop']) {
-          expect(find.text(word), findsOneWidget);
-        }
+        // #4638 -- the engagement just added is the one on screen
+        expect(
+          tester.widget<Text>(find.byKey(const ValueKey('engagement-title'))).data,
+          '2 kg · Workshop',
+        );
       });
 
       testWidgets(
@@ -378,7 +379,9 @@ void main() {
           await _tap(tester, 'engagement-direct-save');
 
           expect(await s.repo.fulfilments(s.workspaceId), isEmpty);
-          expect(find.text(_en.engagementRefusedIncomplete), findsWidgets);
+          // #4638 -- each field its own sentence
+          expect(find.text(_en.engagementDescriptionMissing), findsOneWidget);
+          expect(find.text(_en.engagementQuantityMissing), findsOneWidget);
         },
       );
 
@@ -404,6 +407,7 @@ void main() {
             findsOneWidget,
           );
           expect(find.text(_en.engagementStateStarted), findsWidgets);
+          expect(find.text(_en.engagementSaidStarted), findsOneWidget, reason: '#4638 -- the step is said');
           await _tap(tester, 'engagement-step-done');
 
           final e = await s.repo.fulfilment(s.workspaceId, id);
@@ -474,7 +478,7 @@ void main() {
           await _tap(tester, 'engagement-step-cancelled');
           await _tap(tester, 'engagement-cancel-confirm');
           expect(
-            find.text(_en.engagementRefusedIncomplete),
+            find.text(_en.engagementCancelReasonMissing),
             findsOneWidget,
             reason: 'no reason: nothing is sent',
           );
