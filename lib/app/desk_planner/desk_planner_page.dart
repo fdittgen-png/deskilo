@@ -240,7 +240,7 @@ class _Week extends ConsumerWidget {
     if (!editing.ready) return grid;
     final words = PlanChangeWords(
       l10n: context.l10n,
-      format: appFormatOf(context),
+      format: businessClockFormatOf(context),
       services: editing.services,
       entries: editing.entries,
     );
