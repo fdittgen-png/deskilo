@@ -7,11 +7,12 @@ import 'package:deskilo/core/demo/data/fake_customer_quotes.dart';
 import 'package:deskilo/core/demo/data/fake_service_fulfilments.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_scope.dart';
+import 'package:deskilo/core/demo/demo_spaces.dart';
 import 'package:deskilo/core/time/business_day_providers.dart';
+import 'package:deskilo/features/money/application/service_fulfilment_commands.dart';
 import 'package:deskilo/features/money/domain/service_fulfilment.dart';
 import 'package:deskilo/features/money/domain/standalone_invoice.dart';
 import 'package:deskilo/features/money/presentation/standalone/standalone_invoice_screen.dart';
-import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/money/providers/service_fulfilment_providers.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
@@ -66,6 +67,7 @@ Future<void> _settle(WidgetTester tester) async {
 
 void main() {
   late ProviderContainer container;
+  late DemoFixture demo;
   late _Engagements engagements;
   late ServiceFulfilment engagement;
 
@@ -74,15 +76,17 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.runAsync(() async {
-      final fixture = DemoFixture.build();
-      final probe = ProviderContainer(overrides: demoOverrides(fixture));
+      final fixture = demo = DemoFixture.build();
+      final probe = ProviderContainer(overrides: demoOverrides(fixture))..listen(currentWorkspaceProvider, (_, _) {});
       final workspaceId = (await probe.read(currentWorkspaceProvider.future))!.id;
       probe.dispose();
       engagements = _Engagements(workspaceId);
       container = ProviderContainer(overrides: [
         ...demoOverrides(fixture),
         dayBoundarySchedulerProvider.overrideWithValue(const PinnedDayBoundaries()),
-        serviceFulfilmentRepositoryProvider.overrideWithValue(engagements),
+        // The Demo keeps its own engagements; the screen reads and links through this test's.
+        serviceFulfilmentCommandProvider.overrideWithValue(ServiceFulfilmentCommands(engagements)),
+        serviceFulfilmentProvider.overrideWith((ref, key) => engagements.fulfilment(key.workspaceId, key.fulfilmentId)),
       ])..listen(currentWorkspaceProvider, (_, _) {});
       await container.read(currentWorkspaceProvider.future);
       await container.read(workspaceMembersProvider.future);
@@ -105,8 +109,8 @@ void main() {
           path: '/',
           builder: (_, s) => StandaloneInvoiceScreen(engagementId: s.uri.queryParameters['engagement']),
         ),
-        GoRoute(path: '/invoices/:id', builder: (_, s) => Text('invoice ${s.pathParameters['id']}')),
-        GoRoute(path: '/money/engagements/:id', builder: (_, s) => Text('engagement ${s.pathParameters['id']}')),
+        GoRoute(path: '/invoices/:id', builder: (_, s) => Scaffold(body: Text('invoice ${s.pathParameters['id']}'))),
+        GoRoute(path: '/money/engagements/:id', builder: (_, s) => Scaffold(body: Text('engagement ${s.pathParameters['id']}'))),
       ],
     );
     await tester.pumpWidget(
@@ -154,8 +158,9 @@ void main() {
 
     expect(find.text('engagement ${engagement.id}'), findsOneWidget, reason: 'the engagement opens with its invoice');
     final link = engagements.links.single;
-    final issued = await tester.runAsync(() => container.read(invoicesProvider.future));
-    final invoice = issued!.firstWhere((i) => i.id == link.invoiceId);
+    final invoice = [
+      for (final key in DemoSpaceKey.values) ...demo.space(key).money.invoices,
+    ].firstWhere((i) => i.id == link.invoiceId);
     expect(
       invoice.lines.map((l) => (l.commercial as CommercialLineV1?)?.lineId),
       contains(link.lineId),
