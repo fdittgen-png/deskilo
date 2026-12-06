@@ -43,7 +43,8 @@ begin
   begin
     v_target := public.mcp_target_of(v_c.workspace_id, v_c.operation, v_c.preview->'arguments');
   exception when sqlstate 'DKS01' or insufficient_privilege or invalid_parameter_value
-                 or invalid_text_representation then
+                 or invalid_text_representation
+                 or sqlstate 'DKP03' or sqlstate 'DKP04' or sqlstate 'DKP05' or sqlstate 'DKP06' or sqlstate 'DKP07' or sqlstate 'DKP08' then
     v_target := null;
   end;
   if coalesce(v_target->>'revision', '') <> v_c.target_revision then

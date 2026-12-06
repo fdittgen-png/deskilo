@@ -3818,6 +3818,7 @@ routine public.bank_statement_lines_v1(p_statement_id uuid) -> jsonb | function 
 routine public.bank_statement_reader(p_workspace_id uuid) -> boolean | function | definer | stable | exec:authenticated,service_role | body:40e3eb8e6cf6
 routine public.bank_statements_attach(p_workspace_id uuid) -> integer | function | definer | volatile | exec:service_role | body:87eea260a3ec
 routine public.bank_statements_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:dbd4baa5a18a
+routine public.banking_scheme_of(p_country text) -> text | function | invoker | stable | exec:authenticated,service_role | body:eac206e93b00
 routine public.begin_invoice_email_v1(p_workspace_id uuid, p_invoice_id uuid, p_kind text, p_language text, p_attempt_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:93845038a5d9
 routine public.begin_purchase_order_send_v1(p_workspace_id uuid, p_order_id uuid, p_revision integer, p_attempt_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:8cfedcf371dd
 routine public.begin_reminder_email_v1(p_workspace_id uuid, p_invoice_id uuid, p_level integer, p_language text, p_attempt_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:0222e8dbd5d3
@@ -4529,8 +4530,8 @@ routine public.mcp_client_arrival(p_client_id text, p_name text, p_redirect_uri 
 routine public.mcp_client_family(p_redirect_uris text) -> text | function | invoker | immutable | exec:service_role | body:d26372c28661
 routine public.mcp_client_revoked_invalidate() -> trigger | function | definer | volatile | exec:service_role | body:92da466c0c69
 routine public.mcp_client_status(p_client_id text) -> text | function | definer | stable | exec:service_role | body:944995134ecd
-routine public.mcp_confirm(c mcp_call_context, p_request_id uuid, p_digest text, p_args jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:da268ca404b0
-routine public.mcp_confirm_action(p_confirmation_id uuid, p_accept boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:493e4788e261
+routine public.mcp_confirm(c mcp_call_context, p_request_id uuid, p_digest text, p_args jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:40a356cc49cd
+routine public.mcp_confirm_action(p_confirmation_id uuid, p_accept boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:31e6045fd910
 routine public.mcp_confirmation_expires_at() -> timestamp with time zone | function | definer | stable | exec:service_role | body:268ade52bf24
 routine public.mcp_consent_options(p_authorization_id text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:fb230168f4f0
 routine public.mcp_cursor(p_operation text, p_workspace_id uuid, p_at timestamp with time zone, p_id uuid) -> text | function | invoker | immutable | exec:service_role | body:e6596d42e119
@@ -4545,7 +4546,7 @@ routine public.mcp_endpoint_configured() -> jsonb | function | definer | stable 
 routine public.mcp_endpoint_probe_settle() -> jsonb | function | definer | volatile | exec:service_role | body:7757ed779c6a
 routine public.mcp_endpoint_resolved() -> jsonb | function | definer | stable | exec:service_role | body:12aa66258d76
 routine public.mcp_envelope(p_request_id uuid, p_operation text, p_workspace_id uuid, p_status text, p_data jsonb, p_code text, p_fields jsonb) -> jsonb | function | invoker | stable | exec:service_role | body:6ec6a7b31d23
-routine public.mcp_execute_v1(p_installation_id uuid, p_workspace_id uuid, p_operation text, p_arguments jsonb, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:609d00794e3e
+routine public.mcp_execute_v1(p_installation_id uuid, p_workspace_id uuid, p_operation text, p_arguments jsonb, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:e5e7504e8a49
 routine public.mcp_facade_guard_status() -> jsonb | function | definer | stable | exec:service_role | body:748551105071
 routine public.mcp_favorites_v1(p_workspace uuid) -> jsonb | function | definer | stable | exec:service_role | body:3118f5029045
 routine public.mcp_finalize_connection(p_authorization_id text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:1ca1288e8ec8
@@ -4614,7 +4615,7 @@ routine public.mcp_operation_catalogue() -> jsonb | function | invoker | immutab
 routine public.mcp_operator_decider() -> jsonb | function | definer | stable | exec:service_role | body:711177ce7de3
 routine public.mcp_optional_field_names() -> text[] | function | invoker | immutable | exec:service_role | body:223bd5dd519c
 routine public.mcp_outcome(p_status text, p_data jsonb, p_code text) -> jsonb | function | invoker | immutable | exec:service_role | body:94cac01e58f4
-routine public.mcp_outcome_of(p_sqlstate text, p_message text) -> jsonb | function | invoker | immutable | exec:service_role | body:c9c82628a490
+routine public.mcp_outcome_of(p_sqlstate text, p_message text) -> jsonb | function | invoker | immutable | exec:service_role | body:614aebd7c3b4
 routine public.mcp_own_reservation(c mcp_call_context, p_args jsonb, OUT reservation_id uuid, OUT refusal jsonb) -> record | function | definer | volatile | exec:service_role | body:a0bd1d90a37e
 routine public.mcp_person_name(p_user uuid) -> text | function | definer | stable | exec:service_role | body:59b1d5d4237b
 routine public.mcp_place_bookable(p_workspace_id uuid, p_seat_id uuid, p_desk_id uuid, p_office_id uuid, p_level_id uuid, p_from timestamp with time zone, p_to timestamp with time zone) -> text | function | invoker | volatile | exec:service_role | body:8ea02a8891dc
@@ -4859,7 +4860,9 @@ routine public.payment_claim_charge_state(p_intent payment_intents) -> text | fu
 routine public.payment_claim_resume_state(p_intent payment_intents) -> text | function | invoker | stable | exec:service_role | body:8156e6ae0995
 routine public.payment_config_is_secret(p_key text) -> boolean | function | invoker | immutable | exec:authenticated,service_role | body:39efd058a90d
 routine public.payment_credentials_status(p_workspace_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:d61401a27122
-routine public.payment_instructions_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:098c3b53073f
+routine public.payment_detail_problem(p jsonb, p_scheme text) -> text | function | invoker | immutable | exec:authenticated,service_role | body:b3f5490812b7
+routine public.payment_details_refuse(p jsonb, p_scheme text) -> void | function | invoker | immutable | exec:authenticated,service_role | body:e7b2f2be1333
+routine public.payment_instructions_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:2a408cc7654c
 routine public.payment_intent_claim_open(p_intent payment_intents) -> boolean | function | invoker | stable | exec:service_role | body:14df2de282e9
 routine public.payment_intent_ends_notice() -> trigger | function | definer | volatile | exec:service_role | body:4b749f1c49cc
 routine public.payment_intents_ledger_matches() -> trigger | function | invoker | volatile | exec:service_role | body:ce5bc360638e
@@ -5854,6 +5857,7 @@ routine public.workspaces_organisation_of_pair() -> trigger | function | definer
 routine public.workspaces_organisation_welcome_leaves() -> trigger | function | definer | volatile | exec:service_role | body:81e40d79cb2c
 routine public.workspaces_pair_immutable() -> trigger | function | invoker | volatile | exec:service_role | body:0d3c4077d923
 routine public.workspaces_paper_in_country() -> trigger | function | definer | volatile | exec:service_role | body:aaa5b8758192
+routine public.workspaces_payment_details_checked() -> trigger | function | definer | volatile | exec:service_role | body:d1a3428d5da0
 routine public.workspaces_permitting(p_perms text[]) -> SETOF uuid | function | definer | stable | exec:authenticated,service_role | body:ec6bb1c27b83
 routine public.workspaces_personal_data_admin_role() -> trigger | function | definer | volatile | exec:service_role | body:e730e8b4af0a
 routine public.workspaces_sample_data_stays_test() -> trigger | function | definer | volatile | exec:service_role | body:d260749b5b84
@@ -6615,6 +6619,8 @@ trigger workspaces.workspaces_organisation_of_pair CREATE TRIGGER workspaces_org
 trigger workspaces.workspaces_organisation_welcome_leaves CREATE TRIGGER workspaces_organisation_welcome_leaves AFTER UPDATE OF organisation_id ON public.workspaces FOR EACH ROW WHEN ((old.organisation_id IS DISTINCT FROM new.organisation_id)) EXECUTE FUNCTION workspaces_organisation_welcome_leaves()
 trigger workspaces.workspaces_pair_immutable CREATE TRIGGER workspaces_pair_immutable BEFORE UPDATE OF pair_id, environment, created_by, organisation_id ON public.workspaces FOR EACH ROW EXECUTE FUNCTION workspaces_pair_immutable()
 trigger workspaces.workspaces_paper_in_country CREATE TRIGGER workspaces_paper_in_country BEFORE INSERT OR UPDATE OF paper, country_code ON public.workspaces FOR EACH ROW EXECUTE FUNCTION workspaces_paper_in_country()
+trigger workspaces.workspaces_payment_details_checked_insert CREATE TRIGGER workspaces_payment_details_checked_insert BEFORE INSERT ON public.workspaces FOR EACH ROW WHEN ((new.payment_instructions IS NOT NULL)) EXECUTE FUNCTION workspaces_payment_details_checked()
+trigger workspaces.workspaces_payment_details_checked_update CREATE TRIGGER workspaces_payment_details_checked_update BEFORE UPDATE OF payment_instructions ON public.workspaces FOR EACH ROW WHEN ((old.payment_instructions IS DISTINCT FROM new.payment_instructions)) EXECUTE FUNCTION workspaces_payment_details_checked()
 trigger workspaces.workspaces_personal_data_admin_role CREATE TRIGGER workspaces_personal_data_admin_role AFTER INSERT ON public.workspaces FOR EACH ROW EXECUTE FUNCTION workspaces_personal_data_admin_role()
 trigger workspaces.workspaces_sample_data_stays_test CREATE TRIGGER workspaces_sample_data_stays_test BEFORE UPDATE OF environment ON public.workspaces FOR EACH ROW EXECUTE FUNCTION workspaces_sample_data_stays_test()
 trigger workspaces.workspaces_seed_expense_categories CREATE TRIGGER workspaces_seed_expense_categories AFTER INSERT ON public.workspaces FOR EACH ROW EXECUTE FUNCTION expense_categories_seed_trigger()
