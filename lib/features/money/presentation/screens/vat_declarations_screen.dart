@@ -227,6 +227,9 @@ class _VatDeclarationsScreenState
     ref.invalidate(vatDeclarationsProvider);
   }
 
+  /// #4655 — the owner (or an active co-owner) prepares and files; the server refuses anyone else.
+  bool get _files => ref.watch(myMemberProvider).value?.actsAsOwner ?? false;
+
   Widget _periodRow(
     AppLocalizations l10n,
     List<VatFilingPeriod> periods,
@@ -258,13 +261,15 @@ class _VatDeclarationsScreenState
         anchor: HelpAnchor.moneyVatDeclaration,
       ),
       const SizedBox(width: AppSpacing.sm),
-      FilledButton.icon(
-        key: const ValueKey('vat-decl-generate'),
-        onPressed: () => _generate(period),
-        icon: const Icon(Icons.calculate_outlined),
-        label: Text(
-            l10n.vatDeclGenerate),
-      ),
+      if (_files)
+        FilledButton.icon(
+          key: const ValueKey('vat-decl-generate'),
+          onPressed: () => _generate(period),
+          icon: const Icon(Icons.calculate_outlined),
+          label: Text(l10n.vatDeclGenerate),
+        )
+      else
+        Flexible(child: Text(l10n.vatDeclOwnerFiles, key: const ValueKey('vat-decl-owner-files'))),
     ],
   );
   }
@@ -382,21 +387,16 @@ class _VatDeclarationsScreenState
     // #2470 — the same nine boxes, submitted to HMRC (web build; the sheet
     // says so elsewhere).
     if ((vatFilingOf(ref.watch(saveVatFilingFileProvider).country)?.directSubmission ?? false) &&
-        ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.mtdSubmission) &&
+        ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.mtdSubmission) && _files &&
         VatDeclarationRow(declaration).canMarkFiled)
       hmrcSubmitButton(context, declaration,
           issuerSiteId: ref.watch(sitesProvider).value?.firstOrNull?.id),
-    if (VatDeclarationRow(declaration).canMarkFiled)
+    if (_files && VatDeclarationRow(declaration).canMarkFiled)
       OutlinedButton.icon(
-        key: ValueKey(
-            'vat-decl-filed-${declaration.id}'),
-        icon: const Icon(
-            Icons.task_alt_outlined,
-            size: 18),
-        label: Text(
-            l10n.vatDeclMarkFiled),
-        onPressed: () =>
-            _markFiled(declaration),
+        key: ValueKey('vat-decl-filed-${declaration.id}'),
+        icon: const Icon(Icons.task_alt_outlined, size: 18),
+        label: Text(l10n.vatDeclMarkFiled),
+        onPressed: () => _markFiled(declaration),
       ),
   ],
 );

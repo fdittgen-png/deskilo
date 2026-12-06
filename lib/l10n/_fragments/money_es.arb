@@ -377,5 +377,6 @@
   "paymentBicShape": "Esto no es un BIC: 8 u 11 letras y cifras, primero las cuatro letras del banco y luego las dos del país.",
   "paymentQrIbanRange": "Este IBAN no es un QR-IBAN: un QR-IBAN es suizo o de Liechtenstein, y su número de banco está entre 30000 y 31999.",
   "paymentBankCodeShape": "Esto no es un código bancario del país: un sort code tiene 6 cifras, un routing number 9 con su dígito de control, un número de tránsito e institución 8.",
-  "paymentPaypalSpace": "Un usuario de PayPal no lleva espacios."
+  "paymentPaypalSpace": "Un usuario de PayPal no lleva espacios.",
+  "vatDeclOwnerFiles": "Las declaraciones las prepara y presenta el propietario; usted puede leerlas y exportar sus archivos."
 }

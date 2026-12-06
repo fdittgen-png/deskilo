@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/i18n/format_controller.dart';
@@ -7,10 +8,12 @@ import '../../../../core/i18n/workspace_currency.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
+import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../application/carnets.dart';
+import '../../domain/credit_product.dart';
 import '../../providers/credit_providers.dart';
 
 /// #1279 — the carnet catalogue in Billing: what the workspace sells, each
@@ -123,6 +126,19 @@ class _CarnetsEditorState extends ConsumerState<CarnetsEditor> {
           SwitchListTile(
             key: ValueKey('carnet-${p.id}'),
             contentPadding: EdgeInsets.zero,
+            // #4650 -- the carnet corrected in its sheet; a sale keeps what it was sold with
+            secondary: IconButton(
+              key: ValueKey('carnet-edit-${p.id}'),
+              icon: const Icon(Icons.edit_outlined),
+              tooltip: l10n.carnetEdit,
+              onPressed: () => _showCarnetEditSheet(
+                context,
+                p,
+                save: ({required name, required halfDays, required priceCents, validityMonths}) => ref
+                    .read(carnetCorrectionProvider)
+                    .call(p.id, name: name, halfDays: halfDays, priceCents: priceCents, validityMonths: validityMonths),
+              ),
+            ),
             title: Text(p.name),
             subtitle:
                 Text(l10n.carnetSummary(p.halfDays, money.formatMinor(p.priceCents))),
@@ -192,4 +208,94 @@ class _CarnetsEditorState extends ConsumerState<CarnetsEditor> {
       ],
     );
   }
+}
+
+/// #4650 -- corrects [product]: its name, half-days, price and validity. A carnet already sold keeps the half-days and
+/// the price it was sold with (the sale wrote them on the member's credit).
+Future<void> _showCarnetEditSheet(
+  BuildContext context,
+  CreditProduct product, {
+  required Future<void> Function({required String name, required int halfDays, required int priceCents, int? validityMonths})
+  save,
+}) async {
+  final l10n = context.l10n;
+  final format = appFormatOf(context);
+  final fields = FormControllers({
+    _F.name: product.name,
+    _F.halfDays: '${product.halfDays}',
+    _F.price: amountInputText(product.priceCents, currency: WorkspaceCurrency.code, locale: format.locale),
+    _F.validity: product.validityMonths?.toString() ?? '',
+  });
+  final saved = await showAppFormSheet(
+    context,
+    AppFormSheet(
+      title: l10n.carnetEdit,
+      submitLabel: MaterialLocalizations.of(context).saveButtonLabel,
+      submitKey: const ValueKey('carnet-edit-save'),
+      onDispose: fields.dispose,
+      validate: () {
+        final halfDays = int.tryParse(fields.text(_F.halfDays).trim());
+        final validity = fields.text(_F.validity).trim();
+        return {
+          if (fields.text(_F.name).trim().isEmpty) _F.name: l10n.sessionNameRequired,
+          if (halfDays == null || halfDays < 1 || halfDays > 500) _F.halfDays: l10n.carnetHalfDaysRange,
+          if (format.parseMinor(fields.text(_F.price)) == null) _F.price: l10n.fieldProblemNotANumber,
+          if (validity.isNotEmpty && int.tryParse(validity) == null) _F.validity: l10n.carnetValidityInvalid,
+        };
+      },
+      onSubmit: () async {
+        try {
+          final validity = fields.text(_F.validity).trim();
+          await save(
+            name: fields.text(_F.name).trim(),
+            halfDays: int.parse(fields.text(_F.halfDays).trim()),
+            priceCents: format.parseMinor(fields.text(_F.price))!,
+            validityMonths: validity.isEmpty ? null : int.parse(validity),
+          );
+          return null;
+        } on Object catch (e, st) {
+          TraceLogger.instance.warn('money', 'a carnet was not corrected', error: e, stackTrace: st);
+          return l10n.carnetNotSaved;
+        }
+      },
+      builder: (context, refresh) => [
+        Text(l10n.carnetEditNote, style: Theme.of(context).textTheme.bodySmall),
+        const FormGap(),
+        AppTextField(
+          key: const ValueKey('carnet-edit-name'),
+          controller: fields[_F.name],
+          fieldKey: _F.name,
+          label: l10n.carnetName,
+        ),
+        const FormGap(),
+        AppTextField(
+          key: const ValueKey('carnet-edit-half-days'),
+          controller: fields[_F.halfDays],
+          fieldKey: _F.halfDays,
+          keyboardType: TextInputType.number,
+          inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+          label: l10n.carnetHalfDays,
+        ),
+        const FormGap(),
+        AppAmountField(
+          key: const ValueKey('carnet-edit-price'),
+          controller: fields[_F.price],
+          fieldKey: _F.price,
+          label: l10n.servicesPrice,
+          currency: WorkspaceCurrency.code,
+          allowNegative: false,
+        ),
+        const FormGap(),
+        AppTextField(
+          key: const ValueKey('carnet-edit-validity'),
+          controller: fields[_F.validity],
+          fieldKey: _F.validity,
+          keyboardType: TextInputType.number,
+          inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+          label: l10n.carnetValidity,
+        ),
+      ],
+    ),
+  );
+  if (saved && context.mounted) AppSnack.success(context, l10n.billingSaved);
 }

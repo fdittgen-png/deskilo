@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
+import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/text/text_limits.dart';
@@ -17,10 +18,10 @@ import 'vat_exemption_field.dart';
 /// One editable row of the VAT rate editor. The controllers live here so a
 /// rename never rebuilds into a lost cursor.
 class VatRateDraft {
-  VatRateDraft(this.rate)
+  VatRateDraft(this.rate, {String locale = 'en'})
     : label = TextEditingController(text: rate.label),
       percent = TextEditingController(
-        text: rate.percent == 0 ? '' : vatPercentText(rate.percent),
+        text: rate.percent == 0 ? '' : vatPercentText(rate.percent, locale: locale),
       ),
       group = rate.group,
       validFrom = rate.validFrom,
@@ -60,9 +61,9 @@ class VatRateDraft {
 }
 
 /// '20', '5.5' — what the owner typed, not '20.0'.
-String vatPercentText(double percent) => percent == percent.roundToDouble()
-    ? percent.toStringAsFixed(0)
-    : percent.toString();
+/// #4652 -- a rate's percent as the reader writes it (5,5 in French, 5.5 in English), without trailing zeros.
+String vatPercentText(double percent, {String locale = 'en'}) =>
+    AppFormat(locale: locale, currencyCode: '').number(percent);
 
 /// The group's name in the reader's language.
 String _vatGroupName(AppLocalizations l10n, VatGroup g) => switch (g) {

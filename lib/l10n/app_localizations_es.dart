@@ -7431,6 +7431,13 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get carnetEdit => 'Corregir el carnet';
+
+  @override
+  String get carnetEditNote =>
+      'Un carnet ya vendido conserva las medias jornadas y el precio con que se vendió.';
+
+  @override
   String get carnetHalfDays => 'Medias jornadas';
 
   @override
@@ -36278,6 +36285,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get settingEdit => 'Cambiar';
 
   @override
+  String settingEditWithheld(String right) {
+    return 'Lo cambia quien tiene el derecho: $right';
+  }
+
+  @override
   String settingFloorNote(String floor, String unit) {
     return 'Mínimo de seguridad: nunca por debajo de $floor $unit.';
   }
@@ -48958,6 +48970,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String vatDeclNetAmount(String amount) {
     return 'Base imponible $amount';
   }
+
+  @override
+  String get vatDeclOwnerFiles =>
+      'Las declaraciones las prepara y presenta el propietario; usted puede leerlas y exportar sus archivos.';
 
   @override
   String get vatDeclPayable => 'IVA a ingresar';

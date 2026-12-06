@@ -971,5 +971,9 @@
   "paymentPaypalSpace": "A PayPal handle has no spaces.",
   "@paymentPaypalSpace": {
     "description": "#4647: under a refused payment field"
+  },
+  "vatDeclOwnerFiles": "Declarations are prepared and filed by the owner; you can read them and export their files.",
+  "@vatDeclOwnerFiles": {
+    "description": "#4655 VAT declarations: a reader who may not prepare or file is told who does."
   }
 }

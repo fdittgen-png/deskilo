@@ -4276,6 +4276,14 @@
   "captureWebNotice": "Votre navigateur ne peut pas empêcher les captures d’écran de cette conversation.",
   "carnetAdd": "Ajouter un carnet",
   "carnetBalance": "{count, plural, =0{Plus de demi-journée} one{1 demi-journée restante} other{{count} demi-journées restantes}}",
+  "carnetEdit": "Corriger le carnet",
+  "@carnetEdit": {
+    "description": "Title of the sheet, and the tooltip of the button, that corrects a carnet."
+  },
+  "carnetEditNote": "Un carnet déjà vendu garde les demi-journées et le prix auxquels il a été vendu.",
+  "@carnetEditNote": {
+    "description": "Note at the top of the carnet correction sheet: past sales keep what they were sold with."
+  },
   "carnetHalfDays": "Demi-journées",
   "carnetHalfDaysRange": "De 1 à 500 demi-journées.",
   "@carnetHalfDaysRange": {
@@ -21493,6 +21501,15 @@
   "@settingEdit": {
     "description": "#2484 settings: Edit button."
   },
+  "settingEditWithheld": "Modifié par qui détient le droit : {right}",
+  "@settingEditWithheld": {
+    "description": "#4655 settings: a setting the person may not change says which right changes it.",
+    "placeholders": {
+      "right": {
+        "type": "String"
+      }
+    }
+  },
   "settingFloorNote": "Plancher de sécurité : jamais en dessous de {floor} {unit}.",
   "@settingFloorNote": {
     "description": "#2484 settings: Security floor.",
@@ -28859,6 +28876,7 @@
     "description": "Net taxable base column"
   },
   "vatDeclNetAmount": "Base HT {amount}",
+  "vatDeclOwnerFiles": "Les déclarations sont préparées et déposées par le propriétaire ; vous pouvez les lire et en exporter les fichiers.",
   "vatDeclPayable": "TVA à payer",
   "@vatDeclPayable": {
     "description": "#2357 input VAT: vatDeclPayable"

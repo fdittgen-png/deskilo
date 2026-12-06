@@ -55,6 +55,16 @@ abstract class CreditRepository {
 
   Future<void> setCreditProductActive(String productId, {required bool active});
 
+  /// #4650 -- corrects [productId]'s name, half-days, price and validity. A carnet already sold keeps what it was sold
+  /// with: the sale wrote its half-days and its price on the member's credit.
+  Future<void> updateCreditProduct(
+    String productId, {
+    required String name,
+    required int halfDays,
+    required int priceCents,
+    int? validityMonths,
+  });
+
   /// Sells [productId] to [memberId]; returns the credit's id.
   Future<String> sellCredit(
       String workspaceId, String memberId, String productId);

@@ -611,7 +611,7 @@ A rate changes from a given date. Old supplies keep the old value; the new one a
 
 **Audience:** Owner
 
-You want the VAT of a period computed from your invoices and payments, ready to file with the tax office or hand to your accountant.
+You want the VAT of a period computed from your invoices and payments, ready to file with the tax office or hand to your accountant. Whoever reads the finances may open the page, read the returns and export their files; only the owner prepares and files a return.
 
 <p><img src="images/user-money-vat-declaration.en.jpg" width="280"></p>
 
