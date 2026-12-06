@@ -45999,15 +45999,16 @@ class AppLocalizationsIt extends AppLocalizations {
   String get tillDrawerEntryPurchase => 'Pagato per l\'acquisto';
 
   @override
-  String get tillDrawerEntryPurchaseNone => 'Nessun acquisto';
-
-  @override
   String get tillDrawerEntryPurchaseNoneToName =>
       'Nessun acquisto in questa valuta da indicare.';
 
   @override
   String get tillDrawerEntryPurchaseNotAllowed =>
       'Indicare l\'acquisto pagato richiede il diritto di vedere le finanze o di gestire gli acquisti.';
+
+  @override
+  String get tillDrawerEntryPurchaseSearch =>
+      'Digiti il fornitore o il riferimento.';
 
   @override
   String get tillDrawerEntryReason => 'Motivo';

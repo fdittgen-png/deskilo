@@ -26970,9 +26970,12 @@
   "tillDrawerEntryPaidIn": "Versamento",
   "tillDrawerEntryPaidOut": "Prelievo",
   "tillDrawerEntryPurchase": "Pagato per l'acquisto",
-  "tillDrawerEntryPurchaseNone": "Nessun acquisto",
   "tillDrawerEntryPurchaseNoneToName": "Nessun acquisto in questa valuta da indicare.",
   "tillDrawerEntryPurchaseNotAllowed": "Indicare l'acquisto pagato richiede il diritto di vedere le finanze o di gestire gli acquisti.",
+  "tillDrawerEntryPurchaseSearch": "Digiti il fornitore o il riferimento.",
+  "@tillDrawerEntryPurchaseSearch": {
+    "description": "#4632 the paid-out purchase field: how a purchase is found"
+  },
   "tillDrawerEntryReason": "Motivo",
   "tillDrawerEntryReasonMissing": "Scegliere un motivo.",
   "tillDrawerEntrySubmit": "Registrare",

@@ -74,19 +74,20 @@ Map<DrawerField, DrawerProblem> checkClose({
   };
 }
 
-/// The most purchases a paid-out offers to name: the newest ones.
-const int _paidOutPurchaseChoices = 30;
+/// The most purchases a paid-out lists at once: the newest ones, or the newest that match what is typed (#4632).
+const int paidOutPurchasesListed = 30;
 
 /// #4367 -- what a paid-out offers to name the purchase it paid with: nothing where the business keeps no purchases, a
 /// refusal said in words where this person may not read them, else the purchases it may name (perhaps none).
 class PaidOutPurchases {
-  const PaidOutPurchases.off() : shown = false, readable = false, choices = const [];
+  const PaidOutPurchases.off() : shown = false, readable = false, choices = const [], supplierNames = const {};
 
-  const PaidOutPurchases.notReadable() : shown = true, readable = false, choices = const [];
+  const PaidOutPurchases.notReadable() : shown = true, readable = false, choices = const [], supplierNames = const {};
 
   /// A bill or a member's receipt in the drawer's [currency], neither rejected nor cancelled, newest first as [purchases]
-  /// lists them. The server checks the document is the business's.
-  PaidOutPurchases.of(List<PurchaseSummary> purchases, String currency)
+  /// lists them, each found by its supplier's name ([supplierNames], by id) or its reference (#4632). The server checks
+  /// the document is the business's.
+  PaidOutPurchases.of(List<PurchaseSummary> purchases, String currency, {this.supplierNames = const {}})
     : shown = true,
       readable = true,
       choices = [
@@ -96,11 +97,14 @@ class PaidOutPurchases {
               p.state != PurchaseState.rejected &&
               p.state != PurchaseState.cancelled)
             p,
-      ].take(_paidOutPurchaseChoices).toList();
+      ];
 
   final bool shown;
   final bool readable;
   final List<PurchaseSummary> choices;
+
+  /// #4632 -- the suppliers' names by id; one not read leaves the purchase found by its reference.
+  final Map<String, String> supplierNames;
 }
 
 /// #4418 -- the reason of a refused close (DKL12/DKL13) when the count differs and the difference needs its reason.

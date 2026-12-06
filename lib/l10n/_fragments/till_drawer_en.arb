@@ -656,10 +656,6 @@
   "@tillDrawerEntryPurchase": {
     "description": "#4367 till sessions: the purchase document a paid-out paid"
   },
-  "tillDrawerEntryPurchaseNone": "No purchase",
-  "@tillDrawerEntryPurchaseNone": {
-    "description": "#4367 till sessions: a paid-out that names no purchase"
-  },
   "tillDrawerEntryPurchaseNotAllowed": "Naming the purchase this paid for needs the right to see the finances or to manage purchases.",
   "@tillDrawerEntryPurchaseNotAllowed": {
     "description": "#4367 till sessions: why a paid-out offers no purchase to name"
@@ -739,5 +735,9 @@
   "tillDrawerTse": "Signature unit",
   "@tillDrawerTse": {
     "description": "#4633 the tills page's button to the TSE, the signature unit (Germany)"
+  },
+  "tillDrawerEntryPurchaseSearch": "Type the supplier or the reference.",
+  "@tillDrawerEntryPurchaseSearch": {
+    "description": "#4632 the paid-out purchase field: how a purchase is found"
   }
 }

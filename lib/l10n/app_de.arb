@@ -26970,9 +26970,12 @@
   "tillDrawerEntryPaidIn": "Einlage",
   "tillDrawerEntryPaidOut": "Entnahme",
   "tillDrawerEntryPurchase": "Bezahlt für den Einkauf",
-  "tillDrawerEntryPurchaseNone": "Kein Einkauf",
   "tillDrawerEntryPurchaseNoneToName": "Kein Einkauf in dieser Währung zu nennen.",
   "tillDrawerEntryPurchaseNotAllowed": "Den bezahlten Einkauf zu nennen, braucht das Recht, die Finanzen zu sehen oder Einkäufe zu verwalten.",
+  "tillDrawerEntryPurchaseSearch": "Lieferant oder Referenz eingeben.",
+  "@tillDrawerEntryPurchaseSearch": {
+    "description": "#4632 the paid-out purchase field: how a purchase is found"
+  },
   "tillDrawerEntryReason": "Grund",
   "tillDrawerEntryReasonMissing": "Wählen Sie einen Grund.",
   "tillDrawerEntrySubmit": "Erfassen",

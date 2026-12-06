@@ -26970,9 +26970,12 @@
   "tillDrawerEntryPaidIn": "Entrée",
   "tillDrawerEntryPaidOut": "Sortie",
   "tillDrawerEntryPurchase": "Payé pour l'achat",
-  "tillDrawerEntryPurchaseNone": "Aucun achat",
   "tillDrawerEntryPurchaseNoneToName": "Aucun achat dans cette devise à nommer.",
   "tillDrawerEntryPurchaseNotAllowed": "Nommer l'achat payé demande le droit de voir les finances ou de gérer les achats.",
+  "tillDrawerEntryPurchaseSearch": "Tapez le fournisseur ou la référence.",
+  "@tillDrawerEntryPurchaseSearch": {
+    "description": "#4632 the paid-out purchase field: how a purchase is found"
+  },
   "tillDrawerEntryReason": "Motif",
   "tillDrawerEntryReasonMissing": "Choisissez un motif.",
   "tillDrawerEntrySubmit": "Enregistrer",

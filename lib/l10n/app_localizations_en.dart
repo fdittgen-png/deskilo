@@ -45574,15 +45574,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tillDrawerEntryPurchase => 'Paid for the purchase';
 
   @override
-  String get tillDrawerEntryPurchaseNone => 'No purchase';
-
-  @override
   String get tillDrawerEntryPurchaseNoneToName =>
       'No purchase in this currency to name.';
 
   @override
   String get tillDrawerEntryPurchaseNotAllowed =>
       'Naming the purchase this paid for needs the right to see the finances or to manage purchases.';
+
+  @override
+  String get tillDrawerEntryPurchaseSearch =>
+      'Type the supplier or the reference.';
 
   @override
   String get tillDrawerEntryReason => 'Reason';

@@ -114,7 +114,6 @@
   "tillDrawerTillNotes": "Scheine und Münzen dieser Kasse",
   "tillDrawerTillNotesHint": "Die Kasse wird mit diesen gezählt. Keiner abgeschaltet: alle der Währung.",
   "tillDrawerEntryPurchase": "Bezahlt für den Einkauf",
-  "tillDrawerEntryPurchaseNone": "Kein Einkauf",
   "tillDrawerEntryPurchaseNotAllowed": "Den bezahlten Einkauf zu nennen, braucht das Recht, die Finanzen zu sehen oder Einkäufe zu verwalten.",
   "tillDrawerEntryPurchaseNoneToName": "Kein Einkauf in dieser Währung zu nennen.",
   "tillDrawerTillReceipt": "Beleg nach einem Verkauf",
@@ -188,5 +187,9 @@
   "tillDrawerTse": "Signatureinheit",
   "@tillDrawerTse": {
     "description": "#4633 the tills page's button to the TSE, the signature unit (Germany)"
+  },
+  "tillDrawerEntryPurchaseSearch": "Lieferant oder Referenz eingeben.",
+  "@tillDrawerEntryPurchaseSearch": {
+    "description": "#4632 the paid-out purchase field: how a purchase is found"
   }
 }

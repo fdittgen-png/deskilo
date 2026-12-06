@@ -46139,15 +46139,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get tillDrawerEntryPurchase => 'Payé pour l\'achat';
 
   @override
-  String get tillDrawerEntryPurchaseNone => 'Aucun achat';
-
-  @override
   String get tillDrawerEntryPurchaseNoneToName =>
       'Aucun achat dans cette devise à nommer.';
 
   @override
   String get tillDrawerEntryPurchaseNotAllowed =>
       'Nommer l\'achat payé demande le droit de voir les finances ou de gérer les achats.';
+
+  @override
+  String get tillDrawerEntryPurchaseSearch =>
+      'Tapez le fournisseur ou la référence.';
 
   @override
   String get tillDrawerEntryReason => 'Motif';

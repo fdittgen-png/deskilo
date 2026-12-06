@@ -114,7 +114,6 @@
   "tillDrawerTillNotes": "Billets et pièces de ce tiroir",
   "tillDrawerTillNotesHint": "Le tiroir est compté avec ceux-ci. Aucun désactivé : tous ceux de la devise.",
   "tillDrawerEntryPurchase": "Payé pour l'achat",
-  "tillDrawerEntryPurchaseNone": "Aucun achat",
   "tillDrawerEntryPurchaseNotAllowed": "Nommer l'achat payé demande le droit de voir les finances ou de gérer les achats.",
   "tillDrawerEntryPurchaseNoneToName": "Aucun achat dans cette devise à nommer.",
   "tillDrawerTillReceipt": "Ticket après une vente",
@@ -188,5 +187,9 @@
   "tillDrawerTse": "Module de signature",
   "@tillDrawerTse": {
     "description": "#4633 the tills page's button to the TSE, the signature unit (Germany)"
+  },
+  "tillDrawerEntryPurchaseSearch": "Tapez le fournisseur ou la référence.",
+  "@tillDrawerEntryPurchaseSearch": {
+    "description": "#4632 the paid-out purchase field: how a purchase is found"
   }
 }
