@@ -26,6 +26,7 @@
 -- DKO10 a request id reused for another request.
 
 -- ── 1. the rights ──────────────────────────────────────────────────────────────────────────────────────────────────
+-- restates 1055
 create or replace function public.role_permission_catalog()
  RETURNS text[]
  LANGUAGE sql
@@ -45,6 +46,7 @@ AS $function$
     'viewRoster', 'checkInSessions'];
 $function$;
 
+-- restates 1055
 create or replace function public.has_permission_raw(ws uuid, perm text)
  RETURNS boolean
  LANGUAGE sql
@@ -72,6 +74,7 @@ AS $function$
         or (not m.is_admin and not m.is_owner and m.co_owner <> 'active' and w.role_permissions ? 'member' and w.role_permissions->'member' ? perm)));
 $function$;
 
+-- restates 1055
 create or replace function public.member_permission_raw(p_member_id uuid, perm text)
  RETURNS boolean
  LANGUAGE sql
@@ -124,7 +127,7 @@ on conflict (key) do nothing;
 -- END GENERATED SEED
 
 -- ── 3. who came, on the booking ────────────────────────────────────────────────────────────────────────────────────
--- audience: as readable as the booking (its person, and whoever manages the services)
+-- audience: all row readers (as readable as the booking: its person, and whoever manages the services)
 alter table public.session_bookings
   add column if not exists checked_in_at timestamptz,
   add column if not exists checked_in_by uuid,

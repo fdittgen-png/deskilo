@@ -166,4 +166,4 @@ fileLength lib/features/workspace/domain/workspace_feature.dart // #4621 the enu
 demoFeatureImports workspace // #4621 the Demo's summary of the businesses (demo_businesses_summary.dart) imports its new domain's providers, which export the port it implements: one import of the new businesses-summary domain (the owner's standing allowance for a new domain's Demo fake), 292 -> 293
 fileLength lib/features/task_recorder/domain/coverage_manifest.dart // #4621 the manifest gains `/businesses`, one route a line; the file stood at 522
 fileLength lib/features/workspace/domain/workspace_feature.dart // #4621 the enum gains `businessesSummary` beside #4620's `mainActivitiesOrder`, one value a line; the file stood at 574
-fileLength lib/core/help/help_anchors.dart // #4621 the anchor of the businesses summary, one constant a line (the anchors are one registry); the file stood at 500
+fileLength lib/core/help/help_anchors.dart // #4621 the anchor of the businesses summary, one constant a line (the anchors are one registry); the file stood at 500; #3635 the roster's anchor, one more constant
