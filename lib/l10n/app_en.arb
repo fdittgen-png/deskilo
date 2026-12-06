@@ -46077,6 +46077,10 @@
   "@sessionPlannerCopyWeek": {
     "description": "#3636 the week planner at the desk: its draft and its publication"
   },
+  "sessionPlannerDayEmpty": "No class this day.",
+  "@sessionPlannerDayEmpty": {
+    "description": "#3636 the planner on a phone: a day without classes"
+  },
   "sessionPlannerDiscard": "Discard the draft",
   "@sessionPlannerDiscard": {
     "description": "#3636 the week planner at the desk: its draft and its publication"

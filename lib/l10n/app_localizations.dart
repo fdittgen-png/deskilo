@@ -56265,6 +56265,12 @@ abstract class AppLocalizations {
   /// **'Copy last week'**
   String get sessionPlannerCopyWeek;
 
+  /// #3636 the planner on a phone: a day without classes
+  ///
+  /// In en, this message translates to:
+  /// **'No class this day.'**
+  String get sessionPlannerDayEmpty;
+
   /// #3636 the week planner at the desk: its draft and its publication
   ///
   /// In en, this message translates to:

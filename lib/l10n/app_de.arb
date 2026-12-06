@@ -21209,6 +21209,7 @@
   "sessionPlannerConflictTitle": "Der Entwurf wurde nicht veröffentlicht",
   "sessionPlannerCopied": "{count, plural, one{{count} Kurs in den Entwurf kopiert} other{{count} Kurse in den Entwurf kopiert}}",
   "sessionPlannerCopyWeek": "Letzte Woche kopieren",
+  "sessionPlannerDayEmpty": "An diesem Tag kein Kurs.",
   "sessionPlannerDiscard": "Entwurf verwerfen",
   "sessionPlannerDraftCount": "{count, plural, one{{count} Änderung zu veröffentlichen} other{{count} Änderungen zu veröffentlichen}}",
   "sessionPlannerDraftEmpty": "Noch nichts geplant. Klicken Sie auf eine freie Zeit, ziehen Sie einen Kurs oder drücken Sie N.",
