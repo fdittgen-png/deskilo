@@ -75,6 +75,8 @@ const Map<String, LexiconTerm> lexiconAllowList = {
   'sessionTimetableService': LexiconTerm(LexiconSurface.sessions),
   'sessionPractitionersTitle': LexiconTerm(LexiconSurface.sessions),
   'sessionTimetablePractitioner': LexiconTerm(LexiconSurface.sessions),
+  // #3635 — who comes to a session, on its roster
+  'sessionRosterParticipants': LexiconTerm(LexiconSurface.sessions),
 };
 
 /// #1277 — a workspace's own words for allow-listed product terms.

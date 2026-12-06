@@ -29364,6 +29364,10 @@
   "@lexiconWordAppointments": {
     "description": "#3641 the word a business kind gives its sessions"
   },
+  "lexiconWordClients": "Clients",
+  "@lexiconWordClients": {
+    "description": "#3635 a practice's and a salon's word for the people of a session"
+  },
   "lexiconWordStylist": "Stylist",
   "@lexiconWordStylist": {
     "description": "#3641 the word a business kind gives its sessions"
@@ -36329,6 +36333,10 @@
   "@permAllowsApproveStockAdjustments": {
     "description": "#3628 roles at the desk: one line of what the permission allows"
   },
+  "permAllowsCheckInSessions": "Check a person in to a session and mark who did not come, until the attendance closes.",
+  "@permAllowsCheckInSessions": {
+    "description": "#3635 the roles page: what checking people in allows"
+  },
   "permAllowsConfigureTill": "Build, publish, copy and reset the layout of a till: its keys, pages and tools. Cashiers use the published layout without this right.",
   "@permAllowsConfigureTill": {
     "description": "#4448 the right to lay out the tills: what it allows"
@@ -36477,6 +36485,10 @@
   "@permAllowsViewPersonalData": {
     "description": "#3628 roles at the desk: one line of what the permission allows"
   },
+  "permAllowsViewRoster": "Read who is booked in each session of the day and who came.",
+  "@permAllowsViewRoster": {
+    "description": "#3635 the roles page: what reading rosters allows"
+  },
   "permAllowsViewStock": "See the stock: what is where, its lots and its movements.",
   "@permAllowsViewStock": {
     "description": "#3628 roles at the desk: one line of what the permission allows"
@@ -36496,6 +36508,10 @@
   "permApproveStockAdjustments": "Approve stock adjustments",
   "@permApproveStockAdjustments": {
     "description": "a permission in the role matrix (#3824)"
+  },
+  "permCheckInSessions": "Check people in to classes",
+  "@permCheckInSessions": {
+    "description": "#3635 the roles page: the right to check people in"
   },
   "permConfigureTill": "Lay out the tills",
   "@permConfigureTill": {
@@ -36676,6 +36692,10 @@
   "permViewPersonalData": "Read members' personal data",
   "@permViewPersonalData": {
     "description": "#982 permission catalog: permViewPersonalData"
+  },
+  "permViewRoster": "See the rosters of classes",
+  "@permViewRoster": {
+    "description": "#3635 the roles page: the right to read rosters"
   },
   "permViewStock": "See the stock",
   "@permViewStock": {
@@ -46390,6 +46410,10 @@
   "@sessionRoomsTitle": {
     "description": "#3630 the rooms and practitioners editors: sessionRoomsTitle"
   },
+  "sessionRosterParticipants": "Participants",
+  "@sessionRosterParticipants": {
+    "description": "#3635 the roster: the people of a session (a lexicon key of the sessions surface)"
+  },
   "sessionSaveFailed": "It could not be saved.",
   "@sessionSaveFailed": {
     "description": "#3630 the rooms and practitioners editors: sessionSaveFailed"
@@ -47140,6 +47164,10 @@
   "@settingHintSecurityInvitationExpiryDays": {
     "description": "#2485 settings: Setting hint."
   },
+  "settingHintSessionsAttendanceCloseMinutes": "How many minutes after a session its attendance closes: whoever has not come is then a no-show.",
+  "@settingHintSessionsAttendanceCloseMinutes": {
+    "description": "#3635 settings: hint of sessions.attendance_close_minutes"
+  },
   "settingHintSessionsBookingClosesMinutes": "How many minutes before a class its booking closes. 0 keeps it open until the start.",
   "@settingHintSessionsBookingClosesMinutes": {
     "description": "#3632 a booking rule in the settings"
@@ -47151,6 +47179,10 @@
   "settingHintSessionsCancelDeadlineHours": "Until how many hours before a class a booking is cancelled in time. A booking keeps the deadline it was made under.",
   "@settingHintSessionsCancelDeadlineHours": {
     "description": "#3632 a booking rule in the settings"
+  },
+  "settingHintSessionsCheckInOpensMinutes": "How many minutes before a session staff and the door can check people in.",
+  "@settingHintSessionsCheckInOpensMinutes": {
+    "description": "#3635 settings: hint of sessions.check_in_opens_minutes"
   },
   "settingHintSessionsLateCancelCost": "credit: the session the booking used stays spent; nothing: it comes back.",
   "@settingHintSessionsLateCancelCost": {
@@ -47175,6 +47207,10 @@
   "settingHintSessionsOfferHoldMinutes": "How long a place offered to a waiting person who must pay first is held for them.",
   "@settingHintSessionsOfferHoldMinutes": {
     "description": "#3632 a booking rule in the settings"
+  },
+  "settingHintSessionsSelfCheckInMinutes": "How many minutes before a session a person can check themselves in from the app. 0: only staff and the door check people in.",
+  "@settingHintSessionsSelfCheckInMinutes": {
+    "description": "#3635 settings: hint of sessions.self_check_in_minutes"
   },
   "settingHintSessionsWaitingList": "A freed place goes to the first person waiting.",
   "@settingHintSessionsWaitingList": {
@@ -47704,6 +47740,10 @@
   "@settingLabelSecurityInvitationExpiryDays": {
     "description": "#2485 settings: Setting label."
   },
+  "settingLabelSessionsAttendanceCloseMinutes": "Classes: attendance closes (minutes after)",
+  "@settingLabelSessionsAttendanceCloseMinutes": {
+    "description": "#3635 settings: label of sessions.attendance_close_minutes"
+  },
   "settingLabelSessionsBookingClosesMinutes": "Classes: booking closes (minutes before)",
   "@settingLabelSessionsBookingClosesMinutes": {
     "description": "#3632 a booking rule in the settings"
@@ -47715,6 +47755,10 @@
   "settingLabelSessionsCancelDeadlineHours": "Classes: cancel in time until (hours before)",
   "@settingLabelSessionsCancelDeadlineHours": {
     "description": "#3632 a booking rule in the settings"
+  },
+  "settingLabelSessionsCheckInOpensMinutes": "Classes: check-in opens (minutes before)",
+  "@settingLabelSessionsCheckInOpensMinutes": {
+    "description": "#3635 settings: label of sessions.check_in_opens_minutes"
   },
   "settingLabelSessionsLateCancelCost": "Classes: what a late cancellation costs",
   "@settingLabelSessionsLateCancelCost": {
@@ -47739,6 +47783,10 @@
   "settingLabelSessionsOfferHoldMinutes": "Classes: a place offered is held for",
   "@settingLabelSessionsOfferHoldMinutes": {
     "description": "#3632 a booking rule in the settings"
+  },
+  "settingLabelSessionsSelfCheckInMinutes": "Classes: self check-in (minutes before)",
+  "@settingLabelSessionsSelfCheckInMinutes": {
+    "description": "#3635 settings: label of sessions.self_check_in_minutes"
   },
   "settingLabelSessionsWaitingList": "Classes: a full class keeps a waiting list",
   "@settingLabelSessionsWaitingList": {

@@ -53,5 +53,10 @@ String? kindWord(KnownBusinessKind kind, AppLocalizations l10n, String key) =>
         l10n.lexiconWordStylists,
       (KnownBusinessKind.salon, 'sessionTimetablePractitioner') =>
         l10n.lexiconWordStylist,
+      (
+        KnownBusinessKind.practice || KnownBusinessKind.salon,
+        'sessionRosterParticipants',
+      ) =>
+        l10n.lexiconWordClients,
       _ => null,
     };

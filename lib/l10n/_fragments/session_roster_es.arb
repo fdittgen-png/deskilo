@@ -1,0 +1,15 @@
+{
+  "@@locale": "es",
+  "permViewRoster": "Ver las listas de asistencia de las clases",
+  "permAllowsViewRoster": "Leer quién está inscrito en cada sesión del día y quién vino.",
+  "permCheckInSessions": "Registrar la asistencia a las clases",
+  "permAllowsCheckInSessions": "Registrar a una persona en una sesión y marcar quién no vino, hasta el cierre de la asistencia.",
+  "settingLabelSessionsCheckInOpensMinutes": "Clases: apertura del registro (minutos antes)",
+  "settingHintSessionsCheckInOpensMinutes": "Cuántos minutos antes de una sesión el equipo y la entrada pueden registrar a las personas.",
+  "settingLabelSessionsSelfCheckInMinutes": "Clases: registro propio (minutos antes)",
+  "settingHintSessionsSelfCheckInMinutes": "Cuántos minutos antes de una sesión una persona puede registrarse desde la app. 0: solo el equipo y la entrada registran.",
+  "settingLabelSessionsAttendanceCloseMinutes": "Clases: cierre de la asistencia (minutos después)",
+  "settingHintSessionsAttendanceCloseMinutes": "Cuántos minutos después de una sesión se cierra su asistencia: quien no vino queda como ausente.",
+  "sessionRosterParticipants": "Participantes",
+  "lexiconWordClients": "Clientes"
+}

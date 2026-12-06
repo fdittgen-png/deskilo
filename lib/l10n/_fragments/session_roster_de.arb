@@ -1,0 +1,15 @@
+{
+  "@@locale": "de",
+  "permViewRoster": "Teilnehmerlisten der Kurse sehen",
+  "permAllowsViewRoster": "Lesen, wer für jede Sitzung des Tages gebucht ist und wer gekommen ist.",
+  "permCheckInSessions": "Anwesenheit in Kursen erfassen",
+  "permAllowsCheckInSessions": "Eine Person in einer Sitzung als anwesend erfassen und markieren, wer nicht gekommen ist, bis die Anwesenheit schließt.",
+  "settingLabelSessionsCheckInOpensMinutes": "Kurse: Erfassung öffnet (Minuten vorher)",
+  "settingHintSessionsCheckInOpensMinutes": "Wie viele Minuten vor einer Sitzung das Team und der Eingang Personen erfassen können.",
+  "settingLabelSessionsSelfCheckInMinutes": "Kurse: Selbsterfassung (Minuten vorher)",
+  "settingHintSessionsSelfCheckInMinutes": "Wie viele Minuten vor einer Sitzung sich eine Person in der App selbst erfassen kann. 0: nur das Team und der Eingang erfassen.",
+  "settingLabelSessionsAttendanceCloseMinutes": "Kurse: Anwesenheit schließt (Minuten danach)",
+  "settingHintSessionsAttendanceCloseMinutes": "Wie viele Minuten nach einer Sitzung ihre Anwesenheit schließt: Wer nicht gekommen ist, gilt dann als nicht erschienen.",
+  "sessionRosterParticipants": "Teilnehmende",
+  "lexiconWordClients": "Kundschaft"
+}

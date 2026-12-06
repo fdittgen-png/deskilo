@@ -22248,6 +22248,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lexiconWordAppointments => 'Appointments';
 
   @override
+  String get lexiconWordClients => 'Clients';
+
+  @override
   String get lexiconWordStylist => 'Stylist';
 
   @override
@@ -27565,6 +27568,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Approve the adjustment a stock count proposes.';
 
   @override
+  String get permAllowsCheckInSessions =>
+      'Check a person in to a session and mark who did not come, until the attendance closes.';
+
+  @override
   String get permAllowsConfigureTill =>
       'Build, publish, copy and reset the layout of a till: its keys, pages and tools. Cashiers use the published layout without this right.';
 
@@ -27709,6 +27716,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Read members\' e-mails, managed identities and postal data.';
 
   @override
+  String get permAllowsViewRoster =>
+      'Read who is booked in each session of the day and who came.';
+
+  @override
   String get permAllowsViewStock =>
       'See the stock: what is where, its lots and its movements.';
 
@@ -27725,6 +27736,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get permApproveStockAdjustments => 'Approve stock adjustments';
+
+  @override
+  String get permCheckInSessions => 'Check people in to classes';
 
   @override
   String get permConfigureTill => 'Lay out the tills';
@@ -27860,6 +27874,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get permViewPersonalData => 'Read members\' personal data';
+
+  @override
+  String get permViewRoster => 'See the rosters of classes';
 
   @override
   String get permViewStock => 'See the stock';
@@ -35546,6 +35563,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionRoomsTitle => 'Session rooms';
 
   @override
+  String get sessionRosterParticipants => 'Participants';
+
+  @override
   String get sessionSaveFailed => 'It could not be saved.';
 
   @override
@@ -36205,6 +36225,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Days a personal invitation can be redeemed after it is created. Invitations already sent keep their date. Can only be shortened.';
 
   @override
+  String get settingHintSessionsAttendanceCloseMinutes =>
+      'How many minutes after a session its attendance closes: whoever has not come is then a no-show.';
+
+  @override
   String get settingHintSessionsBookingClosesMinutes =>
       'How many minutes before a class its booking closes. 0 keeps it open until the start.';
 
@@ -36215,6 +36239,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingHintSessionsCancelDeadlineHours =>
       'Until how many hours before a class a booking is cancelled in time. A booking keeps the deadline it was made under.';
+
+  @override
+  String get settingHintSessionsCheckInOpensMinutes =>
+      'How many minutes before a session staff and the door can check people in.';
 
   @override
   String get settingHintSessionsLateCancelCost =>
@@ -36239,6 +36267,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingHintSessionsOfferHoldMinutes =>
       'How long a place offered to a waiting person who must pay first is held for them.';
+
+  @override
+  String get settingHintSessionsSelfCheckInMinutes =>
+      'How many minutes before a session a person can check themselves in from the app. 0: only staff and the door check people in.';
 
   @override
   String get settingHintSessionsWaitingList =>
@@ -36711,6 +36743,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingLabelSecurityInvitationExpiryDays => 'Invitation validity';
 
   @override
+  String get settingLabelSessionsAttendanceCloseMinutes =>
+      'Classes: attendance closes (minutes after)';
+
+  @override
   String get settingLabelSessionsBookingClosesMinutes =>
       'Classes: booking closes (minutes before)';
 
@@ -36721,6 +36757,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingLabelSessionsCancelDeadlineHours =>
       'Classes: cancel in time until (hours before)';
+
+  @override
+  String get settingLabelSessionsCheckInOpensMinutes =>
+      'Classes: check-in opens (minutes before)';
 
   @override
   String get settingLabelSessionsLateCancelCost =>
@@ -36745,6 +36785,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingLabelSessionsOfferHoldMinutes =>
       'Classes: a place offered is held for';
+
+  @override
+  String get settingLabelSessionsSelfCheckInMinutes =>
+      'Classes: self check-in (minutes before)';
 
   @override
   String get settingLabelSessionsWaitingList =>

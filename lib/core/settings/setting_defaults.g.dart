@@ -226,12 +226,16 @@ abstract final class SettingDefaults {
   static const int securityBadgeWorkspaceFailureLimit = 50;
   /// `security.invitation_expiry_days`
   static const int securityInvitationExpiryDays = 14;
+  /// `sessions.attendance_close_minutes`
+  static const int sessionsAttendanceCloseMinutes = 30;
   /// `sessions.booking_closes_minutes`
   static const int sessionsBookingClosesMinutes = 0;
   /// `sessions.booking_opens_days`
   static const int sessionsBookingOpensDays = 14;
   /// `sessions.cancel_deadline_hours`
   static const int sessionsCancelDeadlineHours = 12;
+  /// `sessions.check_in_opens_minutes`
+  static const int sessionsCheckInOpensMinutes = 30;
   /// `sessions.late_cancel_cost`
   static const String sessionsLateCancelCost = 'credit';
   /// `sessions.max_places_per_person`
@@ -244,6 +248,8 @@ abstract final class SettingDefaults {
   static const String sessionsNoShowCost = 'credit';
   /// `sessions.offer_hold_minutes`
   static const int sessionsOfferHoldMinutes = 30;
+  /// `sessions.self_check_in_minutes`
+  static const int sessionsSelfCheckInMinutes = 15;
   /// `sessions.waiting_list`
   static const bool sessionsWaitingList = true;
   /// `sessions.waiting_promote_until_minutes`

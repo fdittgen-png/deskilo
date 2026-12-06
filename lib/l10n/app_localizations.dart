@@ -35254,6 +35254,12 @@ abstract class AppLocalizations {
   /// **'Appointments'**
   String get lexiconWordAppointments;
 
+  /// #3635 a practice's and a salon's word for the people of a session
+  ///
+  /// In en, this message translates to:
+  /// **'Clients'**
+  String get lexiconWordClients;
+
   /// #3641 the word a business kind gives its sessions
   ///
   /// In en, this message translates to:
@@ -43868,6 +43874,12 @@ abstract class AppLocalizations {
   /// **'Approve the adjustment a stock count proposes.'**
   String get permAllowsApproveStockAdjustments;
 
+  /// #3635 the roles page: what checking people in allows
+  ///
+  /// In en, this message translates to:
+  /// **'Check a person in to a session and mark who did not come, until the attendance closes.'**
+  String get permAllowsCheckInSessions;
+
   /// #4448 the right to lay out the tills: what it allows
   ///
   /// In en, this message translates to:
@@ -44090,6 +44102,12 @@ abstract class AppLocalizations {
   /// **'Read members\' e-mails, managed identities and postal data.'**
   String get permAllowsViewPersonalData;
 
+  /// #3635 the roles page: what reading rosters allows
+  ///
+  /// In en, this message translates to:
+  /// **'Read who is booked in each session of the day and who came.'**
+  String get permAllowsViewRoster;
+
   /// #3628 roles at the desk: one line of what the permission allows
   ///
   /// In en, this message translates to:
@@ -44119,6 +44137,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Approve stock adjustments'**
   String get permApproveStockAdjustments;
+
+  /// #3635 the roles page: the right to check people in
+  ///
+  /// In en, this message translates to:
+  /// **'Check people in to classes'**
+  String get permCheckInSessions;
 
   /// #4448 the right to lay out the tills: its name
   ///
@@ -44389,6 +44413,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Read members\' personal data'**
   String get permViewPersonalData;
+
+  /// #3635 the roles page: the right to read rosters
+  ///
+  /// In en, this message translates to:
+  /// **'See the rosters of classes'**
+  String get permViewRoster;
 
   /// a permission in the role matrix (#3824)
   ///
@@ -56631,6 +56661,12 @@ abstract class AppLocalizations {
   /// **'Session rooms'**
   String get sessionRoomsTitle;
 
+  /// #3635 the roster: the people of a session (a lexicon key of the sessions surface)
+  ///
+  /// In en, this message translates to:
+  /// **'Participants'**
+  String get sessionRosterParticipants;
+
   /// #3630 the rooms and practitioners editors: sessionSaveFailed
   ///
   /// In en, this message translates to:
@@ -57633,6 +57669,12 @@ abstract class AppLocalizations {
   /// **'Days a personal invitation can be redeemed after it is created. Invitations already sent keep their date. Can only be shortened.'**
   String get settingHintSecurityInvitationExpiryDays;
 
+  /// #3635 settings: hint of sessions.attendance_close_minutes
+  ///
+  /// In en, this message translates to:
+  /// **'How many minutes after a session its attendance closes: whoever has not come is then a no-show.'**
+  String get settingHintSessionsAttendanceCloseMinutes;
+
   /// #3632 a booking rule in the settings
   ///
   /// In en, this message translates to:
@@ -57650,6 +57692,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Until how many hours before a class a booking is cancelled in time. A booking keeps the deadline it was made under.'**
   String get settingHintSessionsCancelDeadlineHours;
+
+  /// #3635 settings: hint of sessions.check_in_opens_minutes
+  ///
+  /// In en, this message translates to:
+  /// **'How many minutes before a session staff and the door can check people in.'**
+  String get settingHintSessionsCheckInOpensMinutes;
 
   /// #3632 a booking rule in the settings
   ///
@@ -57686,6 +57734,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'How long a place offered to a waiting person who must pay first is held for them.'**
   String get settingHintSessionsOfferHoldMinutes;
+
+  /// #3635 settings: hint of sessions.self_check_in_minutes
+  ///
+  /// In en, this message translates to:
+  /// **'How many minutes before a session a person can check themselves in from the app. 0: only staff and the door check people in.'**
+  String get settingHintSessionsSelfCheckInMinutes;
 
   /// #3632 a booking rule in the settings
   ///
@@ -58479,6 +58533,12 @@ abstract class AppLocalizations {
   /// **'Invitation validity'**
   String get settingLabelSecurityInvitationExpiryDays;
 
+  /// #3635 settings: label of sessions.attendance_close_minutes
+  ///
+  /// In en, this message translates to:
+  /// **'Classes: attendance closes (minutes after)'**
+  String get settingLabelSessionsAttendanceCloseMinutes;
+
   /// #3632 a booking rule in the settings
   ///
   /// In en, this message translates to:
@@ -58496,6 +58556,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Classes: cancel in time until (hours before)'**
   String get settingLabelSessionsCancelDeadlineHours;
+
+  /// #3635 settings: label of sessions.check_in_opens_minutes
+  ///
+  /// In en, this message translates to:
+  /// **'Classes: check-in opens (minutes before)'**
+  String get settingLabelSessionsCheckInOpensMinutes;
 
   /// #3632 a booking rule in the settings
   ///
@@ -58532,6 +58598,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Classes: a place offered is held for'**
   String get settingLabelSessionsOfferHoldMinutes;
+
+  /// #3635 settings: label of sessions.self_check_in_minutes
+  ///
+  /// In en, this message translates to:
+  /// **'Classes: self check-in (minutes before)'**
+  String get settingLabelSessionsSelfCheckInMinutes;
 
   /// #3632 a booking rule in the settings
   ///

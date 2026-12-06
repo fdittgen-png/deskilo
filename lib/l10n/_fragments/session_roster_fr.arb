@@ -1,0 +1,15 @@
+{
+  "@@locale": "fr",
+  "permViewRoster": "Voir les listes de présence des cours",
+  "permAllowsViewRoster": "Lire qui est inscrit à chaque séance du jour et qui est venu.",
+  "permCheckInSessions": "Pointer les présences aux cours",
+  "permAllowsCheckInSessions": "Pointer une personne à une séance et marquer qui n'est pas venu, jusqu'à la clôture des présences.",
+  "settingLabelSessionsCheckInOpensMinutes": "Cours : ouverture du pointage (minutes avant)",
+  "settingHintSessionsCheckInOpensMinutes": "Combien de minutes avant une séance l'équipe et l'entrée peuvent pointer les personnes.",
+  "settingLabelSessionsSelfCheckInMinutes": "Cours : pointage par la personne (minutes avant)",
+  "settingHintSessionsSelfCheckInMinutes": "Combien de minutes avant une séance une personne peut se pointer depuis l'app. 0 : seuls l'équipe et l'entrée pointent.",
+  "settingLabelSessionsAttendanceCloseMinutes": "Cours : clôture des présences (minutes après)",
+  "settingHintSessionsAttendanceCloseMinutes": "Combien de minutes après une séance ses présences sont closes : qui n'est pas venu est alors absent.",
+  "sessionRosterParticipants": "Participants",
+  "lexiconWordClients": "Clients"
+}

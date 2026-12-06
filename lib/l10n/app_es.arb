@@ -13605,6 +13605,7 @@
   "levelSupplementLabel": "Reservas de planta",
   "lexiconWordAppointment": "Cita",
   "lexiconWordAppointments": "Citas",
+  "lexiconWordClients": "Clientes",
   "lexiconWordStylist": "Estilista",
   "lexiconWordStylists": "Estilistas",
   "lexiconWordTeacher": "Profesor",
@@ -16004,6 +16005,7 @@
   "permAllowsApproveCounterDiscounts": "Dar a una línea de caja un descuento por encima del límite del negocio, o aprobarlo para otro cajero con su PIN.",
   "permAllowsApproveExpenses": "Aprobar los gastos que presentan los miembros.",
   "permAllowsApproveStockAdjustments": "Aprobar el ajuste que propone un recuento.",
+  "permAllowsCheckInSessions": "Registrar a una persona en una sesión y marcar quién no vino, hasta el cierre de la asistencia.",
   "permAllowsConfigureTill": "Crear, publicar, copiar y restablecer el diseño de una caja: sus teclas, páginas y herramientas. Los cajeros usan el diseño publicado sin este derecho.",
   "permAllowsCountStock": "Contar las líneas de una tarea de recuento cíclico sin ver lo que contiene el registro: las tareas y el recuento de cada línea, nada más.",
   "permAllowsDeployToDev": "Actualizar el espacio de desarrollo desde producción.",
@@ -16041,6 +16043,7 @@
   "permAllowsViewMyMoney": "Ver la propia cuenta, el extracto y las facturas.",
   "permAllowsViewNegotiations": "Consultar el acuerdo comercial de un miembro.",
   "permAllowsViewPersonalData": "Consultar los correos, identidades gestionadas y datos postales de los miembros.",
+  "permAllowsViewRoster": "Leer quién está inscrito en cada sesión del día y quién vino.",
   "permAllowsViewStock": "Ver las existencias: qué está dónde, sus lotes y sus movimientos.",
   "permAllowsWorkspaceSettings": "Editar la identidad del espacio, sus reglas de reserva y sus funciones.",
   "permApproveCounterDiscounts": "Aprobar un descuento por encima del límite en la caja",
@@ -16049,6 +16052,7 @@
     "description": "Permission label (#513)"
   },
   "permApproveStockAdjustments": "Aprobar ajustes de existencias",
+  "permCheckInSessions": "Registrar la asistencia a las clases",
   "permConfigureTill": "Organizar las cajas",
   "permCountStock": "Contar el stock a ciegas",
   "permDeployToDev": "Desplegar en desarrollo",
@@ -16181,6 +16185,7 @@
   "@permViewPersonalData": {
     "description": "#982 permission catalog: permViewPersonalData"
   },
+  "permViewRoster": "Ver las listas de asistencia de las clases",
   "permViewStock": "Ver las existencias",
   "permWorkspaceSettings": "Editar la configuración del espacio",
   "@permWorkspaceSettings": {
@@ -21241,6 +21246,7 @@
   "sessionRoomsEmpty": "Aún no hay salas.",
   "sessionRoomsSubtitle": "Las salas donde se imparten las sesiones, con su tipo y el número de personas que admiten.",
   "sessionRoomsTitle": "Salas de sesiones",
+  "sessionRosterParticipants": "Participantes",
   "sessionSaveFailed": "No se pudo guardar.",
   "sessionSubscriptionCancelledFrom": "Cancelado desde el {date}",
   "@sessionSubscriptionCancelledFrom": {
@@ -21650,6 +21656,7 @@
   "@settingHintSecurityInvitationExpiryDays": {
     "description": "#2485 settings: Setting hint."
   },
+  "settingHintSessionsAttendanceCloseMinutes": "Cuántos minutos después de una sesión se cierra su asistencia: quien no vino queda como ausente.",
   "settingHintSessionsBookingClosesMinutes": "Cuántos minutos antes de una clase se cierran las reservas. 0 las deja abiertas hasta el inicio.",
   "@settingHintSessionsBookingClosesMinutes": {
     "description": "#3632 a booking rule in the settings"
@@ -21662,6 +21669,7 @@
   "@settingHintSessionsCancelDeadlineHours": {
     "description": "#3632 a booking rule in the settings"
   },
+  "settingHintSessionsCheckInOpensMinutes": "Cuántos minutos antes de una sesión el equipo y la entrada pueden registrar a las personas.",
   "settingHintSessionsLateCancelCost": "credit: la sesión usada queda gastada; nothing: se devuelve.",
   "@settingHintSessionsLateCancelCost": {
     "description": "#3632 a booking rule in the settings"
@@ -21686,6 +21694,7 @@
   "@settingHintSessionsOfferHoldMinutes": {
     "description": "#3632 a booking rule in the settings"
   },
+  "settingHintSessionsSelfCheckInMinutes": "Cuántos minutos antes de una sesión una persona puede registrarse desde la app. 0: solo el equipo y la entrada registran.",
   "settingHintSessionsWaitingList": "Una plaza liberada pasa a la primera persona en espera.",
   "@settingHintSessionsWaitingList": {
     "description": "#3632 a booking rule in the settings"
@@ -21968,6 +21977,7 @@
   "@settingLabelSecurityInvitationExpiryDays": {
     "description": "#2485 settings: Setting label."
   },
+  "settingLabelSessionsAttendanceCloseMinutes": "Clases: cierre de la asistencia (minutos después)",
   "settingLabelSessionsBookingClosesMinutes": "Clases: cierre de reservas (minutos antes)",
   "@settingLabelSessionsBookingClosesMinutes": {
     "description": "#3632 a booking rule in the settings"
@@ -21980,6 +21990,7 @@
   "@settingLabelSessionsCancelDeadlineHours": {
     "description": "#3632 a booking rule in the settings"
   },
+  "settingLabelSessionsCheckInOpensMinutes": "Clases: apertura del registro (minutos antes)",
   "settingLabelSessionsLateCancelCost": "Clases: coste de una cancelación tardía",
   "@settingLabelSessionsLateCancelCost": {
     "description": "#3632 a booking rule in the settings"
@@ -22004,6 +22015,7 @@
   "@settingLabelSessionsOfferHoldMinutes": {
     "description": "#3632 a booking rule in the settings"
   },
+  "settingLabelSessionsSelfCheckInMinutes": "Clases: registro propio (minutos antes)",
   "settingLabelSessionsWaitingList": "Clases: lista de espera en una clase completa",
   "@settingLabelSessionsWaitingList": {
     "description": "#3632 a booking rule in the settings"

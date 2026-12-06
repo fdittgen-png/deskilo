@@ -22408,6 +22408,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get lexiconWordAppointments => 'Citas';
 
   @override
+  String get lexiconWordClients => 'Clientes';
+
+  @override
   String get lexiconWordStylist => 'Estilista';
 
   @override
@@ -27761,6 +27764,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Aprobar el ajuste que propone un recuento.';
 
   @override
+  String get permAllowsCheckInSessions =>
+      'Registrar a una persona en una sesión y marcar quién no vino, hasta el cierre de la asistencia.';
+
+  @override
   String get permAllowsConfigureTill =>
       'Crear, publicar, copiar y restablecer el diseño de una caja: sus teclas, páginas y herramientas. Los cajeros usan el diseño publicado sin este derecho.';
 
@@ -27907,6 +27914,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Consultar los correos, identidades gestionadas y datos postales de los miembros.';
 
   @override
+  String get permAllowsViewRoster =>
+      'Leer quién está inscrito en cada sesión del día y quién vino.';
+
+  @override
   String get permAllowsViewStock =>
       'Ver las existencias: qué está dónde, sus lotes y sus movimientos.';
 
@@ -27923,6 +27934,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get permApproveStockAdjustments => 'Aprobar ajustes de existencias';
+
+  @override
+  String get permCheckInSessions => 'Registrar la asistencia a las clases';
 
   @override
   String get permConfigureTill => 'Organizar las cajas';
@@ -28060,6 +28074,9 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get permViewPersonalData =>
       'Consultar los datos personales de los miembros';
+
+  @override
+  String get permViewRoster => 'Ver las listas de asistencia de las clases';
 
   @override
   String get permViewStock => 'Ver las existencias';
@@ -35810,6 +35827,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get sessionRoomsTitle => 'Salas de sesiones';
 
   @override
+  String get sessionRosterParticipants => 'Participantes';
+
+  @override
   String get sessionSaveFailed => 'No se pudo guardar.';
 
   @override
@@ -36468,6 +36488,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Días en que una invitación personal puede canjearse tras crearse. Las invitaciones ya enviadas conservan su fecha. Solo se puede acortar.';
 
   @override
+  String get settingHintSessionsAttendanceCloseMinutes =>
+      'Cuántos minutos después de una sesión se cierra su asistencia: quien no vino queda como ausente.';
+
+  @override
   String get settingHintSessionsBookingClosesMinutes =>
       'Cuántos minutos antes de una clase se cierran las reservas. 0 las deja abiertas hasta el inicio.';
 
@@ -36478,6 +36502,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get settingHintSessionsCancelDeadlineHours =>
       'Hasta cuántas horas antes de una clase una cancelación es a tiempo. Una reserva conserva el plazo con el que se hizo.';
+
+  @override
+  String get settingHintSessionsCheckInOpensMinutes =>
+      'Cuántos minutos antes de una sesión el equipo y la entrada pueden registrar a las personas.';
 
   @override
   String get settingHintSessionsLateCancelCost =>
@@ -36502,6 +36530,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get settingHintSessionsOfferHoldMinutes =>
       'Cuánto tiempo se reserva una plaza a una persona en espera que debe pagar antes.';
+
+  @override
+  String get settingHintSessionsSelfCheckInMinutes =>
+      'Cuántos minutos antes de una sesión una persona puede registrarse desde la app. 0: solo el equipo y la entrada registran.';
 
   @override
   String get settingHintSessionsWaitingList =>
@@ -37005,6 +37037,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Validez de una invitación';
 
   @override
+  String get settingLabelSessionsAttendanceCloseMinutes =>
+      'Clases: cierre de la asistencia (minutos después)';
+
+  @override
   String get settingLabelSessionsBookingClosesMinutes =>
       'Clases: cierre de reservas (minutos antes)';
 
@@ -37015,6 +37051,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get settingLabelSessionsCancelDeadlineHours =>
       'Clases: cancelar a tiempo hasta (horas antes)';
+
+  @override
+  String get settingLabelSessionsCheckInOpensMinutes =>
+      'Clases: apertura del registro (minutos antes)';
 
   @override
   String get settingLabelSessionsLateCancelCost =>
@@ -37039,6 +37079,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get settingLabelSessionsOfferHoldMinutes =>
       'Clases: una plaza ofrecida se reserva durante';
+
+  @override
+  String get settingLabelSessionsSelfCheckInMinutes =>
+      'Clases: registro propio (minutos antes)';
 
   @override
   String get settingLabelSessionsWaitingList =>
