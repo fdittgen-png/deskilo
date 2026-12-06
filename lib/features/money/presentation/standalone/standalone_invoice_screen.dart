@@ -86,8 +86,9 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
       switch (next) {
         case AsyncData(:final value):
           setState(() => _from(value));
+        // #4414 kept: steers the composer only; an engagement not read leaves an invoice written by hand
         case AsyncError():
-          setState(() => _waiting = false); // an engagement not read leaves an invoice written by hand
+          setState(() => _waiting = false);
         case _:
           break;
       }
