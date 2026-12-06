@@ -23,6 +23,9 @@ const _priceTagBoardId = 'demo-board-tag';
 /// #4473 -- the Demo's seat display: a third board, showing the studio's second seat.
 const _seatBoardId = 'demo-board-seat';
 
+/// The place the Demo's seat display shows, as the plan names it (the Demo's data, like its item names).
+const _seatPlaceName = 'First floor › Studio › Team desk › S2';
+
 /// The QR code the Demo's till board shows (the tests scan it).
 @visibleForTesting
 const demoTillBoardQr =
@@ -93,7 +96,7 @@ class DemoTillBoards implements TillBoardPort {
     status: TillBoardStatus.paired,
     lastSeen: _now().subtract(_contactAge),
     purpose: TillBoardPurpose.seatDisplay,
-    place: TillBoardPlace(kind: 'seat', id: DemoSpace.studioSeats.last, label: 'First floor › Studio › Team desk › S2'),
+    place: TillBoardPlace(kind: 'seat', id: DemoSpace.studioSeats.last, label: _seatPlaceName),
   );
 
   @override
