@@ -18,6 +18,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/adaptive/window_class.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/row_menu.dart';
 import '../../../../core/ui/kit/status_chip.dart';
@@ -30,9 +31,9 @@ import '../../providers/till_layout_providers.dart';
 import '../../providers/till_providers.dart';
 import 'cash_entry_sheet.dart';
 import 'close_sheet.dart';
-import 'drawer_text.dart';
 import 'offline_review.dart';
 import 'open_sheet.dart';
+import 'till_act.dart';
 import 'till_edit_sheet.dart';
 
 /// The card of [till]. [canManage] is whether the person may edit tills (the sites' managers).
@@ -268,17 +269,17 @@ class TillCard extends ConsumerWidget {
                     next(
                       'drawer-open-${till.id}',
                       l10n.tillDrawerOpenAction,
-                      () => _open(context, ref),
+                      () => runTillAct(context, 'open-${till.id}', () => _open(context, ref)),
                     ),
                   if (session != null) ...[
                     next(
                       'drawer-close-${till.id}',
                       l10n.tillDrawerCloseAction,
-                      () => _close(context, ref, session),
+                      () => runTillAct(context, 'close-${till.id}', () => _close(context, ref, session)),
                     ),
                     OutlinedButton(
                       key: ValueKey('drawer-entry-${till.id}'),
-                      onPressed: () => _entry(context, ref, session),
+                      onPressed: () => runTillAct(context, 'entry-${till.id}', () => _entry(context, ref, session)),
                       child: Text(l10n.tillDrawerCashAction),
                     ),
                   ],
@@ -313,16 +314,12 @@ class _Expected extends ConsumerWidget {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final money = appFormatOf(context).moneyIn(currency);
-    return ref
-        .watch(
-          drawerExpectedProvider((
-            workspaceId: workspaceId,
-            sessionId: sessionId,
-          )),
-        )
-        .when(
-          loading: () => const SizedBox.shrink(),
-          error: (e, _) => Text(drawerProblemText(l10n, e)),
+    final read = drawerExpectedProvider((workspaceId: workspaceId, sessionId: sessionId));
+    // #4628 -- loading, failure with Try again and the answer are three pictures
+    return AsyncReadBody.part(
+          value: ref.watch(read),
+          retryKey: ValueKey('drawer-expected-retry-$sessionId'),
+          onRetry: () => ref.invalidate(read),
           data: (cash) => Padding(
             padding: const EdgeInsets.only(top: AppSpacing.sm),
             child: cash == null

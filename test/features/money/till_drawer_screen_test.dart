@@ -61,6 +61,8 @@ Future<void> _open(
   List<PurchaseSummary> purchases = const [],
   Set<WorkspacePermission>? permissions,
   Map<String, String> sites = const {},
+  bool keepsReasons = false,
+  bool settingsFail = false,
 }) async {
   drawer.rules = () => settings;
   await pumpApp(
@@ -69,10 +71,11 @@ Future<void> _open(
     size: size,
     overrides: [
       tillDrawerPortProvider.overrideWithValue(drawer),
-      drawerSettingsProvider.overrideWith((ref) => settings),
+      drawerSettingsProvider.overrideWith((ref) => settingsFail ? Future<DrawerSettings>.error(StateError('settings not read')) : settings),
       if (offline != null) tillOfflinePortProvider.overrideWithValue(offline),
       purchasesProvider.overrideWith((ref, id) async => purchases),
       leaseSiteNamesProvider.overrideWithValue(sites),
+      cashReasonsEditableProvider.overrideWithValue(keepsReasons),
       if (permissions != null) ...[
         enabledFeaturesSyncProvider.overrideWithValue({WorkspaceFeature.purchases}),
         myPermissionsProvider.overrideWithValue(permissions),
@@ -80,6 +83,15 @@ Future<void> _open(
     ],
   );
   await _settle(tester);
+}
+
+/// #4626 -- the drawer whose reasons and expected cash are not read.
+class _FailingReads extends DemoTillDrawer {
+  @override
+  Future<List<CashReason>> cashReasons(String workspaceId) => Future.error(StateError('reasons not read'));
+
+  @override
+  Future<DrawerCash> expected(String workspaceId, {required String sessionId}) => Future.error(StateError('expected not read'));
 }
 
 /// #4631 -- the drawer that counts the till saves it is asked for.
@@ -123,6 +135,8 @@ void main() {
         final drawer = DemoTillDrawer();
         await _open(tester, drawer, size);
         expect(find.text('Front counter'), findsOneWidget);
+        // #4627 -- a business without till boards sees its tills first, no console above them
+        expect(find.byKey(const ValueKey('terminal-console')), findsNothing);
         expect(find.byKey(const ValueKey('drawer-state-demo-till-front')), findsOneWidget);
         expect(find.text(_en.tillDrawerStateClosed), findsWidgets);
         await _tap(tester, 'drawer-open-demo-till-front');
@@ -270,6 +284,55 @@ void main() {
         expect(find.text(_en.tillDrawerEntryDone), findsOneWidget);
         expect(find.textContaining('95.00'), findsWidgets);
       });
+
+      // #4626 -- a till's act whose read fails says so, with Try again; a double tap opens one sheet
+      testWidgets('opening a till whose settings are not read says so, and opens nothing', (tester) async {
+        await _open(tester, DemoTillDrawer(), size, settingsFail: true);
+        await _tap(tester, 'drawer-open-demo-till-front');
+        expect(find.descendant(of: find.byType(SnackBar), matching: find.text(_en.readStateFailed)), findsOneWidget);
+        expect(find.descendant(of: find.byType(SnackBar), matching: find.text(_en.commonRetry)), findsOneWidget);
+        expect(find.byKey(const ValueKey('drawer-float')), findsNothing);
+      });
+
+      testWidgets('paying in or out and closing, when the reasons or the expected cash are not read, say so', (tester) async {
+        final drawer = _FailingReads()..canSeeFinances = () => true;
+        await drawer.openSession('ws-1', requestId: 'seed', tillId: 'demo-till-front', floatMinor: 10000);
+        await _open(tester, drawer, size);
+        await _tap(tester, 'drawer-entry-demo-till-front');
+        expect(find.descendant(of: find.byType(SnackBar), matching: find.text(_en.readStateFailed)), findsOneWidget);
+        expect(find.byKey(const ValueKey('drawer-entry-submit')), findsNothing);
+        ScaffoldMessenger.of(tester.element(find.byType(Scaffold).first)).clearSnackBars();
+        await _settle(tester);
+        await _tap(tester, 'drawer-close-demo-till-front');
+        expect(find.descendant(of: find.byType(SnackBar), matching: find.text(_en.readStateFailed)), findsOneWidget);
+      });
+
+      testWidgets('two quick taps on Open the till open one sheet', (tester) async {
+        await _open(tester, DemoTillDrawer(), size);
+        final open = find.byKey(const ValueKey('drawer-open-demo-till-front'));
+        await tester.ensureVisible(open);
+        await tester.tap(open);
+        await tester.tap(open, warnIfMissed: false);
+        await _settle(tester);
+        expect(find.byKey(const ValueKey('drawer-float')), findsOneWidget);
+      });
+
+      // #4629 -- a kind without an active reason: said, and leading to the reasons for whoever keeps them
+      for (final keeps in const [true, false]) {
+        testWidgets('no active reason to pay out with: the sheet says so, ${keeps ? 'and leads to the reasons' : 'and who adds them'}', (tester) async {
+          final drawer = await _openedDrawer(seesFinances: true);
+          for (final r in await drawer.cashReasons('ws-1')) {
+            if (r.processes.contains(CashReasonProcess.paidOut)) {
+              await drawer.saveCashReason('ws-1', code: r.code, name: r.name ?? '', processes: r.processes, archived: true);
+            }
+          }
+          await _open(tester, drawer, size, keepsReasons: keeps);
+          await _tap(tester, 'drawer-entry-demo-till-front');
+          expect(find.text(_en.tillDrawerReasonsNone), findsOneWidget);
+          expect(find.byKey(const ValueKey('drawer-reasons-open')), keeps ? findsOneWidget : findsNothing);
+          expect(find.text(_en.tillDrawerReasonsAsk), keeps ? findsNothing : findsOneWidget);
+        });
+      }
 
       testWidgets('a paid-out names the purchase it paid; a paid-in names none', (tester) async {
         final drawer = _Recording()..canSeeFinances = () => true;
@@ -431,6 +494,25 @@ void _offlineReview() {
     await _open(tester, await _openedDrawer(), const Size(1440, 900));
     expect(find.text(_en.tillOfflineReviewTitle), findsNothing);
   });
+
+  // #4628 -- a failed read is said with Try again, never shown as nothing to look at
+  testWidgets('an offline review that cannot be read says so, with Try again', (tester) async {
+    await _open(tester, await _openedDrawer(), const Size(1440, 900), offline: _OfflineUnread());
+    expect(find.byWidgetPredicate((w) => w.key is ValueKey<String> && (w.key! as ValueKey<String>).value.startsWith('drawer-offline-retry-')), findsOneWidget);
+  });
+
+  testWidgets("a till card whose expected cash cannot be read says so, with Try again", (tester) async {
+    final drawer = _FailingReads()..canSeeFinances = () => true;
+    await drawer.openSession('ws-1', requestId: 'seed', tillId: 'demo-till-front', floatMinor: 10000);
+    await _open(tester, drawer, const Size(1440, 900));
+    expect(find.byWidgetPredicate((w) => w.key is ValueKey<String> && (w.key! as ValueKey<String>).value.startsWith('drawer-expected-retry-')), findsOneWidget);
+  });
+}
+
+/// #4628 -- the offline list that cannot be read.
+class _OfflineUnread extends _OfflineList {
+  @override
+  Future<OfflineList> list(String workspaceId, {required String sessionId}) => Future.error(StateError('offline list not read'));
 }
 
 void _demoRefusesOutsideThePick() {

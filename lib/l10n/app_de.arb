@@ -6784,6 +6784,10 @@
   "@engagementsNew": {
     "description": "service engagements (#4178)"
   },
+  "engagementsNoCustomer": "Noch kein Kunde für einen Auftrag: legen Sie zuerst einen unter Rechnungskunden an.",
+  "@engagementsNoCustomer": {
+    "description": "#4628 New engagement: no customer exists yet"
+  },
   "engagementsTitle": "Leistungsaufträge",
   "@engagementsTitle": {
     "description": "service engagements (#4178)"
@@ -26990,7 +26994,6 @@
   "tillDrawerClosedTitle": "Kasse geschlossen",
   "tillDrawerConsoleEmpty": "Auf keinem Terminal ist ein Verkauf offen. Was ein Terminal erfasst, erscheint hier, sobald es gewählt wird, mit den Preisen von Deskilo.",
   "tillDrawerConsoleLine": "{quantity} × {label}",
-  "tillDrawerConsoleRevision": "Offener Verkauf, Änderung {revision}",
   "tillDrawerConsoleTitle": "Terminal-Konsole",
   "tillDrawerCounted": "Im Fach gezähltes Bargeld",
   "tillDrawerCountedHelp": "Zählen Sie, was in der Schublade liegt.",
@@ -27037,6 +27040,14 @@
   "tillDrawerOpenFirstTitle": "Keine Kasse ist offen",
   "tillDrawerOpenTitle": "{till} öffnen",
   "tillDrawerOpened": "Die Kassenlade ist offen.",
+  "tillDrawerReasonsAsk": "Wer die Kasse einrichtet, legt die Gründe an.",
+  "@tillDrawerReasonsAsk": {
+    "description": "#4629 a drawer sheet: who adds the reasons, for whoever does not keep them"
+  },
+  "tillDrawerReasonsNone": "Dieses Unternehmen hat noch keinen Grund dieser Art.",
+  "@tillDrawerReasonsNone": {
+    "description": "#4629 a drawer sheet: no active reason of the kind asked"
+  },
   "tillDrawerRefusalAboveLimit": "Eine so hohe Entnahme erfasst jemand, der ausgehende Zahlungen erfassen darf.",
   "tillDrawerRefusalAlreadyOpen": "Diese Kasse ist schon offen. Zählen und schließen Sie sie, bevor Sie sie erneut öffnen oder abschalten.",
   "tillDrawerRefusalDenominations": "Die Zählungen nach Stückelung ergeben nicht den Betrag.",

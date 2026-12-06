@@ -154,5 +154,9 @@
   },
   "@engagementUnreached": {
     "description": "service engagements (#4178)"
+  },
+  "engagementsNoCustomer": "Ancora nessun cliente per un incarico: aggiungetene prima uno in Clienti fatturati.",
+  "@engagementsNoCustomer": {
+    "description": "#4628 New engagement: no customer exists yet"
   }
 }

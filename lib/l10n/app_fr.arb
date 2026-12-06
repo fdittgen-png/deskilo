@@ -6784,6 +6784,10 @@
   "@engagementsNew": {
     "description": "service engagements (#4178)"
   },
+  "engagementsNoCustomer": "Aucun client à engager pour l’instant : ajoutez-en un d’abord dans Clients facturés.",
+  "@engagementsNoCustomer": {
+    "description": "#4628 New engagement: no customer exists yet"
+  },
   "engagementsTitle": "Prestations suivies",
   "@engagementsTitle": {
     "description": "service engagements (#4178)"
@@ -26990,7 +26994,6 @@
   "tillDrawerClosedTitle": "Caisse fermée",
   "tillDrawerConsoleEmpty": "Aucune vente n'est ouverte sur un terminal. Ce qu'un terminal enregistre s'affiche ici dès qu'il est choisi, avec les prix donnés par Deskilo.",
   "tillDrawerConsoleLine": "{quantity} × {label}",
-  "tillDrawerConsoleRevision": "Vente ouverte, modification {revision}",
   "tillDrawerConsoleTitle": "Console du terminal",
   "tillDrawerCounted": "Espèces comptées dans le tiroir",
   "tillDrawerCountedHelp": "Comptez ce qui est dans le tiroir.",
@@ -27037,6 +27040,14 @@
   "tillDrawerOpenFirstTitle": "Aucune caisse n'est ouverte",
   "tillDrawerOpenTitle": "Ouvrir {till}",
   "tillDrawerOpened": "Le tiroir-caisse est ouvert.",
+  "tillDrawerReasonsAsk": "La personne qui configure la caisse ajoute les motifs.",
+  "@tillDrawerReasonsAsk": {
+    "description": "#4629 a drawer sheet: who adds the reasons, for whoever does not keep them"
+  },
+  "tillDrawerReasonsNone": "Cette entreprise n’a encore aucun motif de ce type.",
+  "@tillDrawerReasonsNone": {
+    "description": "#4629 a drawer sheet: no active reason of the kind asked"
+  },
   "tillDrawerRefusalAboveLimit": "Une sortie de cette importance est enregistrée par une personne qui peut enregistrer des paiements sortants.",
   "tillDrawerRefusalAlreadyOpen": "Cette caisse est déjà ouverte. Comptez-la et fermez-la avant de la rouvrir ou de la désactiver.",
   "tillDrawerRefusalDenominations": "Les comptages par coupure ne font pas le montant.",
