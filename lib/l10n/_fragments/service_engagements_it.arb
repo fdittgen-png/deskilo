@@ -164,5 +164,29 @@
   "engagementCancelReasonMissing": "Indichi perché viene annullato.",
   "engagementSaidStarted": "Il servizio è avviato.",
   "engagementSaidDone": "Il servizio è concluso.",
-  "engagementSaidCancelled": "Il servizio è annullato."
+  "engagementSaidCancelled": "Il servizio è annullato.",
+  "engagementInvoiceIt": "Fatturarlo",
+  "@engagementInvoiceIt": {
+    "description": "#4636 the act that opens the standalone invoice written from a direct engagement."
+  },
+  "engagementLinkInvoice": "Collega una fattura",
+  "@engagementLinkInvoice": {
+    "description": "#4636 the act (and its dialog's title) that links a direct engagement to the invoice line that billed it."
+  },
+  "engagementLinkChoose": "Quale riga di fattura ha fatturato questo servizio?",
+  "@engagementLinkChoose": {
+    "description": "#4636 the question above the invoice lines offered for a link."
+  },
+  "engagementLinkNone": "Nessuna fattura emessa a questo cliente ha una riga da collegare.",
+  "@engagementLinkNone": {
+    "description": "#4636 said when no invoice line may be linked."
+  },
+  "engagementSaidLinked": "Il servizio è collegato alla fattura.",
+  "@engagementSaidLinked": {
+    "description": "#4636 said once the engagement is linked to an invoice line."
+  },
+  "engagementLinkLater": "La fattura è emessa, ma non è stato possibile collegarla: collegala dal servizio.",
+  "@engagementLinkLater": {
+    "description": "#4636 said when the invoice is issued but the link was not made."
+  }
 }

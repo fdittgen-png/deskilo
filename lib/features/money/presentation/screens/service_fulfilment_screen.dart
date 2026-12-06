@@ -8,11 +8,13 @@
 // answer never came is retried under the SAME request identity. On a large
 // window it stands beside its list, which gives it the way to close; below it,
 // it is a page of its own.
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show CommercialSourceKind;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/failure/app_failure.dart';
+import '../../../../core/features/enabled_feature_keys.dart';
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/ids/request_id.dart';
@@ -28,9 +30,11 @@ import '../../../../core/ui/kit/page_title.dart';
 import '../../domain/service_fulfilment.dart';
 import '../../providers/billing_customer_providers.dart';
 import '../../providers/service_fulfilment_providers.dart';
+import '../engagements/engagement_invoice_link.dart';
 import '../engagements/engagement_text.dart';
 import '../invoicing/invoicing_customer_actions.dart' show invoicesPath;
 import '../quotes/quote_text.dart';
+import '../standalone/standalone_invoice_screen.dart' show StandaloneInvoiceScreen;
 import 'money_view_data.dart';
 
 class ServiceFulfilmentScreen extends ConsumerStatefulWidget {
@@ -52,46 +56,84 @@ class _State extends ConsumerState<ServiceFulfilmentScreen> {
   /// The request identity of a step whose answer is not known yet, by its intent.
   final _pending = <String, String>{};
 
-  Future<void> _step(String workspaceId, ServiceFulfilment e, FulfilmentState to, {String reason = ''}) async {
+  Future<void> _step(String workspaceId, ServiceFulfilment e, FulfilmentState to, {String reason = ''}) {
     final l10n = context.l10n;
     final intent = '${e.id}|${e.revision}|${to.wire}|$reason';
+    final requestId = _pending.putIfAbsent(intent, newRequestId);
+    return _send(
+      workspaceId,
+      e.id,
+      () => ref.read(serviceFulfilmentCommandProvider).step(workspaceId, e, to: to, requestId: requestId, reason: reason),
+      // #4638 -- a step taken is said
+      done: switch (to) {
+        FulfilmentState.started => l10n.engagementSaidStarted,
+        FulfilmentState.done => l10n.engagementSaidDone,
+        FulfilmentState.cancelled => l10n.engagementSaidCancelled,
+        FulfilmentState.ordered => engagementStateLabel(l10n, to),
+      },
+      // the request identity is kept for the retry of an answer that never came
+      settled: () => _pending.remove(intent),
+    );
+  }
+
+  /// One command on the engagement: busy while it is out; done is said, a refusal is worded under it and the
+  /// engagement read again (a stale or refused step is answered by what the engagement is now), an answer that never
+  /// came is said and may be asked again.
+  Future<void> _send<T>(
+    String workspaceId,
+    String fulfilmentId,
+    Future<CommandOutcome<T>> Function() send, {
+    required String done,
+    VoidCallback? settled,
+  }) async {
+    final l10n = context.l10n;
     setState(() {
       _busy = true;
       _said = null;
     });
-    final outcome = await ref
-        .read(serviceFulfilmentCommandProvider)
-        .step(workspaceId, e, to: to, requestId: _pending.putIfAbsent(intent, newRequestId), reason: reason);
+    final outcome = await send();
     if (!mounted) return;
-    switch (outcome) {
-      case CommandDone():
-        _pending.remove(intent);
-        _said = null;
-        // #4638 -- a step taken is said
-        AppSnack.success(context, switch (to) {
-          FulfilmentState.started => l10n.engagementSaidStarted,
-          FulfilmentState.done => l10n.engagementSaidDone,
-          FulfilmentState.cancelled => l10n.engagementSaidCancelled,
-          FulfilmentState.ordered => engagementStateLabel(l10n, to),
-        });
-        ref
-          ..invalidate(serviceFulfilmentProvider((workspaceId: workspaceId, fulfilmentId: e.id)))
-          ..invalidate(serviceFulfilmentsProvider(workspaceId));
-      case CommandRefused(refusal: Refusal(cause: final FulfilmentRefusal refusal)):
-        _pending.remove(intent);
-        _said = engagementRefusalText(l10n, refusal);
-        // a stale or refused step is answered by what the engagement is now
-        ref.invalidate(serviceFulfilmentProvider((workspaceId: workspaceId, fulfilmentId: e.id)));
-      case _:
-        _said = l10n.engagementUnreached; // the request identity is kept for the retry
+    final refusal = switch (outcome) {
+      CommandRefused(refusal: Refusal(cause: final FulfilmentRefusal r)) => r,
+      _ => null,
+    };
+    final answered = outcome is CommandDone || refusal != null;
+    if (answered) {
+      settled?.call();
+      ref.invalidate(serviceFulfilmentProvider((workspaceId: workspaceId, fulfilmentId: fulfilmentId)));
     }
-    setState(() => _busy = false);
+    if (outcome is CommandDone) {
+      AppSnack.success(context, done);
+      ref.invalidate(serviceFulfilmentsProvider(workspaceId));
+    }
+    setState(() {
+      _busy = false;
+      _said = switch (refusal) {
+        final r? => engagementRefusalText(l10n, r),
+        null => answered ? null : l10n.engagementUnreached,
+      };
+    });
   }
 
   Future<void> _cancel(String workspaceId, ServiceFulfilment e) async {
     final reason = await showDialog<String>(context: context, builder: (_) => const _ReasonDialog());
     if (reason == null || !mounted) return;
     await _step(workspaceId, e, FulfilmentState.cancelled, reason: reason);
+  }
+
+  /// #4636 -- links the invoice line the person picks; the server decides, and a lost answer is simply asked again (the
+  /// same link twice is the one link).
+  Future<void> _link(String workspaceId, ServiceFulfilment e) async {
+    final line = await chooseLinkedLine(context, e);
+    if (line == null || !mounted) return;
+    await _send(
+      workspaceId,
+      e.id,
+      () => ref
+          .read(serviceFulfilmentCommandProvider)
+          .linkInvoice(workspaceId, e.id, invoiceId: line.invoiceId, lineId: line.lineId),
+      done: context.l10n.engagementSaidLinked,
+    );
   }
 
   /// The engagement once it is read, for the page's title.
@@ -104,6 +146,8 @@ class _State extends ConsumerState<ServiceFulfilmentScreen> {
     final l10n = context.l10n;
     final workspace = MoneyViewData.gates(ref).workspace;
     final canIssue = MoneyViewData.mayIssueInvoices(ref);
+    // #4636 -- a direct engagement is invoiced through the standalone invoice
+    final canInvoice = featureOn(ref.watch(enabledFeatureKeysProvider), 'standaloneInvoicing', byDefault: false);
     return Scaffold(
       appBar: switch (widget.onClose) {
         // beside its list, whose bar names the page and holds the help: this one only closes the engagement
@@ -141,6 +185,8 @@ class _State extends ConsumerState<ServiceFulfilmentScreen> {
                     busy: _busy,
                     said: _said,
                     onStep: (to) => to == FulfilmentState.cancelled ? _cancel(workspace.id, e) : _step(workspace.id, e, to),
+                    canInvoice: canInvoice,
+                    onLink: () => _link(workspace.id, e),
                   ),
                 ),
               ),
@@ -157,6 +203,8 @@ class _Content extends ConsumerWidget {
     required this.busy,
     required this.said,
     required this.onStep,
+    required this.canInvoice,
+    required this.onLink,
   });
 
   final String workspaceId;
@@ -165,6 +213,8 @@ class _Content extends ConsumerWidget {
   final bool busy;
   final String? said;
   final void Function(FulfilmentState to) onStep;
+  final bool canInvoice;
+  final VoidCallback onLink;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -230,33 +280,61 @@ class _Content extends ConsumerWidget {
             title: Text(engagementStateLabel(l10n, s.to)),
             subtitle: Text([engagementDate(context, s.at), if (s.reason.isNotEmpty) s.reason].join(' · ')),
           ),
-        const FormGap(),
-        Text(l10n.engagementBilledOn, style: theme.textTheme.titleSmall),
-        if (item.invoices.isEmpty)
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
-            child: Text(l10n.engagementNoInvoice, key: const ValueKey('engagement-no-invoice')),
-          ),
-        for (final i in item.invoices) ...[
-          ListTile(
-            key: ValueKey('engagement-invoice-${i.invoiceId}'),
-            dense: true,
-            // #4636 -- the invoice opens
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => context.push('$invoicesPath/${i.invoiceId}'),
-            title: Text(i.number),
-            subtitle: Text(
-              l10n.engagementPaidOf(engagementAmount(context, i.paidCents, i.currency), engagementAmount(context, i.totalCents, i.currency)),
-            ),
-          ),
-          for (final c in i.corrections)
-            Padding(
-              padding: const EdgeInsets.only(left: AppSpacing.md),
-              child: Text(l10n.engagementCorrectedBy(c.number)),
-            ),
-        ],
+        ..._billed(context),
       ],
     );
+  }
+
+  /// What the engagement is billed on, and (#4636) the acts that bill a direct one.
+  List<Widget> _billed(BuildContext context) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    return [
+      const FormGap(),
+      Text(l10n.engagementBilledOn, style: theme.textTheme.titleSmall),
+      if (item.invoices.isEmpty)
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+          child: Text(l10n.engagementNoInvoice, key: const ValueKey('engagement-no-invoice')),
+        ),
+      // #4636 -- a direct engagement is invoiced here, or linked to the invoice line that billed it
+      if (canAct && item.source.origin == CommercialSourceKind.direct && item.state != FulfilmentState.cancelled)
+        Wrap(
+          spacing: AppSpacing.sm,
+          runSpacing: AppSpacing.sm,
+          children: [
+            if (canInvoice && item.invoices.isEmpty)
+              FilledButton.tonal(
+                key: const ValueKey('engagement-invoice-it'),
+                onPressed: busy ? null : () => context.push('${Routes.invoicingStandaloneNew}?${StandaloneInvoiceScreen.engagementQuery}=${item.id}'),
+                child: Text(l10n.engagementInvoiceIt),
+              ),
+            OutlinedButton(
+              key: const ValueKey('engagement-link-invoice'),
+              onPressed: busy ? null : onLink,
+              child: Text(l10n.engagementLinkInvoice),
+            ),
+          ],
+        ),
+      for (final i in item.invoices) ...[
+        ListTile(
+          key: ValueKey('engagement-invoice-${i.invoiceId}'),
+          dense: true,
+          // #4636 -- the invoice opens
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => context.push('$invoicesPath/${i.invoiceId}'),
+          title: Text(i.number),
+          subtitle: Text(
+            l10n.engagementPaidOf(engagementAmount(context, i.paidCents, i.currency), engagementAmount(context, i.totalCents, i.currency)),
+          ),
+        ),
+        for (final c in i.corrections)
+          Padding(
+            padding: const EdgeInsets.only(left: AppSpacing.md),
+            child: Text(l10n.engagementCorrectedBy(c.number)),
+          ),
+      ],
+    ];
   }
 }
 

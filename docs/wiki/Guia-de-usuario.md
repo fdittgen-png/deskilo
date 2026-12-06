@@ -3319,6 +3319,8 @@ Abra el seguimiento de una línea de un presupuesto aceptado con **Seguir este s
 
 El presupuesto, la factura y los pagos quedan exactamente como están: el servicio muestra las facturas en las que se factura, lo pagado y cualquier corrección, pero seguir el trabajo no factura, no cobra y no cambia nada. Existe un solo servicio por línea pedida, llegue como llegue: desde el presupuesto o desde la factura que lo facturó.
 
+Un servicio comprometido directamente se factura desde su página. **Facturarlo** abre una nueva factura con el cliente y la línea del servicio ya escritos: indique el precio, revísela y **Emitir la factura**; la línea emitida queda vinculada al servicio, que se abre de nuevo con la factura en **Facturado en**. Si lo facturó de otro modo, **Vincular una factura** lista las líneas de las facturas emitidas a ese cliente: elija la que lo facturó. Una línea ya vinculada a otro servicio, o la de otro cliente, se rechaza y no se vincula nada.
+
 Si un paso se rechaza porque el servicio ha cambiado entretanto, se vuelve a leer y lo intenta de nuevo; si no llegó respuesta, se reenvía la misma solicitud y el servidor la atiende una sola vez.
 <!-- anchor: user.money.stock -->
 ### Existencias
