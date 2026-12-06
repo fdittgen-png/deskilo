@@ -23489,8 +23489,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mcpOpAvailability => 'See free places';
 
   @override
+  String get mcpOpBookSession => 'Book a class or an appointment for you';
+
+  @override
   String get mcpOpCancelReservation =>
       'Cancel your bookings that have not started';
+
+  @override
+  String get mcpOpCancelSessionBooking =>
+      'Cancel your booking of a class or an appointment';
 
   @override
   String get mcpOpCancelTermChange => 'Cancel a change not yet applied';
@@ -23523,6 +23530,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mcpOpListMyFavorites => 'Your favourite places';
 
   @override
+  String get mcpOpListSessions => 'See the classes and appointments';
+
+  @override
   String get mcpOpListTermChanges => 'Read a member\'s scheduled changes';
 
   @override
@@ -23542,6 +23552,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mcpOpMyReservations => 'See your reservations';
+
+  @override
+  String get mcpOpMySessionBookings =>
+      'See your bookings of classes and appointments';
+
+  @override
+  String get mcpOpMySessionHoldings => 'See your passes and memberships';
 
   @override
   String get mcpOpMyStatement => 'See your account statement';
@@ -35155,14 +35172,117 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionNameRequired => 'Give it a name.';
 
   @override
+  String get sessionPlannerAddToDraft => 'Add to the draft';
+
+  @override
+  String get sessionPlannerBackToDraft => 'Back to the draft';
+
+  @override
+  String get sessionPlannerCancelDate => 'Cancel this date';
+
+  @override
   String get sessionPlannerCancelled => 'Cancelled';
+
+  @override
+  String sessionPlannerChangeCancelled(String service, String date) {
+    return '$service of $date: cancelled';
+  }
+
+  @override
+  String sessionPlannerChangeEntry(String service, String day, String time) {
+    return 'Changed: $service, $day $time';
+  }
+
+  @override
+  String sessionPlannerChangeMoved(
+    String service,
+    String date,
+    String day,
+    String time,
+  ) {
+    return '$service of $date: to $day $time';
+  }
+
+  @override
+  String sessionPlannerChangeNew(String service, String day, String time) {
+    return 'New: $service, $day $time';
+  }
+
+  @override
+  String sessionPlannerChangeRestaffed(String service, String date) {
+    return '$service of $date: another room or practitioner';
+  }
+
+  @override
+  String sessionPlannerChangeRestored(String service, String date) {
+    return '$service of $date: as on the timetable';
+  }
+
+  @override
+  String sessionPlannerConflictChange(String position, String what) {
+    return 'Change $position: $what';
+  }
+
+  @override
+  String get sessionPlannerConflictNothing =>
+      'Nothing of the draft was applied; it is kept as it was.';
+
+  @override
+  String get sessionPlannerConflictTitle => 'The draft was not published';
+
+  @override
+  String get sessionPlannerDiscard => 'Discard the draft';
+
+  @override
+  String sessionPlannerDraftCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count changes to publish',
+      one: '$count change to publish',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionPlannerDraftEmpty =>
+      'Nothing planned yet. Click a free time, drag a class or press N.';
 
   @override
   String get sessionPlannerEmpty =>
       'No rooms or practitioners to plan with yet.';
 
   @override
+  String get sessionPlannerNew => 'New class';
+
+  @override
   String get sessionPlannerOnline => 'Online';
+
+  @override
+  String get sessionPlannerPublish => 'Publish';
+
+  @override
+  String get sessionPlannerPublishLost =>
+      'No answer came back. Publish again: nothing is applied twice.';
+
+  @override
+  String sessionPlannerPublished(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count changes published',
+      one: '$count change published',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionPlannerRemoveChange => 'Remove this change';
+
+  @override
+  String sessionPlannerSessionTitle(String service, String date) {
+    return '$service on $date';
+  }
 
   @override
   String get sessionPlannerTitle => 'Week planner';

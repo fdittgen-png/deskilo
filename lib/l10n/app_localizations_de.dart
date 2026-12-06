@@ -23723,8 +23723,15 @@ class AppLocalizationsDe extends AppLocalizations {
   String get mcpOpAvailability => 'Freie Plätze sehen';
 
   @override
+  String get mcpOpBookSession => 'Einen Kurs oder Termin für Sie buchen';
+
+  @override
   String get mcpOpCancelReservation =>
       'Ihre noch nicht begonnenen Buchungen stornieren';
+
+  @override
+  String get mcpOpCancelSessionBooking =>
+      'Ihre Buchung eines Kurses oder Termins stornieren';
 
   @override
   String get mcpOpCancelTermChange =>
@@ -23758,6 +23765,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get mcpOpListMyFavorites => 'Ihre Lieblingsplätze';
 
   @override
+  String get mcpOpListSessions => 'Die Kurse und Termine sehen';
+
+  @override
   String get mcpOpListTermChanges =>
       'Geplante Änderungen eines Mitglieds lesen';
 
@@ -23779,6 +23789,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get mcpOpMyReservations => 'Ihre Reservierungen sehen';
+
+  @override
+  String get mcpOpMySessionBookings =>
+      'Ihre Buchungen von Kursen und Terminen sehen';
+
+  @override
+  String get mcpOpMySessionHoldings => 'Ihre Karten und Mitgliedschaften sehen';
 
   @override
   String get mcpOpMyStatement => 'Ihren Kontoauszug sehen';
@@ -35520,14 +35537,118 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sessionNameRequired => 'Geben Sie einen Namen ein.';
 
   @override
+  String get sessionPlannerAddToDraft => 'Zum Entwurf hinzufügen';
+
+  @override
+  String get sessionPlannerBackToDraft => 'Zurück zum Entwurf';
+
+  @override
+  String get sessionPlannerCancelDate => 'Diesen Termin absagen';
+
+  @override
   String get sessionPlannerCancelled => 'Abgesagt';
+
+  @override
+  String sessionPlannerChangeCancelled(String service, String date) {
+    return '$service am $date: abgesagt';
+  }
+
+  @override
+  String sessionPlannerChangeEntry(String service, String day, String time) {
+    return 'Geändert: $service, $day $time';
+  }
+
+  @override
+  String sessionPlannerChangeMoved(
+    String service,
+    String date,
+    String day,
+    String time,
+  ) {
+    return '$service am $date: auf $day $time';
+  }
+
+  @override
+  String sessionPlannerChangeNew(String service, String day, String time) {
+    return 'Neu: $service, $day $time';
+  }
+
+  @override
+  String sessionPlannerChangeRestaffed(String service, String date) {
+    return '$service am $date: ein anderer Raum oder eine andere Fachkraft';
+  }
+
+  @override
+  String sessionPlannerChangeRestored(String service, String date) {
+    return '$service am $date: wie im Stundenplan';
+  }
+
+  @override
+  String sessionPlannerConflictChange(String position, String what) {
+    return 'Änderung $position: $what';
+  }
+
+  @override
+  String get sessionPlannerConflictNothing =>
+      'Nichts aus dem Entwurf wurde angewendet; er bleibt, wie er war.';
+
+  @override
+  String get sessionPlannerConflictTitle =>
+      'Der Entwurf wurde nicht veröffentlicht';
+
+  @override
+  String get sessionPlannerDiscard => 'Entwurf verwerfen';
+
+  @override
+  String sessionPlannerDraftCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Änderungen zu veröffentlichen',
+      one: '$count Änderung zu veröffentlichen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionPlannerDraftEmpty =>
+      'Noch nichts geplant. Klicken Sie auf eine freie Zeit, ziehen Sie einen Kurs oder drücken Sie N.';
 
   @override
   String get sessionPlannerEmpty =>
       'Noch keine Räume oder Fachkräfte zum Planen.';
 
   @override
+  String get sessionPlannerNew => 'Neuer Kurs';
+
+  @override
   String get sessionPlannerOnline => 'Online-Kurse';
+
+  @override
+  String get sessionPlannerPublish => 'Veröffentlichen';
+
+  @override
+  String get sessionPlannerPublishLost =>
+      'Es kam keine Antwort. Veröffentlichen Sie erneut: Nichts wird doppelt angewendet.';
+
+  @override
+  String sessionPlannerPublished(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Änderungen veröffentlicht',
+      one: '$count Änderung veröffentlicht',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionPlannerRemoveChange => 'Diese Änderung entfernen';
+
+  @override
+  String sessionPlannerSessionTitle(String service, String date) {
+    return '$service am $date';
+  }
 
   @override
   String get sessionPlannerTitle => 'Wochenplanung';

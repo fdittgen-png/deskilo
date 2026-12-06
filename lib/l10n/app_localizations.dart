@@ -37222,11 +37222,23 @@ abstract class AppLocalizations {
   /// **'See free places'**
   String get mcpOpAvailability;
 
+  /// #2394 generated from contracts/mcp/operations.json (book_session)
+  ///
+  /// In en, this message translates to:
+  /// **'Book a class or an appointment for you'**
+  String get mcpOpBookSession;
+
   /// #2394 generated from contracts/mcp/operations.json (cancel_reservation)
   ///
   /// In en, this message translates to:
   /// **'Cancel your bookings that have not started'**
   String get mcpOpCancelReservation;
+
+  /// #2394 generated from contracts/mcp/operations.json (cancel_session_booking)
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel your booking of a class or an appointment'**
+  String get mcpOpCancelSessionBooking;
 
   /// #2394 generated from contracts/mcp/operations.json (cancel_member_term_change)
   ///
@@ -37288,6 +37300,12 @@ abstract class AppLocalizations {
   /// **'Your favourite places'**
   String get mcpOpListMyFavorites;
 
+  /// #2394 generated from contracts/mcp/operations.json (list_sessions)
+  ///
+  /// In en, this message translates to:
+  /// **'See the classes and appointments'**
+  String get mcpOpListSessions;
+
   /// #2394 generated from contracts/mcp/operations.json (list_member_term_changes)
   ///
   /// In en, this message translates to:
@@ -37329,6 +37347,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'See your reservations'**
   String get mcpOpMyReservations;
+
+  /// #2394 generated from contracts/mcp/operations.json (list_my_session_bookings)
+  ///
+  /// In en, this message translates to:
+  /// **'See your bookings of classes and appointments'**
+  String get mcpOpMySessionBookings;
+
+  /// #2394 generated from contracts/mcp/operations.json (list_my_session_holdings)
+  ///
+  /// In en, this message translates to:
+  /// **'See your passes and memberships'**
+  String get mcpOpMySessionHoldings;
 
   /// #2394 generated from contracts/mcp/operations.json (get_my_statement)
   ///
@@ -56080,11 +56110,106 @@ abstract class AppLocalizations {
   /// **'Give it a name.'**
   String get sessionNameRequired;
 
+  /// #3636 the week planner at the desk: its draft and its publication
+  ///
+  /// In en, this message translates to:
+  /// **'Add to the draft'**
+  String get sessionPlannerAddToDraft;
+
+  /// #3636 the week planner at the desk: its draft and its publication
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the draft'**
+  String get sessionPlannerBackToDraft;
+
+  /// #3636 the week planner at the desk: its draft and its publication
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this date'**
+  String get sessionPlannerCancelDate;
+
   /// #3636 the week planner at the desk
   ///
   /// In en, this message translates to:
   /// **'Cancelled'**
   String get sessionPlannerCancelled;
+
+  /// #3636 the week planner at the desk: its draft and its publication
+  ///
+  /// In en, this message translates to:
+  /// **'{service} of {date}: cancelled'**
+  String sessionPlannerChangeCancelled(String service, String date);
+
+  /// #3636 the week planner at the desk: its draft and its publication
+  ///
+  /// In en, this message translates to:
+  /// **'Changed: {service}, {day} {time}'**
+  String sessionPlannerChangeEntry(String service, String day, String time);
+
+  /// #3636 the week planner at the desk: its draft and its publication
+  ///
+  /// In en, this message translates to:
+  /// **'{service} of {date}: to {day} {time}'**
+  String sessionPlannerChangeMoved(
+    String service,
+    String date,
+    String day,
+    String time,
+  );
+
+  /// #3636 the week planner at the desk: its draft and its publication
+  ///
+  /// In en, this message translates to:
+  /// **'New: {service}, {day} {time}'**
+  String sessionPlannerChangeNew(String service, String day, String time);
+
+  /// #3636 the week planner at the desk: its draft and its publication
+  ///
+  /// In en, this message translates to:
+  /// **'{service} of {date}: another room or practitioner'**
+  String sessionPlannerChangeRestaffed(String service, String date);
+
+  /// #3636 the week planner at the desk: its draft and its publication
+  ///
+  /// In en, this message translates to:
+  /// **'{service} of {date}: as on the timetable'**
+  String sessionPlannerChangeRestored(String service, String date);
+
+  /// #3636 the week planner at the desk: its draft and its publication
+  ///
+  /// In en, this message translates to:
+  /// **'Change {position}: {what}'**
+  String sessionPlannerConflictChange(String position, String what);
+
+  /// #3636 the week planner at the desk: its draft and its publication
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing of the draft was applied; it is kept as it was.'**
+  String get sessionPlannerConflictNothing;
+
+  /// #3636 the week planner at the desk: its draft and its publication
+  ///
+  /// In en, this message translates to:
+  /// **'The draft was not published'**
+  String get sessionPlannerConflictTitle;
+
+  /// #3636 the week planner at the desk: its draft and its publication
+  ///
+  /// In en, this message translates to:
+  /// **'Discard the draft'**
+  String get sessionPlannerDiscard;
+
+  /// #3636 the week planner at the desk: its draft and its publication
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} change to publish} other{{count} changes to publish}}'**
+  String sessionPlannerDraftCount(int count);
+
+  /// #3636 the week planner at the desk: its draft and its publication
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing planned yet. Click a free time, drag a class or press N.'**
+  String get sessionPlannerDraftEmpty;
 
   /// #3636 the week planner at the desk
   ///
@@ -56092,11 +56217,47 @@ abstract class AppLocalizations {
   /// **'No rooms or practitioners to plan with yet.'**
   String get sessionPlannerEmpty;
 
+  /// #3636 the week planner at the desk: its draft and its publication
+  ///
+  /// In en, this message translates to:
+  /// **'New class'**
+  String get sessionPlannerNew;
+
   /// #3636 the week planner at the desk
   ///
   /// In en, this message translates to:
   /// **'Online'**
   String get sessionPlannerOnline;
+
+  /// #3636 the week planner at the desk: its draft and its publication
+  ///
+  /// In en, this message translates to:
+  /// **'Publish'**
+  String get sessionPlannerPublish;
+
+  /// #3636 the week planner at the desk: its draft and its publication
+  ///
+  /// In en, this message translates to:
+  /// **'No answer came back. Publish again: nothing is applied twice.'**
+  String get sessionPlannerPublishLost;
+
+  /// #3636 the week planner at the desk: its draft and its publication
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} change published} other{{count} changes published}}'**
+  String sessionPlannerPublished(int count);
+
+  /// #3636 the week planner at the desk: its draft and its publication
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this change'**
+  String get sessionPlannerRemoveChange;
+
+  /// #3636 the week planner at the desk: its draft and its publication
+  ///
+  /// In en, this message translates to:
+  /// **'{service} on {date}'**
+  String sessionPlannerSessionTitle(String service, String date);
 
   /// #3636 the week planner at the desk
   ///

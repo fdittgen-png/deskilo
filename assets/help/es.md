@@ -4459,6 +4459,7 @@ Pone sus clases una vez en la semana; sus sesiones se crean para las próximas s
 - **Cuando cambia la hora ese día** decide una hora que el cambio de hora salta o repite: **Hora de antes del cambio** o **Hora de después del cambio**.
 - Retirar una entrada quita sus sesiones sin reservas; una sesión reservada se queda como está.
 - En una pantalla ancha, **Planificador semanal** en **Clases y citas** muestra las sesiones de la semana con las **Salas de sesiones** o los **Profesionales** como columnas y las horas hacia abajo; las flechas y **Hoy** cambian de semana. Un negocio que también reserva plazas pasa de uno a otro con **Plazas** y **Clases** arriba del **Calendario**.
+- En el **Planificador semanal**, un clic en un hueco libre (o N) añade una clase nueva, una clase arrastrada a otro día, otra hora u otra columna mueve esa fecha, y un toque en una clase la mueve, le da otra sala u otro profesional, o cancela esa fecha. Cada cambio va al **Borrador** junto a la semana, donde puede quitarse; nada llega al horario ni a quienes reservan antes de **Publicar**, que aplica todos los cambios o ninguno. Cuando un cambio ya no puede aplicarse (la clase cambió entretanto, una sala o un profesional está ocupado), el borrador queda como estaba y el planificador nombra ese cambio, para que pueda quitarlo o volver al borrador.
 
 **Véase también:** [Profesionales](help:user.sessions.practitioners) · [Salas de sesiones](help:user.sessions.rooms)
 
@@ -7530,6 +7531,7 @@ Quiere que su asistente trabaje con sus propias reservas y su cuenta.
 - Conectar requiere la función **Interfaz MCP** en el espacio. Si está desactivada, la pantalla le envía a Asistentes.
 - ¿No funciona? **Probar la conexión** indica qué está esperando aún.
 - **Desconectar** elimina el asistente de todos los espacios de esta base de datos. Lo que ya leyó no se recupera.
+- Si su negocio ofrece clases o citas, su asistente puede listarlas, reservar una para usted (o apuntarle a su lista de espera), cancelar su reserva y listar sus reservas y bonos. Solo actúa por usted, con las mismas reglas que la app: una clase aún no abierta, una completa sin lista de espera o una que nada de lo que usted tiene paga se rechaza, con el motivo.
 
 **Véase también:** [Aprobaciones](help:user.advanced.assistants-approve)
 

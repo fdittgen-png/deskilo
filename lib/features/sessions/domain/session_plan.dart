@@ -43,12 +43,19 @@ class PlannedSession {
     this.roomId,
     this.state = PlannedSessionState.scheduled,
     this.revision = 1,
+    this.entryId,
+    this.recurrenceDate,
   });
 
   final String id;
   final String serviceId;
   final String serviceName;
   final String practitionerId;
+
+  /// The timetable entry that made it and the date it recurs on (1074); null for a session made by hand. A change to
+  /// one session is a change to this date of this entry.
+  final String? entryId;
+  final DateTime? recurrenceDate;
 
   /// null: an online session.
   final String? roomId;

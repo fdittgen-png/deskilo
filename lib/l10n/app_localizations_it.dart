@@ -23684,8 +23684,15 @@ class AppLocalizationsIt extends AppLocalizations {
   String get mcpOpAvailability => 'Vedere i posti liberi';
 
   @override
+  String get mcpOpBookSession => 'Prenotare un corso o un appuntamento per lei';
+
+  @override
   String get mcpOpCancelReservation =>
       'Annullare le sue prenotazioni non ancora iniziate';
+
+  @override
+  String get mcpOpCancelSessionBooking =>
+      'Annullare la sua prenotazione di un corso o di un appuntamento';
 
   @override
   String get mcpOpCancelTermChange =>
@@ -23719,6 +23726,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get mcpOpListMyFavorites => 'I suoi posti preferiti';
 
   @override
+  String get mcpOpListSessions => 'Vedere i corsi e gli appuntamenti';
+
+  @override
   String get mcpOpListTermChanges =>
       'Leggere le modifiche programmate di un membro';
 
@@ -23739,6 +23749,13 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get mcpOpMyReservations => 'Vedere le sue prenotazioni';
+
+  @override
+  String get mcpOpMySessionBookings =>
+      'Vedere le sue prenotazioni di corsi e appuntamenti';
+
+  @override
+  String get mcpOpMySessionHoldings => 'Vedere i suoi carnet e abbonamenti';
 
   @override
   String get mcpOpMyStatement => 'Vedere il suo estratto conto';
@@ -35461,14 +35478,117 @@ class AppLocalizationsIt extends AppLocalizations {
   String get sessionNameRequired => 'Dagli un nome.';
 
   @override
+  String get sessionPlannerAddToDraft => 'Aggiungi alla bozza';
+
+  @override
+  String get sessionPlannerBackToDraft => 'Torna alla bozza';
+
+  @override
+  String get sessionPlannerCancelDate => 'Annulla questa data';
+
+  @override
   String get sessionPlannerCancelled => 'Annullata';
+
+  @override
+  String sessionPlannerChangeCancelled(String service, String date) {
+    return '$service del $date: annullato';
+  }
+
+  @override
+  String sessionPlannerChangeEntry(String service, String day, String time) {
+    return 'Modificato: $service, $day $time';
+  }
+
+  @override
+  String sessionPlannerChangeMoved(
+    String service,
+    String date,
+    String day,
+    String time,
+  ) {
+    return '$service del $date: a $day $time';
+  }
+
+  @override
+  String sessionPlannerChangeNew(String service, String day, String time) {
+    return 'Nuovo: $service, $day $time';
+  }
+
+  @override
+  String sessionPlannerChangeRestaffed(String service, String date) {
+    return '$service del $date: un’altra sala o un altro operatore';
+  }
+
+  @override
+  String sessionPlannerChangeRestored(String service, String date) {
+    return '$service del $date: come da orario';
+  }
+
+  @override
+  String sessionPlannerConflictChange(String position, String what) {
+    return 'Modifica $position: $what';
+  }
+
+  @override
+  String get sessionPlannerConflictNothing =>
+      'Nulla della bozza è stato applicato; resta com’era.';
+
+  @override
+  String get sessionPlannerConflictTitle => 'La bozza non è stata pubblicata';
+
+  @override
+  String get sessionPlannerDiscard => 'Scarta la bozza';
+
+  @override
+  String sessionPlannerDraftCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count modifiche da pubblicare',
+      one: '$count modifica da pubblicare',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionPlannerDraftEmpty =>
+      'Ancora nulla di pianificato. Clicchi su un orario libero, trascini un corso o prema N.';
 
   @override
   String get sessionPlannerEmpty =>
       'Non ci sono ancora sale o professionisti da pianificare.';
 
   @override
+  String get sessionPlannerNew => 'Nuovo corso';
+
+  @override
   String get sessionPlannerOnline => 'A distanza';
+
+  @override
+  String get sessionPlannerPublish => 'Pubblica';
+
+  @override
+  String get sessionPlannerPublishLost =>
+      'Non è arrivata alcuna risposta. Pubblichi di nuovo: nulla viene applicato due volte.';
+
+  @override
+  String sessionPlannerPublished(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count modifiche pubblicate',
+      one: '$count modifica pubblicata',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionPlannerRemoveChange => 'Togli questa modifica';
+
+  @override
+  String sessionPlannerSessionTitle(String service, String date) {
+    return '$service il $date';
+  }
 
   @override
   String get sessionPlannerTitle => 'Pianificazione settimanale';

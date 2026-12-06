@@ -778,5 +778,175 @@
   "calendarBoardSessions": "Classes",
   "@calendarBoardSessions": {
     "description": "#3636 the week planner at the desk"
+  },
+  "sessionPlannerDraftCount": "{count, plural, one{{count} change to publish} other{{count} changes to publish}}",
+  "@sessionPlannerDraftCount": {
+    "description": "#3636 the week planner at the desk: its draft and its publication",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionPlannerPublish": "Publish",
+  "@sessionPlannerPublish": {
+    "description": "#3636 the week planner at the desk: its draft and its publication"
+  },
+  "sessionPlannerDiscard": "Discard the draft",
+  "@sessionPlannerDiscard": {
+    "description": "#3636 the week planner at the desk: its draft and its publication"
+  },
+  "sessionPlannerPublished": "{count, plural, one{{count} change published} other{{count} changes published}}",
+  "@sessionPlannerPublished": {
+    "description": "#3636 the week planner at the desk: its draft and its publication",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionPlannerPublishLost": "No answer came back. Publish again: nothing is applied twice.",
+  "@sessionPlannerPublishLost": {
+    "description": "#3636 the week planner at the desk: its draft and its publication"
+  },
+  "sessionPlannerConflictTitle": "The draft was not published",
+  "@sessionPlannerConflictTitle": {
+    "description": "#3636 the week planner at the desk: its draft and its publication"
+  },
+  "sessionPlannerConflictChange": "Change {position}: {what}",
+  "@sessionPlannerConflictChange": {
+    "description": "#3636 the week planner at the desk: its draft and its publication",
+    "placeholders": {
+      "position": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionPlannerConflictNothing": "Nothing of the draft was applied; it is kept as it was.",
+  "@sessionPlannerConflictNothing": {
+    "description": "#3636 the week planner at the desk: its draft and its publication"
+  },
+  "sessionPlannerRemoveChange": "Remove this change",
+  "@sessionPlannerRemoveChange": {
+    "description": "#3636 the week planner at the desk: its draft and its publication"
+  },
+  "sessionPlannerBackToDraft": "Back to the draft",
+  "@sessionPlannerBackToDraft": {
+    "description": "#3636 the week planner at the desk: its draft and its publication"
+  },
+  "sessionPlannerDraftEmpty": "Nothing planned yet. Click a free time, drag a class or press N.",
+  "@sessionPlannerDraftEmpty": {
+    "description": "#3636 the week planner at the desk: its draft and its publication"
+  },
+  "sessionPlannerChangeNew": "New: {service}, {day} {time}",
+  "@sessionPlannerChangeNew": {
+    "description": "#3636 the week planner at the desk: its draft and its publication",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionPlannerChangeEntry": "Changed: {service}, {day} {time}",
+  "@sessionPlannerChangeEntry": {
+    "description": "#3636 the week planner at the desk: its draft and its publication",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionPlannerChangeMoved": "{service} of {date}: to {day} {time}",
+  "@sessionPlannerChangeMoved": {
+    "description": "#3636 the week planner at the desk: its draft and its publication",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionPlannerChangeRestaffed": "{service} of {date}: another room or practitioner",
+  "@sessionPlannerChangeRestaffed": {
+    "description": "#3636 the week planner at the desk: its draft and its publication",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionPlannerChangeCancelled": "{service} of {date}: cancelled",
+  "@sessionPlannerChangeCancelled": {
+    "description": "#3636 the week planner at the desk: its draft and its publication",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionPlannerChangeRestored": "{service} of {date}: as on the timetable",
+  "@sessionPlannerChangeRestored": {
+    "description": "#3636 the week planner at the desk: its draft and its publication",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionPlannerSessionTitle": "{service} on {date}",
+  "@sessionPlannerSessionTitle": {
+    "description": "#3636 the week planner at the desk: its draft and its publication",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionPlannerCancelDate": "Cancel this date",
+  "@sessionPlannerCancelDate": {
+    "description": "#3636 the week planner at the desk: its draft and its publication"
+  },
+  "sessionPlannerAddToDraft": "Add to the draft",
+  "@sessionPlannerAddToDraft": {
+    "description": "#3636 the week planner at the desk: its draft and its publication"
+  },
+  "sessionPlannerNew": "New class",
+  "@sessionPlannerNew": {
+    "description": "#3636 the week planner at the desk: its draft and its publication"
   }
 }

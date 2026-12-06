@@ -4459,6 +4459,7 @@ Metti le lezioni una volta nella settimana; le loro sessioni si creano per le pr
 - **Quando l'ora cambia quel giorno** decide un'ora che il cambio d'ora salta o ripete: **Ora prima del cambio** o **Ora dopo il cambio**.
 - Ritirare una voce toglie le sue sessioni senza prenotazioni; una sessione prenotata resta com'è.
 - Su uno schermo ampio, **Pianificazione settimanale** in **Lezioni e appuntamenti** mostra le sessioni della settimana con le **Sale delle sessioni** o i **Professionisti** in colonna e le ore verso il basso; le frecce e **Oggi** cambiano settimana. Se la Sua attività prenota anche dei posti, **Posti** e **Corsi** in alto nel **Calendario** passano dall'uno all'altro.
+- Nella **Pianificazione settimanale**, un clic su un orario libero (o N) aggiunge un nuovo corso, un corso trascinato su un altro giorno, un'altra ora o un'altra colonna sposta quella data, e un tocco su un corso lo sposta, gli assegna un'altra sala o un altro professionista, o annulla quella data. Ogni modifica va nella **Bozza** accanto alla settimana, dove può essere tolta; nulla raggiunge l'orario o chi prenota prima di **Pubblica**, che applica tutte le modifiche o nessuna. Quando una modifica non può più essere applicata (il corso è cambiato nel frattempo, una sala o un professionista è occupato), la bozza resta com'era e la pianificazione indica quella modifica, perché Lei possa toglierla o tornare alla bozza.
 
 **Vedi anche:** [Professionisti](help:user.sessions.practitioners) · [Sale delle sessioni](help:user.sessions.rooms)
 
@@ -7530,6 +7531,7 @@ Vuole che il Suo assistente lavori con le Sue prenotazioni e il Suo account.
 - Il collegamento richiede la funzione **Interfaccia MCP** nello spazio. Se è disattivata, la schermata Le indica Assistenti.
 - Non funziona? **Prova la connessione** dice che cosa sta ancora aspettando.
 - **Disconnetti** rimuove l'assistente da ogni spazio di questo database. Ciò che ha già letto non viene ritirato.
+- Se la sua attività offre corsi o appuntamenti, il suo assistente può elencarli, prenotarne uno per lei (o metterla in lista d'attesa), annullare la sua prenotazione ed elencare le sue prenotazioni e i suoi carnet. Agisce solo per lei, con le stesse regole dell'app: un corso non ancora aperto, uno pieno senza lista d'attesa o uno che nulla di ciò che possiede paga viene rifiutato, con il motivo.
 
 **Vedi anche:** [Approvazioni](help:user.advanced.assistants-approve)
 

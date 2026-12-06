@@ -1,0 +1,122 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #3636 (studio S7) -- editing the week in the Demo: a class dragged to Wednesday and the same class moved by its form make
+// the same change of the draft; Publish moves the class and closes the draft; N opens the form of a new class; a change
+// planned on an entry that changed since is refused with its position, nothing applied, and taken out from the dialog.
+import 'package:deskilo/app/desk_planner/desk_planner_draft.dart';
+import 'package:deskilo/app/desk_planner/desk_planner_page.dart';
+import 'package:deskilo/features/sessions/domain/session_change_set.dart';
+import 'package:deskilo/features/sessions/providers/session_providers.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../../helpers/screens/desk_calendar.dart';
+
+const _ws = 'ws-1';
+const _tuesday = 'demo-timetable-yoga-tuesday';
+
+/// The Monday a week after the Demo's "now", and the Tuesday and Wednesday of that week.
+DateTime _monday() {
+  final d = DateTime.parse(demoToday()).add(const Duration(days: 7));
+  return DateTime(d.year, d.month, d.day - (d.weekday - 1));
+}
+
+String _iso(DateTime d) => '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+
+DateTime _tue() => _monday().add(const Duration(days: 1));
+DateTime _wed() => _monday().add(const Duration(days: 2));
+
+Finder _block(String entry, DateTime on) => find.byKey(ValueKey('planner-session-$entry@${_iso(on)}'));
+Finder _dayHeader(DateTime d) => find.byKey(ValueKey('planner-day-${d.year}-${d.month}-${d.day}'));
+
+ProviderContainer _scope(WidgetTester tester) =>
+    ProviderScope.containerOf(tester.element(find.byType(DeskPlannerPage)));
+
+Future<SessionChangeSet?> _draft(WidgetTester tester) => _scope(tester).read(sessionChangeSetPortProvider).draft(_ws);
+
+Future<void> _settle(WidgetTester tester) async {
+  for (var i = 0; i < 4; i++) {
+    await tester.pump(const Duration(milliseconds: 200));
+  }
+}
+
+Future<void> _open(WidgetTester tester) async {
+  await pumpDeskCalendar(tester, size: const Size(1600, 1100), query: '?board=sessions&day=${_iso(_monday())}');
+  await _settle(tester);
+  expect(_block(_tuesday, _tue()), findsOneWidget);
+}
+
+/// The Tuesday class dragged to Wednesday, its column and its hour kept.
+Future<void> _dragToWednesday(WidgetTester tester) async {
+  final dx = tester.getTopLeft(_dayHeader(_wed())).dx - tester.getTopLeft(_dayHeader(_tue())).dx;
+  await tester.drag(_block(_tuesday, _tue()), Offset(dx, 0));
+  await _settle(tester);
+}
+
+void main() {
+  testWidgets('a drag and the form make the same change; Publish moves the class', (tester) async {
+    await _open(tester);
+    await _dragToWednesday(tester);
+    final dragged = (await _draft(tester))!.changes.single;
+    expect(dragged, isA<DatePlanned>());
+    expect(find.byKey(const ValueKey('planner-change-0')), findsOneWidget);
+    expect(_block(_tuesday, _tue()), findsOneWidget, reason: 'a draft changes nothing yet');
+
+    await tester.tap(find.byKey(const ValueKey('planner-discard')));
+    await _settle(tester);
+    expect((await _draft(tester))!.changes, isEmpty);
+
+    await tester.tap(_block(_tuesday, _tue()));
+    await _settle(tester);
+    await tester.tap(find.byKey(ValueKey('planner-session-day-${_wed().day}')));
+    await tester.pump();
+    await tester.tap(find.byKey(const ValueKey('planner-session-add')));
+    await _settle(tester);
+    final formed = (await _draft(tester))!.changes.single;
+    expect(formed.toItem(), dragged.toItem(), reason: 'the drag and the form make one command');
+
+    await tester.tap(find.byKey(deskPlannerPublishKey));
+    await _settle(tester);
+    expect(await _draft(tester), isNull, reason: 'the published draft is closed');
+    final entries = await _scope(tester).read(sessionTimetableRepositoryProvider).entries(_ws);
+    expect(entries.firstWhere((e) => e.id == _tuesday).revision, 2);
+    expect(
+      tester.getTopLeft(_block(_tuesday, _tue())).dx,
+      greaterThanOrEqualTo(tester.getTopLeft(_dayHeader(_wed())).dx),
+      reason: 'the class of Tuesday now runs on Wednesday',
+    );
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('N opens the form of a new class', (tester) async {
+    await _open(tester);
+    await tester.sendKeyEvent(LogicalKeyboardKey.keyN);
+    await _settle(tester);
+    expect(find.byKey(const ValueKey('planner-entry-add')), findsOneWidget);
+  });
+
+  testWidgets('a change planned on an entry changed since is refused with its position, and taken out', (tester) async {
+    await _open(tester);
+    await _dragToWednesday(tester);
+    // the entry changes behind the draft
+    final repository = _scope(tester).read(sessionTimetableRepositoryProvider);
+    final entry = (await repository.entries(_ws)).firstWhere((e) => e.id == _tuesday);
+    await repository.saveEntry(_ws, entry.draft, id: entry.id, expectedRevision: entry.revision);
+
+    await tester.tap(find.byKey(deskPlannerPublishKey));
+    await _settle(tester);
+    expect(find.byKey(const ValueKey('planner-conflict')), findsOneWidget);
+    expect(find.textContaining('Change 1:'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('planner-conflict-remove')));
+    await _settle(tester);
+    expect((await _draft(tester))!.changes, isEmpty, reason: 'the refused change is taken out');
+    expect(_block(_tuesday, _tue()), findsOneWidget);
+    expect(
+      tester.getTopLeft(_block(_tuesday, _tue())).dx,
+      lessThan(tester.getTopLeft(_dayHeader(_wed())).dx),
+      reason: 'nothing was applied',
+    );
+  });
+}

@@ -60,6 +60,10 @@ List<Override> demoSessionOverrides(
     (ref) => TimetableSessionPlan(
       timetable: ref.watch(sessionTimetableRepositoryProvider),
       location: () => workspaceLocationOf(zone(ref) ?? 'UTC'),
+      dateChanges: switch (ref.watch(sessionTimetableRepositoryProvider)) {
+        final InMemorySessionTimetable t => t.dateChangesOf,
+        _ => null,
+      },
       serviceName: (ws, id) async =>
           (await money(ref).commercialTerms.fetchServices(ws, includeInactive: true))
               .where((s) => s.id == id)
@@ -67,6 +71,13 @@ List<Override> demoSessionOverrides(
               ?.name ??
           '',
     ),
+  ),
+  // #3636 -- the planner's drafts, published onto the Demo's timetable
+  sessionChangeSetPortProvider.overrideWith(
+    (ref) => switch (ref.watch(sessionTimetableRepositoryProvider)) {
+      final InMemorySessionTimetable t => InMemorySessionChangeSets(t),
+      _ => throw StateError('the Demo keeps its timetable in memory'),
+    },
   ),
   // #3633 -- what each person holds in the reference business
   sessionHoldingsPortProvider.overrideWith((ref) {
