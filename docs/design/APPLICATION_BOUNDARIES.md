@@ -132,6 +132,7 @@ The budget line of `test/lint/file_length_test.dart`. A file here is not necessa
 
 - `lib/core/demo/data/demo_till.dart`
 - `lib/core/demo/data/reservation_repository.dart`
+- `lib/core/mcp/mcp_operations.dart`
 - `lib/features/calendar/presentation/screens/calendar_hub_screen.dart`
 - `lib/features/directory/presentation/messenger/context_thread_screen.dart`
 - `lib/features/money/presentation/report_defaults.dart`

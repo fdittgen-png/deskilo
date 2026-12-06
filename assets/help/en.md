@@ -7531,6 +7531,7 @@ You want your assistant to work with your own bookings and account.
 - Connecting needs the **MCP interface** feature in the workspace. If it is off, the screen sends you to Assistants.
 - Not working? **Test the connection** says what it still waits for.
 - **Disconnect** removes the assistant from every workspace on this database. What it already read is not taken back.
+- Where your business gives classes or appointments, your assistant can list them, book one for you (or put you on its waiting list), cancel your booking and list your bookings and passes. It acts only for you, under the same rules as the app: a class not yet open, a full one without a waiting list or one nothing you hold pays for is refused, with the reason.
 
 **See also:** [Approvals](help:user.advanced.assistants-approve)
 
