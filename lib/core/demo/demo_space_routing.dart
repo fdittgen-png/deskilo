@@ -17,6 +17,21 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import '../../app/business_day_wiring.dart';
 import '../../app/finance_hosts_wiring.dart';
 import '../../app/private_values_wiring.dart';
+import '../../app/till_wiring.dart'
+    show
+        cashReasonsEditableFromApp,
+        counterDocumentChannelFromApp,
+        counterSettingsEditorFromApp,
+        drawerSettingsFromApp,
+        mayLayOutTillsFromApp,
+        tillBoardPlacesFromApp,
+        tillBusinessFromApp,
+        tillLayoutsOnFromApp,
+        tillPassKeysFromApp,
+        tillPassesOfferedFromApp,
+        tillPrinterOnFromApp,
+        tillSellingPlaceFromApp,
+        tillSessionsFromApp;
 import '../../features/calendar/providers/calendar_providers.dart';
 import '../../features/events/providers/event_providers.dart';
 import '../../features/me/providers/me_providers.dart' show myReservationsSourcesFromMe, pendingAdmissionsFromMe;
@@ -46,7 +61,7 @@ import '../../features/stock/providers/workspace_units_providers.dart';
 import '../../features/workspace/domain/member.dart';
 import '../../features/workspace/domain/workspace_permission.dart';
 import '../../features/workspace/providers/kpi_providers.dart';
-import '../../features/workspace/providers/settings_providers.dart' show currentSettingsProvider;
+import '../../features/workspace/providers/settings_providers.dart' show activeSettingsFromWorkspace, currentSettingsProvider;
 import '../../features/workspace/providers/workspace_fields_providers.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
 import '../../features/workspace/providers/workspace_roles_providers.dart';
@@ -206,6 +221,16 @@ List<Override> demoSpaceOverrides(DemoFixture fixture) {
     businessDayFromApp,
     // #2552 XPRIV-01 — the persona's mask choice, as the app reads it.
     privateValuesFromAccount,
+    // The till's policies, derived as the app derives them from the Demo business's own switches, rights, settings and
+    // plan: its sessions, cash reasons, selling place, passes, board places, drawer settings, receipt channel, printer,
+    // layouts and the business it prints for (demo_seams_test keeps this list whole).
+    tillSessionsFromApp, cashReasonsEditableFromApp, tillSellingPlaceFromApp, tillPassKeysFromApp, tillPassesOfferedFromApp,
+    tillBoardPlacesFromApp, drawerSettingsFromApp, counterDocumentChannelFromApp, counterSettingsEditorFromApp,
+    tillBusinessFromApp, tillPrinterOnFromApp, tillLayoutsOnFromApp, mayLayOutTillsFromApp,
+    // The members and roles another feature may name as an audience.
+    audienceMembersFromReservations, audienceRolesFromWorkspace,
+    // The business's settings as the booking windows and the quote validity read them.
+    activeSettingsFromWorkspace,
     // #2575
     seriesPreviewerProvider.overrideWith(
       (ref) => FakeSeriesPreviewer(open(ref).reservations),
