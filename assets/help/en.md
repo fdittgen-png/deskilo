@@ -4252,7 +4252,8 @@ You run a studio, a practice or a salon rather than a coworking space, and want 
 
 **Good to know**
 
-- Booking of classes and appointments is not part of this version. Today you get: your services with prices, invoices, online payment, messages and your public page.
+- Today you get: your services with prices, invoices, online payment, messages and your public page.
+- With **Classes and appointments** on, members book the classes of the timetable ([Classes](help:user.sessions.booking)); booking a single appointment is not part of this version. With **Session passes** on, the till sells passes, trials and single sessions ([Passes and memberships](help:user.sessions.products)); selling them on an invoice or paying them online is not part of this version.
 - A kind without places switches off everything about places — seats, the floor plan, the kiosk, rooms. **Show all** lists every feature.
 - Nothing changes until **Save**; **Cancel** leaves everything as it is. Choosing a kind later proposes again and never switches anything silently.
 - A feature not yet reviewed as stable is switched on only if you tick it; switch it on later in **Features** otherwise.
@@ -7532,6 +7533,7 @@ You want your assistant to work with your own bookings and account.
 - Connecting needs the **MCP interface** feature in the workspace. If it is off, the screen sends you to Assistants.
 - Not working? **Test the connection** says what it still waits for.
 - **Disconnect** removes the assistant from every workspace on this database. What it already read is not taken back.
+- Where your business gives classes or appointments, your assistant can list them, book one for you (or put you on its waiting list), cancel your booking and list your bookings and passes. It acts only for you, under the same rules as the app: a class not yet open, a full one without a waiting list or one nothing you hold pays for is refused, with the reason.
 
 **See also:** [Approvals](help:user.advanced.assistants-approve)
 
@@ -8053,7 +8055,8 @@ You want the app to match your business before you set anything up. The first st
 - Nothing changes until **Save**. Choosing a kind later proposes again and never switches anything silently.
 - **Coworking space** proposes nothing: the space keeps everything as it was.
 - A feature not yet reviewed as stable is switched on only if you tick it; otherwise switch it on later in **Features**.
-- Booking of classes and appointments is not part of this version. Today a business without places gets its services with prices, invoices, online payment, messages and its public page.
+- Today a business without places gets its services with prices, invoices, online payment, messages and its public page.
+- With **Classes and appointments** on, members book the classes of the timetable ([Classes](help:user.sessions.booking)); booking a single appointment is not part of this version. With **Session passes** on, the till sells passes, trials and single sessions ([Passes and memberships](help:user.sessions.products)); selling them on an invoice or paying them online is not part of this version.
 
 **See also:** [What kind of business is it? (User Guide)](help:user.workspace.settings.business-kind) · [Switch features on and off](help:user.features.processes)
 

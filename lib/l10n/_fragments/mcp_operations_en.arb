@@ -170,5 +170,25 @@
   "mcpOpPaymentInstructions": "Change the workspace's bank account",
   "@mcpOpPaymentInstructions": {
     "description": "#2394 generated from contracts/mcp/operations.json (set_payment_instructions)"
+  },
+  "mcpOpListSessions": "See the classes and appointments",
+  "@mcpOpListSessions": {
+    "description": "#2394 generated from contracts/mcp/operations.json (list_sessions)"
+  },
+  "mcpOpBookSession": "Book a class or an appointment for you",
+  "@mcpOpBookSession": {
+    "description": "#2394 generated from contracts/mcp/operations.json (book_session)"
+  },
+  "mcpOpCancelSessionBooking": "Cancel your booking of a class or an appointment",
+  "@mcpOpCancelSessionBooking": {
+    "description": "#2394 generated from contracts/mcp/operations.json (cancel_session_booking)"
+  },
+  "mcpOpMySessionBookings": "See your bookings of classes and appointments",
+  "@mcpOpMySessionBookings": {
+    "description": "#2394 generated from contracts/mcp/operations.json (list_my_session_bookings)"
+  },
+  "mcpOpMySessionHoldings": "See your passes and memberships",
+  "@mcpOpMySessionHoldings": {
+    "description": "#2394 generated from contracts/mcp/operations.json (list_my_session_holdings)"
   }
 }

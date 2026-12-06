@@ -551,4 +551,57 @@ const Map<String, McpOperationSpec> mcpOperations = {
     },
     output: ['changed'], group: 'financial',
   ),
+  'list_sessions': McpOperationSpec(
+    id: 'list_sessions', rpc: null, handler: true, dispatch: true,
+    authority: McpAuthority.self, permission: null, features: ['mcpAccess', 'sessions'],
+    scope: McpScope.own, mutation: McpMutation.read, idempotent: false, nativeConfirmation: false,
+    fields: {
+      'workspace_id': McpField(McpFieldType.uuid, required: true),
+      'from': McpField(McpFieldType.datetime, required: true),
+      'to': McpField(McpFieldType.datetime, required: true),
+    },
+    output: ['items', 'session_id', 'service', 'starts_at', 'ends_at', 'capacity', 'taken', 'waiting'], group: 'own',
+  ),
+  'book_session': McpOperationSpec(
+    id: 'book_session', rpc: null, handler: true, dispatch: true,
+    authority: McpAuthority.self, permission: null, features: ['mcpAccess', 'sessions'],
+    scope: McpScope.own, mutation: McpMutation.write, idempotent: true, nativeConfirmation: false,
+    fields: {
+      'request_id': McpField(McpFieldType.uuid, required: true, param: 'p_client_request_id'),
+      'workspace_id': McpField(McpFieldType.uuid, required: true),
+      'session_id': McpField(McpFieldType.uuid, required: true),
+    },
+    output: ['booking_id', 'state', 'waiting_position', 'cancel_deadline', 'replayed'], group: 'own',
+  ),
+  'cancel_session_booking': McpOperationSpec(
+    id: 'cancel_session_booking', rpc: null, handler: true, dispatch: true,
+    authority: McpAuthority.self, permission: null, features: ['mcpAccess', 'sessions'],
+    scope: McpScope.own, mutation: McpMutation.write, idempotent: true, nativeConfirmation: false,
+    fields: {
+      'request_id': McpField(McpFieldType.uuid, required: true, param: 'p_client_request_id'),
+      'workspace_id': McpField(McpFieldType.uuid, required: true),
+      'booking_id': McpField(McpFieldType.uuid, required: true),
+    },
+    output: ['booking_id', 'state', 'late', 'replayed'], group: 'own',
+  ),
+  'list_my_session_bookings': McpOperationSpec(
+    id: 'list_my_session_bookings', rpc: null, handler: true, dispatch: true,
+    authority: McpAuthority.self, permission: null, features: ['mcpAccess', 'sessions'],
+    scope: McpScope.own, mutation: McpMutation.read, idempotent: false, nativeConfirmation: false,
+    fields: {
+      'workspace_id': McpField(McpFieldType.uuid, required: true),
+      'from': McpField(McpFieldType.datetime, required: true),
+      'to': McpField(McpFieldType.datetime, required: true),
+    },
+    output: ['items', 'booking_id', 'session_id', 'service', 'starts_at', 'ends_at', 'state', 'waiting_position', 'cancel_deadline'], group: 'own',
+  ),
+  'list_my_session_holdings': McpOperationSpec(
+    id: 'list_my_session_holdings', rpc: null, handler: true, dispatch: true,
+    authority: McpAuthority.self, permission: null, features: ['mcpAccess', 'sessionPasses'],
+    scope: McpScope.own, mutation: McpMutation.read, idempotent: false, nativeConfirmation: false,
+    fields: {
+      'workspace_id': McpField(McpFieldType.uuid, required: true),
+    },
+    output: ['items', 'holding_id', 'kind', 'product', 'sessions_left', 'valid_from', 'valid_until', 'state'], group: 'own',
+  ),
 };

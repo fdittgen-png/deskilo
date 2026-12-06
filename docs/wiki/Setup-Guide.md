@@ -89,7 +89,8 @@ You want the app to match your business before you set anything up. The first st
 - Nothing changes until **Save**. Choosing a kind later proposes again and never switches anything silently.
 - **Coworking space** proposes nothing: the space keeps everything as it was.
 - A feature not yet reviewed as stable is switched on only if you tick it; otherwise switch it on later in **Features**.
-- Booking of classes and appointments is not part of this version. Today a business without places gets its services with prices, invoices, online payment, messages and its public page.
+- Today a business without places gets its services with prices, invoices, online payment, messages and its public page.
+- With **Classes and appointments** on, members book the classes of the timetable ([Classes](User-Guide#classes)); booking a single appointment is not part of this version. With **Session passes** on, the till sells passes, trials and single sessions ([Passes and memberships](User-Guide#passes-and-memberships)); selling them on an invoice or paying them online is not part of this version.
 
 **See also:** [What kind of business is it? (User Guide)](User-Guide#what-kind-of-business-is-it) · [Switch features on and off](User-Guide#switch-whole-processes-on-or-off)
 

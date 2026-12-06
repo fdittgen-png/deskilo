@@ -89,7 +89,8 @@ Sie möchten, dass die App zu Ihrem Unternehmen passt, bevor Sie etwas einrichte
 - Bis **Speichern** ändert sich nichts. Eine später gewählte Art schlägt neu vor und schaltet nie etwas stillschweigend um.
 - **Coworking-Space** schlägt nichts vor: Der Space behält alles, wie es war.
 - Eine Funktion, die noch nicht als stabil geprüft ist, wird nur eingeschaltet, wenn Sie sie ankreuzen; sonst schalten Sie sie später unter **Funktionen** ein.
-- Die Buchung von Kursen und Terminen ist nicht Teil dieser Version. Heute erhält ein Unternehmen ohne Plätze seine Leistungen mit Preisen, Rechnungen, Online-Zahlung, Nachrichten und seine öffentliche Seite.
+- Heute erhält ein Unternehmen ohne Plätze seine Leistungen mit Preisen, Rechnungen, Online-Zahlung, Nachrichten und seine öffentliche Seite.
+- Mit **Kurse und Termine** buchen die Mitglieder die Kurse des Stundenplans ([Kurse](Benutzerhandbuch#kurse)); die Buchung eines einzelnen Termins ist nicht Teil dieser Version. Mit **Sitzungskarten** verkauft die Kasse Mehrfachkarten, Probestunden und Einzeltermine ([Karten und Mitgliedschaften](Benutzerhandbuch#karten-und-mitgliedschaften)); sie auf Rechnung zu verkaufen oder online zu bezahlen ist nicht Teil dieser Version.
 
 **Siehe auch:** [Was für ein Unternehmen ist es? (Benutzerhandbuch)](Benutzerhandbuch#was-für-ein-unternehmen-ist-es) · [Ganze Prozesse ein- oder ausschalten](Benutzerhandbuch#ganze-prozesse-ein--oder-ausschalten)
 

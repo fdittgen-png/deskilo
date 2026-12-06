@@ -50,6 +50,11 @@ enum McpOperationId {
   setNumberSequence('set_number_sequence'),
   createMembershipPlan('create_membership_plan'),
   setPaymentInstructions('set_payment_instructions'),
+  listSessions('list_sessions'),
+  bookSession('book_session'),
+  cancelSessionBooking('cancel_session_booking'),
+  listMySessionBookings('list_my_session_bookings'),
+  listMySessionHoldings('list_my_session_holdings'),
   ;
 
   const McpOperationId(this.id);

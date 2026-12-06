@@ -4471,7 +4471,8 @@ Lleva un estudio, una consulta o un salón en lugar de un espacio de coworking y
 
 **Conviene saber**
 
-- La reserva de clases y citas no forma parte de esta versión. Hoy obtiene: sus servicios con precios, facturas, pago en línea, mensajes y su página pública.
+- Hoy obtiene: sus servicios con precios, facturas, pago en línea, mensajes y su página pública.
+- Con **Clases y citas**, los miembros reservan las clases del horario ([Clases](#clases)); la reserva de una cita suelta no forma parte de esta versión. Con **Bonos de sesiones**, la caja vende bonos, pruebas y sesiones sueltas ([Bonos y membresías](#bonos-y-membresías)); venderlos en factura o pagarlos en línea no forma parte de esta versión.
 - Un tipo sin plazas desactiva todo lo relativo a plazas — asientos, plano, quiosco, salas. **Mostrar todo** lista cada función.
 - Nada cambia hasta **Guardar**; **Cancelar** lo deja todo como está. Elegir un tipo más tarde vuelve a proponer y nunca cambia nada en silencio.
 - Una función aún no estable solo se activa si la marca; si no, actívela más tarde en **Funciones**.
@@ -7973,6 +7974,7 @@ Quiere que su asistente trabaje con sus propias reservas y su cuenta.
 - Conectar requiere la función **Interfaz MCP** en el espacio. Si está desactivada, la pantalla le envía a Asistentes.
 - ¿No funciona? **Probar la conexión** indica qué está esperando aún.
 - **Desconectar** elimina el asistente de todos los espacios de esta base de datos. Lo que ya leyó no se recupera.
+- Si su negocio ofrece clases o citas, su asistente puede listarlas, reservar una para usted (o apuntarle a su lista de espera), cancelar su reserva y listar sus reservas y bonos. Solo actúa por usted, con las mismas reglas que la app: una clase aún no abierta, una completa sin lista de espera o una que nada de lo que usted tiene paga se rechaza, con el motivo.
 
 **Véase también:** [Aprobaciones](#aprobaciones-y-confirmaciones-de-los-asistentes)
 

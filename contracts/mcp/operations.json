@@ -692,6 +692,58 @@
   "workspace_id": {
    "class": "operational",
    "purpose": "a reference, state, time, count or authorised amount the tool needs (#1644)"
+  },
+  "booking_id": {
+   "class": "operational",
+   "purpose": "a session, a booking of it or a pass: its reference, times, places, state or count (#3641)"
+  },
+  "cancel_deadline": {
+   "class": "operational",
+   "purpose": "a session, a booking of it or a pass: its reference, times, places, state or count (#3641)"
+  },
+  "capacity": {
+   "class": "operational",
+   "purpose": "a session, a booking of it or a pass: its reference, times, places, state or count (#3641)"
+  },
+  "holding_id": {
+   "class": "operational",
+   "purpose": "a session, a booking of it or a pass: its reference, times, places, state or count (#3641)"
+  },
+  "late": {
+   "class": "operational",
+   "purpose": "a session, a booking of it or a pass: its reference, times, places, state or count (#3641)"
+  },
+  "product": {
+   "class": "operational",
+   "purpose": "the business's own name of a service or a pass it sells: configuration, never a person (#3641)"
+  },
+  "service": {
+   "class": "operational",
+   "purpose": "the business's own name of a service or a pass it sells: configuration, never a person (#3641)"
+  },
+  "session_id": {
+   "class": "operational",
+   "purpose": "a session, a booking of it or a pass: its reference, times, places, state or count (#3641)"
+  },
+  "sessions_left": {
+   "class": "operational",
+   "purpose": "a session, a booking of it or a pass: its reference, times, places, state or count (#3641)"
+  },
+  "taken": {
+   "class": "operational",
+   "purpose": "a session, a booking of it or a pass: its reference, times, places, state or count (#3641)"
+  },
+  "valid_until": {
+   "class": "operational",
+   "purpose": "a session, a booking of it or a pass: its reference, times, places, state or count (#3641)"
+  },
+  "waiting": {
+   "class": "operational",
+   "purpose": "a session, a booking of it or a pass: its reference, times, places, state or count (#3641)"
+  },
+  "waiting_position": {
+   "class": "operational",
+   "purpose": "a session, a booking of it or a pass: its reference, times, places, state or count (#3641)"
   }
  },
  "operations": [
@@ -4081,6 +4133,303 @@
     "de": "Das Bankkonto des Arbeitsbereichs \u00e4ndern",
     "es": "Cambiar la cuenta bancaria del espacio",
     "it": "Modificare il conto bancario dello spazio"
+   }
+  },
+  {
+   "id": "list_sessions",
+   "dispatch": true,
+   "handler": true,
+   "title": "List the sessions",
+   "description": "The sessions the business holds in a window (at most 31 days): classes and appointments that are scheduled, oldest first, with session_id, the service's name, times, capacity, the places taken and how many wait. Use it before booking one with deskilo_book_session.",
+   "rpc": null,
+   "authority": {
+    "kind": "self"
+   },
+   "features": [
+    "mcpAccess",
+    "sessions"
+   ],
+   "scope": "own",
+   "mutation": "read",
+   "idempotency": "none",
+   "confirmation": "none",
+   "input": {
+    "workspace_id": {
+     "type": "uuid",
+     "required": true,
+     "description": "The workspace to act in: a workspace_id from deskilo_list_workspaces. Never guess it.",
+     "examples": [
+      "00000000-0000-4000-8000-0000000000a1"
+     ]
+    },
+    "from": {
+     "type": "datetime",
+     "required": true,
+     "description": "Window start, ISO 8601 with an explicit offset. The window is at most 31 days.",
+     "examples": [
+      "2026-10-01T00:00:00+02:00"
+     ]
+    },
+    "to": {
+     "type": "datetime",
+     "required": true,
+     "description": "Window end, ISO 8601 with an explicit offset, after from.",
+     "examples": [
+      "2026-10-31T23:59:59+01:00"
+     ]
+    }
+   },
+   "output": [
+    "items",
+    "session_id",
+    "service",
+    "starts_at",
+    "ends_at",
+    "capacity",
+    "taken",
+    "waiting"
+   ],
+   "label": {
+    "key": "mcpOpListSessions",
+    "en": "See the classes and appointments",
+    "fr": "Voir les cours et les rendez-vous",
+    "de": "Die Kurse und Termine sehen",
+    "es": "Ver las clases y las citas",
+    "it": "Vedere i corsi e gli appuntamenti"
+   }
+  },
+  {
+   "id": "book_session",
+   "dispatch": true,
+   "handler": true,
+   "title": "Book a session",
+   "description": "Books one session (a class or an appointment) for the person, by its session_id from deskilo_list_sessions. When the session is full and the business keeps a waiting list, the person joins it: state waiting with its waiting_position. The same rules as in the app apply: a session not yet open or already closed, a clash with another booking, too many bookings, a full session or a session no pass pays for is refused, with the reason.",
+   "rpc": null,
+   "authority": {
+    "kind": "self"
+   },
+   "features": [
+    "mcpAccess",
+    "sessions"
+   ],
+   "scope": "own",
+   "mutation": "write",
+   "idempotency": "request_id",
+   "confirmation": "none",
+   "input": {
+    "request_id": {
+     "type": "uuid",
+     "required": true,
+     "param": "p_client_request_id",
+     "description": "A new random UUID for each distinct intent. Reuse the SAME request_id, with the same arguments, only to retry that intent (after a timeout, or after the person confirmed it in the DesKilo app): it never acts twice.",
+     "examples": [
+      "6b1d3f0e-0000-4000-8000-000000000001"
+     ]
+    },
+    "workspace_id": {
+     "type": "uuid",
+     "required": true,
+     "description": "The workspace to act in: a workspace_id from deskilo_list_workspaces. Never guess it.",
+     "examples": [
+      "00000000-0000-4000-8000-0000000000a1"
+     ]
+    },
+    "session_id": {
+     "type": "uuid",
+     "required": true,
+     "description": "The session to book: a session_id from deskilo_list_sessions.",
+     "examples": [
+      "00000000-0000-4000-8000-0000000000c1"
+     ]
+    }
+   },
+   "output": [
+    "booking_id",
+    "state",
+    "waiting_position",
+    "cancel_deadline",
+    "replayed"
+   ],
+   "label": {
+    "key": "mcpOpBookSession",
+    "en": "Book a class or an appointment for you",
+    "fr": "R\u00e9server un cours ou un rendez-vous pour vous",
+    "de": "Einen Kurs oder Termin f\u00fcr Sie buchen",
+    "es": "Reservar una clase o una cita para usted",
+    "it": "Prenotare un corso o un appuntamento per lei"
+   },
+   "destructive": false
+  },
+  {
+   "id": "cancel_session_booking",
+   "dispatch": true,
+   "handler": true,
+   "title": "Cancel a session booking",
+   "description": "Cancels one of the person's own session bookings, by its booking_id from deskilo_list_my_session_bookings. After the cancellation deadline the cancellation is late: late is true, and the business's rule says whether the pass use comes back. A place that frees up goes to the first person waiting.",
+   "rpc": null,
+   "authority": {
+    "kind": "self"
+   },
+   "features": [
+    "mcpAccess",
+    "sessions"
+   ],
+   "scope": "own",
+   "mutation": "write",
+   "idempotency": "request_id",
+   "confirmation": "none",
+   "input": {
+    "request_id": {
+     "type": "uuid",
+     "required": true,
+     "param": "p_client_request_id",
+     "description": "A new random UUID for each distinct intent. Reuse the SAME request_id, with the same arguments, only to retry that intent (after a timeout, or after the person confirmed it in the DesKilo app): it never acts twice.",
+     "examples": [
+      "6b1d3f0e-0000-4000-8000-000000000001"
+     ]
+    },
+    "workspace_id": {
+     "type": "uuid",
+     "required": true,
+     "description": "The workspace to act in: a workspace_id from deskilo_list_workspaces. Never guess it.",
+     "examples": [
+      "00000000-0000-4000-8000-0000000000a1"
+     ]
+    },
+    "booking_id": {
+     "type": "uuid",
+     "required": true,
+     "description": "The booking to cancel: a booking_id from deskilo_list_my_session_bookings.",
+     "examples": [
+      "00000000-0000-4000-8000-0000000000d1"
+     ]
+    }
+   },
+   "output": [
+    "booking_id",
+    "state",
+    "late",
+    "replayed"
+   ],
+   "label": {
+    "key": "mcpOpCancelSessionBooking",
+    "en": "Cancel your booking of a class or an appointment",
+    "fr": "Annuler votre r\u00e9servation d'un cours ou d'un rendez-vous",
+    "de": "Ihre Buchung eines Kurses oder Termins stornieren",
+    "es": "Cancelar su reserva de una clase o una cita",
+    "it": "Annullare la sua prenotazione di un corso o di un appuntamento"
+   },
+   "destructive": false
+  },
+  {
+   "id": "list_my_session_bookings",
+   "dispatch": true,
+   "handler": true,
+   "title": "List my session bookings",
+   "description": "The person's own session bookings whose session starts in a window (at most 31 days), oldest first, with booking_id, session_id, the service's name, times, state (booked, waiting, offered, held, cancelled, attended, no_show), the waiting position and the cancellation deadline.",
+   "rpc": null,
+   "authority": {
+    "kind": "self"
+   },
+   "features": [
+    "mcpAccess",
+    "sessions"
+   ],
+   "scope": "own",
+   "mutation": "read",
+   "idempotency": "none",
+   "confirmation": "none",
+   "input": {
+    "workspace_id": {
+     "type": "uuid",
+     "required": true,
+     "description": "The workspace to act in: a workspace_id from deskilo_list_workspaces. Never guess it.",
+     "examples": [
+      "00000000-0000-4000-8000-0000000000a1"
+     ]
+    },
+    "from": {
+     "type": "datetime",
+     "required": true,
+     "description": "Window start, ISO 8601 with an explicit offset. The window is at most 31 days.",
+     "examples": [
+      "2026-10-01T00:00:00+02:00"
+     ]
+    },
+    "to": {
+     "type": "datetime",
+     "required": true,
+     "description": "Window end, ISO 8601 with an explicit offset, after from.",
+     "examples": [
+      "2026-10-31T23:59:59+01:00"
+     ]
+    }
+   },
+   "output": [
+    "items",
+    "booking_id",
+    "session_id",
+    "service",
+    "starts_at",
+    "ends_at",
+    "state",
+    "waiting_position",
+    "cancel_deadline"
+   ],
+   "label": {
+    "key": "mcpOpMySessionBookings",
+    "en": "See your bookings of classes and appointments",
+    "fr": "Voir vos r\u00e9servations de cours et de rendez-vous",
+    "de": "Ihre Buchungen von Kursen und Terminen sehen",
+    "es": "Ver sus reservas de clases y citas",
+    "it": "Vedere le sue prenotazioni di corsi e appuntamenti"
+   }
+  },
+  {
+   "id": "list_my_session_holdings",
+   "dispatch": true,
+   "handler": true,
+   "title": "List my passes and memberships",
+   "description": "The person's own passes and memberships: for each, its kind, its name, the sessions left on a pass, the dates it is valid between and its state. A membership has no sessions left: it covers what its product says while it is active.",
+   "rpc": null,
+   "authority": {
+    "kind": "self"
+   },
+   "features": [
+    "mcpAccess",
+    "sessionPasses"
+   ],
+   "scope": "own",
+   "mutation": "read",
+   "idempotency": "none",
+   "confirmation": "none",
+   "input": {
+    "workspace_id": {
+     "type": "uuid",
+     "required": true,
+     "description": "The workspace to act in: a workspace_id from deskilo_list_workspaces. Never guess it.",
+     "examples": [
+      "00000000-0000-4000-8000-0000000000a1"
+     ]
+    }
+   },
+   "output": [
+    "items",
+    "holding_id",
+    "kind",
+    "product",
+    "sessions_left",
+    "valid_from",
+    "valid_until",
+    "state"
+   ],
+   "label": {
+    "key": "mcpOpMySessionHoldings",
+    "en": "See your passes and memberships",
+    "fr": "Voir vos carnets et abonnements",
+    "de": "Ihre Karten und Mitgliedschaften sehen",
+    "es": "Ver sus bonos y abonos",
+    "it": "Vedere i suoi carnet e abbonamenti"
    }
   }
  ],

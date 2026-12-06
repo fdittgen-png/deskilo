@@ -220,6 +220,11 @@ void main() {
         'set_favorite',
         'rate_place',
         'request_reservation_deletion',
+        'list_sessions',
+        'book_session',
+        'cancel_session_booking',
+        'list_my_session_bookings',
+        'list_my_session_holdings',
       });
     });
 
