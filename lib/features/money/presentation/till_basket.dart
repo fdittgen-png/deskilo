@@ -17,7 +17,7 @@ import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/counter_till.dart';
 import '../domain/till_drawer.dart' show TillDrawerTransport, TillReceiptOffer;
-import '../domain/till_layout.dart' show TillFunction;
+import '../domain/till_layout.dart' show TillFunction, TillWidgetKind;
 import '../domain/till_offline.dart';
 import 'till_card_panel.dart';
 import 'till_keypad_pad.dart';
@@ -289,16 +289,20 @@ class _Footer extends StatelessWidget {
     final draft = state.draft;
     final problem = state.problem;
     final theme = Theme.of(context);
-    return Column(
+    // the till's layout may show the total and hold the Take cash and Take card keys: then the basket leaves them out
+    return ValueListenableBuilder<Set<Enum>>(
+      valueListenable: ProviderScope.containerOf(context).read(tillLaidOutProvider),
+      builder: (context, laid, _) => Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (draft != null) ...[
-          Text(
-            l10n.tillTotalDue(money.formatMinor(draft.totals.grossMinor)),
-            key: const ValueKey('till-total'),
-            style: theme.textTheme.titleLarge,
-          ),
+          if (!laid.contains(TillWidgetKind.totalDisplay))
+            Text(
+              l10n.tillTotalDue(money.formatMinor(draft.totals.grossMinor)),
+              key: const ValueKey('till-total'),
+              style: theme.textTheme.titleLarge,
+            ),
           if (!offline) Text(l10n.tillTaxIncluded(money.formatMinor(draft.totals.taxMinor))),
         ] else if (state.busy)
           Text(l10n.tillPricing),
@@ -316,33 +320,24 @@ class _Footer extends StatelessWidget {
           OutlinedButton(key: const ValueKey('till-discount-ask'), onPressed: onAskApproval, child: Text(l10n.tillDiscountApproveAsk)),
         ],
         const FormGap(),
-        // the till's layout may hold its own Take cash and Take card keys: then they are the one way to pay
-        ValueListenableBuilder<Set<TillFunction>>(
-          valueListenable: ProviderScope.containerOf(context).read(tillLaidKeysProvider),
-          builder: (context, laid, _) => Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              if (!laid.contains(TillFunction.payCash))
-                FilledButton(
-                  key: const ValueKey('till-pay'),
-                  style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56)),
-                  onPressed: draft == null || state.busy ? null : onPay,
-                  child: Text(l10n.tillPayCash),
-                ),
-              if (onCard != null && !laid.contains(TillFunction.payCard)) ...[
-                const FormGap.small(),
-                OutlinedButton(
-                  key: const ValueKey('till-pay-card'),
-                  style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(56)),
-                  onPressed: draft == null || state.busy ? null : onCard,
-                  child: Text(l10n.counterSalePayCard),
-                ),
-              ],
-            ],
+        if (!laid.contains(TillFunction.payCash))
+          FilledButton(
+            key: const ValueKey('till-pay'),
+            style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56)),
+            onPressed: draft == null || state.busy ? null : onPay,
+            child: Text(l10n.tillPayCash),
           ),
-        ),
+        if (onCard != null && !laid.contains(TillFunction.payCard)) ...[
+          const FormGap.small(),
+          OutlinedButton(
+            key: const ValueKey('till-pay-card'),
+            style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(56)),
+            onPressed: draft == null || state.busy ? null : onCard,
+            child: Text(l10n.counterSalePayCard),
+          ),
+        ],
       ],
+    ),
     );
   }
 }
