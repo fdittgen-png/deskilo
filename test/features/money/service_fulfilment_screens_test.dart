@@ -486,8 +486,9 @@ void main() {
             (await s.repo.fulfilment(s.workspaceId, id)).state,
             FulfilmentState.ordered,
           );
+          // #4637 -- the question stays open with its message under the field
+          expect(find.byKey(const ValueKey('engagement-cancel-reason')), findsOneWidget);
 
-          await _tap(tester, 'engagement-step-cancelled');
           await tester.enterText(
             find.byKey(const ValueKey('engagement-cancel-reason')),
             'the customer withdrew',

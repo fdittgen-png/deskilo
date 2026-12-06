@@ -23,6 +23,8 @@ import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/page_back_button.dart';
 import '../../../../core/ui/kit/page_title.dart';
+import '../../../workspace/domain/workspace_permission.dart';
+import '../../../workspace/providers/workspace_providers.dart' show myPermissionsProvider;
 import '../../domain/service_fulfilment.dart';
 import '../../providers/billing_customer_providers.dart';
 import '../../providers/service_fulfilment_providers.dart';
@@ -86,13 +88,8 @@ class _State extends ConsumerState<ServiceFulfilmentScreen> {
   }
 
   Future<void> _cancel(String workspaceId, ServiceFulfilment e) async {
-    final l10n = context.l10n;
     final reason = await showDialog<String>(context: context, builder: (_) => const _ReasonDialog());
     if (reason == null || !mounted) return;
-    if (reason.isEmpty) {
-      setState(() => _said = l10n.engagementCancelReasonMissing);
-      return;
-    }
     await _step(workspaceId, e, FulfilmentState.cancelled, reason: reason);
   }
 
@@ -105,7 +102,7 @@ class _State extends ConsumerState<ServiceFulfilmentScreen> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final workspace = MoneyViewData.gates(ref).workspace;
-    final canIssue = MoneyViewData.purchasePermissionNames(ref).contains('issueInvoices');
+    final canIssue = ref.watch(myPermissionsProvider).contains(WorkspacePermission.issueInvoices);
     return Scaffold(
       appBar: switch (widget.onClose) {
         // beside its list, whose bar names the page and holds the help: this one only closes the engagement
@@ -260,6 +257,9 @@ class _ReasonDialog extends StatefulWidget {
 class _ReasonDialogState extends State<_ReasonDialog> {
   final _controller = TextEditingController();
 
+  /// #4637 -- what is missing, under the field; the question stays open.
+  String? _missing;
+
   @override
   void dispose() {
     _controller.dispose();
@@ -275,6 +275,10 @@ class _ReasonDialogState extends State<_ReasonDialog> {
         key: const ValueKey('engagement-cancel-reason'),
         controller: _controller,
         label: l10n.engagementCancelReason,
+        error: _missing,
+        onChanged: (_) {
+          if (_missing != null) setState(() => _missing = null);
+        },
       ),
       actions: [
         TextButton(
@@ -284,7 +288,14 @@ class _ReasonDialogState extends State<_ReasonDialog> {
         ),
         FilledButton(
           key: const ValueKey('engagement-cancel-confirm'),
-          onPressed: () => Navigator.of(context).pop(_controller.text.trim()),
+          onPressed: () {
+            final reason = _controller.text.trim();
+            if (reason.isEmpty) {
+              setState(() => _missing = l10n.engagementCancelReasonMissing);
+              return;
+            }
+            Navigator.of(context).pop(reason);
+          },
           child: Text(l10n.engagementCancel),
         ),
       ],
