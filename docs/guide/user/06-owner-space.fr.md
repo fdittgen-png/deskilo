@@ -715,6 +715,7 @@ Vous mettez vos cours une fois dans la semaine ; leurs séances sont créées po
 - Un intervenant ou une salle déjà occupés à cette heure sont refusés, et le message nomme le jour.
 - **Quand l'heure change ce jour-là** décide d'une heure que le changement d'heure saute ou répète : **Heure d'avant le changement** ou **Heure d'après le changement**.
 - Retirer une ligne enlève ses séances que personne n'a réservées ; une séance réservée reste telle quelle.
+- Sur un grand écran, **Planning de la semaine** dans **Cours et rendez-vous** montre les séances de la semaine avec les **Salles des séances** ou les **Intervenants** en colonnes et les heures vers le bas ; les flèches et **Aujourd'hui** changent de semaine. Une entreprise qui réserve aussi des places passe de l'un à l'autre avec **Emplacements** et **Cours** en haut du **Calendrier**.
 
 **Voir aussi:** [Intervenants](help:user.sessions.practitioners) · [Salles des séances](help:user.sessions.rooms)
 
@@ -853,6 +854,7 @@ Un terminal de caisse est le petit écran du comptoir qui encaisse. Vous le reli
 - **Vendre sur un terminal de caisse.** Dans **Tiroir-caisse**, **Terminaux de caisse** liste les terminaux reliés pour toute personne qui peut vendre. Un terminal qui **Demande un caissier** propose **Vendre sur ce terminal en mon nom** : il vend dès lors à votre nom, jusqu'à l'heure indiquée (**Vous vendez dessus jusqu'à** …). **Terminer** l'arrête ; le terminal garde son panier et demande de nouveau un caissier. Dans **Appareils**, chaque terminal indique qui vend dessus et jusqu'à quand, et le propriétaire peut le **Terminer**.
 - Un terminal affiche au plus 6 pages de la disposition de sa caisse, et 24 touches par page. Quand la disposition publiée est plus grande, la fiche du terminal dans **Appareils** le dit, et le terminal garde la disposition qu'il avait.
 - **Aperçu sur le terminal** montre ce qu'un terminal affiche de la disposition publiée de sa caisse, avant de relier un terminal (une fois la caisse choisie) et sur la fiche de chaque terminal : chaque page aux proportions du terminal, les touches qu'il exécute, et celles qu'il grise avec la raison : un article qui n'est plus vendu, une touche de catégorie dont il n'affiche pas la page, ou une touche qu'il n'exécute pas encore (seulement à la caisse de l'application).
+- **Étiquette de prix**. Sur la carte d'un terminal connecté, **Usage** en fait une **Caisse** ou une **Étiquette de prix**. Une étiquette affiche un article, choisi sous **Article affiché** parmi les articles que l'entreprise vend : son nom et son prix, relus chaque minute. Elle ne vend rien et ne demande aucun caissier. Un terminal qui garde un paiement reste une caisse jusqu'à ce que ce paiement soit réglé. Un article qui n'est plus vendu laisse l'étiquette vide ; quand le terminal n'atteint pas le serveur, il garde le dernier prix et dit depuis quand.
 - Un terminal qui garde un paiement qu'il n'a pas pu confirmer le dit sur sa fiche : le montant, le ticket et depuis quand. **Retirer** le retire quand même, une fois que vous avez confirmé après avoir lu quel ticket vérifier à la caisse ; un code qui le relierait à une autre caisse attend que ce paiement soit réglé.
 - La fiche de chaque terminal indique son micrologiciel et **Dernier contact** avec la date et l'heure où le serveur l'a entendu pour la dernière fois, ou **Aucun contact pour l'instant**. C'est une heure, pas le signe que le terminal est allumé : lisez-la en regardant l'horloge.
 - Un code ne contient jamais 0, O, 1, I ni L. Un caractère faux, ou deux inversés, est refusé aussitôt, en clair sous le champ ; majuscules, espaces et tirets ne comptent pas.
@@ -1019,7 +1021,8 @@ Vous voulez que l'application emploie vos mots : un autre nom pour une place, po
 
 - Le mot du produit reste affiché sous le vôtre, pour que vous voyiez ce que vous remplacez.
 - **Réinitialiser** supprime votre mot au lieu de copier celui du produit. Le terme suit alors le produit quand son vocabulaire change.
-- Les termes sont regroupés selon l'endroit où ils apparaissent : **Légende**, **L'espace**, **Navigation**, **Réservation**.
+- Les termes sont regroupés selon l'endroit où ils apparaissent : **Légende**, **L'espace**, **Navigation**, **Réservation**, et **Séances** quand votre activité propose des séances.
+- **Séances** regroupe ce que vous proposez et qui le donne. Votre type d'activité apporte ses propres mots : les intervenants d'un studio sont des professeurs ; un cabinet donne des rendez-vous avec des thérapeutes ; un salon donne des rendez-vous avec des coiffeurs. Un mot que vous saisissez remplace celui de votre type d'activité.
 
 **Voir aussi:** [Couleurs](help:user.workspace.settings.colours)
 

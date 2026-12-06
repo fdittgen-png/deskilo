@@ -43,12 +43,6 @@ const _switches = <WorkspaceFeature>{
   // #4178 — service fulfilment: its screens are where an engagement is opened
   // and followed, in the money area; the switch sets nothing up.
   WorkspaceFeature.serviceFulfilment,
-  // #3630 — the sessions: the rooms and the practitioners are kept on Master
-  // data and a service is offered as a session in its sheet; the switch sets
-  // nothing up.
-  WorkspaceFeature.sessions,
-  // #3633 — the session products are kept with the services; nothing to set up in the questionnaire.
-  WorkspaceFeature.sessionPasses,
   // #4523 — shelf labels and price tags: the format is chosen on a group or an
   // item and the labels are printed from the items; the switch sets nothing up.
   WorkspaceFeature.stockLabels,

@@ -8,13 +8,17 @@ import '../../../core/time/clock.dart';
 import '../../workspace/providers/operation_context_providers.dart' show selectedWorkspaceClientProvider;
 import '../application/session_resource_commands.dart';
 import '../application/session_timetable_commands.dart';
+import '../data/supabase_session_booking.dart' show SupabaseSessionPlan;
 import '../data/supabase_session_resources.dart';
 import '../data/supabase_session_timetable.dart';
+import '../domain/session_plan.dart';
 import '../domain/session_resources.dart';
 import '../domain/session_timetable.dart';
 
 export '../data/in_memory_session_resources.dart' show InMemorySessionResources;
 export '../data/in_memory_session_timetable.dart' show InMemorySessionTimetable;
+// #3636 -- the Demo's planner week is made from its timetable
+export '../data/timetable_session_plan.dart' show TimetableSessionPlan;
 // #3632 -- what the Demo's book of bookings needs, through the one import the Demo makes of the sessions
 export '../domain/session_booking.dart';
 export '../domain/session_booking_refusal.dart' show SessionBookingRefusal;
@@ -63,4 +67,15 @@ final sessionWeeksAheadProvider = FutureProvider.family<int, String>(
 /// What the timetable's editor does.
 final sessionTimetableCommandsProvider = Provider<SessionTimetableCommands>(
   (ref) => SessionTimetableCommands(ref.watch(sessionTimetableRepositoryProvider)),
+);
+
+/// #3636 -- where the planner reads a week's sessions. The Demo overrides it.
+final sessionPlanReaderProvider = Provider<SessionPlanReader>(
+  (ref) => SupabaseSessionPlan(ref.watch(selectedWorkspaceClientProvider)),
+);
+
+/// The sessions of a planner's week (the business and the instants it spans, half-open), drafts left out, by start.
+final sessionPlanWeekProvider = FutureProvider.autoDispose
+    .family<List<PlannedSession>, ({String workspaceId, DateTime from, DateTime to})>(
+  (ref, key) => ref.watch(sessionPlanReaderProvider).sessions(key.workspaceId, from: key.from, to: key.to),
 );

@@ -192,5 +192,13 @@
   "masterDataSessionProductsDesc": "What the business sells to pay for its sessions.",
   "@masterDataSessionProductsDesc": {
     "description": "#3633 the session products editor"
+  },
+  "refusalSessionSaleHolder": "A pass is sold to the person who will hold it: choose the customer first.",
+  "@refusalSessionSaleHolder": {
+    "description": "#4578 a session product rung up at the till without a customer (DKO07 holder_required, 1077)"
+  },
+  "refusalSessionSaleWhole": "A pass is sold whole: one or more, never a part of one.",
+  "@refusalSessionSaleWhole": {
+    "description": "#4578 a session product rung up at the till in a part of one (DKO07 whole_units, 1077)"
   }
 }

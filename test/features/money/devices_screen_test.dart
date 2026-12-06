@@ -75,6 +75,13 @@ class _Boards implements TillBoardPort {
   }
 
   @override
+  Future<bool> setPurpose(String boardId, TillBoardPurpose purpose, {String? itemId}) async {
+    await _maybeRefuse();
+    calls.add('purpose $boardId ${purpose.wire} $itemId');
+    return true;
+  }
+
+  @override
   Future<List<TillBoard>> cashierBoards(String workspaceId) async => list;
 
   @override
@@ -375,6 +382,62 @@ void main() {
         await _tap(tester, const ValueKey('device-pairing-withdraw'));
         expect(port.calls.last, 'cancel c1');
         expect(find.byKey(const ValueKey('device-pairing-code-given')), findsNothing);
+      });
+
+      testWidgets('#4472 the owner makes a board the price tag of a sellable item; a tag names its item', (tester) async {
+        const paired = TillBoard(
+          id: 'b3',
+          tillId: 't1',
+          tillName: 'Front counter',
+          deviceId: '44444444-4444-4444-8444-444444444444',
+          profile: BoardProfile.ideaspark,
+          fingerprint: 'AB12-CD34',
+          firmware: '1.0.4',
+          status: TillBoardStatus.paired,
+        );
+        final port = await _pump(tester, size, boards: [paired]);
+        expect(find.byKey(const ValueKey('device-board-purpose-line-44444444')), findsNothing, reason: 'a till names no item');
+
+        await _tap(tester, const ValueKey('device-board-purpose-44444444'));
+        await _tap(tester, const ValueKey('device-board-purpose-tag'));
+        await _tap(tester, const ValueKey('device-board-purpose-save'));
+        expect(find.text(_l10n.devicePairingPurposeItemRequired), findsOneWidget, reason: 'a tag shows an item');
+        expect(port.calls, isEmpty);
+
+        await _tap(tester, const ValueKey('device-board-purpose-item'));
+        expect(find.text('Cup'), findsNothing, reason: 'an item off sale is not offered');
+        await tester.tap(find.text('Tea').last);
+        await tester.pumpAndSettle();
+        port.refuse = TillBoardRefusal.item;
+        await _tap(tester, const ValueKey('device-board-purpose-save'));
+        expect(find.text(_l10n.devicePairingItemRefused), findsOneWidget, reason: "the server's refusal, in words");
+
+        port.refuse = null;
+        await _tap(tester, const ValueKey('device-board-purpose-save'));
+        expect(port.calls, ['purpose b3 price_tag tea']);
+        expect(find.byKey(const ValueKey('device-board-purpose-save')), findsNothing, reason: 'saved: the sheet closes');
+      });
+
+      testWidgets('#4472 a price tag says which item it shows, or that none is chosen yet', (tester) async {
+        TillBoard tag(String id, String device, String? item) => TillBoard(
+          id: id,
+          tillId: 't1',
+          tillName: 'Front counter',
+          deviceId: device,
+          profile: BoardProfile.ideaspark,
+          fingerprint: 'AB12-CD34',
+          firmware: '1.0.4',
+          status: TillBoardStatus.paired,
+          purpose: TillBoardPurpose.priceTag,
+          tagItemId: item == null ? null : 'tea',
+          tagItemName: item,
+        );
+        await _pump(tester, size, boards: [
+          tag('b4', '55555555-5555-4555-8555-555555555555', 'Tea'),
+          tag('b5', '66666666-6666-4666-8666-666666666666', null),
+        ]);
+        expect(find.text(_l10n.devicePairingPriceTagOf('Tea')), findsOneWidget);
+        expect(find.text(_l10n.devicePairingPriceTagNoItem), findsOneWidget);
       });
 
       testWidgets("an older firmware's QR shows the board and asks for the new firmware", (tester) async {

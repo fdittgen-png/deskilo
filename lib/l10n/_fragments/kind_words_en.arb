@@ -1,0 +1,39 @@
+{
+  "@@locale": "en",
+  "lexiconWordAppointment": "Appointment",
+  "@lexiconWordAppointment": {
+    "description": "#3641 the word a business kind gives its sessions"
+  },
+  "lexiconWordAppointments": "Appointments",
+  "@lexiconWordAppointments": {
+    "description": "#3641 the word a business kind gives its sessions"
+  },
+  "lexiconWordTeacher": "Teacher",
+  "@lexiconWordTeacher": {
+    "description": "#3641 the word a business kind gives its sessions"
+  },
+  "lexiconWordTeachers": "Teachers",
+  "@lexiconWordTeachers": {
+    "description": "#3641 the word a business kind gives its sessions"
+  },
+  "lexiconWordTherapist": "Therapist",
+  "@lexiconWordTherapist": {
+    "description": "#3641 the word a business kind gives its sessions"
+  },
+  "lexiconWordTherapists": "Therapists",
+  "@lexiconWordTherapists": {
+    "description": "#3641 the word a business kind gives its sessions"
+  },
+  "lexiconWordStylist": "Stylist",
+  "@lexiconWordStylist": {
+    "description": "#3641 the word a business kind gives its sessions"
+  },
+  "lexiconWordStylists": "Stylists",
+  "@lexiconWordStylists": {
+    "description": "#3641 the word a business kind gives its sessions"
+  },
+  "wordingSurfaceSessions": "Sessions",
+  "@wordingSurfaceSessions": {
+    "description": "#3641 the wording editor: the sessions surface"
+  }
+}

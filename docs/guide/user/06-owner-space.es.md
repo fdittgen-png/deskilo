@@ -715,6 +715,7 @@ Pone sus clases una vez en la semana; sus sesiones se crean para las próximas s
 - Un profesional o una sala ya ocupados a esa hora se rechazan, y el mensaje dice el día.
 - **Cuando cambia la hora ese día** decide una hora que el cambio de hora salta o repite: **Hora de antes del cambio** o **Hora de después del cambio**.
 - Retirar una entrada quita sus sesiones sin reservas; una sesión reservada se queda como está.
+- En una pantalla ancha, **Planificador semanal** en **Clases y citas** muestra las sesiones de la semana con las **Salas de sesiones** o los **Profesionales** como columnas y las horas hacia abajo; las flechas y **Hoy** cambian de semana. Un negocio que también reserva plazas pasa de uno a otro con **Plazas** y **Clases** arriba del **Calendario**.
 
 **Véase también:** [Profesionales](help:user.sessions.practitioners) · [Salas de sesiones](help:user.sessions.rooms)
 
@@ -853,6 +854,7 @@ Un terminal de caja es la pequeña pantalla del mostrador que cobra. Lo conecta 
 - **Vender en un terminal de caja.** En **Cajón de caja**, **Terminales de caja** lista los terminales conectados para quien puede vender. Un terminal que **Pide un cajero** ofrece **Vender en este terminal a mi nombre**: desde entonces vende a su nombre hasta la hora indicada (**Usted vende en él hasta las** …). **Terminar** lo detiene; el terminal conserva su cesta y vuelve a pedir un cajero. En **Dispositivos**, cada terminal dice quién vende en él y hasta cuándo, y el propietario puede **Terminar**.
 - Un terminal muestra como máximo 6 páginas del diseño de su caja y 24 teclas por página. Cuando el diseño publicado es más grande, la ficha del terminal en **Dispositivos** lo indica, y el terminal conserva el diseño que tenía.
 - **Vista previa en el terminal** muestra lo que un terminal muestra del diseño publicado de su caja, antes de conectar un terminal (una vez elegida la caja) y en la ficha de cada terminal: cada página en las proporciones del terminal, las teclas que ejecuta y las que pone en gris con el motivo: un artículo que ya no se vende, una tecla de categoría cuya página no muestra, o una tecla que aún no ejecuta (solo en la caja de la aplicación).
+- **Etiqueta de precio**. En la tarjeta de un terminal conectado, **Uso** lo convierte en una **Caja** o una **Etiqueta de precio**. Una etiqueta muestra un artículo, elegido en **Artículo mostrado** entre los artículos que vende el negocio: su nombre y su precio, leídos de nuevo cada minuto. No vende nada y no pide ningún cajero. Un terminal que guarda un pago sigue siendo una caja hasta que ese pago se resuelve. Un artículo que ya no se vende deja la etiqueta vacía; cuando el terminal no llega al servidor, conserva el último precio y dice desde cuándo.
 - Un terminal que conserva un pago que no pudo confirmar lo indica en su ficha: el importe, el ticket y desde cuándo. **Quitar** lo quita igualmente, una vez que confirma tras leer qué ticket comprobar en la caja; un código que lo conectaría a otra caja espera hasta que ese pago se resuelva.
 - La ficha de cada terminal indica su firmware y **Último contacto** con la fecha y la hora en que el servidor supo de él por última vez, o **Aún sin contacto**. Es una hora, no una señal de que el terminal esté encendido: léala mirando el reloj.
 - Un código nunca contiene 0, O, 1, I ni L. Un carácter erróneo, o dos intercambiados, se rechaza al instante, con palabras bajo el campo; mayúsculas, espacios y guiones no importan.
@@ -1019,7 +1021,8 @@ Usted quiere que la app use sus palabras: otro nombre para un asiento, para un e
 
 - La palabra del producto sigue visible debajo de la suya, de modo que ve lo que sustituye.
 - **Restablecer** quita su palabra en lugar de copiar la del producto. El término sigue entonces al producto cuando este cambia su redacción.
-- Los términos están agrupados según dónde aparecen: **Leyenda**, **El espacio**, **Navegación**, **Reserva**.
+- Los términos están agrupados según dónde aparecen: **Leyenda**, **El espacio**, **Navegación**, **Reserva**, y **Sesiones** cuando su negocio ofrece sesiones.
+- **Sesiones** reúne lo que usted ofrece y quién lo imparte. Su tipo de negocio aporta sus propias palabras: los profesionales de un estudio son profesores; una consulta da citas con terapeutas; un salón da citas con estilistas. Una palabra que usted escribe sustituye a la de su tipo de negocio.
 
 **Véase también:** [Colores](help:user.workspace.settings.colours)
 

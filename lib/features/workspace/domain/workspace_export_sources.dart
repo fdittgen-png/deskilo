@@ -482,4 +482,6 @@ const List<ExportSource> workspaceExportSources = [
   ExportSource.everyColumn('rights_requests'),
   // #4674 — the requests the money commands answered once, to whoever holds workspaceSettings.
   ExportSource.everyColumn('command_request'),
+  // #3636 — the planner's drafts, to whoever manages the services.
+  ExportSource.everyColumn('session_change_sets'),
 ];

@@ -88,6 +88,12 @@ python3 ../../tools/till_provision.py --port <port> --role till --anon <the proj
 # then, on the board: the code from Deskilo › Devices; approve it there; a cashier chooses Sell on this board as me
 ```
 
+**A price tag** (#4472, a board without touch such as the ideaspark): provision it with `--role tag`, reset it, hold
+BOOT for 3 seconds to show its QR code, scan it in Deskilo › Devices and send the code it gives with
+`python3 ../../tools/till_code.py --port <port>`. Approve the board, then choose **What it is for › Price tag** and
+the item on its card. The board reads that item's name and price every 30 seconds (`tag.read`); when it cannot, it
+keeps the last price and says for how many minutes it was not updated. It asks for no cashier and sells nothing.
+
 The firmware version shown in the pairing code is ESP-IDF's: `git describe` of the source, with `-dirty` when the
 tree had changes. The CI workflow `.github/workflows/till-firmware.yml` runs the host tests, builds the three ESP32
 images and, in a job of its own on the P4's ESP-IDF, the CrowPanel image, and keeps them as artifacts for 30 days.

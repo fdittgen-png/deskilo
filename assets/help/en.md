@@ -3497,6 +3497,8 @@ Each widget sits on the grid of the width chosen above it. Long press a widget a
 
 At the till these follow the sale. **Total and change** shows the total to pay, and the change once a sale is paid in cash. The basket shows how many lines the sale has and what they come to; you change the lines in the basket beside the keys. **Suggested cash notes** offers the notes a customer may hand over: tap one and the sale is paid in cash with it, and the till says the change. The scan field sits in its widget; a layout without one keeps the scan field above the keys.
 
+**Studio passes** shows a key for each pass, trial or single session the business sells at the till, when the **Session passes** feature is on. A product shows only once it names the item it is **Sold at the till as** (Master data › Passes and memberships). A tap rings it up like an item; choose the customer first, because the pass becomes theirs when the sale is paid.
+
 #### Preview
 
 The preview shows the page at the chosen width as the till lays it out, with the till's proportions, and takes no tap. On a wide screen it sits beside the grid; on a phone, **Show the preview** opens it under the grid.
@@ -4456,6 +4458,7 @@ You put your classes on the week once; their sessions are made for the coming we
 - A practitioner or a room already busy at that time is refused, and the message names the day.
 - **When the clock changes on that day** decides a time the clock skips or repeats: **Time before the change** or **Time after the change**.
 - Retiring an entry takes away its sessions nobody booked; a booked session stays as it is.
+- On a wide screen, **Week planner** in **Classes and appointments** shows the week's sessions with the **Session rooms** or the **Practitioners** as columns and the hours down; the arrows and **Today** move the week. A business that also books places switches between the two with **Places** and **Classes** at the top of the **Calendar**.
 
 **See also:** [Practitioners](help:user.sessions.practitioners) · [Session rooms](help:user.sessions.rooms)
 
@@ -4588,6 +4591,7 @@ A till board is the small screen at the counter that takes payments. You connect
 - **Sell on a till board.** In **Till drawer**, **Till boards** lists the connected boards for whoever may sell. A board that **Asks for a cashier** offers **Sell on this board as me**: from then on it sells in your name, until the time shown (**You sell on it until** …). **End** stops it; the board keeps its basket and asks for a cashier again. In **Devices**, each board says who sells on it and until when, and the owner can **End** it.
 - A board draws at most 6 pages of its till's layout, and 24 keys a page. When the published layout is larger, the board's card in **Devices** says so, and the board keeps the layout it had.
 - **Preview on the board** shows what a board draws of its till's published layout, before you connect a board (once a till is chosen) and on each board's card: every page at the board's proportions, the keys it runs, and the keys it greys out with why: an item no longer sold, a category key whose page it does not draw, or a key it does not run yet (only at the app's till).
+- **Price tag**. On a connected board's card, **What it is for** makes it a **Till** or a **Price tag**. A price tag shows one item, chosen under **Item shown** among the items the business sells: its name and its price, read again every minute. It sells nothing and asks for no cashier. A board that keeps a payment stays a till until that payment is settled. An item no longer sold leaves the tag empty; when the board cannot reach the server, it keeps the last price and says since when.
 - A board that keeps a payment it could not prove says so on its card: the amount, the receipt and since when. **Remove** still removes it, once you confirm after reading which receipt to check at the till; a code that would connect it to another till waits until that payment is settled.
 - Each board's card shows the firmware it runs and **Last contact** with the date and time the server last heard from it, or **No contact yet**. It is a time, not a sign that the board is on now: read it against the clock.
 - A code never holds 0, O, 1, I or L. One wrong character, or two swapped, is refused at once, in words under the field; capitals, spaces and dashes do not matter.
@@ -4747,7 +4751,8 @@ You want the app to use your words: another name for a seat, for a status on the
 
 - The product's word stays shown beneath yours, so you see what you replace.
 - **Reset** removes your word instead of copying the product's. The term then follows the product when its wording changes.
-- Terms are grouped by where they appear: **Legend**, **The space**, **Navigation**, **Booking**.
+- Terms are grouped by where they appear: **Legend**, **The space**, **Navigation**, **Booking**, and **Sessions** while your business gives sessions.
+- **Sessions** holds what you give and who gives it. Your business kind brings its own words for them: a studio's practitioners are teachers; a practice gives appointments with therapists; a salon gives appointments with stylists. A word you type replaces your kind's word.
 
 **See also:** [Colours](help:user.workspace.settings.colours)
 

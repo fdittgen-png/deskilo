@@ -35,6 +35,7 @@ import '../../../../core/ui/kit/page_back_button.dart';
 import '../../../../core/ui/kit/page_title.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../domain/workspace_feature.dart';
 import '../../providers/workspace_providers.dart';
 
 class WordingScreen extends ConsumerStatefulWidget {
@@ -162,6 +163,9 @@ class _WordingScreenState extends ConsumerState<WordingScreen> {
   ) {
     final theme = Theme.of(context);
     final mine = (raw[locale] as Map?)?.cast<String, dynamic>() ?? const {};
+    final sessionsOn = ref
+        .watch(enabledFeaturesSyncProvider)
+        .contains(WorkspaceFeature.sessions);
 
     // The defaults must be the EDITED locale's, not the app's, so the
     // delegate is loaded for it. `context.l10n` would
@@ -179,16 +183,12 @@ class _WordingScreenState extends ConsumerState<WordingScreen> {
             return false;
           }
           if (query.isEmpty) return true;
-          final product = foldForSearch(lexiconDefault(defaults, key));
+          final product = foldForSearch(_shown(defaults, key));
           return product.contains(query) ||
               foldForSearch(override ?? '').contains(query);
         }
 
-        final bySurface = <LexiconSurface, List<String>>{};
-        for (final entry in lexiconAllowList.entries) {
-          if (!matches(entry.key)) continue;
-          bySurface.putIfAbsent(entry.value.surface, () => []).add(entry.key);
-        }
+        final bySurface = _bySurface(matches, sessionsOn: sessionsOn);
 
         return ListView(
           padding: AppSpacing.lgAll,
@@ -230,7 +230,7 @@ class _WordingScreenState extends ConsumerState<WordingScreen> {
                 for (final key in bySurface[surface]!)
                   _TermTile(
                     termKey: key,
-                    product: lexiconDefault(defaults, key),
+                    product: _shown(defaults, key),
                     word: mine[key] as String?,
                     l10n: l10n,
                     onSave: (text) => _write(locale, key, text),
@@ -244,6 +244,26 @@ class _WordingScreenState extends ConsumerState<WordingScreen> {
     );
   }
 
+  /// The terms [matches] keeps, by surface; the sessions' words only while
+  /// the business gives sessions (#3641).
+  Map<LexiconSurface, List<String>> _bySurface(
+    bool Function(String key) matches, {
+    required bool sessionsOn,
+  }) {
+    final bySurface = <LexiconSurface, List<String>>{};
+    for (final entry in lexiconAllowList.entries) {
+      if (!matches(entry.key)) continue;
+      if (entry.value.surface == LexiconSurface.sessions && !sessionsOn) continue;
+      bySurface.putIfAbsent(entry.value.surface, () => []).add(entry.key);
+    }
+    return bySurface;
+  }
+
+  /// The word a key has without an override: the business kind's, else the
+  /// product's (#3641).
+  String _shown(AppLocalizations defaults, String key) =>
+      Lexicon.kindWord(defaults, key) ?? lexiconDefault(defaults, key);
+
   String _surfaceName(AppLocalizations l10n, LexiconSurface surface) =>
       switch (surface) {
         LexiconSurface.legend => l10n.wordingSurfaceLegend,
@@ -251,6 +271,7 @@ class _WordingScreenState extends ConsumerState<WordingScreen> {
         LexiconSurface.navigation =>
           l10n.wordingSurfaceNavigation,
         LexiconSurface.booking => l10n.wordingSurfaceBooking,
+        LexiconSurface.sessions => l10n.wordingSurfaceSessions,
       };
 }
 

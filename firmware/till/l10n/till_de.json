@@ -84,5 +84,9 @@
   "why_scope": "Die Antwort galt einem anderen Verkauf (%s)",
   "why_layout_pages": "Das Layout dieser Kasse hat mehr als %d Seiten: das Board zeigt nichts davon",
   "why_layout_keys": "Eine Seite im Layout dieser Kasse hat mehr als %d Tasten: das Board zeigt nichts davon",
-  "st_staged": "Änderungen gelten ab dem nächsten Kunden"
+  "st_staged": "Änderungen gelten ab dem nächsten Kunden",
+  "title_tag": "Preis",
+  "st_tag_none": "Kein Artikel für dieses Schild gewählt",
+  "st_tag_stale": "Seit %d Min. nicht aktualisiert",
+  "st_tag_till": "Dieses Terminal ist in Deskilo eine Kasse: unter Geräte Preisschild wählen"
 }

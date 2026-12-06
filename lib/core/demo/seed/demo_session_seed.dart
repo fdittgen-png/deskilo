@@ -56,7 +56,8 @@ Map<String, List<TimetableEntry>> demoSessionTimetable(DateTime today) {
   };
 }
 /// #3633 -- the passes and memberships the reference business sells: a pass of ten classes, a trial class, and a membership
-/// of two classes a week (billed monthly), with an archived pass that is no longer sold.
+/// of two classes a week (billed monthly), with an archived pass that is no longer sold. #4578: the pass and the trial are
+/// sold at the till as their catalogue items.
 const demoSessionProducts = <String, List<SessionProduct>>{
   'ws-1': [
     SessionProduct(
@@ -67,6 +68,7 @@ const demoSessionProducts = <String, List<SessionProduct>>{
       validityDays: 180,
       priceMinor: 12000,
       currency: 'EUR',
+      catalogueItemId: demoStudioPassTenId,   // #4578 -- sold at the till as its item
     ),
     SessionProduct(
       id: 'demo-product-trial',
@@ -76,6 +78,7 @@ const demoSessionProducts = <String, List<SessionProduct>>{
       validityDays: 30,
       priceMinor: 1500,
       currency: 'EUR',
+      catalogueItemId: demoStudioPassTrialId,
     ),
     SessionProduct(
       id: 'demo-product-membership',
@@ -98,4 +101,15 @@ const demoSessionProducts = <String, List<SessionProduct>>{
       revision: 2,
     ),
   ],
+};
+
+/// #3641 -- what the Demo business [workspaceId] has set up of its sessions, as `workspace_setup_status` reads it:
+/// who gives them with their hours, a room, the weekly timetable and the passes it sells.
+Map<String, bool> demoSessionSetupEvidence(String workspaceId, DateTime today) => {
+  'session_practitioners': (demoSessionPractitioners[workspaceId] ?? const []).any(
+    (p) => !p.retired && p.hours.isNotEmpty,
+  ),
+  'session_rooms': (demoSessionRooms[workspaceId] ?? const []).any((r) => !r.retired),
+  'session_timetable': (demoSessionTimetable(today)[workspaceId] ?? const []).any((e) => !e.retired),
+  'session_passes': (demoSessionProducts[workspaceId] ?? const []).any((p) => p.active),
 };

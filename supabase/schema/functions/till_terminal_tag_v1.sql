@@ -1,0 +1,39 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
+CREATE OR REPLACE FUNCTION public.till_terminal_tag_v1(p_device_id uuid, p_secret text)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+declare
+  v_row public.till_terminals;
+  v_item jsonb;
+begin
+  if p_device_id is null or coalesce(p_secret, '') !~ '^[0-9a-fA-F]{64}$' then
+    return jsonb_build_object('ok', false, 'reason', 'pair_proof_invalid');
+  end if;
+  select * into v_row from public.till_terminals t
+   where t.device_id = p_device_id
+     and t.secret_hash = encode(extensions.digest(decode(lower(p_secret), 'hex'), 'sha256'), 'hex')
+   order by (t.status = 'paired') desc, t.claimed_at desc
+   limit 1;
+  if v_row.id is null then
+    return jsonb_build_object('ok', false, 'reason', 'pair_proof_invalid');
+  elsif v_row.status = 'revoked' then
+    return jsonb_build_object('ok', false, 'reason', 'device_revoked');
+  elsif v_row.status <> 'paired' then
+    return jsonb_build_object('ok', false, 'reason', 'pair_pending');
+  elsif not public.feature_effective(v_row.workspace_id, 'counterEmbeddedTerminal') then
+    return jsonb_build_object('ok', false, 'reason', 'feature_off');
+  elsif v_row.purpose <> 'price_tag' then
+    return jsonb_build_object('ok', false, 'reason', 'purpose_till');
+  end if;
+  update public.till_terminals set last_seen_at = now() where id = v_row.id;
+  select jsonb_build_object('name', s.name, 'price_minor', s.price_cents, 'currency', w.currency_code) into v_item
+    from public.services s
+    join public.workspaces w on w.id = s.workspace_id
+   where s.workspace_id = v_row.workspace_id and s.id = v_row.tag_item_id and s.active and s.sellable;
+  return jsonb_build_object('ok', true, 'item', v_item);
+end;
+$function$

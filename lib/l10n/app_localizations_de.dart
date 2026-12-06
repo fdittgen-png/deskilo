@@ -6923,6 +6923,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get calendarAllLevels => 'Alle Etagen';
 
   @override
+  String get calendarBoardPlaces => 'Plätze';
+
+  @override
+  String get calendarBoardSessions => 'Kurse';
+
+  @override
   String get calendarCancelFollowing => 'Diesen und folgende stornieren';
 
   @override
@@ -9618,6 +9624,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get devicePairingGetCode => 'Verbindungscode erhalten';
 
   @override
+  String get devicePairingItemRefused =>
+      'Dieser Artikel wird in diesem Unternehmen nicht verkauft.';
+
+  @override
   String devicePairingLastContact(String when) {
     return 'Letzter Kontakt: $when';
   }
@@ -9721,6 +9731,27 @@ class AppLocalizationsDe extends AppLocalizations {
   String devicePairingPreviewTitle(String till) {
     return 'Auf dem Terminal: $till';
   }
+
+  @override
+  String get devicePairingPriceTagNoItem => 'Preisschild: kein Artikel gewählt';
+
+  @override
+  String devicePairingPriceTagOf(String item) {
+    return 'Preisschild: $item';
+  }
+
+  @override
+  String get devicePairingPurpose => 'Verwendung';
+
+  @override
+  String get devicePairingPurposeItem => 'Angezeigter Artikel';
+
+  @override
+  String get devicePairingPurposeItemRequired =>
+      'Wählen Sie den Artikel, den das Schild zeigt';
+
+  @override
+  String get devicePairingPurposePriceTag => 'Preisschild';
 
   @override
   String get devicePairingRefusedAlphabet =>
@@ -22407,6 +22438,30 @@ class AppLocalizationsDe extends AppLocalizations {
   String get levelSupplementLabel => 'Etagen-Reservierungen';
 
   @override
+  String get lexiconWordAppointment => 'Termin';
+
+  @override
+  String get lexiconWordAppointments => 'Termine';
+
+  @override
+  String get lexiconWordStylist => 'Friseur';
+
+  @override
+  String get lexiconWordStylists => 'Friseure';
+
+  @override
+  String get lexiconWordTeacher => 'Lehrkraft';
+
+  @override
+  String get lexiconWordTeachers => 'Lehrkräfte';
+
+  @override
+  String get lexiconWordTherapist => 'Therapeut';
+
+  @override
+  String get lexiconWordTherapists => 'Therapeuten';
+
+  @override
   String libraryAppliedChanges(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -32039,12 +32094,20 @@ class AppLocalizationsDe extends AppLocalizations {
       'Ein Sitzungsprodukt wird in der Währung des Betriebs verkauft.';
 
   @override
+  String get refusalSessionSaleHolder =>
+      'Eine Karte wird an die Person verkauft, die sie nutzt: Wählen Sie zuerst den Kunden.';
+
+  @override
   String get refusalSessionSaleReason =>
       'Geben Sie den Grund an: ein Verkauf auf Rechnung oder eine Gutschrift braucht einen Grund.';
 
   @override
   String get refusalSessionSaleRefused =>
       'Dieses Sitzungsprodukt kann hier nicht verkauft oder vergeben werden.';
+
+  @override
+  String get refusalSessionSaleWhole =>
+      'Eine Karte wird ganz verkauft: eine oder mehrere, nie ein Teil davon.';
 
   @override
   String get refusalSessionServiceNotOffered =>
@@ -35433,6 +35496,19 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get sessionNameRequired => 'Geben Sie einen Namen ein.';
+
+  @override
+  String get sessionPlannerCancelled => 'Abgesagt';
+
+  @override
+  String get sessionPlannerEmpty =>
+      'Noch keine Räume oder Fachkräfte zum Planen.';
+
+  @override
+  String get sessionPlannerOnline => 'Online-Kurse';
+
+  @override
+  String get sessionPlannerTitle => 'Wochenplanung';
 
   @override
   String get sessionPractitionerAdd => 'Fachkraft hinzufügen';
@@ -39076,6 +39152,30 @@ class AppLocalizationsDe extends AppLocalizations {
       'Kaffee, Drucken, Schließfächer: was Mitglieder dazunehmen können.';
 
   @override
+  String get setupStepHintSessionPasses =>
+      'Kurskarten und Mitgliedschaften, mit denen Einheiten bezahlt werden.';
+
+  @override
+  String get setupStepHintSessionPractitioners =>
+      'Wer jeden Kurs oder Termin gibt und zu welchen Wochenzeiten.';
+
+  @override
+  String get setupStepHintSessionRooms =>
+      'Wo die Einheiten stattfinden; eine Online-Einheit braucht keinen Raum.';
+
+  @override
+  String get setupStepHintSessionRules =>
+      'Wie weit im Voraus eine Einheit öffnet, wann die Buchung schließt und bis wann eine Stornierung kostenlos ist.';
+
+  @override
+  String get setupStepHintSessionServices =>
+      'Eine Leistung als Kurs oder Termin, mit Dauer und Preis.';
+
+  @override
+  String get setupStepHintSessionTimetable =>
+      'Die Kurse jeder Woche, aus dem Wochenplan wiederholt.';
+
+  @override
   String get setupStepHintVat =>
       'Die Sätze, die Sie berechnen, und Ihre Voranmeldungen.';
 
@@ -39183,6 +39283,24 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get setupStepTitleServices => 'Leistungen';
+
+  @override
+  String get setupStepTitleSessionPasses => 'Karten und Mitgliedschaften';
+
+  @override
+  String get setupStepTitleSessionPractitioners => 'Kursleitung und Zeiten';
+
+  @override
+  String get setupStepTitleSessionRooms => 'Kursräume';
+
+  @override
+  String get setupStepTitleSessionRules => 'Buchungs- und Stornoregeln';
+
+  @override
+  String get setupStepTitleSessionServices => 'Kurse und Termine';
+
+  @override
+  String get setupStepTitleSessionTimetable => 'Wochenplan';
 
   @override
   String get setupStepTitleVat => 'Umsatzsteuer';
@@ -49651,6 +49769,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get wordingSurfacePlan => 'Der Bereich';
+
+  @override
+  String get wordingSurfaceSessions => 'Termine und Kurse';
 
   @override
   String get wordingTitle => 'Wortwahl';

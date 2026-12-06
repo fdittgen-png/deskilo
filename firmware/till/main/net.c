@@ -323,6 +323,31 @@ bool api_status(char *status, int status_cap, char *why_reason, int reason_cap) 
     return known;
 }
 
+int api_tag(tag_item_t *out, char *why_reason, int reason_cap) {
+    cJSON *b = cJSON_CreateObject();
+    put_str(b, "action", "tag.read");
+    if (!add_proof(b)) { cJSON_Delete(b); snprintf(why_reason, reason_cap, "no identity"); return -1; }
+    int st = edge(b);
+    cJSON *j = cJSON_Parse(s_resp);
+    int got = -1;
+    if (st == 200 && cJSON_IsTrue(j ? cJSON_GetObjectItem(j, "ok") : NULL)) {
+        const cJSON *it = cJSON_GetObjectItem(j, "item");
+        const cJSON *nm = cJSON_IsObject(it) ? cJSON_GetObjectItem(it, "name") : NULL;
+        const cJSON *cur = cJSON_IsObject(it) ? cJSON_GetObjectItem(it, "currency") : NULL;
+        int64_t price;
+        if (!cJSON_IsObject(it)) got = 0;
+        else if (cJSON_IsString(nm) && cJSON_IsString(cur) && pay_minor_from_json(cJSON_GetObjectItem(it, "price_minor"), &price) && price >= 0) {
+            utf8_copy(out->name, sizeof out->name, nm->valuestring);
+            snprintf(out->currency, sizeof out->currency, "%s", cur->valuestring);
+            out->price_minor = price;
+            got = 1;
+        } else snprintf(why_reason, reason_cap, "unreadable");
+    } else if (st < 0) snprintf(why_reason, reason_cap, "uncertain");
+    else reason_of_answer(why_reason, reason_cap);
+    cJSON_Delete(j);
+    return got;
+}
+
 bool api_ask_cashier(char *why_reason, int reason_cap) {
     uint8_t raw[32], hash[32];
     esp_fill_random(raw, sizeof raw);

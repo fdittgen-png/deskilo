@@ -55,6 +55,19 @@ List<Override> demoSessionOverrides(
       entries: demoSessionTimetable(money(ref).clock()),
     ),
   ),
+  // #3636 -- the planner's week: the sessions the Demo's timetable makes, named by the money fake's services
+  sessionPlanReaderProvider.overrideWith(
+    (ref) => TimetableSessionPlan(
+      timetable: ref.watch(sessionTimetableRepositoryProvider),
+      location: () => workspaceLocationOf(zone(ref) ?? 'UTC'),
+      serviceName: (ws, id) async =>
+          (await money(ref).commercialTerms.fetchServices(ws, includeInactive: true))
+              .where((s) => s.id == id)
+              .firstOrNull
+              ?.name ??
+          '',
+    ),
+  ),
   // #3633 -- what each person holds in the reference business
   sessionHoldingsPortProvider.overrideWith((ref) {
     final now = money(ref).clock();

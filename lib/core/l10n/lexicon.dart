@@ -1,11 +1,14 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:flutter/widgets.dart';
 
+import '../../l10n/app_localizations.dart';
+import 'context_l10n.dart';
+
 /// Where a term shows up, so the editor can browse by surface rather
 /// than by key — and so that two keys sharing an English word
 /// (`shellReserveButton`/`planReserveButton`, both "Reserve") are
 /// distinguishable to the person renaming them.
-enum LexiconSurface { legend, plan, navigation, booking }
+enum LexiconSurface { legend, plan, navigation, booking, sessions }
 
 /// One overridable product term.
 class LexiconTerm {
@@ -65,6 +68,13 @@ const Map<String, LexiconTerm> lexiconAllowList = {
   'reserveDayView': LexiconTerm(LexiconSurface.booking),
   'reserveWeekView': LexiconTerm(LexiconSurface.booking),
   'reserveFullDayChip': LexiconTerm(LexiconSurface.booking),
+  // #3641 — the sessions: what is given and who gives it. A business kind
+  // brings its own default words for these (a practice gives appointments,
+  // a studio's practitioners are teachers); the business's override wins.
+  'sessionBookingTitle': LexiconTerm(LexiconSurface.sessions),
+  'sessionTimetableService': LexiconTerm(LexiconSurface.sessions),
+  'sessionPractitionersTitle': LexiconTerm(LexiconSurface.sessions),
+  'sessionTimetablePractitioner': LexiconTerm(LexiconSurface.sessions),
 };
 
 /// #1277 — a workspace's own words for allow-listed product terms.
@@ -136,8 +146,24 @@ abstract final class Lexicon {
     _current = parsed;
   }
 
+  /// #3641 — the active business's kind words: its kind's default for a
+  /// key in the given translations, or null where the kind says nothing.
+  static String? Function(AppLocalizations l10n, String key)? _kindWords;
+
+  /// Installs the active business's [kindWords] (null: the product's words).
+  static void installKindWords(
+    String? Function(AppLocalizations l10n, String key)? kindWords,
+  ) => _kindWords = kindWords;
+
+  /// The active business kind's default for [key], or null.
+  static String? kindWord(AppLocalizations l10n, String key) =>
+      _kindWords?.call(l10n, key);
+
   /// Back to no overrides (tests, sign-out, profile switch).
-  static void reset() => _current = const {};
+  static void reset() {
+    _current = const {};
+    _kindWords = null;
+  }
 
   /// The workspace's word for [key] in [locale], or null if it has none.
   static String? term(String locale, String key) => _current[locale]?[key];
@@ -180,5 +206,6 @@ String lexiconText(
 }) {
   if (context == null) return fallback;
   return Lexicon.term(Localizations.localeOf(context).languageCode, key) ??
+      Lexicon.kindWord(context.l10n, key) ??
       fallback;
 }

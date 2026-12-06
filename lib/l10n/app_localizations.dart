@@ -10683,6 +10683,18 @@ abstract class AppLocalizations {
   /// **'All levels'**
   String get calendarAllLevels;
 
+  /// #3636 the week planner at the desk
+  ///
+  /// In en, this message translates to:
+  /// **'Places'**
+  String get calendarBoardPlaces;
+
+  /// #3636 the week planner at the desk
+  ///
+  /// In en, this message translates to:
+  /// **'Classes'**
+  String get calendarBoardSessions;
+
   /// Series cancel scope: the tapped instance and all later ones
   ///
   /// In en, this message translates to:
@@ -15079,6 +15091,12 @@ abstract class AppLocalizations {
   /// **'Get a connection code'**
   String get devicePairingGetCode;
 
+  /// #4472 Settings › Devices: a board is a till or the price tag of one item
+  ///
+  /// In en, this message translates to:
+  /// **'This item is not sold in this business.'**
+  String get devicePairingItemRefused;
+
   /// #4455 Settings › Devices: when the server last heard from a till board; when arrives formatted
   ///
   /// In en, this message translates to:
@@ -15184,6 +15202,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'On the board: {till}'**
   String devicePairingPreviewTitle(String till);
+
+  /// #4472 Settings › Devices: a board is a till or the price tag of one item
+  ///
+  /// In en, this message translates to:
+  /// **'Price tag: no item chosen'**
+  String get devicePairingPriceTagNoItem;
+
+  /// #4472 Settings › Devices: a board is a till or the price tag of one item
+  ///
+  /// In en, this message translates to:
+  /// **'Price tag: {item}'**
+  String devicePairingPriceTagOf(String item);
+
+  /// #4472 Settings › Devices: a board is a till or the price tag of one item
+  ///
+  /// In en, this message translates to:
+  /// **'What it is for'**
+  String get devicePairingPurpose;
+
+  /// #4472 Settings › Devices: a board is a till or the price tag of one item
+  ///
+  /// In en, this message translates to:
+  /// **'Item shown'**
+  String get devicePairingPurposeItem;
+
+  /// #4472 Settings › Devices: a board is a till or the price tag of one item
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the item the tag shows'**
+  String get devicePairingPurposeItemRequired;
+
+  /// #4472 Settings › Devices: a board is a till or the price tag of one item
+  ///
+  /// In en, this message translates to:
+  /// **'Price tag'**
+  String get devicePairingPurposePriceTag;
 
   /// #4466 Settings › Devices: connecting a till board by its QR code or its typed code
   ///
@@ -35152,6 +35206,54 @@ abstract class AppLocalizations {
   /// **'Level reservations'**
   String get levelSupplementLabel;
 
+  /// #3641 the word a business kind gives its sessions
+  ///
+  /// In en, this message translates to:
+  /// **'Appointment'**
+  String get lexiconWordAppointment;
+
+  /// #3641 the word a business kind gives its sessions
+  ///
+  /// In en, this message translates to:
+  /// **'Appointments'**
+  String get lexiconWordAppointments;
+
+  /// #3641 the word a business kind gives its sessions
+  ///
+  /// In en, this message translates to:
+  /// **'Stylist'**
+  String get lexiconWordStylist;
+
+  /// #3641 the word a business kind gives its sessions
+  ///
+  /// In en, this message translates to:
+  /// **'Stylists'**
+  String get lexiconWordStylists;
+
+  /// #3641 the word a business kind gives its sessions
+  ///
+  /// In en, this message translates to:
+  /// **'Teacher'**
+  String get lexiconWordTeacher;
+
+  /// #3641 the word a business kind gives its sessions
+  ///
+  /// In en, this message translates to:
+  /// **'Teachers'**
+  String get lexiconWordTeachers;
+
+  /// #3641 the word a business kind gives its sessions
+  ///
+  /// In en, this message translates to:
+  /// **'Therapist'**
+  String get lexiconWordTherapist;
+
+  /// #3641 the word a business kind gives its sessions
+  ///
+  /// In en, this message translates to:
+  /// **'Therapists'**
+  String get lexiconWordTherapists;
+
   /// Template apply preview (#1280): libraryAppliedChanges
   ///
   /// In en, this message translates to:
@@ -50608,6 +50710,12 @@ abstract class AppLocalizations {
   /// **'A session product is sold in the business\'s currency.'**
   String get refusalSessionSaleCurrency;
 
+  /// #4578 a session product rung up at the till without a customer (DKO07 holder_required, 1077)
+  ///
+  /// In en, this message translates to:
+  /// **'A pass is sold to the person who will hold it: choose the customer first.'**
+  String get refusalSessionSaleHolder;
+
   /// #3633 the words of a refused sale or grant of a session product (1075)
   ///
   /// In en, this message translates to:
@@ -50619,6 +50727,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This session product cannot be sold or granted here.'**
   String get refusalSessionSaleRefused;
+
+  /// #4578 a session product rung up at the till in a part of one (DKO07 whole_units, 1077)
+  ///
+  /// In en, this message translates to:
+  /// **'A pass is sold whole: one or more, never a part of one.'**
+  String get refusalSessionSaleWhole;
 
   /// #3630 the refusal of the session model (1065): refusalSessionServiceNotOffered
   ///
@@ -55929,6 +56043,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Give it a name.'**
   String get sessionNameRequired;
+
+  /// #3636 the week planner at the desk
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get sessionPlannerCancelled;
+
+  /// #3636 the week planner at the desk
+  ///
+  /// In en, this message translates to:
+  /// **'No rooms or practitioners to plan with yet.'**
+  String get sessionPlannerEmpty;
+
+  /// #3636 the week planner at the desk
+  ///
+  /// In en, this message translates to:
+  /// **'Online'**
+  String get sessionPlannerOnline;
+
+  /// #3636 the week planner at the desk
+  ///
+  /// In en, this message translates to:
+  /// **'Week planner'**
+  String get sessionPlannerTitle;
 
   /// #3630 the rooms and practitioners editors: sessionPractitionerAdd
   ///
@@ -61461,6 +61599,42 @@ abstract class AppLocalizations {
   /// **'Coffee, printing, lockers: what members can add.'**
   String get setupStepHintServices;
 
+  /// #3641 setupStepHint: the label for case 'session_passes'.
+  ///
+  /// In en, this message translates to:
+  /// **'Class passes and memberships sold to pay for sessions.'**
+  String get setupStepHintSessionPasses;
+
+  /// #3641 setupStepHint: the label for case 'session_practitioners'.
+  ///
+  /// In en, this message translates to:
+  /// **'Who gives each class or appointment, and the weekly hours they work.'**
+  String get setupStepHintSessionPractitioners;
+
+  /// #3641 setupStepHint: the label for case 'session_rooms'.
+  ///
+  /// In en, this message translates to:
+  /// **'Where the sessions take place; an online session needs none.'**
+  String get setupStepHintSessionRooms;
+
+  /// #3641 setupStepHint: the label for case 'session_rules'.
+  ///
+  /// In en, this message translates to:
+  /// **'How far ahead a session opens, when booking closes and how late a cancellation is free.'**
+  String get setupStepHintSessionRules;
+
+  /// #3641 setupStepHint: the label for case 'session_services'.
+  ///
+  /// In en, this message translates to:
+  /// **'A service offered as a class or an appointment, with its length and its price.'**
+  String get setupStepHintSessionServices;
+
+  /// #3641 setupStepHint: the label for case 'session_timetable'.
+  ///
+  /// In en, this message translates to:
+  /// **'The classes of each week, repeated from the timetable.'**
+  String get setupStepHintSessionTimetable;
+
   /// #3485 setupStepHint: the label for case 'vat'.
   ///
   /// In en, this message translates to:
@@ -61670,6 +61844,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Services'**
   String get setupStepTitleServices;
+
+  /// #3641 setupStepTitle: the label for case 'session_passes'.
+  ///
+  /// In en, this message translates to:
+  /// **'Passes and memberships'**
+  String get setupStepTitleSessionPasses;
+
+  /// #3641 setupStepTitle: the label for case 'session_practitioners'.
+  ///
+  /// In en, this message translates to:
+  /// **'Teachers and their hours'**
+  String get setupStepTitleSessionPractitioners;
+
+  /// #3641 setupStepTitle: the label for case 'session_rooms'.
+  ///
+  /// In en, this message translates to:
+  /// **'Rooms for classes'**
+  String get setupStepTitleSessionRooms;
+
+  /// #3641 setupStepTitle: the label for case 'session_rules'.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking and cancellation rules'**
+  String get setupStepTitleSessionRules;
+
+  /// #3641 setupStepTitle: the label for case 'session_services'.
+  ///
+  /// In en, this message translates to:
+  /// **'Classes and appointments'**
+  String get setupStepTitleSessionServices;
+
+  /// #3641 setupStepTitle: the label for case 'session_timetable'.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly timetable'**
+  String get setupStepTitleSessionTimetable;
 
   /// #3485 setupStepTitle: the label for case 'vat'.
   ///
@@ -78613,6 +78823,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The space'**
   String get wordingSurfacePlan;
+
+  /// #3641 the wording editor: the sessions surface
+  ///
+  /// In en, this message translates to:
+  /// **'Sessions'**
+  String get wordingSurfaceSessions;
 
   /// #1277 the wording editor: screen title
   ///

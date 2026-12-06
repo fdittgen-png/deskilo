@@ -84,5 +84,9 @@
   "why_scope": "The answer was for another sale (%s)",
   "why_layout_pages": "This till's layout has more than %d pages: the board draws none of it",
   "why_layout_keys": "A page of this till's layout has more than %d keys: the board draws none of it",
-  "st_staged": "Changes apply with the next customer"
+  "st_staged": "Changes apply with the next customer",
+  "title_tag": "Price",
+  "st_tag_none": "No item chosen for this tag",
+  "st_tag_stale": "Not updated for %d min",
+  "st_tag_till": "This board is a till in Deskilo: choose Price tag under Devices"
 }

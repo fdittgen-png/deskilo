@@ -21,6 +21,6 @@ begin
       from public.till_terminals d
       join public.counter_tills t on t.workspace_id = d.workspace_id and t.id = d.till_id
       left join lateral (select * from public.till_terminal_current_lease(d.id)) l on true
-     where d.workspace_id = p_workspace_id and d.status = 'paired'), '[]'::jsonb);
+     where d.workspace_id = p_workspace_id and d.status = 'paired' and d.purpose = 'till'), '[]'::jsonb);
 end;
 $function$

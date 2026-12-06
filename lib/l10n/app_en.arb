@@ -8929,6 +8929,14 @@
   "@calendarAllLevels": {
     "description": "First chip of the timeline level selector: stacks every level's rows under level-name headers on one shared axis (#221)"
   },
+  "calendarBoardPlaces": "Places",
+  "@calendarBoardPlaces": {
+    "description": "#3636 the week planner at the desk"
+  },
+  "calendarBoardSessions": "Classes",
+  "@calendarBoardSessions": {
+    "description": "#3636 the week planner at the desk"
+  },
   "calendarCancelFollowing": "Cancel this and following",
   "@calendarCancelFollowing": {
     "description": "Series cancel scope: the tapped instance and all later ones"
@@ -12656,6 +12664,10 @@
   "@devicePairingGetCode": {
     "description": "#4454 Settings › Devices: the till boards stored, approved and removed, and the code that connects one"
   },
+  "devicePairingItemRefused": "This item is not sold in this business.",
+  "@devicePairingItemRefused": {
+    "description": "#4472 Settings › Devices: a board is a till or the price tag of one item"
+  },
   "devicePairingLastContact": "Last contact: {when}",
   "@devicePairingLastContact": {
     "description": "#4455 Settings › Devices: when the server last heard from a till board; when arrives formatted",
@@ -12768,6 +12780,35 @@
         "type": "String"
       }
     }
+  },
+  "devicePairingPriceTagNoItem": "Price tag: no item chosen",
+  "@devicePairingPriceTagNoItem": {
+    "description": "#4472 Settings › Devices: a board is a till or the price tag of one item"
+  },
+  "devicePairingPriceTagOf": "Price tag: {item}",
+  "@devicePairingPriceTagOf": {
+    "description": "#4472 Settings › Devices: a board is a till or the price tag of one item",
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "devicePairingPurpose": "What it is for",
+  "@devicePairingPurpose": {
+    "description": "#4472 Settings › Devices: a board is a till or the price tag of one item"
+  },
+  "devicePairingPurposeItem": "Item shown",
+  "@devicePairingPurposeItem": {
+    "description": "#4472 Settings › Devices: a board is a till or the price tag of one item"
+  },
+  "devicePairingPurposeItemRequired": "Choose the item the tag shows",
+  "@devicePairingPurposeItemRequired": {
+    "description": "#4472 Settings › Devices: a board is a till or the price tag of one item"
+  },
+  "devicePairingPurposePriceTag": "Price tag",
+  "@devicePairingPurposePriceTag": {
+    "description": "#4472 Settings › Devices: a board is a till or the price tag of one item"
   },
   "devicePairingRefusedAlphabet": "A board's code never holds 0, O, 1, I or L, nor other signs: check the character on the board.",
   "@devicePairingRefusedAlphabet": {
@@ -29286,6 +29327,38 @@
   "@levelSupplementLabel": {
     "description": "Shown as a text in report strings l10n (money), and 1 other place."
   },
+  "lexiconWordAppointment": "Appointment",
+  "@lexiconWordAppointment": {
+    "description": "#3641 the word a business kind gives its sessions"
+  },
+  "lexiconWordAppointments": "Appointments",
+  "@lexiconWordAppointments": {
+    "description": "#3641 the word a business kind gives its sessions"
+  },
+  "lexiconWordStylist": "Stylist",
+  "@lexiconWordStylist": {
+    "description": "#3641 the word a business kind gives its sessions"
+  },
+  "lexiconWordStylists": "Stylists",
+  "@lexiconWordStylists": {
+    "description": "#3641 the word a business kind gives its sessions"
+  },
+  "lexiconWordTeacher": "Teacher",
+  "@lexiconWordTeacher": {
+    "description": "#3641 the word a business kind gives its sessions"
+  },
+  "lexiconWordTeachers": "Teachers",
+  "@lexiconWordTeachers": {
+    "description": "#3641 the word a business kind gives its sessions"
+  },
+  "lexiconWordTherapist": "Therapist",
+  "@lexiconWordTherapist": {
+    "description": "#3641 the word a business kind gives its sessions"
+  },
+  "lexiconWordTherapists": "Therapists",
+  "@lexiconWordTherapists": {
+    "description": "#3641 the word a business kind gives its sessions"
+  },
   "libraryAppliedChanges": "{count, plural, one{1 change applied.} other{{count} changes applied.}}",
   "@libraryAppliedChanges": {
     "description": "Template apply preview (#1280): libraryAppliedChanges",
@@ -41619,6 +41692,10 @@
   "@refusalSessionSaleCurrency": {
     "description": "#3633 the words of a refused sale or grant of a session product (1075)"
   },
+  "refusalSessionSaleHolder": "A pass is sold to the person who will hold it: choose the customer first.",
+  "@refusalSessionSaleHolder": {
+    "description": "#4578 a session product rung up at the till without a customer (DKO07 holder_required, 1077)"
+  },
   "refusalSessionSaleReason": "Say why: a sale on credit or a grant needs a reason.",
   "@refusalSessionSaleReason": {
     "description": "#3633 the words of a refused sale or grant of a session product (1075)"
@@ -41626,6 +41703,10 @@
   "refusalSessionSaleRefused": "This session product cannot be sold or granted here.",
   "@refusalSessionSaleRefused": {
     "description": "#3633 the words of a refused sale or grant of a session product (1075)"
+  },
+  "refusalSessionSaleWhole": "A pass is sold whole: one or more, never a part of one.",
+  "@refusalSessionSaleWhole": {
+    "description": "#4578 a session product rung up at the till in a part of one (DKO07 whole_units, 1077)"
   },
   "refusalSessionServiceNotOffered": "This service is not offered as a class, an appointment or a course.",
   "@refusalSessionServiceNotOffered": {
@@ -45757,6 +45838,22 @@
   "sessionNameRequired": "Give it a name.",
   "@sessionNameRequired": {
     "description": "#3630 the rooms and practitioners editors: sessionNameRequired"
+  },
+  "sessionPlannerCancelled": "Cancelled",
+  "@sessionPlannerCancelled": {
+    "description": "#3636 the week planner at the desk"
+  },
+  "sessionPlannerEmpty": "No rooms or practitioners to plan with yet.",
+  "@sessionPlannerEmpty": {
+    "description": "#3636 the week planner at the desk"
+  },
+  "sessionPlannerOnline": "Online",
+  "@sessionPlannerOnline": {
+    "description": "#3636 the week planner at the desk"
+  },
+  "sessionPlannerTitle": "Week planner",
+  "@sessionPlannerTitle": {
+    "description": "#3636 the week planner at the desk"
   },
   "sessionPractitionerAdd": "Add a practitioner",
   "@sessionPractitionerAdd": {
@@ -50085,6 +50182,30 @@
   "@setupStepHintServices": {
     "description": "#3485 setupStepHint: the label for case 'services'."
   },
+  "setupStepHintSessionPasses": "Class passes and memberships sold to pay for sessions.",
+  "@setupStepHintSessionPasses": {
+    "description": "#3641 setupStepHint: the label for case 'session_passes'."
+  },
+  "setupStepHintSessionPractitioners": "Who gives each class or appointment, and the weekly hours they work.",
+  "@setupStepHintSessionPractitioners": {
+    "description": "#3641 setupStepHint: the label for case 'session_practitioners'."
+  },
+  "setupStepHintSessionRooms": "Where the sessions take place; an online session needs none.",
+  "@setupStepHintSessionRooms": {
+    "description": "#3641 setupStepHint: the label for case 'session_rooms'."
+  },
+  "setupStepHintSessionRules": "How far ahead a session opens, when booking closes and how late a cancellation is free.",
+  "@setupStepHintSessionRules": {
+    "description": "#3641 setupStepHint: the label for case 'session_rules'."
+  },
+  "setupStepHintSessionServices": "A service offered as a class or an appointment, with its length and its price.",
+  "@setupStepHintSessionServices": {
+    "description": "#3641 setupStepHint: the label for case 'session_services'."
+  },
+  "setupStepHintSessionTimetable": "The classes of each week, repeated from the timetable.",
+  "@setupStepHintSessionTimetable": {
+    "description": "#3641 setupStepHint: the label for case 'session_timetable'."
+  },
   "setupStepHintVat": "The rates you charge and your VAT returns.",
   "@setupStepHintVat": {
     "description": "#3485 setupStepHint: the label for case 'vat'."
@@ -50235,6 +50356,30 @@
   "setupStepTitleServices": "Services",
   "@setupStepTitleServices": {
     "description": "#3485 setupStepTitle: the label for case 'services'."
+  },
+  "setupStepTitleSessionPasses": "Passes and memberships",
+  "@setupStepTitleSessionPasses": {
+    "description": "#3641 setupStepTitle: the label for case 'session_passes'."
+  },
+  "setupStepTitleSessionPractitioners": "Teachers and their hours",
+  "@setupStepTitleSessionPractitioners": {
+    "description": "#3641 setupStepTitle: the label for case 'session_practitioners'."
+  },
+  "setupStepTitleSessionRooms": "Rooms for classes",
+  "@setupStepTitleSessionRooms": {
+    "description": "#3641 setupStepTitle: the label for case 'session_rooms'."
+  },
+  "setupStepTitleSessionRules": "Booking and cancellation rules",
+  "@setupStepTitleSessionRules": {
+    "description": "#3641 setupStepTitle: the label for case 'session_rules'."
+  },
+  "setupStepTitleSessionServices": "Classes and appointments",
+  "@setupStepTitleSessionServices": {
+    "description": "#3641 setupStepTitle: the label for case 'session_services'."
+  },
+  "setupStepTitleSessionTimetable": "Weekly timetable",
+  "@setupStepTitleSessionTimetable": {
+    "description": "#3641 setupStepTitle: the label for case 'session_timetable'."
   },
   "setupStepTitleVat": "VAT",
   "@setupStepTitleVat": {
@@ -63841,6 +63986,10 @@
   "wordingSurfacePlan": "The space",
   "@wordingSurfacePlan": {
     "description": "#1277 the wording editor: surface name, what a space is made of"
+  },
+  "wordingSurfaceSessions": "Sessions",
+  "@wordingSurfaceSessions": {
+    "description": "#3641 the wording editor: the sessions surface"
   },
   "wordingTitle": "Wording",
   "@wordingTitle": {
