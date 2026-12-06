@@ -60,7 +60,7 @@ class TillBoardList extends ConsumerWidget {
 }
 
 String _amount(BuildContext context, TillBoardPending p) => appFormatOf(context).exactMinor(p.amountMinor, p.currency);
-String _since(BuildContext context, TillBoardPending p) => appFormatOf(context).datesAndTime(DateShape.monthDay, p.since);
+String _since(BuildContext context, TillBoardPending p) => boardFormatOf(context).datesAndTime(DateShape.monthDay, p.since);
 
 class _BoardCard extends ConsumerWidget {
   const _BoardCard({required this.workspaceId, required this.board, required this.owner});
@@ -140,7 +140,7 @@ class _BoardCard extends ConsumerWidget {
             if (board.firmware.isNotEmpty) Text(l10n.devicePairingFirmware(board.firmware), style: theme.textTheme.bodySmall),
             Text(
               switch (board.lastSeen) {
-                final DateTime at => l10n.devicePairingLastContact(appFormatOf(context).datesAndTime(DateShape.date, at)),
+                final DateTime at => l10n.devicePairingLastContact(boardFormatOf(context).datesAndTime(DateShape.date, at)),
                 null => l10n.devicePairingNoContact,
               },
               key: ValueKey('device-board-contact-${board.shortId}'),

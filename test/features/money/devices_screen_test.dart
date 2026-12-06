@@ -13,8 +13,12 @@ import 'package:deskilo/core/demo/data/stores.dart';
 import 'package:deskilo/core/devices/connected_boards_provider.dart';
 import 'package:deskilo/core/devices/device_board.dart';
 import 'package:deskilo/core/devices/device_code.dart';
+import 'package:deskilo/core/i18n/app_format.dart';
+import 'package:deskilo/core/i18n/format_controller.dart' show appFormatProvider;
+import 'package:deskilo/core/i18n/format_prefs.dart' show ClockPref, TimeZoneMode;
 import 'package:deskilo/core/scan/front_camera.dart';
 import 'package:deskilo/core/scan/qr_scan_widget.dart';
+import 'package:deskilo/core/time/workspace_time.dart';
 import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:deskilo/features/money/domain/till_drawer.dart';
 import 'package:deskilo/features/money/domain/till_layout.dart';
@@ -27,6 +31,7 @@ import 'package:deskilo/features/money/providers/till_layout_providers.dart';
 import 'package:deskilo/features/money/providers/till_providers.dart' show tillBoardPlacesProvider;
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/pump_app.dart';
@@ -145,6 +150,7 @@ Future<_Boards> _pump(
   List<TillBoard> boards = const [],
   ValueChanged<ValueChanged<String>>? onCamera,
   TillLayout? published,
+  List<Override> extra = const [],
 }) async {
   final port = _Boards([...boards]);
   await pumpApp(
@@ -152,6 +158,7 @@ Future<_Boards> _pump(
     DevicesScreen(cameraAvailable: camera, workspaceId: 'ws-1', owner: owner),
     size: size,
     overrides: [
+      ...extra,
       tillBoardPortProvider.overrideWithValue(port),
       tillLayoutPortProvider.overrideWithValue(_Published(published)),
       servicesProvider.overrideWith(
@@ -307,6 +314,36 @@ void main() {
         expect(text('device-board-contact-55555555'), _l10n.devicePairingNoContact);
         expect(find.text(_l10n.devicePairingFirmware('1.0.4')), findsOneWidget);
         expect(find.textContaining(RegExp('online', caseSensitive: false)), findsNothing);
+      });
+
+      // #4688 -- a board stands in the business: a reader on their device's clock still reads its times at the business's
+      testWidgets("a board's last contact reads at the business's clock, whichever clock the reader prefers", (tester) async {
+        WorkspaceTime.install('Europe/Paris');
+        addTearDown(WorkspaceTime.reset);
+        await _pump(
+          tester,
+          size,
+          boards: [
+            TillBoard(
+              id: 'b5',
+              tillId: 't1',
+              tillName: 'Front counter',
+              deviceId: '66666666-6666-4666-8666-666666666666',
+              profile: BoardProfile.e32r40t,
+              fingerprint: 'EF56-AB12',
+              firmware: '1.0.3',
+              status: TillBoardStatus.paired,
+              lastSeen: DateTime.utc(2026, 12, 3, 9, 15),
+            ),
+          ],
+          extra: [
+            appFormatProvider.overrideWithValue(
+              const AppFormat(locale: 'en', currencyCode: 'EUR', clock: ClockPref.h24, timeZoneMode: TimeZoneMode.device),
+            ),
+          ],
+        );
+        final text = tester.widget<Text>(find.byKey(const ValueKey('device-board-contact-66666666'))).data!;
+        expect(text, contains('10:15'), reason: '09:15 UTC is 10:15 in Paris in December');
       });
 
       testWidgets("a refusal of the server is said in words", (tester) async {

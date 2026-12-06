@@ -9,7 +9,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/devices/connected_boards_provider.dart';
 import '../../../../core/devices/device_board.dart';
+import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
+import '../../../../core/i18n/format_prefs.dart' show TimeZoneMode;
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
@@ -36,10 +38,13 @@ String boardAuthorizeFailureText(AppLocalizations l10n, Object error) =>
       _ => l10n.boardCashierRefusedUncertain,
     };
 
+/// #4688 -- a board stands in the business: its times read the business's clock, whichever clock the reader prefers.
+AppFormat boardFormatOf(BuildContext context) => appFormatOf(context).copyWith(timeZoneMode: TimeZoneMode.workspace);
+
 /// Who sells on [lease] until when, in words.
 String boardLeaseText(BuildContext context, TillBoardLease lease) {
   final l10n = context.l10n;
-  final time = appFormatOf(context).time(lease.expiresAt);
+  final time = boardFormatOf(context).time(lease.expiresAt);
   if (lease.mine) return l10n.boardCashierMine(time);
   return lease.memberName.isEmpty
       ? l10n.boardCashierSoldByUnnamed(time)
@@ -80,7 +85,7 @@ class TillBoardCashierCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
-    final format = appFormatOf(context);
+    final format = boardFormatOf(context);
     return Card(
       key: const ValueKey('board-cashier'),
       margin: const EdgeInsets.only(bottom: AppSpacing.md),
