@@ -17,6 +17,13 @@ import '../../helpers/pump_app.dart';
 
 const _retry = ValueKey('inline-banner-action');
 
+/// Frames enough for a page, a dialog or a read to land, bounded.
+Future<void> _settle(WidgetTester tester) async {
+  for (var i = 0; i < 6; i++) {
+    await tester.pump(const Duration(milliseconds: 500));
+  }
+}
+
 class _Store implements ScanPrefsStore {
   bool fails = true;
 
@@ -56,7 +63,7 @@ void main() {
             ),
           ],
         );
-        await tester.pumpAndSettle();
+        await _settle(tester);
         expect(
           find.byKey(_retry),
           findsOneWidget,
@@ -67,7 +74,7 @@ void main() {
 
         fails = false;
         await tester.tap(find.byKey(_retry));
-        await tester.pumpAndSettle();
+        await _settle(tester);
         expect(find.byKey(ValueKey(saveKey)), findsOneWidget);
       },
     );
@@ -85,12 +92,12 @@ void main() {
           scanPrefsStoreProvider.overrideWithValue(store),
         ],
       );
-      await tester.pumpAndSettle();
+      await _settle(tester);
       expect(find.byKey(_retry), findsOneWidget);
 
       store.fails = false;
       await tester.tap(find.byKey(_retry));
-      await tester.pumpAndSettle();
+      await _settle(tester);
       expect(find.byKey(_retry), findsNothing);
       expect(
         find.byType(TextField),
@@ -121,15 +128,15 @@ void main() {
           ),
         ],
       );
-      await tester.pumpAndSettle();
+      await _settle(tester);
       await tester.tap(find.byKey(const ValueKey('privacy-rights-requests')));
-      await tester.pumpAndSettle();
+      await _settle(tester);
       expect(find.byKey(_retry), findsOneWidget);
       expect(find.byKey(const ValueKey('rights-requests-empty')), findsNothing);
 
       fails = false;
       await tester.tap(find.byKey(_retry));
-      await tester.pumpAndSettle();
+      await _settle(tester);
       expect(find.byKey(_retry), findsNothing);
     },
   );

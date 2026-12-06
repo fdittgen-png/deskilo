@@ -134,13 +134,16 @@ void main() {
     final workspace = await pumpIdentity(tester);
     await tester.enterText(find.byKey(const ValueKey('legal-identity-legal-id')), '812345678');
     await tester.tap(find.byKey(const ValueKey('legal-identity-regime')));
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.pump(_menuAnimation);
     await tester.tap(find.text('VAT-exempt (small-business scheme)').last);
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.pump(_menuAnimation);
     await tester.enterText(find.byKey(const ValueKey('legal-identity-vat-id')), 'FR12812345678');
     await reveal(tester, const ValueKey('legal-identity-save'));
     await tester.tap(find.byKey(const ValueKey('legal-identity-save')));
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.pump(_menuAnimation);
 
     final saved = workspace.workspaces.single;
     expect(saved.vatId, 'FR12812345678');

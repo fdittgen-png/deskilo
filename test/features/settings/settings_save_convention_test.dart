@@ -34,10 +34,10 @@ Future<void> _open(WidgetTester tester, String route) async {
       child: const DeskiloApp(),
     ),
   );
-  await tester.pumpAndSettle();
+  await _settle(tester);
   final context = tester.element(find.byType(Scaffold).first);
   unawaited(GoRouter.of(context).push(route));
-  await tester.pumpAndSettle();
+  await _settle(tester);
 }
 
 bool _saveOffered(WidgetTester tester, String key) {
@@ -56,7 +56,14 @@ bool _saveOffered(WidgetTester tester, String key) {
 Future<void> _goElsewhere(WidgetTester tester) async {
   final context = tester.element(find.byType(Scaffold).last);
   GoRouter.of(context).go('/money');
-  await tester.pumpAndSettle();
+  await _settle(tester);
+}
+
+/// Frames enough for a page, a dialog or a read to land, bounded.
+Future<void> _settle(WidgetTester tester) async {
+  for (var i = 0; i < 6; i++) {
+    await tester.pump(const Duration(milliseconds: 500));
+  }
 }
 
 void main() {
@@ -91,7 +98,7 @@ void main() {
         );
         await tester.ensureVisible(field.first);
         await tester.enterText(field.first, 'Typed here');
-        await tester.pumpAndSettle();
+        await _settle(tester);
         expect(_saveOffered(tester, page.save), isTrue);
 
         await _goElsewhere(tester);
@@ -101,7 +108,7 @@ void main() {
           reason: 'the menu entry asks first',
         );
         await tester.tap(find.byKey(const ValueKey('unsaved-changes-keep')));
-        await tester.pumpAndSettle();
+        await _settle(tester);
         expect(
           find.byKey(ValueKey(page.save)),
           findsOneWidget,
@@ -115,7 +122,7 @@ void main() {
 
         await _goElsewhere(tester);
         await tester.tap(find.byKey(const ValueKey('unsaved-changes-discard')));
-        await tester.pumpAndSettle();
+        await _settle(tester);
         expect(
           find.byKey(ValueKey(page.save)),
           findsNothing,
@@ -146,7 +153,7 @@ void main() {
       );
       await tester.ensureVisible(level.first);
       await tester.enterText(level.first, '30');
-      await tester.pumpAndSettle();
+      await _settle(tester);
       expect(
         _saveOffered(tester, 'billing-save'),
         isFalse,
@@ -159,7 +166,7 @@ void main() {
         findsOneWidget,
       );
       await tester.tap(find.byKey(const ValueKey('unsaved-changes-discard')));
-      await tester.pumpAndSettle();
+      await _settle(tester);
       expect(find.byKey(const ValueKey('billing-save')), findsNothing);
     },
   );
