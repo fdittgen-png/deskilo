@@ -4626,7 +4626,7 @@ routine public.mcp_reservation_view(p_reservation_id uuid) -> jsonb | function |
 routine public.mcp_runtime_epoch_mismatch() -> boolean | function | definer | stable | exec:authenticated,service_role | body:882f15e26ec8
 routine public.mcp_seat_bookable(p_workspace_id uuid, p_seat_id uuid, p_from timestamp with time zone, p_to timestamp with time zone) -> text | function | invoker | volatile | exec:service_role | body:4d8030814a4f
 routine public.mcp_session_may_book(c mcp_call_context) -> boolean | function | definer | stable | exec:service_role | body:5b8582625145
-routine public.mcp_session_refused(p_state text, p_detail text) -> jsonb | function | invoker | immutable | exec:service_role | body:cc003f700b9b
+routine public.mcp_session_refused(p_state text, p_detail text) -> jsonb | function | invoker | immutable | exec:service_role | body:451f846298be
 routine public.mcp_session_window(p_args jsonb) -> tstzrange | function | invoker | stable | exec:service_role | body:a9de80a8a3a8
 routine public.mcp_set_endpoint_internal(p_url text, p_actor text) -> jsonb | function | definer | volatile | exec:service_role | body:2ba4c6d41a5a
 routine public.mcp_setup_arguments(p_args jsonb, p_allowed text[]) -> void | function | invoker | immutable | exec:service_role | body:585ac0003f50

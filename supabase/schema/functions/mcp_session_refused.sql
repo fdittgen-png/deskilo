@@ -11,7 +11,7 @@ declare
 begin
   begin
     v_reason := nullif(p_detail, '')::jsonb ->> 'reason';
-  exception when others then
+  exception when invalid_text_representation then
     v_reason := null;
   end;
   return public.mcp_outcome('conflict', jsonb_build_object('reason', coalesce(v_reason, p_state)), 'refused');
