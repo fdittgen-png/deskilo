@@ -63,9 +63,8 @@ class _BillingCustomersScreenState
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final workspace = MoneyViewData.gates(ref).workspace;
-    final held = MoneyViewData.purchasePermissionNames(ref);
-    final canManage = held.contains('manageBillingCustomers');
-    final canSetCapacity = held.contains('issueInvoices');
+    final canManage = MoneyViewData.mayManageBillingCustomers(ref);
+    final canSetCapacity = MoneyViewData.mayIssueInvoices(ref);
     final customers = workspace == null
         ? null
         : ref.watch(billingCustomersProvider(workspace.id));

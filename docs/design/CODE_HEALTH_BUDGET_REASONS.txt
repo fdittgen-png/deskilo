@@ -120,12 +120,9 @@ inlineRoute lib/features/money/presentation/screens/vat_declarations_screen.dart
 rawInsets lib/features/money/presentation/screens/customer_quote_editor_screen.dart // #4421 owned by the quote and invoice editor lane (#4405) while it is open
 rawInsets lib/features/money/presentation/standalone/standalone_invoice_screen.dart // #4421 owned by the quote and invoice editor lane (#4405) while it is open
 rawInsets lib/features/money/presentation/standalone/standalone_line_form.dart // #4421 owned by the quote and invoice editor lane (#4405) while it is open
-rawInsets lib/features/money/presentation/till_drawer/cash_entry_sheet.dart // #4421 owned by the till lane while its v2.2 work is open
-rawInsets lib/features/money/presentation/till_drawer/drawer_inputs.dart // #4421 owned by the till lane while its v2.2 work is open
 rawInsets lib/features/workspace/presentation/widgets/member_note_composer.dart // #4421 owned by the quote and invoice editor lane (#4405) while it is open
 rawGap lib/features/money/presentation/standalone/standalone_invoice_screen.dart // #4421 owned by the quote and invoice editor lane (#4405) while it is open
 rawGap lib/features/money/presentation/standalone/standalone_line_form.dart // #4421 owned by the quote and invoice editor lane (#4405) while it is open
-rawGap lib/features/money/presentation/till_drawer/drawer_inputs.dart // #4421 owned by the till lane while its v2.2 work is open
 rawMaxWidth lib/features/money/presentation/till_drawer/day_report_view.dart // #4421 owned by the till lane while its v2.2 work is open
 rawMaxWidth lib/features/money/presentation/till_drawer/till_day_screen.dart // #4421 owned by the till lane while its v2.2 work is open
 rawMaxWidth lib/features/money/presentation/till_screen.dart // #4421 owned by the till lane while its v2.2 work is open

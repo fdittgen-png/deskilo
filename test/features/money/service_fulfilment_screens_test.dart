@@ -24,6 +24,7 @@ import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show CommercialSourceKind;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -110,10 +111,11 @@ class _Repo extends FakeServiceFulfilmentRepository {
 }
 
 class _Setup {
-  _Setup(this.repo, this.workspaceId);
+  _Setup(this.repo, this.workspaceId, this.quotes);
 
   final _Repo repo;
   final String workspaceId;
+  final FakeCustomerQuoteRepository quotes;
 }
 
 Future<_Setup> _open(
@@ -231,7 +233,7 @@ Future<_Setup> _open(
     container.invalidate(serviceFulfilmentsProvider(workspaceId));
     await _settle(tester);
   }
-  return _Setup(read, workspaceId);
+  return _Setup(read, workspaceId, quotes);
 }
 
 Future<void> _settle(WidgetTester tester) async {
@@ -486,8 +488,9 @@ void main() {
             (await s.repo.fulfilment(s.workspaceId, id)).state,
             FulfilmentState.ordered,
           );
+          // #4637 -- the question stays open with its message under the field
+          expect(find.byKey(const ValueKey('engagement-cancel-reason')), findsOneWidget);
 
-          await _tap(tester, 'engagement-step-cancelled');
           await tester.enterText(
             find.byKey(const ValueKey('engagement-cancel-reason')),
             'the customer withdrew',
@@ -540,6 +543,24 @@ void main() {
     );
     await _settle(tester);
     expect(find.byType(ReadFailureBanner), findsOneWidget);
+  });
+
+  // #4636 -- where an engagement comes from opens
+  testWidgets('an engagement opened from a quote opens that quote', (tester) async {
+    final s = await _open(tester, const Size(1440, 900), '/money/engagements', seeded: false, acceptedQuote: true);
+    final q = (await s.quotes.quotes(s.workspaceId)).single;
+    final opened = await s.repo.openFromLine(
+      s.workspaceId,
+      requestId: 'from-quote',
+      kind: CommercialSourceKind.quote,
+      id: q.id,
+      lineId: q.current!.lines.first.lineId!,
+    );
+    GoRouter.of(tester.element(find.byType(Scaffold).first)).go('/money/engagements/${opened.fulfilment.id}');
+    await _settle(tester);
+
+    await _tap(tester, 'engagement-quote-${q.id}');
+    expect(find.byType(CustomerQuoteScreen), findsOneWidget);
   });
 
   // #4634 -- a choice the form needs shows its problem under it

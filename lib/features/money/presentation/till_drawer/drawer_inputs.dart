@@ -98,7 +98,7 @@ class DenominationFields extends StatelessWidget {
           children: [
             for (var i = 0; i < rows.rows.length; i++)
               Padding(
-                padding: const EdgeInsets.only(bottom: 8),
+                padding: const EdgeInsets.only(bottom: AppSpacing.sm),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -122,7 +122,7 @@ class DenominationFields extends StatelessWidget {
                         onChanged: (_) => rows.changed(),
                       ),
                     ),
-                    const SizedBox(width: 8),
+                    const SizedBox(width: AppSpacing.sm),
                     Expanded(
                       flex: 2,
                       child: AppTextField(

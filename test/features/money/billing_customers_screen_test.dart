@@ -195,6 +195,31 @@ void main() {
     expect(repo.of(workspace.id).single.revision, 4);
   });
 
+  // #4643 -- "Billed as" is the kit's choice control
+  testWidgets('a new customer is billed as a business through its choice', (tester) async {
+    final (repo, container) = await _open(
+      tester,
+      seeded: false,
+      permissions: {WorkspacePermission.manageBillingCustomers, WorkspacePermission.issueInvoices},
+    );
+    await tester.tap(find.byKey(const ValueKey('billing-customer-add')));
+    await _frames(tester);
+    await tester.enterText(
+      find.descendant(of: find.byKey(const ValueKey('billing-customer-company')), matching: find.byType(EditableText)),
+      'Nordlicht GmbH',
+    );
+    await tester.ensureVisible(find.byKey(const ValueKey('billing-customer-capacity')));
+    await _frames(tester);
+    await tester.tap(find.byKey(const ValueKey('billing-customer-capacity')));
+    await _frames(tester);
+    await tester.tap(find.text(_en.billingCustomerBusiness).last);
+    await _frames(tester);
+    await tester.tap(find.byKey(const ValueKey('billing-customer-save')));
+    await _frames(tester);
+    final workspace = container.read(currentWorkspaceProvider).value!;
+    expect(repo.of(workspace.id).single.capacity, 'business');
+  });
+
   testWidgets('without the right the list is there, a customer is read and no '
       'door changes it', (tester) async {
     await _open(tester, permissions: {WorkspacePermission.viewFinances});

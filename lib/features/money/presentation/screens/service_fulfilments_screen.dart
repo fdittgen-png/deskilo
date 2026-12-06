@@ -48,7 +48,7 @@ class ServiceFulfilmentsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final workspace = MoneyViewData.gates(ref).workspace;
-    final canIssue = MoneyViewData.purchasePermissionNames(ref).contains('issueInvoices');
+    final canIssue = MoneyViewData.mayIssueInvoices(ref);
     final add = canIssue && workspace != null ? () => _new(context, ref, workspace.id) : null;
     const addKey = ValueKey('engagement-new');
     // On a phone the worded main action has no room beside the title: it stands in the bar under the thumb.
