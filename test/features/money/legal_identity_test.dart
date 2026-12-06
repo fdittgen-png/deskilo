@@ -18,6 +18,9 @@ import '../../helpers/demo_money.dart';
 import '../../helpers/installed_reference_shims.dart';
 import '../../helpers/mock_providers.dart';
 
+/// A dropdown menu opens and closes within this.
+const _menuAnimation = Duration(milliseconds: 400);
+
 Future<FakeWorkspaceRepository> pumpIdentity(
   WidgetTester tester, {
   FakeWorkspaceRepository? workspace,
@@ -151,9 +154,11 @@ void main() {
         ],
     );
     await tester.tap(find.byKey(const ValueKey('legal-identity-regime')));
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.pump(_menuAnimation);
     await tester.tap(find.text('VAT-registered (charges VAT)').last);
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.pump(_menuAnimation);
     expect(find.byKey(const ValueKey('legal-identity-vat-warning')), findsOneWidget);
     expect(find.textContaining('Old standard'), findsNothing);
   });
