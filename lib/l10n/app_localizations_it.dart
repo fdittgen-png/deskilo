@@ -9872,6 +9872,15 @@ class AppLocalizationsIt extends AppLocalizations {
       'L\'impronta non corrisponde a questo dispositivo.';
 
   @override
+  String get devicesColBoard => 'Scheda';
+
+  @override
+  String get devicesColContact => 'Ultimo contatto';
+
+  @override
+  String get devicesColStatus => 'Stato';
+
+  @override
   String get directoryApproximate => 'Posizione approssimativa dell’indirizzo';
 
   @override

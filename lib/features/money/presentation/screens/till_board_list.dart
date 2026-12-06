@@ -14,7 +14,6 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
-import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/till_board_bounds.dart';
 import '../../providers/till_layout_providers.dart';
@@ -34,36 +33,13 @@ String tillBoardFailureText(AppLocalizations l10n, Object error) => switch (erro
   _ => l10n.devicePairingFailed,
 };
 
-class TillBoardList extends ConsumerWidget {
-  const TillBoardList({super.key, required this.workspaceId, required this.boards, required this.owner});
-
-  final String workspaceId;
-  final List<TillBoard> boards;
-
-  /// Whether the actions are offered: the server refuses them to anyone else anyway.
-  final bool owner;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    if (boards.isEmpty) return Text(l10n.devicePairingNone, key: const ValueKey('device-pairing-none'));
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        for (final b in boards) ...[
-          _BoardCard(workspaceId: workspaceId, board: b, owner: owner),
-          const FormGap.small(),
-        ],
-      ],
-    );
-  }
-}
-
 String _amount(BuildContext context, TillBoardPending p) => appFormatOf(context).exactMinor(p.amountMinor, p.currency);
 String _since(BuildContext context, TillBoardPending p) => boardFormatOf(context).datesAndTime(DateShape.monthDay, p.since);
 
-class _BoardCard extends ConsumerWidget {
-  const _BoardCard({required this.workspaceId, required this.board, required this.owner});
+/// #4689 -- one board's record: what it is, its till, what it shows, its fingerprint, firmware and last contact, a payment it
+/// keeps, and what the owner may do with it. Beside the boards' table at the desk, the page itself below.
+class TillBoardRecord extends ConsumerWidget {
+  const TillBoardRecord({super.key, required this.workspaceId, required this.board, required this.owner});
 
   final String workspaceId;
   final TillBoard board;

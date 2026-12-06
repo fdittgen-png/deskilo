@@ -151,6 +151,8 @@ Future<_Boards> _pump(
   ValueChanged<ValueChanged<String>>? onCamera,
   TillLayout? published,
   List<Override> extra = const [],
+  bool connect = false,
+  String? open,
 }) async {
   final port = _Boards([...boards]);
   await pumpApp(
@@ -189,7 +191,18 @@ Future<_Boards> _pump(
     ],
   );
   await tester.pumpAndSettle();
+  // #4689 -- connecting is a task, and a board's details are its record: opened as a person opens them
+  if (connect) await _tap(tester, const ValueKey('device-pairing-connect-open'));
+  if (open != null) await _openBoard(tester, open);
   return port;
+}
+
+/// #4689 -- opens the record of the board whose short id is [shortId]: beside the table at the desk, the page on a phone.
+Future<void> _openBoard(WidgetTester tester, String shortId) async {
+  if (find.byKey(const ValueKey('device-board-back')).evaluate().isNotEmpty) {
+    await _tap(tester, const ValueKey('device-board-back'));
+  }
+  await _tap(tester, ValueKey('device-board-row-$shortId'));
 }
 
 Finder get _codeField =>
@@ -217,7 +230,7 @@ void main() {
   for (final (name, size) in [('phone', const Size(390, 844)), ('desk', const Size(1440, 900))]) {
     group('on a $name', () {
       testWidgets("the board's typed code shows the board; a typo is refused in words until the code is changed", (tester) async {
-        await _pump(tester, size);
+        await _pump(tester, size, connect: true);
         expect(find.text(_l10n.devicePairingNone), findsOneWidget);
         expect(find.byKey(const ValueKey('device-pairing-no-camera')), findsOneWidget, reason: 'no camera: said, and typing still works');
 
@@ -239,7 +252,7 @@ void main() {
       });
 
       testWidgets('a code with a letter a board never shows, or too short, is refused for that', (tester) async {
-        await _pump(tester, size);
+        await _pump(tester, size, connect: true);
         await _type(tester, '3DNGO-UN9CG');
         expect(find.text(_l10n.devicePairingRefusedAlphabet), findsOneWidget);
         await _type(tester, '3DNGP');
@@ -250,9 +263,10 @@ void main() {
           (tester) async {
         final port = await _pump(tester, size, boards: [_waiting]);
         expect(find.byKey(const ValueKey('device-pairing-none')), findsNothing);
-        expect(find.text(_l10n.devicePairingBoard('22222222', 'LCDwiki E32R40T')), findsOneWidget);
+        expect(find.text(_l10n.devicePairingBoard('22222222', 'LCDwiki E32R40T')), findsOneWidget, reason: 'its row');
+        await _openBoard(tester, '22222222');
         expect(find.text(_l10n.devicePairingTill('Front counter')), findsOneWidget);
-        expect(find.text(_l10n.devicePairingStatusPending), findsOneWidget);
+        expect(find.text(_l10n.devicePairingStatusPending), findsWidgets, reason: 'in its record (and its row at the desk)');
 
         await _tap(tester, const ValueKey('device-board-approve-22222222'));
         expect(find.text(_l10n.devicePairingApproveBody('CD34-EF56')), findsOneWidget, reason: 'the fingerprint to compare');
@@ -283,7 +297,7 @@ void main() {
             since: DateTime.utc(2026, 12, 3, 9, 15),
           ),
         );
-        final port = await _pump(tester, size, boards: [keeps]);
+        final port = await _pump(tester, size, boards: [keeps], open: '33333333');
         expect(find.byKey(const ValueKey('device-board-pending-33333333')), findsOneWidget);
         await _tap(tester, const ValueKey('device-board-revoke-33333333'));
         final body = tester.widget<Text>(find.descendant(of: find.byType(AlertDialog), matching: find.textContaining('D3E0C4A1')));
@@ -309,10 +323,12 @@ void main() {
           board('b4', '55555555-5555-4555-8555-555555555555', null, ''),
         ]);
         String text(String key) => tester.widget<Text>(find.byKey(ValueKey(key))).data!;
+        await _openBoard(tester, '44444444');
         expect(text('device-board-contact-44444444'), startsWith(_l10n.devicePairingLastContact('').trim()));
         expect(text('device-board-contact-44444444'), contains('2026'), reason: 'a time with its date, never a claim that it is online');
-        expect(text('device-board-contact-55555555'), _l10n.devicePairingNoContact);
         expect(find.text(_l10n.devicePairingFirmware('1.0.4')), findsOneWidget);
+        await _openBoard(tester, '55555555');
+        expect(text('device-board-contact-55555555'), _l10n.devicePairingNoContact);
         expect(find.textContaining(RegExp('online', caseSensitive: false)), findsNothing);
       });
 
@@ -341,13 +357,25 @@ void main() {
               const AppFormat(locale: 'en', currencyCode: 'EUR', clock: ClockPref.h24, timeZoneMode: TimeZoneMode.device),
             ),
           ],
+          open: '66666666',
         );
         final text = tester.widget<Text>(find.byKey(const ValueKey('device-board-contact-66666666'))).data!;
         expect(text, contains('10:15'), reason: '09:15 UTC is 10:15 in Paris in December');
       });
 
+      // #4689 -- at the desk a board's record stands beside the table; on a phone it is the page, and Back leads to the table
+      testWidgets("a board opened from the table: its record beside the row at the desk, the page on a phone", (tester) async {
+        await _pump(tester, size, boards: [_waiting], open: '22222222');
+        final desk = size.width >= 1024;
+        expect(find.byKey(const ValueKey('device-connected-22222222')), findsOneWidget);
+        expect(find.byKey(const ValueKey('device-board-row-22222222')), desk ? findsOneWidget : findsNothing);
+        expect(find.byKey(const ValueKey('device-board-back')), desk ? findsNothing : findsOneWidget);
+        expect(find.byKey(const ValueKey('device-pairing-connect-open')), desk ? findsOneWidget : findsNothing,
+            reason: 'connecting is offered beside the table, not over a record shown as the page');
+      });
+
       testWidgets("a refusal of the server is said in words", (tester) async {
-        final port = await _pump(tester, size, boards: [_waiting]);
+        final port = await _pump(tester, size, boards: [_waiting], open: '22222222');
         port.refuse = TillBoardRefusal.notAllowed;
         await _tap(tester, const ValueKey('device-board-approve-22222222'));
         await _tap(tester, const ValueKey('device-board-confirm'));
@@ -355,14 +383,14 @@ void main() {
       });
 
       testWidgets('someone who is not the owner sees the boards and is offered no action', (tester) async {
-        await _pump(tester, size, owner: false, boards: [_waiting]);
-        expect(find.text(_l10n.devicePairingStatusPending), findsOneWidget);
+        await _pump(tester, size, owner: false, boards: [_waiting], open: '22222222');
+        expect(find.text(_l10n.devicePairingStatusPending), findsWidgets);
         expect(find.byKey(const ValueKey('device-board-approve-22222222')), findsNothing);
         expect(find.byKey(const ValueKey('device-board-revoke-22222222')), findsNothing);
       });
 
       testWidgets("#4452 a board whose till's layout is larger than a board draws says so; one that fits says nothing", (tester) async {
-        await _pump(tester, size, boards: [_waiting], published: _pages(7));
+        await _pump(tester, size, boards: [_waiting], published: _pages(7), open: '22222222');
         expect(find.text(_l10n.devicePairingLayoutOver(6, 24)), findsOneWidget);
       });
 
@@ -387,7 +415,7 @@ void main() {
             ),
           ],
         );
-        await _pump(tester, size, boards: [_waiting], published: layout);
+        await _pump(tester, size, boards: [_waiting], published: layout, open: '22222222');
         await _tap(tester, const ValueKey('device-board-preview-22222222'));
         expect(find.text(_l10n.devicePairingPreviewTitle('Front counter')), findsOneWidget);
         expect(find.byKey(const ValueKey('till-board-preview-page-0')), findsOneWidget);
@@ -398,19 +426,19 @@ void main() {
       });
 
       testWidgets('#4455 a till with no published layout: the board makes its keys from the items', (tester) async {
-        await _pump(tester, size, boards: [_waiting], owner: false);
+        await _pump(tester, size, boards: [_waiting], owner: false, open: '22222222');
         await _tap(tester, const ValueKey('device-board-preview-22222222'));
         expect(find.text(_l10n.devicePairingPreviewNone), findsOneWidget);
       });
 
       testWidgets('#4452 a layout a board draws whole is not mentioned', (tester) async {
-        await _pump(tester, size, boards: [_waiting], published: _pages(6));
+        await _pump(tester, size, boards: [_waiting], published: _pages(6), open: '22222222');
         expect(find.byKey(const ValueKey('device-board-layout-over-22222222')), findsNothing);
       });
 
       testWidgets("a board's QR scanned: the owner picks a till, is given a code once, and withdraws it", (tester) async {
         late ValueChanged<String> emit;
-        final port = await _pump(tester, size, camera: true, onCamera: (e) => emit = e);
+        final port = await _pump(tester, size, camera: true, onCamera: (e) => emit = e, connect: true);
         emit(_qr);
         await tester.pumpAndSettle();
         expect(find.text(_l10n.devicePairingFingerprint('AB12-CD34')), findsOneWidget);
@@ -446,7 +474,7 @@ void main() {
           firmware: '1.0.4',
           status: TillBoardStatus.paired,
         );
-        final port = await _pump(tester, size, boards: [paired]);
+        final port = await _pump(tester, size, boards: [paired], open: '44444444');
         expect(find.byKey(const ValueKey('device-board-purpose-line-44444444')), findsNothing, reason: 'a till names no item');
 
         await _tap(tester, const ValueKey('device-board-purpose-44444444'));
@@ -480,7 +508,7 @@ void main() {
           firmware: '1.0.4',
           status: TillBoardStatus.paired,
         );
-        final port = await _pump(tester, size, boards: [paired]);
+        final port = await _pump(tester, size, boards: [paired], open: '77777777');
         await _tap(tester, const ValueKey('device-board-purpose-77777777'));
         await _tap(tester, const ValueKey('device-board-purpose-seat'));
         await _tap(tester, const ValueKey('device-board-purpose-save'));
@@ -516,7 +544,9 @@ void main() {
           seat('b7', '88888888-8888-4888-8888-888888888888', const TillBoardPlace(kind: 'seat', id: 's1', label: 'Window seat')),
           seat('b8', '99999999-9999-4999-8999-999999999999', null),
         ]);
+        await _openBoard(tester, '88888888');
         expect(find.text(_l10n.devicePairingSeatOf('Window seat')), findsOneWidget);
+        await _openBoard(tester, '99999999');
         expect(find.text(_l10n.devicePairingSeatNoPlace), findsOneWidget);
       });
 
@@ -538,13 +568,15 @@ void main() {
           tag('b4', '55555555-5555-4555-8555-555555555555', 'Tea'),
           tag('b5', '66666666-6666-4666-8666-666666666666', null),
         ]);
+        await _openBoard(tester, '55555555');
         expect(find.text(_l10n.devicePairingPriceTagOf('Tea')), findsOneWidget);
+        await _openBoard(tester, '66666666');
         expect(find.text(_l10n.devicePairingPriceTagNoItem), findsOneWidget);
       });
 
       testWidgets("an older firmware's QR shows the board and asks for the new firmware", (tester) async {
         late ValueChanged<String> emit;
-        await _pump(tester, size, camera: true, onCamera: (e) => emit = e);
+        await _pump(tester, size, camera: true, onCamera: (e) => emit = e, connect: true);
         emit(_olderQr);
         await tester.pumpAndSettle();
         expect(find.byKey(const ValueKey('device-pairing-needs-firmware')), findsOneWidget);

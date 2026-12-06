@@ -9896,6 +9896,15 @@ class AppLocalizationsDe extends AppLocalizations {
       'Der Fingerabdruck passt nicht zu diesem Gerät.';
 
   @override
+  String get devicesColBoard => 'Platine';
+
+  @override
+  String get devicesColContact => 'Letzter Kontakt';
+
+  @override
+  String get devicesColStatus => 'Status';
+
+  @override
   String get directoryApproximate => 'Ungefähre Lage der Adresse';
 
   @override

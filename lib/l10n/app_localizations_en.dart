@@ -9811,6 +9811,15 @@ class AppLocalizationsEn extends AppLocalizations {
       'The fingerprint does not match this board.';
 
   @override
+  String get devicesColBoard => 'Board';
+
+  @override
+  String get devicesColContact => 'Last contact';
+
+  @override
+  String get devicesColStatus => 'Status';
+
+  @override
   String get directoryApproximate => 'Approximate address location';
 
   @override

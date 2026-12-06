@@ -3,7 +3,8 @@
 // code beside it (typed). The code is read and checked here, a typo refused in words, and the board found is shown (its
 // id, model and fingerprint, to compare with its screen).
 // #4454 — the boards the business has, waiting for approval or connected, are listed first; for a board read from its
-// QR code the owner chooses a till and is given the code that connects it (TillBoardList approves and removes).
+// QR code the owner chooses a till and is given the code that connects it (TillBoardRecord approves and removes).
+// #4689 -- at the desk the boards are a table with the open board's record beside it; connecting one is a task.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -13,16 +14,23 @@ import '../../../../core/devices/device_code.dart';
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/navigation/list_detail_route.dart';
 import '../../../../core/scan/qr_scan_widget.dart';
 import '../../../../core/scan/scan_camera_box.dart';
 import '../../../../core/scan/scan_no_camera.dart';
+import '../../../../core/storage/pane_width_store.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
-import '../../../../core/ui/adaptive/page_measures.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
+import '../../../../core/ui/adaptive/window_class.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/form_sheet.dart';
+import '../../../../core/ui/kit/bottom_action_bar.dart';
+import '../../../../core/ui/kit/list_detail_scaffold.dart';
 import '../../../../core/ui/kit/page_back_button.dart';
+import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/page_title.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/till_drawer.dart';
@@ -30,6 +38,7 @@ import '../../providers/till_drawer_providers.dart';
 import '../till_layout/till_board_preview.dart';
 import 'till_board_cashier.dart' show boardFormatOf;
 import 'till_board_list.dart';
+import 'till_boards_table.dart';
 
 class DevicesScreen extends ConsumerStatefulWidget {
   const DevicesScreen({super.key, this.cameraAvailable, this.workspaceId, this.owner});
@@ -46,6 +55,117 @@ class DevicesScreen extends ConsumerStatefulWidget {
 }
 
 class _DevicesScreenState extends ConsumerState<DevicesScreen> {
+  /// #4689 -- the board whose record is open; null shows the table alone.
+  String? _open;
+
+  void _close() => setState(() => _open = null);
+
+  /// #4689 -- connecting a board is a task: a side panel at the desk, a sheet on a phone; the boards stay readable behind.
+  Future<void> _connect({required bool camera, required String? workspaceId, required bool owner}) => showTask<void>(
+    context,
+    size: TaskSize.standard,
+    sessionKey: ('device-connect', workspaceId),
+    builder: (_) => _ConnectTask(camera: camera, workspaceId: owner ? workspaceId : null),
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final camera = widget.cameraAvailable ?? qrScanSupported;
+    final scope = ref.watch(deviceScopeProvider);
+    final workspaceId = widget.workspaceId ?? scope.workspaceId;
+    final owner = widget.owner ?? scope.owner;
+    final read = workspaceId == null ? null : ref.watch(connectedTillBoardsProvider(workspaceId));
+    final open = read?.value?.where((b) => b.id == _open).firstOrNull; // empty-ok: a board no longer listed closes its record
+    // Below a large window the open record is the page: its bar leads back.
+    final asPage = open != null && !recordBesideList(context);
+    final connect = asPage ? null : () => _connect(camera: camera, workspaceId: workspaceId, owner: owner);
+    const connectKey = ValueKey('device-pairing-connect-open');
+    // On a phone the worded main action has no room beside the title: it stands in the bar under the thumb.
+    final connectBelow = WindowClass.of(context) == WindowClass.compact;
+    final help = HelpDot(l10n.devicePairingTitle, anchor: HelpAnchor.settingsDevices);
+    Widget record(TillBoard b) => TillBoardRecord(workspaceId: workspaceId!, board: b, owner: owner);
+    return PopScope(
+      // the platform's Back closes a record shown as the page before it leaves the page
+      canPop: !asPage,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _close();
+      },
+      child: Scaffold(
+        appBar: asPage
+            ? AppBar(
+                leading: BackButton(key: const ValueKey('device-board-back'), onPressed: _close),
+                title: PageTitle(l10n.devicePairingTitle),
+                actions: [help],
+              )
+            : pageBar(
+                context,
+                title: l10n.devicePairingTitle,
+                leading: PageBackButton.fallback(context),
+                actions: [
+                  if (connect != null && !connectBelow)
+                    pageBarAction(key: connectKey, label: l10n.devicePairingConnect, onPressed: connect),
+                  help,
+                ],
+              ),
+        bottomNavigationBar: connect != null && connectBelow
+            ? BottomActionBar(
+                actions: [FilledButton(key: connectKey, onPressed: connect, child: Text(l10n.devicePairingConnect))],
+              )
+            : null,
+        body: read == null
+            ? const SizedBox.shrink()
+            : Stack(
+                fit: StackFit.expand,
+                children: [
+                  // The table stays built under a record shown as the page: its filter and scroll are there on the way back.
+                  Offstage(
+                    offstage: asPage,
+                    child: ExcludeFocus(
+                      excluding: asPage,
+                      child: ListDetailScaffold(
+                        id: 'till-boards',
+                        paneStore: ref.watch(paneWidthStoreProvider),
+                        list: AsyncReadBody<List<TillBoard>>(
+                          value: read,
+                          onRetry: () => ref.invalidate(connectedTillBoardsProvider(workspaceId!)),
+                          data: (boards) => TillBoardsTable(boards: boards, onOpen: (id) => setState(() => _open = id)),
+                        ),
+                        selected: asPage ? null : open?.id,
+                        onClose: _close,
+                        // the pane may outlive its record by the frames of its closing
+                        detail: (context, id) => open == null || open.id != id
+                            ? const SizedBox.shrink()
+                            : SingleChildScrollView(padding: AppSpacing.gutterAll, child: record(open)),
+                      ),
+                    ),
+                  ),
+                  if (asPage)
+                    Positioned.fill(
+                      child: SingleChildScrollView(padding: AppSpacing.gutterAll, child: record(open)),
+                    ),
+                ],
+              ),
+      ),
+    );
+  }
+}
+
+/// #4689 -- the task that connects a board: its QR code scanned or its code typed, checked here, and the board found
+/// shown with what the owner may do to connect it.
+class _ConnectTask extends StatefulWidget {
+  const _ConnectTask({required this.camera, required this.workspaceId});
+
+  final bool camera;
+
+  /// The business the owner connects the board to; null when the person is not its owner.
+  final String? workspaceId;
+
+  @override
+  State<_ConnectTask> createState() => _ConnectTaskState();
+}
+
+class _ConnectTaskState extends State<_ConnectTask> {
   final _form = _PairingForm();
 
   @override
@@ -57,82 +177,52 @@ class _DevicesScreenState extends ConsumerState<DevicesScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final camera = widget.cameraAvailable ?? qrScanSupported;
-    final scope = ref.watch(deviceScopeProvider);
-    final workspaceId = widget.workspaceId ?? scope.workspaceId;
-    final owner = widget.owner ?? scope.owner;
-    return Scaffold(
-      appBar: AppBar(leading: PageBackButton.fallback(context),
-        title: PageTitle(l10n.devicePairingTitle),
-        actions: [HelpDot(l10n.devicePairingTitle, anchor: HelpAnchor.settingsDevices)],
-      ),
-      body: SingleChildScrollView(
-        padding: AppSpacing.gutterAll,
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: kFormColumnWidth),
-            child: ListenableBuilder(
-              listenable: _form,
-              builder: (context, _) => Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  if (workspaceId != null)
-                    AsyncReadBody<List<TillBoard>>.part(
-                      value: ref.watch(connectedTillBoardsProvider(workspaceId)),
-                      onRetry: () => ref.invalidate(connectedTillBoardsProvider(workspaceId)),
-                      data: (boards) => TillBoardList(workspaceId: workspaceId, boards: boards, owner: owner),
-                    ),
-                  const FormGap.large(),
-                  FormSection(
-                    title: l10n.devicePairingConnect,
-                    children: [
-                      if (camera) ...[
-                        Text(l10n.devicePairingScanHint),
-                        const FormGap.small(),
-                        SizedBox(
-                          height: 240,
-                          child: ScanCameraBox(
-                            cameraKey: const ValueKey('device-pairing-camera'),
-                            defaultFront: false,
-                            onCode: _form.read,
-                          ),
-                        ),
-                      ] else
-                        Text(scanNoCameraSentence(l10n), key: const ValueKey('device-pairing-no-camera')),
-                      const FormGap(),
-                      AppTextField(
-                        key: const ValueKey('device-pairing-code'),
-                        controller: _form.typed,
-                        label: l10n.devicePairingType,
-                        helper: l10n.devicePairingTypeHelper,
-                        error: switch (_form.refusal) {
-                          null => null,
-                          final r => _refusalText(l10n, r),
-                        },
-                        textInputAction: TextInputAction.done,
-                        onChanged: (_) => _form.edited(),
-                        onSubmitted: _form.read,
-                      ),
-                      const FormGap.small(),
-                      Align(
-                        alignment: AlignmentDirectional.centerEnd,
-                        child: FilledButton(
-                          key: const ValueKey('device-pairing-check'),
-                          onPressed: () => _form.read(_form.typed.text),
-                          child: Text(l10n.devicePairingCheck),
-                        ),
-                      ),
-                    ],
-                  ),
-                  if (_form.found case final code?) ...[
-                    const FormGap.large(),
-                    _Found(code: code, workspaceId: owner ? workspaceId : null),
-                  ],
-                ],
+    return ListenableBuilder(
+      listenable: _form,
+      builder: (context, _) => SheetShell(
+        title: l10n.devicePairingConnect,
+        children: [
+          if (widget.camera) ...[
+            Text(l10n.devicePairingScanHint),
+            const FormGap.small(),
+            SizedBox(
+              height: 240,
+              child: ScanCameraBox(
+                cameraKey: const ValueKey('device-pairing-camera'),
+                defaultFront: false,
+                onCode: _form.read,
               ),
             ),
+          ] else
+            Text(scanNoCameraSentence(l10n), key: const ValueKey('device-pairing-no-camera')),
+          const FormGap(),
+          AppTextField(
+            key: const ValueKey('device-pairing-code'),
+            controller: _form.typed,
+            label: l10n.devicePairingType,
+            helper: l10n.devicePairingTypeHelper,
+            error: switch (_form.refusal) {
+              null => null,
+              final r => _refusalText(l10n, r),
+            },
+            textInputAction: TextInputAction.done,
+            onChanged: (_) => _form.edited(),
+            onSubmitted: _form.read,
           ),
-        ),
+          const FormGap.small(),
+          Align(
+            alignment: AlignmentDirectional.centerEnd,
+            child: FilledButton(
+              key: const ValueKey('device-pairing-check'),
+              onPressed: () => _form.read(_form.typed.text),
+              child: Text(l10n.devicePairingCheck),
+            ),
+          ),
+          if (_form.found case final code?) ...[
+            const FormGap.large(),
+            _Found(code: code, workspaceId: widget.workspaceId),
+          ],
+        ],
       ),
     );
   }

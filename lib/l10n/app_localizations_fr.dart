@@ -9911,6 +9911,15 @@ class AppLocalizationsFr extends AppLocalizations {
       'L\'empreinte ne correspond pas à cet appareil.';
 
   @override
+  String get devicesColBoard => 'Carte';
+
+  @override
+  String get devicesColContact => 'Dernier contact';
+
+  @override
+  String get devicesColStatus => 'État';
+
+  @override
   String get directoryApproximate => 'Position approximative de l’adresse';
 
   @override

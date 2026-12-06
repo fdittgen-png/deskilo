@@ -9867,6 +9867,15 @@ class AppLocalizationsEs extends AppLocalizations {
       'La huella no corresponde a este dispositivo.';
 
   @override
+  String get devicesColBoard => 'Placa';
+
+  @override
+  String get devicesColContact => 'Último contacto';
+
+  @override
+  String get devicesColStatus => 'Estado';
+
+  @override
   String get directoryApproximate => 'Ubicación aproximada de la dirección';
 
   @override

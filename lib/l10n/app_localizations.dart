@@ -15465,6 +15465,24 @@ abstract class AppLocalizations {
   /// **'The fingerprint does not match this board.'**
   String get devicePairingWrongFingerprint;
 
+  /// Column header of the till boards table on Settings › Devices: the board (its short id and model).
+  ///
+  /// In en, this message translates to:
+  /// **'Board'**
+  String get devicesColBoard;
+
+  /// Column header of the till boards table on Settings › Devices: when the server last heard from the board.
+  ///
+  /// In en, this message translates to:
+  /// **'Last contact'**
+  String get devicesColContact;
+
+  /// Column header of the till boards table on Settings › Devices: connected or waiting for approval.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get devicesColStatus;
+
   /// Shown as a text in directory map (directory).
   ///
   /// In en, this message translates to:
