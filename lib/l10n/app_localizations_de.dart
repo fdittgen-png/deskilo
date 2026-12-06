@@ -22495,6 +22495,30 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieser Space verlangt Mehrwertsteuer, es gilt aber kein Standardsatz: Es kann keine Rechnung ausgestellt werden, bis Sie einen anlegen. Sätze bearbeiten Sie bei eingeschalteter „USt-Verwaltung“.';
 
   @override
+  String get legalSectionAccounting => 'Buchhaltung';
+
+  @override
+  String get legalSectionAddress => 'Anschrift';
+
+  @override
+  String get legalSectionCountry => 'Regeln Ihres Landes';
+
+  @override
+  String get legalSectionEinvoice => 'E-Rechnung';
+
+  @override
+  String get legalSectionMentions => 'Pflichtangaben auf Rechnungen';
+
+  @override
+  String get legalSectionStatus => 'Umsatzsteuerstatus';
+
+  @override
+  String get legalSectionVat => 'Umsatzsteuer-Einstellungen';
+
+  @override
+  String get legalSectionWindow => 'Fensterumschlag';
+
+  @override
   String get legendBlocked => 'Gesperrt';
 
   @override
@@ -27566,6 +27590,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get paymentInstructionsPaypalLabel => 'PayPal.me-Link oder -Name';
 
   @override
+  String get paymentInstructionsReferenceExample =>
+      'Zum Beispiel: Ihre Rechnungsnummer und Ihr Name';
+
+  @override
   String get paymentInstructionsReferenceLabel =>
       'Hinweis zum Verwendungszweck';
 
@@ -27672,6 +27700,27 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get paymentRoutingNumberLabel => 'Routing-Nummer (ABA)';
+
+  @override
+  String get paymentSectionBank => 'Überweisung';
+
+  @override
+  String get paymentSectionBankDesc =>
+      'Das Konto, auf das überwiesen wird: die IBAN mit ihrer BIC oder die Kontonummer und Bankleitzahl Ihres Landes.';
+
+  @override
+  String get paymentSectionReference => 'Verwendungszweck';
+
+  @override
+  String get paymentSectionReferenceDesc =>
+      'Was bei der Zahlung angegeben wird, damit Sie sehen, wer was bezahlt hat.';
+
+  @override
+  String get paymentSectionWallets => 'Wallets und Links';
+
+  @override
+  String get paymentSectionWalletsDesc =>
+      'Weitere Wege, Sie zu bezahlen; jeder erscheint nur, wenn er ausgefüllt ist.';
 
   @override
   String get paymentSortCodeLabel => 'Bankleitzahl (Sort Code)';

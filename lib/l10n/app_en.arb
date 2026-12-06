@@ -29399,6 +29399,38 @@
   "@legalIdentityVatWarning": {
     "description": "Warning shown for the VAT-registered regime"
   },
+  "legalSectionAccounting": "Accounting",
+  "@legalSectionAccounting": {
+    "description": "#4644 a section of the legal identity page"
+  },
+  "legalSectionAddress": "Address",
+  "@legalSectionAddress": {
+    "description": "#4644 a section of the legal identity page"
+  },
+  "legalSectionCountry": "Your country's rules",
+  "@legalSectionCountry": {
+    "description": "#4644 a section of the legal identity page"
+  },
+  "legalSectionEinvoice": "E-invoicing",
+  "@legalSectionEinvoice": {
+    "description": "#4644 a section of the legal identity page"
+  },
+  "legalSectionMentions": "Invoice mentions",
+  "@legalSectionMentions": {
+    "description": "#4644 a section of the legal identity page"
+  },
+  "legalSectionStatus": "VAT status",
+  "@legalSectionStatus": {
+    "description": "#4644 a section of the legal identity page"
+  },
+  "legalSectionVat": "VAT settings",
+  "@legalSectionVat": {
+    "description": "#4644 a section of the legal identity page"
+  },
+  "legalSectionWindow": "Envelope window",
+  "@legalSectionWindow": {
+    "description": "#4644 a section of the legal identity page"
+  },
   "legendBlocked": "Blocked",
   "@legendBlocked": {
     "description": "Shown as the text in lexicon defaults (core), and 3 other places."
@@ -35985,6 +36017,10 @@
   "@paymentInstructionsPaypalLabel": {
     "description": "Label of the PayPal.me field in the workspace settings (#155). PayPal.me is a brand name."
   },
+  "paymentInstructionsReferenceExample": "For example: your invoice number and your name",
+  "@paymentInstructionsReferenceExample": {
+    "description": "#4644 payment instructions page"
+  },
   "paymentInstructionsReferenceLabel": "Payment reference hint",
   "@paymentInstructionsReferenceLabel": {
     "description": "Label of the reference-hint field (settings) and row (statement card) (#155)."
@@ -36128,6 +36164,30 @@
   "paymentRoutingNumberLabel": "Routing number",
   "@paymentRoutingNumberLabel": {
     "description": "#711 - globalization"
+  },
+  "paymentSectionBank": "Bank transfer",
+  "@paymentSectionBank": {
+    "description": "#4644 payment instructions page"
+  },
+  "paymentSectionBankDesc": "The account a payer transfers to: the IBAN and its BIC, or the account number and bank code your country uses.",
+  "@paymentSectionBankDesc": {
+    "description": "#4644 payment instructions page"
+  },
+  "paymentSectionReference": "Payment reference",
+  "@paymentSectionReference": {
+    "description": "#4644 payment instructions page"
+  },
+  "paymentSectionReferenceDesc": "What a payer writes with the payment so you can tell who paid what.",
+  "@paymentSectionReferenceDesc": {
+    "description": "#4644 payment instructions page"
+  },
+  "paymentSectionWallets": "Wallets and links",
+  "@paymentSectionWallets": {
+    "description": "#4644 payment instructions page"
+  },
+  "paymentSectionWalletsDesc": "Other ways to pay you, each shown only when filled in.",
+  "@paymentSectionWalletsDesc": {
+    "description": "#4644 payment instructions page"
   },
   "paymentSortCodeLabel": "Sort code",
   "@paymentSortCodeLabel": {

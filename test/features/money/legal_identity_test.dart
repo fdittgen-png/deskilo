@@ -25,9 +25,10 @@ Future<FakeWorkspaceRepository> pumpIdentity(
   WidgetTester tester, {
   FakeWorkspaceRepository? workspace,
   DemoMoney? money,
+  Size size = const Size(800, 1600),
 }) async {
   workspace ??= FakeWorkspaceRepository.withWorkspace();
-  await tester.binding.setSurfaceSize(const Size(800, 1600));
+  await tester.binding.setSurfaceSize(size);
   addTearDown(() => tester.binding.setSurfaceSize(null));
   await tester.pumpWidget(
     ProviderScope(
@@ -61,6 +62,22 @@ Future<void> reveal(WidgetTester tester, Key key) async {
 }
 
 void main() {
+  for (final width in const [390.0, 1024.0, 1440.0, 1920.0]) {
+    testWidgets('#4644 at ${width.toInt()}: the VAT status, the address and the mentions are sections, each name '
+        'beside its card at the desk, and Save stays in view', (tester) async {
+      await pumpIdentity(tester, size: Size(width, 1000));
+      for (final section in const ['status', 'address', 'mentions', 'einvoice']) {
+        expect(find.byKey(ValueKey('legal-identity-section-$section')), findsOneWidget);
+      }
+      if (width >= 1024) {
+        final card = tester.getRect(find.byKey(const ValueKey('legal-identity-card-status')));
+        expect(tester.getRect(find.text('VAT status')).right, lessThanOrEqualTo(card.left));
+      }
+      expect(tester.getRect(find.byKey(const ValueKey('legal-identity-save'))).bottom, lessThanOrEqualTo(1000));
+      expect(tester.takeException(), isNull);
+    });
+  }
+
   testWidgets(
       'outside the scope of VAT the screen asks for the REGISTRATION '
       'number, and saving it persists the identity', (tester) async {

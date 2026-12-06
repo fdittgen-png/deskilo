@@ -59,7 +59,7 @@ void main() {
       await _pump(tester, 'payment_methods', repo: repo);
       expect(
         tester
-            .widget<TextField>(find.byKey(const Key('workspaceSettingsIban')))
+            .widget<TextField>(find.descendant(of: find.byKey(const Key('workspaceSettingsIban')), matching: find.byType(TextField)))
             .controller!
             .text,
         _iban,

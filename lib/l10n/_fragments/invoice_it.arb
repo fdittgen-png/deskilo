@@ -1355,5 +1355,13 @@
   "@eventTypeInvoicePaymentReversed": {
     "description": "#2380 event type: a match of money in was undone (0650)."
   },
-  "invoicePdfProformaNamed": "Proforma {name}"
+  "invoicePdfProformaNamed": "Proforma {name}",
+  "legalSectionStatus": "Regime IVA",
+  "legalSectionVat": "Impostazioni IVA",
+  "legalSectionAddress": "Indirizzo",
+  "legalSectionMentions": "Diciture in fattura",
+  "legalSectionEinvoice": "Fatturazione elettronica",
+  "legalSectionWindow": "Finestra della busta",
+  "legalSectionCountry": "Norme del suo paese",
+  "legalSectionAccounting": "Contabilità"
 }

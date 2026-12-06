@@ -341,3 +341,40 @@ class LegalPartyFields extends StatelessWidget {
     );
   }
 }
+
+/// The VAT regime the business declares, with its help (#4644: a widget of its own, the first field of the legal
+/// identity page's VAT status).
+class LegalRegimeField extends StatelessWidget {
+  const LegalRegimeField({super.key, required this.value, required this.onChanged});
+
+  final VatRegime value;
+  final ValueChanged<VatRegime> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Row(
+      children: [
+        Expanded(
+          child: DropdownButtonFormField<VatRegime>(
+            key: const ValueKey('legal-identity-regime'),
+            isExpanded: true, // #1869 C: overflowed a phone
+            initialValue: value,
+            items: [
+              DropdownMenuItem(value: VatRegime.notSubject, child: Text(l10n.legalIdentityRegimeNotSubject)),
+              DropdownMenuItem(value: VatRegime.exempt, child: Text(l10n.legalIdentityRegimeExempt)),
+              DropdownMenuItem(value: VatRegime.vatRegistered, child: Text(l10n.legalIdentityRegimeVatRegistered)),
+            ],
+            onChanged: (picked) => onChanged(picked ?? value),
+            decoration: InputDecoration(
+              labelText: l10n.legalIdentityRegime,
+              helperMaxLines: 3,
+              helperText: l10n.legalIdentityRegimeHint,
+            ),
+          ),
+        ),
+        HelpDot(l10n.helpTopicVat, anchor: HelpAnchor.moneyVatRegime),
+      ],
+    );
+  }
+}

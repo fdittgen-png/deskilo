@@ -35296,6 +35296,54 @@ abstract class AppLocalizations {
   /// **'This space charges VAT but has no default rate in force: no invoice can be issued until you add one. Rates are edited with “VAT management” switched on.'**
   String get legalIdentityVatWarning;
 
+  /// #4644 a section of the legal identity page
+  ///
+  /// In en, this message translates to:
+  /// **'Accounting'**
+  String get legalSectionAccounting;
+
+  /// #4644 a section of the legal identity page
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get legalSectionAddress;
+
+  /// #4644 a section of the legal identity page
+  ///
+  /// In en, this message translates to:
+  /// **'Your country\'s rules'**
+  String get legalSectionCountry;
+
+  /// #4644 a section of the legal identity page
+  ///
+  /// In en, this message translates to:
+  /// **'E-invoicing'**
+  String get legalSectionEinvoice;
+
+  /// #4644 a section of the legal identity page
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice mentions'**
+  String get legalSectionMentions;
+
+  /// #4644 a section of the legal identity page
+  ///
+  /// In en, this message translates to:
+  /// **'VAT status'**
+  String get legalSectionStatus;
+
+  /// #4644 a section of the legal identity page
+  ///
+  /// In en, this message translates to:
+  /// **'VAT settings'**
+  String get legalSectionVat;
+
+  /// #4644 a section of the legal identity page
+  ///
+  /// In en, this message translates to:
+  /// **'Envelope window'**
+  String get legalSectionWindow;
+
   /// Shown as the text in lexicon defaults (core), and 3 other places.
   ///
   /// In en, this message translates to:
@@ -43490,6 +43538,12 @@ abstract class AppLocalizations {
   /// **'PayPal.me link or handle'**
   String get paymentInstructionsPaypalLabel;
 
+  /// #4644 payment instructions page
+  ///
+  /// In en, this message translates to:
+  /// **'For example: your invoice number and your name'**
+  String get paymentInstructionsReferenceExample;
+
   /// Label of the reference-hint field (settings) and row (statement card) (#155).
   ///
   /// In en, this message translates to:
@@ -43681,6 +43735,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Routing number'**
   String get paymentRoutingNumberLabel;
+
+  /// #4644 payment instructions page
+  ///
+  /// In en, this message translates to:
+  /// **'Bank transfer'**
+  String get paymentSectionBank;
+
+  /// #4644 payment instructions page
+  ///
+  /// In en, this message translates to:
+  /// **'The account a payer transfers to: the IBAN and its BIC, or the account number and bank code your country uses.'**
+  String get paymentSectionBankDesc;
+
+  /// #4644 payment instructions page
+  ///
+  /// In en, this message translates to:
+  /// **'Payment reference'**
+  String get paymentSectionReference;
+
+  /// #4644 payment instructions page
+  ///
+  /// In en, this message translates to:
+  /// **'What a payer writes with the payment so you can tell who paid what.'**
+  String get paymentSectionReferenceDesc;
+
+  /// #4644 payment instructions page
+  ///
+  /// In en, this message translates to:
+  /// **'Wallets and links'**
+  String get paymentSectionWallets;
+
+  /// #4644 payment instructions page
+  ///
+  /// In en, this message translates to:
+  /// **'Other ways to pay you, each shown only when filled in.'**
+  String get paymentSectionWalletsDesc;
 
   /// #711 - globalization
   ///

@@ -22454,6 +22454,30 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questo spazio applica l\'IVA ma non è in vigore alcuna aliquota predefinita: nessuna fattura può essere emessa finché non ne aggiunge una. Le aliquote si modificano con «Gestione IVA» attivata.';
 
   @override
+  String get legalSectionAccounting => 'Contabilità';
+
+  @override
+  String get legalSectionAddress => 'Indirizzo';
+
+  @override
+  String get legalSectionCountry => 'Norme del suo paese';
+
+  @override
+  String get legalSectionEinvoice => 'Fatturazione elettronica';
+
+  @override
+  String get legalSectionMentions => 'Diciture in fattura';
+
+  @override
+  String get legalSectionStatus => 'Regime IVA';
+
+  @override
+  String get legalSectionVat => 'Impostazioni IVA';
+
+  @override
+  String get legalSectionWindow => 'Finestra della busta';
+
+  @override
   String get legendBlocked => 'Bloccata';
 
   @override
@@ -27526,6 +27550,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get paymentInstructionsPaypalLabel => 'Link o nome PayPal.me';
 
   @override
+  String get paymentInstructionsReferenceExample =>
+      'Per esempio: il numero della fattura e il suo nome';
+
+  @override
   String get paymentInstructionsReferenceLabel => 'Indicazione della causale';
 
   @override
@@ -27631,6 +27659,27 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get paymentRoutingNumberLabel => 'Numero di instradamento (ABA)';
+
+  @override
+  String get paymentSectionBank => 'Bonifico bancario';
+
+  @override
+  String get paymentSectionBankDesc =>
+      'Il conto su cui si paga: l\'IBAN con il suo BIC, oppure il numero di conto e il codice banca del suo paese.';
+
+  @override
+  String get paymentSectionReference => 'Causale di pagamento';
+
+  @override
+  String get paymentSectionReferenceDesc =>
+      'Ciò che chi paga indica con il pagamento, per capire chi ha pagato cosa.';
+
+  @override
+  String get paymentSectionWallets => 'Portafogli e link';
+
+  @override
+  String get paymentSectionWalletsDesc =>
+      'Altri modi per pagarla; ognuno compare solo se compilato.';
 
   @override
   String get paymentSortCodeLabel => 'Codice filiale (sort code)';

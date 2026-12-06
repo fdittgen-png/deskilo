@@ -241,7 +241,7 @@ const List<RouteRule> routeRules = [
   RouteRule('/nfc-config', RouteClass.workspace, place: 'drawer-nfc-config', measure: PageMeasure.work),
   RouteRule('/badge-kiosks', RouteClass.workspace, place: 'drawer-nfc-config', measure: PageMeasure.form),
   RouteRule('/payment-config', RouteClass.workspace, namesRole: true, place: 'drawer-payment-config', measure: PageMeasure.form),
-  RouteRule('/billing', RouteClass.workspace, namesRole: true, place: 'drawer-billing', measure: PageMeasure.form), // #3614: a settings form
+  RouteRule('/billing', RouteClass.workspace, namesRole: true, place: 'drawer-billing', measure: PageMeasure.work), // #3614: a settings form; #4644 sections beside their cards
   RouteRule(
     '/invoices',
     RouteClass.workspace, namesRole: true,
@@ -373,8 +373,8 @@ const List<RouteRule> routeRules = [
   RouteRule('/members/managed', RouteClass.workspace, namesRole: true, place: 'drawer-members', measure: PageMeasure.form),
   RouteRule('/members/privacy', RouteClass.workspace, namesRole: true, place: 'drawer-members', measure: PageMeasure.work),
   RouteRule('/members/privacy/:id', RouteClass.workspace, namesRole: true, place: 'drawer-members', measure: PageMeasure.work), // #3628
-  RouteRule('/payment-methods', RouteClass.workspace, namesRole: true, place: 'drawer-payment-methods', measure: PageMeasure.form),
-  RouteRule('/legal-identity', RouteClass.workspace, namesRole: true, place: 'drawer-legal-identity', measure: PageMeasure.form),
+  RouteRule('/payment-methods', RouteClass.workspace, namesRole: true, place: 'drawer-payment-methods', measure: PageMeasure.work), // #4644 sections beside their cards
+  RouteRule('/legal-identity', RouteClass.workspace, namesRole: true, place: 'drawer-legal-identity', measure: PageMeasure.work), // #4644 sections beside their cards
   RouteRule('/deployment', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.form),
   RouteRule('/vat-declarations', RouteClass.workspace, namesRole: true, place: 'drawer-vat-declarations', measure: PageMeasure.work),
   RouteRule('/vat-declarations/:id', RouteClass.workspace, namesRole: true, place: 'drawer-vat-declarations', measure: PageMeasure.work), // #3616: a long task
