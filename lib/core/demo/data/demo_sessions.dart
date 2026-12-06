@@ -152,6 +152,12 @@ SessionHoldings demoSessionHoldings(DateTime today) {
   );
 }
 
+/// The room a Demo class is held in and the teacher who gives it.
+typedef _Where = ({String room, String practitionerId});
+
+const _Where _lumiere = (room: 'Studio Lumière', practitionerId: 'demo-practitioner-ines');
+const _Where _cabine = (room: 'Cabine 2', practitionerId: 'demo-practitioner-tom');
+
 /// Hours before a class its booking is cancelled in time (the default of `sessions.cancel_deadline_hours`).
 const _cancelHours = 12;
 
@@ -167,8 +173,7 @@ class DemoSessionBooking implements SessionBookingPort {
         date.add(const Duration(hours: 9)),
         12,
         taken: 4 + d % 5,
-        room: 'Studio Lumière',
-        practitionerId: 'demo-practitioner-ines',
+        at: _lumiere,
       );
       _session(
         'pilates-$d',
@@ -177,8 +182,7 @@ class DemoSessionBooking implements SessionBookingPort {
         6,
         taken: 6,
         waiting: d % 3,
-        room: 'Cabine 2',
-        practitionerId: 'demo-practitioner-tom',
+        at: _cabine,
       );
       if (d.isEven) {
         _session(
@@ -187,8 +191,7 @@ class DemoSessionBooking implements SessionBookingPort {
           date.add(const Duration(hours: 12, minutes: 30)),
           8,
           taken: 2,
-          room: 'Studio Lumière',
-          practitionerId: 'demo-practitioner-ines',
+          at: _lumiere,
         );
       }
     }
@@ -208,8 +211,7 @@ class DemoSessionBooking implements SessionBookingPort {
     int capacity, {
     int taken = 0,
     int waiting = 0,
-    String room = '',
-    String practitionerId = '',
+    _Where at = (room: '', practitionerId: ''),
   }) {
     _put(
       BookableSession(
@@ -220,8 +222,8 @@ class DemoSessionBooking implements SessionBookingPort {
         capacity: capacity,
         taken: taken,
         waiting: waiting,
-        roomName: room,
-        practitionerId: practitionerId,
+        roomName: at.room,
+        practitionerId: at.practitionerId,
       ),
     );
   }
