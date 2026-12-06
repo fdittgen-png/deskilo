@@ -386,6 +386,9 @@ class MoneyActionSet {
     ];
   }
 
+  /// #4655 — the owner, or an active co-owner: the legal identity is theirs, and the declarations theirs to file.
+  static bool _actsAsOwner(MoneyViewData data) => data.member?.actsAsOwner ?? false;
+
   /// The accounting side's doors, for the accounting page: the books'
   /// periods, the accounting systems and their transfers, the bank
   /// statements. Each keeps the gate it had on the purchases page.
@@ -398,6 +401,7 @@ class MoneyActionSet {
     final held = {for (final p in ref.watch(myPermissionsProvider)) p.wireName};
     bool has(List<String> any) =>
         (data.member?.isOwner ?? false) || any.any(held.contains);
+    final owner = _actsAsOwner(data);
     Widget door(String key, IconData icon, String title, String route) =>
         ListTile(
           key: ValueKey(key),
@@ -411,7 +415,8 @@ class MoneyActionSet {
       if (data.invoicingOn && has(['viewFinances', 'issueInvoices']))
         door('accounting-hub-export', Icons.file_download_outlined,
             l10n.invoiceAccountingExport, '/invoice-register'),
-      if (data.invoicingOn && has(['workspaceSettings']))
+      // #4655 — the legal identity is the owner's (its route and the server's column guard).
+      if (data.invoicingOn && owner)
         door('accounting-hub-identity', Icons.badge_outlined,
             l10n.legalIdentityTitle, '/legal-identity'),
       ...AccountingJournalsDoor.of(
@@ -423,7 +428,8 @@ class MoneyActionSet {
             '/vat'),
       if (data.invoicingOn &&
           data.vatDeclarationsOn &&
-          has(['manageBilling', 'viewFinances']))
+          // #4655 — the route's gate: the owner, or who reads the finances.
+          (owner || has(['viewFinances'])))
         door('accounting-hub-vat-declarations', Icons.receipt_long_outlined,
             l10n.vatDeclTitle, '/vat-declarations'),
       if (data.numberSequencesOn && has(['manageBilling']))

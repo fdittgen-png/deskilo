@@ -22,5 +22,13 @@
   "carnetNotSaved": "Der Carnet wurde nicht gespeichert. Bitte erneut versuchen.",
   "@carnetNotSaved": {
     "description": "Said when saving it failed: what was not saved, and to try again."
+  },
+  "carnetEdit": "Carnet korrigieren",
+  "@carnetEdit": {
+    "description": "Title of the sheet, and the tooltip of the button, that corrects a carnet."
+  },
+  "carnetEditNote": "Ein bereits verkaufter Carnet behält die halben Tage und den Preis, zu denen er verkauft wurde.",
+  "@carnetEditNote": {
+    "description": "Note at the top of the carnet correction sheet: past sales keep what they were sold with."
   }
 }

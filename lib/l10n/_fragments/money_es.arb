@@ -371,5 +371,6 @@
   "vatDeclDisclaimerWithBasis": "{basis} Generada a partir de las facturas emitidas del periodo. Verifíquela con su contabilidad antes de presentarla — es una ayuda, no asesoría fiscal.",
   "vatDeclNetAmount": "Base imponible {amount}",
   "vatDeclVatAmount": "IVA {amount}",
-  "vatDeclTotalsLine": "Totales: {net} · IVA {vat} · {count, plural, one{1 factura} other{{count} facturas}}"
+  "vatDeclTotalsLine": "Totales: {net} · IVA {vat} · {count, plural, one{1 factura} other{{count} facturas}}",
+  "vatDeclOwnerFiles": "Las declaraciones las prepara y presenta el propietario; usted puede leerlas y exportar sus archivos."
 }

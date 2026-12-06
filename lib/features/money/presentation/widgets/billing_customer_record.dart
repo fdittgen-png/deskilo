@@ -8,11 +8,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/failure/app_failure.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
+import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../domain/billing_customer.dart';
 import '../../domain/billing_party_link.dart';
@@ -46,6 +48,43 @@ class BillingCustomerRecord extends ConsumerWidget {
   final VoidCallback onEdit;
   final VoidCallback? onClose;
 
+  /// Archives the customer ([archived] true) after asking, or takes it back; the list is read again either way.
+  Future<void> _archive(BuildContext context, WidgetRef ref, bool archived) async {
+    final l10n = context.l10n;
+    if (archived) {
+      final sure = await showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: Text(l10n.billingCustomerArchive),
+          content: Text(l10n.billingCustomerArchiveAsk(customer.displayName)),
+          actions: [
+            TextButton(
+              key: const ValueKey('billing-customer-archive-keep'),
+              onPressed: () => Navigator.of(context).pop(false),
+              child: Text(l10n.commonCancel),
+            ),
+            FilledButton(
+              key: const ValueKey('billing-customer-archive-confirm'),
+              onPressed: () => Navigator.of(context).pop(true),
+              child: Text(l10n.billingCustomerArchive),
+            ),
+          ],
+        ),
+      );
+      if (sure != true || !context.mounted) return;
+    }
+    final outcome = await ref.read(billingCustomerCommandProvider).archive(workspaceId, customer, archived: archived);
+    if (!context.mounted) return;
+    ref.invalidate(billingCustomersProvider(workspaceId));
+    if (outcome is! CommandDone) {
+      AppSnack.error(context, switch (outcome) {
+        CommandRefused(refusal: Refusal(cause: BillingCustomerRefusal(kind: BillingCustomerRefusalKind.stale))) =>
+          l10n.billingCustomerStale,
+        _ => l10n.billingCustomerSaveFailed,
+      });
+    }
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
@@ -72,15 +111,32 @@ class BillingCustomerRecord extends ConsumerWidget {
               ),
           ],
         ),
+        // #4642 -- an archived customer says so first
+        if (customer.archived)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+            child: Text(l10n.billingCustomerArchivedNote, key: const ValueKey('billing-customer-archived-note')),
+          ),
         if (canManage)
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: OutlinedButton.icon(
-              key: const ValueKey('billing-customer-edit'),
-              onPressed: onEdit,
-              icon: const Icon(Icons.edit_outlined),
-              label: Text(l10n.taskWizardEdit),
-            ),
+          Wrap(
+            spacing: AppSpacing.sm,
+            runSpacing: AppSpacing.sm,
+            children: [
+              OutlinedButton.icon(
+                key: const ValueKey('billing-customer-edit'),
+                onPressed: onEdit,
+                icon: const Icon(Icons.edit_outlined),
+                label: Text(l10n.taskWizardEdit),
+              ),
+              // #4642 -- a customer added by mistake is archived, never deleted; a member's identity is not
+              if (customer.isCustomerOnly)
+                OutlinedButton.icon(
+                  key: const ValueKey('billing-customer-archive'),
+                  onPressed: () => _archive(context, ref, !customer.archived),
+                  icon: Icon(customer.archived ? Icons.unarchive_outlined : Icons.archive_outlined),
+                  label: Text(customer.archived ? l10n.billingCustomerUnarchive : l10n.billingCustomerArchive),
+                ),
+            ],
           ),
         _Section(
           title: l10n.billingCustomerIdentity,

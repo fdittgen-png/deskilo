@@ -206,5 +206,14 @@
         "type": "String"
       }
     }
+  },
+  "settingEditWithheld": "Geändert von wem das Recht hat: {right}",
+  "@settingEditWithheld": {
+    "description": "#4655 settings: a setting the person may not change says which right changes it.",
+    "placeholders": {
+      "right": {
+        "type": "String"
+      }
+    }
   }
 }

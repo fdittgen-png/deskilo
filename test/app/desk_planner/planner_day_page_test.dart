@@ -45,6 +45,12 @@ void main() {
     expect(find.byType(PlannerDayPage), findsOneWidget, reason: 'the planner, not the phone calendar');
     expect(_classes(), findsOneWidget, reason: 'Tuesday: the Yoga class');
     expect(find.text('Yoga'), findsOneWidget);
+    // #4688 -- the class is listed at its timetable's hour on the business's clock, whatever the device's zone
+    expect(
+      find.descendant(of: _classes(), matching: find.textContaining(RegExp(r'^0?9:30'))),
+      findsOneWidget,
+      reason: 'Yoga starts at 9:30 where it is held',
+    );
 
     await tester.tap(find.byKey(const ValueKey('planner-day-next')));
     await _settle(tester);

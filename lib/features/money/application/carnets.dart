@@ -41,3 +41,30 @@ Future<void> sellCarnet(WidgetRef ref, String memberId, String productId) async 
     ..invalidate(myStatementProvider)
     ..invalidate(myLedgerProvider);
 }
+
+/// #4650 -- corrects a carnet's name, half-days, price and validity; one already sold keeps what it was sold with.
+class CarnetCorrection {
+  CarnetCorrection(this._ref);
+
+  final Ref _ref;
+
+  Future<void> call(
+    String productId, {
+    required String name,
+    required int halfDays,
+    required int priceCents,
+    int? validityMonths,
+  }) async {
+    await _ref.read(creditRepositoryProvider).updateCreditProduct(
+      productId,
+      name: name,
+      halfDays: halfDays,
+      priceCents: priceCents,
+      validityMonths: validityMonths,
+    );
+    _ref.invalidate(creditProductsProvider);
+  }
+}
+
+/// #4650 -- the one correction of a carnet.
+final carnetCorrectionProvider = Provider<CarnetCorrection>(CarnetCorrection.new);

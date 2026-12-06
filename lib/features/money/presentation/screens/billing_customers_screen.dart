@@ -210,6 +210,7 @@ class _Customers extends ConsumerWidget {
                     for (final link in links.values) link.subjectId: link.state,
                   },
                   onOpen: onOpen,
+                  canAdd: canManage,
                 ),
               ),
               selected: asPage ? null : shown?.subjectId,

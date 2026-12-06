@@ -143,7 +143,7 @@ class _Headers extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final format = appFormatOf(context);
+    final format = businessClockFormatOf(context);
     final l10n = context.l10n;
     return Row(
       children: [
@@ -207,7 +207,7 @@ class _Ruler extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final format = appFormatOf(context);
+    final format = businessClockFormatOf(context);
     return SizedBox(
       width: _Metrics.ruler,
       height: height,
@@ -285,7 +285,7 @@ class _Day extends StatelessWidget {
 
   Widget _grid(BuildContext context) {
     final theme = Theme.of(context);
-    final format = appFormatOf(context);
+    final format = businessClockFormatOf(context);
     final l10n = context.l10n;
     final line = theme.colorScheme.outlineVariant;
     return Container(

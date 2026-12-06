@@ -41,5 +41,12 @@
   "billingCustomerGone": "Dieser Kunde gehört nicht mehr zu Ihnen. Nichts wurde gespeichert.",
   "billingCustomerSaveFailed": "Der Kunde konnte nicht gespeichert werden. Versuchen Sie es erneut.",
   "billingCustomerLinkTarget": "Dieser Code öffnet keine Anfrage: Er ist vielleicht falsch eingegeben, verwendet, abgelaufen oder widerrufen oder gehört Ihrem eigenen Unternehmen. Bitten Sie das Unternehmen um einen neuen Code. Es wurde nichts gespeichert.",
-  "billingCustomerLinkConflict": "Diese Verknüpfungsanfrage wurde bereits mit anderen Angaben gesendet. Es wurde nichts gespeichert."
+  "billingCustomerLinkConflict": "Diese Verknüpfungsanfrage wurde bereits mit anderen Angaben gesendet. Es wurde nichts gespeichert.",
+  "billingCustomerArchive": "Archivieren",
+  "billingCustomerUnarchive": "Zurückholen",
+  "billingCustomerArchiveAsk": "{name} archivieren? Der Kunde wird für kein neues Angebot, keinen neuen Auftrag und keine neue Rechnung mehr angeboten; bereits erstellte Dokumente nennen ihn weiter.",
+  "billingCustomerArchivedNote": "Archiviert: für nichts Neues angeboten.",
+  "billingCustomerArchivedMark": "Archiviert",
+  "billingCustomerMemberMark": "Mitglied",
+  "billingCustomersEmptyReader": "Noch keine Rechnungskunden."
 }

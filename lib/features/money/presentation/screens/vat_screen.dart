@@ -73,7 +73,7 @@ class _VatScreenState extends ConsumerState<VatScreen> {
   void _load(List<VatRate> rates) {
     final before = _drafts;
     final inUse = [for (final rate in rates) if (rate.active) rate];
-    _drafts = [for (final rate in inUse) VatRateDraft(rate)];
+    _drafts = [for (final rate in inUse) VatRateDraft(rate, locale: ref.read(appFormatProvider).locale)];
     _default = inUse.indexWhere((rate) => rate.isDefault);
     _stored = _signature;
     // The rows of before may still hold their controllers in this frame.
@@ -86,7 +86,7 @@ class _VatScreenState extends ConsumerState<VatScreen> {
 
   void _add(VatRate rate) {
     setState(() {
-      _drafts = [..._drafts, VatRateDraft(rate)];
+      _drafts = [..._drafts, VatRateDraft(rate, locale: ref.read(appFormatProvider).locale)];
       // The first rate ever added is the default — there is nothing else
       // it could be.
       if (_default < 0) _default = _drafts.length - 1;
@@ -124,7 +124,7 @@ class _VatScreenState extends ConsumerState<VatScreen> {
         parseDecimalInput(draft.percent.text, grouping: false)?.toDouble() ?? -1,
         on: now);
     final percent = TextEditingController(
-        text: planned == null ? '' : vatPercentText(planned.toPercent));
+        text: planned == null ? '' : vatPercentText(planned.toPercent, locale: ref.read(appFormatProvider).locale));
     final date = TextEditingController(
         text: planned?.from ?? DateTime(now.year, now.month + 1).toIso8601String().substring(0, 10));
     final ok = await showVatChangeByLawDialog(context,
@@ -154,7 +154,7 @@ class _VatScreenState extends ConsumerState<VatScreen> {
         : relabelled;
     setState(() {
       draft.validTo = day;
-      final successor = VatRateDraft(VatRate(
+      final successor = VatRateDraft(locale: ref.read(appFormatProvider).locale, VatRate(
         label: label,
         percent: pct,
         category: draft.group.category,
@@ -337,7 +337,8 @@ class _VatScreenState extends ConsumerState<VatScreen> {
         ],
         actions: [
           // The periodic return, one tap from where VAT lives.
-          if (declarationsOn) _declarationsButton(),
+          // #4655 — the declarations open for the owner or who reads the finances.
+          if (declarationsOn && _readsDeclarations) _declarationsButton(),
           // #4646 -- offered only when a rate differs from what is stored
           ListenableBuilder(
             listenable: changes,
@@ -406,6 +407,11 @@ class _VatScreenState extends ConsumerState<VatScreen> {
         ),
     ]);
   }
+
+  /// #4655 — whether the declarations page opens for the person: the owner, or who reads the finances.
+  bool get _readsDeclarations =>
+      (ref.watch(myMemberProvider).value?.actsAsOwner ?? false) ||
+      ref.watch(mayViewFinancesProvider);
 
   Widget _declarationsButton() {
     final l10n = context.l10n;
