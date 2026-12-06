@@ -718,6 +718,7 @@ Vous mettez vos cours une fois dans la semaine ; leurs séances sont créées po
 - Retirer une ligne enlève ses séances que personne n'a réservées ; une séance réservée reste telle quelle.
 - Sur un grand écran, **Planning de la semaine** dans **Cours et rendez-vous** montre les séances de la semaine avec les **Salles des séances** ou les **Intervenants** en colonnes et les heures vers le bas ; les flèches et **Aujourd'hui** changent de semaine. Une entreprise qui réserve aussi des places passe de l'un à l'autre avec **Emplacements** et **Cours** en haut du **Calendrier**.
 - Dans le **Planning de la semaine**, un clic sur un créneau libre (ou N) ajoute un nouveau cours, un cours déplacé vers un autre jour, une autre heure ou une autre colonne déplace cette date, et un appui sur un cours le déplace, lui donne une autre salle ou un autre intervenant, ou annule cette date. Chaque modification va dans le **Brouillon** à côté de la semaine, où elle peut être retirée ; rien n'atteint le planning ni les personnes qui réservent avant **Publier**, qui applique toutes les modifications ou aucune. Quand une modification ne peut plus être appliquée (le cours a changé entre-temps, une salle ou un intervenant est pris), le brouillon reste tel quel et le planning nomme cette modification, pour que vous puissiez la retirer ou revenir au brouillon.
+- **Copier la semaine dernière** ajoute au brouillon chaque cours de la semaine précédente que le planning ne ramène pas de lui-même (un cours donné à une seule date), à l'heure et dans la salle où il a eu lieu ; chaque copie nomme le cours dont elle vient, et un cours déjà copié sur ce jour ne l'est pas une seconde fois. Les cours hebdomadaires sont laissés de côté : ils reviennent d'eux-mêmes.
 
 **Voir aussi:** [Intervenants](help:user.sessions.practitioners) · [Salles des séances](help:user.sessions.rooms)
 
@@ -1025,7 +1026,7 @@ Vous voulez que l'application emploie vos mots : un autre nom pour une place, po
 - Le mot du produit reste affiché sous le vôtre, pour que vous voyiez ce que vous remplacez.
 - **Réinitialiser** supprime votre mot au lieu de copier celui du produit. Le terme suit alors le produit quand son vocabulaire change.
 - Les termes sont regroupés selon l'endroit où ils apparaissent : **Légende**, **L'espace**, **Navigation**, **Réservation**, et **Séances** quand votre activité propose des séances.
-- **Séances** regroupe ce que vous proposez et qui le donne. Votre type d'activité apporte ses propres mots : les intervenants d'un studio sont des professeurs ; un cabinet donne des rendez-vous avec des thérapeutes ; un salon donne des rendez-vous avec des coiffeurs. Un mot que vous saisissez remplace celui de votre type d'activité.
+- **Séances** regroupe ce que vous proposez et qui le donne. Votre type d'activité apporte ses propres mots : les intervenants d'un studio sont des professeurs ; un cabinet donne des rendez-vous avec des thérapeutes ; un salon donne des rendez-vous avec des coiffeurs. Un mot que vous saisissez remplace celui de votre type d'activité. Sous chaque mot, **Mot de votre genre d’activité** signale le mot de votre type d'activité et **Mot du produit** celui du produit.
 
 **Voir aussi:** [Couleurs](help:user.workspace.settings.colours)
 

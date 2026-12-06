@@ -5,6 +5,8 @@
 // whole over the revision read (1092). Taking a change out and discarding the draft save it the same way. Publishing
 // applies the draft once per request id: an answer lost on the way keeps the id, so the next attempt gets the first
 // publication back instead of a second one. What the server refused comes back with the change it names.
+import 'dart:convert';
+
 import '../../../core/data/server_error.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/trace/trace_logger.dart';
@@ -31,6 +33,13 @@ class SessionPlanCommands {
   /// [change] added to the business's draft (a new draft when it has none).
   Future<PlanOutcome> plan(String workspaceId, PlanChange change) =>
       _edit(workspaceId, (changes) => [...changes, change]);
+
+  /// [changes] added to the draft in one save, each one the draft does not hold already (a week copied twice adds its
+  /// copies once).
+  Future<PlanOutcome> planAll(String workspaceId, List<PlanChange> changes) => _edit(workspaceId, (held) {
+    final known = {for (final c in held) jsonEncode(c.toItem())};
+    return [...held, ...changes.where((c) => known.add(jsonEncode(c.toItem())))];
+  });
 
   /// The change at [position] taken out of the draft.
   Future<PlanOutcome> withdraw(String workspaceId, int position) =>

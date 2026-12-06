@@ -718,6 +718,7 @@ Metti le lezioni una volta nella settimana; le loro sessioni si creano per le pr
 - Ritirare una voce toglie le sue sessioni senza prenotazioni; una sessione prenotata resta com'è.
 - Su uno schermo ampio, **Pianificazione settimanale** in **Lezioni e appuntamenti** mostra le sessioni della settimana con le **Sale delle sessioni** o i **Professionisti** in colonna e le ore verso il basso; le frecce e **Oggi** cambiano settimana. Se la Sua attività prenota anche dei posti, **Posti** e **Corsi** in alto nel **Calendario** passano dall'uno all'altro.
 - Nella **Pianificazione settimanale**, un clic su un orario libero (o N) aggiunge un nuovo corso, un corso trascinato su un altro giorno, un'altra ora o un'altra colonna sposta quella data, e un tocco su un corso lo sposta, gli assegna un'altra sala o un altro professionista, o annulla quella data. Ogni modifica va nella **Bozza** accanto alla settimana, dove può essere tolta; nulla raggiunge l'orario o chi prenota prima di **Pubblica**, che applica tutte le modifiche o nessuna. Quando una modifica non può più essere applicata (il corso è cambiato nel frattempo, una sala o un professionista è occupato), la bozza resta com'era e la pianificazione indica quella modifica, perché Lei possa toglierla o tornare alla bozza.
+- **Copia la settimana scorsa** aggiunge alla bozza ogni lezione della settimana precedente che l'orario non riporta da sé (una lezione di una sola data), all'ora e nella sala in cui si è svolta; ogni copia indica la lezione da cui proviene, e una lezione già copiata in quel giorno non viene copiata di nuovo. Le lezioni settimanali restano fuori: tornano da sole.
 
 **Vedi anche:** [Professionisti](help:user.sessions.practitioners) · [Sale delle sessioni](help:user.sessions.rooms)
 
@@ -1025,7 +1026,7 @@ Vuole che l'app usi le sue parole: un altro nome per un posto, per uno stato sul
 - La parola del prodotto resta mostrata sotto la sua, così vede ciò che sostituisce.
 - **Azzera** rimuove la sua parola invece di copiare quella del prodotto. Il termine segue allora il prodotto quando la sua terminologia cambia.
 - I termini sono raggruppati in base a dove compaiono: **Legenda**, **Lo spazio**, **Navigazione**, **Prenotazione**, e **Sessioni** quando la sua attività offre sessioni.
-- **Sessioni** raccoglie ciò che offre e chi lo tiene. Il suo tipo di attività porta le proprie parole: chi tiene le lezioni in uno studio è un insegnante; uno studio professionale dà appuntamenti con terapeuti; un salone dà appuntamenti con stilisti. Una parola che lei digita sostituisce quella del suo tipo di attività.
+- **Sessioni** raccoglie ciò che offre e chi lo tiene. Il suo tipo di attività porta le proprie parole: chi tiene le lezioni in uno studio è un insegnante; uno studio professionale dà appuntamenti con terapeuti; un salone dà appuntamenti con stilisti. Una parola che lei digita sostituisce quella del suo tipo di attività. Sotto ogni parola, **Parola del suo tipo di attività** indica quella del suo tipo di attività e **Parola del prodotto** quella del prodotto.
 
 **Vedi anche:** [Colori](help:user.workspace.settings.colours)
 

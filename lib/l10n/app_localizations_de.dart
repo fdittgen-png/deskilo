@@ -32020,6 +32020,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Ihre Sitzung ist abgelaufen. Melden Sie sich erneut an und versuchen Sie es dann noch einmal.';
 
   @override
+  String get refusalSessionAlreadyCopied =>
+      'Dieser Kurs wurde bereits auf diesen Tag kopiert.';
+
+  @override
   String get refusalSessionAppointmentCapacity =>
       'Ein Termin ist für eine Person.';
 
@@ -35583,6 +35587,11 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String sessionPlannerChangeCopied(String service, String date, String time) {
+    return 'Kopiert: $service, $date $time';
+  }
+
+  @override
   String sessionPlannerChangeEntry(String service, String day, String time) {
     return 'Geändert: $service, $day $time';
   }
@@ -35626,6 +35635,20 @@ class AppLocalizationsDe extends AppLocalizations {
       'Der Entwurf wurde nicht veröffentlicht';
 
   @override
+  String sessionPlannerCopied(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Kurse in den Entwurf kopiert',
+      one: '$count Kurs in den Entwurf kopiert',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sessionPlannerCopyWeek => 'Letzte Woche kopieren';
+
+  @override
   String get sessionPlannerDiscard => 'Entwurf verwerfen';
 
   @override
@@ -35649,6 +35672,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get sessionPlannerNew => 'Neuer Kurs';
+
+  @override
+  String get sessionPlannerNothingToCopy =>
+      'Die letzte Woche hat keinen Kurs, den ihr Stundenplan nicht ohnehin wiederbringt.';
 
   @override
   String get sessionPlannerOnline => 'Online-Kurse';
@@ -49903,6 +49930,9 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get wordingIntro =>
       'Benennen Sie eine kleine, freigegebene Auswahl an Produktbegriffen um. Alles Übrige behält die Formulierung des Produkts, und ein nicht umbenannter Begriff erscheint genau wie zuvor.';
+
+  @override
+  String get wordingKindDefaultLabel => 'Begriff Ihrer Unternehmensart';
 
   @override
   String get wordingLocale => 'Sprache';

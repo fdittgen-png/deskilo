@@ -718,6 +718,7 @@ Sie tragen Ihre Kurse einmal in die Woche ein; ihre Sitzungen werden für die ko
 - Wird ein Eintrag außer Betrieb genommen, entfallen seine Sitzungen ohne Buchung; eine gebuchte Sitzung bleibt, wie sie ist.
 - Auf einem breiten Bildschirm zeigt **Wochenplanung** unter **Kurse und Termine** die Kurse der Woche mit den **Kursräumen** oder den **Fachkräften** als Spalten und den Stunden nach unten; die Pfeile und **Heute** wechseln die Woche. Ein Betrieb, der auch Plätze bucht, wechselt oben im **Kalender** mit **Plätze** und **Kurse** zwischen beiden.
 - In der **Wochenplanung** fügt ein Klick auf eine freie Zeit (oder N) einen neuen Kurs hinzu, ein auf einen anderen Tag, eine andere Stunde oder Spalte gezogener Kurs verschiebt diesen Termin, und ein Tippen auf einen Kurs verschiebt ihn, gibt ihm einen anderen Raum oder eine andere Fachkraft oder sagt diesen Termin ab. Jede Änderung kommt in den **Entwurf** neben der Woche, wo Sie sie wieder entfernen können; nichts erreicht den Stundenplan oder die Buchenden vor **Veröffentlichen**, das alle Änderungen anwendet oder keine. Lässt sich eine Änderung nicht mehr anwenden (der Kurs wurde inzwischen geändert, ein Raum oder eine Fachkraft ist belegt), bleibt der Entwurf, wie er war, und die Planung nennt diese Änderung, damit Sie sie entfernen oder zum Entwurf zurückkehren können.
+- **Letzte Woche kopieren** fügt dem Entwurf jeden Kurs der Vorwoche hinzu, den der Stundenplan nicht von selbst wiederbringt (einen Kurs nur an einem Datum), zur Stunde und im Raum, in dem er stattfand; jede Kopie nennt den Kurs, von dem sie stammt, und ein bereits auf diesen Tag kopierter Kurs wird nicht noch einmal kopiert. Die wöchentlichen Kurse bleiben außen vor: sie kommen von selbst wieder.
 
 **Siehe auch:** [Fachkräfte](help:user.sessions.practitioners) · [Kursräume](help:user.sessions.rooms)
 
@@ -1025,7 +1026,7 @@ Sie möchten, dass die App Ihre Wörter verwendet: einen anderen Namen für eine
 - Das Wort des Produkts bleibt unter Ihrem sichtbar, sodass Sie sehen, was Sie ersetzen.
 - **Zurücksetzen** entfernt Ihr Wort, statt das des Produkts zu kopieren. Der Begriff folgt dann dem Produkt, wenn sich dessen Wortlaut ändert.
 - Die Begriffe sind danach gruppiert, wo sie erscheinen: **Legende**, **Der Bereich**, **Navigation**, **Buchung** und **Termine und Kurse**, wenn Ihr Unternehmen Termine oder Kurse anbietet.
-- **Termine und Kurse** enthält, was Sie anbieten und wer es gibt. Ihre Unternehmensart bringt eigene Wörter mit: Die Leitenden eines Studios sind Lehrkräfte; eine Praxis gibt Termine bei Therapeuten; ein Salon gibt Termine bei Friseuren. Ein Wort, das Sie eingeben, ersetzt das Ihrer Unternehmensart.
+- **Termine und Kurse** enthält, was Sie anbieten und wer es gibt. Ihre Unternehmensart bringt eigene Wörter mit: Die Leitenden eines Studios sind Lehrkräfte; eine Praxis gibt Termine bei Therapeuten; ein Salon gibt Termine bei Friseuren. Ein Wort, das Sie eingeben, ersetzt das Ihrer Unternehmensart. Unter jedem Wort kennzeichnet **Begriff Ihrer Unternehmensart** das Wort Ihrer Unternehmensart und **Produktbegriff** das des Produkts.
 
 **Siehe auch:** [Farben](help:user.workspace.settings.colours)
 

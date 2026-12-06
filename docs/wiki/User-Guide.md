@@ -4694,6 +4694,7 @@ You put your classes on the week once; their sessions are made for the coming we
 - Retiring an entry takes away its sessions nobody booked; a booked session stays as it is.
 - On a wide screen, **Week planner** in **Classes and appointments** shows the week's sessions with the **Session rooms** or the **Practitioners** as columns and the hours down; the arrows and **Today** move the week. A business that also books places switches between the two with **Places** and **Classes** at the top of the **Calendar**.
 - In the **Week planner**, a click on a free time (or N) adds a new class, a class dragged to another day, hour or column moves that date, and a tap on a class moves it, gives it another room or practitioner, or cancels that date. Each change goes into the **Draft** beside the week, where it can be taken out; nothing reaches the timetable or the people who book until **Publish**, which applies every change or none. When one change can no longer be applied (the class changed meanwhile, a room or a practitioner is taken), the draft stays as it was and the planner names that change, so you can take it out or go back to the draft.
+- **Copy last week** adds to the draft each class of the week before that the timetable does not bring back by itself (a class given on one date only), at the hour and in the room it ran; each copy names the class it was copied from, and a class already copied into that day is not copied again. The weekly classes are left out: they come back on their own.
 
 **See also:** [Practitioners](#practitioners) · [Session rooms](#session-rooms)
 
@@ -5001,7 +5002,7 @@ You want the app to use your words: another name for a seat, for a status on the
 - The product's word stays shown beneath yours, so you see what you replace.
 - **Reset** removes your word instead of copying the product's. The term then follows the product when its wording changes.
 - Terms are grouped by where they appear: **Legend**, **The space**, **Navigation**, **Booking**, and **Sessions** while your business gives sessions.
-- **Sessions** holds what you give and who gives it. Your business kind brings its own words for them: a studio's practitioners are teachers; a practice gives appointments with therapists; a salon gives appointments with stylists. A word you type replaces your kind's word.
+- **Sessions** holds what you give and who gives it. Your business kind brings its own words for them: a studio's practitioners are teachers; a practice gives appointments with therapists; a salon gives appointments with stylists. A word you type replaces your kind's word. Under each word, **Word of your kind of business** marks your kind's word and **Product default** the product's.
 
 **See also:** [Colours](#colours)
 

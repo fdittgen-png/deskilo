@@ -4694,6 +4694,7 @@ Pone sus clases una vez en la semana; sus sesiones se crean para las próximas s
 - Retirar una entrada quita sus sesiones sin reservas; una sesión reservada se queda como está.
 - En una pantalla ancha, **Planificador semanal** en **Clases y citas** muestra las sesiones de la semana con las **Salas de sesiones** o los **Profesionales** como columnas y las horas hacia abajo; las flechas y **Hoy** cambian de semana. Un negocio que también reserva plazas pasa de uno a otro con **Plazas** y **Clases** arriba del **Calendario**.
 - En el **Planificador semanal**, un clic en un hueco libre (o N) añade una clase nueva, una clase arrastrada a otro día, otra hora u otra columna mueve esa fecha, y un toque en una clase la mueve, le da otra sala u otro profesional, o cancela esa fecha. Cada cambio va al **Borrador** junto a la semana, donde puede quitarse; nada llega al horario ni a quienes reservan antes de **Publicar**, que aplica todos los cambios o ninguno. Cuando un cambio ya no puede aplicarse (la clase cambió entretanto, una sala o un profesional está ocupado), el borrador queda como estaba y el planificador nombra ese cambio, para que pueda quitarlo o volver al borrador.
+- **Copiar la semana pasada** añade al borrador cada clase de la semana anterior que el horario no repite por sí mismo (una clase de una sola fecha), a la hora y en la sala en que tuvo lugar; cada copia nombra la clase de la que procede, y una clase ya copiada en ese día no se copia otra vez. Las clases semanales se dejan fuera: vuelven por sí mismas.
 
 **Véase también:** [Profesionales](#profesionales) · [Salas de sesiones](#salas-de-sesiones)
 
@@ -5001,7 +5002,7 @@ Usted quiere que la app use sus palabras: otro nombre para un asiento, para un e
 - La palabra del producto sigue visible debajo de la suya, de modo que ve lo que sustituye.
 - **Restablecer** quita su palabra en lugar de copiar la del producto. El término sigue entonces al producto cuando este cambia su redacción.
 - Los términos están agrupados según dónde aparecen: **Leyenda**, **El espacio**, **Navegación**, **Reserva**, y **Sesiones** cuando su negocio ofrece sesiones.
-- **Sesiones** reúne lo que usted ofrece y quién lo imparte. Su tipo de negocio aporta sus propias palabras: los profesionales de un estudio son profesores; una consulta da citas con terapeutas; un salón da citas con estilistas. Una palabra que usted escribe sustituye a la de su tipo de negocio.
+- **Sesiones** reúne lo que usted ofrece y quién lo imparte. Su tipo de negocio aporta sus propias palabras: los profesionales de un estudio son profesores; una consulta da citas con terapeutas; un salón da citas con estilistas. Una palabra que usted escribe sustituye a la de su tipo de negocio. Bajo cada palabra, **Palabra de su tipo de negocio** señala la de su tipo de negocio y **Palabra del producto** la del producto.
 
 **Véase también:** [Colores](#colores)
 

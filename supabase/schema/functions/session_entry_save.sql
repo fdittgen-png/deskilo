@@ -43,16 +43,30 @@ begin
     raise exception 'a room shared with the places waits for the shared-room guard' using errcode = 'DKO01',
           detail = 'shared_room_pending';
   end if;
+  -- a copy names the session it copies; one session is copied into one date once
+  if p_entry_id is null and (p_entry ->> 'copied_from_entry_id') is not null then
+    perform pg_advisory_xact_lock(hashtextextended('session_copy:' || (p_entry ->> 'copied_from_entry_id'), 0));
+    if exists (select 1 from public.session_timetable_entries t
+                where t.workspace_id = p_workspace_id and t.retired_at is null
+                  and t.copied_from_entry_id = (p_entry ->> 'copied_from_entry_id')::uuid
+                  and t.copied_from_date = (p_entry ->> 'copied_from_date')::date
+                  and t.valid_from = (p_entry ->> 'valid_from')::date) then
+      raise exception 'this session was already copied into that date' using errcode = 'DKO01', detail = 'already_copied',
+            hint = p_entry ->> 'valid_from';
+    end if;
+  end if;
 
   if p_entry_id is null then
     insert into public.session_timetable_entries (workspace_id, service_id, practitioner_id, room_id, course_series_id, weekday,
-      starts_local, duration_minutes, buffer_before_minutes, buffer_after_minutes, capacity, valid_from, valid_until, dst_policy)
+      starts_local, duration_minutes, buffer_before_minutes, buffer_after_minutes, capacity, valid_from, valid_until, dst_policy,
+      copied_from_entry_id, copied_from_date)
     values (p_workspace_id, v_service.id, (p_entry ->> 'practitioner_id')::uuid, (p_entry ->> 'room_id')::uuid,
       (p_entry ->> 'course_series_id')::uuid, (p_entry ->> 'weekday')::int, (p_entry ->> 'starts_local')::time,
       coalesce((p_entry ->> 'duration_minutes')::int, v_service.duration_minutes),
       coalesce((p_entry ->> 'buffer_before_minutes')::int, 0), coalesce((p_entry ->> 'buffer_after_minutes')::int, 0),
       coalesce((p_entry ->> 'capacity')::int, v_service.usual_capacity), (p_entry ->> 'valid_from')::date,
-      (p_entry ->> 'valid_until')::date, coalesce(p_entry ->> 'dst_policy', 'earlier'))
+      (p_entry ->> 'valid_until')::date, coalesce(p_entry ->> 'dst_policy', 'earlier'),
+      (p_entry ->> 'copied_from_entry_id')::uuid, (p_entry ->> 'copied_from_date')::date)
     returning * into e;
   else
     update public.session_timetable_entries

@@ -170,6 +170,9 @@ const Map<String, _Proof> _shapeChanges = {
   '1074_studio_timetable.sql': _NoOwnerRows(
     '#3631 new tables and empty columns on the sessions; their writes are the timetable commands',
   ),
+  '1095_session_copy_provenance.sql': _NoOwnerRows(
+    '#3636 new columns on the timetable entries, empty; their write is session_entry_save when a week is copied',
+  ),
 };
 
 /// The owed fixtures: lower it in the same commit that adds one.

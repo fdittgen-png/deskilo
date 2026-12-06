@@ -34,10 +34,12 @@ const demoSessionPractitioners = <String, List<SessionPractitioner>>{
 };
 
 /// The reference business's timetable from the first of [today]'s month: Yoga with Inès in the studio on Tuesdays at 9:30
-/// and on Thursdays at 18:30, both within her hours.
+/// and on Thursdays at 18:30, both within her hours. #3636 -- and one more class on the Tuesday of [today]'s week at 11:00,
+/// for that date only: the class the planner's Copy last week brings into the week after.
 Map<String, List<TimetableEntry>> demoSessionTimetable(DateTime today) {
   final from = DateTime(today.year, today.month);
-  TimetableEntry yoga(String id, int weekday, int startMinute, int minutes) => TimetableEntry(
+  final tuesday = DateTime(today.year, today.month, today.day - today.weekday + DateTime.tuesday);
+  TimetableEntry yoga(String id, int weekday, int startMinute, int minutes, {DateTime? only}) => TimetableEntry(
     id: id,
     serviceId: demoStudioClassId,
     practitionerId: 'demo-practitioner-ines',
@@ -46,12 +48,14 @@ Map<String, List<TimetableEntry>> demoSessionTimetable(DateTime today) {
     startMinute: startMinute,
     durationMinutes: minutes,
     capacity: 12,
-    validFrom: from,
+    validFrom: only ?? from,
+    validUntil: only,
   );
   return {
     'ws-1': [
       yoga('demo-timetable-yoga-tuesday', 2, 9 * 60 + 30, 60),
       yoga('demo-timetable-yoga-thursday', 4, 18 * 60 + 30, 75),
+      yoga('demo-timetable-yoga-tuesday-extra', DateTime.tuesday, 11 * 60, 60, only: tuesday),
     ],
   };
 }

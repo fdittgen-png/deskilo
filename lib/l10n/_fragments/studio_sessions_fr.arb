@@ -74,6 +74,7 @@
   "refusalSessionSharedRoomPending": "Cette salle est partagée avec les places réservables : elle ne peut pas encore accueillir de séances à l'emploi du temps.",
   "refusalSessionNotARecurrence": "Cette ligne n'a pas de séance ce jour-là.",
   "refusalSessionClosedDay": "L'entreprise est fermée ce jour-là.",
+  "refusalSessionAlreadyCopied": "Ce cours a déjà été copié sur ce jour.",
   "refusalSessionBookingNotOpen": "La réservation de cette séance n'est pas encore ouverte : réessayez plus près du jour.",
   "@refusalSessionBookingNotOpen": {
     "description": "#3632 a session booking refused"
@@ -381,5 +382,9 @@
   "sessionPlannerSessionTitle": "{service} le {date}",
   "sessionPlannerCancelDate": "Annuler cette date",
   "sessionPlannerAddToDraft": "Ajouter au brouillon",
-  "sessionPlannerNew": "Nouveau cours"
+  "sessionPlannerNew": "Nouveau cours",
+  "sessionPlannerCopyWeek": "Copier la semaine dernière",
+  "sessionPlannerCopied": "{count, plural, one{{count} cours copié dans le brouillon} other{{count} cours copiés dans le brouillon}}",
+  "sessionPlannerNothingToCopy": "La semaine dernière n'a aucun cours que son planning ne ramène déjà.",
+  "sessionPlannerChangeCopied": "Copié : {service}, {date} {time}"
 }

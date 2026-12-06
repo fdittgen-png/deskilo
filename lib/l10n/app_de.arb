@@ -18356,6 +18356,7 @@
     "description": "#4529 service categories: refusalServiceCategory"
   },
   "refusalSession": "Ihre Sitzung ist abgelaufen. Melden Sie sich erneut an und versuchen Sie es dann noch einmal.",
+  "refusalSessionAlreadyCopied": "Dieser Kurs wurde bereits auf diesen Tag kopiert.",
   "refusalSessionAppointmentCapacity": "Ein Termin ist für eine Person.",
   "refusalSessionAppointmentNotTimetabled": "Ein Termin kommt nicht in den Stundenplan: Er wird in der freien Zeit der Fachkraft vereinbart.",
   "refusalSessionBookedChangeWaits": "Gebuchte Sitzungen bleiben vorerst, wie sie sind: Verschieben oder Absagen kommt mit den Nachrichten an die Gebuchten.",
@@ -21197,6 +21198,7 @@
   "sessionPlannerCancelDate": "Diesen Termin absagen",
   "sessionPlannerCancelled": "Abgesagt",
   "sessionPlannerChangeCancelled": "{service} am {date}: abgesagt",
+  "sessionPlannerChangeCopied": "Kopiert: {service}, {date} {time}",
   "sessionPlannerChangeEntry": "Geändert: {service}, {day} {time}",
   "sessionPlannerChangeMoved": "{service} am {date}: auf {day} {time}",
   "sessionPlannerChangeNew": "Neu: {service}, {day} {time}",
@@ -21205,11 +21207,14 @@
   "sessionPlannerConflictChange": "Änderung {position}: {what}",
   "sessionPlannerConflictNothing": "Nichts aus dem Entwurf wurde angewendet; er bleibt, wie er war.",
   "sessionPlannerConflictTitle": "Der Entwurf wurde nicht veröffentlicht",
+  "sessionPlannerCopied": "{count, plural, one{{count} Kurs in den Entwurf kopiert} other{{count} Kurse in den Entwurf kopiert}}",
+  "sessionPlannerCopyWeek": "Letzte Woche kopieren",
   "sessionPlannerDiscard": "Entwurf verwerfen",
   "sessionPlannerDraftCount": "{count, plural, one{{count} Änderung zu veröffentlichen} other{{count} Änderungen zu veröffentlichen}}",
   "sessionPlannerDraftEmpty": "Noch nichts geplant. Klicken Sie auf eine freie Zeit, ziehen Sie einen Kurs oder drücken Sie N.",
   "sessionPlannerEmpty": "Noch keine Räume oder Fachkräfte zum Planen.",
   "sessionPlannerNew": "Neuer Kurs",
+  "sessionPlannerNothingToCopy": "Die letzte Woche hat keinen Kurs, den ihr Stundenplan nicht ohnehin wiederbringt.",
   "sessionPlannerOnline": "Online-Kurse",
   "sessionPlannerPublish": "Veröffentlichen",
   "sessionPlannerPublishLost": "Es kam keine Antwort. Veröffentlichen Sie erneut: Nichts wird doppelt angewendet.",
@@ -29489,6 +29494,10 @@
   "wordingIntro": "Benennen Sie eine kleine, freigegebene Auswahl an Produktbegriffen um. Alles Übrige behält die Formulierung des Produkts, und ein nicht umbenannter Begriff erscheint genau wie zuvor.",
   "@wordingIntro": {
     "description": "#1277 the wording editor: what it does"
+  },
+  "wordingKindDefaultLabel": "Begriff Ihrer Unternehmensart",
+  "@wordingKindDefaultLabel": {
+    "description": "#3641 the wording editor: the word the business kind gives a term, shown under it in place of the product's"
   },
   "wordingLocale": "Sprache",
   "@wordingLocale": {

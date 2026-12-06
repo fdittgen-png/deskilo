@@ -24,6 +24,24 @@ enum DstPolicy {
   static DstPolicy of(String? wire) => wire == later.wire ? later : earlier;
 }
 
+/// #3636 -- the session an entry of one date was copied from: its entry and the date it recurred on.
+typedef CopiedFrom = ({String entryId, DateTime date});
+
+/// [r]'s copied-from pair (an entry row or a draft's payload).
+CopiedFrom? copiedFromOf(JsonReader r) => switch ((r.stringOrNull('copied_from_entry_id'), r.stringOrNull('copied_from_date'))) {
+  (final id?, final d?) => (entryId: id, date: DateTime.parse(d)),
+  _ => null,
+};
+
+/// The wire of [from] in session_entry_save's p_entry.
+Map<String, Object?> _copiedFromPayload(CopiedFrom? from) => {
+  'copied_from_entry_id': from?.entryId,
+  'copied_from_date': switch (from) {
+    final f? => isoDay(f.date),
+    null => null,
+  },
+};
+
 /// Whether a session's wall time fell in a clock change.
 enum WallNote { gap, fold }
 
@@ -47,6 +65,7 @@ class TimetableEntry {
     this.dstPolicy = DstPolicy.earlier,
     this.retired = false,
     this.revision = 1,
+    this.copiedFrom,
   });
 
   factory TimetableEntry.fromRow(Map<String, Object?> row) {
@@ -71,6 +90,7 @@ class TimetableEntry {
       dstPolicy: DstPolicy.of(r.stringOrNull('dst_policy')),
       retired: r.stringOrNull('retired_at') != null,
       revision: r.intOrNull('revision') ?? 1,
+      copiedFrom: copiedFromOf(r),
     );
   }
 
@@ -103,6 +123,9 @@ class TimetableEntry {
   /// The revision the server holds; a change is sent with the one read.
   final int revision;
 
+  /// The session this entry of one date was copied from (1095); null for an entry written.
+  final CopiedFrom? copiedFrom;
+
   TimetableEntryDraft get draft => TimetableEntryDraft(
     serviceId: serviceId,
     practitionerId: practitionerId,
@@ -117,6 +140,7 @@ class TimetableEntry {
     validFrom: validFrom,
     validUntil: validUntil,
     dstPolicy: dstPolicy,
+    copiedFrom: copiedFrom,
   );
 }
 
@@ -138,6 +162,7 @@ class TimetableEntryDraft {
     this.validUntil,
     this.dstPolicy = DstPolicy.earlier,
     this.retired = false,
+    this.copiedFrom,
   });
 
   final String serviceId;
@@ -155,6 +180,9 @@ class TimetableEntryDraft {
   final DstPolicy dstPolicy;
   final bool retired;
 
+  /// A copy names the session it copies; the server keeps it when the entry changes.
+  final CopiedFrom? copiedFrom;
+
   /// The same entry, retired or brought back.
   TimetableEntryDraft retiredAs({required bool retired}) => TimetableEntryDraft(
     serviceId: serviceId,
@@ -171,6 +199,7 @@ class TimetableEntryDraft {
     validUntil: validUntil,
     dstPolicy: dstPolicy,
     retired: retired,
+    copiedFrom: copiedFrom,
   );
 
   /// What the server's command reads (session_entry_save's p_entry).
@@ -192,6 +221,7 @@ class TimetableEntryDraft {
     },
     'dst_policy': dstPolicy.wire,
     'retired': retired,
+    ..._copiedFromPayload(copiedFrom),
   };
 }
 

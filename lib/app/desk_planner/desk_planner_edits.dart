@@ -45,6 +45,11 @@ class PlanChangeWords {
   String _date(DateTime d) => format.dates(DateShape.weekdayMonthDay).format(d);
 
   String of(PlanChange change) => switch (change) {
+    EntryPlanned(:final entry, entryId: null) when entry.copiedFrom != null => l10n.sessionPlannerChangeCopied(
+      services[entry.serviceId] ?? '',
+      _date(entry.validFrom),
+      _clock(entry.startMinute),
+    ),
     EntryPlanned(:final entry, entryId: null) => l10n.sessionPlannerChangeNew(
       services[entry.serviceId] ?? '',
       _weekday(entry.weekday),

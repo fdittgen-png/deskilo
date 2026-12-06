@@ -2784,6 +2784,8 @@ constraint session_timetable_entries.session_timetable_entries_buffer_before_min
 constraint session_timetable_entries.session_timetable_entries_capacity_check CHECK (((capacity >= 1) AND (capacity <= 1000)))
 constraint session_timetable_entries.session_timetable_entries_check CHECK (((ahead_failure IS NULL) = (ahead_failed_at IS NULL)))
 constraint session_timetable_entries.session_timetable_entries_check1 CHECK (((valid_until IS NULL) OR (valid_until >= valid_from)))
+constraint session_timetable_entries.session_timetable_entries_copied_from_check CHECK (((copied_from_entry_id IS NULL) = (copied_from_date IS NULL)))
+constraint session_timetable_entries.session_timetable_entries_copied_from_fkey FOREIGN KEY (workspace_id, copied_from_entry_id) REFERENCES session_timetable_entries(workspace_id, id)
 constraint session_timetable_entries.session_timetable_entries_dst_policy_check CHECK ((dst_policy = ANY (ARRAY['earlier'::text, 'later'::text])))
 constraint session_timetable_entries.session_timetable_entries_duration_minutes_check CHECK (((duration_minutes >= 5) AND (duration_minutes <= 1440)))
 constraint session_timetable_entries.session_timetable_entries_pkey PRIMARY KEY (id)
@@ -5291,7 +5293,7 @@ routine public.session_entitlements_follow_settlement(p_workspace_id uuid, p_inv
 routine public.session_entitlements_on_counter_correction() -> trigger | function | definer | volatile | exec:service_role | body:6c9e3c99583d
 routine public.session_entitlements_on_counter_sale() -> trigger | function | definer | volatile | exec:service_role | body:3b3c49d4d315
 routine public.session_entitlements_on_settlement() -> trigger | function | definer | volatile | exec:service_role | body:059f654a77e2
-routine public.session_entry_save(p_workspace_id uuid, p_entry_id uuid, p_expected_revision integer, p_entry jsonb, p_booked text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:8ee7ac62033e
+routine public.session_entry_save(p_workspace_id uuid, p_entry_id uuid, p_expected_revision integer, p_entry jsonb, p_booked text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:de52e0f1e44f
 routine public.session_exception_save(p_workspace_id uuid, p_entry_id uuid, p_expected_revision integer, p_recurrence_date date, p_change jsonb, p_booked text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:49dec79ab8bc
 routine public.session_generate(p_entry_id uuid, p_until date) -> jsonb | function | definer | volatile | exec:service_role | body:43fe039679f8
 routine public.session_generate_ahead() -> integer | function | definer | volatile | exec:service_role | body:013fe6d00347

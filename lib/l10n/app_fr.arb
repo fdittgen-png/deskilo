@@ -18356,6 +18356,7 @@
     "description": "#4529 service categories: refusalServiceCategory"
   },
   "refusalSession": "Votre session a expiré. Reconnectez-vous, puis réessayez.",
+  "refusalSessionAlreadyCopied": "Ce cours a déjà été copié sur ce jour.",
   "refusalSessionAppointmentCapacity": "Un rendez-vous est pour une seule personne.",
   "refusalSessionAppointmentNotTimetabled": "Un rendez-vous ne se met pas à l'emploi du temps : il se prend dans le temps libre de l'intervenant.",
   "refusalSessionBookedChangeWaits": "Les séances réservées restent telles quelles pour l'instant : les déplacer ou les annuler viendra avec les messages aux personnes inscrites.",
@@ -21197,6 +21198,7 @@
   "sessionPlannerCancelDate": "Annuler cette date",
   "sessionPlannerCancelled": "Annulée",
   "sessionPlannerChangeCancelled": "{service} du {date} : annulé",
+  "sessionPlannerChangeCopied": "Copié : {service}, {date} {time}",
   "sessionPlannerChangeEntry": "Modifié : {service}, {day} {time}",
   "sessionPlannerChangeMoved": "{service} du {date} : au {day} {time}",
   "sessionPlannerChangeNew": "Nouveau : {service}, {day} {time}",
@@ -21205,11 +21207,14 @@
   "sessionPlannerConflictChange": "Modification {position} : {what}",
   "sessionPlannerConflictNothing": "Rien du brouillon n'a été appliqué ; il est conservé tel quel.",
   "sessionPlannerConflictTitle": "Le brouillon n'a pas été publié",
+  "sessionPlannerCopied": "{count, plural, one{{count} cours copié dans le brouillon} other{{count} cours copiés dans le brouillon}}",
+  "sessionPlannerCopyWeek": "Copier la semaine dernière",
   "sessionPlannerDiscard": "Abandonner le brouillon",
   "sessionPlannerDraftCount": "{count, plural, one{{count} modification à publier} other{{count} modifications à publier}}",
   "sessionPlannerDraftEmpty": "Rien de prévu pour l’instant. Cliquez sur un créneau libre, déplacez un cours ou appuyez sur N.",
   "sessionPlannerEmpty": "Aucune salle ni aucun intervenant pour planifier pour l'instant.",
   "sessionPlannerNew": "Nouveau cours",
+  "sessionPlannerNothingToCopy": "La semaine dernière n'a aucun cours que son planning ne ramène déjà.",
   "sessionPlannerOnline": "En ligne",
   "sessionPlannerPublish": "Publier",
   "sessionPlannerPublishLost": "Aucune réponse n'est revenue. Publiez à nouveau : rien n'est appliqué deux fois.",
@@ -29489,6 +29494,10 @@
   "wordingIntro": "Renommez un petit ensemble approuvé de mots du produit. Tout le reste conserve les mots du produit, et un terme que vous n'avez pas renommé s'affiche exactement comme avant.",
   "@wordingIntro": {
     "description": "#1277 the wording editor: what it does"
+  },
+  "wordingKindDefaultLabel": "Mot de votre genre d’activité",
+  "@wordingKindDefaultLabel": {
+    "description": "#3641 the wording editor: the word the business kind gives a term, shown under it in place of the product's"
   },
   "wordingLocale": "Langue",
   "@wordingLocale": {
