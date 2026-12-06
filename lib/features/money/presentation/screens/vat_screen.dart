@@ -411,7 +411,7 @@ class _VatScreenState extends ConsumerState<VatScreen> {
   /// #4655 — whether the declarations page opens for the person: the owner, or who reads the finances.
   bool get _readsDeclarations =>
       (ref.watch(myMemberProvider).value?.actsAsOwner ?? false) ||
-      ref.watch(myPermissionsProvider).any((p) => p.wireName == 'viewFinances'); // as the money doors read it
+      ref.watch(mayViewFinancesProvider);
 
   Widget _declarationsButton() {
     final l10n = context.l10n;
