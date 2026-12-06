@@ -81,7 +81,8 @@ void main() {
       await _openBakery(tester, size: size);
       expect(find.byKey(const ValueKey('till-layout-keys')), findsOneWidget);
       expect(find.text(_en.tillPayCash), findsOneWidget);
-      expect(find.text(_en.counterSalePayCard), findsOneWidget);
+      expect(_item(_en.tillLayoutFnCard), findsOneWidget);
+      expect(find.text(_en.counterSalePayCard), findsNothing);
       expect(find.byKey(const ValueKey('till-pay')), findsNothing);
       expect(find.byKey(const ValueKey('till-pay-card')), findsNothing);
     });
