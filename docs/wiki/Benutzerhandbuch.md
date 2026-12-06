@@ -2273,7 +2273,7 @@ Sie möchten einen Workspace verlassen und Ihre Daten löschen lassen.
 
 - Es storniert Ihre offenen Buchungen und schwärzt Ihre Nachrichten in diesem Bereich. Ihr Profil wird geleert, wenn dies Ihr letzter Space ist; vergangene Buchungen bleiben als Belegungsnachweis des Bereichs.
 - Buchhaltungsunterlagen bleiben für die gesetzliche Aufbewahrungsfrist erhalten, mit Kennung und nicht mit Namen.
-- Die Zeile erscheint zusammen mit dem Datenexport. Für einen Inhaber ist sie ausgegraut; er muss den Workspace zuvor übergeben, unter Mitinhaberschaft.
+- Die Zeile ist immer da, ob der Datenexport an ist oder nicht. **Löschen** wird erst angeboten, wenn das Bestätigungswort genau eingegeben ist; ein falsches Wort sendet nichts. Bearbeitet Ihr Workspace Datenanfragen selbst, werden Sie gebeten, stattdessen eine Rechteanfrage zu stellen. Für einen Inhaber ist die Zeile ausgegraut; er muss den Workspace zuvor übergeben, unter Mitinhaberschaft.
 
 **Siehe auch:** [Meine Daten exportieren](#meine-daten-exportieren)
 

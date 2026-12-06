@@ -16757,6 +16757,10 @@
   "@privacyEraseOwner": {
     "description": "#719 - privacy & data"
   },
+  "privacyErasePhraseLabel": "Bestätigungswort",
+  "@privacyErasePhraseLabel": {
+    "description": "#4661 privacy: the label of the field where the erase phrase is typed."
+  },
   "privacyEraseTarget": "Dies löscht Ihre Daten nur in {space}. Ihre anderen Bereiche und andere Installationen behalten ihre eigenen Daten.",
   "@privacyEraseTarget": {
     "description": "#2558 account rights: exact target and retention honesty",

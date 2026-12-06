@@ -14,20 +14,16 @@ import '../../../../core/links/external_hosts.dart';
 import '../../../../core/links/link_launcher.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/share/file_sharer.dart';
-import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
-import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/sectioned_page.dart';
-import '../../../auth/providers/sign_out.dart';
 import '../../../calendar/presentation/widgets/access_sheet.dart';
 import '../../../calendar/providers/calendar_providers.dart';
 import '../../../workspace/domain/workspace_feature.dart';
 import '../../../workspace/providers/workspace_providers.dart';
-import '../../application/rights_requests.dart';
-import '../widgets/erasure_preview_view.dart';
 import '../widgets/privacy_choice_tiles.dart';
+import '../widgets/privacy_erase_tile.dart';
 import '../widgets/rights_requests_tile.dart';
 
 /// The policy the store listings, the README and the help all point at.
@@ -64,10 +60,8 @@ class PrivacyScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final theme = Theme.of(context);
     final features = ref.watch(enabledFeaturesSyncProvider);
     final exportOn = features.contains(WorkspaceFeature.memberDataExport);
-    final isOwner = ref.watch(myMemberProvider).value?.isOwner ?? false;
 
     return Scaffold(
       appBar: pageBar(context, title: l10n.privacyTitle),
@@ -116,27 +110,8 @@ class PrivacyScreen extends ConsumerWidget {
             subtitle: Text(l10n.privacyExportHint),
             onTap: () => _export(context, ref),
           ),
-        if (exportOn)
-          ListTile(
-            key: const ValueKey('privacy-erase'),
-            leading: Icon(Icons.person_remove_outlined,
-                color: theme.colorScheme.error),
-            // #1185 — the destructive row keeps its error colour AND the
-            // shared title widget: HelpDotTitle takes a style, so the
-            // hand-rolled Row that drifted the dot to the far right when
-            // the title wrapped is not needed.
-            title: HelpDotTitle(
-              l10n.privacyErase,
-              l10n.helpHintPrivacyTopic,
-              anchor: HelpAnchor.privacyErase,
-              style: TextStyle(color: theme.colorScheme.error),
-            ),
-            subtitle: Text(isOwner
-                ? (l10n.privacyEraseOwner)
-                : (l10n.privacyEraseHint)),
-            enabled: !isOwner,
-            onTap: isOwner ? null : () => _erase(context, ref),
-          ),
+        // #4661 — erasure whatever the export feature says: the server asks only the self-service setting.
+        const PrivacyEraseTile(),
             ],
           ),
           PageSection(
@@ -223,7 +198,8 @@ class PrivacyScreen extends ConsumerWidget {
         data = await ref.read(calendarRepositoryProvider).exportMyData(workspace.id);
       },
     );
-    if (!ok || data == null) return;
+    // #4661 — the page may have closed during the read: nothing is shared from a page no longer shown
+    if (!ok || data == null || !context.mounted) return;
     final now = ref.read(clockProvider).now();
     final bytes = Uint8List.fromList(
       utf8.encode(const JsonEncoder.withIndent('  ').convert(data)),
@@ -234,74 +210,5 @@ class PrivacyScreen extends ConsumerWidget {
       mimeType: 'application/json',
       text: l10n.privacyExportShareText,
     );
-  }
-
-  Future<void> _erase(BuildContext context, WidgetRef ref) async {
-    final l10n = context.l10n;
-    final workspace = ref.read(currentWorkspaceProvider).value;
-    if (workspace == null) return;
-    // #1915 — say what goes and what stays before anything is asked.
-    final preview = await previewErasureOrNull(ref, workspace.id);
-    if (!context.mounted) return;
-    // Irreversible — typed confirmation, like the workspace reset.
-    final controller = TextEditingController();
-    final phrase = l10n.privacyEraseConfirmPhrase;
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: Text(l10n.privacyErase),
-        content: SingleChildScrollView(
-            child: Column(mainAxisSize: MainAxisSize.min, children: [
-          // #2558 — the one space this erases, by name: not the account,
-          // not the person's other spaces or installations.
-          Text(
-            l10n.privacyEraseTarget(workspace.name),
-            key: const ValueKey('privacy-erase-target'),
-          ),
-          const SizedBox(height: AppSpacing.md),
-          if (preview != null) ...[
-            ErasurePreviewView(preview: preview),
-            const SizedBox(height: AppSpacing.md),
-          ],
-          Text(l10n.privacyEraseConfirmHint(phrase)),
-          const SizedBox(height: AppSpacing.md),
-          TextField(
-            key: const ValueKey('privacy-erase-phrase'),
-            controller: controller,
-            autofocus: true,
-            decoration: InputDecoration(hintText: phrase),
-          ),
-        ])),
-        actions: [
-          TextButton(
-            key: const ValueKey('privacy-directory-close'),
-            onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: Text(l10n.directoryClose),
-          ),
-          FilledButton(
-            key: const ValueKey('privacy-erase-confirm'),
-            style: FilledButton.styleFrom(
-              backgroundColor: Theme.of(context).colorScheme.error,
-            ),
-            onPressed: () => Navigator.of(dialogContext)
-                .pop(controller.text.trim() == phrase),
-            child: Text(l10n.privacyEraseConfirmButton),
-          ),
-        ],
-      ),
-    );
-    if (confirmed != true || !context.mounted) return;
-    final ok = await runGuarded(
-      context,
-      domain: 'privacy',
-      message: 'erase my membership failed',
-      errorText: l10n.workspaceGenericError,
-      action: () =>
-          ref.read(calendarRepositoryProvider).eraseMyMembership(workspace.id),
-    );
-    if (!ok || !context.mounted) return;
-    AppSnack.success(context, l10n.privacyErasedIn(workspace.name));
-    await signOutAndForget(ref);
-    if (context.mounted) context.go(Routes.auth);
   }
 }
