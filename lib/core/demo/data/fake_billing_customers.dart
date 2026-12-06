@@ -101,12 +101,8 @@ class FakeBillingCustomerRepository implements BillingCustomerRepository {
     _check();
     if (!mayManage()) _refuse(BillingCustomerRefusalKind.notAllowed);
     final rows = of(workspaceId);
-    final at = rows.indexWhere((p) => p.subjectId == subjectId);
-    if (at < 0) _refuse(BillingCustomerRefusalKind.unknownCustomer);
+    final at = _at(rows, subjectId, expectedRevision);
     final current = rows[at];
-    if (current.revision != expectedRevision) {
-      _refuse(BillingCustomerRefusalKind.stale);
-    }
     final saved = BillingParty(
       subjectId: subjectId,
       revision: current.revision + 1,
@@ -131,10 +127,8 @@ class FakeBillingCustomerRepository implements BillingCustomerRepository {
     _check();
     if (!mayManage()) _refuse(BillingCustomerRefusalKind.notAllowed);
     final rows = of(workspaceId);
-    final at = rows.indexWhere((p) => p.subjectId == subjectId && p.isCustomerOnly);
-    if (at < 0) _refuse(BillingCustomerRefusalKind.unknownCustomer);
+    final at = _at(rows, subjectId, expectedRevision, customerOnly: true);
     final current = rows[at];
-    if (current.revision != expectedRevision) _refuse(BillingCustomerRefusalKind.stale);
     rows[at] = BillingParty(
       subjectId: current.subjectId,
       revision: current.revision + 1,
@@ -143,6 +137,15 @@ class FakeBillingCustomerRepository implements BillingCustomerRepository {
       capacity: current.capacity,
       archived: archived,
     );
+  }
+
+  /// Where [subjectId] is in [rows], at [expectedRevision]: an unknown customer (or, with [customerOnly], a member)
+  /// and an old revision are refused as the server refuses them.
+  int _at(List<BillingParty> rows, String subjectId, int expectedRevision, {bool customerOnly = false}) {
+    final at = rows.indexWhere((p) => p.subjectId == subjectId && (!customerOnly || p.isCustomerOnly));
+    if (at < 0) _refuse(BillingCustomerRefusalKind.unknownCustomer);
+    if (rows[at].revision != expectedRevision) _refuse(BillingCustomerRefusalKind.stale);
+    return at;
   }
 
   static BillingPartyDraft _normalised(BillingPartyDraft d) {

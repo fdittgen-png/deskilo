@@ -64,8 +64,9 @@ begin
       from public.billing_parties b join public.members m on m.id = b.member_id
      where b.workspace_id = p_workspace), '[]'::jsonb);
 end
-$function$
-;
+$function$;
+revoke execute on function public.billing_customers_v1(uuid) from public, anon;
+grant execute on function public.billing_customers_v1(uuid) to authenticated;
 
 notify pgrst, 'reload schema';
 select public.set_deskilo_schema_version(1102);
