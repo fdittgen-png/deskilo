@@ -3230,6 +3230,7 @@
       }
     }
   },
+  "billingSwitchesApplyAtOnce": "Ein Paket oder eine Karte, die Sie ein- oder ausschalten, gilt sofort: Sie wartet nicht auf Speichern.",
   "billingTariffVatHint": "Preise sind brutto — USt {rate} (Tarifsatz) ist enthalten.",
   "@billingTariffVatHint": {
     "description": "Fee-band hint when the tariff carries its own configured rate (#542)",

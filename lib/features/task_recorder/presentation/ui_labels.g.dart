@@ -5898,6 +5898,7 @@ Map<String, _Getter> _part12() => {
   'billingCustomersAdd': (l) => l.billingCustomersAdd,
   'billingPackageNotSaved': (l) => l.billingPackageNotSaved,
   'billingSubscriptionSection': (l) => l.billingSubscriptionSection,
+  'billingSwitchesApplyAtOnce': (l) => l.billingSwitchesApplyAtOnce,
   'boardCashierEnded': (l) => l.boardCashierEnded,
   'bookAccountName': (l) => l.bookAccountName,
   'bookProblemExternal': (l) => l.bookProblemExternal,

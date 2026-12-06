@@ -14,6 +14,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/settings/settings.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/trace/guarded.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/async_read_body.dart';
@@ -201,9 +202,17 @@ class _SettingTile extends ConsumerWidget {
   }
 
   Future<void> _showHistory(BuildContext context, WidgetRef ref) async {
-    final versions = await ref.read(settingsSourceProvider).history(workspaceId, definition.key);
-    if (!context.mounted) return;
     final l10n = context.l10n;
+    // #4649 -- a failed read of the history says so instead of doing nothing
+    var versions = const <SettingVersion>[];
+    final read = await runGuarded(
+      context,
+      domain: 'workspace',
+      message: 'setting history read failed',
+      errorText: l10n.readStateFailed,
+      action: () async => versions = await ref.read(settingsSourceProvider).history(workspaceId, definition.key),
+    );
+    if (!read || !context.mounted) return;
     final unit = settingUnitLabel(l10n, definition.unit);
     await showAppSheet<void>(
       context: context,

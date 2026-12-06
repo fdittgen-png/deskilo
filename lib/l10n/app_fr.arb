@@ -3230,6 +3230,7 @@
       }
     }
   },
+  "billingSwitchesApplyAtOnce": "Un forfait ou un carnet activé ou désactivé s'applique tout de suite : il n'attend pas Enregistrer.",
   "billingTariffVatHint": "Les prix sont TTC — la TVA {rate} (taux des paliers) est incluse.",
   "@billingTariffVatHint": {
     "description": "Fee-band hint when the tariff carries its own configured rate (#542)",

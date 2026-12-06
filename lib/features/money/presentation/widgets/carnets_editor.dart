@@ -110,6 +110,8 @@ class _CarnetsEditorState extends ConsumerState<CarnetsEditor> {
       children: [
         Text(l10n.carnetsTitle,
             style: Theme.of(context).textTheme.titleMedium),
+        // #4646 -- a carnet's switch writes at once, beside the billing page's Save
+        Text(l10n.billingSwitchesApplyAtOnce, style: Theme.of(context).textTheme.bodySmall),
         if (products.isEmpty)
           Padding(
             padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),

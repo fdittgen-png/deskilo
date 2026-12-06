@@ -143,6 +143,8 @@ class _BillingPackagesSectionState extends ConsumerState<BillingPackagesSection>
       children: [
         BillingSectionHeader(title: l10n.billingPackages, anchor: HelpAnchor.billingPackages),
         Text(l10n.billingPackagesHint, style: Theme.of(context).textTheme.bodySmall),
+        // #4646 -- a pack's switch writes at once: the page says so beside it
+        Text(l10n.billingSwitchesApplyAtOnce, key: const ValueKey('billing-switches-at-once'), style: Theme.of(context).textTheme.bodySmall),
         const SizedBox(height: AppSpacing.sm),
         // #4650 -- the switched-off packages only when asked for
         for (final package in widget.packages)
