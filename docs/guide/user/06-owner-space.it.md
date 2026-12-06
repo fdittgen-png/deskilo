@@ -787,6 +787,26 @@ I suoi carnet, lezioni di prova, lezioni singole e abbonamenti nell'attività in
 - Le date sospese spostano la fine di un carnet di altrettanti giorni; una lezione in quelle date non è pagata con esso.
 - Per sospendere o disdire un abbonamento, si rivolga all'attività: fa la modifica, e la fatturazione la segue.
 
+<!-- anchor: user.sessions.roster -->
+### Elenco presenze
+
+**Destinatari:** Amministratore · Proprietario
+
+Le persone prenotate a un corso, chi è venuto e chi no: le registri quando arrivano.
+
+**Passaggi**
+
+1. Apra **Elenco presenze** dal menu. Elenca le sessioni di oggi con quanti sono venuti e quanti sono prenotati; **Le mie** mostra le sessioni che tiene lei, **Tutte** ogni sessione (tutte solo se i suoi diritti lo consentono). Le frecce cambiano giorno.
+2. Tocchi una sessione. Le sue persone sono elencate sotto **Partecipanti**, ciascuna con il suo stato.
+3. Tocchi **Registra presenza** quando una persona arriva. Tocchi **Non è venuto** per una persona assente a sessione iniziata, e **Annulla** per prenotarla di nuovo.
+
+**Da sapere**
+
+- Servono i diritti **Vedere gli elenchi dei partecipanti delle lezioni** per leggere un elenco e **Registrare le presenze alle lezioni** per registrare le presenze. Gli amministratori li hanno per impostazione predefinita; gli altri li ricevono tramite la gestione dei ruoli.
+- Il personale registra da 30 minuti prima dell'inizio per impostazione predefinita (impostazione **Lezioni: apertura delle presenze (minuti prima)**); una persona si registra dall'app da 15 minuti prima fino alla fine (**Lezioni: registrazione autonoma (minuti prima)**, 0 la disattiva), mai su un posto che il personale ha segnato come assente.
+- Le presenze si chiudono 30 minuti dopo la fine per impostazione predefinita (impostazione **Lezioni: chiusura delle presenze (minuti dopo)**): dopo non si registra né si segna più nessuno, e chi non è venuto conta allora come assente secondo la regola delle assenze dell'attività.
+- La parola per le persone segue il tipo di attività (partecipanti, oppure clienti per uno studio o un salone) e può essere rinominata in **Terminologia**.
+
 <!-- anchor: user.workspace.settings.privacy-records -->
 ### Registri della privacy
 

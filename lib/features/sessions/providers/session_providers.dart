@@ -16,6 +16,8 @@ import '../domain/session_resources.dart';
 import '../domain/session_timetable.dart';
 
 export '../data/in_memory_session_resources.dart' show InMemorySessionResources;
+// #3635 -- the roster's fake and its values, for the Demo through the same one import
+export '../data/in_memory_session_roster.dart' show InMemorySessionRoster;
 export '../data/in_memory_session_timetable.dart' show InMemorySessionTimetable;
 // #3636 -- the Demo's planner week is made from its timetable
 export '../data/timetable_session_plan.dart' show TimetableSessionPlan;
@@ -24,11 +26,13 @@ export '../domain/session_booking.dart';
 export '../domain/session_booking_refusal.dart' show SessionBookingRefusal;
 // #3631 -- what the Demo's seed builds its rooms, practitioners and timetable from, through the same one import
 export '../domain/session_resources.dart' show SessionPractitioner, SessionRoom;
+export '../domain/session_roster.dart';
 export '../domain/session_timetable.dart' show TimetableEntry;
 export 'session_booking_providers.dart' show sessionBookingPortProvider;
 export 'session_holding_providers.dart'; // #3633: what a person holds
 export 'session_plan_providers.dart' show InMemorySessionChangeSets, sessionChangeSetPortProvider; // #3636: the drafts
 export 'session_product_providers.dart'; // #3633: the products beside the rooms and practitioners
+export 'session_roster_providers.dart' show sessionRosterPortProvider; // #3635
 
 /// The repository of rooms and practitioners. The Demo overrides it.
 final sessionResourceRepositoryProvider = Provider<SessionResourceRepository>(

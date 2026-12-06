@@ -119,7 +119,7 @@ const _templatePermissions = ['manageRoles', 'manageMembers', 'manageValidation'
   'useMessages', 'makeReservations', 'viewCalendar', 'viewDirectory',
   'viewMyMoney', 'viewDocuments', 'managePurchases', 'recordOutgoingPayments', 'manageLease', 'managePrivacy',
   'viewStock', 'manageStock', 'approveStockAdjustments', 'manageBillingCustomers', 'countStock', 'configureTill',
-  'overrideTillPrice', 'approveCounterDiscounts'];
+  'overrideTillPrice', 'approveCounterDiscounts', 'viewRoster', 'checkInSessions'];
 
 /// The overridable terms of `lexiconAllowList`, pinned by the same lint.
 const _templateLexiconTerms = ['legendFree', 'legendReserved', 'legendOccupied', 'legendMine',
@@ -130,7 +130,7 @@ const _templateLexiconTerms = ['legendFree', 'legendReserved', 'legendOccupied',
   'planAfternoonChip', 'planFromLabel', 'planDurationLabel', 'planBookForLabel',
   'planCheckInTitle', 'planCheckInButton', 'reserveMonthView', 'reserveDayView',
   'reserveWeekView', 'reserveFullDayChip', 'sessionBookingTitle', 'sessionTimetableService',
-  'sessionPractitionersTitle', 'sessionTimetablePractitioner'];
+  'sessionPractitionersTitle', 'sessionTimetablePractitioner', 'sessionRosterParticipants'];
 
 const _ownIdentity = "the source's own identity";
 const _people = 'names people, who do not exist where a template is applied';

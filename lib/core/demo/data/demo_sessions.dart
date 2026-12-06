@@ -44,6 +44,12 @@ List<Override> demoSessionOverrides(
   sessionBookingPortProvider.overrideWith(
     (ref) => _demoSessionBookingOf(money(ref), money(ref).clock),
   ),
+  // #3635 -- today's rosters: a class under way with each state once
+  sessionRosterPortProvider.overrideWith((ref) {
+    final clock = money(ref).clock;
+    final seed = demoSessionRosters(clock());
+    return InMemorySessionRoster(sessions: seed.sessions, mine: seed.mine, now: clock);
+  }),
   // #3633 -- the passes and memberships the studio sells
   sessionProductRepositoryProvider.overrideWith(
     (ref) => InMemorySessionProducts(products: demoSessionProducts),
