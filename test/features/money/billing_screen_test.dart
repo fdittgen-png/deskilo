@@ -5,6 +5,7 @@
 import 'dart:async';
 
 import 'package:deskilo/app/app.dart';
+import 'package:deskilo/features/money/providers/money_providers.dart' show allPackagesProvider, feeBandsProvider, subscriptionLevelsProvider;
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
@@ -97,6 +98,33 @@ void main() {
       findsOneWidget,
     );
     expect(money.feeBands, before);
+  });
+
+  // #4651 -- a band's mistake stands under its own field, and goes when it is corrected
+  testWidgets('a band mistake is said under its own field, and goes when corrected', (tester) async {
+    await pumpBilling(tester);
+    await tester.enterText(find.byKey(const ValueKey('billing-band-fee-0')), 'abc');
+    await tester.tap(find.byKey(const ValueKey('billing-save')));
+    await _settle(tester);
+    final fee = find.byKey(const ValueKey('billing-band-fee-0'));
+    expect(find.descendant(of: fee, matching: find.text('A number, please.')), findsOneWidget);
+    expect(find.text('A number, please.'), findsOneWidget, reason: 'under that field only');
+    await tester.enterText(fee, '12');
+    await tester.pump();
+    expect(find.text('A number, please.'), findsNothing);
+  });
+
+  // #4651 -- a read of the business again keeps the editor: what is typed stays
+  testWidgets('a reload while editing keeps what is typed', (tester) async {
+    await pumpBilling(tester);
+    await tester.enterText(find.byKey(const ValueKey('billing-level-value')), '42');
+    ProviderScope.containerOf(tester.element(find.byKey(const ValueKey('billing-save'))))
+      ..invalidate(feeBandsProvider)
+      ..invalidate(subscriptionLevelsProvider)
+      ..invalidate(allPackagesProvider);
+    await tester.pump();
+    await _settle(tester);
+    expect(find.descendant(of: find.byKey(const ValueKey('billing-level-value')), matching: find.text('42')), findsOneWidget);
   });
 
   testWidgets('adding a band splits the last one; removing merges it back',

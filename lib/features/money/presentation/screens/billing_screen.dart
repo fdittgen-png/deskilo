@@ -41,23 +41,19 @@ class BillingScreen extends ConsumerWidget {
     final packagesAsync = ref.watch(allPackagesProvider);
 
     final appBar = pageBar(context, title: l10n.billingTitle);
-    return switch ((bandsAsync, levelsAsync, packagesAsync)) {
-      (
-        AsyncData(value: final bands),
-        AsyncData(value: final levels),
-        AsyncData(value: final packages)
-      ) =>
+    // #4651 -- the editor stays mounted while its reads reload (after a Save, a business read again): its scroll, what
+    // is typed and the drafts stay; only a read with nothing to show gives way to the failure or the progress
+    return switch ((bandsAsync.value, levelsAsync.value, packagesAsync.value)) {
+      (final bands?, final levels?, final packages?) =>
         _BillingEditor(
           appBar: appBar,
           bands: bands,
           levels: levels,
           packages: packages,
         ),
-      (AsyncError(:final error), _, _) ||
-      (_, AsyncError(:final error), _) ||
-      (_, _, AsyncError(:final error)) => Scaffold(
+      _ when (bandsAsync.error ?? levelsAsync.error ?? packagesAsync.error) != null => Scaffold(
         body: ReadFailureBanner(
-          error: error,
+          error: (bandsAsync.error ?? levelsAsync.error ?? packagesAsync.error)!,
           onRetry: () => ref
             ..invalidate(feeBandsProvider)
             ..invalidate(subscriptionLevelsProvider)
@@ -94,7 +90,6 @@ class _BillingEditorState extends ConsumerState<_BillingEditor> {
   late final List<int> _extraLevels;
   late bool _allowCustom;
   final _newLevel = TextEditingController();
-  bool _bandsInvalid = false;
 
   /// One Save for the page (#3072): what each block looked like when it was
   /// last loaded or saved, so the page knows whether it holds unsaved edits
@@ -217,7 +212,10 @@ class _BillingEditorState extends ConsumerState<_BillingEditor> {
           toPct: draft.toPct,
           feeCents: previous.feeCents,
           overageCents: previous.overageCents,
-        );
+          // #4651 -- what was typed stays, an unreadable amount too
+          feeText: previous.feeText,
+          overageText: previous.overageText,
+        )..problems.addAll(previous.problems.difference({BillingBandField.to}));
       }
       _bands.remove(draft);
     });
@@ -228,12 +226,24 @@ class _BillingEditorState extends ConsumerState<_BillingEditor> {
   List<FeeBand>? _validatedBands() {
     final bands = <FeeBand>[];
     var from = 0;
+    var holds = true;
     for (final draft in _bands) {
       final to = identical(draft, _bands.last) ? 100 : draft.toPct;
       final fee = draft.feeCents;
       final overage = draft.overageCents;
-      if (to == null || to <= from || to > 100) return null;
-      if (fee == null || overage == null) return null;
+      // #4651 -- each field that does not hold is kept on its draft and said under that field
+      draft.problems
+        ..clear()
+        ..addAll({
+          if (to == null || to <= from || to > 100) BillingBandField.to,
+          if (fee == null) BillingBandField.fee,
+          if (overage == null) BillingBandField.overage,
+        });
+      if (to == null || fee == null || overage == null || draft.problems.isNotEmpty) {
+        holds = false;
+        if (to != null && to > from) from = to;
+        continue;
+      }
       bands.add(
         FeeBand(
           id: '',
@@ -246,7 +256,7 @@ class _BillingEditorState extends ConsumerState<_BillingEditor> {
       );
       from = to;
     }
-    if (from != 100) return null;
+    if (!holds || from != 100) return null;
     return bands;
   }
 
@@ -257,10 +267,7 @@ class _BillingEditorState extends ConsumerState<_BillingEditor> {
     final workspace = ref.read(currentWorkspaceProvider).value;
     if (workspace == null || _saving) return;
     final bands = _validatedBands();
-    setState(() {
-      _bandsInvalid = bands == null;
-      _saving = bands != null;
-    });
+    setState(() => _saving = bands != null);
     if (bands == null) return;
     final commands = ref.read(commercialTermsProvider);
     try {
@@ -442,14 +449,6 @@ class _BillingEditorState extends ConsumerState<_BillingEditor> {
         ),
         for (var i = 0; i < _bands.length; i++)
           _bandRow(l10n, i, currencySymbol),
-        if (_bandsInvalid)
-          Padding(
-            padding: const EdgeInsets.only(top: AppSpacing.sm),
-            child: Text(
-              l10n.billingBandsInvalid,
-              style: TextStyle(color: Theme.of(context).colorScheme.error),
-            ),
-          ),
         // #542 — the rate the tariff amounts above tax at; saves on
         // pick, like a toggle (the bands' Save covers the bands only).
         VatRateField(
