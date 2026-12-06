@@ -21,7 +21,6 @@ import '../../../../core/ui/kit/form_scroll.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/unsaved_changes_guard.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../workspace/domain/workspace.dart' show Workspace;
 import '../../../workspace/domain/workspace_feature.dart';
 import '../../../workspace/presentation/member_customer_capacity.dart';
 import '../../../workspace/providers/workspace_providers.dart';
@@ -56,6 +55,9 @@ class LegalIdentityScreen extends ConsumerStatefulWidget {
   ConsumerState<LegalIdentityScreen> createState() =>
       _LegalIdentityScreenState();
 }
+
+/// #4646 -- the three facts of the business a Save reads beside the fields.
+typedef _Business = ({String id, String countryCode, String currencyCode});
 
 class _LegalIdentityScreenState extends ConsumerState<LegalIdentityScreen> {
   final _vatId = TextEditingController();
@@ -112,7 +114,7 @@ class _LegalIdentityScreenState extends ConsumerState<LegalIdentityScreen> {
   }
 
   /// What a Save sends: the fields as they are now, with [window] for the envelope.
-  LegalIdentityRequest _request(Workspace workspace, AddressWindow? window) => (
+  LegalIdentityRequest _request(_Business workspace, AddressWindow? window) => (
 
         workspaceId: workspace.id,
         vatRegime: vatRegimeWire(_regime),
@@ -142,7 +144,7 @@ class _LegalIdentityScreenState extends ConsumerState<LegalIdentityScreen> {
       );
 
   /// #4646 -- the fields as one text: Save is offered, and leaving asks, only while it differs from [_stored].
-  String _signature(Workspace workspace) {
+  String _signature(_Business workspace) {
     final r = _request(workspace, _window?.window);
     return jsonEncode([r.vatRegime, r.vatId, r.legalId, r.taxExemptionReason, r.street, r.city, r.postalCode,
         r.vatAccount, r.invoiceLegal, '$_window'], toEncodable: (o) => '$o');
@@ -160,7 +162,7 @@ class _LegalIdentityScreenState extends ConsumerState<LegalIdentityScreen> {
           (vatFilingOf(country)?.legalIdentityFields ?? const <String>{}).contains('canadaTax'));
 
   bool get _dirty => switch ((ref.read(currentWorkspaceProvider).value, _stored)) {
-    (final workspace?, final stored?) => _signature(workspace) != stored,
+    (final workspace?, final stored?) => _signature((id: workspace.id, countryCode: workspace.countryCode, currencyCode: workspace.currencyCode)) != stored,
     _ => false,
   };
 
@@ -173,7 +175,7 @@ class _LegalIdentityScreenState extends ConsumerState<LegalIdentityScreen> {
     final address = _einvoice.addressAccepted(l10n);
     if (!region || !address) {
       if (_einvoiceAt.currentContext case final at?) unawaited(Scrollable.ensureVisible(at, alignment: 0.1));
-      AppSnack.error(context, _einvoice.regionError.value ?? _einvoice.addressError.value ?? l10n.workspaceGenericError);
+      if (_einvoice.regionError.value ?? _einvoice.addressError.value case final problem?) AppSnack.error(context, problem);
       return;
     }
     setState(() => _saving = true);
@@ -187,14 +189,14 @@ class _LegalIdentityScreenState extends ConsumerState<LegalIdentityScreen> {
       // the template first, because a stray window is cosmetic and a
       // stray identity is an invoice that contradicts itself.
       action: () => ref.read(legalIdentityProvider).save(
-            _request(workspace, _window == null ? layout?.addressWindow : _window!.window),
+            _request((id: workspace.id, countryCode: workspace.countryCode, currencyCode: workspace.currencyCode), _window == null ? layout?.addressWindow : _window!.window),
             currentTemplate: layout,
           ),
     );
     if (!mounted) return;
     setState(() => _saving = false);
     if (!saved) return;
-    _stored = _signature(workspace);
+    _stored = _signature((id: workspace.id, countryCode: workspace.countryCode, currencyCode: workspace.currencyCode));
     ref..invalidate(myWorkspacesProvider)..invalidate(invoicePdfTemplateProvider);
     if (!mounted) return;
     AppSnack.success(
@@ -478,7 +480,7 @@ class _LegalIdentityScreenState extends ConsumerState<LegalIdentityScreen> {
       _taxPoint = vatTaxPointPolicy(workspace.countryCode, reference: reference)
           .effective(InvoiceLegal.fromJson(workspace.invoiceLegal).vatTaxPoint);
     }
-    _stored ??= _signature(workspace);
+    _stored ??= _signature((id: workspace.id, countryCode: workspace.countryCode, currencyCode: workspace.currencyCode));
 
     return UnsavedChangesGuard(
       isDirty: () => _dirty,

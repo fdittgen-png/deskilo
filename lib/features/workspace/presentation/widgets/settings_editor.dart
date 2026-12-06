@@ -208,7 +208,7 @@ class _SettingTile extends ConsumerWidget {
       context,
       domain: 'workspace',
       message: 'setting history read failed',
-      errorText: l10n.workspaceGenericError,
+      errorText: l10n.readStateFailed,
       action: () async => versions = await ref.read(settingsSourceProvider).history(workspaceId, definition.key),
     );
     if (!read || !context.mounted) return;
