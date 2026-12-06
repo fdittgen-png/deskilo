@@ -23,7 +23,9 @@ import '../../../../core/ui/inline_banner.dart';
 import '../../../../core/ui/kit/page_title.dart';
 import '../../application/issue_attempt.dart';
 import '../../application/issue_standalone_invoice.dart';
+import '../../domain/billing_customer.dart';
 import '../../domain/standalone_invoice.dart';
+import '../../providers/billing_customer_providers.dart';
 import '../../providers/business_day_provider.dart';
 import '../../providers/money_providers.dart'
     show invoicingBusinessProvider, memberLabelsProvider;
@@ -171,7 +173,13 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
   Widget _composer(BuildContext context, String workspaceId, bool locked) {
     final l = context.l10n;
     final names = ref.watch(memberLabelsProvider);
-    final customers = names.entries.toList()..sort((a, b) => compareNames(a.value, b.value));
+    // #4642 -- an archived billing customer is offered for nothing new; the one already chosen stays named
+    final archived = {
+      for (final c in ref.watch(billingCustomersProvider(workspaceId)).value ?? const <BillingParty>[]) // empty-ok: none read leaves every name offered
+        if (c.archived && c.subjectId != _doc.subject) c.subjectId,
+    };
+    final customers = names.entries.where((e) => !archived.contains(e.key)).toList()
+      ..sort((a, b) => compareNames(a.value, b.value));
     final today = ref.watch(businessDayProvider);
     ref.watch(invoiceDueDaysProvider); // the due date offered follows the payment term when it is read
     return DocumentComposer(

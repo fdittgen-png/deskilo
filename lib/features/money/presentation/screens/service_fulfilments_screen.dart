@@ -73,7 +73,11 @@ class ServiceFulfilmentsScreen extends ConsumerWidget {
     // #4628 -- the customers are read before the sheet opens: a failure is said, and with none the sheet leads to them
     final List<BillingParty> customers;
     try {
-      customers = await ref.read(billingCustomersProvider(workspaceId).future);
+      // #4642 -- an archived customer is offered for nothing new
+      customers = [
+        for (final c in await ref.read(billingCustomersProvider(workspaceId).future))
+          if (!c.archived) c,
+      ];
     } on Object catch (e, st) {
       TraceLogger.instance.warn('money', 'the customers of a new engagement were not read', error: e, stackTrace: st);
       if (context.mounted) {
