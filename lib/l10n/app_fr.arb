@@ -27055,9 +27055,12 @@
   "tillDrawerEntryPaidIn": "Entrée",
   "tillDrawerEntryPaidOut": "Sortie",
   "tillDrawerEntryPurchase": "Payé pour l'achat",
-  "tillDrawerEntryPurchaseNone": "Aucun achat",
   "tillDrawerEntryPurchaseNoneToName": "Aucun achat dans cette devise à nommer.",
   "tillDrawerEntryPurchaseNotAllowed": "Nommer l'achat payé demande le droit de voir les finances ou de gérer les achats.",
+  "tillDrawerEntryPurchaseSearch": "Tapez le fournisseur ou la référence.",
+  "@tillDrawerEntryPurchaseSearch": {
+    "description": "#4632 the paid-out purchase field: how a purchase is found"
+  },
   "tillDrawerEntryReason": "Motif",
   "tillDrawerEntryReasonMissing": "Choisissez un motif.",
   "tillDrawerEntrySubmit": "Enregistrer",
@@ -27067,6 +27070,10 @@
   "tillDrawerFailed": "La caisse n'a pas pu le faire. Réessayez.",
   "tillDrawerFloat": "Fond de caisse",
   "tillDrawerFloatHelp": "Les espèces avec lesquelles le tiroir démarre, comptées maintenant.",
+  "tillDrawerJournal": "Journal de caisse",
+  "@tillDrawerJournal": {
+    "description": "#4633 the tills page's button to the till journal (France)"
+  },
   "tillDrawerKickFailed": "Le tiroir-caisse ne s'est pas ouvert. Vérifiez l'imprimante à laquelle il est relié.",
   "tillDrawerLoadFailed": "Les caisses n'ont pas pu être lues.",
   "tillDrawerManage": "Caisses et tiroirs",
@@ -27167,7 +27174,10 @@
     "description": "#4366 the till sheet: what the till offers of the receipt once a sale is made"
   },
   "tillDrawerTillSave": "Enregistrer la caisse",
-  "tillDrawerTitle": "Tiroir-caisse",
+  "tillDrawerTse": "Module de signature",
+  "@tillDrawerTse": {
+    "description": "#4633 the tills page's button to the TSE, the signature unit (Germany)"
+  },
   "tillFailed": "La caisse n'a pas pu le faire. Réessayez.",
   "tillJournalArchiveBroken": "{count, plural, one{Cette archive n'est pas intègre : {count} écriture a été supprimée, modifiée ou déplacée, ou sa signature n'est pas valide.} other{Cette archive n'est pas intègre : {count} écritures ont été supprimées, modifiées ou déplacées, ou leurs signatures ne sont pas valides.}}",
   "@tillJournalArchiveBroken": {

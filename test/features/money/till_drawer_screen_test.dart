@@ -13,12 +13,14 @@ import 'package:deskilo/features/money/presentation/till_drawer/till_drawer_scre
 import 'package:deskilo/features/money/presentation/till_text.dart';
 import 'package:deskilo/features/money/providers/lease_site_names_provider.dart';
 import 'package:deskilo/features/money/providers/purchase_providers.dart';
+import 'package:deskilo/features/money/providers/supplier_providers.dart';
 import 'package:deskilo/features/money/providers/till_drawer_providers.dart';
 import 'package:deskilo/features/money/providers/till_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
+import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart' show Supplier;
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show cashValuesOf;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -63,6 +65,7 @@ Future<void> _open(
   Map<String, String> sites = const {},
   bool keepsReasons = false,
   bool settingsFail = false,
+  List<Supplier> suppliers = const [],
 }) async {
   drawer.rules = () => settings;
   await pumpApp(
@@ -74,6 +77,7 @@ Future<void> _open(
       drawerSettingsProvider.overrideWith((ref) => settingsFail ? Future<DrawerSettings>.error(StateError('settings not read')) : settings),
       if (offline != null) tillOfflinePortProvider.overrideWithValue(offline),
       purchasesProvider.overrideWith((ref, id) async => purchases),
+      suppliersProvider.overrideWith((ref, id) async => suppliers),
       leaseSiteNamesProvider.overrideWithValue(sites),
       cashReasonsEditableProvider.overrideWithValue(keepsReasons),
       if (permissions != null) ...[
@@ -116,8 +120,8 @@ class _Recording extends DemoTillDrawer {
   }
 }
 
-PurchaseSummary _bill(String id, {String currency = 'EUR', PurchaseState state = PurchaseState.approved, PurchaseKind kind = PurchaseKind.bill}) =>
-    PurchaseSummary(id: id, kind: kind, state: state, category: 'Food', reference: id, currency: currency, grossCents: 1240);
+PurchaseSummary _bill(String id, {String currency = 'EUR', PurchaseState state = PurchaseState.approved, PurchaseKind kind = PurchaseKind.bill, String? supplierId}) =>
+    PurchaseSummary(id: id, kind: kind, state: state, category: 'Food', reference: id, currency: currency, grossCents: 1240, supplierId: supplierId);
 
 /// The drawer with the front counter already open on [float].
 Future<DemoTillDrawer> _openedDrawer({int float = 10000, bool seesFinances = false}) async {
@@ -334,6 +338,31 @@ void main() {
         });
       }
 
+      // #4632 -- a purchase is found by its supplier or its reference, an older one too
+      testWidgets('a paid-out finds its purchase by supplier, past the newest thirty', (tester) async {
+        final drawer = _Recording()..canSeeFinances = () => true;
+        await drawer.openSession('ws-1', requestId: 'seed', tillId: 'demo-till-front', floatMinor: 10000);
+        await _open(tester, drawer, size, permissions: {WorkspacePermission.viewFinances}, suppliers: const [
+          Supplier(id: 'sup-dairy', number: 'S1', name: 'Laiterie Morel'),
+          Supplier(id: 'sup-bakery', number: 'S2', name: 'Boulangerie Petit'),
+        ], purchases: [
+          for (var i = 0; i < 35; i++) _bill('BREAD-$i', supplierId: 'sup-bakery'),
+          _bill('MILK-OLD', supplierId: 'sup-dairy'),
+        ]);
+        await _tap(tester, 'drawer-entry-demo-till-front');
+        await _tap(tester, 'drawer-entry-purchase');
+        expect(find.textContaining('MILK-OLD'), findsNothing, reason: 'the newest thirty are listed first');
+        await tester.enterText(find.byKey(const ValueKey('drawer-entry-purchase')), 'morel');
+        await _settle(tester);
+        expect(find.textContaining('Laiterie Morel · MILK-OLD'), findsOneWidget);
+        await tester.tap(find.textContaining('MILK-OLD').last);
+        await _settle(tester);
+        await _type(tester, 'drawer-entry-amount', '12.40');
+        await _tap(tester, 'drawer-entry-reason-expense');
+        await _tap(tester, 'drawer-entry-submit');
+        expect(drawer.last?.purchaseDocumentId, 'MILK-OLD');
+      });
+
       testWidgets('a paid-out names the purchase it paid; a paid-in names none', (tester) async {
         final drawer = _Recording()..canSeeFinances = () => true;
         await drawer.openSession('ws-1', requestId: 'seed', tillId: 'demo-till-front', floatMinor: 10000);
@@ -438,6 +467,18 @@ void main() {
         await _type(tester, 'drawer-banked', '150');
         await _tap(tester, 'drawer-close-submit');
         expect(find.text(_en.tillDrawerBankedAbove), findsWidgets);
+      });
+
+      // #4633 -- an amount that cannot be read says so, never "more than the counted cash"
+      testWidgets('a banked amount that cannot be read is said so under its field', (tester) async {
+        final drawer = await _openedDrawer(seesFinances: true);
+        await _open(tester, drawer, size);
+        await _tap(tester, 'drawer-close-demo-till-front');
+        await _type(tester, 'drawer-counted', '100');
+        await _type(tester, 'drawer-banked', '1..2');
+        await _tap(tester, 'drawer-close-submit');
+        expect(find.text(_en.tillDrawerAmountInvalid), findsWidgets);
+        expect(find.text(_en.tillDrawerBankedAbove), findsNothing);
       });
     });
   }

@@ -1,5 +1,4 @@
 {
-  "tillDrawerTitle": "Cassetto di cassa",
   "tillDrawerNoTills": "Non c'è ancora nessuna cassa. Aggiungere la prima per iniziare a contare un cassetto.",
   "tillDrawerNoTillsPerson": "Nessuna cassa è ancora stata creata. La aggiunge chi gestisce le sedi.",
   "tillDrawerAddTill": "Aggiungere una cassa",
@@ -115,7 +114,6 @@
   "tillDrawerTillNotes": "Banconote e monete di questo cassetto",
   "tillDrawerTillNotesHint": "Il cassetto viene contato con queste. Nessuna disattivata: tutte quelle della valuta.",
   "tillDrawerEntryPurchase": "Pagato per l'acquisto",
-  "tillDrawerEntryPurchaseNone": "Nessun acquisto",
   "tillDrawerEntryPurchaseNotAllowed": "Indicare l'acquisto pagato richiede il diritto di vedere le finanze o di gestire gli acquisti.",
   "tillDrawerEntryPurchaseNoneToName": "Nessun acquisto in questa valuta da indicare.",
   "tillDrawerTillReceipt": "Scontrino dopo una vendita",
@@ -181,5 +179,17 @@
   "tillDrawerReasonsAsk": "Chi configura la cassa aggiunge i motivi.",
   "@tillDrawerReasonsAsk": {
     "description": "#4629 a drawer sheet: who adds the reasons, for whoever does not keep them"
+  },
+  "tillDrawerJournal": "Giornale di cassa",
+  "@tillDrawerJournal": {
+    "description": "#4633 the tills page's button to the till journal (France)"
+  },
+  "tillDrawerTse": "Unità di firma",
+  "@tillDrawerTse": {
+    "description": "#4633 the tills page's button to the TSE, the signature unit (Germany)"
+  },
+  "tillDrawerEntryPurchaseSearch": "Digiti il fornitore o il riferimento.",
+  "@tillDrawerEntryPurchaseSearch": {
+    "description": "#4632 the paid-out purchase field: how a purchase is found"
   }
 }
