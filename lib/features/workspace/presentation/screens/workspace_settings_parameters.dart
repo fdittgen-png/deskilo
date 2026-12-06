@@ -193,7 +193,8 @@ class WorkspaceParameterTiles {
                   ),
                   // 0069 — the legal identity the e-invoice needs lives
                   // on its own screen: the regime decides which fields
-                  // even apply.
+                  // even apply. #4655 — the owner's, as its route and the server ask.
+                  if (ref.watch(myMemberProvider).value?.actsAsOwner ?? false)
                   HelpRow(
                     key: const Key('workspaceSettingsLegalIdentity'),
                     contentPadding: EdgeInsets.zero,

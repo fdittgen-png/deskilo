@@ -20,8 +20,10 @@ import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/form_sheet.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../domain/setting_place.dart';
+import '../../domain/workspace_permission.dart';
 import '../../providers/setting_places_provider.dart';
 import '../../providers/settings_providers.dart';
+import '../screens/roles_screen_labels.dart';
 import '../settings_labels.dart';
 import 'setting_place_sheet.dart';
 import 'setting_value_field.dart';
@@ -39,6 +41,7 @@ class SettingsEditor extends ConsumerWidget {
     this.canEdit = false,
     this.keyPrefix,
     this.excludeKeyPrefix,
+    this.held,
   });
 
   final SettingScope scope;
@@ -52,6 +55,19 @@ class SettingsEditor extends ConsumerWidget {
   /// Not the settings whose key starts with it: they are kept on a page of their
   /// own, and a note here says where (#4299).
   final String? excludeKeyPrefix;
+
+  /// #4655 -- the rights the person holds: when given, a setting is offered to edit only to who holds its own
+  /// right (as the server asks), and one the person may not change says which right changes it.
+  final Set<WorkspacePermission>? held;
+
+  /// The right [d] names, or null when it names none this version knows (the server decides alone).
+  static WorkspacePermission? _right(SettingDefinition d) =>
+      WorkspacePermission.values.where((p) => p.wireName == d.editPermission).firstOrNull;
+
+  bool _holds(SettingDefinition d) {
+    final right = _right(d);
+    return held == null || right == null || held!.contains(right);
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -97,7 +113,8 @@ class SettingsEditor extends ConsumerWidget {
                 definition: d,
                 set: set,
                 workspaceId: workspaceId,
-                canEdit: canEdit && !offline && d.editable,
+                canEdit: canEdit && !offline && d.editable && _holds(d),
+                withheldBy: d.editable && !_holds(d) ? _right(d) : null,
               ),
             ],
             if (keptElsewhere) ...[
@@ -125,7 +142,11 @@ class _SettingTile extends ConsumerWidget {
     required this.set,
     required this.workspaceId,
     required this.canEdit,
+    this.withheldBy,
   });
+
+  /// The right that changes this setting, when the person does not hold it.
+  final WorkspacePermission? withheldBy;
 
   final SettingDefinition definition;
   final SettingsSet set;
@@ -145,6 +166,7 @@ class _SettingTile extends ConsumerWidget {
       ?settingRangeLabel(l10n, d),
       if (d.floor != null) l10n.settingFloorNote('${d.floor}', unit),
       settingOriginLabel(l10n, set.originOf(d.key)),
+      if (withheldBy != null) l10n.settingEditWithheld(permissionLabel(l10n, withheldBy!)),
       if (!d.editable) l10n.labelWithValue(l10n.settingGuardrail, d.note.isEmpty ? l10n.settingGuardrailFallback : d.note),
     ];
     final theme = Theme.of(context);

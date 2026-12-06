@@ -57183,6 +57183,12 @@ abstract class AppLocalizations {
   /// **'Change'**
   String get settingEdit;
 
+  /// #4655 settings: a setting the person may not change says which right changes it.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed by whoever holds the right: {right}'**
+  String settingEditWithheld(String right);
+
   /// #2484 settings: Security floor.
   ///
   /// In en, this message translates to:

@@ -68,11 +68,12 @@ const Map<String, Set<WorkspacePermission>> routePermissions = {
   // #4361 — the item groups read like the stock; changing one is for who manages it (the server asks the same).
   '/stock/groups': {_P.viewStock, _P.manageStock},
   // #4299 — the item registry and the places read like the stock; its settings
-  // are for who manages the stock or the configuration.
+  // are for who manages the stock or the configuration, and (#4655) for who
+  // changes the stock rules, which ask the workspace settings right.
   '/stock/items': {_P.viewStock, _P.manageStock},
   '/stock/items/:itemId': {_P.viewStock, _P.manageStock},
   '/stock/places': {_P.viewStock, _P.manageStock},
-  '/stock/settings': {_P.manageStock, _P.manageConfiguration},
+  '/stock/settings': {_P.manageStock, _P.manageConfiguration, _P.workspaceSettings},
   '/money/customers': {_P.manageBillingCustomers, _P.issueInvoices, _P.viewFinances},
   // #4166 — the quotes read under the right to issue or the finances; the server decides who acts.
   '/money/quotes': {_P.issueInvoices, _P.viewFinances},
@@ -143,6 +144,7 @@ const Map<String, Set<WorkspacePermission>> routePermissions = {
     _P.viewFinances, _P.managePurchases, _P.manageBillingCustomers, _P.manageSites, _P.configureTill,
   },
   '/settings/public-page': {_P.workspaceSettings},
+  // #4655 — and the owner only: the route's bypass, as the server's column guard on workspaces asks.
   '/legal-identity': {_P.workspaceSettings},
   '/settings/sites': {_P.manageSites},
   '/settings/retention-policies': {_P.workspaceSettings}, // #4534

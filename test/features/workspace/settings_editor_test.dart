@@ -11,9 +11,12 @@ import 'package:deskilo/core/instance/settings_bundle_asset.dart';
 import 'package:deskilo/core/settings/settings.dart';
 import 'package:deskilo/features/auth/providers/auth_providers.dart';
 import 'package:deskilo/features/money/domain/dunning.dart';
+import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
+import 'package:deskilo/features/workspace/presentation/screens/roles_screen_labels.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/settings_editor.dart';
 import 'package:deskilo/features/workspace/providers/settings_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
+import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -64,6 +67,7 @@ final _mode = SettingDefinition(
 Future<FakeSettingsRepository> _pump(
   WidgetTester tester, {
   bool canEdit = true,
+  Set<WorkspacePermission>? held,
   List<SettingDefinition>? defs,
   Object? failWith,
 }) async {
@@ -87,6 +91,7 @@ Future<FakeSettingsRepository> _pump(
             scope: SettingScope.workspace,
             workspaceId: 'ws-1',
             canEdit: canEdit,
+            held: held,
           ),
         ),
       ),
@@ -176,6 +181,27 @@ void main() {
     await _pump(tester, canEdit: false);
     expect(find.text('Now: 14 days'), findsOneWidget);
     expect(find.byKey(const ValueKey('setting-edit-dunning.first_after_days')), findsNothing);
+  });
+
+  // #4655 -- each setting is offered to who holds its own right, as the server asks; the others say which right.
+  testWidgets('a setting another right changes says which, and its own right is offered', (tester) async {
+    final counted = SettingDefinition(
+      key: 'stock.expiry_horizon_days',
+      type: SettingType.integer,
+      defaultValue: 30,
+      min: 1,
+      max: 365,
+      unit: 'days',
+      group: 'business',
+      scopes: {SettingScope.workspace},
+      editPermission: 'manageStock',
+    );
+    await _pump(tester, held: {WorkspacePermission.manageStock}, defs: [_days, counted]);
+    expect(find.byKey(const ValueKey('setting-edit-stock.expiry_horizon_days')), findsOneWidget);
+    expect(find.byKey(const ValueKey('setting-edit-dunning.first_after_days')), findsNothing);
+    final right = permissionLabel(AppLocalizationsEn(), WorkspacePermission.workspaceSettings);
+    expect(find.textContaining('Changed by whoever holds the right: $right'), findsOneWidget,
+        reason: 'the withheld edit says why');
   });
 
   testWidgets('with the server away the bundled defaults show and nothing can be changed',

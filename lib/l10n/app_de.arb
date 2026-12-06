@@ -21431,6 +21431,15 @@
   "@settingEdit": {
     "description": "#2484 settings: Edit button."
   },
+  "settingEditWithheld": "Geändert von wem das Recht hat: {right}",
+  "@settingEditWithheld": {
+    "description": "#4655 settings: a setting the person may not change says which right changes it.",
+    "placeholders": {
+      "right": {
+        "type": "String"
+      }
+    }
+  },
   "settingFloorNote": "Sicherheitsuntergrenze: nie unter {floor} {unit}.",
   "@settingFloorNote": {
     "description": "#2484 settings: Security floor.",

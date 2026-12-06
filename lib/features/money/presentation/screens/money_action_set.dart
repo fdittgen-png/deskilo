@@ -411,7 +411,8 @@ class MoneyActionSet {
       if (data.invoicingOn && has(['viewFinances', 'issueInvoices']))
         door('accounting-hub-export', Icons.file_download_outlined,
             l10n.invoiceAccountingExport, '/invoice-register'),
-      if (data.invoicingOn && has(['workspaceSettings']))
+      // #4655 — the legal identity is the owner's (its route and the server's column guard).
+      if (data.invoicingOn && (data.member?.actsAsOwner ?? false))
         door('accounting-hub-identity', Icons.badge_outlined,
             l10n.legalIdentityTitle, '/legal-identity'),
       ...AccountingJournalsDoor.of(

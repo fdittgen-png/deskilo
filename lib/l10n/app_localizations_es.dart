@@ -36184,6 +36184,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get settingEdit => 'Cambiar';
 
   @override
+  String settingEditWithheld(String right) {
+    return 'Lo cambia quien tiene el derecho: $right';
+  }
+
+  @override
   String settingFloorNote(String floor, String unit) {
     return 'Mínimo de seguridad: nunca por debajo de $floor $unit.';
   }

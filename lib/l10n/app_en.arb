@@ -46868,6 +46868,15 @@
   "@settingEdit": {
     "description": "#2484 settings: Edit button."
   },
+  "settingEditWithheld": "Changed by whoever holds the right: {right}",
+  "@settingEditWithheld": {
+    "description": "#4655 settings: a setting the person may not change says which right changes it.",
+    "placeholders": {
+      "right": {
+        "type": "String"
+      }
+    }
+  },
   "settingFloorNote": "Security floor: never below {floor} {unit}.",
   "@settingFloorNote": {
     "description": "#2484 settings: Security floor.",
