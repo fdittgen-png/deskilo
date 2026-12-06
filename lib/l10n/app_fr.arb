@@ -21209,6 +21209,7 @@
   "sessionPlannerConflictTitle": "Le brouillon n'a pas été publié",
   "sessionPlannerCopied": "{count, plural, one{{count} cours copié dans le brouillon} other{{count} cours copiés dans le brouillon}}",
   "sessionPlannerCopyWeek": "Copier la semaine dernière",
+  "sessionPlannerDayEmpty": "Aucun cours ce jour-là.",
   "sessionPlannerDiscard": "Abandonner le brouillon",
   "sessionPlannerDraftCount": "{count, plural, one{{count} modification à publier} other{{count} modifications à publier}}",
   "sessionPlannerDraftEmpty": "Rien de prévu pour l’instant. Cliquez sur un créneau libre, déplacez un cours ou appuyez sur N.",
@@ -27035,8 +27036,16 @@
   },
   "tillDrawerTillName": "Nom de la caisse",
   "tillDrawerTillNewTitle": "Nouvelle caisse",
+  "tillDrawerTillNoSite": "Aucun site",
+  "@tillDrawerTillNoSite": {
+    "description": "#4631 the till sheet: the site choice of a till at no site"
+  },
   "tillDrawerTillNotes": "Billets et pièces de ce tiroir",
   "tillDrawerTillNotesHint": "Le tiroir est compté avec ceux-ci. Aucun désactivé : tous ceux de la devise.",
+  "tillDrawerTillNotesKeepOne": "Un tiroir garde au moins un billet ou une pièce.",
+  "@tillDrawerTillNotesKeepOne": {
+    "description": "#4631 the till sheet: said when the last note or coin is switched off"
+  },
   "tillDrawerTillReceipt": "Ticket après une vente",
   "@tillDrawerTillReceipt": {
     "description": "#4366 the till sheet: what the till offers of the receipt once a sale is made"

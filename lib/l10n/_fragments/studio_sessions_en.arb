@@ -984,5 +984,9 @@
         "type": "String"
       }
     }
+  },
+  "sessionPlannerDayEmpty": "No class this day.",
+  "@sessionPlannerDayEmpty": {
+    "description": "#3636 the planner on a phone: a day without classes"
   }
 }

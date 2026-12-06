@@ -166,5 +166,13 @@
   "tillDrawerTillDrawerHint": "Un seul choix par caisse : une imprimante et un terminal n'ouvrent jamais le même tiroir.",
   "@tillDrawerTillDrawerHint": {
     "description": "#4368 the till sheet: what opens the till's cash drawer"
+  },
+  "tillDrawerTillNoSite": "Aucun site",
+  "@tillDrawerTillNoSite": {
+    "description": "#4631 the till sheet: the site choice of a till at no site"
+  },
+  "tillDrawerTillNotesKeepOne": "Un tiroir garde au moins un billet ou une pièce.",
+  "@tillDrawerTillNotesKeepOne": {
+    "description": "#4631 the till sheet: said when the last note or coin is switched off"
   }
 }

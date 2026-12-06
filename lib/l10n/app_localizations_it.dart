@@ -35589,6 +35589,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get sessionPlannerCopyWeek => 'Copia la settimana scorsa';
 
   @override
+  String get sessionPlannerDayEmpty => 'Nessuna lezione in questo giorno.';
+
+  @override
   String get sessionPlannerDiscard => 'Scarta la bozza';
 
   @override
@@ -46181,11 +46184,18 @@ class AppLocalizationsIt extends AppLocalizations {
   String get tillDrawerTillNewTitle => 'Nuova cassa';
 
   @override
+  String get tillDrawerTillNoSite => 'Nessuna sede';
+
+  @override
   String get tillDrawerTillNotes => 'Banconote e monete di questo cassetto';
 
   @override
   String get tillDrawerTillNotesHint =>
       'Il cassetto viene contato con queste. Nessuna disattivata: tutte quelle della valuta.';
+
+  @override
+  String get tillDrawerTillNotesKeepOne =>
+      'Un cassetto conserva almeno una banconota o una moneta.';
 
   @override
   String get tillDrawerTillReceipt => 'Scontrino dopo una vendita';

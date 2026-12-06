@@ -35698,6 +35698,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sessionPlannerCopyWeek => 'Copier la semaine dernière';
 
   @override
+  String get sessionPlannerDayEmpty => 'Aucun cours ce jour-là.';
+
+  @override
   String get sessionPlannerDiscard => 'Abandonner le brouillon';
 
   @override
@@ -46321,11 +46324,18 @@ class AppLocalizationsFr extends AppLocalizations {
   String get tillDrawerTillNewTitle => 'Nouvelle caisse';
 
   @override
+  String get tillDrawerTillNoSite => 'Aucun site';
+
+  @override
   String get tillDrawerTillNotes => 'Billets et pièces de ce tiroir';
 
   @override
   String get tillDrawerTillNotesHint =>
       'Le tiroir est compté avec ceux-ci. Aucun désactivé : tous ceux de la devise.';
+
+  @override
+  String get tillDrawerTillNotesKeepOne =>
+      'Un tiroir garde au moins un billet ou une pièce.';
 
   @override
   String get tillDrawerTillReceipt => 'Ticket après une vente';

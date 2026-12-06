@@ -35282,6 +35282,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionPlannerCopyWeek => 'Copy last week';
 
   @override
+  String get sessionPlannerDayEmpty => 'No class this day.';
+
+  @override
   String get sessionPlannerDiscard => 'Discard the draft';
 
   @override
@@ -45755,11 +45758,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tillDrawerTillNewTitle => 'New till';
 
   @override
+  String get tillDrawerTillNoSite => 'No site';
+
+  @override
   String get tillDrawerTillNotes => 'Notes and coins in this drawer';
 
   @override
   String get tillDrawerTillNotesHint =>
       'The drawer is counted in these. None switched off: all of the currency\'s.';
+
+  @override
+  String get tillDrawerTillNotesKeepOne =>
+      'A drawer keeps at least one note or coin.';
 
   @override
   String get tillDrawerTillReceipt => 'Receipt after a sale';

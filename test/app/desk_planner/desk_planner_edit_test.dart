@@ -43,7 +43,7 @@ Future<void> _settle(WidgetTester tester) async {
 }
 
 Future<void> _open(WidgetTester tester) async {
-  await pumpDeskCalendar(tester, size: const Size(1600, 1100), query: '?board=sessions&day=${_iso(_monday())}');
+  await pumpDeskCalendar(tester, size: const Size(1440, 1000), query: '?board=sessions&day=${_iso(_monday())}');
   await _settle(tester);
   expect(_block(_tuesday, _tue()), findsOneWidget);
 }

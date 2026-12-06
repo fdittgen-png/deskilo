@@ -1,5 +1,4 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/data/paged_fetch.dart';
@@ -42,7 +41,7 @@ class SupabaseTillDrawer implements TillDrawerPort {
 
   @override
   Future<DrawerTill> saveTill(String workspaceId, {required String requestId, required DrawerTillEdit till}) async =>
-      DrawerTill.saved(await _call('counter_till_save_v2', {
+      DrawerTill.saved(await _call('counter_till_save_v3', {
         'p_workspace_id': workspaceId,
         'p_request_id': requestId,
         'p_till_id': till.tillId,
@@ -50,26 +49,13 @@ class SupabaseTillDrawer implements TillDrawerPort {
         'p_site_id': till.siteId,
         'p_active': till.active,
         'p_selling_place_id': till.sellingPlaceId,
+        // #4631 -- a setting left out stays as it is; one sent as null goes back to the device
+        'p_settings': {
+          'denominations': ?till.settings.denominations,
+          if (till.settings.receiptOffer case final r?) 'receipt_offer': r.to?.name,
+          if (till.settings.drawerTransport case final t?) 'drawer_transport': t.to?.name,
+        },
       }));
-
-  @override
-  Future<List<int>?> setTillDenominations(String workspaceId, {required String tillId, required List<int> values}) async {
-    final answer = await _call('counter_till_denominations_set_v1', {'p_workspace_id': workspaceId, 'p_till_id': tillId, 'p_values': values});
-    final picked = answer is Map ? answer['denominations'] : null;
-    return picked is List ? [for (final v in picked) int.parse('$v')] : null;
-  }
-
-  @override
-  Future<TillReceiptOffer?> setTillReceiptOffer(String workspaceId, {required String tillId, required TillReceiptOffer? offer}) async {
-    final answer = await _call('counter_till_receipt_offer_set_v1', {'p_workspace_id': workspaceId, 'p_till_id': tillId, 'p_offer': offer?.name});
-    return TillReceiptOffer.of(answer is Map ? answer['receipt_offer'] as String? : null);
-  }
-
-  @override
-  Future<TillDrawerTransport?> setTillDrawerTransport(String workspaceId, {required String tillId, required TillDrawerTransport? transport}) async {
-    final answer = await _call('counter_till_drawer_transport_set_v1', {'p_workspace_id': workspaceId, 'p_till_id': tillId, 'p_transport': transport?.name});
-    return TillDrawerTransport.of(JsonReader.orEmpty(answer, context: 'counter_till_drawer_transport_set_v1').stringOrNull('drawer_transport'));
-  }
 
   @override
   Future<TillSellingPlaces> sellingPlaces(String workspaceId) async =>

@@ -21209,6 +21209,7 @@
   "sessionPlannerConflictTitle": "Der Entwurf wurde nicht veröffentlicht",
   "sessionPlannerCopied": "{count, plural, one{{count} Kurs in den Entwurf kopiert} other{{count} Kurse in den Entwurf kopiert}}",
   "sessionPlannerCopyWeek": "Letzte Woche kopieren",
+  "sessionPlannerDayEmpty": "An diesem Tag kein Kurs.",
   "sessionPlannerDiscard": "Entwurf verwerfen",
   "sessionPlannerDraftCount": "{count, plural, one{{count} Änderung zu veröffentlichen} other{{count} Änderungen zu veröffentlichen}}",
   "sessionPlannerDraftEmpty": "Noch nichts geplant. Klicken Sie auf eine freie Zeit, ziehen Sie einen Kurs oder drücken Sie N.",
@@ -27035,8 +27036,16 @@
   },
   "tillDrawerTillName": "Name der Kasse",
   "tillDrawerTillNewTitle": "Neue Kasse",
+  "tillDrawerTillNoSite": "Kein Standort",
+  "@tillDrawerTillNoSite": {
+    "description": "#4631 the till sheet: the site choice of a till at no site"
+  },
   "tillDrawerTillNotes": "Scheine und Münzen dieser Kasse",
   "tillDrawerTillNotesHint": "Die Kasse wird mit diesen gezählt. Keiner abgeschaltet: alle der Währung.",
+  "tillDrawerTillNotesKeepOne": "Eine Kasse behält mindestens einen Schein oder eine Münze.",
+  "@tillDrawerTillNotesKeepOne": {
+    "description": "#4631 the till sheet: said when the last note or coin is switched off"
+  },
   "tillDrawerTillReceipt": "Beleg nach einem Verkauf",
   "@tillDrawerTillReceipt": {
     "description": "#4366 the till sheet: what the till offers of the receipt once a sale is made"

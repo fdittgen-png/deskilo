@@ -166,5 +166,13 @@
   "tillDrawerTillDrawerHint": "Eine Wahl je Kasse, damit Drucker und Terminal nie dieselbe Lade öffnen.",
   "@tillDrawerTillDrawerHint": {
     "description": "#4368 the till sheet: what opens the till's cash drawer"
+  },
+  "tillDrawerTillNoSite": "Kein Standort",
+  "@tillDrawerTillNoSite": {
+    "description": "#4631 the till sheet: the site choice of a till at no site"
+  },
+  "tillDrawerTillNotesKeepOne": "Eine Kasse behält mindestens einen Schein oder eine Münze.",
+  "@tillDrawerTillNotesKeepOne": {
+    "description": "#4631 the till sheet: said when the last note or coin is switched off"
   }
 }
