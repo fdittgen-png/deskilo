@@ -148,5 +148,17 @@
   "billingPackageDaysInvalid": "Un numero intero di giorni, almeno 1.",
   "@billingPackageDaysInvalid": {
     "description": "#4650 billing: billingPackageDaysInvalid"
+  },
+  "billingPackageEdit": "Correggere il pacchetto",
+  "@billingPackageEdit": {
+    "description": "#4650 billing: billingPackageEdit"
+  },
+  "billingPackageEditNote": "Un pacchetto già acquistato mantiene il nome, i giorni e il prezzo a cui è stato acquistato.",
+  "@billingPackageEditNote": {
+    "description": "#4650 billing: billingPackageEditNote"
+  },
+  "billingShowSwitchedOff": "Mostrare quelli disattivati",
+  "@billingShowSwitchedOff": {
+    "description": "#4650 billing: billingShowSwitchedOff"
   }
 }

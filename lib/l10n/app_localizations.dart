@@ -8879,6 +8879,18 @@ abstract class AppLocalizations {
   /// **'A whole number of days, at least 1.'**
   String get billingPackageDaysInvalid;
 
+  /// #4650 billing: billingPackageEdit
+  ///
+  /// In en, this message translates to:
+  /// **'Correct the package'**
+  String get billingPackageEdit;
+
+  /// #4650 billing: billingPackageEditNote
+  ///
+  /// In en, this message translates to:
+  /// **'A package already bought keeps the name, the days and the price it was bought at.'**
+  String get billingPackageEditNote;
+
   /// Label of the new-package name field
   ///
   /// In en, this message translates to:
@@ -8938,6 +8950,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Saved.'**
   String get billingSaved;
+
+  /// #4650 billing: billingShowSwitchedOff
+  ///
+  /// In en, this message translates to:
+  /// **'Show the switched-off ones'**
+  String get billingShowSwitchedOff;
 
   /// Shown as a title in billing rules dialog (money).
   ///

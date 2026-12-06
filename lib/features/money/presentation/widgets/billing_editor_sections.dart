@@ -174,7 +174,11 @@ class BillingPackageTile extends StatelessWidget {
     required this.chargesVat,
     required this.rates,
     required this.onToggle,
+    this.onEdit,
   });
+
+  /// #4650 -- opens the package's correction.
+  final VoidCallback? onEdit;
 
   final Package package;
   final String currencyCode;
@@ -198,6 +202,7 @@ class BillingPackageTile extends StatelessWidget {
     return MergeSemantics(child: ListTile(
       key: ValueKey('package-${package.id}'),
       contentPadding: EdgeInsets.zero,
+      onTap: onEdit,
       title: Text(package.name),
       subtitle: Text(vatLabel == null ? summary : '$summary · $vatLabel'),
       trailing: Switch(

@@ -24,6 +24,7 @@ import '../../domain/subscription_levels.dart';
 import '../../providers/money_providers.dart';
 import '../widgets/billing_band_row.dart';
 import '../widgets/billing_editor_sections.dart';
+import '../widgets/billing_package_sheet.dart';
 import '../widgets/carnets_editor.dart';
 import '../widgets/vat_rate_field.dart';
 
@@ -112,6 +113,7 @@ class _BillingEditorState extends ConsumerState<_BillingEditor> {
   String? _levelError;
   Map<String, String> _pkgErrors = const {};
   bool _pkgBusy = false;
+  bool _showOffPackages = false;
 
   /// Unsaved tariff-rate pick (#542); null = show the stored one.
   String? _tariffVatRateDraft;
@@ -380,6 +382,23 @@ class _BillingEditorState extends ConsumerState<_BillingEditor> {
     _showSaved();
   }
 
+  /// #4650 -- corrects [package]: a purchase already made keeps its own name, days and amount.
+  Future<void> _editPackage(Package package, String currencySymbol) async {
+    final saved = await showPackageEditSheet(
+      context,
+      package: package,
+      currencySymbol: currencySymbol,
+      save: ({required name, required days, required priceCents}) => ref
+          .read(commercialTermsProvider)
+          .updatePackage(package.id, name: name, days: days, priceCents: priceCents),
+    );
+    if (!saved || !mounted) return;
+    ref
+      ..invalidate(allPackagesProvider)
+      ..invalidate(packagesProvider);
+    _showSaved();
+  }
+
   Future<void> _togglePackage(Package package) async {
     if (!await _run(
       'package toggle failed',
@@ -524,14 +543,25 @@ class _BillingEditorState extends ConsumerState<_BillingEditor> {
           style: Theme.of(context).textTheme.bodySmall,
         ),
         const SizedBox(height: AppSpacing.sm),
+        // #4650 -- the switched-off packages only when asked for
         for (final package in widget.packages)
-          // #537 — currency + the pack's own VAT rate on the row.
-          BillingPackageTile(
-            package: package,
-            currencyCode: workspace?.currencyCode ?? '',
-            chargesVat: chargesVat,
-            rates: rates,
-            onToggle: () => _togglePackage(package),
+          if (package.active || _showOffPackages)
+            // #537 — currency + the pack's own VAT rate on the row.
+            BillingPackageTile(
+              package: package,
+              currencyCode: workspace?.currencyCode ?? '',
+              chargesVat: chargesVat,
+              rates: rates,
+              onToggle: () => _togglePackage(package),
+              onEdit: () => _editPackage(package, currencySymbol),
+            ),
+        if (widget.packages.any((p) => !p.active))
+          SwitchListTile(
+            key: const ValueKey('billing-packages-show-off'),
+            contentPadding: EdgeInsets.zero,
+            title: Text(l10n.billingShowSwitchedOff),
+            value: _showOffPackages,
+            onChanged: (v) => setState(() => _showOffPackages = v),
           ),
         const SizedBox(height: AppSpacing.sm),
         BillingSectionHeader(

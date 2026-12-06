@@ -5632,6 +5632,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get billingPackageDaysInvalid => 'A whole number of days, at least 1.';
 
   @override
+  String get billingPackageEdit => 'Correct the package';
+
+  @override
+  String get billingPackageEditNote =>
+      'A package already bought keeps the name, the days and the price it was bought at.';
+
+  @override
   String get billingPackageName => 'Name';
 
   @override
@@ -5672,6 +5679,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get billingSaved => 'Saved.';
+
+  @override
+  String get billingShowSwitchedOff => 'Show the switched-off ones';
 
   @override
   String get billingSubscriptionAuto => 'Issue automatically';

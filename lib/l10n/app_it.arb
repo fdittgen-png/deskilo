@@ -3174,6 +3174,14 @@
   "@billingPackageDaysInvalid": {
     "description": "#4650 billing: billingPackageDaysInvalid"
   },
+  "billingPackageEdit": "Correggere il pacchetto",
+  "@billingPackageEdit": {
+    "description": "#4650 billing: billingPackageEdit"
+  },
+  "billingPackageEditNote": "Un pacchetto già acquistato mantiene il nome, i giorni e il prezzo a cui è stato acquistato.",
+  "@billingPackageEditNote": {
+    "description": "#4650 billing: billingPackageEditNote"
+  },
   "billingPackageName": "Nome",
   "billingPackageSummary": "{days, plural, one{{days} giorno · {price}} other{{days} giorni · {price}}}",
   "billingPackages": "Pacchetti di giorni",
@@ -3192,6 +3200,10 @@
   "billingRulesSubtitle": "Quando escono le fatture di abbonamento e di fine mese",
   "billingRulesTitle": "Calendario di fatturazione",
   "billingSaved": "Salvato.",
+  "billingShowSwitchedOff": "Mostrare quelli disattivati",
+  "@billingShowSwitchedOff": {
+    "description": "#4650 billing: billingShowSwitchedOff"
+  },
   "billingSubscriptionAuto": "Emetti automaticamente",
   "billingSubscriptionOff": "Attivi «Fatture di abbonamento» in Funzionalità per usarlo.",
   "billingSubscriptionSection": "Abbonamento, in anticipo",

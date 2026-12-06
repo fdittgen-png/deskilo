@@ -7404,6 +7404,14 @@
   "@billingPackageDaysInvalid": {
     "description": "#4650 billing: billingPackageDaysInvalid"
   },
+  "billingPackageEdit": "Correct the package",
+  "@billingPackageEdit": {
+    "description": "#4650 billing: billingPackageEdit"
+  },
+  "billingPackageEditNote": "A package already bought keeps the name, the days and the price it was bought at.",
+  "@billingPackageEditNote": {
+    "description": "#4650 billing: billingPackageEditNote"
+  },
   "billingPackageName": "Name",
   "@billingPackageName": {
     "description": "Label of the new-package name field"
@@ -7456,6 +7464,10 @@
   "billingSaved": "Saved.",
   "@billingSaved": {
     "description": "Snackbar after a successful billing save"
+  },
+  "billingShowSwitchedOff": "Show the switched-off ones",
+  "@billingShowSwitchedOff": {
+    "description": "#4650 billing: billingShowSwitchedOff"
   },
   "billingSubscriptionAuto": "Issue automatically",
   "@billingSubscriptionAuto": {

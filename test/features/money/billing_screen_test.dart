@@ -347,6 +347,29 @@ void main() {
     expect(find.text('A percentage from 1 to 100.'), findsOneWidget);
   });
 
+  // #4650 -- a package is corrected; a purchase keeps what it was bought at
+  testWidgets('a package is corrected in its sheet', (tester) async {
+    final money = await pumpBilling(tester);
+    await tester.tap(find.text('5-day pack'));
+    await _settle(tester);
+    await tester.enterText(find.byKey(const ValueKey('billing-package-edit-name')), '6-day pack');
+    await tester.enterText(find.byKey(const ValueKey('billing-package-edit-days')), '6');
+    await tester.tap(find.byKey(const ValueKey('billing-package-edit-save')));
+    await _settle(tester);
+    expect([money.packages.single.name, money.packages.single.days], ['6-day pack', 6]);
+    expect(find.text('6-day pack'), findsOneWidget);
+  });
+
+  testWidgets('a switched-off package is shown only when asked for', (tester) async {
+    await pumpBilling(tester);
+    await tester.tap(find.byKey(const ValueKey('billing-switch-package-5')));
+    await _settle(tester);
+    expect(find.text('5-day pack'), findsNothing, reason: 'switched off, it leaves the list');
+    await tester.tap(find.byKey(const ValueKey('billing-packages-show-off')));
+    await _settle(tester);
+    expect(find.text('5-day pack'), findsOneWidget);
+  });
+
   testWidgets('toggling a package off deactivates it (0042)', (tester) async {
     final money = await pumpBilling(tester);
 

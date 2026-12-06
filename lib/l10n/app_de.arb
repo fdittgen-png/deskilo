@@ -3174,6 +3174,14 @@
   "@billingPackageDaysInvalid": {
     "description": "#4650 billing: billingPackageDaysInvalid"
   },
+  "billingPackageEdit": "Paket korrigieren",
+  "@billingPackageEdit": {
+    "description": "#4650 billing: billingPackageEdit"
+  },
+  "billingPackageEditNote": "Ein bereits gekauftes Paket behält den Namen, die Tage und den Preis, zu denen es gekauft wurde.",
+  "@billingPackageEditNote": {
+    "description": "#4650 billing: billingPackageEditNote"
+  },
   "billingPackageName": "Name",
   "billingPackageSummary": "{days, plural, one{{days} Tag · {price}} other{{days} Tage · {price}}}",
   "billingPackages": "Tagespakete",
@@ -3192,6 +3200,10 @@
   "billingRulesSubtitle": "Wann Abo- und Monatsabschluss-Rechnungen rausgehen",
   "billingRulesTitle": "Rechnungsplan",
   "billingSaved": "Gespeichert.",
+  "billingShowSwitchedOff": "Abgeschaltete anzeigen",
+  "@billingShowSwitchedOff": {
+    "description": "#4650 billing: billingShowSwitchedOff"
+  },
   "billingSubscriptionAuto": "Automatisch erstellen",
   "billingSubscriptionOff": "Schalten Sie „Abo-Rechnungen“ unter Funktionen ein, um das zu nutzen.",
   "billingSubscriptionSection": "Abo, im Voraus",

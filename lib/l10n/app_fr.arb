@@ -3174,6 +3174,14 @@
   "@billingPackageDaysInvalid": {
     "description": "#4650 billing: billingPackageDaysInvalid"
   },
+  "billingPackageEdit": "Corriger le forfait",
+  "@billingPackageEdit": {
+    "description": "#4650 billing: billingPackageEdit"
+  },
+  "billingPackageEditNote": "Un forfait déjà acheté garde le nom, les jours et le prix auxquels il a été acheté.",
+  "@billingPackageEditNote": {
+    "description": "#4650 billing: billingPackageEditNote"
+  },
   "billingPackageName": "Nom",
   "billingPackageSummary": "{days, plural, one{{days} jour · {price}} other{{days} jours · {price}}}",
   "billingPackages": "Forfaits de jours",
@@ -3192,6 +3200,10 @@
   "billingRulesSubtitle": "Quand partent les factures d’abonnement et de fin de mois",
   "billingRulesTitle": "Calendrier de facturation",
   "billingSaved": "Enregistré.",
+  "billingShowSwitchedOff": "Afficher ceux qui sont désactivés",
+  "@billingShowSwitchedOff": {
+    "description": "#4650 billing: billingShowSwitchedOff"
+  },
   "billingSubscriptionAuto": "Émettre automatiquement",
   "billingSubscriptionOff": "Activez « Factures d’abonnement » dans Fonctionnalités pour l’utiliser.",
   "billingSubscriptionSection": "Abonnement, à l’avance",

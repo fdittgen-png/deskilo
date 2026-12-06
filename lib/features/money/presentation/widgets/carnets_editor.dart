@@ -33,6 +33,7 @@ class _CarnetsEditorState extends ConsumerState<CarnetsEditor> {
   /// #4650 -- what is wrong, by field (`name`, `halfDays`, `price`, `validity`), and whether a carnet is being added.
   Map<String, String> _errors = const {};
   bool _busy = false;
+  bool _showOff = false;
 
   @override
   void dispose() {
@@ -106,7 +107,9 @@ class _CarnetsEditorState extends ConsumerState<CarnetsEditor> {
             padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
             child: Text(l10n.carnetsEmpty),
           ),
+        // #4650 -- the switched-off carnets only when asked for
         for (final p in products)
+          if (p.active || _showOff)
           SwitchListTile(
             key: ValueKey('carnet-${p.id}'),
             contentPadding: EdgeInsets.zero,
@@ -121,6 +124,14 @@ class _CarnetsEditorState extends ConsumerState<CarnetsEditor> {
               errorText: l10n.workspaceGenericError,
               action: () => setCarnetActive(ref, p.id, active: on),
             ),
+          ),
+        if (products.any((p) => !p.active))
+          SwitchListTile(
+            key: const ValueKey('carnets-show-off'),
+            contentPadding: EdgeInsets.zero,
+            title: Text(l10n.billingShowSwitchedOff),
+            value: _showOff,
+            onChanged: (v) => setState(() => _showOff = v),
           ),
         AppTextField(
           key: const ValueKey('carnet-name'),

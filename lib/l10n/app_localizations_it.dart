@@ -5667,6 +5667,13 @@ class AppLocalizationsIt extends AppLocalizations {
       'Un numero intero di giorni, almeno 1.';
 
   @override
+  String get billingPackageEdit => 'Correggere il pacchetto';
+
+  @override
+  String get billingPackageEditNote =>
+      'Un pacchetto già acquistato mantiene il nome, i giorni e il prezzo a cui è stato acquistato.';
+
+  @override
   String get billingPackageName => 'Nome';
 
   @override
@@ -5707,6 +5714,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get billingSaved => 'Salvato.';
+
+  @override
+  String get billingShowSwitchedOff => 'Mostrare quelli disattivati';
 
   @override
   String get billingSubscriptionAuto => 'Emetti automaticamente';

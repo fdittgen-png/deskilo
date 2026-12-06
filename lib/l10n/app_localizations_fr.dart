@@ -5690,6 +5690,13 @@ class AppLocalizationsFr extends AppLocalizations {
       'Un nombre entier de jours, au moins 1.';
 
   @override
+  String get billingPackageEdit => 'Corriger le forfait';
+
+  @override
+  String get billingPackageEditNote =>
+      'Un forfait déjà acheté garde le nom, les jours et le prix auxquels il a été acheté.';
+
+  @override
   String get billingPackageName => 'Nom';
 
   @override
@@ -5730,6 +5737,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get billingSaved => 'Enregistré.';
+
+  @override
+  String get billingShowSwitchedOff => 'Afficher ceux qui sont désactivés';
 
   @override
   String get billingSubscriptionAuto => 'Émettre automatiquement';
