@@ -10,6 +10,7 @@ import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/ids/request_id.dart' show SameIntent;
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
@@ -147,7 +148,7 @@ class _EntryForm {
           return reasonError == null
               ? const SizedBox.shrink()
               : Padding(
-                  padding: const EdgeInsets.only(top: 8),
+                  padding: const EdgeInsets.only(top: AppSpacing.sm),
                   child: Text(reasonError, key: const ValueKey('drawer-entry-reason-error'), style: TextStyle(color: Theme.of(c).colorScheme.error)),
                 );
         },

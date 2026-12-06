@@ -10,12 +10,14 @@
 // it is a page of its own.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/failure/app_failure.dart';
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/page_measures.dart';
 import '../../../../core/ui/app_snack.dart';
@@ -27,6 +29,7 @@ import '../../domain/service_fulfilment.dart';
 import '../../providers/billing_customer_providers.dart';
 import '../../providers/service_fulfilment_providers.dart';
 import '../engagements/engagement_text.dart';
+import '../invoicing/invoicing_customer_actions.dart' show invoicesPath;
 import '../quotes/quote_text.dart';
 import 'money_view_data.dart';
 
@@ -86,13 +89,8 @@ class _State extends ConsumerState<ServiceFulfilmentScreen> {
   }
 
   Future<void> _cancel(String workspaceId, ServiceFulfilment e) async {
-    final l10n = context.l10n;
     final reason = await showDialog<String>(context: context, builder: (_) => const _ReasonDialog());
     if (reason == null || !mounted) return;
-    if (reason.isEmpty) {
-      setState(() => _said = l10n.engagementCancelReasonMissing);
-      return;
-    }
     await _step(workspaceId, e, FulfilmentState.cancelled, reason: reason);
   }
 
@@ -105,7 +103,7 @@ class _State extends ConsumerState<ServiceFulfilmentScreen> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final workspace = MoneyViewData.gates(ref).workspace;
-    final canIssue = MoneyViewData.purchasePermissionNames(ref).contains('issueInvoices');
+    final canIssue = MoneyViewData.mayIssueInvoices(ref);
     return Scaffold(
       appBar: switch (widget.onClose) {
         // beside its list, whose bar names the page and holds the help: this one only closes the engagement
@@ -182,6 +180,16 @@ class _Content extends ConsumerWidget {
           padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
           child: Text([?names[item.subjectId], engagementSourceLine(l10n, item)].join(' · ')),
         ),
+        // #4636 -- the quote it comes from opens
+        if (item.quote case final quote?)
+          ListTile(
+            key: ValueKey('engagement-quote-${quote.quoteId}'),
+            dense: true,
+            contentPadding: EdgeInsets.zero,
+            title: Text(l10n.engagementFromQuote(quote.reference ?? '')),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.push(Routes.moneyQuote(quote.quoteId)),
+          ),
         Align(
           alignment: AlignmentDirectional.centerStart,
           child: engagementStateChip(l10n, item.state, key: const ValueKey('engagement-state')),
@@ -232,6 +240,9 @@ class _Content extends ConsumerWidget {
           ListTile(
             key: ValueKey('engagement-invoice-${i.invoiceId}'),
             dense: true,
+            // #4636 -- the invoice opens
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.push('$invoicesPath/${i.invoiceId}'),
             title: Text(i.number),
             subtitle: Text(
               l10n.engagementPaidOf(engagementAmount(context, i.paidCents, i.currency), engagementAmount(context, i.totalCents, i.currency)),
@@ -260,6 +271,9 @@ class _ReasonDialog extends StatefulWidget {
 class _ReasonDialogState extends State<_ReasonDialog> {
   final _controller = TextEditingController();
 
+  /// #4637 -- what is missing, under the field; the question stays open.
+  String? _missing;
+
   @override
   void dispose() {
     _controller.dispose();
@@ -275,6 +289,10 @@ class _ReasonDialogState extends State<_ReasonDialog> {
         key: const ValueKey('engagement-cancel-reason'),
         controller: _controller,
         label: l10n.engagementCancelReason,
+        error: _missing,
+        onChanged: (_) {
+          if (_missing != null) setState(() => _missing = null);
+        },
       ),
       actions: [
         TextButton(
@@ -284,7 +302,14 @@ class _ReasonDialogState extends State<_ReasonDialog> {
         ),
         FilledButton(
           key: const ValueKey('engagement-cancel-confirm'),
-          onPressed: () => Navigator.of(context).pop(_controller.text.trim()),
+          onPressed: () {
+            final reason = _controller.text.trim();
+            if (reason.isEmpty) {
+              setState(() => _missing = l10n.engagementCancelReasonMissing);
+              return;
+            }
+            Navigator.of(context).pop(reason);
+          },
           child: Text(l10n.engagementCancel),
         ),
       ],
