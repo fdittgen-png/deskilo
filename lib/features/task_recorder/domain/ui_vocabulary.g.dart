@@ -7676,6 +7676,7 @@ const Set<String> uiCommandMessages = {
   'set participant admin failed',
   'set seat block failed',
   'set workspace code failed',
+  'setting history read failed',
   'settlement review hand-off failed',
   'setup QR share failed',
   'setup approvals preset failed',
