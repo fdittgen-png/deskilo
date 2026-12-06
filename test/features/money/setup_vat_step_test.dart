@@ -86,6 +86,19 @@ void main() {
     expect(find.byKey(const ValueKey('setup-vat-rate-0')), findsOneWidget);
   });
 
+  // #4658 -- a rate switched off is no rate in force: the step offers the usual rates as for a business without one.
+  testWidgets('only a switched-off rate: it is not listed and the usual rates '
+      'are offered', (tester) async {
+    final money = DemoMoney()
+      ..vatRates = const [
+        VatRate(id: 'v-old', label: 'Old standard', percent: 19.6, isDefault: true, active: false),
+      ];
+    await _pump(tester, repo: _repo(), money: money);
+    expect(find.byKey(const ValueKey('setup-vat-empty')), findsOneWidget);
+    expect(find.byKey(const ValueKey('setup-vat-rate-0')), findsNothing);
+    expect(find.byKey(const ValueKey('setup-vat-usual')), findsOneWidget);
+  });
+
   testWidgets('a country the reference data does not know is told so, and '
       'no rate is invented', (tester) async {
     await _pump(tester, repo: _repo(country: 'ZZ'));

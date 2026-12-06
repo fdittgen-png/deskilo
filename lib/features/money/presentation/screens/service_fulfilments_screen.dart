@@ -10,21 +10,25 @@
 // New engagement door.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/list_detail_route.dart';
+import '../../../../core/navigation/routes.dart';
 import '../../../../core/storage/pane_width_store.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/adaptive/window_class.dart';
+import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/empty_state.dart';
 import '../../../../core/ui/kit/bottom_action_bar.dart';
 import '../../../../core/ui/kit/list_detail_scaffold.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/records_table.dart';
-import '../../../../core/ui/loading_view.dart';
+import '../../domain/billing_customer.dart';
 import '../../domain/service_fulfilment.dart';
 import '../../providers/billing_customer_providers.dart';
 import '../../providers/service_fulfilment_providers.dart';
@@ -44,7 +48,7 @@ class ServiceFulfilmentsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final workspace = MoneyViewData.gates(ref).workspace;
-    final canIssue = MoneyViewData.purchasePermissionNames(ref).contains('issueInvoices');
+    final canIssue = MoneyViewData.mayIssueInvoices(ref);
     final add = canIssue && workspace != null ? () => _new(context, ref, workspace.id) : null;
     const addKey = ValueKey('engagement-new');
     // On a phone the worded main action has no room beside the title: it stands in the bar under the thumb.
@@ -61,19 +65,45 @@ class ServiceFulfilmentsScreen extends ConsumerWidget {
       bottomNavigationBar: add != null && addBelow
           ? BottomActionBar(actions: [FilledButton(key: addKey, onPressed: add, child: Text(l10n.engagementsNew))])
           : null,
-      body: workspace == null ? const LoadingView() : _Engagements(workspaceId: workspace.id),
+      body: workspace == null ? MoneyViewData.workspaceStandIn(ref) : _Engagements(workspaceId: workspace.id),
     );
   }
 
   Future<void> _new(BuildContext context, WidgetRef ref, String workspaceId) async {
-    final customers = ref.read(billingCustomersProvider(workspaceId)).value ?? const []; // empty-ok: no customers means the sheet offers none to choose
+    // #4628 -- the customers are read before the sheet opens: a failure is said, and with none the sheet leads to them
+    final List<BillingParty> customers;
+    try {
+      customers = await ref.read(billingCustomersProvider(workspaceId).future);
+    } on Object catch (e, st) {
+      TraceLogger.instance.warn('money', 'the customers of a new engagement were not read', error: e, stackTrace: st);
+      if (context.mounted) {
+        AppSnack.error(
+          context,
+          context.l10n.readStateFailed,
+          action: SnackBarAction(key: const ValueKey('engagement-new-retry'), label: context.l10n.commonRetry, onPressed: () => _new(context, ref, workspaceId)),
+        );
+      }
+      return;
+    }
+    if (!context.mounted) return;
+    if (customers.isEmpty) {
+      AppSnack.info(
+        context,
+        context.l10n.engagementsNoCustomer,
+        action: SnackBarAction(key: const ValueKey('engagement-new-customers'), label: context.l10n.billingCustomersTitle, onPressed: () => context.push(Routes.moneyCustomers)),
+      );
+      return;
+    }
     final made = await showDirectEngagementSheet(
       context,
       commands: ref.read(serviceFulfilmentCommandProvider),
       workspaceId: workspaceId,
       customers: customers,
     );
-    if (made && context.mounted) ref.invalidate(serviceFulfilmentsProvider(workspaceId));
+    if (made == null || !context.mounted) return;
+    ref.invalidate(serviceFulfilmentsProvider(workspaceId));
+    // #4638 -- the engagement just added is the one on screen
+    openRecord(context, _listPath, made);
   }
 }
 

@@ -10,6 +10,7 @@ import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
+import '../../../../core/ids/request_id.dart' show SameIntent;
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/form_choice_controls.dart';
@@ -19,6 +20,7 @@ import '../../application/till_drawer_commands.dart';
 import '../../domain/till_drawer.dart';
 import '../../domain/till_drawer_rules.dart';
 import 'cash_reason_text.dart';
+import 'cash_reasons_missing.dart';
 import 'drawer_inputs.dart';
 import 'drawer_text.dart';
 
@@ -213,18 +215,21 @@ class _CloseForm {
     ),
     if (_askReason) Text(_l10n.tillDrawerDifferenceAsked),
     const FormGap.small(),
-    AppChoiceChips<String>(
-      key: const ValueKey('drawer-close-reasons'),
-      choices: [
-        for (final r in cashReasonsFor(_input.reasons, CashReasonProcess.countDifference))
-          AppChoice(value: r.code, key: ValueKey('drawer-close-reason-${r.code}'), label: cashReasonLabel(_l10n, r)),
-      ],
-      selected: _reason,
-      onSelected: (r) {
-        _reason = r;
-        _refreshSheet();
-      },
-    ),
+    if (cashReasonsFor(_input.reasons, CashReasonProcess.countDifference).isEmpty)
+      const CashReasonsMissing(key: ValueKey('drawer-close-reasons-none'))
+    else
+      AppChoiceChips<String>(
+        key: const ValueKey('drawer-close-reasons'),
+        choices: [
+          for (final r in cashReasonsFor(_input.reasons, CashReasonProcess.countDifference))
+            AppChoice(value: r.code, key: ValueKey('drawer-close-reason-${r.code}'), label: cashReasonLabel(_l10n, r)),
+        ],
+        selected: _reason,
+        onSelected: (r) {
+          _reason = r;
+          _refreshSheet();
+        },
+      ),
     Builder(
       builder: (c) {
         final error = FormErrorsScope.maybeOf(c)?.errors['differenceReason'];

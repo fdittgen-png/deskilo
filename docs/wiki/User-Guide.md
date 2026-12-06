@@ -3566,7 +3566,9 @@ Tested so far: the bytes against goldens and a local listener. No printer model 
 
 You work a cash drawer and want to know that the money in it is right at the end of the day.
 
-Open **Till drawer** in the sales menu (it needs the till sessions feature and the right to issue invoices or to see the finances). Every till of the business is listed with its state. Someone who manages the sites adds a till with **Add a till** and can rename it or switch it off. In a till's sheet, **Notes and coins in this drawer** sets which notes and coins it is counted in; a drawer without 1 and 2 cent coins, for example, never lists them. A count naming a note or coin the till does not carry is refused.
+Open **Tills and drawers** in the sales menu (it needs the till sessions feature and the right to issue invoices or to see the finances). Every till of the business is listed with its state. Someone who manages the sites adds a till with **Add a till** and can rename it or switch it off. In a till's sheet, **Notes and coins in this drawer** sets which notes and coins it is counted in; a drawer without 1 and 2 cent coins, for example, never lists them. A count naming a note or coin the till does not carry is refused.
+
+A new till is set up in the same sheet as an existing one: its **Site**, **Receipt after a sale**, what opens its drawer and **Notes and coins in this drawer**. The whole till is saved at once: when a part is refused, the sheet says which one and nothing of the till changes. A drawer keeps at least one note or coin.
 
 **Receipt after a sale**, in a till's sheet, sets what the till does with the receipt once a sale is made: **Print it** prints it by itself on the till's receipt printer, **Open it to share** opens it to be shared, **Nothing by itself** leaves it to the cashier. **As this device's receipt printer is set** leaves it to the device's **Receipt printer** setting. Whatever is chosen, the cashier can still print or show the receipt.
 
@@ -3601,7 +3603,7 @@ A count that differs from the expected cash is closed only with its reason, whic
 <!-- anchor: user.money.till-drawer.tse -->
 #### TSE (Germany)
 
-In Germany a till's sale is final once a TSE (technical security system) signs it. With **TSE at the till (Germany)** on, a German business connects its cloud TSE from fiskaly SIGN DE: the till drawer offers **TSE (Germany)** to whom manages the sites, and only the owner connects it. The owner enters the **TSS ID** fiskaly shows for the TSS, chooses **Test** or **Live**, and enters the **API key**, the **API secret** and the **Admin PIN of the TSS** once: they are kept on the server and never shown again. Opened again, each says it is set; left empty it keeps the one set. Someone else who manages the sites sees whether the TSE is connected, how many tills sign and how many TSE outages are open, and is told that only the owner connects it.
+In Germany a till's sale is final once a TSE (technical security system) signs it. With **TSE at the till (Germany)** on, a German business connects its cloud TSE from fiskaly SIGN DE: the till drawer offers **Signature unit** to whom manages the sites, and only the owner connects it. The owner enters the **TSS ID** fiskaly shows for the TSS, chooses **Test** or **Live**, and enters the **API key**, the **API secret** and the **Admin PIN of the TSS** once: they are kept on the server and never shown again. Opened again, each says it is set; left empty it keeps the one set. Someone else who manages the sites sees whether the TSE is connected, how many tills sign and how many TSE outages are open, and is told that only the owner connects it.
 
 Each sale of a German till is then signed when it is finalized; when the till has not reached the TSE yet, it asks it once more before it refuses the sale, never in a loop. The receipt prints the TSE transaction, its start and end, the signature counter, the signature, the TSE serial and the till serial, and the TSE's QR code. When the TSE cannot be reached the sale is still final, the outage is recorded, and the receipt prints **TSE failure: this receipt is not signed by the TSE**. A correction of a German sale (a return or a void of its lines) is signed the same way, as its own transaction with the amounts it credits, negative, and its receipt prints them; with the TSE out of reach it is final with its outage. Money given back for a correction, and cash paid in or out of a drawer, are signed too, each as its own transaction; with the TSE out of reach they are recorded with the outage. In the Demo, the Leipzig house's till is German: one mug signed by the TSE and taken back, the return signed too, and a second one sold while the TSE was out of reach.
 
@@ -3614,7 +3616,7 @@ A French business that must use a secure till keeps every till record unalterabl
 
 Turn on **Till journal (France)** in Features; it is offered in France only, under till sessions. From then on every sale, correction, reprint (marked duplicata with its number), till opened or closed, cash entry, change to a till or a counter setting and day close is written to the journal once. Each entry is chained to the one before it and signed with the business's key, and nobody can change or delete it, the owner included. The perpetual totals of each till only grow. While a French business declares a fiscal register obligation, its till sells, counts and closes only with the journal on; without it the till says where to turn it on.
 
-Someone who may see the finances opens **Till journal (France)** from the till drawer. The first button closes last month and the second last year: a period is closed once, after it ended, and only when every entry of it is signed (the signatures come within a minute or two). Each closed period is listed; **Save the archive** keeps it as a file the business holds. **Verify an archive** reads a kept archive back and says whether every entry still chains on the one before and every signature holds with the business's public key: a removed, changed or moved entry is found.
+Someone who may see the finances opens **Till journal** from the till drawer. The first button closes last month and the second last year: a period is closed once, after it ended, and only when every entry of it is signed (the signatures come within a minute or two). Each closed period is listed; **Save the archive** keeps it as a file the business holds. **Verify an archive** reads a kept archive back and says whether every entry still chains on the one before and every signature holds with the business's public key: a removed, changed or moved entry is found.
 
 This is what the journal covers: the technical conditions of an unalterable till. It is not a certification: no certificate (NF 525 or equivalent) exists for this software, and the readiness of the counter says so. In the Demo, the reference business closes last month of its front counter and verifies the archive.
 
@@ -3636,7 +3638,7 @@ Turn on **Till categories** (it needs till sessions) and open **Master data** �
 
 You sell at a counter and want the till to fit how you sell: large keys for weighed bread, category pages for a bar, a scan field first for a hardware shop.
 
-Turn on **Till layouts** (it needs till sessions). In **Till drawer**, someone who may lay out the tills (owners and administrators by default) presses the layout button of a till. A till without a layout starts from a template: **Retail**, **Bakery and weighed goods**, **Café and bar**, **Studio desk** or **Hardware and catalogue**.
+Turn on **Till layouts** (it needs till sessions). In **Tills and drawers**, someone who may lay out the tills (owners and administrators by default) presses the layout button of a till. A till without a layout starts from a template: **Retail**, **Bakery and weighed goods**, **Café and bar**, **Studio desk** or **Hardware and catalogue**.
 
 The layout has a grid for each width the till is used at: **Phone width**, **Tablet width** and **Desk width**. **Add a widget** places an item key, a function key (such as **Take cash** or **Next customer**), a numeric keypad, a calculator, the basket, the total and change, or another tool at the first free place it fits. Tap a widget to select it; the buttons under the grid move it and make it wider, narrower, taller or shorter one step at a time. A step that would leave the grid, lie on another widget or make a tool too small to use is not offered.
 
@@ -4694,6 +4696,7 @@ You put your classes on the week once; their sessions are made for the coming we
 - Retiring an entry takes away its sessions nobody booked; a booked session stays as it is.
 - On a wide screen, **Week planner** in **Classes and appointments** shows the week's sessions with the **Session rooms** or the **Practitioners** as columns and the hours down; the arrows and **Today** move the week. A business that also books places switches between the two with **Places** and **Classes** at the top of the **Calendar**.
 - In the **Week planner**, a click on a free time (or N) adds a new class, a class dragged to another day, hour or column moves that date, and a tap on a class moves it, gives it another room or practitioner, or cancels that date. Each change goes into the **Draft** beside the week, where it can be taken out; nothing reaches the timetable or the people who book until **Publish**, which applies every change or none. When one change can no longer be applied (the class changed meanwhile, a room or a practitioner is taken), the draft stays as it was and the planner names that change, so you can take it out or go back to the draft.
+- On a phone, the **Week planner** shows one day as a list; the arrows go to the day before or after. A tap on a class opens the same choices (another hour, room or practitioner, another day of its week, or that date cancelled), which go into the draft; **Publish** stands below the list. New classes and copying a week are done at the desk.
 - **Copy last week** adds to the draft each class of the week before that the timetable does not bring back by itself (a class given on one date only), at the hour and in the room it ran; each copy names the class it was copied from, and a class already copied into that day is not copied again. The weekly classes are left out: they come back on their own.
 
 **See also:** [Practitioners](#practitioners) · [Session rooms](#session-rooms)
@@ -4761,6 +4764,26 @@ Your passes, trials, single sessions and memberships in the business you are in:
 - A pass sold and not yet paid shows **Waiting for its payment**; it pays for a session once its payment is settled.
 - Frozen dates move the end of a pass by as many days; a session on those dates is not paid from it.
 - To pause or cancel a subscription, ask the business: it makes the change, and billing follows it.
+
+<!-- anchor: user.sessions.roster -->
+### Roster
+
+**Audience:** Administrator · Owner
+
+The people booked into a class, who came and who did not: check them in as they arrive.
+
+**Steps**
+
+1. Open **Roster** from the menu. It lists today's sessions with how many came and how many are booked; **Mine** shows the sessions you give, **All** every session (all of them only if your rights allow it). The arrows move to another day.
+2. Tap a session. Its people are listed under **Participants**, each with their state.
+3. Tap **Check in** when a person arrives. Tap **Did not come** for a person who is not there once the session has started, and **Undo** to book them again.
+
+**Good to know**
+
+- You need the rights **See the rosters of classes** to read a roster and **Check people in to classes** to check people in. Administrators have them by default; others receive them through Role management.
+- Staff check people in from 30 minutes before the start by default (setting **Classes: check-in opens (minutes before)**); a person checks themselves in from the app from 15 minutes before until the end (**Classes: self check-in (minutes before)**, 0 turns it off), never over a place staff marked as not come.
+- The attendance closes 30 minutes after the end by default (setting **Classes: attendance closes (minutes after)**): nobody is checked in or marked after that, and whoever has not come then counts as a no-show under the business's no-show rule.
+- The word for the people follows the business kind (participants, or clients for a practice or a salon) and can be renamed in **Wording**.
 
 <!-- anchor: user.workspace.settings.privacy-records -->
 ### Privacy records
@@ -4830,7 +4853,7 @@ A till board is the small screen at the counter that takes payments. You connect
 - Typing the code beside the QR (where there is no camera) shows which board it is; to connect it, scan its QR code. A board whose QR code is not accepted for connecting needs the new firmware first.
 - A code a wrong board presents too often is used up (5 times by default). Both numbers are in the business settings: **Board connection code: minutes** and **Board connection code: attempts**.
 - A board sells only for a cashier who authorized it, in their own sign-in. **Board cashier: minutes** (30 by default) is how long one authorization lasts, never longer than the cashier's sign-in; signing out ends it.
-- **Sell on a till board.** In **Till drawer**, **Till boards** lists the connected boards for whoever may sell. A board that **Asks for a cashier** offers **Sell on this board as me**: from then on it sells in your name, until the time shown (**You sell on it until** …). **End** stops it; the board keeps its basket and asks for a cashier again. In **Devices**, each board says who sells on it and until when, and the owner can **End** it.
+- **Sell on a till board.** In **Tills and drawers**, **Till boards** lists the connected boards for whoever may sell. A board that **Asks for a cashier** offers **Sell on this board as me**: from then on it sells in your name, until the time shown (**You sell on it until** …). **End** stops it; the board keeps its basket and asks for a cashier again. In **Devices**, each board says who sells on it and until when, and the owner can **End** it.
 - A board draws at most 6 pages of its till's layout, and 24 keys a page. When the published layout is larger, the board's card in **Devices** says so, and the board keeps the layout it had.
 - **Preview on the board** shows what a board draws of its till's published layout, before you connect a board (once a till is chosen) and on each board's card: every page at the board's proportions, the keys it runs, and the keys it greys out with why: an item no longer sold, a category key whose page it does not draw, or a key it does not run yet (only at the app's till).
 - **Price tag**. On a connected board's card, **What it is for** makes it a **Till** or a **Price tag**. A price tag shows one item, chosen under **Item shown** among the items the business sells: its name and its price, read again every minute. It sells nothing and asks for no cashier. A board that keeps a payment stays a till until that payment is settled. An item no longer sold leaves the tag empty; when the board cannot reach the server, it keeps the last price and says since when.

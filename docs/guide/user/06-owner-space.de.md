@@ -718,6 +718,7 @@ Sie tragen Ihre Kurse einmal in die Woche ein; ihre Sitzungen werden für die ko
 - Wird ein Eintrag außer Betrieb genommen, entfallen seine Sitzungen ohne Buchung; eine gebuchte Sitzung bleibt, wie sie ist.
 - Auf einem breiten Bildschirm zeigt **Wochenplanung** unter **Kurse und Termine** die Kurse der Woche mit den **Kursräumen** oder den **Fachkräften** als Spalten und den Stunden nach unten; die Pfeile und **Heute** wechseln die Woche. Ein Betrieb, der auch Plätze bucht, wechselt oben im **Kalender** mit **Plätze** und **Kurse** zwischen beiden.
 - In der **Wochenplanung** fügt ein Klick auf eine freie Zeit (oder N) einen neuen Kurs hinzu, ein auf einen anderen Tag, eine andere Stunde oder Spalte gezogener Kurs verschiebt diesen Termin, und ein Tippen auf einen Kurs verschiebt ihn, gibt ihm einen anderen Raum oder eine andere Fachkraft oder sagt diesen Termin ab. Jede Änderung kommt in den **Entwurf** neben der Woche, wo Sie sie wieder entfernen können; nichts erreicht den Stundenplan oder die Buchenden vor **Veröffentlichen**, das alle Änderungen anwendet oder keine. Lässt sich eine Änderung nicht mehr anwenden (der Kurs wurde inzwischen geändert, ein Raum oder eine Fachkraft ist belegt), bleibt der Entwurf, wie er war, und die Planung nennt diese Änderung, damit Sie sie entfernen oder zum Entwurf zurückkehren können.
+- Auf einem Telefon zeigt die **Wochenplanung** einen Tag als Liste; die Pfeile führen zum Tag davor oder danach. Ein Tippen auf einen Kurs öffnet dieselben Möglichkeiten (eine andere Stunde, ein anderer Raum oder eine andere Fachkraft, ein anderer Tag seiner Woche oder dieser Termin abgesagt), die in den Entwurf kommen; **Veröffentlichen** steht unter der Liste. Neue Kurse und das Kopieren einer Woche erledigen Sie am Schreibtisch.
 - **Letzte Woche kopieren** fügt dem Entwurf jeden Kurs der Vorwoche hinzu, den der Stundenplan nicht von selbst wiederbringt (einen Kurs nur an einem Datum), zur Stunde und im Raum, in dem er stattfand; jede Kopie nennt den Kurs, von dem sie stammt, und ein bereits auf diesen Tag kopierter Kurs wird nicht noch einmal kopiert. Die wöchentlichen Kurse bleiben außen vor: sie kommen von selbst wieder.
 
 **Siehe auch:** [Fachkräfte](help:user.sessions.practitioners) · [Kursräume](help:user.sessions.rooms)
@@ -785,6 +786,26 @@ Ihre Karten, Probestunden, Einzelstunden und Mitgliedschaften im Betrieb, in dem
 - Eine verkaufte, noch nicht bezahlte Karte zeigt **Wartet auf die Zahlung**; sie bezahlt eine Einheit, sobald ihre Zahlung beglichen ist.
 - Pausierte Tage verschieben das Ende einer Karte um ebenso viele Tage; eine Einheit an diesen Tagen wird nicht von ihr bezahlt.
 - Um ein Abonnement zu pausieren oder zu kündigen, wenden Sie sich an den Betrieb: Er nimmt die Änderung vor, und die Abrechnung folgt ihr.
+
+<!-- anchor: user.sessions.roster -->
+### Teilnehmerliste
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Die für einen Kurs gebuchten Personen, wer gekommen ist und wer nicht: Checken Sie sie beim Eintreffen ein.
+
+**Schritte**
+
+1. Öffnen Sie **Teilnehmerliste** im Menü. Sie listet die Sitzungen des Tages mit der Zahl der Anwesenden und Gebuchten; **Meine** zeigt die Sitzungen, die Sie halten, **Alle** jede Sitzung (alle nur, wenn Ihre Rechte es erlauben). Die Pfeile wechseln den Tag.
+2. Tippen Sie auf eine Sitzung. Ihre Personen stehen unter **Teilnehmende**, jede mit ihrem Status.
+3. Tippen Sie auf **Einchecken**, wenn eine Person eintrifft. Tippen Sie auf **Nicht erschienen** für eine Person, die nach Beginn der Sitzung nicht da ist, und auf **Rückgängig**, um sie wieder zu buchen.
+
+**Gut zu wissen**
+
+- Sie brauchen die Rechte **Teilnehmerlisten der Kurse sehen**, um eine Liste zu lesen, und **Anwesenheit in Kursen erfassen**, um einzuchecken. Administratoren haben sie standardmäßig; andere erhalten sie über die Rollenverwaltung.
+- Das Team erfasst standardmäßig ab 30 Minuten vor dem Beginn (Einstellung **Kurse: Erfassung öffnet (Minuten vorher)**); eine Person erfasst sich in der App ab 15 Minuten vorher bis zum Ende selbst (**Kurse: Selbsterfassung (Minuten vorher)**, 0 schaltet es aus), nie über einen Platz, den das Team als nicht erschienen markiert hat.
+- Die Anwesenheit schließt standardmäßig 30 Minuten nach dem Ende (Einstellung **Kurse: Anwesenheit schließt (Minuten danach)**): danach wird niemand mehr erfasst oder markiert, und wer nicht gekommen ist, gilt dann nach der No-Show-Regel des Betriebs als nicht erschienen.
+- Das Wort für die Personen folgt der Art des Betriebs (Teilnehmer, oder Kunden für eine Praxis oder einen Salon) und kann unter **Wortwahl** umbenannt werden.
 
 <!-- anchor: user.workspace.settings.privacy-records -->
 ### Datenschutzverzeichnisse
@@ -854,7 +875,7 @@ Ein Kassenterminal ist der kleine Bildschirm an der Theke, der Zahlungen annimmt
 - Den Code neben dem QR-Code einzutippen (wo es keine Kamera gibt) zeigt, welches Terminal es ist; zum Verbinden scannen Sie seinen QR-Code. Ein Terminal, dessen QR-Code zum Verbinden nicht angenommen wird, braucht zuerst die neue Firmware.
 - Ein Code, den ein falsches Terminal zu oft vorlegt, ist verbraucht (standardmäßig 5-mal). Beide Zahlen stehen in den Einstellungen des Unternehmens: **Verbindungscode eines Geräts: Minuten** und **Verbindungscode eines Geräts: Versuche**.
 - Ein Terminal verkauft nur für einen Kassierer, der es in seiner eigenen Anmeldung freigegeben hat. **Kassierer eines Geräts: Minuten** (standardmäßig 30) legt fest, wie lange eine Freigabe gilt, nie länger als die Anmeldung des Kassierers; Abmelden beendet sie.
-- **Auf einem Kassenterminal verkaufen.** In **Kassenschublade** listet **Kassenterminals** die verbundenen Terminals für alle, die verkaufen dürfen. Ein Terminal, das **Bittet um einen Kassierer**, bietet **Auf diesem Terminal in meinem Namen verkaufen** an: Von da an verkauft es in Ihrem Namen bis zur angezeigten Zeit (**Sie verkaufen darauf bis** …). **Beenden** hält es an; das Terminal behält seinen Warenkorb und bittet erneut um einen Kassierer. Unter **Geräte** sagt jedes Terminal, wer darauf verkauft und bis wann, und der Inhaber kann es **Beenden**.
+- **Auf einem Kassenterminal verkaufen.** In **Kassen und Schubladen** listet **Kassenterminals** die verbundenen Terminals für alle, die verkaufen dürfen. Ein Terminal, das **Bittet um einen Kassierer**, bietet **Auf diesem Terminal in meinem Namen verkaufen** an: Von da an verkauft es in Ihrem Namen bis zur angezeigten Zeit (**Sie verkaufen darauf bis** …). **Beenden** hält es an; das Terminal behält seinen Warenkorb und bittet erneut um einen Kassierer. Unter **Geräte** sagt jedes Terminal, wer darauf verkauft und bis wann, und der Inhaber kann es **Beenden**.
 - Ein Terminal zeigt höchstens 6 Seiten des Layouts seiner Kasse und 24 Tasten je Seite. Ist das veröffentlichte Layout größer, sagt das die Karte des Terminals in **Geräte**, und das Terminal behält sein bisheriges Layout.
 - **Vorschau auf dem Terminal** zeigt, was ein Terminal vom veröffentlichten Layout seiner Kasse zeigt, bevor Sie ein Terminal verbinden (sobald eine Kasse gewählt ist) und auf der Karte jedes Terminals: jede Seite in den Proportionen des Terminals, die Tasten, die es ausführt, und die Tasten, die es ausgraut, mit Grund: ein Artikel, der nicht mehr verkauft wird, eine Kategorietaste, deren Seite es nicht zeigt, oder eine Taste, die es noch nicht ausführt (nur an der Kasse der App).
 - **Preisschild**. Auf der Karte eines verbundenen Terminals macht **Verwendung** es zu einer **Kasse** oder einem **Preisschild**. Ein Preisschild zeigt einen Artikel, unter **Angezeigter Artikel** aus den Artikeln gewählt, die das Unternehmen verkauft: seinen Namen und seinen Preis, jede Minute neu gelesen. Es verkauft nichts und fragt nach keinem Kassierer. Ein Terminal, das eine Zahlung hält, bleibt eine Kasse, bis diese Zahlung geklärt ist. Ein Artikel, der nicht mehr verkauft wird, lässt das Schild leer; erreicht das Terminal den Server nicht, behält es den letzten Preis und sagt, seit wann.

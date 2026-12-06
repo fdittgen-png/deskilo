@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:flutter/material.dart';
 
-import '../../../../core/format/cents.dart';
 import '../../../../core/i18n/format_controller.dart';
+import '../../../../core/i18n/workspace_currency.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/form_kit.dart';
@@ -15,12 +15,25 @@ class BillingBandDraft {
     required this.toPct,
     required this.feeCents,
     required this.overageCents,
+    this.feeText,
+    this.overageText,
   });
 
   int? toPct;
   int? feeCents;
   int? overageCents;
+
+  /// #4651 -- the amounts as typed, so a row built again (after a removal) shows what was typed, never 0 for an
+  /// amount that could not be read; null: the amount's own text.
+  String? feeText;
+  String? overageText;
+
+  /// #4651 -- the fields whose value does not hold, each said under its own field until it is edited.
+  final Set<BillingBandField> problems = {};
 }
+
+/// A field of a band row.
+enum BillingBandField { to, fee, overage }
 
 /// The row of one [BillingBandDraft]: "from X %", the boundary, the fee and
 /// the overage fee — each a form-kit field with a persistent label and the
@@ -60,11 +73,22 @@ class BillingBandRow extends StatefulWidget {
 class _BillingBandRowState extends State<BillingBandRow> {
   late final _to =
       TextEditingController(text: '${widget.draft.toPct ?? ''}');
-  late final _fee =
-      TextEditingController(text: centsToMajor(widget.draft.feeCents ?? 0));
+  // #4652 -- an amount filled in is written as the reader writes it (their decimal separator)
+  late final _fee = TextEditingController(text: widget.draft.feeText ?? _written(widget.draft.feeCents ?? 0));
   late final _overage = TextEditingController(
-    text: centsToMajor(widget.draft.overageCents ?? 0),
+    text: widget.draft.overageText ?? _written(widget.draft.overageCents ?? 0),
   );
+
+  /// A whole amount without its zero decimals (150), a part one with the reader's separator (12,50).
+  String _written(int cents) => amountInputText(cents, currency: WorkspaceCurrency.code, locale: appFormatOf(context).locale)
+      .replaceFirst(RegExp(r'[.,]0+$'), '');
+
+  /// The field's problem, said under it.
+  String? _problem(BillingBandField f) {
+    if (!widget.draft.problems.contains(f)) return null;
+    final l10n = context.l10n;
+    return f == BillingBandField.to ? l10n.billingBandsInvalid : l10n.fieldProblemNotANumber;
+  }
 
   @override
   void dispose() {
@@ -91,8 +115,10 @@ class _BillingBandRowState extends State<BillingBandRow> {
               label: l10n.billingBandTo,
               enabled: !widget.isLast,
               keyboardType: TextInputType.number,
+              error: _problem(BillingBandField.to),
               onChanged: (raw) {
                 draft.toPct = int.tryParse(raw.trim());
+                draft.problems.remove(BillingBandField.to);
                 widget.onEdited();
               },
             ),
@@ -106,8 +132,12 @@ class _BillingBandRowState extends State<BillingBandRow> {
               suffixText: widget.currencySymbol,
               helper: widget.vatShare(draft.feeCents),
               keyboardType: amount,
+              error: _problem(BillingBandField.fee),
               onChanged: (raw) {
-                draft.feeCents = appFormatOf(context).parseMinor(raw);
+                draft
+                  ..feeCents = appFormatOf(context).parseMinor(raw)
+                  ..feeText = raw
+                  ..problems.remove(BillingBandField.fee);
                 widget.onEdited();
               },
             ),
@@ -121,8 +151,12 @@ class _BillingBandRowState extends State<BillingBandRow> {
               suffixText: widget.currencySymbol,
               helper: widget.vatShare(draft.overageCents),
               keyboardType: amount,
+              error: _problem(BillingBandField.overage),
               onChanged: (raw) {
-                draft.overageCents = appFormatOf(context).parseMinor(raw);
+                draft
+                  ..overageCents = appFormatOf(context).parseMinor(raw)
+                  ..overageText = raw
+                  ..problems.remove(BillingBandField.overage);
                 widget.onEdited();
               },
             ),

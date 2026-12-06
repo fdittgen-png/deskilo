@@ -6,6 +6,7 @@
 // reads a customer's record but has no door to change it, and a list that could
 // not be read is not an empty one.
 import 'package:deskilo/core/demo/data/fake_billing_customers.dart';
+import 'package:deskilo/core/ui/async_read_body.dart' show ReadFailureBanner;
 import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/presentation/screens/billing_customers_screen.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
@@ -71,6 +72,13 @@ Future<(FakeBillingCustomerRepository, ProviderContainer)> _open(
       tester.element(find.byType(BillingCustomersScreen)),
     ),
   );
+}
+
+/// #4639 -- an answer and a route's whole transition in fixed frames, never a settle (the file's settle budget).
+Future<void> _frames(WidgetTester tester) async {
+  for (var i = 0; i < 3; i++) {
+    await tester.pump(const Duration(milliseconds: 500));
+  }
 }
 
 void main() {
@@ -169,6 +177,47 @@ void main() {
     expect(find.text(_en.billingCustomerStale), findsOneWidget);
     expect(find.byKey(const ValueKey('billing-customer-save')), findsOneWidget);
     expect(repo.of(workspace.id).single.revision, 3);
+
+    // #4639 -- closed and opened again, as the refusal says: the current
+    // record is the one edited, and the save goes through
+    await tester.tap(find.byKey(const ValueKey('form-sheet-cancel')));
+    await _frames(tester);
+    if (find.byKey(const ValueKey('unsaved-changes-discard')).evaluate().isNotEmpty) {
+      await tester.tap(find.byKey(const ValueKey('unsaved-changes-discard')));
+      await _frames(tester);
+    }
+    await tester.tap(find.byKey(const ValueKey('billing-customer-edit')));
+    await _frames(tester);
+    await tester.tap(find.byKey(const ValueKey('billing-customer-save')));
+    await _frames(tester);
+    expect(find.text(_en.billingCustomerStale), findsNothing);
+    expect(find.byKey(const ValueKey('billing-customer-save')), findsNothing, reason: 'saved');
+    expect(repo.of(workspace.id).single.revision, 4);
+  });
+
+  // #4643 -- "Billed as" is the kit's choice control
+  testWidgets('a new customer is billed as a business through its choice', (tester) async {
+    final (repo, container) = await _open(
+      tester,
+      seeded: false,
+      permissions: {WorkspacePermission.manageBillingCustomers, WorkspacePermission.issueInvoices},
+    );
+    await tester.tap(find.byKey(const ValueKey('billing-customer-add')));
+    await _frames(tester);
+    await tester.enterText(
+      find.descendant(of: find.byKey(const ValueKey('billing-customer-company')), matching: find.byType(EditableText)),
+      'Nordlicht GmbH',
+    );
+    await tester.ensureVisible(find.byKey(const ValueKey('billing-customer-capacity')));
+    await _frames(tester);
+    await tester.tap(find.byKey(const ValueKey('billing-customer-capacity')));
+    await _frames(tester);
+    await tester.tap(find.text(_en.billingCustomerBusiness).last);
+    await _frames(tester);
+    await tester.tap(find.byKey(const ValueKey('billing-customer-save')));
+    await _frames(tester);
+    final workspace = container.read(currentWorkspaceProvider).value!;
+    expect(repo.of(workspace.id).single.capacity, 'business');
   });
 
   testWidgets('without the right the list is there, a customer is read and no '
@@ -200,5 +249,21 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('read-failure')), findsNothing);
     expect(find.text(_en.billingCustomersEmpty), findsOneWidget);
+  });
+
+  // #4628 -- a business that is not read is said with Try again, never a blank page under the bar
+  testWidgets('the customers of a business that is not read show the failure, not a blank page', (tester) async {
+    await pumpApp(
+      tester,
+      const BillingCustomersScreen(),
+      overrides: [
+        ...standardTestOverrides(),
+        currentWorkspaceProvider.overrideWith((ref) async => throw StateError('no business')),
+      ],
+    );
+    for (var i = 0; i < 6; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(find.byType(ReadFailureBanner), findsOneWidget);
   });
 }

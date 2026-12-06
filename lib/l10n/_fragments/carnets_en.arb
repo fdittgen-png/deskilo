@@ -59,5 +59,17 @@
   "carnetSold": "Carnet sold — charged once on this month's bill.",
   "@carnetSold": {
     "description": "#1279 carnets: carnetSold"
+  },
+  "carnetHalfDaysRange": "From 1 to 500 half-days.",
+  "@carnetHalfDaysRange": {
+    "description": "Pricing page, under a new carnet's number of half-days: the value must be from 1 to 500."
+  },
+  "carnetValidityInvalid": "A whole number of months, or nothing for no end.",
+  "@carnetValidityInvalid": {
+    "description": "Pricing page, under a new carnet's validity in months: a whole number, or empty for a carnet that never ends."
+  },
+  "carnetNotSaved": "The carnet was not saved. Try again.",
+  "@carnetNotSaved": {
+    "description": "Said when saving it failed: what was not saved, and to try again."
   }
 }

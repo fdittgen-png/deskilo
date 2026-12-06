@@ -7,6 +7,7 @@ import '../../../../core/i18n/workspace_currency.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
+import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../application/carnets.dart';
@@ -16,6 +17,14 @@ import '../../providers/credit_providers.dart';
 /// with its switch, and a form to add one. A carnet already sold is
 /// switched off rather than edited, like a day package: the price a member
 /// paid stays the price of what they bought.
+/// #4650 -- the fields of a new carnet, by the key a problem is filed under.
+abstract final class _F {
+  static const name = 'name';
+  static const halfDays = 'halfDays';
+  static const price = 'price';
+  static const validity = 'validity';
+}
+
 class CarnetsEditor extends ConsumerStatefulWidget {
   const CarnetsEditor({super.key});
 
@@ -29,6 +38,11 @@ class _CarnetsEditorState extends ConsumerState<CarnetsEditor> {
   final _price = TextEditingController();
   final _validity = TextEditingController();
 
+  /// #4650 -- what is wrong, by field (`name`, `halfDays`, `price`, `validity`), and whether a carnet is being added.
+  Map<String, String> _errors = const {};
+  bool _busy = false;
+  bool _showOff = false;
+
   @override
   void dispose() {
     _name.dispose();
@@ -39,29 +53,38 @@ class _CarnetsEditorState extends ConsumerState<CarnetsEditor> {
   }
 
   Future<void> _add() async {
+    if (_busy) return;
+    final l10n = context.l10n;
     final name = _name.text.trim();
     final halfDays = int.tryParse(_halfDays.text.trim());
     final price = appFormatOf(context).parseMinor(_price.text);
     final validityRaw = _validity.text.trim();
     final validity = validityRaw.isEmpty ? null : int.tryParse(validityRaw);
-    if (name.isEmpty ||
-        halfDays == null ||
-        halfDays < 1 ||
-        halfDays > 500 ||
-        price == null ||
-        (validityRaw.isNotEmpty && validity == null)) {
-      return;
-    }
+    // #4650 -- each field that does not hold is said under it; one press adds one carnet
+    final errors = {
+      if (name.isEmpty) _F.name: l10n.sessionNameRequired,
+      if (halfDays == null || halfDays < 1 || halfDays > 500) _F.halfDays: l10n.carnetHalfDaysRange,
+      if (price == null) _F.price: l10n.fieldProblemNotANumber,
+      if (validityRaw.isNotEmpty && validity == null) _F.validity: l10n.carnetValidityInvalid,
+    };
+    setState(() {
+      _errors = errors;
+      _busy = errors.isEmpty;
+    });
+    if (errors.isNotEmpty || halfDays == null || price == null) return;
     final ok = await runGuarded(
       context,
       domain: 'money',
       message: 'carnet create failed',
+      errorText: l10n.carnetNotSaved,
       action: () => addCarnet(ref,
           name: name,
           halfDays: halfDays,
           priceCents: price,
           validityMonths: validity),
     );
+    if (mounted) setState(() => _busy = false);
+    if (ok && mounted) AppSnack.success(context, l10n.billingSaved);
     if (ok) {
       _name.clear();
       _halfDays.clear();
@@ -87,12 +110,16 @@ class _CarnetsEditorState extends ConsumerState<CarnetsEditor> {
       children: [
         Text(l10n.carnetsTitle,
             style: Theme.of(context).textTheme.titleMedium),
+        // #4646 -- a carnet's switch writes at once, beside the billing page's Save
+        Text(l10n.billingSwitchesApplyAtOnce, style: Theme.of(context).textTheme.bodySmall),
         if (products.isEmpty)
           Padding(
             padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
             child: Text(l10n.carnetsEmpty),
           ),
+        // #4650 -- the switched-off carnets only when asked for
         for (final p in products)
+          if (p.active || _showOff)
           SwitchListTile(
             key: ValueKey('carnet-${p.id}'),
             contentPadding: EdgeInsets.zero,
@@ -104,13 +131,23 @@ class _CarnetsEditorState extends ConsumerState<CarnetsEditor> {
               context,
               domain: 'money',
               message: 'carnet toggle failed',
+              errorText: l10n.carnetNotSaved,
               action: () => setCarnetActive(ref, p.id, active: on),
             ),
+          ),
+        if (products.any((p) => !p.active))
+          SwitchListTile(
+            key: const ValueKey('carnets-show-off'),
+            contentPadding: EdgeInsets.zero,
+            title: Text(l10n.billingShowSwitchedOff),
+            value: _showOff,
+            onChanged: (v) => setState(() => _showOff = v),
           ),
         AppTextField(
           key: const ValueKey('carnet-name'),
           controller: _name,
           label: l10n.carnetName,
+          error: _errors[_F.name],
         ),
         Row(children: [
           Expanded(
@@ -119,6 +156,7 @@ class _CarnetsEditorState extends ConsumerState<CarnetsEditor> {
               controller: _halfDays,
               keyboardType: TextInputType.number,
               label: l10n.carnetHalfDays,
+              error: _errors[_F.halfDays],
             ),
           ),
           const SizedBox(width: AppSpacing.sm),
@@ -130,6 +168,7 @@ class _CarnetsEditorState extends ConsumerState<CarnetsEditor> {
                   const TextInputType.numberWithOptions(decimal: true),
               label: l10n.servicesPrice,
               suffixText: money.currencySymbol,
+              error: _errors[_F.price],
             ),
           ),
         ]),
@@ -138,13 +177,14 @@ class _CarnetsEditorState extends ConsumerState<CarnetsEditor> {
           controller: _validity,
           keyboardType: TextInputType.number,
           label: l10n.carnetValidity,
+          error: _errors[_F.validity],
         ),
         const SizedBox(height: AppSpacing.sm),
         Align(
           alignment: Alignment.centerLeft,
           child: FilledButton.tonalIcon(
             key: const ValueKey('carnet-add'),
-            onPressed: _add,
+            onPressed: _busy ? null : _add,
             icon: const Icon(Icons.add),
             label: Text(l10n.carnetAdd),
           ),

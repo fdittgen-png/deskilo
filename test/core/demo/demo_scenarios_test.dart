@@ -1953,6 +1953,7 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
       await customers.create(
         demoFirstSpaceId,
         const BillingPartyDraft(company: 'Studio Nord', city: 'Kiel'),
+        requestId: 'demo-scenario-studio-nord',
         capacity: 'business',
       );
       final after = await customers.fetch(demoFirstSpaceId);

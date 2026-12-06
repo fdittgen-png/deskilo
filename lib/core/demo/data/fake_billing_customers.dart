@@ -46,10 +46,18 @@ class FakeBillingCustomerRepository implements BillingCustomerRepository {
     return List.of(of(workspaceId));
   }
 
+  /// What each request made, by request id (1099): its content and its customer.
+  final Map<String, ({String content, String id})> _requests = {};
+
+  /// An answer the next create loses after it made its customer, once: the
+  /// create arrived, its caller hears [loseNextAnswer] instead.
+  Object? loseNextAnswer;
+
   @override
   Future<String> create(
     String workspaceId,
     BillingPartyDraft draft, {
+    required String requestId,
     String? capacity,
   }) async {
     calls.add('create');
@@ -58,7 +66,13 @@ class FakeBillingCustomerRepository implements BillingCustomerRepository {
     if (validateBillingParty(draft).containsKey('company')) {
       _refuse(BillingCustomerRefusalKind.nameNeeded);
     }
+    final content = [workspaceId, ..._normalised(draft).toWire().values, capacity ?? ''].join('\u001f');
+    if (_requests[requestId] case final done?) {
+      if (done.content != content) _refuse(BillingCustomerRefusalKind.other);
+      return done.id;
+    }
     final id = 'billing-customer-${_next++}';
+    _requests[requestId] = (content: content, id: id);
     of(workspaceId).add(
       BillingParty(
         subjectId: id,
@@ -67,6 +81,11 @@ class FakeBillingCustomerRepository implements BillingCustomerRepository {
         capacity: capacity,
       ),
     );
+    final lost = loseNextAnswer;
+    if (lost != null) {
+      loseNextAnswer = null;
+      Error.throwWithStackTrace(lost, StackTrace.current);
+    }
     return id;
   }
 

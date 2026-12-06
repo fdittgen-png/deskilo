@@ -22,7 +22,6 @@ import '../../../../core/ui/kit/bottom_action_bar.dart';
 import '../../../../core/ui/kit/list_detail_scaffold.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/page_title.dart';
-import '../../../../core/ui/loading_view.dart';
 import '../../domain/billing_customer.dart';
 import '../../domain/billing_party_link.dart';
 import '../../providers/billing_customer_providers.dart';
@@ -54,6 +53,8 @@ class _BillingCustomersScreenState
       workspaceId: workspaceId,
       existing: existing,
       canSetCapacity: canSetCapacity,
+      // #4639 -- a record refused as changed or gone is read again
+      onStale: () => ref.invalidate(billingCustomersProvider(workspaceId)),
     );
     if (saved && mounted) ref.invalidate(billingCustomersProvider(workspaceId));
   }
@@ -62,9 +63,8 @@ class _BillingCustomersScreenState
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final workspace = MoneyViewData.gates(ref).workspace;
-    final held = MoneyViewData.purchasePermissionNames(ref);
-    final canManage = held.contains('manageBillingCustomers');
-    final canSetCapacity = held.contains('issueInvoices');
+    final canManage = MoneyViewData.mayManageBillingCustomers(ref);
+    final canSetCapacity = MoneyViewData.mayIssueInvoices(ref);
     final customers = workspace == null
         ? null
         : ref.watch(billingCustomersProvider(workspace.id));
@@ -124,7 +124,7 @@ class _BillingCustomersScreenState
               )
             : null,
         body: workspace == null || customers == null
-            ? const LoadingView()
+            ? MoneyViewData.workspaceStandIn(ref)
             : _Customers(
                 workspaceId: workspace.id,
                 customers: customers,

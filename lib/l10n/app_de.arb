@@ -3140,6 +3140,7 @@
   "billingCustomerLinkSend": "Unternehmen anfragen",
   "billingCustomerLinkTarget": "Dieser Code öffnet keine Anfrage: Er ist vielleicht falsch eingegeben, verwendet, abgelaufen oder widerrufen oder gehört Ihrem eigenen Unternehmen. Bitten Sie das Unternehmen um einen neuen Code. Es wurde nichts gespeichert.",
   "billingCustomerLinkVerified": "Bestätigtes Unternehmen",
+  "billingCustomerLinkedTo": "Verknüpft mit {business}",
   "billingCustomerManage": "Verwalten",
   "billingCustomerNameNeeded": "Geben Sie eine Firma oder einen Namen ein.",
   "billingCustomerNewTitle": "Neuer Rechnungskunde",
@@ -3159,6 +3160,10 @@
   "billingCustomersTitle": "Rechnungskunden",
   "billingCustomersUnavailable": "Rechnungskunden sind auf dieser Installation noch nicht verfügbar. Es wurde nichts geändert.",
   "billingFeeBands": "Gebührenbänder",
+  "billingLevelRange": "Ein Prozentsatz von 1 bis 100.",
+  "@billingLevelRange": {
+    "description": "Pricing page, under the new subscription level field: the value typed is not a percentage the page accepts."
+  },
   "billingLevelValue": "Stufe (1–100)",
   "billingLevels": "Abo-Stufen",
   "billingNewPackage": "Neues Paket",
@@ -3166,7 +3171,23 @@
     "description": "Title above the new-day-pack form on the billing screen (#537)"
   },
   "billingPackageDays": "Tage",
+  "billingPackageDaysInvalid": "Eine ganze Zahl von Tagen, mindestens 1.",
+  "@billingPackageDaysInvalid": {
+    "description": "Pricing page, under a day package's number of days: what was typed is not a whole number of at least one."
+  },
+  "billingPackageEdit": "Paket korrigieren",
+  "@billingPackageEdit": {
+    "description": "Title of the sheet that corrects a day package's name, days and price."
+  },
+  "billingPackageEditNote": "Ein bereits gekauftes Paket behält den Namen, die Tage und den Preis, zu denen es gekauft wurde.",
+  "@billingPackageEditNote": {
+    "description": "Note at the top of the package correction sheet: past purchases keep what they were bought at."
+  },
   "billingPackageName": "Name",
+  "billingPackageNotSaved": "Das Paket wurde nicht gespeichert. Bitte erneut versuchen.",
+  "@billingPackageNotSaved": {
+    "description": "Said when saving it failed: what was not saved, and to try again."
+  },
   "billingPackageSummary": "{days, plural, one{{days} Tag · {price}} other{{days} Tage · {price}}}",
   "billingPackages": "Tagespakete",
   "billingPackagesHint": "Mitglieder im Paket-Tarif kaufen diese, wenn ihre Tage aufgebraucht sind.",
@@ -3184,6 +3205,10 @@
   "billingRulesSubtitle": "Wann Abo- und Monatsabschluss-Rechnungen rausgehen",
   "billingRulesTitle": "Rechnungsplan",
   "billingSaved": "Gespeichert.",
+  "billingShowSwitchedOff": "Abgeschaltete anzeigen",
+  "@billingShowSwitchedOff": {
+    "description": "Switch under a list of packages or carnets that also shows the ones switched off."
+  },
   "billingSubscriptionAuto": "Automatisch erstellen",
   "billingSubscriptionOff": "Schalten Sie „Abo-Rechnungen“ unter Funktionen ein, um das zu nutzen.",
   "billingSubscriptionSection": "Abo, im Voraus",
@@ -3198,6 +3223,7 @@
       }
     }
   },
+  "billingSwitchesApplyAtOnce": "Ein Paket oder eine Karte, die Sie ein- oder ausschalten, gilt sofort: Sie wartet nicht auf Speichern.",
   "billingTariffVatHint": "Preise sind brutto — USt {rate} (Tarifsatz) ist enthalten.",
   "@billingTariffVatHint": {
     "description": "Fee-band hint when the tariff carries its own configured rate (#542)",
@@ -4251,11 +4277,23 @@
   "carnetAdd": "Mehrfachkarte hinzufügen",
   "carnetBalance": "{count, plural, =0{Keine Halbtage übrig} one{1 Halbtag übrig} other{{count} Halbtage übrig}}",
   "carnetHalfDays": "Halbtage",
+  "carnetHalfDaysRange": "Von 1 bis 500 halben Tagen.",
+  "@carnetHalfDaysRange": {
+    "description": "Pricing page, under a new carnet's number of half-days: the value must be from 1 to 500."
+  },
   "carnetName": "Name",
+  "carnetNotSaved": "Der Carnet wurde nicht gespeichert. Bitte erneut versuchen.",
+  "@carnetNotSaved": {
+    "description": "Said when saving it failed: what was not saved, and to try again."
+  },
   "carnetSell": "Mehrfachkarte verkaufen",
   "carnetSold": "Mehrfachkarte verkauft — einmal auf der Monatsabrechnung berechnet.",
   "carnetSummary": "{halfDays, plural, one{{halfDays} Halbtag · {price}} other{{halfDays} Halbtage · {price}}}",
   "carnetValidity": "Gültig (Monate, leer = läuft nie ab)",
+  "carnetValidityInvalid": "Eine ganze Zahl von Monaten, oder nichts für kein Ende.",
+  "@carnetValidityInvalid": {
+    "description": "Pricing page, under a new carnet's validity in months: a whole number, or empty for a carnet that never ends."
+  },
   "carnetsEmpty": "Noch keine Mehrfachkarte.",
   "carnetsTitle": "Mehrfachkarten",
   "cashHubInOut": "Ein- und Ausgänge nach Monat",
@@ -6645,6 +6683,7 @@
   "@engagementCancelReason": {
     "description": "service engagements (#4178)"
   },
+  "engagementCancelReasonMissing": "Geben Sie an, warum storniert wird.",
   "engagementCorrectedBy": "Korrigiert durch {number}",
   "@engagementCorrectedBy": {
     "description": "service engagements (#4178)",
@@ -6654,7 +6693,8 @@
       }
     }
   },
-  "engagementDirect": "Direkt vereinbart",
+  "engagementDescriptionMissing": "Geben Sie an, was bestellt ist.",
+  "engagementDirect": "Direkt angelegt",
   "@engagementDirect": {
     "description": "service engagements (#4178)"
   },
@@ -6716,6 +6756,7 @@
       }
     }
   },
+  "engagementQuantityMissing": "Geben Sie eine Menge über null an.",
   "engagementRefusedDenied": "Ihre Rolle erlaubt das nicht.",
   "@engagementRefusedDenied": {
     "description": "service engagements (#4178)"
@@ -6744,7 +6785,10 @@
   "@engagementRefusedUnknown": {
     "description": "service engagements (#4178)"
   },
-  "engagementSave": "Vereinbaren",
+  "engagementSaidCancelled": "Der Auftrag ist storniert.",
+  "engagementSaidDone": "Der Auftrag ist erledigt.",
+  "engagementSaidStarted": "Der Auftrag ist begonnen.",
+  "engagementSave": "Auftrag anlegen",
   "@engagementSave": {
     "description": "service engagements (#4178)"
   },
@@ -6783,6 +6827,10 @@
   "engagementsNew": "Neuer Auftrag",
   "@engagementsNew": {
     "description": "service engagements (#4178)"
+  },
+  "engagementsNoCustomer": "Noch kein Kunde für einen Auftrag: legen Sie zuerst einen unter Rechnungskunden an.",
+  "@engagementsNoCustomer": {
+    "description": "#4628 New engagement: no customer exists yet"
   },
   "engagementsTitle": "Leistungsaufträge",
   "@engagementsTitle": {
@@ -13613,6 +13661,7 @@
   "levelSupplementLabel": "Etagen-Reservierungen",
   "lexiconWordAppointment": "Termin",
   "lexiconWordAppointments": "Termine",
+  "lexiconWordClients": "Kundschaft",
   "lexiconWordStylist": "Friseur",
   "lexiconWordStylists": "Friseure",
   "lexiconWordTeacher": "Lehrkraft",
@@ -13875,15 +13924,27 @@
   "@masterDataAccountingExportProfilesDesc": {
     "description": "#4532 accounting export profiles: masterDataAccountingExportProfilesDesc"
   },
+  "masterDataCarnetsDesc": "Pakete halber Tage, die ein Mitglied kauft und für Buchungen einlöst.",
+  "@masterDataCarnetsDesc": {
+    "description": "Line under the Carnets card on the Master data page: what a carnet is."
+  },
   "masterDataCount": "{count, plural, =0{Keine Einträge} one{{count} Eintrag} other{{count} Einträge}}",
   "masterDataCustomersDesc": "Wem Sie Rechnungen stellen",
   "masterDataDataStoresDesc": "Die Orte, an denen das Unternehmen personenbezogene Daten speichert, mit ihrem Zweck und der Aufbewahrungsrichtlinie, der sie folgen.",
   "@masterDataDataStoresDesc": {
     "description": "#4534 privacy records: masterDataDataStoresDesc"
   },
+  "masterDataDayPackagesDesc": "Tage, die ein Mitglied auf einmal kauft, zu ihrem eigenen Preis.",
+  "@masterDataDayPackagesDesc": {
+    "description": "Line under the Day packages card on the Master data page: what a day package is."
+  },
   "masterDataExpenseCategoriesDesc": "Die Kategorien, unter denen eine Ausgabe oder ein Beleg erfasst wird: Ihre eigene Liste, in Ihren eigenen Worten.",
   "@masterDataExpenseCategoriesDesc": {
     "description": "#4512 expense categories: masterDataExpenseCategoriesDesc"
+  },
+  "masterDataFeeBandsDesc": "Was ein Abonnement bei jedem Anteil des Monats kostet.",
+  "@masterDataFeeBandsDesc": {
+    "description": "Line under the Fee bands card on the Master data page: what the fee bands set."
   },
   "masterDataGroupCatalogue": "Verkaufskatalog",
   "masterDataGroupMeasures": "Maße und Steuern",
@@ -16012,6 +16073,7 @@
   "permAllowsApproveCounterDiscounts": "Einer Kassenzeile einen Rabatt über der Grenze des Unternehmens geben oder ihn für eine andere Kassenkraft mit der eigenen PIN freigeben.",
   "permAllowsApproveExpenses": "Von Mitgliedern eingereichte Ausgaben genehmigen.",
   "permAllowsApproveStockAdjustments": "Die von einer Inventur vorgeschlagene Korrektur genehmigen.",
+  "permAllowsCheckInSessions": "Eine Person in einer Sitzung als anwesend erfassen und markieren, wer nicht gekommen ist, bis die Anwesenheit schließt.",
   "permAllowsConfigureTill": "Das Layout einer Kasse erstellen, veröffentlichen, kopieren und zurücksetzen: ihre Tasten, Seiten und Werkzeuge. Kassierer nutzen das veröffentlichte Layout ohne dieses Recht.",
   "permAllowsCountStock": "Die Zeilen einer Inventuraufgabe zählen, ohne zu sehen, was das Buch führt: die Aufgaben und das Zählen jeder Zeile, sonst nichts.",
   "permAllowsDeployToDev": "Den Entwicklungs-Space aus der Produktion auffrischen.",
@@ -16049,6 +16111,7 @@
   "permAllowsViewMyMoney": "Das eigene Konto, die Abrechnung und die Rechnungen sehen.",
   "permAllowsViewNegotiations": "Die kaufmännische Vereinbarung eines Mitglieds lesen.",
   "permAllowsViewPersonalData": "E-Mails, verwaltete Identitäten und Postdaten der Mitglieder lesen.",
+  "permAllowsViewRoster": "Lesen, wer für jede Sitzung des Tages gebucht ist und wer gekommen ist.",
   "permAllowsViewStock": "Das Lager sehen: was wo ist, Chargen und Bewegungen.",
   "permAllowsWorkspaceSettings": "Identität, Buchungsregeln und Funktionen des Space bearbeiten.",
   "permApproveCounterDiscounts": "Rabatt über der Grenze an der Kasse freigeben",
@@ -16057,6 +16120,7 @@
     "description": "Permission label (#513)"
   },
   "permApproveStockAdjustments": "Bestandskorrekturen genehmigen",
+  "permCheckInSessions": "Anwesenheit in Kursen erfassen",
   "permConfigureTill": "Kassen gestalten",
   "permCountStock": "Bestand blind zählen",
   "permDeployToDev": "In die Entwicklung ausrollen",
@@ -16189,6 +16253,7 @@
   "@permViewPersonalData": {
     "description": "#982 permission catalog: permViewPersonalData"
   },
+  "permViewRoster": "Teilnehmerlisten der Kurse sehen",
   "permViewStock": "Lager einsehen",
   "permWorkspaceSettings": "Workspace-Einstellungen bearbeiten",
   "@permWorkspaceSettings": {
@@ -18418,6 +18483,16 @@
   },
   "refusalSessionRoomRequired": "Eine Sitzung vor Ort braucht ihren Raum.",
   "refusalSessionRoomTaken": "Der Raum ist zu dieser Zeit schon belegt.",
+  "refusalSessionRosterBadgeUnknown": "Dieser Ausweis ist nicht bekannt.",
+  "refusalSessionRosterClosed": "Die Anwesenheit dieser Sitzung ist abgeschlossen.",
+  "refusalSessionRosterNoBooking": "Für eine jetzt geöffnete Sitzung ist kein Platz gebucht.",
+  "refusalSessionRosterNotBooked": "Diese Person hat in dieser Sitzung keinen gebuchten Platz.",
+  "refusalSessionRosterNotFromMe": "Das Einchecken über die App ist für diese Sitzung nicht geöffnet.",
+  "refusalSessionRosterNotHeld": "Dieser Platz ist nicht reserviert, deshalb kann niemand darauf einchecken.",
+  "refusalSessionRosterRefused": "Die Teilnehmerliste hat das abgelehnt. Es wurde nichts geändert.",
+  "refusalSessionRosterSpan": "Dieser Zeitraum ist zu lang: Wählen Sie einen kürzeren.",
+  "refusalSessionRosterTooEarly": "Zu früh: Das Einchecken öffnet kurz vor dem Beginn, und vorher wird niemand als nicht erschienen markiert.",
+  "refusalSessionRosterUnknown": "Diese Sitzung oder dieser Platz existiert nicht mehr.",
   "refusalSessionRule": "Diese Änderung verstößt gegen eine Regel der Kurse und Termine.",
   "refusalSessionSaleCurrency": "Ein Sitzungsprodukt wird in der Währung des Betriebs verkauft.",
   "refusalSessionSaleHolder": "Eine Karte wird an die Person verkauft, die sie nutzt: Wählen Sie zuerst den Kunden.",
@@ -21209,6 +21284,7 @@
   "sessionPlannerConflictTitle": "Der Entwurf wurde nicht veröffentlicht",
   "sessionPlannerCopied": "{count, plural, one{{count} Kurs in den Entwurf kopiert} other{{count} Kurse in den Entwurf kopiert}}",
   "sessionPlannerCopyWeek": "Letzte Woche kopieren",
+  "sessionPlannerDayEmpty": "An diesem Tag kein Kurs.",
   "sessionPlannerDiscard": "Entwurf verwerfen",
   "sessionPlannerDraftCount": "{count, plural, one{{count} Änderung zu veröffentlichen} other{{count} Änderungen zu veröffentlichen}}",
   "sessionPlannerDraftEmpty": "Noch nichts geplant. Klicken Sie auf eine freie Zeit, ziehen Sie einen Kurs oder drücken Sie N.",
@@ -21278,6 +21354,30 @@
   "sessionRoomsEmpty": "Noch kein Raum.",
   "sessionRoomsSubtitle": "Die Räume, in denen Sitzungen stattfinden, mit ihrer Art und der Zahl der Personen, die sie fassen.",
   "sessionRoomsTitle": "Kursräume",
+  "sessionRosterAll": "Alle",
+  "sessionRosterBookedAgain": "{person} ist wieder gebucht.",
+  "sessionRosterCameAt": "Anwesend seit {time}",
+  "sessionRosterCheckIn": "Einchecken",
+  "sessionRosterCheckedIn": "{person} ist eingecheckt.",
+  "sessionRosterClosedNote": "Die Anwesenheit dieser Sitzung ist abgeschlossen: niemand kann mehr eingecheckt oder markiert werden.",
+  "sessionRosterCounts": "{attended, plural, one{{attended} da} other{{attended} da}} · {booked, plural, one{{booked} gebucht} other{{booked} gebucht}} von {capacity, plural, one{{capacity} Platz} other{{capacity} Plätzen}}",
+  "sessionRosterDidNotCome": "Nicht erschienen",
+  "sessionRosterFailed": "Das hat nicht funktioniert. Es wurde nichts geändert.",
+  "sessionRosterLost": "Die Antwort ist nicht angekommen. Erneut senden ist sicher: niemand wird doppelt eingecheckt.",
+  "sessionRosterMarkedAbsent": "{person} ist als nicht erschienen markiert.",
+  "sessionRosterMine": "Meine",
+  "sessionRosterNextDay": "Nächster Tag",
+  "sessionRosterNone": "An diesem Tag findet kein Kurs statt.",
+  "sessionRosterParticipants": "Teilnehmende",
+  "sessionRosterPeopleNone": "Für diese Sitzung ist noch niemand gebucht.",
+  "sessionRosterPreviousDay": "Vorheriger Tag",
+  "sessionRosterSendAgain": "Erneut senden",
+  "sessionRosterStateAttended": "Anwesend",
+  "sessionRosterStateBooked": "Gebucht",
+  "sessionRosterStateHeld": "Platz reserviert",
+  "sessionRosterStateNoShow": "Nicht erschienen",
+  "sessionRosterTitle": "Teilnehmerliste",
+  "sessionRosterUndo": "Rückgängig",
   "sessionSaveFailed": "Es konnte nicht gespeichert werden.",
   "sessionSubscriptionCancelledFrom": "Gekündigt ab {date}",
   "@sessionSubscriptionCancelledFrom": {
@@ -21687,6 +21787,7 @@
   "@settingHintSecurityInvitationExpiryDays": {
     "description": "#2485 settings: Setting hint."
   },
+  "settingHintSessionsAttendanceCloseMinutes": "Wie viele Minuten nach einer Sitzung ihre Anwesenheit schließt: Wer nicht gekommen ist, gilt dann als nicht erschienen.",
   "settingHintSessionsBookingClosesMinutes": "Wie viele Minuten vor einem Kurs die Buchung schließt. 0 lässt sie bis zum Beginn offen.",
   "@settingHintSessionsBookingClosesMinutes": {
     "description": "#3632 a booking rule in the settings"
@@ -21699,6 +21800,7 @@
   "@settingHintSessionsCancelDeadlineHours": {
     "description": "#3632 a booking rule in the settings"
   },
+  "settingHintSessionsCheckInOpensMinutes": "Wie viele Minuten vor einer Sitzung das Team und der Eingang Personen erfassen können.",
   "settingHintSessionsLateCancelCost": "credit: die genutzte Sitzung bleibt verbraucht; nothing: sie kommt zurück.",
   "@settingHintSessionsLateCancelCost": {
     "description": "#3632 a booking rule in the settings"
@@ -21723,6 +21825,7 @@
   "@settingHintSessionsOfferHoldMinutes": {
     "description": "#3632 a booking rule in the settings"
   },
+  "settingHintSessionsSelfCheckInMinutes": "Wie viele Minuten vor einer Sitzung sich eine Person in der App selbst erfassen kann. 0: nur das Team und der Eingang erfassen.",
   "settingHintSessionsWaitingList": "Ein frei gewordener Platz geht an die erste wartende Person.",
   "@settingHintSessionsWaitingList": {
     "description": "#3632 a booking rule in the settings"
@@ -22005,6 +22108,7 @@
   "@settingLabelSecurityInvitationExpiryDays": {
     "description": "#2485 settings: Setting label."
   },
+  "settingLabelSessionsAttendanceCloseMinutes": "Kurse: Anwesenheit schließt (Minuten danach)",
   "settingLabelSessionsBookingClosesMinutes": "Kurse: Buchung schließt (Minuten vorher)",
   "@settingLabelSessionsBookingClosesMinutes": {
     "description": "#3632 a booking rule in the settings"
@@ -22017,6 +22121,7 @@
   "@settingLabelSessionsCancelDeadlineHours": {
     "description": "#3632 a booking rule in the settings"
   },
+  "settingLabelSessionsCheckInOpensMinutes": "Kurse: Erfassung öffnet (Minuten vorher)",
   "settingLabelSessionsLateCancelCost": "Kurse: was eine späte Stornierung kostet",
   "@settingLabelSessionsLateCancelCost": {
     "description": "#3632 a booking rule in the settings"
@@ -22041,6 +22146,7 @@
   "@settingLabelSessionsOfferHoldMinutes": {
     "description": "#3632 a booking rule in the settings"
   },
+  "settingLabelSessionsSelfCheckInMinutes": "Kurse: Selbsterfassung (Minuten vorher)",
   "settingLabelSessionsWaitingList": "Kurse: ein voller Kurs führt eine Warteliste",
   "@settingLabelSessionsWaitingList": {
     "description": "#3632 a booking rule in the settings"
@@ -26944,7 +27050,6 @@
   "tillDrawerClosedTitle": "Kasse geschlossen",
   "tillDrawerConsoleEmpty": "Auf keinem Terminal ist ein Verkauf offen. Was ein Terminal erfasst, erscheint hier, sobald es gewählt wird, mit den Preisen von Deskilo.",
   "tillDrawerConsoleLine": "{quantity} × {label}",
-  "tillDrawerConsoleRevision": "Offener Verkauf, Änderung {revision}",
   "tillDrawerConsoleTitle": "Terminal-Konsole",
   "tillDrawerCounted": "Im Fach gezähltes Bargeld",
   "tillDrawerCountedHelp": "Zählen Sie, was in der Schublade liegt.",
@@ -26966,9 +27071,12 @@
   "tillDrawerEntryPaidIn": "Einlage",
   "tillDrawerEntryPaidOut": "Entnahme",
   "tillDrawerEntryPurchase": "Bezahlt für den Einkauf",
-  "tillDrawerEntryPurchaseNone": "Kein Einkauf",
   "tillDrawerEntryPurchaseNoneToName": "Kein Einkauf in dieser Währung zu nennen.",
   "tillDrawerEntryPurchaseNotAllowed": "Den bezahlten Einkauf zu nennen, braucht das Recht, die Finanzen zu sehen oder Einkäufe zu verwalten.",
+  "tillDrawerEntryPurchaseSearch": "Lieferant oder Referenz eingeben.",
+  "@tillDrawerEntryPurchaseSearch": {
+    "description": "#4632 the paid-out purchase field: how a purchase is found"
+  },
   "tillDrawerEntryReason": "Grund",
   "tillDrawerEntryReasonMissing": "Wählen Sie einen Grund.",
   "tillDrawerEntrySubmit": "Erfassen",
@@ -26978,6 +27086,10 @@
   "tillDrawerFailed": "Die Kasse konnte das nicht ausführen. Versuchen Sie es erneut.",
   "tillDrawerFloat": "Wechselgeld in der Schublade",
   "tillDrawerFloatHelp": "Das Bargeld, mit dem die Schublade beginnt, jetzt gezählt.",
+  "tillDrawerJournal": "Kassenjournal",
+  "@tillDrawerJournal": {
+    "description": "#4633 the tills page's button to the till journal (France)"
+  },
   "tillDrawerKickFailed": "Die Kassenlade ging nicht auf. Prüfen Sie den Drucker, an dem sie hängt.",
   "tillDrawerLoadFailed": "Die Kassen konnten nicht gelesen werden.",
   "tillDrawerManage": "Kassen und Schubladen",
@@ -26991,6 +27103,14 @@
   "tillDrawerOpenFirstTitle": "Keine Kasse ist offen",
   "tillDrawerOpenTitle": "{till} öffnen",
   "tillDrawerOpened": "Die Kassenlade ist offen.",
+  "tillDrawerReasonsAsk": "Wer die Kasse einrichtet, legt die Gründe an.",
+  "@tillDrawerReasonsAsk": {
+    "description": "#4629 a drawer sheet: who adds the reasons, for whoever does not keep them"
+  },
+  "tillDrawerReasonsNone": "Dieses Unternehmen hat noch keinen Grund dieser Art.",
+  "@tillDrawerReasonsNone": {
+    "description": "#4629 a drawer sheet: no active reason of the kind asked"
+  },
   "tillDrawerRefusalAboveLimit": "Eine so hohe Entnahme erfasst jemand, der ausgehende Zahlungen erfassen darf.",
   "tillDrawerRefusalAlreadyOpen": "Diese Kasse ist schon offen. Zählen und schließen Sie sie, bevor Sie sie erneut öffnen oder abschalten.",
   "tillDrawerRefusalDenominations": "Die Zählungen nach Stückelung ergeben nicht den Betrag.",
@@ -27035,8 +27155,16 @@
   },
   "tillDrawerTillName": "Name der Kasse",
   "tillDrawerTillNewTitle": "Neue Kasse",
+  "tillDrawerTillNoSite": "Kein Standort",
+  "@tillDrawerTillNoSite": {
+    "description": "#4631 the till sheet: the site choice of a till at no site"
+  },
   "tillDrawerTillNotes": "Scheine und Münzen dieser Kasse",
   "tillDrawerTillNotesHint": "Die Kasse wird mit diesen gezählt. Keiner abgeschaltet: alle der Währung.",
+  "tillDrawerTillNotesKeepOne": "Eine Kasse behält mindestens einen Schein oder eine Münze.",
+  "@tillDrawerTillNotesKeepOne": {
+    "description": "#4631 the till sheet: said when the last note or coin is switched off"
+  },
   "tillDrawerTillReceipt": "Beleg nach einem Verkauf",
   "@tillDrawerTillReceipt": {
     "description": "#4366 the till sheet: what the till offers of the receipt once a sale is made"
@@ -27062,7 +27190,10 @@
     "description": "#4366 the till sheet: what the till offers of the receipt once a sale is made"
   },
   "tillDrawerTillSave": "Kasse speichern",
-  "tillDrawerTitle": "Kassenschublade",
+  "tillDrawerTse": "Signatureinheit",
+  "@tillDrawerTse": {
+    "description": "#4633 the tills page's button to the TSE, the signature unit (Germany)"
+  },
   "tillFailed": "Die Kasse konnte das nicht ausführen. Versuchen Sie es erneut.",
   "tillJournalArchiveBroken": "{count, plural, one{Dieses Archiv ist nicht vollständig: ein Eintrag wurde entfernt, geändert oder verschoben, oder seine Signatur gilt nicht.} other{Dieses Archiv ist nicht vollständig: {count} Einträge wurden entfernt, geändert oder verschoben, oder ihre Signaturen gelten nicht.}}",
   "@tillJournalArchiveBroken": {

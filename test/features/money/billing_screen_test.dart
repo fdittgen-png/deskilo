@@ -5,6 +5,7 @@
 import 'dart:async';
 
 import 'package:deskilo/app/app.dart';
+import 'package:deskilo/features/money/providers/money_providers.dart' show allPackagesProvider, feeBandsProvider, subscriptionLevelsProvider;
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
@@ -73,6 +74,7 @@ void main() {
       find.widgetWithText(TextField, '250'),
       '300',
     );
+    await tester.pump(); // #4646 -- Save is offered once the edit is drawn
     await tester.tap(find.text('Save').first);
     await tester.pumpAndSettle();
 
@@ -89,6 +91,7 @@ void main() {
 
     // Second band's upper boundary below the first band's 25.
     await tester.enterText(find.widgetWithText(TextField, '50'), '20');
+    await tester.pump(); // #4646 -- Save is offered once the edit is drawn
     await tester.tap(find.text('Save').first);
     await tester.pumpAndSettle();
 
@@ -97,6 +100,34 @@ void main() {
       findsOneWidget,
     );
     expect(money.feeBands, before);
+  });
+
+  // #4651 -- a band's mistake stands under its own field, and goes when it is corrected
+  testWidgets('a band mistake is said under its own field, and goes when corrected', (tester) async {
+    await pumpBilling(tester);
+    await tester.enterText(find.byKey(const ValueKey('billing-band-fee-0')), 'abc');
+    await tester.pump(); // #4646 -- Save is offered once the edit is drawn
+    await tester.tap(find.byKey(const ValueKey('billing-save')));
+    await _settle(tester);
+    final fee = find.byKey(const ValueKey('billing-band-fee-0'));
+    expect(find.descendant(of: fee, matching: find.text('A number, please.')), findsOneWidget);
+    expect(find.text('A number, please.'), findsOneWidget, reason: 'under that field only');
+    await tester.enterText(fee, '12');
+    await tester.pump();
+    expect(find.text('A number, please.'), findsNothing);
+  });
+
+  // #4651 -- a read of the business again keeps the editor: what is typed stays
+  testWidgets('a reload while editing keeps what is typed', (tester) async {
+    await pumpBilling(tester);
+    await tester.enterText(find.byKey(const ValueKey('billing-level-value')), '42');
+    ProviderScope.containerOf(tester.element(find.byKey(const ValueKey('billing-save'))))
+      ..invalidate(feeBandsProvider)
+      ..invalidate(subscriptionLevelsProvider)
+      ..invalidate(allPackagesProvider);
+    await tester.pump();
+    await _settle(tester);
+    expect(find.descendant(of: find.byKey(const ValueKey('billing-level-value')), matching: find.text('42')), findsOneWidget);
   });
 
   testWidgets('adding a band splits the last one; removing merges it back',
@@ -108,6 +139,7 @@ void main() {
     // Midpoint of (50,100] is 75.
     expect(find.text('from 75%'), findsOneWidget);
 
+    await tester.pump(); // #4646 -- Save is offered once the edit is drawn
     await tester.tap(find.text('Save').first);
     await tester.pumpAndSettle();
     expect(money.feeBands, hasLength(4));
@@ -117,6 +149,7 @@ void main() {
     // into the previous band, (25,50] → (25,75].
     await tester.tap(find.byIcon(Icons.remove_circle_outline).at(2));
     await tester.pumpAndSettle();
+    await tester.pump(); // #4646 -- Save is offered once the edit is drawn
     await tester.tap(find.text('Save').first);
     await tester.pumpAndSettle();
     expect(money.feeBands, hasLength(3));
@@ -147,6 +180,7 @@ void main() {
     expect(find.widgetWithText(TextField, '150'), findsNothing);
     expect(find.widgetWithText(TextField, '8'), findsNothing);
 
+    await tester.pump(); // #4646 -- Save is offered once the edit is drawn
     await tester.tap(find.text('Save').first);
     await tester.pumpAndSettle();
     expect(money.feeBands, hasLength(2));
@@ -190,6 +224,7 @@ void main() {
     expect(find.widgetWithText(TextField, '250'), findsOneWidget);
     expect(find.widgetWithText(TextField, '15'), findsNothing);
 
+    await tester.pump(); // #4646 -- Save is offered once the edit is drawn
     await tester.tap(find.text('Save').first);
     await tester.pumpAndSettle();
     expect(money.feeBands, hasLength(2));
@@ -286,6 +321,62 @@ void main() {
     expect(find.text('Saved.'), findsOneWidget);
   });
 
+  // #4650 -- a wrong value is said under its field, and two quick presses add one package
+  testWidgets('a package without its values says which, and adds nothing', (tester) async {
+    final money = await pumpBilling(tester);
+    await tester.enterText(find.byKey(const ValueKey('billing-package-days')), 'x');
+    await tester.enterText(find.widgetWithText(TextField, 'Price'), 'abc');
+    await tester.tap(find.byTooltip('Add package'));
+    await _settle(tester);
+    expect(find.text('Give it a name.'), findsOneWidget);
+    expect(find.text('A whole number of days, at least 1.'), findsOneWidget);
+    expect(find.text('A number, please.'), findsOneWidget);
+    expect(money.packages, hasLength(1));
+  });
+
+  testWidgets('two quick presses of Add package add one package', (tester) async {
+    final money = await pumpBilling(tester);
+    await tester.enterText(find.byKey(const ValueKey('billing-package-name')), '10-day pack');
+    await tester.enterText(find.byKey(const ValueKey('billing-package-days')), '10');
+    await tester.enterText(find.widgetWithText(TextField, 'Price'), '70');
+    await tester.tap(find.byTooltip('Add package'));
+    await tester.tap(find.byTooltip('Add package'), warnIfMissed: false);
+    await _settle(tester);
+    expect(money.packages, hasLength(2));
+  });
+
+  // #4650 -- a level outside 1 to 100 is said under its field
+  testWidgets('a level outside 1 to 100 says so', (tester) async {
+    await pumpBilling(tester);
+    await tester.enterText(find.byKey(const ValueKey('billing-level-value')), '250');
+    await tester.tap(find.byKey(const ValueKey('billing-add-level')));
+    await tester.pump();
+    expect(find.text('A percentage from 1 to 100.'), findsOneWidget);
+  });
+
+  // #4650 -- a package is corrected; a purchase keeps what it was bought at
+  testWidgets('a package is corrected in its sheet', (tester) async {
+    final money = await pumpBilling(tester);
+    await tester.tap(find.text('5-day pack'));
+    await _settle(tester);
+    await tester.enterText(find.byKey(const ValueKey('billing-package-edit-name')), '6-day pack');
+    await tester.enterText(find.byKey(const ValueKey('billing-package-edit-days')), '6');
+    await tester.tap(find.byKey(const ValueKey('billing-package-edit-save')));
+    await _settle(tester);
+    expect([money.packages.single.name, money.packages.single.days], ['6-day pack', 6]);
+    expect(find.text('6-day pack'), findsOneWidget);
+  });
+
+  testWidgets('a switched-off package is shown only when asked for', (tester) async {
+    await pumpBilling(tester);
+    await tester.tap(find.byKey(const ValueKey('billing-switch-package-5')));
+    await _settle(tester);
+    expect(find.text('5-day pack'), findsNothing, reason: 'switched off, it leaves the list');
+    await tester.tap(find.byKey(const ValueKey('billing-packages-show-off')));
+    await _settle(tester);
+    expect(find.text('5-day pack'), findsOneWidget);
+  });
+
   testWidgets('toggling a package off deactivates it (0042)', (tester) async {
     final money = await pumpBilling(tester);
 
@@ -313,7 +404,7 @@ void main() {
     // Default: the workspace default rate prices the bands (band-3 fee
     // 250.00 gross → 41.67 VAT at 20 %).
     expect(find.textContaining('(the workspace default'), findsOneWidget);
-    expect(find.textContaining('incl. VAT 41.67'), findsOneWidget);
+    expect(find.textContaining('incl. VAT €41.67'), findsOneWidget);
 
     await tester.tap(find.byKey(const ValueKey('billing-tariff-vat')));
     await tester.pumpAndSettle();
@@ -327,8 +418,8 @@ void main() {
     await _settle(tester);
     expect(workspace.workspaces[0].subscriptionVatRateId, 'vat-2');
     expect(find.textContaining('(the tariff rate)'), findsOneWidget);
-    expect(find.textContaining('incl. VAT 22.73'), findsOneWidget);
-    expect(find.textContaining('incl. VAT 41.67'), findsNothing);
+    expect(find.textContaining('incl. VAT €22.73'), findsOneWidget);
+    expect(find.textContaining('incl. VAT €41.67'), findsNothing);
   });
 
 
@@ -359,6 +450,7 @@ void main() {
 
     await tester.tap(find.byKey(const ValueKey('billing-percent-value-25')));
     await tester.enterText(find.widgetWithText(TextField, '50'), '20');
+    await tester.pump(); // #4646 -- Save is offered once the edit is drawn
     await tester.tap(find.byKey(const ValueKey('billing-save')));
     await _settle(tester);
 

@@ -14,19 +14,24 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../helpers/demo_money.dart';
 import '../../helpers/installed_reference_shims.dart';
 import '../../helpers/mock_providers.dart';
+
+/// A dropdown menu opens and closes within this.
+const _menuAnimation = Duration(milliseconds: 400);
 
 Future<FakeWorkspaceRepository> pumpIdentity(
   WidgetTester tester, {
   FakeWorkspaceRepository? workspace,
+  DemoMoney? money,
 }) async {
   workspace ??= FakeWorkspaceRepository.withWorkspace();
   await tester.binding.setSurfaceSize(const Size(800, 1600));
   addTearDown(() => tester.binding.setSurfaceSize(null));
   await tester.pumpWidget(
     ProviderScope(
-      overrides: standardTestOverrides(workspace: workspace),
+      overrides: standardTestOverrides(workspace: workspace, money: money),
       child: const DeskiloApp(),
     ),
   );
@@ -124,6 +129,42 @@ void main() {
     expect(saved.taxExemptionReason, 'Franchise en base de TVA');
   });
 
+  // #4656 -- a registration number typed before the regime changed is not sent with the VAT number that replaced it.
+  testWidgets('switching the regime after typing saves only the identifier shown', (tester) async {
+    final workspace = await pumpIdentity(tester);
+    await tester.enterText(find.byKey(const ValueKey('legal-identity-legal-id')), '812345678');
+    await tester.tap(find.byKey(const ValueKey('legal-identity-regime')));
+    await tester.pump();
+    await tester.pump(_menuAnimation);
+    await tester.tap(find.text('VAT-exempt (small-business scheme)').last);
+    await tester.pump();
+    await tester.pump(_menuAnimation);
+    await tester.enterText(find.byKey(const ValueKey('legal-identity-vat-id')), 'FR12812345678');
+    await reveal(tester, const ValueKey('legal-identity-save'));
+    await tester.tap(find.byKey(const ValueKey('legal-identity-save')));
+    await tester.pump();
+    await tester.pump(_menuAnimation);
+
+    final saved = workspace.workspaces.single;
+    expect(saved.vatId, 'FR12812345678');
+    expect(saved.legalId, isEmpty, reason: 'the hidden registration number is not sent');
+  });
+
+  // #4656 -- a refused e-invoice address is said where the person is, not only on its field far above.
+  testWidgets('a refused save says its first problem on screen', (tester) async {
+    final workspace = await pumpIdentity(tester);
+    // an identifier with no scheme of the list is refused
+    await reveal(tester, const ValueKey('legal-identity-einvoice-endpoint'));
+    await tester.enterText(find.byKey(const ValueKey('legal-identity-einvoice-endpoint')), 'x');
+    await reveal(tester, const ValueKey('legal-identity-save'));
+    await tester.tap(find.byKey(const ValueKey('legal-identity-save')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+
+    expect(find.byType(SnackBar), findsOneWidget, reason: 'the refusal is said at the button');
+    expect(workspace.workspaces.single.invoiceLegal['einvoice_endpoint_id'], isNot('x'), reason: 'nothing was saved');
+  });
+
   testWidgets(
       'declaring a VAT-charging workspace warns that the XML export stays '
       'off — the app cannot break VAT down per position', (tester) async {
@@ -136,6 +177,26 @@ void main() {
 
     expect(find.byKey(const ValueKey('legal-identity-vat-warning')),
         findsOneWidget);
+  });
+
+  // #4658 -- a business whose only rate is switched off has no rate in force, and is warned as one without a rate.
+  testWidgets('a VAT-charging business whose only rate is switched off is '
+      'warned', (tester) async {
+    await pumpIdentity(
+      tester,
+      money: DemoMoney()
+        ..vatRates = const [
+          VatRate(id: 'v-old', label: 'Old standard', percent: 19.6, isDefault: true, active: false),
+        ],
+    );
+    await tester.tap(find.byKey(const ValueKey('legal-identity-regime')));
+    await tester.pump();
+    await tester.pump(_menuAnimation);
+    await tester.tap(find.text('VAT-registered (charges VAT)').last);
+    await tester.pump();
+    await tester.pump(_menuAnimation);
+    expect(find.byKey(const ValueKey('legal-identity-vat-warning')), findsOneWidget);
+    expect(find.textContaining('Old standard'), findsNothing);
   });
 
   testWidgets(

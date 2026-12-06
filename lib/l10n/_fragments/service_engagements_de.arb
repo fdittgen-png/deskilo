@@ -14,7 +14,7 @@
   "engagementCancelReason": "Warum storniert wird",
   "engagementFromQuote": "Aus Angebot {reference}",
   "engagementFromInvoice": "Aus Rechnung {number}",
-  "engagementDirect": "Direkt vereinbart",
+  "engagementDirect": "Direkt angelegt",
   "engagementBilledOn": "Abgerechnet auf",
   "engagementLastStep": "Letzter Schritt",
   "engagementPaidOf": "{paid} von {total} bezahlt",
@@ -24,7 +24,7 @@
   "engagementOpenExisting": "Auftrag öffnen",
   "engagementDirectTitle": "Neuer Auftrag",
   "engagementFieldDescription": "Was bestellt ist",
-  "engagementSave": "Vereinbaren",
+  "engagementSave": "Auftrag anlegen",
   "engagementRefusedStale": "Der Auftrag hat sich inzwischen geändert. Er wurde neu gelesen: prüfen und erneut versuchen.",
   "engagementRefusedState": "Dieser Schritt ist im aktuellen Stand des Auftrags nicht möglich.",
   "engagementRefusedReused": "Diese Anfrage wurde schon für etwas anderes verwendet. Beginnen Sie neu.",
@@ -154,5 +154,15 @@
   },
   "@engagementUnreached": {
     "description": "service engagements (#4178)"
-  }
+  },
+  "engagementsNoCustomer": "Noch kein Kunde für einen Auftrag: legen Sie zuerst einen unter Rechnungskunden an.",
+  "@engagementsNoCustomer": {
+    "description": "#4628 New engagement: no customer exists yet"
+  },
+  "engagementDescriptionMissing": "Geben Sie an, was bestellt ist.",
+  "engagementQuantityMissing": "Geben Sie eine Menge über null an.",
+  "engagementCancelReasonMissing": "Geben Sie an, warum storniert wird.",
+  "engagementSaidStarted": "Der Auftrag ist begonnen.",
+  "engagementSaidDone": "Der Auftrag ist erledigt.",
+  "engagementSaidCancelled": "Der Auftrag ist storniert."
 }

@@ -25,7 +25,6 @@ fileLength lib/features/money/presentation/till_session.dart // #4574 a line run
 fileLength packages/deskilo_accounting_interchange/lib/src/fec_writer.dart // #2494 buildFecFile (cognitive 109, 480 lines) became FecWriter, moved whole from fec.dart (547 lines there); the length falls when the invoice, expense and repartition books split into their own files
 fileLength lib/features/money/presentation/accounting_export_run.dart // #2494 exportAccountingFile (cognitive 94) became AccountingExportRun, one method per format, moved whole from accounting_export.dart (505 lines there); the length falls when the bundle and SAF-T methods get their own files
 fileLength lib/features/money/presentation/report_defaults.dart // #2389 the stricter lints — cascades one section per line, reasoned ignores, if-elements.
-fileLength lib/features/money/presentation/screens/billing_screen.dart // #2386 within the former 600-line budget; split when next changed
 fileLength lib/features/money/presentation/widgets/expense_schedule_sheet.dart // #2357 the schedule asks the VAT its occurrences carry (expense_vat_fields.dart, shared with the expense sheet).
 fileLength lib/features/money/providers/money_providers.dart // #2484 the dunning rules provider reads the workspace's settings snapshot for the first reminder's delay (a setting now).
 fileLength lib/features/plan/data/supabase_floor_plan_repository.dart // #2011 +3: fetchTargetNames pages its three tables through one local helper
@@ -121,12 +120,9 @@ inlineRoute lib/features/money/presentation/screens/vat_declarations_screen.dart
 rawInsets lib/features/money/presentation/screens/customer_quote_editor_screen.dart // #4421 owned by the quote and invoice editor lane (#4405) while it is open
 rawInsets lib/features/money/presentation/standalone/standalone_invoice_screen.dart // #4421 owned by the quote and invoice editor lane (#4405) while it is open
 rawInsets lib/features/money/presentation/standalone/standalone_line_form.dart // #4421 owned by the quote and invoice editor lane (#4405) while it is open
-rawInsets lib/features/money/presentation/till_drawer/cash_entry_sheet.dart // #4421 owned by the till lane while its v2.2 work is open
-rawInsets lib/features/money/presentation/till_drawer/drawer_inputs.dart // #4421 owned by the till lane while its v2.2 work is open
 rawInsets lib/features/workspace/presentation/widgets/member_note_composer.dart // #4421 owned by the quote and invoice editor lane (#4405) while it is open
 rawGap lib/features/money/presentation/standalone/standalone_invoice_screen.dart // #4421 owned by the quote and invoice editor lane (#4405) while it is open
 rawGap lib/features/money/presentation/standalone/standalone_line_form.dart // #4421 owned by the quote and invoice editor lane (#4405) while it is open
-rawGap lib/features/money/presentation/till_drawer/drawer_inputs.dart // #4421 owned by the till lane while its v2.2 work is open
 rawMaxWidth lib/features/money/presentation/till_drawer/day_report_view.dart // #4421 owned by the till lane while its v2.2 work is open
 rawMaxWidth lib/features/money/presentation/till_drawer/till_day_screen.dart // #4421 owned by the till lane while its v2.2 work is open
 rawMaxWidth lib/features/money/presentation/till_screen.dart // #4421 owned by the till lane while its v2.2 work is open
@@ -167,4 +163,5 @@ demoFeatureImports workspace // #4621 the Demo's summary of the businesses (demo
 fileLength lib/features/task_recorder/domain/coverage_manifest.dart // #4621 the manifest gains `/businesses`, one route a line; the file stood at 522
 fileLength lib/features/workspace/domain/workspace_feature.dart // #4621 the enum gains `businessesSummary` beside #4620's `mainActivitiesOrder`, one value a line; the file stood at 574
 fileLength lib/features/workspace/domain/workspace_feature.dart // #4681 the enum gains `promotions`, one value a line; the file stood at 575 (after #4621)
-fileLength lib/core/help/help_anchors.dart // #4621 the anchor of the businesses summary, one constant a line (the anchors are one registry); the file stood at 500
+fileLength lib/core/help/help_anchors.dart // #4621 the anchor of the businesses summary, one constant a line (the anchors are one registry); the file stood at 500; #3635 the roster's anchor, one more constant
+fileLength lib/features/money/presentation/screens/legal_identity_screen.dart // #4646 #4656 Save only on a change, leaving asks, only the identifier shown is sent, a refusal said on screen; one page of one form, split already into its sections; the file stood at 498

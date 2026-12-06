@@ -8729,6 +8729,12 @@ abstract class AppLocalizations {
   /// **'Verified business'**
   String get billingCustomerLinkVerified;
 
+  /// #4640 a customer's link to the business that confirmed it, naming that business.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked to {business}'**
+  String billingCustomerLinkedTo(String business);
+
   /// the billing customer record (#4625): the button of the Business link and Account access groups; it opens the task where the link or the access is asked for, read and ended
   ///
   /// In en, this message translates to:
@@ -8843,6 +8849,12 @@ abstract class AppLocalizations {
   /// **'Fee bands'**
   String get billingFeeBands;
 
+  /// Pricing page, under the new subscription level field: the value typed is not a percentage the page accepts.
+  ///
+  /// In en, this message translates to:
+  /// **'A percentage from 1 to 100.'**
+  String get billingLevelRange;
+
   /// Label of the new-level percentage input
   ///
   /// In en, this message translates to:
@@ -8867,11 +8879,35 @@ abstract class AppLocalizations {
   /// **'Days'**
   String get billingPackageDays;
 
+  /// Pricing page, under a day package's number of days: what was typed is not a whole number of at least one.
+  ///
+  /// In en, this message translates to:
+  /// **'A whole number of days, at least 1.'**
+  String get billingPackageDaysInvalid;
+
+  /// Title of the sheet that corrects a day package's name, days and price.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct the package'**
+  String get billingPackageEdit;
+
+  /// Note at the top of the package correction sheet: past purchases keep what they were bought at.
+  ///
+  /// In en, this message translates to:
+  /// **'A package already bought keeps the name, the days and the price it was bought at.'**
+  String get billingPackageEditNote;
+
   /// Label of the new-package name field
   ///
   /// In en, this message translates to:
   /// **'Name'**
   String get billingPackageName;
+
+  /// Said when saving it failed: what was not saved, and to try again.
+  ///
+  /// In en, this message translates to:
+  /// **'The package was not saved. Try again.'**
+  String get billingPackageNotSaved;
 
   /// Summary line under a package name in the editor: day count and formatted price
   ///
@@ -8927,6 +8963,12 @@ abstract class AppLocalizations {
   /// **'Saved.'**
   String get billingSaved;
 
+  /// Switch under a list of packages or carnets that also shows the ones switched off.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the switched-off ones'**
+  String get billingShowSwitchedOff;
+
   /// Shown as a title in billing rules dialog (money).
   ///
   /// In en, this message translates to:
@@ -8950,6 +8992,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Issued on {day} for {month}'**
   String billingSubscriptionWhen(String day, String month);
+
+  /// #4646 billing: the package and carnet switches write at once, unlike the page's Save
+  ///
+  /// In en, this message translates to:
+  /// **'A package or a carnet switched on or off applies at once: it does not wait for Save.'**
+  String get billingSwitchesApplyAtOnce;
 
   /// Fee-band hint when the tariff carries its own configured rate (#542)
   ///
@@ -11487,11 +11535,23 @@ abstract class AppLocalizations {
   /// **'Half-days'**
   String get carnetHalfDays;
 
+  /// Pricing page, under a new carnet's number of half-days: the value must be from 1 to 500.
+  ///
+  /// In en, this message translates to:
+  /// **'From 1 to 500 half-days.'**
+  String get carnetHalfDaysRange;
+
   /// #1279 carnets: carnetName
   ///
   /// In en, this message translates to:
   /// **'Name'**
   String get carnetName;
+
+  /// Said when saving it failed: what was not saved, and to try again.
+  ///
+  /// In en, this message translates to:
+  /// **'The carnet was not saved. Try again.'**
+  String get carnetNotSaved;
 
   /// #1279 carnets: carnetSell
   ///
@@ -11516,6 +11576,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Valid for (months, empty = never expires)'**
   String get carnetValidity;
+
+  /// Pricing page, under a new carnet's validity in months: a whole number, or empty for a carnet that never ends.
+  ///
+  /// In en, this message translates to:
+  /// **'A whole number of months, or nothing for no end.'**
+  String get carnetValidityInvalid;
 
   /// #1279 carnets: carnetsEmpty
   ///
@@ -17739,16 +17805,28 @@ abstract class AppLocalizations {
   /// **'Why it is cancelled'**
   String get engagementCancelReason;
 
+  /// #4638 when an engagement is cancelled without a reason.
+  ///
+  /// In en, this message translates to:
+  /// **'Say why it is cancelled.'**
+  String get engagementCancelReasonMissing;
+
   /// service engagements (#4178)
   ///
   /// In en, this message translates to:
   /// **'Corrected by {number}'**
   String engagementCorrectedBy(String number);
 
+  /// #4638 under the description of a new engagement left empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Say what is ordered.'**
+  String get engagementDescriptionMissing;
+
   /// service engagements (#4178)
   ///
   /// In en, this message translates to:
-  /// **'Committed directly'**
+  /// **'Added directly'**
   String get engagementDirect;
 
   /// service engagements (#4178)
@@ -17811,6 +17889,12 @@ abstract class AppLocalizations {
   /// **'{paid} of {total} paid'**
   String engagementPaidOf(String paid, String total);
 
+  /// #4638 under the quantity of a new engagement that is missing or not above zero.
+  ///
+  /// In en, this message translates to:
+  /// **'Give a quantity above zero.'**
+  String get engagementQuantityMissing;
+
   /// service engagements (#4178)
   ///
   /// In en, this message translates to:
@@ -17853,10 +17937,28 @@ abstract class AppLocalizations {
   /// **'That engagement, quote, invoice or customer was not found.'**
   String get engagementRefusedUnknown;
 
+  /// #4638 said once an engagement was cancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'The engagement is cancelled.'**
+  String get engagementSaidCancelled;
+
+  /// #4638 said once an engagement was finished.
+  ///
+  /// In en, this message translates to:
+  /// **'The engagement is done.'**
+  String get engagementSaidDone;
+
+  /// #4638 said once an engagement was started.
+  ///
+  /// In en, this message translates to:
+  /// **'The engagement is started.'**
+  String get engagementSaidStarted;
+
   /// service engagements (#4178)
   ///
   /// In en, this message translates to:
-  /// **'Commit'**
+  /// **'Add the engagement'**
   String get engagementSave;
 
   /// service engagements (#4178)
@@ -17912,6 +18014,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'New engagement'**
   String get engagementsNew;
+
+  /// #4628 New engagement: no customer exists yet
+  ///
+  /// In en, this message translates to:
+  /// **'No customer to engage yet: add one in Billing customers first.'**
+  String get engagementsNoCustomer;
 
   /// service engagements (#4178)
   ///
@@ -35266,6 +35374,12 @@ abstract class AppLocalizations {
   /// **'Appointments'**
   String get lexiconWordAppointments;
 
+  /// #3635 a practice's and a salon's word for the people of a session
+  ///
+  /// In en, this message translates to:
+  /// **'Clients'**
+  String get lexiconWordClients;
+
   /// #3641 the word a business kind gives its sessions
   ///
   /// In en, this message translates to:
@@ -36004,6 +36118,12 @@ abstract class AppLocalizations {
   /// **'The DATEV consultant and client numbers and the account structure, kept once for each issuer instead of typed on every export.'**
   String get masterDataAccountingExportProfilesDesc;
 
+  /// Line under the Carnets card on the Master data page: what a carnet is.
+  ///
+  /// In en, this message translates to:
+  /// **'Bundles of half-days a member buys and spends on bookings.'**
+  String get masterDataCarnetsDesc;
+
   /// #4485 how many records a kind of master data holds, on its card
   ///
   /// In en, this message translates to:
@@ -36022,11 +36142,23 @@ abstract class AppLocalizations {
   /// **'The places the business keeps personal data in, with their purpose and the retention policy they follow.'**
   String get masterDataDataStoresDesc;
 
+  /// Line under the Day packages card on the Master data page: what a day package is.
+  ///
+  /// In en, this message translates to:
+  /// **'Days a member buys at once, at their own price.'**
+  String get masterDataDayPackagesDesc;
+
   /// #4512 expense categories: masterDataExpenseCategoriesDesc
   ///
   /// In en, this message translates to:
   /// **'The categories an expense or a receipt is filed under: your own list, in your own words.'**
   String get masterDataExpenseCategoriesDesc;
+
+  /// Line under the Fee bands card on the Master data page: what the fee bands set.
+  ///
+  /// In en, this message translates to:
+  /// **'What a subscription costs at each share of the month.'**
+  String get masterDataFeeBandsDesc;
 
   /// #4485 group of the Master data page: items, item groups, services
   ///
@@ -43880,6 +44012,12 @@ abstract class AppLocalizations {
   /// **'Approve the adjustment a stock count proposes.'**
   String get permAllowsApproveStockAdjustments;
 
+  /// #3635 the roles page: what checking people in allows
+  ///
+  /// In en, this message translates to:
+  /// **'Check a person in to a session and mark who did not come, until the attendance closes.'**
+  String get permAllowsCheckInSessions;
+
   /// #4448 the right to lay out the tills: what it allows
   ///
   /// In en, this message translates to:
@@ -44102,6 +44240,12 @@ abstract class AppLocalizations {
   /// **'Read members\' e-mails, managed identities and postal data.'**
   String get permAllowsViewPersonalData;
 
+  /// #3635 the roles page: what reading rosters allows
+  ///
+  /// In en, this message translates to:
+  /// **'Read who is booked in each session of the day and who came.'**
+  String get permAllowsViewRoster;
+
   /// #3628 roles at the desk: one line of what the permission allows
   ///
   /// In en, this message translates to:
@@ -44131,6 +44275,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Approve stock adjustments'**
   String get permApproveStockAdjustments;
+
+  /// #3635 the roles page: the right to check people in
+  ///
+  /// In en, this message translates to:
+  /// **'Check people in to classes'**
+  String get permCheckInSessions;
 
   /// #4448 the right to lay out the tills: its name
   ///
@@ -44401,6 +44551,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Read members\' personal data'**
   String get permViewPersonalData;
+
+  /// #3635 the roles page: the right to read rosters
+  ///
+  /// In en, this message translates to:
+  /// **'See the rosters of classes'**
+  String get permViewRoster;
 
   /// a permission in the role matrix (#3824)
   ///
@@ -50782,6 +50938,66 @@ abstract class AppLocalizations {
   /// **'The room is already taken at that time.'**
   String get refusalSessionRoomTaken;
 
+  /// #3635 refusal DKO14 badge_unknown
+  ///
+  /// In en, this message translates to:
+  /// **'This badge is not known.'**
+  String get refusalSessionRosterBadgeUnknown;
+
+  /// #3635 refusal DKO14 closed
+  ///
+  /// In en, this message translates to:
+  /// **'The attendance of this session is closed.'**
+  String get refusalSessionRosterClosed;
+
+  /// #3635 refusal DKO14 no_booking
+  ///
+  /// In en, this message translates to:
+  /// **'No place is booked in a session that is open now.'**
+  String get refusalSessionRosterNoBooking;
+
+  /// #3635 refusal DKO14 not_booked
+  ///
+  /// In en, this message translates to:
+  /// **'This person has no booked place in this session.'**
+  String get refusalSessionRosterNotBooked;
+
+  /// #3635 refusal DKO14 not_from_me
+  ///
+  /// In en, this message translates to:
+  /// **'Checking in from the app is not open for this session.'**
+  String get refusalSessionRosterNotFromMe;
+
+  /// #3635 refusal DKO14 not_held
+  ///
+  /// In en, this message translates to:
+  /// **'This place is not held, so nobody can check in to it.'**
+  String get refusalSessionRosterNotHeld;
+
+  /// #3635 refusal DKO14 any other reason
+  ///
+  /// In en, this message translates to:
+  /// **'The roster refused this. Nothing was changed.'**
+  String get refusalSessionRosterRefused;
+
+  /// #3635 refusal DKO14 span
+  ///
+  /// In en, this message translates to:
+  /// **'That period is too long to list: choose a shorter one.'**
+  String get refusalSessionRosterSpan;
+
+  /// #3635 refusal DKO14 too_early
+  ///
+  /// In en, this message translates to:
+  /// **'Too early: check-in opens shortly before the start, and nobody is marked as not come before it.'**
+  String get refusalSessionRosterTooEarly;
+
+  /// #3635 refusal DKO14 unknown
+  ///
+  /// In en, this message translates to:
+  /// **'This session or place no longer exists.'**
+  String get refusalSessionRosterUnknown;
+
   /// #3630 the refusal of the session model (1065): refusalSessionRule
   ///
   /// In en, this message translates to:
@@ -56265,6 +56481,12 @@ abstract class AppLocalizations {
   /// **'Copy last week'**
   String get sessionPlannerCopyWeek;
 
+  /// #3636 the planner on a phone: a day without classes
+  ///
+  /// In en, this message translates to:
+  /// **'No class this day.'**
+  String get sessionPlannerDayEmpty;
+
   /// #3636 the week planner at the desk: its draft and its publication
   ///
   /// In en, this message translates to:
@@ -56678,6 +56900,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Session rooms'**
   String get sessionRoomsTitle;
+
+  /// #3635 the roster: the day list of every session
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get sessionRosterAll;
+
+  /// #3635 the roster: a no-show was brought back to booked
+  ///
+  /// In en, this message translates to:
+  /// **'{person} is booked again.'**
+  String sessionRosterBookedAgain(String person);
+
+  /// #3635 the roster: when a person was checked in
+  ///
+  /// In en, this message translates to:
+  /// **'Came at {time}'**
+  String sessionRosterCameAt(String time);
+
+  /// #3635 the roster: check a person in
+  ///
+  /// In en, this message translates to:
+  /// **'Check in'**
+  String get sessionRosterCheckIn;
+
+  /// #3635 the roster: a person was checked in
+  ///
+  /// In en, this message translates to:
+  /// **'{person} is checked in.'**
+  String sessionRosterCheckedIn(String person);
+
+  /// #3635 the roster: the attendance of the session is closed
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance is closed for this session: nobody can be checked in or marked any more.'**
+  String get sessionRosterClosedNote;
+
+  /// #3635 the roster: how many came and are booked in a session
+  ///
+  /// In en, this message translates to:
+  /// **'{attended, plural, one{{attended} here} other{{attended} here}} · {booked, plural, one{{booked} booked} other{{booked} booked}} of {capacity, plural, one{{capacity} place} other{{capacity} places}}'**
+  String sessionRosterCounts(int attended, int booked, int capacity);
+
+  /// #3635 the roster: mark a person as not come
+  ///
+  /// In en, this message translates to:
+  /// **'Did not come'**
+  String get sessionRosterDidNotCome;
+
+  /// #3635 the roster: a command failed
+  ///
+  /// In en, this message translates to:
+  /// **'That did not work. Nothing was changed.'**
+  String get sessionRosterFailed;
+
+  /// #3635 the roster: the answer of a command did not arrive
+  ///
+  /// In en, this message translates to:
+  /// **'The answer did not arrive. Sending it again is safe: nobody is checked in twice.'**
+  String get sessionRosterLost;
+
+  /// #3635 the roster: a person was marked as not come
+  ///
+  /// In en, this message translates to:
+  /// **'{person} is marked as not come.'**
+  String sessionRosterMarkedAbsent(String person);
+
+  /// #3635 the roster: the day list of my own sessions
+  ///
+  /// In en, this message translates to:
+  /// **'Mine'**
+  String get sessionRosterMine;
+
+  /// #3635 the roster: next day button
+  ///
+  /// In en, this message translates to:
+  /// **'Next day'**
+  String get sessionRosterNextDay;
+
+  /// #3635 the roster: a day without a session
+  ///
+  /// In en, this message translates to:
+  /// **'No class on this day.'**
+  String get sessionRosterNone;
+
+  /// #3635 the roster: the people of a session (a lexicon key of the sessions surface)
+  ///
+  /// In en, this message translates to:
+  /// **'Participants'**
+  String get sessionRosterParticipants;
+
+  /// #3635 the roster: a session nobody is booked into
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody is booked into this session yet.'**
+  String get sessionRosterPeopleNone;
+
+  /// #3635 the roster: previous day button
+  ///
+  /// In en, this message translates to:
+  /// **'Previous day'**
+  String get sessionRosterPreviousDay;
+
+  /// #3635 the roster: send a command again
+  ///
+  /// In en, this message translates to:
+  /// **'Send again'**
+  String get sessionRosterSendAgain;
+
+  /// #3635 the roster: state of a place
+  ///
+  /// In en, this message translates to:
+  /// **'Came'**
+  String get sessionRosterStateAttended;
+
+  /// #3635 the roster: state of a place
+  ///
+  /// In en, this message translates to:
+  /// **'Booked'**
+  String get sessionRosterStateBooked;
+
+  /// #3635 the roster: state of a place
+  ///
+  /// In en, this message translates to:
+  /// **'Place held'**
+  String get sessionRosterStateHeld;
+
+  /// #3635 the roster: state of a place
+  ///
+  /// In en, this message translates to:
+  /// **'Did not come'**
+  String get sessionRosterStateNoShow;
+
+  /// #3635 the roster: page title and menu entry
+  ///
+  /// In en, this message translates to:
+  /// **'Roster'**
+  String get sessionRosterTitle;
+
+  /// #3635 the roster: bring a no-show back to booked
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get sessionRosterUndo;
 
   /// #3630 the rooms and practitioners editors: sessionSaveFailed
   ///
@@ -57681,6 +58047,12 @@ abstract class AppLocalizations {
   /// **'Days a personal invitation can be redeemed after it is created. Invitations already sent keep their date. Can only be shortened.'**
   String get settingHintSecurityInvitationExpiryDays;
 
+  /// #3635 settings: hint of sessions.attendance_close_minutes
+  ///
+  /// In en, this message translates to:
+  /// **'How many minutes after a session its attendance closes: whoever has not come is then a no-show.'**
+  String get settingHintSessionsAttendanceCloseMinutes;
+
   /// #3632 a booking rule in the settings
   ///
   /// In en, this message translates to:
@@ -57698,6 +58070,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Until how many hours before a class a booking is cancelled in time. A booking keeps the deadline it was made under.'**
   String get settingHintSessionsCancelDeadlineHours;
+
+  /// #3635 settings: hint of sessions.check_in_opens_minutes
+  ///
+  /// In en, this message translates to:
+  /// **'How many minutes before a session staff and the door can check people in.'**
+  String get settingHintSessionsCheckInOpensMinutes;
 
   /// #3632 a booking rule in the settings
   ///
@@ -57734,6 +58112,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'How long a place offered to a waiting person who must pay first is held for them.'**
   String get settingHintSessionsOfferHoldMinutes;
+
+  /// #3635 settings: hint of sessions.self_check_in_minutes
+  ///
+  /// In en, this message translates to:
+  /// **'How many minutes before a session a person can check themselves in from the app. 0: only staff and the door check people in.'**
+  String get settingHintSessionsSelfCheckInMinutes;
 
   /// #3632 a booking rule in the settings
   ///
@@ -58527,6 +58911,12 @@ abstract class AppLocalizations {
   /// **'Invitation validity'**
   String get settingLabelSecurityInvitationExpiryDays;
 
+  /// #3635 settings: label of sessions.attendance_close_minutes
+  ///
+  /// In en, this message translates to:
+  /// **'Classes: attendance closes (minutes after)'**
+  String get settingLabelSessionsAttendanceCloseMinutes;
+
   /// #3632 a booking rule in the settings
   ///
   /// In en, this message translates to:
@@ -58544,6 +58934,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Classes: cancel in time until (hours before)'**
   String get settingLabelSessionsCancelDeadlineHours;
+
+  /// #3635 settings: label of sessions.check_in_opens_minutes
+  ///
+  /// In en, this message translates to:
+  /// **'Classes: check-in opens (minutes before)'**
+  String get settingLabelSessionsCheckInOpensMinutes;
 
   /// #3632 a booking rule in the settings
   ///
@@ -58580,6 +58976,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Classes: a place offered is held for'**
   String get settingLabelSessionsOfferHoldMinutes;
+
+  /// #3635 settings: label of sessions.self_check_in_minutes
+  ///
+  /// In en, this message translates to:
+  /// **'Classes: self check-in (minutes before)'**
+  String get settingLabelSessionsSelfCheckInMinutes;
 
   /// #3632 a booking rule in the settings
   ///
@@ -72839,12 +73241,6 @@ abstract class AppLocalizations {
   /// **'{quantity} × {label}'**
   String tillDrawerConsoleLine(String quantity, String label);
 
-  /// #4450 the terminal console of the till drawer: the open sale a terminal rings up; the revision is the draft's change counter, a reference
-  ///
-  /// In en, this message translates to:
-  /// **'Open sale, change {revision}'**
-  String tillDrawerConsoleRevision(String revision);
-
   /// #4450 the terminal console of the till drawer: the open sale a terminal rings up
   ///
   /// In en, this message translates to:
@@ -72971,12 +73367,6 @@ abstract class AppLocalizations {
   /// **'Paid for the purchase'**
   String get tillDrawerEntryPurchase;
 
-  /// #4367 till sessions: a paid-out that names no purchase
-  ///
-  /// In en, this message translates to:
-  /// **'No purchase'**
-  String get tillDrawerEntryPurchaseNone;
-
   /// #4367 till sessions: a paid-out with no purchase in the currency to name
   ///
   /// In en, this message translates to:
@@ -72988,6 +73378,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Naming the purchase this paid for needs the right to see the finances or to manage purchases.'**
   String get tillDrawerEntryPurchaseNotAllowed;
+
+  /// #4632 the paid-out purchase field: how a purchase is found
+  ///
+  /// In en, this message translates to:
+  /// **'Type the supplier or the reference.'**
+  String get tillDrawerEntryPurchaseSearch;
 
   /// #4367 till sessions: the cash drawer
   ///
@@ -73042,6 +73438,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The cash the drawer starts with, counted now.'**
   String get tillDrawerFloatHelp;
+
+  /// #4633 the tills page's button to the till journal (France)
+  ///
+  /// In en, this message translates to:
+  /// **'Till journal'**
+  String get tillDrawerJournal;
 
   /// #4368 the Open drawer key
   ///
@@ -73120,6 +73522,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The drawer is open.'**
   String get tillDrawerOpened;
+
+  /// #4629 a drawer sheet: who adds the reasons, for whoever does not keep them
+  ///
+  /// In en, this message translates to:
+  /// **'Whoever sets up the till adds the reasons.'**
+  String get tillDrawerReasonsAsk;
+
+  /// #4629 a drawer sheet: no active reason of the kind asked
+  ///
+  /// In en, this message translates to:
+  /// **'This business keeps no reason of this kind yet.'**
+  String get tillDrawerReasonsNone;
 
   /// #4367 till sessions: the cash drawer
   ///
@@ -73277,6 +73691,12 @@ abstract class AppLocalizations {
   /// **'New till'**
   String get tillDrawerTillNewTitle;
 
+  /// #4631 the till sheet: the site choice of a till at no site
+  ///
+  /// In en, this message translates to:
+  /// **'No site'**
+  String get tillDrawerTillNoSite;
+
   /// #4511 the section of the till sheet listing the notes and coins its drawer carries
   ///
   /// In en, this message translates to:
@@ -73288,6 +73708,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The drawer is counted in these. None switched off: all of the currency\'s.'**
   String get tillDrawerTillNotesHint;
+
+  /// #4631 the till sheet: said when the last note or coin is switched off
+  ///
+  /// In en, this message translates to:
+  /// **'A drawer keeps at least one note or coin.'**
+  String get tillDrawerTillNotesKeepOne;
 
   /// #4366 the till sheet: what the till offers of the receipt once a sale is made
   ///
@@ -73331,11 +73757,11 @@ abstract class AppLocalizations {
   /// **'Save the till'**
   String get tillDrawerTillSave;
 
-  /// #4367 till sessions: the cash drawer
+  /// #4633 the tills page's button to the TSE, the signature unit (Germany)
   ///
   /// In en, this message translates to:
-  /// **'Till drawer'**
-  String get tillDrawerTitle;
+  /// **'Signature unit'**
+  String get tillDrawerTse;
 
   /// #4366 the till
   ///

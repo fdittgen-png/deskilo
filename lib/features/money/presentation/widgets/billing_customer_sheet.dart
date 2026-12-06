@@ -14,6 +14,7 @@ import '../../../../core/parties/customer_capacity.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/address_region_field.dart';
 import '../../../../core/ui/country_field.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/billing_customer_commands.dart';
@@ -28,9 +29,10 @@ Future<bool> showBillingCustomerSheet(
   required String workspaceId,
   BillingParty? existing,
   required bool canSetCapacity,
+  VoidCallback? onStale,
 }) {
   final l10n = context.l10n;
-  final form = _BillingCustomerForm(existing, canSetCapacity: canSetCapacity);
+  final form = _BillingCustomerForm(existing, canSetCapacity: canSetCapacity, onStale: onStale);
   return showAppFormSheet(
     context,
     AppFormSheet(
@@ -56,7 +58,7 @@ Future<bool> showBillingCustomerSheet(
 
 /// The state of one open editor: its fields and the capacity being chosen.
 class _BillingCustomerForm {
-  _BillingCustomerForm(this.existing, {required this.canSetCapacity})
+  _BillingCustomerForm(this.existing, {required this.canSetCapacity, this.onStale})
     : _subdivision = existing?.draft.subdivision ?? '',
       capacity = existing?.capacity,
       fields = FormControllers({
@@ -108,6 +110,11 @@ class _BillingCustomerForm {
     return edited ? postalLayoutOf(draft.countryCode.trim().toUpperCase()).regionRefusal(draft.subdivision) : null;
   }
 
+  /// #4639 -- told when the server says the record changed or is gone: whoever
+  /// opened the sheet reads the customers again, so opening it again shows
+  /// the current record, not the one that was refused.
+  final VoidCallback? onStale;
+
   /// Sends the draft; null when saved, else the sentence to show.
   Future<String?> submit(
     AppLocalizations l10n,
@@ -119,6 +126,13 @@ class _BillingCustomerForm {
     final outcome = saved == null
         ? await commands.create(workspaceId, read(), capacity: stated, attempt: _attempt)
         : await commands.save(workspaceId, saved, read(), capacity: stated);
+    if (outcome case CommandRefused(
+      refusal: Refusal(
+        cause: BillingCustomerRefusal(kind: BillingCustomerRefusalKind.stale || BillingCustomerRefusalKind.unknownCustomer),
+      ),
+    )) {
+      onStale?.call();
+    }
     return switch (outcome) {
       CommandDone() => null,
       CommandRefused(refusal: Refusal(cause: BillingDraftInvalid())) =>
@@ -157,10 +171,12 @@ class _BillingCustomerForm {
       labels: (l10n.billingCustomerCourtesy, l10n.personalInfoFirstName),
       shares: (1, 2),
       first: AppTextField(
+        key: const ValueKey('billing-customer-courtesy'),
         controller: fields['courtesy'],
         label: l10n.billingCustomerCourtesy,
       ),
       second: AppTextField(
+        key: const ValueKey('billing-customer-first-name'),
         controller: fields['firstName'],
         label: l10n.personalInfoFirstName,
         autofillHints: const [AutofillHints.givenName],
@@ -168,6 +184,7 @@ class _BillingCustomerForm {
     ),
     const FormGap.small(),
     AppTextField(
+      key: const ValueKey('billing-customer-last-name'),
       controller: fields['lastName'],
       label: l10n.billingCustomerLastName,
       autofillHints: const [AutofillHints.familyName],
@@ -176,6 +193,7 @@ class _BillingCustomerForm {
 
   List<Widget> _address(AppLocalizations l10n, VoidCallback refresh) => [
     AppTextField(
+      key: const ValueKey('billing-customer-street'),
       controller: fields['street'],
       label: l10n.billingCustomerStreet,
       autofillHints: const [AutofillHints.fullStreetAddress],
@@ -185,11 +203,13 @@ class _BillingCustomerForm {
       labels: (l10n.personalInfoPostalCode, l10n.billingCustomerCity),
       shares: (2, 3),
       first: AppTextField(
+        key: const ValueKey('billing-customer-postal-code'),
         controller: fields['postalCode'],
         label: l10n.personalInfoPostalCode,
         autofillHints: const [AutofillHints.postalCode],
       ),
       second: AppTextField(
+        key: const ValueKey('billing-customer-city'),
         controller: fields['city'],
         label: l10n.billingCustomerCity,
         autofillHints: const [AutofillHints.addressCity],
@@ -233,6 +253,7 @@ class _BillingCustomerForm {
         label: l10n.billingCustomerVatId,
       ),
       second: AppTextField(
+        key: const ValueKey('billing-customer-legal-id'),
         controller: fields['legal'],
         label: l10n.billingCustomerLegalId,
       ),
@@ -250,6 +271,7 @@ class _BillingCustomerForm {
         autofillHints: const [AutofillHints.email],
       ),
       second: AppTextField(
+        key: const ValueKey('billing-customer-phone'),
         controller: fields['phone'],
         label: l10n.billingCustomerPhone,
         keyboardType: TextInputType.phone,
@@ -272,23 +294,17 @@ class _BillingCustomerForm {
     };
     return [
       const FormGap(),
-      PopupMenuButton<String>(
+      // #4643 -- the kit's choice control, never a menu over a decorator
+      AppDropdownField<String>(
         key: const ValueKey('billing-customer-capacity'),
-        initialValue: capacity ?? '',
-        onSelected: (chosen) {
-          capacity = chosen.isEmpty ? null : chosen;
+        label: l10n.billingCustomerCapacity,
+        value: capacity ?? '',
+        items: [for (final v in const ['business', 'consumer', '']) (v, name(v.isEmpty ? null : v))],
+        onChanged: (chosen) {
+          capacity = (chosen == null || chosen.isEmpty) ? null : chosen;
           _capacityChanged = true;
           refresh();
         },
-        itemBuilder: (_) => [
-          PopupMenuItem(value: 'business', child: Text(name('business'))),
-          PopupMenuItem(value: 'consumer', child: Text(name('consumer'))),
-          PopupMenuItem(value: '', child: Text(name(null))),
-        ],
-        child: InputDecorator(
-          decoration: InputDecoration(labelText: l10n.billingCustomerCapacity),
-          child: Text(name(capacity)),
-        ),
       ),
       const FormGap.small(),
       Text(

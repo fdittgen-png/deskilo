@@ -7,14 +7,18 @@
 // has to guess at.
 import '../../../core/data/app_failure_from.dart';
 import '../../../core/failure/app_failure.dart';
+import '../../../core/ids/request_id.dart';
 import '../domain/billing_customer.dart';
 
-/// What one open editor keeps of the creates that got no answer: what each
-/// sent. Nothing proves such a create did not arrive, so the same content
-/// saved again is first looked for among the customers; other content is
-/// another customer.
+/// What one open editor keeps across its saves: a request id per content it
+/// asked to create. The same content keeps its id, so a create sent again
+/// after a lost answer is answered with the customer the first one made
+/// (1099), also after other content was tried in between; other content is
+/// another request.
 class BillingCustomerCreateAttempt {
-  final _unanswered = <String>{};
+  final _ids = <String, String>{};
+
+  String _idFor(String content) => _ids.putIfAbsent(content, newRequestId);
 }
 
 class BillingCustomerCommands {
@@ -28,54 +32,26 @@ class BillingCustomerCommands {
 
   /// Creates a customer with no account. [capacity] is sent only when stated.
   ///
-  /// The server keeps no trace of a request, so a create sent twice is two
-  /// customers. [attempt] is the editor's memory across its saves: when a
-  /// create of this same content got no answer, the customers are read
-  /// first and a customer that holds exactly this content is the answer; a
-  /// create is sent only when there is none. A read that fails sends
-  /// nothing. The read cannot tell the customer that create made from one
-  /// that held the same content before it: either is the customer that was
-  /// asked for, and no second one is added.
+  /// The server makes one customer per request id. [attempt] is the editor's
+  /// memory across its saves: the same content saved again after an answer
+  /// that never came is sent with the same id, and the server answers it with
+  /// the customer the first save made, never a second one. Without an
+  /// [attempt] each call is a request of its own.
   Future<CommandOutcome<String>> create(
     String workspaceId,
     BillingPartyDraft draft, {
     String? capacity,
     BillingCustomerCreateAttempt? attempt,
-  }) async {
-    final content = _contentOf(draft, capacity);
-    final outcome = await _run(draft, () async {
-      if (attempt != null && attempt._unanswered.contains(content)) {
-        final made = await _madeWith(workspaceId, content);
-        if (made != null) return made;
-      }
-      return _repository.create(workspaceId, draft, capacity: capacity);
-    });
-    // Only an answer settles it: done, or refused in the server's words.
-    if (outcome is CommandUnreached<String>) {
-      attempt?._unanswered.add(content);
-    } else {
-      attempt?._unanswered.remove(content);
-    }
-    return outcome;
+  }) {
+    final requestId = attempt?._idFor(_contentOf(draft, capacity)) ?? newRequestId();
+    return _run(
+      draft,
+      () => _repository.create(workspaceId, draft, requestId: requestId, capacity: capacity),
+    );
   }
 
-  /// The billing customer that holds exactly [content], when the business
-  /// has one: the thirteen fields of the party as they are sent and stored
-  /// (trimmed, the country in capitals) and the capacity, stated or not. A
-  /// member that chose a billing identity is never it. Of several, the
-  /// first as the server lists them: each is the customer that was asked
-  /// for, and another create would only add one more.
-  Future<String?> _madeWith(String workspaceId, String content) async {
-    for (final party in await _repository.fetch(workspaceId)) {
-      if (party.isCustomerOnly &&
-          _contentOf(party.draft, party.capacity) == content) {
-        return party.subjectId;
-      }
-    }
-    return null;
-  }
-
-  /// What a create sends, as one comparable text.
+  /// What a create sends, as one comparable text: the thirteen fields as they
+  /// are stored (trimmed, the country in capitals) and the capacity.
   static String _contentOf(BillingPartyDraft draft, String? capacity) =>
       [...draft.toWire().values, capacity ?? ''].join(_fieldEnd);
 

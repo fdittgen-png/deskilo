@@ -26,13 +26,14 @@ import '../../providers/till_drawer_providers.dart';
 import '../screens/till_board_cashier.dart';
 import 'drawer_text.dart';
 import 'terminal_console.dart';
+import 'till_act.dart';
 import 'till_card.dart';
 import 'till_edit_sheet.dart';
 import 'tse_connection_sheet.dart';
 
 /// The drawer screen. [canManage] is whether the person may add and edit tills (the sites' managers).
 class TillDrawerScreen extends ConsumerWidget {
-  const TillDrawerScreen({super.key, required this.workspaceId, required this.currency, required this.canManage, this.canCloseDay = false, this.showBoards = false, this.drawerTransports = const [TillDrawerTransport.none], this.showTse = false, this.ownsTse = false, this.showJournal = false});
+  const TillDrawerScreen({super.key, required this.workspaceId, required this.currency, required this.canManage, this.canCloseDay = false, this.showBoards = false, this.drawerTransports = const [TillDrawerTransport.none], this.showTse = false, this.ownsTse = false, this.showJournal = false, this.showConsole = false});
 
   /// The open business; null while it is being read.
   final String? workspaceId;
@@ -56,6 +57,9 @@ class TillDrawerScreen extends ConsumerWidget {
   /// #4371 -- the French till journal: its closes and archives, for whoever sees the finances where it is on.
   final bool showJournal;
 
+  /// #4627 -- the console of what a till board rings up, where the business uses till boards.
+  final bool showConsole;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
@@ -63,8 +67,8 @@ class TillDrawerScreen extends ConsumerWidget {
     final window = WindowClass.of(context);
     final doors = <_Door>[
       if (canCloseDay) (key: 'drawer-day-close', label: l10n.tillDayTitle, open: () => context.push('/till/day')),
-      if (showJournal) (key: 'drawer-journal', label: l10n.featureCounterIscaFrTitle, open: () => context.push(Routes.tillJournal)),
-      if (showTse && workspaceId != null) (key: 'drawer-tse', label: l10n.tillTseConnectionTitle, open: () => _openTse(context, ref, workspaceId)),
+      if (showJournal) (key: 'drawer-journal', label: l10n.tillDrawerJournal, open: () => context.push(Routes.tillJournal)),
+      if (showTse && workspaceId != null) (key: 'drawer-tse', label: l10n.tillDrawerTse, open: () => runTillAct(context, 'tse', () => _openTse(context, ref, workspaceId))),
     ];
     // The doors are worded where the desk's crumbs carry the page's name; a narrower bar keeps its title whole and holds
     // them in one menu.
@@ -72,6 +76,9 @@ class TillDrawerScreen extends ConsumerWidget {
     final add = canManage && workspaceId != null ? () => showTillEditSheet(
             context,
             ref.read(tillDrawerCommandsProvider(workspaceId)),
+            // #4631 -- a new till is set up whole: its site, its receipt, its drawer and its notes and coins
+            currency: currency,
+            drawers: drawerTransports,
             offerSellingPlace: ref.read(tillSellingPlaceOfferedProvider),
           ) : null;
     const addKey = ValueKey('drawer-add-till');
@@ -80,7 +87,7 @@ class TillDrawerScreen extends ConsumerWidget {
     return Scaffold(
       appBar: pageBar(
         context,
-        title: l10n.tillDrawerTitle,
+        title: l10n.tillDrawerManage, // #4633 the menu's name
         actions: [
           if (worded)
             for (final door in doors) TextButton(key: ValueKey(door.key), onPressed: door.open, child: Text(door.label)),
@@ -93,12 +100,12 @@ class TillDrawerScreen extends ConsumerWidget {
                 for (final door in doors) PopupMenuItem(key: ValueKey(door.key), value: door, child: Text(door.label)),
               ],
             ),
-          HelpDot(l10n.tillDrawerTitle, anchor: HelpAnchor.moneyTillDrawer)],
+          HelpDot(l10n.tillDrawerManage, anchor: HelpAnchor.moneyTillDrawer)],
       ),
       bottomNavigationBar: add != null && addBelow
           ? BottomActionBar(actions: [FilledButton(key: addKey, onPressed: add, child: Text(l10n.tillDrawerAddTill))])
           : null,
-      body: workspaceId == null ? const LoadingView() : _Tills(workspaceId: workspaceId, currency: currency, canManage: canManage, showBoards: showBoards, drawerTransports: drawerTransports),
+      body: workspaceId == null ? const LoadingView() : _Tills(workspaceId: workspaceId, currency: currency, canManage: canManage, showBoards: showBoards, showConsole: showConsole, drawerTransports: drawerTransports),
     );
   }
 
@@ -132,12 +139,13 @@ abstract final class _TillsMetrics {
 }
 
 class _Tills extends ConsumerWidget {
-  const _Tills({required this.workspaceId, required this.currency, required this.canManage, required this.showBoards, required this.drawerTransports});
+  const _Tills({required this.workspaceId, required this.currency, required this.canManage, required this.showBoards, required this.showConsole, required this.drawerTransports});
 
   final String workspaceId;
   final String currency;
   final bool canManage;
   final bool showBoards;
+  final bool showConsole;
   final List<TillDrawerTransport> drawerTransports;
 
   @override
@@ -161,7 +169,7 @@ class _Tills extends ConsumerWidget {
               none: none,
               // a terminal rings up a sale with or without a till set up here: the console is there in both layouts
               side: [
-                TerminalConsole(workspaceId: workspaceId),
+                if (showConsole) TerminalConsole(workspaceId: workspaceId),
                 if (showBoards) TillBoardCashierCard(workspaceId: workspaceId),
               ],
             );

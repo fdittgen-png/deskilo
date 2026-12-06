@@ -111,7 +111,7 @@ Map<String, Object> menuTargetTree({required bool desk}) => {
   // #4620 -- the timetable and the till are main activities of who may use them: they open the menu, not their group.
   // #3636 -- the week planner opens the studio's operations; its setup holds the resources and the products.
   'studio': {
-    'studio-operations': ['session-planner'],
+    'studio-operations': ['session-roster', 'session-planner'],
     'studio-setup': ['session-rooms', 'session-practitioners', 'session-products'],
   },
   'sales': {

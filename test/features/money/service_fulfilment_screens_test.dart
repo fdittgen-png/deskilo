@@ -10,6 +10,7 @@ import 'package:deskilo/core/demo/data/fake_billing_customers.dart';
 import 'package:deskilo/core/demo/data/fake_customer_quotes.dart';
 import 'package:deskilo/core/demo/data/fake_service_fulfilments.dart';
 import 'package:deskilo/core/navigation/list_detail_route.dart';
+import 'package:deskilo/core/ui/async_read_body.dart' show ReadFailureBanner;
 import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/domain/service_fulfilment.dart';
 import 'package:deskilo/features/money/domain/standalone_invoice.dart';
@@ -23,6 +24,7 @@ import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show CommercialSourceKind;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -64,6 +66,24 @@ class _Repo extends FakeServiceFulfilmentRepository {
   /// The request identities steps were taken under, in order.
   final stepRequests = <String>[];
 
+  /// #4635 -- what the next direct engagement's caller hears after it was made: its answer is lost on the way back.
+  Exception? loseNextDirect;
+
+  @override
+  Future<FulfilmentOpened> openDirect(
+    String workspaceId, {
+    required String requestId,
+    required DirectEngagementInput input,
+  }) async {
+    final opened = await super.openDirect(workspaceId, requestId: requestId, input: input);
+    final lost = loseNextDirect;
+    if (lost != null) {
+      loseNextDirect = null;
+      throw lost;
+    }
+    return opened;
+  }
+
   @override
   Future<ServiceFulfilment> transition(
     String workspaceId,
@@ -91,10 +111,11 @@ class _Repo extends FakeServiceFulfilmentRepository {
 }
 
 class _Setup {
-  _Setup(this.repo, this.workspaceId);
+  _Setup(this.repo, this.workspaceId, this.quotes);
 
   final _Repo repo;
   final String workspaceId;
+  final FakeCustomerQuoteRepository quotes;
 }
 
 Future<_Setup> _open(
@@ -104,6 +125,7 @@ Future<_Setup> _open(
   bool seeded = true,
   Set<WorkspacePermission>? permissions,
   bool acceptedQuote = false,
+  bool noCustomer = false,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -168,7 +190,7 @@ Future<_Setup> _open(
     tester.element(find.byType(Scaffold).first),
   );
   final workspaceId = container.read(currentWorkspaceProvider).value!.id;
-  customers.seed(workspaceId, _lumi);
+  if (!noCustomer) customers.seed(workspaceId, _lumi);
   container.invalidate(billingCustomersProvider(workspaceId));
   if (acceptedQuote) {
     quotes
@@ -211,7 +233,7 @@ Future<_Setup> _open(
     container.invalidate(serviceFulfilmentsProvider(workspaceId));
     await _settle(tester);
   }
-  return _Setup(read, workspaceId);
+  return _Setup(read, workspaceId, quotes);
 }
 
 Future<void> _settle(WidgetTester tester) async {
@@ -226,6 +248,16 @@ Future<void> _tap(WidgetTester tester, String key) async {
   await tester.ensureVisible(target);
   await tester.tap(target);
   await _settle(tester);
+}
+
+/// The new engagement's form: the customer chosen, [description] and a quantity of two.
+Future<void> _fillDirect(WidgetTester tester, String description) async {
+  await tester.tap(find.byKey(const ValueKey('engagement-direct-customer')));
+  await _settle(tester);
+  await tester.tap(find.text('Atelier Lumi').last);
+  await _settle(tester);
+  await tester.enterText(find.byKey(const ValueKey('engagement-direct-description')), description);
+  await tester.enterText(find.byKey(const ValueKey('engagement-direct-quantity')), '2');
 }
 
 void main() {
@@ -275,6 +307,14 @@ void main() {
         },
       );
 
+      // #4628 -- with no customer, New engagement says so and leads to the customers; no empty sheet
+      testWidgets('New engagement without any customer says so and opens no sheet', (tester) async {
+        await _open(tester, size, '/money/engagements', seeded: false, noCustomer: true);
+        await _tap(tester, 'engagement-new');
+        expect(find.text(_en.engagementsNoCustomer), findsOneWidget);
+        expect(find.byKey(const ValueKey('engagement-direct-customer')), findsNothing);
+      });
+
       testWidgets('an engagement is committed from the form and then listed', (
         tester,
       ) async {
@@ -317,10 +357,11 @@ void main() {
         expect(all.single.scope.description, 'Workshop');
         expect(all.single.scope.quantity, '2');
         expect(all.single.scope.unit, 'kg');
-        for (final word
-            in name == 'phone' ? ['2 kg · Workshop'] : ['2 kg', 'Workshop']) {
-          expect(find.text(word), findsOneWidget);
-        }
+        // #4638 -- the engagement just added is the one on screen
+        expect(
+          tester.widget<Text>(find.byKey(const ValueKey('engagement-title'))).data,
+          '2 kg · Workshop',
+        );
       });
 
       testWidgets(
@@ -340,7 +381,9 @@ void main() {
           await _tap(tester, 'engagement-direct-save');
 
           expect(await s.repo.fulfilments(s.workspaceId), isEmpty);
-          expect(find.text(_en.engagementRefusedIncomplete), findsWidgets);
+          // #4638 -- each field its own sentence
+          expect(find.text(_en.engagementDescriptionMissing), findsOneWidget);
+          expect(find.text(_en.engagementQuantityMissing), findsOneWidget);
         },
       );
 
@@ -366,6 +409,7 @@ void main() {
             findsOneWidget,
           );
           expect(find.text(_en.engagementStateStarted), findsWidgets);
+          expect(find.text(_en.engagementSaidStarted), findsOneWidget, reason: '#4638 -- the step is said');
           await _tap(tester, 'engagement-step-done');
 
           final e = await s.repo.fulfilment(s.workspaceId, id);
@@ -436,7 +480,7 @@ void main() {
           await _tap(tester, 'engagement-step-cancelled');
           await _tap(tester, 'engagement-cancel-confirm');
           expect(
-            find.text(_en.engagementRefusedIncomplete),
+            find.text(_en.engagementCancelReasonMissing),
             findsOneWidget,
             reason: 'no reason: nothing is sent',
           );
@@ -444,8 +488,9 @@ void main() {
             (await s.repo.fulfilment(s.workspaceId, id)).state,
             FulfilmentState.ordered,
           );
+          // #4637 -- the question stays open with its message under the field
+          expect(find.byKey(const ValueKey('engagement-cancel-reason')), findsOneWidget);
 
-          await _tap(tester, 'engagement-step-cancelled');
           await tester.enterText(
             find.byKey(const ValueKey('engagement-cancel-reason')),
             'the customer withdrew',
@@ -484,4 +529,92 @@ void main() {
       );
     });
   }
+
+  // #4628 -- a business that is not read is said with Try again, never a blank page under the bar
+  testWidgets('the engagements of a business that is not read show the failure, not a blank page', (tester) async {
+    await pumpApp(
+      tester,
+      const ServiceFulfilmentsScreen(),
+      overrides: [
+        ...standardTestOverrides(),
+        currentWorkspaceProvider.overrideWith((ref) async => throw StateError('no business')),
+        enabledFeaturesSyncProvider.overrideWithValue({WorkspaceFeature.serviceFulfilment}),
+      ],
+    );
+    await _settle(tester);
+    expect(find.byType(ReadFailureBanner), findsOneWidget);
+  });
+
+  // #4636 -- where an engagement comes from opens
+  testWidgets('an engagement opened from a quote opens that quote', (tester) async {
+    final s = await _open(tester, const Size(1440, 900), '/money/engagements', seeded: false, acceptedQuote: true);
+    final q = (await s.quotes.quotes(s.workspaceId)).single;
+    final opened = await s.repo.openFromLine(
+      s.workspaceId,
+      requestId: 'from-quote',
+      kind: CommercialSourceKind.quote,
+      id: q.id,
+      lineId: q.current!.lines.first.lineId!,
+    );
+    GoRouter.of(tester.element(find.byType(Scaffold).first)).go('/money/engagements/${opened.fulfilment.id}');
+    await _settle(tester);
+
+    await _tap(tester, 'engagement-quote-${q.id}');
+    expect(find.byType(CustomerQuoteScreen), findsOneWidget);
+  });
+
+  // #4634 -- a choice the form needs shows its problem under it
+  testWidgets('saved without a customer, the customer field says what is missing', (tester) async {
+    final s = await _open(tester, const Size(1440, 900), '/money/engagements', seeded: false);
+    await _tap(tester, 'engagement-new');
+    await tester.enterText(find.byKey(const ValueKey('engagement-direct-description')), 'Workshop');
+    await _tap(tester, 'engagement-direct-save');
+
+    InputDecorator customer() => tester.widget<InputDecorator>(
+      find.descendant(of: find.byKey(const ValueKey('engagement-direct-customer')), matching: find.byType(InputDecorator)),
+    );
+    expect(customer().decoration.errorText, _en.quoteChooseCustomer);
+    expect(await s.repo.fulfilments(s.workspaceId), isEmpty, reason: 'nothing is sent');
+
+    await tester.tap(find.byKey(const ValueKey('engagement-direct-customer')));
+    await _settle(tester);
+    await tester.tap(find.text('Atelier Lumi').last);
+    await _settle(tester);
+    expect(customer().decoration.errorText, isNull, reason: 'a chosen customer clears it');
+  });
+
+  // #4635 -- the request identity follows what the form asks
+  group('after an answer that never came', () {
+    testWidgets('the same content saved again is the one engagement it made', (tester) async {
+      final s = await _open(tester, const Size(1440, 900), '/money/engagements', seeded: false);
+      await _tap(tester, 'engagement-new');
+      await _fillDirect(tester, 'Workshop');
+      s.repo.loseNextDirect = Exception('the connection is lost');
+      await _tap(tester, 'engagement-direct-save');
+      expect(find.text(_en.engagementUnreached), findsOneWidget);
+
+      await _tap(tester, 'engagement-direct-save');
+
+      expect((await s.repo.fulfilments(s.workspaceId)).map((e) => e.scope.description), ['Workshop']);
+      expect(find.byKey(const ValueKey('engagement-direct-save')), findsNothing, reason: 'the sheet is done');
+    });
+
+    testWidgets('corrected content is a new request and is accepted', (tester) async {
+      final s = await _open(tester, const Size(1440, 900), '/money/engagements', seeded: false);
+      await _tap(tester, 'engagement-new');
+      await _fillDirect(tester, 'Workshop');
+      s.repo.loseNextDirect = Exception('the connection is lost');
+      await _tap(tester, 'engagement-direct-save');
+
+      await tester.enterText(find.byKey(const ValueKey('engagement-direct-description')), 'Workshop, two days');
+      await _tap(tester, 'engagement-direct-save');
+
+      expect(find.text(_en.engagementRefusedReused), findsNothing);
+      expect(
+        (await s.repo.fulfilments(s.workspaceId)).map((e) => e.scope.description),
+        unorderedEquals(['Workshop', 'Workshop, two days']),
+      );
+      expect(find.byKey(const ValueKey('engagement-direct-save')), findsNothing);
+    });
+  });
 }

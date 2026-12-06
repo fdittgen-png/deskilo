@@ -18,6 +18,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/adaptive/window_class.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/row_menu.dart';
 import '../../../../core/ui/kit/status_chip.dart';
@@ -25,14 +26,15 @@ import '../../application/till_drawer_commands.dart';
 import '../../domain/till_drawer.dart';
 import '../../domain/till_drawer_rules.dart';
 import '../../providers/purchase_providers.dart';
+import '../../providers/supplier_providers.dart' show suppliersProvider;
 import '../../providers/till_drawer_providers.dart';
 import '../../providers/till_layout_providers.dart';
 import '../../providers/till_providers.dart';
 import 'cash_entry_sheet.dart';
 import 'close_sheet.dart';
-import 'drawer_text.dart';
 import 'offline_review.dart';
 import 'open_sheet.dart';
+import 'till_act.dart';
 import 'till_edit_sheet.dart';
 
 /// The card of [till]. [canManage] is whether the person may edit tills (the sites' managers).
@@ -103,10 +105,8 @@ class TillCard extends ConsumerWidget {
         break;
     }
     try {
-      return PaidOutPurchases.of(
-        await ref.read(purchasesProvider(workspaceId).future),
-        currency,
-      );
+      final purchases = await ref.read(purchasesProvider(workspaceId).future);
+      return PaidOutPurchases.of(purchases, currency, supplierNames: await _supplierNames(ref));
     } on Object catch (e, st) {
       TraceLogger.instance.warn(
         'money',
@@ -115,6 +115,16 @@ class TillCard extends ConsumerWidget {
         stackTrace: st,
       );
       return const PaidOutPurchases.off();
+    }
+  }
+
+  /// #4632 -- the suppliers' names, how the cashier knows a purchase; none when they cannot be read (the reference stays).
+  Future<Map<String, String>> _supplierNames(WidgetRef ref) async {
+    try {
+      return {for (final s in await ref.read(suppliersProvider(workspaceId).future)) s.id: s.name};
+    } on Object catch (e, st) {
+      TraceLogger.instance.warn('money', 'the suppliers a paid-out names were not read', error: e, stackTrace: st);
+      return const {};
     }
   }
 
@@ -268,17 +278,17 @@ class TillCard extends ConsumerWidget {
                     next(
                       'drawer-open-${till.id}',
                       l10n.tillDrawerOpenAction,
-                      () => _open(context, ref),
+                      () => runTillAct(context, 'open-${till.id}', () => _open(context, ref)),
                     ),
                   if (session != null) ...[
                     next(
                       'drawer-close-${till.id}',
                       l10n.tillDrawerCloseAction,
-                      () => _close(context, ref, session),
+                      () => runTillAct(context, 'close-${till.id}', () => _close(context, ref, session)),
                     ),
                     OutlinedButton(
                       key: ValueKey('drawer-entry-${till.id}'),
-                      onPressed: () => _entry(context, ref, session),
+                      onPressed: () => runTillAct(context, 'entry-${till.id}', () => _entry(context, ref, session)),
                       child: Text(l10n.tillDrawerCashAction),
                     ),
                   ],
@@ -313,16 +323,12 @@ class _Expected extends ConsumerWidget {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final money = appFormatOf(context).moneyIn(currency);
-    return ref
-        .watch(
-          drawerExpectedProvider((
-            workspaceId: workspaceId,
-            sessionId: sessionId,
-          )),
-        )
-        .when(
-          loading: () => const SizedBox.shrink(),
-          error: (e, _) => Text(drawerProblemText(l10n, e)),
+    final read = drawerExpectedProvider((workspaceId: workspaceId, sessionId: sessionId));
+    // #4628 -- loading, failure with Try again and the answer are three pictures
+    return AsyncReadBody.part(
+          value: ref.watch(read),
+          retryKey: ValueKey('drawer-expected-retry-$sessionId'),
+          onRetry: () => ref.invalidate(read),
           data: (cash) => Padding(
             padding: const EdgeInsets.only(top: AppSpacing.sm),
             child: cash == null

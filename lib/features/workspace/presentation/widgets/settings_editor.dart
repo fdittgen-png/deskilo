@@ -9,10 +9,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/settings/settings.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/trace/guarded.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/async_read_body.dart';
@@ -177,7 +179,7 @@ class _SettingTile extends ConsumerWidget {
           Row(
             children: [
               Expanded(
-                child: Text(places == null ? l10n.settingCurrentValue('$value', unit) : placeSettingText(l10n, '$value', places)),
+                child: Text(places == null ? l10n.settingCurrentValue(_valueText(context, value), unit) : placeSettingText(l10n, '$value', places)),
               ),
               IconButton(
                 key: ValueKey('setting-history-${d.key}'),
@@ -200,9 +202,17 @@ class _SettingTile extends ConsumerWidget {
   }
 
   Future<void> _showHistory(BuildContext context, WidgetRef ref) async {
-    final versions = await ref.read(settingsSourceProvider).history(workspaceId, definition.key);
-    if (!context.mounted) return;
     final l10n = context.l10n;
+    // #4649 -- a failed read of the history says so instead of doing nothing
+    var versions = const <SettingVersion>[];
+    final read = await runGuarded(
+      context,
+      domain: 'workspace',
+      message: 'setting history read failed',
+      errorText: l10n.readStateFailed,
+      action: () async => versions = await ref.read(settingsSourceProvider).history(workspaceId, definition.key),
+    );
+    if (!read || !context.mounted) return;
     final unit = settingUnitLabel(l10n, definition.unit);
     await showAppSheet<void>(
       context: context,
@@ -308,3 +318,11 @@ Future<void> showSettingsEditorSheet(
         ],
       ),
     );
+
+/// #4652 -- a rule's value in words: yes or no, a number as the reader writes it, anything else as it is stored.
+String _valueText(BuildContext context, Object? value) => switch (value) {
+  true => context.l10n.compareYes,
+  false => context.l10n.compareNo,
+  final num n => appFormatOf(context).number(n),
+  _ => '$value',
+};

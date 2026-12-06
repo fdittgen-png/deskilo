@@ -323,6 +323,18 @@ void main() {
           findsOneWidget,
         );
         expect(find.textContaining(_en.billingCustomerLinkVerified), findsOneWidget);
+
+        // #4640 -- the link itself names the business that confirmed it
+        await tester.tap(find.byKey(const ValueKey('billing-customer-row-c-lindner')));
+        await _frames(tester);
+        await tester.ensureVisible(find.byKey(const ValueKey('billing-customer-link-c-lindner')));
+        await _frames(tester);
+        await tester.tap(find.byKey(const ValueKey('billing-customer-link-c-lindner')));
+        await _frames(tester);
+        expect(
+          tester.widget<Text>(find.byKey(const ValueKey('billing-link-live-title'))).data,
+          _en.billingCustomerLinkedTo('Lindner Beratung GmbH'),
+        );
       });
     });
   }

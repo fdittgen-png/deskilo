@@ -45,6 +45,13 @@ class VatRateDraft {
 
   bool get isDated => validFrom != '1900-01-01' || validTo != null;
 
+  /// #4646 -- fires on every keystroke in the rate's fields.
+  Listenable get changes => Listenable.merge([label, percent, exemption]);
+
+  /// #4646 -- the rate as it stands, as one line: two drafts with the same line send the same rate.
+  String get signature =>
+      [rate.id, label.text, percent.text, group.wire, exemption.text, validFrom, validTo, supersedesId].join('|');
+
   void dispose() {
     label.dispose();
     percent.dispose();

@@ -3,7 +3,7 @@
   "budgets": {
     "partOfFiles": 7,
     "fileLength": {
-      "lib/core/help/help_anchors.dart": 501,
+      "lib/core/help/help_anchors.dart": 502,
 
       "lib/app/routes/money_routes.dart": 524,
 
@@ -53,7 +53,7 @@
 
       "lib/features/money/presentation/report_defaults.dart": 637,
 
-      "lib/features/money/presentation/screens/billing_screen.dart": 576,
+      "lib/features/money/presentation/screens/legal_identity_screen.dart": 560,
 
       "lib/features/money/presentation/till_screen.dart": 502,
 
@@ -143,7 +143,7 @@
 
       "lib/features/kiosk/presentation/widgets/kiosk_act_sheet.dart": 6,
 
-      "lib/features/money/presentation/screens/billing_screen.dart": 12,
+      "lib/features/money/presentation/screens/billing_screen.dart": 11,
 
       "lib/features/money/presentation/screens/legal_identity_screen.dart": 9,
 
@@ -715,10 +715,6 @@
 
       "lib/features/money/presentation/standalone/standalone_line_form.dart": 1,
 
-      "lib/features/money/presentation/till_drawer/cash_entry_sheet.dart": 1,
-
-      "lib/features/money/presentation/till_drawer/drawer_inputs.dart": 1,
-
       "lib/features/money/presentation/widgets/account_card.dart": 1,
 
       "lib/features/money/presentation/widgets/bill_view_cards.dart": 1,
@@ -823,8 +819,6 @@
       "lib/features/money/presentation/standalone/standalone_invoice_screen.dart": 1,
 
       "lib/features/money/presentation/standalone/standalone_line_form.dart": 1,
-
-      "lib/features/money/presentation/till_drawer/drawer_inputs.dart": 1,
 
       "lib/features/money/presentation/widgets/bill_view_cards.dart": 2,
 

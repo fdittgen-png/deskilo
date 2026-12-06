@@ -18,6 +18,7 @@ class FakeBillingAccessRepository implements BillingAccessRepository {
     required this.customerOf,
     required this.workspaceNameOf,
     required this.clock,
+    this.accountNameOf = _noName,
     this.mayManage = _always,
     String account = 'demo-account',
     String Function()? accountOf,
@@ -36,6 +37,11 @@ class FakeBillingAccessRepository implements BillingAccessRepository {
 
   /// The business a code names, as the preview answers it.
   final String Function(String workspaceId) workspaceNameOf;
+
+  /// #4640 -- the name of an account, as a grant it accepted names it (1101).
+  final String Function(String userId) accountNameOf;
+
+  static String _noName(String userId) => '';
 
   /// The signed-in account (who accepts). #4168 — the Demo reads it from the
   /// persona, so a grant is held by one login and never by whoever is looking.
@@ -126,7 +132,7 @@ class FakeBillingAccessRepository implements BillingAccessRepository {
     return [
       for (final r in _rows.reversed)
         if (r.workspaceId == workspaceId && r.subjectId == subjectId)
-          r.toGrant(),
+          r.toGrant(account: r.principal == null ? '' : accountNameOf(r.principal!)),
     ];
   }
 
@@ -250,8 +256,9 @@ class _Row {
   DateTime? acceptedAt, revokedAt;
   String revokeReason = '';
 
-  BillingAccessGrant toGrant() => BillingAccessGrant(
+  BillingAccessGrant toGrant({String account = ''}) => BillingAccessGrant(
     id: id,
+    account: account,
     subjectId: subjectId,
     invitedAt: invitedAt,
     expiresAt: expiresAt,

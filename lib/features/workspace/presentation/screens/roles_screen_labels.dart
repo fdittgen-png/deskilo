@@ -104,6 +104,8 @@ String _laterLabel(AppLocalizations l10n, WorkspacePermission permission) =>
           l10n.permOverrideTillPrice,
         WorkspacePermission.approveCounterDiscounts =>
           l10n.permApproveCounterDiscounts,
+        WorkspacePermission.viewRoster => l10n.permViewRoster,
+        WorkspacePermission.checkInSessions => l10n.permCheckInSessions,
         _ => permission.name,
       };
 
@@ -154,6 +156,8 @@ final Map<WorkspacePermission, String Function(AppLocalizations)> _allows = {
   WorkspacePermission.configureTill: (l10n) => l10n.permAllowsConfigureTill,
   WorkspacePermission.overrideTillPrice: (l10n) => l10n.permAllowsOverrideTillPrice,
   WorkspacePermission.approveCounterDiscounts: (l10n) => l10n.permAllowsApproveCounterDiscounts,
+  WorkspacePermission.viewRoster: (l10n) => l10n.permAllowsViewRoster,
+  WorkspacePermission.checkInSessions: (l10n) => l10n.permAllowsCheckInSessions,
 };
 
 /// The line of what [permission] allows.

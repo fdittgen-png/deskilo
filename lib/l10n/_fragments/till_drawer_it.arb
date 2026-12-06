@@ -1,5 +1,4 @@
 {
-  "tillDrawerTitle": "Cassetto di cassa",
   "tillDrawerNoTills": "Non c'è ancora nessuna cassa. Aggiungere la prima per iniziare a contare un cassetto.",
   "tillDrawerNoTillsPerson": "Nessuna cassa è ancora stata creata. La aggiunge chi gestisce le sedi.",
   "tillDrawerAddTill": "Aggiungere una cassa",
@@ -104,7 +103,6 @@
   "tillDrawerConsoleTitle": "Console del terminale",
   "tillDrawerConsoleEmpty": "Nessuna vendita è aperta su un terminale. Ciò che un terminale registra appare qui appena viene scelto, con i prezzi dati da Deskilo.",
   "tillDrawerConsoleLine": "{quantity} × {label}",
-  "tillDrawerConsoleRevision": "Vendita aperta, modifica {revision}",
   "settingLabelCounterLayoutMaxCells": "Dimensione del layout di cassa",
   "settingHintCounterLayoutMaxCells": "Il numero massimo di celle di un layout di cassa, su tutte le pagine e dimensioni. Un layout più grande viene rifiutato al salvataggio.",
   "settingLabelCounterLayoutCashierReorder": "I cassieri riordinano i tasti",
@@ -116,7 +114,6 @@
   "tillDrawerTillNotes": "Banconote e monete di questo cassetto",
   "tillDrawerTillNotesHint": "Il cassetto viene contato con queste. Nessuna disattivata: tutte quelle della valuta.",
   "tillDrawerEntryPurchase": "Pagato per l'acquisto",
-  "tillDrawerEntryPurchaseNone": "Nessun acquisto",
   "tillDrawerEntryPurchaseNotAllowed": "Indicare l'acquisto pagato richiede il diritto di vedere le finanze o di gestire gli acquisti.",
   "tillDrawerEntryPurchaseNoneToName": "Nessun acquisto in questa valuta da indicare.",
   "tillDrawerTillReceipt": "Scontrino dopo una vendita",
@@ -166,5 +163,33 @@
   "tillDrawerTillDrawerHint": "Una sola scelta per cassa: stampante e terminale non aprono mai lo stesso cassetto.",
   "@tillDrawerTillDrawerHint": {
     "description": "#4368 the till sheet: what opens the till's cash drawer"
+  },
+  "tillDrawerTillNoSite": "Nessuna sede",
+  "@tillDrawerTillNoSite": {
+    "description": "#4631 the till sheet: the site choice of a till at no site"
+  },
+  "tillDrawerTillNotesKeepOne": "Un cassetto conserva almeno una banconota o una moneta.",
+  "@tillDrawerTillNotesKeepOne": {
+    "description": "#4631 the till sheet: said when the last note or coin is switched off"
+  },
+  "tillDrawerReasonsNone": "Questa attività non ha ancora nessun motivo di questo tipo.",
+  "@tillDrawerReasonsNone": {
+    "description": "#4629 a drawer sheet: no active reason of the kind asked"
+  },
+  "tillDrawerReasonsAsk": "Chi configura la cassa aggiunge i motivi.",
+  "@tillDrawerReasonsAsk": {
+    "description": "#4629 a drawer sheet: who adds the reasons, for whoever does not keep them"
+  },
+  "tillDrawerJournal": "Giornale di cassa",
+  "@tillDrawerJournal": {
+    "description": "#4633 the tills page's button to the till journal (France)"
+  },
+  "tillDrawerTse": "Unità di firma",
+  "@tillDrawerTse": {
+    "description": "#4633 the tills page's button to the TSE, the signature unit (Germany)"
+  },
+  "tillDrawerEntryPurchaseSearch": "Digiti il fornitore o il riferimento.",
+  "@tillDrawerEntryPurchaseSearch": {
+    "description": "#4632 the paid-out purchase field: how a purchase is found"
   }
 }

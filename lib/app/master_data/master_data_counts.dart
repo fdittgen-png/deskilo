@@ -11,6 +11,7 @@ import '../../core/devices/connected_boards_provider.dart';
 import '../../features/money/providers/accounting_export_profile_providers.dart';
 import '../../features/money/providers/bank_statement_providers.dart';
 import '../../features/money/providers/billing_customer_providers.dart';
+import '../../features/money/providers/credit_providers.dart' show creditProductsProvider;
 import '../../features/money/providers/expense_category_providers.dart';
 import '../../features/money/providers/money_providers.dart';
 import '../../features/money/providers/payment_term_profile_providers.dart';
@@ -33,7 +34,7 @@ ProviderBase<AsyncValue<List<Object?>>> masterDataSource(
   String workspaceId,
 ) => switch (kind) {
   MasterDataKind.units => workspaceUnitListProvider(workspaceId),
-  MasterDataKind.vatRates => vatRatesProvider,
+  MasterDataKind.vatRates => vatRatesInForceProvider, // #4658 a rate switched off is not counted
   MasterDataKind.items => stockItemsProvider(workspaceId),
   MasterDataKind.itemGroups => itemGroupListProvider(workspaceId),
   MasterDataKind.services => serviceCatalogueProvider, // #4547 the services, not the products
@@ -57,5 +58,8 @@ ProviderBase<AsyncValue<List<Object?>>> masterDataSource(
   MasterDataKind.sessionPractitioners => sessionPractitionersProvider(workspaceId),
   MasterDataKind.sessionTimetable => sessionTimetableProvider(workspaceId),
   MasterDataKind.sessionProducts => sessionProductsProvider(workspaceId),
+  MasterDataKind.dayPackages => allPackagesProvider, // #4653
+  MasterDataKind.carnets => creditProductsProvider,
+  MasterDataKind.feeBands => feeBandsProvider,
   MasterDataKind.sites => sitesProvider,
 };

@@ -7304,6 +7304,16 @@
   "@billingCustomerLinkVerified": {
     "description": "#4168 marks a customer whose business confirmed the link."
   },
+  "billingCustomerLinkedTo": "Linked to {business}",
+  "@billingCustomerLinkedTo": {
+    "description": "#4640 a customer's link to the business that confirmed it, naming that business.",
+    "placeholders": {
+      "business": {
+        "type": "String",
+        "example": "Nordlicht GmbH"
+      }
+    }
+  },
   "billingCustomerManage": "Manage",
   "@billingCustomerManage": {
     "description": "the billing customer record (#4625): the button of the Business link and Account access groups; it opens the task where the link or the access is asked for, read and ended"
@@ -7380,6 +7390,10 @@
   "@billingFeeBands": {
     "description": "Section header of the fee-band editor"
   },
+  "billingLevelRange": "A percentage from 1 to 100.",
+  "@billingLevelRange": {
+    "description": "Pricing page, under the new subscription level field: the value typed is not a percentage the page accepts."
+  },
   "billingLevelValue": "Level (1–100)",
   "@billingLevelValue": {
     "description": "Label of the new-level percentage input"
@@ -7396,9 +7410,25 @@
   "@billingPackageDays": {
     "description": "Label of the new-package day-count field"
   },
+  "billingPackageDaysInvalid": "A whole number of days, at least 1.",
+  "@billingPackageDaysInvalid": {
+    "description": "Pricing page, under a day package's number of days: what was typed is not a whole number of at least one."
+  },
+  "billingPackageEdit": "Correct the package",
+  "@billingPackageEdit": {
+    "description": "Title of the sheet that corrects a day package's name, days and price."
+  },
+  "billingPackageEditNote": "A package already bought keeps the name, the days and the price it was bought at.",
+  "@billingPackageEditNote": {
+    "description": "Note at the top of the package correction sheet: past purchases keep what they were bought at."
+  },
   "billingPackageName": "Name",
   "@billingPackageName": {
     "description": "Label of the new-package name field"
+  },
+  "billingPackageNotSaved": "The package was not saved. Try again.",
+  "@billingPackageNotSaved": {
+    "description": "Said when saving it failed: what was not saved, and to try again."
   },
   "billingPackageSummary": "{days, plural, one{{days} day · {price}} other{{days} days · {price}}}",
   "@billingPackageSummary": {
@@ -7449,6 +7479,10 @@
   "@billingSaved": {
     "description": "Snackbar after a successful billing save"
   },
+  "billingShowSwitchedOff": "Show the switched-off ones",
+  "@billingShowSwitchedOff": {
+    "description": "Switch under a list of packages or carnets that also shows the ones switched off."
+  },
   "billingSubscriptionAuto": "Issue automatically",
   "@billingSubscriptionAuto": {
     "description": "Shown as a title in billing rules dialog (money)."
@@ -7472,6 +7506,10 @@
         "type": "String"
       }
     }
+  },
+  "billingSwitchesApplyAtOnce": "A package or a carnet switched on or off applies at once: it does not wait for Save.",
+  "@billingSwitchesApplyAtOnce": {
+    "description": "#4646 billing: the package and carnet switches write at once, unlike the page's Save"
   },
   "billingTariffVatHint": "Prices are gross — VAT {rate} (the tariff rate) is included.",
   "@billingTariffVatHint": {
@@ -9642,9 +9680,17 @@
   "@carnetHalfDays": {
     "description": "#1279 carnets: carnetHalfDays"
   },
+  "carnetHalfDaysRange": "From 1 to 500 half-days.",
+  "@carnetHalfDaysRange": {
+    "description": "Pricing page, under a new carnet's number of half-days: the value must be from 1 to 500."
+  },
   "carnetName": "Name",
   "@carnetName": {
     "description": "#1279 carnets: carnetName"
+  },
+  "carnetNotSaved": "The carnet was not saved. Try again.",
+  "@carnetNotSaved": {
+    "description": "Said when saving it failed: what was not saved, and to try again."
   },
   "carnetSell": "Sell a carnet",
   "@carnetSell": {
@@ -9669,6 +9715,10 @@
   "carnetValidity": "Valid for (months, empty = never expires)",
   "@carnetValidity": {
     "description": "#1279 carnets: carnetValidity"
+  },
+  "carnetValidityInvalid": "A whole number of months, or nothing for no end.",
+  "@carnetValidityInvalid": {
+    "description": "Pricing page, under a new carnet's validity in months: a whole number, or empty for a carnet that never ends."
   },
   "carnetsEmpty": "No carnet yet.",
   "@carnetsEmpty": {
@@ -14697,6 +14747,10 @@
   "@engagementCancelReason": {
     "description": "service engagements (#4178)"
   },
+  "engagementCancelReasonMissing": "Say why it is cancelled.",
+  "@engagementCancelReasonMissing": {
+    "description": "#4638 when an engagement is cancelled without a reason."
+  },
   "engagementCorrectedBy": "Corrected by {number}",
   "@engagementCorrectedBy": {
     "description": "service engagements (#4178)",
@@ -14706,7 +14760,11 @@
       }
     }
   },
-  "engagementDirect": "Committed directly",
+  "engagementDescriptionMissing": "Say what is ordered.",
+  "@engagementDescriptionMissing": {
+    "description": "#4638 under the description of a new engagement left empty."
+  },
+  "engagementDirect": "Added directly",
   "@engagementDirect": {
     "description": "service engagements (#4178)"
   },
@@ -14768,6 +14826,10 @@
       }
     }
   },
+  "engagementQuantityMissing": "Give a quantity above zero.",
+  "@engagementQuantityMissing": {
+    "description": "#4638 under the quantity of a new engagement that is missing or not above zero."
+  },
   "engagementRefusedDenied": "Your role does not allow this.",
   "@engagementRefusedDenied": {
     "description": "service engagements (#4178)"
@@ -14796,7 +14858,19 @@
   "@engagementRefusedUnknown": {
     "description": "service engagements (#4178)"
   },
-  "engagementSave": "Commit",
+  "engagementSaidCancelled": "The engagement is cancelled.",
+  "@engagementSaidCancelled": {
+    "description": "#4638 said once an engagement was cancelled."
+  },
+  "engagementSaidDone": "The engagement is done.",
+  "@engagementSaidDone": {
+    "description": "#4638 said once an engagement was finished."
+  },
+  "engagementSaidStarted": "The engagement is started.",
+  "@engagementSaidStarted": {
+    "description": "#4638 said once an engagement was started."
+  },
+  "engagementSave": "Add the engagement",
   "@engagementSave": {
     "description": "service engagements (#4178)"
   },
@@ -14835,6 +14909,10 @@
   "engagementsNew": "New engagement",
   "@engagementsNew": {
     "description": "service engagements (#4178)"
+  },
+  "engagementsNoCustomer": "No customer to engage yet: add one in Billing customers first.",
+  "@engagementsNoCustomer": {
+    "description": "#4628 New engagement: no customer exists yet"
   },
   "engagementsTitle": "Service engagements",
   "@engagementsTitle": {
@@ -29372,6 +29450,10 @@
   "@lexiconWordAppointments": {
     "description": "#3641 the word a business kind gives its sessions"
   },
+  "lexiconWordClients": "Clients",
+  "@lexiconWordClients": {
+    "description": "#3635 a practice's and a salon's word for the people of a session"
+  },
   "lexiconWordStylist": "Stylist",
   "@lexiconWordStylist": {
     "description": "#3641 the word a business kind gives its sessions"
@@ -29973,6 +30055,10 @@
   "@masterDataAccountingExportProfilesDesc": {
     "description": "#4532 accounting export profiles: masterDataAccountingExportProfilesDesc"
   },
+  "masterDataCarnetsDesc": "Bundles of half-days a member buys and spends on bookings.",
+  "@masterDataCarnetsDesc": {
+    "description": "Line under the Carnets card on the Master data page: what a carnet is."
+  },
   "masterDataCount": "{count, plural, =0{No records} one{{count} record} other{{count} records}}",
   "@masterDataCount": {
     "description": "#4485 how many records a kind of master data holds, on its card",
@@ -29990,9 +30076,17 @@
   "@masterDataDataStoresDesc": {
     "description": "#4534 privacy records: masterDataDataStoresDesc"
   },
+  "masterDataDayPackagesDesc": "Days a member buys at once, at their own price.",
+  "@masterDataDayPackagesDesc": {
+    "description": "Line under the Day packages card on the Master data page: what a day package is."
+  },
   "masterDataExpenseCategoriesDesc": "The categories an expense or a receipt is filed under: your own list, in your own words.",
   "@masterDataExpenseCategoriesDesc": {
     "description": "#4512 expense categories: masterDataExpenseCategoriesDesc"
+  },
+  "masterDataFeeBandsDesc": "What a subscription costs at each share of the month.",
+  "@masterDataFeeBandsDesc": {
+    "description": "Line under the Fee bands card on the Master data page: what the fee bands set."
   },
   "masterDataGroupCatalogue": "Catalogue",
   "@masterDataGroupCatalogue": {
@@ -36337,6 +36431,10 @@
   "@permAllowsApproveStockAdjustments": {
     "description": "#3628 roles at the desk: one line of what the permission allows"
   },
+  "permAllowsCheckInSessions": "Check a person in to a session and mark who did not come, until the attendance closes.",
+  "@permAllowsCheckInSessions": {
+    "description": "#3635 the roles page: what checking people in allows"
+  },
   "permAllowsConfigureTill": "Build, publish, copy and reset the layout of a till: its keys, pages and tools. Cashiers use the published layout without this right.",
   "@permAllowsConfigureTill": {
     "description": "#4448 the right to lay out the tills: what it allows"
@@ -36485,6 +36583,10 @@
   "@permAllowsViewPersonalData": {
     "description": "#3628 roles at the desk: one line of what the permission allows"
   },
+  "permAllowsViewRoster": "Read who is booked in each session of the day and who came.",
+  "@permAllowsViewRoster": {
+    "description": "#3635 the roles page: what reading rosters allows"
+  },
   "permAllowsViewStock": "See the stock: what is where, its lots and its movements.",
   "@permAllowsViewStock": {
     "description": "#3628 roles at the desk: one line of what the permission allows"
@@ -36504,6 +36606,10 @@
   "permApproveStockAdjustments": "Approve stock adjustments",
   "@permApproveStockAdjustments": {
     "description": "a permission in the role matrix (#3824)"
+  },
+  "permCheckInSessions": "Check people in to classes",
+  "@permCheckInSessions": {
+    "description": "#3635 the roles page: the right to check people in"
   },
   "permConfigureTill": "Lay out the tills",
   "@permConfigureTill": {
@@ -36684,6 +36790,10 @@
   "permViewPersonalData": "Read members' personal data",
   "@permViewPersonalData": {
     "description": "#982 permission catalog: permViewPersonalData"
+  },
+  "permViewRoster": "See the rosters of classes",
+  "@permViewRoster": {
+    "description": "#3635 the roles page: the right to read rosters"
   },
   "permViewStock": "See the stock",
   "@permViewStock": {
@@ -41745,6 +41855,46 @@
   "@refusalSessionRoomTaken": {
     "description": "#3630 the refusal of the session model (1065): refusalSessionRoomTaken"
   },
+  "refusalSessionRosterBadgeUnknown": "This badge is not known.",
+  "@refusalSessionRosterBadgeUnknown": {
+    "description": "#3635 refusal DKO14 badge_unknown"
+  },
+  "refusalSessionRosterClosed": "The attendance of this session is closed.",
+  "@refusalSessionRosterClosed": {
+    "description": "#3635 refusal DKO14 closed"
+  },
+  "refusalSessionRosterNoBooking": "No place is booked in a session that is open now.",
+  "@refusalSessionRosterNoBooking": {
+    "description": "#3635 refusal DKO14 no_booking"
+  },
+  "refusalSessionRosterNotBooked": "This person has no booked place in this session.",
+  "@refusalSessionRosterNotBooked": {
+    "description": "#3635 refusal DKO14 not_booked"
+  },
+  "refusalSessionRosterNotFromMe": "Checking in from the app is not open for this session.",
+  "@refusalSessionRosterNotFromMe": {
+    "description": "#3635 refusal DKO14 not_from_me"
+  },
+  "refusalSessionRosterNotHeld": "This place is not held, so nobody can check in to it.",
+  "@refusalSessionRosterNotHeld": {
+    "description": "#3635 refusal DKO14 not_held"
+  },
+  "refusalSessionRosterRefused": "The roster refused this. Nothing was changed.",
+  "@refusalSessionRosterRefused": {
+    "description": "#3635 refusal DKO14 any other reason"
+  },
+  "refusalSessionRosterSpan": "That period is too long to list: choose a shorter one.",
+  "@refusalSessionRosterSpan": {
+    "description": "#3635 refusal DKO14 span"
+  },
+  "refusalSessionRosterTooEarly": "Too early: check-in opens shortly before the start, and nobody is marked as not come before it.",
+  "@refusalSessionRosterTooEarly": {
+    "description": "#3635 refusal DKO14 too_early"
+  },
+  "refusalSessionRosterUnknown": "This session or place no longer exists.",
+  "@refusalSessionRosterUnknown": {
+    "description": "#3635 refusal DKO14 unknown"
+  },
   "refusalSessionRule": "This change breaks a rule of the classes and appointments.",
   "@refusalSessionRule": {
     "description": "#3630 the refusal of the session model (1065): refusalSessionRule"
@@ -46077,6 +46227,10 @@
   "@sessionPlannerCopyWeek": {
     "description": "#3636 the week planner at the desk: its draft and its publication"
   },
+  "sessionPlannerDayEmpty": "No class this day.",
+  "@sessionPlannerDayEmpty": {
+    "description": "#3636 the planner on a phone: a day without classes"
+  },
   "sessionPlannerDiscard": "Discard the draft",
   "@sessionPlannerDiscard": {
     "description": "#3636 the week planner at the desk: its draft and its publication"
@@ -46426,6 +46580,133 @@
   "sessionRoomsTitle": "Session rooms",
   "@sessionRoomsTitle": {
     "description": "#3630 the rooms and practitioners editors: sessionRoomsTitle"
+  },
+  "sessionRosterAll": "All",
+  "@sessionRosterAll": {
+    "description": "#3635 the roster: the day list of every session"
+  },
+  "sessionRosterBookedAgain": "{person} is booked again.",
+  "@sessionRosterBookedAgain": {
+    "description": "#3635 the roster: a no-show was brought back to booked",
+    "placeholders": {
+      "person": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionRosterCameAt": "Came at {time}",
+  "@sessionRosterCameAt": {
+    "description": "#3635 the roster: when a person was checked in",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionRosterCheckIn": "Check in",
+  "@sessionRosterCheckIn": {
+    "description": "#3635 the roster: check a person in"
+  },
+  "sessionRosterCheckedIn": "{person} is checked in.",
+  "@sessionRosterCheckedIn": {
+    "description": "#3635 the roster: a person was checked in",
+    "placeholders": {
+      "person": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionRosterClosedNote": "Attendance is closed for this session: nobody can be checked in or marked any more.",
+  "@sessionRosterClosedNote": {
+    "description": "#3635 the roster: the attendance of the session is closed"
+  },
+  "sessionRosterCounts": "{attended, plural, one{{attended} here} other{{attended} here}} · {booked, plural, one{{booked} booked} other{{booked} booked}} of {capacity, plural, one{{capacity} place} other{{capacity} places}}",
+  "@sessionRosterCounts": {
+    "description": "#3635 the roster: how many came and are booked in a session",
+    "placeholders": {
+      "attended": {
+        "type": "int"
+      },
+      "booked": {
+        "type": "int"
+      },
+      "capacity": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionRosterDidNotCome": "Did not come",
+  "@sessionRosterDidNotCome": {
+    "description": "#3635 the roster: mark a person as not come"
+  },
+  "sessionRosterFailed": "That did not work. Nothing was changed.",
+  "@sessionRosterFailed": {
+    "description": "#3635 the roster: a command failed"
+  },
+  "sessionRosterLost": "The answer did not arrive. Sending it again is safe: nobody is checked in twice.",
+  "@sessionRosterLost": {
+    "description": "#3635 the roster: the answer of a command did not arrive"
+  },
+  "sessionRosterMarkedAbsent": "{person} is marked as not come.",
+  "@sessionRosterMarkedAbsent": {
+    "description": "#3635 the roster: a person was marked as not come",
+    "placeholders": {
+      "person": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionRosterMine": "Mine",
+  "@sessionRosterMine": {
+    "description": "#3635 the roster: the day list of my own sessions"
+  },
+  "sessionRosterNextDay": "Next day",
+  "@sessionRosterNextDay": {
+    "description": "#3635 the roster: next day button"
+  },
+  "sessionRosterNone": "No class on this day.",
+  "@sessionRosterNone": {
+    "description": "#3635 the roster: a day without a session"
+  },
+  "sessionRosterParticipants": "Participants",
+  "@sessionRosterParticipants": {
+    "description": "#3635 the roster: the people of a session (a lexicon key of the sessions surface)"
+  },
+  "sessionRosterPeopleNone": "Nobody is booked into this session yet.",
+  "@sessionRosterPeopleNone": {
+    "description": "#3635 the roster: a session nobody is booked into"
+  },
+  "sessionRosterPreviousDay": "Previous day",
+  "@sessionRosterPreviousDay": {
+    "description": "#3635 the roster: previous day button"
+  },
+  "sessionRosterSendAgain": "Send again",
+  "@sessionRosterSendAgain": {
+    "description": "#3635 the roster: send a command again"
+  },
+  "sessionRosterStateAttended": "Came",
+  "@sessionRosterStateAttended": {
+    "description": "#3635 the roster: state of a place"
+  },
+  "sessionRosterStateBooked": "Booked",
+  "@sessionRosterStateBooked": {
+    "description": "#3635 the roster: state of a place"
+  },
+  "sessionRosterStateHeld": "Place held",
+  "@sessionRosterStateHeld": {
+    "description": "#3635 the roster: state of a place"
+  },
+  "sessionRosterStateNoShow": "Did not come",
+  "@sessionRosterStateNoShow": {
+    "description": "#3635 the roster: state of a place"
+  },
+  "sessionRosterTitle": "Roster",
+  "@sessionRosterTitle": {
+    "description": "#3635 the roster: page title and menu entry"
+  },
+  "sessionRosterUndo": "Undo",
+  "@sessionRosterUndo": {
+    "description": "#3635 the roster: bring a no-show back to booked"
   },
   "sessionSaveFailed": "It could not be saved.",
   "@sessionSaveFailed": {
@@ -47177,6 +47458,10 @@
   "@settingHintSecurityInvitationExpiryDays": {
     "description": "#2485 settings: Setting hint."
   },
+  "settingHintSessionsAttendanceCloseMinutes": "How many minutes after a session its attendance closes: whoever has not come is then a no-show.",
+  "@settingHintSessionsAttendanceCloseMinutes": {
+    "description": "#3635 settings: hint of sessions.attendance_close_minutes"
+  },
   "settingHintSessionsBookingClosesMinutes": "How many minutes before a class its booking closes. 0 keeps it open until the start.",
   "@settingHintSessionsBookingClosesMinutes": {
     "description": "#3632 a booking rule in the settings"
@@ -47188,6 +47473,10 @@
   "settingHintSessionsCancelDeadlineHours": "Until how many hours before a class a booking is cancelled in time. A booking keeps the deadline it was made under.",
   "@settingHintSessionsCancelDeadlineHours": {
     "description": "#3632 a booking rule in the settings"
+  },
+  "settingHintSessionsCheckInOpensMinutes": "How many minutes before a session staff and the door can check people in.",
+  "@settingHintSessionsCheckInOpensMinutes": {
+    "description": "#3635 settings: hint of sessions.check_in_opens_minutes"
   },
   "settingHintSessionsLateCancelCost": "credit: the session the booking used stays spent; nothing: it comes back.",
   "@settingHintSessionsLateCancelCost": {
@@ -47212,6 +47501,10 @@
   "settingHintSessionsOfferHoldMinutes": "How long a place offered to a waiting person who must pay first is held for them.",
   "@settingHintSessionsOfferHoldMinutes": {
     "description": "#3632 a booking rule in the settings"
+  },
+  "settingHintSessionsSelfCheckInMinutes": "How many minutes before a session a person can check themselves in from the app. 0: only staff and the door check people in.",
+  "@settingHintSessionsSelfCheckInMinutes": {
+    "description": "#3635 settings: hint of sessions.self_check_in_minutes"
   },
   "settingHintSessionsWaitingList": "A freed place goes to the first person waiting.",
   "@settingHintSessionsWaitingList": {
@@ -47741,6 +48034,10 @@
   "@settingLabelSecurityInvitationExpiryDays": {
     "description": "#2485 settings: Setting label."
   },
+  "settingLabelSessionsAttendanceCloseMinutes": "Classes: attendance closes (minutes after)",
+  "@settingLabelSessionsAttendanceCloseMinutes": {
+    "description": "#3635 settings: label of sessions.attendance_close_minutes"
+  },
   "settingLabelSessionsBookingClosesMinutes": "Classes: booking closes (minutes before)",
   "@settingLabelSessionsBookingClosesMinutes": {
     "description": "#3632 a booking rule in the settings"
@@ -47752,6 +48049,10 @@
   "settingLabelSessionsCancelDeadlineHours": "Classes: cancel in time until (hours before)",
   "@settingLabelSessionsCancelDeadlineHours": {
     "description": "#3632 a booking rule in the settings"
+  },
+  "settingLabelSessionsCheckInOpensMinutes": "Classes: check-in opens (minutes before)",
+  "@settingLabelSessionsCheckInOpensMinutes": {
+    "description": "#3635 settings: label of sessions.check_in_opens_minutes"
   },
   "settingLabelSessionsLateCancelCost": "Classes: what a late cancellation costs",
   "@settingLabelSessionsLateCancelCost": {
@@ -47776,6 +48077,10 @@
   "settingLabelSessionsOfferHoldMinutes": "Classes: a place offered is held for",
   "@settingLabelSessionsOfferHoldMinutes": {
     "description": "#3632 a booking rule in the settings"
+  },
+  "settingLabelSessionsSelfCheckInMinutes": "Classes: self check-in (minutes before)",
+  "@settingLabelSessionsSelfCheckInMinutes": {
+    "description": "#3635 settings: label of sessions.self_check_in_minutes"
   },
   "settingLabelSessionsWaitingList": "Classes: a full class keeps a waiting list",
   "@settingLabelSessionsWaitingList": {
@@ -59199,15 +59504,6 @@
       }
     }
   },
-  "tillDrawerConsoleRevision": "Open sale, change {revision}",
-  "@tillDrawerConsoleRevision": {
-    "description": "#4450 the terminal console of the till drawer: the open sale a terminal rings up; the revision is the draft's change counter, a reference",
-    "placeholders": {
-      "revision": {
-        "type": "String"
-      }
-    }
-  },
   "tillDrawerConsoleTitle": "Terminal console",
   "@tillDrawerConsoleTitle": {
     "description": "#4450 the terminal console of the till drawer: the open sale a terminal rings up"
@@ -59307,10 +59603,6 @@
   "@tillDrawerEntryPurchase": {
     "description": "#4367 till sessions: the purchase document a paid-out paid"
   },
-  "tillDrawerEntryPurchaseNone": "No purchase",
-  "@tillDrawerEntryPurchaseNone": {
-    "description": "#4367 till sessions: a paid-out that names no purchase"
-  },
   "tillDrawerEntryPurchaseNoneToName": "No purchase in this currency to name.",
   "@tillDrawerEntryPurchaseNoneToName": {
     "description": "#4367 till sessions: a paid-out with no purchase in the currency to name"
@@ -59318,6 +59610,10 @@
   "tillDrawerEntryPurchaseNotAllowed": "Naming the purchase this paid for needs the right to see the finances or to manage purchases.",
   "@tillDrawerEntryPurchaseNotAllowed": {
     "description": "#4367 till sessions: why a paid-out offers no purchase to name"
+  },
+  "tillDrawerEntryPurchaseSearch": "Type the supplier or the reference.",
+  "@tillDrawerEntryPurchaseSearch": {
+    "description": "#4632 the paid-out purchase field: how a purchase is found"
   },
   "tillDrawerEntryReason": "Reason",
   "@tillDrawerEntryReason": {
@@ -59359,6 +59655,10 @@
   "tillDrawerFloatHelp": "The cash the drawer starts with, counted now.",
   "@tillDrawerFloatHelp": {
     "description": "#4367 till sessions: the cash drawer"
+  },
+  "tillDrawerJournal": "Till journal",
+  "@tillDrawerJournal": {
+    "description": "#4633 the tills page's button to the till journal (France)"
   },
   "tillDrawerKickFailed": "The drawer did not open. Check the printer it hangs on.",
   "@tillDrawerKickFailed": {
@@ -59416,6 +59716,14 @@
   "tillDrawerOpened": "The drawer is open.",
   "@tillDrawerOpened": {
     "description": "#4368 the Open drawer key"
+  },
+  "tillDrawerReasonsAsk": "Whoever sets up the till adds the reasons.",
+  "@tillDrawerReasonsAsk": {
+    "description": "#4629 a drawer sheet: who adds the reasons, for whoever does not keep them"
+  },
+  "tillDrawerReasonsNone": "This business keeps no reason of this kind yet.",
+  "@tillDrawerReasonsNone": {
+    "description": "#4629 a drawer sheet: no active reason of the kind asked"
   },
   "tillDrawerRefusalAboveLimit": "A paid-out this large is recorded by someone who may record outgoing payments.",
   "@tillDrawerRefusalAboveLimit": {
@@ -59531,6 +59839,10 @@
   "@tillDrawerTillNewTitle": {
     "description": "#4367 till sessions: the cash drawer"
   },
+  "tillDrawerTillNoSite": "No site",
+  "@tillDrawerTillNoSite": {
+    "description": "#4631 the till sheet: the site choice of a till at no site"
+  },
   "tillDrawerTillNotes": "Notes and coins in this drawer",
   "@tillDrawerTillNotes": {
     "description": "#4511 the section of the till sheet listing the notes and coins its drawer carries"
@@ -59538,6 +59850,10 @@
   "tillDrawerTillNotesHint": "The drawer is counted in these. None switched off: all of the currency's.",
   "@tillDrawerTillNotesHint": {
     "description": "#4511 under the till notes and coins section"
+  },
+  "tillDrawerTillNotesKeepOne": "A drawer keeps at least one note or coin.",
+  "@tillDrawerTillNotesKeepOne": {
+    "description": "#4631 the till sheet: said when the last note or coin is switched off"
   },
   "tillDrawerTillReceipt": "Receipt after a sale",
   "@tillDrawerTillReceipt": {
@@ -59567,9 +59883,9 @@
   "@tillDrawerTillSave": {
     "description": "#4367 till sessions: the cash drawer"
   },
-  "tillDrawerTitle": "Till drawer",
-  "@tillDrawerTitle": {
-    "description": "#4367 till sessions: the cash drawer"
+  "tillDrawerTse": "Signature unit",
+  "@tillDrawerTse": {
+    "description": "#4633 the tills page's button to the TSE, the signature unit (Germany)"
   },
   "tillFailed": "The till could not do that. Try again.",
   "@tillFailed": {

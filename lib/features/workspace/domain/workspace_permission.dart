@@ -173,7 +173,14 @@ enum WorkspacePermission {
 
   /// #4575 — approve a till line's discount above the business's limit: at the till with their PIN for another cashier,
   /// or by giving it themselves. The line keeps who approved it. An admin default.
-  approveCounterDiscounts;
+  approveCounterDiscounts,
+
+  /// #3635 — read a session's roster and the sessions of a day: who is booked, who came. An admin default; linking a
+  /// practitioner to an account grants nothing.
+  viewRoster,
+
+  /// #3635 — check a person in to a session and mark who did not come, before the attendance closes. An admin default.
+  checkInSessions;
 
   /// The wire name — identical to the Dart name, pinned by test.
   String get wireName => name;
@@ -229,6 +236,9 @@ Set<WorkspacePermission> defaultPermissionsFor(PermissionRole role) =>
           WorkspacePermission.overrideTillPrice,
           // #4575 — admins approve a discount above the limit at the till.
           WorkspacePermission.approveCounterDiscounts,
+          // #3635 — admins read the rosters and check people in.
+          WorkspacePermission.viewRoster,
+          WorkspacePermission.checkInSessions,
         },
       PermissionRole.member => <WorkspacePermission>{},
     };

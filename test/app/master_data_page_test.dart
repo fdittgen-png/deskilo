@@ -12,6 +12,7 @@ import 'package:deskilo/core/devices/connected_boards_provider.dart';
 import 'package:deskilo/core/navigation/routes.dart';
 import 'package:deskilo/features/money/providers/accounting_export_profile_providers.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
+import 'package:deskilo/features/money/providers/credit_providers.dart' show creditProductsProvider;
 import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/money/providers/service_category_providers.dart';
 import 'package:deskilo/features/money/providers/supplier_providers.dart';
@@ -48,10 +49,11 @@ GoRouter _router() => GoRouter(
       path: Routes.settingsMasterData,
       builder: (_, _) => const MasterDataPage(),
     ),
-    for (final k in MasterDataKind.values)
+    // #4653 -- one route per page: day packages, carnets and fee bands share the pricing page
+    for (final route in {for (final k in MasterDataKind.values) k.route})
       GoRoute(
-        path: k.route,
-        builder: (_, _) => Scaffold(body: Text('opened ${k.route}')),
+        path: route,
+        builder: (_, _) => Scaffold(body: Text('opened $route')),
       ),
   ],
 );
@@ -78,6 +80,9 @@ List<Override> _reads({Exception? unitsFail}) => [
   sessionPractitionersProvider(_ws).overrideWith((ref) async => const []), // #3630
   sessionTimetableProvider(_ws).overrideWith((ref) async => const []), // #3631
   sessionProductsProvider(_ws).overrideWith((ref) async => const []), // #3633
+  allPackagesProvider.overrideWith((ref) async => const []), // #4653
+  creditProductsProvider.overrideWith((ref) async => const []),
+  feeBandsProvider.overrideWith((ref) async => const []),
 ];
 
 Future<GoRouter> _open(

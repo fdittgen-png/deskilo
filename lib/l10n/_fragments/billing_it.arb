@@ -140,5 +140,41 @@
         "type": "int"
       }
     }
+  },
+  "billingLevelRange": "Una percentuale da 1 a 100.",
+  "@billingLevelRange": {
+    "description": "Pricing page, under the new subscription level field: the value typed is not a percentage the page accepts."
+  },
+  "billingPackageDaysInvalid": "Un numero intero di giorni, almeno 1.",
+  "@billingPackageDaysInvalid": {
+    "description": "Pricing page, under a day package's number of days: what was typed is not a whole number of at least one."
+  },
+  "billingPackageEdit": "Correggere il pacchetto",
+  "@billingPackageEdit": {
+    "description": "Title of the sheet that corrects a day package's name, days and price."
+  },
+  "billingPackageEditNote": "Un pacchetto già acquistato mantiene il nome, i giorni e il prezzo a cui è stato acquistato.",
+  "@billingPackageEditNote": {
+    "description": "Note at the top of the package correction sheet: past purchases keep what they were bought at."
+  },
+  "billingShowSwitchedOff": "Mostrare quelli disattivati",
+  "@billingShowSwitchedOff": {
+    "description": "Switch under a list of packages or carnets that also shows the ones switched off."
+  },
+  "masterDataDayPackagesDesc": "Giorni che un membro acquista in una volta, al loro prezzo.",
+  "@masterDataDayPackagesDesc": {
+    "description": "Line under the Day packages card on the Master data page: what a day package is."
+  },
+  "masterDataCarnetsDesc": "Pacchetti di mezze giornate che un membro acquista e spende in prenotazioni.",
+  "@masterDataCarnetsDesc": {
+    "description": "Line under the Carnets card on the Master data page: what a carnet is."
+  },
+  "masterDataFeeBandsDesc": "Quanto costa un abbonamento a ogni quota del mese.",
+  "@masterDataFeeBandsDesc": {
+    "description": "Line under the Fee bands card on the Master data page: what the fee bands set."
+  },
+  "billingPackageNotSaved": "Il pacchetto non è stato salvato. Riprovi.",
+  "@billingPackageNotSaved": {
+    "description": "Said when saving it failed: what was not saved, and to try again."
   }
 }

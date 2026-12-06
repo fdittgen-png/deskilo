@@ -74,6 +74,7 @@ class DrawerTill {
         name: name,
         active: active,
         siteId: siteId,
+        sellingPlaceId: sellingPlaceId,
         denominations: denominations == null ? this.denominations : denominations(),
         receiptOffer: receiptOffer == null ? this.receiptOffer : receiptOffer(),
         drawerTransport: drawerTransport == null ? this.drawerTransport : drawerTransport(),
@@ -102,6 +103,10 @@ class DrawerTill {
       active: r.boolOr('active', fallback: true),
       siteId: r.stringOrNull('site_id'),
       sellingPlaceId: r.stringOrNull('selling_place_id'),
+      // #4631 -- the settings the one save answers with them
+      denominations: _values(r.raw('denominations')),
+      receiptOffer: TillReceiptOffer.of(r.stringOrNull('receipt_offer')),
+      drawerTransport: TillDrawerTransport.of(r.stringOrNull('drawer_transport')),
     );
   }
 }
@@ -109,13 +114,38 @@ class DrawerTill {
 /// A till as it is saved: whole. What a sheet does not show (the site, a place the list no longer offers) is in it as
 /// it was read; a null [tillId] is a new till, a null [sellingPlaceId] the business's selling place.
 class DrawerTillEdit {
-  const DrawerTillEdit({this.tillId, required this.name, this.siteId, required this.active, this.sellingPlaceId});
+  const DrawerTillEdit({
+    this.tillId,
+    required this.name,
+    this.siteId,
+    required this.active,
+    this.sellingPlaceId,
+    this.settings = const TillSettingsEdit(),
+  });
 
   final String? tillId;
   final String name;
   final String? siteId;
   final bool active;
   final String? sellingPlaceId;
+
+  /// #4631 -- the drawer settings saved in the same command.
+  final TillSettingsEdit settings;
+}
+
+/// #4631 -- the drawer settings a till's save sets with it. A null field leaves that setting as it is; a record whose
+/// `to` is null gives it back to the device.
+class TillSettingsEdit {
+  const TillSettingsEdit({this.denominations, this.receiptOffer, this.drawerTransport});
+
+  /// The notes and coins its drawer carries, minor units; empty is every current one of the currency.
+  final List<int>? denominations;
+
+  /// What it offers of the receipt once a sale is made.
+  final ({TillReceiptOffer? to})? receiptOffer;
+
+  /// What opens its cash drawer.
+  final ({TillDrawerTransport? to})? drawerTransport;
 }
 
 /// A place a till may sell from: its code, its name and the codes from the top of its store down to it.
@@ -331,23 +361,13 @@ abstract interface class TillDrawerPort {
   /// The tills of the business, each with the open session the person may read.
   Future<List<DrawerTill>> tills(String workspaceId);
 
-  /// A new till or the edit of one, saved whole with the place it sells from.
+  /// A new till or the edit of one, saved whole in one command: the place it sells from and (#4631) its drawer settings.
   Future<DrawerTill> saveTill(String workspaceId, {required String requestId, required DrawerTillEdit till});
 
   /// The places a till may be given. Read by whoever manages the tills.
   Future<TillSellingPlaces> sellingPlaces(String workspaceId);
 
   Future<DrawerOpened> openSession(String workspaceId, {required String requestId, required String tillId, required int floatMinor, Denominations? denominations});
-
-  /// #4511 -- the notes and coins [tillId]'s drawer carries ([values], minor units; empty is every current one of the
-  /// currency). Answers the pick, null for every one.
-  Future<List<int>?> setTillDenominations(String workspaceId, {required String tillId, required List<int> values});
-
-  /// #4366 -- what [tillId] offers of the receipt once a sale is made; null gives it back to the device. Answers the offer.
-  Future<TillReceiptOffer?> setTillReceiptOffer(String workspaceId, {required String tillId, required TillReceiptOffer? offer});
-
-  /// #4368 -- what opens [tillId]'s cash drawer; null gives it back to the device. Answers the transport.
-  Future<TillDrawerTransport?> setTillDrawerTransport(String workspaceId, {required String tillId, required TillDrawerTransport? transport});
 
   /// #4514 -- the business's cash reasons, archived ones included, in its order.
   Future<List<CashReason>> cashReasons(String workspaceId);

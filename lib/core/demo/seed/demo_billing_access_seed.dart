@@ -15,6 +15,7 @@
 // reads hers from her personal account.
 import '../../../features/money/domain/finance_invoice.dart';
 import '../data/fake_billing_access.dart';
+import '../demo_dataset.dart' show demoCast;
 import '../demo_fixture.dart';
 import '../demo_persona.dart';
 import '../demo_space_ids.dart';
@@ -26,6 +27,11 @@ FakeBillingAccessRepository seedDemoBillingAccess(DemoFixture fixture) {
   return FakeBillingAccessRepository(
     clock: () => fixture.seededAt,
     accountOf: () => fixture.profiles.myUserId,
+    // #4640 -- an accepted grant names the person of the Demo who holds it
+    accountNameOf: (userId) => [
+      for (final p in demoCast)
+        if (p.userId == userId) p.name,
+    ].firstOrNull ?? '',
     customerOf: (workspaceId, subjectId) {
       for (final key in DemoSpaceKey.values) {
         if (key.id != workspaceId) continue;

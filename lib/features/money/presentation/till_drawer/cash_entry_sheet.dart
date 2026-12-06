@@ -8,19 +8,20 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
+import '../../../../core/ids/request_id.dart' show SameIntent;
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
-import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/till_drawer_commands.dart';
-import '../../domain/purchase.dart';
 import '../../domain/till_drawer.dart';
 import '../../domain/till_drawer_rules.dart';
 import 'cash_reason_text.dart';
-import 'drawer_inputs.dart';
+import 'cash_reasons_missing.dart';
 import 'drawer_text.dart';
+import 'paid_out_purchase_field.dart';
 
 /// What the entry sheet is opened over: the session, the business's rules and reasons, and the purchases a paid-out may
 /// name.
@@ -125,18 +126,21 @@ class _EntryForm {
       const FormGap(),
       Text(_l10n.tillDrawerEntryReason, style: Theme.of(context).textTheme.titleSmall),
       const FormGap.small(),
-      AppChoiceChips<String>(
-        key: const ValueKey('drawer-entry-reasons'),
-        choices: [
-          for (final r in _offered())
-            AppChoice(value: r.code, key: ValueKey('drawer-entry-reason-${r.code}'), label: cashReasonLabel(_l10n, r)),
-        ],
-        selected: _reason,
-        onSelected: (r) {
-          _reason = r;
-          refresh();
-        },
-      ),
+      if (_offered().isEmpty)
+        const CashReasonsMissing(key: ValueKey('drawer-entry-reasons-none'))
+      else
+        AppChoiceChips<String>(
+          key: const ValueKey('drawer-entry-reasons'),
+          choices: [
+            for (final r in _offered())
+              AppChoice(value: r.code, key: ValueKey('drawer-entry-reason-${r.code}'), label: cashReasonLabel(_l10n, r)),
+          ],
+          selected: _reason,
+          onSelected: (r) {
+            _reason = r;
+            refresh();
+          },
+        ),
       // read under the sheet's own scope: the builder's context sits above it
       Builder(
         builder: (c) {
@@ -144,7 +148,7 @@ class _EntryForm {
           return reasonError == null
               ? const SizedBox.shrink()
               : Padding(
-                  padding: const EdgeInsets.only(top: 8),
+                  padding: const EdgeInsets.only(top: AppSpacing.sm),
                   child: Text(reasonError, key: const ValueKey('drawer-entry-reason-error'), style: TextStyle(color: Theme.of(c).colorScheme.error)),
                 );
         },
@@ -161,24 +165,12 @@ class _EntryForm {
     if (purchases.choices.isEmpty) {
       return Text(_l10n.tillDrawerEntryPurchaseNoneToName, key: const ValueKey('drawer-entry-purchase-none'));
     }
-    return AppDropdownField<String>(
-      key: const ValueKey('drawer-entry-purchase'),
-      label: _l10n.tillDrawerEntryPurchase,
-      value: _purchase ?? '',
-      items: [
-        ('', _l10n.tillDrawerEntryPurchaseNone),
-        for (final p in purchases.choices) (p.id, _purchaseText(p)),
-      ],
-      onChanged: (id) {
-        _purchase = (id == null || id.isEmpty) ? null : id;
-        refresh();
-      },
+    // #4632 -- found by its supplier or its reference, the older ones too
+    return PaidOutPurchaseField(
+      key: const ValueKey('drawer-entry-purchase-field'),
+      purchases: purchases,
+      currency: _currency,
+      onChanged: (id) => _purchase = id,
     );
   }
-
-  String _purchaseText(PurchaseSummary p) => [
-    if (p.reference.isNotEmpty) p.reference,
-    if (p.originalDate ?? p.receivedOn case final day?) _format.calendarDay(day),
-    _format.moneyIn(_currency).formatMinor(p.grossCents),
-  ].join(' · ');
 }

@@ -15,6 +15,7 @@ import '../../domain/invoice_goods.dart';
 import '../../domain/invoice_services.dart';
 import '../../domain/line_unit.dart';
 import '../../domain/standalone_invoice.dart';
+import '../../domain/vat_rates_in_force.dart';
 import '../../providers/line_unit_offer.dart';
 import '../../providers/money_providers.dart' show vatRatesProvider;
 import '../../providers/standalone_invoice_providers.dart' show invoiceGoodsItemsProvider, invoiceServicesProvider;
@@ -146,7 +147,9 @@ class DocumentComposer extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
     final p = words.keyPrefix;
-    final rates = ref.watch(vatRatesProvider).value ?? const <VatRate>[]; // empty-ok: the rates only offer a choice; none leaves the business's default
+    // #4658 -- the rates in force, and a switched-off one a line already charges
+    final rates = (ref.watch(vatRatesProvider).value ?? const <VatRate>[]) // empty-ok: the rates only offer a choice; none leaves the business's default
+        .inForceOr(draft.lines.map((line) => line.rateId));
     // #4433 -- with the goods ledger on, a line may sell an item kept in stock, and name its pieces where they are tagged
     final keys = ref.watch(enabledFeatureKeysProvider);
     final goods = featureOn(keys, 'stockManagement', byDefault: false)

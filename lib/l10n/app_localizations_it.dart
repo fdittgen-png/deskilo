@@ -5584,6 +5584,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get billingCustomerLinkVerified => 'Azienda verificata';
 
   @override
+  String billingCustomerLinkedTo(String business) {
+    return 'Collegato a $business';
+  }
+
+  @override
   String get billingCustomerManage => 'Gestire';
 
   @override
@@ -5648,6 +5653,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get billingFeeBands => 'Fasce tariffarie';
 
   @override
+  String get billingLevelRange => 'Una percentuale da 1 a 100.';
+
+  @override
   String get billingLevelValue => 'Livello (1–100)';
 
   @override
@@ -5660,7 +5668,22 @@ class AppLocalizationsIt extends AppLocalizations {
   String get billingPackageDays => 'Giorni';
 
   @override
+  String get billingPackageDaysInvalid =>
+      'Un numero intero di giorni, almeno 1.';
+
+  @override
+  String get billingPackageEdit => 'Correggere il pacchetto';
+
+  @override
+  String get billingPackageEditNote =>
+      'Un pacchetto già acquistato mantiene il nome, i giorni e il prezzo a cui è stato acquistato.';
+
+  @override
   String get billingPackageName => 'Nome';
+
+  @override
+  String get billingPackageNotSaved =>
+      'Il pacchetto non è stato salvato. Riprovi.';
 
   @override
   String billingPackageSummary(int days, String price) {
@@ -5702,6 +5725,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get billingSaved => 'Salvato.';
 
   @override
+  String get billingShowSwitchedOff => 'Mostrare quelli disattivati';
+
+  @override
   String get billingSubscriptionAuto => 'Emetti automaticamente';
 
   @override
@@ -5715,6 +5741,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String billingSubscriptionWhen(String day, String month) {
     return 'Emessa il $day per $month';
   }
+
+  @override
+  String get billingSwitchesApplyAtOnce =>
+      'Un pacchetto o un carnet attivato o disattivato vale subito: non attende Salva.';
 
   @override
   String billingTariffVatHint(String rate) {
@@ -7406,7 +7436,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get carnetHalfDays => 'Mezze giornate';
 
   @override
+  String get carnetHalfDaysRange => 'Da 1 a 500 mezze giornate.';
+
+  @override
   String get carnetName => 'Nome';
+
+  @override
+  String get carnetNotSaved => 'Il carnet non è stato salvato. Riprovi.';
 
   @override
   String get carnetSell => 'Vendi un carnet';
@@ -7428,6 +7464,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get carnetValidity => 'Validità (mesi, vuoto = non scade mai)';
+
+  @override
+  String get carnetValidityInvalid =>
+      'Un numero intero di mesi, o niente per nessuna scadenza.';
 
   @override
   String get carnetsEmpty => 'Nessun carnet per ora.';
@@ -11247,12 +11287,18 @@ class AppLocalizationsIt extends AppLocalizations {
   String get engagementCancelReason => 'Perché viene annullato';
 
   @override
+  String get engagementCancelReasonMissing => 'Indichi perché viene annullato.';
+
+  @override
   String engagementCorrectedBy(String number) {
     return 'Corretto da $number';
   }
 
   @override
-  String get engagementDirect => 'Concordato direttamente';
+  String get engagementDescriptionMissing => 'Indichi cosa è stato ordinato.';
+
+  @override
+  String get engagementDirect => 'Aggiunto direttamente';
 
   @override
   String get engagementDirectTitle => 'Nuovo servizio';
@@ -11292,6 +11338,10 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get engagementQuantityMissing =>
+      'Indichi una quantità maggiore di zero.';
+
+  @override
   String get engagementRefusedDenied => 'Il suo ruolo non lo consente.';
 
   @override
@@ -11319,7 +11369,16 @@ class AppLocalizationsIt extends AppLocalizations {
       'Quel servizio, preventivo, fattura o cliente non è stato trovato.';
 
   @override
-  String get engagementSave => 'Concordare';
+  String get engagementSaidCancelled => 'Il servizio è annullato.';
+
+  @override
+  String get engagementSaidDone => 'Il servizio è concluso.';
+
+  @override
+  String get engagementSaidStarted => 'Il servizio è avviato.';
+
+  @override
+  String get engagementSave => 'Aggiungi il servizio';
 
   @override
   String get engagementStart => 'Avviare';
@@ -11350,6 +11409,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get engagementsNew => 'Nuovo servizio';
+
+  @override
+  String get engagementsNoCustomer =>
+      'Ancora nessun cliente per un incarico: aggiungetene prima uno in Clienti fatturati.';
 
   @override
   String get engagementsTitle => 'Servizi in corso';
@@ -22433,6 +22496,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get lexiconWordAppointments => 'Appuntamenti';
 
   @override
+  String get lexiconWordClients => 'Clienti';
+
+  @override
   String get lexiconWordStylist => 'Stilista';
 
   @override
@@ -22908,6 +22974,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'I numeri di consulente e di cliente DATEV e la struttura dei conti, conservati una volta per ogni emittente invece di essere digitati a ogni esportazione.';
 
   @override
+  String get masterDataCarnetsDesc =>
+      'Pacchetti di mezze giornate che un membro acquista e spende in prenotazioni.';
+
+  @override
   String masterDataCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -22927,8 +22997,16 @@ class AppLocalizationsIt extends AppLocalizations {
       'I luoghi in cui l\'azienda conserva dati personali, con la loro finalità e la politica di conservazione che seguono.';
 
   @override
+  String get masterDataDayPackagesDesc =>
+      'Giorni che un membro acquista in una volta, al loro prezzo.';
+
+  @override
   String get masterDataExpenseCategoriesDesc =>
       'Le categorie sotto cui si registra una spesa o un giustificativo: un elenco proprio, con parole proprie.';
+
+  @override
+  String get masterDataFeeBandsDesc =>
+      'Quanto costa un abbonamento a ogni quota del mese.';
 
   @override
   String get masterDataGroupCatalogue => 'Catalogo';
@@ -27807,6 +27885,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Approvare la rettifica proposta da un inventario.';
 
   @override
+  String get permAllowsCheckInSessions =>
+      'Registrare una persona a una sessione e segnare chi non è venuto, fino alla chiusura delle presenze.';
+
+  @override
   String get permAllowsConfigureTill =>
       'Creare, pubblicare, copiare e ripristinare il layout di una cassa: tasti, pagine e strumenti. I cassieri usano il layout pubblicato senza questo diritto.';
 
@@ -27952,6 +28034,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Consultare e-mail, identità gestite e dati postali dei membri.';
 
   @override
+  String get permAllowsViewRoster =>
+      'Leggere chi è prenotato in ogni sessione del giorno e chi è venuto.';
+
+  @override
   String get permAllowsViewStock =>
       'Vedere il magazzino: cosa è dove, i lotti e i movimenti.';
 
@@ -27969,6 +28055,9 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get permApproveStockAdjustments =>
       'Approvare le rettifiche di magazzino';
+
+  @override
+  String get permCheckInSessions => 'Registrare le presenze alle lezioni';
 
   @override
   String get permConfigureTill => 'Organizzare le casse';
@@ -28106,6 +28195,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get permViewPersonalData => 'Consultare i dati personali dei membri';
+
+  @override
+  String get permViewRoster =>
+      'Vedere gli elenchi dei partecipanti delle lezioni';
 
   @override
   String get permViewStock => 'Vedere le scorte';
@@ -32081,6 +32174,46 @@ class AppLocalizationsIt extends AppLocalizations {
   String get refusalSessionRoomTaken => 'La sala è già occupata a quell\'ora.';
 
   @override
+  String get refusalSessionRosterBadgeUnknown =>
+      'Questo badge non è riconosciuto.';
+
+  @override
+  String get refusalSessionRosterClosed =>
+      'La presenza di questa sessione è chiusa.';
+
+  @override
+  String get refusalSessionRosterNoBooking =>
+      'Nessun posto è prenotato in una sessione aperta adesso.';
+
+  @override
+  String get refusalSessionRosterNotBooked =>
+      'Questa persona non ha un posto prenotato in questa sessione.';
+
+  @override
+  String get refusalSessionRosterNotFromMe =>
+      'La registrazione dall\'app non è aperta per questa sessione.';
+
+  @override
+  String get refusalSessionRosterNotHeld =>
+      'Questo posto non è riservato, quindi nessuno può registrarsi.';
+
+  @override
+  String get refusalSessionRosterRefused =>
+      'L\'elenco lo ha rifiutato. Non è stato modificato nulla.';
+
+  @override
+  String get refusalSessionRosterSpan =>
+      'Quel periodo è troppo lungo: ne scelga uno più breve.';
+
+  @override
+  String get refusalSessionRosterTooEarly =>
+      'Troppo presto: la registrazione si apre poco prima dell\'inizio e nessuno viene segnato assente prima.';
+
+  @override
+  String get refusalSessionRosterUnknown =>
+      'Questa sessione o questo posto non esiste più.';
+
+  @override
   String get refusalSessionRule =>
       'Questa modifica viola una regola di lezioni e appuntamenti.';
 
@@ -35589,6 +35722,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get sessionPlannerCopyWeek => 'Copia la settimana scorsa';
 
   @override
+  String get sessionPlannerDayEmpty => 'Nessuna lezione in questo giorno.';
+
+  @override
   String get sessionPlannerDiscard => 'Scarta la bozza';
 
   @override
@@ -35879,6 +36015,110 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get sessionRoomsTitle => 'Sale delle sessioni';
+
+  @override
+  String get sessionRosterAll => 'Tutte';
+
+  @override
+  String sessionRosterBookedAgain(String person) {
+    return '$person è di nuovo prenotato/a.';
+  }
+
+  @override
+  String sessionRosterCameAt(String time) {
+    return 'Presente alle $time';
+  }
+
+  @override
+  String get sessionRosterCheckIn => 'Registra presenza';
+
+  @override
+  String sessionRosterCheckedIn(String person) {
+    return '$person è registrato/a.';
+  }
+
+  @override
+  String get sessionRosterClosedNote =>
+      'La presenza di questa sessione è chiusa: nessuno può più essere registrato o segnato.';
+
+  @override
+  String sessionRosterCounts(int attended, int booked, int capacity) {
+    String _temp0 = intl.Intl.pluralLogic(
+      attended,
+      locale: localeName,
+      other: '$attended presenti',
+      one: '$attended presente',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      booked,
+      locale: localeName,
+      other: '$booked prenotati',
+      one: '$booked prenotato',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      capacity,
+      locale: localeName,
+      other: '$capacity posti',
+      one: '$capacity posto',
+    );
+    return '$_temp0 · $_temp1 su $_temp2';
+  }
+
+  @override
+  String get sessionRosterDidNotCome => 'Non è venuto';
+
+  @override
+  String get sessionRosterFailed =>
+      'Non ha funzionato. Non è stato modificato nulla.';
+
+  @override
+  String get sessionRosterLost =>
+      'La risposta non è arrivata. Reinviare è sicuro: nessuno viene registrato due volte.';
+
+  @override
+  String sessionRosterMarkedAbsent(String person) {
+    return '$person è segnato/a come assente.';
+  }
+
+  @override
+  String get sessionRosterMine => 'Le mie';
+
+  @override
+  String get sessionRosterNextDay => 'Giorno successivo';
+
+  @override
+  String get sessionRosterNone => 'Nessun corso in questo giorno.';
+
+  @override
+  String get sessionRosterParticipants => 'Partecipanti';
+
+  @override
+  String get sessionRosterPeopleNone =>
+      'Nessuno è ancora prenotato per questa sessione.';
+
+  @override
+  String get sessionRosterPreviousDay => 'Giorno precedente';
+
+  @override
+  String get sessionRosterSendAgain => 'Invia di nuovo';
+
+  @override
+  String get sessionRosterStateAttended => 'Presente';
+
+  @override
+  String get sessionRosterStateBooked => 'Prenotato';
+
+  @override
+  String get sessionRosterStateHeld => 'Posto riservato';
+
+  @override
+  String get sessionRosterStateNoShow => 'Non è venuto';
+
+  @override
+  String get sessionRosterTitle => 'Elenco presenze';
+
+  @override
+  String get sessionRosterUndo => 'Annulla';
 
   @override
   String get sessionSaveFailed => 'Non è stato possibile salvare.';
@@ -36539,6 +36779,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Giorni in cui un invito personale può essere utilizzato dopo la creazione. Gli inviti già inviati mantengono la loro data. Può solo essere accorciata.';
 
   @override
+  String get settingHintSessionsAttendanceCloseMinutes =>
+      'Quanti minuti dopo una sessione si chiudono le presenze: chi non è venuto risulta assente.';
+
+  @override
   String get settingHintSessionsBookingClosesMinutes =>
       'Quanti minuti prima di una lezione si chiudono le prenotazioni. 0 le lascia aperte fino all\'inizio.';
 
@@ -36549,6 +36793,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get settingHintSessionsCancelDeadlineHours =>
       'Fino a quante ore prima di una lezione un annullamento è in tempo. Una prenotazione mantiene il termine con cui è stata fatta.';
+
+  @override
+  String get settingHintSessionsCheckInOpensMinutes =>
+      'Quanti minuti prima di una sessione il personale e l\'ingresso possono registrare le persone.';
 
   @override
   String get settingHintSessionsLateCancelCost =>
@@ -36573,6 +36821,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get settingHintSessionsOfferHoldMinutes =>
       'Per quanto un posto è tenuto per una persona in attesa che deve prima pagare.';
+
+  @override
+  String get settingHintSessionsSelfCheckInMinutes =>
+      'Quanti minuti prima di una sessione una persona può registrarsi dall\'app. 0: registrano solo il personale e l\'ingresso.';
 
   @override
   String get settingHintSessionsWaitingList =>
@@ -37075,6 +37327,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Validità di un invito';
 
   @override
+  String get settingLabelSessionsAttendanceCloseMinutes =>
+      'Lezioni: chiusura delle presenze (minuti dopo)';
+
+  @override
   String get settingLabelSessionsBookingClosesMinutes =>
       'Lezioni: chiusura prenotazioni (minuti prima)';
 
@@ -37085,6 +37341,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get settingLabelSessionsCancelDeadlineHours =>
       'Lezioni: annullare in tempo fino a (ore prima)';
+
+  @override
+  String get settingLabelSessionsCheckInOpensMinutes =>
+      'Lezioni: apertura delle presenze (minuti prima)';
 
   @override
   String get settingLabelSessionsLateCancelCost =>
@@ -37109,6 +37369,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get settingLabelSessionsOfferHoldMinutes =>
       'Lezioni: un posto offerto è tenuto per';
+
+  @override
+  String get settingLabelSessionsSelfCheckInMinutes =>
+      'Lezioni: registrazione autonoma (minuti prima)';
 
   @override
   String get settingLabelSessionsWaitingList =>
@@ -45919,11 +46183,6 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String tillDrawerConsoleRevision(String revision) {
-    return 'Vendita aperta, modifica $revision';
-  }
-
-  @override
   String get tillDrawerConsoleTitle => 'Console del terminale';
 
   @override
@@ -45997,15 +46256,16 @@ class AppLocalizationsIt extends AppLocalizations {
   String get tillDrawerEntryPurchase => 'Pagato per l\'acquisto';
 
   @override
-  String get tillDrawerEntryPurchaseNone => 'Nessun acquisto';
-
-  @override
   String get tillDrawerEntryPurchaseNoneToName =>
       'Nessun acquisto in questa valuta da indicare.';
 
   @override
   String get tillDrawerEntryPurchaseNotAllowed =>
       'Indicare l\'acquisto pagato richiede il diritto di vedere le finanze o di gestire gli acquisti.';
+
+  @override
+  String get tillDrawerEntryPurchaseSearch =>
+      'Digiti il fornitore o il riferimento.';
 
   @override
   String get tillDrawerEntryReason => 'Motivo';
@@ -46037,6 +46297,9 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get tillDrawerFloatHelp =>
       'I contanti con cui inizia il cassetto, contati ora.';
+
+  @override
+  String get tillDrawerJournal => 'Giornale di cassa';
 
   @override
   String get tillDrawerKickFailed =>
@@ -46084,6 +46347,14 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get tillDrawerOpened => 'Il cassetto è aperto.';
+
+  @override
+  String get tillDrawerReasonsAsk =>
+      'Chi configura la cassa aggiunge i motivi.';
+
+  @override
+  String get tillDrawerReasonsNone =>
+      'Questa attività non ha ancora nessun motivo di questo tipo.';
 
   @override
   String get tillDrawerRefusalAboveLimit =>
@@ -46181,11 +46452,18 @@ class AppLocalizationsIt extends AppLocalizations {
   String get tillDrawerTillNewTitle => 'Nuova cassa';
 
   @override
+  String get tillDrawerTillNoSite => 'Nessuna sede';
+
+  @override
   String get tillDrawerTillNotes => 'Banconote e monete di questo cassetto';
 
   @override
   String get tillDrawerTillNotesHint =>
       'Il cassetto viene contato con queste. Nessuna disattivata: tutte quelle della valuta.';
+
+  @override
+  String get tillDrawerTillNotesKeepOne =>
+      'Un cassetto conserva almeno una banconota o una moneta.';
 
   @override
   String get tillDrawerTillReceipt => 'Scontrino dopo una vendita';
@@ -46211,7 +46489,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get tillDrawerTillSave => 'Salvare la cassa';
 
   @override
-  String get tillDrawerTitle => 'Cassetto di cassa';
+  String get tillDrawerTse => 'Unità di firma';
 
   @override
   String get tillFailed => 'La cassa non ha potuto eseguirlo. Riprovi.';

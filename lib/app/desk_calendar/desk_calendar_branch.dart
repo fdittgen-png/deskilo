@@ -18,6 +18,7 @@ import '../../features/workspace/domain/workspace_permission.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
 import '../desk_planner/desk_planner.dart';
 import '../desk_planner/desk_planner_page.dart';
+import '../desk_planner/planner_day_page.dart';
 import 'desk_calendar_page.dart';
 
 class DeskCalendarBranch extends ConsumerWidget {
@@ -40,6 +41,10 @@ class DeskCalendarBranch extends ConsumerWidget {
       sessions: features.contains(WorkspaceFeature.sessions) &&
           ref.watch(myPermissionsProvider).contains(WorkspacePermission.manageServices),
     );
+    // #3636 -- on a phone the planner is its day as a list, at its own address
+    if (!desk && boards.contains(CalendarBoard.sessions) && CalendarBoard.named(query) == CalendarBoard.sessions) {
+      return PlannerDayPage(query: query);
+    }
     if (!desk || boards.isEmpty) return const CalendarBranch();
     final board = CalendarBoard.of(query, boards);
     final boardSwitch = boards.length > 1 ? CalendarBoardSwitch(board: board) : null;

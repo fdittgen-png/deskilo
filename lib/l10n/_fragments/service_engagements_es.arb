@@ -14,7 +14,7 @@
   "engagementCancelReason": "Por qué se cancela",
   "engagementFromQuote": "Del presupuesto {reference}",
   "engagementFromInvoice": "De la factura {number}",
-  "engagementDirect": "Acordado directamente",
+  "engagementDirect": "Añadido directamente",
   "engagementBilledOn": "Facturado en",
   "engagementLastStep": "Último paso",
   "engagementPaidOf": "{paid} de {total} pagados",
@@ -24,7 +24,7 @@
   "engagementOpenExisting": "Abrir su seguimiento",
   "engagementDirectTitle": "Nuevo servicio",
   "engagementFieldDescription": "Qué se ha pedido",
-  "engagementSave": "Acordar",
+  "engagementSave": "Añadir el servicio",
   "engagementRefusedStale": "El servicio ha cambiado entretanto. Se ha vuelto a leer: compruébelo y reintente.",
   "engagementRefusedState": "Ese paso no es posible en el estado actual del servicio.",
   "engagementRefusedReused": "Esa solicitud ya se usó para otra cosa. Empiece de nuevo.",
@@ -154,5 +154,15 @@
   },
   "@engagementUnreached": {
     "description": "service engagements (#4178)"
-  }
+  },
+  "engagementsNoCustomer": "Aún no hay ningún cliente para un encargo: añada uno primero en Clientes facturados.",
+  "@engagementsNoCustomer": {
+    "description": "#4628 New engagement: no customer exists yet"
+  },
+  "engagementDescriptionMissing": "Indique qué se ha pedido.",
+  "engagementQuantityMissing": "Indique una cantidad mayor que cero.",
+  "engagementCancelReasonMissing": "Indique por qué se cancela.",
+  "engagementSaidStarted": "El servicio está iniciado.",
+  "engagementSaidDone": "El servicio está terminado.",
+  "engagementSaidCancelled": "El servicio está cancelado."
 }
