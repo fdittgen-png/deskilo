@@ -46299,15 +46299,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get tillDrawerEntryPurchase => 'Bezahlt für den Einkauf';
 
   @override
-  String get tillDrawerEntryPurchaseNone => 'Kein Einkauf';
-
-  @override
   String get tillDrawerEntryPurchaseNoneToName =>
       'Kein Einkauf in dieser Währung zu nennen.';
 
   @override
   String get tillDrawerEntryPurchaseNotAllowed =>
       'Den bezahlten Einkauf zu nennen, braucht das Recht, die Finanzen zu sehen oder Einkäufe zu verwalten.';
+
+  @override
+  String get tillDrawerEntryPurchaseSearch =>
+      'Lieferant oder Referenz eingeben.';
 
   @override
   String get tillDrawerEntryReason => 'Grund';
@@ -46340,6 +46341,9 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get tillDrawerFloatHelp =>
       'Das Bargeld, mit dem die Schublade beginnt, jetzt gezählt.';
+
+  @override
+  String get tillDrawerJournal => 'Kassenjournal';
 
   @override
   String get tillDrawerKickFailed =>
@@ -46530,7 +46534,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get tillDrawerTillSave => 'Kasse speichern';
 
   @override
-  String get tillDrawerTitle => 'Kassenschublade';
+  String get tillDrawerTse => 'Signatureinheit';
 
   @override
   String get tillFailed =>

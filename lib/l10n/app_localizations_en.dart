@@ -45775,15 +45775,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tillDrawerEntryPurchase => 'Paid for the purchase';
 
   @override
-  String get tillDrawerEntryPurchaseNone => 'No purchase';
-
-  @override
   String get tillDrawerEntryPurchaseNoneToName =>
       'No purchase in this currency to name.';
 
   @override
   String get tillDrawerEntryPurchaseNotAllowed =>
       'Naming the purchase this paid for needs the right to see the finances or to manage purchases.';
+
+  @override
+  String get tillDrawerEntryPurchaseSearch =>
+      'Type the supplier or the reference.';
 
   @override
   String get tillDrawerEntryReason => 'Reason';
@@ -45815,6 +45816,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get tillDrawerFloatHelp =>
       'The cash the drawer starts with, counted now.';
+
+  @override
+  String get tillDrawerJournal => 'Till journal';
 
   @override
   String get tillDrawerKickFailed =>
@@ -46003,7 +46007,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tillDrawerTillSave => 'Save the till';
 
   @override
-  String get tillDrawerTitle => 'Till drawer';
+  String get tillDrawerTse => 'Signature unit';
 
   @override
   String get tillFailed => 'The till could not do that. Try again.';

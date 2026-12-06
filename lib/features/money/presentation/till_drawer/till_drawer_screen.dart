@@ -67,8 +67,8 @@ class TillDrawerScreen extends ConsumerWidget {
     final window = WindowClass.of(context);
     final doors = <_Door>[
       if (canCloseDay) (key: 'drawer-day-close', label: l10n.tillDayTitle, open: () => context.push('/till/day')),
-      if (showJournal) (key: 'drawer-journal', label: l10n.featureCounterIscaFrTitle, open: () => context.push(Routes.tillJournal)),
-      if (showTse && workspaceId != null) (key: 'drawer-tse', label: l10n.tillTseConnectionTitle, open: () => runTillAct(context, 'tse', () => _openTse(context, ref, workspaceId))),
+      if (showJournal) (key: 'drawer-journal', label: l10n.tillDrawerJournal, open: () => context.push(Routes.tillJournal)),
+      if (showTse && workspaceId != null) (key: 'drawer-tse', label: l10n.tillDrawerTse, open: () => runTillAct(context, 'tse', () => _openTse(context, ref, workspaceId))),
     ];
     // The doors are worded where the desk's crumbs carry the page's name; a narrower bar keeps its title whole and holds
     // them in one menu.
@@ -87,7 +87,7 @@ class TillDrawerScreen extends ConsumerWidget {
     return Scaffold(
       appBar: pageBar(
         context,
-        title: l10n.tillDrawerTitle,
+        title: l10n.tillDrawerManage, // #4633 the menu's name
         actions: [
           if (worded)
             for (final door in doors) TextButton(key: ValueKey(door.key), onPressed: door.open, child: Text(door.label)),
@@ -100,7 +100,7 @@ class TillDrawerScreen extends ConsumerWidget {
                 for (final door in doors) PopupMenuItem(key: ValueKey(door.key), value: door, child: Text(door.label)),
               ],
             ),
-          HelpDot(l10n.tillDrawerTitle, anchor: HelpAnchor.moneyTillDrawer)],
+          HelpDot(l10n.tillDrawerManage, anchor: HelpAnchor.moneyTillDrawer)],
       ),
       bottomNavigationBar: add != null && addBelow
           ? BottomActionBar(actions: [FilledButton(key: addKey, onPressed: add, child: Text(l10n.tillDrawerAddTill))])
