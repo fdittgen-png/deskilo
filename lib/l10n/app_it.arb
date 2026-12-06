@@ -16802,6 +16802,10 @@
   "@privacyEraseOwner": {
     "description": "#719 - privacy & data"
   },
+  "privacyErasePhraseLabel": "Parola di conferma",
+  "@privacyErasePhraseLabel": {
+    "description": "#4661 privacy: the label of the field where the erase phrase is typed."
+  },
   "privacyEraseTarget": "Questo cancella i Suoi dati solo in {space}. I Suoi altri spazi e le altre installazioni conservano i propri dati.",
   "@privacyEraseTarget": {
     "description": "#2558 account rights: exact target and retention honesty",

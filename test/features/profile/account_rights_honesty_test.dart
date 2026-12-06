@@ -36,6 +36,7 @@ _pump(
   WidgetTester tester, {
   List<RightsRequest> requests = const [],
   bool owner = true,
+  bool exportOn = true,
 }) async {
   final profile = FakeProfileRepository(
     profiles: [
@@ -47,7 +48,7 @@ _pump(
     ],
   )..rightsRequests.addAll(requests);
   final workspace = FakeWorkspaceRepository.withWorkspace(
-    featureFlags: const {'memberDataExport': true},
+    featureFlags: {'memberDataExport': exportOn},
   );
   if (!owner) {
     workspace.myMember = const Member(
@@ -233,6 +234,7 @@ void main() {
         find.byKey(const ValueKey('privacy-erase-phrase')),
         'ERASE',
       );
+      await tester.pump(); // confirm is offered on the frame after the phrase matches
       await tester.tap(find.byKey(const ValueKey('privacy-erase-confirm')));
       await tester.pump();
       expect(fakes.calendar.erased, isTrue);
@@ -253,6 +255,43 @@ void main() {
       await tester.pumpAndSettle();
     });
 
+    // #4661 -- erasure does not hang on the export feature; one tap asks once; a wrong phrase sends nothing.
+    testWidgets('with the export off a member still finds the erase row; two taps ask once; a wrong phrase '
+        'keeps the question open and erases nothing', (tester) async {
+      Future<void> frames() async {
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 400));
+      }
+
+      final fakes = await _pump(tester, owner: false, exportOn: false);
+      await openMyPrivacy(tester);
+      final erase = find.byKey(const ValueKey('privacy-erase'));
+      expect(erase, findsOneWidget, reason: 'leaving and being erased does not depend on the export');
+      await tester.ensureVisible(erase);
+      // Two taps before the question is up: one question.
+      await tester.tap(erase);
+      await tester.tap(erase, warnIfMissed: false);
+      await frames();
+      expect(find.byType(AlertDialog), findsOneWidget, reason: 'one question, however many taps');
+
+      final confirm = find.byKey(const ValueKey('privacy-erase-confirm'));
+      expect(tester.widget<FilledButton>(confirm).onPressed, isNull, reason: 'nothing typed: nothing to confirm');
+      await tester.enterText(find.byKey(const ValueKey('privacy-erase-phrase')), 'ERAS');
+      await frames();
+      await tester.tap(confirm, warnIfMissed: false);
+      await frames();
+      expect(find.byType(AlertDialog), findsOneWidget, reason: 'a wrong phrase keeps the question open');
+      expect(fakes.calendar.erased, isFalse);
+
+      await tester.enterText(find.byKey(const ValueKey('privacy-erase-phrase')), 'ERASE');
+      await frames();
+      expect(tester.widget<FilledButton>(confirm).onPressed, isNotNull, reason: 'the phrase matches');
+      await tester.tap(find.byKey(const ValueKey('privacy-erase-cancel')));
+      await frames();
+      expect(find.byType(AlertDialog), findsNothing);
+      expect(fakes.calendar.erased, isFalse, reason: 'cancel erases nothing');
+    });
+
     testWidgets('a workspace that handles data requests itself tells the member '
         'to file a rights request, and erases nothing (#3278)', (tester) async {
       final fakes = await _pump(tester, owner: false);
@@ -269,6 +308,7 @@ void main() {
         find.byKey(const ValueKey('privacy-erase-phrase')),
         'ERASE',
       );
+      await tester.pump(); // confirm is offered on the frame after the phrase matches
       await tester.tap(find.byKey(const ValueKey('privacy-erase-confirm')));
       await tester.pump();
       expect(fakes.calendar.erased, isFalse);

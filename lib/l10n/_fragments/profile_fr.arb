@@ -209,5 +209,9 @@
   "privacySectionData": "Vos données",
   "privacySectionRequests": "Demandes relatives à vos droits",
   "privacySectionDevice": "Sur cet appareil",
-  "privacySectionPolicy": "Consentement et politique"
+  "privacySectionPolicy": "Consentement et politique",
+  "privacyErasePhraseLabel": "Mot de confirmation",
+  "@privacyErasePhraseLabel": {
+    "description": "#4661 privacy: the label of the field where the erase phrase is typed."
+  }
 }
