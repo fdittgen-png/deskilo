@@ -2190,6 +2190,12 @@
       "capabilities": []
     },
     {
+      "key": "promotions",
+      "maturity": "beta",
+      "lifecycle": "active",
+      "capabilities": []
+    },
+    {
       "key": "publicHolidays",
       "maturity": "beta",
       "lifecycle": "active",

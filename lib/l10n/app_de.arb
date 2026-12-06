@@ -8445,6 +8445,14 @@
   "@featurePrivacyRecordsTitle": {
     "description": "#4534 privacy records: featurePrivacyRecordsTitle"
   },
+  "featurePromotionsDesc": "Ein Artikel kann einen Aktionspreis mit Beginn und Ende tragen. Solange das Datum des Unternehmens dazwischen liegt, nehmen die Kasse, eine Angebots- oder Rechnungszeile und das Preisschild den Aktionspreis; ein Beleg oder eine Rechnung behält den berechneten Preis.",
+  "@featurePromotionsDesc": {
+    "description": "#4681 promotional prices: featurePromotionsDesc"
+  },
+  "featurePromotionsTitle": "Aktionspreise",
+  "@featurePromotionsTitle": {
+    "description": "#4681 promotional prices: featurePromotionsTitle"
+  },
   "featurePublicHolidaysDesc": "Der Inhaber wählt ein Jahr, sieht die Feiertage, die zu Schließtagen würden, und bestätigt. Ein erneuter Lauf fügt nichts hinzu, und ein Monat mit bereits erstellter Rechnung wird übersprungen und benannt — erzeugte Feiertage ändern nie eine bereits gestellte Rechnung.",
   "@featurePublicHolidaysDesc": {
     "description": "#1274 public holidays: the feature switch description"
@@ -20880,6 +20888,35 @@
     }
   },
   "serviceOutOfStock": "Ausverkauft",
+  "servicePromoClear": "Keine Aktion",
+  "@servicePromoClear": {
+    "description": "#4681 promotional prices: servicePromoClear"
+  },
+  "servicePromoLine": "Aktion: {price}",
+  "@servicePromoLine": {
+    "description": "#4681 promotional prices: servicePromoLine",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "servicePromoPrice": "Aktionspreis",
+  "@servicePromoPrice": {
+    "description": "#4681 promotional prices: servicePromoPrice"
+  },
+  "servicePromoPriceBelow": "Ein Aktionspreis liegt über null und unter dem regulären Preis.",
+  "@servicePromoPriceBelow": {
+    "description": "#4681 promotional prices: servicePromoPriceBelow"
+  },
+  "servicePromoSection": "Aktion",
+  "@servicePromoSection": {
+    "description": "#4681 promotional prices: servicePromoSection"
+  },
+  "servicePromoUntilBeforeFrom": "Das Ende liegt am oder nach dem Beginn.",
+  "@servicePromoUntilBeforeFrom": {
+    "description": "#4681 promotional prices: servicePromoUntilBeforeFrom"
+  },
   "serviceStockCount": "{count} auf Lager",
   "servicesActive": "Aktiv",
   "servicesCategory": "Kategorie",

@@ -74,7 +74,7 @@ begin
           continue;
         end if;
         -- its price is the deposit item's: the one this function filled in, read again by the finalize, and no other
-        if (coalesce(e ->> 'unit_price', '') <> '' and e ->> 'unit_price' <> trim_scale(v_item.price_cents::numeric / (10::numeric ^ v_digits))::text)
+        if (coalesce(e ->> 'unit_price', '') <> '' and e ->> 'unit_price' <> trim_scale(coalesce(public.item_promo_price(v_item), v_item.price_cents)::numeric / (10::numeric ^ v_digits))::text)
            or coalesce(e ->> 'discount_percent', '') <> '' or coalesce(e ->> 'price_reason', '') <> '' then
           v_missing := v_missing || ('line_' || v_idx || '_returned_price');
           continue;
@@ -98,7 +98,7 @@ begin
           v_missing := v_missing || ('line_' || v_idx || '_unit_price');
           continue;
         end if;
-        v_in := v_in || jsonb_build_object('unit_price', trim_scale(v_item.price_cents::numeric / (10::numeric ^ v_digits))::text);
+        v_in := v_in || jsonb_build_object('unit_price', trim_scale(coalesce(public.item_promo_price(v_item), v_item.price_cents)::numeric / (10::numeric ^ v_digits))::text);
       end if;
       if (v_in -> 'unit') is null then
         v_in := v_in || jsonb_build_object('unit', jsonb_build_object('code', v_item.inventory_unit, 'label', v_item.inventory_unit,

@@ -818,6 +818,10 @@ window.SETUP_REGISTRY={
   [
    "businessesSummary",
    true
+  ],
+  [
+   "promotions",
+   false
   ]
  ],
  "requires": {
@@ -967,7 +971,8 @@ window.SETUP_REGISTRY={
   "goodsDelivery": "stockManagement",
   "counterTseDe": "counterTillSessions",
   "counterIscaFr": "counterTillSessions",
-  "sessionPasses": "sessions"
+  "sessionPasses": "sessions",
+  "promotions": "services"
  },
  "availableIn": {
   "recapitulativeStatement": [
@@ -2043,6 +2048,7 @@ window.SETUP_PROCESSES=[
     "features": [
      "services",
      "serviceCategories",
+     "promotions",
      "sessions",
      "sessionPasses",
      "accessorySupplements",
@@ -2465,7 +2471,8 @@ window.SETUP_LEVELS={
       "dataAccessLog",
       "financeFaces",
       "priceNegotiations",
-      "serviceCategories"
+      "serviceCategories",
+      "promotions"
      ],
      "needs": {}
     },

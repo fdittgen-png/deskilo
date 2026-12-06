@@ -158,6 +158,9 @@ const Map<String, _Proof> _shapeChanges = {
   '1084_counter_selling_place.sql': _NoOwnerRows(
     '#4668 a new column on the tills, empty; its write is counter_till_save_v2',
   ),
+  '1096_item_promotions.sql': _NoOwnerRows(
+    '#4681 new columns on the items, empty: no item is on promotion until its owner writes one in the item sheet',
+  ),
   '1094_till_board_seat_display.sql': _NoOwnerRows(
     '#4473 new columns on the till boards, empty; their write is till_terminal_place_set_v1',
   ),

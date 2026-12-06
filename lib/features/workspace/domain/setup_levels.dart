@@ -154,7 +154,7 @@ const Map<SetupProcess, List<SetupLevel>> setupLevels = {
         WorkspaceFeature.dataAccessLog,
         WorkspaceFeature.financeFaces,
         WorkspaceFeature.memberReports,
-        WorkspaceFeature.services, WorkspaceFeature.serviceCategories, // #4529
+        WorkspaceFeature.services, WorkspaceFeature.serviceCategories, WorkspaceFeature.promotions, // #4529, #4681
         WorkspaceFeature.accessorySupplements,
         WorkspaceFeature.priceNegotiations,
       },

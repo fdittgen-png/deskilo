@@ -24,6 +24,8 @@ class ServiceDraft {
     this.details = const ServiceDetails(),
     this.durationIsMinutes = true,
     this.session,
+    this.promotion,
+    this.promotionIsPrice = true,
   });
 
   final String name;
@@ -43,10 +45,16 @@ class ServiceDraft {
 
   /// #3630 -- how it is offered as a session; null leaves it as it is (the sessions are off, or the sheet did not show it).
   final ServiceSessionFacts? session;
+
+  /// #4681 -- its promotion; null leaves it as it is (the promotions are off), [ItemPromotion.none] removes it.
+  final ItemPromotion? promotion;
+
+  /// #4681 -- false when a promotional price was typed that is not a price.
+  final bool promotionIsPrice;
 }
 
 /// A field of the draft that cannot be saved as it is.
-enum ServiceProblem { name, price, duration, offeredWithoutDuration, usualCapacity }
+enum ServiceProblem { name, price, duration, offeredWithoutDuration, usualCapacity, promotionPrice, promotionDates }
 
 /// The problems of [draft], none when it can be saved.
 Set<ServiceProblem> serviceProblems(ServiceDraft draft) => {
@@ -60,6 +68,13 @@ Set<ServiceProblem> serviceProblems(ServiceDraft draft) => {
     if (draft.details.durationMinutes == null) ServiceProblem.offeredWithoutDuration,
     if (draft.session!.usualCapacity case final c? when c < 1 || c > ServiceSessionFacts.maxUsualCapacity)
       ServiceProblem.usualCapacity,
+  },
+  // #4681 -- a promotion the server keeps: above zero, below the regular price, ending on or after it starts
+  if (!draft.promotionIsPrice) ServiceProblem.promotionPrice,
+  if (draft.priceCents case final regular?) ...switch (draft.promotion?.problem(regular)) {
+    ItemPromotionProblem.price => {ServiceProblem.promotionPrice},
+    ItemPromotionProblem.dates => {ServiceProblem.promotionDates},
+    null => const <ServiceProblem>{},
   },
 };
 
@@ -97,6 +112,7 @@ class SaveService {
           supplyClass: known,
           details: draft.details,
           session: draft.session,
+          promotion: draft.promotion,
         ),
       );
     }
@@ -117,8 +133,15 @@ class SaveService {
       requestId: requestId,
     );
     final session = draft.session;
-    if (session == null || !session.offered) return made;
-    return _terms.updateService(made.id, ServiceChange(session: session));
+    // #4681 -- and its promotion, in the same one update: the create command takes neither
+    final promotion = draft.promotion;
+    final offered = session != null && session.offered;
+    final promoted = promotion != null && promotion.isSet;
+    if (!offered && !promoted) return made;
+    return _terms.updateService(
+      made.id,
+      ServiceChange(session: offered ? session : null, promotion: promoted ? promotion : null),
+    );
   }
 }
 

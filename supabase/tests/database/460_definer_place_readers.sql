@@ -122,6 +122,8 @@ insert into listed (sig, tables, reason) values
    'writes or checks: returns an id, nothing, or a refusal about what the caller acts on, under the right to manage the rooms'),
   ('set_level_site(uuid,uuid)', 'levels',
    'under the sites right'),
+  ('till_terminal_seat_v1(uuid,text)', 'desks,offices,reservations,seats',
+   'callable by the service role only, for a paired seat display: its one place''s name, Free or Taken with the booking''s times, and the next booking today; no member, no booking id'),
   ('update_reservation(uuid,timestamp with time zone,timestamp with time zone)', 'reservations',
    'writes or checks: returns an id, nothing, or a refusal about what the caller acts on (the callers own booking)'),
   ('upsert_usage_record(uuid)', 'reservations',
@@ -172,7 +174,7 @@ select is((select coalesce(string_agg(l.sig, ', ' order by l.sig), '') from list
             where l.reason like 'callable by the service role only%'
               and has_function_privilege('authenticated', l.sig::regprocedure, 'execute')), '',
   'every entry listed as callable by the service role only is not executable by a signed-in client');
-select ok((select count(*) from listed) = 60, 'the list holds 60 reasoned exceptions');
+select ok((select count(*) from listed) = 61, 'the list holds 61 reasoned exceptions');
 
 select * from finish();
 rollback;

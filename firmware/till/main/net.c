@@ -340,6 +340,9 @@ int api_tag(tag_item_t *out, char *why_reason, int reason_cap) {
             utf8_copy(out->name, sizeof out->name, nm->valuestring);
             snprintf(out->currency, sizeof out->currency, "%s", cur->valuestring);
             out->price_minor = price;
+            // #4681 the regular price beside a promotion; an answer without one, or above nothing, is no promotion
+            int64_t regular;
+            out->regular_minor = pay_minor_from_json(cJSON_GetObjectItem(it, "regular_minor"), &regular) && regular > price ? regular : -1;
             got = 1;
         } else snprintf(why_reason, reason_cap, "unreadable");
     } else if (st < 0) snprintf(why_reason, reason_cap, "uncertain");

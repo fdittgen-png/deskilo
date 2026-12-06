@@ -14150,6 +14150,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get featurePrivacyRecordsTitle => 'Registres de confidentialité';
 
   @override
+  String get featurePromotionsDesc =>
+      'Un article peut porter un prix promotionnel avec une date de début et de fin. Tant que la date de l’entreprise est entre les deux, la caisse, une ligne de devis ou de facture et l’étiquette de prix prennent le prix promotionnel ; un ticket ou une facture garde le prix facturé.';
+
+  @override
+  String get featurePromotionsTitle => 'Prix promotionnels';
+
+  @override
   String get featurePublicHolidaysDesc =>
       'Le propriétaire choisit une année, voit les jours fériés qui deviendraient des jours de fermeture, puis confirme. Relancer une année n\'ajoute rien, et un mois déjà facturé est ignoré et nommé — générer des jours fériés ne modifie jamais une facture déjà émise.';
 
@@ -35209,6 +35216,28 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get serviceOutOfStock => 'Épuisé';
+
+  @override
+  String get servicePromoClear => 'Sans promotion';
+
+  @override
+  String servicePromoLine(String price) {
+    return 'Promotion : $price';
+  }
+
+  @override
+  String get servicePromoPrice => 'Prix promotionnel';
+
+  @override
+  String get servicePromoPriceBelow =>
+      'Un prix promotionnel est supérieur à zéro et inférieur au prix normal.';
+
+  @override
+  String get servicePromoSection => 'Offre promotionnelle';
+
+  @override
+  String get servicePromoUntilBeforeFrom =>
+      'La fin tombe le jour du début ou après.';
 
   @override
   String serviceStockCount(int count) {

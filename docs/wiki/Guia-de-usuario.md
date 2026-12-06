@@ -6021,6 +6021,11 @@ Al editar un servicio, el interruptor **Activo** decide si todavía se puede ven
 
 Con la función **Clases y citas** activa, **Ofrecido como** indica si el servicio es **Una clase**, **Una cita** o **Un curso**, o **No es una sesión**. Una sesión tiene una duración, y la **Capacidad habitual** va de 1 a 1000. **Nivel**, **Tipo de sala** y **Impartido en línea** son opcionales. Una forma de ofrecer que esta versión no conoce aparece como **Ofrecido de otra forma** y se conserva tal cual.
 
+<!-- anchor: user.money.services.promotion -->
+#### Promoción
+
+Con la función **Precios promocionales** activa, un servicio o un artículo puede llevar un **Precio promocional**, con un **Primer día** y un **Último día**, ambos opcionales: vacío, no hay límite por ese lado. Mientras la fecha de su negocio esté entre ambos, la caja cobra el precio promocional, una línea de presupuesto o de factura elegida del catálogo lo toma, y una etiqueta de precio lo muestra con el precio normal encima, tachado. Un descuento en la caja se aplica sobre el precio promocional. El precio promocional es mayor que cero y menor que el precio normal, y el último día es el mismo que el primero o posterior; se rechaza un precio normal rebajado por debajo. Un tique o una factura conserva el precio cobrado: una corrección reembolsa ese precio, haya terminado o no la promoción. Vacíe el precio promocional para terminar una promoción.
+
 <!-- anchor: user.money.accessories -->
 ### Accesorios
 
