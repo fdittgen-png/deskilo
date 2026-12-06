@@ -22,6 +22,7 @@ alter table public.services
   add column promo_price_cents integer,
   add column promo_from date,
   add column promo_until date;
+-- audience: all row readers (a promotion is a price, read wherever the item's price is)
 alter table public.services add constraint services_promo_check check (
   (promo_price_cents is null and promo_from is null and promo_until is null)
   or (promo_price_cents > 0 and promo_price_cents < price_cents

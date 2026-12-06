@@ -28,4 +28,5 @@ lib/features/workspace/domain/workspace_feature.dart :: #4620: mainActivitiesOrd
 lib/features/workspace/domain/workspace_feature.dart :: #4621: businessesSummary (+1), as the budget's reason says
 lib/features/task_recorder/domain/coverage_manifest.dart :: #4621: /businesses (+1), as the budget's reason says
 lib/features/workspace/domain/workspace_feature.dart :: #4621: businessesSummary after mainActivitiesOrder (+1), as the budget's reason says
+lib/features/workspace/domain/workspace_feature.dart :: #4681: promotions (+1), as the budget's reason says
 lib/core/help/help_anchors.dart :: #4621: the businesses summary's anchor (+1), as the budget's reason says

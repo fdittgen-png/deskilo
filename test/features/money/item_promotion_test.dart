@@ -42,12 +42,12 @@ void main() {
   });
 
   test('a line picked on a day it runs takes the promotional price, and keeps the rest', () {
-    final s = InvoiceService(
+    const s = InvoiceService(
       id: 'c',
       name: 'Coffee',
       priceCents: 150,
       vatRateId: 'v',
-      promotion: const ItemPromotion(priceCents: 120),
+      promotion: ItemPromotion(priceCents: 120),
     );
     final picked = s.on(_mon, promotionsOn: true);
     expect([picked.priceCents, picked.name, picked.vatRateId], [120, 'Coffee', 'v']);
