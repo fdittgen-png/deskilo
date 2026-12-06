@@ -26,6 +26,7 @@ import '../../providers/till_drawer_providers.dart';
 import '../screens/till_board_cashier.dart';
 import 'drawer_text.dart';
 import 'terminal_console.dart';
+import 'till_act.dart';
 import 'till_card.dart';
 import 'till_edit_sheet.dart';
 import 'tse_connection_sheet.dart';
@@ -64,7 +65,7 @@ class TillDrawerScreen extends ConsumerWidget {
     final doors = <_Door>[
       if (canCloseDay) (key: 'drawer-day-close', label: l10n.tillDayTitle, open: () => context.push('/till/day')),
       if (showJournal) (key: 'drawer-journal', label: l10n.featureCounterIscaFrTitle, open: () => context.push(Routes.tillJournal)),
-      if (showTse && workspaceId != null) (key: 'drawer-tse', label: l10n.tillTseConnectionTitle, open: () => _openTse(context, ref, workspaceId)),
+      if (showTse && workspaceId != null) (key: 'drawer-tse', label: l10n.tillTseConnectionTitle, open: () => runTillAct(context, 'tse', () => _openTse(context, ref, workspaceId))),
     ];
     // The doors are worded where the desk's crumbs carry the page's name; a narrower bar keeps its title whole and holds
     // them in one menu.

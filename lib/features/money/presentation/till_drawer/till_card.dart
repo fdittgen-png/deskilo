@@ -33,6 +33,7 @@ import 'close_sheet.dart';
 import 'drawer_text.dart';
 import 'offline_review.dart';
 import 'open_sheet.dart';
+import 'till_act.dart';
 import 'till_edit_sheet.dart';
 
 /// The card of [till]. [canManage] is whether the person may edit tills (the sites' managers).
@@ -268,17 +269,17 @@ class TillCard extends ConsumerWidget {
                     next(
                       'drawer-open-${till.id}',
                       l10n.tillDrawerOpenAction,
-                      () => _open(context, ref),
+                      () => runTillAct(context, 'open-${till.id}', () => _open(context, ref)),
                     ),
                   if (session != null) ...[
                     next(
                       'drawer-close-${till.id}',
                       l10n.tillDrawerCloseAction,
-                      () => _close(context, ref, session),
+                      () => runTillAct(context, 'close-${till.id}', () => _close(context, ref, session)),
                     ),
                     OutlinedButton(
                       key: ValueKey('drawer-entry-${till.id}'),
-                      onPressed: () => _entry(context, ref, session),
+                      onPressed: () => runTillAct(context, 'entry-${till.id}', () => _entry(context, ref, session)),
                       child: Text(l10n.tillDrawerCashAction),
                     ),
                   ],
