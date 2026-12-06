@@ -104,7 +104,6 @@
   "tillDrawerConsoleTitle": "Terminal-Konsole",
   "tillDrawerConsoleEmpty": "Auf keinem Terminal ist ein Verkauf offen. Was ein Terminal erfasst, erscheint hier, sobald es gewählt wird, mit den Preisen von Deskilo.",
   "tillDrawerConsoleLine": "{quantity} × {label}",
-  "tillDrawerConsoleRevision": "Offener Verkauf, Änderung {revision}",
   "settingLabelCounterLayoutMaxCells": "Größe des Kassenlayouts",
   "settingHintCounterLayoutMaxCells": "Die meisten Zellen, die ein Kassenlayout über alle Seiten und Größen haben darf. Ein größeres Layout wird beim Speichern abgelehnt.",
   "settingLabelCounterLayoutCashierReorder": "Kassierer ordnen die Tasten",
@@ -166,5 +165,21 @@
   "tillDrawerTillDrawerHint": "Eine Wahl je Kasse, damit Drucker und Terminal nie dieselbe Lade öffnen.",
   "@tillDrawerTillDrawerHint": {
     "description": "#4368 the till sheet: what opens the till's cash drawer"
+  },
+  "tillDrawerTillNoSite": "Kein Standort",
+  "@tillDrawerTillNoSite": {
+    "description": "#4631 the till sheet: the site choice of a till at no site"
+  },
+  "tillDrawerTillNotesKeepOne": "Eine Kasse behält mindestens einen Schein oder eine Münze.",
+  "@tillDrawerTillNotesKeepOne": {
+    "description": "#4631 the till sheet: said when the last note or coin is switched off"
+  },
+  "tillDrawerReasonsNone": "Dieses Unternehmen hat noch keinen Grund dieser Art.",
+  "@tillDrawerReasonsNone": {
+    "description": "#4629 a drawer sheet: no active reason of the kind asked"
+  },
+  "tillDrawerReasonsAsk": "Wer die Kasse einrichtet, legt die Gründe an.",
+  "@tillDrawerReasonsAsk": {
+    "description": "#4629 a drawer sheet: who adds the reasons, for whoever does not keep them"
   }
 }

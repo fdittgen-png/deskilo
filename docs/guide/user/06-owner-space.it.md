@@ -718,6 +718,7 @@ Metti le lezioni una volta nella settimana; le loro sessioni si creano per le pr
 - Ritirare una voce toglie le sue sessioni senza prenotazioni; una sessione prenotata resta com'è.
 - Su uno schermo ampio, **Pianificazione settimanale** in **Lezioni e appuntamenti** mostra le sessioni della settimana con le **Sale delle sessioni** o i **Professionisti** in colonna e le ore verso il basso; le frecce e **Oggi** cambiano settimana. Se la Sua attività prenota anche dei posti, **Posti** e **Corsi** in alto nel **Calendario** passano dall'uno all'altro.
 - Nella **Pianificazione settimanale**, un clic su un orario libero (o N) aggiunge un nuovo corso, un corso trascinato su un altro giorno, un'altra ora o un'altra colonna sposta quella data, e un tocco su un corso lo sposta, gli assegna un'altra sala o un altro professionista, o annulla quella data. Ogni modifica va nella **Bozza** accanto alla settimana, dove può essere tolta; nulla raggiunge l'orario o chi prenota prima di **Pubblica**, che applica tutte le modifiche o nessuna. Quando una modifica non può più essere applicata (il corso è cambiato nel frattempo, una sala o un professionista è occupato), la bozza resta com'era e la pianificazione indica quella modifica, perché Lei possa toglierla o tornare alla bozza.
+- Su un telefono, la **Pianificazione settimanale** mostra un giorno come elenco; le frecce portano al giorno prima o dopo. Un tocco su una lezione apre le stesse scelte (un'altra ora, sala o professionista, un altro giorno della sua settimana, o quella data annullata), che vanno nella bozza; **Pubblica** si trova sotto l'elenco. Le nuove lezioni e la copia di una settimana si fanno alla scrivania.
 - **Copia la settimana scorsa** aggiunge alla bozza ogni lezione della settimana precedente che l'orario non riporta da sé (una lezione di una sola data), all'ora e nella sala in cui si è svolta; ogni copia indica la lezione da cui proviene, e una lezione già copiata in quel giorno non viene copiata di nuovo. Le lezioni settimanali restano fuori: tornano da sole.
 
 **Vedi anche:** [Professionisti](help:user.sessions.practitioners) · [Sale delle sessioni](help:user.sessions.rooms)
@@ -785,6 +786,26 @@ I suoi carnet, lezioni di prova, lezioni singole e abbonamenti nell'attività in
 - Un carnet venduto e non ancora pagato mostra **In attesa del pagamento**; paga una lezione una volta saldato il suo pagamento.
 - Le date sospese spostano la fine di un carnet di altrettanti giorni; una lezione in quelle date non è pagata con esso.
 - Per sospendere o disdire un abbonamento, si rivolga all'attività: fa la modifica, e la fatturazione la segue.
+
+<!-- anchor: user.sessions.roster -->
+### Elenco presenze
+
+**Destinatari:** Amministratore · Proprietario
+
+Le persone prenotate a un corso, chi è venuto e chi no: le registri quando arrivano.
+
+**Passaggi**
+
+1. Apra **Elenco presenze** dal menu. Elenca le sessioni di oggi con quanti sono venuti e quanti sono prenotati; **Le mie** mostra le sessioni che tiene lei, **Tutte** ogni sessione (tutte solo se i suoi diritti lo consentono). Le frecce cambiano giorno.
+2. Tocchi una sessione. Le sue persone sono elencate sotto **Partecipanti**, ciascuna con il suo stato.
+3. Tocchi **Registra presenza** quando una persona arriva. Tocchi **Non è venuto** per una persona assente a sessione iniziata, e **Annulla** per prenotarla di nuovo.
+
+**Da sapere**
+
+- Servono i diritti **Vedere gli elenchi dei partecipanti delle lezioni** per leggere un elenco e **Registrare le presenze alle lezioni** per registrare le presenze. Gli amministratori li hanno per impostazione predefinita; gli altri li ricevono tramite la gestione dei ruoli.
+- Il personale registra da 30 minuti prima dell'inizio per impostazione predefinita (impostazione **Lezioni: apertura delle presenze (minuti prima)**); una persona si registra dall'app da 15 minuti prima fino alla fine (**Lezioni: registrazione autonoma (minuti prima)**, 0 la disattiva), mai su un posto che il personale ha segnato come assente.
+- Le presenze si chiudono 30 minuti dopo la fine per impostazione predefinita (impostazione **Lezioni: chiusura delle presenze (minuti dopo)**): dopo non si registra né si segna più nessuno, e chi non è venuto conta allora come assente secondo la regola delle assenze dell'attività.
+- La parola per le persone segue il tipo di attività (partecipanti, oppure clienti per uno studio o un salone) e può essere rinominata in **Terminologia**.
 
 <!-- anchor: user.workspace.settings.privacy-records -->
 ### Registri della privacy

@@ -11351,6 +11351,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get engagementsNew => 'Nuevo servicio';
 
   @override
+  String get engagementsNoCustomer =>
+      'Aún no hay ningún cliente para un encargo: añada uno primero en Clientes facturados.';
+
+  @override
   String get engagementsTitle => 'Servicios en curso';
 
   @override
@@ -22419,6 +22423,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get lexiconWordAppointments => 'Citas';
 
   @override
+  String get lexiconWordClients => 'Clientes';
+
+  @override
   String get lexiconWordStylist => 'Estilista';
 
   @override
@@ -27772,6 +27779,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Aprobar el ajuste que propone un recuento.';
 
   @override
+  String get permAllowsCheckInSessions =>
+      'Registrar a una persona en una sesión y marcar quién no vino, hasta el cierre de la asistencia.';
+
+  @override
   String get permAllowsConfigureTill =>
       'Crear, publicar, copiar y restablecer el diseño de una caja: sus teclas, páginas y herramientas. Los cajeros usan el diseño publicado sin este derecho.';
 
@@ -27918,6 +27929,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Consultar los correos, identidades gestionadas y datos postales de los miembros.';
 
   @override
+  String get permAllowsViewRoster =>
+      'Leer quién está inscrito en cada sesión del día y quién vino.';
+
+  @override
   String get permAllowsViewStock =>
       'Ver las existencias: qué está dónde, sus lotes y sus movimientos.';
 
@@ -27934,6 +27949,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get permApproveStockAdjustments => 'Aprobar ajustes de existencias';
+
+  @override
+  String get permCheckInSessions => 'Registrar la asistencia a las clases';
 
   @override
   String get permConfigureTill => 'Organizar las cajas';
@@ -28071,6 +28089,9 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get permViewPersonalData =>
       'Consultar los datos personales de los miembros';
+
+  @override
+  String get permViewRoster => 'Ver las listas de asistencia de las clases';
 
   @override
   String get permViewStock => 'Ver las existencias';
@@ -32051,6 +32072,46 @@ class AppLocalizationsEs extends AppLocalizations {
   String get refusalSessionRoomTaken => 'La sala ya está ocupada a esa hora.';
 
   @override
+  String get refusalSessionRosterBadgeUnknown =>
+      'Esta credencial no se reconoce.';
+
+  @override
+  String get refusalSessionRosterClosed =>
+      'La asistencia de esta sesión está cerrada.';
+
+  @override
+  String get refusalSessionRosterNoBooking =>
+      'No hay ninguna plaza reservada en una sesión abierta ahora.';
+
+  @override
+  String get refusalSessionRosterNotBooked =>
+      'Esta persona no tiene una plaza reservada en esta sesión.';
+
+  @override
+  String get refusalSessionRosterNotFromMe =>
+      'El registro desde la app no está abierto para esta sesión.';
+
+  @override
+  String get refusalSessionRosterNotHeld =>
+      'Esta plaza no está reservada, así que nadie puede registrarse en ella.';
+
+  @override
+  String get refusalSessionRosterRefused =>
+      'La lista lo ha rechazado. No se ha cambiado nada.';
+
+  @override
+  String get refusalSessionRosterSpan =>
+      'Ese periodo es demasiado largo: elija uno más corto.';
+
+  @override
+  String get refusalSessionRosterTooEarly =>
+      'Demasiado pronto: el registro se abre poco antes del inicio y nadie se marca como ausente antes.';
+
+  @override
+  String get refusalSessionRosterUnknown =>
+      'Esta sesión o esta plaza ya no existe.';
+
+  @override
   String get refusalSessionRule =>
       'Este cambio incumple una regla de las clases y citas.';
 
@@ -35552,6 +35613,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get sessionPlannerCopyWeek => 'Copiar la semana pasada';
 
   @override
+  String get sessionPlannerDayEmpty => 'Ninguna clase ese día.';
+
+  @override
   String get sessionPlannerDiscard => 'Descartar el borrador';
 
   @override
@@ -35841,6 +35905,109 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sessionRoomsTitle => 'Salas de sesiones';
+
+  @override
+  String get sessionRosterAll => 'Todas';
+
+  @override
+  String sessionRosterBookedAgain(String person) {
+    return '$person vuelve a estar reservado/a.';
+  }
+
+  @override
+  String sessionRosterCameAt(String time) {
+    return 'Presente a las $time';
+  }
+
+  @override
+  String get sessionRosterCheckIn => 'Registrar llegada';
+
+  @override
+  String sessionRosterCheckedIn(String person) {
+    return '$person está registrado/a.';
+  }
+
+  @override
+  String get sessionRosterClosedNote =>
+      'La asistencia de esta sesión está cerrada: ya no se puede registrar ni marcar a nadie.';
+
+  @override
+  String sessionRosterCounts(int attended, int booked, int capacity) {
+    String _temp0 = intl.Intl.pluralLogic(
+      attended,
+      locale: localeName,
+      other: '$attended presentes',
+      one: '$attended presente',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      booked,
+      locale: localeName,
+      other: '$booked reservadas',
+      one: '$booked reservada',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      capacity,
+      locale: localeName,
+      other: '$capacity plazas',
+      one: '$capacity plaza',
+    );
+    return '$_temp0 · $_temp1 de $_temp2';
+  }
+
+  @override
+  String get sessionRosterDidNotCome => 'No vino';
+
+  @override
+  String get sessionRosterFailed => 'No ha funcionado. No se ha cambiado nada.';
+
+  @override
+  String get sessionRosterLost =>
+      'La respuesta no llegó. Volver a enviarla es seguro: nadie se registra dos veces.';
+
+  @override
+  String sessionRosterMarkedAbsent(String person) {
+    return '$person está marcado/a como ausente.';
+  }
+
+  @override
+  String get sessionRosterMine => 'Las mías';
+
+  @override
+  String get sessionRosterNextDay => 'Día siguiente';
+
+  @override
+  String get sessionRosterNone => 'No hay clases este día.';
+
+  @override
+  String get sessionRosterParticipants => 'Participantes';
+
+  @override
+  String get sessionRosterPeopleNone =>
+      'Todavía no hay nadie reservado en esta sesión.';
+
+  @override
+  String get sessionRosterPreviousDay => 'Día anterior';
+
+  @override
+  String get sessionRosterSendAgain => 'Enviar de nuevo';
+
+  @override
+  String get sessionRosterStateAttended => 'Presente';
+
+  @override
+  String get sessionRosterStateBooked => 'Reservado';
+
+  @override
+  String get sessionRosterStateHeld => 'Plaza reservada';
+
+  @override
+  String get sessionRosterStateNoShow => 'No vino';
+
+  @override
+  String get sessionRosterTitle => 'Lista de asistencia';
+
+  @override
+  String get sessionRosterUndo => 'Deshacer';
 
   @override
   String get sessionSaveFailed => 'No se pudo guardar.';
@@ -36501,6 +36668,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Días en que una invitación personal puede canjearse tras crearse. Las invitaciones ya enviadas conservan su fecha. Solo se puede acortar.';
 
   @override
+  String get settingHintSessionsAttendanceCloseMinutes =>
+      'Cuántos minutos después de una sesión se cierra su asistencia: quien no vino queda como ausente.';
+
+  @override
   String get settingHintSessionsBookingClosesMinutes =>
       'Cuántos minutos antes de una clase se cierran las reservas. 0 las deja abiertas hasta el inicio.';
 
@@ -36511,6 +36682,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get settingHintSessionsCancelDeadlineHours =>
       'Hasta cuántas horas antes de una clase una cancelación es a tiempo. Una reserva conserva el plazo con el que se hizo.';
+
+  @override
+  String get settingHintSessionsCheckInOpensMinutes =>
+      'Cuántos minutos antes de una sesión el equipo y la entrada pueden registrar a las personas.';
 
   @override
   String get settingHintSessionsLateCancelCost =>
@@ -36535,6 +36710,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get settingHintSessionsOfferHoldMinutes =>
       'Cuánto tiempo se reserva una plaza a una persona en espera que debe pagar antes.';
+
+  @override
+  String get settingHintSessionsSelfCheckInMinutes =>
+      'Cuántos minutos antes de una sesión una persona puede registrarse desde la app. 0: solo el equipo y la entrada registran.';
 
   @override
   String get settingHintSessionsWaitingList =>
@@ -37038,6 +37217,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Validez de una invitación';
 
   @override
+  String get settingLabelSessionsAttendanceCloseMinutes =>
+      'Clases: cierre de la asistencia (minutos después)';
+
+  @override
   String get settingLabelSessionsBookingClosesMinutes =>
       'Clases: cierre de reservas (minutos antes)';
 
@@ -37048,6 +37231,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get settingLabelSessionsCancelDeadlineHours =>
       'Clases: cancelar a tiempo hasta (horas antes)';
+
+  @override
+  String get settingLabelSessionsCheckInOpensMinutes =>
+      'Clases: apertura del registro (minutos antes)';
 
   @override
   String get settingLabelSessionsLateCancelCost =>
@@ -37072,6 +37259,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get settingLabelSessionsOfferHoldMinutes =>
       'Clases: una plaza ofrecida se reserva durante';
+
+  @override
+  String get settingLabelSessionsSelfCheckInMinutes =>
+      'Clases: registro propio (minutos antes)';
 
   @override
   String get settingLabelSessionsWaitingList =>
@@ -45869,11 +46060,6 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String tillDrawerConsoleRevision(String revision) {
-    return 'Venta abierta, cambio $revision';
-  }
-
-  @override
   String get tillDrawerConsoleTitle => 'Consola del terminal';
 
   @override
@@ -46036,6 +46222,14 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tillDrawerOpened => 'El cajón está abierto.';
 
   @override
+  String get tillDrawerReasonsAsk =>
+      'Quien configura la caja añade los motivos.';
+
+  @override
+  String get tillDrawerReasonsNone =>
+      'Este negocio aún no tiene ningún motivo de este tipo.';
+
+  @override
   String get tillDrawerRefusalAboveLimit =>
       'Una salida de este importe la registra quien puede registrar pagos salientes.';
 
@@ -46130,11 +46324,18 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tillDrawerTillNewTitle => 'Caja nueva';
 
   @override
+  String get tillDrawerTillNoSite => 'Sin sede';
+
+  @override
   String get tillDrawerTillNotes => 'Billetes y monedas de este cajón';
 
   @override
   String get tillDrawerTillNotesHint =>
       'El cajón se cuenta con estos. Ninguno desactivado: todos los de la moneda.';
+
+  @override
+  String get tillDrawerTillNotesKeepOne =>
+      'Un cajón conserva al menos un billete o una moneda.';
 
   @override
   String get tillDrawerTillReceipt => 'Tique tras una venta';

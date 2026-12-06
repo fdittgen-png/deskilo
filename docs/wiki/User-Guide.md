@@ -3568,6 +3568,8 @@ You work a cash drawer and want to know that the money in it is right at the end
 
 Open **Till drawer** in the sales menu (it needs the till sessions feature and the right to issue invoices or to see the finances). Every till of the business is listed with its state. Someone who manages the sites adds a till with **Add a till** and can rename it or switch it off. In a till's sheet, **Notes and coins in this drawer** sets which notes and coins it is counted in; a drawer without 1 and 2 cent coins, for example, never lists them. A count naming a note or coin the till does not carry is refused.
 
+A new till is set up in the same sheet as an existing one: its **Site**, **Receipt after a sale**, what opens its drawer and **Notes and coins in this drawer**. The whole till is saved at once: when a part is refused, the sheet says which one and nothing of the till changes. A drawer keeps at least one note or coin.
+
 **Receipt after a sale**, in a till's sheet, sets what the till does with the receipt once a sale is made: **Print it** prints it by itself on the till's receipt printer, **Open it to share** opens it to be shared, **Nothing by itself** leaves it to the cashier. **As this device's receipt printer is set** leaves it to the device's **Receipt printer** setting. Whatever is chosen, the cashier can still print or show the receipt.
 
 **Cash drawer opens from**, in a till's sheet, names what opens the till's cash drawer, one choice per till so a printer and a board never open the same drawer: **The receipt printer** kicks it open after a cash sale, **The till board** leaves it to the till's board and no printer kicks it, **Nothing: it is opened by hand** opens it by nothing. **As this device's printer is set** leaves it to the device's **Receipt printer** setting, as before. The printer and the board are offered only when the business uses them. The **Open the drawer** key says so when the till's drawer is not its printer's.
@@ -4694,6 +4696,7 @@ You put your classes on the week once; their sessions are made for the coming we
 - Retiring an entry takes away its sessions nobody booked; a booked session stays as it is.
 - On a wide screen, **Week planner** in **Classes and appointments** shows the week's sessions with the **Session rooms** or the **Practitioners** as columns and the hours down; the arrows and **Today** move the week. A business that also books places switches between the two with **Places** and **Classes** at the top of the **Calendar**.
 - In the **Week planner**, a click on a free time (or N) adds a new class, a class dragged to another day, hour or column moves that date, and a tap on a class moves it, gives it another room or practitioner, or cancels that date. Each change goes into the **Draft** beside the week, where it can be taken out; nothing reaches the timetable or the people who book until **Publish**, which applies every change or none. When one change can no longer be applied (the class changed meanwhile, a room or a practitioner is taken), the draft stays as it was and the planner names that change, so you can take it out or go back to the draft.
+- On a phone, the **Week planner** shows one day as a list; the arrows go to the day before or after. A tap on a class opens the same choices (another hour, room or practitioner, another day of its week, or that date cancelled), which go into the draft; **Publish** stands below the list. New classes and copying a week are done at the desk.
 - **Copy last week** adds to the draft each class of the week before that the timetable does not bring back by itself (a class given on one date only), at the hour and in the room it ran; each copy names the class it was copied from, and a class already copied into that day is not copied again. The weekly classes are left out: they come back on their own.
 
 **See also:** [Practitioners](#practitioners) · [Session rooms](#session-rooms)
@@ -4761,6 +4764,26 @@ Your passes, trials, single sessions and memberships in the business you are in:
 - A pass sold and not yet paid shows **Waiting for its payment**; it pays for a session once its payment is settled.
 - Frozen dates move the end of a pass by as many days; a session on those dates is not paid from it.
 - To pause or cancel a subscription, ask the business: it makes the change, and billing follows it.
+
+<!-- anchor: user.sessions.roster -->
+### Roster
+
+**Audience:** Administrator · Owner
+
+The people booked into a class, who came and who did not: check them in as they arrive.
+
+**Steps**
+
+1. Open **Roster** from the menu. It lists today's sessions with how many came and how many are booked; **Mine** shows the sessions you give, **All** every session (all of them only if your rights allow it). The arrows move to another day.
+2. Tap a session. Its people are listed under **Participants**, each with their state.
+3. Tap **Check in** when a person arrives. Tap **Did not come** for a person who is not there once the session has started, and **Undo** to book them again.
+
+**Good to know**
+
+- You need the rights **See the rosters of classes** to read a roster and **Check people in to classes** to check people in. Administrators have them by default; others receive them through Role management.
+- Staff check people in from 30 minutes before the start by default (setting **Classes: check-in opens (minutes before)**); a person checks themselves in from the app from 15 minutes before until the end (**Classes: self check-in (minutes before)**, 0 turns it off), never over a place staff marked as not come.
+- The attendance closes 30 minutes after the end by default (setting **Classes: attendance closes (minutes after)**): nobody is checked in or marked after that, and whoever has not come then counts as a no-show under the business's no-show rule.
+- The word for the people follows the business kind (participants, or clients for a practice or a salon) and can be renamed in **Wording**.
 
 <!-- anchor: user.workspace.settings.privacy-records -->
 ### Privacy records

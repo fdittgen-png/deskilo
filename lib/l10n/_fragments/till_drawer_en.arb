@@ -594,7 +594,6 @@
   "tillDrawerConsoleTitle": "Terminal console",
   "tillDrawerConsoleEmpty": "No sale is open on a terminal. What a terminal rings up appears here as it is chosen, with the prices Deskilo gives it.",
   "tillDrawerConsoleLine": "{quantity} × {label}",
-  "tillDrawerConsoleRevision": "Open sale, change {revision}",
   "@tillDrawerConsoleTitle": {
     "description": "#4450 the terminal console of the till drawer: the open sale a terminal rings up"
   },
@@ -608,14 +607,6 @@
         "type": "String"
       },
       "label": {
-        "type": "String"
-      }
-    }
-  },
-  "@tillDrawerConsoleRevision": {
-    "description": "#4450 the terminal console of the till drawer: the open sale a terminal rings up; the revision is the draft's change counter, a reference",
-    "placeholders": {
-      "revision": {
         "type": "String"
       }
     }
@@ -728,5 +719,21 @@
   "tillDrawerTillDrawerHint": "One choice for the till, so a printer and a board never open the same drawer.",
   "@tillDrawerTillDrawerHint": {
     "description": "#4368 the till sheet: what opens the till's cash drawer"
+  },
+  "tillDrawerTillNoSite": "No site",
+  "@tillDrawerTillNoSite": {
+    "description": "#4631 the till sheet: the site choice of a till at no site"
+  },
+  "tillDrawerTillNotesKeepOne": "A drawer keeps at least one note or coin.",
+  "@tillDrawerTillNotesKeepOne": {
+    "description": "#4631 the till sheet: said when the last note or coin is switched off"
+  },
+  "tillDrawerReasonsNone": "This business keeps no reason of this kind yet.",
+  "@tillDrawerReasonsNone": {
+    "description": "#4629 a drawer sheet: no active reason of the kind asked"
+  },
+  "tillDrawerReasonsAsk": "Whoever sets up the till adds the reasons.",
+  "@tillDrawerReasonsAsk": {
+    "description": "#4629 a drawer sheet: who adds the reasons, for whoever does not keep them"
   }
 }

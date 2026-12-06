@@ -70,6 +70,7 @@ Future<DemoTillDrawer> _open(
       canCloseDay: true,
       showTse: true,
       showJournal: true,
+      showConsole: true,
     ),
     size: size,
     locale: locale,

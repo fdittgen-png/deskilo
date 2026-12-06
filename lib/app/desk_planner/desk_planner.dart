@@ -21,9 +21,12 @@ enum CalendarBoard {
 
   final String wire;
 
+  /// The board [query] names outright, or null.
+  static CalendarBoard? named(Map<String, String> query) => values.where((b) => b.wire == query[_board]).firstOrNull;
+
   /// The board [query] names; [offered] are those the business has, the first of them by default.
   static CalendarBoard of(Map<String, String> query, List<CalendarBoard> offered) {
-    final named = values.where((b) => b.wire == query[_board]).firstOrNull;
+    final named = CalendarBoard.named(query);
     return named != null && offered.contains(named) ? named : offered.first;
   }
 }

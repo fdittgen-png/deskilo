@@ -18,8 +18,7 @@ import '../../features/sessions/providers/session_plan_providers.dart';
 import '../../features/sessions/providers/session_providers.dart' show sessionPlanReaderProvider;
 import 'desk_planner_edits.dart';
 
-/// The key of the Publish button.
-@visibleForTesting
+/// The key of the Publish button (the desk's panel and the phone's day).
 const Key deskPlannerPublishKey = ValueKey('planner-publish');
 
 /// The draft panel's measures: fits of content, never postures of the window.

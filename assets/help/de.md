@@ -3405,6 +3405,8 @@ Sie führen eine Kassenschublade und wollen am Tagesende wissen, dass das Geld d
 
 Öffnen Sie **Kassenschublade** im Verkaufsmenü (es braucht die Funktion Kassensitzungen und das Recht, Rechnungen auszustellen oder die Finanzen zu sehen). Jede Kasse des Betriebs steht mit ihrem Zustand in der Liste. Wer die Standorte verwaltet, legt mit **Kasse hinzufügen** eine Kasse an und kann sie umbenennen oder abschalten. Im Blatt einer Kasse legt **Scheine und Münzen dieser Kasse** fest, mit welchen sie gezählt wird; eine Schublade ohne 1- und 2-Cent-Münzen etwa listet diese nie auf. Eine Zählung mit einem Schein oder einer Münze, die die Kasse nicht führt, wird abgelehnt.
 
+Eine neue Kasse wird im selben Blatt eingerichtet wie eine bestehende: ihr **Standort**, **Beleg nach einem Verkauf**, was ihre Lade öffnet und **Scheine und Münzen dieser Kasse**. Die ganze Kasse wird auf einmal gespeichert: Wird ein Teil abgelehnt, sagt das Blatt welcher, und an der Kasse ändert sich nichts. Eine Lade behält mindestens einen Schein oder eine Münze.
+
 **Beleg nach einem Verkauf** im Blatt einer Kasse legt fest, was die Kasse nach einem Verkauf mit dem Beleg tut: **Drucken** druckt ihn von selbst auf dem Bondrucker der Kasse, **Zum Teilen öffnen** öffnet ihn zum Teilen, **Nichts von selbst** überlässt ihn dem Kassierer. **Wie der Bondrucker dieses Geräts eingestellt ist** folgt der Einstellung **Bondrucker** des Geräts. Was auch gewählt ist, der Kassierer kann den Beleg weiterhin drucken oder zeigen.
 
 **Kassenlade öffnet über** im Blatt einer Kasse legt fest, was die Kassenlade öffnet, eine Wahl je Kasse, damit Drucker und Terminal nie dieselbe Lade öffnen: **Den Bondrucker** öffnet sie nach einem Barverkauf, **Das Kassenterminal** überlässt sie dem Terminal der Kasse und kein Drucker öffnet sie, **Nichts: sie wird von Hand geöffnet** öffnet sie durch nichts. **Wie der Drucker dieses Geräts eingestellt ist** überlässt es wie bisher der Einstellung **Bondrucker** des Geräts. Drucker und Terminal werden nur angeboten, wenn das Unternehmen sie nutzt. Die Taste **Schublade öffnen** sagt es, wenn die Lade der Kasse nicht an ihrem Drucker hängt.
@@ -4461,6 +4463,7 @@ Sie tragen Ihre Kurse einmal in die Woche ein; ihre Sitzungen werden für die ko
 - Wird ein Eintrag außer Betrieb genommen, entfallen seine Sitzungen ohne Buchung; eine gebuchte Sitzung bleibt, wie sie ist.
 - Auf einem breiten Bildschirm zeigt **Wochenplanung** unter **Kurse und Termine** die Kurse der Woche mit den **Kursräumen** oder den **Fachkräften** als Spalten und den Stunden nach unten; die Pfeile und **Heute** wechseln die Woche. Ein Betrieb, der auch Plätze bucht, wechselt oben im **Kalender** mit **Plätze** und **Kurse** zwischen beiden.
 - In der **Wochenplanung** fügt ein Klick auf eine freie Zeit (oder N) einen neuen Kurs hinzu, ein auf einen anderen Tag, eine andere Stunde oder Spalte gezogener Kurs verschiebt diesen Termin, und ein Tippen auf einen Kurs verschiebt ihn, gibt ihm einen anderen Raum oder eine andere Fachkraft oder sagt diesen Termin ab. Jede Änderung kommt in den **Entwurf** neben der Woche, wo Sie sie wieder entfernen können; nichts erreicht den Stundenplan oder die Buchenden vor **Veröffentlichen**, das alle Änderungen anwendet oder keine. Lässt sich eine Änderung nicht mehr anwenden (der Kurs wurde inzwischen geändert, ein Raum oder eine Fachkraft ist belegt), bleibt der Entwurf, wie er war, und die Planung nennt diese Änderung, damit Sie sie entfernen oder zum Entwurf zurückkehren können.
+- Auf einem Telefon zeigt die **Wochenplanung** einen Tag als Liste; die Pfeile führen zum Tag davor oder danach. Ein Tippen auf einen Kurs öffnet dieselben Möglichkeiten (eine andere Stunde, ein anderer Raum oder eine andere Fachkraft, ein anderer Tag seiner Woche oder dieser Termin abgesagt), die in den Entwurf kommen; **Veröffentlichen** steht unter der Liste. Neue Kurse und das Kopieren einer Woche erledigen Sie am Schreibtisch.
 - **Letzte Woche kopieren** fügt dem Entwurf jeden Kurs der Vorwoche hinzu, den der Stundenplan nicht von selbst wiederbringt (einen Kurs nur an einem Datum), zur Stunde und im Raum, in dem er stattfand; jede Kopie nennt den Kurs, von dem sie stammt, und ein bereits auf diesen Tag kopierter Kurs wird nicht noch einmal kopiert. Die wöchentlichen Kurse bleiben außen vor: sie kommen von selbst wieder.
 
 **Siehe auch:** [Fachkräfte](help:user.sessions.practitioners) · [Kursräume](help:user.sessions.rooms)
@@ -4525,6 +4528,25 @@ Ihre Karten, Probestunden, Einzelstunden und Mitgliedschaften im Betrieb, in dem
 - Eine verkaufte, noch nicht bezahlte Karte zeigt **Wartet auf die Zahlung**; sie bezahlt eine Einheit, sobald ihre Zahlung beglichen ist.
 - Pausierte Tage verschieben das Ende einer Karte um ebenso viele Tage; eine Einheit an diesen Tagen wird nicht von ihr bezahlt.
 - Um ein Abonnement zu pausieren oder zu kündigen, wenden Sie sich an den Betrieb: Er nimmt die Änderung vor, und die Abrechnung folgt ihr.
+
+### Teilnehmerliste
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Die für einen Kurs gebuchten Personen, wer gekommen ist und wer nicht: Checken Sie sie beim Eintreffen ein.
+
+**Schritte**
+
+1. Öffnen Sie **Teilnehmerliste** im Menü. Sie listet die Sitzungen des Tages mit der Zahl der Anwesenden und Gebuchten; **Meine** zeigt die Sitzungen, die Sie halten, **Alle** jede Sitzung (alle nur, wenn Ihre Rechte es erlauben). Die Pfeile wechseln den Tag.
+2. Tippen Sie auf eine Sitzung. Ihre Personen stehen unter **Teilnehmende**, jede mit ihrem Status.
+3. Tippen Sie auf **Einchecken**, wenn eine Person eintrifft. Tippen Sie auf **Nicht erschienen** für eine Person, die nach Beginn der Sitzung nicht da ist, und auf **Rückgängig**, um sie wieder zu buchen.
+
+**Gut zu wissen**
+
+- Sie brauchen die Rechte **Teilnehmerlisten der Kurse sehen**, um eine Liste zu lesen, und **Anwesenheit in Kursen erfassen**, um einzuchecken. Administratoren haben sie standardmäßig; andere erhalten sie über die Rollenverwaltung.
+- Das Team erfasst standardmäßig ab 30 Minuten vor dem Beginn (Einstellung **Kurse: Erfassung öffnet (Minuten vorher)**); eine Person erfasst sich in der App ab 15 Minuten vorher bis zum Ende selbst (**Kurse: Selbsterfassung (Minuten vorher)**, 0 schaltet es aus), nie über einen Platz, den das Team als nicht erschienen markiert hat.
+- Die Anwesenheit schließt standardmäßig 30 Minuten nach dem Ende (Einstellung **Kurse: Anwesenheit schließt (Minuten danach)**): danach wird niemand mehr erfasst oder markiert, und wer nicht gekommen ist, gilt dann nach der No-Show-Regel des Betriebs als nicht erschienen.
+- Das Wort für die Personen folgt der Art des Betriebs (Teilnehmer, oder Kunden für eine Praxis oder einen Salon) und kann unter **Wortwahl** umbenannt werden.
 
 ### Datenschutzverzeichnisse
 

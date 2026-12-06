@@ -100,8 +100,8 @@ select is(
 -- ------------------------------------------------ the allow-list holds
 select is(
   (select count(*)::int from public.lexicon_allowed_keys()),
-  38,
-  'the allow-list is the 38 product terms, each verified against '
+  39,
+  'the allow-list is the 39 product terms, each verified against '
   'app_en.arb as a simple message with no ICU plural or select — and '
   'each one actually rendered by a widget, so renaming it changes '
   'something a member can see');

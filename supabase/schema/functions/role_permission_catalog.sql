@@ -15,5 +15,6 @@ AS $function$
     'useMessages','makeReservations','viewCalendar','viewDirectory',
     'viewMyMoney','viewDocuments','managePurchases','recordOutgoingPayments',
     'manageLease','managePrivacy','viewStock','manageStock','approveStockAdjustments',
-    'manageBillingCustomers','countStock','configureTill', 'overrideTillPrice', 'approveCounterDiscounts'];
+    'manageBillingCustomers','countStock','configureTill', 'overrideTillPrice', 'approveCounterDiscounts',
+    'viewRoster', 'checkInSessions'];
 $function$

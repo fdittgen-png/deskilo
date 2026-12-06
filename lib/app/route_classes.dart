@@ -339,6 +339,8 @@ const List<RouteRule> routeRules = [
   RouteRule('/sessions/timetable', RouteClass.workspace, namesRole: true, place: 'drawer-session-timetable', measure: PageMeasure.form), // #3631
   RouteRule('/sessions/products', RouteClass.workspace, namesRole: true, place: 'drawer-session-products', measure: PageMeasure.form), // #3633
   RouteRule('/sessions/book', RouteClass.workspace, place: 'drawer-nav-classes', measure: PageMeasure.form), // #3632
+  RouteRule('/sessions/roster', RouteClass.workspace, namesRole: true, place: 'drawer-session-roster', measure: PageMeasure.form), // #3635
+  RouteRule('/sessions/roster/:sessionId', RouteClass.workspace, namesRole: true, place: 'drawer-session-roster', measure: PageMeasure.form), // #3635
   RouteRule('/sessions/held', RouteClass.workspace, place: 'drawer-reserve', measure: PageMeasure.form), // #3633
   RouteRule('/money/payment-term-profiles', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.form), // #4522
   RouteRule('/money/supplier-contact-roles', RouteClass.workspace, namesRole: true, place: 'drawer-suppliers', measure: PageMeasure.form), // #4518

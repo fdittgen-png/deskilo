@@ -6785,6 +6785,10 @@
   "@engagementsNew": {
     "description": "service engagements (#4178)"
   },
+  "engagementsNoCustomer": "Aucun client à engager pour l’instant : ajoutez-en un d’abord dans Clients facturés.",
+  "@engagementsNoCustomer": {
+    "description": "#4628 New engagement: no customer exists yet"
+  },
   "engagementsTitle": "Prestations suivies",
   "@engagementsTitle": {
     "description": "service engagements (#4178)"
@@ -13614,6 +13618,7 @@
   "levelSupplementLabel": "Réservations de niveau",
   "lexiconWordAppointment": "Rendez-vous",
   "lexiconWordAppointments": "Rendez-vous",
+  "lexiconWordClients": "Clients",
   "lexiconWordStylist": "Coiffeur",
   "lexiconWordStylists": "Coiffeurs",
   "lexiconWordTeacher": "Professeur",
@@ -16013,6 +16018,7 @@
   "permAllowsApproveCounterDiscounts": "Accorder à une ligne de caisse une remise au-delà de la limite de l'entreprise, ou l'approuver pour un autre caissier avec son code PIN.",
   "permAllowsApproveExpenses": "Approuver les dépenses soumises par les membres.",
   "permAllowsApproveStockAdjustments": "Approuver l'ajustement proposé par un inventaire.",
+  "permAllowsCheckInSessions": "Pointer une personne à une séance et marquer qui n'est pas venu, jusqu'à la clôture des présences.",
   "permAllowsConfigureTill": "Créer, publier, copier et réinitialiser la disposition d'une caisse : ses touches, pages et outils. Les caissiers utilisent la disposition publiée sans ce droit.",
   "permAllowsCountStock": "Compter les lignes d’une tâche d’inventaire tournant sans voir ce que le registre contient : les tâches et le comptage de chaque ligne, rien d’autre.",
   "permAllowsDeployToDev": "Rafraîchir l'espace de développement depuis la production.",
@@ -16050,6 +16056,7 @@
   "permAllowsViewMyMoney": "Voir son compte, son relevé et ses factures.",
   "permAllowsViewNegotiations": "Consulter l'accord commercial d'un membre.",
   "permAllowsViewPersonalData": "Consulter les e-mails, identités gérées et adresses postales des membres.",
+  "permAllowsViewRoster": "Lire qui est inscrit à chaque séance du jour et qui est venu.",
   "permAllowsViewStock": "Voir le stock : quoi est où, ses lots et ses mouvements.",
   "permAllowsWorkspaceSettings": "Modifier l'identité de l'espace, ses règles de réservation et ses fonctions.",
   "permApproveCounterDiscounts": "Accorder une remise au-delà de la limite à la caisse",
@@ -16058,6 +16065,7 @@
     "description": "Permission label (#513)"
   },
   "permApproveStockAdjustments": "Approuver les ajustements de stock",
+  "permCheckInSessions": "Pointer les présences aux cours",
   "permConfigureTill": "Disposer les caisses",
   "permCountStock": "Compter le stock, à l’aveugle",
   "permDeployToDev": "Déployer en développement",
@@ -16190,6 +16198,7 @@
   "@permViewPersonalData": {
     "description": "#982 permission catalog: permViewPersonalData"
   },
+  "permViewRoster": "Voir les listes de présence des cours",
   "permViewStock": "Voir les stocks",
   "permWorkspaceSettings": "Modifier les réglages de l'espace",
   "@permWorkspaceSettings": {
@@ -18419,6 +18428,16 @@
   },
   "refusalSessionRoomRequired": "Une séance sur place a besoin de sa salle.",
   "refusalSessionRoomTaken": "La salle est déjà prise à ce moment-là.",
+  "refusalSessionRosterBadgeUnknown": "Ce badge n'est pas reconnu.",
+  "refusalSessionRosterClosed": "Les présences de cette séance sont closes.",
+  "refusalSessionRosterNoBooking": "Aucune place n'est réservée dans une séance ouverte en ce moment.",
+  "refusalSessionRosterNotBooked": "Cette personne n'a pas de place réservée dans cette séance.",
+  "refusalSessionRosterNotFromMe": "Le pointage depuis l'app n'est pas ouvert pour cette séance.",
+  "refusalSessionRosterNotHeld": "Cette place n'est pas réservée : personne ne peut s'y pointer.",
+  "refusalSessionRosterRefused": "La liste d'appel l'a refusé. Rien n'a été modifié.",
+  "refusalSessionRosterSpan": "Cette période est trop longue : choisissez-en une plus courte.",
+  "refusalSessionRosterTooEarly": "Trop tôt : le pointage ouvre peu avant le début, et personne n'est marqué absent avant.",
+  "refusalSessionRosterUnknown": "Cette séance ou cette place n'existe plus.",
   "refusalSessionRule": "Cette modification enfreint une règle des cours et rendez-vous.",
   "refusalSessionSaleCurrency": "Un produit de séances se vend dans la devise de l'entreprise.",
   "refusalSessionSaleHolder": "Une carte se vend à la personne qui l'utilisera : choisissez d'abord le client.",
@@ -21210,6 +21229,7 @@
   "sessionPlannerConflictTitle": "Le brouillon n'a pas été publié",
   "sessionPlannerCopied": "{count, plural, one{{count} cours copié dans le brouillon} other{{count} cours copiés dans le brouillon}}",
   "sessionPlannerCopyWeek": "Copier la semaine dernière",
+  "sessionPlannerDayEmpty": "Aucun cours ce jour-là.",
   "sessionPlannerDiscard": "Abandonner le brouillon",
   "sessionPlannerDraftCount": "{count, plural, one{{count} modification à publier} other{{count} modifications à publier}}",
   "sessionPlannerDraftEmpty": "Rien de prévu pour l’instant. Cliquez sur un créneau libre, déplacez un cours ou appuyez sur N.",
@@ -21279,6 +21299,30 @@
   "sessionRoomsEmpty": "Aucune salle pour l'instant.",
   "sessionRoomsSubtitle": "Les salles où les séances ont lieu, avec leur type et le nombre de personnes qu'elles accueillent.",
   "sessionRoomsTitle": "Salles des séances",
+  "sessionRosterAll": "Toutes",
+  "sessionRosterBookedAgain": "{person} est de nouveau inscrit(e).",
+  "sessionRosterCameAt": "Présent à {time}",
+  "sessionRosterCheckIn": "Pointer",
+  "sessionRosterCheckedIn": "{person} est pointé(e).",
+  "sessionRosterClosedNote": "Les présences de cette séance sont closes : plus personne ne peut être pointé ni marqué.",
+  "sessionRosterCounts": "{attended, plural, one{{attended} présent} other{{attended} présents}} · {booked, plural, one{{booked} inscrit} other{{booked} inscrits}} sur {capacity, plural, one{{capacity} place} other{{capacity} places}}",
+  "sessionRosterDidNotCome": "N'est pas venu",
+  "sessionRosterFailed": "Cela n'a pas fonctionné. Rien n'a été modifié.",
+  "sessionRosterLost": "La réponse n'est pas arrivée. Renvoyer est sans risque : personne n'est pointé deux fois.",
+  "sessionRosterMarkedAbsent": "{person} est marqué(e) comme absent(e).",
+  "sessionRosterMine": "Les miennes",
+  "sessionRosterNextDay": "Jour suivant",
+  "sessionRosterNone": "Aucun cours ce jour-là.",
+  "sessionRosterParticipants": "Participants",
+  "sessionRosterPeopleNone": "Personne n'est encore inscrit à cette séance.",
+  "sessionRosterPreviousDay": "Jour précédent",
+  "sessionRosterSendAgain": "Renvoyer",
+  "sessionRosterStateAttended": "Présent",
+  "sessionRosterStateBooked": "Inscrit",
+  "sessionRosterStateHeld": "Place réservée",
+  "sessionRosterStateNoShow": "N'est pas venu",
+  "sessionRosterTitle": "Liste d'appel",
+  "sessionRosterUndo": "Annuler",
   "sessionSaveFailed": "L'enregistrement a échoué.",
   "sessionSubscriptionCancelledFrom": "Résilié à partir du {date}",
   "@sessionSubscriptionCancelledFrom": {
@@ -21688,6 +21732,7 @@
   "@settingHintSecurityInvitationExpiryDays": {
     "description": "#2485 settings: Setting hint."
   },
+  "settingHintSessionsAttendanceCloseMinutes": "Combien de minutes après une séance ses présences sont closes : qui n'est pas venu est alors absent.",
   "settingHintSessionsBookingClosesMinutes": "Combien de minutes avant un cours les réservations ferment. 0 les laisse ouvertes jusqu'au début.",
   "@settingHintSessionsBookingClosesMinutes": {
     "description": "#3632 a booking rule in the settings"
@@ -21700,6 +21745,7 @@
   "@settingHintSessionsCancelDeadlineHours": {
     "description": "#3632 a booking rule in the settings"
   },
+  "settingHintSessionsCheckInOpensMinutes": "Combien de minutes avant une séance l'équipe et l'entrée peuvent pointer les personnes.",
   "settingHintSessionsLateCancelCost": "credit : la séance utilisée reste décomptée ; nothing : elle est rendue.",
   "@settingHintSessionsLateCancelCost": {
     "description": "#3632 a booking rule in the settings"
@@ -21724,6 +21770,7 @@
   "@settingHintSessionsOfferHoldMinutes": {
     "description": "#3632 a booking rule in the settings"
   },
+  "settingHintSessionsSelfCheckInMinutes": "Combien de minutes avant une séance une personne peut se pointer depuis l'app. 0 : seuls l'équipe et l'entrée pointent.",
   "settingHintSessionsWaitingList": "Une place libérée va à la première personne en attente.",
   "@settingHintSessionsWaitingList": {
     "description": "#3632 a booking rule in the settings"
@@ -22006,6 +22053,7 @@
   "@settingLabelSecurityInvitationExpiryDays": {
     "description": "#2485 settings: Setting label."
   },
+  "settingLabelSessionsAttendanceCloseMinutes": "Cours : clôture des présences (minutes après)",
   "settingLabelSessionsBookingClosesMinutes": "Cours : clôture des réservations (minutes avant)",
   "@settingLabelSessionsBookingClosesMinutes": {
     "description": "#3632 a booking rule in the settings"
@@ -22018,6 +22066,7 @@
   "@settingLabelSessionsCancelDeadlineHours": {
     "description": "#3632 a booking rule in the settings"
   },
+  "settingLabelSessionsCheckInOpensMinutes": "Cours : ouverture du pointage (minutes avant)",
   "settingLabelSessionsLateCancelCost": "Cours : coût d'une annulation tardive",
   "@settingLabelSessionsLateCancelCost": {
     "description": "#3632 a booking rule in the settings"
@@ -22042,6 +22091,7 @@
   "@settingLabelSessionsOfferHoldMinutes": {
     "description": "#3632 a booking rule in the settings"
   },
+  "settingLabelSessionsSelfCheckInMinutes": "Cours : pointage par la personne (minutes avant)",
   "settingLabelSessionsWaitingList": "Cours : liste d'attente pour un cours complet",
   "@settingLabelSessionsWaitingList": {
     "description": "#3632 a booking rule in the settings"
@@ -26945,7 +26995,6 @@
   "tillDrawerClosedTitle": "Caisse fermée",
   "tillDrawerConsoleEmpty": "Aucune vente n'est ouverte sur un terminal. Ce qu'un terminal enregistre s'affiche ici dès qu'il est choisi, avec les prix donnés par Deskilo.",
   "tillDrawerConsoleLine": "{quantity} × {label}",
-  "tillDrawerConsoleRevision": "Vente ouverte, modification {revision}",
   "tillDrawerConsoleTitle": "Console du terminal",
   "tillDrawerCounted": "Espèces comptées dans le tiroir",
   "tillDrawerCountedHelp": "Comptez ce qui est dans le tiroir.",
@@ -26992,6 +27041,14 @@
   "tillDrawerOpenFirstTitle": "Aucune caisse n'est ouverte",
   "tillDrawerOpenTitle": "Ouvrir {till}",
   "tillDrawerOpened": "Le tiroir-caisse est ouvert.",
+  "tillDrawerReasonsAsk": "La personne qui configure la caisse ajoute les motifs.",
+  "@tillDrawerReasonsAsk": {
+    "description": "#4629 a drawer sheet: who adds the reasons, for whoever does not keep them"
+  },
+  "tillDrawerReasonsNone": "Cette entreprise n’a encore aucun motif de ce type.",
+  "@tillDrawerReasonsNone": {
+    "description": "#4629 a drawer sheet: no active reason of the kind asked"
+  },
   "tillDrawerRefusalAboveLimit": "Une sortie de cette importance est enregistrée par une personne qui peut enregistrer des paiements sortants.",
   "tillDrawerRefusalAlreadyOpen": "Cette caisse est déjà ouverte. Comptez-la et fermez-la avant de la rouvrir ou de la désactiver.",
   "tillDrawerRefusalDenominations": "Les comptages par coupure ne font pas le montant.",
@@ -27036,8 +27093,16 @@
   },
   "tillDrawerTillName": "Nom de la caisse",
   "tillDrawerTillNewTitle": "Nouvelle caisse",
+  "tillDrawerTillNoSite": "Aucun site",
+  "@tillDrawerTillNoSite": {
+    "description": "#4631 the till sheet: the site choice of a till at no site"
+  },
   "tillDrawerTillNotes": "Billets et pièces de ce tiroir",
   "tillDrawerTillNotesHint": "Le tiroir est compté avec ceux-ci. Aucun désactivé : tous ceux de la devise.",
+  "tillDrawerTillNotesKeepOne": "Un tiroir garde au moins un billet ou une pièce.",
+  "@tillDrawerTillNotesKeepOne": {
+    "description": "#4631 the till sheet: said when the last note or coin is switched off"
+  },
   "tillDrawerTillReceipt": "Ticket après une vente",
   "@tillDrawerTillReceipt": {
     "description": "#4366 the till sheet: what the till offers of the receipt once a sale is made"

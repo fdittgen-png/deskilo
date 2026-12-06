@@ -718,6 +718,7 @@ You put your classes on the week once; their sessions are made for the coming we
 - Retiring an entry takes away its sessions nobody booked; a booked session stays as it is.
 - On a wide screen, **Week planner** in **Classes and appointments** shows the week's sessions with the **Session rooms** or the **Practitioners** as columns and the hours down; the arrows and **Today** move the week. A business that also books places switches between the two with **Places** and **Classes** at the top of the **Calendar**.
 - In the **Week planner**, a click on a free time (or N) adds a new class, a class dragged to another day, hour or column moves that date, and a tap on a class moves it, gives it another room or practitioner, or cancels that date. Each change goes into the **Draft** beside the week, where it can be taken out; nothing reaches the timetable or the people who book until **Publish**, which applies every change or none. When one change can no longer be applied (the class changed meanwhile, a room or a practitioner is taken), the draft stays as it was and the planner names that change, so you can take it out or go back to the draft.
+- On a phone, the **Week planner** shows one day as a list; the arrows go to the day before or after. A tap on a class opens the same choices (another hour, room or practitioner, another day of its week, or that date cancelled), which go into the draft; **Publish** stands below the list. New classes and copying a week are done at the desk.
 - **Copy last week** adds to the draft each class of the week before that the timetable does not bring back by itself (a class given on one date only), at the hour and in the room it ran; each copy names the class it was copied from, and a class already copied into that day is not copied again. The weekly classes are left out: they come back on their own.
 
 **See also:** [Practitioners](help:user.sessions.practitioners) · [Session rooms](help:user.sessions.rooms)
@@ -785,6 +786,26 @@ Your passes, trials, single sessions and memberships in the business you are in:
 - A pass sold and not yet paid shows **Waiting for its payment**; it pays for a session once its payment is settled.
 - Frozen dates move the end of a pass by as many days; a session on those dates is not paid from it.
 - To pause or cancel a subscription, ask the business: it makes the change, and billing follows it.
+
+<!-- anchor: user.sessions.roster -->
+### Roster
+
+**Audience:** Administrator · Owner
+
+The people booked into a class, who came and who did not: check them in as they arrive.
+
+**Steps**
+
+1. Open **Roster** from the menu. It lists today's sessions with how many came and how many are booked; **Mine** shows the sessions you give, **All** every session (all of them only if your rights allow it). The arrows move to another day.
+2. Tap a session. Its people are listed under **Participants**, each with their state.
+3. Tap **Check in** when a person arrives. Tap **Did not come** for a person who is not there once the session has started, and **Undo** to book them again.
+
+**Good to know**
+
+- You need the rights **See the rosters of classes** to read a roster and **Check people in to classes** to check people in. Administrators have them by default; others receive them through Role management.
+- Staff check people in from 30 minutes before the start by default (setting **Classes: check-in opens (minutes before)**); a person checks themselves in from the app from 15 minutes before until the end (**Classes: self check-in (minutes before)**, 0 turns it off), never over a place staff marked as not come.
+- The attendance closes 30 minutes after the end by default (setting **Classes: attendance closes (minutes after)**): nobody is checked in or marked after that, and whoever has not come then counts as a no-show under the business's no-show rule.
+- The word for the people follows the business kind (participants, or clients for a practice or a salon) and can be renamed in **Wording**.
 
 <!-- anchor: user.workspace.settings.privacy-records -->
 ### Privacy records

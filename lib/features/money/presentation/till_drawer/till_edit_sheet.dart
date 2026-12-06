@@ -3,13 +3,16 @@
 // #4367 -- adding a till of the business, or renaming and switching one off. Whoever manages the sites does it.
 // Where the business keeps goods the till is also given the place it sells from: a sale at this till takes goods from
 // that place and from every place below it. The till is saved whole, so what the sheet could not read or does not show
-// (its site, a place the list no longer offers) is saved as it was read.
+// (a place the list no longer offers) is saved as it was read. #4631: its site, its receipt, its drawer and its notes and
+// coins are chosen on a new till as on an existing one, and all of it is saved in one command: a refusal names the part
+// and leaves the till as it was.
 import 'dart:async';
 
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show cashValuesOf, tillCashValues;
 import 'package:flutter/material.dart';
 
 import '../../../../core/i18n/format_controller.dart';
+import '../../../../core/ids/request_id.dart' show SameIntent;
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/async_read_body.dart';
@@ -20,7 +23,6 @@ import '../../../../l10n/app_localizations.dart';
 import '../../application/till_drawer_commands.dart';
 import '../../domain/till_drawer.dart';
 import '../../domain/till_drawer_rules.dart';
-import 'drawer_inputs.dart';
 import 'drawer_text.dart';
 
 /// The dropdown's value for "the business's selling place": a till that names no place of its own.
@@ -45,7 +47,10 @@ Future<bool> showTillEditSheet(
   final all = cashValuesOf(currency);
   final before = till == null ? all : tillCashValues(currency, till.denominations);
   final carried = {...before};
+  final keepsOne = ValueNotifier(false);
   final choices = _TillChoices(till);
+  var site = till?.siteId;
+  final sites = commands.siteNames;
   final place = _SellingPlaceChoice(commands, till);
   if (offerSellingPlace) await place.read();
   if (!context.mounted) return false;
@@ -55,18 +60,29 @@ Future<bool> showTillEditSheet(
       title: till == null ? l10n.tillDrawerTillNewTitle : l10n.tillDrawerEditTill,
       submitLabel: l10n.tillDrawerTillSave,
       submitKey: const ValueKey('drawer-till-save'),
-      onDispose: fields.dispose,
+      onDispose: () {
+        fields.dispose();
+        keepsOne.dispose();
+      },
       validate: () => drawerFieldErrors(l10n, checkTillName(fields.text('name'))),
       onSubmit: () async {
         try {
-          await commands.saveTill(
-            requestId: intent.idFor('${fields.text('name')}|$active|${place.id ?? ''}'),
-            till: DrawerTillEdit(tillId: till?.id, name: fields.text('name'), siteId: till?.siteId, active: active, sellingPlaceId: place.id),
+          final settings = TillSettingsEdit(
+            denominations: _carriedEdit(all, before, carried),
+            receiptOffer: choices.offerEdit,
+            drawerTransport: choices.drawerEdit,
           );
-          if (till != null) {
-            await _saveCarried(commands, till.id, all, before, carried);
-            await choices.save(commands, till.id);
-          }
+          await commands.saveTill(
+            requestId: intent.idFor('${fields.text('name')}|$active|${place.id ?? ''}|${site ?? ''}|${choices.key}|${carried.join(',')}'),
+            till: DrawerTillEdit(
+              tillId: till?.id,
+              name: fields.text('name'),
+              siteId: site,
+              active: active,
+              sellingPlaceId: place.id,
+              settings: settings,
+            ),
+          );
           return null;
         } on Object catch (e, st) {
       TraceLogger.instance.warn('money', 'the till drawer refused', error: e, stackTrace: st);
@@ -82,6 +98,24 @@ Future<bool> showTillEditSheet(
           maxLength: kTillNameMaxLength,
           autofocus: true,
         ),
+        if (sites.isNotEmpty || site != null) ...[
+          const FormGap(),
+          AppDropdownField<String>(
+            key: const ValueKey('drawer-till-site'),
+            label: l10n.stockPlaceKindSite,
+            value: site ?? _noSite,
+            items: [
+              (_noSite, l10n.tillDrawerTillNoSite),
+              for (final e in sites.entries) (e.key, e.value),
+              // the site the till has, when the list no longer names it: shown and saved as it was read
+              if (site case final held? when !sites.containsKey(held)) (held, l10n.tillDrawerSellingPlaceStored),
+            ],
+            onChanged: (v) {
+              site = v == null || v == _noSite ? null : v;
+              refresh();
+            },
+          ),
+        ],
         ...place.fields(context, refresh),
         if (till != null)
           AppSwitchRow(
@@ -93,20 +127,20 @@ Future<bool> showTillEditSheet(
               refresh();
             },
           ),
-        if (till != null) ...choices.pickers(context, refresh, drawers),
-        if (till != null && all.isNotEmpty) ..._carriedRows(context, currency, all, carried, refresh),
+        ...choices.pickers(context, refresh, drawers),
+        if (all.isNotEmpty) ..._carriedRows(context, currency, all, carried, keepsOne, refresh),
       ],
     ),
   );
 }
 
-/// #4511 -- the notes and coins an existing till's drawer carries, saved only when they changed; all of them is none.
-Future<void> _saveCarried(TillDrawerCommands commands, String tillId, List<int> all, List<int> before, Set<int> carried) async {
-  if (all.isEmpty || _same(carried, before)) return;
-  await commands.setTillDenominations(
-    tillId: tillId,
-    values: carried.length == all.length ? const [] : [for (final v in all) if (carried.contains(v)) v],
-  );
+/// The site dropdown's value for "no site".
+const String _noSite = '';
+
+/// #4511 -- the notes and coins the drawer carries, sent only when they changed; all of them is none (an empty list).
+List<int>? _carriedEdit(List<int> all, List<int> before, Set<int> carried) {
+  if (all.isEmpty || _same(carried, before)) return null;
+  return carried.length == all.length ? const [] : [for (final v in all) if (carried.contains(v)) v];
 }
 
 /// #4668 -- the place a till sells from: read when the sheet opens, picked, and saved with the till. When the places
@@ -186,10 +220,12 @@ class _TillChoices {
   late String offer;
   late String drawer;
 
-  Future<void> save(TillDrawerCommands commands, String tillId) async {
-    if (offer != _offerBefore) await commands.setTillReceiptOffer(tillId: tillId, offer: TillReceiptOffer.of(offer));
-    if (drawer != _drawerBefore) await commands.setTillDrawerTransport(tillId: tillId, transport: TillDrawerTransport.of(drawer));
-  }
+  /// #4631 -- what the save sets: each only when it changed, 'device' giving it back to the device.
+  ({TillReceiptOffer? to})? get offerEdit => offer == _offerBefore ? null : (to: TillReceiptOffer.of(offer));
+  ({TillDrawerTransport? to})? get drawerEdit => drawer == _drawerBefore ? null : (to: TillDrawerTransport.of(drawer));
+
+  /// The choices as one word, for the save's request id.
+  String get key => '$offer|$drawer';
 
   List<Widget> pickers(BuildContext context, VoidCallback refresh, List<TillDrawerTransport> drawers) {
     final l10n = context.l10n;
@@ -240,8 +276,16 @@ String _drawerName(AppLocalizations l10n, TillDrawerTransport t) => switch (t) {
 
 bool _same(Set<int> a, List<int> b) => a.length == b.length && b.every(a.contains);
 
-/// #4511 -- the notes and coins a till's drawer carries, one switch each; a drawer keeps at least one.
-List<Widget> _carriedRows(BuildContext context, String currency, List<int> all, Set<int> carried, VoidCallback refresh) {
+/// #4511 -- the notes and coins a till's drawer carries, one switch each; a drawer keeps at least one, and #4631 says so
+/// when the last one is switched off.
+List<Widget> _carriedRows(
+  BuildContext context,
+  String currency,
+  List<int> all,
+  Set<int> carried,
+  ValueNotifier<bool> keepsOne,
+  VoidCallback refresh,
+) {
   final l10n = context.l10n;
   return [
     const FormGap(),
@@ -253,6 +297,7 @@ List<Widget> _carriedRows(BuildContext context, String currency, List<int> all, 
         title: appFormatOf(context).moneyIn(currency).formatMinor(v),
         value: carried.contains(v),
         onChanged: (on) {
+          keepsOne.value = !on && carried.length == 1 && carried.contains(v);
           if (on) {
             carried.add(v);
           } else if (carried.length > 1) {
@@ -260,6 +305,12 @@ List<Widget> _carriedRows(BuildContext context, String currency, List<int> all, 
           }
           refresh();
         },
+      ),
+    if (keepsOne.value)
+      Text(
+        key: const ValueKey('drawer-till-notes-keep-one'),
+        l10n.tillDrawerTillNotesKeepOne,
+        style: TextStyle(color: Theme.of(context).colorScheme.error),
       ),
   ];
 }

@@ -1,0 +1,44 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #3635 (studio S6) -- why the server refused a roster or a check-in (DKO14, 1097): the reason its detail names, decoded
+// once. Pure: the detail may be a JSON text or a map; an unknown reason is named, never thrown.
+library;
+
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
+
+/// The reason of a refused roster command; [refused] answers a reason this app does not know.
+enum SessionRosterRefusal {
+  unknown('unknown'),
+  closed('closed'),
+  notHeld('not_held'),
+  tooEarly('too_early'),
+  notBooked('not_booked'),
+  notFromMe('not_from_me'),
+  badgeUnknown('badge_unknown'),
+  noBooking('no_booking'),
+  span('span'),
+  refused('');
+
+  const SessionRosterRefusal(this.wire);
+
+  /// The reason as the server writes it.
+  final String wire;
+
+  /// The refusal [reason] names; [refused] for anything else.
+  static SessionRosterRefusal of(String? reason) =>
+      values.where((r) => r != refused && r.wire == reason).firstOrNull ??
+      refused;
+
+  /// The refusal a DKO14 [details] names: a map's `reason`, or the same in JSON text.
+  static SessionRosterRefusal ofDetails(Object? details) =>
+      of(switch (details) {
+        final Map<Object?, Object?> map => JsonReader.of(
+          map,
+          context: 'session_roster_refusal',
+        ).textOrAbsent('reason'),
+        final String text => _reasonInText.firstMatch(text)?.group(1),
+        _ => null,
+      });
+
+  static final _reasonInText = RegExp(r'"reason"\s*:\s*"(\w+)"');
+}

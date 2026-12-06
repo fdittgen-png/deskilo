@@ -104,7 +104,6 @@
   "tillDrawerConsoleTitle": "Consola del terminal",
   "tillDrawerConsoleEmpty": "No hay ninguna venta abierta en un terminal. Lo que registra un terminal aparece aquí en cuanto se elige, con los precios que le da Deskilo.",
   "tillDrawerConsoleLine": "{quantity} × {label}",
-  "tillDrawerConsoleRevision": "Venta abierta, cambio {revision}",
   "settingLabelCounterLayoutMaxCells": "Tamaño del diseño de caja",
   "settingHintCounterLayoutMaxCells": "El máximo de celdas que puede tener un diseño de caja, sumando todas sus páginas y tamaños. Un diseño mayor se rechaza al guardarlo.",
   "settingLabelCounterLayoutCashierReorder": "Los cajeros reordenan las teclas",
@@ -166,5 +165,21 @@
   "tillDrawerTillDrawerHint": "Una sola elección por caja: una impresora y un terminal nunca abren el mismo cajón.",
   "@tillDrawerTillDrawerHint": {
     "description": "#4368 the till sheet: what opens the till's cash drawer"
+  },
+  "tillDrawerTillNoSite": "Sin sede",
+  "@tillDrawerTillNoSite": {
+    "description": "#4631 the till sheet: the site choice of a till at no site"
+  },
+  "tillDrawerTillNotesKeepOne": "Un cajón conserva al menos un billete o una moneda.",
+  "@tillDrawerTillNotesKeepOne": {
+    "description": "#4631 the till sheet: said when the last note or coin is switched off"
+  },
+  "tillDrawerReasonsNone": "Este negocio aún no tiene ningún motivo de este tipo.",
+  "@tillDrawerReasonsNone": {
+    "description": "#4629 a drawer sheet: no active reason of the kind asked"
+  },
+  "tillDrawerReasonsAsk": "Quien configura la caja añade los motivos.",
+  "@tillDrawerReasonsAsk": {
+    "description": "#4629 a drawer sheet: who adds the reasons, for whoever does not keep them"
   }
 }

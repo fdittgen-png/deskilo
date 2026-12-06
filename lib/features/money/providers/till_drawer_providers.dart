@@ -69,6 +69,10 @@ final tillSessionsEnabledProvider = Provider<bool>((ref) => false);
 /// no place and saves the one the till has.
 final tillSellingPlaceOfferedProvider = Provider<bool>((ref) => false);
 
+/// #4629 -- whether this person keeps the business's cash reasons (`cashReasonsEditableFromApp`): a sheet whose kind has no
+/// active reason then leads to them. Off, it says who adds them.
+final cashReasonsEditableProvider = Provider<bool>((ref) => false);
+
 /// #4367 -- the days closed so far, the latest first; the finances read them.
 final dayClosesProvider = FutureProvider.autoDispose.family<List<DayCloseRow>, String>(
   (ref, workspaceId) => ref.watch(tillDrawerPortProvider).dayCloses(workspaceId),
