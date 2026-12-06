@@ -11,6 +11,7 @@ declare
   v_out jsonb := '[]'::jsonb;
   v_item public.services;
   v_item_id uuid;
+  v_item_price bigint;   -- #4681: the price the item sells at today: its promotion while it runs, else its own
   v_digits int := public.currency_minor_digits((select w.currency_code from public.workspaces w where w.id = p_workspace_id));
   v_scale numeric;
   v_list numeric;
@@ -55,7 +56,8 @@ begin
     if v_item_id is not null then
       select * into v_item from public.services s where s.id = v_item_id and s.workspace_id = p_workspace_id and s.active;
     end if;
-    v_list := case when v_item.id is not null then v_item.price_cents::numeric / v_scale end;
+    v_item_price := case when v_item.id is not null then coalesce(public.item_promo_price(v_item), v_item.price_cents) end;
+    v_list := case when v_item.id is not null then v_item_price::numeric / v_scale end;
     -- #4574: a weighed item sold by price -- the amount asked gives the exact weight at the item's own price, the one
     -- computation the till makes too; the body's quantity is never the word
     if (e -> 'asked_minor') is not null then
@@ -67,7 +69,7 @@ begin
          or coalesce(e ->> 'unit_price', '') <> '' or coalesce(e ->> 'discount_percent', '') <> '' then
         perform public.refuse('DKL02', '{"reason": "asked_item"}'::jsonb, 'only a weighed item is sold by price, at its own price');
       end if;
-      v_qty := public.counter_quantity_for_amount(v_item.price_cents, v_asked)::numeric;
+      v_qty := public.counter_quantity_for_amount(v_item_price, v_asked)::numeric;
       if v_qty is null then
         perform public.refuse('DKL02', '{"reason": "asked_amount"}'::jsonb, 'this item has no price to sell it by');
       end if;
@@ -131,7 +133,7 @@ begin
         e := e || jsonb_build_object('discount_approved_by', v_by, 'discount_approved_at', v_at);
       end if;
       e := e || jsonb_build_object(
-        'unit_price', trim_scale(round(v_item.price_cents * (100 - v_pct) / 100) / v_scale)::text,
+        'unit_price', trim_scale(round(v_item_price * (100 - v_pct) / 100) / v_scale)::text,
         'base_quantity', '1',
         'list_price', trim_scale(v_list)::text);
     else

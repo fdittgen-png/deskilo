@@ -1,0 +1,39 @@
+{
+  "featurePromotionsTitle": "Promotional prices",
+  "@featurePromotionsTitle": {
+    "description": "#4681 promotional prices: featurePromotionsTitle"
+  },
+  "featurePromotionsDesc": "An item may carry a promotional price with a start and an end date. While the business's own date is within them, the till, a quote or an invoice line and the price tag take the promotional price; a receipt or an invoice keeps the price it charged.",
+  "@featurePromotionsDesc": {
+    "description": "#4681 promotional prices: featurePromotionsDesc"
+  },
+  "servicePromoSection": "Promotion",
+  "@servicePromoSection": {
+    "description": "#4681 promotional prices: servicePromoSection"
+  },
+  "servicePromoPrice": "Promotional price",
+  "@servicePromoPrice": {
+    "description": "#4681 promotional prices: servicePromoPrice"
+  },
+  "servicePromoPriceBelow": "A promotional price is above zero and below the regular price.",
+  "@servicePromoPriceBelow": {
+    "description": "#4681 promotional prices: servicePromoPriceBelow"
+  },
+  "servicePromoUntilBeforeFrom": "The end is on or after the start.",
+  "@servicePromoUntilBeforeFrom": {
+    "description": "#4681 promotional prices: servicePromoUntilBeforeFrom"
+  },
+  "servicePromoClear": "No promotion",
+  "@servicePromoClear": {
+    "description": "#4681 promotional prices: servicePromoClear"
+  },
+  "servicePromoLine": "Promotion: {price}",
+  "@servicePromoLine": {
+    "description": "#4681 promotional prices: servicePromoLine",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  }
+}

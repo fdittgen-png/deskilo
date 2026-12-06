@@ -306,4 +306,14 @@ const Map<WorkspaceFeature, FeatureManifestEntry> stockFeatureManifest = {
     defaultOn: false,
     since: 1072,
   ),
+  // #4681 -- an item may carry a promotional price with dates: while the business's own date is within them, the till,
+  // a quote or an invoice line and the price tag take it. Under the catalogue, asked for.
+  WorkspaceFeature.promotions: FeatureManifestEntry(
+    feature: WorkspaceFeature.promotions,
+    surface: FeatureSurface.money,
+    tier: FeatureTier.platform,
+    requires: WorkspaceFeature.services,
+    defaultOn: false,
+    since: 1096,
+  ),
 };

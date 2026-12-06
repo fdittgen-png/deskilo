@@ -20,6 +20,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:deskilo_vat_declaration/deskilo_vat_declaration.dart';
 
+import 'demo_promotions.dart';
 import 'event_repository.dart';
 import 'fixture_clock.dart';
 import 'money/demo_accounting_source_queries.dart';
@@ -308,6 +309,7 @@ class DemoMoney with DemoClaimsStore {
       name: 'Coffee',
       priceCents: 150,
       active: true,
+      promotion: demoCoffeePromotion, // #4681
     ),
     const ServiceItem(
       id: 'service-locker',

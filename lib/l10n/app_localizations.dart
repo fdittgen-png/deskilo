@@ -22546,6 +22546,18 @@ abstract class AppLocalizations {
   /// **'Privacy records'**
   String get featurePrivacyRecordsTitle;
 
+  /// #4681 promotional prices: featurePromotionsDesc
+  ///
+  /// In en, this message translates to:
+  /// **'An item may carry a promotional price with a start and an end date. While the business\'s own date is within them, the till, a quote or an invoice line and the price tag take the promotional price; a receipt or an invoice keeps the price it charged.'**
+  String get featurePromotionsDesc;
+
+  /// #4681 promotional prices: featurePromotionsTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Promotional prices'**
+  String get featurePromotionsTitle;
+
   /// #1274 public holidays: the feature switch description
   ///
   /// In en, this message translates to:
@@ -55557,6 +55569,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Out of stock'**
   String get serviceOutOfStock;
+
+  /// #4681 promotional prices: servicePromoClear
+  ///
+  /// In en, this message translates to:
+  /// **'No promotion'**
+  String get servicePromoClear;
+
+  /// #4681 promotional prices: servicePromoLine
+  ///
+  /// In en, this message translates to:
+  /// **'Promotion: {price}'**
+  String servicePromoLine(String price);
+
+  /// #4681 promotional prices: servicePromoPrice
+  ///
+  /// In en, this message translates to:
+  /// **'Promotional price'**
+  String get servicePromoPrice;
+
+  /// #4681 promotional prices: servicePromoPriceBelow
+  ///
+  /// In en, this message translates to:
+  /// **'A promotional price is above zero and below the regular price.'**
+  String get servicePromoPriceBelow;
+
+  /// #4681 promotional prices: servicePromoSection
+  ///
+  /// In en, this message translates to:
+  /// **'Promotion'**
+  String get servicePromoSection;
+
+  /// #4681 promotional prices: servicePromoUntilBeforeFrom
+  ///
+  /// In en, this message translates to:
+  /// **'The end is on or after the start.'**
+  String get servicePromoUntilBeforeFrom;
 
   /// Shown as a text in services screen (money), and 1 other place. Placeholders: {count} (int). The number is not a count: it is a bare figure before a phrase that never changes with the number, so the sentence has no noun to inflect. [not a count: count]
   ///

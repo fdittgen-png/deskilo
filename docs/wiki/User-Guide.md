@@ -6018,6 +6018,11 @@ When editing a service, the **Active** switch decides whether it can still be so
 
 With the **Classes and appointments** feature on, **Offered as** says whether the service is **A class**, **An appointment** or **A course**, or **Not a session**. A session has a duration, and **Usual capacity** is between 1 and 1000. **Level**, **Kind of room** and **Given online** are optional. A way of offering this version does not know shows as **Offered in another way** and is kept as it is.
 
+<!-- anchor: user.money.services.promotion -->
+#### Promotion
+
+With the **Promotional prices** feature on, a service or an item may carry a **Promotional price**, with a **First day** and a **Last day**, both optional: an empty one is no limit on that side. While your business's own date is within them, the till charges the promotional price, a quote or an invoice line picked from the catalogue takes it, and a price tag shows it with the regular price above it, struck through. A discount at the till is taken off the promotional price. The promotional price is above zero and below the regular price, and the last day is on or after the first; a regular price lowered below it is refused. A receipt or an invoice keeps the price it charged: a correction refunds that price, the promotion over or not. Empty the promotional price to end a promotion.
+
 <!-- anchor: user.money.accessories -->
 ### Accessories
 

@@ -8445,6 +8445,14 @@
   "@featurePrivacyRecordsTitle": {
     "description": "#4534 privacy records: featurePrivacyRecordsTitle"
   },
+  "featurePromotionsDesc": "Un articolo può avere un prezzo promozionale con una data di inizio e di fine. Finché la data dell’attività è compresa tra le due, la cassa, una riga di preventivo o di fattura e l’etichetta del prezzo applicano il prezzo promozionale; uno scontrino o una fattura mantiene il prezzo addebitato.",
+  "@featurePromotionsDesc": {
+    "description": "#4681 promotional prices: featurePromotionsDesc"
+  },
+  "featurePromotionsTitle": "Prezzi promozionali",
+  "@featurePromotionsTitle": {
+    "description": "#4681 promotional prices: featurePromotionsTitle"
+  },
   "featurePublicHolidaysDesc": "Il proprietario sceglie un anno, vede i giorni festivi che diventerebbero giorni di chiusura e conferma. Rilanciare un anno non aggiunge nulla, e un mese già fatturato viene saltato e nominato: generare i festivi non cambia mai una fattura già emessa.",
   "@featurePublicHolidaysDesc": {
     "description": "#1274 public holidays: the feature switch description"
@@ -20874,6 +20882,35 @@
     }
   },
   "serviceOutOfStock": "Esaurito",
+  "servicePromoClear": "Nessuna promozione",
+  "@servicePromoClear": {
+    "description": "#4681 promotional prices: servicePromoClear"
+  },
+  "servicePromoLine": "Promozione: {price}",
+  "@servicePromoLine": {
+    "description": "#4681 promotional prices: servicePromoLine",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "servicePromoPrice": "Prezzo promozionale",
+  "@servicePromoPrice": {
+    "description": "#4681 promotional prices: servicePromoPrice"
+  },
+  "servicePromoPriceBelow": "Un prezzo promozionale è superiore a zero e inferiore al prezzo normale.",
+  "@servicePromoPriceBelow": {
+    "description": "#4681 promotional prices: servicePromoPriceBelow"
+  },
+  "servicePromoSection": "Promozione",
+  "@servicePromoSection": {
+    "description": "#4681 promotional prices: servicePromoSection"
+  },
+  "servicePromoUntilBeforeFrom": "La fine è lo stesso giorno dell’inizio o dopo.",
+  "@servicePromoUntilBeforeFrom": {
+    "description": "#4681 promotional prices: servicePromoUntilBeforeFrom"
+  },
   "serviceStockCount": "{count} in scorta",
   "servicesActive": "Attivo",
   "servicesCategory": "Categoria",

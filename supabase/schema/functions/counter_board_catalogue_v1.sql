@@ -32,7 +32,8 @@ begin
   return jsonb_build_object(
     'layout', v_layout,
     'items', coalesce((
-      select jsonb_agg(jsonb_build_object('id', s.id, 'name', s.name, 'price_cents', s.price_cents) order by s.sort_order nulls last, s.name, s.id)
+      select jsonb_agg(jsonb_build_object('id', s.id, 'name', s.name, 'price_cents',
+                                coalesce((select public.item_promo_price(x) from public.services x where x.id = s.id), s.price_cents)) order by s.sort_order nulls last, s.name, s.id)
         from (select s.* from public.services s
                where s.workspace_id = p_workspace_id and s.active and s.sellable
                  and (v_ids is null or s.id = any (v_ids))

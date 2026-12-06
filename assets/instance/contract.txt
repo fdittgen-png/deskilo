@@ -2553,6 +2553,7 @@ constraint services.services_offered_has_duration CHECK (((offered_as IS NULL) O
 constraint services.services_offered_not_stocked CHECK (((offered_as IS NULL) OR (NOT stockable)))
 constraint services.services_pkey PRIMARY KEY (id)
 constraint services.services_price_cents_check CHECK ((price_cents >= 0))
+constraint services.services_promo_check CHECK ((((promo_price_cents IS NULL) AND (promo_from IS NULL) AND (promo_until IS NULL)) OR ((promo_price_cents > 0) AND (promo_price_cents < price_cents) AND ((promo_from IS NULL) OR (promo_until IS NULL) OR (promo_until >= promo_from)))))
 constraint services.services_quick_key_colour_check CHECK ((quick_key_colour ~ '^#[0-9a-fA-F]{6}$'::text))
 constraint services.services_receive_factor_pair CHECK (((default_receive_factor_num IS NULL) = (default_receive_factor_den IS NULL)))
 constraint services.services_receive_factor_unit CHECK (((default_receive_unit IS NOT NULL) OR (default_receive_factor_num IS NULL)))
@@ -3955,7 +3956,7 @@ routine public.cost_allocation_rules_v1(p_workspace_id uuid) -> jsonb | function
 routine public.counter_actor(p_workspace_id uuid) -> uuid | function | definer | stable | exec:service_role | body:66c1d614d21a
 routine public.counter_adapter_on(p_workspace_id uuid, p_adapter text) -> boolean | function | definer | stable | exec:service_role | body:6808e9df02df
 routine public.counter_adapters() -> text[] | function | invoker | immutable | exec:service_role | body:2799d9dd3b95
-routine public.counter_board_catalogue_v1(p_workspace_id uuid, p_till_id uuid, p_max integer) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:1e1400bdd01d
+routine public.counter_board_catalogue_v1(p_workspace_id uuid, p_till_id uuid, p_max integer) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:8e18abf6acd2
 routine public.counter_board_open_draft_v1(p_workspace_id uuid, p_till_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:0e58796e7316
 routine public.counter_board_receipt_draft_v1(p_workspace_id uuid, p_till_id uuid, p_request_id uuid, p_receipt_id uuid, p_expected_revision integer, p_lines jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:e4eb28d66af6
 routine public.counter_board_receipt_finalize_v1(p_workspace_id uuid, p_till_id uuid, p_request_id uuid, p_receipt_id uuid, p_expected_revision integer, p_tenders jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:03ffb93755a1
@@ -3995,10 +3996,10 @@ routine public.counter_journal_stream(p_session_id uuid) -> text | function | de
 routine public.counter_journal_totals(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:c2a82aa7061e
 routine public.counter_journal_unsigned_v1(p_limit integer, p_skip uuid[]) -> TABLE(entry_id uuid, workspace_id uuid, hash text) | function | definer | stable | exec:service_role | body:e7b07b5fa00a
 routine public.counter_line_compute(p_workspace_id uuid, p_line jsonb, p_index integer, p_currency text, p_tax_point date) -> jsonb | function | definer | stable | exec:service_role | body:85a67a20c06b
-routine public.counter_line_prices(p_workspace_id uuid, p_kind text, p_lines jsonb) -> jsonb | function | definer | stable | exec:service_role | body:b62b4f8dc2d1
-routine public.counter_lines_of(p_workspace_id uuid, p_lines jsonb, p_currency text, p_basis text, p_tax_point date) -> jsonb | function | definer | stable | exec:service_role | body:5e6115c10648
+routine public.counter_line_prices(p_workspace_id uuid, p_kind text, p_lines jsonb) -> jsonb | function | definer | stable | exec:service_role | body:10cd4487bca1
+routine public.counter_lines_of(p_workspace_id uuid, p_lines jsonb, p_currency text, p_basis text, p_tax_point date) -> jsonb | function | definer | stable | exec:service_role | body:e3a75c689c78
 routine public.counter_offline_actor(p_workspace_id uuid) -> uuid | function | definer | stable | exec:service_role | body:7b010a54dd5a
-routine public.counter_offline_body_total(p_workspace_id uuid, p_body jsonb, p_digits integer) -> bigint | function | definer | stable | exec:service_role | body:2628b4f30ce6
+routine public.counter_offline_body_total(p_workspace_id uuid, p_body jsonb, p_digits integer) -> bigint | function | definer | stable | exec:service_role | body:13885f46291a
 routine public.counter_offline_frozen_guard() -> trigger | function | invoker | volatile | exec:service_role | body:46b7fe95de2a
 routine public.counter_offline_gap_list(p_session_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:567066e980a1
 routine public.counter_offline_gaps(p_session_id uuid, p_devices uuid[]) -> jsonb | function | definer | stable | exec:service_role | body:d75982a0db7c
@@ -4416,10 +4417,11 @@ routine public.item_group_unit_values(p_item_id uuid) -> TABLE(sale_unit text, s
 routine public.item_groups_depth() -> trigger | function | invoker | volatile | exec:service_role | body:d4c86b15b62f
 routine public.item_groups_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:0e98a226efa1
 routine public.item_override_save_v1(p_workspace_id uuid, p_request_id uuid, p_item_id uuid, p_expected_revision integer, p_parameter text, p_mode text, p_value jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:87a3cb7e4190
+routine public.item_promo_price(p_item services) -> integer | function | definer | stable | exec:service_role | body:23c84af9c854
 routine public.item_rate_in_force(p_workspace_id uuid, p_item_id uuid, p_param text) -> uuid | function | definer | stable | exec:service_role | body:db0920c591be
 routine public.item_rates_in_force_v1(p_workspace_id uuid) -> TABLE(item_id uuid, vat_rate_id uuid, purchase_vat_rate_id uuid) | function | definer | stable | exec:authenticated,service_role | body:4049f9c8efe0
 routine public.item_till_shows_stock(s services) -> boolean | function | definer | stable | exec:service_role | body:6117c55c2183
-routine public.item_unit_price(p_workspace_id uuid, p_item_id uuid, p_unit text) -> bigint | function | definer | stable | exec:service_role | body:af95b6299aae
+routine public.item_unit_price(p_workspace_id uuid, p_item_id uuid, p_unit text) -> bigint | function | definer | stable | exec:service_role | body:d2d9f5c18a1c
 routine public.item_units_archived_guard() -> trigger | function | invoker | volatile | exec:service_role | body:fe5c82a708dc
 routine public.item_units_save_v1(p_workspace_id uuid, p_request_id uuid, p_item_id uuid, p_expected_revision integer, p_units jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:41035344de63
 routine public.join_by_invitation(p_code text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:ad163de0b3f1
@@ -5405,7 +5407,7 @@ routine public.setup_current_levels(p_flags jsonb, p_country text) -> jsonb | fu
 routine public.setup_hours_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:4f359045c81a
 routine public.setup_invitation_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:5852379a5e56
 routine public.setup_level_arguments() -> text[] | function | invoker | immutable | exec:service_role | body:7f746fc5ea32
-routine public.setup_level_catalogue() -> jsonb | function | invoker | immutable | exec:service_role | body:8a2a718a6dce
+routine public.setup_level_catalogue() -> jsonb | function | invoker | immutable | exec:service_role | body:4c22f9381ae1
 routine public.setup_level_rank(p_process text, p_level text) -> integer | function | invoker | immutable | exec:service_role | body:a54edb860b1c
 routine public.setup_levels_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:c01c658a9993
 routine public.setup_member_rights_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:fa33dc1d0dfa
@@ -5684,7 +5686,7 @@ routine public.till_terminal_purpose_set_v1(p_terminal_id uuid, p_purpose text, 
 routine public.till_terminal_revoke_v1(p_terminal_id uuid) -> boolean | function | definer | volatile | exec:authenticated,service_role | body:7c1401c37ead
 routine public.till_terminal_seat_v1(p_device_id uuid, p_secret text) -> jsonb | function | definer | volatile | exec:service_role | body:614de9501533
 routine public.till_terminal_status_v1(p_device_id uuid, p_secret text) -> jsonb | function | definer | volatile | exec:service_role | body:a7e35177dd77
-routine public.till_terminal_tag_v1(p_device_id uuid, p_secret text) -> jsonb | function | definer | volatile | exec:service_role | body:578afcfc33fa
+routine public.till_terminal_tag_v1(p_device_id uuid, p_secret text) -> jsonb | function | definer | volatile | exec:service_role | body:593521ee66a7
 routine public.till_terminals_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:21e755beb71b
 routine public.toggle_message_star(p_kind text, p_message_id uuid) -> boolean | function | definer | volatile | exec:authenticated,service_role | body:88ca42478a05
 routine public.touch_conversation() -> trigger | function | definer | volatile | exec:authenticated,service_role | body:1a8384fd9011

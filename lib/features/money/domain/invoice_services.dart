@@ -5,6 +5,8 @@
 // what was agreed, so a later edit of the catalogue changes no saved line.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
+import 'item_promotion.dart';
+
 /// One service of the catalogue, as a line offers it.
 class InvoiceService {
   const InvoiceService({
@@ -13,6 +15,7 @@ class InvoiceService {
     required this.priceCents,
     this.vatRateId,
     this.supply = 'property',
+    this.promotion = ItemPromotion.none,
   });
 
   factory InvoiceService.fromJson(Object? json) {
@@ -23,6 +26,7 @@ class InvoiceService {
       priceCents: r.integer('price_cents'),
       vatRateId: r.stringOrNull('vat_rate_id'),
       supply: r.stringOr('supply_class', 'property') == 'general' ? 'general' : 'property',
+      promotion: json is Map<String, dynamic> ? ItemPromotion.fromRow(json) : ItemPromotion.none,
     );
   }
 
@@ -37,6 +41,15 @@ class InvoiceService {
 
   /// What the line supplies for the place of supply: `property` (connected with the premises) or `general`.
   final String supply;
+
+  /// #4681 -- its promotional price and dates.
+  final ItemPromotion promotion;
+
+  /// #4681 -- the service as a line picked on [day] (a business date) takes it: at its promotional price while
+  /// [promotionsOn] and the promotion runs that day.
+  InvoiceService on(DateTime day, {required bool promotionsOn}) => promotionsOn && promotion.runsOn(day)
+      ? InvoiceService(id: id, name: name, priceCents: promotion.priceCents!, vatRateId: vatRateId, supply: supply)
+      : this;
 }
 
 /// Reads the services a business has on offer that are not kept in stock.

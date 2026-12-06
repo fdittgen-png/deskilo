@@ -145,6 +145,7 @@ class SupabaseCommercialTermsRepository implements CommercialTermsRepository {
         .update({
           ...?change.details?.toRow(),
           ...?change.session?.toRow(), // #3630
+          ...?change.promotion?.toRow(), // #4681
           'supply_class': ?change.supplyClass?.wire,
           'name': ?change.name,
           'price_cents': ?change.priceCents,
@@ -276,5 +277,6 @@ class SupabaseCommercialTermsRepository implements CommercialTermsRepository {
     stockable: row['stockable'] as bool? ?? false,
     sellable: row['sellable'] as bool? ?? true,
     session: ServiceSessionFacts.fromRow(row),
+    promotion: ItemPromotion.fromRow(row), // #4681
   );
 }

@@ -13984,6 +13984,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get featurePrivacyRecordsTitle => 'Privacy records';
 
   @override
+  String get featurePromotionsDesc =>
+      'An item may carry a promotional price with a start and an end date. While the business\'s own date is within them, the till, a quote or an invoice line and the price tag take the promotional price; a receipt or an invoice keeps the price it charged.';
+
+  @override
+  String get featurePromotionsTitle => 'Promotional prices';
+
+  @override
   String get featurePublicHolidaysDesc =>
       'An owner picks a year and sees the public holidays that would become closure days, then confirms. Re-running a year adds nothing, and a month that already carries an invoice is skipped and named — generating holidays never changes a bill that was already issued.';
 
@@ -34777,6 +34784,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get serviceOutOfStock => 'Out of stock';
+
+  @override
+  String get servicePromoClear => 'No promotion';
+
+  @override
+  String servicePromoLine(String price) {
+    return 'Promotion: $price';
+  }
+
+  @override
+  String get servicePromoPrice => 'Promotional price';
+
+  @override
+  String get servicePromoPriceBelow =>
+      'A promotional price is above zero and below the regular price.';
+
+  @override
+  String get servicePromoSection => 'Promotion';
+
+  @override
+  String get servicePromoUntilBeforeFrom => 'The end is on or after the start.';
 
   @override
   String serviceStockCount(int count) {
