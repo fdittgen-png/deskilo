@@ -111,7 +111,8 @@ void main() {
     // #4371 — counterIscaFr: a French till's journal is asked for.
     // #3633 — sessionPasses: what pays for a session is asked for.
     // #4620 — mainActivitiesOrder: which main activity comes first is asked for.
-    expect(onCount, featureManifest.length - 96);
+    // #4681 — promotions: a promotional price is asked for.
+    expect(onCount, featureManifest.length - 97);
   });
 
   testWidgets(

@@ -24,6 +24,8 @@ import 'package:deskilo/core/demo/data/book_period_repository.dart';
 import 'package:deskilo/core/demo/data/book_profile_repository.dart';
 import 'package:deskilo/core/demo/data/demo_item_groups.dart';
 import 'package:deskilo/core/demo/data/demo_kiosk_devices.dart';
+import 'package:deskilo/core/demo/data/demo_money.dart';
+import 'package:deskilo/core/demo/data/demo_promotions.dart';
 import 'package:deskilo/core/demo/data/demo_stock_code_resolver.dart';
 import 'package:deskilo/core/demo/data/demo_stock_config_commands.dart';
 import 'package:deskilo/core/demo/data/demo_stock_cycle_counts.dart';
@@ -89,6 +91,7 @@ import 'package:deskilo/features/money/domain/payment_term_profile.dart' show Pa
 import 'package:deskilo/features/money/domain/purchase.dart';
 import 'package:deskilo/features/money/domain/purchase_order.dart';
 import 'package:deskilo/features/money/domain/service_fulfilment.dart';
+import 'package:deskilo/features/money/domain/service_item.dart' show ServiceItemKind;
 import 'package:deskilo/features/money/domain/service_session_facts.dart';
 import 'package:deskilo/features/money/domain/supplier_contact.dart' show SupplierContactDraft;
 import 'package:deskilo/features/money/domain/tse_connection.dart';
@@ -1708,6 +1711,19 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
     'Ada puts the classes first for the members: Bruno opens the app on the classes, then Reserve and the calendar; '
         'the staff still open it on the calendar, then Reserve; on his own phone Bruno puts the calendar first',
     (_) => mainActivitiesJourney(),
+  ),
+  // #4681 — promotional prices: the coffee picked on an invoice line and the gift basket at the counter, at their promotion.
+  WorkspaceFeature.promotions: _action(
+    _owner,
+    'Ada has the coffee and the gift basket on promotion: an invoice line picks the coffee at 1.20 instead of 1.50, and the '
+        'counter sells the basket at 34.00 instead of 39.00',
+    (w) async {
+      final coffee = DemoMoney().services.singleWhere((s) => s.id == 'service-coffee');
+      final day = DateTime(2026, 12, 7);
+      return coffee.priceOn(day, promotionsOn: true) == 120 &&
+          coffee.priceOn(day, promotionsOn: false) == 150 &&
+          demoTillPrice('demo-item-basket', const {}) == 3400;
+    },
   ),
   // #4621 — the summary of the businesses Ada runs: one card each, in its own currency.
   WorkspaceFeature.businessesSummary: _action(
