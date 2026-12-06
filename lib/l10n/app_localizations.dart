@@ -8567,6 +8567,30 @@ abstract class AppLocalizations {
   /// **'Bands must increase and end at 100%.'**
   String get billingBandsInvalid;
 
+  /// #4642 the act that archives a billing customer added by mistake.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive'**
+  String get billingCustomerArchive;
+
+  /// #4642 the question before a customer is archived.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive {name}? It is no longer offered for a new quote, engagement or invoice; the documents already made keep naming it.'**
+  String billingCustomerArchiveAsk(String name);
+
+  /// #4642 marks an archived customer in the list.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get billingCustomerArchivedMark;
+
+  /// #4642 on the record of an archived customer.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived: offered for nothing new.'**
+  String get billingCustomerArchivedNote;
+
   /// the billing customers screen and editor (#4164)
   ///
   /// In en, this message translates to:
@@ -8741,6 +8765,12 @@ abstract class AppLocalizations {
   /// **'Manage'**
   String get billingCustomerManage;
 
+  /// #4642 marks a member who chose a billing identity, in the list of billing customers.
+  ///
+  /// In en, this message translates to:
+  /// **'Member'**
+  String get billingCustomerMemberMark;
+
   /// the billing customers screen and editor (#4164)
   ///
   /// In en, this message translates to:
@@ -8783,6 +8813,12 @@ abstract class AppLocalizations {
   /// **'Street and number'**
   String get billingCustomerStreet;
 
+  /// #4642 the act that offers an archived billing customer again.
+  ///
+  /// In en, this message translates to:
+  /// **'Take back'**
+  String get billingCustomerUnarchive;
+
   /// the billing customers screen and editor (#4164)
   ///
   /// In en, this message translates to:
@@ -8812,6 +8848,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No billing customers yet. Add the first one to invoice it without asking it to create an account.'**
   String get billingCustomersEmpty;
+
+  /// #4642 the empty list said to someone who reads the customers but may not add one.
+  ///
+  /// In en, this message translates to:
+  /// **'No billing customers yet.'**
+  String get billingCustomersEmptyReader;
 
   /// the billing customers screen and editor (#4164)
   ///

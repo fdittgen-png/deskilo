@@ -59,6 +59,23 @@ class BillingCustomerCommands {
   /// fields never read as one longer field.
   static const _fieldEnd = '\u001f';
 
+  /// #4642 -- archives [existing] ([archived] true) or takes it back, at the
+  /// revision it was read: done, refused with its [BillingCustomerRefusal], or
+  /// not reached.
+  Future<CommandOutcome<void>> archive(
+    String workspaceId,
+    BillingParty existing, {
+    required bool archived,
+  }) => runCommand(
+    () => _repository.archive(
+      workspaceId,
+      existing.subjectId,
+      archived: archived,
+      expectedRevision: existing.revision,
+    ),
+    what: 'billing customer not archived',
+  );
+
   /// Edits [existing] at the revision it was read.
   Future<CommandOutcome<String>> save(
     String workspaceId,
