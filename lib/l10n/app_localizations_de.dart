@@ -27471,13 +27471,29 @@ class AppLocalizationsDe extends AppLocalizations {
   String get paymentBankCodeLabel => 'Bankleitzahl';
 
   @override
+  String get paymentBankCodeShape =>
+      'Das ist keine Bankleitzahl des Landes: ein Sort Code hat 6 Ziffern, eine Routing Number 9 mit ihrer Prüfziffer, eine Transit- und Institutsnummer 8.';
+
+  @override
   String get paymentBankNameLabel => 'Bankname';
 
   @override
   String get paymentBicLabel => 'BIC / SWIFT';
 
   @override
+  String get paymentBicShape =>
+      'Das ist keine BIC: 8 oder 11 Buchstaben und Ziffern, zuerst die vier Buchstaben der Bank, dann die zwei des Landes.';
+
+  @override
   String get paymentCopied => 'Kopiert.';
+
+  @override
+  String get paymentIbanCheckDigits =>
+      'Die Prüfziffern dieser IBAN stimmen nicht: ein Zeichen ist vertippt.';
+
+  @override
+  String get paymentIbanShape =>
+      'Das ist keine IBAN: zwei Buchstaben des Landes, zwei Prüfziffern, dann das Konto, mit so vielen Zeichen, wie die IBANs des Landes haben.';
 
   @override
   String get paymentInstructionsHelper =>
@@ -27579,6 +27595,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'IBAN, PayPal, Wero, Lydia, Wise und der Verwendungszweck';
 
   @override
+  String get paymentPaypalSpace => 'Ein PayPal-Name enthält keine Leerzeichen.';
+
+  @override
   String get paymentProviderMollie => 'Mollie — iDEAL, Bancontact…';
 
   @override
@@ -27589,6 +27608,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get paymentQrIbanLabel => 'QR-IBAN (Schweizer QR-Rechnung)';
+
+  @override
+  String get paymentQrIbanRange =>
+      'Diese IBAN ist keine QR-IBAN: eine QR-IBAN ist schweizerisch oder liechtensteinisch, und ihre Banknummer liegt zwischen 30000 und 31999.';
 
   @override
   String get paymentRemindersWhen =>

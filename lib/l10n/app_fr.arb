@@ -15748,6 +15748,7 @@
   "@paymentBankCodeLabel": {
     "description": "#711 - globalization"
   },
+  "paymentBankCodeShape": "Ce n'est pas un code bancaire du pays : un sort code a 6 chiffres, un routing number 9 avec son chiffre de contrôle, un numéro de transit et d'institution 8.",
   "paymentBankNameLabel": "Nom de la banque",
   "@paymentBankNameLabel": {
     "description": "#711 - globalization"
@@ -15756,10 +15757,13 @@
   "@paymentBicLabel": {
     "description": "#711 - globalization"
   },
+  "paymentBicShape": "Ce n'est pas un BIC : 8 ou 11 lettres et chiffres, d'abord les quatre lettres de la banque, puis les deux du pays.",
   "paymentCopied": "Copié.",
   "@paymentCopied": {
     "description": "#711 - globalization"
   },
+  "paymentIbanCheckDigits": "Les chiffres de contrôle de cet IBAN ne correspondent pas : un caractère est mal saisi.",
+  "paymentIbanShape": "Ce n'est pas un IBAN : deux lettres du pays, deux chiffres de contrôle, puis le compte, avec autant de caractères que les IBAN du pays.",
   "paymentInstructionsHelper": "Affichées aux membres sur un relevé impayé. Laisser vide pour ne rien afficher.",
   "paymentInstructionsIbanCopied": "IBAN copié.",
   "paymentInstructionsIbanTitle": "IBAN",
@@ -15792,6 +15796,7 @@
   "@paymentMethodsSubtitle": {
     "description": "Finance/settings UX + workspace language (#486)"
   },
+  "paymentPaypalSpace": "Un identifiant PayPal ne contient pas d'espace.",
   "paymentProviderMollie": "Mollie — iDEAL, Bancontact…",
   "paymentProviderStripe": "Carte bancaire (Stripe)",
   "paymentProviderWero": "Wero (via Mollie)",
@@ -15799,6 +15804,7 @@
   "@paymentQrIbanLabel": {
     "description": "#2360: paymentQrIbanLabel"
   },
+  "paymentQrIbanRange": "Cet IBAN n'est pas un QR-IBAN : un QR-IBAN est suisse ou liechtensteinois, et son numéro de banque est compris entre 30000 et 31999.",
   "paymentRemindersWhen": "Quand cela s'exécute : chaque matin sur le serveur, si l'installation planifie des tâches (pg_cron) ; sinon quand un administrateur ouvre Finances. L'opérateur de votre serveur sait ce qui s'applique.",
   "@paymentRemindersWhen": {
     "description": "#2332: when automatic payment reminders run"

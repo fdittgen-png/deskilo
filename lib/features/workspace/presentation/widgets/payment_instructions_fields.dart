@@ -9,6 +9,8 @@ import 'package:flutter/material.dart';
 import '../../../../core/country/country_catalog.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../l10n/app_localizations.dart';
+import '../../domain/payment_details_check.dart';
 import '../../domain/payment_instructions.dart';
 
 /// One controller per field, seeded from what is stored.
@@ -24,7 +26,24 @@ class PaymentInstructionsDraft {
       reference = TextEditingController(text: stored.reference),
       wero = TextEditingController(text: stored.wero),
       lydia = TextEditingController(text: stored.lydia),
-      wise = TextEditingController(text: stored.wise);
+      wise = TextEditingController(text: stored.wise) {
+    // #4647 -- a field typed in again is no longer the one that was refused
+    for (final (name, controller) in [('iban', iban), ('qrIban', qrIban), ('bic', bic), ('bankCode', bankCode),
+        ('paypalMe', paypalMe)]) {
+      controller.addListener(() {
+        if (problems.value.containsKey(name)) problems.value = {...problems.value}..remove(name);
+      });
+    }
+  }
+
+  /// #4647 -- what a Save found wrong, by field; each shows under its field.
+  final problems = ValueNotifier<Map<String, PaymentDetailProblem>>(const {});
+
+  /// Checks the fields for a business banking by [scheme]: true when they may be saved, else their problems show.
+  bool accepted(BankingScheme scheme) {
+    problems.value = paymentDetailProblems(value, scheme);
+    return problems.value.isEmpty;
+  }
 
   final TextEditingController iban;
   final TextEditingController accountNumber;
@@ -86,6 +105,7 @@ class PaymentInstructionsDraft {
   }
 
   void dispose() {
+    problems.dispose();
     for (final c in _all) {
       c.dispose();
     }
@@ -110,23 +130,34 @@ class PaymentInstructionsFields extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final scheme = CountryCatalog.byCode(countryCode).scheme;
-    Widget field(String key, TextEditingController controller, String label) =>
+    final problems = draft.problems.value;
+    Widget field(String key, TextEditingController controller, String label, [String? name]) =>
         Padding(
           padding: const EdgeInsets.only(bottom: AppSpacing.md),
           child: TextField(
             key: Key(key),
             controller: controller,
             enabled: enabled,
-            decoration: InputDecoration(labelText: label),
+            decoration: InputDecoration(
+              labelText: label,
+              errorText: switch (problems[name]) {
+                null => null,
+                final problem => paymentDetailProblemText(l10n, problem),
+              },
+              errorMaxLines: 3,
+            ),
           ),
         );
-    return Column(
+    return ValueListenableBuilder(
+      valueListenable: draft.problems,
+      builder: (context, _, _) => Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         field(
           'workspaceSettingsIban',
           draft.iban,
           l10n.paymentInstructionsIbanTitle,
+          'iban',
         ),
         // #711 — the fields a non-IBAN country needs, labelled by the
         // workspace's banking scheme: "Sort code" in London, "Routing
@@ -151,6 +182,7 @@ class PaymentInstructionsFields extends StatelessWidget {
             transitNumber: l10n.paymentTransitNumberLabel,
             bankCode: l10n.paymentBankCodeLabel,
           ),
+          'bankCode',
         ),
         // #2360 — a Swiss space also states the QR-IBAN of its QR-bill.
         if (scheme == BankingScheme.ch)
@@ -158,12 +190,14 @@ class PaymentInstructionsFields extends StatelessWidget {
             'workspaceSettingsQrIban',
             draft.qrIban,
             l10n.paymentQrIbanLabel,
+            'qrIban',
           ),
-        field('workspaceSettingsBic', draft.bic, l10n.paymentBicLabel),
+        field('workspaceSettingsBic', draft.bic, l10n.paymentBicLabel, 'bic'),
         field(
           'workspaceSettingsPaypalMe',
           draft.paypalMe,
           l10n.paymentInstructionsPaypalLabel,
+          'paypalMe',
         ),
         field(
           'workspaceSettingsWero',
@@ -186,6 +220,17 @@ class PaymentInstructionsFields extends StatelessWidget {
           l10n.paymentInstructionsReferenceLabel,
         ),
       ],
+      ),
     );
   }
 }
+
+/// #4647 -- what a person reads under a refused field.
+String paymentDetailProblemText(AppLocalizations l10n, PaymentDetailProblem problem) => switch (problem) {
+      PaymentDetailProblem.ibanShape => l10n.paymentIbanShape,
+      PaymentDetailProblem.ibanCheckDigits => l10n.paymentIbanCheckDigits,
+      PaymentDetailProblem.bicShape => l10n.paymentBicShape,
+      PaymentDetailProblem.qrIbanRange => l10n.paymentQrIbanRange,
+      PaymentDetailProblem.bankCodeShape => l10n.paymentBankCodeShape,
+      PaymentDetailProblem.paypalSpace => l10n.paymentPaypalSpace,
+    };

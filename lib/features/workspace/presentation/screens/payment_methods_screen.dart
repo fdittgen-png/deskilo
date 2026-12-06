@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart' show mapEquals;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/country/country_catalog.dart';
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
@@ -126,7 +127,14 @@ class _PaymentMethodsScreenState
             listenable: draft.changes,
             builder: (context, _) => FilledButton(
               key: const ValueKey('payment-methods-save'),
-              onPressed: _busy || !_dirty ? null : () => _save(workspace.id, draft.value),
+              onPressed: _busy || !_dirty
+                  ? null
+                  // #4647 -- a refused field shows its problem under itself and nothing is saved
+                  : () async {
+                      if (draft.accepted(CountryCatalog.byCode(workspace.countryCode).scheme)) {
+                        await _save(workspace.id, draft.value);
+                      }
+                    },
               child: Text(l10n.commonSave),
             ),
           ),

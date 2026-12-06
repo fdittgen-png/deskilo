@@ -15748,6 +15748,7 @@
   "@paymentBankCodeLabel": {
     "description": "#711 - globalization"
   },
+  "paymentBankCodeShape": "Das ist keine Bankleitzahl des Landes: ein Sort Code hat 6 Ziffern, eine Routing Number 9 mit ihrer Prüfziffer, eine Transit- und Institutsnummer 8.",
   "paymentBankNameLabel": "Bankname",
   "@paymentBankNameLabel": {
     "description": "#711 - globalization"
@@ -15756,10 +15757,13 @@
   "@paymentBicLabel": {
     "description": "#711 - globalization"
   },
+  "paymentBicShape": "Das ist keine BIC: 8 oder 11 Buchstaben und Ziffern, zuerst die vier Buchstaben der Bank, dann die zwei des Landes.",
   "paymentCopied": "Kopiert.",
   "@paymentCopied": {
     "description": "#711 - globalization"
   },
+  "paymentIbanCheckDigits": "Die Prüfziffern dieser IBAN stimmen nicht: ein Zeichen ist vertippt.",
+  "paymentIbanShape": "Das ist keine IBAN: zwei Buchstaben des Landes, zwei Prüfziffern, dann das Konto, mit so vielen Zeichen, wie die IBANs des Landes haben.",
   "paymentInstructionsHelper": "Wird Mitgliedern auf einer offenen Abrechnung angezeigt. Leer lassen, um nichts anzuzeigen.",
   "paymentInstructionsIbanCopied": "IBAN kopiert.",
   "paymentInstructionsIbanTitle": "IBAN",
@@ -15792,6 +15796,7 @@
   "@paymentMethodsSubtitle": {
     "description": "Finance/settings UX + workspace language (#486)"
   },
+  "paymentPaypalSpace": "Ein PayPal-Name enthält keine Leerzeichen.",
   "paymentProviderMollie": "Mollie — iDEAL, Bancontact…",
   "paymentProviderStripe": "Kreditkarte (Stripe)",
   "paymentProviderWero": "Wero (über Mollie)",
@@ -15799,6 +15804,7 @@
   "@paymentQrIbanLabel": {
     "description": "#2360: paymentQrIbanLabel"
   },
+  "paymentQrIbanRange": "Diese IBAN ist keine QR-IBAN: eine QR-IBAN ist schweizerisch oder liechtensteinisch, und ihre Banknummer liegt zwischen 30000 und 31999.",
   "paymentRemindersWhen": "Wann es läuft: jeden Morgen auf dem Server, sofern die Installation Aufgaben plant (pg_cron); sonst, wenn eine Verwaltungsperson Finanzen öffnet. Der Betreiber Ihres Servers weiß, was zutrifft.",
   "@paymentRemindersWhen": {
     "description": "#2332: when automatic payment reminders run"

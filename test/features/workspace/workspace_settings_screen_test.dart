@@ -283,6 +283,45 @@ void main() {
   });
 
   testWidgets(
+      '#4647 a mistyped IBAN is refused under its field and nothing is saved; '
+      'typed right, it is saved', (tester) async {
+    final workspace = await pumpWorkspaceSettings(tester);
+    await tester.ensureVisible(
+        find.byKey(const Key('workspaceSettingsPaymentMethods')));
+    await tester
+        .tap(find.byKey(const Key('workspaceSettingsPaymentMethods')));
+    await tester.pumpAndSettle();
+    final iban = find.byKey(const Key('workspaceSettingsIban'));
+    final save = find.byKey(const ValueKey('payment-methods-save'));
+
+    await tester.enterText(iban, 'DE89 3704 0044 0532 0130 01');
+    await tester.pump();
+    await tester.ensureVisible(save);
+    await tester.tap(save);
+    await tester.pumpAndSettle();
+
+    expect(workspace.lastPaymentInstructions, isNull);
+    expect(
+      find.descendant(
+        of: iban,
+        matching: find.textContaining('check digits of this IBAN'),
+      ),
+      findsOneWidget,
+    );
+
+    await tester.enterText(iban, 'DE89 3704 0044 0532 0130 00');
+    await tester.pump();
+    expect(find.textContaining('check digits of this IBAN'), findsNothing,
+        reason: 'typed again, the field is no longer the refused one');
+    await tester.ensureVisible(save);
+    await tester.tap(save);
+    await tester.pumpAndSettle();
+
+    expect(workspace.lastPaymentInstructions?.iban,
+        'DE89 3704 0044 0532 0130 00');
+  });
+
+  testWidgets(
       'the payment-instructions fields moved to their OWN screen (#486) '
       'and save through the repository (#155)', (tester) async {
     final workspace = await pumpWorkspaceSettings(tester);

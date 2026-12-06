@@ -9,6 +9,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/country/country_catalog.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
@@ -70,6 +71,8 @@ class _SetupPaymentMethodsStepState
 
   Future<void> _save() async {
     final l10n = context.l10n;
+    // #4647 -- a refused field shows its problem under itself and nothing is saved
+    if (!_draft.accepted(CountryCatalog.byCode(widget.workspace.countryCode).scheme)) return;
     _busy.value = true;
     final ok = await runGuarded(
       context,
