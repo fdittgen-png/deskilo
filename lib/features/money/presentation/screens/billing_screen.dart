@@ -7,6 +7,7 @@ import '../../../../core/format/cents.dart';
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
@@ -145,10 +146,15 @@ class _BillingEditorState extends ConsumerState<_BillingEditor> {
       '${(_enabledPresets.toList()..sort()).join(',')}|'
       '${_extraLevels.join(',')}|$_allowCustom';
 
-  bool get _dirty =>
+  /// What the page's Save sends differs from what is stored: Save is offered only then (#4646).
+  bool get _unsaved =>
       _bandsSignature != _savedBands ||
       _levelsSignature != _savedLevels ||
       _tariffVatRateId != _savedVat;
+
+  /// #4646 -- leaving asks also for what is typed in an add row and not added yet.
+  bool get _dirty =>
+      _unsaved || [_newLevel, _pkgName, _pkgDays, _pkgPrice].any((c) => c.text.trim().isNotEmpty);
 
   @override
   void dispose() {
@@ -503,6 +509,12 @@ class _BillingEditorState extends ConsumerState<_BillingEditor> {
           l10n.billingPackagesHint,
           style: Theme.of(context).textTheme.bodySmall,
         ),
+        // #4646 -- a pack's switch writes at once: the page says so beside it
+        Text(
+          l10n.billingSwitchesApplyAtOnce,
+          key: const ValueKey('billing-switches-at-once'),
+          style: Theme.of(context).textTheme.bodySmall,
+        ),
         const SizedBox(height: AppSpacing.sm),
         for (final package in widget.packages)
           // #537 — currency + the pack's own VAT rate on the row.
@@ -543,6 +555,8 @@ class _BillingEditorState extends ConsumerState<_BillingEditor> {
     // below the packs create records of their own and keep their own buttons.
     return UnsavedChangesGuard(
       isDirty: () => _dirty,
+      refreshOn: Listenable.merge([_newLevel, _pkgName, _pkgDays, _pkgPrice]),
+      route: Routes.billing,
       child: Scaffold(
         appBar: widget.appBar,
         body: fields,
@@ -556,7 +570,7 @@ class _BillingEditorState extends ConsumerState<_BillingEditor> {
                 style: FilledButton.styleFrom(
                   minimumSize: const Size.fromHeight(48),
                 ),
-                onPressed: _saving ? null : _saveAll,
+                onPressed: _saving || !_unsaved ? null : _saveAll,
                 icon: Icon(_saving ? Icons.hourglass_top : Icons.save),
                 label: Text(l10n.commonSave),
               ),

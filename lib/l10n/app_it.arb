@@ -3198,6 +3198,7 @@
       }
     }
   },
+  "billingSwitchesApplyAtOnce": "Un pacchetto o un carnet attivato o disattivato vale subito: non attende Salva.",
   "billingTariffVatHint": "I prezzi sono lordi — IVA {rate} (aliquota delle tariffe) inclusa.",
   "@billingTariffVatHint": {
     "description": "Fee-band hint when the tariff carries its own configured rate (#542)",

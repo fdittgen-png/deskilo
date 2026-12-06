@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'dart:convert';
+
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -17,11 +19,14 @@ import '../../../../core/ui/inline_banner.dart';
 import '../../../../core/ui/kit/form_scroll.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/loading_view.dart';
+import '../../../../core/ui/unsaved_changes_guard.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../workspace/domain/workspace.dart' show Workspace;
 import '../../../workspace/domain/workspace_feature.dart';
 import '../../../workspace/presentation/member_customer_capacity.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../application/jurisdiction/installed_vat_filings.dart';
+import '../../application/save_legal_identity.dart' show LegalIdentityRequest;
 import '../../domain/address_window.dart';
 import '../../providers/money_providers.dart';
 import '../invoice_actions.dart' show watchWorkspaceTaxReference, workspaceTaxReference;
@@ -86,6 +91,10 @@ class _LegalIdentityScreenState extends ConsumerState<LegalIdentityScreen> {
   bool _loaded = false;
   bool _saving = false;
 
+  /// #4646 -- every keystroke of the page's fields; a switch or a choice rebuilds the page itself.
+  late final Listenable _changes = Listenable.merge([_vatId, _legalId, _reason, _street, _city, _postalCode,
+      _vatAccount, _mentions.changes, _einvoice.changes, _landTax.changes]);
+
   @override
   void dispose() {
     _vatId.dispose();
@@ -100,6 +109,49 @@ class _LegalIdentityScreenState extends ConsumerState<LegalIdentityScreen> {
     _landTax.dispose();
     super.dispose();
   }
+
+  /// What a Save sends: the fields as they are now, with [window] for the envelope.
+  LegalIdentityRequest _request(Workspace workspace, AddressWindow? window) => (
+
+        workspaceId: workspace.id,
+        vatRegime: vatRegimeWire(_regime),
+        vatId: _vatId.text,
+        legalId: _legalId.text,
+        taxExemptionReason: _reason.text,
+        street: _street.text,
+        city: _city.text,
+        postalCode: _postalCode.text,
+        vatAccount: _vatAccount.text,
+        invoiceLegal: _landTax.applyTo(_einvoice.applyTo(_mentions.form.applyTo(InvoiceLegal(
+          sellerKind: _sellerKind,
+          customerCapacity: _customerCapacity,
+          registration: _mentions.registration.text,
+          paymentTerms: _mentions.paymentTerms.text,
+          latePenalty: _mentions.latePenalty.text,
+          recoveryIndemnity: _mentions.recovery.text,
+          escompte: _mentions.escompte.text,
+          insurance: _mentions.insurance.text,
+          specialMentions: _mentions.special.text,
+          reverseChargeOptIn: _reverseCharge,
+          vatTaxPoint: _taxPoint,
+          declarationPeriod: _declarationPeriod,
+        ), workspace.currencyCode))).toJson(),
+        addressWindow: window,
+      );
+
+  /// #4646 -- the fields as one text: Save is offered, and leaving asks, only while it differs from [_stored].
+  String _signature(Workspace workspace) {
+    final r = _request(workspace, _window?.window);
+    return jsonEncode([r.vatRegime, r.vatId, r.legalId, r.taxExemptionReason, r.street, r.city, r.postalCode,
+        r.vatAccount, r.invoiceLegal, '$_window'], toEncodable: (o) => '$o');
+  }
+
+  String? _stored;
+
+  bool get _dirty => switch ((ref.read(currentWorkspaceProvider).value, _stored)) {
+    (final workspace?, final stored?) => _signature(workspace) != stored,
+    _ => false,
+  };
 
   Future<void> _save() async {
     final l10n = context.l10n;
@@ -116,38 +168,14 @@ class _LegalIdentityScreenState extends ConsumerState<LegalIdentityScreen> {
       // the template first, because a stray window is cosmetic and a
       // stray identity is an invoice that contradicts itself.
       action: () => ref.read(legalIdentityProvider).save(
-            (
-              workspaceId: workspace.id,
-              vatRegime: vatRegimeWire(_regime),
-              vatId: _vatId.text,
-              legalId: _legalId.text,
-              taxExemptionReason: _reason.text,
-              street: _street.text,
-              city: _city.text,
-              postalCode: _postalCode.text,
-              vatAccount: _vatAccount.text,
-              invoiceLegal: _landTax.applyTo(_einvoice.applyTo(_mentions.form.applyTo(InvoiceLegal(
-                sellerKind: _sellerKind,
-                customerCapacity: _customerCapacity,
-                registration: _mentions.registration.text,
-                paymentTerms: _mentions.paymentTerms.text,
-                latePenalty: _mentions.latePenalty.text,
-                recoveryIndemnity: _mentions.recovery.text,
-                escompte: _mentions.escompte.text,
-                insurance: _mentions.insurance.text,
-                specialMentions: _mentions.special.text,
-                reverseChargeOptIn: _reverseCharge,
-                vatTaxPoint: _taxPoint,
-                declarationPeriod: _declarationPeriod,
-              ), workspace.currencyCode))).toJson(),
-              addressWindow: _window == null ? layout?.addressWindow : _window!.window,
-            ),
+            _request(workspace, _window == null ? layout?.addressWindow : _window!.window),
             currentTemplate: layout,
           ),
     );
     if (!mounted) return;
     setState(() => _saving = false);
     if (!saved) return;
+    _stored = _signature(workspace);
     ref..invalidate(myWorkspacesProvider)..invalidate(invoicePdfTemplateProvider);
     if (!mounted) return;
     AppSnack.success(
@@ -422,11 +450,17 @@ class _LegalIdentityScreenState extends ConsumerState<LegalIdentityScreen> {
     final reference = watchWorkspaceTaxReference(ref);
     if (reference != null && _taxPointPending) {
       _taxPointPending = false;
+      _stored = null; // the country's default is stated: what is stored is read again below
       _taxPoint = vatTaxPointPolicy(workspace.countryCode, reference: reference)
           .effective(InvoiceLegal.fromJson(workspace.invoiceLegal).vatTaxPoint);
     }
+    _stored ??= _signature(workspace);
 
-    return Scaffold(
+    return UnsavedChangesGuard(
+      isDirty: () => _dirty,
+      refreshOn: _changes,
+      route: Routes.legalIdentity,
+      child: Scaffold(
       appBar: pageBar(context,
         title: l10n.legalIdentityTitle,
       ),
@@ -485,13 +519,17 @@ class _LegalIdentityScreenState extends ConsumerState<LegalIdentityScreen> {
                   setState(() => _window = (window: window)),
             ),
           const SizedBox(height: AppSpacing.md),
-          FilledButton(
-            key: const ValueKey('legal-identity-save'),
-            onPressed: _saving ? null : _save,
-            child: Text(l10n.commonSave),
+          ListenableBuilder(
+            listenable: _changes,
+            builder: (context, _) => FilledButton(
+              key: const ValueKey('legal-identity-save'),
+              onPressed: _saving || !_dirty ? null : _save,
+              child: Text(l10n.commonSave),
+            ),
           ),
         ],
       ),
+    ),
     );
   }
 }

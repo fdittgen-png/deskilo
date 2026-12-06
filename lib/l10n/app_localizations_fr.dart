@@ -5740,6 +5740,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get billingSwitchesApplyAtOnce =>
+      'Un forfait ou un carnet activé ou désactivé s\'applique tout de suite : il n\'attend pas Enregistrer.';
+
+  @override
   String billingTariffVatHint(String rate) {
     return 'Les prix sont TTC — la TVA $rate (taux des paliers) est incluse.';
   }

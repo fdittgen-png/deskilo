@@ -5728,6 +5728,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get billingSwitchesApplyAtOnce =>
+      'Ein Paket oder eine Karte, die Sie ein- oder ausschalten, gilt sofort: Sie wartet nicht auf Speichern.';
+
+  @override
   String billingTariffVatHint(String rate) {
     return 'Preise sind brutto — USt $rate (Tarifsatz) ist enthalten.';
   }

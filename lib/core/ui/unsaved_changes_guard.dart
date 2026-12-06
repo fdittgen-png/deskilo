@@ -15,11 +15,12 @@ import '../l10n/context_l10n.dart';
 /// A screen whose fields live in controllers does not rebuild when one is
 /// typed in: it passes them as [refreshOn], and only this guard (never the
 /// [child]) is rebuilt with each change.
-class UnsavedChangesGuard extends StatelessWidget {
+class UnsavedChangesGuard extends StatefulWidget {
   const UnsavedChangesGuard({
     required this.isDirty,
     required this.child,
     this.refreshOn,
+    this.route,
     super.key,
   });
 
@@ -28,12 +29,41 @@ class UnsavedChangesGuard extends StatelessWidget {
   final Listenable? refreshOn;
   final Widget child;
 
+  /// #4646 -- the route that shows the screen: a route whose `onExit` calls [leaveRoute] asks the same question when
+  /// it is left by a menu entry, a link or the browser's back.
+  final String? route;
+
+  @override
+  State<UnsavedChangesGuard> createState() => _UnsavedChangesGuardState();
+}
+
+class _UnsavedChangesGuardState extends State<UnsavedChangesGuard> {
+  /// Set once the person chose to leave: the route's exit does not ask a second time.
+  bool _leaving = false;
+
+  bool _dirty() => !_leaving && widget.isDirty();
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.route case final route?) _unsaved[route] = _dirty;
+  }
+
+  @override
+  void dispose() {
+    if (widget.route case final route? when identical(_unsaved[route], _dirty)) {
+      _unsaved.remove(route);
+    }
+    super.dispose();
+  }
+
   Widget _scope(BuildContext context, Widget? child) => PopScope<Object?>(
-    canPop: !isDirty(),
+    canPop: !_dirty(),
     onPopInvokedWithResult: (didPop, result) async {
       if (didPop) return;
       final navigator = Navigator.of(context);
       if (await confirmDiscardChanges(context) && navigator.mounted) {
+        _leaving = true;
         navigator.pop(result);
       }
     },
@@ -42,14 +72,24 @@ class UnsavedChangesGuard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final listenable = refreshOn;
-    if (listenable == null) return _scope(context, child);
+    final listenable = widget.refreshOn;
+    if (listenable == null) return _scope(context, widget.child);
     return ListenableBuilder(
       listenable: listenable,
       builder: _scope,
-      child: child,
+      child: widget.child,
     );
   }
+}
+
+/// #4646 -- the screens holding unsaved edits now, by the route that shows them.
+final _unsaved = <String, bool Function()>{};
+
+/// For a route's `onExit`: true to leave. A screen of [route] holding unsaved edits first asks the guard's question.
+Future<bool> leaveRoute(BuildContext context, String route) async {
+  final dirty = _unsaved[route];
+  if (dirty == null || !dirty()) return true;
+  return confirmDiscardChanges(context);
 }
 
 /// The question: true when the person chose to leave and drop the

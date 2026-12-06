@@ -5683,6 +5683,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get billingSwitchesApplyAtOnce =>
+      'A package or a carnet switched on or off applies at once: it does not wait for Save.';
+
+  @override
   String billingTariffVatHint(String rate) {
     return 'Prices are gross — VAT $rate (the tariff rate) is included.';
   }

@@ -5860,6 +5860,7 @@ Map<String, _Getter> _part12() => {
   'billingCustomerUnstated': (l) => l.billingCustomerUnstated,
   'billingCustomersAdd': (l) => l.billingCustomersAdd,
   'billingSubscriptionSection': (l) => l.billingSubscriptionSection,
+  'billingSwitchesApplyAtOnce': (l) => l.billingSwitchesApplyAtOnce,
   'boardCashierEnded': (l) => l.boardCashierEnded,
   'bookAccountName': (l) => l.bookAccountName,
   'bookProblemExternal': (l) => l.bookProblemExternal,

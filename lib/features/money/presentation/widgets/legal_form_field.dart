@@ -57,6 +57,9 @@ class LegalFormState {
   InvoiceLegal applyTo(InvoiceLegal base, String currency) =>
       base.withLegalForm(legalForm: text.text, code: code, capitalCents: capitalCents, currency: currency);
 
+  /// #4646 -- fires on every keystroke in the form's fields.
+  Listenable get changes => Listenable.merge([text, capital, _code]);
+
   void dispose() {
     if (!_owns) return;
     text.dispose();

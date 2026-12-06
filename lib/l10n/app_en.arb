@@ -7473,6 +7473,10 @@
       }
     }
   },
+  "billingSwitchesApplyAtOnce": "A package or a carnet switched on or off applies at once: it does not wait for Save.",
+  "@billingSwitchesApplyAtOnce": {
+    "description": "#4646 billing: the package and carnet switches write at once, unlike the page's Save"
+  },
   "billingTariffVatHint": "Prices are gross — VAT {rate} (the tariff rate) is included.",
   "@billingTariffVatHint": {
     "description": "Fee-band hint when the tariff carries its own configured rate (#542)",

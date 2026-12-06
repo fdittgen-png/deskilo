@@ -3198,6 +3198,7 @@
       }
     }
   },
+  "billingSwitchesApplyAtOnce": "Un paquete o un bono que se activa o desactiva se aplica al momento: no espera a Guardar.",
   "billingTariffVatHint": "Los precios son con IVA incluido — IVA {rate} (tipo de las tarifas).",
   "@billingTariffVatHint": {
     "description": "Fee-band hint when the tariff carries its own configured rate (#542)",
