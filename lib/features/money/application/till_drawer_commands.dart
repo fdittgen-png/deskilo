@@ -16,32 +16,11 @@ class TillDrawerCommands {
 
   TillDrawerPort get _port => _ref.read(tillDrawerPortProvider);
 
-  /// A new till or the edit of one, saved whole with the place it sells from.
+  /// A new till or the edit of one, saved whole in one command with the place it sells from and its drawer settings (#4631).
   Future<DrawerTill> saveTill({required String requestId, required DrawerTillEdit till}) async {
     final saved = await _port.saveTill(workspaceId, requestId: requestId, till: till);
     _ref.invalidate(tillDrawerProvider(workspaceId));
     return saved;
-  }
-
-  /// #4511 -- the notes and coins a till's drawer carries; empty is every current one of the currency.
-  Future<List<int>?> setTillDenominations({required String tillId, required List<int> values}) async {
-    final picked = await _port.setTillDenominations(workspaceId, tillId: tillId, values: values);
-    _ref.invalidate(tillDrawerProvider(workspaceId));
-    return picked;
-  }
-
-  /// #4366 -- what a till offers of the receipt once a sale is made; null gives it back to the device.
-  Future<TillReceiptOffer?> setTillReceiptOffer({required String tillId, required TillReceiptOffer? offer}) async {
-    final set = await _port.setTillReceiptOffer(workspaceId, tillId: tillId, offer: offer);
-    _ref.invalidate(tillDrawerProvider(workspaceId));
-    return set;
-  }
-
-  /// #4368 -- what opens a till's cash drawer; null gives it back to the device's printer setting.
-  Future<TillDrawerTransport?> setTillDrawerTransport({required String tillId, required TillDrawerTransport? transport}) async {
-    final set = await _port.setTillDrawerTransport(workspaceId, tillId: tillId, transport: transport);
-    _ref.invalidate(tillDrawerProvider(workspaceId));
-    return set;
   }
 
   /// #4514 -- a new reason of the business's own (null [code]) or the edit of one.

@@ -166,5 +166,13 @@
   "tillDrawerTillDrawerHint": "Una sola scelta per cassa: stampante e terminale non aprono mai lo stesso cassetto.",
   "@tillDrawerTillDrawerHint": {
     "description": "#4368 the till sheet: what opens the till's cash drawer"
+  },
+  "tillDrawerTillNoSite": "Nessuna sede",
+  "@tillDrawerTillNoSite": {
+    "description": "#4631 the till sheet: the site choice of a till at no site"
+  },
+  "tillDrawerTillNotesKeepOne": "Un cassetto conserva almeno una banconota o una moneta.",
+  "@tillDrawerTillNotesKeepOne": {
+    "description": "#4631 the till sheet: said when the last note or coin is switched off"
   }
 }

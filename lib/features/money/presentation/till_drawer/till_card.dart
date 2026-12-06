@@ -24,6 +24,7 @@ import '../../../../core/ui/kit/status_chip.dart';
 import '../../application/till_drawer_commands.dart';
 import '../../domain/till_drawer.dart';
 import '../../domain/till_drawer_rules.dart';
+import '../../providers/lease_site_names_provider.dart';
 import '../../providers/purchase_providers.dart';
 import '../../providers/till_drawer_providers.dart';
 import '../../providers/till_layout_providers.dart';
@@ -169,6 +170,7 @@ class TillCard extends ConsumerWidget {
             currency: currency,
             drawers: drawerTransports,
             offerSellingPlace: ref.read(tillSellingPlaceOfferedProvider),
+            sites: ref.read(leaseSiteNamesProvider), // #4631
           ),
         ),
       if (ref.watch(mayLayOutTillsProvider))

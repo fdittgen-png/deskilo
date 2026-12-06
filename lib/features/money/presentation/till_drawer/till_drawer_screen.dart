@@ -22,6 +22,7 @@ import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../application/till_drawer_commands.dart';
 import '../../domain/till_drawer.dart';
+import '../../providers/lease_site_names_provider.dart';
 import '../../providers/till_drawer_providers.dart';
 import '../screens/till_board_cashier.dart';
 import 'drawer_text.dart';
@@ -72,7 +73,11 @@ class TillDrawerScreen extends ConsumerWidget {
     final add = canManage && workspaceId != null ? () => showTillEditSheet(
             context,
             ref.read(tillDrawerCommandsProvider(workspaceId)),
+            // #4631 -- a new till is set up whole: its site, its receipt, its drawer and its notes and coins
+            currency: currency,
+            drawers: drawerTransports,
             offerSellingPlace: ref.read(tillSellingPlaceOfferedProvider),
+            sites: ref.read(leaseSiteNamesProvider),
           ) : null;
     const addKey = ValueKey('drawer-add-till');
     // On a phone the worded main action has no room beside the title: it stands in the bar under the thumb.
