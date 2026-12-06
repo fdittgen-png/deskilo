@@ -164,12 +164,13 @@ void main() {
           final port = _Recording();
           await _open(tester, size, port, owns: false);
           await _tap(tester, 'drawer-tse');
-          await _type(tester, 'tse-tss-id', _tss);
-          for (final k in TseSecret.values) {
-            await _type(tester, 'tse-secret-${k.wire}', 'x');
-          }
-          await _tap(tester, 'tse-connect-submit');
+          // #4630 -- the status and who connects, at once: no field, no Connect
+          expect(find.byKey(const ValueKey('tse-status')), findsOneWidget);
           expect(find.text(_en.tillTseOwnerOnly), findsOneWidget);
+          expect(find.byKey(const ValueKey('tse-tss-id')), findsNothing);
+          expect(find.byKey(const ValueKey('tse-connect-submit')), findsNothing);
+          await _tap(tester, 'tse-close');
+          expect(find.byKey(const ValueKey('tse-status')), findsNothing);
           expect(port.sent, isNull);
           expect(tester.takeException(), isNull);
         },

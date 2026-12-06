@@ -73253,12 +73253,6 @@ abstract class AppLocalizations {
   /// **'Paid for the purchase'**
   String get tillDrawerEntryPurchase;
 
-  /// #4367 till sessions: a paid-out that names no purchase
-  ///
-  /// In en, this message translates to:
-  /// **'No purchase'**
-  String get tillDrawerEntryPurchaseNone;
-
   /// #4367 till sessions: a paid-out with no purchase in the currency to name
   ///
   /// In en, this message translates to:
@@ -73270,6 +73264,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Naming the purchase this paid for needs the right to see the finances or to manage purchases.'**
   String get tillDrawerEntryPurchaseNotAllowed;
+
+  /// #4632 the paid-out purchase field: how a purchase is found
+  ///
+  /// In en, this message translates to:
+  /// **'Type the supplier or the reference.'**
+  String get tillDrawerEntryPurchaseSearch;
 
   /// #4367 till sessions: the cash drawer
   ///
@@ -73324,6 +73324,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The cash the drawer starts with, counted now.'**
   String get tillDrawerFloatHelp;
+
+  /// #4633 the tills page's button to the till journal (France)
+  ///
+  /// In en, this message translates to:
+  /// **'Till journal'**
+  String get tillDrawerJournal;
 
   /// #4368 the Open drawer key
   ///
@@ -73637,11 +73643,11 @@ abstract class AppLocalizations {
   /// **'Save the till'**
   String get tillDrawerTillSave;
 
-  /// #4367 till sessions: the cash drawer
+  /// #4633 the tills page's button to the TSE, the signature unit (Germany)
   ///
   /// In en, this message translates to:
-  /// **'Till drawer'**
-  String get tillDrawerTitle;
+  /// **'Signature unit'**
+  String get tillDrawerTse;
 
   /// #4366 the till
   ///
