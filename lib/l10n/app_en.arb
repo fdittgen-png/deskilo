@@ -14836,6 +14836,10 @@
   "@engagementsNew": {
     "description": "service engagements (#4178)"
   },
+  "engagementsNoCustomer": "No customer to engage yet: add one in Billing customers first.",
+  "@engagementsNoCustomer": {
+    "description": "#4628 New engagement: no customer exists yet"
+  },
   "engagementsTitle": "Service engagements",
   "@engagementsTitle": {
     "description": "service engagements (#4178)"

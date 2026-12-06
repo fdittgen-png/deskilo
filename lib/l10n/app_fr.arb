@@ -6784,6 +6784,10 @@
   "@engagementsNew": {
     "description": "service engagements (#4178)"
   },
+  "engagementsNoCustomer": "Aucun client à engager pour l’instant : ajoutez-en un d’abord dans Clients facturés.",
+  "@engagementsNoCustomer": {
+    "description": "#4628 New engagement: no customer exists yet"
+  },
   "engagementsTitle": "Prestations suivies",
   "@engagementsTitle": {
     "description": "service engagements (#4178)"

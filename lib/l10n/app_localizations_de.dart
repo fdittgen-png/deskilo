@@ -11376,6 +11376,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get engagementsNew => 'Neuer Auftrag';
 
   @override
+  String get engagementsNoCustomer =>
+      'Noch kein Kunde für einen Auftrag: legen Sie zuerst einen unter Rechnungskunden an.';
+
+  @override
   String get engagementsTitle => 'Leistungsaufträge';
 
   @override

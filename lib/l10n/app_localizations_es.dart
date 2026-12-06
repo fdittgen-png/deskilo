@@ -11347,6 +11347,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get engagementsNew => 'Nuevo servicio';
 
   @override
+  String get engagementsNoCustomer =>
+      'Aún no hay ningún cliente para un encargo: añada uno primero en Clientes facturados.';
+
+  @override
   String get engagementsTitle => 'Servicios en curso';
 
   @override

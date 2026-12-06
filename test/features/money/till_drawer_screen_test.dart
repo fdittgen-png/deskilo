@@ -494,6 +494,25 @@ void _offlineReview() {
     await _open(tester, await _openedDrawer(), const Size(1440, 900));
     expect(find.text(_en.tillOfflineReviewTitle), findsNothing);
   });
+
+  // #4628 -- a failed read is said with Try again, never shown as nothing to look at
+  testWidgets('an offline review that cannot be read says so, with Try again', (tester) async {
+    await _open(tester, await _openedDrawer(), const Size(1440, 900), offline: _OfflineUnread());
+    expect(find.byWidgetPredicate((w) => w.key is ValueKey<String> && (w.key! as ValueKey<String>).value.startsWith('drawer-offline-retry-')), findsOneWidget);
+  });
+
+  testWidgets("a till card whose expected cash cannot be read says so, with Try again", (tester) async {
+    final drawer = _FailingReads()..canSeeFinances = () => true;
+    await drawer.openSession('ws-1', requestId: 'seed', tillId: 'demo-till-front', floatMinor: 10000);
+    await _open(tester, drawer, const Size(1440, 900));
+    expect(find.byWidgetPredicate((w) => w.key is ValueKey<String> && (w.key! as ValueKey<String>).value.startsWith('drawer-expected-retry-')), findsOneWidget);
+  });
+}
+
+/// #4628 -- the offline list that cannot be read.
+class _OfflineUnread extends _OfflineList {
+  @override
+  Future<OfflineList> list(String workspaceId, {required String sessionId}) => Future.error(StateError('offline list not read'));
 }
 
 void _demoRefusesOutsideThePick() {

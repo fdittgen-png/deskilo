@@ -6784,6 +6784,10 @@
   "@engagementsNew": {
     "description": "service engagements (#4178)"
   },
+  "engagementsNoCustomer": "Aún no hay ningún cliente para un encargo: añada uno primero en Clientes facturados.",
+  "@engagementsNoCustomer": {
+    "description": "#4628 New engagement: no customer exists yet"
+  },
   "engagementsTitle": "Servicios en curso",
   "@engagementsTitle": {
     "description": "service engagements (#4178)"

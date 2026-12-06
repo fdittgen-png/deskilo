@@ -5922,6 +5922,7 @@ Map<String, _Getter> _part12() => {
   'engagementFieldDescription': (l) => l.engagementFieldDescription,
   'engagementRefusedUnknown': (l) => l.engagementRefusedUnknown,
   'engagementsEmpty': (l) => l.engagementsEmpty,
+  'engagementsNoCustomer': (l) => l.engagementsNoCustomer,
   'environmentPairsCreateTwinDesc': (l) => l.environmentPairsCreateTwinDesc,
   'equipmentCostUnknown': (l) => l.equipmentCostUnknown,
   'equipmentEmpty': (l) => l.equipmentEmpty,

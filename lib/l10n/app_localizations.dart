@@ -17913,6 +17913,12 @@ abstract class AppLocalizations {
   /// **'New engagement'**
   String get engagementsNew;
 
+  /// #4628 New engagement: no customer exists yet
+  ///
+  /// In en, this message translates to:
+  /// **'No customer to engage yet: add one in Billing customers first.'**
+  String get engagementsNoCustomer;
+
   /// service engagements (#4178)
   ///
   /// In en, this message translates to:
