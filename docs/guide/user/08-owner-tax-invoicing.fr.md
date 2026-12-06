@@ -596,8 +596,8 @@ Un taux change à partir d'une date donnée. Les anciennes prestations gardent l
 
 1. Ouvrez [TVA](app:/vat) et vérifiez que le taux est enregistré.
 2. Touchez le bouton **Changement par la loi** sur le taux.
-3. Saisissez **Nouveau taux %** et la **Date d'effet (AAAA-MM-JJ)**.
-4. Touchez **Enregistrer** dans la boîte de dialogue, puis **Enregistrer** sur l'écran.
+3. Saisissez **Nouveau taux %** et la **Date d'effet**, écrite comme vous écrivez les dates ou choisie dans le calendrier. Un jour qui ne suit pas le début du taux actuel est signalé sous le champ ; rien de ce que vous avez saisi n'est perdu.
+4. Touchez **Enregistrer** dans le panneau (une feuille sur un téléphone), puis **Enregistrer** sur l'écran.
 
 **Bon à savoir**
 

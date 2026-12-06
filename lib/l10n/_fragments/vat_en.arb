@@ -48,10 +48,6 @@
   "@vatNeedsDefault": {
     "description": "Validation: exactly one default is required"
   },
-  "vatRateIncomplete": "Every rate needs a name and a percentage between 0 and 99.99.",
-  "@vatRateIncomplete": {
-    "description": "Validation: a rate needs a name and a percentage"
-  },
   "vatRatesTile": "VAT rates",
   "@vatRatesTile": {
     "description": "Tile leading to the VAT rate editor"

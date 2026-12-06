@@ -48451,10 +48451,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'A new value from a date: the old value stays on every supply before it, the new one applies from that day. Nothing is re-pointed.';
 
   @override
-  String get vatChangeInvalid =>
-      'A percentage between 0 and 99.99 and a date after the rate\'s start are needed.';
-
-  @override
   String get vatChangeNeedsSave =>
       'Save the rate first; then change it by law.';
 
@@ -48716,7 +48712,12 @@ class AppLocalizationsEn extends AppLocalizations {
       'Basis: service period (VAT in the month the service was performed; advance payments in the month received).';
 
   @override
-  String get vatEffectiveDate => 'Effective date (YYYY-MM-DD)';
+  String get vatEffectiveDate => 'Effective date';
+
+  @override
+  String vatEffectiveDateAfter(String date) {
+    return 'A day after $date, when the current rate started.';
+  }
 
   @override
   String get vatEmpty => 'No rate yet — invoices show no VAT.';
@@ -48833,6 +48834,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get vatNewPercent => 'New rate %';
 
   @override
+  String get vatNewPercentInvalid => 'A percentage between 0 and 99.99.';
+
+  @override
   String get vatPdfNet => 'Net';
 
   @override
@@ -48848,11 +48852,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Default rate — used by subscriptions and by anything without its own rate';
 
   @override
-  String get vatRateIncomplete =>
-      'Every rate needs a name and a percentage between 0 and 99.99.';
+  String get vatRateLabelField => 'Name';
 
   @override
-  String get vatRateLabelField => 'Name';
+  String get vatRateNameRequired => 'A rate needs a name.';
 
   @override
   String get vatRatePercentField => 'Rate %';

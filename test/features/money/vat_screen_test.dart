@@ -105,10 +105,34 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(money.vatRates, isEmpty);
+    // #4659 -- said under the name field of that rate, not in a passing message
     expect(
-      find.textContaining('needs a name and a percentage'),
+      find.descendant(of: find.byKey(const ValueKey('vat-rate-label-0')), matching: find.text('A rate needs a name.')),
       findsOneWidget,
     );
+  });
+
+  testWidgets('#4659 — a Save keeps the page: no spinner while the rates are read again, the rows stay where they were',
+      (tester) async {
+    final money = await pumpVat(
+      tester,
+      money: DemoMoney()
+        ..vatRates = [
+          const VatRate(id: 'vat-1', label: 'Standard', percent: 19, isDefault: true),
+        ],
+    );
+    await tester.enterText(find.byKey(const ValueKey('vat-rate-label-0')), 'Standard rate');
+    await tester.pump();
+    await tester.tap(find.byKey(const ValueKey('vat-save')));
+    for (var i = 0; i < 6; i++) {
+      await tester.pump(const Duration(milliseconds: 50));
+      expect(find.byKey(const ValueKey('vat-rate-label-0')), findsOneWidget, reason: 'the page stays mounted');
+      expect(find.byType(CircularProgressIndicator), findsNothing);
+    }
+    await tester.pumpAndSettle();
+    expect(money.vatRates.single.label, 'Standard rate');
+    expect(tester.widget<FilledButton>(find.byKey(const ValueKey('vat-save'))).onPressed, isNull,
+        reason: 'what is shown is what was saved');
   });
 
   testWidgets('the default can be moved, and only one rate ever holds it',
@@ -309,11 +333,25 @@ void main() {
     expect(find.byKey(const ValueKey('vat-rate-law-0')), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('vat-rate-law-0')));
     await tester.pumpAndSettle();
+    final dateText = find.descendant(of: find.byKey(const ValueKey('vat-law-date')), matching: find.byType(EditableText));
+    // #4659 -- a day before the rate started is said under the day, and the task keeps both values
     await tester.enterText(find.byKey(const ValueKey('vat-law-percent')), '21');
-    await tester.enterText(
-        find.byKey(const ValueKey('vat-law-date')), '2026-10-01');
+    await tester.enterText(dateText, '1/1/1900');
     await tester.tap(find.byKey(const ValueKey('vat-law-confirm')));
     await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('vat-law-confirm')), findsOneWidget, reason: 'the task stays open');
+    expect(find.textContaining('A day after'), findsOneWidget);
+    expect(find.text('21'), findsOneWidget);
+    // a rate that is no percentage is said under the rate
+    await tester.enterText(find.byKey(const ValueKey('vat-law-percent')), '120');
+    await tester.enterText(dateText, '10/1/2026');
+    await tester.tap(find.byKey(const ValueKey('vat-law-confirm')));
+    await tester.pumpAndSettle();
+    expect(find.text('A percentage between 0 and 99.99.'), findsOneWidget);
+    await tester.enterText(find.byKey(const ValueKey('vat-law-percent')), '21');
+    await tester.tap(find.byKey(const ValueKey('vat-law-confirm')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('vat-law-confirm')), findsNothing);
 
     // A third row, dated, and the windows printed.
     expect(find.byKey(const ValueKey('vat-rate-label-2')), findsOneWidget);
