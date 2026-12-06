@@ -75,7 +75,7 @@ class _Holdings extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final format = appFormatOf(context);
+    final format = businessClockFormatOf(context);
     final titles = Theme.of(context).textTheme.titleSmall;
     if (holdings.isEmpty) return Text(l10n.sessionHoldingsEmpty, key: const ValueKey('session-holdings-none'));
     final held = holdings.heldOn(today);
