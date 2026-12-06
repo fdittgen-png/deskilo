@@ -4,6 +4,7 @@
 // rules the server applies (1074) that a fake can hold -- a change from an old revision is refused (DKO05), the bounds of
 // the table are checked; the sessions it would make are counted with the same walk the form previews. #3636 -- and the
 // dates of an entry moved, restaffed or cancelled (session_exception_save), each raising the entry's revision.
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 import 'package:timezone/timezone.dart' as tz;
 
@@ -63,6 +64,16 @@ class InMemorySessionTimetable implements SessionTimetableRepository {
     final all = _entries.putIfAbsent(workspaceId, () => []);
     final at = id == null ? -1 : all.indexWhere((e) => e.id == id);
     final before = at >= 0 ? all[at] : null;
+    // #3636 -- one session is copied into one date once (1095)
+    if (id == null && draft.copiedFrom != null &&
+        all.any((e) => !e.retired && e.copiedFrom == draft.copiedFrom && e.validFrom == draft.validFrom)) {
+      throw PostgrestException(
+        message: 'this session was already copied into that date',
+        code: DkCode.dko01,
+        details: 'already_copied',
+        hint: isoDay(draft.validFrom),
+      );
+    }
     if (before != null && before.revision != expectedRevision) {
       throw PostgrestException(
         message: 'the entry changed',
@@ -87,6 +98,7 @@ class InMemorySessionTimetable implements SessionTimetableRepository {
       dstPolicy: draft.dstPolicy,
       retired: draft.retired,
       revision: (before?.revision ?? 0) + 1,
+      copiedFrom: before == null ? draft.copiedFrom : before.copiedFrom,
     );
     if (at >= 0) {
       all[at] = entry;
@@ -172,4 +184,5 @@ TimetableEntry _withRevision(TimetableEntry e, int revision) => TimetableEntry(
   dstPolicy: e.dstPolicy,
   retired: e.retired,
   revision: revision,
+  copiedFrom: e.copiedFrom,
 );

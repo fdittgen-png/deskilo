@@ -2,14 +2,20 @@
 //
 // #3636 (studio S7) -- the draft beside the week: the changes planned, in the order they will be applied, each with its
 // words and a way to take it out; Publish applies them all or none, Discard takes them all out. Nothing here reaches
-// the timetable, the sessions or anyone who books until Publish.
+// the timetable, the sessions or anyone who books until Publish. Copy last week adds to it, in one save, each class of the
+// week before that the timetable does not bring back by itself.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/l10n/context_l10n.dart';
 import '../../core/theme/app_spacing.dart';
+import '../../core/trace/trace_logger.dart';
+import '../../core/ui/app_snack.dart';
 import '../../features/sessions/domain/session_change_set.dart';
+import '../../features/sessions/domain/session_timetable.dart';
+import '../../features/sessions/domain/session_week_copy.dart';
 import '../../features/sessions/providers/session_plan_providers.dart';
+import '../../features/sessions/providers/session_providers.dart' show sessionPlanReaderProvider;
 import 'desk_planner_edits.dart';
 
 /// The key of the Publish button.
@@ -22,12 +28,49 @@ abstract final class _Metrics {
   static const double width = 300;
 }
 
+/// What copying the week before reads: its instants ([from] to [to]), the timetable as read, the business's clock.
+typedef PlannerCopy = ({DateTime from, DateTime to, List<TimetableEntry> entries, WallOf wall});
+
 class PlannerDraftPanel extends ConsumerWidget {
-  const PlannerDraftPanel({required this.workspaceId, required this.draft, required this.words, super.key});
+  const PlannerDraftPanel({
+    required this.workspaceId,
+    required this.draft,
+    required this.words,
+    required this.copy,
+    super.key,
+  });
 
   final String workspaceId;
   final SessionChangeSet? draft;
   final PlanChangeWords words;
+  final PlannerCopy copy;
+
+  /// The classes of the week before that its timetable does not bring back, added to the draft in one save.
+  Future<void> _copyLastWeek(BuildContext context, WidgetRef ref) async {
+    final l10n = context.l10n;
+    final List<EntryPlanned> copies;
+    try {
+      final sessions = await ref.read(sessionPlanReaderProvider).sessions(workspaceId, from: copy.from, to: copy.to);
+      copies = copyWeek(sessions: sessions, entries: copy.entries, wall: copy.wall);
+    } on Object catch (e, st) {
+      TraceLogger.instance.warn('sessions', 'the week before could not be read to copy', error: e, stackTrace: st);
+      if (context.mounted) AppSnack.error(context, PlannerEdits.refusalWords(l10n, null));
+      return;
+    }
+    if (copies.isEmpty) {
+      if (context.mounted) AppSnack.info(context, l10n.sessionPlannerNothingToCopy);
+      return;
+    }
+    final outcome = await ref.read(sessionPlanCommandsProvider).planAll(workspaceId, copies);
+    ref.invalidate(sessionPlanDraftProvider(workspaceId));
+    if (!context.mounted) return;
+    switch (outcome.refusal) {
+      case final refusal?:
+        AppSnack.error(context, PlannerEdits.refusalWords(l10n, refusal));
+      case null:
+        AppSnack.success(context, l10n.sessionPlannerCopied(copies.length));
+    }
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -48,6 +91,13 @@ class PlannerDraftPanel extends ConsumerWidget {
             changes.isEmpty ? l10n.sessionPlannerDraftEmpty : l10n.sessionPlannerDraftCount(changes.length),
             key: const ValueKey('planner-draft-count'),
             style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          OutlinedButton.icon(
+            key: const ValueKey('planner-copy-week'),
+            icon: const Icon(Icons.copy_all_outlined),
+            label: Text(l10n.sessionPlannerCopyWeek),
+            onPressed: () => _copyLastWeek(context, ref),
           ),
           const SizedBox(height: AppSpacing.sm),
           Expanded(

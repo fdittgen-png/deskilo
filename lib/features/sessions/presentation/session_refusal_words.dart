@@ -5,7 +5,7 @@
 // person holds pays for a session; DKO04 a freeze of what they hold refused, the detail's reason naming why. (1075):
 // DKO07 a sale or a grant of a session product refused. (1079): DKO11 a subscription changed since it was read.
 // #3631 (1074) -- the timetable's: DKO05 the entry changed since it was read, DKO06 moving or cancelling booked
-// sessions waits for their messages.
+// sessions waits for their messages. #3636 (1095) -- DKO01 already_copied: a session copied twice into one date.
 import '../../../core/codes/dk_code.dart';
 import '../../../core/trace/feature_refusals.dart';
 import '../../../l10n/app_localizations.dart';
@@ -65,6 +65,7 @@ String _ruleWords(AppLocalizations l10n, String? details) => switch (details) {
   _sharedRoomPending => l10n.refusalSessionSharedRoomPending,
   _notARecurrence => l10n.refusalSessionNotARecurrence,
   _closedDay => l10n.refusalSessionClosedDay,
+  _alreadyCopied => l10n.refusalSessionAlreadyCopied,
   _ => l10n.refusalSessionRule,
 };
 
@@ -95,3 +96,5 @@ const _courseSeriesRequired = 'course_series_required';
 const _sharedRoomPending = 'shared_room_pending';
 const _notARecurrence = 'not_a_recurrence';
 const _closedDay = 'closed_day';
+// #3636 -- and 1095: a session copied into a date it was already copied into
+const _alreadyCopied = 'already_copied';

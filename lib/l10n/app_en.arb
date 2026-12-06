@@ -41601,6 +41601,10 @@
   "@refusalSession": {
     "description": "#1305 Shown when the session expired during an action"
   },
+  "refusalSessionAlreadyCopied": "This class was already copied into that day.",
+  "@refusalSessionAlreadyCopied": {
+    "description": "#3636 a refusal of the timetable: a session copied into a day it was already copied into"
+  },
   "refusalSessionAppointmentCapacity": "An appointment is for one person.",
   "@refusalSessionAppointmentCapacity": {
     "description": "#3630 the refusal of the session model (1065): refusalSessionAppointmentCapacity"
@@ -45896,6 +45900,21 @@
       }
     }
   },
+  "sessionPlannerChangeCopied": "Copied: {service}, {date} {time}",
+  "@sessionPlannerChangeCopied": {
+    "description": "#3636 the week planner at the desk: its draft and its publication",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "sessionPlannerChangeEntry": "Changed: {service}, {day} {time}",
   "@sessionPlannerChangeEntry": {
     "description": "#3636 the week planner at the desk: its draft and its publication",
@@ -45988,6 +46007,19 @@
   "@sessionPlannerConflictTitle": {
     "description": "#3636 the week planner at the desk: its draft and its publication"
   },
+  "sessionPlannerCopied": "{count, plural, one{{count} class copied into the draft} other{{count} classes copied into the draft}}",
+  "@sessionPlannerCopied": {
+    "description": "#3636 the week planner at the desk: its draft and its publication",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionPlannerCopyWeek": "Copy last week",
+  "@sessionPlannerCopyWeek": {
+    "description": "#3636 the week planner at the desk: its draft and its publication"
+  },
   "sessionPlannerDiscard": "Discard the draft",
   "@sessionPlannerDiscard": {
     "description": "#3636 the week planner at the desk: its draft and its publication"
@@ -46011,6 +46043,10 @@
   },
   "sessionPlannerNew": "New class",
   "@sessionPlannerNew": {
+    "description": "#3636 the week planner at the desk: its draft and its publication"
+  },
+  "sessionPlannerNothingToCopy": "Last week holds no class its timetable does not bring back.",
+  "@sessionPlannerNothingToCopy": {
     "description": "#3636 the week planner at the desk: its draft and its publication"
   },
   "sessionPlannerOnline": "Online",

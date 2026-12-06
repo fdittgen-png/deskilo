@@ -74,6 +74,7 @@
   "refusalSessionSharedRoomPending": "Questa sala è condivisa con i posti prenotabili: non può ancora ospitare sessioni dell'orario.",
   "refusalSessionNotARecurrence": "Questa voce non ha sessioni quel giorno.",
   "refusalSessionClosedDay": "L'attività è chiusa quel giorno.",
+  "refusalSessionAlreadyCopied": "Questa lezione è già stata copiata in quel giorno.",
   "refusalSessionBookingNotOpen": "La prenotazione di questa sessione non è ancora aperta: riprovi più vicino al giorno.",
   "@refusalSessionBookingNotOpen": {
     "description": "#3632 a session booking refused"
@@ -381,5 +382,9 @@
   "sessionPlannerSessionTitle": "{service} il {date}",
   "sessionPlannerCancelDate": "Annulla questa data",
   "sessionPlannerAddToDraft": "Aggiungi alla bozza",
-  "sessionPlannerNew": "Nuovo corso"
+  "sessionPlannerNew": "Nuovo corso",
+  "sessionPlannerCopyWeek": "Copia la settimana scorsa",
+  "sessionPlannerCopied": "{count, plural, one{{count} lezione copiata nella bozza} other{{count} lezioni copiate nella bozza}}",
+  "sessionPlannerNothingToCopy": "La settimana scorsa non ha lezioni che il suo orario non riporti già.",
+  "sessionPlannerChangeCopied": "Copiata: {service}, {date} {time}"
 }

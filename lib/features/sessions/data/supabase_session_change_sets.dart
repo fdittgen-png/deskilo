@@ -101,6 +101,7 @@ PlanChange _changeOf(JsonReader item) {
         },
         dstPolicy: DstPolicy.of(e.stringOrNull('dst_policy')),
         retired: e.isTrue('retired'),
+        copiedFrom: copiedFromOf(e),
       ),
       entryId: item.stringOrNull('entry_id'),
       expectedRevision: item.intOrNull('expected_revision'),
