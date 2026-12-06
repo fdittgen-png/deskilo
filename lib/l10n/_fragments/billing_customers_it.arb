@@ -41,5 +41,12 @@
   "billingCustomerGone": "Questo cliente non è più tra quelli dell'attività. Non è stato salvato nulla.",
   "billingCustomerSaveFailed": "Non è stato possibile salvare il cliente. Riprovare.",
   "billingCustomerLinkTarget": "Questo codice non apre alcuna richiesta: potrebbe essere scritto male, usato, scaduto o revocato, oppure essere della Sua azienda. Chieda un nuovo codice all’azienda. Non è stato salvato nulla.",
-  "billingCustomerLinkConflict": "Questa richiesta di collegamento è già stata inviata con altri dati. Non è stato salvato nulla."
+  "billingCustomerLinkConflict": "Questa richiesta di collegamento è già stata inviata con altri dati. Non è stato salvato nulla.",
+  "billingCustomerArchive": "Archivia",
+  "billingCustomerUnarchive": "Ripristina",
+  "billingCustomerArchiveAsk": "Archiviare {name}? Non viene più proposto per un nuovo preventivo, servizio o fattura; i documenti già fatti continuano a nominarlo.",
+  "billingCustomerArchivedNote": "Archiviato: non proposto per nulla di nuovo.",
+  "billingCustomerArchivedMark": "Archiviato",
+  "billingCustomerMemberMark": "Membro",
+  "billingCustomersEmptyReader": "Nessun cliente fatturato per ora."
 }

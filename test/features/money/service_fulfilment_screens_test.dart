@@ -125,6 +125,7 @@ Future<_Setup> _open(
   bool seeded = true,
   Set<WorkspacePermission>? permissions,
   bool acceptedQuote = false,
+  bool archivedCustomer = false,
   bool noCustomer = false,
 }) async {
   tester.view.physicalSize = size;
@@ -190,7 +191,14 @@ Future<_Setup> _open(
     tester.element(find.byType(Scaffold).first),
   );
   final workspaceId = container.read(currentWorkspaceProvider).value!.id;
-  if (!noCustomer) customers.seed(workspaceId, _lumi);
+  if (!noCustomer) {
+    customers.seed(
+      workspaceId,
+      archivedCustomer
+          ? BillingParty(subjectId: _lumi.subjectId, revision: _lumi.revision, draft: _lumi.draft, capacity: _lumi.capacity, archived: true)
+          : _lumi,
+    );
+  }
   container.invalidate(billingCustomersProvider(workspaceId));
   if (acceptedQuote) {
     quotes
@@ -543,6 +551,14 @@ void main() {
     );
     await _settle(tester);
     expect(find.byType(ReadFailureBanner), findsOneWidget);
+  });
+
+  // #4642 -- an archived customer is offered for nothing new
+  testWidgets('a business whose only customer is archived is told to add one', (tester) async {
+    await _open(tester, const Size(1440, 900), '/money/engagements', seeded: false, archivedCustomer: true);
+    await _tap(tester, 'engagement-new');
+    expect(find.text(_en.engagementsNoCustomer), findsOneWidget);
+    expect(find.byKey(const ValueKey('engagement-direct-save')), findsNothing);
   });
 
   // #4636 -- where an engagement comes from opens

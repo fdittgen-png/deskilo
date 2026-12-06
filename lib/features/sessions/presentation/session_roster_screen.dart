@@ -95,7 +95,7 @@ class _Places extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final format = appFormatOf(context);
+    final format = businessClockFormatOf(context);
     final theme = Theme.of(context);
     final mayCheckIn = ref
         .watch(myPermissionsProvider)
@@ -175,7 +175,7 @@ class _PlaceTile extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final format = appFormatOf(context);
+    final format = businessClockFormatOf(context);
     final state = place.state;
     final at = place.checkedInAt;
     final status = state == RosterPlaceState.attended && at != null

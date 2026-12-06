@@ -61,7 +61,7 @@ class PlannerDayPage extends ConsumerWidget {
                 ),
                 Expanded(
                   child: Text(
-                    appFormatOf(context).dates(DateShape.weekdayMonthDay).format(day),
+                    businessClockFormatOf(context).dates(DateShape.weekdayMonthDay).format(day),
                     key: const ValueKey('planner-day-label'),
                     textAlign: TextAlign.center,
                     style: Theme.of(context).textTheme.titleMedium,
@@ -137,7 +137,7 @@ class _Day extends ConsumerWidget {
     List<SessionPractitioner> practitioners,
   ) {
     final l10n = context.l10n;
-    final format = appFormatOf(context);
+    final format = businessClockFormatOf(context);
     final entries = ref.watch(sessionTimetableProvider(workspaceId));
     final draft = ref.watch(sessionPlanDraftProvider(workspaceId)).value;
     final services = ref.watch(allServicesProvider).value ?? const <ServiceItem>[]; // empty-ok: a name shows once read
@@ -212,12 +212,12 @@ class _Day extends ConsumerWidget {
   }
 
   Widget _tile(BuildContext context, PlannedSession s, _TileFacts facts) {
-    final format = appFormatOf(context);
+    final format = businessClockFormatOf(context);
     final wall = calendar.wall(s.startsAt);
     final cancelled = s.state == PlannedSessionState.cancelled;
     return ListTile(
       key: ValueKey('planner-day-session-${s.id}'),
-      leading: Text(format.time(DateTime(wall.year, wall.month, wall.day, wall.hour, wall.minute))),
+      leading: Text(format.wallTime(wall)),
       title: Text(s.serviceName),
       subtitle: Text([facts.room, facts.practitioner].where((w) => w.isNotEmpty).join(' · ')),
       trailing: cancelled ? Text(context.l10n.sessionPlannerCancelled) : null,

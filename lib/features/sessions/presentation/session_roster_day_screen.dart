@@ -189,7 +189,7 @@ class _DaySwitcher extends StatelessWidget {
         Expanded(
           child: Text(
             // #4691 -- a business date: the day alone, never a midnight time.
-            appFormatOf(context).dates(DateShape.weekdayDate).format(day),
+            businessClockFormatOf(context).dates(DateShape.weekdayDate).format(day),
             key: const ValueKey('roster-day'),
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.titleMedium,
@@ -296,7 +296,7 @@ class _SessionTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final format = appFormatOf(context);
+    final format = businessClockFormatOf(context);
     final where = [
       if (session.room case final room? when room.isNotEmpty) room,
       session.practitioner,
