@@ -135,6 +135,8 @@ void main() {
         final drawer = DemoTillDrawer();
         await _open(tester, drawer, size);
         expect(find.text('Front counter'), findsOneWidget);
+        // #4627 -- a business without till boards sees its tills first, no console above them
+        expect(find.byKey(const ValueKey('terminal-console')), findsNothing);
         expect(find.byKey(const ValueKey('drawer-state-demo-till-front')), findsOneWidget);
         expect(find.text(_en.tillDrawerStateClosed), findsWidgets);
         await _tap(tester, 'drawer-open-demo-till-front');

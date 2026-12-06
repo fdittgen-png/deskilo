@@ -59203,15 +59203,6 @@
       }
     }
   },
-  "tillDrawerConsoleRevision": "Open sale, change {revision}",
-  "@tillDrawerConsoleRevision": {
-    "description": "#4450 the terminal console of the till drawer: the open sale a terminal rings up; the revision is the draft's change counter, a reference",
-    "placeholders": {
-      "revision": {
-        "type": "String"
-      }
-    }
-  },
   "tillDrawerConsoleTitle": "Terminal console",
   "@tillDrawerConsoleTitle": {
     "description": "#4450 the terminal console of the till drawer: the open sale a terminal rings up"

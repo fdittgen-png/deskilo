@@ -104,7 +104,6 @@
   "tillDrawerConsoleTitle": "Console del terminale",
   "tillDrawerConsoleEmpty": "Nessuna vendita è aperta su un terminale. Ciò che un terminale registra appare qui appena viene scelto, con i prezzi dati da Deskilo.",
   "tillDrawerConsoleLine": "{quantity} × {label}",
-  "tillDrawerConsoleRevision": "Vendita aperta, modifica {revision}",
   "settingLabelCounterLayoutMaxCells": "Dimensione del layout di cassa",
   "settingHintCounterLayoutMaxCells": "Il numero massimo di celle di un layout di cassa, su tutte le pagine e dimensioni. Un layout più grande viene rifiutato al salvataggio.",
   "settingLabelCounterLayoutCashierReorder": "I cassieri riordinano i tasti",

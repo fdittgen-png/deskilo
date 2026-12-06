@@ -72845,12 +72845,6 @@ abstract class AppLocalizations {
   /// **'{quantity} × {label}'**
   String tillDrawerConsoleLine(String quantity, String label);
 
-  /// #4450 the terminal console of the till drawer: the open sale a terminal rings up; the revision is the draft's change counter, a reference
-  ///
-  /// In en, this message translates to:
-  /// **'Open sale, change {revision}'**
-  String tillDrawerConsoleRevision(String revision);
-
   /// #4450 the terminal console of the till drawer: the open sale a terminal rings up
   ///
   /// In en, this message translates to:

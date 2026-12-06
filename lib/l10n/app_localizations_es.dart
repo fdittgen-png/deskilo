@@ -45868,11 +45868,6 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String tillDrawerConsoleRevision(String revision) {
-    return 'Venta abierta, cambio $revision';
-  }
-
-  @override
   String get tillDrawerConsoleTitle => 'Consola del terminal';
 
   @override

@@ -26945,7 +26945,6 @@
   "tillDrawerClosedTitle": "Kasse geschlossen",
   "tillDrawerConsoleEmpty": "Auf keinem Terminal ist ein Verkauf offen. Was ein Terminal erfasst, erscheint hier, sobald es gewählt wird, mit den Preisen von Deskilo.",
   "tillDrawerConsoleLine": "{quantity} × {label}",
-  "tillDrawerConsoleRevision": "Offener Verkauf, Änderung {revision}",
   "tillDrawerConsoleTitle": "Terminal-Konsole",
   "tillDrawerCounted": "Im Fach gezähltes Bargeld",
   "tillDrawerCountedHelp": "Zählen Sie, was in der Schublade liegt.",
