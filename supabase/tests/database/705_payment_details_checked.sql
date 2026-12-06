@@ -40,7 +40,7 @@ select is(public.payment_detail_problem('{"bank_code": "021000022"}', 'us'), 'ba
 select is(public.payment_detail_problem('{"bank_code": "12345-003"}', 'ca'), null, 'a transit and institution number');
 select is(public.payment_detail_problem('{"bank_code": "30004"}', 'sepa'), null, 'an IBAN country''s bank code is part of its IBAN');
 select is(public.payment_detail_problem('{"paypal_me": "atelier du marche"}', 'sepa'), 'paypal_space', 'a PayPal handle with spaces');
-select is(public.banking_scheme_of('CH'), 'ch', 'the scheme is the country catalogue''s');
+select is(public.banking_scheme_of('CH', current_date), 'ch', 'the scheme is the country catalogue''s');
 
 -- ── a write is refused by its code ──────────────────────────────────────
 select throws_ok($$select pg_temp.set_details('c1', '{"iban": "DE89 3704 0044 0532 0130 01"}')$$, 'DKP04', null,

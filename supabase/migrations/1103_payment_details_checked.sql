@@ -17,8 +17,9 @@
 -- nor any other change of the business. The assistant's plan checks the fields it is given by the same rules before
 -- anyone is asked to confirm, and answers each with its own name (validation_error: iban_check_digits, ...).
 
--- The banking scheme of a country, from the country catalogue (#711); an unknown country banks by IBAN.
-create or replace function public.banking_scheme_of(p_country text)
+-- The banking scheme of a country on the business day [p_on], from the country catalogue (#711); an unknown country
+-- banks by IBAN.
+create or replace function public.banking_scheme_of(p_country text, p_on date)
 returns text
 language sql
 stable
@@ -27,11 +28,11 @@ as $fn$
   select coalesce((
     select t.value->>'banking_scheme' from public.tax_reference t
      where t.domain = 'country' and t.key = 'catalogue' and t.country = upper(coalesce(p_country, ''))
-       and t.valid_from <= current_date and (t.valid_to is null or t.valid_to > current_date)
+       and t.valid_from <= p_on and (t.valid_to is null or t.valid_to > p_on)
      order by t.valid_from desc limit 1), 'sepa');
 $fn$;
-revoke execute on function public.banking_scheme_of(text) from public, anon;
-grant execute on function public.banking_scheme_of(text) to authenticated;
+revoke execute on function public.banking_scheme_of(text, date) from public, anon;
+grant execute on function public.banking_scheme_of(text, date) to authenticated;
 
 -- The first problem of payment instructions [p] for a business banking by [p_scheme], or null. Empty fields are not
 -- problems: every field is optional.
@@ -132,7 +133,7 @@ begin
   select coalesce(jsonb_object_agg(e.key, e.value), '{}'::jsonb) into v_changed
     from jsonb_each(coalesce(new.payment_instructions, '{}'::jsonb)) e
    where e.value is distinct from v_old->e.key;
-  perform public.payment_details_refuse(v_changed, public.banking_scheme_of(new.country_code));
+  perform public.payment_details_refuse(v_changed, public.banking_scheme_of(new.country_code, public.workspace_today(new.id)));
   return new;
 end;
 $fn$;
@@ -174,7 +175,8 @@ $o$, $n$  v_new := v_now;
   perform public.payment_details_refuse(
     (select coalesce(jsonb_object_agg(e.key, e.value), '{}'::jsonb) from jsonb_each(p_args) e
       where e.key in ('iban', 'bic', 'bank_code', 'qr_iban') and jsonb_typeof(e.value) = 'string'),
-    public.banking_scheme_of((select w.country_code from public.workspaces w where w.id = p_workspace_id)));
+    public.banking_scheme_of((select w.country_code from public.workspaces w where w.id = p_workspace_id),
+      public.workspace_today(p_workspace_id)));
 $n$);
   if v_new is null then
     raise exception 'payment_instructions_plan: anchor not found';
@@ -221,6 +223,7 @@ end
 $patch$;
 
 -- What the assistant is answered: each payment detail refusal by its name.
+-- restates 0745
 create or replace function public.mcp_outcome_of(p_sqlstate text, p_message text)
  returns jsonb
  language sql

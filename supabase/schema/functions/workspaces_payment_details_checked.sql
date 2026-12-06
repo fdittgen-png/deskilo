@@ -13,7 +13,7 @@ begin
   select coalesce(jsonb_object_agg(e.key, e.value), '{}'::jsonb) into v_changed
     from jsonb_each(coalesce(new.payment_instructions, '{}'::jsonb)) e
    where e.value is distinct from v_old->e.key;
-  perform public.payment_details_refuse(v_changed, public.banking_scheme_of(new.country_code));
+  perform public.payment_details_refuse(v_changed, public.banking_scheme_of(new.country_code, public.workspace_today(new.id)));
   return new;
 end;
 $function$

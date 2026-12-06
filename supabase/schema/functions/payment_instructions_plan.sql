@@ -26,7 +26,8 @@ begin
   perform public.payment_details_refuse(
     (select coalesce(jsonb_object_agg(e.key, e.value), '{}'::jsonb) from jsonb_each(p_args) e
       where e.key in ('iban', 'bic', 'bank_code', 'qr_iban') and jsonb_typeof(e.value) = 'string'),
-    public.banking_scheme_of((select w.country_code from public.workspaces w where w.id = p_workspace_id)));
+    public.banking_scheme_of((select w.country_code from public.workspaces w where w.id = p_workspace_id),
+      public.workspace_today(p_workspace_id)));
   foreach k in array v_keys loop
     if not p_args ? k then continue; end if;
     if jsonb_typeof(p_args->k) <> 'string' then
