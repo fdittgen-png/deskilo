@@ -2178,7 +2178,7 @@ You want to leave a workspace and have your data erased.
 
 - It cancels your open bookings and blanks your messages in this space. Your profile is cleared when this is your last space; past bookings stay as the space's occupancy record.
 - Accounting records stay for the legal retention period, by identifier and not by name.
-- The row appears together with data export. It is greyed out for an owner, who must hand the workspace over first, under Co-ownership.
+- The row is always there, whether or not data export is on. **Erase** is offered only once the confirmation word is typed exactly; a wrong word sends nothing. If your workspace handles data requests itself, you are told to file a rights request instead. The row is greyed out for an owner, who must hand the workspace over first, under Co-ownership.
 
 **See also:** [Export my data](help:user.privacy.export)
 

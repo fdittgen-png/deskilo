@@ -2273,7 +2273,7 @@ Usted quiere dejar un espacio y que se borren sus datos.
 
 - Cancela sus reservas abiertas y deja en blanco sus mensajes en este espacio. Su perfil se borra cuando es su último espacio; las reservas pasadas se conservan como registro de ocupación del espacio.
 - Los registros contables se conservan durante el plazo legal de conservación, por identificador y no por nombre.
-- La fila aparece junto con la exportación de datos. Está atenuada para un propietario, que debe transmitir antes el espacio, en Copropiedad.
+- La fila está siempre, esté o no activada la exportación de datos. **Borrar** solo se ofrece cuando la palabra de confirmación está escrita exactamente; una palabra errónea no envía nada. Si su espacio gestiona él mismo las solicitudes de datos, se le indica que presente una solicitud de derechos. La fila está atenuada para un propietario, que debe transmitir antes el espacio, en Copropiedad.
 
 **Véase también:** [Exportar mis datos](#exportar-mis-datos)
 

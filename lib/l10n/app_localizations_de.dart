@@ -9927,6 +9927,15 @@ class AppLocalizationsDe extends AppLocalizations {
       'Der Fingerabdruck passt nicht zu diesem Gerät.';
 
   @override
+  String get devicesColBoard => 'Platine';
+
+  @override
+  String get devicesColContact => 'Letzter Kontakt';
+
+  @override
+  String get devicesColStatus => 'Zustand';
+
+  @override
   String get directoryApproximate => 'Ungefähre Lage der Adresse';
 
   @override
@@ -29442,6 +29451,9 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get privacyEraseOwner =>
       'Ein Eigentümer übergibt den Bereich zuerst (Mitglieder & Tarife → Miteigentum).';
+
+  @override
+  String get privacyErasePhraseLabel => 'Bestätigungswort';
 
   @override
   String privacyEraseTarget(String space) {

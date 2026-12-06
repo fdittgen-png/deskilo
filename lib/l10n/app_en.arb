@@ -13027,6 +13027,18 @@
   "@devicePairingWrongFingerprint": {
     "description": "#4454 Settings › Devices: the till boards stored, approved and removed, and the code that connects one"
   },
+  "devicesColBoard": "Board",
+  "@devicesColBoard": {
+    "description": "Column header of the till boards table on Settings › Devices: the board (its short id and model)."
+  },
+  "devicesColContact": "Last contact",
+  "@devicesColContact": {
+    "description": "Column header of the till boards table on Settings › Devices: when the server last heard from the board."
+  },
+  "devicesColStatus": "Status",
+  "@devicesColStatus": {
+    "description": "Column header of the till boards table on Settings › Devices: connected or waiting for approval."
+  },
   "directoryApproximate": "Approximate address location",
   "@directoryApproximate": {
     "description": "Shown as a text in directory map (directory)."
@@ -38312,6 +38324,10 @@
   "privacyEraseOwner": "An owner hands the workspace over first (Members & plans → Co-ownership).",
   "@privacyEraseOwner": {
     "description": "#719 - privacy & data"
+  },
+  "privacyErasePhraseLabel": "Confirmation word",
+  "@privacyErasePhraseLabel": {
+    "description": "#4661 privacy: the label of the field where the erase phrase is typed."
   },
   "privacyEraseTarget": "This erases your data in {space} only. Your other spaces and other installations keep their own records.",
   "@privacyEraseTarget": {
