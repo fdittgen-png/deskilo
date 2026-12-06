@@ -115,7 +115,7 @@ class _Sessions extends ConsumerWidget {
                 label: l10n.sessionBookingColumnDay,
                 flex: 3,
                 hideable: false,
-                sortKey: (s) => s.startsAt.toIso8601String(),
+                sortKey: (s) => s.startsAt,
                 cell: (_, s) => Text(format.shortDate(s.startsAt), key: ValueKey('session-day-${s.id}')),
               ),
               RecordColumn(

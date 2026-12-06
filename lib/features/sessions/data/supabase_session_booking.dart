@@ -22,13 +22,12 @@ class SupabaseSessionBooking implements SessionBookingPort {
 
   @override
   Future<List<BookableSession>> upcoming(String workspaceId, {required DateTime from, required DateTime to}) async {
+    // #4689 -- the room's name and the practitioner's id (1065); the practitioner's name is read through 1104
     final rows = await retryTransient(
       'sessions_upcoming',
       () => _client
           .from('sessions')
-          // #4689 -- the room's name and the practitioner's id (1065); the practitioner's name is read through 1104
-          .select('id, starts_at, ends_at, capacity, offered_price_minor, course_series_id, practitioner_id, services(name), '
-              'session_rooms(name)')
+          .select('id, starts_at, ends_at, capacity, offered_price_minor, course_series_id, practitioner_id, services(name), session_rooms(name)')
           .eq('workspace_id', workspaceId)
           .eq('state', 'scheduled')
           .gte('starts_at', from.toUtc().toIso8601String())
