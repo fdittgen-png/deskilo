@@ -905,6 +905,8 @@ Aprite l'avanzamento di una riga di un preventivo accettato con **Seguire questo
 
 Il preventivo, la fattura e i pagamenti restano esattamente come sono: il servizio mostra le fatture su cui è fatturato, quanto è stato pagato ed eventuali correzioni, ma seguire il lavoro non fattura, non incassa e non cambia nulla. Esiste un solo servizio per riga ordinata, comunque lo raggiungiate: dal preventivo o dalla fattura che l'ha fatturato.
 
+Un servizio impegnato direttamente si fattura dalla sua pagina. **Fatturarlo** apre una nuova fattura con il cliente e la riga del servizio già scritti: indica il prezzo, controllala e **Emettere la fattura**; la riga emessa viene collegata al servizio, che si riapre con la fattura sotto **Fatturato su**. Se l'hai fatturato in altro modo, **Collega una fattura** elenca le righe delle fatture emesse a quel cliente: scegli quella che l'ha fatturato. Una riga già collegata a un altro servizio, o quella di un altro cliente, viene rifiutata e nulla viene collegato.
+
 Se un passaggio viene rifiutato perché il servizio è cambiato nel frattempo, viene riletto e riprovate; se non è arrivata risposta, la stessa richiesta viene reinviata e il server la soddisfa una volta sola.
 <!-- anchor: user.money.stock -->
 ### Magazzino
