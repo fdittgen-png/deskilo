@@ -17,6 +17,7 @@ import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/counter_till.dart';
 import '../domain/till_drawer.dart' show TillDrawerTransport, TillReceiptOffer;
+import '../domain/till_layout.dart' show TillFunction;
 import '../domain/till_offline.dart';
 import 'till_card_panel.dart';
 import 'till_keypad_pad.dart';
@@ -315,21 +316,32 @@ class _Footer extends StatelessWidget {
           OutlinedButton(key: const ValueKey('till-discount-ask'), onPressed: onAskApproval, child: Text(l10n.tillDiscountApproveAsk)),
         ],
         const FormGap(),
-        FilledButton(
-          key: const ValueKey('till-pay'),
-          style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56)),
-          onPressed: draft == null || state.busy ? null : onPay,
-          child: Text(l10n.tillPayCash),
-        ),
-        if (onCard != null) ...[
-          const FormGap.small(),
-          OutlinedButton(
-            key: const ValueKey('till-pay-card'),
-            style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(56)),
-            onPressed: draft == null || state.busy ? null : onCard,
-            child: Text(l10n.counterSalePayCard),
+        // the till's layout may hold its own Take cash and Take card keys: then they are the one way to pay
+        ValueListenableBuilder<Set<TillFunction>>(
+          valueListenable: ProviderScope.containerOf(context).read(tillLaidKeysProvider),
+          builder: (context, laid, _) => Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (!laid.contains(TillFunction.payCash))
+                FilledButton(
+                  key: const ValueKey('till-pay'),
+                  style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56)),
+                  onPressed: draft == null || state.busy ? null : onPay,
+                  child: Text(l10n.tillPayCash),
+                ),
+              if (onCard != null && !laid.contains(TillFunction.payCard)) ...[
+                const FormGap.small(),
+                OutlinedButton(
+                  key: const ValueKey('till-pay-card'),
+                  style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(56)),
+                  onPressed: draft == null || state.busy ? null : onCard,
+                  child: Text(l10n.counterSalePayCard),
+                ),
+              ],
+            ],
           ),
-        ],
+        ),
       ],
     );
   }

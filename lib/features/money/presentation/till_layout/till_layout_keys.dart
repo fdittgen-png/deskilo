@@ -7,6 +7,7 @@
 // closes, and a newer one is offered ("Load the new layout") only while the basket is empty.
 import 'dart:async';
 
+import 'package:flutter/foundation.dart' show setEquals;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -102,7 +103,10 @@ class _TillKeysOrLayoutState extends ConsumerState<TillKeysOrLayout> {
   Widget build(BuildContext context) {
     final generated = TillKeys(key: const ValueKey('till-keys'), items: widget.items, onTap: (k) => widget.onTap(k, null));
     final till = widget.tillId;
-    if (till == null || !ref.watch(tillLayoutsOnProvider)) return _framed(generated);
+    if (till == null || !ref.watch(tillLayoutsOnProvider)) {
+      _announce(const {});
+      return _framed(generated);
+    }
     final read = ref.watch(tillPublishedLayoutProvider((workspaceId: widget.workspaceId, tillId: till)));
     final hold = ref.watch(tillLayoutHoldsProvider.select((m) => m[till] ?? const TillLayoutHold()));
     // the first layout this device meets is the one it shows, once it is read
@@ -113,6 +117,7 @@ class _TillKeysOrLayoutState extends ConsumerState<TillKeysOrLayout> {
     }
     final shown = tillLayoutShown(hold, read.value, saleOpen: _saleOpen);
     final laid = _laidOf(shown.layout);
+    _announce(laid == null ? const {} : _keysOnEveryPage(laid.layout, MediaQuery.sizeOf(context)));
     return _framed(
       laid ?? generated,
       scanInside: laid != null && _hasScanCell(laid.layout),
@@ -141,6 +146,18 @@ class _TillKeysOrLayoutState extends ConsumerState<TillKeysOrLayout> {
       children: [?scan, ?banner, Expanded(child: keys)],
     );
   }
+
+  /// Tells the basket which function keys the layout shows (none for the generated keys), after this frame.
+  void _announce(Set<TillFunction> keys) {
+    final laid = ref.read(tillLaidKeysProvider);
+    if (setEquals(laid.value, keys)) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) => laid.value = keys);
+  }
+
+  /// The function keys each page of [layout] shows on a window of [window].
+  static Set<TillFunction> _keysOnEveryPage(TillLayout layout, Size window) => layout.pages
+      .map((p) => {for (final c in tillWindowGrid(p.grids, width: window.width, height: window.height).cells) ?c.function})
+      .reduce((a, b) => a.intersection(b));
 
   static bool _hasScanCell(TillLayout layout) =>
       layout.pages.any((p) => p.grids.values.any((g) => g.cells.any((c) => c.kind == TillWidgetKind.scanField)));
