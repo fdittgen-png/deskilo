@@ -397,7 +397,7 @@ void main() {
     // Default: the workspace default rate prices the bands (band-3 fee
     // 250.00 gross → 41.67 VAT at 20 %).
     expect(find.textContaining('(the workspace default'), findsOneWidget);
-    expect(find.textContaining('incl. VAT 41.67'), findsOneWidget);
+    expect(find.textContaining('incl. VAT €41.67'), findsOneWidget);
 
     await tester.tap(find.byKey(const ValueKey('billing-tariff-vat')));
     await tester.pumpAndSettle();
@@ -411,8 +411,8 @@ void main() {
     await _settle(tester);
     expect(workspace.workspaces[0].subscriptionVatRateId, 'vat-2');
     expect(find.textContaining('(the tariff rate)'), findsOneWidget);
-    expect(find.textContaining('incl. VAT 22.73'), findsOneWidget);
-    expect(find.textContaining('incl. VAT 41.67'), findsNothing);
+    expect(find.textContaining('incl. VAT €22.73'), findsOneWidget);
+    expect(find.textContaining('incl. VAT €41.67'), findsNothing);
   });
 
 
