@@ -93,6 +93,14 @@ typedef enum {
     S_ST_TAG_NONE,
     S_ST_TAG_STALE,
     S_ST_TAG_TILL,
+    S_SEAT_FREE,
+    S_SEAT_TAKEN,
+    S_SEAT_RANGE,
+    S_SEAT_NEXT,
+    S_SEAT_NO_NEXT,
+    S_SEAT_SCAN,
+    S_ST_SEAT_NONE,
+    S_ST_SEAT_OTHER,
     S__COUNT
 } str_id_t;
 

@@ -12733,6 +12733,10 @@
   "@devicePairingPendingRefused": {
     "description": "#4455 Settings › Devices: a till board that keeps a payment it has not settled"
   },
+  "devicePairingPlaceRefused": "This place is not on this business’s plan.",
+  "@devicePairingPlaceRefused": {
+    "description": "#4473 Settings › Devices: a board is the seat display of one place"
+  },
   "devicePairingPreview": "Preview on the board",
   "@devicePairingPreview": {
     "description": "#4455 Settings › Devices: the preview of what a till board draws of its till's published layout"
@@ -12806,9 +12810,21 @@
   "@devicePairingPurposeItemRequired": {
     "description": "#4472 Settings › Devices: a board is a till or the price tag of one item"
   },
+  "devicePairingPurposePlace": "Place shown",
+  "@devicePairingPurposePlace": {
+    "description": "#4473 Settings › Devices: a board is the seat display of one place"
+  },
+  "devicePairingPurposePlaceRequired": "Choose the place the display shows",
+  "@devicePairingPurposePlaceRequired": {
+    "description": "#4473 Settings › Devices: a board is the seat display of one place"
+  },
   "devicePairingPurposePriceTag": "Price tag",
   "@devicePairingPurposePriceTag": {
     "description": "#4472 Settings › Devices: a board is a till or the price tag of one item"
+  },
+  "devicePairingPurposeSeat": "Seat display",
+  "@devicePairingPurposeSeat": {
+    "description": "#4473 Settings › Devices: a board is the seat display of one place"
   },
   "devicePairingRefusedAlphabet": "A board's code never holds 0, O, 1, I or L, nor other signs: check the character on the board.",
   "@devicePairingRefusedAlphabet": {
@@ -12856,6 +12872,19 @@
   "devicePairingScanToConnect": "To connect this board, scan its QR code.",
   "@devicePairingScanToConnect": {
     "description": "#4454 Settings › Devices: the till boards stored, approved and removed, and the code that connects one"
+  },
+  "devicePairingSeatNoPlace": "Seat display: no place chosen",
+  "@devicePairingSeatNoPlace": {
+    "description": "#4473 Settings › Devices: a board is the seat display of one place"
+  },
+  "devicePairingSeatOf": "Seat display: {place}",
+  "@devicePairingSeatOf": {
+    "description": "#4473 Settings › Devices: a board is the seat display of one place",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
   },
   "devicePairingStatusPaired": "Connected",
   "@devicePairingStatusPaired": {

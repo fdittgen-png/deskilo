@@ -2,6 +2,7 @@
 //
 // #4472 -- what a till board is for, chosen by the owner on Settings › Devices: a till, or the price tag of one item
 // the business sells. The item is picked from the business's sellable items; the server checks it is one of them.
+// #4473 -- or the seat display of one place on the business's plan.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -12,9 +13,14 @@ import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../providers/money_providers.dart' show servicesProvider;
+import '../../providers/till_providers.dart' show tillBoardPlacesProvider;
 import 'till_board_list.dart' show tillBoardFailureText;
 
 const _itemField = 'item';
+const _placeField = 'place';
+
+/// What the owner chose for a board: its purpose, and the item of a price tag or the place of a seat display.
+typedef TillBoardChoice = ({TillBoardPurpose purpose, String? itemId, TillBoardPlace? place});
 
 /// The line a board's card shows for its purpose: nothing for a till, the item for a price tag.
 String? tillBoardPurposeLine(BuildContext context, TillBoard board) => switch (board.purpose) {
@@ -23,30 +29,42 @@ String? tillBoardPurposeLine(BuildContext context, TillBoard board) => switch (b
     final String name => context.l10n.devicePairingPriceTagOf(name),
     null => context.l10n.devicePairingPriceTagNoItem,
   },
+  TillBoardPurpose.seatDisplay => switch (board.place) {
+    final TillBoardPlace p => context.l10n.devicePairingSeatOf(p.label),
+    null => context.l10n.devicePairingSeatNoPlace,
+  },
 };
 
-/// Opens the purpose of [board]; [save] sends the choice (the item only for a price tag) and throws the server's
+/// Opens the purpose of [board]; [save] sends the choice (the item only for a price tag, the place only for a seat
+/// display) and throws the server's
 /// refusal. True when it was saved.
 Future<bool> showTillBoardPurposeSheet(
   BuildContext context, {
   required TillBoard board,
-  required Future<void> Function(TillBoardPurpose purpose, String? itemId) save,
+  required Future<void> Function(TillBoardChoice choice) save,
 }) {
   final l10n = context.l10n;
   var purpose = board.purpose;
   String? item = board.tagItemId;
+  TillBoardPlace? place = board.place;
   return showAppFormSheet(
     context,
     AppFormSheet(
       title: l10n.devicePairingPurpose,
       submitLabel: MaterialLocalizations.of(context).saveButtonLabel,
       submitKey: const ValueKey('device-board-purpose-save'),
-      validate: () => purpose == TillBoardPurpose.priceTag && item == null
-          ? {_itemField: l10n.devicePairingPurposeItemRequired}
-          : const {},
+      validate: () => switch (purpose) {
+        TillBoardPurpose.priceTag when item == null => {_itemField: l10n.devicePairingPurposeItemRequired},
+        TillBoardPurpose.seatDisplay when place == null => {_placeField: l10n.devicePairingPurposePlaceRequired},
+        _ => const {},
+      },
       onSubmit: () async {
         try {
-          await save(purpose, purpose == TillBoardPurpose.priceTag ? item : null);
+          await save((
+            purpose: purpose,
+            itemId: purpose == TillBoardPurpose.priceTag ? item : null,
+            place: purpose == TillBoardPurpose.seatDisplay ? place : null,
+          ));
           return null;
         } on Object catch (e, st) {
           TraceLogger.instance.log(TraceLevel.info, 'till', 'a board purpose not saved', error: e, stackTrace: st);
@@ -67,6 +85,11 @@ Future<bool> showTillBoardPurposeSheet(
               label: l10n.devicePairingPurposePriceTag,
               key: const ValueKey('device-board-purpose-tag'),
             ),
+            AppChoice(
+              value: TillBoardPurpose.seatDisplay,
+              label: l10n.devicePairingPurposeSeat,
+              key: const ValueKey('device-board-purpose-seat'),
+            ),
           ],
           selected: purpose,
           onSelected: (v) {
@@ -81,6 +104,17 @@ Future<bool> showTillBoardPurposeSheet(
             value: item,
             onChanged: (v) {
               item = v;
+              refresh();
+            },
+          ),
+        ],
+        if (purpose == TillBoardPurpose.seatDisplay) ...[
+          const FormGap(),
+          _PlacePicker(
+            key: const ValueKey('device-board-purpose-places'),
+            value: place,
+            onChanged: (v) {
+              place = v;
               refresh();
             },
           ),
@@ -111,6 +145,30 @@ class _ItemPicker extends ConsumerWidget {
       error: FormErrorsScope.maybeOf(context)?.errors[_itemField],
       onChanged: (v) {
         FormErrorsScope.maybeOf(context)?.onEdit(_itemField);
+        onChanged(v);
+      },
+    );
+  }
+}
+
+/// #4473 -- the places on the business's plan, by their path; a chosen place no longer on it is not offered.
+class _PlacePicker extends ConsumerWidget {
+  const _PlacePicker({super.key, required this.value, required this.onChanged});
+
+  final TillBoardPlace? value;
+  final ValueChanged<TillBoardPlace?> onChanged;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final places = [...?ref.watch(tillBoardPlacesProvider).value];
+    return AppDropdownField<TillBoardPlace>(
+      key: const ValueKey('device-board-purpose-place'),
+      label: context.l10n.devicePairingPurposePlace,
+      value: places.contains(value) ? value : null,
+      items: [for (final p in places) (p, p.label)],
+      error: FormErrorsScope.maybeOf(context)?.errors[_placeField],
+      onChanged: (v) {
+        FormErrorsScope.maybeOf(context)?.onEdit(_placeField);
         onChanged(v);
       },
     );

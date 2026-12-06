@@ -15161,6 +15161,12 @@ abstract class AppLocalizations {
   /// **'This board keeps a payment not settled: it is connected to another till once that payment is settled.'**
   String get devicePairingPendingRefused;
 
+  /// #4473 Settings › Devices: a board is the seat display of one place
+  ///
+  /// In en, this message translates to:
+  /// **'This place is not on this business’s plan.'**
+  String get devicePairingPlaceRefused;
+
   /// #4455 Settings › Devices: the preview of what a till board draws of its till's published layout
   ///
   /// In en, this message translates to:
@@ -15233,11 +15239,29 @@ abstract class AppLocalizations {
   /// **'Choose the item the tag shows'**
   String get devicePairingPurposeItemRequired;
 
+  /// #4473 Settings › Devices: a board is the seat display of one place
+  ///
+  /// In en, this message translates to:
+  /// **'Place shown'**
+  String get devicePairingPurposePlace;
+
+  /// #4473 Settings › Devices: a board is the seat display of one place
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the place the display shows'**
+  String get devicePairingPurposePlaceRequired;
+
   /// #4472 Settings › Devices: a board is a till or the price tag of one item
   ///
   /// In en, this message translates to:
   /// **'Price tag'**
   String get devicePairingPurposePriceTag;
+
+  /// #4473 Settings › Devices: a board is the seat display of one place
+  ///
+  /// In en, this message translates to:
+  /// **'Seat display'**
+  String get devicePairingPurposeSeat;
 
   /// #4466 Settings › Devices: connecting a till board by its QR code or its typed code
   ///
@@ -15296,6 +15320,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'To connect this board, scan its QR code.'**
   String get devicePairingScanToConnect;
+
+  /// #4473 Settings › Devices: a board is the seat display of one place
+  ///
+  /// In en, this message translates to:
+  /// **'Seat display: no place chosen'**
+  String get devicePairingSeatNoPlace;
+
+  /// #4473 Settings › Devices: a board is the seat display of one place
+  ///
+  /// In en, this message translates to:
+  /// **'Seat display: {place}'**
+  String devicePairingSeatOf(String place);
 
   /// #4454 Settings › Devices: the till boards stored, approved and removed, and the code that connects one
   ///

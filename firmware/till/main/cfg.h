@@ -8,7 +8,7 @@
 #include "esp_err.h"
 
 typedef struct {
-    char role[8];        // "till" (picks products), "roll" (shows the receipt roll) or "tag" (#4472: one item's price)
+    char role[8];        // "till" (picks products), "roll" (shows the receipt roll) "tag" (#4472: one item's price) or "seat" (#4473)
     char ssid[33];
     char wifi_pass[65];
     char url[96];        // https://<ref>.supabase.co

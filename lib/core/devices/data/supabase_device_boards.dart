@@ -40,6 +40,7 @@ class SupabaseTillBoards implements TillBoardPort {
       'used' => TillBoardRefusal.used,
       'pending_payment' => TillBoardRefusal.pending,
       'item' || 'purpose' => TillBoardRefusal.item, // #4472
+      'place' => TillBoardRefusal.place, // #4473
       _ => TillBoardRefusal.proof,
     },
     _ => null,
@@ -106,6 +107,10 @@ class SupabaseTillBoards implements TillBoardPort {
       purpose: TillBoardPurpose.of(r.stringOrNull('purpose')),
       tagItemId: r.stringOrNull('tag_item_id'),
       tagItemName: r.stringOrNull('tag_item_name'),
+      place: switch ((r.stringOrNull('place_kind'), r.stringOrNull('place_id'))) {
+        (final String kind, final String id) => TillBoardPlace(kind: kind, id: id, label: r.stringOr('place_name')),
+        _ => null,
+      },
     );
   }
 
@@ -113,6 +118,12 @@ class SupabaseTillBoards implements TillBoardPort {
   @override
   Future<bool> setPurpose(String boardId, TillBoardPurpose purpose, {String? itemId}) async =>
       await _call('till_terminal_purpose_set_v1', {'p_terminal_id': boardId, 'p_purpose': purpose.wire, 'p_item_id': itemId}) ==
+      true;
+
+  /// #4473 -- till_terminal_place_set_v1 (migration 1094).
+  @override
+  Future<bool> setPlace(String boardId, TillBoardPlace place) async =>
+      await _call('till_terminal_place_set_v1', {'p_terminal_id': boardId, 'p_place_kind': place.kind, 'p_place_id': place.id}) ==
       true;
 
   @override
