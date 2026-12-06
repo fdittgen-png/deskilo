@@ -49,6 +49,24 @@ class SupabaseBillingCustomerRepository implements BillingCustomerRepository {
   }
 
   @override
+  Future<void> archive(
+    String workspaceId,
+    String subjectId, {
+    required bool archived,
+    required int expectedRevision,
+  }) => _asRefusal(
+    () => _client.rpc<Object?>(
+      'billing_customer_archive_v1',
+      params: {
+        'p_workspace': workspaceId,
+        'p_subject': subjectId,
+        'p_archived': archived,
+        'p_expected_revision': expectedRevision,
+      },
+    ),
+  );
+
+  @override
   Future<BillingParty> save(
     String workspaceId,
     String subjectId,

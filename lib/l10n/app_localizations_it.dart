@@ -5494,6 +5494,21 @@ class AppLocalizationsIt extends AppLocalizations {
       'Le fasce devono crescere e terminare al 100%.';
 
   @override
+  String get billingCustomerArchive => 'Archivia';
+
+  @override
+  String billingCustomerArchiveAsk(String name) {
+    return 'Archiviare $name? Non viene più proposto per un nuovo preventivo, servizio o fattura; i documenti già fatti continuano a nominarlo.';
+  }
+
+  @override
+  String get billingCustomerArchivedMark => 'Archiviato';
+
+  @override
+  String get billingCustomerArchivedNote =>
+      'Archiviato: non proposto per nulla di nuovo.';
+
+  @override
   String get billingCustomerBusiness => 'Azienda';
 
   @override
@@ -5592,6 +5607,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get billingCustomerManage => 'Gestire';
 
   @override
+  String get billingCustomerMemberMark => 'Membro';
+
+  @override
   String get billingCustomerNameNeeded => 'Inserire un\'azienda o un nome.';
 
   @override
@@ -5616,6 +5634,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get billingCustomerStreet => 'Via e numero';
 
   @override
+  String get billingCustomerUnarchive => 'Ripristina';
+
+  @override
   String get billingCustomerUnstated => 'Non indicato';
 
   @override
@@ -5631,6 +5652,9 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get billingCustomersEmpty =>
       'Nessun cliente fatturato per ora. Si aggiunga il primo per fatturargli senza chiedergli di creare un account.';
+
+  @override
+  String get billingCustomersEmptyReader => 'Nessun cliente fatturato per ora.';
 
   @override
   String get billingCustomersNoAccount =>

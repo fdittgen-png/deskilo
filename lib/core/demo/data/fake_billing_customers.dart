@@ -112,9 +112,37 @@ class FakeBillingCustomerRepository implements BillingCustomerRepository {
       revision: current.revision + 1,
       draft: _normalised(draft),
       capacity: capacity ?? current.capacity,
+      archived: current.archived,
     );
     rows[at] = saved;
     return saved;
+  }
+
+  /// #4642 -- a billing customer archived or taken back over the revision read (1102); a member's own identity is
+  /// answered as an unknown customer.
+  @override
+  Future<void> archive(
+    String workspaceId,
+    String subjectId, {
+    required bool archived,
+    required int expectedRevision,
+  }) async {
+    calls.add('archive');
+    _check();
+    if (!mayManage()) _refuse(BillingCustomerRefusalKind.notAllowed);
+    final rows = of(workspaceId);
+    final at = rows.indexWhere((p) => p.subjectId == subjectId && p.isCustomerOnly);
+    if (at < 0) _refuse(BillingCustomerRefusalKind.unknownCustomer);
+    final current = rows[at];
+    if (current.revision != expectedRevision) _refuse(BillingCustomerRefusalKind.stale);
+    rows[at] = BillingParty(
+      subjectId: current.subjectId,
+      revision: current.revision + 1,
+      draft: current.draft,
+      status: current.status,
+      capacity: current.capacity,
+      archived: archived,
+    );
   }
 
   static BillingPartyDraft _normalised(BillingPartyDraft d) {
