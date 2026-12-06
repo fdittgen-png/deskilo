@@ -100,7 +100,7 @@ class _State extends ConsumerState<ServiceFulfilmentScreen> {
   /// #4636 -- links the invoice line the person picks; the server decides, and a lost answer is simply asked again (the
   /// same link twice is the one link).
   Future<void> _link(String workspaceId, ServiceFulfilment e) async {
-    final line = await showDialog<LinkableLine>(context: context, builder: (_) => EngagementLinkDialog(engagement: e));
+    final line = await chooseLinkedLine(context, e);
     if (line == null || !mounted) return;
     final l10n = context.l10n;
     setState(() {

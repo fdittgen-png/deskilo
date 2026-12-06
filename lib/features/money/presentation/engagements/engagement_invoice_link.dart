@@ -8,6 +8,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/async_read_body.dart' show ReadFailureBanner;
 import '../../domain/service_fulfilment.dart';
 import '../../providers/money_providers.dart' show invoicesProvider;
@@ -32,7 +34,15 @@ List<LinkableLine> linkableLines(List<Invoice> invoices, ServiceFulfilment engag
   ];
 }
 
-/// Asks which invoice line billed [engagement]; null when the question is left.
+/// Asks which invoice line billed [engagement] -- a sheet on a phone, a side panel beside the engagement on the desk;
+/// null when the question is left.
+Future<LinkableLine?> chooseLinkedLine(BuildContext context, ServiceFulfilment engagement) => showTask<LinkableLine>(
+  context,
+  size: TaskSize.standard,
+  builder: (_) => EngagementLinkDialog(engagement: engagement),
+);
+
+/// The lines [chooseLinkedLine] offers.
 class EngagementLinkDialog extends ConsumerWidget {
   const EngagementLinkDialog({super.key, required this.engagement});
 
@@ -42,11 +52,19 @@ class EngagementLinkDialog extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final read = ref.watch(invoicesProvider);
-    return AlertDialog(
-      title: Text(l10n.engagementLinkInvoice),
-      content: SizedBox(
-        width: 400,
-        child: switch (read) {
+    return Padding(
+      padding: const EdgeInsets.all(AppSpacing.md),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Expanded(child: Text(l10n.engagementLinkInvoice, style: Theme.of(context).textTheme.titleLarge)),
+              CloseButton(key: const ValueKey('engagement-link-dismiss'), onPressed: () => Navigator.of(context).pop()),
+            ],
+          ),
+          Flexible(child: switch (read) {
           AsyncData(:final value) => switch (linkableLines(value, engagement)) {
             final lines when lines.isEmpty => Text(l10n.engagementLinkNone, key: const ValueKey('engagement-link-none')),
             final lines => ListView(
@@ -70,15 +88,9 @@ class EngagementLinkDialog extends ConsumerWidget {
             onRetry: () => ref.invalidate(invoicesProvider),
           ),
           _ => const Center(heightFactor: 2, child: CircularProgressIndicator()),
-        },
+          }),
+        ],
       ),
-      actions: [
-        TextButton(
-          key: const ValueKey('engagement-link-dismiss'),
-          onPressed: () => Navigator.of(context).pop(),
-          child: Text(l10n.commonCancel),
-        ),
-      ],
     );
   }
 }
