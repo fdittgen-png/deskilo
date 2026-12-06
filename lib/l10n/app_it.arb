@@ -4276,6 +4276,14 @@
   "captureWebNotice": "Il suo browser non può impedire gli screenshot di questa conversazione.",
   "carnetAdd": "Aggiungi carnet",
   "carnetBalance": "{count, plural, =0{Nessuna mezza giornata rimasta} one{1 mezza giornata rimasta} other{{count} mezze giornate rimaste}}",
+  "carnetEdit": "Correggere il carnet",
+  "@carnetEdit": {
+    "description": "Title of the sheet, and the tooltip of the button, that corrects a carnet."
+  },
+  "carnetEditNote": "Un carnet già venduto mantiene le mezze giornate e il prezzo a cui è stato venduto.",
+  "@carnetEditNote": {
+    "description": "Note at the top of the carnet correction sheet: past sales keep what they were sold with."
+  },
   "carnetHalfDays": "Mezze giornate",
   "carnetHalfDaysRange": "Da 1 a 500 mezze giornate.",
   "@carnetHalfDaysRange": {
