@@ -29453,6 +29453,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'Ein Eigentümer übergibt den Bereich zuerst (Mitglieder & Tarife → Miteigentum).';
 
   @override
+  String get privacyErasePhraseLabel => 'Bestätigungswort';
+
+  @override
   String privacyEraseTarget(String space) {
     return 'Dies löscht Ihre Daten nur in $space. Ihre anderen Bereiche und andere Installationen behalten ihre eigenen Daten.';
   }

@@ -29154,6 +29154,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'An owner hands the workspace over first (Members & plans → Co-ownership).';
 
   @override
+  String get privacyErasePhraseLabel => 'Confirmation word';
+
+  @override
   String privacyEraseTarget(String space) {
     return 'This erases your data in $space only. Your other spaces and other installations keep their own records.';
   }

@@ -46472,6 +46472,12 @@ abstract class AppLocalizations {
   /// **'An owner hands the workspace over first (Members & plans → Co-ownership).'**
   String get privacyEraseOwner;
 
+  /// #4661 privacy: the label of the field where the erase phrase is typed.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmation word'**
+  String get privacyErasePhraseLabel;
+
   /// #2558 account rights: exact target and retention honesty
   ///
   /// In en, this message translates to:

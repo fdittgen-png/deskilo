@@ -38325,6 +38325,10 @@
   "@privacyEraseOwner": {
     "description": "#719 - privacy & data"
   },
+  "privacyErasePhraseLabel": "Confirmation word",
+  "@privacyErasePhraseLabel": {
+    "description": "#4661 privacy: the label of the field where the erase phrase is typed."
+  },
   "privacyEraseTarget": "This erases your data in {space} only. Your other spaces and other installations keep their own records.",
   "@privacyEraseTarget": {
     "description": "#2558 account rights: exact target and retention honesty",
