@@ -312,10 +312,20 @@ void main() {
       WidgetTester tester, {
       String regime = 'vat_registered',
       List<VatDeclaration> declarations = const [],
+      bool owner = true,
     }) async {
       final workspace = FakeWorkspaceRepository.withWorkspace();
       workspace.workspaces[0] =
           workspace.workspaces[0].copyWith(vatRegime: regime);
+      if (!owner) {
+        // #4655 -- a member who reads the finances, and is not the owner.
+        final matrix = workspace.workspaces[0].rolePermissions;
+        workspace.workspaces[0] = workspace.workspaces[0].copyWith(rolePermissions: {
+          ...matrix,
+          'member': [...matrix['member'] as List, 'viewFinances'],
+        });
+        workspace.myMember = workspace.myMember.copyWith(isOwner: false, isAdmin: false);
+      }
       final money = DemoMoney()
         // The e-invoicing channel is configured: it still transmits no
         // VAT return (#2357).
@@ -359,6 +369,14 @@ void main() {
       expect(declaration.invoiceCount, 1);
       expect(
           find.byKey(ValueKey('vat-decl-${declaration.id}')), findsOneWidget);
+    });
+
+    // #4655 -- the server lets a finance reader read the declarations; only the owner prepares and files them.
+    testWidgets('a finance reader reads the declarations; preparing says it is the owner\'s', (tester) async {
+      await pump(tester, owner: false);
+      expect(find.byKey(const ValueKey('vat-decl-period')), findsOneWidget, reason: 'the page opens for them');
+      expect(find.byKey(const ValueKey('vat-decl-generate')), findsNothing);
+      expect(find.byKey(const ValueKey('vat-decl-owner-files')), findsOneWidget, reason: 'the withheld action says why');
     });
 
     // #1076 — the settlement is not a sale; its sources are. On the cash

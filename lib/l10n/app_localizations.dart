@@ -57315,6 +57315,12 @@ abstract class AppLocalizations {
   /// **'Change'**
   String get settingEdit;
 
+  /// #4655 settings: a setting the person may not change says which right changes it.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed by whoever holds the right: {right}'**
+  String settingEditWithheld(String right);
+
   /// #2484 settings: Security floor.
   ///
   /// In en, this message translates to:
@@ -77653,6 +77659,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Net base {amount}'**
   String vatDeclNetAmount(String amount);
+
+  /// #4655 VAT declarations: a reader who may not prepare or file is told who does.
+  ///
+  /// In en, this message translates to:
+  /// **'Declarations are prepared and filed by the owner; you can read them and export their files.'**
+  String get vatDeclOwnerFiles;
 
   /// #2357 input VAT: vatDeclPayable
   ///

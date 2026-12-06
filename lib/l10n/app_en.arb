@@ -46962,6 +46962,15 @@
   "@settingEdit": {
     "description": "#2484 settings: Edit button."
   },
+  "settingEditWithheld": "Changed by whoever holds the right: {right}",
+  "@settingEditWithheld": {
+    "description": "#4655 settings: a setting the person may not change says which right changes it.",
+    "placeholders": {
+      "right": {
+        "type": "String"
+      }
+    }
+  },
   "settingFloorNote": "Security floor: never below {floor} {unit}.",
   "@settingFloorNote": {
     "description": "#2484 settings: Security floor.",
@@ -63070,6 +63079,10 @@
         "type": "String"
       }
     }
+  },
+  "vatDeclOwnerFiles": "Declarations are prepared and filed by the owner; you can read them and export their files.",
+  "@vatDeclOwnerFiles": {
+    "description": "#4655 VAT declarations: a reader who may not prepare or file is told who does."
   },
   "vatDeclPayable": "VAT payable",
   "@vatDeclPayable": {

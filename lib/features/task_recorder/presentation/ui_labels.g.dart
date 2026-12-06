@@ -11045,6 +11045,7 @@ Map<String, _Getter> _part22() => {
   'vatDeclFilingFiscalCode': (l) => l.vatDeclFilingFiscalCode,
   'vatDeclFilingUnmappedBox': (l) => l.vatDeclFilingUnmappedBox,
   'vatDeclGstQstCsv': (l) => l.vatDeclGstQstCsv,
+  'vatDeclOwnerFiles': (l) => l.vatDeclOwnerFiles,
   'vatFilingProfileNewTitle': (l) => l.vatFilingProfileNewTitle,
   'vatFilingProfileSaveFailed': (l) => l.vatFilingProfileSaveFailed,
   'vatGroupStandard': (l) => l.vatGroupStandard,

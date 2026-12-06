@@ -180,7 +180,9 @@ class WorkspaceParameterTiles {
   /// Payments and billing: methods, legal identity, reports and the billing tools.
   Widget _payments(AppLocalizations l10n) =>
                   WorkspaceFormGroup(id: 'payments', title: l10n.workspacePaymentsBillingTitle, icon: Icons.account_balance_wallet_outlined, children: [
-                  if (ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.moneyTab))
+                  // #4655 — the route's gate: who manages the integrations (the owner holds every right).
+                  if (ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.moneyTab) &&
+                      ref.watch(myPermissionsProvider).contains(WorkspacePermission.manageIntegrations))
                   HelpRow(
                     key: const Key('workspaceSettingsPaymentMethods'),
                     contentPadding: EdgeInsets.zero,
@@ -193,7 +195,8 @@ class WorkspaceParameterTiles {
                   ),
                   // 0069 — the legal identity the e-invoice needs lives
                   // on its own screen: the regime decides which fields
-                  // even apply.
+                  // even apply. #4655 — the owner's, as its route and the server ask.
+                  if (ref.watch(myMemberProvider).value?.actsAsOwner ?? false)
                   HelpRow(
                     key: const Key('workspaceSettingsLegalIdentity'),
                     contentPadding: EdgeInsets.zero,

@@ -371,5 +371,6 @@
   "vatDeclDisclaimerWithBasis": "{basis} Générée à partir des factures émises de la période. Vérifiez avec votre comptabilité avant de déclarer — aide à la déclaration, pas un conseil fiscal.",
   "vatDeclNetAmount": "Base HT {amount}",
   "vatDeclVatAmount": "TVA {amount}",
-  "vatDeclTotalsLine": "Totaux : {net} · TVA {vat} · {count, plural, one{{count} facture} other{{count} factures}}"
+  "vatDeclTotalsLine": "Totaux : {net} · TVA {vat} · {count, plural, one{{count} facture} other{{count} factures}}",
+  "vatDeclOwnerFiles": "Les déclarations sont préparées et déposées par le propriétaire ; vous pouvez les lire et en exporter les fichiers."
 }

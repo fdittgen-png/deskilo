@@ -36417,6 +36417,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingEdit => 'Modifier';
 
   @override
+  String settingEditWithheld(String right) {
+    return 'Modifié par qui détient le droit : $right';
+  }
+
+  @override
   String settingFloorNote(String floor, String unit) {
     return 'Plancher de sécurité : jamais en dessous de $floor $unit.';
   }
@@ -49152,6 +49157,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String vatDeclNetAmount(String amount) {
     return 'Base HT $amount';
   }
+
+  @override
+  String get vatDeclOwnerFiles =>
+      'Les déclarations sont préparées et déposées par le propriétaire ; vous pouvez les lire et en exporter les fichiers.';
 
   @override
   String get vatDeclPayable => 'TVA à payer';
