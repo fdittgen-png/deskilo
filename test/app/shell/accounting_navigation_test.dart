@@ -243,6 +243,7 @@ void main() {
               context: context,
               features: _accountingFeatures,
               permissions: WorkspacePermission.values.toSet(),
+              actsAsOwner: true, // #4655 -- the legal identity door is the owner's
               accountMenu: false,
               permanent: true,
               visibleBranches: const [],
