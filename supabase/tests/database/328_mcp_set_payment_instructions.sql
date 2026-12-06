@@ -192,9 +192,9 @@ select is(current_setting('t.before')::jsonb,
 select is(pg_temp.target('00000000-0000-4000-8000-0000003137e1'),
   '{"kind": "payment_instructions", "changes": [{"field": "iban", "from": "FR76 3000 6000 0112 3456 7890 189", "to": "DE89 3704 0044 0532 0130 00"}, {"field": "bic", "from": "AGRIFRPP", "to": "COBADEFF"}]}'::jsonb,
   'the app is shown the account as it is and as it would become, each field from and to');
-select is(pg_temp.got('t.r2'), 'validation_error:invalid_arguments', 'an IBAN with a wrong checksum is refused');
-select is(pg_temp.got('t.r3'), 'validation_error:invalid_arguments', 'an IBAN that is not one is refused');
-select is(pg_temp.got('t.r4'), 'validation_error:invalid_arguments', 'a BIC of six letters is refused');
+select is(pg_temp.got('t.r2'), 'validation_error:iban_check_digits', 'an IBAN with a wrong checksum is refused by its name (#4647)');
+select is(pg_temp.got('t.r3'), 'validation_error:iban_shape', 'an IBAN that is not one is refused by its name');
+select is(pg_temp.got('t.r4'), 'validation_error:bic_shape', 'a BIC of six letters is refused by its name');
 select is(pg_temp.got('t.r5'), 'validation_error:invalid_arguments', 'a QR-IBAN that is not a Swiss one is refused');
 select is(pg_temp.got('t.r6'), 'validation_error:invalid_arguments', 'a Swiss IBAN outside the QR-IBAN range is refused');
 select is(pg_temp.got('t.r7'), 'validation_error:invalid_arguments', 'a value equal to the stored one changes nothing and is refused');
