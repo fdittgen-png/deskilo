@@ -95,6 +95,8 @@ Future<_Menu> _menu(
   Set<WorkspaceFeature>? features,
   Set<WorkspacePermission>? permissions,
   required bool desk,
+  // #4655 -- who holds every right is the owner here: the legal identity is the owner's
+  bool? owner,
 }) async {
   late _Menu menu;
   await pumpApp(
@@ -107,6 +109,7 @@ Future<_Menu> _menu(
           context: context,
           features: features ?? _everyFeature,
           permissions: permissions ?? _everyRight,
+          actsAsOwner: owner ?? permissions == null,
           accountMenu: false,
           permanent: desk,
           visibleBranches: const [],
@@ -327,12 +330,12 @@ void main() {
             'who manages billing: no report in cash and accounting',
             {WorkspacePermission.manageBilling},
             'finance',
-            // The bank statements: this table is given their sheet for everyone.
+            // The bank statements: this table is given their sheet for everyone. #4655 -- the VAT declarations are
+            // the owner's and the finance readers', not billing's.
             {
               'finance-operations': [
                 'bank-statements',
                 'accounting',
-                'vat-declarations',
               ],
               'finance-setup': ['vat'],
             },

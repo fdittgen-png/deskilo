@@ -79,6 +79,7 @@ class DrawerEntries {
     this.setupOpen = false,
     this.openToPay,
     this.openBankStatements,
+    this.actsAsOwner = false,
   });
 
   final BuildContext context;
@@ -106,6 +107,10 @@ class DrawerEntries {
   /// #3926 — opens the bank statements; null when the person may not read
   /// them or the bank import is off.
   final VoidCallback? openBankStatements;
+
+  /// #4655 — the owner, or an active co-owner: the pages only they open (their routes' owner bypass) are offered
+  /// to them alone.
+  final bool actsAsOwner;
 
   /// Leaves the drawer and goes (or pushes) to [route].
   final void Function(String route, {bool push}) go;
@@ -269,11 +274,13 @@ class DrawerEntries {
             route: '/vat'),
       if (invoicing &&
           features.contains(WorkspaceFeature.vatDeclarations) &&
-          (billing || may(WorkspacePermission.viewFinances)))
+          // #4655 — the route's gate: the owner, or who reads the finances.
+          (actsAsOwner || may(WorkspacePermission.viewFinances)))
         DrawerEntry('drawer-vat-declarations', Icons.receipt_long_outlined,
             l10n.vatDeclTitle, () => go('/vat-declarations'),
             route: '/vat-declarations'),
-      if (invoicing && may(WorkspacePermission.workspaceSettings))
+      // #4655 — the legal identity is the owner's: its route and the server's column guard ask the same.
+      if (invoicing && actsAsOwner)
         DrawerEntry('drawer-legal-identity', Icons.badge_outlined,
             l10n.legalIdentityTitle, () => go('/legal-identity'),
             route: '/legal-identity'),
