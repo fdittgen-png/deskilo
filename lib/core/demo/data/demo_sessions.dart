@@ -171,17 +171,14 @@ class DemoSessionBooking implements SessionBookingPort {
         'yoga-$d',
         'Yoga flow',
         date.add(const Duration(hours: 9)),
-        12,
-        taken: 4 + d % 5,
+        (capacity: 12, taken: 4 + d % 5, waiting: 0),
         at: _lumiere,
       );
       _session(
         'pilates-$d',
         'Pilates',
         date.add(const Duration(hours: 18)),
-        6,
-        taken: 6,
-        waiting: d % 3,
+        (capacity: 6, taken: 6, waiting: d % 3),
         at: _cabine,
       );
       if (d.isEven) {
@@ -189,8 +186,7 @@ class DemoSessionBooking implements SessionBookingPort {
           'barre-$d',
           'Barre',
           date.add(const Duration(hours: 12, minutes: 30)),
-          8,
-          taken: 2,
+          (capacity: 8, taken: 2, waiting: 0),
           at: _lumiere,
         );
       }
@@ -208,9 +204,7 @@ class DemoSessionBooking implements SessionBookingPort {
     String id,
     String name,
     DateTime start,
-    int capacity, {
-    int taken = 0,
-    int waiting = 0,
+    ({int capacity, int taken, int waiting}) seats, {
     _Where at = (room: '', practitionerId: ''),
   }) {
     _put(
@@ -219,9 +213,9 @@ class DemoSessionBooking implements SessionBookingPort {
         serviceName: name,
         startsAt: start,
         endsAt: start.add(const Duration(hours: 1)),
-        capacity: capacity,
-        taken: taken,
-        waiting: waiting,
+        capacity: seats.capacity,
+        taken: seats.taken,
+        waiting: seats.waiting,
         roomName: at.room,
         practitionerId: at.practitionerId,
       ),
