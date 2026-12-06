@@ -132,16 +132,9 @@ class _CarnetsEditorState extends ConsumerState<CarnetsEditor> {
               onPressed: () => _showCarnetEditSheet(
                 context,
                 p,
-                save: ({required name, required halfDays, required priceCents, validityMonths}) async {
-                  await ref.read(creditRepositoryProvider).updateCreditProduct(
-                    p.id,
-                    name: name,
-                    halfDays: halfDays,
-                    priceCents: priceCents,
-                    validityMonths: validityMonths,
-                  );
-                  ref.invalidate(creditProductsProvider);
-                },
+                save: ({required name, required halfDays, required priceCents, validityMonths}) => ref
+                    .read(carnetCorrectionProvider)
+                    .call(p.id, name: name, halfDays: halfDays, priceCents: priceCents, validityMonths: validityMonths),
               ),
             ),
             title: Text(p.name),
