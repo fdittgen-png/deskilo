@@ -170,6 +170,22 @@ void main() {
     expect(find.text(_en.billingCustomerStale), findsOneWidget);
     expect(find.byKey(const ValueKey('billing-customer-save')), findsOneWidget);
     expect(repo.of(workspace.id).single.revision, 3);
+
+    // #4639 -- closed and opened again, as the refusal says: the current
+    // record is the one edited, and the save goes through
+    await tester.tap(find.byKey(const ValueKey('form-sheet-cancel')));
+    await tester.pumpAndSettle();
+    if (find.byKey(const ValueKey('unsaved-changes-discard')).evaluate().isNotEmpty) {
+      await tester.tap(find.byKey(const ValueKey('unsaved-changes-discard')));
+      await tester.pumpAndSettle();
+    }
+    await tester.tap(find.byKey(const ValueKey('billing-customer-edit')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('billing-customer-save')));
+    await tester.pumpAndSettle();
+    expect(find.text(_en.billingCustomerStale), findsNothing);
+    expect(find.byKey(const ValueKey('billing-customer-save')), findsNothing, reason: 'saved');
+    expect(repo.of(workspace.id).single.revision, 4);
   });
 
   testWidgets('without the right the list is there, a customer is read and no '

@@ -28,9 +28,10 @@ Future<bool> showBillingCustomerSheet(
   required String workspaceId,
   BillingParty? existing,
   required bool canSetCapacity,
+  VoidCallback? onStale,
 }) {
   final l10n = context.l10n;
-  final form = _BillingCustomerForm(existing, canSetCapacity: canSetCapacity);
+  final form = _BillingCustomerForm(existing, canSetCapacity: canSetCapacity, onStale: onStale);
   return showAppFormSheet(
     context,
     AppFormSheet(
@@ -56,7 +57,7 @@ Future<bool> showBillingCustomerSheet(
 
 /// The state of one open editor: its fields and the capacity being chosen.
 class _BillingCustomerForm {
-  _BillingCustomerForm(this.existing, {required this.canSetCapacity})
+  _BillingCustomerForm(this.existing, {required this.canSetCapacity, this.onStale})
     : _subdivision = existing?.draft.subdivision ?? '',
       capacity = existing?.capacity,
       fields = FormControllers({
@@ -108,6 +109,11 @@ class _BillingCustomerForm {
     return edited ? postalLayoutOf(draft.countryCode.trim().toUpperCase()).regionRefusal(draft.subdivision) : null;
   }
 
+  /// #4639 -- told when the server says the record changed or is gone: whoever
+  /// opened the sheet reads the customers again, so opening it again shows
+  /// the current record, not the one that was refused.
+  final VoidCallback? onStale;
+
   /// Sends the draft; null when saved, else the sentence to show.
   Future<String?> submit(
     AppLocalizations l10n,
@@ -119,6 +125,13 @@ class _BillingCustomerForm {
     final outcome = saved == null
         ? await commands.create(workspaceId, read(), capacity: stated, attempt: _attempt)
         : await commands.save(workspaceId, saved, read(), capacity: stated);
+    if (outcome case CommandRefused(
+      refusal: Refusal(
+        cause: BillingCustomerRefusal(kind: BillingCustomerRefusalKind.stale || BillingCustomerRefusalKind.unknownCustomer),
+      ),
+    )) {
+      onStale?.call();
+    }
     return switch (outcome) {
       CommandDone() => null,
       CommandRefused(refusal: Refusal(cause: BillingDraftInvalid())) =>

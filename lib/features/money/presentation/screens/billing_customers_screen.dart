@@ -53,6 +53,8 @@ class _BillingCustomersScreenState
       workspaceId: workspaceId,
       existing: existing,
       canSetCapacity: canSetCapacity,
+      // #4639 -- a record refused as changed or gone is read again
+      onStale: () => ref.invalidate(billingCustomersProvider(workspaceId)),
     );
     if (saved && mounted) ref.invalidate(billingCustomersProvider(workspaceId));
   }
