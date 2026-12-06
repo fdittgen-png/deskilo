@@ -46229,6 +46229,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get tillDrawerOpened => 'Le tiroir-caisse est ouvert.';
 
   @override
+  String get tillDrawerReasonsAsk =>
+      'La personne qui configure la caisse ajoute les motifs.';
+
+  @override
+  String get tillDrawerReasonsNone =>
+      'Cette entreprise n’a encore aucun motif de ce type.';
+
+  @override
   String get tillDrawerRefusalAboveLimit =>
       'Une sortie de cette importance est enregistrée par une personne qui peut enregistrer des paiements sortants.';
 

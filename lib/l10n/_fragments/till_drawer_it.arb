@@ -174,5 +174,13 @@
   "tillDrawerTillNotesKeepOne": "Un cassetto conserva almeno una banconota o una moneta.",
   "@tillDrawerTillNotesKeepOne": {
     "description": "#4631 the till sheet: said when the last note or coin is switched off"
+  },
+  "tillDrawerReasonsNone": "Questa attività non ha ancora nessun motivo di questo tipo.",
+  "@tillDrawerReasonsNone": {
+    "description": "#4629 a drawer sheet: no active reason of the kind asked"
+  },
+  "tillDrawerReasonsAsk": "Chi configura la cassa aggiunge i motivi.",
+  "@tillDrawerReasonsAsk": {
+    "description": "#4629 a drawer sheet: who adds the reasons, for whoever does not keep them"
   }
 }

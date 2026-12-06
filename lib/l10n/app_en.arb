@@ -59421,6 +59421,14 @@
   "@tillDrawerOpened": {
     "description": "#4368 the Open drawer key"
   },
+  "tillDrawerReasonsAsk": "Whoever sets up the till adds the reasons.",
+  "@tillDrawerReasonsAsk": {
+    "description": "#4629 a drawer sheet: who adds the reasons, for whoever does not keep them"
+  },
+  "tillDrawerReasonsNone": "This business keeps no reason of this kind yet.",
+  "@tillDrawerReasonsNone": {
+    "description": "#4629 a drawer sheet: no active reason of the kind asked"
+  },
   "tillDrawerRefusalAboveLimit": "A paid-out this large is recorded by someone who may record outgoing payments.",
   "@tillDrawerRefusalAboveLimit": {
     "description": "#4367 till sessions: the cash drawer"

@@ -26992,6 +26992,14 @@
   "tillDrawerOpenFirstTitle": "Ninguna caja está abierta",
   "tillDrawerOpenTitle": "Abrir {till}",
   "tillDrawerOpened": "El cajón está abierto.",
+  "tillDrawerReasonsAsk": "Quien configura la caja añade los motivos.",
+  "@tillDrawerReasonsAsk": {
+    "description": "#4629 a drawer sheet: who adds the reasons, for whoever does not keep them"
+  },
+  "tillDrawerReasonsNone": "Este negocio aún no tiene ningún motivo de este tipo.",
+  "@tillDrawerReasonsNone": {
+    "description": "#4629 a drawer sheet: no active reason of the kind asked"
+  },
   "tillDrawerRefusalAboveLimit": "Una salida de este importe la registra quien puede registrar pagos salientes.",
   "tillDrawerRefusalAlreadyOpen": "Esta caja ya está abierta. Cuéntela y ciérrela antes de abrirla de nuevo o desactivarla.",
   "tillDrawerRefusalDenominations": "Los recuentos por denominación no suman el importe.",

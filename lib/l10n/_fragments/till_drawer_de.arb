@@ -174,5 +174,13 @@
   "tillDrawerTillNotesKeepOne": "Eine Kasse behält mindestens einen Schein oder eine Münze.",
   "@tillDrawerTillNotesKeepOne": {
     "description": "#4631 the till sheet: said when the last note or coin is switched off"
+  },
+  "tillDrawerReasonsNone": "Dieses Unternehmen hat noch keinen Grund dieser Art.",
+  "@tillDrawerReasonsNone": {
+    "description": "#4629 a drawer sheet: no active reason of the kind asked"
+  },
+  "tillDrawerReasonsAsk": "Wer die Kasse einrichtet, legt die Gründe an.",
+  "@tillDrawerReasonsAsk": {
+    "description": "#4629 a drawer sheet: who adds the reasons, for whoever does not keep them"
   }
 }

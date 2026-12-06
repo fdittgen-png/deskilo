@@ -736,5 +736,13 @@
   "tillDrawerTillNotesKeepOne": "A drawer keeps at least one note or coin.",
   "@tillDrawerTillNotesKeepOne": {
     "description": "#4631 the till sheet: said when the last note or coin is switched off"
+  },
+  "tillDrawerReasonsNone": "This business keeps no reason of this kind yet.",
+  "@tillDrawerReasonsNone": {
+    "description": "#4629 a drawer sheet: no active reason of the kind asked"
+  },
+  "tillDrawerReasonsAsk": "Whoever sets up the till adds the reasons.",
+  "@tillDrawerReasonsAsk": {
+    "description": "#4629 a drawer sheet: who adds the reasons, for whoever does not keep them"
   }
 }

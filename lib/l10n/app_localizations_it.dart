@@ -46089,6 +46089,14 @@ class AppLocalizationsIt extends AppLocalizations {
   String get tillDrawerOpened => 'Il cassetto è aperto.';
 
   @override
+  String get tillDrawerReasonsAsk =>
+      'Chi configura la cassa aggiunge i motivi.';
+
+  @override
+  String get tillDrawerReasonsNone =>
+      'Questa attività non ha ancora nessun motivo di questo tipo.';
+
+  @override
   String get tillDrawerRefusalAboveLimit =>
       'Un prelievo di questa entità viene registrato da chi può registrare i pagamenti in uscita.';
 

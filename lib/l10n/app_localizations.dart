@@ -73127,6 +73127,18 @@ abstract class AppLocalizations {
   /// **'The drawer is open.'**
   String get tillDrawerOpened;
 
+  /// #4629 a drawer sheet: who adds the reasons, for whoever does not keep them
+  ///
+  /// In en, this message translates to:
+  /// **'Whoever sets up the till adds the reasons.'**
+  String get tillDrawerReasonsAsk;
+
+  /// #4629 a drawer sheet: no active reason of the kind asked
+  ///
+  /// In en, this message translates to:
+  /// **'This business keeps no reason of this kind yet.'**
+  String get tillDrawerReasonsNone;
+
   /// #4367 till sessions: the cash drawer
   ///
   /// In en, this message translates to:

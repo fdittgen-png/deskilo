@@ -45664,6 +45664,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tillDrawerOpened => 'The drawer is open.';
 
   @override
+  String get tillDrawerReasonsAsk =>
+      'Whoever sets up the till adds the reasons.';
+
+  @override
+  String get tillDrawerReasonsNone =>
+      'This business keeps no reason of this kind yet.';
+
+  @override
   String get tillDrawerRefusalAboveLimit =>
       'A paid-out this large is recorded by someone who may record outgoing payments.';
 

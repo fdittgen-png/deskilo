@@ -61,6 +61,7 @@ Future<void> _open(
   List<PurchaseSummary> purchases = const [],
   Set<WorkspacePermission>? permissions,
   Map<String, String> sites = const {},
+  bool keepsReasons = false,
 }) async {
   drawer.rules = () => settings;
   await pumpApp(
@@ -73,6 +74,7 @@ Future<void> _open(
       if (offline != null) tillOfflinePortProvider.overrideWithValue(offline),
       purchasesProvider.overrideWith((ref, id) async => purchases),
       leaseSiteNamesProvider.overrideWithValue(sites),
+      cashReasonsEditableProvider.overrideWithValue(keepsReasons),
       if (permissions != null) ...[
         enabledFeaturesSyncProvider.overrideWithValue({WorkspaceFeature.purchases}),
         myPermissionsProvider.overrideWithValue(permissions),
@@ -270,6 +272,23 @@ void main() {
         expect(find.text(_en.tillDrawerEntryDone), findsOneWidget);
         expect(find.textContaining('95.00'), findsWidgets);
       });
+
+      // #4629 -- a kind without an active reason: said, and leading to the reasons for whoever keeps them
+      for (final keeps in const [true, false]) {
+        testWidgets('no active reason to pay out with: the sheet says so, ${keeps ? 'and leads to the reasons' : 'and who adds them'}', (tester) async {
+          final drawer = await _openedDrawer(seesFinances: true);
+          for (final r in await drawer.cashReasons('ws-1')) {
+            if (r.processes.contains(CashReasonProcess.paidOut)) {
+              await drawer.saveCashReason('ws-1', code: r.code, name: r.name ?? '', processes: r.processes, archived: true);
+            }
+          }
+          await _open(tester, drawer, size, keepsReasons: keeps);
+          await _tap(tester, 'drawer-entry-demo-till-front');
+          expect(find.text(_en.tillDrawerReasonsNone), findsOneWidget);
+          expect(find.byKey(const ValueKey('drawer-reasons-open')), keeps ? findsOneWidget : findsNothing);
+          expect(find.text(_en.tillDrawerReasonsAsk), keeps ? findsNothing : findsOneWidget);
+        });
+      }
 
       testWidgets('a paid-out names the purchase it paid; a paid-in names none', (tester) async {
         final drawer = _Recording()..canSeeFinances = () => true;

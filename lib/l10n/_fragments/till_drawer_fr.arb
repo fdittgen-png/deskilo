@@ -174,5 +174,13 @@
   "tillDrawerTillNotesKeepOne": "Un tiroir garde au moins un billet ou une pièce.",
   "@tillDrawerTillNotesKeepOne": {
     "description": "#4631 the till sheet: said when the last note or coin is switched off"
+  },
+  "tillDrawerReasonsNone": "Cette entreprise n’a encore aucun motif de ce type.",
+  "@tillDrawerReasonsNone": {
+    "description": "#4629 a drawer sheet: no active reason of the kind asked"
+  },
+  "tillDrawerReasonsAsk": "La personne qui configure la caisse ajoute les motifs.",
+  "@tillDrawerReasonsAsk": {
+    "description": "#4629 a drawer sheet: who adds the reasons, for whoever does not keep them"
   }
 }

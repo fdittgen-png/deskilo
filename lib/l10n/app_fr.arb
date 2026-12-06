@@ -26992,6 +26992,14 @@
   "tillDrawerOpenFirstTitle": "Aucune caisse n'est ouverte",
   "tillDrawerOpenTitle": "Ouvrir {till}",
   "tillDrawerOpened": "Le tiroir-caisse est ouvert.",
+  "tillDrawerReasonsAsk": "La personne qui configure la caisse ajoute les motifs.",
+  "@tillDrawerReasonsAsk": {
+    "description": "#4629 a drawer sheet: who adds the reasons, for whoever does not keep them"
+  },
+  "tillDrawerReasonsNone": "Cette entreprise n’a encore aucun motif de ce type.",
+  "@tillDrawerReasonsNone": {
+    "description": "#4629 a drawer sheet: no active reason of the kind asked"
+  },
   "tillDrawerRefusalAboveLimit": "Une sortie de cette importance est enregistrée par une personne qui peut enregistrer des paiements sortants.",
   "tillDrawerRefusalAlreadyOpen": "Cette caisse est déjà ouverte. Comptez-la et fermez-la avant de la rouvrir ou de la désactiver.",
   "tillDrawerRefusalDenominations": "Les comptages par coupure ne font pas le montant.",

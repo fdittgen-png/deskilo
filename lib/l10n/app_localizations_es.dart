@@ -46035,6 +46035,14 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tillDrawerOpened => 'El cajón está abierto.';
 
   @override
+  String get tillDrawerReasonsAsk =>
+      'Quien configura la caja añade los motivos.';
+
+  @override
+  String get tillDrawerReasonsNone =>
+      'Este negocio aún no tiene ningún motivo de este tipo.';
+
+  @override
   String get tillDrawerRefusalAboveLimit =>
       'Una salida de este importe la registra quien puede registrar pagos salientes.';
 

@@ -46186,6 +46186,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get tillDrawerOpened => 'Die Kassenlade ist offen.';
 
   @override
+  String get tillDrawerReasonsAsk =>
+      'Wer die Kasse einrichtet, legt die Gründe an.';
+
+  @override
+  String get tillDrawerReasonsNone =>
+      'Dieses Unternehmen hat noch keinen Grund dieser Art.';
+
+  @override
   String get tillDrawerRefusalAboveLimit =>
       'Eine so hohe Entnahme erfasst jemand, der ausgehende Zahlungen erfassen darf.';
 
