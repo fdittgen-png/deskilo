@@ -167,5 +167,39 @@
   "billingCustomerLinkConflict": "This link request was already sent with other details. Nothing was saved.",
   "@billingCustomerLinkConflict": {
     "description": "the billing customers screen and editor: a link to a business (#4168)"
+  },
+  "billingCustomerArchive": "Archive",
+  "@billingCustomerArchive": {
+    "description": "#4642 the act that archives a billing customer added by mistake."
+  },
+  "billingCustomerUnarchive": "Take back",
+  "@billingCustomerUnarchive": {
+    "description": "#4642 the act that offers an archived billing customer again."
+  },
+  "billingCustomerArchiveAsk": "Archive {name}? It is no longer offered for a new quote, engagement or invoice; the documents already made keep naming it.",
+  "@billingCustomerArchiveAsk": {
+    "description": "#4642 the question before a customer is archived.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Test entry SARL"
+      }
+    }
+  },
+  "billingCustomerArchivedNote": "Archived: offered for nothing new.",
+  "@billingCustomerArchivedNote": {
+    "description": "#4642 on the record of an archived customer."
+  },
+  "billingCustomerArchivedMark": "Archived",
+  "@billingCustomerArchivedMark": {
+    "description": "#4642 marks an archived customer in the list."
+  },
+  "billingCustomerMemberMark": "Member",
+  "@billingCustomerMemberMark": {
+    "description": "#4642 marks a member who chose a billing identity, in the list of billing customers."
+  },
+  "billingCustomersEmptyReader": "No billing customers yet.",
+  "@billingCustomersEmptyReader": {
+    "description": "#4642 the empty list said to someone who reads the customers but may not add one."
   }
 }
