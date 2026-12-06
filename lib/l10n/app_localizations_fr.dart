@@ -5516,6 +5516,21 @@ class AppLocalizationsFr extends AppLocalizations {
       'Les paliers doivent croître et se terminer à 100 %.';
 
   @override
+  String get billingCustomerArchive => 'Archiver';
+
+  @override
+  String billingCustomerArchiveAsk(String name) {
+    return 'Archiver $name ? Il n’est plus proposé pour un nouveau devis, une nouvelle prestation ou une nouvelle facture ; les documents déjà faits le nomment toujours.';
+  }
+
+  @override
+  String get billingCustomerArchivedMark => 'Archivé';
+
+  @override
+  String get billingCustomerArchivedNote =>
+      'Archivé : proposé pour rien de nouveau.';
+
+  @override
   String get billingCustomerBusiness => 'Entreprise';
 
   @override
@@ -5615,6 +5630,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get billingCustomerManage => 'Gérer';
 
   @override
+  String get billingCustomerMemberMark => 'Membre';
+
+  @override
   String get billingCustomerNameNeeded => 'Saisissez une société ou un nom.';
 
   @override
@@ -5639,6 +5657,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get billingCustomerStreet => 'Rue et numéro';
 
   @override
+  String get billingCustomerUnarchive => 'Reprendre';
+
+  @override
   String get billingCustomerUnstated => 'Non précisé';
 
   @override
@@ -5654,6 +5675,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get billingCustomersEmpty =>
       'Aucun client facturé pour l\'instant. Ajoutez le premier pour le facturer sans lui demander de créer un compte.';
+
+  @override
+  String get billingCustomersEmptyReader =>
+      'Aucun client facturé pour l’instant.';
 
   @override
   String get billingCustomersNoAccount =>
