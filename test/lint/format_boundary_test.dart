@@ -64,10 +64,6 @@ const _allowed = <String, Map<String, Allowed>>{
           1,
           'a machine file: the amount the accountant handoff checks, point-decimal',
         ),
-    'lib/features/money/presentation/widgets/vat_rate_editor.dart': (
-      1,
-      "what the owner types into a rate field: an input value, not a display (a typed number is read back by parseDecimalInput)",
-    ),
     'lib/features/money/presentation/widgets/negotiation_card.dart': (
       1,
       'the text of a discount input field, not a display',

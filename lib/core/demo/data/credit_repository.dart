@@ -33,6 +33,28 @@ class FakeCreditRepository implements CreditRepository {
   }
 
   @override
+  Future<void> updateCreditProduct(
+    String productId, {
+    required String name,
+    required int halfDays,
+    required int priceCents,
+    int? validityMonths,
+  }) async {
+    for (var i = 0; i < products.length; i++) {
+      final p = products[i];
+      if (p.id != productId) continue;
+      products[i] = CreditProduct(
+        id: p.id,
+        name: name,
+        halfDays: halfDays,
+        priceCents: priceCents,
+        validityMonths: validityMonths,
+        active: p.active,
+      );
+    }
+  }
+
+  @override
   Future<void> setCreditProductActive(String productId, {required bool active}) async {
     final i = products.indexWhere((p) => p.id == productId);
     final p = products[i];
