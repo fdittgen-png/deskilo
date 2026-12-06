@@ -234,6 +234,7 @@ void main() {
         find.byKey(const ValueKey('privacy-erase-phrase')),
         'ERASE',
       );
+      await tester.pump(); // confirm is offered on the frame after the phrase matches
       await tester.tap(find.byKey(const ValueKey('privacy-erase-confirm')));
       await tester.pump();
       expect(fakes.calendar.erased, isTrue);
@@ -307,6 +308,7 @@ void main() {
         find.byKey(const ValueKey('privacy-erase-phrase')),
         'ERASE',
       );
+      await tester.pump(); // confirm is offered on the frame after the phrase matches
       await tester.tap(find.byKey(const ValueKey('privacy-erase-confirm')));
       await tester.pump();
       expect(fakes.calendar.erased, isFalse);
