@@ -46138,6 +46138,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'Das Bargeld, mit dem die Schublade beginnt, jetzt gezählt.';
 
   @override
+  String get tillDrawerJournal => 'Kassenjournal';
+
+  @override
   String get tillDrawerKickFailed =>
       'Die Kassenlade ging nicht auf. Prüfen Sie den Drucker, an dem sie hängt.';
 
@@ -46326,7 +46329,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get tillDrawerTillSave => 'Kasse speichern';
 
   @override
-  String get tillDrawerTitle => 'Kassenschublade';
+  String get tillDrawerTse => 'Signatureinheit';
 
   @override
   String get tillFailed =>

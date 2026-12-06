@@ -1,5 +1,4 @@
 {
-  "tillDrawerTitle": "Kassenschublade",
   "tillDrawerNoTills": "Es gibt noch keine Kasse. Legen Sie die erste an, um eine Schublade zu zählen.",
   "tillDrawerNoTillsPerson": "Es ist noch keine Kasse angelegt. Wer die Standorte verwaltet, legt sie an.",
   "tillDrawerAddTill": "Kasse hinzufügen",
@@ -181,5 +180,13 @@
   "tillDrawerReasonsAsk": "Wer die Kasse einrichtet, legt die Gründe an.",
   "@tillDrawerReasonsAsk": {
     "description": "#4629 a drawer sheet: who adds the reasons, for whoever does not keep them"
+  },
+  "tillDrawerJournal": "Kassenjournal",
+  "@tillDrawerJournal": {
+    "description": "#4633 the tills page's button to the till journal (France)"
+  },
+  "tillDrawerTse": "Signatureinheit",
+  "@tillDrawerTse": {
+    "description": "#4633 the tills page's button to the TSE, the signature unit (Germany)"
   }
 }

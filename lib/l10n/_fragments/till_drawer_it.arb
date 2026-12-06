@@ -1,5 +1,4 @@
 {
-  "tillDrawerTitle": "Cassetto di cassa",
   "tillDrawerNoTills": "Non c'è ancora nessuna cassa. Aggiungere la prima per iniziare a contare un cassetto.",
   "tillDrawerNoTillsPerson": "Nessuna cassa è ancora stata creata. La aggiunge chi gestisce le sedi.",
   "tillDrawerAddTill": "Aggiungere una cassa",
@@ -181,5 +180,13 @@
   "tillDrawerReasonsAsk": "Chi configura la cassa aggiunge i motivi.",
   "@tillDrawerReasonsAsk": {
     "description": "#4629 a drawer sheet: who adds the reasons, for whoever does not keep them"
+  },
+  "tillDrawerJournal": "Giornale di cassa",
+  "@tillDrawerJournal": {
+    "description": "#4633 the tills page's button to the till journal (France)"
+  },
+  "tillDrawerTse": "Unità di firma",
+  "@tillDrawerTse": {
+    "description": "#4633 the tills page's button to the TSE, the signature unit (Germany)"
   }
 }

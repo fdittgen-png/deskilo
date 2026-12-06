@@ -1,5 +1,4 @@
 {
-  "tillDrawerTitle": "Tiroir-caisse",
   "tillDrawerNoTills": "Il n'y a pas encore de caisse. Ajoutez la première pour compter un tiroir.",
   "tillDrawerNoTillsPerson": "Aucune caisse n'est encore créée. Une personne qui gère les sites l'ajoute.",
   "tillDrawerAddTill": "Ajouter une caisse",
@@ -181,5 +180,13 @@
   "tillDrawerReasonsAsk": "La personne qui configure la caisse ajoute les motifs.",
   "@tillDrawerReasonsAsk": {
     "description": "#4629 a drawer sheet: who adds the reasons, for whoever does not keep them"
+  },
+  "tillDrawerJournal": "Journal de caisse",
+  "@tillDrawerJournal": {
+    "description": "#4633 the tills page's button to the till journal (France)"
+  },
+  "tillDrawerTse": "Module de signature",
+  "@tillDrawerTse": {
+    "description": "#4633 the tills page's button to the TSE, the signature unit (Germany)"
   }
 }

@@ -73049,6 +73049,12 @@ abstract class AppLocalizations {
   /// **'The cash the drawer starts with, counted now.'**
   String get tillDrawerFloatHelp;
 
+  /// #4633 the tills page's button to the till journal (France)
+  ///
+  /// In en, this message translates to:
+  /// **'Till journal'**
+  String get tillDrawerJournal;
+
   /// #4368 the Open drawer key
   ///
   /// In en, this message translates to:
@@ -73361,11 +73367,11 @@ abstract class AppLocalizations {
   /// **'Save the till'**
   String get tillDrawerTillSave;
 
-  /// #4367 till sessions: the cash drawer
+  /// #4633 the tills page's button to the TSE, the signature unit (Germany)
   ///
   /// In en, this message translates to:
-  /// **'Till drawer'**
-  String get tillDrawerTitle;
+  /// **'Signature unit'**
+  String get tillDrawerTse;
 
   /// #4366 the till
   ///

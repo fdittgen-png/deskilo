@@ -45987,6 +45987,9 @@ class AppLocalizationsEs extends AppLocalizations {
       'El efectivo con el que empieza el cajón, contado ahora.';
 
   @override
+  String get tillDrawerJournal => 'Diario de caja';
+
+  @override
   String get tillDrawerKickFailed =>
       'El cajón no se abrió. Compruebe la impresora a la que está conectado.';
 
@@ -46173,7 +46176,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tillDrawerTillSave => 'Guardar la caja';
 
   @override
-  String get tillDrawerTitle => 'Cajón de caja';
+  String get tillDrawerTse => 'Unidad de firma';
 
   @override
   String get tillFailed => 'La caja no pudo hacerlo. Inténtelo de nuevo.';

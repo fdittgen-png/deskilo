@@ -439,6 +439,18 @@ void main() {
         await _tap(tester, 'drawer-close-submit');
         expect(find.text(_en.tillDrawerBankedAbove), findsWidgets);
       });
+
+      // #4633 -- an amount that cannot be read says so, never "more than the counted cash"
+      testWidgets('a banked amount that cannot be read is said so under its field', (tester) async {
+        final drawer = await _openedDrawer(seesFinances: true);
+        await _open(tester, drawer, size);
+        await _tap(tester, 'drawer-close-demo-till-front');
+        await _type(tester, 'drawer-counted', '100');
+        await _type(tester, 'drawer-banked', '1..2');
+        await _tap(tester, 'drawer-close-submit');
+        expect(find.text(_en.tillDrawerAmountInvalid), findsWidgets);
+        expect(find.text(_en.tillDrawerBankedAbove), findsNothing);
+      });
     });
   }
 

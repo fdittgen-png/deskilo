@@ -46181,6 +46181,9 @@ class AppLocalizationsFr extends AppLocalizations {
       'Les espèces avec lesquelles le tiroir démarre, comptées maintenant.';
 
   @override
+  String get tillDrawerJournal => 'Journal de caisse';
+
+  @override
   String get tillDrawerKickFailed =>
       'Le tiroir-caisse ne s\'est pas ouvert. Vérifiez l\'imprimante à laquelle il est relié.';
 
@@ -46368,7 +46371,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get tillDrawerTillSave => 'Enregistrer la caisse';
 
   @override
-  String get tillDrawerTitle => 'Tiroir-caisse';
+  String get tillDrawerTse => 'Module de signature';
 
   @override
   String get tillFailed => 'La caisse n\'a pas pu le faire. Réessayez.';

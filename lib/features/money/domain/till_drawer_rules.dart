@@ -67,7 +67,9 @@ Map<DrawerField, DrawerProblem> checkClose({
   if (byDenomination && denominations == null) return {DrawerField.amount: DrawerProblem.denominationsIncomplete};
   if (countedMinor == null || countedMinor < 0) return {DrawerField.amount: DrawerProblem.amountInvalid};
   return {
-    if (bankedMinor != null && (bankedMinor < 0 || bankedMinor > countedMinor)) DrawerField.banked: DrawerProblem.bankedAboveCounted,
+    // #4633 -- an amount that cannot be read says so; one above the counted cash says that
+    if (bankedMinor != null && bankedMinor < 0) DrawerField.banked: DrawerProblem.amountInvalid
+    else if (bankedMinor != null && bankedMinor > countedMinor) DrawerField.banked: DrawerProblem.bankedAboveCounted,
     if (expectedMinor != null && expectedMinor != countedMinor && differenceReason.trim().isEmpty) DrawerField.differenceReason: DrawerProblem.differenceReasonMissing,
   };
 }

@@ -1,8 +1,4 @@
 {
-  "tillDrawerTitle": "Till drawer",
-  "@tillDrawerTitle": {
-    "description": "#4367 till sessions: the cash drawer"
-  },
   "tillDrawerNoTills": "There is no till yet. Add the first one to start counting a drawer.",
   "@tillDrawerNoTills": {
     "description": "#4367 till sessions: the cash drawer"
@@ -735,5 +731,13 @@
   "tillDrawerReasonsAsk": "Whoever sets up the till adds the reasons.",
   "@tillDrawerReasonsAsk": {
     "description": "#4629 a drawer sheet: who adds the reasons, for whoever does not keep them"
+  },
+  "tillDrawerJournal": "Till journal",
+  "@tillDrawerJournal": {
+    "description": "#4633 the tills page's button to the till journal (France)"
+  },
+  "tillDrawerTse": "Signature unit",
+  "@tillDrawerTse": {
+    "description": "#4633 the tills page's button to the TSE, the signature unit (Germany)"
   }
 }

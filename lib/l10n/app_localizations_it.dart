@@ -46041,6 +46041,9 @@ class AppLocalizationsIt extends AppLocalizations {
       'I contanti con cui inizia il cassetto, contati ora.';
 
   @override
+  String get tillDrawerJournal => 'Giornale di cassa';
+
+  @override
   String get tillDrawerKickFailed =>
       'Il cassetto non si è aperto. Verifichi la stampante a cui è collegato.';
 
@@ -46228,7 +46231,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get tillDrawerTillSave => 'Salvare la cassa';
 
   @override
-  String get tillDrawerTitle => 'Cassetto di cassa';
+  String get tillDrawerTse => 'Unità di firma';
 
   @override
   String get tillFailed => 'La cassa non ha potuto eseguirlo. Riprovi.';

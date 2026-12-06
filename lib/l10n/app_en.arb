@@ -59359,6 +59359,10 @@
   "@tillDrawerFloatHelp": {
     "description": "#4367 till sessions: the cash drawer"
   },
+  "tillDrawerJournal": "Till journal",
+  "@tillDrawerJournal": {
+    "description": "#4633 the tills page's button to the till journal (France)"
+  },
   "tillDrawerKickFailed": "The drawer did not open. Check the printer it hangs on.",
   "@tillDrawerKickFailed": {
     "description": "#4368 the Open drawer key"
@@ -59582,9 +59586,9 @@
   "@tillDrawerTillSave": {
     "description": "#4367 till sessions: the cash drawer"
   },
-  "tillDrawerTitle": "Till drawer",
-  "@tillDrawerTitle": {
-    "description": "#4367 till sessions: the cash drawer"
+  "tillDrawerTse": "Signature unit",
+  "@tillDrawerTse": {
+    "description": "#4633 the tills page's button to the TSE, the signature unit (Germany)"
   },
   "tillFailed": "The till could not do that. Try again.",
   "@tillFailed": {

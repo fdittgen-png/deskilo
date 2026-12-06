@@ -45616,6 +45616,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'The cash the drawer starts with, counted now.';
 
   @override
+  String get tillDrawerJournal => 'Till journal';
+
+  @override
   String get tillDrawerKickFailed =>
       'The drawer did not open. Check the printer it hangs on.';
 
@@ -45802,7 +45805,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tillDrawerTillSave => 'Save the till';
 
   @override
-  String get tillDrawerTitle => 'Till drawer';
+  String get tillDrawerTse => 'Signature unit';
 
   @override
   String get tillFailed => 'The till could not do that. Try again.';

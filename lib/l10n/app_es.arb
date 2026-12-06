@@ -26982,6 +26982,10 @@
   "tillDrawerFailed": "La caja no pudo hacerlo. Inténtelo de nuevo.",
   "tillDrawerFloat": "Fondo del cajón",
   "tillDrawerFloatHelp": "El efectivo con el que empieza el cajón, contado ahora.",
+  "tillDrawerJournal": "Diario de caja",
+  "@tillDrawerJournal": {
+    "description": "#4633 the tills page's button to the till journal (France)"
+  },
   "tillDrawerKickFailed": "El cajón no se abrió. Compruebe la impresora a la que está conectado.",
   "tillDrawerLoadFailed": "No se pudieron leer las cajas.",
   "tillDrawerManage": "Cajas y cajones",
@@ -27082,7 +27086,10 @@
     "description": "#4366 the till sheet: what the till offers of the receipt once a sale is made"
   },
   "tillDrawerTillSave": "Guardar la caja",
-  "tillDrawerTitle": "Cajón de caja",
+  "tillDrawerTse": "Unidad de firma",
+  "@tillDrawerTse": {
+    "description": "#4633 the tills page's button to the TSE, the signature unit (Germany)"
+  },
   "tillFailed": "La caja no pudo hacerlo. Inténtelo de nuevo.",
   "tillJournalArchiveBroken": "{count, plural, one{Este archivo no es íntegro: un asiento se borró, cambió o movió, o su firma no es válida.} other{Este archivo no es íntegro: {count} asientos se borraron, cambiaron o movieron, o sus firmas no son válidas.}}",
   "@tillJournalArchiveBroken": {

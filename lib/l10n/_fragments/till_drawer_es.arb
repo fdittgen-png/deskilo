@@ -1,5 +1,4 @@
 {
-  "tillDrawerTitle": "Cajón de caja",
   "tillDrawerNoTills": "Todavía no hay ninguna caja. Añada la primera para empezar a contar un cajón.",
   "tillDrawerNoTillsPerson": "Todavía no se ha creado ninguna caja. La añade quien gestiona las sedes.",
   "tillDrawerAddTill": "Añadir una caja",
@@ -181,5 +180,13 @@
   "tillDrawerReasonsAsk": "Quien configura la caja añade los motivos.",
   "@tillDrawerReasonsAsk": {
     "description": "#4629 a drawer sheet: who adds the reasons, for whoever does not keep them"
+  },
+  "tillDrawerJournal": "Diario de caja",
+  "@tillDrawerJournal": {
+    "description": "#4633 the tills page's button to the till journal (France)"
+  },
+  "tillDrawerTse": "Unidad de firma",
+  "@tillDrawerTse": {
+    "description": "#4633 the tills page's button to the TSE, the signature unit (Germany)"
   }
 }
