@@ -146,10 +146,11 @@ class _State extends ConsumerState<ServiceFulfilmentScreen> {
           actions: [CloseButton(key: const ValueKey('engagement-close'), onPressed: close)],
         ),
         null => AppBar(leading: PageBackButton.fallback(context),
-          // #4638 -- the record's own line names the page, the list's title while it is read
+          // #4638 -- the record's own line names the page. On the desk the crumbs already name the place and the heading
+          // below names the engagement: the bar repeats the place, which draws nothing, so no crumb is cut for a long line.
           title: PageTitle(switch (_shown(workspace?.id)) {
-            final e? => engagementScopeLine(context, e.scope),
-            null => l10n.engagementsTitle,
+            final e? when DeskPlaceLabel.of(context) == null => engagementScopeLine(context, e.scope),
+            _ => l10n.engagementsTitle,
           }),
           actions: [HelpDot(l10n.engagementsTitle, anchor: HelpAnchor.moneyEngagements)],
         ),
