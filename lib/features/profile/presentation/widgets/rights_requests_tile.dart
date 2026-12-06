@@ -22,6 +22,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/async_read_body.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/rights_requests.dart';
 import '../../domain/rights_request.dart';
@@ -119,7 +120,8 @@ class _RightsRequestsSheet extends ConsumerWidget {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final date = appFormatOf(context).dates(DateShape.date);
-    final requests = ref.watch(myRightsRequestsProvider).value ?? const [];
+    // #4649 -- loading, a failed read with Try again, and none are three pictures
+    final read = ref.watch(myRightsRequestsProvider);
     final target = spaceNames[workspaceId];
     return SafeArea(
       child: SingleChildScrollView(
@@ -133,6 +135,13 @@ class _RightsRequestsSheet extends ConsumerWidget {
               style: theme.textTheme.titleMedium,
             ),
             const SizedBox(height: AppSpacing.sm),
+            AsyncReadBody.part(
+              value: read,
+              onRetry: () => ref.invalidate(myRightsRequestsProvider),
+              isEmpty: (requests) => requests.isEmpty,
+              data: (requests) => Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
             if (requests.isEmpty)
               Text(l10n.rightsRequestsEmpty),
             for (final r in requests)
@@ -144,6 +153,9 @@ class _RightsRequestsSheet extends ConsumerWidget {
                   _rightsRequestLines(l10n, r, date, spaceNames),
                 ),
               ),
+                ],
+              ),
+            ),
             const SizedBox(height: AppSpacing.md),
             if (workspaceId != null && target != null)
               FilledButton.icon(

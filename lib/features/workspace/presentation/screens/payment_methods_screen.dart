@@ -10,10 +10,10 @@ import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/kit/page_back_button.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/page_title.dart';
-import '../../../../core/ui/loading_view.dart';
 import '../../../../core/ui/unsaved_changes_guard.dart';
 import '../../application/save_payment_instructions.dart';
 import '../../domain/payment_instructions.dart';
@@ -80,13 +80,15 @@ class _PaymentMethodsScreenState
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    // #4649 -- loading, a failed read with Try again, and no business are three pictures, never one spinner
+    final standIn = readsStandIn(ref, [currentWorkspaceProvider]);
     final workspace = ref.watch(currentWorkspaceProvider).value;
-    if (workspace == null) {
+    if (standIn != null || workspace == null) {
       return Scaffold(
         appBar: pageBar(context,
           title: l10n.paymentInstructionsTitle,
         ),
-        body: const LoadingView(),
+        body: standIn ?? const SizedBox.shrink(),
       );
     }
     final stored = _stored ??= PaymentInstructions.fromDb(workspace.paymentInstructions);

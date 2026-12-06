@@ -18,7 +18,6 @@ import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/inline_banner.dart';
 import '../../../../core/ui/kit/form_scroll.dart';
 import '../../../../core/ui/kit/page_bar.dart';
-import '../../../../core/ui/loading_view.dart';
 import '../../../../core/ui/unsaved_changes_guard.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../workspace/domain/workspace.dart' show Workspace;
@@ -437,13 +436,15 @@ class _LegalIdentityScreenState extends ConsumerState<LegalIdentityScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    // #4649 -- loading, a failed read with Try again, and no business are three pictures, never one spinner
+    final standIn = readsStandIn(ref, [currentWorkspaceProvider]);
     final workspace = ref.watch(currentWorkspaceProvider).value;
-    if (workspace == null) {
+    if (standIn != null || workspace == null) {
       return Scaffold(
         appBar: pageBar(context,
           title: l10n.legalIdentityTitle,
         ),
-        body: const LoadingView(),
+        body: standIn ?? const SizedBox.shrink(),
       );
     }
     if (!_loaded) _load();

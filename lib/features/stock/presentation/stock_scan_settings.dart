@@ -11,6 +11,7 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/scan/scan_detector.dart';
 import '../../../core/scan/scan_prefs.dart';
 import '../../../core/ui/app_snack.dart';
+import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/dropdown_field.dart';
 import '../../../core/ui/form_kit.dart';
 import 'stock_scan_hint.dart';
@@ -50,8 +51,9 @@ class _StockScanSettingsState extends ConsumerState<StockScanSettings> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final prefs = ref.watch(scanPrefsProvider).value;
-    if (prefs == null) return const SizedBox.shrink();
+    // #4649 -- a failed read of the device's scanner settings says so, with Try again; never an empty card
+    if (readsStandIn(ref, [scanPrefsProvider]) case final standIn?) return standIn;
+    final prefs = ref.watch(scanPrefsProvider).requireValue;
     if (!_seeded) {
       _seeded = true;
       _interval.text = '${prefs.intervalMs}';
