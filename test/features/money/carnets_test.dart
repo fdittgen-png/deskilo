@@ -73,11 +73,15 @@ void main() {
     final id = credits.products.single.id;
     await tester.ensureVisible(find.byKey(ValueKey('carnet-edit-$id')));
     await tester.tap(find.byKey(ValueKey('carnet-edit-$id')));
-    await tester.pumpAndSettle();
+    for (var k = 0; k < 6; k++) {
+      await tester.pump(const Duration(milliseconds: 200));
+    }
     await tester.enterText(find.byKey(const ValueKey('carnet-edit-name')), 'Carnet 12');
     await tester.enterText(find.byKey(const ValueKey('carnet-edit-half-days')), '12');
     await tester.tap(find.byKey(const ValueKey('carnet-edit-save')));
-    await tester.pumpAndSettle();
+    for (var k = 0; k < 6; k++) {
+      await tester.pump(const Duration(milliseconds: 200));
+    }
     expect([credits.products.single.name, credits.products.single.halfDays], ['Carnet 12', 12]);
   });
 

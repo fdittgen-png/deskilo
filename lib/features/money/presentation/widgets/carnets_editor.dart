@@ -129,7 +129,20 @@ class _CarnetsEditorState extends ConsumerState<CarnetsEditor> {
               key: ValueKey('carnet-edit-${p.id}'),
               icon: const Icon(Icons.edit_outlined),
               tooltip: l10n.carnetEdit,
-              onPressed: () => _showCarnetEditSheet(context, ref, p),
+              onPressed: () => _showCarnetEditSheet(
+                context,
+                p,
+                save: ({required name, required halfDays, required priceCents, validityMonths}) async {
+                  await ref.read(creditRepositoryProvider).updateCreditProduct(
+                    p.id,
+                    name: name,
+                    halfDays: halfDays,
+                    priceCents: priceCents,
+                    validityMonths: validityMonths,
+                  );
+                  ref.invalidate(creditProductsProvider);
+                },
+              ),
             ),
             title: Text(p.name),
             subtitle:
@@ -204,7 +217,12 @@ class _CarnetsEditorState extends ConsumerState<CarnetsEditor> {
 
 /// #4650 -- corrects [product]: its name, half-days, price and validity. A carnet already sold keeps the half-days and
 /// the price it was sold with (the sale wrote them on the member's credit).
-Future<void> _showCarnetEditSheet(BuildContext context, WidgetRef ref, CreditProduct product) async {
+Future<void> _showCarnetEditSheet(
+  BuildContext context,
+  CreditProduct product, {
+  required Future<void> Function({required String name, required int halfDays, required int priceCents, int? validityMonths})
+  save,
+}) async {
   final l10n = context.l10n;
   final format = appFormatOf(context);
   final fields = FormControllers({
@@ -233,9 +251,7 @@ Future<void> _showCarnetEditSheet(BuildContext context, WidgetRef ref, CreditPro
       onSubmit: () async {
         try {
           final validity = fields.text(_F.validity).trim();
-          await correctCarnet(
-            ref,
-            product.id,
+          await save(
             name: fields.text(_F.name).trim(),
             halfDays: int.parse(fields.text(_F.halfDays).trim()),
             priceCents: format.parseMinor(fields.text(_F.price))!,

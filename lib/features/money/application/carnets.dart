@@ -25,25 +25,6 @@ Future<void> addCarnet(
   ref.invalidate(creditProductsProvider);
 }
 
-/// #4650 -- corrects a carnet; one already sold keeps what it was sold with.
-Future<void> correctCarnet(
-  WidgetRef ref,
-  String productId, {
-  required String name,
-  required int halfDays,
-  required int priceCents,
-  int? validityMonths,
-}) async {
-  await ref.read(creditRepositoryProvider).updateCreditProduct(
-    productId,
-    name: name,
-    halfDays: halfDays,
-    priceCents: priceCents,
-    validityMonths: validityMonths,
-  );
-  ref.invalidate(creditProductsProvider);
-}
-
 Future<void> setCarnetActive(WidgetRef ref, String productId, {required bool active}) async {
   await ref.read(creditRepositoryProvider).setCreditProductActive(productId, active: active);
   ref.invalidate(creditProductsProvider);
