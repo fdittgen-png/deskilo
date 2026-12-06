@@ -76,6 +76,9 @@ class EInvoiceIdentityForm {
     return refusal == null;
   }
 
+  /// #4646 -- fires on every keystroke in the address fields.
+  Listenable get changes => Listenable.merge([endpointId, endpointScheme, subdivision, contactEmail, contactPhone]);
+
   void dispose() {
     regionError.dispose();
     addressError.dispose();

@@ -135,10 +135,14 @@ class _BillingEditorState extends ConsumerState<_BillingEditor> {
       '${(_enabledPresets.toList()..sort()).join(',')}|'
       '${_extraLevels.join(',')}|$_allowCustom';
 
-  bool get _dirty =>
+  /// What the page's Save sends differs from what is stored: Save is offered only then (#4646).
+  bool get _unsaved =>
       _bandsSignature != _savedBands ||
       _levelsSignature != _savedLevels ||
       _tariffVatRateId != _savedVat;
+
+  /// #4646 -- leaving asks also for a level typed in its add row and not added yet.
+  bool get _dirty => _unsaved || _newLevel.text.trim().isNotEmpty;
 
   @override
   void dispose() {
@@ -466,27 +470,31 @@ class _BillingEditorState extends ConsumerState<_BillingEditor> {
     // below the packs create records of their own and keep their own buttons.
     return UnsavedChangesGuard(
       isDirty: () => _dirty,
+      refreshOn: _newLevel,
       child: Scaffold(
         appBar: widget.appBar,
         body: fields,
-        bottomNavigationBar: Material(
-          elevation: 3,
-          child: SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.all(AppSpacing.md),
-              child: FilledButton.icon(
-                key: const ValueKey('billing-save'),
-                style: FilledButton.styleFrom(
-                  minimumSize: const Size.fromHeight(48),
-                ),
-                onPressed: _saving ? null : _saveAll,
-                icon: Icon(_saving ? Icons.hourglass_top : Icons.save),
-                label: Text(l10n.commonSave),
-              ),
-            ),
-          ),
-        ),
+        bottomNavigationBar: _saveBar(l10n),
       ),
     );
   }
+
+  /// The one Save, offered only while a setting differs from what is stored (#4646).
+  Widget _saveBar(AppLocalizations l10n) => Material(
+        elevation: 3,
+        child: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(AppSpacing.md),
+            child: FilledButton.icon(
+              key: const ValueKey('billing-save'),
+              style: FilledButton.styleFrom(
+                minimumSize: const Size.fromHeight(48),
+              ),
+              onPressed: _saving || !_unsaved ? null : _saveAll,
+              icon: Icon(_saving ? Icons.hourglass_top : Icons.save),
+              label: Text(l10n.commonSave),
+            ),
+          ),
+        ),
+      );
 }

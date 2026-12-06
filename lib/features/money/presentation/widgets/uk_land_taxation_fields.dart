@@ -48,6 +48,9 @@ class UkLandTaxationForm extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// #4646 -- fires on a switch (the form itself) and on every keystroke.
+  Listenable get changes => Listenable.merge([this, date, reference]);
+
   @override
   void dispose() {
     date.dispose();

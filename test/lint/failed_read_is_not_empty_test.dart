@@ -70,7 +70,7 @@ const _ceilings = <String, int>{
   'lib/features/me': 15,
   'lib/features/members': 19,
   'lib/features/plan': 2,
-  'lib/features/profile': 7,
+  'lib/features/profile': 6,
   'lib/features/reservations': 28,
   'lib/features/search': 0,
   // #4489: the places and items of the groups screen, an item's tags, the

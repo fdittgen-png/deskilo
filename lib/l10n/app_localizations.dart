@@ -8993,6 +8993,12 @@ abstract class AppLocalizations {
   /// **'Issued on {day} for {month}'**
   String billingSubscriptionWhen(String day, String month);
 
+  /// #4646 billing: the package and carnet switches write at once, unlike the page's Save
+  ///
+  /// In en, this message translates to:
+  /// **'A package or a carnet switched on or off applies at once: it does not wait for Save.'**
+  String get billingSwitchesApplyAtOnce;
+
   /// Fee-band hint when the tariff carries its own configured rate (#542)
   ///
   /// In en, this message translates to:

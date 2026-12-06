@@ -2,5 +2,6 @@
   "unsavedChangesTitle": "Quitter sans enregistrer ?",
   "unsavedChangesBody": "Ce que vous avez modifié sur cette page n'est pas encore enregistré.",
   "unsavedChangesKeep": "Continuer la saisie",
-  "unsavedChangesDiscard": "Abandonner les modifications"
+  "unsavedChangesDiscard": "Abandonner les modifications",
+  "billingSwitchesApplyAtOnce": "Un forfait ou un carnet activé ou désactivé s'applique tout de suite : il n'attend pas Enregistrer."
 }

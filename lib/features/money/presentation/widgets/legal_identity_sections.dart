@@ -33,6 +33,10 @@ class LegalMentionControllers {
     special.text = legal.specialMentions;
   }
 
+  /// #4646 -- fires on every keystroke in a mention or the legal form.
+  Listenable get changes =>
+      Listenable.merge([form.changes, registration, paymentTerms, latePenalty, recovery, escompte, insurance, special]);
+
   void dispose() {
     form.dispose();
     for (final c in [

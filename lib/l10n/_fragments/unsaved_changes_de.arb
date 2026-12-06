@@ -2,5 +2,6 @@
   "unsavedChangesTitle": "Ohne Speichern verlassen?",
   "unsavedChangesBody": "Ihre Änderungen auf dieser Seite sind noch nicht gespeichert.",
   "unsavedChangesKeep": "Weiter bearbeiten",
-  "unsavedChangesDiscard": "Änderungen verwerfen"
+  "unsavedChangesDiscard": "Änderungen verwerfen",
+  "billingSwitchesApplyAtOnce": "Ein Paket oder eine Karte, die Sie ein- oder ausschalten, gilt sofort: Sie wartet nicht auf Speichern."
 }
