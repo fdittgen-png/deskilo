@@ -129,10 +129,14 @@ class BillingNewLevelRow extends StatelessWidget {
     super.key,
     required this.controller,
     required this.onAdd,
+    this.error,
   });
 
   final TextEditingController controller;
   final VoidCallback onAdd;
+
+  /// #4650 -- what is wrong with the value typed, under it.
+  final String? error;
 
   @override
   Widget build(BuildContext context) {
@@ -145,6 +149,7 @@ class BillingNewLevelRow extends StatelessWidget {
             controller: controller,
             keyboardType: TextInputType.number,
             label: l10n.billingLevelValue,
+            error: error,
             onSubmitted: (_) => onAdd(),
           ),
         ),
@@ -169,7 +174,11 @@ class BillingPackageTile extends StatelessWidget {
     required this.chargesVat,
     required this.rates,
     required this.onToggle,
+    this.onEdit,
   });
+
+  /// #4650 -- opens the package's correction.
+  final VoidCallback? onEdit;
 
   final Package package;
   final String currencyCode;
@@ -193,6 +202,7 @@ class BillingPackageTile extends StatelessWidget {
     return MergeSemantics(child: ListTile(
       key: ValueKey('package-${package.id}'),
       contentPadding: EdgeInsets.zero,
+      onTap: onEdit,
       title: Text(package.name),
       subtitle: Text(vatLabel == null ? summary : '$summary · $vatLabel'),
       trailing: Switch(
@@ -204,6 +214,13 @@ class BillingPackageTile extends StatelessWidget {
   }
 }
 
+/// #4650 -- the fields of a package as written or corrected, by the key a problem is filed under.
+abstract final class PackageField {
+  static const name = 'name';
+  static const days = 'days';
+  static const price = 'price';
+}
+
 /// The new-package fields: name, day count, price, and the add button.
 class BillingNewPackageRow extends StatelessWidget {
   const BillingNewPackageRow({
@@ -213,7 +230,15 @@ class BillingNewPackageRow extends StatelessWidget {
     required this.days,
     required this.price,
     required this.onAdd,
+    this.errors = const {},
+    this.busy = false,
   });
+
+  /// #4650 -- what is wrong, by [PackageField], under each.
+  final Map<String, String> errors;
+
+  /// #4650 -- while the package is being added: one press makes one package.
+  final bool busy;
 
   /// The workspace currency's symbol, beside the price (#3072).
   final String currencySymbol;
@@ -231,16 +256,20 @@ class BillingNewPackageRow extends StatelessWidget {
         Expanded(
           flex: 3,
           child: AppTextField(
+            key: const ValueKey('billing-package-name'),
             controller: name,
             label: l10n.billingPackageName,
+            error: errors[PackageField.name],
           ),
         ),
         const SizedBox(width: AppSpacing.sm),
         Expanded(
           child: AppTextField(
+            key: const ValueKey('billing-package-days'),
             controller: days,
             keyboardType: TextInputType.number,
             label: l10n.billingPackageDays,
+            error: errors[PackageField.days],
           ),
         ),
         const SizedBox(width: AppSpacing.sm),
@@ -251,13 +280,14 @@ class BillingNewPackageRow extends StatelessWidget {
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
             label: l10n.servicesPrice,
             suffixText: currencySymbol,
+            error: errors[PackageField.price],
           ),
         ),
         IconButton(
           key: const ValueKey('billing-add-package'),
           icon: const Icon(Icons.add_circle_outline),
           tooltip: l10n.billingAddPackage,
-          onPressed: onAdd,
+          onPressed: busy ? null : onAdd,
         ),
       ],
     );

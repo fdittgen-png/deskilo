@@ -417,5 +417,41 @@
         "type": "int"
       }
     }
+  },
+  "billingLevelRange": "A percentage from 1 to 100.",
+  "@billingLevelRange": {
+    "description": "Pricing page, under the new subscription level field: the value typed is not a percentage the page accepts."
+  },
+  "billingPackageDaysInvalid": "A whole number of days, at least 1.",
+  "@billingPackageDaysInvalid": {
+    "description": "Pricing page, under a day package's number of days: what was typed is not a whole number of at least one."
+  },
+  "billingPackageEdit": "Correct the package",
+  "@billingPackageEdit": {
+    "description": "Title of the sheet that corrects a day package's name, days and price."
+  },
+  "billingPackageEditNote": "A package already bought keeps the name, the days and the price it was bought at.",
+  "@billingPackageEditNote": {
+    "description": "Note at the top of the package correction sheet: past purchases keep what they were bought at."
+  },
+  "billingShowSwitchedOff": "Show the switched-off ones",
+  "@billingShowSwitchedOff": {
+    "description": "Switch under a list of packages or carnets that also shows the ones switched off."
+  },
+  "masterDataDayPackagesDesc": "Days a member buys at once, at their own price.",
+  "@masterDataDayPackagesDesc": {
+    "description": "Line under the Day packages card on the Master data page: what a day package is."
+  },
+  "masterDataCarnetsDesc": "Bundles of half-days a member buys and spends on bookings.",
+  "@masterDataCarnetsDesc": {
+    "description": "Line under the Carnets card on the Master data page: what a carnet is."
+  },
+  "masterDataFeeBandsDesc": "What a subscription costs at each share of the month.",
+  "@masterDataFeeBandsDesc": {
+    "description": "Line under the Fee bands card on the Master data page: what the fee bands set."
+  },
+  "billingPackageNotSaved": "The package was not saved. Try again.",
+  "@billingPackageNotSaved": {
+    "description": "Said when saving it failed: what was not saved, and to try again."
   }
 }
