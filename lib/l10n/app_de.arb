@@ -3140,6 +3140,7 @@
   "billingCustomerLinkSend": "Unternehmen anfragen",
   "billingCustomerLinkTarget": "Dieser Code öffnet keine Anfrage: Er ist vielleicht falsch eingegeben, verwendet, abgelaufen oder widerrufen oder gehört Ihrem eigenen Unternehmen. Bitten Sie das Unternehmen um einen neuen Code. Es wurde nichts gespeichert.",
   "billingCustomerLinkVerified": "Bestätigtes Unternehmen",
+  "billingCustomerLinkedTo": "Verknüpft mit {business}",
   "billingCustomerManage": "Verwalten",
   "billingCustomerNameNeeded": "Geben Sie eine Firma oder einen Namen ein.",
   "billingCustomerNewTitle": "Neuer Rechnungskunde",
@@ -6645,6 +6646,7 @@
   "@engagementCancelReason": {
     "description": "service engagements (#4178)"
   },
+  "engagementCancelReasonMissing": "Geben Sie an, warum storniert wird.",
   "engagementCorrectedBy": "Korrigiert durch {number}",
   "@engagementCorrectedBy": {
     "description": "service engagements (#4178)",
@@ -6654,7 +6656,8 @@
       }
     }
   },
-  "engagementDirect": "Direkt vereinbart",
+  "engagementDescriptionMissing": "Geben Sie an, was bestellt ist.",
+  "engagementDirect": "Direkt angelegt",
   "@engagementDirect": {
     "description": "service engagements (#4178)"
   },
@@ -6716,6 +6719,7 @@
       }
     }
   },
+  "engagementQuantityMissing": "Geben Sie eine Menge über null an.",
   "engagementRefusedDenied": "Ihre Rolle erlaubt das nicht.",
   "@engagementRefusedDenied": {
     "description": "service engagements (#4178)"
@@ -6744,7 +6748,10 @@
   "@engagementRefusedUnknown": {
     "description": "service engagements (#4178)"
   },
-  "engagementSave": "Vereinbaren",
+  "engagementSaidCancelled": "Der Auftrag ist storniert.",
+  "engagementSaidDone": "Der Auftrag ist erledigt.",
+  "engagementSaidStarted": "Der Auftrag ist begonnen.",
+  "engagementSave": "Auftrag anlegen",
   "@engagementSave": {
     "description": "service engagements (#4178)"
   },

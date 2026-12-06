@@ -20,21 +20,15 @@ class SupabaseBillingAccessRepository implements BillingAccessRepository {
     String workspaceId,
     String subjectId,
   ) async {
+    // #4640 -- through its reader (1101): each grant with the name of the
+    // account that accepted it, which the table does not let a seller read
     final rows = await _asRefusal(
-      () => fetchConfigurationList(
-        table: 'billing_access_grants',
-        build: () => _client
-            .from('billing_access_grants')
-            .select(
-              'id, financial_subject_id, invited_at, expires_at, accepted_at, '
-              'revoked_at, revoke_reason',
-            )
-            .eq('workspace_id', workspaceId)
-            .eq('financial_subject_id', subjectId)
-            .order('invited_at', ascending: false)
-            .order('id', ascending: true),
+      () => _client.rpc<Object?>(
+        'billing_access_grants_v1',
+        params: {'p_workspace_id': workspaceId, 'p_subject_id': subjectId},
       ),
     );
+    if (rows is! List) return const [];
     return [for (final row in rows) BillingAccessGrant.fromJson(row)];
   }
 

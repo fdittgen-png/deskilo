@@ -100,7 +100,10 @@ class ServiceFulfilmentsScreen extends ConsumerWidget {
       workspaceId: workspaceId,
       customers: customers,
     );
-    if (made && context.mounted) ref.invalidate(serviceFulfilmentsProvider(workspaceId));
+    if (made == null || !context.mounted) return;
+    ref.invalidate(serviceFulfilmentsProvider(workspaceId));
+    // #4638 -- the engagement just added is the one on screen
+    openRecord(context, _listPath, made);
   }
 }
 

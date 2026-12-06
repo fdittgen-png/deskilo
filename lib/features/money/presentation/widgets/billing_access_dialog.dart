@@ -329,6 +329,10 @@ class _GrantRow extends StatelessWidget {
       key: ValueKey('billing-access-grant-${grant.id}'),
       contentPadding: EdgeInsets.zero,
       title: Text(text),
+      // #4640 -- who accepted it (1101); nothing while it waits
+      subtitle: grant.account.isEmpty
+          ? null
+          : Text(grant.account, key: ValueKey('billing-access-grant-account-${grant.id}')),
       trailing: live
           ? TextButton(
               key: ValueKey('billing-access-revoke-${grant.id}'),

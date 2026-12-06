@@ -50,6 +50,7 @@ FakeBillingAccessRepository _access(String ws) => FakeBillingAccessRepository(
   clock: () => DateTime.utc(2026, 11, 24, 9),
   customerOf: (w, id) => w == ws && id == _lumi.subjectId ? _lumi : null,
   workspaceNameOf: (_) => 'Atelier du Marché',
+  accountNameOf: (userId) => userId == 'user-mara' ? 'Mara LENZ' : '',
 );
 
 Future<(FakeBillingAccessRepository, String)> _openSeller(
@@ -201,6 +202,25 @@ void main() {
           findsOneWidget,
         );
         expect((await access.grantsOf(ws, 'c-1')).single.revokedAt, isNotNull);
+      });
+
+      // #4640 -- each grant says who it is
+      testWidgets('an accepted grant names the account that holds it; one that '
+          'waits names nobody', (tester) async {
+        final (access, ws) = await _openSeller(tester, size);
+        access.seedAccepted(ws, 'c-1', 'MARA2026', principal: 'user-mara');
+        await _openAccessDialog(tester);
+        await tester.tap(find.byKey(const ValueKey('billing-access-invite')));
+        await _settle(tester);
+
+        final grants = await access.grantsOf(ws, 'c-1');
+        final accepted = grants.singleWhere((g) => g.acceptedAt != null);
+        final waiting = grants.singleWhere((g) => g.acceptedAt == null);
+        expect(
+          tester.widget<Text>(find.byKey(ValueKey('billing-access-grant-account-${accepted.id}'))).data,
+          'Mara LENZ',
+        );
+        expect(find.byKey(ValueKey('billing-access-grant-account-${waiting.id}')), findsNothing);
       });
 
       testWidgets('without the right the refusal is worded and nothing is '

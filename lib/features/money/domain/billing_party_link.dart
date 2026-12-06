@@ -33,10 +33,15 @@ class BillingPartyLink {
     required this.requestedAt,
     this.decidedAt,
     this.revokedAt,
+    this.business = '',
   });
 
 
   final String id;
+
+  /// #4640 -- the name of the business the customer is linked to, once it
+  /// confirmed the link (1101); empty before.
+  final String business;
 
   /// The billing customer's subject in the seller's business.
   final String subjectId;

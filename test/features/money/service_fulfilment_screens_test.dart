@@ -355,10 +355,11 @@ void main() {
         expect(all.single.scope.description, 'Workshop');
         expect(all.single.scope.quantity, '2');
         expect(all.single.scope.unit, 'kg');
-        for (final word
-            in name == 'phone' ? ['2 kg · Workshop'] : ['2 kg', 'Workshop']) {
-          expect(find.text(word), findsOneWidget);
-        }
+        // #4638 -- the engagement just added is the one on screen
+        expect(
+          tester.widget<Text>(find.byKey(const ValueKey('engagement-title'))).data,
+          '2 kg · Workshop',
+        );
       });
 
       testWidgets(
@@ -378,7 +379,9 @@ void main() {
           await _tap(tester, 'engagement-direct-save');
 
           expect(await s.repo.fulfilments(s.workspaceId), isEmpty);
-          expect(find.text(_en.engagementRefusedIncomplete), findsWidgets);
+          // #4638 -- each field its own sentence
+          expect(find.text(_en.engagementDescriptionMissing), findsOneWidget);
+          expect(find.text(_en.engagementQuantityMissing), findsOneWidget);
         },
       );
 
@@ -404,6 +407,7 @@ void main() {
             findsOneWidget,
           );
           expect(find.text(_en.engagementStateStarted), findsWidgets);
+          expect(find.text(_en.engagementSaidStarted), findsOneWidget, reason: '#4638 -- the step is said');
           await _tap(tester, 'engagement-step-done');
 
           final e = await s.repo.fulfilment(s.workspaceId, id);
@@ -474,7 +478,7 @@ void main() {
           await _tap(tester, 'engagement-step-cancelled');
           await _tap(tester, 'engagement-cancel-confirm');
           expect(
-            find.text(_en.engagementRefusedIncomplete),
+            find.text(_en.engagementCancelReasonMissing),
             findsOneWidget,
             reason: 'no reason: nothing is sent',
           );
@@ -536,6 +540,26 @@ void main() {
     );
     await _settle(tester);
     expect(find.byType(ReadFailureBanner), findsOneWidget);
+  });
+
+  // #4634 -- a choice the form needs shows its problem under it
+  testWidgets('saved without a customer, the customer field says what is missing', (tester) async {
+    final s = await _open(tester, const Size(1440, 900), '/money/engagements', seeded: false);
+    await _tap(tester, 'engagement-new');
+    await tester.enterText(find.byKey(const ValueKey('engagement-direct-description')), 'Workshop');
+    await _tap(tester, 'engagement-direct-save');
+
+    InputDecorator customer() => tester.widget<InputDecorator>(
+      find.descendant(of: find.byKey(const ValueKey('engagement-direct-customer')), matching: find.byType(InputDecorator)),
+    );
+    expect(customer().decoration.errorText, _en.quoteChooseCustomer);
+    expect(await s.repo.fulfilments(s.workspaceId), isEmpty, reason: 'nothing is sent');
+
+    await tester.tap(find.byKey(const ValueKey('engagement-direct-customer')));
+    await _settle(tester);
+    await tester.tap(find.text('Atelier Lumi').last);
+    await _settle(tester);
+    expect(customer().decoration.errorText, isNull, reason: 'a chosen customer clears it');
   });
 
   // #4635 -- the request identity follows what the form asks

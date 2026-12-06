@@ -38,5 +38,6 @@
   "businessLinkCodeRevoked": "Révoqué",
   "businessLinkCodeExpired": "Expiré",
   "businessLinkCodesEmpty": "Aucun code créé.",
-  "billingCustomerLinkCodeField": "Le code de liaison qu’elle vous a donné"
+  "billingCustomerLinkCodeField": "Le code de liaison qu’elle vous a donné",
+  "billingCustomerLinkedTo": "Lié à {business}"
 }
