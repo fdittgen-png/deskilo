@@ -21172,6 +21172,7 @@
   "sessionPlannerConflictTitle": "La bozza non è stata pubblicata",
   "sessionPlannerCopied": "{count, plural, one{{count} lezione copiata nella bozza} other{{count} lezioni copiate nella bozza}}",
   "sessionPlannerCopyWeek": "Copia la settimana scorsa",
+  "sessionPlannerDayEmpty": "Nessuna lezione in questo giorno.",
   "sessionPlannerDiscard": "Scarta la bozza",
   "sessionPlannerDraftCount": "{count, plural, one{{count} modifica da pubblicare} other{{count} modifiche da pubblicare}}",
   "sessionPlannerDraftEmpty": "Ancora nulla di pianificato. Clicchi su un orario libero, trascini un corso o prema N.",

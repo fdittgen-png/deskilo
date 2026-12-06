@@ -21172,6 +21172,7 @@
   "sessionPlannerConflictTitle": "El borrador no se publicó",
   "sessionPlannerCopied": "{count, plural, one{{count} clase copiada en el borrador} other{{count} clases copiadas en el borrador}}",
   "sessionPlannerCopyWeek": "Copiar la semana pasada",
+  "sessionPlannerDayEmpty": "Ninguna clase ese día.",
   "sessionPlannerDiscard": "Descartar el borrador",
   "sessionPlannerDraftCount": "{count, plural, one{{count} cambio por publicar} other{{count} cambios por publicar}}",
   "sessionPlannerDraftEmpty": "Nada planificado todavía. Haga clic en un hueco libre, arrastre una clase o pulse N.",

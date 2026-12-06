@@ -10845,6 +10845,7 @@ Map<String, _Getter> _part22() => {
   'serviceCategoryNameTaken': (l) => l.serviceCategoryNameTaken,
   'servicesName': (l) => l.servicesName,
   'sessionHeldRevoked': (l) => l.sessionHeldRevoked,
+  'sessionPlannerDayEmpty': (l) => l.sessionPlannerDayEmpty,
   'sessionPlannerNothingToCopy': (l) => l.sessionPlannerNothingToCopy,
   'sessionProductCategories': (l) => l.sessionProductCategories,
   'sessionProductQuota': (l) => l.sessionProductQuota,

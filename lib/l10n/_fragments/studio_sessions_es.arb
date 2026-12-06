@@ -386,5 +386,6 @@
   "sessionPlannerCopyWeek": "Copiar la semana pasada",
   "sessionPlannerCopied": "{count, plural, one{{count} clase copiada en el borrador} other{{count} clases copiadas en el borrador}}",
   "sessionPlannerNothingToCopy": "La semana pasada no tiene ninguna clase que su horario no repita ya.",
-  "sessionPlannerChangeCopied": "Copiada: {service}, {date} {time}"
+  "sessionPlannerChangeCopied": "Copiada: {service}, {date} {time}",
+  "sessionPlannerDayEmpty": "Ninguna clase ese día."
 }
