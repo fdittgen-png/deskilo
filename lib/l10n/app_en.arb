@@ -7390,6 +7390,10 @@
   "@billingFeeBands": {
     "description": "Section header of the fee-band editor"
   },
+  "billingLevelRange": "A percentage from 1 to 100.",
+  "@billingLevelRange": {
+    "description": "Pricing page, under the new subscription level field: the value typed is not a percentage the page accepts."
+  },
   "billingLevelValue": "Level (1–100)",
   "@billingLevelValue": {
     "description": "Label of the new-level percentage input"
@@ -7406,9 +7410,25 @@
   "@billingPackageDays": {
     "description": "Label of the new-package day-count field"
   },
+  "billingPackageDaysInvalid": "A whole number of days, at least 1.",
+  "@billingPackageDaysInvalid": {
+    "description": "Pricing page, under a day package's number of days: what was typed is not a whole number of at least one."
+  },
+  "billingPackageEdit": "Correct the package",
+  "@billingPackageEdit": {
+    "description": "Title of the sheet that corrects a day package's name, days and price."
+  },
+  "billingPackageEditNote": "A package already bought keeps the name, the days and the price it was bought at.",
+  "@billingPackageEditNote": {
+    "description": "Note at the top of the package correction sheet: past purchases keep what they were bought at."
+  },
   "billingPackageName": "Name",
   "@billingPackageName": {
     "description": "Label of the new-package name field"
+  },
+  "billingPackageNotSaved": "The package was not saved. Try again.",
+  "@billingPackageNotSaved": {
+    "description": "Said when saving it failed: what was not saved, and to try again."
   },
   "billingPackageSummary": "{days, plural, one{{days} day · {price}} other{{days} days · {price}}}",
   "@billingPackageSummary": {
@@ -7458,6 +7478,10 @@
   "billingSaved": "Saved.",
   "@billingSaved": {
     "description": "Snackbar after a successful billing save"
+  },
+  "billingShowSwitchedOff": "Show the switched-off ones",
+  "@billingShowSwitchedOff": {
+    "description": "Switch under a list of packages or carnets that also shows the ones switched off."
   },
   "billingSubscriptionAuto": "Issue automatically",
   "@billingSubscriptionAuto": {
@@ -9652,9 +9676,17 @@
   "@carnetHalfDays": {
     "description": "#1279 carnets: carnetHalfDays"
   },
+  "carnetHalfDaysRange": "From 1 to 500 half-days.",
+  "@carnetHalfDaysRange": {
+    "description": "Pricing page, under a new carnet's number of half-days: the value must be from 1 to 500."
+  },
   "carnetName": "Name",
   "@carnetName": {
     "description": "#1279 carnets: carnetName"
+  },
+  "carnetNotSaved": "The carnet was not saved. Try again.",
+  "@carnetNotSaved": {
+    "description": "Said when saving it failed: what was not saved, and to try again."
   },
   "carnetSell": "Sell a carnet",
   "@carnetSell": {
@@ -9679,6 +9711,10 @@
   "carnetValidity": "Valid for (months, empty = never expires)",
   "@carnetValidity": {
     "description": "#1279 carnets: carnetValidity"
+  },
+  "carnetValidityInvalid": "A whole number of months, or nothing for no end.",
+  "@carnetValidityInvalid": {
+    "description": "Pricing page, under a new carnet's validity in months: a whole number, or empty for a carnet that never ends."
   },
   "carnetsEmpty": "No carnet yet.",
   "@carnetsEmpty": {
@@ -30015,6 +30051,10 @@
   "@masterDataAccountingExportProfilesDesc": {
     "description": "#4532 accounting export profiles: masterDataAccountingExportProfilesDesc"
   },
+  "masterDataCarnetsDesc": "Bundles of half-days a member buys and spends on bookings.",
+  "@masterDataCarnetsDesc": {
+    "description": "Line under the Carnets card on the Master data page: what a carnet is."
+  },
   "masterDataCount": "{count, plural, =0{No records} one{{count} record} other{{count} records}}",
   "@masterDataCount": {
     "description": "#4485 how many records a kind of master data holds, on its card",
@@ -30032,9 +30072,17 @@
   "@masterDataDataStoresDesc": {
     "description": "#4534 privacy records: masterDataDataStoresDesc"
   },
+  "masterDataDayPackagesDesc": "Days a member buys at once, at their own price.",
+  "@masterDataDayPackagesDesc": {
+    "description": "Line under the Day packages card on the Master data page: what a day package is."
+  },
   "masterDataExpenseCategoriesDesc": "The categories an expense or a receipt is filed under: your own list, in your own words.",
   "@masterDataExpenseCategoriesDesc": {
     "description": "#4512 expense categories: masterDataExpenseCategoriesDesc"
+  },
+  "masterDataFeeBandsDesc": "What a subscription costs at each share of the month.",
+  "@masterDataFeeBandsDesc": {
+    "description": "Line under the Fee bands card on the Master data page: what the fee bands set."
   },
   "masterDataGroupCatalogue": "Catalogue",
   "@masterDataGroupCatalogue": {
