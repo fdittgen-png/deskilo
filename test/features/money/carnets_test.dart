@@ -65,6 +65,22 @@ void main() {
     expect(credits.products.single.active, isFalse);
   });
 
+  // #4650 -- a carnet is corrected in its sheet; a sale keeps what it was sold with
+  testWidgets('a carnet is corrected in its sheet', (tester) async {
+    final credits = FakeCreditRepository();
+    await credits.createCreditProduct('ws-1', name: 'Carnet 10', halfDays: 10, priceCents: 5000);
+    await _pumpBilling(tester, credits, carnetsOn: true);
+    final id = credits.products.single.id;
+    await tester.ensureVisible(find.byKey(ValueKey('carnet-edit-$id')));
+    await tester.tap(find.byKey(ValueKey('carnet-edit-$id')));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const ValueKey('carnet-edit-name')), 'Carnet 12');
+    await tester.enterText(find.byKey(const ValueKey('carnet-edit-half-days')), '12');
+    await tester.tap(find.byKey(const ValueKey('carnet-edit-save')));
+    await tester.pumpAndSettle();
+    expect([credits.products.single.name, credits.products.single.halfDays], ['Carnet 12', 12]);
+  });
+
   // #4650 -- a carnet with a wrong value says which field, and adds nothing
   testWidgets('a carnet whose price cannot be read says so under the price', (tester) async {
     final credits = FakeCreditRepository();

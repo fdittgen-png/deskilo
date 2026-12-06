@@ -4275,6 +4275,14 @@
   "captureWebNotice": "Su navegador no puede impedir capturas de pantalla de esta conversación.",
   "carnetAdd": "Añadir bono",
   "carnetBalance": "{count, plural, =0{No quedan medias jornadas} one{Queda 1 media jornada} other{Quedan {count} medias jornadas}}",
+  "carnetEdit": "Corregir el carnet",
+  "@carnetEdit": {
+    "description": "Title of the sheet, and the tooltip of the button, that corrects a carnet."
+  },
+  "carnetEditNote": "Un carnet ya vendido conserva las medias jornadas y el precio con que se vendió.",
+  "@carnetEditNote": {
+    "description": "Note at the top of the carnet correction sheet: past sales keep what they were sold with."
+  },
   "carnetHalfDays": "Medias jornadas",
   "carnetHalfDaysRange": "De 1 a 500 medias jornadas.",
   "@carnetHalfDaysRange": {

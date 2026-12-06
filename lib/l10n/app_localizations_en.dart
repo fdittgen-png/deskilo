@@ -7380,6 +7380,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get carnetEdit => 'Correct the carnet';
+
+  @override
+  String get carnetEditNote =>
+      'A carnet already sold keeps the half-days and the price it was sold with.';
+
+  @override
   String get carnetHalfDays => 'Half-days';
 
   @override
