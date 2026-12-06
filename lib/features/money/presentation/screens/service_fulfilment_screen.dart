@@ -34,6 +34,7 @@ import '../engagements/engagement_invoice_link.dart';
 import '../engagements/engagement_text.dart';
 import '../invoicing/invoicing_customer_actions.dart' show invoicesPath;
 import '../quotes/quote_text.dart';
+import '../standalone/standalone_invoice_screen.dart' show StandaloneInvoiceScreen;
 import 'money_view_data.dart';
 
 class ServiceFulfilmentScreen extends ConsumerStatefulWidget {
@@ -55,40 +56,63 @@ class _State extends ConsumerState<ServiceFulfilmentScreen> {
   /// The request identity of a step whose answer is not known yet, by its intent.
   final _pending = <String, String>{};
 
-  Future<void> _step(String workspaceId, ServiceFulfilment e, FulfilmentState to, {String reason = ''}) async {
+  Future<void> _step(String workspaceId, ServiceFulfilment e, FulfilmentState to, {String reason = ''}) {
     final l10n = context.l10n;
     final intent = '${e.id}|${e.revision}|${to.wire}|$reason';
+    final requestId = _pending.putIfAbsent(intent, newRequestId);
+    return _send(
+      workspaceId,
+      e.id,
+      () => ref.read(serviceFulfilmentCommandProvider).step(workspaceId, e, to: to, requestId: requestId, reason: reason),
+      // #4638 -- a step taken is said
+      done: switch (to) {
+        FulfilmentState.started => l10n.engagementSaidStarted,
+        FulfilmentState.done => l10n.engagementSaidDone,
+        FulfilmentState.cancelled => l10n.engagementSaidCancelled,
+        FulfilmentState.ordered => engagementStateLabel(l10n, to),
+      },
+      // the request identity is kept for the retry of an answer that never came
+      settled: () => _pending.remove(intent),
+    );
+  }
+
+  /// One command on the engagement: busy while it is out; done is said, a refusal is worded under it and the
+  /// engagement read again (a stale or refused step is answered by what the engagement is now), an answer that never
+  /// came is said and may be asked again.
+  Future<void> _send<T>(
+    String workspaceId,
+    String fulfilmentId,
+    Future<CommandOutcome<T>> Function() send, {
+    required String done,
+    VoidCallback? settled,
+  }) async {
+    final l10n = context.l10n;
     setState(() {
       _busy = true;
       _said = null;
     });
-    final outcome = await ref
-        .read(serviceFulfilmentCommandProvider)
-        .step(workspaceId, e, to: to, requestId: _pending.putIfAbsent(intent, newRequestId), reason: reason);
+    final outcome = await send();
     if (!mounted) return;
-    switch (outcome) {
-      case CommandDone():
-        _pending.remove(intent);
-        _said = null;
-        // #4638 -- a step taken is said
-        AppSnack.success(context, switch (to) {
-          FulfilmentState.started => l10n.engagementSaidStarted,
-          FulfilmentState.done => l10n.engagementSaidDone,
-          FulfilmentState.cancelled => l10n.engagementSaidCancelled,
-          FulfilmentState.ordered => engagementStateLabel(l10n, to),
-        });
-        ref
-          ..invalidate(serviceFulfilmentProvider((workspaceId: workspaceId, fulfilmentId: e.id)))
-          ..invalidate(serviceFulfilmentsProvider(workspaceId));
-      case CommandRefused(refusal: Refusal(cause: final FulfilmentRefusal refusal)):
-        _pending.remove(intent);
-        _said = engagementRefusalText(l10n, refusal);
-        // a stale or refused step is answered by what the engagement is now
-        ref.invalidate(serviceFulfilmentProvider((workspaceId: workspaceId, fulfilmentId: e.id)));
-      case _:
-        _said = l10n.engagementUnreached; // the request identity is kept for the retry
+    final refusal = switch (outcome) {
+      CommandRefused(refusal: Refusal(cause: final FulfilmentRefusal r)) => r,
+      _ => null,
+    };
+    final answered = outcome is CommandDone || refusal != null;
+    if (answered) {
+      settled?.call();
+      ref.invalidate(serviceFulfilmentProvider((workspaceId: workspaceId, fulfilmentId: fulfilmentId)));
     }
-    setState(() => _busy = false);
+    if (outcome is CommandDone) {
+      AppSnack.success(context, done);
+      ref.invalidate(serviceFulfilmentsProvider(workspaceId));
+    }
+    setState(() {
+      _busy = false;
+      _said = switch (refusal) {
+        final r? => engagementRefusalText(l10n, r),
+        null => answered ? null : l10n.engagementUnreached,
+      };
+    });
   }
 
   Future<void> _cancel(String workspaceId, ServiceFulfilment e) async {
@@ -102,28 +126,14 @@ class _State extends ConsumerState<ServiceFulfilmentScreen> {
   Future<void> _link(String workspaceId, ServiceFulfilment e) async {
     final line = await chooseLinkedLine(context, e);
     if (line == null || !mounted) return;
-    final l10n = context.l10n;
-    setState(() {
-      _busy = true;
-      _said = null;
-    });
-    final outcome = await ref
-        .read(serviceFulfilmentCommandProvider)
-        .linkInvoice(workspaceId, e.id, invoiceId: line.invoiceId, lineId: line.lineId);
-    if (!mounted) return;
-    switch (outcome) {
-      case CommandDone():
-        AppSnack.success(context, l10n.engagementSaidLinked);
-        ref
-          ..invalidate(serviceFulfilmentProvider((workspaceId: workspaceId, fulfilmentId: e.id)))
-          ..invalidate(serviceFulfilmentsProvider(workspaceId));
-      case CommandRefused(refusal: Refusal(cause: final FulfilmentRefusal refusal)):
-        _said = engagementRefusalText(l10n, refusal);
-        ref.invalidate(serviceFulfilmentProvider((workspaceId: workspaceId, fulfilmentId: e.id)));
-      case _:
-        _said = l10n.engagementUnreached;
-    }
-    setState(() => _busy = false);
+    await _send(
+      workspaceId,
+      e.id,
+      () => ref
+          .read(serviceFulfilmentCommandProvider)
+          .linkInvoice(workspaceId, e.id, invoiceId: line.invoiceId, lineId: line.lineId),
+      done: context.l10n.engagementSaidLinked,
+    );
   }
 
   /// The engagement once it is read, for the page's title.
@@ -296,7 +306,7 @@ class _Content extends ConsumerWidget {
             if (canInvoice && item.invoices.isEmpty)
               FilledButton.tonal(
                 key: const ValueKey('engagement-invoice-it'),
-                onPressed: busy ? null : () => context.push('${Routes.invoicingStandaloneNew}?engagement=${item.id}'),
+                onPressed: busy ? null : () => context.push('${Routes.invoicingStandaloneNew}?${StandaloneInvoiceScreen.engagementQuery}=${item.id}'),
                 child: Text(l10n.engagementInvoiceIt),
               ),
             OutlinedButton(

@@ -22,6 +22,7 @@ import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/inline_banner.dart';
 import '../../../../core/ui/kit/page_title.dart';
+import '../../../../core/ui/loading_view.dart';
 import '../../application/issue_attempt.dart';
 import '../../application/issue_standalone_invoice.dart';
 import '../../domain/billing_customer.dart';
@@ -46,6 +47,9 @@ class StandaloneInvoiceScreen extends ConsumerStatefulWidget {
   /// #4636 -- the direct engagement this invoice bills: its customer and its line are written in, and the issued line is
   /// linked to it.
   final String? engagementId;
+
+  /// The query parameter that names [engagementId] in the page's address.
+  static const engagementQuery = 'engagement';
 
   @override
   ConsumerState<StandaloneInvoiceScreen> createState() => _State();
@@ -228,7 +232,7 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
         padding: const EdgeInsets.all(16),
         children: [
           if (_waiting)
-            const Center(child: CircularProgressIndicator())
+            const LoadingView()
           else
             _composer(context, workspaceId, locked),
           ..._status(context),

@@ -10,7 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
-import '../../../../core/ui/async_read_body.dart' show ReadFailureBanner;
+import '../../../../core/ui/async_read_body.dart';
 import '../../domain/service_fulfilment.dart';
 import '../../providers/money_providers.dart' show invoicesProvider;
 
@@ -19,7 +19,7 @@ typedef LinkableLine = ({String invoiceId, String number, String lineId, String 
 
 /// The lines of [invoices] that may bill [engagement]: of an invoice issued to its customer for a positive total, neither
 /// voided nor a credit note nor one it is already billed on; a commercial line that credits no other.
-List<LinkableLine> linkableLines(List<Invoice> invoices, ServiceFulfilment engagement) {
+List<LinkableLine> _linkableLines(List<Invoice> invoices, ServiceFulfilment engagement) {
   final billed = {for (final i in engagement.invoices) i.invoiceId};
   return [
     for (final i in invoices)
@@ -39,12 +39,12 @@ List<LinkableLine> linkableLines(List<Invoice> invoices, ServiceFulfilment engag
 Future<LinkableLine?> chooseLinkedLine(BuildContext context, ServiceFulfilment engagement) => showTask<LinkableLine>(
   context,
   size: TaskSize.standard,
-  builder: (_) => EngagementLinkDialog(engagement: engagement),
+  builder: (_) => _EngagementLinkDialog(engagement: engagement),
 );
 
 /// The lines [chooseLinkedLine] offers.
-class EngagementLinkDialog extends ConsumerWidget {
-  const EngagementLinkDialog({super.key, required this.engagement});
+class _EngagementLinkDialog extends ConsumerWidget {
+  const _EngagementLinkDialog({required this.engagement});
 
   final ServiceFulfilment engagement;
 
@@ -64,31 +64,30 @@ class EngagementLinkDialog extends ConsumerWidget {
               CloseButton(key: const ValueKey('engagement-link-dismiss'), onPressed: () => Navigator.of(context).pop()),
             ],
           ),
-          Flexible(child: switch (read) {
-          AsyncData(:final value) => switch (linkableLines(value, engagement)) {
-            final lines when lines.isEmpty => Text(l10n.engagementLinkNone, key: const ValueKey('engagement-link-none')),
-            final lines => ListView(
-              shrinkWrap: true,
-              children: [
-                Text(l10n.engagementLinkChoose),
-                for (final line in lines)
-                  ListTile(
-                    key: ValueKey('engagement-link-${line.invoiceId}-${line.lineId}'),
-                    contentPadding: EdgeInsets.zero,
-                    title: Text(line.number),
-                    subtitle: Text(line.label),
-                    onTap: () => Navigator.of(context).pop(line),
-                  ),
-              ],
+          Flexible(
+            child: AsyncReadBody<List<Invoice>>.part(
+              value: read,
+              retryKey: const ValueKey('engagement-link-retry'),
+              onRetry: () => ref.invalidate(invoicesProvider),
+              data: (invoices) => switch (_linkableLines(invoices, engagement)) {
+                final lines when lines.isEmpty => Text(l10n.engagementLinkNone, key: const ValueKey('engagement-link-none')),
+                final lines => ListView(
+                  shrinkWrap: true,
+                  children: [
+                    Text(l10n.engagementLinkChoose),
+                    for (final line in lines)
+                      ListTile(
+                        key: ValueKey('engagement-link-${line.invoiceId}-${line.lineId}'),
+                        contentPadding: EdgeInsets.zero,
+                        title: Text(line.number),
+                        subtitle: Text(line.label),
+                        onTap: () => Navigator.of(context).pop(line),
+                      ),
+                  ],
+                ),
+              },
             ),
-          },
-          AsyncError(:final error) => ReadFailureBanner(
-            error: error,
-            retryKey: const ValueKey('engagement-link-retry'),
-            onRetry: () => ref.invalidate(invoicesProvider),
           ),
-          _ => const Center(heightFactor: 2, child: CircularProgressIndicator()),
-          }),
         ],
       ),
     );
