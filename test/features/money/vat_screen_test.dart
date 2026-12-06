@@ -38,6 +38,13 @@ Future<DemoMoney> pumpVat(
   return money;
 }
 
+/// A task opening or closing: a few bounded frames, never an open-ended settle.
+Future<void> _settle(WidgetTester tester) async {
+  for (var i = 0; i < 10; i++) {
+    await tester.pump(const Duration(milliseconds: 100));
+  }
+}
+
 void main() {
   testWidgets('a workspace with no rate says so — VAT is simply off',
       (tester) async {
@@ -129,7 +136,7 @@ void main() {
       expect(find.byKey(const ValueKey('vat-rate-label-0')), findsOneWidget, reason: 'the page stays mounted');
       expect(find.byType(CircularProgressIndicator), findsNothing);
     }
-    await tester.pumpAndSettle();
+    await _settle(tester);
     expect(money.vatRates.single.label, 'Standard rate');
     expect(tester.widget<FilledButton>(find.byKey(const ValueKey('vat-save'))).onPressed, isNull,
         reason: 'what is shown is what was saved');
@@ -338,7 +345,7 @@ void main() {
     await tester.enterText(find.byKey(const ValueKey('vat-law-percent')), '21');
     await tester.enterText(dateText, '1/1/1900');
     await tester.tap(find.byKey(const ValueKey('vat-law-confirm')));
-    await tester.pumpAndSettle();
+    await _settle(tester);
     expect(find.byKey(const ValueKey('vat-law-confirm')), findsOneWidget, reason: 'the task stays open');
     expect(find.textContaining('A day after'), findsOneWidget);
     expect(find.text('21'), findsOneWidget);
@@ -346,11 +353,11 @@ void main() {
     await tester.enterText(find.byKey(const ValueKey('vat-law-percent')), '120');
     await tester.enterText(dateText, '10/1/2026');
     await tester.tap(find.byKey(const ValueKey('vat-law-confirm')));
-    await tester.pumpAndSettle();
+    await _settle(tester);
     expect(find.text('A percentage between 0 and 99.99.'), findsOneWidget);
     await tester.enterText(find.byKey(const ValueKey('vat-law-percent')), '21');
     await tester.tap(find.byKey(const ValueKey('vat-law-confirm')));
-    await tester.pumpAndSettle();
+    await _settle(tester);
     expect(find.byKey(const ValueKey('vat-law-confirm')), findsNothing);
 
     // A third row, dated, and the windows printed.
