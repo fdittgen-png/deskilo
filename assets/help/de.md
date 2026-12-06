@@ -4529,6 +4529,25 @@ Ihre Karten, Probestunden, Einzelstunden und Mitgliedschaften im Betrieb, in dem
 - Pausierte Tage verschieben das Ende einer Karte um ebenso viele Tage; eine Einheit an diesen Tagen wird nicht von ihr bezahlt.
 - Um ein Abonnement zu pausieren oder zu kündigen, wenden Sie sich an den Betrieb: Er nimmt die Änderung vor, und die Abrechnung folgt ihr.
 
+### Teilnehmerliste
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Die für einen Kurs gebuchten Personen, wer gekommen ist und wer nicht: Checken Sie sie beim Eintreffen ein.
+
+**Schritte**
+
+1. Öffnen Sie **Teilnehmerliste** im Menü. Sie listet die Sitzungen des Tages mit der Zahl der Anwesenden und Gebuchten; **Meine** zeigt die Sitzungen, die Sie halten, **Alle** jede Sitzung (alle nur, wenn Ihre Rechte es erlauben). Die Pfeile wechseln den Tag.
+2. Tippen Sie auf eine Sitzung. Ihre Personen stehen unter **Teilnehmende**, jede mit ihrem Status.
+3. Tippen Sie auf **Einchecken**, wenn eine Person eintrifft. Tippen Sie auf **Nicht erschienen** für eine Person, die nach Beginn der Sitzung nicht da ist, und auf **Rückgängig**, um sie wieder zu buchen.
+
+**Gut zu wissen**
+
+- Sie brauchen die Rechte **Teilnehmerlisten der Kurse sehen**, um eine Liste zu lesen, und **Anwesenheit in Kursen erfassen**, um einzuchecken. Administratoren haben sie standardmäßig; andere erhalten sie über die Rollenverwaltung.
+- Das Team erfasst standardmäßig ab 30 Minuten vor dem Beginn (Einstellung **Kurse: Erfassung öffnet (Minuten vorher)**); eine Person erfasst sich in der App ab 15 Minuten vorher bis zum Ende selbst (**Kurse: Selbsterfassung (Minuten vorher)**, 0 schaltet es aus), nie über einen Platz, den das Team als nicht erschienen markiert hat.
+- Die Anwesenheit schließt standardmäßig 30 Minuten nach dem Ende (Einstellung **Kurse: Anwesenheit schließt (Minuten danach)**): danach wird niemand mehr erfasst oder markiert, und wer nicht gekommen ist, gilt dann nach der No-Show-Regel des Betriebs als nicht erschienen.
+- Das Wort für die Personen folgt der Art des Betriebs (Teilnehmer, oder Kunden für eine Praxis oder einen Salon) und kann unter **Wortwahl** umbenannt werden.
+
 ### Datenschutzverzeichnisse
 
 **Zielgruppe:** Inhaber · Administrator:in mit Berechtigung

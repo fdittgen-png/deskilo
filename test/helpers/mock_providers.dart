@@ -297,6 +297,7 @@ List<Override> standardTestOverrides({
   SessionProductRepository? sessionProducts,
   // #3632 -- the bookings; the Demo's book on the test clock unless a test gives one
   SessionBookingPort? sessionBooking,
+  SessionRosterPort? sessionRoster,
   // #3587 — a test of the payments read brings its own; else the Demo's
   // reader over the money fake.
   RecordedPaymentsRepository? recordedPayments,
@@ -433,6 +434,10 @@ List<Override> standardTestOverrides({
     ),
     sessionProductRepositoryProvider.overrideWith((ref) => sessionProducts ?? InMemorySessionProducts()), // #3633
     sessionBookingPortProvider.overrideWith((ref) => sessionBooking ?? DemoSessionBooking(() => kTestNow)),
+    // #3635 — no test reaches the server's roster by accident
+    sessionRosterPortProvider.overrideWith(
+      (ref) => sessionRoster ?? InMemorySessionRoster(sessions: const [], mine: const {}, now: () => kTestNow),
+    ),
     supplierContactRepositoryProvider.overrideWith((ref) => supplierContacts ?? InMemorySupplierContacts()),
     // #3853 — the stored originals of the invoices, in memory.
     invoiceOriginalRepositoryProvider.overrideWithValue(

@@ -75,6 +75,7 @@ const _keysBefore = <String>{
   'drawer-master-data',
   'drawer-availability',
   // #4620 -- the studio group.
+  'drawer-session-roster',
   'drawer-session-timetable',
   'drawer-session-rooms',
   'drawer-session-practitioners',

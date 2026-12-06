@@ -59,5 +59,6 @@ String _sessionsDefault(AppLocalizations l10n, String key) => switch (key) {
       'sessionTimetableService' => l10n.sessionTimetableService,
       'sessionPractitionersTitle' => l10n.sessionPractitionersTitle,
       'sessionTimetablePractitioner' => l10n.sessionTimetablePractitioner,
+      'sessionRosterParticipants' => l10n.sessionRosterParticipants,
       _ => key,
     };

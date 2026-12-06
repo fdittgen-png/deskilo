@@ -21,7 +21,8 @@ AS $function$
                    else perm in ('manageMembers','manageDocuments','manageServices','approveExpenses',
                                  'viewFinances','viewNegotiations','manageNegotiations','paymentTermsEdit',
                                  'manageSites','manageReservations','operateKiosk','exportData','viewPersonalData',
-                                 'deployToDev','accessProd','viewAnalytics','configureTill', 'overrideTillPrice', 'approveCounterDiscounts') end)
+                                 'deployToDev','accessProd','viewAnalytics','configureTill', 'overrideTillPrice', 'approveCounterDiscounts',
+                                 'viewRoster', 'checkInSessions') end)
              or (perm = 'issueInvoices' and public.feature_effective_in(w.feature_flags, 'adminInvoicing'))))
         or (not m.is_admin and not m.is_owner and m.co_owner <> 'active' and w.role_permissions ? 'member' and w.role_permissions->'member' ? perm)));
 $function$

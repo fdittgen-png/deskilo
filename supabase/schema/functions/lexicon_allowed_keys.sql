@@ -32,6 +32,8 @@ AS $function$
     ('reserveWeekView','{}'::text[]),('reserveFullDayChip','{}'::text[]),
     -- #3641: the sessions, what is given and who gives it
     ('sessionBookingTitle','{}'::text[]),('sessionTimetableService','{}'::text[]),
-    ('sessionPractitionersTitle','{}'::text[]),('sessionTimetablePractitioner','{}'::text[])
+    ('sessionPractitionersTitle','{}'::text[]),('sessionTimetablePractitioner','{}'::text[]),
+    -- #3635: who comes to a session, on its roster
+    ('sessionRosterParticipants','{}'::text[])
   ) as t(key, placeholders);
 $function$
