@@ -30,6 +30,7 @@ String tillBoardFailureText(AppLocalizations l10n, Object error) => switch (erro
   TillBoardRefused(reason: TillBoardRefusal.used) => l10n.devicePairingNotWaiting,
   TillBoardRefused(reason: TillBoardRefusal.pending) => l10n.devicePairingPendingRefused,
   TillBoardRefused(reason: TillBoardRefusal.item) => l10n.devicePairingItemRefused, // #4472
+  TillBoardRefused(reason: TillBoardRefusal.place) => l10n.devicePairingPlaceRefused, // #4473
   _ => l10n.devicePairingFailed,
 };
 
@@ -75,6 +76,17 @@ class _BoardCard extends ConsumerWidget {
     } on Object catch (e, st) {
       TraceLogger.instance.log(TraceLevel.info, 'till', 'a till board command refused or failed', error: e, stackTrace: st);
       if (context.mounted) AppSnack.error(context, tillBoardFailureText(l10n, e));
+    }
+    ref.invalidate(connectedTillBoardsProvider(workspaceId));
+  }
+
+  /// #4472, #4473 -- the owner's choice for the board: a seat display's place, or a till's or price tag's purpose.
+  Future<void> _savePurpose(WidgetRef ref, TillBoardChoice choice) async {
+    final port = ref.read(tillBoardPortProvider);
+    if (choice.place case final TillBoardPlace place) {
+      await port.setPlace(board.id, place);
+    } else {
+      await port.setPurpose(board.id, choice.purpose, itemId: choice.itemId);
     }
     ref.invalidate(connectedTillBoardsProvider(workspaceId));
   }
@@ -169,10 +181,7 @@ class _BoardCard extends ConsumerWidget {
                       onPressed: () => showTillBoardPurposeSheet(
                         context,
                         board: board,
-                        save: (purpose, item) async {
-                          await ref.read(tillBoardPortProvider).setPurpose(board.id, purpose, itemId: item);
-                          ref.invalidate(connectedTillBoardsProvider(workspaceId));
-                        },
+                        save: (choice) => _savePurpose(ref, choice),
                       ),
                       child: Text(l10n.devicePairingPurpose),
                     ),

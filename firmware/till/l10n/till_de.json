@@ -88,5 +88,13 @@
   "title_tag": "Preis",
   "st_tag_none": "Kein Artikel für dieses Schild gewählt",
   "st_tag_stale": "Seit %d Min. nicht aktualisiert",
-  "st_tag_till": "Dieses Terminal ist in Deskilo eine Kasse: unter Geräte Preisschild wählen"
+  "st_tag_till": "Dieses Terminal ist in Deskilo eine Kasse: unter Geräte Preisschild wählen",
+  "seat_free": "Frei",
+  "seat_taken": "Belegt",
+  "seat_range": "%s - %s",
+  "seat_next": "Danach: %s - %s",
+  "seat_no_next": "Heute sonst nichts gebucht",
+  "seat_scan": "Scannen zum Einchecken oder Buchen",
+  "st_seat_none": "Kein Platz für diese Anzeige gewählt",
+  "st_seat_other": "Dieses Terminal ist in Deskilo keine Platzanzeige: unter Geräte Platzanzeige wählen"
 }

@@ -61,5 +61,11 @@
   "devicePairingPriceTagNoItem": "Etiqueta de precio: ningún artículo elegido",
   "devicePairingPurposeItem": "Artículo mostrado",
   "devicePairingPurposeItemRequired": "Elija el artículo que muestra la etiqueta",
-  "devicePairingItemRefused": "Este artículo no se vende en este negocio."
+  "devicePairingItemRefused": "Este artículo no se vende en este negocio.",
+  "devicePairingPurposeSeat": "Pantalla de puesto",
+  "devicePairingSeatOf": "Pantalla de puesto: {place}",
+  "devicePairingSeatNoPlace": "Pantalla de puesto: ningún puesto elegido",
+  "devicePairingPurposePlace": "Puesto mostrado",
+  "devicePairingPurposePlaceRequired": "Elija el puesto que muestra la pantalla",
+  "devicePairingPlaceRefused": "Este puesto no está en el plano de este negocio."
 }

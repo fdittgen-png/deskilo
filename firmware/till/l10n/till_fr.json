@@ -88,5 +88,13 @@
   "title_tag": "Prix",
   "st_tag_none": "Aucun article choisi pour cette étiquette",
   "st_tag_stale": "Pas mis à jour depuis %d min",
-  "st_tag_till": "Ce terminal est une caisse dans Deskilo : choisissez Étiquette de prix sous Appareils"
+  "st_tag_till": "Ce terminal est une caisse dans Deskilo : choisissez Étiquette de prix sous Appareils",
+  "seat_free": "Libre",
+  "seat_taken": "Occupé",
+  "seat_range": "%s - %s",
+  "seat_next": "Ensuite : %s - %s",
+  "seat_no_next": "Rien d'autre de réservé aujourd'hui",
+  "seat_scan": "Scannez pour arriver ou réserver",
+  "st_seat_none": "Aucune place choisie pour cet afficheur",
+  "st_seat_other": "Ce terminal n'est pas un afficheur de place dans Deskilo : choisissez Afficheur de place sous Appareils"
 }

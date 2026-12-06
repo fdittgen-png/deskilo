@@ -88,5 +88,13 @@
   "title_tag": "Prezzo",
   "st_tag_none": "Nessun articolo scelto per questo cartellino",
   "st_tag_stale": "Non aggiornato da %d min",
-  "st_tag_till": "Questo terminale è una cassa in Deskilo: scegli Cartellino prezzo in Dispositivi"
+  "st_tag_till": "Questo terminale è una cassa in Deskilo: scegli Cartellino prezzo in Dispositivi",
+  "seat_free": "Libero",
+  "seat_taken": "Occupato",
+  "seat_range": "%s - %s",
+  "seat_next": "Dopo: %s - %s",
+  "seat_no_next": "Nient'altro prenotato oggi",
+  "seat_scan": "Scansiona per arrivare o prenotare",
+  "st_seat_none": "Nessun posto scelto per questo display",
+  "st_seat_other": "Questo terminale non è un display del posto in Deskilo: scegli Display del posto in Dispositivi"
 }

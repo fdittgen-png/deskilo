@@ -20,7 +20,9 @@ begin
              'pending', case when d.pending_payment is null then null
                              else d.pending_payment || jsonb_build_object('since', d.pending_since) end,
              'purpose', d.purpose, 'tag_item_id', d.tag_item_id,
-             'tag_item_name', (select s.name from public.services s where s.workspace_id = d.workspace_id and s.id = d.tag_item_id))
+             'tag_item_name', (select s.name from public.services s where s.workspace_id = d.workspace_id and s.id = d.tag_item_id),
+             'place_kind', d.place_kind, 'place_id', d.place_id,
+             'place_name', public.till_terminal_place_name(d.workspace_id, d.place_kind, d.place_id))
              order by d.claimed_at desc, d.id)
       from public.till_terminals d
       join public.counter_tills t on t.workspace_id = d.workspace_id and t.id = d.till_id

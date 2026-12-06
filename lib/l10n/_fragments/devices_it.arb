@@ -61,5 +61,11 @@
   "devicePairingPriceTagNoItem": "Cartellino prezzo: nessun articolo scelto",
   "devicePairingPurposeItem": "Articolo mostrato",
   "devicePairingPurposeItemRequired": "Scegli l’articolo che il cartellino mostra",
-  "devicePairingItemRefused": "Questo articolo non è venduto in questa attività."
+  "devicePairingItemRefused": "Questo articolo non è venduto in questa attività.",
+  "devicePairingPurposeSeat": "Display del posto",
+  "devicePairingSeatOf": "Display del posto: {place}",
+  "devicePairingSeatNoPlace": "Display del posto: nessun posto scelto",
+  "devicePairingPurposePlace": "Posto mostrato",
+  "devicePairingPurposePlaceRequired": "Scegli il posto che il display mostra",
+  "devicePairingPlaceRefused": "Questo posto non è nella pianta di questa attività."
 }

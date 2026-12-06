@@ -24,6 +24,7 @@ import 'package:deskilo/features/money/presentation/screens/till_board_list.dart
 import 'package:deskilo/features/money/providers/money_providers.dart' show servicesProvider;
 import 'package:deskilo/features/money/providers/till_drawer_providers.dart';
 import 'package:deskilo/features/money/providers/till_layout_providers.dart';
+import 'package:deskilo/features/money/providers/till_providers.dart' show tillBoardPlacesProvider;
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -78,6 +79,13 @@ class _Boards implements TillBoardPort {
   Future<bool> setPurpose(String boardId, TillBoardPurpose purpose, {String? itemId}) async {
     await _maybeRefuse();
     calls.add('purpose $boardId ${purpose.wire} $itemId');
+    return true;
+  }
+
+  @override
+  Future<bool> setPlace(String boardId, TillBoardPlace place) async {
+    await _maybeRefuse();
+    calls.add('place $boardId ${place.kind} ${place.id}');
     return true;
   }
 
@@ -150,6 +158,12 @@ Future<_Boards> _pump(
         (ref) async => const [
           ServiceItem(id: 'tea', workspaceId: 'ws-1', name: 'Tea', priceCents: 300, active: true),
           ServiceItem(id: 'cup', workspaceId: 'ws-1', name: 'Cup', priceCents: 900, active: true, sellable: false),
+        ],
+      ),
+      tillBoardPlacesProvider.overrideWith(
+        (ref) async => const [
+          TillBoardPlace(kind: 'level', id: 'l1', label: 'Ground'),
+          TillBoardPlace(kind: 'seat', id: 's1', label: 'Ground › Open space › D1 › Window seat'),
         ],
       ),
       tillDrawerProvider('ws-1').overrideWith(
@@ -416,6 +430,57 @@ void main() {
         await _tap(tester, const ValueKey('device-board-purpose-save'));
         expect(port.calls, ['purpose b3 price_tag tea']);
         expect(find.byKey(const ValueKey('device-board-purpose-save')), findsNothing, reason: 'saved: the sheet closes');
+      });
+
+      testWidgets('#4473 the owner makes a board the seat display of a place on the plan; it names its place', (tester) async {
+        const paired = TillBoard(
+          id: 'b6',
+          tillId: 't1',
+          tillName: 'Front counter',
+          deviceId: '77777777-7777-4777-8777-777777777777',
+          profile: BoardProfile.ideaspark,
+          fingerprint: 'AB12-CD34',
+          firmware: '1.0.4',
+          status: TillBoardStatus.paired,
+        );
+        final port = await _pump(tester, size, boards: [paired]);
+        await _tap(tester, const ValueKey('device-board-purpose-77777777'));
+        await _tap(tester, const ValueKey('device-board-purpose-seat'));
+        await _tap(tester, const ValueKey('device-board-purpose-save'));
+        expect(find.text(_l10n.devicePairingPurposePlaceRequired), findsOneWidget, reason: 'a seat display shows a place');
+        expect(port.calls, isEmpty);
+
+        await _tap(tester, const ValueKey('device-board-purpose-place'));
+        await tester.tap(find.text('Ground › Open space › D1 › Window seat').last);
+        await tester.pump(const Duration(milliseconds: 600));
+        port.refuse = TillBoardRefusal.place;
+        await _tap(tester, const ValueKey('device-board-purpose-save'));
+        expect(find.text(_l10n.devicePairingPlaceRefused), findsOneWidget, reason: "the server's refusal, in words");
+
+        port.refuse = null;
+        await _tap(tester, const ValueKey('device-board-purpose-save'));
+        expect(port.calls, ['place b6 seat s1']);
+      });
+
+      testWidgets('#4473 a seat display says which place it shows, or that none is chosen yet', (tester) async {
+        TillBoard seat(String id, String device, TillBoardPlace? place) => TillBoard(
+          id: id,
+          tillId: 't1',
+          tillName: 'Front counter',
+          deviceId: device,
+          profile: BoardProfile.ideaspark,
+          fingerprint: 'AB12-CD34',
+          firmware: '1.0.4',
+          status: TillBoardStatus.paired,
+          purpose: TillBoardPurpose.seatDisplay,
+          place: place,
+        );
+        await _pump(tester, size, boards: [
+          seat('b7', '88888888-8888-4888-8888-888888888888', const TillBoardPlace(kind: 'seat', id: 's1', label: 'Window seat')),
+          seat('b8', '99999999-9999-4999-8999-999999999999', null),
+        ]);
+        expect(find.text(_l10n.devicePairingSeatOf('Window seat')), findsOneWidget);
+        expect(find.text(_l10n.devicePairingSeatNoPlace), findsOneWidget);
       });
 
       testWidgets('#4472 a price tag says which item it shows, or that none is chosen yet', (tester) async {
