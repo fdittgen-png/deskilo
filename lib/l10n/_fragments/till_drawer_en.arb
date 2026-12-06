@@ -1,8 +1,4 @@
 {
-  "tillDrawerTitle": "Till drawer",
-  "@tillDrawerTitle": {
-    "description": "#4367 till sessions: the cash drawer"
-  },
   "tillDrawerNoTills": "There is no till yet. Add the first one to start counting a drawer.",
   "@tillDrawerNoTills": {
     "description": "#4367 till sessions: the cash drawer"
@@ -660,10 +656,6 @@
   "@tillDrawerEntryPurchase": {
     "description": "#4367 till sessions: the purchase document a paid-out paid"
   },
-  "tillDrawerEntryPurchaseNone": "No purchase",
-  "@tillDrawerEntryPurchaseNone": {
-    "description": "#4367 till sessions: a paid-out that names no purchase"
-  },
   "tillDrawerEntryPurchaseNotAllowed": "Naming the purchase this paid for needs the right to see the finances or to manage purchases.",
   "@tillDrawerEntryPurchaseNotAllowed": {
     "description": "#4367 till sessions: why a paid-out offers no purchase to name"
@@ -735,5 +727,17 @@
   "tillDrawerReasonsAsk": "Whoever sets up the till adds the reasons.",
   "@tillDrawerReasonsAsk": {
     "description": "#4629 a drawer sheet: who adds the reasons, for whoever does not keep them"
+  },
+  "tillDrawerJournal": "Till journal",
+  "@tillDrawerJournal": {
+    "description": "#4633 the tills page's button to the till journal (France)"
+  },
+  "tillDrawerTse": "Signature unit",
+  "@tillDrawerTse": {
+    "description": "#4633 the tills page's button to the TSE, the signature unit (Germany)"
+  },
+  "tillDrawerEntryPurchaseSearch": "Type the supplier or the reference.",
+  "@tillDrawerEntryPurchaseSearch": {
+    "description": "#4632 the paid-out purchase field: how a purchase is found"
   }
 }

@@ -27024,9 +27024,12 @@
   "tillDrawerEntryPaidIn": "Einlage",
   "tillDrawerEntryPaidOut": "Entnahme",
   "tillDrawerEntryPurchase": "Bezahlt für den Einkauf",
-  "tillDrawerEntryPurchaseNone": "Kein Einkauf",
   "tillDrawerEntryPurchaseNoneToName": "Kein Einkauf in dieser Währung zu nennen.",
   "tillDrawerEntryPurchaseNotAllowed": "Den bezahlten Einkauf zu nennen, braucht das Recht, die Finanzen zu sehen oder Einkäufe zu verwalten.",
+  "tillDrawerEntryPurchaseSearch": "Lieferant oder Referenz eingeben.",
+  "@tillDrawerEntryPurchaseSearch": {
+    "description": "#4632 the paid-out purchase field: how a purchase is found"
+  },
   "tillDrawerEntryReason": "Grund",
   "tillDrawerEntryReasonMissing": "Wählen Sie einen Grund.",
   "tillDrawerEntrySubmit": "Erfassen",
@@ -27036,6 +27039,10 @@
   "tillDrawerFailed": "Die Kasse konnte das nicht ausführen. Versuchen Sie es erneut.",
   "tillDrawerFloat": "Wechselgeld in der Schublade",
   "tillDrawerFloatHelp": "Das Bargeld, mit dem die Schublade beginnt, jetzt gezählt.",
+  "tillDrawerJournal": "Kassenjournal",
+  "@tillDrawerJournal": {
+    "description": "#4633 the tills page's button to the till journal (France)"
+  },
   "tillDrawerKickFailed": "Die Kassenlade ging nicht auf. Prüfen Sie den Drucker, an dem sie hängt.",
   "tillDrawerLoadFailed": "Die Kassen konnten nicht gelesen werden.",
   "tillDrawerManage": "Kassen und Schubladen",
@@ -27136,7 +27143,10 @@
     "description": "#4366 the till sheet: what the till offers of the receipt once a sale is made"
   },
   "tillDrawerTillSave": "Kasse speichern",
-  "tillDrawerTitle": "Kassenschublade",
+  "tillDrawerTse": "Signatureinheit",
+  "@tillDrawerTse": {
+    "description": "#4633 the tills page's button to the TSE, the signature unit (Germany)"
+  },
   "tillFailed": "Die Kasse konnte das nicht ausführen. Versuchen Sie es erneut.",
   "tillJournalArchiveBroken": "{count, plural, one{Dieses Archiv ist nicht vollständig: ein Eintrag wurde entfernt, geändert oder verschoben, oder seine Signatur gilt nicht.} other{Dieses Archiv ist nicht vollständig: {count} Einträge wurden entfernt, geändert oder verschoben, oder ihre Signaturen gelten nicht.}}",
   "@tillJournalArchiveBroken": {

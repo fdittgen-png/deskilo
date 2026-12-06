@@ -22,13 +22,14 @@ abstract final class TillBoardBounds {
 /// Which ceiling a layout is past.
 enum TillBoardOver { pages, keys }
 
-/// The sizes in the order a board takes them, by the way the layout says the till is held (#4600): wide, the tablet's grid
-/// and the phone's turned wide; tall (the board turned), the tablet's turned tall and the phone's. A layout that says
-/// nothing is read as before: its 480 x 320 is closest to a tablet's. The board's C reads the same lists.
+/// The sizes in the order a board takes them, by the way the layout says the till is held (#4600). A board's screen is a
+/// phone's (480 or 170 pixels wide), so it draws the phone's grid the owner laid out: as it is, or turned wide when the
+/// layout is held wide; the tablet's and the desk's only where the phone has nothing to sell. The board's C reads the
+/// same lists.
 List<TillLayoutSize> _sizesFor(TillOrientation? held) => switch (held) {
-  null => const [TillLayoutSize.tablet, TillLayoutSize.phone, TillLayoutSize.desk],
-  TillOrientation.wide => const [TillLayoutSize.tablet, TillLayoutSize.phoneWide, TillLayoutSize.desk, TillLayoutSize.phone],
-  TillOrientation.tall => const [TillLayoutSize.tabletTall, TillLayoutSize.phone, TillLayoutSize.tablet, TillLayoutSize.desk],
+  null => const [TillLayoutSize.phone, TillLayoutSize.tablet, TillLayoutSize.desk],
+  TillOrientation.wide => const [TillLayoutSize.phoneWide, TillLayoutSize.phone, TillLayoutSize.tablet, TillLayoutSize.desk],
+  TillOrientation.tall => const [TillLayoutSize.phone, TillLayoutSize.tabletTall, TillLayoutSize.tablet, TillLayoutSize.desk],
 };
 
 bool _sells(TillWidgetKind k) =>

@@ -5,12 +5,12 @@
 #include <string.h>
 #include "text_copy.h"
 
-// #4600 -- the sizes in the order the board takes them, by the way the layout says the till is held: wide, the tablet's
-// grid and the phone's turned wide; tall (the board turned), the tablet's turned tall and the phone's. A layout that says
-// nothing is read as before: its 480 x 320 is closest to a tablet's.
-static const char *const PLAIN[] = {"tablet", "phone", "desk"};
-static const char *const WIDE[] = {"tablet", "phone_wide", "desk", "phone"};
-static const char *const TALL[] = {"tablet_tall", "phone", "tablet", "desk"};
+// #4600 -- the sizes in the order the board takes them, by the way the layout says the till is held. A board's screen is a
+// phone's, so it draws the phone's grid the owner laid out: as it is, or turned wide when the layout is held wide; the
+// tablet's and the desk's only where the phone has nothing to sell.
+static const char *const PLAIN[] = {"phone", "tablet", "desk"};
+static const char *const WIDE[] = {"phone_wide", "phone", "tablet", "desk"};
+static const char *const TALL[] = {"phone", "tablet_tall", "tablet", "desk"};
 
 static const struct { const char *wire; bl_kind_t kind; } KINDS[] = {
     {"item_key", BL_ITEM}, {"category_key", BL_CATEGORY}, {"function_key", BL_FUNCTION}, {"keypad", BL_KEYPAD},
