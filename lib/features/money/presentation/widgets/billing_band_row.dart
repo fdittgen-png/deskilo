@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:flutter/material.dart';
 
-import '../../../../core/format/cents.dart';
 import '../../../../core/i18n/format_controller.dart';
+import '../../../../core/i18n/workspace_currency.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/form_kit.dart';
@@ -73,10 +73,15 @@ class BillingBandRow extends StatefulWidget {
 class _BillingBandRowState extends State<BillingBandRow> {
   late final _to =
       TextEditingController(text: '${widget.draft.toPct ?? ''}');
-  late final _fee = TextEditingController(text: widget.draft.feeText ?? centsToMajor(widget.draft.feeCents ?? 0));
+  // #4652 -- an amount filled in is written as the reader writes it (their decimal separator)
+  late final _fee = TextEditingController(text: widget.draft.feeText ?? _written(widget.draft.feeCents ?? 0));
   late final _overage = TextEditingController(
-    text: widget.draft.overageText ?? centsToMajor(widget.draft.overageCents ?? 0),
+    text: widget.draft.overageText ?? _written(widget.draft.overageCents ?? 0),
   );
+
+  /// A whole amount without its zero decimals (150), a part one with the reader's separator (12,50).
+  String _written(int cents) => amountInputText(cents, currency: WorkspaceCurrency.code, locale: appFormatOf(context).locale)
+      .replaceFirst(RegExp(r'[.,]0+$'), '');
 
   /// The field's problem, said under it.
   String? _problem(BillingBandField f) {

@@ -7,6 +7,8 @@
 // delay comes from the registry, so changing the setting changes the next
 // reminder, and the stored rules no longer decide it.
 import 'package:deskilo/core/demo/data/settings_repository.dart';
+import 'package:deskilo/core/i18n/app_format.dart';
+import 'package:deskilo/core/i18n/format_controller.dart' show appFormatProvider;
 import 'package:deskilo/core/instance/settings_bundle_asset.dart';
 import 'package:deskilo/core/settings/settings.dart';
 import 'package:deskilo/features/auth/providers/auth_providers.dart';
@@ -17,6 +19,7 @@ import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/intl.dart' show NumberFormat;
 
 final _days = SettingDefinition(
   key: 'dunning.first_after_days',
@@ -66,6 +69,7 @@ Future<FakeSettingsRepository> _pump(
   bool canEdit = true,
   List<SettingDefinition>? defs,
   Object? failWith,
+  Locale locale = const Locale('en'),
 }) async {
   final defList = defs ?? [_days];
   final store = FakeSettingsRepository(defList)..failWith = failWith;
@@ -76,11 +80,12 @@ Future<FakeSettingsRepository> _pump(
       authStateProvider.overrideWith((ref) => Stream.value('u1')),
       settingsRepositoryProvider.overrideWithValue(store),
       settingsBundleLoaderProvider.overrideWithValue(() async => defList),
+      appFormatProvider.overrideWithValue(AppFormat(locale: locale.languageCode, currencyCode: 'EUR')), // #4652
     ],
     child: MaterialApp(
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
-      locale: const Locale('en'),
+      locale: locale,
       home: Scaffold(
         body: SingleChildScrollView(
           child: SettingsEditor(
@@ -96,7 +101,29 @@ Future<FakeSettingsRepository> _pump(
   return store;
 }
 
+/// #4652 -- a count whose value groups its digits.
+final _seats = SettingDefinition(
+  key: 'booking.max_seats',
+  type: SettingType.integer,
+  defaultValue: 1500,
+  min: 1,
+  max: 100000,
+  group: 'booking',
+  scopes: {SettingScope.workspace},
+  editPermission: 'workspaceSettings',
+);
+
 void main() {
+  // #4652 -- a rule's value in the reader's words: yes or no, and a number as they write it
+  for (final (code, no) in const [('en', 'No'), ('fr', 'Non'), ('de', 'Nein'), ('es', 'No'), ('it', 'No')]) {
+    testWidgets('in $code a yes/no rule reads $no and a number is written as the reader writes it', (tester) async {
+      await _pump(tester, defs: [_flag, _seats], locale: Locale(code));
+      expect(find.textContaining(' $no'), findsOneWidget);
+      expect(find.textContaining('false'), findsNothing);
+      expect(find.textContaining(NumberFormat.decimalPattern(code).format(1500)), findsOneWidget);
+    });
+  }
+
   testWidgets('a setting shows its unit, its bounds, its origin and its value', (tester) async {
     await _pump(tester);
     expect(find.text('Days before a first reminder'), findsOneWidget);

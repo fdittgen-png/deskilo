@@ -6,7 +6,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 
-import '../../../../core/format/cents.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/trace/trace_logger.dart';
@@ -26,7 +25,8 @@ Future<bool> showPackageEditSheet(
   final fields = FormControllers({
     PackageField.name: package.name,
     PackageField.days: '${package.days}',
-    PackageField.price: centsToMajor(package.priceCents),
+    // #4652 -- written as the reader writes an amount
+    PackageField.price: amountInputText(package.priceCents, currency: currencyCode, locale: appFormatOf(context).locale),
   });
   final format = appFormatOf(context);
   return showAppFormSheet(
