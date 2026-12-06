@@ -11267,6 +11267,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get engagementsNew => 'New engagement';
 
   @override
+  String get engagementsNoCustomer =>
+      'No customer to engage yet: add one in Billing customers first.';
+
+  @override
   String get engagementsTitle => 'Service engagements';
 
   @override
@@ -45681,11 +45685,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String tillDrawerConsoleRevision(String revision) {
-    return 'Open sale, change $revision';
-  }
-
-  @override
   String get tillDrawerConsoleTitle => 'Terminal console';
 
   @override
@@ -45845,6 +45844,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tillDrawerOpened => 'The drawer is open.';
+
+  @override
+  String get tillDrawerReasonsAsk =>
+      'Whoever sets up the till adds the reasons.';
+
+  @override
+  String get tillDrawerReasonsNone =>
+      'This business keeps no reason of this kind yet.';
 
   @override
   String get tillDrawerRefusalAboveLimit =>

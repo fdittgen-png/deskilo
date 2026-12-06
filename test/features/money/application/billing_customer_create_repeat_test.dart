@@ -1,12 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The create of a billing customer, repeated after an answer that never
-// came. The server keeps no trace of a request, so the command decides
-// before it sends: the same content, saved again by the same editor, is the
-// customer the first save made when the business now holds one, and is sent
-// again only when it holds none. What counts as "the same" is exact here:
-// the thirteen fields as they are stored and the capacity, on a billing
-// customer proper.
+// #4641 -- the create of a billing customer, repeated after an answer that never came. The server makes one customer
+// per request id (1099); the editor keeps one id per content it asked for. So the same content saved again is the same
+// request and is answered with the customer the first save made; other content is another request; the same id with
+// other content is refused. What counts as "the same" is what is stored: the thirteen fields trimmed, the country in
+// capitals, and the capacity.
 import 'dart:io';
 
 import 'package:deskilo/core/demo/data/fake_billing_customers.dart';
@@ -17,202 +15,89 @@ import 'package:flutter_test/flutter_test.dart';
 
 const _ws = 'ws-1';
 
-const _lumi = BillingPartyDraft(
-  company: ' Atelier Lumi ',
-  city: 'Pezenas',
-  countryCode: 'fr',
-);
-
-/// Stores the create, then loses its answer when [loseAnswer] is set.
-class _Customers extends FakeBillingCustomerRepository {
-  bool loseAnswer = false;
-
-  @override
-  Future<String> create(
-    String workspaceId,
-    BillingPartyDraft draft, {
-    String? capacity,
-  }) async {
-    final id = await super.create(workspaceId, draft, capacity: capacity);
-    if (loseAnswer) {
-      loseAnswer = false;
-      throw const SocketException('the answer was lost');
-    }
-    return id;
-  }
-}
+const _lumi = BillingPartyDraft(company: ' Atelier Lumi ', city: 'Pezenas', countryCode: 'fr');
 
 void main() {
-  late _Customers repo;
+  late FakeBillingCustomerRepository repo;
   late BillingCustomerCommands commands;
   late BillingCustomerCreateAttempt attempt;
 
   setUp(() {
-    repo = _Customers();
+    repo = FakeBillingCustomerRepository();
     commands = BillingCustomerCommands(repo);
     attempt = BillingCustomerCreateAttempt();
   });
 
-  Future<CommandOutcome<String>> create(
-    BillingPartyDraft draft, {
-    String? capacity,
-  }) => commands.create(_ws, draft, capacity: capacity, attempt: attempt);
+  Future<CommandOutcome<String>> create(BillingPartyDraft draft, {String? capacity}) =>
+      commands.create(_ws, draft, capacity: capacity, attempt: attempt);
 
-  test('a first create is sent without reading the customers', () async {
-    final outcome = await create(_lumi);
-
-    expect(outcome, isA<CommandDone<String>>());
-    expect(repo.calls, ['create']);
-  });
-
-  test('after a lost answer the same content is the customer that was made, '
-      'typed spaces and the case of the country aside', () async {
-    repo.loseAnswer = true;
+  test('a create that arrived and whose answer was lost, saved again, is the customer it made', () async {
+    repo.loseNextAnswer = const SocketException('the answer was lost');
     expect(await create(_lumi), isA<CommandUnreached<String>>());
 
     final again = await create(
-      const BillingPartyDraft(
-        company: 'Atelier Lumi',
-        city: 'Pezenas ',
-        countryCode: 'FR',
-      ),
+      const BillingPartyDraft(company: 'Atelier Lumi', city: 'Pezenas ', countryCode: 'FR'),
     );
 
-    expect((again as CommandDone<String>).value, repo.of(_ws).single.subjectId);
-    expect(repo.calls, ['create', 'fetch']);
+    expect((again as CommandDone<String>).value, repo.of(_ws).single.subjectId,
+        reason: 'typed spaces and the case of the country are the same request');
+    expect(repo.calls, ['create', 'create'], reason: 'nothing is read to find it');
   });
 
-  test('after a create that never arrived, the same content is sent again',
-      () async {
+  test('a create that never arrived, saved again, makes the customer once', () async {
     repo.failNext = const SocketException('no connection');
     expect(await create(_lumi), isA<CommandUnreached<String>>());
 
-    final again = await create(_lumi);
-
-    expect(again, isA<CommandDone<String>>());
+    expect(await create(_lumi), isA<CommandDone<String>>());
     expect(repo.of(_ws), hasLength(1));
-    expect(repo.calls, ['create', 'fetch', 'create']);
   });
 
-  test('other content after a lost answer is sent as another customer, and '
-      'the first content is still recognised afterwards', () async {
-    repo.loseAnswer = true;
+  test('other content after a lost answer is another customer, and the first content is still the first request',
+      () async {
+    repo.loseNextAnswer = const SocketException('the answer was lost');
     await create(_lumi);
 
     await create(const BillingPartyDraft(company: 'Atelier Lumi SARL'));
     expect(repo.of(_ws), hasLength(2));
 
     await create(_lumi);
-    expect(repo.of(_ws), hasLength(2),
-        reason: 'the first content was never answered: it is looked for');
+    expect(repo.of(_ws), hasLength(2), reason: 'the first content keeps its request id');
   });
 
-  test('one field apart is not the customer that was made', () async {
-    repo
-      ..seed(
-        _ws,
-        const BillingParty(
-          subjectId: 'c-other',
-          revision: 1,
-          draft: BillingPartyDraft(
-            company: 'Atelier Lumi',
-            city: 'Pezenas',
-            countryCode: 'FR',
-            vatId: 'FR12345678901',
-          ),
-        ),
-      )
-      ..failNext = const SocketException('no connection');
-    await create(_lumi);
+  test('the capacity is part of the request', () async {
+    repo.loseNextAnswer = const SocketException('the answer was lost');
+    await create(_lumi, capacity: 'consumer');
 
-    final again = await create(_lumi);
-
-    expect((again as CommandDone<String>).value, isNot('c-other'));
-    expect(repo.of(_ws), hasLength(2));
-  });
-
-  test('the capacity is part of what was asked for', () async {
-    repo
-      ..seed(
-        _ws,
-        const BillingParty(
-          subjectId: 'c-consumer',
-          revision: 1,
-          capacity: 'consumer',
-          draft: BillingPartyDraft(
-            company: 'Atelier Lumi',
-            city: 'Pezenas',
-            countryCode: 'FR',
-          ),
-        ),
-      )
-      ..failNext = const SocketException('no connection');
     await create(_lumi, capacity: 'business');
 
-    final again = await create(_lumi, capacity: 'business');
-
-    expect((again as CommandDone<String>).value, isNot('c-consumer'));
-    expect(repo.of(_ws).last.capacity, 'business');
+    expect(repo.of(_ws).map((p) => p.capacity), ['consumer', 'business']);
   });
 
-  test('a member with the same billing identity is not the customer',
-      () async {
-    repo
-      ..seed(
-        _ws,
-        const BillingParty(
-          subjectId: 'm-1',
-          revision: 1,
-          status: 'active',
-          draft: BillingPartyDraft(
-            company: 'Atelier Lumi',
-            city: 'Pezenas',
-            countryCode: 'FR',
-          ),
-        ),
-      )
-      ..failNext = const SocketException('no connection');
-    await create(_lumi);
+  test('a refusal in the server\'s words makes nothing: the same content saved again is sent and made', () async {
+    repo.mayManage = () => false;
+    final refused = await create(_lumi);
+    expect((refused as CommandRefused<String>).refusal.cause, isA<BillingCustomerRefusal>());
+    expect(repo.of(_ws), isEmpty);
 
-    final again = await create(_lumi);
-
-    expect((again as CommandDone<String>).value, isNot('m-1'));
-  });
-
-  test('when the customers cannot be read, nothing is sent', () async {
-    repo.loseAnswer = true;
-    await create(_lumi);
-    repo.calls.clear();
-    repo.failNext = const SocketException('no connection');
-
-    final again = await create(_lumi);
-
-    expect(again, isA<CommandUnreached<String>>());
-    expect(repo.calls, ['fetch']);
-    expect(repo.of(_ws), hasLength(1));
+    repo.mayManage = () => true;
     expect(await create(_lumi), isA<CommandDone<String>>());
     expect(repo.of(_ws), hasLength(1));
   });
 
-  test('a refusal in the server\'s words settles the create: the next save '
-      'is sent as it is', () async {
-    repo.mayManage = () => false;
-    final refused = await create(_lumi);
-    expect(refused, isA<CommandRefused<String>>());
+  test('a request id that holds another customer is refused and makes nothing', () async {
+    await repo.create(_ws, _lumi, requestId: 'r-1');
 
-    repo
-      ..mayManage = (() => true)
-      ..calls.clear();
-    await create(_lumi);
-
-    expect(repo.calls, ['create']);
+    await expectLater(
+      repo.create(_ws, const BillingPartyDraft(company: 'Atelier Sol'), requestId: 'r-1'),
+      throwsA(isA<BillingCustomerRefusal>().having((r) => r.kind, 'kind', BillingCustomerRefusalKind.other)),
+    );
+    expect(repo.of(_ws), hasLength(1));
   });
 
-  test('without an editor\'s memory a create is sent as before', () async {
-    repo.loseAnswer = true;
+  test('without an editor\'s memory each create is a request of its own', () async {
     await commands.create(_ws, _lumi);
     await commands.create(_ws, _lumi);
 
-    expect(repo.calls, ['create', 'create']);
+    expect(repo.of(_ws), hasLength(2));
   });
 }

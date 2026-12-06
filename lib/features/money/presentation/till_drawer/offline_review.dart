@@ -2,13 +2,15 @@
 //
 // #4373 (CS11) -- the sales of a till session that came in offline and need a look, as the person who runs the drawer
 // sees them: each sale the server refused, with its reason (its cash stays in the count), and the sale numbers the
-// server never received (made on a device, never sent: not signed). Nothing when everything came in, or nothing was
-// read.
+// server never received (made on a device, never sent: not signed). Nothing when everything came in, or where the
+// offline till is not wired. #4628: a read that failed is said with Try again, never shown as nothing.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/async_read_body.dart';
+import '../../domain/till_offline.dart' show OfflineList;
 import '../../providers/till_providers.dart';
 import '../till_text.dart';
 
@@ -25,15 +27,20 @@ class TillOfflineReview extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final list = ref
-        .watch(
-          tillOfflineReviewProvider((
-            workspaceId: workspaceId,
-            sessionId: sessionId,
-          )),
-        )
-        .value;
-    if (list == null || (list.refused.isEmpty && list.gaps.isEmpty)) {
+    final read = tillOfflineReviewProvider((workspaceId: workspaceId, sessionId: sessionId));
+    final value = ref.watch(read);
+    // the offline till is not wired here: it has nothing to say
+    if (value.error is UnimplementedError) return const SizedBox.shrink();
+    return AsyncReadBody.part(
+      value: value,
+      retryKey: ValueKey('drawer-offline-retry-$sessionId'),
+      onRetry: () => ref.invalidate(read),
+      data: (list) => _review(context, list),
+    );
+  }
+
+  Widget _review(BuildContext context, OfflineList list) {
+    if (list.refused.isEmpty && list.gaps.isEmpty) {
       return const SizedBox.shrink();
     }
     final l10n = context.l10n;

@@ -444,7 +444,7 @@ constraint closure_days.closure_days_workspace_id_day_key UNIQUE (workspace_id, 
 constraint closure_days.closure_days_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
 constraint closure_days.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint closure_days.system_company_present CHECK ((company_id IS NOT NULL))
-constraint command_request.command_request_command_check CHECK ((command = ANY (ARRAY['sell_credit'::text, 'buy_package'::text, 'submit_expense'::text, 'distribute_expense'::text])))
+constraint command_request.command_request_command_check CHECK ((command = ANY (ARRAY['sell_credit'::text, 'buy_package'::text, 'submit_expense'::text, 'distribute_expense'::text, 'billing_customer_create'::text])))
 constraint command_request.command_request_pkey PRIMARY KEY (workspace_id, request_id)
 constraint command_request.command_request_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
 constraint command_request.system_columns_order CHECK ((modified_datetime >= created_datetime))
@@ -3846,6 +3846,7 @@ routine public.billing_access_accept_v1(p_code text) -> jsonb | function | defin
 routine public.billing_access_invite_v1(p_workspace uuid, p_subject uuid, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:51aa5f49b215
 routine public.billing_access_preview_v1(p_code text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:bbee23010629
 routine public.billing_access_revoke_v1(p_grant_id uuid, p_reason text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:424033b9b914
+routine public.billing_customer_create_once(p_workspace uuid, p_party jsonb, p_request_id uuid, p_capacity text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:3d30704b63cc
 routine public.billing_customer_create_v1(p_workspace uuid, p_party jsonb, p_capacity text) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:ee7740d9b980
 routine public.billing_customer_ok(p_workspace uuid, p_subject uuid) -> boolean | function | definer | stable | exec:service_role | body:9612fb05f753
 routine public.billing_customers_readable(p_workspace uuid) -> boolean | function | definer | stable | exec:authenticated,service_role | body:bb0b3783b008

@@ -65,7 +65,7 @@ int ownErrorBranches(String source) {
 /// read their own way, per feature, measured on 24 Nov 2026 after stock's
 /// sweep. Only falls: a branch moved onto the shared view lowers its feature.
 const _ownErrorBranchCeiling = <String, int>{
-  'money': 4, // the till itself (readiness, open tills) and a session's expected cash
+  'money': 3, // the till itself (readiness, open tills); #4628 a session's expected cash reads through AsyncReadBody
   'stock': 10,
 };
 

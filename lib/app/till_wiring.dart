@@ -78,6 +78,13 @@ final Override tillSessionsFromApp = tillSessionsEnabledProvider.overrideWith(
   (ref) => ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.counterTillSessions),
 );
 
+/// #4629 -- who keeps the cash reasons: the right to set up the till, where the business keeps its own reasons.
+final Override cashReasonsEditableFromApp = cashReasonsEditableProvider.overrideWith(
+  (ref) =>
+      ref.watch(myPermissionsProvider).contains(WorkspacePermission.configureTill) &&
+      ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.counterCashReasons),
+);
+
 /// A till is given its selling place where the business keeps goods.
 final Override tillSellingPlaceFromApp = tillSellingPlaceOfferedProvider.overrideWith(
   (ref) => ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.stockManagement),

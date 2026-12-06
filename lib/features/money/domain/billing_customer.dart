@@ -212,9 +212,12 @@ abstract class BillingCustomerRepository {
 
   /// Creates a billing customer with no account; returns its subject id.
   /// [capacity] (`business` or `consumer`) needs the right to issue invoices.
+  /// Once per [requestId] (1099): the same id again answers the first
+  /// customer and makes none; the same id with other content is refused.
   Future<String> create(
     String workspaceId,
     BillingPartyDraft draft, {
+    required String requestId,
     String? capacity,
   });
 

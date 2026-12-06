@@ -2,14 +2,12 @@
 //
 // Adding a billing customer when the answer of the save is lost, as a person
 // meets it: the editor says the customer could not be saved and stays open,
-// and they press Save again. The invariant: nothing proves the first save did
-// not arrive, so the same content saved again first looks for the customer it
-// made and is that customer when it is there; a create is sent again only when
-// it is not, and other content is another customer.
+// and they press Save again. #4641: the same content is the same request, so
+// the server answers it with the customer the first save made (1099); other
+// content is another customer.
 import 'dart:io';
 
 import 'package:deskilo/core/demo/data/fake_billing_customers.dart';
-import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/presentation/screens/billing_customers_screen.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
@@ -23,34 +21,14 @@ import '../../helpers/pump_app.dart';
 
 final _en = AppLocalizationsEn();
 
-/// The customers as a server whose answer can be lost on the way back: with
-/// [loseAnswer] the next create is done and its answer never arrives.
-class _Customers extends FakeBillingCustomerRepository {
-  bool loseAnswer = false;
-
-  @override
-  Future<String> create(
-    String workspaceId,
-    BillingPartyDraft draft, {
-    String? capacity,
-  }) async {
-    final id = await super.create(workspaceId, draft, capacity: capacity);
-    if (loseAnswer) {
-      loseAnswer = false;
-      throw const SocketException('the answer was lost');
-    }
-    return id;
-  }
-}
-
 const _company = ValueKey('billing-customer-company');
 const _save = ValueKey('billing-customer-save');
 
-Future<(_Customers, String)> _openEditor(WidgetTester tester) async {
+Future<(FakeBillingCustomerRepository, String)> _openEditor(WidgetTester tester) async {
   tester.view.physicalSize = const Size(900, 1400);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
-  final repo = _Customers();
+  final repo = FakeBillingCustomerRepository();
   await pumpApp(
     tester,
     const BillingCustomersScreen(),
@@ -90,7 +68,7 @@ void main() {
       'is one customer', (tester) async {
     final (repo, ws) = await _openEditor(tester);
     await _type(tester, 'Nordlicht GmbH');
-    repo.loseAnswer = true;
+    repo.loseNextAnswer = const SocketException('the answer was lost');
     await _pressSave(tester);
     expect(find.text(_en.billingCustomerSaveFailed), findsOneWidget);
     expect(find.byKey(_save), findsOneWidget, reason: 'the editor stays open');
@@ -121,7 +99,7 @@ void main() {
       (tester) async {
     final (repo, ws) = await _openEditor(tester);
     await _type(tester, 'Nordlicht GmbH');
-    repo.loseAnswer = true;
+    repo.loseNextAnswer = const SocketException('the answer was lost');
     await _pressSave(tester);
 
     await _type(tester, 'Nordlicht AG');
@@ -134,11 +112,11 @@ void main() {
     expect(find.byKey(_save), findsNothing);
   });
 
-  testWidgets('when the customers cannot be read after a lost answer, '
-      'nothing is sent and the editor says so', (tester) async {
+  testWidgets('a lost answer, then a save that never arrived, then a good '
+      'one: still one customer', (tester) async {
     final (repo, ws) = await _openEditor(tester);
     await _type(tester, 'Nordlicht GmbH');
-    repo.loseAnswer = true;
+    repo.loseNextAnswer = const SocketException('the answer was lost');
     await _pressSave(tester);
 
     repo.failNext = const SocketException('no connection');

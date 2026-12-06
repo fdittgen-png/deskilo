@@ -22,7 +22,6 @@ import '../../../../core/ui/kit/bottom_action_bar.dart';
 import '../../../../core/ui/kit/list_detail_scaffold.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/page_title.dart';
-import '../../../../core/ui/loading_view.dart';
 import '../../domain/billing_customer.dart';
 import '../../domain/billing_party_link.dart';
 import '../../providers/billing_customer_providers.dart';
@@ -124,7 +123,7 @@ class _BillingCustomersScreenState
               )
             : null,
         body: workspace == null || customers == null
-            ? const LoadingView()
+            ? MoneyViewData.workspaceStandIn(ref)
             : _Customers(
                 workspaceId: workspace.id,
                 customers: customers,
