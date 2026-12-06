@@ -12,7 +12,7 @@ begin
   -- who may, before the request is looked up
   if not exists (select 1 from public.members m
                   where m.workspace_id = p_workspace_id and m.user_id = auth.uid() and m.status = 'active') then
-    raise exception 'not an active member';
+    raise exception 'not an active member' using errcode = 'DKN01';
   end if;
   v_done := public.command_request_begin(p_workspace_id, p_request_id, 'buy_package',
     md5(jsonb_build_array(auth.uid(), p_package_id)::text));

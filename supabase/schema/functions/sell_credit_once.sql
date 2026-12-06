@@ -11,7 +11,7 @@ declare
 begin
   -- who may, before the request is looked up
   if auth.uid() is null or not public.has_permission(p_workspace_id, 'issueInvoices') then
-    raise exception 'only someone who issues invoices sells a carnet';
+    raise exception 'only someone who issues invoices sells a carnet' using errcode = 'DKN01';
   end if;
   v_done := public.command_request_begin(p_workspace_id, p_request_id, 'sell_credit',
     md5(jsonb_build_array(p_member_id, p_product_id)::text));

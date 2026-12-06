@@ -6,7 +6,8 @@
 -- #4674 -- a repeated request is answered only to someone allowed to make it. sell_credit_once, buy_package_once,
 -- submit_expense_once and distribute_expense_once ask who may (the right to issue invoices for a carnet sold or an
 -- expense distributed, an active member for a package bought or an expense filed) before they look up the request; a
--- caller who may not is refused with the command's own words, whatever request id they send.
+-- caller who may not is refused (DKN01, with the command's own words), whatever request id they send.
+-- Refusals: DKN01 a caller who may not make the request; the commands' own refusals after it.
 
 -- restates 1087: 4 of 18 lines change
 create or replace function public.sell_credit_once(p_workspace_id uuid, p_member_id uuid, p_product_id uuid, p_request_id uuid)
@@ -16,7 +17,7 @@ declare
 begin
   -- who may, before the request is looked up
   if auth.uid() is null or not public.has_permission(p_workspace_id, 'issueInvoices') then
-    raise exception 'only someone who issues invoices sells a carnet';
+    raise exception 'only someone who issues invoices sells a carnet' using errcode = 'DKN01';
   end if;
   v_done := public.command_request_begin(p_workspace_id, p_request_id, 'sell_credit',
     md5(jsonb_build_array(p_member_id, p_product_id)::text));
@@ -37,7 +38,7 @@ begin
   -- who may, before the request is looked up
   if not exists (select 1 from public.members m
                   where m.workspace_id = p_workspace_id and m.user_id = auth.uid() and m.status = 'active') then
-    raise exception 'not an active member';
+    raise exception 'not an active member' using errcode = 'DKN01';
   end if;
   v_done := public.command_request_begin(p_workspace_id, p_request_id, 'buy_package',
     md5(jsonb_build_array(auth.uid(), p_package_id)::text));
@@ -60,7 +61,7 @@ begin
   -- who may, before the request is looked up
   if not exists (select 1 from public.members m
                   where m.workspace_id = p_workspace_id and m.user_id = auth.uid() and m.status = 'active') then
-    raise exception 'not an active member';
+    raise exception 'not an active member' using errcode = 'DKN01';
   end if;
   v_done := public.command_request_begin(p_workspace_id, p_request_id, 'submit_expense',
     md5(jsonb_build_array(auth.uid(), p_amount_cents, p_category, p_description, p_supply, p_vat)::text));

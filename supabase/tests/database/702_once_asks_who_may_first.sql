@@ -65,9 +65,9 @@ create temp table made as select pg_temp.sell(1) sell, pg_temp.buy(1) buy, pg_te
 select ok((select sell not like 'ERR%' and buy not like 'ERR%' and submit not like 'ERR%' and dist not like 'ERR%' from made),
           'the owner makes the four requests');
 
-select alike(pg_temp.sell(2), 'ERR %', 'a member without the right sends the carnet''s request again: refused, no answer');
-select alike(pg_temp.buy(3), 'ERR %', 'someone outside the business sends the package''s request again: refused');
-select alike(pg_temp.submit(3), 'ERR %', 'someone outside the business sends the expense''s request again: refused');
+select alike(pg_temp.sell(2), 'ERR DKN01', 'a member without the right sends the carnet''s request again: refused, no answer');
+select alike(pg_temp.buy(3), 'ERR DKN01', 'someone outside the business sends the package''s request again: refused');
+select alike(pg_temp.submit(3), 'ERR DKN01', 'someone outside the business sends the expense''s request again: refused');
 select alike(pg_temp.distribute(2), 'ERR %', 'a member without the right sends the distribution''s request again: refused');
 select is((pg_temp.sell(1)::jsonb - 'replayed')::text, (select sell from made), 'whoever made the request still gets its answer');
 
