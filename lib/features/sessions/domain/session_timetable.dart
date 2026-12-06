@@ -34,7 +34,7 @@ CopiedFrom? copiedFromOf(JsonReader r) => switch ((r.stringOrNull('copied_from_e
 };
 
 /// The wire of [from] in session_entry_save's p_entry.
-Map<String, Object?> copiedFromPayload(CopiedFrom? from) => {
+Map<String, Object?> _copiedFromPayload(CopiedFrom? from) => {
   'copied_from_entry_id': from?.entryId,
   'copied_from_date': switch (from) {
     final f? => isoDay(f.date),
@@ -221,7 +221,7 @@ class TimetableEntryDraft {
     },
     'dst_policy': dstPolicy.wire,
     'retired': retired,
-    ...copiedFromPayload(copiedFrom),
+    ..._copiedFromPayload(copiedFrom),
   };
 }
 
