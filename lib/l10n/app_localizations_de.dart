@@ -14118,6 +14118,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get featurePrivacyRecordsTitle => 'Datenschutzverzeichnisse';
 
   @override
+  String get featurePromotionsDesc =>
+      'Ein Artikel kann einen Aktionspreis mit Beginn und Ende tragen. Solange das Datum des Unternehmens dazwischen liegt, nehmen die Kasse, eine Angebots- oder Rechnungszeile und das Preisschild den Aktionspreis; ein Beleg oder eine Rechnung behält den berechneten Preis.';
+
+  @override
+  String get featurePromotionsTitle => 'Aktionspreise';
+
+  @override
   String get featurePublicHolidaysDesc =>
       'Der Inhaber wählt ein Jahr, sieht die Feiertage, die zu Schließtagen würden, und bestätigt. Ein erneuter Lauf fügt nichts hinzu, und ein Monat mit bereits erstellter Rechnung wird übersprungen und benannt — erzeugte Feiertage ändern nie eine bereits gestellte Rechnung.';
 
@@ -35215,6 +35222,28 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get serviceOutOfStock => 'Ausverkauft';
+
+  @override
+  String get servicePromoClear => 'Keine Aktion';
+
+  @override
+  String servicePromoLine(String price) {
+    return 'Aktion: $price';
+  }
+
+  @override
+  String get servicePromoPrice => 'Aktionspreis';
+
+  @override
+  String get servicePromoPriceBelow =>
+      'Ein Aktionspreis liegt über null und unter dem regulären Preis.';
+
+  @override
+  String get servicePromoSection => 'Aktion';
+
+  @override
+  String get servicePromoUntilBeforeFrom =>
+      'Das Ende liegt am oder nach dem Beginn.';
 
   @override
   String serviceStockCount(int count) {

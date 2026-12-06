@@ -30,7 +30,12 @@ begin
     return jsonb_build_object('ok', false, 'reason', 'purpose_till');
   end if;
   update public.till_terminals set last_seen_at = now() where id = v_row.id;
-  select jsonb_build_object('name', s.name, 'price_minor', s.price_cents, 'currency', w.currency_code) into v_item
+  -- #4681: while a promotion runs the tag shows its price, and the regular price beside it, struck through
+  select jsonb_build_object('name', s.name, 'price_minor', coalesce(public.item_promo_price(s), s.price_cents),
+                            'currency', w.currency_code)
+         || case when public.item_promo_price(s) is not null then jsonb_build_object('regular_minor', s.price_cents)
+                 else '{}'::jsonb end
+    into v_item
     from public.services s
     join public.workspaces w on w.id = s.workspace_id
    where s.workspace_id = v_row.workspace_id and s.id = v_row.tag_item_id and s.active and s.sellable;

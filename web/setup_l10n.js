@@ -1809,6 +1809,10 @@ window.SETUP_L10N={
    "businessesSummary": [
     "Summary of my businesses",
     "A person who runs two or more businesses opens the app on a summary of them all: today's bookings and sessions, what needs them, and the money owed, each in its own currency. One tap opens a business. Off, the app opens in the last business used."
+   ],
+   "promotions": [
+    "Promotional prices",
+    "An item may carry a promotional price with a start and an end date. While the business's own date is within them, the till, a quote or an invoice line and the price tag take the promotional price; a receipt or an invoice keeps the price it charged."
    ]
   },
   "process": {
@@ -4040,6 +4044,10 @@ window.SETUP_L10N={
    "businessesSummary": [
     "Synthèse de mes entreprises",
     "Une personne qui gère deux entreprises ou plus ouvre l'application sur une synthèse de toutes : les réservations et séances du jour, ce qui l'attend et les sommes dues, chacune dans sa devise. Un appui ouvre une entreprise. Désactivée, l'application s'ouvre dans la dernière entreprise utilisée."
+   ],
+   "promotions": [
+    "Prix promotionnels",
+    "Un article peut porter un prix promotionnel avec une date de début et de fin. Tant que la date de l’entreprise est entre les deux, la caisse, une ligne de devis ou de facture et l’étiquette de prix prennent le prix promotionnel ; un ticket ou une facture garde le prix facturé."
    ]
   },
   "process": {
@@ -6271,6 +6279,10 @@ window.SETUP_L10N={
    "businessesSummary": [
     "Übersicht meiner Unternehmen",
     "Wer zwei oder mehr Unternehmen führt, öffnet die App auf einer Übersicht aller: die Buchungen und Sitzungen des Tages, was auf einen wartet, und die offenen Beträge, jeweils in der eigenen Währung. Ein Tippen öffnet ein Unternehmen. Ausgeschaltet öffnet die App im zuletzt genutzten Unternehmen."
+   ],
+   "promotions": [
+    "Aktionspreise",
+    "Ein Artikel kann einen Aktionspreis mit Beginn und Ende tragen. Solange das Datum des Unternehmens dazwischen liegt, nehmen die Kasse, eine Angebots- oder Rechnungszeile und das Preisschild den Aktionspreis; ein Beleg oder eine Rechnung behält den berechneten Preis."
    ]
   },
   "process": {
@@ -8502,6 +8514,10 @@ window.SETUP_L10N={
    "businessesSummary": [
     "Resumen de mis negocios",
     "Quien dirige dos o más negocios abre la aplicación en un resumen de todos: las reservas y sesiones del día, lo que le espera y lo que se le debe, cada uno en su moneda. Un toque abre un negocio. Desactivado, la aplicación se abre en el último negocio usado."
+   ],
+   "promotions": [
+    "Precios promocionales",
+    "Un artículo puede llevar un precio promocional con una fecha de inicio y de fin. Mientras la fecha del negocio esté entre ambas, la caja, una línea de presupuesto o de factura y la etiqueta de precio toman el precio promocional; un tique o una factura conserva el precio cobrado."
    ]
   },
   "process": {
@@ -10733,6 +10749,10 @@ window.SETUP_L10N={
    "businessesSummary": [
     "Riepilogo delle mie attività",
     "Chi gestisce due o più attività apre l'app su un riepilogo di tutte: le prenotazioni e le sessioni del giorno, ciò che lo attende e quanto è dovuto, ciascuna nella propria valuta. Un tocco apre un'attività. Disattivato, l'app si apre nell'ultima attività usata."
+   ],
+   "promotions": [
+    "Prezzi promozionali",
+    "Un articolo può avere un prezzo promozionale con una data di inizio e di fine. Finché la data dell’attività è compresa tra le due, la cassa, una riga di preventivo o di fattura e l’etichetta del prezzo applicano il prezzo promozionale; uno scontrino o una fattura mantiene il prezzo addebitato."
    ]
   },
   "process": {

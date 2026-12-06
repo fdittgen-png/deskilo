@@ -295,6 +295,7 @@
   "user.money.services.supply": "Lieu de prestation d'un service",
   "user.money.services.active": "Actif",
   "user.money.services.session": "Proposée en séance",
+  "user.money.services.promotion": "Promotion",
   "user.money.accessories": "Accessoires",
   "user.money.payments.methods": "Moyens de paiement et instructions",
   "user.money.payments.provider": "Le prestataire de paiement",

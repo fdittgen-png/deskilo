@@ -2,6 +2,7 @@
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show SupplyClass;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/features/enabled_feature_keys.dart';
 import '../../../core/settings/setting_defaults.g.dart';
 import '../application/issue_credit_note.dart';
 import '../application/issue_standalone_invoice.dart';
@@ -12,6 +13,7 @@ import '../domain/invoice_goods.dart';
 import '../domain/invoice_services.dart';
 import '../domain/service_item.dart';
 import '../domain/standalone_invoice.dart';
+import 'business_day_provider.dart';
 import 'credit_providers.dart' show moneyClientProvider;
 import 'money_providers.dart' show dunningRulesProvider;
 import 'money_queries_providers.dart';
@@ -53,13 +55,20 @@ class ServiceItemCatalogue implements InvoiceServiceCatalogue {
           priceCents: s.priceCents,
           vatRateId: s.vatRateId.isEmpty ? null : s.vatRateId,
           supply: s.supplyClass == SupplyClass.general ? 'general' : 'property',
+          promotion: s.promotion,
         ),
   ];
 }
 
-/// #4510 -- the services a line may be picked from in a business, read once per composer.
+/// #4510 -- the services a line may be picked from in a business, read once per composer; #4681 at their price of the
+/// business's day, a promotion while it runs.
 final invoiceServicesProvider = FutureProvider.autoDispose.family<List<InvoiceService>, String>(
-  (ref, workspaceId) => ref.watch(invoiceServiceCatalogueProvider).services(workspaceId),
+  (ref, workspaceId) async {
+    final day = ref.watch(businessDayProvider);
+    final promotions = featureOn(ref.watch(enabledFeatureKeysProvider), 'promotions', byDefault: false);
+    final services = await ref.watch(invoiceServiceCatalogueProvider).services(workspaceId);
+    return [for (final s in services) s.on(day, promotionsOn: promotions)];
+  },
   retry: (_, _) => null,
 );
 

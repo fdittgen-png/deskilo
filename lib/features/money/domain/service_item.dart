@@ -3,8 +3,10 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import '../../../core/text/collation.dart';
+import 'item_promotion.dart';
 import 'service_session_facts.dart';
 
+export 'item_promotion.dart';
 export 'service_session_facts.dart';
 
 part 'service_item.freezed.dart';
@@ -47,6 +49,8 @@ sealed class ServiceItem with _$ServiceItem implements SystemStamped {
     @Default(true) bool sellable,
     /// #3630 -- how it is offered as a session; [ServiceSessionFacts.none] when it is not.
     @Default(ServiceSessionFacts.none) ServiceSessionFacts session,
+    /// #4681 -- its promotional price and dates; [ItemPromotion.none] when it has none.
+    @Default(ItemPromotion.none) ItemPromotion promotion,
     /// #992 — the server's stamp on this row.
     @Default(SystemColumns.none) SystemColumns system,
   }) = _ServiceItem;
@@ -58,6 +62,11 @@ enum ItemKind { service, product }
 
 extension ServiceItemKind on ServiceItem {
   ItemKind get kind => stockable ? ItemKind.product : ItemKind.service;
+
+  /// #4681 -- the price it sells at on [day] (a business date): its promotion while [promotionsOn] and the promotion
+  /// runs that day, else its own.
+  int priceOn(DateTime day, {required bool promotionsOn}) =>
+      promotionsOn && promotion.runsOn(day) ? promotion.priceCents! : priceCents;
 }
 
 /// The bounds public.services checks (0711): a duration of 5 to 1440 minutes,
@@ -126,6 +135,7 @@ class ServiceChange {
     this.supplyClass,
     this.details,
     this.session,
+    this.promotion,
   });
 
   final String? name;
@@ -139,6 +149,9 @@ class ServiceChange {
 
   /// #3630 -- how it is offered as a session; null leaves it as it is.
   final ServiceSessionFacts? session;
+
+  /// #4681 -- its promotion; [ItemPromotion.none] removes it, null leaves it as it is.
+  final ItemPromotion? promotion;
 }
 
 /// #3552 — services grouped by their category, categories in alphabetical

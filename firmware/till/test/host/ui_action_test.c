@@ -513,6 +513,7 @@ static void price_tag(void) {
     snprintf(s.tag.name, sizeof s.tag.name, "Espresso");
     snprintf(s.tag.currency, sizeof s.tag.currency, "EUR");
     s.tag.price_minor = 250;
+    s.tag.regular_minor = -1;
     ui_refresh(&s); pump(50);
     lv_obj_update_layout(scr);
     lv_obj_t *name = find(scr, "Espresso"), *price = find_prefix(scr, "2.50");
@@ -534,6 +535,26 @@ static void price_tag(void) {
     snprintf(s.status, sizeof s.status, T(S_ST_TAG_STALE), 4);
     ui_refresh(&s); pump(50);
     CHECK(find(scr, "Espresso") && find(scr, "Not updated for 4 min"), "a failed read keeps the price and says for how long");
+    // #4681 a promotion: its price large, the regular price above it, struck through, both inside the glass
+    s.tag_stale_min = -1;
+    s.status[0] = 0;
+    s.tag.price_minor = 200;
+    s.tag.regular_minor = 250;
+    ui_refresh(&s); pump(50);
+    lv_obj_update_layout(scr);
+    lv_obj_t *promo = find_prefix(scr, "2.00"), *regular = find_prefix(scr, "2.50");
+    if (!promo) promo = find_prefix(scr, "EUR 2.00");
+    CHECK(promo != NULL && regular != NULL, "a promotion shows its price and the regular price");
+    if (promo && regular) {
+        lv_area_t a, b;
+        lv_obj_get_coords(regular, &a);
+        lv_obj_get_coords(promo, &b);
+        CHECK(a.y2 <= b.y1 && a.x1 >= 0 && a.x2 <= 170, "the regular price stands above the promotion's, inside the glass");
+        CHECK(lv_obj_get_style_text_decor(regular, 0) & LV_TEXT_DECOR_STRIKETHROUGH, "the regular price is struck through");
+    }
+    s.tag.regular_minor = -1;
+    ui_refresh(&s); pump(50);
+    CHECK(!find_prefix(scr, "2.50"), "the promotion over, the regular price is gone");
 }
 
 

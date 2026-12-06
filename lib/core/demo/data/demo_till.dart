@@ -19,6 +19,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 import '../../codes/dk_code.dart';
 import '../../jurisdiction/installed_invoice_mentions.dart';
 import 'demo_money.dart' show demoStudioPassTenId, demoStudioPassTrialId;
+import 'demo_promotions.dart';
 import 'demo_stock_registry.dart';
 import 'demo_till_drawer.dart';
 import 'demo_till_lots.dart';
@@ -250,7 +251,7 @@ class DemoTill with DemoApprovals implements TillPort, TillOfflinePort, CounterB
     final frozen = <Map<String, Object?>>[];
     final booked = <CounterBookLine>[];
     for (final sent in lines) {
-      final unit = DemoStockRegistry.catalogue[sent.itemId]?.$2 ?? _unstocked[sent.itemId];
+      final unit = demoTillPrice(sent.itemId, _unstocked);
       if (unit == null) throw _refused(DkCode.dkl02, 'line_${priced.length + 1}_unit_price');
       final l = demoTillAskedLine(sent, unit);
       final amount = demoTillLineAmount(l, unit, _times(l.returned ? unit : demoTillUnitPrice(l, unit, pricing, minorDigits: minorDigits, approved: pricing.mayApproveDiscounts || demoApprovalCovers(l, id)), l.quantity), pricing, index: priced.length + 1);
@@ -427,7 +428,7 @@ class DemoTill with DemoApprovals implements TillPort, TillOfflinePort, CounterB
       }
       // a session already closed takes no new sale, not even a refused one: its counted cash never moves
       if (drawer != null && !drawer!.sessionIsOpen(sessionId)) throw _refused(DkCode.dkl12, 'open the till first');
-      final priced = [for (final l in sale.lines) DemoStockRegistry.catalogue[l.itemId]?.$2 ?? _unstocked[l.itemId]];
+      final priced = [for (final l in sale.lines) demoTillPrice(l.itemId, _unstocked)];
       final reason = [for (var i = 0; i < priced.length; i++) if (priced[i] == null) 'item' else if (priced[i] != sale.lines[i].unitMinor) 'price'].firstOrNull ?? '';
       final number = reason.isEmpty ? 'R-${(++_sales).toString().padLeft(5, '0')}' : '';
       final result = OfflineSaleResult(seq: sale.seq, requestId: sale.requestId, accepted: reason.isEmpty, reason: reason, number: number, replayed: false);

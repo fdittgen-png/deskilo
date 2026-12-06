@@ -308,6 +308,7 @@ class DemoMoney with DemoClaimsStore {
       name: 'Coffee',
       priceCents: 150,
       active: true,
+      promotion: ItemPromotion(priceCents: 120), // #4681 on promotion, with no end
     ),
     const ServiceItem(
       id: 'service-locker',

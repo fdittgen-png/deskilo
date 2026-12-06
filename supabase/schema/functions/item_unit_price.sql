@@ -13,7 +13,8 @@ declare
   v_num bigint;
   v_den bigint;
 begin
-  select s.price_cents, s.inventory_unit into v_price, v_inventory
+  -- #4681: the item's price of the day -- its promotion while it runs; a unit with a price of its own keeps it
+  select coalesce(public.item_promo_price(s), s.price_cents), s.inventory_unit into v_price, v_inventory
     from public.services s where s.id = p_item_id and s.workspace_id = p_workspace_id;
   if v_inventory is null then
     raise exception 'unknown item' using errcode = 'DKG04';

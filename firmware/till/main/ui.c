@@ -850,7 +850,7 @@ static void basket_rows(lv_obj_t *list, const shared_t *cp) {
 }
 
 // ---- #4472 the price tag: one item's name and price, large; what went wrong in small under it ----
-static lv_obj_t *s_tag_name, *s_tag_price;
+static lv_obj_t *s_tag_name, *s_tag_price, *s_tag_regular;
 
 void ui_build_tag(void) {
     lv_obj_t *scr = lv_scr_act();
@@ -869,6 +869,15 @@ void ui_build_tag(void) {
     lv_obj_set_width(s_tag_price, w - 16);
     lv_obj_align(s_tag_price, LV_ALIGN_CENTER, 0, 20);
     lv_label_set_text(s_tag_price, "");
+    // #4681 the regular price above a promotion's, struck through
+    s_tag_regular = lv_label_create(scr);
+    lv_obj_set_style_text_font(s_tag_regular, &till_font_20, 0);
+    lv_obj_set_style_text_align(s_tag_regular, LV_TEXT_ALIGN_CENTER, 0);
+    lv_obj_set_style_text_decor(s_tag_regular, LV_TEXT_DECOR_STRIKETHROUGH, 0);
+    lv_obj_set_style_text_color(s_tag_regular, lv_color_hex(0x616161), 0);
+    lv_obj_set_width(s_tag_regular, w - 16);
+    lv_obj_align(s_tag_regular, LV_ALIGN_CENTER, 0, -18);
+    lv_label_set_text(s_tag_regular, "");
     s_status = lv_label_create(scr);
     lv_obj_set_style_text_font(s_status, &till_font_14, 0);
     lv_obj_set_style_text_color(s_status, lv_color_hex(0xb00020), 0);
@@ -880,11 +889,16 @@ void ui_build_tag(void) {
 }
 
 static void tag_refresh(const shared_t *cp) {
-    if (!cp->has_tag) { lv_label_set_text(s_tag_name, T(S_TITLE_TAG)); lv_label_set_text(s_tag_price, ""); return; }
-    char m[40];
+    if (!cp->has_tag) {
+        lv_label_set_text(s_tag_name, T(S_TITLE_TAG)); lv_label_set_text(s_tag_price, ""); lv_label_set_text(s_tag_regular, "");
+        return;
+    }
+    char m[40], r[40] = "";
     money(m, sizeof m, cp->tag.price_minor, cp->tag.currency);
+    if (cp->tag.regular_minor > cp->tag.price_minor) money(r, sizeof r, cp->tag.regular_minor, cp->tag.currency);
     lv_label_set_text(s_tag_name, cp->tag.name);
     lv_label_set_text(s_tag_price, m);
+    lv_label_set_text(s_tag_regular, r);
 }
 
 // ---- #4473 the seat display: the place's name, Free or Taken with its time, the next booking, and its space code ----
@@ -903,7 +917,7 @@ static lv_obj_t *seat_label(lv_obj_t *scr, const lv_font_t *font, lv_coord_t y) 
 }
 
 void ui_build_seat(void) {
-    s_tag_name = s_tag_price = NULL;   // one display screen at a time
+    s_tag_name = s_tag_price = s_tag_regular = NULL;   // one display screen at a time
     lv_obj_t *scr = lv_scr_act();
     lv_obj_set_style_bg_color(scr, lv_color_white(), 0);
     s_seat_name = seat_label(scr, &till_font_20, 16);

@@ -39,7 +39,7 @@ begin
         if v_item.id is null then
           return null;
         end if;
-        v_unit := v_item.price_cents;
+        v_unit := coalesce(public.item_promo_price(v_item), v_item.price_cents);   -- #4681: its price of the day
       end if;
       v_sum := v_sum + round(v_unit * v_qty)::bigint;
     exception when invalid_text_representation or numeric_value_out_of_range or division_by_zero then

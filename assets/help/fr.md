@@ -5735,6 +5735,10 @@ Quand vous modifiez un service, l'interrupteur **Actif** décide s'il peut encor
 
 Avec la fonction **Cours et rendez-vous** active, **Proposée en** dit si la prestation est **Un cours collectif**, **Un rendez-vous** ou **Un cycle**, ou **Pas une séance**. Une séance a une durée, et la **Capacité habituelle** va de 1 à 1000. **Niveau**, **Type de salle** et **Donnée en ligne** sont facultatifs. Une façon de proposer que cette version ne connaît pas s'affiche **Proposée autrement** et reste telle quelle.
 
+#### Promotion
+
+Avec la fonction **Prix promotionnels** active, une prestation ou un article peut porter un **Prix promotionnel**, avec un **Premier jour** et un **Dernier jour**, tous deux facultatifs : vide, il n’y a pas de limite de ce côté. Tant que la date de votre entreprise est entre les deux, la caisse facture le prix promotionnel, une ligne de devis ou de facture choisie dans le catalogue le prend, et une étiquette de prix l’affiche avec le prix normal au-dessus, barré. Une remise à la caisse se calcule sur le prix promotionnel. Le prix promotionnel est supérieur à zéro et inférieur au prix normal, et le dernier jour tombe le premier jour ou après ; un prix normal abaissé en dessous est refusé. Un ticket ou une facture garde le prix facturé : une correction rembourse ce prix, la promotion terminée ou non. Videz le prix promotionnel pour mettre fin à une promotion.
+
 ### Accessoires
 
 **Public:** Administrateur·rice · Propriétaire
