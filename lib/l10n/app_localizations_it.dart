@@ -11351,7 +11351,25 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get engagementInvoiceIt => 'Fatturarlo';
+
+  @override
   String get engagementLastStep => 'Ultimo passo';
+
+  @override
+  String get engagementLinkChoose =>
+      'Quale riga di fattura ha fatturato questo servizio?';
+
+  @override
+  String get engagementLinkInvoice => 'Collega una fattura';
+
+  @override
+  String get engagementLinkLater =>
+      'La fattura è emessa, ma non è stato possibile collegarla: collegala dal servizio.';
+
+  @override
+  String get engagementLinkNone =>
+      'Nessuna fattura emessa a questo cliente ha una riga da collegare.';
 
   @override
   String get engagementNoInvoice =>
@@ -11404,6 +11422,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get engagementSaidDone => 'Il servizio è concluso.';
+
+  @override
+  String get engagementSaidLinked => 'Il servizio è collegato alla fattura.';
 
   @override
   String get engagementSaidStarted => 'Il servizio è avviato.';

@@ -19,12 +19,13 @@ import 'package:deskilo/features/money/presentation/screens/service_fulfilment_s
 import 'package:deskilo/features/money/presentation/screens/service_fulfilments_screen.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/customer_quote_providers.dart';
+import 'package:deskilo/features/money/providers/money_providers.dart' show invoicesProvider;
 import 'package:deskilo/features/money/providers/service_fulfilment_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
-import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show CommercialSourceKind;
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -47,14 +48,49 @@ const _lumi = BillingParty(
   ),
 );
 
+CommercialDecimal _dec(String text) => parseCommercialDecimal(text).value!;
+
+/// #4636 -- an invoice issued to [memberId] with one commercial line [lineId].
+Invoice _issued(String id, {String memberId = 'c-1', String lineId = 'line-1', int total = 24000}) => Invoice(
+  id: id,
+  workspaceId: 'ws',
+  memberId: memberId,
+  number: 'F-$id',
+  issuedAt: _now,
+  title: 'Coaching',
+  lines: [
+    InvoiceLine(
+      label: 'Coaching sessions',
+      amountCents: total,
+      commercial: CommercialLineV1(
+        lineId: lineId,
+        quantity: _dec('3'),
+        unit: const CommercialUnit(code: 'session', label: 'session'),
+        unitPrice: CommercialUnitPrice(amount: _dec('80'), currency: 'EUR', gross: false, baseQuantity: _dec('1')),
+        supply: CommercialSupply.general,
+        amounts: CommercialAmounts(currency: 'EUR', netMinor: total, taxMinor: 0, grossMinor: total),
+      ),
+    ),
+  ],
+  totalCents: total,
+  currency: 'EUR',
+  memberName: 'Atelier Lumi',
+  memberAddress: '',
+  workspaceName: '',
+  workspaceAddress: '',
+  issuerName: '',
+  signature: '',
+);
+
 /// The fake repository a test can make fail, to stand for the server.
 class _Repo extends FakeServiceFulfilmentRepository {
   _Repo({
     required super.workspaceId,
     required super.quotes,
     required super.hasCustomer,
+    List<Invoice> issued = const [],
   }) : super(
-         invoices: () => const [],
+         invoices: () => issued,
          matches: () => const {},
          actor: () => 'owner',
          clock: () => _now,
@@ -65,6 +101,24 @@ class _Repo extends FakeServiceFulfilmentRepository {
 
   /// The request identities steps were taken under, in order.
   final stepRequests = <String>[];
+
+  /// #4636 -- what the next link does instead of answering: nothing came back.
+  Exception? failNextLink;
+
+  @override
+  Future<ServiceFulfilment> linkInvoice(
+    String workspaceId,
+    String fulfilmentId, {
+    required String invoiceId,
+    required String lineId,
+  }) async {
+    final failure = failNextLink;
+    if (failure != null) {
+      failNextLink = null;
+      throw failure;
+    }
+    return super.linkInvoice(workspaceId, fulfilmentId, invoiceId: invoiceId, lineId: lineId);
+  }
 
   /// #4635 -- what the next direct engagement's caller hears after it was made: its answer is lost on the way back.
   Exception? loseNextDirect;
@@ -127,6 +181,8 @@ Future<_Setup> _open(
   bool acceptedQuote = false,
   bool archivedCustomer = false,
   bool noCustomer = false,
+  List<Invoice> issued = const [],
+  bool standaloneInvoicing = false,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -152,6 +208,7 @@ Future<_Setup> _open(
           ),
         ],
       ),
+      GoRoute(path: '/invoicing/standalone/new', builder: (_, s) => Text('standalone ${s.uri.query}')),
       GoRoute(
         path: '/money/quotes/:id',
         builder: (_, s) => CustomerQuoteScreen(quoteId: s.pathParameters['id']!),
@@ -172,10 +229,13 @@ Future<_Setup> _open(
           workspaceId: workspaceId,
           quotes: quotes,
           hasCustomer: (id) => id == 'c-1',
+          issued: issued,
         );
       }),
+      invoicesProvider.overrideWith((ref) async => issued),
       enabledFeaturesSyncProvider.overrideWithValue({
         WorkspaceFeature.serviceFulfilment,
+        if (standaloneInvoicing) WorkspaceFeature.standaloneInvoicing,
       }),
       myPermissionsProvider.overrideWithValue(
         permissions ??
@@ -577,6 +637,78 @@ void main() {
 
     await _tap(tester, 'engagement-quote-${q.id}');
     expect(find.byType(CustomerQuoteScreen), findsOneWidget);
+  });
+
+  // #4636 -- a direct engagement is invoiced from its page, or linked to the invoice line that billed it
+  group('the invoice of a direct engagement', () {
+    Future<_Setup> openSeeded(WidgetTester tester, {List<Invoice> issued = const [], bool standalone = false}) async {
+      final s = await _open(tester, const Size(1440, 900), '/money/engagements', issued: issued, standaloneInvoicing: standalone);
+      final id = (await s.repo.fulfilments(s.workspaceId)).single.id;
+      GoRouter.of(tester.element(find.byType(Scaffold).first)).go('/money/engagements/$id');
+      await _settle(tester);
+      return s;
+    }
+
+    testWidgets('the line picked is linked and the engagement is billed on it', (tester) async {
+      await openSeeded(tester, issued: [_issued('inv-1'), _issued('inv-2', memberId: 'c-2')]);
+      expect(find.byKey(const ValueKey('engagement-no-invoice')), findsOneWidget);
+
+      await _tap(tester, 'engagement-link-invoice');
+      expect(find.byKey(const ValueKey('engagement-link-inv-2-line-1')), findsNothing, reason: 'another customer\'s invoice');
+      await _tap(tester, 'engagement-link-inv-1-line-1');
+
+      expect(find.byKey(const ValueKey('engagement-invoice-inv-1')), findsOneWidget);
+      expect(find.text(_en.engagementSaidLinked), findsOneWidget);
+    });
+
+    testWidgets('a line another engagement holds is refused in words, and nothing is linked', (tester) async {
+      final s = await openSeeded(tester, issued: [_issued('inv-1')]);
+      final other = await s.repo.openDirect(
+        s.workspaceId,
+        requestId: 'seed-2',
+        input: const DirectEngagementInput(subjectId: 'c-1', description: 'Audit', quantity: '1', unit: 'day'),
+      );
+      await s.repo.linkInvoice(s.workspaceId, other.fulfilment.id, invoiceId: 'inv-1', lineId: 'line-1');
+
+      await _tap(tester, 'engagement-link-invoice');
+      await _tap(tester, 'engagement-link-inv-1-line-1');
+
+      expect(find.text(_en.engagementRefusedState), findsOneWidget);
+      expect(find.byKey(const ValueKey('engagement-invoice-inv-1')), findsNothing);
+    });
+
+    testWidgets('a link whose answer never came is said, and asked again it is made once', (tester) async {
+      final s = await openSeeded(tester, issued: [_issued('inv-1')]);
+      s.repo.failNextLink = Exception('no connection');
+
+      await _tap(tester, 'engagement-link-invoice');
+      await _tap(tester, 'engagement-link-inv-1-line-1');
+      expect(find.text(_en.engagementUnreached), findsOneWidget);
+
+      await _tap(tester, 'engagement-link-invoice');
+      await _tap(tester, 'engagement-link-inv-1-line-1');
+      expect(find.byKey(const ValueKey('engagement-invoice-inv-1')), findsOneWidget);
+    });
+
+    testWidgets('with no invoice line to link the question says so', (tester) async {
+      await openSeeded(tester, issued: [_issued('inv-9', memberId: 'c-2')]);
+      await _tap(tester, 'engagement-link-invoice');
+      expect(find.byKey(const ValueKey('engagement-link-none')), findsOneWidget);
+      await _tap(tester, 'engagement-link-dismiss');
+      expect(find.byKey(const ValueKey('engagement-no-invoice')), findsOneWidget);
+    });
+
+    testWidgets('Invoice it opens the standalone invoice of this engagement, only with standalone invoicing on', (tester) async {
+      await openSeeded(tester);
+      expect(find.byKey(const ValueKey('engagement-invoice-it')), findsNothing);
+    });
+
+    testWidgets('Invoice it names the engagement to the standalone invoice', (tester) async {
+      final s = await openSeeded(tester, standalone: true);
+      final id = (await s.repo.fulfilments(s.workspaceId)).single.id;
+      await _tap(tester, 'engagement-invoice-it');
+      expect(find.text('standalone engagement=$id'), findsOneWidget);
+    });
   });
 
   // #4634 -- a choice the form needs shows its problem under it
