@@ -158,7 +158,7 @@ Sceglie dove va il denaro di un membro e quanto lavoro DesKilo svolge al Suo pos
 
 **Passaggi**
 
-1. Cominci dalla via gratuita: compili le [istruzioni di pagamento](help:user.money.payments.methods): il Suo IBAN e i dati bancari, e quello tra PayPal.me, Wero, Lydia o Wise che accetta, più un suggerimento per la causale.
+1. Cominci dalla via gratuita: compili le [istruzioni di pagamento](help:user.money.payments.methods): il Suo IBAN e i dati bancari, e quello tra PayPal.me, Wero, Lydia o Wise che accetta, più un suggerimento per la causale. Un IBAN, un BIC, un QR-IBAN o un codice bancario digitato male viene rifiutato sotto il suo campo, con ciò che non va, prima di salvare.
 2. I membri vedono questi dati su un estratto conto non pagato. Quando un pagamento arriva sul Suo conto, Lei o un amministratore di fatturazione lo [registra](help:user.money.payments.record).
 3. Solo se vuole che i membri paghino dentro l'app, colleghi un fornitore in [Pagamenti online](help:user.money.payments.provider): PayPal, Stripe o Mollie. Servono la funzione **Pagamenti online** e un Suo conto presso il fornitore.
 

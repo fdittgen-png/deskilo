@@ -26,6 +26,10 @@ begin
     when sqlstate 'DKT01' then
       return public.mcp_usage_note(c.spec, public.mcp_envelope(p_request_id, c.operation, c.workspace_id,
         'conflict', jsonb_build_object('reason', left(sqlerrm, 200)), 'refused'));
+    -- #4647 -- a payment detail refused by its name
+    when sqlstate 'DKP03' or sqlstate 'DKP04' or sqlstate 'DKP05' or sqlstate 'DKP06' or sqlstate 'DKP07' or sqlstate 'DKP08' then
+      return public.mcp_usage_note(c.spec, public.mcp_envelope(p_request_id, c.operation, c.workspace_id,
+        'validation_error', null, public.mcp_outcome_of(sqlstate, sqlerrm)->>'code'));
     when invalid_parameter_value or invalid_text_representation then
       return public.mcp_usage_note(c.spec, public.mcp_envelope(p_request_id, c.operation, c.workspace_id,
         'validation_error', null, 'invalid_arguments'));

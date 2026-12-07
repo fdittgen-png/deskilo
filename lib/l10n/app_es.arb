@@ -15790,6 +15790,7 @@
   "@paymentBankCodeLabel": {
     "description": "#711 - globalization"
   },
+  "paymentBankCodeShape": "Esto no es un código bancario del país: un sort code tiene 6 cifras, un routing number 9 con su dígito de control, un número de tránsito e institución 8.",
   "paymentBankNameLabel": "Nombre del banco",
   "@paymentBankNameLabel": {
     "description": "#711 - globalization"
@@ -15798,10 +15799,13 @@
   "@paymentBicLabel": {
     "description": "#711 - globalization"
   },
+  "paymentBicShape": "Esto no es un BIC: 8 u 11 letras y cifras, primero las cuatro letras del banco y luego las dos del país.",
   "paymentCopied": "Copiado.",
   "@paymentCopied": {
     "description": "#711 - globalization"
   },
+  "paymentIbanCheckDigits": "Los dígitos de control de este IBAN no coinciden: hay un carácter mal escrito.",
+  "paymentIbanShape": "Esto no es un IBAN: dos letras del país, dos dígitos de control y luego la cuenta, con tantos caracteres como tienen los IBAN del país.",
   "paymentInstructionsHelper": "Se muestran a los miembros en un extracto pendiente. Déjelo vacío para no mostrar nada.",
   "paymentInstructionsIbanCopied": "IBAN copiado.",
   "paymentInstructionsIbanTitle": "IBAN",
@@ -15834,6 +15838,7 @@
   "@paymentMethodsSubtitle": {
     "description": "Finance/settings UX + workspace language (#486)"
   },
+  "paymentPaypalSpace": "Un usuario de PayPal no lleva espacios.",
   "paymentProviderMollie": "Mollie — iDEAL, Bancontact…",
   "paymentProviderStripe": "Tarjeta (Stripe)",
   "paymentProviderWero": "Wero (con Mollie)",
@@ -15841,6 +15846,7 @@
   "@paymentQrIbanLabel": {
     "description": "#2360: paymentQrIbanLabel"
   },
+  "paymentQrIbanRange": "Este IBAN no es un QR-IBAN: un QR-IBAN es suizo o de Liechtenstein, y su número de banco está entre 30000 y 31999.",
   "paymentRemindersWhen": "Cuándo se ejecuta: cada mañana en el servidor, si la instalación programa tareas (pg_cron); si no, cuando un administrador abre Finanzas. El operador de su servidor sabe cuál se aplica.",
   "@paymentRemindersWhen": {
     "description": "#2332: when automatic payment reminders run"

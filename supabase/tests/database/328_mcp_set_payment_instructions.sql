@@ -192,9 +192,9 @@ select is(current_setting('t.before')::jsonb,
 select is(pg_temp.target('00000000-0000-4000-8000-0000003137e1'),
   '{"kind": "payment_instructions", "changes": [{"field": "iban", "from": "FR76 3000 6000 0112 3456 7890 189", "to": "DE89 3704 0044 0532 0130 00"}, {"field": "bic", "from": "AGRIFRPP", "to": "COBADEFF"}]}'::jsonb,
   'the app is shown the account as it is and as it would become, each field from and to');
-select is(pg_temp.got('t.r2'), 'validation_error:invalid_arguments', 'an IBAN with a wrong checksum is refused');
-select is(pg_temp.got('t.r3'), 'validation_error:invalid_arguments', 'an IBAN that is not one is refused');
-select is(pg_temp.got('t.r4'), 'validation_error:invalid_arguments', 'a BIC of six letters is refused');
+select is(pg_temp.got('t.r2'), 'validation_error:iban_check_digits', 'an IBAN with a wrong checksum is refused by its name (#4647)');
+select is(pg_temp.got('t.r3'), 'validation_error:iban_shape', 'an IBAN that is not one is refused by its name');
+select is(pg_temp.got('t.r4'), 'validation_error:bic_shape', 'a BIC of six letters is refused by its name');
 select is(pg_temp.got('t.r5'), 'validation_error:invalid_arguments', 'a QR-IBAN that is not a Swiss one is refused');
 select is(pg_temp.got('t.r6'), 'validation_error:invalid_arguments', 'a Swiss IBAN outside the QR-IBAN range is refused');
 select is(pg_temp.got('t.r7'), 'validation_error:invalid_arguments', 'a value equal to the stored one changes nothing and is refused');
@@ -211,7 +211,7 @@ select is(pg_temp.got('t.rb'), 'denied:not_a_member', 'another workspace''s mana
 select is(pg_temp.asked(array['00000000-0000-4000-8000-0000003137ec', '00000000-0000-4000-8000-0000003137ef', '00000000-0000-4000-8000-0000003137f0']::uuid[]), 0, 'and none of them is asked to confirm');
 select throws_ok($$select public.mcp_execute_v1(public.installation_id(), '00000000-0000-4000-8000-0000003137c1',
   'set_payment_instructions', '{"iban": "DE89 3704 0044 0532 0130 00"}', '00000000-0000-4000-8000-0000003137f3')$$,
-  'P0001', null, 'nobody signed in is refused');
+  'DKN01', null, 'nobody signed in is refused');
 select is(current_setting('t.c1')::jsonb->>'status', 'acknowledged', 'the delegate confirms it in the app');
 select is(pg_temp.got('t.r13'), 'completed:', 'the same request_id then runs it');
 select is(current_setting('t.r13')::jsonb->'data', '{"changed": true}'::jsonb,

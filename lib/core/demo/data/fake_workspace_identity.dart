@@ -39,6 +39,7 @@ mixin FakeWorkspaceIdentity on FakeWorkspaceState
     String workspaceId,
     PaymentInstructions instructions,
   ) async {
+    if (paymentInstructionsRefusal case final refusal?) throw refusal;
     lastPaymentInstructions = instructions;
     final i = workspaces.indexWhere((w) => w.id == workspaceId);
     if (i != -1) {

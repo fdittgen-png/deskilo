@@ -27453,13 +27453,29 @@ class AppLocalizationsEs extends AppLocalizations {
   String get paymentBankCodeLabel => 'Código bancario';
 
   @override
+  String get paymentBankCodeShape =>
+      'Esto no es un código bancario del país: un sort code tiene 6 cifras, un routing number 9 con su dígito de control, un número de tránsito e institución 8.';
+
+  @override
   String get paymentBankNameLabel => 'Nombre del banco';
 
   @override
   String get paymentBicLabel => 'BIC / SWIFT';
 
   @override
+  String get paymentBicShape =>
+      'Esto no es un BIC: 8 u 11 letras y cifras, primero las cuatro letras del banco y luego las dos del país.';
+
+  @override
   String get paymentCopied => 'Copiado.';
+
+  @override
+  String get paymentIbanCheckDigits =>
+      'Los dígitos de control de este IBAN no coinciden: hay un carácter mal escrito.';
+
+  @override
+  String get paymentIbanShape =>
+      'Esto no es un IBAN: dos letras del país, dos dígitos de control y luego la cuenta, con tantos caracteres como tienen los IBAN del país.';
 
   @override
   String get paymentInstructionsHelper =>
@@ -27561,6 +27577,9 @@ class AppLocalizationsEs extends AppLocalizations {
       'IBAN, PayPal, Wero, Lydia, Wise y la referencia de pago';
 
   @override
+  String get paymentPaypalSpace => 'Un usuario de PayPal no lleva espacios.';
+
+  @override
   String get paymentProviderMollie => 'Mollie — iDEAL, Bancontact…';
 
   @override
@@ -27571,6 +27590,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get paymentQrIbanLabel => 'QR-IBAN (factura QR suiza)';
+
+  @override
+  String get paymentQrIbanRange =>
+      'Este IBAN no es un QR-IBAN: un QR-IBAN es suizo o de Liechtenstein, y su número de banco está entre 30000 y 31999.';
 
   @override
   String get paymentRemindersWhen =>

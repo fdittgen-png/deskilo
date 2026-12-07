@@ -186,7 +186,7 @@ select is(pg_temp.asked(array['00000000-0000-4000-8000-0000003136e9', '00000000-
   '00000000-0000-4000-8000-0000003136eb']::uuid[]), 0, 'and none of them is asked to confirm');
 select throws_ok($$select public.mcp_execute_v1(public.installation_id(), '00000000-0000-4000-8000-0000003136c1',
   'create_membership_plan', '{"percent": 30}', '00000000-0000-4000-8000-0000003136ef')$$,
-  'P0001', null, 'nobody signed in is refused');
+  'DKN01', null, 'nobody signed in is refused');
 select is(current_setting('t.c1')::jsonb->>'status', 'acknowledged', 'the person confirms it in the app');
 select is(pg_temp.got('t.r10'), 'completed:', 'the same request_id then runs it');
 select is(current_setting('t.r10')::jsonb->'data', '{"created": true, "percent": 30}'::jsonb,

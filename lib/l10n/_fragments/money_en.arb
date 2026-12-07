@@ -948,6 +948,30 @@
       }
     }
   },
+  "paymentIbanShape": "This is not an IBAN: two letters of the country, two check digits, then the account, and as many characters as the country's IBANs have.",
+  "@paymentIbanShape": {
+    "description": "#4647: under a refused payment field"
+  },
+  "paymentIbanCheckDigits": "The check digits of this IBAN do not match: a character is mistyped.",
+  "@paymentIbanCheckDigits": {
+    "description": "#4647: under a refused payment field"
+  },
+  "paymentBicShape": "This is not a BIC: 8 or 11 letters and digits, the bank's four letters first, then the country's two.",
+  "@paymentBicShape": {
+    "description": "#4647: under a refused payment field"
+  },
+  "paymentQrIbanRange": "This IBAN is not a QR-IBAN: a QR-IBAN is Swiss or Liechtenstein, and its bank number lies between 30000 and 31999.",
+  "@paymentQrIbanRange": {
+    "description": "#4647: under a refused payment field"
+  },
+  "paymentBankCodeShape": "This is not a bank code of the country: a sort code has 6 digits, a routing number 9 with its check digit, a transit and institution number 8.",
+  "@paymentBankCodeShape": {
+    "description": "#4647: under a refused payment field"
+  },
+  "paymentPaypalSpace": "A PayPal handle has no spaces.",
+  "@paymentPaypalSpace": {
+    "description": "#4647: under a refused payment field"
+  },
   "vatDeclOwnerFiles": "Declarations are prepared and filed by the owner; you can read them and export their files.",
   "@vatDeclOwnerFiles": {
     "description": "#4655 VAT declarations: a reader who may not prepare or file is told who does."
