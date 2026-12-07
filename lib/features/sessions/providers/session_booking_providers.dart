@@ -36,3 +36,8 @@ final memberSessionBookingsProvider =
     FutureProvider.autoDispose.family<List<MySessionBooking>, ({String workspaceId, String memberId})>(
       (ref, key) => ref.watch(sessionBookingPortProvider).bookingsOf(key.workspaceId, key.memberId),
     );
+
+/// #4689 -- the names of [workspaceId]'s practitioners who agreed to be shown, by id: the teacher column of Classes.
+final sessionTeachersProvider = FutureProvider.autoDispose.family<Map<String, String>, String>(
+  (ref, workspaceId) => ref.watch(sessionBookingPortProvider).teachers(workspaceId),
+);

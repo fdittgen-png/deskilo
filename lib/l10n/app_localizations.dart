@@ -15519,6 +15519,24 @@ abstract class AppLocalizations {
   /// **'The fingerprint does not match this board.'**
   String get devicePairingWrongFingerprint;
 
+  /// Column header of the till boards table on Settings › Devices: the board (its short id and model).
+  ///
+  /// In en, this message translates to:
+  /// **'Board'**
+  String get devicesColBoard;
+
+  /// Column header of the till boards table on Settings › Devices: when the server last heard from the board.
+  ///
+  /// In en, this message translates to:
+  /// **'Last contact'**
+  String get devicesColContact;
+
+  /// Column header of the till boards table on Settings › Devices: connected or waiting for approval.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get devicesColStatus;
+
   /// Shown as a text in directory map (directory).
   ///
   /// In en, this message translates to:
@@ -35299,12 +35317,6 @@ abstract class AppLocalizations {
   /// #4644 a section of the legal identity page
   ///
   /// In en, this message translates to:
-  /// **'Accounting'**
-  String get legalSectionAccounting;
-
-  /// #4644 a section of the legal identity page
-  ///
-  /// In en, this message translates to:
   /// **'Address'**
   String get legalSectionAddress;
 
@@ -41997,6 +42009,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'What you offer your customers: each service, how long it takes and what it costs.'**
   String get noPlacesSetupServicesHint;
+
+  /// #4695 says there is no page at the address shown under it
+  ///
+  /// In en, this message translates to:
+  /// **'There is no page at this address. The link may be mistyped, or the page has moved.'**
+  String get notFoundBody;
+
+  /// #4695 the button that leads from an unknown address to where the app opens
+  ///
+  /// In en, this message translates to:
+  /// **'Go to the start'**
+  String get notFoundHome;
+
+  /// #4695 the title of the page an unknown address leads to
+  ///
+  /// In en, this message translates to:
+  /// **'Page not found'**
+  String get notFoundTitle;
 
   /// #842 - attach-menu entry: reference an alert
   ///
@@ -56326,6 +56356,30 @@ abstract class AppLocalizations {
   /// **'Cancelled late.'**
   String get sessionBookingCancelledLate;
 
+  /// #4689 the classes table at the desk: the column of the class
+  ///
+  /// In en, this message translates to:
+  /// **'Class'**
+  String get sessionBookingColumnClass;
+
+  /// #4689 the classes table at the desk: the column of the day
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get sessionBookingColumnDay;
+
+  /// #4689 the classes table at the desk: the column of the places left or where the person stands
+  ///
+  /// In en, this message translates to:
+  /// **'Places'**
+  String get sessionBookingColumnPlaces;
+
+  /// #4689 the classes table at the desk: the column of the start and end time
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get sessionBookingColumnTime;
+
   /// #3632 the booking page
   ///
   /// In en, this message translates to:
@@ -57152,6 +57206,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{person} is checked in.'**
   String sessionRosterCheckedIn(String person);
+
+  /// #4691 at the desk, beside the day list before a session is chosen
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a session in the list to see who is booked and who came.'**
+  String get sessionRosterChooseOne;
 
   /// #3635 the roster: the attendance of the session is closed
   ///
@@ -77606,12 +77666,6 @@ abstract class AppLocalizations {
   /// **'A new value from a date: the old value stays on every supply before it, the new one applies from that day. Nothing is re-pointed.'**
   String get vatChangeByLawExplainer;
 
-  /// #985 VAT versions and counterparty: vatChangeInvalid
-  ///
-  /// In en, this message translates to:
-  /// **'A percentage between 0 and 99.99 and a date after the rate\'s start are needed.'**
-  String get vatChangeInvalid;
-
   /// #985 VAT versions and counterparty: vatChangeNeedsSave
   ///
   /// In en, this message translates to:
@@ -78041,8 +78095,14 @@ abstract class AppLocalizations {
   /// #985 VAT versions and counterparty: vatEffectiveDate
   ///
   /// In en, this message translates to:
-  /// **'Effective date (YYYY-MM-DD)'**
+  /// **'Effective date'**
   String get vatEffectiveDate;
+
+  /// #4659 the change by law: the day must come after the current version started; date is that start, formatted
+  ///
+  /// In en, this message translates to:
+  /// **'A day after {date}, when the current rate started.'**
+  String vatEffectiveDateAfter(String date);
 
   /// No VAT rate configured yet
   ///
@@ -78248,6 +78308,12 @@ abstract class AppLocalizations {
   /// **'New rate %'**
   String get vatNewPercent;
 
+  /// #4659 the change by law: a new rate that is not a percentage between 0 and 99.99, said under the field
+  ///
+  /// In en, this message translates to:
+  /// **'A percentage between 0 and 99.99.'**
+  String get vatNewPercentInvalid;
+
   /// Invoice PDF: the net (tax-exclusive) subtotal
   ///
   /// In en, this message translates to:
@@ -78272,17 +78338,17 @@ abstract class AppLocalizations {
   /// **'Default rate — used by subscriptions and by anything without its own rate'**
   String get vatRateDefaultTooltip;
 
-  /// Validation: a rate needs a name and a percentage
-  ///
-  /// In en, this message translates to:
-  /// **'Every rate needs a name and a percentage between 0 and 99.99.'**
-  String get vatRateIncomplete;
-
   /// Rate name field ('Standard')
   ///
   /// In en, this message translates to:
   /// **'Name'**
   String get vatRateLabelField;
+
+  /// #4659 a VAT rate saved without a name, said under its name field
+  ///
+  /// In en, this message translates to:
+  /// **'A rate needs a name.'**
+  String get vatRateNameRequired;
 
   /// Rate percentage field
   ///

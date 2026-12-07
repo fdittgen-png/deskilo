@@ -18,6 +18,7 @@ import '../features/workspace/providers/workspace_schema_providers.dart';
 import 'entry_intents.dart';
 import 'entry_resumption.dart';
 import 'format_surface_sync.dart';
+import 'not_found/not_found_page.dart';
 import 'page_routes.dart';
 import 'resume_places.dart';
 import 'route_env.dart';
@@ -115,6 +116,8 @@ GoRouter router(Ref ref) {
     // facts; this closure only collects the facts and asks. Building them
     // reads; nothing here writes.
     redirect: (context, state) => appRedirect(env, state),
+    // #4695 -- an address no route knows names itself and leads back, in the business's chrome
+    errorBuilder: (context, state) => NotFoundPage(address: state.uri.toString()),
     routes: [
       ...authRoutes(env),
       for (final page in openedPages) page.route(), // #2388
@@ -148,6 +151,8 @@ GoRouter router(Ref ref) {
   // account's places are kept from there.
   final keeper = ref.read(resumeKeeperProvider);
   void arrived() {
+    // #4695 -- an address no route knows is not a place to arrive at, keep or resume: its page only names it
+    if (router.routerDelegate.currentConfiguration.isEmpty) return;
     spendOnArrival(router, ref);
     keeper.arrive(router.state.uri);
     followFormatSurface(router, ref);

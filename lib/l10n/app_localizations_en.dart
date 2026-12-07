@@ -9842,6 +9842,15 @@ class AppLocalizationsEn extends AppLocalizations {
       'The fingerprint does not match this board.';
 
   @override
+  String get devicesColBoard => 'Board';
+
+  @override
+  String get devicesColContact => 'Last contact';
+
+  @override
+  String get devicesColStatus => 'Status';
+
+  @override
   String get directoryApproximate => 'Approximate address location';
 
   @override
@@ -22273,9 +22282,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'This space charges VAT but has no default rate in force: no invoice can be issued until you add one. Rates are edited with “VAT management” switched on.';
 
   @override
-  String get legalSectionAccounting => 'Accounting';
-
-  @override
   String get legalSectionAddress => 'Address';
 
   @override
@@ -26378,6 +26384,16 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get noPlacesSetupServicesHint =>
       'What you offer your customers: each service, how long it takes and what it costs.';
+
+  @override
+  String get notFoundBody =>
+      'There is no page at this address. The link may be mistyped, or the page has moved.';
+
+  @override
+  String get notFoundHome => 'Go to the start';
+
+  @override
+  String get notFoundTitle => 'Page not found';
 
   @override
   String get noteRefAlert => 'Alert';
@@ -35245,6 +35261,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionBookingCancelledLate => 'Cancelled late.';
 
   @override
+  String get sessionBookingColumnClass => 'Class';
+
+  @override
+  String get sessionBookingColumnDay => 'Day';
+
+  @override
+  String get sessionBookingColumnPlaces => 'Places';
+
+  @override
+  String get sessionBookingColumnTime => 'Time';
+
+  @override
   String get sessionBookingFailed => 'That did not work. Try again.';
 
   @override
@@ -35851,6 +35879,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String sessionRosterCheckedIn(String person) {
     return '$person is checked in.';
   }
+
+  @override
+  String get sessionRosterChooseOne =>
+      'Choose a session in the list to see who is booked and who came.';
 
   @override
   String get sessionRosterClosedNote =>
@@ -48514,10 +48546,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'A new value from a date: the old value stays on every supply before it, the new one applies from that day. Nothing is re-pointed.';
 
   @override
-  String get vatChangeInvalid =>
-      'A percentage between 0 and 99.99 and a date after the rate\'s start are needed.';
-
-  @override
   String get vatChangeNeedsSave =>
       'Save the rate first; then change it by law.';
 
@@ -48779,7 +48807,12 @@ class AppLocalizationsEn extends AppLocalizations {
       'Basis: service period (VAT in the month the service was performed; advance payments in the month received).';
 
   @override
-  String get vatEffectiveDate => 'Effective date (YYYY-MM-DD)';
+  String get vatEffectiveDate => 'Effective date';
+
+  @override
+  String vatEffectiveDateAfter(String date) {
+    return 'A day after $date, when the current rate started.';
+  }
 
   @override
   String get vatEmpty => 'No rate yet — invoices show no VAT.';
@@ -48896,6 +48929,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get vatNewPercent => 'New rate %';
 
   @override
+  String get vatNewPercentInvalid => 'A percentage between 0 and 99.99.';
+
+  @override
   String get vatPdfNet => 'Net';
 
   @override
@@ -48911,11 +48947,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Default rate — used by subscriptions and by anything without its own rate';
 
   @override
-  String get vatRateIncomplete =>
-      'Every rate needs a name and a percentage between 0 and 99.99.';
+  String get vatRateLabelField => 'Name';
 
   @override
-  String get vatRateLabelField => 'Name';
+  String get vatRateNameRequired => 'A rate needs a name.';
 
   @override
   String get vatRatePercentField => 'Rate %';

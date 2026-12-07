@@ -13,14 +13,16 @@ abstract final class FieldPairMetrics {
   static const double pairMinWidth = 400;
 }
 
-/// [first] and [second] side by side from [FieldPairMetrics.pairMinWidth] of room, sharing it by [firstFlex] and
-/// [secondFlex]; stacked below it.
+/// [first] and [second] side by side, sharing the room by [firstFlex] and [secondFlex]; stacked where they do not fit.
+/// They fit from [FieldPairMetrics.pairMinWidth] of room, or, given their [labels], where each label is whole on one
+/// line in its field at the reader's text size.
 class FieldPair extends StatelessWidget {
   const FieldPair({
     required this.first,
     required this.second,
     this.firstFlex = 1,
     this.secondFlex = 1,
+    this.labels,
     super.key,
   });
 
@@ -29,10 +31,36 @@ class FieldPair extends StatelessWidget {
   final int firstFlex;
   final int secondFlex;
 
+  /// The two fields' labels: the pair stands side by side only where both are read whole.
+  final (String, String)? labels;
+
+  // content-fit: the room a field's own padding takes from its label, on both sides
+  static const double _labelInset = 2 * AppSpacing.md;
+
+  /// Whether [label] is whole on one line in a field [width] wide, at the reader's text size.
+  bool _whole(BuildContext context, String label, double width) {
+    final painter = TextPainter(
+      text: TextSpan(text: label, style: Theme.of(context).textTheme.bodyLarge),
+      textDirection: Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+      maxLines: 1,
+    )..layout();
+    final whole = painter.width <= width - _labelInset;
+    painter.dispose();
+    return whole;
+  }
+
+  bool _paired(BuildContext context, double room) {
+    final labels = this.labels;
+    if (labels == null) return room >= FieldPairMetrics.pairMinWidth;
+    final part = (room - AppSpacing.md) / (firstFlex + secondFlex);
+    return _whole(context, labels.$1, part * firstFlex) && _whole(context, labels.$2, part * secondFlex);
+  }
+
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, box) {
-      final paired = box.maxWidth >= FieldPairMetrics.pairMinWidth;
+      final paired = _paired(context, box.maxWidth);
       return Flex(
         direction: paired ? Axis.horizontal : Axis.vertical,
         crossAxisAlignment: paired

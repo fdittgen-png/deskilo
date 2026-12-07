@@ -387,5 +387,21 @@
   "sessionPlannerCopied": "{count, plural, one{{count} Kurs in den Entwurf kopiert} other{{count} Kurse in den Entwurf kopiert}}",
   "sessionPlannerNothingToCopy": "Die letzte Woche hat keinen Kurs, den ihr Stundenplan nicht ohnehin wiederbringt.",
   "sessionPlannerChangeCopied": "Kopiert: {service}, {date} {time}",
-  "sessionPlannerDayEmpty": "An diesem Tag kein Kurs."
+  "sessionPlannerDayEmpty": "An diesem Tag kein Kurs.",
+  "sessionBookingColumnDay": "Tag",
+  "@sessionBookingColumnDay": {
+    "description": "#4689 the classes table at the desk: the column of the day"
+  },
+  "sessionBookingColumnTime": "Uhrzeit",
+  "@sessionBookingColumnTime": {
+    "description": "#4689 the classes table at the desk: the column of the start and end time"
+  },
+  "sessionBookingColumnClass": "Kurs",
+  "@sessionBookingColumnClass": {
+    "description": "#4689 the classes table at the desk: the column of the class"
+  },
+  "sessionBookingColumnPlaces": "Plätze",
+  "@sessionBookingColumnPlaces": {
+    "description": "#4689 the classes table at the desk: the column of the places left or where the person stands"
+  }
 }

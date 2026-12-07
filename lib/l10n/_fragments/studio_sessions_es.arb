@@ -387,5 +387,21 @@
   "sessionPlannerCopied": "{count, plural, one{{count} clase copiada en el borrador} other{{count} clases copiadas en el borrador}}",
   "sessionPlannerNothingToCopy": "La semana pasada no tiene ninguna clase que su horario no repita ya.",
   "sessionPlannerChangeCopied": "Copiada: {service}, {date} {time}",
-  "sessionPlannerDayEmpty": "Ninguna clase ese día."
+  "sessionPlannerDayEmpty": "Ninguna clase ese día.",
+  "sessionBookingColumnDay": "Día",
+  "@sessionBookingColumnDay": {
+    "description": "#4689 the classes table at the desk: the column of the day"
+  },
+  "sessionBookingColumnTime": "Hora",
+  "@sessionBookingColumnTime": {
+    "description": "#4689 the classes table at the desk: the column of the start and end time"
+  },
+  "sessionBookingColumnClass": "Clase",
+  "@sessionBookingColumnClass": {
+    "description": "#4689 the classes table at the desk: the column of the class"
+  },
+  "sessionBookingColumnPlaces": "Plazas",
+  "@sessionBookingColumnPlaces": {
+    "description": "#4689 the classes table at the desk: the column of the places left or where the person stands"
+  }
 }

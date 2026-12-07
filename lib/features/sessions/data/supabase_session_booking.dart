@@ -22,11 +22,12 @@ class SupabaseSessionBooking implements SessionBookingPort {
 
   @override
   Future<List<BookableSession>> upcoming(String workspaceId, {required DateTime from, required DateTime to}) async {
+    // #4689 -- the room's name and the practitioner's id (1065); the practitioner's name is read through 1103
     final rows = await retryTransient(
       'sessions_upcoming',
       () => _client
           .from('sessions')
-          .select('id, starts_at, ends_at, capacity, offered_price_minor, course_series_id, services(name)')
+          .select('id, starts_at, ends_at, capacity, offered_price_minor, course_series_id, practitioner_id, services(name), session_rooms(name)')
           .eq('workspace_id', workspaceId)
           .eq('state', 'scheduled')
           .gte('starts_at', from.toUtc().toIso8601String())
@@ -60,8 +61,22 @@ class SupabaseSessionBooking implements SessionBookingPort {
             waiting: byId[r.string('id')]?.waiting ?? 0,
             priced: (r.intOrNull('offered_price_minor') ?? 0) > 0,
             courseSeriesId: r.stringOrNull('course_series_id'),
+            roomName: JsonReader.of(row['session_rooms'] ?? const {}, context: 'session_rooms').stringOr('name'),
+            practitionerId: r.stringOr('practitioner_id'),
           ),
     ];
+  }
+
+  @override
+  Future<Map<String, String>> teachers(String workspaceId) async {
+    final rows = await retryTransient(
+      'session_teachers_v1',
+      () => _client.rpc<Object?>('session_teachers_v1', params: {'p_workspace_id': workspaceId}),
+    );
+    return {
+      for (final t in rows as List)
+        if (JsonReader.of(t, context: 'session_teachers_v1') case final r) r.string('practitioner_id'): r.string('name'),
+    };
   }
 
   @override

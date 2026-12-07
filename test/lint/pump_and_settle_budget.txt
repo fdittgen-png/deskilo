@@ -147,7 +147,7 @@
 21 test/features/money/services_screen_test.dart
 11 test/features/money/tax_reference_screen_test.dart
 14 test/features/money/vat_declarations_test.dart
-23 test/features/money/vat_screen_test.dart
+22 test/features/money/vat_screen_test.dart
 16 test/features/plan/accessories_screen_test.dart
 19 test/features/plan/half_day_booking_test.dart
 11 test/features/plan/level_reservation_test.dart

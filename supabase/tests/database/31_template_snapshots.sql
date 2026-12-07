@@ -41,7 +41,7 @@ select set_config('deskilo.tpl.dst',
 reset role;
 update public.workspaces
    set vat_id = 'FR99TEMPLATE', legal_id = '987654321', street = '1 rue du secret',
-       payment_instructions = '{"iban":"FR76TEMPLATESECRET"}',
+       payment_instructions = '{"iban":"FR1420041010050500013M02606"}',
        booking_rules = '{"granularity":"half_day"}'
  where id = current_setting('deskilo.tpl.src')::uuid;
 insert into public.sites (workspace_id, name, street)

@@ -4503,7 +4503,7 @@ You book a place in the business's classes of the next two weeks, join the waiti
 
 **Steps**
 
-1. Open **Classes**. Each class shows its day and hour and how many places are left, or how many people wait.
+1. Open **Classes**. Each class shows its day and hour and how many places are left, or how many people wait. On a computer they are a table — the day, the time, the class, the room, the practitioner and the places — and on a phone each class is a card. A practitioner is named only when they agreed to be shown.
 2. Tap **Book** for a place, or **Join the waiting list** when the class is full.
 3. To give a place back, tap **Cancel booking**; on the waiting list, **Leave the list**.
 
@@ -4541,8 +4541,8 @@ The people booked into a class, who came and who did not: check them in as they 
 
 **Steps**
 
-1. Open **Roster** from the menu. It lists today's sessions with how many came and how many are booked; **Mine** shows the sessions you give, **All** every session (all of them only if your rights allow it). The arrows move to another day.
-2. Tap a session. Its people are listed under **Participants**, each with their state.
+1. Open **Roster** from the menu. It lists today's sessions with how many came and how many are booked; **Mine** shows the sessions you give, **All** every session (all of them only if your rights allow it); if you give no session, the roster opens on all of them and offers no **Mine**. The arrows move to another day.
+2. Tap a session. Its people are listed under **Participants**, each with their state. On a wide window they stand beside the day's list, and another tap shows another session's people.
 3. Tap **Check in** when a person arrives. Tap **Did not come** for a person who is not there once the session has started, and **Undo** to book them again.
 
 **Good to know**
@@ -6455,8 +6455,8 @@ A rate changes from a given date. Old supplies keep the old value; the new one a
 
 1. Open [VAT](app:/vat) and make sure the rate is saved.
 2. Tap the **Change by law** button on the rate.
-3. Type **New rate %** and the **Effective date (YYYY-MM-DD)**.
-4. Tap **Save** in the dialog, then **Save** on the screen.
+3. Type **New rate %** and the **Effective date**, typed as you write dates or picked from the calendar. A day that is not after the current rate's start is said under the field; nothing you typed is lost.
+4. Tap **Save** in the panel (a sheet on a phone), then **Save** on the screen.
 
 **Good to know**
 

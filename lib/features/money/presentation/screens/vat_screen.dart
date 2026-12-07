@@ -25,6 +25,7 @@ import '../../../workspace/providers/workspace_providers.dart';
 import '../../application/save_vat_rates.dart';
 import '../../domain/vat_catalogue.dart';
 import '../../providers/money_providers.dart';
+import '../widgets/vat_change_by_law_task.dart';
 import '../widgets/vat_rate_editor.dart';
 
 /// The workspace's VAT RATES (0072) — owner-only.
@@ -50,6 +51,9 @@ class _VatScreenState extends ConsumerState<VatScreen> {
   int _default = -1;
   bool _loaded = false;
   bool _saving = false;
+
+  /// #4659 -- the last Save refused for want of a default rate, said under the list.
+  String? _defaultProblem;
 
   /// #4646 -- the rates as read: Save is offered, and leaving asks, only while the drafts differ from them.
   String _stored = '';
@@ -118,34 +122,22 @@ class _VatScreenState extends ConsumerState<VatScreen> {
       return;
     }
     final now = ref.read(clockProvider).now();
+    final locale = ref.read(appFormatProvider).locale;
     // #2360 — a decided change of rate comes prefilled.
     final planned = vatPlannedChangeFor(
         ref.read(currentWorkspaceProvider).value?.countryCode ?? '',
         parseDecimalInput(draft.percent.text, grouping: false)?.toDouble() ?? -1,
         on: now);
-    final percent = TextEditingController(
-        text: planned == null ? '' : vatPercentText(planned.toPercent, locale: ref.read(appFormatProvider).locale));
-    final date = TextEditingController(
-        text: planned?.from ?? DateTime(now.year, now.month + 1).toIso8601String().substring(0, 10));
-    final ok = await showVatChangeByLawDialog(context,
-        index: index, percent: percent, date: date);
-    if (ok != true || !mounted) return;
-    final pct = parseDecimalInput(percent.text, grouping: false)?.toDouble();
-    final day = date.text.trim();
-    final parsed = RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(day)
-        ? DateTime.tryParse(day)
-        : null;
-    if (pct == null ||
-        pct < 0 ||
-        pct > 99.99 ||
-        parsed == null ||
-        day.compareTo(draft.validFrom) <= 0) {
-      AppSnack.error(
-        context,
-        l10n.vatChangeInvalid,
-      );
-      return;
-    }
+    // #4659 -- a task with the kit's date field: a wrong rate or day is said under it, and nothing typed is lost
+    final change = await showVatChangeByLawTask(
+      context,
+      since: DateTime.parse(draft.validFrom),
+      percent: planned == null ? '' : vatPercentText(planned.toPercent, locale: locale),
+      day: DateTime.tryParse(planned?.from ?? '') ?? DateTime(now.year, now.month + 1),
+    );
+    if (change == null || !mounted) return;
+    final pct = change.percent;
+    final day = change.day.toIso8601String().substring(0, 10);
     final pctText = appFormatOf(context).ratePercent(pct);
     final relabelled = draft.label.text
         .replaceFirst(RegExp(r'\d+([.,]\d+)?\s*%'), pctText);
@@ -175,20 +167,19 @@ class _VatScreenState extends ConsumerState<VatScreen> {
     if (workspace == null) return;
 
     final rates = <VatRate>[];
+    // #4659 -- what does not hold is said under its field, the rates' fields and the default under the list
+    var refused = false;
     for (final (index, draft) in _drafts.indexed) {
       final label = draft.label.text.trim();
       // Both separators: a French keyboard types a comma.
       final percent =
           parseDecimalInput(draft.percent.text, grouping: false)?.toDouble();
-      if (label.isEmpty ||
-          percent == null ||
-          percent < 0 ||
-          percent > 99.99) {
-        AppSnack.error(
-          context,
-          l10n.vatRateIncomplete,
-        );
-        return;
+      draft
+        ..labelError = label.isEmpty ? l10n.vatRateNameRequired : null
+        ..percentError = percent == null || percent < 0 || percent > 99.99 ? l10n.vatNewPercentInvalid : null;
+      if (draft.labelError != null || draft.percentError != null) {
+        refused = true;
+        continue;
       }
       rates.add(draft.rate.copyWith(
         label: label,
@@ -208,15 +199,10 @@ class _VatScreenState extends ConsumerState<VatScreen> {
         active: true,
       ));
     }
-    if (rates.isNotEmpty && _default < 0) {
-      AppSnack.error(
-        context,
-        l10n.vatNeedsDefault,
-      );
-      return;
-    }
-
-    setState(() => _saving = true);
+    _defaultProblem = _drafts.isNotEmpty && _default < 0 ? l10n.vatNeedsDefault : null;
+    refused = refused || _defaultProblem != null;
+    setState(() => _saving = !refused);
+    if (refused) return;
     final saved = await runGuarded(
       context,
       domain: 'money',
@@ -227,6 +213,8 @@ class _VatScreenState extends ConsumerState<VatScreen> {
     if (!mounted) return;
     setState(() => _saving = false);
     if (!saved) return;
+    // what is on the page is what was saved: Save rests while the rates are read again
+    _stored = _signature;
     // What was typed is no longer what is stored: a rate added here now has
     // its identity. The drafts are taken again from the read that follows,
     // so the next Save names the saved rates instead of adding them again.
@@ -246,7 +234,8 @@ class _VatScreenState extends ConsumerState<VatScreen> {
         .contains(WorkspaceFeature.vatRateHistory);
     final ratesAsync = ref.watch(vatRatesProvider);
     final title = l10n.vatTitle;
-    if (workspace == null || ratesAsync.isLoading) {
+    // #4659 -- only the first read shows the spinner: a re-read (after a Save) keeps the page, its scroll and its focus
+    if (workspace == null || !ratesAsync.hasValue && ratesAsync.isLoading) {
       return Scaffold(
         appBar: pageBar(context, title: title),
         body: const LoadingView(),
@@ -264,7 +253,7 @@ class _VatScreenState extends ConsumerState<VatScreen> {
         ),
       );
     }
-    if (!_loaded) {
+    if (!_loaded && !ratesAsync.isLoading) {
       _loaded = true;
       _load(ratesAsync.requireValue);
     }
@@ -315,6 +304,8 @@ class _VatScreenState extends ConsumerState<VatScreen> {
                   options: (groupsOn: groupsOn, historyOn: historyOn),
                   actions: _rowActions(index, draft),
                 ),
+              if (_defaultProblem case final problem?)
+                Text(problem, key: const ValueKey('vat-default-problem'), style: TextStyle(color: Theme.of(context).colorScheme.error)),
               // The version windows, only where a rate has one.
               if (historyOn) VatRateValidityLines(drafts: _drafts),
               if (groupsOn) VatExemptionFields(drafts: _drafts),

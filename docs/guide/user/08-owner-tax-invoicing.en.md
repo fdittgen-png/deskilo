@@ -598,8 +598,8 @@ A rate changes from a given date. Old supplies keep the old value; the new one a
 
 1. Open [VAT](app:/vat) and make sure the rate is saved.
 2. Tap the **Change by law** button on the rate.
-3. Type **New rate %** and the **Effective date (YYYY-MM-DD)**.
-4. Tap **Save** in the dialog, then **Save** on the screen.
+3. Type **New rate %** and the **Effective date**, typed as you write dates or picked from the calendar. A day that is not after the current rate's start is said under the field; nothing you typed is lost.
+4. Tap **Save** in the panel (a sheet on a phone), then **Save** on the screen.
 
 **Good to know**
 

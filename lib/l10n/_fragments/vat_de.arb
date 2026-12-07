@@ -12,7 +12,6 @@
   "vatRateRemoveTooltip": "Entfernen",
   "vatSaved": "Steuersätze gespeichert.",
   "vatNeedsDefault": "Genau einen Satz als Standard markieren.",
-  "vatRateIncomplete": "Jeder Satz braucht einen Namen und einen Prozentwert zwischen 0 und 99,99.",
   "vatRatesTile": "Steuersätze",
   "vatAccountField": "Steuerkonto",
   "vatAccountHint": "Konto, auf das der Buchhaltungsexport die vereinnahmte Steuer bucht. Leer = 445710.",

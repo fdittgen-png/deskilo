@@ -9927,6 +9927,15 @@ class AppLocalizationsDe extends AppLocalizations {
       'Der Fingerabdruck passt nicht zu diesem Gerät.';
 
   @override
+  String get devicesColBoard => 'Platine';
+
+  @override
+  String get devicesColContact => 'Letzter Kontakt';
+
+  @override
+  String get devicesColStatus => 'Zustand';
+
+  @override
   String get directoryApproximate => 'Ungefähre Lage der Adresse';
 
   @override
@@ -22495,9 +22504,6 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieser Space verlangt Mehrwertsteuer, es gilt aber kein Standardsatz: Es kann keine Rechnung ausgestellt werden, bis Sie einen anlegen. Sätze bearbeiten Sie bei eingeschalteter „USt-Verwaltung“.';
 
   @override
-  String get legalSectionAccounting => 'Buchhaltung';
-
-  @override
   String get legalSectionAddress => 'Anschrift';
 
   @override
@@ -26642,6 +26648,16 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get noPlacesSetupServicesHint =>
       'Was Sie Ihren Kundinnen und Kunden anbieten: jede Leistung, ihre Dauer und ihr Preis.';
+
+  @override
+  String get notFoundBody =>
+      'Unter dieser Adresse gibt es keine Seite. Der Link ist vielleicht falsch geschrieben, oder die Seite wurde verschoben.';
+
+  @override
+  String get notFoundHome => 'Zum Anfang';
+
+  @override
+  String get notFoundTitle => 'Seite nicht gefunden';
 
   @override
   String get noteRefAlert => 'Hinweis';
@@ -35614,6 +35630,18 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sessionBookingCancelledLate => 'Verspätet storniert.';
 
   @override
+  String get sessionBookingColumnClass => 'Kurs';
+
+  @override
+  String get sessionBookingColumnDay => 'Tag';
+
+  @override
+  String get sessionBookingColumnPlaces => 'Plätze';
+
+  @override
+  String get sessionBookingColumnTime => 'Uhrzeit';
+
+  @override
   String get sessionBookingFailed =>
       'Das hat nicht geklappt. Versuchen Sie es erneut.';
 
@@ -36225,6 +36253,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String sessionRosterCheckedIn(String person) {
     return '$person ist eingecheckt.';
   }
+
+  @override
+  String get sessionRosterChooseOne =>
+      'Wählen Sie einen Termin in der Liste, um zu sehen, wer gebucht hat und wer gekommen ist.';
 
   @override
   String get sessionRosterClosedNote =>
@@ -49063,10 +49095,6 @@ class AppLocalizationsDe extends AppLocalizations {
       'Ein neuer Wert ab einem Datum: der alte bleibt auf jeder Leistung davor, der neue gilt ab diesem Tag. Nichts wird umgehängt.';
 
   @override
-  String get vatChangeInvalid =>
-      'Nötig sind ein Prozentsatz zwischen 0 und 99,99 und ein Datum nach dem Beginn des Satzes.';
-
-  @override
   String get vatChangeNeedsSave =>
       'Speichern Sie den Satz zuerst; dann ändern Sie ihn per Gesetz.';
 
@@ -49330,7 +49358,12 @@ class AppLocalizationsDe extends AppLocalizations {
       'Grundlage: Leistungszeitraum (Steuer im Monat der Leistung; Anzahlungen im Monat des Zahlungseingangs).';
 
   @override
-  String get vatEffectiveDate => 'Wirksam ab (JJJJ-MM-TT)';
+  String get vatEffectiveDate => 'Wirksam ab';
+
+  @override
+  String vatEffectiveDateAfter(String date) {
+    return 'Ein Tag nach dem $date, an dem der jetzige Satz begann.';
+  }
 
   @override
   String get vatEmpty =>
@@ -49449,6 +49482,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get vatNewPercent => 'Neuer Satz %';
 
   @override
+  String get vatNewPercentInvalid => 'Ein Prozentsatz zwischen 0 und 99,99.';
+
+  @override
   String get vatPdfNet => 'Netto';
 
   @override
@@ -49464,11 +49500,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Standardsatz — gilt für Abos und alles ohne eigenen Satz';
 
   @override
-  String get vatRateIncomplete =>
-      'Jeder Satz braucht einen Namen und einen Prozentwert zwischen 0 und 99,99.';
+  String get vatRateLabelField => 'Name';
 
   @override
-  String get vatRateLabelField => 'Name';
+  String get vatRateNameRequired => 'Ein Satz braucht einen Namen.';
 
   @override
   String get vatRatePercentField => 'Satz %';
