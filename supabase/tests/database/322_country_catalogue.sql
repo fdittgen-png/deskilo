@@ -32,8 +32,9 @@ select is((select array_agg(country order by (value ->> 'position')::int) from p
   array['AT','BE','CY','DE','EE','ES','FI','FR','GR','HR','IE','IT','LT','LU','LV','MT','NL','PT','SI','SK',
         'BG','CZ','DK','HU','PL','RO','SE','CH','NO','GB','US','CA'],
   'the order is the one the creation form has always listed');
-select is((select count(*)::int from public.tax_reference where domain = 'country' and confirmed), 0,
-  'they arrive unconfirmed: creation defaults, not a legal fact');
+select is((select count(*)::int from public.tax_reference where domain = 'country' and confirmed
+             and valid_from = date '1900-01-01'), 0,
+  'they arrive unconfirmed: creation defaults, not a legal fact (#4648: the wallet versions are confirmed, checked)');
 
 select lives_ok($$insert into public.tax_reference (domain, country, key, valid_from, value, source, confirmed)
   values ('country', 'AU', 'catalogue', '2026-01-01',

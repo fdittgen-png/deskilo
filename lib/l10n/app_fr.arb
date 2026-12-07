@@ -16788,6 +16788,10 @@
       }
     }
   },
+  "pricingSaved": "Tarifs enregistrés.",
+  "@pricingSaved": {
+    "description": "#4646 the pricing page: its Save done; the confirmation names what was saved"
+  },
   "printLabelsAction": "Imprimer des étiquettes",
   "printLabelsAllShown": "Tous ceux affichés",
   "printLabelsChooseAgain": "Format à choisir à nouveau (c'était « {text} »)",
@@ -25164,6 +25168,10 @@
   "stockScanRefusedCode": "Le code {code} ne désigne rien que ce formulaire puisse utiliser.",
   "stockScanRefusedPlace": "{place} ne peut pas recevoir de marchandises.",
   "stockScanSave": "Enregistrer les réglages du scanner",
+  "stockScanSaved": "Réglages du scanner enregistrés.",
+  "@stockScanSaved": {
+    "description": "#4646 the scanner block of Stock settings: its Save done; the confirmation names what was saved"
+  },
   "stockScanSettingsHint": "Un scanner en mode clavier saisit le code puis appuie sur Entrée. Ces deux réglages sont propres à cet appareil : un code saisi plus vite que l’intervalle ci-dessous est pris pour un scan.",
   "stockScanSettingsTitle": "Scanner",
   "stockScanTerminator": "Ce qui termine un code scanné",

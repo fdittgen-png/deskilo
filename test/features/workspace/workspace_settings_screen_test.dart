@@ -304,6 +304,8 @@ void main() {
 
     await tester.enterText(iban, 'DE89 3704 0044 0532 0130 00');
     await tester.pump();
+    // the refused field's message fades out with the field's own animation
+    await tester.pump(const Duration(milliseconds: 300));
     expect(find.textContaining('check digits of this IBAN'), findsNothing,
         reason: 'typed again, the field is no longer the refused one');
     await tester.ensureVisible(save);
@@ -337,7 +339,10 @@ void main() {
   testWidgets(
       'the payment-instructions fields moved to their OWN screen (#486) '
       'and save through the repository (#155)', (tester) async {
-    final workspace = await pumpWorkspaceSettings(tester);
+    // #4648 -- a French business: its payers use Lydia and Wero, so every field of the blob is offered
+    final repository = FakeWorkspaceRepository.withWorkspace();
+    repository.workspaces[0] = repository.workspaces[0].copyWith(countryCode: 'FR');
+    final workspace = await pumpWorkspaceSettings(tester, repository: repository);
     // The form links there — payments are a screen, not form fields.
     await tester.ensureVisible(
         find.byKey(const Key('workspaceSettingsPaymentMethods')));

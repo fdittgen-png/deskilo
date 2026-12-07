@@ -176,5 +176,9 @@
   "billingPackageNotSaved": "Il pacchetto non è stato salvato. Riprovi.",
   "@billingPackageNotSaved": {
     "description": "Said when saving it failed: what was not saved, and to try again."
+  },
+  "pricingSaved": "Prezzi salvati.",
+  "@pricingSaved": {
+    "description": "#4646 the pricing page: its Save done; the confirmation names what was saved"
   }
 }

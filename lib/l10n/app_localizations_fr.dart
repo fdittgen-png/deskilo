@@ -29559,6 +29559,9 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get pricingSaved => 'Tarifs enregistrés.';
+
+  @override
   String get printLabelsAction => 'Imprimer des étiquettes';
 
   @override
@@ -43042,6 +43045,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get stockScanSave => 'Enregistrer les réglages du scanner';
+
+  @override
+  String get stockScanSaved => 'Réglages du scanner enregistrés.';
 
   @override
   String get stockScanSettingsHint =>
