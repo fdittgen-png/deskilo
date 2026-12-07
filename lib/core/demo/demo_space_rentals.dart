@@ -16,14 +16,7 @@ FakeSpaceRentalRepository demoSpaceRentals(DemoFixture fixture, DemoSpaceKey key
       final bookings = fixture.spaceReservations.at(key);
       final rentals = FakeSpaceRentalRepository(
         book: ({required workspaceId, required customerId, officeId, levelId, required startsAt, required endsAt}) =>
-            bookings.createFor(
-              workspaceId: workspaceId,
-              subjectMemberId: customerId,
-              officeId: officeId,
-              levelId: levelId,
-              startsAt: startsAt,
-              endsAt: endsAt,
-            ),
+            bookings.rentOffice(workspaceId, customerId, officeId ?? levelId!, startsAt, endsAt),
       );
       if (key == DemoSpaceKey.home) rentals.seedStudio(key.id, DemoSpace.studio, fixture.seededAt);
       return rentals;

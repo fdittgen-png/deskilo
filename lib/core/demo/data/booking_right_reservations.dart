@@ -120,7 +120,6 @@ class RightsCheckedReservationRepository extends FakeReservationRepository {
     required String subjectMemberId,
     String? seatId,
     String? levelId,
-    String? officeId, // #4690 an office rented out: its customer is a billing customer, not a member
     required DateTime startsAt,
     required DateTime endsAt,
   }) async {
@@ -130,7 +129,7 @@ class RightsCheckedReservationRepository extends FakeReservationRepository {
         code: DkCode.dkn01,
       );
     }
-    if (officeId == null && !isActiveMember(subjectMemberId)) {
+    if (!isActiveMember(subjectMemberId)) {
       throw demoBookingRefusal(message: 'unknown subject member');
     }
     return super.createFor(
@@ -138,7 +137,6 @@ class RightsCheckedReservationRepository extends FakeReservationRepository {
       subjectMemberId: subjectMemberId,
       seatId: seatId,
       levelId: levelId,
-      officeId: officeId,
       startsAt: startsAt,
       endsAt: endsAt,
     );
@@ -180,5 +178,19 @@ class RightsCheckedReservationRepository extends FakeReservationRepository {
       startsAt: startsAt,
       endsAt: endsAt,
     );
+  }
+
+  /// #4690 -- an office rented out: booked as the business's own booking of [officeId], then held for the billing
+  /// customer [customerId], who is no member.
+  Future<String> rentOffice(
+    String workspaceId,
+    String customerId,
+    String officeId,
+    DateTime startsAt,
+    DateTime endsAt,
+  ) async {
+    final id = await super.create(workspaceId: workspaceId, officeId: officeId, startsAt: startsAt, endsAt: endsAt);
+    reservations[reservations.length - 1] = reservations.last.copyWith(memberId: customerId);
+    return id;
   }
 }

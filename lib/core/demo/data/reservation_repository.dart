@@ -406,11 +406,12 @@ class FakeReservationRepository with ReadsLeaveNothingOut implements Reservation
     required String subjectMemberId,
     String? seatId,
     String? levelId,
-    String? officeId, // #4690 an office rented out to a customer
     required DateTime startsAt,
     required DateTime endsAt,
   }) async {
-    if ([seatId, levelId, officeId].nonNulls.length != 1) throw StateError('exactly one place required');
+    if ((seatId == null) == (levelId == null)) {
+      throw StateError('exactly one of seat or level required');
+    }
     if (_overlapsActive(seatId, null, startsAt, endsAt)) {
       throw StateError('conflict');
     }
@@ -429,7 +430,6 @@ class FakeReservationRepository with ReadsLeaveNothingOut implements Reservation
         workspaceId: workspaceId,
         seatId: seatId,
         levelId: levelId,
-        officeId: officeId,
         memberId: subjectMemberId,
         startsAt: startsAt,
         endsAt: endsAt,
