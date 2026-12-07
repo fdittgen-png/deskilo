@@ -43,6 +43,10 @@ enum SetupStepId {
   sessionTimetable('session_timetable'),
   sessionPasses('session_passes'),
   sessionRules('session_rules'),
+  // #4690 — one person in several roles, one space in several uses
+  sharedRoles('shared_roles'),
+  sharedRoom('shared_room'),
+  spaceRental('space_rental'),
 
   /// A step this app does not know.
   unknown('');

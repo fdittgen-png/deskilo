@@ -104,5 +104,11 @@
   "setupStepTitleSessionPasses": "Carnet e abbonamenti",
   "setupStepHintSessionPasses": "Carnet di lezioni e abbonamenti venduti per pagare le sessioni.",
   "setupStepTitleSessionRules": "Regole di prenotazione e cancellazione",
-  "setupStepHintSessionRules": "Con quanto anticipo apre una sessione, quando chiude la prenotazione e fino a quando la cancellazione è gratuita."
+  "setupStepHintSessionRules": "Con quanto anticipo apre una sessione, quando chiude la prenotazione e fino a quando la cancellazione è gratuita.",
+  "setupStepTitleSharedRoles": "Membri che insegnano o forniscono",
+  "setupStepHintSharedRoles": "Un membro che insegna o fornisce anche è collegato alla sua scheda di insegnante o di fornitore, e un'azienda a cui è stato chiesto un collegamento ha risposto.",
+  "setupStepTitleSharedRoom": "Una sala corsi condivisa con il coworking",
+  "setupStepHintSharedRoom": "Una sala corsi che è un ufficio, un tavolo o un piano della pianta: le sue lezioni e le prenotazioni di quello spazio non si sovrappongono mai.",
+  "setupStepTitleSpaceRental": "Spazi affittati",
+  "setupStepHintSpaceRental": "Il prezzo di affitto di un ufficio o di un piano, a mezza giornata o a giornata."
 }

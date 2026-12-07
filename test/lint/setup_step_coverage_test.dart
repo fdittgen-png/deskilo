@@ -24,9 +24,6 @@ const _withoutStepBaseline = 0;
 /// (#2871). Every other level feature is a step's own or taken in by a
 /// step's page (`setupStepTakesIn`).
 const _switches = <WorkspaceFeature>{
-  // #4690 — renting out a place: on, its prices are set on the Rental prices page (and Master data), and the
-  // setup guide's line for a missing price comes with #4690 step 6.
-  WorkspaceFeature.spaceRental,
   // #4620 — which main activity comes first: on, each role keeps its order
   // until the business picks one in the settings; nothing to set up.
   WorkspaceFeature.mainActivitiesOrder,

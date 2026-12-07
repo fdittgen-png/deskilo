@@ -8155,6 +8155,8 @@ Lleva una consulta, un estudio, un salón, un negocio de profesional independien
 | **Límites de reserva** | Acotan con cuánta antelación, durante cuánto tiempo y cuántas plazas a la vez reservan los miembros. |
 | **Quiosco y tarjetas** | Una tableta en la puerta y las tarjetas de miembro pertenecen a un lugar. |
 | **Una primera reserva** | No hay ninguna plaza que reservar. |
+| **Una sala de clases compartida con el coworking** | Convierte una sala de clases en uno de los espacios, por lo que los necesita. |
+| **Espacios alquilados** | Lo que se alquila es una oficina o una planta del plano. |
 
 *Los pasos que no tratan de plazas se quedan, por ejemplo*
 
