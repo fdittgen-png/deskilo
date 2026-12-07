@@ -55,8 +55,13 @@ QuoteFormats quoteFormatsFor({
 /// The customer as the window and the address block print them.
 typedef QuoteCustomer = ({String name, String address});
 
+/// #4715 -- the payment clauses a quote prints, in the words an invoice prints them (`legalMentionData`).
+const quotePaymentClauseKeys = ['payment_terms', 'escompte', 'late_penalty', 'recovery_indemnity'];
+
 /// The data of [revision] of [quote] to its customer for the `quote` kind,
-/// under [letterhead] (the space's name and address).
+/// under [letterhead] (the space's name and address). The payment clauses
+/// (#4715, [quotePaymentClauseKeys]) are empty: the print lays the clauses of
+/// the terms the revision names, else the customer's, over them.
 Map<String, Object?> quoteReportData(
   CustomerQuote quote,
   QuoteRevision revision, {
@@ -91,6 +96,7 @@ Map<String, Object?> quoteReportData(
     'vat': _vatRows(revision.frozen, format),
     'total': format.money(total),
     'note': revision.notes,
+    for (final key in quotePaymentClauseKeys) key: '',
   };
 }
 
