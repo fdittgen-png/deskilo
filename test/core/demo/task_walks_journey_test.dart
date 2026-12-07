@@ -8,6 +8,7 @@ import 'package:deskilo/app/app.dart';
 import 'package:deskilo/app/router.dart';
 import 'package:deskilo/core/demo/demo_link.dart';
 import 'package:deskilo/core/demo/demo_persona.dart';
+import 'package:deskilo/core/demo/seed/demo_newcomers_seed.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -15,7 +16,11 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../helpers/demo_journey.dart';
 
 /// Opens the walk's link at a desk window: the Demo, its space, its persona and its screen.
-Future<ProviderContainer> _open(WidgetTester tester, {required DemoPersona persona, required String to}) async {
+Future<(DemoJourney, ProviderContainer)> _open(
+  WidgetTester tester, {
+  required DemoPersona persona,
+  required String to,
+}) async {
   tester.view.physicalSize = const Size(1280, 900);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
@@ -26,7 +31,7 @@ Future<ProviderContainer> _open(WidgetTester tester, {required DemoPersona perso
       .hold(DemoLink.parse({'space': 'pezenas', 'persona': persona.name, 'to': to}));
   await tester.pumpWidget(UncontrolledProviderScope(container: journey.root, child: const DeskiloRoot()));
   await _settle(tester);
-  return ProviderScope.containerOf(tester.element(find.byType(DeskiloApp)));
+  return (journey, ProviderScope.containerOf(tester.element(find.byType(DeskiloApp))));
 }
 
 /// A page and its transition, in bounded frames.
@@ -43,7 +48,7 @@ void main() {
   testWidgets('walk 1: Chiara owes two late invoices; U-2026-04-01 is its total less her payment, late since 8 May', (
     tester,
   ) async {
-    final container = await _open(tester, persona: DemoPersona.owner, to: '/invoices');
+    final (_, container) = await _open(tester, persona: DemoPersona.owner, to: '/invoices');
     expect(_path(container), '/invoices');
 
     // The invoicing home lists who owes: Chiara, with what she owes in all.
@@ -70,5 +75,79 @@ void main() {
     expect(summary, findsOneWidget);
     expect(find.descendant(of: summary, matching: find.text('€113.28')), findsOneWidget);
     expect(find.descendant(of: summary, matching: find.text('open of €226.55 · due 8 May')), findsOneWidget);
+  });
+
+  testWidgets('walk 2: Studio Nord is billed for April once its missing address is added from the Fix', (tester) async {
+    final (journey, container) = await _open(tester, persona: DemoPersona.owner, to: '/invoices');
+    final before = {for (final i in journey.fixture.money.invoices) i.id};
+    await tester.tap(find.byKey(const ValueKey('invoicing-todo-invoiceTheMonth')));
+    await _settle(tester);
+    final fix = find.byKey(const ValueKey('invoice-month-fix-$demoStudioNord'));
+    expect(fix, findsOneWidget, reason: 'Studio Nord has no postal address yet');
+    await tester.tap(fix);
+    await _settle(tester);
+    expect(_path(container), '/member/$demoStudioNord', reason: 'the Fix opens the customer it names');
+    await tester.tap(find.byKey(const ValueKey('member-section-manage')));
+    await _settle(tester);
+    await tester.ensureVisible(find.byKey(const ValueKey('member-page-managed-edit')));
+    await tester.tap(find.byKey(const ValueKey('member-page-managed-edit')));
+    await _settle(tester);
+    await tester.enterText(find.byKey(const ValueKey('personal-info-street')), '14 quai du Nord');
+    await tester.enterText(find.byKey(const ValueKey('personal-info-postal-code')), '34120');
+    await tester.enterText(find.byKey(const ValueKey('personal-info-city')), 'Pézenas');
+    await tester.ensureVisible(find.byKey(const ValueKey('personal-info-save')));
+    await tester.tap(find.byKey(const ValueKey('personal-info-save')));
+    await _settle(tester);
+    expect(_path(container), '/member/$demoStudioNord');
+    await tester.pageBack();
+    await _settle(tester);
+    expect(_path(container), '/invoices', reason: 'back to the month it came from');
+    expect(fix, findsNothing, reason: 'the address was the only gap');
+    await tester.tap(find.byKey(const ValueKey('invoice-month-issue')));
+    await _settle(tester);
+    expect(find.byKey(const ValueKey('invoice-month-result')), findsOneWidget);
+    final result = find.byKey(const ValueKey('invoice-month-result'));
+    expect(
+      find.descendant(of: result, matching: find.text('Each customer sees it in their account now.')),
+      findsOneWidget,
+    );
+    final nord = journey.fixture.money.invoices.singleWhere(
+      (i) => !before.contains(i.id) && i.memberId == demoStudioNord,
+    );
+    expect(nord.memberAddress, contains('14 quai du Nord'));
+    expect(nord.totalCents, 9000);
+
+    // Its number: on Studio Nord's record, and on the invoice it opens.
+    await tester.tap(find.byKey(const ValueKey('result-done')));
+    await _settle(tester);
+    final nordRow = find.byKey(const ValueKey('records-row-$demoStudioNord-EUR'));
+    await tester.scrollUntilVisible(
+      nordRow,
+      100,
+      scrollable: find
+          .descendant(of: find.byKey(const ValueKey('records-rows')), matching: find.byType(Scrollable))
+          .first,
+    );
+    expect(
+      find.descendant(of: nordRow, matching: find.text('€90.00')),
+      findsOneWidget,
+      reason: 'owed, not yet due',
+    );
+    await tester.tap(nordRow);
+    await _settle(tester);
+    final record = find.byKey(const ValueKey('list-detail-record-customer:$demoStudioNord'));
+    await tester.tap(find.descendant(of: record, matching: find.text(nord.number)));
+    await _settle(tester);
+    expect(
+      find.descendant(of: find.byKey(const ValueKey('invoice-page-summary')), matching: find.text('€90.00')),
+      findsOneWidget,
+    );
+    final page = find.byKey(ValueKey('invoice-page-${nord.id}'));
+    expect(
+      find.descendant(of: page, matching: find.textContaining(nord.number)),
+      findsWidgets,
+      reason: 'its number',
+    );
+    expect(find.text('Issued · the customer sees it in their account'), findsOneWidget);
   });
 }
