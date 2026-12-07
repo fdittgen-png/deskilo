@@ -53,11 +53,13 @@ Sie möchten, dass Ihre Rechnungen Sie richtig benennen: wer Sie sind, wie Sie e
 
 1. Öffnen Sie [Workspace](app:/workspace-settings) und tippen Sie auf **Rechtliche Identität & E-Rechnung**, oder gehen Sie direkt zu [Rechtliche Identität & E-Rechnung](app:/legal-identity).
 2. Arbeiten Sie von oben nach unten: zuerst das Steuerregime, dann die Kennungen, die Adresse und die **Rechnungsangaben**.
-3. Tippen Sie unten auf **Speichern**.
+3. Tippen Sie auf **Speichern**: Die Schaltfläche bleibt unter der Seite sichtbar und wird angeboten, sobald sich etwas geändert hat. In einem breiten Fenster steht der Name jedes Abschnitts neben seinen Feldern.
 
 **Gut zu wissen**
 
-- Der Bildschirm zeigt nur die Felder, die Ihr Steuerregime braucht. Ändern Sie das Regime, folgt das Formular.
+- Der Bildschirm zeigt nur die Felder, die Ihr Steuerregime braucht: Der Grund, warum keine Umsatzsteuer berechnet wird, wird nur gefragt, wenn Sie keine berechnen. Ändern Sie das Regime, folgt das Formular.
+- Verzugszinsen, Mahnpauschale und Skonto stehen dort, wo das Recht Ihres Landes sie auf der Rechnung an ein Unternehmen verlangt (zum Beispiel Frankreich).
+- Ein Feld, das Ihr Regime oder Land nicht nutzt, bleibt sichtbar, solange es einen Wert enthält: Nichts Gespeichertes wird je ausgeblendet.
 - Bereits ausgestellte Rechnungen behalten die Identität, mit der sie signiert wurden. Eine Änderung gilt für die nächsten.
 - Nur Inhaber können diesen Bildschirm öffnen.
 
