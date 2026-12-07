@@ -36544,6 +36544,31 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String sessionRoomClashBooking(String person, String place) {
+    return '$person · $place';
+  }
+
+  @override
+  String sessionRoomClashWhen(String when, String className) {
+    return '$when, durante $className';
+  }
+
+  @override
+  String get sessionRoomClashesHint =>
+      'Mueva o anule cada reserva, o la clase.';
+
+  @override
+  String sessionRoomClashesTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count reservas coinciden con sus clases',
+      one: '1 reserva coincide con sus clases',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get sessionRoomEdit => 'Editar la sala';
 
   @override
@@ -36567,7 +36592,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sessionRoomPlaceNotice =>
-      'Una sala de clases es una oficina, una mesa o una planta entera, nunca un solo puesto. Sus clases y las reservas de ese espacio, o de un espacio por encima o dentro, nunca se solapan.';
+      'Una sala de clases es una oficina, una mesa o una planta entera, nunca un solo puesto. Se guarda aunque ese espacio esté reservado durante sus clases: esas reservas se listan bajo la sala. A partir de entonces, sus clases y las reservas de ese espacio, o de un espacio por encima o dentro, nunca se solapan.';
 
   @override
   String get sessionRoomsEmpty => 'Aún no hay salas.';

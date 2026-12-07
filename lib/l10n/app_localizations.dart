@@ -57753,6 +57753,30 @@ abstract class AppLocalizations {
   /// **'A capacity from 1 to {max}.'**
   String sessionRoomCapacityRange(String max);
 
+  /// #4719 one clash under a class room: who booked, and the booked place
+  ///
+  /// In en, this message translates to:
+  /// **'{person} · {place}'**
+  String sessionRoomClashBooking(String person, String place);
+
+  /// #4719 one clash under a class room: when the booking is, and the class it meets
+  ///
+  /// In en, this message translates to:
+  /// **'{when}, during {className}'**
+  String sessionRoomClashWhen(String when, String className);
+
+  /// #4719 the rooms list, under the clashes of a class room: what the owner does about them
+  ///
+  /// In en, this message translates to:
+  /// **'Move or cancel each booking, or the class.'**
+  String get sessionRoomClashesHint;
+
+  /// #4719 the rooms list, under a class room: how many bookings of its place meet its planned classes
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 booking meets its classes} other{{count} bookings meet its classes}}'**
+  String sessionRoomClashesTitle(int count);
+
   /// #3630 the rooms and practitioners editors: sessionRoomEdit
   ///
   /// In en, this message translates to:
@@ -57795,10 +57819,10 @@ abstract class AppLocalizations {
   /// **'Not a place of the plan'**
   String get sessionRoomPlaceNone;
 
-  /// #4690 the room sheet, under a chosen place: what a class room may be (office, table, level; never a seat, owner 7 Dec) and the shared-room guard in words
+  /// #4690 the room sheet, under a chosen place: what a class room may be (office, table, level; never a seat, owner 7 Dec), that it saves even when booked (#4719), and the shared-room guard in words
   ///
   /// In en, this message translates to:
-  /// **'A class room is a whole office, table or level, never a single seat. Its classes and the bookings of that place, or of a place above or in it, never overlap.'**
+  /// **'A class room is a whole office, table or level, never a single seat. It is saved even when that place is booked during its classes: those bookings are listed under the room. From then on, its classes and the bookings of that place, or of a place above or in it, never overlap.'**
   String get sessionRoomPlaceNotice;
 
   /// #3630 the rooms and practitioners editors: sessionRoomsEmpty

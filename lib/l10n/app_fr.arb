@@ -21559,6 +21559,10 @@
   "sessionRoomCapacity": "Capacité",
   "sessionRoomCapacityLine": "{kind} · {capacity, plural, one{{capacity} personne} other{{capacity} personnes}}",
   "sessionRoomCapacityRange": "Une capacité de 1 à {max}.",
+  "sessionRoomClashBooking": "{person} · {place}",
+  "sessionRoomClashWhen": "{when}, pendant {className}",
+  "sessionRoomClashesHint": "Déplacez ou annulez chaque réservation, ou le cours.",
+  "sessionRoomClashesTitle": "{count, plural, one{1 réservation croise ses cours} other{{count} réservations croisent ses cours}}",
   "sessionRoomEdit": "Modifier la salle",
   "sessionRoomKind": "Type de salle",
   "sessionRoomKindHint": "Comparé au type demandé par une prestation ; vide pour tous.",
@@ -21572,7 +21576,7 @@
   "@sessionRoomPlaceNone": {
     "description": "#4690 the room sheet: the choice for a room that is no place of the floor plan"
   },
-  "sessionRoomPlaceNotice": "Une salle de cours est un bureau, une table ou un étage entier, jamais un seul poste. Ses cours et les réservations de cet espace, ou d'un espace au-dessus ou à l'intérieur, ne se chevauchent jamais.",
+  "sessionRoomPlaceNotice": "Une salle de cours est un bureau, une table ou un étage entier, jamais un seul poste. Elle est enregistrée même si cet espace est réservé pendant ses cours : ces réservations sont listées sous la salle. Ensuite, ses cours et les réservations de cet espace, ou d'un espace au-dessus ou à l'intérieur, ne se chevauchent jamais.",
   "@sessionRoomPlaceNotice": {
     "description": "#4690 the room sheet, under a chosen place: the shared-room guard in words"
   },

@@ -47,6 +47,48 @@ class SessionRoom {
   final RoomPlace? place;
 }
 
+/// #4719 -- a booking in a class room's place that meets one of the room's planned classes: listed under the room, never a
+/// reason to refuse giving the room its place. The owner moves or cancels [reservationId], or the class.
+@immutable
+class RoomPlaceClash {
+  const RoomPlaceClash({
+    required this.reservationId,
+    required this.person,
+    required this.place,
+    required this.startsAt,
+    required this.endsAt,
+    required this.className,
+    required this.classStartsAt,
+  });
+
+  factory RoomPlaceClash.fromJson(Object? raw) {
+    final r = JsonReader.of(raw, context: 'room place clash');
+    return RoomPlaceClash(
+      reservationId: r.string('reservation_id'),
+      person: r.stringOr('person'),
+      place: r.stringOr('place'),
+      startsAt: DateTime.parse(r.string('starts_at')),
+      endsAt: DateTime.parse(r.string('ends_at')),
+      className: r.stringOr('class'),
+      classStartsAt: DateTime.parse(r.string('class_starts_at')),
+    );
+  }
+
+  final String reservationId;
+
+  /// Who booked; '' when the booking names nobody the reader may see.
+  final String person;
+
+  /// The booked seat, table, office or level, by its name.
+  final String place;
+  final DateTime startsAt;
+  final DateTime endsAt;
+
+  /// The class the booking meets, and when it starts.
+  final String className;
+  final DateTime classStartsAt;
+}
+
 /// One span of a practitioner's week: the day (1 Monday .. 7 Sunday) and the minutes of the day it starts and ends.
 typedef WeeklyHours = ({int weekday, int startMinute, int endMinute});
 
@@ -177,6 +219,9 @@ abstract interface class SessionResourceRepository {
   Future<List<SessionRoom>> rooms(String workspaceId);
 
   Future<SessionRoom> saveRoom(String workspaceId, {String? id, required String name, String kind = '', int capacity = 1, RoomPlace? place});
+
+  /// #4719 -- the bookings in the room's place that meet its planned classes (1117), in the order they happen.
+  Future<List<RoomPlaceClash>> roomPlaceClashes(String workspaceId, String roomId);
 
   /// [retiredAt] null brings the room back.
   Future<void> setRoomRetired(String workspaceId, String id, {required DateTime? retiredAt});
