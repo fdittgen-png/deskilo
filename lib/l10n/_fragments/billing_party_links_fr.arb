@@ -45,6 +45,6 @@
   "eventSupplierPartyLinked": "{actor} a lié un fournisseur à un membre comme la même personne.",
   "eventSupplierPartyUnlinked": "{actor} a délié un fournisseur d'un membre.",
   "eventMemberRolesLeft": "{actor} est parti : {roles}. Ils restent sans cette personne.",
-  "eventRoleTeacher": "enseignant {name}, {count, plural, =0{aucun cours à venir} =1{1 cours à venir} other{{count} cours à venir}}",
-  "eventRoleSupplier": "{count, plural, =1{1 fiche fournisseur} other{{count} fiches fournisseur}}"
+  "eventRoleTeacher": "enseignant {name}, {count, plural, =0{aucun cours à venir} one{{count} cours à venir} other{{count} cours à venir}}",
+  "eventRoleSupplier": "{count, plural, one{{count} fiche fournisseur} other{{count} fiches fournisseur}}"
 }

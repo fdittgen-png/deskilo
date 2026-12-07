@@ -12292,7 +12292,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count fiches fournisseur',
-      one: '1 fiche fournisseur',
+      one: '$count fiche fournisseur',
     );
     return '$_temp0';
   }
@@ -12308,7 +12308,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count cours à venir',
-      one: '1 cours à venir',
+      one: '$count cours à venir',
       zero: 'aucun cours à venir',
     );
     return 'enseignant $name, $_temp0';

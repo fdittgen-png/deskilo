@@ -19219,7 +19219,7 @@ abstract class AppLocalizations {
   /// #3855/#4690 the events feed: the supplier records left without their person (a count: the names are for those who manage purchases)
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{1 supplier record} other{{count} supplier records}}'**
+  /// **'{count, plural, one{{count} supplier record} other{{count} supplier records}}'**
   String eventRoleSupplier(int count);
 
   /// #2085 giving roles: eventRoleTakenBack
@@ -19231,7 +19231,7 @@ abstract class AppLocalizations {
   /// #3855/#4690 the events feed
   ///
   /// In en, this message translates to:
-  /// **'teacher {name}, {count, plural, =0{no future class} =1{1 future class} other{{count} future classes}}'**
+  /// **'teacher {name}, {count, plural, =0{no future class} one{{count} future class} other{{count} future classes}}'**
   String eventRoleTeacher(Object name, int count);
 
   /// Feed/card line for a service charge, e.g. 'Coffee ×2 — €3.00'; amount is preformatted currency. The number is not a count: it is a multiplier written with the times sign, which has no plural. [not a count: quantity]

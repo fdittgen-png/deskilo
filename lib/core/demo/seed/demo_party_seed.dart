@@ -4,15 +4,18 @@
 // and the member linked as the same person.
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart';
 
+import '../data/supplier_repository.dart';
+
 /// The supplier the Demo's member Bruno Kessler also is.
-const demoMemberSupplier = Supplier(
+const _demoMemberSupplier = Supplier(
   id: 'demo-supplier-mats',
   number: '8',
   name: 'Bruno Kessler',
   contact: 'Bruno Kessler',
   city: 'Pézenas',
-  countryCode: 'FR',
 );
 
-/// The Demo's suppliers that are members of the business, as one person: supplier id to member id.
-const demoSupplierPartyMembers = {'demo-supplier-mats': 'member-2'};
+/// The Demo's suppliers: [others], the member who also supplies, and that member's link.
+FakeSupplierRepository demoSuppliersWithParties(List<Supplier> others) => FakeSupplierRepository()
+  ..suppliers.addAll([...others, _demoMemberSupplier])
+  ..partyMembers.addAll({_demoMemberSupplier.id: 'member-2'});

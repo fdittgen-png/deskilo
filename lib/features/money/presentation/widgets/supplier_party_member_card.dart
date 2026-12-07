@@ -140,8 +140,8 @@ class SupplierRoleTile extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final links = ref.watch(supplierPartyMembersProvider(workspaceId)).value ?? const [];
-    final suppliers = ref.watch(suppliersProvider(workspaceId)).value ?? const [];
+    final links = ref.watch(supplierPartyMembersProvider(workspaceId)).value ?? const []; // empty-ok: a failed read draws no role line, as one the reader may not see
+    final suppliers = ref.watch(suppliersProvider(workspaceId)).value ?? const []; // empty-ok: a failed read draws no role line
     final ids = {for (final l in links) if (l.memberId == memberId) l.supplierId};
     final supplier = suppliers.where((s) => ids.contains(s.id)).firstOrNull;
     if (supplier == null) return const SizedBox.shrink();

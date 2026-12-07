@@ -17,7 +17,7 @@ class TeacherRoleTile extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final teachers = ref.watch(sessionPractitionersProvider(workspaceId)).value ?? const [];
+    final teachers = ref.watch(sessionPractitionersProvider(workspaceId)).value ?? const []; // empty-ok: a failed read draws no role line, as one the reader may not see
     final teacher = teachers.where((t) => t.memberId == memberId && !t.retired).firstOrNull;
     if (teacher == null) return const SizedBox.shrink();
     return ListTile(

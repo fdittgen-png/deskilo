@@ -7402,7 +7402,7 @@
     }
   },
   "eventRolePromote": "{actor} pide dar el rol Administrador/a",
-  "eventRoleSupplier": "{count, plural, =1{1 ficha de proveedor} other{{count} fichas de proveedor}}",
+  "eventRoleSupplier": "{count, plural, one{{count} ficha de proveedor} other{{count} fichas de proveedor}}",
   "eventRoleTakenBack": "{actor} retira el rol {role} a {member}",
   "@eventRoleTakenBack": {
     "description": "#2085 giving roles: eventRoleTakenBack",
@@ -7418,7 +7418,7 @@
       }
     }
   },
-  "eventRoleTeacher": "profesor {name}, {count, plural, =0{ninguna clase futura} =1{1 clase futura} other{{count} clases futuras}}",
+  "eventRoleTeacher": "profesor {name}, {count, plural, =0{ninguna clase futura} one{{count} clase futura} other{{count} clases futuras}}",
   "eventServiceChargeTitle": "{name} ×{quantity} — {amount}",
   "eventSettlementReview": "{settlement}: {reason, select, costs_changed{el proveedor cambió sus costes después de registrarse} amount_changed{el proveedor cambió su importe después de registrarse} currency_mismatch{un coste está en otra moneda que la liquidación} other{el informe difiere de lo registrado}}. No se contabilizó nada; espera revisión.",
   "eventSourceNotFound": "No se archivó ningún documento de compra para esta solicitud, o no puede verlo.",

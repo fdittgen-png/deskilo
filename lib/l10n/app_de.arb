@@ -7402,7 +7402,7 @@
     }
   },
   "eventRolePromote": "{actor} beantragt die Rolle Administrator:in",
-  "eventRoleSupplier": "{count, plural, =1{1 Lieferantendatensatz} other{{count} Lieferantendatensätze}}",
+  "eventRoleSupplier": "{count, plural, one{{count} Lieferantendatensatz} other{{count} Lieferantendatensätze}}",
   "eventRoleTakenBack": "{actor} entzieht {member} die Rolle {role}",
   "@eventRoleTakenBack": {
     "description": "#2085 giving roles: eventRoleTakenBack",
@@ -7418,7 +7418,7 @@
       }
     }
   },
-  "eventRoleTeacher": "Lehrkraft {name}, {count, plural, =0{kein künftiger Kurs} =1{1 künftiger Kurs} other{{count} künftige Kurse}}",
+  "eventRoleTeacher": "Lehrkraft {name}, {count, plural, =0{kein künftiger Kurs} one{{count} künftiger Kurs} other{{count} künftige Kurse}}",
   "eventServiceChargeTitle": "{name} ×{quantity} — {amount}",
   "eventSettlementReview": "{settlement}: {reason, select, costs_changed{Der Anbieter hat die Kosten nach der Erfassung geändert} amount_changed{Der Anbieter hat den Betrag nach der Erfassung geändert} currency_mismatch{Ein Kostenposten ist in einer anderen Währung als die Abrechnung} other{Die Meldung weicht vom Erfassten ab}}. Nichts davon wurde gebucht; sie wartet auf Prüfung.",
   "eventSourceNotFound": "Zu dieser Anfrage wurde kein Einkaufsbeleg abgelegt, oder Sie dürfen ihn nicht sehen.",

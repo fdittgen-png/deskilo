@@ -40,7 +40,7 @@ end;
 $constraints$;
 
 -- restates 1049
-CREATE OR REPLACE FUNCTION public.event_type_view_permissions(p_type text)
+create or replace function public.event_type_view_permissions(p_type text)
  RETURNS text[]
  LANGUAGE sql
  IMMUTABLE
@@ -89,7 +89,7 @@ revoke execute on function public.event_type_view_permissions(text) from public,
 grant execute on function public.event_type_view_permissions(text) to authenticated;
 
 -- restates 1049
-CREATE OR REPLACE FUNCTION public.event_type_waits_for_decision(p_type text)
+create or replace function public.event_type_waits_for_decision(p_type text)
  RETURNS boolean
  LANGUAGE sql
  IMMUTABLE
@@ -317,7 +317,7 @@ $patch$;
 -- hands the business over first, DKN01; a business that handles data requests itself, the privacy family's DKZ01, as
 -- the export's since 1080). The app reads the second by its words, which stay.
 -- restates 0323
-CREATE OR REPLACE FUNCTION public.erase_my_membership(p_workspace_id uuid)
+create or replace function public.erase_my_membership(p_workspace_id uuid)
  RETURNS void
  LANGUAGE plpgsql
  SECURITY DEFINER

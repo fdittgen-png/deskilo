@@ -44,7 +44,7 @@ DemoPurchasing seedDemoPurchasing(
   String Function()? actor,
   String? workspaceId,
 }) {
-  final suppliers = FakeSupplierRepository()..suppliers.addAll([..._suppliers, demoMemberSupplier])..partyMembers.addAll(demoSupplierPartyMembers);
+  final suppliers = demoSuppliersWithParties(_suppliers); // #4690
   final inbox = FakeEInvoiceInboxRepository();
   final today = DateTime(now.year, now.month, now.day);
   final purchases = FakePurchaseRepository.demo(actor: actor, today: today, workspaceId: workspaceId);

@@ -9,6 +9,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../money/domain/usage_record.dart';
 import '../domain/event_decision.dart';
 import '../domain/event_payload_from_json.dart';
+import '../domain/party_roles_from_json.dart';
 import '../domain/payment_terms_change_from_json.dart';
 import '../domain/validation_policy.dart';
 import '../domain/workspace_event.dart';
@@ -298,7 +299,7 @@ String _otherLine(
   EventType.stockLow => stockLowLine(l10n, event, names),
   EventType.stockCountOverdue => _stockCountOverdueLine(l10n, event),
   EventType.billingPartyLinkRequested => _billingPartyLinkLine(l10n, event),
-  EventType.supplierPartyLink => event.payload['linked'] == true
+  EventType.supplierPartyLink => supplierPartyLinkedFromJson(event.payload)
       ? l10n.eventSupplierPartyLinked(actor)
       : l10n.eventSupplierPartyUnlinked(actor),
   EventType.memberRolesLeft => _memberRolesLeftLine(l10n, event, actor),
@@ -329,15 +330,10 @@ String _billingPartyLinkLine(AppLocalizations l10n, WorkspaceEvent event) {
 
 /// #4690 — who left, and each role that stays without them: a teacher with their future classes, a supplier.
 String _memberRolesLeftLine(AppLocalizations l10n, WorkspaceEvent event, String actor) {
-  List<Map<String, Object?>> rows(String key) => [
-    for (final r in (event.payload[key] as List?) ?? const [])
-      if (r is Map) r.cast<String, Object?>(),
-  ];
-  final suppliers = (event.payload['suppliers'] as num?)?.toInt() ?? 0;
+  final left = RolesLeft.fromJson(event.payload);
   final roles = [
-    for (final t in rows('teachers'))
-      l10n.eventRoleTeacher('${t['name'] ?? ''}', (t['future'] as num?)?.toInt() ?? 0),
-    if (suppliers > 0) l10n.eventRoleSupplier(suppliers),
+    for (final t in left.teachers) l10n.eventRoleTeacher(t.name, t.future),
+    if (left.suppliers > 0) l10n.eventRoleSupplier(left.suppliers),
   ];
   return l10n.eventMemberRolesLeft(actor, roles.join('; '));
 }

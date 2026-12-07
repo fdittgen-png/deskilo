@@ -12274,7 +12274,7 @@ class AppLocalizationsDe extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count Lieferantendatensätze',
-      one: '1 Lieferantendatensatz',
+      one: '$count Lieferantendatensatz',
     );
     return '$_temp0';
   }
@@ -12290,7 +12290,7 @@ class AppLocalizationsDe extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count künftige Kurse',
-      one: '1 künftiger Kurs',
+      one: '$count künftiger Kurs',
       zero: 'kein künftiger Kurs',
     );
     return 'Lehrkraft $name, $_temp0';

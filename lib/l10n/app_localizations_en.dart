@@ -12153,7 +12153,7 @@ class AppLocalizationsEn extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count supplier records',
-      one: '1 supplier record',
+      one: '$count supplier record',
     );
     return '$_temp0';
   }
@@ -12169,7 +12169,7 @@ class AppLocalizationsEn extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count future classes',
-      one: '1 future class',
+      one: '$count future class',
       zero: 'no future class',
     );
     return 'teacher $name, $_temp0';
