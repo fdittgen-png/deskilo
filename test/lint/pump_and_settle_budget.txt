@@ -57,6 +57,7 @@
 # review {"path":"test/app/shell/nav_levels_renderings_test.dart","before":0,"after":14,"invariant":"#4622 the second levels of the menu through the app in its three renderings: each settle waits for the drawer, the sidebar or the rail flyout to open, a group or a level to expand, or a Tab move to land","cost":"seven tests of about 1 s each locally; each settle is one opening or expanding animation"}
 # review {"path":"test/app/shell/shell_drawer_test.dart","before":25,"after":26,"invariant":"#4622 the books group opens as a second level: the settle waits for its expansion where a fixed one-second pump stood","cost":"one settle in place of a fixed 1 s pump: no slower"}
 # review {"path":"test/features/money/legal_identity_test.dart","before":29,"after":31,"invariant":"the legal form is picked from a dropdown: the menu opens and closes with an animation before the capital is typed","cost":"two settles of a dropdown menu, under 100 ms each"}
+# review {"path": "test/features/money/book_profile_sheet_test.dart", "before": 14, "after": 23, "invariant": "#4645 the accounting book as a task: its Close, the fiscal month and day pickers, the local book's door to the chart and the way back each settle once before the task, the day list or the kept field is read", "cost": "three tests of about 1 s each locally"}
 19 test/app/desk_members/members_desk_test.dart
 11 test/app/entry_intents_flow_test.dart
 27 test/app/shell/desk_routes_test.dart
@@ -115,7 +116,7 @@
 20 test/features/money/billing_party_links_screens_test.dart
 20 test/features/money/billing_screen_test.dart
 11 test/features/money/billing_v2_integration_test.dart
-14 test/features/money/book_profile_sheet_test.dart
+23 test/features/money/book_profile_sheet_test.dart
 23 test/features/money/einvoice_send_test.dart
 17 test/features/money/expense_repartition_test.dart
 13 test/features/money/expense_schedule_test.dart
