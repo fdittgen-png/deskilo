@@ -45494,6 +45494,12 @@ abstract class AppLocalizations {
   /// **'Check out {name}'**
   String planCheckOutFor(String name);
 
+  /// #4690 the floor plan: a place held by a class in a room placed there (its name)
+  ///
+  /// In en, this message translates to:
+  /// **'Class: {name}'**
+  String planClassOccupied(String name);
+
   /// Banner under the plan header and seat-tap snackbar when the browsed/live day is a closed day of the workspace (#186)
   ///
   /// In en, this message translates to:

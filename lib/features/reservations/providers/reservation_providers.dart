@@ -26,6 +26,7 @@ import '../data/supabase_series_previewer.dart';
 import '../domain/booking_intent.dart';
 import '../domain/booking_price.dart';
 import '../domain/my_reservations.dart';
+import '../domain/place_class_span.dart';
 import '../domain/reservation.dart';
 import '../domain/reservation_repository.dart';
 import '../domain/series_preview.dart';
@@ -382,3 +383,16 @@ final bookingPricesProvider = FutureProvider.autoDispose
           .prices(period.workspaceId, from: period.from, to: period.to);
       return {for (final p in prices) p.reservationId: p};
     }, retry: (_, _) => null);
+
+/// #4690 1b -- who reads the classes that hold placed rooms; nothing until the app wires the server
+/// (app/session_wiring.dart placeClassSpansFromApp).
+final placeClassSpansReaderProvider = Provider<PlaceClassSpansReader>((ref) => const NoPlaceClassSpans());
+
+/// The window a class read covers.
+typedef PlaceClassWindow = ({String workspaceId, DateTime from, DateTime to});
+
+/// The classes on placed rooms in a window: one read per window, never per seat; a failed read shows none.
+final placeClassSpansProvider = FutureProvider.autoDispose.family<List<PlaceClassSpan>, PlaceClassWindow>(
+  (ref, w) => ref.watch(placeClassSpansReaderProvider).spans(w.workspaceId, from: w.from, to: w.to),
+  retry: (_, _) => null,
+);

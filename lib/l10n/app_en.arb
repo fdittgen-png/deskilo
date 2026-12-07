@@ -37537,6 +37537,15 @@
       }
     }
   },
+  "planClassOccupied": "Class: {name}",
+  "@planClassOccupied": {
+    "description": "#4690 the floor plan: a place held by a class in a room placed there (its name)",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "planClosedDay": "Closed on this day",
   "@planClosedDay": {
     "description": "Banner under the plan header and seat-tap snackbar when the browsed/live day is a closed day of the workspace (#186)"

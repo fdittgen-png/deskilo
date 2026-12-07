@@ -28793,6 +28793,11 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String planClassOccupied(String name) {
+    return 'Lezione: $name';
+  }
+
+  @override
   String get planClosedDay => 'Chiuso in questo giorno';
 
   @override

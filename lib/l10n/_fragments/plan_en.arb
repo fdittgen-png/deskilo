@@ -365,5 +365,14 @@
         "type": "String"
       }
     }
+  },
+  "planClassOccupied": "Class: {name}",
+  "@planClassOccupied": {
+    "description": "#4690 the floor plan: a place held by a class in a room placed there (its name)",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   }
 }
