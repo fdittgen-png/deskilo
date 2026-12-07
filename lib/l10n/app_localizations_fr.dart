@@ -16764,6 +16764,17 @@ class AppLocalizationsFr extends AppLocalizations {
   String get handoffVoided => 'Annulées';
 
   @override
+  String get heldClassesNone => 'Aucun cours donné ce mois-ci.';
+
+  @override
+  String get heldClassesTitle => 'Cours donnés pour ce client';
+
+  @override
+  String heldClassesTotal(int hours, int minutes) {
+    return '$hours h $minutes min en tout';
+  }
+
+  @override
   String get helpContents => 'Sommaire';
 
   @override
@@ -27640,6 +27651,11 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get partyLinkIntroTeacher =>
       'Un enseignant qui a sa propre entreprise sur DesKilo : saisissez le code de liaison que cette entreprise vous a donné ; son administrateur confirme. Le lien dit qui est l’enseignant ; il ne lit rien et n’accorde rien.';
+
+  @override
+  String partyLinkShareHours(String business) {
+    return 'Partager les cours donnés et leurs heures avec $business';
+  }
 
   @override
   String get partyLinkTitle => 'Son entreprise';

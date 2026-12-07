@@ -1796,6 +1796,9 @@ constraint party_links.party_links_check CHECK (((subject_kind = 'teacher'::text
 constraint party_links.party_links_check1 CHECK (((subject_kind = 'supplier'::text) = ((supplier_id IS NOT NULL) AND (practitioner_id IS NULL))))
 constraint party_links.party_links_check2 CHECK ((target_workspace_id <> workspace_id))
 constraint party_links.party_links_check3 CHECK ((((state = 'requested'::text) = ((decided_at IS NULL) AND (revoked_at IS NULL))) OR (state = 'revoked'::text)))
+constraint party_links.party_links_hours_shared_by_fk FOREIGN KEY (workspace_id, hours_shared_by) REFERENCES members(workspace_id, id) ON DELETE SET NULL (hours_shared_by)
+constraint party_links.party_links_hours_shared_by_when CHECK (((hours_shared_by IS NULL) OR (hours_shared_at IS NOT NULL)))
+constraint party_links.party_links_hours_teacher_only CHECK (((hours_shared_at IS NULL) OR (subject_kind = 'teacher'::text)))
 constraint party_links.party_links_pkey PRIMARY KEY (id)
 constraint party_links.party_links_practitioner_id_fkey FOREIGN KEY (practitioner_id) REFERENCES session_practitioners(id) ON DELETE CASCADE
 constraint party_links.party_links_state_check CHECK ((state = ANY (ARRAY['requested'::text, 'confirmed'::text, 'refused'::text, 'revoked'::text])))
@@ -4888,11 +4891,12 @@ routine public.outgoing_payments_guard() -> trigger | function | invoker | volat
 routine public.owns_workspace_template(p_template_id uuid) -> boolean | function | definer | stable | exec:authenticated,service_role | body:f91919c37225
 routine public.party_link_answer(l party_links, p_replayed boolean) -> jsonb | function | definer | stable | exec:service_role | body:1f53b0d0ac15
 routine public.party_link_ends_notice() -> trigger | function | definer | volatile | exec:service_role | body:04ff79fa09fe
+routine public.party_link_hours_v1(p_workspace_id uuid, p_host_workspace_id uuid, p_from date, p_to date) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:6a957838a5b0
 routine public.party_link_right(p_kind text) -> text | function | invoker | immutable | exec:service_role | body:62890e132bd2
 routine public.party_link_subject_name(l party_links) -> text | function | definer | stable | exec:service_role | body:3e4a18a56bf8
 routine public.party_link_tells_target() -> trigger | function | definer | volatile | exec:service_role | body:dfeeaa8c84b2
 routine public.party_links_asked_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:a07a13f9fc77
-routine public.party_links_v1(p_workspace_id uuid, p_kind text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:2021292b69ac
+routine public.party_links_v1(p_workspace_id uuid, p_kind text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:b8b724ac50e1
 routine public.payment_attempt_notice(p_workspace_id uuid, p_intent uuid, p_reason text) -> void | function | definer | volatile | exec:service_role | body:e7822668fb03
 routine public.payment_attempt_notice_end(p_intent uuid, p_how text) -> void | function | definer | volatile | exec:service_role | body:bc290c167684
 routine public.payment_claim_charge_state(p_intent payment_intents) -> text | function | invoker | stable | exec:service_role | body:ef8644a91d37
@@ -5498,6 +5502,7 @@ routine public.setup_step_holds_secret(p_step text) -> boolean | function | invo
 routine public.setup_step_markable(p_workspace_id uuid, p_step text) -> jsonb | function | definer | stable | exec:service_role | body:5667dc2ba638
 routine public.setup_step_timing_ranges() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:5d70c452c717
 routine public.setup_step_timings_no_person() -> trigger | function | invoker | volatile | exec:service_role | body:b4dd7340afb2
+routine public.share_party_link_hours_v1(p_link_id uuid, p_share boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:218a74ac8fb4
 routine public.shared_workspaces_of_group(p_group uuid) -> TABLE(id uuid, name text) | function | definer | stable | exec:authenticated,service_role | body:1335fc9c3a85
 routine public.shared_workspaces_with(p_user uuid) -> TABLE(id uuid, name text) | function | definer | stable | exec:authenticated,service_role | body:ab5de07c3a62
 routine public.shares_workspace_with(other uuid) -> boolean | function | definer | stable | exec:authenticated,service_role | body:e85ad0fc6fb5

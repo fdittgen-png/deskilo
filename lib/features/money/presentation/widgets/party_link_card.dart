@@ -107,6 +107,20 @@ class _PartyLinkCardState extends ConsumerState<PartyLinkCard> {
     ref.invalidate(partyLinksProvider(_key));
   }
 
+  Future<void> _shareHours(PartyLink link, {required bool share}) async {
+    setState(() {
+      _busy = true;
+      _problem = null;
+    });
+    final outcome = await ref.read(partyLinkCommandProvider).shareHours(link.id, share: share);
+    if (!mounted) return;
+    setState(() {
+      _busy = false;
+      _problem = billingPartyLinkProblemText(context.l10n, outcome);
+    });
+    ref.invalidate(partyLinksProvider(_key));
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -135,7 +149,7 @@ class _PartyLinkCardState extends ConsumerState<PartyLinkCard> {
               onRetry: () => ref.invalidate(partyLinksProvider(_key)),
               refusal: (error) => billingPartyLinkReadRefusalText(l10n, error),
               data: (_) => live != null
-                  ? ListTile(
+                  ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [ListTile(
                       key: ValueKey('party-link-live-${live.id}'),
                       contentPadding: EdgeInsets.zero,
                       title: Text(
@@ -153,7 +167,17 @@ class _PartyLinkCardState extends ConsumerState<PartyLinkCard> {
                         onPressed: _busy ? null : () => _end(live),
                         child: Text(l10n.businessLinkEnd),
                       ),
-                    )
+                    ),
+                    // #4690 step 4 -- a teacher's classes held, read by their business only when the host says so
+                    if (live.kind == PartyLinkKind.teacher && live.state == BillingPartyLinkState.confirmed)
+                      SwitchListTile(
+                        key: const ValueKey('party-link-share-hours'),
+                        contentPadding: EdgeInsets.zero,
+                        title: Text(l10n.partyLinkShareHours(live.business)),
+                        value: live.hoursShared,
+                        onChanged: _busy ? null : (share) => _shareHours(live, share: share),
+                      ),
+                    ])
                   : Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [

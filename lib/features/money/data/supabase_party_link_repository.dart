@@ -22,6 +22,7 @@ class SupabasePartyLinkRepository implements PartyLinkRepository {
     decidedAt: r.dateTimeOrNull('decided_at'),
     revokedAt: r.dateTimeOrNull('revoked_at'),
     business: r.stringOr('business'),
+    hoursShared: r.boolOr('hours_shared', fallback: false),
   );
 
   static AskedPartyLink _askedOf(JsonReader r) => AskedPartyLink(
@@ -74,4 +75,30 @@ class SupabasePartyLinkRepository implements PartyLinkRepository {
 
   @override
   Future<void> revoke(String linkId) => _client.rpc<Object?>('revoke_party_link_v1', params: {'p_link_id': linkId});
+
+  @override
+  Future<void> shareHours(String linkId, {required bool share}) =>
+      _client.rpc<Object?>('share_party_link_hours_v1', params: {'p_link_id': linkId, 'p_share': share});
+
+  static TeacherHours _hoursOf(JsonReader r) => TeacherHours(
+    linkId: r.string('link_id'),
+    teacher: r.stringOr('teacher'),
+    classes: r.objects(
+      'classes',
+      (c) => (
+        day: DateTime.parse(c.string('day')),
+        startsAt: c.dateTime('starts_at'),
+        endsAt: c.dateTime('ends_at'),
+        minutes: c.integer('minutes'),
+        service: c.stringOr('service'),
+      ),
+    ),
+  );
+
+  @override
+  Future<List<TeacherHours>> hoursOf(String workspaceId, String hostWorkspaceId, DateTime from, DateTime to) => _rows(
+    'party_link_hours_v1',
+    {'p_workspace_id': workspaceId, 'p_host_workspace_id': hostWorkspaceId, 'p_from': isoDay(from), 'p_to': isoDay(to)},
+    _hoursOf,
+  );
 }

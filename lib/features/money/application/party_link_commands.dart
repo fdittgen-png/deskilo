@@ -41,4 +41,8 @@ class PartyLinkCommands {
   /// Either side ends a link.
   Future<CommandOutcome<void>> revoke(String linkId) =>
       runCommand(() => _repository.revoke(linkId), what: 'party link not ended');
+
+  /// #4690 step 4 -- the host shares (or withdraws) a teacher's classes held with the teacher's business.
+  Future<CommandOutcome<void>> shareHours(String linkId, {required bool share}) =>
+      runCommand(() => _repository.shareHours(linkId, share: share), what: 'teacher hours not shared');
 }

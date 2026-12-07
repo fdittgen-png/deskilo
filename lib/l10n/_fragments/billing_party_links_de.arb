@@ -55,5 +55,9 @@
   "partyLinkAskedTeacher": "{host} möchte die Lehrkraft {name} mit diesem Unternehmen verknüpfen",
   "partyLinkAskedSupplier": "{host} möchte den Lieferanten {name} mit diesem Unternehmen verknüpfen",
   "eventTypePartyLinkRequested": "Verknüpfungsanfrage Lehrkraft oder Lieferant",
-  "eventPartyLinkRequested": "Ein Unternehmen bittet zu bestätigen, dass eine seiner Lehrkräfte oder einer seiner Lieferanten dieses Unternehmen ist."
+  "eventPartyLinkRequested": "Ein Unternehmen bittet zu bestätigen, dass eine seiner Lehrkräfte oder einer seiner Lieferanten dieses Unternehmen ist.",
+  "partyLinkShareHours": "Gehaltene Kurse und ihre Stunden mit {business} teilen",
+  "heldClassesTitle": "Für diesen Kunden gehaltene Kurse",
+  "heldClassesNone": "In diesem Monat wurde kein Kurs gehalten.",
+  "heldClassesTotal": "{hours} Std. {minutes} Min. insgesamt"
 }

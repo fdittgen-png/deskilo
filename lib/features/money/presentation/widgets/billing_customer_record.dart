@@ -22,6 +22,7 @@ import '../../providers/billing_customer_providers.dart';
 import 'billing_access_dialog.dart';
 import 'billing_customers_table.dart';
 import 'billing_party_link_dialog.dart';
+import 'held_classes_card.dart';
 
 /// A line of a section: what it is and its value.
 typedef _Field = (String label, String value);
@@ -190,6 +191,9 @@ class BillingCustomerRecord extends ConsumerWidget {
               ),
           ],
         ),
+        // #4690 step 4 -- the classes this business's people taught for the customer, when it shares them
+        if (link case BillingPartyLink(state: BillingPartyLinkState.confirmed, :final targetWorkspaceId))
+          HeldClassesCard(workspaceId: workspaceId, hostWorkspaceId: targetWorkspaceId),
         // #4164 B2 — the customer's own account access: its grants are read
         // by who manages the customers only.
         if (canManage)
