@@ -16,6 +16,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/accounting_connection_commands.dart';
 import '../../domain/capability_state.dart';
@@ -69,7 +70,7 @@ class CapabilityStateCard extends ConsumerWidget {
     CapabilityStateKind to,
   ) async {
     final l10n = context.l10n;
-    final reason = await showDialog<String>(
+    final reason = await showAppDialog<String>(
       context: context,
       builder: (_) => _MoveDialog(
         title: _action(l10n, from, to),

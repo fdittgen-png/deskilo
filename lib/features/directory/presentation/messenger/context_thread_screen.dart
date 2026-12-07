@@ -13,6 +13,7 @@ import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/loading_view.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../auth/providers/auth_providers.dart';
 import '../../../workspace/presentation/widgets/member_note_composer.dart';
@@ -311,7 +312,7 @@ class _ContextThreadState extends ConsumerState<ContextThreadScreen> {
 
   Future<void> _delete(ContextMessage message) async {
     final l10n = context.l10n;
-    final confirmed = await showDialog<bool>(
+    final confirmed = await showAppDialog<bool>(
       context: context,
       builder: (_) => const MessageDeleteDialog(),
     );

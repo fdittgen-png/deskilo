@@ -25,6 +25,7 @@ import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/loading_view.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../application/billing_access_commands.dart';
 import '../../domain/billing_access.dart';
 import '../../domain/billing_customer.dart';
@@ -156,7 +157,7 @@ class _BillingAccessDialogState extends State<_BillingAccessDialog> {
   /// customer and what ends.
   Future<void> _revoke(BillingAccessGrant grant) async {
     final l10n = context.l10n;
-    final confirmed = await showDialog<bool>(
+    final confirmed = await showAppDialog<bool>(
       context: context,
       builder: (ask) => AlertDialog(
         key: const ValueKey('billing-access-end-ask'),

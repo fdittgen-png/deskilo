@@ -19,6 +19,7 @@ import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/inline_banner.dart';
 import '../../../core/ui/kit/page_bar.dart';
 import '../../../core/ui/loading_view.dart';
+import '../../../core/ui/open_modal.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/instance_operator.dart';
 import '../domain/mcp_onboarding.dart';
@@ -116,7 +117,7 @@ class _InstanceAssistantsScreenState
   );
 
   Future<void> _grant(InstanceMember person) async {
-    final answer = await showDialog<({String reason, int days})>(
+    final answer = await showAppDialog<({String reason, int days})>(
       context: context,
       builder: (_) => InstanceGrantDialog(name: person.name),
     );
@@ -155,7 +156,7 @@ class _InstanceAssistantsScreenState
   }
 
   Future<void> _turnOn(AppLocalizations l10n) async {
-    final confirmed = await showDialog<bool>(
+    final confirmed = await showAppDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
         title: Text(l10n.instanceTurnOn),

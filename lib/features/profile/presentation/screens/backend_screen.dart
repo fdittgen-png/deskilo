@@ -14,6 +14,7 @@ import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/kit/page_back_button.dart';
 import '../../../../core/ui/kit/page_title.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../auth/providers/sign_out.dart';
 import '../widgets/backend_candidate_form.dart';
 import '../widgets/backend_how_to.dart';
@@ -148,7 +149,7 @@ class _BackendScreenState extends ConsumerState<BackendScreen> {
   Future<void> _share(BackendEndpoint endpoint) async {
     final l10n = context.l10n;
     final payload = BackendUriCodec.encode(endpoint);
-    await showDialog<void>(
+    await showAppDialog<void>(
       context: context,
       builder: (context) => AlertDialog(scrollable: true,
         title: Text(l10n.backendShare),

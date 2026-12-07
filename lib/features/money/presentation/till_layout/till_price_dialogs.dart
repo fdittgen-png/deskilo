@@ -13,6 +13,7 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/form_scroll.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../domain/cash_reason.dart';
 import '../../domain/counter_till.dart';
 import '../../providers/till_drawer_providers.dart';
@@ -24,11 +25,11 @@ typedef TillPriceSet = ({String price, String reason, String? code});
 
 /// The price and reason for [line] in [workspaceId], or null when the cashier went back; [typed] is what the keypad held.
 Future<TillPriceSet?> showTillPriceDialog(BuildContext context, TillLine line, {String? typed, required String workspaceId}) =>
-    showDialog<TillPriceSet>(context: context, builder: (_) => _PriceDialog(line: line, typed: typed, discount: false, workspaceId: workspaceId));
+    showAppDialog<TillPriceSet>(context: context, builder: (_) => _PriceDialog(line: line, typed: typed, discount: false, workspaceId: workspaceId));
 
 /// The discount in percent for [line], or null when the cashier went back; [typed] is what the keypad held.
 Future<String?> showTillDiscountDialog(BuildContext context, TillLine line, {String? typed}) async =>
-    (await showDialog<TillPriceSet>(context: context, builder: (_) => _PriceDialog(line: line, typed: typed, discount: true)))?.price;
+    (await showAppDialog<TillPriceSet>(context: context, builder: (_) => _PriceDialog(line: line, typed: typed, discount: true)))?.price;
 
 class _PriceDialog extends ConsumerStatefulWidget {
   const _PriceDialog({required this.line, required this.typed, required this.discount, this.workspaceId});

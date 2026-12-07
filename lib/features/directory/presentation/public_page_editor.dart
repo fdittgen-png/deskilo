@@ -12,6 +12,7 @@ import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/kit/form_scroll.dart';
 import '../../../core/ui/kit/page_bar.dart';
 import '../../../core/ui/loading_view.dart';
+import '../../../core/ui/open_modal.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/providers/auth_providers.dart';
 import '../../workspace/providers/business_kind_providers.dart';
@@ -210,7 +211,7 @@ class _EditorState extends ConsumerState<PublicPageEditor> {
 
   Future<bool> _confirmResetAll(AppLocalizations l) async {
     final material = MaterialLocalizations.of(context);
-    final ok = await showDialog<bool>(
+    final ok = await showAppDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
         title: Text(

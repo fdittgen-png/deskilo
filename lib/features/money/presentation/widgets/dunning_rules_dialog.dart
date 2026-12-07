@@ -7,6 +7,7 @@ import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../workspace/providers/settings_providers.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../application/save_dunning_rules.dart';
@@ -22,7 +23,7 @@ Future<void> showDunningRulesDialog(
 ) async {
   final rules = await ref.read(dunningRulesProvider.future);
   if (!context.mounted) return;
-  await showDialog<void>(
+  await showAppDialog<void>(
     context: context,
     builder: (context) => _DunningDialog(initial: rules),
   );

@@ -7,6 +7,7 @@ import 'package:intl/intl.dart';
 import '../i18n/app_format.dart';
 import '../i18n/format_controller.dart';
 import '../i18n/week_start.dart';
+import 'open_modal.dart';
 
 /// #3648 — THE date picker of the app: the one place `showDatePicker` and
 /// `showDateRangePicker` are called (a lint refuses them anywhere else).
@@ -26,7 +27,7 @@ Future<DateTime?> showAppDatePicker({
   AppFormat? format,
   String? helpText,
 }) =>
-    showDatePicker(
+    showGatedDatePicker(
       context: context,
       initialDate: initialDate,
       firstDate: firstDate,
@@ -43,7 +44,7 @@ Future<DateTimeRange?> showAppDateRangePicker({
   AppFormat? format,
   DateTimeRange? initialDateRange,
 }) =>
-    showDateRangePicker(
+    showGatedDateRangePicker(
       context: context,
       firstDate: firstDate,
       lastDate: lastDate,

@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/ui/dropdown_field.dart';
 import '../../../core/ui/form_kit.dart';
+import '../../../core/ui/open_modal.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/vat_filing_files.dart';
 
@@ -17,7 +18,7 @@ Future<VatFilingFacts?> askSpanishFilingFacts(
   BuildContext context,
   AppLocalizations l10n, {
   VatFilingFacts initial = const VatFilingFacts(),
-}) => showDialog<VatFilingFacts>(
+}) => showAppDialog<VatFilingFacts>(
   context: context,
   builder: (context) => _SpanishFactsDialog(l10n: l10n, initial: initial),
 );
@@ -29,7 +30,7 @@ Future<VatFilingFacts?> askItalianDeclarant(
   AppLocalizations l10n, {
   required List<String> roles,
   VatFilingFacts initial = const VatFilingFacts(),
-}) => showDialog<VatFilingFacts>(
+}) => showAppDialog<VatFilingFacts>(
   context: context,
   builder: (context) => _ItalianDeclarantDialog(l10n: l10n, roles: roles, initial: initial),
 );

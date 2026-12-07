@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../domain/bank/bank_match.dart';
 
 /// Shows [batch] and answers whether the person confirms it.
@@ -17,7 +18,7 @@ Future<bool> showBankBatchDialog(
   BuildContext context,
   List<BankWorkItem> batch,
 ) async =>
-    await showDialog<bool>(
+    await showAppDialog<bool>(
       context: context,
       builder: (_) => _BankBatchDialog(batch: batch),
     ) ??
@@ -27,7 +28,7 @@ Future<bool> showBankBatchDialog(
 Future<void> showBankBatchResult(
   BuildContext context,
   List<BankBatchLine> lines,
-) => showDialog<void>(
+) => showAppDialog<void>(
   context: context,
   builder: (context) {
     final l10n = context.l10n;

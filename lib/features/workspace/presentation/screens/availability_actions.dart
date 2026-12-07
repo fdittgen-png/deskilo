@@ -12,6 +12,7 @@ import '../../../../core/time/work_hours.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_date_picker.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/generate_public_holidays.dart';
 import '../../domain/booking_granularity.dart';
@@ -217,7 +218,7 @@ class AvailabilityActions {
     int currentMinutes,
     WorkHours Function(int minutes) apply,
   ) async {
-    final picked = await showTimePicker(
+    final picked = await showAppTimePicker(
       context: context,
       initialTime: TimeOfDay(
         hour: currentMinutes ~/ 60,
@@ -241,7 +242,7 @@ class AvailabilityActions {
       lastDate: DateTime(now.year + 2, now.month, now.day),
     );
     if (day == null || !context.mounted) return;
-    final reason = await showDialog<String>(
+    final reason = await showAppDialog<String>(
       context: context,
       builder: (context) => const ReasonDialog(),
     );

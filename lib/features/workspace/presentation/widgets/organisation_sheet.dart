@@ -24,6 +24,7 @@ import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/help_row.dart';
 import '../../../../core/ui/loading_view.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/member.dart';
 import '../../domain/organisation.dart';
@@ -97,7 +98,7 @@ class OrganisationSheet extends ConsumerWidget {
   }
 
   Future<String?> _askName(BuildContext context, String title, String now) =>
-      showDialog<String>(
+      showAppDialog<String>(
         context: context,
         builder: (_) => OrganisationNameDialog(title: title, initial: now),
       );

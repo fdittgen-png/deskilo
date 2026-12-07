@@ -21,6 +21,7 @@ import '../../../../core/ui/adaptive/task_choice.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../domain/billing_customer.dart';
 import '../../domain/billing_party_link.dart';
 import '../../providers/billing_customer_providers.dart';
@@ -108,7 +109,7 @@ class _BillingPartyLinkDialogState
   /// customer and what ends.
   Future<void> _end(BillingPartyLink link) async {
     final l10n = context.l10n;
-    final confirmed = await showDialog<bool>(
+    final confirmed = await showAppDialog<bool>(
       context: context,
       builder: (ask) => AlertDialog(
         key: const ValueKey('billing-link-end-ask'),

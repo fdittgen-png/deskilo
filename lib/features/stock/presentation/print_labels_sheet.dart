@@ -24,6 +24,7 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/loading_view.dart';
+import '../../../core/ui/open_modal.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../money/domain/escpos_receipt.dart';
 import '../../money/domain/till_printer_settings.dart';
@@ -42,7 +43,7 @@ Future<void> showPrintLabels(
   required String workspaceId,
   required List<({String id, String name})> items,
   Set<String> selected = const {},
-}) => showDialog<void>(
+}) => showAppDialog<void>(
   context: context,
   builder: (_) => _PrintLabelsDialog(workspaceId: workspaceId, items: items, selected: selected),
 );

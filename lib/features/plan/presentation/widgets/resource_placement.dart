@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/features/enabled_feature_keys.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../domain/desk.dart';
 import '../../domain/floor_plan.dart';
 import '../../domain/grid_geometry.dart';
@@ -46,7 +47,7 @@ Future<AreaKind?> chooseAreaKind(
 ) async {
   if (!flags.parking) return AreaKind.workspace;
   final l10n = context.l10n;
-  return showDialog<AreaKind>(
+  return showAppDialog<AreaKind>(
     context: context,
     builder: (context) => SimpleDialog(
       title: Text(l10n.editorAreaKindTitle),
@@ -93,7 +94,7 @@ Future<PlacedResource?> chooseNewResource(
   }
   final seat = (resource: null, namePrefix: l10n.editorSeatNameDefault);
   if (!flags.rooms) return seat;
-  final kind = await showDialog<ResourceKind>(
+  final kind = await showAppDialog<ResourceKind>(
     context: context,
     builder: (context) => SimpleDialog(
       title: Text(l10n.editorResourceKindTitle),

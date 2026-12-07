@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/app_sheet.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../auth/providers/auth_providers.dart';
 import '../../domain/account_group.dart';
 import '../../domain/account_rows_from_json.dart';
@@ -53,7 +54,7 @@ class _GroupSheet extends ConsumerWidget {
   Future<String?> _ask(BuildContext context, String title, String initial,
       int maxLength, Key key, {int maxLines = 1}) {
     final controller = TextEditingController(text: initial);
-    return showDialog<String>(
+    return showAppDialog<String>(
       context: context,
       builder: (dialog) => AlertDialog(
         title: Text(title),
@@ -225,7 +226,7 @@ class _GroupSheet extends ConsumerWidget {
                 label: Text(l10n.conversationLeave,
                     style: TextStyle(color: theme.colorScheme.error)),
                 onPressed: () async {
-                  final go = await showDialog<bool>(
+                  final go = await showAppDialog<bool>(
                     context: context,
                     builder: (dialog) => AlertDialog(
                       title: Text(l10n.conversationLeave),

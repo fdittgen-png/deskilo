@@ -14,6 +14,7 @@ import '../../core/l10n/lexicon.dart';
 import '../../core/storage/prefs_stores.dart';
 import '../../core/trace/trace_logger.dart';
 import '../../core/ui/help_row.dart';
+import '../../core/ui/open_modal.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
 import '../../l10n/app_localizations.dart';
@@ -129,7 +130,7 @@ Widget? mainActivityFirstTile(BuildContext context, WidgetRef ref) {
           ? l10n.mainActivityFirstBusiness
           : _activityLabel(context, l10n, current),
     ),
-    onTap: () => showDialog<void>(
+    onTap: () => showAppDialog<void>(
       context: context,
       builder: (_) => _FirstActivityDialog(choices),
     ),

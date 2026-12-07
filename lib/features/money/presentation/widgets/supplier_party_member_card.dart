@@ -13,6 +13,7 @@ import '../../../../core/navigation/routes.dart';
 import '../../../../core/trace/refusal_text.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/supplier_party_link.dart';
 import '../../providers/money_providers.dart' show memberLabelsProvider;
@@ -90,7 +91,7 @@ class SupplierPartyMemberCard extends ConsumerWidget {
         final byLikely = (likely(names[b]!) ? 1 : 0) - (likely(names[a]!) ? 1 : 0);
         return byLikely != 0 ? byLikely : names[a]!.compareTo(names[b]!);
       });
-    final picked = await showDialog<String>(
+    final picked = await showAppDialog<String>(
       context: context,
       builder: (context) => SimpleDialog(
         title: Text(l10n.supplierPartyPickTitle),

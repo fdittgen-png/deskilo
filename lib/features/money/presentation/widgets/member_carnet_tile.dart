@@ -7,6 +7,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../application/carnets.dart';
 import '../../providers/credit_providers.dart';
 
@@ -29,7 +30,7 @@ class MemberCarnetTile extends ConsumerWidget {
         if (p.active) p,
     ];
     if (!context.mounted) return;
-    final productId = await showDialog<String>(
+    final productId = await showAppDialog<String>(
       context: context,
       builder: (ctx) => SimpleDialog(
         title: Text(l10n.carnetSell),

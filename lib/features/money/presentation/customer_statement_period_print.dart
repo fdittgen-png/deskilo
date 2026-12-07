@@ -15,6 +15,7 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/ui/app_date_picker.dart';
 import '../../../core/ui/app_snack.dart';
+import '../../../core/ui/open_modal.dart';
 import '../../../core/ui/print_or_retry.dart';
 import '../domain/customer_statement.dart';
 import '../domain/customer_statement_period_report.dart';
@@ -162,7 +163,7 @@ class CustomerStatementPeriodPrint {
 
   /// Asks which currency's statement to print.
   Future<PeriodCurrency?> _pick(List<PeriodCurrency> currencies) =>
-      showDialog<PeriodCurrency>(
+      showAppDialog<PeriodCurrency>(
         context: context,
         builder: (dialog) => SimpleDialog(
           title: Text(dialog.l10n.customerStatementPickCurrency),

@@ -17,6 +17,7 @@ import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/page_back_button.dart';
 import '../../../../core/ui/kit/page_title.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../domain/bank/bank_records.dart';
 import '../../domain/book_chart.dart';
 import '../../providers/bank_statement_providers.dart';
@@ -174,7 +175,7 @@ class _Unattached extends ConsumerWidget {
       AppSnack.error(context, context.l10n.bankImportNeedsAccount);
       return;
     }
-    final account = await showDialog<BankAccount>(
+    final account = await showAppDialog<BankAccount>(
       context: context,
       builder: (context) => SimpleDialog(
         title: Text(context.l10n.bankUnattachedAssign),

@@ -10,6 +10,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../domain/purchase.dart';
 import '../../providers/money_providers.dart';
 import '../../providers/purchase_providers.dart';
@@ -46,7 +47,7 @@ Future<bool?> showOffsetDialog(
   BuildContext context,
   String workspaceId,
   PurchaseObligation claim,
-) => showDialog<bool>(
+) => showAppDialog<bool>(
   context: context,
   builder: (_) => _OffsetDialog(workspaceId: workspaceId, claim: claim),
 );

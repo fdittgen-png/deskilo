@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../domain/invoice_report.dart';
 import 'report_page_style.dart';
 
@@ -131,7 +132,7 @@ Future<void> showReportQuickPreview(
   // is, and the download of that original it offers
   ({String title, VoidCallback download})? ofOriginal,
 }) =>
-    showDialog<void>(
+    showAppDialog<void>(
       context: context,
       builder: (context) {
         final l10n = context.l10n;

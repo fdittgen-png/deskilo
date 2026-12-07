@@ -96,6 +96,22 @@ void main() {
     expect((await resources.rooms('ws-1')).single.retired, isFalse);
   });
 
+  // #4722 -- the owner's report: on the web, clicking a class room several times opened its sheet several times
+  testWidgets('clicking a class room twice opens its sheet once', (tester) async {
+    final (_, resources) = await _pump(tester, '/sessions/rooms');
+    await tester.tap(_key('session-room-add'));
+    await tester.pumpAndSettle();
+    await tester.enterText(_key('session-room-name'), 'Studio A');
+    await _tap(tester, _key('session-room-save'));
+    final room = (await resources.rooms('ws-1')).single;
+    final tile = _key('session-room-open-${room.id}');
+    await tester.tap(tile);
+    await tester.tap(tile, warnIfMissed: false);
+    await _frames(tester);
+    expect(_key('session-room-save'), findsOneWidget);
+    expect(find.text('Studio A'), findsWidgets);
+  });
+
   // #4690 -- a room is a place of the floor plan: chosen in its sheet, said to keep classes and bookings apart, stored
   testWidgets('a room is given its place on the floor plan, and the sheet says what that means', (tester) async {
     final (_, resources) = await _pump(tester, '/sessions/rooms', extra: [

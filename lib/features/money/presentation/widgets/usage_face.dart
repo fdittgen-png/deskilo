@@ -25,6 +25,7 @@ import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/kit/records_table.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../events/providers/event_providers.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../domain/usage_record.dart';
@@ -216,7 +217,7 @@ class UsageRecordCard extends ConsumerWidget {
   Future<void> _ask(BuildContext context, WidgetRef ref) async {
     final l10n = context.l10n;
     final controller = TextEditingController();
-    final asked = await showDialog<bool>(
+    final asked = await showAppDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(scrollable: true,
         title: Text(l10n.usageAsk),

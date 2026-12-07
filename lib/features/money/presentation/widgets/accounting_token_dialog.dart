@@ -11,6 +11,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/text/text_limits.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../domain/accounting_connection.dart';
 import '../../domain/accounting_format.dart';
 import '../../domain/business_central_connection.dart';
@@ -26,7 +27,7 @@ Future<bool?> showTokenDialog(
   required String issuerId,
   required String issuerName,
   AccountingConnection? connection,
-}) => showDialog<bool>(
+}) => showAppDialog<bool>(
   context: context,
   builder: (_) => _TokenDialog(
     workspaceId: workspaceId,

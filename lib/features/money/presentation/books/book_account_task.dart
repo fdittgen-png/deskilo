@@ -15,6 +15,7 @@ import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/inline_banner.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/save_book_profile.dart';
 import '../../domain/book_chart.dart';
@@ -83,7 +84,7 @@ class _BookAccountTaskState extends ConsumerState<BookAccountTask> {
   /// Asks, then removes the account; the task closes on a removal and says a refusal.
   Future<void> _remove(BookAccount account) async {
     final l10n = context.l10n;
-    final go = await showDialog<bool>(
+    final go = await showAppDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
         title: Text(l10n.bookAccountRemoveTitle(account.code)),

@@ -8,6 +8,7 @@ import 'package:flutter/foundation.dart' show SynchronousFuture;
 import 'package:flutter/material.dart';
 
 import '../l10n/context_l10n.dart';
+import 'open_modal.dart';
 
 /// Wraps a screen: while [isDirty] says so, leaving it (back button, back
 /// gesture, route pop) first asks "Leave with unsaved changes?"; clean, it
@@ -113,7 +114,7 @@ class _UnsavedChangesGuardState extends State<UnsavedChangesGuard> {
 /// changes, false on "Keep editing" or when the question was dismissed.
 Future<bool> confirmDiscardChanges(BuildContext context) async {
   final l10n = context.l10n;
-  final leave = await showDialog<bool>(
+  final leave = await showAppDialog<bool>(
     context: context,
     builder: (context) => AlertDialog(
       key: const ValueKey('unsaved-changes-dialog'),

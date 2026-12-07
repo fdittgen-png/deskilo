@@ -10,6 +10,7 @@ import '../../../../core/i18n/money_format.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/app_date_picker.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/guest_pass.dart';
 import '../../domain/payment_method.dart';
@@ -66,7 +67,7 @@ class GuestPassSaleSection extends StatelessWidget {
 
   Future<void> _pickTime(BuildContext context, {required bool start}) async {
     final minutes = start ? draft.startMinutes : draft.endMinutes;
-    final picked = await showTimePicker(
+    final picked = await showAppTimePicker(
       context: context,
       initialTime: TimeOfDay(hour: minutes ~/ 60, minute: minutes % 60),
     );

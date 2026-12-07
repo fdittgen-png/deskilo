@@ -14,6 +14,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../domain/workspace_feature.dart';
 import '../feature_names.dart';
 
@@ -30,7 +31,7 @@ Future<bool?> askConfigurationTransfer(
   final l10n =
       context.l10n;
   final feature = featureName(l10n, WorkspaceFeature.configurationTransfer);
-  return showDialog<bool>(
+  return showAppDialog<bool>(
     context: context,
     builder: (dialogContext) => AlertDialog(
       title: Text(l10n.workspaceXmlImportConfigurationOffTitle),
