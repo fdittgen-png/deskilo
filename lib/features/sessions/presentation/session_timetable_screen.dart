@@ -40,6 +40,7 @@ class SessionTimetableScreen extends ConsumerWidget {
     // #4709 -- drawn from the room the page gets: the week board at the desk, the list by day on a phone
     return LayoutBuilder(
       builder: (context, constraints) {
+        // content-fit: the week board needs this room for its day columns; below it the list by day reads better
         final board = constraints.maxWidth >= _boardMinWidth;
         void add() => TimetableEditor.open(context, ref, workspace!.id, null);
         return Scaffold(

@@ -2,7 +2,7 @@
 //
 // #4709 -- the timetable at the desk: the week as a board, a column per day in the reader's week order. Each class is a
 // card -- its time span, the class, who gives it and where, its places -- that opens its sheet; each day ends with Add,
-// which opens the sheet on that day after its last class. From [kTimetableBoardFullWidth] the seven days share the room;
+// which opens the sheet on that day after its last class. From [_fullWidth] the seven days share the room;
 // below it the board scrolls sideways with columns of [_columnWidth]. The retired classes follow the board.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -10,13 +10,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/i18n/week_start.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/theme/app_radius.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/form_kit.dart';
 import '../domain/session_timetable.dart';
 import 'session_timetable_editor.dart';
 
 /// The room from which the seven days share the width rather than scroll.
-const double kTimetableBoardFullWidth = 960;
+const double _fullWidth = 960;
 
 /// A day's column where the board scrolls sideways.
 const double _columnWidth = 168;
@@ -56,7 +57,8 @@ class SessionTimetableBoard extends ConsumerWidget {
       children: [
         LayoutBuilder(
           builder: (context, constraints) {
-            final full = constraints.maxWidth >= kTimetableBoardFullWidth;
+            // content-fit: seven day columns stay readable side by side from this room; below it they scroll
+            final full = constraints.maxWidth >= _fullWidth;
             final columns = [
               for (final (i, day) in days.indexed) ...[
                 if (i > 0) const SizedBox(width: AppSpacing.sm),
@@ -136,7 +138,7 @@ class _DayColumn extends ConsumerWidget {
       key: ValueKey('session-timetable-column-$weekday'),
       decoration: BoxDecoration(
         color: theme.colorScheme.surfaceContainerLow,
-        borderRadius: BorderRadius.circular(AppSpacing.md),
+        borderRadius: AppRadius.mdAll,
       ),
       child: Padding(
         padding: const EdgeInsets.all(AppSpacing.sm),
