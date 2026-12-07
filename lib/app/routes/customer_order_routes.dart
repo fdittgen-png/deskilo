@@ -12,6 +12,9 @@ import '../../features/workspace/domain/workspace_feature.dart';
 import '../route_access.dart';
 import '../route_env.dart';
 
+/// The path parameter naming the order.
+const _orderIdParam = 'id';
+
 /// Routes of the salesOrders feature.
 List<RouteBase> customerOrderRoutes(RouteEnv env) {
   final guard = env.guard(const RouteAccess(features: [WorkspaceFeature.salesOrders], to: '/money'));
@@ -20,12 +23,12 @@ List<RouteBase> customerOrderRoutes(RouteEnv env) {
     GoRoute(
       path: '/money/orders/:id',
       redirect: guard,
-      builder: (context, state) => CustomerOrderScreen(orderId: state.pathParameters['id']!),
+      builder: (context, state) => CustomerOrderScreen(orderId: state.pathParameters[_orderIdParam]!),
     ),
     GoRoute(
       path: '/money/orders/:id/edit',
       redirect: guard,
-      builder: (context, state) => CustomerOrderEditorScreen(orderId: state.pathParameters['id']!),
+      builder: (context, state) => CustomerOrderEditorScreen(orderId: state.pathParameters[_orderIdParam]!),
     ),
   ];
 }

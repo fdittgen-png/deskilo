@@ -8,6 +8,7 @@
 // or order is frozen here as the issuer freezes it (demoFrozenLine), and
 // Atelier du Marché's telephone order is seeded here (seedTelephoneOrders).
 import '../../../features/money/domain/customer_order.dart';
+import '../../time/calendar_days.dart';
 import '../demo_table.dart';
 
 class FakeCustomerOrderRepository implements CustomerOrderRepository {
@@ -122,7 +123,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       lines: const [aprons],
       orderedOn: monday,
       extras: (
-        requestedOn: monday.add(const Duration(days: 3)),
+        requestedOn: addCalendarDays(monday, 3),
         buyerReference: 'By telephone',
         notes: 'Delivered to the shop, rue du Port.',
       ),
@@ -194,7 +195,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     _check('saveDraft', write: true);
     final on = input.orderedOn ?? _today;
     final wanted = input.requestedOn;
-    if (wanted != null && (wanted.isBefore(on) || wanted.isAfter(on.add(const Duration(days: 366))))) {
+    if (wanted != null && (wanted.isBefore(on) || wanted.isAfter(on.add(orderLongestWait)))) {
       throw const OrderRefusal(OrderRefusalKind.incomplete, missing: ['requested_on']);
     }
     final o = orderId == null
