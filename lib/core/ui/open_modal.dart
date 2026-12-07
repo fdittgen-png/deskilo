@@ -46,7 +46,13 @@ Future<T?> openModal<T>(
   _held[identity] = opened;
   // The identity is freed when the modal closes, whatever it answers; the
   // caller still sees the failure through its own future.
-  unawaited(opened.then<void>((_) {}, onError: (Object _) {}).whenComplete(() => _held.remove(identity)));
+  // (the callback returns nothing: returning the removed future would make whenComplete wait on it and rethrow a
+  // failed modal's error, unhandled; the removed future is the caller's to await)
+  unawaited(
+    opened.then<void>((_) {}, onError: (Object _) {}).whenComplete(() {
+      _held.remove(identity)?.ignore();
+    }),
+  );
   return opened;
 }
 
