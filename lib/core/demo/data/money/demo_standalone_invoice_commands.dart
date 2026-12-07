@@ -253,7 +253,8 @@ class DemoStandaloneInvoiceCommands implements StandaloneInvoiceCommands {
     if (d == null) throw _refused('draft_unknown');
     if (d.revision != revision) throw _refused('draft_stale');
     if (d.invoiceId != null) throw _refused('draft_closed');
-    final frozen = await demoFrozenTerms(business, workspaceId, d.draft.terms?.profileId, namedTerms);
+    final named = d.draft.terms?.profileId; // #4715: wait only for a named profile (`goods` is shared)
+    final frozen = named == null ? null : await demoFrozenTerms(business, workspaceId, named, namedTerms);
     final built = _build(draftId);
     if (built.missing.isNotEmpty) throw _refused(built.missing.join(','));
     final p = built.preview!;

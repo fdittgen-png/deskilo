@@ -19,7 +19,7 @@
 
       "lib/core/demo/data/fake_customer_quotes.dart": 506,
 
-      "lib/core/demo/data/money/demo_standalone_invoice_commands.dart": 501,
+      "lib/core/demo/data/money/demo_standalone_invoice_commands.dart": 502,
 
       "lib/features/money/domain/customer_quote.dart": 509,
 
