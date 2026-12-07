@@ -5897,13 +5897,80 @@ class AppLocalizationsDe extends AppLocalizations {
   String get boardCashierTitle => 'Kassenterminals';
 
   @override
+  String get bookAccountAdd => 'Konto anlegen';
+
+  @override
   String get bookAccountCode => 'Kontonummer';
+
+  @override
+  String get bookAccountCodeInvalid =>
+      '1 bis 20 Buchstaben, Ziffern, Punkte, Bindestriche oder Unterstriche, beginnend mit einem Buchstaben oder einer Ziffer.';
+
+  @override
+  String get bookAccountCodeTaken =>
+      'Ein anderes Konto dieses Standorts hat diese Nummer schon.';
+
+  @override
+  String get bookAccountColumnOrigin => 'Herkunft';
+
+  @override
+  String get bookAccountColumnUsedBy => 'Verwendet von';
+
+  @override
+  String bookAccountEditTitle(String code) {
+    return 'Konto $code';
+  }
+
+  @override
+  String get bookAccountLocked =>
+      'Eine Buchungsart bucht auf dieses Konto: Nummer, Typ und Bebuchbarkeit bleiben, wie sie sind. Um sie zu ändern, legen Sie ein neues Konto an und richten die Buchungsart darauf aus.';
 
   @override
   String get bookAccountName => 'Kontobezeichnung';
 
   @override
+  String get bookAccountNameRequired => 'Geben Sie dem Konto einen Namen.';
+
+  @override
+  String bookAccountNameTooLong(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'Höchstens $max Zeichen.',
+      one: 'Höchstens $max Zeichen.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bookAccountOriginManual => 'Eingegeben';
+
+  @override
+  String get bookAccountOriginSuggested => 'Vorgeschlagen';
+
+  @override
   String get bookAccountPosting => 'Bebuchbar';
+
+  @override
+  String get bookAccountRemove => 'Entfernen';
+
+  @override
+  String get bookAccountRemoveBody =>
+      'Keine Buchungsart bucht darauf. Es verschwindet aus dem Kontenplan.';
+
+  @override
+  String bookAccountRemoveTitle(String code) {
+    return 'Konto $code entfernen?';
+  }
+
+  @override
+  String get bookAccountRemoved => 'Konto entfernt.';
+
+  @override
+  String get bookAccountSaved => 'Konto gespeichert.';
+
+  @override
+  String get bookAccountType => 'Typ';
 
   @override
   String get bookAuthorityExternal => 'Externes System';
@@ -5921,8 +5988,59 @@ class AppLocalizationsDe extends AppLocalizations {
   String get bookBasisCash => 'Ist-Versteuerung';
 
   @override
-  String get bookChartSuggest =>
-      'Die vorgeschlagenen Konten zur Prüfung hinzufügen';
+  String get bookChartEmpty =>
+      'Dieser Standort hat noch keine Konten. Beginnen Sie mit dem vorgeschlagenen Kontenplan oder legen Sie eigene an.';
+
+  @override
+  String get bookChartPageTitle => 'Kontenplan';
+
+  @override
+  String get bookChartRefused =>
+      'Der Server hat es nicht angenommen. Versuchen Sie es gleich noch einmal.';
+
+  @override
+  String get bookChartSuggest => 'Mit dem vorgeschlagenen Kontenplan beginnen';
+
+  @override
+  String bookChartSuggestedAdd(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Diese $count Konten anlegen',
+      one: 'Dieses Konto anlegen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bookChartSuggestedDone =>
+      'Die vorgeschlagenen Konten sind angelegt.';
+
+  @override
+  String bookChartSuggestedFinish(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Vorgeschlagenen Kontenplan vervollständigen: $count Konten fehlen',
+      one: 'Vorgeschlagenen Kontenplan vervollständigen: 1 Konto fehlt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bookChartSuggestedIntro =>
+      'Diese Konten werden angelegt, jedes mit der Buchungsart, die es ab heute bucht. Sie können jedes danach ändern.';
+
+  @override
+  String get bookChartSuggestedNone =>
+      'Für dieses Land ist noch kein Kontenplan vorgeschlagen: legen Sie die Konten selbst an.';
+
+  @override
+  String get bookChartTabAccounts => 'Konten';
+
+  @override
+  String get bookChartTabEntries => 'Buchungsarten';
 
   @override
   String bookChartTitle(String site) {
@@ -5956,6 +6074,46 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get bookIssuer => 'Rechnungssteller';
+
+  @override
+  String get bookMappingChange => 'Ändern';
+
+  @override
+  String bookMappingChangeTitle(String kind) {
+    return 'Konto für $kind';
+  }
+
+  @override
+  String get bookMappingColumnAccount => 'Konto';
+
+  @override
+  String get bookMappingColumnSince => 'Gültig seit';
+
+  @override
+  String get bookMappingFrom => 'Gilt ab';
+
+  @override
+  String get bookMappingHistory => 'Frühere Fassungen';
+
+  @override
+  String bookMappingHistoryLine(String date, String account) {
+    return 'Ab $date: $account';
+  }
+
+  @override
+  String get bookMappingNoFitting =>
+      'Kein Konto passt zu dieser Buchungsart: legen Sie ein bebuchbares Konto ihres Typs an.';
+
+  @override
+  String get bookMappingNone => 'Noch keines';
+
+  @override
+  String get bookMappingRequired => 'Erforderlich';
+
+  @override
+  String bookMappingSaved(String kind, String account, String date) {
+    return 'Ab $date bucht $kind auf $account.';
+  }
 
   @override
   String get bookMappingsTitle => 'Auf welches Konto jede Buchung geht';
@@ -6279,6 +6437,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get bookingPastError =>
       'Diese Buchung liegt vollständig in der Vergangenheit.';
+
+  @override
+  String get bookingPlaceHoldsClass =>
+      'Dieser Platz ist zu dieser Zeit von einem Kurs belegt.';
 
   @override
   String get bookingPriceCarnet => 'Mehrfachkarte';
@@ -23142,6 +23304,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die DATEV-Berater- und Mandantennummer und die Kontenstruktur, einmal je Aussteller festgehalten statt bei jedem Export eingetippt.';
 
   @override
+  String get masterDataBookChartDesc =>
+      'Die Konten jedes Standorts und das Konto, auf das jede Buchungsart bucht.';
+
+  @override
   String get masterDataCarnetsDesc =>
       'Pakete halber Tage, die ein Mitglied kauft und für Buchungen einlöst.';
 
@@ -27625,6 +27791,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get paymentBankNameLabel => 'Bankname';
 
   @override
+  String get paymentBicHelper =>
+      '8 oder 11 Buchstaben und Ziffern, vom Kontoauszug Ihrer Bank.';
+
+  @override
   String get paymentBicLabel => 'BIC / SWIFT';
 
   @override
@@ -27637,6 +27807,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get paymentIbanCheckDigits =>
       'Die Prüfziffern dieser IBAN stimmen nicht: ein Zeichen ist vertippt.';
+
+  @override
+  String get paymentIbanHelper =>
+      'Zwei Buchstaben des Landes, zwei Prüfziffern, dann das Konto. Leerzeichen sind erlaubt.';
 
   @override
   String get paymentIbanShape =>
@@ -27678,6 +27852,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get paymentInstructionsWiseLabel => 'Wisetag oder Wise-Zahlungslink';
+
+  @override
+  String get paymentLydiaHelper =>
+      'Die Telefonnummer oder der Benutzername Ihres Lydia-Kontos.';
 
   @override
   String paymentMatchCandidate(String number, String amount) {
@@ -27746,6 +27924,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'IBAN, PayPal, Wero, Lydia, Wise und der Verwendungszweck';
 
   @override
+  String get paymentPaypalHelper =>
+      'Ihr paypal.me-Link oder Ihr PayPal-Name, ohne Leerzeichen.';
+
+  @override
   String get paymentPaypalSpace => 'Ein PayPal-Name enthält keine Leerzeichen.';
 
   @override
@@ -27756,6 +27938,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get paymentProviderWero => 'Wero (über Mollie)';
+
+  @override
+  String get paymentQrIbanHelper =>
+      'Die IBAN Ihrer QR-Rechnung: Ihre Banknummer liegt zwischen 30000 und 31999.';
 
   @override
   String get paymentQrIbanLabel => 'QR-IBAN (Schweizer QR-Rechnung)';
@@ -28048,6 +28234,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get paymentTransitNumberLabel => 'Transit · Institution';
+
+  @override
+  String get paymentWeroHelper =>
+      'Die Telefonnummer, mit der Ihr Wero verbunden ist.';
+
+  @override
+  String get paymentWiseHelper => 'Ihr @Wisetag oder ein wise.com/pay-Link.';
 
   @override
   String get paymentsPendingTag => 'wartet auf Validierung';
@@ -32419,6 +32612,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Diese Anfrage wurde bereits für etwas anderes gesendet. Beginnen Sie neu.';
 
   @override
+  String get refusalSessionRoomPlaceBooked =>
+      'Der Platz des Raums ist zu dieser Zeit gebucht.';
+
+  @override
   String get refusalSessionRoomRequired =>
       'Eine Sitzung vor Ort braucht ihren Raum.';
 
@@ -36278,6 +36475,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sessionRoomNew => 'Neuer Raum';
 
   @override
+  String get sessionRoomPlace => 'Dieser Raum ist ein Platz';
+
+  @override
+  String get sessionRoomPlaceNone => 'Kein Platz des Plans';
+
+  @override
+  String get sessionRoomPlaceNotice =>
+      'Kurse in diesem Raum und Buchungen dieses Platzes oder eines Platzes darüber oder darunter überschneiden sich nie.';
+
+  @override
   String get sessionRoomsEmpty => 'Noch kein Raum.';
 
   @override
@@ -36524,6 +36731,19 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get sessionTimetableService => 'Kurs';
+
+  @override
+  String sessionTimetableSkipped(int count, String dates) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count Kurse wurden nicht angelegt: der Platz ihres Raums ist am $dates gebucht.',
+      one:
+          '1 Kurs wurde nicht angelegt: der Platz seines Raums ist am $dates gebucht.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String sessionTimetableStarts(String time) {
@@ -45780,6 +46000,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Keine IANA-Zeitzone, die die App kennt, etwa Europe/Paris';
 
   @override
+  String get taxRefInvalidWallets =>
+      'Nur lydia und wero, durch Kommas getrennt';
+
+  @override
   String get taxRefInvoiceOption => 'Option für das Rechnungsdatum';
 
   @override
@@ -45916,6 +46140,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get taxRefValidUntil => 'bis';
+
+  @override
+  String get taxRefWallets =>
+      'Handy-Wallets (lydia, wero), durch Kommas getrennt';
 
   @override
   String get taxRefWithdraw => 'Zurückziehen';
@@ -49351,6 +49579,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String vatDeclNetAmount(String amount) {
     return 'Bemessungsgrundlage $amount';
   }
+
+  @override
+  String get vatDeclOpenVatSettings => 'Umsatzsteuer-Einstellungen öffnen';
 
   @override
   String get vatDeclOwnerFiles =>

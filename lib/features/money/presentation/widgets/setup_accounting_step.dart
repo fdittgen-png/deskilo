@@ -28,8 +28,8 @@ import '../../../../l10n/app_localizations.dart';
 import '../../../../l10n/dictionary_labels.dart';
 import '../../domain/book_chart.dart';
 import '../../providers/book_profile_providers.dart';
+import '../books/book_chart_words.dart';
 import 'accounting_targets_sheet.dart';
-import 'book_chart_sheet.dart';
 import 'book_periods_sheet.dart';
 import 'book_profile_sheet.dart';
 

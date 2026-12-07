@@ -73,7 +73,7 @@ begin
       begin
         return coalesce(jsonb_typeof(p_value -> 'from') = 'string'
            and to_char((p_value ->> 'from')::date, 'YYYY-MM-DD') = (p_value ->> 'from'), false);
-      exception when others then
+      exception when invalid_datetime_format or datetime_field_overflow or invalid_text_representation then
         return false;
       end;
     when 'issuing_gate' then
@@ -103,7 +103,7 @@ begin
       -- A pattern the database cannot compile is not a pattern.
       begin
         perform '' ~ (p_value ->> 'pattern');
-      exception when others then
+      exception when invalid_regular_expression then
         return false;
       end;
       return true;
@@ -235,7 +235,12 @@ begin
       -- A country a workspace can be created in: its currency, the zone of
       -- its capital and how its banks identify an account.
       if exists (select 1 from jsonb_object_keys(p_value) k
-                  where k <> all (array['currency', 'time_zone', 'banking_scheme', 'position'])) then return false; end if;
+                  where k <> all (array['currency', 'time_zone', 'banking_scheme', 'position', 'wallets'])) then return false; end if;
+      -- #4648 -- the phone wallets the payment instructions have a field for
+      if p_value ? 'wallets' and (jsonb_typeof(p_value -> 'wallets') is distinct from 'array'
+         or exists (select 1 from jsonb_array_elements(p_value -> 'wallets') w
+                     where jsonb_typeof(w) is distinct from 'string' or w #>> '{}' <> all (array['lydia', 'wero'])))
+        then return false; end if;
       if jsonb_typeof(p_value -> 'currency') is distinct from 'string'
          or (p_value ->> 'currency') !~ '^[A-Z]{3}$' then return false; end if;
       if jsonb_typeof(p_value -> 'time_zone') is distinct from 'string'

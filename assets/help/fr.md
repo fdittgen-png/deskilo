@@ -7209,6 +7209,26 @@ Vous remettez des documents à Pennylane ou à Business Central, et l'autre syst
 
 **Voir aussi:** [Transferts : le lien numérique vers votre système comptable](help:user.invoicing.transfers)
 
+### Le plan comptable
+
+**Public:** Propriétaire · Administrateur·rice facturation
+
+Vous tenez les livres dans DesKilo et voulez voir au même endroit les comptes de chaque site et le compte où passe chaque type d’écriture.
+
+**Étapes**
+
+1. Ouvrez [Plan comptable](app:/money/accounting/chart) sous **Caisse et comptabilité**, ou depuis sa carte de la page **Données de base**. Avec plusieurs sites, choisissez le site dans la barre.
+2. Un site sans comptes propose **Partir du plan proposé** : lisez les comptes et le type d’écriture proposé pour chacun, puis touchez **Ajouter ces comptes**.
+3. Touchez **Ajouter un compte**, ou un compte pour le modifier. Le numéro est à côté du type ; chaque problème est indiqué sous son champ.
+4. Sous **Types d’écriture**, touchez **Modifier** à côté d’un type, choisissez le compte et le jour à partir duquel il vaut (aujourd’hui sauf si vous le changez), puis enregistrez.
+
+**Bon à savoir**
+
+- Clients, Produits et Banque sont marqués **Obligatoire** : un livre local ne peut pas démarrer sans eux.
+- Dès qu’un type d’écriture passe par un compte, son numéro, son type et ses écritures restent tels quels. Ajoutez plutôt un nouveau compte et redirigez-y le type d’écriture. Un compte qu’aucun type d’écriture n’utilise peut être supprimé.
+- Une modification vaut à partir de son jour et ne réécrit rien de ce qui a été comptabilisé avant ; les versions précédentes sont listées dans la modification.
+- Si l’ajout du plan proposé s’est arrêté en route, la page propose de le terminer et n’ajoute que ce qui manque.
+
 ### Où les registres sont conservés
 
 **Public:** Propriétaire · Administrateur·rice facturation · Opérateur·rice

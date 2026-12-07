@@ -53,6 +53,11 @@ Future<({List<BookAccount> accounts, List<BookMapping> mappings})> bookChart(
   return repository.fetchBookChart(workspace.id);
 }
 
+/// #4645 — every site's accounts: what the Master data page counts.
+final bookAccountsProvider = FutureProvider.autoDispose<List<BookAccount>>(
+  (ref) async => (await ref.watch(bookChartProvider.future)).accounts,
+);
+
 /// #2571 — where retention holds are read, placed and released.
 @Riverpod(keepAlive: true)
 RetentionHoldRepository retentionHoldRepository(Ref ref) =>

@@ -1430,6 +1430,27 @@ You deliver documents to Pennylane or Business Central, and the other system nee
 
 **See also:** [Transfers: the digital link to your accounting system](help:user.invoicing.transfers)
 
+<!-- anchor: user.invoicing.chart-of-accounts -->
+### The chart of accounts
+
+**Audience:** Owner · Billing administrator
+
+You keep the books in DesKilo and want each site's accounts, and the account each kind of entry books to, in one place.
+
+**Steps**
+
+1. Open [Chart of accounts](app:/money/accounting/chart) under **Cash & accounting**, or from its card on the **Master data** page. With several sites, pick the site in the bar.
+2. A site without accounts offers **Start from the suggested chart**: read the accounts and the entry kind each one is proposed for, then tap **Add these accounts**.
+3. Tap **Add an account**, or tap an account to edit it. The code sits beside the type; each problem is said under its field.
+4. Under **Entry kinds**, tap **Change** beside a kind, pick the account and the day it holds from (today unless you change it), and save.
+
+**Good to know**
+
+- Customers, Revenue and Bank are marked **Required**: a local book cannot start without them.
+- Once an entry kind books to an account, its code, type and postings stay as they are. Add a new account and point the entry kind to it instead. An account no entry kind uses can be removed.
+- A change holds from its day and rewrites nothing booked before; the earlier versions are listed in the change.
+- If adding the suggested chart stopped half-way, the page offers to finish it and adds only what is missing.
+
 <!-- anchor: user.invoicing.records-location -->
 ### Where the records are kept
 

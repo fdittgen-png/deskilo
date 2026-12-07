@@ -55,6 +55,7 @@ const Map<String, List<String>> _masterTables = {
   'vatFilingProfiles': ['vat_filing_profiles'],
   'paymentTermProfiles': ['payment_term_profiles'],
   'bankAccounts': ['bank_accounts'],
+  'chartOfAccounts': ['book_accounts', 'book_mappings'], // #4645
   'sites': ['sites'],
   // #4523 — not a card (no business edits it): the governed ids an item's or a group's label format names
   'labelFormats': ['label_formats'],
@@ -172,6 +173,9 @@ const Map<String, _Proof> _shapeChanges = {
   ),
   '1074_studio_timetable.sql': _NoOwnerRows(
     '#3631 new tables and empty columns on the sessions; their writes are the timetable commands',
+  ),
+  '1105_session_room_is_a_place.sql': _Fixture(
+    'supabase/tests/database/707_shared_room_guard.sql',
   ),
   '1095_session_copy_provenance.sql': _NoOwnerRows(
     '#3636 new columns on the timetable entries, empty; their write is session_entry_save when a week is copied',

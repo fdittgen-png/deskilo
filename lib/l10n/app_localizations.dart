@@ -9221,11 +9221,53 @@ abstract class AppLocalizations {
   /// **'Till boards'**
   String get boardCashierTitle;
 
+  /// #4645 chart of accounts page
+  ///
+  /// In en, this message translates to:
+  /// **'Add an account'**
+  String get bookAccountAdd;
+
   /// #1869 B chart of accounts
   ///
   /// In en, this message translates to:
   /// **'Account code'**
   String get bookAccountCode;
+
+  /// #4645 chart of accounts page
+  ///
+  /// In en, this message translates to:
+  /// **'1 to 20 letters, digits, dots, dashes or underscores, starting with a letter or a digit.'**
+  String get bookAccountCodeInvalid;
+
+  /// #4645 chart of accounts page
+  ///
+  /// In en, this message translates to:
+  /// **'Another account of this site already has this code.'**
+  String get bookAccountCodeTaken;
+
+  /// #4645 chart of accounts page
+  ///
+  /// In en, this message translates to:
+  /// **'Origin'**
+  String get bookAccountColumnOrigin;
+
+  /// #4645 chart of accounts page
+  ///
+  /// In en, this message translates to:
+  /// **'Used by'**
+  String get bookAccountColumnUsedBy;
+
+  /// #4645 chart of accounts page
+  ///
+  /// In en, this message translates to:
+  /// **'Account {code}'**
+  String bookAccountEditTitle(String code);
+
+  /// #4645 chart of accounts page
+  ///
+  /// In en, this message translates to:
+  /// **'An entry kind books to this account, so its code, type and postings stay as they are. To change them, add a new account and point the entry kind to it.'**
+  String get bookAccountLocked;
 
   /// #1869 B chart of accounts
   ///
@@ -9233,11 +9275,71 @@ abstract class AppLocalizations {
   /// **'Account name'**
   String get bookAccountName;
 
+  /// #4645 chart of accounts page
+  ///
+  /// In en, this message translates to:
+  /// **'Give the account a name.'**
+  String get bookAccountNameRequired;
+
+  /// #4645 chart of accounts page
+  ///
+  /// In en, this message translates to:
+  /// **'{max, plural, one{At most {max} character.} other{At most {max} characters.}}'**
+  String bookAccountNameTooLong(int max);
+
+  /// #4645 chart of accounts page
+  ///
+  /// In en, this message translates to:
+  /// **'Typed in'**
+  String get bookAccountOriginManual;
+
+  /// #4645 chart of accounts page
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested'**
+  String get bookAccountOriginSuggested;
+
   /// #1869 B chart of accounts
   ///
   /// In en, this message translates to:
   /// **'Takes postings'**
   String get bookAccountPosting;
+
+  /// #4645 chart of accounts page
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get bookAccountRemove;
+
+  /// #4645 chart of accounts page
+  ///
+  /// In en, this message translates to:
+  /// **'No entry kind books to it. It disappears from the chart.'**
+  String get bookAccountRemoveBody;
+
+  /// #4645 chart of accounts page
+  ///
+  /// In en, this message translates to:
+  /// **'Remove account {code}?'**
+  String bookAccountRemoveTitle(String code);
+
+  /// #4645 chart of accounts page
+  ///
+  /// In en, this message translates to:
+  /// **'Account removed.'**
+  String get bookAccountRemoved;
+
+  /// #4645 chart of accounts page
+  ///
+  /// In en, this message translates to:
+  /// **'Account saved.'**
+  String get bookAccountSaved;
+
+  /// #4645 chart of accounts page
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get bookAccountType;
 
   /// #1869 accounting book sheet
   ///
@@ -9269,11 +9371,71 @@ abstract class AppLocalizations {
   /// **'Cash basis'**
   String get bookBasisCash;
 
+  /// #4645 chart of accounts page
+  ///
+  /// In en, this message translates to:
+  /// **'This site has no accounts yet. Start from the suggested chart, or add your own.'**
+  String get bookChartEmpty;
+
+  /// #4645 chart of accounts page
+  ///
+  /// In en, this message translates to:
+  /// **'Chart of accounts'**
+  String get bookChartPageTitle;
+
+  /// #4645 chart of accounts page
+  ///
+  /// In en, this message translates to:
+  /// **'The server did not take it. Try again in a moment.'**
+  String get bookChartRefused;
+
   /// #1869 B chart of accounts
   ///
   /// In en, this message translates to:
-  /// **'Add the suggested accounts to review'**
+  /// **'Start from the suggested chart'**
   String get bookChartSuggest;
+
+  /// #4645 chart of accounts page
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Add this account} other{Add these {count} accounts}}'**
+  String bookChartSuggestedAdd(int count);
+
+  /// #4645 chart of accounts page
+  ///
+  /// In en, this message translates to:
+  /// **'The suggested accounts are added.'**
+  String get bookChartSuggestedDone;
+
+  /// #4645 chart of accounts page
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Finish the suggested chart: 1 account is missing} other{Finish the suggested chart: {count} accounts are missing}}'**
+  String bookChartSuggestedFinish(int count);
+
+  /// #4645 chart of accounts page
+  ///
+  /// In en, this message translates to:
+  /// **'These accounts will be added, each with the entry kind it books from today. You can change any of them afterwards.'**
+  String get bookChartSuggestedIntro;
+
+  /// #4645 chart of accounts page
+  ///
+  /// In en, this message translates to:
+  /// **'No chart is suggested for this country yet: add the accounts yourself.'**
+  String get bookChartSuggestedNone;
+
+  /// #4645 chart of accounts page
+  ///
+  /// In en, this message translates to:
+  /// **'Accounts'**
+  String get bookChartTabAccounts;
+
+  /// #4645 chart of accounts page
+  ///
+  /// In en, this message translates to:
+  /// **'Entry kinds'**
+  String get bookChartTabEntries;
 
   /// #1869 B chart of accounts
   ///
@@ -9328,6 +9490,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Issuer'**
   String get bookIssuer;
+
+  /// #4645 chart of accounts page
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get bookMappingChange;
+
+  /// #4645 chart of accounts page
+  ///
+  /// In en, this message translates to:
+  /// **'Account for {kind}'**
+  String bookMappingChangeTitle(String kind);
+
+  /// #4645 chart of accounts page
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get bookMappingColumnAccount;
+
+  /// #4645 chart of accounts page
+  ///
+  /// In en, this message translates to:
+  /// **'In force since'**
+  String get bookMappingColumnSince;
+
+  /// #4645 chart of accounts page
+  ///
+  /// In en, this message translates to:
+  /// **'Holds from'**
+  String get bookMappingFrom;
+
+  /// #4645 chart of accounts page
+  ///
+  /// In en, this message translates to:
+  /// **'Earlier versions'**
+  String get bookMappingHistory;
+
+  /// #4645 chart of accounts page
+  ///
+  /// In en, this message translates to:
+  /// **'From {date}: {account}'**
+  String bookMappingHistoryLine(String date, String account);
+
+  /// #4645 chart of accounts page
+  ///
+  /// In en, this message translates to:
+  /// **'No account fits this entry kind: add an account of its type that takes postings.'**
+  String get bookMappingNoFitting;
+
+  /// #4645 chart of accounts page
+  ///
+  /// In en, this message translates to:
+  /// **'None yet'**
+  String get bookMappingNone;
+
+  /// #4645 chart of accounts page
+  ///
+  /// In en, this message translates to:
+  /// **'Required'**
+  String get bookMappingRequired;
+
+  /// #4645 chart of accounts page
+  ///
+  /// In en, this message translates to:
+  /// **'From {date}, {kind} books to {account}.'**
+  String bookMappingSaved(String kind, String account, String date);
 
   /// #1869 B chart of accounts
   ///
@@ -9874,6 +10102,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This booking lies entirely in the past.'**
   String get bookingPastError;
+
+  /// #4690 DKK37: a booking refused because a class holds the place (or the room placed above or below it) then
+  ///
+  /// In en, this message translates to:
+  /// **'This place holds a class at that time.'**
+  String get bookingPlaceHoldsClass;
 
   /// #3843 A booking paid from a carnet of half-days
   ///
@@ -36310,6 +36544,12 @@ abstract class AppLocalizations {
   /// **'The DATEV consultant and client numbers and the account structure, kept once for each issuer instead of typed on every export.'**
   String get masterDataAccountingExportProfilesDesc;
 
+  /// #4645 master data card of the chart of accounts
+  ///
+  /// In en, this message translates to:
+  /// **'The accounts each site books to, and the account each entry books to.'**
+  String get masterDataBookChartDesc;
+
   /// Line under the Carnets card on the Master data page: what a carnet is.
   ///
   /// In en, this message translates to:
@@ -43562,6 +43802,12 @@ abstract class AppLocalizations {
   /// **'Bank name'**
   String get paymentBankNameLabel;
 
+  /// #4648 under a payment instructions field
+  ///
+  /// In en, this message translates to:
+  /// **'8 or 11 letters and digits, from your bank\'s statement.'**
+  String get paymentBicHelper;
+
   /// #711 - globalization
   ///
   /// In en, this message translates to:
@@ -43585,6 +43831,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The check digits of this IBAN do not match: a character is mistyped.'**
   String get paymentIbanCheckDigits;
+
+  /// #4648 under a payment instructions field
+  ///
+  /// In en, this message translates to:
+  /// **'Two letters of the country, two check digits, then the account. Spaces are fine.'**
+  String get paymentIbanHelper;
 
   /// #4647: under a refused payment field
   ///
@@ -43657,6 +43909,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Wisetag or Wise payment link'**
   String get paymentInstructionsWiseLabel;
+
+  /// #4648 under a payment instructions field
+  ///
+  /// In en, this message translates to:
+  /// **'The phone number or the username of your Lydia account.'**
+  String get paymentLydiaHelper;
 
   /// #3587 R1-f: payments to match (paymentMatchCandidate)
   ///
@@ -43772,6 +44030,12 @@ abstract class AppLocalizations {
   /// **'IBAN, PayPal, Wero, Lydia, Wise and the payment reference'**
   String get paymentMethodsSubtitle;
 
+  /// #4648 under a payment instructions field
+  ///
+  /// In en, this message translates to:
+  /// **'Your paypal.me link or your PayPal name, without spaces.'**
+  String get paymentPaypalHelper;
+
   /// #4647: under a refused payment field
   ///
   /// In en, this message translates to:
@@ -43795,6 +44059,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Wero (via Mollie)'**
   String get paymentProviderWero;
+
+  /// #4648 under a payment instructions field
+  ///
+  /// In en, this message translates to:
+  /// **'The IBAN printed on your QR-bill: its bank number is between 30000 and 31999.'**
+  String get paymentQrIbanHelper;
 
   /// #2360: paymentQrIbanLabel
   ///
@@ -44203,6 +44473,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Transit · institution'**
   String get paymentTransitNumberLabel;
+
+  /// #4648 under a payment instructions field
+  ///
+  /// In en, this message translates to:
+  /// **'The phone number your Wero is linked to.'**
+  String get paymentWeroHelper;
+
+  /// #4648 under a payment instructions field
+  ///
+  /// In en, this message translates to:
+  /// **'Your @Wisetag or a wise.com/pay link.'**
+  String get paymentWiseHelper;
 
   /// Report suite: agreement/payments/workspace docs (#494)
   ///
@@ -51232,6 +51514,12 @@ abstract class AppLocalizations {
   /// **'This request was already sent for something else. Start again.'**
   String get refusalSessionRequestReused;
 
+  /// #4690 DKO15: a class refused because the room's place (or a place above or below it) is booked then
+  ///
+  /// In en, this message translates to:
+  /// **'The room\'s place is booked at that time.'**
+  String get refusalSessionRoomPlaceBooked;
+
   /// #3630 the refusal of the session model (1065): refusalSessionRoomRequired
   ///
   /// In en, this message translates to:
@@ -57213,6 +57501,24 @@ abstract class AppLocalizations {
   /// **'New room'**
   String get sessionRoomNew;
 
+  /// #4690 the room sheet: the seat, desk, office or level of the floor plan this class room is
+  ///
+  /// In en, this message translates to:
+  /// **'This room is a place'**
+  String get sessionRoomPlace;
+
+  /// #4690 the room sheet: the choice for a room that is no place of the floor plan
+  ///
+  /// In en, this message translates to:
+  /// **'Not a place of the plan'**
+  String get sessionRoomPlaceNone;
+
+  /// #4690 the room sheet, under a chosen place: the shared-room guard in words
+  ///
+  /// In en, this message translates to:
+  /// **'Classes in this room and bookings of this place, or of a place above or below it, never overlap.'**
+  String get sessionRoomPlaceNotice;
+
   /// #3630 the rooms and practitioners editors: sessionRoomsEmpty
   ///
   /// In en, this message translates to:
@@ -57566,6 +57872,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Class'**
   String get sessionTimetableService;
+
+  /// #4690 the timetable: classes the run did not make because their room's place is booked then (a skip is never silent)
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 class was not made: its room\'s place is booked on {dates}.} other{{count} classes were not made: their room\'s place is booked on {dates}.}}'**
+  String sessionTimetableSkipped(int count, String dates);
 
   /// #3631 the timetable: sessionTimetableStarts
   ///
@@ -72475,6 +72787,12 @@ abstract class AppLocalizations {
   /// **'Not an IANA time zone the app knows, such as Europe/Paris'**
   String get taxRefInvalidTimeZone;
 
+  /// #4648 the country rows: the phone wallets payment instructions offer
+  ///
+  /// In en, this message translates to:
+  /// **'Only lydia and wero, separated by commas'**
+  String get taxRefInvalidWallets;
+
   /// #2479 tax reference: Switch: the seller may opt for the invoice date.
   ///
   /// In en, this message translates to:
@@ -72720,6 +73038,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'until'**
   String get taxRefValidUntil;
+
+  /// #4648 the country rows: the phone wallets payment instructions offer
+  ///
+  /// In en, this message translates to:
+  /// **'Phone wallets (lydia, wero), separated by commas'**
+  String get taxRefWallets;
 
   /// #2565 tax reference: taxRefWithdraw
   ///
@@ -78049,6 +78373,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Net base {amount}'**
   String vatDeclNetAmount(String amount);
+
+  /// #4695 the VAT declarations page of a space that charges no VAT: the way to the regime
+  ///
+  /// In en, this message translates to:
+  /// **'Open VAT settings'**
+  String get vatDeclOpenVatSettings;
 
   /// #4655 VAT declarations: a reader who may not prepare or file is told who does.
   ///

@@ -15,5 +15,13 @@
   "taxRefInvalidTimeZone": "Not an IANA time zone the app knows, such as Europe/Paris",
   "@taxRefInvalidTimeZone": {
     "description": "#2488 country catalogue: taxRefInvalidTimeZone"
+  },
+  "taxRefWallets": "Phone wallets (lydia, wero), separated by commas",
+  "@taxRefWallets": {
+    "description": "#4648 the country rows: the phone wallets payment instructions offer"
+  },
+  "taxRefInvalidWallets": "Only lydia and wero, separated by commas",
+  "@taxRefInvalidWallets": {
+    "description": "#4648 the country rows: the phone wallets payment instructions offer"
   }
 }

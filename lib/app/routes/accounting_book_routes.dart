@@ -1,0 +1,38 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #3616, #4645 -- the pages of the books: the files handed to the accountant, and the chart of accounts.
+import 'package:go_router/go_router.dart';
+
+import '../../core/navigation/routes.dart';
+import '../../features/money/presentation/books/chart_of_accounts_screen.dart';
+import '../../features/money/presentation/screens/accounting_exports_screen.dart';
+import '../../features/workspace/domain/workspace_feature.dart';
+import '../route_access.dart';
+import '../route_env.dart';
+
+/// The routes of the books' own pages.
+List<RouteBase> accountingBookRoutes(RouteEnv env) => [
+  // #4645 — the chart of accounts, a page of its own.
+  GoRoute(
+    path: Routes.bookChart,
+    redirect: env.guard(
+      const RouteAccess(
+        features: [WorkspaceFeature.moneyTab, WorkspaceFeature.accountingBook],
+        to: '/money',
+      ),
+    ),
+    builder: (context, state) =>
+        ChartOfAccountsScreen(siteId: state.uri.queryParameters[ChartOfAccountsScreen.siteQuery]),
+  ),
+  // #3616 — the files handed to the accountant, as records.
+  GoRoute(
+    path: '/money/accounting/exports',
+    redirect: env.guard(
+      const RouteAccess(
+        features: [WorkspaceFeature.moneyTab, WorkspaceFeature.accountingPeriods],
+        to: '/money',
+      ),
+    ),
+    builder: (context, state) => const AccountingExportsScreen(),
+  ),
+];

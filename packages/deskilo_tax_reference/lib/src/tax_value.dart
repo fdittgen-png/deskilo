@@ -107,6 +107,7 @@ sealed class TaxValue {
           timeZone: r.string('time_zone'),
           bankingScheme: r.string('banking_scheme'),
           position: r.intOrNull('position') ?? 0,
+          wallets: r.raw('wallets') == null ? const [] : r.strings('wallets'),
         ),
       TaxDomain.documentLanguage || TaxDomain.documentPaper || TaxDomain.postalCountry || TaxDomain.subdivision =>
         _documentOrAddressValue(domain, r),
@@ -495,7 +496,7 @@ class RetentionValue extends TaxValue {
   Map<String, Object?> toJson() => {'years': years, 'from': from};
 }
 
-/// `country`: {currency, time_zone, banking_scheme}; the key is `catalogue`
+/// `country`: {currency, time_zone, banking_scheme, position, wallets}; the key is `catalogue`
 /// and the row's country is the ISO 3166-1 code (#2488).
 class CountryValue extends TaxValue {
   const CountryValue({
@@ -503,6 +504,7 @@ class CountryValue extends TaxValue {
     required this.timeZone,
     required this.bankingScheme,
     this.position = 0,
+    this.wallets = const [],
   });
 
   /// ISO 4217: what a workspace here bills in by default.
@@ -517,6 +519,9 @@ class CountryValue extends TaxValue {
   /// Where the country stands in the lists a workspace is created from.
   final int position;
 
+  /// #4648 -- the phone wallets payers here use (`lydia`, `wero`): the payment instructions offer only these.
+  final List<String> wallets;
+
   @override
   TaxDomain get domain => TaxDomain.country;
 
@@ -526,5 +531,6 @@ class CountryValue extends TaxValue {
         'time_zone': timeZone,
         'banking_scheme': bankingScheme,
         'position': position,
+        if (wallets.isNotEmpty) 'wallets': wallets,
       };
 }

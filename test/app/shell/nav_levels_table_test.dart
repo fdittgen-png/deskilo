@@ -70,6 +70,7 @@ const _keysBefore = <String>{
   'drawer-accounting-export',
   'drawer-vat',
   'drawer-vat-declarations',
+  'drawer-book-chart', // #4645
   'drawer-legal-identity',
   'drawer-setup-guide',
   'drawer-master-data',
@@ -337,7 +338,7 @@ void main() {
                 'bank-statements',
                 'accounting',
               ],
-              'finance-setup': ['vat'],
+              'finance-setup': ['vat', 'book-chart'], // #4645 the chart reads with billing (0338)
             },
           ),
           (

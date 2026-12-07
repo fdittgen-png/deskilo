@@ -7209,6 +7209,26 @@ Consegna documenti a Pennylane o a Business Central, e l'altro sistema deve sape
 
 **Vedi anche:** [Trasferimenti: il collegamento digitale con il Suo sistema contabile](help:user.invoicing.transfers)
 
+### Il piano dei conti
+
+**Destinatari:** Proprietario · Amministratore fatturazione
+
+Tiene i libri in DesKilo e vuole vedere in un unico posto i conti di ogni sede e il conto su cui registra ogni tipo di scrittura.
+
+**Passaggi**
+
+1. Apra [Piano dei conti](app:/money/accounting/chart) in **Cassa e contabilità**, oppure dalla sua scheda nella pagina **Dati di base**. Con più sedi, scelga la sede nella barra.
+2. Una sede senza conti propone **Parti dal piano proposto**: legga i conti e il tipo di scrittura proposto per ciascuno, poi tocchi **Aggiungi questi conti**.
+3. Tocchi **Aggiungi un conto**, oppure un conto per modificarlo. Il codice è accanto al tipo; ogni problema è indicato sotto il suo campo.
+4. In **Tipi di scrittura**, tocchi **Modifica** accanto a un tipo, scelga il conto e il giorno da cui vale (oggi, se non lo cambia) e salvi.
+
+**Da sapere**
+
+- Clienti, Ricavi e Banca sono contrassegnati come **Obbligatorio**: un libro locale non può partire senza di essi.
+- Appena un tipo di scrittura registra su un conto, codice, tipo e registrazioni restano come sono. Aggiunga invece un nuovo conto e vi indirizzi il tipo di scrittura. Un conto che nessun tipo di scrittura usa può essere rimosso.
+- Una modifica vale dal suo giorno e non riscrive nulla di quanto registrato prima; le versioni precedenti sono elencate nella modifica.
+- Se l’aggiunta del piano proposto si è fermata a metà, la pagina propone di completarla e aggiunge solo ciò che manca.
+
 ### Dove sono conservate le scritture
 
 **Destinatari:** Proprietario · Amministratore fatturazione · Operatore

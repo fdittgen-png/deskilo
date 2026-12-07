@@ -3276,15 +3276,42 @@
   "boardCashierSoldBy": "{name} vende en él hasta las {time}",
   "boardCashierSoldByUnnamed": "Un cajero vende en él hasta las {time}",
   "boardCashierTitle": "Terminales de caja",
+  "bookAccountAdd": "Añadir una cuenta",
   "bookAccountCode": "Código de cuenta",
+  "bookAccountCodeInvalid": "De 1 a 20 letras, dígitos, puntos, guiones o guiones bajos, empezando por una letra o un dígito.",
+  "bookAccountCodeTaken": "Otra cuenta de esta sede ya tiene este código.",
+  "bookAccountColumnOrigin": "Origen",
+  "bookAccountColumnUsedBy": "Usada por",
+  "bookAccountEditTitle": "Cuenta {code}",
+  "bookAccountLocked": "Un tipo de asiento usa esta cuenta: su código, su tipo y sus asientos se mantienen. Para cambiarlos, añada una cuenta nueva y dirija a ella el tipo de asiento.",
   "bookAccountName": "Nombre de la cuenta",
+  "bookAccountNameRequired": "Dé un nombre a la cuenta.",
+  "bookAccountNameTooLong": "{max, plural, one{Como máximo {max} carácter.} other{Como máximo {max} caracteres.}}",
+  "bookAccountOriginManual": "Introducida",
+  "bookAccountOriginSuggested": "Propuesta",
   "bookAccountPosting": "Admite asientos",
+  "bookAccountRemove": "Quitar",
+  "bookAccountRemoveBody": "Ningún tipo de asiento la usa. Desaparece del plan.",
+  "bookAccountRemoveTitle": "¿Quitar la cuenta {code}?",
+  "bookAccountRemoved": "Cuenta quitada.",
+  "bookAccountSaved": "Cuenta guardada.",
+  "bookAccountType": "Tipo",
   "bookAuthorityExternal": "Sistema externo",
   "bookAuthorityLocal": "DesKilo lleva el libro",
   "bookAuthorityPre": "Precontabilidad",
   "bookBasisAccrual": "Criterio de devengo",
   "bookBasisCash": "Criterio de caja",
-  "bookChartSuggest": "Añadir las cuentas sugeridas para revisarlas",
+  "bookChartEmpty": "Esta sede aún no tiene cuentas. Empiece por el plan propuesto o añada las suyas.",
+  "bookChartPageTitle": "Plan de cuentas",
+  "bookChartRefused": "El servidor no lo aceptó. Inténtelo de nuevo en un momento.",
+  "bookChartSuggest": "Empezar por el plan propuesto",
+  "bookChartSuggestedAdd": "{count, plural, one{Añadir esta cuenta} other{Añadir estas {count} cuentas}}",
+  "bookChartSuggestedDone": "Las cuentas propuestas se han añadido.",
+  "bookChartSuggestedFinish": "{count, plural, one{Completar el plan propuesto: falta 1 cuenta} other{Completar el plan propuesto: faltan {count} cuentas}}",
+  "bookChartSuggestedIntro": "Se añadirán estas cuentas, cada una con el tipo de asiento que registra desde hoy. Podrá cambiar cualquiera después.",
+  "bookChartSuggestedNone": "Aún no hay un plan propuesto para este país: añada las cuentas usted mismo.",
+  "bookChartTabAccounts": "Cuentas",
+  "bookChartTabEntries": "Tipos de asiento",
   "bookChartTitle": "Plan contable · {site}",
   "bookCurrency": "Moneda funcional",
   "bookEffectiveFrom": "Vigente desde el {date}",
@@ -3297,6 +3324,17 @@
   "bookFiscalPreview": "Ejercicio {label}: {start} – {end}",
   "bookFiscalStart": "El ejercicio empieza el",
   "bookIssuer": "Emisor",
+  "bookMappingChange": "Cambiar",
+  "bookMappingChangeTitle": "Cuenta para {kind}",
+  "bookMappingColumnAccount": "Cuenta",
+  "bookMappingColumnSince": "En vigor desde",
+  "bookMappingFrom": "Vale desde",
+  "bookMappingHistory": "Versiones anteriores",
+  "bookMappingHistoryLine": "Desde el {date}: {account}",
+  "bookMappingNoFitting": "Ninguna cuenta sirve para este tipo de asiento: añada una cuenta de su tipo que admita asientos.",
+  "bookMappingNone": "Ninguna aún",
+  "bookMappingRequired": "Obligatoria",
+  "bookMappingSaved": "Desde el {date}, {kind} se registra en {account}.",
   "bookMappingsTitle": "La cuenta de cada asiento",
   "bookPeriodsClose": "Cerrar un periodo",
   "@bookPeriodsClose": {
@@ -3514,6 +3552,10 @@
   "bookingOutsideWalkUpError": "Fuera del horario de apertura solo es posible un check-in espontáneo, no una reserva por adelantado.",
   "bookingOverlapsAnother": "El puesto ya está reservado durante parte de este tiempo.",
   "bookingPastError": "Esta reserva está completamente en el pasado.",
+  "bookingPlaceHoldsClass": "Este espacio acoge una clase a esa hora.",
+  "@bookingPlaceHoldsClass": {
+    "description": "#4690 DKK37: a booking refused because a class holds the place (or the room placed above or below it) then"
+  },
   "bookingPriceCarnet": "Bono",
   "bookingPriceCharge": "Cargo {amount}",
   "bookingPriceFree": "Gratis",
@@ -13980,6 +14022,7 @@
   "@masterDataAccountingExportProfilesDesc": {
     "description": "#4532 accounting export profiles: masterDataAccountingExportProfilesDesc"
   },
+  "masterDataBookChartDesc": "Las cuentas de cada sede y la cuenta en la que se registra cada tipo de asiento.",
   "masterDataCarnetsDesc": "Lotes de medias jornadas que un miembro compra y gasta en reservas.",
   "@masterDataCarnetsDesc": {
     "description": "Line under the Carnets card on the Master data page: what a carnet is."
@@ -15823,6 +15866,7 @@
   "@paymentBankNameLabel": {
     "description": "#711 - globalization"
   },
+  "paymentBicHelper": "8 u 11 letras y cifras, del extracto de su banco.",
   "paymentBicLabel": "BIC / SWIFT",
   "@paymentBicLabel": {
     "description": "#711 - globalization"
@@ -15833,6 +15877,7 @@
     "description": "#711 - globalization"
   },
   "paymentIbanCheckDigits": "Los dígitos de control de este IBAN no coinciden: hay un carácter mal escrito.",
+  "paymentIbanHelper": "Dos letras del país, dos dígitos de control y luego la cuenta. Se admiten espacios.",
   "paymentIbanShape": "Esto no es un IBAN: dos letras del país, dos dígitos de control y luego la cuenta, con tantos caracteres como tienen los IBAN del país.",
   "paymentInstructionsHelper": "Se muestran a los miembros en un extracto pendiente. Déjelo vacío para no mostrar nada.",
   "paymentInstructionsIbanCopied": "IBAN copiado.",
@@ -15845,6 +15890,7 @@
   "paymentInstructionsValueCopied": "Copiado al portapapeles.",
   "paymentInstructionsWeroLabel": "Número de teléfono de Wero",
   "paymentInstructionsWiseLabel": "Wisetag o enlace de pago de Wise",
+  "paymentLydiaHelper": "El número de teléfono o el usuario de su cuenta Lydia.",
   "paymentMatchCandidate": "{number} · {amount} pendientes",
   "paymentMatchDecide": "Otro importe: usted elige cómo saldar la diferencia",
   "paymentMatchEmpty": "Ningún pago espera una factura.",
@@ -15867,10 +15913,12 @@
   "@paymentMethodsSubtitle": {
     "description": "Finance/settings UX + workspace language (#486)"
   },
+  "paymentPaypalHelper": "Su enlace paypal.me o su nombre de PayPal, sin espacios.",
   "paymentPaypalSpace": "Un usuario de PayPal no lleva espacios.",
   "paymentProviderMollie": "Mollie — iDEAL, Bancontact…",
   "paymentProviderStripe": "Tarjeta (Stripe)",
   "paymentProviderWero": "Wero (con Mollie)",
+  "paymentQrIbanHelper": "El IBAN de su factura QR: su número de banco está entre 30000 y 31999.",
   "paymentQrIbanLabel": "QR-IBAN (factura QR suiza)",
   "@paymentQrIbanLabel": {
     "description": "#2360: paymentQrIbanLabel"
@@ -16132,6 +16180,8 @@
   "@paymentTransitNumberLabel": {
     "description": "#711 - globalization"
   },
+  "paymentWeroHelper": "El número de teléfono vinculado a su Wero.",
+  "paymentWiseHelper": "Su @Wisetag o un enlace wise.com/pay.",
   "paymentsPendingTag": "pendiente de validación",
   "@paymentsPendingTag": {
     "description": "Report suite: agreement/payments/workspace docs (#494)"
@@ -18567,6 +18617,10 @@
   "refusalSessionRequestReused": "Esta solicitud ya se envió para otra cosa. Empiece de nuevo.",
   "@refusalSessionRequestReused": {
     "description": "#3632 a session booking refused"
+  },
+  "refusalSessionRoomPlaceBooked": "El espacio de la sala está reservado a esa hora.",
+  "@refusalSessionRoomPlaceBooked": {
+    "description": "#4690 DKO15: a class refused because the room's place (or a place above or below it) is booked then"
   },
   "refusalSessionRoomRequired": "Una sesión presencial necesita su sala.",
   "refusalSessionRoomTaken": "La sala ya está ocupada a esa hora.",
@@ -21454,6 +21508,18 @@
   "sessionRoomKindHint": "Se compara con el tipo que pide un servicio; vacío para cualquiera.",
   "sessionRoomNameTaken": "Otra sala en uso ya tiene este nombre.",
   "sessionRoomNew": "Nueva sala",
+  "sessionRoomPlace": "Esta sala es un espacio",
+  "@sessionRoomPlace": {
+    "description": "#4690 the room sheet: the seat, desk, office or level of the floor plan this class room is"
+  },
+  "sessionRoomPlaceNone": "No es un espacio del plano",
+  "@sessionRoomPlaceNone": {
+    "description": "#4690 the room sheet: the choice for a room that is no place of the floor plan"
+  },
+  "sessionRoomPlaceNotice": "Las clases de esta sala y las reservas de este espacio, o de un espacio por encima o por debajo, nunca se solapan.",
+  "@sessionRoomPlaceNotice": {
+    "description": "#4690 the room sheet, under a chosen place: the shared-room guard in words"
+  },
   "sessionRoomsEmpty": "Aún no hay salas.",
   "sessionRoomsSubtitle": "Las salas donde se imparten las sesiones, con su tipo y el número de personas que admiten.",
   "sessionRoomsTitle": "Salas de sesiones",
@@ -21562,6 +21628,18 @@
   "sessionTimetableRoom": "Sala",
   "sessionTimetableSaved": "{count, plural, =0{Guardado: ninguna sesión en las próximas semanas.} one{Guardado: 1 sesión para las próximas semanas.} other{Guardado: {count} sesiones para las próximas semanas.}}",
   "sessionTimetableService": "Clase",
+  "sessionTimetableSkipped": "{count, plural, one{No se creó 1 clase: el espacio de su sala está reservado el {dates}.} other{No se crearon {count} clases: el espacio de su sala está reservado los días {dates}.}}",
+  "@sessionTimetableSkipped": {
+    "description": "#4690 the timetable: classes the run did not make because their room's place is booked then (a skip is never silent)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "dates": {
+        "type": "String"
+      }
+    }
+  },
   "sessionTimetableStarts": "Empieza a las {time}",
   "sessionTimetableSubtitle": "Las clases de la semana y las sesiones que crean para las próximas semanas.",
   "sessionTimetableTitle": "Horario",
@@ -26828,6 +26906,7 @@
     "description": "#2362 sales tax: taxRefInvalidState"
   },
   "taxRefInvalidTimeZone": "No es una zona horaria IANA que la aplicación conozca, como Europe/Paris",
+  "taxRefInvalidWallets": "Solo lydia y wero, separados por comas",
   "taxRefInvoiceOption": "Opción por la fecha de factura",
   "@taxRefInvoiceOption": {
     "description": "#2479 tax reference: Switch: the seller may opt for the invoice date."
@@ -26962,6 +27041,7 @@
   "@taxRefValidUntil": {
     "description": "#2477 tax reference: Word before the day a version ends."
   },
+  "taxRefWallets": "Monederos móviles (lydia, wero), separados por comas",
   "taxRefWithdraw": "Retirar",
   "@taxRefWithdraw": {
     "description": "#2565 tax reference: taxRefWithdraw"
@@ -28974,6 +29054,7 @@
     "description": "Net taxable base column"
   },
   "vatDeclNetAmount": "Base imponible {amount}",
+  "vatDeclOpenVatSettings": "Abrir los ajustes de IVA",
   "vatDeclOwnerFiles": "Las declaraciones las prepara y presenta el propietario; usted puede leerlas y exportar sus archivos.",
   "vatDeclPayable": "IVA a ingresar",
   "@vatDeclPayable": {

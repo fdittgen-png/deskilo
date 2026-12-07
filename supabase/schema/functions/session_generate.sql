@@ -29,6 +29,7 @@ declare
   v_affected uuid[] := array[]::uuid[];
   v_detail text;
   v_start date;
+  v_skipped jsonb := '[]'::jsonb;
 begin
   perform pg_advisory_xact_lock(hashtextextended('session_entry:' || p_entry_id::text, 0));
   select * into e from public.session_timetable_entries t where t.id = p_entry_id;
@@ -79,11 +80,6 @@ begin
         else
           v_practitioner := coalesce(x.practitioner_id, e.practitioner_id);
           v_room := coalesce(x.room_id, e.room_id);
-          -- whatever wrote the entry or its exception, a room shared with the places waits for the shared-room guard
-          if exists (select 1 from public.session_rooms r where r.id = v_room and r.seat_id is not null) then
-            raise exception 'a room shared with the places waits for the shared-room guard' using errcode = 'DKO01',
-                  detail = 'shared_room_pending', hint = v_on::text;
-          end if;
           select * into w from public.session_wall_instant(v_on, v_at, v_zone, e.dst_policy);
           begin
             if s.id is null then
@@ -118,7 +114,10 @@ begin
                 end if;
               end if;
             end if;
-          exception when sqlstate 'DKO02' then
+          exception when sqlstate 'DKO15' then
+            -- #4690 a booking holds the room's place then: the occurrence is skipped and reported, never double-booked
+            v_skipped := v_skipped || jsonb_build_object('date', v_on, 'reason', 'room_place_booked');
+          when sqlstate 'DKO02' then
             get stacked diagnostics v_detail = pg_exception_detail;
             raise exception '% is already taken on %', case v_detail when 'room_taken' then 'the room' else 'the practitioner' end,
                   v_on using errcode = 'DKO02', detail = v_detail, hint = v_on::text;
@@ -144,6 +143,6 @@ begin
   end loop;
 
   return jsonb_build_object('made', v_made, 'changed', v_changed, 'cancelled', v_cancelled,
-                            'affected', to_jsonb(v_affected));
+                            'affected', to_jsonb(v_affected), 'skipped', v_skipped);
 end;
 $function$

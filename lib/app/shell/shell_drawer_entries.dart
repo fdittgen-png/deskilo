@@ -268,6 +268,13 @@ class DrawerEntries {
         DrawerEntry('drawer-accounting-export', Icons.file_download_outlined,
             l10n.invoiceAccountingExport, () => go('/invoice-register'),
             route: '/invoice-register'),
+      // #4645 — the chart of accounts: who reads the books (0338).
+      if (features.contains(WorkspaceFeature.moneyTab) &&
+          features.contains(WorkspaceFeature.accountingBook) &&
+          (billing || may(WorkspacePermission.viewFinances)))
+        DrawerEntry('drawer-book-chart', Icons.account_tree_outlined,
+            l10n.bookChartPageTitle, () => go(Routes.bookChart),
+            route: Routes.bookChart),
       if (features.contains(WorkspaceFeature.vatManagement) && billing)
         DrawerEntry('drawer-vat', Icons.percent_outlined, l10n.vatTitle,
             () => go('/vat'),
