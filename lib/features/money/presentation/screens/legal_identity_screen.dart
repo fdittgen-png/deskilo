@@ -389,6 +389,114 @@ class _LegalIdentityScreenState extends ConsumerState<LegalIdentityScreen> {
     ];
   }
 
+  /// #4644 -- the page's sections, each name beside its card at the desk; Save in the page's action bar.
+  List<PageSection> _sections(BuildContext context, String countryCode, Set<WorkspaceFeature> features) {
+    final l10n = context.l10n;
+    final vat = _vatFields(l10n);
+    final country = _countryFields();
+    return [
+        PageSection(
+          id: 'status',
+          title: l10n.legalSectionStatus,
+          padded: true,
+          children: [
+            LegalRegimeField(
+              key: const ValueKey('legal-identity-regime-field'),
+              value: _regime,
+              onChanged: (value) => setState(() => _regime = value),
+            ),
+            // #919 -- an association that charges no VAT is out of its scope, not exempt within it: an exempt
+            // e-invoice asks for a seller VAT number a non-profit does not have (BR-E-02).
+            if (InvoiceLegal.isAssociationKind(_sellerKind) && _regime == VatRegime.exempt)
+              InlineBanner(
+                key: const ValueKey('legal-identity-association-regime'),
+                icon: Icons.info_outline,
+                text: l10n.legalIdentityAssociationRegime,
+              ),
+            const FormGap(),
+            ..._identifierFields(l10n),
+          ],
+        ),
+        if (vat.isNotEmpty)
+          PageSection(id: 'vat', title: l10n.legalSectionVat, padded: true, children: vat),
+        PageSection(
+          id: 'address',
+          title: l10n.legalSectionAddress,
+          padded: true,
+          children: [LegalAddressFields(street: _street, postalCode: _postalCode, city: _city)],
+        ),
+        PageSection(
+          id: 'mentions',
+          title: l10n.legalSectionMentions,
+          padded: true,
+          children: [
+            LegalPartyFields(
+              sellerKind: _sellerKind,
+              customerCapacity: _customerCapacity,
+              capacityName: (wire) => customerCapacityName(l10n, wire),
+              onSellerKind: (kind) => setState(() => _sellerKind = kind),
+              onCustomerCapacity: (wire) => setState(() => _customerCapacity = wire),
+            ),
+            LegalMentionFields(controllers: _mentions, sellerKind: _sellerKind),
+          ],
+        ),
+        PageSection(
+          id: 'einvoice',
+          title: l10n.legalSectionEinvoice,
+          padded: true,
+          children: [
+            // Who receives the file: the other half of the same question.
+            ListTile(
+              key: const ValueKey('legal-identity-platform'),
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.cloud_upload_outlined),
+              title: HelpDotTitle(
+                l10n.einvoiceConfigTitle,
+                l10n.helpTopicEinvoice,
+                anchor: HelpAnchor.einvoiceOverview,
+              ),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => context.push(Routes.einvoiceConfig),
+            ),
+            if (features.contains(WorkspaceFeature.invoicing))
+              KeyedSubtree(
+                key: _einvoiceAt,
+                child: EInvoiceIdentityFields(
+                  key: const ValueKey('legal-identity-einvoice'),
+                  form: _einvoice,
+                  country: countryCode,
+                ),
+              ),
+          ],
+        ),
+        // #869 -- where the sheet is addressed: it applies whether or not the space writes its own template.
+        if (features.contains(WorkspaceFeature.invoiceAddressWindow))
+          PageSection(
+            id: 'window',
+            title: l10n.legalSectionWindow,
+            padded: true,
+            children: [
+              StoredAddressWindowField(
+                key: const ValueKey('legal-identity-address-window-field'),
+                choice: _window,
+                countryCode: countryCode,
+                onChanged: (window) => setState(() => _window = (window: window)),
+              ),
+            ],
+          ),
+        if (country.isNotEmpty)
+          PageSection(id: 'country', title: l10n.legalSectionCountry, padded: true, children: country),
+        // #1869 -- who keeps the official books, per issuer.
+        if (features.contains(WorkspaceFeature.accountingBook))
+          PageSection(
+            id: 'accounting',
+            title: l10n.purchaseBillSectionAccounting,
+            padded: true,
+            children: const [BookProfileSection()],
+          ),
+    ];
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -420,11 +528,8 @@ class _LegalIdentityScreenState extends ConsumerState<LegalIdentityScreen> {
       appBar: pageBar(context,
         title: l10n.legalIdentityTitle,
       ),
-      // #4644 -- the page's sections, each name beside its card at the desk; Save in the page's action bar
       body: Builder(builder: (context) {
         final features = ref.watch(enabledFeaturesSyncProvider);
-        final vat = _vatFields(l10n);
-        final country = _countryFields();
         return SectionedPage(
           id: 'legal-identity',
           header: [
@@ -436,107 +541,7 @@ class _LegalIdentityScreenState extends ConsumerState<LegalIdentityScreen> {
             ),
             const FormGap.large(),
           ],
-          sections: [
-            PageSection(
-              id: 'status',
-              title: l10n.legalSectionStatus,
-              padded: true,
-              children: [
-                LegalRegimeField(
-                  key: const ValueKey('legal-identity-regime-field'),
-                  value: _regime,
-                  onChanged: (value) => setState(() => _regime = value),
-                ),
-                // #919 -- an association that charges no VAT is out of its scope, not exempt within it: an exempt
-                // e-invoice asks for a seller VAT number a non-profit does not have (BR-E-02).
-                if (InvoiceLegal.isAssociationKind(_sellerKind) && _regime == VatRegime.exempt)
-                  InlineBanner(
-                    key: const ValueKey('legal-identity-association-regime'),
-                    icon: Icons.info_outline,
-                    text: l10n.legalIdentityAssociationRegime,
-                  ),
-                const FormGap(),
-                ..._identifierFields(l10n),
-              ],
-            ),
-            if (vat.isNotEmpty)
-              PageSection(id: 'vat', title: l10n.legalSectionVat, padded: true, children: vat),
-            PageSection(
-              id: 'address',
-              title: l10n.legalSectionAddress,
-              padded: true,
-              children: [LegalAddressFields(street: _street, postalCode: _postalCode, city: _city)],
-            ),
-            PageSection(
-              id: 'mentions',
-              title: l10n.legalSectionMentions,
-              padded: true,
-              children: [
-                LegalPartyFields(
-                  sellerKind: _sellerKind,
-                  customerCapacity: _customerCapacity,
-                  capacityName: (wire) => customerCapacityName(l10n, wire),
-                  onSellerKind: (kind) => setState(() => _sellerKind = kind),
-                  onCustomerCapacity: (wire) => setState(() => _customerCapacity = wire),
-                ),
-                LegalMentionFields(controllers: _mentions, sellerKind: _sellerKind),
-              ],
-            ),
-            PageSection(
-              id: 'einvoice',
-              title: l10n.legalSectionEinvoice,
-              padded: true,
-              children: [
-                // Who receives the file: the other half of the same question.
-                ListTile(
-                  key: const ValueKey('legal-identity-platform'),
-                  contentPadding: EdgeInsets.zero,
-                  leading: const Icon(Icons.cloud_upload_outlined),
-                  title: HelpDotTitle(
-                    l10n.einvoiceConfigTitle,
-                    l10n.helpTopicEinvoice,
-                    anchor: HelpAnchor.einvoiceOverview,
-                  ),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () => context.push(Routes.einvoiceConfig),
-                ),
-                if (features.contains(WorkspaceFeature.invoicing))
-                  KeyedSubtree(
-                    key: _einvoiceAt,
-                    child: EInvoiceIdentityFields(
-                      key: const ValueKey('legal-identity-einvoice'),
-                      form: _einvoice,
-                      country: workspace.countryCode,
-                    ),
-                  ),
-              ],
-            ),
-            // #869 -- where the sheet is addressed: it applies whether or not the space writes its own template.
-            if (features.contains(WorkspaceFeature.invoiceAddressWindow))
-              PageSection(
-                id: 'window',
-                title: l10n.legalSectionWindow,
-                padded: true,
-                children: [
-                  StoredAddressWindowField(
-                    key: const ValueKey('legal-identity-address-window-field'),
-                    choice: _window,
-                    countryCode: workspace.countryCode,
-                    onChanged: (window) => setState(() => _window = (window: window)),
-                  ),
-                ],
-              ),
-            if (country.isNotEmpty)
-              PageSection(id: 'country', title: l10n.legalSectionCountry, padded: true, children: country),
-            // #1869 -- who keeps the official books, per issuer.
-            if (features.contains(WorkspaceFeature.accountingBook))
-              PageSection(
-                id: 'accounting',
-                title: l10n.legalSectionAccounting,
-                padded: true,
-                children: const [BookProfileSection()],
-              ),
-          ],
+          sections: _sections(context, workspace.countryCode, features),
           actions: [
             ListenableBuilder(
               listenable: _changes,

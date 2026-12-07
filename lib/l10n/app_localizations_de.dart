@@ -22504,9 +22504,6 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieser Space verlangt Mehrwertsteuer, es gilt aber kein Standardsatz: Es kann keine Rechnung ausgestellt werden, bis Sie einen anlegen. Sätze bearbeiten Sie bei eingeschalteter „USt-Verwaltung“.';
 
   @override
-  String get legalSectionAccounting => 'Buchhaltung';
-
-  @override
   String get legalSectionAddress => 'Anschrift';
 
   @override
@@ -26651,6 +26648,16 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get noPlacesSetupServicesHint =>
       'Was Sie Ihren Kundinnen und Kunden anbieten: jede Leistung, ihre Dauer und ihr Preis.';
+
+  @override
+  String get notFoundBody =>
+      'Unter dieser Adresse gibt es keine Seite. Der Link ist vielleicht falsch geschrieben, oder die Seite wurde verschoben.';
+
+  @override
+  String get notFoundHome => 'Zum Anfang';
+
+  @override
+  String get notFoundTitle => 'Seite nicht gefunden';
 
   @override
   String get noteRefAlert => 'Hinweis';
@@ -35650,6 +35657,18 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sessionBookingCancelledLate => 'Verspätet storniert.';
 
   @override
+  String get sessionBookingColumnClass => 'Kurs';
+
+  @override
+  String get sessionBookingColumnDay => 'Tag';
+
+  @override
+  String get sessionBookingColumnPlaces => 'Plätze';
+
+  @override
+  String get sessionBookingColumnTime => 'Uhrzeit';
+
+  @override
   String get sessionBookingFailed =>
       'Das hat nicht geklappt. Versuchen Sie es erneut.';
 
@@ -36261,6 +36280,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String sessionRosterCheckedIn(String person) {
     return '$person ist eingecheckt.';
   }
+
+  @override
+  String get sessionRosterChooseOne =>
+      'Wählen Sie einen Termin in der Liste, um zu sehen, wer gebucht hat und wer gekommen ist.';
 
   @override
   String get sessionRosterClosedNote =>

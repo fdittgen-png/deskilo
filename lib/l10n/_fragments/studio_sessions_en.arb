@@ -988,5 +988,21 @@
   "sessionPlannerDayEmpty": "No class this day.",
   "@sessionPlannerDayEmpty": {
     "description": "#3636 the planner on a phone: a day without classes"
+  },
+  "sessionBookingColumnDay": "Day",
+  "@sessionBookingColumnDay": {
+    "description": "#4689 the classes table at the desk: the column of the day"
+  },
+  "sessionBookingColumnTime": "Time",
+  "@sessionBookingColumnTime": {
+    "description": "#4689 the classes table at the desk: the column of the start and end time"
+  },
+  "sessionBookingColumnClass": "Class",
+  "@sessionBookingColumnClass": {
+    "description": "#4689 the classes table at the desk: the column of the class"
+  },
+  "sessionBookingColumnPlaces": "Places",
+  "@sessionBookingColumnPlaces": {
+    "description": "#4689 the classes table at the desk: the column of the places left or where the person stands"
   }
 }

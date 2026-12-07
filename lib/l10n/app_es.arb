@@ -13657,7 +13657,6 @@
   "legalIdentityTitle": "Identidad legal y facturación electrónica",
   "legalIdentityVatId": "Número de IVA",
   "legalIdentityVatWarning": "Este espacio cobra IVA pero no hay ningún tipo por defecto vigente: no se puede emitir ninguna factura hasta que añada uno. Los tipos se editan con «Gestión del IVA» activada.",
-  "legalSectionAccounting": "Contabilidad",
   "legalSectionAddress": "Dirección",
   "legalSectionCountry": "Normas de su país",
   "legalSectionEinvoice": "Factura electrónica",
@@ -15382,6 +15381,18 @@
   "noPlacesSetupPricingHint": "Lo que cuesta su oferta: precios y tarifas.",
   "noPlacesSetupQuestionSeveralSites": "Varias sedes o direcciones",
   "noPlacesSetupServicesHint": "Lo que ofrece a sus clientes: cada servicio, su duración y su precio.",
+  "notFoundBody": "No hay ninguna página en esta dirección. Puede que el enlace esté mal escrito o que la página se haya movido.",
+  "@notFoundBody": {
+    "description": "#4695 says there is no page at the address shown under it"
+  },
+  "notFoundHome": "Ir al inicio",
+  "@notFoundHome": {
+    "description": "#4695 the button that leads from an unknown address to where the app opens"
+  },
+  "notFoundTitle": "Página no encontrada",
+  "@notFoundTitle": {
+    "description": "#4695 the title of the page an unknown address leads to"
+  },
   "noteRefAlert": "Aviso",
   "noteRefFilterCount": "{shown} de {total}",
   "noteRefFilterEmpty": "Sin resultados.",
@@ -21136,6 +21147,22 @@
   "@sessionBookingCancelledLate": {
     "description": "#3632 the booking page"
   },
+  "sessionBookingColumnClass": "Clase",
+  "@sessionBookingColumnClass": {
+    "description": "#4689 the classes table at the desk: the column of the class"
+  },
+  "sessionBookingColumnDay": "Día",
+  "@sessionBookingColumnDay": {
+    "description": "#4689 the classes table at the desk: the column of the day"
+  },
+  "sessionBookingColumnPlaces": "Plazas",
+  "@sessionBookingColumnPlaces": {
+    "description": "#4689 the classes table at the desk: the column of the places left or where the person stands"
+  },
+  "sessionBookingColumnTime": "Hora",
+  "@sessionBookingColumnTime": {
+    "description": "#4689 the classes table at the desk: the column of the start and end time"
+  },
   "sessionBookingFailed": "No ha funcionado. Inténtelo de nuevo.",
   "@sessionBookingFailed": {
     "description": "#3632 the booking page"
@@ -21433,6 +21460,7 @@
   "sessionRosterCameAt": "Presente a las {time}",
   "sessionRosterCheckIn": "Registrar llegada",
   "sessionRosterCheckedIn": "{person} está registrado/a.",
+  "sessionRosterChooseOne": "Elija una sesión de la lista para ver quién ha reservado y quién ha venido.",
   "sessionRosterClosedNote": "La asistencia de esta sesión está cerrada: ya no se puede registrar ni marcar a nadie.",
   "sessionRosterCounts": "{attended, plural, one{{attended} presente} other{{attended} presentes}} · {booked, plural, one{{booked} reservada} other{{booked} reservadas}} de {capacity, plural, one{{capacity} plaza} other{{capacity} plazas}}",
   "sessionRosterDidNotCome": "No vino",

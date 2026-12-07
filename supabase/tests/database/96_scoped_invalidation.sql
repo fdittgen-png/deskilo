@@ -95,6 +95,10 @@ delete from public.identity_authority;
 insert into public.identity_authority (kind, issuer) values ('native', 'https://auth.deskilo.test/auth/v1');
 insert into public.mcp_clients (client_id, name) values ('claude-1631', 'First assistant'), ('other-1631', 'Second assistant')
   on conflict (client_id) do update set status = 'active';
+-- An installation may already have database administrators of its own (the dev project keeps a real one): they
+-- step aside inside this rolled-back transaction, so "the last one" and "without one" count only this file's own.
+update public.database_administrators set status = 'revoked', revoked_at = now()
+ where installation_id = public.installation_id() and status = 'active';
 update public.mcp_runtime set enabled = true;
 update public.mcp_limits set calls_per_minute = 1000, mutations_per_minute = 100;
 

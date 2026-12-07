@@ -35317,12 +35317,6 @@ abstract class AppLocalizations {
   /// #4644 a section of the legal identity page
   ///
   /// In en, this message translates to:
-  /// **'Accounting'**
-  String get legalSectionAccounting;
-
-  /// #4644 a section of the legal identity page
-  ///
-  /// In en, this message translates to:
   /// **'Address'**
   String get legalSectionAddress;
 
@@ -42015,6 +42009,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'What you offer your customers: each service, how long it takes and what it costs.'**
   String get noPlacesSetupServicesHint;
+
+  /// #4695 says there is no page at the address shown under it
+  ///
+  /// In en, this message translates to:
+  /// **'There is no page at this address. The link may be mistyped, or the page has moved.'**
+  String get notFoundBody;
+
+  /// #4695 the button that leads from an unknown address to where the app opens
+  ///
+  /// In en, this message translates to:
+  /// **'Go to the start'**
+  String get notFoundHome;
+
+  /// #4695 the title of the page an unknown address leads to
+  ///
+  /// In en, this message translates to:
+  /// **'Page not found'**
+  String get notFoundTitle;
 
   /// #842 - attach-menu entry: reference an alert
   ///
@@ -56386,6 +56398,30 @@ abstract class AppLocalizations {
   /// **'Cancelled late.'**
   String get sessionBookingCancelledLate;
 
+  /// #4689 the classes table at the desk: the column of the class
+  ///
+  /// In en, this message translates to:
+  /// **'Class'**
+  String get sessionBookingColumnClass;
+
+  /// #4689 the classes table at the desk: the column of the day
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get sessionBookingColumnDay;
+
+  /// #4689 the classes table at the desk: the column of the places left or where the person stands
+  ///
+  /// In en, this message translates to:
+  /// **'Places'**
+  String get sessionBookingColumnPlaces;
+
+  /// #4689 the classes table at the desk: the column of the start and end time
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get sessionBookingColumnTime;
+
   /// #3632 the booking page
   ///
   /// In en, this message translates to:
@@ -57212,6 +57248,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{person} is checked in.'**
   String sessionRosterCheckedIn(String person);
+
+  /// #4691 at the desk, beside the day list before a session is chosen
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a session in the list to see who is booked and who came.'**
+  String get sessionRosterChooseOne;
 
   /// #3635 the roster: the attendance of the session is closed
   ///

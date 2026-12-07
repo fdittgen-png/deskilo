@@ -338,8 +338,8 @@ const List<RouteRule> routeRules = [
   RouteRule('/sessions/practitioners', RouteClass.workspace, namesRole: true, place: 'drawer-session-practitioners', measure: PageMeasure.form), // #3630
   RouteRule('/sessions/timetable', RouteClass.workspace, namesRole: true, place: 'drawer-session-timetable', measure: PageMeasure.form), // #3631
   RouteRule('/sessions/products', RouteClass.workspace, namesRole: true, place: 'drawer-session-products', measure: PageMeasure.form), // #3633
-  RouteRule('/sessions/book', RouteClass.workspace, place: 'drawer-nav-classes', measure: PageMeasure.form), // #3632
-  RouteRule('/sessions/roster', RouteClass.workspace, namesRole: true, place: 'drawer-session-roster', measure: PageMeasure.form), // #3635
+  RouteRule('/sessions/book', RouteClass.workspace, place: 'drawer-nav-classes', measure: PageMeasure.work), // #3632; #4689 the classes as a table at the desk
+  RouteRule('/sessions/roster', RouteClass.workspace, namesRole: true, place: 'drawer-session-roster', measure: PageMeasure.work), // #3635; #4691 the day's list beside a session's people at the desk
   RouteRule('/sessions/roster/:sessionId', RouteClass.workspace, namesRole: true, place: 'drawer-session-roster', measure: PageMeasure.form), // #3635
   RouteRule('/sessions/held', RouteClass.workspace, place: 'drawer-reserve', measure: PageMeasure.form), // #3633
   RouteRule('/money/payment-term-profiles', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.form), // #4522
@@ -415,9 +415,10 @@ RouteRule? matchRoute(String path) {
   return null;
 }
 
-/// The chrome [path] (no query) is shown in; an unknown path is public.
+/// The chrome [path] (no query) is shown in. An unknown path is the desk's (#4695): only a signed-in person stays on
+/// one, and the not-found page then keeps the business's menu beside it.
 RouteChrome chromeOf(String path) =>
-    matchRoute(path)?.chrome ?? RouteChrome.public;
+    matchRoute(path)?.chrome ?? RouteChrome.desk;
 
 /// #3603 — the place [path] (no query) declares, or null.
 String? placeOf(String path) => matchRoute(path)?.place;

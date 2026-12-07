@@ -11,11 +11,11 @@ import '../../../../core/failure/app_failure.dart';
 import '../../../../core/jurisdiction/installed_postal_layouts.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/parties/customer_capacity.dart';
-import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/address_region_field.dart';
 import '../../../../core/ui/country_field.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/kit/field_pair.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/billing_customer_commands.dart';
 import '../../domain/billing_customer.dart';
@@ -167,9 +167,9 @@ class _BillingCustomerForm {
       autofillHints: const [AutofillHints.organizationName],
     ),
     const FormGap.small(),
-    _FieldPair(
+    FieldPair(
       labels: (l10n.billingCustomerCourtesy, l10n.personalInfoFirstName),
-      shares: (1, 2),
+      secondFlex: 2,
       first: AppTextField(
         key: const ValueKey('billing-customer-courtesy'),
         controller: fields['courtesy'],
@@ -199,9 +199,10 @@ class _BillingCustomerForm {
       autofillHints: const [AutofillHints.fullStreetAddress],
     ),
     const FormGap.small(),
-    _FieldPair(
+    FieldPair(
       labels: (l10n.personalInfoPostalCode, l10n.billingCustomerCity),
-      shares: (2, 3),
+      firstFlex: 2,
+      secondFlex: 3,
       first: AppTextField(
         key: const ValueKey('billing-customer-postal-code'),
         controller: fields['postalCode'],
@@ -245,7 +246,7 @@ class _BillingCustomerForm {
   ];
 
   List<Widget> _tax(AppLocalizations l10n) => [
-    _FieldPair(
+    FieldPair(
       labels: (l10n.billingCustomerVatId, l10n.billingCustomerLegalId),
       first: AppTextField(
         controller: fields['vat'],
@@ -261,7 +262,7 @@ class _BillingCustomerForm {
   ];
 
   List<Widget> _contact(AppLocalizations l10n) => [
-    _FieldPair(
+    FieldPair(
       labels: (l10n.billingCustomerEmail, l10n.billingCustomerPhone),
       first: AppTextField(
         controller: fields['email'],
@@ -315,51 +316,6 @@ class _BillingCustomerForm {
   }
 }
 
-/// Two short fields of the editor side by side, sharing the row by [shares], where each holds its label whole;
-/// one under the other where a label would be cut.
-class _FieldPair extends StatelessWidget {
-  const _FieldPair({required this.labels, required this.first, required this.second, this.shares = (1, 1)});
-
-  final (String, String) labels;
-  final (int, int) shares;
-  final Widget first;
-  final Widget second;
-
-  // content-fit: the room a field's own padding takes from its label, on both sides
-  static const double _labelInset = 2 * AppSpacing.md;
-
-  /// Whether [label] is whole on one line in a field [width] wide, at the reader's text size.
-  bool _whole(BuildContext context, String label, double width) {
-    final painter = TextPainter(
-      text: TextSpan(text: label, style: Theme.of(context).textTheme.bodyLarge),
-      textDirection: Directionality.of(context),
-      textScaler: MediaQuery.textScalerOf(context),
-      maxLines: 1,
-    )..layout();
-    final whole = painter.width <= width - _labelInset;
-    painter.dispose();
-    return whole;
-  }
-
-  @override
-  Widget build(BuildContext context) => LayoutBuilder(
-    builder: (context, box) {
-      final part = (box.maxWidth - AppSpacing.md) / (shares.$1 + shares.$2);
-      final beside = _whole(context, labels.$1, part * shares.$1) && _whole(context, labels.$2, part * shares.$2);
-      if (!beside) {
-        return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [first, const FormGap.small(), second]);
-      }
-      return Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: AppSpacing.md,
-        children: [
-          Expanded(flex: shares.$1, child: first),
-          Expanded(flex: shares.$2, child: second),
-        ],
-      );
-    },
-  );
-}
 
 String _problemText(AppLocalizations l10n, BillingPartyProblem problem) =>
     switch (problem) {

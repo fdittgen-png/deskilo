@@ -29411,10 +29411,6 @@
   "@legalIdentityVatWarning": {
     "description": "Warning shown for the VAT-registered regime"
   },
-  "legalSectionAccounting": "Accounting",
-  "@legalSectionAccounting": {
-    "description": "#4644 a section of the legal identity page"
-  },
   "legalSectionAddress": "Address",
   "@legalSectionAddress": {
     "description": "#4644 a section of the legal identity page"
@@ -34790,6 +34786,18 @@
   "noPlacesSetupServicesHint": "What you offer your customers: each service, how long it takes and what it costs.",
   "@noPlacesSetupServicesHint": {
     "description": "#3547 setupStepHint: the label for case 'services' of a business without bookable places."
+  },
+  "notFoundBody": "There is no page at this address. The link may be mistyped, or the page has moved.",
+  "@notFoundBody": {
+    "description": "#4695 says there is no page at the address shown under it"
+  },
+  "notFoundHome": "Go to the start",
+  "@notFoundHome": {
+    "description": "#4695 the button that leads from an unknown address to where the app opens"
+  },
+  "notFoundTitle": "Page not found",
+  "@notFoundTitle": {
+    "description": "#4695 the title of the page an unknown address leads to"
   },
   "noteRefAlert": "Alert",
   "@noteRefAlert": {
@@ -46012,6 +46020,22 @@
   "@sessionBookingCancelledLate": {
     "description": "#3632 the booking page"
   },
+  "sessionBookingColumnClass": "Class",
+  "@sessionBookingColumnClass": {
+    "description": "#4689 the classes table at the desk: the column of the class"
+  },
+  "sessionBookingColumnDay": "Day",
+  "@sessionBookingColumnDay": {
+    "description": "#4689 the classes table at the desk: the column of the day"
+  },
+  "sessionBookingColumnPlaces": "Places",
+  "@sessionBookingColumnPlaces": {
+    "description": "#4689 the classes table at the desk: the column of the places left or where the person stands"
+  },
+  "sessionBookingColumnTime": "Time",
+  "@sessionBookingColumnTime": {
+    "description": "#4689 the classes table at the desk: the column of the start and end time"
+  },
   "sessionBookingFailed": "That did not work. Try again.",
   "@sessionBookingFailed": {
     "description": "#3632 the booking page"
@@ -46809,6 +46833,10 @@
         "type": "String"
       }
     }
+  },
+  "sessionRosterChooseOne": "Choose a session in the list to see who is booked and who came.",
+  "@sessionRosterChooseOne": {
+    "description": "#4691 at the desk, beside the day list before a session is chosen"
   },
   "sessionRosterClosedNote": "Attendance is closed for this session: nobody can be checked in or marked any more.",
   "@sessionRosterClosedNote": {

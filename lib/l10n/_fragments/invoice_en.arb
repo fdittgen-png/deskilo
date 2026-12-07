@@ -2677,9 +2677,5 @@
   "legalSectionCountry": "Your country's rules",
   "@legalSectionCountry": {
     "description": "#4644 a section of the legal identity page"
-  },
-  "legalSectionAccounting": "Accounting",
-  "@legalSectionAccounting": {
-    "description": "#4644 a section of the legal identity page"
   }
 }

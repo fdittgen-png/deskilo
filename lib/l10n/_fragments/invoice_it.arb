@@ -1362,6 +1362,5 @@
   "legalSectionMentions": "Diciture in fattura",
   "legalSectionEinvoice": "Fatturazione elettronica",
   "legalSectionWindow": "Finestra della busta",
-  "legalSectionCountry": "Norme del suo paese",
-  "legalSectionAccounting": "Contabilità"
+  "legalSectionCountry": "Norme del suo paese"
 }

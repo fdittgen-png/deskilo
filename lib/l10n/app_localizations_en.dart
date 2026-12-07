@@ -22282,9 +22282,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'This space charges VAT but has no default rate in force: no invoice can be issued until you add one. Rates are edited with “VAT management” switched on.';
 
   @override
-  String get legalSectionAccounting => 'Accounting';
-
-  @override
   String get legalSectionAddress => 'Address';
 
   @override
@@ -26387,6 +26384,16 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get noPlacesSetupServicesHint =>
       'What you offer your customers: each service, how long it takes and what it costs.';
+
+  @override
+  String get notFoundBody =>
+      'There is no page at this address. The link may be mistyped, or the page has moved.';
+
+  @override
+  String get notFoundHome => 'Go to the start';
+
+  @override
+  String get notFoundTitle => 'Page not found';
 
   @override
   String get noteRefAlert => 'Alert';
@@ -35280,6 +35287,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionBookingCancelledLate => 'Cancelled late.';
 
   @override
+  String get sessionBookingColumnClass => 'Class';
+
+  @override
+  String get sessionBookingColumnDay => 'Day';
+
+  @override
+  String get sessionBookingColumnPlaces => 'Places';
+
+  @override
+  String get sessionBookingColumnTime => 'Time';
+
+  @override
   String get sessionBookingFailed => 'That did not work. Try again.';
 
   @override
@@ -35886,6 +35905,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String sessionRosterCheckedIn(String person) {
     return '$person is checked in.';
   }
+
+  @override
+  String get sessionRosterChooseOne =>
+      'Choose a session in the list to see who is booked and who came.';
 
   @override
   String get sessionRosterClosedNote =>

@@ -7,7 +7,7 @@ import '../../../../core/calendar/calendar_kind_labels.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/ui/app_sheet.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../workspace/domain/workspace_feature.dart';
@@ -22,9 +22,10 @@ import '../../providers/calendar_providers.dart';
 /// the data is: per kind, the RULE in a sentence and the concrete
 /// PEOPLE it currently names; then the access log, newest first.
 Future<void> showAccessSheet(BuildContext context, WidgetRef ref) =>
-    showAppSheet<void>(
-      context: context,
-      isScrollControlled: true,
+    // #4660 -- a task: a side panel at the desk, a sheet on a phone
+    showTask<void>(
+      context,
+      size: TaskSize.standard,
       builder: (_) => const _AccessSheet(),
     );
 

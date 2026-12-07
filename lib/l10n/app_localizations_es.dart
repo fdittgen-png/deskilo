@@ -22445,9 +22445,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'Este espacio cobra IVA pero no hay ningún tipo por defecto vigente: no se puede emitir ninguna factura hasta que añada uno. Los tipos se editan con «Gestión del IVA» activada.';
 
   @override
-  String get legalSectionAccounting => 'Contabilidad';
-
-  @override
   String get legalSectionAddress => 'Dirección';
 
   @override
@@ -26576,6 +26573,16 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get noPlacesSetupServicesHint =>
       'Lo que ofrece a sus clientes: cada servicio, su duración y su precio.';
+
+  @override
+  String get notFoundBody =>
+      'No hay ninguna página en esta dirección. Puede que el enlace esté mal escrito o que la página se haya movido.';
+
+  @override
+  String get notFoundHome => 'Ir al inicio';
+
+  @override
+  String get notFoundTitle => 'Página no encontrada';
 
   @override
   String get noteRefAlert => 'Aviso';
@@ -35549,6 +35556,18 @@ class AppLocalizationsEs extends AppLocalizations {
   String get sessionBookingCancelledLate => 'Cancelada tarde.';
 
   @override
+  String get sessionBookingColumnClass => 'Clase';
+
+  @override
+  String get sessionBookingColumnDay => 'Día';
+
+  @override
+  String get sessionBookingColumnPlaces => 'Plazas';
+
+  @override
+  String get sessionBookingColumnTime => 'Hora';
+
+  @override
   String get sessionBookingFailed => 'No ha funcionado. Inténtelo de nuevo.';
 
   @override
@@ -36155,6 +36174,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String sessionRosterCheckedIn(String person) {
     return '$person está registrado/a.';
   }
+
+  @override
+  String get sessionRosterChooseOne =>
+      'Elija una sesión de la lista para ver quién ha reservado y quién ha venido.';
 
   @override
   String get sessionRosterClosedNote =>
