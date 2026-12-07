@@ -23467,6 +23467,7 @@
   "spaceRentalPerHalfDay": "Pro Halbtag",
   "spaceRentalPricesHint": "Berechnet zur niedrigsten Summe dieser Preise für die gewählte Zeit.",
   "spaceRentalRentOut": "Vermieten",
+  "spaceRentalTaken": "Dieser Raum ist in einem Teil dieser Zeit schon gebucht.",
   "spaceRentalTaskTitle": "{place} vermieten",
   "spaceRunByAssociation": "Betrieben von einem Verein",
   "spaceRunByCompany": "Betrieben von einem Unternehmen",

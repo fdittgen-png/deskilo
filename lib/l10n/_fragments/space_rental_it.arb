@@ -11,5 +11,6 @@
   "spaceRentalDone": "Affittato a {customer}; il prezzo è addebitato sul suo conto.",
   "spaceRentalNoFee": "Questo spazio non ha una tariffa d’affitto per questa durata. Fissi prima le sue tariffe.",
   "spaceRentalCustomerGone": "Questo cliente è archiviato o non è più un cliente di fatturazione.",
-  "spaceRentalPricesHint": "Addebitato al totale più basso di queste tariffe per il tempo scelto."
+  "spaceRentalPricesHint": "Addebitato al totale più basso di queste tariffe per il tempo scelto.",
+  "spaceRentalTaken": "Questo spazio è già prenotato per parte di questo tempo."
 }

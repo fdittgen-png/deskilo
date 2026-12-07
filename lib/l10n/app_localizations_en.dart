@@ -40086,6 +40086,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get spaceRentalRentOut => 'Rent out';
 
   @override
+  String get spaceRentalTaken =>
+      'This place is already booked during part of this time.';
+
+  @override
   String spaceRentalTaskTitle(String place) {
     return 'Rent out $place';
   }

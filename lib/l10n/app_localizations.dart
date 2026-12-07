@@ -63785,6 +63785,12 @@ abstract class AppLocalizations {
   /// #4690 renting out a space
   ///
   /// In en, this message translates to:
+  /// **'This place is already booked during part of this time.'**
+  String get spaceRentalTaken;
+
+  /// #4690 renting out a space
+  ///
+  /// In en, this message translates to:
   /// **'Rent out {place}'**
   String spaceRentalTaskTitle(String place);
 

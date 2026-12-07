@@ -51937,6 +51937,10 @@
   "@spaceRentalRentOut": {
     "description": "#4690 renting out a space"
   },
+  "spaceRentalTaken": "This place is already booked during part of this time.",
+  "@spaceRentalTaken": {
+    "description": "#4690 renting out a space"
+  },
   "spaceRentalTaskTitle": "Rent out {place}",
   "@spaceRentalTaskTitle": {
     "description": "#4690 renting out a space",

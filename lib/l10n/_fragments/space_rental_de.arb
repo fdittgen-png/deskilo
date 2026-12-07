@@ -11,5 +11,6 @@
   "spaceRentalDone": "An {customer} vermietet; der Preis wird dem Kundenkonto belastet.",
   "spaceRentalNoFee": "Dieser Raum hat keinen Mietpreis für diese Dauer. Legen Sie zuerst seine Mietpreise fest.",
   "spaceRentalCustomerGone": "Dieser Kunde ist archiviert oder kein Rechnungskunde mehr.",
-  "spaceRentalPricesHint": "Berechnet zur niedrigsten Summe dieser Preise für die gewählte Zeit."
+  "spaceRentalPricesHint": "Berechnet zur niedrigsten Summe dieser Preise für die gewählte Zeit.",
+  "spaceRentalTaken": "Dieser Raum ist in einem Teil dieser Zeit schon gebucht."
 }

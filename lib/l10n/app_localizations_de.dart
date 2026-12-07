@@ -40515,6 +40515,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get spaceRentalRentOut => 'Vermieten';
 
   @override
+  String get spaceRentalTaken =>
+      'Dieser Raum ist in einem Teil dieser Zeit schon gebucht.';
+
+  @override
   String spaceRentalTaskTitle(String place) {
     return '$place vermieten';
   }

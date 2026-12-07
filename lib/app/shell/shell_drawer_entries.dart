@@ -414,6 +414,17 @@ class DrawerEntries {
           () => go('/billing'),
           route: '/billing',
         ),
+      // #4690 — the places' rental prices: who prices a rental.
+      if (may(WorkspacePermission.manageBilling) &&
+          features.contains(WorkspaceFeature.spaceRental) &&
+          features.contains(WorkspaceFeature.billingCustomers))
+        DrawerEntry(
+          'drawer-space-rental',
+          Icons.key_outlined,
+          l10n.spaceRentalFeesTitle,
+          () => go(Routes.spaceRental),
+          route: Routes.spaceRental,
+        ),
     ];
   }
 

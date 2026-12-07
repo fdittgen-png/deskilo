@@ -60,5 +60,9 @@
   "spaceRentalPricesHint": "Charged at the lowest total of these prices for the time chosen.",
   "@spaceRentalPricesHint": {
     "description": "#4690 renting out a space"
+  },
+  "spaceRentalTaken": "This place is already booked during part of this time.",
+  "@spaceRentalTaken": {
+    "description": "#4690 renting out a space"
   }
 }

@@ -190,6 +190,13 @@ enum MasterDataKind {
     Icons.account_balance_outlined,
     [WorkspaceFeature.bankImport],
   ),
+  // #4690 -- what renting out each office or level costs
+  spaceRentalFees(
+    MasterDataGroup.placesAndStock,
+    Routes.spaceRental,
+    Icons.key_outlined,
+    [WorkspaceFeature.placeBooking, WorkspaceFeature.spaceRental, WorkspaceFeature.billingCustomers],
+  ),
   // #4645 -- the accounts each site books to, and which account each entry books to
   chartOfAccounts(
     MasterDataGroup.organisation,
@@ -246,6 +253,7 @@ enum MasterDataKind {
     customers => l10n.billingCustomersTitle,
     bankAccounts => l10n.bankAccountsTitle,
     chartOfAccounts => l10n.bookChartPageTitle,
+    spaceRentalFees => l10n.spaceRentalFeesTitle,
     expenseCategories => l10n.expenseCategoriesTitle,
     paymentTermProfiles => l10n.paymentTermProfilesTitle,
     serviceCategories => l10n.serviceCategoriesTitle,
@@ -280,6 +288,7 @@ enum MasterDataKind {
     customers => l10n.masterDataCustomersDesc,
     bankAccounts => l10n.bankAccountsSubtitle,
     chartOfAccounts => l10n.masterDataBookChartDesc,
+    spaceRentalFees => l10n.masterDataSpaceRentalDesc,
     expenseCategories => l10n.masterDataExpenseCategoriesDesc,
     paymentTermProfiles => l10n.masterDataPaymentTermProfilesDesc,
     serviceCategories => l10n.masterDataServiceCategoriesDesc,

@@ -34,6 +34,7 @@ import 'booking_range_text.dart';
 import 'reference_open.dart';
 import 'space_act_sheet.dart';
 import 'space_price_line.dart';
+import 'space_rent_out.dart';
 import 'space_scan_sheet.dart';
 import 'space_sheet_booking.dart';
 import 'space_sheet_tiles.dart';
@@ -395,6 +396,14 @@ class _SpaceSheetState extends ConsumerState<_SpaceSheet> {
               initial: widget.initialWindow ?? _window,
             ),
           ).children(context),
+        // #4690 -- renting the office or the level out to a billing customer
+        if (wholeTarget != null)
+          SpaceRentOutButton(
+            officeId: widget.kind == SpaceKind.office ? office?.id : null,
+            levelId: widget.kind == SpaceKind.office ? null : level?.id,
+            title: title,
+            initial: widget.initialWindow ?? _window,
+          ),
         if (space.seats.isNotEmpty) ...[
           const SizedBox(height: AppSpacing.sm),
           for (final seat in space.seats)

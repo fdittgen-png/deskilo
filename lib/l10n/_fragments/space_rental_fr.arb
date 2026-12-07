@@ -11,5 +11,6 @@
   "spaceRentalDone": "Loué à {customer} ; le prix est porté sur son compte.",
   "spaceRentalNoFee": "Ce lieu n’a pas de tarif de location pour cette durée. Fixez d’abord ses tarifs.",
   "spaceRentalCustomerGone": "Ce client est archivé ou n’est plus un client facturé.",
-  "spaceRentalPricesHint": "Facturé au total le plus bas de ces tarifs pour la durée choisie."
+  "spaceRentalPricesHint": "Facturé au total le plus bas de ces tarifs pour la durée choisie.",
+  "spaceRentalTaken": "Ce lieu est déjà réservé pendant une partie de ce temps."
 }

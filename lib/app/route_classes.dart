@@ -241,6 +241,7 @@ const List<RouteRule> routeRules = [
   RouteRule('/nfc-config', RouteClass.workspace, place: 'drawer-nfc-config', measure: PageMeasure.work),
   RouteRule('/badge-kiosks', RouteClass.workspace, place: 'drawer-nfc-config', measure: PageMeasure.form),
   RouteRule('/payment-config', RouteClass.workspace, namesRole: true, place: 'drawer-payment-config', measure: PageMeasure.form),
+  RouteRule('/money/space-rental', RouteClass.workspace, namesRole: true, place: 'drawer-space-rental', measure: PageMeasure.work), // #4690
   RouteRule('/billing', RouteClass.workspace, namesRole: true, place: 'drawer-billing', measure: PageMeasure.work), // #3614: a settings form; #4644 sections beside their cards
   RouteRule(
     '/invoices',

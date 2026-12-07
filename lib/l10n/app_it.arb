@@ -23467,6 +23467,7 @@
   "spaceRentalPerHalfDay": "Per mezza giornata",
   "spaceRentalPricesHint": "Addebitato al totale più basso di queste tariffe per il tempo scelto.",
   "spaceRentalRentOut": "Affitta",
+  "spaceRentalTaken": "Questo spazio è già prenotato per parte di questo tempo.",
   "spaceRentalTaskTitle": "Affittare {place}",
   "spaceRunByAssociation": "Gestito da un'associazione",
   "spaceRunByCompany": "Gestito da un'azienda",
