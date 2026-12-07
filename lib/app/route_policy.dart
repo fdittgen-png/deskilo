@@ -355,6 +355,10 @@ RouteDecision resolveDestination(RouteRequest request, RouteFacts facts) {
   if (path == '/auth') {
     return RouteDecision.go(home, RouteReason.alreadySignedIn);
   }
+  // #4695 -- the bare address ('/', or none at all) is the way in: it opens the home, as it always did
+  if (path == '/' || path.isEmpty) {
+    return RouteDecision.go(home, RouteReason.unknownRoute);
+  }
   // #4695 -- a signed-in person stays on an unknown address: the router's not-found page names it in the business's
   // chrome (router.dart errorBuilder), never a silent landing on the home. It passes the business's gates below.
 
