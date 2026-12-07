@@ -16,7 +16,6 @@ import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/currency_field.dart';
-import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/inline_banner.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -24,9 +23,9 @@ import '../../../workspace/providers/workspace_providers.dart';
 import '../../application/save_book_profile.dart';
 import '../../domain/book_chart.dart';
 import '../../providers/book_profile_providers.dart';
-import '../books/book_chart_words.dart';
 import '../books/chart_of_accounts_screen.dart' show ChartOfAccountsScreen;
 import '../invoice_actions.dart' show watchWorkspaceTaxReference;
+import 'book_profile_parts.dart';
 import 'book_software_field.dart';
 import 'records_location_tile.dart';
 import 'retention_clocks_tile.dart';
@@ -318,36 +317,14 @@ class _BookProfileSheetState extends ConsumerState<_BookProfileSheet> {
             ),
             const SizedBox(height: AppSpacing.sm),
             Text(l10n.bookFiscalStart),
-            // #4645 — the month first, then only the days it has
-            Row(
-              children: [
-                Expanded(
-                  flex: 2,
-                  child: AppDropdownField<int>(
-                    key: const ValueKey('book-fiscal-month'),
-                    label: l10n.reserveMonthView,
-                    value: _month,
-                    items: [
-                      for (var m = 1; m <= 12; m++)
-                        (m, appFormatOf(context).dates(DateShape.month).format(DateTime(2026, m))),
-                    ],
-                    onChanged: (v) => setState(() {
-                      _month = v ?? _month;
-                      _day = _day.clamp(1, fiscalStartDaysIn(_month));
-                    }),
-                  ),
-                ),
-                const SizedBox(width: AppSpacing.sm),
-                Expanded(
-                  child: AppDropdownField<int>(
-                    key: const ValueKey('book-fiscal-day'),
-                    label: l10n.calendarDay,
-                    value: _day,
-                    items: [for (var d = 1; d <= fiscalStartDaysIn(_month); d++) (d, '$d')],
-                    onChanged: (v) => setState(() => _day = v ?? _day),
-                  ),
-                ),
-              ],
+            FiscalStartField(
+              key: const ValueKey('book-fiscal-start'),
+              month: _month,
+              day: _day,
+              onChanged: (start) => setState(() {
+                _month = start.$1;
+                _day = start.$2;
+              }),
             ),
             SegmentedButton<AccountingBasis>(
               key: const ValueKey('book-basis'),
@@ -384,26 +361,8 @@ class _BookProfileSheetState extends ConsumerState<_BookProfileSheet> {
                 _bookProblemLabel(l10n, p),
                 style: TextStyle(color: Theme.of(context).colorScheme.error),
               ),
-            if (unmapped.isNotEmpty) ...[
-              Text(
-                l10n.bookProblemUnmapped(
-                      unmapped.map((r) => bookRoleLabel(l10n, r)).join(', '),
-                    ),
-                key: const ValueKey('book-unmapped'),
-                style: TextStyle(color: Theme.of(context).colorScheme.error),
-              ),
-              // #4645 — the chart opens over the task: back from it, what was typed is still here
-              Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: TextButton(
-                  key: const ValueKey('book-open-chart'),
-                  onPressed: () => context.push(
-                    '${Routes.bookChart}?${ChartOfAccountsScreen.siteQuery}=${draft!.issuerSiteId}',
-                  ),
-                  child: Text(l10n.bookOpenChart),
-                ),
-              ),
-            ],
+            if (unmapped.isNotEmpty)
+              BookUnmappedNotice(unmapped: unmapped, issuerSiteId: draft!.issuerSiteId),
             // #4645 — a Save that cannot be pressed says why beside it
             if (_issuer == null)
               Text(l10n.bookPickIssuer, key: const ValueKey('book-save-why')),

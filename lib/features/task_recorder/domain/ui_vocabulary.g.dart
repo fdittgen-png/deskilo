@@ -628,6 +628,7 @@ const Set<String> uiKeys = {
   'book-external-other',
   'book-fiscal-day',
   'book-fiscal-month',
+  'book-fiscal-start',
   'book-from',
   'book-issuer',
   'book-mapping-accounts',
