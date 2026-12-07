@@ -16,7 +16,7 @@ declare
   v_out jsonb;
   v_envelope jsonb;
 begin
-  if auth.uid() is null then raise exception 'not authenticated' using errcode = 'P0001'; end if;
+  if auth.uid() is null then raise exception 'not authenticated' using errcode = 'DKN01'; end if;
   c := public.mcp_authorize(p_installation_id, p_workspace_id, p_operation);
   c.request_id := p_request_id;
   if c.refusal is null and to_regprocedure(
@@ -58,7 +58,9 @@ begin
       -- #3811: an invoicing refusal carries its code (0742).
       or sqlstate 'DKI01' or sqlstate 'DKI03' or sqlstate 'DKI04' or sqlstate 'DKI05' or sqlstate 'DKI06' or sqlstate 'DKI07' or sqlstate 'DKD01'
       -- #3821: a permission refusal carries its code (0745).
-      or sqlstate 'DKN01' then
+      or sqlstate 'DKN01'
+      -- #4647: a payment detail refusal carries its code (1104).
+      or sqlstate 'DKP03' or sqlstate 'DKP04' or sqlstate 'DKP05' or sqlstate 'DKP06' or sqlstate 'DKP07' or sqlstate 'DKP08' then
       if v_read then raise; end if;
       v_out := public.mcp_outcome_of(sqlstate, sqlerrm);
   end;

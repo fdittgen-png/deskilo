@@ -35961,6 +35961,10 @@
   "@paymentBankCodeLabel": {
     "description": "#711 - globalization"
   },
+  "paymentBankCodeShape": "This is not a bank code of the country: a sort code has 6 digits, a routing number 9 with its check digit, a transit and institution number 8.",
+  "@paymentBankCodeShape": {
+    "description": "#4647: under a refused payment field"
+  },
   "paymentBankNameLabel": "Bank name",
   "@paymentBankNameLabel": {
     "description": "#711 - globalization"
@@ -35969,9 +35973,21 @@
   "@paymentBicLabel": {
     "description": "#711 - globalization"
   },
+  "paymentBicShape": "This is not a BIC: 8 or 11 letters and digits, the bank's four letters first, then the country's two.",
+  "@paymentBicShape": {
+    "description": "#4647: under a refused payment field"
+  },
   "paymentCopied": "Copied.",
   "@paymentCopied": {
     "description": "#711 - globalization"
+  },
+  "paymentIbanCheckDigits": "The check digits of this IBAN do not match: a character is mistyped.",
+  "@paymentIbanCheckDigits": {
+    "description": "#4647: under a refused payment field"
+  },
+  "paymentIbanShape": "This is not an IBAN: two letters of the country, two check digits, then the account, and as many characters as the country's IBANs have.",
+  "@paymentIbanShape": {
+    "description": "#4647: under a refused payment field"
   },
   "paymentInstructionsHelper": "Shown to members on an unpaid statement. Leave empty to show nothing.",
   "@paymentInstructionsHelper": {
@@ -36105,6 +36121,10 @@
   "@paymentMethodsSubtitle": {
     "description": "Finance/settings UX + workspace language (#486)"
   },
+  "paymentPaypalSpace": "A PayPal handle has no spaces.",
+  "@paymentPaypalSpace": {
+    "description": "#4647: under a refused payment field"
+  },
   "paymentProviderMollie": "Mollie — iDEAL, Bancontact…",
   "@paymentProviderMollie": {
     "description": "Provider button: Mollie hosted checkout (iDEAL, Bancontact, cards…)"
@@ -36120,6 +36140,10 @@
   "paymentQrIbanLabel": "QR-IBAN (Swiss QR-bill)",
   "@paymentQrIbanLabel": {
     "description": "#2360: paymentQrIbanLabel"
+  },
+  "paymentQrIbanRange": "This IBAN is not a QR-IBAN: a QR-IBAN is Swiss or Liechtenstein, and its bank number lies between 30000 and 31999.",
+  "@paymentQrIbanRange": {
+    "description": "#4647: under a refused payment field"
   },
   "paymentRemindersWhen": "When it runs: each morning on the server, where the installation schedules jobs (pg_cron); otherwise when an administrator opens Money. Your server operator knows which applies.",
   "@paymentRemindersWhen": {

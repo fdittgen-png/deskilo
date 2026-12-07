@@ -99,7 +99,7 @@ select throws_ok($$select public.acknowledge_setup_step('00000000-0000-4000-8000
   '42501', null, 'the step command refuses a delegated token: only the confirmed operation acts for an assistant');
 select throws_ok($$select public.mcp_confirm_action(
     (current_setting('t.a1')::jsonb->'data'->>'confirmation_id')::uuid, true)$$,
-  'P0001', 'confirmations are answered in the Deskilo app', 'an assistant cannot confirm its own proposal');
+  'DKN01', 'confirmations are answered in the Deskilo app', 'an assistant cannot confirm its own proposal');
 
 -- ── the owner, in the app ──────────────────────────────────────────────
 select pg_temp.act_as('00000000-0000-4000-8000-0000002873a1');
