@@ -59,7 +59,7 @@ begin
       or sqlstate 'DKI01' or sqlstate 'DKI03' or sqlstate 'DKI04' or sqlstate 'DKI05' or sqlstate 'DKI06' or sqlstate 'DKI07' or sqlstate 'DKD01'
       -- #3821: a permission refusal carries its code (0745).
       or sqlstate 'DKN01'
-      -- #4647: a payment detail refusal carries its code (1103).
+      -- #4647: a payment detail refusal carries its code (1104).
       or sqlstate 'DKP03' or sqlstate 'DKP04' or sqlstate 'DKP05' or sqlstate 'DKP06' or sqlstate 'DKP07' or sqlstate 'DKP08' then
       if v_read then raise; end if;
       v_out := public.mcp_outcome_of(sqlstate, sqlerrm);
