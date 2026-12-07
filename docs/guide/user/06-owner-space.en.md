@@ -731,6 +731,7 @@ You put your classes on the week once; their sessions are made for the coming we
 
 **Good to know**
 
+- On a wide screen the timetable is the week as a board: a column per day with its classes in time order. A tap on a class opens it; **Add** at the end of a day adds a class on that day, starting when its last class ends. The weeks ahead and the closure days stand above the board. On a phone it is the list by day.
 - A session is never made on a closure day or a public holiday; a Saturday or Sunday class is made like any other.
 - Tap the line at the top that says how many weeks ahead sessions are made, then **Weeks ahead**, to change how many weeks ahead the sessions are made; every hour the next ones are added.
 - A practitioner or a room already busy at that time is refused, and the message names the day.

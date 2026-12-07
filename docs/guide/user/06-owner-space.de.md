@@ -731,6 +731,7 @@ Sie tragen Ihre Kurse einmal in die Woche ein; ihre Sitzungen werden für die ko
 
 **Gut zu wissen**
 
+- Auf einem breiten Bildschirm ist der Stundenplan die Woche als Tafel: eine Spalte je Tag mit ihren Kursen nach Uhrzeit. Ein Tippen auf einen Kurs öffnet ihn; **Hinzufügen** am Ende eines Tages fügt an diesem Tag einen Kurs hinzu, der beginnt, wenn der letzte endet. Die Wochen im Voraus und die Schließtage stehen über der Tafel. Auf einem Telefon ist es die Liste nach Tagen.
 - An einem Schließtag oder Feiertag wird keine Sitzung angelegt; ein Kurs am Samstag oder Sonntag wird wie jeder andere angelegt.
 - Tippen Sie oben auf die Zeile mit den Wochen im Voraus, dann auf **Wochen im Voraus**, um zu ändern, wie viele Wochen im Voraus Sitzungen angelegt werden; jede Stunde kommen die nächsten hinzu.
 - Eine Fachkraft oder ein Raum, die zu der Zeit schon belegt sind, werden abgelehnt, und die Meldung nennt den Tag.

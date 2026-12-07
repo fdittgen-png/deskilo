@@ -21,6 +21,7 @@ import 'package:timezone/timezone.dart' as tz;
 
 import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
+import '../../ux/experience_guards.dart' show guardProblems;
 
 Finder _key(String k) => find.byKey(ValueKey(k));
 
@@ -209,4 +210,94 @@ void main() {
     expect(await timetable.weeksAhead('ws-1'), 4);
     expect(find.text('Sessions are made 4 weeks ahead'), findsOneWidget);
   });
+
+  // #4709 -- the week board at the desk
+  TimetableEntry entry(String id, String service, int weekday, int start) => TimetableEntry(
+    id: id,
+    serviceId: service,
+    practitionerId: 'ana',
+    roomId: 'room-1',
+    weekday: weekday,
+    startMinute: start,
+    durationMinutes: 60,
+    capacity: 12,
+    validFrom: DateTime(2026, 3, 2),
+  );
+
+  testWidgets('#4709 at 1440 the week is a board: seven days side by side, each class a card in its day', (tester) async {
+    final (_, _) = await _pump(tester, entries: [entry('e-mon', 'yoga', 1, 9 * 60), entry('e-wed', 'yoga', 3, 18 * 60)]);
+    final columns = [for (var d = 1; d <= 7; d++) tester.getRect(_key('session-timetable-column-$d'))];
+    for (var i = 1; i < 7; i++) {
+      expect(columns[i].top, columns[0].top, reason: 'the days stand in one row');
+    }
+    expect(columns.last.right, lessThanOrEqualTo(1440), reason: 'the seven fit the window');
+    expect(find.descendant(of: _key('session-timetable-column-1'), matching: _key('session-timetable-entry-e-mon')),
+        findsOneWidget);
+    expect(find.descendant(of: _key('session-timetable-column-3'), matching: _key('session-timetable-entry-e-wed')),
+        findsOneWidget);
+    expect(_key('session-timetable-board-scroll'), findsNothing);
+    expect(find.byType(FloatingActionButton), findsNothing, reason: 'the add is in the header at the desk');
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('#4709 Add on a day opens the sheet on that day, after its last class', (tester) async {
+    final (timetable, ids) = await _pump(tester, classes: ['Yoga'], entries: [entry('e-wed', 'yoga', 3, 18 * 60)]);
+    await _tap(tester, _key('session-timetable-add-day-3'));
+    await _tap(tester, _key('session-timetable-service-${ids.single}'));
+    await _tap(tester, _key('session-timetable-practitioner-ana'));
+    await _tap(tester, _key('session-timetable-room-room-1'));
+    await _tap(tester, _key('session-timetable-save'));
+    final made = (await timetable.entries('ws-1')).where((e) => e.id != 'e-wed').single;
+    expect(made.weekday, 3);
+    expect(made.startMinute, 19 * 60, reason: 'it starts when the day\'s last class ends');
+  });
+
+  testWidgets('#4709 at 1200 the board scrolls sideways; at 390 the classes are the list by day', (tester) async {
+    await _pump(tester, size: const Size(1200, 900), entries: [entry('e-sun', 'yoga', 7, 9 * 60)]);
+    expect(_key('session-timetable-board-scroll'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('#4709 on a phone the classes are the list by day, added from the floating button', (tester) async {
+    await _pump(tester, size: const Size(390, 844), entries: [entry('e-sun', 'yoga', 7, 9 * 60)]);
+    expect(_key('session-timetable-column-7'), findsNothing);
+    expect(_key('session-timetable-entry-e-sun'), findsOneWidget);
+    expect(find.byType(FloatingActionButton), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  for (final width in const [390.0, 768.0, 1024.0, 1440.0, 1920.0]) {
+    testWidgets('#4709 at ${width.toInt()}: nothing overflows, every control is named and big enough', (tester) async {
+      final semantics = tester.ensureSemantics();
+      await _pump(
+        tester,
+        size: Size(width, 900),
+        entries: [
+          entry('e-mon', 'yoga', 1, 9 * 60),
+          entry('e-mon2', 'yoga', 1, 18 * 60),
+          entry('e-fri', 'yoga', 5, 12 * 60),
+        ],
+      );
+      final problems = guardProblems(tester, width: width);
+      semantics.dispose();
+      expect(problems, isEmpty);
+    });
+  }
+
+  for (final language in const ['en', 'fr', 'de', 'es', 'it']) {
+    for (final width in const [390.0, 1440.0]) {
+      testWidgets('#4709 in $language at ${width.toInt()}, text at 1.3: nothing overflows', (tester) async {
+        final semantics = tester.ensureSemantics();
+        tester.platformDispatcher
+          ..localesTestValue = [Locale(language)]
+          ..textScaleFactorTestValue = 1.3;
+        addTearDown(tester.platformDispatcher.clearLocalesTestValue);
+        addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+        await _pump(tester, size: Size(width, 900), entries: [entry('e-mon', 'yoga', 1, 9 * 60), entry('e-sat', 'yoga', 6, 18 * 60)]);
+        final problems = guardProblems(tester, width: width);
+        semantics.dispose();
+        expect(problems, isEmpty);
+      });
+    }
+  }
 }

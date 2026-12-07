@@ -39,6 +39,9 @@ final _placeWords = RegExp(
 final _pricingLevels = {
   AppLocalizationsEn().billingLevels,
   AppLocalizationsEn().billingLevelValue,
+  // #4689 -- the levels' table: its header (drawn in capitals) and the section's Add
+  AppLocalizationsEn().billingLevels.toUpperCase(),
+  AppLocalizationsEn().billingAddLevel,
 };
 
 List<String> _placeWordsShown(WidgetTester tester) => [

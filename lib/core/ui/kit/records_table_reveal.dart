@@ -44,6 +44,18 @@ class RowReveal {
     _afterFrame(rowKey, down: down, tries: _tries);
   }
 
+  /// #4689 -- brings the built row of [rowKey] into the window when it is not wholly there: a page holding several
+  /// tables may have scrolled past this one, either way, while another held the keys.
+  void bringIn(String rowKey) {
+    final target = _keys[rowKey]?.currentContext;
+    final box = target?.findRenderObject();
+    if (target == null || !target.mounted || box is! RenderBox || !box.hasSize) return;
+    final rect = box.localToGlobal(Offset.zero) & box.size;
+    final window = Offset.zero & MediaQuery.sizeOf(target);
+    if (rect.intersect(window).height >= rect.height - 0.5) return;
+    unawaited(Scrollable.ensureVisible(target, alignment: 0.5));
+  }
+
   /// Brings the built row of [rowKey] into view; false while not built.
   bool _revealBuilt(String rowKey, {required bool down}) {
     final target = _keys[rowKey]?.currentContext;

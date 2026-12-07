@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'dart:async';
+
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -22,8 +24,9 @@ import '../../domain/fee_band.dart';
 import '../../domain/package.dart';
 import '../../domain/subscription_levels.dart';
 import '../../providers/money_providers.dart';
-import '../widgets/billing_band_row.dart';
-import '../widgets/billing_editor_sections.dart';
+import '../widgets/billing_bands_table.dart';
+import '../widgets/billing_editor_sections.dart' show BillingVatHint;
+import '../widgets/billing_levels_table.dart';
 import '../widgets/billing_packages_section.dart';
 import '../widgets/carnets_editor.dart';
 import '../widgets/vat_rate_field.dart';
@@ -90,18 +93,12 @@ class _BillingEditorState extends ConsumerState<_BillingEditor> {
   late final Set<int> _enabledPresets;
   late final List<int> _extraLevels;
   late bool _allowCustom;
-  final _newLevel = TextEditingController();
 
   /// One Save for the page (#3072): what each block looked like when it was
   /// last loaded or saved, so the page knows whether it holds unsaved edits
   /// and a Save only sends the blocks that changed.
   late String _savedBands, _savedLevels, _savedVat;
   bool _saving = false;
-
-
-
-  /// #4650 -- what is wrong with a level as typed.
-  String? _levelError;
 
   /// Unsaved tariff-rate pick (#542); null = show the stored one.
   String? _tariffVatRateDraft;
@@ -140,15 +137,6 @@ class _BillingEditorState extends ConsumerState<_BillingEditor> {
       _bandsSignature != _savedBands ||
       _levelsSignature != _savedLevels ||
       _tariffVatRateId != _savedVat;
-
-  /// #4646 -- leaving asks also for a level typed in its add row and not added yet.
-  bool get _dirty => _unsaved || _newLevel.text.trim().isNotEmpty;
-
-  @override
-  void dispose() {
-    _newLevel.dispose();
-    super.dispose();
-  }
 
   /// Shared guard of every editor save: traced failure + generic error
   /// snackbar; true = proceed to invalidate/confirm.
@@ -208,9 +196,6 @@ class _BillingEditorState extends ConsumerState<_BillingEditor> {
           toPct: draft.toPct,
           feeCents: previous.feeCents,
           overageCents: previous.overageCents,
-          // #4651 -- what was typed stays, an unreadable amount too
-          feeText: previous.feeText,
-          overageText: previous.overageText,
         )..problems.addAll(previous.problems.difference({BillingBandField.to}));
       }
       _bands.remove(draft);
@@ -308,26 +293,37 @@ class _BillingEditorState extends ConsumerState<_BillingEditor> {
 
   // ---- subscription levels ------------------------------------------------
 
-  void _addLevel() {
-    final value = int.tryParse(_newLevel.text.trim());
-    // #4650 -- a value that is not a level is said under the field
-    if (value == null || value < 1 || value > 100) {
-      setState(() => _levelError = context.l10n.billingLevelRange);
-      return;
+  /// #4689 -- a level added from its task: a suggested one is offered, another joins the business's own.
+  void _addLevel(int value) => setState(() {
+    if (SubscriptionLevels.presets.contains(value)) {
+      _enabledPresets.add(value);
+    } else if (!_extraLevels.contains(value)) {
+      _extraLevels
+        ..add(value)
+        ..sort();
     }
-    setState(() {
-      _levelError = null;
-      if (SubscriptionLevels.presets.contains(value)) {
-        _enabledPresets.add(value);
-      } else if (!_extraLevels.contains(value)) {
-        _extraLevels
-          ..add(value)
-          ..sort();
-      }
-      _newLevel.clear();
-    });
-  }
+  });
 
+  void _openLevel(LevelRow row) => BillingLevelTask(
+    row: row,
+    onOffered: (on) => setState(() => on ? _enabledPresets.add(row.pct) : _enabledPresets.remove(row.pct)),
+    onRemove: () => setState(() => _extraLevels.remove(row.pct)),
+  ).open(context);
+
+  /// #4689 -- a band corrected in its task beside the table; the draft is replaced, never changed in place.
+  void _openBand(int index) {
+    final draft = _bands[index];
+    final isLast = index == _bands.length - 1;
+    unawaited(BillingBandTask(
+      draft: draft,
+      from: index == 0 ? 0 : _bands[index - 1].toPct ?? 0,
+      upTo: isLast ? 100 : (_bands[index + 1] == _bands.last ? 99 : (_bands[index + 1].toPct ?? 100) - 1),
+      isLast: isLast,
+      currencyCode: ref.read(currentWorkspaceProvider).value?.currencyCode ?? WorkspaceCurrency.code,
+      onDone: (corrected) => setState(() => _bands[index] = corrected),
+      onRemove: isLast ? null : () => _removeBand(draft), // #194 the last band ends at 100 % and stays
+    ).open(context));
+  }
 
   // ---- build --------------------------------------------------------------
 
@@ -364,30 +360,12 @@ class _BillingEditorState extends ConsumerState<_BillingEditor> {
     return l10n.vatShareAmount(share);
   }
 
-  Widget _bandRow(AppLocalizations l10n, int index, String currencySymbol) {
-    final draft = _bands[index];
-    return BillingBandRow(
-      key: ObjectKey(draft),
-      index: index,
-      draft: draft,
-      from: index == 0 ? 0 : _bands[index - 1].toPct ?? 0,
-      isLast: index == _bands.length - 1,
-      currencySymbol: currencySymbol,
-      vatShare: (cents) => _vatShare(l10n, cents),
-      // setState so the following rows' derived "from X %" labels and the
-      // VAT-share helpers track the edit immediately (#194).
-      onEdited: () => setState(() {}),
-      onRemove: () => _removeBand(draft),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final workspace = ref.watch(currentWorkspaceProvider).value;
     final chargesVat = workspace != null && vatRegimeFromWire(workspace.vatRegime) == VatRegime.vatRegistered;
     final rates = ref.watch(vatRatesProvider).value ?? const <VatRate>[]; // empty-ok: an unread rate shows no "incl. VAT" helper, never a wrong one
-    final currencySymbol = appFormatOf(context).moneyIn(workspace?.currencyCode).currencySymbol;
     final features = ref.watch(enabledFeaturesSyncProvider);
     Widget help(String anchor) => HelpDot(l10n.helpTopicBilling, anchor: anchor);
     // #4644 -- the page's sections, each name beside its card at the desk; the one Save (#3072) in the page's action
@@ -414,8 +392,14 @@ class _BillingEditorState extends ConsumerState<_BillingEditor> {
               rates: rates,
               tariffRateId: _tariffVatRateId,
             ),
-            for (var i = 0; i < _bands.length; i++)
-              _bandRow(l10n, i, currencySymbol),
+            // #4689 -- the bands as a table; a band is corrected in a task beside it
+            BillingBandsTable(
+              bands: _bands,
+              currencyCode: workspace?.currencyCode ?? WorkspaceCurrency.code,
+              vatShare: (cents) => _vatShare(l10n, cents),
+              onOpen: _openBand,
+              onRemove: (i) => _removeBand(_bands[i]),
+            ),
             // #542 -- the rate the tariff amounts above tax at: a row of the bands' card.
             VatRateField(
               dropdownKey: const ValueKey('billing-tariff-vat'),
@@ -429,22 +413,19 @@ class _BillingEditorState extends ConsumerState<_BillingEditor> {
           id: 'levels',
           title: l10n.billingLevels,
           help: help(HelpAnchor.billingLevels),
+          action: TextButton.icon(
+            key: const ValueKey('billing-new-level'),
+            onPressed: () => BillingNewLevelTask(
+              listed: {..._enabledPresets, ..._extraLevels},
+              onAdd: _addLevel,
+            ).open(context),
+            icon: const Icon(Icons.add),
+            label: Text(l10n.billingAddLevel),
+          ),
           padded: true,
           children: [
-            BillingLevelChips(
-              enabledPresets: _enabledPresets,
-              extraLevels: _extraLevels,
-              onPresetSelected: (preset, {required selected}) => setState(() {
-                if (selected) {
-                  _enabledPresets.add(preset);
-                } else {
-                  _enabledPresets.remove(preset);
-                }
-              }),
-              onExtraDeleted: (level) =>
-                  setState(() => _extraLevels.remove(level)),
-            ),
-            BillingNewLevelRow(controller: _newLevel, onAdd: _addLevel, error: _levelError),
+            // #4689 -- the levels as a table; one changed or added in a task beside it
+            BillingLevelsTable(rows: levelRows(_enabledPresets, _extraLevels), onOpen: _openLevel),
             SwitchListTile(
               key: const ValueKey('billing-allow-custom'),
               contentPadding: EdgeInsets.zero,
@@ -465,8 +446,7 @@ class _BillingEditorState extends ConsumerState<_BillingEditor> {
             BillingPackagesSection(
               workspaceId: workspace?.id,
               packages: widget.packages,
-              currencyCode: workspace?.currencyCode ?? '',
-              currencySymbol: currencySymbol,
+              currencyCode: workspace?.currencyCode ?? WorkspaceCurrency.code,
               chargesVat: chargesVat,
               rates: rates,
             ),
@@ -484,8 +464,7 @@ class _BillingEditorState extends ConsumerState<_BillingEditor> {
       actions: [_save(l10n)],
     );
     return UnsavedChangesGuard(
-      isDirty: () => _dirty,
-      refreshOn: _newLevel,
+      isDirty: () => _unsaved,
       child: Scaffold(appBar: widget.appBar, body: page),
     );
   }

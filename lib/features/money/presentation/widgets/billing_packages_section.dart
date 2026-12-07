@@ -1,21 +1,22 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The day packages of the pricing page (0042): the list, the switched-off ones behind a filter (#4650), the correction
-// of one in its sheet and the row that adds one. A package is a record of its own: adding, correcting or switching it
+// The day packages of the pricing page (0042): #4689 a table (each package's switch in its row), the switched-off ones
+// behind a filter (#4650), the correction of one and the adding of one in a task beside the table. A package is a record of its own: adding, correcting or switching it
 // saves at once, apart from the page's one Save.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show VatRate;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/help/help_anchors.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/kit/records_in_section.dart';
+import '../../../../core/ui/kit/records_table.dart';
 import '../../domain/package.dart';
 import '../../providers/money_providers.dart';
-import 'billing_editor_sections.dart';
+import '../vat_price_label.dart';
 import 'billing_package_sheet.dart';
 import 'vat_rate_field.dart';
 
@@ -25,7 +26,6 @@ class BillingPackagesSection extends ConsumerStatefulWidget {
     required this.workspaceId,
     required this.packages,
     required this.currencyCode,
-    required this.currencySymbol,
     required this.chargesVat,
     required this.rates,
   });
@@ -34,7 +34,6 @@ class BillingPackagesSection extends ConsumerStatefulWidget {
   final String? workspaceId;
   final List<Package> packages;
   final String currencyCode;
-  final String currencySymbol;
   final bool chargesVat;
   final List<VatRate> rates;
 
@@ -43,34 +42,8 @@ class BillingPackagesSection extends ConsumerStatefulWidget {
 }
 
 class _BillingPackagesSectionState extends ConsumerState<BillingPackagesSection> {
-  final _name = TextEditingController();
-  final _days = TextEditingController();
-  final _price = TextEditingController();
-
-  /// VAT rate of the package about to be added; '' = the workspace default. Like the price and the day count, it
-  /// belongs to the package as created.
-  String _vatRateId = '';
-
-  /// #4650 -- what is wrong, by field, whether a package is being added, and whether the switched-off ones show.
-  Map<String, String> _errors = const {};
-  bool _busy = false;
+  /// #4650 -- whether the switched-off packages show.
   bool _showOff = false;
-
-  @override
-  void dispose() {
-    _name.dispose();
-    _days.dispose();
-    _price.dispose();
-    super.dispose();
-  }
-
-  Future<bool> _run(String message, Future<void> Function() action) => runGuarded(
-    context,
-    domain: 'money',
-    message: message,
-    errorText: context.l10n.billingPackageNotSaved,
-    action: action,
-  );
 
   void _refresh() => ref
     ..invalidate(allPackagesProvider)
@@ -78,37 +51,22 @@ class _BillingPackagesSectionState extends ConsumerState<BillingPackagesSection>
 
   Future<void> _add() async {
     final workspaceId = widget.workspaceId;
-    if (workspaceId == null || _busy) return;
-    final l10n = context.l10n;
-    final name = _name.text.trim();
-    final days = int.tryParse(_days.text.trim());
-    final price = appFormatOf(context).parseMinor(_price.text);
-    // #4650 -- each field that does not hold is said under it; one press adds one package
-    final errors = {
-      if (name.isEmpty) PackageField.name: l10n.sessionNameRequired,
-      if (days == null || days < 1) PackageField.days: l10n.billingPackageDaysInvalid,
-      if (price == null) PackageField.price: l10n.fieldProblemNotANumber,
-    };
-    setState(() {
-      _errors = errors;
-      _busy = errors.isEmpty;
-    });
-    if (errors.isNotEmpty || days == null || price == null) return;
-    final added = await _run(
-      'package create failed',
-      () => ref
+    if (workspaceId == null) return;
+    final added = await BillingNewPackageTask(
+      currencyCode: widget.currencyCode,
+      vatField: (id, onChanged) => VatRateField(
+        key: const ValueKey('billing-vat-rate-field'),
+        rates: widget.rates,
+        value: id,
+        onChanged: onChanged,
+      ),
+      add: ({required name, required days, required priceCents, required vatRateId}) => ref
           .read(commercialTermsProvider)
-          .createPackage(workspaceId, name: name, days: days, priceCents: price, vatRateId: _vatRateId),
-    );
-    if (!mounted) return;
-    setState(() => _busy = false);
-    if (!added) return;
-    _name.clear();
-    _days.clear();
-    _price.clear();
-    setState(() => _vatRateId = '');
+          .createPackage(workspaceId, name: name, days: days, priceCents: priceCents, vatRateId: vatRateId),
+    ).open(context);
+    if (!added || !mounted) return;
     _refresh();
-    AppSnack.success(context, l10n.billingSaved);
+    AppSnack.success(context, context.l10n.billingSaved);
   }
 
   /// #4650 -- corrects [package]: a purchase already made keeps its own name, days and amount.
@@ -126,9 +84,12 @@ class _BillingPackagesSectionState extends ConsumerState<BillingPackagesSection>
   }
 
   Future<void> _toggle(Package package) async {
-    if (!await _run(
-      'package toggle failed',
-      () => ref.read(commercialTermsProvider).updatePackage(package.id, active: !package.active),
+    if (!await runGuarded(
+      context,
+      domain: 'money',
+      message: 'package toggle failed',
+      errorText: context.l10n.billingPackageNotSaved,
+      action: () => ref.read(commercialTermsProvider).updatePackage(package.id, active: !package.active),
     )) {
       return;
     }
@@ -138,25 +99,87 @@ class _BillingPackagesSectionState extends ConsumerState<BillingPackagesSection>
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final format = appFormatOf(context);
+    final money = format.moneyIn(widget.currencyCode);
+    final shown = [
+      for (final p in widget.packages)
+        if (p.active || _showOff) p,
+    ];
+    String? vat(Package p) {
+      final rate = vatRateSuffix(chargesVat: widget.chargesVat, rates: widget.rates, vatRateId: p.vatRateId, format: format);
+      return rate == null ? null : l10n.priceVatIncluded(rate);
+    }
+
+    // #3947 -- the switch is announced with the package it turns on
+    Widget onOff(Package p) => Semantics(
+      label: p.name,
+      child: Switch(key: ValueKey('billing-switch-${p.id}'), value: p.active, onChanged: (_) => _toggle(p)),
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        // #4644 -- the section's name and its hint stand beside this card (the billing page's sections)
         // #4646 -- a pack's switch writes at once: the page says so beside it
-        Text(l10n.billingSwitchesApplyAtOnce, key: const ValueKey('billing-switches-at-once'), style: Theme.of(context).textTheme.bodySmall),
+        Text(
+          l10n.billingSwitchesApplyAtOnce,
+          key: const ValueKey('billing-switches-at-once'),
+          style: Theme.of(context).textTheme.bodySmall,
+        ),
         const SizedBox(height: AppSpacing.sm),
-        // #4650 -- the switched-off packages only when asked for
-        for (final package in widget.packages)
-          if (package.active || _showOff)
-            // #537 — currency + the pack's own VAT rate on the row.
-            BillingPackageTile(
-              package: package,
-              currencyCode: widget.currencyCode,
-              chargesVat: widget.chargesVat,
-              rates: widget.rates,
-              onToggle: () => _toggle(package),
-              onEdit: () => _edit(package),
+        RecordsInSection(
+          rows: shown.length,
+          table: RecordsTable<Package>(
+            tableId: 'billing-packages',
+            rows: shown,
+            keyOf: (p) => p.id,
+            searchText: (p) => p.name,
+            onOpen: _edit,
+            empty: Text(l10n.billingPackagesNone),
+            cardBuilder: (context, p) => ListTile(
+              key: ValueKey('package-${p.id}'),
+              contentPadding: EdgeInsets.zero,
+              onTap: () => _edit(p),
+              title: Text(p.name),
+              subtitle: Text(
+                [l10n.billingPackageSummary(p.days, money.formatMinor(p.priceCents)), ?vat(p)].join(' · '),
+              ),
+              trailing: onOff(p),
             ),
+            columns: [
+              RecordColumn(
+                id: 'name',
+                label: l10n.billingPackageName,
+                flex: 4,
+                hideable: false,
+                sortKey: (p) => p.name.toLowerCase(),
+                cell: (_, p) => Text(p.name, key: ValueKey('package-${p.id}'), overflow: TextOverflow.ellipsis),
+              ),
+              RecordColumn(
+                id: 'days',
+                label: l10n.billingPackageDays,
+                flex: 2,
+                numeric: true,
+                sortKey: (p) => p.days,
+                cell: (_, p) => Text('${p.days}'),
+              ),
+              RecordColumn(
+                id: 'price',
+                label: l10n.servicesPrice,
+                flex: 3,
+                numeric: true,
+                sortKey: (p) => p.priceCents,
+                cell: (_, p) => Text(money.formatMinor(p.priceCents)),
+              ),
+              RecordColumn(
+                id: 'vat',
+                label: l10n.billingVatColumn,
+                flex: 3,
+                cell: (_, p) => Text(vat(p) ?? '', overflow: TextOverflow.ellipsis),
+              ),
+              RecordColumn(id: 'on', label: l10n.billingOnColumn, flex: 2, hideable: false, cell: (_, p) => onOff(p)),
+            ],
+          ),
+        ),
+        // #4650 -- the switched-off packages only when asked for
         if (widget.packages.any((p) => !p.active))
           SwitchListTile(
             key: const ValueKey('billing-packages-show-off'),
@@ -165,23 +188,14 @@ class _BillingPackagesSectionState extends ConsumerState<BillingPackagesSection>
             value: _showOff,
             onChanged: (v) => setState(() => _showOff = v),
           ),
-        const SizedBox(height: AppSpacing.sm),
-        BillingSectionHeader(title: l10n.billingNewPackage, anchor: HelpAnchor.billingPackageNew, small: true),
-        // #4644 -- the new package's VAT rate with its other fields, before its Add: it is the package's, not a setting
-        VatRateField(
-          key: const ValueKey('billing-vat-rate-field'),
-          rates: widget.rates,
-          value: _vatRateId,
-          onChanged: (id) => setState(() => _vatRateId = id),
-        ),
-        BillingNewPackageRow(
-          currencySymbol: widget.currencySymbol,
-          name: _name,
-          days: _days,
-          price: _price,
-          onAdd: _add,
-          errors: _errors,
-          busy: _busy,
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: FilledButton.tonalIcon(
+            key: const ValueKey('billing-new-package'),
+            onPressed: widget.workspaceId == null ? null : _add,
+            icon: const Icon(Icons.add),
+            label: Text(l10n.billingAddPackage),
+          ),
         ),
       ],
     );
