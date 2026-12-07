@@ -29460,6 +29460,9 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get pricingSaved => 'Prezzi salvati.';
+
+  @override
   String get printLabelsAction => 'Stampare etichette';
 
   @override
@@ -42852,6 +42855,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get stockScanSave => 'Salva le impostazioni dello scanner';
+
+  @override
+  String get stockScanSaved => 'Impostazioni dello scanner salvate.';
 
   @override
   String get stockScanSettingsHint =>

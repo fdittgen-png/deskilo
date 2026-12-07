@@ -172,5 +172,9 @@
   "stockScanConfirmClick": "Click",
   "@stockScanConfirmClick": {
     "description": "#4360 G11 camera: stockScanConfirmClick"
+  },
+  "stockScanSaved": "Scanner settings saved.",
+  "@stockScanSaved": {
+    "description": "#4646 the scanner block of Stock settings: its Save done; the confirmation names what was saved"
   }
 }

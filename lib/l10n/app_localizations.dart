@@ -46580,6 +46580,12 @@ abstract class AppLocalizations {
   /// **'incl. VAT {rate}'**
   String priceVatIncluded(String rate);
 
+  /// #4646 the pricing page: its Save done; the confirmation names what was saved
+  ///
+  /// In en, this message translates to:
+  /// **'Prices saved.'**
+  String get pricingSaved;
+
   /// #4523 shelf labels and price tags
   ///
   /// In en, this message translates to:
@@ -67681,6 +67687,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Save the scanner settings'**
   String get stockScanSave;
+
+  /// #4646 the scanner block of Stock settings: its Save done; the confirmation names what was saved
+  ///
+  /// In en, this message translates to:
+  /// **'Scanner settings saved.'**
+  String get stockScanSaved;
 
   /// #4359 G10 scanner: stockScanSettingsHint
   ///

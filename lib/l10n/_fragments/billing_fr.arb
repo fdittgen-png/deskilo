@@ -176,5 +176,9 @@
   "billingPackageNotSaved": "Le forfait n’a pas été enregistré. Réessayez.",
   "@billingPackageNotSaved": {
     "description": "Said when saving it failed: what was not saved, and to try again."
+  },
+  "pricingSaved": "Tarifs enregistrés.",
+  "@pricingSaved": {
+    "description": "#4646 the pricing page: its Save done; the confirmation names what was saved"
   }
 }

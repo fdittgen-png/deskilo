@@ -165,7 +165,7 @@ class _BillingEditorState extends ConsumerState<_BillingEditor> {
 
   void _showSaved() {
     final l10n = context.l10n;
-    AppSnack.success(context, l10n.billingSaved);
+    AppSnack.success(context, l10n.pricingSaved); // #4646 the confirmation names what was saved
   }
 
   // ---- fee bands ----------------------------------------------------------

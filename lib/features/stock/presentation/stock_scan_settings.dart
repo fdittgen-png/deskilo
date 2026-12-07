@@ -36,6 +36,12 @@ class _StockScanSettingsState extends ConsumerState<StockScanSettings> {
     super.dispose();
   }
 
+  /// Whether what is on the card differs from what the device keeps.
+  bool _changedFrom(ScanPrefs stored) =>
+      _interval.text.trim() != '${stored.intervalMs}' ||
+      (_terminator ?? stored.terminator) != stored.terminator ||
+      (_confirm ?? stored.confirm) != stored.confirm;
+
   Future<void> _save(ScanPrefs current) async {
     final l10n = context.l10n;
     final ms = int.tryParse(_interval.text.trim());
@@ -45,7 +51,7 @@ class _StockScanSettingsState extends ConsumerState<StockScanSettings> {
     }
     setState(() => _error = null);
     await ref.read(scanPrefsProvider.notifier).save(current.copyWith(intervalMs: ms, terminator: _terminator, confirm: _confirm));
-    if (mounted) AppSnack.success(context, l10n.valuationSaved);
+    if (mounted) AppSnack.success(context, l10n.stockScanSaved); // #4646 names what was saved
   }
 
   @override
@@ -104,12 +110,16 @@ class _StockScanSettingsState extends ConsumerState<StockScanSettings> {
           onChanged: (v) => setState(() => _confirm = v),
         ),
         const FormGap(),
+        // #4646 -- offered only when something differs from what this device keeps
         Align(
           alignment: Alignment.centerLeft,
-          child: FilledButton(
-            key: const ValueKey('stock-scan-save'),
-            onPressed: () => _save(prefs),
-            child: Text(l10n.stockScanSave),
+          child: ListenableBuilder(
+            listenable: _interval,
+            builder: (context, _) => FilledButton(
+              key: const ValueKey('stock-scan-save'),
+              onPressed: _changedFrom(prefs) ? () => _save(prefs) : null,
+              child: Text(l10n.stockScanSave),
+            ),
           ),
         ),
       ],

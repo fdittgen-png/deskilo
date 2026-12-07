@@ -38393,6 +38393,10 @@
       }
     }
   },
+  "pricingSaved": "Prices saved.",
+  "@pricingSaved": {
+    "description": "#4646 the pricing page: its Save done; the confirmation names what was saved"
+  },
   "printLabelsAction": "Print labels",
   "@printLabelsAction": {
     "description": "#4523 shelf labels and price tags"
@@ -55070,6 +55074,10 @@
   "stockScanSave": "Save the scanner settings",
   "@stockScanSave": {
     "description": "#4359 G10 scanner: stockScanSave"
+  },
+  "stockScanSaved": "Scanner settings saved.",
+  "@stockScanSaved": {
+    "description": "#4646 the scanner block of Stock settings: its Save done; the confirmation names what was saved"
   },
   "stockScanSettingsHint": "A scanner in keyboard mode types the code and presses Enter. These two settings belong to this device: a code typed faster than the gap below is taken for a scan.",
   "@stockScanSettingsHint": {

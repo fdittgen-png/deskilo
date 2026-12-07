@@ -176,5 +176,9 @@
   "billingPackageNotSaved": "Das Paket wurde nicht gespeichert. Bitte erneut versuchen.",
   "@billingPackageNotSaved": {
     "description": "Said when saving it failed: what was not saved, and to try again."
+  },
+  "pricingSaved": "Preise gespeichert.",
+  "@pricingSaved": {
+    "description": "#4646 the pricing page: its Save done; the confirmation names what was saved"
   }
 }
