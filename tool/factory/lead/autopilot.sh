@@ -31,9 +31,15 @@ open_pr() { # $1 = batch
   echo "$PR" > "$S/autopilot_pr_r$k"
 }
 while :; do
-  PR=$(gh pr list --state open --head "milestone/v3-r$N" --json number --jq '.[0].number // empty')
+  PR=$(gh pr list --state open --head "milestone/v3-r$N" --json number,isCrossRepository --jq '[.[]|select(.isCrossRepository|not)][0].number // empty')
   if [ -z "$PR" ]; then open_pr "$N" || { sleep 300; continue; }; PR=$(cat "$S/autopilot_pr_r$N"); fi
   head=$(gh pr view "$PR" --json headRefOid --jq .headRefOid)
+  # only a same-repository PR whose head is this batch's own int head is merged
+  git fetch -q origin
+  trusted=$(git rev-parse -q --verify "origin/int/v3-r$N")
+  meta=$(gh pr view "$PR" --json isCrossRepository,headRepositoryOwner --jq '"\(.isCrossRepository) \(.headRepositoryOwner.login)"')
+  owner=$(gh repo view --json owner --jq .owner.login)
+  [ "$meta" = "false $owner" ] && [ "$head" = "$trusted" ] || { log "UNTRUSTED batch $N PR #$PR: $meta, head ${head:0:10}, int ${trusted:0:10}"; exit 1; }
   log "watching batch $N PR #$PR at ${head:0:10}"
   bash "$S/watch_pr.sh" "$PR" > "$S/autopilot_watch_r$N.log" 2>&1; w=$?
   if [ "$w" = 1 ] && [ ! -e "$S/autopilot_rerun_r$N" ]; then

@@ -27,14 +27,13 @@ echo "master $(git rev-parse --short=9 origin/master), batch head ${merged_head:
 REALMERGE=0
 git diff --quiet "$merged_head" origin/master || { [ "${ALLOW_OTHER:-0}" = 1 ] && REALMERGE=1 && echo "master has other merges: real merge into r$M"; } || { echo "master tree != batch head tree: stop (ALLOW_OTHER=1 after checking git log)"; exit 3; }
 migs=$(git diff --name-only --diff-filter=A origin/master^ origin/master -- 'supabase/migrations/*.sql' | sort)
+for f in $migs; do git cat-file -e "$merged_head:$f" 2>/dev/null || { echo "migration $f is not in the batch head: stop"; exit 3; }; done
 echo "migrations added: ${migs:-none}"
 git checkout -q --detach origin/master
-q --file ${TMPDIR:-/tmp}/deskilo_v.sql 2>/dev/null | grep '"v"'
 for f in $migs; do
   echo "== apply $f"
   q --file "$f" >/dev/null 2>${TMPDIR:-/tmp}/deskilo_apply_err.txt || { echo "APPLY FAILED $f"; head -5 ${TMPDIR:-/tmp}/deskilo_apply_err.txt; exit 1; }
 done
-[ -n "$migs" ] && q --file ${TMPDIR:-/tmp}/deskilo_v.sql 2>/dev/null | grep '"v"'
 gh workflow run web.yml -f ref=master -f deploy=true && echo "pages dispatched"
 for b in "int/${MS:-v2.2}-r$N" "milestone/${MS:-v2.2}-r$N" $(cat "$S/branches_r$N.txt" 2>/dev/null); do
   for r in "$b" "rescue/$b"; do
