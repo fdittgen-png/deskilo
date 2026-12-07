@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- #4690 step 5 (1108, space rental): an office of the business is rented to a billing customer as a booking of the office,
+-- #4690 step 5 (1110, space rental): an office of the business is rented to a billing customer as a booking of the office,
 -- priced by the office's rental fees (the cheapest total for its time), charged to the customer's ledger and reversed
 -- when the rental is cancelled. A finance reader neither prices nor rents; an archived customer, a place with no fee
 -- and the feature off are refused; a second rental of the same time is refused by the place; a repeated request is

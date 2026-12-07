@@ -66,6 +66,6 @@ const Map<WorkspaceFeature, FeatureManifestEntry> organisationFeatureManifest =
         tier: FeatureTier.platform,
         requires: WorkspaceFeature.placeBooking,
         defaultOn: false,
-        since: 1108,
+        since: 1110,
       ),
 };
