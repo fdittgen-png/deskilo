@@ -62,10 +62,11 @@ class _Sessions extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final key = (workspaceId: workspaceId, memberId: memberId);
-    return AsyncReadBody<List<BookableSession>>.part(
+    // the table fills the page, so each read fills it too
+    return AsyncReadBody<List<BookableSession>>(
       value: ref.watch(upcomingSessionsProvider(workspaceId)),
       onRetry: () => ref.invalidate(upcomingSessionsProvider(workspaceId)),
-      data: (sessions) => AsyncReadBody<List<MySessionBooking>>.part(
+      data: (sessions) => AsyncReadBody<List<MySessionBooking>>(
         value: ref.watch(memberSessionBookingsProvider(key)),
         onRetry: () => ref.invalidate(memberSessionBookingsProvider(key)),
         data: (mine) => _table(
