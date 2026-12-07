@@ -4719,6 +4719,7 @@ Vous mettez vos cours une fois dans la semaine ; leurs séances sont créées po
 
 **Bon à savoir**
 
+- Sur un grand écran, l'emploi du temps est la semaine en tableau : une colonne par jour avec ses cours dans l'ordre des heures. Un appui sur un cours l'ouvre ; **Ajouter** au bas d'un jour ajoute un cours ce jour-là, qui commence à la fin du dernier. Les semaines à l'avance et les jours de fermeture se trouvent au-dessus du tableau. Sur un téléphone, c'est la liste par jour.
 - Aucune séance n'est créée un jour de fermeture ni un jour férié ; un cours du samedi ou du dimanche est créé comme les autres.
 - Touchez la ligne du haut qui dit combien de semaines à l'avance, puis **Semaines à l'avance**, pour changer combien de semaines à l'avance les séances sont créées ; chaque heure, les suivantes s'ajoutent.
 - Un intervenant ou une salle déjà occupés à cette heure sont refusés, et le message nomme le jour.
@@ -5881,9 +5882,9 @@ Vous voulez fixer le prix de vos formules : ce que coûte un mois pour chaque pa
 **Étapes**
 
 1. Ouvrez [Facturation](https://fdittgen-png.github.io/deskilo/#/billing) depuis le menu.
-2. Sous **Paliers tarifaires**, réglez **Jusqu'à %**, **Abonnement mensuel** et **Dépassement** sur chaque ligne.
-3. Touchez **Ajouter un palier** pour scinder le dernier palier, ou l'icône moins pour en retirer un.
-4. Choisissez le **Taux de TVA** auquel le tarif est taxé. Il est enregistré dès que vous le choisissez.
+2. Sous **Paliers tarifaires**, le tableau montre la plage, l'abonnement mensuel et le dépassement de chaque palier. Touchez un palier pour régler **Jusqu'à %**, **Abonnement mensuel** et **Dépassement** à côté du tableau, puis touchez **Appliquer**.
+3. Touchez **Ajouter un palier** pour scinder le dernier palier. Pour retirer un palier, ouvrez-le et touchez **Supprimer le palier**.
+4. Choisissez le **Taux de TVA** auquel le tarif est taxé. Il est enregistré avec la page.
 5. Touchez **Enregistrer** pour enregistrer les paliers.
 
 **Bon à savoir**
@@ -5921,14 +5922,14 @@ Vous voulez choisir les pourcentages que vous proposez quand vous donnez une for
 **Étapes**
 
 1. Dans [Facturation](https://fdittgen-png.github.io/deskilo/#/billing), repérez **Niveaux d'abonnement**.
-2. Touchez une valeur prédéfinie (25 %, 50 %, 75 %, 100 %) pour l'activer ou la désactiver.
-3. Pour ajouter la vôtre, saisissez un nombre dans **Niveau (1–100)** et touchez **Ajouter un niveau**.
+2. Le tableau liste les niveaux proposés (25 %, 50 %, 75 %, 100 %) et les vôtres. Touchez un niveau proposé pour l'offrir ou non, puis touchez **Appliquer**.
+3. Pour ajouter le vôtre, touchez **Ajouter un niveau**, saisissez un nombre dans **Niveau (1–100)** et touchez à nouveau **Ajouter un niveau**.
 4. Touchez **Enregistrer**.
 
 **Bon à savoir**
 
 - Les niveaux que vous retenez sont ceux proposés dans l'[Abonnement](#labonnement-dun-membre) d'un membre.
-- Retirez un niveau que vous avez ajouté avec la croix de sa pastille.
+- Pour retirer un niveau que vous avez ajouté, ouvrez-le et touchez **Retirer le niveau**.
 
 **Voir aussi:** [Paliers tarifaires](#paliers-tarifaires)
 
@@ -5953,7 +5954,7 @@ Vous voulez vendre des blocs de jours aux membres qui épuisent leur quota.
 
 **Étapes**
 
-1. Dans [Facturation](https://fdittgen-png.github.io/deskilo/#/billing), repérez **Forfaits de jours**. Chaque ligne affiche les jours, le prix et un interrupteur.
+1. Dans [Facturation](https://fdittgen-png.github.io/deskilo/#/billing), repérez **Forfaits de jours**. Le tableau montre les jours, le prix et le taux de TVA de chaque forfait, et un interrupteur. Touchez un forfait pour le corriger à côté du tableau.
 2. Désactivez un forfait pour arrêter de le vendre, ou activez-le pour le vendre à nouveau.
 3. Pour créer un forfait, suivez [Nouveau forfait](#nouveau-forfait).
 
@@ -5975,14 +5976,14 @@ Vous voulez ajouter un bloc de jours à votre grille de prix.
 
 **Étapes**
 
-1. Dans [Facturation](https://fdittgen-png.github.io/deskilo/#/billing), sous **Nouveau forfait**, saisissez le nom, les jours et le prix.
+1. Dans [Facturation](https://fdittgen-png.github.io/deskilo/#/billing), sous **Forfaits de jours**, touchez **Ajouter un forfait**. Saisissez le nom, les jours et le prix.
 2. Choisissez son **Taux de TVA**.
-3. Touchez **Ajouter un forfait**.
+3. Touchez **Ajouter un forfait** pour l'ajouter.
 
 **Bon à savoir**
 
 - Le forfait est en vente dès qu'il apparaît, activé.
-- Lorsque la fonctionnalité des carnets est activée, un éditeur **Carnets** se trouve en dessous.
+- Lorsque la fonctionnalité des carnets est activée, un tableau **Carnets** se trouve en dessous. Touchez un carnet pour le corriger, ou ajoutez-en un de la même façon.
 
 **Voir aussi:** [Forfaits de jours](#forfaits-de-jours)
 

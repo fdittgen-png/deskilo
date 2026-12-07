@@ -113,7 +113,6 @@
 11 test/features/money/asset_valuations_screen_test.dart
 11 test/features/money/billing_customers_screen_test.dart
 20 test/features/money/billing_party_links_screens_test.dart
-20 test/features/money/billing_screen_test.dart
 11 test/features/money/billing_v2_integration_test.dart
 14 test/features/money/book_profile_sheet_test.dart
 23 test/features/money/einvoice_send_test.dart

@@ -1,0 +1,22 @@
+{
+  "billingBandRange": "da {from} a {to}",
+  "billingBandUsage": "Utilizzo",
+  "billingBandToRange": "Un numero intero da {min} a {max}.",
+  "billingBandTitle": "Fascia {range}",
+  "billingBandApply": "Applica",
+  "billingBandApplyNote": "Resta sulla pagina finché non preme Salva.",
+  "billingLevelSuggested": "Suggerito",
+  "billingLevelOwn": "Proprio",
+  "billingLevelOffered": "Offerto",
+  "billingLevelNotOffered": "Non offerto",
+  "billingLevelKind": "Tipo",
+  "billingLevelTitle": "Livello {level}",
+  "billingRemoveLevel": "Rimuovi il livello",
+  "billingLevelListed": "Questo livello è già nell’elenco.",
+  "billingPackagesNone": "Ancora nessun pacchetto giornaliero.",
+  "billingVatColumn": "IVA",
+  "billingOnColumn": "In vendita",
+  "carnetValidMonths": "{months, plural, one{valido {months} mese} other{valido {months} mesi}}",
+  "carnetValidityColumn": "Validità",
+  "billingBandSummary": "{fee} · eccedenza {overage}"
+}

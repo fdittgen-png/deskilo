@@ -3108,10 +3108,17 @@
   "billingAddPackage": "Paket hinzufügen",
   "billingAdvanceDays": "Tage vor Monatsbeginn",
   "billingAllowCustom": "Individuell verhandelten Wert erlauben",
+  "billingBandApply": "Übernehmen",
+  "billingBandApplyNote": "Bleibt auf der Seite, bis Sie Speichern drücken.",
   "billingBandFee": "Monatsgebühr",
   "billingBandFrom": "ab {from}",
   "billingBandOverage": "Mehrverbrauch",
+  "billingBandRange": "{from} bis {to}",
+  "billingBandSummary": "{fee} · Mehrverbrauch {overage}",
+  "billingBandTitle": "Stufe {range}",
   "billingBandTo": "Bis %",
+  "billingBandToRange": "Eine ganze Zahl von {min} bis {max}.",
+  "billingBandUsage": "Nutzung",
   "billingBandsInvalid": "Die Bänder müssen ansteigen und bei 100 % enden.",
   "billingCustomerArchive": "Archivieren",
   "billingCustomerArchiveAsk": "{name} archivieren? Der Kunde wird für kein neues Angebot, keinen neuen Auftrag und keine neue Rechnung mehr angeboten; bereits erstellte Dokumente nennen ihn weiter.",
@@ -3167,16 +3174,24 @@
   "billingCustomersTitle": "Rechnungskunden",
   "billingCustomersUnavailable": "Rechnungskunden sind auf dieser Installation noch nicht verfügbar. Es wurde nichts geändert.",
   "billingFeeBands": "Gebührenbänder",
+  "billingLevelKind": "Art",
+  "billingLevelListed": "Diese Stufe ist bereits aufgeführt.",
+  "billingLevelNotOffered": "Nicht angeboten",
+  "billingLevelOffered": "Angeboten",
+  "billingLevelOwn": "Eigener",
   "billingLevelRange": "Ein Prozentsatz von 1 bis 100.",
   "@billingLevelRange": {
     "description": "Pricing page, under the new subscription level field: the value typed is not a percentage the page accepts."
   },
+  "billingLevelSuggested": "Vorgeschlagen",
+  "billingLevelTitle": "Stufe {level}",
   "billingLevelValue": "Stufe (1–100)",
   "billingLevels": "Abo-Stufen",
   "billingNewPackage": "Neues Paket",
   "@billingNewPackage": {
     "description": "Title above the new-day-pack form on the billing screen (#537)"
   },
+  "billingOnColumn": "Im Verkauf",
   "billingPackageDays": "Tage",
   "billingPackageDaysInvalid": "Eine ganze Zahl von Tagen, mindestens 1.",
   "@billingPackageDaysInvalid": {
@@ -3198,6 +3213,7 @@
   "billingPackageSummary": "{days, plural, one{{days} Tag · {price}} other{{days} Tage · {price}}}",
   "billingPackages": "Tagespakete",
   "billingPackagesHint": "Mitglieder im Paket-Tarif kaufen diese, wenn ihre Tage aufgebraucht sind.",
+  "billingPackagesNone": "Noch kein Tagespaket.",
   "billingPricesVatHint": "Preise sind brutto — die USt {rate} (Standardsatz des Space) ist enthalten.",
   "@billingPricesVatHint": {
     "description": "Hint under the billing fee-band section under a VAT-charging regime (#537)",
@@ -3208,6 +3224,7 @@
     }
   },
   "billingRemoveBand": "Band entfernen",
+  "billingRemoveLevel": "Stufe entfernen",
   "billingRulesSaved": "Rechnungsplan gespeichert.",
   "billingRulesSubtitle": "Wann Abo- und Monatsabschluss-Rechnungen rausgehen",
   "billingRulesTitle": "Rechnungsplan",
@@ -3246,6 +3263,7 @@
   "billingUsageSection": "Der gerade beendete Monat",
   "billingUsageWhenZero": "Auch wenn nichts zu zahlen ist",
   "billingUsageWhenZeroHint": "Sendet ein Dokument über null — als Bestätigung, dass das Abo den ganzen Monat abgedeckt hat.",
+  "billingVatColumn": "MwSt.",
   "blockPersonAction": "Person blockieren",
   "blockPersonConfirm": "{name} blockieren? Sie sehen und erreichen einander nicht mehr. Sie können das unter Ich rückgängig machen.",
   "@blockPersonConfirm": {
@@ -4348,7 +4366,9 @@
   "carnetSell": "Mehrfachkarte verkaufen",
   "carnetSold": "Mehrfachkarte verkauft — einmal auf der Monatsabrechnung berechnet.",
   "carnetSummary": "{halfDays, plural, one{{halfDays} Halbtag · {price}} other{{halfDays} Halbtage · {price}}}",
+  "carnetValidMonths": "{months, plural, one{{months} Monat gültig} other{{months} Monate gültig}}",
   "carnetValidity": "Gültig (Monate, leer = läuft nie ab)",
+  "carnetValidityColumn": "Gültigkeit",
   "carnetValidityInvalid": "Eine ganze Zahl von Monaten, oder nichts für kein Ende.",
   "@carnetValidityInvalid": {
     "description": "Pricing page, under a new carnet's validity in months: a whole number, or empty for a carnet that never ends."
@@ -21638,6 +21658,8 @@
     "description": "#3633 what I hold"
   },
   "sessionTimetableAdd": "Kurs zur Woche hinzufügen",
+  "sessionTimetableAddOn": "Einen Kurs am {day} hinzufügen",
+  "sessionTimetableAddShort": "Hinzufügen",
   "sessionTimetableCapacity": "Plätze",
   "sessionTimetableCapacityRange": "Plätze von 1 bis {max}.",
   "sessionTimetableChoosePractitioner": "Wählen Sie eine Fachkraft.",
@@ -21646,6 +21668,7 @@
   "sessionTimetableClockAfter": "Zeit nach der Umstellung",
   "sessionTimetableClockBefore": "Zeit vor der Umstellung",
   "sessionTimetableClockChange": "Wenn an dem Tag die Uhr umgestellt wird",
+  "sessionTimetableDayCount": "{count, plural, =0{Kein Kurs} one{{count} Kurs} other{{count} Kurse}}",
   "sessionTimetableDuration": "Dauer in Minuten",
   "sessionTimetableDurationRange": "Von {min} bis {max} Minuten.",
   "sessionTimetableEdit": "Eintrag im Stundenplan bearbeiten",

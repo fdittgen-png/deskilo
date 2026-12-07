@@ -160,7 +160,7 @@ void main() {
   }
 
   testWidgets(
-    '/billing: Save waits for a change; a word typed in an add row asks before the back button leaves',
+    '/billing: Save waits for a change; a level added in its task is a change the Save sends, and leaving asks',
     (tester) async {
       await _open(tester, '/billing');
       expect(
@@ -174,18 +174,14 @@ void main() {
         reason: 'the packs\' switches say they write at once',
       );
 
-      final level = find.descendant(
-        of: find.byKey(const ValueKey('billing-level-value')),
-        matching: find.byType(EditableText),
-      );
-      await tester.ensureVisible(level.first);
-      await tester.enterText(level.first, '30');
+      // #4689 -- a level is added in a task beside the levels' table; the page holds it until Save
+      await tester.ensureVisible(find.byKey(const ValueKey('billing-new-level')));
+      await tester.tap(find.byKey(const ValueKey('billing-new-level')));
       await _settle(tester);
-      expect(
-        _saveOffered(tester, 'billing-save'),
-        isFalse,
-        reason: 'an add row is not a setting the Save sends',
-      );
+      await tester.enterText(find.byKey(const ValueKey('billing-level-value')), '30');
+      await tester.tap(find.byKey(const ValueKey('billing-add-level')));
+      await _settle(tester);
+      expect(_saveOffered(tester, 'billing-save'), isTrue, reason: 'the added level is a setting the Save sends');
 
       await _goBack(tester);
       expect(
