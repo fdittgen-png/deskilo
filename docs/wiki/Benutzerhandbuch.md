@@ -6798,8 +6798,8 @@ Ein Satz ändert sich ab einem bestimmten Datum. Frühere Leistungen behalten de
 
 1. Öffnen Sie [USt](https://fdittgen-png.github.io/deskilo/#/vat) und stellen Sie sicher, dass der Satz gespeichert ist.
 2. Tippen Sie beim Satz auf die Schaltfläche **Änderung per Gesetz**.
-3. Geben Sie **Neuer Satz %** und **Wirksam ab (JJJJ-MM-TT)** ein.
-4. Tippen Sie im Dialog auf **Speichern**, dann auf dem Bildschirm auf **Speichern**.
+3. Geben Sie **Neuer Satz %** und **Wirksam ab** ein, so geschrieben, wie Sie Daten schreiben, oder im Kalender gewählt. Ein Tag, der nicht nach dem Beginn des jetzigen Satzes liegt, wird unter dem Feld gemeldet; nichts Eingegebenes geht verloren.
+4. Tippen Sie im Seitenbereich (auf dem Telefon in einem Blatt) auf **Speichern**, dann auf dem Bildschirm auf **Speichern**.
 
 **Gut zu wissen**
 

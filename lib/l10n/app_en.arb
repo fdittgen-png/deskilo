@@ -62967,10 +62967,6 @@
   "@vatChangeByLawExplainer": {
     "description": "#985 VAT versions and counterparty: vatChangeByLawExplainer"
   },
-  "vatChangeInvalid": "A percentage between 0 and 99.99 and a date after the rate's start are needed.",
-  "@vatChangeInvalid": {
-    "description": "#985 VAT versions and counterparty: vatChangeInvalid"
-  },
   "vatChangeNeedsSave": "Save the rate first; then change it by law.",
   "@vatChangeNeedsSave": {
     "description": "#985 VAT versions and counterparty: vatChangeNeedsSave"
@@ -63291,9 +63287,18 @@
   "@vatDeclarationBasisServicePeriod": {
     "description": "#2355 vat tax point: vatDeclarationBasisServicePeriod"
   },
-  "vatEffectiveDate": "Effective date (YYYY-MM-DD)",
+  "vatEffectiveDate": "Effective date",
   "@vatEffectiveDate": {
     "description": "#985 VAT versions and counterparty: vatEffectiveDate"
+  },
+  "vatEffectiveDateAfter": "A day after {date}, when the current rate started.",
+  "@vatEffectiveDateAfter": {
+    "description": "#4659 the change by law: the day must come after the current version started; date is that start, formatted",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
   },
   "vatEmpty": "No rate yet — invoices show no VAT.",
   "@vatEmpty": {
@@ -63439,6 +63444,10 @@
   "@vatNewPercent": {
     "description": "#985 VAT versions and counterparty: vatNewPercent"
   },
+  "vatNewPercentInvalid": "A percentage between 0 and 99.99.",
+  "@vatNewPercentInvalid": {
+    "description": "#4659 the change by law: a new rate that is not a percentage between 0 and 99.99, said under the field"
+  },
   "vatPdfNet": "Net",
   "@vatPdfNet": {
     "description": "Invoice PDF: the net (tax-exclusive) subtotal"
@@ -63460,13 +63469,13 @@
   "@vatRateDefaultTooltip": {
     "description": "Tooltip of the default-rate radio"
   },
-  "vatRateIncomplete": "Every rate needs a name and a percentage between 0 and 99.99.",
-  "@vatRateIncomplete": {
-    "description": "Validation: a rate needs a name and a percentage"
-  },
   "vatRateLabelField": "Name",
   "@vatRateLabelField": {
     "description": "Rate name field ('Standard')"
+  },
+  "vatRateNameRequired": "A rate needs a name.",
+  "@vatRateNameRequired": {
+    "description": "#4659 a VAT rate saved without a name, said under its name field"
   },
   "vatRatePercentField": "Rate %",
   "@vatRatePercentField": {
