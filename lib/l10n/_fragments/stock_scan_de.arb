@@ -30,5 +30,9 @@
   "stockScanConfirm": "Wenn die Kamera einen Code liest",
   "stockScanConfirmNone": "Nichts tun",
   "stockScanConfirmVibrate": "Vibrieren",
-  "stockScanConfirmClick": "Klicken"
+  "stockScanConfirmClick": "Klicken",
+  "stockScanSaved": "Scanner-Einstellungen gespeichert.",
+  "@stockScanSaved": {
+    "description": "#4646 the scanner block of Stock settings: its Save done; the confirmation names what was saved"
+  }
 }

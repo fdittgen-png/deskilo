@@ -16794,6 +16794,10 @@
       }
     }
   },
+  "pricingSaved": "Prezzi salvati.",
+  "@pricingSaved": {
+    "description": "#4646 the pricing page: its Save done; the confirmation names what was saved"
+  },
   "printLabelsAction": "Stampare etichette",
   "printLabelsAllShown": "Tutti quelli mostrati",
   "printLabelsChooseAgain": "Formato da scegliere di nuovo (era «{text}»)",
@@ -25159,6 +25163,10 @@
   "stockScanRefusedCode": "Il codice {code} non indica nulla che questo modulo possa usare.",
   "stockScanRefusedPlace": "{place} non può ricevere merce.",
   "stockScanSave": "Salva le impostazioni dello scanner",
+  "stockScanSaved": "Impostazioni dello scanner salvate.",
+  "@stockScanSaved": {
+    "description": "#4646 the scanner block of Stock settings: its Save done; the confirmation names what was saved"
+  },
   "stockScanSettingsHint": "Uno scanner in modalità tastiera digita il codice e preme Invio. Queste due impostazioni sono di questo dispositivo: un codice digitato più in fretta dell’intervallo qui sotto è considerato una scansione.",
   "stockScanSettingsTitle": "Scanner",
   "stockScanTerminator": "Cosa termina un codice scansionato",
