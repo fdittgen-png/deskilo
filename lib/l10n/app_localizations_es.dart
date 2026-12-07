@@ -36429,7 +36429,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sessionRoomPlaceNotice =>
-      'Las clases de esta sala y las reservas de este espacio, o de un espacio por encima o por debajo, nunca se solapan.';
+      'Una sala de clases es una oficina, una mesa o una planta entera, nunca un solo puesto. Sus clases y las reservas de ese espacio, o de un espacio por encima o dentro, nunca se solapan.';
 
   @override
   String get sessionRoomsEmpty => 'Aún no hay salas.';

@@ -5,6 +5,7 @@
 // #3631 (studio S2) -- its class, Yoga, and the timetable that gives it twice a week within Inès's hours.
 import '../../../features/sessions/providers/session_providers.dart';
 import '../data/demo_money.dart';
+import 'demo_space_seed.dart' show DemoSpace;
 
 /// The Demo roster's class started this long ago; its first person arrived this much before it.
 const _rosterUnderWay = Duration(minutes: 30);
@@ -13,7 +14,14 @@ const _rosterArrivedEarly = Duration(minutes: 5);
 /// The rooms of the reference business.
 const demoSessionRooms = <String, List<SessionRoom>>{
   'ws-1': [
-    SessionRoom(id: 'demo-room-studio', name: 'Studio Lumière', kind: 'Studio', capacity: 14),
+    // #4690 -- the class room is the studio office of the plan's second floor, as a whole (an office, never a seat)
+    SessionRoom(
+      id: 'demo-room-studio',
+      name: 'Studio Lumière',
+      kind: 'Studio',
+      capacity: 14,
+      place: (kind: 'office', id: DemoSpace.studio),
+    ),
     SessionRoom(id: 'demo-room-cabin', name: 'Cabine 2', kind: 'Cabine'),
     SessionRoom(id: 'demo-room-old', name: 'Petit salon', kind: 'Studio', capacity: 6, retired: true),
   ],

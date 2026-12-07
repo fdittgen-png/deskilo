@@ -36586,7 +36586,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get sessionRoomPlaceNotice =>
-      'Les cours de cette salle et les réservations de cet espace, ou d\'un espace au-dessus ou en dessous, ne se chevauchent jamais.';
+      'Une salle de cours est un bureau, une table ou un étage entier, jamais un seul poste. Ses cours et les réservations de cet espace, ou d\'un espace au-dessus ou à l\'intérieur, ne se chevauchent jamais.';
 
   @override
   String get sessionRoomsEmpty => 'Aucune salle pour l\'instant.';

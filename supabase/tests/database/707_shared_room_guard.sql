@@ -2,14 +2,13 @@
 -- #4690 step 1: a class room is a place, and a class and a booking of that place never meet. A room placed at an office
 -- refuses a class while a seat below it is booked (DKO15); a booking of the office, of the level above it or of a seat
 -- below it is refused while the class holds the room (DKK37), and a seat of another office is not. A class's buffers count
--- on both sides. A cancelled booking frees the slot. A room on a seat meets a booking of the desk above it; a room on an
+-- on both sides. A cancelled booking frees the slot. A room on a table meets a booking of that table; a room on an
 -- office meets a booking of the office itself and of its level. A room without a place is not guarded, and a room is
 -- given a place only of its own business and not while its classes meet bookings there. The timetable skips an
--- occurrence that meets a booking and says so, never double-booking. The upgrade of 1105 over rooms in the shape before it
--- (a seat link of the room's own business, one to no seat of the business, none) gives the place where the seat is the
--- business's and keeps every seat link as typed; the block between the UPGRADE markers is 1105's own text. Rolled back.
+-- occurrence that meets a booking and says so, never double-booking. (A room is never a seat since 1111; the upgrade of
+-- 1105 and 1111 over the old seat links is proved in 713.) Rolled back.
 begin;
-select plan(27);
+select plan(23);
 
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
 select ('00000000-0000-4000-8000-00004690f00' || n)::uuid, '00000000-0000-0000-0000-000000000000', 'authenticated',
@@ -49,11 +48,11 @@ insert into public.session_practitioners (id, workspace_id, display_name) values
 insert into public.session_practitioner_services (workspace_id, practitioner_id, service_id) values
   (current_setting('t.ws')::uuid, '00000000-0000-4000-8000-0000004690b2', '00000000-0000-4000-8000-0000004690b1'),
   (current_setting('t.ws')::uuid, '00000000-0000-4000-8000-0000004690b3', '00000000-0000-4000-8000-0000004690b1');
--- R on the office, R2 without a place, R3 on a seat
+-- R on the office, R2 without a place, R3 on the table
 insert into public.session_rooms (id, workspace_id, name, capacity, place_kind, place_id) values
   ('00000000-0000-4000-8000-0000004690c1', current_setting('t.ws')::uuid, 'Salle O', 12, 'office', '00000000-0000-4000-8000-0000004690a2'),
   ('00000000-0000-4000-8000-0000004690c2', current_setting('t.ws')::uuid, 'Annexe', 12, null, null),
-  ('00000000-0000-4000-8000-0000004690c3', current_setting('t.ws')::uuid, 'Seat room', 1, 'seat', '00000000-0000-4000-8000-0000004690a4');
+  ('00000000-0000-4000-8000-0000004690c3', current_setting('t.ws')::uuid, 'Table room', 1, 'desk', '00000000-0000-4000-8000-0000004690a3');
 
 -- a booking tomorrow (UTC hours, minutes past the hour); a class tomorrow in a room, by a practitioner, with its buffers
 create function pg_temp.book(p_kind text, p_id text, p_from numeric, p_to numeric, p_member text) returns void language plpgsql as $$
@@ -107,10 +106,10 @@ update public.reservations set status = 'cancelled'
    and starts_at = date_trunc('day', now()) + interval '1 day' + interval '15 hours 30 minutes';
 select lives_ok($$select pg_temp.cls('00000000-0000-4000-8000-0000004690c1', 16, 17, 30)$$, 'the booking cancelled, the class takes the slot');
 
--- ── a room on a seat, a room on the office: bookings above and at the place ──
+-- ── a room on the table, a room on the office: bookings at the place and above it ──
 select lives_ok($$select pg_temp.book('desk_id', '00000000-0000-4000-8000-0000004690a3', 18, 19, 't.m2')$$, 'the desk is booked 18-19');
 select throws_ok($$select pg_temp.cls('00000000-0000-4000-8000-0000004690c3', 18.5, 19.5)$$, 'DKO15', null,
-                 'a class in the room on a seat of that desk is refused');
+                 'a class in the room on that table is refused');
 select lives_ok($$select pg_temp.book('office_id', '00000000-0000-4000-8000-0000004690a2', 20, 21, 't.m3')$$, 'the office is booked 20-21');
 select throws_ok($$select pg_temp.cls('00000000-0000-4000-8000-0000004690c1', 20.5, 21.5)$$, 'DKO15', null,
                  'a class in the room on that very office is refused');
@@ -124,7 +123,7 @@ select lives_ok($$select pg_temp.cls('00000000-0000-4000-8000-0000004690c2', 9.5
 select throws_ok($$update public.session_rooms set place_kind = 'office', place_id = '00000000-0000-4000-8000-0000004690a2'
                     where id = '00000000-0000-4000-8000-0000004690c2'$$, 'DKO15', null,
                  'that room is not placed on the office while its class meets the booked seat');
-select throws_ok($$update public.session_rooms set place_kind = 'seat', place_id = '00000000-0000-4000-8000-0000004690b1'
+select throws_ok($$update public.session_rooms set place_kind = 'desk', place_id = '00000000-0000-4000-8000-0000004690b1'
                     where id = '00000000-0000-4000-8000-0000004690c2'$$, 'DKO01', null,
                  'a room is a place of its own business only');
 
@@ -142,45 +141,6 @@ select set_config('t.gen', public.session_entry_save(current_setting('t.ws')::uu
 reset role;
 select is(jsonb_array_length(current_setting('t.gen')::jsonb -> 'sessions' -> 'skipped'), 1,
           'the occurrence that meets the booked office is skipped and reported, not made');
-
--- ── the upgrade of 1105 over rooms in the shape before it ──
-insert into public.session_rooms (id, workspace_id, name, capacity, seat_id) values
-  ('00000000-0000-4000-8000-0000004690d1', current_setting('t.ws')::uuid, 'Linked', 1, '00000000-0000-4000-8000-0000004690a5'),
-  ('00000000-0000-4000-8000-0000004690d3', current_setting('t.ws')::uuid, 'Unlinked', 4, null);
--- a link to a seat of another business, as an older writer could leave it (the link's check off for this one row)
-insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by) values
-  ('00000000-0000-4000-8000-0000004690e1', 'Elsewhere', 'FR', 'EUR', 'Europe/Paris', '00000000-0000-4000-8000-00004690f001');
-insert into public.levels (id, workspace_id, name) values
-  ('00000000-0000-4000-8000-0000004690e2', '00000000-0000-4000-8000-0000004690e1', 'E');
-insert into public.offices (id, workspace_id, level_id, name, x, y, w, h) values
-  ('00000000-0000-4000-8000-0000004690e3', '00000000-0000-4000-8000-0000004690e1', '00000000-0000-4000-8000-0000004690e2', 'EO', 0, 0, 10, 10);
-insert into public.desks (id, workspace_id, office_id, x, y, w, h) values
-  ('00000000-0000-4000-8000-0000004690e4', '00000000-0000-4000-8000-0000004690e1', '00000000-0000-4000-8000-0000004690e3', 1, 1, 4, 2);
-insert into public.seats (id, workspace_id, desk_id, x, y) values
-  ('00000000-0000-4000-8000-0000004690ff', '00000000-0000-4000-8000-0000004690e1', '00000000-0000-4000-8000-0000004690e4', 1, 1);
-alter table public.session_rooms disable trigger session_rooms_seat;
-insert into public.session_rooms (id, workspace_id, name, capacity, seat_id) values
-  ('00000000-0000-4000-8000-0000004690d2', current_setting('t.ws')::uuid, 'Stray link', 1, '00000000-0000-4000-8000-0000004690ff');
-alter table public.session_rooms enable trigger session_rooms_seat;
-
--- BEGIN UPGRADE 1105_session_room_is_a_place.sql
-update public.session_rooms r
-   set place_kind = 'seat', place_id = r.seat_id
- where r.seat_id is not null and r.place_id is null
-   and exists (select 1 from public.seats s where s.id = r.seat_id and s.workspace_id = r.workspace_id);
--- END UPGRADE
-
-select is((select (place_kind, place_id)::text from public.session_rooms where id = '00000000-0000-4000-8000-0000004690d1'),
-          '(seat,00000000-0000-4000-8000-0000004690a5)', 'a room linked to a seat of its business is that seat');
-select is((select place_id from public.session_rooms where id = '00000000-0000-4000-8000-0000004690d2'), null::uuid,
-          'a link to a seat of another business gives no place');
-select is((select place_id from public.session_rooms where id = '00000000-0000-4000-8000-0000004690d3'), null::uuid,
-          'a room without a link stays without a place');
-select is((select string_agg(coalesce(seat_id::text, '-'), ',' order by name) from public.session_rooms
-            where id in ('00000000-0000-4000-8000-0000004690d1', '00000000-0000-4000-8000-0000004690d2',
-                         '00000000-0000-4000-8000-0000004690d3')),
-          '00000000-0000-4000-8000-0000004690a5,00000000-0000-4000-8000-0000004690ff,-',
-          'every seat link is kept as typed');
 
 select * from finish();
 rollback;
