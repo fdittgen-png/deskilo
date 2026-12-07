@@ -16738,6 +16738,29 @@ class AppLocalizationsDe extends AppLocalizations {
   String get handoffVoided => 'Storniert';
 
   @override
+  String get heldClassesNone => 'In diesem Monat wurde kein Kurs gehalten.';
+
+  @override
+  String get heldClassesTitle => 'Für diesen Kunden gehaltene Kurse';
+
+  @override
+  String heldClassesTotal(int hours, int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '$hours Stunden',
+      one: '$hours Stunde',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes Minuten',
+      one: '$minutes Minute',
+    );
+    return '$_temp0 $_temp1 insgesamt';
+  }
+
+  @override
   String get helpContents => 'Inhalt';
 
   @override
@@ -27610,6 +27633,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get partyLinkIntroTeacher =>
       'Eine Lehrkraft mit eigenem Unternehmen auf DesKilo: Geben Sie den Verknüpfungscode ein, den dieses Unternehmen Ihnen gegeben hat; dessen Administrator bestätigt. Die Verknüpfung sagt, wer die Lehrkraft ist; sie liest nichts und gewährt nichts.';
+
+  @override
+  String partyLinkShareHours(String business) {
+    return 'Gehaltene Kurse und ihre Stunden mit $business teilen';
+  }
 
   @override
   String get partyLinkTitle => 'Eigenes Unternehmen';

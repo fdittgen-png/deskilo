@@ -32,6 +32,10 @@ class FakePartyLinkRepository implements PartyLinkRepository {
   /// The teachers' and suppliers' names, by id: a subject that is not here is unknown.
   final Map<String, String> subjectNames = {};
 
+  /// #4690 step 4 -- the classes a teacher held, by the teacher's id: what a host that shares them lets the teacher's
+  /// business read.
+  List<HeldClass> Function(String practitionerId) classesOf = (_) => const [];
+
   /// A name the [subjectNames] do not hold (the Demo reads its teachers and suppliers as they are).
   String? Function(String subjectId) nameOf = (_) => null;
 
@@ -61,14 +65,14 @@ class FakePartyLinkRepository implements PartyLinkRepository {
   void seed(String host, PartyLink link) => _links.add((host: host, link: link));
 
   /// A link [host] asked of [targetWorkspaceId] for its teacher or supplier ([kind] as the server writes it), confirmed
-  /// [decidedAt]: the Demo's seed, without the money domain's words.
+  /// on [on]'s days: the Demo's seed, without the money domain's words.
   void seedConfirmed({
     required String host,
     required String kind,
     required String subjectId,
     required String targetWorkspaceId,
-    required DateTime requestedAt,
-    required DateTime decidedAt,
+    required ({DateTime asked, DateTime decided}) on,
+    bool hoursShared = false,
   }) => seed(
     host,
     PartyLink(
@@ -77,9 +81,10 @@ class FakePartyLinkRepository implements PartyLinkRepository {
       subjectId: subjectId,
       targetWorkspaceId: targetWorkspaceId,
       state: BillingPartyLinkState.confirmed,
-      requestedAt: requestedAt,
-      decidedAt: decidedAt,
+      requestedAt: on.asked,
+      decidedAt: on.decided,
       business: businesses[targetWorkspaceId] ?? '',
+      hoursShared: hoursShared,
     ),
   );
 
@@ -182,5 +187,44 @@ class FakePartyLinkRepository implements PartyLinkRepository {
     if (l.link.state == BillingPartyLinkState.refused) _refuse(BillingPartyLinkRefusalKind.alreadyDecided);
     _links[i] = (host: l.host, link: l.link.withState(BillingPartyLinkState.revoked, _clock()));
     if (l.link.state == BillingPartyLinkState.requested) onEnded?.call(linkId);
+  }
+
+  @override
+  Future<void> shareHours(String linkId, {required bool share}) async {
+    calls.add('shareHours');
+    final i = _indexOf(linkId);
+    final l = _links[i];
+    if (l.link.kind != PartyLinkKind.teacher ||
+        l.link.state != BillingPartyLinkState.confirmed ||
+        !await mayManage(l.host, l.link.kind)) {
+      _refuse(BillingPartyLinkRefusalKind.unknown);
+    }
+    _links[i] = (host: l.host, link: l.link.withHoursShared(shared: share));
+  }
+
+  @override
+  Future<List<TeacherHours>> hoursOf(String workspaceId, String hostWorkspaceId, DateTime from, DateTime to) async {
+    if (to.isBefore(from) || to.difference(from).inDays > 366) _refuse(BillingPartyLinkRefusalKind.conflict);
+    final shared = [
+      for (final l in _links)
+        if (l.host == hostWorkspaceId &&
+            l.link.targetWorkspaceId == workspaceId &&
+            l.link.kind == PartyLinkKind.teacher &&
+            l.link.state == BillingPartyLinkState.confirmed &&
+            l.link.hoursShared)
+          l.link,
+    ];
+    if (shared.isEmpty) _refuse(BillingPartyLinkRefusalKind.unknown);
+    return [
+      for (final link in shared)
+        TeacherHours(
+          linkId: link.id,
+          teacher: _nameOf(link.subjectId) ?? '',
+          classes: [
+            for (final c in classesOf(link.subjectId))
+              if (!c.day.isBefore(from) && !c.day.isAfter(to) && !c.endsAt.isAfter(_clock())) c,
+          ],
+        ),
+    ];
   }
 }

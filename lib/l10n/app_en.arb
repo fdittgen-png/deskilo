@@ -21857,6 +21857,26 @@
   "@handoffVoided": {
     "description": "#1640 accountant_handoff"
   },
+  "heldClassesNone": "No class held in this month.",
+  "@heldClassesNone": {
+    "description": "Shown when no class was held in the month chosen."
+  },
+  "heldClassesTitle": "Classes held for this customer",
+  "@heldClassesTitle": {
+    "description": "Heading, on a billing customer's record, of the classes the customer's teachers held for it, shared by the customer."
+  },
+  "heldClassesTotal": "{hours, plural, one{{hours} hour} other{{hours} hours}} {minutes, plural, one{{minutes} minute} other{{minutes} minutes}} in all",
+  "@heldClassesTotal": {
+    "description": "The hours of the classes held in the month: {hours} whole hours, {minutes} the minutes left.",
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "helpContents": "Contents",
   "@helpContents": {
     "description": "Shown as a tooltip in help screen (help)."
@@ -36024,6 +36044,15 @@
   "partyLinkIntroTeacher": "A teacher who runs their own business on DesKilo: type the link code that business gave you, and its administrator confirms. The link says who the teacher is; it reads nothing and grants nothing.",
   "@partyLinkIntroTeacher": {
     "description": "Explains, on a teacher's record, how to link the teacher to their own DesKilo business with a link code."
+  },
+  "partyLinkShareHours": "Share the classes held and their hours with {business}",
+  "@partyLinkShareHours": {
+    "description": "On a teacher's link, the host's switch that lets the teacher's own business read the classes held; {business} is that business's name.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
   },
   "partyLinkTitle": "Their own business",
   "@partyLinkTitle": {
