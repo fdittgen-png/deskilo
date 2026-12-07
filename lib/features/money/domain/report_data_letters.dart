@@ -346,7 +346,8 @@ Map<String, Object?> workspaceReportData(
         {'label': service.name, 'amount': currency.formatMinor(service.priceCents)},
     ],
     'vat': const <Map<String, Object?>>[],
-    ...legalMentionData(strings, workspace, reference: reference),
+    // #4522 -- the business's terms in force: the default profile's clauses
+    ...legalMentionData(strings, workspace, reference: reference, memberTerms: facts.terms),
   };
 }
 

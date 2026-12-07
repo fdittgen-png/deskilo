@@ -707,6 +707,7 @@ Un profil de paiement dit quand une facture ou une facture fournisseur est due :
 **Bon à savoir**
 
 - Une facture est due selon le profil de son membre, sinon le profil par défaut, sinon les jours des réglages de relance. La date est fixée à l’émission : changer un profil ensuite ne déplace aucune facture émise.
+- L'impression suit aussi le profil : une facture, un brouillon ou une proforma, le relevé, la convention et la lettre de paiement d'un membre impriment les clauses de paiement du profil en vigueur (celui du membre, sinon le profil par défaut), et le rapport de l'entreprise celles du profil par défaut. Le texte de loi des pénalités de retard et de l'indemnité de recouvrement est cité pour le pays de l'entreprise. Une clause que l'entreprise a rédigée elle-même dans ses mentions de facture l'emporte toujours.
 - Une facture fournisseur propose son échéance d’après le profil de son fournisseur, sinon d’après les jours du fournisseur.
 - Le profil par défaut ne se retire jamais : faites d’abord d’un autre le profil par défaut. Un profil n’est jamais supprimé.
 - Les textes que l’entreprise imprimait déjà comme conditions de paiement sont gardés dans un profil intégré, **Les conditions de l'entreprise**, qui est le profil par défaut là où les réglages de relance indiquent leurs jours.
