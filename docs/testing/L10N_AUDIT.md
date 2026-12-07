@@ -6,7 +6,7 @@ Every string in `lib/` that reaches a member's eyes and does NOT come from `AppL
 
 Positions read: label, field label, field hint, field helper, field error, field counter, field prefix, field suffix, tooltip, accessibility label, title, subtitle, dismiss label, document lines, bullet list, paragraphs, the text of Text/SelectableText/TextSpan, a tooltip's message, the four snack helpers and a semantics label. Keys, paths, wire values, formats, trace text and literals made only of interpolations are not user-facing and are not listed.
 
-98 literal(s) in 23 file(s) — each a written decision below. Anything outside them fails `test/lint/l10n_audit_test.dart`.
+99 literal(s) in 23 file(s) — each a written decision below. Anything outside them fails `test/lint/l10n_audit_test.dart`.
 
 | file | symbol/widget | literal | surface | action |
 |---|---|---|---|---|
@@ -90,8 +90,9 @@ Positions read: label, field label, field hint, field helper, field error, field
 | `lib/core/instance/instance_builder.dart:25` | label | Tokyo (ap-northeast-1) | core/instance | KEEP_NON_UI_LITERAL |
 | `lib/core/instance/instance_builder.dart:26` | label | Sydney (ap-southeast-2) | core/instance | KEEP_NON_UI_LITERAL |
 | `lib/core/instance/instance_builder.dart:27` | label | São Paulo (sa-east-1) | core/instance | KEEP_NON_UI_LITERAL |
-| `lib/features/money/data/in_memory_payment_term_profile_repository.dart:30` | label | Net 30 | features/money | KEEP_NON_UI_LITERAL |
-| `lib/features/money/data/in_memory_payment_term_profile_repository.dart:37` | label | 45 days end of month | features/money | KEEP_NON_UI_LITERAL |
+| `lib/features/money/data/in_memory_payment_term_profile_repository.dart:33` | label | Net 10 | features/money | KEEP_NON_UI_LITERAL |
+| `lib/features/money/data/in_memory_payment_term_profile_repository.dart:41` | label | Net 30 | features/money | KEEP_NON_UI_LITERAL |
+| `lib/features/money/data/in_memory_payment_term_profile_repository.dart:48` | label | 45 days end of month | features/money | KEEP_NON_UI_LITERAL |
 | `lib/features/money/presentation/report_sample_data.dart:20` | title | Receipt R-00042 | features/money | KEEP_NON_UI_LITERAL |
 | `lib/features/money/presentation/report_sample_data.dart:27` | label | Cash | features/money | KEEP_NON_UI_LITERAL |
 | `lib/features/money/presentation/widgets/report_texts_panel.dart:186` | field label | text.$key | features/money | KEEP_NON_UI_LITERAL |
