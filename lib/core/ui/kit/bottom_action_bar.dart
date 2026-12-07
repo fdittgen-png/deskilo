@@ -35,7 +35,10 @@ class _BottomActionBarState extends State<BottomActionBar> {
   /// Says the bar's height once it is laid out, and again when it changes.
   void _report() {
     if (!mounted) return;
-    final height = context.size?.height ?? 0;
+    // a bar not laid out this frame (offstage, in a sheet still opening) has no size yet: nothing to report
+    final box = context.findRenderObject();
+    if (box is! RenderBox || !box.hasSize) return;
+    final height = box.size.height;
     if (height == _reported) return;
     _reported = height;
     BottomActionBarInset.height.value = height;
