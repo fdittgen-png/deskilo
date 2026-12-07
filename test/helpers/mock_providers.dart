@@ -32,6 +32,7 @@ import 'package:deskilo/core/demo/data/demo_kiosk_devices.dart';
 import 'package:deskilo/core/demo/data/demo_sessions.dart';
 import 'package:deskilo/core/demo/data/device_prefs.dart' show InMemoryMainActivityFirstStore;
 import 'package:deskilo/core/demo/data/fake_organisation_repository.dart';
+import 'package:deskilo/core/demo/data/fake_party_links.dart';
 import 'package:deskilo/core/demo/data/finance_kpi_repository.dart'
     show DemoRecordedPaymentsRepository;
 import 'package:deskilo/core/demo/data/guest_participation_repository.dart';
@@ -129,6 +130,7 @@ import 'package:deskilo/features/money/domain/usage_record.dart';
 import 'package:deskilo/features/money/domain/vat_filing_profile.dart';
 import 'package:deskilo/features/money/providers/account_activity_providers.dart';
 import 'package:deskilo/features/money/providers/accounting_export_profile_providers.dart';
+import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/company_lookup_providers.dart';
 import 'package:deskilo/features/money/providers/credit_move_providers.dart';
 import 'package:deskilo/features/money/providers/credit_providers.dart';
@@ -755,7 +757,9 @@ List<Override> standardTestOverrides({
           ({required bytes, required fileName, required mimeType, text}) async =>
               FileShareOutcome.sent,
     ),
-    memberRolesFromFeatures, // #4690
+    ...memberRolesFromFeatures, // #4690
+    // #4690 step 3 -- the teachers' and suppliers' business links, none asked
+    partyLinkRepositoryProvider.overrideWithValue(FakePartyLinkRepository(businesses: const {}, useCode: (_, _) => null)),
   ];
 }
 

@@ -3159,6 +3159,8 @@ Wählen Sie **Lieferantenverbindlichkeiten anzeigen**, um dessen Rechnungen und 
 
 Ein Lieferant, der auch eines Ihrer Mitglieder ist (eine Lehrkraft, die Ihnen Matten verkauft, ein Mitglied, das Ihre Stühle repariert), kann mit diesem Mitglied als dieselbe Person verknüpft werden: Wählen Sie im Lieferantendatensatz **Mit Mitglied verknüpfen** und dann das Mitglied; ein Mitglied mit dem Namen des Lieferanten steht zuerst. Der Datensatz zeigt dann **Auch Mitglied**, die Seite des Mitglieds **Auch Lieferant**. Die Verknüpfung bewegt kein Geld: Was Sie dem Lieferanten schulden und was das Mitglied Ihnen schuldet, bleiben zwei getrennte Beträge. Verknüpfen und Trennen brauchen die Rechte für Einkauf und Rechnungskunden; hat jemand die Verknüpfung inzwischen geändert, erfahren Sie es und sehen sie so, wie sie jetzt ist.
 
+Ein Lieferant oder eine Lehrkraft mit eigenem Unternehmen in der App kann auch mit diesem Unternehmen verknüpft werden, mit dessen Zustimmung: Bitten Sie das Unternehmen um einen Verknüpfungscode (sein Administrator erstellt ihn unter **Workspace**, **Verknüpfungscodes für Lieferanten**), geben Sie ihn dann im Lieferantendatensatz oder im Blatt der Lehrkraft unter **Eigenes Unternehmen** ein und wählen Sie **Unternehmen anfragen**. Ein Administrator dieses Unternehmens bestätigt oder lehnt ab, unter **Angefragte Kundenverknüpfungen**, in **Lehrkräfte und Lieferanten**; nach der Bestätigung zeigt der Datensatz **Verknüpft mit** und den Namen des Unternehmens. Die Verknüpfung sagt, wer der Lieferant oder die Lehrkraft ist, und gewährt keiner Seite etwas; jede Seite beendet sie mit **Verknüpfung beenden**. Fragen braucht für einen Lieferanten das Recht, Einkäufe zu verwalten, für eine Lehrkraft das Recht, Leistungen zu verwalten.
+
 <!-- anchor: user.money.customers.billing -->
 ### Rechnungskunden
 
@@ -4672,6 +4674,7 @@ Sie führen, wer Ihre Sitzungen gibt, welche Leistungen jede Person gibt und wan
 - Wählbar sind nur Leistungen, die als Sitzung angeboten werden: Gibt es keine, sagt es das Blatt.
 - Die öffentliche Seite zeigt eine Fachkraft erst, wenn sie selbst zugestimmt hat; ein geänderter Name oder Text fragt erneut.
 - Eine Fachkraft wird nie gelöscht: Nehmen Sie sie außer Betrieb und holen Sie sie aus der Liste zurück.
+- Eine Lehrkraft mit eigenem Unternehmen in der App kann mit diesem verknüpft werden, mit dessen Zustimmung: Öffnen Sie die Lehrkraft und nutzen Sie **Eigenes Unternehmen** (zum Code siehe [Einen Rechnungskunden mit seinem Unternehmen verknüpfen](#einen-rechnungskunden-mit-seinem-unternehmen-verknüpfen)).
 
 <!-- anchor: user.sessions.practitioners.hours -->
 #### Zeiten und Ausnahmen

@@ -688,6 +688,7 @@ You keep who gives your sessions, the services each one gives, and when they wor
 - Only services offered as a session can be chosen: with none, the sheet says so.
 - The public page shows a practitioner only once they agreed to it themselves; changing the name or the lines asks again.
 - A practitioner is never deleted: retire them, and bring them back from the retired list.
+- A teacher who runs their own business on the app can be linked to it, with its consent: open the teacher and use **Their own business** (see [Link a billing customer to its business](help:user.money.customers.link) for the code).
 
 <!-- anchor: user.sessions.practitioners.hours -->
 #### Hours and exceptions

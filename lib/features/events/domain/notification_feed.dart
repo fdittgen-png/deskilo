@@ -150,6 +150,7 @@ const _moneyEvents = <EventType>{
   // #3855, #4690 — a supplier linked to a member; roles left without their person
   EventType.supplierPartyLink,
   EventType.memberRolesLeft,
+  EventType.partyLinkRequested, // #4690 a teacher's or supplier's link asked of this business
 };
 
 /// The category a workspace event belongs to. A check-in/check-out is a

@@ -19,7 +19,7 @@ String? eventDestination(WorkspaceEvent event) =>
       // #4295 — the overdue count notice opens the cycle counts, where the open task is.
       (EventType.stockCountOverdue, _) => '/stock/cycle-counts',
       // #4168 — the link notice opens the links asked of this business.
-      (EventType.billingPartyLinkRequested, _) => '/settings/customer-links',
+      (EventType.billingPartyLinkRequested || EventType.partyLinkRequested, _) => '/settings/customer-links',
       // #3855 — the suppliers, where the link is seen and changed.
       (EventType.supplierPartyLink, _) => '/money/suppliers',
       // #4690 — the teachers first when one was left, else the suppliers.

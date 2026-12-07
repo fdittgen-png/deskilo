@@ -37,6 +37,11 @@ const _reviewed = {
   'event_type_view_permissions@1107',
   'event_type_waits_for_decision@1107',
   'erase_my_membership@1107',
+  // #4690 step 3: 1108 restates the two from 1107's whole definitions (the snapshots predicted over 1107), carried
+  // verbatim, adding party_link_requested (manageMembers, waits for no decision). Probed on dev with 711, 653, 709, 456
+  // and the schema-wide set, rolled back.
+  'event_type_view_permissions@1108',
+  'event_type_waits_for_decision@1108',
   // #4648/1106 restates tax_reference_valid from the LIVE dev body (pg_get_functiondef at schema 1102, the snapshot):
   // every earlier patch is carried (0605's last whole text and the country branch of 0634); it adds the country's
   // wallets and names the two exceptions its checks catch (a date that does not parse, a pattern that does not
