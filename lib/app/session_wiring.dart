@@ -7,8 +7,10 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import '../features/money/providers/till_providers.dart' show tillBoardPlacesProvider;
 import '../features/reservations/data/supabase_place_class_spans.dart';
 import '../features/reservations/providers/reservation_providers.dart' show placeClassSpansReaderProvider;
-import '../features/sessions/providers/session_providers.dart' show sessionRoomPlacesProvider;
+import '../features/sessions/providers/session_providers.dart'
+    show sessionPlanReaderProvider, sessionRoomPlacesProvider, sessionRoomsProvider;
 import '../features/workspace/providers/operation_context_providers.dart' show selectedWorkspaceClientProvider;
+import 'plan_place_class_spans.dart';
 
 /// The places a class room may be, from the business's floor plan.
 final Override sessionRoomPlacesFromApp =
@@ -17,4 +19,12 @@ final Override sessionRoomPlacesFromApp =
 /// #4690 1b -- the classes that hold placed rooms, read from the business's server.
 final Override placeClassSpansFromApp = placeClassSpansReaderProvider.overrideWith(
   (ref) => SupabasePlaceClassSpans(ref.watch(selectedWorkspaceClientProvider)),
+);
+
+/// #4690 1b -- the Demo's classes on placed rooms, made from its own timetable and rooms (the app reads the server).
+final Override placeClassSpansFromDemo = placeClassSpansReaderProvider.overrideWith(
+  (ref) => PlanPlaceClassSpans(
+    sessions: (ws, from, to) => ref.read(sessionPlanReaderProvider).sessions(ws, from: from, to: to),
+    rooms: (ws) => ref.read(sessionRoomsProvider(ws).future),
+  ),
 );
