@@ -9496,6 +9496,7 @@ Map<String, _Getter> _part19() => {
   'payFieldSecret': (l) => l.payFieldSecret,
   'payOnlineNotConfigured': (l) => l.payOnlineNotConfigured,
   'paymentAttemptReasonUnexpectedAnswer': (l) => l.paymentAttemptReasonUnexpectedAnswer,
+  'paymentInstructionsSaved': (l) => l.paymentInstructionsSaved,
   'paymentTermsInherit': (l) => l.paymentTermsInherit,
   'permAllowsViewDirectory': (l) => l.permAllowsViewDirectory,
   'permAllowsWorkspaceSettings': (l) => l.permAllowsWorkspaceSettings,

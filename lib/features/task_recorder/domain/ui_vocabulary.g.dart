@@ -14169,6 +14169,7 @@ const Set<String> uiLabelKeys = {
   'paymentInstructionsPaypalLabel',
   'paymentInstructionsReferenceExample',
   'paymentInstructionsReferenceLabel',
+  'paymentInstructionsSaved',
   'paymentInstructionsTitle',
   'paymentInstructionsValueCopied',
   'paymentInstructionsWeroLabel',

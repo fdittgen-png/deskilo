@@ -15888,6 +15888,10 @@
   "paymentInstructionsPaypalLabel": "PayPal.me-Link oder -Name",
   "paymentInstructionsReferenceExample": "Zum Beispiel: Ihre Rechnungsnummer und Ihr Name",
   "paymentInstructionsReferenceLabel": "Hinweis zum Verwendungszweck",
+  "paymentInstructionsSaved": "Zahlungsangaben gespeichert.",
+  "@paymentInstructionsSaved": {
+    "description": "#4646 the payment instructions page: its Save done; the confirmation names what was saved"
+  },
   "paymentInstructionsTitle": "Zahlungshinweise",
   "paymentInstructionsValueCopied": "In die Zwischenablage kopiert.",
   "paymentInstructionsWeroLabel": "Wero-Telefonnummer",

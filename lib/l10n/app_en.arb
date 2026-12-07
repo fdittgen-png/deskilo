@@ -36333,6 +36333,10 @@
   "@paymentInstructionsReferenceLabel": {
     "description": "Label of the reference-hint field (settings) and row (statement card) (#155)."
   },
+  "paymentInstructionsSaved": "Payment instructions saved.",
+  "@paymentInstructionsSaved": {
+    "description": "#4646 the payment instructions page: its Save done; the confirmation names what was saved"
+  },
   "paymentInstructionsTitle": "Payment instructions",
   "@paymentInstructionsTitle": {
     "description": "Section title: owner editor (workspace settings) + the how-to-pay card on an unpaid statement (#155)."

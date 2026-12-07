@@ -43898,6 +43898,12 @@ abstract class AppLocalizations {
   /// **'Payment reference hint'**
   String get paymentInstructionsReferenceLabel;
 
+  /// #4646 the payment instructions page: its Save done; the confirmation names what was saved
+  ///
+  /// In en, this message translates to:
+  /// **'Payment instructions saved.'**
+  String get paymentInstructionsSaved;
+
   /// Section title: owner editor (workspace settings) + the how-to-pay card on an unpaid statement (#155).
   ///
   /// In en, this message translates to:

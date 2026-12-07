@@ -27849,6 +27849,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'Hinweis zum Verwendungszweck';
 
   @override
+  String get paymentInstructionsSaved => 'Zahlungsangaben gespeichert.';
+
+  @override
   String get paymentInstructionsTitle => 'Zahlungshinweise';
 
   @override
