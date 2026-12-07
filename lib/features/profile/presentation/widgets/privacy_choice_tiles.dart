@@ -12,7 +12,7 @@ import '../../../../core/push/push_opt_out.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/trace/trace_report_device.dart';
-import '../../../../core/ui/app_sheet.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/help_row.dart';
 import '../../application/privacy_choices.dart';
@@ -54,9 +54,10 @@ class SpaceNoticeTile extends ConsumerWidget {
     bool acknowledged,
   ) async {
     final l10n = context.l10n;
-    final acknowledge = await showAppSheet<bool>(
-      context: context,
-      isScrollControlled: true,
+    // #4660 -- a task: a side panel at the desk, a sheet on a phone
+    final acknowledge = await showTask<bool>(
+      context,
+      size: TaskSize.standard,
       builder: (context) => SafeArea(
         child: SingleChildScrollView(
           padding: AppSpacing.lgAll,
