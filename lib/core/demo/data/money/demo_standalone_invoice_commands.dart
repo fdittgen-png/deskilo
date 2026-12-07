@@ -46,7 +46,7 @@ class DemoStandaloneInvoiceCommands implements StandaloneInvoiceCommands {
 
   /// #4566 -- the business that issues: what a document's frozen language is read from (null: none is frozen).
   FakeWorkspaceRepository? business;
-  DemoNamedTerms? namedTerms; // #4715: the profiles a draft names, frozen on its invoice (demoFrozenTerms)
+  DemoNamedTerms? namedTerms; // #4715: a draft's named profile, frozen before the invoice takes its number
 
   /// The language and format locale 0753 freezes on a document [workspaceId] issues to [memberId] now.
   ({String language, String formatLocale})? _frozenLocale(String workspaceId, String memberId) => switch (business) {
@@ -253,6 +253,7 @@ class DemoStandaloneInvoiceCommands implements StandaloneInvoiceCommands {
     if (d == null) throw _refused('draft_unknown');
     if (d.revision != revision) throw _refused('draft_stale');
     if (d.invoiceId != null) throw _refused('draft_closed');
+    final frozen = await demoFrozenTerms(business, workspaceId, d.draft.terms?.profileId, namedTerms);
     final built = _build(draftId);
     if (built.missing.isNotEmpty) throw _refused(built.missing.join(','));
     final p = built.preview!;
@@ -296,7 +297,7 @@ class DemoStandaloneInvoiceCommands implements StandaloneInvoiceCommands {
         vatTotals: _vatTotalsOf(invoiceLines),
         dueOn: d.draft.dueOn,
         maturityBasis: 'document_term',
-        legalSnapshot: await demoFrozenTerms(business, workspaceId, d.draft.terms?.profileId, namedTerms),
+        legalSnapshot: frozen,
         documentLanguage: locale?.language,
         formatLocale: locale?.formatLocale,
       ),
