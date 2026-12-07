@@ -188,17 +188,23 @@ class _SessionTile extends StatelessWidget {
     final format = businessClockFormatOf(context);
     final act = _SessionAct(session: session, mine: mine, workspaceId: workspaceId, memberId: memberId);
     final where = [session.roomName, ?teacher].where((p) => p.isNotEmpty).join(' · ');
-    return ListTile(
+    // the act under the words: a wide one (leave the waiting list) never squeezes them
+    return Column(
       key: ValueKey('session-${session.id}'),
-      contentPadding: EdgeInsets.zero,
-      title: Text(session.serviceName),
-      subtitle: Text([
-        format.datesAndTime(DateShape.weekdayDate, session.startsAt),
-        if (where.isNotEmpty) where,
-        act.status(context),
-      ].join('\n')),
-      isThreeLine: true,
-      trailing: act,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          title: Text(session.serviceName),
+          subtitle: Text([
+            format.datesAndTime(DateShape.weekdayDate, session.startsAt),
+            if (where.isNotEmpty) where,
+            act.status(context),
+          ].join('\n')),
+          isThreeLine: true,
+        ),
+        Align(alignment: AlignmentDirectional.centerEnd, child: act),
+      ],
     );
   }
 }
