@@ -105,21 +105,9 @@ $fn$;
 revoke execute on function public.customer_orders_readable(uuid) from public, anon;
 grant execute on function public.customer_orders_readable(uuid) to authenticated;
 
-alter table public.customer_orders enable row level security;
-revoke all on public.customer_orders from public, anon, authenticated;
-grant select on public.customer_orders to authenticated;
-create policy customer_orders_read on public.customer_orders for select to authenticated
-  using (public.customer_orders_readable(workspace_id));
-create policy mcp_delegated_deny on public.customer_orders as restrictive for all to authenticated
-  using (not public.mcp_is_delegated()) with check (not public.mcp_is_delegated());
-
-alter table public.customer_order_revisions enable row level security;
-revoke all on public.customer_order_revisions from public, anon, authenticated;
-grant select on public.customer_order_revisions to authenticated;
-create policy customer_order_revisions_read on public.customer_order_revisions for select to authenticated
-  using (public.customer_orders_readable(workspace_id));
-create policy mcp_delegated_deny on public.customer_order_revisions as restrictive for all to authenticated
-  using (not public.mcp_is_delegated()) with check (not public.mcp_is_delegated());
+-- audience: who issues and who reads the finances, as the quotes; written only by the commands below
+select public.ensure_table_guards('public.customer_orders', array['issueInvoices', 'viewFinances'], null);
+select public.ensure_table_guards('public.customer_order_revisions', array['issueInvoices', 'viewFinances'], null);
 
 -- ── 5. what never changes ──
 -- A CONFIRMED revision is its frozen content: only `superseded_at` may be set (when a newer revision is confirmed), and

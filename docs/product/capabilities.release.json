@@ -2315,6 +2315,12 @@
       "capabilities": []
     },
     {
+      "key": "salesOrders",
+      "maturity": "beta",
+      "lifecycle": "active",
+      "capabilities": []
+    },
+    {
       "key": "salesTax",
       "maturity": "beta",
       "lifecycle": "active",
