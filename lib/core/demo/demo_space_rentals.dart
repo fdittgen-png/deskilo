@@ -14,7 +14,17 @@ final _made = Expando<Map<DemoSpaceKey, FakeSpaceRentalRepository>>('demo rental
 FakeSpaceRentalRepository demoSpaceRentals(DemoFixture fixture, DemoSpaceKey key) =>
     (_made[fixture] ??= {}).putIfAbsent(key, () {
       final bookings = fixture.spaceReservations.at(key);
-      final rentals = FakeSpaceRentalRepository(book: bookings.createRental);
+      final rentals = FakeSpaceRentalRepository(
+        book: ({required workspaceId, required customerId, officeId, levelId, required startsAt, required endsAt}) =>
+            bookings.createFor(
+              workspaceId: workspaceId,
+              subjectMemberId: customerId,
+              officeId: officeId,
+              levelId: levelId,
+              startsAt: startsAt,
+              endsAt: endsAt,
+            ),
+      );
       if (key == DemoSpaceKey.home) rentals.seedStudio(key.id, DemoSpace.studio, fixture.seededAt);
       return rentals;
     });

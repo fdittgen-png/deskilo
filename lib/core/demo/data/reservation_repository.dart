@@ -400,43 +400,17 @@ class FakeReservationRepository with ReadsLeaveNothingOut implements Reservation
       <({String subjectMemberId, String? seatId, String? levelId,
         DateTime startsAt})>[];
 
-  /// #4690 -- a place rented out: a booking of the office or level for the billing customer [customerId].
-  Future<String> createRental({
-    required String workspaceId,
-    required String customerId,
-    String? officeId,
-    String? levelId,
-    required DateTime startsAt,
-    required DateTime endsAt,
-  }) async {
-    final id = 'res-${_nextId++}';
-    reservations.add(
-      Reservation(
-        id: id,
-        workspaceId: workspaceId,
-        officeId: officeId,
-        levelId: levelId,
-        memberId: customerId,
-        startsAt: startsAt,
-        endsAt: endsAt,
-        status: ReservationStatus.reserved,
-      ),
-    );
-    return id;
-  }
-
   @override
   Future<String> createFor({
     required String workspaceId,
     required String subjectMemberId,
     String? seatId,
     String? levelId,
+    String? officeId, // #4690 an office rented out to a customer
     required DateTime startsAt,
     required DateTime endsAt,
   }) async {
-    if ((seatId == null) == (levelId == null)) {
-      throw StateError('exactly one of seat or level required');
-    }
+    if ([seatId, levelId, officeId].nonNulls.length != 1) throw StateError('exactly one place required');
     if (_overlapsActive(seatId, null, startsAt, endsAt)) {
       throw StateError('conflict');
     }
@@ -455,6 +429,7 @@ class FakeReservationRepository with ReadsLeaveNothingOut implements Reservation
         workspaceId: workspaceId,
         seatId: seatId,
         levelId: levelId,
+        officeId: officeId,
         memberId: subjectMemberId,
         startsAt: startsAt,
         endsAt: endsAt,

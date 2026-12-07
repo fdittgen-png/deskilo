@@ -120,6 +120,7 @@ class RightsCheckedReservationRepository extends FakeReservationRepository {
     required String subjectMemberId,
     String? seatId,
     String? levelId,
+    String? officeId, // #4690 an office rented out: its customer is a billing customer, not a member
     required DateTime startsAt,
     required DateTime endsAt,
   }) async {
@@ -129,7 +130,7 @@ class RightsCheckedReservationRepository extends FakeReservationRepository {
         code: DkCode.dkn01,
       );
     }
-    if (!isActiveMember(subjectMemberId)) {
+    if (officeId == null && !isActiveMember(subjectMemberId)) {
       throw demoBookingRefusal(message: 'unknown subject member');
     }
     return super.createFor(
@@ -137,6 +138,7 @@ class RightsCheckedReservationRepository extends FakeReservationRepository {
       subjectMemberId: subjectMemberId,
       seatId: seatId,
       levelId: levelId,
+      officeId: officeId,
       startsAt: startsAt,
       endsAt: endsAt,
     );
