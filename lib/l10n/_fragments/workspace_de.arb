@@ -486,5 +486,12 @@
   "paymentSectionWallets": "Wallets und Links",
   "paymentSectionWalletsDesc": "Weitere Wege, Sie zu bezahlen; jeder erscheint nur, wenn er ausgefüllt ist.",
   "paymentSectionReference": "Verwendungszweck",
-  "paymentSectionReferenceDesc": "Was bei der Zahlung angegeben wird, damit Sie sehen, wer was bezahlt hat."
+  "paymentSectionReferenceDesc": "Was bei der Zahlung angegeben wird, damit Sie sehen, wer was bezahlt hat.",
+  "paymentIbanHelper": "Zwei Buchstaben des Landes, zwei Prüfziffern, dann das Konto. Leerzeichen sind erlaubt.",
+  "paymentBicHelper": "8 oder 11 Buchstaben und Ziffern, vom Kontoauszug Ihrer Bank.",
+  "paymentQrIbanHelper": "Die IBAN Ihrer QR-Rechnung: Ihre Banknummer liegt zwischen 30000 und 31999.",
+  "paymentPaypalHelper": "Ihr paypal.me-Link oder Ihr PayPal-Name, ohne Leerzeichen.",
+  "paymentWiseHelper": "Ihr @Wisetag oder ein wise.com/pay-Link.",
+  "paymentWeroHelper": "Die Telefonnummer, mit der Ihr Wero verbunden ist.",
+  "paymentLydiaHelper": "Die Telefonnummer oder der Benutzername Ihres Lydia-Kontos."
 }

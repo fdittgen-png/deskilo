@@ -550,11 +550,25 @@ void main() {
           findsOneWidget);
     });
 
-    testWidgets('an exempt workspace hits the regime gate', (tester) async {
+    testWidgets('an exempt workspace hits the regime gate, and the owner is led to the setting (#4695)',
+        (tester) async {
       await pump(tester, regime: 'exempt');
       expect(
           find.byKey(const ValueKey('vat-decl-regime-gate')), findsOneWidget);
       expect(find.byKey(const ValueKey('vat-decl-generate')), findsNothing);
+      await tester.tap(find.byKey(const ValueKey('vat-decl-open-vat-settings')));
+      for (var i = 0; i < 6; i++) {
+        await tester.pump(const Duration(milliseconds: 300));
+      }
+      expect(find.byKey(const ValueKey('legal-identity-regime')), findsOneWidget,
+          reason: 'the VAT status is set on the legal identity page');
+    });
+
+    testWidgets('#4695 a reader who does not set the regime is told, and offered no way to a page not theirs',
+        (tester) async {
+      await pump(tester, regime: 'exempt', owner: false);
+      expect(find.byKey(const ValueKey('vat-decl-regime-gate')), findsOneWidget);
+      expect(find.byKey(const ValueKey('vat-decl-open-vat-settings')), findsNothing);
     });
   });
 }

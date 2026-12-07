@@ -29,6 +29,11 @@ import 'lint_sources.dart';
 /// `function` re-created after being patched, each verified by hand.
 /// Recorded as `function@recreating-migration`.
 const _reviewed = {
+  // #4648/1106 restates tax_reference_valid from the LIVE dev body (pg_get_functiondef at schema 1102, the snapshot):
+  // every earlier patch is carried (0605's last whole text and the country branch of 0634); it adds the country's
+  // wallets and names the two exceptions its checks catch (a date that does not parse, a pattern that does not
+  // compile); probed on dev with pgTAP 707 and the tax reference files, rolled back.
+  'tax_reference_valid@1106',
   // #4647/1104 restates mcp_execute_v1 from the LIVE dev body (pg_get_functiondef at schema 1101, the snapshot): the body
   // is carried verbatim with every earlier patch (the DKK, DKI/DKD and DKN lists); it adds the six DKP codes to the caught
   // list and gives 'not authenticated' its DKN01; probed on dev with pgTAP 328, 327, 59, 61, 406 and 409, rolled back.
@@ -440,7 +445,6 @@ const _overPatchCeiling = <String, int>{
   'settle_invoices': 3,
   'stock_put_away_apply': 4,
   'sweep_billing_invoices': 3,
-  'tax_reference_valid': 4,
   'template_publication_rules': 5,
   'update_reservation': 3,
 };

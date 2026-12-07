@@ -36206,6 +36206,10 @@
   "@paymentBankNameLabel": {
     "description": "#711 - globalization"
   },
+  "paymentBicHelper": "8 or 11 letters and digits, from your bank's statement.",
+  "@paymentBicHelper": {
+    "description": "#4648 under a payment instructions field"
+  },
   "paymentBicLabel": "BIC / SWIFT",
   "@paymentBicLabel": {
     "description": "#711 - globalization"
@@ -36221,6 +36225,10 @@
   "paymentIbanCheckDigits": "The check digits of this IBAN do not match: a character is mistyped.",
   "@paymentIbanCheckDigits": {
     "description": "#4647: under a refused payment field"
+  },
+  "paymentIbanHelper": "Two letters of the country, two check digits, then the account. Spaces are fine.",
+  "@paymentIbanHelper": {
+    "description": "#4648 under a payment instructions field"
   },
   "paymentIbanShape": "This is not an IBAN: two letters of the country, two check digits, then the account, and as many characters as the country's IBANs have.",
   "@paymentIbanShape": {
@@ -36269,6 +36277,10 @@
   "paymentInstructionsWiseLabel": "Wisetag or Wise payment link",
   "@paymentInstructionsWiseLabel": {
     "description": "Label of the Wise field in the workspace settings (#192). Wise and Wisetag are brand names."
+  },
+  "paymentLydiaHelper": "The phone number or the username of your Lydia account.",
+  "@paymentLydiaHelper": {
+    "description": "#4648 under a payment instructions field"
   },
   "paymentMatchCandidate": "{number} · {amount} open",
   "@paymentMatchCandidate": {
@@ -36362,6 +36374,10 @@
   "@paymentMethodsSubtitle": {
     "description": "Finance/settings UX + workspace language (#486)"
   },
+  "paymentPaypalHelper": "Your paypal.me link or your PayPal name, without spaces.",
+  "@paymentPaypalHelper": {
+    "description": "#4648 under a payment instructions field"
+  },
   "paymentPaypalSpace": "A PayPal handle has no spaces.",
   "@paymentPaypalSpace": {
     "description": "#4647: under a refused payment field"
@@ -36377,6 +36393,10 @@
   "paymentProviderWero": "Wero (via Mollie)",
   "@paymentProviderWero": {
     "description": "Provider button/label: Wero paid through Mollie's checkout (0048)"
+  },
+  "paymentQrIbanHelper": "The IBAN printed on your QR-bill: its bank number is between 30000 and 31999.",
+  "@paymentQrIbanHelper": {
+    "description": "#4648 under a payment instructions field"
   },
   "paymentQrIbanLabel": "QR-IBAN (Swiss QR-bill)",
   "@paymentQrIbanLabel": {
@@ -36717,6 +36737,14 @@
   "paymentTransitNumberLabel": "Transit · institution",
   "@paymentTransitNumberLabel": {
     "description": "#711 - globalization"
+  },
+  "paymentWeroHelper": "The phone number your Wero is linked to.",
+  "@paymentWeroHelper": {
+    "description": "#4648 under a payment instructions field"
+  },
+  "paymentWiseHelper": "Your @Wisetag or a wise.com/pay link.",
+  "@paymentWiseHelper": {
+    "description": "#4648 under a payment instructions field"
   },
   "paymentsPendingTag": "pending validation",
   "@paymentsPendingTag": {
@@ -58856,6 +58884,10 @@
   "@taxRefInvalidTimeZone": {
     "description": "#2488 country catalogue: taxRefInvalidTimeZone"
   },
+  "taxRefInvalidWallets": "Only lydia and wero, separated by commas",
+  "@taxRefInvalidWallets": {
+    "description": "#4648 the country rows: the phone wallets payment instructions offer"
+  },
   "taxRefInvoiceOption": "Option for the invoice date",
   "@taxRefInvoiceOption": {
     "description": "#2479 tax reference: Switch: the seller may opt for the invoice date."
@@ -59037,6 +59069,10 @@
   "taxRefValidUntil": "until",
   "@taxRefValidUntil": {
     "description": "#2477 tax reference: Word before the day a version ends."
+  },
+  "taxRefWallets": "Phone wallets (lydia, wero), separated by commas",
+  "@taxRefWallets": {
+    "description": "#4648 the country rows: the phone wallets payment instructions offer"
   },
   "taxRefWithdraw": "Withdraw",
   "@taxRefWithdraw": {
@@ -63498,6 +63534,10 @@
         "type": "String"
       }
     }
+  },
+  "vatDeclOpenVatSettings": "Open VAT settings",
+  "@vatDeclOpenVatSettings": {
+    "description": "#4695 the VAT declarations page of a space that charges no VAT: the way to the regime"
   },
   "vatDeclOwnerFiles": "Declarations are prepared and filed by the owner; you can read them and export their files.",
   "@vatDeclOwnerFiles": {

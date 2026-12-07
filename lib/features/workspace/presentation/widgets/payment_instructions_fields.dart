@@ -6,6 +6,7 @@
 // the bank-code field labelled by the country's banking scheme (#711) and
 // the QR-IBAN only for a Swiss space (#2360).
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 
 import '../../../../core/country/country_catalog.dart';
 import '../../../../core/l10n/context_l10n.dart';
@@ -19,7 +20,7 @@ import '../../domain/payment_instructions.dart';
 
 /// One controller per field, seeded from what is stored.
 class PaymentInstructionsDraft {
-  PaymentInstructionsDraft(PaymentInstructions stored)
+  PaymentInstructionsDraft(this.stored)
     : iban = TextEditingController(text: stored.iban),
       accountNumber = TextEditingController(text: stored.accountNumber),
       bankCode = TextEditingController(text: stored.bankCode),
@@ -43,6 +44,9 @@ class PaymentInstructionsDraft {
       });
     }
   }
+
+  /// #4648 -- what was stored when the form opened: a field the country does not use stays shown while it holds one.
+  final PaymentInstructions stored;
 
   /// #4647 -- what a Save found wrong, by field; each shows under its field.
   final problems = ValueNotifier<Map<String, PaymentDetailProblem>>(const {});
@@ -152,7 +156,14 @@ class PaymentInstructionsGroups {
   final String countryCode;
   final bool enabled;
 
-  Widget _field(String key, TextEditingController controller, String label, {String? name, String? helper}) =>
+  Widget _field(
+    String key,
+    TextEditingController controller,
+    String label, {
+    String? name,
+    String? helper,
+    _Input input = _Input.text,
+  }) =>
       ValueListenableBuilder(
         valueListenable: draft.problems,
         builder: (context, problems, _) => AppTextField(
@@ -161,6 +172,15 @@ class PaymentInstructionsGroups {
           enabled: enabled,
           label: label,
           helper: helper,
+          keyboardType: switch (input) {
+            _Input.digits => TextInputType.number,
+            _Input.phone => TextInputType.phone,
+            _Input.url => TextInputType.url,
+            _Input.text || _Input.capitals => null,
+          },
+          // an account number or a bank code: digits, with the spaces and dashes banks print them with
+          inputFormatters: input == _Input.digits ? [FilteringTextInputFormatter.allow(RegExp(r'[0-9 \-]'))] : null,
+          textCapitalization: input == _Input.capitals ? TextCapitalization.characters : TextCapitalization.none,
           error: switch (problems[name]) {
             null => null,
             final problem => _problemText(context.l10n, problem),
@@ -168,56 +188,83 @@ class PaymentInstructionsGroups {
         ),
       );
 
-  /// The IBAN beside its BIC, the bank's name, the account number beside the bank code (#711: labelled by the
-  /// country's banking scheme), and a Swiss space's QR-IBAN (#2360).
+  /// #4648 -- the country's fields, and any other that holds a stored value: nothing stored is ever hidden.
+  bool _shown(bool applies, String stored) => applies || stored.trim().isNotEmpty;
+
+  /// The bank's fields by the country's banking scheme (#711, #4648): an IBAN and its BIC where accounts are named
+  /// by IBAN (and in the United Kingdom, for payers abroad), the account number and the local bank code where banks
+  /// route by a code (a sort code, a routing number, a transit number); the bank's name everywhere; a Swiss space's
+  /// QR-IBAN (#2360).
   List<Widget> bank(BuildContext context) {
     final l10n = context.l10n;
     final scheme = CountryCatalog.byCode(countryCode).scheme;
+    final stored = draft.stored;
+    final byIban = scheme == BankingScheme.sepa || scheme == BankingScheme.ch || scheme == BankingScheme.uk;
+    final byCode = scheme == BankingScheme.uk || scheme == BankingScheme.us || scheme == BankingScheme.ca;
+    final iban = _shown(byIban, stored.iban) || _shown(byIban, stored.bic);
+    final local = _shown(byCode, stored.accountNumber) || _shown(byCode, stored.bankCode);
     return [
-      FieldPair(
-        firstFlex: 3,
-        secondFlex: 2,
-        first: _field('workspaceSettingsIban', draft.iban, l10n.paymentInstructionsIbanTitle, name: 'iban'),
-        second: _field('workspaceSettingsBic', draft.bic, l10n.paymentBicLabel, name: 'bic'),
-      ),
-      const FormGap(),
-      _field('workspaceSettingsBankName', draft.bankName, l10n.paymentBankNameLabel),
-      const FormGap(),
-      FieldPair(
-        first: _field('workspaceSettingsAccountNumber', draft.accountNumber, l10n.paymentAccountNumberLabel),
-        second: _field(
-          'workspaceSettingsBankCode',
-          draft.bankCode,
-          bankCodeLabelFor(
-            scheme,
-            sortCode: l10n.paymentSortCodeLabel,
-            routingNumber: l10n.paymentRoutingNumberLabel,
-            transitNumber: l10n.paymentTransitNumberLabel,
-            bankCode: l10n.paymentBankCodeLabel,
-          ),
-          name: 'bankCode',
+      if (iban) ...[
+        FieldPair(
+          firstFlex: 3,
+          secondFlex: 2,
+          first: _field('workspaceSettingsIban', draft.iban, l10n.paymentInstructionsIbanTitle,
+              name: 'iban', helper: l10n.paymentIbanHelper, input: _Input.capitals),
+          second: _field('workspaceSettingsBic', draft.bic, l10n.paymentBicLabel,
+              name: 'bic', helper: l10n.paymentBicHelper, input: _Input.capitals),
         ),
-      ),
-      if (scheme == BankingScheme.ch) ...[
         const FormGap(),
-        _field('workspaceSettingsQrIban', draft.qrIban, l10n.paymentQrIbanLabel, name: 'qrIban'),
+      ],
+      if (local) ...[
+        FieldPair(
+          first: _field('workspaceSettingsAccountNumber', draft.accountNumber, l10n.paymentAccountNumberLabel,
+              input: _Input.digits),
+          second: _field(
+            'workspaceSettingsBankCode',
+            draft.bankCode,
+            bankCodeLabelFor(
+              scheme,
+              sortCode: l10n.paymentSortCodeLabel,
+              routingNumber: l10n.paymentRoutingNumberLabel,
+              transitNumber: l10n.paymentTransitNumberLabel,
+              bankCode: l10n.paymentBankCodeLabel,
+            ),
+            name: 'bankCode',
+            input: _Input.digits,
+          ),
+        ),
+        const FormGap(),
+      ],
+      _field('workspaceSettingsBankName', draft.bankName, l10n.paymentBankNameLabel),
+      if (_shown(scheme == BankingScheme.ch, stored.qrIban)) ...[
+        const FormGap(),
+        _field('workspaceSettingsQrIban', draft.qrIban, l10n.paymentQrIbanLabel,
+            name: 'qrIban', helper: l10n.paymentQrIbanHelper, input: _Input.capitals),
       ],
     ];
   }
 
-  /// PayPal beside Wise, Wero beside Lydia.
+  /// PayPal beside Wise everywhere; Wero and Lydia where the country's payers use them (#4648: the country row's
+  /// wallets), or where one is stored.
   List<Widget> wallets(BuildContext context) {
     final l10n = context.l10n;
+    final used = CountryCatalog.byCode(countryCode).wallets;
+    final wero = _shown(used.contains('wero'), draft.stored.wero);
+    final lydia = _shown(used.contains('lydia'), draft.stored.lydia);
+    final weroField = _field('workspaceSettingsWero', draft.wero, l10n.paymentInstructionsWeroLabel,
+        helper: l10n.paymentWeroHelper, input: _Input.phone);
+    final lydiaField = _field('workspaceSettingsLydia', draft.lydia, l10n.paymentInstructionsLydiaLabel,
+        helper: l10n.paymentLydiaHelper);
     return [
       FieldPair(
-        first: _field('workspaceSettingsPaypalMe', draft.paypalMe, l10n.paymentInstructionsPaypalLabel, name: 'paypalMe'),
-        second: _field('workspaceSettingsWise', draft.wise, l10n.paymentInstructionsWiseLabel),
+        first: _field('workspaceSettingsPaypalMe', draft.paypalMe, l10n.paymentInstructionsPaypalLabel,
+            name: 'paypalMe', helper: l10n.paymentPaypalHelper, input: _Input.url),
+        second: _field('workspaceSettingsWise', draft.wise, l10n.paymentInstructionsWiseLabel,
+            helper: l10n.paymentWiseHelper, input: _Input.url),
       ),
-      const FormGap(),
-      FieldPair(
-        first: _field('workspaceSettingsWero', draft.wero, l10n.paymentInstructionsWeroLabel),
-        second: _field('workspaceSettingsLydia', draft.lydia, l10n.paymentInstructionsLydiaLabel),
-      ),
+      if (wero && lydia) ...[const FormGap(), FieldPair(first: weroField, second: lydiaField)]
+      else if (wero) ...[const FormGap(), weroField]
+      else if (lydia) ...[const FormGap(), lydiaField],
     ];
   }
 
@@ -236,6 +283,10 @@ class PaymentInstructionsGroups {
 }
 
 /// The whole form in one column, the groups one after the other: the setup guide's payment step.
+/// How a field is typed: plain text, in capitals (an IBAN, a BIC), digits (an account number, a bank code), a phone
+/// number, a link.
+enum _Input { text, capitals, digits, phone, url }
+
 /// The field a payment detail refusal names in its detail (`{"field": "iban"}`).
 final _refusedField = RegExp(r'"field"\s*:\s*"([a-z_]+)"');
 

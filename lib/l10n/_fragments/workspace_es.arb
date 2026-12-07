@@ -486,5 +486,12 @@
   "paymentSectionWallets": "Monederos y enlaces",
   "paymentSectionWalletsDesc": "Otras formas de pagarle; cada una se muestra solo si está rellenada.",
   "paymentSectionReference": "Referencia de pago",
-  "paymentSectionReferenceDesc": "Lo que el pagador indica con el pago, para saber quién pagó qué."
+  "paymentSectionReferenceDesc": "Lo que el pagador indica con el pago, para saber quién pagó qué.",
+  "paymentIbanHelper": "Dos letras del país, dos dígitos de control y luego la cuenta. Se admiten espacios.",
+  "paymentBicHelper": "8 u 11 letras y cifras, del extracto de su banco.",
+  "paymentQrIbanHelper": "El IBAN de su factura QR: su número de banco está entre 30000 y 31999.",
+  "paymentPaypalHelper": "Su enlace paypal.me o su nombre de PayPal, sin espacios.",
+  "paymentWiseHelper": "Su @Wisetag o un enlace wise.com/pay.",
+  "paymentWeroHelper": "El número de teléfono vinculado a su Wero.",
+  "paymentLydiaHelper": "El número de teléfono o el usuario de su cuenta Lydia."
 }

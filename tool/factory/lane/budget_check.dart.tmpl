@@ -1,0 +1,12 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// The file_length_test of a worktree without the lock: the same call, from the worktree's own tool/.
+// ignore_for_file: avoid_print
+import 'dart:io';
+import 'file://WT/tool/code_health_budgets.dart';
+
+void main() {
+  final failures = budgetFailures(Budgets.load(), measureBudgetActuals(), only: 'fileLength');
+  if (failures.isEmpty) return;
+  failures.forEach(print);
+  exit(1);
+}

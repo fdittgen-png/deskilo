@@ -29,7 +29,7 @@ List<Country> countriesOfReference(TaxReferenceSet set) {
           if (v.currency.length == 3 && v.timeZone.isNotEmpty)
             (position: v.position, country: Country(row.country, v.currency, v.timeZone, scheme: scheme,
                 paper: Paper.fromWire(papers[row.country]?.paper) ?? Paper.a4,
-                papers: _papers(papers[row.country]?.papers))),
+                papers: _papers(papers[row.country]?.papers), wallets: v.wallets)),
   ]..sort((a, b) {
       final byPosition = a.position.compareTo(b.position);
       return byPosition != 0 ? byPosition : a.country.code.compareTo(b.country.code);
