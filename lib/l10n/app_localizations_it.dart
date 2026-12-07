@@ -6267,6 +6267,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questa prenotazione è interamente nel passato.';
 
   @override
+  String get bookingPlaceHoldsClass =>
+      'Questo spazio ospita una lezione in quel momento.';
+
+  @override
   String get bookingPriceCarnet => 'Carnet';
 
   @override
@@ -32262,6 +32266,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get refusalSessionRequestReused =>
       'Questa richiesta è già stata inviata per altro. Ricominci.';
+
+  @override
+  String get refusalSessionRoomPlaceBooked =>
+      'Lo spazio della sala è prenotato in quel momento.';
 
   @override
   String get refusalSessionRoomRequired =>

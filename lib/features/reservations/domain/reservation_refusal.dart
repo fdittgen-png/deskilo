@@ -183,6 +183,7 @@ const Set<String> _knownCodes = {
   DkCode.dkk34,
   DkCode.dkk35,
   DkCode.dkk36,
+  DkCode.dkk37, // #4690 the place holds a class then
 };
 
 /// A whole, non-negative number from a detail value (an integer, or a double

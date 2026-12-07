@@ -8199,6 +8199,10 @@
   "@bookingPastError": {
     "description": "Shown as a text in booking error text (reservations), and 1 other place."
   },
+  "bookingPlaceHoldsClass": "This place holds a class at that time.",
+  "@bookingPlaceHoldsClass": {
+    "description": "#4690 DKK37: a booking refused because a class holds the place (or the room placed above or below it) then"
+  },
   "bookingPriceCarnet": "Carnet",
   "@bookingPriceCarnet": {
     "description": "#3843 A booking paid from a carnet of half-days"
@@ -41964,6 +41968,10 @@
   "refusalSessionRequestReused": "This request was already sent for something else. Start again.",
   "@refusalSessionRequestReused": {
     "description": "#3632 a session booking refused"
+  },
+  "refusalSessionRoomPlaceBooked": "The room's place is booked at that time.",
+  "@refusalSessionRoomPlaceBooked": {
+    "description": "#4690 DKO15: a class refused because the room's place (or a place above or below it) is booked then"
   },
   "refusalSessionRoomRequired": "A session on site needs its room.",
   "@refusalSessionRoomRequired": {

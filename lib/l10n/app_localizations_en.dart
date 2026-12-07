@@ -6224,6 +6224,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bookingPastError => 'This booking lies entirely in the past.';
 
   @override
+  String get bookingPlaceHoldsClass => 'This place holds a class at that time.';
+
+  @override
   String get bookingPriceCarnet => 'Carnet';
 
   @override
@@ -31989,6 +31992,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get refusalSessionRequestReused =>
       'This request was already sent for something else. Start again.';
+
+  @override
+  String get refusalSessionRoomPlaceBooked =>
+      'The room\'s place is booked at that time.';
 
   @override
   String get refusalSessionRoomRequired => 'A session on site needs its room.';

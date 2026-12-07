@@ -9875,6 +9875,12 @@ abstract class AppLocalizations {
   /// **'This booking lies entirely in the past.'**
   String get bookingPastError;
 
+  /// #4690 DKK37: a booking refused because a class holds the place (or the room placed above or below it) then
+  ///
+  /// In en, this message translates to:
+  /// **'This place holds a class at that time.'**
+  String get bookingPlaceHoldsClass;
+
   /// #3843 A booking paid from a carnet of half-days
   ///
   /// In en, this message translates to:
@@ -51093,6 +51099,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This request was already sent for something else. Start again.'**
   String get refusalSessionRequestReused;
+
+  /// #4690 DKO15: a class refused because the room's place (or a place above or below it) is booked then
+  ///
+  /// In en, this message translates to:
+  /// **'The room\'s place is booked at that time.'**
+  String get refusalSessionRoomPlaceBooked;
 
   /// #3630 the refusal of the session model (1065): refusalSessionRoomRequired
   ///

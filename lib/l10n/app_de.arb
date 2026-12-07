@@ -3514,6 +3514,10 @@
   "bookingOutsideWalkUpError": "Außerhalb der Öffnungszeiten ist nur ein spontaner Check-in möglich — keine Vorausbuchung.",
   "bookingOverlapsAnother": "Der Platz ist in einem Teil dieser Zeit bereits gebucht.",
   "bookingPastError": "Diese Buchung liegt vollständig in der Vergangenheit.",
+  "bookingPlaceHoldsClass": "Dieser Platz ist zu dieser Zeit von einem Kurs belegt.",
+  "@bookingPlaceHoldsClass": {
+    "description": "#4690 DKK37: a booking refused because a class holds the place (or the room placed above or below it) then"
+  },
   "bookingPriceCarnet": "Mehrfachkarte",
   "bookingPriceCharge": "Gebühr {amount}",
   "bookingPriceFree": "Kostenlos",
@@ -18544,6 +18548,10 @@
   "refusalSessionRequestReused": "Diese Anfrage wurde bereits für etwas anderes gesendet. Beginnen Sie neu.",
   "@refusalSessionRequestReused": {
     "description": "#3632 a session booking refused"
+  },
+  "refusalSessionRoomPlaceBooked": "Der Platz des Raums ist zu dieser Zeit gebucht.",
+  "@refusalSessionRoomPlaceBooked": {
+    "description": "#4690 DKO15: a class refused because the room's place (or a place above or below it) is booked then"
   },
   "refusalSessionRoomRequired": "Eine Sitzung vor Ort braucht ihren Raum.",
   "refusalSessionRoomTaken": "Der Raum ist zu dieser Zeit schon belegt.",

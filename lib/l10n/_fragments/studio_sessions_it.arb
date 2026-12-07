@@ -403,5 +403,9 @@
   "sessionBookingColumnPlaces": "Posti",
   "@sessionBookingColumnPlaces": {
     "description": "#4689 the classes table at the desk: the column of the places left or where the person stands"
+  },
+  "refusalSessionRoomPlaceBooked": "Lo spazio della sala è prenotato in quel momento.",
+  "@refusalSessionRoomPlaceBooked": {
+    "description": "#4690 DKO15: a class refused because the room's place (or a place above or below it) is booked then"
   }
 }
