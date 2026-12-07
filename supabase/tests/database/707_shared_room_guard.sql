@@ -5,8 +5,8 @@
 -- on both sides. A cancelled booking frees the slot. A room on a table meets a booking of that table; a room on an
 -- office meets a booking of the office itself and of its level. A room without a place is not guarded, and a room is
 -- given a place only of its own business and not while its classes meet bookings there. The timetable skips an
--- occurrence that meets a booking and says so, never double-booking. (A room is never a seat since 1111; the upgrade of
--- 1105 and 1111 over the old seat links is proved in 713.) Rolled back.
+-- occurrence that meets a booking and says so, never double-booking. (A room is never a seat since 1112; the upgrade of
+-- 1105 and 1112 over the old seat links is proved in 714.) Rolled back.
 begin;
 select plan(23);
 

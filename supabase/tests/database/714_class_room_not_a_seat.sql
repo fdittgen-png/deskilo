@@ -1,8 +1,8 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- #4690 (1111): a class room is a whole office, table or level of its business, never a seat. A room given a seat is
+-- #4690 (1112): a class room is a whole office, table or level of its business, never a seat. A room given a seat is
 -- refused (DKO01, saying so), whether new or moved; a table and a level are taken. The upgrade over rooms in the shape
 -- before 1105 (a seat link of the room's own business, a link to a seat of another business, no link): 1105 makes the
--- linked one that seat, and 1111 makes it the table the seat stands at; the stray link and the unlinked room keep no
+-- linked one that seat, and 1112 makes it the table the seat stands at; the stray link and the unlinked room keep no
 -- place; no room is left on a seat; every seat link is kept as typed. The blocks between the UPGRADE markers are the
 -- migrations' own text, run in order (1105's shape and rule held as they were for its step only). Rolled back.
 begin;
@@ -55,7 +55,7 @@ insert into public.session_rooms (id, workspace_id, name, capacity, seat_id) val
   (pg_temp.u(602), pg_temp.u(101), 'Stray link', 1, pg_temp.u(314));
 alter table public.session_rooms enable trigger session_rooms_seat;
 
--- 1105's step, under 1105's shape and without the rule that refuses a seat since 1111
+-- 1105's step, under 1105's shape and without the rule that refuses a seat since 1112
 alter table public.session_rooms drop constraint session_rooms_place_shape;
 alter table public.session_rooms add constraint session_rooms_place_shape
   check ((place_kind is null) = (place_id is null) and (place_kind is null or place_kind in ('seat', 'desk', 'office', 'level')));
@@ -70,7 +70,7 @@ alter table public.session_rooms enable trigger session_rooms_place;
 select is((select (place_kind, place_id)::text from public.session_rooms where id = pg_temp.u(601)),
           '(seat,' || pg_temp.u(304) || ')', '1105 made the linked room its seat');
 
--- BEGIN UPGRADE 1111_class_room_not_a_seat.sql
+-- BEGIN UPGRADE 1112_class_room_not_a_seat.sql
 alter table public.session_rooms disable trigger session_rooms_place;
 update public.session_rooms r
    set place_kind = 'desk', place_id = s.desk_id
@@ -87,7 +87,7 @@ alter table public.session_rooms add constraint session_rooms_place_shape
 -- END UPGRADE
 
 select is((select (place_kind, place_id)::text from public.session_rooms where id = pg_temp.u(601)),
-          '(desk,' || pg_temp.u(303) || ')', '1111 makes it the table its seat stands at');
+          '(desk,' || pg_temp.u(303) || ')', '1112 makes it the table its seat stands at');
 select is((select place_id from public.session_rooms where id = pg_temp.u(602)), null::uuid,
           'a link to a seat of another business gives no place');
 select is((select place_id from public.session_rooms where id = pg_temp.u(603)), null::uuid,

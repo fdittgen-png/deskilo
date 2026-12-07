@@ -13,7 +13,7 @@ import 'package:meta/meta.dart';
 typedef RoomPlace = ({String kind, String id});
 
 /// #4690 -- the kinds of place a class room may be: a whole office, table or level, never a seat (the owner, 7 Dec;
-/// the server refuses a seat since 1111).
+/// the server refuses a seat since 1112).
 const Set<String> roomPlaceKinds = {'office', 'desk', 'level'};
 
 @immutable

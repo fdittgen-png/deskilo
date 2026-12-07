@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- risk: transforming
--- apps: breaks placing a class room on a seat from apps below 1111; floor unchanged
+-- apps: breaks placing a class room on a seat from apps below 1112; floor unchanged
 --
 -- #4690 -- a class room is an office, a table or a level of the floor plan, never a seat (the owner, 7 Dec: a class
 -- needs a bureau, a table or a floor, not one chair). 1105 let a room be any place and copied the old seat link over:
@@ -73,4 +73,4 @@ alter table public.session_rooms drop constraint if exists session_rooms_place_s
 alter table public.session_rooms add constraint session_rooms_place_shape
   check ((place_kind is null) = (place_id is null) and (place_kind is null or place_kind in ('desk', 'office', 'level')));
 
-select public.set_deskilo_schema_version(1111);
+select public.set_deskilo_schema_version(1112);
