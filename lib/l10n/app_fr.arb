@@ -21120,6 +21120,22 @@
   "@sessionBookingCancelledLate": {
     "description": "#3632 the booking page"
   },
+  "sessionBookingColumnClass": "Cours",
+  "@sessionBookingColumnClass": {
+    "description": "#4689 the classes table at the desk: the column of the class"
+  },
+  "sessionBookingColumnDay": "Jour",
+  "@sessionBookingColumnDay": {
+    "description": "#4689 the classes table at the desk: the column of the day"
+  },
+  "sessionBookingColumnPlaces": "Disponibilité",
+  "@sessionBookingColumnPlaces": {
+    "description": "#4689 the classes table at the desk: the column of the places left or where the person stands"
+  },
+  "sessionBookingColumnTime": "Heure",
+  "@sessionBookingColumnTime": {
+    "description": "#4689 the classes table at the desk: the column of the start and end time"
+  },
   "sessionBookingFailed": "Cela n'a pas fonctionné. Réessayez.",
   "@sessionBookingFailed": {
     "description": "#3632 the booking page"

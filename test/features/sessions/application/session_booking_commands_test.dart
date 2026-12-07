@@ -43,6 +43,9 @@ class _Dropping implements SessionBookingPort {
   Future<List<MySessionBooking>> bookingsOf(String w, String m) => inner.bookingsOf(w, m);
 
   @override
+  Future<Map<String, String>> teachers(String w) async => const {};
+
+  @override
   Future<List<BookableSession>> upcoming(String w, {required DateTime from, required DateTime to}) =>
       inner.upcoming(w, from: from, to: to);
 }
