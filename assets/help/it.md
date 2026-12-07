@@ -3896,6 +3896,24 @@ Vuole che una stanza o una scrivania abbia un nome proprio e si possa prenotare 
 
 **Vedi anche:** [Prenotare un intero piano](help:user.space.editor.level-booking) · [Proprietà del posto](help:user.space.editor.seat)
 
+### Affittare un ufficio o un piano
+
+**Destinatari:** Proprietario · Amministratore fatturazione
+
+Affitta un ufficio o un intero piano della sua attività a una società che non è membro, a ore, mezze giornate o giornate, e vuole prenotarlo e addebitarlo in un solo passaggio.
+
+**Passaggi**
+
+1. Attivi **Affitto di spazi** (con **Clienti fatturati**) nella pagina delle funzioni.
+2. Apra [Tariffe d’affitto](app:/money/space-rental), in **Vendite e incassi** o dalla sua scheda nella pagina **Dati di base**, tocchi l’ufficio o il piano e fissi il prezzo all’ora, alla mezza giornata o alla giornata.
+3. Sulla pianta, tocchi l’ufficio o il piano, poi **Affitta**. Scelga l’orario e il cliente di fatturazione e tocchi **Affitta**.
+
+**Da sapere**
+
+- L’affitto è una prenotazione dello spazio per il cliente: nessun altro lo prenota in quel momento, e un corso che vi si tiene rifiuta quell’orario.
+- Al cliente viene addebitato sul suo conto il totale più basso delle tariffe dello spazio per il tempo scelto; annullare la prenotazione riprende l’importo.
+- Uno spazio senza tariffa per quella durata non può essere affittato.
+
 ### Configurare un posto
 
 **Destinatari:** Proprietario · Amministratore

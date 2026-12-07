@@ -194,6 +194,7 @@
   "user.space.editor.level-booking": "Permitir reservar una planta entera",
   "user.space.editor.rooms": "Dibujar salas, mesas y asientos",
   "user.space.editor.office": "Dar nombre y precio a una oficina o una mesa",
+  "user.space.rental": "Alquilar una oficina o una planta",
   "user.space.editor.seat": "Configurar un asiento",
   "user.workspace.code": "El ID del espacio",
   "user.workspace.code.admin": "Invitar a un administrador",

@@ -116,6 +116,25 @@ Usted quiere que una sala o una mesa tenga su propio nombre y que se pueda reser
 
 **Véase también:** [Reservar una planta entera](help:user.space.editor.level-booking) · [Propiedades del asiento](help:user.space.editor.seat)
 
+<!-- anchor: user.space.rental -->
+### Alquilar una oficina o una planta
+
+**Público:** Propietario · Administrador/a de facturación
+
+Alquila una oficina o una planta entera de su empresa a una sociedad que no es miembro, por horas, medias jornadas o días, y quiere reservarla y cobrarla en un solo paso.
+
+**Pasos**
+
+1. Active **Alquiler de espacios** (con **Clientes facturados**) en la página de funciones.
+2. Abra [Tarifas de alquiler](app:/money/space-rental), en **Ventas y cobros** o desde su tarjeta en la página **Datos maestros**, toque la oficina o la planta y fije su precio por hora, media jornada o día.
+3. En el plano, toque la oficina o la planta y luego **Alquilar**. Elija el horario y el cliente de facturación, y toque **Alquilar**.
+
+**Conviene saber**
+
+- El alquiler es una reserva del espacio para el cliente: nadie más lo reserva entonces, y una clase que se da en él rechaza ese horario.
+- Al cliente se le cobra en su cuenta el total más bajo de las tarifas del espacio para el tiempo elegido; cancelar la reserva retira el cargo.
+- Un espacio sin tarifa para esa duración no se puede alquilar.
+
 <!-- anchor: user.space.editor.seat -->
 ### Configurar un asiento
 

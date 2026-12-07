@@ -16,6 +16,8 @@ import 'package:flutter_test/flutter_test.dart';
 /// a login surface. Shipping any of those ON would make the choice for
 /// them silently.
 const Set<WorkspaceFeature> defaultOffFeatures = {
+  // #4690 — renting out an office or a level to a billing customer: asked for.
+  WorkspaceFeature.spaceRental,
   WorkspaceFeature.publicListings,
   // #3630 — classes and appointments: proposed by the studio, salon and practice kinds, asked for elsewhere.
   WorkspaceFeature.sessions,
