@@ -4215,7 +4215,7 @@ routine public.einvoice_unknown_notice_end(p_transmission uuid, p_phase text) ->
 routine public.end_tax_exemption_certificate(p_id uuid, p_on date) -> void | function | definer | volatile | exec:authenticated,service_role | body:78807893a3d2
 routine public.enforce_booking_rules(p_workspace_id uuid, p_starts_at timestamp with time zone, p_ends_at timestamp with time zone, p_walk_up boolean) -> void | function | definer | stable | exec:service_role | body:7e6d1de2b0ae
 routine public.enforce_booking_rules(p_workspace_id uuid, p_starts_at timestamp with time zone, p_ends_at timestamp with time zone, p_walk_up boolean, p_seat_id uuid) -> void | function | definer | stable | exec:service_role | body:1fec2279936b
-routine public.enforce_one_place() -> trigger | function | definer | volatile | exec:service_role | body:52e6f06005cf
+routine public.enforce_one_place() -> trigger | function | definer | volatile | exec:service_role | body:f38a7380004b
 routine public.enforce_reservation_limit() -> trigger | function | definer | volatile | exec:service_role | body:40f34839546e
 routine public.enrol_kiosk_device_v1(p_workspace_id uuid, p_name text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:577c92aa4630
 routine public.ensure_administrator_role(p_workspace_id uuid) -> uuid | function | definer | volatile | exec:service_role | body:73409c9aaa89

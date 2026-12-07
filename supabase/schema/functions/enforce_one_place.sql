@@ -10,12 +10,12 @@ declare
   v_allowance int;
   v_overlaps int;
 begin
-  if new.status in ('reserved', 'checked_in')
+  if new.status in ('reserved', 'checked_in') and not new.rented
        and not public.seat_is_resource(new.seat_id) then
     v_allowance := public.member_simultaneous_allowance(new.member_id);
     select count(*) into v_overlaps from public.reservations r
       where r.member_id = new.member_id
-        and r.id <> new.id
+        and r.id <> new.id and not r.rented
         and not public.seat_is_resource(r.seat_id)
         and r.status in ('reserved', 'checked_in')
         and tstzrange(r.starts_at, r.ends_at)
