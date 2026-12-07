@@ -2,6 +2,7 @@
 //
 // #3855 / #4690 -- the payloads of a party's two notices, read where the row is read: a supplier linked to a member
 // (or unlinked), and the roles a member left without their person.
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 /// Whether a `supplier_party_link` notice says the supplier was linked (else unlinked).
 bool supplierPartyLinkedFromJson(Map<String, Object?> payload) => payload['linked'] == true;
@@ -13,10 +14,13 @@ typedef TeacherLeft = ({String name, int future});
 final class RolesLeft {
   const RolesLeft(this.teachers, this.suppliers);
 
-  factory RolesLeft.fromJson(Map<String, Object?> payload) => RolesLeft([
-    for (final r in (payload['teachers'] as List?) ?? const [])
-      if (r is Map) (name: '${r['name'] ?? ''}', future: (r['future'] as num?)?.toInt() ?? 0),
-  ], (payload['suppliers'] as num?)?.toInt() ?? 0);
+  factory RolesLeft.fromJson(Map<String, Object?> payload) {
+    final row = JsonReader(payload, context: 'member_roles_left');
+    return RolesLeft(
+      row.objects('teachers', (t) => (name: t.stringOr('name'), future: t.intOrNull('future') ?? 0)),
+      row.intOrNull('suppliers') ?? 0,
+    );
+  }
 
   final List<TeacherLeft> teachers;
   final int suppliers;
