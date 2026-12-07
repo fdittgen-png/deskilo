@@ -108,8 +108,7 @@ Future<_Setup> _open(
         subjectId: 'c-1',
         lines: const [_aprons],
         orderedOn: DateTime(2026, 11, 16),
-        requestedOn: DateTime(2026, 11, 19),
-        buyerReference: 'By telephone',
+        extras: (requestedOn: DateTime(2026, 11, 19), buyerReference: 'By telephone', notes: ''),
       )
       ..seedDraft(workspaceId, subjectId: 'c-1', lines: const [_aprons], orderedOn: addCalendarDays(today, 0));
   }

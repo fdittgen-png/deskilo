@@ -61,20 +61,19 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     _of(workspaceId).add(o);
   }
 
-  /// Seeds a confirmed order (revision 1) for [subjectId], taken on [orderedOn].
+  /// Seeds a confirmed order (revision 1) for [subjectId], taken on [orderedOn], with the day it is wanted by, the
+  /// customer's reference and the notes in [extras].
   void seedConfirmed(
     String workspaceId, {
     required String subjectId,
     required List<StandaloneLine> lines,
     required DateTime orderedOn,
-    DateTime? requestedOn,
-    String buyerReference = '',
-    String notes = '',
+    ({DateTime? requestedOn, String buyerReference, String notes}) extras = (requestedOn: null, buyerReference: '', notes: ''),
   }) {
     final rev = _Rev(1, orderedOn, _withIds(lines))
-      ..requestedOn = requestedOn
-      ..buyerReference = buyerReference
-      ..notes = notes;
+      ..requestedOn = extras.requestedOn
+      ..buyerReference = extras.buyerReference
+      ..notes = extras.notes;
     _freeze(rev);
     final o = _Order('order-${_next++}', subjectId)
       ..revisions.add(rev)

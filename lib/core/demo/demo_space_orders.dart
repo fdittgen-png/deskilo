@@ -46,9 +46,11 @@ FakeCustomerOrderRepository demoCustomerOrders(DemoFixture fixture, DemoSpaceKey
           subjectId: 'demo-customer-lumi',
           lines: const [_aprons],
           orderedOn: monday,
-          requestedOn: addCalendarDays(monday, 3),
-          buyerReference: 'By telephone',
-          notes: 'Delivered to the shop, rue du Port.',
+          extras: (
+            requestedOn: addCalendarDays(monday, 3),
+            buyerReference: 'By telephone',
+            notes: 'Delivered to the shop, rue du Port.',
+          ),
         )
         ..seedDraft(key.id, subjectId: 'demo-customer-weiss', lines: const [_workshop], orderedOn: today);
     });
