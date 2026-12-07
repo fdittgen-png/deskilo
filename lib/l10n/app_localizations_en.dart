@@ -9842,6 +9842,15 @@ class AppLocalizationsEn extends AppLocalizations {
       'The fingerprint does not match this board.';
 
   @override
+  String get devicesColBoard => 'Board';
+
+  @override
+  String get devicesColContact => 'Last contact';
+
+  @override
+  String get devicesColStatus => 'Status';
+
+  @override
   String get directoryApproximate => 'Approximate address location';
 
   @override
@@ -11264,7 +11273,25 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get engagementInvoiceIt => 'Invoice it';
+
+  @override
   String get engagementLastStep => 'Last step';
+
+  @override
+  String get engagementLinkChoose =>
+      'Which invoice line billed this engagement?';
+
+  @override
+  String get engagementLinkInvoice => 'Link an invoice';
+
+  @override
+  String get engagementLinkLater =>
+      'The invoice is issued, but it could not be linked: link it from the engagement.';
+
+  @override
+  String get engagementLinkNone =>
+      'No invoice issued to this customer has a line left to link.';
 
   @override
   String get engagementNoInvoice =>
@@ -11316,6 +11343,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get engagementSaidDone => 'The engagement is done.';
+
+  @override
+  String get engagementSaidLinked => 'The engagement is linked to the invoice.';
 
   @override
   String get engagementSaidStarted => 'The engagement is started.';
@@ -29124,6 +29154,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'An owner hands the workspace over first (Members & plans → Co-ownership).';
 
   @override
+  String get privacyErasePhraseLabel => 'Confirmation word';
+
+  @override
   String privacyEraseTarget(String space) {
     return 'This erases your data in $space only. Your other spaces and other installations keep their own records.';
   }
@@ -35755,6 +35788,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String sessionRosterCheckedIn(String person) {
     return '$person is checked in.';
   }
+
+  @override
+  String get sessionRosterChooseOne =>
+      'Choose a session in the list to see who is booked and who came.';
 
   @override
   String get sessionRosterClosedNote =>
@@ -48418,10 +48455,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'A new value from a date: the old value stays on every supply before it, the new one applies from that day. Nothing is re-pointed.';
 
   @override
-  String get vatChangeInvalid =>
-      'A percentage between 0 and 99.99 and a date after the rate\'s start are needed.';
-
-  @override
   String get vatChangeNeedsSave =>
       'Save the rate first; then change it by law.';
 
@@ -48683,7 +48716,12 @@ class AppLocalizationsEn extends AppLocalizations {
       'Basis: service period (VAT in the month the service was performed; advance payments in the month received).';
 
   @override
-  String get vatEffectiveDate => 'Effective date (YYYY-MM-DD)';
+  String get vatEffectiveDate => 'Effective date';
+
+  @override
+  String vatEffectiveDateAfter(String date) {
+    return 'A day after $date, when the current rate started.';
+  }
 
   @override
   String get vatEmpty => 'No rate yet — invoices show no VAT.';
@@ -48800,6 +48838,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get vatNewPercent => 'New rate %';
 
   @override
+  String get vatNewPercentInvalid => 'A percentage between 0 and 99.99.';
+
+  @override
   String get vatPdfNet => 'Net';
 
   @override
@@ -48815,11 +48856,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Default rate — used by subscriptions and by anything without its own rate';
 
   @override
-  String get vatRateIncomplete =>
-      'Every rate needs a name and a percentage between 0 and 99.99.';
+  String get vatRateLabelField => 'Name';
 
   @override
-  String get vatRateLabelField => 'Name';
+  String get vatRateNameRequired => 'A rate needs a name.';
 
   @override
   String get vatRatePercentField => 'Rate %';

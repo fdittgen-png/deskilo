@@ -609,7 +609,7 @@ Vuole lasciare uno spazio di lavoro e far cancellare i suoi dati.
 
 - Annulla le sue prenotazioni aperte e svuota i suoi messaggi in questo spazio. Il suo profilo viene cancellato se è il suo ultimo spazio; le prenotazioni passate restano come registro di occupazione dello spazio.
 - Le registrazioni contabili restano per il periodo di conservazione previsto dalla legge, per identificativo e non per nome.
-- La riga compare insieme all'esportazione dei dati. È in grigio per un proprietario, che deve prima cedere lo spazio di lavoro, sotto Comproprietà.
+- La riga c'è sempre, che l'esportazione dei dati sia attiva o no. **Cancella** è offerto solo quando la parola di conferma è digitata esattamente; una parola sbagliata non invia nulla. Se il suo spazio gestisce da sé le richieste sui dati, le viene indicato di presentare una richiesta di diritti. La riga è in grigio per un proprietario, che deve prima cedere lo spazio di lavoro, sotto Comproprietà.
 
 **Vedi anche:** [Esportare i miei dati](help:user.privacy.export)
 

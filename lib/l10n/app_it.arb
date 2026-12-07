@@ -5782,6 +5782,9 @@
   "devicePairingTypeHelper": "I 10 caratteri accanto al codice QR del terminale, per esempio 3DNGP-UN9CG.",
   "devicePairingWithdraw": "Ritirare il codice",
   "devicePairingWrongFingerprint": "L'impronta non corrisponde a questo dispositivo.",
+  "devicesColBoard": "Scheda",
+  "devicesColContact": "Ultimo contatto",
+  "devicesColStatus": "Stato",
   "directoryApproximate": "Posizione approssimativa dell’indirizzo",
   "directoryCheckedIn": "Presente",
   "directoryCheckedInSeat": "Presente · {seat}",
@@ -6743,9 +6746,29 @@
       }
     }
   },
+  "engagementInvoiceIt": "Fatturarlo",
+  "@engagementInvoiceIt": {
+    "description": "#4636 the act that opens the standalone invoice written from a direct engagement."
+  },
   "engagementLastStep": "Ultimo passo",
   "@engagementLastStep": {
     "description": "service engagements: the title of the column holding the day of the last step an engagement took"
+  },
+  "engagementLinkChoose": "Quale riga di fattura ha fatturato questo servizio?",
+  "@engagementLinkChoose": {
+    "description": "#4636 the question above the invoice lines offered for a link."
+  },
+  "engagementLinkInvoice": "Collega una fattura",
+  "@engagementLinkInvoice": {
+    "description": "#4636 the act (and its dialog's title) that links a direct engagement to the invoice line that billed it."
+  },
+  "engagementLinkLater": "La fattura è emessa, ma non è stato possibile collegarla: collegala dal servizio.",
+  "@engagementLinkLater": {
+    "description": "#4636 said when the invoice is issued but the link was not made."
+  },
+  "engagementLinkNone": "Nessuna fattura emessa a questo cliente ha una riga da collegare.",
+  "@engagementLinkNone": {
+    "description": "#4636 said when no invoice line may be linked."
   },
   "engagementNoInvoice": "Non ancora fatturato. Seguire il lavoro non cambia nulla nei conti.",
   "@engagementNoInvoice": {
@@ -6802,6 +6825,10 @@
   },
   "engagementSaidCancelled": "Il servizio è annullato.",
   "engagementSaidDone": "Il servizio è concluso.",
+  "engagementSaidLinked": "Il servizio è collegato alla fattura.",
+  "@engagementSaidLinked": {
+    "description": "#4636 said once the engagement is linked to an invoice line."
+  },
   "engagementSaidStarted": "Il servizio è avviato.",
   "engagementSave": "Aggiungi il servizio",
   "@engagementSave": {
@@ -16772,6 +16799,10 @@
   "@privacyEraseOwner": {
     "description": "#719 - privacy & data"
   },
+  "privacyErasePhraseLabel": "Parola di conferma",
+  "@privacyErasePhraseLabel": {
+    "description": "#4661 privacy: the label of the field where the erase phrase is typed."
+  },
   "privacyEraseTarget": "Questo cancella i Suoi dati solo in {space}. I Suoi altri spazi e le altre installazioni conservano i propri dati.",
   "@privacyEraseTarget": {
     "description": "#2558 account rights: exact target and retention honesty",
@@ -21374,6 +21405,7 @@
   "sessionRosterCameAt": "Presente alle {time}",
   "sessionRosterCheckIn": "Registra presenza",
   "sessionRosterCheckedIn": "{person} è registrato/a.",
+  "sessionRosterChooseOne": "Scegli una sessione nell'elenco per vedere chi ha prenotato e chi è venuto.",
   "sessionRosterClosedNote": "La presenza di questa sessione è chiusa: nessuno può più essere registrato o segnato.",
   "sessionRosterCounts": "{attended, plural, one{{attended} presente} other{{attended} presenti}} · {booked, plural, one{{booked} prenotato} other{{booked} prenotati}} su {capacity, plural, one{{capacity} posto} other{{capacity} posti}}",
   "sessionRosterDidNotCome": "Non è venuto",
@@ -28705,10 +28737,6 @@
   "@vatChangeByLawExplainer": {
     "description": "#985 VAT versions and counterparty: vatChangeByLawExplainer"
   },
-  "vatChangeInvalid": "Servono una percentuale tra 0 e 99,99 e una data successiva all'inizio dell'aliquota.",
-  "@vatChangeInvalid": {
-    "description": "#985 VAT versions and counterparty: vatChangeInvalid"
-  },
   "vatChangeNeedsSave": "Salvi prima l'aliquota; poi la modifichi per legge.",
   "@vatChangeNeedsSave": {
     "description": "#985 VAT versions and counterparty: vatChangeNeedsSave"
@@ -28985,9 +29013,18 @@
   "@vatDeclarationBasisServicePeriod": {
     "description": "#2355 vat tax point: vatDeclarationBasisServicePeriod"
   },
-  "vatEffectiveDate": "Data di effetto (AAAA-MM-GG)",
+  "vatEffectiveDate": "Data di effetto",
   "@vatEffectiveDate": {
     "description": "#985 VAT versions and counterparty: vatEffectiveDate"
+  },
+  "vatEffectiveDateAfter": "Un giorno successivo al {date}, quando è iniziata l'aliquota attuale.",
+  "@vatEffectiveDateAfter": {
+    "description": "#4659 the change by law: the day must come after the current version started; date is that start, formatted",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
   },
   "vatEmpty": "Nessuna aliquota — le fatture non espongono IVA.",
   "vatExemptionReasonField": "Dicitura di esenzione",
@@ -29121,12 +29158,19 @@
   "@vatNewPercent": {
     "description": "#985 VAT versions and counterparty: vatNewPercent"
   },
+  "vatNewPercentInvalid": "Una percentuale tra 0 e 99,99.",
+  "@vatNewPercentInvalid": {
+    "description": "#4659 the change by law: a new rate that is not a percentage between 0 and 99.99, said under the field"
+  },
   "vatPdfNet": "Imponibile",
   "vatPdfVat": "IVA",
   "vatPdfVatRate": "IVA {rate}",
   "vatRateDefaultTooltip": "Aliquota predefinita — usata dagli abbonamenti e da tutto ciò che non ne ha una propria",
-  "vatRateIncomplete": "Ogni aliquota richiede un nome e una percentuale tra 0 e 99,99.",
   "vatRateLabelField": "Nome",
+  "vatRateNameRequired": "Un'aliquota ha bisogno di un nome.",
+  "@vatRateNameRequired": {
+    "description": "#4659 a VAT rate saved without a name, said under its name field"
+  },
   "vatRatePercentField": "Aliquota %",
   "vatRateRemoveTooltip": "Rimuovi",
   "vatRatesTile": "Aliquote IVA",

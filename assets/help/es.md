@@ -2178,7 +2178,7 @@ Usted quiere dejar un espacio y que se borren sus datos.
 
 - Cancela sus reservas abiertas y deja en blanco sus mensajes en este espacio. Su perfil se borra cuando es su último espacio; las reservas pasadas se conservan como registro de ocupación del espacio.
 - Los registros contables se conservan durante el plazo legal de conservación, por identificador y no por nombre.
-- La fila aparece junto con la exportación de datos. Está atenuada para un propietario, que debe transmitir antes el espacio, en Copropiedad.
+- La fila está siempre, esté o no activada la exportación de datos. **Borrar** solo se ofrece cuando la palabra de confirmación está escrita exactamente; una palabra errónea no envía nada. Si su espacio gestiona él mismo las solicitudes de datos, se le indica que presente una solicitud de derechos. La fila está atenuada para un propietario, que debe transmitir antes el espacio, en Copropiedad.
 
 **Véase también:** [Exportar mis datos](help:user.privacy.export)
 
@@ -3169,6 +3169,8 @@ Abra **Ventas y cobros** y luego **Servicios en curso**. Aquí sigue cada servic
 Abra el seguimiento de una línea de un presupuesto aceptado con **Seguir este servicio** en el presupuesto, o elija **Nuevo servicio** para acordar uno directamente, antes de cualquier presupuesto o factura: el cliente, lo que se pide y cuánto. Un servicio está **Pedido**, luego **Iniciado**, luego **Terminado**; antes de que termine puede **Cancelar el servicio** indicando el motivo. Cada paso queda en su historial.
 
 El presupuesto, la factura y los pagos quedan exactamente como están: el servicio muestra las facturas en las que se factura, lo pagado y cualquier corrección, pero seguir el trabajo no factura, no cobra y no cambia nada. Existe un solo servicio por línea pedida, llegue como llegue: desde el presupuesto o desde la factura que lo facturó.
+
+Un servicio comprometido directamente se factura desde su página. **Facturarlo** abre una nueva factura con el cliente y la línea del servicio ya escritos: indique el precio, revísela y **Emitir la factura**; la línea emitida queda vinculada al servicio, que se abre de nuevo con la factura en **Facturado en**. Si lo facturó de otro modo, **Vincular una factura** lista las líneas de las facturas emitidas a ese cliente: elija la que lo facturó. Una línea ya vinculada a otro servicio, o la de otro cliente, se rechaza y no se vincula nada.
 
 Si un paso se rechaza porque el servicio ha cambiado entretanto, se vuelve a leer y lo intenta de nuevo; si no llegó respuesta, se reenvía la misma solicitud y el servidor la atiende una sola vez.
 
@@ -4539,8 +4541,8 @@ Las personas reservadas en una clase, quién vino y quién no: regístrelas cuan
 
 **Pasos**
 
-1. Abra **Lista de asistencia** en el menú. Muestra las sesiones de hoy con cuántas personas vinieron y cuántas están reservadas; **Las mías** muestra las sesiones que usted da, **Todas** cada sesión (todas solo si sus derechos lo permiten). Las flechas cambian de día.
-2. Toque una sesión. Sus personas aparecen en **Participantes**, cada una con su estado.
+1. Abra **Lista de asistencia** en el menú. Muestra las sesiones de hoy con cuántas personas vinieron y cuántas están reservadas; **Las mías** muestra las sesiones que usted da, **Todas** cada sesión (todas solo si sus derechos lo permiten); si no da ninguna sesión, la lista se abre con todas y no ofrece **Las mías**. Las flechas cambian de día.
+2. Toque una sesión. Sus personas aparecen en **Participantes**, cada una con su estado. En una ventana ancha aparecen junto a la lista del día; otro toque muestra las personas de otra sesión.
 3. Toque **Registrar llegada** cuando una persona llegue. Toque **No vino** para una persona ausente una vez empezada la sesión, y **Deshacer** para volver a reservarla.
 
 **Conviene saber**
@@ -6451,8 +6453,8 @@ Un tipo cambia a partir de una fecha determinada. Las operaciones antiguas conse
 
 1. Abra [IVA](app:/vat) y asegúrese de que el tipo está guardado.
 2. Pulse el botón **Cambio por ley** del tipo.
-3. Escriba **Nuevo tipo %** y la **Fecha de efecto (AAAA-MM-DD)**.
-4. Pulse **Guardar** en el cuadro de diálogo y después **Guardar** en la pantalla.
+3. Escriba **Nuevo tipo %** y la **Fecha de efecto**, como escribe las fechas o elegida en el calendario. Un día que no sea posterior al inicio del tipo actual se indica bajo el campo; no se pierde nada de lo escrito.
+4. Pulse **Guardar** en el panel (una hoja en el teléfono) y después **Guardar** en la pantalla.
 
 **Conviene saber**
 

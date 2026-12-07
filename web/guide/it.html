@@ -1702,7 +1702,7 @@
 <ul>
 <li>Annulla le sue prenotazioni aperte e svuota i suoi messaggi in questo spazio. Il suo profilo viene cancellato se è il suo ultimo spazio; le prenotazioni passate restano come registro di occupazione dello spazio.</li>
 <li>Le registrazioni contabili restano per il periodo di conservazione previsto dalla legge, per identificativo e non per nome.</li>
-<li>La riga compare insieme all'esportazione dei dati. È in grigio per un proprietario, che deve prima cedere lo spazio di lavoro, sotto Comproprietà.</li>
+<li>La riga c'è sempre, che l'esportazione dei dati sia attiva o no. <strong>Cancella</strong> è offerto solo quando la parola di conferma è digitata esattamente; una parola sbagliata non invia nulla. Se il suo spazio gestisce da sé le richieste sui dati, le viene indicato di presentare una richiesta di diritti. La riga è in grigio per un proprietario, che deve prima cedere lo spazio di lavoro, sotto Comproprietà.</li>
 </ul>
 <p class="see-also"><strong>Vedi anche:</strong> <a href="#user.privacy.export">Esportare i miei dati</a></p>
 </div><div class="media"><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/user-privacy-erase.it.b8fa17aa9.jpg" alt="Cancellare i miei dati"></div><button class="zoom" type="button" aria-label="Ingrandisci lo screenshot: Cancellare i miei dati">⤢</button></figure></div></article><article class="section" id="user.privacy.requests" data-roles="all"><header><h3>Richieste sui diritti <a class="permalink" href="#user.privacy.requests" aria-label="link">#</a></h3><div class="roles"><span class="role role-all">Tutti</span></div></header><div class="body"><p>Vuole chiedere allo spazio di lavoro una copia, una correzione, una limitazione o la cancellazione, e conservarne una traccia.</p>
@@ -2389,6 +2389,7 @@
 </div></article><article class="section no-media" id="user.money.engagements" data-roles="admin owner"><header><h3>Servizi in corso <a class="permalink" href="#user.money.engagements" aria-label="link">#</a></h3><div class="roles"><span class="role role-admin">Amministratore</span><span class="role role-owner">Proprietario</span></div></header><div class="body"><p>Aprite <strong>Vendite e incassi</strong> e poi <strong>Servizi in corso</strong>. Qui seguite ogni servizio che vi è stato ordinato, dall'ordine al lavoro concluso.</p>
 <p>Aprite l'avanzamento di una riga di un preventivo accettato con <strong>Seguire questo servizio</strong> sul preventivo, oppure scegliete <strong>Nuovo servizio</strong> per concordarne uno direttamente, prima di qualsiasi preventivo o fattura: il cliente, ciò che è ordinato e in che quantità. Un servizio è <strong>Ordinato</strong>, poi <strong>Avviato</strong>, poi <strong>Concluso</strong>; prima che sia concluso potete <strong>Annullare il servizio</strong>, indicando il motivo. Ogni passaggio resta nella sua cronologia.</p>
 <p>Il preventivo, la fattura e i pagamenti restano esattamente come sono: il servizio mostra le fatture su cui è fatturato, quanto è stato pagato ed eventuali correzioni, ma seguire il lavoro non fattura, non incassa e non cambia nulla. Esiste un solo servizio per riga ordinata, comunque lo raggiungiate: dal preventivo o dalla fattura che l'ha fatturato.</p>
+<p>Un servizio impegnato direttamente si fattura dalla sua pagina. <strong>Fatturarlo</strong> apre una nuova fattura con il cliente e la riga del servizio già scritti: indica il prezzo, controllala e <strong>Emettere la fattura</strong>; la riga emessa viene collegata al servizio, che si riapre con la fattura sotto <strong>Fatturato su</strong>. Se l'hai fatturato in altro modo, <strong>Collega una fattura</strong> elenca le righe delle fatture emesse a quel cliente: scegli quella che l'ha fatturato. Una riga già collegata a un altro servizio, o quella di un altro cliente, viene rifiutata e nulla viene collegato.</p>
 <p>Se un passaggio viene rifiutato perché il servizio è cambiato nel frattempo, viene riletto e riprovate; se non è arrivata risposta, la stessa richiesta viene reinviata e il server la soddisfa una volta sola.</p>
 </div></article><article class="section no-media" id="user.money.stock" data-roles="admin owner"><header><h3>Magazzino <a class="permalink" href="#user.money.stock" aria-label="link">#</a></h3><div class="roles"><span class="role role-admin">Amministratore</span><span class="role role-owner">Proprietario</span></div></header><div class="body"><p>Aprite <strong>Magazzino</strong> nel menu, subito sotto <strong>Acquisti e fornitori</strong>. Tutto ciò che riguarda articoli e giacenze si raggiunge lì, e solo lì si imposta. Il gruppo si apre su <strong>Operazioni</strong>, le pagine di ogni giorno; <strong>Report</strong> riunisce il valore del magazzino e il rapporto di scadenza, e <strong>Configurazione</strong> le ubicazioni, le unità di movimentazione, i gruppi di articoli e le impostazioni del magazzino.</p>
 <ul>
@@ -3326,8 +3327,8 @@
 </div></article><article class="section no-media" id="user.sessions.roster" data-roles="admin owner"><header><h3>Elenco presenze <a class="permalink" href="#user.sessions.roster" aria-label="link">#</a></h3><div class="roles"><span class="role role-admin">Amministratore</span><span class="role role-owner">Proprietario</span></div></header><div class="body"><p>Le persone prenotate a un corso, chi è venuto e chi no: le registri quando arrivano.</p>
 <h4 class="lbl lbl-steps">Passaggi</h4>
 <ol>
-<li>Apra <strong>Elenco presenze</strong> dal menu. Elenca le sessioni di oggi con quanti sono venuti e quanti sono prenotati; <strong>Le mie</strong> mostra le sessioni che tiene lei, <strong>Tutte</strong> ogni sessione (tutte solo se i suoi diritti lo consentono). Le frecce cambiano giorno.</li>
-<li>Tocchi una sessione. Le sue persone sono elencate sotto <strong>Partecipanti</strong>, ciascuna con il suo stato.</li>
+<li>Apra <strong>Elenco presenze</strong> dal menu. Elenca le sessioni di oggi con quanti sono venuti e quanti sono prenotati; <strong>Le mie</strong> mostra le sessioni che tiene lei, <strong>Tutte</strong> ogni sessione (tutte solo se i suoi diritti lo consentono); se non tiene alcuna sessione, l'elenco si apre su tutte e non offre <strong>Le mie</strong>. Le frecce cambiano giorno.</li>
+<li>Tocchi una sessione. Le sue persone sono elencate sotto <strong>Partecipanti</strong>, ciascuna con il suo stato. In una finestra larga compaiono accanto all'elenco del giorno; un altro tocco mostra le persone di un'altra sessione.</li>
 <li>Tocchi <strong>Registra presenza</strong> quando una persona arriva. Tocchi <strong>Non è venuto</strong> per una persona assente a sessione iniziata, e <strong>Annulla</strong> per prenotarla di nuovo.</li>
 </ol>
 <h4 class="lbl lbl-know">Da sapere</h4>
@@ -4678,8 +4679,8 @@
 <ol>
 <li>Apra <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/vat">IVA</a> e si assicuri che l'aliquota sia salvata.</li>
 <li>Tocchi il pulsante <strong>Modifica per legge</strong> sull'aliquota.</li>
-<li>Digiti la <strong>Nuova aliquota %</strong> e la <strong>Data di effetto (AAAA-MM-GG)</strong>.</li>
-<li>Tocchi <strong>Salva</strong> nella finestra di dialogo, poi <strong>Salva</strong> sulla schermata.</li>
+<li>Digiti la <strong>Nuova aliquota %</strong> e la <strong>Data di effetto</strong>, scritta come scrive le date o scelta dal calendario. Un giorno che non segue l'inizio dell'aliquota attuale è segnalato sotto il campo; nulla di quanto digitato va perso.</li>
+<li>Tocchi <strong>Salva</strong> nel pannello (un foglio sul telefono), poi <strong>Salva</strong> sulla schermata.</li>
 </ol>
 <h4 class="lbl lbl-know">Da sapere</h4>
 <ul>

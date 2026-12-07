@@ -672,5 +672,9 @@
   "privacySectionPolicy": "Consent and policy",
   "@privacySectionPolicy": {
     "description": "#4608 - privacy & data: the heading of the section with the accepted text and the privacy policy"
+  },
+  "privacyErasePhraseLabel": "Confirmation word",
+  "@privacyErasePhraseLabel": {
+    "description": "#4661 privacy: the label of the field where the erase phrase is typed."
   }
 }

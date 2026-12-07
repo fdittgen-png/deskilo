@@ -2273,7 +2273,7 @@ You want to leave a workspace and have your data erased.
 
 - It cancels your open bookings and blanks your messages in this space. Your profile is cleared when this is your last space; past bookings stay as the space's occupancy record.
 - Accounting records stay for the legal retention period, by identifier and not by name.
-- The row appears together with data export. It is greyed out for an owner, who must hand the workspace over first, under Co-ownership.
+- The row is always there, whether or not data export is on. **Erase** is offered only once the confirmation word is typed exactly; a wrong word sends nothing. If your workspace handles data requests itself, you are told to file a rights request instead. The row is greyed out for an owner, who must hand the workspace over first, under Co-ownership.
 
 **See also:** [Export my data](#export-my-data)
 
@@ -3318,6 +3318,8 @@ Open **Sales & collections** and then **Service engagements**. This is where you
 Open the engagement of an accepted quote's line with **Follow this service** on the quote, or choose **New engagement** to commit one directly, before any quote or invoice: the customer, what is ordered and how much. An engagement is **Ordered**, then **Started**, then **Done**; before it is done you may **Cancel the engagement**, and you give the reason. Every step stays in its history.
 
 The quote, the invoice and the payments stay exactly as they are beside it: the engagement shows the invoices it is billed on, what was paid and any correction, but following the work never invoices, collects or changes anything. One engagement exists for each ordered line, however you reach it: from the quote, or from the invoice that billed it.
+
+An engagement you committed directly is billed from its page. **Invoice it** opens a new invoice with the engagement's customer and line already written: set the price, check it and **Issue the invoice**; the issued line is linked to the engagement, which opens again with the invoice under **Billed on**. If you invoiced it another way, **Link an invoice** lists the lines of the invoices issued to that customer: choose the one that billed it. A line already linked to another engagement, or one of another customer, is refused, and nothing is linked.
 
 If a step is refused because the engagement moved on meanwhile, it is read again and you try once more; if no answer came, the same request is tried again and the server answers it only once.
 <!-- anchor: user.money.stock -->
@@ -4776,8 +4778,8 @@ The people booked into a class, who came and who did not: check them in as they 
 
 **Steps**
 
-1. Open **Roster** from the menu. It lists today's sessions with how many came and how many are booked; **Mine** shows the sessions you give, **All** every session (all of them only if your rights allow it). The arrows move to another day.
-2. Tap a session. Its people are listed under **Participants**, each with their state.
+1. Open **Roster** from the menu. It lists today's sessions with how many came and how many are booked; **Mine** shows the sessions you give, **All** every session (all of them only if your rights allow it); if you give no session, the roster opens on all of them and offers no **Mine**. The arrows move to another day.
+2. Tap a session. Its people are listed under **Participants**, each with their state. On a wide window they stand beside the day's list, and another tap shows another session's people.
 3. Tap **Check in** when a person arrives. Tap **Did not come** for a person who is not there once the session has started, and **Undo** to book them again.
 
 **Good to know**
@@ -6796,8 +6798,8 @@ A rate changes from a given date. Old supplies keep the old value; the new one a
 
 1. Open [VAT](https://fdittgen-png.github.io/deskilo/#/vat) and make sure the rate is saved.
 2. Tap the **Change by law** button on the rate.
-3. Type **New rate %** and the **Effective date (YYYY-MM-DD)**.
-4. Tap **Save** in the dialog, then **Save** on the screen.
+3. Type **New rate %** and the **Effective date**, typed as you write dates or picked from the calendar. A day that is not after the current rate's start is said under the field; nothing you typed is lost.
+4. Tap **Save** in the panel (a sheet on a phone), then **Save** on the screen.
 
 **Good to know**
 

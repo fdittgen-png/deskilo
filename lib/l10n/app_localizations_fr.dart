@@ -9943,6 +9943,15 @@ class AppLocalizationsFr extends AppLocalizations {
       'L\'empreinte ne correspond pas à cet appareil.';
 
   @override
+  String get devicesColBoard => 'Carte';
+
+  @override
+  String get devicesColContact => 'Dernier contact';
+
+  @override
+  String get devicesColStatus => 'État';
+
+  @override
   String get directoryApproximate => 'Position approximative de l’adresse';
 
   @override
@@ -11398,7 +11407,25 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get engagementInvoiceIt => 'La facturer';
+
+  @override
   String get engagementLastStep => 'Dernière étape';
+
+  @override
+  String get engagementLinkChoose =>
+      'Quelle ligne de facture a facturé cette prestation ?';
+
+  @override
+  String get engagementLinkInvoice => 'Lier une facture';
+
+  @override
+  String get engagementLinkLater =>
+      'La facture est émise, mais n\'a pas pu être liée : liez-la depuis la prestation.';
+
+  @override
+  String get engagementLinkNone =>
+      'Aucune facture émise à ce client n\'a de ligne à lier.';
 
   @override
   String get engagementNoInvoice =>
@@ -11451,6 +11478,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get engagementSaidDone => 'La prestation est terminée.';
+
+  @override
+  String get engagementSaidLinked => 'La prestation est liée à la facture.';
 
   @override
   String get engagementSaidStarted => 'La prestation est commencée.';
@@ -29466,6 +29496,9 @@ class AppLocalizationsFr extends AppLocalizations {
       'Un propriétaire transmet d\'abord l\'espace (Membres et forfaits → Copropriété).';
 
   @override
+  String get privacyErasePhraseLabel => 'Mot de confirmation';
+
+  @override
   String privacyEraseTarget(String space) {
     return 'Ceci efface vos données dans $space uniquement. Vos autres espaces et les autres installations gardent leurs propres données.';
   }
@@ -36178,6 +36211,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String sessionRosterCheckedIn(String person) {
     return '$person est pointé(e).';
   }
+
+  @override
+  String get sessionRosterChooseOne =>
+      'Choisissez une séance dans la liste pour voir qui a réservé et qui est venu.';
 
   @override
   String get sessionRosterClosedNote =>
@@ -49021,10 +49058,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Une nouvelle valeur à partir d\'une date : l\'ancienne reste sur toute prestation antérieure, la nouvelle s\'applique à partir de ce jour. Rien n\'est repointé.';
 
   @override
-  String get vatChangeInvalid =>
-      'Il faut un pourcentage entre 0 et 99,99 et une date postérieure au début du taux.';
-
-  @override
   String get vatChangeNeedsSave =>
       'Enregistrez d\'abord le taux ; puis changez-le par la loi.';
 
@@ -49288,7 +49321,12 @@ class AppLocalizationsFr extends AppLocalizations {
       'Base : période de la prestation (TVA du mois où la prestation est exécutée ; acomptes au mois de leur encaissement).';
 
   @override
-  String get vatEffectiveDate => 'Date d\'effet (AAAA-MM-JJ)';
+  String get vatEffectiveDate => 'Date d\'effet';
+
+  @override
+  String vatEffectiveDateAfter(String date) {
+    return 'Un jour après le $date, début du taux actuel.';
+  }
 
   @override
   String get vatEmpty => 'Aucun taux — les factures n\'affichent pas de TVA.';
@@ -49407,6 +49445,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get vatNewPercent => 'Nouveau taux %';
 
   @override
+  String get vatNewPercentInvalid => 'Un pourcentage entre 0 et 99,99.';
+
+  @override
   String get vatPdfNet => 'Total HT';
 
   @override
@@ -49422,11 +49463,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Taux par défaut — utilisé par les abonnements et par tout ce qui n\'a pas son propre taux';
 
   @override
-  String get vatRateIncomplete =>
-      'Chaque taux demande un nom et un pourcentage entre 0 et 99,99.';
+  String get vatRateLabelField => 'Nom';
 
   @override
-  String get vatRateLabelField => 'Nom';
+  String get vatRateNameRequired => 'Un taux a besoin d\'un nom.';
 
   @override
   String get vatRatePercentField => 'Taux %';

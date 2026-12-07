@@ -13027,6 +13027,18 @@
   "@devicePairingWrongFingerprint": {
     "description": "#4454 Settings › Devices: the till boards stored, approved and removed, and the code that connects one"
   },
+  "devicesColBoard": "Board",
+  "@devicesColBoard": {
+    "description": "Column header of the till boards table on Settings › Devices: the board (its short id and model)."
+  },
+  "devicesColContact": "Last contact",
+  "@devicesColContact": {
+    "description": "Column header of the till boards table on Settings › Devices: when the server last heard from the board."
+  },
+  "devicesColStatus": "Status",
+  "@devicesColStatus": {
+    "description": "Column header of the till boards table on Settings › Devices: connected or waiting for approval."
+  },
   "directoryApproximate": "Approximate address location",
   "@directoryApproximate": {
     "description": "Shown as a text in directory map (directory)."
@@ -14840,9 +14852,29 @@
       }
     }
   },
+  "engagementInvoiceIt": "Invoice it",
+  "@engagementInvoiceIt": {
+    "description": "#4636 the act that opens the standalone invoice written from a direct engagement."
+  },
   "engagementLastStep": "Last step",
   "@engagementLastStep": {
     "description": "service engagements: the title of the column holding the day of the last step an engagement took"
+  },
+  "engagementLinkChoose": "Which invoice line billed this engagement?",
+  "@engagementLinkChoose": {
+    "description": "#4636 the question above the invoice lines offered for a link."
+  },
+  "engagementLinkInvoice": "Link an invoice",
+  "@engagementLinkInvoice": {
+    "description": "#4636 the act (and its dialog's title) that links a direct engagement to the invoice line that billed it."
+  },
+  "engagementLinkLater": "The invoice is issued, but it could not be linked: link it from the engagement.",
+  "@engagementLinkLater": {
+    "description": "#4636 said when the invoice is issued but the link was not made."
+  },
+  "engagementLinkNone": "No invoice issued to this customer has a line left to link.",
+  "@engagementLinkNone": {
+    "description": "#4636 said when no invoice line may be linked."
   },
   "engagementNoInvoice": "Not invoiced yet. Following the work changes nothing in the books.",
   "@engagementNoInvoice": {
@@ -14907,6 +14939,10 @@
   "engagementSaidDone": "The engagement is done.",
   "@engagementSaidDone": {
     "description": "#4638 said once an engagement was finished."
+  },
+  "engagementSaidLinked": "The engagement is linked to the invoice.",
+  "@engagementSaidLinked": {
+    "description": "#4636 said once the engagement is linked to an invoice line."
   },
   "engagementSaidStarted": "The engagement is started.",
   "@engagementSaidStarted": {
@@ -38289,6 +38325,10 @@
   "@privacyEraseOwner": {
     "description": "#719 - privacy & data"
   },
+  "privacyErasePhraseLabel": "Confirmation word",
+  "@privacyErasePhraseLabel": {
+    "description": "#4661 privacy: the label of the field where the erase phrase is typed."
+  },
   "privacyEraseTarget": "This erases your data in {space} only. Your other spaces and other installations keep their own records.",
   "@privacyEraseTarget": {
     "description": "#2558 account rights: exact target and retention honesty",
@@ -46657,6 +46697,10 @@
         "type": "String"
       }
     }
+  },
+  "sessionRosterChooseOne": "Choose a session in the list to see who is booked and who came.",
+  "@sessionRosterChooseOne": {
+    "description": "#4691 at the desk, beside the day list before a session is chosen"
   },
   "sessionRosterClosedNote": "Attendance is closed for this session: nobody can be checked in or marked any more.",
   "@sessionRosterClosedNote": {
@@ -62923,10 +62967,6 @@
   "@vatChangeByLawExplainer": {
     "description": "#985 VAT versions and counterparty: vatChangeByLawExplainer"
   },
-  "vatChangeInvalid": "A percentage between 0 and 99.99 and a date after the rate's start are needed.",
-  "@vatChangeInvalid": {
-    "description": "#985 VAT versions and counterparty: vatChangeInvalid"
-  },
   "vatChangeNeedsSave": "Save the rate first; then change it by law.",
   "@vatChangeNeedsSave": {
     "description": "#985 VAT versions and counterparty: vatChangeNeedsSave"
@@ -63247,9 +63287,18 @@
   "@vatDeclarationBasisServicePeriod": {
     "description": "#2355 vat tax point: vatDeclarationBasisServicePeriod"
   },
-  "vatEffectiveDate": "Effective date (YYYY-MM-DD)",
+  "vatEffectiveDate": "Effective date",
   "@vatEffectiveDate": {
     "description": "#985 VAT versions and counterparty: vatEffectiveDate"
+  },
+  "vatEffectiveDateAfter": "A day after {date}, when the current rate started.",
+  "@vatEffectiveDateAfter": {
+    "description": "#4659 the change by law: the day must come after the current version started; date is that start, formatted",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
   },
   "vatEmpty": "No rate yet — invoices show no VAT.",
   "@vatEmpty": {
@@ -63395,6 +63444,10 @@
   "@vatNewPercent": {
     "description": "#985 VAT versions and counterparty: vatNewPercent"
   },
+  "vatNewPercentInvalid": "A percentage between 0 and 99.99.",
+  "@vatNewPercentInvalid": {
+    "description": "#4659 the change by law: a new rate that is not a percentage between 0 and 99.99, said under the field"
+  },
   "vatPdfNet": "Net",
   "@vatPdfNet": {
     "description": "Invoice PDF: the net (tax-exclusive) subtotal"
@@ -63416,13 +63469,13 @@
   "@vatRateDefaultTooltip": {
     "description": "Tooltip of the default-rate radio"
   },
-  "vatRateIncomplete": "Every rate needs a name and a percentage between 0 and 99.99.",
-  "@vatRateIncomplete": {
-    "description": "Validation: a rate needs a name and a percentage"
-  },
   "vatRateLabelField": "Name",
   "@vatRateLabelField": {
     "description": "Rate name field ('Standard')"
+  },
+  "vatRateNameRequired": "A rate needs a name.",
+  "@vatRateNameRequired": {
+    "description": "#4659 a VAT rate saved without a name, said under its name field"
   },
   "vatRatePercentField": "Rate %",
   "@vatRatePercentField": {

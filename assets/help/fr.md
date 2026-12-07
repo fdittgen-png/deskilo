@@ -2178,7 +2178,7 @@ Vous voulez quitter un espace et faire effacer vos données.
 
 - Cela annule vos réservations en cours et vide vos messages dans cet espace. Votre profil est effacé si c'est votre dernier espace ; les réservations passées restent comme registre d'occupation de l'espace.
 - Les pièces comptables sont conservées pendant la durée légale de conservation, par identifiant et non par nom.
-- La ligne apparaît avec l'export des données. Elle est grisée pour un propriétaire, qui doit d'abord transmettre l'espace, sous Copropriété.
+- La ligne est toujours là, que l'export des données soit activé ou non. **Effacer** n'est proposé qu'une fois le mot de confirmation tapé exactement ; un mot erroné n'envoie rien. Si votre espace traite lui-même les demandes sur les données, il vous est indiqué de déposer plutôt une demande d'exercice de droits. La ligne est grisée pour un propriétaire, qui doit d'abord transmettre l'espace, sous Copropriété.
 
 **Voir aussi:** [Exporter mes données](help:user.privacy.export)
 
@@ -3169,6 +3169,8 @@ Ouvrez **Ventes et encaissements** puis **Prestations suivies**. C'est ici que v
 Ouvrez le suivi d'une ligne de devis accepté avec **Suivre cette prestation** sur le devis, ou choisissez **Nouvelle prestation** pour en engager une directement, avant tout devis ou facture : le client, ce qui est commandé et en quelle quantité. Une prestation est **Commandée**, puis **Commencée**, puis **Terminée** ; avant qu'elle soit terminée, vous pouvez **Annuler la prestation**, en en donnant le motif. Chaque étape reste dans son historique.
 
 Le devis, la facture et les paiements restent exactement tels quels à côté : la prestation montre les factures sur lesquelles elle est facturée, ce qui a été payé et toute correction, mais suivre le travail ne facture, n'encaisse et ne change rien. Il n'existe qu'une prestation par ligne commandée, quel que soit le chemin : depuis le devis, ou depuis la facture qui l'a facturée.
+
+Une prestation engagée directement se facture depuis sa page. **La facturer** ouvre une nouvelle facture où le client et la ligne de la prestation sont déjà écrits : indiquez le prix, vérifiez-la et **Émettre la facture** ; la ligne émise est liée à la prestation, qui s'ouvre de nouveau avec la facture sous **Facturée sur**. Si vous l'avez facturée autrement, **Lier une facture** liste les lignes des factures émises à ce client : choisissez celle qui l'a facturée. Une ligne déjà liée à une autre prestation, ou celle d'un autre client, est refusée, et rien n'est lié.
 
 Si une étape est refusée parce que la prestation a évolué entre-temps, elle est relue et vous réessayez ; si aucune réponse n'est arrivée, la même demande est renvoyée et le serveur ne la traite qu'une fois.
 
@@ -4539,8 +4541,8 @@ Les personnes inscrites à un cours, qui est venu et qui ne l'est pas : pointez-
 
 **Étapes**
 
-1. Ouvrez **Liste d'appel** depuis le menu. Elle liste les séances du jour avec le nombre de présents et d'inscrits ; **Les miennes** montre les séances que vous donnez, **Toutes** chaque séance (toutes seulement si vos droits le permettent). Les flèches passent à un autre jour.
-2. Touchez une séance. Ses personnes sont listées sous **Participants**, chacune avec son état.
+1. Ouvrez **Liste d'appel** depuis le menu. Elle liste les séances du jour avec le nombre de présents et d'inscrits ; **Les miennes** montre les séances que vous donnez, **Toutes** chaque séance (toutes seulement si vos droits le permettent) ; si vous ne donnez aucune séance, la liste s'ouvre sur toutes et ne propose pas **Les miennes**. Les flèches passent à un autre jour.
+2. Touchez une séance. Ses personnes sont listées sous **Participants**, chacune avec son état. Dans une fenêtre large, elles s'affichent à côté de la liste du jour ; une autre touche montre les personnes d'une autre séance.
 3. Touchez **Pointer** quand une personne arrive. Touchez **N'est pas venu** pour une personne absente une fois la séance commencée, et **Annuler** pour la réinscrire.
 
 **Bon à savoir**
@@ -6451,8 +6453,8 @@ Un taux change à partir d'une date donnée. Les anciennes prestations gardent l
 
 1. Ouvrez [TVA](app:/vat) et vérifiez que le taux est enregistré.
 2. Touchez le bouton **Changement par la loi** sur le taux.
-3. Saisissez **Nouveau taux %** et la **Date d'effet (AAAA-MM-JJ)**.
-4. Touchez **Enregistrer** dans la boîte de dialogue, puis **Enregistrer** sur l'écran.
+3. Saisissez **Nouveau taux %** et la **Date d'effet**, écrite comme vous écrivez les dates ou choisie dans le calendrier. Un jour qui ne suit pas le début du taux actuel est signalé sous le champ ; rien de ce que vous avez saisi n'est perdu.
+4. Touchez **Enregistrer** dans le panneau (une feuille sur un téléphone), puis **Enregistrer** sur l'écran.
 
 **Bon à savoir**
 

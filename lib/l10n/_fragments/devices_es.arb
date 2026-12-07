@@ -67,5 +67,8 @@
   "devicePairingSeatNoPlace": "Pantalla de puesto: ningún puesto elegido",
   "devicePairingPurposePlace": "Puesto mostrado",
   "devicePairingPurposePlaceRequired": "Elija el puesto que muestra la pantalla",
-  "devicePairingPlaceRefused": "Este puesto no está en el plano de este negocio."
+  "devicePairingPlaceRefused": "Este puesto no está en el plano de este negocio.",
+  "devicesColBoard": "Placa",
+  "devicesColStatus": "Estado",
+  "devicesColContact": "Último contacto"
 }

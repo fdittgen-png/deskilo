@@ -2178,7 +2178,7 @@ Vuole lasciare uno spazio di lavoro e far cancellare i suoi dati.
 
 - Annulla le sue prenotazioni aperte e svuota i suoi messaggi in questo spazio. Il suo profilo viene cancellato se è il suo ultimo spazio; le prenotazioni passate restano come registro di occupazione dello spazio.
 - Le registrazioni contabili restano per il periodo di conservazione previsto dalla legge, per identificativo e non per nome.
-- La riga compare insieme all'esportazione dei dati. È in grigio per un proprietario, che deve prima cedere lo spazio di lavoro, sotto Comproprietà.
+- La riga c'è sempre, che l'esportazione dei dati sia attiva o no. **Cancella** è offerto solo quando la parola di conferma è digitata esattamente; una parola sbagliata non invia nulla. Se il suo spazio gestisce da sé le richieste sui dati, le viene indicato di presentare una richiesta di diritti. La riga è in grigio per un proprietario, che deve prima cedere lo spazio di lavoro, sotto Comproprietà.
 
 **Vedi anche:** [Esportare i miei dati](help:user.privacy.export)
 
@@ -3169,6 +3169,8 @@ Aprite **Vendite e incassi** e poi **Servizi in corso**. Qui seguite ogni serviz
 Aprite l'avanzamento di una riga di un preventivo accettato con **Seguire questo servizio** sul preventivo, oppure scegliete **Nuovo servizio** per concordarne uno direttamente, prima di qualsiasi preventivo o fattura: il cliente, ciò che è ordinato e in che quantità. Un servizio è **Ordinato**, poi **Avviato**, poi **Concluso**; prima che sia concluso potete **Annullare il servizio**, indicando il motivo. Ogni passaggio resta nella sua cronologia.
 
 Il preventivo, la fattura e i pagamenti restano esattamente come sono: il servizio mostra le fatture su cui è fatturato, quanto è stato pagato ed eventuali correzioni, ma seguire il lavoro non fattura, non incassa e non cambia nulla. Esiste un solo servizio per riga ordinata, comunque lo raggiungiate: dal preventivo o dalla fattura che l'ha fatturato.
+
+Un servizio impegnato direttamente si fattura dalla sua pagina. **Fatturarlo** apre una nuova fattura con il cliente e la riga del servizio già scritti: indica il prezzo, controllala e **Emettere la fattura**; la riga emessa viene collegata al servizio, che si riapre con la fattura sotto **Fatturato su**. Se l'hai fatturato in altro modo, **Collega una fattura** elenca le righe delle fatture emesse a quel cliente: scegli quella che l'ha fatturato. Una riga già collegata a un altro servizio, o quella di un altro cliente, viene rifiutata e nulla viene collegato.
 
 Se un passaggio viene rifiutato perché il servizio è cambiato nel frattempo, viene riletto e riprovate; se non è arrivata risposta, la stessa richiesta viene reinviata e il server la soddisfa una volta sola.
 
@@ -4539,8 +4541,8 @@ Le persone prenotate a un corso, chi è venuto e chi no: le registri quando arri
 
 **Passaggi**
 
-1. Apra **Elenco presenze** dal menu. Elenca le sessioni di oggi con quanti sono venuti e quanti sono prenotati; **Le mie** mostra le sessioni che tiene lei, **Tutte** ogni sessione (tutte solo se i suoi diritti lo consentono). Le frecce cambiano giorno.
-2. Tocchi una sessione. Le sue persone sono elencate sotto **Partecipanti**, ciascuna con il suo stato.
+1. Apra **Elenco presenze** dal menu. Elenca le sessioni di oggi con quanti sono venuti e quanti sono prenotati; **Le mie** mostra le sessioni che tiene lei, **Tutte** ogni sessione (tutte solo se i suoi diritti lo consentono); se non tiene alcuna sessione, l'elenco si apre su tutte e non offre **Le mie**. Le frecce cambiano giorno.
+2. Tocchi una sessione. Le sue persone sono elencate sotto **Partecipanti**, ciascuna con il suo stato. In una finestra larga compaiono accanto all'elenco del giorno; un altro tocco mostra le persone di un'altra sessione.
 3. Tocchi **Registra presenza** quando una persona arriva. Tocchi **Non è venuto** per una persona assente a sessione iniziata, e **Annulla** per prenotarla di nuovo.
 
 **Da sapere**
@@ -6451,8 +6453,8 @@ Un'aliquota cambia a partire da una data. Le operazioni passate conservano il ve
 
 1. Apra [IVA](app:/vat) e si assicuri che l'aliquota sia salvata.
 2. Tocchi il pulsante **Modifica per legge** sull'aliquota.
-3. Digiti la **Nuova aliquota %** e la **Data di effetto (AAAA-MM-GG)**.
-4. Tocchi **Salva** nella finestra di dialogo, poi **Salva** sulla schermata.
+3. Digiti la **Nuova aliquota %** e la **Data di effetto**, scritta come scrive le date o scelta dal calendario. Un giorno che non segue l'inizio dell'aliquota attuale è segnalato sotto il campo; nulla di quanto digitato va perso.
+4. Tocchi **Salva** nel pannello (un foglio sul telefono), poi **Salva** sulla schermata.
 
 **Da sapere**
 

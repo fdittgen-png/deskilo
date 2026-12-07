@@ -15,28 +15,41 @@ import '../../../../core/features/enabled_feature_keys.dart';
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/navigation/routes.dart';
 import '../../../../core/text/collation.dart';
 import '../../../../core/time/calendar_days.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/inline_banner.dart';
 import '../../../../core/ui/kit/page_title.dart';
+import '../../../../core/ui/loading_view.dart';
 import '../../application/issue_attempt.dart';
 import '../../application/issue_standalone_invoice.dart';
 import '../../domain/billing_customer.dart';
+import '../../domain/service_fulfilment.dart';
 import '../../domain/standalone_invoice.dart';
 import '../../providers/billing_customer_providers.dart';
 import '../../providers/business_day_provider.dart';
 import '../../providers/money_providers.dart'
     show invoicingBusinessProvider, memberLabelsProvider;
+import '../../providers/service_fulfilment_providers.dart';
 import '../../providers/standalone_invoice_providers.dart';
 import '../invoicing/invoicing_customer_actions.dart' show invoicesPath;
 import 'document_composer.dart';
+import 'line_unit_text.dart';
 import 'previewed_document_card.dart';
+import 'standalone_line_form.dart';
 import 'standalone_missing_text.dart';
 
 class StandaloneInvoiceScreen extends ConsumerStatefulWidget {
-  const StandaloneInvoiceScreen({super.key});
+  const StandaloneInvoiceScreen({super.key, this.engagementId});
+
+  /// #4636 -- the direct engagement this invoice bills: its customer and its line are written in, and the issued line is
+  /// linked to it.
+  final String? engagementId;
+
+  /// The query parameter that names [engagementId] in the page's address.
+  static const engagementQuery = 'engagement';
 
   @override
   ConsumerState<StandaloneInvoiceScreen> createState() => _State();
@@ -53,6 +66,52 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
     },
     keysOf: standaloneRefusalKeys,
   );
+
+  /// #4636 -- the engagement being invoiced, once read, and the line written from it.
+  ServiceFulfilment? _engagement;
+  StandaloneLineForm? _billing;
+
+  /// Whether the engagement is still being read: the composer waits, so its customer field opens on that customer.
+  bool _waiting = false;
+
+  @override
+  void initState() {
+    super.initState();
+    final id = widget.engagementId;
+    if (id == null) return;
+    _waiting = true;
+    final workspaceId = ref.read(invoicingBusinessProvider).id;
+    ref.listenManual(serviceFulfilmentProvider((workspaceId: workspaceId, fulfilmentId: id)), (_, next) {
+      if (!_waiting) return;
+      switch (next) {
+        case AsyncData(:final value):
+          setState(() => _from(value));
+        // #4414 kept: steers the composer only; an engagement not read leaves an invoice written by hand
+        case AsyncError():
+          setState(() => _waiting = false);
+        case _:
+          break;
+      }
+    }, fireImmediately: true);
+  }
+
+  /// Writes in the engagement's customer and its line; the price is the person's.
+  void _from(ServiceFulfilment e) {
+    _waiting = false;
+    _engagement = e;
+    _doc
+      ..subject = e.subjectId
+      ..replaceLines([
+        StandaloneLine(
+          description: e.scope.description,
+          quantity: e.scope.quantity,
+          unitCode: e.scope.unit,
+          unitLabel: e.scope.unit.isEmpty ? '' : lineUnitName(context.l10n, code: e.scope.unit),
+          unitPrice: '',
+        ),
+      ]);
+    _billing = _doc.lines.first;
+  }
 
   @override
   void dispose() {
@@ -101,22 +160,49 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
       send: (requestId) => issuance.issue(attemptOf(requestId)),
       look: (requestId, unknown) => issuance.look(attemptOf(requestId), unknown),
     );
-    _arrive(outcome);
+    await _arrive(outcome);
   }
 
   Future<void> _look() async => _arrive(await _attempt.lookAgain());
 
   /// Where a settled answer leads: the invoice, or a word that a validation policy holds it.
-  void _arrive(CommandOutcome<StandaloneIssued>? outcome) {
+  Future<void> _arrive(CommandOutcome<StandaloneIssued>? outcome) async {
     if (!mounted || outcome == null) return;
     switch (outcome) {
       case CommandDone(:final value):
-        context.go('$invoicesPath/${value.invoiceId}');
+        final e = _engagement;
+        final lineId = _doc.lines.contains(_billing) ? _billing?.lineId : null;
+        if (e == null || lineId == null) {
+          context.go('$invoicesPath/${value.invoiceId}');
+        } else {
+          await _link(e, value, lineId);
+        }
       case CommandHeld():
         // A validation policy holds the invoice: nothing is issued yet.
         AppSnack.info(context, context.l10n.validationSentForApproval);
       case CommandRefused() || CommandUnreached():
         break;
+    }
+  }
+
+  /// #4636 -- the issued line bills the engagement: the engagement opens with it; a link not made is said, and the
+  /// engagement still offers it.
+  Future<void> _link(ServiceFulfilment e, StandaloneIssued issued, String lineId) async {
+    final l = context.l10n;
+    final workspaceId = ref.read(invoicingBusinessProvider).id;
+    final outcome = await ref
+        .read(serviceFulfilmentCommandProvider)
+        .linkInvoice(workspaceId, e.id, invoiceId: issued.invoiceId, lineId: lineId);
+    if (!mounted) return;
+    ref
+      ..invalidate(serviceFulfilmentProvider((workspaceId: workspaceId, fulfilmentId: e.id)))
+      ..invalidate(serviceFulfilmentsProvider(workspaceId));
+    if (outcome is CommandDone) {
+      AppSnack.success(context, l.engagementSaidLinked);
+      context.go(Routes.moneyEngagement(e.id));
+    } else {
+      AppSnack.info(context, l.engagementLinkLater);
+      context.go('$invoicesPath/${issued.invoiceId}');
     }
   }
 
@@ -146,7 +232,10 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          _composer(context, workspaceId, locked),
+          if (_waiting)
+            const LoadingView()
+          else
+            _composer(context, workspaceId, locked),
           ..._status(context),
           const FormGap(),
           _actions(context, workspaceId, locked),

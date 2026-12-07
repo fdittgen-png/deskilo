@@ -1702,7 +1702,7 @@
 <ul>
 <li>It cancels your open bookings and blanks your messages in this space. Your profile is cleared when this is your last space; past bookings stay as the space's occupancy record.</li>
 <li>Accounting records stay for the legal retention period, by identifier and not by name.</li>
-<li>The row appears together with data export. It is greyed out for an owner, who must hand the workspace over first, under Co-ownership.</li>
+<li>The row is always there, whether or not data export is on. <strong>Erase</strong> is offered only once the confirmation word is typed exactly; a wrong word sends nothing. If your workspace handles data requests itself, you are told to file a rights request instead. The row is greyed out for an owner, who must hand the workspace over first, under Co-ownership.</li>
 </ul>
 <p class="see-also"><strong>See also:</strong> <a href="#user.privacy.export">Export my data</a></p>
 </div><div class="media"><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/user-privacy-erase.en.b8fa17aa9.jpg" alt="Erase my data"></div><button class="zoom" type="button" aria-label="Enlarge the screenshot: Erase my data">⤢</button></figure></div></article><article class="section" id="user.privacy.requests" data-roles="all"><header><h3>Rights requests <a class="permalink" href="#user.privacy.requests" aria-label="link">#</a></h3><div class="roles"><span class="role role-all">Everyone</span></div></header><div class="body"><p>You want to ask the workspace for a copy, a correction, a restriction or erasure, and keep a record.</p>
@@ -2389,6 +2389,7 @@
 </div></article><article class="section no-media" id="user.money.engagements" data-roles="admin owner"><header><h3>Service engagements <a class="permalink" href="#user.money.engagements" aria-label="link">#</a></h3><div class="roles"><span class="role role-admin">Administrator</span><span class="role role-owner">Owner</span></div></header><div class="body"><p>Open <strong>Sales &amp; collections</strong> and then <strong>Service engagements</strong>. This is where you follow each service you were ordered, from the order to the work being done.</p>
 <p>Open the engagement of an accepted quote's line with <strong>Follow this service</strong> on the quote, or choose <strong>New engagement</strong> to commit one directly, before any quote or invoice: the customer, what is ordered and how much. An engagement is <strong>Ordered</strong>, then <strong>Started</strong>, then <strong>Done</strong>; before it is done you may <strong>Cancel the engagement</strong>, and you give the reason. Every step stays in its history.</p>
 <p>The quote, the invoice and the payments stay exactly as they are beside it: the engagement shows the invoices it is billed on, what was paid and any correction, but following the work never invoices, collects or changes anything. One engagement exists for each ordered line, however you reach it: from the quote, or from the invoice that billed it.</p>
+<p>An engagement you committed directly is billed from its page. <strong>Invoice it</strong> opens a new invoice with the engagement's customer and line already written: set the price, check it and <strong>Issue the invoice</strong>; the issued line is linked to the engagement, which opens again with the invoice under <strong>Billed on</strong>. If you invoiced it another way, <strong>Link an invoice</strong> lists the lines of the invoices issued to that customer: choose the one that billed it. A line already linked to another engagement, or one of another customer, is refused, and nothing is linked.</p>
 <p>If a step is refused because the engagement moved on meanwhile, it is read again and you try once more; if no answer came, the same request is tried again and the server answers it only once.</p>
 </div></article><article class="section no-media" id="user.money.stock" data-roles="admin owner"><header><h3>Stock <a class="permalink" href="#user.money.stock" aria-label="link">#</a></h3><div class="roles"><span class="role role-admin">Administrator</span><span class="role role-owner">Owner</span></div></header><div class="body"><p>Open <strong>Stock</strong> in the menu, directly below <strong>Purchases &amp; suppliers</strong>. Everything about items and stock is reached there, and only there is it set up. The group opens on <strong>Operations</strong>, the pages of every day; <strong>Reports</strong> holds the stock value and the expiry report, and <strong>Setup</strong> the places, the handling units, the item groups and the stock settings.</p>
 <ul>
@@ -3326,8 +3327,8 @@
 </div></article><article class="section no-media" id="user.sessions.roster" data-roles="admin owner"><header><h3>Roster <a class="permalink" href="#user.sessions.roster" aria-label="link">#</a></h3><div class="roles"><span class="role role-admin">Administrator</span><span class="role role-owner">Owner</span></div></header><div class="body"><p>The people booked into a class, who came and who did not: check them in as they arrive.</p>
 <h4 class="lbl lbl-steps">Steps</h4>
 <ol>
-<li>Open <strong>Roster</strong> from the menu. It lists today's sessions with how many came and how many are booked; <strong>Mine</strong> shows the sessions you give, <strong>All</strong> every session (all of them only if your rights allow it). The arrows move to another day.</li>
-<li>Tap a session. Its people are listed under <strong>Participants</strong>, each with their state.</li>
+<li>Open <strong>Roster</strong> from the menu. It lists today's sessions with how many came and how many are booked; <strong>Mine</strong> shows the sessions you give, <strong>All</strong> every session (all of them only if your rights allow it); if you give no session, the roster opens on all of them and offers no <strong>Mine</strong>. The arrows move to another day.</li>
+<li>Tap a session. Its people are listed under <strong>Participants</strong>, each with their state. On a wide window they stand beside the day's list, and another tap shows another session's people.</li>
 <li>Tap <strong>Check in</strong> when a person arrives. Tap <strong>Did not come</strong> for a person who is not there once the session has started, and <strong>Undo</strong> to book them again.</li>
 </ol>
 <h4 class="lbl lbl-know">Good to know</h4>
@@ -4678,8 +4679,8 @@
 <ol>
 <li>Open <a class="app-link" target="_blank" rel="noopener" href="https://fdittgen-png.github.io/deskilo/#/vat">VAT</a> and make sure the rate is saved.</li>
 <li>Tap the <strong>Change by law</strong> button on the rate.</li>
-<li>Type <strong>New rate %</strong> and the <strong>Effective date (YYYY-MM-DD)</strong>.</li>
-<li>Tap <strong>Save</strong> in the dialog, then <strong>Save</strong> on the screen.</li>
+<li>Type <strong>New rate %</strong> and the <strong>Effective date</strong>, typed as you write dates or picked from the calendar. A day that is not after the current rate's start is said under the field; nothing you typed is lost.</li>
+<li>Tap <strong>Save</strong> in the panel (a sheet on a phone), then <strong>Save</strong> on the screen.</li>
 </ol>
 <h4 class="lbl lbl-know">Good to know</h4>
 <ul>

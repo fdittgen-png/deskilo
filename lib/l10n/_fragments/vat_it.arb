@@ -12,7 +12,6 @@
   "vatRateRemoveTooltip": "Rimuovi",
   "vatSaved": "Aliquote IVA salvate.",
   "vatNeedsDefault": "Segni esattamente un'aliquota come predefinita.",
-  "vatRateIncomplete": "Ogni aliquota richiede un nome e una percentuale tra 0 e 99,99.",
   "vatRatesTile": "Aliquote IVA",
   "vatAccountField": "Conto IVA",
   "vatAccountHint": "Conto su cui l'esportazione contabile registra l'IVA incassata. Vuoto = 445710.",
