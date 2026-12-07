@@ -5,6 +5,8 @@
 // suggested one, read before it is taken; and the entry kinds as a table, the required ones marked, each with the
 // account it books to, since when, and a dated change. Loading, a failed read with Try again, and a refusal are
 // three pictures (AsyncReadBody).
+import 'dart:async';
+
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -22,6 +24,7 @@ import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/page_title.dart';
 import '../../../../core/ui/kit/records_table.dart';
 import '../../../../core/ui/kit/status_chip.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../workspace/domain/site.dart';
 import '../../../workspace/domain/workspace.dart';
 import '../../../workspace/providers/workspace_providers.dart';
@@ -307,82 +310,89 @@ class _Entries extends ConsumerWidget {
   final DateTime today;
   final List<SuggestedAccount> suggested;
 
-  /// The mapping of [kind] in force today.
-  BookMapping? _current(BookKind kind) {
-    final versions = bookMappingHistory(mappings, siteId, kind.role, qualifier: kind.qualifier);
-    return versions.where((m) => !m.effectiveFrom.isAfter(today)).firstOrNull;
+  /// Every role, each followed by the rate groups the site maps or the suggested chart proposes.
+  List<BookKind> _kinds() => [
+    for (final role in BookRole.values) ...[
+      (role: role, qualifier: null),
+      for (final q in {
+        for (final m in mappings)
+          if (m.issuerSiteId == siteId && m.role == role && m.qualifier != null) m.qualifier!,
+        for (final s in suggested)
+          if (s.role == role && s.qualifier != null) s.qualifier!,
+      })
+        (role: role, qualifier: q),
+    ],
+  ];
+
+  static String _wire(BookKind k) => k.qualifier == null ? k.role.wire : '${k.role.wire}:${k.qualifier}';
+
+  BookMapping? _current(BookKind k) => bookMappingInForce(mappings, siteId, k, today);
+
+  /// Whether this version reads the account [k] books to (#3884): one it cannot is not offered for a change.
+  bool _readable(BookKind k) => switch (_current(k)) {
+    null => true,
+    final m => accounts.any((a) => a.id == m.accountId),
+  };
+
+  String _accountOf(AppLocalizations l10n, BookKind k) => switch (_current(k)) {
+    null => l10n.bookMappingNone,
+    final m =>
+      accounts.where((a) => a.id == m.accountId).map((a) => '${a.code} · ${a.name}').firstOrNull ??
+          l10n.bookRoleMappedUnreadable,
+  };
+
+  void _change(BuildContext context, WidgetRef ref, BookKind k) {
+    if (!_readable(k)) return;
+    unawaited(openBookMappingTask(context, ref, issuerSiteId: siteId, kind: k, accounts: accounts, mappings: mappings));
   }
+
+  Widget _kindCell(AppLocalizations l10n, BookKind k) => Row(
+    children: [
+      Flexible(
+        child: Padding(
+          padding: EdgeInsetsDirectional.only(start: k.qualifier == null ? 0 : AppSpacing.lg),
+          child: Text(bookKindLabel(l10n, k.role, k.qualifier), overflow: TextOverflow.ellipsis),
+        ),
+      ),
+      if (k.qualifier == null && bookRoleRequired(k.role)) ...[
+        const SizedBox(width: AppSpacing.sm),
+        StatusChip(label: l10n.bookMappingRequired, tone: StatusTone.info, key: ValueKey('book-role-required-${k.role.wire}')),
+      ],
+    ],
+  );
+
+  Widget _changeCell(BuildContext context, WidgetRef ref, BookKind k) => _readable(k)
+      ? TextButton(
+          key: ValueKey('book-role-${_wire(k)}'),
+          onPressed: () => _change(context, ref, k),
+          child: Text(context.l10n.bookMappingChange),
+        )
+      : const SizedBox.shrink();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final format = appFormatOf(context);
-    final kinds = <BookKind>[
-      for (final role in BookRole.values) ...[
-        (role: role, qualifier: null),
-        for (final q in {
-          for (final m in mappings)
-            if (m.issuerSiteId == siteId && m.role == role && m.qualifier != null) m.qualifier!,
-          for (final s in suggested)
-            if (s.role == role && s.qualifier != null) s.qualifier!,
-        })
-          (role: role, qualifier: q),
-      ],
-    ];
-    String wireOf(BookKind k) => k.qualifier == null ? k.role.wire : '${k.role.wire}:${k.qualifier}';
-    String accountOf(BookMapping? m) => m == null
-        ? l10n.bookMappingNone
-        : accounts.where((a) => a.id == m.accountId).map((a) => '${a.code} · ${a.name}').firstOrNull ??
-              l10n.bookRoleMappedUnreadable;
-    bool readable(BookMapping? m) => m == null || accounts.any((a) => a.id == m.accountId);
-    void change(BookKind k) => openBookMappingTask(
-      context,
-      ref,
-      issuerSiteId: siteId,
-      kind: k,
-      accounts: accounts,
-      mappings: mappings,
-      current: _current(k),
-    );
-    Widget kindCell(BookKind k) => Row(
-      children: [
-        Flexible(
-          child: Padding(
-            padding: EdgeInsetsDirectional.only(start: k.qualifier == null ? 0 : AppSpacing.lg),
-            child: Text(bookKindLabel(l10n, k.role, k.qualifier), overflow: TextOverflow.ellipsis),
-          ),
-        ),
-        if (k.qualifier == null && bookRoleRequired(k.role)) ...[
-          const SizedBox(width: AppSpacing.sm),
-          StatusChip(label: l10n.bookMappingRequired, tone: StatusTone.info, key: ValueKey('book-role-required-${k.role.wire}')),
-        ],
-      ],
-    );
-    Widget changeCell(BookKind k) => readable(_current(k))
-        ? TextButton(key: ValueKey('book-role-${wireOf(k)}'), onPressed: () => change(k), child: Text(l10n.bookMappingChange))
-        : const SizedBox.shrink();
     return RecordsTable<BookKind>(
       tableId: 'book-entry-kinds',
-      rows: kinds,
-      keyOf: wireOf,
+      rows: _kinds(),
+      keyOf: _wire,
       searchText: (k) => bookKindLabel(l10n, k.role, k.qualifier),
-      onOpen: (k) {
-        if (readable(_current(k))) change(k);
-      },
+      onOpen: (k) => _change(context, ref, k),
       empty: const SizedBox.shrink(),
       cardBuilder: (context, k) => ListTile(
         contentPadding: EdgeInsets.zero,
-        title: kindCell(k),
-        subtitle: Text(accountOf(_current(k))),
-        trailing: changeCell(k),
+        title: _kindCell(l10n, k),
+        subtitle: Text(_accountOf(l10n, k)),
+        trailing: _changeCell(context, ref, k),
       ),
       columns: [
-        RecordColumn(id: 'kind', label: l10n.bookMappingsTitle, flex: 4, hideable: false, cell: (_, k) => kindCell(k)),
+        RecordColumn(id: 'kind', label: l10n.bookMappingsTitle, flex: 4, hideable: false, cell: (_, k) => _kindCell(l10n, k)),
         RecordColumn(
           id: 'account',
           label: l10n.bookMappingColumnAccount,
           flex: 4,
-          cell: (_, k) => Text(accountOf(_current(k)), key: ValueKey('book-role-account-${wireOf(k)}'), overflow: TextOverflow.ellipsis),
+          cell: (_, k) => Text(_accountOf(l10n, k), key: ValueKey('book-role-account-${_wire(k)}'), overflow: TextOverflow.ellipsis),
         ),
         RecordColumn(
           id: 'since',
@@ -393,7 +403,7 @@ class _Entries extends ConsumerWidget {
             null => '',
           }),
         ),
-        RecordColumn(id: 'change', label: '', flex: 2, hideable: false, cell: (_, k) => changeCell(k)),
+        RecordColumn(id: 'change', label: '', flex: 2, hideable: false, cell: (context, k) => _changeCell(context, ref, k)),
       ],
     );
   }

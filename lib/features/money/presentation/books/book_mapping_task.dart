@@ -19,6 +19,12 @@ import 'book_chart_words.dart';
 /// The entry kind of one row of the page: a role, and the rate group it is for.
 typedef BookKind = ({BookRole role, String? qualifier});
 
+/// The version of [kind]'s mapping for [issuerSiteId] in force on [day], or null.
+BookMapping? bookMappingInForce(List<BookMapping> mappings, String issuerSiteId, BookKind kind, DateTime day) =>
+    bookMappingHistory(mappings, issuerSiteId, kind.role, qualifier: kind.qualifier)
+        .where((m) => !m.effectiveFrom.isAfter(day))
+        .firstOrNull;
+
 /// Opens the change of [kind]'s account for [issuerSiteId]; true when a version was saved.
 Future<bool> openBookMappingTask(
   BuildContext context,
@@ -27,11 +33,11 @@ Future<bool> openBookMappingTask(
   required BookKind kind,
   required List<BookAccount> accounts,
   required List<BookMapping> mappings,
-  required BookMapping? current,
 }) async {
   final l10n = context.l10n;
   final format = appFormatOf(context);
   final now = ref.read(clockProvider).now();
+  final current = bookMappingInForce(mappings, issuerSiteId, kind, now);
   final fitting = [
     for (final a in accounts)
       if (mappingProblem(kind.role, a, issuerSiteId) == null) a,
