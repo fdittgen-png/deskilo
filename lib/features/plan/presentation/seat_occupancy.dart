@@ -5,6 +5,7 @@
 // the per-seat paint states and the online (presence-dot) seats. Formerly
 // duplicated between plan_screen and reserve_screen ("same rule as the
 // Plan tab").
+import '../../../core/places/place_class_span.dart';
 import '../../../core/presence/presence_rules.dart';
 import '../../profile/domain/profile.dart';
 import '../../reservations/domain/reservation.dart';
@@ -228,3 +229,43 @@ Map<String, List<SeatDaySegment>> seatDaySegmentsFor({
             dayEnd: dayEnd,
           ),
     };
+
+/// #4690 1b -- what the classes on placed rooms hold in [from, to): the offices and desks they cover, labelled with
+/// [label] of the class's name, and the seats they cover. A class holds its room's place and everything under it; a
+/// class on the plan's level holds the whole plan.
+({Map<String, ({SeatState state, String label})> spaces, Set<String> seats}) classHoldsFor({
+  required FloorPlan plan,
+  required List<PlaceClassSpan> spans,
+  required DateTime from,
+  required DateTime to,
+  required String Function(String name) label,
+}) {
+  final spaces = <String, ({SeatState state, String label})>{};
+  final seats = <String>{};
+  for (final span in spans) {
+    if (!span.overlaps(from, to)) continue;
+    final held = (state: SeatState.blocked, label: label(span.title));
+    final offices = switch (span.placeKind) {
+      PlaceKind.level when span.placeId == plan.levelId => {for (final o in plan.offices) o.id},
+      PlaceKind.office => {span.placeId},
+      _ => <String>{},
+    };
+    final desks = {
+      for (final d in plan.desks)
+        if (offices.contains(d.officeId) || (span.placeKind == PlaceKind.desk && d.id == span.placeId)) d.id,
+    };
+    for (final id in [...offices, ...desks]) {
+      spaces.putIfAbsent(id, () => held);
+    }
+    seats.addAll([
+      for (final seat in plan.seats)
+        if (desks.contains(seat.deskId) || (span.placeKind == PlaceKind.seat && seat.id == span.placeId)) seat.id,
+    ]);
+  }
+  return (spaces: spaces, seats: seats);
+}
+
+/// #4690 1b -- [states] with every free seat in [held] shown blocked: a class holds it.
+Map<String, SeatState> withClassSeats(Set<String> held, Map<String, SeatState> states) => {
+  for (final e in states.entries) e.key: held.contains(e.key) && e.value == SeatState.free ? SeatState.blocked : e.value,
+};

@@ -11,6 +11,7 @@ import '../../../core/backend/context_client_providers.dart';
 import '../../../core/cache/cache_store.dart';
 import '../../../core/files/file_saver.dart';
 import '../../../core/instance/schema_compatibility.dart';
+import '../../../core/places/place_class_span.dart';
 import '../../../core/roles/audience_roles.dart';
 import '../../../core/settings/booking_windows.dart';
 import '../../../core/storage/booking_intent_store.dart';
@@ -382,3 +383,16 @@ final bookingPricesProvider = FutureProvider.autoDispose
           .prices(period.workspaceId, from: period.from, to: period.to);
       return {for (final p in prices) p.reservationId: p};
     }, retry: (_, _) => null);
+
+/// #4690 1b -- who reads the classes that hold placed rooms; nothing until the app wires the server
+/// (app/session_wiring.dart placeClassSpansFromApp).
+final placeClassSpansReaderProvider = Provider<PlaceClassSpansReader>((ref) => const NoPlaceClassSpans());
+
+/// The window a class read covers.
+typedef _PlaceClassWindow = ({String workspaceId, DateTime from, DateTime to});
+
+/// The classes on placed rooms in a window: one read per window, never per seat; a failed read shows none.
+final placeClassSpansProvider = FutureProvider.autoDispose.family<List<PlaceClassSpan>, _PlaceClassWindow>(
+  (ref, w) => ref.watch(placeClassSpansReaderProvider).spans(w.workspaceId, from: w.from, to: w.to),
+  retry: (_, _) => null,
+);

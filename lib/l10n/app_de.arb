@@ -16566,6 +16566,10 @@
       }
     }
   },
+  "planClassOccupied": "Kurs: {name}",
+  "@planClassOccupied": {
+    "description": "#4690 the floor plan: a place held by a class"
+  },
   "planClosedDay": "An diesem Tag geschlossen",
   "planClosedDayError": "Der Workspace ist an diesem Tag geschlossen.",
   "planClosedDayShowNext": "{day} anzeigen",

@@ -139,7 +139,9 @@ insert into listed (sig, tables, reason) values
   ('workspace_has_external_level(uuid)', 'levels',
    'one yes or no for the business, to its members; no place'),
   ('workspace_readiness(uuid)', 'reservations,seats',
-   'counts under the configuration right; no place');
+   'counts under the configuration right; no place'),
+  ('room_booked_spans(uuid,timestamp with time zone,timestamp with time zone)', 'reservations',
+   'whoever manages the services: per placed class room, the times its place is booked; no member, no booking, no place (#4690)');
 
 create function pg_temp.readers() returns table (sig text, tables text, applies boolean) language sql stable as $$
   select p.oid::regprocedure::text,
@@ -178,7 +180,7 @@ select is((select coalesce(string_agg(l.sig, ', ' order by l.sig), '') from list
             where l.reason like 'callable by the service role only%'
               and has_function_privilege('authenticated', l.sig::regprocedure, 'execute')), '',
   'every entry listed as callable by the service role only is not executable by a signed-in client');
-select ok((select count(*) from listed) = 63, 'the list holds 63 reasoned exceptions');
+select ok((select count(*) from listed) = 64, 'the list holds 64 reasoned exceptions');
 
 select * from finish();
 rollback;
