@@ -35317,12 +35317,6 @@ abstract class AppLocalizations {
   /// #4644 a section of the legal identity page
   ///
   /// In en, this message translates to:
-  /// **'Accounting'**
-  String get legalSectionAccounting;
-
-  /// #4644 a section of the legal identity page
-  ///
-  /// In en, this message translates to:
   /// **'Address'**
   String get legalSectionAddress;
 

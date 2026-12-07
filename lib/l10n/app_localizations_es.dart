@@ -22445,9 +22445,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'Este espacio cobra IVA pero no hay ningún tipo por defecto vigente: no se puede emitir ninguna factura hasta que añada uno. Los tipos se editan con «Gestión del IVA» activada.';
 
   @override
-  String get legalSectionAccounting => 'Contabilidad';
-
-  @override
   String get legalSectionAddress => 'Dirección';
 
   @override

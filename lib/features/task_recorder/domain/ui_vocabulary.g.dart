@@ -12906,7 +12906,6 @@ const Set<String> uiLabelKeys = {
   'legalIdentityTitle',
   'legalIdentityVatId',
   'legalIdentityVatWarning',
-  'legalSectionAccounting',
   'legalSectionAddress',
   'legalSectionCountry',
   'legalSectionEinvoice',

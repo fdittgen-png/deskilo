@@ -2165,7 +2165,6 @@ Map<String, _Getter> _part4() => {
   'kioskNfcFailed': (l) => l.kioskNfcFailed,
   'leaseFieldNoticeMonths': (l) => l.leaseFieldNoticeMonths,
   'leaseKindRent': (l) => l.leaseKindRent,
-  'legalSectionAccounting': (l) => l.legalSectionAccounting,
   'legendBlocked': (l) => l.legendBlocked,
   'legendClosed': (l) => l.legendClosed,
   'levelBookableToggle': (l) => l.levelBookableToggle,

@@ -13657,7 +13657,6 @@
   "legalIdentityTitle": "Identité légale et facturation électronique",
   "legalIdentityVatId": "Numéro de TVA",
   "legalIdentityVatWarning": "Cet espace facture la TVA mais aucun taux par défaut n'est en vigueur : aucune facture ne peut être émise tant que vous n'en ajoutez pas. Les taux se modifient avec « Gestion de la TVA » activée.",
-  "legalSectionAccounting": "Comptabilité",
   "legalSectionAddress": "Adresse",
   "legalSectionCountry": "Règles de votre pays",
   "legalSectionEinvoice": "Facturation électronique",

@@ -1362,6 +1362,5 @@
   "legalSectionMentions": "Menciones en las facturas",
   "legalSectionEinvoice": "Factura electrónica",
   "legalSectionWindow": "Ventana del sobre",
-  "legalSectionCountry": "Normas de su país",
-  "legalSectionAccounting": "Contabilidad"
+  "legalSectionCountry": "Normas de su país"
 }

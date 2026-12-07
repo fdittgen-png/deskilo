@@ -13657,7 +13657,6 @@
   "legalIdentityTitle": "Rechtliche Identität & E-Rechnung",
   "legalIdentityVatId": "Umsatzsteuer-ID",
   "legalIdentityVatWarning": "Dieser Space verlangt Mehrwertsteuer, es gilt aber kein Standardsatz: Es kann keine Rechnung ausgestellt werden, bis Sie einen anlegen. Sätze bearbeiten Sie bei eingeschalteter „USt-Verwaltung“.",
-  "legalSectionAccounting": "Buchhaltung",
   "legalSectionAddress": "Anschrift",
   "legalSectionCountry": "Regeln Ihres Landes",
   "legalSectionEinvoice": "E-Rechnung",

@@ -13657,7 +13657,6 @@
   "legalIdentityTitle": "Identidad legal y facturación electrónica",
   "legalIdentityVatId": "Número de IVA",
   "legalIdentityVatWarning": "Este espacio cobra IVA pero no hay ningún tipo por defecto vigente: no se puede emitir ninguna factura hasta que añada uno. Los tipos se editan con «Gestión del IVA» activada.",
-  "legalSectionAccounting": "Contabilidad",
   "legalSectionAddress": "Dirección",
   "legalSectionCountry": "Normas de su país",
   "legalSectionEinvoice": "Factura electrónica",

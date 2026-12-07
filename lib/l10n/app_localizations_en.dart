@@ -22282,9 +22282,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'This space charges VAT but has no default rate in force: no invoice can be issued until you add one. Rates are edited with “VAT management” switched on.';
 
   @override
-  String get legalSectionAccounting => 'Accounting';
-
-  @override
   String get legalSectionAddress => 'Address';
 
   @override

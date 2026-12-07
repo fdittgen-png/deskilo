@@ -22463,9 +22463,6 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questo spazio applica l\'IVA ma non è in vigore alcuna aliquota predefinita: nessuna fattura può essere emessa finché non ne aggiunge una. Le aliquote si modificano con «Gestione IVA» attivata.';
 
   @override
-  String get legalSectionAccounting => 'Contabilità';
-
-  @override
   String get legalSectionAddress => 'Indirizzo';
 
   @override

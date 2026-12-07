@@ -22542,9 +22542,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cet espace facture la TVA mais aucun taux par défaut n\'est en vigueur : aucune facture ne peut être émise tant que vous n\'en ajoutez pas. Les taux se modifient avec « Gestion de la TVA » activée.';
 
   @override
-  String get legalSectionAccounting => 'Comptabilité';
-
-  @override
   String get legalSectionAddress => 'Adresse';
 
   @override

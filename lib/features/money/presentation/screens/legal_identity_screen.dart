@@ -490,7 +490,7 @@ class _LegalIdentityScreenState extends ConsumerState<LegalIdentityScreen> {
         if (features.contains(WorkspaceFeature.accountingBook))
           PageSection(
             id: 'accounting',
-            title: l10n.legalSectionAccounting,
+            title: l10n.purchaseBillSectionAccounting,
             padded: true,
             children: const [BookProfileSection()],
           ),

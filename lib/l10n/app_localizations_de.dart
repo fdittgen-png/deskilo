@@ -22504,9 +22504,6 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieser Space verlangt Mehrwertsteuer, es gilt aber kein Standardsatz: Es kann keine Rechnung ausgestellt werden, bis Sie einen anlegen. Sätze bearbeiten Sie bei eingeschalteter „USt-Verwaltung“.';
 
   @override
-  String get legalSectionAccounting => 'Buchhaltung';
-
-  @override
   String get legalSectionAddress => 'Anschrift';
 
   @override
