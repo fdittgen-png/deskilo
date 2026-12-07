@@ -5,11 +5,12 @@
 // a draft that names none freezes nothing here, and prints the customer's terms as before.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
+import '../../demo_workspace_context.dart' show demoTaxReference;
 import '../workspace_repository.dart';
 
-/// The numbers of the payment-term profile [profileId] of [workspaceId], as the snapshot's `terms` hold them; null when the
+/// The payment-term profile [profileId] of [workspaceId] as the snapshot's `terms` hold it, in [currency]; null when the
 /// business keeps no such profile.
-typedef DemoNamedTerms = Future<Map<String, Object?>?> Function(String workspaceId, String profileId);
+typedef DemoNamedTerms = Future<Map<String, Object?>?> Function(String workspaceId, String profileId, String currency);
 
 /// The legal snapshot of an invoice [workspaceId] issues from a draft naming [profileId], or null when it names none.
 Future<Map<String, Object?>?> demoFrozenTerms(
@@ -20,8 +21,9 @@ Future<Map<String, Object?>?> demoFrozenTerms(
 ) async {
   if (profileId == null || namedTerms == null) return null;
   final workspace = business?.workspaces.where((w) => w.id == workspaceId).firstOrNull;
-  final terms = await namedTerms(workspaceId, profileId);
-  if (workspace == null || terms == null) return null;
+  if (workspace == null) return null;
+  final terms = await namedTerms(workspaceId, profileId, workspace.currencyCode);
+  if (terms == null) return null;
   final legal = InvoiceLegal.fromJson(workspace.invoiceLegal);
   final country = workspace.countryCode.trim().toUpperCase();
   final clauses = <String, Object?>{
@@ -43,7 +45,7 @@ Future<Map<String, Object?>?> demoFrozenTerms(
     'registration': legal.registration,
     'insurance': legal.insurance,
     'special_mentions': legal.specialMentions,
-    'vat_exigibility': country == 'FR' ? 'payment' : 'invoice',
-    'terms': {...terms, 'currency': workspace.currencyCode},
+    'vat_exigibility': exigibilityOf(legal, country, reference: demoTaxReference()),
+    'terms': terms,
   };
 }

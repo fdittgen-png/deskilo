@@ -12,11 +12,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/jurisdiction/installed_postal_layouts.dart';
 import '../../../core/ui/print_or_retry.dart';
-import '../../workspace/providers/workspace_providers.dart' show currentWorkspaceProvider;
 import '../domain/billing_customer.dart';
 import '../domain/customer_quote.dart';
 import '../domain/quote_report.dart';
 import '../domain/report_data.dart' show legalMentionData;
+import '../providers/bank_statement_providers.dart' show currentWorkspaceProvider;
 import '../providers/billing_customer_providers.dart';
 import 'invoice_actions.dart' show workspaceTaxReference;
 import 'invoice_documents.dart';

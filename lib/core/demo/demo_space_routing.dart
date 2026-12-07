@@ -298,10 +298,10 @@ List<Override> _moneyPortOverrides(DemoMoney Function(Ref ref) money, _DemoStock
     (ref) => money(ref).reportTemplates,
   ),
   invoiceCommandsProvider.overrideWith((ref) => money(ref).invoiceCommands),
-  // #4165, #4433: sells from the business's goods ledger; #4561: and delivers its goods apart when the business does; #4715: freezes the terms a draft names
-  standaloneInvoiceCommandsProvider.overrideWith(
-    (ref) => demoDeliveringCommands(money(ref), stocks.of(ref).ledger, () => ref.read(goodsOnDeliveryProvider), demoNamedTerms(ref)),
-  ),
+  // #4165, #4433: sells from the goods ledger; #4561: delivers goods apart; #4715: freezes the terms a draft names
+  standaloneInvoiceCommandsProvider.overrideWith((ref) => demoDeliveringCommands(money(ref), stocks.of(ref).ledger,
+      () => ref.read(goodsOnDeliveryProvider), (w, id, c) async => (await ref.read(paymentTermProfileRepositoryProvider)
+          .profiles(w)).where((p) => p.id == id).firstOrNull?.snapshotTerms(c))),
   demoGoodsDeliveryPort(money, (ref) => stocks.of(ref).ledger),
   invoiceGoodsCatalogueProvider.overrideWith((ref) => DemoInvoiceGoodsCatalogue(stocks.of(ref).ledger)), invoiceServiceCatalogueProvider.overrideWith((ref) => ServiceItemCatalogue(money(ref).commercialTerms.fetchServices)), // #4510
   taxReportingRepositoryProvider.overrideWith(
