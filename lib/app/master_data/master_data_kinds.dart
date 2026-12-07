@@ -124,6 +124,13 @@ enum MasterDataKind {
     Icons.meeting_room_outlined,
     [WorkspaceFeature.sessions],
   ),
+  // #4690 -- what renting out each office or level costs
+  spaceRentalFees(
+    MasterDataGroup.placesAndStock,
+    Routes.spaceRental,
+    Icons.key_outlined,
+    [WorkspaceFeature.placeBooking, WorkspaceFeature.spaceRental, WorkspaceFeature.billingCustomers],
+  ),
   suppliers(
     MasterDataGroup.partners,
     Routes.moneySuppliers,
@@ -189,13 +196,6 @@ enum MasterDataKind {
     Routes.moneyBankAccounts,
     Icons.account_balance_outlined,
     [WorkspaceFeature.bankImport],
-  ),
-  // #4690 -- what renting out each office or level costs
-  spaceRentalFees(
-    MasterDataGroup.placesAndStock,
-    Routes.spaceRental,
-    Icons.key_outlined,
-    [WorkspaceFeature.placeBooking, WorkspaceFeature.spaceRental, WorkspaceFeature.billingCustomers],
   ),
   // #4645 -- the accounts each site books to, and which account each entry books to
   chartOfAccounts(

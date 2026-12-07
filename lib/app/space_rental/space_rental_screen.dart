@@ -17,8 +17,7 @@ import '../../core/ui/adaptive/task_surface.dart';
 import '../../core/ui/app_snack.dart';
 import '../../core/ui/async_read_body.dart';
 import '../../core/ui/form_kit.dart';
-import '../../core/ui/kit/page_back_button.dart';
-import '../../core/ui/kit/page_title.dart';
+import '../../core/ui/kit/page_bar.dart';
 import '../../core/ui/kit/records_table.dart';
 import '../../features/money/domain/space_rental.dart';
 import '../../features/money/presentation/rental/rental_words.dart';
@@ -64,7 +63,7 @@ class SpaceRentalScreen extends ConsumerWidget {
         if (f.of(placeId)) '${_rentalUnitLabel(l10n, f.unit)} ${money.formatMinor(f.feeCents)}',
     ].join(' · ');
     return Scaffold(
-      appBar: AppBar(leading: PageBackButton.fallback(context), title: PageTitle(l10n.spaceRentalFeesTitle)),
+      appBar: pageBar(context, title: l10n.spaceRentalFeesTitle),
       body: Padding(
         padding: AppSpacing.gutterAll,
         child: AsyncReadBody<List<RentablePlace>>(
