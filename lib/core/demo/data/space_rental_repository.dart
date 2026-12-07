@@ -47,15 +47,8 @@ class FakeSpaceRentalRepository implements SpaceRentalRepository {
   }
 
   @override
-  Future<SpaceRented> rent(
-    String workspaceId, {
-    required String requestId,
-    required String customerId,
-    String? officeId,
-    String? levelId,
-    required DateTime startsAt,
-    required DateTime endsAt,
-  }) async {
+  Future<SpaceRented> rent(String workspaceId, SpaceRentalAsk ask) async {
+    final (:requestId, :customerId, :officeId, :levelId, :startsAt, :endsAt) = ask;
     final place = officeId ?? levelId!;
     for (final r in rentals) {
       if (r.requestId == requestId) return (reservationId: 'rental-$requestId', amountCents: r.amountCents);

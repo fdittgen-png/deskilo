@@ -42,25 +42,17 @@ class SupabaseSpaceRentalRepository implements SpaceRentalRepository {
   );
 
   @override
-  Future<SpaceRented> rent(
-    String workspaceId, {
-    required String requestId,
-    required String customerId,
-    String? officeId,
-    String? levelId,
-    required DateTime startsAt,
-    required DateTime endsAt,
-  }) async {
+  Future<SpaceRented> rent(String workspaceId, SpaceRentalAsk ask) async {
     final answer = await _client.rpc<Object?>(
       'space_rental_book_v1',
       params: {
         'p_workspace_id': workspaceId,
-        'p_request_id': requestId,
-        'p_customer_id': customerId,
-        'p_office_id': officeId,
-        'p_level_id': levelId,
-        'p_starts_at': startsAt.toUtc().toIso8601String(),
-        'p_ends_at': endsAt.toUtc().toIso8601String(),
+        'p_request_id': ask.requestId,
+        'p_customer_id': ask.customerId,
+        'p_office_id': ask.officeId,
+        'p_level_id': ask.levelId,
+        'p_starts_at': ask.startsAt.toUtc().toIso8601String(),
+        'p_ends_at': ask.endsAt.toUtc().toIso8601String(),
       },
     );
     final r = JsonReader.of(answer, context: 'space rental');

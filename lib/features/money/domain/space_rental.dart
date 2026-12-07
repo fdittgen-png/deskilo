@@ -35,6 +35,16 @@ class SpaceRentalFee {
 /// A rental booked: its booking and the price charged to the customer.
 typedef SpaceRented = ({String reservationId, int amountCents});
 
+/// One rental asked for: once per [requestId], one office or one level for [customerId] from [startsAt] to [endsAt].
+typedef SpaceRentalAsk = ({
+  String requestId,
+  String customerId,
+  String? officeId,
+  String? levelId,
+  DateTime startsAt,
+  DateTime endsAt,
+});
+
 /// Where rental prices are read and set, and places rented out.
 abstract interface class SpaceRentalRepository {
   /// Every rental price of [workspaceId]'s offices and levels.
@@ -48,14 +58,6 @@ abstract interface class SpaceRentalRepository {
     required List<({RoomFeeUnit unit, int feeCents})> fees,
   });
 
-  /// Rents one office or level to [customerId] from [startsAt] to [endsAt]; once per [requestId].
-  Future<SpaceRented> rent(
-    String workspaceId, {
-    required String requestId,
-    required String customerId,
-    String? officeId,
-    String? levelId,
-    required DateTime startsAt,
-    required DateTime endsAt,
-  });
+  /// Rents one office or level as [ask] says.
+  Future<SpaceRented> rent(String workspaceId, SpaceRentalAsk ask);
 }

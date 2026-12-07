@@ -24,24 +24,6 @@ class SpaceRentals {
   );
 
   /// Rents one office or level to a billing customer.
-  Future<CommandOutcome<SpaceRented>> rent(
-    String workspaceId, {
-    required String requestId,
-    required String customerId,
-    String? officeId,
-    String? levelId,
-    required DateTime startsAt,
-    required DateTime endsAt,
-  }) => runCommand(
-    () => _repository.rent(
-      workspaceId,
-      requestId: requestId,
-      customerId: customerId,
-      officeId: officeId,
-      levelId: levelId,
-      startsAt: startsAt,
-      endsAt: endsAt,
-    ),
-    what: 'a rental was not answered',
-  );
+  Future<CommandOutcome<SpaceRented>> rent(String workspaceId, SpaceRentalAsk ask) =>
+      runCommand(() => _repository.rent(workspaceId, ask), what: 'a rental was not answered');
 }

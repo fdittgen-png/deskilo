@@ -448,17 +448,6 @@ const Map<WorkspaceFeature, FeatureManifestEntry> lateFeatureManifest = {
     surface: FeatureSurface.reserve,
     tier: FeatureTier.core,
   ),
-  // #4690 — an office or a level of the business rented out to a billing customer, as a booking priced by the
-  // place's rental fees. Under the places; the rental also needs the billing customers, which the command and the
-  // app check themselves (one parent per flag). Asked for.
-  WorkspaceFeature.spaceRental: FeatureManifestEntry(
-    feature: WorkspaceFeature.spaceRental,
-    surface: FeatureSurface.reserve,
-    tier: FeatureTier.platform,
-    requires: WorkspaceFeature.placeBooking,
-    defaultOn: false,
-    since: 1108,
-  ),
   // #3673 — a payment reminder sent by e-mail too, from the server, with the
   // business's own sender: a third channel beside the feed and the push.
   // Asked for, under dunning.

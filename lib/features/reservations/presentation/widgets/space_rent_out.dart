@@ -128,15 +128,14 @@ class _RentOutTaskState extends ConsumerState<RentOutTask> {
   Future<String?> _rent() async {
     final l10n = context.l10n;
     final customer = _customer!;
-    final outcome = await ref.read(spaceRentalsProvider).rent(
-      widget.workspaceId,
+    final outcome = await ref.read(spaceRentalsProvider).rent(widget.workspaceId, (
       requestId: _requestId,
       customerId: customer,
       officeId: widget.officeId,
       levelId: widget.levelId,
       startsAt: widget.startsAt,
       endsAt: widget.endsAt,
-    );
+    ));
     switch (outcome) {
       case CommandDone():
         final name = (ref.read(billingCustomersProvider(widget.workspaceId)).value ?? const <BillingParty>[])

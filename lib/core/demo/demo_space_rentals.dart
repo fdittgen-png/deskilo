@@ -53,14 +53,14 @@ FakeSpaceRentalRepository demoSpaceRentals(DemoFixture fixture, DemoSpaceKey key
         final today = fixture.seededAt;
         final saturday = DateTime(today.year, today.month, today.day + ((DateTime.saturday - today.weekday) % 7 + 7) % 7);
         unawaited(
-          rentals.rent(
-            ws,
+          rentals.rent(ws, (
             requestId: 'demo-rental-saturday',
             customerId: 'demo-customer-lumi',
             officeId: DemoSpace.studio,
+            levelId: null,
             startsAt: saturday.add(const Duration(hours: 9)),
             endsAt: saturday.add(const Duration(hours: 17)),
-          ),
+          )),
         );
       }
       return rentals;

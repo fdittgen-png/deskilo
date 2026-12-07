@@ -461,8 +461,7 @@ enum WorkspaceFeature {
   sessionPasses,
   mainActivitiesOrder,
   businessesSummary,
-  promotions,
-  spaceRental;
+  promotions, spaceRental;
 
   /// The key of this feature inside `workspaces.feature_flags`.
   String get dbKey => name;
