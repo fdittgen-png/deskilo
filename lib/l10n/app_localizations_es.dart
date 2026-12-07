@@ -11922,6 +11922,11 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String eventMemberRolesLeft(Object actor, Object roles) {
+    return '$actor se ha ido: $roles. Siguen sin esa persona.';
+  }
+
+  @override
   String get eventOpenSource => 'Abrir el documento de compra';
 
   @override
@@ -12061,8 +12066,31 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String eventRoleSupplier(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fichas de proveedor',
+      one: '1 ficha de proveedor',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String eventRoleTakenBack(String actor, String role, String member) {
     return '$actor retira el rol $role a $member';
+  }
+
+  @override
+  String eventRoleTeacher(Object name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count clases futuras',
+      one: '1 clase futura',
+      zero: 'ninguna clase futura',
+    );
+    return 'profesor $name, $_temp0';
   }
 
   @override
@@ -12106,6 +12134,16 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get eventStockLowSiteFallback => 'una sede';
+
+  @override
+  String eventSupplierPartyLinked(Object actor) {
+    return '$actor vinculó un proveedor a un miembro como la misma persona.';
+  }
+
+  @override
+  String eventSupplierPartyUnlinked(Object actor) {
+    return '$actor desvinculó un proveedor de un miembro.';
+  }
 
   @override
   String get eventSystemDecider => 'Sistema';
@@ -12170,6 +12208,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get eventTypeMemberJoin => 'Nuevo miembro';
 
   @override
+  String get eventTypeMemberRolesLeft => 'Funciones sin su persona';
+
+  @override
   String get eventTypeMemberStatusChange => 'Cambio de membresía';
 
   @override
@@ -12223,6 +12264,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get eventTypeSubscriptionChange => 'Cambio de suscripción';
+
+  @override
+  String get eventTypeSupplierPartyLink => 'Proveedor vinculado a un miembro';
 
   @override
   String get eventTypeUnknown => 'Actividad';

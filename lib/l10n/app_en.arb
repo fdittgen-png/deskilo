@@ -15666,6 +15666,14 @@
       }
     }
   },
+  "eventMemberRolesLeft": "{actor} left: {roles}. These stay without them.",
+  "@eventMemberRolesLeft": {
+    "description": "#3855/#4690 the events feed",
+    "placeholders": {
+      "actor": {},
+      "roles": {}
+    }
+  },
   "eventOpenSource": "Open the purchase document",
   "@eventOpenSource": {
     "description": "#2573 open the purchase an expense request was filed as"
@@ -15918,6 +15926,15 @@
       }
     }
   },
+  "eventRoleSupplier": "{count, plural, =1{1 supplier record} other{{count} supplier records}}",
+  "@eventRoleSupplier": {
+    "description": "#3855/#4690 the events feed: the supplier records left without their person (a count: the names are for those who manage purchases)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "eventRoleTakenBack": "{actor} takes back the role {role} from {member}",
   "@eventRoleTakenBack": {
     "description": "#2085 giving roles: eventRoleTakenBack",
@@ -15930,6 +15947,16 @@
       },
       "member": {
         "type": "String"
+      }
+    }
+  },
+  "eventRoleTeacher": "teacher {name}, {count, plural, =0{no future class} =1{1 future class} other{{count} future classes}}",
+  "@eventRoleTeacher": {
+    "description": "#3855/#4690 the events feed",
+    "placeholders": {
+      "name": {},
+      "count": {
+        "type": "int"
       }
     }
   },
@@ -16006,6 +16033,20 @@
   "eventStockLowSiteFallback": "a site",
   "@eventStockLowSiteFallback": {
     "description": "#4294 the low-stock notice in the inbox"
+  },
+  "eventSupplierPartyLinked": "{actor} linked a supplier to a member as the same person.",
+  "@eventSupplierPartyLinked": {
+    "description": "#3855/#4690 the events feed",
+    "placeholders": {
+      "actor": {}
+    }
+  },
+  "eventSupplierPartyUnlinked": "{actor} unlinked a supplier from a member.",
+  "@eventSupplierPartyUnlinked": {
+    "description": "#3855/#4690 the events feed",
+    "placeholders": {
+      "actor": {}
+    }
   },
   "eventSystemDecider": "System",
   "@eventSystemDecider": {
@@ -16087,6 +16128,10 @@
   "@eventTypeMemberJoin": {
     "description": "Shown as a text in event labels (events)."
   },
+  "eventTypeMemberRolesLeft": "Roles left without their person",
+  "@eventTypeMemberRolesLeft": {
+    "description": "#3855/#4690 the events feed"
+  },
   "eventTypeMemberStatusChange": "Membership change",
   "@eventTypeMemberStatusChange": {
     "description": "#982 validation domains: eventTypeMemberStatusChange"
@@ -16158,6 +16203,10 @@
   "eventTypeSubscriptionChange": "Subscription change",
   "@eventTypeSubscriptionChange": {
     "description": "#982 validation domains: eventTypeSubscriptionChange"
+  },
+  "eventTypeSupplierPartyLink": "Supplier linked to a member",
+  "@eventTypeSupplierPartyLink": {
+    "description": "#3855/#4690 the events feed"
   },
   "eventTypeUnknown": "Activity",
   "@eventTypeUnknown": {

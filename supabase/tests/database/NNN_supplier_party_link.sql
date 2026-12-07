@@ -5,7 +5,7 @@
 -- the teacher's member link is cleared and those who manage members are told; the supplier link goes on erasure only.
 -- Rolled back.
 begin;
-select plan(17);
+select plan(19);
 
 create function pg_temp.u(n int) returns uuid language sql as $$
   select ('00000000-0000-4000-8000-00003855' || lpad(n::text, 4, '0'))::uuid;
@@ -95,6 +95,11 @@ select is((select jsonb_array_length(payload -> 'teachers') from public.events
             where workspace_id = pg_temp.u(101) and type = 'member_roles_left'), 1,
   'those who manage members are told which roles are left without their person');
 select ok(not public.event_type_waits_for_decision('member_roles_left'), 'the notice waits for no decision');
+select is((select (payload ->> 'suppliers')::int from public.events
+            where workspace_id = pg_temp.u(101) and type = 'member_roles_left'), 1,
+  'the notice counts the supplier records, it does not name them');
+select ok(not (select public_consent from public.session_practitioners where id = pg_temp.u(401)),
+  'the member''s consent to the public page goes with them');
 
 -- erasure: the supplier link goes when no other subject of the business is that person
 select pg_temp.act_as(pg_temp.u(1));

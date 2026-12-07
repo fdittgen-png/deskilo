@@ -275,7 +275,9 @@ bool _appendsSubject(WorkspaceEvent event) {
       event.type == EventType.stockCountOverdue ||
       event.type == EventType.stockLow ||
       event.type == EventType.einvoiceOutcomeUnknown ||
-      event.type == EventType.billingPartyLinkRequested) {
+      event.type == EventType.billingPartyLinkRequested ||
+      event.type == EventType.supplierPartyLink ||
+      event.type == EventType.memberRolesLeft) {
     return false;
   }
   return !event.actorIsSubject || event.type == EventType.serviceCharge;
@@ -296,6 +298,10 @@ String _otherLine(
   EventType.stockLow => stockLowLine(l10n, event, names),
   EventType.stockCountOverdue => _stockCountOverdueLine(l10n, event),
   EventType.billingPartyLinkRequested => _billingPartyLinkLine(l10n, event),
+  EventType.supplierPartyLink => event.payload['linked'] == true
+      ? l10n.eventSupplierPartyLinked(actor)
+      : l10n.eventSupplierPartyUnlinked(actor),
+  EventType.memberRolesLeft => _memberRolesLeftLine(l10n, event, actor),
   _ => _noticeOrFallbackLine(l10n, event, actor),
 };
 
@@ -319,6 +325,21 @@ String _einvoiceOutcomeUnknownLine(AppLocalizations l10n, WorkspaceEvent event) 
 String _billingPartyLinkLine(AppLocalizations l10n, WorkspaceEvent event) {
   final line = l10n.eventBillingPartyLinkRequested;
   return _untilEnded(event, line, l10n.eventBillingPartyLinkEnded);
+}
+
+/// #4690 — who left, and each role that stays without them: a teacher with their future classes, a supplier.
+String _memberRolesLeftLine(AppLocalizations l10n, WorkspaceEvent event, String actor) {
+  List<Map<String, Object?>> rows(String key) => [
+    for (final r in (event.payload[key] as List?) ?? const [])
+      if (r is Map) r.cast<String, Object?>(),
+  ];
+  final suppliers = (event.payload['suppliers'] as num?)?.toInt() ?? 0;
+  final roles = [
+    for (final t in rows('teachers'))
+      l10n.eventRoleTeacher('${t['name'] ?? ''}', (t['future'] as num?)?.toInt() ?? 0),
+    if (suppliers > 0) l10n.eventRoleSupplier(suppliers),
+  ];
+  return l10n.eventMemberRolesLeft(actor, roles.join('; '));
 }
 
 /// #4295 — a cycle count task still open past its due day; once the task is

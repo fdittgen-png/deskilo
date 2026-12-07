@@ -68,6 +68,9 @@ Set<WorkspacePermission> eventTypeViewPermissions(String type) {
     'einvoice_outcome_unknown' => const ['issueInvoices'],
     // #4168 (1049)
     'billing_party_link_requested' => const ['manageMembers'],
+    // #3855, #4690
+    'supplier_party_link' => const ['managePurchases'],
+    'member_roles_left' => const ['manageMembers'],
     'kiosk_device' => const ['workspaceSettings'],
     // #4294 (0856)
     'stock_low' => const ['manageStock', 'managePurchases'],

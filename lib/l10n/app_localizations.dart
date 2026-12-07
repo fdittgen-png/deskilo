@@ -18790,6 +18790,12 @@ abstract class AppLocalizations {
   /// **'{line} ×{count}'**
   String eventLineRepeated(String line, int count);
 
+  /// #3855/#4690 the events feed
+  ///
+  /// In en, this message translates to:
+  /// **'{actor} left: {roles}. These stay without them.'**
+  String eventMemberRolesLeft(Object actor, Object roles);
+
   /// #2573 open the purchase an expense request was filed as
   ///
   /// In en, this message translates to:
@@ -18964,11 +18970,23 @@ abstract class AppLocalizations {
   /// **'{actor} asks to give the Administrator role'**
   String eventRolePromote(String actor);
 
+  /// #3855/#4690 the events feed: the supplier records left without their person (a count: the names are for those who manage purchases)
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 supplier record} other{{count} supplier records}}'**
+  String eventRoleSupplier(int count);
+
   /// #2085 giving roles: eventRoleTakenBack
   ///
   /// In en, this message translates to:
   /// **'{actor} takes back the role {role} from {member}'**
   String eventRoleTakenBack(String actor, String role, String member);
+
+  /// #3855/#4690 the events feed
+  ///
+  /// In en, this message translates to:
+  /// **'teacher {name}, {count, plural, =0{no future class} =1{1 future class} other{{count} future classes}}'**
+  String eventRoleTeacher(Object name, int count);
 
   /// Feed/card line for a service charge, e.g. 'Coffee ×2 — €3.00'; amount is preformatted currency. The number is not a count: it is a multiplier written with the times sign, which has no plural. [not a count: quantity]
   ///
@@ -19023,6 +19041,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'a site'**
   String get eventStockLowSiteFallback;
+
+  /// #3855/#4690 the events feed
+  ///
+  /// In en, this message translates to:
+  /// **'{actor} linked a supplier to a member as the same person.'**
+  String eventSupplierPartyLinked(Object actor);
+
+  /// #3855/#4690 the events feed
+  ///
+  /// In en, this message translates to:
+  /// **'{actor} unlinked a supplier from a member.'**
+  String eventSupplierPartyUnlinked(Object actor);
 
   /// Validator name shown when the timeout sweep decided, not a member
   ///
@@ -19144,6 +19174,12 @@ abstract class AppLocalizations {
   /// **'New member'**
   String get eventTypeMemberJoin;
 
+  /// #3855/#4690 the events feed
+  ///
+  /// In en, this message translates to:
+  /// **'Roles left without their person'**
+  String get eventTypeMemberRolesLeft;
+
   /// #982 validation domains: eventTypeMemberStatusChange
   ///
   /// In en, this message translates to:
@@ -19251,6 +19287,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Subscription change'**
   String get eventTypeSubscriptionChange;
+
+  /// #3855/#4690 the events feed
+  ///
+  /// In en, this message translates to:
+  /// **'Supplier linked to a member'**
+  String get eventTypeSupplierPartyLink;
 
   /// #1088 an event type this build does not know: the row still shows
   ///

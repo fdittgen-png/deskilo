@@ -135,10 +135,7 @@ create trigger suppliers_person_by_command before insert or update of person_id 
 create or replace function public.supplier_party_link_allowed(p_workspace_id uuid)
 returns void language plpgsql stable security definer set search_path = public as $fn$
 begin
-  if public.mcp_is_delegated() then
-    raise exception 'an assistant does not link parties' using errcode = 'DKD01';
-  end if;
-  if auth.uid() is null or not public.has_permission(p_workspace_id, 'managePurchases')
+  if public.mcp_is_delegated() or auth.uid() is null or not public.has_permission(p_workspace_id, 'managePurchases')
      or not public.has_permission(p_workspace_id, 'manageBillingCustomers') then
     raise exception 'linking a supplier to a member needs purchases and billing customers' using errcode = 'DKN01';
   end if;
@@ -223,7 +220,7 @@ create or replace function public.member_roles_released()
 returns trigger language plpgsql security definer set search_path = public as $fn$
 declare
   v_teachers jsonb;
-  v_suppliers jsonb := '[]'::jsonb;
+  v_suppliers int := 0;
   v_person uuid := public.directory_person_canonical(new.person_id);
   v_erasure boolean := coalesce(current_setting('deskilo.member_erasure', true), '') = 'on';
 begin
@@ -234,21 +231,25 @@ begin
     from public.session_practitioners p
    where p.workspace_id = new.workspace_id and p.member_id = new.id and p.retired_at is null;
   perform set_config('deskilo.role_link', 'on', true);
-  update public.session_practitioners set member_id = null
+  -- the consent to the public page was the member's: it goes with them
+  update public.session_practitioners set member_id = null, public_consent = false
    where workspace_id = new.workspace_id and member_id = new.id;
   perform set_config('deskilo.role_link', '', true);
   if v_person is not null then
-    select coalesce(jsonb_agg(jsonb_build_object('supplier', s.id, 'name', s.name)), '[]'::jsonb) into v_suppliers
-      from public.suppliers s where s.workspace_id = new.workspace_id and s.person_id = v_person;
+    -- a count only: the supplier records are for those who manage purchases, the notice for those who manage members
+    select count(*)::int into v_suppliers
+      from public.suppliers s where s.workspace_id = new.workspace_id
+       and public.directory_person_canonical(s.person_id) = v_person;
     if v_erasure and not exists (select 1 from public.members m
                                   where m.workspace_id = new.workspace_id and m.id <> new.id and m.status <> 'exited'
                                     and public.directory_person_canonical(m.person_id) = v_person) then
       perform set_config('deskilo.party_link', 'on', true);
-      update public.suppliers set person_id = null where workspace_id = new.workspace_id and person_id = v_person;
+      update public.suppliers s set person_id = null
+       where s.workspace_id = new.workspace_id and public.directory_person_canonical(s.person_id) = v_person;
       perform set_config('deskilo.party_link', '', true);
     end if;
   end if;
-  if jsonb_array_length(v_teachers) > 0 or jsonb_array_length(v_suppliers) > 0 then
+  if jsonb_array_length(v_teachers) > 0 or v_suppliers > 0 then
     insert into public.events (workspace_id, type, action, actor_member_id, subject_member_id, payload, status)
     values (new.workspace_id, 'member_roles_left', 'created', new.id, new.id,
             jsonb_build_object('teachers', v_teachers, 'suppliers', v_suppliers, 'erased', v_erasure), 'applied');

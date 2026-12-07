@@ -7274,6 +7274,7 @@
   },
   "eventLineForSubject": "{line} per {name}",
   "eventLineRepeated": "{line} ×{count}",
+  "eventMemberRolesLeft": "{actor} se n'è andato: {roles}. Restano senza questa persona.",
   "eventOpenSource": "Apri il documento di acquisto",
   "eventOutcomeApplied": "Fatto",
   "eventOutcomeConfirmed": "Confermato",
@@ -7357,6 +7358,7 @@
     }
   },
   "eventRolePromote": "{actor} chiede di dare il ruolo Amministratore",
+  "eventRoleSupplier": "{count, plural, =1{1 scheda fornitore} other{{count} schede fornitore}}",
   "eventRoleTakenBack": "{actor} revoca il ruolo {role} a {member}",
   "@eventRoleTakenBack": {
     "description": "#2085 giving roles: eventRoleTakenBack",
@@ -7372,6 +7374,7 @@
       }
     }
   },
+  "eventRoleTeacher": "insegnante {name}, {count, plural, =0{nessuna lezione futura} =1{1 lezione futura} other{{count} lezioni future}}",
   "eventServiceChargeTitle": "{name} ×{quantity} — {amount}",
   "eventSettlementReview": "{settlement}: {reason, select, costs_changed{il fornitore ha modificato i costi dopo la registrazione} amount_changed{il fornitore ha modificato l'importo dopo la registrazione} currency_mismatch{un costo è in una valuta diversa da quella della liquidazione} other{il resoconto differisce da quanto registrato}}. Nulla è stato contabilizzato; attende una verifica.",
   "eventSourceNotFound": "Nessun documento di acquisto è stato archiviato per questa richiesta, oppure non può vederlo.",
@@ -7381,6 +7384,8 @@
   "eventStockLowEnded": "di nuovo sopra il punto",
   "eventStockLowItemFallback": "Un articolo",
   "eventStockLowSiteFallback": "una sede",
+  "eventSupplierPartyLinked": "{actor} ha collegato un fornitore a un membro come la stessa persona.",
+  "eventSupplierPartyUnlinked": "{actor} ha scollegato un fornitore da un membro.",
   "eventSystemDecider": "Sistema",
   "eventTypeAdjustment": "Rettifica",
   "eventTypeBadgeSecurityAlert": "Protezione dell’accesso con badge",
@@ -7419,6 +7424,7 @@
     "description": "#982 validation domains: eventTypeMatrixChange"
   },
   "eventTypeMemberJoin": "Nuovo membro",
+  "eventTypeMemberRolesLeft": "Ruoli rimasti senza la loro persona",
   "eventTypeMemberStatusChange": "Cambio di adesione",
   "@eventTypeMemberStatusChange": {
     "description": "#982 validation domains: eventTypeMemberStatusChange"
@@ -7452,6 +7458,7 @@
   "@eventTypeSubscriptionChange": {
     "description": "#982 validation domains: eventTypeSubscriptionChange"
   },
+  "eventTypeSupplierPartyLink": "Fornitore collegato a un membro",
   "eventTypeUnknown": "Attività",
   "@eventTypeUnknown": {
     "description": "#1088 an event type this build does not know: the row still shows"

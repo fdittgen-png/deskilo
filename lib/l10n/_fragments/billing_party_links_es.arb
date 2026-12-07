@@ -39,5 +39,12 @@
   "businessLinkCodeExpired": "Caducado",
   "businessLinkCodesEmpty": "Aún no se ha creado ningún código.",
   "billingCustomerLinkCodeField": "El código de vínculo que le dio",
-  "billingCustomerLinkedTo": "Vinculado a {business}"
+  "billingCustomerLinkedTo": "Vinculado a {business}",
+  "eventTypeSupplierPartyLink": "Proveedor vinculado a un miembro",
+  "eventTypeMemberRolesLeft": "Funciones sin su persona",
+  "eventSupplierPartyLinked": "{actor} vinculó un proveedor a un miembro como la misma persona.",
+  "eventSupplierPartyUnlinked": "{actor} desvinculó un proveedor de un miembro.",
+  "eventMemberRolesLeft": "{actor} se ha ido: {roles}. Siguen sin esa persona.",
+  "eventRoleTeacher": "profesor {name}, {count, plural, =0{ninguna clase futura} =1{1 clase futura} other{{count} clases futuras}}",
+  "eventRoleSupplier": "{count, plural, =1{1 ficha de proveedor} other{{count} fichas de proveedor}}"
 }
