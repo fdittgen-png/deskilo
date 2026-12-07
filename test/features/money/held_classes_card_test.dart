@@ -72,6 +72,9 @@ void main() {
       links,
       const PartyLinkCard(workspaceId: 'ws-1', kind: PartyLinkKind.teacher, subjectId: 'p-ines', subjectName: 'Inès Morel'),
     );
+    await tester.tap(_key('party-link-open'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
     expect(find.text(l10n.partyLinkShareHours('Inès Yoga')), findsOneWidget);
     expect(tester.widget<SwitchListTile>(_key('party-link-share-hours')).value, isFalse);
 
