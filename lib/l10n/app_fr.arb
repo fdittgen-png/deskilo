@@ -13661,6 +13661,13 @@
   "legalIdentityTitle": "Identité légale et facturation électronique",
   "legalIdentityVatId": "Numéro de TVA",
   "legalIdentityVatWarning": "Cet espace facture la TVA mais aucun taux par défaut n'est en vigueur : aucune facture ne peut être émise tant que vous n'en ajoutez pas. Les taux se modifient avec « Gestion de la TVA » activée.",
+  "legalSectionAddress": "Adresse",
+  "legalSectionCountry": "Règles de votre pays",
+  "legalSectionEinvoice": "Facturation électronique",
+  "legalSectionMentions": "Mentions sur les factures",
+  "legalSectionStatus": "Régime de TVA",
+  "legalSectionVat": "Paramètres de TVA",
+  "legalSectionWindow": "Fenêtre d'enveloppe",
   "legendBlocked": "Bloquée",
   "legendClosed": "Jour fermé",
   "legendFree": "Libre",
@@ -15827,6 +15834,7 @@
   "paymentInstructionsIbanTitle": "IBAN",
   "paymentInstructionsLydiaLabel": "Numéro de téléphone ou identifiant Lydia",
   "paymentInstructionsPaypalLabel": "Lien ou identifiant PayPal.me",
+  "paymentInstructionsReferenceExample": "Par exemple : votre numéro de facture et votre nom",
   "paymentInstructionsReferenceLabel": "Indication de référence de paiement",
   "paymentInstructionsTitle": "Instructions de paiement",
   "paymentInstructionsValueCopied": "Copié dans le presse-papiers.",
@@ -15871,6 +15879,12 @@
   "@paymentRoutingNumberLabel": {
     "description": "#711 - globalization"
   },
+  "paymentSectionBank": "Virement bancaire",
+  "paymentSectionBankDesc": "Le compte sur lequel on vous paie : l'IBAN et son BIC, ou le numéro de compte et le code banque de votre pays.",
+  "paymentSectionReference": "Référence de paiement",
+  "paymentSectionReferenceDesc": "Ce que le payeur indique avec le paiement, pour savoir qui a payé quoi.",
+  "paymentSectionWallets": "Portefeuilles et liens",
+  "paymentSectionWalletsDesc": "D'autres façons de vous payer, chacune affichée seulement si elle est remplie.",
   "paymentSortCodeLabel": "Code guichet (sort code)",
   "@paymentSortCodeLabel": {
     "description": "#711 - globalization"

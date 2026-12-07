@@ -155,7 +155,7 @@ void main() {
       },
       expectEdited: () => expect(
         tester
-            .widget<TextField>(find.byKey(const Key('workspaceSettingsWero')))
+            .widget<TextField>(find.descendant(of: find.byKey(const Key('workspaceSettingsWero')), matching: find.byType(TextField)))
             .controller!
             .text,
         '+33 6 12 34 56 78',

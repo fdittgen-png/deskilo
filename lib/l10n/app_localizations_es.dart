@@ -22449,6 +22449,27 @@ class AppLocalizationsEs extends AppLocalizations {
       'Este espacio cobra IVA pero no hay ningún tipo por defecto vigente: no se puede emitir ninguna factura hasta que añada uno. Los tipos se editan con «Gestión del IVA» activada.';
 
   @override
+  String get legalSectionAddress => 'Dirección';
+
+  @override
+  String get legalSectionCountry => 'Normas de su país';
+
+  @override
+  String get legalSectionEinvoice => 'Factura electrónica';
+
+  @override
+  String get legalSectionMentions => 'Menciones en las facturas';
+
+  @override
+  String get legalSectionStatus => 'Situación de IVA';
+
+  @override
+  String get legalSectionVat => 'Ajustes de IVA';
+
+  @override
+  String get legalSectionWindow => 'Ventana del sobre';
+
+  @override
   String get legendBlocked => 'Bloqueada';
 
   @override
@@ -27509,6 +27530,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get paymentInstructionsPaypalLabel => 'Enlace o usuario de PayPal.me';
 
   @override
+  String get paymentInstructionsReferenceExample =>
+      'Por ejemplo: su número de factura y su nombre';
+
+  @override
   String get paymentInstructionsReferenceLabel =>
       'Indicación de referencia del pago';
 
@@ -27615,6 +27640,27 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get paymentRoutingNumberLabel => 'Número de ruta (ABA)';
+
+  @override
+  String get paymentSectionBank => 'Transferencia bancaria';
+
+  @override
+  String get paymentSectionBankDesc =>
+      'La cuenta a la que se transfiere: el IBAN y su BIC, o el número de cuenta y el código bancario de su país.';
+
+  @override
+  String get paymentSectionReference => 'Referencia de pago';
+
+  @override
+  String get paymentSectionReferenceDesc =>
+      'Lo que el pagador indica con el pago, para saber quién pagó qué.';
+
+  @override
+  String get paymentSectionWallets => 'Monederos y enlaces';
+
+  @override
+  String get paymentSectionWalletsDesc =>
+      'Otras formas de pagarle; cada una se muestra solo si está rellenada.';
 
   @override
   String get paymentSortCodeLabel => 'Código de sucursal (sort code)';

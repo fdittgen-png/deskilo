@@ -13661,6 +13661,13 @@
   "legalIdentityTitle": "Identidad legal y facturación electrónica",
   "legalIdentityVatId": "Número de IVA",
   "legalIdentityVatWarning": "Este espacio cobra IVA pero no hay ningún tipo por defecto vigente: no se puede emitir ninguna factura hasta que añada uno. Los tipos se editan con «Gestión del IVA» activada.",
+  "legalSectionAddress": "Dirección",
+  "legalSectionCountry": "Normas de su país",
+  "legalSectionEinvoice": "Factura electrónica",
+  "legalSectionMentions": "Menciones en las facturas",
+  "legalSectionStatus": "Situación de IVA",
+  "legalSectionVat": "Ajustes de IVA",
+  "legalSectionWindow": "Ventana del sobre",
   "legendBlocked": "Bloqueada",
   "legendClosed": "Día cerrado",
   "legendFree": "Libre",
@@ -15827,6 +15834,7 @@
   "paymentInstructionsIbanTitle": "IBAN",
   "paymentInstructionsLydiaLabel": "Número de teléfono o usuario de Lydia",
   "paymentInstructionsPaypalLabel": "Enlace o usuario de PayPal.me",
+  "paymentInstructionsReferenceExample": "Por ejemplo: su número de factura y su nombre",
   "paymentInstructionsReferenceLabel": "Indicación de referencia del pago",
   "paymentInstructionsTitle": "Instrucciones de pago",
   "paymentInstructionsValueCopied": "Copiado al portapapeles.",
@@ -15871,6 +15879,12 @@
   "@paymentRoutingNumberLabel": {
     "description": "#711 - globalization"
   },
+  "paymentSectionBank": "Transferencia bancaria",
+  "paymentSectionBankDesc": "La cuenta a la que se transfiere: el IBAN y su BIC, o el número de cuenta y el código bancario de su país.",
+  "paymentSectionReference": "Referencia de pago",
+  "paymentSectionReferenceDesc": "Lo que el pagador indica con el pago, para saber quién pagó qué.",
+  "paymentSectionWallets": "Monederos y enlaces",
+  "paymentSectionWalletsDesc": "Otras formas de pagarle; cada una se muestra solo si está rellenada.",
   "paymentSortCodeLabel": "Código de sucursal (sort code)",
   "@paymentSortCodeLabel": {
     "description": "#711 - globalization"

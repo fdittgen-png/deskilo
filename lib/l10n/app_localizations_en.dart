@@ -22285,6 +22285,27 @@ class AppLocalizationsEn extends AppLocalizations {
       'This space charges VAT but has no default rate in force: no invoice can be issued until you add one. Rates are edited with “VAT management” switched on.';
 
   @override
+  String get legalSectionAddress => 'Address';
+
+  @override
+  String get legalSectionCountry => 'Your country\'s rules';
+
+  @override
+  String get legalSectionEinvoice => 'E-invoicing';
+
+  @override
+  String get legalSectionMentions => 'Invoice mentions';
+
+  @override
+  String get legalSectionStatus => 'VAT status';
+
+  @override
+  String get legalSectionVat => 'VAT settings';
+
+  @override
+  String get legalSectionWindow => 'Envelope window';
+
+  @override
   String get legendBlocked => 'Blocked';
 
   @override
@@ -27316,6 +27337,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get paymentInstructionsPaypalLabel => 'PayPal.me link or handle';
 
   @override
+  String get paymentInstructionsReferenceExample =>
+      'For example: your invoice number and your name';
+
+  @override
   String get paymentInstructionsReferenceLabel => 'Payment reference hint';
 
   @override
@@ -27421,6 +27446,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get paymentRoutingNumberLabel => 'Routing number';
+
+  @override
+  String get paymentSectionBank => 'Bank transfer';
+
+  @override
+  String get paymentSectionBankDesc =>
+      'The account a payer transfers to: the IBAN and its BIC, or the account number and bank code your country uses.';
+
+  @override
+  String get paymentSectionReference => 'Payment reference';
+
+  @override
+  String get paymentSectionReferenceDesc =>
+      'What a payer writes with the payment so you can tell who paid what.';
+
+  @override
+  String get paymentSectionWallets => 'Wallets and links';
+
+  @override
+  String get paymentSectionWalletsDesc =>
+      'Other ways to pay you, each shown only when filled in.';
 
   @override
   String get paymentSortCodeLabel => 'Sort code';

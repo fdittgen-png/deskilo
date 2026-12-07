@@ -22546,6 +22546,27 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cet espace facture la TVA mais aucun taux par défaut n\'est en vigueur : aucune facture ne peut être émise tant que vous n\'en ajoutez pas. Les taux se modifient avec « Gestion de la TVA » activée.';
 
   @override
+  String get legalSectionAddress => 'Adresse';
+
+  @override
+  String get legalSectionCountry => 'Règles de votre pays';
+
+  @override
+  String get legalSectionEinvoice => 'Facturation électronique';
+
+  @override
+  String get legalSectionMentions => 'Mentions sur les factures';
+
+  @override
+  String get legalSectionStatus => 'Régime de TVA';
+
+  @override
+  String get legalSectionVat => 'Paramètres de TVA';
+
+  @override
+  String get legalSectionWindow => 'Fenêtre d\'enveloppe';
+
+  @override
   String get legendBlocked => 'Bloquée';
 
   @override
@@ -27632,6 +27653,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get paymentInstructionsPaypalLabel => 'Lien ou identifiant PayPal.me';
 
   @override
+  String get paymentInstructionsReferenceExample =>
+      'Par exemple : votre numéro de facture et votre nom';
+
+  @override
   String get paymentInstructionsReferenceLabel =>
       'Indication de référence de paiement';
 
@@ -27739,6 +27764,27 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get paymentRoutingNumberLabel => 'Numéro de routage (ABA)';
+
+  @override
+  String get paymentSectionBank => 'Virement bancaire';
+
+  @override
+  String get paymentSectionBankDesc =>
+      'Le compte sur lequel on vous paie : l\'IBAN et son BIC, ou le numéro de compte et le code banque de votre pays.';
+
+  @override
+  String get paymentSectionReference => 'Référence de paiement';
+
+  @override
+  String get paymentSectionReferenceDesc =>
+      'Ce que le payeur indique avec le paiement, pour savoir qui a payé quoi.';
+
+  @override
+  String get paymentSectionWallets => 'Portefeuilles et liens';
+
+  @override
+  String get paymentSectionWalletsDesc =>
+      'D\'autres façons de vous payer, chacune affichée seulement si elle est remplie.';
 
   @override
   String get paymentSortCodeLabel => 'Code guichet (sort code)';

@@ -16,9 +16,11 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/inline_banner.dart';
-import '../../../../core/ui/kit/form_scroll.dart';
+import '../../../../core/ui/kit/field_pair.dart';
 import '../../../../core/ui/kit/page_bar.dart';
+import '../../../../core/ui/kit/sectioned_page.dart';
 import '../../../../core/ui/unsaved_changes_guard.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../workspace/domain/workspace_feature.dart';
@@ -237,149 +239,84 @@ class _LegalIdentityScreenState extends ConsumerState<LegalIdentityScreen> {
       _landTax.load(legal);
   }
 
-  Widget _regimeRow(AppLocalizations l10n) =>
-          Row(children: [
-            Expanded(
-              child: DropdownButtonFormField<VatRegime>(
-                key: const ValueKey('legal-identity-regime'),
-                isExpanded: true, // #1869 C: overflowed a phone
-                initialValue: _regime,
-                items: [
-                  DropdownMenuItem(
-                    value: VatRegime.notSubject,
-                    child: Text(
-                      l10n.legalIdentityRegimeNotSubject,
-                    ),
-                  ),
-                  DropdownMenuItem(
-                    value: VatRegime.exempt,
-                    child: Text(
-                      l10n.legalIdentityRegimeExempt,
-                    ),
-                  ),
-                  DropdownMenuItem(
-                    value: VatRegime.vatRegistered,
-                    child: Text(
-                      l10n.legalIdentityRegimeVatRegistered,
-                    ),
-                  ),
-                ],
-                onChanged: (value) =>
-                    setState(() => _regime = value ?? _regime),
-                decoration: InputDecoration(
-                  labelText: l10n.legalIdentityRegime,
-                  helperMaxLines: 3,
-                  helperText: l10n.legalIdentityRegimeHint,
-                ),
-              ),
-            ),
-            HelpDot(
-              l10n.helpTopicVat,
-              anchor: HelpAnchor.moneyVatRegime,
-            ),
-          ]);
-
-  /// What a VAT-registered space adds: the rates are a link, a warning only without a rate (#3680: of rates read).
+  /// What a VAT-registered space adds: the reverse charge, the tax point beside the filing period, the rates as a door
+  /// (a warning only without a rate, #3680: of rates read), the VAT account. Empty for a space that charges no VAT.
   List<Widget> _vatFields(AppLocalizations l10n) {
+    if (_regime != VatRegime.vatRegistered) return const [];
     if (readsStandIn(ref, [vatRatesProvider]) case final s?) return [s];
     final rates = ref.watch(vatRatesProvider).requireValue.inForce; // #4658 only a rate in force is a rate
+    final features = ref.watch(enabledFeaturesSyncProvider);
+    // #896/#2355 -- when the tax falls due, as the country allows.
+    final taxPoint = VatTaxPointField(
+      key: const ValueKey('legal-identity-tax-point'),
+      country: ref.watch(currentWorkspaceProvider).value?.countryCode ?? '',
+      value: _taxPoint,
+      onChanged: (v) => setState(() {
+        _taxPointPending = false;
+        _taxPoint = v;
+      }),
+    );
     return [
-          // Only a VAT-charging workspace without a rate is in trouble — the rest is a link.
-          // #895 — the customer's tax, across the border.
-          if (_regime == VatRegime.vatRegistered)
-            SwitchListTile(
-              key: const ValueKey('legal-identity-reverse-charge'),
-              contentPadding: EdgeInsets.zero,
-              value: _reverseCharge,
-              title: Text(l10n.reverseChargeTitle),
-              subtitle: Text(l10n.reverseChargeSubtitle),
-              onChanged: (v) => setState(() => _reverseCharge = v),
-            ),
-          // #896/#2355 — when the tax falls due, as the country allows.
-          if (_regime == VatRegime.vatRegistered)
-            Padding(
-              padding: const EdgeInsets.only(top: AppSpacing.sm),
-              child: VatTaxPointField(
-                key: const ValueKey('legal-identity-tax-point'),
-                country:
-                    ref.watch(currentWorkspaceProvider).value?.countryCode ??
-                        '',
-                value: _taxPoint,
-                onChanged: (v) => setState(() {
-                  _taxPointPending = false;
-                  _taxPoint = v;
-                }),
-              ),
-            ),
-          // #2357 — how often the return is filed.
-          if (_regime == VatRegime.vatRegistered &&
-              ref.watch(enabledFeaturesSyncProvider)
-                  .contains(WorkspaceFeature.vatDeclarations))
-            VatDeclarationPeriodField(
-              key: const ValueKey('legal-identity-period-field'),
-              value: _declarationPeriod ?? VatDeclarationPeriod.fallback,
-              onChanged: (v) => setState(() => _declarationPeriod = v),
-            ),
-          // #919 — an ASSOCIATION that charges no VAT is out of the
-          // SCOPE of it, not exempt within the scope. The two look
-          // interchangeable on this screen and are not: 'exempt' demands
-          // a seller VAT identifier (BR-E-02) that a non-profit does not
-          // have, so its e-invoice is refused by the validator with a
-          // message about a missing number nobody can supply. Out of
-          // scope, BR-O-02 forbids that number and the registration one
-          // identifies the seller instead — which the association has.
-          if (InvoiceLegal.isAssociationKind(_sellerKind) && _regime == VatRegime.exempt)
-            InlineBanner(
-              key: const ValueKey('legal-identity-association-regime'),
-              icon: Icons.info_outline,
-              text: l10n.legalIdentityAssociationRegime,
-            ),
-          if (_regime == VatRegime.vatRegistered && rates.isEmpty)
-            InlineBanner(
-              key: const ValueKey('legal-identity-vat-warning'),
-              icon: Icons.warning_amber_outlined,
-              text: l10n.legalIdentityVatWarning,
-            ),
-          if (_regime == VatRegime.vatRegistered &&
-              ref
-                  .watch(enabledFeaturesSyncProvider)
-                  .contains(WorkspaceFeature.vatManagement))
-          ListTile(
-            key: const ValueKey('legal-identity-vat-rates'),
-            contentPadding: EdgeInsets.zero,
-            leading: const Icon(Icons.percent),
-            title: HelpDotTitle(
-              l10n.vatRatesTile,
-              l10n.helpTopicVat,
-              anchor: HelpAnchor.moneyVatRates,
-            ),
-            subtitle: rates.isEmpty
-                ? Text(l10n.vatEmpty)
-                : Text(rates
-                    .map((rate) => '${rate.label} (${appFormatOf(context).ratePercent(rate.percent)})')
-                    .join(' · ')),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => context.push(Routes.vat),
+      // #895 -- the customer's tax, across the border.
+      SwitchListTile(
+        key: const ValueKey('legal-identity-reverse-charge'),
+        contentPadding: EdgeInsets.zero,
+        value: _reverseCharge,
+        title: Text(l10n.reverseChargeTitle),
+        subtitle: Text(l10n.reverseChargeSubtitle),
+        onChanged: (v) => setState(() => _reverseCharge = v),
+      ),
+      const FormGap.small(),
+      // #2357 -- how often the return is filed, beside when the tax falls due (#4644).
+      if (features.contains(WorkspaceFeature.vatDeclarations))
+        FieldPair(
+          first: taxPoint,
+          second: VatDeclarationPeriodField(
+            key: const ValueKey('legal-identity-period-field'),
+            value: _declarationPeriod ?? VatDeclarationPeriod.fallback,
+            onChanged: (v) => setState(() => _declarationPeriod = v),
           ),
-          // #1869 — who keeps the official books, per issuer.
-          if (ref
-              .watch(enabledFeaturesSyncProvider)
-              .contains(WorkspaceFeature.accountingBook))
-            const BookProfileSection(),
-          if (_regime == VatRegime.vatRegistered)
-            TextField(
-              key: const ValueKey('legal-identity-vat-account'),
-              controller: _vatAccount,
-              decoration: InputDecoration(
-                labelText: l10n.vatAccountField,
-                helperMaxLines: 3,
-                helperText: l10n.vatAccountHint,
-                suffixIcon: HelpDot(
-                  l10n.helpTopicVat,
-                  anchor: HelpAnchor.moneyVatAccount,
-                ),
-              ),
-            ),
+        )
+      else
+        taxPoint,
+      if (rates.isEmpty)
+        InlineBanner(
+          key: const ValueKey('legal-identity-vat-warning'),
+          icon: Icons.warning_amber_outlined,
+          text: l10n.legalIdentityVatWarning,
+        ),
+      const FormGap(),
+      TextField(
+        key: const ValueKey('legal-identity-vat-account'),
+        controller: _vatAccount,
+        decoration: InputDecoration(
+          labelText: l10n.vatAccountField,
+          helperMaxLines: 3,
+          helperText: l10n.vatAccountHint,
+          suffixIcon: HelpDot(
+            l10n.helpTopicVat,
+            anchor: HelpAnchor.moneyVatAccount,
+          ),
+        ),
+      ),
+      if (features.contains(WorkspaceFeature.vatManagement))
+        ListTile(
+          key: const ValueKey('legal-identity-vat-rates'),
+          contentPadding: EdgeInsets.zero,
+          leading: const Icon(Icons.percent),
+          title: HelpDotTitle(
+            l10n.vatRatesTile,
+            l10n.helpTopicVat,
+            anchor: HelpAnchor.moneyVatRates,
+          ),
+          subtitle: rates.isEmpty
+              ? Text(l10n.vatEmpty)
+              : Text(rates
+                  .map((rate) => '${rate.label} (${appFormatOf(context).ratePercent(rate.percent)})')
+                  .join(' · ')),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => context.push(Routes.vat),
+        ),
     ];
   }
 
@@ -431,8 +368,7 @@ class _LegalIdentityScreenState extends ConsumerState<LegalIdentityScreen> {
           ),
       ];
 
-  /// The fields only one country's law asks for, then the e-invoice
-  /// identity and the address window where their features are on.
+  /// The fields only one country's law asks for.
   List<Widget> _countryFields() {
     final country = ref.watch(currentWorkspaceProvider).value?.countryCode;
     final own = _regime == VatRegime.vatRegistered ? vatFilingOf(country)?.legalIdentityFields ?? const <String>{} : const <String>{};
@@ -450,11 +386,114 @@ class _LegalIdentityScreenState extends ConsumerState<LegalIdentityScreen> {
               form: _landTax,
               qstNumber: _legalId,
             ),
-          if (ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.invoicing))
-            KeyedSubtree(
-              key: _einvoiceAt,
-              child: EInvoiceIdentityFields(key: const ValueKey('legal-identity-einvoice'), form: _einvoice, country: country ?? ''),
+    ];
+  }
+
+  /// #4644 -- the page's sections, each name beside its card at the desk; Save in the page's action bar.
+  List<PageSection> _sections(BuildContext context, String countryCode, Set<WorkspaceFeature> features) {
+    final l10n = context.l10n;
+    final vat = _vatFields(l10n);
+    final country = _countryFields();
+    return [
+        PageSection(
+          id: 'status',
+          title: l10n.legalSectionStatus,
+          padded: true,
+          children: [
+            LegalRegimeField(
+              key: const ValueKey('legal-identity-regime-field'),
+              value: _regime,
+              onChanged: (value) => setState(() => _regime = value),
             ),
+            // #919 -- an association that charges no VAT is out of its scope, not exempt within it: an exempt
+            // e-invoice asks for a seller VAT number a non-profit does not have (BR-E-02).
+            if (InvoiceLegal.isAssociationKind(_sellerKind) && _regime == VatRegime.exempt)
+              InlineBanner(
+                key: const ValueKey('legal-identity-association-regime'),
+                icon: Icons.info_outline,
+                text: l10n.legalIdentityAssociationRegime,
+              ),
+            const FormGap(),
+            ..._identifierFields(l10n),
+          ],
+        ),
+        if (vat.isNotEmpty)
+          PageSection(id: 'vat', title: l10n.legalSectionVat, padded: true, children: vat),
+        PageSection(
+          id: 'address',
+          title: l10n.legalSectionAddress,
+          padded: true,
+          children: [LegalAddressFields(street: _street, postalCode: _postalCode, city: _city)],
+        ),
+        PageSection(
+          id: 'mentions',
+          title: l10n.legalSectionMentions,
+          padded: true,
+          children: [
+            LegalPartyFields(
+              sellerKind: _sellerKind,
+              customerCapacity: _customerCapacity,
+              capacityName: (wire) => customerCapacityName(l10n, wire),
+              onSellerKind: (kind) => setState(() => _sellerKind = kind),
+              onCustomerCapacity: (wire) => setState(() => _customerCapacity = wire),
+            ),
+            LegalMentionFields(controllers: _mentions, sellerKind: _sellerKind),
+          ],
+        ),
+        PageSection(
+          id: 'einvoice',
+          title: l10n.legalSectionEinvoice,
+          padded: true,
+          children: [
+            // Who receives the file: the other half of the same question.
+            ListTile(
+              key: const ValueKey('legal-identity-platform'),
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.cloud_upload_outlined),
+              title: HelpDotTitle(
+                l10n.einvoiceConfigTitle,
+                l10n.helpTopicEinvoice,
+                anchor: HelpAnchor.einvoiceOverview,
+              ),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => context.push(Routes.einvoiceConfig),
+            ),
+            if (features.contains(WorkspaceFeature.invoicing))
+              KeyedSubtree(
+                key: _einvoiceAt,
+                child: EInvoiceIdentityFields(
+                  key: const ValueKey('legal-identity-einvoice'),
+                  form: _einvoice,
+                  country: countryCode,
+                ),
+              ),
+          ],
+        ),
+        // #869 -- where the sheet is addressed: it applies whether or not the space writes its own template.
+        if (features.contains(WorkspaceFeature.invoiceAddressWindow))
+          PageSection(
+            id: 'window',
+            title: l10n.legalSectionWindow,
+            padded: true,
+            children: [
+              StoredAddressWindowField(
+                key: const ValueKey('legal-identity-address-window-field'),
+                choice: _window,
+                countryCode: countryCode,
+                onChanged: (window) => setState(() => _window = (window: window)),
+              ),
+            ],
+          ),
+        if (country.isNotEmpty)
+          PageSection(id: 'country', title: l10n.legalSectionCountry, padded: true, children: country),
+        // #1869 -- who keeps the official books, per issuer.
+        if (features.contains(WorkspaceFeature.accountingBook))
+          PageSection(
+            id: 'accounting',
+            title: l10n.purchaseBillSectionAccounting,
+            padded: true,
+            children: const [BookProfileSection()],
+          ),
     ];
   }
 
@@ -489,71 +528,32 @@ class _LegalIdentityScreenState extends ConsumerState<LegalIdentityScreen> {
       appBar: pageBar(context,
         title: l10n.legalIdentityTitle,
       ),
-      body: FormScroll(
-        padding: AppSpacing.gutterAll,
-        children: [
-          Text(
-            l10n.legalIdentityIntro,
-            style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  color: Theme.of(context).colorScheme.onSurfaceVariant,
-                ),
-          ),
-          const SizedBox(height: AppSpacing.lg),
-          _regimeRow(l10n),
-          ..._vatFields(l10n),
-          const SizedBox(height: AppSpacing.md),
-          ..._identifierFields(l10n),
-          const SizedBox(height: AppSpacing.md),
-          LegalAddressFields(street: _street, postalCode: _postalCode, city: _city),
-          const SizedBox(height: AppSpacing.md),
-          // The other half of the same question: who receives the file.
-          ListTile(
-            key: const ValueKey('legal-identity-platform'),
-            contentPadding: EdgeInsets.zero,
-            leading: const Icon(Icons.cloud_upload_outlined),
-            title: HelpDotTitle(
-              l10n.einvoiceConfigTitle,
-              l10n.helpTopicEinvoice,
-              anchor: HelpAnchor.einvoiceOverview,
+      body: Builder(builder: (context) {
+        final features = ref.watch(enabledFeaturesSyncProvider);
+        return SectionedPage(
+          id: 'legal-identity',
+          header: [
+            Text(
+              l10n.legalIdentityIntro,
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  ),
             ),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => context.push(Routes.einvoiceConfig),
-          ),
-          const SizedBox(height: AppSpacing.lg),
-          LegalPartyFields(
-            sellerKind: _sellerKind,
-            customerCapacity: _customerCapacity,
-            capacityName: (wire) => customerCapacityName(l10n, wire),
-            onSellerKind: (kind) => setState(() => _sellerKind = kind),
-            onCustomerCapacity: (wire) => setState(() => _customerCapacity = wire),
-          ),
-          LegalMentionFields(controllers: _mentions, sellerKind: _sellerKind),
-          ..._countryFields(),
-          const SizedBox(height: AppSpacing.md),
-          // #869 — where the sheet is addressed. It sits with the legal
-          // identity rather than the band editor because it applies
-          // whether or not the workspace writes its own template.
-          if (ref
-              .watch(enabledFeaturesSyncProvider)
-              .contains(WorkspaceFeature.invoiceAddressWindow))
-            StoredAddressWindowField(
-              key: const ValueKey('legal-identity-address-window-field'),
-              choice: _window,
-              countryCode: workspace.countryCode,
-              onChanged: (window) =>
-                  setState(() => _window = (window: window)),
+            const FormGap.large(),
+          ],
+          sections: _sections(context, workspace.countryCode, features),
+          actions: [
+            ListenableBuilder(
+              listenable: _changes,
+              builder: (context, _) => FilledButton(
+                key: const ValueKey('legal-identity-save'),
+                onPressed: _saving || !_dirty ? null : _save,
+                child: Text(l10n.commonSave),
+              ),
             ),
-          const SizedBox(height: AppSpacing.md),
-          ListenableBuilder(
-            listenable: _changes,
-            builder: (context, _) => FilledButton(
-              key: const ValueKey('legal-identity-save'),
-              onPressed: _saving || !_dirty ? null : _save,
-              child: Text(l10n.commonSave),
-            ),
-          ),
-        ],
-      ),
+          ],
+        );
+      }),
     ),
     );
   }

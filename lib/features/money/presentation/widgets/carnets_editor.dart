@@ -111,8 +111,7 @@ class _CarnetsEditorState extends ConsumerState<CarnetsEditor> {
       key: const ValueKey('carnets-editor'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(l10n.carnetsTitle,
-            style: Theme.of(context).textTheme.titleMedium),
+        // #4644 -- the carnets' name stands beside this card (the billing page's sections)
         // #4646 -- a carnet's switch writes at once, beside the billing page's Save
         Text(l10n.billingSwitchesApplyAtOnce, style: Theme.of(context).textTheme.bodySmall),
         if (products.isEmpty)
