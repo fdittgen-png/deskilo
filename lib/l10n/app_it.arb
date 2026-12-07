@@ -15830,6 +15830,7 @@
   "@paymentBankCodeLabel": {
     "description": "#711 - globalization"
   },
+  "paymentBankCodeShape": "Questo non è un codice bancario del paese: un sort code ha 6 cifre, un routing number 9 con la cifra di controllo, un numero di transito e istituto 8.",
   "paymentBankNameLabel": "Nome della banca",
   "@paymentBankNameLabel": {
     "description": "#711 - globalization"
@@ -15838,10 +15839,13 @@
   "@paymentBicLabel": {
     "description": "#711 - globalization"
   },
+  "paymentBicShape": "Questo non è un BIC: 8 o 11 lettere e cifre, prima le quattro lettere della banca, poi le due del paese.",
   "paymentCopied": "Copiato.",
   "@paymentCopied": {
     "description": "#711 - globalization"
   },
+  "paymentIbanCheckDigits": "Le cifre di controllo di questo IBAN non corrispondono: un carattere è digitato male.",
+  "paymentIbanShape": "Questo non è un IBAN: due lettere del paese, due cifre di controllo, poi il conto, con tanti caratteri quanti ne hanno gli IBAN del paese.",
   "paymentInstructionsHelper": "Mostrate ai membri su un estratto non saldato. Lasci vuoto per non mostrare nulla.",
   "paymentInstructionsIbanCopied": "IBAN copiato.",
   "paymentInstructionsIbanTitle": "IBAN",
@@ -15874,6 +15878,7 @@
   "@paymentMethodsSubtitle": {
     "description": "Finance/settings UX + workspace language (#486)"
   },
+  "paymentPaypalSpace": "Un nome PayPal non contiene spazi.",
   "paymentProviderMollie": "Mollie — iDEAL, Bancontact…",
   "paymentProviderStripe": "Carta di credito (Stripe)",
   "paymentProviderWero": "Wero (tramite Mollie)",
@@ -15881,6 +15886,7 @@
   "@paymentQrIbanLabel": {
     "description": "#2360: paymentQrIbanLabel"
   },
+  "paymentQrIbanRange": "Questo IBAN non è un QR-IBAN: un QR-IBAN è svizzero o del Liechtenstein, e il suo numero di banca è compreso tra 30000 e 31999.",
   "paymentRemindersWhen": "Quando viene eseguito: ogni mattina sul server, se l'installazione pianifica attività (pg_cron); altrimenti quando un amministratore apre Finanze. L'operatore del Suo server sa quale vale.",
   "@paymentRemindersWhen": {
     "description": "#2332: when automatic payment reminders run"

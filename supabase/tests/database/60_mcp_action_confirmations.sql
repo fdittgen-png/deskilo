@@ -72,7 +72,7 @@ select is(pg_temp.call('00000000-0000-4000-8000-00000000c001', 50)->'data'->>'co
 select is(pg_temp.call('00000000-0000-4000-8000-00000000c001', 10)->'error'->>'code', 'request_id_reused',
   'a changed payload cannot reuse it');
 select throws_ok(format($$select public.mcp_confirm_action(%L, true)$$,
-  current_setting('t.r1')::jsonb->'data'->>'confirmation_id'), 'P0001',
+  current_setting('t.r1')::jsonb->'data'->>'confirmation_id'), 'DKN01',
   'confirmations are answered in the Deskilo app', 'an OAuth token cannot confirm');
 select pg_temp.act_as('00000000-0000-4000-8000-0000000162a2');
 select is(public.mcp_confirm_action((current_setting('t.r1')::jsonb->'data'->>'confirmation_id')::uuid, true)->>'status',

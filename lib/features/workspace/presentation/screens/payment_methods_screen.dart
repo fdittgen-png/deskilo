@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart' show mapEquals;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/country/country_catalog.dart';
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
@@ -61,9 +62,10 @@ class _PaymentMethodsScreenState
       message: 'payment instructions save failed',
       errorText: l10n.workspaceGenericError,
       action: () async {
-        await ref
-            .read(savePaymentInstructionsProvider)
-            .save(workspaceId, value);
+        // #4647 -- a payment detail the server refuses shows under its field; nothing was saved
+        final draft = _draft;
+        final save = ref.read(savePaymentInstructionsProvider);
+        if (draft != null && !await draft.savedOrShown(() => save.save(workspaceId, value))) return;
         ref.invalidate(myWorkspacesProvider);
         if (!mounted) return;
         setState(() => _stored = value);
@@ -126,7 +128,14 @@ class _PaymentMethodsScreenState
             listenable: draft.changes,
             builder: (context, _) => FilledButton(
               key: const ValueKey('payment-methods-save'),
-              onPressed: _busy || !_dirty ? null : () => _save(workspace.id, draft.value),
+              onPressed: _busy || !_dirty
+                  ? null
+                  // #4647 -- a refused field shows its problem under itself and nothing is saved
+                  : () async {
+                      if (draft.accepted(CountryCatalog.byCode(workspace.countryCode).scheme)) {
+                        await _save(workspace.id, draft.value);
+                      }
+                    },
               child: Text(l10n.commonSave),
             ),
           ),

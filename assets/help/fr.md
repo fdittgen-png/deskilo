@@ -9527,7 +9527,7 @@ Vous choisissez où va l'argent d'un membre, et quelle part du travail DesKilo f
 
 **Étapes**
 
-1. Commencez par la voie gratuite : renseignez les [instructions de paiement](help:user.money.payments.methods) : votre IBAN et vos coordonnées bancaires, ainsi que PayPal.me, Wero, Lydia ou Wise si vous les acceptez, plus une indication de référence.
+1. Commencez par la voie gratuite : renseignez les [instructions de paiement](help:user.money.payments.methods) : votre IBAN et vos coordonnées bancaires, ainsi que PayPal.me, Wero, Lydia ou Wise si vous les acceptez, plus une indication de référence. Un IBAN, un BIC, un QR-IBAN ou un code bancaire mal saisi est refusé sous son champ, avec ce qui ne va pas, avant tout enregistrement.
 2. Les membres voient ces informations sur un relevé impayé. Quand un paiement arrive sur votre compte, vous ou un·e administrateur·rice facturation [l'enregistrez](help:user.money.payments.record).
 3. Seulement si vous voulez que les membres paient dans l'app, connectez un prestataire dans [Paiements en ligne](help:user.money.payments.provider) : PayPal, Stripe ou Mollie. Cela demande la fonction **Paiements en ligne** et votre propre compte chez le prestataire.
 

@@ -43676,6 +43676,12 @@ abstract class AppLocalizations {
   /// **'Bank code'**
   String get paymentBankCodeLabel;
 
+  /// #4647: under a refused payment field
+  ///
+  /// In en, this message translates to:
+  /// **'This is not a bank code of the country: a sort code has 6 digits, a routing number 9 with its check digit, a transit and institution number 8.'**
+  String get paymentBankCodeShape;
+
   /// #711 - globalization
   ///
   /// In en, this message translates to:
@@ -43688,11 +43694,29 @@ abstract class AppLocalizations {
   /// **'BIC / SWIFT'**
   String get paymentBicLabel;
 
+  /// #4647: under a refused payment field
+  ///
+  /// In en, this message translates to:
+  /// **'This is not a BIC: 8 or 11 letters and digits, the bank\'s four letters first, then the country\'s two.'**
+  String get paymentBicShape;
+
   /// #711 - globalization
   ///
   /// In en, this message translates to:
   /// **'Copied.'**
   String get paymentCopied;
+
+  /// #4647: under a refused payment field
+  ///
+  /// In en, this message translates to:
+  /// **'The check digits of this IBAN do not match: a character is mistyped.'**
+  String get paymentIbanCheckDigits;
+
+  /// #4647: under a refused payment field
+  ///
+  /// In en, this message translates to:
+  /// **'This is not an IBAN: two letters of the country, two check digits, then the account, and as many characters as the country\'s IBANs have.'**
+  String get paymentIbanShape;
 
   /// Helper under the payment-instructions section of the workspace settings screen (#155).
   ///
@@ -43868,6 +43892,12 @@ abstract class AppLocalizations {
   /// **'IBAN, PayPal, Wero, Lydia, Wise and the payment reference'**
   String get paymentMethodsSubtitle;
 
+  /// #4647: under a refused payment field
+  ///
+  /// In en, this message translates to:
+  /// **'A PayPal handle has no spaces.'**
+  String get paymentPaypalSpace;
+
   /// Provider button: Mollie hosted checkout (iDEAL, Bancontact, cards…)
   ///
   /// In en, this message translates to:
@@ -43891,6 +43921,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'QR-IBAN (Swiss QR-bill)'**
   String get paymentQrIbanLabel;
+
+  /// #4647: under a refused payment field
+  ///
+  /// In en, this message translates to:
+  /// **'This IBAN is not a QR-IBAN: a QR-IBAN is Swiss or Liechtenstein, and its bank number lies between 30000 and 31999.'**
+  String get paymentQrIbanRange;
 
   /// #2332: when automatic payment reminders run
   ///
