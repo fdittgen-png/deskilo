@@ -73,7 +73,7 @@ begin
       begin
         return coalesce(jsonb_typeof(p_value -> 'from') = 'string'
            and to_char((p_value ->> 'from')::date, 'YYYY-MM-DD') = (p_value ->> 'from'), false);
-      exception when others then
+      exception when invalid_datetime_format or datetime_field_overflow or invalid_text_representation then
         return false;
       end;
     when 'issuing_gate' then
@@ -103,7 +103,7 @@ begin
       -- A pattern the database cannot compile is not a pattern.
       begin
         perform '' ~ (p_value ->> 'pattern');
-      exception when others then
+      exception when invalid_regular_expression then
         return false;
       end;
       return true;

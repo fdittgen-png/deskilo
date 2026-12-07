@@ -9,7 +9,7 @@
 -- administrator like the rest of the row. An app of the last release reads the row as before: it ignores the new key.
 
 -- ── 1. the shape: a country row may name wallets ─────────────────────────
--- restates 0605: 6 of 290 lines change
+-- restates 0605: 8 of 290 lines change
 CREATE OR REPLACE FUNCTION public.tax_reference_valid(p_domain text, p_value jsonb)
  RETURNS boolean
  LANGUAGE plpgsql
@@ -83,7 +83,7 @@ begin
       begin
         return coalesce(jsonb_typeof(p_value -> 'from') = 'string'
            and to_char((p_value ->> 'from')::date, 'YYYY-MM-DD') = (p_value ->> 'from'), false);
-      exception when others then
+      exception when invalid_datetime_format or datetime_field_overflow or invalid_text_representation then
         return false;
       end;
     when 'issuing_gate' then
@@ -113,7 +113,7 @@ begin
       -- A pattern the database cannot compile is not a pattern.
       begin
         perform '' ~ (p_value ->> 'pattern');
-      exception when others then
+      exception when invalid_regular_expression then
         return false;
       end;
       return true;
