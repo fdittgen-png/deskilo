@@ -17,7 +17,7 @@ class SupabasePlaceClassSpans implements PlaceClassSpansReader {
     required DateTime from,
     required DateTime to,
   }) async {
-    final rows = await _client.rpc<List<dynamic>>(
+    final rows = await _client.rpc<List<Object?>>(
       'place_class_spans',
       params: {
         'p_workspace_id': workspaceId,
