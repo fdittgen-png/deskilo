@@ -203,8 +203,7 @@ List<Override> demoSpaceOverrides(DemoFixture fixture) {
     // #2557 C5 — Me › Finances reads the same hosts; the fixture's spaces
     // are the personal home's own, answered by its own read.
     financeHostsFromMe, financeHomeFromMe, demoFinanceCommands(fixture), demoBilledFinanceCommands(fixture),
-    // #4690 — the teacher and the supplier a member also is
-    memberRolesFromFeatures,
+    memberRolesFromFeatures, // #4690
     // #4167 — My businesses names the person's production spaces.
     businessWorkspacesFromApp,
     // #4426 — the money screens offer the business's day.

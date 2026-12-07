@@ -209,9 +209,7 @@ class _EventsScreenState extends ConsumerState<EventsScreen> {
       EventType.stockCountOverdue: Icons.fact_check_outlined,
       EventType.stockLow: Icons.inventory_2_outlined,
       EventType.einvoiceOutcomeUnknown: Icons.mark_email_unread_outlined,
-      EventType.billingPartyLinkRequested: Icons.link_outlined,
-      EventType.supplierPartyLink: Icons.link_outlined,
-      EventType.memberRolesLeft: Icons.person_off_outlined,
+      EventType.billingPartyLinkRequested: Icons.link_outlined, EventType.supplierPartyLink: Icons.link_outlined,
     };
     return icons[event.type] ?? Icons.info_outline;
   }
