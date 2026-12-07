@@ -17,6 +17,7 @@ import 'app/realtime_invalidations.dart';
 import 'app/recorder_target_wiring.dart';
 import 'app/refusals_wiring.dart';
 import 'app/server_choice_app.dart';
+import 'app/session_wiring.dart';
 import 'app/till_wiring.dart';
 import 'core/cache/read_retry.dart';
 import 'core/files/file_saver.dart';
@@ -152,7 +153,7 @@ Future<void> main() async {
         tillPortFromApp, // #4366
         tillDrawerPortFromApp, tseConnectionPortFromApp, tillJournalPortFromApp, // #4367, #4369, #4371
         tillSessionsFromApp, // #4367
-        tillTagReaderFromApp, tillSellingPlaceFromApp, tillPassKeysFromApp, tillPassesOfferedFromApp, tillBoardPlacesFromApp, cashReasonsEditableFromApp, // #4578, #4473, #4629
+        tillTagReaderFromApp, tillSellingPlaceFromApp, tillPassKeysFromApp, tillPassesOfferedFromApp, tillBoardPlacesFromApp, cashReasonsEditableFromApp, sessionRoomPlacesFromApp, // #4578, #4473, #4629, #4690
         drawerSettingsFromApp, // #4367
         tillOfflinePortFromApp, // #4373
         tillOfflineStoreFromApp, // #4373

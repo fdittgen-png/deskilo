@@ -12,7 +12,6 @@ import '../../../../core/help/help_dot.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
-import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
@@ -65,6 +64,9 @@ class _LegalIdentityScreenState extends ConsumerState<LegalIdentityScreen> {
   final _vatId = TextEditingController();
   final _legalId = TextEditingController();
   final _reason = TextEditingController();
+
+  /// #4657 -- the reason stored when the page was read: shown whatever the regime while there is one.
+  String _storedReason = '';
   final _street = TextEditingController();
   final _city = TextEditingController();
   final _postalCode = TextEditingController();
@@ -215,7 +217,7 @@ class _LegalIdentityScreenState extends ConsumerState<LegalIdentityScreen> {
       _regime = vatRegimeFromWire(workspace.vatRegime);
       _vatId.text = workspace.vatId;
       _legalId.text = workspace.legalId;
-      _reason.text = workspace.taxExemptionReason;
+      _reason.text = _storedReason = workspace.taxExemptionReason;
       // The structured street starts from the free-text address so the
       // owner completes rather than retypes.
       _street.text =
@@ -286,18 +288,12 @@ class _LegalIdentityScreenState extends ConsumerState<LegalIdentityScreen> {
           text: l10n.legalIdentityVatWarning,
         ),
       const FormGap(),
-      TextField(
+      AppTextField(
         key: const ValueKey('legal-identity-vat-account'),
         controller: _vatAccount,
-        decoration: InputDecoration(
-          labelText: l10n.vatAccountField,
-          helperMaxLines: 3,
-          helperText: l10n.vatAccountHint,
-          suffixIcon: HelpDot(
-            l10n.helpTopicVat,
-            anchor: HelpAnchor.moneyVatAccount,
-          ),
-        ),
+        label: l10n.vatAccountField,
+        helper: l10n.vatAccountHint,
+        help: HelpDot(l10n.helpTopicVat, anchor: HelpAnchor.moneyVatAccount),
       ),
       if (features.contains(WorkspaceFeature.vatManagement))
         ListTile(
@@ -324,48 +320,32 @@ class _LegalIdentityScreenState extends ConsumerState<LegalIdentityScreen> {
           // Only the identifier the declared regime needs — the other one
           // would make the document invalid, not merely redundant.
           if (_regime.requiresVatId)
-            TextField(
+            AppTextField(
               key: const ValueKey('legal-identity-vat-id'),
               controller: _vatId,
               textCapitalization: TextCapitalization.characters,
-              decoration: InputDecoration(
-                labelText: l10n.legalIdentityVatId,
-                suffixIcon: HelpDot(
-                  l10n.helpTopicVat,
-                  anchor: HelpAnchor.moneyVatNumber,
-                ),
-              ),
+              label: l10n.legalIdentityVatId,
+              help: HelpDot(l10n.helpTopicVat, anchor: HelpAnchor.moneyVatNumber),
             )
           else
-            TextField(
+            AppTextField(
               key: const ValueKey('legal-identity-legal-id'),
               controller: _legalId,
-              decoration: InputDecoration(
-                labelText: l10n.legalIdentityLegalId,
-                suffixIcon:
-                    HelpDot(
-                      l10n.helpTopicLegalIdentity,
-                      anchor: HelpAnchor.legalLegalId,
-                    ),
-              ),
+              label: l10n.legalIdentityLegalId,
+              help: HelpDot(l10n.helpTopicLegalIdentity, anchor: HelpAnchor.legalLegalId),
             ),
-          const SizedBox(height: AppSpacing.md),
-          TextField(
+          // #4657 -- why no VAT is charged: asked of a business that charges none, or shown while one is stored
+          if (_regime != VatRegime.vatRegistered || _storedReason.isNotEmpty) ...[
+          const FormGap(),
+          AppTextField(
             key: const ValueKey('legal-identity-reason'),
             controller: _reason,
             maxLines: 2,
-            decoration: InputDecoration(
-              labelText: l10n.legalIdentityExemptionReason,
-              helperMaxLines: 4,
-              helperText: InvoiceLegal.isAssociationKind(_sellerKind)
-                  ? (l10n.invoiceLegalAssociationReasonHint)
-                  : null,
-              suffixIcon: HelpDot(
-                l10n.helpTopicVat,
-                anchor: HelpAnchor.moneyVatExemptionReason,
-              ),
-            ),
+            label: l10n.legalIdentityExemptionReason,
+            helper: InvoiceLegal.isAssociationKind(_sellerKind) ? l10n.invoiceLegalAssociationReasonHint : null,
+            help: HelpDot(l10n.helpTopicVat, anchor: HelpAnchor.moneyVatExemptionReason),
           ),
+          ],
       ];
 
   /// The fields only one country's law asks for.
@@ -422,6 +402,7 @@ class _LegalIdentityScreenState extends ConsumerState<LegalIdentityScreen> {
         PageSection(
           id: 'address',
           title: l10n.legalSectionAddress,
+          help: HelpDot(l10n.helpTopicLegalIdentity, anchor: HelpAnchor.legalAddress),
           padded: true,
           children: [LegalAddressFields(street: _street, postalCode: _postalCode, city: _city)],
         ),

@@ -141,6 +141,8 @@ class AppTextField extends StatelessWidget {
     this.focusNode,
     this.inputFormatters,
     this.textCapitalization = TextCapitalization.none,
+    this.minLines,
+    this.counter = true,
   });
 
   final TextEditingController controller;
@@ -174,6 +176,12 @@ class AppTextField extends StatelessWidget {
   /// #4648 -- capitals for a code typed in capitals (an IBAN, a BIC).
   final TextCapitalization textCapitalization;
 
+  /// #4662 -- the lines a field starts with when it may grow to [maxLines].
+  final int? minLines;
+
+  /// #4662 -- whether a field with a [maxLength] shows its count; false where the cap is a safety net, not a guide.
+  final bool counter;
+
   @override
   Widget build(BuildContext context) {
     final scope = fieldKey == null ? null : FormErrorsScope.maybeOf(context);
@@ -193,6 +201,7 @@ class AppTextField extends StatelessWidget {
       textInputAction: textInputAction,
       autofillHints: autofillHints,
       maxLines: obscureText ? 1 : maxLines,
+      minLines: obscureText ? null : minLines,
       maxLength: maxLength,
       onChanged: (value) {
         if (scope != null && shown != null && error == null) {
@@ -211,6 +220,7 @@ class AppTextField extends StatelessWidget {
         helperMaxLines: 3,
         errorText: shown,
         errorMaxLines: 3,
+        counterText: counter ? null : '',
         suffixText: suffixText,
         suffixIcon: help,
       ),

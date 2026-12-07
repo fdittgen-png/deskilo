@@ -94,6 +94,7 @@ final Map<String, _Words> _words = {
   DkCode.dkk34: (l, _, d, _) => l.bookingSeriesTooLong(d ?? 0),
   DkCode.dkk35: (l, _, _, _) => l.bookingAdminNoLevel,
   DkCode.dkk36: (l, _, _, _) => l.bookingNoLongerReserved,
+  DkCode.dkk37: (l, _, _, _) => l.bookingPlaceHoldsClass, // #4690
 };
 
 /// #814 — the SAME sentences, for a refusal the client foresaw. A

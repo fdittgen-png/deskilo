@@ -6,6 +6,7 @@
 // app (Settings › Devices once listed no board). test/lint/demo_seams_test.dart keeps this list whole.
 import 'package:flutter_riverpod/misc.dart' show Override;
 
+import '../../app/session_wiring.dart' show sessionRoomPlacesFromApp;
 import '../../app/till_wiring.dart'
     show
         cashReasonsEditableFromApp,
@@ -26,6 +27,7 @@ import '../../app/till_wiring.dart'
 /// channel, printer, layouts and the business it prints for. The audience and the active settings are wired beside
 /// this list in demo_space_routing.dart, whose imports already reach them.
 final List<Override> demoAppSeams = [
+  sessionRoomPlacesFromApp, // #4690 the places a class room may be
   tillSessionsFromApp,
   cashReasonsEditableFromApp,
   tillSellingPlaceFromApp,

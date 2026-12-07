@@ -403,5 +403,33 @@
   "sessionBookingColumnPlaces": "Disponibilité",
   "@sessionBookingColumnPlaces": {
     "description": "#4689 the classes table at the desk: the column of the places left or where the person stands"
+  },
+  "refusalSessionRoomPlaceBooked": "L'espace de la salle est réservé à ce moment-là.",
+  "@refusalSessionRoomPlaceBooked": {
+    "description": "#4690 DKO15: a class refused because the room's place (or a place above or below it) is booked then"
+  },
+  "sessionRoomPlace": "Cette salle est un espace",
+  "@sessionRoomPlace": {
+    "description": "#4690 the room sheet: the seat, desk, office or level of the floor plan this class room is"
+  },
+  "sessionRoomPlaceNone": "Pas un espace du plan",
+  "@sessionRoomPlaceNone": {
+    "description": "#4690 the room sheet: the choice for a room that is no place of the floor plan"
+  },
+  "sessionRoomPlaceNotice": "Les cours de cette salle et les réservations de cet espace, ou d'un espace au-dessus ou en dessous, ne se chevauchent jamais.",
+  "@sessionRoomPlaceNotice": {
+    "description": "#4690 the room sheet, under a chosen place: the shared-room guard in words"
+  },
+  "sessionTimetableSkipped": "{count, plural, one{{count} cours n'a pas été créé : l'espace de sa salle est réservé le {dates}.} other{{count} cours n'ont pas été créés : l'espace de leur salle est réservé les {dates}.}}",
+  "@sessionTimetableSkipped": {
+    "description": "#4690 the timetable: classes the run did not make because their room's place is booked then (a skip is never silent)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "dates": {
+        "type": "String"
+      }
+    }
   }
 }
