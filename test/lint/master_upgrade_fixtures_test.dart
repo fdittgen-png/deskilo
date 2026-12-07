@@ -178,6 +178,9 @@ const Map<String, _Proof> _shapeChanges = {
   '1074_studio_timetable.sql': _NoOwnerRows(
     '#3631 new tables and empty columns on the sessions; their writes are the timetable commands',
   ),
+  '1112_class_room_not_a_seat.sql': _Fixture(
+    'supabase/tests/database/714_class_room_not_a_seat.sql',
+  ),
   '1105_session_room_is_a_place.sql': _Fixture(
     'supabase/tests/database/707_shared_room_guard.sql',
   ),

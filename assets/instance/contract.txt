@@ -2757,7 +2757,7 @@ constraint session_rooms.session_rooms_capacity_check CHECK (((capacity >= 1) AN
 constraint session_rooms.session_rooms_kind_check CHECK (((char_length(btrim(kind)) >= 1) AND (char_length(btrim(kind)) <= 40)))
 constraint session_rooms.session_rooms_name_check CHECK (((char_length(btrim(name)) >= 1) AND (char_length(btrim(name)) <= 80)))
 constraint session_rooms.session_rooms_pkey PRIMARY KEY (id)
-constraint session_rooms.session_rooms_place_shape CHECK ((((place_kind IS NULL) = (place_id IS NULL)) AND ((place_kind IS NULL) OR (place_kind = ANY (ARRAY['seat'::text, 'desk'::text, 'office'::text, 'level'::text])))))
+constraint session_rooms.session_rooms_place_shape CHECK ((((place_kind IS NULL) = (place_id IS NULL)) AND ((place_kind IS NULL) OR (place_kind = ANY (ARRAY['desk'::text, 'office'::text, 'level'::text])))))
 constraint session_rooms.session_rooms_seat_id_fkey FOREIGN KEY (seat_id) REFERENCES seats(id) ON DELETE SET NULL
 constraint session_rooms.session_rooms_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
 constraint session_rooms.session_rooms_workspace_id_id_key UNIQUE (workspace_id, id)
@@ -5385,7 +5385,7 @@ routine public.session_practitioners_consent_rule() -> trigger | function | invo
 routine public.session_promote_first(p_workspace_id uuid, p_session_id uuid) -> uuid | function | definer | volatile | exec:service_role | body:451b2314b2f0
 routine public.session_request_begin(p_workspace_id uuid, p_request_id uuid, p_operation text, p_digest text) -> jsonb | function | definer | volatile | exec:service_role | body:3ee153a540ac
 routine public.session_request_end(p_workspace_id uuid, p_request_id uuid, p_outcome jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:9cf16e9f2d24
-routine public.session_rooms_place_rule() -> trigger | function | definer | volatile | exec:service_role | body:8b7a36cbd931
+routine public.session_rooms_place_rule() -> trigger | function | definer | volatile | exec:service_role | body:3faafafe2cab
 routine public.session_rooms_seat_rule() -> trigger | function | invoker | volatile | exec:service_role | body:fc1ae63e2ef2
 routine public.session_roster_v1(p_workspace_id uuid, p_session_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:a731eb12692f
 routine public.session_rule_version(p_workspace_id uuid, p_service_id uuid) -> session_rule_versions | function | definer | volatile | exec:service_role | body:f97a7a75f173

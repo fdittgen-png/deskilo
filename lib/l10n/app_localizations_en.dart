@@ -36273,7 +36273,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sessionRoomPlaceNotice =>
-      'Classes in this room and bookings of this place, or of a place above or below it, never overlap.';
+      'A class room is a whole office, table or level, never a single seat. Its classes and the bookings of that place, or of a place above or in it, never overlap.';
 
   @override
   String get sessionRoomsEmpty => 'No room yet.';
