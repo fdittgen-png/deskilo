@@ -36,15 +36,3 @@ abstract interface class RoomBookedSpansReader {
     required DateTime to,
   });
 }
-
-/// No room is booked: a business without placed rooms, the Demo, the tests.
-class NoRoomBookedSpans implements RoomBookedSpansReader {
-  const NoRoomBookedSpans();
-
-  @override
-  Future<List<RoomBookedSpan>> spans(
-    String workspaceId, {
-    required DateTime from,
-    required DateTime to,
-  }) async => const [];
-}

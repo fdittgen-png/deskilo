@@ -92,8 +92,8 @@ final sessionPlanWeekProvider = FutureProvider.autoDispose
   (ref, key) => ref.watch(sessionPlanReaderProvider).sessions(key.workspaceId, from: key.from, to: key.to),
 );
 
-/// #4690 1b -- where the planner reads when the placed rooms are booked. The Demo overrides it.
-final roomBookedSpansReaderProvider = Provider<RoomBookedSpansReader>(
+/// #4690 1b -- where the planner reads when the placed rooms are booked (the Demo overrides the week's read).
+final _roomBookedSpansReaderProvider = Provider<RoomBookedSpansReader>(
   (ref) => SupabaseRoomBookedSpans(ref.watch(selectedWorkspaceClientProvider)),
 );
 
@@ -101,6 +101,6 @@ final roomBookedSpansReaderProvider = Provider<RoomBookedSpansReader>(
 /// may read them (DKN01 otherwise): the planner then shows none, and does not ask again.
 final roomBookedSpansProvider = FutureProvider.autoDispose
     .family<List<RoomBookedSpan>, ({String workspaceId, DateTime from, DateTime to})>(
-      (ref, key) => ref.watch(roomBookedSpansReaderProvider).spans(key.workspaceId, from: key.from, to: key.to),
+      (ref, key) => ref.watch(_roomBookedSpansReaderProvider).spans(key.workspaceId, from: key.from, to: key.to),
       retry: (_, _) => null,
     );
