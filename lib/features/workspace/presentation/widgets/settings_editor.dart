@@ -16,6 +16,7 @@ import '../../../../core/settings/settings.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/trace/trace_logger.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
@@ -239,9 +240,10 @@ class _SettingTile extends ConsumerWidget {
     );
     if (!read || !context.mounted) return;
     final unit = settingUnitLabel(l10n, definition.unit);
-    await showAppSheet<void>(
-      context: context,
-      isScrollControlled: true,
+    // #4660 -- a task: a side panel at the desk beside the rules, a sheet on a phone
+    await showTask<void>(
+      context,
+      size: TaskSize.standard,
       builder: (context) => SheetShell(
         title: '${l10n.settingHistory} · ${settingLabel(l10n, definition.key)}',
         children: [

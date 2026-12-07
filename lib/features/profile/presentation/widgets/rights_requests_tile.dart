@@ -19,10 +19,11 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/l10n/rights_labels.dart';
 import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/trace/guarded.dart';
-import '../../../../core/ui/app_sheet.dart';
+import '../../../../core/trace/trace_logger.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/rights_requests.dart';
 import '../../domain/rights_request.dart';
@@ -94,9 +95,10 @@ class RightsRequestsTile extends ConsumerWidget {
         l10n.rightsRequestsHint,
       ),
       trailing: const Icon(Icons.chevron_right),
-      onTap: () => showAppSheet<void>(
-        context: context,
-        isScrollControlled: true,
+      // #4660 -- a task: a side panel at the desk, a sheet on a phone
+      onTap: () => showTask<void>(
+        context,
+        size: TaskSize.standard,
         builder: (_) => _RightsRequestsSheet(
           workspaceId: workspaceId,
           spaceNames: spaceNames,
@@ -178,113 +180,73 @@ class _RightsRequestsSheet extends ConsumerWidget {
     DateFormat date,
   ) async {
     final l10n = context.l10n;
-    final chosen = await showDialog<({String kind, String details})>(
-      context: context,
-      builder: (_) => _NewRightsRequestDialog(space: space),
-    );
-    if (chosen == null || !context.mounted) return;
     // One id per submission: a retry after a lost answer is the same
     // request, never a second one.
     final clientRequestId = newClientRequestId();
+    final fields = FormControllers({_details: ''});
+    var kind = rightsRequestKinds.first;
     RightsRequest? sent;
-    if (!await runGuarded(
+    // #4660 -- a task with the kit's fields: a failed send keeps the form open, with what was typed
+    await showAppFormSheet(
       context,
-      domain: 'privacy',
-      message: 'rights request failed',
-      errorText:
-          l10n.rightsRequestFailed,
-      action: () async {
-        sent = await submitRightsRequest(
-          ref,
-          workspaceId: workspaceId,
-          kind: chosen.kind,
-          details: chosen.details,
-          clientRequestId: clientRequestId,
-        );
-      },
-    )) {
-      return;
-    }
+      AppFormSheet(
+        title: l10n.rightsRequestAskSpace(space),
+        submitLabel: l10n.rightsRequestSend,
+        submitKey: const ValueKey('rights-request-send'),
+        onDispose: fields.dispose,
+        onSubmit: () async {
+          try {
+            sent = await submitRightsRequest(
+              ref,
+              workspaceId: workspaceId,
+              kind: kind,
+              details: fields.text(_details).trim(),
+              clientRequestId: clientRequestId,
+            );
+            return null;
+          } on Object catch (e, st) {
+            TraceLogger.instance.error('privacy', 'rights request failed', error: e, stackTrace: st);
+            return l10n.rightsRequestFailed;
+          }
+        },
+        builder: (context, refresh) => [
+          RadioGroup<String>(
+            key: const ValueKey('rights-requests-tile-radio-group'),
+            groupValue: kind,
+            onChanged: (value) {
+              kind = value ?? kind;
+              refresh();
+            },
+            child: Column(
+              children: [
+                for (final k in rightsRequestKinds)
+                  RadioListTile<String>(
+                    key: ValueKey('rights-kind-$k'),
+                    contentPadding: EdgeInsets.zero,
+                    value: k,
+                    title: Text(rightsKindLabel(l10n, k)),
+                  ),
+              ],
+            ),
+          ),
+          const FormGap(),
+          AppTextField(
+            key: const ValueKey('rights-request-details'),
+            controller: fields[_details],
+            fieldKey: _details,
+            label: l10n.rightsRequestDetails,
+            maxLength: TextLimits.rightsRequestDetails,
+            maxLines: 3,
+          ),
+        ],
+      ),
+    );
     if (!context.mounted || sent == null) return;
     AppSnack.success(
       context,
       l10n.rightsRequestSentTo(space, date.format(sent!.answerBy)),
     );
   }
-}
 
-class _NewRightsRequestDialog extends StatefulWidget {
-  const _NewRightsRequestDialog({required this.space});
-
-  /// The space the request goes to, named in the question.
-  final String space;
-
-  @override
-  State<_NewRightsRequestDialog> createState() =>
-      _NewRightsRequestDialogState();
-}
-
-class _NewRightsRequestDialogState extends State<_NewRightsRequestDialog> {
-  String _kind = rightsRequestKinds.first;
-  final _details = TextEditingController();
-
-  @override
-  void dispose() {
-    _details.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    return AlertDialog(
-      title: Text(l10n.rightsRequestAskSpace(widget.space)),
-      content: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            RadioGroup<String>(
-              key: const ValueKey('rights-requests-tile-radio-group'),
-              groupValue: _kind,
-              onChanged: (value) => setState(() => _kind = value ?? _kind),
-              child: Column(
-                children: [
-                  for (final kind in rightsRequestKinds)
-                    RadioListTile<String>(
-                      key: ValueKey('rights-kind-$kind'),
-                      contentPadding: EdgeInsets.zero,
-                      value: kind,
-                      title: Text(rightsKindLabel(l10n, kind)),
-                    ),
-                ],
-              ),
-            ),
-            TextField(
-              key: const ValueKey('rights-request-details'),
-              controller: _details,
-              maxLength: TextLimits.rightsRequestDetails,
-              maxLines: 3,
-              decoration: InputDecoration(
-                labelText: l10n.rightsRequestDetails,
-              ),
-            ),
-          ],
-        ),
-      ),
-      actions: [
-        TextButton(
-          key: const ValueKey('rights-requests-tile-text-button'),
-          onPressed: () => Navigator.of(context).pop(),
-          child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
-        ),
-        FilledButton(
-          key: const ValueKey('rights-request-send'),
-          onPressed: () =>
-              Navigator.of(context)
-                  .pop((kind: _kind, details: _details.text.trim())),
-          child: Text(l10n.rightsRequestSend),
-        ),
-      ],
-    );
-  }
+  static const _details = 'details';
 }
