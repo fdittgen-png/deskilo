@@ -24,11 +24,11 @@ class SessionResourceCommands {
   final SessionResourceRepository _repository;
   final Clock _clock;
 
-  /// A new room (no [id]) or the new name, kind and capacity of [id].
+  /// A new room (no [id]) or the new name, kind, capacity and place (#4690) of [id].
   Future<SessionResourceProblem?> saveRoom(String workspaceId,
-          {String? id, required String name, String kind = '', required int capacity}) =>
+          {String? id, required String name, String kind = '', required int capacity, RoomPlace? place}) =>
       _do('save session room failed',
-          () => _repository.saveRoom(workspaceId, id: id, name: name.trim(), kind: kind.trim(), capacity: capacity));
+          () => _repository.saveRoom(workspaceId, id: id, name: name.trim(), kind: kind.trim(), capacity: capacity, place: place));
 
   /// Retires the room [id], or brings it back.
   Future<SessionResourceProblem?> setRoomRetired(String workspaceId, String id, {required bool retired}) =>

@@ -2728,6 +2728,7 @@ constraint session_rooms.session_rooms_capacity_check CHECK (((capacity >= 1) AN
 constraint session_rooms.session_rooms_kind_check CHECK (((char_length(btrim(kind)) >= 1) AND (char_length(btrim(kind)) <= 40)))
 constraint session_rooms.session_rooms_name_check CHECK (((char_length(btrim(name)) >= 1) AND (char_length(btrim(name)) <= 80)))
 constraint session_rooms.session_rooms_pkey PRIMARY KEY (id)
+constraint session_rooms.session_rooms_place_shape CHECK ((((place_kind IS NULL) = (place_id IS NULL)) AND ((place_kind IS NULL) OR (place_kind = ANY (ARRAY['seat'::text, 'desk'::text, 'office'::text, 'level'::text])))))
 constraint session_rooms.session_rooms_seat_id_fkey FOREIGN KEY (seat_id) REFERENCES seats(id) ON DELETE SET NULL
 constraint session_rooms.session_rooms_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
 constraint session_rooms.session_rooms_workspace_id_id_key UNIQUE (workspace_id, id)
@@ -4901,12 +4902,14 @@ routine public.personal_directory_relationships(p_user uuid) -> TABLE(network_id
 routine public.personal_home_descriptor() -> jsonb | function | definer | stable | exec:service_role | body:1ea555640fdb
 routine public.personal_native_session() -> boolean | function | invoker | stable | exec:anon,authenticated,service_role | body:54c14f4d4611
 routine public.personal_workspace_ref_stamp() -> trigger | function | definer | volatile | exec:service_role | body:49355860cffd
+routine public.place_chain(p_kind text, p_id uuid) -> TABLE(depth integer, kind text, id uuid) | function | invoker | stable | exec:service_role | body:1ced617d4b7f
 routine public.place_dunning_hold(p_invoice_id uuid, p_reason text, p_note text) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:d66df323208a
 routine public.place_feedback_member(p_workspace uuid, p_kind text, p_resource uuid) -> members | function | definer | stable | exec:service_role | body:3b78664cfc6e
 routine public.place_feedback_of(p_workspace uuid, p_kind text, p_ids uuid[]) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:629f7edf1397
 routine public.place_rating_summary(p_workspace uuid, p_kind text, p_resource uuid, p_member uuid) -> jsonb | function | definer | stable | exec:service_role | body:33058e62be96
 routine public.place_retention_hold(p_workspace_id uuid, p_issuer_site_id uuid, p_doc_class text, p_reason text, p_retention_policy_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:58b68632727b
 routine public.place_visible_to(p_member uuid, p_office uuid, p_level uuid) -> boolean | function | definer | stable | exec:service_role | body:dd4853bb9952
+routine public.places_meet(p_node_kind text, p_node uuid, p_place_kind text, p_place uuid) -> boolean | function | invoker | stable | exec:service_role | body:dd7d51b3c643
 routine public.plan_media_orphans(p_workspace_id uuid, p_limit integer) -> SETOF text | function | definer | stable | exec:authenticated,service_role | body:9d9ed014d04e
 routine public.platform_today() -> date | function | invoker | stable | exec:service_role | body:f7625a29cadd
 routine public.post_context_notice(p_context_kind text, p_context_id uuid, p_notice jsonb, p_body text) -> uuid | function | definer | volatile | exec:service_role | body:d77a52768f00
@@ -5133,6 +5136,7 @@ routine public.reservation_request_digest(p_seat_id uuid, p_desk_id uuid, p_offi
 routine public.reservation_request_outcome(p_workspace_id uuid, p_client_request_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:63e40a5f99f5
 routine public.reservation_room_charge() -> trigger | function | definer | volatile | exec:service_role | body:f76bab346af7
 routine public.reservation_room_charge_drop() -> trigger | function | definer | volatile | exec:service_role | body:c08936c14f7a
+routine public.reservation_shared_room_guard() -> trigger | function | definer | volatile | exec:service_role | body:b6d1ddd57e66
 routine public.reservation_site(r reservations) -> sites | function | definer | stable | exec:service_role | body:de2e85b69935
 routine public.reservation_uses_seat_quota(r reservations) -> boolean | function | definer | stable | exec:service_role | body:146d5dfa2c7c
 routine public.reservations_rebalance_credits() -> trigger | function | definer | volatile | exec:service_role | body:a2ecbd8ded62
@@ -5309,9 +5313,9 @@ routine public.session_entitlements_follow_settlement(p_workspace_id uuid, p_inv
 routine public.session_entitlements_on_counter_correction() -> trigger | function | definer | volatile | exec:service_role | body:6c9e3c99583d
 routine public.session_entitlements_on_counter_sale() -> trigger | function | definer | volatile | exec:service_role | body:3b3c49d4d315
 routine public.session_entitlements_on_settlement() -> trigger | function | definer | volatile | exec:service_role | body:059f654a77e2
-routine public.session_entry_save(p_workspace_id uuid, p_entry_id uuid, p_expected_revision integer, p_entry jsonb, p_booked text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:de52e0f1e44f
-routine public.session_exception_save(p_workspace_id uuid, p_entry_id uuid, p_expected_revision integer, p_recurrence_date date, p_change jsonb, p_booked text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:49dec79ab8bc
-routine public.session_generate(p_entry_id uuid, p_until date) -> jsonb | function | definer | volatile | exec:service_role | body:43fe039679f8
+routine public.session_entry_save(p_workspace_id uuid, p_entry_id uuid, p_expected_revision integer, p_entry jsonb, p_booked text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:4ee6fbd7b26a
+routine public.session_exception_save(p_workspace_id uuid, p_entry_id uuid, p_expected_revision integer, p_recurrence_date date, p_change jsonb, p_booked text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:87bab322ee04
+routine public.session_generate(p_entry_id uuid, p_until date) -> jsonb | function | definer | volatile | exec:service_role | body:afb3809c4893
 routine public.session_generate_ahead() -> integer | function | definer | volatile | exec:service_role | body:013fe6d00347
 routine public.session_horizon(p_workspace_id uuid) -> date | function | invoker | stable | exec:authenticated,service_role | body:a80bf4c57e72
 routine public.session_mark_attendance_v1(p_workspace_id uuid, p_request_id uuid, p_booking_id uuid, p_came boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:1b4dfc955dcc
@@ -5327,10 +5331,12 @@ routine public.session_practitioners_consent_rule() -> trigger | function | invo
 routine public.session_promote_first(p_workspace_id uuid, p_session_id uuid) -> uuid | function | definer | volatile | exec:service_role | body:451b2314b2f0
 routine public.session_request_begin(p_workspace_id uuid, p_request_id uuid, p_operation text, p_digest text) -> jsonb | function | definer | volatile | exec:service_role | body:3ee153a540ac
 routine public.session_request_end(p_workspace_id uuid, p_request_id uuid, p_outcome jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:9cf16e9f2d24
+routine public.session_rooms_place_rule() -> trigger | function | definer | volatile | exec:service_role | body:8b7a36cbd931
 routine public.session_rooms_seat_rule() -> trigger | function | invoker | volatile | exec:service_role | body:fc1ae63e2ef2
 routine public.session_roster_v1(p_workspace_id uuid, p_session_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:a731eb12692f
 routine public.session_rule_version(p_workspace_id uuid, p_service_id uuid) -> session_rule_versions | function | definer | volatile | exec:service_role | body:f97a7a75f173
 routine public.session_setting_minutes(p_workspace_id uuid, p_key text) -> interval | function | definer | stable | exec:service_role | body:e2f170987290
+routine public.session_shared_room_guard() -> trigger | function | definer | volatile | exec:service_role | body:3db73989c3c4
 routine public.session_state_occupies(p_state text) -> boolean | function | invoker | immutable | exec:authenticated,service_role | body:77bc07e0a897
 routine public.session_subscription_bill(p_sub session_subscriptions, p_period text) -> boolean | function | definer | volatile | exec:service_role | body:3ae2ff80f92c
 routine public.session_subscription_change_v1(p_workspace_id uuid, p_request_id uuid, p_subscription_id uuid, p_expected_revision integer, p_action text, p_from date) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:0573f781ee69
@@ -6363,6 +6369,8 @@ trigger reservations.reservation_hierarchy_guard_update CREATE TRIGGER reservati
 trigger reservations.reservation_rental_guard CREATE TRIGGER reservation_rental_guard BEFORE INSERT OR UPDATE OF starts_at, ends_at, status, seat_id, desk_id, office_id, level_id, member_id ON public.reservations FOR EACH ROW EXECUTE FUNCTION reservation_rental_guard()
 trigger reservations.reservation_room_charge CREATE TRIGGER reservation_room_charge AFTER INSERT OR UPDATE OF starts_at, ends_at, status, seat_id, desk_id, office_id, level_id, member_id ON public.reservations FOR EACH ROW EXECUTE FUNCTION reservation_room_charge()
 trigger reservations.reservation_room_charge_drop CREATE TRIGGER reservation_room_charge_drop BEFORE DELETE ON public.reservations FOR EACH ROW EXECUTE FUNCTION reservation_room_charge_drop()
+trigger reservations.reservation_shared_room_guard CREATE TRIGGER reservation_shared_room_guard BEFORE INSERT ON public.reservations FOR EACH ROW WHEN ((new.status = ANY (ARRAY['reserved'::text, 'checked_in'::text]))) EXECUTE FUNCTION reservation_shared_room_guard()
+trigger reservations.reservation_shared_room_guard_update CREATE TRIGGER reservation_shared_room_guard_update BEFORE UPDATE OF starts_at, ends_at, seat_id, desk_id, office_id, level_id, status ON public.reservations FOR EACH ROW WHEN (((new.status = ANY (ARRAY['reserved'::text, 'checked_in'::text])) AND (((((((old.starts_at IS DISTINCT FROM new.starts_at) OR (old.ends_at IS DISTINCT FROM new.ends_at)) OR (old.seat_id IS DISTINCT FROM new.seat_id)) OR (old.desk_id IS DISTINCT FROM new.desk_id)) OR (old.office_id IS DISTINCT FROM new.office_id)) OR (old.level_id IS DISTINCT FROM new.level_id)) OR (old.status IS DISTINCT FROM new.status)))) EXECUTE FUNCTION reservation_shared_room_guard()
 trigger reservations.reservations_log_event CREATE TRIGGER reservations_log_event AFTER INSERT OR UPDATE ON public.reservations FOR EACH ROW EXECUTE FUNCTION log_reservation_event()
 trigger reservations.reservations_one_place CREATE TRIGGER reservations_one_place BEFORE INSERT ON public.reservations FOR EACH ROW EXECUTE FUNCTION enforce_one_place()
 trigger reservations.reservations_rebalance_credits CREATE TRIGGER reservations_rebalance_credits AFTER INSERT OR DELETE OR UPDATE OF status, starts_at, ends_at, member_id ON public.reservations FOR EACH ROW EXECUTE FUNCTION reservations_rebalance_credits()
@@ -6440,6 +6448,7 @@ trigger session_practitioners.session_practitioners_consent CREATE TRIGGER sessi
 trigger session_practitioners.session_practitioners_rules CREATE TRIGGER session_practitioners_rules BEFORE INSERT OR DELETE OR UPDATE ON public.session_practitioners FOR EACH ROW EXECUTE FUNCTION session_model_rules()
 trigger session_practitioners.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.session_practitioners FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger session_requests.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.session_requests FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger session_rooms.session_rooms_place CREATE TRIGGER session_rooms_place BEFORE INSERT OR UPDATE OF place_kind, place_id ON public.session_rooms FOR EACH ROW EXECUTE FUNCTION session_rooms_place_rule()
 trigger session_rooms.session_rooms_rules CREATE TRIGGER session_rooms_rules BEFORE INSERT OR DELETE OR UPDATE ON public.session_rooms FOR EACH ROW EXECUTE FUNCTION session_model_rules()
 trigger session_rooms.session_rooms_seat CREATE TRIGGER session_rooms_seat BEFORE INSERT OR UPDATE ON public.session_rooms FOR EACH ROW EXECUTE FUNCTION session_rooms_seat_rule()
 trigger session_rooms.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.session_rooms FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
@@ -6455,6 +6464,7 @@ trigger session_subscriptions.zz_system_columns_stamp CREATE TRIGGER zz_system_c
 trigger session_timetable_entries.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.session_timetable_entries FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger session_timetable_exceptions.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.session_timetable_exceptions FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger sessions.sessions_rules CREATE TRIGGER sessions_rules BEFORE INSERT OR UPDATE ON public.sessions FOR EACH ROW EXECUTE FUNCTION sessions_rules()
+trigger sessions.sessions_shared_room_guard CREATE TRIGGER sessions_shared_room_guard BEFORE INSERT OR UPDATE OF room_id, starts_at, ends_at, buffer_before_minutes, buffer_after_minutes, state ON public.sessions FOR EACH ROW EXECUTE FUNCTION session_shared_room_guard()
 trigger sessions.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.sessions FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger setting_definitions.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.setting_definitions FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger setting_values.business_kind_setting_check CREATE TRIGGER business_kind_setting_check BEFORE INSERT OR UPDATE OF value ON public.setting_values FOR EACH ROW WHEN ((new.key = ANY (ARRAY['business.kind'::text, 'business.more_kinds'::text]))) EXECUTE FUNCTION business_kind_setting_check()

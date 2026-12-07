@@ -115,6 +115,7 @@ class BillingLevelChips extends StatelessWidget {
           ),
         for (final level in extraLevels)
           InputChip(
+            key: ValueKey('billing-extra-level-$level'),
             label: Text(appFormatOf(context).ratePercent(level)),
             onDeleted: () => onExtraDeleted(level),
           ),
@@ -276,6 +277,7 @@ class BillingNewPackageRow extends StatelessWidget {
         Expanded(
           flex: 2,
           child: AppTextField(
+            key: const ValueKey('billing-package-price'),
             controller: price,
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
             label: l10n.servicesPrice,

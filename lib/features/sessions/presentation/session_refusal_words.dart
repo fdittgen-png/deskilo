@@ -6,6 +6,7 @@
 // DKO07 a sale or a grant of a session product refused. (1079): DKO11 a subscription changed since it was read.
 // #3631 (1074) -- the timetable's: DKO05 the entry changed since it was read, DKO06 moving or cancelling booked
 // sessions waits for their messages. #3636 (1095) -- DKO01 already_copied: a session copied twice into one date.
+// #4690 -- DKO15: the room's place is booked then.
 import '../../../core/codes/dk_code.dart';
 import '../../../core/trace/feature_refusals.dart';
 import '../../../l10n/app_localizations.dart';
@@ -40,6 +41,8 @@ String? _sessionWords(AppLocalizations l10n, String code, String? details) => sw
   DkCode.dko11 => l10n.refusalSessionSubscriptionMoved,
   // #3635 (1097): a roster, a check-in or an attendance mark refused, the reason naming why
   DkCode.dko14 => _rosterWords(l10n, details),
+  // #4690 (shared-room guard): the room's place, or a place above or below it, is booked then
+  DkCode.dko15 => l10n.refusalSessionRoomPlaceBooked,
   _ => null,
 };
 

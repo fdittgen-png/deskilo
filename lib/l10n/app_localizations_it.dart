@@ -6424,6 +6424,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questa prenotazione è interamente nel passato.';
 
   @override
+  String get bookingPlaceHoldsClass =>
+      'Questo spazio ospita una lezione in quel momento.';
+
+  @override
   String get bookingPriceCarnet => 'Carnet';
 
   @override
@@ -32471,6 +32475,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questa richiesta è già stata inviata per altro. Ricominci.';
 
   @override
+  String get refusalSessionRoomPlaceBooked =>
+      'Lo spazio della sala è prenotato in quel momento.';
+
+  @override
   String get refusalSessionRoomRequired =>
       'Una sessione in sede ha bisogno della sua sala.';
 
@@ -36323,6 +36331,16 @@ class AppLocalizationsIt extends AppLocalizations {
   String get sessionRoomNew => 'Nuova sala';
 
   @override
+  String get sessionRoomPlace => 'Questa sala è uno spazio';
+
+  @override
+  String get sessionRoomPlaceNone => 'Non è uno spazio della pianta';
+
+  @override
+  String get sessionRoomPlaceNotice =>
+      'Le lezioni di questa sala e le prenotazioni di questo spazio, o di uno spazio sopra o sotto, non si sovrappongono mai.';
+
+  @override
   String get sessionRoomsEmpty => 'Ancora nessuna sala.';
 
   @override
@@ -36567,6 +36585,19 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get sessionTimetableService => 'Lezione';
+
+  @override
+  String sessionTimetableSkipped(int count, String dates) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count lezioni non sono state create: lo spazio della sala è prenotato il $dates.',
+      one:
+          '1 lezione non è stata creata: lo spazio della sala è prenotato il $dates.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String sessionTimetableStarts(String time) {

@@ -6447,6 +6447,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cette réservation est entièrement dans le passé.';
 
   @override
+  String get bookingPlaceHoldsClass =>
+      'Cet espace accueille un cours à ce moment-là.';
+
+  @override
   String get bookingPriceCarnet => 'Carnet';
 
   @override
@@ -32568,6 +32572,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cette demande a déjà été envoyée pour autre chose. Recommencez.';
 
   @override
+  String get refusalSessionRoomPlaceBooked =>
+      'L\'espace de la salle est réservé à ce moment-là.';
+
+  @override
   String get refusalSessionRoomRequired =>
       'Une séance sur place a besoin de sa salle.';
 
@@ -36435,6 +36443,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sessionRoomNew => 'Nouvelle salle';
 
   @override
+  String get sessionRoomPlace => 'Cette salle est un espace';
+
+  @override
+  String get sessionRoomPlaceNone => 'Pas un espace du plan';
+
+  @override
+  String get sessionRoomPlaceNotice =>
+      'Les cours de cette salle et les réservations de cet espace, ou d\'un espace au-dessus ou en dessous, ne se chevauchent jamais.';
+
+  @override
   String get sessionRoomsEmpty => 'Aucune salle pour l\'instant.';
 
   @override
@@ -36680,6 +36698,19 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get sessionTimetableService => 'Cours';
+
+  @override
+  String sessionTimetableSkipped(int count, String dates) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count cours n\'ont pas été créés : l\'espace de leur salle est réservé les $dates.',
+      one:
+          '$count cours n\'a pas été créé : l\'espace de sa salle est réservé le $dates.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String sessionTimetableStarts(String time) {

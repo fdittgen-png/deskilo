@@ -3552,6 +3552,10 @@
   "bookingOutsideWalkUpError": "Fuori dagli orari di apertura è possibile solo un check-in spontaneo, non una prenotazione in anticipo.",
   "bookingOverlapsAnother": "Il posto è già prenotato per parte di questo orario.",
   "bookingPastError": "Questa prenotazione è interamente nel passato.",
+  "bookingPlaceHoldsClass": "Questo spazio ospita una lezione in quel momento.",
+  "@bookingPlaceHoldsClass": {
+    "description": "#4690 DKK37: a booking refused because a class holds the place (or the room placed above or below it) then"
+  },
   "bookingPriceCarnet": "Carnet",
   "bookingPriceCharge": "Addebito {amount}",
   "bookingPriceFree": "Gratuito",
@@ -18598,6 +18602,10 @@
   "@refusalSessionRequestReused": {
     "description": "#3632 a session booking refused"
   },
+  "refusalSessionRoomPlaceBooked": "Lo spazio della sala è prenotato in quel momento.",
+  "@refusalSessionRoomPlaceBooked": {
+    "description": "#4690 DKO15: a class refused because the room's place (or a place above or below it) is booked then"
+  },
   "refusalSessionRoomRequired": "Una sessione in sede ha bisogno della sua sala.",
   "refusalSessionRoomTaken": "La sala è già occupata a quell'ora.",
   "refusalSessionRosterBadgeUnknown": "Questo badge non è riconosciuto.",
@@ -21484,6 +21492,18 @@
   "sessionRoomKindHint": "Confrontato con il tipo richiesto da un servizio; vuoto per qualsiasi.",
   "sessionRoomNameTaken": "Un'altra sala in uso ha già questo nome.",
   "sessionRoomNew": "Nuova sala",
+  "sessionRoomPlace": "Questa sala è uno spazio",
+  "@sessionRoomPlace": {
+    "description": "#4690 the room sheet: the seat, desk, office or level of the floor plan this class room is"
+  },
+  "sessionRoomPlaceNone": "Non è uno spazio della pianta",
+  "@sessionRoomPlaceNone": {
+    "description": "#4690 the room sheet: the choice for a room that is no place of the floor plan"
+  },
+  "sessionRoomPlaceNotice": "Le lezioni di questa sala e le prenotazioni di questo spazio, o di uno spazio sopra o sotto, non si sovrappongono mai.",
+  "@sessionRoomPlaceNotice": {
+    "description": "#4690 the room sheet, under a chosen place: the shared-room guard in words"
+  },
   "sessionRoomsEmpty": "Ancora nessuna sala.",
   "sessionRoomsSubtitle": "Le sale in cui si tengono le sessioni, con il loro tipo e il numero di persone che accolgono.",
   "sessionRoomsTitle": "Sale delle sessioni",
@@ -21592,6 +21612,18 @@
   "sessionTimetableRoom": "Sala",
   "sessionTimetableSaved": "{count, plural, =0{Salvato: nessuna sessione nelle prossime settimane.} one{Salvato: 1 sessione per le prossime settimane.} other{Salvato: {count} sessioni per le prossime settimane.}}",
   "sessionTimetableService": "Lezione",
+  "sessionTimetableSkipped": "{count, plural, one{1 lezione non è stata creata: lo spazio della sala è prenotato il {dates}.} other{{count} lezioni non sono state create: lo spazio della sala è prenotato il {dates}.}}",
+  "@sessionTimetableSkipped": {
+    "description": "#4690 the timetable: classes the run did not make because their room's place is booked then (a skip is never silent)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "dates": {
+        "type": "String"
+      }
+    }
+  },
   "sessionTimetableStarts": "Inizia alle {time}",
   "sessionTimetableSubtitle": "Le lezioni della settimana e le sessioni che creano per le prossime settimane.",
   "sessionTimetableTitle": "Orario",
