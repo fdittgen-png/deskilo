@@ -35790,6 +35790,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get sessionRosterChooseOne =>
+      'Choose a session in the list to see who is booked and who came.';
+
+  @override
   String get sessionRosterClosedNote =>
       'Attendance is closed for this session: nobody can be checked in or marked any more.';
 

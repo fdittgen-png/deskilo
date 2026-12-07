@@ -44,5 +44,6 @@
   "refusalSessionRosterBadgeUnknown": "Dieser Ausweis ist nicht bekannt.",
   "refusalSessionRosterNoBooking": "Für eine jetzt geöffnete Sitzung ist kein Platz gebucht.",
   "refusalSessionRosterSpan": "Dieser Zeitraum ist zu lang: Wählen Sie einen kürzeren.",
-  "refusalSessionRosterRefused": "Die Teilnehmerliste hat das abgelehnt. Es wurde nichts geändert."
+  "refusalSessionRosterRefused": "Die Teilnehmerliste hat das abgelehnt. Es wurde nichts geändert.",
+  "sessionRosterChooseOne": "Wählen Sie einen Termin in der Liste, um zu sehen, wer gebucht hat und wer gekommen ist."
 }

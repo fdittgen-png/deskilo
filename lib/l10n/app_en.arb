@@ -46698,6 +46698,10 @@
       }
     }
   },
+  "sessionRosterChooseOne": "Choose a session in the list to see who is booked and who came.",
+  "@sessionRosterChooseOne": {
+    "description": "#4691 at the desk, beside the day list before a session is chosen"
+  },
   "sessionRosterClosedNote": "Attendance is closed for this session: nobody can be checked in or marked any more.",
   "@sessionRosterClosedNote": {
     "description": "#3635 the roster: the attendance of the session is closed"
