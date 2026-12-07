@@ -186,16 +186,16 @@ Future<void> _showCarnetSheet(
   final format = appFormatOf(context);
   final fields = FormControllers(_carnetStart(product, format));
   // #4689 -- a new carnet or a correction: its words and the keys of its fields
-  final (title, submit, key) = product == null
-      ? (l10n.carnetAdd, l10n.carnetAdd, 'carnet')
-      : (l10n.carnetEdit, MaterialLocalizations.of(context).saveButtonLabel, 'carnet-edit');
+  final (title, submit, keys) = product == null
+      ? (l10n.carnetAdd, l10n.carnetAdd, _addKeys)
+      : (l10n.carnetEdit, MaterialLocalizations.of(context).saveButtonLabel, _editKeys);
   final saved = await showTask<bool>(
     context,
     size: TaskSize.standard,
     builder: (_) => AppFormSheet(
       title: title,
       submitLabel: submit,
-      submitKey: ValueKey(product == null ? 'carnet-add' : 'carnet-edit-save'),
+      submitKey: ValueKey(keys.submit),
       onDispose: fields.dispose,
       validate: () => _carnetProblems(fields, l10n, format),
       onSubmit: () async {
@@ -219,14 +219,14 @@ Future<void> _showCarnetSheet(
           const FormGap(),
         ],
         AppTextField(
-          key: ValueKey('$key-name'),
+          key: ValueKey(keys.name),
           controller: fields[_F.name],
           fieldKey: _F.name,
           label: l10n.carnetName,
         ),
         const FormGap(),
         AppTextField(
-          key: ValueKey('$key-half-days'),
+          key: ValueKey(keys.halfDays),
           controller: fields[_F.halfDays],
           fieldKey: _F.halfDays,
           keyboardType: TextInputType.number,
@@ -235,7 +235,7 @@ Future<void> _showCarnetSheet(
         ),
         const FormGap(),
         AppAmountField(
-          key: ValueKey('$key-price'),
+          key: ValueKey(keys.price),
           controller: fields[_F.price],
           fieldKey: _F.price,
           label: l10n.servicesPrice,
@@ -244,7 +244,7 @@ Future<void> _showCarnetSheet(
         ),
         const FormGap(),
         AppTextField(
-          key: ValueKey('$key-validity'),
+          key: ValueKey(keys.validity),
           controller: fields[_F.validity],
           fieldKey: _F.validity,
           keyboardType: TextInputType.number,
@@ -278,3 +278,20 @@ Map<String, String> _carnetProblems(FormControllers fields, AppLocalizations l10
     if (validity.isNotEmpty && int.tryParse(validity) == null) _F.validity: l10n.carnetValidityInvalid,
   };
 }
+
+/// #4689 -- the keys of a carnet task's fields, new or corrected, named whole for the task recorder.
+typedef _CarnetKeys = ({String submit, String name, String halfDays, String price, String validity});
+const _CarnetKeys _addKeys = (
+  submit: 'carnet-add',
+  name: 'carnet-name',
+  halfDays: 'carnet-half-days',
+  price: 'carnet-price',
+  validity: 'carnet-validity',
+);
+const _CarnetKeys _editKeys = (
+  submit: 'carnet-edit-save',
+  name: 'carnet-edit-name',
+  halfDays: 'carnet-edit-half-days',
+  price: 'carnet-edit-price',
+  validity: 'carnet-edit-validity',
+);
