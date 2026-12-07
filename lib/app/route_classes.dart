@@ -319,6 +319,9 @@ const List<RouteRule> routeRules = [
   RouteRule('/money/quotes', RouteClass.workspace, namesRole: true, place: 'drawer-quotes', measure: PageMeasure.work), // #4166, #4492: a records table
   RouteRule('/money/quotes/:id', RouteClass.workspace, namesRole: true, place: 'drawer-quotes', measure: PageMeasure.reading), // #4166
   RouteRule('/money/quotes/:id/edit', RouteClass.workspace, namesRole: true, place: 'drawer-quotes', measure: PageMeasure.reading), // #4166
+  RouteRule('/money/orders', RouteClass.workspace, namesRole: true, place: 'drawer-orders', measure: PageMeasure.work), // #4623: a records table
+  RouteRule('/money/orders/:id', RouteClass.workspace, namesRole: true, place: 'drawer-orders', measure: PageMeasure.reading), // #4623
+  RouteRule('/money/orders/:id/edit', RouteClass.workspace, namesRole: true, place: 'drawer-orders', measure: PageMeasure.reading), // #4623
   RouteRule('/money/engagements', RouteClass.workspace, namesRole: true, place: 'drawer-engagements', measure: PageMeasure.work), // #4178, #4625: a records table
   RouteRule('/money/engagements/:id', RouteClass.workspace, namesRole: true, place: 'drawer-engagements', measure: PageMeasure.work), // #4178, #4625: beside its table
   RouteRule('/money/customers', RouteClass.workspace, namesRole: true, place: 'drawer-billing-customers', measure: PageMeasure.work), // #4164, #4625: a records table

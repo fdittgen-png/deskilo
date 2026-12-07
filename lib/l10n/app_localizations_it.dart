@@ -27326,6 +27326,110 @@ class AppLocalizationsIt extends AppLocalizations {
       'Due spazi con lo stesso nome: uno per provare, uno reale. Entrambi appartengono a Lei.';
 
   @override
+  String get orderAmountsOnConfirm =>
+      'Gli importi si calcolano quando confermate l\'ordine, secondo le vostre impostazioni fiscali.';
+
+  @override
+  String get orderCancelAction => 'Annulla l\'ordine';
+
+  @override
+  String get orderCancelKeep => 'Mantieni l\'ordine';
+
+  @override
+  String get orderCancelReason => 'Perché viene annullato? (facoltativo)';
+
+  @override
+  String orderCancelledBecause(String reason) {
+    return 'Annullato: $reason';
+  }
+
+  @override
+  String get orderConfirm => 'Conferma l\'ordine';
+
+  @override
+  String get orderDocName => 'Ordine cliente';
+
+  @override
+  String get orderEditTitle => 'Modifica l\'ordine';
+
+  @override
+  String get orderFeatureOff =>
+      'Gli ordini clienti sono disattivati in questa attività.';
+
+  @override
+  String get orderFieldOrderedOn => 'Ordinato il';
+
+  @override
+  String get orderFieldRequestedOn => 'Desiderato entro il';
+
+  @override
+  String orderIncomplete(String missing) {
+    return 'L\'ordine non è ancora completo: $missing.';
+  }
+
+  @override
+  String get orderNoCustomers =>
+      'Aggiungete prima un cliente fatturato: un ordine si prende da uno di loro.';
+
+  @override
+  String get orderNoInvoiceYet =>
+      'Un ordine confermato non è una fattura: nulla è dovuto né registrato finché non viene fatturato.';
+
+  @override
+  String get orderNotAllowedAction =>
+      'Non potete farlo con gli ordini di questa attività.';
+
+  @override
+  String orderOrderedOnLine(String date) {
+    return 'Ordinato il $date';
+  }
+
+  @override
+  String orderPageTitle(String number) {
+    return 'Ordine $number';
+  }
+
+  @override
+  String get orderStale =>
+      'Questa bozza è cambiata da quando l\'avete aperta. Apritela di nuovo per vedere quella attuale.';
+
+  @override
+  String get orderStateRefused =>
+      'L\'ordine non è più in uno stato che lo consenta. Apritelo di nuovo.';
+
+  @override
+  String get orderStatusCancelled => 'Annullato';
+
+  @override
+  String get orderStatusConfirmed => 'Confermato';
+
+  @override
+  String get orderStatusInvoiced => 'Fatturato';
+
+  @override
+  String get orderUnreached =>
+      'La risposta non è tornata, quindi non si sa se è stato fatto. Aprite l\'ordine per vedere a che punto è.';
+
+  @override
+  String orderWantedBy(String date) {
+    return 'Desiderato entro il $date';
+  }
+
+  @override
+  String get ordersEmpty =>
+      'Ancora nessun ordine. Prendete il primo da un cliente fatturato.';
+
+  @override
+  String get ordersIntro =>
+      'Ciò che i vostri clienti fatturati hanno ordinato, tra l\'offerta e la fattura. Un ordine confermato non cambia mai; una modifica è un\'altra revisione. Un ordine non è una fattura: nulla è dovuto finché non lo fatturate.';
+
+  @override
+  String get ordersNew => 'Nuovo ordine';
+
+  @override
+  String get ordersTitle => 'Ordini clienti';
+
+  @override
   String get organisationAdd => 'Aggiungere una delle mie attività';
 
   @override

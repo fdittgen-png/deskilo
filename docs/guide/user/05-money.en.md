@@ -878,6 +878,19 @@ How long a new quote stays valid when you state no end date, and the longest val
 
 On a sent quote, **Share the PDF** opens the offer as a document: a quote, with its own reference and how long it is valid, the customer, the lines and what they come to as they were frozen when it was sent (the net, the VAT per rate and the total). It is never an invoice and carries no invoice number. You can view it, save it or share it.
 
+<!-- anchor: user.money.orders -->
+### Sales orders
+
+**Audience:** Administrator · Owner
+
+Open **Sales & collections** and then **Sales orders**. This is where you write down what a billing customer ordered (by telephone, by email or at the counter) before you deliver and invoice it. The feature is off until you switch it on in **Features**; it needs the billing customers.
+
+Choose **New order**, pick the customer, set **Ordered on** and, when the customer asked for a day, **Wanted by**, add the **Customer reference** if they gave one, and the lines. **Save draft** keeps it; **Confirm the order** freezes that revision, takes the next number from the order series (ORD- and the year, to begin with) and works the amounts out from your own tax settings. A draft shows no amounts: they exist only once it is confirmed.
+
+A confirmed order never changes. Under **Corrections**, **Amend** opens another revision to edit and confirm, **Discard the draft** drops a revision you no longer want (an order never confirmed is gone with it), and **Cancel the order** withdraws a confirmed order, with the reason you give. An order that was confirmed is never deleted.
+
+An order is no invoice: nothing is owed, booked or paid by it, and it takes no invoice number. Who issues invoices takes and confirms orders; who reads the finances sees them.
+
 <!-- anchor: user.money.lines.service -->
 ### Picking a line from your services
 

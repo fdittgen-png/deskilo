@@ -43126,6 +43126,174 @@ abstract class AppLocalizations {
   /// **'Two workspaces with the same name: one to try things out, one that is real. You own both.'**
   String get onboardingWithTwinHint;
 
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'Amounts are worked out when you confirm the order, from your own tax settings.'**
+  String get orderAmountsOnConfirm;
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel the order'**
+  String get orderCancelAction;
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the order'**
+  String get orderCancelKeep;
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'Why is it cancelled? (optional)'**
+  String get orderCancelReason;
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled: {reason}'**
+  String orderCancelledBecause(String reason);
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm the order'**
+  String get orderConfirm;
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'Sales order'**
+  String get orderDocName;
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'Edit the order'**
+  String get orderEditTitle;
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'Sales orders are switched off in this business.'**
+  String get orderFeatureOff;
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'Ordered on'**
+  String get orderFieldOrderedOn;
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'Wanted by'**
+  String get orderFieldRequestedOn;
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'The order is not complete yet: {missing}.'**
+  String orderIncomplete(String missing);
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'Add a billing customer first: an order is taken from one.'**
+  String get orderNoCustomers;
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'A confirmed order is no invoice: nothing is owed and nothing is booked until it is invoiced.'**
+  String get orderNoInvoiceYet;
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'You may not do this with orders in this business.'**
+  String get orderNotAllowedAction;
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'Ordered on {date}'**
+  String orderOrderedOnLine(String date);
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'Order {number}'**
+  String orderPageTitle(String number);
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'This draft changed since you opened it. Open it again to see the current one.'**
+  String get orderStale;
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'The order is no longer in a state that allows this. Open it again.'**
+  String get orderStateRefused;
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get orderStatusCancelled;
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed'**
+  String get orderStatusConfirmed;
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'Invoiced'**
+  String get orderStatusInvoiced;
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'The answer did not come back, so it is not known whether this was done. Open the order to see where it stands.'**
+  String get orderUnreached;
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'Wanted by {date}'**
+  String orderWantedBy(String date);
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'No orders yet. Take the first one from a billing customer.'**
+  String get ordersEmpty;
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'What your billing customers ordered, between the offer and the invoice. A confirmed order never changes; an amendment is another revision. An order is no invoice: nothing is owed until you invoice it.'**
+  String get ordersIntro;
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'New order'**
+  String get ordersNew;
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'Sales orders'**
+  String get ordersTitle;
+
   /// #4006 — the organisation page: organisationAdd.
   ///
   /// In en, this message translates to:

@@ -1,0 +1,192 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #4623 (SO1b) -- the parts of an order's page, on the quote page's anatomy:
+// who and how much with the state said once (the summary), what is ordered (the
+// lines) and the revisions. A confirmed revision is shown as it was frozen; a
+// draft shows no amount, they are worked out when it is confirmed.
+import 'package:flutter/material.dart';
+
+import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/theme/app_typography.dart';
+import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/kit/kit_card.dart';
+import '../../domain/customer_order.dart';
+import '../quotes/quote_text.dart';
+import 'order_text.dart';
+
+/// Who ordered, how much it comes to once confirmed, and where it stands: the
+/// state is said here and nowhere else on the page.
+class OrderSummaryCard extends StatelessWidget {
+  const OrderSummaryCard({super.key, required this.order, this.customer});
+
+  final CustomerOrder order;
+
+  /// The customer's name, once the customers are read.
+  final String? customer;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final quiet = TextStyle(color: theme.colorScheme.onSurfaceVariant);
+    final shown = order.shown;
+    return KitCard(
+      key: const ValueKey('order-summary'),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: AppSpacing.sm,
+        children: [
+          if (customer case final name?)
+            Text(name, key: const ValueKey('order-customer'), style: theme.textTheme.titleSmall),
+          Wrap(
+            spacing: AppSpacing.md,
+            runSpacing: AppSpacing.sm,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              if (shown?.totals case final totals?)
+                Text(
+                  quoteAmount(context, totals),
+                  key: const ValueKey('order-total'),
+                  style: theme.textTheme.headlineMedium?.emphasised.copyWith(
+                    fontFeatures: const [FontFeature.tabularFigures()],
+                  ),
+                ),
+              orderStatusChip(l10n, order, key: const ValueKey('order-status')),
+            ],
+          ),
+          if (shown != null) ...[
+            Text(l10n.orderOrderedOnLine(quoteDate(context, shown.orderedOn)), style: quiet),
+            if (shown.requestedOn case final day?)
+              Text(l10n.orderWantedBy(quoteDate(context, day)), key: const ValueKey('order-wanted-by'), style: quiet),
+            if (shown.buyerReference.isNotEmpty) Text(l10n.quoteReferenceLine(shown.buyerReference), style: quiet),
+          ],
+          if (order.status == OrderStatus.cancelled && order.cancelReason.isNotEmpty)
+            Text(
+              l10n.orderCancelledBecause(order.cancelReason),
+              key: const ValueKey('order-cancel-reason'),
+              style: quiet,
+            ),
+          if (order.status == OrderStatus.confirmed)
+            Text(l10n.orderNoInvoiceYet, key: const ValueKey('order-no-invoice-yet'), style: quiet),
+        ],
+      ),
+    );
+  }
+}
+
+/// What is ordered, line by line, and the notes for the customer.
+class OrderLinesCard extends StatelessWidget {
+  const OrderLinesCard({super.key, required this.shown});
+
+  final OrderRevision shown;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final quiet = TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant);
+    return KitCard(
+      key: const ValueKey('order-lines'),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: AppSpacing.sm,
+        children: [
+          KitLabel(l10n.standaloneInvoiceLines),
+          for (final (i, line) in shown.lines.indexed)
+            Column(
+              key: ValueKey('order-line-$i'),
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(line.description),
+                Text('${line.quantity} ${line.unitLabel} × ${line.unitPrice}', style: quiet),
+              ],
+            ),
+          if (shown.totals == null)
+            Text(l10n.orderAmountsOnConfirm, key: const ValueKey('order-amounts-on-confirm'), style: quiet),
+          if (shown.notes.isNotEmpty) ...[KitLabel(l10n.quoteFieldNotes), Text(shown.notes)],
+        ],
+      ),
+    );
+  }
+}
+
+/// The revisions of an order that has more than one: a confirmed one never
+/// changes, an amendment is another revision.
+class OrderRevisionsCard extends StatelessWidget {
+  const OrderRevisionsCard({super.key, required this.order});
+
+  final CustomerOrder order;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return KitCard(
+      key: const ValueKey('order-revisions'),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: AppSpacing.sm,
+        children: [
+          KitLabel(l10n.quoteRevisionsTitle),
+          for (final r in order.revisions)
+            Text(
+              l10n.quoteRevisionLine(
+                '${r.revision}',
+                r.confirmed ? l10n.orderStatusConfirmed : l10n.invoicingStatusDraft,
+              ),
+              key: ValueKey('order-revision-${r.revision}'),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Asks for the cancellation and its reason; the reason, or null when the
+/// issuer kept the order.
+Future<String?> askOrderCancel(BuildContext context) => showDialog<String>(
+  context: context,
+  builder: (context) => const _CancelDialog(),
+);
+
+class _CancelDialog extends StatefulWidget {
+  const _CancelDialog();
+
+  @override
+  State<_CancelDialog> createState() => _CancelDialogState();
+}
+
+class _CancelDialogState extends State<_CancelDialog> {
+  final _reason = TextEditingController();
+
+  @override
+  void dispose() {
+    _reason.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return AlertDialog(
+      title: Text(l10n.orderCancelAction),
+      content: AppTextField(
+        key: const ValueKey('order-cancel-reason-field'),
+        controller: _reason,
+        maxLength: 500,
+        label: l10n.orderCancelReason,
+      ),
+      actions: [
+        TextButton(
+          key: const ValueKey('order-cancel-keep'),
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(l10n.orderCancelKeep),
+        ),
+        FilledButton(
+          key: const ValueKey('order-cancel-confirm'),
+          onPressed: () => Navigator.of(context).pop(_reason.text.trim()),
+          child: Text(l10n.orderCancelAction),
+        ),
+      ],
+    );
+  }
+}

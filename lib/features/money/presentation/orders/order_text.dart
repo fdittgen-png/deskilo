@@ -1,0 +1,43 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #4623 (SO1b) -- the words of the order screens that more than one of them
+// says: a status and a server refusal. Dates, amounts and the customers' names
+// are said as the quotes say them (quote_text.dart).
+import 'package:flutter/material.dart';
+
+import '../../../../core/ui/kit/status_chip.dart';
+import '../../../../l10n/app_localizations.dart';
+import '../../application/receivables.dart' show InvoiceStatusKind;
+import '../../domain/customer_order.dart';
+import '../invoicing/invoicing_words.dart' show statusToneOf;
+
+String _statusLabel(AppLocalizations l10n, OrderStatus s) => switch (s) {
+  OrderStatus.draft => l10n.invoicingStatusDraft,
+  OrderStatus.confirmed => l10n.orderStatusConfirmed,
+  OrderStatus.invoiced => l10n.orderStatusInvoiced,
+  OrderStatus.cancelled => l10n.orderStatusCancelled,
+};
+
+/// The tone of an order's state: the invoice's tone for the same meaning, so
+/// one meaning has one colour on every money page — a draft and a cancelled
+/// order say nothing to act on, a confirmed one waits to be delivered and
+/// invoiced, an invoiced one is done.
+StatusTone _statusTone(OrderStatus s) => statusToneOf(switch (s) {
+  OrderStatus.draft => InvoiceStatusKind.draft,
+  OrderStatus.confirmed => InvoiceStatusKind.awaitingCustomer,
+  OrderStatus.invoiced => InvoiceStatusKind.paid,
+  OrderStatus.cancelled => InvoiceStatusKind.cancelled,
+});
+
+/// The state of [o] as the list and the order's own page say it.
+StatusChip orderStatusChip(AppLocalizations l10n, CustomerOrder o, {Key? key}) =>
+    StatusChip(key: key, label: _statusLabel(l10n, o.status), tone: _statusTone(o.status));
+
+/// What to say for a refusal of the server; nothing was written.
+String orderRefusalText(AppLocalizations l10n, OrderRefusal refusal) => switch (refusal.kind) {
+  OrderRefusalKind.stale => l10n.orderStale,
+  OrderRefusalKind.state => l10n.orderStateRefused,
+  OrderRefusalKind.incomplete => l10n.orderIncomplete(refusal.missing.isEmpty ? '-' : refusal.missing.join(', ')),
+  OrderRefusalKind.featureOff => l10n.orderFeatureOff,
+  OrderRefusalKind.notAllowed => l10n.orderNotAllowedAction,
+};

@@ -27408,6 +27408,110 @@ class AppLocalizationsFr extends AppLocalizations {
       'Deux espaces du même nom : un pour essayer, un qui est réel. Vous possédez les deux.';
 
   @override
+  String get orderAmountsOnConfirm =>
+      'Les montants sont calculés quand vous confirmez la commande, selon vos propres réglages fiscaux.';
+
+  @override
+  String get orderCancelAction => 'Annuler la commande';
+
+  @override
+  String get orderCancelKeep => 'Garder la commande';
+
+  @override
+  String get orderCancelReason => 'Pourquoi est-elle annulée ? (facultatif)';
+
+  @override
+  String orderCancelledBecause(String reason) {
+    return 'Annulée : $reason';
+  }
+
+  @override
+  String get orderConfirm => 'Confirmer la commande';
+
+  @override
+  String get orderDocName => 'Commande client';
+
+  @override
+  String get orderEditTitle => 'Modifier la commande';
+
+  @override
+  String get orderFeatureOff =>
+      'Les commandes clients sont désactivées dans cette entreprise.';
+
+  @override
+  String get orderFieldOrderedOn => 'Commandée le';
+
+  @override
+  String get orderFieldRequestedOn => 'Souhaitée pour le';
+
+  @override
+  String orderIncomplete(String missing) {
+    return 'La commande n\'est pas encore complète : $missing.';
+  }
+
+  @override
+  String get orderNoCustomers =>
+      'Ajoutez d\'abord un client facturé : une commande est prise auprès de l\'un d\'eux.';
+
+  @override
+  String get orderNoInvoiceYet =>
+      'Une commande confirmée n\'est pas une facture : rien n\'est dû ni comptabilisé avant sa facturation.';
+
+  @override
+  String get orderNotAllowedAction =>
+      'Vous ne pouvez pas faire cela avec les commandes de cette entreprise.';
+
+  @override
+  String orderOrderedOnLine(String date) {
+    return 'Commandée le $date';
+  }
+
+  @override
+  String orderPageTitle(String number) {
+    return 'Commande $number';
+  }
+
+  @override
+  String get orderStale =>
+      'Ce brouillon a changé depuis que vous l\'avez ouvert. Ouvrez-le à nouveau pour voir la version actuelle.';
+
+  @override
+  String get orderStateRefused =>
+      'La commande n\'est plus dans un état qui le permet. Ouvrez-la à nouveau.';
+
+  @override
+  String get orderStatusCancelled => 'Annulée';
+
+  @override
+  String get orderStatusConfirmed => 'Confirmée';
+
+  @override
+  String get orderStatusInvoiced => 'Facturée';
+
+  @override
+  String get orderUnreached =>
+      'La réponse n\'est pas revenue : on ne sait pas si c\'est fait. Ouvrez la commande pour voir où elle en est.';
+
+  @override
+  String orderWantedBy(String date) {
+    return 'Souhaitée pour le $date';
+  }
+
+  @override
+  String get ordersEmpty =>
+      'Aucune commande pour l\'instant. Prenez la première d\'un client facturé.';
+
+  @override
+  String get ordersIntro =>
+      'Ce que vos clients facturés ont commandé, entre l\'offre et la facture. Une commande confirmée ne change jamais ; une modification est une autre révision. Une commande n\'est pas une facture : rien n\'est dû avant que vous la facturiez.';
+
+  @override
+  String get ordersNew => 'Nouvelle commande';
+
+  @override
+  String get ordersTitle => 'Commandes clients';
+
+  @override
   String get organisationAdd => 'Ajouter une de mes entreprises';
 
   @override

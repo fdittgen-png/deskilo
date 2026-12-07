@@ -68,6 +68,15 @@ extension SalesEntries on DrawerEntries {
           () => go('/money/quotes'),
           route: '/money/quotes',
         ),
+      // #4623 — the sales orders: what a billing customer ordered, before the invoice.
+      if (own.contains(BusinessEntry.orders))
+        DrawerEntry(
+          'drawer-orders',
+          Icons.shopping_bag_outlined,
+          l10n.ordersTitle,
+          () => go('/money/orders'),
+          route: '/money/orders',
+        ),
       // #4178 — the services ordered, followed ordered, started, done.
       if (own.contains(BusinessEntry.engagements))
         DrawerEntry(
