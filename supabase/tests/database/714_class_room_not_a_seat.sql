@@ -1,10 +1,9 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- #4690 (1112): a class room is a whole office, table or level of its business, never a seat. A room given a seat is
--- refused (DKO01, saying so), whether new or moved; a table and a level are taken. The upgrade over rooms in the shape
--- before 1105 (a seat link of the room's own business, a link to a seat of another business, no link): 1105 makes the
--- linked one that seat, and 1112 makes it the table the seat stands at; the stray link and the unlinked room keep no
--- place; no room is left on a seat; every seat link is kept as typed. The blocks between the UPGRADE markers are the
--- migrations' own text, run in order (1105's shape and rule held as they were for its step only). Rolled back.
+-- refused (DKO01, saying so), whether new or moved; a table and a level are taken. The upgrade over rooms as 1105 left
+-- them (a seat of the room's own business, a seat of another business, a stray link, none): 1112 makes the first the
+-- table its seat stands at, and the others keep no place; no room is left on a seat; every seat link is kept as typed.
+-- The block between the UPGRADE markers is 1112's own text (707 replays 1105's). Rolled back.
 begin;
 select plan(10);
 
@@ -45,30 +44,21 @@ select lives_ok(format($$insert into public.session_rooms (workspace_id, name, c
 select lives_ok(format($$insert into public.session_rooms (workspace_id, name, capacity, place_kind, place_id)
                          values (%L, 'Floor', 40, 'level', %L)$$, pg_temp.u(101), pg_temp.u(301)), 'a room on a level is taken');
 
--- ── the upgrade over rooms in the shape before 1105 ──
-insert into public.session_rooms (id, workspace_id, name, capacity, seat_id) values
-  (pg_temp.u(601), pg_temp.u(101), 'Linked', 1, pg_temp.u(304)),
-  (pg_temp.u(603), pg_temp.u(101), 'Unlinked', 4, null);
--- a link to a seat of another business, as an older writer could leave it (the link's check off for this one row)
-alter table public.session_rooms disable trigger session_rooms_seat;
-insert into public.session_rooms (id, workspace_id, name, capacity, seat_id) values
-  (pg_temp.u(602), pg_temp.u(101), 'Stray link', 1, pg_temp.u(314));
-alter table public.session_rooms enable trigger session_rooms_seat;
-
--- 1105's step, under 1105's shape and without the rule that refuses a seat since 1112
+-- ── the upgrade over rooms as 1105 left them ──
+-- under 1105's shape and without the rule that refuses a seat: a room that is a seat of its business (with its old
+-- seat link), one that is a seat of another business, as an older writer could leave it, a link with no place, none
 alter table public.session_rooms drop constraint session_rooms_place_shape;
 alter table public.session_rooms add constraint session_rooms_place_shape
   check ((place_kind is null) = (place_id is null) and (place_kind is null or place_kind in ('seat', 'desk', 'office', 'level')));
 alter table public.session_rooms disable trigger session_rooms_place;
--- BEGIN UPGRADE 1105_session_room_is_a_place.sql
-update public.session_rooms r
-   set place_kind = 'seat', place_id = r.seat_id
- where r.seat_id is not null and r.place_id is null
-   and exists (select 1 from public.seats s where s.id = r.seat_id and s.workspace_id = r.workspace_id);
--- END UPGRADE
+alter table public.session_rooms disable trigger session_rooms_seat;
+insert into public.session_rooms (id, workspace_id, name, capacity, seat_id, place_kind, place_id) values
+  (pg_temp.u(601), pg_temp.u(101), 'Linked', 1, pg_temp.u(304), 'seat', pg_temp.u(304)),
+  (pg_temp.u(602), pg_temp.u(101), 'Stray link', 1, pg_temp.u(314), null, null),
+  (pg_temp.u(603), pg_temp.u(101), 'Unlinked', 4, null, null, null),
+  (pg_temp.u(604), pg_temp.u(101), 'Stray seat', 1, null, 'seat', pg_temp.u(314));
+alter table public.session_rooms enable trigger session_rooms_seat;
 alter table public.session_rooms enable trigger session_rooms_place;
-select is((select (place_kind, place_id)::text from public.session_rooms where id = pg_temp.u(601)),
-          '(seat,' || pg_temp.u(304) || ')', '1105 made the linked room its seat');
 
 -- BEGIN UPGRADE 1112_class_room_not_a_seat.sql
 alter table public.session_rooms disable trigger session_rooms_place;
@@ -88,6 +78,8 @@ alter table public.session_rooms add constraint session_rooms_place_shape
 
 select is((select (place_kind, place_id)::text from public.session_rooms where id = pg_temp.u(601)),
           '(desk,' || pg_temp.u(303) || ')', '1112 makes it the table its seat stands at');
+select is((select place_id from public.session_rooms where id = pg_temp.u(604)), null::uuid,
+          'a room that is a seat of another business keeps no place');
 select is((select place_id from public.session_rooms where id = pg_temp.u(602)), null::uuid,
           'a link to a seat of another business gives no place');
 select is((select place_id from public.session_rooms where id = pg_temp.u(603)), null::uuid,
