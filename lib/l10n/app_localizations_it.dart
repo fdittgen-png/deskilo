@@ -26593,6 +26593,16 @@ class AppLocalizationsIt extends AppLocalizations {
       'Ciò che si offre ai clienti: ogni servizio, la sua durata e il suo prezzo.';
 
   @override
+  String get notFoundBody =>
+      'Non c\'è nessuna pagina a questo indirizzo. Il link potrebbe essere scritto male, oppure la pagina è stata spostata.';
+
+  @override
+  String get notFoundHome => 'Vai all\'inizio';
+
+  @override
+  String get notFoundTitle => 'Pagina non trovata';
+
+  @override
   String get noteRefAlert => 'Avviso';
 
   @override
