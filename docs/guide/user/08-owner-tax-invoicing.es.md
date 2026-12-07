@@ -596,8 +596,8 @@ Un tipo cambia a partir de una fecha determinada. Las operaciones antiguas conse
 
 1. Abra [IVA](app:/vat) y asegúrese de que el tipo está guardado.
 2. Pulse el botón **Cambio por ley** del tipo.
-3. Escriba **Nuevo tipo %** y la **Fecha de efecto (AAAA-MM-DD)**.
-4. Pulse **Guardar** en el cuadro de diálogo y después **Guardar** en la pantalla.
+3. Escriba **Nuevo tipo %** y la **Fecha de efecto**, como escribe las fechas o elegida en el calendario. Un día que no sea posterior al inicio del tipo actual se indica bajo el campo; no se pierde nada de lo escrito.
+4. Pulse **Guardar** en el panel (una hoja en el teléfono) y después **Guardar** en la pantalla.
 
 **Conviene saber**
 

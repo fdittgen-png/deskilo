@@ -12,7 +12,6 @@
   "vatRateRemoveTooltip": "Quitar",
   "vatSaved": "Tipos de IVA guardados.",
   "vatNeedsDefault": "Marque exactamente un tipo como predeterminado.",
-  "vatRateIncomplete": "Cada tipo necesita un nombre y un porcentaje entre 0 y 99,99.",
   "vatRatesTile": "Tipos de IVA",
   "vatAccountField": "Cuenta de IVA",
   "vatAccountHint": "Cuenta donde la exportación contable registra el IVA recaudado. Vacío = 445710.",
