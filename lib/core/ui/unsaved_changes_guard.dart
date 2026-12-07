@@ -44,7 +44,7 @@ abstract final class LeaveGuards {
   static Future<bool> mayLeave() {
     final asking = _asking;
     if (asking != null) return asking;
-    final dirty = _onScreen.where((g) => g.mounted && !g._released && g.widget.isDirty()).firstOrNull;
+    final dirty = _onScreen.where((g) => g.mounted && g._active && !g._released && g.widget.isDirty()).firstOrNull;
     if (dirty == null) return SynchronousFuture(true);
     return _asking = confirmDiscardChanges(dirty.context).whenComplete(() => _asking = null);
   }
@@ -53,6 +53,22 @@ abstract final class LeaveGuards {
 class _UnsavedChangesGuardState extends State<UnsavedChangesGuard> {
   /// Set once the person chose to drop the changes: the leaving that follows asks nothing more.
   bool _released = false;
+
+  /// False while the page is moved in the tree (a window resized from wide to narrow): the router may then process the
+  /// same address again, which is no leaving and asks nothing.
+  bool _active = true;
+
+  @override
+  void deactivate() {
+    _active = false;
+    super.deactivate();
+  }
+
+  @override
+  void activate() {
+    super.activate();
+    _active = true;
+  }
 
   @override
   void initState() {
