@@ -152,6 +152,12 @@ SessionHoldings demoSessionHoldings(DateTime today) {
   );
 }
 
+/// The room a Demo class is held in and the teacher who gives it.
+typedef _Where = ({String room, String practitionerId});
+
+const _Where _lumiere = (room: 'Studio Lumière', practitionerId: 'demo-practitioner-ines');
+const _Where _cabine = (room: 'Cabine 2', practitionerId: 'demo-practitioner-tom');
+
 /// Hours before a class its booking is cancelled in time (the default of `sessions.cancel_deadline_hours`).
 const _cancelHours = 12;
 
@@ -165,19 +171,24 @@ class DemoSessionBooking implements SessionBookingPort {
         'yoga-$d',
         'Yoga flow',
         date.add(const Duration(hours: 9)),
-        12,
-        taken: 4 + d % 5,
+        (capacity: 12, taken: 4 + d % 5, waiting: 0),
+        at: _lumiere,
       );
       _session(
         'pilates-$d',
         'Pilates',
         date.add(const Duration(hours: 18)),
-        6,
-        taken: 6,
-        waiting: d % 3,
+        (capacity: 6, taken: 6, waiting: d % 3),
+        at: _cabine,
       );
       if (d.isEven) {
-        _session('barre-$d', 'Barre', date.add(const Duration(hours: 12, minutes: 30)), 8, taken: 2);
+        _session(
+          'barre-$d',
+          'Barre',
+          date.add(const Duration(hours: 12, minutes: 30)),
+          (capacity: 8, taken: 2, waiting: 0),
+          at: _lumiere,
+        );
       }
     }
   }
@@ -193,9 +204,8 @@ class DemoSessionBooking implements SessionBookingPort {
     String id,
     String name,
     DateTime start,
-    int capacity, {
-    int taken = 0,
-    int waiting = 0,
+    ({int capacity, int taken, int waiting}) seats, {
+    _Where at = (room: '', practitionerId: ''),
   }) {
     _put(
       BookableSession(
@@ -203,9 +213,11 @@ class DemoSessionBooking implements SessionBookingPort {
         serviceName: name,
         startsAt: start,
         endsAt: start.add(const Duration(hours: 1)),
-        capacity: capacity,
-        taken: taken,
-        waiting: waiting,
+        capacity: seats.capacity,
+        taken: seats.taken,
+        waiting: seats.waiting,
+        roomName: at.room,
+        practitionerId: at.practitionerId,
       ),
     );
   }
@@ -279,6 +291,13 @@ class DemoSessionBooking implements SessionBookingPort {
     ]..sort((a, b) => a.startsAt.compareTo(b.startsAt)))
       if (!s.startsAt.isBefore(from) && s.startsAt.isBefore(to)) s,
   ];
+
+  /// #4689 -- as `session_teachers_v1`: the reference business's practitioners who agreed to be shown, and not retired.
+  @override
+  Future<Map<String, String>> teachers(String workspaceId) async => {
+    for (final p in demoSessionPractitioners[workspaceId] ?? const <SessionPractitioner>[])
+      if (p.publicConsent && !p.retired) p.id: p.displayName,
+  };
 
   @override
   Future<List<MySessionBooking>> bookingsOf(

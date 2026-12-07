@@ -117,7 +117,7 @@ class _TillKeysOrLayoutState extends ConsumerState<TillKeysOrLayout> {
     }
     final shown = tillLayoutShown(hold, read.value, saleOpen: _saleOpen);
     final laid = _laidOf(shown.layout);
-    _announce(laid == null ? const {} : _keysOnEveryPage(laid.layout, MediaQuery.sizeOf(context)));
+    _announce(laid == null ? const {} : _shownOnEveryPage(laid.layout, MediaQuery.sizeOf(context)));
     return _framed(
       laid ?? generated,
       scanInside: laid != null && _hasScanCell(laid.layout),
@@ -147,16 +147,19 @@ class _TillKeysOrLayoutState extends ConsumerState<TillKeysOrLayout> {
     );
   }
 
-  /// Tells the basket which function keys the layout shows (none for the generated keys), after this frame.
-  void _announce(Set<TillFunction> keys) {
-    final laid = ref.read(tillLaidKeysProvider);
-    if (setEquals(laid.value, keys)) return;
-    WidgetsBinding.instance.addPostFrameCallback((_) => laid.value = keys);
+  /// Tells the basket what the layout shows (nothing for the generated keys), after this frame.
+  void _announce(Set<Enum> shown) {
+    final laid = ref.read(tillLaidOutProvider);
+    if (setEquals(laid.value, shown)) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) => laid.value = shown);
   }
 
-  /// The function keys each page of [layout] shows on a window of [window].
-  static Set<TillFunction> _keysOnEveryPage(TillLayout layout, Size window) => layout.pages
-      .map((p) => {for (final c in tillWindowGrid(p.grids, width: window.width, height: window.height).cells) ?c.function})
+  /// The function keys and the tools each page of [layout] shows on a window of [window].
+  static Set<Enum> _shownOnEveryPage(TillLayout layout, Size window) => layout.pages
+      .map((p) => <Enum>{
+            for (final c in tillWindowGrid(p.grids, width: window.width, height: window.height).cells)
+              if (c.kind != TillWidgetKind.functionKey) c.kind else ?c.function,
+          })
       .reduce((a, b) => a.intersection(b));
 
   static bool _hasScanCell(TillLayout layout) =>

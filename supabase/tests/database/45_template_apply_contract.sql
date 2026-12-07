@@ -79,11 +79,11 @@ select public.apply_workspace_template(current_setting('deskilo.ct.dst')::uuid,
 reset role;
 -- ------------------------------------------------------------ the source
 -- Configuration worth publishing, and next to it everything that must never
--- travel. Every private value carries the marker K1338X.
+-- travel. Every private value carries the marker K1338X, but the IBAN, which must be a valid one since #4647: it is checked by its value.
 update public.workspaces
    set booking_rules = booking_rules || '{"granularity":"half_day"}',
        vat_id = 'FRK1338X', legal_id = 'K1338X-SIREN',
-       payment_instructions = '{"iban":"FR76K1338X"}'
+       payment_instructions = '{"iban":"FR7630006000011234567890189"}'
  where id = current_setting('deskilo.ct.src')::uuid;
 delete from public.fee_bands where workspace_id = current_setting('deskilo.ct.src')::uuid;
 insert into public.fee_bands (workspace_id, from_pct, to_pct, fee_cents, overage_fee_cents)
@@ -110,7 +110,7 @@ select current_setting('deskilo.ct.src')::uuid, m.id, 'K1338X-badge'
 -- ------------------------------------------------------------ the target
 -- A space that already runs, with configuration no template names.
 update public.workspaces
-   set vat_id = 'FR11TARGET', payment_instructions = '{"iban":"FR76TARGET"}'
+   set vat_id = 'FR11TARGET', payment_instructions = '{"iban":"DE89370400440532013000"}'
  where id = current_setting('deskilo.ct.dst')::uuid;
 insert into public.services (workspace_id, name, price_cents, active)
 values (current_setting('deskilo.ct.dst')::uuid, 'Target only service', 300, true);
@@ -268,7 +268,7 @@ select is(
   (select array[vat_id, payment_instructions->>'iban',
                 (select title from public.workspace_documents d where d.workspace_id = w.id)]
      from public.workspaces w where w.id = current_setting('deskilo.ct.dst')::uuid),
-  array['FR11TARGET', 'FR76TARGET', 'Target handbook'],
+  array['FR11TARGET', 'DE89370400440532013000', 'Target handbook'],
   'the target''s own VAT id, bank details and document link are untouched');
 
 -- ================================================================ provenance

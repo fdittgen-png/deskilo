@@ -152,7 +152,7 @@ select throws_ok(format($$ update public.workspaces set feature_flags = '{}'::js
 select throws_ok(format($$ update public.workspaces set role_permissions = '{}'::jsonb where id = %L $$, pg_temp.ws()),
   '42501', null, 'nor the matrix that gave them the permission');
 select pg_temp.act_as('admin');
-select lives_ok(format($$ update public.workspaces set payment_instructions = '{"iban": "FR76"}'::jsonb where id = %L $$, pg_temp.ws()),
+select lives_ok(format($$ update public.workspaces set payment_instructions = '{"iban": "FR7630006000011234567890189"}'::jsonb where id = %L $$, pg_temp.ws()),
   'the Administrator holding manageIntegrations changes the payment instructions');
 reset role;
 select is((select address from public.workspaces where id = pg_temp.ws()), 'Rue du Bureau 1',

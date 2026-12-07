@@ -387,5 +387,21 @@
   "sessionPlannerCopied": "{count, plural, one{{count} lezione copiata nella bozza} other{{count} lezioni copiate nella bozza}}",
   "sessionPlannerNothingToCopy": "La settimana scorsa non ha lezioni che il suo orario non riporti già.",
   "sessionPlannerChangeCopied": "Copiata: {service}, {date} {time}",
-  "sessionPlannerDayEmpty": "Nessuna lezione in questo giorno."
+  "sessionPlannerDayEmpty": "Nessuna lezione in questo giorno.",
+  "sessionBookingColumnDay": "Giorno",
+  "@sessionBookingColumnDay": {
+    "description": "#4689 the classes table at the desk: the column of the day"
+  },
+  "sessionBookingColumnTime": "Ora",
+  "@sessionBookingColumnTime": {
+    "description": "#4689 the classes table at the desk: the column of the start and end time"
+  },
+  "sessionBookingColumnClass": "Corso",
+  "@sessionBookingColumnClass": {
+    "description": "#4689 the classes table at the desk: the column of the class"
+  },
+  "sessionBookingColumnPlaces": "Posti",
+  "@sessionBookingColumnPlaces": {
+    "description": "#4689 the classes table at the desk: the column of the places left or where the person stands"
+  }
 }
