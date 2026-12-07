@@ -9,6 +9,7 @@ import 'package:deskilo/app/router.dart';
 import 'package:deskilo/core/demo/demo_link.dart';
 import 'package:deskilo/core/demo/demo_persona.dart';
 import 'package:deskilo/core/demo/seed/demo_newcomers_seed.dart';
+import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -151,5 +152,25 @@ void main() {
       reason: 'its number',
     );
     expect(find.text('Issued · the customer sees it in their account'), findsOneWidget);
+  });
+
+  testWidgets("walk 3: Bruno's held room request is decided, and he is told", (tester) async {
+    final (journey, container) = await _open(tester, persona: DemoPersona.admin, to: '/calendar');
+    expect(_path(container), '/calendar');
+    const request = 'demo-room-request-event';
+    await tester.tap(find.byKey(const ValueKey('calendar-alerts-count')));
+    await _settle(tester);
+    final accept = find.byKey(const ValueKey('pending-decisions-section-event-accept-$request'));
+    expect(accept, findsOneWidget, reason: "Bruno's request waits for a decision");
+    await Scrollable.ensureVisible(tester.element(accept), alignment: 0.5);
+    await _settle(tester);
+    await tester.tap(accept);
+    await _settle(tester);
+
+    final events = journey.fixture.events;
+    final decided = events.events.singleWhere((e) => e.id == request);
+    expect(decided.status, EventStatus.confirmed, reason: 'the decision is taken');
+    expect(decided.subjectMemberId, 'member-2', reason: "Bruno's own request: he reads its answer in his events");
+    expect(accept, findsNothing, reason: 'it leaves the decisions waiting');
   });
 }
