@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- #4648 (1105): a country row names the phone wallets its payers use, and only wallets the payment instructions have a
+-- #4648 (1106): a country row names the phone wallets its payers use, and only wallets the payment instructions have a
 -- field for; the countries where Wero or Lydia are in use name them, every other names none.
 begin;
 select plan(8);
