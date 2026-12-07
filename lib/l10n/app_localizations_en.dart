@@ -35182,6 +35182,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionBookingCancelledLate => 'Cancelled late.';
 
   @override
+  String get sessionBookingColumnClass => 'Class';
+
+  @override
+  String get sessionBookingColumnDay => 'Day';
+
+  @override
+  String get sessionBookingColumnPlaces => 'Places';
+
+  @override
+  String get sessionBookingColumnTime => 'Time';
+
+  @override
   String get sessionBookingFailed => 'That did not work. Try again.';
 
   @override
