@@ -40274,6 +40274,18 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Kurse jeder Woche, aus dem Wochenplan wiederholt.';
 
   @override
+  String get setupStepHintSharedRoles =>
+      'Ein Mitglied, das auch unterrichtet oder liefert, ist mit seinem Kursleiter- oder Lieferantenprofil verknüpft, und ein um eine Verknüpfung gebetenes Unternehmen hat geantwortet.';
+
+  @override
+  String get setupStepHintSharedRoom =>
+      'Ein Kursraum, der ein Büro, ein Tisch oder eine Etage des Grundrisses ist: seine Kurse und die Buchungen dort überschneiden sich nie.';
+
+  @override
+  String get setupStepHintSpaceRental =>
+      'Der Mietpreis eines Büros oder einer Etage, pro halben oder ganzen Tag.';
+
+  @override
   String get setupStepHintVat =>
       'Die Sätze, die Sie berechnen, und Ihre Voranmeldungen.';
 
@@ -40399,6 +40411,17 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get setupStepTitleSessionTimetable => 'Wochenplan';
+
+  @override
+  String get setupStepTitleSharedRoles =>
+      'Mitglieder, die unterrichten oder liefern';
+
+  @override
+  String get setupStepTitleSharedRoom =>
+      'Ein mit dem Coworking geteilter Kursraum';
+
+  @override
+  String get setupStepTitleSpaceRental => 'Vermietete Räume';
 
   @override
   String get setupStepTitleVat => 'Umsatzsteuer';

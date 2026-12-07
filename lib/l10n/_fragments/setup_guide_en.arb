@@ -468,5 +468,29 @@
   "setupStepHintSessionRules": "How far ahead a session opens, when booking closes and how late a cancellation is free.",
   "@setupStepHintSessionRules": {
     "description": "#3641 setupStepHint: the label for case 'session_rules'."
+  },
+  "setupStepTitleSharedRoles": "Members who teach or supply",
+  "setupStepHintSharedRoles": "A member who also teaches or supplies is linked to their teacher or supplier record, and a business asked for a link has answered.",
+  "@setupStepTitleSharedRoles": {
+    "description": "#4690 setupStepTitle: the label for case 'shared_roles'."
+  },
+  "@setupStepHintSharedRoles": {
+    "description": "#4690 setupStepHint: the label for case 'shared_roles'."
+  },
+  "setupStepTitleSharedRoom": "A class room shared with coworking",
+  "setupStepHintSharedRoom": "A class room that is an office, a table or a level of the floor plan: its classes and the bookings there never overlap.",
+  "@setupStepTitleSharedRoom": {
+    "description": "#4690 setupStepTitle: the label for case 'shared_room'."
+  },
+  "@setupStepHintSharedRoom": {
+    "description": "#4690 setupStepHint: the label for case 'shared_room'."
+  },
+  "setupStepTitleSpaceRental": "Spaces rented out",
+  "setupStepHintSpaceRental": "The price of renting an office or a level, by the half day or the day.",
+  "@setupStepTitleSpaceRental": {
+    "description": "#4690 setupStepTitle: the label for case 'space_rental'."
+  },
+  "@setupStepHintSpaceRental": {
+    "description": "#4690 setupStepHint: the label for case 'space_rental'."
   }
 }

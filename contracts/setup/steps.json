@@ -186,6 +186,48 @@
     "secret": false
   },
   {
+    "id": "shared_roles",
+    "group": "run",
+    "milestone": "bookable",
+    "route": "/sessions/practitioners",
+    "evidence": "shared_roles",
+    "feature": "sessions",
+    "required": false,
+    "depends_on": [
+      "session_practitioners"
+    ],
+    "actor": "owner",
+    "estimate_minutes": 3,
+    "secret": false
+  },
+  {
+    "id": "shared_room",
+    "group": "run",
+    "milestone": "bookable",
+    "route": "/sessions/rooms",
+    "evidence": "shared_room",
+    "feature": "sessions",
+    "also_needs": "placeBooking",
+    "required": false,
+    "depends_on": [],
+    "actor": "owner",
+    "estimate_minutes": 3,
+    "secret": false
+  },
+  {
+    "id": "space_rental",
+    "group": "run",
+    "milestone": "money",
+    "route": "/money/space-rental",
+    "evidence": "space_rental",
+    "feature": "spaceRental",
+    "required": false,
+    "depends_on": [],
+    "actor": "owner",
+    "estimate_minutes": 5,
+    "secret": false
+  },
+  {
     "id": "payment_methods",
     "group": "run",
     "milestone": "money",
