@@ -29,6 +29,11 @@ import 'lint_sources.dart';
 /// `function` re-created after being patched, each verified by hand.
 /// Recorded as `function@recreating-migration`.
 const _reviewed = {
+  // #4690 step 5: 1110 restates enforce_one_place from the LIVE dev body (pg_get_functiondef at schema 1108), carried
+  // verbatim with every earlier patch, adding `not new.rented` and `not r.rented`: a booking of a place rented to a
+  // billing customer neither meets the member's one-place rule nor counts against it. Probed on dev with 710 (red
+  // first), 707, 240, 111, 114, 118, 119, 122, 143 and the schema-wide set, rolled back.
+  'enforce_one_place@1110',
   // #3855/#4690 1107 restates event_type_view_permissions and event_type_waits_for_decision from the LIVE dev bodies
   // (pg_get_functiondef at schema 1105, the snapshots): carried verbatim with every earlier type, adding
   // supplier_party_link (managePurchases) and member_roles_left (manageMembers), neither waiting for a decision; and
