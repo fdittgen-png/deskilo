@@ -358,6 +358,7 @@
   },
   "sessionPlannerTitle": "Pianificazione settimanale",
   "sessionPlannerOnline": "A distanza",
+  "sessionPlannerRoomBooked": "Sala prenotata",
   "sessionPlannerEmpty": "Non ci sono ancora sale o professionisti da pianificare.",
   "sessionPlannerCancelled": "Annullata",
   "calendarBoardPlaces": "Posti",

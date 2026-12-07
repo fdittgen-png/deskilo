@@ -57297,6 +57297,12 @@ abstract class AppLocalizations {
   /// **'Remove this change'**
   String get sessionPlannerRemoveChange;
 
+  /// #4690: in the class planner, a span in which the room's place is booked on the floor plan (coworking, rental); who booked is not shown
+  ///
+  /// In en, this message translates to:
+  /// **'Room booked'**
+  String get sessionPlannerRoomBooked;
+
   /// #3636 the week planner at the desk: its draft and its publication
   ///
   /// In en, this message translates to:

@@ -21483,6 +21483,7 @@
   "sessionPlannerPublishLost": "Non è arrivata alcuna risposta. Pubblichi di nuovo: nulla viene applicato due volte.",
   "sessionPlannerPublished": "{count, plural, one{{count} modifica pubblicata} other{{count} modifiche pubblicate}}",
   "sessionPlannerRemoveChange": "Togli questa modifica",
+  "sessionPlannerRoomBooked": "Sala prenotata",
   "sessionPlannerSessionTitle": "{service} il {date}",
   "sessionPlannerTitle": "Pianificazione settimanale",
   "sessionPractitionerAdd": "Aggiungi un professionista",

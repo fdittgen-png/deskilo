@@ -35961,6 +35961,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionPlannerRemoveChange => 'Remove this change';
 
   @override
+  String get sessionPlannerRoomBooked => 'Room booked';
+
+  @override
   String sessionPlannerSessionTitle(String service, String date) {
     return '$service on $date';
   }

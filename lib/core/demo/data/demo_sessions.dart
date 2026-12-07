@@ -61,6 +61,8 @@ List<Override> demoSessionOverrides(
       entries: demoSessionTimetable(money(ref).clock()),
     ),
   ),
+  // #4690 1b -- no class room is placed on the Demo's plan yet (step 6): no room is booked
+  roomBookedSpansProvider.overrideWith((ref, week) async => const []),
   // #3636 -- the planner's week: the sessions the Demo's timetable makes, named by the money fake's services
   sessionPlanReaderProvider.overrideWith(
     (ref) => TimetableSessionPlan(

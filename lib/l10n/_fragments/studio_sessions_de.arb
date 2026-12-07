@@ -358,6 +358,7 @@
   },
   "sessionPlannerTitle": "Wochenplanung",
   "sessionPlannerOnline": "Online-Kurse",
+  "sessionPlannerRoomBooked": "Raum gebucht",
   "sessionPlannerEmpty": "Noch keine Räume oder Fachkräfte zum Planen.",
   "sessionPlannerCancelled": "Abgesagt",
   "calendarBoardPlaces": "Plätze",

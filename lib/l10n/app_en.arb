@@ -46902,6 +46902,10 @@
   "@sessionPlannerRemoveChange": {
     "description": "#3636 the week planner at the desk: its draft and its publication"
   },
+  "sessionPlannerRoomBooked": "Room booked",
+  "@sessionPlannerRoomBooked": {
+    "description": "#4690: in the class planner, a span in which the room's place is booked on the floor plan (coworking, rental); who booked is not shown"
+  },
   "sessionPlannerSessionTitle": "{service} on {date}",
   "@sessionPlannerSessionTitle": {
     "description": "#3636 the week planner at the desk: its draft and its publication",
