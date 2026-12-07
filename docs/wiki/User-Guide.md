@@ -3126,7 +3126,7 @@ A payment-term profile says when an invoice or a bill falls due: the days after 
 - A bill proposes its due date from its supplier's profile, else from the supplier's days.
 - The default profile is never retired: make another one the default first. A profile is never deleted.
 - The texts the business already printed as its payment conditions are kept in a built-in profile, **The business's terms**, which is the default where the reminder settings state their days.
-- A quote keeps the profile it was sent with; an amendment starts from it, and the invoice made from the accepted quote is issued under it. The issued invoice prints that profile's conditions, not the customer's.
+- A quote keeps the profile it was sent with; an amendment starts from it, and the invoice made from the accepted quote is issued under it. The issued invoice prints that profile's conditions, not the customer's, and so does the quote itself.
 
 <!-- anchor: user.money.supplier.contacts -->
 ### Supplier contacts and terms

@@ -6,6 +6,7 @@
 // goods deliveries on, the Demo's invoice takes nothing out at its issue, and a credit gives back no more than was
 // delivered ([demoDeliveringCommands]).
 import 'package:deskilo/features/money/providers/goods_delivery_providers.dart';
+import 'package:deskilo/features/money/providers/payment_term_profile_providers.dart' show paymentTermProfileRepositoryProvider;
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 import 'package:flutter_riverpod/flutter_riverpod.dart' show Ref;
@@ -14,6 +15,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../../codes/dk_code.dart';
 import '../demo_money.dart';
+import 'demo_frozen_terms.dart' show DemoNamedTerms;
 
 class DemoGoodsDelivery implements GoodsDeliveryPort {
   DemoGoodsDelivery(this._money, this._goods, this._now);
@@ -110,10 +112,12 @@ DemoGoodsDelivery demoGoodsDeliveryOf(DemoMoney money, DemoInvoiceGoods? Functio
 DemoStandaloneInvoiceCommands demoDeliveringCommands(
   DemoMoney money,
   DemoInvoiceGoods goods,
-  bool Function() onDelivery,
-) => money.standaloneInvoiceCommands
+  bool Function() onDelivery, [
+  DemoNamedTerms? namedTerms,
+]) => money.standaloneInvoiceCommands
   ..goods = goods
   ..goodsOnDelivery = onDelivery
+  ..namedTerms = namedTerms
   ..deliveredOf = demoGoodsDeliveryOf(money, () => goods, money.clock).deliveredOf;
 
 /// The deliveries port of the open business: its money and the goods ledger it sells from.
@@ -122,3 +126,20 @@ Override demoGoodsDeliveryPort(DemoMoney Function(Ref ref) money, DemoInvoiceGoo
       final (m, g) = (money(ref), goods(ref));
       return demoGoodsDeliveryOf(m, () => g, m.clock);
     });
+
+/// #4715 -- the numbers of a payment-term profile the open business keeps, as an invoice's legal snapshot freezes them.
+DemoNamedTerms demoNamedTerms(Ref ref) => (workspaceId, profileId) async {
+  final profiles = await ref.read(paymentTermProfileRepositoryProvider).profiles(workspaceId);
+  final p = profiles.where((p) => p.id == profileId).firstOrNull;
+  return p == null
+      ? null
+      : {
+          'code': p.code,
+          'due_days': p.dueDays,
+          'end_of_month': p.endOfMonth,
+          'discount_percent': p.discountPercent,
+          'discount_days': p.discountDays,
+          'late_penalty_rate': p.latePenaltyRate,
+          'recovery_indemnity_minor': p.recoveryIndemnityMinor,
+        };
+};

@@ -712,7 +712,7 @@ Un profilo di pagamento dice quando scade una fattura o una fattura del fornitor
 - Una fattura del fornitore propone la sua scadenza secondo il profilo del fornitore, altrimenti secondo i giorni del fornitore.
 - Il profilo predefinito non si ritira mai: renda prima predefinito un altro. Un profilo non si elimina mai.
 - I testi che l’azienda stampava già come condizioni di pagamento restano in un profilo integrato, **Le condizioni dell'azienda**, che è il predefinito dove le impostazioni dei solleciti indicano i loro giorni.
-- Un preventivo conserva il profilo con cui è stato inviato; una modifica parte da esso, e la fattura del preventivo accettato è emessa con esso. La fattura emessa stampa le condizioni di quel profilo, non quelle del cliente.
+- Un preventivo conserva il profilo con cui è stato inviato; una modifica parte da esso, e la fattura del preventivo accettato è emessa con esso. La fattura emessa stampa le condizioni di quel profilo, non quelle del cliente, e così il preventivo stesso.
 
 <!-- anchor: user.money.supplier.contacts -->
 ### Contatti e condizioni dei fornitori

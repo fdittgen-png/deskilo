@@ -1,0 +1,49 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #4715 -- what the server freezes on an invoice whose draft names a payment-term profile (invoice_legal_snapshot, 1114): the
+// business's legal facts and the named profile's numbers. The Demo's invoice then prints the named terms, as a real one does;
+// a draft that names none freezes nothing here, and prints the customer's terms as before.
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+
+import '../workspace_repository.dart';
+
+/// The numbers of the payment-term profile [profileId] of [workspaceId], as the snapshot's `terms` hold them; null when the
+/// business keeps no such profile.
+typedef DemoNamedTerms = Future<Map<String, Object?>?> Function(String workspaceId, String profileId);
+
+/// The legal snapshot of an invoice [workspaceId] issues from a draft naming [profileId], or null when it names none.
+Future<Map<String, Object?>?> demoFrozenTerms(
+  FakeWorkspaceRepository? business,
+  String workspaceId,
+  String? profileId,
+  DemoNamedTerms? namedTerms,
+) async {
+  if (profileId == null || namedTerms == null) return null;
+  final workspace = business?.workspaces.where((w) => w.id == workspaceId).firstOrNull;
+  final terms = await namedTerms(workspaceId, profileId);
+  if (workspace == null || terms == null) return null;
+  final legal = InvoiceLegal.fromJson(workspace.invoiceLegal);
+  final country = workspace.countryCode.trim().toUpperCase();
+  final clauses = <String, Object?>{
+    if (legal.paymentTerms.trim().isNotEmpty) PaymentTerms.keyPaymentTerms: legal.paymentTerms,
+    if (legal.latePenalty.trim().isNotEmpty) PaymentTerms.keyLatePenalty: legal.latePenalty,
+    if (legal.recoveryIndemnity.trim().isNotEmpty) PaymentTerms.keyRecoveryIndemnity: legal.recoveryIndemnity,
+    if (legal.escompte.trim().isNotEmpty) PaymentTerms.keyEscompte: legal.escompte,
+  };
+  return {
+    'schema': 1,
+    'seller_kind': legal.sellerKind,
+    'seller_country': country,
+    'buyer_country': country,
+    'buyer_capacity': 'consumer',
+    'capacity_source': 'none',
+    'terms_source': 'workspace',
+    'clauses': clauses,
+    'legal_form': legal.legalForm,
+    'registration': legal.registration,
+    'insurance': legal.insurance,
+    'special_mentions': legal.specialMentions,
+    'vat_exigibility': country == 'FR' ? 'payment' : 'invoice',
+    'terms': {...terms, 'currency': workspace.currencyCode},
+  };
+}

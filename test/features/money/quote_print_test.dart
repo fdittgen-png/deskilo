@@ -13,11 +13,13 @@ import 'package:deskilo/core/time/calendar_days.dart';
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/domain/customer_quote.dart';
+import 'package:deskilo/features/money/domain/payment_term_profile.dart';
 import 'package:deskilo/features/money/domain/quote_report.dart';
 import 'package:deskilo/features/money/domain/standalone_invoice.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_quote_screen.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/customer_quote_providers.dart';
+import 'package:deskilo/features/money/providers/payment_term_profile_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
@@ -64,6 +66,7 @@ Future<void> _settle(WidgetTester tester) async {
 Future<({List<({List<int> bytes, String name})> shared, String quoteId})> _open(
   WidgetTester tester, {
   bool sent = true,
+  String? namedTerms,
 }) async {
   tester.view.physicalSize = const Size(900, 1600);
   tester.view.devicePixelRatio = 1;
@@ -85,7 +88,10 @@ Future<({List<({List<int> bytes, String name})> shared, String quoteId})> _open(
     null,
     router: router,
     overrides: [
+      // #4715 -- the business keeps the starter profiles: Net 30 (its default) and 45 days end of month
+      paymentTermProfilesOnProvider.overrideWithValue(true),
       ...standardTestOverrides(
+        paymentTermProfiles: _StarterProfiles(),
         fileSharer:
             ({
               required bytes,
@@ -114,7 +120,12 @@ Future<({List<({List<int> bytes, String name})> shared, String quoteId})> _open(
   final today = DateTime(read.year, read.month, read.day);
   clockNow = today;
   customers.seed(workspaceId, _lumi);
-  if (sent) {
+  if (namedTerms != null) {
+    // the draft names its terms, then is sent, as the issuer does
+    quotes.seedDraft(workspaceId, subjectId: 'c-1', lines: const [_consulting], issuedOn: today,
+        validUntil: addCalendarDays(today, 30), termsProfileId: '$workspaceId-$namedTerms');
+    await quotes.send(workspaceId, 'quote-1', revision: 1, version: 1);
+  } else if (sent) {
     quotes.seedSent(
       workspaceId,
       subjectId: 'c-1',
@@ -190,6 +201,26 @@ void main() {
     expect(opened.shared, hasLength(1));
     expect(opened.shared.single.name, 'quote-QUO-0001.pdf');
     expect(String.fromCharCodes(opened.shared.single.bytes.take(5)), '%PDF-');
+  });
+
+  Future<String> quickView(WidgetTester tester) async {
+    await tester.tap(find.byKey(const ValueKey('quote-print')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('quote-print-quick')));
+    await tester.pumpAndSettle();
+    return _previewText(tester);
+  }
+
+  testWidgets('#4715 a quote prints the payment terms its revision names', (tester) async {
+    await _open(tester, namedTerms: 'terms-45eom');
+    final text = await quickView(tester);
+    expect(text, contains('45 days after the invoice date, end of month'));
+    expect(text, isNot(contains('30 days')), reason: 'not the business\'s default');
+  });
+
+  testWidgets("#4715 a quote that names no terms prints the customer's: the business's default here", (tester) async {
+    await _open(tester);
+    expect(await quickView(tester), contains('30 days after the invoice date'));
   });
 
   testWidgets('a draft has no document to share', (tester) async {
@@ -292,5 +323,25 @@ void main() {
       ]);
       expect((data['lines']! as List).length, 3);
     });
+
+    test('#4715 the payment clauses given are printed under their keys; none given prints none', () {
+      final quote = quoteOf();
+      QuoteCustomer customer() => (name: 'Atelier Lumi', address: 'Pezenas');
+      final named = quoteReportData(quote, quote.current!, customer: customer(), format: formats(), issuedBy: 'Seller',
+          paymentClauses: const {'payment_terms': 'Due in 45 days.', 'escompte': '2 % within 10 days.'});
+      final none = quoteReportData(quote, quote.current!, customer: customer(), format: formats(), issuedBy: 'Seller');
+
+      expect(named['payment_terms'], 'Due in 45 days.');
+      expect(named['escompte'], '2 % within 10 days.');
+      expect(named['late_penalty'], '', reason: 'a clause the terms do not state prints nothing');
+      expect([for (final k in quotePaymentClauseKeys) none[k]], everyElement(''));
+    });
   });
+}
+
+/// The Demo's starter profiles, kept by whichever business the test opens.
+class _StarterProfiles extends InMemoryPaymentTermProfiles {
+  @override
+  Future<List<PaymentTermProfile>> profiles(String workspaceId) =>
+      InMemoryPaymentTermProfiles.starter(workspaceId).profiles(workspaceId);
 }

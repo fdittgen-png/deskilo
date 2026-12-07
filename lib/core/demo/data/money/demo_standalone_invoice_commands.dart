@@ -10,6 +10,7 @@ import '../../demo_workspace_context.dart' show demoTaxReference;
 import '../demo_money.dart';
 import '../workspace_repository.dart';
 import 'demo_document_language.dart';
+import 'demo_frozen_terms.dart';
 
 /// #4165 -- the standalone invoice commands in the demo, answered from one
 /// space's in-memory money store as the server answers them (0820): exact
@@ -45,6 +46,7 @@ class DemoStandaloneInvoiceCommands implements StandaloneInvoiceCommands {
 
   /// #4566 -- the business that issues: what a document's frozen language is read from (null: none is frozen).
   FakeWorkspaceRepository? business;
+  DemoNamedTerms? namedTerms; // #4715: the profiles a draft names, frozen on its invoice (demoFrozenTerms)
 
   /// The language and format locale 0753 freezes on a document [workspaceId] issues to [memberId] now.
   ({String language, String formatLocale})? _frozenLocale(String workspaceId, String memberId) => switch (business) {
@@ -294,6 +296,7 @@ class DemoStandaloneInvoiceCommands implements StandaloneInvoiceCommands {
         vatTotals: _vatTotalsOf(invoiceLines),
         dueOn: d.draft.dueOn,
         maturityBasis: 'document_term',
+        legalSnapshot: await demoFrozenTerms(business, workspaceId, d.draft.terms?.profileId, namedTerms),
         documentLanguage: locale?.language,
         formatLocale: locale?.formatLocale,
       ),

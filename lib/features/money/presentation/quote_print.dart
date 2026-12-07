@@ -11,14 +11,18 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/jurisdiction/installed_postal_layouts.dart';
 import '../../../core/ui/print_or_retry.dart';
+import '../../workspace/providers/workspace_providers.dart' show currentWorkspaceProvider;
 import '../domain/billing_customer.dart';
 import '../domain/customer_quote.dart';
 import '../domain/quote_report.dart';
+import '../domain/report_data.dart' show legalMentionData;
 import '../providers/billing_customer_providers.dart';
+import 'invoice_actions.dart' show requireWorkspaceTaxReference;
 import 'invoice_documents.dart';
 import 'report_actions.dart';
 import 'report_facts_of.dart';
 import 'report_layout_actions.dart';
+import 'report_strings_l10n.dart' show reportStringsOf;
 
 /// The revision a quote document prints: the offer the customer holds.
 QuoteRevision? quoteDocumentRevision(CustomerQuote quote) =>
@@ -71,9 +75,17 @@ class QuotePrint {
     final customer = _customerBlock(
       customers.where((c) => c.subjectId == quote.subjectId).firstOrNull,
     );
+    // #4715 -- the clauses of the terms the revision names, else the customer's, as an invoice words them
+    final mentions = legalMentionData(
+      reportStringsOf(l10n, formatLocale: locale.formatLocale),
+      ref.read(currentWorkspaceProvider).value,
+      reference: requireWorkspaceTaxReference(ref),
+      memberTerms: memberTermsFor(ref, quote.subjectId, profileId: revision.paymentTermProfileId),
+    );
     final data = quoteReportData(
       quote,
       revision,
+      paymentClauses: {for (final key in quotePaymentClauseKeys) key: mentions[key]},
       customer: customer,
       format: quoteFormatsFor(
         language: locale.language,
