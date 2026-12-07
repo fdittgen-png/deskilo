@@ -27837,6 +27837,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Indication de référence de paiement';
 
   @override
+  String get paymentInstructionsSaved =>
+      'Instructions de paiement enregistrées.';
+
+  @override
   String get paymentInstructionsTitle => 'Instructions de paiement';
 
   @override

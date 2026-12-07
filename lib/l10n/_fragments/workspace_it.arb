@@ -493,5 +493,9 @@
   "paymentPaypalHelper": "Il suo link paypal.me o il suo nome PayPal, senza spazi.",
   "paymentWiseHelper": "Il suo @Wisetag o un link wise.com/pay.",
   "paymentWeroHelper": "Il numero di telefono collegato al suo Wero.",
-  "paymentLydiaHelper": "Il numero di telefono o il nome utente del suo account Lydia."
+  "paymentLydiaHelper": "Il numero di telefono o il nome utente del suo account Lydia.",
+  "paymentInstructionsSaved": "Istruzioni di pagamento salvate.",
+  "@paymentInstructionsSaved": {
+    "description": "#4646 the payment instructions page: its Save done; the confirmation names what was saved"
+  }
 }

@@ -27752,6 +27752,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get paymentInstructionsReferenceLabel => 'Indicazione della causale';
 
   @override
+  String get paymentInstructionsSaved => 'Istruzioni di pagamento salvate.';
+
+  @override
   String get paymentInstructionsTitle => 'Istruzioni di pagamento';
 
   @override

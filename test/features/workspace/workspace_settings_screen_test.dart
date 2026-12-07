@@ -314,6 +314,7 @@ void main() {
     await _frames(tester);
 
     expect(workspace.lastPaymentInstructions?.iban, 'DE89 3704 0044 0532 0130 00');
+    expect(find.text('Payment instructions saved.'), findsOneWidget, reason: '#4646 the confirmation names what was saved');
   });
 
   testWidgets('#4647 an IBAN the server refuses (its country\'s length) shows its problem under the field, '

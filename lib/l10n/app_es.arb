@@ -15879,6 +15879,10 @@
   "paymentInstructionsPaypalLabel": "Enlace o usuario de PayPal.me",
   "paymentInstructionsReferenceExample": "Por ejemplo: su número de factura y su nombre",
   "paymentInstructionsReferenceLabel": "Indicación de referencia del pago",
+  "paymentInstructionsSaved": "Instrucciones de pago guardadas.",
+  "@paymentInstructionsSaved": {
+    "description": "#4646 the payment instructions page: its Save done; the confirmation names what was saved"
+  },
   "paymentInstructionsTitle": "Instrucciones de pago",
   "paymentInstructionsValueCopied": "Copiado al portapapeles.",
   "paymentInstructionsWeroLabel": "Número de teléfono de Wero",

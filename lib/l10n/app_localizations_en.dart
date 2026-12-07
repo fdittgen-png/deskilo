@@ -27519,6 +27519,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get paymentInstructionsReferenceLabel => 'Payment reference hint';
 
   @override
+  String get paymentInstructionsSaved => 'Payment instructions saved.';
+
+  @override
   String get paymentInstructionsTitle => 'Payment instructions';
 
   @override
