@@ -14,6 +14,7 @@
 --     the customer's: the printed clauses state it. Its due date stays the one confirmed on the draft.
 --   * The invoice drafted from an accepted quote takes the profile of the accepted revision.
 
+-- audience: all row readers (who reads a quote or an invoice draft reads the terms it names)
 alter table public.customer_quote_revisions
   add column payment_term_profile_id uuid references public.payment_term_profiles (id) on delete restrict;
 alter table public.standalone_invoice_drafts

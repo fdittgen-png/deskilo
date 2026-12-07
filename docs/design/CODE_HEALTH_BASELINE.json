@@ -16,6 +16,8 @@
       "lib/core/demo/data/demo_till_drawer.dart": 547,
 
       "lib/core/demo/demo_space_routing.dart": 525,
+      "lib/core/demo/data/fake_customer_quotes.dart": 506,
+      "lib/features/money/domain/customer_quote.dart": 509,
 
       "lib/core/demo/data/messenger_repository.dart": 590,
 
