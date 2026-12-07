@@ -2,11 +2,13 @@
 //
 // #4608 -- a window made narrow and wide again (a phone turned, a desk window dragged) keeps what was typed on the pages
 // that changed their frame: a VAT rate's name keeps its text, and a switch its state, from 1440 to 390 and back (the supplier form's is in
-// test/features/money/supplier_form_resize_test.dart).
+// test/features/money/supplier_form_resize_test.dart). The stock reorder page, which the desk walk does not open, is
+// walked with Tab here.
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'desk_walk_kit.dart';
+import 'experience_guards.dart' show keyboardProblems;
 
 Finder _key(String k) => find.byKey(ValueKey(k));
 
@@ -52,5 +54,11 @@ void main() {
     await _resize(tester, const Size(1440, 900));
     expect(at().value, isTrue);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('stock reorder at 1440: Tab reaches every control once, nothing is out of the keyboard\'s reach',
+      (tester) async {
+    await openWalkPage(tester, '/stock/reorder', const Size(1440, 900));
+    expect(await keyboardProblems(tester), isEmpty);
   });
 }
