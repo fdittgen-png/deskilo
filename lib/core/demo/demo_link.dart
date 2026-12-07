@@ -55,6 +55,7 @@ const demoLinkRoutes = {
   '/sessions/rooms',
   '/sessions/timetable',
   '/sessions/products',
+  '/money/space-rental', // #4690 — the rental prices the space_rental step opens
 };
 
 /// A screen the demo may start on: one of [demoLinkRoutes], or a setup

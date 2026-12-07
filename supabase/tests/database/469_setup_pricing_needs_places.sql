@@ -45,8 +45,9 @@ reset role;
 
 select is((select s ->> 'also_needs' from jsonb_array_elements(public.setup_step_catalogue()) s where s ->> 'id' = 'pricing'),
   'placeBooking', 'the catalogue names the places as the second feature of the pricing step');
-select is((select count(*)::int from jsonb_array_elements(public.setup_step_catalogue()) s where s ? 'also_needs'),
-  1, 'and of no other step');
+select is((select string_agg(s ->> 'id', ',' order by s ->> 'id') from jsonb_array_elements(public.setup_step_catalogue()) s
+            where s ? 'also_needs'),
+  'pricing,shared_room', 'and of the shared class room (#4690: the room is a place), no other step');
 select is((select (length(pg_get_functiondef(p.oid)) - length(replace(pg_get_functiondef(p.oid), 'also_needs', ''))) / length('also_needs')
              from pg_proc p where p.proname = 'workspace_setup_status' and p.pronamespace = 'public'::regnamespace),
   2, 'the status function reads the second feature once, in its two places');
