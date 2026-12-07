@@ -13,7 +13,8 @@ begin
   end if;
   return coalesce((
     select jsonb_agg(public.party_link_answer(l, false) - 'replayed'
-                     || jsonb_build_object('business', case when l.state = 'confirmed' then w.name end)
+                     || jsonb_build_object('business', case when l.state = 'confirmed' then w.name end,
+                                           'hours_shared', l.hours_shared_at is not null)
                      order by l.requested_at desc, l.id)
       from public.party_links l join public.workspaces w on w.id = l.target_workspace_id
      where l.workspace_id = p_workspace_id and l.subject_kind = p_kind), '[]'::jsonb);

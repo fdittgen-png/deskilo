@@ -9,9 +9,11 @@ import '../../../core/time/clock.dart';
 import '../../workspace/providers/operation_context_providers.dart' show selectedWorkspaceClientProvider;
 import '../application/session_resource_commands.dart';
 import '../application/session_timetable_commands.dart';
+import '../data/supabase_room_booked_spans.dart';
 import '../data/supabase_session_booking.dart' show SupabaseSessionPlan;
 import '../data/supabase_session_resources.dart';
 import '../data/supabase_session_timetable.dart';
+import '../domain/room_booked_span.dart';
 import '../domain/session_plan.dart';
 import '../domain/session_resources.dart';
 import '../domain/session_timetable.dart';
@@ -89,3 +91,16 @@ final sessionPlanWeekProvider = FutureProvider.autoDispose
     .family<List<PlannedSession>, ({String workspaceId, DateTime from, DateTime to})>(
   (ref, key) => ref.watch(sessionPlanReaderProvider).sessions(key.workspaceId, from: key.from, to: key.to),
 );
+
+/// #4690 1b -- where the planner reads when the placed rooms are booked (the Demo overrides the week's read).
+final _roomBookedSpansReaderProvider = Provider<RoomBookedSpansReader>(
+  (ref) => SupabaseRoomBookedSpans(ref.watch(selectedWorkspaceClientProvider)),
+);
+
+/// The booked spans of the placed rooms in a planner's week: one read per week. Only whoever manages the services
+/// may read them (DKN01 otherwise): the planner then shows none, and does not ask again.
+final roomBookedSpansProvider = FutureProvider.autoDispose
+    .family<List<RoomBookedSpan>, ({String workspaceId, DateTime from, DateTime to})>(
+      (ref, key) => ref.watch(_roomBookedSpansReaderProvider).spans(key.workspaceId, from: key.from, to: key.to),
+      retry: (_, _) => null,
+    );

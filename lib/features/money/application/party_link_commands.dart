@@ -5,6 +5,7 @@
 // rest (1108). The refusals are those of the billing customers' links.
 import '../../../core/data/app_failure_from.dart';
 import '../../../core/failure/app_failure.dart';
+import '../../../core/trace/trace_logger.dart';
 import '../domain/party_link.dart';
 
 class PartyLinkCommands {
@@ -41,4 +42,27 @@ class PartyLinkCommands {
   /// Either side ends a link.
   Future<CommandOutcome<void>> revoke(String linkId) =>
       runCommand(() => _repository.revoke(linkId), what: 'party link not ended');
+
+  /// #4690 step 4 -- the host shares (or withdraws) a teacher's classes held with the teacher's business.
+  Future<CommandOutcome<void>> shareHours(String linkId, {required bool share}) =>
+      runCommand(() => _repository.shareHours(linkId, share: share), what: 'teacher hours not shared');
+}
+
+/// #4690 step 4 -- the classes held for [hostWorkspaceId] shared with [workspaceId]; null when the host shares none
+/// (the server's refusal of a host that shares nothing). Any other failure is the read's own and goes on.
+Future<List<TeacherHours>?> sharedHoursOrNone(
+  PartyLinkRepository repository,
+  (String workspaceId, String hostWorkspaceId, DateTime from, DateTime to) key,
+) async {
+  try {
+    return await repository.hoursOf(key.$1, key.$2, key.$3, key.$4);
+  } catch (error, st) {
+    if (appFailureFrom(error) case final Refusal r
+        when billingPartyLinkRefusalKindOf(r) == BillingPartyLinkRefusalKind.unknown) {
+      TraceLogger.instance.log(TraceLevel.debug, 'money', 'party link hours: the host shares none',
+          error: error, stackTrace: st);
+      return null;
+    }
+    Error.throwWithStackTrace(error, st);
+  }
 }

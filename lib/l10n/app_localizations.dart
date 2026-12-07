@@ -26660,6 +26660,24 @@ abstract class AppLocalizations {
   /// **'Voided'**
   String get handoffVoided;
 
+  /// Shown when no class was held in the month chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'No class held in this month.'**
+  String get heldClassesNone;
+
+  /// Heading, on a billing customer's record, of the classes the customer's teachers held for it, shared by the customer.
+  ///
+  /// In en, this message translates to:
+  /// **'Classes held for this customer'**
+  String get heldClassesTitle;
+
+  /// The hours of the classes held in the month: {hours} whole hours, {minutes} the minutes left.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours, plural, one{{hours} hour} other{{hours} hours}} {minutes, plural, one{{minutes} minute} other{{minutes} minutes}} in all'**
+  String heldClassesTotal(int hours, int minutes);
+
   /// Shown as a tooltip in help screen (help).
   ///
   /// In en, this message translates to:
@@ -43629,6 +43647,12 @@ abstract class AppLocalizations {
   /// **'A teacher who runs their own business on DesKilo: type the link code that business gave you, and its administrator confirms. The link says who the teacher is; it reads nothing and grants nothing.'**
   String get partyLinkIntroTeacher;
 
+  /// On a teacher's link, the host's switch that lets the teacher's own business read the classes held; {business} is that business's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Share the classes held and their hours with {business}'**
+  String partyLinkShareHours(String business);
+
   /// Heading of the card on a teacher's or supplier's record that links it to the DesKilo business it is.
   ///
   /// In en, this message translates to:
@@ -57386,6 +57410,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Remove this change'**
   String get sessionPlannerRemoveChange;
+
+  /// #4690: in the class planner, a span in which the room's place is booked on the floor plan (coworking, rental); who booked is not shown
+  ///
+  /// In en, this message translates to:
+  /// **'Room booked'**
+  String get sessionPlannerRoomBooked;
 
   /// #3636 the week planner at the desk: its draft and its publication
   ///
