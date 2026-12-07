@@ -1,0 +1,19 @@
+{
+  "featureSpaceRentalTitle": "Affitto di spazi",
+  "featureSpaceRentalDesc": "Affitti un ufficio o un piano della sua attività a un cliente di fatturazione a ore, mezze giornate o giornate. La prenotazione occupa lo spazio e il suo prezzo, secondo le tariffe d’affitto dello spazio, è addebitato al cliente.",
+  "spaceRentalFeesTitle": "Tariffe d’affitto",
+  "masterDataSpaceRentalDesc": "Quanto costa affittare ogni ufficio o piano a ore, mezza giornata o giornata.",
+  "spaceRentalPerHalfDay": "Per mezza giornata",
+  "spaceRentalFeesSaved": "Tariffe d’affitto salvate.",
+  "spaceRentalFeesNone": "Ancora nessuna tariffa d’affitto: ne fissi almeno una per affittare questo spazio.",
+  "spaceRentalRentOut": "Affitta",
+  "spaceRentalTaskTitle": "Affittare {place}",
+  "spaceRentalDone": "Affittato a {customer}; il prezzo è addebitato sul suo conto.",
+  "spaceRentalNoFee": "Questo spazio non ha una tariffa d’affitto per questa durata. Fissi prima le sue tariffe.",
+  "spaceRentalCustomerGone": "Questo cliente è archiviato o non è più un cliente di fatturazione.",
+  "spaceRentalPricesHint": "Addebitato al totale più basso di queste tariffe per il tempo scelto.",
+  "spaceRentalTaken": "Questo spazio è già prenotato per parte di questo tempo.",
+  "spaceRentalPrices": "Addebitato al totale più basso di queste tariffe per il tempo scelto: {prices}",
+  "spaceRentalOff": "L’affitto di spazi è disattivato in questa attività.",
+  "spaceRentalBadPlace": "Scelga un ufficio o un piano di questa attività e una fine dopo l’inizio."
+}

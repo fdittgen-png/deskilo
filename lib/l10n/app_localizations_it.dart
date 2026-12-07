@@ -14682,6 +14682,13 @@ class AppLocalizationsIt extends AppLocalizations {
       'Schede QR stampabili per postazione, tavolo, ufficio e piano — da scansionare per prenotare o fare check-in.';
 
   @override
+  String get featureSpaceRentalDesc =>
+      'Affitti un ufficio o un piano della sua attività a un cliente di fatturazione a ore, mezze giornate o giornate. La prenotazione occupa lo spazio e il suo prezzo, secondo le tariffe d’affitto dello spazio, è addebitato al cliente.';
+
+  @override
+  String get featureSpaceRentalTitle => 'Affitto di spazi';
+
+  @override
   String get featureStandaloneInvoicingDesc =>
       'Fatturare oggi a un cliente indicato una prestazione svolta o un risultato concordato, con righe dettagliate e date esplicite, senza prenotazione, abbonamento o mese alle spalle. Il server calcola ogni importo; Lei conferma un’anteprima ed emette la fattura. Disattivato: le fatture restano emesse per membro e per mese.';
 
@@ -23384,6 +23391,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get masterDataSitesDesc => 'Gli indirizzi e i piani di ciascuno';
+
+  @override
+  String get masterDataSpaceRentalDesc =>
+      'Quanto costa affittare ogni ufficio o piano a ore, mezza giornata o giornata.';
 
   @override
   String get masterDataSupplierContactRolesDesc =>
@@ -40511,6 +40522,61 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get spaceRatingClear => 'Nessuna valutazione';
+
+  @override
+  String get spaceRentalBadPlace =>
+      'Scelga un ufficio o un piano di questa attività e una fine dopo l’inizio.';
+
+  @override
+  String get spaceRentalCustomerGone =>
+      'Questo cliente è archiviato o non è più un cliente di fatturazione.';
+
+  @override
+  String spaceRentalDone(String customer) {
+    return 'Affittato a $customer; il prezzo è addebitato sul suo conto.';
+  }
+
+  @override
+  String get spaceRentalFeesNone =>
+      'Ancora nessuna tariffa d’affitto: ne fissi almeno una per affittare questo spazio.';
+
+  @override
+  String get spaceRentalFeesSaved => 'Tariffe d’affitto salvate.';
+
+  @override
+  String get spaceRentalFeesTitle => 'Tariffe d’affitto';
+
+  @override
+  String get spaceRentalNoFee =>
+      'Questo spazio non ha una tariffa d’affitto per questa durata. Fissi prima le sue tariffe.';
+
+  @override
+  String get spaceRentalOff =>
+      'L’affitto di spazi è disattivato in questa attività.';
+
+  @override
+  String get spaceRentalPerHalfDay => 'Per mezza giornata';
+
+  @override
+  String spaceRentalPrices(String prices) {
+    return 'Addebitato al totale più basso di queste tariffe per il tempo scelto: $prices';
+  }
+
+  @override
+  String get spaceRentalPricesHint =>
+      'Addebitato al totale più basso di queste tariffe per il tempo scelto.';
+
+  @override
+  String get spaceRentalRentOut => 'Affitta';
+
+  @override
+  String get spaceRentalTaken =>
+      'Questo spazio è già prenotato per parte di questo tempo.';
+
+  @override
+  String spaceRentalTaskTitle(String place) {
+    return 'Affittare $place';
+  }
 
   @override
   String get spaceRunByAssociation => 'Gestito da un\'associazione';

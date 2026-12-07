@@ -51,26 +51,36 @@ const _card = PartyLinkCard(workspaceId: 'ws-1', kind: PartyLinkKind.teacher, su
 
 Finder _key(String k) => find.byKey(ValueKey(k));
 
+Future<void> _open(WidgetTester tester) async {
+  await tester.tap(_key('party-link-open'));
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 400));
+}
+
 void main() {
   testWidgets('the host asks with the code; the link waits and the business is told', (tester) async {
     final r = _repos();
     final made = await _codes.makeCode('ws-ines', 'req-code');
     await _pump(tester, r.links, _card);
     final l10n = lookupAppLocalizations(const Locale('en'));
-    expect(find.text(l10n.partyLinkIntroTeacher), findsOneWidget);
+    expect(find.text(l10n.billingCustomerLinkNone), findsOneWidget, reason: 'the record says it in one line');
+    await _open(tester);
+    expect(find.text(l10n.partyLinkIntroTeacher), findsOneWidget, reason: 'the task explains it');
 
     await tester.enterText(_key('party-link-code'), made.text!.toLowerCase());
     await tester.tap(_key('party-link-ask'));
     await tester.pump();
-    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
 
-    expect(find.text(l10n.businessLinkStateRequested), findsOneWidget);
+    expect(tester.widget<Text>(_key('party-link-state')).data, l10n.businessLinkStateRequested,
+        reason: 'the record says the link waits');
     expect(r.told, ['ws-ines:party-link-1']);
   });
 
   testWidgets('a code that cannot be one is refused before anything is sent', (tester) async {
     final r = _repos();
     await _pump(tester, r.links, _card);
+    await _open(tester);
     await tester.enterText(_key('party-link-code'), 'not a code');
     await tester.tap(_key('party-link-ask'));
     await tester.pump();
@@ -89,6 +99,7 @@ void main() {
     final l10n = lookupAppLocalizations(const Locale('en'));
     expect(find.text(l10n.billingCustomerLinkedTo('Inès Yoga')), findsOneWidget);
 
+    await _open(tester);
     await tester.tap(_key('party-link-end'));
     await tester.pump();
     expect(find.text(l10n.partyLinkEndAsk('Inès Morel')), findsOneWidget);

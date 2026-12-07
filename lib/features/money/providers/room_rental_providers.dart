@@ -3,10 +3,14 @@
 // #2568 — the rooms the space rents.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+
 import '../application/room_rental_commands.dart';
 import '../data/supabase_room_rental_repository.dart';
 import '../domain/room_rental.dart';
 import 'credit_providers.dart';
+
+// #4690 -- the rooms rented in and the places rented out are read together by the Demo's overrides.
+export 'space_rental_providers.dart' show spaceRentalRepositoryProvider;
 
 final roomRentalRepositoryProvider = Provider<RoomRentalRepository>(
   (ref) => SupabaseRoomRentalRepository(ref.watch(moneyClientProvider)),

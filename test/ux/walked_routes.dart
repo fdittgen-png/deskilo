@@ -173,6 +173,8 @@ const List<DeskWalkPage> deskWalkPages = [
   ('/money/accounting/exports', PageKind.records, 'money', 'accounting-exports'),
   // #4645 — the chart of accounts, a page of its own.
   ('/money/accounting/chart', PageKind.records, 'money', 'book-chart'),
+  // #4690 — the places' rental prices.
+  ('/money/space-rental', PageKind.records, 'money', 'space-rental'),
   // #3627 — the payments received at the desk.
   ('/money/payments', PageKind.records, 'money', 'payments'),
   // #3627 — my money at the desk: the month a dashboard, the faces tables.

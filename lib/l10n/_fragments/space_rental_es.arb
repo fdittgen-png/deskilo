@@ -1,0 +1,19 @@
+{
+  "featureSpaceRentalTitle": "Alquiler de espacios",
+  "featureSpaceRentalDesc": "Alquile una oficina o una planta de su empresa a un cliente de facturación por horas, medias jornadas o días. La reserva ocupa el espacio y su precio, según las tarifas de alquiler del espacio, se cobra al cliente.",
+  "spaceRentalFeesTitle": "Tarifas de alquiler",
+  "masterDataSpaceRentalDesc": "Lo que cuesta alquilar cada oficina o planta por hora, media jornada o día.",
+  "spaceRentalPerHalfDay": "Por media jornada",
+  "spaceRentalFeesSaved": "Tarifas de alquiler guardadas.",
+  "spaceRentalFeesNone": "Aún no hay tarifa de alquiler: fije al menos una para alquilar este espacio.",
+  "spaceRentalRentOut": "Alquilar",
+  "spaceRentalTaskTitle": "Alquilar {place}",
+  "spaceRentalDone": "Alquilado a {customer}; el precio se carga en su cuenta.",
+  "spaceRentalNoFee": "Este espacio no tiene tarifa de alquiler para esta duración. Fije primero sus tarifas.",
+  "spaceRentalCustomerGone": "Este cliente está archivado o ya no es un cliente de facturación.",
+  "spaceRentalPricesHint": "Se cobra el total más bajo de estas tarifas para el tiempo elegido.",
+  "spaceRentalTaken": "Este espacio ya está reservado durante parte de este tiempo.",
+  "spaceRentalPrices": "Se cobra el total más bajo de estas tarifas para el tiempo elegido: {prices}",
+  "spaceRentalOff": "El alquiler de espacios está desactivado en esta empresa.",
+  "spaceRentalBadPlace": "Elija una oficina o una planta de esta empresa y un final posterior al inicio."
+}
