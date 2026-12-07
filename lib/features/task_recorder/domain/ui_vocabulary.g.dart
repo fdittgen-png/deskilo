@@ -1321,6 +1321,7 @@ const Set<String> uiKeys = {
   'demo-supplier-energy',
   'demo-supplier-immo',
   'demo-supplier-landlord',
+  'demo-supplier-mats',
   'demo-supplier-telecom',
   'demo-synthetic',
   'demo-tag-1',

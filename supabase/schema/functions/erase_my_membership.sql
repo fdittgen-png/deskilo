@@ -49,6 +49,7 @@ begin
      set state = 'cancelled', reason = 'the membership was erased'
    where member_id = v_me.id and state in ('pending', 'scheduled');
   perform set_config('deskilo.term_change_applying', 'on', true);
+  perform set_config('deskilo.member_erasure', 'on', true);
   update public.members set status = 'exited', is_admin = false
    where id = v_me.id;
   perform set_config('deskilo.term_change_applying', '', true);
