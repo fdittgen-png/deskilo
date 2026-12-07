@@ -133,16 +133,23 @@ abstract final class TimetableEditor {
     );
   }
 
-  /// The sheet of a new entry ([held] null) or of [held].
+  /// The sheet of a new entry ([held] null) or of [held]. #4709 -- a new entry asked from a day of the week board
+  /// starts on that day and hour ([at]).
   static Future<void> open(
     BuildContext context,
     WidgetRef ref,
     String workspaceId,
-    TimetableEntry? held,
-  ) async {
+    TimetableEntry? held, {
+    ({int weekday, int startMinute})? at,
+  }) async {
     final l10n = context.l10n;
     final today = ref.read(businessDayProvider);
     final draft = TimetableSheetDraft.of(held, today);
+    if (held == null && at != null) {
+      draft
+        ..weekday = at.weekday
+        ..startMinute = at.startMinute;
+    }
     final fields = FormControllers({
       'entryDuration': held == null ? '' : '${held.durationMinutes}',
       'entryCapacity': held == null ? '' : '${held.capacity}',

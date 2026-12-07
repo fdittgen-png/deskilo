@@ -1,0 +1,262 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #4709 -- the timetable at the desk: the week as a board, a column per day in the reader's week order. Each class is a
+// card -- its time span, the class, who gives it and where, its places -- that opens its sheet; each day ends with Add,
+// which opens the sheet on that day after its last class. From [kTimetableBoardFullWidth] the seven days share the room;
+// below it the board scrolls sideways with columns of [_columnWidth]. The retired classes follow the board.
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../core/i18n/format_controller.dart';
+import '../../../core/i18n/week_start.dart';
+import '../../../core/l10n/context_l10n.dart';
+import '../../../core/theme/app_spacing.dart';
+import '../../../core/ui/form_kit.dart';
+import '../domain/session_timetable.dart';
+import 'session_timetable_editor.dart';
+
+/// The room from which the seven days share the width rather than scroll.
+const double kTimetableBoardFullWidth = 960;
+
+/// A day's column where the board scrolls sideways.
+const double _columnWidth = 168;
+
+/// The hour a new class of an empty day starts at.
+const int _firstClassMinute = 9 * 60;
+
+/// The names the board shows: the classes, the teachers and the rooms, by id.
+typedef TimetableNames = ({Map<String, String> services, Map<String, String> practitioners, Map<String, String> rooms});
+
+class SessionTimetableBoard extends ConsumerWidget {
+  const SessionTimetableBoard({
+    super.key,
+    required this.workspaceId,
+    required this.entries,
+    required this.names,
+  });
+
+  final String workspaceId;
+  final List<TimetableEntry> entries;
+  final TimetableNames names;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final format = appFormatOf(context);
+    final first = weekStartOf(format);
+    final headers = weekdayHeaders(format);
+    final active = [for (final e in entries) if (!e.retired) e]
+      ..sort((a, b) => a.startMinute.compareTo(b.startMinute));
+    final retired = [for (final e in entries) if (e.retired) e];
+    final days = [
+      for (var i = 0; i < 7; i++)
+        (weekday: (first - 1 + i) % 7 + 1, name: headers[i].full),
+    ];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final full = constraints.maxWidth >= kTimetableBoardFullWidth;
+            final columns = [
+              for (final (i, day) in days.indexed) ...[
+                if (i > 0) const SizedBox(width: AppSpacing.sm),
+                _sized(
+                  full,
+                  _DayColumn(
+                    workspaceId: workspaceId,
+                    weekday: day.weekday,
+                    name: day.name,
+                    entries: [for (final e in active) if (e.weekday == day.weekday) e],
+                    names: names,
+                  ),
+                ),
+              ],
+            ];
+            final row = Row(crossAxisAlignment: CrossAxisAlignment.start, children: columns);
+            return full
+                ? row
+                : Scrollbar(
+                    child: SingleChildScrollView(
+                      key: const ValueKey('session-timetable-board-scroll'),
+                      scrollDirection: Axis.horizontal,
+                      padding: const EdgeInsets.only(bottom: AppSpacing.md),
+                      child: row,
+                    ),
+                  );
+          },
+        ),
+        if (retired.isNotEmpty) ...[
+          const FormGap.large(),
+          Text(context.l10n.sessionRetiredSection, style: Theme.of(context).textTheme.titleSmall),
+          const FormGap.small(),
+          Wrap(
+            spacing: AppSpacing.sm,
+            runSpacing: AppSpacing.sm,
+            children: [
+              for (final e in retired)
+                SizedBox(
+                  width: _columnWidth * 1.5,
+                  child: TimetableClassCard(workspaceId: workspaceId, entry: e, names: names, showDay: true),
+                ),
+            ],
+          ),
+        ],
+      ],
+    );
+  }
+
+  static Widget _sized(bool full, Widget column) =>
+      full ? Expanded(child: column) : SizedBox(width: _columnWidth, child: column);
+}
+
+class _DayColumn extends ConsumerWidget {
+  const _DayColumn({
+    required this.workspaceId,
+    required this.weekday,
+    required this.name,
+    required this.entries,
+    required this.names,
+  });
+
+  final String workspaceId;
+  final int weekday;
+  final String name;
+  final List<TimetableEntry> entries;
+  final TimetableNames names;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    // a new class of the day starts when its last one ends
+    final next = entries.isEmpty
+        ? _firstClassMinute
+        : entries.map((e) => e.startMinute + e.durationMinutes).reduce((a, b) => a > b ? a : b);
+    return DecoratedBox(
+      key: ValueKey('session-timetable-column-$weekday'),
+      decoration: BoxDecoration(
+        color: theme.colorScheme.surfaceContainerLow,
+        borderRadius: BorderRadius.circular(AppSpacing.md),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(AppSpacing.sm),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs, vertical: AppSpacing.xs),
+              child: Text(name, style: theme.textTheme.titleSmall, maxLines: 1, overflow: TextOverflow.ellipsis),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
+              child: Text(
+                l10n.sessionTimetableDayCount(entries.length),
+                style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+              ),
+            ),
+            const FormGap.small(),
+            for (final e in entries) ...[
+              TimetableClassCard(workspaceId: workspaceId, entry: e, names: names),
+              const SizedBox(height: AppSpacing.sm),
+            ],
+            TextButton.icon(
+              key: ValueKey('session-timetable-add-day-$weekday'),
+              onPressed: () => TimetableEditor.open(
+                context,
+                ref,
+                workspaceId,
+                null,
+                at: (weekday: weekday, startMinute: next % (24 * 60)),
+              ),
+              icon: const Icon(Icons.add),
+              label: Text(l10n.sessionTimetableAddShort, semanticsLabel: l10n.sessionTimetableAddOn(name)),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// One class of the timetable as a card: its time span, the class, who gives it and where, its places. A tap opens its
+/// sheet; its corner retires it or brings it back.
+class TimetableClassCard extends ConsumerWidget {
+  const TimetableClassCard({
+    super.key,
+    required this.workspaceId,
+    required this.entry,
+    required this.names,
+    this.showDay = false,
+  });
+
+  final String workspaceId;
+  final TimetableEntry entry;
+  final TimetableNames names;
+
+  /// Whether the card names its day (a retired class, out of its column).
+  final bool showDay;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final material = MaterialLocalizations.of(context);
+    String clock(int minute) =>
+        material.formatTimeOfDay(TimeOfDay(hour: minute ~/ 60 % 24, minute: minute % 60));
+    final e = entry;
+    final span = '${clock(e.startMinute)} – ${clock(e.startMinute + e.durationMinutes)}';
+    final day = showDay ? '${weekdayHeaders(appFormatOf(context))[(e.weekday - weekStartOf(appFormatOf(context)) + 7) % 7].full} · ' : '';
+    final who = [names.practitioners[e.practitionerId] ?? '', ?names.rooms[e.roomId]].join(' · ');
+    return Card(
+      key: ValueKey('session-timetable-entry-${e.id}'),
+      margin: EdgeInsets.zero,
+      clipBehavior: Clip.antiAlias,
+      color: e.retired ? theme.colorScheme.surfaceContainerHighest : null,
+      child: InkWell(
+        key: ValueKey('session-timetable-open-${e.id}'),
+        onTap: () => TimetableEditor.open(context, ref, workspaceId, e),
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            border: BorderDirectional(start: BorderSide(color: theme.colorScheme.primary, width: 4)),
+          ),
+          child: Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(AppSpacing.sm, AppSpacing.sm, 0, 0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(end: AppSpacing.sm),
+                  child: Text('$day$span', style: theme.textTheme.labelLarge),
+                ),
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(end: AppSpacing.sm),
+                  child: Text(names.services[e.serviceId] ?? '', style: theme.textTheme.titleSmall),
+                ),
+                if (who.isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsetsDirectional.only(end: AppSpacing.sm),
+                    child: Text(
+                      who,
+                      style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                    ),
+                  ),
+                Row(
+                  children: [
+                    Expanded(child: Text(l10n.sessionTimetablePlaces(e.capacity), style: theme.textTheme.bodySmall)),
+                    IconButton(
+                      key: ValueKey('session-timetable-retire-${e.id}'),
+                      tooltip: e.retired ? l10n.sessionRestore : l10n.sessionRetire,
+                      icon: Icon(e.retired ? Icons.unarchive_outlined : Icons.archive_outlined, size: 20),
+                      onPressed: () =>
+                          TimetableEditor.setRetired(context, ref, workspaceId, e, retired: !e.retired),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

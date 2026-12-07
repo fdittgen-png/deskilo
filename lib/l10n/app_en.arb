@@ -47410,6 +47410,19 @@
   "@sessionTimetableAdd": {
     "description": "#3631 the timetable: sessionTimetableAdd"
   },
+  "sessionTimetableAddOn": "Add a class on {day}",
+  "@sessionTimetableAddOn": {
+    "description": "What a screen reader says for that button; {day} is the weekday's name.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionTimetableAddShort": "Add",
+  "@sessionTimetableAddShort": {
+    "description": "The short button at the end of a day of the timetable's week board that adds a class on that day."
+  },
   "sessionTimetableCapacity": "Places",
   "@sessionTimetableCapacity": {
     "description": "#3631 the timetable: sessionTimetableCapacity"
@@ -47446,6 +47459,15 @@
   "sessionTimetableClockChange": "When the clock changes on that day",
   "@sessionTimetableClockChange": {
     "description": "#3631 the timetable: sessionTimetableClockChange"
+  },
+  "sessionTimetableDayCount": "{count, plural, =0{No class} one{{count} class} other{{count} classes}}",
+  "@sessionTimetableDayCount": {
+    "description": "Under a day of the timetable's week board: how many classes that day has; {count} the number.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "sessionTimetableDuration": "Duration in minutes",
   "@sessionTimetableDuration": {

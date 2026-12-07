@@ -24,7 +24,11 @@ import '../../money/providers/money_providers.dart' show allServicesProvider;
 import '../../workspace/providers/workspace_providers.dart'
     show currentWorkspaceProvider;
 import '../providers/session_providers.dart';
+import 'session_timetable_board.dart';
 import 'session_timetable_editor.dart';
+
+/// The room from which the timetable is the week board rather than the list by day.
+const double _boardMinWidth = 720;
 
 class SessionTimetableScreen extends ConsumerWidget {
   const SessionTimetableScreen({super.key});
@@ -33,66 +37,120 @@ class SessionTimetableScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final workspace = ref.watch(currentWorkspaceProvider).value;
-    return Scaffold(
-      appBar: AppBar(
-        leading: PageBackButton.fallback(context),
-        title: PageTitle(l10n.sessionTimetableTitle),
-        actions: [
-          HelpDot(
-            l10n.sessionTimetableTitle,
-            anchor: HelpAnchor.sessionTimetable,
+    // #4709 -- drawn from the room the page gets: the week board at the desk, the list by day on a phone
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final board = constraints.maxWidth >= _boardMinWidth;
+        void add() => TimetableEditor.open(context, ref, workspace!.id, null);
+        return Scaffold(
+          appBar: AppBar(
+            leading: PageBackButton.fallback(context),
+            title: PageTitle(l10n.sessionTimetableTitle),
+            actions: [
+              HelpDot(l10n.sessionTimetableTitle, anchor: HelpAnchor.sessionTimetable),
+            ],
           ),
-        ],
-      ),
-      floatingActionButton: workspace == null
-          ? null
-          : FloatingActionButton.extended(
+          floatingActionButton: workspace == null || board
+              ? null
+              : FloatingActionButton.extended(
+                  key: const ValueKey('session-timetable-add'),
+                  onPressed: add,
+                  icon: const Icon(Icons.add),
+                  label: Text(l10n.sessionTimetableAdd),
+                ),
+          body: workspace == null
+              ? const SizedBox.shrink()
+              : SingleChildScrollView(
+                  padding: AppSpacing.gutterAll,
+                  child: board
+                      ? Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            _Header(workspaceId: workspace.id, onAdd: add),
+                            const FormGap(),
+                            _Entries(workspaceId: workspace.id, board: true),
+                          ],
+                        )
+                      : Center(
+                          child: ConstrainedBox(
+                            constraints: const BoxConstraints(maxWidth: kFormColumnWidth),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                Text(l10n.sessionTimetableSubtitle),
+                                const FormGap(),
+                                _WeeksAhead(workspaceId: workspace.id),
+                                // #3631 -- the days nothing is made: the business's closure days and holidays
+                                ListTile(
+                                  key: const ValueKey('session-timetable-closures'),
+                                  contentPadding: EdgeInsets.zero,
+                                  leading: const Icon(Icons.event_busy_outlined),
+                                  title: Text(l10n.availabilityClosureDays),
+                                  trailing: const Icon(Icons.chevron_right),
+                                  onTap: () => context.push(Routes.openingDays),
+                                ),
+                                const FormGap(),
+                                _Entries(workspaceId: workspace.id, board: false),
+                              ],
+                            ),
+                          ),
+                        ),
+                ),
+        );
+      },
+    );
+  }
+}
+
+/// #4709 -- the board's header: what the timetable is, how many weeks ahead its sessions are made and the closure days as
+/// two quiet actions, and Add a class as the page's one filled action.
+class _Header extends ConsumerWidget {
+  const _Header({required this.workspaceId, required this.onAdd});
+
+  final String workspaceId;
+  final VoidCallback onAdd;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final weeks = ref.watch(sessionWeeksAheadProvider(workspaceId)).value;
+    return Wrap(
+      spacing: AppSpacing.sm,
+      runSpacing: AppSpacing.sm,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      alignment: WrapAlignment.spaceBetween,
+      children: [
+        ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: kFormColumnWidth),
+          child: Text(l10n.sessionTimetableSubtitle),
+        ),
+        Wrap(
+          spacing: AppSpacing.sm,
+          runSpacing: AppSpacing.sm,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            if (weeks != null)
+              ActionChip(
+                key: const ValueKey('session-timetable-weeks'),
+                avatar: const Icon(Icons.event_repeat_outlined),
+                label: Text(l10n.sessionTimetableWeeksAhead(weeks)),
+                onPressed: () => TimetableEditor.openWeeks(context, ref, workspaceId, weeks),
+              ),
+            ActionChip(
+              key: const ValueKey('session-timetable-closures'),
+              avatar: const Icon(Icons.event_busy_outlined),
+              label: Text(l10n.availabilityClosureDays),
+              onPressed: () => context.push(Routes.openingDays),
+            ),
+            FilledButton.icon(
               key: const ValueKey('session-timetable-add'),
-              onPressed: () =>
-                  TimetableEditor.open(context, ref, workspace.id, null),
+              onPressed: onAdd,
               icon: const Icon(Icons.add),
               label: Text(l10n.sessionTimetableAdd),
             ),
-      body: workspace == null
-          ? const SizedBox.shrink()
-          : SingleChildScrollView(
-              padding: AppSpacing.gutterAll,
-              child: Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: kFormColumnWidth),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Text(l10n.sessionTimetableSubtitle),
-                      const FormGap(),
-                      _WeeksAhead(workspaceId: workspace.id),
-                      // #3631 -- the days nothing is made: the business's closure days and holidays
-                      ListTile(
-                        key: const ValueKey('session-timetable-closures'),
-                        contentPadding: EdgeInsets.zero,
-                        leading: const Icon(Icons.event_busy_outlined),
-                        title: Text(l10n.availabilityClosureDays),
-                        trailing: const Icon(Icons.chevron_right),
-                        onTap: () => context.push(Routes.openingDays),
-                      ),
-                      const FormGap(),
-                      AsyncReadBody<List<TimetableEntry>>.part(
-                        value: ref.watch(
-                          sessionTimetableProvider(workspace.id),
-                        ),
-                        onRetry: () => ref.invalidate(
-                          sessionTimetableProvider(workspace.id),
-                        ),
-                        data: (entries) => _Entries(
-                          workspaceId: workspace.id,
-                          entries: entries,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
+          ],
+        ),
+      ],
     );
   }
 }
@@ -119,49 +177,45 @@ class _WeeksAhead extends ConsumerWidget {
 }
 
 class _Entries extends ConsumerWidget {
-  const _Entries({required this.workspaceId, required this.entries});
+  const _Entries({required this.workspaceId, required this.board});
 
   final String workspaceId;
-  final List<TimetableEntry> entries;
+
+  /// Whether the classes are drawn as the week board (the desk) or the list by day.
+  final bool board;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    if (entries.isEmpty) {
-      return Text(
-        l10n.sessionTimetableEmpty,
-        key: const ValueKey('session-timetable-none'),
-      );
-    }
-    return AsyncReadBody<List<ServiceItem>>.part(
-      value: ref.watch(allServicesProvider),
-      onRetry: () => ref.invalidate(allServicesProvider),
-      data: (serviceList) => AsyncReadBody<List<SessionPractitioner>>.part(
-        value: ref.watch(sessionPractitionersProvider(workspaceId)),
-        onRetry: () =>
-            ref.invalidate(sessionPractitionersProvider(workspaceId)),
-        data: (practitionerList) => AsyncReadBody<List<SessionRoom>>.part(
-          value: ref.watch(sessionRoomsProvider(workspaceId)),
-          onRetry: () => ref.invalidate(sessionRoomsProvider(workspaceId)),
-          data: (roomList) => _list(
-            context,
-            ref,
-            {for (final s in serviceList) s.id: s.name},
-            {for (final p in practitionerList) p.id: p.displayName},
-            {for (final r in roomList) r.id: r.name},
+  Widget build(BuildContext context, WidgetRef ref) => AsyncReadBody<List<TimetableEntry>>.part(
+    value: ref.watch(sessionTimetableProvider(workspaceId)),
+    onRetry: () => ref.invalidate(sessionTimetableProvider(workspaceId)),
+    data: (entries) => entries.isEmpty
+        ? Text(context.l10n.sessionTimetableEmpty, key: const ValueKey('session-timetable-none'))
+        : AsyncReadBody<List<ServiceItem>>.part(
+            value: ref.watch(allServicesProvider),
+            onRetry: () => ref.invalidate(allServicesProvider),
+            data: (serviceList) => AsyncReadBody<List<SessionPractitioner>>.part(
+              value: ref.watch(sessionPractitionersProvider(workspaceId)),
+              onRetry: () => ref.invalidate(sessionPractitionersProvider(workspaceId)),
+              data: (practitionerList) => AsyncReadBody<List<SessionRoom>>.part(
+                value: ref.watch(sessionRoomsProvider(workspaceId)),
+                onRetry: () => ref.invalidate(sessionRoomsProvider(workspaceId)),
+                data: (roomList) {
+                  final names = (
+                    services: {for (final s in serviceList) s.id: s.name},
+                    practitioners: {for (final p in practitionerList) p.id: p.displayName},
+                    rooms: {for (final r in roomList) r.id: r.name},
+                  );
+                  return board
+                      ? SessionTimetableBoard(workspaceId: workspaceId, entries: entries, names: names)
+                      : _list(context, ref, entries, names);
+                },
+              ),
+            ),
           ),
-        ),
-      ),
-    );
-  }
+  );
 
-  Widget _list(
-    BuildContext context,
-    WidgetRef ref,
-    Map<String, String> services,
-    Map<String, String> practitioners,
-    Map<String, String> rooms,
-  ) {
+  Widget _list(BuildContext context, WidgetRef ref, List<TimetableEntry> entries, TimetableNames names) {
+    final (:services, :practitioners, :rooms) = names;
     final l10n = context.l10n;
     final material = MaterialLocalizations.of(context);
     final format = appFormatOf(context);

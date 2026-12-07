@@ -878,6 +878,7 @@ Map<String, _Getter> _part1() => {
   'sessionHoursWeekly': (l) => l.sessionHoursWeekly,
   'sessionPlannerTitle': (l) => l.sessionPlannerTitle,
   'sessionPractitionerPublicLines': (l) => l.sessionPractitionerPublicLines,
+  'sessionTimetableAddShort': (l) => l.sessionTimetableAddShort,
   'settingHintAssetsValuationMaxRows': (l) => l.settingHintAssetsValuationMaxRows,
   'settingHintCounterCountByDenomination': (l) => l.settingHintCounterCountByDenomination,
   'settingHintRecordsCraReference': (l) => l.settingHintRecordsCraReference,
