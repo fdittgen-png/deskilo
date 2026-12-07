@@ -151,6 +151,15 @@ void main() {
     expect(line.unitPrice, '150');
   });
 
+  test('#4712 a revision names the payment-term profile it was written under, or none', () {
+    final revision = (_sentOnTheServer['revisions']! as List).single as Map<String, Object?>;
+    final named = CustomerQuote.fromJson({..._sentOnTheServer, 'revisions': [{...revision, 'payment_term_profile_id': 'terms-45eom'}]});
+    final none = CustomerQuote.fromJson(_sentOnTheServer);
+
+    expect(named.revisions.single.paymentTermProfileId, 'terms-45eom');
+    expect(none.revisions.single.paymentTermProfileId, isNull, reason: "a revision that names none follows the customer's");
+  });
+
   test('the Demo answers the server\'s shape: a sent quote shows what was '
       'entered, in the same words through the same reader', () async {
     final quotes =

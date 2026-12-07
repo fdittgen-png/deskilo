@@ -703,13 +703,16 @@ Un profil de paiement dit quand une facture ou une facture fournisseur est due :
 3. Sur un profil, touchez l’étoile pour en faire le profil par défaut, ou **Retirer** pour ne plus le proposer ; un profil retiré revient avec **Rétablir**.
 4. Pour un membre, ouvrez sa page : la carte **Conditions de paiement** nomme le profil selon lequel ses factures sont dues. Un administrateur qui peut changer les conditions de paiement choisit un autre **Profil de paiement** et touche **Demander ce profil** ; le changement passe en validation comme un changement du texte des conditions.
 5. Pour un fournisseur, ouvrez ses **Contacts** et choisissez son **Profil de paiement** sous les conditions convenues avec lui.
+6. Sur un devis ou une facture libre, **Conditions de paiement** affiche **Conditions du client** ; choisissez un autre profil lorsque ce document seul est payable autrement. Une facture propose alors son échéance d'après ce profil.
 
 **Bon à savoir**
 
 - Une facture est due selon le profil de son membre, sinon le profil par défaut, sinon les jours des réglages de relance. La date est fixée à l’émission : changer un profil ensuite ne déplace aucune facture émise.
+- L'impression suit aussi le profil : une facture, un brouillon ou une proforma, le relevé, la convention et la lettre de paiement d'un membre impriment les clauses de paiement du profil en vigueur (celui du membre, sinon le profil par défaut), et le rapport de l'entreprise celles du profil par défaut. Le texte de loi des pénalités de retard et de l'indemnité de recouvrement est cité pour le pays de l'entreprise. Une clause que l'entreprise a rédigée elle-même dans ses mentions de facture l'emporte toujours.
 - Une facture fournisseur propose son échéance d’après le profil de son fournisseur, sinon d’après les jours du fournisseur.
 - Le profil par défaut ne se retire jamais : faites d’abord d’un autre le profil par défaut. Un profil n’est jamais supprimé.
 - Les textes que l’entreprise imprimait déjà comme conditions de paiement sont gardés dans un profil intégré, **Les conditions de l'entreprise**, qui est le profil par défaut là où les réglages de relance indiquent leurs jours.
+- Un devis garde le profil avec lequel il a été envoyé ; un avenant part de celui-ci, et la facture du devis accepté est émise sous ce profil. La facture émise imprime les conditions de ce profil, non celles du client.
 
 <!-- anchor: user.money.supplier.contacts -->
 ### Contacts et conditions des fournisseurs

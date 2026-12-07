@@ -703,13 +703,16 @@ Ein Zahlungsprofil sagt, wann eine Rechnung oder Eingangsrechnung fällig ist: d
 3. Tippen Sie bei einem Profil auf den Stern, um es zum Standard zu machen, oder auf **Stilllegen**, um es nicht mehr anzubieten; ein stillgelegtes Profil kommt mit **Wieder aktivieren** zurück.
 4. Für ein Mitglied öffnen Sie seine Seite: Die Karte **Zahlungsbedingungen** nennt das Profil, nach dem seine Rechnungen fällig sind. Wer Zahlungsbedingungen ändern darf, wählt ein anderes **Zahlungsprofil** und tippt auf **Dieses Profil beantragen**; die Änderung geht in die Freigabe wie eine Änderung des Bedingungstexts.
 5. Für einen Lieferanten öffnen Sie seine **Kontakte** und wählen sein **Zahlungsprofil** unter den mit ihm vereinbarten Bedingungen.
+6. Auf einem Angebot oder einer freien Rechnung zeigt **Zahlungsbedingungen** die **Bedingungen des Kunden**; wählen Sie ein anderes Profil, wenn nur dieses Dokument anders fällig ist. Eine Rechnung schlägt dann ihr Fälligkeitsdatum nach diesem Profil vor.
 
 **Gut zu wissen**
 
 - Eine Rechnung ist nach dem Profil ihres Mitglieds fällig, sonst nach dem Standardprofil, sonst nach den Tagen der Mahneinstellungen. Das Datum wird bei der Ausstellung festgelegt: Eine spätere Änderung des Profils verschiebt keine ausgestellte Rechnung.
+- Auch der Druck folgt dem Profil: Rechnung, Entwurf oder Proforma, Abrechnung, Vereinbarung und Zahlungsschreiben eines Mitglieds drucken die Zahlungsklauseln des geltenden Profils (das des Mitglieds, sonst das Standardprofil), der Bericht des Unternehmens die des Standardprofils. Die Rechtsgrundlage von Verzugszinsen und Pauschale wird für das Land des Unternehmens zitiert. Eine Klausel, die das Unternehmen selbst in seinen Rechnungsangaben geschrieben hat, geht weiterhin vor.
 - Eine Eingangsrechnung schlägt ihr Fälligkeitsdatum nach dem Profil ihres Lieferanten vor, sonst nach den Tagen des Lieferanten.
 - Das Standardprofil wird nie stillgelegt: Machen Sie zuerst ein anderes zum Standard. Ein Profil wird nie gelöscht.
 - Die Texte, die das Unternehmen schon als Zahlungsbedingungen druckte, bleiben in einem eingebauten Profil, **Die Bedingungen des Unternehmens**, das dort der Standard ist, wo die Mahneinstellungen ihre Tage angeben.
+- Ein Angebot behält das Profil, mit dem es versandt wurde; eine Änderung beginnt damit, und die Rechnung aus dem angenommenen Angebot wird unter ihm ausgestellt. Die ausgestellte Rechnung druckt die Bedingungen dieses Profils, nicht die des Kunden.
 
 <!-- anchor: user.money.supplier.contacts -->
 ### Lieferantenkontakte und Bedingungen

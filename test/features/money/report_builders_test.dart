@@ -182,7 +182,7 @@ void main() {
     });
   });
 
-  group('#4522 a member\'s letters print the payment-term profile in force', () {
+  group('#4522 the letters print the payment-term profile in force', () {
     const terms = PaymentTerms.ofProfile(ClauseTerms(dueDays: 45, endOfMonth: true));
     const statement = Statement(
       period: '2026-07', subscriptionPct: 100, feeCents: 15000,
@@ -211,6 +211,15 @@ void main() {
       final payments = paymentsReportData(const ReportStrings(), PaymentsFacts(now: DateTime(2026, 7), workspace: _workspace),
           period: '2026-07', memberName: 'Ana', reference: ActiveTaxReference.current, memberTerms: terms);
       expect(payments['payment_terms'], 'Payment due 45 days after the invoice date, end of month.');
+    });
+
+    test('the business\'s own report states the default profile; without one, its texts as before', () {
+      final withTerms = workspaceReportData(const ReportStrings(),
+          WorkspaceFacts(now: DateTime(2026, 7), workspace: _workspace, terms: terms), reference: ActiveTaxReference.current);
+      expect(withTerms['payment_terms'], 'Payment due 45 days after the invoice date, end of month.');
+      final without = workspaceReportData(const ReportStrings(), WorkspaceFacts(now: DateTime(2026, 7), workspace: _workspace),
+          reference: ActiveTaxReference.current);
+      expect(without['payment_terms'], const ReportStrings().paymentTermsDefault);
     });
   });
 }

@@ -17,6 +17,7 @@ import 'package:deskilo/core/ui/kit/kit_card.dart';
 import 'package:deskilo/core/ui/kit/status_chip.dart';
 import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/domain/customer_quote.dart';
+import 'package:deskilo/features/money/domain/payment_term_profile.dart';
 import 'package:deskilo/features/money/domain/standalone_invoice.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_quote_editor_screen.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_quote_screen.dart';
@@ -24,6 +25,7 @@ import 'package:deskilo/features/money/presentation/screens/customer_quotes_scre
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/business_day_provider.dart';
 import 'package:deskilo/features/money/providers/customer_quote_providers.dart';
+import 'package:deskilo/features/money/providers/payment_term_profile_providers.dart';
 import 'package:deskilo/features/money/providers/standalone_invoice_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
@@ -76,6 +78,7 @@ Future<_Setup> _open(
   List<Override> extra = const [],
   FakeCustomerQuoteRepository Function(DateTime Function() clock)? quotesOf,
   Size size = const Size(900, 1600),
+  PaymentTermProfileRepository? paymentTermProfiles,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -96,7 +99,7 @@ Future<_Setup> _open(
     null,
     router: router,
     overrides: [
-      ...standardTestOverrides(),
+      ...standardTestOverrides(paymentTermProfiles: paymentTermProfiles),
       customerQuoteRepositoryProvider.overrideWithValue(quotes),
       ...extra,
       billingCustomerRepositoryProvider.overrideWithValue(customers),
@@ -673,4 +676,58 @@ void main() {
       expect(find.byKey(const ValueKey('quote-convert-unknown')), findsNothing);
     });
   }
+
+  group('#4712 a quote names its own payment terms', () {
+    // the business keeps the starter profiles: Net 30 (its default) and 45 days end of month
+    final profiles = [paymentTermProfilesOnProvider.overrideWithValue(true)];
+
+    testWidgets("the draft follows the customer's terms until another profile is named, and keeps the one named", (tester) async {
+      final setup = await _open(tester, const CustomerQuoteEditorScreen(quoteId: 'quote-2'), extra: profiles, paymentTermProfiles: _StarterProfiles());
+      final field = find.byKey(const ValueKey('quote-terms'));
+      expect(field, findsOneWidget);
+      expect(find.text(_en.documentTermsCustomer), findsOneWidget, reason: "none named: the customer's own");
+      await tester.tap(field);
+      await _settle(tester);
+      await tester.tap(find.text('45 days end of month').last);
+      await _settle(tester);
+      expect(find.textContaining('45'), findsWidgets, reason: 'what the named profile says, under the field');
+      await tester.tap(find.byKey(const ValueKey('quote-save-draft')));
+      await _settle(tester);
+      expect(find.text(_en.quoteDraftSaved), findsOneWidget);
+      final saved = await setup.quotes.quote(setup.workspaceId, 'quote-2');
+      expect(saved.draft!.paymentTermProfileId, '${setup.workspaceId}-terms-45eom');
+    });
+
+    testWidgets('while the business keeps no profiles there is no field, and a save names nothing', (tester) async {
+      final setup = await _open(tester, const CustomerQuoteEditorScreen(quoteId: 'quote-2'));
+      expect(find.byKey(const ValueKey('quote-terms')), findsNothing);
+      await tester.tap(find.byKey(const ValueKey('quote-save-draft')));
+      await _settle(tester);
+      final saved = await setup.quotes.quote(setup.workspaceId, 'quote-2');
+      expect(saved.draft!.paymentTermProfileId, isNull);
+    });
+
+    testWidgets('an amendment starts from the terms the sent revision named', (tester) async {
+      final setup = await _open(tester, const CustomerQuoteEditorScreen(quoteId: 'quote-2'), extra: profiles, paymentTermProfiles: _StarterProfiles());
+      final quotes = setup.quotes;
+      final draft = (await quotes.quote(setup.workspaceId, 'quote-2')).draft!;
+      await quotes.saveDraft(
+        setup.workspaceId,
+        quoteId: 'quote-2',
+        expectedVersion: draft.draftVersion,
+        input: QuoteDraftInput(subjectId: 'c-1', lines: const [_line], terms: DocumentTerms('${setup.workspaceId}-terms-45eom')),
+      );
+      final named = (await quotes.quote(setup.workspaceId, 'quote-2')).draft!;
+      await quotes.send(setup.workspaceId, 'quote-2', revision: named.revision, version: named.draftVersion);
+      await quotes.amend(setup.workspaceId, 'quote-2');
+      expect((await quotes.quote(setup.workspaceId, 'quote-2')).draft!.paymentTermProfileId, '${setup.workspaceId}-terms-45eom');
+    });
+  });
+}
+
+/// The Demo's starter profiles, kept by whichever business the test opens.
+class _StarterProfiles extends InMemoryPaymentTermProfiles {
+  @override
+  Future<List<PaymentTermProfile>> profiles(String workspaceId) =>
+      InMemoryPaymentTermProfiles.starter(workspaceId).profiles(workspaceId);
 }

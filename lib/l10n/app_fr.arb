@@ -5946,6 +5946,9 @@
   "documentLanguageFollows": "Suit la langue de l'application",
   "documentLanguageHint": "Les relances, les documents et les notifications push sont rédigés dans cette langue. Une fois que vous en avez choisi une, changer la langue de l'application ne la modifie plus.",
   "documentLanguageTitle": "Langue des courriers et des notifications",
+  "documentTermsCustomer": "Conditions du client",
+  "documentTermsCustomerHelp": "Le profil de conditions de paiement du client, sinon celui de l'entreprise par défaut.",
+  "documentTermsLabel": "Conditions de paiement",
   "documentsAdd": "Ajouter un document",
   "@documentsAdd": {
     "description": "Workspace document library (#500)"

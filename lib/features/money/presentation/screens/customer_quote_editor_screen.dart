@@ -29,6 +29,7 @@ import '../../domain/standalone_invoice.dart';
 import '../../providers/billing_customer_providers.dart';
 import '../../providers/business_day_provider.dart';
 import '../../providers/customer_quote_providers.dart';
+import '../../providers/payment_term_profile_providers.dart' show paymentTermProfilesOnProvider;
 import '../quotes/quote_text.dart';
 import '../standalone/document_composer.dart';
 import 'money_view_data.dart';
@@ -69,7 +70,8 @@ class _QuoteForm extends ChangeNotifier {
     doc
       ..subject = quote.subjectId
       ..startDate = draft.issuedOn
-      ..endDate = draft.validUntil;
+      ..endDate = draft.validUntil
+      ..termsProfileId = draft.paymentTermProfileId;
     doc.reference.text = draft.buyerReference;
     doc.order.text = draft.purchaseOrder;
     doc.notes.text = draft.notes;
@@ -78,7 +80,8 @@ class _QuoteForm extends ChangeNotifier {
     doc.replaceLines(draft.lines);
   }
 
-  QuoteDraftInput? input(BuildContext context) {
+  /// The draft as the server takes it; [namesTerms] while the business keeps payment-term profiles (#4712).
+  QuoteDraftInput? input(BuildContext context, {required bool namesTerms}) {
     final subject = doc.subject;
     if (subject == null) return null;
     return QuoteDraftInput(
@@ -89,6 +92,7 @@ class _QuoteForm extends ChangeNotifier {
       purchaseOrder: doc.orderText,
       notes: doc.notesText,
       lines: doc.toLines(context),
+      terms: namesTerms ? DocumentTerms(doc.termsProfileId) : null,
     );
   }
 
@@ -113,7 +117,7 @@ class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
   /// Saves the draft; true when the server kept it. Its line identities are
   /// read back so the next save keeps them.
   Future<bool> _save(String workspaceId) async {
-    final input = _form.input(context);
+    final input = _form.input(context, namesTerms: ref.read(paymentTermProfilesOnProvider));
     if (input == null) return false;
     final commands = ref.read(customerQuoteCommandProvider);
     final outcome = await commands.saveDraft(

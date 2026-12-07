@@ -10,6 +10,10 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../domain/previewed_document.dart';
 import '../domain/standalone_invoice.dart';
 
+/// #4712 -- the command that names a document's payment terms (1114), for an invoice draft here and a quote's draft in
+/// [SupabaseCustomerQuoteRepository].
+const setDocumentPaymentTermsRpc = 'set_document_payment_terms_v1';
+
 class SupabaseStandaloneInvoiceCommands implements StandaloneInvoiceCommands {
   SupabaseStandaloneInvoiceCommands(this._client);
 
@@ -19,22 +23,38 @@ class SupabaseStandaloneInvoiceCommands implements StandaloneInvoiceCommands {
   Future<StandaloneSaved> saveDraft({
     required String workspaceId,
     required StandaloneDraft draft,
-  }) async => StandaloneSaved.fromJson(
-    await _client.rpc<Object?>(
-      'save_standalone_invoice_draft_v1',
-      params: {
-        'p_workspace_id': workspaceId,
-        'p_draft_id': draft.draftId,
-        'p_expected_revision': draft.revision,
-        'p_subject': draft.subjectMemberId,
-        'p_service_date': draft.serviceDay,
-        'p_due_on': draft.dueDay,
-        'p_buyer_reference': draft.buyerReference,
-        'p_purchase_order': draft.purchaseOrder,
-        'p_lines': draft.linesWire(),
-      },
-    ),
-  );
+  }) async {
+    final saved = StandaloneSaved.fromJson(
+      await _client.rpc<Object?>(
+        'save_standalone_invoice_draft_v1',
+        params: {
+          'p_workspace_id': workspaceId,
+          'p_draft_id': draft.draftId,
+          'p_expected_revision': draft.revision,
+          'p_subject': draft.subjectMemberId,
+          'p_service_date': draft.serviceDay,
+          'p_due_on': draft.dueDay,
+          'p_buyer_reference': draft.buyerReference,
+          'p_purchase_order': draft.purchaseOrder,
+          'p_lines': draft.linesWire(),
+        },
+      ),
+    );
+    // #4712 -- the terms the invoice names, on the draft just saved (1114)
+    final terms = draft.terms;
+    if (terms != null) {
+      await _client.rpc<Object?>(
+        setDocumentPaymentTermsRpc,
+        params: {
+          'p_workspace_id': workspaceId,
+          'p_document': 'invoice_draft',
+          'p_document_id': saved.draftId,
+          'p_profile_id': terms.profileId,
+        },
+      );
+    }
+    return saved;
+  }
 
   @override
   Future<PreviewedDocument> preview({

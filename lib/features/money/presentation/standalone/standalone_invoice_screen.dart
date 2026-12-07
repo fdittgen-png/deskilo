@@ -26,12 +26,15 @@ import '../../../../core/ui/loading_view.dart';
 import '../../application/issue_attempt.dart';
 import '../../application/issue_standalone_invoice.dart';
 import '../../domain/billing_customer.dart';
+import '../../domain/payment_term_profile.dart';
 import '../../domain/service_fulfilment.dart';
 import '../../domain/standalone_invoice.dart';
 import '../../providers/billing_customer_providers.dart';
 import '../../providers/business_day_provider.dart';
 import '../../providers/money_providers.dart'
     show invoicingBusinessProvider, memberLabelsProvider;
+import '../../providers/payment_term_profile_providers.dart'
+    show paymentTermProfilesOnProvider, paymentTermProfilesProvider;
 import '../../providers/service_fulfilment_providers.dart';
 import '../../providers/standalone_invoice_providers.dart';
 import '../invoicing/invoicing_customer_actions.dart' show invoicesPath;
@@ -119,8 +122,18 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
     super.dispose();
   }
 
-  /// The due date proposed until a person sets one: the registered default term.
-  DateTime _due(DateTime today) => _doc.endOn(today, (start) => addCalendarDays(start, ref.read(invoiceDueDaysProvider)));
+  /// The due date proposed until a person sets one: the one the named payment-term profile gives (#4712), else the registered
+  /// default term.
+  DateTime _due(DateTime today) =>
+      _doc.endOn(today, (start) => _namedTerms()?.dueOn(start) ?? addCalendarDays(start, ref.read(invoiceDueDaysProvider)));
+
+  /// The payment-term profile the invoice names, once the business's profiles are read.
+  PaymentTermProfile? _namedTerms() {
+    final id = _doc.termsProfileId;
+    if (id == null) return null;
+    final profiles = ref.read(paymentTermProfilesProvider(ref.read(invoicingBusinessProvider).id)).value;
+    return profiles?.where((p) => p.id == id).firstOrNull;
+  }
 
   StandaloneDraft? _draft(DateTime today, StandaloneSaved? saved) {
     final customer = _doc.subject;
@@ -134,6 +147,7 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
       buyerReference: _doc.referenceText,
       purchaseOrder: _doc.orderText,
       lines: _doc.toLines(context),
+      terms: ref.read(paymentTermProfilesOnProvider) ? DocumentTerms(_doc.termsProfileId) : null,
     );
   }
 

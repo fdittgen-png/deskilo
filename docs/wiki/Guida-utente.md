@@ -3117,13 +3117,16 @@ Un profilo di pagamento dice quando scade una fattura o una fattura del fornitor
 3. Su un profilo, toccare la stella per renderlo predefinito, o **Ritirare** per non offrirlo più; un profilo ritirato torna con **Ripristinare**.
 4. Per un membro, aprire la sua pagina: la scheda **Condizioni di pagamento** nomina il profilo secondo cui scadono le sue fatture. Un amministratore che può cambiare le condizioni di pagamento sceglie un altro **Profilo di pagamento** e tocca **Richiedere questo profilo**; la modifica passa in convalida come una modifica del testo delle condizioni.
 5. Per un fornitore, aprire i suoi **Contatti** e scegliere il suo **Profilo di pagamento** tra le condizioni concordate con lui.
+6. Su un preventivo o una fattura libera, **Condizioni di pagamento** mostra **Condizioni del cliente**; scelga un altro profilo quando solo questo documento scade diversamente. La fattura propone allora la sua scadenza secondo quel profilo.
 
 **Da sapere**
 
 - Una fattura scade secondo il profilo del suo membro, altrimenti secondo il profilo predefinito, altrimenti secondo i giorni delle impostazioni dei solleciti. La data si fissa all’emissione: cambiare un profilo in seguito non sposta nessuna fattura emessa.
+- Anche la stampa segue il profilo: una fattura, una bozza o proforma, l'estratto, l'accordo e la lettera di pagamento di un membro stampano le clausole di pagamento del profilo in vigore (quello del membro, altrimenti il predefinito), e il rapporto dell'attività quelle del predefinito. La norma della penale di mora e dell'indennità di recupero è citata per il paese dell'attività. Una clausola che l'attività ha scritto nelle sue menzioni di fattura prevale sempre.
 - Una fattura del fornitore propone la sua scadenza secondo il profilo del fornitore, altrimenti secondo i giorni del fornitore.
 - Il profilo predefinito non si ritira mai: renda prima predefinito un altro. Un profilo non si elimina mai.
 - I testi che l’azienda stampava già come condizioni di pagamento restano in un profilo integrato, **Le condizioni dell'azienda**, che è il predefinito dove le impostazioni dei solleciti indicano i loro giorni.
+- Un preventivo conserva il profilo con cui è stato inviato; una modifica parte da esso, e la fattura del preventivo accettato è emessa con esso. La fattura emessa stampa le condizioni di quel profilo, non quelle del cliente.
 
 <!-- anchor: user.money.supplier.contacts -->
 ### Contatti e condizioni dei fornitori

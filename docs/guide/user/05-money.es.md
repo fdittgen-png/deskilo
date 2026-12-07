@@ -703,13 +703,16 @@ Un perfil de pago dice cuándo vence una factura o una factura de proveedor: los
 3. En un perfil, pulse la estrella para hacerlo predeterminado, o **Retirar** para dejar de ofrecerlo; un perfil retirado vuelve con **Recuperar**.
 4. Para un miembro, abra su página: la tarjeta **Condiciones de pago** nombra el perfil según el que vencen sus facturas. Un administrador que puede cambiar las condiciones de pago elige otro **Perfil de pago** y pulsa **Solicitar este perfil**; el cambio pasa a validación como un cambio del texto de las condiciones.
 5. Para un proveedor, abra sus **Contactos** y elija su **Perfil de pago** en las condiciones acordadas con él.
+6. En un presupuesto o una factura independiente, **Condiciones de pago** muestra **Condiciones del cliente**; elija otro perfil cuando solo este documento venza de otro modo. La factura propone entonces su vencimiento según ese perfil.
 
 **Conviene saber**
 
 - Una factura vence según el perfil de su miembro, si no según el perfil predeterminado, si no según los días de los ajustes de recordatorio. La fecha se fija al emitirla: cambiar un perfil después no mueve ninguna factura emitida.
+- Lo impreso también sigue el perfil: una factura, un borrador o proforma, el extracto, el acuerdo y la carta de pago de un miembro imprimen las cláusulas de pago del perfil vigente (el del miembro, si no el predeterminado), y el informe de la empresa las del predeterminado. La ley de la penalización por demora y de la indemnización por cobro se cita para el país de la empresa. Una cláusula que la empresa escribió en sus menciones de factura sigue prevaleciendo.
 - Una factura de proveedor propone su vencimiento según el perfil de su proveedor, si no según los días del proveedor.
 - El perfil predeterminado nunca se retira: convierta antes otro en predeterminado. Un perfil nunca se elimina.
 - Los textos que la empresa ya imprimía como condiciones de pago se guardan en un perfil integrado, **Las condiciones de la empresa**, que es el predeterminado donde los ajustes de recordatorio indican sus días.
+- Un presupuesto conserva el perfil con el que se envió; una modificación parte de él, y la factura del presupuesto aceptado se emite con él. La factura emitida imprime las condiciones de ese perfil, no las del cliente.
 
 <!-- anchor: user.money.supplier.contacts -->
 ### Contactos y condiciones de proveedores

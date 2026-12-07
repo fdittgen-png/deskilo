@@ -18,18 +18,29 @@ class InMemoryPaymentTermProfiles implements PaymentTermProfileRepository {
     }
   }
 
-  /// The profiles the Demo's business keeps: net 30 days, its default, and 45 days to the end of the month with a 2 % discount
-  /// within 10 days, the late penalty and the recovery indemnity a business in France states.
-  factory InMemoryPaymentTermProfiles.starter(String workspaceId) =>
+  /// The starter profiles: net 30 days, the default, and 45 days to the end of the month with a 2 % discount within 10 days,
+  /// the late penalty and the recovery indemnity a business in France states. #4051 -- [netTen] adds the Demo business's
+  /// own default, net 10 days (it bills its members monthly at ten days, as its seeded invoices fall due), and net 30
+  /// stays as a second profile.
+  factory InMemoryPaymentTermProfiles.starter(String workspaceId, {bool netTen = false}) =>
       InMemoryPaymentTermProfiles(
         seed: {
           workspaceId: [
+            if (netTen)
+              PaymentTermProfile(
+                id: '$workspaceId-terms-net10',
+                code: 'p_net10',
+                label: 'Net 10',
+                sortOrder: 5,
+                dueDays: 10,
+                isDefault: true,
+              ),
             PaymentTermProfile(
               id: '$workspaceId-terms-net30',
               code: 'p_net30',
               label: 'Net 30',
               sortOrder: 10,
-              isDefault: true,
+              isDefault: !netTen,
             ),
             PaymentTermProfile(
               id: '$workspaceId-terms-45eom',

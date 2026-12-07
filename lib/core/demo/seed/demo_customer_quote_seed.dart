@@ -2,7 +2,7 @@
 //
 // #4166 (cut 2) -- the reference organisation's quotes: one sent to Atelier Lumi
 // (1.5 hours of consulting, valid for a month), one draft for Hanna Weiss that
-// was never sent. They are synthetic and belong to the Demo's seller space alone.
+// was never sent. #4712 -- the draft names its own payment terms: 45 days end of month, not the business's net 30. They are synthetic and belong to the Demo's seller space alone.
 //
 // #4558 -- and its credited goods invoice: Bruno Kessler bought 10 m of installation cable on an invoice of its own
 // and brought 4 m back; the credit note cites the invoice and its line, and the 4 m are back in the main store as the
@@ -57,6 +57,8 @@ FakeCustomerQuoteRepository seedDemoCustomerQuotes(
       lines: const [_workshop],
       issuedOn: today,
       validUntil: const QuoteValidity().defaultEnd(today),
+      // the starter profile `p_45eom` of the Demo's business (InMemoryPaymentTermProfiles.starter)
+      termsProfileId: '$workspaceId-terms-45eom',
     )
     // a third offer the customer answered: the issuer recorded its acceptance,
     // and it waits to be invoiced

@@ -211,6 +211,15 @@ class StandaloneLine {
   }
 }
 
+/// #4712 -- the payment terms a quote or a standalone invoice names: a payment-term profile of the business, or none (the
+/// customer's own profile, else the business's default). A draft carries one only while the business keeps profiles.
+class DocumentTerms {
+  const DocumentTerms(this.profileId);
+
+  /// The profile named; null: the customer's.
+  final String? profileId;
+}
+
 /// The draft as the composer edits it.
 class StandaloneDraft {
   const StandaloneDraft({
@@ -222,6 +231,7 @@ class StandaloneDraft {
     this.revision,
     this.buyerReference = '',
     this.purchaseOrder = '',
+    this.terms,
   });
 
   /// Null until the first save; with [revision], the saved state this edits.
@@ -235,6 +245,9 @@ class StandaloneDraft {
   final String buyerReference;
   final String purchaseOrder;
   final List<StandaloneLine> lines;
+
+  /// The terms the invoice names; null while the business keeps no profiles (nothing is sent).
+  final DocumentTerms? terms;
 
   List<Map<String, Object?>> linesWire() => [for (final l in lines) l.toWire()];
 

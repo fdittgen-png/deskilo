@@ -184,5 +184,8 @@
   "paymentTermsClauseDueEndOfMonth": "{days, plural, =0{Zahlbar zum Ende des Rechnungsmonats.} one{Zahlbar {days} Tag nach Rechnungsdatum, zum Monatsende.} other{Zahlbar {days} Tage nach Rechnungsdatum, zum Monatsende.}}",
   "paymentTermsClauseDiscount": "{days, plural, one{{pct} Skonto bei Zahlung innerhalb von {days} Tag.} other{{pct} Skonto bei Zahlung innerhalb von {days} Tagen.}}",
   "paymentTermsClauseLatePenalty": "Verzugszinsen: {rate} pro Jahr.",
-  "paymentTermsClauseRecovery": "Pauschale für Beitreibungskosten: {amount}."
+  "paymentTermsClauseRecovery": "Pauschale für Beitreibungskosten: {amount}.",
+  "documentTermsLabel": "Zahlungsbedingungen",
+  "documentTermsCustomer": "Bedingungen des Kunden",
+  "documentTermsCustomerHelp": "Das Zahlungsbedingungsprofil des Kunden, sonst das Standardprofil des Unternehmens."
 }
