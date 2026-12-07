@@ -94,6 +94,7 @@ Future<FakeProfileRepository> _pump(
   _MemoryReports? reports,
   FakeNotificationService? notifications,
   bool noPushPipeline = false,
+  Size size = const Size(800, 2400),
 }) async {
   final profile = FakeProfileRepository(
     profiles: [
@@ -105,7 +106,7 @@ Future<FakeProfileRepository> _pump(
     ],
     accepted: accepted != null,
   )..notices = notices;
-  tester.view.physicalSize = const Size(800, 2400);
+  tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
@@ -128,6 +129,13 @@ Future<FakeProfileRepository> _pump(
   );
   await tester.pumpAndSettle();
   return profile;
+}
+
+/// A task opening: a few bounded frames, never an open-ended settle (#4660).
+Future<void> _frames(WidgetTester tester) async {
+  for (var i = 0; i < 10; i++) {
+    await tester.pump(const Duration(milliseconds: 100));
+  }
 }
 
 void main() {
@@ -185,6 +193,33 @@ void main() {
     await tester.pumpAndSettle();
     expect(profile.acknowledgedNotices.single, endsWith(':space-1'));
   });
+
+  // #4660 -- the space's notice and who can see my data are tasks: a sheet on a phone, a side panel at the desk
+  for (final (size, surface) in const [(Size(390, 844), 'task-sheet'), (Size(1440, 900), 'task-side-panel')]) {
+    testWidgets('at ${size.width.toInt()} wide the notice and who can see my data open as the $surface', (tester) async {
+      await _pump(
+        tester,
+        accepted: '2026-10-05',
+        notices: const PrivacyNotices(installation: _operatorNotice, workspace: _spaceNotice),
+        size: size,
+      );
+      await openMyPrivacy(tester);
+      final notice = find.byKey(const ValueKey('privacy-space-notice'));
+      await tester.ensureVisible(notice);
+      await tester.tap(notice);
+      await _frames(tester);
+      expect(find.byKey(ValueKey(surface)), findsOneWidget);
+      expect(find.byKey(const ValueKey('privacy-space-notice-acknowledge')), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('privacy-space-notice-acknowledge')));
+      await _frames(tester);
+      final who = find.byKey(const ValueKey('privacy-who-can-see'));
+      await tester.ensureVisible(who);
+      await tester.tap(who);
+      await _frames(tester);
+      expect(find.byKey(ValueKey(surface)), findsOneWidget);
+      expect(find.byKey(const ValueKey('access-sheet')), findsOneWidget);
+    });
+  }
 
   testWidgets('push delivery can be turned off on this device, and the '
       'choice is kept', (tester) async {

@@ -382,5 +382,17 @@
   "devicePairingPlaceRefused": "This place is not on this business’s plan.",
   "@devicePairingPlaceRefused": {
     "description": "#4473 Settings › Devices: a board is the seat display of one place"
+  },
+  "devicesColBoard": "Board",
+  "@devicesColBoard": {
+    "description": "Column header of the till boards table on Settings › Devices: the board (its short id and model)."
+  },
+  "devicesColStatus": "Status",
+  "@devicesColStatus": {
+    "description": "Column header of the till boards table on Settings › Devices: connected or waiting for approval."
+  },
+  "devicesColContact": "Last contact",
+  "@devicesColContact": {
+    "description": "Column header of the till boards table on Settings › Devices: when the server last heard from the board."
   }
 }

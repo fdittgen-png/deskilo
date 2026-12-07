@@ -15,6 +15,7 @@ import 'package:deskilo/core/demo/data/workspace_roles_repository.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/domain/workspace_role.dart';
+import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -91,6 +92,20 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+
+  // #4695 -- a short desk window (1440 x 700): the sidebar's groups below the fold are reached by the wheel
+  testWidgets('in a window 700 high the wheel over the sidebar scrolls it to its last group', (tester) async {
+    await _pump(tester, size: const Size(1440, 700), web: true);
+    final sidebar = _key('shell-sidebar');
+    final position = tester.state<ScrollableState>(find.descendant(of: sidebar, matching: find.byType(Scrollable)).first).position;
+    expect(position.maxScrollExtent, greaterThan(0), reason: 'the menu is taller than the window');
+    final at = tester.getCenter(sidebar);
+    final pointer = TestPointer(1, PointerDeviceKind.mouse)..hover(at);
+    await tester.sendEventToBinding(pointer.scroll(const Offset(0, 2000)));
+    await tester.pump();
+    expect(position.pixels, position.maxScrollExtent, reason: 'the wheel reaches the end of the menu');
+    expect(tester.takeException(), isNull);
+  });
 
   testWidgets('at 1024 the rail: its groups open as flyouts', (tester) async {
     await _pump(tester, size: const Size(1024, 768));

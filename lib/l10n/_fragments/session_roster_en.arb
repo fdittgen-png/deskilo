@@ -210,5 +210,9 @@
   "refusalSessionRosterRefused": "The roster refused this. Nothing was changed.",
   "@refusalSessionRosterRefused": {
     "description": "#3635 refusal DKO14 any other reason"
+  },
+  "sessionRosterChooseOne": "Choose a session in the list to see who is booked and who came.",
+  "@sessionRosterChooseOne": {
+    "description": "#4691 at the desk, beside the day list before a session is chosen"
   }
 }

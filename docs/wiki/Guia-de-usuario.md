@@ -4738,7 +4738,7 @@ Reserva una plaza en las clases de las próximas dos semanas, se apunta a la lis
 
 **Pasos**
 
-1. Abra **Clases**. Cada clase muestra su día y hora, y cuántas plazas quedan o cuántas personas esperan.
+1. Abra **Clases**. Cada clase muestra su día y hora, y cuántas plazas quedan o cuántas personas esperan. En un ordenador son una tabla —el día, la hora, la clase, la sala, el profesional y las plazas— y en un teléfono cada clase es una tarjeta. Un profesional solo se nombra si aceptó mostrarse.
 2. Toque **Reservar** para una plaza, o **Lista de espera** cuando la clase está completa.
 3. Para devolver una plaza, toque **Cancelar la reserva**; en la lista de espera, **Salir de la lista**.
 
@@ -4778,8 +4778,8 @@ Las personas reservadas en una clase, quién vino y quién no: regístrelas cuan
 
 **Pasos**
 
-1. Abra **Lista de asistencia** en el menú. Muestra las sesiones de hoy con cuántas personas vinieron y cuántas están reservadas; **Las mías** muestra las sesiones que usted da, **Todas** cada sesión (todas solo si sus derechos lo permiten). Las flechas cambian de día.
-2. Toque una sesión. Sus personas aparecen en **Participantes**, cada una con su estado.
+1. Abra **Lista de asistencia** en el menú. Muestra las sesiones de hoy con cuántas personas vinieron y cuántas están reservadas; **Las mías** muestra las sesiones que usted da, **Todas** cada sesión (todas solo si sus derechos lo permiten); si no da ninguna sesión, la lista se abre con todas y no ofrece **Las mías**. Las flechas cambian de día.
+2. Toque una sesión. Sus personas aparecen en **Participantes**, cada una con su estado. En una ventana ancha aparecen junto a la lista del día; otro toque muestra las personas de otra sesión.
 3. Toque **Registrar llegada** cuando una persona llegue. Toque **No vino** para una persona ausente una vez empezada la sesión, y **Deshacer** para volver a reservarla.
 
 **Conviene saber**
@@ -6798,8 +6798,8 @@ Un tipo cambia a partir de una fecha determinada. Las operaciones antiguas conse
 
 1. Abra [IVA](https://fdittgen-png.github.io/deskilo/#/vat) y asegúrese de que el tipo está guardado.
 2. Pulse el botón **Cambio por ley** del tipo.
-3. Escriba **Nuevo tipo %** y la **Fecha de efecto (AAAA-MM-DD)**.
-4. Pulse **Guardar** en el cuadro de diálogo y después **Guardar** en la pantalla.
+3. Escriba **Nuevo tipo %** y la **Fecha de efecto**, como escribe las fechas o elegida en el calendario. Un día que no sea posterior al inicio del tipo actual se indica bajo el campo; no se pierde nada de lo escrito.
+4. Pulse **Guardar** en el panel (una hoja en el teléfono) y después **Guardar** en la pantalla.
 
 **Conviene saber**
 

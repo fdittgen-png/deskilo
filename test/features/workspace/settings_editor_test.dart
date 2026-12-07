@@ -74,11 +74,14 @@ Future<FakeSettingsRepository> _pump(
   List<SettingDefinition>? defs,
   Object? failWith,
   Locale locale = const Locale('en'),
+  Size size = const Size(800, 1600),
 }) async {
   final defList = defs ?? [_days];
   final store = FakeSettingsRepository(defList)..failWith = failWith;
-  await tester.binding.setSurfaceSize(const Size(800, 1600));
-  addTearDown(() => tester.binding.setSurfaceSize(null));
+  // the window the app reads (MediaQuery), not only the render surface: the task's surface follows its class
+  tester.view.physicalSize = size;
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
   await tester.pumpWidget(ProviderScope(
     overrides: [
       authStateProvider.overrideWith((ref) => Stream.value('u1')),
@@ -117,6 +120,13 @@ final _seats = SettingDefinition(
   scopes: {SettingScope.workspace},
   editPermission: 'workspaceSettings',
 );
+
+/// A task opening: a few bounded frames, never an open-ended settle (#4660).
+Future<void> _frames(WidgetTester tester) async {
+  for (var i = 0; i < 10; i++) {
+    await tester.pump(const Duration(milliseconds: 100));
+  }
+}
 
 void main() {
   // #4652 -- a rule's value in the reader's words: yes or no, and a number as they write it
@@ -196,6 +206,16 @@ void main() {
     expect(find.textContaining('21 days'), findsOneWidget);
     expect(find.textContaining('until'), findsOneWidget);
   });
+
+  // #4660 -- a rule's history is a task: a sheet on a phone, a side panel at the desk
+  for (final (size, surface) in const [(Size(390, 844), 'task-sheet'), (Size(1440, 900), 'task-side-panel')]) {
+    testWidgets('at ${size.width.toInt()} wide a rule\'s history opens as the $surface', (tester) async {
+      await _pump(tester, size: size);
+      await tester.tap(find.byKey(const ValueKey('setting-history-dunning.first_after_days')));
+      await _frames(tester);
+      expect(find.byKey(ValueKey(surface)), findsOneWidget);
+    });
+  }
 
   testWidgets('a guardrail is shown with its reason and cannot be edited', (tester) async {
     await _pump(tester, defs: [_days, _guardrail]);

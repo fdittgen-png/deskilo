@@ -20,7 +20,7 @@ import '../../helpers/fake_profile_repository.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/open_my_account.dart';
 
-Future<FakeProfileRepository> _pump(WidgetTester tester) async {
+Future<FakeProfileRepository> _pump(WidgetTester tester, {Size size = const Size(800, 2400)}) async {
   final profile = FakeProfileRepository(
     profiles: [
       const Profile(
@@ -30,7 +30,7 @@ Future<FakeProfileRepository> _pump(WidgetTester tester) async {
       ),
     ],
   );
-  tester.view.physicalSize = const Size(800, 2400);
+  tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
@@ -44,6 +44,13 @@ Future<FakeProfileRepository> _pump(WidgetTester tester) async {
   );
   await tester.pumpAndSettle();
   return profile;
+}
+
+/// A task opening: a few bounded frames, never an open-ended settle (#4660).
+Future<void> _frames(WidgetTester tester) async {
+  for (var i = 0; i < 10; i++) {
+    await tester.pump(const Duration(milliseconds: 100));
+  }
 }
 
 void main() {
@@ -95,6 +102,23 @@ void main() {
     expect(profile.rightsRequests.single.details, 'My postal address is wrong');
     expect(find.textContaining('Received — answer due by'), findsOneWidget);
   });
+
+  // #4660 -- the requests and a new one are tasks: a sheet on a phone, a side panel at the desk
+  for (final (size, surface) in const [(Size(390, 844), 'task-sheet'), (Size(1440, 900), 'task-side-panel')]) {
+    testWidgets('at ${size.width.toInt()} wide the requests and a new one open as the $surface', (tester) async {
+      await _pump(tester, size: size);
+      await openMyPrivacy(tester);
+      final tile = find.byKey(const ValueKey('privacy-rights-requests'));
+      await tester.ensureVisible(tile);
+      await tester.tap(tile);
+      await _frames(tester);
+      expect(find.byKey(ValueKey(surface)), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('rights-request-new')));
+      await _frames(tester);
+      expect(find.byKey(ValueKey(surface)), findsNWidgets(2));
+      expect(find.byKey(const ValueKey('rights-request-details')), findsOneWidget);
+    });
+  }
 
   testWidgets('erasing first says what goes, what stays and what lies '
       'outside this installation', (tester) async {

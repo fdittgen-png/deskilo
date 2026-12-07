@@ -4503,7 +4503,7 @@ Prenota un posto nelle lezioni delle prossime due settimane, si iscrive alla lis
 
 **Passaggi**
 
-1. Apra **Lezioni**. Ogni lezione mostra giorno e ora, e quanti posti restano o quante persone attendono.
+1. Apra **Lezioni**. Ogni lezione mostra giorno e ora, e quanti posti restano o quante persone attendono. Su un computer sono una tabella — il giorno, l'ora, il corso, la sala, il professionista e i posti — e su un telefono ogni corso è una scheda. Un professionista è indicato solo se ha accettato di essere mostrato.
 2. Tocchi **Prenotare** per un posto, o **Lista d'attesa** quando la lezione è al completo.
 3. Per restituire un posto, tocchi **Annullare la prenotazione**; in lista d'attesa, **Lasciare la lista**.
 
@@ -4541,8 +4541,8 @@ Le persone prenotate a un corso, chi è venuto e chi no: le registri quando arri
 
 **Passaggi**
 
-1. Apra **Elenco presenze** dal menu. Elenca le sessioni di oggi con quanti sono venuti e quanti sono prenotati; **Le mie** mostra le sessioni che tiene lei, **Tutte** ogni sessione (tutte solo se i suoi diritti lo consentono). Le frecce cambiano giorno.
-2. Tocchi una sessione. Le sue persone sono elencate sotto **Partecipanti**, ciascuna con il suo stato.
+1. Apra **Elenco presenze** dal menu. Elenca le sessioni di oggi con quanti sono venuti e quanti sono prenotati; **Le mie** mostra le sessioni che tiene lei, **Tutte** ogni sessione (tutte solo se i suoi diritti lo consentono); se non tiene alcuna sessione, l'elenco si apre su tutte e non offre **Le mie**. Le frecce cambiano giorno.
+2. Tocchi una sessione. Le sue persone sono elencate sotto **Partecipanti**, ciascuna con il suo stato. In una finestra larga compaiono accanto all'elenco del giorno; un altro tocco mostra le persone di un'altra sessione.
 3. Tocchi **Registra presenza** quando una persona arriva. Tocchi **Non è venuto** per una persona assente a sessione iniziata, e **Annulla** per prenotarla di nuovo.
 
 **Da sapere**
@@ -6453,8 +6453,8 @@ Un'aliquota cambia a partire da una data. Le operazioni passate conservano il ve
 
 1. Apra [IVA](app:/vat) e si assicuri che l'aliquota sia salvata.
 2. Tocchi il pulsante **Modifica per legge** sull'aliquota.
-3. Digiti la **Nuova aliquota %** e la **Data di effetto (AAAA-MM-GG)**.
-4. Tocchi **Salva** nella finestra di dialogo, poi **Salva** sulla schermata.
+3. Digiti la **Nuova aliquota %** e la **Data di effetto**, scritta come scrive le date o scelta dal calendario. Un giorno che non segue l'inizio dell'aliquota attuale è segnalato sotto il campo; nulla di quanto digitato va perso.
+4. Tocchi **Salva** nel pannello (un foglio sul telefono), poi **Salva** sulla schermata.
 
 **Da sapere**
 

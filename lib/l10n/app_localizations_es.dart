@@ -9898,6 +9898,15 @@ class AppLocalizationsEs extends AppLocalizations {
       'La huella no corresponde a este dispositivo.';
 
   @override
+  String get devicesColBoard => 'Placa';
+
+  @override
+  String get devicesColContact => 'Último contacto';
+
+  @override
+  String get devicesColStatus => 'Estado';
+
+  @override
   String get directoryApproximate => 'Ubicación aproximada de la dirección';
 
   @override
@@ -35465,6 +35474,18 @@ class AppLocalizationsEs extends AppLocalizations {
   String get sessionBookingCancelledLate => 'Cancelada tarde.';
 
   @override
+  String get sessionBookingColumnClass => 'Clase';
+
+  @override
+  String get sessionBookingColumnDay => 'Día';
+
+  @override
+  String get sessionBookingColumnPlaces => 'Plazas';
+
+  @override
+  String get sessionBookingColumnTime => 'Hora';
+
+  @override
   String get sessionBookingFailed => 'No ha funcionado. Inténtelo de nuevo.';
 
   @override
@@ -36071,6 +36092,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String sessionRosterCheckedIn(String person) {
     return '$person está registrado/a.';
   }
+
+  @override
+  String get sessionRosterChooseOne =>
+      'Elija una sesión de la lista para ver quién ha reservado y quién ha venido.';
 
   @override
   String get sessionRosterClosedNote =>
@@ -48856,10 +48881,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'Un nuevo valor desde una fecha: el antiguo permanece en toda prestación anterior, el nuevo se aplica desde ese día. Nada se reasigna.';
 
   @override
-  String get vatChangeInvalid =>
-      'Hacen falta un porcentaje entre 0 y 99,99 y una fecha posterior al inicio del tipo.';
-
-  @override
   String get vatChangeNeedsSave =>
       'Guarde primero el tipo; después cámbielo por ley.';
 
@@ -49124,7 +49145,12 @@ class AppLocalizationsEs extends AppLocalizations {
       'Base: periodo del servicio (IVA del mes en que se presta el servicio; anticipos en el mes de su cobro).';
 
   @override
-  String get vatEffectiveDate => 'Fecha de efecto (AAAA-MM-DD)';
+  String get vatEffectiveDate => 'Fecha de efecto';
+
+  @override
+  String vatEffectiveDateAfter(String date) {
+    return 'Un día posterior al $date, cuando empezó el tipo actual.';
+  }
 
   @override
   String get vatEmpty =>
@@ -49243,6 +49269,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get vatNewPercent => 'Nuevo tipo %';
 
   @override
+  String get vatNewPercentInvalid => 'Un porcentaje entre 0 y 99,99.';
+
+  @override
   String get vatPdfNet => 'Base';
 
   @override
@@ -49258,11 +49287,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Tipo por defecto: lo usan las cuotas y todo lo que no tenga tipo propio';
 
   @override
-  String get vatRateIncomplete =>
-      'Cada tipo necesita un nombre y un porcentaje entre 0 y 99,99.';
+  String get vatRateLabelField => 'Nombre';
 
   @override
-  String get vatRateLabelField => 'Nombre';
+  String get vatRateNameRequired => 'Un tipo necesita un nombre.';
 
   @override
   String get vatRatePercentField => 'Tipo %';

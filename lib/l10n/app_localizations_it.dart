@@ -9903,6 +9903,15 @@ class AppLocalizationsIt extends AppLocalizations {
       'L\'impronta non corrisponde a questo dispositivo.';
 
   @override
+  String get devicesColBoard => 'Scheda';
+
+  @override
+  String get devicesColContact => 'Ultimo contatto';
+
+  @override
+  String get devicesColStatus => 'Stato';
+
+  @override
   String get directoryApproximate => 'Posizione approssimativa dell’indirizzo';
 
   @override
@@ -35507,6 +35516,18 @@ class AppLocalizationsIt extends AppLocalizations {
   String get sessionBookingCancelledLate => 'Annullata in ritardo.';
 
   @override
+  String get sessionBookingColumnClass => 'Corso';
+
+  @override
+  String get sessionBookingColumnDay => 'Giorno';
+
+  @override
+  String get sessionBookingColumnPlaces => 'Posti';
+
+  @override
+  String get sessionBookingColumnTime => 'Ora';
+
+  @override
   String get sessionBookingFailed => 'Non ha funzionato. Riprovi.';
 
   @override
@@ -36114,6 +36135,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String sessionRosterCheckedIn(String person) {
     return '$person è registrato/a.';
   }
+
+  @override
+  String get sessionRosterChooseOne =>
+      'Scegli una sessione nell\'elenco per vedere chi ha prenotato e chi è venuto.';
 
   @override
   String get sessionRosterClosedNote =>
@@ -48921,10 +48946,6 @@ class AppLocalizationsIt extends AppLocalizations {
       'Un nuovo valore da una data: il vecchio resta su ogni prestazione precedente, il nuovo si applica da quel giorno. Nulla viene riassegnato.';
 
   @override
-  String get vatChangeInvalid =>
-      'Servono una percentuale tra 0 e 99,99 e una data successiva all\'inizio dell\'aliquota.';
-
-  @override
   String get vatChangeNeedsSave =>
       'Salvi prima l\'aliquota; poi la modifichi per legge.';
 
@@ -49186,7 +49207,12 @@ class AppLocalizationsIt extends AppLocalizations {
       'Base: periodo della prestazione (IVA nel mese in cui la prestazione è eseguita; acconti nel mese dell\'incasso).';
 
   @override
-  String get vatEffectiveDate => 'Data di effetto (AAAA-MM-GG)';
+  String get vatEffectiveDate => 'Data di effetto';
+
+  @override
+  String vatEffectiveDateAfter(String date) {
+    return 'Un giorno successivo al $date, quando è iniziata l\'aliquota attuale.';
+  }
 
   @override
   String get vatEmpty => 'Nessuna aliquota — le fatture non espongono IVA.';
@@ -49306,6 +49332,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get vatNewPercent => 'Nuova aliquota %';
 
   @override
+  String get vatNewPercentInvalid => 'Una percentuale tra 0 e 99,99.';
+
+  @override
   String get vatPdfNet => 'Imponibile';
 
   @override
@@ -49321,11 +49350,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Aliquota predefinita — usata dagli abbonamenti e da tutto ciò che non ne ha una propria';
 
   @override
-  String get vatRateIncomplete =>
-      'Ogni aliquota richiede un nome e una percentuale tra 0 e 99,99.';
+  String get vatRateLabelField => 'Nome';
 
   @override
-  String get vatRateLabelField => 'Nome';
+  String get vatRateNameRequired => 'Un\'aliquota ha bisogno di un nome.';
 
   @override
   String get vatRatePercentField => 'Aliquota %';
