@@ -74,6 +74,8 @@ final rows = <Row>[
   stay("member: a permission route is the guard's business", '/settings', member),
   // #4695 -- an unknown address is said on a page of its own, never a silent landing
   stay('unknown route stays: the not-found page names it', '/nowhere', member),
+  go('the bare address opens the home', '/', member, '/reserve', RouteReason.unknownRoute),
+  go('the bare address with no workspace settles on Me', '/', zero, '/reserve', RouteReason.unknownRoute, settled: '/me'),
   go('unknown route with no workspace settles on Me', '/nowhere', zero, '/me', RouteReason.noWorkspace),
   // consent
   go('not accepted: a workspace route asks for consent', '/reserve', unconsented, '/consent', RouteReason.consentRequired),
