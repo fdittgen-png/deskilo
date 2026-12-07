@@ -43222,7 +43222,7 @@ abstract class AppLocalizations {
   /// **'Ordered on {date}'**
   String orderOrderedOnLine(String date);
 
-  /// sales orders: the orders list, editor and page (#4623)
+  /// the name of one order's page in its bar: the word and the order's number, a reference such as ORD-2026-0001 (#4623)
   ///
   /// In en, this message translates to:
   /// **'Order {number}'**

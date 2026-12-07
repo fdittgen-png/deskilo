@@ -18,7 +18,7 @@ class CustomerOrderCommands {
   /// (the editor only reads it to keep the line identities across saves).
   Future<CustomerOrder?> read(String workspaceId, String orderId) async {
     try {
-      return await _repository.order(workspaceId, orderId);
+      return await _repository.orderById(workspaceId, orderId);
     } on Object catch (e, st) {
       TraceLogger.instance.warn('money', 'an order could not be read back', error: e, stackTrace: st);
       return null;

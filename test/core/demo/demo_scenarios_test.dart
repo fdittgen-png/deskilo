@@ -2024,7 +2024,7 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
       final draft = all.firstWhere((o) => o.status == OrderStatus.draft);
       final rev = draft.draft!;
       final done = await orders.confirm(demoFirstSpaceId, draft.id, revision: rev.revision, version: rev.draftVersion);
-      final after = await orders.order(demoFirstSpaceId, draft.id);
+      final after = await orders.orderById(demoFirstSpaceId, draft.id);
       return all.any((o) => o.status == OrderStatus.confirmed && o.reference != null) &&
           done.reference.startsWith('ORD-') &&
           after.status == OrderStatus.confirmed &&

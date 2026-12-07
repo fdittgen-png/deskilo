@@ -172,3 +172,6 @@ demoFeatureImports money // #4690 the Demo's rentals (data/space_rental_reposito
 fileLength lib/features/money/domain/customer_quote.dart // #4712 a quote revision and its draft input name their payment-term profile (the revision's field read from the wire, the input's DocumentTerms); the file stood at 500
 fileLength lib/features/workspace/domain/workspace_feature.dart // #4623 the enum gains `salesOrders`, one value a line; the file stood at 576 (after #4690 spaceRental)
 fileLength lib/core/help/help_anchors.dart // #4623 the sales orders' anchor, one constant a line (the anchors are one registry); the file stood at 502 (after #3635 the roster)
+demoFeatureImports money // #4623 the Demo's sales orders (data/fake_customer_orders.dart) import their new domain (money/domain/customer_order.dart), the port they implement, which re-exports the line they carry: one import of a new domain
+demoFeatureImports money // #4623 the Demo's sales orders are read per space through the new domain's providers (demo_city_commerce_overrides.dart imports customer_order_providers.dart), as each domain's are: one import of a new domain
+fileLength lib/features/task_recorder/domain/coverage_manifest.dart // #4623 the three routes of the sales orders, one row a route as the quotes' (the manifest is one registry); the file stood at 523

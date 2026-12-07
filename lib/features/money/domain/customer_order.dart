@@ -14,6 +14,9 @@ import 'customer_quote.dart' show QuoteTotals;
 import 'customer_quote_lines.dart';
 import 'standalone_invoice.dart';
 
+// the line an order carries, for whoever reads an order (the Demo's orders among them)
+export 'standalone_invoice.dart' show StandaloneLine;
+
 /// Where an order stands. An order that was confirmed is never deleted.
 enum OrderStatus {
   draft,
@@ -262,7 +265,7 @@ class OrderRefusal implements TypedRefusal {
 abstract interface class CustomerOrderRepository {
   Future<List<CustomerOrder>> orders(String workspaceId);
 
-  Future<CustomerOrder> order(String workspaceId, String orderId);
+  Future<CustomerOrder> orderById(String workspaceId, String orderId);
 
   /// Creates an order ([orderId] null) or edits its working draft at [expectedVersion].
   Future<OrderSaved> saveDraft(

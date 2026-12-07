@@ -27327,7 +27327,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get orderAmountsOnConfirm =>
-      'Gli importi si calcolano quando confermate l\'ordine, secondo le vostre impostazioni fiscali.';
+      'Gli importi si calcolano quando conferma l\'ordine, secondo le Sue impostazioni fiscali.';
 
   @override
   String get orderCancelAction => 'Annulla l\'ordine';
@@ -27369,7 +27369,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get orderNoCustomers =>
-      'Aggiungete prima un cliente fatturato: un ordine si prende da uno di loro.';
+      'Aggiunga prima un cliente fatturato: un ordine si prende da uno di loro.';
 
   @override
   String get orderNoInvoiceYet =>
@@ -27377,7 +27377,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get orderNotAllowedAction =>
-      'Non potete farlo con gli ordini di questa attività.';
+      'Non può farlo con gli ordini di questa attività.';
 
   @override
   String orderOrderedOnLine(String date) {
@@ -27391,7 +27391,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get orderStale =>
-      'Questa bozza è cambiata da quando l\'avete aperta. Apritela di nuovo per vedere quella attuale.';
+      'Questa bozza è cambiata da quando l\'ha aperta. La apra di nuovo per vedere quella attuale.';
 
   @override
   String get orderStateRefused =>
@@ -27408,7 +27408,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get orderUnreached =>
-      'La risposta non è tornata, quindi non si sa se è stato fatto. Aprite l\'ordine per vedere a che punto è.';
+      'La risposta non è tornata, quindi non si sa se è stato fatto. Apra l\'ordine per vedere a che punto è.';
 
   @override
   String orderWantedBy(String date) {
@@ -27417,11 +27417,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get ordersEmpty =>
-      'Ancora nessun ordine. Prendete il primo da un cliente fatturato.';
+      'Ancora nessun ordine. Prenda il primo da un cliente fatturato.';
 
   @override
   String get ordersIntro =>
-      'Ciò che i vostri clienti fatturati hanno ordinato, tra l\'offerta e la fattura. Un ordine confermato non cambia mai; una modifica è un\'altra revisione. Un ordine non è una fattura: nulla è dovuto finché non lo fatturate.';
+      'Ciò che i Suoi clienti fatturati hanno ordinato, tra l\'offerta e la fattura. Un ordine confermato non cambia mai; una modifica è un\'altra revisione. Un ordine non è una fattura: nulla è dovuto finché non lo fattura.';
 
   @override
   String get ordersNew => 'Nuovo ordine';

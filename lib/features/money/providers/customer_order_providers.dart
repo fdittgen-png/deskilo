@@ -28,6 +28,6 @@ final customerOrdersProvider = FutureProvider.autoDispose.family<List<CustomerOr
 /// One order with its revisions, as the server answers it now.
 final customerOrderProvider = FutureProvider.autoDispose
     .family<CustomerOrder, ({String workspaceId, String orderId})>(
-      (ref, key) => ref.watch(customerOrderRepositoryProvider).order(key.workspaceId, key.orderId),
+      (ref, key) => ref.watch(customerOrderRepositoryProvider).orderById(key.workspaceId, key.orderId),
       retry: (_, _) => null,
     );

@@ -10,7 +10,7 @@ import '../../../features/money/domain/customer_quote.dart';
 import '../../../features/money/domain/quote_validity.dart';
 import '../../../features/money/domain/standalone_invoice.dart';
 import '../demo_table.dart';
-import 'demo_frozen_lines.dart';
+import 'fake_customer_orders.dart' show demoFrozenLine, demoFrozenTotal;
 
 class FakeCustomerQuoteRepository implements CustomerQuoteRepository {
   FakeCustomerQuoteRepository({

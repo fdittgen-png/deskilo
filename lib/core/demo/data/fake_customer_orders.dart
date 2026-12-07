@@ -4,14 +4,19 @@
 // with the server's own rules (1115): a draft has no amounts and no number, a
 // confirmation freezes the revision and takes the next reference, an amendment
 // is another revision, a stale version is refused, a confirmed order is
-// cancelled with its reason and never deleted.
+// cancelled with its reason and never deleted. #4166 -- a line of a Demo quote
+// or order is frozen here as the issuer freezes it (demoFrozenLine), and
+// Atelier du Marché's telephone order is seeded here (seedTelephoneOrders).
 import '../../../features/money/domain/customer_order.dart';
-import '../../../features/money/domain/standalone_invoice.dart';
 import '../demo_table.dart';
-import 'demo_frozen_lines.dart';
 
 class FakeCustomerOrderRepository implements CustomerOrderRepository {
-  FakeCustomerOrderRepository({this.mayIssue = _always, this.vatPercent = 20, this.currency = 'EUR', required this._clock});
+  FakeCustomerOrderRepository({
+    this.mayIssue = _always,
+    this.vatPercent = 20,
+    this.currency = 'EUR',
+    required this._clock,
+  });
 
   static bool _always() => true;
 
@@ -56,7 +61,12 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   }
 
   /// Seeds a draft (never confirmed) for [subjectId].
-  void seedDraft(String workspaceId, {required String subjectId, required List<StandaloneLine> lines, required DateTime orderedOn}) {
+  void seedDraft(
+    String workspaceId, {
+    required String subjectId,
+    required List<StandaloneLine> lines,
+    required DateTime orderedOn,
+  }) {
     final o = _Order('order-${_next++}', subjectId)..revisions.add(_Rev(1, orderedOn, _withIds(lines)));
     _of(workspaceId).add(o);
   }
@@ -68,7 +78,11 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     required String subjectId,
     required List<StandaloneLine> lines,
     required DateTime orderedOn,
-    ({DateTime? requestedOn, String buyerReference, String notes}) extras = (requestedOn: null, buyerReference: '', notes: ''),
+    ({DateTime? requestedOn, String buyerReference, String notes}) extras = (
+      requestedOn: null,
+      buyerReference: '',
+      notes: '',
+    ),
   }) {
     final rev = _Rev(1, orderedOn, _withIds(lines))
       ..requestedOn = extras.requestedOn
@@ -80,6 +94,40 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       ..reference = _newReference(orderedOn)
       ..status = OrderStatus.confirmed;
     _of(workspaceId).add(o);
+  }
+
+  /// Atelier du Marché's orders: a telephone order from Atelier Lumi taken on
+  /// [monday], confirmed, wanted three days later; and the draft of another
+  /// for Hanna Weiss, taken [today].
+  void seedTelephoneOrders(String workspaceId, {required DateTime monday, required DateTime today}) {
+    const aprons = StandaloneLine(
+      description: 'Linen apron',
+      quantity: '12',
+      unitCode: 'piece',
+      unitLabel: 'pc',
+      unEceCode: 'C62',
+      unitPrice: '24',
+    );
+    const workshop = StandaloneLine(
+      description: 'Workshop day',
+      quantity: '1',
+      unitCode: 'day',
+      unitLabel: 'd',
+      unEceCode: 'DAY',
+      unitPrice: '650',
+    );
+    seedConfirmed(
+      workspaceId,
+      subjectId: 'demo-customer-lumi',
+      lines: const [aprons],
+      orderedOn: monday,
+      extras: (
+        requestedOn: monday.add(const Duration(days: 3)),
+        buyerReference: 'By telephone',
+        notes: 'Delivered to the shop, rue du Port.',
+      ),
+    );
+    seedDraft(workspaceId, subjectId: 'demo-customer-weiss', lines: const [workshop], orderedOn: today);
   }
 
   String _newReference(DateTime on) => 'ORD-${on.year}-${(_reference++).toString().padLeft(4, '0')}';
@@ -126,7 +174,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   }
 
   @override
-  Future<CustomerOrder> order(String workspaceId, String orderId) async {
+  Future<CustomerOrder> orderById(String workspaceId, String orderId) async {
     _check('order');
     return _view(_find(workspaceId, orderId));
   }
@@ -171,7 +219,12 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   }
 
   @override
-  Future<OrderConfirmed> confirm(String workspaceId, String orderId, {required int revision, required int version}) async {
+  Future<OrderConfirmed> confirm(
+    String workspaceId,
+    String orderId, {
+    required int revision,
+    required int version,
+  }) async {
     _check('confirm', write: true);
     final o = _find(workspaceId, orderId);
     final rev = o.revisions.where((r) => r.revision == revision).firstOrNull;
@@ -262,3 +315,54 @@ class _Rev {
   /// The invoice line snapshots of a confirmed revision.
   List<Map<String, Object?>> frozen = const [];
 }
+
+/// A line of a Demo quote or order as the issuer freezes it when the document
+/// is sent or confirmed: the invoice line snapshot (`label`, the exact facts in
+/// `commercial`), never the input. Its amounts are worked out at the Demo
+/// seller's one rate, half up per line; nothing here is a second tax engine.
+/// [l] frozen at [vatPercent] in [currency].
+Map<String, Object?> demoFrozenLine(
+  StandaloneLine l, {
+  required int vatPercent,
+  required String currency,
+}) {
+  final quantity = double.tryParse(l.quantity) ?? 0;
+  final price = double.tryParse(l.unitPrice) ?? 0;
+  final net = (quantity * price * 100).round();
+  final tax = (net * vatPercent / 100).round();
+  return {
+    'kind': 'service',
+    'label': l.description,
+    'supply': l.supply,
+    'quantity': 1,
+    'vat_percent': vatPercent,
+    'amount_cents': net + tax,
+    'vat_category': 'S',
+    'commercial': {
+      'version': 1,
+      'line_id': l.lineId,
+      if (l.serviceId != null) 'service_id': l.serviceId,
+      'quantity': l.quantity,
+      'unit': {'code': l.unitCode, 'label': l.unitLabel, 'un_ece_code': l.unEceCode},
+      'supply': l.supply,
+      'unit_price': {
+        'amount': l.unitPrice,
+        'currency': currency,
+        'basis': l.grossPrice ? 'gross' : 'net',
+        'base_quantity': l.baseQuantity,
+      },
+      'tax_facts': {'category': 'S', 'vat_percent': vatPercent},
+      'amounts': {
+        'currency': currency,
+        'net_minor': '$net',
+        'tax_minor': '$tax',
+        'gross_minor': '${net + tax}',
+        'rule': 'half_up_per_line',
+      },
+    },
+  };
+}
+
+/// The total of frozen lines: the sum of their amounts.
+int demoFrozenTotal(List<Map<String, Object?>> frozen) =>
+    frozen.fold<int>(0, (sum, l) => sum + (l['amount_cents']! as int));

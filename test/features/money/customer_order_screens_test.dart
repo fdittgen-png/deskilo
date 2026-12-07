@@ -14,7 +14,6 @@ import 'package:deskilo/core/ui/kit/bottom_action_bar.dart';
 import 'package:deskilo/core/ui/kit/status_chip.dart';
 import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/domain/customer_order.dart';
-import 'package:deskilo/features/money/domain/standalone_invoice.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_order_editor_screen.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_order_screen.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_orders_screen.dart';
@@ -212,7 +211,7 @@ void main() {
     expect(find.byType(BottomActionBar), findsNothing);
     await _more(tester, 'order-amend');
     expect(setup.orders.calls, contains('amend'));
-    final after = await setup.orders.order(setup.workspaceId, 'order-1');
+    final after = await setup.orders.orderById(setup.workspaceId, 'order-1');
     expect(after.revisions, hasLength(2));
     expect(after.draft, isNotNull);
   });
@@ -227,7 +226,7 @@ void main() {
     await tester.enterText(find.byKey(const ValueKey('order-cancel-reason-field')), 'The customer changed their mind');
     await tester.tap(find.byKey(const ValueKey('order-cancel-confirm')));
     await _settle(tester);
-    final after = await setup.orders.order(setup.workspaceId, 'order-1');
+    final after = await setup.orders.orderById(setup.workspaceId, 'order-1');
     expect(after.status, OrderStatus.cancelled);
     expect(after.cancelReason, 'The customer changed their mind');
     expect(find.byKey(const ValueKey('order-cancel-reason')), findsOneWidget);
@@ -239,7 +238,7 @@ void main() {
     expect(find.byKey(const ValueKey('order-amounts-on-confirm')), findsOneWidget);
     await tester.tap(_inBar('order-confirm'));
     await _settle(tester);
-    final after = await setup.orders.order(setup.workspaceId, 'order-2');
+    final after = await setup.orders.orderById(setup.workspaceId, 'order-2');
     expect(after.status, OrderStatus.confirmed);
     expect(after.reference, startsWith('ORD-'));
   });
@@ -250,7 +249,7 @@ void main() {
     await tester.tap(_inBar('order-confirm'));
     await _settle(tester);
     expect(find.text(_en.orderIncomplete('line_1_quantity')), findsOneWidget);
-    expect((await setup.orders.order(setup.workspaceId, 'order-2')).status, OrderStatus.draft);
+    expect((await setup.orders.orderById(setup.workspaceId, 'order-2')).status, OrderStatus.draft);
   });
 
   testWidgets('a first draft is discarded with its order, and the page goes back to the list', (tester) async {
@@ -271,7 +270,7 @@ void main() {
     await _settle(tester);
     expect(find.text(_en.quoteDraftSaved), findsOneWidget);
     // someone else saved meanwhile: the next save names a version that is no longer current
-    final current = (await setup.orders.order(setup.workspaceId, 'order-2')).draft!;
+    final current = (await setup.orders.orderById(setup.workspaceId, 'order-2')).draft!;
     await setup.orders.saveDraft(
       setup.workspaceId,
       input: const OrderDraftInput(subjectId: 'c-1', lines: [_aprons]),

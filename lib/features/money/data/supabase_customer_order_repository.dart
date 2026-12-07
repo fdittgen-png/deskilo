@@ -1,13 +1,15 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4623 (SO1b) -- sales orders over the RPCs of 1115. A server refusal becomes
-// a typed [OrderRefusal]; a transport failure passes through untouched (a write
+// a typed [OrderRefusal]; any other failure passes through untouched (a write
 // is never retried here: the screen offers the retry).
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/codes/dk_code.dart';
-import '../../../core/codes/pg_code.dart';
+import '../../../core/data/app_failure_from.dart';
+import '../../../core/failure/app_failure.dart';
+import '../../../core/trace/trace_logger.dart';
 import '../domain/customer_order.dart';
 
 class SupabaseCustomerOrderRepository implements CustomerOrderRepository {
@@ -25,7 +27,7 @@ class SupabaseCustomerOrderRepository implements CustomerOrderRepository {
   }
 
   @override
-  Future<CustomerOrder> order(String workspaceId, String orderId) async => CustomerOrder.fromJson(
+  Future<CustomerOrder> orderById(String workspaceId, String orderId) async => CustomerOrder.fromJson(
     await _asRefusal(
       () => _client.rpc<Object?>(
         'customer_order_v1',
@@ -112,26 +114,25 @@ class SupabaseCustomerOrderRepository implements CustomerOrderRepository {
   /// The server's refusals of 1115 by code, the quotes' own: DKQ02 stale,
   /// DKQ01/DKQ03/DKQ05 the state, DKQ06 and DKI01 an incomplete order (the
   /// detail names the facts), DKQ10 switched off, DKN01 and DKQ07 not allowed.
+  /// Anything else passes through untouched.
   Future<T> _asRefusal<T>(Future<T> Function() body) async {
     try {
       return await body();
-    } on PostgrestException catch (e, st) {
-      // trace-exempt: a refusal is rethrown typed with its cause and stack; a
-      // failure that is not one passes through untouched.
-      final kind = switch (e.code) {
+    } on Object catch (e, st) {
+      final failure = appFailureFrom(e);
+      TraceLogger.instance.log(TraceLevel.info, 'money', 'an order command or read: $failure', error: e, stackTrace: st);
+      if (failure is! Refusal) rethrow;
+      final kind = switch (failure.code) {
         DkCode.dkq02 => OrderRefusalKind.stale,
         DkCode.dkq01 || DkCode.dkq03 || DkCode.dkq05 => OrderRefusalKind.state,
         DkCode.dkq06 || DkCode.dki01 => OrderRefusalKind.incomplete,
         DkCode.dkq10 => OrderRefusalKind.featureOff,
-        DkCode.dkn01 || DkCode.dkq07 || PgCode.invalidAuthorization => OrderRefusalKind.notAllowed,
+        DkCode.dkn01 || DkCode.dkq07 => OrderRefusalKind.notAllowed,
         _ => null,
       };
       if (kind == null) rethrow;
-      final detail = e.details?.toString() ?? '';
-      Error.throwWithStackTrace(
-        OrderRefusal(kind, missing: detail.isEmpty ? const [] : detail.split(',')),
-        st,
-      );
+      final detail = failure.details ?? '';
+      Error.throwWithStackTrace(OrderRefusal(kind, missing: detail.isEmpty ? const [] : detail.split(',')), st);
     }
   }
 }

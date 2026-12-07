@@ -26,7 +26,7 @@
   },
   "orderPageTitle": "Order {number}",
   "@orderPageTitle": {
-    "description": "sales orders: the orders list, editor and page (#4623)",
+    "description": "the name of one order's page in its bar: the word and the order's number, a reference such as ORD-2026-0001 (#4623)",
     "placeholders": {
       "number": {
         "type": "String"

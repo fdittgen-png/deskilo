@@ -7,6 +7,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/ui/form_kit.dart';
@@ -172,7 +173,7 @@ class _CancelDialogState extends State<_CancelDialog> {
       content: AppTextField(
         key: const ValueKey('order-cancel-reason-field'),
         controller: _reason,
-        maxLength: 500,
+        maxLength: TextLimits.salesOrderCancelReason,
         label: l10n.orderCancelReason,
       ),
       actions: [

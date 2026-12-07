@@ -147,6 +147,7 @@ class _CustomerOrderScreenState extends ConsumerState<CustomerOrderScreen> {
     final read = id == null ? null : ref.watch(customerOrderProvider((workspaceId: id, orderId: widget.orderId)));
     // The bar and the actions say what was read: while the read has failed
     // they stay away, so nothing is offered on an answer of before.
+    // #4414 kept: a guard on the actions, the failure is drawn by AsyncReadBody
     final order = read == null || read.hasError ? null : read.value;
     final acts = id != null && order != null && canIssue && order.openForActions;
     final actions = acts ? _actions(id, order) : const <Widget>[];

@@ -25,7 +25,6 @@ import '../../../../core/ui/kit/bottom_action_bar.dart';
 import '../../../../core/ui/kit/page_title.dart';
 import '../../domain/billing_customer.dart';
 import '../../domain/customer_order.dart';
-import '../../domain/standalone_invoice.dart';
 import '../../providers/billing_customer_providers.dart';
 import '../../providers/business_day_provider.dart';
 import '../../providers/customer_order_providers.dart';
@@ -187,6 +186,7 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
         : ref.watch(customerOrderProvider((workspaceId: id, orderId: widget.orderId)));
     // The working draft is taken before the page under it is built, so the
     // bar's actions and the fields say the same order from the first frame.
+    // #4414 kept: a guard on the draft taken, the failure is drawn below
     if (read != null && read.hasValue && !read.hasError) _form.load(read.requireValue);
     final Widget body;
     if (id == null) {
