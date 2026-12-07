@@ -7019,6 +7019,7 @@ const List<String> uiKeyPatterns = [
   'session-take-{}',
   'session-teacher-{}',
   'session-timetable-add-day-{}',
+  'session-timetable-column-{}',
   'session-timetable-day-{}',
   'session-timetable-entry-{}',
   'session-timetable-open-{}',
