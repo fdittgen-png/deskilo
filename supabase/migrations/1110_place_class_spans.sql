@@ -24,7 +24,7 @@ begin
   if auth.uid() is null or not public.is_member_of(p_workspace_id) then
     raise exception 'the classes of a business are read by its members' using errcode = 'DKN01', detail = 'not_allowed';
   end if;
-  if p_to <= p_from or p_to - p_from > interval '62 days' then
+  if p_to <= p_from or p_to - p_from > make_interval(days => 62) then
     raise exception 'a window of at most 62 days' using errcode = 'DKN01', detail = 'window';
   end if;
   return query
@@ -49,7 +49,7 @@ begin
     raise exception 'when a room''s place is booked is read by whoever manages the services' using errcode = 'DKN01',
           detail = 'not_allowed';
   end if;
-  if p_to <= p_from or p_to - p_from > interval '62 days' then
+  if p_to <= p_from or p_to - p_from > make_interval(days => 62) then
     raise exception 'a window of at most 62 days' using errcode = 'DKN01', detail = 'window';
   end if;
   return query

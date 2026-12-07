@@ -4,6 +4,7 @@
 // it occupies: on an office, the office, its desks and their seats; on a desk, the desk and its seats; on a seat, that
 // seat; on the plan's level, the whole plan. Outside its span it holds nothing. A held seat that was free reads
 // blocked; one already booked keeps its own state.
+import 'package:deskilo/core/places/place_class_span.dart';
 import 'package:deskilo/core/theme/seat_state_colors.dart';
 import 'package:deskilo/features/plan/domain/desk.dart';
 import 'package:deskilo/features/plan/domain/floor_plan.dart';
@@ -11,7 +12,6 @@ import 'package:deskilo/features/plan/domain/grid_geometry.dart';
 import 'package:deskilo/features/plan/domain/office.dart';
 import 'package:deskilo/features/plan/domain/seat.dart';
 import 'package:deskilo/features/plan/presentation/seat_occupancy.dart';
-import 'package:deskilo/features/reservations/domain/place_class_span.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 Office _office(String id) => Office(
@@ -60,7 +60,7 @@ PlaceClassSpan _class(
   int startHour = 9,
   int endHour = 10,
 }) => PlaceClassSpan(
-  placeKind: kind,
+  placeKind: PlaceKind.of(kind),
   placeId: id,
   startsAt: DateTime.utc(2030, 3, 5, startHour),
   endsAt: DateTime.utc(2030, 3, 5, endHour),

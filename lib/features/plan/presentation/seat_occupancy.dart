@@ -5,9 +5,9 @@
 // the per-seat paint states and the online (presence-dot) seats. Formerly
 // duplicated between plan_screen and reserve_screen ("same rule as the
 // Plan tab").
+import '../../../core/places/place_class_span.dart';
 import '../../../core/presence/presence_rules.dart';
 import '../../profile/domain/profile.dart';
-import '../../reservations/domain/place_class_span.dart';
 import '../../reservations/domain/reservation.dart';
 import '../../reservations/domain/seat_state_logic.dart';
 import '../../workspace/domain/member.dart';
@@ -246,20 +246,20 @@ Map<String, List<SeatDaySegment>> seatDaySegmentsFor({
     if (!span.overlaps(from, to)) continue;
     final held = (state: SeatState.blocked, label: label(span.title));
     final offices = switch (span.placeKind) {
-      'level' when span.placeId == plan.levelId => {for (final o in plan.offices) o.id},
-      'office' => {span.placeId},
+      PlaceKind.level when span.placeId == plan.levelId => {for (final o in plan.offices) o.id},
+      PlaceKind.office => {span.placeId},
       _ => <String>{},
     };
     final desks = {
       for (final d in plan.desks)
-        if (offices.contains(d.officeId) || (span.placeKind == 'desk' && d.id == span.placeId)) d.id,
+        if (offices.contains(d.officeId) || (span.placeKind == PlaceKind.desk && d.id == span.placeId)) d.id,
     };
     for (final id in [...offices, ...desks]) {
       spaces.putIfAbsent(id, () => held);
     }
     seats.addAll([
       for (final seat in plan.seats)
-        if (desks.contains(seat.deskId) || (span.placeKind == 'seat' && seat.id == span.placeId)) seat.id,
+        if (desks.contains(seat.deskId) || (span.placeKind == PlaceKind.seat && seat.id == span.placeId)) seat.id,
     ]);
   }
   return (spaces: spaces, seats: seats);

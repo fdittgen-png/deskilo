@@ -4,7 +4,7 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../domain/place_class_span.dart';
+import '../../../core/places/place_class_span.dart';
 
 class SupabasePlaceClassSpans implements PlaceClassSpansReader {
   const SupabasePlaceClassSpans(this._client);
@@ -26,15 +26,16 @@ class SupabasePlaceClassSpans implements PlaceClassSpansReader {
       },
     );
     return [
-      for (final row in rows.cast<Map<String, Object?>>())
-        if (JsonReader.of(row, context: 'place_class_spans') case final r)
-          PlaceClassSpan(
-            placeKind: r.string('place_kind'),
-            placeId: r.string('place_id'),
-            startsAt: DateTime.parse(r.string('starts_at')),
-            endsAt: DateTime.parse(r.string('ends_at')),
-            title: r.stringOr('title'),
-          ),
+      for (final row in rows)
+        if (row is Map<String, Object?>)
+          if (JsonReader.of(row, context: 'place_class_spans') case final r)
+            PlaceClassSpan(
+              placeKind: PlaceKind.of(r.string('place_kind')),
+              placeId: r.string('place_id'),
+              startsAt: DateTime.parse(r.string('starts_at')),
+              endsAt: DateTime.parse(r.string('ends_at')),
+              title: r.stringOr('title'),
+            ),
     ];
   }
 }

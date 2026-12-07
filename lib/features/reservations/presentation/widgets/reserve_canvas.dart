@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/places/place_class_span.dart';
 import '../../../../core/settings/directory_windows.dart';
 import '../../../../core/theme/seat_state_colors.dart' show SeatState;
 import '../../../../core/time/clock.dart';
@@ -18,7 +19,6 @@ import '../../../profile/domain/profile.dart';
 import '../../../workspace/domain/member.dart';
 import '../../../workspace/domain/workspace_feature.dart';
 import '../../../workspace/providers/workspace_providers.dart';
-import '../../domain/place_class_span.dart';
 import '../../domain/reservation.dart';
 import '../../domain/space_code.dart';
 import '../../providers/reservation_providers.dart' show placeClassSpansProvider;

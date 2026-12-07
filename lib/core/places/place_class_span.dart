@@ -5,6 +5,19 @@
 // takes part.
 import 'package:meta/meta.dart';
 
+/// The kind of place a class room is (1105's place_kind); [unknown] for a kind this app does not know.
+enum PlaceKind {
+  seat,
+  desk,
+  office,
+  level,
+  unknown;
+
+  /// The kind [wire] names, or [unknown].
+  static PlaceKind of(String wire) =>
+      values.firstWhere((k) => k.name == wire, orElse: () => unknown);
+}
+
 @immutable
 class PlaceClassSpan {
   const PlaceClassSpan({
@@ -15,8 +28,7 @@ class PlaceClassSpan {
     required this.title,
   });
 
-  /// `seat`, `desk`, `office` or `level`.
-  final String placeKind;
+  final PlaceKind placeKind;
   final String placeId;
   final DateTime startsAt;
   final DateTime endsAt;
