@@ -90,5 +90,7 @@
   "bookMappingHistory": "Versions précédentes",
   "bookMappingHistoryLine": "À partir du {date} : {account}",
   "bookChartRefused": "Le serveur ne l’a pas accepté. Réessayez dans un instant.",
-  "masterDataBookChartDesc": "Les comptes de chaque site, et le compte où passe chaque type d’écriture."
+  "masterDataBookChartDesc": "Les comptes de chaque site, et le compte où passe chaque type d’écriture.",
+  "bookPickIssuer": "Choisissez de qui sont ces livres pour enregistrer.",
+  "bookOpenChart": "Les associer dans le plan comptable"
 }

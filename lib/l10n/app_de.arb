@@ -3336,6 +3336,7 @@
   "bookMappingRequired": "Erforderlich",
   "bookMappingSaved": "Ab {date} bucht {kind} auf {account}.",
   "bookMappingsTitle": "Auf welches Konto jede Buchung geht",
+  "bookOpenChart": "Im Kontenplan zuordnen",
   "bookPeriodsClose": "Periode abschließen",
   "@bookPeriodsClose": {
     "description": "#2365 accounting periods"
@@ -3432,6 +3433,7 @@
   "@bookPeriodsTo": {
     "description": "#2365 accounting periods"
   },
+  "bookPickIssuer": "Wählen Sie, wessen Bücher das sind, um zu speichern.",
   "bookProblemCurrency": "Für diese Währung ist keine geprüfte Zahl von Nachkommastellen hinterlegt.",
   "bookProblemExternal": "Nennen Sie das externe System, das die offiziellen Bücher führt.",
   "bookProblemFiscal": "Ein Geschäftsjahr beginnt an einem Tag, den jedes Jahr hat (nie am 29. Februar).",

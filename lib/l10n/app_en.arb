@@ -7996,6 +7996,10 @@
   "@bookMappingsTitle": {
     "description": "#1869 B chart of accounts"
   },
+  "bookOpenChart": "Map them in the chart of accounts",
+  "@bookOpenChart": {
+    "description": "#4645 the accounting book as a task"
+  },
   "bookPeriodsClose": "Close a period",
   "@bookPeriodsClose": {
     "description": "#2365 accounting periods"
@@ -8091,6 +8095,10 @@
   "bookPeriodsTo": "Last day",
   "@bookPeriodsTo": {
     "description": "#2365 accounting periods"
+  },
+  "bookPickIssuer": "Choose whose books these are to save.",
+  "@bookPickIssuer": {
+    "description": "#4645 the accounting book as a task"
   },
   "bookProblemCurrency": "This currency has no reviewed number of decimals.",
   "@bookProblemCurrency": {

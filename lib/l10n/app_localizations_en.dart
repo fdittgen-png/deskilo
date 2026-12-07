@@ -6065,6 +6065,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bookMappingsTitle => 'Which account each entry books to';
 
   @override
+  String get bookOpenChart => 'Map them in the chart of accounts';
+
+  @override
   String get bookPeriodsClose => 'Close a period';
 
   @override
@@ -6132,6 +6135,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bookPeriodsTo => 'Last day';
+
+  @override
+  String get bookPickIssuer => 'Choose whose books these are to save.';
 
   @override
   String get bookProblemCurrency =>
