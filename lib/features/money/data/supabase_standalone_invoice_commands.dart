@@ -10,6 +10,10 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../domain/previewed_document.dart';
 import '../domain/standalone_invoice.dart';
 
+/// #4712 -- the command that names a document's payment terms (1114), for an invoice draft here and a quote's draft in
+/// [SupabaseCustomerQuoteRepository].
+const setDocumentPaymentTermsRpc = 'set_document_payment_terms_v1';
+
 class SupabaseStandaloneInvoiceCommands implements StandaloneInvoiceCommands {
   SupabaseStandaloneInvoiceCommands(this._client);
 
@@ -40,7 +44,7 @@ class SupabaseStandaloneInvoiceCommands implements StandaloneInvoiceCommands {
     final terms = draft.terms;
     if (terms != null) {
       await _client.rpc<Object?>(
-        'set_document_payment_terms_v1',
+        setDocumentPaymentTermsRpc,
         params: {
           'p_workspace_id': workspaceId,
           'p_document': 'invoice_draft',

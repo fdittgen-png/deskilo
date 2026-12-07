@@ -166,6 +166,8 @@ class DocumentComposer extends ConsumerWidget {
     final namesPieces = pieces && featureOn(keys, 'stockTags', byDefault: false);
     final units = ref.watch(lineUnitOfferProvider((workspaceId: workspaceId, itemId: null, supplierId: null, use: LineUnitUse.sell, builtIn: const <LineUnit>[]))).units;
     final typed = onReferenceChanged ?? () {};
+    // #4712 -- the payment-term profiles the document may name
+    final terms = documentTermsOffer(ref, workspaceId);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -211,16 +213,19 @@ class DocumentComposer extends ConsumerWidget {
           },
         ),
         const FormGap(),
-        DocumentTermsField(
-          workspaceId: workspaceId,
-          profileId: draft.termsProfileId,
-          keyPrefix: p,
-          locked: locked,
-          onChanged: (id) {
-            draft.termsProfileId = id;
-            onChanged();
-          },
-        ),
+        if (terms.isNotEmpty) ...[
+          DocumentTermsField(
+            key: ValueKey('$p-terms'),
+            offer: terms,
+            profileId: draft.termsProfileId,
+            locked: locked,
+            onChanged: (id) {
+              draft.termsProfileId = id;
+              onChanged();
+            },
+          ),
+          const FormGap(),
+        ],
         AppTextField(
           key: ValueKey('$p-reference'),
           controller: draft.reference,

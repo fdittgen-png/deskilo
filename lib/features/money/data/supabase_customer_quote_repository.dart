@@ -9,6 +9,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../core/codes/dk_code.dart';
 import '../../../core/codes/pg_code.dart';
 import '../domain/customer_quote.dart';
+import 'supabase_standalone_invoice_commands.dart' show setDocumentPaymentTermsRpc;
 
 class SupabaseCustomerQuoteRepository implements CustomerQuoteRepository {
   const SupabaseCustomerQuoteRepository(this._client);
@@ -69,7 +70,7 @@ class SupabaseCustomerQuoteRepository implements CustomerQuoteRepository {
     if (terms != null) {
       await _asRefusal(
         () => _client.rpc<Object?>(
-          'set_document_payment_terms_v1',
+          setDocumentPaymentTermsRpc,
           params: {
             'p_workspace_id': workspaceId,
             'p_document': 'quote',

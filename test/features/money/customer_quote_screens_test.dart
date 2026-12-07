@@ -686,7 +686,9 @@ void main() {
       final field = find.byKey(const ValueKey('quote-terms'));
       expect(field, findsOneWidget);
       expect(find.text(_en.documentTermsCustomer), findsOneWidget, reason: "none named: the customer's own");
-      tester.widget<DropdownButtonFormField<String?>>(field).onChanged!('${setup.workspaceId}-terms-45eom');
+      await tester.tap(field);
+      await _settle(tester);
+      await tester.tap(find.text('45 days end of month').last);
       await _settle(tester);
       expect(find.textContaining('45'), findsWidgets, reason: 'what the named profile says, under the field');
       await tester.tap(find.byKey(const ValueKey('quote-save-draft')));

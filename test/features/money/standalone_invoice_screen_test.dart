@@ -166,28 +166,35 @@ void main() {
     expect(tester.widget<AppDateField>(await reveal(tester, 'standalone-due-date')).value, addCalendarDays(day, 21));
   });
 
+  /// #4712 -- names [choice] (a profile's name, or the customer's terms) in the invoice's payment terms, as a person picks it.
+  Future<void> chooseTerms(WidgetTester tester, String choice) async {
+    await tester.tap(await reveal(tester, 'standalone-terms'));
+    await settle(tester);
+    await tester.tap(find.text(choice).last);
+    await settle(tester);
+  }
+
+  /// The due date the composer shows.
+  Future<DateTime?> dueShown(WidgetTester tester) async =>
+      tester.widget<AppDateField>(await reveal(tester, 'standalone-due-date')).value;
+
   testWidgets("#4712 the invoice follows the customer's terms until it names a profile, whose due date it then proposes", (tester) async {
     await open(tester, const Size(390, 844), extra: [invoiceDueDaysProvider.overrideWithValue(21)]);
     final zone = container.read(currentWorkspaceProvider).value!.timezone;
     final day = businessDateOf(container.read(clockProvider).now(), zone);
-    final field = await reveal(tester, 'standalone-terms');
-    expect(tester.widget<DropdownButtonFormField<String?>>(field).initialValue, isNull, reason: "none named: the customer's own");
+    expect(await reveal(tester, 'standalone-terms'), findsOneWidget);
+    expect(find.text("The customer's terms"), findsOneWidget, reason: "none named: the customer's own");
     // the Demo business's starter profile `p_45eom`: 45 days, end of month
-    tester.widget<DropdownButtonFormField<String?>>(field).onChanged!('$demoFirstSpaceId-terms-45eom');
-    await settle(tester);
-    expect(tester.widget<AppDateField>(await reveal(tester, 'standalone-due-date')).value,
-        paymentTermDueOn(day, 45, endOfMonth: true));
-    tester.widget<DropdownButtonFormField<String?>>(await reveal(tester, 'standalone-terms')).onChanged!(null);
-    await settle(tester);
-    expect(tester.widget<AppDateField>(await reveal(tester, 'standalone-due-date')).value, addCalendarDays(day, 21),
-        reason: "back to the customer's terms, back to the registered term");
+    await chooseTerms(tester, '45 days end of month');
+    expect(await dueShown(tester), paymentTermDueOn(day, 45, endOfMonth: true));
+    await chooseTerms(tester, "The customer's terms");
+    expect(await dueShown(tester), addCalendarDays(day, 21), reason: "back to the customer's terms, back to the registered term");
   });
 
   testWidgets('#4712 an invoice that names its terms is checked and issued', (tester) async {
     await open(tester, const Size(1440, 900));
     await chooseCustomer(tester);
-    tester.widget<DropdownButtonFormField<String?>>(await reveal(tester, 'standalone-terms')).onChanged!('$demoFirstSpaceId-terms-45eom');
-    await settle(tester);
+    await chooseTerms(tester, '45 days end of month');
     await fillLine(tester, quantity: '1');
     await tapVisible(tester, 'standalone-check');
     expect(await reveal(tester, 'standalone-preview'), findsOneWidget);

@@ -1560,6 +1560,7 @@ const Set<String> uiKeys = {
   'document-provider',
   'document-role',
   'document-save',
+  'document-terms-choice',
   'document-title',
   'document-url',
   'documents-add',
