@@ -6,10 +6,13 @@
 // with the walks themselves.
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/app/router.dart';
+import 'package:deskilo/core/demo/data/bank_statement_repository.dart';
 import 'package:deskilo/core/demo/demo_link.dart';
 import 'package:deskilo/core/demo/demo_persona.dart';
 import 'package:deskilo/core/demo/seed/demo_newcomers_seed.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
+import 'package:deskilo/features/money/domain/bank/bank_records.dart';
+import 'package:deskilo/features/money/providers/bank_statement_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -172,5 +175,46 @@ void main() {
     expect(decided.status, EventStatus.confirmed, reason: 'the decision is taken');
     expect(decided.subjectMemberId, 'member-2', reason: "Bruno's own request: he reads its answer in his events");
     expect(accept, findsNothing, reason: 'it leaves the decisions waiting');
+  });
+
+  testWidgets('walk 5: the bank lines are matched after the match is shown; the 42.00 without a reference waits', (
+    tester,
+  ) async {
+    final (journey, container) = await _open(tester, persona: DemoPersona.owner, to: '/money/accounting');
+    expect(_path(container), '/money/accounting');
+    final bank = container.read(bankStatementRepositoryProvider) as FakeBankStatementRepository;
+    final money = journey.fixture.money;
+    final statement = (await bank.fetchStatements('ws-1')).singleWhere((s) => s.statementRef == 'DEMO-NTFCTN-1');
+    expect(
+      (await bank.fetchLines(statement.id)).where((l) => l.status == BankLineStatus.matched),
+      isEmpty,
+      reason: 'none matched as the walk starts',
+    );
+
+    // The page leads with the bank lines to match; the statement; the matches its references find.
+    await tester.tap(find.byKey(const ValueKey('accounting-status-bank')));
+    await _settle(tester);
+    await tester.tap(find.byKey(ValueKey('bank-statement-${statement.id}')));
+    await _settle(tester);
+    await tester.tap(find.byKey(const ValueKey('bank-confirm-references')));
+    await _settle(tester);
+    // Shown before they are confirmed (#4053): nothing is matched yet.
+    expect(find.byKey(const ValueKey('bank-batch-confirm')), findsOneWidget);
+    expect((await bank.fetchLines(statement.id)).where((l) => l.status == BankLineStatus.matched), isEmpty);
+    await tester.tap(find.byKey(const ValueKey('bank-batch-confirm')));
+    await _settle(tester);
+
+    final lines = await bank.fetchLines(statement.id);
+    final matched = [
+      for (final l in lines)
+        if (l.status == BankLineStatus.matched) l,
+    ];
+    expect(matched, hasLength(2), reason: 'the two payments that carry their invoice reference');
+    for (final l in matched) {
+      expect(money.invoiceMatchesStore[l.invoiceId], isNotNull, reason: 'its invoice now reads paid');
+    }
+    final lumen = lines.singleWhere((l) => l.amountCents == 4200);
+    expect(lumen.counterpartyName, contains('Studio Lumen'));
+    expect(lumen.status, isNot(BankLineStatus.matched), reason: 'no reference: it waits for a person');
   });
 }
