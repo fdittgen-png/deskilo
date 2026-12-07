@@ -23,6 +23,7 @@ import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/rights_requests.dart';
@@ -210,24 +211,18 @@ class _RightsRequestsSheet extends ConsumerWidget {
           }
         },
         builder: (context, refresh) => [
-          RadioGroup<String>(
+          // the kit's choice: the task knows it was changed (#4660)
+          AppChoiceChips<String>(
             key: const ValueKey('rights-requests-tile-radio-group'),
-            groupValue: kind,
-            onChanged: (value) {
-              kind = value ?? kind;
+            choices: [
+              for (final k in rightsRequestKinds)
+                AppChoice(value: k, label: rightsKindLabel(l10n, k), key: ValueKey('rights-kind-$k')),
+            ],
+            selected: kind,
+            onSelected: (value) {
+              kind = value;
               refresh();
             },
-            child: Column(
-              children: [
-                for (final k in rightsRequestKinds)
-                  RadioListTile<String>(
-                    key: ValueKey('rights-kind-$k'),
-                    contentPadding: EdgeInsets.zero,
-                    value: k,
-                    title: Text(rightsKindLabel(l10n, k)),
-                  ),
-              ],
-            ),
           ),
           const FormGap(),
           AppTextField(
