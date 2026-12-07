@@ -14623,6 +14623,13 @@ class AppLocalizationsEs extends AppLocalizations {
       'Tarjetas QR imprimibles por puesto, mesa, oficina y planta — escanee para reservar o fichar.';
 
   @override
+  String get featureSpaceRentalDesc =>
+      'Alquile una oficina o una planta de su empresa a un cliente de facturación por horas, medias jornadas o días. La reserva ocupa el espacio y su precio, según las tarifas de alquiler del espacio, se cobra al cliente.';
+
+  @override
+  String get featureSpaceRentalTitle => 'Alquiler de espacios';
+
+  @override
   String get featureStandaloneInvoicingDesc =>
       'Facturar hoy a un cliente identificado una prestación realizada o un entregable acordado, con líneas detalladas y fechas explícitas, sin reserva, suscripción ni mes detrás. El servidor calcula cada importe; usted confirma una vista previa y emite la factura. Desactivado: las facturas se emiten por miembro y mes como antes.';
 
@@ -23312,6 +23319,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get masterDataSitesDesc => 'Sus direcciones y las plantas de cada una';
+
+  @override
+  String get masterDataSpaceRentalDesc =>
+      'Lo que cuesta alquilar cada oficina o planta por hora, media jornada o día.';
 
   @override
   String get masterDataSupplierContactRolesDesc =>
@@ -40364,6 +40375,44 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get spaceRatingClear => 'Sin valoración';
+
+  @override
+  String get spaceRentalCustomerGone =>
+      'Este cliente está archivado o ya no es un cliente de facturación.';
+
+  @override
+  String spaceRentalDone(String customer) {
+    return 'Alquilado a $customer; el precio se carga en su cuenta.';
+  }
+
+  @override
+  String get spaceRentalFeesNone =>
+      'Aún no hay tarifa de alquiler: fije al menos una para alquilar este espacio.';
+
+  @override
+  String get spaceRentalFeesSaved => 'Tarifas de alquiler guardadas.';
+
+  @override
+  String get spaceRentalFeesTitle => 'Tarifas de alquiler';
+
+  @override
+  String get spaceRentalNoFee =>
+      'Este espacio no tiene tarifa de alquiler para esta duración. Fije primero sus tarifas.';
+
+  @override
+  String get spaceRentalPerHalfDay => 'Por media jornada';
+
+  @override
+  String get spaceRentalPricesHint =>
+      'Se cobra el total más bajo de estas tarifas para el tiempo elegido.';
+
+  @override
+  String get spaceRentalRentOut => 'Alquilar';
+
+  @override
+  String spaceRentalTaskTitle(String place) {
+    return 'Alquilar $place';
+  }
 
   @override
   String get spaceRunByAssociation => 'Gestionado por una asociación';

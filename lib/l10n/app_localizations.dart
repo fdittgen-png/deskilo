@@ -23422,6 +23422,18 @@ abstract class AppLocalizations {
   /// **'Printable QR cards per seat, desk, office and level — scan to reserve or check in.'**
   String get featureSpaceQrCodesDesc;
 
+  /// #4690 renting out a space
+  ///
+  /// In en, this message translates to:
+  /// **'Rent an office or a level of your business to a billing customer by the hour, half day or day. The booking holds the place, and its price, from the place’s rental prices, is charged to the customer.'**
+  String get featureSpaceRentalDesc;
+
+  /// #4690 renting out a space
+  ///
+  /// In en, this message translates to:
+  /// **'Renting out spaces'**
+  String get featureSpaceRentalTitle;
+
   /// #4165 feature switch: featureStandaloneInvoicingDesc
   ///
   /// In en, this message translates to:
@@ -36687,6 +36699,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your addresses and the levels at each'**
   String get masterDataSitesDesc;
+
+  /// #4690 renting out a space
+  ///
+  /// In en, this message translates to:
+  /// **'What renting out each office or level costs by the hour, half day or day.'**
+  String get masterDataSpaceRentalDesc;
 
   /// #4518 supplier contacts: masterDataSupplierContactRolesDesc
   ///
@@ -63709,6 +63727,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No rating'**
   String get spaceRatingClear;
+
+  /// #4690 renting out a space
+  ///
+  /// In en, this message translates to:
+  /// **'This customer is archived or no longer a billing customer.'**
+  String get spaceRentalCustomerGone;
+
+  /// #4690 renting out a space
+  ///
+  /// In en, this message translates to:
+  /// **'Rented to {customer}; the price is charged to their account.'**
+  String spaceRentalDone(String customer);
+
+  /// #4690 renting out a space
+  ///
+  /// In en, this message translates to:
+  /// **'No rental price yet: set at least one to rent this place out.'**
+  String get spaceRentalFeesNone;
+
+  /// #4690 renting out a space
+  ///
+  /// In en, this message translates to:
+  /// **'Rental prices saved.'**
+  String get spaceRentalFeesSaved;
+
+  /// #4690 renting out a space
+  ///
+  /// In en, this message translates to:
+  /// **'Rental prices'**
+  String get spaceRentalFeesTitle;
+
+  /// #4690 renting out a space
+  ///
+  /// In en, this message translates to:
+  /// **'This place has no rental price for this length. Set its rental prices first.'**
+  String get spaceRentalNoFee;
+
+  /// #4690 renting out a space
+  ///
+  /// In en, this message translates to:
+  /// **'Per half day'**
+  String get spaceRentalPerHalfDay;
+
+  /// #4690 renting out a space
+  ///
+  /// In en, this message translates to:
+  /// **'Charged at the lowest total of these prices for the time chosen.'**
+  String get spaceRentalPricesHint;
+
+  /// #4690 renting out a space
+  ///
+  /// In en, this message translates to:
+  /// **'Rent out'**
+  String get spaceRentalRentOut;
+
+  /// #4690 renting out a space
+  ///
+  /// In en, this message translates to:
+  /// **'Rent out {place}'**
+  String spaceRentalTaskTitle(String place);
 
   /// #3545 F: who runs a space, plain text under its address
   ///

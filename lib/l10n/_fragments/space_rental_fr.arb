@@ -1,0 +1,15 @@
+{
+  "featureSpaceRentalTitle": "Location d’espaces",
+  "featureSpaceRentalDesc": "Louez un bureau ou un niveau de votre entreprise à un client facturé, à l’heure, à la demi-journée ou à la journée. La réservation tient le lieu, et son prix, selon les tarifs de location du lieu, est facturé au client.",
+  "spaceRentalFeesTitle": "Tarifs de location",
+  "masterDataSpaceRentalDesc": "Ce que coûte la location de chaque bureau ou niveau à l’heure, à la demi-journée ou à la journée.",
+  "spaceRentalPerHalfDay": "Par demi-journée",
+  "spaceRentalFeesSaved": "Tarifs de location enregistrés.",
+  "spaceRentalFeesNone": "Pas encore de tarif de location : fixez-en au moins un pour louer ce lieu.",
+  "spaceRentalRentOut": "Louer",
+  "spaceRentalTaskTitle": "Louer {place}",
+  "spaceRentalDone": "Loué à {customer} ; le prix est porté sur son compte.",
+  "spaceRentalNoFee": "Ce lieu n’a pas de tarif de location pour cette durée. Fixez d’abord ses tarifs.",
+  "spaceRentalCustomerGone": "Ce client est archivé ou n’est plus un client facturé.",
+  "spaceRentalPricesHint": "Facturé au total le plus bas de ces tarifs pour la durée choisie."
+}

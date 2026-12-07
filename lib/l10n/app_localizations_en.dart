@@ -14515,6 +14515,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Printable QR cards per seat, desk, office and level — scan to reserve or check in.';
 
   @override
+  String get featureSpaceRentalDesc =>
+      'Rent an office or a level of your business to a billing customer by the hour, half day or day. The booking holds the place, and its price, from the place’s rental prices, is charged to the customer.';
+
+  @override
+  String get featureSpaceRentalTitle => 'Renting out spaces';
+
+  @override
   String get featureStandaloneInvoicingDesc =>
       'Invoice a named customer for a completed service or an agreed deliverable today, with itemised lines and explicit dates, and no booking, subscription or month behind it. The server computes every amount; you confirm a preview and issue it. Off: invoices are issued per member and month as before.';
 
@@ -23143,6 +23150,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get masterDataSitesDesc => 'Your addresses and the levels at each';
+
+  @override
+  String get masterDataSpaceRentalDesc =>
+      'What renting out each office or level costs by the hour, half day or day.';
 
   @override
   String get masterDataSupplierContactRolesDesc =>
@@ -40040,6 +40051,44 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get spaceRatingClear => 'No rating';
+
+  @override
+  String get spaceRentalCustomerGone =>
+      'This customer is archived or no longer a billing customer.';
+
+  @override
+  String spaceRentalDone(String customer) {
+    return 'Rented to $customer; the price is charged to their account.';
+  }
+
+  @override
+  String get spaceRentalFeesNone =>
+      'No rental price yet: set at least one to rent this place out.';
+
+  @override
+  String get spaceRentalFeesSaved => 'Rental prices saved.';
+
+  @override
+  String get spaceRentalFeesTitle => 'Rental prices';
+
+  @override
+  String get spaceRentalNoFee =>
+      'This place has no rental price for this length. Set its rental prices first.';
+
+  @override
+  String get spaceRentalPerHalfDay => 'Per half day';
+
+  @override
+  String get spaceRentalPricesHint =>
+      'Charged at the lowest total of these prices for the time chosen.';
+
+  @override
+  String get spaceRentalRentOut => 'Rent out';
+
+  @override
+  String spaceRentalTaskTitle(String place) {
+    return 'Rent out $place';
+  }
 
   @override
   String get spaceRunByAssociation => 'Run by an association';

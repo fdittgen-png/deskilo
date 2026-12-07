@@ -226,6 +226,7 @@
         "singleRoomLevelNames": true,
         "spaceInquiries": true,
         "spaceQrCodes": true,
+        "spaceRental": false,
         "standaloneInvoicing": false,
         "stockCountReasons": false,
         "stockCounts": false,
