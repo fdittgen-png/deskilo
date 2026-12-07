@@ -4,9 +4,8 @@
 // of one session. The Demo overrides the port.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/time/workspace_time.dart';
 import '../../workspace/providers/operation_context_providers.dart'
-    show selectedWorkspaceClientProvider;
+    show selectedWorkspaceClientProvider, workspaceContextProvider;
 import '../application/session_roster_commands.dart';
 import '../data/supabase_session_roster.dart';
 import '../domain/session_roster.dart';
@@ -21,19 +20,26 @@ final sessionRosterCommandsProvider = Provider<SessionRosterCommands>(
   (ref) => SessionRosterCommands(ref.watch(sessionRosterPortProvider)),
 );
 
-/// The sessions of [day] (a business date): [mine] only those of the caller's practitioner.
+/// #4691 -- midnight of the business date [day] plus [days], on the business's own clock (the context's calendar; the
+/// device's while it is read).
+Future<DateTime> _midnight(Ref ref, DateTime day, int days) async {
+  final calendar = (await ref.watch(workspaceContextProvider.future))?.calendar;
+  return calendar?.at(day.year, day.month, day.day + days) ?? DateTime(day.year, day.month, day.day + days);
+}
+
+/// The sessions of [day] (a business date), from its midnight to the next: [mine] only those of the caller's
+/// practitioner.
 final rosterDayProvider = FutureProvider.autoDispose
     .family<
       List<RosterDaySession>,
       ({String workspaceId, DateTime day, bool mine})
     >(
-      (ref, key) => ref
+      (ref, key) async => ref
           .watch(sessionRosterPortProvider)
           .day(
             key.workspaceId,
-            // #4691 -- the business's own day, from its midnight to the next.
-            from: WorkspaceTime.at(key.day.year, key.day.month, key.day.day),
-            to: WorkspaceTime.at(key.day.year, key.day.month, key.day.day + 1),
+            from: await _midnight(ref, key.day, 0),
+            to: await _midnight(ref, key.day, 1),
             mine: key.mine,
           ),
     );
@@ -46,8 +52,8 @@ final rosterTeachesProvider = FutureProvider.autoDispose
               .watch(sessionRosterPortProvider)
               .day(
                 key.workspaceId,
-                from: WorkspaceTime.at(key.today.year, key.today.month, key.today.day - 6),
-                to: WorkspaceTime.at(key.today.year, key.today.month, key.today.day + 7),
+                from: await _midnight(ref, key.today, -6),
+                to: await _midnight(ref, key.today, 7),
               ))
           .isNotEmpty,
     );

@@ -3883,6 +3883,7 @@ const Set<String> uiKeys = {
   'roster-previous-day',
   'roster-scope',
   'roster-scope-all',
+  'roster-scope-choice',
   'roster-scope-mine',
   'roster-send-again',
   'roster-service',

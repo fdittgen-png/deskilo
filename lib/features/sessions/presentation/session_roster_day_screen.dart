@@ -79,6 +79,7 @@ class _SessionRosterDayScreenState
                   workspaceId: workspaceId,
                   day: addCalendarDays(today, _offset),
                   teaches: teaches,
+                  // content-fit: a list of 400 beside a session's people that keep a form column's width
                   beside: box.maxWidth >= _besideFrom,
                 ),
               ),
@@ -103,6 +104,7 @@ class _SessionRosterDayScreenState
         if (teaches) ...[
           const FormGap(),
           _ScopeChoice(
+            key: const ValueKey('roster-scope-choice'),
             mine: mine,
             onChanged: (value) => setState(() {
               _mine = value;
@@ -207,7 +209,7 @@ class _DaySwitcher extends StatelessWidget {
 }
 
 class _ScopeChoice extends StatelessWidget {
-  const _ScopeChoice({required this.mine, required this.onChanged});
+  const _ScopeChoice({required this.mine, required this.onChanged, super.key});
 
   final bool mine;
   final ValueChanged<bool> onChanged;
