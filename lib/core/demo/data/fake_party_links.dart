@@ -65,14 +65,13 @@ class FakePartyLinkRepository implements PartyLinkRepository {
   void seed(String host, PartyLink link) => _links.add((host: host, link: link));
 
   /// A link [host] asked of [targetWorkspaceId] for its teacher or supplier ([kind] as the server writes it), confirmed
-  /// [decidedAt]: the Demo's seed, without the money domain's words.
+  /// on [on]'s days: the Demo's seed, without the money domain's words.
   void seedConfirmed({
     required String host,
     required String kind,
     required String subjectId,
     required String targetWorkspaceId,
-    required DateTime requestedAt,
-    required DateTime decidedAt,
+    required ({DateTime asked, DateTime decided}) on,
     bool hoursShared = false,
   }) => seed(
     host,
@@ -82,8 +81,8 @@ class FakePartyLinkRepository implements PartyLinkRepository {
       subjectId: subjectId,
       targetWorkspaceId: targetWorkspaceId,
       state: BillingPartyLinkState.confirmed,
-      requestedAt: requestedAt,
-      decidedAt: decidedAt,
+      requestedAt: on.asked,
+      decidedAt: on.decided,
       business: businesses[targetWorkspaceId] ?? '',
       hoursShared: hoursShared,
     ),

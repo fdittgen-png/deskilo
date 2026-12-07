@@ -64,8 +64,7 @@ FakePartyLinkRepository _seed(DemoFixture fixture, FakeSupplierRepository suppli
       kind: 'teacher',
       subjectId: _kesslerTeacherId,
       targetWorkspaceId: demoFreelancerSpaceId,
-      requestedAt: asked,
-      decidedAt: asked.add(const Duration(days: _answeredAfterDays)),
+      on: (asked: asked, decided: asked.add(const Duration(days: _answeredAfterDays))),
       hoursShared: true,
     )
     ..seedConfirmed(
@@ -73,7 +72,6 @@ FakePartyLinkRepository _seed(DemoFixture fixture, FakeSupplierRepository suppli
       kind: 'supplier',
       subjectId: 'demo-supplier-mats',
       targetWorkspaceId: demoFreelancerSpaceId,
-      requestedAt: asked,
-      decidedAt: asked.add(const Duration(days: _answeredAfterDays)),
+      on: (asked: asked, decided: asked.add(const Duration(days: _answeredAfterDays))),
     );
 }
