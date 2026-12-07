@@ -12,6 +12,7 @@ import 'app/bootstrap.dart';
 import 'app/business_day_wiring.dart';
 import 'app/feature_sheets_wiring.dart';
 import 'app/finance_hosts_wiring.dart';
+import 'app/member_roles_wiring.dart';
 import 'app/private_values_wiring.dart';
 import 'app/realtime_invalidations.dart';
 import 'app/recorder_target_wiring.dart';
@@ -145,7 +146,7 @@ Future<void> main() async {
         audienceMembersFromReservations, // #2575
         myReservationsSourcesFromMe, // #2553
         pendingAdmissionsFromMe, // #3696
-        financeHostsFromMe, // #2557
+        financeHostsFromMe, memberRolesFromFeatures, // #2557, #4690
         financeHomeFromMe, // #3556
         financeWorkspaceEntryFromApp, // #3556 1b
         financeBilledEntryFromApp, // #4165

@@ -15879,6 +15879,14 @@
       }
     }
   },
+  "eventMemberRolesLeft": "{actor} left: {roles}. These stay without them.",
+  "@eventMemberRolesLeft": {
+    "description": "#3855/#4690 the events feed",
+    "placeholders": {
+      "actor": {},
+      "roles": {}
+    }
+  },
   "eventOpenSource": "Open the purchase document",
   "@eventOpenSource": {
     "description": "#2573 open the purchase an expense request was filed as"
@@ -16131,6 +16139,15 @@
       }
     }
   },
+  "eventRoleSupplier": "{count, plural, one{{count} supplier record} other{{count} supplier records}}",
+  "@eventRoleSupplier": {
+    "description": "#3855/#4690 the events feed: the supplier records left without their person (a count: the names are for those who manage purchases)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "eventRoleTakenBack": "{actor} takes back the role {role} from {member}",
   "@eventRoleTakenBack": {
     "description": "#2085 giving roles: eventRoleTakenBack",
@@ -16143,6 +16160,16 @@
       },
       "member": {
         "type": "String"
+      }
+    }
+  },
+  "eventRoleTeacher": "teacher {name}, {count, plural, =0{no future class} one{{count} future class} other{{count} future classes}}",
+  "@eventRoleTeacher": {
+    "description": "#3855/#4690 the events feed",
+    "placeholders": {
+      "name": {},
+      "count": {
+        "type": "int"
       }
     }
   },
@@ -16219,6 +16246,20 @@
   "eventStockLowSiteFallback": "a site",
   "@eventStockLowSiteFallback": {
     "description": "#4294 the low-stock notice in the inbox"
+  },
+  "eventSupplierPartyLinked": "{actor} linked a supplier to a member as the same person.",
+  "@eventSupplierPartyLinked": {
+    "description": "#3855/#4690 the events feed",
+    "placeholders": {
+      "actor": {}
+    }
+  },
+  "eventSupplierPartyUnlinked": "{actor} unlinked a supplier from a member.",
+  "@eventSupplierPartyUnlinked": {
+    "description": "#3855/#4690 the events feed",
+    "placeholders": {
+      "actor": {}
+    }
   },
   "eventSystemDecider": "System",
   "@eventSystemDecider": {
@@ -16300,6 +16341,10 @@
   "@eventTypeMemberJoin": {
     "description": "Shown as a text in event labels (events)."
   },
+  "eventTypeMemberRolesLeft": "Roles left without their person",
+  "@eventTypeMemberRolesLeft": {
+    "description": "#3855/#4690 the events feed"
+  },
   "eventTypeMemberStatusChange": "Membership change",
   "@eventTypeMemberStatusChange": {
     "description": "#982 validation domains: eventTypeMemberStatusChange"
@@ -16371,6 +16416,10 @@
   "eventTypeSubscriptionChange": "Subscription change",
   "@eventTypeSubscriptionChange": {
     "description": "#982 validation domains: eventTypeSubscriptionChange"
+  },
+  "eventTypeSupplierPartyLink": "Supplier linked to a member",
+  "@eventTypeSupplierPartyLink": {
+    "description": "#3855/#4690 the events feed"
   },
   "eventTypeUnknown": "Activity",
   "@eventTypeUnknown": {
@@ -33199,6 +33248,20 @@
   "memberRoleOwner": "Owner",
   "@memberRoleOwner": {
     "description": "Role tag on a member row"
+  },
+  "memberRoleSupplier": "Also a supplier: {name}",
+  "@memberRoleSupplier": {
+    "description": "#4690 the member record: a role the member also holds",
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "memberRoleTeacher": "Also a teacher: {name}",
+  "@memberRoleTeacher": {
+    "description": "#4690 the member record: a role the member also holds",
+    "placeholders": {
+      "name": {}
+    }
   },
   "memberRolesAdd": "Add a role",
   "@memberRolesAdd": {
@@ -56411,6 +56474,57 @@
   "supplierNameMissing": "A supplier needs a name.",
   "@supplierNameMissing": {
     "description": "#2863 supplier lookup"
+  },
+  "supplierPartyChanged": "Someone changed this link meanwhile; it is shown again as it is now.",
+  "@supplierPartyChanged": {
+    "description": "#3855/#4690 the supplier record: the member it also is"
+  },
+  "supplierPartyFailed": "The link could not be changed. Try again.",
+  "@supplierPartyFailed": {
+    "description": "#3855/#4690 the supplier record: the member it also is"
+  },
+  "supplierPartyGone": "This supplier or member is no longer here.",
+  "@supplierPartyGone": {
+    "description": "#3855/#4690 the supplier record: the member it also is"
+  },
+  "supplierPartyIsMember": "Also a member: {name}",
+  "@supplierPartyIsMember": {
+    "description": "#3855/#4690 the supplier record: the member it also is",
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "supplierPartyLink": "Link to a member",
+  "@supplierPartyLink": {
+    "description": "#3855/#4690 the supplier record: the member it also is"
+  },
+  "supplierPartyNoMember": "Linked to a person who is no longer a member here",
+  "@supplierPartyNoMember": {
+    "description": "#3855/#4690 the supplier record: the member it also is"
+  },
+  "supplierPartyNoNetting": "Linking moves no money: what you owe them and what they owe you stay apart.",
+  "@supplierPartyNoNetting": {
+    "description": "#3855/#4690 the supplier record: the member it also is"
+  },
+  "supplierPartyNotAllowed": "Linking a supplier to a member needs the purchases and billing customers rights.",
+  "@supplierPartyNotAllowed": {
+    "description": "#3855/#4690 the supplier record: the member it also is"
+  },
+  "supplierPartyPickTitle": "Which member is this supplier?",
+  "@supplierPartyPickTitle": {
+    "description": "#3855/#4690 the supplier record: the member it also is"
+  },
+  "supplierPartyQuestion": "Is this supplier also one of your members?",
+  "@supplierPartyQuestion": {
+    "description": "#3855/#4690 the supplier record: the member it also is"
+  },
+  "supplierPartySuggested": "Same name as the supplier",
+  "@supplierPartySuggested": {
+    "description": "#3855/#4690 the supplier record: the member it also is"
+  },
+  "supplierPartyUnlink": "Unlink",
+  "@supplierPartyUnlink": {
+    "description": "#3855/#4690 the supplier record: the member it also is"
   },
   "supplierSaving": "Saving the supplier…",
   "@supplierSaving": {

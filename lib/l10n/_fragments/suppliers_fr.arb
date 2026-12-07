@@ -247,5 +247,19 @@
       }
     }
   },
-  "suppliersSearch": "Rechercher par nom, numéro ou numéro fiscal"
+  "suppliersSearch": "Rechercher par nom, numéro ou numéro fiscal",
+  "supplierPartyIsMember": "Aussi membre : {name}",
+  "supplierPartyNoMember": "Lié à une personne qui n'est plus membre ici",
+  "supplierPartyQuestion": "Ce fournisseur est-il aussi l'un de vos membres ?",
+  "supplierPartyNoNetting": "Le lien ne déplace aucun argent : ce que vous devez et ce que l'on vous doit restent séparés.",
+  "supplierPartyLink": "Lier à un membre",
+  "supplierPartyUnlink": "Délier",
+  "supplierPartyPickTitle": "Quel membre est ce fournisseur ?",
+  "supplierPartySuggested": "Même nom que le fournisseur",
+  "supplierPartyNotAllowed": "Lier un fournisseur à un membre demande les droits achats et clients facturés.",
+  "supplierPartyGone": "Ce fournisseur ou ce membre n'est plus là.",
+  "supplierPartyChanged": "Quelqu'un a modifié ce lien entre-temps ; il est affiché tel qu'il est maintenant.",
+  "supplierPartyFailed": "Le lien n'a pas pu être modifié. Réessayez.",
+  "memberRoleTeacher": "Aussi enseignant : {name}",
+  "memberRoleSupplier": "Aussi fournisseur : {name}"
 }

@@ -107,6 +107,7 @@ class SupabaseSessionResources implements SessionResourceRepository {
       publicLines: r.stringOr('public_lines'),
       publicConsent: r.isTrue('public_consent'),
       linkedToMember: r.stringOrNull('member_id') != null,
+      memberId: r.stringOrNull('member_id'),
       serviceIds: servicesOf[id] ?? const {},
       hours: PractitionerHours.sortedWeekly(hoursOf[id] ?? const []),
       exceptions: PractitionerHours.sortedExceptions(exceptionsOf[id] ?? const []),

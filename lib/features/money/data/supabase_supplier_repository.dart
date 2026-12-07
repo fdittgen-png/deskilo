@@ -114,4 +114,22 @@ class SupabaseSupplierRepository implements SupplierRepository {
     );
     return id! as String;
   }
+
+  @override
+  Future<List<SupplierPartyMember>> fetchPartyMembers(String workspaceId) async {
+    final rows = await _client.rpc<Object?>('supplier_party_members_v1', params: {'p_workspace_id': workspaceId});
+    return [for (final r in (rows as List?) ?? const []) SupplierPartyMember.fromRow(r)];
+  }
+
+  @override
+  Future<void> linkToMember(String supplierId, String memberId, {String? expectedPersonId}) => _client.rpc<Object?>(
+    'supplier_party_link_v1',
+    params: {'p_supplier_id': supplierId, 'p_financial_subject_id': memberId, 'p_expected_person_id': expectedPersonId},
+  );
+
+  @override
+  Future<void> unlinkMember(String supplierId, String expectedPersonId) => _client.rpc<Object?>(
+    'supplier_party_unlink_v1',
+    params: {'p_supplier_id': supplierId, 'p_expected_person_id': expectedPersonId},
+  );
 }

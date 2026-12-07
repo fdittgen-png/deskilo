@@ -27,6 +27,7 @@ import '../../../workspace/providers/workspace_providers.dart';
 import '../../domain/directory_status.dart';
 import '../../domain/member_page_sections.dart';
 import '../../providers/directory_providers.dart';
+import '../../providers/member_role_tiles.dart';
 import '../widgets/member_activity_tiles.dart';
 import '../widgets/member_admin_tiles.dart';
 import '../widgets/member_contact_card.dart';
@@ -289,6 +290,8 @@ class _MemberPageBody extends ConsumerWidget {
               ),
               // Role-gated INSIDE each card, as on the old sheet.
               MemberContactCard(member: member, isSelf: isSelf),
+              // #4690 -- the teacher and the supplier this member also is, each line drawn by its own feature
+              for (final tile in ref.watch(memberRoleTilesProvider)) tile(member.workspaceId, member.id),
             ],
           ),
           // #2085 — the one place a member is given a role.

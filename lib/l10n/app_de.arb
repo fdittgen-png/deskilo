@@ -7318,6 +7318,7 @@
   },
   "eventLineForSubject": "{line} für {name}",
   "eventLineRepeated": "{line} ×{count}",
+  "eventMemberRolesLeft": "{actor} ist gegangen: {roles}. Diese bleiben ohne die Person.",
   "eventOpenSource": "Einkaufsbeleg öffnen",
   "eventOutcomeApplied": "Erledigt",
   "eventOutcomeConfirmed": "Bestätigt",
@@ -7401,6 +7402,7 @@
     }
   },
   "eventRolePromote": "{actor} beantragt die Rolle Administrator:in",
+  "eventRoleSupplier": "{count, plural, one{{count} Lieferantendatensatz} other{{count} Lieferantendatensätze}}",
   "eventRoleTakenBack": "{actor} entzieht {member} die Rolle {role}",
   "@eventRoleTakenBack": {
     "description": "#2085 giving roles: eventRoleTakenBack",
@@ -7416,6 +7418,7 @@
       }
     }
   },
+  "eventRoleTeacher": "Lehrkraft {name}, {count, plural, =0{kein künftiger Kurs} one{{count} künftiger Kurs} other{{count} künftige Kurse}}",
   "eventServiceChargeTitle": "{name} ×{quantity} — {amount}",
   "eventSettlementReview": "{settlement}: {reason, select, costs_changed{Der Anbieter hat die Kosten nach der Erfassung geändert} amount_changed{Der Anbieter hat den Betrag nach der Erfassung geändert} currency_mismatch{Ein Kostenposten ist in einer anderen Währung als die Abrechnung} other{Die Meldung weicht vom Erfassten ab}}. Nichts davon wurde gebucht; sie wartet auf Prüfung.",
   "eventSourceNotFound": "Zu dieser Anfrage wurde kein Einkaufsbeleg abgelegt, oder Sie dürfen ihn nicht sehen.",
@@ -7425,6 +7428,8 @@
   "eventStockLowEnded": "wieder über dem Meldebestand",
   "eventStockLowItemFallback": "Ein Artikel",
   "eventStockLowSiteFallback": "einem Standort",
+  "eventSupplierPartyLinked": "{actor} hat einen Lieferanten als dieselbe Person mit einem Mitglied verknüpft.",
+  "eventSupplierPartyUnlinked": "{actor} hat einen Lieferanten von einem Mitglied getrennt.",
   "eventSystemDecider": "System",
   "eventTypeAdjustment": "Korrektur",
   "eventTypeBadgeSecurityAlert": "Schutz der Badge-Anmeldung",
@@ -7463,6 +7468,7 @@
     "description": "#982 validation domains: eventTypeMatrixChange"
   },
   "eventTypeMemberJoin": "Neues Mitglied",
+  "eventTypeMemberRolesLeft": "Rollen ohne ihre Person",
   "eventTypeMemberStatusChange": "Mitgliedschaftsänderung",
   "@eventTypeMemberStatusChange": {
     "description": "#982 validation domains: eventTypeMemberStatusChange"
@@ -7496,6 +7502,7 @@
   "@eventTypeSubscriptionChange": {
     "description": "#982 validation domains: eventTypeSubscriptionChange"
   },
+  "eventTypeSupplierPartyLink": "Lieferant mit Mitglied verknüpft",
   "eventTypeUnknown": "Aktivität",
   "@eventTypeUnknown": {
     "description": "#1088 an event type this build does not know: the row still shows"
@@ -14902,6 +14909,8 @@
   "memberRoleChangeRequested": "Rollenwechsel zur Freigabe gesendet.",
   "memberRoleMember": "Mitglied",
   "memberRoleOwner": "Inhaber",
+  "memberRoleSupplier": "Auch Lieferant: {name}",
+  "memberRoleTeacher": "Auch Lehrkraft: {name}",
   "memberRolesAdd": "Rolle hinzufügen",
   "@memberRolesAdd": {
     "description": "#2085 giving roles: memberRolesAdd"
@@ -25803,6 +25812,18 @@
     }
   },
   "supplierNameMissing": "Ein Lieferant braucht einen Namen.",
+  "supplierPartyChanged": "Jemand hat diese Verknüpfung inzwischen geändert; sie wird so gezeigt, wie sie jetzt ist.",
+  "supplierPartyFailed": "Die Verknüpfung konnte nicht geändert werden. Versuchen Sie es erneut.",
+  "supplierPartyGone": "Dieser Lieferant oder dieses Mitglied ist nicht mehr hier.",
+  "supplierPartyIsMember": "Auch Mitglied: {name}",
+  "supplierPartyLink": "Mit Mitglied verknüpfen",
+  "supplierPartyNoMember": "Mit einer Person verknüpft, die hier kein Mitglied mehr ist",
+  "supplierPartyNoNetting": "Die Verknüpfung bewegt kein Geld: Was Sie schulden und was Ihnen geschuldet wird, bleibt getrennt.",
+  "supplierPartyNotAllowed": "Für die Verknüpfung braucht es die Rechte für Einkauf und Rechnungskunden.",
+  "supplierPartyPickTitle": "Welches Mitglied ist dieser Lieferant?",
+  "supplierPartyQuestion": "Ist dieser Lieferant auch eines Ihrer Mitglieder?",
+  "supplierPartySuggested": "Gleicher Name wie der Lieferant",
+  "supplierPartyUnlink": "Trennen",
   "supplierSaving": "Lieferant wird gespeichert…",
   "supplierSimilarName": "Ein Lieferant mit demselben Namen existiert: {supplier}. Prüfen Sie, ob es nicht dasselbe Unternehmen ist; Sie können trotzdem speichern.",
   "supplierTermsCurrency": "Währung seiner Bestellungen",

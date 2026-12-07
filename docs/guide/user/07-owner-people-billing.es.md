@@ -99,6 +99,7 @@ Quiere ver todo sobre una persona en una sola página: quién es, qué ha reserv
 - Cada fila de ajuste muestra su valor actual, así que rara vez necesita abrirla para saber la respuesta.
 - Su propia ficha es más corta: nadie puede concederse derechos a sí mismo.
 - Si la ficha no está activada en su espacio, las mismas acciones aparecen en una lista al pulsar la fila.
+- La página indica también el profesor y el proveedor que la persona es además, si puede leer los profesores o los proveedores; cuando un miembro se va, quienes gestionan los miembros saben qué funciones quedan sin él.
 
 **Véase también:** [Las acciones del miembro](help:user.members.actions) · [Roles y copropietarios](help:user.roles.matrix)
 

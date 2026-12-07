@@ -247,5 +247,19 @@
       }
     }
   },
-  "suppliersSearch": "Buscar por nombre, número o NIF"
+  "suppliersSearch": "Buscar por nombre, número o NIF",
+  "supplierPartyIsMember": "También miembro: {name}",
+  "supplierPartyNoMember": "Vinculado a una persona que ya no es miembro aquí",
+  "supplierPartyQuestion": "¿Este proveedor es también uno de sus miembros?",
+  "supplierPartyNoNetting": "El vínculo no mueve dinero: lo que usted debe y lo que le deben siguen separados.",
+  "supplierPartyLink": "Vincular a un miembro",
+  "supplierPartyUnlink": "Desvincular",
+  "supplierPartyPickTitle": "¿Qué miembro es este proveedor?",
+  "supplierPartySuggested": "Mismo nombre que el proveedor",
+  "supplierPartyNotAllowed": "Vincular un proveedor a un miembro requiere los permisos de compras y clientes facturados.",
+  "supplierPartyGone": "Este proveedor o miembro ya no está aquí.",
+  "supplierPartyChanged": "Alguien cambió este vínculo mientras tanto; se muestra como está ahora.",
+  "supplierPartyFailed": "No se pudo cambiar el vínculo. Inténtelo de nuevo.",
+  "memberRoleTeacher": "También profesor: {name}",
+  "memberRoleSupplier": "También proveedor: {name}"
 }

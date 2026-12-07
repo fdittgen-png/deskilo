@@ -743,6 +743,8 @@ Open **Purchases** and then **Suppliers**. Each supplier's outstanding balance i
 
 Choose **View supplier payables** to see that supplier's bills and their remaining amounts. Use **Load more** when offered. If the balance or list is unavailable, retry rather than treating it as zero. The workspace needs Purchases enabled and you need permission to view finances or manage purchases.
 
+A supplier who is also one of your members (a teacher who sells you mats, a member who repairs your chairs) can be linked to that member as the same person: on the supplier's record, choose **Link to a member** and pick them; a member of the supplier's name is offered first. The record then reads **Also a member**, and the member's page reads **Also a supplier**. Linking moves no money: what you owe the supplier and what the member owes you stay two separate amounts. Linking and unlinking need the rights to manage purchases and billing customers; if someone changed the link meanwhile, you are told and the link is shown as it is now.
+
 <!-- anchor: user.money.customers.billing -->
 ### Billing customers
 

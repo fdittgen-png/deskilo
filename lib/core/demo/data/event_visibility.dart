@@ -67,7 +67,10 @@ Set<WorkspacePermission> eventTypeViewPermissions(String type) {
     'stock_count_overdue' => const ['manageStock'],
     'einvoice_outcome_unknown' => const ['issueInvoices'],
     // #4168 (1049)
-    'billing_party_link_requested' => const ['manageMembers'],
+    // #4690 -- the roles a member left without their person, told to the same readers
+    'billing_party_link_requested' || 'member_roles_left' => const ['manageMembers'],
+    // #3855
+    'supplier_party_link' => const ['managePurchases'],
     'kiosk_device' => const ['workspaceSettings'],
     // #4294 (0856)
     'stock_low' => const ['manageStock', 'managePurchases'],

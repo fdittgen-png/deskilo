@@ -255,4 +255,33 @@ abstract interface class SupplierRepository {
   /// Links the review's source to [supplierId], or to a new supplier made
   /// from the source's own text when null.
   Future<String> resolveReview(String reviewId, String? supplierId);
+
+  /// #3855 -- the linked suppliers of [workspaceId]: which active member each is, and the link the commands expect.
+  Future<List<SupplierPartyMember>> fetchPartyMembers(String workspaceId);
+
+  /// Links [supplierId] to the member [memberId] as the same person, over the link the caller saw
+  /// ([expectedPersonId], null for none). The same link again changes nothing.
+  Future<void> linkToMember(String supplierId, String memberId, {String? expectedPersonId});
+
+  /// Unlinks [supplierId] from its person, over the link the caller saw.
+  Future<void> unlinkMember(String supplierId, String expectedPersonId);
+}
+
+/// #3855 -- a supplier that is a person of the business: the active member it is (null when that person has none
+/// left), and the link's person, which only the commands read.
+class SupplierPartyMember {
+  const SupplierPartyMember({required this.supplierId, required this.personId, this.memberId});
+
+  factory SupplierPartyMember.fromRow(Object? raw) {
+    final r = JsonReader.of(raw, context: 'supplier_party_members');
+    return SupplierPartyMember(
+      supplierId: r.string('supplier'),
+      personId: r.string('person'),
+      memberId: r.stringOrNull('member'),
+    );
+  }
+
+  final String supplierId;
+  final String personId;
+  final String? memberId;
 }

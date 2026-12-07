@@ -743,6 +743,8 @@ Abra **Compras** y después **Proveedores**. El saldo pendiente de cada proveedo
 
 Elija **Ver pagos pendientes del proveedor** para consultar sus facturas y los importes restantes. Use **Cargar más** cuando aparezca. Si el saldo o la lista no están disponibles, vuelva a intentarlo en lugar de suponer que son cero. Compras debe estar activado y necesita permiso para ver las finanzas o gestionar compras.
 
+Un proveedor que también es uno de sus miembros (un profesor que le vende esterillas, un miembro que repara sus sillas) puede vincularse a ese miembro como la misma persona: en la ficha del proveedor, elija **Vincular a un miembro** y después el miembro; un miembro con el nombre del proveedor aparece primero. La ficha indica entonces **También miembro**, y la página del miembro **También proveedor**. El vínculo no mueve dinero: lo que debe al proveedor y lo que el miembro le debe siguen siendo dos importes separados. Vincular y desvincular requieren los permisos de compras y clientes facturados; si alguien cambió el vínculo mientras tanto, se le avisa y se muestra como está ahora.
+
 <!-- anchor: user.money.customers.billing -->
 ### Clientes facturados
 

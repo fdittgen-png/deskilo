@@ -149,6 +149,14 @@ enum EventType {
   /// who asks is read on the links screen. Nobody decides the event itself.
   billingPartyLinkRequested('billing_party_link_requested'),
 
+  /// #3855 — a supplier was linked to a member of the business as the same person, or unlinked: what the link
+  /// command did, for those who manage purchases. Nobody decides it.
+  supplierPartyLink('supplier_party_link'),
+
+  /// #4690 — a member who left or was erased held roles that stay without them (a teacher, a supplier): told once to
+  /// those who manage the members. Nobody decides it.
+  memberRolesLeft('member_roles_left'),
+
   /// #1088 — a wire word THIS build does not know. The `events.type`
   /// constraint has been widened six times; a client that has not been
   /// updated yet must still show the rest of the feed, and must still
