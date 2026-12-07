@@ -13,11 +13,13 @@ import 'package:deskilo/core/time/calendar_days.dart';
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/domain/customer_quote.dart';
+import 'package:deskilo/features/money/domain/payment_term_profile.dart';
 import 'package:deskilo/features/money/domain/quote_report.dart';
 import 'package:deskilo/features/money/domain/standalone_invoice.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_quote_screen.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/customer_quote_providers.dart';
+import 'package:deskilo/features/money/providers/payment_term_profile_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
@@ -64,6 +66,7 @@ Future<void> _settle(WidgetTester tester) async {
 Future<({List<({List<int> bytes, String name})> shared, String quoteId})> _open(
   WidgetTester tester, {
   bool sent = true,
+  String? namedTerms,
 }) async {
   tester.view.physicalSize = const Size(900, 1600);
   tester.view.devicePixelRatio = 1;
@@ -85,7 +88,10 @@ Future<({List<({List<int> bytes, String name})> shared, String quoteId})> _open(
     null,
     router: router,
     overrides: [
+      // #4715 -- the business keeps the starter profiles: Net 30 (its default) and 45 days end of month
+      paymentTermProfilesOnProvider.overrideWithValue(true),
       ...standardTestOverrides(
+        paymentTermProfiles: _StarterProfiles(),
         fileSharer:
             ({
               required bytes,
@@ -114,7 +120,12 @@ Future<({List<({List<int> bytes, String name})> shared, String quoteId})> _open(
   final today = DateTime(read.year, read.month, read.day);
   clockNow = today;
   customers.seed(workspaceId, _lumi);
-  if (sent) {
+  if (namedTerms != null) {
+    // the draft names its terms, then is sent, as the issuer does
+    quotes.seedDraft(workspaceId, subjectId: 'c-1', lines: const [_consulting], issuedOn: today,
+        validUntil: addCalendarDays(today, 30), termsProfileId: '$workspaceId-$namedTerms');
+    await quotes.send(workspaceId, 'quote-1', revision: 1, version: 1);
+  } else if (sent) {
     quotes.seedSent(
       workspaceId,
       subjectId: 'c-1',
@@ -171,7 +182,8 @@ void main() {
     expect(text, contains('144.00'), reason: 'the total the issuer froze');
     expect(text, matches(RegExp(r'20\s?%')));
     expect(
-      text.toLowerCase(),
+      // #4715 -- the payment clause speaks of the invoice to come; nothing else may
+      text.toLowerCase().replaceAll('after the invoice date', ''),
       isNot(contains('invoice')),
       reason: 'nothing was invoiced: no invoice word or number',
     );
@@ -190,6 +202,26 @@ void main() {
     expect(opened.shared, hasLength(1));
     expect(opened.shared.single.name, 'quote-QUO-0001.pdf');
     expect(String.fromCharCodes(opened.shared.single.bytes.take(5)), '%PDF-');
+  });
+
+  Future<String> quickView(WidgetTester tester) async {
+    await tester.tap(find.byKey(const ValueKey('quote-print')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('quote-print-quick')));
+    await tester.pumpAndSettle();
+    return _previewText(tester);
+  }
+
+  testWidgets('#4715 a quote prints the payment terms its revision names', (tester) async {
+    await _open(tester, namedTerms: 'terms-45eom');
+    final text = await quickView(tester);
+    expect(text, contains('45 days after the invoice date, end of month'));
+    expect(text, isNot(contains('30 days')), reason: 'not the business\'s default');
+  });
+
+  testWidgets("#4715 a quote that names no terms prints the customer's: the business's default here", (tester) async {
+    await _open(tester);
+    expect(await quickView(tester), contains('30 days after the invoice date'));
   });
 
   testWidgets('a draft has no document to share', (tester) async {
@@ -292,5 +324,21 @@ void main() {
       ]);
       expect((data['lines']! as List).length, 3);
     });
+
+    test('#4715 the builder leaves each payment clause empty for the print to fill', () {
+      final quote = quoteOf();
+      final data = quoteReportData(quote, quote.current!,
+          customer: (name: 'Atelier Lumi', address: 'Pezenas'), format: formats(), issuedBy: 'Seller');
+
+      expect([for (final k in quotePaymentClauseKeys) data[k]], everyElement(''),
+          reason: 'a layout reads every clause; one the terms do not state prints nothing');
+    });
   });
+}
+
+/// The Demo's starter profiles, kept by whichever business the test opens.
+class _StarterProfiles extends InMemoryPaymentTermProfiles {
+  @override
+  Future<List<PaymentTermProfile>> profiles(String workspaceId) =>
+      InMemoryPaymentTermProfiles.starter(workspaceId).profiles(workspaceId);
 }

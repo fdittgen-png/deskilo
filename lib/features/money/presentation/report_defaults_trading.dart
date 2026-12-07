@@ -56,7 +56,12 @@ ReportBands _quoteBands(AppLocalizations l10n) {
         '{% if has_vat %}{% for v in vat %}${l10n.vatPdfVat} {{ v.rate }} | '
         '{{ v.amount }}\n{% endfor %}{% endif %}'
         '**${l10n.reportColTotal}** | **{{ total }}**\n'
-        '{% if note != "" %}\n{{ note }}\n{% endif %}',
+        '{% if note != "" %}\n{{ note }}\n{% endif %}'
+        // #4715 -- the payment clauses of the terms the quote names, else the customer's
+        '{% if payment_terms != "" %}\n> {{ payment_terms }}\n{% endif %}'
+        '{% if escompte != "" %}> {{ escompte }}\n{% endif %}'
+        '{% if late_penalty != "" %}> {{ late_penalty }}\n{% endif %}'
+        '{% if recovery_indemnity != "" %}> {{ recovery_indemnity }}\n{% endif %}',
     footer: '> {{ workspace }} · {{ issued_by }}',
   );
 }
