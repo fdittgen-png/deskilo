@@ -1,0 +1,12 @@
+# lane_map.txt -- which tests a changed path adds to the touched run (lane_ready.sh; the Lead reuses it in int_check).
+# One rule per line: <path prefix of a changed file>  <test path or token> [...]
+# A test path is a file or a folder (ending in /). Tokens:
+#   FAST      the path is covered by the fast group (test/lint, test/i18n, test/parity, test/features/task_recorder)
+#   MENTIONS  every test file that names the changed file (its basename without .dart): a route's own tests
+# Every matching rule applies, not only the first.
+lib/app/                  test/app/shell/ MENTIONS
+lib/core/demo/            test/core/demo/
+lib/core/ui/              test/core/ui/
+lib/l10n/_fragments/      FAST
+lib/l10n/                 FAST
+lib/features/task_recorder/ FAST
