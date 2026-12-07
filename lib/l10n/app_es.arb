@@ -9860,6 +9860,9 @@
   "handoffTransfersQuoted": "El informe cita la lista de transferencias del año: {files, plural, one{{files} archivo entregado} other{{files} archivos entregados}} y {deliveries, plural, one{{deliveries} documento enviado} other{{deliveries} documentos enviados}} a una conexión, cada uno con su SHA-256",
   "handoffUnsupportedCurrency": "{number}: su moneda no tiene un número de decimales verificado",
   "handoffVoided": "Anuladas",
+  "heldClassesNone": "Ninguna clase impartida este mes.",
+  "heldClassesTitle": "Clases impartidas para este cliente",
+  "heldClassesTotal": "{hours, plural, one{{hours} hora} other{{hours} horas}} {minutes, plural, one{{minutes} minuto} other{{minutes} minutos}} en total",
   "helpContents": "Índice",
   "helpDotTooltipFor": "Abrir la guía: {topic}",
   "helpGuidedTasks": "Tareas guiadas",
@@ -15812,6 +15815,7 @@
   "partyLinkEndAsk": "¿Terminar el vínculo de {name} con su empresa?",
   "partyLinkIntroSupplier": "Un proveedor con su propia empresa en DesKilo: escriba el código de vínculo que esa empresa le dio; su administrador confirma. El vínculo dice quién es el proveedor; no lee nada ni concede nada.",
   "partyLinkIntroTeacher": "Un profesor con su propia empresa en DesKilo: escriba el código de vínculo que esa empresa le dio; su administrador confirma. El vínculo dice quién es el profesor; no lee nada ni concede nada.",
+  "partyLinkShareHours": "Compartir las clases impartidas y sus horas con {business}",
   "partyLinkTitle": "Su propia empresa",
   "partyLinksAskedTitle": "Profesores y proveedores",
   "payConfigConfigured": "Configurado",
@@ -21479,6 +21483,7 @@
   "sessionPlannerPublishLost": "No llegó ninguna respuesta. Publique de nuevo: nada se aplica dos veces.",
   "sessionPlannerPublished": "{count, plural, one{{count} cambio publicado} other{{count} cambios publicados}}",
   "sessionPlannerRemoveChange": "Quitar este cambio",
+  "sessionPlannerRoomBooked": "Sala reservada",
   "sessionPlannerSessionTitle": "{service} el {date}",
   "sessionPlannerTitle": "Planificador semanal",
   "sessionPractitionerAdd": "Añadir un profesional",
@@ -21542,7 +21547,7 @@
   "@sessionRoomPlaceNone": {
     "description": "#4690 the room sheet: the choice for a room that is no place of the floor plan"
   },
-  "sessionRoomPlaceNotice": "Las clases de esta sala y las reservas de este espacio, o de un espacio por encima o por debajo, nunca se solapan.",
+  "sessionRoomPlaceNotice": "Una sala de clases es una oficina, una mesa o una planta entera, nunca un solo puesto. Sus clases y las reservas de ese espacio, o de un espacio por encima o dentro, nunca se solapan.",
   "@sessionRoomPlaceNotice": {
     "description": "#4690 the room sheet, under a chosen place: the shared-room guard in words"
   },

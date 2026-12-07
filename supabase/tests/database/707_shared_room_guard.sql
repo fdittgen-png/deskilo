@@ -2,12 +2,13 @@
 -- #4690 step 1: a class room is a place, and a class and a booking of that place never meet. A room placed at an office
 -- refuses a class while a seat below it is booked (DKO15); a booking of the office, of the level above it or of a seat
 -- below it is refused while the class holds the room (DKK37), and a seat of another office is not. A class's buffers count
--- on both sides. A cancelled booking frees the slot. A room on a seat meets a booking of the desk above it; a room on an
+-- on both sides. A cancelled booking frees the slot. A room on a table meets a booking of that table; a room on an
 -- office meets a booking of the office itself and of its level. A room without a place is not guarded, and a room is
 -- given a place only of its own business and not while its classes meet bookings there. The timetable skips an
 -- occurrence that meets a booking and says so, never double-booking. The upgrade of 1105 over rooms in the shape before it
 -- (a seat link of the room's own business, one to no seat of the business, none) gives the place where the seat is the
--- business's and keeps every seat link as typed; the block between the UPGRADE markers is 1105's own text. Rolled back.
+-- business's and keeps every seat link as typed; the block between the UPGRADE markers is 1105's own text, run under
+-- 1105's shape (a room is never a seat since 1112, whose upgrade 714 proves). Rolled back.
 begin;
 select plan(27);
 
@@ -49,11 +50,11 @@ insert into public.session_practitioners (id, workspace_id, display_name) values
 insert into public.session_practitioner_services (workspace_id, practitioner_id, service_id) values
   (current_setting('t.ws')::uuid, '00000000-0000-4000-8000-0000004690b2', '00000000-0000-4000-8000-0000004690b1'),
   (current_setting('t.ws')::uuid, '00000000-0000-4000-8000-0000004690b3', '00000000-0000-4000-8000-0000004690b1');
--- R on the office, R2 without a place, R3 on a seat
+-- R on the office, R2 without a place, R3 on the table
 insert into public.session_rooms (id, workspace_id, name, capacity, place_kind, place_id) values
   ('00000000-0000-4000-8000-0000004690c1', current_setting('t.ws')::uuid, 'Salle O', 12, 'office', '00000000-0000-4000-8000-0000004690a2'),
   ('00000000-0000-4000-8000-0000004690c2', current_setting('t.ws')::uuid, 'Annexe', 12, null, null),
-  ('00000000-0000-4000-8000-0000004690c3', current_setting('t.ws')::uuid, 'Seat room', 1, 'seat', '00000000-0000-4000-8000-0000004690a4');
+  ('00000000-0000-4000-8000-0000004690c3', current_setting('t.ws')::uuid, 'Table room', 1, 'desk', '00000000-0000-4000-8000-0000004690a3');
 
 -- a booking tomorrow (UTC hours, minutes past the hour); a class tomorrow in a room, by a practitioner, with its buffers
 create function pg_temp.book(p_kind text, p_id text, p_from numeric, p_to numeric, p_member text) returns void language plpgsql as $$
@@ -107,10 +108,10 @@ update public.reservations set status = 'cancelled'
    and starts_at = date_trunc('day', now()) + interval '1 day' + interval '15 hours 30 minutes';
 select lives_ok($$select pg_temp.cls('00000000-0000-4000-8000-0000004690c1', 16, 17, 30)$$, 'the booking cancelled, the class takes the slot');
 
--- ── a room on a seat, a room on the office: bookings above and at the place ──
+-- ── a room on the table, a room on the office: bookings at the place and above it ──
 select lives_ok($$select pg_temp.book('desk_id', '00000000-0000-4000-8000-0000004690a3', 18, 19, 't.m2')$$, 'the desk is booked 18-19');
 select throws_ok($$select pg_temp.cls('00000000-0000-4000-8000-0000004690c3', 18.5, 19.5)$$, 'DKO15', null,
-                 'a class in the room on a seat of that desk is refused');
+                 'a class in the room on that table is refused');
 select lives_ok($$select pg_temp.book('office_id', '00000000-0000-4000-8000-0000004690a2', 20, 21, 't.m3')$$, 'the office is booked 20-21');
 select throws_ok($$select pg_temp.cls('00000000-0000-4000-8000-0000004690c1', 20.5, 21.5)$$, 'DKO15', null,
                  'a class in the room on that very office is refused');
@@ -124,7 +125,7 @@ select lives_ok($$select pg_temp.cls('00000000-0000-4000-8000-0000004690c2', 9.5
 select throws_ok($$update public.session_rooms set place_kind = 'office', place_id = '00000000-0000-4000-8000-0000004690a2'
                     where id = '00000000-0000-4000-8000-0000004690c2'$$, 'DKO15', null,
                  'that room is not placed on the office while its class meets the booked seat');
-select throws_ok($$update public.session_rooms set place_kind = 'seat', place_id = '00000000-0000-4000-8000-0000004690b1'
+select throws_ok($$update public.session_rooms set place_kind = 'desk', place_id = '00000000-0000-4000-8000-0000004690b1'
                     where id = '00000000-0000-4000-8000-0000004690c2'$$, 'DKO01', null,
                  'a room is a place of its own business only');
 
@@ -163,6 +164,11 @@ insert into public.session_rooms (id, workspace_id, name, capacity, seat_id) val
   ('00000000-0000-4000-8000-0000004690d2', current_setting('t.ws')::uuid, 'Stray link', 1, '00000000-0000-4000-8000-0000004690ff');
 alter table public.session_rooms enable trigger session_rooms_seat;
 
+-- 1105's step under 1105's shape, without the rule that refuses a seat since 1112 (714 replays 1112 after it)
+alter table public.session_rooms drop constraint session_rooms_place_shape;
+alter table public.session_rooms add constraint session_rooms_place_shape
+  check ((place_kind is null) = (place_id is null) and (place_kind is null or place_kind in ('seat', 'desk', 'office', 'level')));
+alter table public.session_rooms disable trigger session_rooms_place;
 -- BEGIN UPGRADE 1105_session_room_is_a_place.sql
 update public.session_rooms r
    set place_kind = 'seat', place_id = r.seat_id
@@ -181,6 +187,7 @@ select is((select string_agg(coalesce(seat_id::text, '-'), ',' order by name) fr
                          '00000000-0000-4000-8000-0000004690d3')),
           '00000000-0000-4000-8000-0000004690a5,00000000-0000-4000-8000-0000004690ff,-',
           'every seat link is kept as typed');
+
 
 select * from finish();
 rollback;

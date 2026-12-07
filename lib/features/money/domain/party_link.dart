@@ -6,7 +6,12 @@
 import 'billing_party_link.dart';
 
 export 'billing_party_link.dart'
-    show BillingPartyLinkRefusal, BillingPartyLinkRefusalKind, BillingPartyLinkState, billingPartyLinkCodeOf;
+    show
+        BillingPartyLinkRefusal,
+        BillingPartyLinkRefusalKind,
+        BillingPartyLinkState,
+        billingPartyLinkCodeOf,
+        billingPartyLinkRefusalKindOf;
 
 /// What a link names on the host's side.
 enum PartyLinkKind {
@@ -32,6 +37,7 @@ class PartyLink {
     this.decidedAt,
     this.revokedAt,
     this.business = '',
+    this.hoursShared = false,
   });
 
   final String id;
@@ -48,6 +54,9 @@ class PartyLink {
   /// The name of the business, once it confirmed; empty before.
   final String business;
 
+  /// #4690 step 4 -- whether the host shares the teacher's classes held with the business.
+  final bool hoursShared;
+
   /// Asked or confirmed: the link that stands.
   bool get isLive => state == BillingPartyLinkState.requested || state == BillingPartyLinkState.confirmed;
 
@@ -61,6 +70,20 @@ class PartyLink {
     decidedAt: next == BillingPartyLinkState.confirmed || next == BillingPartyLinkState.refused ? at : decidedAt,
     revokedAt: next == BillingPartyLinkState.revoked ? at : revokedAt,
     business: next == BillingPartyLinkState.confirmed ? business : this.business,
+    hoursShared: next == BillingPartyLinkState.confirmed && hoursShared,
+  );
+
+  PartyLink withHoursShared({required bool shared}) => PartyLink(
+    id: id,
+    kind: kind,
+    subjectId: subjectId,
+    targetWorkspaceId: targetWorkspaceId,
+    state: state,
+    requestedAt: requestedAt,
+    decidedAt: decidedAt,
+    revokedAt: revokedAt,
+    business: business,
+    hoursShared: shared,
   );
 }
 
@@ -84,6 +107,20 @@ class AskedPartyLink {
   final DateTime requestedAt;
 }
 
+/// #4690 step 4 -- a class a teacher held for the host: its day in the host's calendar, its times, minutes and service.
+typedef HeldClass = ({DateTime day, DateTime startsAt, DateTime endsAt, int minutes, String service});
+
+/// The classes one teacher held for a host that shares them with the teacher's business.
+class TeacherHours {
+  const TeacherHours({required this.linkId, required this.teacher, required this.classes});
+
+  final String linkId;
+  final String teacher;
+  final List<HeldClass> classes;
+
+  int get minutes => classes.fold(0, (sum, c) => sum + c.minutes);
+}
+
 /// The links of 1108, from both sides.
 abstract class PartyLinkRepository {
   /// The host's links of [kind], newest first.
@@ -100,4 +137,10 @@ abstract class PartyLinkRepository {
 
   /// Either side ends a link.
   Future<void> revoke(String linkId);
+
+  /// The host shares (or withdraws) a confirmed teacher link's classes held with the teacher's business.
+  Future<void> shareHours(String linkId, {required bool share});
+
+  /// The classes held for [hostWorkspaceId] by the teachers it shares with [workspaceId], from [from] to [to] (days).
+  Future<List<TeacherHours>> hoursOf(String workspaceId, String hostWorkspaceId, DateTime from, DateTime to);
 }

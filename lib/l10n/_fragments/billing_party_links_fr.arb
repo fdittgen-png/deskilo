@@ -55,5 +55,9 @@
   "partyLinkAskedTeacher": "{host} demande de lier son enseignant {name} à cette entreprise",
   "partyLinkAskedSupplier": "{host} demande de lier son fournisseur {name} à cette entreprise",
   "eventTypePartyLinkRequested": "Demande de lien d’un enseignant ou fournisseur",
-  "eventPartyLinkRequested": "Une entreprise demande de confirmer que l’un de ses enseignants ou fournisseurs est cette entreprise."
+  "eventPartyLinkRequested": "Une entreprise demande de confirmer que l’un de ses enseignants ou fournisseurs est cette entreprise.",
+  "partyLinkShareHours": "Partager les cours donnés et leurs heures avec {business}",
+  "heldClassesTitle": "Cours donnés pour ce client",
+  "heldClassesNone": "Aucun cours donné ce mois-ci.",
+  "heldClassesTotal": "{hours, plural, one{{hours} heure} other{{hours} heures}} {minutes, plural, one{{minutes} minute} other{{minutes} minutes}} en tout"
 }

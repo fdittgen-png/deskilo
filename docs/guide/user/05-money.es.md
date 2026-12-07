@@ -747,6 +747,8 @@ Un proveedor que también es uno de sus miembros (un profesor que le vende ester
 
 Un proveedor o un profesor con su propia empresa en la aplicación también puede vincularse a esa empresa, con su consentimiento: pida a la empresa un código de vínculo (su administrador lo crea en **Espacio de coworking**, **Códigos de vínculo para proveedores**) y, en la ficha del proveedor o en la del profesor, escríbalo en **Su propia empresa** y elija **Solicitar a la empresa**. Un administrador de esa empresa confirma o rechaza en **Vínculos de cliente solicitados a esta empresa**, en **Profesores y proveedores**; una vez confirmado, la ficha indica **Vinculado a** y el nombre de la empresa. El vínculo dice quién es el proveedor o el profesor y no concede nada a ninguna de las partes; cualquiera lo termina con **Terminar el vínculo**. Preguntar requiere el permiso de gestionar compras para un proveedor, y el de gestionar servicios para un profesor.
 
+Una vez confirmado el vínculo de un profesor con su empresa, también puede permitir que esa empresa lea las clases que el profesor impartió para usted, para facturarle: en el vínculo del profesor, active **Compartir las clases impartidas y sus horas con …**. Lee, mes a mes, cada clase impartida (terminada y no cancelada) con su día, horario y servicio, y las horas en total; nada más de su empresa: ni sala, ni participantes, ni precio. Desactívelo para retirarlo. En la empresa del profesor, las clases aparecen en su ficha de cliente facturado, en **Clases impartidas para este cliente**, en cuanto ese cliente esté vinculado a su empresa.
+
 <!-- anchor: user.money.customers.billing -->
 ### Clientes facturados
 

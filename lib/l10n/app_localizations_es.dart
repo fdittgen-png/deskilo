@@ -16692,6 +16692,29 @@ class AppLocalizationsEs extends AppLocalizations {
   String get handoffVoided => 'Anuladas';
 
   @override
+  String get heldClassesNone => 'Ninguna clase impartida este mes.';
+
+  @override
+  String get heldClassesTitle => 'Clases impartidas para este cliente';
+
+  @override
+  String heldClassesTotal(int hours, int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '$hours horas',
+      one: '$hours hora',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes minutos',
+      one: '$minutes minuto',
+    );
+    return '$_temp0 $_temp1 en total';
+  }
+
+  @override
   String get helpContents => 'Índice';
 
   @override
@@ -27531,6 +27554,11 @@ class AppLocalizationsEs extends AppLocalizations {
       'Un profesor con su propia empresa en DesKilo: escriba el código de vínculo que esa empresa le dio; su administrador confirma. El vínculo dice quién es el profesor; no lee nada ni concede nada.';
 
   @override
+  String partyLinkShareHours(String business) {
+    return 'Compartir las clases impartidas y sus horas con $business';
+  }
+
+  @override
   String get partyLinkTitle => 'Su propia empresa';
 
   @override
@@ -36205,6 +36233,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get sessionPlannerRemoveChange => 'Quitar este cambio';
 
   @override
+  String get sessionPlannerRoomBooked => 'Sala reservada';
+
+  @override
   String sessionPlannerSessionTitle(String service, String date) {
     return '$service el $date';
   }
@@ -36440,7 +36471,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sessionRoomPlaceNotice =>
-      'Las clases de esta sala y las reservas de este espacio, o de un espacio por encima o por debajo, nunca se solapan.';
+      'Una sala de clases es una oficina, una mesa o una planta entera, nunca un solo puesto. Sus clases y las reservas de ese espacio, o de un espacio por encima o dentro, nunca se solapan.';
 
   @override
   String get sessionRoomsEmpty => 'Aún no hay salas.';

@@ -94,9 +94,11 @@ abstract final class _Editor {
       'roomCapacity': '${room?.capacity ?? 1}',
     });
     int? capacity() => int.tryParse(fields.text('roomCapacity').trim());
-    // #4690 -- the places of the floor plan this room may be; none read (or none wired) hides the choice
+    // #4690 -- the offices, tables and levels of the floor plan this room may be, by level; none read (or none wired)
+    // hides the choice
     var place = room?.place;
-    final places = await ref.read(sessionRoomPlacesProvider.future).catchError((Object _) => const <TillBoardPlace>[]);
+    final plan = await ref.read(sessionRoomPlacesProvider.future).catchError((Object _) => const <TillBoardPlace>[]);
+    final places = [for (final p in plan) if (roomPlaceKinds.contains(p.kind)) p];
     if (!context.mounted) return;
     String wire(RoomPlace? p) => p == null ? '' : '${p.kind}:${p.id}';
     await showAppFormSheet(

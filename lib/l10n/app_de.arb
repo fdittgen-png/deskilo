@@ -9860,6 +9860,9 @@
   "handoffTransfersQuoted": "Der Bericht zitiert die Übertragungsliste des Jahres: {files, plural, one{{files} ausgegebene Datei} other{{files} ausgegebene Dateien}} und {deliveries, plural, one{{deliveries} an eine Verbindung übermitteltes Dokument} other{{deliveries} an eine Verbindung übermittelte Dokumente}}, jeweils mit SHA-256",
   "handoffUnsupportedCurrency": "{number}: für ihre Währung ist keine geprüfte Zahl von Nachkommastellen hinterlegt",
   "handoffVoided": "Storniert",
+  "heldClassesNone": "In diesem Monat wurde kein Kurs gehalten.",
+  "heldClassesTitle": "Für diesen Kunden gehaltene Kurse",
+  "heldClassesTotal": "{hours, plural, one{{hours} Stunde} other{{hours} Stunden}} {minutes, plural, one{{minutes} Minute} other{{minutes} Minuten}} insgesamt",
   "helpContents": "Inhalt",
   "helpDotTooltipFor": "Handbuch öffnen: {topic}",
   "helpGuidedTasks": "Geführte Aufgaben",
@@ -15812,6 +15815,7 @@
   "partyLinkEndAsk": "Verknüpfung von {name} mit dem Unternehmen beenden?",
   "partyLinkIntroSupplier": "Ein Lieferant mit eigenem Unternehmen auf DesKilo: Geben Sie den Verknüpfungscode ein, den dieses Unternehmen Ihnen gegeben hat; dessen Administrator bestätigt. Die Verknüpfung sagt, wer der Lieferant ist; sie liest nichts und gewährt nichts.",
   "partyLinkIntroTeacher": "Eine Lehrkraft mit eigenem Unternehmen auf DesKilo: Geben Sie den Verknüpfungscode ein, den dieses Unternehmen Ihnen gegeben hat; dessen Administrator bestätigt. Die Verknüpfung sagt, wer die Lehrkraft ist; sie liest nichts und gewährt nichts.",
+  "partyLinkShareHours": "Gehaltene Kurse und ihre Stunden mit {business} teilen",
   "partyLinkTitle": "Eigenes Unternehmen",
   "partyLinksAskedTitle": "Lehrkräfte und Lieferanten",
   "payConfigConfigured": "Eingerichtet",
@@ -21479,6 +21483,7 @@
   "sessionPlannerPublishLost": "Es kam keine Antwort. Veröffentlichen Sie erneut: Nichts wird doppelt angewendet.",
   "sessionPlannerPublished": "{count, plural, one{{count} Änderung veröffentlicht} other{{count} Änderungen veröffentlicht}}",
   "sessionPlannerRemoveChange": "Diese Änderung entfernen",
+  "sessionPlannerRoomBooked": "Raum gebucht",
   "sessionPlannerSessionTitle": "{service} am {date}",
   "sessionPlannerTitle": "Wochenplanung",
   "sessionPractitionerAdd": "Fachkraft hinzufügen",
@@ -21542,7 +21547,7 @@
   "@sessionRoomPlaceNone": {
     "description": "#4690 the room sheet: the choice for a room that is no place of the floor plan"
   },
-  "sessionRoomPlaceNotice": "Kurse in diesem Raum und Buchungen dieses Platzes oder eines Platzes darüber oder darunter überschneiden sich nie.",
+  "sessionRoomPlaceNotice": "Ein Kursraum ist ein ganzes Büro, ein Tisch oder eine Etage, nie ein einzelner Platz. Seine Kurse und die Buchungen dieses Ortes oder eines Ortes darüber oder darin überschneiden sich nie.",
   "@sessionRoomPlaceNotice": {
     "description": "#4690 the room sheet, under a chosen place: the shared-room guard in words"
   },

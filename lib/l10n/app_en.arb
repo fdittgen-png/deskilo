@@ -21857,6 +21857,26 @@
   "@handoffVoided": {
     "description": "#1640 accountant_handoff"
   },
+  "heldClassesNone": "No class held in this month.",
+  "@heldClassesNone": {
+    "description": "Shown when no class was held in the month chosen."
+  },
+  "heldClassesTitle": "Classes held for this customer",
+  "@heldClassesTitle": {
+    "description": "Heading, on a billing customer's record, of the classes the customer's teachers held for it, shared by the customer."
+  },
+  "heldClassesTotal": "{hours, plural, one{{hours} hour} other{{hours} hours}} {minutes, plural, one{{minutes} minute} other{{minutes} minutes}} in all",
+  "@heldClassesTotal": {
+    "description": "The hours of the classes held in the month: {hours} whole hours, {minutes} the minutes left.",
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "helpContents": "Contents",
   "@helpContents": {
     "description": "Shown as a tooltip in help screen (help)."
@@ -36025,6 +36045,15 @@
   "@partyLinkIntroTeacher": {
     "description": "Explains, on a teacher's record, how to link the teacher to their own DesKilo business with a link code."
   },
+  "partyLinkShareHours": "Share the classes held and their hours with {business}",
+  "@partyLinkShareHours": {
+    "description": "On a teacher's link, the host's switch that lets the teacher's own business read the classes held; {business} is that business's name.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
   "partyLinkTitle": "Their own business",
   "@partyLinkTitle": {
     "description": "Heading of the card on a teacher's or supplier's record that links it to the DesKilo business it is."
@@ -46873,6 +46902,10 @@
   "@sessionPlannerRemoveChange": {
     "description": "#3636 the week planner at the desk: its draft and its publication"
   },
+  "sessionPlannerRoomBooked": "Room booked",
+  "@sessionPlannerRoomBooked": {
+    "description": "#4690: in the class planner, a span in which the room's place is booked on the floor plan (coworking, rental); who booked is not shown"
+  },
   "sessionPlannerSessionTitle": "{service} on {date}",
   "@sessionPlannerSessionTitle": {
     "description": "#3636 the week planner at the desk: its draft and its publication",
@@ -47165,9 +47198,9 @@
   "@sessionRoomPlaceNone": {
     "description": "#4690 the room sheet: the choice for a room that is no place of the floor plan"
   },
-  "sessionRoomPlaceNotice": "Classes in this room and bookings of this place, or of a place above or below it, never overlap.",
+  "sessionRoomPlaceNotice": "A class room is a whole office, table or level, never a single seat. Its classes and the bookings of that place, or of a place above or in it, never overlap.",
   "@sessionRoomPlaceNotice": {
-    "description": "#4690 the room sheet, under a chosen place: the shared-room guard in words"
+    "description": "#4690 the room sheet, under a chosen place: what a class room may be (office, table, level; never a seat, owner 7 Dec) and the shared-room guard in words"
   },
   "sessionRoomsEmpty": "No room yet.",
   "@sessionRoomsEmpty": {
