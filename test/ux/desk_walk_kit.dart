@@ -273,6 +273,7 @@ Future<void> openWalkPage(
     '/editor/level/',
     '/reservations/period?',
     '/bi/report/',
+    '/money/space-rental', // #4690 -- the rental prices list the plan's levels and offices
   ].any(path.startsWith);
   final plan = FakeFloorPlanRepository()..seedSmallPlan();
   final bookings = FakeReservationRepository()
