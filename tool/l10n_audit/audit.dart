@@ -127,7 +127,7 @@ const Map<String, ({int allowed, String reason})> classifiedLiterals = {
   ),
   // #4522 -- the Demo business's own names for its payment-term profiles: master data a business names itself.
   'lib/features/money/data/in_memory_payment_term_profile_repository.dart': (
-    allowed: 2,
+    allowed: 3, // #4051 net 10, net 30 and 45 days end of month
     reason: 'the Demo business\'s own names for its payment-term profiles, master data and not interface text',
   ),
   // #2313 — the demo session's own records: invented data stored as a
