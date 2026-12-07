@@ -1,0 +1,400 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #4645 -- the chart of accounts is a page of its own, one site at a time (a picker in the bar when the business has
+// more than one): its accounts as a table, each opened as a task beside it at the desk; an empty chart offers the
+// suggested one, read before it is taken; and the entry kinds as a table, the required ones marked, each with the
+// account it books to, since when, and a dated change. Loading, a failed read with Try again, and a refusal are
+// three pictures (AsyncReadBody).
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../../core/i18n/format_controller.dart';
+import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/time/clock.dart';
+import '../../../../core/ui/adaptive/window_class.dart';
+import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/inline_banner.dart';
+import '../../../../core/ui/kit/page_back_button.dart';
+import '../../../../core/ui/kit/page_bar.dart';
+import '../../../../core/ui/kit/page_title.dart';
+import '../../../../core/ui/kit/records_table.dart';
+import '../../../../core/ui/kit/status_chip.dart';
+import '../../../workspace/domain/site.dart';
+import '../../../workspace/domain/workspace.dart';
+import '../../../workspace/providers/workspace_providers.dart';
+import '../../domain/book_chart.dart';
+import '../../providers/book_profile_providers.dart';
+import 'book_account_task.dart';
+import 'book_chart_words.dart';
+import 'book_mapping_task.dart';
+import 'suggested_chart_task.dart';
+
+/// The chart of accounts of one site, [siteId] or the business's first.
+class ChartOfAccountsScreen extends ConsumerStatefulWidget {
+  const ChartOfAccountsScreen({super.key, this.siteId});
+
+  /// The query parameter that names the site.
+  static const siteQuery = 'site';
+
+  final String? siteId;
+
+  @override
+  ConsumerState<ChartOfAccountsScreen> createState() => _ChartOfAccountsScreenState();
+}
+
+class _ChartOfAccountsScreenState extends ConsumerState<ChartOfAccountsScreen> {
+  String? _siteId;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final workspace = ref.watch(currentWorkspaceProvider).value;
+    final sites = ref.watch(sitesProvider);
+    final chart = ref.watch(bookChartProvider);
+    final all = sites.value ?? const <Site>[]; // empty-ok: no site read names no picker; the body says the failure
+    final site = all.where((s) => s.id == (_siteId ?? widget.siteId)).firstOrNull ?? all.firstOrNull;
+    return DefaultTabController(
+      length: 2,
+      child: Scaffold(
+        appBar: AppBar(
+          leading: PageBackButton.fallback(context),
+          title: PageTitle(l10n.bookChartPageTitle),
+          actions: [
+            if (all.length > 1 && site != null)
+              DropdownButton<String>(
+                key: const ValueKey('book-chart-site'),
+                value: site.id,
+                underline: const SizedBox.shrink(),
+                hint: Text(l10n.bookChartSite),
+                items: [for (final s in all) DropdownMenuItem(value: s.id, child: Text(s.name))],
+                onChanged: (id) => setState(() => _siteId = id),
+              ),
+            if (workspace != null && site != null && chart.hasValue)
+              pageBarAction(
+                key: const ValueKey('book-account-add'),
+                label: l10n.bookAccountAdd,
+                onPressed: () => openBookAccountTask(
+                  context,
+                  ref,
+                  workspaceId: workspace.id,
+                  issuerSiteId: site.id,
+                  mappings: chart.requireValue.mappings,
+                ),
+              ),
+          ],
+          bottom: TabBar(
+            tabs: [
+              Tab(key: const ValueKey('book-chart-tab-accounts'), text: l10n.bookChartTabAccounts),
+              Tab(key: const ValueKey('book-chart-tab-entries'), text: l10n.bookChartTabEntries),
+            ],
+          ),
+        ),
+        body: Padding(
+          padding: AppSpacing.gutterAll,
+          child: AsyncReadBody<({List<BookAccount> accounts, List<BookMapping> mappings})>(
+            value: chart,
+            onRetry: () => ref.invalidate(bookChartProvider),
+            retryKey: const ValueKey('book-chart-retry'),
+            data: (c) => workspace == null || site == null
+                ? const SizedBox.shrink()
+                : _Chart(workspace: workspace, site: site, accounts: c.accounts, mappings: c.mappings),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _Chart extends ConsumerWidget {
+  const _Chart({required this.workspace, required this.site, required this.accounts, required this.mappings});
+
+  final Workspace workspace;
+  final Site site;
+  final List<BookAccount> accounts;
+  final List<BookMapping> mappings;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final own = [
+      for (final a in accounts)
+        if (a.issuerSiteId == site.id) a,
+    ]..sort((a, b) => a.code.compareTo(b.code));
+    final suggested = suggestedAccounts(
+      workspaceId: workspace.id,
+      issuerSiteId: site.id,
+      countryCode: site.countryCode.isEmpty ? workspace.countryCode : site.countryCode,
+      regime: vatRegimeFromWire(workspace.vatRegime),
+    );
+    final missing = missingSuggested(suggested, own, mappings);
+    final today = ref.watch(clockProvider).now();
+    return TabBarView(
+      children: [
+        _Accounts(
+          workspaceId: workspace.id,
+          siteId: site.id,
+          accounts: own,
+          mappings: mappings,
+          today: today,
+          suggested: suggested,
+          missing: missing,
+        ),
+        _Entries(siteId: site.id, accounts: own, mappings: mappings, today: today, suggested: suggested),
+      ],
+    );
+  }
+}
+
+/// The accounts of the site as a table; an empty chart offers the suggested one.
+class _Accounts extends ConsumerWidget {
+  const _Accounts({
+    required this.workspaceId,
+    required this.siteId,
+    required this.accounts,
+    required this.mappings,
+    required this.today,
+    required this.suggested,
+    required this.missing,
+  });
+
+  final String workspaceId;
+  final String siteId;
+  final List<BookAccount> accounts;
+  final List<BookMapping> mappings;
+  final DateTime today;
+  final List<SuggestedAccount> suggested;
+  final List<SuggestedAccount> missing;
+
+  void _suggest(BuildContext context, WidgetRef ref) =>
+      openSuggestedChartTask(context, ref, missing: missing, accounts: accounts, mappings: mappings);
+
+  void _open(BuildContext context, WidgetRef ref, BookAccount a) => openBookAccountTask(
+    context,
+    ref,
+    workspaceId: workspaceId,
+    issuerSiteId: siteId,
+    mappings: mappings,
+    account: a,
+  );
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    if (accounts.isEmpty) {
+      return ListView(
+        children: [
+          Text(l10n.bookChartEmpty, key: const ValueKey('book-chart-empty')),
+          const FormGap(),
+          if (suggested.isEmpty)
+            Text(l10n.bookChartSuggestedNone)
+          else
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: FilledButton(
+                key: const ValueKey('book-chart-suggest'),
+                onPressed: () => _suggest(context, ref),
+                child: Text(l10n.bookChartSuggest),
+              ),
+            ),
+        ],
+      );
+    }
+    final startedSuggested = accounts.any((a) => a.origin == AccountOrigin.suggested);
+    String usedBy(BookAccount a) =>
+        bookMappingsUsing(a, mappings, today).map((m) => bookKindLabel(l10n, m.role, m.qualifier)).join(', ');
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (startedSuggested && missing.isNotEmpty) ...[
+          InlineBanner(
+            key: const ValueKey('book-chart-finish'),
+            icon: Icons.playlist_add_outlined,
+            severity: InlineBannerSeverity.info,
+            text: l10n.bookChartSuggestedFinish({for (final s in missing) s.account.code}.length),
+            actionLabel: l10n.bookChartSuggest,
+            actionKey: const ValueKey('book-chart-suggest'),
+            onAction: () => _suggest(context, ref),
+          ),
+          const FormGap(),
+        ],
+        Expanded(
+          child: RecordsTable<BookAccount>(
+            tableId: 'book-accounts',
+            rows: accounts,
+            keyOf: (a) => a.id,
+            searchText: (a) => '${a.code} ${a.name}',
+            onOpen: (a) => _open(context, ref, a),
+            empty: Text(l10n.bookChartEmpty),
+            initialQuery: const RecordsQuery(sortColumn: 'code'),
+            cardBuilder: (context, a) => ListTile(
+              key: ValueKey('book-account-${a.code}'),
+              contentPadding: EdgeInsets.zero,
+              title: Text('${a.code} · ${a.name}'),
+              subtitle: Text([bookAccountTypeLabel(l10n, a.type), usedBy(a)].where((t) => t.isNotEmpty).join(' · ')),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => _open(context, ref, a),
+            ),
+            columns: [
+              RecordColumn(
+                id: 'code',
+                label: l10n.bookAccountCode,
+                flex: 2,
+                hideable: false,
+                sortKey: (a) => a.code,
+                cell: (_, a) => Text(a.code, key: ValueKey('book-account-${a.code}')),
+              ),
+              RecordColumn(
+                id: 'name',
+                label: l10n.bookAccountName,
+                flex: 4,
+                hideable: false,
+                sortKey: (a) => a.name.toLowerCase(),
+                cell: (_, a) => Text(a.name, overflow: TextOverflow.ellipsis),
+              ),
+              RecordColumn(
+                id: 'type',
+                label: l10n.bookAccountType,
+                flex: 2,
+                sortKey: (a) => a.type.index,
+                cell: (_, a) => Text(bookAccountTypeLabel(l10n, a.type), overflow: TextOverflow.ellipsis),
+              ),
+              RecordColumn(
+                id: 'posting',
+                label: l10n.bookAccountPosting,
+                flex: 2,
+                shownFrom: WindowClass.expanded,
+                cell: (_, a) => a.isPosting ? const Icon(Icons.check, size: 18) : const SizedBox.shrink(),
+              ),
+              RecordColumn(
+                id: 'used',
+                label: l10n.bookAccountColumnUsedBy,
+                flex: 4,
+                cell: (_, a) => Text(usedBy(a), key: ValueKey('book-account-used-${a.code}'), overflow: TextOverflow.ellipsis),
+              ),
+              RecordColumn(
+                id: 'origin',
+                label: l10n.bookAccountColumnOrigin,
+                flex: 2,
+                shownFrom: WindowClass.large,
+                cell: (_, a) => Text(
+                  a.origin == AccountOrigin.suggested ? l10n.bookAccountOriginSuggested : l10n.bookAccountOriginManual,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// The entry kinds of the site as a table: each kind, the rate groups under it, the required ones marked.
+class _Entries extends ConsumerWidget {
+  const _Entries({
+    required this.siteId,
+    required this.accounts,
+    required this.mappings,
+    required this.today,
+    required this.suggested,
+  });
+
+  final String siteId;
+  final List<BookAccount> accounts;
+  final List<BookMapping> mappings;
+  final DateTime today;
+  final List<SuggestedAccount> suggested;
+
+  /// The mapping of [kind] in force today.
+  BookMapping? _current(BookKind kind) {
+    final versions = bookMappingHistory(mappings, siteId, kind.role, qualifier: kind.qualifier);
+    return versions.where((m) => !m.effectiveFrom.isAfter(today)).firstOrNull;
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final format = appFormatOf(context);
+    final kinds = <BookKind>[
+      for (final role in BookRole.values) ...[
+        (role: role, qualifier: null),
+        for (final q in {
+          for (final m in mappings)
+            if (m.issuerSiteId == siteId && m.role == role && m.qualifier != null) m.qualifier!,
+          for (final s in suggested)
+            if (s.role == role && s.qualifier != null) s.qualifier!,
+        })
+          (role: role, qualifier: q),
+      ],
+    ];
+    String wireOf(BookKind k) => k.qualifier == null ? k.role.wire : '${k.role.wire}:${k.qualifier}';
+    String accountOf(BookMapping? m) => m == null
+        ? l10n.bookMappingNone
+        : accounts.where((a) => a.id == m.accountId).map((a) => '${a.code} · ${a.name}').firstOrNull ??
+              l10n.bookRoleMappedUnreadable;
+    bool readable(BookMapping? m) => m == null || accounts.any((a) => a.id == m.accountId);
+    void change(BookKind k) => openBookMappingTask(
+      context,
+      ref,
+      issuerSiteId: siteId,
+      kind: k,
+      accounts: accounts,
+      mappings: mappings,
+      current: _current(k),
+    );
+    Widget kindCell(BookKind k) => Row(
+      children: [
+        Flexible(
+          child: Padding(
+            padding: EdgeInsetsDirectional.only(start: k.qualifier == null ? 0 : AppSpacing.lg),
+            child: Text(bookKindLabel(l10n, k.role, k.qualifier), overflow: TextOverflow.ellipsis),
+          ),
+        ),
+        if (k.qualifier == null && bookRoleRequired(k.role)) ...[
+          const SizedBox(width: AppSpacing.sm),
+          StatusChip(label: l10n.bookMappingRequired, tone: StatusTone.info, key: ValueKey('book-role-required-${k.role.wire}')),
+        ],
+      ],
+    );
+    Widget changeCell(BookKind k) => readable(_current(k))
+        ? TextButton(key: ValueKey('book-role-${wireOf(k)}'), onPressed: () => change(k), child: Text(l10n.bookMappingChange))
+        : const SizedBox.shrink();
+    return RecordsTable<BookKind>(
+      tableId: 'book-entry-kinds',
+      rows: kinds,
+      keyOf: wireOf,
+      searchText: (k) => bookKindLabel(l10n, k.role, k.qualifier),
+      onOpen: (k) {
+        if (readable(_current(k))) change(k);
+      },
+      empty: const SizedBox.shrink(),
+      cardBuilder: (context, k) => ListTile(
+        contentPadding: EdgeInsets.zero,
+        title: kindCell(k),
+        subtitle: Text(accountOf(_current(k))),
+        trailing: changeCell(k),
+      ),
+      columns: [
+        RecordColumn(id: 'kind', label: l10n.bookMappingsTitle, flex: 4, hideable: false, cell: (_, k) => kindCell(k)),
+        RecordColumn(
+          id: 'account',
+          label: l10n.bookMappingColumnAccount,
+          flex: 4,
+          cell: (_, k) => Text(accountOf(_current(k)), key: ValueKey('book-role-account-${wireOf(k)}'), overflow: TextOverflow.ellipsis),
+        ),
+        RecordColumn(
+          id: 'since',
+          label: l10n.bookMappingColumnSince,
+          flex: 2,
+          cell: (_, k) => Text(switch (_current(k)) {
+            final m? => format.shortDate(m.effectiveFrom),
+            null => '',
+          }),
+        ),
+        RecordColumn(id: 'change', label: '', flex: 2, hideable: false, cell: (_, k) => changeCell(k)),
+      ],
+    );
+  }
+}

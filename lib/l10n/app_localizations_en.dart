@@ -5845,13 +5845,74 @@ class AppLocalizationsEn extends AppLocalizations {
   String get boardCashierTitle => 'Till boards';
 
   @override
+  String get bookAccountAdd => 'Add an account';
+
+  @override
   String get bookAccountCode => 'Account code';
+
+  @override
+  String get bookAccountCodeInvalid =>
+      '1 to 20 letters, digits, dots, dashes or underscores, starting with a letter or a digit.';
+
+  @override
+  String get bookAccountCodeTaken =>
+      'Another account of this site already has this code.';
+
+  @override
+  String get bookAccountColumnOrigin => 'Origin';
+
+  @override
+  String get bookAccountColumnUsedBy => 'Used by';
+
+  @override
+  String bookAccountEditTitle(String code) {
+    return 'Account $code';
+  }
+
+  @override
+  String get bookAccountLocked =>
+      'An entry kind books to this account, so its code, type and postings stay as they are. To change them, add a new account and point the entry kind to it.';
 
   @override
   String get bookAccountName => 'Account name';
 
   @override
+  String get bookAccountNameRequired => 'Give the account a name.';
+
+  @override
+  String bookAccountNameTooLong(int max) {
+    return 'At most $max characters.';
+  }
+
+  @override
+  String get bookAccountOriginManual => 'Typed in';
+
+  @override
+  String get bookAccountOriginSuggested => 'Suggested';
+
+  @override
   String get bookAccountPosting => 'Takes postings';
+
+  @override
+  String get bookAccountRemove => 'Remove';
+
+  @override
+  String get bookAccountRemoveBody =>
+      'No entry kind books to it. It disappears from the chart.';
+
+  @override
+  String bookAccountRemoveTitle(String code) {
+    return 'Remove account $code?';
+  }
+
+  @override
+  String get bookAccountRemoved => 'Account removed.';
+
+  @override
+  String get bookAccountSaved => 'Account saved.';
+
+  @override
+  String get bookAccountType => 'Type';
 
   @override
   String get bookAuthorityExternal => 'External system';
@@ -5869,7 +5930,60 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bookBasisCash => 'Cash basis';
 
   @override
-  String get bookChartSuggest => 'Add the suggested accounts to review';
+  String get bookChartEmpty =>
+      'This site has no accounts yet. Start from the suggested chart, or add your own.';
+
+  @override
+  String get bookChartPageTitle => 'Chart of accounts';
+
+  @override
+  String get bookChartRefused =>
+      'The server did not take it. Try again in a moment.';
+
+  @override
+  String get bookChartSite => 'Site';
+
+  @override
+  String get bookChartSuggest => 'Start from the suggested chart';
+
+  @override
+  String bookChartSuggestedAdd(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Add these $count accounts',
+      one: 'Add this account',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bookChartSuggestedDone => 'The suggested accounts are added.';
+
+  @override
+  String bookChartSuggestedFinish(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Finish the suggested chart: $count accounts are missing',
+      one: 'Finish the suggested chart: 1 account is missing',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bookChartSuggestedIntro =>
+      'These accounts will be added, each with the entry kind it books from today. You can change any of them afterwards.';
+
+  @override
+  String get bookChartSuggestedNone =>
+      'No chart is suggested for this country yet: add the accounts yourself.';
+
+  @override
+  String get bookChartTabAccounts => 'Accounts';
+
+  @override
+  String get bookChartTabEntries => 'Entry kinds';
 
   @override
   String bookChartTitle(String site) {
@@ -5903,6 +6017,46 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bookIssuer => 'Issuer';
+
+  @override
+  String get bookMappingChange => 'Change';
+
+  @override
+  String bookMappingChangeTitle(String kind) {
+    return 'Account for $kind';
+  }
+
+  @override
+  String get bookMappingColumnAccount => 'Account';
+
+  @override
+  String get bookMappingColumnSince => 'In force since';
+
+  @override
+  String get bookMappingFrom => 'Holds from';
+
+  @override
+  String get bookMappingHistory => 'Earlier versions';
+
+  @override
+  String bookMappingHistoryLine(String date, String account) {
+    return 'From $date: $account';
+  }
+
+  @override
+  String get bookMappingNoFitting =>
+      'No account fits this entry kind: add an account of its type that takes postings.';
+
+  @override
+  String get bookMappingNone => 'None yet';
+
+  @override
+  String get bookMappingRequired => 'Required';
+
+  @override
+  String bookMappingSaved(String kind, String account, String date) {
+    return 'From $date, $kind books to $account.';
+  }
 
   @override
   String get bookMappingsTitle => 'Which account each entry books to';
@@ -22847,6 +23001,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get masterDataAccountingExportProfilesDesc =>
       'The DATEV consultant and client numbers and the account structure, kept once for each issuer instead of typed on every export.';
+
+  @override
+  String get masterDataBookChartDesc =>
+      'The accounts each site books to, and the account each entry books to.';
 
   @override
   String get masterDataCarnetsDesc =>

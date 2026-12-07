@@ -5883,13 +5883,74 @@ class AppLocalizationsIt extends AppLocalizations {
   String get boardCashierTitle => 'Terminali di cassa';
 
   @override
+  String get bookAccountAdd => 'Aggiungi un conto';
+
+  @override
   String get bookAccountCode => 'Codice conto';
+
+  @override
+  String get bookAccountCodeInvalid =>
+      'Da 1 a 20 lettere, cifre, punti, trattini o trattini bassi, che iniziano con una lettera o una cifra.';
+
+  @override
+  String get bookAccountCodeTaken =>
+      'Un altro conto di questa sede ha già questo codice.';
+
+  @override
+  String get bookAccountColumnOrigin => 'Origine';
+
+  @override
+  String get bookAccountColumnUsedBy => 'Usato da';
+
+  @override
+  String bookAccountEditTitle(String code) {
+    return 'Conto $code';
+  }
+
+  @override
+  String get bookAccountLocked =>
+      'Un tipo di scrittura registra su questo conto: codice, tipo e registrazioni restano come sono. Per cambiarli, aggiunga un nuovo conto e vi indirizzi il tipo di scrittura.';
 
   @override
   String get bookAccountName => 'Nome del conto';
 
   @override
+  String get bookAccountNameRequired => 'Dia un nome al conto.';
+
+  @override
+  String bookAccountNameTooLong(int max) {
+    return 'Al massimo $max caratteri.';
+  }
+
+  @override
+  String get bookAccountOriginManual => 'Inserito';
+
+  @override
+  String get bookAccountOriginSuggested => 'Proposto';
+
+  @override
   String get bookAccountPosting => 'Riceve registrazioni';
+
+  @override
+  String get bookAccountRemove => 'Rimuovi';
+
+  @override
+  String get bookAccountRemoveBody =>
+      'Nessun tipo di scrittura vi registra. Sparisce dal piano.';
+
+  @override
+  String bookAccountRemoveTitle(String code) {
+    return 'Rimuovere il conto $code?';
+  }
+
+  @override
+  String get bookAccountRemoved => 'Conto rimosso.';
+
+  @override
+  String get bookAccountSaved => 'Conto salvato.';
+
+  @override
+  String get bookAccountType => 'Tipo';
 
   @override
   String get bookAuthorityExternal => 'Sistema esterno';
@@ -5907,7 +5968,60 @@ class AppLocalizationsIt extends AppLocalizations {
   String get bookBasisCash => 'Cassa';
 
   @override
-  String get bookChartSuggest => 'Aggiungi i conti suggeriti da verificare';
+  String get bookChartEmpty =>
+      'Questa sede non ha ancora conti. Parta dal piano proposto o aggiunga i suoi.';
+
+  @override
+  String get bookChartPageTitle => 'Piano dei conti';
+
+  @override
+  String get bookChartRefused =>
+      'Il server non l’ha accettato. Riprovi tra un momento.';
+
+  @override
+  String get bookChartSite => 'Sede';
+
+  @override
+  String get bookChartSuggest => 'Parti dal piano proposto';
+
+  @override
+  String bookChartSuggestedAdd(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Aggiungi questi $count conti',
+      one: 'Aggiungi questo conto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bookChartSuggestedDone => 'I conti proposti sono stati aggiunti.';
+
+  @override
+  String bookChartSuggestedFinish(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Completa il piano proposto: mancano $count conti',
+      one: 'Completa il piano proposto: manca 1 conto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bookChartSuggestedIntro =>
+      'Questi conti saranno aggiunti, ognuno con il tipo di scrittura che registra da oggi. Potrà modificarli in seguito.';
+
+  @override
+  String get bookChartSuggestedNone =>
+      'Per questo paese non è ancora proposto un piano: aggiunga lei i conti.';
+
+  @override
+  String get bookChartTabAccounts => 'Conti';
+
+  @override
+  String get bookChartTabEntries => 'Tipi di scrittura';
 
   @override
   String bookChartTitle(String site) {
@@ -5941,6 +6055,46 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get bookIssuer => 'Emittente';
+
+  @override
+  String get bookMappingChange => 'Modifica';
+
+  @override
+  String bookMappingChangeTitle(String kind) {
+    return 'Conto per $kind';
+  }
+
+  @override
+  String get bookMappingColumnAccount => 'Conto';
+
+  @override
+  String get bookMappingColumnSince => 'In vigore dal';
+
+  @override
+  String get bookMappingFrom => 'Vale dal';
+
+  @override
+  String get bookMappingHistory => 'Versioni precedenti';
+
+  @override
+  String bookMappingHistoryLine(String date, String account) {
+    return 'Dal $date: $account';
+  }
+
+  @override
+  String get bookMappingNoFitting =>
+      'Nessun conto è adatto a questo tipo di scrittura: aggiunga un conto del suo tipo che accetti registrazioni.';
+
+  @override
+  String get bookMappingNone => 'Nessuno per ora';
+
+  @override
+  String get bookMappingRequired => 'Obbligatorio';
+
+  @override
+  String bookMappingSaved(String kind, String account, String date) {
+    return 'Dal $date, $kind registra su $account.';
+  }
 
   @override
   String get bookMappingsTitle => 'Il conto di ogni registrazione';
@@ -23033,6 +23187,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get masterDataAccountingExportProfilesDesc =>
       'I numeri di consulente e di cliente DATEV e la struttura dei conti, conservati una volta per ogni emittente invece di essere digitati a ogni esportazione.';
+
+  @override
+  String get masterDataBookChartDesc =>
+      'I conti di ogni sede e il conto su cui registra ogni tipo di scrittura.';
 
   @override
   String get masterDataCarnetsDesc =>

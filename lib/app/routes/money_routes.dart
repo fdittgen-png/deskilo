@@ -11,6 +11,7 @@ import '../../core/navigation/routes.dart';
 import '../../features/money/application/arrived_accounting_sign_in.dart';
 import '../../features/money/domain/accounting_sign_in_return.dart';
 import '../../features/money/domain/invoicing_wizard.dart';
+import '../../features/money/presentation/books/chart_of_accounts_screen.dart';
 import '../../features/money/presentation/invoicing/invoice_page.dart';
 import '../../features/money/presentation/invoicing/invoicing_customer_actions.dart';
 import '../../features/money/presentation/screens/accounting_exports_screen.dart';
@@ -375,6 +376,18 @@ List<RouteBase> _financeRoutes(RouteEnv env) {
       builder: (context, state) => const AccountingHubScreen(),
     ),
     _accountingSignInRoute(env),
+    // #4645 — the chart of accounts, a page of its own.
+    GoRoute(
+      path: Routes.bookChart,
+      redirect: env.guard(
+        const RouteAccess(
+          features: [WorkspaceFeature.moneyTab, WorkspaceFeature.accountingBook],
+          to: '/money',
+        ),
+      ),
+      builder: (context, state) =>
+          ChartOfAccountsScreen(siteId: state.uri.queryParameters[ChartOfAccountsScreen.siteQuery]),
+    ),
     // #3616 — the files handed to the accountant, as records.
     GoRoute(
       path: '/money/accounting/exports',

@@ -7698,17 +7698,100 @@
   "@boardCashierTitle": {
     "description": "#4517 a cashier authorizes a till board"
   },
+  "bookAccountAdd": "Add an account",
+  "@bookAccountAdd": {
+    "description": "#4645 chart of accounts page"
+  },
   "bookAccountCode": "Account code",
   "@bookAccountCode": {
     "description": "#1869 B chart of accounts"
+  },
+  "bookAccountCodeInvalid": "1 to 20 letters, digits, dots, dashes or underscores, starting with a letter or a digit.",
+  "@bookAccountCodeInvalid": {
+    "description": "#4645 chart of accounts page"
+  },
+  "bookAccountCodeTaken": "Another account of this site already has this code.",
+  "@bookAccountCodeTaken": {
+    "description": "#4645 chart of accounts page"
+  },
+  "bookAccountColumnOrigin": "Origin",
+  "@bookAccountColumnOrigin": {
+    "description": "#4645 chart of accounts page"
+  },
+  "bookAccountColumnUsedBy": "Used by",
+  "@bookAccountColumnUsedBy": {
+    "description": "#4645 chart of accounts page"
+  },
+  "bookAccountEditTitle": "Account {code}",
+  "@bookAccountEditTitle": {
+    "description": "#4645 chart of accounts page",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "bookAccountLocked": "An entry kind books to this account, so its code, type and postings stay as they are. To change them, add a new account and point the entry kind to it.",
+  "@bookAccountLocked": {
+    "description": "#4645 chart of accounts page"
   },
   "bookAccountName": "Account name",
   "@bookAccountName": {
     "description": "#1869 B chart of accounts"
   },
+  "bookAccountNameRequired": "Give the account a name.",
+  "@bookAccountNameRequired": {
+    "description": "#4645 chart of accounts page"
+  },
+  "bookAccountNameTooLong": "At most {max} characters.",
+  "@bookAccountNameTooLong": {
+    "description": "#4645 chart of accounts page",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "bookAccountOriginManual": "Typed in",
+  "@bookAccountOriginManual": {
+    "description": "#4645 chart of accounts page"
+  },
+  "bookAccountOriginSuggested": "Suggested",
+  "@bookAccountOriginSuggested": {
+    "description": "#4645 chart of accounts page"
+  },
   "bookAccountPosting": "Takes postings",
   "@bookAccountPosting": {
     "description": "#1869 B chart of accounts"
+  },
+  "bookAccountRemove": "Remove",
+  "@bookAccountRemove": {
+    "description": "#4645 chart of accounts page"
+  },
+  "bookAccountRemoveBody": "No entry kind books to it. It disappears from the chart.",
+  "@bookAccountRemoveBody": {
+    "description": "#4645 chart of accounts page"
+  },
+  "bookAccountRemoveTitle": "Remove account {code}?",
+  "@bookAccountRemoveTitle": {
+    "description": "#4645 chart of accounts page",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "bookAccountRemoved": "Account removed.",
+  "@bookAccountRemoved": {
+    "description": "#4645 chart of accounts page"
+  },
+  "bookAccountSaved": "Account saved.",
+  "@bookAccountSaved": {
+    "description": "#4645 chart of accounts page"
+  },
+  "bookAccountType": "Type",
+  "@bookAccountType": {
+    "description": "#4645 chart of accounts page"
   },
   "bookAuthorityExternal": "External system",
   "@bookAuthorityExternal": {
@@ -7730,9 +7813,63 @@
   "@bookBasisCash": {
     "description": "#1869 accounting book sheet"
   },
-  "bookChartSuggest": "Add the suggested accounts to review",
+  "bookChartEmpty": "This site has no accounts yet. Start from the suggested chart, or add your own.",
+  "@bookChartEmpty": {
+    "description": "#4645 chart of accounts page"
+  },
+  "bookChartPageTitle": "Chart of accounts",
+  "@bookChartPageTitle": {
+    "description": "#4645 chart of accounts page"
+  },
+  "bookChartRefused": "The server did not take it. Try again in a moment.",
+  "@bookChartRefused": {
+    "description": "#4645 chart of accounts page"
+  },
+  "bookChartSite": "Site",
+  "@bookChartSite": {
+    "description": "#4645 chart of accounts page"
+  },
+  "bookChartSuggest": "Start from the suggested chart",
   "@bookChartSuggest": {
     "description": "#1869 B chart of accounts"
+  },
+  "bookChartSuggestedAdd": "{count, plural, =1{Add this account} other{Add these {count} accounts}}",
+  "@bookChartSuggestedAdd": {
+    "description": "#4645 chart of accounts page",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bookChartSuggestedDone": "The suggested accounts are added.",
+  "@bookChartSuggestedDone": {
+    "description": "#4645 chart of accounts page"
+  },
+  "bookChartSuggestedFinish": "{count, plural, =1{Finish the suggested chart: 1 account is missing} other{Finish the suggested chart: {count} accounts are missing}}",
+  "@bookChartSuggestedFinish": {
+    "description": "#4645 chart of accounts page",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bookChartSuggestedIntro": "These accounts will be added, each with the entry kind it books from today. You can change any of them afterwards.",
+  "@bookChartSuggestedIntro": {
+    "description": "#4645 chart of accounts page"
+  },
+  "bookChartSuggestedNone": "No chart is suggested for this country yet: add the accounts yourself.",
+  "@bookChartSuggestedNone": {
+    "description": "#4645 chart of accounts page"
+  },
+  "bookChartTabAccounts": "Accounts",
+  "@bookChartTabAccounts": {
+    "description": "#4645 chart of accounts page"
+  },
+  "bookChartTabEntries": "Entry kinds",
+  "@bookChartTabEntries": {
+    "description": "#4645 chart of accounts page"
   },
   "bookChartTitle": "Chart of accounts · {site}",
   "@bookChartTitle": {
@@ -7790,6 +7927,74 @@
   "bookIssuer": "Issuer",
   "@bookIssuer": {
     "description": "#1869 accounting book sheet"
+  },
+  "bookMappingChange": "Change",
+  "@bookMappingChange": {
+    "description": "#4645 chart of accounts page"
+  },
+  "bookMappingChangeTitle": "Account for {kind}",
+  "@bookMappingChangeTitle": {
+    "description": "#4645 chart of accounts page",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "bookMappingColumnAccount": "Account",
+  "@bookMappingColumnAccount": {
+    "description": "#4645 chart of accounts page"
+  },
+  "bookMappingColumnSince": "In force since",
+  "@bookMappingColumnSince": {
+    "description": "#4645 chart of accounts page"
+  },
+  "bookMappingFrom": "Holds from",
+  "@bookMappingFrom": {
+    "description": "#4645 chart of accounts page"
+  },
+  "bookMappingHistory": "Earlier versions",
+  "@bookMappingHistory": {
+    "description": "#4645 chart of accounts page"
+  },
+  "bookMappingHistoryLine": "From {date}: {account}",
+  "@bookMappingHistoryLine": {
+    "description": "#4645 chart of accounts page",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "bookMappingNoFitting": "No account fits this entry kind: add an account of its type that takes postings.",
+  "@bookMappingNoFitting": {
+    "description": "#4645 chart of accounts page"
+  },
+  "bookMappingNone": "None yet",
+  "@bookMappingNone": {
+    "description": "#4645 chart of accounts page"
+  },
+  "bookMappingRequired": "Required",
+  "@bookMappingRequired": {
+    "description": "#4645 chart of accounts page"
+  },
+  "bookMappingSaved": "From {date}, {kind} books to {account}.",
+  "@bookMappingSaved": {
+    "description": "#4645 chart of accounts page",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "account": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
   },
   "bookMappingsTitle": "Which account each entry books to",
   "@bookMappingsTitle": {
@@ -30132,6 +30337,10 @@
   "masterDataAccountingExportProfilesDesc": "The DATEV consultant and client numbers and the account structure, kept once for each issuer instead of typed on every export.",
   "@masterDataAccountingExportProfilesDesc": {
     "description": "#4532 accounting export profiles: masterDataAccountingExportProfilesDesc"
+  },
+  "masterDataBookChartDesc": "The accounts each site books to, and the account each entry books to.",
+  "@masterDataBookChartDesc": {
+    "description": "#4645 master data card of the chart of accounts"
   },
   "masterDataCarnetsDesc": "Bundles of half-days a member buys and spends on bookings.",
   "@masterDataCarnetsDesc": {

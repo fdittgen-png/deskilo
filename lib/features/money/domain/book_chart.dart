@@ -35,6 +35,27 @@ const List<BookRole> _requiredForLocalBook = [
   BookRole.bank,
 ];
 
+/// #4645 -- whether a local book cannot start without [role] mapped.
+bool bookRoleRequired(BookRole role) => _requiredForLocalBook.contains(role);
+
+/// The longest name an account takes (0338).
+const int bookAccountNameMax = 120;
+
+/// #4645 -- why the server refused an account the person can act on: its code
+/// is another account's of the issuer, or an entry kind uses it (its code,
+/// type and posting flag are then kept, and it cannot be removed).
+enum BookChartRefusal { codeTaken, inUse }
+
+/// #4645 -- a save or a removal the server refused for a [reason] the page words.
+class BookChartRefused implements Exception {
+  const BookChartRefused(this.reason);
+
+  final BookChartRefusal reason;
+
+  @override
+  String toString() => 'BookChartRefused(${reason.name})';
+}
+
 class BookAccount {
   const BookAccount({
     required this.id,
@@ -154,14 +175,46 @@ class BookMapping {
   final int revision;
 }
 
-enum BookAccountProblem { invalidCode, nameMissing }
+enum BookAccountProblem { invalidCode, nameMissing, nameTooLong }
 
 final _code = RegExp(r'^[0-9A-Za-z][0-9A-Za-z._-]{0,19}$');
 
 List<BookAccountProblem> validateBookAccount(BookAccount a) => [
   if (!_code.hasMatch(a.code)) BookAccountProblem.invalidCode,
   if (a.name.trim().isEmpty) BookAccountProblem.nameMissing,
+  if (a.name.trim().length > bookAccountNameMax) BookAccountProblem.nameTooLong,
 ];
+
+/// #4645 -- whether an entry kind was ever mapped to [account]: the server then keeps its code, type and posting
+/// flag, and refuses to remove it (0338).
+bool bookAccountInUse(BookAccount account, List<BookMapping> mappings) =>
+    mappings.any((m) => m.accountId == account.id);
+
+/// #4645 -- the entry kinds booking to [account] on [day]: the version in force of each, rate groups included.
+List<BookMapping> bookMappingsUsing(BookAccount account, List<BookMapping> mappings, DateTime day) {
+  final latest = <String, BookMapping>{};
+  for (final m in mappings) {
+    if (m.issuerSiteId != account.issuerSiteId || _day(m.effectiveFrom).isAfter(_day(day))) continue;
+    final key = '${m.role.wire}:${m.qualifier}';
+    if (latest[key] case final held? when !_day(m.effectiveFrom).isAfter(_day(held.effectiveFrom))) continue;
+    latest[key] = m;
+  }
+  return [
+    for (final m in latest.values)
+      if (m.accountId == account.id) m,
+  ];
+}
+
+/// #4645 -- the versions of [role] (for the rate group [qualifier]) of [issuerSiteId], the newest first.
+List<BookMapping> bookMappingHistory(
+  List<BookMapping> mappings,
+  String issuerSiteId,
+  BookRole role, {
+  String? qualifier,
+}) => [
+  for (final m in mappings)
+    if (m.issuerSiteId == issuerSiteId && m.role == role && m.qualifier == qualifier) m,
+]..sort((a, b) => b.effectiveFrom.compareTo(a.effectiveFrom));
 
 enum BookMappingProblem { otherIssuer, notPosting, typeMismatch }
 

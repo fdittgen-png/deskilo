@@ -42,6 +42,7 @@ const Map<String, String> _masterDataEditors = {
   '/sessions/timetable': '#3631 the weekly classes and the sessions they make',
   '/settings/sites': '#945 the sites',
   '/billing': '#4653 the day packages, the carnets and the fee bands',
+  '/money/accounting/chart': '#4645 #4653 the chart of accounts of each site',
 };
 
 void main() {

@@ -26,6 +26,10 @@ abstract final class PgCode {
   /// `object_not_in_prerequisite_state`.
   static const objectNotInPrerequisiteState = '55000';
 
+  /// `object_in_use`: the row is used by others and keeps its shape (0338: a
+  /// mapped account).
+  static const objectInUse = '55006';
+
   /// `unique_violation`.
   static const uniqueViolation = '23505';
 

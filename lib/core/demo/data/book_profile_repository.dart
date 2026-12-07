@@ -108,6 +108,15 @@ class FakeBookProfileRepository implements BookProfileRepository {
     final i = a.id.isEmpty ? -1 : accounts.indexWhere((x) => x.id == a.id);
     final current = i < 0 ? 0 : accounts[i].revision;
     if (a.revision != current) return null;
+    // #4645 -- as the server (0338): one code per issuer; a mapped account keeps its code, type and posting flag
+    if (accounts.any((x) => x.issuerSiteId == a.issuerSiteId && x.code == a.code && x.id != a.id)) {
+      throw const BookChartRefused(BookChartRefusal.codeTaken);
+    }
+    if (i >= 0 &&
+        mappings.any((m) => m.accountId == a.id) &&
+        (accounts[i].code != a.code || accounts[i].type != a.type || accounts[i].isPosting != a.isPosting)) {
+      throw const BookChartRefused(BookChartRefusal.inUse);
+    }
     final saved = BookAccount(
       id: i < 0 ? 'acc-${accounts.length + 1}' : a.id,
       workspaceId: a.workspaceId,
@@ -125,6 +134,15 @@ class FakeBookProfileRepository implements BookProfileRepository {
       accounts[i] = saved;
     }
     return saved;
+  }
+
+  @override
+  Future<bool> deleteBookAccount(BookAccount a) async {
+    final i = accounts.indexWhere((x) => x.id == a.id);
+    if (i < 0 || accounts[i].revision != a.revision) return false;
+    if (mappings.any((m) => m.accountId == a.id)) throw const BookChartRefused(BookChartRefusal.inUse);
+    accounts.removeAt(i);
+    return true;
   }
 
   @override

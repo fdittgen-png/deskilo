@@ -105,11 +105,40 @@ class SupabaseBookProfileRepository implements BookProfileRepository {
       );
       return BookAccount.fromJson(Map<String, Object?>.from(row as Map));
     } on PostgrestException catch (e, st) {
-      // trace-exempt: a stale save is an answer, anything else is rethrown
-      // for the caller's runGuarded to trace.
+      // trace-exempt: a stale save is an answer, a refusal the person can act
+      // on is typed, anything else is rethrown for the caller's runGuarded.
       if (e.code == PgCode.serializationFailure) return null;
+      _refusalOf(e);
       Error.throwWithStackTrace(e, st);
     }
+  }
+
+  @override
+  Future<bool> deleteBookAccount(BookAccount a) async {
+    try {
+      await _client.rpc<dynamic>(
+        'delete_book_account',
+        params: {
+          'p_workspace_id': a.workspaceId,
+          'p_id': a.id,
+          'p_expected_revision': a.revision,
+        },
+      );
+      return true;
+    } on PostgrestException catch (e, st) {
+      // trace-exempt: a stale removal is an answer, a refusal the person can
+      // act on is typed, anything else is rethrown for the caller's runGuarded.
+      if (e.code == PgCode.serializationFailure) return false;
+      _refusalOf(e);
+      Error.throwWithStackTrace(e, st);
+    }
+  }
+
+  /// #4645 — throws the typed refusal of [e] when it is one (0338: a code
+  /// another account of the issuer has; an account an entry kind uses).
+  static void _refusalOf(PostgrestException e) {
+    if (e.code == PgCode.uniqueViolation) throw const BookChartRefused(BookChartRefusal.codeTaken);
+    if (e.code == PgCode.objectInUse) throw const BookChartRefused(BookChartRefusal.inUse);
   }
 
   @override
