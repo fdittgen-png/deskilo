@@ -180,7 +180,7 @@ List<_GroupSpec> _groupSpecs(AppLocalizations labels) {
         'drawer-vat-declarations',
       ],
       reports: ['drawer-accounting-export'],
-      setup: ['drawer-vat', 'drawer-legal-identity'],
+      setup: ['drawer-vat', 'drawer-book-chart', 'drawer-legal-identity'],
     ),
     group(
       'workspace',

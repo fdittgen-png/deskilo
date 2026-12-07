@@ -7632,6 +7632,27 @@ Entrega documentos a Pennylane o a Business Central, y el otro sistema necesita 
 
 **Véase también:** [Transferencias: el vínculo digital con su sistema contable](#transferencias-el-vínculo-digital-con-su-sistema-contable)
 
+<!-- anchor: user.invoicing.chart-of-accounts -->
+### El plan de cuentas
+
+**Público:** Propietario · Administrador/a de facturación
+
+Lleva los libros en DesKilo y quiere ver en un solo lugar las cuentas de cada sede y la cuenta en la que se registra cada tipo de asiento.
+
+**Pasos**
+
+1. Abra [Plan de cuentas](https://fdittgen-png.github.io/deskilo/#/money/accounting/chart) en **Caja y contabilidad**, o desde su tarjeta en la página **Datos maestros**. Con varias sedes, elija la sede en la barra.
+2. Una sede sin cuentas ofrece **Empezar por el plan propuesto**: lea las cuentas y el tipo de asiento propuesto para cada una, y toque **Añadir estas cuentas**.
+3. Toque **Añadir una cuenta**, o una cuenta para editarla. El código está junto al tipo; cada problema se indica bajo su campo.
+4. En **Tipos de asiento**, toque **Cambiar** junto a un tipo, elija la cuenta y el día desde el que vale (hoy, salvo que lo cambie) y guarde.
+
+**Conviene saber**
+
+- Clientes, Ingresos y Banco están marcados como **Obligatoria**: un libro local no puede empezar sin ellos.
+- En cuanto un tipo de asiento usa una cuenta, su código, su tipo y sus asientos se mantienen. Añada en su lugar una cuenta nueva y dirija a ella el tipo de asiento. Una cuenta que ningún tipo de asiento usa se puede quitar.
+- Un cambio vale desde su día y no reescribe nada registrado antes; las versiones anteriores aparecen en el cambio.
+- Si la adición del plan propuesto se detuvo a medias, la página ofrece completarla y solo añade lo que falta.
+
 <!-- anchor: user.invoicing.records-location -->
 ### Dónde se conservan los registros
 

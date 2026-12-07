@@ -19,8 +19,13 @@ abstract class BookProfileRepository {
   fetchBookChart(String workspaceId);
 
   /// Saves [account] against the revision it was read at (0 for a new
-  /// one). Null when stale.
+  /// one). Null when stale. Throws [BookChartRefused] for a code another
+  /// account of the issuer has, or a change an entry kind's use forbids.
   Future<BookAccount?> saveBookAccount(BookAccount account);
+
+  /// #4645 — removes [account], read at its revision; false when stale.
+  /// Throws [BookChartRefused] when an entry kind uses it.
+  Future<bool> deleteBookAccount(BookAccount account);
 
   /// Saves the mapping of [role] (for the rate group [qualifier], #2365)
   /// for [issuerSiteId] from [effectiveFrom] against [expectedRevision] (0

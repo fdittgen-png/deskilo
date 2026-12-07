@@ -11,6 +11,7 @@ import '../../core/devices/connected_boards_provider.dart';
 import '../../features/money/providers/accounting_export_profile_providers.dart';
 import '../../features/money/providers/bank_statement_providers.dart';
 import '../../features/money/providers/billing_customer_providers.dart';
+import '../../features/money/providers/book_profile_providers.dart' show bookAccountsProvider;
 import '../../features/money/providers/credit_providers.dart' show creditProductsProvider;
 import '../../features/money/providers/expense_category_providers.dart';
 import '../../features/money/providers/money_providers.dart';
@@ -47,6 +48,7 @@ ProviderBase<AsyncValue<List<Object?>>> masterDataSource(
   MasterDataKind.supplierContactRoles => supplierContactRolesProvider(workspaceId),
   MasterDataKind.customers => billingCustomersProvider(workspaceId),
   MasterDataKind.bankAccounts => bankAccountsProvider(workspaceId),
+  MasterDataKind.chartOfAccounts => bookAccountsProvider, // #4645 every site's accounts
   MasterDataKind.expenseCategories => expenseCategoriesProvider(workspaceId),
   MasterDataKind.paymentTermProfiles => paymentTermProfilesProvider(workspaceId),
   MasterDataKind.serviceCategories => serviceCategoriesProvider(workspaceId),
