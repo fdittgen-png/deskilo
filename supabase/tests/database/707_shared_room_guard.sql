@@ -4,7 +4,7 @@
 -- below it is refused while the class holds the room (DKK37), and a seat of another office is not. A class's buffers count
 -- on both sides. A cancelled booking frees the slot. A room on a table meets a booking of that table; a room on an
 -- office meets a booking of the office itself and of its level. A room without a place is not guarded, and a room is
--- given a place only of its own business and not while its classes meet bookings there. The timetable skips an
+-- given a place only of its own business (since 1117 also while its classes meet bookings there: 719 lists them). The timetable skips an
 -- occurrence that meets a booking and says so, never double-booking. The upgrade of 1105 over rooms in the shape before it
 -- (a seat link of the room's own business, one to no seat of the business, none) gives the place where the seat is the
 -- business's and keeps every seat link as typed; the block between the UPGRADE markers is 1105's own text, run under
@@ -119,12 +119,13 @@ select lives_ok($$select pg_temp.book('level_id', '00000000-0000-4000-8000-00000
 select throws_ok($$select pg_temp.cls('00000000-0000-4000-8000-0000004690c1', 22.25, 22.75)$$, 'DKO15', null,
                  'a class in a room on an office of that level is refused');
 
--- ── a room without a place is not guarded; placing a room is checked ──
+-- ── a room without a place is not guarded; placing a room is not refused for its bookings (1117) ──
 select lives_ok($$select pg_temp.cls('00000000-0000-4000-8000-0000004690c2', 9.5, 10.25, 0, 0, '00000000-0000-4000-8000-0000004690b3')$$,
                 'a class in a room without a place meets no booking');
-select throws_ok($$update public.session_rooms set place_kind = 'office', place_id = '00000000-0000-4000-8000-0000004690a2'
-                    where id = '00000000-0000-4000-8000-0000004690c2'$$, 'DKO15', null,
-                 'that room is not placed on the office while its class meets the booked seat');
+select lives_ok($$update public.session_rooms set place_kind = 'office', place_id = '00000000-0000-4000-8000-0000004690a2'
+                   where id = '00000000-0000-4000-8000-0000004690c2'$$,
+                'that room is placed on the office although its class meets the booked seat (listed since 1117, 719)');
+update public.session_rooms set place_kind = null, place_id = null where id = '00000000-0000-4000-8000-0000004690c2';
 select throws_ok($$update public.session_rooms set place_kind = 'desk', place_id = '00000000-0000-4000-8000-0000004690b1'
                     where id = '00000000-0000-4000-8000-0000004690c2'$$, 'DKO01', null,
                  'a room is a place of its own business only');
