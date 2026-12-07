@@ -2649,5 +2649,33 @@
         "type": "String"
       }
     }
+  },
+  "legalSectionStatus": "VAT status",
+  "@legalSectionStatus": {
+    "description": "#4644 a section of the legal identity page"
+  },
+  "legalSectionVat": "VAT settings",
+  "@legalSectionVat": {
+    "description": "#4644 a section of the legal identity page"
+  },
+  "legalSectionAddress": "Address",
+  "@legalSectionAddress": {
+    "description": "#4644 a section of the legal identity page"
+  },
+  "legalSectionMentions": "Invoice mentions",
+  "@legalSectionMentions": {
+    "description": "#4644 a section of the legal identity page"
+  },
+  "legalSectionEinvoice": "E-invoicing",
+  "@legalSectionEinvoice": {
+    "description": "#4644 a section of the legal identity page"
+  },
+  "legalSectionWindow": "Envelope window",
+  "@legalSectionWindow": {
+    "description": "#4644 a section of the legal identity page"
+  },
+  "legalSectionCountry": "Your country's rules",
+  "@legalSectionCountry": {
+    "description": "#4644 a section of the legal identity page"
   }
 }

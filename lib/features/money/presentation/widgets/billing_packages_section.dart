@@ -141,8 +141,7 @@ class _BillingPackagesSectionState extends ConsumerState<BillingPackagesSection>
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        BillingSectionHeader(title: l10n.billingPackages, anchor: HelpAnchor.billingPackages),
-        Text(l10n.billingPackagesHint, style: Theme.of(context).textTheme.bodySmall),
+        // #4644 -- the section's name and its hint stand beside this card (the billing page's sections)
         // #4646 -- a pack's switch writes at once: the page says so beside it
         Text(l10n.billingSwitchesApplyAtOnce, key: const ValueKey('billing-switches-at-once'), style: Theme.of(context).textTheme.bodySmall),
         const SizedBox(height: AppSpacing.sm),
@@ -168,6 +167,13 @@ class _BillingPackagesSectionState extends ConsumerState<BillingPackagesSection>
           ),
         const SizedBox(height: AppSpacing.sm),
         BillingSectionHeader(title: l10n.billingNewPackage, anchor: HelpAnchor.billingPackageNew, small: true),
+        // #4644 -- the new package's VAT rate with its other fields, before its Add: it is the package's, not a setting
+        VatRateField(
+          key: const ValueKey('billing-vat-rate-field'),
+          rates: widget.rates,
+          value: _vatRateId,
+          onChanged: (id) => setState(() => _vatRateId = id),
+        ),
         BillingNewPackageRow(
           currencySymbol: widget.currencySymbol,
           name: _name,
@@ -176,12 +182,6 @@ class _BillingPackagesSectionState extends ConsumerState<BillingPackagesSection>
           onAdd: _add,
           errors: _errors,
           busy: _busy,
-        ),
-        VatRateField(
-          key: const ValueKey('billing-vat-rate-field'),
-          rates: widget.rates,
-          value: _vatRateId,
-          onChanged: (id) => setState(() => _vatRateId = id),
         ),
       ],
     );

@@ -13695,6 +13695,13 @@
   "legalIdentityTitle": "Rechtliche Identität & E-Rechnung",
   "legalIdentityVatId": "Umsatzsteuer-ID",
   "legalIdentityVatWarning": "Dieser Space verlangt Mehrwertsteuer, es gilt aber kein Standardsatz: Es kann keine Rechnung ausgestellt werden, bis Sie einen anlegen. Sätze bearbeiten Sie bei eingeschalteter „USt-Verwaltung“.",
+  "legalSectionAddress": "Anschrift",
+  "legalSectionCountry": "Regeln Ihres Landes",
+  "legalSectionEinvoice": "E-Rechnung",
+  "legalSectionMentions": "Pflichtangaben auf Rechnungen",
+  "legalSectionStatus": "Umsatzsteuerstatus",
+  "legalSectionVat": "Umsatzsteuer-Einstellungen",
+  "legalSectionWindow": "Fensterumschlag",
   "legendBlocked": "Gesperrt",
   "legendClosed": "Geschlossen",
   "legendFree": "Frei",
@@ -15862,6 +15869,7 @@
   "paymentInstructionsIbanTitle": "IBAN",
   "paymentInstructionsLydiaLabel": "Lydia-Telefonnummer oder -Nutzername",
   "paymentInstructionsPaypalLabel": "PayPal.me-Link oder -Name",
+  "paymentInstructionsReferenceExample": "Zum Beispiel: Ihre Rechnungsnummer und Ihr Name",
   "paymentInstructionsReferenceLabel": "Hinweis zum Verwendungszweck",
   "paymentInstructionsTitle": "Zahlungshinweise",
   "paymentInstructionsValueCopied": "In die Zwischenablage kopiert.",
@@ -15906,6 +15914,12 @@
   "@paymentRoutingNumberLabel": {
     "description": "#711 - globalization"
   },
+  "paymentSectionBank": "Überweisung",
+  "paymentSectionBankDesc": "Das Konto, auf das überwiesen wird: die IBAN mit ihrer BIC oder die Kontonummer und Bankleitzahl Ihres Landes.",
+  "paymentSectionReference": "Verwendungszweck",
+  "paymentSectionReferenceDesc": "Was bei der Zahlung angegeben wird, damit Sie sehen, wer was bezahlt hat.",
+  "paymentSectionWallets": "Wallets und Links",
+  "paymentSectionWalletsDesc": "Weitere Wege, Sie zu bezahlen; jeder erscheint nur, wenn er ausgefüllt ist.",
   "paymentSortCodeLabel": "Bankleitzahl (Sort Code)",
   "@paymentSortCodeLabel": {
     "description": "#711 - globalization"

@@ -13695,6 +13695,13 @@
   "legalIdentityTitle": "Identità legale e fatturazione elettronica",
   "legalIdentityVatId": "Partita IVA",
   "legalIdentityVatWarning": "Questo spazio applica l'IVA ma non è in vigore alcuna aliquota predefinita: nessuna fattura può essere emessa finché non ne aggiunge una. Le aliquote si modificano con «Gestione IVA» attivata.",
+  "legalSectionAddress": "Indirizzo",
+  "legalSectionCountry": "Norme del suo paese",
+  "legalSectionEinvoice": "Fatturazione elettronica",
+  "legalSectionMentions": "Diciture in fattura",
+  "legalSectionStatus": "Regime IVA",
+  "legalSectionVat": "Impostazioni IVA",
+  "legalSectionWindow": "Finestra della busta",
   "legendBlocked": "Bloccata",
   "legendClosed": "Giorno chiuso",
   "legendFree": "Libera",
@@ -15862,6 +15869,7 @@
   "paymentInstructionsIbanTitle": "IBAN",
   "paymentInstructionsLydiaLabel": "Numero di telefono o nome utente Lydia",
   "paymentInstructionsPaypalLabel": "Link o nome PayPal.me",
+  "paymentInstructionsReferenceExample": "Per esempio: il numero della fattura e il suo nome",
   "paymentInstructionsReferenceLabel": "Indicazione della causale",
   "paymentInstructionsTitle": "Istruzioni di pagamento",
   "paymentInstructionsValueCopied": "Copiato negli appunti.",
@@ -15906,6 +15914,12 @@
   "@paymentRoutingNumberLabel": {
     "description": "#711 - globalization"
   },
+  "paymentSectionBank": "Bonifico bancario",
+  "paymentSectionBankDesc": "Il conto su cui si paga: l'IBAN con il suo BIC, oppure il numero di conto e il codice banca del suo paese.",
+  "paymentSectionReference": "Causale di pagamento",
+  "paymentSectionReferenceDesc": "Ciò che chi paga indica con il pagamento, per capire chi ha pagato cosa.",
+  "paymentSectionWallets": "Portafogli e link",
+  "paymentSectionWalletsDesc": "Altri modi per pagarla; ognuno compare solo se compilato.",
   "paymentSortCodeLabel": "Codice filiale (sort code)",
   "@paymentSortCodeLabel": {
     "description": "#711 - globalization"

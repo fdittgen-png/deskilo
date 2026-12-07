@@ -796,5 +796,33 @@
   "permManageNegotiations": "Manage commercial agreements",
   "@permManageNegotiations": {
     "description": "Shown as the text in roles screen labels (workspace)."
+  },
+  "paymentInstructionsReferenceExample": "For example: your invoice number and your name",
+  "@paymentInstructionsReferenceExample": {
+    "description": "#4644 payment instructions page"
+  },
+  "paymentSectionBank": "Bank transfer",
+  "@paymentSectionBank": {
+    "description": "#4644 payment instructions page"
+  },
+  "paymentSectionBankDesc": "The account a payer transfers to: the IBAN and its BIC, or the account number and bank code your country uses.",
+  "@paymentSectionBankDesc": {
+    "description": "#4644 payment instructions page"
+  },
+  "paymentSectionWallets": "Wallets and links",
+  "@paymentSectionWallets": {
+    "description": "#4644 payment instructions page"
+  },
+  "paymentSectionWalletsDesc": "Other ways to pay you, each shown only when filled in.",
+  "@paymentSectionWalletsDesc": {
+    "description": "#4644 payment instructions page"
+  },
+  "paymentSectionReference": "Payment reference",
+  "@paymentSectionReference": {
+    "description": "#4644 payment instructions page"
+  },
+  "paymentSectionReferenceDesc": "What a payer writes with the payment so you can tell who paid what.",
+  "@paymentSectionReferenceDesc": {
+    "description": "#4644 payment instructions page"
   }
 }
