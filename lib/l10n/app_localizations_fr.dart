@@ -36719,7 +36719,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count réservations croisent ses cours',
-      one: '1 réservation croise ses cours',
+      one: '$count réservation croise ses cours',
     );
     return '$_temp0';
   }

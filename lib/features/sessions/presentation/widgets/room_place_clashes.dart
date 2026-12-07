@@ -9,6 +9,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/i18n/app_format.dart' show DateShape;
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../domain/session_resources.dart';
 import '../../providers/session_providers.dart';
@@ -51,7 +52,7 @@ class RoomPlaceClashes extends ConsumerWidget {
               title: Text(l10n.sessionRoomClashBooking(c.person.isEmpty ? '—' : c.person, c.place)),
               subtitle: Text(l10n.sessionRoomClashWhen(when(c), c.className)),
               trailing: const Icon(Icons.chevron_right),
-              onTap: () => context.push('/res/${c.reservationId}'),
+              onTap: () => context.push(Routes.reservation(c.reservationId)),
             ),
         ],
       ),

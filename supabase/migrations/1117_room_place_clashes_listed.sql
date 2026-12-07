@@ -1,5 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- risk: additive
+-- apps: additive
 --
 -- #4719 -- a class room accepts an office, a table or a level even while places in it are booked. Giving the room its
 -- place is set-up, not a booking: it always saves for a place of the room's own business (never a seat, DKO01). What
