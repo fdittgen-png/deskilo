@@ -79,7 +79,7 @@ class SpaceRentalScreen extends ConsumerWidget {
               rows: rows,
               keyOf: (p) => p.id,
               searchText: (p) => '${p.name} ${p.levelName}',
-              onOpen: (p) => _open(context, workspace?.id, p, all),
+              onOpen: (p) => _open(context, workspace?.id, workspace?.currencyCode, p, all),
               empty: Text(l10n.spaceRentalFeesNone),
               cardBuilder: (context, p) => ListTile(
                 key: ValueKey('space-rental-${p.id}'),
@@ -87,7 +87,7 @@ class SpaceRentalScreen extends ConsumerWidget {
                 title: Text(p.isLevel ? p.name : '${p.levelName} › ${p.name}'),
                 subtitle: Text(pricesOf(p.id, all).isEmpty ? l10n.spaceRentalFeesNone : pricesOf(p.id, all)),
                 trailing: const Icon(Icons.chevron_right),
-                onTap: () => _open(context, workspace?.id, p, all),
+                onTap: () => _open(context, workspace?.id, workspace?.currencyCode, p, all),
               ),
               columns: [
                 RecordColumn(
@@ -115,11 +115,12 @@ class SpaceRentalScreen extends ConsumerWidget {
     );
   }
 
-  void _open(BuildContext context, String? workspaceId, RentablePlace place, List<SpaceRentalFee> all) {
-    if (workspaceId == null) return;
+  void _open(BuildContext context, String? workspaceId, String? currency, RentablePlace place, List<SpaceRentalFee> all) {
+    if (workspaceId == null || currency == null) return;
     unawaited(
       SpaceRentalFeesTask(
         workspaceId: workspaceId,
+        currency: currency,
         place: place,
         fees: [for (final f in all) if (f.of(place.id)) f],
       ).open(context),
@@ -129,9 +130,18 @@ class SpaceRentalScreen extends ConsumerWidget {
 
 /// The prices of one place, set as a task: per hour, half day and day; an empty one is no price for that unit.
 class SpaceRentalFeesTask extends ConsumerStatefulWidget {
-  const SpaceRentalFeesTask({super.key, required this.workspaceId, required this.place, required this.fees});
+  const SpaceRentalFeesTask({
+    super.key,
+    required this.workspaceId,
+    required this.currency,
+    required this.place,
+    required this.fees,
+  });
 
   final String workspaceId;
+
+  /// The business's currency: the prices' own.
+  final String currency;
   final RentablePlace place;
   final List<SpaceRentalFee> fees;
 
@@ -151,7 +161,7 @@ class _SpaceRentalFeesTaskState extends ConsumerState<SpaceRentalFeesTask> {
       },
   });
 
-  String get _currency => ref.read(currentWorkspaceProvider).value?.currencyCode ?? '';
+  String get _currency => widget.currency;
 
   int? _cents(RoomFeeUnit unit) =>
       appFormatOf(context).readAmount(_fields.text(unit.wire), currency: _currency, allowNegative: false).minor;
