@@ -56,8 +56,6 @@ insert into listed (sig, reason) values
    'by one subject id, under an explicit finance or customer right: a customer-only subject is a legitimate target, the seller bills it'),
   ('assign_workspace_role(uuid,uuid,boolean)',
    'assigns a custom role to one subject id: refused for a customer-only row by the role-members table''s trigger'),
-  ('supplier_party_link_v1(uuid,uuid,uuid)',
-   'links a supplier of the business to the person of one subject id of the same business, under managePurchases and manageBillingCustomers: a customer-only subject is a legitimate target (a supplier who is also the business''s customer is one party); the link grants nothing (#4690)'),
   ('billing_customer_archive_v1(uuid,uuid,boolean,integer)',
    'archives or takes back one billing customer under manageBillingCustomers (status customer only; a member subject is answered as unknown)'),
   ('billing_access_invite_v1(uuid,uuid,uuid)',
@@ -234,7 +232,7 @@ select is((select string_agg(r.sig || ':' || r.tier, ', ' order by r.sig) from p
   'a reader is found whatever its name''s form and however it became definer; each rule is seen in its source');
 select ok((select count(*) from pg_temp.readers() where tier = 'service') > 50, 'the service-only readers are read');
 select ok((select count(*) from pg_temp.readers() where tier in ('own row', 'status gate')) > 100, 'the own-row and status-gated readers are read');
-select ok((select count(*) from listed) = 71, 'the list holds 71 reasoned exceptions');
+select ok((select count(*) from listed) = 70, 'the list holds 70 reasoned exceptions');
 
 select * from finish();
 rollback;

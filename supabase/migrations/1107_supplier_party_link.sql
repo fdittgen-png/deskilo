@@ -161,8 +161,11 @@ begin
     raise exception 'no such supplier' using errcode = 'DKU08', detail = jsonb_build_object('reason', 'supplier')::text;
   end if;
   perform public.supplier_party_link_allowed(v_supplier.workspace_id);
+  -- a present subject only: a member who left keeps their person (members.person_id never changes), so the link
+  -- must not reach them
   select public.directory_person_canonical(m.person_id) into v_person from public.members m
-   where m.id = p_financial_subject_id and m.workspace_id = v_supplier.workspace_id;
+   where m.id = p_financial_subject_id and m.workspace_id = v_supplier.workspace_id
+     and m.status in ('active', 'paused', 'pending', 'customer');
   if v_person is null then
     raise exception 'no such member here' using errcode = 'DKU08', detail = jsonb_build_object('reason', 'subject')::text;
   end if;

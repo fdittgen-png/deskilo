@@ -5651,7 +5651,7 @@ routine public.supplier_link_source(p_source_table text, p_source_id uuid) -> te
 routine public.supplier_mapping_unit(p_workspace_id uuid, p_item_id uuid, p_mapping_unit text) -> text | function | definer | stable | exec:service_role | body:33fed52fa7fb
 routine public.supplier_next_number(p_workspace_id uuid) -> text | function | definer | volatile | exec:service_role | body:bab10c3c4364
 routine public.supplier_party_link_allowed(p_workspace_id uuid) -> void | function | definer | stable | exec:service_role | body:758ed6d33c0e
-routine public.supplier_party_link_v1(p_supplier_id uuid, p_financial_subject_id uuid, p_expected_person_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:339b93ed120b
+routine public.supplier_party_link_v1(p_supplier_id uuid, p_financial_subject_id uuid, p_expected_person_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:0e4939e791d1
 routine public.supplier_party_members_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:d60a326a82c3
 routine public.supplier_party_unlink_v1(p_supplier_id uuid, p_expected_person_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:8b0890db6ec4
 routine public.supplier_payables_page_v1(p_workspace_id uuid, p_supplier_id uuid, p_after_created timestamp with time zone, p_after_id uuid, p_limit integer) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:7ad940b7a493

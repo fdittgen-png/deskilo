@@ -5,7 +5,7 @@
 -- the teacher's member link is cleared and those who manage members are told; the supplier link goes on erasure only.
 -- Rolled back.
 begin;
-select plan(21);
+select plan(23);
 
 create function pg_temp.u(n int) returns uuid language sql as $$
   select ('00000000-0000-4000-8000-00003855' || lpad(n::text, 4, '0'))::uuid;
@@ -119,6 +119,14 @@ select set_config('deskilo.member_erasure', '', true);
 select is((select person_id from public.suppliers where id = pg_temp.u(302)), null,
   'erasure unlinks the supplier, which stays');
 select is((select count(*)::int from public.suppliers where id = pg_temp.u(302)), 1, 'the supplier record stays');
+
+-- a supplier is linked only to a present member: who left, or was erased, is no subject any more
+select pg_temp.act_as(pg_temp.u(1));
+select throws_ok(format($$select public.supplier_party_link_v1(%L, %L)$$, pg_temp.u(302), pg_temp.u(205)),
+  'DKU08', null, 'an erased member is not linked again');
+select throws_ok(format($$select public.supplier_party_link_v1(%L, %L)$$, pg_temp.u(302), pg_temp.u(203)),
+  'DKU08', null, 'nor is a member who left');
+select pg_temp.back();
 
 select * from finish();
 rollback;
