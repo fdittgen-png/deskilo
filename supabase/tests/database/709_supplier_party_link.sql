@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- #3855 / #4690 step 2 (NNNN): a supplier and a member of the same business are linked as one person by a command that
+-- #3855 / #4690 step 2 (1107): a supplier and a member of the same business are linked as one person by a command that
 -- needs purchases and billing customers both; the same link again changes nothing, a link changed meanwhile is refused,
 -- a merged person is followed, the column is never written by hand. A member who leaves keeps their roles' records:
 -- the teacher's member link is cleared and those who manage members are told; the supplier link goes on erasure only.

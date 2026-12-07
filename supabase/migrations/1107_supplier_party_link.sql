@@ -27,7 +27,7 @@ begin
       select pg_get_constraintdef(oid) into v_def from pg_constraint
        where conrelid = ('public.' || r.table_name)::regclass and conname = r.constraint_name;
       if v_def is null or position('CHECK (' in v_def) <> 1 then
-        raise exception 'NNNN: the event type constraint % is not there', r.constraint_name using errcode = 'P0001';
+        raise exception '1107: the event type constraint % is not there', r.constraint_name using errcode = 'P0001';
       end if;
       if position(v_type in v_def) = 0 then
         execute format('alter table public.%I drop constraint %I', r.table_name, r.constraint_name);
@@ -304,7 +304,7 @@ begin
     $o$  if auth.uid() is not null and new.member_id is distinct from (case when tg_op = 'UPDATE' then old.member_id end) then$o$,
     $n$  if auth.uid() is not null and coalesce(current_setting('deskilo.role_link', true), '') <> 'on'
      and new.member_id is distinct from (case when tg_op = 'UPDATE' then old.member_id end) then$n$);
-  if v_new is null then raise exception 'NNNN: session_practitioners_consent_rule anchor not found' using errcode = 'P0001'; end if;
+  if v_new is null then raise exception '1107: session_practitioners_consent_rule anchor not found' using errcode = 'P0001'; end if;
   execute v_new;
   v_def := pg_get_functiondef('public.erase_my_membership(uuid)'::regprocedure);
   v_new := pg_temp.anchor_replace(v_def,
@@ -313,9 +313,9 @@ begin
     $n$  perform set_config('deskilo.term_change_applying', 'on', true);
   perform set_config('deskilo.member_erasure', 'on', true);
   update public.members set status = 'exited', is_admin = false$n$);
-  if v_new is null then raise exception 'NNNN: erase_my_membership anchor not found' using errcode = 'P0001'; end if;
+  if v_new is null then raise exception '1107: erase_my_membership anchor not found' using errcode = 'P0001'; end if;
   execute v_new;
 end
 $patch$;
 
-select public.set_deskilo_schema_version(NNNN);
+select public.set_deskilo_schema_version(1107);
