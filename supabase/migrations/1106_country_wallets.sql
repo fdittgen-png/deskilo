@@ -302,12 +302,31 @@ end;
 $function$;
 revoke execute on function public.tax_reference_valid(text, jsonb) from public, anon, authenticated;
 
--- ── 2. a new version of the countries whose payers use a wallet ─────────
--- The version of 0634 closes where the new one, which names the wallets, begins (as tax_reference_add closes a version).
-update public.tax_reference t
-   set valid_to = date '2026-12-06'
- where t.domain = 'country' and t.key = 'catalogue' and t.country in ('BE', 'DE', 'FR', 'LU')
-   and t.valid_from = date '1900-01-01' and t.valid_to is null;
+-- ── 2. the version each new one follows ends where the new one begins ───
+-- One open version of each country whose payers use a wallet ends where the new one, seeded below, begins: as 0600
+-- ends a version, by name, one row each (set_tax_reference is the platform owner's).
+do $close$
+declare
+  v_rows int;
+begin
+  update public.tax_reference set valid_to = date '2026-12-06'
+   where domain = 'country' and key = 'catalogue' and country = 'BE' and valid_from = date '1900-01-01' and valid_to is null;
+  get diagnostics v_rows = row_count;
+  if v_rows <> 1 then raise exception '1106: % open versions of BE', v_rows using errcode = 'P0001'; end if;
+  update public.tax_reference set valid_to = date '2026-12-06'
+   where domain = 'country' and key = 'catalogue' and country = 'DE' and valid_from = date '1900-01-01' and valid_to is null;
+  get diagnostics v_rows = row_count;
+  if v_rows <> 1 then raise exception '1106: % open versions of DE', v_rows using errcode = 'P0001'; end if;
+  update public.tax_reference set valid_to = date '2026-12-06'
+   where domain = 'country' and key = 'catalogue' and country = 'FR' and valid_from = date '1900-01-01' and valid_to is null;
+  get diagnostics v_rows = row_count;
+  if v_rows <> 1 then raise exception '1106: % open versions of FR', v_rows using errcode = 'P0001'; end if;
+  update public.tax_reference set valid_to = date '2026-12-06'
+   where domain = 'country' and key = 'catalogue' and country = 'LU' and valid_from = date '1900-01-01' and valid_to is null;
+  get diagnostics v_rows = row_count;
+  if v_rows <> 1 then raise exception '1106: % open versions of LU', v_rows using errcode = 'P0001'; end if;
+end;
+$close$;
 
 -- BEGIN GENERATED SEED (dart run tool/build_tax_reference_seed.dart)
 insert into public.tax_reference
