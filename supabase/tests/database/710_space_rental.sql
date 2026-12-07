@@ -3,9 +3,10 @@
 -- priced by the office's rental fees (the cheapest total for its time), charged to the customer's ledger and reversed
 -- when the rental is cancelled. A finance reader neither prices nor rents; an archived customer, a place with no fee
 -- and the feature off are refused; a second rental of the same time is refused by the place; a repeated request is
--- answered once. Rolled back.
+-- answered once; the customer rents a second place at the same time (one place at a time is a member's own rule, not
+-- a customer's). Rolled back.
 begin;
-select plan(13);
+select plan(15);
 
 create function pg_temp.u(n int) returns uuid language sql as $$
   select ('00000000-0000-4000-8000-00004690' || lpad(n::text, 4, '0'))::uuid;
@@ -83,6 +84,11 @@ select is((select count(*)::int from public.reservations r where r.office_id = p
           'and books nothing twice');
 select is(pg_temp.rent(1, 405, 204, 302, '2026-12-12 10:00+01', '2026-12-12 12:00+01'), 'ERR 23P01',
           'the same time again is refused by the place');
+
+-- the same customer rents the cabin too, at the same time: a rental is not the member's one place at a time
+select is(pg_temp.fees(1, 303, '[{"unit":"hour","fee_cents":2000}]'), '', 'the owner prices the cabin');
+select is((pg_temp.rent(1, 406, 204, 303, '2026-12-12 10:00+01', '2026-12-12 12:00+01')::jsonb ->> 'amount_cents'), '4000',
+          'the customer rents a second place at the same time');
 
 update public.reservations set status = 'cancelled' where office_id = pg_temp.u(302) and rented;
 select is((select count(*)::int from public.reservation_charges c join public.reservations r on r.id = c.reservation_id
