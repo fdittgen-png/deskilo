@@ -68,4 +68,4 @@ $fn$;
 revoke execute on function public.room_booked_spans(uuid, timestamptz, timestamptz) from public, anon;
 grant execute on function public.room_booked_spans(uuid, timestamptz, timestamptz) to authenticated;
 
-select public.set_deskilo_schema_version(1110);
+select public.set_deskilo_schema_version(1109);
