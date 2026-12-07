@@ -39749,6 +39749,18 @@ class AppLocalizationsEn extends AppLocalizations {
       'The classes of each week, repeated from the timetable.';
 
   @override
+  String get setupStepHintSharedRoles =>
+      'A member who also teaches or supplies is linked to their teacher or supplier record, and a business asked for a link has answered.';
+
+  @override
+  String get setupStepHintSharedRoom =>
+      'A class room that is an office, a table or a level of the floor plan: its classes and the bookings there never overlap.';
+
+  @override
+  String get setupStepHintSpaceRental =>
+      'The price of renting an office or a level, by the half day or the day.';
+
+  @override
   String get setupStepHintVat => 'The rates you charge and your VAT returns.';
 
   @override
@@ -39873,6 +39885,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get setupStepTitleSessionTimetable => 'Weekly timetable';
+
+  @override
+  String get setupStepTitleSharedRoles => 'Members who teach or supply';
+
+  @override
+  String get setupStepTitleSharedRoom => 'A class room shared with coworking';
+
+  @override
+  String get setupStepTitleSpaceRental => 'Spaces rented out';
 
   @override
   String get setupStepTitleVat => 'VAT';

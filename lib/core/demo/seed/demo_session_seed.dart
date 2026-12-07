@@ -126,6 +126,8 @@ Map<String, bool> demoSessionSetupEvidence(String workspaceId, DateTime today) =
     (p) => !p.retired && p.hours.isNotEmpty,
   ),
   'session_rooms': (demoSessionRooms[workspaceId] ?? const []).any((r) => !r.retired),
+  // #4690 a class room that is a place of the floor plan: Studio Lumière is the Studio office
+  'shared_room': (demoSessionRooms[workspaceId] ?? const []).any((r) => !r.retired && r.place != null),
   'session_timetable': (demoSessionTimetable(today)[workspaceId] ?? const []).any((e) => !e.retired),
   'session_passes': (demoSessionProducts[workspaceId] ?? const []).any((p) => p.active),
 };

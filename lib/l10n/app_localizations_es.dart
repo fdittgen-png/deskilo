@@ -40073,6 +40073,18 @@ class AppLocalizationsEs extends AppLocalizations {
       'Las clases de cada semana, repetidas a partir del horario.';
 
   @override
+  String get setupStepHintSharedRoles =>
+      'Un miembro que también enseña o suministra está vinculado a su ficha de profesor o de proveedor, y una empresa a la que se pidió un vínculo ha respondido.';
+
+  @override
+  String get setupStepHintSharedRoom =>
+      'Una sala de clases que es una oficina, una mesa o una planta del plano: sus clases y las reservas de ese espacio nunca se solapan.';
+
+  @override
+  String get setupStepHintSpaceRental =>
+      'El precio de alquiler de una oficina o una planta, por media jornada o por jornada.';
+
+  @override
   String get setupStepHintVat => 'Los tipos que aplica y sus declaraciones.';
 
   @override
@@ -40197,6 +40209,16 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get setupStepTitleSessionTimetable => 'Horario semanal';
+
+  @override
+  String get setupStepTitleSharedRoles => 'Miembros que enseñan o suministran';
+
+  @override
+  String get setupStepTitleSharedRoom =>
+      'Una sala de clases compartida con el coworking';
+
+  @override
+  String get setupStepTitleSpaceRental => 'Espacios alquilados';
 
   @override
   String get setupStepTitleVat => 'IVA';

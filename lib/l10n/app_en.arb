@@ -51461,6 +51461,18 @@
   "@setupStepHintSessionTimetable": {
     "description": "#3641 setupStepHint: the label for case 'session_timetable'."
   },
+  "setupStepHintSharedRoles": "A member who also teaches or supplies is linked to their teacher or supplier record, and a business asked for a link has answered.",
+  "@setupStepHintSharedRoles": {
+    "description": "#4690 setupStepHint: the label for case 'shared_roles'."
+  },
+  "setupStepHintSharedRoom": "A class room that is an office, a table or a level of the floor plan: its classes and the bookings there never overlap.",
+  "@setupStepHintSharedRoom": {
+    "description": "#4690 setupStepHint: the label for case 'shared_room'."
+  },
+  "setupStepHintSpaceRental": "The price of renting an office or a level, by the half day or the day.",
+  "@setupStepHintSpaceRental": {
+    "description": "#4690 setupStepHint: the label for case 'space_rental'."
+  },
   "setupStepHintVat": "The rates you charge and your VAT returns.",
   "@setupStepHintVat": {
     "description": "#3485 setupStepHint: the label for case 'vat'."
@@ -51635,6 +51647,18 @@
   "setupStepTitleSessionTimetable": "Weekly timetable",
   "@setupStepTitleSessionTimetable": {
     "description": "#3641 setupStepTitle: the label for case 'session_timetable'."
+  },
+  "setupStepTitleSharedRoles": "Members who teach or supply",
+  "@setupStepTitleSharedRoles": {
+    "description": "#4690 setupStepTitle: the label for case 'shared_roles'."
+  },
+  "setupStepTitleSharedRoom": "A class room shared with coworking",
+  "@setupStepTitleSharedRoom": {
+    "description": "#4690 setupStepTitle: the label for case 'shared_room'."
+  },
+  "setupStepTitleSpaceRental": "Spaces rented out",
+  "@setupStepTitleSpaceRental": {
+    "description": "#4690 setupStepTitle: the label for case 'space_rental'."
   },
   "setupStepTitleVat": "VAT",
   "@setupStepTitleVat": {

@@ -63098,6 +63098,24 @@ abstract class AppLocalizations {
   /// **'The classes of each week, repeated from the timetable.'**
   String get setupStepHintSessionTimetable;
 
+  /// #4690 setupStepHint: the label for case 'shared_roles'.
+  ///
+  /// In en, this message translates to:
+  /// **'A member who also teaches or supplies is linked to their teacher or supplier record, and a business asked for a link has answered.'**
+  String get setupStepHintSharedRoles;
+
+  /// #4690 setupStepHint: the label for case 'shared_room'.
+  ///
+  /// In en, this message translates to:
+  /// **'A class room that is an office, a table or a level of the floor plan: its classes and the bookings there never overlap.'**
+  String get setupStepHintSharedRoom;
+
+  /// #4690 setupStepHint: the label for case 'space_rental'.
+  ///
+  /// In en, this message translates to:
+  /// **'The price of renting an office or a level, by the half day or the day.'**
+  String get setupStepHintSpaceRental;
+
   /// #3485 setupStepHint: the label for case 'vat'.
   ///
   /// In en, this message translates to:
@@ -63343,6 +63361,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Weekly timetable'**
   String get setupStepTitleSessionTimetable;
+
+  /// #4690 setupStepTitle: the label for case 'shared_roles'.
+  ///
+  /// In en, this message translates to:
+  /// **'Members who teach or supply'**
+  String get setupStepTitleSharedRoles;
+
+  /// #4690 setupStepTitle: the label for case 'shared_room'.
+  ///
+  /// In en, this message translates to:
+  /// **'A class room shared with coworking'**
+  String get setupStepTitleSharedRoom;
+
+  /// #4690 setupStepTitle: the label for case 'space_rental'.
+  ///
+  /// In en, this message translates to:
+  /// **'Spaces rented out'**
+  String get setupStepTitleSpaceRental;
 
   /// #3485 setupStepTitle: the label for case 'vat'.
   ///
