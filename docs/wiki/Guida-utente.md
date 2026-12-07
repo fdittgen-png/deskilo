@@ -6255,11 +6255,13 @@ Vuole che le Sue fatture La indichino correttamente: chi è, come è registrato 
 
 1. Apra [Spazio di coworking](https://fdittgen-png.github.io/deskilo/#/workspace-settings) e tocchi **Identità legale e fatturazione elettronica**, oppure vada direttamente a [Identità legale e fatturazione elettronica](https://fdittgen-png.github.io/deskilo/#/legal-identity).
 2. Proceda dall'alto: prima il regime IVA, poi gli identificativi, l'indirizzo e le **Menzioni di fatturazione**.
-3. Tocchi **Salva** in fondo.
+3. Tocchi **Salva**: il pulsante resta visibile sotto la pagina ed è offerto appena qualcosa cambia. In una finestra ampia, il nome di ogni sezione sta accanto ai suoi campi.
 
 **Da sapere**
 
-- La schermata mostra solo i campi che il Suo regime IVA richiede. Cambi il regime e il modulo si adegua.
+- La schermata mostra solo i campi che il Suo regime IVA richiede: il motivo per cui non si applica l'IVA è chiesto solo se non la applica. Cambi il regime e il modulo si adegua.
+- La penale di mora, l'indennizzo per il recupero e lo sconto per pagamento anticipato compaiono dove la legge del Suo paese li richiede sulla fattura a un'impresa (la Francia, per esempio).
+- Un campo che il Suo regime o paese non usa resta visibile finché contiene un valore: nulla di salvato viene mai nascosto.
 - Le fatture già emesse conservano l'identità con cui sono state firmate. Una modifica vale per le successive.
 - Solo i proprietari possono aprire questa schermata.
 

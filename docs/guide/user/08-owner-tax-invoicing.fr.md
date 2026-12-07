@@ -53,11 +53,13 @@ Vous voulez que vos factures vous désignent correctement : qui vous êtes, comm
 
 1. Ouvrez [Espace de coworking](app:/workspace-settings) et touchez **Identité légale et facturation électronique**, ou allez directement à [Identité légale et facturation électronique](app:/legal-identity).
 2. Avancez de haut en bas : le régime de TVA d'abord, puis les identifiants, l'adresse et les **Mentions de facturation**.
-3. Touchez **Enregistrer** en bas.
+3. Touchez **Enregistrer** : le bouton reste visible sous la page et n'est proposé qu'une fois quelque chose modifié. Dans une fenêtre large, le nom de chaque section se tient à côté de ses champs.
 
 **Bon à savoir**
 
-- L'écran n'affiche que les champs dont votre régime de TVA a besoin. Changez de régime et le formulaire suit.
+- L'écran n'affiche que les champs dont votre régime de TVA a besoin : le motif d'absence de TVA n'est demandé que si vous n'en facturez pas. Changez de régime et le formulaire suit.
+- Les pénalités de retard, l'indemnité forfaitaire de recouvrement et l'escompte apparaissent là où la loi de votre pays les exige sur la facture d'un client professionnel (la France, par exemple).
+- Un champ que votre régime ou votre pays n'utilise pas reste visible tant qu'il contient une valeur : rien d'enregistré n'est jamais masqué.
 - Les factures déjà émises gardent l'identité avec laquelle elles ont été signées. Un changement s'applique aux suivantes.
 - Seuls les propriétaires peuvent ouvrir cet écran.
 

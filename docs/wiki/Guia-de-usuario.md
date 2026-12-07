@@ -6255,11 +6255,13 @@ Quiere que sus facturas le nombren correctamente: quién es, cómo está registr
 
 1. Abra [Espacio de coworking](https://fdittgen-png.github.io/deskilo/#/workspace-settings) y pulse **Identidad legal y facturación electrónica**, o vaya directamente a [Identidad legal y facturación electrónica](https://fdittgen-png.github.io/deskilo/#/legal-identity).
 2. Trabaje de arriba abajo: primero el régimen de IVA, después los identificadores, la dirección y las **Menciones de facturación**.
-3. Pulse **Guardar** en la parte inferior.
+3. Pulse **Guardar**: el botón sigue visible bajo la página y se ofrece en cuanto algo cambia. En una ventana ancha, el nombre de cada sección está junto a sus campos.
 
 **Conviene saber**
 
-- La pantalla solo muestra los campos que necesita su régimen de IVA. Si cambia el régimen, el formulario lo sigue.
+- La pantalla solo muestra los campos que necesita su régimen de IVA: el motivo por el que no se cobra IVA solo se pregunta si no lo cobra. Si cambia el régimen, el formulario lo sigue.
+- La penalización por demora, la indemnización por cobro y el descuento por pronto pago aparecen donde la ley de su país los exige en la factura a una empresa (Francia, por ejemplo).
+- Un campo que su régimen o su país no usa sigue visible mientras tenga un valor: nada guardado se oculta nunca.
 - Las facturas ya emitidas conservan la identidad con la que se firmaron. Un cambio se aplica a las siguientes.
 - Solo los propietarios pueden abrir esta pantalla.
 

@@ -6255,11 +6255,13 @@ You want your invoices to name you correctly: who you are, how you are registere
 
 1. Open [Workspace](https://fdittgen-png.github.io/deskilo/#/workspace-settings) and tap **Legal identity & e-invoicing**, or go straight to [Legal identity & e-invoicing](https://fdittgen-png.github.io/deskilo/#/legal-identity).
 2. Work from the top: the VAT regime first, then the identifiers, the address and the **Invoice mentions**.
-3. Tap **Save** at the bottom.
+3. Tap **Save**: it stays in view under the page, and is offered once something changed. On a wide window each section's name stands beside its fields.
 
 **Good to know**
 
-- The screen shows only the fields your VAT regime needs. Change the regime and the form follows.
+- The screen shows only the fields your VAT regime needs: the reason why no VAT is charged is asked only when you charge none. Change the regime and the form follows.
+- The late-payment penalty, the recovery indemnity and the early-payment discount are shown where your country's law asks for them on a business customer's invoice (France, for example).
+- A field your regime or country does not use stays visible while it holds a value, so nothing stored is ever hidden.
 - Invoices already issued keep the identity they were signed with. A change applies to the next ones.
 - Only owners can open this screen.
 
