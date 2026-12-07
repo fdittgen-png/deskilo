@@ -58,5 +58,17 @@
   "shellBarShowHint": "Mantenga pulsado para mostrar la barra de navegación",
   "shellBarHiddenAnnounce": "Barra de navegación oculta",
   "shellBarShownAnnounce": "Barra de navegación visible",
-  "dotPair": "{first} · {second}"
+  "dotPair": "{first} · {second}",
+  "notFoundTitle": "Página no encontrada",
+  "@notFoundTitle": {
+    "description": "#4695 the title of the page an unknown address leads to"
+  },
+  "notFoundBody": "No hay ninguna página en esta dirección. Puede que el enlace esté mal escrito o que la página se haya movido.",
+  "@notFoundBody": {
+    "description": "#4695 says there is no page at the address shown under it"
+  },
+  "notFoundHome": "Ir al inicio",
+  "@notFoundHome": {
+    "description": "#4695 the button that leads from an unknown address to where the app opens"
+  }
 }

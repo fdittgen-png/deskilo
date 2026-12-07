@@ -26832,6 +26832,16 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ce que vous proposez à vos clients : chaque prestation, sa durée et son prix.';
 
   @override
+  String get notFoundBody =>
+      'Il n\'y a pas de page à cette adresse. Le lien est peut-être mal saisi, ou la page a été déplacée.';
+
+  @override
+  String get notFoundHome => 'Aller au début';
+
+  @override
+  String get notFoundTitle => 'Page introuvable';
+
+  @override
   String get noteRefAlert => 'Alerte';
 
   @override

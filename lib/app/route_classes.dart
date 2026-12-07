@@ -416,9 +416,10 @@ RouteRule? matchRoute(String path) {
   return null;
 }
 
-/// The chrome [path] (no query) is shown in; an unknown path is public.
+/// The chrome [path] (no query) is shown in. An unknown path is the desk's (#4695): only a signed-in person stays on
+/// one, and the not-found page then keeps the business's menu beside it.
 RouteChrome chromeOf(String path) =>
-    matchRoute(path)?.chrome ?? RouteChrome.public;
+    matchRoute(path)?.chrome ?? RouteChrome.desk;
 
 /// #3603 — the place [path] (no query) declares, or null.
 String? placeOf(String path) => matchRoute(path)?.place;

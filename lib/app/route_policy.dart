@@ -355,9 +355,8 @@ RouteDecision resolveDestination(RouteRequest request, RouteFacts facts) {
   if (path == '/auth') {
     return RouteDecision.go(home, RouteReason.alreadySignedIn);
   }
-  if (kind == RouteClass.unknown) {
-    return RouteDecision.go(home, RouteReason.unknownRoute);
-  }
+  // #4695 -- a signed-in person stays on an unknown address: the router's not-found page names it in the business's
+  // chrome (router.dart errorBuilder), never a silent landing on the home. It passes the business's gates below.
 
   // Kiosk lock (0043) behind the kiosk gate: accepted collapses every
   // route to the kiosk view until the pad restarts; rejected lets this

@@ -34968,6 +34968,18 @@
   "@noPlacesSetupServicesHint": {
     "description": "#3547 setupStepHint: the label for case 'services' of a business without bookable places."
   },
+  "notFoundBody": "There is no page at this address. The link may be mistyped, or the page has moved.",
+  "@notFoundBody": {
+    "description": "#4695 says there is no page at the address shown under it"
+  },
+  "notFoundHome": "Go to the start",
+  "@notFoundHome": {
+    "description": "#4695 the button that leads from an unknown address to where the app opens"
+  },
+  "notFoundTitle": "Page not found",
+  "@notFoundTitle": {
+    "description": "#4695 the title of the page an unknown address leads to"
+  },
   "noteRefAlert": "Alert",
   "@noteRefAlert": {
     "description": "#842 - attach-menu entry: reference an alert"

@@ -15414,6 +15414,18 @@
   "noPlacesSetupPricingHint": "Was Ihr Angebot kostet: Preise und Tarife.",
   "noPlacesSetupQuestionSeveralSites": "Mehrere Standorte oder Adressen",
   "noPlacesSetupServicesHint": "Was Sie Ihren Kundinnen und Kunden anbieten: jede Leistung, ihre Dauer und ihr Preis.",
+  "notFoundBody": "Unter dieser Adresse gibt es keine Seite. Der Link ist vielleicht falsch geschrieben, oder die Seite wurde verschoben.",
+  "@notFoundBody": {
+    "description": "#4695 says there is no page at the address shown under it"
+  },
+  "notFoundHome": "Zum Anfang",
+  "@notFoundHome": {
+    "description": "#4695 the button that leads from an unknown address to where the app opens"
+  },
+  "notFoundTitle": "Seite nicht gefunden",
+  "@notFoundTitle": {
+    "description": "#4695 the title of the page an unknown address leads to"
+  },
   "noteRefAlert": "Hinweis",
   "noteRefFilterCount": "{shown} von {total}",
   "noteRefFilterEmpty": "Keine Treffer.",
