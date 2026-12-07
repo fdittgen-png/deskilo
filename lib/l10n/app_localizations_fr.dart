@@ -6126,6 +6126,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get bookMappingsTitle => 'Le compte de chaque écriture';
 
   @override
+  String get bookOpenChart => 'Les associer dans le plan comptable';
+
+  @override
   String get bookPeriodsClose => 'Clôturer une période';
 
   @override
@@ -6194,6 +6197,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get bookPeriodsTo => 'Dernier jour';
+
+  @override
+  String get bookPickIssuer =>
+      'Choisissez de qui sont ces livres pour enregistrer.';
 
   @override
   String get bookProblemCurrency =>
