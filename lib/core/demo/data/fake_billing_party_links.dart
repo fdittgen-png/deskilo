@@ -61,6 +61,20 @@ class FakeBillingPartyLinkRepository implements BillingPartyLinkRepository {
   /// The calls made, for tests.
   final List<String> calls = [];
 
+  /// #4690 -- a code used for a link of a teacher or a supplier (1108): the business it names, the code then used;
+  /// null for a code that names no business [askingWorkspaceId] can ask (unknown, used, expired, revoked or its own).
+  String? useCode(String typed, String askingWorkspaceId) {
+    final code = billingPartyLinkCodeOf(typed) ?? '';
+    final made = _codes[code];
+    if (made == null ||
+        made.workspaceId == askingWorkspaceId ||
+        made.code.stateAt(_clock()) != BillingPartyLinkCodeState.open) {
+      return null;
+    }
+    _codes[code] = (workspaceId: made.workspaceId, code: _with(made.code, usedAt: _clock()));
+    return made.workspaceId;
+  }
+
   void _check() {
     final failure = failNext;
     if (failure != null) {

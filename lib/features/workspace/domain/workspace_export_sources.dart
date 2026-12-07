@@ -379,6 +379,7 @@ const List<ExportSource> workspaceExportSources = [
   ExportSource.everyColumn('billing_party_links'), ExportSource.everyColumn('billing_party_link_decisions'),
   // #4565 — the link codes the business gave its suppliers (their hashes, never the codes).
   ExportSource.everyColumn('billing_party_link_codes'),
+  ExportSource.everyColumn('party_links'), ExportSource.everyColumn('party_link_decisions'), // #4690 teachers', suppliers'
   // #4166 — the customer quotes, what was sent, what was decided, what was invoiced.
   ExportSource.everyColumn('customer_quotes'),
   ExportSource.everyColumn('customer_quote_revisions'),
