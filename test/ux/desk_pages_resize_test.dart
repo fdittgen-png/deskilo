@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4608 -- a window made narrow and wide again (a phone turned, a desk window dragged) keeps what was typed on the pages
-// that changed their frame: a VAT rate's name keeps its text from 1440 to 390 and back (the supplier form's is in
+// that changed their frame: a VAT rate's name keeps its text, and a switch its state, from 1440 to 390 and back (the supplier form's is in
 // test/features/money/supplier_form_resize_test.dart).
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -33,6 +33,24 @@ void main() {
     expect(_text(tester, _key('vat-rate-0')), 'Reduced 2026');
     await _resize(tester, const Size(1440, 900));
     expect(_text(tester, _key('vat-rate-0')), 'Reduced 2026');
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('availability: a switch turned on at the desk keeps its state after a phone width and back', (tester) async {
+    await openWalkPage(tester, '/availability', const Size(1440, 900));
+    // the first switch that is off and may be turned on (turning off may ask first)
+    final index = [
+      for (final (i, e) in find.byType(Switch).evaluate().indexed)
+        if (e.widget case Switch(value: false, onChanged: _?)) i,
+    ].first;
+    Switch at() => tester.widget<Switch>(find.byType(Switch).at(index));
+    await tester.tap(find.byType(Switch).at(index));
+    await tester.pumpAndSettle();
+    expect(at().value, isTrue, reason: 'the switch turned on');
+    await _resize(tester, const Size(390, 844));
+    expect(at().value, isTrue);
+    await _resize(tester, const Size(1440, 900));
+    expect(at().value, isTrue);
     expect(tester.takeException(), isNull);
   });
 }
