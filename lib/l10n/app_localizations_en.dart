@@ -10503,6 +10503,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get documentLanguageTitle => 'Language of letters and notifications';
 
   @override
+  String get documentTermsCustomer => 'The customer\'s terms';
+
+  @override
+  String get documentTermsCustomerHelp =>
+      'The customer\'s own payment-term profile, else the business\'s default.';
+
+  @override
+  String get documentTermsLabel => 'Payment terms';
+
+  @override
   String get documentsAdd => 'Add a document';
 
   @override

@@ -19,6 +19,7 @@ import '../../domain/vat_rates_in_force.dart';
 import '../../providers/line_unit_offer.dart';
 import '../../providers/money_providers.dart' show vatRatesProvider;
 import '../../providers/standalone_invoice_providers.dart' show invoiceGoodsItemsProvider, invoiceServicesProvider;
+import 'document_terms_field.dart';
 import 'standalone_line_form.dart';
 
 /// What a commercial document holds while it is composed. The dates are what the person set: null until they do, so a screen
@@ -35,6 +36,9 @@ class CommercialDocumentDraft {
   /// The first date (the service date of an invoice, the issue date of a quote) and the last (the due date, the validity), as set.
   DateTime? startDate;
   DateTime? endDate;
+
+  /// #4712 -- the payment-term profile the document names; null: the customer's.
+  String? termsProfileId;
 
   /// The first date as shown: the one set, else [today].
   DateTime startOn(DateTime today) => startDate ?? today;
@@ -162,6 +166,8 @@ class DocumentComposer extends ConsumerWidget {
     final namesPieces = pieces && featureOn(keys, 'stockTags', byDefault: false);
     final units = ref.watch(lineUnitOfferProvider((workspaceId: workspaceId, itemId: null, supplierId: null, use: LineUnitUse.sell, builtIn: const <LineUnit>[]))).units;
     final typed = onReferenceChanged ?? () {};
+    // #4712 -- the payment-term profiles the document may name
+    final terms = documentTermsOffer(ref, workspaceId);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -207,6 +213,19 @@ class DocumentComposer extends ConsumerWidget {
           },
         ),
         const FormGap(),
+        if (terms.isNotEmpty) ...[
+          DocumentTermsField(
+            key: ValueKey('$p-terms'),
+            offer: terms,
+            profileId: draft.termsProfileId,
+            locked: locked,
+            onChanged: (id) {
+              draft.termsProfileId = id;
+              onChanged();
+            },
+          ),
+          const FormGap(),
+        ],
         AppTextField(
           key: ValueKey('$p-reference'),
           controller: draft.reference,

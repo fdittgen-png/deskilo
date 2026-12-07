@@ -5946,6 +5946,9 @@
   "documentLanguageFollows": "Folgt der Sprache der App",
   "documentLanguageHint": "Erinnerungen, Dokumente und Push-Nachrichten werden in dieser Sprache verfasst. Sobald Sie eine wählen, ändert ein Wechsel der App-Sprache sie nicht mehr.",
   "documentLanguageTitle": "Sprache von Schreiben und Benachrichtigungen",
+  "documentTermsCustomer": "Bedingungen des Kunden",
+  "documentTermsCustomerHelp": "Das Zahlungsbedingungsprofil des Kunden, sonst das Standardprofil des Unternehmens.",
+  "documentTermsLabel": "Zahlungsbedingungen",
   "documentsAdd": "Dokument hinzufügen",
   "@documentsAdd": {
     "description": "Workspace document library (#500)"

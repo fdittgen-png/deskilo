@@ -5946,6 +5946,9 @@
   "documentLanguageFollows": "Sigue el idioma de la aplicación",
   "documentLanguageHint": "Los recordatorios, los documentos y los mensajes push se redactan en este idioma. Una vez que elija uno, cambiar el idioma de la aplicación ya no lo modifica.",
   "documentLanguageTitle": "Idioma de cartas y notificaciones",
+  "documentTermsCustomer": "Condiciones del cliente",
+  "documentTermsCustomerHelp": "El perfil de condiciones de pago del cliente o, si no tiene, el predeterminado de la empresa.",
+  "documentTermsLabel": "Condiciones de pago",
   "documentsAdd": "Añadir un documento",
   "@documentsAdd": {
     "description": "Workspace document library (#500)"

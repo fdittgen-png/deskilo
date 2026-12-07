@@ -16485,6 +16485,24 @@ abstract class AppLocalizations {
   /// **'Language of letters and notifications'**
   String get documentLanguageTitle;
 
+  /// #4712: the picker's first choice: the document names no profile and follows the customer's.
+  ///
+  /// In en, this message translates to:
+  /// **'The customer\'s terms'**
+  String get documentTermsCustomer;
+
+  /// #4712: the helper under the picker while the customer's terms are chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'The customer\'s own payment-term profile, else the business\'s default.'**
+  String get documentTermsCustomerHelp;
+
+  /// #4712: label of the picker on a quote or a standalone invoice that names its payment-term profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment terms'**
+  String get documentTermsLabel;
+
   /// Workspace document library (#500)
   ///
   /// In en, this message translates to:

@@ -13,6 +13,7 @@ import 'package:deskilo/core/time/business_day_providers.dart';
 import 'package:deskilo/core/time/calendar_days.dart';
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/core/ui/date_field.dart';
+import 'package:deskilo/features/money/domain/payment_term_profile.dart';
 import 'package:deskilo/features/money/presentation/standalone/standalone_invoice_screen.dart';
 import 'package:deskilo/features/money/providers/standalone_invoice_providers.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
@@ -163,6 +164,42 @@ void main() {
     final day = businessDateOf(container.read(clockProvider).now(), zone);
     expect(tester.widget<AppDateField>(await reveal(tester, 'standalone-service-date')).value, day);
     expect(tester.widget<AppDateField>(await reveal(tester, 'standalone-due-date')).value, addCalendarDays(day, 21));
+  });
+
+  /// #4712 -- names [choice] (a profile's name, or the customer's terms) in the invoice's payment terms, as a person picks it.
+  Future<void> chooseTerms(WidgetTester tester, String choice) async {
+    await tester.tap(await reveal(tester, 'standalone-terms'));
+    await settle(tester);
+    await tester.tap(find.text(choice).last);
+    await settle(tester);
+  }
+
+  /// The due date the composer shows.
+  Future<DateTime?> dueShown(WidgetTester tester) async =>
+      tester.widget<AppDateField>(await reveal(tester, 'standalone-due-date')).value;
+
+  testWidgets("#4712 the invoice follows the customer's terms until it names a profile, whose due date it then proposes", (tester) async {
+    await open(tester, const Size(390, 844), extra: [invoiceDueDaysProvider.overrideWithValue(21)]);
+    final zone = container.read(currentWorkspaceProvider).value!.timezone;
+    final day = businessDateOf(container.read(clockProvider).now(), zone);
+    expect(await reveal(tester, 'standalone-terms'), findsOneWidget);
+    expect(find.text("The customer's terms"), findsOneWidget, reason: "none named: the customer's own");
+    // the Demo business's starter profile `p_45eom`: 45 days, end of month
+    await chooseTerms(tester, '45 days end of month');
+    expect(await dueShown(tester), paymentTermDueOn(day, 45, endOfMonth: true));
+    await chooseTerms(tester, "The customer's terms");
+    expect(await dueShown(tester), addCalendarDays(day, 21), reason: "back to the customer's terms, back to the registered term");
+  });
+
+  testWidgets('#4712 an invoice that names its terms is checked and issued', (tester) async {
+    await open(tester, const Size(1440, 900));
+    await chooseCustomer(tester);
+    await chooseTerms(tester, '45 days end of month');
+    await fillLine(tester, quantity: '1');
+    await tapVisible(tester, 'standalone-check');
+    expect(await reveal(tester, 'standalone-preview'), findsOneWidget);
+    await tapVisible(tester, 'standalone-issue');
+    expect(find.textContaining('invoice inv-'), findsOneWidget);
   });
 
   testWidgets('with the feature off the screen says so', (tester) async {
