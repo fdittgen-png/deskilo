@@ -27,8 +27,16 @@ class SupabaseSessionResources implements SessionResourceRepository {
   }
 
   @override
-  Future<SessionRoom> saveRoom(String workspaceId, {String? id, required String name, String kind = '', int capacity = 1}) async {
-    final values = {'name': name.trim(), 'kind': kind.trim().isEmpty ? null : kind.trim(), 'capacity': capacity};
+  Future<SessionRoom> saveRoom(String workspaceId,
+      {String? id, required String name, String kind = '', int capacity = 1, RoomPlace? place}) async {
+    final values = {
+      'name': name.trim(),
+      'kind': kind.trim().isEmpty ? null : kind.trim(),
+      'capacity': capacity,
+      // #4690 -- the room's place; the deprecated seat link is no longer written
+      'place_kind': place?.kind,
+      'place_id': place?.id,
+    };
     final row = id == null
         ? await _client.from(_rooms).insert({'workspace_id': workspaceId, ...values}).select().single()
         : await _client.from(_rooms).update(values).eq('id', id).eq('workspace_id', workspaceId).select().single();

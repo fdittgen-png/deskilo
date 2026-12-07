@@ -3514,6 +3514,10 @@
   "bookingOutsideWalkUpError": "Fuera del horario de apertura solo es posible un check-in espontáneo, no una reserva por adelantado.",
   "bookingOverlapsAnother": "El puesto ya está reservado durante parte de este tiempo.",
   "bookingPastError": "Esta reserva está completamente en el pasado.",
+  "bookingPlaceHoldsClass": "Este espacio acoge una clase a esa hora.",
+  "@bookingPlaceHoldsClass": {
+    "description": "#4690 DKK37: a booking refused because a class holds the place (or the room placed above or below it) then"
+  },
   "bookingPriceCarnet": "Bono",
   "bookingPriceCharge": "Cargo {amount}",
   "bookingPriceFree": "Gratis",
@@ -13657,6 +13661,13 @@
   "legalIdentityTitle": "Identidad legal y facturación electrónica",
   "legalIdentityVatId": "Número de IVA",
   "legalIdentityVatWarning": "Este espacio cobra IVA pero no hay ningún tipo por defecto vigente: no se puede emitir ninguna factura hasta que añada uno. Los tipos se editan con «Gestión del IVA» activada.",
+  "legalSectionAddress": "Dirección",
+  "legalSectionCountry": "Normas de su país",
+  "legalSectionEinvoice": "Factura electrónica",
+  "legalSectionMentions": "Menciones en las facturas",
+  "legalSectionStatus": "Situación de IVA",
+  "legalSectionVat": "Ajustes de IVA",
+  "legalSectionWindow": "Ventana del sobre",
   "legendBlocked": "Bloqueada",
   "legendClosed": "Día cerrado",
   "legendFree": "Libre",
@@ -15823,6 +15834,7 @@
   "paymentInstructionsIbanTitle": "IBAN",
   "paymentInstructionsLydiaLabel": "Número de teléfono o usuario de Lydia",
   "paymentInstructionsPaypalLabel": "Enlace o usuario de PayPal.me",
+  "paymentInstructionsReferenceExample": "Por ejemplo: su número de factura y su nombre",
   "paymentInstructionsReferenceLabel": "Indicación de referencia del pago",
   "paymentInstructionsTitle": "Instrucciones de pago",
   "paymentInstructionsValueCopied": "Copiado al portapapeles.",
@@ -15867,6 +15879,12 @@
   "@paymentRoutingNumberLabel": {
     "description": "#711 - globalization"
   },
+  "paymentSectionBank": "Transferencia bancaria",
+  "paymentSectionBankDesc": "La cuenta a la que se transfiere: el IBAN y su BIC, o el número de cuenta y el código bancario de su país.",
+  "paymentSectionReference": "Referencia de pago",
+  "paymentSectionReferenceDesc": "Lo que el pagador indica con el pago, para saber quién pagó qué.",
+  "paymentSectionWallets": "Monederos y enlaces",
+  "paymentSectionWalletsDesc": "Otras formas de pagarle; cada una se muestra solo si está rellenada.",
   "paymentSortCodeLabel": "Código de sucursal (sort code)",
   "@paymentSortCodeLabel": {
     "description": "#711 - globalization"
@@ -18544,6 +18562,10 @@
   "refusalSessionRequestReused": "Esta solicitud ya se envió para otra cosa. Empiece de nuevo.",
   "@refusalSessionRequestReused": {
     "description": "#3632 a session booking refused"
+  },
+  "refusalSessionRoomPlaceBooked": "El espacio de la sala está reservado a esa hora.",
+  "@refusalSessionRoomPlaceBooked": {
+    "description": "#4690 DKO15: a class refused because the room's place (or a place above or below it) is booked then"
   },
   "refusalSessionRoomRequired": "Una sesión presencial necesita su sala.",
   "refusalSessionRoomTaken": "La sala ya está ocupada a esa hora.",
@@ -21431,6 +21453,18 @@
   "sessionRoomKindHint": "Se compara con el tipo que pide un servicio; vacío para cualquiera.",
   "sessionRoomNameTaken": "Otra sala en uso ya tiene este nombre.",
   "sessionRoomNew": "Nueva sala",
+  "sessionRoomPlace": "Esta sala es un espacio",
+  "@sessionRoomPlace": {
+    "description": "#4690 the room sheet: the seat, desk, office or level of the floor plan this class room is"
+  },
+  "sessionRoomPlaceNone": "No es un espacio del plano",
+  "@sessionRoomPlaceNone": {
+    "description": "#4690 the room sheet: the choice for a room that is no place of the floor plan"
+  },
+  "sessionRoomPlaceNotice": "Las clases de esta sala y las reservas de este espacio, o de un espacio por encima o por debajo, nunca se solapan.",
+  "@sessionRoomPlaceNotice": {
+    "description": "#4690 the room sheet, under a chosen place: the shared-room guard in words"
+  },
   "sessionRoomsEmpty": "Aún no hay salas.",
   "sessionRoomsSubtitle": "Las salas donde se imparten las sesiones, con su tipo y el número de personas que admiten.",
   "sessionRoomsTitle": "Salas de sesiones",
@@ -21539,6 +21573,18 @@
   "sessionTimetableRoom": "Sala",
   "sessionTimetableSaved": "{count, plural, =0{Guardado: ninguna sesión en las próximas semanas.} one{Guardado: 1 sesión para las próximas semanas.} other{Guardado: {count} sesiones para las próximas semanas.}}",
   "sessionTimetableService": "Clase",
+  "sessionTimetableSkipped": "{count, plural, one{No se creó 1 clase: el espacio de su sala está reservado el {dates}.} other{No se crearon {count} clases: el espacio de su sala está reservado los días {dates}.}}",
+  "@sessionTimetableSkipped": {
+    "description": "#4690 the timetable: classes the run did not make because their room's place is booked then (a skip is never silent)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "dates": {
+        "type": "String"
+      }
+    }
+  },
   "sessionTimetableStarts": "Empieza a las {time}",
   "sessionTimetableSubtitle": "Las clases de la semana y las sesiones que crean para las próximas semanas.",
   "sessionTimetableTitle": "Horario",

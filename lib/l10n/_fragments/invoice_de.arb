@@ -1355,5 +1355,12 @@
   "@eventTypeInvoicePaymentReversed": {
     "description": "#2380 event type: a match of money in was undone (0650)."
   },
-  "invoicePdfProformaNamed": "Proforma {name}"
+  "invoicePdfProformaNamed": "Proforma {name}",
+  "legalSectionStatus": "Umsatzsteuerstatus",
+  "legalSectionVat": "Umsatzsteuer-Einstellungen",
+  "legalSectionAddress": "Anschrift",
+  "legalSectionMentions": "Pflichtangaben auf Rechnungen",
+  "legalSectionEinvoice": "E-Rechnung",
+  "legalSectionWindow": "Fensterumschlag",
+  "legalSectionCountry": "Regeln Ihres Landes"
 }

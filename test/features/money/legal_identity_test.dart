@@ -8,6 +8,7 @@
 import 'dart:async';
 
 import 'package:deskilo/app/app.dart';
+import 'package:deskilo/core/help/help_dot.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -25,9 +26,10 @@ Future<FakeWorkspaceRepository> pumpIdentity(
   WidgetTester tester, {
   FakeWorkspaceRepository? workspace,
   DemoMoney? money,
+  Size size = const Size(800, 1600),
 }) async {
   workspace ??= FakeWorkspaceRepository.withWorkspace();
-  await tester.binding.setSurfaceSize(const Size(800, 1600));
+  await tester.binding.setSurfaceSize(size);
   addTearDown(() => tester.binding.setSurfaceSize(null));
   await tester.pumpWidget(
     ProviderScope(
@@ -61,6 +63,22 @@ Future<void> reveal(WidgetTester tester, Key key) async {
 }
 
 void main() {
+  for (final width in const [390.0, 1024.0, 1440.0, 1920.0]) {
+    testWidgets('#4644 at ${width.toInt()}: the VAT status, the address and the mentions are sections, each name '
+        'beside its card at the desk, and Save stays in view', (tester) async {
+      await pumpIdentity(tester, size: Size(width, 1000));
+      for (final section in const ['status', 'address', 'mentions', 'einvoice']) {
+        expect(find.byKey(ValueKey('legal-identity-section-$section')), findsOneWidget);
+      }
+      if (width >= 1024) {
+        final card = tester.getRect(find.byKey(const ValueKey('legal-identity-card-status')));
+        expect(tester.getRect(find.text('VAT status')).right, lessThanOrEqualTo(card.left));
+      }
+      expect(tester.getRect(find.byKey(const ValueKey('legal-identity-save'))).bottom, lessThanOrEqualTo(1000));
+      expect(tester.takeException(), isNull);
+    });
+  }
+
   testWidgets(
       'outside the scope of VAT the screen asks for the REGISTRATION '
       'number, and saving it persists the identity', (tester) async {
@@ -389,5 +407,53 @@ void main() {
     await pumpIdentity(tester, workspace: workspace);
 
     expect(find.byKey(const ValueKey('legal-identity-save')), findsNothing);
+  });
+
+  group('#4657 the fields of the regime and of the country', () {
+    Future<void> open(WidgetTester tester, {String regime = 'vat_registered', String country = 'FR', String reason = ''}) async {
+      final workspace = FakeWorkspaceRepository.withWorkspace();
+      workspace.workspaces[0] = workspace.workspaces[0].copyWith(
+        vatRegime: regime,
+        countryCode: country,
+        taxExemptionReason: reason,
+      );
+      await pumpIdentity(tester, workspace: workspace);
+    }
+
+    bool has(String key) => find.byKey(ValueKey(key)).evaluate().isNotEmpty;
+
+    testWidgets('a VAT-registered business is not asked why no VAT is charged; an exempt one is', (tester) async {
+      await open(tester);
+      expect(has('legal-identity-reason'), isFalse);
+      await open(tester, regime: 'exempt');
+      expect(has('legal-identity-reason'), isTrue);
+    });
+
+    testWidgets('a reason stored before still shows for a VAT-registered business', (tester) async {
+      await open(tester, reason: 'Article 293 B du CGI');
+      expect(has('legal-identity-reason'), isTrue);
+    });
+
+    testWidgets('a German business does not see the French payment lines; a French one does', (tester) async {
+      await open(tester, country: 'DE');
+      for (final key in const ['legal-identity-late-penalty', 'legal-identity-recovery', 'legal-identity-escompte']) {
+        expect(has(key), isFalse, reason: key);
+      }
+      expect(has('legal-identity-payment-terms'), isTrue);
+      await open(tester);
+      for (final key in const ['legal-identity-late-penalty', 'legal-identity-recovery', 'legal-identity-escompte']) {
+        expect(has(key), isTrue, reason: key);
+      }
+    });
+
+    testWidgets('the address has one help symbol, and the postal code its own line on a phone', (tester) async {
+      await pumpIdentity(tester, size: const Size(390, 1600));
+      final address = find.byKey(const ValueKey('legal-identity-section-address'));
+      expect(find.descendant(of: address, matching: find.byType(HelpDot)), findsOneWidget);
+      final postal = tester.getRect(find.byKey(const ValueKey('legal-identity-postal-code')));
+      final city = tester.getRect(find.byKey(const ValueKey('legal-identity-city')));
+      expect(postal.width, greaterThan(300), reason: 'a postal code of any country is read whole');
+      expect(city.top, greaterThan(postal.bottom));
+    });
   });
 }

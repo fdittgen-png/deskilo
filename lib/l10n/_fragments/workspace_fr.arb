@@ -479,5 +479,12 @@
     "description": "#713 - region name in the format picker"
   },
   "permViewNegotiations": "Consulter les accords commerciaux",
-  "permManageNegotiations": "Gérer les accords commerciaux"
+  "permManageNegotiations": "Gérer les accords commerciaux",
+  "paymentInstructionsReferenceExample": "Par exemple : votre numéro de facture et votre nom",
+  "paymentSectionBank": "Virement bancaire",
+  "paymentSectionBankDesc": "Le compte sur lequel on vous paie : l'IBAN et son BIC, ou le numéro de compte et le code banque de votre pays.",
+  "paymentSectionWallets": "Portefeuilles et liens",
+  "paymentSectionWalletsDesc": "D'autres façons de vous payer, chacune affichée seulement si elle est remplie.",
+  "paymentSectionReference": "Référence de paiement",
+  "paymentSectionReferenceDesc": "Ce que le payeur indique avec le paiement, pour savoir qui a payé quoi."
 }

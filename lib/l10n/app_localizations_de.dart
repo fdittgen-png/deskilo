@@ -6281,6 +6281,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Diese Buchung liegt vollständig in der Vergangenheit.';
 
   @override
+  String get bookingPlaceHoldsClass =>
+      'Dieser Platz ist zu dieser Zeit von einem Kurs belegt.';
+
+  @override
   String get bookingPriceCarnet => 'Mehrfachkarte';
 
   @override
@@ -22504,6 +22508,27 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieser Space verlangt Mehrwertsteuer, es gilt aber kein Standardsatz: Es kann keine Rechnung ausgestellt werden, bis Sie einen anlegen. Sätze bearbeiten Sie bei eingeschalteter „USt-Verwaltung“.';
 
   @override
+  String get legalSectionAddress => 'Anschrift';
+
+  @override
+  String get legalSectionCountry => 'Regeln Ihres Landes';
+
+  @override
+  String get legalSectionEinvoice => 'E-Rechnung';
+
+  @override
+  String get legalSectionMentions => 'Pflichtangaben auf Rechnungen';
+
+  @override
+  String get legalSectionStatus => 'Umsatzsteuerstatus';
+
+  @override
+  String get legalSectionVat => 'Umsatzsteuer-Einstellungen';
+
+  @override
+  String get legalSectionWindow => 'Fensterumschlag';
+
+  @override
   String get legendBlocked => 'Gesperrt';
 
   @override
@@ -27585,6 +27610,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get paymentInstructionsPaypalLabel => 'PayPal.me-Link oder -Name';
 
   @override
+  String get paymentInstructionsReferenceExample =>
+      'Zum Beispiel: Ihre Rechnungsnummer und Ihr Name';
+
+  @override
   String get paymentInstructionsReferenceLabel =>
       'Hinweis zum Verwendungszweck';
 
@@ -27691,6 +27720,27 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get paymentRoutingNumberLabel => 'Routing-Nummer (ABA)';
+
+  @override
+  String get paymentSectionBank => 'Überweisung';
+
+  @override
+  String get paymentSectionBankDesc =>
+      'Das Konto, auf das überwiesen wird: die IBAN mit ihrer BIC oder die Kontonummer und Bankleitzahl Ihres Landes.';
+
+  @override
+  String get paymentSectionReference => 'Verwendungszweck';
+
+  @override
+  String get paymentSectionReferenceDesc =>
+      'Was bei der Zahlung angegeben wird, damit Sie sehen, wer was bezahlt hat.';
+
+  @override
+  String get paymentSectionWallets => 'Wallets und Links';
+
+  @override
+  String get paymentSectionWalletsDesc =>
+      'Weitere Wege, Sie zu bezahlen; jeder erscheint nur, wenn er ausgefüllt ist.';
 
   @override
   String get paymentSortCodeLabel => 'Bankleitzahl (Sort Code)';
@@ -32319,6 +32369,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Diese Anfrage wurde bereits für etwas anderes gesendet. Beginnen Sie neu.';
 
   @override
+  String get refusalSessionRoomPlaceBooked =>
+      'Der Platz des Raums ist zu dieser Zeit gebucht.';
+
+  @override
   String get refusalSessionRoomRequired =>
       'Eine Sitzung vor Ort braucht ihren Raum.';
 
@@ -36178,6 +36232,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sessionRoomNew => 'Neuer Raum';
 
   @override
+  String get sessionRoomPlace => 'Dieser Raum ist ein Platz';
+
+  @override
+  String get sessionRoomPlaceNone => 'Kein Platz des Plans';
+
+  @override
+  String get sessionRoomPlaceNotice =>
+      'Kurse in diesem Raum und Buchungen dieses Platzes oder eines Platzes darüber oder darunter überschneiden sich nie.';
+
+  @override
   String get sessionRoomsEmpty => 'Noch kein Raum.';
 
   @override
@@ -36424,6 +36488,19 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get sessionTimetableService => 'Kurs';
+
+  @override
+  String sessionTimetableSkipped(int count, String dates) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count Kurse wurden nicht angelegt: der Platz ihres Raums ist am $dates gebucht.',
+      one:
+          '1 Kurs wurde nicht angelegt: der Platz seines Raums ist am $dates gebucht.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String sessionTimetableStarts(String time) {

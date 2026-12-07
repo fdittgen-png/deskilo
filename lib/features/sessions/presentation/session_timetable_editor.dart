@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/i18n/app_format.dart' show DateShape;
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/i18n/week_start.dart';
 import '../../../core/l10n/context_l10n.dart';
@@ -36,6 +37,14 @@ abstract final class TimetableEditor {
         context,
         context.l10n.sessionTimetableSaved(saved.made + saved.changed),
       );
+      // #4690 -- a class the run did not make, its room's place booked then, is said, never silent
+      if (saved.skipped.isNotEmpty) {
+        final date = appFormatOf(context).dates(DateShape.date);
+        AppSnack.info(
+          context,
+          context.l10n.sessionTimetableSkipped(saved.skipped.length, saved.skipped.map(date.format).join(', ')),
+        );
+      }
     }
   }
 

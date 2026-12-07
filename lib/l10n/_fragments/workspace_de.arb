@@ -479,5 +479,12 @@
     "description": "#713 - region name in the format picker"
   },
   "permViewNegotiations": "Geschäftsvereinbarungen einsehen",
-  "permManageNegotiations": "Geschäftsvereinbarungen verwalten"
+  "permManageNegotiations": "Geschäftsvereinbarungen verwalten",
+  "paymentInstructionsReferenceExample": "Zum Beispiel: Ihre Rechnungsnummer und Ihr Name",
+  "paymentSectionBank": "Überweisung",
+  "paymentSectionBankDesc": "Das Konto, auf das überwiesen wird: die IBAN mit ihrer BIC oder die Kontonummer und Bankleitzahl Ihres Landes.",
+  "paymentSectionWallets": "Wallets und Links",
+  "paymentSectionWalletsDesc": "Weitere Wege, Sie zu bezahlen; jeder erscheint nur, wenn er ausgefüllt ist.",
+  "paymentSectionReference": "Verwendungszweck",
+  "paymentSectionReferenceDesc": "Was bei der Zahlung angegeben wird, damit Sie sehen, wer was bezahlt hat."
 }

@@ -6267,6 +6267,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Esta reserva está completamente en el pasado.';
 
   @override
+  String get bookingPlaceHoldsClass =>
+      'Este espacio acoge una clase a esa hora.';
+
+  @override
   String get bookingPriceCarnet => 'Bono';
 
   @override
@@ -22445,6 +22449,27 @@ class AppLocalizationsEs extends AppLocalizations {
       'Este espacio cobra IVA pero no hay ningún tipo por defecto vigente: no se puede emitir ninguna factura hasta que añada uno. Los tipos se editan con «Gestión del IVA» activada.';
 
   @override
+  String get legalSectionAddress => 'Dirección';
+
+  @override
+  String get legalSectionCountry => 'Normas de su país';
+
+  @override
+  String get legalSectionEinvoice => 'Factura electrónica';
+
+  @override
+  String get legalSectionMentions => 'Menciones en las facturas';
+
+  @override
+  String get legalSectionStatus => 'Situación de IVA';
+
+  @override
+  String get legalSectionVat => 'Ajustes de IVA';
+
+  @override
+  String get legalSectionWindow => 'Ventana del sobre';
+
+  @override
   String get legendBlocked => 'Bloqueada';
 
   @override
@@ -27505,6 +27530,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get paymentInstructionsPaypalLabel => 'Enlace o usuario de PayPal.me';
 
   @override
+  String get paymentInstructionsReferenceExample =>
+      'Por ejemplo: su número de factura y su nombre';
+
+  @override
   String get paymentInstructionsReferenceLabel =>
       'Indicación de referencia del pago';
 
@@ -27611,6 +27640,27 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get paymentRoutingNumberLabel => 'Número de ruta (ABA)';
+
+  @override
+  String get paymentSectionBank => 'Transferencia bancaria';
+
+  @override
+  String get paymentSectionBankDesc =>
+      'La cuenta a la que se transfiere: el IBAN y su BIC, o el número de cuenta y el código bancario de su país.';
+
+  @override
+  String get paymentSectionReference => 'Referencia de pago';
+
+  @override
+  String get paymentSectionReferenceDesc =>
+      'Lo que el pagador indica con el pago, para saber quién pagó qué.';
+
+  @override
+  String get paymentSectionWallets => 'Monederos y enlaces';
+
+  @override
+  String get paymentSectionWalletsDesc =>
+      'Otras formas de pagarle; cada una se muestra solo si está rellenada.';
 
   @override
   String get paymentSortCodeLabel => 'Código de sucursal (sort code)';
@@ -32229,6 +32279,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Esta solicitud ya se envió para otra cosa. Empiece de nuevo.';
 
   @override
+  String get refusalSessionRoomPlaceBooked =>
+      'El espacio de la sala está reservado a esa hora.';
+
+  @override
   String get refusalSessionRoomRequired =>
       'Una sesión presencial necesita su sala.';
 
@@ -36073,6 +36127,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get sessionRoomNew => 'Nueva sala';
 
   @override
+  String get sessionRoomPlace => 'Esta sala es un espacio';
+
+  @override
+  String get sessionRoomPlaceNone => 'No es un espacio del plano';
+
+  @override
+  String get sessionRoomPlaceNotice =>
+      'Las clases de esta sala y las reservas de este espacio, o de un espacio por encima o por debajo, nunca se solapan.';
+
+  @override
   String get sessionRoomsEmpty => 'Aún no hay salas.';
 
   @override
@@ -36316,6 +36380,19 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sessionTimetableService => 'Clase';
+
+  @override
+  String sessionTimetableSkipped(int count, String dates) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'No se crearon $count clases: el espacio de su sala está reservado los días $dates.',
+      one:
+          'No se creó 1 clase: el espacio de su sala está reservado el $dates.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String sessionTimetableStarts(String time) {

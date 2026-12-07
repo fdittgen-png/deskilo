@@ -479,5 +479,12 @@
     "description": "#713 - region name in the format picker"
   },
   "permViewNegotiations": "Consultare gli accordi commerciali",
-  "permManageNegotiations": "Gestire gli accordi commerciali"
+  "permManageNegotiations": "Gestire gli accordi commerciali",
+  "paymentInstructionsReferenceExample": "Per esempio: il numero della fattura e il suo nome",
+  "paymentSectionBank": "Bonifico bancario",
+  "paymentSectionBankDesc": "Il conto su cui si paga: l'IBAN con il suo BIC, oppure il numero di conto e il codice banca del suo paese.",
+  "paymentSectionWallets": "Portafogli e link",
+  "paymentSectionWalletsDesc": "Altri modi per pagarla; ognuno compare solo se compilato.",
+  "paymentSectionReference": "Causale di pagamento",
+  "paymentSectionReferenceDesc": "Ciò che chi paga indica con il pagamento, per capire chi ha pagato cosa."
 }

@@ -6290,6 +6290,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cette réservation est entièrement dans le passé.';
 
   @override
+  String get bookingPlaceHoldsClass =>
+      'Cet espace accueille un cours à ce moment-là.';
+
+  @override
   String get bookingPriceCarnet => 'Carnet';
 
   @override
@@ -22542,6 +22546,27 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cet espace facture la TVA mais aucun taux par défaut n\'est en vigueur : aucune facture ne peut être émise tant que vous n\'en ajoutez pas. Les taux se modifient avec « Gestion de la TVA » activée.';
 
   @override
+  String get legalSectionAddress => 'Adresse';
+
+  @override
+  String get legalSectionCountry => 'Règles de votre pays';
+
+  @override
+  String get legalSectionEinvoice => 'Facturation électronique';
+
+  @override
+  String get legalSectionMentions => 'Mentions sur les factures';
+
+  @override
+  String get legalSectionStatus => 'Régime de TVA';
+
+  @override
+  String get legalSectionVat => 'Paramètres de TVA';
+
+  @override
+  String get legalSectionWindow => 'Fenêtre d\'enveloppe';
+
+  @override
   String get legendBlocked => 'Bloquée';
 
   @override
@@ -27628,6 +27653,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get paymentInstructionsPaypalLabel => 'Lien ou identifiant PayPal.me';
 
   @override
+  String get paymentInstructionsReferenceExample =>
+      'Par exemple : votre numéro de facture et votre nom';
+
+  @override
   String get paymentInstructionsReferenceLabel =>
       'Indication de référence de paiement';
 
@@ -27735,6 +27764,27 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get paymentRoutingNumberLabel => 'Numéro de routage (ABA)';
+
+  @override
+  String get paymentSectionBank => 'Virement bancaire';
+
+  @override
+  String get paymentSectionBankDesc =>
+      'Le compte sur lequel on vous paie : l\'IBAN et son BIC, ou le numéro de compte et le code banque de votre pays.';
+
+  @override
+  String get paymentSectionReference => 'Référence de paiement';
+
+  @override
+  String get paymentSectionReferenceDesc =>
+      'Ce que le payeur indique avec le paiement, pour savoir qui a payé quoi.';
+
+  @override
+  String get paymentSectionWallets => 'Portefeuilles et liens';
+
+  @override
+  String get paymentSectionWalletsDesc =>
+      'D\'autres façons de vous payer, chacune affichée seulement si elle est remplie.';
 
   @override
   String get paymentSortCodeLabel => 'Code guichet (sort code)';
@@ -32361,6 +32411,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cette demande a déjà été envoyée pour autre chose. Recommencez.';
 
   @override
+  String get refusalSessionRoomPlaceBooked =>
+      'L\'espace de la salle est réservé à ce moment-là.';
+
+  @override
   String get refusalSessionRoomRequired =>
       'Une séance sur place a besoin de sa salle.';
 
@@ -36228,6 +36282,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sessionRoomNew => 'Nouvelle salle';
 
   @override
+  String get sessionRoomPlace => 'Cette salle est un espace';
+
+  @override
+  String get sessionRoomPlaceNone => 'Pas un espace du plan';
+
+  @override
+  String get sessionRoomPlaceNotice =>
+      'Les cours de cette salle et les réservations de cet espace, ou d\'un espace au-dessus ou en dessous, ne se chevauchent jamais.';
+
+  @override
   String get sessionRoomsEmpty => 'Aucune salle pour l\'instant.';
 
   @override
@@ -36473,6 +36537,19 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get sessionTimetableService => 'Cours';
+
+  @override
+  String sessionTimetableSkipped(int count, String dates) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count cours n\'ont pas été créés : l\'espace de leur salle est réservé les $dates.',
+      one:
+          '$count cours n\'a pas été créé : l\'espace de sa salle est réservé le $dates.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String sessionTimetableStarts(String time) {

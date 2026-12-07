@@ -14,10 +14,11 @@ import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-/// The codes 0739 issues (DKK14 and DKK24 are not issued).
+/// The codes 0739 issues (DKK14 and DKK24 are not issued), and DKK37 that 1105 issues (#4690: the place holds a class).
 final _codes = [
   for (var i = 1; i <= 36; i++)
     if (i != 14 && i != 24) 'DKK${i.toString().padLeft(2, '0')}',
+  DkCode.dkk37,
 ];
 
 const _languages = ['en', 'fr', 'de', 'es', 'it'];

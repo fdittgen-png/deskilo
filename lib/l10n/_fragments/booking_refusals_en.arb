@@ -36,5 +36,9 @@
   "bookingNoLongerReserved": "This booking is no longer reserved, so it cannot be checked in.",
   "@bookingNoLongerReserved": {
     "description": "#3810 booking refusal DKK36: check-in on a booking no longer reserved"
+  },
+  "bookingPlaceHoldsClass": "This place holds a class at that time.",
+  "@bookingPlaceHoldsClass": {
+    "description": "#4690 DKK37: a booking refused because a class holds the place (or the room placed above or below it) then"
   }
 }

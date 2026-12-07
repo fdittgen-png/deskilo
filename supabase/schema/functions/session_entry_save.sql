@@ -38,11 +38,6 @@ begin
   if (p_entry ->> 'course_series_id') is null and v_service.offered_as = 'course' then
     raise exception 'a course is timetabled as its series' using errcode = 'DKO01', detail = 'course_series_required';
   end if;
-  if exists (select 1 from public.session_rooms r
-              where r.id = (p_entry ->> 'room_id')::uuid and r.workspace_id = p_workspace_id and r.seat_id is not null) then
-    raise exception 'a room shared with the places waits for the shared-room guard' using errcode = 'DKO01',
-          detail = 'shared_room_pending';
-  end if;
   -- a copy names the session it copies; one session is copied into one date once
   if p_entry_id is null and (p_entry ->> 'copied_from_entry_id') is not null then
     perform pg_advisory_xact_lock(hashtextextended('session_copy:' || (p_entry ->> 'copied_from_entry_id'), 0));

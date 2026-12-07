@@ -31,12 +31,6 @@ begin
                                    where c.workspace_id = p_workspace_id and c.day = (p_change ->> 'moved_to_date')::date) then
     raise exception 'the business is closed that day' using errcode = 'DKO01', detail = 'closed_day';
   end if;
-  if (p_change ->> 'room_id') is not null and exists (
-       select 1 from public.session_rooms r
-        where r.id = (p_change ->> 'room_id')::uuid and r.workspace_id = p_workspace_id and r.seat_id is not null) then
-    raise exception 'a room shared with the places waits for the shared-room guard' using errcode = 'DKO01',
-          detail = 'shared_room_pending';
-  end if;
 
   if p_change is null then
     delete from public.session_timetable_exceptions t where t.entry_id = e.id and t.recurrence_date = p_recurrence_date;

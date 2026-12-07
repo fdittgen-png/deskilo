@@ -49,6 +49,23 @@ Future<void> _settle(WidgetTester tester) async {
 }
 
 void main() {
+  for (final width in const [390.0, 1024.0, 1440.0, 1920.0]) {
+    testWidgets('#4644 at ${width.toInt()}: fee bands, levels and packages are sections, each name beside its card '
+        'at the desk, and Save stays in view', (tester) async {
+      await pumpBilling(tester, size: Size(width, 1000));
+      for (final section in const ['bands', 'levels', 'packages']) {
+        expect(find.byKey(ValueKey('billing-section-$section')), findsOneWidget);
+      }
+      if (width >= 1024) {
+        final card = tester.getRect(find.byKey(const ValueKey('billing-card-bands')));
+        final add = tester.getRect(find.byKey(const ValueKey('billing-add-band')));
+        expect(add.right, lessThanOrEqualTo(card.left), reason: 'Add band is an action of the section, beside its card');
+      }
+      expect(tester.getRect(find.byKey(const ValueKey('billing-save'))).bottom, lessThanOrEqualTo(1000));
+      expect(tester.takeException(), isNull);
+    });
+  }
+
   testWidgets('fee bands render ordered with boundaries and prices',
       (tester) async {
     await pumpBilling(tester);
@@ -149,7 +166,10 @@ void main() {
     // into the previous band, (25,50] → (25,75].
     await tester.tap(find.byIcon(Icons.remove_circle_outline).at(2));
     await tester.pumpAndSettle();
-    await tester.pump(); // #4646 -- Save is offered once the edit is drawn
+    // #4644 -- on a phone the first Save's snackbar stands over the page's action bar until it goes
+    for (var i = 0; i < 5; i++) {
+      await tester.pump(const Duration(seconds: 1));
+    }
     await tester.tap(find.text('Save').first);
     await tester.pumpAndSettle();
     expect(money.feeBands, hasLength(3));

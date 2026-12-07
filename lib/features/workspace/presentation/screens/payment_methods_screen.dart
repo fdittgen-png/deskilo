@@ -7,13 +7,13 @@ import '../../../../core/country/country_catalog.dart';
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/page_back_button.dart';
 import '../../../../core/ui/kit/page_bar.dart';
-import '../../../../core/ui/kit/page_title.dart';
+import '../../../../core/ui/kit/sectioned_page.dart';
 import '../../../../core/ui/unsaved_changes_guard.dart';
 import '../../application/save_payment_instructions.dart';
 import '../../domain/payment_instructions.dart';
@@ -98,48 +98,75 @@ class _PaymentMethodsScreenState
       isDirty: () => _dirty,
       refreshOn: draft.changes,
       child: Scaffold(
-      appBar: AppBar(leading: PageBackButton.fallback(context),
-        title:
-            PageTitle(l10n.paymentInstructionsTitle),
-        actions: [
-          HelpDot(
-            l10n.eventTypePayment,
-            anchor: HelpAnchor.paymentsMethods,
-          ),
-        ],
+      // #4662 -- the same bar loading and loaded
+      appBar: pageBar(
+        context,
+        title: l10n.paymentInstructionsTitle,
+        leading: PageBackButton.fallback(context),
+        actions: [HelpDot(l10n.eventTypePayment, anchor: HelpAnchor.paymentsMethods)],
       ),
-      body: ListView(
-        padding: AppSpacing.gutterAll,
-        children: [
-          Text(
-            l10n.paymentInstructionsHelper,
-            style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  color: Theme.of(context).colorScheme.onSurfaceVariant,
-                ),
-          ),
-          const SizedBox(height: AppSpacing.lg),
-          PaymentInstructionsFields(
+      // #4644 -- three sections, each name beside its card at the desk; Save in the page's action bar
+      body: Builder(
+        builder: (context) {
+          final groups = PaymentInstructionsGroups(
             draft: draft,
             countryCode: workspace.countryCode,
             enabled: !_busy,
-          ),
-          // #4646 -- offered only when a field differs from what is stored
-          ListenableBuilder(
-            listenable: draft.changes,
-            builder: (context, _) => FilledButton(
-              key: const ValueKey('payment-methods-save'),
-              onPressed: _busy || !_dirty
-                  ? null
-                  // #4647 -- a refused field shows its problem under itself and nothing is saved
-                  : () async {
-                      if (draft.accepted(CountryCatalog.byCode(workspace.countryCode).scheme)) {
-                        await _save(workspace.id, draft.value);
-                      }
-                    },
-              child: Text(l10n.commonSave),
-            ),
-          ),
-        ],
+          );
+          return SectionedPage(
+            id: 'payment-methods',
+            header: [
+              Text(
+                l10n.paymentInstructionsHelper,
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                ),
+              ),
+              const FormGap.large(),
+            ],
+            sections: [
+              PageSection(
+                id: 'bank',
+                title: l10n.paymentSectionBank,
+                description: l10n.paymentSectionBankDesc,
+                padded: true,
+                children: groups.bank(context),
+              ),
+              PageSection(
+                id: 'wallets',
+                title: l10n.paymentSectionWallets,
+                description: l10n.paymentSectionWalletsDesc,
+                padded: true,
+                children: groups.wallets(context),
+              ),
+              PageSection(
+                id: 'reference',
+                title: l10n.paymentSectionReference,
+                description: l10n.paymentSectionReferenceDesc,
+                padded: true,
+                children: groups.reference(context),
+              ),
+            ],
+            actions: [
+              // #4646 -- offered only when a field differs from what is stored
+              ListenableBuilder(
+                listenable: draft.changes,
+                builder: (context, _) => FilledButton(
+                  key: const ValueKey('payment-methods-save'),
+                  onPressed: _busy || !_dirty
+                      ? null
+                      // #4647 -- a refused field shows its problem under itself and nothing is saved
+                      : () async {
+                          if (draft.accepted(CountryCatalog.byCode(workspace.countryCode).scheme)) {
+                            await _save(workspace.id, draft.value);
+                          }
+                        },
+                  child: Text(l10n.commonSave),
+                ),
+              ),
+            ],
+          );
+        },
       ),
     ),
     );

@@ -9,6 +9,7 @@ import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/inline_banner.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../workspace/domain/site.dart';
@@ -195,21 +196,18 @@ class _BookChartSheetState extends ConsumerState<_BookChartSheet> {
                 onTap: () => _edit(a),
               ),
             const Divider(),
-            TextField(
+            AppTextField(
               key: const ValueKey('book-account-code'),
               controller: _code,
               onChanged: (_) => setState(() {}),
-              decoration: InputDecoration(
-                labelText: l10n.bookAccountCode,
-              ),
+              label: l10n.bookAccountCode,
             ),
-            TextField(
+            const FormGap.small(),
+            AppTextField(
               key: const ValueKey('book-account-name'),
               controller: _name,
               onChanged: (_) => setState(() {}),
-              decoration: InputDecoration(
-                labelText: l10n.bookAccountName,
-              ),
+              label: l10n.bookAccountName,
             ),
             DropdownButton<AccountType>(
               key: const ValueKey('book-account-type'),

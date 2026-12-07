@@ -7,6 +7,9 @@ import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/kit/field_pair.dart';
+import '../../domain/clause_rules.dart' show automaticClausesOf;
 import '../../providers/credit_providers.dart' show invoicingBusinessProvider;
 import 'legal_form_field.dart';
 
@@ -22,7 +25,11 @@ class LegalMentionControllers {
   final insurance = TextEditingController();
   final special = TextEditingController();
 
+  /// #4657 -- what was stored when the page was read: a clause the country does not ask for stays shown while it holds one.
+  InvoiceLegal stored = const InvoiceLegal();
+
   void load(InvoiceLegal legal) {
+    stored = legal;
     form.load(legal);
     registration.text = legal.registration;
     paymentTerms.text = legal.paymentTerms;
@@ -69,45 +76,33 @@ class LegalAddressFields extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    Widget help() =>
-        HelpDot(l10n.helpTopicLegalIdentity, anchor: HelpAnchor.legalAddress);
+    // #4657 -- one help symbol for the address, on its section; the postal code shares its line with the city, as wide
+    // as a postal code of any country (a Canadian one, in German, at 390)
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        TextField(
+        AppTextField(
           key: const ValueKey('legal-identity-street'),
           controller: street,
-          decoration: InputDecoration(
-            labelText: l10n.siteStreet,
-            suffixIcon: help(),
-          ),
+          label: l10n.siteStreet,
+          autofillHints: const [AutofillHints.streetAddressLine1],
         ),
-        const SizedBox(height: AppSpacing.md),
-        Row(
-          children: [
-            SizedBox(
-              width: 120,
-              child: TextField(
-                key: const ValueKey('legal-identity-postal-code'),
-                controller: postalCode,
-                decoration: InputDecoration(
-                  labelText: l10n.legalIdentityPostalCode,
-                  suffixIcon: help(),
-                ),
-              ),
-            ),
-            const SizedBox(width: AppSpacing.md),
-            Expanded(
-              child: TextField(
-                key: const ValueKey('legal-identity-city'),
-                controller: city,
-                decoration: InputDecoration(
-                  labelText: l10n.legalIdentityCity,
-                  suffixIcon: help(),
-                ),
-              ),
-            ),
-          ],
+        const FormGap(),
+        FieldPair(
+          firstFlex: 2,
+          secondFlex: 3,
+          first: AppTextField(
+            key: const ValueKey('legal-identity-postal-code'),
+            controller: postalCode,
+            label: l10n.legalIdentityPostalCode,
+            autofillHints: const [AutofillHints.postalCode],
+          ),
+          second: AppTextField(
+            key: const ValueKey('legal-identity-city'),
+            controller: city,
+            label: l10n.legalIdentityCity,
+            autofillHints: const [AutofillHints.addressCity],
+          ),
         ),
       ],
     );
@@ -132,6 +127,10 @@ class LegalMentionFields extends ConsumerWidget {
     final l10n = context.l10n;
     final business = ref.watch(invoicingBusinessProvider);
     final association = InvoiceLegal.isAssociationKind(sellerKind);
+    // #4657 -- the clauses only some countries' law asks for (the late-payment penalty, the recovery indemnity, the
+    // early-payment discount): shown where the country's add-on makes them automatic, or while one is stored.
+    final automatic = automaticClausesOf(business.country);
+    bool shown(String clause, String stored) => automatic.contains(clause) || stored.trim().isNotEmpty;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -169,6 +168,7 @@ class LegalMentionFields extends ConsumerWidget {
           hint: l10n.invoiceLegalPaymentTermsDefault,
           anchor: HelpAnchor.legalPaymentTerms,
         ),
+        if (shown('latePenalty', controllers.stored.latePenalty))
         _mentionField(
           context,
           'legal-identity-late-penalty',
@@ -177,6 +177,7 @@ class LegalMentionFields extends ConsumerWidget {
           hint: l10n.invoiceLegalLatePenaltyDefault,
           anchor: HelpAnchor.legalLatePenalty,
         ),
+        if (shown('recoveryIndemnity', controllers.stored.recoveryIndemnity))
         _mentionField(
           context,
           'legal-identity-recovery',
@@ -185,6 +186,7 @@ class LegalMentionFields extends ConsumerWidget {
           hint: l10n.invoiceLegalRecoveryDefault,
           anchor: HelpAnchor.legalRecovery,
         ),
+        if (shown('escompte', controllers.stored.escompte))
         _mentionField(
           context,
           'legal-identity-escompte',
@@ -226,19 +228,16 @@ Widget _mentionField(
   final l10n = context.l10n;
   return Padding(
     padding: const EdgeInsets.only(bottom: AppSpacing.md),
-    child: TextField(
+    child: AppTextField(
       key: ValueKey(key),
       controller: controller,
       maxLength: InvoiceLegal.maxFieldLength,
+      counter: false,
       maxLines: 2,
       minLines: 1,
-      decoration: InputDecoration(
-        labelText: label,
-        helperText: hint,
-        helperMaxLines: 3,
-        counterText: '',
-        suffixIcon: HelpDot(l10n.helpTopicLegalIdentity, anchor: anchor),
-      ),
+      label: label,
+      helper: hint,
+      help: HelpDot(l10n.helpTopicLegalIdentity, anchor: anchor),
     ),
   );
 }
@@ -337,6 +336,43 @@ class LegalPartyFields extends StatelessWidget {
               ),
         ),
         const SizedBox(height: AppSpacing.md),
+      ],
+    );
+  }
+}
+
+/// The VAT regime the business declares, with its help (#4644: a widget of its own, the first field of the legal
+/// identity page's VAT status).
+class LegalRegimeField extends StatelessWidget {
+  const LegalRegimeField({super.key, required this.value, required this.onChanged});
+
+  final VatRegime value;
+  final ValueChanged<VatRegime> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Row(
+      children: [
+        Expanded(
+          child: DropdownButtonFormField<VatRegime>(
+            key: const ValueKey('legal-identity-regime'),
+            isExpanded: true, // #1869 C: overflowed a phone
+            initialValue: value,
+            items: [
+              DropdownMenuItem(value: VatRegime.notSubject, child: Text(l10n.legalIdentityRegimeNotSubject)),
+              DropdownMenuItem(value: VatRegime.exempt, child: Text(l10n.legalIdentityRegimeExempt)),
+              DropdownMenuItem(value: VatRegime.vatRegistered, child: Text(l10n.legalIdentityRegimeVatRegistered)),
+            ],
+            onChanged: (picked) => onChanged(picked ?? value),
+            decoration: InputDecoration(
+              labelText: l10n.legalIdentityRegime,
+              helperMaxLines: 3,
+              helperText: l10n.legalIdentityRegimeHint,
+            ),
+          ),
+        ),
+        HelpDot(l10n.helpTopicVat, anchor: HelpAnchor.moneyVatRegime),
       ],
     );
   }

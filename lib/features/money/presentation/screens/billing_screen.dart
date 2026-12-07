@@ -4,15 +4,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/help/help_anchors.dart';
+import '../../../../core/help/help_dot.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/i18n/workspace_currency.dart';
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
-import '../../../../core/ui/kit/form_scroll.dart';
 import '../../../../core/ui/kit/page_bar.dart';
+import '../../../../core/ui/kit/sectioned_page.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../core/ui/unsaved_changes_guard.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -388,113 +388,113 @@ class _BillingEditorState extends ConsumerState<_BillingEditor> {
     final chargesVat = workspace != null && vatRegimeFromWire(workspace.vatRegime) == VatRegime.vatRegistered;
     final rates = ref.watch(vatRatesProvider).value ?? const <VatRate>[]; // empty-ok: an unread rate shows no "incl. VAT" helper, never a wrong one
     final currencySymbol = appFormatOf(context).moneyIn(workspace?.currencyCode).currencySymbol;
-    final fields = FormScroll(
-      padding: const EdgeInsets.all(AppSpacing.lg),
-      children: [
-        BillingSectionHeader(
+    final features = ref.watch(enabledFeaturesSyncProvider);
+    Widget help(String anchor) => HelpDot(l10n.helpTopicBilling, anchor: anchor);
+    // #4644 -- the page's sections, each name beside its card at the desk; the one Save (#3072) in the page's action
+    // bar, in view whatever the scroll; the add rows of packages and carnets create records of their own.
+    final page = SectionedPage(
+      id: 'billing',
+      sections: [
+        PageSection(
+          id: 'bands',
           title: l10n.billingFeeBands,
-          anchor: HelpAnchor.billingFeeBands,
-        ),
-        // #537 — the one VAT fact this whole page's prices share: they
-        // are GROSS, taxed at the tariff's rate (#542: configurable,
-        // default = the workspace default).
-        BillingVatHint(
-          chargesVat: chargesVat,
-          rates: rates,
-          tariffRateId: _tariffVatRateId,
-        ),
-        for (var i = 0; i < _bands.length; i++)
-          _bandRow(l10n, i, currencySymbol),
-        // #542 — the rate the tariff amounts above tax at; saves on
-        // pick, like a toggle (the bands' Save covers the bands only).
-        VatRateField(
-          dropdownKey: const ValueKey('billing-tariff-vat'),
-          rates: rates,
-          value: _tariffVatRateId,
-          onChanged: (id) => setState(() => _tariffVatRateDraft = id),
-        ),
-        Align(
-          alignment: Alignment.centerLeft,
-          child: TextButton.icon(
+          help: help(HelpAnchor.billingFeeBands),
+          action: TextButton.icon(
             key: const ValueKey('billing-add-band'),
             onPressed: _addBand,
             icon: const Icon(Icons.add),
             label: Text(l10n.billingAddBand),
           ),
+          padded: true,
+          children: [
+            // #537 -- the one VAT fact this whole page's prices share: they are GROSS, taxed at the tariff's rate
+            // (#542: configurable, default = the workspace default).
+            BillingVatHint(
+              chargesVat: chargesVat,
+              rates: rates,
+              tariffRateId: _tariffVatRateId,
+            ),
+            for (var i = 0; i < _bands.length; i++)
+              _bandRow(l10n, i, currencySymbol),
+            // #542 -- the rate the tariff amounts above tax at: a row of the bands' card.
+            VatRateField(
+              dropdownKey: const ValueKey('billing-tariff-vat'),
+              rates: rates,
+              value: _tariffVatRateId,
+              onChanged: (id) => setState(() => _tariffVatRateDraft = id),
+            ),
+          ],
         ),
-        const Divider(height: 32),
-        BillingSectionHeader(
+        PageSection(
+          id: 'levels',
           title: l10n.billingLevels,
-          anchor: HelpAnchor.billingLevels,
+          help: help(HelpAnchor.billingLevels),
+          padded: true,
+          children: [
+            BillingLevelChips(
+              enabledPresets: _enabledPresets,
+              extraLevels: _extraLevels,
+              onPresetSelected: (preset, {required selected}) => setState(() {
+                if (selected) {
+                  _enabledPresets.add(preset);
+                } else {
+                  _enabledPresets.remove(preset);
+                }
+              }),
+              onExtraDeleted: (level) =>
+                  setState(() => _extraLevels.remove(level)),
+            ),
+            BillingNewLevelRow(controller: _newLevel, onAdd: _addLevel, error: _levelError),
+            SwitchListTile(
+              key: const ValueKey('billing-allow-custom'),
+              contentPadding: EdgeInsets.zero,
+              title: Text(l10n.billingAllowCustom),
+              value: _allowCustom,
+              onChanged: (v) => setState(() => _allowCustom = v),
+            ),
+          ],
         ),
-        const SizedBox(height: AppSpacing.sm),
-        BillingLevelChips(
-          enabledPresets: _enabledPresets,
-          extraLevels: _extraLevels,
-          onPresetSelected: (preset, {required selected}) => setState(() {
-            if (selected) {
-              _enabledPresets.add(preset);
-            } else {
-              _enabledPresets.remove(preset);
-            }
-          }),
-          onExtraDeleted: (level) =>
-              setState(() => _extraLevels.remove(level)),
+        PageSection(
+          id: 'packages',
+          title: l10n.billingPackages,
+          description: l10n.billingPackagesHint,
+          help: help(HelpAnchor.billingPackages),
+          padded: true,
+          children: [
+            // #4650 -- the packages, their filter and the add row keep their own state
+            BillingPackagesSection(
+              workspaceId: workspace?.id,
+              packages: widget.packages,
+              currencyCode: workspace?.currencyCode ?? '',
+              currencySymbol: currencySymbol,
+              chargesVat: chargesVat,
+              rates: rates,
+            ),
+          ],
         ),
-        BillingNewLevelRow(controller: _newLevel, onAdd: _addLevel, error: _levelError),
-        SwitchListTile(
-          key: const ValueKey('billing-allow-custom'),
-          contentPadding: EdgeInsets.zero,
-          title: Text(l10n.billingAllowCustom),
-          value: _allowCustom,
-          onChanged: (v) => setState(() => _allowCustom = v),
-        ),
-        const Divider(height: 32),
-        // #4650 -- the packages, their filter and the add row keep their own state
-        BillingPackagesSection(
-          workspaceId: workspace?.id,
-          packages: widget.packages,
-          currencyCode: workspace?.currencyCode ?? '',
-          currencySymbol: currencySymbol,
-          chargesVat: chargesVat,
-          rates: rates,
-        ),
-        // #3863 — a carnet is spent by place bookings, so only with places.
-        if (ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.placeBooking) &&
-            ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.carnets))
-          ...const [Divider(height: 32), CarnetsEditor()], // #1279
+        // #3863 -- a carnet is spent by place bookings, so only with places.
+        if (features.contains(WorkspaceFeature.placeBooking) && features.contains(WorkspaceFeature.carnets))
+          PageSection(
+            id: 'carnets',
+            title: l10n.carnetsTitle,
+            padded: true,
+            children: const [CarnetsEditor()], // #1279
+          ),
       ],
+      actions: [_save(l10n)],
     );
-    // One Save for the blocks above (#3072), in the scaffold's bottom bar so
-    // it never scrolls away and a snackbar rises above it; the add rows
-    // below the packs create records of their own and keep their own buttons.
     return UnsavedChangesGuard(
       isDirty: () => _dirty,
       refreshOn: _newLevel,
-      child: Scaffold(
-        appBar: widget.appBar,
-        body: fields,
-        bottomNavigationBar: _saveBar(l10n),
-      ),
+      child: Scaffold(appBar: widget.appBar, body: page),
     );
   }
 
   /// The one Save, offered only while a setting differs from what is stored (#4646).
-  Widget _saveBar(AppLocalizations l10n) => Material(
-        elevation: 3,
-        child: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.all(AppSpacing.md),
-            child: FilledButton.icon(
-              key: const ValueKey('billing-save'),
-              style: FilledButton.styleFrom(
-                minimumSize: const Size.fromHeight(48),
-              ),
-              onPressed: _saving || !_unsaved ? null : _saveAll,
-              icon: Icon(_saving ? Icons.hourglass_top : Icons.save),
-              label: Text(l10n.commonSave),
-            ),
-          ),
-        ),
+  Widget _save(AppLocalizations l10n) => FilledButton.icon(
+        key: const ValueKey('billing-save'),
+        onPressed: _saving || !_unsaved ? null : _saveAll,
+        icon: Icon(_saving ? Icons.hourglass_top : Icons.save),
+        label: Text(l10n.commonSave),
       );
 }
