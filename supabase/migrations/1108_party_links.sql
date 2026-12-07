@@ -309,7 +309,7 @@ begin
     select pg_get_constraintdef(oid) into v_def from pg_constraint
      where conrelid = ('public.' || r.table_name)::regclass and conname = r.constraint_name;
     if v_def is null or position('CHECK (' in v_def) <> 1 then
-      raise exception '1109: the event type constraint % is not there', r.constraint_name using errcode = 'P0001';
+      raise exception '1108: the event type constraint % is not there', r.constraint_name using errcode = 'P0001';
     end if;
     -- quoted: billing_party_link_requested holds the name without its quote
     if position('''party_link_requested''' in v_def) = 0 then
@@ -434,4 +434,4 @@ insert into public.export_tables (table_name, required_permission) values
 ('party_link_decisions', null);
 -- END EXPORT TABLE ROWS
 
-select public.set_deskilo_schema_version(1109);
+select public.set_deskilo_schema_version(1108);

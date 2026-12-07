@@ -440,7 +440,7 @@ Future<bool> demoAdminOf(DemoFixture fixture, String workspaceId) async {
   return m != null && (m.isAdmin || m.isOwner);
 }
 
-/// A link asked of a business tells it in the inbox: its owner the actor and the subject, as 1049 and 1109 tell it.
+/// A link asked of a business tells it in the inbox: its owner the actor and the subject, as 1049 and 1108 tell it.
 /// The Demo's only business that can be asked with an owner to tell is the practice.
 void demoTellLinkAsked(DemoFixture fixture, String targetWorkspaceId, String noticeId, String linkId, String type) {
   if (targetWorkspaceId != demoPracticeSpaceId) return;

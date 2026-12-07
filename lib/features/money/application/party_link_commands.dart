@@ -2,7 +2,7 @@
 //
 // #4690 step 3 -- the one door for a teacher's or a supplier's link to its business. A code that cannot be a link
 // code is refused here, in the words the server gives a code of no business (nothing is sent); the server decides the
-// rest (1109). The refusals are those of the billing customers' links.
+// rest (1108). The refusals are those of the billing customers' links.
 import '../../../core/data/app_failure_from.dart';
 import '../../../core/failure/app_failure.dart';
 import '../domain/party_link.dart';

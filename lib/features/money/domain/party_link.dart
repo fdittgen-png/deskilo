@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #4690 step 3 -- a teacher or a supplier linked to the DesKilo business it is (1109), with that business's consent:
+// #4690 step 3 -- a teacher or a supplier linked to the DesKilo business it is (1108), with that business's consent:
 // the host asks with the link code the business gave it, an admin of the business confirms or refuses, either side
 // ends the link. The states, the code and the refusals are those of the billing customers' links (1048, 1059).
 import 'billing_party_link.dart';
@@ -84,7 +84,7 @@ class AskedPartyLink {
   final DateTime requestedAt;
 }
 
-/// The links of 1109, from both sides.
+/// The links of 1108, from both sides.
 abstract class PartyLinkRepository {
   /// The host's links of [kind], newest first.
   Future<List<PartyLink>> linksOf(String workspaceId, PartyLinkKind kind);

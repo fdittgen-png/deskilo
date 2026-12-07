@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- #4690 step 3 (1109): a teacher or a supplier linked to the DesKilo business it is. The host asks with the link code the
+-- #4690 step 3 (1108): a teacher or a supplier linked to the DesKilo business it is. The host asks with the link code the
 -- other business gave it (1059's codes); the link names the code's business, the code is used, and the business asked
 -- is told once (party_link_requested). Each kind is asked by its own right (manageServices for a teacher,
 -- managePurchases for a supplier); an assistant asks for none. An unknown or used code is refused as an unknown business

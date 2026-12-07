@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #4690 step 3 -- a teacher's or a supplier's link to the business it is, over the RPCs of 1109. A refusal reaches the
+// #4690 step 3 -- a teacher's or a supplier's link to the business it is, over the RPCs of 1108. A refusal reaches the
 // caller as the server raised it: the command door (runCommand) reads its code, and nothing is retried here.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';

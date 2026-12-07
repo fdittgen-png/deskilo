@@ -83,7 +83,7 @@ final billingPartyLinkCodesProvider = FutureProvider.autoDispose
       retry: (_, _) => null,
     );
 
-/// #4690 -- the links of teachers and suppliers to the businesses they are (1109).
+/// #4690 -- the links of teachers and suppliers to the businesses they are (1108).
 final partyLinkRepositoryProvider = Provider<PartyLinkRepository>(
   (ref) => SupabasePartyLinkRepository(ref.watch(moneyClientProvider)),
 );

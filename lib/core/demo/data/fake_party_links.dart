@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4690 step 3 -- the in-memory links of teachers and suppliers to the businesses they are: the Demo and the widget
-// tests read this, with the server's rules of 1109 (the code is one of the business's link codes, shared with the
+// tests read this, with the server's rules of 1108 (the code is one of the business's link codes, shared with the
 // billing customers' links: a code that names no business that can be asked is refused one way; a replay answers the
 // same link; a live link is the answer; only an admin of the business asked decides; either side ends a link).
 import 'dart:async';

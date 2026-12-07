@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4690 step 3 -- on a teacher's or a supplier's record: the DesKilo business it is. The host types the link code that
-// business gave it and asks; an admin of the business confirms or refuses (1109). While a link is asked or confirmed
+// business gave it and asks; an admin of the business confirms or refuses (1108). While a link is asked or confirmed
 // the card says where it stands and can end it, after a question that names the teacher or supplier. One request id
 // per intention: pressing Ask again after a lost answer asks once. The link reads nothing and grants nothing.
 import 'package:flutter/material.dart';

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #4690 step 3 -- the Demo's links of teachers and suppliers to the businesses they are (1109): Bruno Kessler, who
+// #4690 step 3 -- the Demo's links of teachers and suppliers to the businesses they are (1108): Bruno Kessler, who
 // sells the Atelier its mats, runs Kessler Conseil on DesKilo; the Atelier's supplier record is linked to it, confirmed.
 // A link asked of a business tells its owner in the inbox, as the server does. The codes are the businesses' link
 // codes, shared with the billing customers' links; the persona's rights and the notice are the freelancer seed's.
