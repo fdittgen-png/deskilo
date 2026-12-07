@@ -12,9 +12,12 @@ declare
   v_ours boolean;
 begin
   if new.place_id is null then return new; end if;
+  if new.place_kind = 'seat' then
+    raise exception 'a class room is an office, a table or a level, never a seat' using errcode = 'DKO01',
+          detail = 'place_seat';
+  end if;
   -- (a CASE inside an IF condition would end the condition at its first THEN)
   v_ours := case new.place_kind
-              when 'seat' then exists (select 1 from public.seats s where s.id = new.place_id and s.workspace_id = new.workspace_id)
               when 'desk' then exists (select 1 from public.desks d where d.id = new.place_id and d.workspace_id = new.workspace_id)
               when 'office' then exists (select 1 from public.offices o where o.id = new.place_id and o.workspace_id = new.workspace_id)
               when 'level' then exists (select 1 from public.levels l where l.id = new.place_id and l.workspace_id = new.workspace_id)

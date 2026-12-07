@@ -36515,7 +36515,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get sessionRoomPlaceNotice =>
-      'Le lezioni di questa sala e le prenotazioni di questo spazio, o di uno spazio sopra o sotto, non si sovrappongono mai.';
+      'Una sala corsi è un ufficio, un tavolo o un piano intero, mai una singola postazione. Le sue lezioni e le prenotazioni di quello spazio, o di uno spazio sopra o al suo interno, non si sovrappongono mai.';
 
   @override
   String get sessionRoomsEmpty => 'Ancora nessuna sala.';

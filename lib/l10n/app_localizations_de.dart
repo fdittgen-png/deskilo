@@ -36579,7 +36579,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get sessionRoomPlaceNotice =>
-      'Kurse in diesem Raum und Buchungen dieses Platzes oder eines Platzes darüber oder darunter überschneiden sich nie.';
+      'Ein Kursraum ist ein ganzes Büro, ein Tisch oder eine Etage, nie ein einzelner Platz. Seine Kurse und die Buchungen dieses Ortes oder eines Ortes darüber oder darin überschneiden sich nie.';
 
   @override
   String get sessionRoomsEmpty => 'Noch kein Raum.';
