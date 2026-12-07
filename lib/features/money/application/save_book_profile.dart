@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
+import '../../../core/trace/trace_logger.dart';
 import '../domain/book_chart.dart';
 import '../domain/book_profile_repository.dart';
 
@@ -17,7 +18,19 @@ enum BookSaveOutcome {
   /// #1869 B — a local book whose required roles are not mapped for its
   /// first day; nothing sent.
   unmapped,
+
+  /// #4645 — the code is another account's of the issuer; nothing saved.
+  codeTaken,
+
+  /// #4645 — an entry kind uses the account: its code, type and posting
+  /// flag are kept and it is not removed; nothing saved.
+  inUse,
 }
+
+BookSaveOutcome _refused(BookChartRefused e) => switch (e.reason) {
+  BookChartRefusal.codeTaken => BookSaveOutcome.codeTaken,
+  BookChartRefusal.inUse => BookSaveOutcome.inUse,
+};
 
 /// #1869 — saving a book profile: never sends one that breaks a rule,
 /// and tells a stale save apart from a saved one.
@@ -47,8 +60,32 @@ class BookProfiles {
   /// #1869 B — an account, checked before it is sent.
   Future<BookSaveOutcome> saveAccount(BookAccount account) async {
     if (validateBookAccount(account).isNotEmpty) return BookSaveOutcome.invalid;
-    final saved = await _repository.saveBookAccount(account);
-    return saved == null ? BookSaveOutcome.stale : BookSaveOutcome.saved;
+    return _answered(() async {
+      final saved = await _repository.saveBookAccount(account);
+      return saved == null ? BookSaveOutcome.stale : BookSaveOutcome.saved;
+    });
+  }
+
+  /// #4645 — [write]'s outcome, or the refusal the person can act on as one.
+  static Future<BookSaveOutcome> _answered(Future<BookSaveOutcome> Function() write) async {
+    try {
+      return await write();
+    } on BookChartRefused catch (e, st) {
+      TraceLogger.instance.warn('money', 'book chart save refused: ${e.reason.name}', error: e, stackTrace: st);
+      return _refused(e);
+    }
+  }
+
+  /// #4645 — an account no entry kind uses, removed; one in use is kept.
+  Future<BookSaveOutcome> removeAccount(
+    BookAccount account, {
+    required List<BookMapping> mappings,
+  }) async {
+    if (bookAccountInUse(account, mappings)) return BookSaveOutcome.inUse;
+    return _answered(() async {
+      final removed = await _repository.deleteBookAccount(account);
+      return removed ? BookSaveOutcome.saved : BookSaveOutcome.stale;
+    });
   }
 
   /// #1869 B — the account [role] (for the rate group [qualifier]) books to
@@ -99,27 +136,44 @@ class BookProfiles {
   /// twice is saved once and takes both roles; a role the chart proposes
   /// twice is mapped to its first account, the later ones are only offered
   /// (#2377: the KMU chart's 6500 and 6000 are both expenses).
+  /// #4645 — a run that stopped half-way is resumed: an account of [existing]
+  /// with the same code is kept as it is, and a role mapped in [current]
+  /// (for the same rate group) is left alone; only what is missing is saved.
   Future<BookSaveOutcome> adoptSuggested(
     List<SuggestedAccount> suggested, {
     required DateTime effectiveFrom,
     required List<BookMapping> current,
+    List<BookAccount> existing = const [],
   }) async {
-    final savedByCode = <String, BookAccount>{};
-    final roles = <String>{};
+    final savedByCode = <String, BookAccount>{
+      for (final a in existing)
+        if (suggested.any((s) => s.account.issuerSiteId == a.issuerSiteId)) a.code: a,
+    };
+    final roles = <String>{
+      for (final m in current)
+        if (suggested.any((s) => s.account.issuerSiteId == m.issuerSiteId)) '${m.role.wire}:${m.qualifier}',
+    };
     for (final s in suggested) {
       if (validateBookAccount(s.account).isNotEmpty) {
         return BookSaveOutcome.invalid;
       }
-      final saved =
-          savedByCode[s.account.code] ??
-          await _repository.saveBookAccount(s.account);
-      if (saved == null) return BookSaveOutcome.stale;
-      savedByCode[s.account.code] = saved;
+      var outcome = BookSaveOutcome.saved;
+      BookAccount? saved = savedByCode[s.account.code];
+      if (saved == null) {
+        outcome = await _answered(() async {
+          saved = await _repository.saveBookAccount(s.account);
+          return saved == null ? BookSaveOutcome.stale : BookSaveOutcome.saved;
+        });
+      }
+      final kept = saved;
+      if (outcome != BookSaveOutcome.saved) return outcome;
+      if (kept == null) return BookSaveOutcome.stale;
+      savedByCode[s.account.code] = kept;
       if (!roles.add('${s.role.wire}:${s.qualifier}')) continue;
       final mapped = await saveMapping(
         role: s.role,
         qualifier: s.qualifier,
-        account: saved,
+        account: kept,
         effectiveFrom: effectiveFrom,
         current: current,
       );

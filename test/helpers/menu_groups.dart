@@ -164,7 +164,7 @@ Map<String, Object> menuTargetTree({required bool desk}) => {
       'vat-declarations',
     ],
     'finance-reports': ['accounting-export'],
-    'finance-setup': ['vat', 'legal-identity'],
+    'finance-setup': ['vat', 'book-chart', 'legal-identity'],
   },
   'workspace': ['setup-guide', 'master-data', 'availability'],
 };

@@ -115,7 +115,6 @@
 20 test/features/money/billing_party_links_screens_test.dart
 20 test/features/money/billing_screen_test.dart
 11 test/features/money/billing_v2_integration_test.dart
-10 test/features/money/book_chart_sheet_test.dart
 14 test/features/money/book_profile_sheet_test.dart
 23 test/features/money/einvoice_send_test.dart
 17 test/features/money/expense_repartition_test.dart

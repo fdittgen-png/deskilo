@@ -3276,15 +3276,42 @@
   "boardCashierSoldBy": "{name} vend dessus jusqu'à {time}",
   "boardCashierSoldByUnnamed": "Un caissier vend dessus jusqu'à {time}",
   "boardCashierTitle": "Terminaux de caisse",
+  "bookAccountAdd": "Ajouter un compte",
   "bookAccountCode": "Numéro de compte",
+  "bookAccountCodeInvalid": "1 à 20 lettres, chiffres, points, tirets ou soulignés, commençant par une lettre ou un chiffre.",
+  "bookAccountCodeTaken": "Un autre compte de ce site a déjà ce numéro.",
+  "bookAccountColumnOrigin": "Origine",
+  "bookAccountColumnUsedBy": "Utilisé par",
+  "bookAccountEditTitle": "Compte {code}",
+  "bookAccountLocked": "Un type d’écriture passe par ce compte : son numéro, son type et ses écritures restent tels quels. Pour les changer, ajoutez un compte et redirigez-y le type d’écriture.",
   "bookAccountName": "Intitulé du compte",
+  "bookAccountNameRequired": "Donnez un nom au compte.",
+  "bookAccountNameTooLong": "{max, plural, one{{max} caractère au plus.} other{{max} caractères au plus.}}",
+  "bookAccountOriginManual": "Saisi",
+  "bookAccountOriginSuggested": "Proposé",
   "bookAccountPosting": "Reçoit des écritures",
+  "bookAccountRemove": "Supprimer",
+  "bookAccountRemoveBody": "Aucun type d’écriture n’y passe. Il disparaît du plan.",
+  "bookAccountRemoveTitle": "Supprimer le compte {code} ?",
+  "bookAccountRemoved": "Compte supprimé.",
+  "bookAccountSaved": "Compte enregistré.",
+  "bookAccountType": "Type de compte",
   "bookAuthorityExternal": "Logiciel externe",
   "bookAuthorityLocal": "DesKilo tient le livre",
   "bookAuthorityPre": "Pré-comptabilité",
   "bookBasisAccrual": "Engagements",
   "bookBasisCash": "Encaissements",
-  "bookChartSuggest": "Ajouter les comptes suggérés à vérifier",
+  "bookChartEmpty": "Ce site n’a pas encore de comptes. Partez du plan proposé, ou ajoutez les vôtres.",
+  "bookChartPageTitle": "Plan comptable",
+  "bookChartRefused": "Le serveur ne l’a pas accepté. Réessayez dans un instant.",
+  "bookChartSuggest": "Partir du plan proposé",
+  "bookChartSuggestedAdd": "{count, plural, one{Ajouter {count} compte} other{Ajouter ces {count} comptes}}",
+  "bookChartSuggestedDone": "Les comptes proposés sont ajoutés.",
+  "bookChartSuggestedFinish": "{count, plural, one{Terminer le plan proposé : {count} compte manque} other{Terminer le plan proposé : {count} comptes manquent}}",
+  "bookChartSuggestedIntro": "Ces comptes seront ajoutés, chacun avec le type d’écriture qu’il reçoit dès aujourd’hui. Vous pourrez les modifier ensuite.",
+  "bookChartSuggestedNone": "Aucun plan n’est proposé pour ce pays pour l’instant : ajoutez les comptes vous-même.",
+  "bookChartTabAccounts": "Comptes",
+  "bookChartTabEntries": "Types d’écriture",
   "bookChartTitle": "Plan comptable · {site}",
   "bookCurrency": "Devise de tenue",
   "bookEffectiveFrom": "En vigueur à partir du {date}",
@@ -3297,6 +3324,17 @@
   "bookFiscalPreview": "Exercice {label} : {start} – {end}",
   "bookFiscalStart": "L’exercice commence le",
   "bookIssuer": "Émetteur",
+  "bookMappingChange": "Modifier",
+  "bookMappingChangeTitle": "Compte pour {kind}",
+  "bookMappingColumnAccount": "Compte",
+  "bookMappingColumnSince": "En vigueur depuis",
+  "bookMappingFrom": "Valable à partir du",
+  "bookMappingHistory": "Versions précédentes",
+  "bookMappingHistoryLine": "À partir du {date} : {account}",
+  "bookMappingNoFitting": "Aucun compte ne convient à ce type d’écriture : ajoutez un compte de son type qui reçoit des écritures.",
+  "bookMappingNone": "Aucun pour l’instant",
+  "bookMappingRequired": "Obligatoire",
+  "bookMappingSaved": "À partir du {date}, {kind} passe au compte {account}.",
   "bookMappingsTitle": "Le compte de chaque écriture",
   "bookPeriodsClose": "Clôturer une période",
   "@bookPeriodsClose": {
@@ -13977,6 +14015,7 @@
   "@masterDataAccountingExportProfilesDesc": {
     "description": "#4532 accounting export profiles: masterDataAccountingExportProfilesDesc"
   },
+  "masterDataBookChartDesc": "Les comptes de chaque site, et le compte où passe chaque type d’écriture.",
   "masterDataCarnetsDesc": "Des lots de demi-journées qu’un membre achète et dépense en réservations.",
   "@masterDataCarnetsDesc": {
     "description": "Line under the Carnets card on the Master data page: what a carnet is."
@@ -15818,6 +15857,7 @@
   "@paymentBankNameLabel": {
     "description": "#711 - globalization"
   },
+  "paymentBicHelper": "8 ou 11 lettres et chiffres, sur le relevé de votre banque.",
   "paymentBicLabel": "BIC / SWIFT",
   "@paymentBicLabel": {
     "description": "#711 - globalization"
@@ -15828,6 +15868,7 @@
     "description": "#711 - globalization"
   },
   "paymentIbanCheckDigits": "Les chiffres de contrôle de cet IBAN ne correspondent pas : un caractère est mal saisi.",
+  "paymentIbanHelper": "Deux lettres du pays, deux chiffres de contrôle, puis le compte. Les espaces sont acceptés.",
   "paymentIbanShape": "Ce n'est pas un IBAN : deux lettres du pays, deux chiffres de contrôle, puis le compte, avec autant de caractères que les IBAN du pays.",
   "paymentInstructionsHelper": "Affichées aux membres sur un relevé impayé. Laisser vide pour ne rien afficher.",
   "paymentInstructionsIbanCopied": "IBAN copié.",
@@ -15840,6 +15881,7 @@
   "paymentInstructionsValueCopied": "Copié dans le presse-papiers.",
   "paymentInstructionsWeroLabel": "Numéro de téléphone Wero",
   "paymentInstructionsWiseLabel": "Wisetag ou lien de paiement Wise",
+  "paymentLydiaHelper": "Le numéro de téléphone ou l'identifiant de votre compte Lydia.",
   "paymentMatchCandidate": "{number} · {amount} dus",
   "paymentMatchDecide": "Autre montant : vous choisissez comment régler l'écart",
   "paymentMatchEmpty": "Aucun paiement n'attend de facture.",
@@ -15862,10 +15904,12 @@
   "@paymentMethodsSubtitle": {
     "description": "Finance/settings UX + workspace language (#486)"
   },
+  "paymentPaypalHelper": "Votre lien paypal.me ou votre nom PayPal, sans espaces.",
   "paymentPaypalSpace": "Un identifiant PayPal ne contient pas d'espace.",
   "paymentProviderMollie": "Mollie — iDEAL, Bancontact…",
   "paymentProviderStripe": "Carte bancaire (Stripe)",
   "paymentProviderWero": "Wero (via Mollie)",
+  "paymentQrIbanHelper": "L'IBAN de votre facture QR : son numéro de banque est entre 30000 et 31999.",
   "paymentQrIbanLabel": "QR-IBAN (facture QR suisse)",
   "@paymentQrIbanLabel": {
     "description": "#2360: paymentQrIbanLabel"
@@ -16127,6 +16171,8 @@
   "@paymentTransitNumberLabel": {
     "description": "#711 - globalization"
   },
+  "paymentWeroHelper": "Le numéro de téléphone lié à votre Wero.",
+  "paymentWiseHelper": "Votre @Wisetag ou un lien wise.com/pay.",
   "paymentsPendingTag": "en attente de validation",
   "@paymentsPendingTag": {
     "description": "Report suite: agreement/payments/workspace docs (#494)"
@@ -26839,6 +26885,7 @@
     "description": "#2362 sales tax: taxRefInvalidState"
   },
   "taxRefInvalidTimeZone": "Pas un fuseau horaire IANA connu de l'application, par exemple Europe/Paris",
+  "taxRefInvalidWallets": "Seulement lydia et wero, séparés par des virgules",
   "taxRefInvoiceOption": "Option pour les débits",
   "@taxRefInvoiceOption": {
     "description": "#2479 tax reference: Switch: the seller may opt for the invoice date."
@@ -26973,6 +27020,7 @@
   "@taxRefValidUntil": {
     "description": "#2477 tax reference: Word before the day a version ends."
   },
+  "taxRefWallets": "Portefeuilles mobiles (lydia, wero), séparés par des virgules",
   "taxRefWithdraw": "Retirer",
   "@taxRefWithdraw": {
     "description": "#2565 tax reference: taxRefWithdraw"
@@ -28985,6 +29033,7 @@
     "description": "Net taxable base column"
   },
   "vatDeclNetAmount": "Base HT {amount}",
+  "vatDeclOpenVatSettings": "Ouvrir les paramètres de TVA",
   "vatDeclOwnerFiles": "Les déclarations sont préparées et déposées par le propriétaire ; vous pouvez les lire et en exporter les fichiers.",
   "vatDeclPayable": "TVA à payer",
   "@vatDeclPayable": {

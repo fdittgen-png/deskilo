@@ -1,0 +1,56 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #4645 -- the words of the chart of accounts: an entry kind, its rate group named in words, an account's type, and
+// what a refused save says.
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+
+import '../../../../l10n/app_localizations.dart';
+import '../../application/save_book_profile.dart';
+import '../../domain/book_chart.dart';
+import '../vat_tax_point_labels.dart';
+import '../widgets/vat_rate_editor.dart' show vatGroupName;
+
+/// The entry kind [r] in the reader's words.
+String bookRoleLabel(AppLocalizations l10n, BookRole r) => switch (r) {
+  BookRole.customers => l10n.bookRoleCustomers,
+  BookRole.revenue => l10n.bookRoleRevenue,
+  BookRole.bank => l10n.bookRoleBank,
+  BookRole.vatOutput => l10n.bookRoleVatOutput,
+  BookRole.vatInput => vatWords(l10n).bookRoleVatInput,
+  BookRole.expenses => l10n.bookRoleExpenses,
+  BookRole.suppliers => l10n.bookRoleSuppliers,
+  BookRole.vatPending => l10n.bookRoleVatPending,
+  BookRole.writeOff => l10n.bookRoleWriteOff,
+  BookRole.cashDiscount => l10n.bookRoleCashDiscount,
+  BookRole.clearing => l10n.bookRoleClearing,
+  BookRole.fees => l10n.bookRoleFees,
+  BookRole.fixedAssets => l10n.bookRoleFixedAssets,
+  BookRole.stock => l10n.bookRoleStock,
+  BookRole.prepayments => l10n.bookRolePrepayments,
+  BookRole.deposits => l10n.bookRoleDeposits,
+};
+
+/// The entry kind [role] of the rate group [qualifier] (`reduced` → "Reduced"), named in words.
+String bookKindLabel(AppLocalizations l10n, BookRole role, String? qualifier) {
+  if (qualifier == null) return bookRoleLabel(l10n, role);
+  final group = VatGroup.values.where((g) => g.wire == qualifier).firstOrNull;
+  return '${bookRoleLabel(l10n, role)} · ${group == null ? qualifier : vatGroupName(l10n, group)}';
+}
+
+/// The account type [t] in the reader's words.
+String bookAccountTypeLabel(AppLocalizations l10n, AccountType t) => switch (t) {
+  AccountType.asset => l10n.bookTypeAsset,
+  AccountType.liability => l10n.bookTypeLiability,
+  AccountType.equity => l10n.bookTypeEquity,
+  AccountType.income => l10n.bookTypeIncome,
+  AccountType.expense => l10n.bookTypeExpense,
+};
+
+/// What a save that did not go through says; null for one that did.
+String? bookSaveWords(AppLocalizations l10n, BookSaveOutcome outcome) => switch (outcome) {
+  BookSaveOutcome.saved => null,
+  BookSaveOutcome.stale => l10n.bookStale,
+  BookSaveOutcome.codeTaken => l10n.bookAccountCodeTaken,
+  BookSaveOutcome.inUse => l10n.bookAccountLocked,
+  BookSaveOutcome.invalid || BookSaveOutcome.unmapped => l10n.bookChartRefused,
+};

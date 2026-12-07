@@ -3,5 +3,7 @@
   "taxRefDomainCountry": "Paese (catalogo di creazione)",
   "taxRefTimeZone": "Fuso orario (IANA)",
   "taxRefBankingScheme": "Sistema bancario",
-  "taxRefInvalidTimeZone": "Non è un fuso orario IANA noto all'app, come Europe/Paris"
+  "taxRefInvalidTimeZone": "Non è un fuso orario IANA noto all'app, come Europe/Paris",
+  "taxRefWallets": "Portafogli sul telefono (lydia, wero), separati da virgole",
+  "taxRefInvalidWallets": "Solo lydia e wero, separati da virgole"
 }

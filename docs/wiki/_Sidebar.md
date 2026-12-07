@@ -16,6 +16,7 @@
 
 - [Actor user guide and prompts](Technical-Reference#process-actors-and-role-prompts)
 - [AI project architecture](AI-Project-Architecture)
+- [Delivery pipeline: Lead, lanes, batches](Delivery-Pipeline)
 - [Application architecture](Architecture)
 - [Implementation](Implementation)
 - [CI and automation](CI-and-Automation)

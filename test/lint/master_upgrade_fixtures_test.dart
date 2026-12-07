@@ -55,6 +55,7 @@ const Map<String, List<String>> _masterTables = {
   'vatFilingProfiles': ['vat_filing_profiles'],
   'paymentTermProfiles': ['payment_term_profiles'],
   'bankAccounts': ['bank_accounts'],
+  'chartOfAccounts': ['book_accounts', 'book_mappings'], // #4645
   'sites': ['sites'],
   // #4523 — not a card (no business edits it): the governed ids an item's or a group's label format names
   'labelFormats': ['label_formats'],

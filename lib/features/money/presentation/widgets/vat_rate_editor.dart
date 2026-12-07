@@ -71,7 +71,7 @@ String vatPercentText(double percent, {String locale = 'en'}) =>
     AppFormat(locale: locale, currencyCode: '').number(percent);
 
 /// The group's name in the reader's language.
-String _vatGroupName(AppLocalizations l10n, VatGroup g) => switch (g) {
+String vatGroupName(AppLocalizations l10n, VatGroup g) => switch (g) {
   VatGroup.standard => l10n.vatGroupStandard,
   VatGroup.intermediate => l10n.vatGroupIntermediate,
   VatGroup.reduced => l10n.vatGroupReduced,
@@ -243,7 +243,7 @@ class VatRateRow extends StatelessWidget {
         ),
         items: [
           for (final g in VatGroup.values)
-            DropdownMenuItem(value: g, child: Text(_vatGroupName(l10n, g))),
+            DropdownMenuItem(value: g, child: Text(vatGroupName(l10n, g))),
         ],
         onChanged: actions.onGroup,
       );
@@ -326,7 +326,7 @@ class VatGroupExamples extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(bottom: AppSpacing.xs),
             child: Text(
-              '${_vatGroupName(l10n, e.group)} — ${e.example}',
+              '${vatGroupName(l10n, e.group)} — ${e.example}',
               style: Theme.of(context).textTheme.bodySmall,
             ),
           ),

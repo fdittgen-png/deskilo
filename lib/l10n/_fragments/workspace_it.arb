@@ -486,5 +486,12 @@
   "paymentSectionWallets": "Portafogli e link",
   "paymentSectionWalletsDesc": "Altri modi per pagarla; ognuno compare solo se compilato.",
   "paymentSectionReference": "Causale di pagamento",
-  "paymentSectionReferenceDesc": "Ciò che chi paga indica con il pagamento, per capire chi ha pagato cosa."
+  "paymentSectionReferenceDesc": "Ciò che chi paga indica con il pagamento, per capire chi ha pagato cosa.",
+  "paymentIbanHelper": "Due lettere del paese, due cifre di controllo, poi il conto. Gli spazi sono ammessi.",
+  "paymentBicHelper": "8 o 11 lettere e cifre, dall'estratto conto della sua banca.",
+  "paymentQrIbanHelper": "L'IBAN della sua fattura QR: il numero di banca è tra 30000 e 31999.",
+  "paymentPaypalHelper": "Il suo link paypal.me o il suo nome PayPal, senza spazi.",
+  "paymentWiseHelper": "Il suo @Wisetag o un link wise.com/pay.",
+  "paymentWeroHelper": "Il numero di telefono collegato al suo Wero.",
+  "paymentLydiaHelper": "Il numero di telefono o il nome utente del suo account Lydia."
 }

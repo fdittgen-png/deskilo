@@ -3,10 +3,12 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart' show TaxReferenceSet;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
@@ -21,8 +23,9 @@ import '../../../workspace/providers/workspace_providers.dart';
 import '../../application/save_book_profile.dart';
 import '../../domain/book_chart.dart';
 import '../../providers/book_profile_providers.dart';
+import '../books/book_chart_words.dart';
+import '../books/chart_of_accounts_screen.dart' show ChartOfAccountsScreen;
 import '../invoice_actions.dart' show watchWorkspaceTaxReference;
-import 'book_chart_sheet.dart';
 import 'book_software_field.dart';
 import 'records_location_tile.dart';
 import 'retention_clocks_tile.dart';
@@ -450,7 +453,9 @@ class BookProfileSection extends ConsumerWidget {
             title: Text(
               l10n.bookChartTitle(site.name),
             ),
-            onTap: () => showBookChartSheet(context, site),
+            trailing: const Icon(Icons.chevron_right),
+            // #4645 — the chart is a page of its own
+            onTap: () => context.push('${Routes.bookChart}?${ChartOfAccountsScreen.siteQuery}=${site.id}'),
           ),
         for (final p in profiles)
           ListTile(
