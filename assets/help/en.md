@@ -3020,6 +3020,8 @@ Choose **View supplier payables** to see that supplier's bills and their remaini
 
 A supplier who is also one of your members (a teacher who sells you mats, a member who repairs your chairs) can be linked to that member as the same person: on the supplier's record, choose **Link to a member** and pick them; a member of the supplier's name is offered first. The record then reads **Also a member**, and the member's page reads **Also a supplier**. Linking moves no money: what you owe the supplier and what the member owes you stay two separate amounts. Linking and unlinking need the rights to manage purchases and billing customers; if someone changed the link meanwhile, you are told and the link is shown as it is now.
 
+A supplier or a teacher that runs its own business on the app can also be linked to that business, with its consent: ask the business for a link code (its administrator makes one under **Workspace**, **Link codes for suppliers**), then, on the supplier's record or in the teacher's sheet, type it under **Their own business** and choose **Ask the business**. An administrator of that business confirms or refuses under **Customer links asked of this business**, in **Teachers and suppliers**; once it confirms, the record reads **Linked to** and the business's name. The link says who the supplier or teacher is and grants nothing to either side; either side ends it with **End the link**. Asking needs the right to manage purchases for a supplier, and the right to manage services for a teacher.
+
 ### Billing customers
 
 **Audience:** Administrator · Owner
@@ -4459,6 +4461,7 @@ You keep who gives your sessions, the services each one gives, and when they wor
 - Only services offered as a session can be chosen: with none, the sheet says so.
 - The public page shows a practitioner only once they agreed to it themselves; changing the name or the lines asks again.
 - A practitioner is never deleted: retire them, and bring them back from the retired list.
+- A teacher who runs their own business on the app can be linked to it, with its consent: open the teacher and use **Their own business** (see [Link a billing customer to its business](help:user.money.customers.link) for the code).
 
 #### Hours and exceptions
 

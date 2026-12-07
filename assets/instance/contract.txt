@@ -328,6 +328,9 @@ constraint billing_party_link_codes.billing_party_link_codes_check CHECK (((revo
 constraint billing_party_link_codes.billing_party_link_codes_check1 CHECK (((link_id IS NULL) OR (used_at IS NOT NULL)))
 constraint billing_party_link_codes.billing_party_link_codes_code_hash_key UNIQUE (code_hash)
 constraint billing_party_link_codes.billing_party_link_codes_link_id_fkey FOREIGN KEY (link_id) REFERENCES billing_party_links(id) ON DELETE SET NULL
+constraint billing_party_link_codes.billing_party_link_codes_one_link CHECK (((link_id IS NULL) OR (party_link_id IS NULL)))
+constraint billing_party_link_codes.billing_party_link_codes_party_link_id_fkey FOREIGN KEY (party_link_id) REFERENCES party_links(id) ON DELETE SET NULL
+constraint billing_party_link_codes.billing_party_link_codes_party_link_used CHECK (((party_link_id IS NULL) OR (used_at IS NOT NULL)))
 constraint billing_party_link_codes.billing_party_link_codes_pkey PRIMARY KEY (id)
 constraint billing_party_link_codes.billing_party_link_codes_workspace_id_created_by_fkey FOREIGN KEY (workspace_id, created_by) REFERENCES members(workspace_id, id) ON DELETE SET NULL (created_by)
 constraint billing_party_link_codes.billing_party_link_codes_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
@@ -879,7 +882,7 @@ constraint events.events_reservation_id_fkey FOREIGN KEY (reservation_id) REFERE
 constraint events.events_status_check CHECK (((status = 'withdrawn'::text) OR (status = ANY (ARRAY['applied'::text, 'pending'::text, 'confirmed'::text, 'rejected'::text, 'expired'::text]))))
 constraint events.events_subject_member_id_fkey FOREIGN KEY (subject_member_id) REFERENCES members(id) ON DELETE RESTRICT
 constraint events.events_subject_member_id_same_workspace FOREIGN KEY (workspace_id, subject_member_id) REFERENCES members(workspace_id, id) ON DELETE RESTRICT
-constraint events.events_type_check CHECK (((type = 'member_roles_left'::text) OR ((type = 'supplier_party_link'::text) OR ((type = 'billing_party_link_requested'::text) OR ((type = 'stock_count_overdue'::text) OR ((type = 'einvoice_outcome_unknown'::text) OR ((type = 'stock_low'::text) OR ((type = 'payment_attempt_unreadable'::text) OR ((type = 'credential_change'::text) OR ((type = 'kiosk_device'::text) OR ((type = 'invoice_issued'::text) OR ((type = 'settlement_review'::text) OR ((type = 'privacy_incident'::text) OR ((type = 'invoice_payment_reversed'::text) OR ((type = 'payment_instructions_change'::text) OR ((type = 'badge_security_alert'::text) OR (type = ANY (ARRAY['reservation'::text, 'payment'::text, 'expense'::text, 'adjustment'::text, 'service_charge'::text, 'quota'::text, 'role_change'::text, 'member_join'::text, 'space_reservation'::text, 'invoice_payment'::text, 'reservation_delete'::text, 'invoice_writeoff'::text, 'invoice_reminder'::text, 'price_negotiation'::text, 'expense_schedule'::text, 'expense_repartition'::text, 'usage_correction'::text, 'usage_record_delete'::text, 'payment_terms_change'::text, 'invoice_issue'::text, 'invoice_void'::text, 'refund'::text, 'member_status_change'::text, 'subscription_change'::text, 'matrix_change'::text, 'lease_change'::text, 'commitment_variance'::text]))))))))))))))))))
+constraint events.events_type_check CHECK (((type = 'party_link_requested'::text) OR ((type = 'member_roles_left'::text) OR ((type = 'supplier_party_link'::text) OR ((type = 'billing_party_link_requested'::text) OR ((type = 'stock_count_overdue'::text) OR ((type = 'einvoice_outcome_unknown'::text) OR ((type = 'stock_low'::text) OR ((type = 'payment_attempt_unreadable'::text) OR ((type = 'credential_change'::text) OR ((type = 'kiosk_device'::text) OR ((type = 'invoice_issued'::text) OR ((type = 'settlement_review'::text) OR ((type = 'privacy_incident'::text) OR ((type = 'invoice_payment_reversed'::text) OR ((type = 'payment_instructions_change'::text) OR ((type = 'badge_security_alert'::text) OR (type = ANY (ARRAY['reservation'::text, 'payment'::text, 'expense'::text, 'adjustment'::text, 'service_charge'::text, 'quota'::text, 'role_change'::text, 'member_join'::text, 'space_reservation'::text, 'invoice_payment'::text, 'reservation_delete'::text, 'invoice_writeoff'::text, 'invoice_reminder'::text, 'price_negotiation'::text, 'expense_schedule'::text, 'expense_repartition'::text, 'usage_correction'::text, 'usage_record_delete'::text, 'payment_terms_change'::text, 'invoice_issue'::text, 'invoice_void'::text, 'refund'::text, 'member_status_change'::text, 'subscription_change'::text, 'matrix_change'::text, 'lease_change'::text, 'commitment_variance'::text])))))))))))))))))))
 constraint events.events_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
 constraint events.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint events.system_company_present CHECK ((company_id IS NOT NULL))
@@ -1782,6 +1785,29 @@ constraint packages.packages_vat_rate_id_fkey FOREIGN KEY (vat_rate_id) REFERENC
 constraint packages.packages_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
 constraint packages.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint packages.system_company_present CHECK ((company_id IS NOT NULL))
+constraint party_link_decisions.party_link_decisions_link_id_fkey FOREIGN KEY (link_id) REFERENCES party_links(id) ON DELETE CASCADE
+constraint party_link_decisions.party_link_decisions_pkey PRIMARY KEY (link_id)
+constraint party_link_decisions.party_link_decisions_workspace_id_decided_by_fkey FOREIGN KEY (workspace_id, decided_by) REFERENCES members(workspace_id, id) ON DELETE SET NULL (decided_by)
+constraint party_link_decisions.party_link_decisions_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+constraint party_link_decisions.party_link_decisions_workspace_id_revoked_by_fkey FOREIGN KEY (workspace_id, revoked_by) REFERENCES members(workspace_id, id) ON DELETE SET NULL (revoked_by)
+constraint party_link_decisions.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint party_link_decisions.system_company_present CHECK ((company_id IS NOT NULL))
+constraint party_links.party_links_check CHECK (((subject_kind = 'teacher'::text) = ((practitioner_id IS NOT NULL) AND (supplier_id IS NULL))))
+constraint party_links.party_links_check1 CHECK (((subject_kind = 'supplier'::text) = ((supplier_id IS NOT NULL) AND (practitioner_id IS NULL))))
+constraint party_links.party_links_check2 CHECK ((target_workspace_id <> workspace_id))
+constraint party_links.party_links_check3 CHECK ((((state = 'requested'::text) = ((decided_at IS NULL) AND (revoked_at IS NULL))) OR (state = 'revoked'::text)))
+constraint party_links.party_links_pkey PRIMARY KEY (id)
+constraint party_links.party_links_practitioner_id_fkey FOREIGN KEY (practitioner_id) REFERENCES session_practitioners(id) ON DELETE CASCADE
+constraint party_links.party_links_state_check CHECK ((state = ANY (ARRAY['requested'::text, 'confirmed'::text, 'refused'::text, 'revoked'::text])))
+constraint party_links.party_links_subject_kind_check CHECK ((subject_kind = ANY (ARRAY['teacher'::text, 'supplier'::text])))
+constraint party_links.party_links_supplier_id_fkey FOREIGN KEY (supplier_id) REFERENCES suppliers(id) ON DELETE CASCADE
+constraint party_links.party_links_target_workspace_id_fkey FOREIGN KEY (target_workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+constraint party_links.party_links_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+constraint party_links.party_links_workspace_id_request_id_key UNIQUE (workspace_id, request_id)
+constraint party_links.party_links_workspace_id_requested_by_fkey FOREIGN KEY (workspace_id, requested_by) REFERENCES members(workspace_id, id) ON DELETE SET NULL (requested_by)
+constraint party_links.party_links_workspace_id_revoked_by_fkey FOREIGN KEY (workspace_id, revoked_by) REFERENCES members(workspace_id, id) ON DELETE SET NULL (revoked_by)
+constraint party_links.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint party_links.system_company_present CHECK ((company_id IS NOT NULL))
 constraint payment_credentials.payment_credentials_pkey PRIMARY KEY (workspace_id, provider)
 constraint payment_credentials.payment_credentials_provider_check CHECK ((provider = ANY (ARRAY['paypal'::text, 'stripe'::text, 'mollie'::text, 'wero'::text])))
 constraint payment_credentials.payment_credentials_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
@@ -3408,7 +3434,7 @@ constraint usage_records.usage_records_reservation_id_key UNIQUE (reservation_id
 constraint usage_records.usage_records_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
 constraint validation_policies.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint validation_policies.system_company_present CHECK ((company_id IS NOT NULL))
-constraint validation_policies.validation_policies_event_type_check CHECK (((event_type = 'member_roles_left'::text) OR ((event_type = 'supplier_party_link'::text) OR ((event_type = 'billing_party_link_requested'::text) OR ((event_type = 'stock_count_overdue'::text) OR ((event_type = 'einvoice_outcome_unknown'::text) OR ((event_type = 'stock_low'::text) OR ((event_type = 'payment_attempt_unreadable'::text) OR ((event_type = 'credential_change'::text) OR ((event_type = 'kiosk_device'::text) OR ((event_type = 'invoice_issued'::text) OR ((event_type = 'settlement_review'::text) OR ((event_type = 'privacy_incident'::text) OR ((event_type = 'payment_instructions_change'::text) OR ((event_type = 'badge_security_alert'::text) OR ((event_type IS NULL) OR (event_type = ANY (ARRAY['reservation'::text, 'payment'::text, 'expense'::text, 'adjustment'::text, 'service_charge'::text, 'quota'::text, 'role_change'::text, 'member_join'::text, 'space_reservation'::text, 'invoice_payment'::text, 'reservation_delete'::text, 'invoice_writeoff'::text, 'invoice_reminder'::text, 'price_negotiation'::text, 'expense_schedule'::text, 'expense_repartition'::text, 'usage_correction'::text, 'usage_record_delete'::text, 'payment_terms_change'::text, 'invoice_issue'::text, 'invoice_void'::text, 'refund'::text, 'member_status_change'::text, 'subscription_change'::text, 'matrix_change'::text, 'lease_change'::text, 'commitment_variance'::text]))))))))))))))))))
+constraint validation_policies.validation_policies_event_type_check CHECK (((event_type = 'party_link_requested'::text) OR ((event_type = 'member_roles_left'::text) OR ((event_type = 'supplier_party_link'::text) OR ((event_type = 'billing_party_link_requested'::text) OR ((event_type = 'stock_count_overdue'::text) OR ((event_type = 'einvoice_outcome_unknown'::text) OR ((event_type = 'stock_low'::text) OR ((event_type = 'payment_attempt_unreadable'::text) OR ((event_type = 'credential_change'::text) OR ((event_type = 'kiosk_device'::text) OR ((event_type = 'invoice_issued'::text) OR ((event_type = 'settlement_review'::text) OR ((event_type = 'privacy_incident'::text) OR ((event_type = 'payment_instructions_change'::text) OR ((event_type = 'badge_security_alert'::text) OR ((event_type IS NULL) OR (event_type = ANY (ARRAY['reservation'::text, 'payment'::text, 'expense'::text, 'adjustment'::text, 'service_charge'::text, 'quota'::text, 'role_change'::text, 'member_join'::text, 'space_reservation'::text, 'invoice_payment'::text, 'reservation_delete'::text, 'invoice_writeoff'::text, 'invoice_reminder'::text, 'price_negotiation'::text, 'expense_schedule'::text, 'expense_repartition'::text, 'usage_correction'::text, 'usage_record_delete'::text, 'payment_terms_change'::text, 'invoice_issue'::text, 'invoice_void'::text, 'refund'::text, 'member_status_change'::text, 'subscription_change'::text, 'matrix_change'::text, 'lease_change'::text, 'commitment_variance'::text])))))))))))))))))))
 constraint validation_policies.validation_policies_min_amount_check CHECK ((min_amount_cents >= 0))
 constraint validation_policies.validation_policies_pkey PRIMARY KEY (id)
 constraint validation_policies.validation_policies_required_count_check CHECK (((required_count >= 1) AND (required_count <= 10)))
@@ -4130,6 +4156,7 @@ routine public.decide_billing_party_link_v1(p_link_id uuid, p_accept boolean) ->
 routine public.decide_guest_visit(p_id uuid, p_accept boolean, p_host_note text, p_expected_revision integer) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:c57a6a11a14a
 routine public.decide_mcp_eligibility(p_subject uuid, p_decision_id uuid, p_approve boolean, p_expected_revision integer, p_valid_days integer, p_reason text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:182c92ef19ef
 routine public.decide_member_join(p_member_id uuid, p_approve boolean) -> void | function | definer | volatile | exec:authenticated,service_role | body:b960ba2e966e
+routine public.decide_party_link_v1(p_link_id uuid, p_accept boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:bdd76c20239a
 routine public.decide_purchase_v1(p_workspace_id uuid, p_purchase_id uuid, p_revision integer, p_approve boolean, p_reason text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:461569709211
 routine public.decide_workspace_application(p_member_id uuid, p_approve boolean, p_comment text, p_expected_account uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:b39bd8e3de9e
 routine public.default_site(p_workspace_id uuid) -> sites | function | definer | stable | exec:service_role | body:d4264f2b6a91
@@ -4201,8 +4228,8 @@ routine public.event_readable(p_workspace_id uuid, p_type text, p_actor uuid, p_
 routine public.event_readable_by(p_member_id uuid, p_workspace_id uuid, p_type text, p_actor uuid, p_subject uuid) -> boolean | function | definer | stable | exec:service_role | body:093182d139f5
 routine public.event_type_restriction(p_type text) -> text | function | invoker | immutable | exec:authenticated,service_role | body:cca2a41d1160
 routine public.event_type_restriction_holds(p_workspace_id uuid, p_type text) -> boolean | function | invoker | stable | exec:authenticated,service_role | body:9070566b65dc
-routine public.event_type_view_permissions(p_type text) -> text[] | function | invoker | immutable | exec:authenticated,service_role | body:3d3923e00661
-routine public.event_type_waits_for_decision(p_type text) -> boolean | function | invoker | immutable | exec:authenticated,service_role | body:9a817c79349a
+routine public.event_type_view_permissions(p_type text) -> text[] | function | invoker | immutable | exec:authenticated,service_role | body:efa8c41d6893
+routine public.event_type_waits_for_decision(p_type text) -> boolean | function | invoker | immutable | exec:authenticated,service_role | body:0d9ff162a1e7
 routine public.event_types_in_view() -> TABLE(ws_id uuid, event_type text) | function | definer | stable | exec:authenticated,service_role | body:5f4ba165c976
 routine public.expense_categories_guard() -> trigger | function | invoker | volatile | exec:service_role | body:8d3ffb1a0cc1
 routine public.expense_categories_seed(p_workspace_id uuid) -> void | function | definer | volatile | exec:service_role | body:8f5a7e9022bc
@@ -4868,6 +4895,13 @@ routine public.organisation_owns(p_workspace_id uuid) -> boolean | function | de
 routine public.organisation_place(p_workspace_id uuid, p_organisation_id uuid) -> void | function | definer | volatile | exec:service_role | body:7e8e491c6304
 routine public.outgoing_payments_guard() -> trigger | function | invoker | volatile | exec:service_role | body:e6f8fab9892d
 routine public.owns_workspace_template(p_template_id uuid) -> boolean | function | definer | stable | exec:authenticated,service_role | body:f91919c37225
+routine public.party_link_answer(l party_links, p_replayed boolean) -> jsonb | function | definer | stable | exec:service_role | body:1f53b0d0ac15
+routine public.party_link_ends_notice() -> trigger | function | definer | volatile | exec:service_role | body:04ff79fa09fe
+routine public.party_link_right(p_kind text) -> text | function | invoker | immutable | exec:service_role | body:62890e132bd2
+routine public.party_link_subject_name(l party_links) -> text | function | definer | stable | exec:service_role | body:3e4a18a56bf8
+routine public.party_link_tells_target() -> trigger | function | definer | volatile | exec:service_role | body:dfeeaa8c84b2
+routine public.party_links_asked_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:a07a13f9fc77
+routine public.party_links_v1(p_workspace_id uuid, p_kind text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:2021292b69ac
 routine public.payment_attempt_notice(p_workspace_id uuid, p_intent uuid, p_reason text) -> void | function | definer | volatile | exec:service_role | body:e7822668fb03
 routine public.payment_attempt_notice_end(p_intent uuid, p_how text) -> void | function | definer | volatile | exec:service_role | body:bc290c167684
 routine public.payment_claim_charge_state(p_intent payment_intents) -> text | function | invoker | stable | exec:service_role | body:ef8644a91d37
@@ -5126,6 +5160,7 @@ routine public.request_matrix_change(p_workspace_id uuid, p_role text, p_permiss
 routine public.request_matrix_permission(p_workspace_id uuid, p_role text, p_permission text, p_enabled boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:878c342ab312
 routine public.request_mcp_eligibility() -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:5499a8467624
 routine public.request_member_status_change(p_member_id uuid, p_status text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:35f706b8c0f1
+routine public.request_party_link_v1(p_workspace_id uuid, p_kind text, p_subject_id uuid, p_code text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:8c7718e2203d
 routine public.request_payment_term_profile_change(p_member_id uuid, p_profile_id uuid, p_reason text) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:de847b125f8e
 routine public.request_payment_terms_change(p_member_id uuid, p_terms jsonb, p_reason text) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:a645bee432a2
 routine public.request_public_workspace_profile(p_workspace uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:538e4fde0ef9
@@ -5200,6 +5235,7 @@ routine public.revoke_mcp_workspace_scope(p_client_id text, p_workspace_id uuid)
 routine public.revoke_member_badge(p_badge_id uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:3104575bbf37
 routine public.revoke_my_badge(p_badge_id uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:4606c0176c9f
 routine public.revoke_my_identity_binding() -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:e05734261385
+routine public.revoke_party_link_v1(p_link_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:8bc4f720a7e0
 routine public.revoke_workspace_template_grant(p_template_id uuid, p_email text) -> void | function | definer | volatile | exec:authenticated,service_role | body:81f7ece30f04
 routine public.rights_controller(p_workspace_id uuid) -> boolean | function | definer | stable | exec:authenticated,service_role | body:d00216ee0b14
 routine public.rights_due_on(p_received timestamp with time zone, p_timezone text, p_months integer) -> date | function | invoker | stable | exec:authenticated,service_role | body:4e88a5939c08
@@ -6296,6 +6332,10 @@ trigger outgoing_payments.zz_system_columns_stamp CREATE TRIGGER zz_system_colum
 trigger packages.realtime_deletion_signal CREATE TRIGGER realtime_deletion_signal AFTER DELETE ON public.packages REFERENCING OLD TABLE AS old_rows FOR EACH STATEMENT EXECUTE FUNCTION realtime_deletion_signal()
 trigger packages.vat_rate_in_business CREATE TRIGGER vat_rate_in_business BEFORE INSERT OR UPDATE OF vat_rate_id, workspace_id ON public.packages FOR EACH ROW EXECUTE FUNCTION vat_rate_in_business('vat_rate_id', 'workspace_id')
 trigger packages.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.packages FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger party_link_decisions.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.party_link_decisions FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger party_links.party_links_end_notice CREATE TRIGGER party_links_end_notice AFTER UPDATE OF state ON public.party_links FOR EACH ROW WHEN (((old.state = 'requested'::text) AND (new.state <> 'requested'::text))) EXECUTE FUNCTION party_link_ends_notice()
+trigger party_links.party_links_tell_target CREATE TRIGGER party_links_tell_target AFTER INSERT ON public.party_links FOR EACH ROW WHEN ((new.state = 'requested'::text)) EXECUTE FUNCTION party_link_tells_target()
+trigger party_links.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.party_links FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger payment_credentials.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.payment_credentials FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger payment_intents.payment_intents_end_notice CREATE TRIGGER payment_intents_end_notice AFTER UPDATE OF status ON public.payment_intents FOR EACH ROW WHEN (((old.status IS DISTINCT FROM new.status) AND ((old.status = 'created'::text) OR (new.status = 'captured'::text)))) EXECUTE FUNCTION payment_intent_ends_notice()
 trigger payment_intents.payment_intents_ledger_matches CREATE TRIGGER payment_intents_ledger_matches BEFORE INSERT OR UPDATE OF ledger_entry_id, workspace_id, member_id, amount_cents ON public.payment_intents FOR EACH ROW EXECUTE FUNCTION payment_intents_ledger_matches()

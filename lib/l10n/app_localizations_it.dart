@@ -12118,6 +12118,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get eventOutcomeWithdrawn => 'Ritirato';
 
   @override
+  String get eventPartyLinkRequested =>
+      'Un\'attività chiede di confermare che uno dei suoi insegnanti o fornitori è questa attività.';
+
+  @override
   String get eventPaymentAttemptNoticeEnded => 'concluso nel frattempo';
 
   @override
@@ -12389,6 +12393,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get eventTypeMemberStatusChange => 'Cambio di adesione';
+
+  @override
+  String get eventTypePartyLinkRequested =>
+      'Richiesta di collegamento insegnante o fornitore';
 
   @override
   String get eventTypePayment => 'Pagamento';
@@ -27539,6 +27547,35 @@ class AppLocalizationsIt extends AppLocalizations {
   String overviewUnpinTile(String title) {
     return 'Sblocchi $title';
   }
+
+  @override
+  String partyLinkAskedSupplier(String host, String name) {
+    return '$host chiede di collegare il suo fornitore $name a questa attività';
+  }
+
+  @override
+  String partyLinkAskedTeacher(String host, String name) {
+    return '$host chiede di collegare il suo insegnante $name a questa attività';
+  }
+
+  @override
+  String partyLinkEndAsk(String name) {
+    return 'Terminare il collegamento di $name con la sua attività?';
+  }
+
+  @override
+  String get partyLinkIntroSupplier =>
+      'Un fornitore con una propria attività su DesKilo: inserisca il codice di collegamento che quell\'attività Le ha dato; il suo amministratore conferma. Il collegamento dice chi è il fornitore; non legge nulla e non concede nulla.';
+
+  @override
+  String get partyLinkIntroTeacher =>
+      'Un insegnante con una propria attività su DesKilo: inserisca il codice di collegamento che quell\'attività Le ha dato; il suo amministratore conferma. Il collegamento dice chi è l\'insegnante; non legge nulla e non concede nulla.';
+
+  @override
+  String get partyLinkTitle => 'La sua attività';
+
+  @override
+  String get partyLinksAskedTitle => 'Insegnanti e fornitori';
 
   @override
   String get payConfigConfigured => 'Configurato';

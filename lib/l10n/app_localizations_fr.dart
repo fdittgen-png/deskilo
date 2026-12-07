@@ -12166,6 +12166,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get eventOutcomeWithdrawn => 'Retiré';
 
   @override
+  String get eventPartyLinkRequested =>
+      'Une entreprise demande de confirmer que l’un de ses enseignants ou fournisseurs est cette entreprise.';
+
+  @override
   String get eventPaymentAttemptNoticeEnded => 'terminé depuis';
 
   @override
@@ -12438,6 +12442,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get eventTypeMemberStatusChange => 'Changement d\'adhésion';
+
+  @override
+  String get eventTypePartyLinkRequested =>
+      'Demande de lien d’un enseignant ou fournisseur';
 
   @override
   String get eventTypePayment => 'Paiement';
@@ -27620,6 +27628,35 @@ class AppLocalizationsFr extends AppLocalizations {
   String overviewUnpinTile(String title) {
     return 'Désépingler $title';
   }
+
+  @override
+  String partyLinkAskedSupplier(String host, String name) {
+    return '$host demande de lier son fournisseur $name à cette entreprise';
+  }
+
+  @override
+  String partyLinkAskedTeacher(String host, String name) {
+    return '$host demande de lier son enseignant $name à cette entreprise';
+  }
+
+  @override
+  String partyLinkEndAsk(String name) {
+    return 'Mettre fin au lien de $name avec son entreprise ?';
+  }
+
+  @override
+  String get partyLinkIntroSupplier =>
+      'Un fournisseur qui a sa propre entreprise sur DesKilo : saisissez le code de liaison que cette entreprise vous a donné ; son administrateur confirme. Le lien dit qui est le fournisseur ; il ne lit rien et n’accorde rien.';
+
+  @override
+  String get partyLinkIntroTeacher =>
+      'Un enseignant qui a sa propre entreprise sur DesKilo : saisissez le code de liaison que cette entreprise vous a donné ; son administrateur confirme. Le lien dit qui est l’enseignant ; il ne lit rien et n’accorde rien.';
+
+  @override
+  String get partyLinkTitle => 'Son entreprise';
+
+  @override
+  String get partyLinksAskedTitle => 'Enseignants et fournisseurs';
 
   @override
   String get payConfigConfigured => 'Configuré';

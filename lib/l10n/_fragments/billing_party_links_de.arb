@@ -46,5 +46,14 @@
   "eventSupplierPartyUnlinked": "{actor} hat einen Lieferanten von einem Mitglied getrennt.",
   "eventMemberRolesLeft": "{actor} ist gegangen: {roles}. Diese bleiben ohne die Person.",
   "eventRoleTeacher": "Lehrkraft {name}, {count, plural, =0{kein künftiger Kurs} one{{count} künftiger Kurs} other{{count} künftige Kurse}}",
-  "eventRoleSupplier": "{count, plural, one{{count} Lieferantendatensatz} other{{count} Lieferantendatensätze}}"
+  "eventRoleSupplier": "{count, plural, one{{count} Lieferantendatensatz} other{{count} Lieferantendatensätze}}",
+  "partyLinkTitle": "Eigenes Unternehmen",
+  "partyLinkIntroTeacher": "Eine Lehrkraft mit eigenem Unternehmen auf DesKilo: Geben Sie den Verknüpfungscode ein, den dieses Unternehmen Ihnen gegeben hat; dessen Administrator bestätigt. Die Verknüpfung sagt, wer die Lehrkraft ist; sie liest nichts und gewährt nichts.",
+  "partyLinkIntroSupplier": "Ein Lieferant mit eigenem Unternehmen auf DesKilo: Geben Sie den Verknüpfungscode ein, den dieses Unternehmen Ihnen gegeben hat; dessen Administrator bestätigt. Die Verknüpfung sagt, wer der Lieferant ist; sie liest nichts und gewährt nichts.",
+  "partyLinkEndAsk": "Verknüpfung von {name} mit dem Unternehmen beenden?",
+  "partyLinksAskedTitle": "Lehrkräfte und Lieferanten",
+  "partyLinkAskedTeacher": "{host} möchte die Lehrkraft {name} mit diesem Unternehmen verknüpfen",
+  "partyLinkAskedSupplier": "{host} möchte den Lieferanten {name} mit diesem Unternehmen verknüpfen",
+  "eventTypePartyLinkRequested": "Verknüpfungsanfrage Lehrkraft oder Lieferant",
+  "eventPartyLinkRequested": "Ein Unternehmen bittet zu bestätigen, dass eine seiner Lehrkräfte oder einer seiner Lieferanten dieses Unternehmen ist."
 }

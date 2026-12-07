@@ -707,6 +707,7 @@ Tiene chi svolge le sessioni, i servizi di ciascuno e quando lavora.
 - Si possono scegliere solo servizi offerti come sessione: se non ce ne sono, la scheda lo dice.
 - La pagina pubblica mostra un professionista solo dopo che ha acconsentito lui stesso; cambiare il nome o le righe lo richiede di nuovo.
 - Un professionista non si elimina mai: lo ritiri e lo ripristini dall'elenco dei ritirati.
+- Un insegnante con una propria attività nell'app può esservi collegato, con il suo consenso: apra l'insegnante e usi **La sua attività** (per il codice, veda [Collegare un cliente fatturato alla sua attività](help:user.money.customers.link)).
 
 <!-- anchor: user.sessions.practitioners.hours -->
 #### Orari ed eccezioni

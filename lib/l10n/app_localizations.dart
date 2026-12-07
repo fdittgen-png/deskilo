@@ -19078,6 +19078,12 @@ abstract class AppLocalizations {
   /// **'Taken back'**
   String get eventOutcomeWithdrawn;
 
+  /// Inbox notice line: another business asks to confirm that one of its teachers or suppliers is this business.
+  ///
+  /// In en, this message translates to:
+  /// **'A business asks to confirm that one of its teachers or suppliers is this business.'**
+  String get eventPartyLinkRequested;
+
   /// #4136 the notice ended: the attempt ended unpaid
   ///
   /// In en, this message translates to:
@@ -19431,6 +19437,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Membership change'**
   String get eventTypeMemberStatusChange;
+
+  /// Name of the inbox notice type: another business asks to link one of its teachers or suppliers to this one.
+  ///
+  /// In en, this message translates to:
+  /// **'Teacher or supplier link request'**
+  String get eventTypePartyLinkRequested;
 
   /// Event type label / filter chip
   ///
@@ -43472,6 +43484,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unpin {title}'**
   String overviewUnpinTile(String title);
+
+  /// A link another business asked; {host} is that business's name, {name} its supplier's name.
+  ///
+  /// In en, this message translates to:
+  /// **'{host} asks to link its supplier {name} to this business'**
+  String partyLinkAskedSupplier(String host, String name);
+
+  /// A link another business asked; {host} is that business's name, {name} its teacher's name.
+  ///
+  /// In en, this message translates to:
+  /// **'{host} asks to link its teacher {name} to this business'**
+  String partyLinkAskedTeacher(String host, String name);
+
+  /// Question before ending a link; {name} is the teacher's or supplier's name.
+  ///
+  /// In en, this message translates to:
+  /// **'End the link of {name} to its business?'**
+  String partyLinkEndAsk(String name);
+
+  /// Explains, on a supplier's record, how to link the supplier to its own DesKilo business with a link code.
+  ///
+  /// In en, this message translates to:
+  /// **'A supplier that runs its own business on DesKilo: type the link code that business gave you, and its administrator confirms. The link says who the supplier is; it reads nothing and grants nothing.'**
+  String get partyLinkIntroSupplier;
+
+  /// Explains, on a teacher's record, how to link the teacher to their own DesKilo business with a link code.
+  ///
+  /// In en, this message translates to:
+  /// **'A teacher who runs their own business on DesKilo: type the link code that business gave you, and its administrator confirms. The link says who the teacher is; it reads nothing and grants nothing.'**
+  String get partyLinkIntroTeacher;
+
+  /// Heading of the card on a teacher's or supplier's record that links it to the DesKilo business it is.
+  ///
+  /// In en, this message translates to:
+  /// **'Their own business'**
+  String get partyLinkTitle;
+
+  /// Heading of the list of teacher and supplier links other businesses asked of this one.
+  ///
+  /// In en, this message translates to:
+  /// **'Teachers and suppliers'**
+  String get partyLinksAskedTitle;
 
   /// Chip: provider is configured
   ///

@@ -3159,6 +3159,8 @@ Elija **Ver pagos pendientes del proveedor** para consultar sus facturas y los i
 
 Un proveedor que también es uno de sus miembros (un profesor que le vende esterillas, un miembro que repara sus sillas) puede vincularse a ese miembro como la misma persona: en la ficha del proveedor, elija **Vincular a un miembro** y después el miembro; un miembro con el nombre del proveedor aparece primero. La ficha indica entonces **También miembro**, y la página del miembro **También proveedor**. El vínculo no mueve dinero: lo que debe al proveedor y lo que el miembro le debe siguen siendo dos importes separados. Vincular y desvincular requieren los permisos de compras y clientes facturados; si alguien cambió el vínculo mientras tanto, se le avisa y se muestra como está ahora.
 
+Un proveedor o un profesor con su propia empresa en la aplicación también puede vincularse a esa empresa, con su consentimiento: pida a la empresa un código de vínculo (su administrador lo crea en **Espacio de coworking**, **Códigos de vínculo para proveedores**) y, en la ficha del proveedor o en la del profesor, escríbalo en **Su propia empresa** y elija **Solicitar a la empresa**. Un administrador de esa empresa confirma o rechaza en **Vínculos de cliente solicitados a esta empresa**, en **Profesores y proveedores**; una vez confirmado, la ficha indica **Vinculado a** y el nombre de la empresa. El vínculo dice quién es el proveedor o el profesor y no concede nada a ninguna de las partes; cualquiera lo termina con **Terminar el vínculo**. Preguntar requiere el permiso de gestionar compras para un proveedor, y el de gestionar servicios para un profesor.
+
 <!-- anchor: user.money.customers.billing -->
 ### Clientes facturados
 
@@ -4691,6 +4693,7 @@ Lleva quién da sus sesiones, los servicios de cada uno y cuándo trabaja.
 - Solo se pueden elegir servicios ofrecidos como sesión: si no hay ninguno, la ficha lo dice.
 - La página pública muestra a un profesional solo cuando él mismo lo ha aceptado; cambiar el nombre o las líneas lo vuelve a pedir.
 - Un profesional nunca se borra: retírelo y recupérelo desde la lista de retirados.
+- Un profesor con su propia empresa en la aplicación puede vincularse a ella, con su consentimiento: abra el profesor y use **Su propia empresa** (para el código, vea [Vincular un cliente facturado a su empresa](#vincular-un-cliente-facturado-con-su-empresa)).
 
 <!-- anchor: user.sessions.practitioners.hours -->
 #### Horario y excepciones

@@ -416,6 +416,11 @@ public.packages.packages_feature_update
 public.packages.packages_select
 public.packages.packages_write
 public.packages.packages_write_permitted
+public.party_link_decisions.mcp_delegated_deny
+public.party_link_decisions.party_link_decisions_select
+public.party_links.mcp_delegated_deny
+public.party_links.party_links_by_kind
+public.party_links.party_links_select
 public.payment_credentials.mcp_delegated_deny
 public.payment_intents.mcp_delegated_deny
 public.payment_intents.payment_intents_select

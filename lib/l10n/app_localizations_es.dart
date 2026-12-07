@@ -12112,6 +12112,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get eventOutcomeWithdrawn => 'Retirado';
 
   @override
+  String get eventPartyLinkRequested =>
+      'Una empresa pide confirmar que uno de sus profesores o proveedores es esta empresa.';
+
+  @override
   String get eventPaymentAttemptNoticeEnded => 'terminado desde entonces';
 
   @override
@@ -12379,6 +12383,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get eventTypeMemberStatusChange => 'Cambio de membresía';
+
+  @override
+  String get eventTypePartyLinkRequested =>
+      'Solicitud de vínculo de profesor o proveedor';
 
   @override
   String get eventTypePayment => 'Pago';
@@ -27498,6 +27506,35 @@ class AppLocalizationsEs extends AppLocalizations {
   String overviewUnpinTile(String title) {
     return 'Desfijar $title';
   }
+
+  @override
+  String partyLinkAskedSupplier(String host, String name) {
+    return '$host pide vincular a su proveedor $name con esta empresa';
+  }
+
+  @override
+  String partyLinkAskedTeacher(String host, String name) {
+    return '$host pide vincular a su profesor $name con esta empresa';
+  }
+
+  @override
+  String partyLinkEndAsk(String name) {
+    return '¿Terminar el vínculo de $name con su empresa?';
+  }
+
+  @override
+  String get partyLinkIntroSupplier =>
+      'Un proveedor con su propia empresa en DesKilo: escriba el código de vínculo que esa empresa le dio; su administrador confirma. El vínculo dice quién es el proveedor; no lee nada ni concede nada.';
+
+  @override
+  String get partyLinkIntroTeacher =>
+      'Un profesor con su propia empresa en DesKilo: escriba el código de vínculo que esa empresa le dio; su administrador confirma. El vínculo dice quién es el profesor; no lee nada ni concede nada.';
+
+  @override
+  String get partyLinkTitle => 'Su propia empresa';
+
+  @override
+  String get partyLinksAskedTitle => 'Profesores y proveedores';
 
   @override
   String get payConfigConfigured => 'Configurado';

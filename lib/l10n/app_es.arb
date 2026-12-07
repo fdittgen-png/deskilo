@@ -7325,6 +7325,7 @@
   "eventOutcomePending": "A la espera de una decisión",
   "eventOutcomeRejected": "Rechazado",
   "eventOutcomeWithdrawn": "Retirado",
+  "eventPartyLinkRequested": "Una empresa pide confirmar que uno de sus profesores o proveedores es esta empresa.",
   "eventPaymentAttemptNoticeEnded": "terminado desde entonces",
   "eventPaymentAttemptNoticeRead": "comprobado desde entonces",
   "eventPaymentAttemptNoticeSettled": "pagado desde entonces",
@@ -7473,6 +7474,7 @@
   "@eventTypeMemberStatusChange": {
     "description": "#982 validation domains: eventTypeMemberStatusChange"
   },
+  "eventTypePartyLinkRequested": "Solicitud de vínculo de profesor o proveedor",
   "eventTypePayment": "Pago",
   "eventTypePaymentAttemptUnreadable": "Pago no comprobado",
   "eventTypePaymentInstructionsChange": "Cambio de la cuenta bancaria",
@@ -15805,6 +15807,13 @@
       }
     }
   },
+  "partyLinkAskedSupplier": "{host} pide vincular a su proveedor {name} con esta empresa",
+  "partyLinkAskedTeacher": "{host} pide vincular a su profesor {name} con esta empresa",
+  "partyLinkEndAsk": "¿Terminar el vínculo de {name} con su empresa?",
+  "partyLinkIntroSupplier": "Un proveedor con su propia empresa en DesKilo: escriba el código de vínculo que esa empresa le dio; su administrador confirma. El vínculo dice quién es el proveedor; no lee nada ni concede nada.",
+  "partyLinkIntroTeacher": "Un profesor con su propia empresa en DesKilo: escriba el código de vínculo que esa empresa le dio; su administrador confirma. El vínculo dice quién es el profesor; no lee nada ni concede nada.",
+  "partyLinkTitle": "Su propia empresa",
+  "partyLinksAskedTitle": "Profesores y proveedores",
   "payConfigConfigured": "Configurado",
   "payConfigIntro": "Introduzca cada proveedor de pago que quiera ofrecer. Las claves se guardan de forma segura en el servidor y no se vuelven a mostrar.",
   "payConfigNotConfigured": "Sin configurar",

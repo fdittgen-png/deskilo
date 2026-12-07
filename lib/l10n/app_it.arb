@@ -7325,6 +7325,7 @@
   "eventOutcomePending": "In attesa di una decisione",
   "eventOutcomeRejected": "Rifiutato",
   "eventOutcomeWithdrawn": "Ritirato",
+  "eventPartyLinkRequested": "Un'attività chiede di confermare che uno dei suoi insegnanti o fornitori è questa attività.",
   "eventPaymentAttemptNoticeEnded": "concluso nel frattempo",
   "eventPaymentAttemptNoticeRead": "verificato nel frattempo",
   "eventPaymentAttemptNoticeSettled": "pagato nel frattempo",
@@ -7473,6 +7474,7 @@
   "@eventTypeMemberStatusChange": {
     "description": "#982 validation domains: eventTypeMemberStatusChange"
   },
+  "eventTypePartyLinkRequested": "Richiesta di collegamento insegnante o fornitore",
   "eventTypePayment": "Pagamento",
   "eventTypePaymentAttemptUnreadable": "Pagamento non verificato",
   "eventTypePaymentInstructionsChange": "Modifica del conto bancario",
@@ -15805,6 +15807,13 @@
       }
     }
   },
+  "partyLinkAskedSupplier": "{host} chiede di collegare il suo fornitore {name} a questa attività",
+  "partyLinkAskedTeacher": "{host} chiede di collegare il suo insegnante {name} a questa attività",
+  "partyLinkEndAsk": "Terminare il collegamento di {name} con la sua attività?",
+  "partyLinkIntroSupplier": "Un fornitore con una propria attività su DesKilo: inserisca il codice di collegamento che quell'attività Le ha dato; il suo amministratore conferma. Il collegamento dice chi è il fornitore; non legge nulla e non concede nulla.",
+  "partyLinkIntroTeacher": "Un insegnante con una propria attività su DesKilo: inserisca il codice di collegamento che quell'attività Le ha dato; il suo amministratore conferma. Il collegamento dice chi è l'insegnante; non legge nulla e non concede nulla.",
+  "partyLinkTitle": "La sua attività",
+  "partyLinksAskedTitle": "Insegnanti e fornitori",
   "payConfigConfigured": "Configurato",
   "payConfigIntro": "Inserisca ogni fornitore di pagamento da offrire. Le chiavi sono salvate in sicurezza sul server e non vengono più mostrate.",
   "payConfigNotConfigured": "Non configurato",

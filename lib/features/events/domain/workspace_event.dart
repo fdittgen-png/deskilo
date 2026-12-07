@@ -153,6 +153,9 @@ enum EventType {
   /// command did, for those who manage purchases. Nobody decides it.
   supplierPartyLink('supplier_party_link'),
 
+  /// #4690 step 3 -- another business asks to link one of its teachers or suppliers to this one (1108).
+  partyLinkRequested('party_link_requested'),
+
   /// #4690 — a member who left or was erased held roles that stay without them (a teacher, a supplier): told once to
   /// those who manage the members. Nobody decides it.
   memberRolesLeft('member_roles_left'),

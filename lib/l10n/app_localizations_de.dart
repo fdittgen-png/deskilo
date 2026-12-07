@@ -12148,6 +12148,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get eventOutcomeWithdrawn => 'Zurückgenommen';
 
   @override
+  String get eventPartyLinkRequested =>
+      'Ein Unternehmen bittet zu bestätigen, dass eine seiner Lehrkräfte oder einer seiner Lieferanten dieses Unternehmen ist.';
+
+  @override
   String get eventPaymentAttemptNoticeEnded => 'inzwischen beendet';
 
   @override
@@ -12419,6 +12423,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get eventTypeMemberStatusChange => 'Mitgliedschaftsänderung';
+
+  @override
+  String get eventTypePartyLinkRequested =>
+      'Verknüpfungsanfrage Lehrkraft oder Lieferant';
 
   @override
   String get eventTypePayment => 'Zahlung';
@@ -27579,6 +27587,35 @@ class AppLocalizationsDe extends AppLocalizations {
   String overviewUnpinTile(String title) {
     return '$title lösen';
   }
+
+  @override
+  String partyLinkAskedSupplier(String host, String name) {
+    return '$host möchte den Lieferanten $name mit diesem Unternehmen verknüpfen';
+  }
+
+  @override
+  String partyLinkAskedTeacher(String host, String name) {
+    return '$host möchte die Lehrkraft $name mit diesem Unternehmen verknüpfen';
+  }
+
+  @override
+  String partyLinkEndAsk(String name) {
+    return 'Verknüpfung von $name mit dem Unternehmen beenden?';
+  }
+
+  @override
+  String get partyLinkIntroSupplier =>
+      'Ein Lieferant mit eigenem Unternehmen auf DesKilo: Geben Sie den Verknüpfungscode ein, den dieses Unternehmen Ihnen gegeben hat; dessen Administrator bestätigt. Die Verknüpfung sagt, wer der Lieferant ist; sie liest nichts und gewährt nichts.';
+
+  @override
+  String get partyLinkIntroTeacher =>
+      'Eine Lehrkraft mit eigenem Unternehmen auf DesKilo: Geben Sie den Verknüpfungscode ein, den dieses Unternehmen Ihnen gegeben hat; dessen Administrator bestätigt. Die Verknüpfung sagt, wer die Lehrkraft ist; sie liest nichts und gewährt nichts.';
+
+  @override
+  String get partyLinkTitle => 'Eigenes Unternehmen';
+
+  @override
+  String get partyLinksAskedTitle => 'Lehrkräfte und Lieferanten';
 
   @override
   String get payConfigConfigured => 'Eingerichtet';

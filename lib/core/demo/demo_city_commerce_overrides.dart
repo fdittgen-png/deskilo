@@ -41,6 +41,7 @@ import 'demo_space_pick.dart';
 import 'demo_space_rentals.dart';
 import 'demo_space_routing.dart' show kDemoInstallationId;
 import 'seed/demo_freelancer_seed.dart' show demoBillingPartyLinks;
+import 'seed/demo_party_link_seed.dart' show demoPartyLinks;
 import 'seed/demo_purchase_seed.dart';
 
 DemoCapacityKpiRepository demoCapacityKpi(Ref ref, DemoFixture fixture) {
@@ -98,6 +99,8 @@ List<Override> demoCityCommerceOverrides(DemoFixture fixture) {
     billingPartyLinkRepositoryProvider.overrideWith(
       (ref) => demoBillingPartyLinks(fixture),
     ),
+    // #4690 -- the teachers' and suppliers' links, the same way: one set.
+    partyLinkRepositoryProvider.overrideWith((ref) => demoPartyLinks(fixture, buying.home.suppliers)),
     // #4166 — each space reads its own customer quotes.
     customerQuoteRepositoryProvider.overrideWith((ref) {
       // #4291 — the Demo's quotes are as long-lived as its settings say.
