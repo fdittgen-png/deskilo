@@ -51967,6 +51967,10 @@
   "@spaceRatingClear": {
     "description": "Shown as the text in space row controls (me), and 1 other place."
   },
+  "spaceRentalBadPlace": "Pick one office or level of this business, and an end after the start.",
+  "@spaceRentalBadPlace": {
+    "description": "#4690 renting out a space"
+  },
   "spaceRentalCustomerGone": "This customer is archived or no longer a billing customer.",
   "@spaceRentalCustomerGone": {
     "description": "#4690 renting out a space"
@@ -51996,9 +52000,22 @@
   "@spaceRentalNoFee": {
     "description": "#4690 renting out a space"
   },
+  "spaceRentalOff": "Renting out spaces is switched off in this business.",
+  "@spaceRentalOff": {
+    "description": "#4690 renting out a space"
+  },
   "spaceRentalPerHalfDay": "Per half day",
   "@spaceRentalPerHalfDay": {
     "description": "#4690 renting out a space"
+  },
+  "spaceRentalPrices": "Charged at the lowest total of these prices for the time chosen: {prices}",
+  "@spaceRentalPrices": {
+    "description": "#4690 renting out a space",
+    "placeholders": {
+      "prices": {
+        "type": "String"
+      }
+    }
   },
   "spaceRentalPricesHint": "Charged at the lowest total of these prices for the time chosen.",
   "@spaceRentalPricesHint": {

@@ -12,5 +12,8 @@
   "spaceRentalNoFee": "Questo spazio non ha una tariffa d’affitto per questa durata. Fissi prima le sue tariffe.",
   "spaceRentalCustomerGone": "Questo cliente è archiviato o non è più un cliente di fatturazione.",
   "spaceRentalPricesHint": "Addebitato al totale più basso di queste tariffe per il tempo scelto.",
-  "spaceRentalTaken": "Questo spazio è già prenotato per parte di questo tempo."
+  "spaceRentalTaken": "Questo spazio è già prenotato per parte di questo tempo.",
+  "spaceRentalPrices": "Addebitato al totale più basso di queste tariffe per il tempo scelto: {prices}",
+  "spaceRentalOff": "L’affitto di spazi è disattivato in questa attività.",
+  "spaceRentalBadPlace": "Scelga un ufficio o un piano di questa attività e una fine dopo l’inizio."
 }

@@ -4,6 +4,8 @@
 // for the time (hours rounded up, half days of four hours capped at two a day, days touched), as the server reckons it
 // for a business without a booking granularity of its own. A booking for the rental is made through [book] when the
 // Demo wires one, so the place reads as taken.
+import 'dart:async';
+
 import '../../../features/money/domain/space_rental.dart';
 
 class FakeSpaceRentalRepository implements SpaceRentalRepository {
@@ -76,7 +78,33 @@ class FakeSpaceRentalRepository implements SpaceRentalRepository {
           endsAt: endsAt,
         ) ??
         'rental-$requestId';
-    rentals.add((requestId: requestId, customerId: customerId, placeId: place, startsAt: startsAt, amountCents: amount));
+    rentals.add(
+      (requestId: requestId, customerId: customerId, placeId: place, startsAt: startsAt, amountCents: amount),
+    );
     return (reservationId: id, amountCents: amount);
+  }
+
+  /// The Demo's Studio [officeId] of [workspaceId]: priced by the hour, half day and day, and rented next Saturday
+  /// from [today] to Atelier Lumi.
+  void seedStudio(String workspaceId, String officeId, DateTime today) {
+    prices.addAll([
+      for (final (unit, cents) in const [
+        (RoomFeeUnit.hour, 3500),
+        (RoomFeeUnit.halfDay, 9000),
+        (RoomFeeUnit.day, 16000),
+      ])
+        (workspaceId: workspaceId, fee: SpaceRentalFee(officeId: officeId, unit: unit, feeCents: cents)),
+    ]);
+    final saturday = DateTime(today.year, today.month, today.day + (DateTime.saturday - today.weekday) % 7);
+    unawaited(
+      rent(workspaceId, (
+        requestId: 'demo-rental-saturday',
+        customerId: 'demo-customer-lumi',
+        officeId: officeId,
+        levelId: null,
+        startsAt: saturday.add(const Duration(hours: 9)),
+        endsAt: saturday.add(const Duration(hours: 17)),
+      )),
+    );
   }
 }

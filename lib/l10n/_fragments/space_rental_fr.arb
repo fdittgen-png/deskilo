@@ -12,5 +12,8 @@
   "spaceRentalNoFee": "Ce lieu n’a pas de tarif de location pour cette durée. Fixez d’abord ses tarifs.",
   "spaceRentalCustomerGone": "Ce client est archivé ou n’est plus un client facturé.",
   "spaceRentalPricesHint": "Facturé au total le plus bas de ces tarifs pour la durée choisie.",
-  "spaceRentalTaken": "Ce lieu est déjà réservé pendant une partie de ce temps."
+  "spaceRentalTaken": "Ce lieu est déjà réservé pendant une partie de ce temps.",
+  "spaceRentalPrices": "Facturé au total le plus bas de ces tarifs pour la durée choisie : {prices}",
+  "spaceRentalOff": "La location d’espaces est désactivée dans cette entreprise.",
+  "spaceRentalBadPlace": "Choisissez un bureau ou un niveau de cette entreprise, et une fin après le début."
 }

@@ -64,5 +64,22 @@
   "spaceRentalTaken": "This place is already booked during part of this time.",
   "@spaceRentalTaken": {
     "description": "#4690 renting out a space"
+  },
+  "spaceRentalPrices": "Charged at the lowest total of these prices for the time chosen: {prices}",
+  "@spaceRentalPrices": {
+    "description": "#4690 renting out a space",
+    "placeholders": {
+      "prices": {
+        "type": "String"
+      }
+    }
+  },
+  "spaceRentalOff": "Renting out spaces is switched off in this business.",
+  "@spaceRentalOff": {
+    "description": "#4690 renting out a space"
+  },
+  "spaceRentalBadPlace": "Pick one office or level of this business, and an end after the start.",
+  "@spaceRentalBadPlace": {
+    "description": "#4690 renting out a space"
   }
 }

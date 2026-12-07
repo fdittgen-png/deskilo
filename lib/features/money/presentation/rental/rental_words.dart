@@ -12,6 +12,8 @@ import '../../../../l10n/app_localizations.dart';
 String rentalRefusalText(AppLocalizations l10n, Refusal refusal) => switch (refusal.code) {
   DkCode.dkk38 => l10n.spaceRentalNoFee,
   DkCode.dkk39 => l10n.spaceRentalCustomerGone,
+  DkCode.dkk40 => l10n.spaceRentalOff,
+  DkCode.dkk41 => l10n.spaceRentalBadPlace,
   DkCode.dkk37 => l10n.bookingPlaceHoldsClass,
   PgCode.exclusionViolation => l10n.spaceRentalTaken,
   _ => knownRefusalText(l10n, refusal) ?? l10n.bookChartRefused,

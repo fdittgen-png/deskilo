@@ -13,14 +13,14 @@ declare
 begin
   -- who may, before the request is looked up
   if auth.uid() is null or not public.has_permission(p_workspace_id, 'manageBilling') then
-    raise exception 'only someone who manages billing rents a place out' using errcode = '42501';
+    raise exception 'only someone who manages billing rents a place out' using errcode = 'DKN01';
   end if;
   if not public.feature_effective(p_workspace_id, 'spaceRental')
      or not public.feature_effective(p_workspace_id, 'billingCustomers') then
-    raise exception 'renting out spaces is not switched on' using errcode = '42501';
+    raise exception 'renting out spaces is not switched on' using errcode = 'DKK40';
   end if;
   if num_nonnulls(p_office_id, p_level_id) <> 1 or p_ends_at <= p_starts_at then
-    raise exception 'one office or one level, and an end after the start' using errcode = '22023';
+    raise exception 'one office or one level, and an end after the start' using errcode = 'DKK41';
   end if;
   v_done := public.command_request_begin(p_workspace_id, p_request_id, 'space_rental_book',
     md5(jsonb_build_array(p_customer_id, p_office_id, p_level_id, p_starts_at, p_ends_at)::text));
@@ -32,7 +32,7 @@ begin
   end if;
   if not exists (select 1 from public.offices o where o.id = p_office_id and o.workspace_id = p_workspace_id)
      and not exists (select 1 from public.levels l where l.id = p_level_id and l.workspace_id = p_workspace_id) then
-    raise exception 'the place is not of this business' using errcode = '42501';
+    raise exception 'the place is not of this business' using errcode = 'DKK41';
   end if;
   insert into public.reservations (workspace_id, member_id, office_id, level_id, starts_at, ends_at, status, rented)
   values (p_workspace_id, p_customer_id, p_office_id, p_level_id, p_starts_at, p_ends_at, 'reserved', true)

@@ -63797,6 +63797,12 @@ abstract class AppLocalizations {
   /// #4690 renting out a space
   ///
   /// In en, this message translates to:
+  /// **'Pick one office or level of this business, and an end after the start.'**
+  String get spaceRentalBadPlace;
+
+  /// #4690 renting out a space
+  ///
+  /// In en, this message translates to:
   /// **'This customer is archived or no longer a billing customer.'**
   String get spaceRentalCustomerGone;
 
@@ -63833,8 +63839,20 @@ abstract class AppLocalizations {
   /// #4690 renting out a space
   ///
   /// In en, this message translates to:
+  /// **'Renting out spaces is switched off in this business.'**
+  String get spaceRentalOff;
+
+  /// #4690 renting out a space
+  ///
+  /// In en, this message translates to:
   /// **'Per half day'**
   String get spaceRentalPerHalfDay;
+
+  /// #4690 renting out a space
+  ///
+  /// In en, this message translates to:
+  /// **'Charged at the lowest total of these prices for the time chosen: {prices}'**
+  String spaceRentalPrices(String prices);
 
   /// #4690 renting out a space
   ///

@@ -31,7 +31,7 @@ import '../../l10n/app_localizations.dart';
 typedef RentablePlace = ({String id, String name, String levelName, bool isLevel});
 
 /// Every level of the business and its offices, in the plan's order.
-final rentablePlacesProvider = FutureProvider.autoDispose<List<RentablePlace>>((ref) async {
+final _rentablePlacesProvider = FutureProvider.autoDispose<List<RentablePlace>>((ref) async {
   final levels = await ref.watch(levelsProvider.future);
   return [
     for (final level in levels) ...[
@@ -43,7 +43,7 @@ final rentablePlacesProvider = FutureProvider.autoDispose<List<RentablePlace>>((
 });
 
 /// The words for one unit's price.
-String rentalUnitLabel(AppLocalizations l10n, RoomFeeUnit unit) => switch (unit) {
+String _rentalUnitLabel(AppLocalizations l10n, RoomFeeUnit unit) => switch (unit) {
   RoomFeeUnit.hour => l10n.guestPassUnitHour,
   RoomFeeUnit.halfDay => l10n.spaceRentalPerHalfDay,
   RoomFeeUnit.day => l10n.guestPassUnitDay,
@@ -56,12 +56,12 @@ class SpaceRentalScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final workspace = ref.watch(currentWorkspaceProvider).value;
-    final places = ref.watch(rentablePlacesProvider);
+    final places = ref.watch(_rentablePlacesProvider);
     final fees = workspace == null ? null : ref.watch(spaceRentalFeesProvider(workspace.id));
     final money = appFormatOf(context).moneyIn(workspace?.currencyCode);
     String pricesOf(String placeId, List<SpaceRentalFee> all) => [
       for (final f in all)
-        if (f.of(placeId)) '${rentalUnitLabel(l10n, f.unit)} ${money.formatMinor(f.feeCents)}',
+        if (f.of(placeId)) '${_rentalUnitLabel(l10n, f.unit)} ${money.formatMinor(f.feeCents)}',
     ].join(' · ');
     return Scaffold(
       appBar: AppBar(leading: PageBackButton.fallback(context), title: PageTitle(l10n.spaceRentalFeesTitle)),
@@ -69,7 +69,7 @@ class SpaceRentalScreen extends ConsumerWidget {
         padding: AppSpacing.gutterAll,
         child: AsyncReadBody<List<RentablePlace>>(
           value: places,
-          onRetry: () => ref.invalidate(rentablePlacesProvider),
+          onRetry: () => ref.invalidate(_rentablePlacesProvider),
           retryKey: const ValueKey('space-rental-retry'),
           data: (rows) => AsyncReadBody<List<SpaceRentalFee>>(
             value: fees ?? const AsyncValue.data([]),
@@ -206,7 +206,7 @@ class _SpaceRentalFeesTaskState extends ConsumerState<SpaceRentalFeesTask> {
             key: ValueKey('space-rental-fee-${unit.wire}'),
             controller: _fields[unit.wire],
             fieldKey: unit.wire,
-            label: rentalUnitLabel(l10n, unit),
+            label: _rentalUnitLabel(l10n, unit),
             currency: _currency,
             allowNegative: false,
           ),

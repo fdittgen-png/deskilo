@@ -12,5 +12,8 @@
   "spaceRentalNoFee": "Dieser Raum hat keinen Mietpreis für diese Dauer. Legen Sie zuerst seine Mietpreise fest.",
   "spaceRentalCustomerGone": "Dieser Kunde ist archiviert oder kein Rechnungskunde mehr.",
   "spaceRentalPricesHint": "Berechnet zur niedrigsten Summe dieser Preise für die gewählte Zeit.",
-  "spaceRentalTaken": "Dieser Raum ist in einem Teil dieser Zeit schon gebucht."
+  "spaceRentalTaken": "Dieser Raum ist in einem Teil dieser Zeit schon gebucht.",
+  "spaceRentalPrices": "Berechnet zur niedrigsten Summe dieser Preise für die gewählte Zeit: {prices}",
+  "spaceRentalOff": "Die Vermietung von Räumen ist in diesem Unternehmen ausgeschaltet.",
+  "spaceRentalBadPlace": "Wählen Sie ein Büro oder eine Etage dieses Unternehmens und ein Ende nach dem Beginn."
 }

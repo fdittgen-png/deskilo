@@ -400,6 +400,31 @@ class FakeReservationRepository with ReadsLeaveNothingOut implements Reservation
       <({String subjectMemberId, String? seatId, String? levelId,
         DateTime startsAt})>[];
 
+  /// #4690 -- a place rented out: a booking of the office or level for the billing customer [customerId].
+  Future<String> createRental({
+    required String workspaceId,
+    required String customerId,
+    String? officeId,
+    String? levelId,
+    required DateTime startsAt,
+    required DateTime endsAt,
+  }) async {
+    final id = 'res-${_nextId++}';
+    reservations.add(
+      Reservation(
+        id: id,
+        workspaceId: workspaceId,
+        officeId: officeId,
+        levelId: levelId,
+        memberId: customerId,
+        startsAt: startsAt,
+        endsAt: endsAt,
+        status: ReservationStatus.reserved,
+      ),
+    );
+    return id;
+  }
+
   @override
   Future<String> createFor({
     required String workspaceId,

@@ -10,14 +10,14 @@ declare
   v_fee jsonb;
 begin
   if auth.uid() is null or not public.has_permission(p_workspace_id, 'manageBilling') then
-    raise exception 'only someone who manages billing prices a rental' using errcode = '42501';
+    raise exception 'only someone who manages billing prices a rental' using errcode = 'DKN01';
   end if;
   if num_nonnulls(p_office_id, p_level_id) <> 1 then
-    raise exception 'one office or one level' using errcode = '22023';
+    raise exception 'one office or one level' using errcode = 'DKK41';
   end if;
   if not exists (select 1 from public.offices o where o.id = p_office_id and o.workspace_id = p_workspace_id)
      and not exists (select 1 from public.levels l where l.id = p_level_id and l.workspace_id = p_workspace_id) then
-    raise exception 'the place is not of this business' using errcode = '42501';
+    raise exception 'the place is not of this business' using errcode = 'DKK41';
   end if;
   delete from public.space_rental_fees f
    where f.workspace_id = p_workspace_id

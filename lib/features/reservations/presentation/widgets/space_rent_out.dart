@@ -24,9 +24,6 @@ import '../../../money/domain/space_rental.dart';
 import '../../../money/presentation/rental/rental_words.dart';
 import '../../../money/providers/billing_customer_providers.dart';
 import '../../../money/providers/space_rental_providers.dart';
-import '../../../workspace/domain/workspace_feature.dart';
-import '../../../workspace/domain/workspace_permission.dart';
-import '../../../workspace/providers/workspace_providers.dart';
 import 'booking_range_text.dart';
 import 'booking_sheet.dart';
 
@@ -38,6 +35,8 @@ class SpaceRentOutButton extends ConsumerWidget {
     this.levelId,
     required this.title,
     required this.initial,
+    required this.business,
+    required this.offered,
   });
 
   final String? officeId;
@@ -45,13 +44,15 @@ class SpaceRentOutButton extends ConsumerWidget {
   final String title;
   final ({DateTime start, DateTime end}) initial;
 
+  /// The business the place is in: its id, name, time zone and currency.
+  final ({String id, String name, String timezone, String currency}) business;
+
+  /// Whether renting out is offered here: the rental and the billing customers on, to who manages billing.
+  final bool offered;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final features = ref.watch(enabledFeaturesSyncProvider);
-    final may = ref.watch(myPermissionsProvider).contains(WorkspacePermission.manageBilling);
-    if (!features.contains(WorkspaceFeature.spaceRental) || !features.contains(WorkspaceFeature.billingCustomers) || !may) {
-      return const SizedBox.shrink();
-    }
+    if (!offered) return const SizedBox.shrink();
     return Align(
       alignment: AlignmentDirectional.centerStart,
       child: OutlinedButton.icon(
@@ -64,16 +65,14 @@ class SpaceRentOutButton extends ConsumerWidget {
   }
 
   Future<void> _start(BuildContext context, WidgetRef ref) async {
-    final workspace = ref.read(currentWorkspaceProvider).value;
-    if (workspace == null) return;
     final choice = await showAppSheet<BookingChoice>(
       context: context,
       isScrollControlled: true,
       builder: (context) => BookingSheet(
         seatName: title,
         now: ref.read(clockProvider).now(),
-        timezone: workspace.timezone,
-        resourceContext: [workspace.name],
+        timezone: business.timezone,
+        resourceContext: [business.name],
         start: initial.start,
         initialEnd: initial.end,
         cap: null,
@@ -84,7 +83,8 @@ class SpaceRentOutButton extends ConsumerWidget {
     );
     if (choice == null || !context.mounted) return;
     await RentOutTask(
-      workspaceId: workspace.id,
+      workspaceId: business.id,
+      currency: business.currency,
       officeId: officeId,
       levelId: levelId,
       title: title,
@@ -99,6 +99,7 @@ class RentOutTask extends ConsumerStatefulWidget {
   const RentOutTask({
     super.key,
     required this.workspaceId,
+    required this.currency,
     this.officeId,
     this.levelId,
     required this.title,
@@ -107,6 +108,7 @@ class RentOutTask extends ConsumerStatefulWidget {
   });
 
   final String workspaceId;
+  final String currency;
   final String? officeId;
   final String? levelId;
   final String title;
@@ -138,7 +140,7 @@ class _RentOutTaskState extends ConsumerState<RentOutTask> {
     ));
     switch (outcome) {
       case CommandDone():
-        final name = (ref.read(billingCustomersProvider(widget.workspaceId)).value ?? const <BillingParty>[])
+        final name = (ref.read(billingCustomersProvider(widget.workspaceId)).value ?? const <BillingParty>[]) // empty-ok: words the snack only
             .where((c) => c.subjectId == customer)
             .map((c) => c.displayName)
             .firstOrNull;
@@ -156,14 +158,13 @@ class _RentOutTaskState extends ConsumerState<RentOutTask> {
     final l10n = context.l10n;
     final format = appFormatOf(context);
     final customers = [
-      for (final c in ref.watch(billingCustomersProvider(widget.workspaceId)).value ?? const <BillingParty>[])
+      for (final c in ref.watch(billingCustomersProvider(widget.workspaceId)).value ?? const <BillingParty>[]) // empty-ok: none sent
         if (!c.archived) c,
     ];
-    final currency = ref.watch(currentWorkspaceProvider).value?.currencyCode;
     final place = widget.officeId ?? widget.levelId!;
     final prices = [
-      for (final f in ref.watch(spaceRentalFeesProvider(widget.workspaceId)).value ?? const <SpaceRentalFee>[])
-        if (f.of(place)) format.moneyIn(currency).formatMinor(f.feeCents),
+      for (final f in ref.watch(spaceRentalFeesProvider(widget.workspaceId)).value ?? const <SpaceRentalFee>[]) // empty-ok: the server prices
+        if (f.of(place)) format.moneyIn(widget.currency).formatMinor(f.feeCents),
     ];
     return AppFormSheet(
       title: l10n.spaceRentalTaskTitle(widget.title),
@@ -189,7 +190,7 @@ class _RentOutTaskState extends ConsumerState<RentOutTask> {
           },
         ),
         const FormGap(),
-        Text(prices.isEmpty ? l10n.spaceRentalFeesNone : '${l10n.spaceRentalPricesHint} ${prices.join(' · ')}'),
+        Text(prices.isEmpty ? l10n.spaceRentalFeesNone : l10n.spaceRentalPrices(prices.join(' · '))),
       ],
     );
   }

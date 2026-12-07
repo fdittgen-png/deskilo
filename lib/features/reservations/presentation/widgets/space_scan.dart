@@ -403,6 +403,17 @@ class _SpaceSheetState extends ConsumerState<_SpaceSheet> {
             levelId: widget.kind == SpaceKind.office ? null : level?.id,
             title: title,
             initial: widget.initialWindow ?? _window,
+            business: (
+              id: workspace?.id ?? '',
+              name: workspace?.name ?? '',
+              timezone: workspace?.timezone ?? '',
+              currency: workspace?.currencyCode ?? '',
+            ),
+            offered: workspace != null &&
+                ref.watch(enabledFeaturesSyncProvider)
+                    .containsAll(const [WorkspaceFeature.spaceRental, WorkspaceFeature.billingCustomers]) &&
+                // the billing right, by its name: the sheet reads the rights without their enum
+                ref.watch(myPermissionsProvider).any((p) => p.name == 'manageBilling'),
           ),
         if (space.seats.isNotEmpty) ...[
           const SizedBox(height: AppSpacing.sm),

@@ -89,6 +89,7 @@ void main() {
       tester,
       (context) => RentOutTask(
         workspaceId: 'ws-1',
+        currency: 'EUR',
         officeId: 'o-1',
         title: 'Studio',
         startsAt: DateTime(2026, 12, 12, 8),
@@ -133,14 +134,18 @@ void main() {
     expect(find.text(_en.spaceRentalFeesSaved), findsOneWidget);
   });
 
-  testWidgets('Rent out is offered to who manages billing, with the rental and the billing customers on', (tester) async {
-    final button = SpaceRentOutButton(officeId: 'o-1', title: 'Studio', initial: (start: _start, end: _end));
-    await _pump(tester, (_) async => null, child: button);
+  testWidgets('Rent out is shown only where the sheet offers it', (tester) async {
+    SpaceRentOutButton button({required bool offered}) => SpaceRentOutButton(
+      officeId: 'o-1',
+      title: 'Studio',
+      initial: (start: _start, end: _end),
+      business: (id: 'ws-1', name: 'Atelier', timezone: 'Europe/Paris', currency: 'EUR'),
+      offered: offered,
+    );
+    await _pump(tester, (_) async => null, child: button(offered: true));
     expect(_key('space-rent-out'), findsOneWidget);
-    await _pump(tester, (_) async => null, child: button, rights: const {});
-    expect(_key('space-rent-out'), findsNothing, reason: 'without the billing right');
-    await _pump(tester, (_) async => null, child: button, features: const {WorkspaceFeature.spaceRental});
-    expect(_key('space-rent-out'), findsNothing, reason: 'without the billing customers');
+    await _pump(tester, (_) async => null, child: button(offered: false));
+    expect(_key('space-rent-out'), findsNothing);
   });
 
   test('a rental\'s refusals are said in their own words', () {

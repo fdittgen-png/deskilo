@@ -42,7 +42,7 @@ begin
   execute p_sql into v;
   execute 'reset role';
   return coalesce(v, 'null');
-exception when sqlstate 'DKK38' or sqlstate 'DKK39' or sqlstate '42501' or sqlstate '23P01' or sqlstate 'P0001' then
+exception when sqlstate 'DKK38' or sqlstate 'DKK39' or sqlstate 'DKN01' or sqlstate '42501' or sqlstate '23P01' or sqlstate 'P0001' then
   execute 'reset role';
   return 'ERR ' || sqlstate;
 end $f$;
@@ -55,12 +55,12 @@ create function pg_temp.rent(n int, req int, customer int, office int, starts te
     pg_temp.u(101), pg_temp.u(req), pg_temp.u(customer), pg_temp.u(office), starts, ends));
 $$;
 
-select is(pg_temp.fees(2, 302, '[{"unit":"hour","fee_cents":3000}]'), 'ERR 42501', 'a finance reader does not price a rental');
+select is(pg_temp.fees(2, 302, '[{"unit":"hour","fee_cents":3000}]'), 'ERR DKN01', 'a finance reader does not price a rental');
 select is(pg_temp.fees(1, 302, '[{"unit":"hour","fee_cents":3000},{"unit":"day","fee_cents":15000}]'), '',
           'the owner prices the office by the hour and by the day');
 select is((select count(*)::int from public.space_rental_fees where office_id = pg_temp.u(302)), 2, 'two prices are kept');
 
-select is(pg_temp.rent(2, 401, 204, 302, '2026-12-12 08:00+01', '2026-12-12 18:00+01'), 'ERR 42501',
+select is(pg_temp.rent(2, 401, 204, 302, '2026-12-12 08:00+01', '2026-12-12 18:00+01'), 'ERR DKN01',
           'a finance reader does not rent a place out');
 select is(pg_temp.rent(1, 402, 205, 302, '2026-12-12 08:00+01', '2026-12-12 18:00+01'), 'ERR DKK39',
           'an archived customer is refused');

@@ -12,7 +12,8 @@
 --   set_space_rental_fees_v1    manageBilling: the fees of one office or level, replaced whole
 --   space_rental_book_v1        manageBilling, once per request: the rental of one place for one customer
 -- Refusals: DKK38 the place has no rental price for this length; DKK39 the customer is archived or not a billing
--- customer of the business; 42501 a caller without manageBilling, or the feature (or the billing customers) off;
+-- customer of the business; DKN01 a caller without manageBilling; DKK40 the feature (or the billing customers) off;
+-- DKK41 not one office or level of the business, or an end not after the start;
 -- the place's own booking refusals (taken, DKK37 a class then).
 
 -- ── 1. the feature (spaceRental, under the places, off by default) ──
@@ -36,14 +37,8 @@ select public.ensure_system_columns('space_rental_fees');
 create unique index space_rental_fees_office_unit on public.space_rental_fees (office_id, unit) where office_id is not null;
 create unique index space_rental_fees_level_unit on public.space_rental_fees (level_id, unit) where level_id is not null;
 create index space_rental_fees_workspace on public.space_rental_fees (workspace_id);
-alter table public.space_rental_fees enable row level security;
-revoke all on public.space_rental_fees from public, anon, authenticated;
-grant select on public.space_rental_fees to authenticated;
--- audience: who prices or books rentals, and who reads the finances
-create policy space_rental_fees_select on public.space_rental_fees for select to authenticated
-  using (workspace_id in (select public.workspaces_permitting(array['manageBilling', 'viewFinances'])));
-create policy mcp_delegated_deny on public.space_rental_fees as restrictive for all to authenticated
-  using (not public.mcp_is_delegated()) with check (not public.mcp_is_delegated());
+-- audience: who prices or books rentals, and who reads the finances; written only by its command
+select public.ensure_table_guards('public.space_rental_fees', array['manageBilling', 'viewFinances'], null);
 
 -- ── 3. a booking that is a rental ──
 -- audience: all row readers (a rental is a booking; who it is for is read as any booking's member)
@@ -78,14 +73,14 @@ declare
   v_fee jsonb;
 begin
   if auth.uid() is null or not public.has_permission(p_workspace_id, 'manageBilling') then
-    raise exception 'only someone who manages billing prices a rental' using errcode = '42501';
+    raise exception 'only someone who manages billing prices a rental' using errcode = 'DKN01';
   end if;
   if num_nonnulls(p_office_id, p_level_id) <> 1 then
-    raise exception 'one office or one level' using errcode = '22023';
+    raise exception 'one office or one level' using errcode = 'DKK41';
   end if;
   if not exists (select 1 from public.offices o where o.id = p_office_id and o.workspace_id = p_workspace_id)
      and not exists (select 1 from public.levels l where l.id = p_level_id and l.workspace_id = p_workspace_id) then
-    raise exception 'the place is not of this business' using errcode = '42501';
+    raise exception 'the place is not of this business' using errcode = 'DKK41';
   end if;
   delete from public.space_rental_fees f
    where f.workspace_id = p_workspace_id
@@ -117,14 +112,14 @@ declare
 begin
   -- who may, before the request is looked up
   if auth.uid() is null or not public.has_permission(p_workspace_id, 'manageBilling') then
-    raise exception 'only someone who manages billing rents a place out' using errcode = '42501';
+    raise exception 'only someone who manages billing rents a place out' using errcode = 'DKN01';
   end if;
   if not public.feature_effective(p_workspace_id, 'spaceRental')
      or not public.feature_effective(p_workspace_id, 'billingCustomers') then
-    raise exception 'renting out spaces is not switched on' using errcode = '42501';
+    raise exception 'renting out spaces is not switched on' using errcode = 'DKK40';
   end if;
   if num_nonnulls(p_office_id, p_level_id) <> 1 or p_ends_at <= p_starts_at then
-    raise exception 'one office or one level, and an end after the start' using errcode = '22023';
+    raise exception 'one office or one level, and an end after the start' using errcode = 'DKK41';
   end if;
   v_done := public.command_request_begin(p_workspace_id, p_request_id, 'space_rental_book',
     md5(jsonb_build_array(p_customer_id, p_office_id, p_level_id, p_starts_at, p_ends_at)::text));
@@ -136,7 +131,7 @@ begin
   end if;
   if not exists (select 1 from public.offices o where o.id = p_office_id and o.workspace_id = p_workspace_id)
      and not exists (select 1 from public.levels l where l.id = p_level_id and l.workspace_id = p_workspace_id) then
-    raise exception 'the place is not of this business' using errcode = '42501';
+    raise exception 'the place is not of this business' using errcode = 'DKK41';
   end if;
   insert into public.reservations (workspace_id, member_id, office_id, level_id, starts_at, ends_at, status, rented)
   values (p_workspace_id, p_customer_id, p_office_id, p_level_id, p_starts_at, p_ends_at, 'reserved', true)

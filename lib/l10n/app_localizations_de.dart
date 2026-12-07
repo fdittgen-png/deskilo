@@ -40542,6 +40542,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get spaceRatingClear => 'Keine Bewertung';
 
   @override
+  String get spaceRentalBadPlace =>
+      'Wählen Sie ein Büro oder eine Etage dieses Unternehmens und ein Ende nach dem Beginn.';
+
+  @override
   String get spaceRentalCustomerGone =>
       'Dieser Kunde ist archiviert oder kein Rechnungskunde mehr.';
 
@@ -40565,7 +40569,16 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieser Raum hat keinen Mietpreis für diese Dauer. Legen Sie zuerst seine Mietpreise fest.';
 
   @override
+  String get spaceRentalOff =>
+      'Die Vermietung von Räumen ist in diesem Unternehmen ausgeschaltet.';
+
+  @override
   String get spaceRentalPerHalfDay => 'Pro Halbtag';
+
+  @override
+  String spaceRentalPrices(String prices) {
+    return 'Berechnet zur niedrigsten Summe dieser Preise für die gewählte Zeit: $prices';
+  }
 
   @override
   String get spaceRentalPricesHint =>
