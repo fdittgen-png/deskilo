@@ -28,6 +28,7 @@ import '../domain/report_data_sample.dart';
 import '../domain/report_facts.dart';
 import '../providers/money_providers.dart';
 import '../providers/payment_term_profile_providers.dart';
+import 'document_policies.dart';
 
 AgreementFacts agreementFactsOf(WidgetRef ref) {
   final levels = ref.read(levelsProvider).requireValue;
@@ -132,6 +133,8 @@ Future<WorkspaceFacts> readWorkspaceFacts(
   AppLocalizations l10n,
 ) async {
   final levels = await ref.read(levelsProvider.future);
+  // #4522 -- the profiles every print awaits first: the report states the business's terms in force
+  await readDocumentPolicies(ref);
   return WorkspaceFacts(
     now: ref.read(clockProvider).now(),
     workspace: ref.read(currentWorkspaceProvider).value,
@@ -150,6 +153,8 @@ Future<WorkspaceFacts> readWorkspaceFacts(
     services: await ref.read(servicesProvider.future),
     openDays: await ref.read(openWeekdaysProvider.future),
     hours: WorkHours.current,
+    // no member: the business's default profile, when the business has profiles
+    terms: memberTermsFor(ref, ''),
   );
 }
 

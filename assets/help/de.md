@@ -2984,6 +2984,7 @@ Ein Zahlungsprofil sagt, wann eine Rechnung oder Eingangsrechnung fällig ist: d
 **Gut zu wissen**
 
 - Eine Rechnung ist nach dem Profil ihres Mitglieds fällig, sonst nach dem Standardprofil, sonst nach den Tagen der Mahneinstellungen. Das Datum wird bei der Ausstellung festgelegt: Eine spätere Änderung des Profils verschiebt keine ausgestellte Rechnung.
+- Auch der Druck folgt dem Profil: Rechnung, Entwurf oder Proforma, Abrechnung, Vereinbarung und Zahlungsschreiben eines Mitglieds drucken die Zahlungsklauseln des geltenden Profils (das des Mitglieds, sonst das Standardprofil), der Bericht des Unternehmens die des Standardprofils. Die Rechtsgrundlage von Verzugszinsen und Pauschale wird für das Land des Unternehmens zitiert. Eine Klausel, die das Unternehmen selbst in seinen Rechnungsangaben geschrieben hat, geht weiterhin vor.
 - Eine Eingangsrechnung schlägt ihr Fälligkeitsdatum nach dem Profil ihres Lieferanten vor, sonst nach den Tagen des Lieferanten.
 - Das Standardprofil wird nie stillgelegt: Machen Sie zuerst ein anderes zum Standard. Ein Profil wird nie gelöscht.
 - Die Texte, die das Unternehmen schon als Zahlungsbedingungen druckte, bleiben in einem eingebauten Profil, **Die Bedingungen des Unternehmens**, das dort der Standard ist, wo die Mahneinstellungen ihre Tage angeben.

@@ -3121,6 +3121,7 @@ Un perfil de pago dice cuándo vence una factura o una factura de proveedor: los
 **Conviene saber**
 
 - Una factura vence según el perfil de su miembro, si no según el perfil predeterminado, si no según los días de los ajustes de recordatorio. La fecha se fija al emitirla: cambiar un perfil después no mueve ninguna factura emitida.
+- Lo impreso también sigue el perfil: una factura, un borrador o proforma, el extracto, el acuerdo y la carta de pago de un miembro imprimen las cláusulas de pago del perfil vigente (el del miembro, si no el predeterminado), y el informe de la empresa las del predeterminado. La ley de la penalización por demora y de la indemnización por cobro se cita para el país de la empresa. Una cláusula que la empresa escribió en sus menciones de factura sigue prevaleciendo.
 - Una factura de proveedor propone su vencimiento según el perfil de su proveedor, si no según los días del proveedor.
 - El perfil predeterminado nunca se retira: convierta antes otro en predeterminado. Un perfil nunca se elimina.
 - Los textos que la empresa ya imprimía como condiciones de pago se guardan en un perfil integrado, **Las condiciones de la empresa**, que es el predeterminado donde los ajustes de recordatorio indican sus días.

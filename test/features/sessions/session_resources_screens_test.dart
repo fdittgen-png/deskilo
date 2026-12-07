@@ -102,6 +102,8 @@ void main() {
       sessionRoomPlacesProvider.overrideWith((ref) async => const [
             TillBoardPlace(kind: 'level', id: 'lv-1', label: 'Ground floor'),
             TillBoardPlace(kind: 'office', id: 'of-1', label: 'Ground floor › Salle Lumière'),
+            TillBoardPlace(kind: 'desk', id: 'dk-1', label: 'Ground floor › Salle Lumière › Big table'),
+            TillBoardPlace(kind: 'seat', id: 'st-1', label: 'Ground floor › Salle Lumière › Big table › Seat 1'),
           ]),
     ]);
     await tester.tap(_key('session-room-add'));
@@ -109,6 +111,10 @@ void main() {
     await tester.enterText(_key('session-room-name'), 'Studio Lumière');
     expect(_key('session-room-place-notice'), findsNothing);
     await _tap(tester, _key('session-room-place'));
+    // the owner's rule (1112): a class room is an office, a table or a level, never a seat
+    expect(find.text('Ground floor'), findsWidgets);
+    expect(find.text('Ground floor › Salle Lumière › Big table'), findsWidgets);
+    expect(find.text('Ground floor › Salle Lumière › Big table › Seat 1'), findsNothing);
     await tester.tap(find.text('Ground floor › Salle Lumière').last);
     await _frames(tester);
     expect(_key('session-room-place-notice'), findsOneWidget);
