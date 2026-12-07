@@ -107,6 +107,13 @@ Future<void> _pickIssuer(WidgetTester tester, String label) async {
   await tester.pumpAndSettle();
 }
 
+/// #4645 -- a few bounded frames: a tap's sheet, menu or route has its time, and a test never waits on an endless animation.
+Future<void> _frames(WidgetTester tester) async {
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 300));
+  await tester.pump(const Duration(milliseconds: 300));
+}
+
 void main() {
   // #3913 — a profile whose authority or basis this version cannot read is
   // left out of the list and said under the book, never read as another.
@@ -304,7 +311,7 @@ void main() {
     await _pickIssuer(tester, 'Atelier · 111');
     expect(find.byKey(const ValueKey('book-save-why')), findsNothing);
     await tester.tap(find.byKey(const ValueKey('book-close')));
-    await tester.pumpAndSettle();
+    await _frames(tester);
     expect(find.byKey(const ValueKey('book-save')), findsNothing, reason: 'closed');
     expect(books.saves, isEmpty);
   });
@@ -313,13 +320,13 @@ void main() {
     await _pump(tester);
     await _openBook(tester);
     await tester.tap(find.byKey(const ValueKey('book-fiscal-day')));
-    await tester.pumpAndSettle();
+    await _frames(tester);
     await tester.tap(find.text('31').last);
-    await tester.pumpAndSettle();
+    await _frames(tester);
     await tester.tap(find.byKey(const ValueKey('book-fiscal-month')));
-    await tester.pumpAndSettle();
+    await _frames(tester);
     await tester.tap(find.text('February').last);
-    await tester.pumpAndSettle();
+    await _frames(tester);
     final day = tester.widget<AppDropdownField<int>>(find.byKey(const ValueKey('book-fiscal-day')));
     expect(day.value, 28, reason: 'the 31st becomes the last day February has');
     expect(day.items.map((i) => i.$1).last, 28, reason: 'no 29th, 30th or 31st of February');
@@ -330,16 +337,16 @@ void main() {
     await _openBook(tester);
     await _pickIssuer(tester, 'Atelier · 111');
     await tester.tap(find.byKey(const ValueKey('book-authority-local_book')));
-    await tester.pumpAndSettle();
+    await _frames(tester);
     await tester.enterText(find.byKey(const ValueKey('book-currency')), 'CHF');
-    await tester.pumpAndSettle();
+    await _frames(tester);
     expect(find.byKey(const ValueKey('book-unmapped')), findsOneWidget);
     await tester.ensureVisible(find.byKey(const ValueKey('book-open-chart')));
     await tester.tap(find.byKey(const ValueKey('book-open-chart')));
-    await tester.pumpAndSettle();
+    await _frames(tester);
     expect(find.byKey(const ValueKey('book-chart-tabs')), findsOneWidget, reason: 'the chart of accounts is open');
     await tester.pageBack();
-    await tester.pumpAndSettle();
+    await _frames(tester);
     expect(find.byKey(const ValueKey('book-unmapped')), findsOneWidget, reason: 'back on the book task');
     expect(find.text('CHF'), findsWidgets, reason: 'what was typed is kept');
   });
