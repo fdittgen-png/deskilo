@@ -367,6 +367,10 @@ class _RecordsTableState<T> extends State<RecordsTable<T>> {
         child: Focus(
           key: const ValueKey('records-rows'),
           focusNode: _rowsFocus,
+          // #4689 -- a row stands focused only while the table holds the keys; coming back, the row is brought into view
+          onFocusChange: (on) => setState(() {
+            if (focusedRow() case final r? when on) _rows.bringIn(widget.keyOf(r));
+          }),
           child: Column(
             children: [
               // The header stays while the rows scroll under it.

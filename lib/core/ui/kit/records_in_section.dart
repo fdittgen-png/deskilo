@@ -2,9 +2,7 @@
 //
 // #4689 -- a records table inside a page that scrolls (a sectioned page's card): the table fills what it is given, so
 // it is given the height of its rows, up to [maxRows] of them, and scrolls its rows past that. Cards on a phone are
-// taller than rows at the desk. When the keyboard comes into the table, the page brings the whole table into view: the
-// table scrolls its own rows, never the page around it.
-import 'dart:async';
+// taller than rows at the desk.
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
@@ -26,17 +24,7 @@ class RecordsInSection extends StatelessWidget {
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, box) {
       final perRow = WindowClass.ofWidth(box.maxWidth) == WindowClass.compact ? 96.0 : 50.0;
-      final height = _chrome + perRow * math.max(1, math.min(rows, maxRows));
-      return Builder(
-        builder: (shown) => Focus(
-          canRequestFocus: false,
-          skipTraversal: true,
-          onFocusChange: (inside) {
-            if (inside) unawaited(Scrollable.ensureVisible(shown));
-          },
-          child: SizedBox(height: height, child: table),
-        ),
-      );
+      return SizedBox(height: _chrome + perRow * math.max(1, math.min(rows, maxRows)), child: table);
     },
   );
 }
