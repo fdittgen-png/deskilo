@@ -21421,6 +21421,7 @@
   "sessionRosterCameAt": "Anwesend seit {time}",
   "sessionRosterCheckIn": "Einchecken",
   "sessionRosterCheckedIn": "{person} ist eingecheckt.",
+  "sessionRosterChooseOne": "Wählen Sie einen Termin in der Liste, um zu sehen, wer gebucht hat und wer gekommen ist.",
   "sessionRosterClosedNote": "Die Anwesenheit dieser Sitzung ist abgeschlossen: niemand kann mehr eingecheckt oder markiert werden.",
   "sessionRosterCounts": "{attended, plural, one{{attended} da} other{{attended} da}} · {booked, plural, one{{booked} gebucht} other{{booked} gebucht}} von {capacity, plural, one{{capacity} Platz} other{{capacity} Plätzen}}",
   "sessionRosterDidNotCome": "Nicht erschienen",

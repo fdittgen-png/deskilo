@@ -11402,6 +11402,7 @@ Map<String, _Getter> _part23() => {
   'schemaUpdateOperator': (l) => l.schemaUpdateOperator,
   'sessionHoldingsSubtitle': (l) => l.sessionHoldingsSubtitle,
   'sessionPlannerCancelDate': (l) => l.sessionPlannerCancelDate,
+  'sessionRosterChooseOne': (l) => l.sessionRosterChooseOne,
   'sessionTimetableEmpty': (l) => l.sessionTimetableEmpty,
   'settingEdit': (l) => l.settingEdit,
   'settingHintCounterTerminalOperatorMinutes': (l) => l.settingHintCounterTerminalOperatorMinutes,

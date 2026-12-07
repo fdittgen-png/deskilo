@@ -36071,6 +36071,10 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get sessionRosterChooseOne =>
+      'Elija una sesión de la lista para ver quién ha reservado y quién ha venido.';
+
+  @override
   String get sessionRosterClosedNote =>
       'La asistencia de esta sesión está cerrada: ya no se puede registrar ni marcar a nadie.';
 

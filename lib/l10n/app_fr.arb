@@ -21421,6 +21421,7 @@
   "sessionRosterCameAt": "Présent à {time}",
   "sessionRosterCheckIn": "Pointer",
   "sessionRosterCheckedIn": "{person} est pointé(e).",
+  "sessionRosterChooseOne": "Choisissez une séance dans la liste pour voir qui a réservé et qui est venu.",
   "sessionRosterClosedNote": "Les présences de cette séance sont closes : plus personne ne peut être pointé ni marqué.",
   "sessionRosterCounts": "{attended, plural, one{{attended} présent} other{{attended} présents}} · {booked, plural, one{{booked} inscrit} other{{booked} inscrits}} sur {capacity, plural, one{{capacity} place} other{{capacity} places}}",
   "sessionRosterDidNotCome": "N'est pas venu",

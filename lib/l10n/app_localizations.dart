@@ -57069,6 +57069,12 @@ abstract class AppLocalizations {
   /// **'{person} is checked in.'**
   String sessionRosterCheckedIn(String person);
 
+  /// #4691 at the desk, beside the day list before a session is chosen
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a session in the list to see who is booked and who came.'**
+  String get sessionRosterChooseOne;
+
   /// #3635 the roster: the attendance of the session is closed
   ///
   /// In en, this message translates to:
