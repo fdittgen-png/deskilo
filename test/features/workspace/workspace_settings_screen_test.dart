@@ -6,6 +6,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:deskilo/app/app.dart';
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/ui/async_read_body.dart';
 import 'package:deskilo/features/money/domain/invoice_pdf_template.dart';
 import 'package:deskilo/features/workspace/domain/new_member_defaults.dart';
@@ -14,6 +15,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../helpers/demo_money.dart';
 import '../../helpers/fake_floor_plan_repository.dart';
@@ -286,39 +288,50 @@ void main() {
       '#4647 a mistyped IBAN is refused under its field and nothing is saved; '
       'typed right, it is saved', (tester) async {
     final workspace = await pumpWorkspaceSettings(tester);
-    await tester.ensureVisible(
-        find.byKey(const Key('workspaceSettingsPaymentMethods')));
-    await tester
-        .tap(find.byKey(const Key('workspaceSettingsPaymentMethods')));
-    await tester.pumpAndSettle();
+    await _openPaymentMethods(tester);
     final iban = find.byKey(const Key('workspaceSettingsIban'));
     final save = find.byKey(const ValueKey('payment-methods-save'));
 
     await tester.enterText(iban, 'DE89 3704 0044 0532 0130 01');
     await tester.pump();
     await tester.ensureVisible(save);
+    await tester.pump();
     await tester.tap(save);
-    await tester.pumpAndSettle();
+    await _frames(tester);
 
     expect(workspace.lastPaymentInstructions, isNull);
-    expect(
-      find.descendant(
-        of: iban,
-        matching: find.textContaining('check digits of this IBAN'),
-      ),
-      findsOneWidget,
-    );
+    expect(find.descendant(of: iban, matching: find.textContaining('check digits of this IBAN')), findsOneWidget);
 
     await tester.enterText(iban, 'DE89 3704 0044 0532 0130 00');
     await tester.pump();
     expect(find.textContaining('check digits of this IBAN'), findsNothing,
         reason: 'typed again, the field is no longer the refused one');
     await tester.ensureVisible(save);
+    await tester.pump();
     await tester.tap(save);
-    await tester.pumpAndSettle();
+    await _frames(tester);
 
-    expect(workspace.lastPaymentInstructions?.iban,
-        'DE89 3704 0044 0532 0130 00');
+    expect(workspace.lastPaymentInstructions?.iban, 'DE89 3704 0044 0532 0130 00');
+  });
+
+  testWidgets('#4647 an IBAN the server refuses (its country\'s length) shows its problem under the field, '
+      'and nothing says it was saved', (tester) async {
+    final workspace = await pumpWorkspaceSettings(tester);
+    workspace.paymentInstructionsRefusal =
+        const PostgrestException(message: 'not an IBAN of its country', code: DkCode.dkp03, details: '{"field": "iban"}');
+    await _openPaymentMethods(tester);
+    final iban = find.byKey(const Key('workspaceSettingsIban'));
+    await tester.enterText(iban, 'DE89 3704 0044 0532 0130 00');
+    await tester.pump();
+    final save = find.byKey(const ValueKey('payment-methods-save'));
+    await tester.ensureVisible(save);
+    await tester.pump();
+    await tester.tap(save);
+    await _frames(tester);
+
+    expect(find.descendant(of: iban, matching: find.textContaining('This is not an IBAN')), findsOneWidget);
+    expect(find.text('Workspace saved.'), findsNothing);
+    expect(workspace.lastPaymentInstructions, isNull);
   });
 
   testWidgets(
@@ -725,4 +738,19 @@ void main() {
           OveragePolicy.payg);
     });
   });
+}
+
+/// #4647 -- opens the payment methods page from the settings.
+Future<void> _openPaymentMethods(WidgetTester tester) async {
+  final entry = find.byKey(const Key('workspaceSettingsPaymentMethods'));
+  await tester.ensureVisible(entry);
+  await tester.tap(entry);
+  await _frames(tester);
+}
+
+/// Frames enough for a save to answer and its page to draw (a fixed span of fake time, not a wait).
+Future<void> _frames(WidgetTester tester) async {
+  for (var i = 0; i < 6; i++) {
+    await tester.pump(const Duration(milliseconds: 300));
+  }
 }

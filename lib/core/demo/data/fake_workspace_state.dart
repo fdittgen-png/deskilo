@@ -120,6 +120,9 @@ abstract class FakeWorkspaceState {
   /// (#155) The last saved instructions, for assertions.
   PaymentInstructions? lastPaymentInstructions;
 
+  /// #4647 -- what the next payment instructions save throws, as the server refuses a payment detail; null saves.
+  Exception? paymentInstructionsRefusal;
+
   /// (#231) The last saved WhatsApp group link, for assertions.
   String? lastWhatsappGroup;
 

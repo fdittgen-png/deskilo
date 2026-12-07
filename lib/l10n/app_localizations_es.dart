@@ -29429,6 +29429,9 @@ class AppLocalizationsEs extends AppLocalizations {
       'Un propietario transfiere primero el espacio (Miembros y planes → Copropiedad).';
 
   @override
+  String get privacyErasePhraseLabel => 'Palabra de confirmación';
+
+  @override
   String privacyEraseTarget(String space) {
     return 'Esto borra sus datos solo en $space. Sus otros espacios y las demás instalaciones conservan sus propios datos.';
   }

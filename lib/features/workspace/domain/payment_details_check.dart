@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #4647 -- the bank details members are told to pay into, checked before they are saved: an IBAN by its
-// country's length and its check digits, a BIC by its shape, a Swiss QR-IBAN by its institution range, a
+// #4647 -- the bank details members are told to pay into, checked before they are saved: an IBAN by its shape and
+// its check digits (its country's exact length is the server's), a BIC by its shape, a Swiss QR-IBAN by its institution range, a
 // bank code by the country's scheme, a PayPal handle without spaces. Pure: the form shows each problem under
 // its field, and the server holds the same rules.
+import '../../../core/codes/dk_code.dart';
 import '../../../core/country/country_catalog.dart';
 import 'payment_instructions.dart';
 
@@ -29,25 +30,18 @@ enum PaymentDetailProblem {
 }
 
 
-/// The length of an IBAN by its country (ISO 13616 registry), for the countries a business here banks in.
-const _ibanLengths = {
-  'AD': 24, 'AT': 20, 'BE': 16, 'BG': 22, 'CH': 21, 'CY': 28, 'CZ': 24, 'DE': 22, 'DK': 18, 'EE': 20,
-  'ES': 24, 'FI': 18, 'FR': 27, 'GB': 22, 'GR': 27, 'HR': 21, 'HU': 28, 'IE': 22, 'IS': 26, 'IT': 27,
-  'LI': 21, 'LT': 20, 'LU': 20, 'LV': 21, 'MC': 27, 'MT': 31, 'NL': 18, 'NO': 15, 'PL': 28, 'PT': 25,
-  'RO': 24, 'SE': 24, 'SI': 19, 'SK': 24, 'SM': 27,
-};
-
 final _ibanForm = RegExp(r'^[A-Z]{2}[0-9]{2}[A-Z0-9]{11,30}$');
 final _bicForm = RegExp(r'^[A-Z]{4}[A-Z]{2}[A-Z0-9]{2}([A-Z0-9]{3})?$');
 
 String _compact(String raw) => raw.replaceAll(RegExp(r'[\s-]'), '').toUpperCase();
 
 /// The problem of [raw] as an IBAN, or null when it is one (or empty).
-PaymentDetailProblem? ibanProblem(String raw) {
+PaymentDetailProblem? _ibanProblem(String raw) {
   final iban = _compact(raw);
   if (iban.isEmpty) return null;
-  final length = _ibanLengths[iban.length >= 2 ? iban.substring(0, 2) : ''];
-  if (!_ibanForm.hasMatch(iban) || (length != null && iban.length != length)) {
+  // The exact length of each country's IBAN is the server's to say (DKP03): the shape and the check digits catch a
+  // typo here.
+  if (!_ibanForm.hasMatch(iban)) {
     return PaymentDetailProblem.ibanShape;
   }
   return _mod97(iban.substring(4) + iban.substring(0, 4)) == 1 ? null : PaymentDetailProblem.ibanCheckDigits;
@@ -64,25 +58,25 @@ int _mod97(String s) {
 }
 
 /// The problem of [raw] as a QR-IBAN, or null when it is one (or empty).
-PaymentDetailProblem? qrIbanProblem(String raw) {
-  final problem = ibanProblem(raw);
+PaymentDetailProblem? _qrIbanProblem(String raw) {
+  final problem = _ibanProblem(raw);
   if (problem != null) return problem;
   final iban = _compact(raw);
   if (iban.isEmpty) return null;
+  // The QR-IBAN's country is the server's to say (DKP06): its institution range is checked here.
   final institution = int.parse(iban.substring(4, 9).replaceAll(RegExp('[^0-9]'), '0'));
-  final swiss = iban.startsWith('CH') || iban.startsWith('LI');
-  return swiss && institution >= 30000 && institution <= 31999 ? null : PaymentDetailProblem.qrIbanRange;
+  return institution >= 30000 && institution <= 31999 ? null : PaymentDetailProblem.qrIbanRange;
 }
 
 /// The problem of [raw] as a BIC, or null when it is one (or empty).
-PaymentDetailProblem? bicProblem(String raw) {
+PaymentDetailProblem? _bicProblem(String raw) {
   final bic = _compact(raw);
   return bic.isEmpty || _bicForm.hasMatch(bic) ? null : PaymentDetailProblem.bicShape;
 }
 
 /// The problem of [raw] as the bank code of [scheme], or null when it is one (or empty). An IBAN country's
 /// bank code is part of its IBAN, so it is not checked on its own.
-PaymentDetailProblem? bankCodeProblem(String raw, BankingScheme scheme) {
+PaymentDetailProblem? _bankCodeProblem(String raw, BankingScheme scheme) {
   final code = _compact(raw);
   if (code.isEmpty) return null;
   final ok = switch (scheme) {
@@ -106,9 +100,32 @@ bool _abaChecksum(String digits) {
 
 /// Every problem of [instructions] for a business banking by [scheme], by field name; empty when all is right.
 Map<String, PaymentDetailProblem> paymentDetailProblems(PaymentInstructions instructions, BankingScheme scheme) => {
-      'iban': ?ibanProblem(instructions.iban),
-      if (scheme == BankingScheme.ch) 'qrIban': ?qrIbanProblem(instructions.qrIban),
-      'bic': ?bicProblem(instructions.bic),
-      'bankCode': ?bankCodeProblem(instructions.bankCode, scheme),
+      'iban': ?_ibanProblem(instructions.iban),
+      if (scheme == BankingScheme.ch) 'qrIban': ?_qrIbanProblem(instructions.qrIban),
+      'bic': ?_bicProblem(instructions.bic),
+      'bankCode': ?_bankCodeProblem(instructions.bankCode, scheme),
       if (instructions.paypalMe.trim().contains(RegExp(r'\s'))) 'paypalMe': PaymentDetailProblem.paypalSpace,
     };
+
+/// #4647 -- the field (as [paymentDetailProblems] names it) and the problem of a refusal the server gave by [code] for
+/// its field [serverField] (`iban`, `qr_iban`, `bic`, `bank_code`, `paypal_me`), or null for any other refusal.
+({String field, PaymentDetailProblem problem})? paymentDetailRefusal(String? code, String? serverField) {
+  final problem = switch (code) {
+    DkCode.dkp03 => PaymentDetailProblem.ibanShape,
+    DkCode.dkp04 => PaymentDetailProblem.ibanCheckDigits,
+    DkCode.dkp05 => PaymentDetailProblem.bicShape,
+    DkCode.dkp06 => PaymentDetailProblem.qrIbanRange,
+    DkCode.dkp07 => PaymentDetailProblem.bankCodeShape,
+    DkCode.dkp08 => PaymentDetailProblem.paypalSpace,
+    _ => null,
+  };
+  final field = switch (serverField) {
+    'iban' => 'iban',
+    'qr_iban' => 'qrIban',
+    'bic' => 'bic',
+    'bank_code' => 'bankCode',
+    'paypal_me' => 'paypalMe',
+    _ => null,
+  };
+  return problem == null || field == null ? null : (field: field, problem: problem);
+}

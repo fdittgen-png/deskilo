@@ -211,7 +211,7 @@ select is(pg_temp.got('t.rb'), 'denied:not_a_member', 'another workspace''s mana
 select is(pg_temp.asked(array['00000000-0000-4000-8000-0000003137ec', '00000000-0000-4000-8000-0000003137ef', '00000000-0000-4000-8000-0000003137f0']::uuid[]), 0, 'and none of them is asked to confirm');
 select throws_ok($$select public.mcp_execute_v1(public.installation_id(), '00000000-0000-4000-8000-0000003137c1',
   'set_payment_instructions', '{"iban": "DE89 3704 0044 0532 0130 00"}', '00000000-0000-4000-8000-0000003137f3')$$,
-  'P0001', null, 'nobody signed in is refused');
+  'DKN01', null, 'nobody signed in is refused');
 select is(current_setting('t.c1')::jsonb->>'status', 'acknowledged', 'the delegate confirms it in the app');
 select is(pg_temp.got('t.r13'), 'completed:', 'the same request_id then runs it');
 select is(current_setting('t.r13')::jsonb->'data', '{"changed": true}'::jsonb,

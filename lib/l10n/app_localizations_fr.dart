@@ -29560,6 +29560,9 @@ class AppLocalizationsFr extends AppLocalizations {
       'Un propriétaire transmet d\'abord l\'espace (Membres et forfaits → Copropriété).';
 
   @override
+  String get privacyErasePhraseLabel => 'Mot de confirmation';
+
+  @override
   String privacyEraseTarget(String space) {
     return 'Ceci efface vos données dans $space uniquement. Vos autres espaces et les autres installations gardent leurs propres données.';
   }

@@ -63,9 +63,10 @@ class _PaymentMethodsScreenState
       message: 'payment instructions save failed',
       errorText: l10n.workspaceGenericError,
       action: () async {
-        await ref
-            .read(savePaymentInstructionsProvider)
-            .save(workspaceId, value);
+        // #4647 -- a payment detail the server refuses shows under its field; nothing was saved
+        final draft = _draft;
+        final save = ref.read(savePaymentInstructionsProvider);
+        if (draft != null && !await draft.savedOrShown(() => save.save(workspaceId, value))) return;
         ref.invalidate(myWorkspacesProvider);
         if (!mounted) return;
         setState(() => _stored = value);

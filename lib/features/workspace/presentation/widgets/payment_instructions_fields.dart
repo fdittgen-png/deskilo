@@ -9,6 +9,8 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/country/country_catalog.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/trace/refusal_text.dart';
+import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/field_pair.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -32,7 +34,11 @@ class PaymentInstructionsDraft {
     // #4647 -- a field typed in again is no longer the one that was refused
     for (final (name, controller) in [('iban', iban), ('qrIban', qrIban), ('bic', bic), ('bankCode', bankCode),
         ('paypalMe', paypalMe)]) {
+      // only a change of the text: leaving the field (its selection moves) keeps the problem in view
+      var typed = controller.text;
       controller.addListener(() {
+        if (controller.text == typed) return;
+        typed = controller.text;
         if (problems.value.containsKey(name)) problems.value = {...problems.value}..remove(name);
       });
     }
@@ -45,6 +51,22 @@ class PaymentInstructionsDraft {
   bool accepted(BankingScheme scheme) {
     problems.value = paymentDetailProblems(value, scheme);
     return problems.value.isEmpty;
+  }
+
+  /// #4647 -- runs [save]; when the server refuses a payment detail (DKP03..DKP08) its problem shows under its field
+  /// and false is answered. Any other failure is thrown on, for the caller's guarded action to say.
+  Future<bool> savedOrShown(Future<void> Function() save) async {
+    try {
+      await save();
+      return true;
+    } on Object catch (e, st) {
+      final (:code, :details) = refusalCodeOf(e);
+      final refusal = paymentDetailRefusal(code, _refusedField.firstMatch(details ?? '')?.group(1));
+      TraceLogger.instance.log(TraceLevel.info, 'workspace', 'payment instructions refused: $code', stackTrace: st);
+      if (refusal == null) rethrow;
+      problems.value = {refusal.field: refusal.problem};
+      return false;
+    }
   }
 
   final TextEditingController iban;
@@ -141,7 +163,7 @@ class PaymentInstructionsGroups {
           helper: helper,
           error: switch (problems[name]) {
             null => null,
-            final problem => paymentDetailProblemText(context.l10n, problem),
+            final problem => _problemText(context.l10n, problem),
           },
         ),
       );
@@ -214,6 +236,9 @@ class PaymentInstructionsGroups {
 }
 
 /// The whole form in one column, the groups one after the other: the setup guide's payment step.
+/// The field a payment detail refusal names in its detail (`{"field": "iban"}`).
+final _refusedField = RegExp(r'"field"\s*:\s*"([a-z_]+)"');
+
 class PaymentInstructionsFields extends StatelessWidget {
   const PaymentInstructionsFields({
     super.key,
@@ -245,7 +270,7 @@ class PaymentInstructionsFields extends StatelessWidget {
 }
 
 /// #4647 -- what a person reads under a refused field.
-String paymentDetailProblemText(AppLocalizations l10n, PaymentDetailProblem problem) => switch (problem) {
+String _problemText(AppLocalizations l10n, PaymentDetailProblem problem) => switch (problem) {
       PaymentDetailProblem.ibanShape => l10n.paymentIbanShape,
       PaymentDetailProblem.ibanCheckDigits => l10n.paymentIbanCheckDigits,
       PaymentDetailProblem.bicShape => l10n.paymentBicShape,

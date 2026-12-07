@@ -2244,6 +2244,7 @@ Map<String, _Getter> _part4() => {
   'privacyAdminBasis': (l) => l.privacyAdminBasis,
   'privacyAdminIncidentNote': (l) => l.privacyAdminIncidentNote,
   'privacyAdminOutcomeKind': (l) => l.privacyAdminOutcomeKind,
+  'privacyErasePhraseLabel': (l) => l.privacyErasePhraseLabel,
   'privateValuesTitle': (l) => l.privateValuesTitle,
   'processCoordinationDesc': (l) => l.processCoordinationDesc,
   'processSectionKeptWaiting': (l) => l.processSectionKeptWaiting,

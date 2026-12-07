@@ -2178,7 +2178,7 @@ Sie möchten einen Workspace verlassen und Ihre Daten löschen lassen.
 
 - Es storniert Ihre offenen Buchungen und schwärzt Ihre Nachrichten in diesem Bereich. Ihr Profil wird geleert, wenn dies Ihr letzter Space ist; vergangene Buchungen bleiben als Belegungsnachweis des Bereichs.
 - Buchhaltungsunterlagen bleiben für die gesetzliche Aufbewahrungsfrist erhalten, mit Kennung und nicht mit Namen.
-- Die Zeile erscheint zusammen mit dem Datenexport. Für einen Inhaber ist sie ausgegraut; er muss den Workspace zuvor übergeben, unter Mitinhaberschaft.
+- Die Zeile ist immer da, ob der Datenexport an ist oder nicht. **Löschen** wird erst angeboten, wenn das Bestätigungswort genau eingegeben ist; ein falsches Wort sendet nichts. Bearbeitet Ihr Workspace Datenanfragen selbst, werden Sie gebeten, stattdessen eine Rechteanfrage zu stellen. Für einen Inhaber ist die Zeile ausgegraut; er muss den Workspace zuvor übergeben, unter Mitinhaberschaft.
 
 **Siehe auch:** [Meine Daten exportieren](help:user.privacy.export)
 
@@ -9507,7 +9507,7 @@ Sie bestimmen, wohin das Geld eines Mitglieds fließt und wie viel Arbeit DesKil
 
 **Schritte**
 
-1. Beginnen Sie mit dem kostenlosen Weg: Tragen Sie die [Zahlungsanweisungen](help:user.money.payments.methods) ein, also Ihre IBAN und Bankverbindung sowie, was Sie akzeptieren, PayPal.me, Wero, Lydia oder Wise, dazu einen Hinweis zum Verwendungszweck. Eine vertippte IBAN, BIC, QR-IBAN oder Bankleitzahl wird unter ihrem Feld abgelehnt, mit dem, was nicht stimmt, bevor etwas gespeichert wird (#4647).
+1. Beginnen Sie mit dem kostenlosen Weg: Tragen Sie die [Zahlungsanweisungen](help:user.money.payments.methods) ein, also Ihre IBAN und Bankverbindung sowie, was Sie akzeptieren, PayPal.me, Wero, Lydia oder Wise, dazu einen Hinweis zum Verwendungszweck. Eine vertippte IBAN, BIC, QR-IBAN oder Bankleitzahl wird unter ihrem Feld abgelehnt, mit dem, was nicht stimmt, bevor etwas gespeichert wird.
 2. Mitglieder sehen diese Angaben auf einem unbezahlten Kontoauszug. Wenn eine Zahlung auf Ihrem Konto eingeht, [erfassen](help:user.money.payments.record) Sie oder ein Abrechnungsadministrator sie.
 3. Nur wenn Mitglieder in der App bezahlen sollen, verbinden Sie unter [Online-Zahlungen](help:user.money.payments.provider) einen Anbieter: PayPal, Stripe oder Mollie. Dafür brauchen Sie die Funktion **Online-Zahlungen** und ein eigenes Konto beim Anbieter.
 

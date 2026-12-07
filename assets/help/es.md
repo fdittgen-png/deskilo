@@ -2178,7 +2178,7 @@ Usted quiere dejar un espacio y que se borren sus datos.
 
 - Cancela sus reservas abiertas y deja en blanco sus mensajes en este espacio. Su perfil se borra cuando es su último espacio; las reservas pasadas se conservan como registro de ocupación del espacio.
 - Los registros contables se conservan durante el plazo legal de conservación, por identificador y no por nombre.
-- La fila aparece junto con la exportación de datos. Está atenuada para un propietario, que debe transmitir antes el espacio, en Copropiedad.
+- La fila está siempre, esté o no activada la exportación de datos. **Borrar** solo se ofrece cuando la palabra de confirmación está escrita exactamente; una palabra errónea no envía nada. Si su espacio gestiona él mismo las solicitudes de datos, se le indica que presente una solicitud de derechos. La fila está atenuada para un propietario, que debe transmitir antes el espacio, en Copropiedad.
 
 **Véase también:** [Exportar mis datos](help:user.privacy.export)
 
@@ -9507,7 +9507,7 @@ Usted elige adónde va el dinero de un miembro y cuánto trabajo hace DesKilo po
 
 **Pasos**
 
-1. Empiece por la vía gratuita: rellene las [instrucciones de pago](help:user.money.payments.methods): su IBAN y datos bancarios, y los medios que acepte entre PayPal.me, Wero, Lydia o Wise, más una indicación de referencia. Un IBAN, un BIC, un QR-IBAN o un código bancario mal escrito se rechaza bajo su campo, con lo que está mal, antes de guardar nada (#4647).
+1. Empiece por la vía gratuita: rellene las [instrucciones de pago](help:user.money.payments.methods): su IBAN y datos bancarios, y los medios que acepte entre PayPal.me, Wero, Lydia o Wise, más una indicación de referencia. Un IBAN, un BIC, un QR-IBAN o un código bancario mal escrito se rechaza bajo su campo, con lo que está mal, antes de guardar nada.
 2. Los miembros ven estos datos en un extracto sin pagar. Cuando un pago llega a su cuenta, usted o un administrador de facturación [lo registra](help:user.money.payments.record).
 3. Solo si quiere que los miembros paguen dentro de la aplicación, conecte un proveedor en [Pagos en línea](help:user.money.payments.provider): PayPal, Stripe o Mollie. Necesita la función **Pagos en línea** y su propia cuenta en el proveedor.
 

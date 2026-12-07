@@ -74,20 +74,21 @@ class _SetupPaymentMethodsStepState
     // #4647 -- a refused field shows its problem under itself and nothing is saved
     if (!_draft.accepted(CountryCatalog.byCode(widget.workspace.countryCode).scheme)) return;
     _busy.value = true;
+    var saved = false;
+    final save = ref.read(savePaymentInstructionsProvider);
     final ok = await runGuarded(
       context,
       domain: 'workspace',
       message: 'setup payment instructions failed',
       errorText: l10n.setupPaymentsSaveFailed,
-      action: () => ref
-          .read(savePaymentInstructionsProvider)
-          .save(widget.workspace.id, _draft.value),
+      // #4647 -- a payment detail the server refuses shows under its field; nothing was saved
+      action: () async => saved = await _draft.savedOrShown(() => save.save(widget.workspace.id, _draft.value)),
     );
     // The instructions live on the workspace row: read it again either way.
     ref.invalidate(myWorkspacesProvider);
     if (!mounted) return;
     _busy.value = false;
-    if (!ok) return;
+    if (!ok || !saved) return;
     AppSnack.success(context, l10n.workspaceSettingsSaved);
     await _kept.applied();
   }

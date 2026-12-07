@@ -2178,7 +2178,7 @@ Vous voulez quitter un espace et faire effacer vos données.
 
 - Cela annule vos réservations en cours et vide vos messages dans cet espace. Votre profil est effacé si c'est votre dernier espace ; les réservations passées restent comme registre d'occupation de l'espace.
 - Les pièces comptables sont conservées pendant la durée légale de conservation, par identifiant et non par nom.
-- La ligne apparaît avec l'export des données. Elle est grisée pour un propriétaire, qui doit d'abord transmettre l'espace, sous Copropriété.
+- La ligne est toujours là, que l'export des données soit activé ou non. **Effacer** n'est proposé qu'une fois le mot de confirmation tapé exactement ; un mot erroné n'envoie rien. Si votre espace traite lui-même les demandes sur les données, il vous est indiqué de déposer plutôt une demande d'exercice de droits. La ligne est grisée pour un propriétaire, qui doit d'abord transmettre l'espace, sous Copropriété.
 
 **Voir aussi:** [Exporter mes données](help:user.privacy.export)
 
@@ -9507,7 +9507,7 @@ Vous choisissez où va l'argent d'un membre, et quelle part du travail DesKilo f
 
 **Étapes**
 
-1. Commencez par la voie gratuite : renseignez les [instructions de paiement](help:user.money.payments.methods) : votre IBAN et vos coordonnées bancaires, ainsi que PayPal.me, Wero, Lydia ou Wise si vous les acceptez, plus une indication de référence. Un IBAN, un BIC, un QR-IBAN ou un code bancaire mal saisi est refusé sous son champ, avec ce qui ne va pas, avant tout enregistrement (#4647).
+1. Commencez par la voie gratuite : renseignez les [instructions de paiement](help:user.money.payments.methods) : votre IBAN et vos coordonnées bancaires, ainsi que PayPal.me, Wero, Lydia ou Wise si vous les acceptez, plus une indication de référence. Un IBAN, un BIC, un QR-IBAN ou un code bancaire mal saisi est refusé sous son champ, avec ce qui ne va pas, avant tout enregistrement.
 2. Les membres voient ces informations sur un relevé impayé. Quand un paiement arrive sur votre compte, vous ou un·e administrateur·rice facturation [l'enregistrez](help:user.money.payments.record).
 3. Seulement si vous voulez que les membres paient dans l'app, connectez un prestataire dans [Paiements en ligne](help:user.money.payments.provider) : PayPal, Stripe ou Mollie. Cela demande la fonction **Paiements en ligne** et votre propre compte chez le prestataire.
 
