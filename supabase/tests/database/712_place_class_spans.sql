@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- #4690 step 1b (1110): each side sees the other use as occupied, and no more. A member reads the classes that occupy
+-- #4690 step 1b (1109): each side sees the other use as occupied, and no more. A member reads the classes that occupy
 -- a room placed on the floor plan (its place, its span with the buffers, the class's name); someone outside the
 -- business is refused, and so is a window longer than 62 days. Whoever manages the services reads when each placed
 -- room's place is booked, as times only (the answer has no member and no booking in it); a plain member is refused it,

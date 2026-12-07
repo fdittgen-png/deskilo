@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #4690 step 1b -- the classes that occupy placed rooms, read from place_class_spans (1110): one read per window.
+// #4690 step 1b -- the classes that occupy placed rooms, read from place_class_spans (1109): one read per window.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
