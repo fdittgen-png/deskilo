@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../workspace/domain/workspace_feature.dart';
 import '../../../workspace/providers/workspace_providers.dart';
@@ -58,24 +59,14 @@ class VatRateField extends ConsumerWidget {
     // its rate: keep showing the default entry rather than silently
     // re-taxing it here.
     final known = rates.any((rate) => rate.id == value);
-    return DropdownButtonFormField<String>(
+    // #4704 -- the kit's dropdown
+    return AppDropdownField<String>(
       key: dropdownKey,
-      initialValue: known ? value : '',
-      decoration: InputDecoration(
-        labelText: l10n.vatServiceRate,
-      ),
+      label: l10n.vatServiceRate,
+      value: known ? value : '',
       items: [
-        DropdownMenuItem(
-          value: '',
-          child: Text(
-            l10n.vatServiceRateDefault,
-          ),
-        ),
-        for (final rate in rates)
-          DropdownMenuItem(
-            value: rate.id,
-            child: Text(_vatRateOption(appFormatOf(context), rate)),
-          ),
+        ('', l10n.vatServiceRateDefault),
+        for (final rate in rates) (rate.id, _vatRateOption(appFormatOf(context), rate)),
       ],
       onChanged: (picked) => onChanged(picked ?? ''),
     );
@@ -135,41 +126,19 @@ class SupplyClassField extends ConsumerWidget {
         child: Text(l10n.supplyClassUnknown),
       );
     }
-    return DropdownButtonFormField<SupplyClass>(
+    // #4704 -- the kit's dropdown: each class says how it is taxed under its name
+    return AppDropdownField<SupplyClass>(
       key: const ValueKey('supply-class-field'),
-      initialValue: value,
-      isExpanded: true,
-      selectedItemBuilder: (context) => [
-        for (final supply in _offered)
-          Text(_label(l10n, supply), overflow: TextOverflow.ellipsis),
-      ],
-      decoration: InputDecoration(
-        labelText: l10n.supplyClassLabel,
-        helperText: l10n.supplyClassHelper,
-        helperMaxLines: 5,
-      ),
-      items: [
-        for (final supply in _offered)
-          DropdownMenuItem(
-            value: supply,
-            child: Column(
-              key: ValueKey('supply-class-${supply.wire}'),
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(_label(l10n, supply)),
-                Text(
-                  switch (supply) {
-                    SupplyClass.property => l10n.supplyClassPropertyMeaning,
-                    SupplyClass.general => l10n.supplyClassGeneralMeaning,
-                    SupplyClass.unknown => l10n.supplyClassUnknown,
-                  },
-                  style: Theme.of(context).textTheme.bodySmall,
-                ),
-              ],
-            ),
-          ),
-      ],
+      label: l10n.supplyClassLabel,
+      helper: l10n.supplyClassHelper,
+      value: value,
+      items: [for (final supply in _offered) (supply, _label(l10n, supply))],
+      itemKey: (supply) => ValueKey('supply-class-${supply.wire}'),
+      details: (supply) => switch (supply) {
+        SupplyClass.property => l10n.supplyClassPropertyMeaning,
+        SupplyClass.general => l10n.supplyClassGeneralMeaning,
+        SupplyClass.unknown => l10n.supplyClassUnknown,
+      },
       onChanged: (picked) => onChanged(picked ?? value),
     );
   }
