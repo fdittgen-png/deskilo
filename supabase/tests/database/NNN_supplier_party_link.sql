@@ -5,7 +5,7 @@
 -- the teacher's member link is cleared and those who manage members are told; the supplier link goes on erasure only.
 -- Rolled back.
 begin;
-select plan(19);
+select plan(21);
 
 create function pg_temp.u(n int) returns uuid language sql as $$
   select ('00000000-0000-4000-8000-00003855' || lpad(n::text, 4, '0'))::uuid;
@@ -55,6 +55,14 @@ select is((public.supplier_party_link_v1(pg_temp.u(301), pg_temp.u(203)) ->> 'ch
 select pg_temp.back();
 select is((select person_id from public.suppliers where id = pg_temp.u(301)),
   (select person_id from public.members where id = pg_temp.u(203)), 'the supplier is the member''s person');
+select pg_temp.act_as(pg_temp.u(2));
+select is(public.supplier_party_members_v1(pg_temp.u(101)) -> 0 ->> 'member', pg_temp.u(203)::text,
+  'a purchases manager reads which member the supplier is');
+select pg_temp.back();
+select pg_temp.act_as(pg_temp.u(4));
+select throws_ok(format($$select public.supplier_party_members_v1(%L)$$, pg_temp.u(101)), 'DKN01', null,
+  'another business does not read them');
+select pg_temp.back();
 select is((select count(*)::int from public.events where workspace_id = pg_temp.u(101) and type = 'supplier_party_link'),
   1, 'the link leaves one event');
 

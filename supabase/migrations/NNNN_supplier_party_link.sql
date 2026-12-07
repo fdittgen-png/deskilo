@@ -214,6 +214,29 @@ $fn$;
 revoke execute on function public.supplier_party_unlink_v1(uuid, uuid) from public, anon;
 grant execute on function public.supplier_party_unlink_v1(uuid, uuid) to authenticated;
 
+-- Which active member each linked supplier of [p_workspace_id] is, with the link's person (the commands' expected
+-- link): for those who read the suppliers. A person id leaves the server only beside its supplier, never alone.
+create or replace function public.supplier_party_members_v1(p_workspace_id uuid)
+returns jsonb language plpgsql stable security definer set search_path = public as $fn$
+begin
+  if public.mcp_is_delegated() or p_workspace_id not in
+     (select public.workspaces_permitting(array['viewFinances', 'manageBilling', 'managePurchases'])) then
+    raise exception 'the suppliers are not yours to read' using errcode = 'DKN01';
+  end if;
+  return coalesce((
+    select jsonb_agg(jsonb_build_object('supplier', s.id, 'person', s.person_id, 'member', m.id) order by s.id)
+      from public.suppliers s
+      left join lateral (select m.id from public.members m
+                          where m.workspace_id = s.workspace_id and m.status = 'active'
+                            and public.directory_person_canonical(m.person_id)
+                                = public.directory_person_canonical(s.person_id)
+                          order by m.joined_at, m.id limit 1) m on true
+     where s.workspace_id = p_workspace_id and s.person_id is not null), '[]'::jsonb);
+end;
+$fn$;
+revoke execute on function public.supplier_party_members_v1(uuid) from public, anon;
+grant execute on function public.supplier_party_members_v1(uuid) to authenticated;
+
 -- ── leaving and erasure ─────────────────────────────────────────────────
 -- The roles of a member who leaves stay, without their person; those who manage the members are told once.
 create or replace function public.member_roles_released()
