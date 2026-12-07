@@ -765,7 +765,9 @@
   },
   "sessionPlannerOnline": "Online",
   "sessionPlannerRoomBooked": "Room booked",
-  "@sessionPlannerRoomBooked": {"description": "#4690: in the class planner, a span in which the room's place is booked on the floor plan (coworking, rental); who booked is not shown"},
+  "@sessionPlannerRoomBooked": {
+    "description": "#4690: in the class planner, a span in which the room's place is booked on the floor plan (coworking, rental); who booked is not shown"
+  },
   "@sessionPlannerOnline": {
     "description": "#3636 the week planner at the desk"
   },
@@ -1031,6 +1033,28 @@
         "type": "int"
       },
       "dates": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionTimetableDayCount": "{count, plural, =0{No class} one{{count} class} other{{count} classes}}",
+  "sessionTimetableAddShort": "Add",
+  "sessionTimetableAddOn": "Add a class on {day}",
+  "@sessionTimetableDayCount": {
+    "description": "Under a day of the timetable's week board: how many classes that day has; {count} the number.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@sessionTimetableAddShort": {
+    "description": "The short button at the end of a day of the timetable's week board that adds a class on that day."
+  },
+  "@sessionTimetableAddOn": {
+    "description": "What a screen reader says for that button; {day} is the weekday's name.",
+    "placeholders": {
+      "day": {
         "type": "String"
       }
     }

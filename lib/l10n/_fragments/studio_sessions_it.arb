@@ -432,5 +432,8 @@
         "type": "String"
       }
     }
-  }
+  },
+  "sessionTimetableDayCount": "{count, plural, =0{Nessuna lezione} one{{count} lezione} other{{count} lezioni}}",
+  "sessionTimetableAddShort": "Aggiungi",
+  "sessionTimetableAddOn": "Aggiungi una lezione il {day}"
 }

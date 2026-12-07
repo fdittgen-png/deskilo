@@ -57879,6 +57879,18 @@ abstract class AppLocalizations {
   /// **'Add a class to the week'**
   String get sessionTimetableAdd;
 
+  /// What a screen reader says for that button; {day} is the weekday's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a class on {day}'**
+  String sessionTimetableAddOn(String day);
+
+  /// The short button at the end of a day of the timetable's week board that adds a class on that day.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get sessionTimetableAddShort;
+
   /// #3631 the timetable: sessionTimetableCapacity
   ///
   /// In en, this message translates to:
@@ -57926,6 +57938,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'When the clock changes on that day'**
   String get sessionTimetableClockChange;
+
+  /// Under a day of the timetable's week board: how many classes that day has; {count} the number.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No class} one{{count} class} other{{count} classes}}'**
+  String sessionTimetableDayCount(int count);
 
   /// #3631 the timetable: sessionTimetableDuration
   ///

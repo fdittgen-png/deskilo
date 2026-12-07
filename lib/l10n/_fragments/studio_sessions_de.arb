@@ -432,5 +432,8 @@
         "type": "String"
       }
     }
-  }
+  },
+  "sessionTimetableDayCount": "{count, plural, =0{Kein Kurs} one{{count} Kurs} other{{count} Kurse}}",
+  "sessionTimetableAddShort": "Hinzufügen",
+  "sessionTimetableAddOn": "Einen Kurs am {day} hinzufügen"
 }
