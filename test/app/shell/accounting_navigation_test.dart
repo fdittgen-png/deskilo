@@ -37,6 +37,7 @@ const _accountingFeatures = {
 const _movedRoutes = {
   'drawer-accounting': '/money/accounting',
   'drawer-accounting-export': '/invoice-register',
+  'drawer-book-chart': '/money/accounting/chart', // #4645
   'drawer-vat': '/vat',
   'drawer-vat-declarations': '/vat-declarations',
   'drawer-legal-identity': '/legal-identity',
@@ -47,6 +48,7 @@ const _levels = {
   'drawer-accounting': 'finance-operations',
   'drawer-vat-declarations': 'finance-operations',
   'drawer-accounting-export': 'finance-reports',
+  'drawer-book-chart': 'finance-setup',
   'drawer-vat': 'finance-setup',
   'drawer-legal-identity': 'finance-setup',
 };
@@ -133,6 +135,7 @@ void main() {
         entries: {
           'drawer-accounting',
           'drawer-accounting-export',
+          'drawer-book-chart', // #4645 the chart reads with the finances or billing (0338)
           'drawer-vat',
           'drawer-vat-declarations',
         },

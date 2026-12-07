@@ -190,6 +190,13 @@ enum MasterDataKind {
     Icons.account_balance_outlined,
     [WorkspaceFeature.bankImport],
   ),
+  // #4645 -- the accounts each site books to, and which account each entry books to
+  chartOfAccounts(
+    MasterDataGroup.organisation,
+    Routes.bookChart,
+    Icons.account_tree_outlined,
+    [WorkspaceFeature.moneyTab, WorkspaceFeature.accountingBook],
+  ),
   // #3630 -- who gives the sessions
   sessionPractitioners(
     MasterDataGroup.organisation,
@@ -238,6 +245,7 @@ enum MasterDataKind {
     supplierContactRoles => l10n.supplierContactRolesTitle,
     customers => l10n.billingCustomersTitle,
     bankAccounts => l10n.bankAccountsTitle,
+    chartOfAccounts => l10n.bookChartPageTitle,
     expenseCategories => l10n.expenseCategoriesTitle,
     paymentTermProfiles => l10n.paymentTermProfilesTitle,
     serviceCategories => l10n.serviceCategoriesTitle,
@@ -271,6 +279,7 @@ enum MasterDataKind {
     supplierContactRoles => l10n.masterDataSupplierContactRolesDesc,
     customers => l10n.masterDataCustomersDesc,
     bankAccounts => l10n.bankAccountsSubtitle,
+    chartOfAccounts => l10n.masterDataBookChartDesc,
     expenseCategories => l10n.masterDataExpenseCategoriesDesc,
     paymentTermProfiles => l10n.masterDataPaymentTermProfilesDesc,
     serviceCategories => l10n.masterDataServiceCategoriesDesc,

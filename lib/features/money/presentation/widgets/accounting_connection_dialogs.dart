@@ -20,8 +20,8 @@ import '../../domain/accounting_map_choices.dart';
 import '../../domain/book_chart.dart';
 import '../../providers/accounting_connection_providers.dart';
 import '../../providers/accounting_map_choice_providers.dart';
+import '../books/book_chart_words.dart';
 import 'accounting_targets_sheet.dart';
-import 'book_chart_sheet.dart';
 
 /// The mappings of [connection], with the doors to add, change and remove
 /// one for a billing manager.

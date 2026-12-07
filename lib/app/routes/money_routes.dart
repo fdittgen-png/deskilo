@@ -13,7 +13,6 @@ import '../../features/money/domain/accounting_sign_in_return.dart';
 import '../../features/money/domain/invoicing_wizard.dart';
 import '../../features/money/presentation/invoicing/invoice_page.dart';
 import '../../features/money/presentation/invoicing/invoicing_customer_actions.dart';
-import '../../features/money/presentation/screens/accounting_exports_screen.dart';
 import '../../features/money/presentation/screens/accounting_sign_in_return_screen.dart';
 import '../../features/money/presentation/screens/bank_accounts_screen.dart';
 import '../../features/money/presentation/screens/billing_screen.dart';
@@ -58,6 +57,7 @@ import '../../features/workspace/domain/workspace_permission.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
 import '../route_access.dart';
 import '../route_env.dart';
+import 'accounting_book_routes.dart';
 import 'me_adapters.dart';
 import 'till_route.dart' show tillRoutes;
 
@@ -375,17 +375,7 @@ List<RouteBase> _financeRoutes(RouteEnv env) {
       builder: (context, state) => const AccountingHubScreen(),
     ),
     _accountingSignInRoute(env),
-    // #3616 — the files handed to the accountant, as records.
-    GoRoute(
-      path: '/money/accounting/exports',
-      redirect: env.guard(
-        const RouteAccess(
-          features: [WorkspaceFeature.moneyTab, WorkspaceFeature.accountingPeriods],
-          to: '/money',
-        ),
-      ),
-      builder: (context, state) => const AccountingExportsScreen(),
-    ),
+    ...accountingBookRoutes(env), // #3616, #4645
     GoRoute(
       path: '/money/cash',
       redirect: env.cashRedirect,

@@ -9,6 +9,7 @@ import 'dart:io';
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/app/route_classes.dart';
 import 'package:deskilo/app/router.dart';
+import 'package:deskilo/core/demo/data/book_profile_repository.dart';
 import 'package:deskilo/core/demo/data/demo_till.dart';
 import 'package:deskilo/core/demo/data/demo_till_board.dart';
 import 'package:deskilo/core/demo/data/demo_till_drawer.dart';
@@ -34,6 +35,7 @@ import 'package:deskilo/core/ui/kit/records_table_parts.dart';
 import 'package:deskilo/features/money/application/receivables.dart';
 import 'package:deskilo/features/money/application/receivables_answers.dart';
 import 'package:deskilo/features/money/domain/billing_customer.dart';
+import 'package:deskilo/features/money/domain/book_chart.dart';
 import 'package:deskilo/features/money/domain/fee_band.dart';
 import 'package:deskilo/features/money/domain/guest_pass.dart';
 import 'package:deskilo/features/money/domain/purchase.dart';
@@ -44,6 +46,7 @@ import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:deskilo/features/money/domain/usage_record.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/book_period_providers.dart';
+import 'package:deskilo/features/money/providers/book_profile_providers.dart';
 import 'package:deskilo/features/money/providers/counter_book_providers.dart';
 import 'package:deskilo/features/money/providers/guest_pass_providers.dart';
 import 'package:deskilo/features/money/providers/purchase_approval_provider.dart';
@@ -62,6 +65,7 @@ import 'package:deskilo/features/workspace/domain/conversation.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo/features/workspace/domain/member_note.dart';
 import 'package:deskilo/features/workspace/domain/organisation_overview.dart';
+import 'package:deskilo/features/workspace/domain/site.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/report_pages.dart';
 import 'package:deskilo/features/workspace/providers/kpi_providers.dart';
@@ -357,6 +361,9 @@ Future<void> openWalkPage(
       purchaseApprovalReadsProvider.overrideWithValue(
         FakePurchaseApprovalReads(purchases),
       ),
+      // #4645 — a site with its chart, so the chart of accounts has rows.
+      if (path == '/money/accounting/chart')
+        bookProfileRepositoryProvider.overrideWithValue(_chartBooks()),
       ...standardTestOverrides(
         money: money,
         // #4007 — an organisation of two houses in two currencies.
@@ -405,6 +412,10 @@ Future<void> openWalkPage(
                 ),
               )
               ..memberEmails = {'member-2': 'bob@example.test'}
+              ..sites.addAll([
+                if (path == '/money/accounting/chart')
+                  const Site(id: 'site-1', workspaceId: 'ws-1', name: 'Atelier', legalId: '111', countryCode: 'FR', isDefault: true),
+              ])
               ..conversations.addAll([
                 if (talk)
                   Conversation(
@@ -585,6 +596,7 @@ const List<Type> walkTableTypes = [
               RecordsHeader<_PurchaseRow>,
               RecordsHeader<ServiceFulfilment>,
               RecordsHeader<BillingParty>,
+              RecordsHeader<BookAccount>, // #4645
               RecordsHeader<Member>,
               RecordsHeader<FeeBand>,
               RecordsHeader<BookExport>,
@@ -897,4 +909,36 @@ String? wayBackProblem(WidgetTester tester) {
     if (at.dx - barLeft < 96 && at.dy < 160) return null;
   }
   return 'neither the menu nor a way back at the top left';
+}
+
+/// #4645 — three accounts of the walk's site, one booked to by the bank entry kind.
+FakeBookProfileRepository _chartBooks() {
+  BookAccount account(String code, String name, AccountType type) => BookAccount(
+    id: 'acc-$code',
+    workspaceId: 'ws-1',
+    issuerSiteId: 'site-1',
+    code: code,
+    name: name,
+    type: type,
+    isPosting: true,
+    origin: AccountOrigin.suggested,
+    revision: 1,
+  );
+  return FakeBookProfileRepository()
+    ..accounts.addAll([
+      account('411000', 'Clients', AccountType.asset),
+      account('512000', 'Banque', AccountType.asset),
+      account('706000', 'Prestations de services', AccountType.income),
+    ])
+    ..mappings.add(
+      BookMapping(
+        id: 'map-1',
+        workspaceId: 'ws-1',
+        issuerSiteId: 'site-1',
+        role: BookRole.bank,
+        accountId: 'acc-512000',
+        effectiveFrom: DateTime.utc(2026),
+        revision: 1,
+      ),
+    );
 }
