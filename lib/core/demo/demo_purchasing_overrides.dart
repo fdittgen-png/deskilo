@@ -42,8 +42,10 @@ List<Override> demoPurchasingOverrides(
     // #4533 -- the business's VAT filing profiles, kept in memory: one for its own country
     vatFilingProfileRepositoryProvider.overrideWith((ref) => InMemoryVatFilingProfiles.starter(demoOpenSpace(ref).id, ref.watch(currentWorkspaceProvider).value?.countryCode ?? '')),
     supplierContactRepositoryProvider.overrideWith((ref) => InMemorySupplierContacts()),
-    // #4522 -- the business's payment-term profiles, kept in memory
-    paymentTermProfileRepositoryProvider.overrideWith((ref) => InMemoryPaymentTermProfiles.starter(demoOpenSpace(ref).id)),
+    // #4522 -- the business's payment-term profiles, kept in memory; #4051 its default is net 10, as its invoices fall due
+    paymentTermProfileRepositoryProvider.overrideWith(
+      (ref) => InMemoryPaymentTermProfiles.starter(demoOpenSpace(ref).id, netTen: true),
+    ),
     supplierRepositoryProvider.overrideWith(
       (ref) => demoPickSpace(ref, all).suppliers,
     ),
