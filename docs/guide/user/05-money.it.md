@@ -745,6 +745,8 @@ Scelga **Vedi debiti verso il fornitore** per consultare le sue fatture e gli im
 
 Un fornitore che è anche uno dei suoi membri (un insegnante che le vende tappetini, un membro che ripara le sue sedie) può essere collegato a quel membro come la stessa persona: nella scheda del fornitore scelga **Collega a un membro** e poi il membro; un membro con il nome del fornitore compare per primo. La scheda indica allora **Anche membro**, e la pagina del membro **Anche fornitore**. Il collegamento non sposta denaro: ciò che deve al fornitore e ciò che il membro le deve restano due importi separati. Collegare e scollegare richiedono i permessi su acquisti e clienti fatturati; se qualcuno ha cambiato il collegamento nel frattempo, ne è avvisato e lo vede com'è ora.
 
+Un fornitore o un insegnante con una propria attività nell'app può essere collegato anche a quell'attività, con il suo consenso (#4690): chieda all'attività un codice di collegamento (il suo amministratore lo crea in **Spazio di coworking**, **Codici di collegamento per i fornitori**), poi, nella scheda del fornitore o in quella dell'insegnante, lo inserisca in **La sua attività** e scelga **Chiedi all’azienda**. Un amministratore di quell'attività conferma o rifiuta in **Collegamenti cliente richiesti a questa azienda**, in **Insegnanti e fornitori**; una volta confermato, la scheda indica **Collegato a** e il nome dell'attività. Il collegamento dice chi è il fornitore o l'insegnante e non concede nulla a nessuna delle due parti; ciascuna lo termina con **Termina il collegamento**. Chiedere richiede il permesso di gestire gli acquisti per un fornitore, e quello di gestire i servizi per un insegnante.
+
 <!-- anchor: user.money.customers.billing -->
 ### Clienti fatturati
 
