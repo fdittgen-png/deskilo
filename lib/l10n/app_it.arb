@@ -8712,6 +8712,8 @@
   "@featureRoleManagementDesc": {
     "description": "Feature description (#513)"
   },
+  "featureSalesOrdersDesc": "Annoti ciò che un cliente fatturato ordina, per telefono, e-mail o al banco, prima di consegnarlo e fatturarlo: le righe, la data di consegna richiesta e il suo riferimento. Un ordine confermato prende il suo numero e non cambia più; una modifica è una nuova revisione. Nulla viene addebitato prima della fattura. Su richiesta, sotto i clienti fatturati.",
+  "featureSalesOrdersTitle": "Ordini clienti",
   "featureSalesTaxDesc": "Un venditore negli Stati Uniti fattura prezzi al netto e indica a parte la sales tax del codice postale della sede, per giurisdizione; il certificato di esenzione di un cliente toglie una riga dall'imposta. Disattivato: un tale venditore non può fatturare.",
   "@featureSalesTaxDesc": {
     "description": "#2362 sales tax: featureSalesTaxDesc"

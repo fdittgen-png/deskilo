@@ -1,0 +1,4 @@
+{
+  "featureSalesOrdersTitle": "Pedidos de clientes",
+  "featureSalesOrdersDesc": "Anote lo que un cliente facturado pide, por teléfono, por correo o en el mostrador, antes de entregarlo y facturarlo: las líneas, la fecha de entrega que pidió y su propia referencia. Un pedido confirmado toma su número y ya no cambia; un cambio es una nueva revisión. No se cobra nada hasta la factura. A petición, bajo los clientes facturados."
+}

@@ -236,6 +236,8 @@ const workspaceProcesses = <WorkspaceProcess>[
       WorkspaceFeature.billingCustomers,
             // #4166 — before the invoices: the offer that becomes the first one.
             WorkspaceFeature.customerQuotes,
+            // #4623 — between the offer and the invoice: what the customer ordered.
+            WorkspaceFeature.salesOrders,
             // #4178 — after the offer and the invoice: the work that is delivered.
             WorkspaceFeature.serviceFulfilment,
     ]),

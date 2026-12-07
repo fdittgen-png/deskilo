@@ -1,0 +1,4 @@
+{
+  "featureSalesOrdersTitle": "Commandes clients",
+  "featureSalesOrdersDesc": "Notez ce qu’un client facturé commande, par téléphone, par e-mail ou au comptoir, avant de le livrer et de le facturer : les lignes, la date de livraison demandée et sa propre référence. Une commande confirmée prend son numéro et ne change plus ; une modification est une nouvelle révision. Rien n’est facturé avant la facture. Sur demande, sous les clients facturés."
+}

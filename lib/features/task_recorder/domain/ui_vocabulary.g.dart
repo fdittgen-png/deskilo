@@ -11433,6 +11433,8 @@ const Set<String> uiLabelKeys = {
   'featureRoleAssignmentTitle',
   'featureRoleManagement',
   'featureRoleManagementDesc',
+  'featureSalesOrdersDesc',
+  'featureSalesOrdersTitle',
   'featureSalesTaxDesc',
   'featureSalesTaxTitle',
   'featureScheduledExpensesDesc',

@@ -113,7 +113,8 @@ void main() {
     // #4620 — mainActivitiesOrder: which main activity comes first is asked for.
     // #4681 — promotions: a promotional price is asked for.
     // #4690 — spaceRental: renting a space out is asked for.
-    expect(onCount, featureManifest.length - 98);
+    // #4623 — salesOrders: the sales orders are asked for.
+    expect(onCount, featureManifest.length - 99);
   });
 
   testWidgets(
