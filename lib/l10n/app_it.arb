@@ -28934,6 +28934,7 @@
     "description": "Net taxable base column"
   },
   "vatDeclNetAmount": "Imponibile {amount}",
+  "vatDeclOpenVatSettings": "Apri le impostazioni IVA",
   "vatDeclOwnerFiles": "Le dichiarazioni le prepara e le presenta il proprietario; può leggerle ed esportarne i file.",
   "vatDeclPayable": "IVA a debito netta",
   "@vatDeclPayable": {

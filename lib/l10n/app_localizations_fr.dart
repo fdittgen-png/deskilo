@@ -49320,6 +49320,9 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get vatDeclOpenVatSettings => 'Ouvrir les paramètres de TVA';
+
+  @override
   String get vatDeclOwnerFiles =>
       'Les déclarations sont préparées et déposées par le propriétaire ; vous pouvez les lire et en exporter les fichiers.';
 

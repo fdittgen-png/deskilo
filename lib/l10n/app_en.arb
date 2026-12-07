@@ -63270,6 +63270,10 @@
       }
     }
   },
+  "vatDeclOpenVatSettings": "Open VAT settings",
+  "@vatDeclOpenVatSettings": {
+    "description": "#4695 the VAT declarations page of a space that charges no VAT: the way to the regime"
+  },
   "vatDeclOwnerFiles": "Declarations are prepared and filed by the owner; you can read them and export their files.",
   "@vatDeclOwnerFiles": {
     "description": "#4655 VAT declarations: a reader who may not prepare or file is told who does."

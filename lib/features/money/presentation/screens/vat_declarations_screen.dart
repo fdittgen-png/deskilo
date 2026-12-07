@@ -15,6 +15,7 @@ import '../../../../core/help/help_dot.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/calendar_days.dart';
 import '../../../../core/time/clock.dart';
@@ -424,10 +425,15 @@ class _VatDeclarationsScreenState
       body: regime != VatRegime.vatRegistered
           ? Padding(
               padding: AppSpacing.lgAll,
+              // #4695 -- a note, with the way to the setting for the one who sets it (the owner's legal identity)
               child: InlineBanner(
                 key: const ValueKey('vat-decl-regime-gate'),
                 icon: Icons.gavel_outlined,
+                severity: InlineBannerSeverity.info,
                 text: l10n.vatDeclRegimeGate,
+                actionLabel: _files ? l10n.vatDeclOpenVatSettings : null,
+                actionKey: const ValueKey('vat-decl-open-vat-settings'),
+                onAction: _files ? () => context.push(Routes.legalIdentity) : null,
               ),
             )
           : ListView(

@@ -136,7 +136,7 @@ String countrySeedDart(List<SeedRow> rows) {
     for (final r in rows)
       if (r.domain == 'document_paper' && r.validTo == null) r.country: r.value,
   };
-  final countries = [for (final r in rows) if (r.domain == 'country') r]
+  final countries = [for (final r in rows) if (r.domain == 'country' && r.validTo == null) r] // #4648: the versions in force
     ..sort((a, b) {
       final byPosition = (a.value['position']! as int).compareTo(b.value['position']! as int);
       return byPosition != 0 ? byPosition : a.country.compareTo(b.country);

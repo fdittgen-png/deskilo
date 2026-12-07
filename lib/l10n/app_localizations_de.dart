@@ -49266,6 +49266,9 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get vatDeclOpenVatSettings => 'Umsatzsteuer-Einstellungen öffnen';
+
+  @override
   String get vatDeclOwnerFiles =>
       'Erklärungen erstellt und reicht der Eigentümer ein; Sie können sie lesen und ihre Dateien exportieren.';
 

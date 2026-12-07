@@ -77936,6 +77936,12 @@ abstract class AppLocalizations {
   /// **'Net base {amount}'**
   String vatDeclNetAmount(String amount);
 
+  /// #4695 the VAT declarations page of a space that charges no VAT: the way to the regime
+  ///
+  /// In en, this message translates to:
+  /// **'Open VAT settings'**
+  String get vatDeclOpenVatSettings;
+
   /// #4655 VAT declarations: a reader who may not prepare or file is told who does.
   ///
   /// In en, this message translates to:

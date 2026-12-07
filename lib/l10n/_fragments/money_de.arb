@@ -378,5 +378,6 @@
   "paymentQrIbanRange": "Diese IBAN ist keine QR-IBAN: eine QR-IBAN ist schweizerisch oder liechtensteinisch, und ihre Banknummer liegt zwischen 30000 und 31999.",
   "paymentBankCodeShape": "Das ist keine Bankleitzahl des Landes: ein Sort Code hat 6 Ziffern, eine Routing Number 9 mit ihrer Prüfziffer, eine Transit- und Institutsnummer 8.",
   "paymentPaypalSpace": "Ein PayPal-Name enthält keine Leerzeichen.",
-  "vatDeclOwnerFiles": "Erklärungen erstellt und reicht der Eigentümer ein; Sie können sie lesen und ihre Dateien exportieren."
+  "vatDeclOwnerFiles": "Erklärungen erstellt und reicht der Eigentümer ein; Sie können sie lesen und ihre Dateien exportieren.",
+  "vatDeclOpenVatSettings": "Umsatzsteuer-Einstellungen öffnen"
 }

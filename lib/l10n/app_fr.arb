@@ -28934,6 +28934,7 @@
     "description": "Net taxable base column"
   },
   "vatDeclNetAmount": "Base HT {amount}",
+  "vatDeclOpenVatSettings": "Ouvrir les paramètres de TVA",
   "vatDeclOwnerFiles": "Les déclarations sont préparées et déposées par le propriétaire ; vous pouvez les lire et en exporter les fichiers.",
   "vatDeclPayable": "TVA à payer",
   "@vatDeclPayable": {

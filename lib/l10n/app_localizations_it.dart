@@ -49170,6 +49170,9 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get vatDeclOpenVatSettings => 'Apri le impostazioni IVA';
+
+  @override
   String get vatDeclOwnerFiles =>
       'Le dichiarazioni le prepara e le presenta il proprietario; può leggerle ed esportarne i file.';
 

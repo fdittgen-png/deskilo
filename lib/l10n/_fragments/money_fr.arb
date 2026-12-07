@@ -378,5 +378,6 @@
   "paymentQrIbanRange": "Cet IBAN n'est pas un QR-IBAN : un QR-IBAN est suisse ou liechtensteinois, et son numéro de banque est compris entre 30000 et 31999.",
   "paymentBankCodeShape": "Ce n'est pas un code bancaire du pays : un sort code a 6 chiffres, un routing number 9 avec son chiffre de contrôle, un numéro de transit et d'institution 8.",
   "paymentPaypalSpace": "Un identifiant PayPal ne contient pas d'espace.",
-  "vatDeclOwnerFiles": "Les déclarations sont préparées et déposées par le propriétaire ; vous pouvez les lire et en exporter les fichiers."
+  "vatDeclOwnerFiles": "Les déclarations sont préparées et déposées par le propriétaire ; vous pouvez les lire et en exporter les fichiers.",
+  "vatDeclOpenVatSettings": "Ouvrir les paramètres de TVA"
 }

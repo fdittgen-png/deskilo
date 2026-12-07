@@ -28934,6 +28934,7 @@
     "description": "Net taxable base column"
   },
   "vatDeclNetAmount": "Bemessungsgrundlage {amount}",
+  "vatDeclOpenVatSettings": "Umsatzsteuer-Einstellungen öffnen",
   "vatDeclOwnerFiles": "Erklärungen erstellt und reicht der Eigentümer ein; Sie können sie lesen und ihre Dateien exportieren.",
   "vatDeclPayable": "Zahllast",
   "@vatDeclPayable": {

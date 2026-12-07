@@ -48,10 +48,10 @@ List<String> postalPrefixesOf(String text) => [
 const bankingSchemeNames = ['sepa', 'uk', 'us', 'ca', 'ch'];
 
 /// #4648 -- the phone wallets the payment instructions have a field for, which a country may name.
-const walletNames = ['lydia', 'wero'];
+const _walletNames = ['lydia', 'wero'];
 
 /// The wallets typed in [text], separated by commas.
-List<String> walletsOf(String text) => [
+List<String> _walletsOf(String text) => [
   for (final w in text.split(','))
     if (w.trim().isNotEmpty) w.trim().toLowerCase(),
 ];
@@ -61,7 +61,7 @@ List<String> walletsOf(String text) => [
 FieldErrors countryFieldErrors(AppLocalizations l10n, FormControllers fields) => {
   if (!RegExp(r'^[A-Za-z]{3}$').hasMatch(fields.text('currency'))) 'currency': l10n.taxRefRequired,
   if (!TimeZones.isKnown(fields.text('time_zone').trim())) 'time_zone': l10n.taxRefInvalidTimeZone,
-  if (walletsOf(fields.text('wallets')).any((w) => !walletNames.contains(w))) 'wallets': l10n.taxRefInvalidWallets,
+  if (_walletsOf(fields.text('wallets')).any((w) => !_walletNames.contains(w))) 'wallets': l10n.taxRefInvalidWallets,
 };
 
 /// The `country` value the form's fields and choices stand for.
@@ -70,5 +70,5 @@ CountryValue countryValueOf(FormControllers fields, Map<String, String> choice) 
   timeZone: fields.text('time_zone').trim(),
   bankingScheme: choice['banking_scheme']!,
   position: int.tryParse(fields.text('position')) ?? 0,
-  wallets: walletsOf(fields.text('wallets')),
+  wallets: _walletsOf(fields.text('wallets')),
 );
