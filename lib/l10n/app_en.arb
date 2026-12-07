@@ -33032,6 +33032,20 @@
   "@memberRoleOwner": {
     "description": "Role tag on a member row"
   },
+  "memberRoleSupplier": "Also a supplier: {name}",
+  "@memberRoleSupplier": {
+    "description": "#4690 the member record: a role the member also holds",
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "memberRoleTeacher": "Also a teacher: {name}",
+  "@memberRoleTeacher": {
+    "description": "#4690 the member record: a role the member also holds",
+    "placeholders": {
+      "name": {}
+    }
+  },
   "memberRolesAdd": "Add a role",
   "@memberRolesAdd": {
     "description": "#2085 giving roles: memberRolesAdd"

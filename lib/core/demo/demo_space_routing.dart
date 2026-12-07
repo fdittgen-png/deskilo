@@ -16,6 +16,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 
 import '../../app/business_day_wiring.dart';
 import '../../app/finance_hosts_wiring.dart';
+import '../../app/member_roles_wiring.dart';
 import '../../app/private_values_wiring.dart';
 import '../../features/calendar/providers/calendar_providers.dart';
 import '../../features/events/providers/event_providers.dart';
@@ -202,6 +203,8 @@ List<Override> demoSpaceOverrides(DemoFixture fixture) {
     // #2557 C5 — Me › Finances reads the same hosts; the fixture's spaces
     // are the personal home's own, answered by its own read.
     financeHostsFromMe, financeHomeFromMe, demoFinanceCommands(fixture), demoBilledFinanceCommands(fixture),
+    // #4690 — the teacher and the supplier a member also is
+    memberRolesFromFeatures,
     // #4167 — My businesses names the person's production spaces.
     businessWorkspacesFromApp,
     // #4426 — the money screens offer the business's day.

@@ -14864,6 +14864,8 @@
   "memberRoleChangeRequested": "Rollenwechsel zur Freigabe gesendet.",
   "memberRoleMember": "Mitglied",
   "memberRoleOwner": "Inhaber",
+  "memberRoleSupplier": "Auch Lieferant: {name}",
+  "memberRoleTeacher": "Auch Lehrkraft: {name}",
   "memberRolesAdd": "Rolle hinzufügen",
   "@memberRolesAdd": {
     "description": "#2085 giving roles: memberRolesAdd"

@@ -6469,6 +6469,8 @@ const List<String> uiKeyPatterns = [
   'member-payment-move-{}',
   'member-plan-estimate-{}',
   'member-plan-{}',
+  'member-role-supplier-{}',
+  'member-role-teacher-{}',
   'member-roles-{}',
   'member-section-{}',
   'member-subscription-action-percent-value-{}',

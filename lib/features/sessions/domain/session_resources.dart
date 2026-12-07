@@ -99,6 +99,7 @@ class SessionPractitioner {
     this.publicLines = '',
     this.publicConsent = false,
     this.linkedToMember = false,
+    this.memberId,
     this.serviceIds = const {},
     this.hours = const [],
     this.exceptions = const [],
@@ -116,6 +117,9 @@ class SessionPractitioner {
 
   /// Whether the practitioner is linked to a member of the business (#3855 writes the link).
   final bool linkedToMember;
+
+  /// #4690 -- the member this teacher is, when linked: their record shows the teacher they also are.
+  final String? memberId;
 
   /// The services the practitioner gives.
   final Set<String> serviceIds;

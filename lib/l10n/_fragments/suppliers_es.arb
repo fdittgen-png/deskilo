@@ -259,5 +259,7 @@
   "supplierPartyNotAllowed": "Vincular un proveedor a un miembro requiere los permisos de compras y clientes facturados.",
   "supplierPartyGone": "Este proveedor o miembro ya no está aquí.",
   "supplierPartyChanged": "Alguien cambió este vínculo mientras tanto; se muestra como está ahora.",
-  "supplierPartyFailed": "No se pudo cambiar el vínculo. Inténtelo de nuevo."
+  "supplierPartyFailed": "No se pudo cambiar el vínculo. Inténtelo de nuevo.",
+  "memberRoleTeacher": "También profesor: {name}",
+  "memberRoleSupplier": "También proveedor: {name}"
 }

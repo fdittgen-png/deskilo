@@ -25288,6 +25288,16 @@ class AppLocalizationsIt extends AppLocalizations {
   String get memberRoleOwner => 'Proprietario';
 
   @override
+  String memberRoleSupplier(Object name) {
+    return 'Anche fornitore: $name';
+  }
+
+  @override
+  String memberRoleTeacher(Object name) {
+    return 'Anche insegnante: $name';
+  }
+
+  @override
   String get memberRolesAdd => 'Aggiungi un ruolo';
 
   @override

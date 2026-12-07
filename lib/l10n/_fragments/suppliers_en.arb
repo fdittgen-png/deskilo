@@ -312,5 +312,19 @@
   "supplierPartyFailed": "The link could not be changed. Try again.",
   "@supplierPartyFailed": {
     "description": "#3855/#4690 the supplier record: the member it also is"
+  },
+  "memberRoleTeacher": "Also a teacher: {name}",
+  "@memberRoleTeacher": {
+    "description": "#4690 the member record: a role the member also holds",
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "memberRoleSupplier": "Also a supplier: {name}",
+  "@memberRoleSupplier": {
+    "description": "#4690 the member record: a role the member also holds",
+    "placeholders": {
+      "name": {}
+    }
   }
 }

@@ -14864,6 +14864,8 @@
   "memberRoleChangeRequested": "Cambio de rol enviado para validación.",
   "memberRoleMember": "Miembro",
   "memberRoleOwner": "Propietario",
+  "memberRoleSupplier": "También proveedor: {name}",
+  "memberRoleTeacher": "También profesor: {name}",
   "memberRolesAdd": "Añadir un rol",
   "@memberRolesAdd": {
     "description": "#2085 giving roles: memberRolesAdd"

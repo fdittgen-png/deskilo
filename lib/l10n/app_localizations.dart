@@ -39910,6 +39910,18 @@ abstract class AppLocalizations {
   /// **'Owner'**
   String get memberRoleOwner;
 
+  /// #4690 the member record: a role the member also holds
+  ///
+  /// In en, this message translates to:
+  /// **'Also a supplier: {name}'**
+  String memberRoleSupplier(Object name);
+
+  /// #4690 the member record: a role the member also holds
+  ///
+  /// In en, this message translates to:
+  /// **'Also a teacher: {name}'**
+  String memberRoleTeacher(Object name);
+
   /// #2085 giving roles: memberRolesAdd
   ///
   /// In en, this message translates to:

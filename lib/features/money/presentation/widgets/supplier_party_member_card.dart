@@ -6,8 +6,10 @@
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/navigation/routes.dart';
 import '../../../../core/trace/refusal_text.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
@@ -128,3 +130,29 @@ String _problemText(AppLocalizations l10n, SupplierPartyLinkProblem? problem) =>
   SupplierPartyLinkProblem.changed => l10n.supplierPartyChanged,
   null => l10n.supplierPartyFailed,
 };
+
+/// #4690 -- on a member's record: the supplier they also are, for those who read the suppliers. Nothing for anyone
+/// else.
+class SupplierRoleTile extends ConsumerWidget {
+  const SupplierRoleTile({super.key, required this.workspaceId, required this.memberId});
+
+  final String workspaceId;
+  final String memberId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final links = ref.watch(supplierPartyMembersProvider(workspaceId)).value ?? const [];
+    final suppliers = ref.watch(suppliersProvider(workspaceId)).value ?? const [];
+    final ids = {for (final l in links) if (l.memberId == memberId) l.supplierId};
+    final supplier = suppliers.where((s) => ids.contains(s.id)).firstOrNull;
+    if (supplier == null) return const SizedBox.shrink();
+    return ListTile(
+      key: ValueKey('member-role-supplier-${supplier.id}'),
+      contentPadding: EdgeInsets.zero,
+      leading: const Icon(Icons.local_shipping_outlined),
+      title: Text(context.l10n.memberRoleSupplier(supplier.name)),
+      trailing: const Icon(Icons.chevron_right),
+      onTap: () => context.push('${Routes.moneySuppliers}/${Uri.encodeComponent(supplier.id)}'),
+    );
+  }
+}

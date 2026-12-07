@@ -259,5 +259,7 @@
   "supplierPartyNotAllowed": "Lier un fournisseur à un membre demande les droits achats et clients facturés.",
   "supplierPartyGone": "Ce fournisseur ou ce membre n'est plus là.",
   "supplierPartyChanged": "Quelqu'un a modifié ce lien entre-temps ; il est affiché tel qu'il est maintenant.",
-  "supplierPartyFailed": "Le lien n'a pas pu être modifié. Réessayez."
+  "supplierPartyFailed": "Le lien n'a pas pu être modifié. Réessayez.",
+  "memberRoleTeacher": "Aussi enseignant : {name}",
+  "memberRoleSupplier": "Aussi fournisseur : {name}"
 }

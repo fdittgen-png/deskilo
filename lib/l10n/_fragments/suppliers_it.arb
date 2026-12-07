@@ -259,5 +259,7 @@
   "supplierPartyNotAllowed": "Collegare un fornitore a un membro richiede i permessi acquisti e clienti fatturati.",
   "supplierPartyGone": "Questo fornitore o membro non è più qui.",
   "supplierPartyChanged": "Qualcuno ha cambiato questo collegamento nel frattempo; è mostrato com'è ora.",
-  "supplierPartyFailed": "Il collegamento non è stato modificato. Riprovi."
+  "supplierPartyFailed": "Il collegamento non è stato modificato. Riprovi.",
+  "memberRoleTeacher": "Anche insegnante: {name}",
+  "memberRoleSupplier": "Anche fornitore: {name}"
 }

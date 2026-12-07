@@ -259,5 +259,7 @@
   "supplierPartyNotAllowed": "Für die Verknüpfung braucht es die Rechte für Einkauf und Rechnungskunden.",
   "supplierPartyGone": "Dieser Lieferant oder dieses Mitglied ist nicht mehr hier.",
   "supplierPartyChanged": "Jemand hat diese Verknüpfung inzwischen geändert; sie wird so gezeigt, wie sie jetzt ist.",
-  "supplierPartyFailed": "Die Verknüpfung konnte nicht geändert werden. Versuchen Sie es erneut."
+  "supplierPartyFailed": "Die Verknüpfung konnte nicht geändert werden. Versuchen Sie es erneut.",
+  "memberRoleTeacher": "Auch Lehrkraft: {name}",
+  "memberRoleSupplier": "Auch Lieferant: {name}"
 }
