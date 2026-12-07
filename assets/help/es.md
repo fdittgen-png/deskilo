@@ -5595,9 +5595,9 @@ Quiere fijar el precio de sus planes: lo que cuesta un mes para cada parte de lo
 **Pasos**
 
 1. Abra [Facturación](app:/billing) desde el menú.
-2. Bajo **Tramos de tarifas**, defina **Hasta %**, **Cuota mensual** y **Exceso** en cada fila.
-3. Pulse **Añadir tramo** para dividir el último tramo, o el icono menos para quitar uno.
-4. Elija el **Tipo de IVA** con el que se grava la tarifa. Se guarda en cuanto lo elige.
+2. Bajo **Tramos de tarifas**, la tabla muestra el rango, la cuota mensual y el exceso de cada tramo. Pulse un tramo para definir **Hasta %**, **Cuota mensual** y **Exceso** junto a la tabla, y pulse **Aplicar**.
+3. Pulse **Añadir tramo** para dividir el último tramo. Para quitar un tramo, ábralo y pulse **Eliminar tramo**.
+4. Elija el **Tipo de IVA** con el que se grava la tarifa. Se guarda con la página.
 5. Pulse **Guardar** para guardar los tramos.
 
 **Conviene saber**
@@ -5631,14 +5631,14 @@ Quiere elegir qué porcentajes ofrece cuando asigna un plan a alguien.
 **Pasos**
 
 1. En [Facturación](app:/billing), busque **Niveles de suscripción**.
-2. Pulse un valor predefinido (25 %, 50 %, 75 %, 100 %) para activarlo o desactivarlo.
-3. Para añadir uno propio, escriba un número en **Nivel (1–100)** y pulse **Añadir nivel**.
+2. La tabla lista los niveles sugeridos (25 %, 50 %, 75 %, 100 %) y los suyos. Pulse un nivel sugerido para ofrecerlo o no, y pulse **Aplicar**.
+3. Para añadir uno propio, pulse **Añadir nivel**, escriba un número en **Nivel (1–100)** y pulse de nuevo **Añadir nivel**.
 4. Pulse **Guardar**.
 
 **Conviene saber**
 
 - Los niveles que elija son los que se ofrecen en la [Suscripción](help:user.members.subscription) de un miembro.
-- Quite un nivel que haya añadido con la cruz de su etiqueta.
+- Para quitar un nivel que haya añadido, ábralo y pulse **Quitar el nivel**.
 
 **Véase también:** [Tramos de tarifas](help:user.money.billing.fee-bands)
 
@@ -5660,7 +5660,7 @@ Quiere vender bloques de días a los miembros que agotan su cupo.
 
 **Pasos**
 
-1. En [Facturación](app:/billing), busque **Paquetes de días**. Cada fila muestra los días, el precio y un interruptor.
+1. En [Facturación](app:/billing), busque **Paquetes de días**. La tabla muestra los días, el precio y el tipo de IVA de cada paquete, y un interruptor. Pulse un paquete para corregirlo junto a la tabla.
 2. Desactive un paquete para dejar de venderlo, o actívelo para volver a venderlo.
 3. Para crear un paquete, siga [Nuevo bono](help:user.money.billing.package-new).
 
@@ -5681,14 +5681,14 @@ Quiere añadir un bloque de días a su lista de precios.
 
 **Pasos**
 
-1. En [Facturación](app:/billing), bajo **Nuevo bono**, escriba el nombre, los días y el precio.
+1. En [Facturación](app:/billing), bajo **Paquetes de días**, pulse **Añadir paquete**. Escriba el nombre, los días y el precio.
 2. Elija su **Tipo de IVA**.
-3. Pulse **Añadir paquete**.
+3. Pulse **Añadir paquete** para añadirlo.
 
 **Conviene saber**
 
 - El paquete está a la venta en cuanto aparece, activado.
-- Cuando la función de bonos está activada, debajo hay un editor de **Bonos**.
+- Cuando la función de bonos está activada, debajo hay una tabla de **Bonos**. Pulse un bono para corregirlo, o añada uno del mismo modo.
 
 **Véase también:** [Paquetes de días](help:user.money.billing.packages)
 

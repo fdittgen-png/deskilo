@@ -5595,9 +5595,9 @@ Sie möchten Ihre Tarife bepreisen: was ein Monat für jeden Anteil der Tage kos
 **Schritte**
 
 1. Öffnen Sie [Abrechnung](app:/billing) im Menü.
-2. Legen Sie unter **Gebührenbänder** in jeder Zeile **Bis %**, **Monatsbeitrag** und **Mehrverbrauch** fest.
-3. Tippen Sie auf **Band hinzufügen**, um das letzte Band zu teilen, oder auf das Minuszeichen, um eines zu entfernen.
-4. Wählen Sie den **Steuersatz**, mit dem der Tarif besteuert wird. Er wird gespeichert, sobald Sie ihn wählen.
+2. Unter **Gebührenbänder** zeigt die Tabelle Bereich, Monatsbeitrag und Mehrverbrauch jedes Bands. Tippen Sie auf ein Band, um neben der Tabelle **Bis %**, **Monatsbeitrag** und **Mehrverbrauch** festzulegen, und dann auf **Übernehmen**.
+3. Tippen Sie auf **Band hinzufügen**, um das letzte Band zu teilen. Um ein Band zu entfernen, öffnen Sie es und tippen auf **Band entfernen**.
+4. Wählen Sie den **Steuersatz**, mit dem der Tarif besteuert wird. Er wird mit der Seite gespeichert.
 5. Tippen Sie auf **Speichern**, um die Bänder zu speichern.
 
 **Gut zu wissen**
@@ -5631,14 +5631,14 @@ Sie möchten wählen, welche Prozentsätze Sie anbieten, wenn Sie jemandem einen
 **Schritte**
 
 1. Suchen Sie in der [Abrechnung](app:/billing) die **Abo-Stufen**.
-2. Tippen Sie auf eine Vorgabe (25 %, 50 %, 75 %, 100 %), um sie ein- oder auszuschalten.
-3. Um eigene hinzuzufügen, geben Sie unter **Stufe (1–100)** eine Zahl ein und tippen auf **Stufe hinzufügen**.
+2. Die Tabelle listet die vorgeschlagenen Stufen (25 %, 50 %, 75 %, 100 %) und Ihre eigenen. Tippen Sie auf eine vorgeschlagene Stufe, um sie anzubieten oder nicht, und dann auf **Übernehmen**.
+3. Um eine eigene hinzuzufügen, tippen Sie auf **Stufe hinzufügen**, geben unter **Stufe (1–100)** eine Zahl ein und tippen erneut auf **Stufe hinzufügen**.
 4. Tippen Sie auf **Speichern**.
 
 **Gut zu wissen**
 
 - Die gewählten Stufen sind die, die beim [Abo](help:user.members.subscription) eines Mitglieds angeboten werden.
-- Entfernen Sie eine selbst hinzugefügte Stufe mit dem Kreuz auf ihrem Chip.
+- Um eine selbst hinzugefügte Stufe zu entfernen, öffnen Sie sie und tippen auf **Stufe entfernen**.
 
 **Siehe auch:** [Gebührenbänder](help:user.money.billing.fee-bands)
 
@@ -5660,7 +5660,7 @@ Sie möchten Mitgliedern, deren Kontingent aufgebraucht ist, Tagesblöcke verkau
 
 **Schritte**
 
-1. Suchen Sie in der [Abrechnung](app:/billing) die **Tagespakete**. Jede Zeile zeigt die Tage, den Preis und einen Schalter.
+1. Suchen Sie in der [Abrechnung](app:/billing) die **Tagespakete**. Die Tabelle zeigt Tage, Preis und Steuersatz jedes Pakets und einen Schalter. Tippen Sie auf ein Paket, um es neben der Tabelle zu korrigieren.
 2. Schalten Sie ein Paket aus, um es nicht mehr zu verkaufen, oder wieder ein, um es erneut zu verkaufen.
 3. Um ein Paket anzulegen, folgen Sie [Neues Paket](help:user.money.billing.package-new).
 
@@ -5681,14 +5681,14 @@ Sie möchten Ihrer Preisliste einen Tagesblock hinzufügen.
 
 **Schritte**
 
-1. Geben Sie in der [Abrechnung](app:/billing) unter **Neues Paket** den Namen, die Tage und den Preis ein.
+1. Tippen Sie in der [Abrechnung](app:/billing) unter **Tagespakete** auf **Paket hinzufügen**. Geben Sie den Namen, die Tage und den Preis ein.
 2. Wählen Sie den **Steuersatz**.
-3. Tippen Sie auf **Paket hinzufügen**.
+3. Tippen Sie auf **Paket hinzufügen**, um es hinzuzufügen.
 
 **Gut zu wissen**
 
 - Das Paket ist ab dem Moment, in dem es erscheint, eingeschaltet im Verkauf.
-- Ist die Funktion Mehrfachkarten eingeschaltet, steht darunter ein Editor für **Mehrfachkarten**.
+- Ist die Funktion Mehrfachkarten eingeschaltet, steht darunter eine Tabelle **Mehrfachkarten**. Tippen Sie auf eine Mehrfachkarte, um sie zu korrigieren, oder fügen Sie eine auf dieselbe Weise hinzu.
 
 **Siehe auch:** [Tagespakete](help:user.money.billing.packages)
 

@@ -143,7 +143,7 @@
 
       "lib/features/kiosk/presentation/widgets/kiosk_act_sheet.dart": 6,
 
-      "lib/features/money/presentation/screens/billing_screen.dart": 11,
+      "lib/features/money/presentation/screens/billing_screen.dart": 10,
 
       "lib/features/money/presentation/screens/legal_identity_screen.dart": 9,
 
@@ -820,7 +820,6 @@
 
       "lib/features/money/presentation/widgets/bill_view_cards.dart": 2,
 
-      "lib/features/money/presentation/widgets/billing_band_row.dart": 1,
 
       "lib/features/money/presentation/widgets/dev_label.dart": 1,
 

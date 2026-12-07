@@ -1,0 +1,22 @@
+{
+  "billingBandRange": "{from} bis {to}",
+  "billingBandUsage": "Nutzung",
+  "billingBandToRange": "Eine ganze Zahl von {min} bis {max}.",
+  "billingBandTitle": "Stufe {range}",
+  "billingBandApply": "Übernehmen",
+  "billingBandApplyNote": "Bleibt auf der Seite, bis Sie Speichern drücken.",
+  "billingLevelSuggested": "Vorgeschlagen",
+  "billingLevelOwn": "Eigener",
+  "billingLevelOffered": "Angeboten",
+  "billingLevelNotOffered": "Nicht angeboten",
+  "billingLevelKind": "Art",
+  "billingLevelTitle": "Stufe {level}",
+  "billingRemoveLevel": "Stufe entfernen",
+  "billingLevelListed": "Diese Stufe ist bereits aufgeführt.",
+  "billingPackagesNone": "Noch kein Tagespaket.",
+  "billingVatColumn": "MwSt.",
+  "billingOnColumn": "Im Verkauf",
+  "carnetValidMonths": "{months, plural, one{{months} Monat gültig} other{{months} Monate gültig}}",
+  "carnetValidityColumn": "Gültigkeit",
+  "billingBandSummary": "{fee} · Mehrverbrauch {overage}"
+}

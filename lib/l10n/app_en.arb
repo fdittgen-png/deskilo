@@ -7166,6 +7166,14 @@
   "@billingAllowCustom": {
     "description": "Switch: members may hold a per-person negotiated percentage"
   },
+  "billingBandApply": "Apply",
+  "@billingBandApply": {
+    "description": "#4689 the pricing page at the desk"
+  },
+  "billingBandApplyNote": "Kept on the page until you press Save.",
+  "@billingBandApplyNote": {
+    "description": "#4689 the pricing page at the desk"
+  },
   "billingBandFee": "Monthly fee",
   "@billingBandFee": {
     "description": "Label of a band's monthly fee field"
@@ -7183,9 +7191,58 @@
   "@billingBandOverage": {
     "description": "Label of a band's price-per-extra-half-day field"
   },
+  "billingBandRange": "{from} to {to}",
+  "@billingBandRange": {
+    "description": "#4689 the pricing page at the desk",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "billingBandSummary": "{fee} · overage {overage}",
+  "@billingBandSummary": {
+    "description": "#4689 the pricing page at the desk",
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      },
+      "overage": {
+        "type": "String"
+      }
+    }
+  },
+  "billingBandTitle": "Band {range}",
+  "@billingBandTitle": {
+    "description": "#4689 the pricing page at the desk",
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
   "billingBandTo": "To %",
   "@billingBandTo": {
     "description": "Label of a band's upper boundary field (inclusive)"
+  },
+  "billingBandToRange": "A whole number from {min} to {max}.",
+  "@billingBandToRange": {
+    "description": "#4689 the pricing page at the desk",
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "billingBandUsage": "Usage",
+  "@billingBandUsage": {
+    "description": "#4689 the pricing page at the desk"
   },
   "billingBandsInvalid": "Bands must increase and end at 100%.",
   "@billingBandsInvalid": {
@@ -7424,9 +7481,42 @@
   "@billingFeeBands": {
     "description": "Section header of the fee-band editor"
   },
+  "billingLevelKind": "Kind",
+  "@billingLevelKind": {
+    "description": "#4689 the pricing page at the desk"
+  },
+  "billingLevelListed": "This level is already listed.",
+  "@billingLevelListed": {
+    "description": "#4689 the pricing page at the desk"
+  },
+  "billingLevelNotOffered": "Not offered",
+  "@billingLevelNotOffered": {
+    "description": "#4689 the pricing page at the desk"
+  },
+  "billingLevelOffered": "Offered",
+  "@billingLevelOffered": {
+    "description": "#4689 the pricing page at the desk"
+  },
+  "billingLevelOwn": "Your own",
+  "@billingLevelOwn": {
+    "description": "#4689 the pricing page at the desk"
+  },
   "billingLevelRange": "A percentage from 1 to 100.",
   "@billingLevelRange": {
     "description": "Pricing page, under the new subscription level field: the value typed is not a percentage the page accepts."
+  },
+  "billingLevelSuggested": "Suggested",
+  "@billingLevelSuggested": {
+    "description": "#4689 the pricing page at the desk"
+  },
+  "billingLevelTitle": "Level {level}",
+  "@billingLevelTitle": {
+    "description": "#4689 the pricing page at the desk",
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
   },
   "billingLevelValue": "Level (1–100)",
   "@billingLevelValue": {
@@ -7439,6 +7529,10 @@
   "billingNewPackage": "New package",
   "@billingNewPackage": {
     "description": "Title above the new-day-pack form on the billing screen (#537)"
+  },
+  "billingOnColumn": "On sale",
+  "@billingOnColumn": {
+    "description": "#4689 the pricing page at the desk"
   },
   "billingPackageDays": "Days",
   "@billingPackageDays": {
@@ -7484,6 +7578,10 @@
   "@billingPackagesHint": {
     "description": "Sub-header explaining who buys packages"
   },
+  "billingPackagesNone": "No day package yet.",
+  "@billingPackagesNone": {
+    "description": "#4689 the pricing page at the desk"
+  },
   "billingPricesVatHint": "Prices are gross — VAT {rate} (the workspace default rate) is included.",
   "@billingPricesVatHint": {
     "description": "Hint under the billing fee-band section under a VAT-charging regime (#537)",
@@ -7496,6 +7594,10 @@
   "billingRemoveBand": "Remove band",
   "@billingRemoveBand": {
     "description": "Tooltip of the per-row remove button; the range merges into the next band"
+  },
+  "billingRemoveLevel": "Remove level",
+  "@billingRemoveLevel": {
+    "description": "#4689 the pricing page at the desk"
   },
   "billingRulesSaved": "Invoice schedule saved.",
   "@billingRulesSaved": {
@@ -7577,6 +7679,10 @@
   "billingUsageWhenZeroHint": "Sends a document reading zero, as confirmation that the subscription covered the whole month.",
   "@billingUsageWhenZeroHint": {
     "description": "Shown as the line under a title in billing rules dialog (money)."
+  },
+  "billingVatColumn": "VAT",
+  "@billingVatColumn": {
+    "description": "#4689 the pricing page at the desk"
   },
   "blockPersonAction": "Block this person",
   "@blockPersonAction": {
@@ -9967,9 +10073,22 @@
       }
     }
   },
+  "carnetValidMonths": "{months, plural, one{valid {months} month} other{valid {months} months}}",
+  "@carnetValidMonths": {
+    "description": "#4689 the pricing page at the desk",
+    "placeholders": {
+      "months": {
+        "type": "int"
+      }
+    }
+  },
   "carnetValidity": "Valid for (months, empty = never expires)",
   "@carnetValidity": {
     "description": "#1279 carnets: carnetValidity"
+  },
+  "carnetValidityColumn": "Valid for",
+  "@carnetValidityColumn": {
+    "description": "#4689 the pricing page at the desk"
   },
   "carnetValidityInvalid": "A whole number of months, or nothing for no end.",
   "@carnetValidityInvalid": {

@@ -5595,9 +5595,9 @@ You want to price your plans: what a month costs for each share of the days, and
 **Steps**
 
 1. Open [Billing](app:/billing) from the menu.
-2. Under **Fee bands**, set **To %**, **Monthly fee** and **Overage** on each row.
-3. Tap **Add band** to split the last band, or the minus icon to remove one.
-4. Choose the **VAT rate** the tariff is taxed at. It is saved as soon as you pick it.
+2. Under **Fee bands**, the table shows each band's range, monthly fee and overage. Tap a band to set its **To %**, **Monthly fee** and **Overage** beside the table, then tap **Apply**.
+3. Tap **Add band** to split the last band. To remove a band, open it and tap **Remove band**.
+4. Choose the **VAT rate** the tariff is taxed at. It is saved with the page.
 5. Tap **Save** to store the bands.
 
 **Good to know**
@@ -5631,14 +5631,14 @@ You want to choose which percentages you offer when you give someone a plan.
 **Steps**
 
 1. In [Billing](app:/billing), find **Subscription levels**.
-2. Tap a preset (25%, 50%, 75%, 100%) to switch it on or off.
-3. To add your own, type a number in **Level (1–100)** and tap **Add level**.
+2. The table lists the suggested levels (25%, 50%, 75%, 100%) and your own. Tap a suggested level to offer it or not, then tap **Apply**.
+3. To add your own, tap **Add level**, type a number in **Level (1–100)** and tap **Add level** again.
 4. Tap **Save**.
 
 **Good to know**
 
 - The levels you pick are the ones offered in a member's [Subscription](help:user.members.subscription).
-- Remove a level you added with the cross on its chip.
+- To remove a level you added, open it and tap **Remove level**.
 
 **See also:** [Fee bands](help:user.money.billing.fee-bands)
 
@@ -5660,7 +5660,7 @@ You want to sell blocks of days to members who run out of their allowance.
 
 **Steps**
 
-1. In [Billing](app:/billing), find **Day packages**. Each row shows the days, the price and a switch.
+1. In [Billing](app:/billing), find **Day packages**. The table shows each package's days, price and VAT rate, and a switch. Tap a package to correct it beside the table.
 2. Switch a package off to stop selling it, or on to sell it again.
 3. To create a package, follow [New package](help:user.money.billing.package-new).
 
@@ -5681,14 +5681,14 @@ You want to add a block of days to your price list.
 
 **Steps**
 
-1. In [Billing](app:/billing), under **New package**, type the name, the days and the price.
+1. In [Billing](app:/billing), under **Day packages**, tap **Add package**. Type the name, the days and the price.
 2. Choose its **VAT rate**.
-3. Tap **Add package**.
+3. Tap **Add package** to add it.
 
 **Good to know**
 
 - The package is for sale as soon as it appears, switched on.
-- Where the carnets feature is on, a **Carnets** editor sits below.
+- Where the carnets feature is on, a **Carnets** table sits below. Tap a carnet to correct it, or add one in the same way.
 
 **See also:** [Day packages](help:user.money.billing.packages)
 

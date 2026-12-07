@@ -5595,9 +5595,9 @@ Vuole fissare il prezzo dei Suoi piani: quanto costa un mese per ogni quota di g
 **Passaggi**
 
 1. Apra [Fatturazione](app:/billing) dal menu.
-2. Sotto **Fasce tariffarie**, imposti **Fino a %**, **Canone mensile** ed **Eccedenza** su ogni riga.
-3. Tocchi **Aggiungi fascia** per dividere l'ultima fascia, oppure l'icona meno per eliminarne una.
-4. Scelga l'**Aliquota IVA** a cui è tassata la tariffa. Viene salvata appena la sceglie.
+2. Sotto **Fasce tariffarie**, la tabella mostra l'intervallo, il canone mensile e l'eccedenza di ogni fascia. Tocchi una fascia per impostare **Fino a %**, **Canone mensile** ed **Eccedenza** accanto alla tabella, poi tocchi **Applica**.
+3. Tocchi **Aggiungi fascia** per dividere l'ultima fascia. Per eliminare una fascia, la apra e tocchi **Rimuovi fascia**.
+4. Scelga l'**Aliquota IVA** a cui è tassata la tariffa. Viene salvata con la pagina.
 5. Tocchi **Salva** per salvare le fasce.
 
 **Da sapere**
@@ -5631,14 +5631,14 @@ Vuole scegliere quali percentuali offrire quando assegna un piano a qualcuno.
 **Passaggi**
 
 1. In [Fatturazione](app:/billing), trovi **Livelli di abbonamento**.
-2. Tocchi un valore predefinito (25 %, 50 %, 75 %, 100 %) per attivarlo o disattivarlo.
-3. Per aggiungerne uno Suo, digiti un numero in **Livello (1–100)** e tocchi **Aggiungi livello**.
+2. La tabella elenca i livelli suggeriti (25 %, 50 %, 75 %, 100 %) e i Suoi. Tocchi un livello suggerito per offrirlo o no, poi tocchi **Applica**.
+3. Per aggiungerne uno Suo, tocchi **Aggiungi livello**, digiti un numero in **Livello (1–100)** e tocchi di nuovo **Aggiungi livello**.
 4. Tocchi **Salva**.
 
 **Da sapere**
 
 - I livelli che sceglie sono quelli proposti nell'[Abbonamento](help:user.members.subscription) di un membro.
-- Rimuova un livello che ha aggiunto con la croce sul suo indicatore.
+- Per rimuovere un livello che ha aggiunto, lo apra e tocchi **Rimuovi il livello**.
 
 **Vedi anche:** [Fasce tariffarie](help:user.money.billing.fee-bands)
 
@@ -5660,7 +5660,7 @@ Vuole vendere blocchi di giorni ai membri che hanno esaurito la loro disponibili
 
 **Passaggi**
 
-1. In [Fatturazione](app:/billing), trovi **Pacchetti di giorni**. Ogni riga mostra i giorni, il prezzo e un interruttore.
+1. In [Fatturazione](app:/billing), trovi **Pacchetti di giorni**. La tabella mostra i giorni, il prezzo e l'aliquota IVA di ogni pacchetto, e un interruttore. Tocchi un pacchetto per correggerlo accanto alla tabella.
 2. Disattivi un pacchetto per smettere di venderlo, o lo riattivi per venderlo di nuovo.
 3. Per creare un pacchetto, segua [Nuovo pacchetto](help:user.money.billing.package-new).
 
@@ -5681,14 +5681,14 @@ Vuole aggiungere un blocco di giorni al Suo listino.
 
 **Passaggi**
 
-1. In [Fatturazione](app:/billing), sotto **Nuovo pacchetto**, digiti il nome, i giorni e il prezzo.
+1. In [Fatturazione](app:/billing), sotto **Pacchetti di giorni**, tocchi **Aggiungi pacchetto**. Digiti il nome, i giorni e il prezzo.
 2. Scelga la sua **Aliquota IVA**.
-3. Tocchi **Aggiungi pacchetto**.
+3. Tocchi **Aggiungi pacchetto** per aggiungerlo.
 
 **Da sapere**
 
 - Il pacchetto è in vendita non appena compare, attivato.
-- Dove la funzione carnet è attiva, sotto compare un editor **Carnet**.
+- Dove la funzione carnet è attiva, sotto compare una tabella **Carnet**. Tocchi un carnet per correggerlo, o ne aggiunga uno allo stesso modo.
 
 **Vedi anche:** [Pacchetti di giorni](help:user.money.billing.packages)
 
