@@ -21,6 +21,7 @@
 --   place and reports it in its answer ('skipped': the dates), never double-booking.
 
 -- ── the room's place ─────────────────────────────────────────────────────────────────────────────────────────────────
+-- audience: all row readers (a room's place is read by whoever reads the room, as its name and capacity are)
 alter table public.session_rooms
   add column if not exists place_kind text,
   add column if not exists place_id uuid;
