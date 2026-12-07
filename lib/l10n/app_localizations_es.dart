@@ -14655,6 +14655,13 @@ class AppLocalizationsEs extends AppLocalizations {
       'La matriz central rol→permiso: el propietario decide qué permiso tiene cada rol; los demás consultan los suyos. Desactivada, simplemente aplican los valores por defecto.';
 
   @override
+  String get featureSalesOrdersDesc =>
+      'Anote lo que un cliente facturado pide, por teléfono, por correo o en el mostrador, antes de entregarlo y facturarlo: las líneas, la fecha de entrega que pidió y su propia referencia. Un pedido confirmado toma su número y ya no cambia; un cambio es una nueva revisión. No se cobra nada hasta la factura. A petición, bajo los clientes facturados.';
+
+  @override
+  String get featureSalesOrdersTitle => 'Pedidos de clientes';
+
+  @override
   String get featureSalesTaxDesc =>
       'Un vendedor en Estados Unidos factura con precios netos y el impuesto sobre las ventas del código postal de la sede, indicado aparte por jurisdicción; el certificado de exención de un cliente saca una línea del impuesto. Desactivado: ese vendedor no puede facturar.';
 

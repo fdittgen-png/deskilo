@@ -14662,6 +14662,13 @@ class AppLocalizationsIt extends AppLocalizations {
       'La matrice centrale ruolo→permesso: il proprietario decide quale permesso spetta a quale ruolo; gli altri leggono i propri. Disattivata, valgono semplicemente i valori predefiniti.';
 
   @override
+  String get featureSalesOrdersDesc =>
+      'Annoti ciò che un cliente fatturato ordina, per telefono, e-mail o al banco, prima di consegnarlo e fatturarlo: le righe, la data di consegna richiesta e il suo riferimento. Un ordine confermato prende il suo numero e non cambia più; una modifica è una nuova revisione. Nulla viene addebitato prima della fattura. Su richiesta, sotto i clienti fatturati.';
+
+  @override
+  String get featureSalesOrdersTitle => 'Ordini clienti';
+
+  @override
   String get featureSalesTaxDesc =>
       'Un venditore negli Stati Uniti fattura prezzi al netto e indica a parte la sales tax del codice postale della sede, per giurisdizione; il certificato di esenzione di un cliente toglie una riga dall\'imposta. Disattivato: un tale venditore non può fatturare.';
 

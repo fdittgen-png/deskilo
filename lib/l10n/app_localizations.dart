@@ -23428,6 +23428,18 @@ abstract class AppLocalizations {
   /// **'The central role→permission matrix: the owner decides which role holds which permission; everyone else reads their own. Off, the defaults simply apply.'**
   String get featureRoleManagementDesc;
 
+  /// #4623 the sales order
+  ///
+  /// In en, this message translates to:
+  /// **'Write down what a billing customer orders, by telephone, e-mail or at the counter, before you deliver and invoice it: the lines, the delivery date they asked for and their own reference. A confirmed order takes its number and no longer changes; a change is a new revision. Nothing is charged until it is invoiced. Asked for, under the billing customers.'**
+  String get featureSalesOrdersDesc;
+
+  /// #4623 the sales order
+  ///
+  /// In en, this message translates to:
+  /// **'Sales orders'**
+  String get featureSalesOrdersTitle;
+
   /// #2362 sales tax: featureSalesTaxDesc
   ///
   /// In en, this message translates to:
