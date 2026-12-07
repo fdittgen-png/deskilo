@@ -14,6 +14,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../../codes/dk_code.dart';
 import '../demo_money.dart';
+import 'demo_frozen_terms.dart' show DemoNamedTerms;
 
 class DemoGoodsDelivery implements GoodsDeliveryPort {
   DemoGoodsDelivery(this._money, this._goods, this._now);
@@ -110,10 +111,12 @@ DemoGoodsDelivery demoGoodsDeliveryOf(DemoMoney money, DemoInvoiceGoods? Functio
 DemoStandaloneInvoiceCommands demoDeliveringCommands(
   DemoMoney money,
   DemoInvoiceGoods goods,
-  bool Function() onDelivery,
-) => money.standaloneInvoiceCommands
+  bool Function() onDelivery, [
+  DemoNamedTerms? namedTerms,
+]) => money.standaloneInvoiceCommands
   ..goods = goods
   ..goodsOnDelivery = onDelivery
+  ..namedTerms = namedTerms
   ..deliveredOf = demoGoodsDeliveryOf(money, () => goods, money.clock).deliveredOf;
 
 /// The deliveries port of the open business: its money and the goods ledger it sells from.

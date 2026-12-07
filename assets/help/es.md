@@ -2989,7 +2989,7 @@ Un perfil de pago dice cuándo vence una factura o una factura de proveedor: los
 - Una factura de proveedor propone su vencimiento según el perfil de su proveedor, si no según los días del proveedor.
 - El perfil predeterminado nunca se retira: convierta antes otro en predeterminado. Un perfil nunca se elimina.
 - Los textos que la empresa ya imprimía como condiciones de pago se guardan en un perfil integrado, **Las condiciones de la empresa**, que es el predeterminado donde los ajustes de recordatorio indican sus días.
-- Un presupuesto conserva el perfil con el que se envió; una modificación parte de él, y la factura del presupuesto aceptado se emite con él. La factura emitida imprime las condiciones de ese perfil, no las del cliente.
+- Un presupuesto conserva el perfil con el que se envió; una modificación parte de él, y la factura del presupuesto aceptado se emite con él. La factura emitida imprime las condiciones de ese perfil, no las del cliente, y el propio presupuesto también.
 
 ### Contactos y condiciones de proveedores
 

@@ -100,6 +100,18 @@ class PaymentTermProfile {
         recoveryIndemnityMinor: recoveryIndemnityMinor,
         currency: currency,
       );
+
+  /// #4715 -- the profile as an invoice's legal snapshot holds it (`terms`, 1062), its amounts in [currency].
+  Map<String, Object?> snapshotTerms(String currency) => {
+        'code': code,
+        'due_days': dueDays,
+        'end_of_month': endOfMonth,
+        'discount_percent': discountPercent,
+        'discount_days': discountDays,
+        'late_penalty_rate': latePenaltyRate,
+        'recovery_indemnity_minor': recoveryIndemnityMinor,
+        'currency': currency,
+      };
 }
 
 /// The profile in force for a member who names [ownId] (null: none of their own): that one, else the business's default; null
