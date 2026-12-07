@@ -19,8 +19,8 @@ void main() {
     );
     expect(
       [for (final s in setupSteps) if (s.alsoNeeds != null) s.id],
-      ['pricing'],
-      reason: 'the second feature is named on the pricing step alone (0815)',
+      ['pricing', 'shared_room'],
+      reason: 'the second feature is named on the pricing step (0815) and the shared class room (1113)',
     );
     for (final id in setupStepsNeedingPlaces) {
       final step = setupSteps.firstWhere((s) => s.id == id);
