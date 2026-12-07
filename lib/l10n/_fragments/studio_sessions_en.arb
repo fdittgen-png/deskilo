@@ -764,6 +764,8 @@
     "description": "#3636 the week planner at the desk"
   },
   "sessionPlannerOnline": "Online",
+  "sessionPlannerRoomBooked": "Room booked",
+  "@sessionPlannerRoomBooked": {"description": "#4690: in the class planner, a span in which the room's place is booked on the floor plan (coworking, rental); who booked is not shown"},
   "@sessionPlannerOnline": {
     "description": "#3636 the week planner at the desk"
   },

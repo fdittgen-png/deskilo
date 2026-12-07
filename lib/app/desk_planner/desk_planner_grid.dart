@@ -14,6 +14,7 @@ import '../../core/theme/app_radius.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_typography.dart';
 import '../../core/time/day_axis.dart';
+import '../../features/sessions/domain/room_booked_span.dart';
 import '../../features/sessions/domain/session_plan.dart';
 
 /// The key of a session's block.
@@ -56,6 +57,7 @@ class DeskPlannerGrid extends StatelessWidget {
     required this.dayOf,
     required this.otherName,
     this.actions,
+    this.roomBooked = const [],
     super.key,
   });
 
@@ -74,6 +76,9 @@ class DeskPlannerGrid extends StatelessWidget {
 
   /// null: the week is read only.
   final PlannerActions? actions;
+
+  /// #4690 1b -- when the placed rooms' places are booked on the floor plan: shown in the rooms' columns only.
+  final List<RoomBookedSpan> roomBooked;
 
   @override
   Widget build(BuildContext context) {
@@ -107,6 +112,10 @@ class DeskPlannerGrid extends StatelessWidget {
                               columns: columns,
                               source: source,
                               sessions: [for (final s in sessions) if (dayOf(s.startsAt) == day) s],
+                              booked: [
+                                if (source == PlanColumnSource.rooms)
+                                  for (final b in roomBooked) if (dayOf(b.startsAt) == day) b,
+                              ],
                               column: column,
                               height: height,
                               otherName: otherName,
@@ -239,6 +248,7 @@ class _Day extends StatelessWidget {
     required this.column,
     required this.height,
     required this.otherName,
+    this.booked = const [],
   });
 
   final DateTime day;
@@ -250,6 +260,7 @@ class _Day extends StatelessWidget {
   final double column;
   final double height;
   final String Function(PlannedSession session) otherName;
+  final List<RoomBookedSpan> booked;
 
   /// The column and the instant a point of this day falls on, on the quarter hour.
   (PlanColumn, DateTime)? _at(Offset local) {
@@ -308,6 +319,7 @@ class _Day extends StatelessWidget {
                     : null,
               ),
             ),
+          ..._bookedBlocks(theme, format, l10n.sessionPlannerRoomBooked),
           for (final s in sessions)
             if (columns.indexWhere((c) => c.id == planColumnIdOf(source, s)) case final at when at >= 0)
               Positioned(
@@ -327,6 +339,43 @@ class _Day extends StatelessWidget {
         ],
       ),
     );
+  }
+}
+
+/// #4690 1b -- the spans in which a room's place is booked on the floor plan, under the classes: times only, never who
+/// booked; not a target, so a tap there plans a class as anywhere else (the server refuses the overlap).
+extension on _Day {
+  Iterable<Widget> _bookedBlocks(ThemeData theme, AppFormat format, String label) sync* {
+    for (final b in booked) {
+      final at = columns.indexWhere((c) => c.id == b.roomId);
+      if (at < 0) continue;
+      final hours = '${format.time(b.startsAt)} – ${format.time(b.endsAt)}';
+      yield Positioned(
+        key: ValueKey('room-booked-${b.roomId}-${b.startsAt.toIso8601String()}'),
+        top: axis.offsetOf(b.startsAt) * _Metrics.pixelsPerMinute,
+        left: at * column + AppSpacing.xs / 2,
+        width: column - AppSpacing.xs,
+        height: ((axis.offsetOf(b.endsAt) - axis.offsetOf(b.startsAt)) * _Metrics.pixelsPerMinute)
+            .clamp(AppSpacing.lg, height),
+        child: IgnorePointer(
+          child: Semantics(
+            label: '$label, $hours',
+            excludeSemantics: true,
+            child: Container(
+              padding: const EdgeInsets.all(AppSpacing.xs),
+              decoration: BoxDecoration(
+                color: theme.colorScheme.surfaceContainerHighest,
+                border: Border.all(color: theme.colorScheme.outline),
+                borderRadius: AppRadius.smAll,
+              ),
+              child: ClipRect(
+                child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: theme.textTheme.labelSmall),
+              ),
+            ),
+          ),
+        ),
+      );
+    }
   }
 }
 

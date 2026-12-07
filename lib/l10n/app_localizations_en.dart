@@ -16573,6 +16573,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String get handoffVoided => 'Voided';
 
   @override
+  String get heldClassesNone => 'No class held in this month.';
+
+  @override
+  String get heldClassesTitle => 'Classes held for this customer';
+
+  @override
+  String heldClassesTotal(int hours, int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '$hours hours',
+      one: '$hours hour',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes minutes',
+      one: '$minutes minute',
+    );
+    return '$_temp0 $_temp1 in all';
+  }
+
+  @override
   String get helpContents => 'Contents';
 
   @override
@@ -27339,6 +27362,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'A teacher who runs their own business on DesKilo: type the link code that business gave you, and its administrator confirms. The link says who the teacher is; it reads nothing and grants nothing.';
 
   @override
+  String partyLinkShareHours(String business) {
+    return 'Share the classes held and their hours with $business';
+  }
+
+  @override
   String get partyLinkTitle => 'Their own business';
 
   @override
@@ -35931,6 +35959,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sessionPlannerRemoveChange => 'Remove this change';
+
+  @override
+  String get sessionPlannerRoomBooked => 'Room booked';
 
   @override
   String sessionPlannerSessionTitle(String service, String date) {

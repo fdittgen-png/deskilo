@@ -23,6 +23,7 @@ import '../../core/ui/async_read_body.dart';
 import '../../core/ui/loading_view.dart';
 import '../../features/money/domain/service_item.dart';
 import '../../features/money/providers/money_providers.dart' show allServicesProvider;
+import '../../features/sessions/domain/room_booked_span.dart';
 import '../../features/sessions/domain/session_change_set.dart';
 import '../../features/sessions/domain/session_plan.dart';
 import '../../features/sessions/providers/session_plan_providers.dart';
@@ -172,7 +173,13 @@ class _Week extends ConsumerWidget {
           context,
           ref,
           span,
-          (sessions: sessions, rooms: rooms, practitioners: practitioners),
+          (
+            sessions: sessions,
+            rooms: rooms,
+            practitioners: practitioners,
+            // #4690: no booked room until read, and none for whoever may not read them
+            booked: ref.watch(roomBookedSpansProvider(key)).value ?? const [], // empty-ok: shown once read
+          ),
           hours,
           (
             // the timetable and the draft read for editing: until they are, the week is read only
@@ -215,6 +222,7 @@ class _Week extends ConsumerWidget {
       columns: columns,
       source: source,
       sessions: read.sessions,
+      roomBooked: read.booked,
       dayOf: calendar.dateOf,
       otherName: (s) => switch (source) {
         PlanColumnSource.rooms => practitionerNames[s.practitionerId] ?? '',
@@ -296,7 +304,12 @@ class _Week extends ConsumerWidget {
 }
 
 /// The week as read: its sessions, the business's rooms and practitioners.
-typedef _Read = ({List<PlannedSession> sessions, List<SessionRoom> rooms, List<SessionPractitioner> practitioners});
+typedef _Read = ({
+  List<PlannedSession> sessions,
+  List<SessionRoom> rooms,
+  List<SessionPractitioner> practitioners,
+  List<RoomBookedSpan> booked,
+});
 
 /// What editing the week reads beside it: the timetable's entries by id, the business's draft, the service names.
 typedef _Editing = ({
