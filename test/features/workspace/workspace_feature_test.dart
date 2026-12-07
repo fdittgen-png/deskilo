@@ -18,6 +18,8 @@ import 'package:flutter_test/flutter_test.dart';
 const Set<WorkspaceFeature> defaultOffFeatures = {
   // #4690 — renting out an office or a level to a billing customer: asked for.
   WorkspaceFeature.spaceRental,
+  // #4623 — the sales orders: asked for.
+  WorkspaceFeature.salesOrders,
   WorkspaceFeature.publicListings,
   // #3630 — classes and appointments: proposed by the studio, salon and practice kinds, asked for elsewhere.
   WorkspaceFeature.sessions,
@@ -341,6 +343,7 @@ void main() {
       'mainActivitiesOrder': true, // #4620
       'promotions': true, // #4681
       'spaceRental': true, // #4690
+      'salesOrders': true, // #4623
       'goodsDelivery': true,
       'standaloneInvoicing': true,
       'billingCustomers': true,

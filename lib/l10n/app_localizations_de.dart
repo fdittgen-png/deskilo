@@ -14700,6 +14700,13 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die zentrale Rolle→Berechtigung-Matrix: Der Inhaber entscheidet, welche Rolle welche Berechtigung hält; alle anderen lesen ihre eigenen. Aus: Es gelten einfach die Standardwerte.';
 
   @override
+  String get featureSalesOrdersDesc =>
+      'Halten Sie fest, was ein Rechnungskunde bestellt, per Telefon, E-Mail oder an der Theke, bevor Sie liefern und abrechnen: die Positionen, das gewünschte Lieferdatum und seine eigene Referenz. Ein bestätigter Auftrag erhält seine Nummer und ändert sich nicht mehr; eine Änderung ist eine neue Revision. Nichts wird berechnet, bevor die Rechnung ausgestellt ist. Auf Wunsch, unter den Rechnungskunden.';
+
+  @override
+  String get featureSalesOrdersTitle => 'Kundenaufträge';
+
+  @override
   String get featureSalesTaxDesc =>
       'Ein Verkäufer in den USA stellt Nettopreise aus und weist die Sales Tax der Postleitzahl des Standorts getrennt je Jurisdiktion aus; die Befreiungsbescheinigung eines Kunden nimmt eine Zeile aus der Steuer. Aus: ein solcher Verkäufer kann keine Rechnung stellen.';
 

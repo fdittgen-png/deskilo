@@ -14733,6 +14733,13 @@ class AppLocalizationsFr extends AppLocalizations {
       'La matrice centrale rôle→permission : le propriétaire décide quelle permission revient à quel rôle ; les autres consultent les leurs. Désactivée, les valeurs par défaut s\'appliquent simplement.';
 
   @override
+  String get featureSalesOrdersDesc =>
+      'Notez ce qu’un client facturé commande, par téléphone, par e-mail ou au comptoir, avant de le livrer et de le facturer : les lignes, la date de livraison demandée et sa propre référence. Une commande confirmée prend son numéro et ne change plus ; une modification est une nouvelle révision. Rien n’est facturé avant la facture. Sur demande, sous les clients facturés.';
+
+  @override
+  String get featureSalesOrdersTitle => 'Commandes clients';
+
+  @override
   String get featureSalesTaxDesc =>
       'Un vendeur aux États-Unis facture des prix hors taxe et la taxe de vente du code postal du site, indiquée à part par juridiction ; le certificat d\'exonération d\'un client retire une ligne de la taxe. Désactivé : un tel vendeur ne peut pas facturer.';
 

@@ -14556,6 +14556,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'The central role→permission matrix: the owner decides which role holds which permission; everyone else reads their own. Off, the defaults simply apply.';
 
   @override
+  String get featureSalesOrdersDesc =>
+      'Write down what a billing customer orders, by telephone, e-mail or at the counter, before you deliver and invoice it: the lines, the delivery date they asked for and their own reference. A confirmed order takes its number and no longer changes; a change is a new revision. Nothing is charged until it is invoiced. Asked for, under the billing customers.';
+
+  @override
+  String get featureSalesOrdersTitle => 'Sales orders';
+
+  @override
   String get featureSalesTaxDesc =>
       'A seller in the United States issues with net prices and the sales tax of the site\'s postal code stated apart, per jurisdiction; a customer\'s exemption certificate takes a line out of the tax. Off: such a seller cannot issue.';
 

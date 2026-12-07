@@ -1,0 +1,4 @@
+{
+  "featureSalesOrdersTitle": "Ordini clienti",
+  "featureSalesOrdersDesc": "Annoti ciò che un cliente fatturato ordina, per telefono, e-mail o al banco, prima di consegnarlo e fatturarlo: le righe, la data di consegna richiesta e il suo riferimento. Un ordine confermato prende il suo numero e non cambia più; una modifica è una nuova revisione. Nulla viene addebitato prima della fattura. Su richiesta, sotto i clienti fatturati."
+}

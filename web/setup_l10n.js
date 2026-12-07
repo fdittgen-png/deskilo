@@ -1817,6 +1817,10 @@ window.SETUP_L10N={
    "spaceRental": [
     "Renting out spaces",
     "Rent an office or a level of your business to a billing customer by the hour, half day or day. The booking holds the place, and its price, from the place’s rental prices, is charged to the customer."
+   ],
+   "salesOrders": [
+    "Sales orders",
+    "Write down what a billing customer orders, by telephone, e-mail or at the counter, before you deliver and invoice it: the lines, the delivery date they asked for and their own reference. A confirmed order takes its number and no longer changes; a change is a new revision. Nothing is charged until it is invoiced. Asked for, under the billing customers."
    ]
   },
   "process": {
@@ -4056,6 +4060,10 @@ window.SETUP_L10N={
    "spaceRental": [
     "Location d’espaces",
     "Louez un bureau ou un niveau de votre entreprise à un client facturé, à l’heure, à la demi-journée ou à la journée. La réservation tient le lieu, et son prix, selon les tarifs de location du lieu, est facturé au client."
+   ],
+   "salesOrders": [
+    "Commandes clients",
+    "Notez ce qu’un client facturé commande, par téléphone, par e-mail ou au comptoir, avant de le livrer et de le facturer : les lignes, la date de livraison demandée et sa propre référence. Une commande confirmée prend son numéro et ne change plus ; une modification est une nouvelle révision. Rien n’est facturé avant la facture. Sur demande, sous les clients facturés."
    ]
   },
   "process": {
@@ -6295,6 +6303,10 @@ window.SETUP_L10N={
    "spaceRental": [
     "Vermietung von Räumen",
     "Vermieten Sie ein Büro oder eine Etage Ihres Unternehmens stundenweise, halbtags oder tageweise an einen Rechnungskunden. Die Buchung hält den Raum, und ihr Preis nach den Mietpreisen des Raums wird dem Kunden berechnet."
+   ],
+   "salesOrders": [
+    "Kundenaufträge",
+    "Halten Sie fest, was ein Rechnungskunde bestellt, per Telefon, E-Mail oder an der Theke, bevor Sie liefern und abrechnen: die Positionen, das gewünschte Lieferdatum und seine eigene Referenz. Ein bestätigter Auftrag erhält seine Nummer und ändert sich nicht mehr; eine Änderung ist eine neue Revision. Nichts wird berechnet, bevor die Rechnung ausgestellt ist. Auf Wunsch, unter den Rechnungskunden."
    ]
   },
   "process": {
@@ -8534,6 +8546,10 @@ window.SETUP_L10N={
    "spaceRental": [
     "Alquiler de espacios",
     "Alquile una oficina o una planta de su empresa a un cliente de facturación por horas, medias jornadas o días. La reserva ocupa el espacio y su precio, según las tarifas de alquiler del espacio, se cobra al cliente."
+   ],
+   "salesOrders": [
+    "Pedidos de clientes",
+    "Anote lo que un cliente facturado pide, por teléfono, por correo o en el mostrador, antes de entregarlo y facturarlo: las líneas, la fecha de entrega que pidió y su propia referencia. Un pedido confirmado toma su número y ya no cambia; un cambio es una nueva revisión. No se cobra nada hasta la factura. A petición, bajo los clientes facturados."
    ]
   },
   "process": {
@@ -10773,6 +10789,10 @@ window.SETUP_L10N={
    "spaceRental": [
     "Affitto di spazi",
     "Affitti un ufficio o un piano della sua attività a un cliente di fatturazione a ore, mezze giornate o giornate. La prenotazione occupa lo spazio e il suo prezzo, secondo le tariffe d’affitto dello spazio, è addebitato al cliente."
+   ],
+   "salesOrders": [
+    "Ordini clienti",
+    "Annoti ciò che un cliente fatturato ordina, per telefono, e-mail o al banco, prima di consegnarlo e fatturarlo: le righe, la data di consegna richiesta e il suo riferimento. Un ordine confermato prende il suo numero e non cambia più; una modifica è una nuova revisione. Nulla viene addebitato prima della fattura. Su richiesta, sotto i clienti fatturati."
    ]
   },
   "process": {

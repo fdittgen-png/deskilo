@@ -385,6 +385,8 @@ const List<ExportSource> workspaceExportSources = [
   ExportSource.everyColumn('customer_quote_revisions'),
   ExportSource.everyColumn('customer_quote_decisions'),
   ExportSource.everyColumn('customer_quote_conversions'),
+  // #4623 — the sales orders and their revisions (a confirmed one as it was frozen).
+  ExportSource.everyColumn('customer_orders'), ExportSource.everyColumn('customer_order_revisions'),
   // #4178 — the engagements of the services ordered, their steps and the invoice
   // lines that billed a direct commitment.
   ExportSource.everyColumn('service_fulfilments'),

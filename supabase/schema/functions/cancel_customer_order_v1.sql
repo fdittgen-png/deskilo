@@ -1,0 +1,27 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
+CREATE OR REPLACE FUNCTION public.cancel_customer_order_v1(p_workspace_id uuid, p_order_id uuid, p_reason text)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare v_o public.customer_orders;
+begin
+  perform public.customer_order_actor(p_workspace_id);
+  select * into v_o from public.customer_orders
+   where id = p_order_id and workspace_id = p_workspace_id for update;
+  if v_o.id is null then raise exception 'unknown order' using errcode = 'DKQ01'; end if;
+  if v_o.status <> 'confirmed' then
+    raise exception 'only a confirmed order that was not invoiced is cancelled' using errcode = 'DKQ03';
+  end if;
+  if char_length(coalesce(btrim(p_reason), '')) > 500 then
+    raise exception 'the reason is too long' using errcode = 'DKQ06', detail = 'reason';
+  end if;
+  delete from public.customer_order_revisions r where r.order_id = v_o.id and r.status = 'draft';
+  update public.customer_orders
+     set status = 'cancelled', cancelled_at = now(), cancel_reason = coalesce(btrim(p_reason), '')
+   where id = v_o.id;
+  return jsonb_build_object('order_id', v_o.id, 'status', 'cancelled');
+end
+$function$
