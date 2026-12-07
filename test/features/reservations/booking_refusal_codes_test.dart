@@ -18,7 +18,7 @@ import 'package:flutter_test/flutter_test.dart';
 final _codes = [
   for (var i = 1; i <= 36; i++)
     if (i != 14 && i != 24) 'DKK${i.toString().padLeft(2, '0')}',
-  'DKK37',
+  DkCode.dkk37,
 ];
 
 const _languages = ['en', 'fr', 'de', 'es', 'it'];
