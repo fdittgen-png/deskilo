@@ -743,6 +743,8 @@ Apra **Acquisti** e poi **Fornitori**. Il saldo da pagare a ciascun fornitore è
 
 Scelga **Vedi debiti verso il fornitore** per consultare le sue fatture e gli importi residui. Usi **Carica altro** quando disponibile. Se il saldo o l'elenco non sono disponibili, riprovi invece di considerarli zero. Acquisti deve essere attivo e serve il permesso di vedere le finanze o gestire gli acquisti.
 
+Un fornitore che è anche uno dei suoi membri (un insegnante che le vende tappetini, un membro che ripara le sue sedie) può essere collegato a quel membro come la stessa persona: nella scheda del fornitore scelga **Collega a un membro** e poi il membro; un membro con il nome del fornitore compare per primo. La scheda indica allora **Anche membro**, e la pagina del membro **Anche fornitore**. Il collegamento non sposta denaro: ciò che deve al fornitore e ciò che il membro le deve restano due importi separati. Collegare e scollegare richiedono i permessi su acquisti e clienti fatturati; se qualcuno ha cambiato il collegamento nel frattempo, ne è avvisato e lo vede com'è ora.
+
 <!-- anchor: user.money.customers.billing -->
 ### Clienti fatturati
 

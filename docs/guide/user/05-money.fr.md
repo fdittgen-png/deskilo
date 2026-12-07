@@ -743,6 +743,8 @@ Ouvrez **Achats**, puis **Fournisseurs**. Le solde dû à chaque fournisseur est
 
 Choisissez **Voir les dettes fournisseur** pour consulter ses factures et les montants restants. Utilisez **Charger plus** si proposé. Si le solde ou la liste est indisponible, réessayez au lieu de le considérer comme nul. La fonction Achats doit être activée et vous devez pouvoir voir les finances ou gérer les achats.
 
+Un fournisseur qui est aussi l'un de vos membres (un enseignant qui vous vend des tapis, un membre qui répare vos chaises) peut être lié à ce membre comme la même personne : sur la fiche du fournisseur, choisissez **Lier à un membre** puis le membre ; un membre du nom du fournisseur est proposé en premier. La fiche indique alors **Aussi membre**, et la page du membre **Aussi fournisseur**. Le lien ne déplace aucun argent : ce que vous devez au fournisseur et ce que le membre vous doit restent deux montants séparés. Lier et délier demandent les droits sur les achats et les clients facturés ; si quelqu'un a modifié le lien entre-temps, vous en êtes averti et le lien est affiché tel qu'il est maintenant.
+
 <!-- anchor: user.money.customers.billing -->
 ### Clients facturés
 
