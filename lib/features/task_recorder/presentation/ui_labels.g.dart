@@ -3279,6 +3279,7 @@ Map<String, _Getter> _part6() => {
   'sessionBookingJoinList': (l) => l.sessionBookingJoinList,
   'sessionPlannerEmpty': (l) => l.sessionPlannerEmpty,
   'sessionPlannerPublishLost': (l) => l.sessionPlannerPublishLost,
+  'sessionPlannerRoomBooked': (l) => l.sessionPlannerRoomBooked,
   'sessionRosterNone': (l) => l.sessionRosterNone,
   'sessionSubscriptionsSection': (l) => l.sessionSubscriptionsSection,
   'sessionTimetableCapacity': (l) => l.sessionTimetableCapacity,
