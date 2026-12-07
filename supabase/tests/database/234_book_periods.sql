@@ -147,7 +147,7 @@ select is(pg_temp.as_json(pg_temp.u(1), format('select public.record_book_export
   'true', '14 an export of the closed year is logged as of a closed period');
 select is(pg_temp.as_json(pg_temp.u(1), format('select public.record_book_export_v1(%L, ''fec'', ''2025-01-01'', ''2025-12-31'', %L, 100, 10, 2)', current_setting('t.a'), repeat('a', 64))) ->> 'closed_period',
   'true', '14b exported again: logged again, same sha256');
-select is((select count(distinct sha256)::int from public.book_exports), 1, '14c readback: two rows, one sha256');
+select is((select count(distinct sha256)::int from public.book_exports where workspace_id = current_setting('t.a')::uuid), 1, '14c readback: two rows, one sha256');
 select is(pg_temp.as_json(pg_temp.u(1), format('select public.record_book_export_v1(%L, ''datev'', ''2025-07-01'', ''2026-06-30'', %L, 5, 1, 1)', current_setting('t.a'), repeat('b', 64))) ->> 'closed_period',
   'false', '15 an export reaching the open year is not');
 select alike(pg_temp.as_err(pg_temp.u(1), format('select public.record_book_export_v1(%L, ''fec'', ''2025-01-01'', ''2025-12-31'', ''xyz'', 1, 1, 1)', current_setting('t.a'))),
@@ -170,7 +170,7 @@ values (current_setting('t.a')::uuid, '2026-01-01', '2026-03-31', 'draft', '[]',
 select set_config('deskilo.vat_return_writer', 'file:' || (select id from public.vat_declarations where workspace_id = current_setting('t.a')::uuid), true);
 update public.vat_declarations set status = 'filed', number = 'VAT-1', submitted_at = now(), submitted_channel = 'manual', submitted_receipt = 'R-1'
  where workspace_id = current_setting('t.a')::uuid;
-select is((select reason from public.book_periods where period_from = '2026-01-01' and reopened_at is null), 'vat_filed',
+select is((select reason from public.book_periods where workspace_id = current_setting('t.a')::uuid and period_from = '2026-01-01' and reopened_at is null), 'vat_filed',
   '19 filing the VAT return closes its quarter');
 select alike(pg_temp.void(pg_temp.inv('2026-B', timestamptz '2026-02-01 10:00+01')), '%closed period%', '20 and an invoice of that quarter is no longer voided');
 
