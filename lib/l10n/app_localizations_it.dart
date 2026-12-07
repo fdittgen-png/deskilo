@@ -27515,6 +27515,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get paymentBankNameLabel => 'Nome della banca';
 
   @override
+  String get paymentBicHelper =>
+      '8 o 11 lettere e cifre, dall\'estratto conto della sua banca.';
+
+  @override
   String get paymentBicLabel => 'BIC / SWIFT';
 
   @override
@@ -27527,6 +27531,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get paymentIbanCheckDigits =>
       'Le cifre di controllo di questo IBAN non corrispondono: un carattere è digitato male.';
+
+  @override
+  String get paymentIbanHelper =>
+      'Due lettere del paese, due cifre di controllo, poi il conto. Gli spazi sono ammessi.';
 
   @override
   String get paymentIbanShape =>
@@ -27567,6 +27575,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get paymentInstructionsWiseLabel => 'Wisetag o link di pagamento Wise';
+
+  @override
+  String get paymentLydiaHelper =>
+      'Il numero di telefono o il nome utente del suo account Lydia.';
 
   @override
   String paymentMatchCandidate(String number, String amount) {
@@ -27635,6 +27647,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'IBAN, PayPal, Wero, Lydia, Wise e la causale di pagamento';
 
   @override
+  String get paymentPaypalHelper =>
+      'Il suo link paypal.me o il suo nome PayPal, senza spazi.';
+
+  @override
   String get paymentPaypalSpace => 'Un nome PayPal non contiene spazi.';
 
   @override
@@ -27645,6 +27661,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get paymentProviderWero => 'Wero (tramite Mollie)';
+
+  @override
+  String get paymentQrIbanHelper =>
+      'L\'IBAN della sua fattura QR: il numero di banca è tra 30000 e 31999.';
 
   @override
   String get paymentQrIbanLabel => 'QR-IBAN (fattura QR svizzera)';
@@ -27937,6 +27957,13 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get paymentTransitNumberLabel => 'Transito · istituzione';
+
+  @override
+  String get paymentWeroHelper =>
+      'Il numero di telefono collegato al suo Wero.';
+
+  @override
+  String get paymentWiseHelper => 'Il suo @Wisetag o un link wise.com/pay.';
 
   @override
   String get paymentsPendingTag => 'in attesa di convalida';
@@ -45556,6 +45583,9 @@ class AppLocalizationsIt extends AppLocalizations {
       'Non è un fuso orario IANA noto all\'app, come Europe/Paris';
 
   @override
+  String get taxRefInvalidWallets => 'Solo lydia e wero, separati da virgole';
+
+  @override
   String get taxRefInvoiceOption => 'Opzione per la data fattura';
 
   @override
@@ -45691,6 +45721,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get taxRefValidUntil => 'fino al';
+
+  @override
+  String get taxRefWallets =>
+      'Portafogli sul telefono (lydia, wero), separati da virgole';
 
   @override
   String get taxRefWithdraw => 'Ritira';

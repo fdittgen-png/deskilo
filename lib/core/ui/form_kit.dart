@@ -140,6 +140,7 @@ class AppTextField extends StatelessWidget {
     this.filled = false,
     this.focusNode,
     this.inputFormatters,
+    this.textCapitalization = TextCapitalization.none,
   });
 
   final TextEditingController controller;
@@ -170,6 +171,9 @@ class AppTextField extends StatelessWidget {
   /// What the field lets through (digits only for a count).
   final List<TextInputFormatter>? inputFormatters;
 
+  /// #4648 -- capitals for a code typed in capitals (an IBAN, a BIC).
+  final TextCapitalization textCapitalization;
+
   @override
   Widget build(BuildContext context) {
     final scope = fieldKey == null ? null : FormErrorsScope.maybeOf(context);
@@ -185,6 +189,7 @@ class AppTextField extends StatelessWidget {
       obscureText: obscureText,
       keyboardType: keyboardType,
       inputFormatters: inputFormatters,
+      textCapitalization: textCapitalization,
       textInputAction: textInputAction,
       autofillHints: autofillHints,
       maxLines: obscureText ? 1 : maxLines,

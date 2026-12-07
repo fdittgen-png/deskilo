@@ -3,5 +3,7 @@
   "taxRefDomainCountry": "Land (Anlagekatalog)",
   "taxRefTimeZone": "Zeitzone (IANA)",
   "taxRefBankingScheme": "Bankensystem",
-  "taxRefInvalidTimeZone": "Keine IANA-Zeitzone, die die App kennt, etwa Europe/Paris"
+  "taxRefInvalidTimeZone": "Keine IANA-Zeitzone, die die App kennt, etwa Europe/Paris",
+  "taxRefWallets": "Handy-Wallets (lydia, wero), durch Kommas getrennt",
+  "taxRefInvalidWallets": "Nur lydia und wero, durch Kommas getrennt"
 }

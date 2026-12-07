@@ -824,5 +824,33 @@
   "paymentSectionReferenceDesc": "What a payer writes with the payment so you can tell who paid what.",
   "@paymentSectionReferenceDesc": {
     "description": "#4644 payment instructions page"
+  },
+  "paymentIbanHelper": "Two letters of the country, two check digits, then the account. Spaces are fine.",
+  "@paymentIbanHelper": {
+    "description": "#4648 under a payment instructions field"
+  },
+  "paymentBicHelper": "8 or 11 letters and digits, from your bank's statement.",
+  "@paymentBicHelper": {
+    "description": "#4648 under a payment instructions field"
+  },
+  "paymentQrIbanHelper": "The IBAN printed on your QR-bill: its bank number is between 30000 and 31999.",
+  "@paymentQrIbanHelper": {
+    "description": "#4648 under a payment instructions field"
+  },
+  "paymentPaypalHelper": "Your paypal.me link or your PayPal name, without spaces.",
+  "@paymentPaypalHelper": {
+    "description": "#4648 under a payment instructions field"
+  },
+  "paymentWiseHelper": "Your @Wisetag or a wise.com/pay link.",
+  "@paymentWiseHelper": {
+    "description": "#4648 under a payment instructions field"
+  },
+  "paymentWeroHelper": "The phone number your Wero is linked to.",
+  "@paymentWeroHelper": {
+    "description": "#4648 under a payment instructions field"
+  },
+  "paymentLydiaHelper": "The phone number or the username of your Lydia account.",
+  "@paymentLydiaHelper": {
+    "description": "#4648 under a payment instructions field"
   }
 }

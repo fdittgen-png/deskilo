@@ -15800,6 +15800,7 @@
   "@paymentBankNameLabel": {
     "description": "#711 - globalization"
   },
+  "paymentBicHelper": "8 ou 11 lettres et chiffres, sur le relevé de votre banque.",
   "paymentBicLabel": "BIC / SWIFT",
   "@paymentBicLabel": {
     "description": "#711 - globalization"
@@ -15810,6 +15811,7 @@
     "description": "#711 - globalization"
   },
   "paymentIbanCheckDigits": "Les chiffres de contrôle de cet IBAN ne correspondent pas : un caractère est mal saisi.",
+  "paymentIbanHelper": "Deux lettres du pays, deux chiffres de contrôle, puis le compte. Les espaces sont acceptés.",
   "paymentIbanShape": "Ce n'est pas un IBAN : deux lettres du pays, deux chiffres de contrôle, puis le compte, avec autant de caractères que les IBAN du pays.",
   "paymentInstructionsHelper": "Affichées aux membres sur un relevé impayé. Laisser vide pour ne rien afficher.",
   "paymentInstructionsIbanCopied": "IBAN copié.",
@@ -15822,6 +15824,7 @@
   "paymentInstructionsValueCopied": "Copié dans le presse-papiers.",
   "paymentInstructionsWeroLabel": "Numéro de téléphone Wero",
   "paymentInstructionsWiseLabel": "Wisetag ou lien de paiement Wise",
+  "paymentLydiaHelper": "Le numéro de téléphone ou l'identifiant de votre compte Lydia.",
   "paymentMatchCandidate": "{number} · {amount} dus",
   "paymentMatchDecide": "Autre montant : vous choisissez comment régler l'écart",
   "paymentMatchEmpty": "Aucun paiement n'attend de facture.",
@@ -15844,10 +15847,12 @@
   "@paymentMethodsSubtitle": {
     "description": "Finance/settings UX + workspace language (#486)"
   },
+  "paymentPaypalHelper": "Votre lien paypal.me ou votre nom PayPal, sans espaces.",
   "paymentPaypalSpace": "Un identifiant PayPal ne contient pas d'espace.",
   "paymentProviderMollie": "Mollie — iDEAL, Bancontact…",
   "paymentProviderStripe": "Carte bancaire (Stripe)",
   "paymentProviderWero": "Wero (via Mollie)",
+  "paymentQrIbanHelper": "L'IBAN de votre facture QR : son numéro de banque est entre 30000 et 31999.",
   "paymentQrIbanLabel": "QR-IBAN (facture QR suisse)",
   "@paymentQrIbanLabel": {
     "description": "#2360: paymentQrIbanLabel"
@@ -16109,6 +16114,8 @@
   "@paymentTransitNumberLabel": {
     "description": "#711 - globalization"
   },
+  "paymentWeroHelper": "Le numéro de téléphone lié à votre Wero.",
+  "paymentWiseHelper": "Votre @Wisetag ou un lien wise.com/pay.",
   "paymentsPendingTag": "en attente de validation",
   "@paymentsPendingTag": {
     "description": "Report suite: agreement/payments/workspace docs (#494)"
@@ -26776,6 +26783,7 @@
     "description": "#2362 sales tax: taxRefInvalidState"
   },
   "taxRefInvalidTimeZone": "Pas un fuseau horaire IANA connu de l'application, par exemple Europe/Paris",
+  "taxRefInvalidWallets": "Seulement lydia et wero, séparés par des virgules",
   "taxRefInvoiceOption": "Option pour les débits",
   "@taxRefInvoiceOption": {
     "description": "#2479 tax reference: Switch: the seller may opt for the invoice date."
@@ -26910,6 +26918,7 @@
   "@taxRefValidUntil": {
     "description": "#2477 tax reference: Word before the day a version ends."
   },
+  "taxRefWallets": "Portefeuilles mobiles (lydia, wero), séparés par des virgules",
   "taxRefWithdraw": "Retirer",
   "@taxRefWithdraw": {
     "description": "#2565 tax reference: taxRefWithdraw"

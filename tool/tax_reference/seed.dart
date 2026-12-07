@@ -156,12 +156,14 @@ String countrySeedDart(List<SeedRow> rows) {
     final scheme = r.value['banking_scheme']! as String;
     final paper = papersOf[r.country]?['paper'] as String?;
     final papers = (papersOf[r.country]?['papers'] as List?)?.cast<String>();
+    final wallets = (r.value['wallets'] as List?)?.cast<String>(); // #4648
     String constant(String wire) => 'Paper.${wire[0].toLowerCase()}${wire.substring(1)}';
     b.writeln(
       "  Country('${r.country}', '${r.value['currency']}', '${r.value['time_zone']}'"
       "${scheme == 'sepa' ? '' : ', scheme: BankingScheme.$scheme'}"
       "${paper == null ? '' : ', paper: ${constant(paper)}'}"
-      "${papers == null ? '' : ', papers: [${papers.map(constant).join(', ')}]'}),",
+      "${papers == null ? '' : ', papers: [${papers.map(constant).join(', ')}]'}"
+      "${wallets == null ? '' : ', wallets: [${wallets.map((w) => "'$w'").join(', ')}]'}),",
     );
   }
   b.writeln('];');

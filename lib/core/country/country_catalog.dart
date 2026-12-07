@@ -34,6 +34,7 @@ class Country {
     this.scheme = BankingScheme.sepa,
     this.paper = Paper.a4,
     this.papers = Paper.sheets,
+    this.wallets = const [],
   });
 
   /// ISO 3166-1 alpha-2.
@@ -55,6 +56,10 @@ class Country {
 
   /// #3852 — the papers its documents may use.
   final List<Paper> papers;
+
+  /// #4648 — the phone wallets payers here use (`lydia`, `wero`): the payment
+  /// instructions offer a field only for these.
+  final List<String> wallets;
 }
 
 /// The countries a workspace may be in (#711 -- 32, aligned with the VAT
