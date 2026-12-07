@@ -14,10 +14,10 @@ begin
   if not coalesce((public.setting_value(p_workspace_id, 'privacy.member_self_service') #>> '{}')::boolean, true)
      and not public.rights_controller(p_workspace_id) then
     raise exception 'privacy_self_service_off: file a rights request instead'
-      using errcode = '42501';
+      using errcode = 'DKZ01';
   end if;
   if v_me.is_owner then
-    raise exception 'an owner must hand the workspace over before leaving';
+    raise exception 'an owner must hand the workspace over before leaving' using errcode = 'DKN01';
   end if;
   update public.reservations set status = 'cancelled'
    where member_id = v_me.id and status in ('reserved', 'checked_in');
@@ -49,6 +49,7 @@ begin
      set state = 'cancelled', reason = 'the membership was erased'
    where member_id = v_me.id and state in ('pending', 'scheduled');
   perform set_config('deskilo.term_change_applying', 'on', true);
+  perform set_config('deskilo.member_erasure', 'on', true);
   update public.members set status = 'exited', is_admin = false
    where id = v_me.id;
   perform set_config('deskilo.term_change_applying', '', true);

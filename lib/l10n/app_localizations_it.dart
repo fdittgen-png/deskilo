@@ -12095,6 +12095,11 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String eventMemberRolesLeft(Object actor, Object roles) {
+    return '$actor se n\'è andato: $roles. Restano senza questa persona.';
+  }
+
+  @override
   String get eventOpenSource => 'Apri il documento di acquisto';
 
   @override
@@ -12234,8 +12239,31 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String eventRoleSupplier(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count schede fornitore',
+      one: '$count scheda fornitore',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String eventRoleTakenBack(String actor, String role, String member) {
     return '$actor revoca il ruolo $role a $member';
+  }
+
+  @override
+  String eventRoleTeacher(Object name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lezioni future',
+      one: '$count lezione futura',
+      zero: 'nessuna lezione futura',
+    );
+    return 'insegnante $name, $_temp0';
   }
 
   @override
@@ -12282,6 +12310,16 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get eventStockLowSiteFallback => 'una sede';
+
+  @override
+  String eventSupplierPartyLinked(Object actor) {
+    return '$actor ha collegato un fornitore a un membro come la stessa persona.';
+  }
+
+  @override
+  String eventSupplierPartyUnlinked(Object actor) {
+    return '$actor ha scollegato un fornitore da un membro.';
+  }
 
   @override
   String get eventSystemDecider => 'Sistema';
@@ -12347,6 +12385,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get eventTypeMemberJoin => 'Nuovo membro';
 
   @override
+  String get eventTypeMemberRolesLeft => 'Ruoli rimasti senza la loro persona';
+
+  @override
   String get eventTypeMemberStatusChange => 'Cambio di adesione';
 
   @override
@@ -12400,6 +12441,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get eventTypeSubscriptionChange => 'Cambio di abbonamento';
+
+  @override
+  String get eventTypeSupplierPartyLink => 'Fornitore collegato a un membro';
 
   @override
   String get eventTypeUnknown => 'Attività';
@@ -25413,6 +25457,16 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get memberRoleOwner => 'Proprietario';
+
+  @override
+  String memberRoleSupplier(Object name) {
+    return 'Anche fornitore: $name';
+  }
+
+  @override
+  String memberRoleTeacher(Object name) {
+    return 'Anche insegnante: $name';
+  }
 
   @override
   String get memberRolesAdd => 'Aggiungi un ruolo';
@@ -43851,6 +43905,50 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get supplierNameMissing => 'Un fornitore ha bisogno di un nome.';
+
+  @override
+  String get supplierPartyChanged =>
+      'Qualcuno ha cambiato questo collegamento nel frattempo; è mostrato com\'è ora.';
+
+  @override
+  String get supplierPartyFailed =>
+      'Il collegamento non è stato modificato. Riprovi.';
+
+  @override
+  String get supplierPartyGone => 'Questo fornitore o membro non è più qui.';
+
+  @override
+  String supplierPartyIsMember(Object name) {
+    return 'Anche membro: $name';
+  }
+
+  @override
+  String get supplierPartyLink => 'Collega a un membro';
+
+  @override
+  String get supplierPartyNoMember =>
+      'Collegato a una persona che qui non è più membro';
+
+  @override
+  String get supplierPartyNoNetting =>
+      'Il collegamento non sposta denaro: ciò che deve e ciò che le è dovuto restano separati.';
+
+  @override
+  String get supplierPartyNotAllowed =>
+      'Collegare un fornitore a un membro richiede i permessi acquisti e clienti fatturati.';
+
+  @override
+  String get supplierPartyPickTitle => 'Quale membro è questo fornitore?';
+
+  @override
+  String get supplierPartyQuestion =>
+      'Questo fornitore è anche uno dei suoi membri?';
+
+  @override
+  String get supplierPartySuggested => 'Stesso nome del fornitore';
+
+  @override
+  String get supplierPartyUnlink => 'Scollega';
 
   @override
   String get supplierSaving => 'Salvataggio del fornitore…';

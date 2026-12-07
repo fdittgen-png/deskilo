@@ -7318,6 +7318,7 @@
   },
   "eventLineForSubject": "{line} pour {name}",
   "eventLineRepeated": "{line} ×{count}",
+  "eventMemberRolesLeft": "{actor} est parti : {roles}. Ils restent sans cette personne.",
   "eventOpenSource": "Ouvrir le document d'achat",
   "eventOutcomeApplied": "Fait",
   "eventOutcomeConfirmed": "Confirmé",
@@ -7401,6 +7402,7 @@
     }
   },
   "eventRolePromote": "{actor} demande à attribuer le rôle Administrateur·rice",
+  "eventRoleSupplier": "{count, plural, one{{count} fiche fournisseur} other{{count} fiches fournisseur}}",
   "eventRoleTakenBack": "{actor} retire le rôle {role} à {member}",
   "@eventRoleTakenBack": {
     "description": "#2085 giving roles: eventRoleTakenBack",
@@ -7416,6 +7418,7 @@
       }
     }
   },
+  "eventRoleTeacher": "enseignant {name}, {count, plural, =0{aucun cours à venir} one{{count} cours à venir} other{{count} cours à venir}}",
   "eventServiceChargeTitle": "{name} ×{quantity} — {amount}",
   "eventSettlementReview": "{settlement} : {reason, select, costs_changed{le prestataire a modifié ses frais après son enregistrement} amount_changed{le prestataire a modifié son montant après son enregistrement} currency_mismatch{un frais est dans une autre devise que le versement} other{le relevé diffère de ce qui a été enregistré}}. Rien n'en a été comptabilisé ; il attend une vérification.",
   "eventSourceNotFound": "Aucun document d'achat n'a été classé pour cette demande, ou vous ne pouvez pas le voir.",
@@ -7425,6 +7428,8 @@
   "eventStockLowEnded": "de nouveau au-dessus du seuil",
   "eventStockLowItemFallback": "Un article",
   "eventStockLowSiteFallback": "un site",
+  "eventSupplierPartyLinked": "{actor} a lié un fournisseur à un membre comme la même personne.",
+  "eventSupplierPartyUnlinked": "{actor} a délié un fournisseur d'un membre.",
   "eventSystemDecider": "Système",
   "eventTypeAdjustment": "Ajustement",
   "eventTypeBadgeSecurityAlert": "Protection de la connexion par badge",
@@ -7463,6 +7468,7 @@
     "description": "#982 validation domains: eventTypeMatrixChange"
   },
   "eventTypeMemberJoin": "Nouveau membre",
+  "eventTypeMemberRolesLeft": "Rôles laissés sans leur personne",
   "eventTypeMemberStatusChange": "Changement d'adhésion",
   "@eventTypeMemberStatusChange": {
     "description": "#982 validation domains: eventTypeMemberStatusChange"
@@ -7496,6 +7502,7 @@
   "@eventTypeSubscriptionChange": {
     "description": "#982 validation domains: eventTypeSubscriptionChange"
   },
+  "eventTypeSupplierPartyLink": "Fournisseur lié à un membre",
   "eventTypeUnknown": "Activité",
   "@eventTypeUnknown": {
     "description": "#1088 an event type this build does not know: the row still shows"
@@ -14902,6 +14909,8 @@
   "memberRoleChangeRequested": "Changement de rôle envoyé pour validation.",
   "memberRoleMember": "Membre",
   "memberRoleOwner": "Propriétaire",
+  "memberRoleSupplier": "Aussi fournisseur : {name}",
+  "memberRoleTeacher": "Aussi enseignant : {name}",
   "memberRolesAdd": "Ajouter un rôle",
   "@memberRolesAdd": {
     "description": "#2085 giving roles: memberRolesAdd"
@@ -25807,6 +25816,18 @@
     }
   },
   "supplierNameMissing": "Un fournisseur a besoin d’un nom.",
+  "supplierPartyChanged": "Quelqu'un a modifié ce lien entre-temps ; il est affiché tel qu'il est maintenant.",
+  "supplierPartyFailed": "Le lien n'a pas pu être modifié. Réessayez.",
+  "supplierPartyGone": "Ce fournisseur ou ce membre n'est plus là.",
+  "supplierPartyIsMember": "Aussi membre : {name}",
+  "supplierPartyLink": "Lier à un membre",
+  "supplierPartyNoMember": "Lié à une personne qui n'est plus membre ici",
+  "supplierPartyNoNetting": "Le lien ne déplace aucun argent : ce que vous devez et ce que l'on vous doit restent séparés.",
+  "supplierPartyNotAllowed": "Lier un fournisseur à un membre demande les droits achats et clients facturés.",
+  "supplierPartyPickTitle": "Quel membre est ce fournisseur ?",
+  "supplierPartyQuestion": "Ce fournisseur est-il aussi l'un de vos membres ?",
+  "supplierPartySuggested": "Même nom que le fournisseur",
+  "supplierPartyUnlink": "Délier",
   "supplierSaving": "Enregistrement du fournisseur…",
   "supplierSimilarName": "Un fournisseur porte déjà ce nom : {supplier}. Vérifiez qu’il ne s’agit pas de la même société ; vous pouvez tout de même enregistrer.",
   "supplierTermsCurrency": "Devise de ses commandes",

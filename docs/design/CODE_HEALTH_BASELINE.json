@@ -15,7 +15,7 @@
 
       "lib/core/demo/data/demo_till_drawer.dart": 547,
 
-      "lib/core/demo/demo_space_routing.dart": 523,
+      "lib/core/demo/demo_space_routing.dart": 525,
 
       "lib/core/demo/data/messenger_repository.dart": 590,
 
@@ -25,7 +25,7 @@
 
       "lib/core/demo/demo_dataset.dart": 501,
 
-      "lib/core/demo/seed/demo_purchase_seed.dart": 501,
+      "lib/core/demo/seed/demo_purchase_seed.dart": 502,
 
       "lib/core/instance/mcp_readiness_checks.dart": 554,
 

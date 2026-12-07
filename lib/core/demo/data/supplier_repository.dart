@@ -1,5 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
+
+import '../../codes/dk_code.dart';
 
 import '../demo_table.dart';
 
@@ -10,6 +13,12 @@ class FakeSupplierRepository implements SupplierRepository {
   final suppliers = DemoTable<Supplier>((s) => s.id);
   final reviews = DemoTable<SupplierReview>((r) => r.id);
   final Map<String, List<SupplierBankRevision>> bank = {};
+
+  /// #3855 -- the suppliers that are a member of the business: supplier id to member id. The Demo's person of a
+  /// member is the member itself.
+  final Map<String, String> partyMembers = {};
+
+  static String _personOf(String memberId) => 'demo-person-$memberId';
 
   static String _canonical(String raw) {
     final v = raw.toUpperCase().replaceAll(RegExp(r'[ .\-]'), '');
@@ -152,5 +161,34 @@ class FakeSupplierRepository implements SupplierRepository {
             taxId: review.sourceIdentifier,
           ),
         );
+  }
+
+  @override
+  Future<List<SupplierPartyMember>> fetchPartyMembers(String workspaceId) async => [
+    for (final MapEntry(key: supplier, value: member) in partyMembers.entries)
+      SupplierPartyMember(supplierId: supplier, personId: _personOf(member), memberId: member),
+  ];
+
+  @override
+  Future<void> linkToMember(String supplierId, String memberId, {String? expectedPersonId}) async {
+    if (suppliers.indexOfId(supplierId) < 0) {
+      throw const PostgrestException(message: 'no such supplier', code: DkCode.dku08);
+    }
+    final current = partyMembers[supplierId];
+    if (current == memberId) return;
+    if ((current == null ? null : _personOf(current)) != expectedPersonId) {
+      throw const PostgrestException(message: 'the supplier\'s link changed meanwhile', code: DkCode.dku09);
+    }
+    partyMembers[supplierId] = memberId;
+  }
+
+  @override
+  Future<void> unlinkMember(String supplierId, String expectedPersonId) async {
+    final current = partyMembers[supplierId];
+    if (current == null) return;
+    if (_personOf(current) != expectedPersonId) {
+      throw const PostgrestException(message: 'the supplier\'s link changed meanwhile', code: DkCode.dku09);
+    }
+    partyMembers.remove(supplierId);
   }
 }

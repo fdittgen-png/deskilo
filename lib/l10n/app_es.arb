@@ -7318,6 +7318,7 @@
   },
   "eventLineForSubject": "{line} para {name}",
   "eventLineRepeated": "{line} ×{count}",
+  "eventMemberRolesLeft": "{actor} se ha ido: {roles}. Siguen sin esa persona.",
   "eventOpenSource": "Abrir el documento de compra",
   "eventOutcomeApplied": "Hecho",
   "eventOutcomeConfirmed": "Confirmado",
@@ -7401,6 +7402,7 @@
     }
   },
   "eventRolePromote": "{actor} pide dar el rol Administrador/a",
+  "eventRoleSupplier": "{count, plural, one{{count} ficha de proveedor} other{{count} fichas de proveedor}}",
   "eventRoleTakenBack": "{actor} retira el rol {role} a {member}",
   "@eventRoleTakenBack": {
     "description": "#2085 giving roles: eventRoleTakenBack",
@@ -7416,6 +7418,7 @@
       }
     }
   },
+  "eventRoleTeacher": "profesor {name}, {count, plural, =0{ninguna clase futura} one{{count} clase futura} other{{count} clases futuras}}",
   "eventServiceChargeTitle": "{name} ×{quantity} — {amount}",
   "eventSettlementReview": "{settlement}: {reason, select, costs_changed{el proveedor cambió sus costes después de registrarse} amount_changed{el proveedor cambió su importe después de registrarse} currency_mismatch{un coste está en otra moneda que la liquidación} other{el informe difiere de lo registrado}}. No se contabilizó nada; espera revisión.",
   "eventSourceNotFound": "No se archivó ningún documento de compra para esta solicitud, o no puede verlo.",
@@ -7425,6 +7428,8 @@
   "eventStockLowEnded": "de nuevo por encima del punto",
   "eventStockLowItemFallback": "Un artículo",
   "eventStockLowSiteFallback": "una sede",
+  "eventSupplierPartyLinked": "{actor} vinculó un proveedor a un miembro como la misma persona.",
+  "eventSupplierPartyUnlinked": "{actor} desvinculó un proveedor de un miembro.",
   "eventSystemDecider": "Sistema",
   "eventTypeAdjustment": "Ajuste",
   "eventTypeBadgeSecurityAlert": "Protección del acceso con tarjeta",
@@ -7463,6 +7468,7 @@
     "description": "#982 validation domains: eventTypeMatrixChange"
   },
   "eventTypeMemberJoin": "Nuevo miembro",
+  "eventTypeMemberRolesLeft": "Funciones sin su persona",
   "eventTypeMemberStatusChange": "Cambio de membresía",
   "@eventTypeMemberStatusChange": {
     "description": "#982 validation domains: eventTypeMemberStatusChange"
@@ -7496,6 +7502,7 @@
   "@eventTypeSubscriptionChange": {
     "description": "#982 validation domains: eventTypeSubscriptionChange"
   },
+  "eventTypeSupplierPartyLink": "Proveedor vinculado a un miembro",
   "eventTypeUnknown": "Actividad",
   "@eventTypeUnknown": {
     "description": "#1088 an event type this build does not know: the row still shows"
@@ -14902,6 +14909,8 @@
   "memberRoleChangeRequested": "Cambio de rol enviado para validación.",
   "memberRoleMember": "Miembro",
   "memberRoleOwner": "Propietario",
+  "memberRoleSupplier": "También proveedor: {name}",
+  "memberRoleTeacher": "También profesor: {name}",
   "memberRolesAdd": "Añadir un rol",
   "@memberRolesAdd": {
     "description": "#2085 giving roles: memberRolesAdd"
@@ -25807,6 +25816,18 @@
     }
   },
   "supplierNameMissing": "Un proveedor necesita un nombre.",
+  "supplierPartyChanged": "Alguien cambió este vínculo mientras tanto; se muestra como está ahora.",
+  "supplierPartyFailed": "No se pudo cambiar el vínculo. Inténtelo de nuevo.",
+  "supplierPartyGone": "Este proveedor o miembro ya no está aquí.",
+  "supplierPartyIsMember": "También miembro: {name}",
+  "supplierPartyLink": "Vincular a un miembro",
+  "supplierPartyNoMember": "Vinculado a una persona que ya no es miembro aquí",
+  "supplierPartyNoNetting": "El vínculo no mueve dinero: lo que usted debe y lo que le deben siguen separados.",
+  "supplierPartyNotAllowed": "Vincular un proveedor a un miembro requiere los permisos de compras y clientes facturados.",
+  "supplierPartyPickTitle": "¿Qué miembro es este proveedor?",
+  "supplierPartyQuestion": "¿Este proveedor es también uno de sus miembros?",
+  "supplierPartySuggested": "Mismo nombre que el proveedor",
+  "supplierPartyUnlink": "Desvincular",
   "supplierSaving": "Guardando el proveedor…",
   "supplierSimilarName": "Ya existe un proveedor con el mismo nombre: {supplier}. Compruebe que no se trata de la misma empresa; aun así puede guardar.",
   "supplierTermsCurrency": "Moneda de sus pedidos",

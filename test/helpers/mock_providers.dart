@@ -3,6 +3,7 @@ import 'dart:async';
 import 'dart:ui' show Locale;
 
 import 'package:deskilo/app/feature_sheets_wiring.dart';
+import 'package:deskilo/app/member_roles_wiring.dart';
 import 'package:deskilo/app/realtime_invalidations.dart';
 import 'package:deskilo/app/recorder_target_wiring.dart';
 import 'package:deskilo/app/shell/desk_navigation.dart';
@@ -754,6 +755,7 @@ List<Override> standardTestOverrides({
           ({required bytes, required fileName, required mimeType, text}) async =>
               FileShareOutcome.sent,
     ),
+    memberRolesFromFeatures, // #4690
   ];
 }
 

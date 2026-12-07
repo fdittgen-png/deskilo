@@ -19036,6 +19036,12 @@ abstract class AppLocalizations {
   /// **'{line} ×{count}'**
   String eventLineRepeated(String line, int count);
 
+  /// #3855/#4690 the events feed
+  ///
+  /// In en, this message translates to:
+  /// **'{actor} left: {roles}. These stay without them.'**
+  String eventMemberRolesLeft(Object actor, Object roles);
+
   /// #2573 open the purchase an expense request was filed as
   ///
   /// In en, this message translates to:
@@ -19210,11 +19216,23 @@ abstract class AppLocalizations {
   /// **'{actor} asks to give the Administrator role'**
   String eventRolePromote(String actor);
 
+  /// #3855/#4690 the events feed: the supplier records left without their person (a count: the names are for those who manage purchases)
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} supplier record} other{{count} supplier records}}'**
+  String eventRoleSupplier(int count);
+
   /// #2085 giving roles: eventRoleTakenBack
   ///
   /// In en, this message translates to:
   /// **'{actor} takes back the role {role} from {member}'**
   String eventRoleTakenBack(String actor, String role, String member);
+
+  /// #3855/#4690 the events feed
+  ///
+  /// In en, this message translates to:
+  /// **'teacher {name}, {count, plural, =0{no future class} one{{count} future class} other{{count} future classes}}'**
+  String eventRoleTeacher(Object name, int count);
 
   /// Feed/card line for a service charge, e.g. 'Coffee ×2 — €3.00'; amount is preformatted currency. The number is not a count: it is a multiplier written with the times sign, which has no plural. [not a count: quantity]
   ///
@@ -19269,6 +19287,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'a site'**
   String get eventStockLowSiteFallback;
+
+  /// #3855/#4690 the events feed
+  ///
+  /// In en, this message translates to:
+  /// **'{actor} linked a supplier to a member as the same person.'**
+  String eventSupplierPartyLinked(Object actor);
+
+  /// #3855/#4690 the events feed
+  ///
+  /// In en, this message translates to:
+  /// **'{actor} unlinked a supplier from a member.'**
+  String eventSupplierPartyUnlinked(Object actor);
 
   /// Validator name shown when the timeout sweep decided, not a member
   ///
@@ -19390,6 +19420,12 @@ abstract class AppLocalizations {
   /// **'New member'**
   String get eventTypeMemberJoin;
 
+  /// #3855/#4690 the events feed
+  ///
+  /// In en, this message translates to:
+  /// **'Roles left without their person'**
+  String get eventTypeMemberRolesLeft;
+
   /// #982 validation domains: eventTypeMemberStatusChange
   ///
   /// In en, this message translates to:
@@ -19497,6 +19533,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Subscription change'**
   String get eventTypeSubscriptionChange;
+
+  /// #3855/#4690 the events feed
+  ///
+  /// In en, this message translates to:
+  /// **'Supplier linked to a member'**
+  String get eventTypeSupplierPartyLink;
 
   /// #1088 an event type this build does not know: the row still shows
   ///
@@ -40119,6 +40161,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Owner'**
   String get memberRoleOwner;
+
+  /// #4690 the member record: a role the member also holds
+  ///
+  /// In en, this message translates to:
+  /// **'Also a supplier: {name}'**
+  String memberRoleSupplier(Object name);
+
+  /// #4690 the member record: a role the member also holds
+  ///
+  /// In en, this message translates to:
+  /// **'Also a teacher: {name}'**
+  String memberRoleTeacher(Object name);
 
   /// #2085 giving roles: memberRolesAdd
   ///
@@ -69318,6 +69372,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A supplier needs a name.'**
   String get supplierNameMissing;
+
+  /// #3855/#4690 the supplier record: the member it also is
+  ///
+  /// In en, this message translates to:
+  /// **'Someone changed this link meanwhile; it is shown again as it is now.'**
+  String get supplierPartyChanged;
+
+  /// #3855/#4690 the supplier record: the member it also is
+  ///
+  /// In en, this message translates to:
+  /// **'The link could not be changed. Try again.'**
+  String get supplierPartyFailed;
+
+  /// #3855/#4690 the supplier record: the member it also is
+  ///
+  /// In en, this message translates to:
+  /// **'This supplier or member is no longer here.'**
+  String get supplierPartyGone;
+
+  /// #3855/#4690 the supplier record: the member it also is
+  ///
+  /// In en, this message translates to:
+  /// **'Also a member: {name}'**
+  String supplierPartyIsMember(Object name);
+
+  /// #3855/#4690 the supplier record: the member it also is
+  ///
+  /// In en, this message translates to:
+  /// **'Link to a member'**
+  String get supplierPartyLink;
+
+  /// #3855/#4690 the supplier record: the member it also is
+  ///
+  /// In en, this message translates to:
+  /// **'Linked to a person who is no longer a member here'**
+  String get supplierPartyNoMember;
+
+  /// #3855/#4690 the supplier record: the member it also is
+  ///
+  /// In en, this message translates to:
+  /// **'Linking moves no money: what you owe them and what they owe you stay apart.'**
+  String get supplierPartyNoNetting;
+
+  /// #3855/#4690 the supplier record: the member it also is
+  ///
+  /// In en, this message translates to:
+  /// **'Linking a supplier to a member needs the purchases and billing customers rights.'**
+  String get supplierPartyNotAllowed;
+
+  /// #3855/#4690 the supplier record: the member it also is
+  ///
+  /// In en, this message translates to:
+  /// **'Which member is this supplier?'**
+  String get supplierPartyPickTitle;
+
+  /// #3855/#4690 the supplier record: the member it also is
+  ///
+  /// In en, this message translates to:
+  /// **'Is this supplier also one of your members?'**
+  String get supplierPartyQuestion;
+
+  /// #3855/#4690 the supplier record: the member it also is
+  ///
+  /// In en, this message translates to:
+  /// **'Same name as the supplier'**
+  String get supplierPartySuggested;
+
+  /// #3855/#4690 the supplier record: the member it also is
+  ///
+  /// In en, this message translates to:
+  /// **'Unlink'**
+  String get supplierPartyUnlink;
 
   /// #2863 supplier lookup
   ///

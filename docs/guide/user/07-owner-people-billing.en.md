@@ -99,6 +99,7 @@ You want everything about one person on a single page: who they are, what they b
 - Every setting row shows its current value, so you rarely need to open it to know the answer.
 - Your own page is shorter: nobody can grant themselves rights.
 - If the page is not switched on for your space, the same actions appear in a list when you tap the row.
+- The page also names the teacher and the supplier the person also is, when you may read the teachers or the suppliers; when a member leaves, those who manage members are told which roles stay without them.
 
 **See also:** [The member's actions](help:user.members.actions) · [Roles and co-owners](help:user.roles.matrix)
 

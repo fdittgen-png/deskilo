@@ -2,6 +2,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 
+import '../domain/party_roles_from_json.dart';
 import '../domain/workspace_event.dart';
 
 /// Where the row of [event] leads, or null when it leads nowhere: #4136 —
@@ -19,6 +20,12 @@ String? eventDestination(WorkspaceEvent event) =>
       (EventType.stockCountOverdue, _) => '/stock/cycle-counts',
       // #4168 — the link notice opens the links asked of this business.
       (EventType.billingPartyLinkRequested, _) => '/settings/customer-links',
+      // #3855 — the suppliers, where the link is seen and changed.
+      (EventType.supplierPartyLink, _) => '/money/suppliers',
+      // #4690 — the teachers first when one was left, else the suppliers.
+      (EventType.memberRolesLeft, _) when RolesLeft.fromJson(event.payload).teachers.isNotEmpty =>
+        '/sessions/practitioners',
+      (EventType.memberRolesLeft, _) => '/money/suppliers',
       _ => null,
     };
 

@@ -207,5 +207,54 @@
         "example": "Nordlicht GmbH"
       }
     }
+  },
+  "eventTypeSupplierPartyLink": "Supplier linked to a member",
+  "@eventTypeSupplierPartyLink": {
+    "description": "#3855/#4690 the events feed"
+  },
+  "eventTypeMemberRolesLeft": "Roles left without their person",
+  "@eventTypeMemberRolesLeft": {
+    "description": "#3855/#4690 the events feed"
+  },
+  "eventSupplierPartyLinked": "{actor} linked a supplier to a member as the same person.",
+  "@eventSupplierPartyLinked": {
+    "description": "#3855/#4690 the events feed",
+    "placeholders": {
+      "actor": {}
+    }
+  },
+  "eventSupplierPartyUnlinked": "{actor} unlinked a supplier from a member.",
+  "@eventSupplierPartyUnlinked": {
+    "description": "#3855/#4690 the events feed",
+    "placeholders": {
+      "actor": {}
+    }
+  },
+  "eventMemberRolesLeft": "{actor} left: {roles}. These stay without them.",
+  "@eventMemberRolesLeft": {
+    "description": "#3855/#4690 the events feed",
+    "placeholders": {
+      "actor": {},
+      "roles": {}
+    }
+  },
+  "eventRoleTeacher": "teacher {name}, {count, plural, =0{no future class} one{{count} future class} other{{count} future classes}}",
+  "@eventRoleTeacher": {
+    "description": "#3855/#4690 the events feed",
+    "placeholders": {
+      "name": {},
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "eventRoleSupplier": "{count, plural, one{{count} supplier record} other{{count} supplier records}}",
+  "@eventRoleSupplier": {
+    "description": "#3855/#4690 the events feed: the supplier records left without their person (a count: the names are for those who manage purchases)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

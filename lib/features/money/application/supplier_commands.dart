@@ -16,6 +16,14 @@ class SupplierCommands {
     return _repository.save(workspaceId, draft);
   }
 
+  /// #3855 -- links [supplierId] to the member [memberId] as the same person, over the link seen ([expectedPersonId]).
+  Future<void> linkToMember(String supplierId, String memberId, {String? expectedPersonId}) =>
+      _repository.linkToMember(supplierId, memberId, expectedPersonId: expectedPersonId);
+
+  /// Unlinks [supplierId] from its person, over the link seen.
+  Future<void> unlinkMember(String supplierId, String expectedPersonId) =>
+      _repository.unlinkMember(supplierId, expectedPersonId);
+
   Future<void> archive(String supplierId) =>
       _repository.setStatus(supplierId, SupplierStatus.archived);
 
