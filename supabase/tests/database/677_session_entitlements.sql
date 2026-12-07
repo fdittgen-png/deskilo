@@ -106,7 +106,8 @@ insert into public.member_credits (id, workspace_id, member_id, half_days, sourc
   (pg_temp.u(1100), pg_temp.u(101), pg_temp.u(202), 10, 'carnet');
 
 -- ── who reads and who spends ──
-select is(pg_temp.run_as(2, 'select count(*)::text from public.session_entitlements'), '2', 'a person reads what they hold, and only that');
+-- #4718: the catalogue also holds the place engine's carnet (and the share) as half-days; the sessions are the studio's
+select is(pg_temp.run_as(2, 'select count(*)::text from public.session_entitlements where unit = ''session'''), '2', 'a person reads what they hold, and only that');
 select is(pg_temp.run_as(2, format('select public.session_entitlement_take(%L, %L)::text', pg_temp.u(101), pg_temp.u(801))),
           'ERR 42501', 'a member does not spend for a booking: only the server''s booking command does');
 select is(left(pg_temp.run_as(2, format($s$insert into public.session_entitlements (workspace_id, member_id, product_id, product,
