@@ -7208,7 +7208,7 @@ Consegna documenti a Pennylane o a Business Central, e l'altro sistema deve sape
 
 **Destinatari:** Proprietario · Amministratore fatturazione
 
-Tiene i libri in DesKilo e vuole vedere in un unico posto i conti di ogni sede e il conto su cui registra ogni tipo di scrittura. (#4645)
+Tiene i libri in DesKilo e vuole vedere in un unico posto i conti di ogni sede e il conto su cui registra ogni tipo di scrittura.
 
 **Passaggi**
 

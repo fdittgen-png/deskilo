@@ -7208,7 +7208,7 @@ You deliver documents to Pennylane or Business Central, and the other system nee
 
 **Audience:** Owner · Billing administrator
 
-You keep the books in DesKilo and want each site's accounts, and the account each kind of entry books to, in one place. (#4645)
+You keep the books in DesKilo and want each site's accounts, and the account each kind of entry books to, in one place.
 
 **Steps**
 

@@ -1433,7 +1433,7 @@ Vous remettez des documents à Pennylane ou à Business Central, et l'autre syst
 
 **Public:** Propriétaire · Administrateur·rice facturation
 
-Vous tenez les livres dans DesKilo et voulez voir au même endroit les comptes de chaque site et le compte où passe chaque type d’écriture. (#4645)
+Vous tenez les livres dans DesKilo et voulez voir au même endroit les comptes de chaque site et le compte où passe chaque type d’écriture.
 
 **Étapes**
 

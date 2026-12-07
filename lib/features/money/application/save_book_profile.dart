@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
+import '../../../core/trace/trace_logger.dart';
 import '../domain/book_chart.dart';
 import '../domain/book_profile_repository.dart';
 
@@ -59,11 +60,18 @@ class BookProfiles {
   /// #1869 B — an account, checked before it is sent.
   Future<BookSaveOutcome> saveAccount(BookAccount account) async {
     if (validateBookAccount(account).isNotEmpty) return BookSaveOutcome.invalid;
-    try {
+    return _answered(() async {
       final saved = await _repository.saveBookAccount(account);
       return saved == null ? BookSaveOutcome.stale : BookSaveOutcome.saved;
-    } on BookChartRefused catch (e) {
-      // trace-exempt: a refusal the person can act on is an answer, worded by the page
+    });
+  }
+
+  /// #4645 — [write]'s outcome, or the refusal the person can act on as one.
+  static Future<BookSaveOutcome> _answered(Future<BookSaveOutcome> Function() write) async {
+    try {
+      return await write();
+    } on BookChartRefused catch (e, st) {
+      TraceLogger.instance.warn('money', 'book chart save refused: ${e.reason.name}', error: e, stackTrace: st);
       return _refused(e);
     }
   }
@@ -74,13 +82,10 @@ class BookProfiles {
     required List<BookMapping> mappings,
   }) async {
     if (bookAccountInUse(account, mappings)) return BookSaveOutcome.inUse;
-    try {
+    return _answered(() async {
       final removed = await _repository.deleteBookAccount(account);
       return removed ? BookSaveOutcome.saved : BookSaveOutcome.stale;
-    } on BookChartRefused catch (e) {
-      // trace-exempt: a refusal the person can act on is an answer, worded by the page
-      return _refused(e);
-    }
+    });
   }
 
   /// #1869 B — the account [role] (for the rate group [qualifier]) books to
@@ -152,20 +157,23 @@ class BookProfiles {
       if (validateBookAccount(s.account).isNotEmpty) {
         return BookSaveOutcome.invalid;
       }
-      final BookAccount? saved;
-      try {
-        saved = savedByCode[s.account.code] ?? await _repository.saveBookAccount(s.account);
-      } on BookChartRefused catch (e) {
-        // trace-exempt: a refusal the person can act on is an answer, worded by the page
-        return _refused(e);
+      var outcome = BookSaveOutcome.saved;
+      BookAccount? saved = savedByCode[s.account.code];
+      if (saved == null) {
+        outcome = await _answered(() async {
+          saved = await _repository.saveBookAccount(s.account);
+          return saved == null ? BookSaveOutcome.stale : BookSaveOutcome.saved;
+        });
       }
-      if (saved == null) return BookSaveOutcome.stale;
-      savedByCode[s.account.code] = saved;
+      final kept = saved;
+      if (outcome != BookSaveOutcome.saved) return outcome;
+      if (kept == null) return BookSaveOutcome.stale;
+      savedByCode[s.account.code] = kept;
       if (!roles.add('${s.role.wire}:${s.qualifier}')) continue;
       final mapped = await saveMapping(
         role: s.role,
         qualifier: s.qualifier,
-        account: saved,
+        account: kept,
         effectiveFrom: effectiveFrom,
         current: current,
       );

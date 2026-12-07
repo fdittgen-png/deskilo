@@ -7635,7 +7635,7 @@ Entrega documentos a Pennylane o a Business Central, y el otro sistema necesita 
 
 **Público:** Propietario · Administrador/a de facturación
 
-Lleva los libros en DesKilo y quiere ver en un solo lugar las cuentas de cada sede y la cuenta en la que se registra cada tipo de asiento. (#4645)
+Lleva los libros en DesKilo y quiere ver en un solo lugar las cuentas de cada sede y la cuenta en la que se registra cada tipo de asiento.
 
 **Pasos**
 

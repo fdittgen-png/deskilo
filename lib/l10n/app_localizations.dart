@@ -9284,7 +9284,7 @@ abstract class AppLocalizations {
   /// #4645 chart of accounts page
   ///
   /// In en, this message translates to:
-  /// **'At most {max} characters.'**
+  /// **'{max, plural, one{At most {max} character.} other{At most {max} characters.}}'**
   String bookAccountNameTooLong(int max);
 
   /// #4645 chart of accounts page
@@ -9389,12 +9389,6 @@ abstract class AppLocalizations {
   /// **'The server did not take it. Try again in a moment.'**
   String get bookChartRefused;
 
-  /// #4645 chart of accounts page
-  ///
-  /// In en, this message translates to:
-  /// **'Site'**
-  String get bookChartSite;
-
   /// #1869 B chart of accounts
   ///
   /// In en, this message translates to:
@@ -9404,7 +9398,7 @@ abstract class AppLocalizations {
   /// #4645 chart of accounts page
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{Add this account} other{Add these {count} accounts}}'**
+  /// **'{count, plural, one{Add this account} other{Add these {count} accounts}}'**
   String bookChartSuggestedAdd(int count);
 
   /// #4645 chart of accounts page
@@ -9416,7 +9410,7 @@ abstract class AppLocalizations {
   /// #4645 chart of accounts page
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{Finish the suggested chart: 1 account is missing} other{Finish the suggested chart: {count} accounts are missing}}'**
+  /// **'{count, plural, one{Finish the suggested chart: 1 account is missing} other{Finish the suggested chart: {count} accounts are missing}}'**
   String bookChartSuggestedFinish(int count);
 
   /// #4645 chart of accounts page

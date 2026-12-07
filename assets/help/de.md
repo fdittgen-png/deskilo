@@ -7208,7 +7208,7 @@ Sie liefern Belege an Pennylane oder Business Central, und das andere System mus
 
 **Zielgruppe:** Inhaber · Abrechnungsadministrator:in
 
-Sie führen die Bücher in DesKilo und möchten die Konten jedes Standorts und das Konto, auf das jede Buchungsart bucht, an einer Stelle sehen. (#4645)
+Sie führen die Bücher in DesKilo und möchten die Konten jedes Standorts und das Konto, auf das jede Buchungsart bucht, an einer Stelle sehen.
 
 **Schritte**
 

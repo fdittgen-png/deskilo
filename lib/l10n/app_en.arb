@@ -7743,7 +7743,7 @@
   "@bookAccountNameRequired": {
     "description": "#4645 chart of accounts page"
   },
-  "bookAccountNameTooLong": "At most {max} characters.",
+  "bookAccountNameTooLong": "{max, plural, one{At most {max} character.} other{At most {max} characters.}}",
   "@bookAccountNameTooLong": {
     "description": "#4645 chart of accounts page",
     "placeholders": {
@@ -7825,15 +7825,11 @@
   "@bookChartRefused": {
     "description": "#4645 chart of accounts page"
   },
-  "bookChartSite": "Site",
-  "@bookChartSite": {
-    "description": "#4645 chart of accounts page"
-  },
   "bookChartSuggest": "Start from the suggested chart",
   "@bookChartSuggest": {
     "description": "#1869 B chart of accounts"
   },
-  "bookChartSuggestedAdd": "{count, plural, =1{Add this account} other{Add these {count} accounts}}",
+  "bookChartSuggestedAdd": "{count, plural, one{Add this account} other{Add these {count} accounts}}",
   "@bookChartSuggestedAdd": {
     "description": "#4645 chart of accounts page",
     "placeholders": {
@@ -7846,7 +7842,7 @@
   "@bookChartSuggestedDone": {
     "description": "#4645 chart of accounts page"
   },
-  "bookChartSuggestedFinish": "{count, plural, =1{Finish the suggested chart: 1 account is missing} other{Finish the suggested chart: {count} accounts are missing}}",
+  "bookChartSuggestedFinish": "{count, plural, one{Finish the suggested chart: 1 account is missing} other{Finish the suggested chart: {count} accounts are missing}}",
   "@bookChartSuggestedFinish": {
     "description": "#4645 chart of accounts page",
     "placeholders": {

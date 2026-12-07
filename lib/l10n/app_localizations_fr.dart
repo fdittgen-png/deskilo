@@ -5942,7 +5942,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String bookAccountNameTooLong(int max) {
-    return '$max caractères au plus.';
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: '$max caractères au plus.',
+      one: '$max caractère au plus.',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -5973,7 +5979,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get bookAccountSaved => 'Compte enregistré.';
 
   @override
-  String get bookAccountType => 'Type';
+  String get bookAccountType => 'Type de compte';
 
   @override
   String get bookAuthorityExternal => 'Logiciel externe';
@@ -6002,9 +6008,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Le serveur ne l’a pas accepté. Réessayez dans un instant.';
 
   @override
-  String get bookChartSite => 'Site';
-
-  @override
   String get bookChartSuggest => 'Partir du plan proposé';
 
   @override
@@ -6013,7 +6016,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: 'Ajouter ces $count comptes',
-      one: 'Ajouter ce compte',
+      one: 'Ajouter $count compte',
     );
     return '$_temp0';
   }
@@ -6027,7 +6030,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: 'Terminer le plan proposé : $count comptes manquent',
-      one: 'Terminer le plan proposé : 1 compte manque',
+      one: 'Terminer le plan proposé : $count compte manque',
     );
     return '$_temp0';
   }

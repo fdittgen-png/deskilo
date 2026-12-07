@@ -25,8 +25,6 @@ import '../../../../core/ui/kit/page_title.dart';
 import '../../../../core/ui/kit/records_table.dart';
 import '../../../../core/ui/kit/status_chip.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../workspace/domain/site.dart';
-import '../../../workspace/domain/workspace.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../domain/book_chart.dart';
 import '../../providers/book_profile_providers.dart';
@@ -57,7 +55,7 @@ class _ChartOfAccountsScreenState extends ConsumerState<ChartOfAccountsScreen> {
     final workspace = ref.watch(currentWorkspaceProvider).value;
     final sites = ref.watch(sitesProvider);
     final chart = ref.watch(bookChartProvider);
-    final all = sites.value ?? const <Site>[]; // empty-ok: no site read names no picker; the body says the failure
+    final all = sites.value ?? const []; // empty-ok: no site read names no picker; the body says the failure
     final site = all.where((s) => s.id == (_siteId ?? widget.siteId)).firstOrNull ?? all.firstOrNull;
     return DefaultTabController(
       length: 2,
@@ -71,7 +69,6 @@ class _ChartOfAccountsScreenState extends ConsumerState<ChartOfAccountsScreen> {
                 key: const ValueKey('book-chart-site'),
                 value: site.id,
                 underline: const SizedBox.shrink(),
-                hint: Text(l10n.bookChartSite),
                 items: [for (final s in all) DropdownMenuItem(value: s.id, child: Text(s.name))],
                 onChanged: (id) => setState(() => _siteId = id),
               ),
@@ -79,16 +76,15 @@ class _ChartOfAccountsScreenState extends ConsumerState<ChartOfAccountsScreen> {
               pageBarAction(
                 key: const ValueKey('book-account-add'),
                 label: l10n.bookAccountAdd,
-                onPressed: () => openBookAccountTask(
-                  context,
-                  ref,
+                onPressed: () => BookAccountTask(
                   workspaceId: workspace.id,
                   issuerSiteId: site.id,
                   mappings: chart.requireValue.mappings,
-                ),
+                ).open(context),
               ),
           ],
           bottom: TabBar(
+            key: const ValueKey('book-chart-tabs'),
             tabs: [
               Tab(key: const ValueKey('book-chart-tab-accounts'), text: l10n.bookChartTabAccounts),
               Tab(key: const ValueKey('book-chart-tab-entries'), text: l10n.bookChartTabEntries),
@@ -103,7 +99,16 @@ class _ChartOfAccountsScreenState extends ConsumerState<ChartOfAccountsScreen> {
             retryKey: const ValueKey('book-chart-retry'),
             data: (c) => workspace == null || site == null
                 ? const SizedBox.shrink()
-                : _Chart(workspace: workspace, site: site, accounts: c.accounts, mappings: c.mappings),
+                : _Chart(
+                    scope: (
+                      workspaceId: workspace.id,
+                      siteId: site.id,
+                      country: site.countryCode.isEmpty ? workspace.countryCode : site.countryCode,
+                      vatRegime: workspace.vatRegime,
+                    ),
+                    accounts: c.accounts,
+                    mappings: c.mappings,
+                  ),
           ),
         ),
       ),
@@ -112,10 +117,10 @@ class _ChartOfAccountsScreenState extends ConsumerState<ChartOfAccountsScreen> {
 }
 
 class _Chart extends ConsumerWidget {
-  const _Chart({required this.workspace, required this.site, required this.accounts, required this.mappings});
+  const _Chart({required this.scope, required this.accounts, required this.mappings});
 
-  final Workspace workspace;
-  final Site site;
+  /// The business and the site whose chart this is.
+  final ({String workspaceId, String siteId, String country, String? vatRegime}) scope;
   final List<BookAccount> accounts;
   final List<BookMapping> mappings;
 
@@ -123,28 +128,28 @@ class _Chart extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final own = [
       for (final a in accounts)
-        if (a.issuerSiteId == site.id) a,
+        if (a.issuerSiteId == scope.siteId) a,
     ]..sort((a, b) => a.code.compareTo(b.code));
     final suggested = suggestedAccounts(
-      workspaceId: workspace.id,
-      issuerSiteId: site.id,
-      countryCode: site.countryCode.isEmpty ? workspace.countryCode : site.countryCode,
-      regime: vatRegimeFromWire(workspace.vatRegime),
+      workspaceId: scope.workspaceId,
+      issuerSiteId: scope.siteId,
+      countryCode: scope.country,
+      regime: vatRegimeFromWire(scope.vatRegime),
     );
     final missing = missingSuggested(suggested, own, mappings);
-    final today = ref.watch(clockProvider).now();
+    final today = ref.watch(businessDateOfProvider)(ref.watch(clockProvider).now());
     return TabBarView(
       children: [
         _Accounts(
-          workspaceId: workspace.id,
-          siteId: site.id,
+          workspaceId: scope.workspaceId,
+          siteId: scope.siteId,
           accounts: own,
           mappings: mappings,
           today: today,
           suggested: suggested,
           missing: missing,
         ),
-        _Entries(siteId: site.id, accounts: own, mappings: mappings, today: today, suggested: suggested),
+        _Entries(siteId: scope.siteId, accounts: own, mappings: mappings, today: today, suggested: suggested),
       ],
     );
   }
@@ -170,16 +175,11 @@ class _Accounts extends ConsumerWidget {
   final List<SuggestedAccount> suggested;
   final List<SuggestedAccount> missing;
 
-  void _suggest(BuildContext context, WidgetRef ref) =>
-      openSuggestedChartTask(context, ref, missing: missing, accounts: accounts, mappings: mappings);
+  void _suggest(BuildContext context) =>
+      unawaited(SuggestedChartTask(missing: missing, accounts: accounts, mappings: mappings, today: today).open(context));
 
-  void _open(BuildContext context, WidgetRef ref, BookAccount a) => openBookAccountTask(
-    context,
-    ref,
-    workspaceId: workspaceId,
-    issuerSiteId: siteId,
-    mappings: mappings,
-    account: a,
+  void _open(BuildContext context, BookAccount a) => unawaited(
+    BookAccountTask(workspaceId: workspaceId, issuerSiteId: siteId, mappings: mappings, account: a).open(context),
   );
 
   @override
@@ -197,7 +197,7 @@ class _Accounts extends ConsumerWidget {
               alignment: AlignmentDirectional.centerStart,
               child: FilledButton(
                 key: const ValueKey('book-chart-suggest'),
-                onPressed: () => _suggest(context, ref),
+                onPressed: () => _suggest(context),
                 child: Text(l10n.bookChartSuggest),
               ),
             ),
@@ -218,7 +218,7 @@ class _Accounts extends ConsumerWidget {
             text: l10n.bookChartSuggestedFinish({for (final s in missing) s.account.code}.length),
             actionLabel: l10n.bookChartSuggest,
             actionKey: const ValueKey('book-chart-suggest'),
-            onAction: () => _suggest(context, ref),
+            onAction: () => _suggest(context),
           ),
           const FormGap(),
         ],
@@ -228,7 +228,7 @@ class _Accounts extends ConsumerWidget {
             rows: accounts,
             keyOf: (a) => a.id,
             searchText: (a) => '${a.code} ${a.name}',
-            onOpen: (a) => _open(context, ref, a),
+            onOpen: (a) => _open(context, a),
             empty: Text(l10n.bookChartEmpty),
             initialQuery: const RecordsQuery(sortColumn: 'code'),
             cardBuilder: (context, a) => ListTile(
@@ -237,7 +237,7 @@ class _Accounts extends ConsumerWidget {
               title: Text('${a.code} · ${a.name}'),
               subtitle: Text([bookAccountTypeLabel(l10n, a.type), usedBy(a)].where((t) => t.isNotEmpty).join(' · ')),
               trailing: const Icon(Icons.chevron_right),
-              onTap: () => _open(context, ref, a),
+              onTap: () => _open(context, a),
             ),
             columns: [
               RecordColumn(
@@ -341,9 +341,9 @@ class _Entries extends ConsumerWidget {
           l10n.bookRoleMappedUnreadable,
   };
 
-  void _change(BuildContext context, WidgetRef ref, BookKind k) {
+  void _change(BuildContext context, BookKind k) {
     if (!_readable(k)) return;
-    unawaited(openBookMappingTask(context, ref, issuerSiteId: siteId, kind: k, accounts: accounts, mappings: mappings));
+    unawaited(BookMappingTask(issuerSiteId: siteId, kind: k, accounts: accounts, mappings: mappings, today: today).open(context));
   }
 
   Widget _kindCell(AppLocalizations l10n, BookKind k) => Row(
@@ -364,7 +364,7 @@ class _Entries extends ConsumerWidget {
   Widget _changeCell(BuildContext context, WidgetRef ref, BookKind k) => _readable(k)
       ? TextButton(
           key: ValueKey('book-role-${_wire(k)}'),
-          onPressed: () => _change(context, ref, k),
+          onPressed: () => _change(context, k),
           child: Text(context.l10n.bookMappingChange),
         )
       : const SizedBox.shrink();
@@ -378,7 +378,7 @@ class _Entries extends ConsumerWidget {
       rows: _kinds(),
       keyOf: _wire,
       searchText: (k) => bookKindLabel(l10n, k.role, k.qualifier),
-      onOpen: (k) => _change(context, ref, k),
+      onOpen: (k) => _change(context, k),
       empty: const SizedBox.shrink(),
       cardBuilder: (context, k) => ListTile(
         contentPadding: EdgeInsets.zero,

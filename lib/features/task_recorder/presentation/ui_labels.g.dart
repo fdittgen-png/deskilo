@@ -5458,7 +5458,6 @@ Map<String, _Getter> _part11() => {
   'billingCustomerLinkSection': (l) => l.billingCustomerLinkSection,
   'billingLevelValue': (l) => l.billingLevelValue,
   'billingRulesTitle': (l) => l.billingRulesTitle,
-  'bookChartSite': (l) => l.bookChartSite,
   'bookMappingColumnAccount': (l) => l.bookMappingColumnAccount,
   'bookPeriodsEmpty': (l) => l.bookPeriodsEmpty,
   'bookReportDebitSide': (l) => l.bookReportDebitSide,

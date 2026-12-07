@@ -7,7 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/time/clock.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../domain/book_chart.dart';
@@ -28,37 +28,52 @@ List<SuggestedAccount> missingSuggested(
       s,
 ];
 
-/// Opens the suggested chart of [missing] for reading, then adding; true when it was added.
-Future<bool> openSuggestedChartTask(
-  BuildContext context,
-  WidgetRef ref, {
-  required List<SuggestedAccount> missing,
-  required List<BookAccount> accounts,
-  required List<BookMapping> mappings,
-}) {
-  final l10n = context.l10n;
-  final count = {for (final s in missing) s.account.code}.length;
-  return showAppFormSheet(
-    context,
-    AppFormSheet(
+/// The suggested chart of [missing], for reading and then adding; it answers true when it was added.
+class SuggestedChartTask extends ConsumerWidget {
+  const SuggestedChartTask({
+    super.key,
+    required this.missing,
+    required this.accounts,
+    required this.mappings,
+    required this.today,
+  });
+
+  /// The business's day: what the suggested entry kinds book from.
+  final DateTime today;
+
+  final List<SuggestedAccount> missing;
+  final List<BookAccount> accounts;
+  final List<BookMapping> mappings;
+
+  /// Opens the task beside the page at the desk, as a sheet on a phone.
+  Future<bool> open(BuildContext context) async =>
+      await showTask<bool>(context, size: TaskSize.standard, builder: (_) => this) ?? false;
+
+  Future<String?> _add(BuildContext context, WidgetRef ref) async {
+    final l10n = context.l10n;
+    final outcome = await ref.read(bookProfileCommandsProvider).adoptSuggested(
+      missing,
+      effectiveFrom: today,
+      current: mappings,
+      existing: accounts,
+    );
+    // what went through stays: the page offers to finish the rest
+    ref.invalidate(bookChartProvider);
+    final words = bookSaveWords(l10n, outcome);
+    if (words != null) return words;
+    if (context.mounted) AppSnack.success(context, l10n.bookChartSuggestedDone);
+    return null;
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final count = {for (final s in missing) s.account.code}.length;
+    return AppFormSheet(
       title: l10n.bookChartSuggest,
       submitLabel: l10n.bookChartSuggestedAdd(count),
       submitKey: const ValueKey('book-chart-suggest-add'),
-      onSubmit: () async {
-        final now = ref.read(clockProvider).now();
-        final outcome = await ref.read(bookProfileCommandsProvider).adoptSuggested(
-          missing,
-          effectiveFrom: DateTime(now.year, now.month, now.day),
-          current: mappings,
-          existing: accounts,
-        );
-        // what went through stays: the page offers to finish the rest
-        ref.invalidate(bookChartProvider);
-        final words = bookSaveWords(l10n, outcome);
-        if (words != null) return words;
-        if (context.mounted) AppSnack.success(context, l10n.bookChartSuggestedDone);
-        return null;
-      },
+      onSubmit: () => _add(context, ref),
       builder: (context, refresh) => [
         Text(l10n.bookChartSuggestedIntro),
         const FormGap(),
@@ -73,6 +88,6 @@ Future<bool> openSuggestedChartTask(
             ),
           ),
       ],
-    ),
-  );
+    );
+  }
 }

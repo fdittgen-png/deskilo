@@ -17,6 +17,7 @@
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
+import '../../../core/failure/app_failure.dart' show TypedRefusal;
 import '../../../core/vat/tax_reference_active.dart';
 
 // The vocabulary moved into the kernel (#3376); importers of this file keep
@@ -47,7 +48,7 @@ const int bookAccountNameMax = 120;
 enum BookChartRefusal { codeTaken, inUse }
 
 /// #4645 -- a save or a removal the server refused for a [reason] the page words.
-class BookChartRefused implements Exception {
+class BookChartRefused implements TypedRefusal {
   const BookChartRefused(this.reason);
 
   final BookChartRefusal reason;

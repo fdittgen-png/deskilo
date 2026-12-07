@@ -138,10 +138,10 @@ class FakeBookProfileRepository implements BookProfileRepository {
 
   @override
   Future<bool> deleteBookAccount(BookAccount a) async {
-    final i = accounts.indexWhere((x) => x.id == a.id);
-    if (i < 0 || accounts[i].revision != a.revision) return false;
+    final held = accounts.where((x) => x.id == a.id).firstOrNull;
+    if (held == null || held.revision != a.revision) return false;
     if (mappings.any((m) => m.accountId == a.id)) throw const BookChartRefused(BookChartRefusal.inUse);
-    accounts.removeAt(i);
+    accounts.remove(held);
     return true;
   }
 

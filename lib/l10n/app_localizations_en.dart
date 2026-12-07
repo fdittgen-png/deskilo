@@ -5881,7 +5881,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String bookAccountNameTooLong(int max) {
-    return 'At most $max characters.';
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'At most $max characters.',
+      one: 'At most $max character.',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -5939,9 +5945,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get bookChartRefused =>
       'The server did not take it. Try again in a moment.';
-
-  @override
-  String get bookChartSite => 'Site';
 
   @override
   String get bookChartSuggest => 'Start from the suggested chart';

@@ -87,7 +87,7 @@ const _sdkCatchCeiling = <String, int>{
   'features/editor': 1,
   'features/mcp': 4,
   'features/me': 4,
-  'features/money': 34,
+  'features/money': 33, // #4645 the books' writes answer through one helper
   'features/profile': 2,
   'features/reservations': 3,
   'features/stock': 1,

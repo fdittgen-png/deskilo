@@ -87,58 +87,49 @@ class SupabaseBookProfileRepository implements BookProfileRepository {
   }
 
   @override
-  Future<BookAccount?> saveBookAccount(BookAccount a) async {
-    try {
-      final row = await _client.rpc<dynamic>(
-        'save_book_account',
-        params: {
-          'p_workspace_id': a.workspaceId,
-          'p_issuer_site_id': a.issuerSiteId,
-          'p_id': a.id.isEmpty ? null : a.id,
-          'p_code': a.code,
-          'p_name': a.name,
-          'p_account_type': a.type.name,
-          'p_is_posting': a.isPosting,
-          'p_origin': a.origin.name,
-          'p_expected_revision': a.revision,
-        },
-      );
-      return BookAccount.fromJson(Map<String, Object?>.from(row as Map));
-    } on PostgrestException catch (e, st) {
-      // trace-exempt: a stale save is an answer, a refusal the person can act
-      // on is typed, anything else is rethrown for the caller's runGuarded.
-      if (e.code == PgCode.serializationFailure) return null;
-      _refusalOf(e);
-      Error.throwWithStackTrace(e, st);
-    }
-  }
+  Future<BookAccount?> saveBookAccount(BookAccount a) => _write(() async {
+    final row = await _client.rpc<Object?>(
+      'save_book_account',
+      params: {
+        'p_workspace_id': a.workspaceId,
+        'p_issuer_site_id': a.issuerSiteId,
+        'p_id': a.id.isEmpty ? null : a.id,
+        'p_code': a.code,
+        'p_name': a.name,
+        'p_account_type': a.type.name,
+        'p_is_posting': a.isPosting,
+        'p_origin': a.origin.name,
+        'p_expected_revision': a.revision,
+      },
+    );
+    return BookAccount.fromJson(Map<String, Object?>.from(row! as Map));
+  });
 
   @override
-  Future<bool> deleteBookAccount(BookAccount a) async {
+  Future<bool> deleteBookAccount(BookAccount a) async =>
+      await _write(() async {
+        await _client.rpc<Object?>(
+          'delete_book_account',
+          params: {'p_workspace_id': a.workspaceId, 'p_id': a.id, 'p_expected_revision': a.revision},
+        );
+        return true;
+      }) ??
+      false;
+
+  /// #4645 — one write's answer: null when it is stale; the refusals the
+  /// person can act on (0338: a code another account of the issuer has, an
+  /// account an entry kind uses) typed; anything else rethrown for the
+  /// caller's runGuarded to trace.
+  static Future<T?> _write<T>(Future<T> Function() call) async {
     try {
-      await _client.rpc<dynamic>(
-        'delete_book_account',
-        params: {
-          'p_workspace_id': a.workspaceId,
-          'p_id': a.id,
-          'p_expected_revision': a.revision,
-        },
-      );
-      return true;
+      return await call();
     } on PostgrestException catch (e, st) {
-      // trace-exempt: a stale removal is an answer, a refusal the person can
-      // act on is typed, anything else is rethrown for the caller's runGuarded.
-      if (e.code == PgCode.serializationFailure) return false;
-      _refusalOf(e);
+      // trace-exempt: a stale write is an answer and a typed refusal is worded by the page; the rest is rethrown
+      if (e.code == PgCode.serializationFailure) return null;
+      if (e.code == PgCode.uniqueViolation) throw const BookChartRefused(BookChartRefusal.codeTaken);
+      if (e.code == PgCode.objectInUse) throw const BookChartRefused(BookChartRefusal.inUse);
       Error.throwWithStackTrace(e, st);
     }
-  }
-
-  /// #4645 — throws the typed refusal of [e] when it is one (0338: a code
-  /// another account of the issuer has; an account an entry kind uses).
-  static void _refusalOf(PostgrestException e) {
-    if (e.code == PgCode.uniqueViolation) throw const BookChartRefused(BookChartRefusal.codeTaken);
-    if (e.code == PgCode.objectInUse) throw const BookChartRefused(BookChartRefusal.inUse);
   }
 
   @override
@@ -150,27 +141,20 @@ class SupabaseBookProfileRepository implements BookProfileRepository {
     required DateTime effectiveFrom,
     required int expectedRevision,
     String? qualifier,
-  }) async {
-    try {
-      final row = await _client.rpc<dynamic>(
-        'save_book_mapping',
-        params: {
-          'p_workspace_id': workspaceId,
-          'p_issuer_site_id': issuerSiteId,
-          'p_role': qualifier == null ? role.wire : '${role.wire}:$qualifier',
-          'p_account_id': accountId,
-          'p_effective_from': bookDate(effectiveFrom),
-          'p_expected_revision': expectedRevision,
-        },
-      );
-      return BookMapping.fromJson(Map<String, Object?>.from(row as Map));
-    } on PostgrestException catch (e, st) {
-      // trace-exempt: a stale save is an answer, anything else is rethrown
-      // for the caller's runGuarded to trace.
-      if (e.code == PgCode.serializationFailure) return null;
-      Error.throwWithStackTrace(e, st);
-    }
-  }
+  }) => _write(() async {
+    final row = await _client.rpc<Object?>(
+      'save_book_mapping',
+      params: {
+        'p_workspace_id': workspaceId,
+        'p_issuer_site_id': issuerSiteId,
+        'p_role': qualifier == null ? role.wire : '${role.wire}:$qualifier',
+        'p_account_id': accountId,
+        'p_effective_from': bookDate(effectiveFrom),
+        'p_expected_revision': expectedRevision,
+      },
+    );
+    return BookMapping.fromJson(Map<String, Object?>.from(row! as Map));
+  });
 
   @override
   Future<PostingSet> fetchPostings(
