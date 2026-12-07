@@ -8,7 +8,7 @@
 -- business asked's member is recorded in its own table. The host reads its links of a kind with the business's name
 -- once confirmed; the admin asked reads who asks for whom and nothing else. Rolled back.
 begin;
-select plan(24);
+select plan(28);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -105,6 +105,16 @@ select is((pg_temp.j(pg_temp.as_user(2, format('select public.party_links_asked_
   'the admin asked reads who asks for whom, nothing else of the host');
 select is(pg_temp.as_user(3, format('select public.party_links_asked_v1(%L)::text', pg_temp.u(102))), 'ERR DKN01',
   'a plain member of the business asked reads none');
+select is(pg_temp.as_user(4, 'select count(*)::text from public.party_links where subject_kind = ''teacher'''), '1',
+  'who manages the teachers reads the teacher''s link row');
+select is(pg_temp.as_user(4, 'select count(*)::text from public.party_links where subject_kind = ''supplier'''), '0',
+  'and no supplier''s link row');
+update public.workspaces set role_permissions = '{"member": ["managePurchases"]}' where id = pg_temp.u(101);
+select is(pg_temp.as_user(4, 'select count(*)::text from public.party_links where subject_kind = ''supplier'''), '1',
+  'who manages the purchases reads the supplier''s link row');
+select is(pg_temp.as_user(4, 'select count(*)::text from public.party_links where subject_kind = ''teacher'''), '0',
+  'and no teacher''s link row');
+update public.workspaces set role_permissions = '{"member": ["manageServices"]}' where id = pg_temp.u(101);
 
 -- ── deciding ──
 select is(pg_temp.decide(3, current_setting('t.l1'), true), 'ERR DKU04', 'a plain member does not decide: the link is unknown to them');

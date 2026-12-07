@@ -13,7 +13,7 @@
 --     supplier, suppliers; exactly one, by `subject_kind`), the business asked, the state requested -> confirmed |
 --     refused, then revoked; when, and who of the host asked or revoked. A new request after a refusal is a new row; at
 --     most one live (requested or confirmed) link per subject and business. A link goes with its teacher or supplier
---     (on delete cascade). The host reads its rows through `party_links_v1(ws, kind)`: whoever manages the teachers
+--     (on delete cascade); a row is read only with its own kind's right (party_links_by_kind). The host reads its rows through `party_links_v1(ws, kind)`: whoever manages the teachers
 --     (manageServices) or the suppliers (managePurchases), each its own kind, with the business's name once it confirmed.
 --   * `party_link_decisions`: who of the business asked decided or revoked -- its own record, read by whoever manages
 --     its members; the host's rows carry no member of another business.
@@ -58,6 +58,12 @@ create table public.party_links (
 );
 select public.ensure_system_columns('party_links');
 select public.ensure_table_guards('public.party_links', array['manageServices', 'managePurchases']);
+-- each kind is read by its own right: who manages the teachers reads no supplier's link, and the other way round
+create policy party_links_by_kind on public.party_links as restrictive for select to authenticated
+  using (case subject_kind
+           when 'teacher' then workspace_id in (select public.workspaces_permitting(array['manageServices']))
+           else workspace_id in (select public.workspaces_permitting(array['managePurchases']))
+         end);
 create unique index party_links_one_live on public.party_links
   (coalesce(practitioner_id, supplier_id), target_workspace_id) where state in ('requested', 'confirmed');
 create index party_links_target_idx on public.party_links (target_workspace_id);
