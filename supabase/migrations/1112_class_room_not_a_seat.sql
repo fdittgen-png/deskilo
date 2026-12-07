@@ -12,6 +12,7 @@
 -- * the place's shape allows desk, office and level only.
 -- The guards (1105) and the class and room spans (1109) already walk the plan's hierarchy and need no change.
 
+-- restates 1105
 create or replace function public.session_rooms_place_rule()
 returns trigger language plpgsql security definer set search_path = public as $fn$
 declare
