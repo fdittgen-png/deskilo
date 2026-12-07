@@ -29,6 +29,7 @@ import '../../money/providers/money_providers.dart' show allServicesProvider;
 import '../../workspace/providers/workspace_providers.dart' show currentWorkspaceProvider, readyWorkspaceContextProvider;
 import '../application/session_resource_commands.dart';
 import '../domain/session_resources.dart';
+import '../providers/practitioner_record_cards.dart';
 import '../providers/session_providers.dart';
 import 'practitioner_hours_fields.dart';
 
@@ -180,6 +181,9 @@ abstract final class _Editor {
             ),
           ),
           PractitionerHoursFields(draft: hours),
+          // #4690 -- what other features draw on a teacher's record (the business the teacher is)
+          if (held != null)
+            for (final card in ref.read(practitionerRecordCardsProvider)) card(workspaceId, held.id, held.displayName),
         ],
       ),
     );

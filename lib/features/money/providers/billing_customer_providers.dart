@@ -6,12 +6,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../application/billing_access_commands.dart';
 import '../application/billing_customer_commands.dart';
 import '../application/billing_party_link_commands.dart';
+import '../application/party_link_commands.dart';
 import '../data/supabase_billing_access_repository.dart';
 import '../data/supabase_billing_customer_repository.dart';
 import '../data/supabase_billing_party_link_repository.dart';
+import '../data/supabase_party_link_repository.dart';
 import '../domain/billing_access.dart';
 import '../domain/billing_customer.dart';
 import '../domain/billing_party_link.dart';
+import '../domain/party_link.dart';
 import 'credit_providers.dart';
 
 final billingCustomerRepositoryProvider = Provider<BillingCustomerRepository>(
@@ -79,3 +82,25 @@ final billingPartyLinkCodesProvider = FutureProvider.autoDispose
           ref.watch(billingPartyLinkRepositoryProvider).codesOf(workspaceId),
       retry: (_, _) => null,
     );
+
+/// #4690 -- the links of teachers and suppliers to the businesses they are (1109).
+final partyLinkRepositoryProvider = Provider<PartyLinkRepository>(
+  (ref) => SupabasePartyLinkRepository(ref.watch(moneyClientProvider)),
+);
+
+/// Asking, answering and ending a teacher's or a supplier's link.
+final partyLinkCommandProvider = Provider<PartyLinkCommands>(
+  (ref) => PartyLinkCommands(ref.watch(partyLinkRepositoryProvider)),
+);
+
+/// The host's links of one kind. No silent retry: a refusal is shown, never read as "no link".
+final partyLinksProvider = FutureProvider.autoDispose.family<List<PartyLink>, (String, PartyLinkKind)>(
+  (ref, key) => ref.watch(partyLinkRepositoryProvider).linksOf(key.$1, key.$2),
+  retry: (_, _) => null,
+);
+
+/// The teachers' and suppliers' links other businesses asked of this one, for its admin.
+final askedPartyLinksProvider = FutureProvider.autoDispose.family<List<AskedPartyLink>, String>(
+  (ref, workspaceId) => ref.watch(partyLinkRepositoryProvider).askedOf(workspaceId),
+  retry: (_, _) => null,
+);

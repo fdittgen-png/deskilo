@@ -146,7 +146,7 @@ Future<void> main() async {
         audienceMembersFromReservations, // #2575
         myReservationsSourcesFromMe, // #2553
         pendingAdmissionsFromMe, // #3696
-        financeHostsFromMe, memberRolesFromFeatures, // #2557, #4690
+        financeHostsFromMe, ...memberRolesFromFeatures, // #2557, #4690
         financeHomeFromMe, // #3556
         financeWorkspaceEntryFromApp, // #3556 1b
         financeBilledEntryFromApp, // #4165

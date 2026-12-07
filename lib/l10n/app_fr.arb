@@ -7325,6 +7325,7 @@
   "eventOutcomePending": "En attente d'une décision",
   "eventOutcomeRejected": "Refusé",
   "eventOutcomeWithdrawn": "Retiré",
+  "eventPartyLinkRequested": "Une entreprise demande de confirmer que l’un de ses enseignants ou fournisseurs est cette entreprise.",
   "eventPaymentAttemptNoticeEnded": "terminé depuis",
   "eventPaymentAttemptNoticeRead": "vérifié depuis",
   "eventPaymentAttemptNoticeSettled": "payé depuis",
@@ -7473,6 +7474,7 @@
   "@eventTypeMemberStatusChange": {
     "description": "#982 validation domains: eventTypeMemberStatusChange"
   },
+  "eventTypePartyLinkRequested": "Demande de lien d’un enseignant ou fournisseur",
   "eventTypePayment": "Paiement",
   "eventTypePaymentAttemptUnreadable": "Paiement non vérifié",
   "eventTypePaymentInstructionsChange": "Changement du compte bancaire",
@@ -15802,6 +15804,13 @@
       }
     }
   },
+  "partyLinkAskedSupplier": "{host} demande de lier son fournisseur {name} à cette entreprise",
+  "partyLinkAskedTeacher": "{host} demande de lier son enseignant {name} à cette entreprise",
+  "partyLinkEndAsk": "Mettre fin au lien de {name} avec son entreprise ?",
+  "partyLinkIntroSupplier": "Un fournisseur qui a sa propre entreprise sur DesKilo : saisissez le code de liaison que cette entreprise vous a donné ; son administrateur confirme. Le lien dit qui est le fournisseur ; il ne lit rien et n’accorde rien.",
+  "partyLinkIntroTeacher": "Un enseignant qui a sa propre entreprise sur DesKilo : saisissez le code de liaison que cette entreprise vous a donné ; son administrateur confirme. Le lien dit qui est l’enseignant ; il ne lit rien et n’accorde rien.",
+  "partyLinkTitle": "Son entreprise",
+  "partyLinksAskedTitle": "Enseignants et fournisseurs",
   "payConfigConfigured": "Configuré",
   "payConfigIntro": "Saisissez chaque prestataire de paiement à proposer. Les clés sont stockées en sécurité sur le serveur et ne sont plus affichées.",
   "payConfigNotConfigured": "Non configuré",

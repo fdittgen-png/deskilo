@@ -1,0 +1,78 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #4690 step 3 -- a teacher's or a supplier's link to the business it is, over the RPCs of 1109. A refusal reaches the
+// caller as the server raised it: the command door (runCommand) reads its code, and nothing is retried here.
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+import '../domain/billing_party_link.dart';
+import '../domain/party_link.dart';
+
+class SupabasePartyLinkRepository implements PartyLinkRepository {
+  const SupabasePartyLinkRepository(this._client);
+
+  final SupabaseClient _client;
+
+  static PartyLink _linkOf(JsonReader r) => PartyLink(
+    id: r.string('link_id'),
+    kind: PartyLinkKind.fromWire(r.stringOrNull('subject_kind')),
+    subjectId: r.string('subject_id'),
+    targetWorkspaceId: r.string('target_workspace_id'),
+    state: BillingPartyLinkState.fromWire(r.stringOrNull('state')),
+    requestedAt: r.dateTime('requested_at'),
+    decidedAt: r.dateTimeOrNull('decided_at'),
+    revokedAt: r.dateTimeOrNull('revoked_at'),
+    business: r.stringOr('business'),
+  );
+
+  static AskedPartyLink _askedOf(JsonReader r) => AskedPartyLink(
+    id: r.string('link_id'),
+    kind: PartyLinkKind.fromWire(r.stringOrNull('subject_kind')),
+    host: r.stringOr('host'),
+    subject: r.stringOr('subject'),
+    state: BillingPartyLinkState.fromWire(r.stringOrNull('state')),
+    requestedAt: r.dateTime('requested_at'),
+  );
+
+  Future<List<T>> _rows<T>(String fn, Map<String, Object?> params, T Function(JsonReader) read) async {
+    final rows = await _client.rpc<Object?>(fn, params: params);
+    if (rows is! List) return const [];
+    return [for (final row in rows) read(JsonReader.of(row, context: fn))];
+  }
+
+  @override
+  Future<List<PartyLink>> linksOf(String workspaceId, PartyLinkKind kind) =>
+      _rows('party_links_v1', {'p_workspace_id': workspaceId, 'p_kind': kind.wire}, _linkOf);
+
+  @override
+  Future<List<AskedPartyLink>> askedOf(String workspaceId) =>
+      _rows('party_links_asked_v1', {'p_workspace_id': workspaceId}, _askedOf);
+
+  @override
+  Future<PartyLink> request(
+    String workspaceId,
+    PartyLinkKind kind,
+    String subjectId,
+    String code,
+    String requestId,
+  ) async {
+    final answer = await _client.rpc<Object?>(
+      'request_party_link_v1',
+      params: {
+        'p_workspace_id': workspaceId,
+        'p_kind': kind.wire,
+        'p_subject_id': subjectId,
+        'p_code': code,
+        'p_request_id': requestId,
+      },
+    );
+    return _linkOf(JsonReader.of(answer, context: 'request_party_link_v1'));
+  }
+
+  @override
+  Future<void> decide(String linkId, {required bool accept}) =>
+      _client.rpc<Object?>('decide_party_link_v1', params: {'p_link_id': linkId, 'p_accept': accept});
+
+  @override
+  Future<void> revoke(String linkId) => _client.rpc<Object?>('revoke_party_link_v1', params: {'p_link_id': linkId});
+}

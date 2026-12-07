@@ -1,0 +1,45 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #4690 step 3 -- the one door for a teacher's or a supplier's link to its business. A code that cannot be a link
+// code is refused here, in the words the server gives a code of no business (nothing is sent); the server decides the
+// rest (1109). The refusals are those of the billing customers' links.
+import '../../../core/data/app_failure_from.dart';
+import '../../../core/failure/app_failure.dart';
+import '../domain/billing_party_link.dart';
+import '../domain/party_link.dart';
+
+class PartyLinkCommands {
+  const PartyLinkCommands(this._repository);
+
+  final PartyLinkRepository _repository;
+
+  /// The host asks to link [subjectId] to the business whose code was typed.
+  Future<CommandOutcome<PartyLink>> request(
+    String workspaceId,
+    PartyLinkKind kind,
+    String subjectId,
+    String typedCode,
+    String requestId,
+  ) {
+    final code = billingPartyLinkCodeOf(typedCode);
+    if (code == null) {
+      return Future.value(
+        const CommandRefused(
+          Refusal(cause: BillingPartyLinkRefusal(BillingPartyLinkRefusalKind.unknownBusiness)),
+        ),
+      );
+    }
+    return runCommand(
+      () => _repository.request(workspaceId, kind, subjectId, code, requestId),
+      what: 'party link not asked',
+    );
+  }
+
+  /// An admin of the business asked confirms or refuses.
+  Future<CommandOutcome<void>> decide(String linkId, {required bool accept}) =>
+      runCommand(() => _repository.decide(linkId, accept: accept), what: 'party link not answered');
+
+  /// Either side ends a link.
+  Future<CommandOutcome<void>> revoke(String linkId) =>
+      runCommand(() => _repository.revoke(linkId), what: 'party link not ended');
+}
