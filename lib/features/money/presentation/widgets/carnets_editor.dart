@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/i18n/workspace_currency.dart';
 import '../../../../core/l10n/context_l10n.dart';
@@ -15,6 +16,7 @@ import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/records_in_section.dart';
 import '../../../../core/ui/kit/records_table.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../application/carnets.dart';
 import '../../domain/credit_product.dart';
 import '../../providers/credit_providers.dart';
@@ -182,30 +184,20 @@ Future<void> _showCarnetSheet(
 }) async {
   final l10n = context.l10n;
   final format = appFormatOf(context);
-  final fields = FormControllers({
-    _F.name: product?.name ?? '',
-    _F.halfDays: product == null ? '' : '${product.halfDays}',
-    _F.price: product == null ? '' : amountInputText(product.priceCents, currency: WorkspaceCurrency.code, locale: format.locale),
-    _F.validity: product?.validityMonths?.toString() ?? '',
-  });
+  final fields = FormControllers(_carnetStart(product, format));
+  // #4689 -- a new carnet or a correction: its words and the keys of its fields
+  final (title, submit, key) = product == null
+      ? (l10n.carnetAdd, l10n.carnetAdd, 'carnet')
+      : (l10n.carnetEdit, MaterialLocalizations.of(context).saveButtonLabel, 'carnet-edit');
   final saved = await showTask<bool>(
     context,
     size: TaskSize.standard,
     builder: (_) => AppFormSheet(
-      title: product == null ? l10n.carnetAdd : l10n.carnetEdit,
-      submitLabel: product == null ? l10n.carnetAdd : MaterialLocalizations.of(context).saveButtonLabel,
+      title: title,
+      submitLabel: submit,
       submitKey: ValueKey(product == null ? 'carnet-add' : 'carnet-edit-save'),
       onDispose: fields.dispose,
-      validate: () {
-        final halfDays = int.tryParse(fields.text(_F.halfDays).trim());
-        final validity = fields.text(_F.validity).trim();
-        return {
-          if (fields.text(_F.name).trim().isEmpty) _F.name: l10n.sessionNameRequired,
-          if (halfDays == null || halfDays < 1 || halfDays > 500) _F.halfDays: l10n.carnetHalfDaysRange,
-          if (format.parseMinor(fields.text(_F.price)) == null) _F.price: l10n.fieldProblemNotANumber,
-          if (validity.isNotEmpty && int.tryParse(validity) == null) _F.validity: l10n.carnetValidityInvalid,
-        };
-      },
+      validate: () => _carnetProblems(fields, l10n, format),
       onSubmit: () async {
         try {
           final validity = fields.text(_F.validity).trim();
@@ -227,14 +219,14 @@ Future<void> _showCarnetSheet(
           const FormGap(),
         ],
         AppTextField(
-          key: ValueKey(product == null ? 'carnet-name' : 'carnet-edit-name'),
+          key: ValueKey('$key-name'),
           controller: fields[_F.name],
           fieldKey: _F.name,
           label: l10n.carnetName,
         ),
         const FormGap(),
         AppTextField(
-          key: ValueKey(product == null ? 'carnet-half-days' : 'carnet-edit-half-days'),
+          key: ValueKey('$key-half-days'),
           controller: fields[_F.halfDays],
           fieldKey: _F.halfDays,
           keyboardType: TextInputType.number,
@@ -243,7 +235,7 @@ Future<void> _showCarnetSheet(
         ),
         const FormGap(),
         AppAmountField(
-          key: ValueKey(product == null ? 'carnet-price' : 'carnet-edit-price'),
+          key: ValueKey('$key-price'),
           controller: fields[_F.price],
           fieldKey: _F.price,
           label: l10n.servicesPrice,
@@ -252,7 +244,7 @@ Future<void> _showCarnetSheet(
         ),
         const FormGap(),
         AppTextField(
-          key: ValueKey(product == null ? 'carnet-validity' : 'carnet-edit-validity'),
+          key: ValueKey('$key-validity'),
           controller: fields[_F.validity],
           fieldKey: _F.validity,
           keyboardType: TextInputType.number,
@@ -263,4 +255,26 @@ Future<void> _showCarnetSheet(
     ),
   );
   if ((saved ?? false) && context.mounted) AppSnack.success(context, l10n.billingSaved);
+}
+
+/// #4689 -- what a carnet's fields start with: empty for a new one, its own values for a correction.
+Map<String, String> _carnetStart(CreditProduct? product, AppFormat format) => product == null
+    ? const {_F.name: '', _F.halfDays: '', _F.price: '', _F.validity: ''}
+    : {
+        _F.name: product.name,
+        _F.halfDays: '${product.halfDays}',
+        _F.price: amountInputText(product.priceCents, currency: WorkspaceCurrency.code, locale: format.locale),
+        _F.validity: product.validityMonths?.toString() ?? '',
+      };
+
+/// #4650 -- what is wrong with a carnet's fields, by field.
+Map<String, String> _carnetProblems(FormControllers fields, AppLocalizations l10n, AppFormat format) {
+  final halfDays = int.tryParse(fields.text(_F.halfDays).trim());
+  final validity = fields.text(_F.validity).trim();
+  return {
+    if (fields.text(_F.name).trim().isEmpty) _F.name: l10n.sessionNameRequired,
+    if (halfDays == null || halfDays < 1 || halfDays > 500) _F.halfDays: l10n.carnetHalfDaysRange,
+    if (format.parseMinor(fields.text(_F.price)) == null) _F.price: l10n.fieldProblemNotANumber,
+    if (validity.isNotEmpty && int.tryParse(validity) == null) _F.validity: l10n.carnetValidityInvalid,
+  };
 }
