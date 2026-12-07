@@ -3117,6 +3117,7 @@ A payment-term profile says when an invoice or a bill falls due: the days after 
 3. On a profile, tap the star to make it the default, or **Retire** to stop offering it; a retired profile comes back with **Bring back**.
 4. For a member, open their page: the **Payment conditions** card names the profile their invoices are due after. An administrator who may change payment conditions picks another **Payment-term profile** and taps **Ask for this profile**; the change goes to validation like a change of the conditions' text.
 5. For a supplier, open its **Contacts** and pick its **Payment-term profile** under the terms agreed with it.
+6. On a quote or a standalone invoice, **Payment terms** shows **The customer's terms**; pick another profile where this one document is due otherwise. An invoice then proposes its due date from that profile.
 
 **Good to know**
 
@@ -3125,6 +3126,7 @@ A payment-term profile says when an invoice or a bill falls due: the days after 
 - A bill proposes its due date from its supplier's profile, else from the supplier's days.
 - The default profile is never retired: make another one the default first. A profile is never deleted.
 - The texts the business already printed as its payment conditions are kept in a built-in profile, **The business's terms**, which is the default where the reminder settings state their days.
+- A quote keeps the profile it was sent with; an amendment starts from it, and the invoice made from the accepted quote is issued under it. The issued invoice prints that profile's conditions, not the customer's.
 
 <!-- anchor: user.money.supplier.contacts -->
 ### Supplier contacts and terms

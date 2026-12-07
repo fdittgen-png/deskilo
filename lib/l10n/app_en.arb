@@ -13874,6 +13874,18 @@
   "@documentLanguageTitle": {
     "description": "Title of the setting (Region & formats) for the language reminders, documents and push messages are written in"
   },
+  "documentTermsCustomer": "The customer's terms",
+  "@documentTermsCustomer": {
+    "description": "#4712: the picker's first choice: the document names no profile and follows the customer's."
+  },
+  "documentTermsCustomerHelp": "The customer's own payment-term profile, else the business's default.",
+  "@documentTermsCustomerHelp": {
+    "description": "#4712: the helper under the picker while the customer's terms are chosen."
+  },
+  "documentTermsLabel": "Payment terms",
+  "@documentTermsLabel": {
+    "description": "#4712: label of the picker on a quote or a standalone invoice that names its payment-term profile."
+  },
   "documentsAdd": "Add a document",
   "@documentsAdd": {
     "description": "Workspace document library (#500)"

@@ -184,5 +184,8 @@
   "paymentTermsClauseDueEndOfMonth": "{days, plural, =0{Paiement à la fin du mois de facturation.} one{Paiement à {days} jour de la date de facture, fin de mois.} other{Paiement à {days} jours de la date de facture, fin de mois.}}",
   "paymentTermsClauseDiscount": "{days, plural, one{Escompte de {pct} pour paiement sous {days} jour.} other{Escompte de {pct} pour paiement sous {days} jours.}}",
   "paymentTermsClauseLatePenalty": "Pénalités de retard : {rate} par an.",
-  "paymentTermsClauseRecovery": "Indemnité forfaitaire pour frais de recouvrement : {amount}."
+  "paymentTermsClauseRecovery": "Indemnité forfaitaire pour frais de recouvrement : {amount}.",
+  "documentTermsLabel": "Conditions de paiement",
+  "documentTermsCustomer": "Conditions du client",
+  "documentTermsCustomerHelp": "Le profil de conditions de paiement du client, sinon celui de l'entreprise par défaut."
 }

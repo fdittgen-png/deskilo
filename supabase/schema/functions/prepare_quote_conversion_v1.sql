@@ -36,14 +36,15 @@ begin
   end if;
   if v_draft.id is null then
     insert into public.standalone_invoice_drafts
-      (workspace_id, subject_member_id, service_date, due_on, buyer_reference, purchase_order, lines, origin_quote_id)
+      (workspace_id, subject_member_id, service_date, due_on, buyer_reference, purchase_order, lines, origin_quote_id, payment_term_profile_id)
     values (p_workspace_id, v_q.subject_member_id, p_service_date, p_due_on,
-            v_rev.buyer_reference, v_rev.purchase_order, v_rev.lines, v_q.id)
+            v_rev.buyer_reference, v_rev.purchase_order, v_rev.lines, v_q.id, v_rev.payment_term_profile_id)
     returning * into v_draft;
   else
     perform set_config('deskilo.quote_conversion', v_draft.id::text, true);
     update public.standalone_invoice_drafts
-       set service_date = p_service_date, due_on = p_due_on, revision = revision + 1
+       set service_date = p_service_date, due_on = p_due_on, revision = revision + 1,
+           payment_term_profile_id = v_rev.payment_term_profile_id
      where id = v_draft.id returning * into v_draft;
     perform set_config('deskilo.quote_conversion', '', true);
   end if;

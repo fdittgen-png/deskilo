@@ -10622,6 +10622,16 @@ class AppLocalizationsFr extends AppLocalizations {
       'Langue des courriers et des notifications';
 
   @override
+  String get documentTermsCustomer => 'Conditions du client';
+
+  @override
+  String get documentTermsCustomerHelp =>
+      'Le profil de conditions de paiement du client, sinon celui de l\'entreprise par défaut.';
+
+  @override
+  String get documentTermsLabel => 'Conditions de paiement';
+
+  @override
   String get documentsAdd => 'Ajouter un document';
 
   @override
