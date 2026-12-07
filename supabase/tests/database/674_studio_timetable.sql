@@ -104,7 +104,7 @@ select is(pg_temp.srv($s$select public.session_generate(pg_temp.u(701), '2030-02
 select is((select count(*)::int from public.sessions s where s.entry_id = pg_temp.u(701) and s.recurrence_date = '2030-01-15'), 0,
           'none on the closure day');
 select is(pg_temp.srv($s$select public.session_generate(pg_temp.u(701), '2030-02-28')::text$s$),
-          '{"made": 0, "changed": 0, "affected": [], "cancelled": 0}', 'a second run makes nothing new');
+          '{"made": 0, "changed": 0, "skipped": [], "affected": [], "cancelled": 0}', 'a second run makes nothing new');
 select is((select count(*)::int from public.sessions s where s.entry_id = pg_temp.u(701)), 8, 'still eight');
 select is((select s.occupied from public.sessions s where s.entry_id = pg_temp.u(701) and s.recurrence_date = '2030-01-08'),
           tstzrange('2030-01-08 09:00Z', '2030-01-08 10:15Z', '[)'), 'its occupied range holds the buffer after it');
@@ -137,7 +137,7 @@ select is((select to_char(s.starts_at at time zone 'Europe/Paris', 'YYYY-MM-DD H
 insert into public.session_bookings (workspace_id, session_id, member_id, state)
 values (pg_temp.u(101), (select id from moved), pg_temp.u(202), 'booked');
 select is(pg_temp.srv($s$select public.session_generate(pg_temp.u(701), '2030-02-28')::text$s$),
-          '{"made": 0, "changed": 0, "affected": [], "cancelled": 0}', 'a rerun leaves the moved, booked session alone');
+          '{"made": 0, "changed": 0, "skipped": [], "affected": [], "cancelled": 0}', 'a rerun leaves the moved, booked session alone');
 select is((select count(*)::int from public.session_bookings b where b.session_id = (select id from moved)), 1,
           'its booking is still there');
 
