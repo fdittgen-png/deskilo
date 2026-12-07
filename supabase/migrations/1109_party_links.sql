@@ -81,6 +81,7 @@ select public.ensure_system_columns('party_link_decisions');
 select public.ensure_table_guards('public.party_link_decisions', array['manageMembers']);
 
 -- a code opens one link, of either table
+-- audience: all row readers (whoever manages the business's members reads its codes, and which link each opened)
 alter table public.billing_party_link_codes
   add column party_link_id uuid references public.party_links(id) on delete set null,
   add constraint billing_party_link_codes_party_link_used check ((party_link_id is null) or (used_at is not null)),
