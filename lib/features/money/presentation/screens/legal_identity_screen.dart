@@ -442,7 +442,11 @@ class _LegalIdentityScreenState extends ConsumerState<LegalIdentityScreen> {
               title: l10n.legalSectionStatus,
               padded: true,
               children: [
-                LegalRegimeField(value: _regime, onChanged: (value) => setState(() => _regime = value)),
+                LegalRegimeField(
+                  key: const ValueKey('legal-identity-regime-field'),
+                  value: _regime,
+                  onChanged: (value) => setState(() => _regime = value),
+                ),
                 // #919 -- an association that charges no VAT is out of its scope, not exempt within it: an exempt
                 // e-invoice asks for a seller VAT number a non-profit does not have (BR-E-02).
                 if (InvoiceLegal.isAssociationKind(_sellerKind) && _regime == VatRegime.exempt)

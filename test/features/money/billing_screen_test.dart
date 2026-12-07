@@ -167,8 +167,9 @@ void main() {
     await tester.tap(find.byIcon(Icons.remove_circle_outline).at(2));
     await tester.pumpAndSettle();
     // #4644 -- on a phone the first Save's snackbar stands over the page's action bar until it goes
-    await tester.pump(const Duration(seconds: 5));
-    await tester.pumpAndSettle();
+    for (var i = 0; i < 5; i++) {
+      await tester.pump(const Duration(seconds: 1));
+    }
     await tester.tap(find.text('Save').first);
     await tester.pumpAndSettle();
     expect(money.feeBands, hasLength(3));
