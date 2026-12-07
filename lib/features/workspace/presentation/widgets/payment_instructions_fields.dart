@@ -161,8 +161,7 @@ class PaymentInstructionsGroups {
     String label, {
     String? name,
     String? helper,
-    TextInputType? keyboard,
-    bool capitals = false,
+    ({TextInputType? keyboard, bool capitals}) input = (keyboard: null, capitals: false),
   }) =>
       ValueListenableBuilder(
         valueListenable: draft.problems,
@@ -172,8 +171,8 @@ class PaymentInstructionsGroups {
           enabled: enabled,
           label: label,
           helper: helper,
-          keyboardType: keyboard,
-          textCapitalization: capitals ? TextCapitalization.characters : TextCapitalization.none,
+          keyboardType: input.keyboard,
+          textCapitalization: input.capitals ? TextCapitalization.characters : TextCapitalization.none,
           error: switch (problems[name]) {
             null => null,
             final problem => _problemText(context.l10n, problem),
@@ -202,16 +201,16 @@ class PaymentInstructionsGroups {
           firstFlex: 3,
           secondFlex: 2,
           first: _field('workspaceSettingsIban', draft.iban, l10n.paymentInstructionsIbanTitle,
-              name: 'iban', helper: l10n.paymentIbanHelper, capitals: true),
+              name: 'iban', helper: l10n.paymentIbanHelper, input: (keyboard: null, capitals: true)),
           second: _field('workspaceSettingsBic', draft.bic, l10n.paymentBicLabel,
-              name: 'bic', helper: l10n.paymentBicHelper, capitals: true),
+              name: 'bic', helper: l10n.paymentBicHelper, input: (keyboard: null, capitals: true)),
         ),
         const FormGap(),
       ],
       if (local) ...[
         FieldPair(
           first: _field('workspaceSettingsAccountNumber', draft.accountNumber, l10n.paymentAccountNumberLabel,
-              keyboard: TextInputType.number),
+              input: (keyboard: TextInputType.number, capitals: false)),
           second: _field(
             'workspaceSettingsBankCode',
             draft.bankCode,
@@ -223,7 +222,7 @@ class PaymentInstructionsGroups {
               bankCode: l10n.paymentBankCodeLabel,
             ),
             name: 'bankCode',
-            keyboard: TextInputType.number,
+            input: (keyboard: TextInputType.number, capitals: false),
           ),
         ),
         const FormGap(),
@@ -232,7 +231,7 @@ class PaymentInstructionsGroups {
       if (_shown(scheme == BankingScheme.ch, stored.qrIban)) ...[
         const FormGap(),
         _field('workspaceSettingsQrIban', draft.qrIban, l10n.paymentQrIbanLabel,
-            name: 'qrIban', helper: l10n.paymentQrIbanHelper, capitals: true),
+            name: 'qrIban', helper: l10n.paymentQrIbanHelper, input: (keyboard: null, capitals: true)),
       ],
     ];
   }
@@ -245,15 +244,15 @@ class PaymentInstructionsGroups {
     final wero = _shown(used.contains('wero'), draft.stored.wero);
     final lydia = _shown(used.contains('lydia'), draft.stored.lydia);
     final weroField = _field('workspaceSettingsWero', draft.wero, l10n.paymentInstructionsWeroLabel,
-        helper: l10n.paymentWeroHelper, keyboard: TextInputType.phone);
+        helper: l10n.paymentWeroHelper, input: (keyboard: TextInputType.phone, capitals: false));
     final lydiaField = _field('workspaceSettingsLydia', draft.lydia, l10n.paymentInstructionsLydiaLabel,
         helper: l10n.paymentLydiaHelper);
     return [
       FieldPair(
         first: _field('workspaceSettingsPaypalMe', draft.paypalMe, l10n.paymentInstructionsPaypalLabel,
-            name: 'paypalMe', helper: l10n.paymentPaypalHelper, keyboard: TextInputType.url),
+            name: 'paypalMe', helper: l10n.paymentPaypalHelper, input: (keyboard: TextInputType.url, capitals: false)),
         second: _field('workspaceSettingsWise', draft.wise, l10n.paymentInstructionsWiseLabel,
-            helper: l10n.paymentWiseHelper, keyboard: TextInputType.url),
+            helper: l10n.paymentWiseHelper, input: (keyboard: TextInputType.url, capitals: false)),
       ),
       if (wero && lydia) ...[const FormGap(), FieldPair(first: weroField, second: lydiaField)]
       else if (wero) ...[const FormGap(), weroField]
