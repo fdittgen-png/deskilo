@@ -1,0 +1,109 @@
+{
+  "billingBandRange": "{from} to {to}",
+  "@billingBandRange": {
+    "description": "#4689 the pricing page at the desk",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "billingBandUsage": "Usage",
+  "@billingBandUsage": {
+    "description": "#4689 the pricing page at the desk"
+  },
+  "billingBandToRange": "A whole number from {min} to {max}.",
+  "@billingBandToRange": {
+    "description": "#4689 the pricing page at the desk",
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "billingBandTitle": "Band {range}",
+  "@billingBandTitle": {
+    "description": "#4689 the pricing page at the desk",
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "billingBandApply": "Apply",
+  "@billingBandApply": {
+    "description": "#4689 the pricing page at the desk"
+  },
+  "billingBandApplyNote": "Kept on the page until you press Save.",
+  "@billingBandApplyNote": {
+    "description": "#4689 the pricing page at the desk"
+  },
+  "billingLevelSuggested": "Suggested",
+  "@billingLevelSuggested": {
+    "description": "#4689 the pricing page at the desk"
+  },
+  "billingLevelOwn": "Your own",
+  "@billingLevelOwn": {
+    "description": "#4689 the pricing page at the desk"
+  },
+  "billingLevelOffered": "Offered",
+  "@billingLevelOffered": {
+    "description": "#4689 the pricing page at the desk"
+  },
+  "billingLevelNotOffered": "Not offered",
+  "@billingLevelNotOffered": {
+    "description": "#4689 the pricing page at the desk"
+  },
+  "billingLevelKind": "Kind",
+  "@billingLevelKind": {
+    "description": "#4689 the pricing page at the desk"
+  },
+  "billingLevelTitle": "Level {level}",
+  "@billingLevelTitle": {
+    "description": "#4689 the pricing page at the desk",
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "billingRemoveLevel": "Remove level",
+  "@billingRemoveLevel": {
+    "description": "#4689 the pricing page at the desk"
+  },
+  "billingLevelListed": "This level is already listed.",
+  "@billingLevelListed": {
+    "description": "#4689 the pricing page at the desk"
+  },
+  "billingPackagesNone": "No day package yet.",
+  "@billingPackagesNone": {
+    "description": "#4689 the pricing page at the desk"
+  },
+  "billingVatColumn": "VAT",
+  "@billingVatColumn": {
+    "description": "#4689 the pricing page at the desk"
+  },
+  "billingOnColumn": "On sale",
+  "@billingOnColumn": {
+    "description": "#4689 the pricing page at the desk"
+  },
+  "carnetValidMonths": "{months, plural, one{valid {months} month} other{valid {months} months}}",
+  "@carnetValidMonths": {
+    "description": "#4689 the pricing page at the desk",
+    "placeholders": {
+      "months": {
+        "type": "int"
+      }
+    }
+  },
+  "carnetValidityColumn": "Valid for",
+  "@carnetValidityColumn": {
+    "description": "#4689 the pricing page at the desk"
+  }
+}

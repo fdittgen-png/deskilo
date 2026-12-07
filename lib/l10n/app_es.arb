@@ -3108,10 +3108,16 @@
   "billingAddPackage": "Añadir paquete",
   "billingAdvanceDays": "Días antes de que empiece el mes",
   "billingAllowCustom": "Permitir un valor personalizado negociado",
+  "billingBandApply": "Aplicar",
+  "billingBandApplyNote": "Se conserva en la página hasta que pulse Guardar.",
   "billingBandFee": "Cuota mensual",
   "billingBandFrom": "desde {from}",
   "billingBandOverage": "Exceso",
+  "billingBandRange": "de {from} a {to}",
+  "billingBandTitle": "Tramo {range}",
   "billingBandTo": "Hasta %",
+  "billingBandToRange": "Un número entero de {min} a {max}.",
+  "billingBandUsage": "Uso",
   "billingBandsInvalid": "Los tramos deben ser crecientes y terminar en 100 %.",
   "billingCustomerArchive": "Archivar",
   "billingCustomerArchiveAsk": "¿Archivar {name}? Ya no se ofrece para un nuevo presupuesto, servicio o factura; los documentos ya hechos lo siguen nombrando.",
@@ -3167,16 +3173,24 @@
   "billingCustomersTitle": "Clientes facturados",
   "billingCustomersUnavailable": "Los clientes facturados aún no están disponibles en esta instalación. No se cambió nada.",
   "billingFeeBands": "Tramos de tarifas",
+  "billingLevelKind": "Tipo",
+  "billingLevelListed": "Este nivel ya figura en la lista.",
+  "billingLevelNotOffered": "No ofrecido",
+  "billingLevelOffered": "Ofrecido",
+  "billingLevelOwn": "Propio",
   "billingLevelRange": "Un porcentaje de 1 a 100.",
   "@billingLevelRange": {
     "description": "Pricing page, under the new subscription level field: the value typed is not a percentage the page accepts."
   },
+  "billingLevelSuggested": "Sugerido",
+  "billingLevelTitle": "Nivel {level}",
   "billingLevelValue": "Nivel (1–100)",
   "billingLevels": "Niveles de suscripción",
   "billingNewPackage": "Nuevo bono",
   "@billingNewPackage": {
     "description": "Title above the new-day-pack form on the billing screen (#537)"
   },
+  "billingOnColumn": "A la venta",
   "billingPackageDays": "Días",
   "billingPackageDaysInvalid": "Un número entero de días, al menos 1.",
   "@billingPackageDaysInvalid": {
@@ -3198,6 +3212,7 @@
   "billingPackageSummary": "{days, plural, one{{days} día · {price}} other{{days} días · {price}}}",
   "billingPackages": "Paquetes de días",
   "billingPackagesHint": "Los miembros con plan de paquetes los compran cuando se les acaban los días.",
+  "billingPackagesNone": "Aún no hay ningún bono de días.",
   "billingPricesVatHint": "Los precios son brutos — el IVA {rate} (tipo por defecto del espacio) está incluido.",
   "@billingPricesVatHint": {
     "description": "Hint under the billing fee-band section under a VAT-charging regime (#537)",
@@ -3208,6 +3223,7 @@
     }
   },
   "billingRemoveBand": "Eliminar tramo",
+  "billingRemoveLevel": "Quitar el nivel",
   "billingRulesSaved": "Calendario de facturación guardado.",
   "billingRulesSubtitle": "Cuándo salen las facturas de suscripción y de fin de mes",
   "billingRulesTitle": "Calendario de facturación",
@@ -3246,6 +3262,7 @@
   "billingUsageSection": "El mes recién terminado",
   "billingUsageWhenZero": "También cuando no hay nada que pagar",
   "billingUsageWhenZeroHint": "Envía un documento a cero, como confirmación de que la suscripción cubrió todo el mes.",
+  "billingVatColumn": "IVA",
   "blockPersonAction": "Bloquear a esta persona",
   "blockPersonConfirm": "¿Bloquear a {name}? Ninguno de los dos verá ni podrá contactar al otro. Puede deshacerlo en Yo.",
   "@blockPersonConfirm": {
@@ -4348,7 +4365,9 @@
   "carnetSell": "Vender un bono",
   "carnetSold": "Bono vendido — cobrado una vez en la factura del mes.",
   "carnetSummary": "{halfDays, plural, one{{halfDays} media jornada · {price}} other{{halfDays} medias jornadas · {price}}}",
+  "carnetValidMonths": "{months, plural, one{válido {months} mes} other{válido {months} meses}}",
   "carnetValidity": "Validez (meses, vacío = no caduca)",
+  "carnetValidityColumn": "Validez",
   "carnetValidityInvalid": "Un número entero de meses, o nada para sin fin.",
   "@carnetValidityInvalid": {
     "description": "Pricing page, under a new carnet's validity in months: a whole number, or empty for a carnet that never ends."

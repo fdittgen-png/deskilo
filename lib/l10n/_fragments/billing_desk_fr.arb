@@ -1,0 +1,21 @@
+{
+  "billingBandRange": "de {from} à {to}",
+  "billingBandUsage": "Utilisation",
+  "billingBandToRange": "Un nombre entier de {min} à {max}.",
+  "billingBandTitle": "Tranche {range}",
+  "billingBandApply": "Appliquer",
+  "billingBandApplyNote": "Conservé sur la page jusqu’à ce que vous appuyiez sur Enregistrer.",
+  "billingLevelSuggested": "Proposé",
+  "billingLevelOwn": "Le vôtre",
+  "billingLevelOffered": "Proposé aux membres",
+  "billingLevelNotOffered": "Non proposé",
+  "billingLevelKind": "Type",
+  "billingLevelTitle": "Niveau {level}",
+  "billingRemoveLevel": "Retirer le niveau",
+  "billingLevelListed": "Ce niveau figure déjà dans la liste.",
+  "billingPackagesNone": "Aucun forfait jour pour l’instant.",
+  "billingVatColumn": "TVA",
+  "billingOnColumn": "En vente",
+  "carnetValidMonths": "{months, plural, one{valable {months} mois} other{valable {months} mois}}",
+  "carnetValidityColumn": "Validité"
+}

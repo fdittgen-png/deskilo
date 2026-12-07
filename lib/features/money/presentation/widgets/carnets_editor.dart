@@ -9,9 +9,12 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/trace/trace_logger.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/kit/records_in_section.dart';
+import '../../../../core/ui/kit/records_table.dart';
 import '../../application/carnets.dart';
 import '../../domain/credit_product.dart';
 import '../../providers/credit_providers.dart';
@@ -36,65 +39,23 @@ class CarnetsEditor extends ConsumerStatefulWidget {
 }
 
 class _CarnetsEditorState extends ConsumerState<CarnetsEditor> {
-  final _name = TextEditingController();
-  final _halfDays = TextEditingController();
-  final _price = TextEditingController();
-  final _validity = TextEditingController();
-
-  /// #4650 -- what is wrong, by field (`name`, `halfDays`, `price`, `validity`), and whether a carnet is being added.
-  Map<String, String> _errors = const {};
-  bool _busy = false;
+  /// #4650 -- whether the switched-off carnets show.
   bool _showOff = false;
 
-  @override
-  void dispose() {
-    _name.dispose();
-    _halfDays.dispose();
-    _price.dispose();
-    _validity.dispose();
-    super.dispose();
-  }
+  Future<void> _edit(CreditProduct p) => _showCarnetSheet(
+    context,
+    p,
+    save: ({required name, required halfDays, required priceCents, validityMonths}) => ref
+        .read(carnetCorrectionProvider)
+        .call(p.id, name: name, halfDays: halfDays, priceCents: priceCents, validityMonths: validityMonths),
+  );
 
-  Future<void> _add() async {
-    if (_busy) return;
-    final l10n = context.l10n;
-    final name = _name.text.trim();
-    final halfDays = int.tryParse(_halfDays.text.trim());
-    final price = appFormatOf(context).parseMinor(_price.text);
-    final validityRaw = _validity.text.trim();
-    final validity = validityRaw.isEmpty ? null : int.tryParse(validityRaw);
-    // #4650 -- each field that does not hold is said under it; one press adds one carnet
-    final errors = {
-      if (name.isEmpty) _F.name: l10n.sessionNameRequired,
-      if (halfDays == null || halfDays < 1 || halfDays > 500) _F.halfDays: l10n.carnetHalfDaysRange,
-      if (price == null) _F.price: l10n.fieldProblemNotANumber,
-      if (validityRaw.isNotEmpty && validity == null) _F.validity: l10n.carnetValidityInvalid,
-    };
-    setState(() {
-      _errors = errors;
-      _busy = errors.isEmpty;
-    });
-    if (errors.isNotEmpty || halfDays == null || price == null) return;
-    final ok = await runGuarded(
-      context,
-      domain: 'money',
-      message: 'carnet create failed',
-      errorText: l10n.carnetNotSaved,
-      action: () => addCarnet(ref,
-          name: name,
-          halfDays: halfDays,
-          priceCents: price,
-          validityMonths: validity),
-    );
-    if (mounted) setState(() => _busy = false);
-    if (ok && mounted) AppSnack.success(context, l10n.billingSaved);
-    if (ok) {
-      _name.clear();
-      _halfDays.clear();
-      _price.clear();
-      _validity.clear();
-    }
-  }
+  Future<void> _add() => _showCarnetSheet(
+    context,
+    null,
+    save: ({required name, required halfDays, required priceCents, validityMonths}) =>
+        addCarnet(ref, name: name, halfDays: halfDays, priceCents: priceCents, validityMonths: validityMonths),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -106,7 +67,27 @@ class _CarnetsEditorState extends ConsumerState<CarnetsEditor> {
     );
     if (standIn != null) return standIn;
     final products = productsRead.requireValue;
+    final shown = [
+      for (final p in products)
+        if (p.active || _showOff) p,
+    ];
     final money = appFormatOf(context).moneyIn(WorkspaceCurrency.code);
+    String validity(CreditProduct p) => p.validityMonths == null ? '' : l10n.carnetValidMonths(p.validityMonths!);
+    // a carnet's switch writes at once (#4646)
+    Widget onOff(CreditProduct p) => Semantics(
+      label: p.name,
+      child: Switch(
+        key: ValueKey('carnet-${p.id}'),
+        value: p.active,
+        onChanged: (on) => runGuarded(
+          context,
+          domain: 'money',
+          message: 'carnet toggle failed',
+          errorText: l10n.carnetNotSaved,
+          action: () => setCarnetActive(ref, p.id, active: on),
+        ),
+      ),
+    );
     return Column(
       key: const ValueKey('carnets-editor'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -114,42 +95,60 @@ class _CarnetsEditorState extends ConsumerState<CarnetsEditor> {
         // #4644 -- the carnets' name stands beside this card (the billing page's sections)
         // #4646 -- a carnet's switch writes at once, beside the billing page's Save
         Text(l10n.billingSwitchesApplyAtOnce, style: Theme.of(context).textTheme.bodySmall),
-        if (products.isEmpty)
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
-            child: Text(l10n.carnetsEmpty),
-          ),
-        // #4650 -- the switched-off carnets only when asked for
-        for (final p in products)
-          if (p.active || _showOff)
-          SwitchListTile(
-            key: ValueKey('carnet-${p.id}'),
-            contentPadding: EdgeInsets.zero,
-            // #4650 -- the carnet corrected in its sheet; a sale keeps what it was sold with
-            secondary: IconButton(
-              key: ValueKey('carnet-edit-${p.id}'),
-              icon: const Icon(Icons.edit_outlined),
-              tooltip: l10n.carnetEdit,
-              onPressed: () => _showCarnetEditSheet(
-                context,
-                p,
-                save: ({required name, required halfDays, required priceCents, validityMonths}) => ref
-                    .read(carnetCorrectionProvider)
-                    .call(p.id, name: name, halfDays: halfDays, priceCents: priceCents, validityMonths: validityMonths),
+        const SizedBox(height: AppSpacing.sm),
+        // #4689 -- the carnets as a table; one corrected or added in a task beside it
+        RecordsInSection(
+          rows: shown.length,
+          table: RecordsTable<CreditProduct>(
+            tableId: 'billing-carnets',
+            rows: shown,
+            keyOf: (p) => p.id,
+            searchText: (p) => p.name,
+            onOpen: _edit,
+            empty: Text(l10n.carnetsEmpty),
+            cardBuilder: (context, p) => ListTile(
+              key: ValueKey('carnet-row-${p.id}'),
+              contentPadding: EdgeInsets.zero,
+              onTap: () => _edit(p),
+              title: Text(p.name),
+              subtitle: Text(
+                [l10n.carnetSummary(p.halfDays, money.formatMinor(p.priceCents)), validity(p)]
+                    .where((t) => t.isNotEmpty)
+                    .join(' · '),
               ),
+              trailing: onOff(p),
             ),
-            title: Text(p.name),
-            subtitle:
-                Text(l10n.carnetSummary(p.halfDays, money.formatMinor(p.priceCents))),
-            value: p.active,
-            onChanged: (on) => runGuarded(
-              context,
-              domain: 'money',
-              message: 'carnet toggle failed',
-              errorText: l10n.carnetNotSaved,
-              action: () => setCarnetActive(ref, p.id, active: on),
-            ),
+            columns: [
+              RecordColumn(
+                id: 'name',
+                label: l10n.carnetName,
+                flex: 4,
+                hideable: false,
+                sortKey: (p) => p.name.toLowerCase(),
+                cell: (_, p) => Text(p.name, key: ValueKey('carnet-row-${p.id}'), overflow: TextOverflow.ellipsis),
+              ),
+              RecordColumn(
+                id: 'halfDays',
+                label: l10n.carnetHalfDays,
+                flex: 2,
+                numeric: true,
+                sortKey: (p) => p.halfDays,
+                cell: (_, p) => Text('${p.halfDays}'),
+              ),
+              RecordColumn(
+                id: 'price',
+                label: l10n.servicesPrice,
+                flex: 3,
+                numeric: true,
+                sortKey: (p) => p.priceCents,
+                cell: (_, p) => Text(money.formatMinor(p.priceCents)),
+              ),
+              RecordColumn(id: 'validity', label: l10n.carnetValidityColumn, flex: 3, cell: (_, p) => Text(validity(p))),
+              RecordColumn(id: 'on', label: l10n.billingOnColumn, flex: 2, hideable: false, cell: (_, p) => onOff(p)),
+            ],
           ),
+        ),
+        // #4650 -- the switched-off carnets only when asked for
         if (products.any((p) => !p.active))
           SwitchListTile(
             key: const ValueKey('carnets-show-off'),
@@ -158,48 +157,11 @@ class _CarnetsEditorState extends ConsumerState<CarnetsEditor> {
             value: _showOff,
             onChanged: (v) => setState(() => _showOff = v),
           ),
-        AppTextField(
-          key: const ValueKey('carnet-name'),
-          controller: _name,
-          label: l10n.carnetName,
-          error: _errors[_F.name],
-        ),
-        Row(children: [
-          Expanded(
-            child: AppTextField(
-              key: const ValueKey('carnet-half-days'),
-              controller: _halfDays,
-              keyboardType: TextInputType.number,
-              label: l10n.carnetHalfDays,
-              error: _errors[_F.halfDays],
-            ),
-          ),
-          const SizedBox(width: AppSpacing.sm),
-          Expanded(
-            child: AppTextField(
-              key: const ValueKey('carnet-price'),
-              controller: _price,
-              keyboardType:
-                  const TextInputType.numberWithOptions(decimal: true),
-              label: l10n.servicesPrice,
-              suffixText: money.currencySymbol,
-              error: _errors[_F.price],
-            ),
-          ),
-        ]),
-        AppTextField(
-          key: const ValueKey('carnet-validity'),
-          controller: _validity,
-          keyboardType: TextInputType.number,
-          label: l10n.carnetValidity,
-          error: _errors[_F.validity],
-        ),
-        const SizedBox(height: AppSpacing.sm),
         Align(
-          alignment: Alignment.centerLeft,
+          alignment: AlignmentDirectional.centerStart,
           child: FilledButton.tonalIcon(
-            key: const ValueKey('carnet-add'),
-            onPressed: _busy ? null : _add,
+            key: const ValueKey('carnet-new'),
+            onPressed: _add,
             icon: const Icon(Icons.add),
             label: Text(l10n.carnetAdd),
           ),
@@ -210,27 +172,29 @@ class _CarnetsEditorState extends ConsumerState<CarnetsEditor> {
 }
 
 /// #4650 -- corrects [product]: its name, half-days, price and validity. A carnet already sold keeps the half-days and
-/// the price it was sold with (the sale wrote them on the member's credit).
-Future<void> _showCarnetEditSheet(
+/// the price it was sold with (the sale wrote them on the member's credit). #4689 -- with no [product], a new carnet;
+/// a task beside the carnets' table at the desk.
+Future<void> _showCarnetSheet(
   BuildContext context,
-  CreditProduct product, {
+  CreditProduct? product, {
   required Future<void> Function({required String name, required int halfDays, required int priceCents, int? validityMonths})
   save,
 }) async {
   final l10n = context.l10n;
   final format = appFormatOf(context);
   final fields = FormControllers({
-    _F.name: product.name,
-    _F.halfDays: '${product.halfDays}',
-    _F.price: amountInputText(product.priceCents, currency: WorkspaceCurrency.code, locale: format.locale),
-    _F.validity: product.validityMonths?.toString() ?? '',
+    _F.name: product?.name ?? '',
+    _F.halfDays: product == null ? '' : '${product.halfDays}',
+    _F.price: product == null ? '' : amountInputText(product.priceCents, currency: WorkspaceCurrency.code, locale: format.locale),
+    _F.validity: product?.validityMonths?.toString() ?? '',
   });
-  final saved = await showAppFormSheet(
+  final saved = await showTask<bool>(
     context,
-    AppFormSheet(
-      title: l10n.carnetEdit,
-      submitLabel: MaterialLocalizations.of(context).saveButtonLabel,
-      submitKey: const ValueKey('carnet-edit-save'),
+    size: TaskSize.standard,
+    builder: (_) => AppFormSheet(
+      title: product == null ? l10n.carnetAdd : l10n.carnetEdit,
+      submitLabel: product == null ? l10n.carnetAdd : MaterialLocalizations.of(context).saveButtonLabel,
+      submitKey: ValueKey(product == null ? 'carnet-add' : 'carnet-edit-save'),
       onDispose: fields.dispose,
       validate: () {
         final halfDays = int.tryParse(fields.text(_F.halfDays).trim());
@@ -253,22 +217,24 @@ Future<void> _showCarnetEditSheet(
           );
           return null;
         } on Object catch (e, st) {
-          TraceLogger.instance.warn('money', 'a carnet was not corrected', error: e, stackTrace: st);
+          TraceLogger.instance.warn('money', 'a carnet was not saved', error: e, stackTrace: st);
           return l10n.carnetNotSaved;
         }
       },
       builder: (context, refresh) => [
-        Text(l10n.carnetEditNote, style: Theme.of(context).textTheme.bodySmall),
-        const FormGap(),
+        if (product != null) ...[
+          Text(l10n.carnetEditNote, style: Theme.of(context).textTheme.bodySmall),
+          const FormGap(),
+        ],
         AppTextField(
-          key: const ValueKey('carnet-edit-name'),
+          key: ValueKey(product == null ? 'carnet-name' : 'carnet-edit-name'),
           controller: fields[_F.name],
           fieldKey: _F.name,
           label: l10n.carnetName,
         ),
         const FormGap(),
         AppTextField(
-          key: const ValueKey('carnet-edit-half-days'),
+          key: ValueKey(product == null ? 'carnet-half-days' : 'carnet-edit-half-days'),
           controller: fields[_F.halfDays],
           fieldKey: _F.halfDays,
           keyboardType: TextInputType.number,
@@ -277,7 +243,7 @@ Future<void> _showCarnetEditSheet(
         ),
         const FormGap(),
         AppAmountField(
-          key: const ValueKey('carnet-edit-price'),
+          key: ValueKey(product == null ? 'carnet-price' : 'carnet-edit-price'),
           controller: fields[_F.price],
           fieldKey: _F.price,
           label: l10n.servicesPrice,
@@ -286,7 +252,7 @@ Future<void> _showCarnetEditSheet(
         ),
         const FormGap(),
         AppTextField(
-          key: const ValueKey('carnet-edit-validity'),
+          key: ValueKey(product == null ? 'carnet-validity' : 'carnet-edit-validity'),
           controller: fields[_F.validity],
           fieldKey: _F.validity,
           keyboardType: TextInputType.number,
@@ -296,5 +262,5 @@ Future<void> _showCarnetEditSheet(
       ],
     ),
   );
-  if (saved && context.mounted) AppSnack.success(context, l10n.billingSaved);
+  if ((saved ?? false) && context.mounted) AppSnack.success(context, l10n.billingSaved);
 }

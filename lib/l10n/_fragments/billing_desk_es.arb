@@ -1,0 +1,21 @@
+{
+  "billingBandRange": "de {from} a {to}",
+  "billingBandUsage": "Uso",
+  "billingBandToRange": "Un número entero de {min} a {max}.",
+  "billingBandTitle": "Tramo {range}",
+  "billingBandApply": "Aplicar",
+  "billingBandApplyNote": "Se conserva en la página hasta que pulse Guardar.",
+  "billingLevelSuggested": "Sugerido",
+  "billingLevelOwn": "Propio",
+  "billingLevelOffered": "Ofrecido",
+  "billingLevelNotOffered": "No ofrecido",
+  "billingLevelKind": "Tipo",
+  "billingLevelTitle": "Nivel {level}",
+  "billingRemoveLevel": "Quitar el nivel",
+  "billingLevelListed": "Este nivel ya figura en la lista.",
+  "billingPackagesNone": "Aún no hay ningún bono de días.",
+  "billingVatColumn": "IVA",
+  "billingOnColumn": "A la venta",
+  "carnetValidMonths": "{months, plural, one{válido {months} mes} other{válido {months} meses}}",
+  "carnetValidityColumn": "Validez"
+}

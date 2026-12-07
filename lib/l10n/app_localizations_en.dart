@@ -5443,6 +5443,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get billingAllowCustom => 'Allow negotiated custom value';
 
   @override
+  String get billingBandApply => 'Apply';
+
+  @override
+  String get billingBandApplyNote => 'Kept on the page until you press Save.';
+
+  @override
   String get billingBandFee => 'Monthly fee';
 
   @override
@@ -5454,7 +5460,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get billingBandOverage => 'Overage';
 
   @override
+  String billingBandRange(String from, String to) {
+    return '$from to $to';
+  }
+
+  @override
+  String billingBandTitle(String range) {
+    return 'Band $range';
+  }
+
+  @override
   String get billingBandTo => 'To %';
+
+  @override
+  String billingBandToRange(int min, int max) {
+    return 'A whole number from $min to $max.';
+  }
+
+  @override
+  String get billingBandUsage => 'Usage';
 
   @override
   String get billingBandsInvalid => 'Bands must increase and end at 100%.';
@@ -5643,7 +5667,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get billingFeeBands => 'Fee bands';
 
   @override
+  String get billingLevelKind => 'Kind';
+
+  @override
+  String get billingLevelListed => 'This level is already listed.';
+
+  @override
+  String get billingLevelNotOffered => 'Not offered';
+
+  @override
+  String get billingLevelOffered => 'Offered';
+
+  @override
+  String get billingLevelOwn => 'Your own';
+
+  @override
   String get billingLevelRange => 'A percentage from 1 to 100.';
+
+  @override
+  String get billingLevelSuggested => 'Suggested';
+
+  @override
+  String billingLevelTitle(String level) {
+    return 'Level $level';
+  }
 
   @override
   String get billingLevelValue => 'Level (1–100)';
@@ -5653,6 +5700,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get billingNewPackage => 'New package';
+
+  @override
+  String get billingOnColumn => 'On sale';
 
   @override
   String get billingPackageDays => 'Days';
@@ -5692,12 +5742,18 @@ class AppLocalizationsEn extends AppLocalizations {
       'Members on the package plan buy these when their days run out.';
 
   @override
+  String get billingPackagesNone => 'No day package yet.';
+
+  @override
   String billingPricesVatHint(String rate) {
     return 'Prices are gross — VAT $rate (the workspace default rate) is included.';
   }
 
   @override
   String get billingRemoveBand => 'Remove band';
+
+  @override
+  String get billingRemoveLevel => 'Remove level';
 
   @override
   String get billingRulesSaved => 'Invoice schedule saved.';
@@ -5758,6 +5814,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get billingUsageWhenZeroHint =>
       'Sends a document reading zero, as confirmation that the subscription covered the whole month.';
+
+  @override
+  String get billingVatColumn => 'VAT';
 
   @override
   String get blockPersonAction => 'Block this person';
@@ -7610,7 +7669,21 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String carnetValidMonths(int months) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: 'valid $months months',
+      one: 'valid $months month',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get carnetValidity => 'Valid for (months, empty = never expires)';
+
+  @override
+  String get carnetValidityColumn => 'Valid for';
 
   @override
   String get carnetValidityInvalid =>

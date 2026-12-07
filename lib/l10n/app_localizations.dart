@@ -8537,6 +8537,18 @@ abstract class AppLocalizations {
   /// **'Allow negotiated custom value'**
   String get billingAllowCustom;
 
+  /// #4689 the pricing page at the desk
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get billingBandApply;
+
+  /// #4689 the pricing page at the desk
+  ///
+  /// In en, this message translates to:
+  /// **'Kept on the page until you press Save.'**
+  String get billingBandApplyNote;
+
   /// Label of a band's monthly fee field
   ///
   /// In en, this message translates to:
@@ -8555,11 +8567,35 @@ abstract class AppLocalizations {
   /// **'Overage'**
   String get billingBandOverage;
 
+  /// #4689 the pricing page at the desk
+  ///
+  /// In en, this message translates to:
+  /// **'{from} to {to}'**
+  String billingBandRange(String from, String to);
+
+  /// #4689 the pricing page at the desk
+  ///
+  /// In en, this message translates to:
+  /// **'Band {range}'**
+  String billingBandTitle(String range);
+
   /// Label of a band's upper boundary field (inclusive)
   ///
   /// In en, this message translates to:
   /// **'To %'**
   String get billingBandTo;
+
+  /// #4689 the pricing page at the desk
+  ///
+  /// In en, this message translates to:
+  /// **'A whole number from {min} to {max}.'**
+  String billingBandToRange(int min, int max);
+
+  /// #4689 the pricing page at the desk
+  ///
+  /// In en, this message translates to:
+  /// **'Usage'**
+  String get billingBandUsage;
 
   /// Validation error blocking the band save
   ///
@@ -8891,11 +8927,53 @@ abstract class AppLocalizations {
   /// **'Fee bands'**
   String get billingFeeBands;
 
+  /// #4689 the pricing page at the desk
+  ///
+  /// In en, this message translates to:
+  /// **'Kind'**
+  String get billingLevelKind;
+
+  /// #4689 the pricing page at the desk
+  ///
+  /// In en, this message translates to:
+  /// **'This level is already listed.'**
+  String get billingLevelListed;
+
+  /// #4689 the pricing page at the desk
+  ///
+  /// In en, this message translates to:
+  /// **'Not offered'**
+  String get billingLevelNotOffered;
+
+  /// #4689 the pricing page at the desk
+  ///
+  /// In en, this message translates to:
+  /// **'Offered'**
+  String get billingLevelOffered;
+
+  /// #4689 the pricing page at the desk
+  ///
+  /// In en, this message translates to:
+  /// **'Your own'**
+  String get billingLevelOwn;
+
   /// Pricing page, under the new subscription level field: the value typed is not a percentage the page accepts.
   ///
   /// In en, this message translates to:
   /// **'A percentage from 1 to 100.'**
   String get billingLevelRange;
+
+  /// #4689 the pricing page at the desk
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested'**
+  String get billingLevelSuggested;
+
+  /// #4689 the pricing page at the desk
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level}'**
+  String billingLevelTitle(String level);
 
   /// Label of the new-level percentage input
   ///
@@ -8914,6 +8992,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'New package'**
   String get billingNewPackage;
+
+  /// #4689 the pricing page at the desk
+  ///
+  /// In en, this message translates to:
+  /// **'On sale'**
+  String get billingOnColumn;
 
   /// Label of the new-package day-count field
   ///
@@ -8969,6 +9053,12 @@ abstract class AppLocalizations {
   /// **'Members on the package plan buy these when their days run out.'**
   String get billingPackagesHint;
 
+  /// #4689 the pricing page at the desk
+  ///
+  /// In en, this message translates to:
+  /// **'No day package yet.'**
+  String get billingPackagesNone;
+
   /// Hint under the billing fee-band section under a VAT-charging regime (#537)
   ///
   /// In en, this message translates to:
@@ -8980,6 +9070,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Remove band'**
   String get billingRemoveBand;
+
+  /// #4689 the pricing page at the desk
+  ///
+  /// In en, this message translates to:
+  /// **'Remove level'**
+  String get billingRemoveLevel;
 
   /// Shown as a text in billing rules dialog (money).
   ///
@@ -9082,6 +9178,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sends a document reading zero, as confirmation that the subscription covered the whole month.'**
   String get billingUsageWhenZeroHint;
+
+  /// #4689 the pricing page at the desk
+  ///
+  /// In en, this message translates to:
+  /// **'VAT'**
+  String get billingVatColumn;
 
   /// Shown as a text in block person (directory), and 1 other place.
   ///
@@ -11871,11 +11973,23 @@ abstract class AppLocalizations {
   /// **'{halfDays, plural, one{{halfDays} half-day · {price}} other{{halfDays} half-days · {price}}}'**
   String carnetSummary(int halfDays, String price);
 
+  /// #4689 the pricing page at the desk
+  ///
+  /// In en, this message translates to:
+  /// **'{months, plural, one{valid {months} month} other{valid {months} months}}'**
+  String carnetValidMonths(int months);
+
   /// #1279 carnets: carnetValidity
   ///
   /// In en, this message translates to:
   /// **'Valid for (months, empty = never expires)'**
   String get carnetValidity;
+
+  /// #4689 the pricing page at the desk
+  ///
+  /// In en, this message translates to:
+  /// **'Valid for'**
+  String get carnetValidityColumn;
 
   /// Pricing page, under a new carnet's validity in months: a whole number, or empty for a carnet that never ends.
   ///

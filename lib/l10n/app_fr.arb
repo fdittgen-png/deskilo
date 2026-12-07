@@ -3108,10 +3108,16 @@
   "billingAddPackage": "Ajouter un forfait",
   "billingAdvanceDays": "Jours avant le début du mois",
   "billingAllowCustom": "Autoriser une valeur libre négociée",
+  "billingBandApply": "Appliquer",
+  "billingBandApplyNote": "Conservé sur la page jusqu’à ce que vous appuyiez sur Enregistrer.",
   "billingBandFee": "Tarif mensuel",
   "billingBandFrom": "dès {from}",
   "billingBandOverage": "Dépassement",
+  "billingBandRange": "de {from} à {to}",
+  "billingBandTitle": "Tranche {range}",
   "billingBandTo": "Jusqu'à %",
+  "billingBandToRange": "Un nombre entier de {min} à {max}.",
+  "billingBandUsage": "Utilisation",
   "billingBandsInvalid": "Les paliers doivent croître et se terminer à 100 %.",
   "billingCustomerArchive": "Archiver",
   "billingCustomerArchiveAsk": "Archiver {name} ? Il n’est plus proposé pour un nouveau devis, une nouvelle prestation ou une nouvelle facture ; les documents déjà faits le nomment toujours.",
@@ -3167,16 +3173,24 @@
   "billingCustomersTitle": "Clients facturés",
   "billingCustomersUnavailable": "Les clients facturés ne sont pas encore disponibles sur cette installation. Rien n'a été modifié.",
   "billingFeeBands": "Paliers tarifaires",
+  "billingLevelKind": "Type",
+  "billingLevelListed": "Ce niveau figure déjà dans la liste.",
+  "billingLevelNotOffered": "Non proposé",
+  "billingLevelOffered": "Proposé aux membres",
+  "billingLevelOwn": "Le vôtre",
   "billingLevelRange": "Un pourcentage de 1 à 100.",
   "@billingLevelRange": {
     "description": "Pricing page, under the new subscription level field: the value typed is not a percentage the page accepts."
   },
+  "billingLevelSuggested": "Proposé",
+  "billingLevelTitle": "Niveau {level}",
   "billingLevelValue": "Niveau (1–100)",
   "billingLevels": "Niveaux d'abonnement",
   "billingNewPackage": "Nouveau forfait",
   "@billingNewPackage": {
     "description": "Title above the new-day-pack form on the billing screen (#537)"
   },
+  "billingOnColumn": "En vente",
   "billingPackageDays": "Jours",
   "billingPackageDaysInvalid": "Un nombre entier de jours, au moins 1.",
   "@billingPackageDaysInvalid": {
@@ -3198,6 +3212,7 @@
   "billingPackageSummary": "{days, plural, one{{days} jour · {price}} other{{days} jours · {price}}}",
   "billingPackages": "Forfaits de jours",
   "billingPackagesHint": "Les membres au plan forfait les achètent quand leurs jours sont épuisés.",
+  "billingPackagesNone": "Aucun forfait jour pour l’instant.",
   "billingPricesVatHint": "Les prix sont TTC — la TVA {rate} (taux par défaut de l’espace) est incluse.",
   "@billingPricesVatHint": {
     "description": "Hint under the billing fee-band section under a VAT-charging regime (#537)",
@@ -3208,6 +3223,7 @@
     }
   },
   "billingRemoveBand": "Supprimer le palier",
+  "billingRemoveLevel": "Retirer le niveau",
   "billingRulesSaved": "Calendrier de facturation enregistré.",
   "billingRulesSubtitle": "Quand partent les factures d’abonnement et de fin de mois",
   "billingRulesTitle": "Calendrier de facturation",
@@ -3246,6 +3262,7 @@
   "billingUsageSection": "Le mois qui vient de finir",
   "billingUsageWhenZero": "Même s’il n’y a rien à payer",
   "billingUsageWhenZeroHint": "Envoie un document à zéro, comme confirmation que l’abonnement a couvert tout le mois.",
+  "billingVatColumn": "TVA",
   "blockPersonAction": "Bloquer cette personne",
   "blockPersonConfirm": "Bloquer {name} ? Vous ne vous verrez plus et ne pourrez plus vous joindre. Vous pouvez annuler dans Moi.",
   "@blockPersonConfirm": {
@@ -4348,7 +4365,9 @@
   "carnetSell": "Vendre un carnet",
   "carnetSold": "Carnet vendu — facturé une fois sur la facture du mois.",
   "carnetSummary": "{halfDays, plural, one{{halfDays} demi-journée · {price}} other{{halfDays} demi-journées · {price}}}",
+  "carnetValidMonths": "{months, plural, one{valable {months} mois} other{valable {months} mois}}",
   "carnetValidity": "Validité (mois, vide = n'expire jamais)",
+  "carnetValidityColumn": "Validité",
   "carnetValidityInvalid": "Un nombre entier de mois, ou rien pour sans fin.",
   "@carnetValidityInvalid": {
     "description": "Pricing page, under a new carnet's validity in months: a whole number, or empty for a carnet that never ends."

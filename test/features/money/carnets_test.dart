@@ -43,12 +43,13 @@ void main() {
     final credits = FakeCreditRepository();
     await _pumpBilling(tester, credits, carnetsOn: true);
 
-    final editor = find.byKey(const ValueKey('carnets-editor'));
-    await tester.ensureVisible(editor);
+    // #4689 -- a carnet is added in a task beside the carnets' table
+    await tester.ensureVisible(find.byKey(const ValueKey('carnet-new')));
+    await tester.tap(find.byKey(const ValueKey('carnet-new')));
+    await tester.pumpAndSettle();
     await tester.enterText(find.byKey(const ValueKey('carnet-name')), 'Carnet 10');
     await tester.enterText(find.byKey(const ValueKey('carnet-half-days')), '10');
     await tester.enterText(find.byKey(const ValueKey('carnet-price')), '50');
-    await tester.ensureVisible(find.byKey(const ValueKey('carnet-add')));
     await tester.tap(find.byKey(const ValueKey('carnet-add')));
     await tester.pumpAndSettle();
 
@@ -65,14 +66,14 @@ void main() {
     expect(credits.products.single.active, isFalse);
   });
 
-  // #4650 -- a carnet is corrected in its sheet; a sale keeps what it was sold with
-  testWidgets('a carnet is corrected in its sheet', (tester) async {
+  // #4650 -- a carnet is corrected in its task; a sale keeps what it was sold with
+  testWidgets('a carnet is corrected in its task', (tester) async {
     final credits = FakeCreditRepository();
     await credits.createCreditProduct('ws-1', name: 'Carnet 10', halfDays: 10, priceCents: 5000);
     await _pumpBilling(tester, credits, carnetsOn: true);
     final id = credits.products.single.id;
-    await tester.ensureVisible(find.byKey(ValueKey('carnet-edit-$id')));
-    await tester.tap(find.byKey(ValueKey('carnet-edit-$id')));
+    await tester.ensureVisible(find.byKey(ValueKey('carnet-row-$id')));
+    await tester.tap(find.byKey(ValueKey('carnet-row-$id')));
     for (var k = 0; k < 6; k++) {
       await tester.pump(const Duration(milliseconds: 200));
     }
@@ -89,13 +90,14 @@ void main() {
   testWidgets('a carnet whose price cannot be read says so under the price', (tester) async {
     final credits = FakeCreditRepository();
     await _pumpBilling(tester, credits, carnetsOn: true);
-    await tester.ensureVisible(find.byKey(const ValueKey('carnets-editor')));
+    await tester.ensureVisible(find.byKey(const ValueKey('carnet-new')));
+    await tester.tap(find.byKey(const ValueKey('carnet-new')));
+    await tester.pumpAndSettle();
     await tester.enterText(find.byKey(const ValueKey('carnet-name')), 'Carnet 10');
     await tester.enterText(find.byKey(const ValueKey('carnet-half-days')), '900');
     await tester.enterText(find.byKey(const ValueKey('carnet-price')), 'abc');
-    await tester.ensureVisible(find.byKey(const ValueKey('carnet-add')));
     await tester.tap(find.byKey(const ValueKey('carnet-add')));
-    await tester.pump();
+    await tester.pumpAndSettle();
     expect(find.text('From 1 to 500 half-days.'), findsOneWidget);
     expect(find.text('A number, please.'), findsOneWidget);
     expect(credits.products, isEmpty);
