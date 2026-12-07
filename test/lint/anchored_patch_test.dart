@@ -64,6 +64,10 @@ const _reviewed = {
   // comments and whitespace aside, equals the snapshot's (3da40716…), so every earlier patch is carried; it adds the five
   // session detectors and codes the refusal DKN01 (sentence kept); probed on dev with pgTAP 691, rolled back.
   'workspace_setup_status@1090',
+  // #4690/1113 restates workspace_setup_status from the LIVE dev body (pg_get_functiondef at schema 1108): its prosrc md5
+  // (cd606b92…) equals 1090's text, so every earlier patch is carried; it adds the shared_roles, shared_room and
+  // space_rental detectors; probed on dev with pgTAP 715, rolled back.
+  'workspace_setup_status@1113',
   // #3636/1085 restates calendar_items from the LIVE dev body (pg_get_functiondef at schema 1080): its logic md5, comments
   // and whitespace aside, equals the snapshot's (9ad37e4e…), so every earlier patch is carried; it adds the kind
   // 'session', codes its two refusals (DKO12, DKO13, sentences kept) and revokes anon; probed on dev, rolled back.

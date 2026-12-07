@@ -8153,6 +8153,8 @@ Sie führen eine Praxis, ein Studio, einen Salon, eine freiberufliche Tätigkeit
 | **Buchungsgrenzen** | Sie begrenzen, wie weit im Voraus, wie lange und wie viele Plätze gleichzeitig Mitglieder buchen. |
 | **Kiosk und Ausweise** | Ein Tablet am Eingang und Mitgliedsausweise gehören zu einem Ort. |
 | **Eine erste Buchung** | Es gibt keinen Platz zu buchen. |
+| **Ein mit dem Coworking geteilter Kursraum** | Er macht einen Kursraum zu einem der Plätze und braucht sie daher. |
+| **Vermietete Räume** | Vermietet wird ein Büro oder eine Etage des Grundrisses. |
 
 *Schritte, die nicht um Plätze gehen, bleiben, zum Beispiel*
 

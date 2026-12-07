@@ -8153,6 +8153,8 @@ Gestisce un ambulatorio, uno studio, un salone, un’attività da libero profess
 | **Limiti di prenotazione** | Limitano con quanto anticipo, per quanto tempo e quanti posti alla volta i membri prenotano. |
 | **Chiosco e badge** | Un tablet all’ingresso e i badge dei membri appartengono a un luogo. |
 | **Una prima prenotazione** | Non c’è nessun posto da prenotare. |
+| **Una sala corsi condivisa con il coworking** | Fa di una sala corsi uno degli spazi, quindi ne ha bisogno. |
+| **Spazi affittati** | Ciò che si affitta è un ufficio o un piano della pianta. |
 
 *I passi che non riguardano i posti restano, per esempio*
 

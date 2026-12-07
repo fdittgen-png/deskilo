@@ -8153,6 +8153,8 @@ You run a practice, a studio, a salon, a freelancer's business or another servic
 | **Booking limits** | They bound how far ahead, how long and how many places at once members book. |
 | **Kiosk and badges** | A tablet at the door and member badges belong to a place. |
 | **A first booking** | There is no place to book. |
+| **A class room shared with coworking** | It makes a class room one of the places, so it needs them. |
+| **Spaces rented out** | What is rented is an office or a level of the plan. |
 
 *Steps that are not about places stay, for instance*
 
