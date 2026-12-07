@@ -400,7 +400,7 @@
   "@sessionBookingColumnClass": {
     "description": "#4689 the classes table at the desk: the column of the class"
   },
-  "sessionBookingColumnPlaces": "Places",
+  "sessionBookingColumnPlaces": "Disponibilité",
   "@sessionBookingColumnPlaces": {
     "description": "#4689 the classes table at the desk: the column of the places left or where the person stands"
   }

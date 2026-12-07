@@ -35607,7 +35607,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sessionBookingColumnDay => 'Jour';
 
   @override
-  String get sessionBookingColumnPlaces => 'Places';
+  String get sessionBookingColumnPlaces => 'Disponibilité';
 
   @override
   String get sessionBookingColumnTime => 'Heure';

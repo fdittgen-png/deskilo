@@ -21116,7 +21116,7 @@
   "@sessionBookingColumnDay": {
     "description": "#4689 the classes table at the desk: the column of the day"
   },
-  "sessionBookingColumnPlaces": "Places",
+  "sessionBookingColumnPlaces": "Disponibilité",
   "@sessionBookingColumnPlaces": {
     "description": "#4689 the classes table at the desk: the column of the places left or where the person stands"
   },
