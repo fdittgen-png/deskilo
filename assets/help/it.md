@@ -4485,6 +4485,7 @@ Metti le lezioni una volta nella settimana; le loro sessioni si creano per le pr
 
 **Da sapere**
 
+- Su uno schermo largo l'orario è la settimana come tabellone: una colonna per giorno con le sue lezioni in ordine di ora. Un tocco su una lezione la apre; **Aggiungi** in fondo a un giorno aggiunge una lezione quel giorno, che inizia quando finisce l'ultima. Le settimane di anticipo e i giorni di chiusura sono sopra il tabellone. Su un telefono è l'elenco per giorno.
 - Nessuna sessione si crea in un giorno di chiusura o festivo; una lezione del sabato o della domenica si crea come le altre.
 - Tocca la riga in alto che dice con quante settimane di anticipo, poi **Settimane di anticipo**, per cambiare con quante settimane di anticipo si creano le sessioni; ogni ora si aggiungono le successive.
 - Un professionista o una sala già occupati a quell'ora vengono rifiutati, e il messaggio dice il giorno.

@@ -36756,6 +36756,14 @@ class AppLocalizationsIt extends AppLocalizations {
   String get sessionTimetableAdd => 'Aggiungi una lezione alla settimana';
 
   @override
+  String sessionTimetableAddOn(String day) {
+    return 'Aggiungi una lezione il $day';
+  }
+
+  @override
+  String get sessionTimetableAddShort => 'Aggiungi';
+
+  @override
   String get sessionTimetableCapacity => 'Posti';
 
   @override
@@ -36780,6 +36788,18 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get sessionTimetableClockChange => 'Quando l\'ora cambia quel giorno';
+
+  @override
+  String sessionTimetableDayCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lezioni',
+      one: '$count lezione',
+      zero: 'Nessuna lezione',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get sessionTimetableDuration => 'Durata in minuti';

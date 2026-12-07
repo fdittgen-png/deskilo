@@ -21658,6 +21658,8 @@
     "description": "#3633 what I hold"
   },
   "sessionTimetableAdd": "Aggiungi una lezione alla settimana",
+  "sessionTimetableAddOn": "Aggiungi una lezione il {day}",
+  "sessionTimetableAddShort": "Aggiungi",
   "sessionTimetableCapacity": "Posti",
   "sessionTimetableCapacityRange": "Posti da 1 a {max}.",
   "sessionTimetableChoosePractitioner": "Scegli un professionista.",
@@ -21666,6 +21668,7 @@
   "sessionTimetableClockAfter": "Ora dopo il cambio",
   "sessionTimetableClockBefore": "Ora prima del cambio",
   "sessionTimetableClockChange": "Quando l'ora cambia quel giorno",
+  "sessionTimetableDayCount": "{count, plural, =0{Nessuna lezione} one{{count} lezione} other{{count} lezioni}}",
   "sessionTimetableDuration": "Durata in minuti",
   "sessionTimetableDurationRange": "Da {min} a {max} minuti.",
   "sessionTimetableEdit": "Modifica la voce dell'orario",
