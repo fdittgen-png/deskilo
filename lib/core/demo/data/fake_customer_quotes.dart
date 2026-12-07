@@ -111,9 +111,10 @@ class FakeCustomerQuoteRepository implements CustomerQuoteRepository {
     required List<StandaloneLine> lines,
     required DateTime issuedOn,
     required DateTime validUntil,
+    String? termsProfileId,
   }) {
     final q = _Quote('quote-${_next++}', subjectId);
-    q.revisions.add(_Rev(1, issuedOn, validUntil, _withIds(lines)));
+    q.revisions.add(_Rev(1, issuedOn, validUntil, _withIds(lines))..termsProfileId = termsProfileId);
     _of(workspaceId).add(q);
   }
 
@@ -203,6 +204,7 @@ class FakeCustomerQuoteRepository implements CustomerQuoteRepository {
             'totals': r.sent ? {'total_cents': r.totalCents, 'currency': currency} : null,
             'content_digest': r.sent ? 'demo-${q.id}-${r.revision}' : '',
             'superseded': r.superseded,
+            'payment_term_profile_id': r.termsProfileId,
           },
       ],
       'decision': d == null
@@ -264,6 +266,7 @@ class FakeCustomerQuoteRepository implements CustomerQuoteRepository {
       ..purchaseOrder = input.purchaseOrder
       ..notes = input.notes
       ..lines = _withIds(input.lines);
+    if (input.terms case final terms?) rev.termsProfileId = terms.profileId;
     if (quoteId == null) {
       _of(workspaceId).add(q);
     } else {
@@ -283,7 +286,8 @@ class FakeCustomerQuoteRepository implements CustomerQuoteRepository {
     final next = _Rev(last.revision + 1, last.issuedOn, last.validUntil, last.lines,
         notes: last.notes)
       ..buyerReference = last.buyerReference
-      ..purchaseOrder = last.purchaseOrder;
+      ..purchaseOrder = last.purchaseOrder
+      ..termsProfileId = last.termsProfileId;
     q.revisions.add(next);
     return QuoteSaved(quoteId: q.id, revision: next.revision, version: next.version);
   }
@@ -393,6 +397,7 @@ class FakeCustomerQuoteRepository implements CustomerQuoteRepository {
         buyerReference: accepted.buyerReference,
         purchaseOrder: accepted.purchaseOrder,
         lines: accepted.lines,
+        terms: DocumentTerms(accepted.termsProfileId),
       ),
     );
     q..conversionDraftId = saved.draftId..conversionRevision = saved.revision;
@@ -490,6 +495,7 @@ class _Rev {
   String notes;
   String buyerReference = '';
   String purchaseOrder = '';
+  String? termsProfileId; // #4712: the profile the revision names; null: the customer's
   int version = 1;
   bool sent = false;
   bool superseded = false;

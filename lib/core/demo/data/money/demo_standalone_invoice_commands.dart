@@ -86,6 +86,7 @@ class DemoStandaloneInvoiceCommands implements StandaloneInvoiceCommands {
         buyerReference: draft.buyerReference,
         purchaseOrder: draft.purchaseOrder,
         lines: lines,
+        terms: draft.terms,
       ),
       revision: revision,
       invoiceId: null,

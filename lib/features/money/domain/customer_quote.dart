@@ -63,6 +63,7 @@ class QuoteRevision {
     required this.superseded,
     this.amounts = const [],
     this.frozen = const [],
+    this.paymentTermProfileId,
   });
 
   factory QuoteRevision.fromJson(JsonReader r) {
@@ -95,6 +96,7 @@ class QuoteRevision {
         : QuoteTotals.fromJson(r.objectOrNull('totals')!),
     contentDigest: r.stringOr('content_digest'),
     superseded: r.isTrue('superseded'),
+    paymentTermProfileId: r.stringOrNull('payment_term_profile_id'),
   );
   }
 
@@ -124,6 +126,9 @@ class QuoteRevision {
 
   /// A newer revision was sent after this one.
   final bool superseded;
+
+  /// #4712 -- the payment-term profile the revision names; null: the customer's.
+  final String? paymentTermProfileId;
 }
 
 /// What the issuer recorded: never a customer's signature.
@@ -233,6 +238,7 @@ class QuoteDraftInput {
     this.buyerReference = '',
     this.purchaseOrder = '',
     this.notes = '',
+    this.terms,
   });
 
   final String subjectId;
@@ -244,6 +250,9 @@ class QuoteDraftInput {
   final String buyerReference;
   final String purchaseOrder;
   final String notes;
+
+  /// #4712 -- the terms the quote names; null while the business keeps no profiles (nothing is sent).
+  final DocumentTerms? terms;
 }
 
 /// A saved or amended draft: its quote, revision and the version to edit next.

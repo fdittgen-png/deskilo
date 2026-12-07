@@ -97,7 +97,9 @@ begin
     select p.* into v_profile
       from public.payment_term_profiles p
      where p.workspace_id = p_workspace_id
-       and (p.id = v_vies.payment_term_profile_id or v_vies.payment_term_profile_id is null and p.is_default);
+       and (p.id = nullif(current_setting('deskilo.document_terms', true), '')::uuid
+            or nullif(current_setting('deskilo.document_terms', true), '') is null
+               and (p.id = v_vies.payment_term_profile_id or v_vies.payment_term_profile_id is null and p.is_default));
     if v_profile.id is not null then
       v_body := v_body || jsonb_build_object('terms', jsonb_build_object(
         'code', v_profile.code,

@@ -10601,6 +10601,16 @@ class AppLocalizationsDe extends AppLocalizations {
       'Sprache von Schreiben und Benachrichtigungen';
 
   @override
+  String get documentTermsCustomer => 'Bedingungen des Kunden';
+
+  @override
+  String get documentTermsCustomerHelp =>
+      'Das Zahlungsbedingungsprofil des Kunden, sonst das Standardprofil des Unternehmens.';
+
+  @override
+  String get documentTermsLabel => 'Zahlungsbedingungen';
+
+  @override
   String get documentsAdd => 'Dokument hinzufügen';
 
   @override

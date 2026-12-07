@@ -17,6 +17,7 @@ AS $function$
         'revision', r.revision, 'status', r.status, 'draft_version', r.draft_version,
         'issued_on', r.issued_on, 'valid_until', r.valid_until,
         'buyer_reference', r.buyer_reference, 'purchase_order', r.purchase_order, 'notes', r.notes,
+        'payment_term_profile_id', r.payment_term_profile_id,
         'lines', case when r.status = 'sent' then r.frozen -> 'lines' else r.lines end,
         'totals', case when r.status = 'sent' then r.frozen -> 'totals' else null end,
         'content_digest', r.content_digest, 'sent_at', r.sent_at, 'superseded', r.superseded_at is not null)

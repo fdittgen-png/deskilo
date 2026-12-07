@@ -10569,6 +10569,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get documentLanguageTitle => 'Idioma de cartas y notificaciones';
 
   @override
+  String get documentTermsCustomer => 'Condiciones del cliente';
+
+  @override
+  String get documentTermsCustomerHelp =>
+      'El perfil de condiciones de pago del cliente o, si no tiene, el predeterminado de la empresa.';
+
+  @override
+  String get documentTermsLabel => 'Condiciones de pago';
+
+  @override
   String get documentsAdd => 'Añadir un documento';
 
   @override

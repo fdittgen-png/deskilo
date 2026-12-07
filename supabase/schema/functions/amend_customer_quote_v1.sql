@@ -24,11 +24,11 @@ begin
   select * into v_last from public.customer_quote_revisions r
    where r.quote_id = v_q.id order by r.revision desc limit 1;
   insert into public.customer_quote_revisions
-    (quote_id, workspace_id, revision, issued_on, valid_until, buyer_reference, purchase_order, notes, lines)
+    (quote_id, workspace_id, revision, issued_on, valid_until, buyer_reference, purchase_order, notes, lines, payment_term_profile_id)
   values (v_q.id, v_q.workspace_id, v_last.revision + 1,
           greatest(v_last.issued_on, public.workspace_today(v_q.workspace_id)),
           greatest(v_last.valid_until, public.workspace_today(v_q.workspace_id)),
-          v_last.buyer_reference, v_last.purchase_order, v_last.notes, v_last.frozen -> 'lines_input')
+          v_last.buyer_reference, v_last.purchase_order, v_last.notes, v_last.frozen -> 'lines_input', v_last.payment_term_profile_id)
   returning * into v_new;
   return jsonb_build_object('quote_id', v_q.id, 'revision', v_new.revision, 'version', v_new.draft_version);
 end

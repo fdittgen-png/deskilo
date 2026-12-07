@@ -184,5 +184,8 @@
   "paymentTermsClauseDueEndOfMonth": "{days, plural, =0{Pago al final del mes de la factura.} one{Pago a {days} día de la fecha de factura, fin de mes.} other{Pago a {days} días de la fecha de factura, fin de mes.}}",
   "paymentTermsClauseDiscount": "{days, plural, one{Descuento del {pct} por pago en {days} día.} other{Descuento del {pct} por pago en {days} días.}}",
   "paymentTermsClauseLatePenalty": "Interés de demora: {rate} anual.",
-  "paymentTermsClauseRecovery": "Indemnización fija por costes de cobro: {amount}."
+  "paymentTermsClauseRecovery": "Indemnización fija por costes de cobro: {amount}.",
+  "documentTermsLabel": "Condiciones de pago",
+  "documentTermsCustomer": "Condiciones del cliente",
+  "documentTermsCustomerHelp": "El perfil de condiciones de pago del cliente o, si no tiene, el predeterminado de la empresa."
 }

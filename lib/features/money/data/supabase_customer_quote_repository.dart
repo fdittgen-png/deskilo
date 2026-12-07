@@ -44,25 +44,43 @@ class SupabaseCustomerQuoteRepository implements CustomerQuoteRepository {
     required QuoteDraftInput input,
     String? quoteId,
     int? expectedVersion,
-  }) async => QuoteSaved.fromJson(
-    await _asRefusal(
-      () => _client.rpc<Object?>(
-        'save_customer_quote_draft_v1',
-        params: {
-          'p_workspace_id': workspaceId,
-          'p_quote_id': quoteId,
-          'p_expected_version': expectedVersion,
-          'p_subject': input.subjectId,
-          'p_issued_on': input.issuedOn == null ? null : isoDay(input.issuedOn!),
-          'p_valid_until': input.validUntil == null ? null : isoDay(input.validUntil!),
-          'p_buyer_reference': input.buyerReference,
-          'p_purchase_order': input.purchaseOrder,
-          'p_notes': input.notes,
-          'p_lines': [for (final l in input.lines) l.toWire()],
-        },
+  }) async {
+    final saved = QuoteSaved.fromJson(
+      await _asRefusal(
+        () => _client.rpc<Object?>(
+          'save_customer_quote_draft_v1',
+          params: {
+            'p_workspace_id': workspaceId,
+            'p_quote_id': quoteId,
+            'p_expected_version': expectedVersion,
+            'p_subject': input.subjectId,
+            'p_issued_on': input.issuedOn == null ? null : isoDay(input.issuedOn!),
+            'p_valid_until': input.validUntil == null ? null : isoDay(input.validUntil!),
+            'p_buyer_reference': input.buyerReference,
+            'p_purchase_order': input.purchaseOrder,
+            'p_notes': input.notes,
+            'p_lines': [for (final l in input.lines) l.toWire()],
+          },
+        ),
       ),
-    ),
-  );
+    );
+    // #4712 -- the terms the quote names, on the draft just saved (1114)
+    final terms = input.terms;
+    if (terms != null) {
+      await _asRefusal(
+        () => _client.rpc<Object?>(
+          'set_document_payment_terms_v1',
+          params: {
+            'p_workspace_id': workspaceId,
+            'p_document': 'quote',
+            'p_document_id': saved.quoteId,
+            'p_profile_id': terms.profileId,
+          },
+        ),
+      );
+    }
+    return saved;
+  }
 
   @override
   Future<QuoteSaved> amend(String workspaceId, String quoteId) async =>

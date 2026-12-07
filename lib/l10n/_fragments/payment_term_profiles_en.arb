@@ -242,5 +242,17 @@
         "example": "€40.00"
       }
     }
+  },
+  "documentTermsLabel": "Payment terms",
+  "documentTermsCustomer": "The customer's terms",
+  "documentTermsCustomerHelp": "The customer's own payment-term profile, else the business's default.",
+  "@documentTermsLabel": {
+    "description": "#4712: label of the picker on a quote or a standalone invoice that names its payment-term profile."
+  },
+  "@documentTermsCustomer": {
+    "description": "#4712: the picker's first choice: the document names no profile and follows the customer's."
+  },
+  "@documentTermsCustomerHelp": {
+    "description": "#4712: the helper under the picker while the customer's terms are chosen."
   }
 }

@@ -19,6 +19,7 @@ import '../../domain/vat_rates_in_force.dart';
 import '../../providers/line_unit_offer.dart';
 import '../../providers/money_providers.dart' show vatRatesProvider;
 import '../../providers/standalone_invoice_providers.dart' show invoiceGoodsItemsProvider, invoiceServicesProvider;
+import 'document_terms_field.dart';
 import 'standalone_line_form.dart';
 
 /// What a commercial document holds while it is composed. The dates are what the person set: null until they do, so a screen
@@ -35,6 +36,9 @@ class CommercialDocumentDraft {
   /// The first date (the service date of an invoice, the issue date of a quote) and the last (the due date, the validity), as set.
   DateTime? startDate;
   DateTime? endDate;
+
+  /// #4712 -- the payment-term profile the document names; null: the customer's.
+  String? termsProfileId;
 
   /// The first date as shown: the one set, else [today].
   DateTime startOn(DateTime today) => startDate ?? today;
@@ -207,6 +211,16 @@ class DocumentComposer extends ConsumerWidget {
           },
         ),
         const FormGap(),
+        DocumentTermsField(
+          workspaceId: workspaceId,
+          profileId: draft.termsProfileId,
+          keyPrefix: p,
+          locked: locked,
+          onChanged: (id) {
+            draft.termsProfileId = id;
+            onChanged();
+          },
+        ),
         AppTextField(
           key: ValueKey('$p-reference'),
           controller: draft.reference,

@@ -236,6 +236,7 @@ begin
       v_parties::text, v_vat_totals::text, 'full'),
       'UTF8'), 'sha256'), 'hex');
 
+  perform set_config('deskilo.document_terms', coalesce(p_draft.payment_term_profile_id::text, ''), true);
   insert into public.invoices
     (id, workspace_id, member_id, issuer_member_id, number, period, title,
      lines, total_cents, currency, member_name, member_address,
@@ -251,6 +252,7 @@ begin
           else coalesce(v_ws.address, '') end, v_issuer_name, v_signature,
      null, '', null, v_parties, v_vat_totals,
      'full', 7, 'standalone', p_draft.service_date, p_draft.due_on);
+  perform set_config('deskilo.document_terms', '', true);
   update public.standalone_invoice_drafts
      set status = 'issued', issued_invoice_id = v_id
    where id = p_draft.id;
