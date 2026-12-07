@@ -23,6 +23,7 @@ import '../../domain/purchase.dart';
 import '../../domain/supplier_standing.dart';
 import '../../providers/purchase_providers.dart';
 import '../../providers/supplier_providers.dart';
+import '../widgets/supplier_party_member_card.dart';
 import '../widgets/supplier_payables_view.dart';
 import '../widgets/suppliers_sheet.dart';
 import 'purchases_desk.dart';
@@ -243,12 +244,26 @@ class SupplierRecord extends ConsumerWidget {
                 key: const ValueKey('search-record-unreadable'),
               ),
             )
-          : SupplierPayablesView(
-              workspaceId: workspaceId,
-              supplierId: supplierId,
-              canPay: held.contains(purchasePayPermission),
-              canOffset: held.contains(purchaseOffsetPermission),
-              onOpen: (id) async => openRecordFrom(context, '$purchaseDocPath/$id'),
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                // #3855 -- the member this supplier also is, linked as the same person
+                if (supplier != null)
+                  SupplierPartyMemberCard(
+                    workspaceId: workspaceId,
+                    supplier: supplier,
+                    mayManagePurchases: held.contains(purchaseManagePermission),
+                  ),
+                Expanded(
+                  child: SupplierPayablesView(
+                    workspaceId: workspaceId,
+                    supplierId: supplierId,
+                    canPay: held.contains(purchasePayPermission),
+                    canOffset: held.contains(purchaseOffsetPermission),
+                    onOpen: (id) async => openRecordFrom(context, '$purchaseDocPath/$id'),
+                  ),
+                ),
+              ],
             ),
     );
   }

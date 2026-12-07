@@ -247,5 +247,17 @@
       }
     }
   },
-  "suppliersSearch": "Nach Name, Nummer oder Steuer-ID suchen"
+  "suppliersSearch": "Nach Name, Nummer oder Steuer-ID suchen",
+  "supplierPartyIsMember": "Auch Mitglied: {name}",
+  "supplierPartyNoMember": "Mit einer Person verknüpft, die hier kein Mitglied mehr ist",
+  "supplierPartyQuestion": "Ist dieser Lieferant auch eines Ihrer Mitglieder?",
+  "supplierPartyNoNetting": "Die Verknüpfung bewegt kein Geld: Was Sie schulden und was Ihnen geschuldet wird, bleibt getrennt.",
+  "supplierPartyLink": "Mit Mitglied verknüpfen",
+  "supplierPartyUnlink": "Trennen",
+  "supplierPartyPickTitle": "Welches Mitglied ist dieser Lieferant?",
+  "supplierPartySuggested": "Gleicher Name wie der Lieferant",
+  "supplierPartyNotAllowed": "Für die Verknüpfung braucht es die Rechte für Einkauf und Rechnungskunden.",
+  "supplierPartyGone": "Dieser Lieferant oder dieses Mitglied ist nicht mehr hier.",
+  "supplierPartyChanged": "Jemand hat diese Verknüpfung inzwischen geändert; sie wird so gezeigt, wie sie jetzt ist.",
+  "supplierPartyFailed": "Die Verknüpfung konnte nicht geändert werden. Versuchen Sie es erneut."
 }

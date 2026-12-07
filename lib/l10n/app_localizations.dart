@@ -69013,6 +69013,78 @@ abstract class AppLocalizations {
   /// **'A supplier needs a name.'**
   String get supplierNameMissing;
 
+  /// #3855/#4690 the supplier record: the member it also is
+  ///
+  /// In en, this message translates to:
+  /// **'Someone changed this link meanwhile; it is shown again as it is now.'**
+  String get supplierPartyChanged;
+
+  /// #3855/#4690 the supplier record: the member it also is
+  ///
+  /// In en, this message translates to:
+  /// **'The link could not be changed. Try again.'**
+  String get supplierPartyFailed;
+
+  /// #3855/#4690 the supplier record: the member it also is
+  ///
+  /// In en, this message translates to:
+  /// **'This supplier or member is no longer here.'**
+  String get supplierPartyGone;
+
+  /// #3855/#4690 the supplier record: the member it also is
+  ///
+  /// In en, this message translates to:
+  /// **'Also a member: {name}'**
+  String supplierPartyIsMember(Object name);
+
+  /// #3855/#4690 the supplier record: the member it also is
+  ///
+  /// In en, this message translates to:
+  /// **'Link to a member'**
+  String get supplierPartyLink;
+
+  /// #3855/#4690 the supplier record: the member it also is
+  ///
+  /// In en, this message translates to:
+  /// **'Linked to a person who is no longer a member here'**
+  String get supplierPartyNoMember;
+
+  /// #3855/#4690 the supplier record: the member it also is
+  ///
+  /// In en, this message translates to:
+  /// **'Linking moves no money: what you owe them and what they owe you stay apart.'**
+  String get supplierPartyNoNetting;
+
+  /// #3855/#4690 the supplier record: the member it also is
+  ///
+  /// In en, this message translates to:
+  /// **'Linking a supplier to a member needs the purchases and billing customers rights.'**
+  String get supplierPartyNotAllowed;
+
+  /// #3855/#4690 the supplier record: the member it also is
+  ///
+  /// In en, this message translates to:
+  /// **'Which member is this supplier?'**
+  String get supplierPartyPickTitle;
+
+  /// #3855/#4690 the supplier record: the member it also is
+  ///
+  /// In en, this message translates to:
+  /// **'Is this supplier also one of your members?'**
+  String get supplierPartyQuestion;
+
+  /// #3855/#4690 the supplier record: the member it also is
+  ///
+  /// In en, this message translates to:
+  /// **'Same name as the supplier'**
+  String get supplierPartySuggested;
+
+  /// #3855/#4690 the supplier record: the member it also is
+  ///
+  /// In en, this message translates to:
+  /// **'Unlink'**
+  String get supplierPartyUnlink;
+
   /// #2863 supplier lookup
   ///
   /// In en, this message translates to:

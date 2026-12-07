@@ -43618,6 +43618,50 @@ class AppLocalizationsEs extends AppLocalizations {
   String get supplierNameMissing => 'Un proveedor necesita un nombre.';
 
   @override
+  String get supplierPartyChanged =>
+      'Alguien cambió este vínculo mientras tanto; se muestra como está ahora.';
+
+  @override
+  String get supplierPartyFailed =>
+      'No se pudo cambiar el vínculo. Inténtelo de nuevo.';
+
+  @override
+  String get supplierPartyGone => 'Este proveedor o miembro ya no está aquí.';
+
+  @override
+  String supplierPartyIsMember(Object name) {
+    return 'También miembro: $name';
+  }
+
+  @override
+  String get supplierPartyLink => 'Vincular a un miembro';
+
+  @override
+  String get supplierPartyNoMember =>
+      'Vinculado a una persona que ya no es miembro aquí';
+
+  @override
+  String get supplierPartyNoNetting =>
+      'El vínculo no mueve dinero: lo que usted debe y lo que le deben siguen separados.';
+
+  @override
+  String get supplierPartyNotAllowed =>
+      'Vincular un proveedor a un miembro requiere los permisos de compras y clientes facturados.';
+
+  @override
+  String get supplierPartyPickTitle => '¿Qué miembro es este proveedor?';
+
+  @override
+  String get supplierPartyQuestion =>
+      '¿Este proveedor es también uno de sus miembros?';
+
+  @override
+  String get supplierPartySuggested => 'Mismo nombre que el proveedor';
+
+  @override
+  String get supplierPartyUnlink => 'Desvincular';
+
+  @override
   String get supplierSaving => 'Guardando el proveedor…';
 
   @override

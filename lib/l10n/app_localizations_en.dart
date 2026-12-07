@@ -43262,6 +43262,49 @@ class AppLocalizationsEn extends AppLocalizations {
   String get supplierNameMissing => 'A supplier needs a name.';
 
   @override
+  String get supplierPartyChanged =>
+      'Someone changed this link meanwhile; it is shown again as it is now.';
+
+  @override
+  String get supplierPartyFailed => 'The link could not be changed. Try again.';
+
+  @override
+  String get supplierPartyGone => 'This supplier or member is no longer here.';
+
+  @override
+  String supplierPartyIsMember(Object name) {
+    return 'Also a member: $name';
+  }
+
+  @override
+  String get supplierPartyLink => 'Link to a member';
+
+  @override
+  String get supplierPartyNoMember =>
+      'Linked to a person who is no longer a member here';
+
+  @override
+  String get supplierPartyNoNetting =>
+      'Linking moves no money: what you owe them and what they owe you stay apart.';
+
+  @override
+  String get supplierPartyNotAllowed =>
+      'Linking a supplier to a member needs the purchases and billing customers rights.';
+
+  @override
+  String get supplierPartyPickTitle => 'Which member is this supplier?';
+
+  @override
+  String get supplierPartyQuestion =>
+      'Is this supplier also one of your members?';
+
+  @override
+  String get supplierPartySuggested => 'Same name as the supplier';
+
+  @override
+  String get supplierPartyUnlink => 'Unlink';
+
+  @override
   String get supplierSaving => 'Saving the supplier…';
 
   @override
