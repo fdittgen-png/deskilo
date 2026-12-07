@@ -6,6 +6,7 @@
 // document. It is the offer the customer was sent — the latest sent revision,
 // its amounts as the issuer froze them — and it carries the quote's reference,
 // never an invoice number.
+import 'package:deskilo_tax_reference/deskilo_tax_reference.dart' show TaxReferenceSet;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -17,7 +18,7 @@ import '../domain/customer_quote.dart';
 import '../domain/quote_report.dart';
 import '../domain/report_data.dart' show legalMentionData;
 import '../providers/billing_customer_providers.dart';
-import 'invoice_actions.dart' show requireWorkspaceTaxReference;
+import 'invoice_actions.dart' show workspaceTaxReference;
 import 'invoice_documents.dart';
 import 'report_actions.dart';
 import 'report_facts_of.dart';
@@ -75,11 +76,12 @@ class QuotePrint {
     final customer = _customerBlock(
       customers.where((c) => c.subjectId == quote.subjectId).firstOrNull,
     );
-    // #4715 -- the clauses of the terms the revision names, else the customer's, as an invoice words them
+    // #4715 -- the clauses of the terms the revision names, else the customer's, as an invoice words them (the statute in the
+    // seller country's words, from the business's tax reference; a session without its context prints the terms without it)
     final mentions = legalMentionData(
       reportStringsOf(l10n, formatLocale: locale.formatLocale),
       ref.read(currentWorkspaceProvider).value,
-      reference: requireWorkspaceTaxReference(ref),
+      reference: workspaceTaxReference(ref) ?? const TaxReferenceSet([]),
       memberTerms: memberTermsFor(ref, quote.subjectId, profileId: revision.paymentTermProfileId),
     );
     final data = quoteReportData(

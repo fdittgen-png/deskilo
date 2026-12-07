@@ -200,7 +200,8 @@ void main() {
     expect(await reveal(tester, 'standalone-preview'), findsOneWidget);
     await tapVisible(tester, 'standalone-issue');
     expect(find.textContaining('invoice inv-'), findsOneWidget);
-    final issued = fixture.money.invoices.lastWhere((i) => i.source == 'standalone');
+    final id = RegExp(r'invoice (\S+)').firstMatch(tester.widget<Text>(find.textContaining('invoice inv-')).data!)!.group(1);
+    final issued = fixture.money.invoices.firstWhere((i) => i.id == id);
     final frozen = issued.legalClauses?.terms;
     expect((frozen?.dueDays, frozen?.endOfMonth, frozen?.discountPercent), (45, true, 2),
         reason: "the named profile is the invoice's, so it prints those terms");

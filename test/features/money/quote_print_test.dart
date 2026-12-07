@@ -182,7 +182,8 @@ void main() {
     expect(text, contains('144.00'), reason: 'the total the issuer froze');
     expect(text, matches(RegExp(r'20\s?%')));
     expect(
-      text.toLowerCase(),
+      // #4715 -- the payment clause speaks of the invoice to come; nothing else may
+      text.toLowerCase().replaceAll('after the invoice date', ''),
       isNot(contains('invoice')),
       reason: 'nothing was invoiced: no invoice word or number',
     );
