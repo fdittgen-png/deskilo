@@ -63,6 +63,20 @@ begin
                                       and state = 'scheduled' and starts_at > now()),
     'session_passes', exists (select 1 from public.session_entitlement_products
                                 where workspace_id = p_workspace_id and active),
+    -- #4690 one person in several roles: a teacher or a supplier linked to a member or to a business, and no business
+    -- asked for a link still to answer
+    'shared_roles', (exists (select 1 from public.session_practitioners
+                               where workspace_id = p_workspace_id and retired_at is null and member_id is not null)
+                     or exists (select 1 from public.suppliers where workspace_id = p_workspace_id and person_id is not null)
+                     or exists (select 1 from public.party_links where workspace_id = p_workspace_id and state = 'confirmed'))
+                    and not exists (select 1 from public.party_links
+                                     where workspace_id = p_workspace_id and state = 'requested'),
+    -- #4690 one space in several uses: a class room that is a place of the floor plan
+    'shared_room', exists (select 1 from public.session_rooms
+                            where workspace_id = p_workspace_id and retired_at is null and place_id is not null),
+    -- #4690 a space rented out: its price by the half day or the day
+    'space_rental', exists (select 1 from public.space_rental_fees
+                             where workspace_id = p_workspace_id and unit in ('half_day', 'day')),
     'payment_methods', exists (select 1 from jsonb_array_elements(v_sections) s
                                 where s->>'section' = 'payments' and s->>'state' = 'ready'),
     'online_payments', exists (select 1 from jsonb_array_elements(v_local) l

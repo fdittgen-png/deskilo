@@ -566,6 +566,9 @@ extension DictionaryLabels on AppLocalizations {
     'session_timetable' => setupStepHintSessionTimetable,
     'session_passes' => setupStepHintSessionPasses,
     'session_rules' => setupStepHintSessionRules,
+    'shared_roles' => setupStepHintSharedRoles,
+    'shared_room' => setupStepHintSharedRoom,
+    'space_rental' => setupStepHintSpaceRental,
     _ => key,
   };
 
@@ -606,6 +609,9 @@ extension DictionaryLabels on AppLocalizations {
     'session_timetable' => setupStepTitleSessionTimetable,
     'session_passes' => setupStepTitleSessionPasses,
     'session_rules' => setupStepTitleSessionRules,
+    'shared_roles' => setupStepTitleSharedRoles,
+    'shared_room' => setupStepTitleSharedRoom,
+    'space_rental' => setupStepTitleSpaceRental,
     _ => key,
   };
 

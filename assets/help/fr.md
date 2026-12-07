@@ -8154,6 +8154,8 @@ Vous tenez un cabinet, un studio, un salon, une activité d’indépendant·e ou
 | **Limites de réservation** | Elles bornent à quelle distance, combien de temps et combien de places à la fois les membres réservent. |
 | **Borne et badges** | Une tablette à l’entrée et des badges de membre relèvent d’un lieu. |
 | **Une première réservation** | Il n’y a pas de place à réserver. |
+| **Une salle de cours partagée avec le coworking** | Elle fait d’une salle de cours l’une des places : il lui faut donc des places. |
+| **Espaces loués** | Ce qui est loué est un bureau ou un étage du plan. |
 
 *Les étapes qui ne concernent pas les places restent, par exemple*
 

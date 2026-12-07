@@ -104,5 +104,11 @@
   "setupStepTitleSessionPasses": "Cartes et abonnements",
   "setupStepHintSessionPasses": "Cartes de cours et abonnements vendus pour payer les séances.",
   "setupStepTitleSessionRules": "Règles de réservation et d'annulation",
-  "setupStepHintSessionRules": "Combien de temps à l'avance une séance ouvre, quand la réservation ferme et jusqu'à quand l'annulation est gratuite."
+  "setupStepHintSessionRules": "Combien de temps à l'avance une séance ouvre, quand la réservation ferme et jusqu'à quand l'annulation est gratuite.",
+  "setupStepTitleSharedRoles": "Membres qui enseignent ou fournissent",
+  "setupStepHintSharedRoles": "Un membre qui enseigne ou fournit aussi est relié à sa fiche d'intervenant ou de fournisseur, et une entreprise sollicitée pour un lien a répondu.",
+  "setupStepTitleSharedRoom": "Une salle de cours partagée avec le coworking",
+  "setupStepHintSharedRoom": "Une salle de cours qui est un bureau, une table ou un étage du plan : ses cours et les réservations de cet espace ne se chevauchent jamais.",
+  "setupStepTitleSpaceRental": "Espaces loués",
+  "setupStepHintSpaceRental": "Le prix de location d'un bureau ou d'un étage, à la demi-journée ou à la journée."
 }

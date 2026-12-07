@@ -14,6 +14,7 @@ import '../../../features/workspace/domain/member.dart';
 import '../../../features/workspace/domain/setup_status.dart';
 import '../../../features/workspace/domain/setup_steps.dart';
 import '../../../features/workspace/domain/workspace.dart';
+import '../demo_spaces.dart' show DemoSpaceKey;
 import '../seed/demo_session_seed.dart' show demoSessionSetupEvidence;
 import '../seed/demo_setup_status.dart';
 import 'book_profile_repository.dart';
@@ -201,6 +202,11 @@ Map<String, bool> _fixtureEvidence(String id, DemoSetupSources s) {
     // #3641 -- the sessions: a service offered as a class or an appointment, and what the seed sets up
     'session_services': money.services.any((x) => x.workspaceId == id && x.active && x.session.offered),
     ...demoSessionSetupEvidence(id, money.clock()),
+    // #4690 the home space combines the roles and the uses: Bruno Kessler (member-2) supplies its mats, his supplier
+    // record linked to him and, confirmed, to his business Kessler Conseil (demo_party_seed, demo_party_link_seed);
+    // the Studio has its rental prices by the hour, the half day and the day (demo_space_rentals)
+    'shared_roles': id == DemoSpaceKey.home.id,
+    'space_rental': id == DemoSpaceKey.home.id,
     'approvals': !s.events.policies.any(
       (p) => p.workspaceId == id && _tooFewValidators(p, members),
     ),

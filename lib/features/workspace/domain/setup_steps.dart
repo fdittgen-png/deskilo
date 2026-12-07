@@ -215,6 +215,40 @@ const List<SetupStep> setupSteps = [
     dependsOn: ['session_services'],
     estimateMinutes: 3,
   ),
+  // #4690 step 6 -- one person in several roles, one space in several uses: what a business that combines them still
+  // has to do. A member who teaches or supplies is linked, and a business asked for a link has answered; a class room
+  // is an office, a table or a level of the floor plan; a space rented out has its price.
+  SetupStep(
+    'shared_roles',
+    feature: WorkspaceFeature.sessions,
+    group: SetupGroup.run,
+    milestone: SetupMilestone.bookable,
+    route: '/sessions/practitioners',
+    evidence: 'shared_roles',
+    required: false,
+    dependsOn: ['session_practitioners'],
+    estimateMinutes: 3,
+  ),
+  SetupStep(
+    'shared_room',
+    feature: WorkspaceFeature.sessions,
+    alsoNeeds: WorkspaceFeature.placeBooking,
+    group: SetupGroup.run,
+    milestone: SetupMilestone.bookable,
+    route: '/sessions/rooms',
+    evidence: 'shared_room',
+    required: false,
+    estimateMinutes: 3,
+  ),
+  SetupStep(
+    'space_rental',
+    feature: WorkspaceFeature.spaceRental,
+    group: SetupGroup.run,
+    milestone: SetupMilestone.money,
+    route: '/money/space-rental',
+    evidence: 'space_rental',
+    required: false,
+  ),
   SetupStep(
     'payment_methods',
     group: SetupGroup.run,

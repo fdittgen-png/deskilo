@@ -40346,6 +40346,18 @@ class AppLocalizationsFr extends AppLocalizations {
       'Les cours de chaque semaine, répétés à partir du planning.';
 
   @override
+  String get setupStepHintSharedRoles =>
+      'Un membre qui enseigne ou fournit aussi est relié à sa fiche d\'intervenant ou de fournisseur, et une entreprise sollicitée pour un lien a répondu.';
+
+  @override
+  String get setupStepHintSharedRoom =>
+      'Une salle de cours qui est un bureau, une table ou un étage du plan : ses cours et les réservations de cet espace ne se chevauchent jamais.';
+
+  @override
+  String get setupStepHintSpaceRental =>
+      'Le prix de location d\'un bureau ou d\'un étage, à la demi-journée ou à la journée.';
+
+  @override
   String get setupStepHintVat =>
       'Les taux que vous appliquez et vos déclarations.';
 
@@ -40472,6 +40484,17 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get setupStepTitleSessionTimetable => 'Planning hebdomadaire';
+
+  @override
+  String get setupStepTitleSharedRoles =>
+      'Membres qui enseignent ou fournissent';
+
+  @override
+  String get setupStepTitleSharedRoom =>
+      'Une salle de cours partagée avec le coworking';
+
+  @override
+  String get setupStepTitleSpaceRental => 'Espaces loués';
 
   @override
   String get setupStepTitleVat => 'TVA';
