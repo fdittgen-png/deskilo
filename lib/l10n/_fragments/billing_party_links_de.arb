@@ -39,5 +39,12 @@
   "businessLinkCodeExpired": "Abgelaufen",
   "businessLinkCodesEmpty": "Noch kein Code erstellt.",
   "billingCustomerLinkCodeField": "Der Verknüpfungscode, den es Ihnen gegeben hat",
-  "billingCustomerLinkedTo": "Verknüpft mit {business}"
+  "billingCustomerLinkedTo": "Verknüpft mit {business}",
+  "eventTypeSupplierPartyLink": "Lieferant mit Mitglied verknüpft",
+  "eventTypeMemberRolesLeft": "Rollen ohne ihre Person",
+  "eventSupplierPartyLinked": "{actor} hat einen Lieferanten als dieselbe Person mit einem Mitglied verknüpft.",
+  "eventSupplierPartyUnlinked": "{actor} hat einen Lieferanten von einem Mitglied getrennt.",
+  "eventMemberRolesLeft": "{actor} ist gegangen: {roles}. Diese bleiben ohne die Person.",
+  "eventRoleTeacher": "Lehrkraft {name}, {count, plural, =0{kein künftiger Kurs} one{{count} künftiger Kurs} other{{count} künftige Kurse}}",
+  "eventRoleSupplier": "{count, plural, one{{count} Lieferantendatensatz} other{{count} Lieferantendatensätze}}"
 }

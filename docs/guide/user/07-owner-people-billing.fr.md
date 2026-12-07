@@ -99,6 +99,7 @@ Vous voulez tout savoir d'une personne sur une seule page : qui elle est, ce qu'
 - Chaque ligne de réglage affiche sa valeur actuelle : il est rare qu'il faille l'ouvrir pour connaître la réponse.
 - Votre propre page est plus courte : personne ne peut s'accorder des droits à soi-même.
 - Si la page n'est pas activée pour votre espace, les mêmes actions apparaissent dans une liste quand vous touchez la ligne.
+- La page indique aussi l'enseignant et le fournisseur que la personne est aussi, si vous pouvez lire les enseignants ou les fournisseurs ; quand un membre part, ceux qui gèrent les membres sont informés des rôles qui restent sans lui.
 
 **Voir aussi:** [Les actions sur le membre](help:user.members.actions) · [Rôles et copropriétaires](help:user.roles.matrix)
 

@@ -99,6 +99,7 @@ Vuole tutto su una persona in un'unica pagina: chi è, che cosa ha prenotato, co
 - Ogni riga di impostazione mostra il valore attuale, quindi raramente serve aprirla per conoscere la risposta.
 - La Sua pagina è più breve: nessuno può concedersi dei diritti da solo.
 - Se la pagina non è attivata per il Suo spazio, le stesse azioni compaiono in un elenco quando tocca la riga.
+- La pagina indica anche l'insegnante e il fornitore che la persona è inoltre, se può leggere gli insegnanti o i fornitori; quando un membro se ne va, chi gestisce i membri sa quali ruoli restano senza di lui.
 
 **Vedi anche:** [Le azioni sul membro](help:user.members.actions) · [Ruoli e comproprietari](help:user.roles.matrix)
 

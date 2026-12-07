@@ -88,6 +88,9 @@ final class _Owed extends _Proof {
 
 /// Every migration from [_floor] on that changes a master's shape and writes its rows, and what proves it.
 const Map<String, _Proof> _shapeChanges = {
+  '1107_supplier_party_link.sql': _NoOwnerRows(
+    '#3855 a new empty column on the suppliers (person_id); its writes are the link commands and erasure',
+  ),
   '0961_item_units_from_master_data.sql': _Fixture(
     'supabase/restore/archive_seed_0960.sql',
   ),

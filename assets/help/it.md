@@ -3018,6 +3018,8 @@ Apra **Acquisti** e poi **Fornitori**. Il saldo da pagare a ciascun fornitore è
 
 Scelga **Vedi debiti verso il fornitore** per consultare le sue fatture e gli importi residui. Usi **Carica altro** quando disponibile. Se il saldo o l'elenco non sono disponibili, riprovi invece di considerarli zero. Acquisti deve essere attivo e serve il permesso di vedere le finanze o gestire gli acquisti.
 
+Un fornitore che è anche uno dei suoi membri (un insegnante che le vende tappetini, un membro che ripara le sue sedie) può essere collegato a quel membro come la stessa persona: nella scheda del fornitore scelga **Collega a un membro** e poi il membro; un membro con il nome del fornitore compare per primo. La scheda indica allora **Anche membro**, e la pagina del membro **Anche fornitore**. Il collegamento non sposta denaro: ciò che deve al fornitore e ciò che il membro le deve restano due importi separati. Collegare e scollegare richiedono i permessi su acquisti e clienti fatturati; se qualcuno ha cambiato il collegamento nel frattempo, ne è avvisato e lo vede com'è ora.
+
 ### Clienti fatturati
 
 **Destinatari:** Amministratore · Proprietario
@@ -5368,6 +5370,7 @@ Vuole tutto su una persona in un'unica pagina: chi è, che cosa ha prenotato, co
 - Ogni riga di impostazione mostra il valore attuale, quindi raramente serve aprirla per conoscere la risposta.
 - La Sua pagina è più breve: nessuno può concedersi dei diritti da solo.
 - Se la pagina non è attivata per il Suo spazio, le stesse azioni compaiono in un elenco quando tocca la riga.
+- La pagina indica anche l'insegnante e il fornitore che la persona è inoltre, se può leggere gli insegnanti o i fornitori; quando un membro se ne va, chi gestisce i membri sa quali ruoli restano senza di lui.
 
 **Vedi anche:** [Le azioni sul membro](help:user.members.actions) · [Ruoli e comproprietari](help:user.roles.matrix)
 

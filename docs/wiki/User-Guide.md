@@ -3157,6 +3157,8 @@ Open **Purchases** and then **Suppliers**. Each supplier's outstanding balance i
 
 Choose **View supplier payables** to see that supplier's bills and their remaining amounts. Use **Load more** when offered. If the balance or list is unavailable, retry rather than treating it as zero. The workspace needs Purchases enabled and you need permission to view finances or manage purchases.
 
+A supplier who is also one of your members (a teacher who sells you mats, a member who repairs your chairs) can be linked to that member as the same person: on the supplier's record, choose **Link to a member** and pick them; a member of the supplier's name is offered first. The record then reads **Also a member**, and the member's page reads **Also a supplier**. Linking moves no money: what you owe the supplier and what the member owes you stay two separate amounts. Linking and unlinking need the rights to manage purchases and billing customers; if someone changed the link meanwhile, you are told and the link is shown as it is now.
+
 <!-- anchor: user.money.customers.billing -->
 ### Billing customers
 
@@ -5645,6 +5647,7 @@ You want everything about one person on a single page: who they are, what they b
 - Every setting row shows its current value, so you rarely need to open it to know the answer.
 - Your own page is shorter: nobody can grant themselves rights.
 - If the page is not switched on for your space, the same actions appear in a list when you tap the row.
+- The page also names the teacher and the supplier the person also is, when you may read the teachers or the suppliers; when a member leaves, those who manage members are told which roles stay without them.
 
 **See also:** [The member's actions](#the-members-actions) · [Roles and co-owners](#the-role-matrix)
 

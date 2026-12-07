@@ -20,6 +20,8 @@ String eventTypeLabel(AppLocalizations l10n, EventType type) {
     EventType.einvoiceOutcomeUnknown: l10n.eventTypeEinvoiceOutcomeUnknown,
     EventType.billingPartyLinkRequested:
         l10n.eventTypeBillingPartyLinkRequested,
+    EventType.supplierPartyLink: l10n.eventTypeSupplierPartyLink,
+    EventType.memberRolesLeft: l10n.eventTypeMemberRolesLeft,
     EventType.paymentInstructionsChange:
         l10n.eventTypePaymentInstructionsChange,
     EventType.reservation: l10n.eventTypeReservation,

@@ -20,6 +20,7 @@ import '../data/purchase_receipt_line.dart';
 import '../data/purchase_repository.dart';
 import '../data/supplier_repository.dart';
 import '../data/workspace_repository.dart';
+import 'demo_party_seed.dart';
 import 'demo_purchase_approval_seed.dart';
 import 'demo_purchase_history_seed.dart';
 
@@ -43,7 +44,7 @@ DemoPurchasing seedDemoPurchasing(
   String Function()? actor,
   String? workspaceId,
 }) {
-  final suppliers = FakeSupplierRepository()..suppliers.addAll(_suppliers);
+  final suppliers = demoSuppliersWithParties(_suppliers); // #4690
   final inbox = FakeEInvoiceInboxRepository();
   final today = DateTime(now.year, now.month, now.day);
   final purchases = FakePurchaseRepository.demo(actor: actor, today: today, workspaceId: workspaceId);
