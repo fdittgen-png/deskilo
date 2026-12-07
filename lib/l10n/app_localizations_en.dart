@@ -26389,6 +26389,16 @@ class AppLocalizationsEn extends AppLocalizations {
       'What you offer your customers: each service, how long it takes and what it costs.';
 
   @override
+  String get notFoundBody =>
+      'There is no page at this address. The link may be mistyped, or the page has moved.';
+
+  @override
+  String get notFoundHome => 'Go to the start';
+
+  @override
+  String get notFoundTitle => 'Page not found';
+
+  @override
   String get noteRefAlert => 'Alert';
 
   @override

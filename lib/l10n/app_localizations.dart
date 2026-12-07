@@ -42016,6 +42016,24 @@ abstract class AppLocalizations {
   /// **'What you offer your customers: each service, how long it takes and what it costs.'**
   String get noPlacesSetupServicesHint;
 
+  /// #4695 says there is no page at the address shown under it
+  ///
+  /// In en, this message translates to:
+  /// **'There is no page at this address. The link may be mistyped, or the page has moved.'**
+  String get notFoundBody;
+
+  /// #4695 the button that leads from an unknown address to where the app opens
+  ///
+  /// In en, this message translates to:
+  /// **'Go to the start'**
+  String get notFoundHome;
+
+  /// #4695 the title of the page an unknown address leads to
+  ///
+  /// In en, this message translates to:
+  /// **'Page not found'**
+  String get notFoundTitle;
+
   /// #842 - attach-menu entry: reference an alert
   ///
   /// In en, this message translates to:

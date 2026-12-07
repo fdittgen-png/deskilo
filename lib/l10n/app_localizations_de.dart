@@ -26653,6 +26653,16 @@ class AppLocalizationsDe extends AppLocalizations {
       'Was Sie Ihren Kundinnen und Kunden anbieten: jede Leistung, ihre Dauer und ihr Preis.';
 
   @override
+  String get notFoundBody =>
+      'Unter dieser Adresse gibt es keine Seite. Der Link ist vielleicht falsch geschrieben, oder die Seite wurde verschoben.';
+
+  @override
+  String get notFoundHome => 'Zum Anfang';
+
+  @override
+  String get notFoundTitle => 'Seite nicht gefunden';
+
+  @override
   String get noteRefAlert => 'Hinweis';
 
   @override
