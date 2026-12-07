@@ -21849,24 +21849,6 @@
   "@handoffVoided": {
     "description": "#1640 accountant_handoff"
   },
-  "heldClassesHours": "{count, plural, one{{count} hour} other{{count} hours}}",
-  "@heldClassesHours": {
-    "description": "Whole hours of the classes held in a month; {count} the number of hours.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "heldClassesMinutes": "{count, plural, one{{count} minute} other{{count} minutes}}",
-  "@heldClassesMinutes": {
-    "description": "The minutes left after the whole hours of the classes held in a month; {count} the number of minutes.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "heldClassesNone": "No class held in this month.",
   "@heldClassesNone": {
     "description": "Shown when no class was held in the month chosen."
@@ -21875,12 +21857,15 @@
   "@heldClassesTitle": {
     "description": "Heading, on a billing customer's record, of the classes the customer's teachers held for it, shared by the customer."
   },
-  "heldClassesTotal": "{duration} in all",
+  "heldClassesTotal": "{hours, plural, one{{hours} hour} other{{hours} hours}} {minutes, plural, one{{minutes} minute} other{{minutes} minutes}} in all",
   "@heldClassesTotal": {
-    "description": "The hours of the classes held in the month; {duration} is the hours and minutes, each worded with its count.",
+    "description": "The hours of the classes held in the month: {hours} whole hours, {minutes} the minutes left.",
     "placeholders": {
-      "duration": {
-        "type": "String"
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
       }
     }
   },

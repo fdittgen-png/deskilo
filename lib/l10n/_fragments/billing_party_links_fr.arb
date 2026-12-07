@@ -59,7 +59,5 @@
   "partyLinkShareHours": "Partager les cours donnés et leurs heures avec {business}",
   "heldClassesTitle": "Cours donnés pour ce client",
   "heldClassesNone": "Aucun cours donné ce mois-ci.",
-  "heldClassesTotal": "{duration} en tout",
-  "heldClassesHours": "{count, plural, one{{count} heure} other{{count} heures}}",
-  "heldClassesMinutes": "{count, plural, one{{count} minute} other{{count} minutes}}"
+  "heldClassesTotal": "{hours, plural, one{{hours} heure} other{{hours} heures}} {minutes, plural, one{{minutes} minute} other{{minutes} minutes}} en tout"
 }

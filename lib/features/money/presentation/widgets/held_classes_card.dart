@@ -32,8 +32,8 @@ class HeldClassesCard extends ConsumerStatefulWidget {
 class _HeldClassesCardState extends ConsumerState<HeldClassesCard> {
   /// The month shown, as its first day; the business's month at first.
   late DateTime _month = () {
-    final today = ref.read(businessDayProvider);
-    return DateTime(today.year, today.month);
+    final businessDay = ref.read(businessDayProvider);
+    return DateTime(businessDay.year, businessDay.month);
   }();
 
   @override
@@ -94,9 +94,7 @@ class _HeldClassesCardState extends ConsumerState<HeldClassesCard> {
                       ],
                     const SizedBox(height: AppSpacing.sm),
                     Text(
-                      l10n.heldClassesTotal(
-                        '${l10n.heldClassesHours(minutes ~/ 60)} ${l10n.heldClassesMinutes(minutes % 60)}',
-                      ),
+                      l10n.heldClassesTotal(minutes ~/ 60, minutes % 60),
                       key: const ValueKey('held-classes-total'),
                       style: Theme.of(context).textTheme.titleSmall,
                     ),

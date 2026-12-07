@@ -5,6 +5,7 @@
 // rest (1108). The refusals are those of the billing customers' links.
 import '../../../core/data/app_failure_from.dart';
 import '../../../core/failure/app_failure.dart';
+import '../../../core/trace/trace_logger.dart';
 import '../domain/party_link.dart';
 
 class PartyLinkCommands {
@@ -55,12 +56,13 @@ Future<List<TeacherHours>?> sharedHoursOrNone(
 ) async {
   try {
     return await repository.hoursOf(key.$1, key.$2, key.$3, key.$4);
-  } catch (error) {
-    // trace-exempt: rethrown unless it is the host's answer that it shares nothing, which is no failure
+  } catch (error, st) {
     if (appFailureFrom(error) case final Refusal r
         when billingPartyLinkRefusalKindOf(r) == BillingPartyLinkRefusalKind.unknown) {
+      TraceLogger.instance.log(TraceLevel.debug, 'money', 'party link hours: the host shares none',
+          error: error, stackTrace: st);
       return null;
     }
-    rethrow;
+    Error.throwWithStackTrace(error, st);
   }
 }

@@ -331,29 +331,14 @@
   "@heldClassesNone": {
     "description": "Shown when no class was held in the month chosen."
   },
-  "heldClassesTotal": "{duration} in all",
+  "heldClassesTotal": "{hours, plural, one{{hours} hour} other{{hours} hours}} {minutes, plural, one{{minutes} minute} other{{minutes} minutes}} in all",
   "@heldClassesTotal": {
-    "description": "The hours of the classes held in the month; {duration} is the hours and minutes, each worded with its count.",
+    "description": "The hours of the classes held in the month: {hours} whole hours, {minutes} the minutes left.",
     "placeholders": {
-      "duration": {
-        "type": "String"
-      }
-    }
-  },
-  "heldClassesHours": "{count, plural, one{{count} hour} other{{count} hours}}",
-  "heldClassesMinutes": "{count, plural, one{{count} minute} other{{count} minutes}}",
-  "@heldClassesHours": {
-    "description": "Whole hours of the classes held in a month; {count} the number of hours.",
-    "placeholders": {
-      "count": {
+      "hours": {
         "type": "int"
-      }
-    }
-  },
-  "@heldClassesMinutes": {
-    "description": "The minutes left after the whole hours of the classes held in a month; {count} the number of minutes.",
-    "placeholders": {
-      "count": {
+      },
+      "minutes": {
         "type": "int"
       }
     }
