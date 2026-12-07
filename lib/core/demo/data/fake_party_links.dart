@@ -6,7 +6,6 @@
 // same link; a live link is the answer; only an admin of the business asked decides; either side ends a link).
 import 'dart:async';
 
-import 'package:deskilo/features/money/domain/billing_party_link.dart';
 import 'package:deskilo/features/money/domain/party_link.dart';
 
 import '../demo_table.dart';
@@ -60,6 +59,29 @@ class FakePartyLinkRepository implements PartyLinkRepository {
 
   /// A link that stood from the start: the Demo's seed.
   void seed(String host, PartyLink link) => _links.add((host: host, link: link));
+
+  /// A link [host] asked of [targetWorkspaceId] for its teacher or supplier ([kind] as the server writes it), confirmed
+  /// [decidedAt]: the Demo's seed, without the money domain's words.
+  void seedConfirmed({
+    required String host,
+    required String kind,
+    required String subjectId,
+    required String targetWorkspaceId,
+    required DateTime requestedAt,
+    required DateTime decidedAt,
+  }) => seed(
+    host,
+    PartyLink(
+      id: 'party-link-seed-$subjectId',
+      kind: PartyLinkKind.fromWire(kind),
+      subjectId: subjectId,
+      targetWorkspaceId: targetWorkspaceId,
+      state: BillingPartyLinkState.confirmed,
+      requestedAt: requestedAt,
+      decidedAt: decidedAt,
+      business: businesses[targetWorkspaceId] ?? '',
+    ),
+  );
 
   @override
   Future<List<PartyLink>> linksOf(String workspaceId, PartyLinkKind kind) async {

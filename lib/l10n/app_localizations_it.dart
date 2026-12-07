@@ -27554,11 +27554,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get partyLinkIntroSupplier =>
-      'Un fornitore con una propria attività su DesKilo: inserisci il codice di collegamento che quell\'attività ti ha dato; il suo amministratore conferma. Il collegamento dice chi è il fornitore; non legge nulla e non concede nulla.';
+      'Un fornitore con una propria attività su DesKilo: inserisca il codice di collegamento che quell\'attività Le ha dato; il suo amministratore conferma. Il collegamento dice chi è il fornitore; non legge nulla e non concede nulla.';
 
   @override
   String get partyLinkIntroTeacher =>
-      'Un insegnante con una propria attività su DesKilo: inserisci il codice di collegamento che quell\'attività ti ha dato; il suo amministratore conferma. Il collegamento dice chi è l\'insegnante; non legge nulla e non concede nulla.';
+      'Un insegnante con una propria attività su DesKilo: inserisca il codice di collegamento che quell\'attività Le ha dato; il suo amministratore conferma. Il collegamento dice chi è l\'insegnante; non legge nulla e non concede nulla.';
 
   @override
   String get partyLinkTitle => 'La sua attività';

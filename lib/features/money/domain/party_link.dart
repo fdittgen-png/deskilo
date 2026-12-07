@@ -5,6 +5,9 @@
 // ends the link. The states, the code and the refusals are those of the billing customers' links (1048, 1059).
 import 'billing_party_link.dart';
 
+export 'billing_party_link.dart'
+    show BillingPartyLinkRefusal, BillingPartyLinkRefusalKind, BillingPartyLinkState, billingPartyLinkCodeOf;
+
 /// What a link names on the host's side.
 enum PartyLinkKind {
   teacher('teacher'),

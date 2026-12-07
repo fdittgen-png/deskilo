@@ -5,7 +5,6 @@
 // rest (1109). The refusals are those of the billing customers' links.
 import '../../../core/data/app_failure_from.dart';
 import '../../../core/failure/app_failure.dart';
-import '../domain/billing_party_link.dart';
 import '../domain/party_link.dart';
 
 class PartyLinkCommands {

@@ -13,7 +13,6 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
-import '../../domain/billing_party_link.dart';
 import '../../domain/party_link.dart';
 import '../../providers/billing_customer_providers.dart';
 import 'billing_party_link_texts.dart';

@@ -417,61 +417,67 @@ FakeBillingPartyLinkRepository demoBillingPartyLinks(DemoFixture fixture) =>
 
 final _linkSessions = Expando<FakeBillingPartyLinkRepository>('customer links');
 
+/// The Demo's businesses by name, whichever persona reads: the asking business's name is what the business asked
+/// reads, member there or not.
+Map<String, String> demoBusinessNames(DemoFixture fixture) => {
+  for (final w in fixture.workspaces.workspaces) w.id: w.name,
+  for (final w in [demoFreelancerSpace(), demoPracticeSpace()]) w.id: w.name,
+};
+
+Future<Member?> _mine(DemoFixture fixture, String workspaceId) async => (await fixture.workspaces.fetchMyMembers())
+    .where((m) => m.workspaceId == workspaceId && m.status == MemberStatus.active)
+    .firstOrNull;
+
+/// Whether the persona holds the right named [right] in [workspaceId] (#4690: shared by the businesses' links).
+Future<bool> demoHoldsRight(DemoFixture fixture, String workspaceId, String right) async => effectivePermissions(
+  await _mine(fixture, workspaceId),
+  fixture.workspaces.workspaces.where((w) => w.id == workspaceId).firstOrNull,
+).any((p) => p.name == right);
+
+/// Whether the persona administers [workspaceId].
+Future<bool> demoAdminOf(DemoFixture fixture, String workspaceId) async {
+  final m = await _mine(fixture, workspaceId);
+  return m != null && (m.isAdmin || m.isOwner);
+}
+
+/// A link asked of a business tells it in the inbox: its owner the actor and the subject, as 1049 and 1109 tell it.
+/// The Demo's only business that can be asked with an owner to tell is the practice.
+void demoTellLinkAsked(DemoFixture fixture, String targetWorkspaceId, String noticeId, String linkId, String type) {
+  if (targetWorkspaceId != demoPracticeSpaceId) return;
+  final owner = demoCast.first.memberId;
+  fixture.events.events.add(
+    WorkspaceEvent(
+      id: noticeId,
+      workspaceId: targetWorkspaceId,
+      type: EventType.fromDb(type),
+      action: EventAction.created,
+      actorMemberId: owner,
+      subjectMemberId: owner,
+      payload: {'link': linkId},
+      status: EventStatus.applied,
+      createdAt: fixture.seededAt,
+    ),
+  );
+}
+
+/// The notice of a link that was answered or withdrawn ends.
+void demoEndLinkNotice(DemoFixture fixture, String noticeId, String ended) {
+  final events = fixture.events.events;
+  for (var i = 0; i < events.length; i++) {
+    if (events[i].id == noticeId) events[i] = events[i].copyWith(payload: {...events[i].payload, 'ended': ended});
+  }
+}
+
 FakeBillingPartyLinkRepository _seedLinks(DemoFixture fixture) {
-  Future<Member?> mine(String workspaceId) async =>
-      (await fixture.workspaces.fetchMyMembers())
-          .where(
-            (m) =>
-                m.workspaceId == workspaceId && m.status == MemberStatus.active,
-          )
-          .firstOrNull;
   String notice(String linkId) => 'demo-link-notice-$linkId';
   final repository = FakeBillingPartyLinkRepository(
-    // every business of the Demo by name, whichever persona reads: the
-    // seller's name is what the business asked reads, member there or not
-    businesses: {
-      for (final w in fixture.workspaces.workspaces) w.id: w.name,
-      for (final w in [demoFreelancerSpace(), demoPracticeSpace()]) w.id: w.name,
-    },
+    businesses: demoBusinessNames(fixture),
     clock: () => fixture.seededAt,
-    mayManage: (workspaceId) async => effectivePermissions(
-      await mine(workspaceId),
-      fixture.workspaces.workspaces
-          .where((w) => w.id == workspaceId)
-          .firstOrNull,
-    ).contains(WorkspacePermission.manageBillingCustomers),
-    isAdminOf: (workspaceId) async {
-      final m = await mine(workspaceId);
-      return m != null && (m.isAdmin || m.isOwner);
-    },
-    onRequested: (targetWorkspaceId, linkId) {
-      // the business asked's owner is the actor and the subject, as 1049
-      // tells it; the Demo's only business that can be asked is the practice
-      if (targetWorkspaceId != demoPracticeSpaceId) return;
-      final owner = demoCast.first.memberId;
-      fixture.events.events.add(
-        WorkspaceEvent(
-          id: notice(linkId),
-          workspaceId: targetWorkspaceId,
-          type: EventType.billingPartyLinkRequested,
-          action: EventAction.created,
-          actorMemberId: owner,
-          subjectMemberId: owner,
-          payload: {'link': linkId},
-          status: EventStatus.applied,
-          createdAt: fixture.seededAt,
-        ),
-      );
-    },
-    onEnded: (linkId, state) {
-      final events = fixture.events.events;
-      for (var i = 0; i < events.length; i++) {
-        if (events[i].id != notice(linkId)) continue;
-        events[i] = events[i].copyWith(
-          payload: {...events[i].payload, 'ended': state.name},
-        );
-      }
-    },
+    mayManage: (workspaceId) => demoHoldsRight(fixture, workspaceId, WorkspacePermission.manageBillingCustomers.name),
+    isAdminOf: (workspaceId) => demoAdminOf(fixture, workspaceId),
+    onRequested: (target, linkId) =>
+        demoTellLinkAsked(fixture, target, notice(linkId), linkId, EventType.billingPartyLinkRequested.dbName),
+    onEnded: (linkId, state) => demoEndLinkNotice(fixture, notice(linkId), state.name),
   );
   for (final key in DemoSpaceKey.values) {
     for (final p in fixture.stores.at(key).billingCustomers.of(key.id)) {

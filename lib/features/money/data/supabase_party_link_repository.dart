@@ -5,7 +5,6 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../domain/billing_party_link.dart';
 import '../domain/party_link.dart';
 
 class SupabasePartyLinkRepository implements PartyLinkRepository {
