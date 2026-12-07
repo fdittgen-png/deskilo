@@ -389,8 +389,7 @@ class _LegalIdentityScreenState extends ConsumerState<LegalIdentityScreen> {
     ];
   }
 
-  /// #4644 -- the page's sections, in reading order: the VAT status, the VAT settings (where VAT is charged), the
-  /// address, the invoice mentions, e-invoicing, the envelope window, the country's own rules and the accounting book.
+  /// #4644 -- the page's sections, each name beside its card at the desk; Save in the page's action bar.
   List<PageSection> _sections(BuildContext context, String countryCode, Set<WorkspaceFeature> features) {
     final l10n = context.l10n;
     final vat = _vatFields(l10n);
@@ -529,7 +528,6 @@ class _LegalIdentityScreenState extends ConsumerState<LegalIdentityScreen> {
       appBar: pageBar(context,
         title: l10n.legalIdentityTitle,
       ),
-      // #4644 -- the page's sections, each name beside its card at the desk; Save in the page's action bar
       body: Builder(builder: (context) {
         final features = ref.watch(enabledFeaturesSyncProvider);
         return SectionedPage(
