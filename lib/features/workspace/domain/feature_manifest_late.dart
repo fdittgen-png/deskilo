@@ -457,6 +457,7 @@ const Map<WorkspaceFeature, FeatureManifestEntry> lateFeatureManifest = {
     tier: FeatureTier.platform,
     requires: WorkspaceFeature.placeBooking,
     defaultOn: false,
+    since: 1108,
   ),
   // #3673 — a payment reminder sent by e-mail too, from the server, with the
   // business's own sender: a third channel beside the feed and the push.
