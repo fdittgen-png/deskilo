@@ -330,6 +330,14 @@ RouteDecision? _appFloorDecision(
       : RouteDecision.go(gate, RouteReason.appBelowFloor);
 }
 
+/// Where a signed-in person is sent home at once: from the sign-in page, and from the bare address ('/', or
+/// none at all), which is the way in (#4695: only a truly unknown address stays and is named).
+RouteReason? _signedInEntry(String path) => switch (path) {
+      '/auth' => RouteReason.alreadySignedIn,
+      '/' || '' => RouteReason.unknownRoute,
+      _ => null,
+    };
+
 /// The policy: one hop for [request] under [facts]. Pure — reads its
 /// arguments and nothing else, writes nothing.
 @visibleForTesting
@@ -352,12 +360,8 @@ RouteDecision resolveDestination(RouteRequest request, RouteFacts facts) {
       _ => const RouteDecision.go('/auth', RouteReason.signInRequired),
     };
   }
-  if (path == '/auth') {
-    return RouteDecision.go(home, RouteReason.alreadySignedIn);
-  }
-  // #4695 -- the bare address ('/', or none at all) is the way in: it opens the home, as it always did
-  if (path == '/' || path.isEmpty) {
-    return RouteDecision.go(home, RouteReason.unknownRoute);
+  if (_signedInEntry(path) case final reason?) {
+    return RouteDecision.go(home, reason);
   }
   // #4695 -- a signed-in person stays on an unknown address: the router's not-found page names it in the business's
   // chrome (router.dart errorBuilder), never a silent landing on the home. It passes the business's gates below.
