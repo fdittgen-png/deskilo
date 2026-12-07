@@ -15374,6 +15374,18 @@
   "noPlacesSetupPricingHint": "Quanto costa l’offerta: prezzi e piani.",
   "noPlacesSetupQuestionSeveralSites": "Più sedi o indirizzi",
   "noPlacesSetupServicesHint": "Ciò che si offre ai clienti: ogni servizio, la sua durata e il suo prezzo.",
+  "notFoundBody": "Non c'è nessuna pagina a questo indirizzo. Il link potrebbe essere scritto male, oppure la pagina è stata spostata.",
+  "@notFoundBody": {
+    "description": "#4695 says there is no page at the address shown under it"
+  },
+  "notFoundHome": "Vai all'inizio",
+  "@notFoundHome": {
+    "description": "#4695 the button that leads from an unknown address to where the app opens"
+  },
+  "notFoundTitle": "Pagina non trovata",
+  "@notFoundTitle": {
+    "description": "#4695 the title of the page an unknown address leads to"
+  },
   "noteRefAlert": "Avviso",
   "noteRefFilterCount": "{shown} su {total}",
   "noteRefFilterEmpty": "Nessun risultato.",
