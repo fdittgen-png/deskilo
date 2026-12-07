@@ -195,7 +195,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     _check('saveDraft', write: true);
     final on = input.orderedOn ?? _today;
     final wanted = input.requestedOn;
-    if (wanted != null && (wanted.isBefore(on) || wanted.isAfter(on.add(orderLongestWait)))) {
+    if (wanted != null && (wanted.isBefore(on) || wanted.isAfter(addCalendarDays(on, orderLongestWaitDays)))) {
       throw const OrderRefusal(OrderRefusalKind.incomplete, missing: ['requested_on']);
     }
     final o = orderId == null

@@ -17,8 +17,9 @@ import 'standalone_invoice.dart';
 // the line an order carries, for whoever reads an order (the Demo's orders among them)
 export 'standalone_invoice.dart' show StandaloneLine;
 
-/// How far after its order day an order may be wanted: the server refuses a later day (1115, `requested_on`).
-const orderLongestWait = Duration(days: 366);
+/// How many calendar days after its order day an order may be wanted: the server refuses a later day (1115,
+/// `requested_on`).
+const orderLongestWaitDays = 366;
 
 /// Where an order stands. An order that was confirmed is never deleted.
 enum OrderStatus {
