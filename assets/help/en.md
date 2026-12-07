@@ -3900,6 +3900,24 @@ You want a room or a desk to carry its own name, and to be bookable in one piece
 
 **See also:** [Book a whole floor](help:user.space.editor.level-booking) · [Seat properties](help:user.space.editor.seat)
 
+### Renting out an office or a level
+
+**Audience:** Owner · Billing administrator
+
+You rent an office or a whole level of your business to a company that is not a member, by the hour, half day or day, and want it booked and charged in one step.
+
+**Steps**
+
+1. Switch on **Renting out spaces** (with **Billing customers**) on the features page.
+2. Open [Rental prices](app:/money/space-rental), under **Sales & collections** or from its card on the **Master data** page, tap the office or level, and set its price per hour, per half day or per day.
+3. On the plan, tap the office or level, then **Rent out**. Pick the time, the billing customer, and tap **Rent out**.
+
+**Good to know**
+
+- The rental is a booking of the place for the customer: nobody else books it then, and a class held in it refuses the time.
+- The customer is charged the lowest total of the place's prices for the time chosen, on their account; cancelling the booking takes the charge back.
+- A place without a price for that length cannot be rented out.
+
 ### Set up a seat
 
 **Audience:** Owner · Administrator

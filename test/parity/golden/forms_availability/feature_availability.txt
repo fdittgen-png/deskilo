@@ -204,3 +204,4 @@ sessionPasses | everywhere | y y y y y y y y y y
 mainActivitiesOrder | everywhere | y y y y y y y y y y
 businessesSummary | everywhere | y y y y y y y y y y
 promotions | everywhere | y y y y y y y y y y
+spaceRental | everywhere | y y y y y y y y y y

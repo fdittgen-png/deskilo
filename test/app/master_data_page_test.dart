@@ -15,6 +15,7 @@ import 'package:deskilo/features/money/providers/billing_customer_providers.dart
 import 'package:deskilo/features/money/providers/credit_providers.dart' show creditProductsProvider;
 import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/money/providers/service_category_providers.dart';
+import 'package:deskilo/features/money/providers/space_rental_providers.dart';
 import 'package:deskilo/features/money/providers/supplier_providers.dart';
 import 'package:deskilo/features/money/providers/till_drawer_providers.dart';
 import 'package:deskilo/features/sessions/providers/session_product_providers.dart' show sessionProductsProvider;
@@ -83,6 +84,7 @@ List<Override> _reads({Exception? unitsFail}) => [
   allPackagesProvider.overrideWith((ref) async => const []), // #4653
   creditProductsProvider.overrideWith((ref) async => const []),
   feeBandsProvider.overrideWith((ref) async => const []),
+  spaceRentalFeesProvider(_ws).overrideWith((ref) async => const []), // #4690
 ];
 
 Future<GoRouter> _open(

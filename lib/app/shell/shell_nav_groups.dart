@@ -128,6 +128,7 @@ List<_GroupSpec> _groupSpecs(AppLocalizations labels) {
         'drawer-services',
         'drawer-accessories',
         'drawer-billing',
+        'drawer-space-rental',
         'drawer-payment-methods',
         'drawer-payment-config',
       ],

@@ -1,0 +1,85 @@
+{
+  "featureSpaceRentalTitle": "Renting out spaces",
+  "@featureSpaceRentalTitle": {
+    "description": "#4690 renting out a space"
+  },
+  "featureSpaceRentalDesc": "Rent an office or a level of your business to a billing customer by the hour, half day or day. The booking holds the place, and its price, from the place’s rental prices, is charged to the customer.",
+  "@featureSpaceRentalDesc": {
+    "description": "#4690 renting out a space"
+  },
+  "spaceRentalFeesTitle": "Rental prices",
+  "@spaceRentalFeesTitle": {
+    "description": "#4690 renting out a space"
+  },
+  "masterDataSpaceRentalDesc": "What renting out each office or level costs by the hour, half day or day.",
+  "@masterDataSpaceRentalDesc": {
+    "description": "#4690 renting out a space"
+  },
+  "spaceRentalPerHalfDay": "Per half day",
+  "@spaceRentalPerHalfDay": {
+    "description": "#4690 renting out a space"
+  },
+  "spaceRentalFeesSaved": "Rental prices saved.",
+  "@spaceRentalFeesSaved": {
+    "description": "#4690 renting out a space"
+  },
+  "spaceRentalFeesNone": "No rental price yet: set at least one to rent this place out.",
+  "@spaceRentalFeesNone": {
+    "description": "#4690 renting out a space"
+  },
+  "spaceRentalRentOut": "Rent out",
+  "@spaceRentalRentOut": {
+    "description": "#4690 renting out a space"
+  },
+  "spaceRentalTaskTitle": "Rent out {place}",
+  "@spaceRentalTaskTitle": {
+    "description": "#4690 renting out a space",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "spaceRentalDone": "Rented to {customer}; the price is charged to their account.",
+  "@spaceRentalDone": {
+    "description": "#4690 renting out a space",
+    "placeholders": {
+      "customer": {
+        "type": "String"
+      }
+    }
+  },
+  "spaceRentalNoFee": "This place has no rental price for this length. Set its rental prices first.",
+  "@spaceRentalNoFee": {
+    "description": "#4690 renting out a space"
+  },
+  "spaceRentalCustomerGone": "This customer is archived or no longer a billing customer.",
+  "@spaceRentalCustomerGone": {
+    "description": "#4690 renting out a space"
+  },
+  "spaceRentalPricesHint": "Charged at the lowest total of these prices for the time chosen.",
+  "@spaceRentalPricesHint": {
+    "description": "#4690 renting out a space"
+  },
+  "spaceRentalTaken": "This place is already booked during part of this time.",
+  "@spaceRentalTaken": {
+    "description": "#4690 renting out a space"
+  },
+  "spaceRentalPrices": "Charged at the lowest total of these prices for the time chosen: {prices}",
+  "@spaceRentalPrices": {
+    "description": "#4690 renting out a space",
+    "placeholders": {
+      "prices": {
+        "type": "String"
+      }
+    }
+  },
+  "spaceRentalOff": "Renting out spaces is switched off in this business.",
+  "@spaceRentalOff": {
+    "description": "#4690 renting out a space"
+  },
+  "spaceRentalBadPlace": "Pick one office or level of this business, and an end after the start.",
+  "@spaceRentalBadPlace": {
+    "description": "#4690 renting out a space"
+  }
+}

@@ -2410,6 +2410,12 @@
       "capabilities": []
     },
     {
+      "key": "spaceRental",
+      "maturity": "beta",
+      "lifecycle": "active",
+      "capabilities": []
+    },
+    {
       "key": "standaloneInvoicing",
       "maturity": "beta",
       "lifecycle": "active",

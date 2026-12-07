@@ -58,6 +58,7 @@ abstract final class Routes {
   static const money = '/money';
   static const moneyAccounting = '/money/accounting';
   static const bookChart = '/money/accounting/chart'; // #4645
+  static const spaceRental = '/money/space-rental'; // #4690
   static const moneyCash = '/money/cash';
   static const moneyCustomers = '/money/customers';
   static const moneyPurchases = '/money/purchases';

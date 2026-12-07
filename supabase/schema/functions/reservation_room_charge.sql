@@ -42,9 +42,16 @@ begin
   if v_counts then
     v_desk := coalesce(new.desk_id, (select s.desk_id from public.seats s where s.id = new.seat_id));
     v_office := coalesce(new.office_id, (select d.office_id from public.desks d where d.id = v_desk));
-    select * into v_rental from public.room_rentals r
-     where r.office_id = v_office and r.status = 'active' and new.level_id is null;
-    v_want := v_rental.id is not null;
+    if new.rented then
+      -- #4690 a place of the business rented out: priced by its own rental fees, no inbound lease
+      v_want := exists (select 1 from public.space_rental_fees f
+                         where f.workspace_id = new.workspace_id
+                           and (f.office_id = new.office_id or f.level_id = new.level_id));
+    else
+      select * into v_rental from public.room_rentals r
+       where r.office_id = v_office and r.status = 'active' and new.level_id is null;
+      v_want := v_rental.id is not null;
+    end if;
   end if;
   if not v_want and v_open.id is null then return new; end if;
 
@@ -58,7 +65,12 @@ begin
       from (select f.unit, f.fee_cents,
                    public.room_use_units(f.unit, new.starts_at, new.ends_at, v_tz, v_bound,
                                          v_rules->>'granularity', v_half) as n
-              from public.room_fees_for(v_rental.id, new.member_id) f
+              from (select r.unit, r.fee_cents from public.room_fees_for(v_rental.id, new.member_id) r
+                     where not new.rented
+                    union all
+                    select s.unit, s.fee_cents from public.space_rental_fees s
+                     where new.rented and s.workspace_id = new.workspace_id
+                       and (s.office_id = new.office_id or s.level_id = new.level_id)) f
              where f.fee_cents > 0) q
      order by q.n * q.fee_cents, q.unit
      limit 1;
@@ -81,6 +93,9 @@ begin
   v_day := (new.starts_at at time zone v_tz)::date;
   v_period := to_char(v_day, 'YYYY-MM');
   select o.name into v_name from public.offices o where o.id = v_office;
+  if v_name is null and new.level_id is not null then
+    select l.name into v_name from public.levels l where l.id = new.level_id;
+  end if;
   v_desc := coalesce(v_name, '') || ' · ' || to_char(v_day, 'YYYY-MM-DD');
   if public.workspace_charges_vat(new.workspace_id) then
     v_vat := coalesce(public.workspace_default_vat_percent(new.workspace_id, v_day), 0);
@@ -101,7 +116,7 @@ begin
   insert into public.reservation_charges
     (workspace_id, reservation_id, member_id, rental_id, rental_revision, unit, units,
      unit_fee_cents, amount_cents, vat_percent, period, description, ledger_charge_id)
-  values (new.workspace_id, new.id, new.member_id, v_rental.id, v_rental.revision, v_unit, v_units,
+  values (new.workspace_id, new.id, new.member_id, v_rental.id, coalesce(v_rental.revision, 0), v_unit, v_units,
           v_fee, (v_units * v_fee)::int, v_vat, v_period, v_desc, v_charge);
   return new;
 end;
