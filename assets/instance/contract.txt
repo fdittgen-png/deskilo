@@ -2698,7 +2698,7 @@ constraint session_entitlement_products.session_entitlement_products_check2 CHEC
 constraint session_entitlement_products.session_entitlement_products_check4 CHECK (((kind <> 'single_session'::text) OR (sessions = 1)))
 constraint session_entitlement_products.session_entitlement_products_covers_check CHECK ((jsonb_typeof(covers) = 'object'::text))
 constraint session_entitlement_products.session_entitlement_products_currency_check CHECK ((currency ~ '^[A-Z]{3}$'::text))
-constraint session_entitlement_products.session_entitlement_products_fee_rule_check CHECK ((fee_rule = ANY (ARRAY['price'::text, 'band'::text])))
+constraint session_entitlement_products.session_entitlement_products_fee_rule_check CHECK ((fee_rule = ANY (ARRAY['price'::text, 'share_band'::text, 'rule'::text])))
 constraint session_entitlement_products.session_entitlement_products_kind_check CHECK ((kind = ANY (ARRAY['session_pass'::text, 'trial'::text, 'single_session'::text, 'membership'::text])))
 constraint session_entitlement_products.session_entitlement_products_legacy_check CHECK (((legacy IS NULL) OR (jsonb_typeof(legacy) = 'object'::text)))
 constraint session_entitlement_products.session_entitlement_products_name_check CHECK (((char_length(btrim(name)) >= 1) AND (char_length(btrim(name)) <= 120)))
@@ -2714,7 +2714,7 @@ CASE quota_basis
 END)
 constraint session_entitlement_products.session_entitlement_products_sessions_check CHECK (((sessions >= 1) AND (sessions <= 1000)))
 constraint session_entitlement_products.session_entitlement_products_share_pct_check CHECK (((share_pct >= 1) AND (share_pct <= 100)))
-constraint session_entitlement_products.session_entitlement_products_unit_check CHECK ((unit = ANY (ARRAY['session'::text, 'half_day'::text, 'day'::text, 'hour'::text])))
+constraint session_entitlement_products.session_entitlement_products_unit_check CHECK (price_unit_known(unit))
 constraint session_entitlement_products.session_entitlement_products_validity_days_check CHECK (((validity_days >= 1) AND (validity_days <= 3660)))
 constraint session_entitlement_products.session_entitlement_products_validity_months_check CHECK (((validity_months >= 1) AND (validity_months <= 120)))
 constraint session_entitlement_products.session_entitlement_products_validity_rule_check CHECK ((validity_rule = ANY (ARRAY['days'::text, 'months'::text, 'calendar_month'::text, 'none'::text])))
@@ -2759,7 +2759,7 @@ constraint session_entitlements.session_entitlements_source_invoice_fk FOREIGN K
 constraint session_entitlements.session_entitlements_source_kind_check CHECK ((source_kind = ANY (ARRAY['sale'::text, 'grant'::text, 'counter'::text, 'migrated'::text])))
 constraint session_entitlements.session_entitlements_source_unit_check CHECK (((source_unit >= 1) AND (source_unit <= 1000)))
 constraint session_entitlements.session_entitlements_state_check CHECK ((state = ANY (ARRAY['pending'::text, 'active'::text, 'revoked'::text])))
-constraint session_entitlements.session_entitlements_unit_check CHECK ((unit = ANY (ARRAY['session'::text, 'half_day'::text, 'day'::text, 'hour'::text])))
+constraint session_entitlements.session_entitlements_unit_check CHECK (price_unit_known(unit))
 constraint session_entitlements.session_entitlements_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
 constraint session_entitlements.session_entitlements_workspace_id_granted_by_member_id_fkey FOREIGN KEY (workspace_id, granted_by_member_id) REFERENCES members(workspace_id, id)
 constraint session_entitlements.session_entitlements_workspace_id_id_key UNIQUE (workspace_id, id)
@@ -5050,6 +5050,7 @@ routine public.preview_my_member_profile(p_as text) -> jsonb | function | define
 routine public.preview_series(p_workspace_id uuid, p_seat_id uuid, p_first_start timestamp with time zone, p_first_end timestamp with time zone, p_pattern text, p_until timestamp with time zone, p_desk_id uuid, p_office_id uuid, p_level_id uuid) -> jsonb | function | invoker | volatile | exec:authenticated,service_role | body:7fd3ab9e7e9a
 routine public.preview_standalone_invoice_v1(p_workspace_id uuid, p_draft_id uuid, p_revision integer) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:9a45d31da05d
 routine public.preview_workspace_template(p_workspace_id uuid, p_template_id uuid, p_groups text[]) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:b115c43eb789
+routine public.price_unit_known(p_unit text) -> boolean | function | invoker | immutable | exec:authenticated,service_role | body:2375150cb3d8
 routine public.privacy_data_store_retire_v1(p_workspace_id uuid, p_request_id uuid, p_id uuid, p_retired boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:8a921583b5db
 routine public.privacy_data_store_save_v1(p_workspace_id uuid, p_request_id uuid, p_store jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:150f970b2dd0
 routine public.privacy_notice_manifest_valid(p jsonb) -> boolean | function | invoker | immutable | exec:authenticated,service_role | body:0b1c7298273b
@@ -5898,7 +5899,7 @@ routine public.use_catalogue_put_guest_pass(g guest_passes) -> void | function |
 routine public.use_catalogue_put_holding(p_workspace_id uuid, p_member_id uuid, p_product_id uuid, p_legacy jsonb, p_left integer, p_from date, p_until date) -> uuid | function | definer | volatile | exec:service_role | body:f863805c7ff6
 routine public.use_catalogue_put_levels(p_workspace_id uuid, p_levels jsonb) -> void | function | definer | volatile | exec:service_role | body:98517f41f2ed
 routine public.use_catalogue_put_product(p_workspace_id uuid, p_legacy jsonb, p_row jsonb) -> uuid | function | definer | volatile | exec:service_role | body:652b18313f7c
-routine public.use_catalogue_share_product(p_workspace_id uuid, p_pct integer) -> uuid | function | definer | volatile | exec:service_role | body:a31b47548289
+routine public.use_catalogue_share_product(p_workspace_id uuid, p_pct integer) -> uuid | function | definer | volatile | exec:service_role | body:0c4ba8375cf2
 routine public.user_has_email(p_user_id uuid) -> boolean | function | definer | stable | exec:service_role | body:d235bec5f1fa
 routine public.validate_workspace_timezone() -> trigger | function | invoker | volatile | exec:authenticated,service_role | body:26b3aa3b74b7
 routine public.validation_requires(p_workspace_id uuid, p_type text, p_amount_cents integer) -> boolean | function | definer | stable | exec:service_role | body:a772dde0819a

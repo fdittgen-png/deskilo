@@ -9,7 +9,8 @@
 -- coworking, and every coworking product and holding is mirrored into them, with no loss.
 --   * A product says what one use is (`unit`: a session, a half-day, a day, an hour), how long it stays valid (`validity_rule`:
 --     days, months, to the end of the month bought, or without end), and for a membership whether its monthly allowance is a
---     share of the month's open half-days (`quota_basis` share, `share_pct`) priced by the fee bands (`fee_rule` band).
+--     share of the month's open half-days (`quota_basis` share, `share_pct`) priced by the fee bands (`fee_rule` share_band).
+--   * The units are data, known in one place (price_unit_known); `fee_rule` rule leaves the price to price-rule lines (#4720).
 --   * `legacy` names the coworking row a product, a holding or a use mirrors: carnets (`credit_products`, `member_credits`,
 --     `member_credit_uses`), day packages (`packages`) and the month's extensions (`quota_extensions`), guest passes
 --     (`guest_pass_offers`, `guest_passes`), and the shares a member holds (`members.subscription_pct`, priced by the levels
@@ -18,17 +19,33 @@
 --   * The studio's booking takes only what is counted in sessions; its rows and readers are otherwise unchanged.
 --   * use_catalogue_balance_v1(ws, member): what a person holds, per unit, and the memberships in force.
 
+-- ── price units: one place that knows them ─────────────────────────────────────────────────────────────
+-- #4718, #4720: a price unit names how a price applies to what is used -- per session, per hour, half day, day, week, month
+-- or year, or flat for the whole. The units are data checked here; how many of them a span holds is defined beside this,
+-- once, so a new unit is one case in one place and never a new check.
+create or replace function public.price_unit_known(p_unit text)
+returns boolean
+language sql
+immutable
+set search_path = public
+as $fn$
+  select p_unit in ('session', 'hour', 'half_day', 'day', 'week', 'month', 'year', 'flat')
+$fn$;
+revoke execute on function public.price_unit_known(text) from public, anon;
+grant execute on function public.price_unit_known(text) to authenticated;
+
 -- ── the catalogue's columns ────────────────────────────────────────────────────────────────────────────
 -- audience: all row readers (who reads the business's products and holdings reads what one use is and what a row mirrors)
 alter table public.session_entitlement_products
-  add column if not exists unit text not null default 'session' check (unit in ('session', 'half_day', 'day', 'hour')),
+  add column if not exists unit text not null default 'session' check (public.price_unit_known(unit)),
   add column if not exists covers jsonb not null default '{}'::jsonb check (jsonb_typeof(covers) = 'object'),
   add column if not exists validity_rule text not null default 'days'
     check (validity_rule in ('days', 'months', 'calendar_month', 'none')),
   add column if not exists validity_months int check (validity_months between 1 and 120),
   add column if not exists quota_basis text not null default 'fixed' check (quota_basis in ('fixed', 'share')),
   add column if not exists share_pct int check (share_pct between 1 and 100),
-  add column if not exists fee_rule text not null default 'price' check (fee_rule in ('price', 'band')),
+  -- price: its own price; share_band: the fee band its share falls in; rule: its price-rule lines (unit x duration band, #4720)
+  add column if not exists fee_rule text not null default 'price' check (fee_rule in ('price', 'share_band', 'rule')),
   add column if not exists legacy jsonb check (legacy is null or jsonb_typeof(legacy) = 'object');
 -- a membership's quota is fixed (both or neither of period and count) or a share of the month (no count, a share)
 alter table public.session_entitlement_products
@@ -45,7 +62,7 @@ create unique index if not exists session_entitlement_products_legacy
 
 -- audience: all row readers (who reads a holding or a use reads its unit and the coworking row it mirrors)
 alter table public.session_entitlements
-  add column if not exists unit text not null default 'session' check (unit in ('session', 'half_day', 'day', 'hour')),
+  add column if not exists unit text not null default 'session' check (public.price_unit_known(unit)),
   add column if not exists legacy jsonb check (legacy is null or jsonb_typeof(legacy) = 'object'),
   drop constraint session_entitlements_source_kind_check,
   add constraint session_entitlements_source_kind_check check (source_kind in ('sale', 'grant', 'counter', 'migrated')),
@@ -151,7 +168,7 @@ as $fn$
   select public.use_catalogue_put_product(p_workspace_id,
     jsonb_build_object('table', 'subscription_levels', 'id', p_pct::text),
     jsonb_build_object('kind', 'membership', 'name', p_pct::text || ' %', 'unit', 'half_day', 'quota_period', 'month',
-      'quota_basis', 'share', 'share_pct', p_pct, 'fee_rule', 'band', 'validity_rule', 'none',
+      'quota_basis', 'share', 'share_pct', p_pct, 'fee_rule', 'share_band', 'validity_rule', 'none',
       'price_minor', coalesce((select b.fee_cents from public.fee_bands b
                                 where b.workspace_id = p_workspace_id and p_pct > b.from_pct and p_pct <= b.to_pct limit 1), 0)))
 $fn$;

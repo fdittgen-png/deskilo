@@ -61,7 +61,7 @@ select is((select string_agg(p.share_pct || ':' || p.price_minor || ':' || p.fee
              from public.session_entitlement_products p
             where p.workspace_id = pg_temp.ws() and p.kind = 'membership' and p.legacy ->> 'table' = 'subscription_levels'
               and p.active),
-          '50:9000:band:half_day,100:15000:band:half_day',
+          '50:9000:share_band:half_day,100:15000:share_band:half_day',
           'each share the business offers is a membership of half-days, priced by its band; a share no longer offered is not');
 
 select pg_temp.act_as('00000000-0000-4000-8000-000000047181');
