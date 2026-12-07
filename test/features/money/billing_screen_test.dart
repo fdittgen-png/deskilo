@@ -99,7 +99,7 @@ void main() {
     expect(money.feeBands.last.fromPct, 50);
     expect(money.feeBands.last.toPct, 100);
     expect(money.feeBands.last.feeCents, 30000);
-    expect(find.text('Saved.'), findsOneWidget);
+    expect(find.text('Prices saved.'), findsOneWidget);
   });
 
   testWidgets('a non-increasing boundary blocks the save', (tester) async {
@@ -460,7 +460,7 @@ void main() {
 
     expect(money.feeBands.last.feeCents, 30000);
     expect(money.subscriptionLevels.enabledPresets, isNot(contains(25)));
-    expect(find.text('Saved.'), findsOneWidget);
+    expect(find.text('Prices saved.'), findsOneWidget);
   });
 
   testWidgets(

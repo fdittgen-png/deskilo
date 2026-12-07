@@ -90,5 +90,7 @@
   "bookMappingHistory": "Versiones anteriores",
   "bookMappingHistoryLine": "Desde el {date}: {account}",
   "bookChartRefused": "El servidor no lo aceptó. Inténtelo de nuevo en un momento.",
-  "masterDataBookChartDesc": "Las cuentas de cada sede y la cuenta en la que se registra cada tipo de asiento."
+  "masterDataBookChartDesc": "Las cuentas de cada sede y la cuenta en la que se registra cada tipo de asiento.",
+  "bookPickIssuer": "Elija de quién son estos libros para guardar.",
+  "bookOpenChart": "Asignarlas en el plan de cuentas"
 }

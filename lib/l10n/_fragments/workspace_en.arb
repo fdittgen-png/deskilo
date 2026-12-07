@@ -852,5 +852,9 @@
   "paymentLydiaHelper": "The phone number or the username of your Lydia account.",
   "@paymentLydiaHelper": {
     "description": "#4648 under a payment instructions field"
+  },
+  "paymentInstructionsSaved": "Payment instructions saved.",
+  "@paymentInstructionsSaved": {
+    "description": "#4646 the payment instructions page: its Save done; the confirmation names what was saved"
   }
 }

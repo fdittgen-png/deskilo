@@ -7996,6 +7996,10 @@
   "@bookMappingsTitle": {
     "description": "#1869 B chart of accounts"
   },
+  "bookOpenChart": "Map them in the chart of accounts",
+  "@bookOpenChart": {
+    "description": "#4645 the accounting book as a task"
+  },
   "bookPeriodsClose": "Close a period",
   "@bookPeriodsClose": {
     "description": "#2365 accounting periods"
@@ -8091,6 +8095,10 @@
   "bookPeriodsTo": "Last day",
   "@bookPeriodsTo": {
     "description": "#2365 accounting periods"
+  },
+  "bookPickIssuer": "Choose whose books these are to save.",
+  "@bookPickIssuer": {
+    "description": "#4645 the accounting book as a task"
   },
   "bookProblemCurrency": "This currency has no reviewed number of decimals.",
   "@bookProblemCurrency": {
@@ -36262,6 +36270,10 @@
   "@paymentInstructionsReferenceLabel": {
     "description": "Label of the reference-hint field (settings) and row (statement card) (#155)."
   },
+  "paymentInstructionsSaved": "Payment instructions saved.",
+  "@paymentInstructionsSaved": {
+    "description": "#4646 the payment instructions page: its Save done; the confirmation names what was saved"
+  },
   "paymentInstructionsTitle": "Payment instructions",
   "@paymentInstructionsTitle": {
     "description": "Section title: owner editor (workspace settings) + the how-to-pay card on an unpaid statement (#155)."
@@ -38384,6 +38396,10 @@
         "type": "String"
       }
     }
+  },
+  "pricingSaved": "Prices saved.",
+  "@pricingSaved": {
+    "description": "#4646 the pricing page: its Save done; the confirmation names what was saved"
   },
   "printLabelsAction": "Print labels",
   "@printLabelsAction": {
@@ -55062,6 +55078,10 @@
   "stockScanSave": "Save the scanner settings",
   "@stockScanSave": {
     "description": "#4359 G10 scanner: stockScanSave"
+  },
+  "stockScanSaved": "Scanner settings saved.",
+  "@stockScanSaved": {
+    "description": "#4646 the scanner block of Stock settings: its Save done; the confirmation names what was saved"
   },
   "stockScanSettingsHint": "A scanner in keyboard mode types the code and presses Enter. These two settings belong to this device: a code typed faster than the gap below is taken for a scan.",
   "@stockScanSettingsHint": {

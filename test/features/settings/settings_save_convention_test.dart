@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4646 -- one convention for the settings pages with a Save: Save is offered only when something differs from what
-// is stored, and leaving with typed work by the back button asks first.
+// is stored, and leaving with typed work by the back button asks first. #4686 -- and so does leaving by a menu entry or a
+// link (the router's go), and Keep editing stays with what was typed.
 import 'dart:async';
 
 import 'package:deskilo/app/app.dart';
@@ -131,6 +132,31 @@ void main() {
         );
       },
     );
+  }
+
+  // #4686 -- a menu entry or a link leaves by the router, not by Back: it asks too
+  for (final page in pages) {
+    testWidgets('${page.route}: leaving by a menu entry asks before typed work is lost', (tester) async {
+      await _open(tester, page.route);
+      final field = find.descendant(of: find.byKey(ValueKey(page.field)), matching: find.byType(EditableText));
+      await tester.ensureVisible(field.first);
+      await tester.enterText(field.first, 'Typed here');
+      await _settle(tester);
+
+      final router = GoRouter.of(tester.element(find.byKey(ValueKey(page.save))))..go('/money');
+      await _settle(tester);
+      expect(find.byKey(const ValueKey('unsaved-changes-dialog')), findsOneWidget, reason: 'a menu entry asks first');
+      await tester.tap(find.byKey(const ValueKey('unsaved-changes-keep')));
+      await _settle(tester);
+      expect(find.byKey(ValueKey(page.save)), findsOneWidget, reason: 'keep editing stays on the page');
+      expect(find.text('Typed here'), findsOneWidget, reason: 'with what was typed');
+
+      router.go('/money');
+      await _settle(tester);
+      await tester.tap(find.byKey(const ValueKey('unsaved-changes-discard')));
+      await _settle(tester);
+      expect(find.byKey(ValueKey(page.save)), findsNothing, reason: 'discard leaves');
+    });
   }
 
   testWidgets(

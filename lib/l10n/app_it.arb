@@ -3336,6 +3336,7 @@
   "bookMappingRequired": "Obbligatorio",
   "bookMappingSaved": "Dal {date}, {kind} registra su {account}.",
   "bookMappingsTitle": "Il conto di ogni registrazione",
+  "bookOpenChart": "Associarle nel piano dei conti",
   "bookPeriodsClose": "Chiudere un periodo",
   "@bookPeriodsClose": {
     "description": "#2365 accounting periods"
@@ -3432,6 +3433,7 @@
   "@bookPeriodsTo": {
     "description": "#2365 accounting periods"
   },
+  "bookPickIssuer": "Scelga di chi sono questi libri per salvare.",
   "bookProblemCurrency": "Questa valuta non ha un numero di decimali verificato.",
   "bookProblemExternal": "Indichi il sistema esterno che tiene i libri ufficiali.",
   "bookProblemFiscal": "Un esercizio inizia in un giorno che ogni anno ha (mai il 29 febbraio).",
@@ -15877,6 +15879,10 @@
   "paymentInstructionsPaypalLabel": "Link o nome PayPal.me",
   "paymentInstructionsReferenceExample": "Per esempio: il numero della fattura e il suo nome",
   "paymentInstructionsReferenceLabel": "Indicazione della causale",
+  "paymentInstructionsSaved": "Istruzioni di pagamento salvate.",
+  "@paymentInstructionsSaved": {
+    "description": "#4646 the payment instructions page: its Save done; the confirmation names what was saved"
+  },
   "paymentInstructionsTitle": "Istruzioni di pagamento",
   "paymentInstructionsValueCopied": "Copiato negli appunti.",
   "paymentInstructionsWeroLabel": "Numero di telefono Wero",
@@ -16782,6 +16788,10 @@
         "type": "String"
       }
     }
+  },
+  "pricingSaved": "Prezzi salvati.",
+  "@pricingSaved": {
+    "description": "#4646 the pricing page: its Save done; the confirmation names what was saved"
   },
   "printLabelsAction": "Stampare etichette",
   "printLabelsAllShown": "Tutti quelli mostrati",
@@ -25148,6 +25158,10 @@
   "stockScanRefusedCode": "Il codice {code} non indica nulla che questo modulo possa usare.",
   "stockScanRefusedPlace": "{place} non può ricevere merce.",
   "stockScanSave": "Salva le impostazioni dello scanner",
+  "stockScanSaved": "Impostazioni dello scanner salvate.",
+  "@stockScanSaved": {
+    "description": "#4646 the scanner block of Stock settings: its Save done; the confirmation names what was saved"
+  },
   "stockScanSettingsHint": "Uno scanner in modalità tastiera digita il codice e preme Invio. Queste due impostazioni sono di questo dispositivo: un codice digitato più in fretta dell’intervallo qui sotto è considerato una scansione.",
   "stockScanSettingsTitle": "Scanner",
   "stockScanTerminator": "Cosa termina un codice scansionato",

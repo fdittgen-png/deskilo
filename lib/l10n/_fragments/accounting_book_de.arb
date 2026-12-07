@@ -90,5 +90,7 @@
   "bookMappingHistory": "Frühere Fassungen",
   "bookMappingHistoryLine": "Ab {date}: {account}",
   "bookChartRefused": "Der Server hat es nicht angenommen. Versuchen Sie es gleich noch einmal.",
-  "masterDataBookChartDesc": "Die Konten jedes Standorts und das Konto, auf das jede Buchungsart bucht."
+  "masterDataBookChartDesc": "Die Konten jedes Standorts und das Konto, auf das jede Buchungsart bucht.",
+  "bookPickIssuer": "Wählen Sie, wessen Bücher das sind, um zu speichern.",
+  "bookOpenChart": "Im Kontenplan zuordnen"
 }

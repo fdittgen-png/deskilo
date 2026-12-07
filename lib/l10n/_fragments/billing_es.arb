@@ -176,5 +176,9 @@
   "billingPackageNotSaved": "El paquete no se guardó. Inténtelo de nuevo.",
   "@billingPackageNotSaved": {
     "description": "Said when saving it failed: what was not saved, and to try again."
+  },
+  "pricingSaved": "Precios guardados.",
+  "@pricingSaved": {
+    "description": "#4646 the pricing page: its Save done; the confirmation names what was saved"
   }
 }

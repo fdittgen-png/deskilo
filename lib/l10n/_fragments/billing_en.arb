@@ -453,5 +453,9 @@
   "billingPackageNotSaved": "The package was not saved. Try again.",
   "@billingPackageNotSaved": {
     "description": "Said when saving it failed: what was not saved, and to try again."
+  },
+  "pricingSaved": "Prices saved.",
+  "@pricingSaved": {
+    "description": "#4646 the pricing page: its Save done; the confirmation names what was saved"
   }
 }

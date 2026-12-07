@@ -71,7 +71,7 @@ class _PaymentMethodsScreenState
         setState(() => _stored = value);
         AppSnack.success(
           context,
-          l10n.workspaceSettingsSaved,
+          l10n.paymentInstructionsSaved, // #4646 the confirmation names what was saved
         );
       },
     );

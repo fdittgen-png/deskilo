@@ -9563,6 +9563,12 @@ abstract class AppLocalizations {
   /// **'Which account each entry books to'**
   String get bookMappingsTitle;
 
+  /// #4645 the accounting book as a task
+  ///
+  /// In en, this message translates to:
+  /// **'Map them in the chart of accounts'**
+  String get bookOpenChart;
+
   /// #2365 accounting periods
   ///
   /// In en, this message translates to:
@@ -9682,6 +9688,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Last day'**
   String get bookPeriodsTo;
+
+  /// #4645 the accounting book as a task
+  ///
+  /// In en, this message translates to:
+  /// **'Choose whose books these are to save.'**
+  String get bookPickIssuer;
 
   /// #1869 accounting book sheet
   ///
@@ -43832,6 +43844,12 @@ abstract class AppLocalizations {
   /// **'Payment reference hint'**
   String get paymentInstructionsReferenceLabel;
 
+  /// #4646 the payment instructions page: its Save done; the confirmation names what was saved
+  ///
+  /// In en, this message translates to:
+  /// **'Payment instructions saved.'**
+  String get paymentInstructionsSaved;
+
   /// Section title: owner editor (workspace settings) + the how-to-pay card on an unpaid statement (#155).
   ///
   /// In en, this message translates to:
@@ -46567,6 +46585,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'incl. VAT {rate}'**
   String priceVatIncluded(String rate);
+
+  /// #4646 the pricing page: its Save done; the confirmation names what was saved
+  ///
+  /// In en, this message translates to:
+  /// **'Prices saved.'**
+  String get pricingSaved;
 
   /// #4523 shelf labels and price tags
   ///
@@ -67669,6 +67693,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Save the scanner settings'**
   String get stockScanSave;
+
+  /// #4646 the scanner block of Stock settings: its Save done; the confirmation names what was saved
+  ///
+  /// In en, this message translates to:
+  /// **'Scanner settings saved.'**
+  String get stockScanSaved;
 
   /// #4359 G10 scanner: stockScanSettingsHint
   ///

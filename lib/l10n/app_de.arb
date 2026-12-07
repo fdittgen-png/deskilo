@@ -3336,6 +3336,7 @@
   "bookMappingRequired": "Erforderlich",
   "bookMappingSaved": "Ab {date} bucht {kind} auf {account}.",
   "bookMappingsTitle": "Auf welches Konto jede Buchung geht",
+  "bookOpenChart": "Im Kontenplan zuordnen",
   "bookPeriodsClose": "Periode abschließen",
   "@bookPeriodsClose": {
     "description": "#2365 accounting periods"
@@ -3432,6 +3433,7 @@
   "@bookPeriodsTo": {
     "description": "#2365 accounting periods"
   },
+  "bookPickIssuer": "Wählen Sie, wessen Bücher das sind, um zu speichern.",
   "bookProblemCurrency": "Für diese Währung ist keine geprüfte Zahl von Nachkommastellen hinterlegt.",
   "bookProblemExternal": "Nennen Sie das externe System, das die offiziellen Bücher führt.",
   "bookProblemFiscal": "Ein Geschäftsjahr beginnt an einem Tag, den jedes Jahr hat (nie am 29. Februar).",
@@ -15877,6 +15879,10 @@
   "paymentInstructionsPaypalLabel": "PayPal.me-Link oder -Name",
   "paymentInstructionsReferenceExample": "Zum Beispiel: Ihre Rechnungsnummer und Ihr Name",
   "paymentInstructionsReferenceLabel": "Hinweis zum Verwendungszweck",
+  "paymentInstructionsSaved": "Zahlungsangaben gespeichert.",
+  "@paymentInstructionsSaved": {
+    "description": "#4646 the payment instructions page: its Save done; the confirmation names what was saved"
+  },
   "paymentInstructionsTitle": "Zahlungshinweise",
   "paymentInstructionsValueCopied": "In die Zwischenablage kopiert.",
   "paymentInstructionsWeroLabel": "Wero-Telefonnummer",
@@ -16782,6 +16788,10 @@
         "type": "String"
       }
     }
+  },
+  "pricingSaved": "Preise gespeichert.",
+  "@pricingSaved": {
+    "description": "#4646 the pricing page: its Save done; the confirmation names what was saved"
   },
   "printLabelsAction": "Etiketten drucken",
   "printLabelsAllShown": "Alle angezeigten",
@@ -25148,6 +25158,10 @@
   "stockScanRefusedCode": "Der Code {code} bezeichnet nichts, was dieses Formular verwenden kann.",
   "stockScanRefusedPlace": "{place} kann keine Ware aufnehmen.",
   "stockScanSave": "Scanner-Einstellungen speichern",
+  "stockScanSaved": "Scanner-Einstellungen gespeichert.",
+  "@stockScanSaved": {
+    "description": "#4646 the scanner block of Stock settings: its Save done; the confirmation names what was saved"
+  },
   "stockScanSettingsHint": "Ein Scanner im Tastaturmodus tippt den Code und drückt die Eingabetaste. Diese beiden Einstellungen gelten für dieses Gerät: Ein Code, der schneller als die Lücke unten getippt wird, gilt als Scan.",
   "stockScanSettingsTitle": "Scanner",
   "stockScanTerminator": "Was einen gescannten Code beendet",

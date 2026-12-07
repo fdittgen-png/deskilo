@@ -6126,6 +6126,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get bookMappingsTitle => 'Le compte de chaque écriture';
 
   @override
+  String get bookOpenChart => 'Les associer dans le plan comptable';
+
+  @override
   String get bookPeriodsClose => 'Clôturer une période';
 
   @override
@@ -6194,6 +6197,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get bookPeriodsTo => 'Dernier jour';
+
+  @override
+  String get bookPickIssuer =>
+      'Choisissez de qui sont ces livres pour enregistrer.';
 
   @override
   String get bookProblemCurrency =>
@@ -27830,6 +27837,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Indication de référence de paiement';
 
   @override
+  String get paymentInstructionsSaved =>
+      'Instructions de paiement enregistrées.';
+
+  @override
   String get paymentInstructionsTitle => 'Instructions de paiement';
 
   @override
@@ -29539,6 +29550,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String priceVatIncluded(String rate) {
     return 'dont TVA $rate';
   }
+
+  @override
+  String get pricingSaved => 'Tarifs enregistrés.';
 
   @override
   String get printLabelsAction => 'Imprimer des étiquettes';
@@ -42982,6 +42996,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get stockScanSave => 'Enregistrer les réglages du scanner';
+
+  @override
+  String get stockScanSaved => 'Réglages du scanner enregistrés.';
 
   @override
   String get stockScanSettingsHint =>

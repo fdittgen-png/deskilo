@@ -8,7 +8,13 @@ import 'package:flutter/material.dart';
 import '../../theme/app_spacing.dart';
 import 'kit_metrics.dart';
 
-class BottomActionBar extends StatelessWidget {
+/// #4646 -- the height of the action bar on screen now (0 when none), so a floating notice rises above it instead of
+/// covering the buttons it reports on (AppSnack reads it).
+abstract final class BottomActionBarInset {
+  static final ValueNotifier<double> height = ValueNotifier(0);
+}
+
+class BottomActionBar extends StatefulWidget {
   const BottomActionBar({super.key, required this.actions, this.maxWidth});
 
   /// The buttons, the main one last.
@@ -20,7 +26,35 @@ class BottomActionBar extends StatelessWidget {
   final double? maxWidth;
 
   @override
+  State<BottomActionBar> createState() => _BottomActionBarState();
+}
+
+class _BottomActionBarState extends State<BottomActionBar> {
+  double _reported = 0;
+
+  /// Says the bar's height once it is laid out, and again when it changes.
+  void _report() {
+    if (!mounted) return;
+    // a bar not laid out this frame (offstage, in a sheet still opening) has no size yet: nothing to report
+    final box = context.findRenderObject();
+    if (box is! RenderBox || !box.hasSize) return;
+    final height = box.size.height;
+    if (height == _reported) return;
+    _reported = height;
+    BottomActionBarInset.height.value = height;
+  }
+
+  @override
+  void dispose() {
+    if (BottomActionBarInset.height.value == _reported) BottomActionBarInset.height.value = 0;
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    WidgetsBinding.instance.addPostFrameCallback((_) => _report());
+    final actions = widget.actions;
+    final maxWidth = widget.maxWidth;
     final scheme = Theme.of(context).colorScheme;
     final buttons = Row(
       spacing: KitMetrics.gap,

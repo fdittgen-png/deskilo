@@ -2,7 +2,9 @@
 import 'package:flutter/material.dart';
 
 import '../motion/motion.dart';
+import '../theme/app_spacing.dart';
 import '../theme/status_colors.dart';
+import 'kit/bottom_action_bar.dart' show BottomActionBarInset;
 
 /// Semantic snackbars (#209): every `showSnackBar` call site goes through
 /// one of the three variants so outcome severity is visible at a glance.
@@ -103,6 +105,11 @@ abstract final class AppSnack {
     messenger.showSnackBar(
       SnackBar(
         behavior: SnackBarBehavior.floating,
+        // #4646 -- above a page's action bar, never over the buttons it reports on
+        margin: switch (BottomActionBarInset.height.value) {
+          final bar when bar > 0 => EdgeInsets.fromLTRB(AppSpacing.md, 0, AppSpacing.md, AppSpacing.md + bar),
+          _ => null,
+        },
         backgroundColor: look?.background,
         action: action,
         content: leading == null && trailing == null

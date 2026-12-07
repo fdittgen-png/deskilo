@@ -90,5 +90,7 @@
   "bookMappingHistory": "Versioni precedenti",
   "bookMappingHistoryLine": "Dal {date}: {account}",
   "bookChartRefused": "Il server non l’ha accettato. Riprovi tra un momento.",
-  "masterDataBookChartDesc": "I conti di ogni sede e il conto su cui registra ogni tipo di scrittura."
+  "masterDataBookChartDesc": "I conti di ogni sede e il conto su cui registra ogni tipo di scrittura.",
+  "bookPickIssuer": "Scelga di chi sono questi libri per salvare.",
+  "bookOpenChart": "Associarle nel piano dei conti"
 }

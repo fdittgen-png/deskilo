@@ -12,7 +12,7 @@ import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
-import '../../../../core/ui/app_sheet.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/currency_field.dart';
@@ -23,9 +23,9 @@ import '../../../workspace/providers/workspace_providers.dart';
 import '../../application/save_book_profile.dart';
 import '../../domain/book_chart.dart';
 import '../../providers/book_profile_providers.dart';
-import '../books/book_chart_words.dart';
 import '../books/chart_of_accounts_screen.dart' show ChartOfAccountsScreen;
 import '../invoice_actions.dart' show watchWorkspaceTaxReference;
+import 'book_profile_parts.dart';
 import 'book_software_field.dart';
 import 'records_location_tile.dart';
 import 'retention_clocks_tile.dart';
@@ -56,9 +56,10 @@ Future<bool> _showBookProfileSheet(
   BuildContext context, {
   BookProfile? editing,
 }) async {
-  final saved = await showAppSheet<bool>(
-    context: context,
-    isScrollControlled: true,
+  // #4645 — a task: a side panel beside the page at the desk, a sheet on a phone
+  final saved = await showTask<bool>(
+    context,
+    size: TaskSize.standard,
     builder: (_) => _BookProfileSheet(editing: editing),
   );
   return saved ?? false;
@@ -251,9 +252,19 @@ class _BookProfileSheetState extends ConsumerState<_BookProfileSheet> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(
-              l10n.bookSheetTitle,
-              style: Theme.of(context).textTheme.titleLarge,
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    l10n.bookSheetTitle,
+                    style: Theme.of(context).textTheme.titleLarge,
+                  ),
+                ),
+                CloseButton(
+                  key: const ValueKey('book-close'),
+                  onPressed: () => Navigator.of(context).pop(false),
+                ),
+              ],
             ),
             const SizedBox(height: AppSpacing.sm),
             DropdownButtonFormField<String>(
@@ -306,40 +317,14 @@ class _BookProfileSheetState extends ConsumerState<_BookProfileSheet> {
             ),
             const SizedBox(height: AppSpacing.sm),
             Text(l10n.bookFiscalStart),
-            Row(
-              children: [
-                Expanded(
-                  child: DropdownButton<int>(
-                    key: const ValueKey('book-fiscal-day'),
-                    isExpanded: true,
-                    value: _day,
-                    items: [
-                      for (var d = 1; d <= 31; d++)
-                        DropdownMenuItem(value: d, child: Text('$d')),
-                    ],
-                    onChanged: (v) => setState(() => _day = v!),
-                  ),
-                ),
-                const SizedBox(width: AppSpacing.sm),
-                Expanded(
-                  flex: 2,
-                  child: DropdownButton<int>(
-                    key: const ValueKey('book-fiscal-month'),
-                    isExpanded: true,
-                    value: _month,
-                    items: [
-                      for (var m = 1; m <= 12; m++)
-                        DropdownMenuItem(
-                          value: m,
-                          child: Text(
-                            appFormatOf(context).dates(DateShape.month).format(DateTime(2026, m)),
-                          ),
-                        ),
-                    ],
-                    onChanged: (v) => setState(() => _month = v!),
-                  ),
-                ),
-              ],
+            FiscalStartField(
+              key: const ValueKey('book-fiscal-start'),
+              month: _month,
+              day: _day,
+              onChanged: (start) => setState(() {
+                _month = start.$1;
+                _day = start.$2;
+              }),
             ),
             SegmentedButton<AccountingBasis>(
               key: const ValueKey('book-basis'),
@@ -377,13 +362,10 @@ class _BookProfileSheetState extends ConsumerState<_BookProfileSheet> {
                 style: TextStyle(color: Theme.of(context).colorScheme.error),
               ),
             if (unmapped.isNotEmpty)
-              Text(
-                l10n.bookProblemUnmapped(
-                      unmapped.map((r) => bookRoleLabel(l10n, r)).join(', '),
-                    ),
-                key: const ValueKey('book-unmapped'),
-                style: TextStyle(color: Theme.of(context).colorScheme.error),
-              ),
+              BookUnmappedNotice(unmapped: unmapped, issuerSiteId: draft!.issuerSiteId),
+            // #4645 — a Save that cannot be pressed says why beside it
+            if (_issuer == null)
+              Text(l10n.bookPickIssuer, key: const ValueKey('book-save-why')),
             const SizedBox(height: AppSpacing.md),
             FilledButton(
               key: const ValueKey('book-save'),
