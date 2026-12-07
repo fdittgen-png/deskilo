@@ -1,5 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- risk: additive
+-- apps: additive
 --
 -- #4690 step 1 -- a class room is a place, and a class and a booking of that place never meet.
 --
@@ -205,7 +206,7 @@ create or replace function pg_temp.anchor_replace(p_def text, p_old text, p_new 
 returns text language plpgsql as $fn$
 begin
   if (length(p_def) - length(replace(p_def, p_old, ''))) / length(p_old) <> 1 then
-    raise exception 'anchor not found exactly once: %', left(p_old, 80);
+    raise exception 'anchor not found exactly once: %', left(p_old, 80) using errcode = 'P0001';
   end if;
   return replace(p_def, p_old, p_new);
 end;

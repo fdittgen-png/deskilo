@@ -36500,7 +36500,7 @@ class AppLocalizationsFr extends AppLocalizations {
       other:
           '$count cours n\'ont pas été créés : l\'espace de leur salle est réservé les $dates.',
       one:
-          '1 cours n\'a pas été créé : l\'espace de sa salle est réservé le $dates.',
+          '$count cours n\'a pas été créé : l\'espace de sa salle est réservé le $dates.',
     );
     return '$_temp0';
   }

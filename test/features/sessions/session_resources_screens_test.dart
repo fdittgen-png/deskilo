@@ -52,6 +52,13 @@ Future<(DemoMoney, InMemorySessionResources)> _pump(WidgetTester tester, String 
 
 Finder _key(String k) => find.byKey(ValueKey(k));
 
+/// A sheet or a menu opening: a few bounded frames (#4690).
+Future<void> _frames(WidgetTester tester) async {
+  for (var i = 0; i < 10; i++) {
+    await tester.pump(const Duration(milliseconds: 100));
+  }
+}
+
 Future<void> _tap(WidgetTester tester, Finder finder) async {
   await Scrollable.ensureVisible(tester.element(finder), alignment: 0.5);
   await tester.pumpAndSettle();
@@ -98,12 +105,12 @@ void main() {
           ]),
     ]);
     await tester.tap(_key('session-room-add'));
-    await tester.pumpAndSettle();
+    await _frames(tester);
     await tester.enterText(_key('session-room-name'), 'Studio Lumière');
     expect(_key('session-room-place-notice'), findsNothing);
     await _tap(tester, _key('session-room-place'));
     await tester.tap(find.text('Ground floor › Salle Lumière').last);
-    await tester.pumpAndSettle();
+    await _frames(tester);
     expect(_key('session-room-place-notice'), findsOneWidget);
     await _tap(tester, _key('session-room-save'));
     final room = (await resources.rooms('ws-1')).single;

@@ -388,7 +388,8 @@ class TimetableSaved {
       affected: sessions.list('affected').length,
       // #4690 -- the occurrences the run did not make: their room's place is booked then
       skipped: [
-        for (final s in sessions.list('skipped')) ?(s is Map ? DateTime.tryParse('${s['date']}') : null),
+        for (final s in sessions.list('skipped'))
+          ?(s is Map<String, Object?> ? DateTime.tryParse(JsonReader.of(s, context: 'skipped').stringOr('date')) : null),
       ],
     );
   }
