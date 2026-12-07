@@ -6,8 +6,6 @@ CREATE OR REPLACE FUNCTION public.use_catalogue_mirror_share()
  SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
-declare
-  v_tz text;
 begin
   if tg_op = 'DELETE' then
     perform public.use_catalogue_drop_holdings(old.workspace_id, 'members', array[old.id::text]);
@@ -24,10 +22,9 @@ begin
    where workspace_id = new.workspace_id and legacy ->> 'table' = 'members' and legacy ->> 'id' = new.id::text
      and state <> 'revoked';
   if coalesce(new.subscription_pct, 0) > 0 and new.status = 'active' then
-    select coalesce(nullif(w.timezone, ''), 'UTC') into v_tz from public.workspaces w where w.id = new.workspace_id;
     perform public.use_catalogue_put_holding(new.workspace_id, new.id,
       public.use_catalogue_share_product(new.workspace_id, new.subscription_pct::int),
-      jsonb_build_object('table', 'members', 'id', new.id::text), null, (now() at time zone v_tz)::date, null);
+      jsonb_build_object('table', 'members', 'id', new.id::text), null, public.workspace_today(new.workspace_id), null);
   end if;
   return new;
 end

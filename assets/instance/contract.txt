@@ -5890,7 +5890,7 @@ routine public.use_catalogue_mirror_extensions() -> trigger | function | definer
 routine public.use_catalogue_mirror_guest_passes() -> trigger | function | definer | volatile | exec:service_role | body:38f88d95915b
 routine public.use_catalogue_mirror_levels() -> trigger | function | definer | volatile | exec:service_role | body:ffd01594ec42
 routine public.use_catalogue_mirror_products() -> trigger | function | definer | volatile | exec:service_role | body:3e6f5a12faa5
-routine public.use_catalogue_mirror_share() -> trigger | function | definer | volatile | exec:service_role | body:445ad673f698
+routine public.use_catalogue_mirror_share() -> trigger | function | definer | volatile | exec:service_role | body:fa23e88e1f5c
 routine public.use_catalogue_product_row(p_table text, r jsonb) -> jsonb | function | invoker | immutable | exec:service_role | body:fed5db545b7b
 routine public.use_catalogue_put_credit(p_credit_id uuid) -> uuid | function | definer | volatile | exec:service_role | body:f900a93f44d3
 routine public.use_catalogue_put_credit_use(r member_credit_uses) -> void | function | definer | volatile | exec:service_role | body:411af8422f7c

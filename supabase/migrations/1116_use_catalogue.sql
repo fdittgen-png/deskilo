@@ -527,8 +527,6 @@ language plpgsql
 security definer
 set search_path = public
 as $fn$
-declare
-  v_tz text;
 begin
   if tg_op = 'DELETE' then
     perform public.use_catalogue_drop_holdings(old.workspace_id, 'members', array[old.id::text]);
@@ -545,10 +543,9 @@ begin
    where workspace_id = new.workspace_id and legacy ->> 'table' = 'members' and legacy ->> 'id' = new.id::text
      and state <> 'revoked';
   if coalesce(new.subscription_pct, 0) > 0 and new.status = 'active' then
-    select coalesce(nullif(w.timezone, ''), 'UTC') into v_tz from public.workspaces w where w.id = new.workspace_id;
     perform public.use_catalogue_put_holding(new.workspace_id, new.id,
       public.use_catalogue_share_product(new.workspace_id, new.subscription_pct::int),
-      jsonb_build_object('table', 'members', 'id', new.id::text), null, (now() at time zone v_tz)::date, null);
+      jsonb_build_object('table', 'members', 'id', new.id::text), null, public.workspace_today(new.workspace_id), null);
   end if;
   return new;
 end
@@ -631,7 +628,7 @@ begin
   for r in select * from public.members where coalesce(subscription_pct, 0) > 0 and status = 'active' loop
     perform public.use_catalogue_put_holding(r.workspace_id, r.id,
       public.use_catalogue_share_product(r.workspace_id, r.subscription_pct::int),
-      jsonb_build_object('table', 'members', 'id', r.id::text), null, coalesce(r.joined_at::date, now()::date), null);
+      jsonb_build_object('table', 'members', 'id', r.id::text), null, coalesce(r.joined_at::date, public.workspace_today(r.workspace_id)), null);
   end loop;
 end
 $backfill$;
