@@ -49,8 +49,9 @@ create policy mcp_delegated_deny on public.space_rental_fees as restrictive for 
 -- audience: all row readers (a rental is a booking; who it is for is read as any booking's member)
 alter table public.reservations add column if not exists rented boolean not null default false;
 
--- a billing customer holds no booking -- but the booking of a place rented to it (restates 0821, the live definition:
--- the rented exception is new; the refusal and its code stay)
+-- a billing customer holds no booking -- but the booking of a place rented to it (from the live definition: the rented
+-- exception is new; the refusal and its code stay)
+-- restates 0821: 3 of 16 lines change
 create or replace function public.reject_customer_subject()
 returns trigger language plpgsql security definer set search_path = public as $fn$
 declare
@@ -155,7 +156,8 @@ revoke execute on function public.space_rental_book_v1(uuid, uuid, uuid, uuid, u
 grant execute on function public.space_rental_book_v1(uuid, uuid, uuid, uuid, uuid, timestamptz, timestamptz) to authenticated;
 
 -- ── 6. the charge of a booking: a rented place is priced by its own fees ──
--- restates 0738 (the live definition): the rental branch and the level's name are new; the lease branch is as it was
+-- the rental branch and the level's name are new; the lease branch is as it was (from the live definition)
+-- restates 0738: 20 of 121 lines change
 create or replace function public.reservation_room_charge()
  RETURNS trigger
  LANGUAGE plpgsql

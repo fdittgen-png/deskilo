@@ -666,6 +666,8 @@ public.sites.sites_select
 public.space_inquiries.mcp_delegated_deny
 public.space_inquiry_messages.mcp_delegated_deny
 public.space_inquiry_messages.personal_native_session
+public.space_rental_fees.mcp_delegated_deny
+public.space_rental_fees.space_rental_fees_select
 public.standalone_invoice_drafts.mcp_delegated_deny
 public.standalone_invoice_drafts.standalone_invoice_drafts_issuers_read
 public.stock_balances.mcp_delegated_deny
