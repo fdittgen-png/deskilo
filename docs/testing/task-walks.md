@@ -28,7 +28,7 @@ du Marché (`pezenas`), unless it names another.
 
 | # | Goal, as said to the participant | Link | Starting state it needs | Read back |
 |---|---|---|---|---|
-| 1 | "A customer says they paid. Find what they still owe and explain the amount." | [#/demo?space=pezenas&persona=owner&to=/invoices](https://fdittgen-png.github.io/deskilo/#/demo?space=pezenas&persona=owner&to=/invoices) | Chiara Rossi's `U-2026-04-01` (226.55, issued 28 April, due 8 May, 113.27 paid) | the 113.28 still due, made of the invoice less the payment, and that it is late since 8 May |
+| 1 | "A customer says they paid. Find what they still owe and explain the amount." | [#/demo?space=pezenas&persona=owner&to=/invoices](https://fdittgen-png.github.io/deskilo/#/demo?space=pezenas&persona=owner&to=/invoices) | Chiara Rossi owes 153.28 on two late invoices: `U-2026-04-01` (226.55, issued 28 April, due 8 May, 113.27 paid) and `U-2026-04-04` (40.00, due 7 May) | the 153.28 she owes in all, and for `U-2026-04-01` the 113.28 still open: the invoice's 226.55 less her payment, late since 8 May |
 | 2 | "Bill Studio Nord for last month." | [#/demo?space=pezenas&persona=owner&to=/invoices](https://fdittgen-png.github.io/deskilo/#/demo?space=pezenas&persona=owner&to=/invoices) | Studio Nord (a business customer) has last month waiting in the month's invoicing, and no address yet, so the invoice cannot be issued | the missing address found and added (from the Fix), the invoice issued, its number and where the customer gets it; actor/debtor question before issuing |
 | 3 | "A member is waiting for your answer about a room. Decide, and make sure they know." | [#/demo?space=pezenas&persona=admin&to=/calendar](https://fdittgen-png.github.io/deskilo/#/demo?space=pezenas&persona=admin&to=/calendar) | Bruno Kessler's request for the whole meeting room next Tuesday, 10:00 to 12:00, held until a validator decides | the decision taken, what the room now shows, and that Bruno is told; a held request already keeps the room from anyone else, so the place itself never holds two bookings |
 | 4 | "Enter the bill a supplier just sent you." The amount given is not a valid number at first. | [#/demo?space=pezenas&persona=owner&to=/money/purchases](https://fdittgen-png.github.io/deskilo/#/demo?space=pezenas&persona=owner&to=/money/purchases) | the business's suppliers (for example Net & Clair SARL); the participant is given the bill with a mistyped amount | the refused amount noticed and corrected under its field, the bill saved, what is now owed to the supplier |
@@ -37,7 +37,7 @@ du Marché (`pezenas`), unless it names another.
 | 7 | "Answer the member who wrote to you, then go back to what you were doing." | [#/demo?space=pezenas&persona=owner&to=/events](https://fdittgen-png.github.io/deskilo/#/demo?space=pezenas&persona=owner&to=/events) | Bruno Kessler's unread message "Thank you! I will bring the coffee." | the reply sent, and the participant back where they were, in the same business |
 
 Each starting state above is in the Demo as it opens (its date is 13 May 2026); the walk names it so the person running
-it can check it is there before starting. An automated Demo journey per walk is the next slice of #4051.
+it can check it is there before starting. `test/core/demo/task_walks_journey_test.dart` drives each walk from its link to what is read back (#4051).
 
 ## Results
 
