@@ -3,7 +3,8 @@
 -- rows of the tax reference store. The shape refuses what the app could not
 -- read (a lower-case or missing currency, a banking scheme with no payment
 -- form, an unknown field, a zone that is not a name), and the 32 seeded rows
--- are the catalogue the app has shipped since #711, value for value.
+-- are the catalogue the app has shipped since #711, value for value (the versions in force: #4648 adds the wallets
+-- of four countries as their new versions).
 begin;
 select plan(10);
 
@@ -17,15 +18,17 @@ end;
 $$;
 grant execute on all functions in schema pg_temp to authenticated, anon;
 
-select is((select count(*)::int from public.tax_reference where domain = 'country'), 32,
+select is((select count(*)::int from public.tax_reference where domain = 'country' and valid_to is null), 32,
   'the catalogue has its 32 countries');
 
-select is((select value from public.tax_reference where domain = 'country' and country = 'FR' and key = 'catalogue'),
-  '{"currency":"EUR","time_zone":"Europe/Paris","banking_scheme":"sepa","position":8}'::jsonb,
-  'France is euro, Paris, SEPA, 8th');
+select is((select value from public.tax_reference where domain = 'country' and country = 'FR' and key = 'catalogue'
+             and valid_to is null),
+  '{"currency":"EUR","time_zone":"Europe/Paris","banking_scheme":"sepa","position":8,"wallets":["lydia","wero"]}'::jsonb,
+  'France is euro, Paris, SEPA, 8th, and its payers use Lydia and Wero (#4648)');
 select is((select array[value ->> 'banking_scheme', value ->> 'currency'] from public.tax_reference
-            where domain = 'country' and country = 'CH'), array['ch', 'CHF'], 'Switzerland has its own banking scheme');
-select is((select array_agg(country order by (value ->> 'position')::int) from public.tax_reference where domain = 'country'),
+            where domain = 'country' and country = 'CH' and valid_to is null), array['ch', 'CHF'], 'Switzerland has its own banking scheme');
+select is((select array_agg(country order by (value ->> 'position')::int) from public.tax_reference
+            where domain = 'country' and valid_to is null),
   array['AT','BE','CY','DE','EE','ES','FI','FR','GR','HR','IE','IT','LT','LU','LV','MT','NL','PT','SI','SK',
         'BG','CZ','DK','HU','PL','RO','SE','CH','NO','GB','US','CA'],
   'the order is the one the creation form has always listed');

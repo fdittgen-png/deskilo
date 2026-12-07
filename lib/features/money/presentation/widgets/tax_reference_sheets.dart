@@ -386,6 +386,7 @@ class _VersionForm {
             _text('currency', l10n.taxRefCurrency), _text('time_zone', l10n.taxRefTimeZone),
             _pick('banking_scheme', l10n.taxRefBankingScheme, bankingSchemeNames),
             _text('position', l10n.taxRefPosition, type: TextInputType.number),
+            _text('wallets', l10n.taxRefWallets), // #4648
           ],
         TaxDomain.documentPaper => [_pick('paper', l10n.taxRefPaper, paperWires), _text('papers', l10n.taxRefPapers)],
         TaxDomain.postalCountry || TaxDomain.subdivision => [for (final f in postalFieldsOf(l10n, domain)) _text(f.key, f.label)],

@@ -43760,6 +43760,12 @@ abstract class AppLocalizations {
   /// **'Bank name'**
   String get paymentBankNameLabel;
 
+  /// #4648 under a payment instructions field
+  ///
+  /// In en, this message translates to:
+  /// **'8 or 11 letters and digits, from your bank\'s statement.'**
+  String get paymentBicHelper;
+
   /// #711 - globalization
   ///
   /// In en, this message translates to:
@@ -43783,6 +43789,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The check digits of this IBAN do not match: a character is mistyped.'**
   String get paymentIbanCheckDigits;
+
+  /// #4648 under a payment instructions field
+  ///
+  /// In en, this message translates to:
+  /// **'Two letters of the country, two check digits, then the account. Spaces are fine.'**
+  String get paymentIbanHelper;
 
   /// #4647: under a refused payment field
   ///
@@ -43855,6 +43867,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Wisetag or Wise payment link'**
   String get paymentInstructionsWiseLabel;
+
+  /// #4648 under a payment instructions field
+  ///
+  /// In en, this message translates to:
+  /// **'The phone number or the username of your Lydia account.'**
+  String get paymentLydiaHelper;
 
   /// #3587 R1-f: payments to match (paymentMatchCandidate)
   ///
@@ -43970,6 +43988,12 @@ abstract class AppLocalizations {
   /// **'IBAN, PayPal, Wero, Lydia, Wise and the payment reference'**
   String get paymentMethodsSubtitle;
 
+  /// #4648 under a payment instructions field
+  ///
+  /// In en, this message translates to:
+  /// **'Your paypal.me link or your PayPal name, without spaces.'**
+  String get paymentPaypalHelper;
+
   /// #4647: under a refused payment field
   ///
   /// In en, this message translates to:
@@ -43993,6 +44017,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Wero (via Mollie)'**
   String get paymentProviderWero;
+
+  /// #4648 under a payment instructions field
+  ///
+  /// In en, this message translates to:
+  /// **'The IBAN printed on your QR-bill: its bank number is between 30000 and 31999.'**
+  String get paymentQrIbanHelper;
 
   /// #2360: paymentQrIbanLabel
   ///
@@ -44401,6 +44431,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Transit · institution'**
   String get paymentTransitNumberLabel;
+
+  /// #4648 under a payment instructions field
+  ///
+  /// In en, this message translates to:
+  /// **'The phone number your Wero is linked to.'**
+  String get paymentWeroHelper;
+
+  /// #4648 under a payment instructions field
+  ///
+  /// In en, this message translates to:
+  /// **'Your @Wisetag or a wise.com/pay link.'**
+  String get paymentWiseHelper;
 
   /// Report suite: agreement/payments/workspace docs (#494)
   ///
@@ -72631,6 +72673,12 @@ abstract class AppLocalizations {
   /// **'Not an IANA time zone the app knows, such as Europe/Paris'**
   String get taxRefInvalidTimeZone;
 
+  /// #4648 the country rows: the phone wallets payment instructions offer
+  ///
+  /// In en, this message translates to:
+  /// **'Only lydia and wero, separated by commas'**
+  String get taxRefInvalidWallets;
+
   /// #2479 tax reference: Switch: the seller may opt for the invoice date.
   ///
   /// In en, this message translates to:
@@ -72876,6 +72924,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'until'**
   String get taxRefValidUntil;
+
+  /// #4648 the country rows: the phone wallets payment instructions offer
+  ///
+  /// In en, this message translates to:
+  /// **'Phone wallets (lydia, wero), separated by commas'**
+  String get taxRefWallets;
 
   /// #2565 tax reference: taxRefWithdraw
   ///
@@ -78205,6 +78259,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Net base {amount}'**
   String vatDeclNetAmount(String amount);
+
+  /// #4695 the VAT declarations page of a space that charges no VAT: the way to the regime
+  ///
+  /// In en, this message translates to:
+  /// **'Open VAT settings'**
+  String get vatDeclOpenVatSettings;
 
   /// #4655 VAT declarations: a reader who may not prepare or file is told who does.
   ///

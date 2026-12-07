@@ -49,6 +49,7 @@ import '../widgets/hmrc_submit_sheet.dart';
 import '../widgets/vat_declaration_card.dart';
 import '../widgets/vat_declaration_period_field.dart';
 import '../widgets/vat_mark_filed_dialog.dart';
+import '../widgets/vat_regime_gate.dart';
 import '../widgets/vat_tax_point_notice.dart';
 
 /// Preparation of the VAT return (#534/0107, #2357/0402): the owner
@@ -422,14 +423,7 @@ class _VatDeclarationsScreenState
         title: PageTitle(l10n.vatDeclScreenTitle),
       ),
       body: regime != VatRegime.vatRegistered
-          ? Padding(
-              padding: AppSpacing.lgAll,
-              child: InlineBanner(
-                key: const ValueKey('vat-decl-regime-gate'),
-                icon: Icons.gavel_outlined,
-                text: l10n.vatDeclRegimeGate,
-              ),
-            )
+          ? VatRegimeGate(setsRegime: _files) // #4695
           : ListView(
               padding: AppSpacing.lgAll,
               children: [
