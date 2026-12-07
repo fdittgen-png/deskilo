@@ -16,6 +16,8 @@ const _demoKeepsTheDefault = {
   'tillOfflineEnabledFromApp':
       'offline cash stays off in the Demo, which has no offline store',
   'tillTagReaderFromApp': "the NFC reader is the device's hardware; the Demo sells tagged pieces from its list",
+  'placeClassSpansFromApp':
+      'the Demo places no class room on its plan yet (#4690 step 6 seeds Studio Lumière); the default reads no class',
   'platformSettingsFromWorkspace': "the personal home's platform settings come from the server; the Demo has no personal home",
 };
 

@@ -4944,6 +4944,7 @@ routine public.personal_home_descriptor() -> jsonb | function | definer | stable
 routine public.personal_native_session() -> boolean | function | invoker | stable | exec:anon,authenticated,service_role | body:54c14f4d4611
 routine public.personal_workspace_ref_stamp() -> trigger | function | definer | volatile | exec:service_role | body:49355860cffd
 routine public.place_chain(p_kind text, p_id uuid) -> TABLE(depth integer, kind text, id uuid) | function | invoker | stable | exec:service_role | body:1ced617d4b7f
+routine public.place_class_spans(p_workspace_id uuid, p_from timestamp with time zone, p_to timestamp with time zone) -> TABLE(place_kind text, place_id uuid, starts_at timestamp with time zone, ends_at timestamp with time zone, title text) | function | definer | stable | exec:authenticated,service_role | body:71b56488b9ec
 routine public.place_dunning_hold(p_invoice_id uuid, p_reason text, p_note text) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:d66df323208a
 routine public.place_feedback_member(p_workspace uuid, p_kind text, p_resource uuid) -> members | function | definer | stable | exec:service_role | body:3b78664cfc6e
 routine public.place_feedback_of(p_workspace uuid, p_kind text, p_ids uuid[]) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:629f7edf1397
@@ -5241,6 +5242,7 @@ routine public.role_permission_catalog() -> text[] | function | invoker | immuta
 routine public.rollback_deployment(p_deployment_id uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:c05549d60433
 routine public.room_actor(p_workspace_id uuid) -> uuid | function | definer | stable | exec:service_role | body:586b028bb1cc
 routine public.room_audience_has(p_rental uuid, p_member uuid) -> boolean | function | definer | stable | exec:service_role | body:e7423e536921
+routine public.room_booked_spans(p_workspace_id uuid, p_from timestamp with time zone, p_to timestamp with time zone) -> TABLE(room_id uuid, starts_at timestamp with time zone, ends_at timestamp with time zone) | function | definer | stable | exec:authenticated,service_role | body:4a559c04667e
 routine public.room_fees_for(p_rental uuid, p_member uuid) -> TABLE(unit text, fee_cents bigint) | function | definer | stable | exec:service_role | body:11043055e262
 routine public.room_offer_v1(p_workspace_id uuid, p_office_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:bde97755bd80
 routine public.room_rental_commitment_sync() -> trigger | function | definer | volatile | exec:service_role | body:7408a19815cd
