@@ -429,5 +429,13 @@
   "masterDataBookChartDesc": "The accounts each site books to, and the account each entry books to.",
   "@masterDataBookChartDesc": {
     "description": "#4645 master data card of the chart of accounts"
+  },
+  "bookPickIssuer": "Choose whose books these are to save.",
+  "@bookPickIssuer": {
+    "description": "#4645 the accounting book as a task"
+  },
+  "bookOpenChart": "Map them in the chart of accounts",
+  "@bookOpenChart": {
+    "description": "#4645 the accounting book as a task"
   }
 }

@@ -3336,6 +3336,7 @@
   "bookMappingRequired": "Obbligatorio",
   "bookMappingSaved": "Dal {date}, {kind} registra su {account}.",
   "bookMappingsTitle": "Il conto di ogni registrazione",
+  "bookOpenChart": "Associarle nel piano dei conti",
   "bookPeriodsClose": "Chiudere un periodo",
   "@bookPeriodsClose": {
     "description": "#2365 accounting periods"
@@ -3432,6 +3433,7 @@
   "@bookPeriodsTo": {
     "description": "#2365 accounting periods"
   },
+  "bookPickIssuer": "Scelga di chi sono questi libri per salvare.",
   "bookProblemCurrency": "Questa valuta non ha un numero di decimali verificato.",
   "bookProblemExternal": "Indichi il sistema esterno che tiene i libri ufficiali.",
   "bookProblemFiscal": "Un esercizio inizia in un giorno che ogni anno ha (mai il 29 febbraio).",

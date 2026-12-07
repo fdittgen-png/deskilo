@@ -12,10 +12,11 @@ import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
-import '../../../../core/ui/app_sheet.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/currency_field.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/inline_banner.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -56,9 +57,10 @@ Future<bool> _showBookProfileSheet(
   BuildContext context, {
   BookProfile? editing,
 }) async {
-  final saved = await showAppSheet<bool>(
-    context: context,
-    isScrollControlled: true,
+  // #4645 — a task: a side panel beside the page at the desk, a sheet on a phone
+  final saved = await showTask<bool>(
+    context,
+    size: TaskSize.standard,
     builder: (_) => _BookProfileSheet(editing: editing),
   );
   return saved ?? false;
@@ -251,9 +253,19 @@ class _BookProfileSheetState extends ConsumerState<_BookProfileSheet> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(
-              l10n.bookSheetTitle,
-              style: Theme.of(context).textTheme.titleLarge,
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    l10n.bookSheetTitle,
+                    style: Theme.of(context).textTheme.titleLarge,
+                  ),
+                ),
+                CloseButton(
+                  key: const ValueKey('book-close'),
+                  onPressed: () => Navigator.of(context).pop(false),
+                ),
+              ],
             ),
             const SizedBox(height: AppSpacing.sm),
             DropdownButtonFormField<String>(
@@ -306,37 +318,33 @@ class _BookProfileSheetState extends ConsumerState<_BookProfileSheet> {
             ),
             const SizedBox(height: AppSpacing.sm),
             Text(l10n.bookFiscalStart),
+            // #4645 — the month first, then only the days it has
             Row(
               children: [
                 Expanded(
-                  child: DropdownButton<int>(
-                    key: const ValueKey('book-fiscal-day'),
-                    isExpanded: true,
-                    value: _day,
+                  flex: 2,
+                  child: AppDropdownField<int>(
+                    key: const ValueKey('book-fiscal-month'),
+                    label: l10n.reserveMonthView,
+                    value: _month,
                     items: [
-                      for (var d = 1; d <= 31; d++)
-                        DropdownMenuItem(value: d, child: Text('$d')),
+                      for (var m = 1; m <= 12; m++)
+                        (m, appFormatOf(context).dates(DateShape.month).format(DateTime(2026, m))),
                     ],
-                    onChanged: (v) => setState(() => _day = v!),
+                    onChanged: (v) => setState(() {
+                      _month = v ?? _month;
+                      _day = _day.clamp(1, fiscalStartDaysIn(_month));
+                    }),
                   ),
                 ),
                 const SizedBox(width: AppSpacing.sm),
                 Expanded(
-                  flex: 2,
-                  child: DropdownButton<int>(
-                    key: const ValueKey('book-fiscal-month'),
-                    isExpanded: true,
-                    value: _month,
-                    items: [
-                      for (var m = 1; m <= 12; m++)
-                        DropdownMenuItem(
-                          value: m,
-                          child: Text(
-                            appFormatOf(context).dates(DateShape.month).format(DateTime(2026, m)),
-                          ),
-                        ),
-                    ],
-                    onChanged: (v) => setState(() => _month = v!),
+                  child: AppDropdownField<int>(
+                    key: const ValueKey('book-fiscal-day'),
+                    label: l10n.calendarDay,
+                    value: _day,
+                    items: [for (var d = 1; d <= fiscalStartDaysIn(_month); d++) (d, '$d')],
+                    onChanged: (v) => setState(() => _day = v ?? _day),
                   ),
                 ),
               ],
@@ -376,7 +384,7 @@ class _BookProfileSheetState extends ConsumerState<_BookProfileSheet> {
                 _bookProblemLabel(l10n, p),
                 style: TextStyle(color: Theme.of(context).colorScheme.error),
               ),
-            if (unmapped.isNotEmpty)
+            if (unmapped.isNotEmpty) ...[
               Text(
                 l10n.bookProblemUnmapped(
                       unmapped.map((r) => bookRoleLabel(l10n, r)).join(', '),
@@ -384,6 +392,21 @@ class _BookProfileSheetState extends ConsumerState<_BookProfileSheet> {
                 key: const ValueKey('book-unmapped'),
                 style: TextStyle(color: Theme.of(context).colorScheme.error),
               ),
+              // #4645 — the chart opens over the task: back from it, what was typed is still here
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: TextButton(
+                  key: const ValueKey('book-open-chart'),
+                  onPressed: () => context.push(
+                    '${Routes.bookChart}?${ChartOfAccountsScreen.siteQuery}=${draft!.issuerSiteId}',
+                  ),
+                  child: Text(l10n.bookOpenChart),
+                ),
+              ),
+            ],
+            // #4645 — a Save that cannot be pressed says why beside it
+            if (_issuer == null)
+              Text(l10n.bookPickIssuer, key: const ValueKey('book-save-why')),
             const SizedBox(height: AppSpacing.md),
             FilledButton(
               key: const ValueKey('book-save'),

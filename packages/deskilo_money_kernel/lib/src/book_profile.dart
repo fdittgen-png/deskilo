@@ -140,7 +140,7 @@ List<BookProfileProblem> validateBookProfile(BookProfile p) => [
   if (p.fiscalYearStartMonth < 1 ||
       p.fiscalYearStartMonth > 12 ||
       p.fiscalYearStartDay < 1 ||
-      p.fiscalYearStartDay > DateTime(2026, p.fiscalYearStartMonth + 1, 0).day)
+      p.fiscalYearStartDay > fiscalStartDaysIn(p.fiscalYearStartMonth))
     BookProfileProblem.invalidFiscalStart,
 ];
 
@@ -203,3 +203,7 @@ BookAuthority authorityOn(
 ) =>
     profileOn(versions, issuerSiteId, day)?.authority ??
     BookAuthority.preAccounting;
+
+/// #4645 — the days a fiscal year may start on in [month]: a day every year
+/// has (February ends on the 28th, as in a common year).
+int fiscalStartDaysIn(int month) => DateTime(2026, month + 1, 0).day;

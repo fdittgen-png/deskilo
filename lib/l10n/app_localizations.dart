@@ -9563,6 +9563,12 @@ abstract class AppLocalizations {
   /// **'Which account each entry books to'**
   String get bookMappingsTitle;
 
+  /// #4645 the accounting book as a task
+  ///
+  /// In en, this message translates to:
+  /// **'Map them in the chart of accounts'**
+  String get bookOpenChart;
+
   /// #2365 accounting periods
   ///
   /// In en, this message translates to:
@@ -9682,6 +9688,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Last day'**
   String get bookPeriodsTo;
+
+  /// #4645 the accounting book as a task
+  ///
+  /// In en, this message translates to:
+  /// **'Choose whose books these are to save.'**
+  String get bookPickIssuer;
 
   /// #1869 accounting book sheet
   ///

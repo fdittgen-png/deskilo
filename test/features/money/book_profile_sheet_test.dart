@@ -11,6 +11,7 @@ import 'dart:async';
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/data/unreadable_rows.dart';
 import 'package:deskilo/core/demo/data/book_profile_repository.dart';
+import 'package:deskilo/core/ui/dropdown_field.dart';
 import 'package:deskilo/core/ui/inline_banner.dart';
 import 'package:deskilo/features/money/domain/book_chart.dart';
 import 'package:deskilo/features/money/providers/book_profile_providers.dart';
@@ -292,5 +293,54 @@ void main() {
     await tester.tap(save);
     await tester.pump(const Duration(seconds: 1));
     expect(books.saves.single.externalSystem, 'Holded');
+  });
+
+  // #4645 -- the accounting book is a task: a title with Close, the fiscal year's start a month and a day it has, the
+  // reason beside a Save that cannot be pressed, and a door to the chart that keeps what was typed.
+  testWidgets('the book is a task with Close; a Save that cannot be pressed says why', (tester) async {
+    final books = (await _pump(tester)).books;
+    await _openBook(tester);
+    expect(find.byKey(const ValueKey('book-save-why')), findsOneWidget, reason: 'no issuer chosen yet');
+    await _pickIssuer(tester, 'Atelier · 111');
+    expect(find.byKey(const ValueKey('book-save-why')), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('book-close')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('book-save')), findsNothing, reason: 'closed');
+    expect(books.saves, isEmpty);
+  });
+
+  testWidgets('the fiscal year starts on a day its month has', (tester) async {
+    await _pump(tester);
+    await _openBook(tester);
+    await tester.tap(find.byKey(const ValueKey('book-fiscal-day')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('31').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('book-fiscal-month')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('February').last);
+    await tester.pumpAndSettle();
+    final day = tester.widget<AppDropdownField<int>>(find.byKey(const ValueKey('book-fiscal-day')));
+    expect(day.value, 28, reason: 'the 31st becomes the last day February has');
+    expect(day.items.map((i) => i.$1).last, 28, reason: 'no 29th, 30th or 31st of February');
+  });
+
+  testWidgets('a local book with entry kinds unmapped opens the chart, and what was typed stays', (tester) async {
+    await _pump(tester);
+    await _openBook(tester);
+    await _pickIssuer(tester, 'Atelier · 111');
+    await tester.tap(find.byKey(const ValueKey('book-authority-local_book')));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const ValueKey('book-currency')), 'CHF');
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('book-unmapped')), findsOneWidget);
+    await tester.ensureVisible(find.byKey(const ValueKey('book-open-chart')));
+    await tester.tap(find.byKey(const ValueKey('book-open-chart')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('book-chart-tabs')), findsOneWidget, reason: 'the chart of accounts is open');
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('book-unmapped')), findsOneWidget, reason: 'back on the book task');
+    expect(find.text('CHF'), findsWidgets, reason: 'what was typed is kept');
   });
 }
