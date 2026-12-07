@@ -116,6 +116,7 @@ void main() {
     );
     expect(nord.memberAddress, contains('14 quai du Nord'));
     expect(nord.totalCents, 9000);
+    expect(nord.dueOn, DateTime(2026, 5, 23), reason: 'issued on 13 May, Net 10: due as the server freezes it');
 
     // Its number: on Studio Nord's record, and on the invoice it opens.
     await tester.tap(find.byKey(const ValueKey('result-done')));
@@ -142,6 +143,7 @@ void main() {
       find.descendant(of: find.byKey(const ValueKey('invoice-page-summary')), matching: find.text('€90.00')),
       findsOneWidget,
     );
+    expect(find.text('open of €90.00 · due 23 May'), findsOneWidget);
     final page = find.byKey(ValueKey('invoice-page-${nord.id}'));
     expect(
       find.descendant(of: page, matching: find.textContaining(nord.number)),

@@ -84,6 +84,10 @@ const demoStudioPasses = [
   ServiceItem(id: demoStudioPassTrialId, workspaceId: 'ws-1', name: "Cours d'essai", priceCents: 1500, active: true),
 ];
 
+/// #4051 -- the days the Demo business gives its customers to pay: its default payment-term profile, Net 10. An issued
+/// invoice falls due this many days after its issue day, as the server's maturity freeze sets it.
+const demoDueDays = 10;
+
 /// #4569 -- the Demo's in-memory money: the store every money port adapter reads and writes, and the adapters
 /// themselves; recorded payments are captured for assertions (they only become ledger credits after confirmation).
 class DemoMoney with DemoClaimsStore {
