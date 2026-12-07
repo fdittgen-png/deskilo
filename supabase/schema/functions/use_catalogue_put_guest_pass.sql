@@ -14,6 +14,6 @@ begin
     (select p.id from public.session_entitlement_products p
       where p.workspace_id = g.workspace_id and p.legacy ->> 'table' = 'guest_pass_offers' and p.legacy ->> 'id' = g.offer_id::text),
     jsonb_build_object('table', 'guest_passes', 'id', g.id::text), 0,
-    (g.starts_at at time zone v_tz)::date, ((g.ends_at - interval '1 microsecond') at time zone v_tz)::date);
+    (g.starts_at at time zone v_tz)::date, public.use_catalogue_last_day(g.ends_at, v_tz));
 end
 $function$

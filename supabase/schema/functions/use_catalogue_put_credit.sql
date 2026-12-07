@@ -19,6 +19,6 @@ begin
                              where u.credit_id = c.id and u.released_at is null), 0)::int,
     (c.purchased_at at time zone v_tz)::date,
     case when c.expires_at is null then null
-         else greatest(((c.expires_at - interval '1 microsecond') at time zone v_tz)::date, (c.purchased_at at time zone v_tz)::date) end);
+         else greatest(public.use_catalogue_last_day(c.expires_at, v_tz), (c.purchased_at at time zone v_tz)::date) end);
 end
 $function$

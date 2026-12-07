@@ -15,6 +15,6 @@ begin
       jsonb_build_object('kind', 'session_pass', 'name', v_kind, 'unit', 'half_day', 'sessions', 1000, 'active', false,
         'validity_rule', 'calendar_month')),
     jsonb_build_object('table', 'quota_extensions', 'id', x.id::text),
-    x.half_days, v_from, (v_from + interval '1 month' - interval '1 day')::date);
+    x.half_days, v_from, date_trunc('month', v_from + 31)::date - 1);
 end
 $function$

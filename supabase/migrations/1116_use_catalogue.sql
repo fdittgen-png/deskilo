@@ -2,7 +2,7 @@
 -- risk: additive
 -- apps: additive
 -- (columns with defaults, wider checks, mirror triggers and one reader; anchored patches of session_entitlement_take,
---  session_entitlement_product_for_sale, mcp_op_list_my_session_holdings and workspace_setup_status; the coworking tables stay the source of truth, so an app of the last release reads and writes them
+--  session_entitlement_product_for_sale and workspace_setup_status, and mcp_op_list_my_session_holdings restated; the coworking tables stay the source of truth, so an app of the last release reads and writes them
 --  as before)
 --
 -- #4718 P1 -- one catalogue of what a customer buys to use the business: the studio's products and holdings (1073, S4) widen to
@@ -113,12 +113,6 @@ begin
     'where p.workspace_id = p_workspace_id and p.id = p_product_id and p.unit = ''session'';', 'the product sold');
   execute v_def;
 
-  -- mcp_op_list_my_session_holdings (1078): a person's sessions held, as before
-  v_def := pg_get_functiondef('public.mcp_op_list_my_session_holdings(public.mcp_call_context,jsonb)'::regprocedure);
-  v_def := pg_temp.anchor_once(v_def, 'where e.workspace_id = c.workspace_id and e.member_id = c.member_id',
-    'where e.workspace_id = c.workspace_id and e.member_id = c.member_id and e.unit = ''session''', 'the holdings listed');
-  execute v_def;
-
   -- workspace_setup_status (1113): the studio's passes are the products counted in sessions
   v_def := pg_get_functiondef('public.workspace_setup_status(uuid)'::regprocedure);
   v_def := pg_temp.anchor_once(v_def, E'from public.session_entitlement_products\n                                where workspace_id = p_workspace_id and active)',
@@ -127,6 +121,37 @@ begin
   execute v_def;
 end
 $patch$;
+
+-- restates 1093: a person's sessions held, as before (the catalogue also holds their half-days)
+create or replace function public.mcp_op_list_my_session_holdings(c public.mcp_call_context, p_args jsonb)
+returns jsonb language sql stable security definer set search_path = public as $fn$
+  select case when not public.feature_effective(c.workspace_id, 'sessionPasses')
+              then public.mcp_outcome('denied', null, 'not_exposed') else
+         public.mcp_outcome('completed', jsonb_build_object('items', coalesce((
+    select jsonb_agg(h order by h->>'valid_from' desc, h->>'holding_id')
+      from (select jsonb_build_object('holding_id', e.id, 'kind', e.product ->> 'kind', 'product', e.product ->> 'name',
+                     'sessions_left', e.sessions_left, 'valid_from', e.valid_from, 'valid_until', e.valid_until,
+                     'state', e.state) as h
+              from public.session_entitlements e
+             where e.workspace_id = c.workspace_id and e.member_id = c.member_id and e.unit = 'session'
+            union all
+            select jsonb_build_object('holding_id', u.id, 'kind', 'subscription', 'product', u.product ->> 'name',
+                     'sessions_left', null, 'valid_from', u.start_date, 'valid_until', u.end_date, 'state', u.state)
+              from public.session_subscriptions u
+             where u.workspace_id = c.workspace_id and u.member_id = c.member_id) q), '[]'::jsonb))) end
+$fn$;
+revoke execute on function public.mcp_op_list_my_session_holdings(public.mcp_call_context, jsonb) from public, anon, authenticated;
+
+-- The last day of the business's calendar before [p_end] (an end that is exclusive: midnight ends the day before).
+create or replace function public.use_catalogue_last_day(p_end timestamptz, p_tz text)
+returns date
+language sql
+stable
+set search_path = public
+as $fn$
+  select (p_end at time zone p_tz)::date - ((p_end at time zone p_tz)::time = time '00:00')::int
+$fn$;
+revoke execute on function public.use_catalogue_last_day(timestamptz, text) from public, anon, authenticated;
 
 -- ── mirroring: products ────────────────────────────────────────────────────────────────────────────────
 -- Upserts the mirrored product named by [p_legacy] from [p_row] (the product's columns as jsonb); answers its id.
@@ -369,7 +394,7 @@ begin
                              where u.credit_id = c.id and u.released_at is null), 0)::int,
     (c.purchased_at at time zone v_tz)::date,
     case when c.expires_at is null then null
-         else greatest(((c.expires_at - interval '1 microsecond') at time zone v_tz)::date, (c.purchased_at at time zone v_tz)::date) end);
+         else greatest(public.use_catalogue_last_day(c.expires_at, v_tz), (c.purchased_at at time zone v_tz)::date) end);
 end
 $fn$;
 revoke execute on function public.use_catalogue_put_credit(uuid) from public, anon, authenticated;
@@ -456,7 +481,7 @@ begin
       jsonb_build_object('kind', 'session_pass', 'name', v_kind, 'unit', 'half_day', 'sessions', 1000, 'active', false,
         'validity_rule', 'calendar_month')),
     jsonb_build_object('table', 'quota_extensions', 'id', x.id::text),
-    x.half_days, v_from, (v_from + interval '1 month' - interval '1 day')::date);
+    x.half_days, v_from, date_trunc('month', v_from + 31)::date - 1);
 end
 $fn$;
 revoke execute on function public.use_catalogue_put_extension(public.quota_extensions) from public, anon, authenticated;
@@ -495,7 +520,7 @@ begin
     (select p.id from public.session_entitlement_products p
       where p.workspace_id = g.workspace_id and p.legacy ->> 'table' = 'guest_pass_offers' and p.legacy ->> 'id' = g.offer_id::text),
     jsonb_build_object('table', 'guest_passes', 'id', g.id::text), 0,
-    (g.starts_at at time zone v_tz)::date, ((g.ends_at - interval '1 microsecond') at time zone v_tz)::date);
+    (g.starts_at at time zone v_tz)::date, public.use_catalogue_last_day(g.ends_at, v_tz));
 end
 $fn$;
 revoke execute on function public.use_catalogue_put_guest_pass(public.guest_passes) from public, anon, authenticated;

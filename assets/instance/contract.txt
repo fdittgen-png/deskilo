@@ -5883,6 +5883,7 @@ routine public.usage_records_read_v1(p_workspace_id uuid, p_period text, p_membe
 routine public.use_catalogue_balance_v1(p_workspace_id uuid, p_member_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:b53bdfa2a6e7
 routine public.use_catalogue_credit_product(p_credit member_credits) -> uuid | function | definer | volatile | exec:service_role | body:ff073b2ec70c
 routine public.use_catalogue_drop_holdings(p_workspace_id uuid, p_table text, p_ids text[]) -> void | function | definer | volatile | exec:service_role | body:99ec17c87451
+routine public.use_catalogue_last_day(p_end timestamp with time zone, p_tz text) -> date | function | invoker | stable | exec:service_role | body:6bc9c0590aeb
 routine public.use_catalogue_mirror_bands() -> trigger | function | definer | volatile | exec:service_role | body:6a453673a75c
 routine public.use_catalogue_mirror_credit_uses() -> trigger | function | definer | volatile | exec:service_role | body:428406a0edfe
 routine public.use_catalogue_mirror_credits() -> trigger | function | definer | volatile | exec:service_role | body:18e381c60328
@@ -5892,10 +5893,10 @@ routine public.use_catalogue_mirror_levels() -> trigger | function | definer | v
 routine public.use_catalogue_mirror_products() -> trigger | function | definer | volatile | exec:service_role | body:3e6f5a12faa5
 routine public.use_catalogue_mirror_share() -> trigger | function | definer | volatile | exec:service_role | body:fa23e88e1f5c
 routine public.use_catalogue_product_row(p_table text, r jsonb) -> jsonb | function | invoker | immutable | exec:service_role | body:fed5db545b7b
-routine public.use_catalogue_put_credit(p_credit_id uuid) -> uuid | function | definer | volatile | exec:service_role | body:f900a93f44d3
+routine public.use_catalogue_put_credit(p_credit_id uuid) -> uuid | function | definer | volatile | exec:service_role | body:622914ef5e65
 routine public.use_catalogue_put_credit_use(r member_credit_uses) -> void | function | definer | volatile | exec:service_role | body:411af8422f7c
-routine public.use_catalogue_put_extension(x quota_extensions) -> void | function | definer | volatile | exec:service_role | body:36fccc61688d
-routine public.use_catalogue_put_guest_pass(g guest_passes) -> void | function | definer | volatile | exec:service_role | body:04783b3f457b
+routine public.use_catalogue_put_extension(x quota_extensions) -> void | function | definer | volatile | exec:service_role | body:c310fa54e692
+routine public.use_catalogue_put_guest_pass(g guest_passes) -> void | function | definer | volatile | exec:service_role | body:251950b5fead
 routine public.use_catalogue_put_holding(p_workspace_id uuid, p_member_id uuid, p_product_id uuid, p_legacy jsonb, p_left integer, p_from date, p_until date) -> uuid | function | definer | volatile | exec:service_role | body:f863805c7ff6
 routine public.use_catalogue_put_levels(p_workspace_id uuid, p_levels jsonb) -> void | function | definer | volatile | exec:service_role | body:98517f41f2ed
 routine public.use_catalogue_put_product(p_workspace_id uuid, p_legacy jsonb, p_row jsonb) -> uuid | function | definer | volatile | exec:service_role | body:652b18313f7c

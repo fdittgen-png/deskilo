@@ -6,7 +6,7 @@
 -- membership in force; a day package is a pass valid to the end of its month; a guest pass offer is a single use. Deleting a
 -- coworking row deletes its mirror, and a class booking never spends half-days. Rolled back.
 begin;
-select plan(18);
+select plan(22);
 
 create or replace function pg_temp.act_as(p_user uuid) returns void language plpgsql as $act$
 begin
@@ -142,6 +142,77 @@ select lives_ok(format($$ delete from public.member_credit_uses where credit_id 
                           (select id from public.member_credits where member_id = %L);
                           delete from public.member_credits where member_id = %L $$, pg_temp.me(), pg_temp.me()),
                 'deleting the carnet deletes its pass and its uses');
+
+-- ── the upgrade: what a business held before 1116 is mirrored by its backfill, the odd rows too ──
+insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, feature_flags, subscription_levels)
+values ('00000000-0000-4000-8000-000047180101', 'Before 4718', 'FR', 'EUR', 'Europe/Paris', '00000000-0000-4000-8000-000000047181',
+        '{"invoicing": true, "carnets": true}', '{"enabled_presets": [30, "abc", 0, 150], "extra_levels": [], "allow_custom": false}');
+insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status, joined_at, subscription_pct) values
+  ('00000000-0000-4000-8000-000047180201', '00000000-0000-4000-8000-000047180101', '00000000-0000-4000-8000-000000047181',
+   true, true, 'active', '2026-01-01', 40);
+insert into public.credit_products (id, workspace_id, name, half_days, price_cents, validity_months) values
+  ('00000000-0000-4000-8000-000047180301', '00000000-0000-4000-8000-000047180101', 'Forever 10', 10, 5000, null),
+  ('00000000-0000-4000-8000-000047180302', '00000000-0000-4000-8000-000047180101', 'Six months 20', 20, 8000, 6);
+insert into public.member_credits (workspace_id, member_id, product_id, half_days, source, expires_at) values
+  ('00000000-0000-4000-8000-000047180101', '00000000-0000-4000-8000-000047180201', '00000000-0000-4000-8000-000047180301',
+   10, 'carnet', null),
+  ('00000000-0000-4000-8000-000047180101', '00000000-0000-4000-8000-000047180201', null, 3, 'gift', now() + interval '30 days');
+-- the business as it stood before 1116: no mirror at all
+delete from public.session_entitlement_uses where workspace_id = '00000000-0000-4000-8000-000047180101';
+delete from public.session_entitlements where workspace_id = '00000000-0000-4000-8000-000047180101';
+delete from public.session_entitlement_products where workspace_id = '00000000-0000-4000-8000-000047180101';
+-- BEGIN UPGRADE 1116_use_catalogue.sql
+do $backfill$
+declare
+  r record;
+begin
+  for r in select w.id, w.subscription_levels from public.workspaces w where w.subscription_levels is not null loop
+    perform public.use_catalogue_put_levels(r.id, r.subscription_levels);
+  end loop;
+  for r in select x.workspace_id, x.id, to_jsonb(x) j from public.credit_products x loop
+    perform public.use_catalogue_put_product(r.workspace_id, jsonb_build_object('table', 'credit_products', 'id', r.id::text),
+      public.use_catalogue_product_row('credit_products', r.j));
+  end loop;
+  for r in select x.workspace_id, x.id, to_jsonb(x) j from public.packages x loop
+    perform public.use_catalogue_put_product(r.workspace_id, jsonb_build_object('table', 'packages', 'id', r.id::text),
+      public.use_catalogue_product_row('packages', r.j));
+  end loop;
+  for r in select x.workspace_id, x.id, to_jsonb(x) j from public.guest_pass_offers x loop
+    perform public.use_catalogue_put_product(r.workspace_id, jsonb_build_object('table', 'guest_pass_offers', 'id', r.id::text),
+      public.use_catalogue_product_row('guest_pass_offers', r.j));
+  end loop;
+  for r in select x.id from public.member_credits x loop
+    perform public.use_catalogue_put_credit(r.id);
+  end loop;
+  perform public.use_catalogue_put_credit_use(x) from public.member_credit_uses x;
+  perform public.use_catalogue_put_credit(x.id) from public.member_credits x;
+  perform public.use_catalogue_put_extension(x) from public.quota_extensions x;
+  perform public.use_catalogue_put_guest_pass(x) from public.guest_passes x;
+  for r in select * from public.members where coalesce(subscription_pct, 0) > 0 and status = 'active' loop
+    perform public.use_catalogue_put_holding(r.workspace_id, r.id,
+      public.use_catalogue_share_product(r.workspace_id, r.subscription_pct::int),
+      jsonb_build_object('table', 'members', 'id', r.id::text), null, coalesce(r.joined_at::date, public.workspace_today(r.workspace_id)), null);
+  end loop;
+end
+$backfill$;
+-- END UPGRADE
+select is((select string_agg(p.name || ':' || p.validity_rule || ':' || p.sessions, ',' order by p.name)
+             from public.session_entitlement_products p
+            where p.workspace_id = '00000000-0000-4000-8000-000047180101' and p.legacy ->> 'table' = 'credit_products'
+              and p.legacy ->> 'id' not like 'source:%'),
+          'Forever 10:none:10,Six months 20:months:20', 'every carnet offered is an entry, one that never expires without end');
+select is((select string_agg(p.share_pct::text, ',' order by p.share_pct) from public.session_entitlement_products p
+            where p.workspace_id = '00000000-0000-4000-8000-000047180101' and p.legacy ->> 'table' = 'subscription_levels'),
+          '30,40', 'the share offered and the share a member holds are memberships; a level that is no share is skipped');
+select is(public.member_credit_balance_of('00000000-0000-4000-8000-000047180201')::bigint,
+          (select sum(e.sessions_left) from public.session_entitlements e
+            where e.member_id = '00000000-0000-4000-8000-000047180201' and e.legacy ->> 'table' = 'member_credits'
+              and e.state = 'active'),
+          'nothing held is lost: the carnets and the gift sold without a product add up to the carnet balance');
+select ok(exists (select 1 from public.session_entitlements e
+                   where e.member_id = '00000000-0000-4000-8000-000047180201' and e.legacy ->> 'table' = 'members'
+                     and e.state = 'active' and e.product ->> 'name' = '40 %'),
+          'the share the member holds is their membership in force');
 
 select * from finish();
 rollback;
