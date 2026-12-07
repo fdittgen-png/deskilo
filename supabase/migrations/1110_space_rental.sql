@@ -321,4 +321,39 @@ $fn$;
 revoke execute on function public.setup_level_catalogue() from public, anon, authenticated;
 
 notify pgrst, 'reload schema';
+-- ── 9. one place at a time is a member's own rule: a rental is the business's booking for a customer ──
+-- #4690 -- a member occupies one place at a time (or their allowance); a place rented out is the business's booking for
+-- a billing customer, who may rent two places at once. A rented booking neither meets the rule nor counts against it.
+-- restates 0119: 2 of 29 lines change
+create or replace function public.enforce_one_place()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare
+  v_allowance int;
+  v_overlaps int;
+begin
+  if new.status in ('reserved', 'checked_in') and not new.rented
+       and not public.seat_is_resource(new.seat_id) then
+    v_allowance := public.member_simultaneous_allowance(new.member_id);
+    select count(*) into v_overlaps from public.reservations r
+      where r.member_id = new.member_id
+        and r.id <> new.id and not r.rented
+        and not public.seat_is_resource(r.seat_id)
+        and r.status in ('reserved', 'checked_in')
+        and tstzrange(r.starts_at, r.ends_at)
+            && tstzrange(new.starts_at, new.ends_at);
+    if v_overlaps >= v_allowance then
+      -- the client pins the leading substring; the count is context
+      raise exception 'you already have a reservation in that period (at most % at a time)',
+        v_allowance using errcode = 'DKK19';
+    end if;
+  end if;
+  return new;
+end;
+$function$;
+revoke execute on function public.enforce_one_place() from public, anon, authenticated;
+
 select public.set_deskilo_schema_version(1110);
