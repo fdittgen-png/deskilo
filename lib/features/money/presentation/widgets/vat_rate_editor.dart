@@ -46,6 +46,10 @@ class VatRateDraft {
 
   bool get isDated => validFrom != '1900-01-01' || validTo != null;
 
+  /// #4659 -- why the last Save refused this rate's name or percent, said under the field; null when it holds.
+  String? labelError;
+  String? percentError;
+
   /// #4646 -- fires on every keystroke in the rate's fields.
   Listenable get changes => Listenable.merge([label, percent, exemption]);
 
@@ -77,59 +81,6 @@ String _vatGroupName(AppLocalizations l10n, VatGroup g) => switch (g) {
   VatGroup.deposit => l10n.vatGroupDeposit,
   VatGroup.excise => l10n.vatGroupExcise,
 };
-
-/// Asks for the new value of a rate and the day it takes effect; true when
-/// the owner confirmed. [index] names the cancel button of that row.
-Future<bool?> showVatChangeByLawDialog(
-  BuildContext context, {
-  required int index,
-  required TextEditingController percent,
-  required TextEditingController date,
-}) {
-  final l10n = context.l10n;
-  return showDialog<bool>(
-    context: context,
-    builder: (context) => AlertDialog(
-      scrollable: true,
-      title: Text(l10n.vatChangeByLaw),
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(
-            l10n.vatChangeByLawExplainer,
-            style: Theme.of(context).textTheme.bodySmall,
-          ),
-          const SizedBox(height: AppSpacing.sm),
-          TextField(
-            key: const ValueKey('vat-law-percent'),
-            controller: percent,
-            keyboardType: const TextInputType.numberWithOptions(decimal: true),
-            decoration: InputDecoration(labelText: l10n.vatNewPercent),
-          ),
-          const SizedBox(height: AppSpacing.sm),
-          TextField(
-            key: const ValueKey('vat-law-date'),
-            controller: date,
-            decoration: InputDecoration(labelText: l10n.vatEffectiveDate),
-          ),
-        ],
-      ),
-      actions: [
-        TextButton(
-          key: ValueKey('vat-cancel-$index'),
-          onPressed: () => Navigator.of(context).pop(false),
-          child: Text(l10n.commonCancel),
-        ),
-        FilledButton(
-          key: const ValueKey('vat-law-confirm'),
-          onPressed: () => Navigator.of(context).pop(true),
-          child: Text(l10n.commonSave),
-        ),
-      ],
-    ),
-  );
-}
 
 /// What a rate row can do; the editor's state owns every effect.
 class VatRateRowActions {
@@ -175,6 +126,7 @@ class VatRateRow extends StatelessWidget {
       maxLength: TextLimits.vatRateLabel,
       decoration: InputDecoration(
         labelText: l10n.vatRateLabelField,
+        errorText: draft.labelError,
         counterText: '',
         suffixIcon: HelpDot(l10n.helpTopicVat, anchor: HelpAnchor.moneyVatRates),
       ),
@@ -188,7 +140,7 @@ class VatRateRow extends StatelessWidget {
         inputFormatters: [
           FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]')),
         ],
-        decoration: InputDecoration(labelText: l10n.vatRatePercentField),
+        decoration: InputDecoration(labelText: l10n.vatRatePercentField, errorText: draft.percentError, errorMaxLines: 3),
       ),
     );
     final buttons = Row(
