@@ -455,8 +455,9 @@ void main() {
             .toList()
           ..sort();
     final sql = File(migrations.last).readAsStringSync();
+    // the catalogue of THIS function: a migration may restate another catalogue first (1113 the setup steps)
     final json = RegExp(
-      r'\$json\$(.*?)\$json\$',
+      r'create or replace function public\.mcp_operation_catalogue\(\).*?\$json\$(.*?)\$json\$',
       dotAll: true,
     ).firstMatch(sql)!.group(1)!;
     expect(canonicalJson(release.catalogue), canonicalJson(jsonDecode(json)));
