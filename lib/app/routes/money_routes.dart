@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #2493 — feature route list: invoicing, VAT, billing, services, payment configuration and the account's finances.
-// A route is one GoRoute and its RouteAccess here; router.dart only composes
-// the lists.
+// A route is one GoRoute and its RouteAccess here; router.dart only composes the lists.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/navigation/list_detail_route.dart';
 import '../../core/navigation/routes.dart';
+import '../../core/ui/unsaved_changes_guard.dart' show LeaveGuards;
 import '../../features/money/application/arrived_accounting_sign_in.dart';
 import '../../features/money/domain/accounting_sign_in_return.dart';
 import '../../features/money/domain/invoicing_wizard.dart';
@@ -81,7 +81,7 @@ List<RouteBase> _invoicingRoutes(RouteEnv env) {
       builder: (context, state) => const PaymentConfigScreen(),
     ),
     GoRoute(
-      path: '/billing',
+      path: '/billing', onExit: (_, _) => LeaveGuards.mayLeave(), // #4686 any way out asks as Back does
       // Fee bands and subscription levels are money functionality.
       redirect: env.guard(
         const RouteAccess(
@@ -426,7 +426,7 @@ List<RouteBase> _financeRoutes(RouteEnv env) {
     // The workspace's legal identity (0069) — owner-only, and only
     // where invoices exist at all.
     GoRoute(
-      path: '/legal-identity',
+      path: '/legal-identity', onExit: (_, _) => LeaveGuards.mayLeave(), // #4686 any way out asks as Back does
       redirect: env.guard(
         const RouteAccess(
           features: [WorkspaceFeature.invoicing],
@@ -459,7 +459,7 @@ List<RouteBase> _financeRoutes(RouteEnv env) {
       ],
     ),
     GoRoute(
-      path: '/vat',
+      path: '/vat', onExit: (_, _) => LeaveGuards.mayLeave(), // #4686 any way out asks as Back does
       // #2137 — set_vat_rates asks manageBilling.
       redirect: env.guard(
         const RouteAccess(

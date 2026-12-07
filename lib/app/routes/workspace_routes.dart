@@ -7,6 +7,7 @@ import 'package:flutter/foundation.dart' show ValueKey;
 import 'package:go_router/go_router.dart';
 
 import '../../core/navigation/routes.dart';
+import '../../core/ui/unsaved_changes_guard.dart' show LeaveGuards;
 import '../../core/ui/wizard_navigation.dart';
 import '../../features/auth/providers/auth_providers.dart';
 import '../../features/money/presentation/screens/customer_links_screen.dart';
@@ -314,6 +315,7 @@ List<RouteBase> _configurationRoutes(RouteEnv env) {
     // holds every right), as the server's workspaces_delegated_columns lets them write payment_instructions.
     GoRoute(
       path: '/payment-methods',
+      onExit: (_, _) => LeaveGuards.mayLeave(), // #4686 a menu entry, a link or the browser asks as Back does
       redirect: env.guard(
         const RouteAccess(
           permission: WorkspacePermission.manageIntegrations,
@@ -350,6 +352,7 @@ List<RouteBase> _configurationRoutes(RouteEnv env) {
     ),
     GoRoute(
       path: '/workspace-settings',
+      onExit: (_, _) => LeaveGuards.mayLeave(), // #4686 a menu entry, a link or the browser asks as Back does
       redirect: env.guard(
         const RouteAccess(permission: WorkspacePermission.workspaceSettings),
       ),
