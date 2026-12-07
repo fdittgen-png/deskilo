@@ -72,16 +72,18 @@ class _ChartOfAccountsScreenState extends ConsumerState<ChartOfAccountsScreen> {
                 items: [for (final s in all) DropdownMenuItem(value: s.id, child: Text(s.name))],
                 onChanged: (id) => setState(() => _siteId = id),
               ),
-            if (workspace != null && site != null && chart.hasValue)
-              pageBarAction(
-                key: const ValueKey('book-account-add'),
-                label: l10n.bookAccountAdd,
-                onPressed: () => BookAccountTask(
-                  workspaceId: workspace.id,
-                  issuerSiteId: site.id,
-                  mappings: chart.requireValue.mappings,
-                ).open(context),
-              ),
+            // the bar's action is always there; it waits for the chart and a site
+            pageBarAction(
+              key: const ValueKey('book-account-add'),
+              label: l10n.bookAccountAdd,
+              onPressed: workspace == null || site == null || !chart.hasValue
+                  ? null
+                  : () => BookAccountTask(
+                      workspaceId: workspace.id,
+                      issuerSiteId: site.id,
+                      mappings: chart.requireValue.mappings,
+                    ).open(context),
+            ),
           ],
           bottom: TabBar(
             key: const ValueKey('book-chart-tabs'),
