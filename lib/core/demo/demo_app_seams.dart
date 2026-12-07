@@ -1,0 +1,42 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// The seams the app wires in main.dart that the Demo wires the same way: each derives from the Demo business's own
+// switches, rights, settings and plan, so the Demo's screens behave as the app's. The Demo runs in its own root
+// container (DemoWorkspace): a seam missing here leaves its provider at its default, and the Demo shows less than the
+// app (Settings › Devices once listed no board). test/lint/demo_seams_test.dart keeps this list whole.
+import 'package:flutter_riverpod/misc.dart' show Override;
+
+import '../../app/till_wiring.dart'
+    show
+        cashReasonsEditableFromApp,
+        counterDocumentChannelFromApp,
+        counterSettingsEditorFromApp,
+        drawerSettingsFromApp,
+        mayLayOutTillsFromApp,
+        tillBoardPlacesFromApp,
+        tillBusinessFromApp,
+        tillLayoutsOnFromApp,
+        tillPassKeysFromApp,
+        tillPassesOfferedFromApp,
+        tillPrinterOnFromApp,
+        tillSellingPlaceFromApp,
+        tillSessionsFromApp;
+
+/// The till's policies: its sessions, cash reasons, selling place, passes, board places, drawer settings, receipt
+/// channel, printer, layouts and the business it prints for. The audience and the active settings are wired beside
+/// this list in demo_space_routing.dart, whose imports already reach them.
+final List<Override> demoAppSeams = [
+  tillSessionsFromApp,
+  cashReasonsEditableFromApp,
+  tillSellingPlaceFromApp,
+  tillPassKeysFromApp,
+  tillPassesOfferedFromApp,
+  tillBoardPlacesFromApp,
+  drawerSettingsFromApp,
+  counterDocumentChannelFromApp,
+  counterSettingsEditorFromApp,
+  tillBusinessFromApp,
+  tillPrinterOnFromApp,
+  tillLayoutsOnFromApp,
+  mayLayOutTillsFromApp,
+];

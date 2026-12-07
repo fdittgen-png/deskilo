@@ -67,5 +67,8 @@
   "devicePairingSeatNoPlace": "Platzanzeige: kein Platz gewählt",
   "devicePairingPurposePlace": "Angezeigter Platz",
   "devicePairingPurposePlaceRequired": "Wählen Sie den Platz, den die Anzeige zeigt",
-  "devicePairingPlaceRefused": "Dieser Platz ist nicht auf dem Plan dieses Unternehmens."
+  "devicePairingPlaceRefused": "Dieser Platz ist nicht auf dem Plan dieses Unternehmens.",
+  "devicesColBoard": "Platine",
+  "devicesColStatus": "Zustand",
+  "devicesColContact": "Letzter Kontakt"
 }

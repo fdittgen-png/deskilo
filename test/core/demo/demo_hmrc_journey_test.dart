@@ -100,16 +100,19 @@ void main() {
     expect(_mtd(declaration.id), findsNothing);
   });
 
-  testWidgets('an administrator is turned away from the UK VAT returns, and nothing is filed', (tester) async {
+  testWidgets('an administrator who reads the finances opens the UK VAT returns, finds no door to HMRC, and nothing '
+      'is filed', (tester) async {
     final (journey, container) = await _open(tester, space: 'london', persona: DemoPersona.admin);
     expect(container.read(currentWorkspaceProvider).value?.id, demoLondonSpaceId);
     final declaration = journey.fixture.london.money.vatDeclarations.single;
-    // Only the owner files VAT returns: the screen itself redirects the
-    // administrator, so no door is shown (the repository refuses a connect
+    // #4655 -- one gate per page: the declarations open to whoever reads the finances; only the owner prepares and
+    // files them, so the administrator is told who does and is offered no MTD door (the repository refuses a connect
     // and a submit as well, pinned in demo_hmrc_repository_test).
-    expect(container.read(routerProvider).routeInformationProvider.value.uri.path, '/money');
+    expect(container.read(routerProvider).routeInformationProvider.value.uri.path, '/vat-declarations');
+    expect(find.byKey(const ValueKey('vat-decl-owner-files')), findsOneWidget);
     expect(_mtd(declaration.id), findsNothing);
     expect(declaration.isPrepared, isTrue);
+    expect(journey.fixture.london.money.vatDeclarations.single.status, isNot('filed'));
   });
 
   testWidgets('the French space has no door to HMRC', (tester) async {

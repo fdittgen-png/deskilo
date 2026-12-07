@@ -12,7 +12,6 @@
   "vatRateRemoveTooltip": "Supprimer",
   "vatSaved": "Taux de TVA enregistrés.",
   "vatNeedsDefault": "Marquez exactement un taux comme taux par défaut.",
-  "vatRateIncomplete": "Chaque taux demande un nom et un pourcentage entre 0 et 99,99.",
   "vatRatesTile": "Taux de TVA",
   "vatAccountField": "Compte de TVA",
   "vatAccountHint": "Compte où l'export comptable enregistre la TVA collectée. Vide = 445710.",

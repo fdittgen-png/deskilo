@@ -596,8 +596,8 @@ Un'aliquota cambia a partire da una data. Le operazioni passate conservano il ve
 
 1. Apra [IVA](app:/vat) e si assicuri che l'aliquota sia salvata.
 2. Tocchi il pulsante **Modifica per legge** sull'aliquota.
-3. Digiti la **Nuova aliquota %** e la **Data di effetto (AAAA-MM-GG)**.
-4. Tocchi **Salva** nella finestra di dialogo, poi **Salva** sulla schermata.
+3. Digiti la **Nuova aliquota %** e la **Data di effetto**, scritta come scrive le date o scelta dal calendario. Un giorno che non segue l'inizio dell'aliquota attuale è segnalato sotto il campo; nulla di quanto digitato va perso.
+4. Tocchi **Salva** nel pannello (un foglio sul telefono), poi **Salva** sulla schermata.
 
 **Da sapere**
 

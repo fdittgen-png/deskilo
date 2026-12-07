@@ -5782,6 +5782,9 @@
   "devicePairingTypeHelper": "I 10 caratteri accanto al codice QR del terminale, per esempio 3DNGP-UN9CG.",
   "devicePairingWithdraw": "Ritirare il codice",
   "devicePairingWrongFingerprint": "L'impronta non corrisponde a questo dispositivo.",
+  "devicesColBoard": "Scheda",
+  "devicesColContact": "Ultimo contatto",
+  "devicesColStatus": "Stato",
   "directoryApproximate": "Posizione approssimativa dell’indirizzo",
   "directoryCheckedIn": "Presente",
   "directoryCheckedInSeat": "Presente · {seat}",
@@ -28763,10 +28766,6 @@
   "@vatChangeByLawExplainer": {
     "description": "#985 VAT versions and counterparty: vatChangeByLawExplainer"
   },
-  "vatChangeInvalid": "Servono una percentuale tra 0 e 99,99 e una data successiva all'inizio dell'aliquota.",
-  "@vatChangeInvalid": {
-    "description": "#985 VAT versions and counterparty: vatChangeInvalid"
-  },
   "vatChangeNeedsSave": "Salvi prima l'aliquota; poi la modifichi per legge.",
   "@vatChangeNeedsSave": {
     "description": "#985 VAT versions and counterparty: vatChangeNeedsSave"
@@ -29043,9 +29042,18 @@
   "@vatDeclarationBasisServicePeriod": {
     "description": "#2355 vat tax point: vatDeclarationBasisServicePeriod"
   },
-  "vatEffectiveDate": "Data di effetto (AAAA-MM-GG)",
+  "vatEffectiveDate": "Data di effetto",
   "@vatEffectiveDate": {
     "description": "#985 VAT versions and counterparty: vatEffectiveDate"
+  },
+  "vatEffectiveDateAfter": "Un giorno successivo al {date}, quando è iniziata l'aliquota attuale.",
+  "@vatEffectiveDateAfter": {
+    "description": "#4659 the change by law: the day must come after the current version started; date is that start, formatted",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
   },
   "vatEmpty": "Nessuna aliquota — le fatture non espongono IVA.",
   "vatExemptionReasonField": "Dicitura di esenzione",
@@ -29179,12 +29187,19 @@
   "@vatNewPercent": {
     "description": "#985 VAT versions and counterparty: vatNewPercent"
   },
+  "vatNewPercentInvalid": "Una percentuale tra 0 e 99,99.",
+  "@vatNewPercentInvalid": {
+    "description": "#4659 the change by law: a new rate that is not a percentage between 0 and 99.99, said under the field"
+  },
   "vatPdfNet": "Imponibile",
   "vatPdfVat": "IVA",
   "vatPdfVatRate": "IVA {rate}",
   "vatRateDefaultTooltip": "Aliquota predefinita — usata dagli abbonamenti e da tutto ciò che non ne ha una propria",
-  "vatRateIncomplete": "Ogni aliquota richiede un nome e una percentuale tra 0 e 99,99.",
   "vatRateLabelField": "Nome",
+  "vatRateNameRequired": "Un'aliquota ha bisogno di un nome.",
+  "@vatRateNameRequired": {
+    "description": "#4659 a VAT rate saved without a name, said under its name field"
+  },
   "vatRatePercentField": "Aliquota %",
   "vatRateRemoveTooltip": "Rimuovi",
   "vatRatesTile": "Aliquote IVA",

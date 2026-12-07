@@ -9927,6 +9927,15 @@ class AppLocalizationsDe extends AppLocalizations {
       'Der Fingerabdruck passt nicht zu diesem Gerät.';
 
   @override
+  String get devicesColBoard => 'Platine';
+
+  @override
+  String get devicesColContact => 'Letzter Kontakt';
+
+  @override
+  String get devicesColStatus => 'Zustand';
+
+  @override
   String get directoryApproximate => 'Ungefähre Lage der Adresse';
 
   @override
@@ -49098,10 +49107,6 @@ class AppLocalizationsDe extends AppLocalizations {
       'Ein neuer Wert ab einem Datum: der alte bleibt auf jeder Leistung davor, der neue gilt ab diesem Tag. Nichts wird umgehängt.';
 
   @override
-  String get vatChangeInvalid =>
-      'Nötig sind ein Prozentsatz zwischen 0 und 99,99 und ein Datum nach dem Beginn des Satzes.';
-
-  @override
   String get vatChangeNeedsSave =>
       'Speichern Sie den Satz zuerst; dann ändern Sie ihn per Gesetz.';
 
@@ -49365,7 +49370,12 @@ class AppLocalizationsDe extends AppLocalizations {
       'Grundlage: Leistungszeitraum (Steuer im Monat der Leistung; Anzahlungen im Monat des Zahlungseingangs).';
 
   @override
-  String get vatEffectiveDate => 'Wirksam ab (JJJJ-MM-TT)';
+  String get vatEffectiveDate => 'Wirksam ab';
+
+  @override
+  String vatEffectiveDateAfter(String date) {
+    return 'Ein Tag nach dem $date, an dem der jetzige Satz begann.';
+  }
 
   @override
   String get vatEmpty =>
@@ -49484,6 +49494,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get vatNewPercent => 'Neuer Satz %';
 
   @override
+  String get vatNewPercentInvalid => 'Ein Prozentsatz zwischen 0 und 99,99.';
+
+  @override
   String get vatPdfNet => 'Netto';
 
   @override
@@ -49499,11 +49512,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Standardsatz — gilt für Abos und alles ohne eigenen Satz';
 
   @override
-  String get vatRateIncomplete =>
-      'Jeder Satz braucht einen Namen und einen Prozentwert zwischen 0 und 99,99.';
+  String get vatRateLabelField => 'Name';
 
   @override
-  String get vatRateLabelField => 'Name';
+  String get vatRateNameRequired => 'Ein Satz braucht einen Namen.';
 
   @override
   String get vatRatePercentField => 'Satz %';

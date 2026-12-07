@@ -15519,6 +15519,24 @@ abstract class AppLocalizations {
   /// **'The fingerprint does not match this board.'**
   String get devicePairingWrongFingerprint;
 
+  /// Column header of the till boards table on Settings › Devices: the board (its short id and model).
+  ///
+  /// In en, this message translates to:
+  /// **'Board'**
+  String get devicesColBoard;
+
+  /// Column header of the till boards table on Settings › Devices: when the server last heard from the board.
+  ///
+  /// In en, this message translates to:
+  /// **'Last contact'**
+  String get devicesColContact;
+
+  /// Column header of the till boards table on Settings › Devices: connected or waiting for approval.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get devicesColStatus;
+
   /// Shown as a text in directory map (directory).
   ///
   /// In en, this message translates to:
@@ -77660,12 +77678,6 @@ abstract class AppLocalizations {
   /// **'A new value from a date: the old value stays on every supply before it, the new one applies from that day. Nothing is re-pointed.'**
   String get vatChangeByLawExplainer;
 
-  /// #985 VAT versions and counterparty: vatChangeInvalid
-  ///
-  /// In en, this message translates to:
-  /// **'A percentage between 0 and 99.99 and a date after the rate\'s start are needed.'**
-  String get vatChangeInvalid;
-
   /// #985 VAT versions and counterparty: vatChangeNeedsSave
   ///
   /// In en, this message translates to:
@@ -78095,8 +78107,14 @@ abstract class AppLocalizations {
   /// #985 VAT versions and counterparty: vatEffectiveDate
   ///
   /// In en, this message translates to:
-  /// **'Effective date (YYYY-MM-DD)'**
+  /// **'Effective date'**
   String get vatEffectiveDate;
+
+  /// #4659 the change by law: the day must come after the current version started; date is that start, formatted
+  ///
+  /// In en, this message translates to:
+  /// **'A day after {date}, when the current rate started.'**
+  String vatEffectiveDateAfter(String date);
 
   /// No VAT rate configured yet
   ///
@@ -78302,6 +78320,12 @@ abstract class AppLocalizations {
   /// **'New rate %'**
   String get vatNewPercent;
 
+  /// #4659 the change by law: a new rate that is not a percentage between 0 and 99.99, said under the field
+  ///
+  /// In en, this message translates to:
+  /// **'A percentage between 0 and 99.99.'**
+  String get vatNewPercentInvalid;
+
   /// Invoice PDF: the net (tax-exclusive) subtotal
   ///
   /// In en, this message translates to:
@@ -78326,17 +78350,17 @@ abstract class AppLocalizations {
   /// **'Default rate — used by subscriptions and by anything without its own rate'**
   String get vatRateDefaultTooltip;
 
-  /// Validation: a rate needs a name and a percentage
-  ///
-  /// In en, this message translates to:
-  /// **'Every rate needs a name and a percentage between 0 and 99.99.'**
-  String get vatRateIncomplete;
-
   /// Rate name field ('Standard')
   ///
   /// In en, this message translates to:
   /// **'Name'**
   String get vatRateLabelField;
+
+  /// #4659 a VAT rate saved without a name, said under its name field
+  ///
+  /// In en, this message translates to:
+  /// **'A rate needs a name.'**
+  String get vatRateNameRequired;
 
   /// Rate percentage field
   ///
