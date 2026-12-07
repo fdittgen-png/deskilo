@@ -57087,6 +57087,24 @@ abstract class AppLocalizations {
   /// **'New room'**
   String get sessionRoomNew;
 
+  /// #4690 the room sheet: the seat, desk, office or level of the floor plan this class room is
+  ///
+  /// In en, this message translates to:
+  /// **'This room is a place'**
+  String get sessionRoomPlace;
+
+  /// #4690 the room sheet: the choice for a room that is no place of the floor plan
+  ///
+  /// In en, this message translates to:
+  /// **'Not a place of the plan'**
+  String get sessionRoomPlaceNone;
+
+  /// #4690 the room sheet, under a chosen place: the shared-room guard in words
+  ///
+  /// In en, this message translates to:
+  /// **'Classes in this room and bookings of this place, or of a place above or below it, never overlap.'**
+  String get sessionRoomPlaceNotice;
+
   /// #3630 the rooms and practitioners editors: sessionRoomsEmpty
   ///
   /// In en, this message translates to:
@@ -57440,6 +57458,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Class'**
   String get sessionTimetableService;
+
+  /// #4690 the timetable: classes the run did not make because their room's place is booked then (a skip is never silent)
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 class was not made: its room\'s place is booked on {dates}.} other{{count} classes were not made: their room\'s place is booked on {dates}.}}'**
+  String sessionTimetableSkipped(int count, String dates);
 
   /// #3631 the timetable: sessionTimetableStarts
   ///

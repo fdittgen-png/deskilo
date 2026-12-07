@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/devices/device_board.dart' show TillBoardPlace;
 import '../../../core/help/help_anchors.dart';
 import '../../../core/help/help_dot.dart';
 import '../../../core/l10n/context_l10n.dart';
@@ -14,6 +15,7 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/adaptive/page_measures.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/async_read_body.dart';
+import '../../../core/ui/dropdown_field.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/kit/page_back_button.dart';
 import '../../../core/ui/kit/page_title.dart';
@@ -92,6 +94,11 @@ abstract final class _Editor {
       'roomCapacity': '${room?.capacity ?? 1}',
     });
     int? capacity() => int.tryParse(fields.text('roomCapacity').trim());
+    // #4690 -- the places of the floor plan this room may be; none read (or none wired) hides the choice
+    var place = room?.place;
+    final places = await ref.read(sessionRoomPlacesProvider.future).catchError((Object _) => const <TillBoardPlace>[]);
+    if (!context.mounted) return;
+    String wire(RoomPlace? p) => p == null ? '' : '${p.kind}:${p.id}';
     await showAppFormSheet(
       context,
       AppFormSheet(
@@ -111,6 +118,7 @@ abstract final class _Editor {
             name: fields.text('roomName'),
             kind: fields.text('roomKind'),
             capacity: capacity()!,
+            place: place,
           );
           ref.invalidate(sessionRoomsProvider(workspaceId));
           return problem == null || !context.mounted ? null : _problemText(context, problem);
@@ -140,6 +148,25 @@ abstract final class _Editor {
             keyboardType: TextInputType.number,
             inputFormatters: [FilteringTextInputFormatter.digitsOnly],
           ),
+          if (places.isNotEmpty) ...[
+            AppDropdownField<String>(
+              key: const ValueKey('session-room-place'),
+              label: l10n.sessionRoomPlace,
+              value: wire(place),
+              items: [
+                ('', l10n.sessionRoomPlaceNone),
+                for (final p in places) ('${p.kind}:${p.id}', p.label),
+              ],
+              onChanged: (v) {
+                final chosen = places.where((p) => '${p.kind}:${p.id}' == v).firstOrNull;
+                place = chosen == null ? null : (kind: chosen.kind, id: chosen.id);
+                refresh();
+              },
+            ),
+            if (place != null)
+              Text(l10n.sessionRoomPlaceNotice, key: const ValueKey('session-room-place-notice'),
+                  style: Theme.of(context).textTheme.bodySmall),
+          ],
         ],
       ),
     );

@@ -21439,6 +21439,18 @@
   "sessionRoomKindHint": "Se compara con el tipo que pide un servicio; vacío para cualquiera.",
   "sessionRoomNameTaken": "Otra sala en uso ya tiene este nombre.",
   "sessionRoomNew": "Nueva sala",
+  "sessionRoomPlace": "Esta sala es un espacio",
+  "@sessionRoomPlace": {
+    "description": "#4690 the room sheet: the seat, desk, office or level of the floor plan this class room is"
+  },
+  "sessionRoomPlaceNone": "No es un espacio del plano",
+  "@sessionRoomPlaceNone": {
+    "description": "#4690 the room sheet: the choice for a room that is no place of the floor plan"
+  },
+  "sessionRoomPlaceNotice": "Las clases de esta sala y las reservas de este espacio, o de un espacio por encima o por debajo, nunca se solapan.",
+  "@sessionRoomPlaceNotice": {
+    "description": "#4690 the room sheet, under a chosen place: the shared-room guard in words"
+  },
   "sessionRoomsEmpty": "Aún no hay salas.",
   "sessionRoomsSubtitle": "Las salas donde se imparten las sesiones, con su tipo y el número de personas que admiten.",
   "sessionRoomsTitle": "Salas de sesiones",
@@ -21547,6 +21559,18 @@
   "sessionTimetableRoom": "Sala",
   "sessionTimetableSaved": "{count, plural, =0{Guardado: ninguna sesión en las próximas semanas.} one{Guardado: 1 sesión para las próximas semanas.} other{Guardado: {count} sesiones para las próximas semanas.}}",
   "sessionTimetableService": "Clase",
+  "sessionTimetableSkipped": "{count, plural, one{No se creó 1 clase: el espacio de su sala está reservado el {dates}.} other{No se crearon {count} clases: el espacio de su sala está reservado los días {dates}.}}",
+  "@sessionTimetableSkipped": {
+    "description": "#4690 the timetable: classes the run did not make because their room's place is booked then (a skip is never silent)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "dates": {
+        "type": "String"
+      }
+    }
+  },
   "sessionTimetableStarts": "Empieza a las {time}",
   "sessionTimetableSubtitle": "Las clases de la semana y las sesiones que crean para las próximas semanas.",
   "sessionTimetableTitle": "Horario",

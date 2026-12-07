@@ -370,6 +370,7 @@ class TimetableSaved {
     this.changed = 0,
     this.cancelled = 0,
     this.affected = 0,
+    this.skipped = const [],
   });
 
   factory TimetableSaved.fromJson(Map<String, Object?> json) {
@@ -385,6 +386,10 @@ class TimetableSaved {
       changed: sessions.intOrNull('changed') ?? 0,
       cancelled: sessions.intOrNull('cancelled') ?? 0,
       affected: sessions.list('affected').length,
+      // #4690 -- the occurrences the run did not make: their room's place is booked then
+      skipped: [
+        for (final s in sessions.list('skipped')) ?(s is Map ? DateTime.tryParse('${s['date']}') : null),
+      ],
     );
   }
 
@@ -396,6 +401,9 @@ class TimetableSaved {
 
   /// Booked sessions the change would have touched, kept as they are.
   final int affected;
+
+  /// #4690 -- the days whose session was not made because a booking holds the room's place then.
+  final List<DateTime> skipped;
 }
 
 /// The port the timetable's screens use. A refusal is the server's (DKO01, DKO02, DKO05, DKO06, DKN01).

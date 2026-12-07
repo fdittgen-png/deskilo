@@ -7,6 +7,7 @@
 import 'dart:async';
 
 import 'package:deskilo/app/app.dart';
+import 'package:deskilo/core/devices/device_board.dart' show TillBoardPlace;
 import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:deskilo/features/sessions/domain/session_resources.dart';
 import 'package:deskilo/features/sessions/providers/session_providers.dart';
@@ -14,6 +15,7 @@ import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
@@ -22,7 +24,8 @@ import '../../helpers/mock_providers.dart';
 
 const _phone = Size(390, 844);
 
-Future<(DemoMoney, InMemorySessionResources)> _pump(WidgetTester tester, String route, {Size size = const Size(800, 1400)}) async {
+Future<(DemoMoney, InMemorySessionResources)> _pump(WidgetTester tester, String route,
+    {Size size = const Size(800, 1400), List<Override> extra = const []}) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
@@ -36,6 +39,7 @@ Future<(DemoMoney, InMemorySessionResources)> _pump(WidgetTester tester, String 
       overrides: [
         ...standardTestOverrides(money: money, sessionResources: resources),
         enabledFeaturesSyncProvider.overrideWithValue(WorkspaceFeature.values.toSet()),
+        ...extra,
       ],
       child: const DeskiloApp(),
     ),
@@ -83,6 +87,27 @@ void main() {
     expect((await resources.rooms('ws-1')).single.retired, isTrue);
     await _tap(tester, _key('session-room-restore-${rooms.single.id}'));
     expect((await resources.rooms('ws-1')).single.retired, isFalse);
+  });
+
+  // #4690 -- a room is a place of the floor plan: chosen in its sheet, said to keep classes and bookings apart, stored
+  testWidgets('a room is given its place on the floor plan, and the sheet says what that means', (tester) async {
+    final (_, resources) = await _pump(tester, '/sessions/rooms', extra: [
+      sessionRoomPlacesProvider.overrideWith((ref) async => const [
+            TillBoardPlace(kind: 'level', id: 'lv-1', label: 'Ground floor'),
+            TillBoardPlace(kind: 'office', id: 'of-1', label: 'Ground floor › Salle Lumière'),
+          ]),
+    ]);
+    await tester.tap(_key('session-room-add'));
+    await tester.pumpAndSettle();
+    await tester.enterText(_key('session-room-name'), 'Studio Lumière');
+    expect(_key('session-room-place-notice'), findsNothing);
+    await _tap(tester, _key('session-room-place'));
+    await tester.tap(find.text('Ground floor › Salle Lumière').last);
+    await tester.pumpAndSettle();
+    expect(_key('session-room-place-notice'), findsOneWidget);
+    await _tap(tester, _key('session-room-save'));
+    final room = (await resources.rooms('ws-1')).single;
+    expect(room.place, (kind: 'office', id: 'of-1'));
   });
 
   testWidgets('a nameless room, or one beyond the capacity bound, is refused under its field and nothing is stored',

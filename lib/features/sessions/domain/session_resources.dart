@@ -9,9 +9,12 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:meta/meta.dart';
 
 /// A room of the business.
+/// #4690 -- the place a class room is: one seat, desk, office or level of the business ([kind] is its wire name).
+typedef RoomPlace = ({String kind, String id});
+
 @immutable
 class SessionRoom {
-  const SessionRoom({required this.id, required this.name, this.kind = '', this.capacity = 1, this.retired = false});
+  const SessionRoom({required this.id, required this.name, this.kind = '', this.capacity = 1, this.retired = false, this.place});
 
   factory SessionRoom.fromRow(Map<String, Object?> row) {
     final r = JsonReader.of(row, context: 'session_rooms');
@@ -21,6 +24,10 @@ class SessionRoom {
       kind: r.stringOr('kind'),
       capacity: r.intOrNull('capacity') ?? 1,
       retired: r.stringOrNull('retired_at') != null,
+      place: switch ((r.stringOrNull('place_kind'), r.stringOrNull('place_id'))) {
+        (final String kind, final String id) => (kind: kind, id: id),
+        _ => null,
+      },
     );
   }
 
@@ -31,6 +38,9 @@ class SessionRoom {
   final String kind;
   final int capacity;
   final bool retired;
+
+  /// #4690 -- the seat, desk, office or level this room is, where a class and a booking never meet; null for none.
+  final RoomPlace? place;
 }
 
 /// One span of a practitioner's week: the day (1 Monday .. 7 Sunday) and the minutes of the day it starts and ends.
@@ -158,7 +168,7 @@ abstract final class SessionResourceLimits {
 abstract interface class SessionResourceRepository {
   Future<List<SessionRoom>> rooms(String workspaceId);
 
-  Future<SessionRoom> saveRoom(String workspaceId, {String? id, required String name, String kind = '', int capacity = 1});
+  Future<SessionRoom> saveRoom(String workspaceId, {String? id, required String name, String kind = '', int capacity = 1, RoomPlace? place});
 
   /// [retiredAt] null brings the room back.
   Future<void> setRoomRetired(String workspaceId, String id, {required DateTime? retiredAt});

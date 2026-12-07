@@ -36,7 +36,8 @@ class InMemorySessionResources implements SessionResourceRepository {
       [...(_rooms[workspaceId] ?? const [])]..sort((a, b) => compareNames(a.name, b.name));
 
   @override
-  Future<SessionRoom> saveRoom(String workspaceId, {String? id, required String name, String kind = '', int capacity = 1}) async {
+  Future<SessionRoom> saveRoom(String workspaceId,
+      {String? id, required String name, String kind = '', int capacity = 1, RoomPlace? place}) async {
     final all = _rooms.putIfAbsent(workspaceId, () => []);
     final trimmed = name.trim();
     if (trimmed.isEmpty || trimmed.length > SessionResourceLimits.nameMaxLength) throw _check('name');
@@ -44,7 +45,7 @@ class InMemorySessionResources implements SessionResourceRepository {
     if (all.any((r) => !r.retired && r.id != id && r.name.trim().toLowerCase() == trimmed.toLowerCase())) {
       throw const PostgrestException(message: 'session_rooms_active_name', code: PgCode.uniqueViolation, details: 'name_taken');
     }
-    final room = SessionRoom(id: id ?? '$workspaceId-room-${_next++}', name: trimmed, kind: kind.trim(), capacity: capacity);
+    final room = SessionRoom(id: id ?? '$workspaceId-room-${_next++}', name: trimmed, kind: kind.trim(), capacity: capacity, place: place);
     final at = id == null ? -1 : all.indexWhere((r) => r.id == id);
     if (at >= 0) {
       all[at] = room;

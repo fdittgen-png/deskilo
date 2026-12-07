@@ -36081,6 +36081,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get sessionRoomNew => 'Nueva sala';
 
   @override
+  String get sessionRoomPlace => 'Esta sala es un espacio';
+
+  @override
+  String get sessionRoomPlaceNone => 'No es un espacio del plano';
+
+  @override
+  String get sessionRoomPlaceNotice =>
+      'Las clases de esta sala y las reservas de este espacio, o de un espacio por encima o por debajo, nunca se solapan.';
+
+  @override
   String get sessionRoomsEmpty => 'Aún no hay salas.';
 
   @override
@@ -36324,6 +36334,19 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sessionTimetableService => 'Clase';
+
+  @override
+  String sessionTimetableSkipped(int count, String dates) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'No se crearon $count clases: el espacio de su sala está reservado los días $dates.',
+      one:
+          'No se creó 1 clase: el espacio de su sala está reservado el $dates.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String sessionTimetableStarts(String time) {

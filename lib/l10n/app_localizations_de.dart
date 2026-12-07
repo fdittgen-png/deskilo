@@ -36186,6 +36186,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sessionRoomNew => 'Neuer Raum';
 
   @override
+  String get sessionRoomPlace => 'Dieser Raum ist ein Platz';
+
+  @override
+  String get sessionRoomPlaceNone => 'Kein Platz des Plans';
+
+  @override
+  String get sessionRoomPlaceNotice =>
+      'Kurse in diesem Raum und Buchungen dieses Platzes oder eines Platzes darüber oder darunter überschneiden sich nie.';
+
+  @override
   String get sessionRoomsEmpty => 'Noch kein Raum.';
 
   @override
@@ -36432,6 +36442,19 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get sessionTimetableService => 'Kurs';
+
+  @override
+  String sessionTimetableSkipped(int count, String dates) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count Kurse wurden nicht angelegt: der Platz ihres Raums ist am $dates gebucht.',
+      one:
+          '1 Kurs wurde nicht angelegt: der Platz seines Raums ist am $dates gebucht.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String sessionTimetableStarts(String time) {
