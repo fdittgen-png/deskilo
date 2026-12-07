@@ -112,7 +112,8 @@ void main() {
     // #3633 — sessionPasses: what pays for a session is asked for.
     // #4620 — mainActivitiesOrder: which main activity comes first is asked for.
     // #4681 — promotions: a promotional price is asked for.
-    expect(onCount, featureManifest.length - 97);
+    // #4690 — spaceRental: renting a space out is asked for.
+    expect(onCount, featureManifest.length - 98);
   });
 
   testWidgets(

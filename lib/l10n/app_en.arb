@@ -19189,6 +19189,14 @@
   "@featureSpaceQrCodesDesc": {
     "description": "Subtitle of the space-QR feature toggle"
   },
+  "featureSpaceRentalDesc": "Rent an office or a level of your business to a billing customer by the hour, half day or day. The booking holds the place, and its price, from the place’s rental prices, is charged to the customer.",
+  "@featureSpaceRentalDesc": {
+    "description": "#4690 renting out a space"
+  },
+  "featureSpaceRentalTitle": "Renting out spaces",
+  "@featureSpaceRentalTitle": {
+    "description": "#4690 renting out a space"
+  },
   "featureStandaloneInvoicingDesc": "Invoice a named customer for a completed service or an agreed deliverable today, with itemised lines and explicit dates, and no booking, subscription or month behind it. The server computes every amount; you confirm a preview and issue it. Off: invoices are issued per member and month as before.",
   "@featureStandaloneInvoicingDesc": {
     "description": "#4165 feature switch: featureStandaloneInvoicingDesc"
@@ -30552,6 +30560,10 @@
   "@masterDataSitesDesc": {
     "description": "#4485 one line under the Sites card"
   },
+  "masterDataSpaceRentalDesc": "What renting out each office or level costs by the hour, half day or day.",
+  "@masterDataSpaceRentalDesc": {
+    "description": "#4690 renting out a space"
+  },
   "masterDataSupplierContactRolesDesc": "The roles of a supplier's contacts: orders, invoices, delivery, accounting, your own.",
   "@masterDataSupplierContactRolesDesc": {
     "description": "#4518 supplier contacts: masterDataSupplierContactRolesDesc"
@@ -37651,6 +37663,15 @@
   "planCheckOutFor": "Check out {name}",
   "@planCheckOutFor": {
     "description": "Shown as the title in check in sheets (plan). Placeholders: {name} (String).",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "planClassOccupied": "Class: {name}",
+  "@planClassOccupied": {
+    "description": "#4690 the floor plan: a place held by a class in a room placed there (its name)",
     "placeholders": {
       "name": {
         "type": "String"
@@ -52011,6 +52032,77 @@
   "spaceRatingClear": "No rating",
   "@spaceRatingClear": {
     "description": "Shown as the text in space row controls (me), and 1 other place."
+  },
+  "spaceRentalBadPlace": "Pick one office or level of this business, and an end after the start.",
+  "@spaceRentalBadPlace": {
+    "description": "#4690 renting out a space"
+  },
+  "spaceRentalCustomerGone": "This customer is archived or no longer a billing customer.",
+  "@spaceRentalCustomerGone": {
+    "description": "#4690 renting out a space"
+  },
+  "spaceRentalDone": "Rented to {customer}; the price is charged to their account.",
+  "@spaceRentalDone": {
+    "description": "#4690 renting out a space",
+    "placeholders": {
+      "customer": {
+        "type": "String"
+      }
+    }
+  },
+  "spaceRentalFeesNone": "No rental price yet: set at least one to rent this place out.",
+  "@spaceRentalFeesNone": {
+    "description": "#4690 renting out a space"
+  },
+  "spaceRentalFeesSaved": "Rental prices saved.",
+  "@spaceRentalFeesSaved": {
+    "description": "#4690 renting out a space"
+  },
+  "spaceRentalFeesTitle": "Rental prices",
+  "@spaceRentalFeesTitle": {
+    "description": "#4690 renting out a space"
+  },
+  "spaceRentalNoFee": "This place has no rental price for this length. Set its rental prices first.",
+  "@spaceRentalNoFee": {
+    "description": "#4690 renting out a space"
+  },
+  "spaceRentalOff": "Renting out spaces is switched off in this business.",
+  "@spaceRentalOff": {
+    "description": "#4690 renting out a space"
+  },
+  "spaceRentalPerHalfDay": "Per half day",
+  "@spaceRentalPerHalfDay": {
+    "description": "#4690 renting out a space"
+  },
+  "spaceRentalPrices": "Charged at the lowest total of these prices for the time chosen: {prices}",
+  "@spaceRentalPrices": {
+    "description": "#4690 renting out a space",
+    "placeholders": {
+      "prices": {
+        "type": "String"
+      }
+    }
+  },
+  "spaceRentalPricesHint": "Charged at the lowest total of these prices for the time chosen.",
+  "@spaceRentalPricesHint": {
+    "description": "#4690 renting out a space"
+  },
+  "spaceRentalRentOut": "Rent out",
+  "@spaceRentalRentOut": {
+    "description": "#4690 renting out a space"
+  },
+  "spaceRentalTaken": "This place is already booked during part of this time.",
+  "@spaceRentalTaken": {
+    "description": "#4690 renting out a space"
+  },
+  "spaceRentalTaskTitle": "Rent out {place}",
+  "@spaceRentalTaskTitle": {
+    "description": "#4690 renting out a space",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
   },
   "spaceRunByAssociation": "Run by an association",
   "@spaceRunByAssociation": {

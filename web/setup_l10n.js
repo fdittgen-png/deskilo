@@ -1813,6 +1813,10 @@ window.SETUP_L10N={
    "promotions": [
     "Promotional prices",
     "An item may carry a promotional price with a start and an end date. While the business's own date is within them, the till, a quote or an invoice line and the price tag take the promotional price; a receipt or an invoice keeps the price it charged."
+   ],
+   "spaceRental": [
+    "Renting out spaces",
+    "Rent an office or a level of your business to a billing customer by the hour, half day or day. The booking holds the place, and its price, from the place’s rental prices, is charged to the customer."
    ]
   },
   "process": {
@@ -4048,6 +4052,10 @@ window.SETUP_L10N={
    "promotions": [
     "Prix promotionnels",
     "Un article peut porter un prix promotionnel avec une date de début et de fin. Tant que la date de l’entreprise est entre les deux, la caisse, une ligne de devis ou de facture et l’étiquette de prix prennent le prix promotionnel ; un ticket ou une facture garde le prix facturé."
+   ],
+   "spaceRental": [
+    "Location d’espaces",
+    "Louez un bureau ou un niveau de votre entreprise à un client facturé, à l’heure, à la demi-journée ou à la journée. La réservation tient le lieu, et son prix, selon les tarifs de location du lieu, est facturé au client."
    ]
   },
   "process": {
@@ -6283,6 +6291,10 @@ window.SETUP_L10N={
    "promotions": [
     "Aktionspreise",
     "Ein Artikel kann einen Aktionspreis mit Beginn und Ende tragen. Solange das Datum des Unternehmens dazwischen liegt, nehmen die Kasse, eine Angebots- oder Rechnungszeile und das Preisschild den Aktionspreis; ein Beleg oder eine Rechnung behält den berechneten Preis."
+   ],
+   "spaceRental": [
+    "Vermietung von Räumen",
+    "Vermieten Sie ein Büro oder eine Etage Ihres Unternehmens stundenweise, halbtags oder tageweise an einen Rechnungskunden. Die Buchung hält den Raum, und ihr Preis nach den Mietpreisen des Raums wird dem Kunden berechnet."
    ]
   },
   "process": {
@@ -8518,6 +8530,10 @@ window.SETUP_L10N={
    "promotions": [
     "Precios promocionales",
     "Un artículo puede llevar un precio promocional con una fecha de inicio y de fin. Mientras la fecha del negocio esté entre ambas, la caja, una línea de presupuesto o de factura y la etiqueta de precio toman el precio promocional; un tique o una factura conserva el precio cobrado."
+   ],
+   "spaceRental": [
+    "Alquiler de espacios",
+    "Alquile una oficina o una planta de su empresa a un cliente de facturación por horas, medias jornadas o días. La reserva ocupa el espacio y su precio, según las tarifas de alquiler del espacio, se cobra al cliente."
    ]
   },
   "process": {
@@ -10753,6 +10769,10 @@ window.SETUP_L10N={
    "promotions": [
     "Prezzi promozionali",
     "Un articolo può avere un prezzo promozionale con una data di inizio e di fine. Finché la data dell’attività è compresa tra le due, la cassa, una riga di preventivo o di fattura e l’etichetta del prezzo applicano il prezzo promozionale; uno scontrino o una fattura mantiene il prezzo addebitato."
+   ],
+   "spaceRental": [
+    "Affitto di spazi",
+    "Affitti un ufficio o un piano della sua attività a un cliente di fatturazione a ore, mezze giornate o giornate. La prenotazione occupa lo spazio e il suo prezzo, secondo le tariffe d’affitto dello spazio, è addebitato al cliente."
    ]
   },
   "process": {

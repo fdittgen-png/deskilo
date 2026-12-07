@@ -179,4 +179,18 @@ class RightsCheckedReservationRepository extends FakeReservationRepository {
       endsAt: endsAt,
     );
   }
+
+  /// #4690 -- an office rented out: booked as the business's own booking of [officeId], then held for the billing
+  /// customer [customerId], who is no member.
+  Future<String> rentOffice(
+    String workspaceId,
+    String customerId,
+    String officeId,
+    DateTime startsAt,
+    DateTime endsAt,
+  ) async {
+    final id = await super.create(workspaceId: workspaceId, officeId: officeId, startsAt: startsAt, endsAt: endsAt);
+    reservations[reservations.length - 1] = reservations.last.copyWith(memberId: customerId);
+    return id;
+  }
 }

@@ -822,6 +822,10 @@ window.SETUP_REGISTRY={
   [
    "promotions",
    false
+  ],
+  [
+   "spaceRental",
+   false
   ]
  ],
  "requires": {
@@ -972,7 +976,8 @@ window.SETUP_REGISTRY={
   "counterTseDe": "counterTillSessions",
   "counterIscaFr": "counterTillSessions",
   "sessionPasses": "sessions",
-  "promotions": "services"
+  "promotions": "services",
+  "spaceRental": "placeBooking"
  },
  "availableIn": {
   "recapitulativeStatement": [
@@ -1953,6 +1958,7 @@ window.SETUP_PROCESSES=[
     "key": "structure",
     "features": [
      "placeBooking",
+     "spaceRental",
      "multiSite",
      "planObjectDelete",
      "planDecor",
@@ -2392,7 +2398,8 @@ window.SETUP_LEVELS={
       "guestParticipation",
       "meetingRooms",
       "parking",
-      "externalRooms"
+      "externalRooms",
+      "spaceRental"
      ],
      "needs": {}
     },

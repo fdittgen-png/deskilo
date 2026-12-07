@@ -52,6 +52,7 @@ import 'package:deskilo/core/demo/data/lease_commitment_repository.dart';
 import 'package:deskilo/core/demo/data/premises_lease_repository.dart';
 import 'package:deskilo/core/demo/data/purchase_order_repository.dart';
 import 'package:deskilo/core/demo/data/room_rental_repository.dart';
+import 'package:deskilo/core/demo/data/space_rental_repository.dart';
 import 'package:deskilo/core/demo/data/workspace_asset_repository.dart';
 import 'package:deskilo/core/demo/demo_businesses_summary.dart';
 import 'package:deskilo/core/demo/demo_dataset.dart' show demoKioskDevice;
@@ -1723,6 +1724,16 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
       return coffee.priceOn(day, promotionsOn: true) == 120 &&
           coffee.priceOn(day, promotionsOn: false) == 150 &&
           demoTillPrice('demo-item-basket', const {}) == 3400;
+    },
+  ),
+  // #4690 — renting out a space: the Studio priced by the hour, half day and day, rented to a billing customer.
+  WorkspaceFeature.spaceRental: _action(
+    _owner,
+    'Ada rents the Studio out to Atelier Lumi for a Saturday: the day price is cheaper than eight hours or two halves',
+    (w) async {
+      final rentals = FakeSpaceRentalRepository()..seedStudio('ws-1', 'demo-room-studio', w.now);
+      await Future<void>.delayed(Duration.zero);
+      return rentals.rentals.single.amountCents == 16000;
     },
   ),
   // #4621 — the summary of the businesses Ada runs: one card each, in its own currency.

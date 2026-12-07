@@ -9,6 +9,7 @@ import 'dart:io';
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/app/route_classes.dart';
 import 'package:deskilo/app/router.dart';
+import 'package:deskilo/app/space_rental/space_rental_screen.dart';
 import 'package:deskilo/core/demo/data/book_profile_repository.dart';
 import 'package:deskilo/core/demo/data/demo_till.dart';
 import 'package:deskilo/core/demo/data/demo_till_board.dart';
@@ -24,6 +25,7 @@ import 'package:deskilo/core/demo/data/purchase_approval_reads.dart';
 import 'package:deskilo/core/demo/data/purchase_order_repository.dart';
 import 'package:deskilo/core/demo/data/purchase_repository.dart';
 import 'package:deskilo/core/demo/data/reservation_repository.dart';
+import 'package:deskilo/core/demo/data/space_rental_repository.dart';
 import 'package:deskilo/core/demo/data/supplier_repository.dart';
 import 'package:deskilo/core/demo/seed/demo_billing_customer_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_setup_status.dart';
@@ -53,6 +55,7 @@ import 'package:deskilo/features/money/providers/purchase_approval_provider.dart
 import 'package:deskilo/features/money/providers/purchase_order_providers.dart';
 import 'package:deskilo/features/money/providers/purchase_providers.dart';
 import 'package:deskilo/features/money/providers/service_fulfilment_providers.dart';
+import 'package:deskilo/features/money/providers/space_rental_providers.dart';
 import 'package:deskilo/features/money/providers/supplier_providers.dart';
 import 'package:deskilo/features/money/providers/till_drawer_providers.dart';
 import 'package:deskilo/features/money/providers/vat_declaration_providers.dart';
@@ -270,6 +273,7 @@ Future<void> openWalkPage(
     '/editor/level/',
     '/reservations/period?',
     '/bi/report/',
+    '/money/space-rental', // #4690 -- the rental prices list the plan's levels and offices
   ].any(path.startsWith);
   final plan = FakeFloorPlanRepository()..seedSmallPlan();
   final bookings = FakeReservationRepository()
@@ -364,6 +368,9 @@ Future<void> openWalkPage(
       // #4645 — a site with its chart, so the chart of accounts has rows.
       if (path == '/money/accounting/chart')
         bookProfileRepositoryProvider.overrideWithValue(_chartBooks()),
+      // #4690 — the places' rental prices, in memory.
+      if (path == '/money/space-rental')
+        spaceRentalRepositoryProvider.overrideWithValue(FakeSpaceRentalRepository()),
       ...standardTestOverrides(
         money: money,
         // #4007 — an organisation of two houses in two currencies.
@@ -597,6 +604,7 @@ const List<Type> walkTableTypes = [
               RecordsHeader<ServiceFulfilment>,
               RecordsHeader<BillingParty>,
               RecordsHeader<BookAccount>, // #4645
+              RecordsHeader<RentablePlace>, // #4690
               RecordsHeader<Member>,
               RecordsHeader<FeeBand>,
               RecordsHeader<BookExport>,

@@ -2,7 +2,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/places/place_class_span.dart';
 import '../../../../core/settings/directory_windows.dart';
+import '../../../../core/theme/seat_state_colors.dart' show SeatState;
 import '../../../../core/time/clock.dart';
 import '../../../plan/domain/floor_plan.dart';
 import '../../../plan/domain/half_day_windows.dart';
@@ -18,6 +21,7 @@ import '../../../workspace/domain/workspace_feature.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../domain/reservation.dart';
 import '../../domain/space_code.dart';
+import '../../providers/reservation_providers.dart' show placeClassSpansProvider;
 import '../space_subjects.dart';
 import 'space_scan.dart';
 
@@ -158,14 +162,14 @@ class ReserveCanvas extends ConsumerWidget {
             // subscribed twice per image on every rebuild.
             image.id: ?ref.watch(planImageProvider(image.id)).value,
         },
-        seatStates: seatStatesFor(
+        seatStates: withClassSeats(_holdsIn(context, ref, plan, window).seats, seatStatesFor(
           plan: plan,
           reservations: reservations,
           myMemberId: myMemberId,
           from: window.start,
           to: window.end,
           dayOpen: dayOpen,
-        ),
+        )),
         // #575 — the day-phase rings on the hub's plan too.
         seatDayPhases: seatDayPhasesFor(
           plan: plan,
@@ -198,16 +202,38 @@ class ReserveCanvas extends ConsumerWidget {
         },
         // #462: the room/table itself reads reserved, with the
         // occupant's name — for every user.
-        spaceOverlays: spaceOverlaysFor(
+        spaceOverlays: {..._holdsIn(context, ref, plan, window).spaces, ...spaceOverlaysFor(
           plan: plan,
           reservations: reservations,
           names: names,
           myMemberId: myMemberId,
           from: window.start,
           to: window.end,
-        ),
+        )},
         onSeatTap: onSeatTap,
       ),
     );
   }
+}
+
+/// #4690 1b -- what the classes on placed rooms hold in [window]: one read per window (the provider's key), never
+/// per seat; nothing before the business is known.
+({Map<String, ({SeatState state, String label})> spaces, Set<String> seats}) _holdsIn(
+  BuildContext context,
+  WidgetRef ref,
+  FloorPlan plan,
+  HalfDayWindow window,
+) {
+  final workspaceId = ref.watch(currentWorkspaceProvider).value?.id;
+  final spans = workspaceId == null
+      ? const <PlaceClassSpan>[]
+      : ref.watch(placeClassSpansProvider((workspaceId: workspaceId, from: window.start, to: window.end))).value ??
+            const <PlaceClassSpan>[];
+  return classHoldsFor(
+    plan: plan,
+    spans: spans,
+    from: window.start,
+    to: window.end,
+    label: (name) => context.l10n.planClassOccupied(name),
+  );
 }

@@ -8753,6 +8753,8 @@
   },
   "featureSpaceQrCodes": "Raum-QR-Codes",
   "featureSpaceQrCodesDesc": "Druckbare QR-Karten je Platz, Tisch, Büro und Etage — scannen zum Reservieren oder Einchecken.",
+  "featureSpaceRentalDesc": "Vermieten Sie ein Büro oder eine Etage Ihres Unternehmens stundenweise, halbtags oder tageweise an einen Rechnungskunden. Die Buchung hält den Raum, und ihr Preis nach den Mietpreisen des Raums wird dem Kunden berechnet.",
+  "featureSpaceRentalTitle": "Vermietung von Räumen",
   "featureStandaloneInvoicingDesc": "Einem benannten Kunden noch heute eine erbrachte Leistung oder ein vereinbartes Ergebnis berechnen, mit einzelnen Positionen und ausdrücklichen Daten, ohne Buchung, Abo oder Monat dahinter. Der Server berechnet jeden Betrag; Sie bestätigen eine Vorschau und stellen die Rechnung aus. Aus: Rechnungen werden wie bisher je Mitglied und Monat ausgestellt.",
   "@featureStandaloneInvoicingDesc": {
     "description": "#4165 feature switch: featureStandaloneInvoicingDesc"
@@ -14085,6 +14087,7 @@
   "masterDataSessionRoomsDesc": "Die Räume der Sitzungen.",
   "masterDataSessionTimetableDesc": "Die wöchentlichen Kurse und ihre Sitzungen.",
   "masterDataSitesDesc": "Ihre Adressen und die Ebenen an jeder",
+  "masterDataSpaceRentalDesc": "Was die Vermietung jedes Büros oder jeder Etage pro Stunde, Halbtag oder Tag kostet.",
   "masterDataSupplierContactRolesDesc": "Die Rollen der Lieferantenkontakte: Bestellungen, Rechnungen, Lieferung, Buchhaltung, eigene.",
   "@masterDataSupplierContactRolesDesc": {
     "description": "#4518 supplier contacts: masterDataSupplierContactRolesDesc"
@@ -16562,6 +16565,10 @@
         "type": "String"
       }
     }
+  },
+  "planClassOccupied": "Kurs: {name}",
+  "@planClassOccupied": {
+    "description": "#4690 the floor plan: a place held by a class"
   },
   "planClosedDay": "An diesem Tag geschlossen",
   "planClosedDayError": "Der Workspace ist an diesem Tag geschlossen.",
@@ -23481,6 +23488,20 @@
   "spacePreviewPrivacy": "Wenn Sie anfragen, sieht dieser Betrieb Ihren Namen und Ihr Foto. Als Mitglied sehen seine Administratoren die Kontakt- und Rechnungsdaten, die sie zum Abrechnen brauchen.",
   "spaceQrSizeLabel": "Größe des QR-Codes",
   "spaceRatingClear": "Keine Bewertung",
+  "spaceRentalBadPlace": "Wählen Sie ein Büro oder eine Etage dieses Unternehmens und ein Ende nach dem Beginn.",
+  "spaceRentalCustomerGone": "Dieser Kunde ist archiviert oder kein Rechnungskunde mehr.",
+  "spaceRentalDone": "An {customer} vermietet; der Preis wird dem Kundenkonto belastet.",
+  "spaceRentalFeesNone": "Noch kein Mietpreis: Legen Sie mindestens einen fest, um diesen Raum zu vermieten.",
+  "spaceRentalFeesSaved": "Mietpreise gespeichert.",
+  "spaceRentalFeesTitle": "Mietpreise",
+  "spaceRentalNoFee": "Dieser Raum hat keinen Mietpreis für diese Dauer. Legen Sie zuerst seine Mietpreise fest.",
+  "spaceRentalOff": "Die Vermietung von Räumen ist in diesem Unternehmen ausgeschaltet.",
+  "spaceRentalPerHalfDay": "Pro Halbtag",
+  "spaceRentalPrices": "Berechnet zur niedrigsten Summe dieser Preise für die gewählte Zeit: {prices}",
+  "spaceRentalPricesHint": "Berechnet zur niedrigsten Summe dieser Preise für die gewählte Zeit.",
+  "spaceRentalRentOut": "Vermieten",
+  "spaceRentalTaken": "Dieser Raum ist in einem Teil dieser Zeit schon gebucht.",
+  "spaceRentalTaskTitle": "{place} vermieten",
   "spaceRunByAssociation": "Betrieben von einem Verein",
   "spaceRunByCompany": "Betrieben von einem Unternehmen",
   "spaceRunByPerson": "Betrieben von einer Privatperson",

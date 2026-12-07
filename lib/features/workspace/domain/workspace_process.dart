@@ -64,6 +64,7 @@ const workspaceProcesses = <WorkspaceProcess>[
     WorkspaceSubprocess('structure', [
       // #3550 — the places themselves: the parent of every place flag.
       WorkspaceFeature.placeBooking,
+      WorkspaceFeature.spaceRental, // #4690
       WorkspaceFeature.multiSite,
       WorkspaceFeature.planObjectDelete,
       WorkspaceFeature.planDecor,

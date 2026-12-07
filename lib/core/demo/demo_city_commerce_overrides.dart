@@ -38,6 +38,7 @@ import 'demo_purchase_order_overrides.dart';
 import 'demo_purchasing_overrides.dart';
 import 'demo_space_fulfilments.dart';
 import 'demo_space_pick.dart';
+import 'demo_space_rentals.dart';
 import 'demo_space_routing.dart' show kDemoInstallationId;
 import 'seed/demo_freelancer_seed.dart' show demoBillingPartyLinks;
 import 'seed/demo_party_link_seed.dart' show demoPartyLinks;
@@ -152,6 +153,10 @@ List<Override> _contractOverrides(
   // #2568 — the rooms the demo space rents.
   roomRentalRepositoryProvider.overrideWith(
     (ref) => demoPickSpace(ref, contracts).rooms,
+  ),
+  // #4690 — the places each space rents out, and their prices.
+  spaceRentalRepositoryProvider.overrideWith(
+    (ref) => demoSpaceRentals(fixture, demoOpenSpace(ref)),
   ),
   // #3294 step 3 — the sales figures of each space, from its own invoices and
   // the rooms it rents (Leipzig rents none).

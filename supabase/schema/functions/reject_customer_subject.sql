@@ -9,6 +9,9 @@ AS $function$
 declare
   v_member uuid := (to_jsonb(new) ->> tg_argv[0])::uuid;
 begin
+  if tg_table_name = 'reservations' and coalesce((to_jsonb(new) ->> 'rented')::boolean, false) then
+    return new;
+  end if;
   if v_member is not null and exists (
        select 1 from public.members m where m.id = v_member and m.status = 'customer') then
     raise exception 'a billing customer holds no booking, badge, role or community place'
