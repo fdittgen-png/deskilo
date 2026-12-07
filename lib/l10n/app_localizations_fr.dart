@@ -5521,6 +5521,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String billingBandSummary(String fee, String overage) {
+    return '$fee · dépassement $overage';
+  }
+
+  @override
   String billingBandTitle(String range) {
     return 'Tranche $range';
   }
@@ -5529,7 +5534,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get billingBandTo => 'Jusqu\'à %';
 
   @override
-  String billingBandToRange(int min, int max) {
+  String billingBandToRange(String min, String max) {
     return 'Un nombre entier de $min à $max.';
   }
 

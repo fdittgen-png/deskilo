@@ -7203,6 +7203,18 @@
       }
     }
   },
+  "billingBandSummary": "{fee} · overage {overage}",
+  "@billingBandSummary": {
+    "description": "#4689 the pricing page at the desk",
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      },
+      "overage": {
+        "type": "String"
+      }
+    }
+  },
   "billingBandTitle": "Band {range}",
   "@billingBandTitle": {
     "description": "#4689 the pricing page at the desk",
@@ -7221,10 +7233,10 @@
     "description": "#4689 the pricing page at the desk",
     "placeholders": {
       "min": {
-        "type": "int"
+        "type": "String"
       },
       "max": {
-        "type": "int"
+        "type": "String"
       }
     }
   },

@@ -6,7 +6,7 @@
   "billingBandApply": "Applica",
   "billingBandApplyNote": "Resta sulla pagina finché non preme Salva.",
   "billingLevelSuggested": "Suggerito",
-  "billingLevelOwn": "Vostro",
+  "billingLevelOwn": "Proprio",
   "billingLevelOffered": "Offerto",
   "billingLevelNotOffered": "Non offerto",
   "billingLevelKind": "Tipo",
@@ -17,5 +17,6 @@
   "billingVatColumn": "IVA",
   "billingOnColumn": "In vendita",
   "carnetValidMonths": "{months, plural, one{valido {months} mese} other{valido {months} mesi}}",
-  "carnetValidityColumn": "Validità"
+  "carnetValidityColumn": "Validità",
+  "billingBandSummary": "{fee} · eccedenza {overage}"
 }

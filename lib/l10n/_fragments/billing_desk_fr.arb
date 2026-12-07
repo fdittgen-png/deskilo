@@ -17,5 +17,6 @@
   "billingVatColumn": "TVA",
   "billingOnColumn": "En vente",
   "carnetValidMonths": "{months, plural, one{valable {months} mois} other{valable {months} mois}}",
-  "carnetValidityColumn": "Validité"
+  "carnetValidityColumn": "Validité",
+  "billingBandSummary": "{fee} · dépassement {overage}"
 }

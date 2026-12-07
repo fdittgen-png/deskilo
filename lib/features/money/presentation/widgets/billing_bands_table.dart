@@ -9,6 +9,7 @@ import 'package:flutter/services.dart';
 
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/records_in_section.dart';
@@ -98,7 +99,7 @@ class BillingBandsTable extends StatelessWidget {
           contentPadding: EdgeInsets.zero,
           leading: b.draft.problems.isEmpty ? null : const Icon(Icons.error_outline),
           title: Text(range(b)),
-          subtitle: Text('${amount(b.draft.feeCents)} · ${l10n.billingBandOverage} ${amount(b.draft.overageCents)}'),
+          subtitle: Text(l10n.billingBandSummary(amount(b.draft.feeCents), amount(b.draft.overageCents))),
           trailing: const Icon(Icons.chevron_right),
           onTap: () => onOpen(b.index),
         ),
@@ -112,11 +113,10 @@ class BillingBandsTable extends StatelessWidget {
             cell: (context, b) => Row(
               key: ValueKey('billing-band-${b.index}'),
               children: [
-                if (b.draft.problems.isNotEmpty)
-                  Padding(
-                    padding: const EdgeInsetsDirectional.only(end: 4),
-                    child: Icon(Icons.error_outline, size: 18, color: Theme.of(context).colorScheme.error),
-                  ),
+                if (b.draft.problems.isNotEmpty) ...[
+                  Icon(Icons.error_outline, size: 18, color: Theme.of(context).colorScheme.error),
+                  const SizedBox(width: AppSpacing.xs),
+                ],
                 Flexible(child: Text(range(b), overflow: TextOverflow.ellipsis)),
               ],
             ),
@@ -199,7 +199,7 @@ class _BillingBandTaskState extends State<BillingBandTask> {
     final to = int.tryParse(_to.text.trim());
     return {
       if (!widget.isLast && (to == null || to <= widget.from || to > widget.upTo))
-        'to': l10n.billingBandToRange(widget.from + 1, widget.upTo),
+        'to': l10n.billingBandToRange('${widget.from + 1}', '${widget.upTo}'),
       if (format.parseMinor(_fee.text) == null) 'fee': l10n.fieldProblemNotANumber,
       if (format.parseMinor(_overage.text) == null) 'overage': l10n.fieldProblemNotANumber,
     };

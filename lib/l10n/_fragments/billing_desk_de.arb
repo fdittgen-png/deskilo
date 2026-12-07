@@ -17,5 +17,6 @@
   "billingVatColumn": "MwSt.",
   "billingOnColumn": "Im Verkauf",
   "carnetValidMonths": "{months, plural, one{{months} Monat gültig} other{{months} Monate gültig}}",
-  "carnetValidityColumn": "Gültigkeit"
+  "carnetValidityColumn": "Gültigkeit",
+  "billingBandSummary": "{fee} · Mehrverbrauch {overage}"
 }

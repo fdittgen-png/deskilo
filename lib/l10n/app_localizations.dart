@@ -8576,6 +8576,12 @@ abstract class AppLocalizations {
   /// #4689 the pricing page at the desk
   ///
   /// In en, this message translates to:
+  /// **'{fee} · overage {overage}'**
+  String billingBandSummary(String fee, String overage);
+
+  /// #4689 the pricing page at the desk
+  ///
+  /// In en, this message translates to:
   /// **'Band {range}'**
   String billingBandTitle(String range);
 
@@ -8589,7 +8595,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'A whole number from {min} to {max}.'**
-  String billingBandToRange(int min, int max);
+  String billingBandToRange(String min, String max);
 
   /// #4689 the pricing page at the desk
   ///

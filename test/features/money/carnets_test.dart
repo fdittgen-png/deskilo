@@ -32,6 +32,13 @@ Future<void> _pumpBilling(WidgetTester tester, FakeCreditRepository credits,
   await tester.pumpAndSettle();
 }
 
+/// #4689 -- fixed frames for a task to open or close (a span of fake time, not a settle).
+Future<void> _frames(WidgetTester tester) async {
+  for (var k = 0; k < 6; k++) {
+    await tester.pump(const Duration(milliseconds: 200));
+  }
+}
+
 void main() {
   testWidgets('Billing offers no carnets while the feature is off',
       (tester) async {
@@ -46,7 +53,7 @@ void main() {
     // #4689 -- a carnet is added in a task beside the carnets' table
     await tester.ensureVisible(find.byKey(const ValueKey('carnet-new')));
     await tester.tap(find.byKey(const ValueKey('carnet-new')));
-    await tester.pumpAndSettle();
+    await _frames(tester);
     await tester.enterText(find.byKey(const ValueKey('carnet-name')), 'Carnet 10');
     await tester.enterText(find.byKey(const ValueKey('carnet-half-days')), '10');
     await tester.enterText(find.byKey(const ValueKey('carnet-price')), '50');
@@ -92,12 +99,12 @@ void main() {
     await _pumpBilling(tester, credits, carnetsOn: true);
     await tester.ensureVisible(find.byKey(const ValueKey('carnet-new')));
     await tester.tap(find.byKey(const ValueKey('carnet-new')));
-    await tester.pumpAndSettle();
+    await _frames(tester);
     await tester.enterText(find.byKey(const ValueKey('carnet-name')), 'Carnet 10');
     await tester.enterText(find.byKey(const ValueKey('carnet-half-days')), '900');
     await tester.enterText(find.byKey(const ValueKey('carnet-price')), 'abc');
     await tester.tap(find.byKey(const ValueKey('carnet-add')));
-    await tester.pumpAndSettle();
+    await _frames(tester);
     expect(find.text('From 1 to 500 half-days.'), findsOneWidget);
     expect(find.text('A number, please.'), findsOneWidget);
     expect(credits.products, isEmpty);

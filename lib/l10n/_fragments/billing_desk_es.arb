@@ -17,5 +17,6 @@
   "billingVatColumn": "IVA",
   "billingOnColumn": "A la venta",
   "carnetValidMonths": "{months, plural, one{válido {months} mes} other{válido {months} meses}}",
-  "carnetValidityColumn": "Validez"
+  "carnetValidityColumn": "Validez",
+  "billingBandSummary": "{fee} · exceso {overage}"
 }

@@ -3114,6 +3114,7 @@
   "billingBandFrom": "ab {from}",
   "billingBandOverage": "Mehrverbrauch",
   "billingBandRange": "{from} bis {to}",
+  "billingBandSummary": "{fee} · Mehrverbrauch {overage}",
   "billingBandTitle": "Stufe {range}",
   "billingBandTo": "Bis %",
   "billingBandToRange": "Eine ganze Zahl von {min} bis {max}.",

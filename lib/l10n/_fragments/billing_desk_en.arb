@@ -20,10 +20,10 @@
     "description": "#4689 the pricing page at the desk",
     "placeholders": {
       "min": {
-        "type": "int"
+        "type": "String"
       },
       "max": {
-        "type": "int"
+        "type": "String"
       }
     }
   },
@@ -105,5 +105,17 @@
   "carnetValidityColumn": "Valid for",
   "@carnetValidityColumn": {
     "description": "#4689 the pricing page at the desk"
+  },
+  "billingBandSummary": "{fee} · overage {overage}",
+  "@billingBandSummary": {
+    "description": "#4689 the pricing page at the desk",
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      },
+      "overage": {
+        "type": "String"
+      }
+    }
   }
 }

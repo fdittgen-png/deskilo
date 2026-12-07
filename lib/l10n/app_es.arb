@@ -3114,6 +3114,7 @@
   "billingBandFrom": "desde {from}",
   "billingBandOverage": "Exceso",
   "billingBandRange": "de {from} a {to}",
+  "billingBandSummary": "{fee} · exceso {overage}",
   "billingBandTitle": "Tramo {range}",
   "billingBandTo": "Hasta %",
   "billingBandToRange": "Un número entero de {min} a {max}.",

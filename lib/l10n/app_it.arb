@@ -3114,6 +3114,7 @@
   "billingBandFrom": "da {from}",
   "billingBandOverage": "Eccedenza",
   "billingBandRange": "da {from} a {to}",
+  "billingBandSummary": "{fee} · eccedenza {overage}",
   "billingBandTitle": "Fascia {range}",
   "billingBandTo": "Fino a %",
   "billingBandToRange": "Un numero intero da {min} a {max}.",
@@ -3177,7 +3178,7 @@
   "billingLevelListed": "Questo livello è già nell’elenco.",
   "billingLevelNotOffered": "Non offerto",
   "billingLevelOffered": "Offerto",
-  "billingLevelOwn": "Vostro",
+  "billingLevelOwn": "Proprio",
   "billingLevelRange": "Una percentuale da 1 a 100.",
   "@billingLevelRange": {
     "description": "Pricing page, under the new subscription level field: the value typed is not a percentage the page accepts."
