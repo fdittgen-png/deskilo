@@ -56,7 +56,13 @@ class _ChartOfAccountsScreenState extends ConsumerState<ChartOfAccountsScreen> {
     final sites = ref.watch(sitesProvider);
     final chart = ref.watch(bookChartProvider);
     final all = sites.value ?? const []; // empty-ok: no site read names no picker; the body says the failure
-    final site = all.where((s) => s.id == (_siteId ?? widget.siteId)).firstOrNull ?? all.firstOrNull;
+    // the site asked for; else one whose chart exists, the default site, the first
+    final booked = {for (final a in chart.value?.accounts ?? const <BookAccount>[]) a.issuerSiteId}; // empty-ok: no chart read yet prefers none
+    final site =
+        all.where((s) => s.id == (_siteId ?? widget.siteId)).firstOrNull ??
+        all.where((s) => booked.contains(s.id)).firstOrNull ??
+        all.where((s) => s.isDefault).firstOrNull ??
+        all.firstOrNull;
     return DefaultTabController(
       length: 2,
       child: Scaffold(
