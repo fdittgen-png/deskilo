@@ -36311,6 +36311,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sessionPlannerRemoveChange => 'Retirer cette modification';
 
   @override
+  String get sessionPlannerRoomBooked => 'Salle réservée';
+
+  @override
   String sessionPlannerSessionTitle(String service, String date) {
     return '$service le $date';
   }

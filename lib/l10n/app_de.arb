@@ -21467,6 +21467,7 @@
   "sessionPlannerPublishLost": "Es kam keine Antwort. Veröffentlichen Sie erneut: Nichts wird doppelt angewendet.",
   "sessionPlannerPublished": "{count, plural, one{{count} Änderung veröffentlicht} other{{count} Änderungen veröffentlicht}}",
   "sessionPlannerRemoveChange": "Diese Änderung entfernen",
+  "sessionPlannerRoomBooked": "Raum gebucht",
   "sessionPlannerSessionTitle": "{service} am {date}",
   "sessionPlannerTitle": "Wochenplanung",
   "sessionPractitionerAdd": "Fachkraft hinzufügen",

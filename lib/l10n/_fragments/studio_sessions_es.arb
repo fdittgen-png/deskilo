@@ -358,6 +358,7 @@
   },
   "sessionPlannerTitle": "Planificador semanal",
   "sessionPlannerOnline": "En línea",
+  "sessionPlannerRoomBooked": "Sala reservada",
   "sessionPlannerEmpty": "Aún no hay salas ni profesionales para planificar.",
   "sessionPlannerCancelled": "Cancelada",
   "calendarBoardPlaces": "Plazas",
