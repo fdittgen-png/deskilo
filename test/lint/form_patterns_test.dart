@@ -27,6 +27,7 @@ import 'lint_sources.dart';
 
 /// Ceilings measured 2026-10-07, then lowered by the expense sheet's move to
 /// the kit and the e-mail autofill fixes. Lower them as forms move.
+const int _rawDropdownCeiling = 143; // #4704 the service VAT rate, the supply class and the two VAT regime fields are the kit's (147 -> 143)
 const int _rawFieldCeiling = 164; // #4662 the mention lines, the VAT rate row and the book chart's account are the kit's (169 -> 164); #4657 the legal identity address, identifiers, reason and VAT account are the kit's (176 -> 169); #4644 the payment instructions fields are the kit's (177 -> 176); #4660 a new rights request is the kit's form task (178 -> 177); #4659 the change by law is the kit's task with its rate and date fields (180 -> 178); #4501 the VAT exemption reason is picked (181 -> 180); #4492 the document library's add form is the kit's sheet (183 -> 181); #3650 the WhatsApp dialog and the invite sheet take the phone in the kit's phone field (186 -> 184); #3612 the money module's payment, schedule and member-payment amounts and dates use the kit's amount and date fields (189 -> 186); #3552 the services screen and the setup step share the kit's service sheet (191 -> 189); #3563 the book, bank, supplier, tax and onboarding country/currency fields use the lookup kit (193 -> 191); #3072 the fee-band rows use the kit too (196 -> 193); the billing and carnet editors use the kit; the book's software is a list; #2383 the legacy new-conversation sheet left lib/.
 const int _literalGapCeiling = 24; // #4421 the spacing gaps read AppSpacing (240 -> 24); #3552 the service editor and its setup step use the kit's gaps (242 -> 240); #2557 C4 the finances card uses padding; #2575 the room offer line uses the token; #2286 and #2291 use spacing tokens; #2383 the legacy conversation list left lib/; #3599 the finances summary uses the token; #3587 the open-invoice card left lib/; #3587 the old month list left lib/.
 const int _fallbackCeiling =
@@ -41,6 +42,9 @@ bool _isPresentation(String path) =>
     path.contains('/presentation/') || path.startsWith('lib/app/');
 
 final _rawField = RegExp(r'\b(TextField|TextFormField)\(');
+
+/// #4704 -- a raw platform dropdown: a form picks through the kit's AppDropdownField.
+final _rawDropdown = RegExp(r'\b(DropdownButtonFormField|DropdownButton)\s*(<[^(]*>)?\(');
 final _literalGap = RegExp(r'SizedBox\(\s*height:\s*\d');
 
 /// One `l10n?.key ?? '…'` (or `l10n?.key(arg) ?? '…'`), wherever the
@@ -112,6 +116,14 @@ void main() {
       'Raw TextField/TextFormField',
       _count(outsideKit, _rawField),
       _rawFieldCeiling,
+    );
+  });
+
+  test('#4704 raw dropdowns outside the form kit only ever decrease', () {
+    _ratchet(
+      'Raw DropdownButton/DropdownButtonFormField',
+      _count(outsideKit, _rawDropdown),
+      _rawDropdownCeiling,
     );
   });
 

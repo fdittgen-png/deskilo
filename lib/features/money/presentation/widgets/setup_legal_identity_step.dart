@@ -21,6 +21,7 @@ import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/inline_banner.dart';
 import '../../../../core/ui/lock_confirm.dart';
@@ -213,27 +214,17 @@ class _SetupLegalIdentityStepState
               builder: (context, regime, _) => Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  DropdownButtonFormField<VatRegime>(
+                  // #4704 -- the kit's dropdown
+                  AppDropdownField<VatRegime>(
                     key: const ValueKey('setup-legal-regime'),
-                    isExpanded: true,
-                    initialValue: regime,
+                    label: l10n.legalIdentityRegime,
+                    helper: l10n.legalIdentityRegimeHint,
+                    value: regime,
                     items: [
-                      for (final value in const [
-                        VatRegime.notSubject,
-                        VatRegime.exempt,
-                        VatRegime.vatRegistered,
-                      ])
-                        DropdownMenuItem(
-                          value: value,
-                          child: Text(_regimeLabel(l10n, value)),
-                        ),
+                      for (final value in const [VatRegime.notSubject, VatRegime.exempt, VatRegime.vatRegistered])
+                        (value, _regimeLabel(l10n, value)),
                     ],
                     onChanged: (value) => _regime.value = value ?? regime,
-                    decoration: InputDecoration(
-                      labelText: l10n.legalIdentityRegime,
-                      helperMaxLines: 3,
-                      helperText: l10n.legalIdentityRegimeHint,
-                    ),
                   ),
                   const FormGap(),
                   // Only the number the regime needs, as on the full screen.

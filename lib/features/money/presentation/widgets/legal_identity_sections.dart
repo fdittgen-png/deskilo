@@ -7,6 +7,7 @@ import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/field_pair.dart';
 import '../../domain/clause_rules.dart' show automaticClausesOf;
@@ -355,21 +356,18 @@ class LegalRegimeField extends StatelessWidget {
     return Row(
       children: [
         Expanded(
-          child: DropdownButtonFormField<VatRegime>(
+          // #4704 -- the kit's dropdown
+          child: AppDropdownField<VatRegime>(
             key: const ValueKey('legal-identity-regime'),
-            isExpanded: true, // #1869 C: overflowed a phone
-            initialValue: value,
+            label: l10n.legalIdentityRegime,
+            helper: l10n.legalIdentityRegimeHint,
+            value: value,
             items: [
-              DropdownMenuItem(value: VatRegime.notSubject, child: Text(l10n.legalIdentityRegimeNotSubject)),
-              DropdownMenuItem(value: VatRegime.exempt, child: Text(l10n.legalIdentityRegimeExempt)),
-              DropdownMenuItem(value: VatRegime.vatRegistered, child: Text(l10n.legalIdentityRegimeVatRegistered)),
+              (VatRegime.notSubject, l10n.legalIdentityRegimeNotSubject),
+              (VatRegime.exempt, l10n.legalIdentityRegimeExempt),
+              (VatRegime.vatRegistered, l10n.legalIdentityRegimeVatRegistered),
             ],
             onChanged: (picked) => onChanged(picked ?? value),
-            decoration: InputDecoration(
-              labelText: l10n.legalIdentityRegime,
-              helperMaxLines: 3,
-              helperText: l10n.legalIdentityRegimeHint,
-            ),
           ),
         ),
         HelpDot(l10n.helpTopicVat, anchor: HelpAnchor.moneyVatRegime),

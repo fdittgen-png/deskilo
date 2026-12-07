@@ -22,7 +22,20 @@ class AppDropdownField<T> extends StatelessWidget {
     this.hint,
     this.error,
     this.fieldKey,
+    this.helper,
+    this.details,
+    this.itemKey,
   });
+
+  /// #4704 -- a line under the field saying what the choice decides.
+  final String? helper;
+
+  /// #4704 -- a description of a choice, under its name in the open menu; the
+  /// chosen value shows its name alone.
+  final String? Function(T value)? details;
+
+  /// #4704 -- the key of a choice's menu item, for a test or a recording.
+  final Key? Function(T value)? itemKey;
 
   /// The key of the form's error this field shows ([FormErrorsScope]).
   final String? fieldKey;
@@ -41,15 +54,33 @@ class AppDropdownField<T> extends StatelessWidget {
     final scope = fieldKey == null ? null : FormErrorsScope.maybeOf(context);
     final shown = error ?? scope?.errors[fieldKey];
     final change = onChanged;
+    final describe = details;
     return DropdownButtonFormField<T>(
       isExpanded: true,
       initialValue: value,
       focusNode: fieldKey == null ? null : scope?.focusNodeFor?.call(fieldKey!),
-      decoration: InputDecoration(labelText: label, errorText: shown),
+      decoration: InputDecoration(labelText: label, errorText: shown, helperText: helper, helperMaxLines: 5),
       hint: hint == null ? null : Text(hint!),
+      selectedItemBuilder: describe == null
+          ? null
+          : (context) => [for (final (_, text) in items) Text(text, overflow: TextOverflow.ellipsis)],
       items: [
         for (final (v, text) in items)
-          DropdownMenuItem<T>(value: v, child: Text(text, overflow: TextOverflow.ellipsis)),
+          DropdownMenuItem<T>(
+            value: v,
+            child: switch (describe?.call(v)) {
+              final about? when about.isNotEmpty => Column(
+                key: itemKey?.call(v),
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(text),
+                  Text(about, style: Theme.of(context).textTheme.bodySmall),
+                ],
+              ),
+              _ => Text(text, key: itemKey?.call(v), overflow: TextOverflow.ellipsis),
+            },
+          ),
       ],
       onChanged: change == null
           ? null
