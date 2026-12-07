@@ -45,7 +45,7 @@ DemoPurchasing seedDemoPurchasing(
 }) {
   final suppliers = FakeSupplierRepository()
     ..suppliers.addAll(_suppliers)
-    ..partyMembers.addAll(demoSupplierPartyMembers);
+    ..partyMembers.addAll(_demoSupplierPartyMembers);
   final inbox = FakeEInvoiceInboxRepository();
   final today = DateTime(now.year, now.month, now.day);
   final purchases = FakePurchaseRepository.demo(actor: actor, today: today, workspaceId: workspaceId);
@@ -132,9 +132,9 @@ const _suppliers = [
     city: 'Pézenas',
     countryCode: 'FR',
   ),
-  // #4690 -- a member who also supplies the studio's mats: the same person, linked (demoSupplierPartyMembers).
+  // #4690 -- a member who also supplies the studio's mats: the same person, linked (_demoSupplierPartyMembers).
   Supplier(
-    id: demoMemberSupplierId,
+    id: _demoMemberSupplierId,
     number: '8',
     name: 'Bruno Kessler',
     contact: 'Bruno Kessler',
@@ -144,10 +144,10 @@ const _suppliers = [
 ];
 
 /// #4690 -- the supplier the Demo's member Bruno Kessler also is.
-const demoMemberSupplierId = 'demo-supplier-mats';
+const _demoMemberSupplierId = 'demo-supplier-mats';
 
 /// #4690 -- the Demo's suppliers that are members of the business, as one person: supplier id to member id.
-const demoSupplierPartyMembers = {demoMemberSupplierId: 'member-2'};
+const _demoSupplierPartyMembers = {_demoMemberSupplierId: 'member-2'};
 
 /// The supplier invoices that arrived by e-invoice: one waiting, one matched
 /// to an expense, one refused because it is not addressed to this space.

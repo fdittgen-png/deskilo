@@ -20,6 +20,7 @@ import '../../../../core/ui/kit/list_detail_scaffold.dart';
 import '../../../../core/ui/kit/page_back_button.dart';
 import '../../../../core/ui/kit/records_table.dart';
 import '../../domain/purchase.dart';
+import '../../domain/supplier_party_link.dart' show billingCustomersManagePermission;
 import '../../domain/supplier_standing.dart';
 import '../../providers/purchase_providers.dart';
 import '../../providers/supplier_providers.dart';
@@ -252,7 +253,7 @@ class SupplierRecord extends ConsumerWidget {
                   SupplierPartyMemberCard(
                     workspaceId: workspaceId,
                     supplier: supplier,
-                    mayManagePurchases: held.contains(purchaseManagePermission),
+                    mayLink: held.contains(purchaseManagePermission) && held.contains(billingCustomersManagePermission),
                   ),
                 Expanded(
                   child: SupplierPayablesView(

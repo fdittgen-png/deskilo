@@ -14,8 +14,8 @@ import '../../../../core/trace/refusal_text.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../workspace/providers/workspace_providers.dart' show mayManageBillingCustomersProvider, memberNamesProvider;
 import '../../domain/supplier_party_link.dart';
+import '../../providers/money_providers.dart' show memberLabelsProvider;
 import '../../providers/supplier_providers.dart';
 
 class SupplierPartyMemberCard extends ConsumerWidget {
@@ -23,21 +23,20 @@ class SupplierPartyMemberCard extends ConsumerWidget {
     super.key,
     required this.workspaceId,
     required this.supplier,
-    required this.mayManagePurchases,
+    required this.mayLink,
   });
 
   final String workspaceId;
   final Supplier supplier;
 
-  /// The reader manages purchases; with billing customers too, they link and unlink.
-  final bool mayManagePurchases;
+  /// The reader manages purchases and billing customers: they link and unlink.
+  final bool mayLink;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final mayLink = mayManagePurchases && ref.watch(mayManageBillingCustomersProvider);
     final links = ref.watch(supplierPartyMembersProvider(workspaceId)).value;
-    final names = ref.watch(memberNamesProvider).value ?? const <String, String>{};
+    final names = ref.watch(memberLabelsProvider);
     if (links == null) return const SizedBox.shrink();
     final link = links.where((l) => l.supplierId == supplier.id).firstOrNull;
     final unlink = link == null || !mayLink
@@ -45,7 +44,7 @@ class SupplierPartyMemberCard extends ConsumerWidget {
         : TextButton(
             key: const ValueKey('supplier-party-unlink'),
             onPressed: () => _act(context, ref, () => ref
-                .read(supplierRepositoryProvider)
+                .read(supplierCommandProvider)
                 .unlinkMember(supplier.id, link.personId)),
             child: Text(l10n.supplierPartyUnlink),
           );
@@ -107,7 +106,7 @@ class SupplierPartyMemberCard extends ConsumerWidget {
       ),
     );
     if (picked == null || !context.mounted) return;
-    await _act(context, ref, () => ref.read(supplierRepositoryProvider).linkToMember(supplier.id, picked));
+    await _act(context, ref, () => ref.read(supplierCommandProvider).linkToMember(supplier.id, picked));
   }
 
   Future<void> _act(BuildContext context, WidgetRef ref, Future<void> Function() act) async {

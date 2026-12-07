@@ -85,6 +85,8 @@ AS $function$
     when p_type = 'stock_low' then array['manageStock', 'managePurchases'] when p_type = 'einvoice_outcome_unknown' then array['issueInvoices'] when p_type = 'stock_count_overdue' then array['manageStock'] when p_type = 'billing_party_link_requested' then array['manageMembers'] when p_type = 'supplier_party_link' then array['managePurchases'] when p_type = 'member_roles_left' then array['manageMembers'] else array['manageConfiguration']
   end;
 $function$;
+revoke execute on function public.event_type_view_permissions(text) from public, anon;
+grant execute on function public.event_type_view_permissions(text) to authenticated;
 
 -- restates 1049
 CREATE OR REPLACE FUNCTION public.event_type_waits_for_decision(p_type text)
@@ -97,8 +99,11 @@ AS $function$
     when p_type in ('adjustment', 'badge_security_alert', 'credential_change', 'invoice_issued', 'invoice_payment_reversed', 'invoice_reminder', 'kiosk_device', 'payment_attempt_unreadable', 'payment_instructions_change', 'privacy_incident', 'settlement_review', 'stock_low', 'stock_count_overdue', 'einvoice_outcome_unknown', 'billing_party_link_requested', 'supplier_party_link', 'member_roles_left') then false
   end;
 $function$;
+revoke execute on function public.event_type_waits_for_decision(text) from public, anon;
+grant execute on function public.event_type_waits_for_decision(text) to authenticated;
 
 -- ── the link ────────────────────────────────────────────────────────────
+-- audience: all row readers (the suppliers' readers; the person table itself stays closed)
 alter table public.suppliers add column if not exists person_id uuid references public.directory_people (id) on delete set null;
 create index if not exists suppliers_person on public.suppliers (workspace_id, person_id) where person_id is not null;
 
@@ -286,8 +291,7 @@ create trigger members_roles_released after update of status on public.members
   for each row when (new.status = 'exited' and old.status is distinct from 'exited')
   execute function public.member_roles_released();
 
--- The anchored patches: a teacher's member link is cleared on leaving (the link command alone wrote it), and erasure
--- says it is one.
+-- The anchored patch: a teacher's member link is cleared on leaving (the link command alone wrote it).
 create or replace function pg_temp.anchor_replace(p_def text, p_old text, p_new text)
 returns text language plpgsql as $f$
 begin
@@ -306,16 +310,80 @@ begin
      and new.member_id is distinct from (case when tg_op = 'UPDATE' then old.member_id end) then$n$);
   if v_new is null then raise exception '1107: session_practitioners_consent_rule anchor not found' using errcode = 'P0001'; end if;
   execute v_new;
-  v_def := pg_get_functiondef('public.erase_my_membership(uuid)'::regprocedure);
-  v_new := pg_temp.anchor_replace(v_def,
-    $o$  perform set_config('deskilo.term_change_applying', 'on', true);
-  update public.members set status = 'exited', is_admin = false$o$,
-    $n$  perform set_config('deskilo.term_change_applying', 'on', true);
-  perform set_config('deskilo.member_erasure', 'on', true);
-  update public.members set status = 'exited', is_admin = false$n$);
-  if v_new is null then raise exception '1107: erase_my_membership anchor not found' using errcode = 'P0001'; end if;
-  execute v_new;
 end
 $patch$;
+
+-- Erasure says it is one, so the leaving rule clears the supplier link too; its refusals carry their codes (an owner
+-- hands the business over first, DKN01; a business that handles data requests itself, the privacy family's DKZ01, as
+-- the export's since 1080). The app reads the second by its words, which stay.
+-- restates 0323
+CREATE OR REPLACE FUNCTION public.erase_my_membership(p_workspace_id uuid)
+ RETURNS void
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare
+  v_me public.members;
+begin
+  v_me := public.my_active_member(p_workspace_id);
+  -- #3278: a workspace may turn direct access off; its controllers never are.
+  if not coalesce((public.setting_value(p_workspace_id, 'privacy.member_self_service') #>> '{}')::boolean, true)
+     and not public.rights_controller(p_workspace_id) then
+    raise exception 'privacy_self_service_off: file a rights request instead'
+      using errcode = 'DKZ01';
+  end if;
+  if v_me.is_owner then
+    raise exception 'an owner must hand the workspace over before leaving' using errcode = 'DKN01';
+  end if;
+  update public.reservations set status = 'cancelled'
+   where member_id = v_me.id and status in ('reserved', 'checked_in');
+  delete from public.member_notes where from_member_id = v_me.id;
+  -- #1912 — the answers this member gave to the workspace's own
+  -- questions. Every one is personal (`field_answer_is_personal`); only
+  -- a documented retention hold keeps one, stamped with its basis and
+  -- expiry. The junction first: its rows point at the values about to
+  -- go.
+  update public.workspace_field_values v
+     set held_until = now() + make_interval(days => h.retain_days),
+         hold_basis = h.basis
+    from public.workspace_field_retention_holds h
+   where h.definition_id = v.definition_id
+     and h.workspace_id = v.workspace_id
+     and v.member_id = v_me.id
+     and v.held_until is null;
+  delete from public.workspace_field_value_options vo
+   using public.workspace_field_values v
+   where vo.value_id = v.id and v.member_id = v_me.id
+     and public.field_answer_is_personal(v.member_id)
+     and v.held_until is null;
+  delete from public.workspace_field_values v
+   where v.member_id = v_me.id
+     and public.field_answer_is_personal(v.member_id)
+     and v.held_until is null;
+  -- #3858: nothing scheduled for an erased membership fires
+  update public.member_term_changes
+     set state = 'cancelled', reason = 'the membership was erased'
+   where member_id = v_me.id and state in ('pending', 'scheduled');
+  perform set_config('deskilo.term_change_applying', 'on', true);
+  perform set_config('deskilo.member_erasure', 'on', true);
+  update public.members set status = 'exited', is_admin = false
+   where id = v_me.id;
+  perform set_config('deskilo.term_change_applying', '', true);
+  if not exists (select 1 from public.members
+                  where user_id = v_me.user_id and status = 'active') then
+    update public.profiles
+       set display_name = '', whatsapp = '', whatsapp_typed = '', status_text = '', address = '',
+           vat_id = '', avatar_path = null,
+           courtesy = '', first_name = '', last_name = '', company = '',
+           street = '', postal_code = '', city = '', country_code = '', subdivision = '',
+           phone = '', email = '', legal_id = ''
+     where id = v_me.user_id;
+    delete from public.profile_birthdays where user_id = v_me.user_id;
+  end if;
+end;
+$function$;
+revoke execute on function public.erase_my_membership(uuid) from public, anon;
+grant execute on function public.erase_my_membership(uuid) to authenticated;
 
 select public.set_deskilo_schema_version(1107);

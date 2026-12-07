@@ -4,8 +4,10 @@
 // linked through a pick that puts the member of the supplier's name first; a link changed meanwhile is said in words.
 // Without the billing customers right nothing is offered. On the member's record, the supplier they also are.
 import 'package:deskilo/core/demo/data/supplier_repository.dart';
+import 'package:deskilo/features/money/domain/supplier_party_link.dart';
 import 'package:deskilo/features/money/presentation/widgets/supplier_party_member_card.dart';
 import 'package:deskilo/features/money/providers/supplier_providers.dart';
+import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart';
@@ -38,19 +40,14 @@ Future<FakeSupplierRepository> _pump(
             'm-bruno': 'Bruno Kessler',
           },
         ),
-        mayManageBillingCustomersProvider.overrideWithValue(billing),
-      ],
+              ],
       child: MaterialApp(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body:
               child ??
-              const SupplierPartyMemberCard(
-                workspaceId: 'ws-1',
-                supplier: _supplier,
-                mayManagePurchases: true,
-              ),
+              SupplierPartyMemberCard(workspaceId: 'ws-1', supplier: _supplier, mayLink: billing),
         ),
       ),
     ),
@@ -63,6 +60,10 @@ Future<FakeSupplierRepository> _pump(
 Finder _key(String k) => find.byKey(ValueKey(k));
 
 void main() {
+  test('the second right a link needs is the catalogue\'s', () {
+    expect(billingCustomersManagePermission, WorkspacePermission.manageBillingCustomers.wireName);
+  });
+
   testWidgets(
     'a linked supplier names the member it is, and is unlinked over the link seen',
     (tester) async {
@@ -112,7 +113,7 @@ void main() {
     expect(repo.partyMembers[_supplier.id], 'm-ada');
   });
 
-  testWidgets('without the billing customers right nothing is offered', (
+  testWidgets('without both rights nothing is offered', (
     tester,
   ) async {
     await _pump(tester, billing: false);

@@ -29,6 +29,14 @@ import 'lint_sources.dart';
 /// `function` re-created after being patched, each verified by hand.
 /// Recorded as `function@recreating-migration`.
 const _reviewed = {
+  // #3855/#4690 1107 restates event_type_view_permissions and event_type_waits_for_decision from the LIVE dev bodies
+  // (pg_get_functiondef at schema 1105, the snapshots): carried verbatim with every earlier type, adding
+  // supplier_party_link (managePurchases) and member_roles_left (manageMembers), neither waiting for a decision; and
+  // erase_my_membership, carried verbatim with every earlier patch, adding the erasure flag the leaving rule reads.
+  // Probed on dev with pgTAP 709, 653, 455, 350, 113, 414, 282 and the schema-wide set, rolled back.
+  'event_type_view_permissions@1107',
+  'event_type_waits_for_decision@1107',
+  'erase_my_membership@1107',
   // #4648/1106 restates tax_reference_valid from the LIVE dev body (pg_get_functiondef at schema 1102, the snapshot):
   // every earlier patch is carried (0605's last whole text and the country branch of 0634); it adds the country's
   // wallets and names the two exceptions its checks catch (a date that does not parse, a pattern that does not
@@ -424,7 +432,6 @@ const _overPatchCeiling = <String, int>{
   'create_workspace_twin': 3,
   'delete_plan_object': 3,
   'deployable_entities': 7,
-  'erase_my_membership': 4,
   'export_my_personal_data_v1': 3,
   'export_workspace_configuration': 15,
   'import_floor_plan_v3': 3,

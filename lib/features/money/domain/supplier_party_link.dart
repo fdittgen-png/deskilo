@@ -3,6 +3,10 @@
 // #3855 -- why linking a supplier to a member as the same person was refused, by the server's code.
 import '../../../core/codes/dk_code.dart';
 
+/// The right that, with purchases (`purchaseManagePermission`), links a supplier to a member: the billing customers'.
+/// Pinned to `WorkspacePermission.manageBillingCustomers.wireName` by test, as purchases' is.
+const billingCustomersManagePermission = 'manageBillingCustomers';
+
 /// What stood in the way of a supplier link.
 enum SupplierPartyLinkProblem {
   /// Linking needs purchases and billing customers both, in the app (DKN01).

@@ -102,7 +102,7 @@ reset role;
 -- #3632 (1080): the export's refusal carries the privacy family's code; the erasure keeps 42501 until it is restated
 select ok(pg_temp.export_as('c2') like 'DKZ01 privacy_self_service_off:%',
   'off: a member''s export is refused by the server');
-select ok(pg_temp.erase_as('c2') like '42501 privacy_self_service_off:%',
+select ok(pg_temp.erase_as('c2') like 'DKZ01 privacy_self_service_off:%',
   'off: a member''s erasure is refused by the server');
 select is(pg_temp.export_as('c1'), '', 'off: the owner still exports');
 select is(pg_temp.export_as('c4'), '', 'off: an admin (viewPersonalData) still exports');

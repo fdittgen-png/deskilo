@@ -6,8 +6,8 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// One role's line on a member's record: nothing when the member does not hold it, or the reader may not see it.
-typedef MemberRoleTile = Widget Function(String workspaceId, String memberId);
-
-/// The role lines, in the order they are drawn; none until the app gives them.
-final memberRoleTilesProvider = Provider<List<MemberRoleTile>>((ref) => const []);
+/// The role lines, in the order they are drawn, each given the business and the member: nothing when the member does
+/// not hold the role, or the reader may not see it. None until the app gives them.
+final memberRoleTilesProvider = Provider<List<Widget Function(String workspaceId, String memberId)>>(
+  (ref) => const [],
+);
