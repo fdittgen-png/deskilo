@@ -155,11 +155,12 @@ class FeatureTile extends ConsumerWidget {
         // text: the description is the half that earns its room.
         visualDensity: VisualDensity.compact,
         isThreeLine: notes.isNotEmpty,
-        title: Row(
+        // #4608 -- a Wrap, not a Row: a long name in another language at large text puts the help dot and the tier
+        // on the next line instead of past the edge
+        title: Wrap(
+          crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            Flexible(
-              child: Text(name),
-            ),
+            Text(name),
             // #4350 — a feature whose pages an owner must be able to find carries the guide section
             // that says what switching it on adds.
             if (featureHelpAnchors[entry.feature] case final anchor?) HelpDot(name, anchor: anchor),

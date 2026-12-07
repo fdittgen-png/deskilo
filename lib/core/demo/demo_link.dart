@@ -50,6 +50,10 @@ const demoLinkRoutes = {
   '/settings/payment-terms',
   '/settings/assistant-setup',
   '/stock', // #4161 — the stock records
+  // #4051 -- where the task walks start (docs/testing/task-walks.md): the invoices, and the accounting page the bank
+  // statements open from.
+  '/invoices',
+  '/money/accounting',
   // #3641 — the screens the session steps open.
   '/sessions/practitioners',
   '/sessions/rooms',
