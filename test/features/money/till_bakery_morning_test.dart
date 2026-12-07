@@ -5,7 +5,8 @@
 // 0.350 kg of beans typed on the layout's keypad before the beans key; the third two syrups whose quantity is worked out
 // on the calculator and pushed onto the line. Each is paid in cash and followed by the next; three receipts are made,
 // with the quantities sold. The layout's own Take cash and Take card keys are then the only ones: the basket beside it
-// leaves its buttons out, at the desk and on the phone; a till without a layout keeps the basket's.
+// leaves its buttons out, at the desk and on the phone, and its total where the layout shows one (#4693); a till without
+// a layout keeps the basket's.
 import 'package:deskilo/app/routes/till_route.dart';
 import 'package:deskilo/core/demo/data/demo_stock_config_commands.dart';
 import 'package:deskilo/core/demo/data/demo_stock_ledger.dart';
@@ -85,6 +86,12 @@ void main() {
       expect(find.text(_en.counterSalePayCard), findsNothing);
       expect(find.byKey(const ValueKey('till-pay')), findsNothing);
       expect(find.byKey(const ValueKey('till-pay-card')), findsNothing);
+
+      // #4693 -- the total shows once, in the layout's cell; the lines stay the side basket's to change
+      await _tap(tester, _item('Oat milk'));
+      expect(find.byKey(const ValueKey('till-layout-total')), findsOneWidget);
+      expect(find.byKey(const ValueKey('till-total')), findsNothing);
+      expect(find.descendant(of: find.byKey(const ValueKey('till-basket')), matching: find.text('Oat milk')), findsOneWidget);
     });
   }
 
@@ -94,6 +101,8 @@ void main() {
     expect(find.byKey(const ValueKey('till-pay')), findsOneWidget);
     expect(find.byKey(const ValueKey('till-pay-card')), findsOneWidget);
     expect(find.text(_en.tillPayCash), findsOneWidget);
+    await _tap(tester, find.descendant(of: find.byKey(const ValueKey('till-keys')), matching: find.text('Oat milk')));
+    expect(find.byKey(const ValueKey('till-total')), findsOneWidget);
   });
 
   testWidgets('the Saturday morning on the Bakery counter: item keys, the keypad and the calculator, three customers paid in cash', (tester) async {

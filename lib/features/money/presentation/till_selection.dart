@@ -7,7 +7,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../domain/counter_till.dart';
-import '../domain/till_layout.dart' show TillFunction;
+import '../domain/till_layout.dart' show TillFunction, TillWidgetKind;
 
 class TillSelection extends ChangeNotifier {
   int? _index;
@@ -42,10 +42,11 @@ final tillSelectionProvider = Provider<TillSelection>((ref) {
   return selection;
 });
 
-/// The function keys the till's shown layout offers on every page at this window's size. The basket leaves out its own
-/// Take cash or Take card where the layout already has that key, so a sale is never paid from two buttons for one act.
-final tillLaidKeysProvider = Provider<ValueNotifier<Set<TillFunction>>>((ref) {
-  final keys = ValueNotifier<Set<TillFunction>>(const {});
-  ref.onDispose(keys.dispose);
-  return keys;
+/// What the till's shown layout holds on every page at this window's size: its function keys ([TillFunction]) and its
+/// tools ([TillWidgetKind]). The basket beside it leaves out what the layout already shows: its Take cash or Take card
+/// where the layout has that key (#4692), its total where the layout has a total cell (#4693). Empty for the generated keys.
+final tillLaidOutProvider = Provider<ValueNotifier<Set<Enum>>>((ref) {
+  final laid = ValueNotifier<Set<Enum>>(const {});
+  ref.onDispose(laid.dispose);
+  return laid;
 });
