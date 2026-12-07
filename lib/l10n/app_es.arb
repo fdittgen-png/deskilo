@@ -21483,6 +21483,7 @@
   "sessionPlannerPublishLost": "No llegó ninguna respuesta. Publique de nuevo: nada se aplica dos veces.",
   "sessionPlannerPublished": "{count, plural, one{{count} cambio publicado} other{{count} cambios publicados}}",
   "sessionPlannerRemoveChange": "Quitar este cambio",
+  "sessionPlannerRoomBooked": "Sala reservada",
   "sessionPlannerSessionTitle": "{service} el {date}",
   "sessionPlannerTitle": "Planificador semanal",
   "sessionPractitionerAdd": "Añadir un profesional",
@@ -21546,7 +21547,7 @@
   "@sessionRoomPlaceNone": {
     "description": "#4690 the room sheet: the choice for a room that is no place of the floor plan"
   },
-  "sessionRoomPlaceNotice": "Las clases de esta sala y las reservas de este espacio, o de un espacio por encima o por debajo, nunca se solapan.",
+  "sessionRoomPlaceNotice": "Una sala de clases es una oficina, una mesa o una planta entera, nunca un solo puesto. Sus clases y las reservas de ese espacio, o de un espacio por encima o dentro, nunca se solapan.",
   "@sessionRoomPlaceNotice": {
     "description": "#4690 the room sheet, under a chosen place: the shared-room guard in words"
   },

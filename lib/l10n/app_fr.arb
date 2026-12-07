@@ -21483,6 +21483,7 @@
   "sessionPlannerPublishLost": "Aucune réponse n'est revenue. Publiez à nouveau : rien n'est appliqué deux fois.",
   "sessionPlannerPublished": "{count, plural, one{{count} modification publiée} other{{count} modifications publiées}}",
   "sessionPlannerRemoveChange": "Retirer cette modification",
+  "sessionPlannerRoomBooked": "Salle réservée",
   "sessionPlannerSessionTitle": "{service} le {date}",
   "sessionPlannerTitle": "Planning de la semaine",
   "sessionPractitionerAdd": "Ajouter un intervenant",
@@ -21546,7 +21547,7 @@
   "@sessionRoomPlaceNone": {
     "description": "#4690 the room sheet: the choice for a room that is no place of the floor plan"
   },
-  "sessionRoomPlaceNotice": "Les cours de cette salle et les réservations de cet espace, ou d'un espace au-dessus ou en dessous, ne se chevauchent jamais.",
+  "sessionRoomPlaceNotice": "Une salle de cours est un bureau, une table ou un étage entier, jamais un seul poste. Ses cours et les réservations de cet espace, ou d'un espace au-dessus ou à l'intérieur, ne se chevauchent jamais.",
   "@sessionRoomPlaceNotice": {
     "description": "#4690 the room sheet, under a chosen place: the shared-room guard in words"
   },

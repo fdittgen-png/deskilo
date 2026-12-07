@@ -57297,6 +57297,12 @@ abstract class AppLocalizations {
   /// **'Remove this change'**
   String get sessionPlannerRemoveChange;
 
+  /// #4690: in the class planner, a span in which the room's place is booked on the floor plan (coworking, rental); who booked is not shown
+  ///
+  /// In en, this message translates to:
+  /// **'Room booked'**
+  String get sessionPlannerRoomBooked;
+
   /// #3636 the week planner at the desk: its draft and its publication
   ///
   /// In en, this message translates to:
@@ -57639,10 +57645,10 @@ abstract class AppLocalizations {
   /// **'Not a place of the plan'**
   String get sessionRoomPlaceNone;
 
-  /// #4690 the room sheet, under a chosen place: the shared-room guard in words
+  /// #4690 the room sheet, under a chosen place: what a class room may be (office, table, level; never a seat, owner 7 Dec) and the shared-room guard in words
   ///
   /// In en, this message translates to:
-  /// **'Classes in this room and bookings of this place, or of a place above or below it, never overlap.'**
+  /// **'A class room is a whole office, table or level, never a single seat. Its classes and the bookings of that place, or of a place above or in it, never overlap.'**
   String get sessionRoomPlaceNotice;
 
   /// #3630 the rooms and practitioners editors: sessionRoomsEmpty

@@ -46902,6 +46902,10 @@
   "@sessionPlannerRemoveChange": {
     "description": "#3636 the week planner at the desk: its draft and its publication"
   },
+  "sessionPlannerRoomBooked": "Room booked",
+  "@sessionPlannerRoomBooked": {
+    "description": "#4690: in the class planner, a span in which the room's place is booked on the floor plan (coworking, rental); who booked is not shown"
+  },
   "sessionPlannerSessionTitle": "{service} on {date}",
   "@sessionPlannerSessionTitle": {
     "description": "#3636 the week planner at the desk: its draft and its publication",
@@ -47194,9 +47198,9 @@
   "@sessionRoomPlaceNone": {
     "description": "#4690 the room sheet: the choice for a room that is no place of the floor plan"
   },
-  "sessionRoomPlaceNotice": "Classes in this room and bookings of this place, or of a place above or below it, never overlap.",
+  "sessionRoomPlaceNotice": "A class room is a whole office, table or level, never a single seat. Its classes and the bookings of that place, or of a place above or in it, never overlap.",
   "@sessionRoomPlaceNotice": {
-    "description": "#4690 the room sheet, under a chosen place: the shared-room guard in words"
+    "description": "#4690 the room sheet, under a chosen place: what a class room may be (office, table, level; never a seat, owner 7 Dec) and the shared-room guard in words"
   },
   "sessionRoomsEmpty": "No room yet.",
   "@sessionRoomsEmpty": {
