@@ -2598,6 +2598,7 @@ const Set<String> uiKeys = {
   'legal-identity-reason',
   'legal-identity-recovery',
   'legal-identity-regime',
+  'legal-identity-regime-field',
   'legal-identity-registration',
   'legal-identity-reverse-charge',
   'legal-identity-save',
