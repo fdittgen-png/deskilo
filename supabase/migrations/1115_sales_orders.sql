@@ -19,10 +19,10 @@
 --   customer_orders_v1, customer_order_v1   issueInvoices or viewFinances, as the quotes.
 -- An order writes no receivable, payment, posting or stock movement: the goods leave at their delivery (SO4), the
 -- receivable is born at the invoice (SO3), through the commands that exist.
--- Refusals: DKQ11 by an assistant; DKQ12 the feature off; DKQ13 an unknown order or revision; DKQ14 the draft changed
--- since it was read; DKQ15 not in this state (confirm a cancelled order, cancel an invoiced one, edit without a draft,
--- a customer changed); DKQ16 a confirmed revision or a confirmed order is never edited or deleted; DKQ06 what is
--- missing (the quote's cleaner: `line_<n>_<field>`, `requested_on`); DKN01 a reader without the rights.
+-- Refusals, the codes of the quotes (the app reads them already): DKQ07 by an assistant; DKQ10 the feature off; DKQ01 an unknown order or revision; DKQ02 the draft changed
+-- since it was read; DKQ03 not in this state (confirm a cancelled order, cancel an invoiced one, edit without a draft,
+-- a customer changed); DKQ05 a confirmed revision or a confirmed order is never edited or deleted; DKQ06 what is
+-- missing (the quote's cleaner: `line_<n>_<field>`, `requested_on`); DKN01 a caller without the rights.
 
 -- ── 1. the feature (salesOrders, under the billing customers, off by default) ──
 -- BEGIN FEATURE REGISTRY ROWS (dart run tool/build_feature_registry_sql.dart)
@@ -130,20 +130,20 @@ begin
   if tg_table_name = 'customer_order_revisions' then
     if tg_op = 'DELETE' then
       if old.status = 'confirmed' then
-        raise exception 'a confirmed revision is never deleted' using errcode = 'DKQ16';
+        raise exception 'a confirmed revision is never deleted' using errcode = 'DKQ05';
       end if;
       return old;
     end if;
     if old.status = 'confirmed' and (
          (to_jsonb(new) - 'superseded_at' - public.system_column_names())
          is distinct from (to_jsonb(old) - 'superseded_at' - public.system_column_names())) then
-      raise exception 'a confirmed revision cannot be edited: amend the order' using errcode = 'DKQ16';
+      raise exception 'a confirmed revision cannot be edited: amend the order' using errcode = 'DKQ05';
     end if;
     return new;
   end if;
   if old.status <> 'draft' or exists (
        select 1 from public.customer_order_revisions r where r.order_id = old.id and r.status = 'confirmed') then
-    raise exception 'an order that was confirmed is never deleted' using errcode = 'DKQ16';
+    raise exception 'an order that was confirmed is never deleted' using errcode = 'DKQ05';
   end if;
   return old;
 end
@@ -159,12 +159,12 @@ create trigger customer_orders_frozen before delete on public.customer_orders
 create or replace function public.customer_order_actor(p_workspace uuid) returns public.members
 language plpgsql stable security definer set search_path = public as $fn$
 begin
-  if auth.uid() is null then raise exception 'not authenticated' using errcode = '28000'; end if;
+  if auth.uid() is null then raise exception 'only the issuer of the business writes an order' using errcode = 'DKN01'; end if;
   if public.mcp_is_delegated() then
-    raise exception 'orders are written in the app, not by an assistant' using errcode = 'DKQ11';
+    raise exception 'orders are written in the app, not by an assistant' using errcode = 'DKQ07';
   end if;
   if public.feature_effective(p_workspace, 'salesOrders') is not true then
-    raise exception 'sales orders are not switched on in this business' using errcode = 'DKQ12';
+    raise exception 'sales orders are not switched on in this business' using errcode = 'DKQ10';
   end if;
   return public.issuing_member(p_workspace);
 end
@@ -231,17 +231,17 @@ begin
   else
     select * into v_o from public.customer_orders
      where id = p_order_id and workspace_id = p_workspace_id for update;
-    if v_o.id is null then raise exception 'unknown order' using errcode = 'DKQ13'; end if;
+    if v_o.id is null then raise exception 'unknown order' using errcode = 'DKQ01'; end if;
     if v_o.subject_member_id is distinct from p_subject then
-      raise exception 'an order keeps its customer' using errcode = 'DKQ15';
+      raise exception 'an order keeps its customer' using errcode = 'DKQ03';
     end if;
     select * into v_rev from public.customer_order_revisions r
      where r.order_id = v_o.id and r.status = 'draft' order by r.revision desc limit 1 for update;
     if v_rev.id is null then
-      raise exception 'no draft revision: amend the order first' using errcode = 'DKQ15';
+      raise exception 'no draft revision: amend the order first' using errcode = 'DKQ03';
     end if;
     if v_rev.draft_version is distinct from p_expected_version then
-      raise exception 'the draft changed since it was read' using errcode = 'DKQ14';
+      raise exception 'the draft changed since it was read' using errcode = 'DKQ02';
     end if;
     v_chk := public.catalogue_service_lines_missing(p_workspace_id, v_lines, v_rev.lines);
     if cardinality(v_chk) > 0 then
@@ -277,19 +277,19 @@ begin
   v_actor := public.customer_order_actor(p_workspace_id);
   select * into v_o from public.customer_orders
    where id = p_order_id and workspace_id = p_workspace_id for update;
-  if v_o.id is null then raise exception 'unknown order' using errcode = 'DKQ13'; end if;
+  if v_o.id is null then raise exception 'unknown order' using errcode = 'DKQ01'; end if;
   select * into v_rev from public.customer_order_revisions r
    where r.order_id = v_o.id and r.revision = p_revision for update;
-  if v_rev.id is null then raise exception 'unknown revision' using errcode = 'DKQ13'; end if;
+  if v_rev.id is null then raise exception 'unknown revision' using errcode = 'DKQ01'; end if;
   if v_rev.status = 'confirmed' then
     return jsonb_build_object('order_id', v_o.id, 'reference', v_o.reference,
                               'revision', v_rev.revision, 'replayed', true);
   end if;
   if v_o.status not in ('draft', 'confirmed') then
-    raise exception 'this order can no longer be confirmed' using errcode = 'DKQ15';
+    raise exception 'this order can no longer be confirmed' using errcode = 'DKQ03';
   end if;
   if v_rev.draft_version is distinct from p_expected_version then
-    raise exception 'the draft changed since it was read' using errcode = 'DKQ14';
+    raise exception 'the draft changed since it was read' using errcode = 'DKQ02';
   end if;
   v_dry := public.customer_quote_dry_run(p_workspace_id, v_actor, v_o.subject_member_id,
                                          v_rev.lines, v_rev.ordered_on);
@@ -338,12 +338,12 @@ begin
   perform public.customer_order_actor(p_workspace_id);
   select * into v_o from public.customer_orders
    where id = p_order_id and workspace_id = p_workspace_id for update;
-  if v_o.id is null then raise exception 'unknown order' using errcode = 'DKQ13'; end if;
+  if v_o.id is null then raise exception 'unknown order' using errcode = 'DKQ01'; end if;
   if v_o.status <> 'confirmed' then
-    raise exception 'only a confirmed order is amended' using errcode = 'DKQ15';
+    raise exception 'only a confirmed order is amended' using errcode = 'DKQ03';
   end if;
   if exists (select 1 from public.customer_order_revisions r where r.order_id = v_o.id and r.status = 'draft') then
-    raise exception 'an amendment is already open' using errcode = 'DKQ15';
+    raise exception 'an amendment is already open' using errcode = 'DKQ03';
   end if;
   select * into v_last from public.customer_order_revisions r
    where r.order_id = v_o.id order by r.revision desc limit 1;
@@ -367,9 +367,9 @@ begin
   perform public.customer_order_actor(p_workspace_id);
   select * into v_o from public.customer_orders
    where id = p_order_id and workspace_id = p_workspace_id for update;
-  if v_o.id is null then raise exception 'unknown order' using errcode = 'DKQ13'; end if;
+  if v_o.id is null then raise exception 'unknown order' using errcode = 'DKQ01'; end if;
   if v_o.status <> 'confirmed' then
-    raise exception 'only a confirmed order that was not invoiced is cancelled' using errcode = 'DKQ15';
+    raise exception 'only a confirmed order that was not invoiced is cancelled' using errcode = 'DKQ03';
   end if;
   if char_length(coalesce(btrim(p_reason), '')) > 500 then
     raise exception 'the reason is too long' using errcode = 'DKQ06', detail = 'reason';
@@ -394,10 +394,10 @@ begin
   perform public.customer_order_actor(p_workspace_id);
   select * into v_o from public.customer_orders
    where id = p_order_id and workspace_id = p_workspace_id for update;
-  if v_o.id is null then raise exception 'unknown order' using errcode = 'DKQ13'; end if;
+  if v_o.id is null then raise exception 'unknown order' using errcode = 'DKQ01'; end if;
   select * into v_rev from public.customer_order_revisions r
    where r.order_id = v_o.id and r.status = 'draft' order by r.revision desc limit 1;
-  if v_rev.id is null then raise exception 'there is no draft to discard' using errcode = 'DKQ15'; end if;
+  if v_rev.id is null then raise exception 'there is no draft to discard' using errcode = 'DKQ03'; end if;
   delete from public.customer_order_revisions where id = v_rev.id;
   if v_o.status = 'draft' then delete from public.customer_orders where id = v_o.id; end if;
   return jsonb_build_object('order_id', v_o.id, 'discarded', true);
@@ -428,7 +428,7 @@ begin
     raise exception 'reading orders needs the right to issue or read finances' using errcode = 'DKN01';
   end if;
   select * into v_o from public.customer_orders o where o.id = p_order_id and o.workspace_id = p_workspace_id;
-  if v_o.id is null then raise exception 'unknown order' using errcode = 'DKQ13'; end if;
+  if v_o.id is null then raise exception 'unknown order' using errcode = 'DKQ01'; end if;
   return public.customer_order_json(v_o);
 end
 $fn$;

@@ -86,7 +86,7 @@ select is(current_setting('o.a')::jsonb ->> 'revision' || '|' || (current_settin
   'the issuer drafts an order: revision 1, version 1');
 select is((select status || '|' || coalesce(reference, '-') from public.customer_orders where id = pg_temp.oid()::uuid), 'draft|-',
   'it is a draft, with no number before it is confirmed');
-select is(pg_temp.save(1, pg_temp.oid(), 5, jsonb_build_array(pg_temp.line('3', '24'))), 'ERR DKQ14',
+select is(pg_temp.save(1, pg_temp.oid(), 5, jsonb_build_array(pg_temp.line('3', '24'))), 'ERR DKQ02',
   'a stale draft version is refused');
 select is(pg_temp.save(1, pg_temp.oid(), 1, jsonb_build_array(pg_temp.line('4', '24')), '2000-01-01'), 'ERR DKQ06',
   'a delivery date before the order is refused');
@@ -115,17 +115,17 @@ select is(pg_temp.as_user(1, $s$select count(*)::text from public.customer_order
 select is(pg_temp.as_user(1, format(
   $s$select public.save_customer_order_draft_v1(%L, null, null, %L, null, null, '', '', %L::jsonb)::text$s$,
   pg_temp.u(101), current_setting('t.customer'), jsonb_build_array(pg_temp.line('1', '1'))::text),
-  '{"client_id": "assistant"}'::jsonb), 'ERR DKQ11', 'an assistant does not draft an order');
+  '{"client_id": "assistant"}'::jsonb), 'ERR DKQ07', 'an assistant does not draft an order');
 select is(pg_temp.as_user(4, format(
   $s$select public.save_customer_order_draft_v1(%L, null, null, %L, null, null, '', '', %L::jsonb)::text$s$,
-  pg_temp.u(102), pg_temp.u(204), jsonb_build_array(pg_temp.line('1', '1'))::text)), 'ERR DKQ12',
+  pg_temp.u(102), pg_temp.u(204), jsonb_build_array(pg_temp.line('1', '1'))::text)), 'ERR DKQ10',
   'a business with the orders switched off drafts none');
 select is(pg_temp.as_user(1, format($s$insert into public.customer_orders (workspace_id, subject_member_id) values (%L, %L) returning id::text$s$,
   pg_temp.u(101), current_setting('t.customer'))), 'ERR 42501', 'no client writes an order directly: the commands do');
 
 -- ── confirming freezes ──
 select is(pg_temp.as_user(1, format($s$select public.cancel_customer_order_v1(%L, %L, 'x')::text$s$, pg_temp.u(101), pg_temp.oid())),
-  'ERR DKQ15', 'a draft is discarded, never cancelled');
+  'ERR DKQ03', 'a draft is discarded, never cancelled');
 select set_config('c.a', pg_temp.as_user(1, format($s$select public.confirm_customer_order_v1(%L, %L, 1, 2)::text$s$,
   pg_temp.u(101), pg_temp.oid())), false);
 select ok(current_setting('c.a')::jsonb ->> 'reference' like 'ORD-%', 'the first confirmation takes a reference from the order series: '
@@ -138,19 +138,19 @@ select is(pg_temp.books(), current_setting('t.books'),
 select is(pg_temp.as_user(1, format($s$select (public.confirm_customer_order_v1(%L, %L, 1, 2))->>'replayed'$s$,
   pg_temp.u(101), pg_temp.oid())), 'true', 'confirming again answers the same frozen revision');
 select is(pg_temp.err(format($s$update public.customer_order_revisions set notes = 'x' where order_id = %L$s$, pg_temp.oid())),
-  'DKQ16', 'a confirmed revision cannot be edited in place');
+  'DKQ05', 'a confirmed revision cannot be edited in place');
 select is(pg_temp.err(format($s$delete from public.customer_order_revisions where order_id = %L$s$, pg_temp.oid())),
-  'DKQ16', 'nor deleted');
+  'DKQ05', 'nor deleted');
 select is(pg_temp.err(format($s$delete from public.customer_orders where id = %L$s$, pg_temp.oid())),
-  'DKQ16', 'an order that was confirmed is never deleted');
-select is(pg_temp.save(1, pg_temp.oid(), 2, jsonb_build_array(pg_temp.line('5', '24'))), 'ERR DKQ15',
+  'DKQ05', 'an order that was confirmed is never deleted');
+select is(pg_temp.save(1, pg_temp.oid(), 2, jsonb_build_array(pg_temp.line('5', '24'))), 'ERR DKQ03',
   'a confirmed order has no draft to edit: it is amended first');
 
 -- ── amending ──
 select set_config('a.a', pg_temp.as_user(1, format($s$select public.amend_customer_order_v1(%L, %L)::text$s$, pg_temp.u(101), pg_temp.oid())), false);
 select is(current_setting('a.a')::jsonb ->> 'revision', '2', 'an amendment opens revision 2');
 select is(pg_temp.as_user(1, format($s$select public.amend_customer_order_v1(%L, %L)::text$s$, pg_temp.u(101), pg_temp.oid())),
-  'ERR DKQ15', 'a second amendment is refused while one is open');
+  'ERR DKQ03', 'a second amendment is refused while one is open');
 select set_config('o.a', pg_temp.save(1, pg_temp.oid(), 1, jsonb_build_array(pg_temp.line('5', '24'))), false);
 select set_config('c.b', pg_temp.as_user(1, format($s$select public.confirm_customer_order_v1(%L, %L, 2, 2)::text$s$,
   pg_temp.u(101), pg_temp.oid())), false);
@@ -171,7 +171,7 @@ select is(pg_temp.as_user(1, format($s$select (public.cancel_customer_order_v1(%
 select is(pg_temp.as_user(1, format($s$select public.confirm_customer_order_v1(%L, %L, 2, 2)::text$s$, pg_temp.u(101), pg_temp.oid()))::jsonb ->> 'replayed',
   'true', 'confirming its revision again only answers it');
 select is(pg_temp.as_user(1, format($s$select public.amend_customer_order_v1(%L, %L)::text$s$, pg_temp.u(101), pg_temp.oid())),
-  'ERR DKQ15', 'a cancelled order is not amended');
+  'ERR DKQ03', 'a cancelled order is not amended');
 
 -- ── a draft is discarded whole ──
 select set_config('o.b', pg_temp.save(1, null, null, jsonb_build_array(pg_temp.line('1', '24'))), false);

@@ -15,18 +15,6 @@ import 'lint_sources.dart';
 /// Codes the app does not read, each with its reason. A name here must be
 /// raised by some migration and read by no app file.
 const _notForTheApp = <String, String>{
-  'DKQ11':
-      '#4623 SO1a: an assistant writes no order (1115); the order screens of SO1b read it, and take this line out',
-  'DKQ12':
-      '#4623 SO1a: the orders are switched off (1115); the order screens of SO1b read it, and take this line out',
-  'DKQ13':
-      '#4623 SO1a: an unknown order or revision (1115); the order screens of SO1b read it, and take this line out',
-  'DKQ14':
-      '#4623 SO1a: an order draft changed since it was read (1115); the order screens of SO1b read it, and take this line out',
-  'DKQ15':
-      '#4623 SO1a: an order not in the state the command needs (1115); the order screens of SO1b read it, and take this line out',
-  'DKQ16':
-      '#4623 SO1a: a confirmed order revision is never edited or deleted (1115); the order screens of SO1b read it, and take this line out',
   'DKL03':
       'the server\'s guard that a finalized counter receipt, its lines and a tender\'s amount are never edited: '
       'no screen edits them, and a correction is a new receipt (0893); the same guard code for what only the server\'s '
