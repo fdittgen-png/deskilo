@@ -1,0 +1,19 @@
+{
+  "featureSpaceRentalTitle": "Vermietung von Räumen",
+  "featureSpaceRentalDesc": "Vermieten Sie ein Büro oder eine Etage Ihres Unternehmens stundenweise, halbtags oder tageweise an einen Rechnungskunden. Die Buchung hält den Raum, und ihr Preis nach den Mietpreisen des Raums wird dem Kunden berechnet.",
+  "spaceRentalFeesTitle": "Mietpreise",
+  "masterDataSpaceRentalDesc": "Was die Vermietung jedes Büros oder jeder Etage pro Stunde, Halbtag oder Tag kostet.",
+  "spaceRentalPerHalfDay": "Pro Halbtag",
+  "spaceRentalFeesSaved": "Mietpreise gespeichert.",
+  "spaceRentalFeesNone": "Noch kein Mietpreis: Legen Sie mindestens einen fest, um diesen Raum zu vermieten.",
+  "spaceRentalRentOut": "Vermieten",
+  "spaceRentalTaskTitle": "{place} vermieten",
+  "spaceRentalDone": "An {customer} vermietet; der Preis wird dem Kundenkonto belastet.",
+  "spaceRentalNoFee": "Dieser Raum hat keinen Mietpreis für diese Dauer. Legen Sie zuerst seine Mietpreise fest.",
+  "spaceRentalCustomerGone": "Dieser Kunde ist archiviert oder kein Rechnungskunde mehr.",
+  "spaceRentalPricesHint": "Berechnet zur niedrigsten Summe dieser Preise für die gewählte Zeit.",
+  "spaceRentalTaken": "Dieser Raum ist in einem Teil dieser Zeit schon gebucht.",
+  "spaceRentalPrices": "Berechnet zur niedrigsten Summe dieser Preise für die gewählte Zeit: {prices}",
+  "spaceRentalOff": "Die Vermietung von Räumen ist in diesem Unternehmen ausgeschaltet.",
+  "spaceRentalBadPlace": "Wählen Sie ein Büro oder eine Etage dieses Unternehmens und ein Ende nach dem Beginn."
+}

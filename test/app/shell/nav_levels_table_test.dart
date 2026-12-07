@@ -71,6 +71,7 @@ const _keysBefore = <String>{
   'drawer-vat',
   'drawer-vat-declarations',
   'drawer-book-chart', // #4645
+  'drawer-space-rental', // #4690
   'drawer-legal-identity',
   'drawer-setup-guide',
   'drawer-master-data',

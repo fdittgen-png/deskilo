@@ -14710,6 +14710,13 @@ class AppLocalizationsDe extends AppLocalizations {
       'Druckbare QR-Karten je Platz, Tisch, Büro und Etage — scannen zum Reservieren oder Einchecken.';
 
   @override
+  String get featureSpaceRentalDesc =>
+      'Vermieten Sie ein Büro oder eine Etage Ihres Unternehmens stundenweise, halbtags oder tageweise an einen Rechnungskunden. Die Buchung hält den Raum, und ihr Preis nach den Mietpreisen des Raums wird dem Kunden berechnet.';
+
+  @override
+  String get featureSpaceRentalTitle => 'Vermietung von Räumen';
+
+  @override
   String get featureStandaloneInvoicingDesc =>
       'Einem benannten Kunden noch heute eine erbrachte Leistung oder ein vereinbartes Ergebnis berechnen, mit einzelnen Positionen und ausdrücklichen Daten, ohne Buchung, Abo oder Monat dahinter. Der Server berechnet jeden Betrag; Sie bestätigen eine Vorschau und stellen die Rechnung aus. Aus: Rechnungen werden wie bisher je Mitglied und Monat ausgestellt.';
 
@@ -23450,6 +23457,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get masterDataSitesDesc => 'Ihre Adressen und die Ebenen an jeder';
+
+  @override
+  String get masterDataSpaceRentalDesc =>
+      'Was die Vermietung jedes Büros oder jeder Etage pro Stunde, Halbtag oder Tag kostet.';
 
   @override
   String get masterDataSupplierContactRolesDesc =>
@@ -40599,6 +40610,61 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get spaceRatingClear => 'Keine Bewertung';
+
+  @override
+  String get spaceRentalBadPlace =>
+      'Wählen Sie ein Büro oder eine Etage dieses Unternehmens und ein Ende nach dem Beginn.';
+
+  @override
+  String get spaceRentalCustomerGone =>
+      'Dieser Kunde ist archiviert oder kein Rechnungskunde mehr.';
+
+  @override
+  String spaceRentalDone(String customer) {
+    return 'An $customer vermietet; der Preis wird dem Kundenkonto belastet.';
+  }
+
+  @override
+  String get spaceRentalFeesNone =>
+      'Noch kein Mietpreis: Legen Sie mindestens einen fest, um diesen Raum zu vermieten.';
+
+  @override
+  String get spaceRentalFeesSaved => 'Mietpreise gespeichert.';
+
+  @override
+  String get spaceRentalFeesTitle => 'Mietpreise';
+
+  @override
+  String get spaceRentalNoFee =>
+      'Dieser Raum hat keinen Mietpreis für diese Dauer. Legen Sie zuerst seine Mietpreise fest.';
+
+  @override
+  String get spaceRentalOff =>
+      'Die Vermietung von Räumen ist in diesem Unternehmen ausgeschaltet.';
+
+  @override
+  String get spaceRentalPerHalfDay => 'Pro Halbtag';
+
+  @override
+  String spaceRentalPrices(String prices) {
+    return 'Berechnet zur niedrigsten Summe dieser Preise für die gewählte Zeit: $prices';
+  }
+
+  @override
+  String get spaceRentalPricesHint =>
+      'Berechnet zur niedrigsten Summe dieser Preise für die gewählte Zeit.';
+
+  @override
+  String get spaceRentalRentOut => 'Vermieten';
+
+  @override
+  String get spaceRentalTaken =>
+      'Dieser Raum ist in einem Teil dieser Zeit schon gebucht.';
+
+  @override
+  String spaceRentalTaskTitle(String place) {
+    return '$place vermieten';
+  }
 
   @override
   String get spaceRunByAssociation => 'Betrieben von einem Verein';

@@ -184,6 +184,8 @@ const Set<String> _knownCodes = {
   DkCode.dkk35,
   DkCode.dkk36,
   DkCode.dkk37, // #4690 the place holds a class then
+  DkCode.dkk38, // #4690 the place has no rental price for this length
+  DkCode.dkk39, // #4690 the customer is archived or not a billing customer
 };
 
 /// A whole, non-negative number from a detail value (an integer, or a double

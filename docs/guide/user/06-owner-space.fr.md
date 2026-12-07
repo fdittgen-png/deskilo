@@ -116,6 +116,25 @@ Vous voulez qu'une pièce ou une table porte son propre nom et puisse être rés
 
 **Voir aussi:** [Réserver un étage entier](help:user.space.editor.level-booking) · [Propriétés d'une place](help:user.space.editor.seat)
 
+<!-- anchor: user.space.rental -->
+### Louer un bureau ou un niveau
+
+**Public:** Propriétaire · Administrateur·rice facturation
+
+Vous louez un bureau ou un niveau entier de votre entreprise à une société qui n’est pas membre, à l’heure, à la demi-journée ou à la journée, et voulez le réserver et le facturer en une fois.
+
+**Étapes**
+
+1. Activez **Location d’espaces** (avec **Clients facturés**) sur la page des fonctions.
+2. Ouvrez [Tarifs de location](app:/money/space-rental), sous **Ventes et encaissements** ou depuis sa carte de la page **Données de base**, touchez le bureau ou le niveau et fixez son tarif à l’heure, à la demi-journée ou à la journée.
+3. Sur le plan, touchez le bureau ou le niveau, puis **Louer**. Choisissez le moment, le client de facturation, et touchez **Louer**.
+
+**Bon à savoir**
+
+- La location est une réservation du lieu pour le client : personne d’autre ne le réserve à ce moment, et un cours qui s’y tient refuse ce créneau.
+- Le client est facturé du total le plus bas des tarifs du lieu pour la durée choisie, sur son compte ; annuler la réservation reprend le montant.
+- Un lieu sans tarif pour cette durée ne peut pas être loué.
+
 <!-- anchor: user.space.editor.seat -->
 ### Configurer une place
 

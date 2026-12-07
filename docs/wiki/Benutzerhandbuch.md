@@ -4104,6 +4104,25 @@ Sie möchten, dass ein Raum oder ein Tisch einen eigenen Namen trägt und als Ga
 
 **Siehe auch:** [Eine ganze Etage buchbar machen](#mitglieder-eine-ganze-etage-buchen-lassen) · [Eigenschaften eines Platzes](#einen-platz-einrichten)
 
+<!-- anchor: user.space.rental -->
+### Ein Büro oder eine Etage vermieten
+
+**Zielgruppe:** Inhaber · Abrechnungsadministrator:in
+
+Sie vermieten ein Büro oder eine ganze Etage Ihres Unternehmens stundenweise, halbtags oder tageweise an eine Firma, die kein Mitglied ist, und möchten sie in einem Schritt buchen und berechnen.
+
+**Schritte**
+
+1. Schalten Sie **Vermietung von Räumen** (mit **Rechnungskunden**) auf der Funktionsseite ein.
+2. Öffnen Sie [Mietpreise](https://fdittgen-png.github.io/deskilo/#/money/space-rental) unter **Verkauf & Zahlungseingang** oder über die Karte auf der Seite **Stammdaten**, tippen Sie auf das Büro oder die Etage und legen Sie den Preis pro Stunde, Halbtag oder Tag fest.
+3. Tippen Sie im Plan auf das Büro oder die Etage, dann auf **Vermieten**. Wählen Sie die Zeit und den Rechnungskunden und tippen Sie auf **Vermieten**.
+
+**Gut zu wissen**
+
+- Die Vermietung ist eine Buchung des Raums für den Kunden: Niemand sonst bucht ihn dann, und ein Kurs darin lehnt die Zeit ab.
+- Dem Kunden wird die niedrigste Summe der Preise des Raums für die gewählte Zeit auf sein Konto berechnet; wird die Buchung storniert, wird der Betrag zurückgenommen.
+- Ein Raum ohne Preis für diese Dauer kann nicht vermietet werden.
+
 <!-- anchor: user.space.editor.seat -->
 ### Einen Platz einrichten
 

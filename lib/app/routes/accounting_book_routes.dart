@@ -9,9 +9,21 @@ import '../../features/money/presentation/screens/accounting_exports_screen.dart
 import '../../features/workspace/domain/workspace_feature.dart';
 import '../route_access.dart';
 import '../route_env.dart';
+import '../space_rental/space_rental_screen.dart';
 
-/// The routes of the books' own pages.
+/// The routes of the books' own pages, and the places' rental prices.
 List<RouteBase> accountingBookRoutes(RouteEnv env) => [
+  // #4690 — the rental prices of the business's offices and levels.
+  GoRoute(
+    path: Routes.spaceRental,
+    redirect: env.guard(
+      const RouteAccess(
+        features: [WorkspaceFeature.placeBooking, WorkspaceFeature.spaceRental, WorkspaceFeature.billingCustomers],
+        to: '/money',
+      ),
+    ),
+    builder: (context, state) => const SpaceRentalScreen(),
+  ),
   // #4645 — the chart of accounts, a page of its own.
   GoRoute(
     path: Routes.bookChart,

@@ -104,6 +104,7 @@ signed-out on  /money/repartition-wizard -> /auth
 signed-out on  /money/sales -> /auth
 signed-out on  /money/service-categories -> /auth
 signed-out on  /money/settlement -> /auth
+signed-out on  /money/space-rental -> /auth
 signed-out on  /money/status -> /auth
 signed-out on  /money/supplier-contact-roles -> /auth
 signed-out on  /money/suppliers -> /auth
@@ -312,6 +313,7 @@ signed-out off /money/repartition-wizard -> /auth
 signed-out off /money/sales -> /auth
 signed-out off /money/service-categories -> /auth
 signed-out off /money/settlement -> /auth
+signed-out off /money/space-rental -> /auth
 signed-out off /money/status -> /auth
 signed-out off /money/supplier-contact-roles -> /auth
 signed-out off /money/suppliers -> /auth
@@ -520,6 +522,7 @@ no-space on  /money/repartition-wizard -> /me
 no-space on  /money/sales -> /me
 no-space on  /money/service-categories -> /me
 no-space on  /money/settlement -> /me
+no-space on  /money/space-rental -> /me
 no-space on  /money/status -> /me
 no-space on  /money/supplier-contact-roles -> /me
 no-space on  /money/suppliers -> /me
@@ -728,6 +731,7 @@ no-space off /money/repartition-wizard -> /me
 no-space off /money/sales -> /me
 no-space off /money/service-categories -> /me
 no-space off /money/settlement -> /me
+no-space off /money/space-rental -> /me
 no-space off /money/status -> /me
 no-space off /money/supplier-contact-roles -> /me
 no-space off /money/suppliers -> /me
@@ -936,6 +940,7 @@ member on  /money/repartition-wizard -> /calendar
 member on  /money/sales -> /calendar
 member on  /money/service-categories -> /calendar
 member on  /money/settlement -> (open)
+member on  /money/space-rental -> /calendar
 member on  /money/status -> /calendar
 member on  /money/supplier-contact-roles -> /calendar
 member on  /money/suppliers -> /calendar
@@ -1144,6 +1149,7 @@ member off /money/repartition-wizard -> /messages
 member off /money/sales -> /messages
 member off /money/service-categories -> /messages
 member off /money/settlement -> /messages
+member off /money/space-rental -> /messages
 member off /money/status -> /messages
 member off /money/supplier-contact-roles -> /messages
 member off /money/suppliers -> /messages
@@ -1352,6 +1358,7 @@ admin on  /money/repartition-wizard -> /calendar
 admin on  /money/sales -> /invoices
 admin on  /money/service-categories -> /calendar
 admin on  /money/settlement -> (open)
+admin on  /money/space-rental -> /calendar
 admin on  /money/status -> /money
 admin on  /money/supplier-contact-roles -> /calendar
 admin on  /money/suppliers -> (open)
@@ -1561,6 +1568,7 @@ admin off /money/repartition-wizard -> /messages
 admin off /money/sales -> /messages
 admin off /money/service-categories -> /messages
 admin off /money/settlement -> /messages
+admin off /money/space-rental -> /messages
 admin off /money/status -> /messages
 admin off /money/supplier-contact-roles -> /messages
 admin off /money/suppliers -> /messages
@@ -1769,6 +1777,7 @@ owner on  /money/repartition-wizard -> /money
 owner on  /money/sales -> /invoices
 owner on  /money/service-categories -> (open)
 owner on  /money/settlement -> (open)
+owner on  /money/space-rental -> /money
 owner on  /money/status -> /money
 owner on  /money/supplier-contact-roles -> (open)
 owner on  /money/suppliers -> (open)
@@ -1978,6 +1987,7 @@ owner off /money/repartition-wizard -> /messages
 owner off /money/sales -> /messages
 owner off /money/service-categories -> /messages
 owner off /money/settlement -> /messages
+owner off /money/space-rental -> /messages
 owner off /money/status -> /messages
 owner off /money/supplier-contact-roles -> /messages
 owner off /money/suppliers -> /messages

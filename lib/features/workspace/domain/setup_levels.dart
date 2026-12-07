@@ -80,7 +80,7 @@ const Map<SetupProcess, List<SetupLevel>> setupLevels = {
         WorkspaceFeature.levelBooking,
         WorkspaceFeature.meetingRooms,
         WorkspaceFeature.parking,
-        WorkspaceFeature.externalRooms,
+        WorkspaceFeature.externalRooms, WorkspaceFeature.spaceRental, // #4690 a place rented out to a customer
         WorkspaceFeature.adminLevelAssign,
         WorkspaceFeature.adminSeatBlocking,
         WorkspaceFeature.multiSite,

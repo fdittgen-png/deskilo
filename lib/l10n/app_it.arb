@@ -8753,6 +8753,8 @@
   },
   "featureSpaceQrCodes": "Codici QR degli spazi",
   "featureSpaceQrCodesDesc": "Schede QR stampabili per postazione, tavolo, ufficio e piano — da scansionare per prenotare o fare check-in.",
+  "featureSpaceRentalDesc": "Affitti un ufficio o un piano della sua attività a un cliente di fatturazione a ore, mezze giornate o giornate. La prenotazione occupa lo spazio e il suo prezzo, secondo le tariffe d’affitto dello spazio, è addebitato al cliente.",
+  "featureSpaceRentalTitle": "Affitto di spazi",
   "featureStandaloneInvoicingDesc": "Fatturare oggi a un cliente indicato una prestazione svolta o un risultato concordato, con righe dettagliate e date esplicite, senza prenotazione, abbonamento o mese alle spalle. Il server calcola ogni importo; Lei conferma un’anteprima ed emette la fattura. Disattivato: le fatture restano emesse per membro e per mese.",
   "@featureStandaloneInvoicingDesc": {
     "description": "#4165 feature switch: featureStandaloneInvoicingDesc"
@@ -14088,6 +14090,7 @@
   "masterDataSessionRoomsDesc": "Le sale delle sessioni.",
   "masterDataSessionTimetableDesc": "Le lezioni della settimana e le loro sessioni.",
   "masterDataSitesDesc": "Gli indirizzi e i piani di ciascuno",
+  "masterDataSpaceRentalDesc": "Quanto costa affittare ogni ufficio o piano a ore, mezza giornata o giornata.",
   "masterDataSupplierContactRolesDesc": "I ruoli dei contatti di un fornitore: ordini, fatture, consegna, contabilità, i propri.",
   "@masterDataSupplierContactRolesDesc": {
     "description": "#4518 supplier contacts: masterDataSupplierContactRolesDesc"
@@ -23489,6 +23492,20 @@
   "spacePreviewPrivacy": "Quando lo richiede, questa attività vede il suo nome e la sua foto. Una volta socio, i suoi amministratori vedono i dati di contatto e di fatturazione necessari per fatturarle.",
   "spaceQrSizeLabel": "Dimensione del codice QR",
   "spaceRatingClear": "Nessuna valutazione",
+  "spaceRentalBadPlace": "Scelga un ufficio o un piano di questa attività e una fine dopo l’inizio.",
+  "spaceRentalCustomerGone": "Questo cliente è archiviato o non è più un cliente di fatturazione.",
+  "spaceRentalDone": "Affittato a {customer}; il prezzo è addebitato sul suo conto.",
+  "spaceRentalFeesNone": "Ancora nessuna tariffa d’affitto: ne fissi almeno una per affittare questo spazio.",
+  "spaceRentalFeesSaved": "Tariffe d’affitto salvate.",
+  "spaceRentalFeesTitle": "Tariffe d’affitto",
+  "spaceRentalNoFee": "Questo spazio non ha una tariffa d’affitto per questa durata. Fissi prima le sue tariffe.",
+  "spaceRentalOff": "L’affitto di spazi è disattivato in questa attività.",
+  "spaceRentalPerHalfDay": "Per mezza giornata",
+  "spaceRentalPrices": "Addebitato al totale più basso di queste tariffe per il tempo scelto: {prices}",
+  "spaceRentalPricesHint": "Addebitato al totale più basso di queste tariffe per il tempo scelto.",
+  "spaceRentalRentOut": "Affitta",
+  "spaceRentalTaken": "Questo spazio è già prenotato per parte di questo tempo.",
+  "spaceRentalTaskTitle": "Affittare {place}",
   "spaceRunByAssociation": "Gestito da un'associazione",
   "spaceRunByCompany": "Gestito da un'azienda",
   "spaceRunByPerson": "Gestito da una persona",

@@ -122,4 +122,4 @@ $fn$;
 revoke execute on function public.party_link_hours_v1(uuid, uuid, date, date) from public, anon;
 grant execute on function public.party_link_hours_v1(uuid, uuid, date, date) to authenticated;
 
-select public.set_deskilo_schema_version(1110);
+select public.set_deskilo_schema_version(1111);
