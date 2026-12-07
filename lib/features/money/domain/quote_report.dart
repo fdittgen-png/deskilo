@@ -59,9 +59,9 @@ typedef QuoteCustomer = ({String name, String address});
 const quotePaymentClauseKeys = ['payment_terms', 'escompte', 'late_penalty', 'recovery_indemnity'];
 
 /// The data of [revision] of [quote] to its customer for the `quote` kind,
-/// under [letterhead] (the space's name and address). [paymentClauses] are
-/// the clauses of the terms the revision names, else the customer's (#4715),
-/// under [quotePaymentClauseKeys]; none prints none.
+/// under [letterhead] (the space's name and address). The payment clauses
+/// (#4715, [quotePaymentClauseKeys]) are empty: the print lays the clauses of
+/// the terms the revision names, else the customer's, over them.
 Map<String, Object?> quoteReportData(
   CustomerQuote quote,
   QuoteRevision revision, {
@@ -69,7 +69,6 @@ Map<String, Object?> quoteReportData(
   required QuoteFormats format,
   required String issuedBy,
   Map<String, Object?> letterhead = const {},
-  Map<String, Object?> paymentClauses = const {},
 }) {
   final lines = revision.lines;
   final amounts = revision.amounts;
@@ -97,7 +96,7 @@ Map<String, Object?> quoteReportData(
     'vat': _vatRows(revision.frozen, format),
     'total': format.money(total),
     'note': revision.notes,
-    for (final key in quotePaymentClauseKeys) key: paymentClauses[key] ?? '',
+    for (final key in quotePaymentClauseKeys) key: '',
   };
 }
 

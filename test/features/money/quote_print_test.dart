@@ -325,17 +325,13 @@ void main() {
       expect((data['lines']! as List).length, 3);
     });
 
-    test('#4715 the payment clauses given are printed under their keys; none given prints none', () {
+    test('#4715 the builder leaves each payment clause empty for the print to fill', () {
       final quote = quoteOf();
-      QuoteCustomer customer() => (name: 'Atelier Lumi', address: 'Pezenas');
-      final named = quoteReportData(quote, quote.current!, customer: customer(), format: formats(), issuedBy: 'Seller',
-          paymentClauses: const {'payment_terms': 'Due in 45 days.', 'escompte': '2 % within 10 days.'});
-      final none = quoteReportData(quote, quote.current!, customer: customer(), format: formats(), issuedBy: 'Seller');
+      final data = quoteReportData(quote, quote.current!,
+          customer: (name: 'Atelier Lumi', address: 'Pezenas'), format: formats(), issuedBy: 'Seller');
 
-      expect(named['payment_terms'], 'Due in 45 days.');
-      expect(named['escompte'], '2 % within 10 days.');
-      expect(named['late_penalty'], '', reason: 'a clause the terms do not state prints nothing');
-      expect([for (final k in quotePaymentClauseKeys) none[k]], everyElement(''));
+      expect([for (final k in quotePaymentClauseKeys) data[k]], everyElement(''),
+          reason: 'a layout reads every clause; one the terms do not state prints nothing');
     });
   });
 }

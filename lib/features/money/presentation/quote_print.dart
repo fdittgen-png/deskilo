@@ -84,10 +84,10 @@ class QuotePrint {
       reference: workspaceTaxReference(ref) ?? const TaxReferenceSet([]),
       memberTerms: memberTermsFor(ref, quote.subjectId, profileId: revision.paymentTermProfileId),
     );
-    final data = quoteReportData(
+    final data = {
+      ...quoteReportData(
       quote,
       revision,
-      paymentClauses: {for (final key in quotePaymentClauseKeys) key: mentions[key]},
       customer: customer,
       format: quoteFormatsFor(
         language: locale.language,
@@ -99,7 +99,9 @@ class QuotePrint {
         'workspace': letterhead.name,
         'workspace_address': letterhead.address,
       },
-    );
+      ),
+      for (final key in quotePaymentClauseKeys) key: mentions[key],
+    };
     final rendered = renderLetterDoc(
       context,
       ref,
