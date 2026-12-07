@@ -32,6 +32,10 @@ ClauseRules? clauseRulesOf(String sellerCountry) {
   };
 }
 
+/// #4657 -- the clauses the law of [country] makes automatic on a business customer's invoice (`latePenalty`,
+/// `recoveryIndemnity`, `escompte`), as its add-on declares them; none for a country without an add-on.
+Set<String> automaticClausesOf(String country) => clauseRulesOf(country)?.automaticClauses ?? const {};
+
 /// The payment clauses [snapshot] prints, under the rules of its seller's
 /// country (from the installed add-on).
 QualifiedClauses qualifyWithRules(
