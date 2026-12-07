@@ -4,6 +4,7 @@
 // never saved, and asks only then. One guard for every screen of that kind,
 // so the question, its two answers and the moment it is asked do not differ
 // per screen.
+import 'package:flutter/foundation.dart' show SynchronousFuture;
 import 'package:flutter/material.dart';
 
 import '../l10n/context_l10n.dart';
@@ -15,7 +16,7 @@ import '../l10n/context_l10n.dart';
 /// A screen whose fields live in controllers does not rebuild when one is
 /// typed in: it passes them as [refreshOn], and only this guard (never the
 /// [child]) is rebuilt with each change.
-class UnsavedChangesGuard extends StatelessWidget {
+class UnsavedChangesGuard extends StatefulWidget {
   const UnsavedChangesGuard({
     required this.isDirty,
     required this.child,
@@ -28,12 +29,52 @@ class UnsavedChangesGuard extends StatelessWidget {
   final Listenable? refreshOn;
   final Widget child;
 
+  @override
+  State<UnsavedChangesGuard> createState() => _UnsavedChangesGuardState();
+}
+
+/// #4686 -- the guards on screen, so a page left by the router (a menu entry, a link, the browser) asks as Back does:
+/// a guarded route's `onExit` calls [mayLeave].
+abstract final class LeaveGuards {
+  static final Set<_UnsavedChangesGuardState> _onScreen = {};
+  static Future<bool>? _asking;
+
+  /// True when the page may be left: no guard on screen holds unsaved work, or the person chose to drop it. A question
+  /// already open is the answer to a second call (the router may ask again while it is open), never a silent "leave".
+  static Future<bool> mayLeave() {
+    final asking = _asking;
+    if (asking != null) return asking;
+    final dirty = _onScreen.where((g) => g.mounted && !g._released && g.widget.isDirty()).firstOrNull;
+    if (dirty == null) return SynchronousFuture(true);
+    return _asking = confirmDiscardChanges(dirty.context).whenComplete(() => _asking = null);
+  }
+}
+
+class _UnsavedChangesGuardState extends State<UnsavedChangesGuard> {
+  /// Set once the person chose to drop the changes: the leaving that follows asks nothing more.
+  bool _released = false;
+
+  @override
+  void initState() {
+    super.initState();
+    LeaveGuards._onScreen.add(this);
+  }
+
+  @override
+  void dispose() {
+    LeaveGuards._onScreen.remove(this);
+    super.dispose();
+  }
+
+  bool isDirty() => widget.isDirty();
+
   Widget _scope(BuildContext context, Widget? child) => PopScope<Object?>(
     canPop: !isDirty(),
     onPopInvokedWithResult: (didPop, result) async {
       if (didPop) return;
       final navigator = Navigator.of(context);
       if (await confirmDiscardChanges(context) && navigator.mounted) {
+        _released = true;
         navigator.pop(result);
       }
     },
@@ -42,12 +83,12 @@ class UnsavedChangesGuard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final listenable = refreshOn;
-    if (listenable == null) return _scope(context, child);
+    final listenable = widget.refreshOn;
+    if (listenable == null) return _scope(context, widget.child);
     return ListenableBuilder(
       listenable: listenable,
       builder: _scope,
-      child: child,
+      child: widget.child,
     );
   }
 }

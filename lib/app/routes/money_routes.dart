@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/navigation/list_detail_route.dart';
 import '../../core/navigation/routes.dart';
+import '../../core/ui/unsaved_changes_guard.dart' show LeaveGuards;
 import '../../features/money/application/arrived_accounting_sign_in.dart';
 import '../../features/money/domain/accounting_sign_in_return.dart';
 import '../../features/money/domain/invoicing_wizard.dart';
@@ -82,6 +83,7 @@ List<RouteBase> _invoicingRoutes(RouteEnv env) {
     ),
     GoRoute(
       path: '/billing',
+      onExit: (_, _) => LeaveGuards.mayLeave(), // #4686 a menu entry, a link or the browser asks as Back does
       // Fee bands and subscription levels are money functionality.
       redirect: env.guard(
         const RouteAccess(
@@ -437,6 +439,7 @@ List<RouteBase> _financeRoutes(RouteEnv env) {
     // where invoices exist at all.
     GoRoute(
       path: '/legal-identity',
+      onExit: (_, _) => LeaveGuards.mayLeave(), // #4686 a menu entry, a link or the browser asks as Back does
       redirect: env.guard(
         const RouteAccess(
           features: [WorkspaceFeature.invoicing],
@@ -470,6 +473,7 @@ List<RouteBase> _financeRoutes(RouteEnv env) {
     ),
     GoRoute(
       path: '/vat',
+      onExit: (_, _) => LeaveGuards.mayLeave(), // #4686 a menu entry, a link or the browser asks as Back does
       // #2137 — set_vat_rates asks manageBilling.
       redirect: env.guard(
         const RouteAccess(
