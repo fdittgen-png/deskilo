@@ -89,7 +89,7 @@ void main() {
 
     expect(find.text('Inès Morel'), findsOneWidget);
     expect(find.textContaining('Yoga'), findsNWidgets(2));
-    expect(find.text(l10n.heldClassesTotal(1, 45)), findsOneWidget);
+    expect(find.text(l10n.heldClassesTotal('${l10n.heldClassesHours(1)} ${l10n.heldClassesMinutes(45)}')), findsOneWidget);
 
     await tester.tap(_key('held-classes-previous'));
     await tester.pump();

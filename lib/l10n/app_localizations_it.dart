@@ -16696,14 +16696,36 @@ class AppLocalizationsIt extends AppLocalizations {
   String get handoffVoided => 'Annullate';
 
   @override
+  String heldClassesHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ore',
+      one: '$count ora',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String heldClassesMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minuti',
+      one: '$count minuto',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get heldClassesNone => 'Nessuna lezione tenuta in questo mese.';
 
   @override
   String get heldClassesTitle => 'Lezioni tenute per questo cliente';
 
   @override
-  String heldClassesTotal(int hours, int minutes) {
-    return '$hours h $minutes min in tutto';
+  String heldClassesTotal(String duration) {
+    return '$duration in tutto';
   }
 
   @override

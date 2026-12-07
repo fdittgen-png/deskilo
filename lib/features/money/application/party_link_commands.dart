@@ -46,3 +46,21 @@ class PartyLinkCommands {
   Future<CommandOutcome<void>> shareHours(String linkId, {required bool share}) =>
       runCommand(() => _repository.shareHours(linkId, share: share), what: 'teacher hours not shared');
 }
+
+/// #4690 step 4 -- the classes held for [hostWorkspaceId] shared with [workspaceId]; null when the host shares none
+/// (the server's refusal of a host that shares nothing). Any other failure is the read's own and goes on.
+Future<List<TeacherHours>?> sharedHoursOrNone(
+  PartyLinkRepository repository,
+  (String workspaceId, String hostWorkspaceId, DateTime from, DateTime to) key,
+) async {
+  try {
+    return await repository.hoursOf(key.$1, key.$2, key.$3, key.$4);
+  } catch (error) {
+    // trace-exempt: rethrown unless it is the host's answer that it shares nothing, which is no failure
+    if (appFailureFrom(error) case final Refusal r
+        when billingPartyLinkRefusalKindOf(r) == BillingPartyLinkRefusalKind.unknown) {
+      return null;
+    }
+    rethrow;
+  }
+}

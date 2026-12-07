@@ -7,16 +7,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/data/app_failure_from.dart';
-import '../../../../core/failure/app_failure.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/time/clock.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../domain/party_link.dart';
 import '../../providers/billing_customer_providers.dart';
+import '../../providers/business_day_provider.dart';
 import 'billing_party_link_texts.dart';
 
 class HeldClassesCard extends ConsumerStatefulWidget {
@@ -32,17 +30,11 @@ class HeldClassesCard extends ConsumerStatefulWidget {
 }
 
 class _HeldClassesCardState extends ConsumerState<HeldClassesCard> {
-  /// The month shown, as its first day; this month at first.
+  /// The month shown, as its first day; the business's month at first.
   late DateTime _month = () {
-    final now = ref.read(clockProvider).now();
-    return DateTime(now.year, now.month);
+    final today = ref.read(businessDayProvider);
+    return DateTime(today.year, today.month);
   }();
-
-  /// Whether the host refused: it shares no teacher's classes with this business.
-  static bool _notShared(Object error) => switch (appFailureFrom(error)) {
-    final Refusal r => billingPartyLinkRefusalKindOf(r) == BillingPartyLinkRefusalKind.unknown,
-    _ => false,
-  };
 
   @override
   Widget build(BuildContext context) {
@@ -50,7 +42,8 @@ class _HeldClassesCardState extends ConsumerState<HeldClassesCard> {
     final format = personalFormatOf(context);
     final key = (widget.workspaceId, widget.hostWorkspaceId, _month, DateTime(_month.year, _month.month + 1, 0));
     final hours = ref.watch(partyLinkHoursProvider(key));
-    if (hours case AsyncError(:final error) when _notShared(error)) return const SizedBox.shrink();
+    // a host that shares nothing shows nothing
+    if (hours case AsyncData(value: null)) return const SizedBox.shrink();
     final materials = MaterialLocalizations.of(context);
     return Card(
       key: ValueKey('held-classes-${widget.hostWorkspaceId}'),
@@ -82,7 +75,8 @@ class _HeldClassesCardState extends ConsumerState<HeldClassesCard> {
               retryKey: const ValueKey('held-classes-retry'),
               onRetry: () => ref.invalidate(partyLinkHoursProvider(key)),
               refusal: (error) => billingPartyLinkReadRefusalText(l10n, error),
-              data: (teachers) {
+              data: (shared) {
+                final teachers = shared ?? const <TeacherHours>[];
                 final minutes = teachers.fold(0, (sum, t) => sum + t.minutes);
                 if (minutes == 0) return Text(l10n.heldClassesNone, key: const ValueKey('held-classes-none'));
                 return Column(
@@ -100,7 +94,9 @@ class _HeldClassesCardState extends ConsumerState<HeldClassesCard> {
                       ],
                     const SizedBox(height: AppSpacing.sm),
                     Text(
-                      l10n.heldClassesTotal(minutes ~/ 60, minutes % 60),
+                      l10n.heldClassesTotal(
+                        '${l10n.heldClassesHours(minutes ~/ 60)} ${l10n.heldClassesMinutes(minutes % 60)}',
+                      ),
                       key: const ValueKey('held-classes-total'),
                       style: Theme.of(context).textTheme.titleSmall,
                     ),

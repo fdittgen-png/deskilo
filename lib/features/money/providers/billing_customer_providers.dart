@@ -106,9 +106,9 @@ final askedPartyLinksProvider = FutureProvider.autoDispose.family<List<AskedPart
 );
 
 /// #4690 step 4 -- the classes held for a host (key: the business, the host, the first and the last day), shared with
-/// the business. A host that shares nothing is a refusal, which the card tells apart from a failed read.
+/// the business; null when the host shares nothing, which is no failed read.
 final partyLinkHoursProvider = FutureProvider.autoDispose
-    .family<List<TeacherHours>, (String, String, DateTime, DateTime)>(
-      (ref, key) => ref.watch(partyLinkRepositoryProvider).hoursOf(key.$1, key.$2, key.$3, key.$4),
+    .family<List<TeacherHours>?, (String, String, DateTime, DateTime)>(
+      (ref, key) => sharedHoursOrNone(ref.watch(partyLinkRepositoryProvider), key),
       retry: (_, _) => null,
     );

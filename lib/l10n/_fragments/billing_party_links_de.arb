@@ -59,5 +59,7 @@
   "partyLinkShareHours": "Gehaltene Kurse und ihre Stunden mit {business} teilen",
   "heldClassesTitle": "Für diesen Kunden gehaltene Kurse",
   "heldClassesNone": "In diesem Monat wurde kein Kurs gehalten.",
-  "heldClassesTotal": "{hours} Std. {minutes} Min. insgesamt"
+  "heldClassesTotal": "{duration} insgesamt",
+  "heldClassesHours": "{count, plural, one{{count} Stunde} other{{count} Stunden}}",
+  "heldClassesMinutes": "{count, plural, one{{count} Minute} other{{count} Minuten}}"
 }

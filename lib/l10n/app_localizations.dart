@@ -26534,6 +26534,18 @@ abstract class AppLocalizations {
   /// **'Voided'**
   String get handoffVoided;
 
+  /// Whole hours of the classes held in a month; {count} the number of hours.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} hour} other{{count} hours}}'**
+  String heldClassesHours(int count);
+
+  /// The minutes left after the whole hours of the classes held in a month; {count} the number of minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} minute} other{{count} minutes}}'**
+  String heldClassesMinutes(int count);
+
   /// Shown when no class was held in the month chosen.
   ///
   /// In en, this message translates to:
@@ -26546,11 +26558,11 @@ abstract class AppLocalizations {
   /// **'Classes held for this customer'**
   String get heldClassesTitle;
 
-  /// The hours of the classes held in the month; {hours} whole hours, {minutes} the minutes left.
+  /// The hours of the classes held in the month; {duration} is the hours and minutes, each worded with its count.
   ///
   /// In en, this message translates to:
-  /// **'{hours} h {minutes} min in all'**
-  String heldClassesTotal(int hours, int minutes);
+  /// **'{duration} in all'**
+  String heldClassesTotal(String duration);
 
   /// Shown as a tooltip in help screen (help).
   ///

@@ -7,6 +7,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/failure/app_failure.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/ids/request_id.dart';
@@ -50,25 +51,33 @@ class _PartyLinkCardState extends ConsumerState<PartyLinkCard> {
     super.dispose();
   }
 
-  Future<void> _ask() async {
+  /// Runs [act] with the card busy, and says what it refused.
+  Future<String?> _busyWith<T>(Future<CommandOutcome<T>> Function() act) async {
     setState(() {
       _busy = true;
       _problem = null;
     });
-    final outcome = await ref
-        .read(partyLinkCommandProvider)
-        .request(widget.workspaceId, widget.kind, widget.subjectId, _code.text, _requestId);
-    if (!mounted) return;
-    setState(() {
-      _busy = false;
-      _problem = billingPartyLinkProblemText(context.l10n, outcome);
-    });
-    if (_problem == null) {
-      // the next request is another intention
-      _requestId = newRequestId();
-      _code.clear();
-      ref.invalidate(partyLinksProvider(_key));
+    final outcome = await act();
+    if (mounted) {
+      setState(() {
+        _busy = false;
+        _problem = billingPartyLinkProblemText<T>(context.l10n, outcome);
+      });
     }
+    return _problem;
+  }
+
+  Future<void> _ask() async {
+    final problem = await _busyWith<PartyLink>(
+      () => ref
+          .read(partyLinkCommandProvider)
+          .request(widget.workspaceId, widget.kind, widget.subjectId, _code.text, _requestId),
+    );
+    if (!mounted || problem != null) return;
+    // the next request is another intention
+    _requestId = newRequestId();
+    _code.clear();
+    ref.invalidate(partyLinksProvider(_key));
   }
 
   Future<void> _end(PartyLink link) async {
@@ -94,30 +103,12 @@ class _PartyLinkCardState extends ConsumerState<PartyLinkCard> {
       ),
     );
     if (confirmed != true || !mounted) return;
-    setState(() {
-      _busy = true;
-      _problem = null;
-    });
-    final outcome = await ref.read(partyLinkCommandProvider).revoke(link.id);
-    if (!mounted) return;
-    setState(() {
-      _busy = false;
-      _problem = billingPartyLinkProblemText(context.l10n, outcome);
-    });
+    await _busyWith<void>(() => ref.read(partyLinkCommandProvider).revoke(link.id));
     ref.invalidate(partyLinksProvider(_key));
   }
 
   Future<void> _shareHours(PartyLink link, {required bool share}) async {
-    setState(() {
-      _busy = true;
-      _problem = null;
-    });
-    final outcome = await ref.read(partyLinkCommandProvider).shareHours(link.id, share: share);
-    if (!mounted) return;
-    setState(() {
-      _busy = false;
-      _problem = billingPartyLinkProblemText(context.l10n, outcome);
-    });
+    await _busyWith<void>(() => ref.read(partyLinkCommandProvider).shareHours(link.id, share: share));
     ref.invalidate(partyLinksProvider(_key));
   }
 
