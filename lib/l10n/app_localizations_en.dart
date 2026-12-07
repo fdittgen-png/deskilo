@@ -12027,6 +12027,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get eventOutcomeWithdrawn => 'Taken back';
 
   @override
+  String get eventPartyLinkRequested =>
+      'A business asks to confirm that one of its teachers or suppliers is this business.';
+
+  @override
   String get eventPaymentAttemptNoticeEnded => 'ended since';
 
   @override
@@ -12292,6 +12296,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get eventTypeMemberStatusChange => 'Membership change';
+
+  @override
+  String get eventTypePartyLinkRequested => 'Teacher or supplier link request';
 
   @override
   String get eventTypePayment => 'Payment';
@@ -27296,6 +27303,35 @@ class AppLocalizationsEn extends AppLocalizations {
   String overviewUnpinTile(String title) {
     return 'Unpin $title';
   }
+
+  @override
+  String partyLinkAskedSupplier(String host, String name) {
+    return '$host asks to link its supplier $name to this business';
+  }
+
+  @override
+  String partyLinkAskedTeacher(String host, String name) {
+    return '$host asks to link its teacher $name to this business';
+  }
+
+  @override
+  String partyLinkEndAsk(String name) {
+    return 'End the link of $name to its business?';
+  }
+
+  @override
+  String get partyLinkIntroSupplier =>
+      'A supplier that runs its own business on DesKilo: type the link code that business gave you, and its administrator confirms. The link says who the supplier is; it reads nothing and grants nothing.';
+
+  @override
+  String get partyLinkIntroTeacher =>
+      'A teacher who runs their own business on DesKilo: type the link code that business gave you, and its administrator confirms. The link says who the teacher is; it reads nothing and grants nothing.';
+
+  @override
+  String get partyLinkTitle => 'Their own business';
+
+  @override
+  String get partyLinksAskedTitle => 'Teachers and suppliers';
 
   @override
   String get payConfigConfigured => 'Configured';

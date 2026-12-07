@@ -27,6 +27,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../application/billing_party_link_commands.dart';
 import '../../domain/billing_party_link.dart';
 import '../../providers/billing_customer_providers.dart';
+import '../widgets/asked_party_links.dart';
 import '../widgets/billing_party_link_texts.dart';
 import 'money_view_data.dart';
 
@@ -248,6 +249,7 @@ class _CustomerLinksScreenState extends ConsumerState<CustomerLinksScreen> {
                   ],
                 ),
         ),
+        const Divider(), AskedPartyLinks(workspaceId: workspaceId), // #4690 the teachers' and suppliers' links
       ],
     );
   }

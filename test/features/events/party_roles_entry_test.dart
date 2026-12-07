@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #3855 / #4690: the feed's two lines of a party. A supplier linked to a member (or unlinked) names who did it, is read
+// #3855 / #4690: the feed's lines of a party (and, step 3, a teacher's or supplier's link asked of this business). A supplier linked to a member (or unlinked) names who did it, is read
 // with managePurchases and opens the suppliers. A member who left names the roles that stay without them: the teacher
 // with their future classes, the supplier records by count only (their names are for those who manage purchases);
 // it is read with manageMembers and opens the teachers first.
@@ -74,6 +74,13 @@ void main() {
         eventTypeLabel(l10n, EventType.memberRolesLeft),
         l10n.eventTypeMemberRolesLeft,
       );
+      // #4690 step 3 -- a teacher's or supplier's link asked of this business, then answered
+      expect(_line(l10n, _event('party_link_requested', {'link': 'l-1'})), l10n.eventPartyLinkRequested);
+      expect(
+        _line(l10n, _event('party_link_requested', {'link': 'l-1', 'ended': 'confirmed'})),
+        '${l10n.eventPartyLinkRequested} · ${l10n.eventBillingPartyLinkEnded}',
+      );
+      expect(eventTypeLabel(l10n, EventType.partyLinkRequested), l10n.eventTypePartyLinkRequested);
     });
   }
 
@@ -104,5 +111,9 @@ void main() {
       ),
       '/money/suppliers',
     );
+    final asked = _event('party_link_requested', {'link': 'l-1'});
+    expect(asked.type, EventType.partyLinkRequested);
+    expect(eventTypeViewPermissions('party_link_requested'), {WorkspacePermission.manageMembers});
+    expect(eventDestination(asked), '/settings/customer-links');
   });
 }

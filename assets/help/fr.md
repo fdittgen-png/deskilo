@@ -3020,6 +3020,8 @@ Choisissez **Voir les dettes fournisseur** pour consulter ses factures et les mo
 
 Un fournisseur qui est aussi l'un de vos membres (un enseignant qui vous vend des tapis, un membre qui répare vos chaises) peut être lié à ce membre comme la même personne : sur la fiche du fournisseur, choisissez **Lier à un membre** puis le membre ; un membre du nom du fournisseur est proposé en premier. La fiche indique alors **Aussi membre**, et la page du membre **Aussi fournisseur**. Le lien ne déplace aucun argent : ce que vous devez au fournisseur et ce que le membre vous doit restent deux montants séparés. Lier et délier demandent les droits sur les achats et les clients facturés ; si quelqu'un a modifié le lien entre-temps, vous en êtes averti et le lien est affiché tel qu'il est maintenant.
 
+Un fournisseur ou un enseignant qui a sa propre entreprise dans l'application peut aussi être lié à cette entreprise, avec son accord : demandez-lui un code de liaison (son administrateur en crée un sous **Espace de coworking**, **Codes de liaison pour les fournisseurs**), puis, sur la fiche du fournisseur ou dans la fiche de l'enseignant, saisissez-le sous **Son entreprise** et choisissez **Demander à l’entreprise**. Un administrateur de cette entreprise confirme ou refuse sous **Liens clients demandés à cette entreprise**, dans **Enseignants et fournisseurs** ; une fois confirmé, la fiche indique **Lié à** et le nom de l'entreprise. Le lien dit qui est le fournisseur ou l'enseignant et n'accorde rien à aucune des deux parties ; chacune y met fin avec **Mettre fin au lien**. Demander requiert le droit de gérer les achats pour un fournisseur, et celui de gérer les prestations pour un enseignant.
+
 ### Clients facturés
 
 **Public:** Administrateur·rice · Propriétaire
@@ -4441,6 +4443,7 @@ Vous tenez qui donne vos séances, les prestations de chacun et ses horaires.
 - Seules les prestations proposées en séance peuvent être choisies : s'il n'y en a aucune, la fiche le dit.
 - La page publique ne montre un intervenant qu'une fois qu'il y a consenti lui-même ; changer le nom ou les lignes redemande son accord.
 - Un intervenant n'est jamais supprimé : retirez-le, et rétablissez-le depuis la liste des retirés.
+- Un enseignant qui a sa propre entreprise dans l'application peut y être lié, avec son accord : ouvrez l'enseignant et utilisez **Son entreprise** (pour le code, voir [Lier un client facturé à son entreprise](help:user.money.customers.link)).
 
 #### Horaires et exceptions
 

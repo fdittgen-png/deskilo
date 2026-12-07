@@ -46,5 +46,14 @@
   "eventSupplierPartyUnlinked": "{actor} a délié un fournisseur d'un membre.",
   "eventMemberRolesLeft": "{actor} est parti : {roles}. Ils restent sans cette personne.",
   "eventRoleTeacher": "enseignant {name}, {count, plural, =0{aucun cours à venir} one{{count} cours à venir} other{{count} cours à venir}}",
-  "eventRoleSupplier": "{count, plural, one{{count} fiche fournisseur} other{{count} fiches fournisseur}}"
+  "eventRoleSupplier": "{count, plural, one{{count} fiche fournisseur} other{{count} fiches fournisseur}}",
+  "partyLinkTitle": "Son entreprise",
+  "partyLinkIntroTeacher": "Un enseignant qui a sa propre entreprise sur DesKilo : saisissez le code de liaison que cette entreprise vous a donné ; son administrateur confirme. Le lien dit qui est l’enseignant ; il ne lit rien et n’accorde rien.",
+  "partyLinkIntroSupplier": "Un fournisseur qui a sa propre entreprise sur DesKilo : saisissez le code de liaison que cette entreprise vous a donné ; son administrateur confirme. Le lien dit qui est le fournisseur ; il ne lit rien et n’accorde rien.",
+  "partyLinkEndAsk": "Mettre fin au lien de {name} avec son entreprise ?",
+  "partyLinksAskedTitle": "Enseignants et fournisseurs",
+  "partyLinkAskedTeacher": "{host} demande de lier son enseignant {name} à cette entreprise",
+  "partyLinkAskedSupplier": "{host} demande de lier son fournisseur {name} à cette entreprise",
+  "eventTypePartyLinkRequested": "Demande de lien d’un enseignant ou fournisseur",
+  "eventPartyLinkRequested": "Une entreprise demande de confirmer que l’un de ses enseignants ou fournisseurs est cette entreprise."
 }

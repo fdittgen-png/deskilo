@@ -19,11 +19,13 @@ import '../../../../core/time/clock.dart';
 import '../../../../core/ui/kit/list_detail_scaffold.dart';
 import '../../../../core/ui/kit/page_back_button.dart';
 import '../../../../core/ui/kit/records_table.dart';
+import '../../domain/party_link.dart';
 import '../../domain/purchase.dart';
 import '../../domain/supplier_party_link.dart' show billingCustomersManagePermission;
 import '../../domain/supplier_standing.dart';
 import '../../providers/purchase_providers.dart';
 import '../../providers/supplier_providers.dart';
+import '../widgets/party_link_card.dart';
 import '../widgets/supplier_party_member_card.dart';
 import '../widgets/supplier_payables_view.dart';
 import '../widgets/suppliers_sheet.dart';
@@ -255,6 +257,10 @@ class SupplierRecord extends ConsumerWidget {
                     supplier: supplier,
                     mayLink: held.contains(purchaseManagePermission) && held.contains(billingCustomersManagePermission),
                   ),
+                // #4690 -- the DesKilo business this supplier is, with that business's consent
+                if (supplier != null && held.contains(purchaseManagePermission))
+                  PartyLinkCard(workspaceId: workspaceId, kind: PartyLinkKind.supplier, subjectId: supplier.id,
+                      subjectName: supplier.name),
                 Expanded(
                   child: SupplierPayablesView(
                     workspaceId: workspaceId,

@@ -68,7 +68,7 @@ Set<WorkspacePermission> eventTypeViewPermissions(String type) {
     'einvoice_outcome_unknown' => const ['issueInvoices'],
     // #4168 (1049)
     // #4690 -- the roles a member left without their person, told to the same readers
-    'billing_party_link_requested' || 'member_roles_left' => const ['manageMembers'],
+    'billing_party_link_requested' || 'member_roles_left' || 'party_link_requested' => const ['manageMembers'],
     // #3855
     'supplier_party_link' => const ['managePurchases'],
     'kiosk_device' => const ['workspaceSettings'],

@@ -278,7 +278,8 @@ bool _appendsSubject(WorkspaceEvent event) {
       event.type == EventType.einvoiceOutcomeUnknown ||
       event.type == EventType.billingPartyLinkRequested ||
       event.type == EventType.supplierPartyLink ||
-      event.type == EventType.memberRolesLeft) {
+      event.type == EventType.memberRolesLeft ||
+      event.type == EventType.partyLinkRequested) {
     return false;
   }
   return !event.actorIsSubject || event.type == EventType.serviceCharge;
@@ -303,6 +304,7 @@ String _otherLine(
       ? l10n.eventSupplierPartyLinked(actor)
       : l10n.eventSupplierPartyUnlinked(actor),
   EventType.memberRolesLeft => _memberRolesLeftLine(l10n, event, actor),
+  EventType.partyLinkRequested => _untilEnded(event, l10n.eventPartyLinkRequested, l10n.eventBillingPartyLinkEnded),
   _ => _noticeOrFallbackLine(l10n, event, actor),
 };
 

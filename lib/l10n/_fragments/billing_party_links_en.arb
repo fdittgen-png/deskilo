@@ -256,5 +256,62 @@
         "type": "int"
       }
     }
+  },
+  "partyLinkTitle": "Their own business",
+  "@partyLinkTitle": {
+    "description": "Heading of the card on a teacher's or supplier's record that links it to the DesKilo business it is."
+  },
+  "partyLinkIntroTeacher": "A teacher who runs their own business on DesKilo: type the link code that business gave you, and its administrator confirms. The link says who the teacher is; it reads nothing and grants nothing.",
+  "@partyLinkIntroTeacher": {
+    "description": "Explains, on a teacher's record, how to link the teacher to their own DesKilo business with a link code."
+  },
+  "partyLinkIntroSupplier": "A supplier that runs its own business on DesKilo: type the link code that business gave you, and its administrator confirms. The link says who the supplier is; it reads nothing and grants nothing.",
+  "@partyLinkIntroSupplier": {
+    "description": "Explains, on a supplier's record, how to link the supplier to its own DesKilo business with a link code."
+  },
+  "partyLinkEndAsk": "End the link of {name} to its business?",
+  "@partyLinkEndAsk": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    },
+    "description": "Question before ending a link; {name} is the teacher's or supplier's name."
+  },
+  "partyLinksAskedTitle": "Teachers and suppliers",
+  "@partyLinksAskedTitle": {
+    "description": "Heading of the list of teacher and supplier links other businesses asked of this one."
+  },
+  "partyLinkAskedTeacher": "{host} asks to link its teacher {name} to this business",
+  "@partyLinkAskedTeacher": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    },
+    "description": "A link another business asked; {host} is that business's name, {name} its teacher's name."
+  },
+  "partyLinkAskedSupplier": "{host} asks to link its supplier {name} to this business",
+  "@partyLinkAskedSupplier": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    },
+    "description": "A link another business asked; {host} is that business's name, {name} its supplier's name."
+  },
+  "eventTypePartyLinkRequested": "Teacher or supplier link request",
+  "@eventTypePartyLinkRequested": {
+    "description": "Name of the inbox notice type: another business asks to link one of its teachers or suppliers to this one."
+  },
+  "eventPartyLinkRequested": "A business asks to confirm that one of its teachers or suppliers is this business.",
+  "@eventPartyLinkRequested": {
+    "description": "Inbox notice line: another business asks to confirm that one of its teachers or suppliers is this business."
   }
 }
