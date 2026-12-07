@@ -36164,6 +36164,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get sessionRosterChooseOne =>
+      'Wählen Sie einen Termin in der Liste, um zu sehen, wer gebucht hat und wer gekommen ist.';
+
+  @override
   String get sessionRosterClosedNote =>
       'Die Anwesenheit dieser Sitzung ist abgeschlossen: niemand kann mehr eingecheckt oder markiert werden.';
 
