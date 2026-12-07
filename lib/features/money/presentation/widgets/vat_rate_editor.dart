@@ -10,6 +10,7 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/vat_catalogue.dart';
 import '../../domain/vat_exemption_reasons.dart';
@@ -120,27 +121,26 @@ class VatRateRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final name = TextField(
+    final name = AppTextField(
       key: ValueKey('vat-rate-label-$index'),
       controller: draft.label,
       maxLength: TextLimits.vatRateLabel,
-      decoration: InputDecoration(
-        labelText: l10n.vatRateLabelField,
-        errorText: draft.labelError,
-        counterText: '',
-        suffixIcon: HelpDot(l10n.helpTopicVat, anchor: HelpAnchor.moneyVatRates),
-      ),
+      counter: false,
+      label: l10n.vatRateLabelField,
+      error: draft.labelError,
+      help: HelpDot(l10n.helpTopicVat, anchor: HelpAnchor.moneyVatRates),
     );
     final percent = SizedBox(
       width: _percentWidth,
-      child: TextField(
+      child: AppTextField(
         key: ValueKey('vat-rate-percent-$index'),
         controller: draft.percent,
         keyboardType: const TextInputType.numberWithOptions(decimal: true),
         inputFormatters: [
           FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]')),
         ],
-        decoration: InputDecoration(labelText: l10n.vatRatePercentField, errorText: draft.percentError, errorMaxLines: 3),
+        label: l10n.vatRatePercentField,
+        error: draft.percentError,
       ),
     );
     final buttons = Row(

@@ -228,19 +228,16 @@ Widget _mentionField(
   final l10n = context.l10n;
   return Padding(
     padding: const EdgeInsets.only(bottom: AppSpacing.md),
-    child: TextField(
+    child: AppTextField(
       key: ValueKey(key),
       controller: controller,
       maxLength: InvoiceLegal.maxFieldLength,
+      counter: false,
       maxLines: 2,
       minLines: 1,
-      decoration: InputDecoration(
-        labelText: label,
-        helperText: hint,
-        helperMaxLines: 3,
-        counterText: '',
-        suffixIcon: HelpDot(l10n.helpTopicLegalIdentity, anchor: anchor),
-      ),
+      label: label,
+      helper: hint,
+      help: HelpDot(l10n.helpTopicLegalIdentity, anchor: anchor),
     ),
   );
 }
