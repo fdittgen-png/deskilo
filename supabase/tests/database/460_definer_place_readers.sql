@@ -14,6 +14,8 @@ select plan(7);
 
 create temp table listed (sig text primary key, tables text not null, reason text not null check (length(reason) > 0));
 insert into listed (sig, tables, reason) values
+  ('use_catalogue_put_credit_use(member_credit_uses)', 'reservations',
+   'writes: mirrors a carnet use into the catalogue (#4718), returns nothing, callable by the service role only'),
   ('analytics_seat_reopen(uuid)', 'desks,offices,seats',
    'callable by the service role only'),
   ('assert_member_quota(uuid,timestamp with time zone)', 'reservations',
@@ -180,7 +182,7 @@ select is((select coalesce(string_agg(l.sig, ', ' order by l.sig), '') from list
             where l.reason like 'callable by the service role only%'
               and has_function_privilege('authenticated', l.sig::regprocedure, 'execute')), '',
   'every entry listed as callable by the service role only is not executable by a signed-in client');
-select ok((select count(*) from listed) = 64, 'the list holds 64 reasoned exceptions');
+select ok((select count(*) from listed) = 65, 'the list holds 65 reasoned exceptions');
 
 select * from finish();
 rollback;

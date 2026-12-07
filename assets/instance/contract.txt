@@ -2694,27 +2694,48 @@ constraint session_entitlement_freezes.session_entitlement_freezes_workspace_id_
 constraint session_entitlement_freezes.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint session_entitlement_freezes.system_company_present CHECK ((company_id IS NOT NULL))
 constraint session_entitlement_products.session_entitlement_products_check CHECK (((kind = 'membership'::text) = (sessions IS NULL)))
-constraint session_entitlement_products.session_entitlement_products_check1 CHECK (((quota_period IS NULL) = (quota IS NULL)))
 constraint session_entitlement_products.session_entitlement_products_check2 CHECK (((quota IS NULL) OR (kind = 'membership'::text)))
-constraint session_entitlement_products.session_entitlement_products_check3 CHECK (((kind = 'membership'::text) OR (validity_days IS NOT NULL)))
 constraint session_entitlement_products.session_entitlement_products_check4 CHECK (((kind <> 'single_session'::text) OR (sessions = 1)))
+constraint session_entitlement_products.session_entitlement_products_covers_check CHECK ((jsonb_typeof(covers) = 'object'::text))
 constraint session_entitlement_products.session_entitlement_products_currency_check CHECK ((currency ~ '^[A-Z]{3}$'::text))
+constraint session_entitlement_products.session_entitlement_products_fee_rule_check CHECK ((fee_rule = ANY (ARRAY['price'::text, 'band'::text])))
 constraint session_entitlement_products.session_entitlement_products_kind_check CHECK ((kind = ANY (ARRAY['session_pass'::text, 'trial'::text, 'single_session'::text, 'membership'::text])))
+constraint session_entitlement_products.session_entitlement_products_legacy_check CHECK (((legacy IS NULL) OR (jsonb_typeof(legacy) = 'object'::text)))
 constraint session_entitlement_products.session_entitlement_products_name_check CHECK (((char_length(btrim(name)) >= 1) AND (char_length(btrim(name)) <= 120)))
 constraint session_entitlement_products.session_entitlement_products_pkey PRIMARY KEY (id)
 constraint session_entitlement_products.session_entitlement_products_price_minor_check CHECK ((price_minor >= 0))
+constraint session_entitlement_products.session_entitlement_products_quota_basis_check CHECK ((quota_basis = ANY (ARRAY['fixed'::text, 'share'::text])))
 constraint session_entitlement_products.session_entitlement_products_quota_check CHECK (((quota >= 1) AND (quota <= 1000)))
 constraint session_entitlement_products.session_entitlement_products_quota_period_check CHECK ((quota_period = ANY (ARRAY['week'::text, 'month'::text])))
+constraint session_entitlement_products.session_entitlement_products_quota_shape CHECK (
+CASE quota_basis
+    WHEN 'share'::text THEN ((kind = 'membership'::text) AND (quota_period = 'month'::text) AND (quota IS NULL) AND (share_pct IS NOT NULL))
+    ELSE (((quota_period IS NULL) = (quota IS NULL)) AND (share_pct IS NULL))
+END)
 constraint session_entitlement_products.session_entitlement_products_sessions_check CHECK (((sessions >= 1) AND (sessions <= 1000)))
+constraint session_entitlement_products.session_entitlement_products_share_pct_check CHECK (((share_pct >= 1) AND (share_pct <= 100)))
+constraint session_entitlement_products.session_entitlement_products_unit_check CHECK ((unit = ANY (ARRAY['session'::text, 'half_day'::text, 'day'::text, 'hour'::text])))
 constraint session_entitlement_products.session_entitlement_products_validity_days_check CHECK (((validity_days >= 1) AND (validity_days <= 3660)))
+constraint session_entitlement_products.session_entitlement_products_validity_months_check CHECK (((validity_months >= 1) AND (validity_months <= 120)))
+constraint session_entitlement_products.session_entitlement_products_validity_rule_check CHECK ((validity_rule = ANY (ARRAY['days'::text, 'months'::text, 'calendar_month'::text, 'none'::text])))
+constraint session_entitlement_products.session_entitlement_products_validity_shape CHECK (((kind = 'membership'::text) OR
+CASE validity_rule
+    WHEN 'days'::text THEN (validity_days IS NOT NULL)
+    WHEN 'months'::text THEN (validity_months IS NOT NULL)
+    ELSE true
+END))
 constraint session_entitlement_products.session_entitlement_products_workspace_id_catalogue_item_i_fkey FOREIGN KEY (workspace_id, catalogue_item_id) REFERENCES services(workspace_id, id)
 constraint session_entitlement_products.session_entitlement_products_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
 constraint session_entitlement_products.session_entitlement_products_workspace_id_id_key UNIQUE (workspace_id, id)
 constraint session_entitlement_products.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint session_entitlement_products.system_company_present CHECK ((company_id IS NOT NULL))
 constraint session_entitlement_uses.session_entitlement_uses_check CHECK (((state = 'given_back'::text) = (given_back_at IS NOT NULL)))
+constraint session_entitlement_uses.session_entitlement_uses_legacy_check CHECK (((legacy IS NULL) OR (jsonb_typeof(legacy) = 'object'::text)))
+constraint session_entitlement_uses.session_entitlement_uses_one_booking CHECK (((booking_id IS NULL) <> (reservation_id IS NULL)))
 constraint session_entitlement_uses.session_entitlement_uses_pkey PRIMARY KEY (id)
+constraint session_entitlement_uses.session_entitlement_uses_reservation_id_fkey FOREIGN KEY (reservation_id) REFERENCES reservations(id) ON DELETE CASCADE
 constraint session_entitlement_uses.session_entitlement_uses_state_check CHECK ((state = ANY (ARRAY['used'::text, 'given_back'::text])))
+constraint session_entitlement_uses.session_entitlement_uses_units_check CHECK (((units >= 1) AND (units <= 500)))
 constraint session_entitlement_uses.session_entitlement_uses_workspace_id_booking_id_fkey FOREIGN KEY (workspace_id, booking_id) REFERENCES session_bookings(workspace_id, id)
 constraint session_entitlement_uses.session_entitlement_uses_workspace_id_entitlement_id_fkey FOREIGN KEY (workspace_id, entitlement_id) REFERENCES session_entitlements(workspace_id, id)
 constraint session_entitlement_uses.session_entitlement_uses_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
@@ -2728,14 +2749,17 @@ constraint session_entitlements.session_entitlements_credit CHECK (((credit_by_m
 constraint session_entitlements.session_entitlements_credit_by_fk FOREIGN KEY (workspace_id, credit_by_member_id) REFERENCES members(workspace_id, id)
 constraint session_entitlements.session_entitlements_credit_reason_check CHECK ((char_length(credit_reason) <= 200))
 constraint session_entitlements.session_entitlements_grant_reason_check CHECK ((char_length(grant_reason) <= 200))
+constraint session_entitlements.session_entitlements_legacy_check CHECK (((legacy IS NULL) OR (jsonb_typeof(legacy) = 'object'::text)))
+constraint session_entitlements.session_entitlements_migrated CHECK (((source_kind = 'migrated'::text) = (legacy IS NOT NULL)))
 constraint session_entitlements.session_entitlements_pkey PRIMARY KEY (id)
 constraint session_entitlements.session_entitlements_product_check CHECK ((jsonb_typeof(product) = 'object'::text))
 constraint session_entitlements.session_entitlements_sessions_left_check CHECK ((sessions_left >= 0))
 constraint session_entitlements.session_entitlements_sold CHECK (((source_kind = 'sale'::text) = (source_invoice_id IS NOT NULL)))
 constraint session_entitlements.session_entitlements_source_invoice_fk FOREIGN KEY (workspace_id, source_invoice_id) REFERENCES invoices(workspace_id, id)
-constraint session_entitlements.session_entitlements_source_kind_check CHECK ((source_kind = ANY (ARRAY['sale'::text, 'grant'::text, 'counter'::text])))
+constraint session_entitlements.session_entitlements_source_kind_check CHECK ((source_kind = ANY (ARRAY['sale'::text, 'grant'::text, 'counter'::text, 'migrated'::text])))
 constraint session_entitlements.session_entitlements_source_unit_check CHECK (((source_unit >= 1) AND (source_unit <= 1000)))
 constraint session_entitlements.session_entitlements_state_check CHECK ((state = ANY (ARRAY['pending'::text, 'active'::text, 'revoked'::text])))
+constraint session_entitlements.session_entitlements_unit_check CHECK ((unit = ANY (ARRAY['session'::text, 'half_day'::text, 'day'::text, 'hour'::text])))
 constraint session_entitlements.session_entitlements_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
 constraint session_entitlements.session_entitlements_workspace_id_granted_by_member_id_fkey FOREIGN KEY (workspace_id, granted_by_member_id) REFERENCES members(workspace_id, id)
 constraint session_entitlements.session_entitlements_workspace_id_id_key UNIQUE (workspace_id, id)
@@ -4668,7 +4692,7 @@ routine public.mcp_op_list_my_favorites(c mcp_call_context, p_args jsonb) -> jso
 routine public.mcp_op_list_my_invoices(c mcp_call_context, p_args jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:493917fb1749
 routine public.mcp_op_list_my_reservations(c mcp_call_context, p_args jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:2b2e5924064e
 routine public.mcp_op_list_my_session_bookings(c mcp_call_context, p_args jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:53ec2b9cdc3e
-routine public.mcp_op_list_my_session_holdings(c mcp_call_context, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:1f1a61d5a108
+routine public.mcp_op_list_my_session_holdings(c mcp_call_context, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:1b0d67c52179
 routine public.mcp_op_list_pending_validations(c mcp_call_context, p_args jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:7dce789802fb
 routine public.mcp_op_list_sessions(c mcp_call_context, p_args jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:356de27ced28
 routine public.mcp_op_list_setup_levels(c mcp_call_context, p_args jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:0a7fb5b9eb1f
@@ -5396,11 +5420,11 @@ routine public.session_check_in_v1(p_workspace_id uuid, p_request_id uuid, p_boo
 routine public.session_entitlement_freeze_v1(p_workspace_id uuid, p_request_id uuid, p_entitlement_id uuid, p_from date, p_to date) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:8ba8da53381b
 routine public.session_entitlement_give_back(p_workspace_id uuid, p_booking_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:e4188c0b9a7c
 routine public.session_entitlement_grant_v1(p_workspace_id uuid, p_request_id uuid, p_holder uuid, p_product_id uuid, p_reason text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:aa3ff22cb98d
-routine public.session_entitlement_product_for_sale(p_workspace_id uuid, p_product_id uuid, p_holder uuid) -> session_entitlement_products | function | invoker | volatile | exec:service_role | body:4f751b28d20e
+routine public.session_entitlement_product_for_sale(p_workspace_id uuid, p_product_id uuid, p_holder uuid) -> session_entitlement_products | function | invoker | volatile | exec:service_role | body:02931ae6f124
 routine public.session_entitlement_rules() -> trigger | function | invoker | volatile | exec:service_role | body:d628b9f8ff03
 routine public.session_entitlement_sell_v1(p_workspace_id uuid, p_request_id uuid, p_holder uuid, p_product_id uuid, p_policy text, p_reason text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:c751f253e505
 routine public.session_entitlement_snapshot(p_product session_entitlement_products) -> jsonb | function | invoker | immutable | exec:service_role | body:3e2e343cc260
-routine public.session_entitlement_take(p_workspace_id uuid, p_booking_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:25264437ee02
+routine public.session_entitlement_take(p_workspace_id uuid, p_booking_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:474c51c77958
 routine public.session_entitlements_follow_settlement(p_workspace_id uuid, p_invoice_id uuid) -> void | function | definer | volatile | exec:service_role | body:0de03e41dff5
 routine public.session_entitlements_on_counter_correction() -> trigger | function | definer | volatile | exec:service_role | body:6c9e3c99583d
 routine public.session_entitlements_on_counter_sale() -> trigger | function | definer | volatile | exec:service_role | body:3b3c49d4d315
@@ -5855,6 +5879,26 @@ routine public.upsert_usage_record(p_reservation_id uuid) -> uuid | function | d
 routine public.usage_record_on_reservation() -> trigger | function | definer | volatile | exec:authenticated,service_role | body:96dd21fe166c
 routine public.usage_records_for(p_workspace_id uuid, p_period text, p_member_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:b424f38a06f7
 routine public.usage_records_read_v1(p_workspace_id uuid, p_period text, p_member_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:31759c408b90
+routine public.use_catalogue_balance_v1(p_workspace_id uuid, p_member_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:b53bdfa2a6e7
+routine public.use_catalogue_credit_product(p_credit member_credits) -> uuid | function | definer | volatile | exec:service_role | body:ff073b2ec70c
+routine public.use_catalogue_drop_holdings(p_workspace_id uuid, p_table text, p_ids text[]) -> void | function | definer | volatile | exec:service_role | body:99ec17c87451
+routine public.use_catalogue_mirror_bands() -> trigger | function | definer | volatile | exec:service_role | body:6a453673a75c
+routine public.use_catalogue_mirror_credit_uses() -> trigger | function | definer | volatile | exec:service_role | body:428406a0edfe
+routine public.use_catalogue_mirror_credits() -> trigger | function | definer | volatile | exec:service_role | body:18e381c60328
+routine public.use_catalogue_mirror_extensions() -> trigger | function | definer | volatile | exec:service_role | body:a68c9d4b0a69
+routine public.use_catalogue_mirror_guest_passes() -> trigger | function | definer | volatile | exec:service_role | body:38f88d95915b
+routine public.use_catalogue_mirror_levels() -> trigger | function | definer | volatile | exec:service_role | body:ffd01594ec42
+routine public.use_catalogue_mirror_products() -> trigger | function | definer | volatile | exec:service_role | body:3e6f5a12faa5
+routine public.use_catalogue_mirror_share() -> trigger | function | definer | volatile | exec:service_role | body:445ad673f698
+routine public.use_catalogue_product_row(p_table text, r jsonb) -> jsonb | function | invoker | immutable | exec:service_role | body:fed5db545b7b
+routine public.use_catalogue_put_credit(p_credit_id uuid) -> uuid | function | definer | volatile | exec:service_role | body:f900a93f44d3
+routine public.use_catalogue_put_credit_use(r member_credit_uses) -> void | function | definer | volatile | exec:service_role | body:411af8422f7c
+routine public.use_catalogue_put_extension(x quota_extensions) -> void | function | definer | volatile | exec:service_role | body:36fccc61688d
+routine public.use_catalogue_put_guest_pass(g guest_passes) -> void | function | definer | volatile | exec:service_role | body:04783b3f457b
+routine public.use_catalogue_put_holding(p_workspace_id uuid, p_member_id uuid, p_product_id uuid, p_legacy jsonb, p_left integer, p_from date, p_until date) -> uuid | function | definer | volatile | exec:service_role | body:f863805c7ff6
+routine public.use_catalogue_put_levels(p_workspace_id uuid, p_levels jsonb) -> void | function | definer | volatile | exec:service_role | body:98517f41f2ed
+routine public.use_catalogue_put_product(p_workspace_id uuid, p_legacy jsonb, p_row jsonb) -> uuid | function | definer | volatile | exec:service_role | body:652b18313f7c
+routine public.use_catalogue_share_product(p_workspace_id uuid, p_pct integer) -> uuid | function | definer | volatile | exec:service_role | body:a31b47548289
 routine public.user_has_email(p_user_id uuid) -> boolean | function | definer | stable | exec:service_role | body:d235bec5f1fa
 routine public.validate_workspace_timezone() -> trigger | function | invoker | volatile | exec:authenticated,service_role | body:26b3aa3b74b7
 routine public.validation_requires(p_workspace_id uuid, p_type text, p_amount_cents integer) -> boolean | function | definer | stable | exec:service_role | body:a772dde0819a
@@ -5935,7 +5979,7 @@ routine public.workspace_readiness(p_workspace_id uuid) -> jsonb | function | de
 routine public.workspace_recorded_payments_v1(p_workspace_id uuid, p_from date, p_to date, p_after jsonb, p_limit integer) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:1a8386a29b37
 routine public.workspace_roles_export(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:28a091daecbb
 routine public.workspace_roles_import(p_workspace_id uuid, p_roles jsonb, p_mode text) -> void | function | definer | volatile | exec:service_role | body:c591069462d9
-routine public.workspace_setup_status(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:b6f833ff92dd
+routine public.workspace_setup_status(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:968b8993ad50
 routine public.workspace_status(p_workspace_id uuid, p_from text, p_to text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:3040dc2c43da
 routine public.workspace_tariff_vat_percent(p_workspace_id uuid) -> numeric | function | definer | stable | exec:service_role | body:3cebd09878ca
 routine public.workspace_tariff_vat_percent(p_workspace_id uuid, p_date date) -> numeric | function | definer | stable | exec:service_role | body:7fcabe234314
@@ -6111,6 +6155,7 @@ trigger counter_tse_connections.zz_system_columns_stamp CREATE TRIGGER zz_system
 trigger counter_tse_outages.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.counter_tse_outages FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger counter_tse_transactions.counter_tse_transactions_final_guard CREATE TRIGGER counter_tse_transactions_final_guard BEFORE DELETE OR UPDATE ON public.counter_tse_transactions FOR EACH ROW EXECUTE FUNCTION counter_tse_transactions_final_guard()
 trigger counter_tse_transactions.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.counter_tse_transactions FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger credit_products.credit_products_use_catalogue CREATE TRIGGER credit_products_use_catalogue AFTER INSERT OR DELETE OR UPDATE ON public.credit_products FOR EACH ROW EXECUTE FUNCTION use_catalogue_mirror_products()
 trigger credit_products.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.credit_products FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger currency_reference.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.currency_reference FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger customer_order_revisions.customer_order_revisions_frozen CREATE TRIGGER customer_order_revisions_frozen BEFORE DELETE OR UPDATE ON public.customer_order_revisions FOR EACH ROW EXECUTE FUNCTION customer_order_frozen()
@@ -6184,6 +6229,7 @@ trigger federation_inbox_receipts.zz_system_columns_stamp CREATE TRIGGER zz_syst
 trigger federation_keys.protect_federation_history CREATE TRIGGER protect_federation_history BEFORE DELETE OR UPDATE ON public.federation_keys FOR EACH ROW EXECUTE FUNCTION protect_federation_history()
 trigger federation_keys.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.federation_keys FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger fee_bands.fee_bands_contiguous CREATE CONSTRAINT TRIGGER fee_bands_contiguous AFTER INSERT OR DELETE OR UPDATE ON public.fee_bands DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION assert_fee_bands_contiguous()
+trigger fee_bands.fee_bands_use_catalogue CREATE TRIGGER fee_bands_use_catalogue AFTER INSERT OR DELETE OR UPDATE ON public.fee_bands FOR EACH ROW EXECUTE FUNCTION use_catalogue_mirror_bands()
 trigger fee_bands.realtime_deletion_signal CREATE TRIGGER realtime_deletion_signal AFTER DELETE ON public.fee_bands REFERENCING OLD TABLE AS old_rows FOR EACH STATEMENT EXECUTE FUNCTION realtime_deletion_signal()
 trigger fee_bands.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.fee_bands FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger financial_command_receipts.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.financial_command_receipts FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
@@ -6193,8 +6239,10 @@ trigger goods_delivery_movements.zz_system_columns_stamp CREATE TRIGGER zz_syste
 trigger guest_participation_audit.guest_participation_audit_append_only CREATE TRIGGER guest_participation_audit_append_only BEFORE DELETE OR UPDATE ON public.guest_participation_audit FOR EACH ROW EXECUTE FUNCTION guest_participation_audit_append_only()
 trigger guest_participation_audit.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.guest_participation_audit FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger guest_participations.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.guest_participations FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger guest_pass_offers.guest_pass_offers_use_catalogue CREATE TRIGGER guest_pass_offers_use_catalogue AFTER INSERT OR DELETE OR UPDATE ON public.guest_pass_offers FOR EACH ROW EXECUTE FUNCTION use_catalogue_mirror_products()
 trigger guest_pass_offers.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.guest_pass_offers FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger guest_passes.customer_subject_refused CREATE TRIGGER customer_subject_refused BEFORE INSERT OR UPDATE OF member_id ON public.guest_passes FOR EACH ROW EXECUTE FUNCTION reject_customer_subject('member_id')
+trigger guest_passes.guest_passes_use_catalogue CREATE TRIGGER guest_passes_use_catalogue AFTER INSERT OR DELETE OR UPDATE ON public.guest_passes FOR EACH ROW EXECUTE FUNCTION use_catalogue_mirror_guest_passes()
 trigger guest_passes.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.guest_passes FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger hmrc_submissions.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.hmrc_submissions FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger identity_authority.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.identity_authority FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
@@ -6320,7 +6368,9 @@ trigger mcp_runtime.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_sta
 trigger mcp_usage.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.mcp_usage FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger member_badges.customer_subject_refused CREATE TRIGGER customer_subject_refused BEFORE INSERT OR UPDATE OF member_id ON public.member_badges FOR EACH ROW EXECUTE FUNCTION reject_customer_subject('member_id')
 trigger member_badges.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.member_badges FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger member_credit_uses.member_credit_uses_use_catalogue CREATE TRIGGER member_credit_uses_use_catalogue AFTER INSERT OR DELETE OR UPDATE ON public.member_credit_uses FOR EACH ROW EXECUTE FUNCTION use_catalogue_mirror_credit_uses()
 trigger member_credit_uses.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.member_credit_uses FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger member_credits.member_credits_use_catalogue CREATE TRIGGER member_credits_use_catalogue AFTER INSERT OR DELETE OR UPDATE ON public.member_credits FOR EACH ROW EXECUTE FUNCTION use_catalogue_mirror_credits()
 trigger member_credits.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.member_credits FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger member_employment.customer_subject_refused CREATE TRIGGER customer_subject_refused BEFORE INSERT OR UPDATE OF member_id ON public.member_employment FOR EACH ROW EXECUTE FUNCTION reject_customer_subject('member_id')
 trigger member_employment.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.member_employment FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
@@ -6351,6 +6401,8 @@ trigger members.members_rebalance_credits CREATE TRIGGER members_rebalance_credi
 trigger members.members_return_guard CREATE TRIGGER members_return_guard BEFORE UPDATE OF status ON public.members FOR EACH ROW WHEN (((old.status = 'exited'::text) AND (new.status IS DISTINCT FROM old.status))) EXECUTE FUNCTION members_return_guard()
 trigger members.members_roles_released CREATE TRIGGER members_roles_released AFTER UPDATE OF status ON public.members FOR EACH ROW WHEN (((new.status = 'exited'::text) AND (old.status IS DISTINCT FROM 'exited'::text))) EXECUTE FUNCTION member_roles_released()
 trigger members.members_terms_by_command CREATE TRIGGER members_terms_by_command BEFORE UPDATE OF subscription_pct, status ON public.members FOR EACH ROW EXECUTE FUNCTION members_terms_by_command()
+trigger members.members_use_catalogue_gone CREATE TRIGGER members_use_catalogue_gone BEFORE DELETE ON public.members FOR EACH ROW EXECUTE FUNCTION use_catalogue_mirror_share()
+trigger members.members_use_catalogue_share CREATE TRIGGER members_use_catalogue_share AFTER INSERT OR UPDATE OF subscription_pct, status ON public.members FOR EACH ROW EXECUTE FUNCTION use_catalogue_mirror_share()
 trigger members.members_vies_guard CREATE TRIGGER members_vies_guard BEFORE INSERT OR UPDATE ON public.members FOR EACH ROW EXECUTE FUNCTION members_vies_guard()
 trigger members.members_zero_subscription_guard CREATE TRIGGER members_zero_subscription_guard BEFORE INSERT OR UPDATE OF subscription_pct, overage_policy ON public.members FOR EACH ROW EXECUTE FUNCTION members_zero_subscription_guard()
 trigger members.membership_fact_on_member_change CREATE TRIGGER membership_fact_on_member_change AFTER INSERT OR DELETE OR UPDATE OF status, user_id, workspace_id ON public.members FOR EACH ROW EXECUTE FUNCTION membership_fact_on_member_change()
@@ -6379,6 +6431,7 @@ trigger organisations.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_s
 trigger outgoing_payments.book_period_dated_guard CREATE TRIGGER book_period_dated_guard BEFORE INSERT ON public.outgoing_payments FOR EACH ROW EXECUTE FUNCTION book_period_dated_guard()
 trigger outgoing_payments.outgoing_payments_guard CREATE TRIGGER outgoing_payments_guard BEFORE DELETE OR UPDATE ON public.outgoing_payments FOR EACH ROW EXECUTE FUNCTION outgoing_payments_guard()
 trigger outgoing_payments.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.outgoing_payments FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger packages.packages_use_catalogue CREATE TRIGGER packages_use_catalogue AFTER INSERT OR DELETE OR UPDATE ON public.packages FOR EACH ROW EXECUTE FUNCTION use_catalogue_mirror_products()
 trigger packages.realtime_deletion_signal CREATE TRIGGER realtime_deletion_signal AFTER DELETE ON public.packages REFERENCING OLD TABLE AS old_rows FOR EACH STATEMENT EXECUTE FUNCTION realtime_deletion_signal()
 trigger packages.vat_rate_in_business CREATE TRIGGER vat_rate_in_business BEFORE INSERT OR UPDATE OF vat_rate_id, workspace_id ON public.packages FOR EACH ROW EXECUTE FUNCTION vat_rate_in_business('vat_rate_id', 'workspace_id')
 trigger packages.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.packages FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
@@ -6457,6 +6510,7 @@ trigger push_config.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_sta
 trigger push_endpoints.customer_subject_refused CREATE TRIGGER customer_subject_refused BEFORE INSERT OR UPDATE OF member_id ON public.push_endpoints FOR EACH ROW EXECUTE FUNCTION reject_customer_subject('member_id')
 trigger push_endpoints.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.push_endpoints FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger quota_extensions.quota_extensions_rebalance_credits CREATE TRIGGER quota_extensions_rebalance_credits AFTER INSERT OR DELETE ON public.quota_extensions FOR EACH ROW EXECUTE FUNCTION members_rebalance_credits()
+trigger quota_extensions.quota_extensions_use_catalogue CREATE TRIGGER quota_extensions_use_catalogue AFTER INSERT OR DELETE OR UPDATE ON public.quota_extensions FOR EACH ROW EXECUTE FUNCTION use_catalogue_mirror_extensions()
 trigger quota_extensions.realtime_deletion_signal CREATE TRIGGER realtime_deletion_signal AFTER DELETE ON public.quota_extensions REFERENCING OLD TABLE AS old_rows FOR EACH STATEMENT EXECUTE FUNCTION realtime_deletion_signal()
 trigger quota_extensions.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.quota_extensions FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger readiness_acknowledgements.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.readiness_acknowledgements FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
@@ -6752,5 +6806,6 @@ trigger workspaces.workspaces_seed_plans CREATE TRIGGER workspaces_seed_plans AF
 trigger workspaces.workspaces_seed_supplier_contact_roles CREATE TRIGGER workspaces_seed_supplier_contact_roles AFTER INSERT ON public.workspaces FOR EACH ROW EXECUTE FUNCTION supplier_contact_roles_seed_trigger()
 trigger workspaces.workspaces_seed_units CREATE TRIGGER workspaces_seed_units AFTER INSERT ON public.workspaces FOR EACH ROW EXECUTE FUNCTION workspace_units_seed_trigger()
 trigger workspaces.workspaces_stock_open CREATE TRIGGER workspaces_stock_open AFTER INSERT OR UPDATE OF feature_flags, country_code ON public.workspaces FOR EACH ROW EXECUTE FUNCTION workspaces_stock_open()
+trigger workspaces.workspaces_use_catalogue_levels CREATE TRIGGER workspaces_use_catalogue_levels AFTER INSERT OR UPDATE OF subscription_levels ON public.workspaces FOR EACH ROW EXECUTE FUNCTION use_catalogue_mirror_levels()
 trigger workspaces.workspaces_validate_timezone CREATE TRIGGER workspaces_validate_timezone BEFORE INSERT OR UPDATE OF timezone ON public.workspaces FOR EACH ROW EXECUTE FUNCTION validate_workspace_timezone()
 trigger workspaces.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.workspaces FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
