@@ -3122,6 +3122,7 @@ A payment-term profile says when an invoice or a bill falls due: the days after 
 **Good to know**
 
 - An invoice is due after its member's profile, else after the default profile, else after the days of the reminder settings. The date is fixed when the invoice is issued: changing a profile later moves no issued invoice.
+- What is printed follows the profile too: an invoice, a draft or proforma, a member's statement, agreement and payment letter print the payment clauses of the profile in force (the member's, else the default), and the business's own report those of the default. The law behind a late penalty and a recovery indemnity is quoted for the business's country. A clause the business wrote itself in its invoice mentions still wins.
 - A bill proposes its due date from its supplier's profile, else from the supplier's days.
 - The default profile is never retired: make another one the default first. A profile is never deleted.
 - The texts the business already printed as its payment conditions are kept in a built-in profile, **The business's terms**, which is the default where the reminder settings state their days.

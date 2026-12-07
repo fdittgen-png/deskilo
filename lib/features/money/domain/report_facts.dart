@@ -111,11 +111,16 @@ class WorkspaceFacts {
     this.services = const [],
     this.openDays = const [],
     this.hours = WorkHours.defaults,
+    this.terms,
   });
 
   final DateTime now;
   final Workspace? workspace;
   final bool association;
+
+  /// #4522 -- the business's payment terms in force: its default profile's clauses; null without profiles (the business's
+  /// own clause texts print, as before).
+  final PaymentTerms? terms;
   final List<Level> levels;
   final List<FloorPlan> plans;
 
