@@ -8000,6 +8000,7 @@ const Set<String> uiRoutes = {
   '/me/spaces',
   '/me/spaces/manage',
   '/me/discover',
+  '/me/calendar',
   '/me/messages',
   '/me/data',
   '/me/formats',
