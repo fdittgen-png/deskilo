@@ -22,6 +22,11 @@ begin
   if v_q.status <> 'accepted' then
     raise exception 'only an accepted quote is converted' using errcode = 'DKQ03';
   end if;
+  -- #4623: a quote with an order that stands is invoiced from its order
+  if exists (select 1 from public.customer_orders o
+              where o.origin_quote_id = v_q.id and o.status <> 'cancelled') then
+    raise exception 'this quote has an order: invoice the order' using errcode = 'DKQ03';
+  end if;
   select r.* into v_rev from public.customer_quote_decisions d
     join public.customer_quote_revisions r on r.id = d.revision_id where d.quote_id = v_q.id;
   select * into v_draft from public.standalone_invoice_drafts d

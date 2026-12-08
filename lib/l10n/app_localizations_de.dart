@@ -27427,6 +27427,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get orderFieldRequestedOn => 'Gewünscht bis';
 
   @override
+  String orderFromQuote(String reference) {
+    return 'Aus Angebot $reference';
+  }
+
+  @override
   String orderIncomplete(String missing) {
     return 'Der Auftrag ist noch nicht vollständig: $missing.';
   }
@@ -32148,6 +32153,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'Sie halten diese Antwort als Aussteller fest. Sie ist nicht die Unterschrift des Kunden und berechnet nichts.';
 
   @override
+  String get quoteMakeOrder => 'Auftrag anlegen';
+
+  @override
   String get quoteNewTitle => 'Neues Angebot';
 
   @override
@@ -32157,6 +32165,9 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get quoteNotAllowedAction =>
       'Sie dürfen das mit Angeboten in diesem Unternehmen nicht tun.';
+
+  @override
+  String get quoteOpenOrder => 'Auftrag öffnen';
 
   @override
   String quoteOrderLine(String value) {

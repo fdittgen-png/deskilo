@@ -1,0 +1,50 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
+CREATE OR REPLACE FUNCTION public.create_order_from_quote_v1(p_workspace_id uuid, p_quote_id uuid)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare
+  v_actor public.members;
+  v_q public.customer_quotes;
+  v_rev public.customer_quote_revisions;
+  v_o public.customer_orders;
+  v_new public.customer_order_revisions;
+begin
+  v_actor := public.customer_order_actor(p_workspace_id);
+  -- the quote row is the lock: two requests for the same quote meet here
+  select * into v_q from public.customer_quotes
+   where id = p_quote_id and workspace_id = p_workspace_id for update;
+  if v_q.id is null then raise exception 'unknown quote' using errcode = 'DKQ01'; end if;
+  select * into v_o from public.customer_orders o where o.origin_quote_id = v_q.id;
+  if v_o.id is not null then
+    return jsonb_build_object('order_id', v_o.id, 'status', v_o.status, 'replayed', true);
+  end if;
+  if v_q.status <> 'accepted' then
+    raise exception 'only an accepted quote becomes an order' using errcode = 'DKQ03';
+  end if;
+  if exists (select 1 from public.customer_quote_conversions c where c.quote_id = v_q.id)
+     or exists (select 1 from public.standalone_invoice_drafts d
+                 where d.origin_quote_id = v_q.id and d.status = 'issued') then
+    raise exception 'this quote was already invoiced' using errcode = 'DKQ03';
+  end if;
+  select r.* into v_rev from public.customer_quote_decisions d
+    join public.customer_quote_revisions r on r.id = d.revision_id where d.quote_id = v_q.id;
+  insert into public.customer_orders (workspace_id, subject_member_id, origin_quote_id)
+  values (p_workspace_id, v_q.subject_member_id, v_q.id)
+  returning * into v_o;
+  insert into public.customer_order_revisions
+    (order_id, workspace_id, revision, ordered_on, buyer_reference, notes, lines)
+  values (v_o.id, p_workspace_id, 1, public.workspace_today(p_workspace_id),
+          coalesce(nullif(v_rev.purchase_order, ''), v_rev.buyer_reference), v_rev.notes, v_rev.lines)
+  returning * into v_new;
+  insert into public.number_sequences (workspace_id, journal, prefix, date_part, reset)
+  select p_workspace_id, 'order', d.prefix, d.date_part, d.reset
+    from public.number_sequence_defaults('order') d
+  on conflict (workspace_id, journal) do nothing;
+  return jsonb_build_object('order_id', v_o.id, 'status', v_o.status, 'revision', v_new.revision,
+                            'version', v_new.draft_version, 'replayed', false);
+end
+$function$

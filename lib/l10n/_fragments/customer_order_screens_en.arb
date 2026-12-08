@@ -136,5 +136,22 @@
   "orderUnreached": "The answer did not come back, so it is not known whether this was done. Open the order to see where it stands.",
   "@orderUnreached": {
     "description": "sales orders: the orders list, editor and page (#4623)"
+  },
+  "quoteMakeOrder": "Create the order",
+  "@quoteMakeOrder": {
+    "description": "sales orders: an order made from an accepted quote (#4623 SO2)"
+  },
+  "quoteOpenOrder": "Open the order",
+  "@quoteOpenOrder": {
+    "description": "sales orders: an order made from an accepted quote (#4623 SO2)"
+  },
+  "orderFromQuote": "From quote {reference}",
+  "@orderFromQuote": {
+    "description": "sales orders: an order made from an accepted quote (#4623 SO2): the quote's reference, as numbered",
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
   }
 }

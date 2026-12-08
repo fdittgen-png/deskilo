@@ -9,7 +9,9 @@ import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_scope.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
 import 'package:deskilo/core/failure/app_failure.dart';
+import 'package:deskilo/features/money/domain/customer_order.dart';
 import 'package:deskilo/features/money/domain/customer_quote.dart';
+import 'package:deskilo/features/money/providers/customer_order_providers.dart';
 import 'package:deskilo/features/money/providers/customer_quote_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -44,7 +46,8 @@ void main() {
       revision: draft.draft!.revision,
       version: draft.draft!.draftVersion,
     );
-    expect((sentNow as CommandDone<QuoteSent>).value.reference, 'QUO-0003');
+    // QUO-0002 and QUO-0003 are the two accepted quotes the head seeds (the second became an order, #4623 SO2)
+    expect((sentNow as CommandDone<QuoteSent>).value.reference, 'QUO-0004');
     final after = await container.read(customerQuoteRepositoryProvider).quote(id, draft.id);
     expect(after.current!.totals!.totalCents, 78000);
 
@@ -69,7 +72,8 @@ void main() {
       'quote answers the same invoice whatever the request', () async {
     final id = (await container.read(currentWorkspaceProvider.future))!.id;
     final quotes = await container.read(customerQuotesProvider(id).future);
-    final accepted = quotes.singleWhere((q) => q.status == QuoteStatus.accepted);
+    // the accepted quote that waits for its invoice; the other became an order (#4623 SO2)
+    final accepted = quotes.singleWhere((q) => q.status == QuoteStatus.accepted && q.order == null);
     expect(accepted.decision!.accepted, isTrue);
     final commands = container.read(customerQuoteCommandProvider);
     final today = DateTime(2026, 11, 21);
@@ -101,5 +105,20 @@ void main() {
     final after = await container.read(customerQuoteRepositoryProvider).quote(id, accepted.id);
     expect(after.status, QuoteStatus.converted);
     expect(after.invoiceId, first.value.invoiceId);
+  });
+
+  test('#4623 SO2 the head\'s quote that became an order names it, the order names the quote, and the quote is '
+      'invoiced from its order only', () async {
+    final id = (await container.read(currentWorkspaceProvider.future))!.id;
+    final quotes = await container.read(customerQuotesProvider(id).future);
+    final withOrder = quotes.singleWhere((q) => q.order != null);
+    expect(withOrder.status, QuoteStatus.accepted);
+    expect(withOrder.invoicedFromOrder, isTrue);
+    final order = await container.read(customerOrderRepositoryProvider).orderById(id, withOrder.order!.id);
+    expect(order.status, OrderStatus.confirmed);
+    expect((order.originQuoteId, order.originQuoteReference), (withOrder.id, withOrder.reference));
+    expect(order.reference, withOrder.order!.reference);
+    final again = await container.read(customerOrderRepositoryProvider).fromQuote(id, withOrder.id);
+    expect((again.orderId, again.replayed), (order.id, true));
   });
 }

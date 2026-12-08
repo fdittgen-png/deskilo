@@ -29,6 +29,8 @@ AS $function$
         'recorded_by_issuer', true)
       from public.customer_quote_decisions d
       join public.customer_quote_revisions r on r.id = d.revision_id where d.quote_id = q.id),
+    'order', (select jsonb_build_object('order_id', o.id, 'reference', o.reference, 'status', o.status)
+      from public.customer_orders o where o.origin_quote_id = q.id),
     'conversion', (select jsonb_build_object('invoice_id', c.invoice_id, 'converted_at', c.converted_at)
       from public.customer_quote_conversions c where c.quote_id = q.id));
 $function$
