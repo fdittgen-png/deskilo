@@ -83,6 +83,8 @@ enum MasterDataKind {
     [WorkspaceFeature.moneyTab, WorkspaceFeature.placeBooking, WorkspaceFeature.carnets],
   ),
   feeBands(MasterDataGroup.catalogue, Routes.billing, Icons.stacked_bar_chart_outlined, [WorkspaceFeature.moneyTab]),
+  // #4718 -- every membership, pass and single use the business sells, on one page
+  useCatalogue(MasterDataGroup.catalogue, Routes.useCatalogue, Icons.style_outlined, [WorkspaceFeature.useCatalogue]),
   places(
     MasterDataGroup.placesAndStock,
     Routes.stockPlaces,
@@ -268,6 +270,7 @@ enum MasterDataKind {
     dayPackages => l10n.billingPackages,
     carnets => l10n.carnetsTitle,
     feeBands => l10n.billingFeeBands,
+    useCatalogue => l10n.useCatalogueTitle,
     sites => l10n.featureMultiSite,
   };
 
@@ -303,6 +306,7 @@ enum MasterDataKind {
     dayPackages => l10n.masterDataDayPackagesDesc,
     carnets => l10n.masterDataCarnetsDesc,
     feeBands => l10n.masterDataFeeBandsDesc,
+    useCatalogue => l10n.useCatalogueSubtitle,
     sites => l10n.masterDataSitesDesc,
   };
 

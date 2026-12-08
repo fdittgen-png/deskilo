@@ -3023,6 +3023,26 @@ Ein Bankkonto ist ein einziger Datensatz des Unternehmens: das Konto, in das sei
 - Ein Name, eine IBAN oder eine Kennung gehört nur zu einem Konto.
 - Ein nicht mehr genutztes Konto wird archiviert: Seine Auszüge behalten es.
 
+<!-- anchor: user.money.use.catalogue -->
+### Katalog der Mitgliedschaften und Karten
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Alles, was ein Kunde kauft, um das Unternehmen zu nutzen, steht auf einer Seite: die Mitgliedschaften, die Mehrfachkarten mit einer Zahl von Nutzungen und die Einzelnutzungen, die des Coworkings wie die des Studios. Jeder Eintrag sagt, was eine Nutzung ist (ein halber Tag, eine Einheit, ein Tag oder eine Stunde), wie viele Nutzungen er enthält oder welchen Anteil am Monat eine Mitgliedschaft erlaubt, wie lange die Nutzungen gelten und den Preis.
+
+**Schritte**
+
+1. Schalten Sie **Katalog der Mitgliedschaften und Karten** unter **Einstellungen**, dann **Funktionen** ein.
+2. Öffnen Sie **Einstellungen**, dann **Stammdaten**, dann **Katalog der Mitgliedschaften und Karten**. **Mitgliedschaften**, **Mehrfachkarten** und **Einzelnutzungen** listen, was angeboten wird; **Nicht mehr angeboten** listet den Rest.
+3. Tippen Sie auf einen Eintrag, um die Seite zu öffnen, auf der er bearbeitet wird: die Anteile und Preisstufen, die Karten und Tagespakete auf der Abrechnungsseite, die Gästepässe oder die Karten und Mitgliedschaften des Studios.
+4. Auf der Seite eines Mitglieds zeigt **Was es besitzt** seine laufende Mitgliedschaft und die Nutzungen, die ihm in jeder Einheit bleiben.
+
+**Gut zu wissen**
+
+- Eine Mitgliedschaft nach Anteil wird nach der Preisstufe berechnet, in die ihr Anteil fällt: Ändert sich eine Stufe, ändert sich hier ihr Preis.
+- Ein Tagespaket gilt bis zum Ende des Monats, in dem es gekauft wurde; eine Karte für ihre Monate oder ohne Ablauf.
+- Die Seite dient zum Lesen und Finden: Ein Eintrag wird weiterhin auf der Seite geändert, die ihn führt.
+
 <!-- anchor: user.money.expense.categories -->
 ### Ausgabenkategorien
 

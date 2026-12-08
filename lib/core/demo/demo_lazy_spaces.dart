@@ -181,8 +181,11 @@ class DemoLazySpaces {
 
   /// #4566 -- the space's invoice commands read its business as it stands when
   /// a document is issued: the language the document is frozen in comes from it.
-  DemoSpaceParts _issuing(DemoSpaceParts space) =>
-      space..money.standaloneInvoiceCommands.business ??= space.workspaces;
+  DemoSpaceParts _issuing(DemoSpaceParts space) => space
+    ..money.standaloneInvoiceCommands.business ??= space.workspaces
+    // #4718 -- the space's catalogue reads its carnets and its people
+    ..money.useCatalogue.credits ??= space.credits
+    ..money.useCatalogue.business ??= space.workspaces;
 
   /// #3846 — the spaces built so far: the main space, and each other space
   /// from its first read.

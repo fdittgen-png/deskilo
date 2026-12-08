@@ -2602,6 +2602,12 @@
       "capabilities": []
     },
     {
+      "key": "useCatalogue",
+      "maturity": "beta",
+      "lifecycle": "active",
+      "capabilities": []
+    },
+    {
       "key": "validationChain",
       "maturity": "beta",
       "lifecycle": "active",
