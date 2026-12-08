@@ -33,8 +33,10 @@ Future<InMemorySessionProducts> _pump(
     ProviderScope(
       overrides: [
         ...standardTestOverrides(sessionProducts: repo),
+        // #4718 P3: with the one catalogue on, this page is the catalogue filtered to sessions
+        // (use_catalogue_editor_test); here the studio's own list, so the catalogue is off.
         enabledFeaturesSyncProvider.overrideWithValue(
-          WorkspaceFeature.values.toSet(),
+          {...WorkspaceFeature.values}..remove(WorkspaceFeature.useCatalogue),
         ),
       ],
       child: const DeskiloApp(),
