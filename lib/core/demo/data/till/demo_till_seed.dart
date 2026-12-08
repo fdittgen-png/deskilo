@@ -1,0 +1,112 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #4367, #4372, #4576 -- the Demo till's book as a visitor finds it: seeded sales paid in cash or by a card read back
+// from the terminal's journal, the morning's open sale whose card answer was lost, and the gift baskets sold by tag.
+part of '../demo_till.dart';
+
+extension _DemoTillSeed on DemoTill {
+  /// #4367 -- a sale finalized on [tillId] at [at], in the book and the drawer's session (demo_till_saturday): paid in
+  /// cash, or (#4576, [card]) by a card whose answer was lost and then read back from the terminal's journal. Each line is
+  /// priced as a drafted one is: its unit price times its exact quantity.
+  void _seedSale(String id, String tillId, DateTime at, List<DemoSeededLine> sold, {bool card = false}) {
+    final lines = [
+      for (final (no, l) in sold.indexed)
+        CounterBookLine(
+          id: '$id-line-${no + 1}',
+          lineNo: no + 1,
+          label: l.label,
+          quantity: l.quantity,
+          unit: l.unit,
+          grossMinor: _times(l.each, l.quantity),
+          goods: l.goods,
+        ),
+    ];
+    final gross = lines.fold(0, (a, l) => a + l.grossMinor);
+    final tax = _tax(gross);
+    final totals = TillTotals(netMinor: gross - tax, taxMinor: tax, grossMinor: gross, currency: currency);
+    final sale = _Rec(id: id, kind: 'sale', lines: lines, totals: totals)..state = 'finalized'..number = _s.number()
+      ..tillId = tillId..finalizedAt = at;
+    final tender = 'demo-tender-${++_s.tenderSeq}';
+    sale.tenders.add(card
+        ? CounterBookTender(
+            id: tender,
+            part: 1,
+            kind: 'card',
+            amountMinor: gross,
+            state: 'accepted',
+            providerKey: 'dk-$tender',
+            providerRef: 'journal-$tender',
+          )
+        : CounterBookTender(id: tender, part: 1, kind: 'cash', amountMinor: gross, state: 'accepted'));
+    _s.book[id] = sale;
+    (card ? drawer?.recordCardSale : drawer?.recordCashSale)?.call(tillId, gross, number: sale.number);
+  }
+
+  /// The Demo's book as a visitor finds it: two oat milks and a bag of beans sold for cash, and a bag of beans whose
+  /// card answer was lost at the terminal, waiting for the terminal's journal to be read.
+  /// Opens the book with one cash sale and one sale whose card answer was lost.
+  void _seed() {
+    TillTotals totals(int gross) => TillTotals(netMinor: gross - _tax(gross), taxMinor: _tax(gross), grossMinor: gross, currency: currency);
+    CounterBookLine line(String receipt, int no, String label, String quantity, String unit, int gross) =>
+        CounterBookLine(id: '$receipt-line-$no', lineNo: no, label: label, quantity: quantity, unit: unit, grossMinor: gross, goods: true);
+    final milk = DemoStockRegistry.catalogue['demo-item-milk']!.$2;
+    final beans = DemoStockRegistry.catalogue['demo-item-beans']!.$2;
+    const sold = 'demo-receipt-seed-1';
+    final cash = _Rec(id: sold, kind: 'sale', lines: [line(sold, 1, 'Oat milk', '2', 'l', 2 * milk), line(sold, 2, _beansName, '1', 'kg', beans)], totals: totals(2 * milk + beans))
+      ..state = 'finalized'
+      ..number = _s.number()
+      ..finalizedAt = DateTime.utc(2026, 11, 23, 9);
+    cash.tenders.add(CounterBookTender(id: 'demo-tender-${++_s.tenderSeq}', part: 1, kind: 'cash', amountMinor: 2 * milk + beans, state: 'accepted'));
+    _s.book[sold] = cash;
+    const open = 'demo-receipt-seed-2';
+    final waiting = _Rec(id: open, kind: 'sale', lines: [line(open, 1, _beansName, '1', 'kg', beans)], totals: totals(beans), revision: ++_s.revision);
+    final card = CounterBookTender(
+      id: 'demo-tender-${++_s.tenderSeq}',
+      part: 1,
+      kind: 'card',
+      amountMinor: beans,
+      state: 'unknown',
+      providerKey: 'dk-demo-terminal-0001',
+    );
+    waiting.tenders.add(card);
+    _s.offered[card.id] = waiting.revision;
+    _s.book[open] = waiting;
+    _s.drafts[open] = TillDraft(
+      receiptId: open,
+      revision: waiting.revision,
+      totals: waiting.totals,
+      lines: [TillPricedLine(label: _beansName, grossMinor: beans, quantity: '1')],
+      issueReceipt: 'supported',
+    );
+  }
+
+  /// #4372 -- the shop's tagged pieces at the counter: two gift baskets sold by their tags, one corrected and taken
+  /// back by its tag; the other is still the customer's.
+  void _seedGiftBaskets() {
+    final each = _unstocked['demo-item-basket']!;
+    TillTotals totals(int gross) =>
+        TillTotals(netMinor: gross - _tax(gross), taxMinor: _tax(gross), grossMinor: gross, currency: currency);
+    CounterBookLine line(String id, String quantity, int gross, {List<String> pieces = const [], String? corrects}) =>
+        CounterBookLine(id: id, lineNo: 1, label: _basketName, quantity: quantity, unit: 'piece', grossMinor: gross,
+            goods: true, pieces: pieces, correctsLineId: corrects);
+    const sold = 'demo-receipt-baskets';
+    final sale = _Rec(id: sold, kind: 'sale', totals: totals(2 * each),
+        lines: [line('$sold-line-1', '2', 2 * each, pieces: _giftBasketTags.take(2).toList())])
+      ..state = 'finalized'
+      ..number = _s.number()
+      ..finalizedAt = DateTime.utc(2026, 11, 23, 11);
+    final tender = ++_s.tenderSeq;
+    sale.tenders.add(
+        CounterBookTender(id: 'demo-tender-$tender', part: 1, kind: 'cash', amountMinor: 2 * each, state: 'accepted'));
+    _s.book[sold] = sale;
+    const back = 'demo-correction-baskets';
+    final correction = _Rec(id: back, kind: 'correction', correctsId: sold, reason: 'Gift basket brought back',
+        totals: totals(each), lines: [line('$back-line-1', '1', each, corrects: '$sold-line-1')])
+      ..state = 'finalized'
+      ..number = _s.number()
+      ..finalizedAt = DateTime.utc(2026, 11, 23, 12);
+    correction.returned['$back-line-1'] = counterQuantityUnits('1');
+    _s.book[back] = correction;
+    _s.piecesBack.add(_giftBasketTags.first);
+  }
+}

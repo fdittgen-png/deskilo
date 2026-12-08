@@ -1,0 +1,130 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #4366, #4372, #4611 -- a correction at the Demo's till: a new receipt citing the sale, its lines credited up to
+// what is left of the original, the passes it sold taken back, a German till's correction frozen with its TSE; its
+// money refunded and its goods (and tagged pieces) taken back.
+part of '../demo_till.dart';
+
+extension _DemoTillCorrection on DemoTill {
+  /// #4611 -- the whole of the sale [receiptId] taken back, as the cashier corrects it.
+  Future<String> _takeBackWhole(String workspaceId, String id, String receiptId, {required String reason}) =>
+      correct(workspaceId, requestId: id, originalId: receiptId, reason: reason,
+      lines: [for (final l in _s.book[receiptId]!.lines) CounterBookQuantity(lineId: l.id, quantity: l.quantity)]);
+
+  Future<String> _correct(String workspaceId, {required String requestId, required String originalId, required List<CounterBookQuantity> lines, required String reason}) async {
+    final again = _s.replayed[requestId];
+    if (again is String) return again;
+    final orig = _s.book[originalId];
+    if (orig == null || orig.state != 'finalized' || orig.kind != 'sale') throw _refused(DkCode.dkl04, 'only a finalized sale is corrected');
+    final view = CounterBook([for (final r in _s.book.values) r.read()]);
+    final made = <CounterBookLine>[];
+    var gross = 0;
+    var tax = 0;
+    for (final q in lines) {
+      final line = orig.lines.where((l) => l.id == q.lineId).firstOrNull;
+      if (line == null || made.any((m) => m.correctsLineId == line.id)) throw _refused(DkCode.dkl08, '{"reason":"line_unknown"}');
+      final units = counterQuantityUnits(q.quantity);
+      final left = counterQuantityUnits(view.leftOf(line));
+      if (units <= 0) throw _refused(DkCode.dkl08, '{"reason":"quantity"}');
+      if (units > left) throw _refused(DkCode.dkl08, '{"reason":"beyond_original","left":"${counterQuantityText(left)}"}');
+      final credited = _s.credited(line.id);
+      final amount = units == left ? line.grossMinor - credited : (line.grossMinor * units / counterQuantityUnits(line.quantity)).round();
+      gross += amount;
+      tax += _tax(amount);
+      made.add(CounterBookLine(
+        id: 'demo-correction-${_s.book.length + 1}-line-${made.length + 1}',
+        lineNo: made.length + 1,
+        label: line.label,
+        quantity: counterQuantityText(units),
+        unit: line.unit,
+        grossMinor: amount,
+        goods: line.goods,
+        correctsLineId: line.id,
+      ));
+    }
+    if (made.isEmpty || gross <= 0) throw _refused(DkCode.dkl08, '{"reason":"empty"}');
+    _passesCorrected(made);
+    final rec = _Rec(
+      id: 'demo-correction-${_s.book.length + 1}',
+      kind: 'correction',
+      lines: made,
+      totals: TillTotals(netMinor: gross - tax, taxMinor: tax, grossMinor: gross, currency: orig.totals.currency),
+      correctsId: orig.id,
+      reason: reason,
+    )
+      ..state = 'finalized'
+      ..number = _s.number()
+      ..finalizedAt = DateTime.utc(2026, 11, 23, 10, _s.sales);
+    _s.book[rec.id] = rec;
+    final sold = _s.frozen[orig.id];
+    if (tse != null && sold != null) _s.frozen[rec.id] = _correctionFrozen(sold, orig, rec); // #4611
+    return _s.replayed[requestId] = rec.number;
+  }
+
+  /// #4611 -- a German till's correction is frozen with what its TSE signed, the amounts it credits negative, as the
+  /// server's correction is: the sale's document with the correction's lines, totals and the original it cites.
+  Map<String, Object?> _correctionFrozen(Map<String, Object?> sold, _Rec orig, _Rec rec) {
+    final t = rec.totals;
+    final amounts = {'net_minor': '${t.netMinor}', 'tax_minor': '${t.taxMinor}', 'gross_minor': '${t.grossMinor}'};
+    return {
+      ...sold,
+      'number': rec.number,
+      'lines': [
+        for (final l in rec.lines)
+          demoTillFrozenLine(TillLine(itemId: '', name: l.label, quantity: l.quantity, unit: l.unit), l.grossMinor,
+              _tax(l.grossMinor), vatPercent: vatPercent, currency: currency),
+      ],
+      'totals': {...amounts, 'currency': currency},
+      'tax_breakdown': [
+        {'percent': vatPercent, 'category': 'S', ...amounts},
+      ],
+      'corrects': {'receipt_id': orig.id, 'number': orig.number, 'reason': rec.reason},
+      'tse': tse!.sign(number: rec.number, at: DateTime.utc(2026, 11, 23, 10, _s.sales), grossMinor: -t.grossMinor,
+          currency: currency),
+    };
+  }
+
+  Future<void> _refund(String workspaceId, {required String requestId, required String correctionId, required List<CounterRefundPart> parts}) async {
+    if (_s.replayed.containsKey(requestId)) return;
+    final rec = _s.correction(correctionId);
+    final sum = parts.fold<int>(0, (a, p) => a + p.amountMinor);
+    if (parts.any((p) => p.amountMinor <= 0 || (p.kind != 'cash' && p.kind != 'other'))) throw _refused(DkCode.dkl06, 'refund_part');
+    if (rec.refunded + sum > rec.totals.grossMinor) throw _refused(DkCode.dkl08, '{"reason":"refund_beyond"}');
+    rec.refunded += sum;
+    _s.replayed[requestId] = true;
+  }
+
+  Future<void> _returnGoods(String workspaceId, {required String requestId, required String correctionId, required List<CounterBookQuantity> lines}) async {
+    if (_s.replayed.containsKey(requestId)) return;
+    final rec = _s.correction(correctionId);
+    final moves = <String, int>{};
+    final back = <String>{};
+    for (final q in lines) {
+      final line = rec.lines.where((l) => l.id == q.lineId && l.goods).firstOrNull;
+      if (line == null || moves.containsKey(line.id)) throw _refused(DkCode.dkl08, '{"reason":"line_unknown"}');
+      final units = counterQuantityUnits(q.quantity);
+      if (units <= 0 || units > counterQuantityUnits(line.quantity) - (rec.returned[line.id] ?? 0)) {
+        throw _refused(DkCode.dkl08, '{"reason":"return_beyond"}');
+      }
+      // #4372 -- a line that sold pieces takes back the pieces named: each one it sold and still out, as many as come
+      // back
+      final sale = _s.book[rec.correctsId]?.lines.where((o) => o.id == line.correctsLineId).firstOrNull;
+      final sold = sale?.pieces ?? const <String>[];
+      if (sold.isNotEmpty && q.pieces.isEmpty) throw _refused(DkCode.dkg25, 'name the pieces that come back');
+      for (final t in q.pieces) {
+        if (!sold.contains(t) || _s.piecesBack.contains(t) || !back.add(t)) {
+          throw _refused(DkCode.dkl08, '{"reason":"piece","tag":"$t"}');
+        }
+      }
+      if (q.pieces.isNotEmpty && counterQuantityUnits('${q.pieces.length}') != units) {
+        throw _refused(DkCode.dkl08, '{"reason":"piece"}');
+      }
+      moves[line.id] = units;
+    }
+    for (final e in moves.entries) {
+      rec.returned[e.key] = (rec.returned[e.key] ?? 0) + e.value;
+    }
+    _s.piecesBack.addAll(back);
+    _s.replayed[requestId] = true;
+  }
+}
