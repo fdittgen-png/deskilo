@@ -676,6 +676,7 @@ Vuole sapere che cosa invia l'app quando qualcosa va storto, oppure impedirlo.
 - Indica la versione dell'app, la piattaforma, il tipo di errore e il punto dell'app in cui è avvenuto. Non contiene mai ciò che ha digitato, il testo dell'errore, un indirizzo e-mail, un nome o una chiave.
 - Ogni persona invia al massimo un numero stabilito di segnalazioni all'ora, una segnalazione ha una dimensione massima e l'installazione elimina le segnalazioni dopo un numero stabilito di giorni. L'operatore stabilisce tutti e tre.
 - Disattivato, nulla lascia il dispositivo: l'errore resta nel registro di questo dispositivo. Un assistente collegato al Suo account non invia mai una segnalazione.
+- Dove un'azienda attiva **Tempi dei moduli**, lo stesso interruttore consente anche all'app di inviare quanto ha impiegato ogni modulo a comparire e cosa ha atteso: lo schema di indirizzo del modulo, i nomi di ciò che ha caricato e la durata di ogni parte. Mai un identificativo, un valore digitato, un indirizzo e-mail o un nome; l'installazione li ripulisce di nuovo prima di conservarli. Disattivato, nessun tempo lascia il dispositivo.
 
 **Vedi anche:** [I suoi dati, i suoi diritti](help:user.privacy.consent)
 

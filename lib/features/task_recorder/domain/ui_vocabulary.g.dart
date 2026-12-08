@@ -5301,6 +5301,7 @@ const Set<String> uiKeys = {
   'to-deliver',
   'tpl-tiny',
   'trace-report',
+  'trace-timing',
   'tse-close',
   'tse-connect-submit',
   'tse-day-return',

@@ -27,6 +27,7 @@ import 'core/notifications/deferred_notification_service.dart';
 import 'core/notifications/local_notification_service.dart';
 import 'core/notifications/notification_providers.dart';
 import 'core/notifications/notification_taps.dart';
+import 'core/trace/timings/timing_hooks.dart' show TimingProviderObserver;
 import 'core/trace/trace_hooks.dart';
 import 'core/trace/trace_logger.dart';
 import 'core/trace/trace_provider_observer.dart';
@@ -130,7 +131,7 @@ Future<void> main() async {
   void startApp() => runApp(
     ProviderScope(
       // #742 — every provider failure lands in the trace.
-      observers: const [TraceProviderObserver()],
+      observers: const [TraceProviderObserver(), TimingProviderObserver()], // #4731 a provider's time, while measured
       // #3103 — no tenfold retry of a denial; two quick ones for a blip.
       retry: readRetry,
       overrides: [
