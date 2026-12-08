@@ -245,6 +245,11 @@ const List<RouteCoverage> routeCoverage = [
     category: ProtectedSurface.operator,
   ),
   RouteCoverage(
+    '/installation/diagnostics',
+    CoverageStatus.excluded,
+    category: ProtectedSurface.operator,
+  ),
+  RouteCoverage(
     '/settings/assistants',
     CoverageStatus.excluded,
     category: ProtectedSurface.provider,

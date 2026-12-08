@@ -44,6 +44,7 @@ abstract final class Routes {
   static const events = '/events';
   static const features = '/features';
   static const installationAssistants = '/installation/assistants';
+  static const installationDiagnostics = '/installation/diagnostics'; // #4731
   static const invoiceRegister = '/invoice-register';
   static const invoices = '/invoices';
   static const invoicingStandaloneNew = '/invoicing/standalone/new';

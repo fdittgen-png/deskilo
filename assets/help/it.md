@@ -7734,6 +7734,27 @@ Gestisce l'installazione e vuole vedere che cosa è andato storto nelle app coll
 
 **Vedi anche:** [Inviare le segnalazioni di errore](help:user.privacy.error-reports)
 
+### Diagnostica
+
+**Destinatari:** Operatore
+
+Gestisce l'installazione e vuole vedere, in un solo posto, cosa è andato storto nelle app e dove va il tempo di ogni modulo.
+
+**Passaggi**
+
+1. Apra **Posti**. Come operatore dell'installazione vede **Diagnostica** accanto a **Crea un'attività**.
+2. **Errori** elenca le segnalazioni di errore, prima le più recenti, come in Segnalazioni di errore.
+3. **Prestazioni** elenca i moduli aperti nel periodo scelto (l'ultimo giorno, l'ultima settimana o le ultime due), prima i più lenti: quante volte è stato aperto ciascuno, quanto ha impiegato di solito a comparire e quanto le aperture lente.
+4. Tocchi un modulo per vedere dove è andato il suo tempo: i dati caricati, le chiamate al server, le attività come un PDF e i fotogrammi lenti, ognuno con il totale, il caso lento e il più lungo, poi le attese più lunghe del modulo.
+
+**Da sapere**
+
+- I tempi arrivano solo dalle aziende che hanno attivato **Tempi dei moduli**, e solo dalle persone il cui interruttore Privacy consente le segnalazioni di errore.
+- Un tempo indica il modulo con lo schema del suo indirizzo e ciò che ha atteso con il suo nome, mai un identificativo, un valore digitato, un indirizzo e-mail o un nome; l'installazione li ripulisce di nuovo prima di conservarli.
+- Nelle impostazioni, **Tempi dei moduli per persona e ora**, **Tempo di modulo più breve conservato**, **Conservare i tempi dei moduli** e **Tempi dei moduli per invio** stabiliscono quanti ne arrivano e per quanto tempo.
+
+**Vedi anche:** [Segnalazioni di errore](help:user.advanced.error-reports)
+
 ### Il registratore di attività e le visite guidate
 
 **Destinatari:** Tutti

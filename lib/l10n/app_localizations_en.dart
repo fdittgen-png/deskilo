@@ -10100,6 +10100,110 @@ class AppLocalizationsEn extends AppLocalizations {
   String get devicesColStatus => 'Status';
 
   @override
+  String get diagnosticsErrorsTab => 'Errors';
+
+  @override
+  String diagnosticsFormLine(String opened, String p50, String p95) {
+    return '$opened · usually $p50 · slow $p95';
+  }
+
+  @override
+  String get diagnosticsForms => 'Forms, the slowest first';
+
+  @override
+  String get diagnosticsKindFrame => 'Slow frame';
+
+  @override
+  String get diagnosticsKindProvider => 'Data';
+
+  @override
+  String get diagnosticsKindRpc => 'Server call';
+
+  @override
+  String get diagnosticsKindScreen => 'Showing the form';
+
+  @override
+  String get diagnosticsKindTask => 'Task';
+
+  @override
+  String get diagnosticsLongestSpans => 'Its longest waits';
+
+  @override
+  String get diagnosticsLongestTasks => 'Longest tasks';
+
+  @override
+  String diagnosticsMs(int ms) {
+    String _temp0 = intl.Intl.pluralLogic(
+      ms,
+      locale: localeName,
+      other: '$ms ms',
+      one: '1 ms',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get diagnosticsNone =>
+      'No timings yet. A business sends them once it turns on Form timings and its people allow error reports.';
+
+  @override
+  String diagnosticsOpened(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Opened $n times',
+      one: 'Opened once',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String diagnosticsPartLine(
+    String times,
+    String total,
+    String p95,
+    String max,
+  ) {
+    return '$times · $total in all · slow $p95 · longest $max';
+  }
+
+  @override
+  String get diagnosticsPerformanceTab => 'Performance';
+
+  @override
+  String diagnosticsSpanLine(String duration, String started) {
+    return '$duration, from $started after opening';
+  }
+
+  @override
+  String diagnosticsTimes(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n times',
+      one: 'once',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get diagnosticsTitle => 'Diagnostics';
+
+  @override
+  String get diagnosticsWhereTimeWent => 'Where the time went';
+
+  @override
+  String diagnosticsWindow(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: 'Last $hours hours',
+      one: 'Last hour',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get directoryApproximate => 'Approximate address location';
 
   @override

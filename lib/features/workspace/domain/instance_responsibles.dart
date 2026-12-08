@@ -9,6 +9,7 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import 'instance_trace_report.dart';
+import 'instance_trace_timings.dart';
 
 /// What the signed-in person is for the installation.
 enum InstanceRole { owner, delegate }
@@ -133,4 +134,11 @@ abstract interface class InstanceRepository {
   /// when given; for the installation's operator only (the server refuses
   /// anyone else). A server without them answers none.
   Future<List<InstanceTraceReport>> traceReports({DateTime? before});
+
+  /// #4731 — the forms' timings sent since [since]: every form, the slowest first, and the longest tasks; for the
+  /// installation's operator only. A server without them answers none.
+  Future<TimingOverview> timingOverview({required DateTime since});
+
+  /// #4731 — where the time of the form [route] went since [since]; for the installation's operator only.
+  Future<FormBreakdown> formBreakdown(String route, {required DateTime since});
 }

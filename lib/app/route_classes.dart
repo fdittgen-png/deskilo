@@ -212,6 +212,7 @@ const List<RouteRule> routeRules = [
   RouteRule('/assistants/connect', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.form),
   RouteRule('/database/assistant-approvals', RouteClass.nativeAccount),
   RouteRule('/installation/assistants', RouteClass.nativeAccount),
+  RouteRule('/installation/diagnostics', RouteClass.nativeAccount), // #4731
   RouteRule('/settings/assistants', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.form),
   RouteRule('/settings/assistant-setup', RouteClass.workspace, namesRole: true, place: 'drawer-settings', measure: PageMeasure.form),
   // #3603 — workspace routes for authorization, the kiosk's own chrome.

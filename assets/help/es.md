@@ -7734,6 +7734,27 @@ Usted opera la instalación y quiere ver qué falló en las apps conectadas a el
 
 **Véase también:** [Enviar informes de error](help:user.privacy.error-reports)
 
+### Diagnóstico
+
+**Público:** Operador/a
+
+Usted gestiona la instalación y quiere ver, en un solo lugar, qué falló en las apps y en qué se va el tiempo de cada formulario.
+
+**Pasos**
+
+1. Abra **Lugares**. Como operador de la instalación verá **Diagnóstico** junto a **Crear un negocio**.
+2. **Errores** lista los informes de error, primero los más recientes, como en Informes de error.
+3. **Rendimiento** lista los formularios abiertos en el periodo elegido (el último día, la última semana o las dos últimas), primero los más lentos: cuántas veces se abrió cada uno, cuánto tardó normalmente en mostrarse y cuánto tardaron las aperturas lentas.
+4. Toque un formulario para ver en qué se fue su tiempo: los datos que cargó, las llamadas al servidor, las tareas como un PDF y los fotogramas lentos, cada uno con su total, su caso lento y el más largo, y luego las esperas más largas del formulario.
+
+**Conviene saber**
+
+- Los tiempos solo llegan de las empresas que activaron **Tiempos de los formularios**, y solo de las personas cuyo interruptor de Privacidad permite los informes de error.
+- Un tiempo nombra el formulario por su patrón de dirección y lo que esperó por su nombre, nunca un identificador, un valor escrito, una dirección de correo o un nombre; la instalación los limpia de nuevo antes de guardarlos.
+- En los ajustes, **Tiempos de formularios por persona y hora**, **Tiempo de formulario más corto conservado**, **Conservar los tiempos de formularios** y **Tiempos de formularios por envío** fijan cuántos llegan y durante cuánto tiempo.
+
+**Véase también:** [Informes de error](help:user.advanced.error-reports)
+
 ### El grabador de tareas y las visitas guiadas
 
 **Público:** Todos

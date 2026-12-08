@@ -15909,6 +15909,131 @@ abstract class AppLocalizations {
   /// **'Status'**
   String get devicesColStatus;
 
+  /// #4731 Diagnostics page (platform admin): diagnosticsErrorsTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Errors'**
+  String get diagnosticsErrorsTab;
+
+  /// #4731 Diagnostics page (platform admin): diagnosticsFormLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{opened} · usually {p50} · slow {p95}'**
+  String diagnosticsFormLine(String opened, String p50, String p95);
+
+  /// #4731 Diagnostics page (platform admin): diagnosticsForms.
+  ///
+  /// In en, this message translates to:
+  /// **'Forms, the slowest first'**
+  String get diagnosticsForms;
+
+  /// #4731 Diagnostics page (platform admin): diagnosticsKindFrame.
+  ///
+  /// In en, this message translates to:
+  /// **'Slow frame'**
+  String get diagnosticsKindFrame;
+
+  /// #4731 Diagnostics page (platform admin): diagnosticsKindProvider.
+  ///
+  /// In en, this message translates to:
+  /// **'Data'**
+  String get diagnosticsKindProvider;
+
+  /// #4731 Diagnostics page (platform admin): diagnosticsKindRpc.
+  ///
+  /// In en, this message translates to:
+  /// **'Server call'**
+  String get diagnosticsKindRpc;
+
+  /// #4731 Diagnostics page (platform admin): diagnosticsKindScreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing the form'**
+  String get diagnosticsKindScreen;
+
+  /// #4731 Diagnostics page (platform admin): diagnosticsKindTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Task'**
+  String get diagnosticsKindTask;
+
+  /// #4731 Diagnostics page (platform admin): diagnosticsLongestSpans.
+  ///
+  /// In en, this message translates to:
+  /// **'Its longest waits'**
+  String get diagnosticsLongestSpans;
+
+  /// #4731 Diagnostics page (platform admin): diagnosticsLongestTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Longest tasks'**
+  String get diagnosticsLongestTasks;
+
+  /// #4731 Diagnostics page (platform admin): diagnosticsMs.
+  ///
+  /// In en, this message translates to:
+  /// **'{ms, plural, =1{1 ms} other{{ms} ms}}'**
+  String diagnosticsMs(int ms);
+
+  /// #4731 Diagnostics page (platform admin): diagnosticsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No timings yet. A business sends them once it turns on Form timings and its people allow error reports.'**
+  String get diagnosticsNone;
+
+  /// #4731 Diagnostics page (platform admin): diagnosticsOpened.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{Opened once} other{Opened {n} times}}'**
+  String diagnosticsOpened(int n);
+
+  /// #4731 Diagnostics page (platform admin): diagnosticsPartLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{times} · {total} in all · slow {p95} · longest {max}'**
+  String diagnosticsPartLine(
+    String times,
+    String total,
+    String p95,
+    String max,
+  );
+
+  /// #4731 Diagnostics page (platform admin): diagnosticsPerformanceTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Performance'**
+  String get diagnosticsPerformanceTab;
+
+  /// #4731 Diagnostics page (platform admin): diagnosticsSpanLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{duration}, from {started} after opening'**
+  String diagnosticsSpanLine(String duration, String started);
+
+  /// #4731 Diagnostics page (platform admin): diagnosticsTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{once} other{{n} times}}'**
+  String diagnosticsTimes(int n);
+
+  /// #4731 Diagnostics page (platform admin): diagnosticsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Diagnostics'**
+  String get diagnosticsTitle;
+
+  /// #4731 Diagnostics page (platform admin): diagnosticsWhereTimeWent.
+  ///
+  /// In en, this message translates to:
+  /// **'Where the time went'**
+  String get diagnosticsWhereTimeWent;
+
+  /// #4731 Diagnostics page (platform admin): diagnosticsWindow.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours, plural, =1{Last hour} other{Last {hours} hours}}'**
+  String diagnosticsWindow(int hours);
+
   /// Shown as a text in directory map (directory).
   ///
   /// In en, this message translates to:

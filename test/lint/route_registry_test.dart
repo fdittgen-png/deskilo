@@ -79,6 +79,8 @@ const Map<String, String> _notWorkspace = {
   '/database/assistant-approvals': 'account',
   // #1827 B — installation-wide; the server (0341) refuses everyone else.
   '/installation/assistants': 'platform',
+  // #4731 — installation-wide; the server (1127) refuses everyone else.
+  '/installation/diagnostics': 'platform',
   '/oauth/consent': 'account',
   '/account-activity': 'account',
   '/discover': 'entry',
