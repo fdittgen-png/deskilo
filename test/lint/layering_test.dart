@@ -439,4 +439,25 @@ void main() {
         reason: 'a Demo file added an import of feature code above its feature\'s baseline, or one fell and the baseline was not '
             'lowered (dart run tool/code_health.dart --baseline):\n${failures.join('\n')}');
   });
+
+  // #4718 -- the Demo till's units speak the money domain through one door (till/demo_till_domain.dart), which counts each
+  // file it exports once above: a unit that imports money itself would add coupling the door was made to hold in one place.
+  test('the Demo till reaches the money domain only through its door (#4718)', () {
+    const dir = 'lib/core/demo/data/till';
+    const door = '$dir/demo_till_domain.dart';
+    final units = Directory(dir).listSync().whereType<File>().where((f) => f.path.endsWith('.dart')).toList();
+    expect(units.map((f) => f.path), contains(door), reason: 'the door is where the till units say it is');
+    final around = [
+      for (final f in units)
+        if (f.path != door)
+          for (final m in layering.demoDirectiveRe.allMatches(f.readAsStringSync()))
+            if (m.group(1)!.contains('features/money/')) '${f.path}: ${m.group(1)}',
+    ];
+    expect(around, isEmpty, reason: 'import the money domain through $door, never directly:\n${around.join('\n')}');
+    final exported = [
+      for (final m in layering.demoDirectiveRe.allMatches(File(door).readAsStringSync())) m.group(1)!,
+    ];
+    expect(exported.where((e) => !e.startsWith('package:deskilo/features/money/domain/')), isEmpty,
+        reason: 'the door exports the money domain only: no presentation, no data');
+  });
 }

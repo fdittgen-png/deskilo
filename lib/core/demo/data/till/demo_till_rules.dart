@@ -2,34 +2,54 @@
 //
 // #4718 -- the Demo till's pure rules, no state: the readiness registry of the declared case `none` (#4184), the prices
 // of the items the stock registry does not carry, a line's amount and its tax, a receipt's number.
-part of '../demo_till.dart';
+import 'package:flutter/foundation.dart' show visibleForTesting;
+
+import '../../../jurisdiction/installed_invoice_mentions.dart';
+import '../demo_money.dart'
+    show
+        demoCarnetTenItem,
+        demoDayPackItem,
+        demoStudioPassTenId,
+        demoStudioPassTrialId;
+import 'demo_till_domain.dart';
 
 /// The Demo's bag of coffee beans, which the seeded book sells.
-const _beansName = 'Coffee beans';
+const demoTillBeansName = 'Coffee beans';
 
 /// The prices, in cents, of Demo items the stock registry does not carry (the variants' T-shirt, the counter's day desk).
-const _unstocked = <String, int>{'demo-item-shirt': 1900, 'demo-item-basket': 3900, 'demo-item-apples': 1800,
-  demoDayDeskItem: 2500, demoStudioPassTenId: 12000, demoStudioPassTrialId: 1500, // #4578 the studio's passes
-  demoCarnetTenItem: 15000, demoDayPackItem: 4000}; // #4718 P4 the space's passes
+const demoTillUnstocked = <String, int>{
+  'demo-item-shirt': 1900, 'demo-item-basket': 3900, 'demo-item-apples': 1800,
+  demoDayDeskItem: 2500,
+  demoStudioPassTenId: 12000,
+  demoStudioPassTrialId: 1500, // #4578 the studio's passes
+  demoCarnetTenItem: 15000, demoDayPackItem: 4000,
+}; // #4718 P4 the space's passes
 
 /// #4185 -- the service the Demo's counter sells: a day at a hot desk, no stock behind it.
 @visibleForTesting
 const demoDayDeskItem = 'demo-service-day-desk';
 
 /// One registry row of the declared case `none`, as `counter_country_operations` carries it (0893).
-typedef _Row = ({String specification, String version, String from, bool supported, String note});
+typedef DemoTillRow = ({
+  String specification,
+  String version,
+  String from,
+  bool supported,
+  String note,
+});
 
 const _supportedOps = ['issue_receipt', 'correct_receipt', 'reconcile_tender'];
 
 const _evidence = {
   'issue_receipt': 'pgTAP 520 (finalize, number once, frozen original) and 521 (totals in 0, 2 and 3 decimals)',
-  'correct_receipt': 'pgTAP 522 (a correction is a new receipt citing the original)',
+  'correct_receipt':
+      'pgTAP 522 (a correction is a new receipt citing the original)',
   'reconcile_tender': 'pgTAP 523 (tender states and reconciliation)',
 };
 
 /// The rows by the module id of the installed add-on that states the country's law: a country with no installed add-on has
 /// no row (the country is the one in the add-on's capability id, `invoice_mentions.IT`).
-const _registry = <String, _Row>{
+const _registry = <String, DemoTillRow>{
   'fr.invoice_mentions': (
     specification: 'Code général des impôts, annexe II, art. 242 nonies A (mentions des factures)',
     version: '2026-11',
@@ -57,22 +77,32 @@ const _registry = <String, _Row>{
     from: '2020-01-01',
     supported: false,
     note:
-        "The retail sale in Italy is recorded through the telematic transmission of the day's takings; a receipt of this kind is not that, and no adapter transmits it.",
+        "The retail sale in Italy is recorded through the telematic transmission of the day's takings; "
+        "a receipt of this kind is not that, and no adapter transmits it.",
   ),
 };
 
 /// The registry's row for [country]: by the installed add-on that states the country's law, none without one.
-_Row? _rowFor(String country) {
+DemoTillRow? demoTillRowFor(String country) {
   for (final addOn in installedInvoiceMentions) {
-    if (addOn.descriptor.capabilityId == 'invoice_mentions.$country') return _registry[addOn.descriptor.moduleId];
+    if (addOn.descriptor.capabilityId == 'invoice_mentions.$country') {
+      return _registry[addOn.descriptor.moduleId];
+    }
   }
   return null;
 }
 
 /// What the server answers for [country]'s readiness; [ready] false makes every operation unavailable.
-TillReadiness _readinessOf(String country, {required bool ready}) {
-  final row = _rowFor(country);
-  if (row == null) return TillReadiness(country: country, fiscalObligation: 'none', ready: false, operations: const []);
+TillReadiness demoTillReadiness(String country, {required bool ready}) {
+  final row = demoTillRowFor(country);
+  if (row == null) {
+    return TillReadiness(
+      country: country,
+      fiscalObligation: 'none',
+      ready: false,
+      operations: const [],
+    );
+  }
   final ok = ready && row.supported;
   return TillReadiness(
     country: country,
@@ -89,24 +119,28 @@ TillReadiness _readinessOf(String country, {required bool ready}) {
           specificationVersion: row.version,
           effectiveFrom: row.from,
           adapter: row.supported ? 'counter_receipt_v1' : '',
-          evidence: row.supported ? _evidence[op]! : 'tests: pgTAP 519 (the registry says unavailable)',
+          evidence: row.supported
+              ? _evidence[op]!
+              : 'tests: pgTAP 519 (the registry says unavailable)',
         ),
     ],
   );
 }
 
 /// The tax inside [gross] at [vatPercent], half away from zero.
-int _taxOf(int gross, int vatPercent) => gross - (gross * 100 / (100 + vatPercent)).round();
+int demoTillTax(int gross, int vatPercent) =>
+    gross - (gross * 100 / (100 + vatPercent)).round();
 
 /// [unit] (minor units of one inventory unit) times [quantity] (an exact decimal text), half away from zero.
-int _times(int unit, String quantity) => (unit * counterQuantityUnits(quantity) / counterQuantityUnits('1')).round();
+int demoTillTimes(int unit, String quantity) =>
+    (unit * counterQuantityUnits(quantity) / counterQuantityUnits('1')).round();
 
 /// The [n]th receipt's number.
-String _numberOf(int n) => 'R-${n.toString().padLeft(5, '0')}';
+String demoTillNumber(int n) => 'R-${n.toString().padLeft(5, '0')}';
 
 /// #4372 -- the Demo's gift basket and the tags of its pieces, as the stock binds them (`DemoStockTags`).
-const _basketName = 'Gift basket';
-const _giftBasketTags = [
+const demoTillBasketName = 'Gift basket';
+const demoTillGiftBasketTags = [
   'E2801160600002054AF3E000',
   'E2801160600002054AF3E001',
   'E2801160600002054AF3E002',

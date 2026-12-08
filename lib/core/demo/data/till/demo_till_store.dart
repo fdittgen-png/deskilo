@@ -1,11 +1,22 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4718 -- the Demo till's state: a receipt of its book and the store that holds everything the till remembers.
-part of '../demo_till.dart';
+import '../../../codes/dk_code.dart';
+import '../demo_till_parts.dart' show DemoTillCopies, demoTillRefused;
+import 'demo_till_domain.dart';
+import 'demo_till_rules.dart' show demoTillNumber;
 
 /// A receipt of the Demo's book, as the server holds it.
-class _Rec {
-  _Rec({required this.id, required this.kind, required this.lines, required this.totals, this.revision = 1, this.correctsId, this.reason = ''});
+class DemoTillReceipt {
+  DemoTillReceipt({
+    required this.id,
+    required this.kind,
+    required this.lines,
+    required this.totals,
+    this.revision = 1,
+    this.correctsId,
+    this.reason = '',
+  });
 
   final String id;
   final String kind;
@@ -42,19 +53,33 @@ class _Rec {
     reason: reason,
     tillId: tillId,
     refundedMinor: refunded,
-    returned: {for (final e in returned.entries) e.key: counterQuantityText(e.value)},
+    returned: {
+      for (final e in returned.entries) e.key: counterQuantityText(e.value),
+    },
   );
 }
 
 /// #4436 -- one traced line a sale froze: its receipt, when, and the track IDs it took, as `counter_line_tracks` keeps them.
-typedef DemoSoldLine = ({String lineId, String receiptId, String number, DateTime at, List<TillTrack> tracks});
+typedef DemoSoldLine = ({
+  String lineId,
+  String receiptId,
+  String number,
+  DateTime at,
+  List<TillTrack> tracks,
+});
 
 /// #4576 -- a line of a seeded sale: its label, exact quantity and unit, its unit price (minor units) and whether it is goods.
-typedef DemoSeededLine = ({String label, String quantity, String unit, int each, bool goods});
+typedef DemoSeededLine = ({
+  String label,
+  String quantity,
+  String unit,
+  int each,
+  bool goods,
+});
 
 /// #4718 -- everything the Demo's till remembers, in one place: the book, the drafts and the baskets they priced, the
 /// frozen documents, the request ids already answered, the counters, the offline sales and the copies printed.
-class _DemoTillStore {
+class DemoTillStore {
   int revision = 0;
   int sales = 0;
   int tenderSeq = 0;
@@ -70,7 +95,7 @@ class _DemoTillStore {
 
   /// #4372 -- the tags of the pieces taken back at the counter: a piece comes back once.
   final Set<String> piecesBack = {};
-  final Map<String, _Rec> book = {};
+  final Map<String, DemoTillReceipt> book = {};
   final Map<String, String> tillOf = {};
   final List<DemoSoldLine> soldLines = [];
 
@@ -83,14 +108,14 @@ class _DemoTillStore {
   final Map<String, List<OfflineSaleRow>> offlineRows = {};
   final copies = DemoTillCopies();
 
-  String number() => _numberOf(++sales);
+  String number() => demoTillNumber(++sales);
 
-  ({_Rec rec, int at}) tender(String tenderId) {
+  ({DemoTillReceipt rec, int at}) tender(String tenderId) {
     for (final r in book.values) {
       final at = r.tenders.indexWhere((t) => t.id == tenderId);
       if (at >= 0) return (rec: r, at: at);
     }
-    throw _refused(DkCode.dkl04, 'not a card tender of this business');
+    throw demoTillRefused(DkCode.dkl04, 'not a card tender of this business');
   }
 
   /// What the finalized corrections of [lineId] already credit.
@@ -101,10 +126,13 @@ class _DemoTillStore {
           if (l.correctsLineId == lineId) l.grossMinor,
   ].fold(0, (a, b) => a + b);
 
-  _Rec correction(String id) {
+  DemoTillReceipt correction(String id) {
     final rec = book[id];
     if (rec == null || rec.kind != 'correction' || rec.state != 'finalized') {
-      throw _refused(DkCode.dkl04, 'this follows a finalized correction');
+      throw demoTillRefused(
+        DkCode.dkl04,
+        'this follows a finalized correction',
+      );
     }
     return rec;
   }
