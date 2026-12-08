@@ -27154,6 +27154,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get orderFieldRequestedOn => 'Wanted by';
 
   @override
+  String orderFromQuote(String reference) {
+    return 'From quote $reference';
+  }
+
+  @override
   String orderIncomplete(String missing) {
     return 'The order is not complete yet: $missing.';
   }
@@ -31823,6 +31828,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'You record this answer as the issuer. It is not the customer\'s signature, and it invoices nothing.';
 
   @override
+  String get quoteMakeOrder => 'Create the order';
+
+  @override
   String get quoteNewTitle => 'New quote';
 
   @override
@@ -31832,6 +31840,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get quoteNotAllowedAction =>
       'You may not do this with quotes in this business.';
+
+  @override
+  String get quoteOpenOrder => 'Open the order';
 
   @override
   String quoteOrderLine(String value) {

@@ -15683,6 +15683,15 @@
   "orderFeatureOff": "Les commandes clients sont désactivées dans cette entreprise.",
   "orderFieldOrderedOn": "Commandée le",
   "orderFieldRequestedOn": "Souhaitée pour le",
+  "orderFromQuote": "Issue du devis {reference}",
+  "@orderFromQuote": {
+    "description": "sales orders: an order made from an accepted quote (#4623 SO2): the quote's reference, as numbered",
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
   "orderIncomplete": "La commande n'est pas encore complète : {missing}.",
   "orderNoCustomers": "Ajoutez d'abord un client facturé : une commande est prise auprès de l'un d'eux.",
   "orderNoInvoiceYet": "Une commande confirmée n'est pas une facture : rien n'est dû ni comptabilisé avant sa facturation.",
@@ -18325,9 +18334,17 @@
   "quoteFieldValidUntil": "Valable jusqu'au",
   "quoteIncomplete": "Le devis n'est pas encore complet : {missing}.",
   "quoteIssuerRecordsNote": "Vous enregistrez cette réponse comme émetteur. Ce n'est pas la signature du client, et elle ne facture rien.",
+  "quoteMakeOrder": "Créer la commande",
+  "@quoteMakeOrder": {
+    "description": "sales orders: an order made from an accepted quote (#4623 SO2)"
+  },
   "quoteNewTitle": "Nouveau devis",
   "quoteNoCustomers": "Ajoutez d'abord un client facturé : un devis lui est destiné.",
   "quoteNotAllowedAction": "Vous ne pouvez pas faire cela avec les devis de cette activité.",
+  "quoteOpenOrder": "Ouvrir la commande",
+  "@quoteOpenOrder": {
+    "description": "sales orders: an order made from an accepted quote (#4623 SO2)"
+  },
   "quoteOrderLine": "Numéro de commande : {value}",
   "quotePageTitle": "Devis {number}",
   "quoteRecordAnswer": "Enregistrer la réponse",

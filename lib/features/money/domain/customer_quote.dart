@@ -11,7 +11,10 @@ import 'package:meta/meta.dart';
 
 import '../../../core/failure/app_failure.dart';
 import 'customer_quote_lines.dart';
+import 'quote_conversion.dart';
 import 'standalone_invoice.dart';
+
+export 'quote_conversion.dart';
 
 /// Where a quote stands. A quote with anything sent is never deleted.
 enum QuoteStatus {
@@ -159,6 +162,18 @@ class QuoteDecision {
   final String evidence;
 }
 
+/// #4623 SO2 -- the order made from a quote: its number once confirmed, and whether it was cancelled.
+@immutable
+class QuoteOrder {
+  const QuoteOrder({required this.id, required this.reference, required this.cancelled});
+
+  final String id;
+
+  /// Null while the order is a draft.
+  final String? reference;
+  final bool cancelled;
+}
+
 /// A quote with its revisions, the recorded decision and the conversion.
 @immutable
 class CustomerQuote {
@@ -171,6 +186,7 @@ class CustomerQuote {
     required this.revisions,
     required this.decision,
     required this.invoiceId,
+    this.order,
   });
 
   factory CustomerQuote.fromJson(Object? raw) {
@@ -190,6 +206,14 @@ class CustomerQuote {
       revisions: r.objects('revisions', QuoteRevision.fromJson),
       decision: decision == null ? null : QuoteDecision.fromJson(decision),
       invoiceId: conversion?.stringOrNull('invoice_id'),
+      order: switch (r.objectOrNull('order')) {
+        final o? => QuoteOrder(
+          id: o.string('order_id'),
+          reference: o.stringOrNull('reference'),
+          cancelled: o.stringOr('status') == 'cancelled',
+        ),
+        null => null,
+      },
     );
   }
 
@@ -209,6 +233,12 @@ class CustomerQuote {
 
   /// The one initial invoice this quote became, when it did.
   final String? invoiceId;
+
+  /// #4623 SO2 -- the order made from this quote, when one was.
+  final QuoteOrder? order;
+
+  /// Whether the quote is invoiced from its order: it has one that was not cancelled.
+  bool get invoicedFromOrder => order != null && !order!.cancelled;
 
   /// The revision an edit works on: the open draft, else none.
   QuoteRevision? get draft => revisions.where((r) => !r.sent).lastOrNull;
@@ -371,83 +401,6 @@ class QuoteDecisionInput {
   final String evidence;
 }
 
-/// What the invoice of an accepted quote would be, as the real issuer previews
-/// it: the facts it cannot accept, or its amounts, set against what was accepted.
-@immutable
-class QuoteConversionPrep {
-  const QuoteConversionPrep({
-    required this.draftRevision,
-    required this.missing,
-    required this.acceptedTotalCents,
-    required this.wouldBeTotalCents,
-    required this.currency,
-    required this.contextChanged,
-    required this.reviewDigest,
-  });
-
-  factory QuoteConversionPrep.fromJson(Object? json) {
-    final r = JsonReader.of(json, context: 'prepare_quote_conversion_v1');
-    final outer = r.objectOrNull('preview');
-    final inner = outer?.objectOrNull('preview');
-    return QuoteConversionPrep(
-      draftRevision: r.integer('draft_revision'),
-      missing: outer?.strings('missing') ?? const [],
-      acceptedTotalCents: _minor(r.string('accepted_total_cents'), 'accepted_total_cents'),
-      wouldBeTotalCents: inner?.intOrNull('total_cents'),
-      currency: inner?.stringOr('currency') ?? '',
-      contextChanged: r.isTrue('context_changed'),
-      reviewDigest: r.stringOr('review_digest'),
-    );
-  }
-
-  /// The invoice draft's revision the conversion names.
-  final int draftRevision;
-
-  /// The facts the issuer cannot accept yet (`due_on`, `buyer_vat_id`...).
-  final List<String> missing;
-  final int acceptedTotalCents;
-  /// What an issue would come to now; null while the preview has no total (a draft the issuer cannot accept yet).
-  final int? wouldBeTotalCents;
-  final String currency;
-
-  /// The invoice would differ from what was accepted: it needs an explicit review.
-  final bool contextChanged;
-
-  /// The digest of exactly this preview: what a review is confirmed against.
-  final String reviewDigest;
-
-  bool get issuable => missing.isEmpty;
-  /// What an issue would come to now differs from what was accepted.
-  bool get totalMoved => wouldBeTotalCents != null && wouldBeTotalCents != acceptedTotalCents;
-}
-
-/// The one initial invoice a quote became.
-@immutable
-class QuoteConverted {
-  const QuoteConverted({
-    required this.invoiceId,
-    required this.number,
-    required this.replayed,
-  });
-
-  factory QuoteConverted.fromJson(Object? json) {
-    final r = JsonReader.of(json, context: 'convert_customer_quote_v1');
-    return QuoteConverted(
-      invoiceId: r.string('invoice_id'),
-      number: r.stringOrNull('number'),
-      replayed: r.isTrue('replayed'),
-    );
-  }
-
-  final String invoiceId;
-
-  /// The invoice's number as the server answered, or null when the answer was lost and the invoice was found by its quote.
-  final String? number;
-
-  /// True when the quote had already been converted: the answer is that invoice.
-  final bool replayed;
-}
-
 /// The server's reads and writes of customer quotes.
 abstract interface class CustomerQuoteRepository {
   Future<List<CustomerQuote>> quotes(String workspaceId);
@@ -503,7 +456,3 @@ abstract interface class CustomerQuoteRepository {
   /// Discards a working draft that was never sent.
   Future<void> discardDraft(String workspaceId, String quoteId);
 }
-
-/// A minor-unit amount the server sent as text: an unreadable one is a decoding error, never a zero.
-int _minor(String text, String field) =>
-    int.tryParse(text) ?? (throw FormatException('prepare_quote_conversion_v1: $field is not an amount: $text'));
