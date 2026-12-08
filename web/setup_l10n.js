@@ -1843,6 +1843,10 @@ window.SETUP_L10N={
    "performanceTraces": [
     "Form timings",
     "Send how long each form takes to show and what it waits for (data, server calls, long tasks, slow frames) to the installation, without any personal data, for anyone whose Privacy switch allows error reports. The installation's operator sees per form where the time went."
+   ],
+   "meCalendar": [
+    "Your calendar",
+    "Every date of every business you are connected to in one calendar of your own: your bookings and classes, your requests and their decisions, and the invoices and reminders a business sent you."
    ]
   },
   "process": {
@@ -4108,6 +4112,10 @@ window.SETUP_L10N={
    "performanceTraces": [
     "Temps des formulaires",
     "Envoie à l'installation le temps que met chaque formulaire à s'afficher et ce qu'il attend (données, appels au serveur, tâches longues, images lentes), sans aucune donnée personnelle, pour chaque personne dont le réglage Confidentialité autorise les rapports d'erreur. L'opérateur de l'installation voit, par formulaire, où le temps est passé."
+   ],
+   "meCalendar": [
+    "Votre agenda",
+    "Toutes les dates de toutes les entreprises auxquelles vous êtes lié, dans un agenda à vous : vos réservations et vos cours, vos demandes et leurs décisions, et les factures et relances qu'une entreprise vous a envoyées."
    ]
   },
   "process": {
@@ -6373,6 +6381,10 @@ window.SETUP_L10N={
    "performanceTraces": [
     "Formularzeiten",
     "Sendet der Installation, wie lange jedes Formular zum Anzeigen braucht und worauf es wartet (Daten, Serveraufrufe, lange Aufgaben, langsame Bilder), ohne personenbezogene Daten, für alle, deren Datenschutz-Schalter Fehlerberichte erlaubt. Der Betreiber der Installation sieht pro Formular, wo die Zeit geblieben ist."
+   ],
+   "meCalendar": [
+    "Ihr Kalender",
+    "Alle Termine aller Unternehmen, mit denen Sie verbunden sind, in einem eigenen Kalender: Ihre Buchungen und Kurse, Ihre Anträge und deren Entscheidungen sowie die Rechnungen und Mahnungen, die ein Unternehmen Ihnen geschickt hat."
    ]
   },
   "process": {
@@ -8638,6 +8650,10 @@ window.SETUP_L10N={
    "performanceTraces": [
     "Tiempos de los formularios",
     "Envía a la instalación cuánto tarda cada formulario en mostrarse y qué espera (datos, llamadas al servidor, tareas largas, fotogramas lentos), sin ningún dato personal, para quien tenga los informes de error permitidos en Privacidad. El operador de la instalación ve, por formulario, en qué se fue el tiempo."
+   ],
+   "meCalendar": [
+    "Su calendario",
+    "Todas las fechas de todas las empresas con las que está vinculado, en un calendario propio: sus reservas y clases, sus solicitudes y sus decisiones, y las facturas y recordatorios que una empresa le ha enviado."
    ]
   },
   "process": {
@@ -10903,6 +10919,10 @@ window.SETUP_L10N={
    "performanceTraces": [
     "Tempi dei moduli",
     "Invia all'installazione quanto impiega ogni modulo a comparire e cosa attende (dati, chiamate al server, attività lunghe, fotogrammi lenti), senza alcun dato personale, per chi ha le segnalazioni di errore consentite in Privacy. L'operatore dell'installazione vede, per modulo, dove è andato il tempo."
+   ],
+   "meCalendar": [
+    "Il suo calendario",
+    "Tutte le date di tutte le attività a cui è collegato, in un calendario tutto suo: le sue prenotazioni e lezioni, le sue richieste e le relative decisioni, e le fatture e i solleciti che un'attività le ha inviato."
    ]
   },
   "process": {

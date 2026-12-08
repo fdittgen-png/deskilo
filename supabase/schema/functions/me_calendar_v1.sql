@@ -1,23 +1,11 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- risk: additive
--- apps: additive
--- (one new reader; one feature registry row; nothing stored changes)
---
--- #4735 M1 -- the person's own calendar, across every business they are connected to.
---   * `me_calendar_v1(p_from, p_to, p_after_at, p_after_key, p_limit)` answers for the caller only, from the caller's own
---     rows, ordered by when, then kind, then id, one page at a time:
---       - in each business where the caller is an active member: their bookings, the classes they attend and the
---         classes they teach, the requests they made while they wait, and the decisions taken on them;
---       - from a business where the caller is not a member, through a billing access grant the caller accepted and that
---         stands: the invoices they received, on their issue day and on their due day, and the reminders sent for them.
---   * Each item names its business and says whether the caller is a member there (a member opens the business's page;
---     anyone else opens the document as received). An amount appears only on an invoice the caller received.
---   * The period is bounded (an end after the start, at most 366 days) and a page holds at most 500 items; `next` is the
---     cursor of the page after, or null. An assistant acting for the person does not read it.
-
-create or replace function public.me_calendar_v1(p_from timestamptz, p_to timestamptz, p_after_at timestamptz default null,
-                                                 p_after_key text default null, p_limit integer default 200)
-returns jsonb language plpgsql stable security definer set search_path = public as $fn$
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
+CREATE OR REPLACE FUNCTION public.me_calendar_v1(p_from timestamp with time zone, p_to timestamp with time zone, p_after_at timestamp with time zone DEFAULT NULL::timestamp with time zone, p_after_key text DEFAULT NULL::text, p_limit integer DEFAULT 200)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
 declare
   v_me uuid := auth.uid();
   v_limit integer := least(greatest(coalesce(p_limit, 200), 1), 500);
@@ -26,13 +14,14 @@ declare
   v_last jsonb;
 begin
   if v_me is null then
-    raise exception 'sign in to read your calendar' using errcode = '42501';
+    raise exception 'sign in to read your calendar' using errcode = 'DKN01', detail = 'not_signed_in';
   end if;
   if public.mcp_is_delegated() then
-    raise exception 'an assistant does not read the person''s calendar' using errcode = '42501';
+    raise exception 'an assistant does not read the person''s calendar' using errcode = 'DKN01', detail = 'assistant';
   end if;
   if p_from is null or p_to is null or p_to <= p_from or p_to - p_from > make_interval(days => 366) then
-    raise exception 'a calendar period ends after it starts and spans at most 366 days' using errcode = '22023';
+    raise exception 'a calendar period ends after it starts and spans at most 366 days' using errcode = 'DKN02',
+      detail = 'calendar_period';
   end if;
 
   with mine as (
@@ -109,9 +98,4 @@ begin
   end if;
   return jsonb_build_object('items', v_items, 'next', null);
 end;
-$fn$;
-
-revoke execute on function public.me_calendar_v1(timestamptz, timestamptz, timestamptz, text, integer) from public, anon;
-grant execute on function public.me_calendar_v1(timestamptz, timestamptz, timestamptz, text, integer) to authenticated;
-
-select public.set_deskilo_schema_version(1124);
+$function$

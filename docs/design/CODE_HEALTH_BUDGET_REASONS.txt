@@ -184,6 +184,7 @@ fileLength lib/features/task_recorder/presentation/screens/task_wizard_screen.da
 fileLength lib/core/demo/data/fake_customer_quotes.dart // #4623 the Demo's quotes mirror the server's link with their orders: a quote names its order, is no longer invoiced beside an order that stands, gives an order its accepted lines and terms, and is converted when its order is invoiced (SO2, SO3); the file stood at 464 before the orders
 
 fileLength lib/features/workspace/domain/workspace_feature.dart // #4731 the enum names every feature, performanceTraces among them: one line per flag (578 -> 579)
+fileLength lib/features/workspace/domain/workspace_feature.dart // #4735 the enum names every feature, meCalendar among them: one line per flag (579 -> 580)
 
 fileLength lib/core/demo/demo_space_routing.dart // #4623 the Demo's deliveries learn the space's orders and the telephone order's goods leave on its Thursday, after the goods seeds; the file stood at 525
 fileLength lib/core/demo/data/money/demo_standalone_invoice_commands.dart // #4623 the Demo's goods leave on a delivery from an order before any invoice, the sale naming the delivery as the server's does; the file stood at 502

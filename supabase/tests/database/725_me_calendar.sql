@@ -59,7 +59,7 @@ begin
                                member_name, workspace_name, issuer_name, signature, period, issued_at, kind, source,
                                service_date, due_on)
   values (ws_b, s_b, m_ob, 'CB-1', 'Studio rent', '[]'::jsonb, 12000, 'EUR', 'P', 'Calendar seller', 'O', 'sig', null,
-          t - make_interval(days => 4), 'full', 'standalone', current_date - 4, current_date + 6)
+          t - make_interval(days => 4), 'full', 'standalone', public.workspace_today(ws_b) - 4, public.workspace_today(ws_b) + 6)
   returning id into inv;
   insert into public.invoice_reminders (workspace_id, invoice_id, sent_at, by_name, automatic, level)
   values (ws_b, inv, t - make_interval(days => 1), 'O', true, 1);
@@ -67,9 +67,9 @@ begin
                                member_name, workspace_name, issuer_name, signature, period, issued_at, kind, source,
                                service_date, due_on, voided_at, voided_by_name)
   values (ws_b, s_b, m_ob, 'CB-2', 'Voided', '[]'::jsonb, 5000, 'EUR', 'P', 'Calendar seller', 'O', 'sig', null,
-          t - make_interval(days => 4), 'full', 'standalone', current_date - 4, current_date + 6, now(), 'O'),
+          t - make_interval(days => 4), 'full', 'standalone', public.workspace_today(ws_b) - 4, public.workspace_today(ws_b) + 6, now(), 'O'),
          (ws_b, s_b2, m_ob, 'CB-3', 'Not theirs', '[]'::jsonb, 7000, 'EUR', 'Q', 'Calendar seller', 'O', 'sig', null,
-          t - make_interval(days => 4), 'full', 'standalone', current_date - 4, current_date + 6, null, '');
+          t - make_interval(days => 4), 'full', 'standalone', public.workspace_today(ws_b) - 4, public.workspace_today(ws_b) + 6, null, '');
 
   -- ws_c: a grant the person accepted, then revoked
   insert into public.members (workspace_id, user_id, is_admin, status, origin, subscription_pct, overage_policy)
@@ -83,7 +83,7 @@ begin
                                member_name, workspace_name, issuer_name, signature, period, issued_at, kind, source,
                                service_date, due_on)
   values (ws_c, s_c, m_oc, 'CC-1', 'Revoked', '[]'::jsonb, 9000, 'EUR', 'P', 'Calendar former seller', 'O', 'sig', null,
-          t - make_interval(days => 4), 'full', 'standalone', current_date - 4, current_date + 6);
+          t - make_interval(days => 4), 'full', 'standalone', public.workspace_today(ws_b) - 4, public.workspace_today(ws_b) + 6);
 end;
 $seed$;
 select pg_temp.seed();
@@ -138,16 +138,16 @@ select is(jsonb_array_length(pg_temp.cal() -> 'items'), 0, 'a stranger reads not
 
 -- ── refusals ─────────────────────────────────────────────────────────────
 select pg_temp.act('a1', '{"client_id": "assistant"}'::jsonb);
-select is(pg_temp.refusal_code($$select pg_temp.cal()$$), '42501', 'an assistant acting for the person is refused');
+select is(pg_temp.refusal_code($$select pg_temp.cal()$$), 'DKN01', 'an assistant acting for the person is refused');
 select pg_temp.act('a1');
-select is(pg_temp.refusal_code($$select public.me_calendar_v1(now(), now() - make_interval(days => 1))$$), '22023',
+select is(pg_temp.refusal_code($$select public.me_calendar_v1(now(), now() - make_interval(days => 1))$$), 'DKN02',
           'a period ending before it starts is refused');
-select is(pg_temp.refusal_code($$select public.me_calendar_v1(now(), now() + make_interval(days => 367))$$), '22023',
+select is(pg_temp.refusal_code($$select public.me_calendar_v1(now(), now() + make_interval(days => 367))$$), 'DKN02',
           'a period of more than 366 days is refused');
 reset role;
 select set_config('request.jwt.claims', '', true);
 set local role authenticated;
-select is(pg_temp.refusal_code($$select pg_temp.cal()$$), '42501', 'nobody signed in is refused');
+select is(pg_temp.refusal_code($$select pg_temp.cal()$$), 'DKN01', 'nobody signed in is refused');
 reset role;
 
 -- ── pages ────────────────────────────────────────────────────────────────

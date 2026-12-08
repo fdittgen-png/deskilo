@@ -838,6 +838,10 @@ window.SETUP_REGISTRY={
   [
    "performanceTraces",
    false
+  ],
+  [
+   "meCalendar",
+   false
   ]
  ],
  "requires": {

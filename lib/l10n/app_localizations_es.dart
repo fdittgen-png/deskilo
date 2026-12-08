@@ -14210,6 +14210,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get featureMcpAccessTitle => 'Interfaz MCP';
 
   @override
+  String get featureMeCalendarDesc =>
+      'Todas las fechas de todas las empresas con las que está vinculado, en un calendario propio: sus reservas y clases, sus solicitudes y sus decisiones, y las facturas y recordatorios que una empresa le ha enviado.';
+
+  @override
+  String get featureMeCalendarTitle => 'Su calendario';
+
+  @override
   String get featureMeetingRoomsDesc =>
       'Una sala del plano con su propia capacidad, reservada en su propio tramo (una hora por defecto) junto al tramo de los puestos. Desactivado: sin salas.';
 
@@ -24647,6 +24654,47 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get meBusinessSeesTitle => 'Lo que ve un negocio al que se une';
+
+  @override
+  String get meCalendarAllBusinesses => 'Todas las empresas';
+
+  @override
+  String get meCalendarBusinessFilter => 'Empresa';
+
+  @override
+  String get meCalendarEmpty => 'Nada en estos días.';
+
+  @override
+  String meCalendarInvoiceLine(String number, String amount) {
+    return '$number · $amount';
+  }
+
+  @override
+  String get meCalendarKindBooking => 'Reserva';
+
+  @override
+  String get meCalendarKindClass => 'Clase';
+
+  @override
+  String get meCalendarKindDecision => 'Decisión';
+
+  @override
+  String get meCalendarKindInvoice => 'Factura recibida';
+
+  @override
+  String get meCalendarKindInvoiceDue => 'Factura con vencimiento';
+
+  @override
+  String get meCalendarKindReminder => 'Recordatorio recibido';
+
+  @override
+  String get meCalendarKindRequest => 'Solicitud pendiente';
+
+  @override
+  String get meCalendarKindTeaching => 'Clase que imparte';
+
+  @override
+  String get meCalendarTitle => 'Calendario';
 
   @override
   String get meContextPersonal => 'Personal';
