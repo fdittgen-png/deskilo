@@ -22,6 +22,7 @@ import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/kit/page_back_button.dart';
 import '../../../../core/ui/kit/page_title.dart';
 import '../../../../core/ui/loading_view.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../domain/kiosk_device.dart';
 import '../../domain/workspace_permission.dart';
 import '../../providers/kiosk_device_providers.dart';
@@ -53,7 +54,7 @@ class _KioskDevicesScreenState extends ConsumerState<KioskDevicesScreen> {
 
   Future<void> _revoke(String workspaceId, KioskDevice device) async {
     final l10n = context.l10n;
-    final sure = await showDialog<bool>(
+    final sure = await showAppDialog<bool>(
       context: context,
       builder: (dialog) => AlertDialog(
         title: Text(l10n.badgeRevoke),

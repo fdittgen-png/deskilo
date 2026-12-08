@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/dropdown_field.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/accounting_export_profile.dart';
 
@@ -35,7 +36,7 @@ Future<FecAccounts?> showFecAccountsDialog(
   final bank = TextEditingController(text: initial.bank);
   final vat = TextEditingController(text: initial.vat);
   final expenses = TextEditingController(text: initial.expenses);
-  return showDialog<FecAccounts>(
+  return showAppDialog<FecAccounts>(
     context: context,
     builder: (context) => AlertDialog(
       title: Text(l10n.fecAccountsTitle),
@@ -237,7 +238,7 @@ Future<DatevExportSettings?> showDatevAccountsDialog(
     decoration: InputDecoration(labelText: label),
   );
 
-  return showDialog<DatevExportSettings>(
+  return showAppDialog<DatevExportSettings>(
     context: context,
     builder: (context) => AlertDialog(
       title: Text(l10n.datevAccountsTitle),
@@ -337,7 +338,7 @@ Future<SageAccounts?> showSageAccountsDialog(
   final bank = TextEditingController(text: initial.bank);
   final taxCode = TextEditingController(text: initial.taxCode);
 
-  return showDialog<SageAccounts>(
+  return showAppDialog<SageAccounts>(
     context: context,
     builder: (context) => AlertDialog(
       title: Text(l10n.sageAccountsTitle),
@@ -436,7 +437,7 @@ Future<SafTLedgerChoice?> showSafTLedgerDialog(
         decoration: InputDecoration(labelText: label),
       );
 
-  return showDialog<SafTLedgerChoice>(
+  return showAppDialog<SafTLedgerChoice>(
     context: context,
     builder: (context) => AlertDialog(
       title: Text(l10n.saftLedgerTitle),

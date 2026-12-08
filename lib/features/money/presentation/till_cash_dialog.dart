@@ -11,12 +11,13 @@ import '../../../core/help/help_dot.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/ui/form_kit.dart';
+import '../../../core/ui/open_modal.dart';
 import '../domain/till_quantity.dart';
 import 'till_keypad_pad.dart';
 
 /// Asks the cash given for [totalMinor] of [currency]; a typed amount that is not a number is said under its field.
 Future<int?> showTillCashDialog(BuildContext context, {required int totalMinor, required String currency}) =>
-    showDialog<int>(context: context, builder: (_) => _CashDialog(totalMinor: totalMinor, currency: currency));
+    showAppDialog<int>(context: context, builder: (_) => _CashDialog(totalMinor: totalMinor, currency: currency));
 
 class _CashDialog extends StatefulWidget {
   const _CashDialog({required this.totalMinor, required this.currency});

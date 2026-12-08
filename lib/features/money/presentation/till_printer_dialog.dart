@@ -16,13 +16,14 @@ import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/dropdown_field.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/loading_view.dart';
+import '../../../core/ui/open_modal.dart';
 import '../domain/escpos_receipt.dart';
 import '../domain/receipt_sender.dart';
 import '../domain/till_print_job.dart';
 import '../domain/till_printer_settings.dart';
 import '../providers/till_printer_providers.dart';
 
-Future<void> showTillPrinterDialog(BuildContext context) => showDialog<void>(context: context, builder: (_) => const _PrinterDialog());
+Future<void> showTillPrinterDialog(BuildContext context) => showAppDialog<void>(context: context, builder: (_) => const _PrinterDialog());
 
 class _PrinterDialog extends ConsumerStatefulWidget {
   const _PrinterDialog();

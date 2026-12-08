@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/ui/form_kit.dart';
+import '../../../core/ui/open_modal.dart';
 import '../domain/counter_till.dart' show TillCustomer, tillNoteMaxLength;
 import '../providers/till_providers.dart' show counterCustomerRequiredProvider, tillCustomersProvider;
 import 'till_customer_picker.dart';
@@ -117,7 +118,7 @@ class TillNoteControl extends ConsumerWidget {
 
 /// Asks the customer's note, starting from [initial].
 Future<String?> _askNote(BuildContext context, {required String initial}) =>
-    showDialog<String>(
+    showAppDialog<String>(
       context: context,
       builder: (_) => _NoteDialog(initial: initial),
     );

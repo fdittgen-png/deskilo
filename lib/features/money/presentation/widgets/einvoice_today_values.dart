@@ -6,6 +6,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../domain/einvoice_sent_from_stored.dart';
 
 /// True when nothing of the sending is today's, or the person confirms it.
@@ -19,7 +20,7 @@ Future<bool> confirmTodayValues(
     if (basis.paymentToday) l10n.eInvoiceSendTodayAccount,
     if (basis.referenceToday) l10n.eInvoiceSendTodayReference,
   ];
-  final confirmed = await showDialog<bool>(
+  final confirmed = await showAppDialog<bool>(
     context: context,
     builder: (context) => AlertDialog(
       key: const ValueKey('einvoice-today-values'),

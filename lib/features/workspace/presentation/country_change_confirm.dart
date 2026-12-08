@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/i18n/country_names.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/ui/open_modal.dart';
 import '../domain/workspace_feature.dart';
 import 'feature_names.dart';
 
@@ -16,7 +17,7 @@ Future<bool> confirmCountryChange(
   List<WorkspaceFeature> lost,
 ) async {
   final l10n = context.l10n;
-  final agreed = await showDialog<bool>(
+  final agreed = await showAppDialog<bool>(
     context: context,
     builder: (dialog) => AlertDialog(
       title: Text(l10n.countryChangeTitle),

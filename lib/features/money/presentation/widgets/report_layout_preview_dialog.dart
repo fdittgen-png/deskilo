@@ -18,6 +18,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../domain/report_layout/layout_render.dart';
 import '../../providers/money_providers.dart';
 import 'report_layout_preview.dart';
@@ -42,7 +43,7 @@ Future<void> showLayoutQuickPreview(
     // its element path — the same words `check` prints — not traced.
     assert(st.toString().isNotEmpty, 'a caught error has a stack');
     if (!context.mounted) return;
-    await showDialog<void>(
+    await showAppDialog<void>(
       context: context,
       builder: (context) => AlertDialog(
         title: Text(l10n.reportLayoutTitle),
@@ -71,7 +72,7 @@ Future<void> showLayoutQuickPreview(
     }
   }
   if (!context.mounted) return;
-  await showDialog<void>(
+  await showAppDialog<void>(
     context: context,
     builder: (context) => Dialog(
       child: ConstrainedBox(

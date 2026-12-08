@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../providers/blocks_providers.dart';
 import '../../providers/messenger_providers.dart';
 
@@ -18,7 +19,7 @@ Future<bool> confirmAndBlock(
   required String name,
 }) async {
   final l10n = context.l10n;
-  final confirmed = await showDialog<bool>(
+  final confirmed = await showAppDialog<bool>(
     context: context,
     builder: (dialog) => AlertDialog(
       content: Text(l10n.blockPersonConfirm(name)),

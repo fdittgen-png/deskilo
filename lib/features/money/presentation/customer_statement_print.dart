@@ -13,6 +13,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/ui/app_snack.dart';
+import '../../../core/ui/open_modal.dart';
 import '../../../core/ui/print_or_retry.dart';
 import '../domain/customer_statement.dart';
 import '../domain/customer_statement_report.dart';
@@ -129,7 +130,7 @@ class CustomerStatementPrint {
 
   /// Asks which currency's statement to print.
   Future<StatementCurrency?> _pick(List<StatementCurrency> currencies) =>
-      showDialog<StatementCurrency>(
+      showAppDialog<StatementCurrency>(
         context: context,
         builder: (dialog) => SimpleDialog(
           title: Text(dialog.l10n.customerStatementPickCurrency),

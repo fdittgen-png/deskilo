@@ -16,6 +16,7 @@ import '../../../../core/ui/inline_banner.dart';
 import '../../../../core/ui/kit/page_back_button.dart';
 import '../../../../core/ui/kit/page_title.dart';
 import '../../../../core/ui/loading_view.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/deploy_configuration.dart';
 import '../../domain/deployment.dart';
@@ -127,7 +128,7 @@ class _DeploymentScreenState extends ConsumerState<DeploymentScreen> {
     );
     if (confirmed != true || !mounted) return;
     // #1006 — the last word: which side is written, and that it is this one.
-    final sure = await showDialog<bool>(
+    final sure = await showAppDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
         scrollable: true,

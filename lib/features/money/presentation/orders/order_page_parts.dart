@@ -12,6 +12,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/kit_card.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../domain/customer_order.dart';
 import '../quotes/quote_text.dart';
 import 'order_text.dart';
@@ -144,7 +145,7 @@ class OrderRevisionsCard extends StatelessWidget {
 
 /// Asks for the cancellation and its reason; the reason, or null when the
 /// issuer kept the order.
-Future<String?> askOrderCancel(BuildContext context) => showDialog<String>(
+Future<String?> askOrderCancel(BuildContext context) => showAppDialog<String>(
   context: context,
   builder: (context) => const _CancelDialog(),
 );

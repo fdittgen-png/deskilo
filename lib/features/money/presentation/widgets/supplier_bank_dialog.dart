@@ -8,6 +8,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../providers/supplier_providers.dart';
 
 /// What a person typed as bank details.
@@ -29,7 +30,7 @@ Future<SupplierBankInput?> showSupplierBankDialog(
   BuildContext context,
   String workspaceId,
   Supplier supplier,
-) => showDialog<SupplierBankInput>(
+) => showAppDialog<SupplierBankInput>(
   context: context,
   builder: (_) =>
       _SupplierBankDialog(workspaceId: workspaceId, supplier: supplier),

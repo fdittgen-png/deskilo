@@ -11,6 +11,7 @@ import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../domain/organisation.dart';
 
 class HouseBirthView extends StatelessWidget {
@@ -64,7 +65,7 @@ class HouseBirthView extends StatelessWidget {
     BuildContext context, {
     required HouseBirth birth,
     required String head,
-  }) => showDialog<void>(
+  }) => showAppDialog<void>(
     context: context,
     builder: (dialog) => AlertDialog(
       content: SingleChildScrollView(

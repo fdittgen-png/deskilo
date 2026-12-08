@@ -11,6 +11,7 @@ import '../../../core/text/text_limits.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/ui/app_snack.dart';
+import '../../../core/ui/open_modal.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/member.dart';
 import '../providers/workspace_providers.dart';
@@ -41,7 +42,7 @@ Future<void> pickMemberVatTreatment(
   }
   var chosen = VatTreatment.fromWire(member.vatTreatment);
   final reason = TextEditingController(text: member.vatExemptionReason);
-  final ok = await showDialog<bool>(
+  final ok = await showAppDialog<bool>(
     context: context,
     builder: (context) => StatefulBuilder(
       builder: (context, setState) => AlertDialog(scrollable: true,

@@ -6,12 +6,13 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/ui/open_modal.dart';
 
 /// Presets, a reset and an imported design REPLACE a document's bands:
 /// true when the person agrees.
 Future<bool> confirmReportReplace(BuildContext context) async {
   final l10n = context.l10n;
-  final ok = await showDialog<bool>(
+  final ok = await showAppDialog<bool>(
     context: context,
     builder: (context) => AlertDialog(
       title: Text(
@@ -40,7 +41,7 @@ Future<bool> confirmReportReplace(BuildContext context) async {
 /// Leaving the editor with unsaved work: true when the person discards.
 Future<bool> confirmReportDiscard(BuildContext context) async {
   final l10n = context.l10n;
-  final leave = await showDialog<bool>(
+  final leave = await showAppDialog<bool>(
     context: context,
     builder: (context) => AlertDialog(
       title: Text(l10n.reportDesignerDiscardTitle),

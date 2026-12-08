@@ -16,6 +16,7 @@ import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/kit_metrics.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/settlement_fetch.dart';
 import '../../providers/settlement_review_providers.dart';
@@ -118,7 +119,7 @@ class SettlementReviewList extends ConsumerWidget {
     WidgetRef ref,
     SettlementReview review,
   ) async {
-    final note = await showDialog<String>(
+    final note = await showAppDialog<String>(
       context: context,
       builder: (context) => _HandleDialog(review: review),
     );

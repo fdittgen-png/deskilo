@@ -22,6 +22,7 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/loading_view.dart';
+import '../../../core/ui/open_modal.dart';
 import '../../../core/ui/server_label.dart';
 import '../domain/visibility.dart';
 import '../providers/legacy_visibility_draft.dart';
@@ -90,7 +91,7 @@ class LinkedVisibilityCard extends ConsumerWidget {
     if (target == shown) return;
     if (!draft.dirty || draft.source != shown) return drafts.select(target);
     final words = context.l10n;
-    final answer = await showDialog<_Dirty>(
+    final answer = await showAppDialog<_Dirty>(
       context: context,
       builder: (dialog) => AlertDialog(
         key: const ValueKey('legacy-dirty'),
@@ -186,7 +187,7 @@ class _LegacyAccount extends ConsumerWidget {
     FieldAudience current,
   ) async {
     final words = context.l10n;
-    final picked = await showDialog<VisibilityAudience>(
+    final picked = await showAppDialog<VisibilityAudience>(
       context: context,
       builder: (dialog) => SimpleDialog(
         title: Text(visibilityFieldLabel(words, field)),

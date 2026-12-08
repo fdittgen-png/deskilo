@@ -9,6 +9,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/labeled_rows.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../application/save_calendar_file.dart';
 import '../../domain/reservation.dart';
@@ -73,7 +74,7 @@ class CalendarFileButton extends ConsumerWidget {
               : l10n.reservationCalendarFileRefused,
         );
       case CalendarFileReady(:final preview):
-        await showDialog<void>(
+        await showAppDialog<void>(
           context: context,
           builder: (_) => _CalendarFileDialog(
             files: files!,

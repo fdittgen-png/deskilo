@@ -16,6 +16,7 @@ import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/form_sheet.dart';
 import '../../../../core/ui/loading_view.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/lease_commitment.dart';
 import '../../providers/premises_lease_providers.dart';
@@ -161,7 +162,7 @@ class LeaseCommitmentsView extends ConsumerWidget {
     String? action,
   }) {
     final controller = TextEditingController();
-    return showDialog<String>(
+    return showAppDialog<String>(
       context: context,
       builder: (dialog) => AlertDialog(
         title: Text(title ?? dialog.l10n.leaseMatchReverseTitle),

@@ -14,6 +14,7 @@ import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/loading_view.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../plan/domain/level.dart';
 import '../../../plan/providers/floor_plan_providers.dart';
 import '../../../workspace/providers/workspace_providers.dart';
@@ -26,7 +27,7 @@ Future<String?> _promptName(
 }) {
   final l10n = context.l10n;
   final controller = TextEditingController(text: initial);
-  return showDialog<String>(
+  return showAppDialog<String>(
     context: context,
     builder: (context) => AlertDialog(
       title: Text(title),
@@ -186,7 +187,7 @@ class _LevelList extends ConsumerWidget {
                 icon: Icon(
                   level.bookableAsWhole ? Icons.layers : Icons.layers_outlined,
                 ),
-                onPressed: () => showDialog<void>(
+                onPressed: () => showAppDialog<void>(
                   context: context,
                   builder: (_) => _LevelBookingDialog(level: level),
                 ),
@@ -220,7 +221,7 @@ class _LevelList extends ConsumerWidget {
               // price, per level.
               MenuItemButton(
                 key: ValueKey('editor-level-bookable-toggle-$index'),
-                onPressed: () => showDialog<void>(
+                onPressed: () => showAppDialog<void>(
                   context: context,
                   builder: (_) => _LevelBookingDialog(level: level),
                 ),
@@ -231,7 +232,7 @@ class _LevelList extends ConsumerWidget {
               MenuItemButton(
                 key: ValueKey('editor-delete-2-$index'),
                 onPressed: () async {
-                  final confirmed = await showDialog<bool>(
+                  final confirmed = await showAppDialog<bool>(
                     context: context,
                     builder: (context) => AlertDialog(
                       title: Text(l10n.commonDelete),

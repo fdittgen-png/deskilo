@@ -20,6 +20,7 @@ import '../../../../core/text/text_limits.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/inline_banner.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/lookup_company.dart';
 import '../../domain/company_lookup.dart';
@@ -86,7 +87,7 @@ Future<SupplierLookupOutcome?> showSupplierLookupDialog(
   String countryCode = '',
   String identifier = '',
   SupplierDraft base = const SupplierDraft(name: ''),
-}) => showDialog<SupplierLookupOutcome>(
+}) => showAppDialog<SupplierLookupOutcome>(
   context: context,
   builder: (_) => _SupplierLookupDialog(
     workspaceId: workspaceId,

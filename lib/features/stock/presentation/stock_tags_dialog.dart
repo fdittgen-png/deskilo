@@ -13,6 +13,7 @@ import '../../../core/ids/request_id.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
+import '../../../core/ui/open_modal.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/stock_config.dart';
 import '../domain/stock_tags.dart';
@@ -22,7 +23,7 @@ import 'stock_nfc_button.dart';
 
 /// Opens the tags of [owner]; [name] is what the title names.
 Future<void> showStockTagsDialog(BuildContext context, {required String workspaceId, required TagOwner owner, required String name}) =>
-    showDialog<void>(
+    showAppDialog<void>(
       context: context,
       builder: (_) => _TagsDialog(workspaceId: workspaceId, owner: owner, name: name),
     );

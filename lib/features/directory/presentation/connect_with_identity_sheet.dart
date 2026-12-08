@@ -24,6 +24,7 @@ import '../../../core/ui/app_sheet.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/inline_banner.dart';
 import '../../../core/ui/loading_view.dart';
+import '../../../core/ui/open_modal.dart';
 import '../../../l10n/app_localizations.dart';
 import 'connection_dialog.dart';
 
@@ -132,7 +133,7 @@ class _SheetState extends ConsumerState<ConnectWithIdentitySheet> {
   }
 
   Future<void> _existingAccount() async {
-    final connected = await showDialog<bool>(
+    final connected = await showAppDialog<bool>(
       context: context,
       builder: (_) => ConnectionDialog(
         origin: widget.intent.target.url,

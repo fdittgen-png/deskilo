@@ -12,6 +12,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../application/template_workbook.dart';
 
 /// Runs one export behind a progress dialog. Returns the saved location
@@ -24,7 +25,7 @@ Future<({String? path, bool cancelled})> exportWorkbookWithProgress(
   required DateTime now,
   WorkbookLabels? labels,
 }) async {
-  final outcome = await showDialog<_Outcome>(
+  final outcome = await showAppDialog<_Outcome>(
     context: context,
     barrierDismissible: false,
     builder: (_) => _WorkbookExportDialog(

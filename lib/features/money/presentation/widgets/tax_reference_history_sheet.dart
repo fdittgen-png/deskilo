@@ -14,6 +14,7 @@ import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/form_sheet.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../application/tax_reference_commands.dart';
 import 'tax_reference_labels.dart';
 
@@ -39,7 +40,7 @@ Future<void> showTaxReferenceHistorySheet(
           _act(context, change, onDone);
 
       Future<void> withdraw(TaxReferenceRow v) async {
-        final text = await showDialog<String>(
+        final text = await showAppDialog<String>(
           context: context,
           builder: (_) => const _WithdrawDialog(),
         );

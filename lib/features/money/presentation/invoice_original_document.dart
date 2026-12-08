@@ -21,6 +21,7 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/app_snack.dart';
+import '../../../core/ui/open_modal.dart';
 import '../../../l10n/app_localizations.dart';
 import '../application/invoice_originals.dart';
 import '../application/originals_summary.dart';
@@ -241,7 +242,7 @@ class InvoiceDocumentFlow {
 
   /// The progress of a run the person asked for: done of [total].
   Future<void> _showProgress(ValueNotifier<int> done, int total) =>
-      showDialog<void>(
+      showAppDialog<void>(
         context: context,
         barrierDismissible: false,
         // Back and Escape do not close it: the run does, when it ends.

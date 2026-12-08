@@ -22,6 +22,7 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/ui/app_snack.dart';
+import '../../../core/ui/open_modal.dart';
 import '../../../l10n/app_localizations.dart';
 import '../application/invoice_mail_commands.dart';
 import '../domain/invoice_mail.dart';
@@ -165,7 +166,7 @@ class InvoiceEmailFlow {
   /// Asks whether to try a press again that may not have reached the
   /// server; the same attempt id keeps it from leaving twice.
   Future<bool> _retry() async {
-    final again = await showDialog<bool>(
+    final again = await showAppDialog<bool>(
       context: context,
       builder: (dialog) => AlertDialog(
         content: Text(dialog.l10n.reminderEmailRetry),
@@ -194,7 +195,7 @@ class InvoiceEmailFlow {
   }) async {
     final answer =
         delivered ??
-        await showDialog<bool>(
+        await showAppDialog<bool>(
           context: context,
           builder: (dialog) => AlertDialog(
             content: Text(dialog.l10n.purchaseOrderSendAwaits(send.recipient)),

@@ -13,6 +13,7 @@ import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/loading_view.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../plan/providers/floor_plan_providers.dart';
 import '../../domain/site.dart';
 import '../../providers/workspace_providers.dart';
@@ -113,7 +114,7 @@ class SitesScreen extends ConsumerWidget {
     final l10n = context.l10n;
     final workspace = ref.read(currentWorkspaceProvider).value;
     if (workspace == null) return;
-    final result = await showDialog<SiteEditResult>(
+    final result = await showAppDialog<SiteEditResult>(
       context: context,
       builder: (_) => SiteEditDialog(
         site: site,

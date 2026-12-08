@@ -10,6 +10,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/purchase.dart';
 import '../../providers/purchase_providers.dart';
@@ -30,7 +31,7 @@ Future<bool?> showReimbursementDialog(
   BuildContext context,
   String workspaceId,
   PurchaseObligation claim,
-) => showDialog<bool>(
+) => showAppDialog<bool>(
   context: context,
   builder: (_) => _PayDialog(workspaceId: workspaceId, claim: claim),
 );

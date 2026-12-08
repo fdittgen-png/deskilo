@@ -9,6 +9,7 @@ import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_sheet.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../directory/domain/group_details.dart';
 import '../../../directory/providers/message_marks_providers.dart';
 import '../../../directory/providers/messenger_providers.dart';
@@ -309,7 +310,7 @@ class _GroupInfoSheet extends ConsumerWidget {
     // Confirmed, like every other irreversible-feeling action here, and
     // the wording says what actually HAPPENS: "leave" alone reads like
     // it might delete the group for everyone.
-    final go = await showDialog<bool>(
+    final go = await showAppDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
         title: Text(l10n.conversationLeave),
@@ -358,7 +359,7 @@ class _GroupInfoSheet extends ConsumerWidget {
     required Key fieldKey,
   }) {
     final controller = TextEditingController(text: initial);
-    return showDialog<String>(
+    return showAppDialog<String>(
       context: context,
       builder: (dialog) => AlertDialog(
         title: Text(title),

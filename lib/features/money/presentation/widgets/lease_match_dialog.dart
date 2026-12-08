@@ -8,6 +8,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../domain/lease_commitment.dart';
 import '../../domain/purchase.dart';
 import '../../providers/premises_lease_providers.dart';
@@ -21,7 +22,7 @@ Future<bool?> showLeaseMatchDialog(
   String workspaceId,
   CommitmentOccurrence occurrence,
   String currencyCode,
-) => showDialog<bool>(
+) => showAppDialog<bool>(
   context: context,
   builder: (_) => _MatchDialog(
     workspaceId: workspaceId,

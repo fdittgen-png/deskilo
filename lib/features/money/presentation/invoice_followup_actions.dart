@@ -24,6 +24,7 @@ import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/adaptive/task_choice.dart';
 import '../../../core/ui/adaptive/task_surface.dart';
 import '../../../core/ui/app_snack.dart';
+import '../../../core/ui/open_modal.dart';
 import '../../events/providers/event_providers.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../application/credit_move_commands.dart';
@@ -124,7 +125,7 @@ Future<void> voidInvoiceWithConfirm(
   Invoice invoice,
 ) async {
   final l10n = context.l10n;
-  final confirmed = await showDialog<bool>(
+  final confirmed = await showAppDialog<bool>(
     context: context,
     builder: (context) => AlertDialog(
       title: Text(l10n.invoiceVoidAction),
@@ -327,7 +328,7 @@ Future<void> matchInvoiceToPayment(
     invoices: memberInvoices,
   );
   if (!context.mounted) return;
-  final choice = await showDialog<MatchChoice>(
+  final choice = await showAppDialog<MatchChoice>(
     context: context,
     builder: (context) => MatchInvoiceDialog(
       dueCents: dueCents,
