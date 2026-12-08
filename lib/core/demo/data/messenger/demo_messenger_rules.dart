@@ -52,7 +52,7 @@ AccountGroupInfo demoGroupWithMeta(
 );
 
 /// The title the inbox shows for the conversation [contextId], or null when no row names it.
-String? demoInboxTitle(Iterable<Map<String, dynamic>> rows, String contextId) =>
+String? demoInboxTitle(Iterable<Map<String, Object?>> rows, String contextId) =>
     rows
         .where((r) => r['context_id'] == contextId)
         .map((r) => r['title'] as String? ?? '')
@@ -60,7 +60,7 @@ String? demoInboxTitle(Iterable<Map<String, dynamic>> rows, String contextId) =>
 
 /// The conversation the inbox keeps with [recipient], or the recipient itself when none is open yet.
 String demoConversationWith(
-  Iterable<Map<String, dynamic>> rows,
+  Iterable<Map<String, Object?>> rows,
   String recipient,
 ) =>
     rows
@@ -71,7 +71,7 @@ String demoConversationWith(
 
 /// A workspace conversation's flags, set where given.
 void demoApplyFlags(
-  Map<String, dynamic> row, {
+  Map<String, Object?> row, {
   bool? pinned,
   bool? muted,
   bool? archived,
@@ -82,7 +82,7 @@ void demoApplyFlags(
 }
 
 /// The inbox row a new inquiry to [workspace] opens.
-Map<String, dynamic> demoInquiryRow(
+Map<String, Object?> demoInquiryRow(
   String workspace,
   String id,
   String body,
