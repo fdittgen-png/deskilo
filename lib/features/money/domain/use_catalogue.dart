@@ -6,25 +6,10 @@
 // day packages, the guest passes); [CatalogueEntry.owner] says which, so the page opens the editor that changes them.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
-/// How a price applies to what is used (`price_unit_known`, 1116): per session, hour, half day, day, week, month or year,
-/// or flat for the whole.
-enum PriceUnit {
-  session('session'),
-  hour('hour'),
-  halfDay('half_day'),
-  day('day'),
-  week('week'),
-  month('month'),
-  year('year'),
-  flat('flat');
+import 'price_units.dart';
 
-  const PriceUnit(this.wire);
-
-  final String wire;
-
-  /// The unit named [wire]; null for one this app does not know yet (a newer server).
-  static PriceUnit? fromWire(String wire) => values.where((u) => u.wire == wire).firstOrNull;
-}
+// #4718, #4720 -- one price unit for the whole app: the catalogue counts its uses in the units the prices use.
+export 'price_units.dart' show PriceUnit;
 
 /// What a customer buys: a membership (recurring, with a period and an allowance), a pass of a number of uses, or one use.
 enum UseKind { membership, pass, singleUse }
@@ -59,7 +44,7 @@ class CatalogueEntry {
   /// A row of `session_entitlement_products`; null for a kind or unit this app does not know.
   static CatalogueEntry? fromRow(Object? row) {
     final r = JsonReader.of(row, context: 'session_entitlement_products');
-    final unit = PriceUnit.fromWire(r.stringOr('unit', 'session'));
+    final unit = PriceUnit.of(r.stringOr('unit', 'session'));
     final kind = switch (r.string('kind')) {
       'membership' => UseKind.membership,
       'session_pass' || 'trial' => UseKind.pass,
@@ -149,7 +134,7 @@ class HeldUses {
     final left = <PriceUnit, int>{};
     final byUnit = r.objectOrNull('left');
     for (final key in byUnit?.json.keys ?? const <String>[]) {
-      final unit = PriceUnit.fromWire(key);
+      final unit = PriceUnit.of(key);
       final n = byUnit?.intOrNull(key);
       if (unit != null && n != null) left[unit] = n;
     }
