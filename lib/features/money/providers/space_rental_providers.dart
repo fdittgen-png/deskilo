@@ -28,9 +28,8 @@ final spaceRentalFallbacksProvider = FutureProvider.autoDispose.family<Set<Strin
 );
 
 /// What a rental would cost, and by which line: the server's one quote.
-typedef RentalQuoteAsk = ({String workspaceId, RentalPlace place, DateTime from, DateTime to, PriceUnit? unit});
-
-final rentalQuoteProvider = FutureProvider.autoDispose.family<RentalQuote?, RentalQuoteAsk>(
+final rentalQuoteProvider = FutureProvider.autoDispose
+    .family<RentalQuote?, ({String workspaceId, RentalPlace place, DateTime from, DateTime to, PriceUnit? unit})>(
   (ref, ask) => ref
       .watch(spaceRentalRepositoryProvider)
       .quote(ask.workspaceId, ask.place, ask.from, ask.to, unit: ask.unit),

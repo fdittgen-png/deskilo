@@ -54,13 +54,15 @@ void main() {
     }
   });
 
-  test('a length of n units holds n units, for every unit', () {
+  test('a length of n units holds n units, for every unit; a length past ten years has no count', () {
     for (final u in PriceUnit.values.where((u) => u.hasLength)) {
       for (final gran in ['half_day', 'hours']) {
         for (final start in ['2026-01-31 09:00', '2026-03-02 14:00', '2026-03-28 23:30']) {
           for (final n in [1, 2, 3, 4, 5, 17, 120]) {
             final end = priceUnitSpanEnd(u.wire, at(start), n, paris, rules(gran))!;
-            expect(priceUnitsIn(u.wire, at(start), end, paris, rules(gran)), n, reason: '${u.wire} $gran $start +$n');
+            final counted = end.difference(at(start)).inHours <= 3660 * 24;
+            expect(priceUnitsIn(u.wire, at(start), end, paris, rules(gran)), counted ? n : isNull,
+                reason: '${u.wire} $gran $start +$n');
           }
         }
       }

@@ -2,13 +2,16 @@
 //
 // #4690, #4720 -- the Demo's rentals, one store per space, built when first read and kept for the session. In Pézenas
 // one place of each kind has its rate card and is rented to the billing customer Atelier Lumi, booked in the space's
-// reservations for the customer, so the plan and the calendars read it as taken (seed/demo_rental_seed.dart).
+// reservations for the customer, so the plan and the calendars read it as taken.
 import 'package:timezone/timezone.dart' as tz;
 
 import 'data/space_rental_repository.dart';
 import 'demo_fixture.dart';
 import 'demo_spaces.dart';
-import 'seed/demo_rental_seed.dart';
+import 'seed/demo_space_seed.dart';
+
+/// The time zone the Demo's home space counts its rental units in.
+const _timezone = 'Europe/Paris';
 
 final _made = Expando<Map<DemoSpaceKey, FakeSpaceRentalRepository>>('demo rentals');
 
@@ -17,11 +20,21 @@ FakeSpaceRentalRepository demoSpaceRentals(DemoFixture fixture, DemoSpaceKey key
     (_made[fixture] ??= {}).putIfAbsent(key, () {
       final bookings = fixture.spaceReservations.at(key);
       final rentals = FakeSpaceRentalRepository(
-        book: ({required workspaceId, required customerId, required place, required startsAt, required endsAt}) =>
-            bookings.rentPlace(workspaceId, customerId, place, startsAt, endsAt),
-        parentOf: demoRentalParentOf,
-        location: tz.timeZoneDatabase.locations[demoRentalTimezone],
+        book: bookings.rentPlace,
+        location: tz.timeZoneDatabase.locations[_timezone],
       );
-      if (key == DemoSpaceKey.home) seedDemoRentals(rentals, key.id, fixture.seededAt);
+      if (key == DemoSpaceKey.home) {
+        rentals.seedOneOfEachKind(
+          key.id,
+          fixture.seededAt,
+          customerId: 'demo-customer-lumi',
+          places: (
+            level: DemoSpace.firstFloor,
+            office: DemoSpace.studio,
+            desk: DemoSpace.teamDesk,
+            seats: DemoSpace.studioSeats,
+          ),
+        );
+      }
       return rentals;
     });

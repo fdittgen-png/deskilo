@@ -11,9 +11,9 @@ import 'package:timezone/timezone.dart' as tz;
 import '../../../core/time/wall_instant.dart';
 
 /// The longest span counted (the server's 3660 days, in hours), and the longest length chosen in one unit and in half days.
-const priceUnitsLongestSpanHours = 3660 * 24;
-const priceUnitsLongestLength = 1000;
-const priceUnitsLongestHalfDays = 120;
+const _priceUnitsLongestSpanHours = 3660 * 24;
+const _priceUnitsLongestLength = 1000;
+const _priceUnitsLongestHalfDays = 120;
 
 /// How a price applies to what is used: the server's `price_unit_known`, one value each.
 enum PriceUnit {
@@ -60,12 +60,12 @@ class PriceUnitRules {
 }
 
 /// How many [unit]s the span [from]–[to] holds in [location]: 0 for an empty span, null for a unit nobody knows or a
-/// span longer than [priceUnitsLongestSpanHours].
+/// span longer than ten years.
 int? priceUnitsIn(String unit, DateTime from, DateTime to, tz.Location location, PriceUnitRules rules) {
   final u = PriceUnit.of(unit);
   if (u == null) return null;
   if (!to.isAfter(from)) return 0;
-  if (to.difference(from).inMicroseconds > priceUnitsLongestSpanHours * Duration.microsecondsPerHour) return null;
+  if (to.difference(from).inMicroseconds > _priceUnitsLongestSpanHours * Duration.microsecondsPerHour) return null;
   final s = _wall(from, location);
   final e = _wall(to, location);
   switch (u) {
@@ -92,12 +92,12 @@ int? priceUnitsIn(String unit, DateTime from, DateTime to, tz.Location location,
 }
 
 /// Where a length of [n] [unit]s from [from] ends in [location]; null for a unit without a length, n below 1, or n
-/// above [priceUnitsLongestLength] ([priceUnitsLongestHalfDays] for half days).
+/// above 1000 (120 for half days).
 /// `priceUnitsIn(unit, from, priceUnitSpanEnd(unit, from, n)) == n`.
 DateTime? priceUnitSpanEnd(String unit, DateTime from, int n, tz.Location location, PriceUnitRules rules) {
   final u = PriceUnit.of(unit);
-  if (u == null || !u.hasLength || n < 1 || n > priceUnitsLongestLength) return null;
-  if (u == PriceUnit.halfDay && n > priceUnitsLongestHalfDays) return null;
+  if (u == null || !u.hasLength || n < 1 || n > _priceUnitsLongestLength) return null;
+  if (u == PriceUnit.halfDay && n > _priceUnitsLongestHalfDays) return null;
   final s = _wall(from, location);
   final d = DateTime.utc(s.year, s.month, s.day);
   switch (u) {

@@ -10,6 +10,7 @@ import '../../../../core/scan/qr_scan_widget.dart';
 import '../../../../core/settings/booking_windows.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
+import '../../../../core/time/work_hours.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/app_snack.dart';
@@ -418,6 +419,8 @@ class _SpaceSheetState extends ConsumerState<_SpaceSheet> {
             name: workspace?.name ?? '',
             timezone: workspace?.timezone ?? '',
             currency: workspace?.currencyCode ?? '',
+            granularity: ref.watch(bookingGranularityProvider).value?.wireName,
+            hours: ref.watch(workHoursProvider).value ?? WorkHours.defaults, // empty-ok: default hours, not a list
           ),
           offered: workspace != null &&
               ref.watch(enabledFeaturesSyncProvider)

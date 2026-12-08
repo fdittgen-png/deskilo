@@ -32,12 +32,12 @@ import '../../../money/domain/space_rental.dart';
 import '../../../money/presentation/rental/rental_words.dart';
 import '../../../money/providers/billing_customer_providers.dart';
 import '../../../money/providers/space_rental_providers.dart';
-import '../../../workspace/providers/workspace_providers.dart';
 import 'booking_range_text.dart';
 import 'booking_sheet.dart';
 
-/// The business a place is in: its id, name, time zone and currency.
-typedef RentalBusiness = ({String id, String name, String timezone, String currency});
+/// The business a place is in: its id, name, time zone and currency, and how it counts a length: its booking
+/// granularity (by its wire name) and its working day.
+typedef RentalBusiness = ({String id, String name, String timezone, String currency, String? granularity, WorkHours hours});
 
 /// The "Rent out" button of a place's sheet; nothing where renting out is not offered.
 class SpaceRentOutButton extends ConsumerWidget {
@@ -151,9 +151,9 @@ class _RentOutTaskState extends ConsumerState<RentOutTask> {
     if (unit == null) return widget.endsAt;
     final n = _units;
     if (n == null) return null;
-    final hours = ref.watch(workHoursProvider).value ?? WorkHours.defaults; // empty-ok: default hours, not a list
+    final hours = widget.business.hours;
     final rules = PriceUnitRules(
-      granularity: ref.watch(bookingGranularityProvider).value?.wireName,
+      granularity: widget.business.granularity,
       halfBoundaryMinutes: hours.halfBoundaryMinutes,
       halfDayHours: hours.halfDayHours,
     );

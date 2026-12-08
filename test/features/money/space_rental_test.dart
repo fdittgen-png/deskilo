@@ -10,6 +10,7 @@ import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/demo/data/space_rental_repository.dart';
 import 'package:deskilo/core/failure/app_failure.dart';
+import 'package:deskilo/core/time/work_hours.dart';
 import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/domain/space_rental.dart';
 import 'package:deskilo/features/money/presentation/rental/rental_words.dart';
@@ -30,7 +31,7 @@ import '../../helpers/mock_providers.dart';
 final _en = AppLocalizationsEn();
 const _lumi = BillingParty(subjectId: 'c-1', revision: 1, draft: BillingPartyDraft(company: 'Atelier Lumi'));
 const _gone = BillingParty(subjectId: 'c-2', revision: 1, draft: BillingPartyDraft(company: 'Old Tenant'), archived: true);
-const _business = (id: 'ws-1', name: 'Atelier', timezone: 'UTC', currency: 'EUR');
+const _business = (id: 'ws-1', name: 'Atelier', timezone: 'UTC', currency: 'EUR', granularity: null, hours: WorkHours.defaults);
 const _office = (kind: RentalPlaceKind.office, id: 'o-1');
 const _desk = (kind: RentalPlaceKind.desk, id: 'd-1');
 const _seat = (kind: RentalPlaceKind.seat, id: 's-1');
@@ -205,7 +206,7 @@ void main() {
     await tester.tap(_key('space-rental-save'));
     await _frames(tester);
     expect(find.text(_en.spaceRentalBandsOverlap), findsOneWidget);
-    expect(await rentals.lines('ws-1'), hasLength(3), reason: 'nothing was asked: only the office\'s and the table\'s');
+    expect(await rentals.lines('ws-1'), hasLength(4), reason: 'nothing was asked: only the office\'s two and the table\'s two');
 
     await tester.enterText(_key('space-rental-line-1-from'), '5');
     await tester.tap(_key('space-rental-fallback'));
