@@ -100,6 +100,7 @@ import 'package:deskilo/features/money/domain/service_session_facts.dart';
 import 'package:deskilo/features/money/domain/space_rental.dart' show RentalPlaceKind;
 import 'package:deskilo/features/money/domain/supplier_contact.dart' show SupplierContactDraft;
 import 'package:deskilo/features/money/domain/tse_connection.dart';
+import 'package:deskilo/features/money/domain/use_catalogue.dart' show CatalogueOwner;
 import 'package:deskilo/features/money/domain/vat_filing_profile.dart' show VatFilerProfile, VatFilingFactKeys, vatFilingProfileAt;
 import 'package:deskilo/features/money/domain/workspace_asset.dart';
 import 'package:deskilo/features/money/presentation/expense_category_names.dart' show activeExpenseCategories;
@@ -830,6 +831,17 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
     (w) =>
         (w.f.credits.balances['member-2'] ?? 0) > 0 &&
         w.f.credits.products.isNotEmpty,
+  ),
+  // #4718 — one catalogue: the shares, the carnets and the day packages read as uses in one list.
+  WorkspaceFeature.useCatalogue: _action(
+    _owner,
+    'Ada sees the shares and the carnets in one catalogue, and what Bruno still holds',
+    (w) async {
+      final catalogue = w.f.money.useCatalogue..credits ??= w.f.credits;
+      final entries = await catalogue.entries(demoFirstSpaceId);
+      return entries.any((e) => e.owner == CatalogueOwner.shareLevels) &&
+          entries.any((e) => e.owner == CatalogueOwner.carnets);
+    },
   ),
   // ── billingPayments / records ───────────────────────────────────────
   WorkspaceFeature.moneyTab: _state(

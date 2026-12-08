@@ -1821,6 +1821,10 @@ window.SETUP_L10N={
    "salesOrders": [
     "Sales orders",
     "Write down what a billing customer orders, by telephone, e-mail or at the counter, before you deliver and invoice it: the lines, the delivery date they asked for and their own reference. A confirmed order takes its number and no longer changes; a change is a new revision. Nothing is charged until it is invoiced. Asked for, under the billing customers."
+   ],
+   "useCatalogue": [
+    "Passes and memberships catalogue",
+    "See every membership, pass and single use the business sells on one page, the coworking's and the studio's alike: what one use is, how many uses, how long they stay valid and the price. Each entry opens the page that edits it, and a member's page shows what they hold."
    ]
   },
   "process": {
@@ -4064,6 +4068,10 @@ window.SETUP_L10N={
    "salesOrders": [
     "Commandes clients",
     "Notez ce qu’un client facturé commande, par téléphone, par e-mail ou au comptoir, avant de le livrer et de le facturer : les lignes, la date de livraison demandée et sa propre référence. Une commande confirmée prend son numéro et ne change plus ; une modification est une nouvelle révision. Rien n’est facturé avant la facture. Sur demande, sous les clients facturés."
+   ],
+   "useCatalogue": [
+    "Catalogue des abonnements et carnets",
+    "Voyez sur une seule page tous les abonnements, carnets et usages uniques que vend l'entreprise, ceux du coworking comme ceux du studio : ce qu'est un usage, combien d'usages, leur durée de validité et le prix. Chaque entrée ouvre la page qui la modifie, et la fiche d'un membre montre ce qu'il détient."
    ]
   },
   "process": {
@@ -6307,6 +6315,10 @@ window.SETUP_L10N={
    "salesOrders": [
     "Kundenaufträge",
     "Halten Sie fest, was ein Rechnungskunde bestellt, per Telefon, E-Mail oder an der Theke, bevor Sie liefern und abrechnen: die Positionen, das gewünschte Lieferdatum und seine eigene Referenz. Ein bestätigter Auftrag erhält seine Nummer und ändert sich nicht mehr; eine Änderung ist eine neue Revision. Nichts wird berechnet, bevor die Rechnung ausgestellt ist. Auf Wunsch, unter den Rechnungskunden."
+   ],
+   "useCatalogue": [
+    "Katalog der Mitgliedschaften und Karten",
+    "Sehen Sie alle Mitgliedschaften, Mehrfachkarten und Einzelnutzungen des Unternehmens auf einer Seite, die des Coworkings wie die des Studios: was eine Nutzung ist, wie viele Nutzungen, wie lange sie gelten und der Preis. Jeder Eintrag öffnet die Seite, auf der er bearbeitet wird, und die Seite eines Mitglieds zeigt, was es besitzt."
    ]
   },
   "process": {
@@ -8550,6 +8562,10 @@ window.SETUP_L10N={
    "salesOrders": [
     "Pedidos de clientes",
     "Anote lo que un cliente facturado pide, por teléfono, por correo o en el mostrador, antes de entregarlo y facturarlo: las líneas, la fecha de entrega que pidió y su propia referencia. Un pedido confirmado toma su número y ya no cambia; un cambio es una nueva revisión. No se cobra nada hasta la factura. A petición, bajo los clientes facturados."
+   ],
+   "useCatalogue": [
+    "Catálogo de abonos y bonos",
+    "Vea en una sola página todos los abonos, bonos y usos únicos que vende la empresa, los del coworking y los del estudio: qué es un uso, cuántos usos, cuánto tiempo son válidos y el precio. Cada entrada abre la página que la edita, y la ficha de un miembro muestra lo que tiene."
    ]
   },
   "process": {
@@ -10793,6 +10809,10 @@ window.SETUP_L10N={
    "salesOrders": [
     "Ordini clienti",
     "Annoti ciò che un cliente fatturato ordina, per telefono, e-mail o al banco, prima di consegnarlo e fatturarlo: le righe, la data di consegna richiesta e il suo riferimento. Un ordine confermato prende il suo numero e non cambia più; una modifica è una nuova revisione. Nulla viene addebitato prima della fattura. Su richiesta, sotto i clienti fatturati."
+   ],
+   "useCatalogue": [
+    "Catalogo di abbonamenti e carnet",
+    "Veda in una sola pagina tutti gli abbonamenti, i carnet e gli usi singoli che l'azienda vende, quelli del coworking come quelli dello studio: che cos'è un uso, quanti usi, quanto restano validi e il prezzo. Ogni voce apre la pagina che la modifica, e la scheda di un membro mostra ciò che possiede."
    ]
   },
   "process": {

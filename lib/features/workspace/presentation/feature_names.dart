@@ -182,6 +182,7 @@ String featureName(AppLocalizations l10n, WorkspaceFeature feature) => switch (f
       WorkspaceFeature.billingCustomers => l10n.featureBillingCustomersTitle,
       WorkspaceFeature.customerQuotes => l10n.featureCustomerQuotesTitle,
       WorkspaceFeature.salesOrders => l10n.featureSalesOrdersTitle,
+      WorkspaceFeature.useCatalogue => l10n.featureUseCatalogueTitle,
       WorkspaceFeature.serviceFulfilment => l10n.featureServiceFulfilmentTitle,
       WorkspaceFeature.stockManagement => l10n.featureStockManagementTitle,
       WorkspaceFeature.stockLots => l10n.featureStockLotsTitle,

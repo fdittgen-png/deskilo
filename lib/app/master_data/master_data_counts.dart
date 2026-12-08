@@ -21,6 +21,7 @@ import '../../features/money/providers/service_category_providers.dart';
 import '../../features/money/providers/space_rental_providers.dart' show spaceRentalLinesProvider;
 import '../../features/money/providers/supplier_providers.dart';
 import '../../features/money/providers/till_drawer_providers.dart';
+import '../../features/money/providers/use_catalogue_providers.dart' show useCatalogueProvider;
 import '../../features/money/providers/vat_filing_profile_providers.dart';
 import '../../features/profile/providers/profile_providers.dart' show privacyDataStoresProvider, retentionPoliciesProvider;
 import '../../features/sessions/providers/session_product_providers.dart' show sessionProductsProvider;
@@ -65,5 +66,6 @@ ProviderBase<AsyncValue<List<Object?>>> masterDataSource(
   MasterDataKind.dayPackages => allPackagesProvider, // #4653
   MasterDataKind.carnets => creditProductsProvider,
   MasterDataKind.feeBands => feeBandsProvider,
+  MasterDataKind.useCatalogue => useCatalogueProvider(workspaceId), // #4718
   MasterDataKind.sites => sitesProvider,
 };

@@ -257,6 +257,7 @@
         "usageInvoices": false,
         "usageRecords": false,
         "usageReport": false,
+        "useCatalogue": false,
         "validationChain": false,
         "validationScopes": false,
         "vatCounterparty": false,

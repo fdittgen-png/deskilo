@@ -15066,6 +15066,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'Zum Monatsende erhält ein Mitglied, was seine Teilnahme bezahlt hat, was es tatsächlich verbraucht hat und was übrig ist oder überschritten wurde — aus den Nutzungseinträgen, als Brief.';
 
   @override
+  String get featureUseCatalogueDesc =>
+      'Sehen Sie alle Mitgliedschaften, Mehrfachkarten und Einzelnutzungen des Unternehmens auf einer Seite, die des Coworkings wie die des Studios: was eine Nutzung ist, wie viele Nutzungen, wie lange sie gelten und der Preis. Jeder Eintrag öffnet die Seite, auf der er bearbeitet wird, und die Seite eines Mitglieds zeigt, was es besitzt.';
+
+  @override
+  String get featureUseCatalogueTitle =>
+      'Katalog der Mitgliedschaften und Karten';
+
+  @override
   String get featureValidationChainDesc =>
       'Eine Freigaberegel kann ihre Freigaben nacheinander einholen — jede Stufe erst, wenn die vorige durch ist — und kann der Inhaberin oder dem Inhaber, nie einem Admin, die Freigabe der eigenen Handlung erlauben. Aus: alles wird auf einmal angefragt, und niemand gibt das Eigene frei.';
 
@@ -16855,6 +16863,22 @@ class AppLocalizationsDe extends AppLocalizations {
     );
     return '$_temp0 $_temp1 insgesamt';
   }
+
+  @override
+  String heldUsesLeft(Object units) {
+    return '$units übrig';
+  }
+
+  @override
+  String heldUsesMembership(Object name) {
+    return 'Mitgliedschaft $name';
+  }
+
+  @override
+  String get heldUsesNone => 'Nichts im Besitz';
+
+  @override
+  String get heldUsesTitle => 'Was es besitzt';
 
   @override
   String get helpContents => 'Inhalt';
@@ -29838,6 +29862,94 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get priceGrossHint =>
       'Bruttopreis — was das Mitglied zahlt; die USt steckt darin.';
+
+  @override
+  String priceUnitDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Tage',
+      one: '$count Tag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String priceUnitFlat(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Pauschalen',
+      one: '$count Pauschale',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String priceUnitHalfDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count halbe Tage',
+      one: '$count halber Tag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String priceUnitHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Stunden',
+      one: '$count Stunde',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String priceUnitMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Monate',
+      one: '$count Monat',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String priceUnitSessions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Einheiten',
+      one: '$count Einheit',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String priceUnitWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Wochen',
+      one: '$count Woche',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String priceUnitYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Jahre',
+      one: '$count Jahr',
+    );
+    return '$_temp0';
+  }
 
   @override
   String priceVatIncluded(String rate) {
@@ -49289,6 +49401,98 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String usageWas(String before) {
     return 'war $before';
+  }
+
+  @override
+  String useCatalogueByBand(Object price) {
+    return '$price, nach seiner Preisstufe';
+  }
+
+  @override
+  String get useCatalogueEmpty => 'Noch wird nichts verkauft.';
+
+  @override
+  String useCatalogueLine(Object price, Object terms) {
+    return '$terms · $price';
+  }
+
+  @override
+  String get useCatalogueMemberships => 'Mitgliedschaften';
+
+  @override
+  String get useCatalogueNoEnd => 'ohne Ablauf';
+
+  @override
+  String get useCatalogueOpen => 'Dort bearbeiten, wo er geführt wird';
+
+  @override
+  String get useCataloguePasses => 'Mehrfachkarten';
+
+  @override
+  String useCatalogueQuota(int quota, String period) {
+    String _temp0 = intl.Intl.selectLogic(period, {
+      'week': 'Woche',
+      'month': 'Monat',
+      'other': 'Zeitraum',
+    });
+    String _temp1 = intl.Intl.selectLogic(period, {
+      'week': 'Woche',
+      'month': 'Monat',
+      'other': 'Zeitraum',
+    });
+    String _temp2 = intl.Intl.pluralLogic(
+      quota,
+      locale: localeName,
+      other: '$quota pro $_temp0',
+      one: '$quota pro $_temp1',
+    );
+    return '$_temp2';
+  }
+
+  @override
+  String get useCatalogueRetired => 'Nicht mehr angeboten';
+
+  @override
+  String useCatalogueShare(String share) {
+    return '$share der offenen halben Tage des Monats';
+  }
+
+  @override
+  String get useCatalogueSingles => 'Einzelnutzungen';
+
+  @override
+  String get useCatalogueSubtitle =>
+      'Alles, was ein Kunde kauft, um das Unternehmen zu nutzen. Jeder Eintrag öffnet die Seite, auf der er bearbeitet wird.';
+
+  @override
+  String get useCatalogueTitle => 'Katalog der Mitgliedschaften und Karten';
+
+  @override
+  String get useCatalogueUnlimited => 'Unbegrenzt';
+
+  @override
+  String useCatalogueValidDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Tage',
+      one: '$count Tag',
+    );
+    return 'gültig $_temp0';
+  }
+
+  @override
+  String get useCatalogueValidMonth => 'gültig bis Monatsende';
+
+  @override
+  String useCatalogueValidMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Monate',
+      one: '$count Monat',
+    );
+    return 'gültig $_temp0';
   }
 
   @override

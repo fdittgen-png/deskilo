@@ -3023,6 +3023,26 @@ A bank account is one record of the business: the account its bank statements ar
 - A name, an IBAN or an identifier belongs to one account only.
 - An account no longer used is archived: its statements keep it.
 
+<!-- anchor: user.money.use.catalogue -->
+### Passes and memberships catalogue
+
+**Audience:** Administrator · Owner
+
+Everything a customer buys to use the business is listed on one page: the memberships, the passes of a number of uses, and the single uses, the coworking's and the studio's alike. Each entry says what one use is (a half day, a session, a day or an hour), how many uses it holds or what share of the month a membership allows, how long the uses stay valid, and the price.
+
+**Steps**
+
+1. Turn on **Passes and memberships catalogue** under **Settings**, then **Features**.
+2. Open **Settings**, then **Master data**, then **Passes and memberships catalogue**. **Memberships**, **Passes** and **Single uses** list what is offered; **No longer offered** lists the rest.
+3. Tap an entry to open the page where it is edited: the shares and fee bands, the carnets and the day packages on the billing page, the guest passes, or the studio's passes and memberships.
+4. On a member's page, **What they hold** shows their membership in force and the uses they have left in each unit.
+
+**Good to know**
+
+- A share membership is priced by the fee band its share falls in, so changing a band changes its price here.
+- A day package is valid to the end of the month it was bought; a carnet for its months, or without end.
+- The page is for reading and finding: an entry is still changed on the page that keeps it.
+
 <!-- anchor: user.money.expense.categories -->
 ### Expense categories
 
