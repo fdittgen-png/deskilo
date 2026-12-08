@@ -1,0 +1,279 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- risk: additive
+-- apps: additive
+-- (one function restated; an invoice made from a sales order gains one key in its seller party, which an app of the last
+--  release reads as an empty field)
+--
+-- #4736 -- an invoice made from a sales order names the order's reference in the e-invoice, as EN 16931 BT-14 (the
+-- sales order reference). The issue freezes it with the seller (`parties.seller.order`), beside the buyer's purchase
+-- order (`parties.buyer.order`, BT-13); an invoice not made from an order is frozen as before. The CII and UBL writers
+-- read it from the frozen invoice.
+
+-- restates 1050: 5 of 262 lines change (the live body)
+CREATE OR REPLACE FUNCTION public.standalone_invoice_issue_core(p_workspace_id uuid, p_actor members, p_draft standalone_invoice_drafts)
+ RETURNS uuid
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare
+  -- the issue instant, signed as its date (verify_invoice_signature reads issued_at::date), as 1043 does
+  v_issued timestamptz := now();
+  v_ws public.workspaces;
+  v_subject public.members;
+  v_site public.sites;
+  v_buyer jsonb;
+  v_tp date;
+  v_zero text;
+  v_regime text;
+  v_treatment text;
+  v_treatment_reason text;
+  v_capacity text;
+  v_seller_country text;
+  v_buyer_country text;
+  v_gate jsonb;
+  v_default_rate uuid;
+  v_rate uuid;
+  v_pct numeric;
+  v_cat text;
+  v_supply text;
+  v_in jsonb;
+  v_out jsonb;
+  v_lines jsonb := '[]'::jsonb;
+  v_missing text[] := '{}';
+  v_idx integer := 0;
+  v_total bigint := 0;
+  v_vat_totals jsonb;
+  v_parties jsonb;
+  v_essentials text[];
+  v_issuer_name text;
+  v_number text;
+  v_id uuid;
+  v_signature text;
+  v_capacity_unknown boolean;
+  v_reverse_charge boolean;
+  v_goods jsonb;
+begin
+  if p_draft.status <> 'draft' then
+    raise exception 'invoice_essentials_missing' using errcode = 'DKI01', detail = 'draft_closed';
+  end if;
+  if not public.invoice_issuing_enabled(p_workspace_id, 'full') then
+    raise exception 'invoice_essentials_missing' using errcode = 'DKI01', detail = 'invoice_feature_disabled';
+  end if;
+  v_subject := public.standalone_invoice_subject(p_workspace_id, p_draft.subject_member_id);
+  select * into v_ws from public.workspaces where id = p_workspace_id;
+  v_regime := coalesce(v_ws.vat_regime, 'not_subject');
+
+  if p_draft.service_date is null then v_missing := v_missing || 'service_date'::text; end if;
+  if p_draft.due_on is null then v_missing := v_missing || 'due_on'::text;
+  elsif p_draft.due_on < public.workspace_today(p_workspace_id) then v_missing := v_missing || 'due_on_before_issue'::text;
+  elsif p_draft.due_on > public.workspace_today(p_workspace_id) + 365 then v_missing := v_missing || 'due_on_too_far'::text; end if;
+  if jsonb_array_length(p_draft.lines) = 0 then v_missing := v_missing || 'lines'::text; end if;
+  if jsonb_array_length(p_draft.lines) > 100 then v_missing := v_missing || 'lines_too_many'::text; end if;
+  if v_ws.currency_code is null or v_ws.currency_code !~ '^[A-Z]{3}$' then
+    v_missing := v_missing || 'currency'::text;
+  end if;
+  -- a seller that adds sales tax to net amounts is not supported by this producer
+  v_seller_country := coalesce(v_ws.country_code, '');
+  v_gate := public.issuing_gate_of(v_seller_country);
+  if coalesce(v_gate ->> 'tax_system', 'vat') = 'sales_tax'
+     and coalesce((v_gate ->> 'supported')::boolean, false)
+     and public.feature_effective(p_workspace_id, 'salesTax') then
+    v_missing := v_missing || 'sales_tax_unsupported'::text;
+  end if;
+  if cardinality(v_missing) > 0 then
+    raise exception 'invoice_essentials_missing' using errcode = 'DKI01', detail = array_to_string(v_missing, ',');
+  end if;
+
+  v_tp := least(p_draft.service_date, public.workspace_today(p_workspace_id));
+  v_zero := public.vat_zero_category(p_workspace_id, v_regime, v_tp);
+  v_buyer := public.standalone_invoice_buyer(p_workspace_id, v_subject.id);
+  v_treatment := coalesce(v_buyer ->> 'vat_treatment', 'auto');
+  v_treatment_reason := coalesce(v_buyer ->> 'tax_exemption_reason', '');
+  v_buyer_country := coalesce(nullif(v_buyer ->> 'country', ''), v_ws.country_code);
+  v_site := public.document_site_for_member(v_subject.id);
+  v_seller_country := case when v_site.id is not null and not v_site.is_default
+                                and coalesce(v_site.country_code, '') <> ''
+                           then v_site.country_code
+                           else coalesce(v_ws.country_code, '') end;
+  v_capacity := coalesce(public.invoice_legal_snapshot(
+                  p_workspace_id, v_subject.id, '{}'::jsonb) ->> 'buyer_capacity', 'unknown');
+  select r.id into v_default_rate from public.vat_rates r
+   where r.workspace_id = p_workspace_id and r.is_default and r.active
+   order by r.valid_from desc limit 1;
+
+  for v_in in select e from jsonb_array_elements(p_draft.lines) e loop
+    v_idx := v_idx + 1;
+    v_supply := coalesce(v_in ->> 'supply', '');
+    v_pct := 0;
+    -- #4433: a goods line names a stock item of this business; it leaves stock when the invoice is issued
+    if v_supply = 'goods' then
+      v_goods := public.standalone_invoice_goods_input(p_workspace_id, v_in, v_idx, v_seller_country,
+                                                       v_buyer_country, v_treatment);
+      if jsonb_array_length(v_goods -> 'missing') > 0 then
+        v_missing := v_missing || array(select jsonb_array_elements_text(v_goods -> 'missing'));
+        continue;
+      end if;
+      v_in := v_goods -> 'input';
+    end if;
+    if v_regime <> 'not_subject' then
+      begin
+        v_rate := coalesce((v_in ->> 'vat_rate_id')::uuid, v_default_rate);
+      exception when invalid_text_representation then v_rate := null; end;
+      if v_rate is null or not exists (select 1 from public.vat_rates r
+                                        where r.id = v_rate and r.workspace_id = p_workspace_id) then
+        v_missing := v_missing || ('line_' || v_idx || '_vat_rate');
+        continue;
+      end if;
+      v_pct := public.vat_rate_percent_at(v_rate, v_tp);
+      if v_pct is null then
+        v_missing := v_missing || ('line_' || v_idx || '_vat_rate');
+        continue;
+      end if;
+    end if;
+    v_cat := case when v_supply in ('general', 'property', 'goods') then
+                public.supply_vat_category_for(
+                  p_workspace_id, v_tp, v_treatment,
+                  case when v_supply = 'goods' then 'general' else v_supply end, v_regime, v_seller_country,
+                  v_buyer_country, v_capacity,
+                  coalesce((v_ws.invoice_legal ->> 'reverse_charge')::boolean, true))
+              else '' end;
+    if v_cat <> '' then v_pct := 0; end if;
+    v_out := public.standalone_invoice_line_v1(
+      case when v_supply = 'goods' then v_in || jsonb_build_object('supply', 'general') else v_in end, v_idx, v_ws.currency_code, v_pct,
+      case when v_cat <> '' then v_cat when v_pct > 0 then 'S' else v_zero end, v_tp);
+    if jsonb_array_length(v_out -> 'missing') > 0 then
+      v_missing := v_missing || array(select jsonb_array_elements_text(v_out -> 'missing'));
+    else
+      if v_supply = 'goods' then
+        v_out := jsonb_set(v_out, '{line}', public.standalone_invoice_goods_mark(v_out -> 'line', v_in));
+      end if;
+      v_lines := v_lines || jsonb_build_array(v_out -> 'line');
+      v_total := v_total + (v_out #>> '{line,amount_cents}')::bigint;
+    end if;
+  end loop;
+  if v_total > 2000000000 then v_missing := v_missing || 'total_amount'::text; end if;
+  if v_total <= 0 and cardinality(v_missing) = 0 then v_missing := v_missing || 'total_not_positive'::text; end if;
+  if cardinality(v_missing) > 0 then
+    raise exception 'invoice_essentials_missing' using errcode = 'DKI01', detail = array_to_string(v_missing, ',');
+  end if;
+
+  v_reverse_charge := exists (select 1 from jsonb_array_elements(v_lines) l where l ->> 'vat_category' = 'AE');
+  v_capacity_unknown :=
+        v_capacity not in ('business', 'consumer')
+    and v_treatment not in ('domestic', 'reverse_charge', 'export', 'exempt')
+    and v_regime = 'vat_registered'
+    and public.eu_country_code(v_buyer_country) <> public.eu_country_code(v_seller_country)
+    and exists (select 1 from jsonb_array_elements(v_lines) l where l ->> 'supply' = 'general');
+
+  -- the breakdown is the sum of the frozen line amounts, per rate and category
+  select coalesce(jsonb_agg(jsonb_build_object(
+           'percent', g.pct, 'category', g.cat,
+           'gross_cents', g.gross, 'net_cents', g.net, 'vat_cents', g.gross - g.net)
+         || public.vat_components_entry(v_seller_country, g.pct, g.net, g.gross - g.net)
+         || case when g.cat = 'E' and g.pct = 0 and v_regime = 'vat_registered'
+                      and v_treatment in ('auto', 'domestic')
+                      and public.vat_zero_exemption_reason(p_workspace_id, v_tp) <> ''
+                 then jsonb_build_object('exemption_reason',
+                        public.vat_zero_exemption_reason(p_workspace_id, v_tp))
+                 else '{}'::jsonb end
+         order by g.pct desc, g.cat), '[]'::jsonb)
+    into v_vat_totals
+    from (
+      select (l ->> 'vat_percent')::numeric as pct, l ->> 'vat_category' as cat,
+             sum((l #>> '{commercial,amounts,gross_minor}')::bigint)::int as gross,
+             sum((l #>> '{commercial,amounts,net_minor}')::bigint)::int as net
+        from jsonb_array_elements(v_lines) l group by 1, 2) g;
+
+  v_parties := jsonb_build_object(
+    'seller', jsonb_build_object(
+      'name', v_ws.name,
+      'site', coalesce(v_site.name, ''),
+      'site_id', v_site.id,
+      'site_default', coalesce(v_site.is_default, true),
+      'street', case when v_site.id is not null and not v_site.is_default and (v_site.street <> '' or v_site.city <> '') then v_site.street
+                       else coalesce(nullif(v_ws.street, ''), coalesce(v_ws.address, '')) end,
+      'city', case when v_site.id is not null and not v_site.is_default and (v_site.street <> '' or v_site.city <> '') then v_site.city else coalesce(v_ws.city, '') end,
+      'postal_code', case when v_site.id is not null and not v_site.is_default and (v_site.street <> '' or v_site.city <> '') then v_site.postal_code else coalesce(v_ws.postal_code, '') end,
+      'country', case when v_site.id is not null and not v_site.is_default and v_site.country_code <> '' then v_site.country_code else v_ws.country_code end,
+      'vat_id', case when v_site.id is not null and not v_site.is_default and v_site.vat_id <> '' then v_site.vat_id else coalesce(v_ws.vat_id, '') end,
+      'legal_id', case when v_site.id is not null and not v_site.is_default and v_site.legal_id <> '' then v_site.legal_id else coalesce(v_ws.legal_id, '') end,
+      'vat_regime', v_regime,
+      'tax_exemption_reason',
+        case when v_site.id is not null and not v_site.is_default and v_site.tax_exemption_reason <> '' then v_site.tax_exemption_reason
+             else coalesce(v_ws.tax_exemption_reason, '') end)
+      || public.workspace_einvoice_address(p_workspace_id)
+      -- #4736: an invoice made from a sales order names the order's reference (BT-14)
+      || coalesce((select jsonb_build_object('order', o.reference) from public.customer_orders o
+                    where o.workspace_id = p_workspace_id and o.id = p_draft.origin_order_id and o.reference is not null),
+                  '{}'::jsonb),
+    'buyer', (v_buyer || jsonb_build_object(
+      'reference', left(btrim(coalesce(p_draft.buyer_reference, '')), 120),
+      'order', left(btrim(coalesce(p_draft.purchase_order, '')), 120)))
+      || public.member_einvoice_address(v_subject.id));
+
+  v_essentials := public.invoice_essentials_missing(p_workspace_id, v_subject.id, v_parties, v_vat_totals);
+  if v_capacity_unknown then v_essentials := array_append(v_essentials, 'buyer_capacity_unknown'::text); end if;
+  if public.feature_effective(p_workspace_id, 'viesVerification')
+     and v_treatment not in ('domestic', 'reverse_charge', 'export', 'exempt')
+     and v_reverse_charge
+     and not exists (select 1 from jsonb_array_elements(v_lines) l where l ->> 'vat_category' in ('G', 'E')) then
+    v_essentials := array_remove(v_essentials, 'vat_treatment_unreviewed'::text);
+    if not public.member_vies_verified(v_subject.id, coalesce(v_buyer ->> 'vat_id', '')) then
+      v_essentials := array_append(v_essentials, 'vies_unverified'::text);
+    end if;
+  end if;
+  -- the workspace's policy may send this amount for approval: not bypassed here
+  if public.validation_requires(p_workspace_id, 'invoice_issue', v_total::int) then
+    v_essentials := array_append(v_essentials, 'approval_required'::text);
+  end if;
+  if cardinality(v_essentials) > 0 then
+    raise exception 'invoice_essentials_missing' using errcode = 'DKI01', detail = array_to_string(v_essentials, ',');
+  end if;
+
+  select coalesce(display_name, '') into v_issuer_name from public.profiles where id = p_actor.user_id;
+  v_number := public.next_document_number(p_workspace_id, 'invoice');
+  v_id := gen_random_uuid();
+  -- #4162: a line an integer reader cannot state truly carries its measure in its legacy label, in the language and
+  -- format locale this invoice is frozen in (0753)
+  v_lines := public.invoice_legacy_line_labels(v_lines,
+    public.invoice_issue_format_locale(p_workspace_id, v_subject.id, v_parties, v_issued));
+  -- the signature of algorithm 7, over the same facts; a standalone invoice has no period
+  v_signature := encode(extensions.digest(convert_to(concat_ws('|',
+      v_id::text, v_number, p_workspace_id::text, v_subject.id::text,
+      v_buyer ->> 'name', coalesce(v_buyer ->> 'street', ''), v_ws.name,
+      case when v_site.id is not null and not v_site.is_default and (v_site.street <> '' or v_site.city <> '')
+          then btrim(v_site.street || ', ' || v_site.postal_code || ' ' || v_site.city, ', ')
+          else coalesce(v_ws.address, '') end, v_issuer_name,
+      null::text, v_lines::text, v_total::text, v_ws.currency_code,
+      v_issued::date::text, '', '', '',
+      v_parties::text, v_vat_totals::text, 'full'),
+      'UTF8'), 'sha256'), 'hex');
+
+  perform set_config('deskilo.document_terms', coalesce(p_draft.payment_term_profile_id::text, ''), true);
+  insert into public.invoices
+    (id, workspace_id, member_id, issuer_member_id, number, period, title,
+     lines, total_cents, currency, member_name, member_address,
+     workspace_name, workspace_address, issuer_name, signature,
+     replaces_invoice_id, replaces_number, details, parties, vat_totals,
+     kind, signature_algo, source, service_date, due_on)
+  values
+    (v_id, p_workspace_id, v_subject.id, p_actor.id, v_number, null,
+     p_draft.service_date::text, v_lines, v_total::int, v_ws.currency_code,
+     v_buyer ->> 'name', coalesce(v_buyer ->> 'street', ''), v_ws.name,
+     case when v_site.id is not null and not v_site.is_default and (v_site.street <> '' or v_site.city <> '')
+          then btrim(v_site.street || ', ' || v_site.postal_code || ' ' || v_site.city, ', ')
+          else coalesce(v_ws.address, '') end, v_issuer_name, v_signature,
+     null, '', null, v_parties, v_vat_totals,
+     'full', 7, 'standalone', p_draft.service_date, p_draft.due_on);
+  perform set_config('deskilo.document_terms', '', true);
+  update public.standalone_invoice_drafts
+     set status = 'issued', issued_invoice_id = v_id
+   where id = p_draft.id;
+  return v_id;
+end $function$;
+
+revoke execute on function public.standalone_invoice_issue_core(uuid, public.members, public.standalone_invoice_drafts)
+  from public, anon, authenticated;
+
+select public.set_deskilo_schema_version(1126);
