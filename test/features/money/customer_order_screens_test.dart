@@ -78,6 +78,7 @@ Future<_Setup> _open(
       GoRoute(path: '/money/orders', builder: (_, _) => const Text('list-page')),
       GoRoute(path: '/money/orders/:id', builder: (_, s) => Text('detail-${s.pathParameters['id']}')),
       GoRoute(path: '/money/orders/:id/edit', builder: (_, s) => Text('edit-${s.pathParameters['id']}')),
+      GoRoute(path: '/money/quotes/:id', builder: (_, s) => Text('quote-${s.pathParameters['id']}')),
     ],
   );
   await pumpApp(
@@ -280,5 +281,25 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('order-save-draft')));
     await _settle(tester);
     expect(find.text(_en.orderStale), findsOneWidget);
+  });
+
+  testWidgets('#4623 SO2 an order made from a quote names it, one tap from the quote', (tester) async {
+    final setup = await _open(tester, const CustomerOrderScreen(orderId: 'order-3'));
+    setup.orders.quoteOf = (_, quoteId) => (
+      subjectId: 'c-1',
+      reference: 'QUO-0009',
+      lines: const [_aprons],
+      customerReference: 'PO-77',
+      notes: '',
+    );
+    final made = await setup.orders.fromQuote(setup.workspaceId, 'quote-9');
+    expect(made.orderId, 'order-3');
+    ProviderScope.containerOf(tester.element(find.byType(Scaffold).first))
+        .invalidate(customerOrderProvider((workspaceId: setup.workspaceId, orderId: 'order-3')));
+    await _settle(tester);
+    expect(find.text(_en.orderFromQuote('QUO-0009')), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('order-from-quote')));
+    await _settle(tester);
+    expect(find.text('quote-quote-9'), findsOneWidget);
   });
 }
