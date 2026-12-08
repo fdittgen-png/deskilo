@@ -27322,6 +27322,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get orderFieldRequestedOn => 'Deseado para el';
 
   @override
+  String orderFromQuote(String reference) {
+    return 'Del presupuesto $reference';
+  }
+
+  @override
   String orderIncomplete(String missing) {
     return 'El pedido aún no está completo: $missing.';
   }
@@ -31942,6 +31947,9 @@ class AppLocalizationsEs extends AppLocalizations {
       'Usted registra esta respuesta como emisor. No es la firma del cliente y no factura nada.';
 
   @override
+  String get quoteMakeOrder => 'Crear el pedido';
+
+  @override
   String get quoteNewTitle => 'Nuevo presupuesto';
 
   @override
@@ -31951,6 +31959,9 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get quoteNotAllowedAction =>
       'No puede hacer esto con los presupuestos de este negocio.';
+
+  @override
+  String get quoteOpenOrder => 'Abrir el pedido';
 
   @override
   String quoteOrderLine(String value) {

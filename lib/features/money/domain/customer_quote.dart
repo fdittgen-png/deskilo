@@ -159,6 +159,18 @@ class QuoteDecision {
   final String evidence;
 }
 
+/// #4623 SO2 -- the order made from a quote: its number once confirmed, and whether it was cancelled.
+@immutable
+class QuoteOrder {
+  const QuoteOrder({required this.id, required this.reference, required this.cancelled});
+
+  final String id;
+
+  /// Null while the order is a draft.
+  final String? reference;
+  final bool cancelled;
+}
+
 /// A quote with its revisions, the recorded decision and the conversion.
 @immutable
 class CustomerQuote {
@@ -171,6 +183,7 @@ class CustomerQuote {
     required this.revisions,
     required this.decision,
     required this.invoiceId,
+    this.order,
   });
 
   factory CustomerQuote.fromJson(Object? raw) {
@@ -190,6 +203,14 @@ class CustomerQuote {
       revisions: r.objects('revisions', QuoteRevision.fromJson),
       decision: decision == null ? null : QuoteDecision.fromJson(decision),
       invoiceId: conversion?.stringOrNull('invoice_id'),
+      order: switch (r.objectOrNull('order')) {
+        final o? => QuoteOrder(
+          id: o.string('order_id'),
+          reference: o.stringOrNull('reference'),
+          cancelled: o.stringOr('status') == 'cancelled',
+        ),
+        null => null,
+      },
     );
   }
 
@@ -209,6 +230,12 @@ class CustomerQuote {
 
   /// The one initial invoice this quote became, when it did.
   final String? invoiceId;
+
+  /// #4623 SO2 -- the order made from this quote, when one was.
+  final QuoteOrder? order;
+
+  /// Whether the quote is invoiced from its order: it has one that was not cancelled.
+  bool get invoicedFromOrder => order != null && !order!.cancelled;
 
   /// The revision an edit works on: the open draft, else none.
   QuoteRevision? get draft => revisions.where((r) => !r.sent).lastOrNull;

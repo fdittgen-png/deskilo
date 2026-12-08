@@ -43192,6 +43192,12 @@ abstract class AppLocalizations {
   /// **'Wanted by'**
   String get orderFieldRequestedOn;
 
+  /// sales orders: an order made from an accepted quote (#4623 SO2): the quote's reference, as numbered
+  ///
+  /// In en, this message translates to:
+  /// **'From quote {reference}'**
+  String orderFromQuote(String reference);
+
   /// sales orders: the orders list, editor and page (#4623)
   ///
   /// In en, this message translates to:
@@ -50632,6 +50638,12 @@ abstract class AppLocalizations {
   /// **'You record this answer as the issuer. It is not the customer\'s signature, and it invoices nothing.'**
   String get quoteIssuerRecordsNote;
 
+  /// sales orders: an order made from an accepted quote (#4623 SO2)
+  ///
+  /// In en, this message translates to:
+  /// **'Create the order'**
+  String get quoteMakeOrder;
+
   /// customer quotes: the quotes list, editor and detail (#4166)
   ///
   /// In en, this message translates to:
@@ -50649,6 +50661,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You may not do this with quotes in this business.'**
   String get quoteNotAllowedAction;
+
+  /// sales orders: an order made from an accepted quote (#4623 SO2)
+  ///
+  /// In en, this message translates to:
+  /// **'Open the order'**
+  String get quoteOpenOrder;
 
   /// customer quotes (#4166)
   ///

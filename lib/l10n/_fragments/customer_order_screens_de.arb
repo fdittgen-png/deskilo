@@ -27,5 +27,22 @@
   "orderIncomplete": "Der Auftrag ist noch nicht vollständig: {missing}.",
   "orderFeatureOff": "Kundenaufträge sind in diesem Unternehmen ausgeschaltet.",
   "orderNotAllowedAction": "Sie dürfen das mit Aufträgen in diesem Unternehmen nicht tun.",
-  "orderUnreached": "Die Antwort kam nicht zurück, daher ist unklar, ob es erledigt wurde. Öffnen Sie den Auftrag, um seinen Stand zu sehen."
+  "orderUnreached": "Die Antwort kam nicht zurück, daher ist unklar, ob es erledigt wurde. Öffnen Sie den Auftrag, um seinen Stand zu sehen.",
+  "quoteMakeOrder": "Auftrag anlegen",
+  "@quoteMakeOrder": {
+    "description": "sales orders: an order made from an accepted quote (#4623 SO2)"
+  },
+  "quoteOpenOrder": "Auftrag öffnen",
+  "@quoteOpenOrder": {
+    "description": "sales orders: an order made from an accepted quote (#4623 SO2)"
+  },
+  "orderFromQuote": "Aus Angebot {reference}",
+  "@orderFromQuote": {
+    "description": "sales orders: an order made from an accepted quote (#4623 SO2): the quote's reference, as numbered",
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  }
 }

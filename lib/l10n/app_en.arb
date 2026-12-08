@@ -35731,6 +35731,15 @@
   "@orderFieldRequestedOn": {
     "description": "sales orders: the orders list, editor and page (#4623)"
   },
+  "orderFromQuote": "From quote {reference}",
+  "@orderFromQuote": {
+    "description": "sales orders: an order made from an accepted quote (#4623 SO2): the quote's reference, as numbered",
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
   "orderIncomplete": "The order is not complete yet: {missing}.",
   "@orderIncomplete": {
     "description": "sales orders: the orders list, editor and page (#4623)",
@@ -41685,6 +41694,10 @@
   "@quoteIssuerRecordsNote": {
     "description": "customer quotes: the answer and the conversion (#4166)"
   },
+  "quoteMakeOrder": "Create the order",
+  "@quoteMakeOrder": {
+    "description": "sales orders: an order made from an accepted quote (#4623 SO2)"
+  },
   "quoteNewTitle": "New quote",
   "@quoteNewTitle": {
     "description": "customer quotes: the quotes list, editor and detail (#4166)"
@@ -41696,6 +41709,10 @@
   "quoteNotAllowedAction": "You may not do this with quotes in this business.",
   "@quoteNotAllowedAction": {
     "description": "customer quotes: the quotes list, editor and detail (#4166)"
+  },
+  "quoteOpenOrder": "Open the order",
+  "@quoteOpenOrder": {
+    "description": "sales orders: an order made from an accepted quote (#4623 SO2)"
   },
   "quoteOrderLine": "Order number: {value}",
   "@quoteOrderLine": {

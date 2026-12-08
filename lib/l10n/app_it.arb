@@ -15677,6 +15677,15 @@
   "orderFeatureOff": "Gli ordini clienti sono disattivati in questa attività.",
   "orderFieldOrderedOn": "Ordinato il",
   "orderFieldRequestedOn": "Desiderato entro il",
+  "orderFromQuote": "Dal preventivo {reference}",
+  "@orderFromQuote": {
+    "description": "sales orders: an order made from an accepted quote (#4623 SO2): the quote's reference, as numbered",
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
   "orderIncomplete": "L'ordine non è ancora completo: {missing}.",
   "orderNoCustomers": "Aggiunga prima un cliente fatturato: un ordine si prende da uno di loro.",
   "orderNoInvoiceYet": "Un ordine confermato non è una fattura: nulla è dovuto né registrato finché non viene fatturato.",
@@ -18311,9 +18320,17 @@
   "quoteFieldValidUntil": "Valido fino al",
   "quoteIncomplete": "Il preventivo non è ancora completo: {missing}.",
   "quoteIssuerRecordsNote": "Questa risposta viene registrata dall'emittente. Non è la firma del cliente e non fattura nulla.",
+  "quoteMakeOrder": "Creare l'ordine",
+  "@quoteMakeOrder": {
+    "description": "sales orders: an order made from an accepted quote (#4623 SO2)"
+  },
   "quoteNewTitle": "Nuovo preventivo",
   "quoteNoCustomers": "Aggiungere prima un cliente fatturato: un preventivo è rivolto a uno.",
   "quoteNotAllowedAction": "Non è consentito farlo con i preventivi di questa attività.",
+  "quoteOpenOrder": "Aprire l'ordine",
+  "@quoteOpenOrder": {
+    "description": "sales orders: an order made from an accepted quote (#4623 SO2)"
+  },
   "quoteOrderLine": "Numero d'ordine: {value}",
   "quotePageTitle": "Preventivo {number}",
   "quoteRecordAnswer": "Registrare la risposta",

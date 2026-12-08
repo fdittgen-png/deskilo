@@ -7,6 +7,9 @@
 // cancelled with its reason and never deleted. #4166 -- a line of a Demo quote
 // or order is frozen here as the issuer freezes it (demoFrozenLine), and
 // Atelier du Marché's telephone order is seeded here (seedTelephoneOrders).
+// #4623 SO2 -- an accepted quote becomes an order (fromQuote), read from the
+// space's quotes through [FakeCustomerOrderRepository.quoteOf]: one quote, at
+// most one order.
 import '../../../features/money/domain/customer_order.dart';
 import '../../time/calendar_days.dart';
 import '../demo_table.dart';
@@ -39,6 +42,17 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
 
   /// The calls the screens made, for tests.
   final List<String> calls = [];
+
+  /// #4623 SO2 -- the accepted quote an order is made from, as the space's quotes read it (null: unknown or not
+  /// accepted).
+  DemoQuoteForOrder? Function(String workspaceId, String quoteId) quoteOf = _noQuote;
+  static DemoQuoteForOrder? _noQuote(String workspaceId, String quoteId) => null;
+
+  /// The order made from [quoteId], as the quote names it: its id, its number and its state.
+  ({String id, String? reference, String status})? orderOfQuote(String workspaceId, String quoteId) {
+    final o = _of(workspaceId).where((o) => o.quoteId == quoteId).firstOrNull;
+    return o == null ? null : (id: o.id, reference: o.reference, status: o.status.name);
+  }
 
   DemoTable<_Order> _of(String workspaceId) =>
       _byWorkspace.putIfAbsent(workspaceId, () => DemoTable<_Order>((o) => o.id));
@@ -149,7 +163,8 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     'subject_id': o.subjectId,
     'reference': o.reference,
     'status': o.status.name,
-    'origin_quote_id': null,
+    'origin_quote_id': o.quoteId,
+    'origin_quote_reference': o.quoteReference,
     'cancel_reason': o.cancelReason,
     'revisions': [
       for (final r in o.revisions)
@@ -286,7 +301,46 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     o.revisions.remove(draft);
     if (o.status == OrderStatus.draft) _of(workspaceId).remove(o);
   }
+
+  @override
+  Future<OrderFromQuote> fromQuote(String workspaceId, String quoteId) async {
+    _check('fromQuote', write: true);
+    final had = orderOfQuote(workspaceId, quoteId);
+    if (had != null) return OrderFromQuote(orderId: had.id, replayed: true);
+    return OrderFromQuote(orderId: _makeFromQuote(workspaceId, quoteId, _today).id, replayed: false);
+  }
+
+  _Order _makeFromQuote(String workspaceId, String quoteId, DateTime on) {
+    final quote = quoteOf(workspaceId, quoteId) ?? (throw const OrderRefusal(OrderRefusalKind.state));
+    final rev = _Rev(1, on, _withIds(quote.lines))
+      ..buyerReference = quote.customerReference
+      ..notes = quote.notes;
+    final o = _Order('order-${_next++}', quote.subjectId)
+      ..quoteId = quoteId
+      ..quoteReference = quote.reference
+      ..revisions.add(rev);
+    _of(workspaceId).add(o);
+    return o;
+  }
+
+  /// Seeds the order of the accepted quote [quoteId], taken and confirmed on [on].
+  void seedConfirmedFromQuote(String workspaceId, String quoteId, {required DateTime on}) {
+    final o = _makeFromQuote(workspaceId, quoteId, on);
+    _freeze(o.revisions.single);
+    o
+      ..reference = _newReference(on)
+      ..status = OrderStatus.confirmed;
+  }
 }
+
+/// #4623 SO2 -- what an order takes from its accepted quote.
+typedef DemoQuoteForOrder = ({
+  String subjectId,
+  String? reference,
+  List<StandaloneLine> lines,
+  String customerReference,
+  String notes,
+});
 
 class _Order {
   _Order(this.id, this.subjectId);
@@ -296,6 +350,8 @@ class _Order {
   String? reference;
   OrderStatus status = OrderStatus.draft;
   String cancelReason = '';
+  String? quoteId;
+  String? quoteReference;
   final List<_Rev> revisions = [];
 }
 

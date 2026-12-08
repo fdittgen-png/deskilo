@@ -55,4 +55,8 @@ class CustomerOrderCommands {
 
   Future<CommandOutcome<void>> discardDraft(String workspaceId, String orderId) =>
       runCommand(() => _repository.discardDraft(workspaceId, orderId), what: 'order draft not discarded');
+
+  /// #4623 SO2 -- the order of an accepted quote; asking again answers the order it has.
+  Future<CommandOutcome<OrderFromQuote>> fromQuote(String workspaceId, String quoteId) =>
+      runCommand(() => _repository.fromQuote(workspaceId, quoteId), what: 'order not made from the quote');
 }

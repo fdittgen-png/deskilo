@@ -117,6 +117,7 @@ class CustomerOrder {
     required this.status,
     required this.revisions,
     this.originQuoteId,
+    this.originQuoteReference,
     this.cancelReason = '',
   });
 
@@ -133,6 +134,7 @@ class CustomerOrder {
       status: status,
       revisions: r.objects('revisions', OrderRevision.fromJson),
       originQuoteId: r.stringOrNull('origin_quote_id'),
+      originQuoteReference: r.stringOrNull('origin_quote_reference'),
       cancelReason: r.stringOr('cancel_reason'),
     );
   }
@@ -149,6 +151,9 @@ class CustomerOrder {
 
   /// The quote the order was made from, when it was.
   final String? originQuoteId;
+
+  /// #4623 SO2 -- the number of that quote.
+  final String? originQuoteReference;
 
   /// Why a cancelled order was cancelled, as the issuer wrote it.
   final String cancelReason;
@@ -235,6 +240,20 @@ class OrderConfirmed {
   final bool replayed;
 }
 
+/// #4623 SO2 -- the order of an accepted quote: made now, or the one it already has ([replayed]).
+@immutable
+class OrderFromQuote {
+  const OrderFromQuote({required this.orderId, required this.replayed});
+
+  factory OrderFromQuote.fromJson(Object? json) {
+    final r = JsonReader.of(json, context: 'create_order_from_quote_v1');
+    return OrderFromQuote(orderId: r.string('order_id'), replayed: r.isTrue('replayed'));
+  }
+
+  final String orderId;
+  final bool replayed;
+}
+
 /// What the server refused, by its own code: an order refuses with the codes of the quotes (1115).
 enum OrderRefusalKind {
   /// DKQ02: the draft changed since it was read.
@@ -295,4 +314,8 @@ abstract interface class CustomerOrderRepository {
 
   /// Discards the working draft; an order never confirmed is gone with it.
   Future<void> discardDraft(String workspaceId, String orderId);
+
+  /// #4623 SO2 -- the order of the accepted quote [quoteId]: a draft with its customer and lines, or the order the
+  /// quote already has. One quote, at most one order.
+  Future<OrderFromQuote> fromQuote(String workspaceId, String quoteId);
 }

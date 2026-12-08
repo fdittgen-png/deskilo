@@ -9,6 +9,9 @@
 // state said once in the summary card, the sections as cards, the action of
 // the moment in the bottom bar (Send, Record the answer, Invoice this quote)
 // and the corrections (amend, cancel, discard) behind the worded More.
+// #4623 SO2 -- with the sales orders on, an accepted quote becomes an order
+// (Create the order); a quote with an order that stands opens it, and is
+// invoiced from it, never beside it.
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -25,11 +28,14 @@ import '../../../../core/ui/kit/bottom_action_bar.dart';
 import '../../../../core/ui/kit/page_more_menu.dart';
 import '../../../../core/ui/kit/page_title.dart';
 import '../../application/customer_quote_commands.dart';
+import '../../domain/customer_order.dart' show OrderRefusal;
 import '../../domain/customer_quote.dart';
 import '../../domain/goods_delivery.dart';
 import '../../providers/billing_customer_providers.dart';
+import '../../providers/customer_order_providers.dart';
 import '../../providers/customer_quote_providers.dart';
 import '../goods_delivery_section.dart';
+import '../orders/order_text.dart';
 import '../quote_print.dart';
 import '../quotes/quote_conversion_sheet.dart';
 import '../quotes/quote_decision_sheet.dart';
@@ -74,6 +80,30 @@ class _CustomerQuoteScreenState extends ConsumerState<CustomerQuoteScreen> {
       };
     });
     if (leave && outcome is CommandDone) context.go(Routes.moneyQuotes);
+  }
+
+  /// #4623 SO2 -- the order of the accepted quote: made, or the one it has; then opened.
+  Future<void> _makeOrder(String workspaceId, CustomerQuote quote) async {
+    setState(() {
+      _busy = true;
+      _said = null;
+    });
+    final outcome = await ref.read(customerOrderCommandProvider).fromQuote(workspaceId, quote.id);
+    if (!mounted) return;
+    ref
+      ..invalidate(customerQuotesProvider(workspaceId))
+      ..invalidate(customerQuoteProvider((workspaceId: workspaceId, quoteId: widget.quoteId)))
+      ..invalidate(customerOrdersProvider(workspaceId));
+    final l10n = context.l10n;
+    setState(() {
+      _busy = false;
+      _said = switch (outcome) {
+        CommandDone() => null,
+        CommandRefused(refusal: Refusal(cause: final OrderRefusal refusal)) => orderRefusalText(l10n, refusal),
+        _ => l10n.orderUnreached,
+      };
+    });
+    if (outcome case CommandDone(value: final made)) context.go(Routes.moneyOrder(made.orderId));
   }
 
   /// The answer sheet, or the conversion sheet; the quote is read again after
@@ -127,11 +157,13 @@ class _CustomerQuoteScreenState extends ConsumerState<CustomerQuoteScreen> {
   }
 
   /// What the issuer does now, the main action last: a draft is edited and
-  /// sent, a sent quote gets its answer, an accepted one is invoiced, an
-  /// invoiced one opens its invoice.
+  /// sent, a sent quote gets its answer, an accepted one becomes an order or
+  /// is invoiced, one with an order opens it, an invoiced one opens its invoice.
   List<Widget> _actions(String workspaceId, CustomerQuote quote) {
     final l10n = context.l10n;
     final draft = quote.draft;
+    final ordersOn = MoneyViewData.gates(ref).salesOrdersOn;
+    final waiting = quote.status == QuoteStatus.accepted && quote.invoiceId == null;
     Widget filled(String key, String label, VoidCallback onPressed) => FilledButton(
       key: ValueKey(key),
       onPressed: _busy ? null : onPressed,
@@ -166,11 +198,23 @@ class _CustomerQuoteScreenState extends ConsumerState<CustomerQuoteScreen> {
           l10n.quoteRecordAnswer,
           () => unawaited(_answer(context, workspaceId, quote, convert: false)),
         ),
-      if (quote.status == QuoteStatus.accepted && quote.invoiceId == null)
+      if (waiting && !quote.invoicedFromOrder && ordersOn)
+        OutlinedButton(
+          key: const ValueKey('quote-make-order'),
+          onPressed: _busy ? null : () => unawaited(_makeOrder(workspaceId, quote)),
+          child: Text(l10n.quoteMakeOrder, textAlign: TextAlign.center),
+        ),
+      if (waiting && !quote.invoicedFromOrder)
         filled(
           'quote-convert',
           l10n.quoteConvert,
           () => unawaited(_answer(context, workspaceId, quote, convert: true)),
+        ),
+      if (quote.order case final order? when !order.cancelled && quote.invoiceId == null)
+        FilledButton(
+          key: const ValueKey('quote-open-order'),
+          onPressed: () => context.go(Routes.moneyOrder(order.id)),
+          child: Text(l10n.quoteOpenOrder, textAlign: TextAlign.center),
         ),
       if (quote.invoiceId case final invoiceId?)
         FilledButton(
