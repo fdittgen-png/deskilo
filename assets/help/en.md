@@ -2264,6 +2264,7 @@ You want to know what the app sends when something goes wrong, or to stop it.
 - It says which app version, platform and kind of error, and where in the app it happened. It never carries what you typed, the error's own text, an e-mail address, a name or a key.
 - Each person sends at most a set number of reports an hour, a report has a size limit, and the installation deletes reports after a set number of days. The operator sets all three.
 - Off, nothing leaves the device: the error stays in this device's own log. An assistant connected to your account never sends a report.
+- Where a business turns on **Form timings**, the same switch also lets the app send how long each form took to show and what it waited for: the form's address pattern, the names of what it loaded and how long each part took. Never an id, a typed value, an e-mail address or a name; the installation cleans them again before keeping them. Off, no timing leaves the device.
 
 **See also:** [Your data, your rights](help:user.privacy.consent)
 
