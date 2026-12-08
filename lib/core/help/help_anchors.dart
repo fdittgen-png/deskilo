@@ -27,10 +27,7 @@ abstract final class HelpAnchor {
   static const moneyServiceCategories = 'user.money.service.categories'; static const moneyAccountingExportProfiles = 'user.money.accounting.export.profiles'; static const moneyVatFilingProfiles = 'user.money.vat.filing.profiles';
   /// #4518 — the contacts of a supplier, their roles and the terms agreed with it.
   static const moneySupplierContacts = 'user.money.supplier.contacts';
-  static const moneySupplierBalance = 'user.money.suppliers.balance';
-
-  /// #4718 — one catalogue of what a person can buy and hold.
-  static const moneyUseCatalogue = 'user.money.use.catalogue';
+  static const moneySupplierBalance = 'user.money.suppliers.balance'; static const moneyUseCatalogue = 'user.money.use.catalogue'; // #4718
 
   /// #4164 — the billing customers: whom the business invoices, with or without an account.
   static const moneyBillingCustomers = 'user.money.customers.billing';
