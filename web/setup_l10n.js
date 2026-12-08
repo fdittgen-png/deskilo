@@ -1816,7 +1816,7 @@ window.SETUP_L10N={
    ],
    "spaceRental": [
     "Renting out spaces",
-    "Rent an office or a level of your business to a billing customer by the hour, half day or day. The booking holds the place, and its price, from the place’s rental prices, is charged to the customer."
+    "Rent a level, an office, a table or a seat of your business to a billing customer, for a length in hours, half days, days, weeks, months or years, or for any time. The booking holds the place, and its price, from the place’s rate card, is charged to the customer."
    ],
    "salesOrders": [
     "Sales orders",
@@ -4063,7 +4063,7 @@ window.SETUP_L10N={
    ],
    "spaceRental": [
     "Location d’espaces",
-    "Louez un bureau ou un niveau de votre entreprise à un client facturé, à l’heure, à la demi-journée ou à la journée. La réservation tient le lieu, et son prix, selon les tarifs de location du lieu, est facturé au client."
+    "Louez un niveau, un bureau, une table ou une place de votre entreprise à un client facturé, pour une durée en heures, demi-journées, jours, semaines, mois ou années, ou pour un temps libre. La réservation bloque l’espace, et son prix, tiré de la grille tarifaire de l’espace, est facturé au client."
    ],
    "salesOrders": [
     "Commandes clients",
@@ -6310,7 +6310,7 @@ window.SETUP_L10N={
    ],
    "spaceRental": [
     "Vermietung von Räumen",
-    "Vermieten Sie ein Büro oder eine Etage Ihres Unternehmens stundenweise, halbtags oder tageweise an einen Rechnungskunden. Die Buchung hält den Raum, und ihr Preis nach den Mietpreisen des Raums wird dem Kunden berechnet."
+    "Vermieten Sie eine Etage, ein Büro, einen Tisch oder einen Platz Ihres Unternehmens an einen Rechnungskunden, für eine Dauer in Stunden, Halbtagen, Tagen, Wochen, Monaten oder Jahren oder für eine freie Zeit. Die Buchung hält den Platz, und sein Preis aus der Preisliste des Platzes wird dem Kunden berechnet."
    ],
    "salesOrders": [
     "Kundenaufträge",
@@ -8557,7 +8557,7 @@ window.SETUP_L10N={
    ],
    "spaceRental": [
     "Alquiler de espacios",
-    "Alquile una oficina o una planta de su empresa a un cliente de facturación por horas, medias jornadas o días. La reserva ocupa el espacio y su precio, según las tarifas de alquiler del espacio, se cobra al cliente."
+    "Alquila una planta, una oficina, una mesa o un puesto de su empresa a un cliente facturado, por una duración en horas, medias jornadas, días, semanas, meses o años, o por un tiempo libre. La reserva ocupa el espacio y su precio, según la tarifa del espacio, se cobra al cliente."
    ],
    "salesOrders": [
     "Pedidos de clientes",
@@ -10804,7 +10804,7 @@ window.SETUP_L10N={
    ],
    "spaceRental": [
     "Affitto di spazi",
-    "Affitti un ufficio o un piano della sua attività a un cliente di fatturazione a ore, mezze giornate o giornate. La prenotazione occupa lo spazio e il suo prezzo, secondo le tariffe d’affitto dello spazio, è addebitato al cliente."
+    "Noleggia un piano, un ufficio, un tavolo o un posto della sua attività a un cliente fatturato, per una durata in ore, mezze giornate, giorni, settimane, mesi o anni, o per un tempo libero. La prenotazione occupa lo spazio e il suo prezzo, dal listino dello spazio, è addebitato al cliente."
    ],
    "salesOrders": [
     "Ordini clienti",

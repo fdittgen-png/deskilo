@@ -10,12 +10,14 @@ import '../../../../core/scan/qr_scan_widget.dart';
 import '../../../../core/settings/booking_windows.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
+import '../../../../core/time/work_hours.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/form_sheet.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../events/providers/event_providers.dart';
+import '../../../money/domain/space_rental.dart' show RentalPlace, RentalPlaceKind;
 import '../../../plan/domain/floor_plan.dart';
 import '../../../plan/domain/seat.dart';
 import '../../../plan/providers/floor_plan_providers.dart';
@@ -233,6 +235,17 @@ class _SpaceSheetState extends ConsumerState<_SpaceSheet> {
     ];
   }
 
+  /// The scanned place, as a rental names it; null while the sheet does not know it.
+  RentalPlace? _rentalPlace() {
+    final (kind, id) = switch (widget.kind) {
+      SpaceKind.level => (RentalPlaceKind.level, widget.space.level?.id),
+      SpaceKind.office => (RentalPlaceKind.office, widget.space.office?.id),
+      SpaceKind.desk => (RentalPlaceKind.desk, widget.space.desk?.id),
+      SpaceKind.seat => (RentalPlaceKind.seat, widget.space.seat?.id),
+    };
+    return id == null ? null : (kind: kind, id: id);
+  }
+
   /// The sheet's title: the scanned space's name (a double tap may open the
   /// sheet without the plan or the level, both are found from the office).
   String _title(FloorPlan? plan) {
@@ -396,25 +409,25 @@ class _SpaceSheetState extends ConsumerState<_SpaceSheet> {
               initial: widget.initialWindow ?? _window,
             ),
           ).children(context),
-        // #4690 -- renting the office or the level out to a billing customer
-        if (wholeTarget != null)
-          SpaceRentOutButton(
-            officeId: widget.kind == SpaceKind.office ? office?.id : null,
-            levelId: widget.kind == SpaceKind.office ? null : level?.id,
-            title: title,
-            initial: widget.initialWindow ?? _window,
-            business: (
-              id: workspace?.id ?? '',
-              name: workspace?.name ?? '',
-              timezone: workspace?.timezone ?? '',
-              currency: workspace?.currencyCode ?? '',
-            ),
-            offered: workspace != null &&
-                ref.watch(enabledFeaturesSyncProvider)
-                    .containsAll(const [WorkspaceFeature.spaceRental, WorkspaceFeature.billingCustomers]) &&
-                // the billing right, by its name: the sheet reads the rights without their enum
-                ref.watch(myPermissionsProvider).any((p) => p.name == 'manageBilling'),
+        // #4690, #4720 -- renting the place out to a billing customer: a level, an office, a table or a seat
+        SpaceRentOutButton(
+          place: _rentalPlace(),
+          title: title,
+          initial: widget.initialWindow ?? _window,
+          business: (
+            id: workspace?.id ?? '',
+            name: workspace?.name ?? '',
+            timezone: workspace?.timezone ?? '',
+            currency: workspace?.currencyCode ?? '',
+            granularity: ref.watch(bookingGranularityProvider).value?.wireName,
+            hours: ref.watch(workHoursProvider).value ?? WorkHours.defaults, // empty-ok: default hours, not a list
           ),
+          offered: workspace != null &&
+              ref.watch(enabledFeaturesSyncProvider)
+                  .containsAll(const [WorkspaceFeature.spaceRental, WorkspaceFeature.billingCustomers]) &&
+              // the billing right, by its name: the sheet reads the rights without their enum
+              ref.watch(myPermissionsProvider).any((p) => p.name == 'manageBilling'),
+        ),
         if (space.seats.isNotEmpty) ...[
           const SizedBox(height: AppSpacing.sm),
           for (final seat in space.seats)

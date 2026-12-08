@@ -3939,23 +3939,25 @@ Vuole che una stanza o una scrivania abbia un nome proprio e si possa prenotare 
 
 **Vedi anche:** [Prenotare un intero piano](help:user.space.editor.level-booking) · [Proprietà del posto](help:user.space.editor.seat)
 
-### Affittare un ufficio o un piano
+### Affittare uno spazio
 
 **Destinatari:** Proprietario · Amministratore fatturazione
 
-Affitta un ufficio o un intero piano della sua attività a una società che non è membro, a ore, mezze giornate o giornate, e vuole prenotarlo e addebitarlo in un solo passaggio.
+Affitta un piano, un ufficio, un tavolo o un posto della sua attività a una società che non è membro, per un numero di ore, mezze giornate, giorni, settimane, mesi o anni, o per un tempo libero, e vuole prenotarlo e addebitarlo in un solo passaggio.
 
 **Passaggi**
 
 1. Attivi **Affitto di spazi** (con **Clienti fatturati**) nella pagina delle funzioni.
-2. Apra [Tariffe d’affitto](app:/money/space-rental), in **Vendite e incassi** o dalla sua scheda nella pagina **Dati di base**, tocchi l’ufficio o il piano e fissi il prezzo all’ora, alla mezza giornata o alla giornata.
-3. Sulla pianta, tocchi l’ufficio o il piano, poi **Affitta**. Scelga l’orario e il cliente di fatturazione e tocchi **Affitta**.
+2. Apra [Tariffe d’affitto](app:/money/space-rental), in **Vendite e incassi** o dalla sua scheda nella pagina **Dati di base**, e tocchi lo spazio. **Aggiungi un prezzo** per ogni riga del suo listino: un’**Unità**, la fascia che copre (**Da**, **A**; una **A** vuota non ha fine), **Per unità** o **In tutto**, e il suo **Prezzo**. Per esempio: giorno 1–4 a 120 € ciascuno, giorno da 5 a 100 € ciascuno, settimana da 1 a 450 € ciascuna.
+3. Sulla pianta, tocchi lo spazio, poi **Affitta**. Scelga l’inizio, il cliente di fatturazione e la **Durata**: **Come scelto**, o un numero di un’unità. L’attività mostra quando finisce l’affitto e quanto è addebitato secondo quale riga. Tocchi **Affitta**.
 
 **Da sapere**
 
-- L’affitto è una prenotazione dello spazio per il cliente: nessun altro lo prenota in quel momento, e un corso che vi si tiene rifiuta quell’orario.
-- Al cliente viene addebitato sul suo conto il totale più basso delle tariffe dello spazio per il tempo scelto; annullare la prenotazione riprende l’importo.
-- Uno spazio senza tariffa per quella durata non può essere affittato.
+- Un tavolo, un ufficio o un posto senza prezzi propri non è addebitato ai prezzi dello spazio superiore, a meno che non attivi **Usare i prezzi di …** nel suo listino.
+- Una durata è addebitata nella sua unità, dalla riga la cui fascia contiene il numero; un affitto come scelto, al totale più basso delle righe dello spazio.
+- Le fasce di una stessa unità non si sovrappongono; il listino lo dice prima di salvare.
+- L’affitto è una prenotazione dello spazio per il cliente: nessun altro lo prenota in quel momento (un piano affittato occupa tutto ciò che contiene), e un corso che vi si tiene rifiuta quell’orario.
+- L’importo è addebitato sul conto del cliente; annullare la prenotazione lo riprende. Uno spazio senza tariffa per quella durata non può essere affittato.
 
 ### Configurare un posto
 
