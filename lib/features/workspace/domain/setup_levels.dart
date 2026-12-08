@@ -370,6 +370,7 @@ const Map<SetupProcess, List<SetupLevel>> setupLevels = {
         WorkspaceFeature.configurableSettings,
         WorkspaceFeature.workspaceLibrary,
         WorkspaceFeature.instanceWizard,
+        WorkspaceFeature.performanceTraces, // #4731 where each form's time goes, for the installation's operator
       },
     ),
   ],

@@ -23,7 +23,6 @@ import '../../tool/test_inventory/inventory.dart' show testFiles;
 /// A number listed here must have no file: the branch that brings it takes it off the list.
 const _notUsed = {
   1124, // held by the Lead for a7's M1 (8 Dec); remove when its file lands
-  1126, // held by the Lead for b5's SO5 (8 Dec); remove when its file lands
   898, // till S4 (#4185), folded into 0897
   899, // till S4 (#4185), folded into 0897
   902, // standalone payments (#4165 B1), done in 0901
