@@ -918,6 +918,8 @@ Une commande n'est pas une facture : rien n'est dû, comptabilisé ni payé par 
 
 **Livrée.** Quand les marchandises sortent par des livraisons à part, une commande confirmée affiche ses lignes de marchandises avec ce qui reste de chacune ; **Livrer** sort du stock tout ou partie d'une ligne, jamais plus que ce qui reste, et une commande déjà facturée peut encore être livrée. Ce qui a été livré compte sur toute la chaîne : ce que le devis a livré avant la commande, ce que la commande a livré et ce que sa facture a livré sont comptés une seule fois, si bien que rien ne sort deux fois et que la facture ne sort rien. Un devis qui a une commande livre par sa commande. Une commande dont quelque chose a été livré ne s'annule pas : facturez-la, et un avoir ramène ce qui est rendu. Dans la liste, **À livrer** montre les commandes dont des marchandises restent à livrer.
 
+**La confirmation de commande.** Une commande confirmée a son document : sous **Confirmation de commande**, choisissez **Voir** pour l'afficher, l'enregistrer ou la partager, comme pour un devis. Elle porte le numéro de la commande, le jour où elle a été prise et le jour souhaité, la référence propre de votre client, le devis dont elle est issue, les lignes avec leur montant tel qu'il a été confirmé, la TVA par taux et les conditions de paiement que nomme la commande. Ce n'est pas une facture et elle ne porte aucun numéro de facture. Quand la norme de lettre est activée, l'adresse de votre client se place dans la fenêtre de l'enveloppe.
+
 <!-- anchor: user.money.lines.service -->
 ### Choisir une ligne parmi vos services
 

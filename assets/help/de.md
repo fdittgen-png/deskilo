@@ -3184,6 +3184,8 @@ Ein Auftrag ist keine Rechnung: Durch ihn ist nichts geschuldet, gebucht oder be
 
 **Geliefert.** Gehen Waren mit eigenen Lieferungen hinaus, zeigt ein bestätigter Auftrag seine Warenpositionen mit dem, was von jeder übrig ist; **Liefern** nimmt eine Position ganz oder teilweise aus dem Lager, nie mehr als übrig ist, und ein bereits berechneter Auftrag kann noch geliefert werden. Was geliefert wurde, zählt entlang der ganzen Kette: Was das Angebot vor dem Auftrag geliefert hat, was der Auftrag geliefert hat und was seine Rechnung geliefert hat, zählt einmal, sodass nichts zweimal hinausgeht und die Rechnung nichts herausnimmt. Ein Angebot mit einem Auftrag liefert über seinen Auftrag. Ein Auftrag, aus dem etwas geliefert wurde, wird nicht storniert: Berechnen Sie ihn, und eine Gutschrift bringt zurück, was zurückgegeben wird. In der Liste zeigt **Zu liefern** die Aufträge, bei denen noch Waren zu liefern sind.
 
+**Die Auftragsbestätigung.** Ein bestätigter Auftrag hat sein Dokument: Wählen Sie unter **Auftragsbestätigung** **Ansehen**, um es anzuzeigen, zu speichern oder zu teilen, wie bei einem Angebot. Sie trägt die Nummer des Auftrags, den Tag der Aufnahme und den Wunschtermin, die eigene Referenz Ihres Kunden, das Angebot, aus dem der Auftrag stammt, die Positionen mit ihren Beträgen, wie sie bestätigt wurden, die Umsatzsteuer je Satz und die Zahlungsbedingungen, die der Auftrag nennt. Sie ist keine Rechnung und trägt keine Rechnungsnummer. Ist der Briefstandard eingeschaltet, steht die Adresse Ihres Kunden im Fenster des Umschlags.
+
 ### Eine Zeile aus Ihren Leistungen wählen
 
 **Zielgruppe:** Administrator:in · Inhaber

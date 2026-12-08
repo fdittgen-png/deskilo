@@ -918,6 +918,8 @@ An order is no invoice: nothing is owed, booked or paid by it, and it takes no i
 
 **Delivered.** When goods leave on deliveries of their own, a confirmed order shows its goods lines with what is left of each; **Deliver** takes out of stock the whole of a line or a part of it, never more than is left, and an order invoiced already can still be delivered. What was delivered counts along the whole chain: what the quote delivered before the order existed, what the order delivered and what its invoice delivered are counted once, so nothing leaves twice and the invoice takes nothing out. A quote with an order delivers through its order. An order something was delivered from is not cancelled: invoice it, and a credit note brings back what is returned. In the list, **To deliver** shows the orders with goods left to deliver.
 
+**The order confirmation.** A confirmed order has its document: under **Order confirmation** choose **View** to see it, save it or share it, as with a quote. It carries the order's number, the day it was taken and the day it is wanted by, your customer's own reference, the quote it came from, the lines with what they come to as they were confirmed, the VAT per rate and the payment terms the order names. It is no invoice and carries no invoice number. When the letter standard is on, your customer's address sits in the envelope window.
+
 <!-- anchor: user.money.lines.service -->
 ### Picking a line from your services
 

@@ -76,6 +76,7 @@ ReportBands _orderBands(AppLocalizations l10n) {
         '{{ client_name }}\n> {{ client_address }}\n---\n'
         "# $title {{ number }}\n> ${l10n.orderOrderedOnLine('{{ ordered }}')}"
         "{% if wanted != \"\" %} · ${l10n.orderWantedBy('{{ wanted }}')}{% endif %}"
+        "{% if purchase_order != \"\" %}\n> ${l10n.invoicePdfPurchaseOrder} {{ purchase_order }}{% endif %}"
         "{% if origin_quote != \"\" %}\n> ${l10n.orderFromQuote('{{ origin_quote }}')}{% endif %}",
     continuation: '{{ workspace }} — $title {{ number }}\n---',
     body:

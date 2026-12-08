@@ -3184,6 +3184,8 @@ Un pedido no es una factura: no se debe, contabiliza ni paga nada por él, y no 
 
 **Entregado.** Cuando las mercancías salen con entregas propias, un pedido confirmado muestra sus líneas de mercancía con lo que queda de cada una; **Entregar** saca del stock toda o parte de una línea, nunca más de lo que queda, y un pedido ya facturado puede seguir entregándose. Lo entregado cuenta en toda la cadena: lo que el presupuesto entregó antes del pedido, lo que el pedido entregó y lo que su factura entregó se cuentan una vez, así que nada sale dos veces y la factura no saca nada. Un presupuesto con pedido entrega a través de su pedido. Un pedido del que se entregó algo no se anula: factúrelo, y una factura rectificativa devuelve lo que se devuelve. En la lista, **Por entregar** muestra los pedidos con mercancías pendientes de entrega.
 
+**La confirmación de pedido.** Un pedido confirmado tiene su documento: en **Confirmación de pedido**, elija **Ver** para mostrarlo, guardarlo o compartirlo, como con un presupuesto. Lleva el número del pedido, el día en que se tomó y el día deseado, la referencia propia de su cliente, el presupuesto del que viene, las líneas con su importe tal como se confirmaron, el IVA por tipo y las condiciones de pago que nombra el pedido. No es una factura y no lleva número de factura. Cuando la norma de carta está activada, la dirección de su cliente queda en la ventana del sobre.
+
 ### Elegir una línea entre sus servicios
 
 **Público:** Administrador/a · Propietario
