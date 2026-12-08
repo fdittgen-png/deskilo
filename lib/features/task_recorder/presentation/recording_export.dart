@@ -16,6 +16,7 @@ import '../../../core/files/file_saver.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/app_snack.dart';
+import '../../../core/ui/open_modal.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/task_recording_codec.dart';
 import '../package/storyboard_review.dart';
@@ -51,7 +52,7 @@ Uint8List? recordingExportBytes(
 
 Future<bool> _confirmValues(BuildContext context) async {
   final l10n = context.l10n;
-  final ok = await showDialog<bool>(
+  final ok = await showAppDialog<bool>(
     context: context,
     builder: (dialog) => AlertDialog(
       title: Text(

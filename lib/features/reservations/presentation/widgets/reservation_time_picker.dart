@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/lexicon.dart';
 import '../../../../core/time/workspace_time.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/picked_time.dart';
 import '../../domain/reservation.dart';
@@ -18,7 +19,7 @@ Future<({DateTime start, DateTime end})?> pickReservationTimes(
 }) async {
   final local = WorkspaceTime.wall(r.startsAt);
   final endLocal = WorkspaceTime.wall(r.endsAt);
-  final from = await showTimePicker(
+  final from = await showAppTimePicker(
     context: context,
     initialTime: TimeOfDay.fromDateTime(local),
     helpText: lexiconText(
@@ -28,7 +29,7 @@ Future<({DateTime start, DateTime end})?> pickReservationTimes(
     ),
   );
   if (from == null || !context.mounted) return null;
-  final to = await showTimePicker(
+  final to = await showAppTimePicker(
     context: context,
     initialTime: TimeOfDay.fromDateTime(endLocal),
     helpText: l10n.planToLabel,

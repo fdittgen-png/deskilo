@@ -14,6 +14,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../domain/invoice_groups.dart';
 import '../../providers/invoice_group_providers.dart';
 import 'invoice_group_rename.dart';
@@ -86,7 +87,7 @@ class _GroupHeader extends ConsumerWidget {
 
   Future<void> _delete(BuildContext context, WidgetRef ref) async {
     final l10n = context.l10n;
-    final yes = await showDialog<bool>(
+    final yes = await showAppDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
         key: const ValueKey('finances-group-delete-confirm'),

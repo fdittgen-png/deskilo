@@ -24,6 +24,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/kit/page_bar.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../domain/action_registry.dart' show uiRoutes;
 import '../../guide/guide_codec.dart';
 import '../../guide/guide_destination.dart';
@@ -76,7 +77,7 @@ class _GuideDraftScreenState extends ConsumerState<GuideDraftScreen> {
   });
 
   Future<void> _editText(GuideStep step) async {
-    final text = await showDialog<String>(
+    final text = await showAppDialog<String>(
       context: context,
       builder: (_) => _TextDialog(initial: step.text ?? ''),
     );

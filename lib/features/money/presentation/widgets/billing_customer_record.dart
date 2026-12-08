@@ -16,6 +16,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../domain/billing_customer.dart';
 import '../../domain/billing_party_link.dart';
 import '../../providers/billing_customer_providers.dart';
@@ -53,7 +54,7 @@ class BillingCustomerRecord extends ConsumerWidget {
   Future<void> _archive(BuildContext context, WidgetRef ref, bool archived) async {
     final l10n = context.l10n;
     if (archived) {
-      final sure = await showDialog<bool>(
+      final sure = await showAppDialog<bool>(
         context: context,
         builder: (context) => AlertDialog(
           title: Text(l10n.billingCustomerArchive),

@@ -12,6 +12,7 @@ import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../application/billing_access_commands.dart';
 import '../../domain/billing_access.dart';
 import 'billing_access_texts.dart';
@@ -21,7 +22,7 @@ Future<bool> showBillingAccessAcceptDialog(
   BuildContext context, {
   required BillingAccessCommands commands,
 }) async =>
-    await showDialog<bool>(
+    await showAppDialog<bool>(
       context: context,
       builder: (_) => _AcceptDialog(commands: commands),
     ) ??

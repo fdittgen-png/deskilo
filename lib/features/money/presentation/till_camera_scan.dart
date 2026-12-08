@@ -19,12 +19,13 @@ import '../../../core/scan/scan_prefs.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/ui/app_durations.dart';
+import '../../../core/ui/open_modal.dart';
 import 'till_state.dart';
 import 'till_text.dart';
 
 /// Opens the camera over the till's [onScan]; [state] says what the till made of the last code.
 Future<void> showTillCameraScan(BuildContext context, {required Future<void> Function(String code) onScan, ValueListenable<TillState>? state}) =>
-    showDialog<void>(context: context, builder: (_) => _TillCameraDialog(onScan: onScan, state: state));
+    showAppDialog<void>(context: context, builder: (_) => _TillCameraDialog(onScan: onScan, state: state));
 
 class _TillCameraDialog extends ConsumerStatefulWidget {
   const _TillCameraDialog({required this.onScan, this.state});

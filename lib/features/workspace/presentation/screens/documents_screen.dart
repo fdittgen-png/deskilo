@@ -13,6 +13,7 @@ import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/page_bar.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/workspace_document.dart';
 import '../../domain/workspace_permission.dart';
@@ -193,7 +194,7 @@ class DocumentsScreen extends ConsumerWidget {
     WorkspaceDocument document,
   ) async {
     final l10n = context.l10n;
-    final confirmed = await showDialog<bool>(
+    final confirmed = await showAppDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
         title: Text(l10n.documentsDelete),
@@ -236,7 +237,7 @@ class DocumentsScreen extends ConsumerWidget {
     var minRole = WorkspaceDocument.roles.contains(document.minRole)
         ? document.minRole
         : 'member';
-    final saved = await showDialog<bool>(
+    final saved = await showAppDialog<bool>(
       context: context,
       builder: (dialogContext) => StatefulBuilder(
         builder: (dialogContext, setState) => AlertDialog(

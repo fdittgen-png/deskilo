@@ -16,6 +16,7 @@ import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../application/einvoice_inbox.dart';
 import '../../domain/einvoice_inbox.dart';
 import '../../domain/inbound_einvoice.dart';
@@ -96,7 +97,7 @@ class EInvoiceInboxSection extends ConsumerWidget {
       return;
     }
     if (!context.mounted) return;
-    final chosen = await showDialog<InboxCandidate>(
+    final chosen = await showAppDialog<InboxCandidate>(
       context: context,
       builder: (ctx) => SimpleDialog(
         title: Text(l10n.eInvoiceInboxMatch),
@@ -137,7 +138,7 @@ class EInvoiceInboxSection extends ConsumerWidget {
     InboxDocument doc,
   ) async {
     final l10n = context.l10n;
-    final text = await showDialog<String>(
+    final text = await showAppDialog<String>(
       context: context,
       builder: (_) => const _RejectDialog(),
     );

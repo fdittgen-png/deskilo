@@ -10,6 +10,7 @@ import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/room_rental.dart';
 import '../../providers/room_rental_providers.dart';
@@ -34,7 +35,7 @@ Future<bool?> showRentedRoomDialog(
   required String officeId,
   required String roomName,
   RoomRental? rental,
-}) => showDialog<bool>(
+}) => showAppDialog<bool>(
   context: context,
   builder: (_) => _RentedRoomDialog(
     workspaceId: workspaceId,

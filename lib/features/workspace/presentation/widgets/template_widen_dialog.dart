@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../domain/template_inspection.dart';
 import '../../domain/workspace_template.dart';
 import 'template_group_label.dart';
@@ -30,7 +31,7 @@ Future<bool> showTemplateWidenDialog(
       l10n.libraryVisibilityShared,
     _ => l10n.libraryVisibilityPublic,
   };
-  final ok = await showDialog<bool>(
+  final ok = await showAppDialog<bool>(
     context: context,
     builder: (ctx) => AlertDialog(
       key: const ValueKey('template-widen'),

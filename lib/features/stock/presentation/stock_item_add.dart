@@ -16,6 +16,7 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/ui/app_snack.dart';
+import '../../../core/ui/open_modal.dart';
 import '../../workspace/domain/workspace_feature.dart';
 import '../../workspace/domain/workspace_permission.dart';
 import '../../workspace/providers/workspace_providers.dart';
@@ -51,7 +52,7 @@ class StockItemAdd {
     if (!context.mounted) return false;
     final held = _ref.read(myPermissionsProvider);
     final mayCreate = _ref.read(stockServiceCreatorProvider) != null && held.contains(WorkspacePermission.manageServices);
-    final chosen = await showDialog<_Choice>(context: context, builder: (dialog) => _dialog(dialog, context, candidates, mayCreate));
+    final chosen = await showAppDialog<_Choice>(context: context, builder: (dialog) => _dialog(dialog, context, candidates, mayCreate));
     if (chosen == null || !context.mounted) return false;
     final saved = chosen.brandNew ? await _newItem(context, workspaceId) : await _existing(context, workspaceId, chosen.service!);
     if (saved) _ref.invalidate(stockItemsProvider(workspaceId));

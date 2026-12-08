@@ -18,6 +18,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/kit/page_bar.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../domain/template_inspection.dart';
 import '../../domain/workspace_template.dart';
 import '../../providers/workspace_providers.dart';
@@ -149,7 +150,7 @@ class WorkspaceLibraryScreen extends ConsumerWidget {
           ref.invalidate(workspaceTemplatesProvider);
         }
       case _LibraryAction.delete:
-        final ok = await showDialog<bool>(
+        final ok = await showAppDialog<bool>(
           context: context,
           builder: (ctx) => AlertDialog(
             title: Text(l10n.libraryDelete),

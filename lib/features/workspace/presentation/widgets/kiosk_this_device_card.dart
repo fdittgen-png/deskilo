@@ -14,6 +14,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../providers/kiosk_device_providers.dart';
 
 /// The device in hand: its enrolment, or the way to enrol it.
@@ -72,7 +73,7 @@ class _KioskThisDeviceCardState extends ConsumerState<KioskThisDeviceCard> {
 
   Future<void> _forget() async {
     final l10n = context.l10n;
-    final sure = await showDialog<bool>(
+    final sure = await showAppDialog<bool>(
       context: context,
       builder: (dialog) => AlertDialog(
         title: Text(l10n.kioskForgetHere),

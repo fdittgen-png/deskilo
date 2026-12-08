@@ -20,6 +20,7 @@ import '../../../core/trace/guarded.dart';
 import '../../../core/ui/dropdown_field.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/loading_view.dart';
+import '../../../core/ui/open_modal.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../workspace/domain/workspace_feature.dart';
 import '../../workspace/domain/workspace_permission.dart';
@@ -36,7 +37,7 @@ import 'stock_config_text.dart';
 
 /// Opens the group and inherited settings of the item [itemId].
 Future<void> showItemGroupAssign(BuildContext context, {required String workspaceId, required String itemId, required String itemName}) =>
-    showDialog<void>(
+    showAppDialog<void>(
       context: context,
       builder: (_) => _AssignDialog(workspaceId: workspaceId, itemId: itemId, itemName: itemName),
     );

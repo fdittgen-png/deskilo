@@ -16,6 +16,7 @@ import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_date_picker.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/premises_lease.dart';
 import '../../providers/lease_site_names_provider.dart';
@@ -73,7 +74,7 @@ Future<bool?> showLeaseDialog(
   BuildContext context,
   String workspaceId, {
   PremisesLease? lease,
-}) => showDialog<bool>(
+}) => showAppDialog<bool>(
   context: context,
   builder: (_) => _LeaseDialog(workspaceId: workspaceId, lease: lease),
 );

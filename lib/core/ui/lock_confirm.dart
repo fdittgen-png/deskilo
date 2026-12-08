@@ -6,11 +6,12 @@
 import 'package:flutter/material.dart';
 
 import '../l10n/context_l10n.dart';
+import 'open_modal.dart';
 
 /// True when the owner agrees to save; false when they cancel or dismiss.
 Future<bool> confirmBeforeLock(BuildContext context, String text) async {
   final l10n = context.l10n;
-  final agreed = await showDialog<bool>(
+  final agreed = await showAppDialog<bool>(
     context: context,
     builder: (dialog) => AlertDialog(
       title: Text(l10n.setupLockConfirmTitle),

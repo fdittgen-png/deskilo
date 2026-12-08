@@ -24,6 +24,7 @@ import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/kit/page_back_button.dart';
 import '../../../core/ui/kit/page_title.dart';
 import '../../../core/ui/loading_view.dart';
+import '../../../core/ui/open_modal.dart';
 import '../domain/counter_till.dart';
 import '../domain/till_drawer.dart';
 import '../domain/till_quantity.dart';
@@ -343,7 +344,7 @@ class _TillState extends ConsumerState<_Till> {
   /// Leaving with a sale that may have been made asks first: it stays waiting, and is not to be rung up again.
   Future<void> _asked(BuildContext context) async {
     final l10n = context.l10n;
-    final go = await showDialog<bool>(
+    final go = await showAppDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
         title: Text(l10n.tillLeaveTitle),

@@ -12,6 +12,7 @@ import '../../../../core/time/workspace_time.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_date_picker.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../plan/domain/half_day_windows.dart';
 import '../../../plan/providers/plan_focus_controller.dart';
@@ -260,7 +261,7 @@ class _ReserveScreenState extends ConsumerState<ReserveScreen>
 
   Future<void> _pickFrom() async {
     final window = bookingWindow;
-    final picked = await showTimePicker(
+    final picked = await showAppTimePicker(
       context: context,
       initialTime: TimeOfDay.fromDateTime(WorkspaceTime.wall(window.start)),
     );
@@ -284,7 +285,7 @@ class _ReserveScreenState extends ConsumerState<ReserveScreen>
 
   Future<void> _pickTo() async {
     final window = bookingWindow;
-    final picked = await showTimePicker(
+    final picked = await showAppTimePicker(
       context: context,
       initialTime: TimeOfDay.fromDateTime(WorkspaceTime.wall(window.end)),
     );

@@ -12,6 +12,7 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/text/text_limits.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/app_snack.dart';
+import '../../../core/ui/open_modal.dart';
 import '../../events/providers/event_providers.dart';
 import '../../workspace/domain/workspace_feature.dart';
 import '../../workspace/providers/workspace_providers.dart';
@@ -49,7 +50,7 @@ Future<void> settleCreditInvoiceDialog(
   final l10n = context.l10n;
   final currency = appFormatOf(context).moneyIn(invoice.currency);
   final noteController = TextEditingController();
-  final confirmed = await showDialog<bool>(
+  final confirmed = await showAppDialog<bool>(
     context: context,
     builder: (dialogContext) => AlertDialog(scrollable: true,
       title: Text(l10n.invoiceRefundButton),

@@ -14,6 +14,7 @@ import '../../../core/ui/adaptive/window_class.dart';
 import '../../../core/ui/app_sheet.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/loading_view.dart';
+import '../../../core/ui/open_modal.dart';
 import '../../../core/ui/server_label.dart';
 import '../domain/audience_space.dart';
 import '../domain/visibility.dart';
@@ -33,7 +34,7 @@ class VisibilityCard extends ConsumerWidget {
   Future<void> _editAbout(
       BuildContext context, WidgetRef ref, MyVisibility current) async {
     final l10n = context.l10n;
-    final about = await showDialog<(String, String)>(
+    final about = await showAppDialog<(String, String)>(
       context: context,
       builder: (_) =>
           AboutMeDialog(profession: current.profession, bio: current.bio),

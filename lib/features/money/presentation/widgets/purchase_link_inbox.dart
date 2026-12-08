@@ -13,6 +13,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../domain/einvoice_inbox.dart';
 import '../../domain/purchase.dart';
 import '../../providers/einvoice_inbox_providers.dart';
@@ -23,7 +24,7 @@ Future<bool?> showLinkInboxDialog(
   BuildContext context,
   String workspaceId,
   PurchaseDetail detail,
-) => showDialog<bool>(
+) => showAppDialog<bool>(
   context: context,
   builder: (_) => _LinkInboxDialog(workspaceId: workspaceId, detail: detail),
 );

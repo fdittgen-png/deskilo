@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/ui/open_modal.dart';
 
 /// Ask for one line of text — the editor's "name this room" dialog.
 ///
@@ -19,7 +20,7 @@ Future<String?> showTextPrompt(
 }) {
   final l10n = context.l10n;
   final controller = TextEditingController(text: initial);
-  return showDialog<String>(
+  return showAppDialog<String>(
     context: context,
     builder: (context) => AlertDialog(
       title: Text(title),

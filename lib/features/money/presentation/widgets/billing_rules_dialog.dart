@@ -11,6 +11,7 @@ import '../../../../core/time/clock.dart';
 import '../../../../core/trace/refusal_text.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../workspace/domain/workspace_feature.dart';
 import '../../../workspace/providers/workspace_providers.dart';
@@ -31,7 +32,7 @@ Future<void> showBillingRulesDialog(
 ) async {
   final rules = await ref.read(billingRulesProvider.future);
   if (!context.mounted) return;
-  await showDialog<void>(
+  await showAppDialog<void>(
     context: context,
     builder: (context) => _BillingDialog(initial: rules),
   );

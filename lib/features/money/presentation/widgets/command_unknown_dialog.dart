@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/ui/open_modal.dart';
 
 /// #2585 C2 — the one dialog for a financial command whose answer was lost.
 /// It offers only to LOOK ([check]); nothing here can send the command
@@ -12,7 +13,7 @@ Future<T?> showCommandUnknownDialog<T extends Object>(
   BuildContext context, {
   required String body,
   required Future<T?> Function() check,
-}) => showDialog<T>(
+}) => showAppDialog<T>(
   context: context,
   barrierDismissible: false,
   builder: (_) => _CommandUnknown<T>(body: body, check: check),

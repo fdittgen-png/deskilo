@@ -25,6 +25,7 @@ import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/save_allocation_rule.dart';
 import '../../domain/cost_allocation.dart';
@@ -84,7 +85,7 @@ class CostAllocationRulesButton extends ConsumerWidget {
       key: const ValueKey('allocation-rules'),
       icon: const Icon(Icons.tune),
       label: Text(context.l10n.allocationRulesButton),
-      onPressed: () => showDialog<void>(
+      onPressed: () => showAppDialog<void>(
         context: context,
         builder: (_) => const CostAllocationRulesDialog(),
       ),
@@ -106,7 +107,7 @@ class CostAllocationRulesDialog extends ConsumerWidget {
         ref.watch(allocationCategoriesProvider(workspace.id)).value ??
         const <AllocationCategory>[];
     Future<void> edit(AllocationRule? rule, {bool retire = false}) =>
-        showDialog<void>(
+        showAppDialog<void>(
           context: context,
           builder: (_) => retire
               ? _RetireDialog(workspaceId: workspace.id, rule: rule!)

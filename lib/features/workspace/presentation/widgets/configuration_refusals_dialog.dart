@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/i18n/country_names.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/configuration_refusal.dart';
 
@@ -49,7 +50,7 @@ Future<void> showConfigurationRefusals(
   if (refused.isEmpty) return;
   final l10n = context.l10n;
   final lines = _configurationRefusalLines(l10n, refused, origin);
-  await showDialog<void>(
+  await showAppDialog<void>(
     context: context,
     builder: (dialogContext) => AlertDialog(
       key: const Key('configurationRefusals'),

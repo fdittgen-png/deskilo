@@ -15,6 +15,7 @@ import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/loading_view.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../application/report_picture_library.dart';
 import '../../providers/guest_pass_providers.dart' show currentWorkspaceProvider;
 import '../../providers/money_providers.dart';
@@ -29,7 +30,7 @@ Future<String?> showReportImagePicker(
   BuildContext context,
   WidgetRef ref,
 ) =>
-    showDialog<String>(
+    showAppDialog<String>(
       context: context,
       builder: (context) => const _ReportImageDialog(),
     );

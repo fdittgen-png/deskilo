@@ -12,6 +12,7 @@ import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../domain/bank/bank_match.dart';
 import '../../domain/bank/bank_records.dart';
 import '../../domain/bank/bank_statement.dart';
@@ -191,7 +192,7 @@ class _BankMatchDialogState extends State<BankMatchDialog> {
 
 /// Whether a movement that resembles another statement's is a duplicate
 /// (true), a second genuine movement (false), or undecided (null).
-Future<bool?> showBankReviewDialog(BuildContext context) => showDialog<bool>(
+Future<bool?> showBankReviewDialog(BuildContext context) => showAppDialog<bool>(
   context: context,
   builder: (context) {
     final l10n = context.l10n;
@@ -217,7 +218,7 @@ Future<bool?> showBankReviewDialog(BuildContext context) => showDialog<bool>(
 /// The reported payment a movement out reconciles; null when none is
 /// chosen.
 Future<String?> showBankOutDialog(BuildContext context, StoredBankLine line) =>
-    showDialog<String>(
+    showAppDialog<String>(
       context: context,
       builder: (_) => _BankOutDialog(line: line),
     );
@@ -291,7 +292,7 @@ class _BankOutDialogState extends State<_BankOutDialog> {
 Future<String?> showBankUndoDialog(
   BuildContext context, {
   bool ofMatch = false,
-}) => showDialog<String>(
+}) => showAppDialog<String>(
   context: context,
   builder: (_) => _BankUndoDialog(ofMatch: ofMatch),
 );

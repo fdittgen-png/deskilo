@@ -13,6 +13,7 @@ import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/form_kit.dart';
+import '../../../core/ui/open_modal.dart';
 import '../domain/till_line.dart';
 import '../domain/till_quantity.dart';
 import 'till_keypad_pad.dart';
@@ -24,7 +25,7 @@ typedef TillWeighed = ({String typed, int? askedMinor});
 /// Asks the weight of [current]'s weighed item; with its [priceMinor] (minor units of one unit, above zero) the amount
 /// asked may be typed instead. Null when cancelled.
 Future<TillWeighed?> showTillWeighDialog(BuildContext context, {required TillLine current, int? priceMinor}) =>
-    showDialog<TillWeighed>(context: context, builder: (_) => _WeighDialog(current: current, priceMinor: priceMinor));
+    showAppDialog<TillWeighed>(context: context, builder: (_) => _WeighDialog(current: current, priceMinor: priceMinor));
 
 class _WeighDialog extends StatefulWidget {
   const _WeighDialog({required this.current, this.priceMinor});

@@ -7,6 +7,7 @@ import 'package:intl/intl.dart';
 import '../i18n/app_format.dart';
 import '../i18n/format_controller.dart';
 import '../i18n/week_start.dart';
+import 'open_modal.dart';
 
 /// #3648 — THE date picker of the app: the one place `showDatePicker` and
 /// `showDateRangePicker` are called (a lint refuses them anywhere else).
@@ -26,14 +27,14 @@ Future<DateTime?> showAppDatePicker({
   AppFormat? format,
   String? helpText,
 }) =>
-    showDatePicker(
+    openModal(context, kind: ModalKind.picker, () => showDatePicker(
       context: context,
       initialDate: initialDate,
       firstDate: firstDate,
       lastDate: lastDate,
       helpText: helpText,
       builder: _weekStartBuilder(format ?? appFormatOf(context)),
-    );
+    ));
 
 /// The range variant of [showAppDatePicker].
 Future<DateTimeRange?> showAppDateRangePicker({
@@ -43,13 +44,13 @@ Future<DateTimeRange?> showAppDateRangePicker({
   AppFormat? format,
   DateTimeRange? initialDateRange,
 }) =>
-    showDateRangePicker(
+    openModal(context, kind: ModalKind.picker, () => showDateRangePicker(
       context: context,
       firstDate: firstDate,
       lastDate: lastDate,
       initialDateRange: initialDateRange,
       builder: _weekStartBuilder(format ?? appFormatOf(context)),
-    );
+    ));
 
 /// The picker builder that puts [format]'s week under a framework picker.
 TransitionBuilder _weekStartBuilder(AppFormat format) {

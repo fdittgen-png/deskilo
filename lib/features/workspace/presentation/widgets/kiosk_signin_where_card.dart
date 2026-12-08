@@ -14,6 +14,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/inline_banner.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../providers/settings_providers.dart';
 
 /// The setting's key and its two values.
@@ -47,7 +48,7 @@ class _KioskSigninWhereCardState extends ConsumerState<KioskSigninWhereCard> {
   Future<void> _choose(SettingDefinition definition, String value) async {
     final l10n = context.l10n;
     if (value == _kiosksOnly && widget.enrolledDevices == 0) {
-      final sure = await showDialog<bool>(
+      final sure = await showAppDialog<bool>(
         context: context,
         builder: (dialog) => AlertDialog(
           title: Text(l10n.kioskSigninWhereNoDeviceTitle),

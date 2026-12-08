@@ -9,6 +9,7 @@ import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/trace/guarded.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/vies_check.dart';
 import '../../providers/vies_providers.dart';
@@ -51,7 +52,7 @@ class ViesCheckTile extends ConsumerWidget {
   Future<void> _open(BuildContext context, WidgetRef ref) async {
     final l10n =
         context.l10n;
-    final check = await showDialog<bool>(
+    final check = await showAppDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
         title: Text(l10n.viesTileTitle),

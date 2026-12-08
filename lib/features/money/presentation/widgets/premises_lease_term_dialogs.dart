@@ -10,6 +10,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/premises_lease.dart';
 import '../../providers/premises_lease_providers.dart';
@@ -28,7 +29,7 @@ Future<bool?> showLeaseTermDialog(
   BuildContext context,
   String workspaceId,
   PremisesLease lease,
-) => showDialog<bool>(
+) => showAppDialog<bool>(
   context: context,
   builder: (_) => _TermDialog(workspaceId: workspaceId, lease: lease),
 );

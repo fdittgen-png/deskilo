@@ -16,6 +16,7 @@ import '../../core/trace/feature_refusals.dart';
 import '../../core/ui/app_snack.dart';
 import '../../core/ui/form_choice_controls.dart';
 import '../../core/ui/form_kit.dart';
+import '../../core/ui/open_modal.dart';
 import '../../features/money/providers/business_day_provider.dart';
 import '../../features/sessions/domain/session_change_set.dart';
 import '../../features/sessions/domain/session_plan.dart';
@@ -165,7 +166,7 @@ abstract final class PlannerEdits {
     final refusal = outcome.refusal;
     final position = refusal?.position;
     final named = position != null && position >= 0 && position < draft.changes.length;
-    final remove = await showDialog<bool>(
+    final remove = await showAppDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
         key: const ValueKey('planner-conflict'),
@@ -394,7 +395,7 @@ class _DateFields extends StatelessWidget {
         icon: const Icon(Icons.schedule_outlined),
         label: Text(context.l10n.sessionTimetableStarts(MaterialLocalizations.of(context).formatTimeOfDay(at))),
         onPressed: () async {
-          final picked = await showTimePicker(context: context, initialTime: at);
+          final picked = await showAppTimePicker(context: context, initialTime: at);
           if (picked == null) return;
           form.minute = picked.hour * Duration.minutesPerHour + picked.minute;
           refresh();

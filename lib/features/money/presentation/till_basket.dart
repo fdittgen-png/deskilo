@@ -14,6 +14,7 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/till_price_refusal.dart';
 import '../../../core/ui/form_kit.dart';
+import '../../../core/ui/open_modal.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/counter_till.dart';
 import '../domain/till_drawer.dart' show TillDrawerTransport, TillReceiptOffer;
@@ -403,7 +404,7 @@ class _Sold extends StatelessWidget {
 /// Asks the quantity of [current]'s line as an exact decimal; answers what was typed, or null when cancelled. A weighed
 /// item's weight is asked by `showTillWeighDialog`.
 Future<String?> showTillQuantityDialog(BuildContext context, {required TillLine current}) =>
-    showDialog<String>(context: context, builder: (_) => _QuantityDialog(current: current));
+    showAppDialog<String>(context: context, builder: (_) => _QuantityDialog(current: current));
 
 class _QuantityDialog extends StatefulWidget {
   const _QuantityDialog({required this.current});

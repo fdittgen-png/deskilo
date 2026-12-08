@@ -10,13 +10,14 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../domain/invoice_groups.dart';
 import '../../providers/invoice_group_providers.dart';
 import 'invoice_group_sheet.dart' show invoiceGroupRefusalText;
 
 /// Names [group] again; nothing else changes.
 Future<void> showInvoiceGroupRename(BuildContext context, InvoiceGroup group) =>
-    showDialog<void>(
+    showAppDialog<void>(
       context: context,
       builder: (_) => _RenameDialog(group: group),
     );

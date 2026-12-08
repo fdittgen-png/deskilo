@@ -11,6 +11,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/dropdown_field.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../domain/line_unit.dart';
 import '../../providers/line_unit_offer.dart';
 import '../../providers/pickable_units_provider.dart' show ItemConversionSaver, itemConversionSaverProvider;
@@ -71,7 +72,7 @@ class LineUnitPicker extends ConsumerWidget {
     final item = itemId!;
     final base = offer.inventoryUnit!;
     String name(LineUnit u) => lineUnitName(l, code: u.code, label: u.label);
-    final unit = await showDialog<LineUnit>(
+    final unit = await showAppDialog<LineUnit>(
       context: context,
       builder: (context) => SimpleDialog(
         key: const ValueKey('line-unit-add-choice'),

@@ -11,6 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../l10n/context_l10n.dart';
+import '../ui/open_modal.dart';
 import 'app_shortcuts.dart';
 
 /// Whether a text field has the keyboard's focus.
@@ -197,7 +198,7 @@ class _ShortcutScopeState extends State<ShortcutScope> {
 void _showShortcutKeys(BuildContext context, List<AppShortcutId> ids) {
   final platform = Theme.of(context).platform;
   unawaited(
-    showDialog<void>(
+    showAppDialog<void>(
       context: context,
       builder: (context) {
         final l10n = context.l10n;

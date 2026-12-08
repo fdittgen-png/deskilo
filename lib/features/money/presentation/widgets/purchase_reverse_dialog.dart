@@ -7,6 +7,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/text/text_limits.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../domain/purchase.dart';
 import '../../providers/purchase_providers.dart';
 
@@ -16,7 +17,7 @@ Future<bool?> showReverseDialog(
   String workspaceId,
   PurchaseObligation claim,
   SettlementAllocation payment,
-) => showDialog<bool>(
+) => showAppDialog<bool>(
   context: context,
   builder: (_) =>
       _ReverseDialog(workspaceId: workspaceId, claim: claim, payment: payment),
