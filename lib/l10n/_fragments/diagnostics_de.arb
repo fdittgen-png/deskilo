@@ -14,7 +14,7 @@
   "diagnosticsTitle": "Diagnose",
   "diagnosticsErrorsTab": "Fehler",
   "diagnosticsPerformanceTab": "Leistung",
-  "diagnosticsWindow": "{hours, plural, =1{Letzte Stunde} other{Letzte {hours} Stunden}}",
+  "diagnosticsWindow": "{hours, plural, one{Letzte Stunde} other{Letzte {hours} Stunden}}",
   "diagnosticsForms": "Formulare, die langsamsten zuerst",
   "diagnosticsFormLine": "{opened} · meist {p50} · langsam {p95}",
   "diagnosticsLongestTasks": "Längste Aufgaben",
@@ -23,12 +23,12 @@
   "diagnosticsLongestSpans": "Seine längsten Wartezeiten",
   "diagnosticsSpanLine": "{duration}, ab {started} nach dem Öffnen",
   "diagnosticsNone": "Noch keine Zeiten. Ein Unternehmen sendet sie, sobald es Formularzeiten einschaltet und seine Leute Fehlerberichte erlauben.",
-  "diagnosticsMs": "{ms, plural, =1{1 ms} other{{ms} ms}}",
+  "diagnosticsMs": "{ms, plural, one{{ms} ms} other{{ms} ms}}",
   "diagnosticsKindScreen": "Anzeige des Formulars",
   "diagnosticsKindProvider": "Daten",
   "diagnosticsKindRpc": "Serveraufruf",
   "diagnosticsKindTask": "Aufgabe",
   "diagnosticsKindFrame": "Langsames Bild",
-  "diagnosticsOpened": "{n, plural, =1{Einmal geöffnet} other{{n}-mal geöffnet}}",
-  "diagnosticsTimes": "{n, plural, =1{einmal} other{{n}-mal}}"
+  "diagnosticsOpened": "{n, plural, one{Einmal geöffnet} other{{n}-mal geöffnet}}",
+  "diagnosticsTimes": "{n, plural, one{einmal} other{{n}-mal}}"
 }

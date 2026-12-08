@@ -10200,7 +10200,7 @@ class AppLocalizationsIt extends AppLocalizations {
       ms,
       locale: localeName,
       other: '$ms ms',
-      one: '1 ms',
+      one: '$ms ms',
     );
     return '$_temp0';
   }

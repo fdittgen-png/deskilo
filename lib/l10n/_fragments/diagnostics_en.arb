@@ -59,7 +59,7 @@
   "@diagnosticsPerformanceTab": {
     "description": "#4731 Diagnostics page (platform admin): diagnosticsPerformanceTab."
   },
-  "diagnosticsWindow": "{hours, plural, =1{Last hour} other{Last {hours} hours}}",
+  "diagnosticsWindow": "{hours, plural, one{Last hour} other{Last {hours} hours}}",
   "@diagnosticsWindow": {
     "description": "#4731 Diagnostics page (platform admin): diagnosticsWindow.",
     "placeholders": {
@@ -133,7 +133,7 @@
   "@diagnosticsNone": {
     "description": "#4731 Diagnostics page (platform admin): diagnosticsNone."
   },
-  "diagnosticsMs": "{ms, plural, =1{1 ms} other{{ms} ms}}",
+  "diagnosticsMs": "{ms, plural, one{{ms} ms} other{{ms} ms}}",
   "@diagnosticsMs": {
     "description": "#4731 Diagnostics page (platform admin): diagnosticsMs.",
     "placeholders": {
@@ -162,7 +162,7 @@
   "@diagnosticsKindFrame": {
     "description": "#4731 Diagnostics page (platform admin): diagnosticsKindFrame."
   },
-  "diagnosticsOpened": "{n, plural, =1{Opened once} other{Opened {n} times}}",
+  "diagnosticsOpened": "{n, plural, one{Opened once} other{Opened {n} times}}",
   "@diagnosticsOpened": {
     "description": "#4731 Diagnostics page (platform admin): diagnosticsOpened.",
     "placeholders": {
@@ -171,7 +171,7 @@
       }
     }
   },
-  "diagnosticsTimes": "{n, plural, =1{once} other{{n} times}}",
+  "diagnosticsTimes": "{n, plural, one{once} other{{n} times}}",
   "@diagnosticsTimes": {
     "description": "#4731 Diagnostics page (platform admin): diagnosticsTimes.",
     "placeholders": {

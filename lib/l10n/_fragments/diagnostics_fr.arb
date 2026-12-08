@@ -14,7 +14,7 @@
   "diagnosticsTitle": "Diagnostic",
   "diagnosticsErrorsTab": "Erreurs",
   "diagnosticsPerformanceTab": "Performance",
-  "diagnosticsWindow": "{hours, plural, =1{Dernière heure} other{{hours} dernières heures}}",
+  "diagnosticsWindow": "{hours, plural, one{{hours} dernière heure} other{{hours} dernières heures}}",
   "diagnosticsForms": "Formulaires, les plus lents d'abord",
   "diagnosticsFormLine": "{opened} · d'habitude {p50} · lent {p95}",
   "diagnosticsLongestTasks": "Tâches les plus longues",
@@ -23,12 +23,12 @@
   "diagnosticsLongestSpans": "Ses attentes les plus longues",
   "diagnosticsSpanLine": "{duration}, à partir de {started} après l'ouverture",
   "diagnosticsNone": "Pas encore de temps. Une entreprise les envoie une fois Temps des formulaires activé et les rapports d'erreur autorisés par ses membres.",
-  "diagnosticsMs": "{ms, plural, =1{1 ms} other{{ms} ms}}",
+  "diagnosticsMs": "{ms, plural, one{{ms} ms} other{{ms} ms}}",
   "diagnosticsKindScreen": "Affichage du formulaire",
   "diagnosticsKindProvider": "Données",
   "diagnosticsKindRpc": "Appel au serveur",
   "diagnosticsKindTask": "Tâche",
   "diagnosticsKindFrame": "Image lente",
-  "diagnosticsOpened": "{n, plural, =1{Ouvert une fois} other{Ouvert {n} fois}}",
-  "diagnosticsTimes": "{n, plural, =1{une fois} other{{n} fois}}"
+  "diagnosticsOpened": "{n, plural, one{Ouvert {n} fois} other{Ouvert {n} fois}}",
+  "diagnosticsTimes": "{n, plural, one{{n} fois} other{{n} fois}}"
 }

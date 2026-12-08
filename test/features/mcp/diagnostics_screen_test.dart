@@ -28,7 +28,7 @@ FakeInstanceRepository _repo() {
           longestTasks: [
             (
               route: '/bi',
-              kind: 'task',
+              kind: TimingKind.task,
               label: 'bi report pdf',
               count: 3,
               totalMs: 9000,
@@ -42,7 +42,7 @@ FakeInstanceRepository _repo() {
     parts: const [
       (
         route: '/bi',
-        kind: 'rpc',
+        kind: TimingKind.rpc,
         label: 'rpc/kpi_batch_v1',
         count: 12,
         totalMs: 6000,
@@ -52,7 +52,7 @@ FakeInstanceRepository _repo() {
     ],
     longest: [
       (
-        kind: 'rpc',
+        kind: TimingKind.rpc,
         label: 'rpc/kpi_batch_v1',
         startedMs: 40,
         durationMs: 1500,

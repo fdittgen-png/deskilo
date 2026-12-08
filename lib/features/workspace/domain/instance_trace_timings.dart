@@ -5,6 +5,10 @@
 // waited for and its longest spans. What the apps sent, cleaned twice, nothing more.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
+import '../../../core/trace/timings/timing_recorder.dart' show TimingKind;
+
+export '../../../core/trace/timings/timing_recorder.dart' show TimingKind;
+
 /// One form of the window: how often it was opened and how long it took to show (half the openings faster than
 /// [p50Ms], nineteen in twenty faster than [p95Ms]).
 typedef FormTiming = ({String route, int opened, int p50Ms, int p95Ms});
@@ -12,7 +16,7 @@ typedef FormTiming = ({String route, int opened, int p50Ms, int p95Ms});
 /// A part a form waited for: a provider, a server call, a task or a slow frame, by its name.
 typedef TimingPart = ({
   String route,
-  String kind,
+  TimingKind kind,
   String label,
   int count,
   int totalMs,
@@ -22,7 +26,7 @@ typedef TimingPart = ({
 
 /// One of a form's longest spans.
 typedef TimingSpanRead = ({
-  String kind,
+  TimingKind kind,
   String label,
   int startedMs,
   int durationMs,
@@ -72,7 +76,7 @@ class FormBreakdown {
       longest: [
         for (final s in _rows(r, 'longest'))
           (
-            kind: s.string('kind'),
+            kind: TimingKind.of(s.string('kind')),
             label: s.stringOr('label'),
             startedMs: s.integer('started_ms'),
             durationMs: s.integer('duration_ms'),
@@ -89,7 +93,7 @@ class FormBreakdown {
 
 TimingPart _part(JsonReader p, {String? route}) => (
   route: route ?? p.stringOr('route'),
-  kind: p.string('kind'),
+  kind: TimingKind.of(p.string('kind')),
   label: p.stringOr('label'),
   count: p.integer('count'),
   totalMs: p.intOrNull('total_ms') ?? 0,

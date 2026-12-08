@@ -15972,7 +15972,7 @@ abstract class AppLocalizations {
   /// #4731 Diagnostics page (platform admin): diagnosticsMs.
   ///
   /// In en, this message translates to:
-  /// **'{ms, plural, =1{1 ms} other{{ms} ms}}'**
+  /// **'{ms, plural, one{{ms} ms} other{{ms} ms}}'**
   String diagnosticsMs(int ms);
 
   /// #4731 Diagnostics page (platform admin): diagnosticsNone.
@@ -15984,7 +15984,7 @@ abstract class AppLocalizations {
   /// #4731 Diagnostics page (platform admin): diagnosticsOpened.
   ///
   /// In en, this message translates to:
-  /// **'{n, plural, =1{Opened once} other{Opened {n} times}}'**
+  /// **'{n, plural, one{Opened once} other{Opened {n} times}}'**
   String diagnosticsOpened(int n);
 
   /// #4731 Diagnostics page (platform admin): diagnosticsPartLine.
@@ -16013,7 +16013,7 @@ abstract class AppLocalizations {
   /// #4731 Diagnostics page (platform admin): diagnosticsTimes.
   ///
   /// In en, this message translates to:
-  /// **'{n, plural, =1{once} other{{n} times}}'**
+  /// **'{n, plural, one{once} other{{n} times}}'**
   String diagnosticsTimes(int n);
 
   /// #4731 Diagnostics page (platform admin): diagnosticsTitle.
@@ -16031,7 +16031,7 @@ abstract class AppLocalizations {
   /// #4731 Diagnostics page (platform admin): diagnosticsWindow.
   ///
   /// In en, this message translates to:
-  /// **'{hours, plural, =1{Last hour} other{Last {hours} hours}}'**
+  /// **'{hours, plural, one{Last hour} other{Last {hours} hours}}'**
   String diagnosticsWindow(int hours);
 
   /// Shown as a text in directory map (directory).

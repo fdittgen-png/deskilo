@@ -10,7 +10,20 @@
 import 'package:meta/meta.dart' show visibleForTesting;
 
 /// What was measured.
-enum TimingKind { screen, provider, rpc, task, frame }
+enum TimingKind {
+  screen,
+  provider,
+  rpc,
+  task,
+  frame,
+
+  /// A kind a newer app sent that this one does not know; never recorded here.
+  unknown;
+
+  /// The kind [wire] names, as the server sends it back; [unknown] for one this app does not know.
+  static TimingKind of(String wire) =>
+      values.firstWhere((k) => k.name == wire, orElse: () => unknown);
+}
 
 /// One measured span of a form.
 class TimingSpan {

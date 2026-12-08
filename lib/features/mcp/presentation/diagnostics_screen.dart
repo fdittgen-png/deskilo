@@ -70,14 +70,21 @@ class DiagnosticsScreen extends StatelessWidget {
 /// A duration in milliseconds, in words.
 String _ms(AppLocalizations l10n, int ms) => l10n.diagnosticsMs(ms);
 
-/// What a span measured, in words.
-String _kind(AppLocalizations l10n, String kind) => switch (kind) {
-  'screen' => l10n.diagnosticsKindScreen,
-  'provider' => l10n.diagnosticsKindProvider,
-  'rpc' => l10n.diagnosticsKindRpc,
-  'task' => l10n.diagnosticsKindTask,
-  _ => l10n.diagnosticsKindFrame,
+/// What a span measured, in words; a kind this app does not know has none.
+String? _kind(AppLocalizations l10n, TimingKind kind) => switch (kind) {
+  TimingKind.screen => l10n.diagnosticsKindScreen,
+  TimingKind.provider => l10n.diagnosticsKindProvider,
+  TimingKind.rpc => l10n.diagnosticsKindRpc,
+  TimingKind.task => l10n.diagnosticsKindTask,
+  TimingKind.frame => l10n.diagnosticsKindFrame,
+  TimingKind.unknown => null,
 };
+
+/// A span's title: its kind in words and its name, whichever it has.
+String _title(AppLocalizations l10n, TimingKind kind, String label) => [
+  _kind(l10n, kind),
+  label,
+].whereType<String>().where((t) => t.isNotEmpty).join(' · ');
 
 /// A part's line: how often, how long in all, the slow case, the longest.
 String _partLine(AppLocalizations l10n, TimingPart p) =>
@@ -170,7 +177,7 @@ class _Overview extends StatelessWidget {
           Text(l10n.diagnosticsLongestTasks, style: title),
           for (final t in overview.longestTasks)
             ListTile(
-              title: Text('${_kind(l10n, t.kind)} · ${t.label}'),
+              title: Text(_title(l10n, t.kind, t.label)),
               subtitle: Text('${t.route}\n${_partLine(l10n, t)}'),
             ),
         ],
@@ -207,18 +214,14 @@ class _Breakdown extends ConsumerWidget {
                 Text(l10n.diagnosticsWhereTimeWent, style: title),
                 for (final p in b.parts)
                   ListTile(
-                    title: Text(
-                      p.label.isEmpty
-                          ? _kind(l10n, p.kind)
-                          : '${_kind(l10n, p.kind)} · ${p.label}',
-                    ),
+                    title: Text(_title(l10n, p.kind, p.label)),
                     subtitle: Text(_partLine(l10n, p)),
                   ),
                 if (b.longest.isNotEmpty) ...[
                   Text(l10n.diagnosticsLongestSpans, style: title),
                   for (final s in b.longest)
                     ListTile(
-                      title: Text('${_kind(l10n, s.kind)} · ${s.label}'),
+                      title: Text(_title(l10n, s.kind, s.label)),
                       subtitle: Text(
                         l10n.diagnosticsSpanLine(
                           _ms(l10n, s.durationMs),

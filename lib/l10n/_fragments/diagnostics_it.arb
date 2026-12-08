@@ -14,7 +14,7 @@
   "diagnosticsTitle": "Diagnostica",
   "diagnosticsErrorsTab": "Errori",
   "diagnosticsPerformanceTab": "Prestazioni",
-  "diagnosticsWindow": "{hours, plural, =1{Ultima ora} other{Ultime {hours} ore}}",
+  "diagnosticsWindow": "{hours, plural, one{Ultima ora} other{Ultime {hours} ore}}",
   "diagnosticsForms": "Moduli, i più lenti prima",
   "diagnosticsFormLine": "{opened} · di solito {p50} · lento {p95}",
   "diagnosticsLongestTasks": "Attività più lunghe",
@@ -23,12 +23,12 @@
   "diagnosticsLongestSpans": "Le sue attese più lunghe",
   "diagnosticsSpanLine": "{duration}, da {started} dopo l'apertura",
   "diagnosticsNone": "Ancora nessun tempo. Un'azienda li invia quando attiva Tempi dei moduli e le sue persone consentono le segnalazioni di errore.",
-  "diagnosticsMs": "{ms, plural, =1{1 ms} other{{ms} ms}}",
+  "diagnosticsMs": "{ms, plural, one{{ms} ms} other{{ms} ms}}",
   "diagnosticsKindScreen": "Mostrare il modulo",
   "diagnosticsKindProvider": "Dati",
   "diagnosticsKindRpc": "Chiamata al server",
   "diagnosticsKindTask": "Attività",
   "diagnosticsKindFrame": "Fotogramma lento",
-  "diagnosticsOpened": "{n, plural, =1{Aperto una volta} other{Aperto {n} volte}}",
-  "diagnosticsTimes": "{n, plural, =1{una volta} other{{n} volte}}"
+  "diagnosticsOpened": "{n, plural, one{Aperto una volta} other{Aperto {n} volte}}",
+  "diagnosticsTimes": "{n, plural, one{una volta} other{{n} volte}}"
 }
