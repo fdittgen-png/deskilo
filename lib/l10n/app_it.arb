@@ -21566,6 +21566,10 @@
   "sessionRoomCapacity": "Capienza",
   "sessionRoomCapacityLine": "{kind} · {capacity, plural, one{{capacity} persona} other{{capacity} persone}}",
   "sessionRoomCapacityRange": "Una capienza da 1 a {max}.",
+  "sessionRoomClashBooking": "{person} · {place}",
+  "sessionRoomClashWhen": "{when}, durante {className}",
+  "sessionRoomClashesHint": "Sposta o annulla ogni prenotazione, oppure la lezione.",
+  "sessionRoomClashesTitle": "{count, plural, one{1 prenotazione si sovrappone alle sue lezioni} other{{count} prenotazioni si sovrappongono alle sue lezioni}}",
   "sessionRoomEdit": "Modifica la sala",
   "sessionRoomKind": "Tipo di sala",
   "sessionRoomKindHint": "Confrontato con il tipo richiesto da un servizio; vuoto per qualsiasi.",
@@ -21579,7 +21583,7 @@
   "@sessionRoomPlaceNone": {
     "description": "#4690 the room sheet: the choice for a room that is no place of the floor plan"
   },
-  "sessionRoomPlaceNotice": "Una sala corsi è un ufficio, un tavolo o un piano intero, mai una singola postazione. Le sue lezioni e le prenotazioni di quello spazio, o di uno spazio sopra o al suo interno, non si sovrappongono mai.",
+  "sessionRoomPlaceNotice": "Una sala corsi è un ufficio, un tavolo o un piano intero, mai una singola postazione. Viene salvata anche se quello spazio è prenotato durante le sue lezioni: quelle prenotazioni sono elencate sotto la sala. Da allora, le sue lezioni e le prenotazioni di quello spazio, o di uno spazio sopra o al suo interno, non si sovrappongono mai.",
   "@sessionRoomPlaceNotice": {
     "description": "#4690 the room sheet, under a chosen place: the shared-room guard in words"
   },

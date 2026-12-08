@@ -17,10 +17,14 @@ class InMemorySessionResources implements SessionResourceRepository {
     required this.offered,
     Map<String, List<SessionRoom>> rooms = const {},
     Map<String, List<SessionPractitioner>> practitioners = const {},
+    this.clashes,
   }) : _rooms = {for (final e in rooms.entries) e.key: [...e.value]},
        _practitioners = {for (final e in practitioners.entries) e.key: [...e.value]};
 
   final Future<bool> Function(String workspaceId, String serviceId) offered;
+
+  /// #4719 -- the bookings that meet a room's classes (the server reads them over its bookings and classes); none when null.
+  final List<RoomPlaceClash> Function(String workspaceId, SessionRoom room)? clashes;
   final Map<String, List<SessionRoom>> _rooms;
   final Map<String, List<SessionPractitioner>> _practitioners;
   int _next = 0;
@@ -53,6 +57,13 @@ class InMemorySessionResources implements SessionResourceRepository {
       all.add(room);
     }
     return room;
+  }
+
+  @override
+  Future<List<RoomPlaceClash>> roomPlaceClashes(String workspaceId, String roomId) async {
+    final room = (_rooms[workspaceId] ?? const <SessionRoom>[]).where((r) => r.id == roomId).firstOrNull;
+    if (room?.place == null) return const [];
+    return [...?clashes?.call(workspaceId, room!)]..sort((a, b) => a.startsAt.compareTo(b.startsAt));
   }
 
   @override

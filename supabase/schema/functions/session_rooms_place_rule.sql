@@ -7,8 +7,6 @@ CREATE OR REPLACE FUNCTION public.session_rooms_place_rule()
  SET search_path TO 'public'
 AS $function$
 declare
-  c record;
-  v_hit record;
   v_ours boolean;
 begin
   if new.place_id is null then return new; end if;
@@ -25,26 +23,7 @@ begin
   if not coalesce(v_ours, false) then
     raise exception 'a room is a place of its own business' using errcode = 'DKO01', detail = 'place_unknown';
   end if;
-  if tg_op = 'UPDATE' and (old.place_kind, old.place_id) is not distinct from (new.place_kind, new.place_id) then
-    return new;
-  end if;
-  for c in select * from public.place_chain(new.place_kind, new.place_id) order by depth loop
-    perform pg_advisory_xact_lock(hashtextextended('room-place:' || c.id, 4690));
-  end loop;
-  select r.starts_at, r.ends_at into v_hit
-    from public.sessions s
-    join public.reservations r on r.workspace_id = s.workspace_id
-   where s.room_id = new.id and public.session_state_occupies(s.state)
-     and r.status in ('reserved', 'checked_in') and tstzrange(r.starts_at, r.ends_at) && s.occupied
-     and public.places_meet(case when r.seat_id is not null then 'seat' when r.desk_id is not null then 'desk'
-                                 when r.office_id is not null then 'office' else 'level' end,
-                            coalesce(r.seat_id, r.desk_id, r.office_id, r.level_id), new.place_kind, new.place_id)
-   order by r.starts_at
-   limit 1;
-  if found then
-    raise exception 'the room''s place is booked then' using errcode = 'DKO15', detail = 'room_place_booked',
-          hint = jsonb_build_object('starts_at', v_hit.starts_at, 'ends_at', v_hit.ends_at)::text;
-  end if;
+  -- #4719 the bookings that meet the room's classes are listed by session_room_place_clashes_v1, never refused here
   return new;
 end;
 $function$

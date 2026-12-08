@@ -372,6 +372,7 @@ Map<String, _Getter> _part0() => {
   'sessionPlannerCopyWeek': (l) => l.sessionPlannerCopyWeek,
   'sessionProductItemTaken': (l) => l.sessionProductItemTaken,
   'sessionRetire': (l) => l.sessionRetire,
+  'sessionRoomClashesHint': (l) => l.sessionRoomClashesHint,
   'settingGuardrail': (l) => l.settingGuardrail,
   'settingHintBiDetailPageSize': (l) => l.settingHintBiDetailPageSize,
   'settingHintBiReportMaxBytes': (l) => l.settingHintBiReportMaxBytes,
