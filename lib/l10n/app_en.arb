@@ -32247,6 +32247,28 @@
   "@meCalendarKindTeaching": {
     "description": "#4735 an item's kind"
   },
+  "meCalendarMore": "{count} more",
+  "@meCalendarMore": {
+    "description": "#4735 a month's cell at the desk: how many more dates the day has than it shows",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "meCalendarOpenBusiness": "Open {business}",
+  "@meCalendarOpenBusiness": {
+    "description": "#4735 the date pane at the desk: open the business the date belongs to",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "meCalendarOpenReceived": "Open as received",
+  "@meCalendarOpenReceived": {
+    "description": "#4735 the date pane at the desk: open a document a business sent, as the person received it"
+  },
   "meCalendarTitle": "Calendar",
   "@meCalendarTitle": {
     "description": "#4735 the Me calendar's page and menu entry"

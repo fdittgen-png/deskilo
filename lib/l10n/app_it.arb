@@ -14534,6 +14534,9 @@
   "@meCalendarKindTeaching": {
     "description": "#4735 an item's kind"
   },
+  "meCalendarMore": "altri {count}",
+  "meCalendarOpenBusiness": "Apri {business}",
+  "meCalendarOpenReceived": "Apri come ricevuto",
   "meCalendarTitle": "Calendario",
   "@meCalendarTitle": {
     "description": "#4735 the Me calendar's page and menu entry"

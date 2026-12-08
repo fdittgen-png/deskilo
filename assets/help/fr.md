@@ -371,6 +371,8 @@ Un seul agenda réunit les dates de toutes les entreprises auxquelles vous êtes
 4. Affinez avec **Entreprise** (ou **Toutes les entreprises**) et avec **Réservations et présence**, **Alertes et messages** ou **Finances**.
 5. Touchez une date. Dans une entreprise dont vous êtes membre, elle s'ouvre. Une facture ou une relance envoyée par une autre entreprise s'ouvre dans **Mes finances**, telle que vous l'avez reçue.
 
+Sur un grand écran (une tablette à l'horizontale ou un ordinateur), les entreprises et les groupes sont à gauche, la semaine, le mois ou l'agenda occupe le milieu, et le jour choisi est détaillé à droite. Cliquez sur une date pour la voir à droite avec son entreprise, son heure et, pour un document reçu, son numéro et son montant, puis ouvrez-la de là. Les touches T (aujourd'hui), ← et → (la période précédente et la suivante), W (semaine) et M (mois) fonctionnent sur cette page.
+
 **Bon à savoir**
 
 - Une facture reçue montre son numéro et son montant. Rien d'autre de cette entreprise n'apparaît.

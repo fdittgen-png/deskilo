@@ -38932,6 +38932,24 @@ abstract class AppLocalizations {
   /// **'Class you teach'**
   String get meCalendarKindTeaching;
 
+  /// #4735 a month's cell at the desk: how many more dates the day has than it shows
+  ///
+  /// In en, this message translates to:
+  /// **'{count} more'**
+  String meCalendarMore(int count);
+
+  /// #4735 the date pane at the desk: open the business the date belongs to
+  ///
+  /// In en, this message translates to:
+  /// **'Open {business}'**
+  String meCalendarOpenBusiness(String business);
+
+  /// #4735 the date pane at the desk: open a document a business sent, as the person received it
+  ///
+  /// In en, this message translates to:
+  /// **'Open as received'**
+  String get meCalendarOpenReceived;
+
   /// #4735 the Me calendar's page and menu entry
   ///
   /// In en, this message translates to:

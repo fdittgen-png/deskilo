@@ -4,6 +4,10 @@
 // narrowed by business and by group; a date of a business the person belongs to opens that business, a document
 // received opens as received; a read that fails is said with Try again, and the retry reads it; the entry is there
 // only when the installation offers the calendar; the pages are read in turn, and a kind nobody knows stays unknown.
+// At the desk: the week across the monitor, a date picked shows what it is beside it and opens from there, the
+// businesses narrow it, and the keys move the period.
+import 'package:deskilo/core/shortcuts/app_shortcuts.dart';
+import 'package:deskilo/core/shortcuts/shortcut_scope.dart';
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/me/domain/me_calendar.dart';
 import 'package:deskilo/features/me/presentation/me_calendar_entry.dart';
@@ -14,6 +18,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../helpers/pump_app.dart';
+
+/// A phone held upright, and a desktop window.
+const _phone = Size(420, 1400);
+const _desk = Size(1440, 900);
 
 /// Wednesday 13 May 2026, 08:00.
 final _now = DateTime(2026, 5, 13, 8);
@@ -63,7 +71,7 @@ class _Calendar implements MeCalendarRepository {
 }
 
 Future<({_Calendar calendar, List<String> opened, GoRouter router})> _pump(WidgetTester tester,
-    {List<MeCalendarItem>? items, Object? fail}) async {
+    {List<MeCalendarItem>? items, Object? fail, Size size = _phone}) async {
   final calendar = _Calendar(items ?? _items)..failNext = fail;
   final opened = <String>[];
   final router = GoRouter(
@@ -80,7 +88,7 @@ Future<({_Calendar calendar, List<String> opened, GoRouter router})> _pump(Widge
     tester,
     null,
     router: router,
-    size: const Size(1000, 1400),
+    size: size,
     overrides: [
       clockProvider.overrideWithValue(FixedClock(_now)),
       meCalendarRepositoryProvider.overrideWithValue(calendar),
@@ -91,6 +99,7 @@ Future<({_Calendar calendar, List<String> opened, GoRouter router})> _pump(Widge
 }
 
 Finder _row(MeCalendarItem i) => find.byKey(ValueKey('me-calendar-item-${i.key}'));
+Finder _chip(MeCalendarItem i) => find.byKey(ValueKey('me-calendar-desk-item-${i.key}'));
 
 void main() {
   testWidgets('the day shows its dates from each business, an invoice received with its number and amount', (tester) async {
@@ -160,5 +169,53 @@ void main() {
     expect(MeCalendarKind.of('meeting'), MeCalendarKind.unknown);
     expect(MeCalendarKind.of('invoice_due'), MeCalendarKind.invoiceDue);
     expect(MeCalendarKind.invoiceDue.received, isTrue);
+  });
+
+  testWidgets('at the desk: the week across the monitor; a date picked is shown beside it and opens from there', (tester) async {
+    final (:opened, calendar: _, router: _) = await _pump(tester, size: _desk);
+    expect(find.byKey(const ValueKey('me-calendar-desk')), findsOneWidget);
+    for (final i in _items) {
+      expect(_chip(i), findsWidgets, reason: i.title);
+    }
+    await tester.tap(_chip(_items[2]).first);
+    await tester.pumpAndSettle();
+    final pane = find.byKey(ValueKey('me-calendar-date-pane-${_items[2].key}'));
+    expect(find.descendant(of: pane, matching: find.textContaining('KC-2026-0003')), findsOneWidget);
+    expect(find.descendant(of: pane, matching: find.text('Kessler Conseil')), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('me-calendar-date-back')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('me-calendar-day-pane')), findsOneWidget);
+    await tester.tap(_chip(_items[1]).first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('me-calendar-date-open')));
+    await tester.pumpAndSettle();
+    expect(opened, ['ws-2']);
+  });
+
+  testWidgets('at the desk: a business narrows the calendar, a group too; the keys move the period', (tester) async {
+    final pumped = await _pump(tester, size: _desk);
+    await tester.tap(find.byKey(const ValueKey('me-calendar-business-ws-10')));
+    await tester.pumpAndSettle();
+    expect(_chip(_items[2]), findsWidgets);
+    expect(_chip(_items[0]), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('me-calendar-group-bookings')));
+    await tester.pumpAndSettle();
+    expect(_chip(_items[2]), findsNothing, reason: 'an invoice is not a booking');
+    await tester.tap(find.byKey(const ValueKey('me-calendar-business-all')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('me-calendar-group-bookings')));
+    await tester.pumpAndSettle();
+    expect(_chip(_items[0]), findsWidgets);
+    expect(
+      tester.widget<ShortcutScope>(find.byType(ShortcutScope)).handlers.keys,
+      containsAll([AppShortcutId.today, AppShortcutId.previousPeriod, AppShortcutId.nextPeriod]),
+    );
+    final week = pumped.calendar.asked.last.from;
+    await tester.tap(find.byKey(const ValueKey('me-calendar-next')));
+    await tester.pumpAndSettle();
+    expect(pumped.calendar.asked.last.from, DateTime(week.year, week.month, week.day + 7), reason: 'the next week');
+    await tester.tap(find.text('Month'));
+    await tester.pumpAndSettle();
+    expect(pumped.calendar.asked.last.from, DateTime(2026, 5));
   });
 }

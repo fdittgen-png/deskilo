@@ -388,6 +388,8 @@ Un solo calendario reúne las fechas de todas las empresas con las que está vin
 4. Afine con **Empresa** (o **Todas las empresas**) y con **Reservas y presencia**, **Alertas y mensajes** o **Finanzas**.
 5. Toque una fecha. En una empresa de la que es miembro, esta se abre. Una factura o un recordatorio de otra empresa se abre en **Mis finanzas**, tal como lo recibió.
 
+En una pantalla ancha (una tableta en horizontal o un ordenador), las empresas y los grupos están a la izquierda, la semana, el mes o la agenda ocupan el centro, y el día elegido se detalla a la derecha. Haga clic en una fecha para verla allí con su empresa, su hora y, para un documento recibido, su número y su importe, y ábrala desde allí. Las teclas T (hoy), ← y → (el periodo anterior y el siguiente), W (semana) y M (mes) funcionan en esta página.
+
 **Conviene saber**
 
 - Una factura recibida muestra su número y su importe. No se muestra nada más de esa empresa.

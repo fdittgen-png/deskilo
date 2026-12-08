@@ -327,6 +327,8 @@ One calendar holds the dates of every business you are connected to: your bookin
 4. Narrow the dates with **Business** (or **All businesses**) and with **Bookings & presence**, **Alerts & messages** or **Money**.
 5. Tap a date. In a business you belong to, that business opens. An invoice or a reminder another business sent you opens in **My finances**, as you received it.
 
+On a wide screen (a tablet on its side or a computer), the businesses and the groups stand on the left, the week, the month or the agenda fills the middle, and the day you pick is listed on the right. Click a date to see it there with its business, its time and, for a document received, its number and amount, then open it from there. The keys T (today), ← and → (the previous and the next period), W (week) and M (month) work on this page.
+
 **Good to know**
 
 - An invoice you received shows its number and its amount. Nothing else of that business is shown.

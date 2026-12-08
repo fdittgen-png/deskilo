@@ -62,5 +62,8 @@
         "type": "String"
       }
     }
-  }
+  },
+  "meCalendarMore": "{count} más",
+  "meCalendarOpenBusiness": "Abrir {business}",
+  "meCalendarOpenReceived": "Abrir tal como se recibió"
 }

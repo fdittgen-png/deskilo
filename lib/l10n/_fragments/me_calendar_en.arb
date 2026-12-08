@@ -62,5 +62,27 @@
         "type": "String"
       }
     }
+  },
+  "meCalendarMore": "{count} more",
+  "meCalendarOpenBusiness": "Open {business}",
+  "meCalendarOpenReceived": "Open as received",
+  "@meCalendarMore": {
+    "description": "#4735 a month's cell at the desk: how many more dates the day has than it shows",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@meCalendarOpenBusiness": {
+    "description": "#4735 the date pane at the desk: open the business the date belongs to",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "@meCalendarOpenReceived": {
+    "description": "#4735 the date pane at the desk: open a document a business sent, as the person received it"
   }
 }

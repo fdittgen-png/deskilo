@@ -371,6 +371,8 @@ Ein Kalender vereint die Termine aller Unternehmen, mit denen Sie verbunden sind
 4. Grenzen Sie mit **Unternehmen** (oder **Alle Unternehmen**) und mit **Buchungen & Anwesenheit**, **Hinweise & Nachrichten** oder **Finanzen** ein.
 5. Tippen Sie auf einen Termin. In einem Unternehmen, dem Sie angehören, öffnet sich dieses. Eine Rechnung oder Mahnung eines anderen Unternehmens öffnet sich in **Meine Finanzen**, so wie Sie sie erhalten haben.
 
+Auf einem großen Bildschirm (ein Tablet quer oder ein Computer) stehen die Unternehmen und die Gruppen links, Woche, Monat oder Agenda füllen die Mitte, und der gewählte Tag steht rechts. Klicken Sie auf einen Termin, um ihn dort mit seinem Unternehmen, seiner Uhrzeit und bei einem erhaltenen Dokument seiner Nummer und seinem Betrag zu sehen, und öffnen Sie ihn von dort. Die Tasten T (heute), ← und → (voriger und nächster Zeitraum), W (Woche) und M (Monat) wirken auf dieser Seite.
+
 **Gut zu wissen**
 
 - Eine erhaltene Rechnung zeigt ihre Nummer und ihren Betrag. Sonst wird nichts von diesem Unternehmen gezeigt.

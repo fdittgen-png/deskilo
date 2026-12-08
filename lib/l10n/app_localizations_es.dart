@@ -24691,6 +24691,19 @@ class AppLocalizationsEs extends AppLocalizations {
   String get meCalendarKindTeaching => 'Clase que imparte';
 
   @override
+  String meCalendarMore(int count) {
+    return '$count más';
+  }
+
+  @override
+  String meCalendarOpenBusiness(String business) {
+    return 'Abrir $business';
+  }
+
+  @override
+  String get meCalendarOpenReceived => 'Abrir tal como se recibió';
+
+  @override
   String get meCalendarTitle => 'Calendario';
 
   @override

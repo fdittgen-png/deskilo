@@ -7199,6 +7199,7 @@ Map<String, _Getter> _part14() => {
   'mcpRequestUnknown': (l) => l.mcpRequestUnknown,
   'mcpRequestsWaitingTitle': (l) => l.mcpRequestsWaitingTitle,
   'meCalendarAllBusinesses': (l) => l.meCalendarAllBusinesses,
+  'meCalendarOpenReceived': (l) => l.meCalendarOpenReceived,
   'meContextPersonal': (l) => l.meContextPersonal,
   'meDataWorkspacesEmpty': (l) => l.meDataWorkspacesEmpty,
   'meInvitationTitle': (l) => l.meInvitationTitle,
