@@ -198,7 +198,7 @@ const List<RouteRule> routeRules = [
   RouteRule('/templates/compare', RouteClass.nativeAccount),
   RouteRule('/templates/detail', RouteClass.nativeAccount),
   RouteRule('/task-recorder/guide', RouteClass.nativeAccount),
-  RouteRule('/task-recorder/recording', RouteClass.nativeAccount),
+  RouteRule('/task-recorder/recording', RouteClass.nativeAccount, measure: PageMeasure.reading), // a recording's steps are read, as the recorder
   RouteRule('/task-workbench/storyboard', RouteClass.publicEntry),
   RouteRule('/money/repartition', RouteClass.workspace, namesRole: true, place: 'drawer-tab-${ShellBranch.money}', measure: PageMeasure.work),
   RouteRule('/money/settlement', RouteClass.workspace, namesRole: true, place: 'drawer-tab-${ShellBranch.money}', measure: PageMeasure.work),
