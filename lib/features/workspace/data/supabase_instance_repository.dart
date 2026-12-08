@@ -5,6 +5,7 @@ import '../../../core/backend/schema_version.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../domain/instance_responsibles.dart';
 import '../domain/instance_trace_report.dart';
+import '../domain/instance_trace_timings.dart';
 
 /// #1829 — the instance owner and their delegates (0314). A server older
 /// than 0314 answers "nobody is named" and refuses every change, never an
@@ -79,4 +80,23 @@ class SupabaseInstanceRepository implements InstanceRepository {
       'p_before': before?.toUtc().toIso8601String(),
     },
   );
+
+  @override
+  Future<TimingOverview> timingOverview({required DateTime since}) => _call(
+    'instance_trace_timings_v1',
+    TimingOverview.fromJson,
+    TimingOverview.empty,
+    params: {'p_from': since.toUtc().toIso8601String(), 'p_to': _until()},
+  );
+
+  @override
+  Future<FormBreakdown> formBreakdown(String route, {required DateTime since}) => _call(
+    'instance_trace_timings_v1',
+    FormBreakdown.fromJson,
+    FormBreakdown(route: route, parts: const [], longest: const []),
+    params: {'p_from': since.toUtc().toIso8601String(), 'p_to': _until(), 'p_route': route},
+  );
+
+  // the window's end: far enough ahead that what arrives while the page is open is read too
+  static String _until() => DateTime.utc(9999).toIso8601String();
 }

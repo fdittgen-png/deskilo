@@ -46,5 +46,138 @@
   "settingUnitMs": "milliseconds",
   "@settingUnitMs": {
     "description": "#4731 Platform setting unit: milliseconds, written out (trace.timing_min_ms)."
+  },
+  "diagnosticsTitle": "Diagnostics",
+  "@diagnosticsTitle": {
+    "description": "#4731 Diagnostics page (platform admin): diagnosticsTitle."
+  },
+  "diagnosticsErrorsTab": "Errors",
+  "@diagnosticsErrorsTab": {
+    "description": "#4731 Diagnostics page (platform admin): diagnosticsErrorsTab."
+  },
+  "diagnosticsPerformanceTab": "Performance",
+  "@diagnosticsPerformanceTab": {
+    "description": "#4731 Diagnostics page (platform admin): diagnosticsPerformanceTab."
+  },
+  "diagnosticsWindow": "{hours, plural, one{Last hour} other{Last {hours} hours}}",
+  "@diagnosticsWindow": {
+    "description": "#4731 Diagnostics page (platform admin): diagnosticsWindow.",
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "diagnosticsForms": "Forms, the slowest first",
+  "@diagnosticsForms": {
+    "description": "#4731 Diagnostics page (platform admin): diagnosticsForms."
+  },
+  "diagnosticsFormLine": "{opened} · usually {p50} · slow {p95}",
+  "@diagnosticsFormLine": {
+    "description": "#4731 Diagnostics page (platform admin): diagnosticsFormLine.",
+    "placeholders": {
+      "opened": {
+        "type": "String"
+      },
+      "p50": {
+        "type": "String"
+      },
+      "p95": {
+        "type": "String"
+      }
+    }
+  },
+  "diagnosticsLongestTasks": "Longest tasks",
+  "@diagnosticsLongestTasks": {
+    "description": "#4731 Diagnostics page (platform admin): diagnosticsLongestTasks."
+  },
+  "diagnosticsPartLine": "{times} · {total} in all · slow {p95} · longest {max}",
+  "@diagnosticsPartLine": {
+    "description": "#4731 Diagnostics page (platform admin): diagnosticsPartLine.",
+    "placeholders": {
+      "times": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "p95": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "diagnosticsWhereTimeWent": "Where the time went",
+  "@diagnosticsWhereTimeWent": {
+    "description": "#4731 Diagnostics page (platform admin): diagnosticsWhereTimeWent."
+  },
+  "diagnosticsLongestSpans": "Its longest waits",
+  "@diagnosticsLongestSpans": {
+    "description": "#4731 Diagnostics page (platform admin): diagnosticsLongestSpans."
+  },
+  "diagnosticsSpanLine": "{duration}, from {started} after opening",
+  "@diagnosticsSpanLine": {
+    "description": "#4731 Diagnostics page (platform admin): diagnosticsSpanLine.",
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      },
+      "started": {
+        "type": "String"
+      }
+    }
+  },
+  "diagnosticsNone": "No timings yet. A business sends them once it turns on Form timings and its people allow error reports.",
+  "@diagnosticsNone": {
+    "description": "#4731 Diagnostics page (platform admin): diagnosticsNone."
+  },
+  "diagnosticsMs": "{ms, plural, one{{ms} ms} other{{ms} ms}}",
+  "@diagnosticsMs": {
+    "description": "#4731 Diagnostics page (platform admin): diagnosticsMs.",
+    "placeholders": {
+      "ms": {
+        "type": "int"
+      }
+    }
+  },
+  "diagnosticsKindScreen": "Showing the form",
+  "@diagnosticsKindScreen": {
+    "description": "#4731 Diagnostics page (platform admin): diagnosticsKindScreen."
+  },
+  "diagnosticsKindProvider": "Data",
+  "@diagnosticsKindProvider": {
+    "description": "#4731 Diagnostics page (platform admin): diagnosticsKindProvider."
+  },
+  "diagnosticsKindRpc": "Server call",
+  "@diagnosticsKindRpc": {
+    "description": "#4731 Diagnostics page (platform admin): diagnosticsKindRpc."
+  },
+  "diagnosticsKindTask": "Task",
+  "@diagnosticsKindTask": {
+    "description": "#4731 Diagnostics page (platform admin): diagnosticsKindTask."
+  },
+  "diagnosticsKindFrame": "Slow frame",
+  "@diagnosticsKindFrame": {
+    "description": "#4731 Diagnostics page (platform admin): diagnosticsKindFrame."
+  },
+  "diagnosticsOpened": "{n, plural, one{Opened once} other{Opened {n} times}}",
+  "@diagnosticsOpened": {
+    "description": "#4731 Diagnostics page (platform admin): diagnosticsOpened.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "diagnosticsTimes": "{n, plural, one{once} other{{n} times}}",
+  "@diagnosticsTimes": {
+    "description": "#4731 Diagnostics page (platform admin): diagnosticsTimes.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
   }
 }

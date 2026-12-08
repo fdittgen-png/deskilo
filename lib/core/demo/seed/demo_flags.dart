@@ -29,8 +29,8 @@ import '../../../features/workspace/domain/workspace_feature.dart';
 @visibleForTesting
 const Map<WorkspaceFeature, String> demoFeaturesLeftOff = {
   WorkspaceFeature.performanceTraces:
-      '#4731: the server side is delivered first; its Demo scenario arrives with the Diagnostics page, '
-      'which turns the feature on and adds it',
+      '#4731: form timings leave only for a real installation, and only its operator reads them; the Demo has no '
+      'installation to send to and its visitor is no operator',
   WorkspaceFeature.stockTagReads:
       '#4364: the server side is delivered first; its Demo scenario arrives with the screens, '
       'which turn the feature on and add it',
