@@ -34041,6 +34041,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get reportDocJournals => 'Journaux';
 
   @override
+  String get reportDocOrder => 'Confirmation de commande';
+
+  @override
+  String reportDocOrderTitle(String reference) {
+    return 'Confirmation de commande $reference';
+  }
+
+  @override
   String get reportDocPayments => 'Rapport des paiements';
 
   @override

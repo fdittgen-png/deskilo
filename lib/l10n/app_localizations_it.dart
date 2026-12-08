@@ -33938,6 +33938,14 @@ class AppLocalizationsIt extends AppLocalizations {
   String get reportDocJournals => 'Giornali';
 
   @override
+  String get reportDocOrder => 'Conferma d\'ordine';
+
+  @override
+  String reportDocOrderTitle(String reference) {
+    return 'Conferma d\'ordine $reference';
+  }
+
+  @override
   String get reportDocPayments => 'Report dei pagamenti';
 
   @override

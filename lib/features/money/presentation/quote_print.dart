@@ -29,8 +29,8 @@ import 'report_strings_l10n.dart' show reportStringsOf;
 QuoteRevision? quoteDocumentRevision(CustomerQuote quote) =>
     quote.current ?? quote.revisions.where((r) => r.sent).lastOrNull;
 
-/// The customer's name and postal block, in the order of their country.
-QuoteCustomer _customerBlock(BillingParty? customer) {
+/// The customer's name and postal block, in the order of their country (a quote's, an order's, #4623).
+QuoteCustomer documentCustomerBlock(BillingParty? customer) {
   if (customer == null) return (name: '', address: '');
   final d = customer.draft;
   return (
@@ -73,7 +73,7 @@ class QuotePrint {
     final locale = businessDocumentLocale(ref);
     final l10n = l10nForLanguage(locale.language);
     final letterhead = quoteLetterheadOf(ref);
-    final customer = _customerBlock(
+    final customer = documentCustomerBlock(
       customers.where((c) => c.subjectId == quote.subjectId).firstOrNull,
     );
     // #4715 -- the clauses of the terms the revision names, else the customer's, as an invoice words them (the statute in the

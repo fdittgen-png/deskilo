@@ -5,6 +5,7 @@
 // lines) and the revisions. A confirmed revision is shown as it was frozen; a
 // draft shows no amount, they are worked out when it is confirmed.
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
@@ -16,6 +17,7 @@ import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/kit_card.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../domain/customer_order.dart';
+import '../order_print.dart';
 import '../quotes/quote_text.dart';
 import 'order_text.dart';
 
@@ -201,6 +203,43 @@ class _CancelDialogState extends State<_CancelDialog> {
           child: Text(l10n.orderCancelAction),
         ),
       ],
+    );
+  }
+}
+
+/// #4623 — the order confirmation: the confirmed order as the customer receives it, opened, saved or shared.
+class OrderDocumentCard extends ConsumerWidget {
+  const OrderDocumentCard({super.key, required this.order, required this.workspaceId});
+
+  final CustomerOrder order;
+  final String workspaceId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    return KitCard(
+      key: const ValueKey('order-document'),
+      child: Row(
+        spacing: AppSpacing.md,
+        children: [
+          Icon(Icons.description_outlined, color: theme.colorScheme.primary),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(l10n.reportDocOrder, style: theme.textTheme.titleSmall),
+                Text(l10n.invoicePagePdfHint, style: TextStyle(color: theme.colorScheme.onSurfaceVariant)),
+              ],
+            ),
+          ),
+          TextButton(
+            key: const ValueKey('order-print'),
+            onPressed: () => OrderPrint(context, ref).show(workspaceId: workspaceId, order: order),
+            child: Text(l10n.invoicePageView),
+          ),
+        ],
+      ),
     );
   }
 }

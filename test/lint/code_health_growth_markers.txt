@@ -44,3 +44,5 @@ lib/features/money/presentation/till_screen.dart :: #4722: the modal gate's impo
 lib/features/task_recorder/presentation/screens/task_wizard_screen.dart :: #4722: the modal gate's import (+1), as the budget's reason says
 lib/core/demo/data/fake_customer_quotes.dart :: #4623: the quote's link with its order, as the server keeps it (+6 over 500), as the budget's reason says
 lib/features/workspace/domain/workspace_feature.dart :: #4731: the performanceTraces flag (+1), as the budget's reason says
+lib/core/demo/demo_space_routing.dart :: #4623: the orders' delivery seed after the goods seeds (+1), as the budget's reason says
+lib/core/demo/data/money/demo_standalone_invoice_commands.dart :: #4623: the goods' sale on a delivery from an order (+3), as the budget's reason says

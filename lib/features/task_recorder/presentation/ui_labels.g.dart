@@ -844,6 +844,7 @@ Map<String, _Getter> _part1() => {
   'reminderStatusEmailDeclared': (l) => l.reminderStatusEmailDeclared,
   'repartitionStatusConfirmed': (l) => l.repartitionStatusConfirmed,
   'reportDesignerZoom': (l) => l.reportDesignerZoom,
+  'reportDocOrder': (l) => l.reportDocOrder,
   'reportFieldMeaningBankName': (l) => l.reportFieldMeaningBankName,
   'reportFieldMeaningClientAddress': (l) => l.reportFieldMeaningClientAddress,
   'reportFieldMeaningCopy': (l) => l.reportFieldMeaningCopy,

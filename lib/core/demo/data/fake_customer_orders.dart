@@ -7,15 +7,14 @@
 // cancelled with its reason and never deleted. #4166 -- a line of a Demo quote
 // or order is frozen here as the issuer freezes it (demoFrozenLine), and
 // Atelier du Marché's telephone order is seeded here (seedTelephoneOrders).
-// #4623 SO2 -- an accepted quote becomes an order (fromQuote), read from the
-// space's quotes through [FakeCustomerOrderRepository.quoteOf]: one quote, at
-// most one order.
-// #4623 SO3 -- a confirmed order is invoiced once (prepareInvoice, invoice), as
-// a quote's conversion is: the invoice the Demo names, the order invoiced, and
-// the quote behind it converted through [FakeCustomerOrderRepository.quoteInvoiced].
+// #4623 -- an accepted quote becomes one order (fromQuote, [quoteOf]); a confirmed order is invoiced once, its quote
+// converted ([quoteInvoiced]); its lines in force are what the Demo delivers (linesInForce).
 import '../../../features/money/domain/customer_order.dart';
 import '../../time/calendar_days.dart';
 import '../demo_table.dart';
+
+/// #4623 SO5 -- the lines of an order's revision in force, as the Demo's deliveries read them.
+typedef DemoOrderLines = List<StandaloneLine> Function(String workspaceId, String orderId);
 
 class FakeCustomerOrderRepository implements CustomerOrderRepository {
   FakeCustomerOrderRepository({
@@ -58,6 +57,10 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
 
   /// Marks the goods of [orderId] as all delivered.
   void markDelivered(String orderId) => _delivered.add(orderId);
+
+  /// #4623 SO5 -- the lines of [orderId]'s revision in force, as entered (their item and unit): what the Demo delivers.
+  List<StandaloneLine> linesInForce(String workspaceId, String orderId) =>
+      _find(workspaceId, orderId).revisions.lastWhere((r) => r.confirmed && !r.superseded).lines;
 
   /// The order made from [quoteId], as the quote names it: its id, its number and its state.
   DemoOrderOfQuote? orderOfQuote(String workspaceId, String quoteId) {
@@ -123,17 +126,12 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   }
 
   /// Atelier du Marché's orders: a telephone order from Atelier Lumi taken on
-  /// [monday], confirmed, wanted three days later; and the draft of another
+  /// [monday], confirmed, wanted three days later -- aprons, and six mugs from
+  /// the store (#4623: delivered on the Thursday); and the draft of another
   /// for Hanna Weiss, taken [today].
   void seedTelephoneOrders(String workspaceId, {required DateTime monday, required DateTime today}) {
-    const aprons = StandaloneLine(
-      description: 'Linen apron',
-      quantity: '12',
-      unitCode: 'piece',
-      unitLabel: 'pc',
-      unEceCode: 'C62',
-      unitPrice: '24',
-    );
+    const aprons = StandaloneLine(description: 'Linen apron', quantity: '12', unitCode: 'piece', unitLabel: 'pc',
+        unEceCode: 'C62', unitPrice: '24');
     const workshop = StandaloneLine(
       description: 'Workshop day',
       quantity: '1',
@@ -142,10 +140,12 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       unEceCode: 'DAY',
       unitPrice: '650',
     );
+    const mugs = StandaloneLine(description: 'Mugs', quantity: '6', unitCode: 'piece', unitLabel: 'pc',
+        unEceCode: 'C62', unitPrice: '9.50', supply: 'goods', itemId: 'demo-item-mugs');
     seedConfirmed(
       workspaceId,
       subjectId: 'demo-customer-lumi',
-      lines: const [aprons],
+      lines: const [aprons, mugs],
       orderedOn: monday,
       extras: (
         requestedOn: addCalendarDays(monday, 3),

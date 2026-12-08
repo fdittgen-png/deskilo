@@ -29,6 +29,7 @@ import '../../domain/goods_delivery.dart';
 import '../../providers/billing_customer_providers.dart';
 import '../../providers/customer_order_providers.dart';
 import '../goods_delivery_section.dart';
+import '../order_print.dart' show orderDocumentRevision;
 import '../orders/order_invoice_sheet.dart';
 import '../orders/order_page_parts.dart';
 import '../orders/order_text.dart';
@@ -261,6 +262,11 @@ class _Content extends ConsumerWidget {
           ),
         ],
         if (order.revisions.length > 1) ...[const SizedBox(height: AppSpacing.md), OrderRevisionsCard(order: order)],
+        // #4623 — the confirmation the customer receives, once the order was confirmed
+        if (orderDocumentRevision(order) != null && order.status != OrderStatus.cancelled) ...[
+          const SizedBox(height: AppSpacing.md),
+          OrderDocumentCard(order: order, workspaceId: workspaceId),
+        ],
       ],
     );
   }

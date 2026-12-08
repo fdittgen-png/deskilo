@@ -74,7 +74,7 @@ Map<String, Object?> quoteReportData(
   final amounts = revision.amounts;
   final rows = <Map<String, Object?>>[
     for (final (i, line) in lines.indexed)
-      _row(line, i < amounts.length ? amounts[i] : null, format),
+      documentRow(line, i < amounts.length ? amounts[i] : null, format),
   ];
   final net = amounts.fold<int>(0, (sum, a) => sum + a.netCents);
   final tax = amounts.fold<int>(0, (sum, a) => sum + a.taxCents);
@@ -93,14 +93,15 @@ Map<String, Object?> quoteReportData(
     'net_total': format.money(net),
     'vat_total': format.money(tax),
     'has_vat': tax != 0,
-    'vat': _vatRows(revision.frozen, format),
+    'vat': documentVatRows(revision.frozen, format),
     'total': format.money(total),
     'note': revision.notes,
     for (final key in quotePaymentClauseKeys) key: '',
   };
 }
 
-Map<String, Object?> _row(
+/// A line as a quote or an order prints it (#4623): its label, quantity with unit, unit price and net amount.
+Map<String, Object?> documentRow(
   StandaloneLine line,
   QuoteLineAmounts? amounts,
   QuoteFormats format,
@@ -116,8 +117,8 @@ Map<String, Object?> _row(
 
 /// The sums per rate: what the lines freeze, grouped the way the invoice's
 /// breakdown is (the highest rate first) -- the one function the conversion
-/// preview uses too.
-List<Map<String, Object?>> _vatRows(
+/// preview uses too, and the order confirmation (#4623).
+List<Map<String, Object?>> documentVatRows(
   List<InvoiceLine> frozen,
   QuoteFormats format,
 ) => [
