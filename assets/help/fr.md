@@ -2907,6 +2907,7 @@ Tout ce qu'un client achète pour utiliser l'entreprise figure sur une seule pag
 
 - Un abonnement à une part est tarifé selon la tranche où tombe sa part : changer une tranche change son prix ici.
 - Un forfait de jours est valable jusqu'à la fin du mois de son achat ; un carnet pendant ses mois, ou sans limite.
+- Catalogue activé, une réservation de place au-delà de la part du mois utilise les carnets du membre comptés en demi-journées, ceux qui expirent le plus tôt d'abord ; annuler ou déplacer la réservation rend les demi-journées.
 - La page sert à lire et à retrouver : une entrée se modifie toujours sur la page qui la tient.
 
 ### Catégories de dépenses
@@ -3940,23 +3941,25 @@ Vous voulez qu'une pièce ou une table porte son propre nom et puisse être rés
 
 **Voir aussi:** [Réserver un étage entier](help:user.space.editor.level-booking) · [Propriétés d'une place](help:user.space.editor.seat)
 
-### Louer un bureau ou un niveau
+### Louer un espace
 
 **Public:** Propriétaire · Administrateur·rice facturation
 
-Vous louez un bureau ou un niveau entier de votre entreprise à une société qui n’est pas membre, à l’heure, à la demi-journée ou à la journée, et voulez le réserver et le facturer en une fois.
+Vous louez un niveau, un bureau, une table ou une place de votre entreprise à une société qui n’est pas membre, pour un nombre d’heures, de demi-journées, de jours, de semaines, de mois ou d’années, ou pour un temps libre, et voulez le réserver et le facturer en une fois.
 
 **Étapes**
 
 1. Activez **Location d’espaces** (avec **Clients facturés**) sur la page des fonctions.
-2. Ouvrez [Tarifs de location](app:/money/space-rental), sous **Ventes et encaissements** ou depuis sa carte de la page **Données de base**, touchez le bureau ou le niveau et fixez son tarif à l’heure, à la demi-journée ou à la journée.
-3. Sur le plan, touchez le bureau ou le niveau, puis **Louer**. Choisissez le moment, le client de facturation, et touchez **Louer**.
+2. Ouvrez [Tarifs de location](app:/money/space-rental), sous **Ventes et encaissements** ou depuis sa carte de la page **Données de base**, et touchez l’espace. **Ajouter un tarif** pour chaque ligne de sa grille : une **Unité**, la tranche qu’elle couvre (**De**, **À** ; un **À** vide est sans fin), **À l’unité** ou **Au total**, et son **Prix**. Par exemple : jour 1–4 à 120 € l’unité, jour à partir de 5 à 100 € l’unité, semaine à partir de 1 à 450 € l’unité.
+3. Sur le plan, touchez l’espace, puis **Louer**. Choisissez le début, le client de facturation et la **Durée** : **Comme choisi**, ou un nombre d’une unité. La tâche montre la fin de la location et le montant facturé selon quelle ligne. Touchez **Louer**.
 
 **Bon à savoir**
 
-- La location est une réservation du lieu pour le client : personne d’autre ne le réserve à ce moment, et un cours qui s’y tient refuse ce créneau.
-- Le client est facturé du total le plus bas des tarifs du lieu pour la durée choisie, sur son compte ; annuler la réservation reprend le montant.
-- Un lieu sans tarif pour cette durée ne peut pas être loué.
+- Une table, un bureau ou une place sans tarif propre n’est pas facturé aux tarifs de son parent, sauf si vous activez **Utiliser les tarifs de …** sur sa grille.
+- Une durée est facturée dans son unité, par la ligne dont la tranche contient le nombre ; une location comme choisie est facturée au total le plus bas des lignes de l’espace.
+- Les tranches d’une même unité ne se chevauchent pas ; la grille le signale avant l’enregistrement.
+- La location est une réservation de l’espace pour le client : personne d’autre ne le réserve à ce moment (un niveau loué bloque tout ce qu’il contient), et un cours qui s’y tient refuse ce créneau.
+- Le client est facturé sur son compte ; annuler la réservation reprend le montant. Un espace sans tarif pour cette durée ne peut pas être loué.
 
 ### Configurer une place
 

@@ -1816,7 +1816,7 @@ window.SETUP_L10N={
    ],
    "spaceRental": [
     "Renting out spaces",
-    "Rent an office or a level of your business to a billing customer by the hour, half day or day. The booking holds the place, and its price, from the place’s rental prices, is charged to the customer."
+    "Rent a level, an office, a table or a seat of your business to a billing customer, for a length in hours, half days, days, weeks, months or years, or for any time. The booking holds the place, and its price, from the place’s rate card, is charged to the customer."
    ],
    "salesOrders": [
     "Sales orders",
@@ -1824,7 +1824,7 @@ window.SETUP_L10N={
    ],
    "useCatalogue": [
     "Passes and memberships catalogue",
-    "See every membership, pass and single use the business sells on one page, the coworking's and the studio's alike: what one use is, how many uses, how long they stay valid and the price. Each entry opens the page that edits it, and a member's page shows what they hold."
+    "See every membership, pass and single use the business sells on one page, the coworking's and the studio's alike: what one use is, how many uses, how long they stay valid and the price. Each entry opens the page that edits it, and a member's page shows what they hold. With it on, a place booking beyond the month's share uses the member's passes, those expiring soonest first, and a cancellation gives the uses back."
    ]
   },
   "process": {
@@ -4063,7 +4063,7 @@ window.SETUP_L10N={
    ],
    "spaceRental": [
     "Location d’espaces",
-    "Louez un bureau ou un niveau de votre entreprise à un client facturé, à l’heure, à la demi-journée ou à la journée. La réservation tient le lieu, et son prix, selon les tarifs de location du lieu, est facturé au client."
+    "Louez un niveau, un bureau, une table ou une place de votre entreprise à un client facturé, pour une durée en heures, demi-journées, jours, semaines, mois ou années, ou pour un temps libre. La réservation bloque l’espace, et son prix, tiré de la grille tarifaire de l’espace, est facturé au client."
    ],
    "salesOrders": [
     "Commandes clients",
@@ -4071,7 +4071,7 @@ window.SETUP_L10N={
    ],
    "useCatalogue": [
     "Catalogue des abonnements et carnets",
-    "Voyez sur une seule page tous les abonnements, carnets et usages uniques que vend l'entreprise, ceux du coworking comme ceux du studio : ce qu'est un usage, combien d'usages, leur durée de validité et le prix. Chaque entrée ouvre la page qui la modifie, et la fiche d'un membre montre ce qu'il détient."
+    "Voyez sur une seule page tous les abonnements, carnets et usages uniques que vend l'entreprise, ceux du coworking comme ceux du studio : ce qu'est un usage, combien d'usages, leur durée de validité et le prix. Chaque entrée ouvre la page qui la modifie, et la fiche d'un membre montre ce qu'il détient. Activé, une réservation au-delà de la part du mois utilise les carnets du membre, ceux qui expirent le plus tôt d'abord, et une annulation rend les usages."
    ]
   },
   "process": {
@@ -6310,7 +6310,7 @@ window.SETUP_L10N={
    ],
    "spaceRental": [
     "Vermietung von Räumen",
-    "Vermieten Sie ein Büro oder eine Etage Ihres Unternehmens stundenweise, halbtags oder tageweise an einen Rechnungskunden. Die Buchung hält den Raum, und ihr Preis nach den Mietpreisen des Raums wird dem Kunden berechnet."
+    "Vermieten Sie eine Etage, ein Büro, einen Tisch oder einen Platz Ihres Unternehmens an einen Rechnungskunden, für eine Dauer in Stunden, Halbtagen, Tagen, Wochen, Monaten oder Jahren oder für eine freie Zeit. Die Buchung hält den Platz, und sein Preis aus der Preisliste des Platzes wird dem Kunden berechnet."
    ],
    "salesOrders": [
     "Kundenaufträge",
@@ -6318,7 +6318,7 @@ window.SETUP_L10N={
    ],
    "useCatalogue": [
     "Katalog der Mitgliedschaften und Karten",
-    "Sehen Sie alle Mitgliedschaften, Mehrfachkarten und Einzelnutzungen des Unternehmens auf einer Seite, die des Coworkings wie die des Studios: was eine Nutzung ist, wie viele Nutzungen, wie lange sie gelten und der Preis. Jeder Eintrag öffnet die Seite, auf der er bearbeitet wird, und die Seite eines Mitglieds zeigt, was es besitzt."
+    "Sehen Sie alle Mitgliedschaften, Mehrfachkarten und Einzelnutzungen des Unternehmens auf einer Seite, die des Coworkings wie die des Studios: was eine Nutzung ist, wie viele Nutzungen, wie lange sie gelten und der Preis. Jeder Eintrag öffnet die Seite, auf der er bearbeitet wird, und die Seite eines Mitglieds zeigt, was es besitzt. Eingeschaltet nutzt eine Buchung über den Monatsanteil hinaus die Karten des Mitglieds, die zuerst ablaufenden zuerst, und eine Stornierung gibt die Nutzungen zurück."
    ]
   },
   "process": {
@@ -8557,7 +8557,7 @@ window.SETUP_L10N={
    ],
    "spaceRental": [
     "Alquiler de espacios",
-    "Alquile una oficina o una planta de su empresa a un cliente de facturación por horas, medias jornadas o días. La reserva ocupa el espacio y su precio, según las tarifas de alquiler del espacio, se cobra al cliente."
+    "Alquila una planta, una oficina, una mesa o un puesto de su empresa a un cliente facturado, por una duración en horas, medias jornadas, días, semanas, meses o años, o por un tiempo libre. La reserva ocupa el espacio y su precio, según la tarifa del espacio, se cobra al cliente."
    ],
    "salesOrders": [
     "Pedidos de clientes",
@@ -8565,7 +8565,7 @@ window.SETUP_L10N={
    ],
    "useCatalogue": [
     "Catálogo de abonos y bonos",
-    "Vea en una sola página todos los abonos, bonos y usos únicos que vende la empresa, los del coworking y los del estudio: qué es un uso, cuántos usos, cuánto tiempo son válidos y el precio. Cada entrada abre la página que la edita, y la ficha de un miembro muestra lo que tiene."
+    "Vea en una sola página todos los abonos, bonos y usos únicos que vende la empresa, los del coworking y los del estudio: qué es un uso, cuántos usos, cuánto tiempo son válidos y el precio. Cada entrada abre la página que la edita, y la ficha de un miembro muestra lo que tiene. Activado, una reserva más allá de la parte del mes usa los bonos del miembro, primero los que caducan antes, y una anulación devuelve los usos."
    ]
   },
   "process": {
@@ -10804,7 +10804,7 @@ window.SETUP_L10N={
    ],
    "spaceRental": [
     "Affitto di spazi",
-    "Affitti un ufficio o un piano della sua attività a un cliente di fatturazione a ore, mezze giornate o giornate. La prenotazione occupa lo spazio e il suo prezzo, secondo le tariffe d’affitto dello spazio, è addebitato al cliente."
+    "Noleggia un piano, un ufficio, un tavolo o un posto della sua attività a un cliente fatturato, per una durata in ore, mezze giornate, giorni, settimane, mesi o anni, o per un tempo libero. La prenotazione occupa lo spazio e il suo prezzo, dal listino dello spazio, è addebitato al cliente."
    ],
    "salesOrders": [
     "Ordini clienti",
@@ -10812,7 +10812,7 @@ window.SETUP_L10N={
    ],
    "useCatalogue": [
     "Catalogo di abbonamenti e carnet",
-    "Veda in una sola pagina tutti gli abbonamenti, i carnet e gli usi singoli che l'azienda vende, quelli del coworking come quelli dello studio: che cos'è un uso, quanti usi, quanto restano validi e il prezzo. Ogni voce apre la pagina che la modifica, e la scheda di un membro mostra ciò che possiede."
+    "Veda in una sola pagina tutti gli abbonamenti, i carnet e gli usi singoli che l'azienda vende, quelli del coworking come quelli dello studio: che cos'è un uso, quanti usi, quanto restano validi e il prezzo. Ogni voce apre la pagina che la modifica, e la scheda di un membro mostra ciò che possiede. Attivato, una prenotazione oltre la quota del mese usa i carnet del membro, prima quelli che scadono prima, e un annullamento restituisce gli usi."
    ]
   },
   "process": {

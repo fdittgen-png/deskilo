@@ -3041,6 +3041,7 @@ Everything a customer buys to use the business is listed on one page: the member
 
 - A share membership is priced by the fee band its share falls in, so changing a band changes its price here.
 - A day package is valid to the end of the month it was bought; a carnet for its months, or without end.
+- With the catalogue on, a place booking beyond the month's share spends the member's passes counted in half days, those that expire soonest first; cancelling or moving the booking gives the half days back.
 - The page is for reading and finding: an entry is still changed on the page that keeps it.
 
 <!-- anchor: user.money.expense.categories -->
@@ -4145,23 +4146,25 @@ You want a room or a desk to carry its own name, and to be bookable in one piece
 **See also:** [Book a whole floor](#let-members-book-a-whole-floor) · [Seat properties](#set-up-a-seat)
 
 <!-- anchor: user.space.rental -->
-### Renting out an office or a level
+### Renting out a place
 
 **Audience:** Owner · Billing administrator
 
-You rent an office or a whole level of your business to a company that is not a member, by the hour, half day or day, and want it booked and charged in one step.
+You rent a level, an office, a table or a seat of your business to a company that is not a member, for a number of hours, half days, days, weeks, months or years, or for any time, and want it booked and charged in one step.
 
 **Steps**
 
 1. Switch on **Renting out spaces** (with **Billing customers**) on the features page.
-2. Open [Rental prices](https://fdittgen-png.github.io/deskilo/#/money/space-rental), under **Sales & collections** or from its card on the **Master data** page, tap the office or level, and set its price per hour, per half day or per day.
-3. On the plan, tap the office or level, then **Rent out**. Pick the time, the billing customer, and tap **Rent out**.
+2. Open [Rental prices](https://fdittgen-png.github.io/deskilo/#/money/space-rental), under **Sales & collections** or from its card on the **Master data** page, and tap the place. **Add a price** for each line of its rate card: a **Unit**, the band of counts it covers (**From**, **To**; an empty **To** has no end), whether it is **Per unit** or **In all**, and its **Price**. For example: day 1–4 at €120 each, day from 5 at €100 each, week from 1 at €450 each.
+3. On the plan, tap the place, then **Rent out**. Pick the start, the billing customer and the **Length**: **As picked**, or a number of one unit. The task shows where the rental ends and what it is charged by which line. Tap **Rent out**.
 
 **Good to know**
 
-- The rental is a booking of the place for the customer: nobody else books it then, and a class held in it refuses the time.
-- The customer is charged the lowest total of the place's prices for the time chosen, on their account; cancelling the booking takes the charge back.
-- A place without a price for that length cannot be rented out.
+- A table, an office or a seat without prices of its own is not priced by its parent unless you switch on **Use the prices of …** on its rate card.
+- A length is charged in its unit, by the line whose band holds the count; a rental as picked is charged the lowest total of the place's lines.
+- The bands of one unit must not overlap; the rate card says so before it is saved.
+- The rental is a booking of the place for the customer: nobody else books it then (a rented level holds everything in it), and a class held in it refuses the time.
+- The customer is charged on their account; cancelling the booking takes the charge back. A place without a price for that length cannot be rented out.
 
 <!-- anchor: user.space.editor.seat -->
 ### Set up a seat

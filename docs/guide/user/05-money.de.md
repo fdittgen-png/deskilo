@@ -627,6 +627,7 @@ Alles, was ein Kunde kauft, um das Unternehmen zu nutzen, steht auf einer Seite:
 
 - Eine Mitgliedschaft nach Anteil wird nach der Preisstufe berechnet, in die ihr Anteil fällt: Ändert sich eine Stufe, ändert sich hier ihr Preis.
 - Ein Tagespaket gilt bis zum Ende des Monats, in dem es gekauft wurde; eine Karte für ihre Monate oder ohne Ablauf.
+- Mit eingeschaltetem Katalog nutzt eine Platzbuchung über den Monatsanteil hinaus die in Halbtagen gezählten Karten des Mitglieds, die zuerst ablaufenden zuerst; eine stornierte oder verschobene Buchung gibt die Halbtage zurück.
 - Die Seite dient zum Lesen und Finden: Ein Eintrag wird weiterhin auf der Seite geändert, die ihn führt.
 
 <!-- anchor: user.money.expense.categories -->

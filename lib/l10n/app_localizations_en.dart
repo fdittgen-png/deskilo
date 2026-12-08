@@ -14662,7 +14662,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get featureSpaceRentalDesc =>
-      'Rent an office or a level of your business to a billing customer by the hour, half day or day. The booking holds the place, and its price, from the place’s rental prices, is charged to the customer.';
+      'Rent a level, an office, a table or a seat of your business to a billing customer, for a length in hours, half days, days, weeks, months or years, or for any time. The booking holds the place, and its price, from the place’s rate card, is charged to the customer.';
 
   @override
   String get featureSpaceRentalTitle => 'Renting out spaces';
@@ -14921,7 +14921,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get featureUseCatalogueDesc =>
-      'See every membership, pass and single use the business sells on one page, the coworking\'s and the studio\'s alike: what one use is, how many uses, how long they stay valid and the price. Each entry opens the page that edits it, and a member\'s page shows what they hold.';
+      'See every membership, pass and single use the business sells on one page, the coworking\'s and the studio\'s alike: what one use is, how many uses, how long they stay valid and the price. Each entry opens the page that edits it, and a member\'s page shows what they hold. With it on, a place booking beyond the month\'s share uses the member\'s passes, those expiring soonest first, and a cancellation gives the uses back.';
 
   @override
   String get featureUseCatalogueTitle => 'Passes and memberships catalogue';
@@ -40592,12 +40592,42 @@ class AppLocalizationsEn extends AppLocalizations {
   String get spaceRatingClear => 'No rating';
 
   @override
+  String get spaceRentalAddLine => 'Add a price';
+
+  @override
+  String get spaceRentalBadBand =>
+      'A band starts at 1 or more and ends at or after its start.';
+
+  @override
   String get spaceRentalBadPlace =>
-      'Pick one office or level of this business, and an end after the start.';
+      'Pick one place of this business, and an end after the start.';
+
+  @override
+  String get spaceRentalBadPrice => 'Each price must be above zero.';
+
+  @override
+  String spaceRentalBandFrom(String from) {
+    return 'from $from';
+  }
+
+  @override
+  String spaceRentalBandRange(String from, String to) {
+    return '$from–$to';
+  }
 
   @override
   String get spaceRentalBandsOverlap =>
       'Two price bands of this place overlap for the same unit. Make each band start after the previous one ends.';
+
+  @override
+  String spaceRentalCharged(String amount, String line) {
+    return 'Charged $amount: $line';
+  }
+
+  @override
+  String spaceRentalChargedOf(String amount, String line) {
+    return 'Charged $amount: $line, by the prices of the place it belongs to';
+  }
 
   @override
   String get spaceRentalCustomerGone =>
@@ -40609,6 +40639,16 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String spaceRentalEnds(String when) {
+    return 'Ends $when';
+  }
+
+  @override
+  String spaceRentalFallback(String parent) {
+    return 'Use the prices of $parent while this place has none of its own';
+  }
+
+  @override
   String get spaceRentalFeesNone =>
       'No rental price yet: set at least one to rent this place out.';
 
@@ -40617,6 +40657,43 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get spaceRentalFeesTitle => 'Rental prices';
+
+  @override
+  String get spaceRentalLength => 'Length';
+
+  @override
+  String get spaceRentalLengthAsPicked => 'As picked';
+
+  @override
+  String get spaceRentalLengthCount => 'How many';
+
+  @override
+  String spaceRentalLineEach(String unit, String band, String price) {
+    return '$unit $band: $price each';
+  }
+
+  @override
+  String get spaceRentalLineFrom => 'From';
+
+  @override
+  String get spaceRentalLineMode => 'Charged';
+
+  @override
+  String get spaceRentalLineTo => 'To';
+
+  @override
+  String get spaceRentalLineToHint => 'Empty: no end';
+
+  @override
+  String spaceRentalLineWhole(String unit, String band, String price) {
+    return '$unit $band: $price in all';
+  }
+
+  @override
+  String get spaceRentalModeEach => 'Per unit';
+
+  @override
+  String get spaceRentalModeWhole => 'In all';
 
   @override
   String get spaceRentalNoFee =>
@@ -40639,6 +40716,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Charged at the lowest total of these prices for the time chosen.';
 
   @override
+  String get spaceRentalRateCardHint =>
+      'Each line prices a count of its unit, from its first to its last (empty: no end). A rental for a length is charged by that unit; one as picked, by the lowest total.';
+
+  @override
+  String get spaceRentalRemoveLine => 'Remove this price';
+
+  @override
   String get spaceRentalRentOut => 'Rent out';
 
   @override
@@ -40648,6 +40732,29 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String spaceRentalTaskTitle(String place) {
     return 'Rent out $place';
+  }
+
+  @override
+  String get spaceRentalUnitFlat => 'booking';
+
+  @override
+  String get spaceRentalUnitHalfDay => 'half day';
+
+  @override
+  String get spaceRentalUnitMonth => 'month';
+
+  @override
+  String get spaceRentalUnitSession => 'session';
+
+  @override
+  String get spaceRentalUnitWeek => 'week';
+
+  @override
+  String get spaceRentalUnitYear => 'year';
+
+  @override
+  String spaceRentalUsesParent(String parent) {
+    return 'Takes the prices of $parent';
   }
 
   @override

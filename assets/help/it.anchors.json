@@ -196,7 +196,7 @@
   "user.space.editor.level-booking": "Permettere ai membri di prenotare un intero piano",
   "user.space.editor.rooms": "Disegnare stanze, scrivanie e posti",
   "user.space.editor.office": "Dare un nome a un ufficio o a una scrivania e fissarne il prezzo",
-  "user.space.rental": "Affittare un ufficio o un piano",
+  "user.space.rental": "Affittare uno spazio",
   "user.space.editor.seat": "Configurare un posto",
   "user.workspace.code": "L'ID dello spazio di lavoro",
   "user.workspace.code.admin": "Invitare un amministratore",

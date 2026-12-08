@@ -2907,6 +2907,7 @@ Todo lo que un cliente compra para usar la empresa aparece en una sola página: 
 
 - Un abono por cuota se tarifa según el tramo en que cae su cuota: cambiar un tramo cambia aquí su precio.
 - Un paquete de días es válido hasta el final del mes en que se compró; un bono durante sus meses, o sin caducidad.
+- Con el catálogo activado, una reserva de puesto más allá de la parte del mes usa los bonos del miembro contados en medias jornadas, primero los que caducan antes; anular o mover la reserva devuelve las medias jornadas.
 - La página sirve para leer y encontrar: una entrada se sigue cambiando en la página que la gestiona.
 
 ### Categorías de gastos
@@ -3940,23 +3941,25 @@ Usted quiere que una sala o una mesa tenga su propio nombre y que se pueda reser
 
 **Véase también:** [Reservar una planta entera](help:user.space.editor.level-booking) · [Propiedades del asiento](help:user.space.editor.seat)
 
-### Alquilar una oficina o una planta
+### Alquilar un espacio
 
 **Público:** Propietario · Administrador/a de facturación
 
-Alquila una oficina o una planta entera de su empresa a una sociedad que no es miembro, por horas, medias jornadas o días, y quiere reservarla y cobrarla en un solo paso.
+Alquila una planta, una oficina, una mesa o un puesto de su empresa a una sociedad que no es miembro, por un número de horas, medias jornadas, días, semanas, meses o años, o por un tiempo libre, y quiere reservarlo y cobrarlo en un solo paso.
 
 **Pasos**
 
 1. Active **Alquiler de espacios** (con **Clientes facturados**) en la página de funciones.
-2. Abra [Tarifas de alquiler](app:/money/space-rental), en **Ventas y cobros** o desde su tarjeta en la página **Datos maestros**, toque la oficina o la planta y fije su precio por hora, media jornada o día.
-3. En el plano, toque la oficina o la planta y luego **Alquilar**. Elija el horario y el cliente de facturación, y toque **Alquilar**.
+2. Abra [Tarifas de alquiler](app:/money/space-rental), en **Ventas y cobros** o desde su tarjeta en la página **Datos maestros**, y toque el espacio. **Añadir un precio** para cada línea de su tarifa: una **Unidad**, el tramo que cubre (**Desde**, **Hasta**; un **Hasta** vacío no tiene fin), **Por unidad** o **En total**, y su **Precio**. Por ejemplo: día 1–4 a 120 € cada uno, día desde 5 a 100 € cada uno, semana desde 1 a 450 € cada una.
+3. En el plano, toque el espacio y luego **Alquilar**. Elija el inicio, el cliente de facturación y la **Duración**: **Como se eligió**, o un número de una unidad. La tarea muestra dónde termina el alquiler y lo que se cobra según qué línea. Toque **Alquilar**.
 
 **Conviene saber**
 
-- El alquiler es una reserva del espacio para el cliente: nadie más lo reserva entonces, y una clase que se da en él rechaza ese horario.
-- Al cliente se le cobra en su cuenta el total más bajo de las tarifas del espacio para el tiempo elegido; cancelar la reserva retira el cargo.
-- Un espacio sin tarifa para esa duración no se puede alquilar.
+- Una mesa, una oficina o un puesto sin precios propios no se cobra según los de su espacio superior, salvo que active **Usar los precios de …** en su tarifa.
+- Una duración se cobra en su unidad, por la línea cuyo tramo contiene el número; un alquiler como se eligió, al total más bajo de las líneas del espacio.
+- Los tramos de una misma unidad no se solapan; la tarifa lo dice antes de guardar.
+- El alquiler es una reserva del espacio para el cliente: nadie más lo reserva entonces (una planta alquilada ocupa todo lo que contiene), y una clase que se da en él rechaza ese horario.
+- Se cobra en la cuenta del cliente; cancelar la reserva retira el cargo. Un espacio sin tarifa para esa duración no se puede alquilar.
 
 ### Configurar un asiento
 

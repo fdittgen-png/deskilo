@@ -1,6 +1,6 @@
 {
   "featureUseCatalogueTitle": "Katalog der Mitgliedschaften und Karten",
-  "featureUseCatalogueDesc": "Sehen Sie alle Mitgliedschaften, Mehrfachkarten und Einzelnutzungen des Unternehmens auf einer Seite, die des Coworkings wie die des Studios: was eine Nutzung ist, wie viele Nutzungen, wie lange sie gelten und der Preis. Jeder Eintrag öffnet die Seite, auf der er bearbeitet wird, und die Seite eines Mitglieds zeigt, was es besitzt.",
+  "featureUseCatalogueDesc": "Sehen Sie alle Mitgliedschaften, Mehrfachkarten und Einzelnutzungen des Unternehmens auf einer Seite, die des Coworkings wie die des Studios: was eine Nutzung ist, wie viele Nutzungen, wie lange sie gelten und der Preis. Jeder Eintrag öffnet die Seite, auf der er bearbeitet wird, und die Seite eines Mitglieds zeigt, was es besitzt. Eingeschaltet nutzt eine Buchung über den Monatsanteil hinaus die Karten des Mitglieds, die zuerst ablaufenden zuerst, und eine Stornierung gibt die Nutzungen zurück.",
   "useCatalogueTitle": "Katalog der Mitgliedschaften und Karten",
   "useCatalogueSubtitle": "Alles, was ein Kunde kauft, um das Unternehmen zu nutzen. Jeder Eintrag öffnet die Seite, auf der er bearbeitet wird.",
   "useCatalogueEmpty": "Noch wird nichts verkauft.",

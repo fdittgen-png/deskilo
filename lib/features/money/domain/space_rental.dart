@@ -1,63 +1,145 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #4690 step 5 -- renting out a space: an office or a level of the business is rented to a billing customer as a
-// booking of that place for the customer, priced by the place's own rental fees (per hour, half day or day; the server
-// charges the cheapest total for the time) and charged to the customer's ledger.
-import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
+// #4690, #4720 -- renting out a space: a level, an office, a table or a seat of the business is rented to a billing
+// customer as a booking of that place for the customer. The place's rate card prices it: lines of a unit (hour, half
+// day, day, week, month, year, or one flat price) for a band of counts. A place without lines takes its parent's only
+// when the owner says so. The server quotes and charges (price_rule_quote); these are the shapes it answers with.
+import 'price_units.dart';
 
-import 'room_rental.dart' show RoomFeeUnit;
+export 'price_units.dart' show PriceUnit;
 
-export 'room_rental.dart' show RoomFeeUnit;
+/// The four kinds of place a rental applies to.
+enum RentalPlaceKind {
+  level,
+  office,
+  desk,
+  seat;
 
-/// One rental price of one place: an office or a level.
-class SpaceRentalFee {
-  const SpaceRentalFee({this.officeId, this.levelId, required this.unit, required this.feeCents});
+  /// The kind as the server names it.
+  String get wire => name;
 
-  factory SpaceRentalFee.fromJson(Object? raw) {
-    final r = JsonReader.of(raw, context: 'space rental fee');
-    return SpaceRentalFee(
-      officeId: r.stringOrNull('office_id'),
-      levelId: r.stringOrNull('level_id'),
-      unit: RoomFeeUnit.of(r.string('unit')),
-      feeCents: r.integer('fee_cents'),
-    );
-  }
-
-  final String? officeId;
-  final String? levelId;
-  final RoomFeeUnit unit;
-  final int feeCents;
-
-  /// Whether this price is [placeId]'s, an office's or a level's.
-  bool of(String placeId) => officeId == placeId || levelId == placeId;
+  /// Whether a place of this kind may take its parent's prices (a level has no parent).
+  bool get hasParent => this != level;
 }
 
-/// A rental booked: its booking and the price charged to the customer.
-typedef SpaceRented = ({String reservationId, int amountCents});
+/// One place of the business: its kind and its id.
+typedef RentalPlace = ({RentalPlaceKind kind, String id});
 
-/// One rental asked for: once per [requestId], one office or one level for [customerId] from [startsAt] to [endsAt].
+/// How a line charges a count that falls in its band: per unit, or one price for the whole.
+enum PriceLineMode {
+  perUnit('per_unit'),
+  flat('flat');
+
+  const PriceLineMode(this.wire);
+
+  final String wire;
+
+  static PriceLineMode of(String? wire) => wire == flat.wire ? flat : perUnit;
+}
+
+/// The top of an open-ended band, for comparing bands.
+const _open = 1 << 30;
+
+/// One line of a place's rate card: a [unit], a band of counts [fromUnits]..[toUnits] (open-ended when null), and the
+/// price charged to a count in it.
+class PriceRuleLine {
+  const PriceRuleLine({
+    this.id,
+    required this.place,
+    required this.unit,
+    this.fromUnits = 1,
+    this.toUnits,
+    this.mode = PriceLineMode.perUnit,
+    required this.priceMinor,
+  });
+
+  /// The server's id; null for a line not saved yet.
+  final String? id;
+  final RentalPlace place;
+  final PriceUnit unit;
+  final int fromUnits;
+  final int? toUnits;
+  final PriceLineMode mode;
+  final int priceMinor;
+
+  /// Whether this line's band and [other]'s share a count of the same unit.
+  bool overlaps(PriceRuleLine other) =>
+      unit == other.unit && fromUnits <= (other.toUnits ?? _open) && other.fromUnits <= (toUnits ?? _open);
+}
+
+/// Why a rate card cannot be saved as it stands: the server refuses the same (DKK42 for bands that overlap).
+enum RateCardProblem { band, price, overlap }
+
+/// The first problem of [lines], or null: a band that starts below 1 or ends before it starts, a price that is not above
+/// 0, two bands of one unit that overlap.
+RateCardProblem? rateCardProblem(List<PriceRuleLine> lines) {
+  for (final l in lines) {
+    if (l.fromUnits < 1 || (l.toUnits != null && l.toUnits! < l.fromUnits)) return RateCardProblem.band;
+    if (l.priceMinor <= 0) return RateCardProblem.price;
+  }
+  for (var i = 0; i < lines.length; i++) {
+    for (var j = i + 1; j < lines.length; j++) {
+      if (lines[i].overlaps(lines[j])) return RateCardProblem.overlap;
+    }
+  }
+  return null;
+}
+
+/// What a rental of a place for a time costs, and by which line (of the place itself or, by its fallback, a parent's).
+class RentalQuote {
+  const RentalQuote({
+    required this.lineId,
+    required this.owner,
+    required this.unit,
+    required this.mode,
+    required this.units,
+    required this.unitPriceMinor,
+    required this.amountMinor,
+  });
+
+  final String lineId;
+
+  /// The place whose line applied: the rented place, or a parent it takes its prices from.
+  final RentalPlace owner;
+  final PriceUnit unit;
+  final PriceLineMode mode;
+  final int units;
+  final int unitPriceMinor;
+  final int amountMinor;
+}
+
+/// A rental booked: its booking, its end, and the price charged to the customer.
+typedef SpaceRented = ({String reservationId, DateTime endsAt, int amountCents});
+
+/// One rental asked for, once per [requestId]: [place] for [customerId] from [startsAt], either for a length of
+/// [units] [unit]s or until [endsAt].
 typedef SpaceRentalAsk = ({
   String requestId,
   String customerId,
-  String? officeId,
-  String? levelId,
+  RentalPlace place,
   DateTime startsAt,
-  DateTime endsAt,
+  DateTime? endsAt,
+  PriceUnit? unit,
+  int? units,
 });
 
-/// Where rental prices are read and set, and places rented out.
+/// Where rate cards are read and set, quotes asked for, and places rented out.
 abstract interface class SpaceRentalRepository {
-  /// Every rental price of [workspaceId]'s offices and levels.
-  Future<List<SpaceRentalFee>> fees(String workspaceId);
+  /// Every rate-card line of [workspaceId]'s places.
+  Future<List<PriceRuleLine>> lines(String workspaceId);
 
-  /// Replaces the prices of one office or one level.
-  Future<void> setFees(
-    String workspaceId, {
-    String? officeId,
-    String? levelId,
-    required List<({RoomFeeUnit unit, int feeCents})> fees,
-  });
+  /// The ids of the places that take their parent's prices while they have none of their own.
+  Future<Set<String>> fallbacks(String workspaceId);
 
-  /// Rents one office or level as [ask] says.
+  /// Replaces the lines of one place.
+  Future<void> setLines(String workspaceId, RentalPlace place, List<PriceRuleLine> lines);
+
+  /// Lets [place] take its parent's prices, or stops it.
+  Future<void> setFallback(String workspaceId, RentalPlace place, {required bool on});
+
+  /// The price of [place] from [from] to [to], in [unit] when a length was chosen in it; null when no line holds it.
+  Future<RentalQuote?> quote(String workspaceId, RentalPlace place, DateTime from, DateTime to, {PriceUnit? unit});
+
+  /// Rents a place as [ask] says.
   Future<SpaceRented> rent(String workspaceId, SpaceRentalAsk ask);
 }

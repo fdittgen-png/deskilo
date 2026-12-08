@@ -2907,6 +2907,7 @@ Alles, was ein Kunde kauft, um das Unternehmen zu nutzen, steht auf einer Seite:
 
 - Eine Mitgliedschaft nach Anteil wird nach der Preisstufe berechnet, in die ihr Anteil fällt: Ändert sich eine Stufe, ändert sich hier ihr Preis.
 - Ein Tagespaket gilt bis zum Ende des Monats, in dem es gekauft wurde; eine Karte für ihre Monate oder ohne Ablauf.
+- Mit eingeschaltetem Katalog nutzt eine Platzbuchung über den Monatsanteil hinaus die in Halbtagen gezählten Karten des Mitglieds, die zuerst ablaufenden zuerst; eine stornierte oder verschobene Buchung gibt die Halbtage zurück.
 - Die Seite dient zum Lesen und Finden: Ein Eintrag wird weiterhin auf der Seite geändert, die ihn führt.
 
 ### Ausgabenkategorien
@@ -3940,23 +3941,25 @@ Sie möchten, dass ein Raum oder ein Tisch einen eigenen Namen trägt und als Ga
 
 **Siehe auch:** [Eine ganze Etage buchbar machen](help:user.space.editor.level-booking) · [Eigenschaften eines Platzes](help:user.space.editor.seat)
 
-### Ein Büro oder eine Etage vermieten
+### Einen Platz vermieten
 
 **Zielgruppe:** Inhaber · Abrechnungsadministrator:in
 
-Sie vermieten ein Büro oder eine ganze Etage Ihres Unternehmens stundenweise, halbtags oder tageweise an eine Firma, die kein Mitglied ist, und möchten sie in einem Schritt buchen und berechnen.
+Sie vermieten eine Etage, ein Büro, einen Tisch oder einen Platz Ihres Unternehmens an eine Firma, die kein Mitglied ist, für eine Anzahl Stunden, Halbtage, Tage, Wochen, Monate oder Jahre oder für eine freie Zeit, und möchten sie in einem Schritt buchen und berechnen.
 
 **Schritte**
 
 1. Schalten Sie **Vermietung von Räumen** (mit **Rechnungskunden**) auf der Funktionsseite ein.
-2. Öffnen Sie [Mietpreise](app:/money/space-rental) unter **Verkauf & Zahlungseingang** oder über die Karte auf der Seite **Stammdaten**, tippen Sie auf das Büro oder die Etage und legen Sie den Preis pro Stunde, Halbtag oder Tag fest.
-3. Tippen Sie im Plan auf das Büro oder die Etage, dann auf **Vermieten**. Wählen Sie die Zeit und den Rechnungskunden und tippen Sie auf **Vermieten**.
+2. Öffnen Sie [Mietpreise](app:/money/space-rental) unter **Verkauf & Zahlungseingang** oder über die Karte auf der Seite **Stammdaten** und tippen Sie auf den Platz. **Preis hinzufügen** für jede Zeile seiner Preisliste: eine **Einheit**, die Stufe, die sie abdeckt (**Von**, **Bis**; ein leeres **Bis** hat kein Ende), **Pro Einheit** oder **Insgesamt**, und ihr **Preis**. Zum Beispiel: Tag 1–4 je 120 €, Tag ab 5 je 100 €, Woche ab 1 je 450 €.
+3. Tippen Sie im Plan auf den Platz, dann auf **Vermieten**. Wählen Sie den Beginn, den Rechnungskunden und die **Dauer**: **Wie gewählt** oder eine Anzahl einer Einheit. Die Aufgabe zeigt, wann die Vermietung endet und was nach welcher Zeile berechnet wird. Tippen Sie auf **Vermieten**.
 
 **Gut zu wissen**
 
-- Die Vermietung ist eine Buchung des Raums für den Kunden: Niemand sonst bucht ihn dann, und ein Kurs darin lehnt die Zeit ab.
-- Dem Kunden wird die niedrigste Summe der Preise des Raums für die gewählte Zeit auf sein Konto berechnet; wird die Buchung storniert, wird der Betrag zurückgenommen.
-- Ein Raum ohne Preis für diese Dauer kann nicht vermietet werden.
+- Ein Tisch, ein Büro oder ein Platz ohne eigene Preise wird nicht nach den Preisen des übergeordneten Platzes berechnet, außer Sie schalten **Die Preise von … verwenden** in seiner Preisliste ein.
+- Eine Dauer wird in ihrer Einheit berechnet, nach der Zeile, deren Stufe die Anzahl enthält; eine Vermietung wie gewählt zum niedrigsten Gesamtpreis der Zeilen des Platzes.
+- Die Stufen einer Einheit dürfen sich nicht überschneiden; die Preisliste sagt es vor dem Speichern.
+- Die Vermietung ist eine Buchung des Platzes für den Kunden: Niemand sonst bucht ihn dann (eine vermietete Etage hält alles darin), und ein Kurs darin lehnt die Zeit ab.
+- Der Betrag wird dem Kunden auf sein Konto berechnet; wird die Buchung storniert, wird er zurückgenommen. Ein Platz ohne Preis für diese Dauer kann nicht vermietet werden.
 
 ### Einen Platz einrichten
 
