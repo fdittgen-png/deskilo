@@ -5,6 +5,7 @@
 // a higher level or an undeclared process brings, the presets nest and meet
 // their needs, and no answer the owner can give yields a vector that
 // cannot be applied.
+import 'package:deskilo/features/workspace/domain/setup_level_rules.dart';
 import 'package:deskilo/features/workspace/domain/setup_levels.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_process.dart';
@@ -45,7 +46,7 @@ void main() {
             for (final MapEntry(key: other, value: minimum)
                 in lower.needs.entries)
               for (final l in setupLevels[other]!.take(
-                setupLevelRank(other, minimum) + 1,
+                const SetupLevelRules(setupLevels).rank(other, minimum) + 1,
               ))
                 ...l.features,
         };
@@ -77,7 +78,7 @@ void main() {
     for (final process in SetupProcess.values) {
       final ranks = [
         for (final p in SetupPreset.values)
-          setupLevelRank(process, setupPresets[p]![process]!),
+          const SetupLevelRules(setupLevels).rank(process, setupPresets[p]![process]!),
       ];
       expect(
         ranks,
@@ -111,7 +112,7 @@ void main() {
       };
       expect(setupVectorGaps(vector), isEmpty, reason: '$bits');
       expect(
-        vector.entries.every((e) => setupLevelRank(e.key, e.value) >= 0),
+        vector.entries.every((e) => const SetupLevelRules(setupLevels).rank(e.key, e.value) >= 0),
         isTrue,
       );
     }
