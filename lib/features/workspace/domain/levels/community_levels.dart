@@ -35,6 +35,7 @@ const List<SetupLevel> communityLevels = [
     'organised',
     features: {
       WorkspaceFeature.coOwner,
+      WorkspaceFeature.meCalendar, // #4735 the person's own calendar, across their businesses
       WorkspaceFeature.customRoles,
       WorkspaceFeature.customFields,
       WorkspaceFeature.managedProfiles,

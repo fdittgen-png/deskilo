@@ -13,6 +13,7 @@
 // screen that holds the same thing. The flag is WATCHED here: the router is
 // rebuilt when it flips, which is the one way a route table changes.
 import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/auth/providers/auth_providers.dart';
@@ -20,6 +21,8 @@ import '../../features/directory/domain/conversation_link.dart';
 import '../../features/directory/presentation/account_messenger_screen.dart';
 import '../../features/directory/presentation/connections_screen.dart';
 import '../../features/directory/presentation/directory_screen.dart';
+import '../../features/me/presentation/me_calendar_entry.dart';
+import '../../features/me/presentation/me_calendar_screen.dart';
 import '../../features/me/presentation/me_data_tab.dart';
 import '../../features/me/presentation/me_home_tab.dart';
 import '../../features/me/presentation/me_messages_tab.dart';
@@ -28,12 +31,15 @@ import '../../features/me/presentation/me_shell.dart';
 import '../../features/me/presentation/personal_branch_storage.dart';
 import '../../features/me/presentation/personal_spaces_view.dart';
 import '../../features/me/presentation/public_person_screen.dart';
+import '../../features/me/providers/me_calendar_providers.dart';
 import '../../features/me/providers/personal_return_providers.dart';
 import '../../features/me/providers/personal_shell_providers.dart';
 import '../../features/money/presentation/screens/my_finances_screen.dart';
 import '../../features/profile/presentation/screens/profiles_screen.dart';
 import '../../features/reservations/presentation/widgets/my_reservations_body.dart';
+import '../../features/workspace/providers/workspace_providers.dart';
 import '../route_env.dart';
+import '../shell/space_entry.dart';
 import 'me_adapters.dart';
 
 /// Routes of the me feature.
@@ -42,12 +48,27 @@ List<RouteBase> meRoutes(RouteEnv env) => [
         _personalShell(env)
       else
         ..._legacyMe(),
+      // #4735 — the person's own calendar, under either shell; offered by the installation.
+      GoRoute(
+        path: MeCalendarEntry.path,
+        redirect: (context, state) => env.ref.read(meCalendarEnabledProvider) ? null : '/me',
+        builder: (context, state) => const MeCalendarScreen(openBusiness: _openMeBusiness),
+      ),
       GoRoute(
         path: '/p/:id',
         builder: (context, state) =>
             PublicPersonScreen(userId: state.pathParameters['id'] ?? ''),
       ), // #2211
     ];
+
+/// A business of the person's calendar they are a member of, entered as from its card.
+Future<void> _openMeBusiness(BuildContext context, WidgetRef ref, String businessId) async {
+  final spaces = await ref.read(myWorkspacesProvider.future);
+  if (!context.mounted) return;
+  for (final space in spaces) {
+    if (space.id == businessId) return enterSpace(context, ref, space);
+  }
+}
 
 String _query(GoRouterState state, String key) =>
     state.uri.queryParameters[key] ?? '';

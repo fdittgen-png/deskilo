@@ -54,6 +54,7 @@ signed-out on  /mcp/confirm/:id -> /auth
 signed-out on  /me -> /auth
 signed-out on  /me/account -> /auth
 signed-out on  /me/account/connections -> /auth
+signed-out on  /me/calendar -> /auth
 signed-out on  /me/data -> /auth
 signed-out on  /me/discover -> /auth
 signed-out on  /me/formats -> /auth
@@ -267,6 +268,7 @@ signed-out off /mcp/confirm/:id -> /auth
 signed-out off /me -> /auth
 signed-out off /me/account -> /auth
 signed-out off /me/account/connections -> /auth
+signed-out off /me/calendar -> /auth
 signed-out off /me/data -> /auth
 signed-out off /me/discover -> /auth
 signed-out off /me/formats -> /auth
@@ -480,6 +482,7 @@ no-space on  /mcp/confirm/:id -> (open)
 no-space on  /me -> (open)
 no-space on  /me/account -> /me
 no-space on  /me/account/connections -> /connections
+no-space on  /me/calendar -> /me
 no-space on  /me/data -> /account-activity
 no-space on  /me/discover -> /me
 no-space on  /me/formats -> (open)
@@ -693,6 +696,7 @@ no-space off /mcp/confirm/:id -> (open)
 no-space off /me -> (open)
 no-space off /me/account -> /me
 no-space off /me/account/connections -> /connections
+no-space off /me/calendar -> /me
 no-space off /me/data -> /account-activity
 no-space off /me/discover -> /me
 no-space off /me/formats -> (open)
@@ -906,6 +910,7 @@ member on  /mcp/confirm/:id -> (open)
 member on  /me -> (open)
 member on  /me/account -> /me
 member on  /me/account/connections -> /connections
+member on  /me/calendar -> /me
 member on  /me/data -> /account-activity
 member on  /me/discover -> /me
 member on  /me/formats -> (open)
@@ -1119,6 +1124,7 @@ member off /mcp/confirm/:id -> (open)
 member off /me -> (open)
 member off /me/account -> /me
 member off /me/account/connections -> /connections
+member off /me/calendar -> /me
 member off /me/data -> /account-activity
 member off /me/discover -> /me
 member off /me/formats -> (open)
@@ -1332,6 +1338,7 @@ admin on  /mcp/confirm/:id -> (open)
 admin on  /me -> (open)
 admin on  /me/account -> /me
 admin on  /me/account/connections -> /connections
+admin on  /me/calendar -> /me
 admin on  /me/data -> /account-activity
 admin on  /me/discover -> /me
 admin on  /me/formats -> (open)
@@ -1546,6 +1553,7 @@ admin off /mcp/confirm/:id -> (open)
 admin off /me -> (open)
 admin off /me/account -> /me
 admin off /me/account/connections -> /connections
+admin off /me/calendar -> /me
 admin off /me/data -> /account-activity
 admin off /me/discover -> /me
 admin off /me/formats -> (open)
@@ -1759,6 +1767,7 @@ owner on  /mcp/confirm/:id -> (open)
 owner on  /me -> (open)
 owner on  /me/account -> /me
 owner on  /me/account/connections -> /connections
+owner on  /me/calendar -> /me
 owner on  /me/data -> /account-activity
 owner on  /me/discover -> /me
 owner on  /me/formats -> (open)
@@ -1973,6 +1982,7 @@ owner off /mcp/confirm/:id -> (open)
 owner off /me -> (open)
 owner off /me/account -> /me
 owner off /me/account/connections -> /connections
+owner off /me/calendar -> /me
 owner off /me/data -> /account-activity
 owner off /me/discover -> /me
 owner off /me/formats -> (open)

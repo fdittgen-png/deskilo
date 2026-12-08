@@ -16,6 +16,7 @@ import '../../profile/presentation/widgets/settings_section_header.dart';
 import 'blocked_people_card.dart';
 import 'business_sees_card.dart';
 import 'linked_visibility_card.dart';
+import 'me_calendar_entry.dart';
 import 'task_wizard_entry.dart';
 import 'visibility_card.dart';
 
@@ -81,6 +82,7 @@ class _MeAccountTabState extends ConsumerState<MeAccountTab> {
             l10n.tabMoney, '/account-activity'),
       ]),
       _Section(3, l10n.uxAdvancedSection, const [
+        MeCalendarEntry(entryKey: 'me-calendar', chevron: true),
         TaskWizardEntry(entryKey: 'me-task-wizard', chevron: true),
       ]),
       _Section(4, l10n.meGroupWorkspaces, [

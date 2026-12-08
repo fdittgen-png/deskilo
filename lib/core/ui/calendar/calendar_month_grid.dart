@@ -2,14 +2,14 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter/material.dart';
 
-import '../../../../core/calendar/calendar_item.dart';
-import '../../../../core/i18n/format_controller.dart';
-import '../../../../core/i18n/week_start.dart';
-import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/theme/app_radius.dart';
-import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/ui/weekday_header.dart';
-import 'calendar_item_row.dart';
+import '../../calendar/calendar_item.dart';
+import '../../i18n/format_controller.dart';
+import '../../i18n/week_start.dart';
+import '../../l10n/context_l10n.dart';
+import '../../theme/app_radius.dart';
+import '../../theme/app_spacing.dart';
+import '../weekday_header.dart';
+import 'calendar_group_style.dart';
 
 /// #818 — the month as a SELECTOR with a glance: one compact cell per
 /// day, up to three markers under the number (one per group that has

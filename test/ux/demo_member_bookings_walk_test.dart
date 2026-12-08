@@ -6,8 +6,8 @@
 // (the phone's hub names her as whose calendar it is; the desk's member
 // filter holds her).
 import 'package:deskilo/app/desk_calendar/desk_filter_row.dart';
+import 'package:deskilo/core/ui/calendar/calendar_kind_chips.dart';
 import 'package:deskilo/core/ui/kit/kit_metrics.dart';
-import 'package:deskilo/features/calendar/presentation/widgets/calendar_kind_chips.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

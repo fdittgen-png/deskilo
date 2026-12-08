@@ -1,0 +1,69 @@
+{
+  "featureMeCalendarTitle": "Il suo calendario",
+  "@featureMeCalendarTitle": {
+    "description": "#4735 the feature's name"
+  },
+  "featureMeCalendarDesc": "Tutte le date di tutte le attività a cui è collegato, in un calendario tutto suo: le sue prenotazioni e lezioni, le sue richieste e le relative decisioni, e le fatture e i solleciti che un'attività le ha inviato.",
+  "@featureMeCalendarDesc": {
+    "description": "#4735 what the feature does"
+  },
+  "meCalendarTitle": "Calendario",
+  "@meCalendarTitle": {
+    "description": "#4735 the Me calendar's page and menu entry"
+  },
+  "meCalendarAllBusinesses": "Tutte le attività",
+  "@meCalendarAllBusinesses": {
+    "description": "#4735 the business filter, nothing chosen"
+  },
+  "meCalendarBusinessFilter": "Attività",
+  "@meCalendarBusinessFilter": {
+    "description": "#4735 the business filter's label"
+  },
+  "meCalendarEmpty": "Niente in questi giorni.",
+  "@meCalendarEmpty": {
+    "description": "#4735 a period with no item"
+  },
+  "meCalendarKindClass": "Lezione",
+  "@meCalendarKindClass": {
+    "description": "#4735 an item's kind: a class the person attends"
+  },
+  "meCalendarKindTeaching": "Lezione che tiene",
+  "@meCalendarKindTeaching": {
+    "description": "#4735 an item's kind"
+  },
+  "meCalendarKindRequest": "Richiesta in attesa",
+  "@meCalendarKindRequest": {
+    "description": "#4735 an item's kind"
+  },
+  "meCalendarKindDecision": "Decisione",
+  "@meCalendarKindDecision": {
+    "description": "#4735 an item's kind"
+  },
+  "meCalendarKindInvoice": "Fattura ricevuta",
+  "@meCalendarKindInvoice": {
+    "description": "#4735 an item's kind"
+  },
+  "meCalendarKindInvoiceDue": "Fattura in scadenza",
+  "@meCalendarKindInvoiceDue": {
+    "description": "#4735 an item's kind"
+  },
+  "meCalendarKindReminder": "Sollecito ricevuto",
+  "@meCalendarKindReminder": {
+    "description": "#4735 an item's kind"
+  },
+  "meCalendarInvoiceLine": "{number} · {amount}",
+  "@meCalendarInvoiceLine": {
+    "description": "#4735 an invoice item: its number, and its amount arriving formatted in its currency",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "meCalendarMore": "altri {count}",
+  "meCalendarOpenBusiness": "Apri {business}",
+  "meCalendarOpenReceived": "Apri come ricevuto"
+}

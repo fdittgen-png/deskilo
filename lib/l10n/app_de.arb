@@ -8410,6 +8410,14 @@
   "@featureMcpAccessTitle": {
     "description": "#1607 MCP access: featureMcpAccessTitle"
   },
+  "featureMeCalendarDesc": "Alle Termine aller Unternehmen, mit denen Sie verbunden sind, in einem eigenen Kalender: Ihre Buchungen und Kurse, Ihre Anträge und deren Entscheidungen sowie die Rechnungen und Mahnungen, die ein Unternehmen Ihnen geschickt hat.",
+  "@featureMeCalendarDesc": {
+    "description": "#4735 what the feature does"
+  },
+  "featureMeCalendarTitle": "Ihr Kalender",
+  "@featureMeCalendarTitle": {
+    "description": "#4735 the feature's name"
+  },
   "featureMeetingRoomsDesc": "Ein Raum im Plan mit eigener Kapazität, gebucht in einem eigenen Zeitfenster (standardmäßig eine Stunde) neben dem Zeitfenster der Plätze. Aus: keine Räume.",
   "@featureMeetingRoomsDesc": {
     "description": "#2631 meeting rooms: featureMeetingRoomsDesc"
@@ -14473,6 +14481,65 @@
   "meBusinessSeesTitle": "Was ein Betrieb sieht, dem Sie beitreten",
   "@meBusinessSeesTitle": {
     "description": "#3594 Me › Privacy: the card that says what a business a person joins can see"
+  },
+  "meCalendarAllBusinesses": "Alle Unternehmen",
+  "@meCalendarAllBusinesses": {
+    "description": "#4735 the business filter, nothing chosen"
+  },
+  "meCalendarBusinessFilter": "Unternehmen",
+  "@meCalendarBusinessFilter": {
+    "description": "#4735 the business filter's label"
+  },
+  "meCalendarEmpty": "An diesen Tagen ist nichts.",
+  "@meCalendarEmpty": {
+    "description": "#4735 a period with no item"
+  },
+  "meCalendarInvoiceLine": "{number} · {amount}",
+  "@meCalendarInvoiceLine": {
+    "description": "#4735 an invoice item: its number, and its amount arriving formatted in its currency",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "meCalendarKindClass": "Kurs",
+  "@meCalendarKindClass": {
+    "description": "#4735 an item's kind: a class the person attends"
+  },
+  "meCalendarKindDecision": "Entscheidung",
+  "@meCalendarKindDecision": {
+    "description": "#4735 an item's kind"
+  },
+  "meCalendarKindInvoice": "Rechnung erhalten",
+  "@meCalendarKindInvoice": {
+    "description": "#4735 an item's kind"
+  },
+  "meCalendarKindInvoiceDue": "Rechnung fällig",
+  "@meCalendarKindInvoiceDue": {
+    "description": "#4735 an item's kind"
+  },
+  "meCalendarKindReminder": "Mahnung erhalten",
+  "@meCalendarKindReminder": {
+    "description": "#4735 an item's kind"
+  },
+  "meCalendarKindRequest": "Wartender Antrag",
+  "@meCalendarKindRequest": {
+    "description": "#4735 an item's kind"
+  },
+  "meCalendarKindTeaching": "Kurs, den Sie geben",
+  "@meCalendarKindTeaching": {
+    "description": "#4735 an item's kind"
+  },
+  "meCalendarMore": "{count} weitere",
+  "meCalendarOpenBusiness": "{business} öffnen",
+  "meCalendarOpenReceived": "Wie erhalten öffnen",
+  "meCalendarTitle": "Kalender",
+  "@meCalendarTitle": {
+    "description": "#4735 the Me calendar's page and menu entry"
   },
   "meContextPersonal": "Persönlich",
   "meCreateSpace": "Betrieb gründen",
