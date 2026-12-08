@@ -620,7 +620,7 @@ Todo lo que un cliente compra para usar la empresa aparece en una sola página: 
 
 1. Active **Catálogo de abonos y bonos** en **Ajustes** y luego **Funciones**.
 2. Abra **Ajustes**, luego **Datos maestros** y luego **Catálogo de abonos y bonos**. **Abonos**, **Bonos** y **Usos únicos** listan lo que se ofrece; **Ya no se ofrecen** lista el resto.
-3. Toque una entrada para abrir la página donde se edita: las cuotas y los tramos de tarifa, los bonos y los paquetes de días en la página de facturación, los pases de invitado, o los bonos y abonos del estudio.
+3. Toque un bono o abono del estudio para cambiarlo aquí; **Añadir un producto** crea uno, el botón de archivo deja de ofrecerlo y **Volver a ofrecer** lo recupera. Las cuotas y los tramos de tarifa, los bonos, los paquetes de días y los pases de invitado siguen abriendo la página donde se editan.
 4. En la ficha de un miembro, **Lo que tiene** muestra su abono en vigor y los usos que le quedan en cada unidad.
 
 **Conviene saber**

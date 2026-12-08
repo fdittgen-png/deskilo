@@ -763,6 +763,7 @@ Lleva lo que su negocio vende para pagar sus sesiones: un bono de varias sesione
 **Conviene saber**
 
 - La tarjeta aparece cuando la función **Bonos de sesiones** está activa y puede gestionar los servicios.
+- Con el **Catálogo de abonos y bonos** activado, esta página es el catálogo limitado a lo que se cuenta en sesiones, y los bonos y abonos del estudio se cambian allí.
 - Un cambio vale para la próxima venta. Lo que una persona ya tiene conserva las condiciones con que se vendió.
 - Dos productos activos nunca se venden como el mismo artículo de caja.
 - Si alguien cambió el producto desde que lo abrió, su cambio se rechaza y la lista se vuelve a leer.

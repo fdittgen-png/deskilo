@@ -28560,6 +28560,8 @@
   "useCatalogueOpen": "Modifier là où elle est tenue",
   "useCataloguePasses": "Carnets",
   "useCatalogueQuota": "{quota, plural, one{{quota} par {period, select, week{semaine} month{mois} other{période}}} other{{quota} par {period, select, week{semaine} month{mois} other{période}}}}",
+  "useCatalogueRestore": "Proposer de nouveau",
+  "useCatalogueRetire": "Ne plus proposer",
   "useCatalogueRetired": "Plus proposés",
   "useCatalogueShare": "{share} des demi-journées ouvertes du mois",
   "useCatalogueSingles": "Usages uniques",

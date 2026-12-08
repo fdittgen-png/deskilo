@@ -3034,7 +3034,7 @@ Todo lo que un cliente compra para usar la empresa aparece en una sola página: 
 
 1. Active **Catálogo de abonos y bonos** en **Ajustes** y luego **Funciones**.
 2. Abra **Ajustes**, luego **Datos maestros** y luego **Catálogo de abonos y bonos**. **Abonos**, **Bonos** y **Usos únicos** listan lo que se ofrece; **Ya no se ofrecen** lista el resto.
-3. Toque una entrada para abrir la página donde se edita: las cuotas y los tramos de tarifa, los bonos y los paquetes de días en la página de facturación, los pases de invitado, o los bonos y abonos del estudio.
+3. Toque un bono o abono del estudio para cambiarlo aquí; **Añadir un producto** crea uno, el botón de archivo deja de ofrecerlo y **Volver a ofrecer** lo recupera. Las cuotas y los tramos de tarifa, los bonos, los paquetes de días y los pases de invitado siguen abriendo la página donde se editan.
 4. En la ficha de un miembro, **Lo que tiene** muestra su abono en vigor y los usos que le quedan en cada unidad.
 
 **Conviene saber**
@@ -4792,6 +4792,7 @@ Lleva lo que su negocio vende para pagar sus sesiones: un bono de varias sesione
 **Conviene saber**
 
 - La tarjeta aparece cuando la función **Bonos de sesiones** está activa y puede gestionar los servicios.
+- Con el **Catálogo de abonos y bonos** activado, esta página es el catálogo limitado a lo que se cuenta en sesiones, y los bonos y abonos del estudio se cambian allí.
 - Un cambio vale para la próxima venta. Lo que una persona ya tiene conserva las condiciones con que se vendió.
 - Dos productos activos nunca se venden como el mismo artículo de caja.
 - Si alguien cambió el producto desde que lo abrió, su cambio se rechaza y la lista se vuelve a leer.

@@ -28560,6 +28560,8 @@
   "useCatalogueOpen": "Editar donde se gestiona",
   "useCataloguePasses": "Bonos",
   "useCatalogueQuota": "{quota, plural, one{{quota} por {period, select, week{semana} month{mes} other{periodo}}} other{{quota} por {period, select, week{semana} month{mes} other{periodo}}}}",
+  "useCatalogueRestore": "Volver a ofrecer",
+  "useCatalogueRetire": "Dejar de ofrecer",
   "useCatalogueRetired": "Ya no se ofrecen",
   "useCatalogueShare": "{share} de las medias jornadas abiertas del mes",
   "useCatalogueSingles": "Usos únicos",

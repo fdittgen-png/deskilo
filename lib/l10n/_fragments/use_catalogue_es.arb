@@ -29,5 +29,7 @@
   "priceUnitWeeks": "{count, plural, one{{count} semana} other{{count} semanas}}",
   "priceUnitMonths": "{count, plural, one{{count} mes} other{{count} meses}}",
   "priceUnitYears": "{count, plural, one{{count} año} other{{count} años}}",
-  "priceUnitFlat": "{count, plural, one{{count} tarifa plana} other{{count} tarifas planas}}"
+  "priceUnitFlat": "{count, plural, one{{count} tarifa plana} other{{count} tarifas planas}}",
+  "useCatalogueRetire": "Dejar de ofrecer",
+  "useCatalogueRestore": "Volver a ofrecer"
 }

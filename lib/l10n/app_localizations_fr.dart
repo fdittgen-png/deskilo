@@ -49528,6 +49528,12 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get useCatalogueRestore => 'Proposer de nouveau';
+
+  @override
+  String get useCatalogueRetire => 'Ne plus proposer';
+
+  @override
   String get useCatalogueRetired => 'Plus proposés';
 
   @override

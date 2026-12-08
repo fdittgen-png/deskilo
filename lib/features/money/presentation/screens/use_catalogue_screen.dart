@@ -3,7 +3,8 @@
 // #4718 -- Master data › Passes and memberships catalogue: everything a customer buys to use the business on one page,
 // the coworking's shares, carnets, day packages and guest passes beside the studio's passes and memberships. Each entry
 // says what one use is, how many uses it holds, how long they stay valid and its price, and opens the page that still
-// edits it (the catalogue becomes the editor when the studio folds in, #4718 P3).
+// edits it. #4718 P3 -- an entry with an editor in place (the studio's passes and memberships) is opened, added, offered
+// again or no longer offered here; filtered to sessions, the page is the studio's products page.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -16,6 +17,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/page_measures.dart';
+import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/page_back_button.dart';
@@ -24,24 +26,55 @@ import '../../../../l10n/app_localizations.dart';
 import '../../providers/bank_statement_providers.dart'
     show currentWorkspaceProvider;
 import '../../providers/use_catalogue_providers.dart';
+import '../catalogue_editor.dart';
 
 class UseCatalogueScreen extends ConsumerWidget {
-  const UseCatalogueScreen({super.key});
+  const UseCatalogueScreen({super.key, this.editor, this.sessionsOnly = false});
+
+  /// The editor opened in place for its entries, when the reader may use it.
+  final CatalogueEditor? editor;
+
+  /// The studio's products page: only what is counted in sessions.
+  final bool sessionsOnly;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final workspaceId = ref.watch(
-      currentWorkspaceProvider.select((w) => w.value?.id),
-    );
+    final workspace = ref.watch(currentWorkspaceProvider).value;
+    final workspaceId = workspace?.id;
+    final inPlace = editor?.mayEdit(ref) ?? false ? editor : null;
+    final title = sessionsOnly ? l10n.sessionProductsTitle : l10n.useCatalogueTitle;
+    Future<void> refresh() async => ref.invalidate(useCatalogueProvider(workspaceId!));
+    Future<void> open(CatalogueEntry? entry) async {
+      await inPlace!.open(context, ref, workspaceId!, workspace!.currencyCode, entry);
+      await refresh();
+    }
+
+    Future<void> setActive(CatalogueEntry entry, {required bool active}) async {
+      final refusal = await inPlace!.setActive(context, ref, workspaceId!, entry, active: active);
+      await refresh();
+      if (refusal != null && context.mounted) AppSnack.error(context, refusal);
+    }
+
     return Scaffold(
       appBar: AppBar(
         leading: PageBackButton.fallback(context),
-        title: PageTitle(l10n.useCatalogueTitle),
+        title: PageTitle(title),
         actions: [
-          HelpDot(l10n.useCatalogueTitle, anchor: HelpAnchor.moneyUseCatalogue),
+          HelpDot(
+            title,
+            anchor: sessionsOnly ? HelpAnchor.sessionProducts : HelpAnchor.moneyUseCatalogue,
+          ),
         ],
       ),
+      floatingActionButton: workspaceId == null || inPlace == null
+          ? null
+          : FloatingActionButton.extended(
+              key: const ValueKey('use-catalogue-add'),
+              onPressed: () => open(null),
+              icon: const Icon(Icons.add),
+              label: Text(inPlace.addLabel(l10n)),
+            ),
       body: workspaceId == null
           ? const SizedBox.shrink()
           : SingleChildScrollView(
@@ -52,13 +85,22 @@ class UseCatalogueScreen extends ConsumerWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      Text(l10n.useCatalogueSubtitle),
+                      Text(sessionsOnly ? l10n.sessionProductsSubtitle : l10n.useCatalogueSubtitle),
                       const FormGap(),
                       AsyncReadBody<List<CatalogueEntry>>.part(
                         value: ref.watch(useCatalogueProvider(workspaceId)),
                         onRetry: () =>
                             ref.invalidate(useCatalogueProvider(workspaceId)),
-                        data: (all) => _Entries(all: all),
+                        data: (all) => _Entries(
+                          all: [
+                            for (final e in all)
+                              if (!sessionsOnly || e.owner == CatalogueOwner.studio) e,
+                          ],
+                          inPlace: inPlace,
+                          onOpen: open,
+                          onSetActive: setActive,
+                          sessionsOnly: sessionsOnly,
+                        ),
                       ),
                     ],
                   ),
@@ -118,9 +160,43 @@ String _terms(AppLocalizations l10n, AppFormat format, CatalogueEntry entry) {
 }
 
 class _Entries extends StatelessWidget {
-  const _Entries({required this.all});
+  const _Entries({
+    required this.all,
+    required this.inPlace,
+    required this.onOpen,
+    required this.onSetActive,
+    required this.sessionsOnly,
+  });
 
   final List<CatalogueEntry> all;
+  final CatalogueEditor? inPlace;
+  final Future<void> Function(CatalogueEntry entry) onOpen;
+  final Future<void> Function(CatalogueEntry entry, {required bool active}) onSetActive;
+  final bool sessionsOnly;
+
+  /// The action that opens [e]: its sheet here, the page that edits it, or nothing (the studio's own page, read only).
+  VoidCallback? _tap(BuildContext context, CatalogueEntry e) {
+    if (inPlace?.edits(e) ?? false) return e.active ? () => onOpen(e) : null;
+    if (sessionsOnly) return null;
+    return () => context.push(_editorOf(e));
+  }
+
+  /// Offering [e] again, or no longer, where its editor is in place.
+  Widget? _offer(AppLocalizations l10n, CatalogueEntry e) {
+    if (!(inPlace?.edits(e) ?? false)) return null;
+    return e.active
+        ? IconButton(
+            key: ValueKey('use-catalogue-retire-${e.id}'),
+            tooltip: l10n.useCatalogueRetire,
+            icon: const Icon(Icons.archive_outlined),
+            onPressed: () => onSetActive(e, active: false),
+          )
+        : TextButton(
+            key: ValueKey('use-catalogue-restore-${e.id}'),
+            onPressed: () => onSetActive(e, active: true),
+            child: Text(l10n.useCatalogueRestore),
+          );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -150,11 +226,15 @@ class _Entries extends StatelessWidget {
               e.priceByBand ? l10n.useCatalogueByBand(price) : price,
             ),
           ),
-          trailing: Tooltip(
-            message: l10n.useCatalogueOpen,
-            child: const Icon(Icons.chevron_right),
-          ),
-          onTap: () => context.push(_editorOf(e)),
+          trailing:
+              _offer(l10n, e) ??
+              (sessionsOnly
+                  ? null
+                  : Tooltip(
+                      message: l10n.useCatalogueOpen,
+                      child: const Icon(Icons.chevron_right),
+                    )),
+          onTap: _tap(context, e),
         ),
       );
     }

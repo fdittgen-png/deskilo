@@ -28560,6 +28560,8 @@
   "useCatalogueOpen": "Dort bearbeiten, wo er geführt wird",
   "useCataloguePasses": "Mehrfachkarten",
   "useCatalogueQuota": "{quota, plural, one{{quota} pro {period, select, week{Woche} month{Monat} other{Zeitraum}}} other{{quota} pro {period, select, week{Woche} month{Monat} other{Zeitraum}}}}",
+  "useCatalogueRestore": "Wieder anbieten",
+  "useCatalogueRetire": "Nicht mehr anbieten",
   "useCatalogueRetired": "Nicht mehr angeboten",
   "useCatalogueShare": "{share} der offenen halben Tage des Monats",
   "useCatalogueSingles": "Einzelnutzungen",

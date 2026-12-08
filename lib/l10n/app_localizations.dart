@@ -78032,6 +78032,18 @@ abstract class AppLocalizations {
   /// **'{quota, plural, one{{quota} per {period, select, week{week} month{month} other{period}}} other{{quota} per {period, select, week{week} month{month} other{period}}}}'**
   String useCatalogueQuota(int quota, String period);
 
+  /// Catalogue page (#4718): offers an entry that was no longer offered again.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer again'**
+  String get useCatalogueRestore;
+
+  /// Catalogue page (#4718): stops offering an entry edited in place; it moves under No longer offered.
+  ///
+  /// In en, this message translates to:
+  /// **'No longer offer'**
+  String get useCatalogueRetire;
+
   /// #4718: section heading: entries no longer offered.
   ///
   /// In en, this message translates to:

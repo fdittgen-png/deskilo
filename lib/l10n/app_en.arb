@@ -63527,6 +63527,14 @@
       }
     }
   },
+  "useCatalogueRestore": "Offer again",
+  "@useCatalogueRestore": {
+    "description": "Catalogue page (#4718): offers an entry that was no longer offered again."
+  },
+  "useCatalogueRetire": "No longer offer",
+  "@useCatalogueRetire": {
+    "description": "Catalogue page (#4718): stops offering an entry edited in place; it moves under No longer offered."
+  },
   "useCatalogueRetired": "No longer offered",
   "@useCatalogueRetired": {
     "description": "#4718: section heading: entries no longer offered."

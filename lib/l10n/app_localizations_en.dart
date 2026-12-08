@@ -48923,6 +48923,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get useCatalogueRestore => 'Offer again';
+
+  @override
+  String get useCatalogueRetire => 'No longer offer';
+
+  @override
   String get useCatalogueRetired => 'No longer offered';
 
   @override

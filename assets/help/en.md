@@ -2900,7 +2900,7 @@ Everything a customer buys to use the business is listed on one page: the member
 
 1. Turn on **Passes and memberships catalogue** under **Settings**, then **Features**.
 2. Open **Settings**, then **Master data**, then **Passes and memberships catalogue**. **Memberships**, **Passes** and **Single uses** list what is offered; **No longer offered** lists the rest.
-3. Tap an entry to open the page where it is edited: the shares and fee bands, the carnets and the day packages on the billing page, the guest passes, or the studio's passes and memberships.
+3. Tap a studio pass or membership to change it here; **Add a product** creates one, the archive button stops offering it and **Offer again** brings it back. The shares and fee bands, the carnets, the day packages and the guest passes still open the page where they are edited.
 4. On a member's page, **What they hold** shows their membership in force and the uses they have left in each unit.
 
 **Good to know**
@@ -4555,6 +4555,7 @@ You keep what your business sells to pay for its sessions: a pass of a number of
 **Good to know**
 
 - The card shows when the **Session passes** feature is on and you may manage the services.
+- With the **Passes and memberships catalogue** on, this page is the catalogue showing only what is counted in sessions, and the studio's passes and memberships are changed there.
 - A change applies to the next sale. What a person already holds keeps the terms it was sold with.
 - Two active products are never sold as the same till item.
 - If someone changed the product since you opened it, your change is refused and the list is read again.
