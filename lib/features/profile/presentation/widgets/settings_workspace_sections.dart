@@ -34,113 +34,19 @@ bool _onPlaces(
     perms.contains(perm) &&
     (also == null || features.contains(also));
 
+/// What the business is and the person may do in it: administer, own, a twin space, master data that opens (#4737).
+typedef SettingsWorkspaceFacts = ({bool canAdminister, bool isOwner, bool hasTwin, bool masterData});
+
 List<Widget> workspaceSettingsTiles(
   BuildContext context,
   WidgetRef ref, {
   required AppLocalizations l10n,
-  required bool canAdminister,
   required Set<WorkspacePermission> perms,
   required Set<WorkspaceFeature> features,
-  required bool isOwner,
-  required bool hasTwin,
+  required SettingsWorkspaceFacts facts,
 }) {
-  final workspace = <Widget>[
-    ?_configureTile(context, l10n, perms, features),
-    if (workspaceReportsAvailable(features, perms, isAdmin: canAdminister))
-      ListTile(key: const ValueKey('settings-reports'),
-        leading: const Icon(Icons.summarize_outlined),
-        title: Text(l10n.uxReportsTitle),
-        onTap: () => context.push(Routes.reports)),
-    if (perms.contains(WorkspacePermission.workspaceSettings))
-      ListTile(key: const ValueKey('settings-workspace-sections-workspace-settings-title'),
-        leading: const Icon(Icons.business_outlined),
-        title: Text(l10n.workspaceSettingsTitle),
-        onTap: () => context.push(Routes.workspaceSettings),
-      ),
-    if (_onPlaces(features, perms, WorkspacePermission.workspaceSettings))
-      ListTile(
-        key: const ValueKey('settings-workspace-sections-availability-title'),
-        leading: const Icon(Icons.event_busy_outlined),
-        title: Text(l10n.availabilityTitle),
-        onTap: () => context.push(Routes.availability),
-      ),
-    if (_moneyMay(perms, features, WorkspacePermission.manageBilling))
-      ListTile(
-        key: const ValueKey('settings-workspace-sections-billing-title'),
-        leading: const Icon(Icons.payments_outlined),
-        title: Text(l10n.billingTitle),
-        onTap: () => context.push(Routes.billing),
-      ),
-    if (perms.contains(WorkspacePermission.manageServices) &&
-        features.contains(WorkspaceFeature.services))
-      ListTile(
-        key: const ValueKey('settings-workspace-sections-services-title'),
-        leading: const Icon(Icons.local_cafe_outlined),
-        title: Text(l10n.servicesTitle),
-        onTap: () => context.push(Routes.services),
-      ),
-    // Accessory catalog (#167): owner AND admins, per the epic #163
-    // decision. The screen still gates its actions on canAdminister, so
-    // the tile asks the same until the screen adopts the matrix.
-    if (_onPlaces(
-      features,
-      perms,
-      WorkspacePermission.manageServices,
-      WorkspaceFeature.accessorySupplements,
-    ))
-      ListTile(
-        key: const ValueKey('settings-workspace-sections-accessories-title'),
-        leading: const Icon(Icons.devices_other_outlined),
-        title: Text(l10n.accessoriesTitle),
-        onTap: () => context.push(Routes.accessories),
-      ),
-    // #2301: invoice operations and Reports have distinct destinations.
-    if (perms.contains(WorkspacePermission.viewFinances) &&
-        features.contains(WorkspaceFeature.invoicing))
-      ListTile(
-        key: const ValueKey('settings-billing-reports'),
-        leading: const Icon(Icons.receipt_long_outlined),
-        title: Text(l10n.featureInvoicing),
-        onTap: () => context.push(Routes.invoices),
-      ),
-    // #925 — one screen for every number series.
-    if (perms.contains(WorkspacePermission.manageBilling) &&
-        features.contains(WorkspaceFeature.numberSequences))
-      ListTile(
-        key: const ValueKey('settings-number-sequences'),
-        leading: const Icon(Icons.format_list_numbered_outlined),
-        title: Text(l10n.numberSequencesTitle),
-        subtitle: Text(
-          l10n.numberSequencesSubtitle,
-        ),
-        trailing: const Icon(Icons.arrow_forward_ios, size: 16),
-        onTap: () => context.push(Routes.settingsNumberSequences),
-      ),
-    // #486 — the manual payment methods members see on an unpaid statement.
-    if (_moneyMay(perms, features, WorkspacePermission.manageIntegrations))
-      ListTile(
-        key: const ValueKey('settings-payment-methods'),
-        leading: const Icon(Icons.account_balance_wallet_outlined),
-        title: Text(l10n.paymentInstructionsTitle),
-        onTap: () => context.push(Routes.paymentMethods),
-      ),
-    if (perms.contains(WorkspacePermission.manageValidation))
-      ListTile(
-        key: const ValueKey('settings-workspace-sections-validation-title'),
-        leading: const Icon(Icons.fact_check_outlined),
-        title: Text(l10n.validationTitle),
-        onTap: () => context.push(Routes.validation),
-      ),
-    // The Features entry is always reachable to whoever configures the
-    // space, so a module switched off can be switched back on (#146).
-    if (perms.contains(WorkspacePermission.manageConfiguration))
-      ListTile(
-        key: const ValueKey('settings-workspace-sections-features-title'),
-        leading: const Icon(Icons.toggle_on_outlined),
-        title: Text(l10n.featuresTitle),
-        onTap: () => context.push(Routes.features),
-      ),
-  ];
+  final (:canAdminister, :isOwner, :hasTwin, :masterData) = facts;
+  final workspace = _workspaceSectionTiles(context, l10n, perms, features, canAdminister: canAdminister, masterData: masterData);
 
   final administration = <Widget>[
     // Admins reach member management too (0044); owner-only controls gate
@@ -259,3 +165,115 @@ Widget? _configureTile(
 
 /// The settings section that opens expanded.
 const _workspaceSection = 'workspace';
+
+/// #1307 S3 -- the tiles of the "This workspace" section: how the space works.
+List<Widget> _workspaceSectionTiles(
+  BuildContext context,
+  AppLocalizations l10n,
+  Set<WorkspacePermission> perms,
+  Set<WorkspaceFeature> features, {
+  required bool canAdminister,
+  required bool masterData,
+}) => <Widget>[
+    ?_configureTile(context, l10n, perms, features),
+    if (workspaceReportsAvailable(features, perms, isAdmin: canAdminister))
+      ListTile(key: const ValueKey('settings-reports'),
+        leading: const Icon(Icons.summarize_outlined),
+        title: Text(l10n.uxReportsTitle),
+        onTap: () => context.push(Routes.reports)),
+    // #4737 -- the business's master data, here as in the menu
+    if (masterData)
+      ListTile(key: const ValueKey('settings-master-data'),
+        leading: const Icon(Icons.dataset_outlined),
+        title: Text(l10n.deploymentKindMasterData),
+        onTap: () => context.push(Routes.settingsMasterData)),
+    if (perms.contains(WorkspacePermission.workspaceSettings))
+      ListTile(key: const ValueKey('settings-workspace-sections-workspace-settings-title'),
+        leading: const Icon(Icons.business_outlined),
+        title: Text(l10n.workspaceSettingsTitle),
+        onTap: () => context.push(Routes.workspaceSettings),
+      ),
+    if (_onPlaces(features, perms, WorkspacePermission.workspaceSettings))
+      ListTile(
+        key: const ValueKey('settings-workspace-sections-availability-title'),
+        leading: const Icon(Icons.event_busy_outlined),
+        title: Text(l10n.availabilityTitle),
+        onTap: () => context.push(Routes.availability),
+      ),
+    if (_moneyMay(perms, features, WorkspacePermission.manageBilling))
+      ListTile(
+        key: const ValueKey('settings-workspace-sections-billing-title'),
+        leading: const Icon(Icons.payments_outlined),
+        title: Text(l10n.billingTitle),
+        onTap: () => context.push(Routes.billing),
+      ),
+    if (perms.contains(WorkspacePermission.manageServices) &&
+        features.contains(WorkspaceFeature.services))
+      ListTile(
+        key: const ValueKey('settings-workspace-sections-services-title'),
+        leading: const Icon(Icons.local_cafe_outlined),
+        title: Text(l10n.servicesTitle),
+        onTap: () => context.push(Routes.services),
+      ),
+    // Accessory catalog (#167): owner AND admins, per the epic #163
+    // decision. The screen still gates its actions on canAdminister, so
+    // the tile asks the same until the screen adopts the matrix.
+    if (_onPlaces(
+      features,
+      perms,
+      WorkspacePermission.manageServices,
+      WorkspaceFeature.accessorySupplements,
+    ))
+      ListTile(
+        key: const ValueKey('settings-workspace-sections-accessories-title'),
+        leading: const Icon(Icons.devices_other_outlined),
+        title: Text(l10n.accessoriesTitle),
+        onTap: () => context.push(Routes.accessories),
+      ),
+    // #2301: invoice operations and Reports have distinct destinations.
+    if (perms.contains(WorkspacePermission.viewFinances) &&
+        features.contains(WorkspaceFeature.invoicing))
+      ListTile(
+        key: const ValueKey('settings-billing-reports'),
+        leading: const Icon(Icons.receipt_long_outlined),
+        title: Text(l10n.featureInvoicing),
+        onTap: () => context.push(Routes.invoices),
+      ),
+    // #925 — one screen for every number series.
+    if (perms.contains(WorkspacePermission.manageBilling) &&
+        features.contains(WorkspaceFeature.numberSequences))
+      ListTile(
+        key: const ValueKey('settings-number-sequences'),
+        leading: const Icon(Icons.format_list_numbered_outlined),
+        title: Text(l10n.numberSequencesTitle),
+        subtitle: Text(
+          l10n.numberSequencesSubtitle,
+        ),
+        trailing: const Icon(Icons.arrow_forward_ios, size: 16),
+        onTap: () => context.push(Routes.settingsNumberSequences),
+      ),
+    // #486 — the manual payment methods members see on an unpaid statement.
+    if (_moneyMay(perms, features, WorkspacePermission.manageIntegrations))
+      ListTile(
+        key: const ValueKey('settings-payment-methods'),
+        leading: const Icon(Icons.account_balance_wallet_outlined),
+        title: Text(l10n.paymentInstructionsTitle),
+        onTap: () => context.push(Routes.paymentMethods),
+      ),
+    if (perms.contains(WorkspacePermission.manageValidation))
+      ListTile(
+        key: const ValueKey('settings-workspace-sections-validation-title'),
+        leading: const Icon(Icons.fact_check_outlined),
+        title: Text(l10n.validationTitle),
+        onTap: () => context.push(Routes.validation),
+      ),
+    // The Features entry is always reachable to whoever configures the
+    // space, so a module switched off can be switched back on (#146).
+    if (perms.contains(WorkspacePermission.manageConfiguration))
+      ListTile(
+        key: const ValueKey('settings-workspace-sections-features-title'),
+        leading: const Icon(Icons.toggle_on_outlined),
+        title: Text(l10n.featuresTitle),
+        onTap: () => context.push(Routes.features),
+      ),
+  ];

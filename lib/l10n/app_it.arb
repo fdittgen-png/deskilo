@@ -11691,6 +11691,18 @@
   "@invoicePagePaidInFull": {
     "description": "#3587 R1-d under the amount of a paid invoice"
   },
+  "invoicePagePartSettled": "{settled} già saldati, {open} ancora dovuti",
+  "@invoicePagePartSettled": {
+    "description": "#4737 under an invoice partly settled: settled and open arrive formatted in the invoice's currency",
+    "placeholders": {
+      "settled": {
+        "type": "String"
+      },
+      "open": {
+        "type": "String"
+      }
+    }
+  },
   "invoicePagePdf": "PDF della fattura",
   "@invoicePagePdf": {
     "description": "#3587 R1-d the document card"

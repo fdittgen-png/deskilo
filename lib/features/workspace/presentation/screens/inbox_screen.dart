@@ -148,7 +148,8 @@ class _TopRow extends ConsumerWidget {
           if (alerts) const _AlertsHeader(),
           TextButton.icon(
             key: const ValueKey('inbox-messenger-door'),
-            onPressed: () => context.go(Routes.meTabMessages),
+            // #4737 -- pushed over the alerts, so going back returns to them
+            onPressed: () => context.push(Routes.meTabMessages),
             icon: unread > 0
                 ? Badge.count(
                     count: unread,
