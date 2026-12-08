@@ -4033,7 +4033,7 @@ routine public.calendar_items(p_workspace_id uuid, p_from timestamp with time zo
 routine public.can_discuss_workspace_application(p_event_id uuid) -> boolean | function | definer | stable | exec:authenticated,service_role | body:72a2d4f87c06
 routine public.can_manage_managed_profile(p_member_id uuid) -> boolean | function | definer | stable | exec:authenticated,service_role | body:bd755e2c3694
 routine public.can_read_member_note(p_workspace uuid, p_from uuid, p_to uuid, p_conversation uuid, p_created_at timestamp with time zone) -> boolean | function | definer | stable | exec:authenticated,service_role | body:de558556d5bf
-routine public.cancel_customer_order_v1(p_workspace_id uuid, p_order_id uuid, p_reason text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:06361e98dae8
+routine public.cancel_customer_order_v1(p_workspace_id uuid, p_order_id uuid, p_reason text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:2aecf8efb137
 routine public.cancel_customer_quote_v1(p_workspace_id uuid, p_quote_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:503a57085d71
 routine public.cancel_expense_schedule(p_schedule_id uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:efe70d30388b
 routine public.cancel_member_term_change(p_change_id uuid) -> integer | function | definer | volatile | exec:authenticated,service_role | body:c429fc10d25a

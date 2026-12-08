@@ -6,7 +6,7 @@
 -- order, and a quote with an order that stands delivers through its order (DKJ02). A coworker delivers nothing. Stock is
 -- read as MAIN holds it. Rolled back.
 begin;
-select plan(25);
+select plan(26);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00046260' || lpad(n::text, 4, '0'))::uuid;
@@ -173,6 +173,10 @@ select is(pg_temp.code(pg_temp.deliver(1, 'order', current_setting('o.c')::uuid,
   'its order counts what the quote delivered: 1 is left');
 select is(pg_temp.code(pg_temp.deliver(1, 'order', current_setting('o.c')::uuid, current_setting('l.c'), '1', 933)), 'ok',
   'and delivers the last one');
+
+select is(pg_temp.code(pg_temp.run_as(1, format($s$select public.cancel_customer_order_v1(%L, %L, 'changed my mind')::text$s$,
+  pg_temp.u(101), current_setting('o.c')))), 'DKQ03',
+  'an order goods were delivered from is not cancelled: its quote would deliver them again');
 
 -- ── an order invoiced while deliveries were off: its invoice took the goods out, nothing is left ──
 update public.workspaces set feature_flags = feature_flags || '{"goodsDelivery": false}' where id = pg_temp.u(101);

@@ -1,8 +1,8 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- risk: additive
 -- apps: additive
--- (a source kind more on goods_deliveries; deliver_goods_v1 patched by anchor; goods_delivered, invoice_sale_movements
---  and customer_order_json restated; an app of the last release never delivers from an order and reads no new key)
+-- (a source kind more on goods_deliveries; deliver_goods_v1 patched by anchor; goods_delivered, invoice_sale_movements,
+--  cancel_customer_order_v1 and customer_order_json restated; an app of the last release never delivers from an order and reads no new key)
 --
 -- #4623 SO4 -- goods are delivered from the order.
 --   * deliver_goods_v1 takes `order` as its source: a confirmed or invoiced order delivers the goods lines of its revision
@@ -13,6 +13,8 @@
 --   * An order's deliveries and its invoice's take turns under the order's lock, and an order whose invoice took its
 --     goods out at issue (deliveries were off then) has nothing left to deliver.
 --   * A void and a credit note bring back what an order's deliveries took, as they do a quote's (invoice_sale_movements).
+--   * An order something was delivered from is not cancelled (DKQ03): its goods left, and its quote would deliver them
+--     again; it is invoiced, and a credit note brings back what is returned.
 --   * The order says whether goods are left to deliver on it: the list filters what is ordered and not delivered.
 
 alter table public.goods_deliveries
@@ -104,6 +106,37 @@ language sql stable security definer set search_path = public as $fn$
                 where g.line_id::text = e ->> 'line_id'), 0)));
 $fn$;
 revoke execute on function public.customer_order_json(public.customer_orders) from public, anon, authenticated;
+
+-- ── an order whose goods left is not cancelled ──────────────────────────────────────────────────────────────────────────
+-- restates 1115: an order something was delivered from is not cancelled (its goods left the stock, and its quote would
+-- deliver them again): it is invoiced, and a credit note brings back what is returned
+create or replace function public.cancel_customer_order_v1(p_workspace_id uuid, p_order_id uuid, p_reason text)
+returns jsonb language plpgsql security definer set search_path = public as $fn$
+declare v_o public.customer_orders;
+begin
+  perform public.customer_order_actor(p_workspace_id);
+  select * into v_o from public.customer_orders
+   where id = p_order_id and workspace_id = p_workspace_id for update;
+  if v_o.id is null then raise exception 'unknown order' using errcode = 'DKQ01'; end if;
+  if v_o.status <> 'confirmed' then
+    raise exception 'only a confirmed order that was not invoiced is cancelled' using errcode = 'DKQ03';
+  end if;
+  if exists (select 1 from public.goods_deliveries d
+              where d.workspace_id = p_workspace_id and d.source_kind = 'order' and d.source_id = v_o.id) then
+    raise exception 'goods were delivered from this order: invoice it' using errcode = 'DKQ03';
+  end if;
+  if char_length(coalesce(btrim(p_reason), '')) > 500 then
+    raise exception 'the reason is too long' using errcode = 'DKQ06', detail = 'reason';
+  end if;
+  delete from public.customer_order_revisions r where r.order_id = v_o.id and r.status = 'draft';
+  update public.customer_orders
+     set status = 'cancelled', cancelled_at = now(), cancel_reason = coalesce(btrim(p_reason), '')
+   where id = v_o.id;
+  return jsonb_build_object('order_id', v_o.id, 'status', 'cancelled');
+end
+$fn$;
+revoke execute on function public.cancel_customer_order_v1(uuid, uuid, text) from public, anon;
+grant execute on function public.cancel_customer_order_v1(uuid, uuid, text) to authenticated;
 
 -- ── deliver_goods_v1 (1068) delivers from an order, by anchor ─────────────────────────────────────────────────────────
 create or replace function pg_temp.anchor_once(p_def text, p_old text, p_new text, p_what text)
