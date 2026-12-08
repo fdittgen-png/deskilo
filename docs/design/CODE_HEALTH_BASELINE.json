@@ -13,8 +13,6 @@
 
       "lib/core/demo/demo_dataset.dart": 501,
 
-      "lib/core/demo/seed/demo_purchase_seed.dart": 502,
-
       "lib/core/instance/mcp_readiness_checks.dart": 554,
 
       "lib/core/mcp/mcp_operations.dart": 607,
