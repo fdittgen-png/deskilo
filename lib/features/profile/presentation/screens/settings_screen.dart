@@ -155,10 +155,13 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     final colorScheme = Theme.of(context).colorScheme;
     final labels = l10n;
     final workspaceTiles = workspaceSettingsTiles(context, ref, l10n: l10n,
-      canAdminister: canAdminister, perms: perms, features: features,
-      isOwner: myMember?.isOwner ?? false,
-      masterData: widget.masterDataOpens?.call(features, perms) ?? false,
-      hasTwin: ref.watch(currentWorkspaceProvider).value?.pairId.isNotEmpty ?? false);
+      perms: perms, features: features,
+      facts: (
+        canAdminister: canAdminister,
+        isOwner: myMember?.isOwner ?? false,
+        hasTwin: ref.watch(currentWorkspaceProvider).value?.pairId.isNotEmpty ?? false,
+        masterData: widget.masterDataOpens?.call(features, perms) ?? false,
+      ));
     final scope = workspaceTiles.isEmpty ? 0 : _scope;
     return DefaultTabController(key: ValueKey(workspaceTiles.isNotEmpty),
       length: workspaceTiles.isEmpty ? 1 : 2, initialIndex: scope, child: Scaffold(
