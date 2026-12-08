@@ -10,10 +10,10 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/workspace_time.dart';
+import '../../../../core/ui/calendar/calendar_view.dart';
 import '../../../../core/ui/empty_state.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../workspace/domain/closure_day.dart';
-import '../calendar_view.dart';
 import 'calendar_item_row.dart';
 
 /// #818 — the hub's feed, grouped by workspace day. With [relative] on,

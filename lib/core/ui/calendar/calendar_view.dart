@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import '../../../core/i18n/week_start.dart';
-import '../../../core/time/workspace_time.dart';
+import '../../i18n/week_start.dart';
+import '../../time/workspace_time.dart';
 
 /// #818 — the three ways to look at the hub's feed. The view decides
 /// the RANGE the feed asks for and how the arrows step; the feed itself

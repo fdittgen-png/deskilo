@@ -4,9 +4,9 @@
 // the approvals' failure takes their place with Retry, the Alerts mark has
 // no number and is named unknown, and the feed's failure offers Retry too.
 import 'package:deskilo/app/shell/shell_destinations.dart';
-import 'package:deskilo/features/calendar/presentation/calendar_view.dart';
+import 'package:deskilo/core/ui/calendar/calendar_view.dart';
+import 'package:deskilo/core/ui/calendar/calendar_view_bar.dart';
 import 'package:deskilo/features/calendar/presentation/screens/calendar_hub_screen.dart';
-import 'package:deskilo/features/calendar/presentation/widgets/calendar_view_bar.dart';
 import 'package:deskilo/features/calendar/providers/calendar_providers.dart';
 import 'package:deskilo/features/events/presentation/widgets/calendar_decisions.dart';
 import 'package:deskilo/features/events/providers/event_providers.dart';

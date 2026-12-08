@@ -1,7 +1,6 @@
 # #4322/#4426 -- dates made off the device clock, per file; a count only falls (see business_date_source_test.dart)
 lib/app/desk_members/member_change_task.dart: 2
 lib/app/desk_members/member_desk_providers.dart: 1
-lib/features/calendar/presentation/calendar_view.dart: 1
 lib/features/calendar/presentation/screens/calendar_screen.dart: 1
 lib/features/members/presentation/widgets/privacy_admin_sheets.dart: 3
 lib/features/money/application/book_period_commands.dart: 1
