@@ -769,6 +769,8 @@ public.till_terminal_leases.mcp_delegated_deny
 public.till_terminals.mcp_delegated_deny
 public.trace_reports.mcp_delegated_deny
 public.trace_reports.personal_native_session
+public.trace_timings.mcp_delegated_deny
+public.trace_timings.personal_native_session
 public.unit_conversions.mcp_delegated_deny
 public.unit_conversions.unit_conversions_select
 public.usage_records.mcp_delegated_deny

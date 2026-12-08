@@ -304,6 +304,30 @@ bool api_report_pending(const char *request_id, const char *receipt_id, int64_t 
     return ok;
 }
 
+static char s_purpose[16];   // #4734: what the owner chose the board for, as the last status named it
+const char *api_purpose(void) { return s_purpose; }
+
+bool api_offer(const char *nonce, char *status, int status_cap, char *why, int cap) {
+    static char req[37], last_nonce[33];
+    // one request per QR value: a lost answer is asked again the same, a new QR is a new request
+    if (strcmp(last_nonce, nonce) || !req[0]) { api_new_id(req); snprintf(last_nonce, sizeof last_nonce, "%s", nonce); }
+    cJSON *b = cJSON_CreateObject();
+    put_str(b, "action", "enrollment.offer");
+    if (!add_proof(b)) { cJSON_Delete(b); say(why, cap, T(S_WHY_CLAIM), -1); return false; }
+    put_str(b, "nonce", nonce);
+    put_str(b, "firmware", esp_app_get_description()->version);
+    put_str(b, "protocol", "v1");
+    put_str(b, "claim_request_id", req);
+    int st = edge(b);
+    cJSON *j = cJSON_Parse(s_resp);
+    const cJSON *ok = j ? cJSON_GetObjectItem(j, "ok") : NULL, *s2 = j ? cJSON_GetObjectItem(j, "status") : NULL;
+    bool answered = st == 200 && cJSON_IsTrue(ok);
+    if (answered) snprintf(status, status_cap, "%s", cJSON_IsString(s2) ? s2->valuestring : "none");
+    else reason_of_answer(why, cap);
+    cJSON_Delete(j);
+    return answered;
+}
+
 bool api_status(char *status, int status_cap, char *why_reason, int reason_cap) {
     cJSON *b = cJSON_CreateObject();
     put_str(b, "action", "enrollment.status");
@@ -317,6 +341,7 @@ bool api_status(char *status, int status_cap, char *why_reason, int reason_cap) 
         // the business and the till the board serves are the server's, never the board's own settings
         copy(g_cfg.workspace, sizeof g_cfg.workspace, cJSON_GetObjectItem(j, "workspace_id"));
         copy(g_cfg.till, sizeof g_cfg.till, cJSON_GetObjectItem(j, "till_id"));
+        copy(s_purpose, sizeof s_purpose, cJSON_GetObjectItem(j, "purpose"));   // #4734
     } else if (st < 0) snprintf(why_reason, reason_cap, "uncertain");
     else reason_of_answer(why_reason, reason_cap);
     cJSON_Delete(j);

@@ -199,6 +199,8 @@ class SupabaseTillBoards implements TillBoardPort {
         'p_device_id': scanned.id,
         'p_board_profile': scanned.profile.key,
         'p_secret_hash': scanned.secretHash,
+        // #4734 -- a board without a touchscreen claims the code made from the QR it shows now
+        'p_offer_nonce': ?scanned.offerNonce,
       }),
       context: 'till_terminal_code_create_v1',
     );

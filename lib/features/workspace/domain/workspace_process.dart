@@ -330,6 +330,8 @@ const workspaceProcesses = <WorkspaceProcess>[
       WorkspaceFeature.instanceWizard,
       // #2869 — the setup guide: how an owner configures the whole space.
       WorkspaceFeature.setupGuide,
+      // #4731 — where each form's time goes, for the installation's operator.
+      WorkspaceFeature.performanceTraces,
     ]),
     WorkspaceSubprocess('experience', [
       // #1247 — what needs a person, ranked. Under operations because

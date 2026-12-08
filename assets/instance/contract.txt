@@ -3459,6 +3459,7 @@ constraint till_terminal_codes.till_terminal_codes_code_hash_check CHECK ((code_
 constraint till_terminal_codes.till_terminal_codes_code_hash_key UNIQUE (code_hash)
 constraint till_terminal_codes.till_terminal_codes_created_by_fkey FOREIGN KEY (created_by) REFERENCES members(id) ON DELETE SET NULL
 constraint till_terminal_codes.till_terminal_codes_fingerprint_check CHECK ((fingerprint ~ '^[0-9A-F]{4}-[0-9A-F]{4}$'::text))
+constraint till_terminal_codes.till_terminal_codes_offer_nonce_hash_check CHECK ((offer_nonce_hash ~ '^[0-9a-f]{64}$'::text))
 constraint till_terminal_codes.till_terminal_codes_pkey PRIMARY KEY (id)
 constraint till_terminal_codes.till_terminal_codes_secret_hash_check CHECK ((secret_hash ~ '^[0-9a-f]{64}$'::text))
 constraint till_terminal_codes.till_terminal_codes_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
@@ -3506,6 +3507,19 @@ constraint trace_reports.trace_reports_failure_type_check CHECK (((char_length(f
 constraint trace_reports.trace_reports_pkey PRIMARY KEY (id)
 constraint trace_reports.trace_reports_platform_check CHECK (((char_length(platform) >= 1) AND (char_length(platform) <= 40)))
 constraint trace_reports.trace_reports_schema_version_check CHECK ((schema_version >= 0))
+constraint trace_timings.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint trace_timings.trace_timings_app_version_check CHECK (((char_length(app_version) >= 1) AND (char_length(app_version) <= 40)))
+constraint trace_timings.trace_timings_device_id_check CHECK ((device_id ~ '^[A-Za-z0-9_-]{8,64}$'::text))
+constraint trace_timings.trace_timings_duration_ms_check CHECK (((duration_ms >= 0) AND (duration_ms <= 3600000)))
+constraint trace_timings.trace_timings_kind_check CHECK ((kind = ANY (ARRAY['screen'::text, 'provider'::text, 'rpc'::text, 'task'::text, 'frame'::text])))
+constraint trace_timings.trace_timings_label_check CHECK ((char_length(label) <= 80))
+constraint trace_timings.trace_timings_launch_id_check CHECK ((launch_id ~ '^[A-Za-z0-9_-]{8,64}$'::text))
+constraint trace_timings.trace_timings_pkey PRIMARY KEY (id)
+constraint trace_timings.trace_timings_platform_check CHECK (((char_length(platform) >= 1) AND (char_length(platform) <= 40)))
+constraint trace_timings.trace_timings_route_check CHECK (((char_length(route) >= 1) AND (char_length(route) <= 120)))
+constraint trace_timings.trace_timings_schema_version_check CHECK ((schema_version >= 0))
+constraint trace_timings.trace_timings_space_id_fkey FOREIGN KEY (space_id) REFERENCES workspaces(id) ON DELETE CASCADE
+constraint trace_timings.trace_timings_started_ms_check CHECK (((started_ms >= 0) AND (started_ms <= 3600000)))
 constraint unit_conversions.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint unit_conversions.system_company_present CHECK ((company_id IS NOT NULL))
 constraint unit_conversions.unit_conversions_check CHECK ((from_unit <> to_unit))
@@ -4462,6 +4476,7 @@ routine public.instance_set_mcp_endpoint(p_url text) -> jsonb | function | defin
 routine public.instance_set_mcp_loopback_clients(p_enabled boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:a9abc223f17d
 routine public.instance_set_mcp_runtime(p_enabled boolean, p_reason text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:00484ee8582c
 routine public.instance_trace_reports_v1(p_limit integer, p_before timestamp with time zone) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:afb607629efa
+routine public.instance_trace_timings_v1(p_from timestamp with time zone, p_to timestamp with time zone, p_route text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:dedc2ec9777b
 routine public.invitation_preview(p_code text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:0fc4c09e55ef
 routine public.invitation_state(p_code text) -> jsonb | function | definer | stable | exec:service_role | body:acc7d077ddfe
 routine public.invoice_credit_goods_return(p_workspace_id uuid, p_actor uuid, p_invoice_id uuid, p_credit_id uuid) -> integer | function | definer | volatile | exec:service_role | body:69724ad4ee66
@@ -5620,7 +5635,7 @@ routine public.setup_current_levels(p_flags jsonb, p_country text) -> jsonb | fu
 routine public.setup_hours_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:4f359045c81a
 routine public.setup_invitation_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:5852379a5e56
 routine public.setup_level_arguments() -> text[] | function | invoker | immutable | exec:service_role | body:7f746fc5ea32
-routine public.setup_level_catalogue() -> jsonb | function | invoker | immutable | exec:service_role | body:7a64dd6322a6
+routine public.setup_level_catalogue() -> jsonb | function | invoker | immutable | exec:service_role | body:a7916b062c10
 routine public.setup_level_rank(p_process text, p_level text) -> integer | function | invoker | immutable | exec:service_role | body:a54edb860b1c
 routine public.setup_levels_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:c01c658a9993
 routine public.setup_member_rights_plan(p_workspace_id uuid, p_args jsonb) -> jsonb | function | definer | stable | exec:service_role | body:fa33dc1d0dfa
@@ -5807,6 +5822,7 @@ routine public.submit_expense_once(p_workspace_id uuid, p_amount_cents integer, 
 routine public.submit_purchase_v1(p_workspace_id uuid, p_purchase_id uuid, p_revision integer, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:6ef3046564a5
 routine public.submit_rights_request(p_workspace_id uuid, p_kind text, p_details text, p_client_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:c27732997f52
 routine public.submit_trace_report_v1(p_device_id text, p_app_version text, p_schema_version integer, p_platform text, p_failure_type text, p_failure_code text, p_stack text) -> text | function | definer | volatile | exec:authenticated,service_role | body:8584c15cec6b
+routine public.submit_trace_timings_v1(p_space_id uuid, p_meta jsonb, p_rows jsonb) -> text | function | definer | volatile | exec:authenticated,service_role | body:cd9d0f542061
 routine public.supplier_backfill(p_workspace_id uuid) -> integer | function | definer | volatile | exec:service_role | body:fea258b2c4f8
 routine public.supplier_balances_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:7ea99246303e
 routine public.supplier_contact_retire_v1(p_workspace_id uuid, p_request_id uuid, p_id uuid, p_retired boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:d7778ab12702
@@ -5885,9 +5901,10 @@ routine public.till_layout_save_v1(p_workspace_id uuid, p_request_id uuid, p_til
 routine public.till_terminal_approve_v1(p_terminal_id uuid, p_fingerprint text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:7c11a3828256
 routine public.till_terminal_cashier_asked(p_terminal_id uuid) -> boolean | function | definer | stable | exec:service_role | body:c1de93ce315c
 routine public.till_terminal_cashier_boards_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:c7c757fa5b36
+routine public.till_terminal_claim_offered_v1(p_device_id uuid, p_secret text, p_offer_nonce text, p_firmware text, p_protocol text, p_claim_request_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:494a6ff75fff
 routine public.till_terminal_claim_v1(p_code text, p_device_id uuid, p_secret_hash text, p_firmware text, p_protocol text, p_claim_request_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:94cdd4c47b69
 routine public.till_terminal_code_cancel_v1(p_code_id uuid) -> boolean | function | definer | volatile | exec:authenticated,service_role | body:f6e5ee285df5
-routine public.till_terminal_code_create_v1(p_workspace_id uuid, p_till_id uuid, p_device_id uuid, p_board_profile text, p_secret_hash text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:384499d9681b
+routine public.till_terminal_code_create_v1(p_workspace_id uuid, p_till_id uuid, p_device_id uuid, p_board_profile text, p_secret_hash text, p_offer_nonce text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:45502a798b3a
 routine public.till_terminal_code_normal(p_code text) -> text | function | invoker | immutable | exec:service_role | body:3313a21d56bb
 routine public.till_terminal_current_lease(p_terminal_id uuid) -> till_terminal_leases | function | definer | stable | exec:service_role | body:5beb62dad1cf
 routine public.till_terminal_fingerprint(p_secret_hash text) -> text | function | invoker | immutable | exec:service_role | body:96803719c623
@@ -5906,12 +5923,13 @@ routine public.till_terminal_proven(p_device_id uuid, p_secret text, OUT termina
 routine public.till_terminal_purpose_set_v1(p_terminal_id uuid, p_purpose text, p_item_id uuid) -> boolean | function | definer | volatile | exec:authenticated,service_role | body:1ca82ed7d201
 routine public.till_terminal_revoke_v1(p_terminal_id uuid) -> boolean | function | definer | volatile | exec:authenticated,service_role | body:7c1401c37ead
 routine public.till_terminal_seat_v1(p_device_id uuid, p_secret text) -> jsonb | function | definer | volatile | exec:service_role | body:614de9501533
-routine public.till_terminal_status_v1(p_device_id uuid, p_secret text) -> jsonb | function | definer | volatile | exec:service_role | body:a7e35177dd77
+routine public.till_terminal_status_v1(p_device_id uuid, p_secret text) -> jsonb | function | definer | volatile | exec:service_role | body:83530fa1d90a
 routine public.till_terminal_tag_v1(p_device_id uuid, p_secret text) -> jsonb | function | definer | volatile | exec:service_role | body:593521ee66a7
 routine public.till_terminals_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:21e755beb71b
 routine public.toggle_message_star(p_kind text, p_message_id uuid) -> boolean | function | definer | volatile | exec:authenticated,service_role | body:88ca42478a05
 routine public.touch_conversation() -> trigger | function | definer | volatile | exec:authenticated,service_role | body:1a8384fd9011
 routine public.touch_last_seen() -> void | function | definer | volatile | exec:authenticated,service_role | body:2d50fbe02f88
+routine public.trace_clean(p_text text, p_max integer) -> text | function | invoker | immutable | exec:service_role | body:c7eb9973ee12
 routine public.transition_service_fulfilment_v1(p_workspace_id uuid, p_fulfilment_id uuid, p_expected_revision integer, p_to text, p_reason text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:e1ef6dfd4ba8
 routine public.unarchive_conversation_on_message() -> trigger | function | definer | volatile | exec:authenticated,service_role | body:1ef58a6f7319
 routine public.unblock_account(p_user uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:913dd34e1777
@@ -6797,6 +6815,7 @@ trigger till_terminal_leases.zz_system_columns_stamp CREATE TRIGGER zz_system_co
 trigger till_terminals.till_terminals_leases_end CREATE TRIGGER till_terminals_leases_end AFTER UPDATE OF status ON public.till_terminals FOR EACH ROW EXECUTE FUNCTION till_terminal_leases_end()
 trigger till_terminals.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.till_terminals FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger trace_reports.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.trace_reports FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger trace_timings.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.trace_timings FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger unit_conversions.unit_conversions_archived CREATE TRIGGER unit_conversions_archived BEFORE INSERT OR UPDATE OF from_unit, to_unit ON public.unit_conversions FOR EACH ROW EXECUTE FUNCTION unit_conversions_archived_guard()
 trigger unit_conversions.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.unit_conversions FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger usage_records.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.usage_records FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()

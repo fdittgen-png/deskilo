@@ -401,7 +401,7 @@ String settingGroupLabel(AppLocalizations l10n, String group) => switch (Setting
 /// The name of each unit a setting is counted in; an unknown unit is shown as the server wrote it.
 final Map<String, String Function(AppLocalizations)> _unitLabels = {
   'seconds': (l) => l.settingUnitSeconds,
-  'milliseconds': (l) => l.settingUnitMilliseconds,
+  'milliseconds': (l) => l.settingUnitMilliseconds, 'ms': (l) => l.settingUnitMs, // #4731 trace.timing_min_ms
   'minutes': (l) => l.settingUnitMinutes,
   'hours': (l) => l.settingUnitHours,
   'days': (l) => l.settingUnitDays,
@@ -420,7 +420,7 @@ final Map<String, String Function(AppLocalizations)> _unitLabels = {
   'pages': (l) => l.settingUnitPages,
   'cards': (l) => l.settingUnitCards,
   'tags': (l) => l.settingUnitTags,
-  'cells': (l) => l.settingUnitCells,
+  'cells': (l) => l.settingUnitCells, 'spans': (l) => l.settingUnitSpans, // #4731 trace.timings_batch_max
   'bytes': (l) => l.settingUnitBytes,
   'url': (l) => l.settingUnitUrl,
   'url template': (l) => l.settingUnitUrlTemplate,
@@ -475,6 +475,9 @@ String _paymentSettingLabel(AppLocalizations l10n, String key) => switch (key) {
       'trace.reports_per_hour' => l10n.settingLabelTraceReportsPerHour,
       'trace.report_max_bytes' => l10n.settingLabelTraceReportMaxBytes,
       'trace.report_retention_days' => l10n.settingLabelTraceReportRetentionDays,
+      'trace.timings_per_hour' => l10n.settingLabelTraceTimingsPerHour, 'trace.timing_min_ms' => l10n.settingLabelTraceTimingMinMs,
+      'trace.timings_retention_days' => l10n.settingLabelTraceTimingsRetentionDays,
+      'trace.timings_batch_max' => l10n.settingLabelTraceTimingsBatchMax,
       _ => key,
     };
 
@@ -489,5 +492,8 @@ String? _paymentSettingHint(AppLocalizations l10n, String key) => switch (key) {
       'trace.reports_per_hour' => l10n.settingHintTraceReportsPerHour,
       'trace.report_max_bytes' => l10n.settingHintTraceReportMaxBytes,
       'trace.report_retention_days' => l10n.settingHintTraceReportRetentionDays,
+      'trace.timings_per_hour' => l10n.settingHintTraceTimingsPerHour, 'trace.timing_min_ms' => l10n.settingHintTraceTimingMinMs,
+      'trace.timings_retention_days' => l10n.settingHintTraceTimingsRetentionDays,
+      'trace.timings_batch_max' => l10n.settingHintTraceTimingsBatchMax,
       _ => null,
     };

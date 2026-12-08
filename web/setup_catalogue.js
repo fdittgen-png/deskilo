@@ -834,6 +834,10 @@ window.SETUP_REGISTRY={
   [
    "useCatalogue",
    false
+  ],
+  [
+   "performanceTraces",
+   false
   ]
  ],
  "requires": {
@@ -2273,7 +2277,8 @@ window.SETUP_PROCESSES=[
      "configurableSettings",
      "workspaceLibrary",
      "instanceWizard",
-     "setupGuide"
+     "setupGuide",
+     "performanceTraces"
     ]
    },
    {
@@ -2750,7 +2755,8 @@ window.SETUP_LEVELS={
       "instanceWizard",
       "memberEnvironments",
       "workspaceLibrary",
-      "configurableSettings"
+      "configurableSettings",
+      "performanceTraces"
      ],
      "needs": {}
     }

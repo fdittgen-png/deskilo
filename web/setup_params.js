@@ -77,6 +77,13 @@ const FED_FACT_BATCH=[['100','optEntries',{n:100}],['250','optEntries',{n:250}],
 const APP_SUPPORT_WINDOW=[['7','optDays',{n:7}],['14','optDays',{n:14}],['30','optDaysDefault',{n:30}],['60','optDays',{n:60}],['90','optDays',{n:90}],['180','optDays',{n:180}]];
 // #3732 (K5) — the support window's question, then the channels the apps are promised on (platform settings
 // apps.promises_<channel>): nothing promised, no raise of the oldest app accepted is ever due.
+// #4731 — the form timings a business may turn on reach this installation within these limits.
+function traceTimingEls(){return [
+  selectEl(T('traceTimingsPerHour'),'traceTimings.perHour',opts(TIMINGS_PER_HOUR),T('traceTimingsPerHourHint'),null,'identity'),
+  selectEl(T('traceTimingMinMs'),'traceTimings.minMs',opts(TIMING_MIN_MS),T('traceTimingMinMsHint'),null,'identity'),
+  selectEl(T('traceTimingsRetention'),'traceTimings.retentionDays',opts(TIMINGS_RETENTION),T('traceTimingsRetentionHint'),null,'identity'),
+  selectEl(T('traceTimingsBatchMax'),'traceTimings.batchMax',opts(TIMINGS_BATCH),T('traceTimingsBatchMaxHint'),null,'identity'),
+]}
 function appSupportEls(){return [
  selectEl(T('appSupportWindow'),'appSupport.windowDays',opts(APP_SUPPORT_WINDOW),T('appSupportWindowHint'),null,'identity'),
  checkbox(T('appPromisesWeb'),T('appPromisesHint'),S.appSupport.promisesWeb,v=>set('appSupport.promisesWeb',v),'','identity'),
@@ -91,6 +98,12 @@ function appSupportEls(){return [
 const TRACE_PER_HOUR=[['0','optReportsOff'],['5','optPerHour',{n:5}],['10','optPerHour',{n:10}],['20','optPerHourDefault',{n:20}],['60','optPerHour',{n:60}]];
 const TRACE_MAX_BYTES=[['4096','optKilobytes',{n:4}],['16384','optKilobytesDefault',{n:16}],['65536','optKilobytes',{n:64}],['262144','optKilobytes',{n:256}]];
 const TRACE_RETENTION=[['7','optDays',{n:7}],['14','optDays',{n:14}],['30','optDaysDefault',{n:30}],['90','optDays',{n:90}],['365','optOneYear']];
+// #4731 — the form timings apps send to this installation (platform settings trace.timing*): per person and hour 0..20000,
+// the shortest span kept 0..10000 ms, the retention 1..90 days, the spans per sending 10..1000.
+const TIMINGS_PER_HOUR=[['0','optTimingsOff'],['500','optPerHour',{n:500}],['2000','optPerHourDefault',{n:2000}],['10000','optPerHour',{n:10000}]];
+const TIMING_MIN_MS=[['0','optMsAll'],['20','optMs',{n:20}],['50','optMsDefault',{n:50}],['200','optMs',{n:200}],['1000','optMs',{n:1000}]];
+const TIMINGS_RETENTION=[['3','optDays',{n:3}],['7','optDays',{n:7}],['14','optDaysDefault',{n:14}],['30','optDays',{n:30}],['90','optDays',{n:90}]];
+const TIMINGS_BATCH=[['50','optCount',{n:50}],['200','optCountDefault',{n:200}],['1000','optCount',{n:1000}]];
 const FED_ANSWER_WAIT=[['30','optSeconds',{n:30}],['60','optOneMinute'],['120','optMinutes',{n:2}],['300','optMinutes',{n:5}],['600','optMinutes',{n:10}]];
 // #2863 — the supplier lookup (platform settings
 // purchase.supplier_lookup_timeout_seconds 3..30 s and
@@ -237,6 +250,10 @@ const PARAM_META=[
  ['traceReports.perHour','traceReportsPerHour','enum',()=>TRACE_PER_HOUR.map(x=>x[0])],
  ['traceReports.maxBytes','traceReportMaxBytes','enum',()=>TRACE_MAX_BYTES.map(x=>x[0])],
  ['traceReports.retentionDays','traceReportRetention','enum',()=>TRACE_RETENTION.map(x=>x[0])],
+ ['traceTimings.perHour','traceTimingsPerHour','enum',()=>TIMINGS_PER_HOUR.map(x=>x[0])],
+ ['traceTimings.minMs','traceTimingMinMs','enum',()=>TIMING_MIN_MS.map(x=>x[0])],
+ ['traceTimings.retentionDays','traceTimingsRetention','enum',()=>TIMINGS_RETENTION.map(x=>x[0])],
+ ['traceTimings.batchMax','traceTimingsBatchMax','enum',()=>TIMINGS_BATCH.map(x=>x[0])],
  ['inbox.pageSize','inboxPageSize','enum',()=>INBOX_PAGE.map(x=>x[0])],
  ['bi.detailPageSize','biDetailPageSize','enum',()=>BI_DETAIL_PAGE.map(x=>x[0]),{needs:'moneyTab'}],
  ['badgeSecurity.failureLimit','badgeFailureLimit','num',{min:1,max:50}],

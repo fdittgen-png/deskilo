@@ -43,7 +43,7 @@ Future<FakeWorkspaceRepository> pumpFeatures(
   // 2026-09-25 — 114 manifest features (#1654) outgrow 18000 px.
   // 2026-10-01 — #1850 gave every tile a maturity line; 20000 px dropped
   // the tail.
-  Size size = const Size(800, 35000), // #4621 one more feature
+  Size size = const Size(800, 35200), // #4621, #4731 one more feature
   // #1327 — the screen opens on the process overview. Every caller of
   // this helper pins the switches, so it opens that view unless asked
   // not to.

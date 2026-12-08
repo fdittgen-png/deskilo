@@ -9899,6 +9899,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get devicePairingConnect => 'Collegare un dispositivo';
 
   @override
+  String devicePairingConnectsItself(String time) {
+    return 'La scheda si collega da sola in pochi secondi, fino alle $time: lasci il suo codice QR sullo schermo. Poi la approvi qui confrontando la sua impronta.';
+  }
+
+  @override
   String get devicePairingFailed => 'Il server non ha risposto: riprovi.';
 
   @override
@@ -14451,6 +14456,13 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get featurePdfExportDesc =>
       'Esporti la fattura mensile e i report di analisi come PDF.';
+
+  @override
+  String get featurePerformanceTracesDesc =>
+      'Invia all\'installazione quanto impiega ogni modulo a comparire e cosa attende (dati, chiamate al server, attività lunghe, fotogrammi lenti), senza alcun dato personale, per chi ha le segnalazioni di errore consentite in Privacy. L\'operatore dell\'installazione vede, per modulo, dove è andato il tempo.';
+
+  @override
+  String get featurePerformanceTracesTitle => 'Tempi dei moduli';
 
   @override
   String get featurePersonalInfo => 'Dati personali';
@@ -37834,6 +37846,22 @@ class AppLocalizationsIt extends AppLocalizations {
       'Quante segnalazioni di errore una persona può inviare a questa installazione in un\'ora, da tutti i suoi dispositivi insieme. Le successive di quell\'ora vengono scartate, mai messe in coda. 0 disattiva le segnalazioni di errore per tutti.';
 
   @override
+  String get settingHintTraceTimingMinMs =>
+      'Una parte di un modulo che ha impiegato meno non viene salvata. Il tempo di comparsa del modulo stesso è sempre conservato.';
+
+  @override
+  String get settingHintTraceTimingsBatchMax =>
+      'Il numero massimo di tempi che un invio può contenere. Un invio più grande viene scartato; l\'app invia in lotti più piccoli.';
+
+  @override
+  String get settingHintTraceTimingsPerHour =>
+      'Quanti tempi dei moduli una persona può inviare a questa installazione in un\'ora, da tutti i suoi dispositivi insieme. Quelli successivi di quell\'ora vengono scartati, mai messi in coda. 0 disattiva i tempi dei moduli per tutti.';
+
+  @override
+  String get settingHintTraceTimingsRetentionDays =>
+      'Per quanti giorni questa installazione conserva i tempi dei moduli. I più vecchi vengono eliminati all\'arrivo di nuovi.';
+
+  @override
   String get settingHintVatViesEvidenceDays =>
       'Giorni in cui un controllo valido della partita IVA resta abbastanza recente da fungere da prova su una nuova fattura. Un valore più breve richiede prima un nuovo controllo; non prova che un’operazione sia valida.';
 
@@ -38379,6 +38407,21 @@ class AppLocalizationsIt extends AppLocalizations {
       'Segnalazioni di errore per persona e ora';
 
   @override
+  String get settingLabelTraceTimingMinMs =>
+      'Tempo di modulo più breve conservato';
+
+  @override
+  String get settingLabelTraceTimingsBatchMax => 'Tempi dei moduli per invio';
+
+  @override
+  String get settingLabelTraceTimingsPerHour =>
+      'Tempi dei moduli per persona e ora';
+
+  @override
+  String get settingLabelTraceTimingsRetentionDays =>
+      'Conservare i tempi dei moduli';
+
+  @override
   String get settingLabelVatViesEvidenceDays =>
       'Validità del controllo della partita IVA';
 
@@ -38493,6 +38536,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get settingUnitMonths => 'mesi';
 
   @override
+  String get settingUnitMs => 'millisecondi';
+
+  @override
   String get settingUnitPages => 'pagine';
 
   @override
@@ -38515,6 +38561,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get settingUnitSeconds => 'secondi';
+
+  @override
+  String get settingUnitSpans => 'intervalli';
 
   @override
   String get settingUnitTags => 'etichette';

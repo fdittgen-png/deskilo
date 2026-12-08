@@ -1,0 +1,14 @@
+{
+  "featurePerformanceTracesTitle": "Tempi dei moduli",
+  "featurePerformanceTracesDesc": "Invia all'installazione quanto impiega ogni modulo a comparire e cosa attende (dati, chiamate al server, attività lunghe, fotogrammi lenti), senza alcun dato personale, per chi ha le segnalazioni di errore consentite in Privacy. L'operatore dell'installazione vede, per modulo, dove è andato il tempo.",
+  "settingLabelTraceTimingsPerHour": "Tempi dei moduli per persona e ora",
+  "settingHintTraceTimingsPerHour": "Quanti tempi dei moduli una persona può inviare a questa installazione in un'ora, da tutti i suoi dispositivi insieme. Quelli successivi di quell'ora vengono scartati, mai messi in coda. 0 disattiva i tempi dei moduli per tutti.",
+  "settingLabelTraceTimingMinMs": "Tempo di modulo più breve conservato",
+  "settingHintTraceTimingMinMs": "Una parte di un modulo che ha impiegato meno non viene salvata. Il tempo di comparsa del modulo stesso è sempre conservato.",
+  "settingLabelTraceTimingsRetentionDays": "Conservare i tempi dei moduli",
+  "settingHintTraceTimingsRetentionDays": "Per quanti giorni questa installazione conserva i tempi dei moduli. I più vecchi vengono eliminati all'arrivo di nuovi.",
+  "settingLabelTraceTimingsBatchMax": "Tempi dei moduli per invio",
+  "settingHintTraceTimingsBatchMax": "Il numero massimo di tempi che un invio può contenere. Un invio più grande viene scartato; l'app invia in lotti più piccoli.",
+  "settingUnitSpans": "intervalli",
+  "settingUnitMs": "millisecondi"
+}

@@ -9838,6 +9838,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get devicePairingConnect => 'Connect a device';
 
   @override
+  String devicePairingConnectsItself(String time) {
+    return 'The board connects by itself within a few seconds, until $time: keep its QR code on its screen. Then approve it here, comparing its fingerprint.';
+  }
+
+  @override
   String get devicePairingFailed => 'The server did not answer: try again.';
 
   @override
@@ -14338,6 +14343,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get featurePdfExportDesc =>
       'Export the monthly bill and the analytics reports as a PDF.';
+
+  @override
+  String get featurePerformanceTracesDesc =>
+      'Send how long each form takes to show and what it waits for (data, server calls, long tasks, slow frames) to the installation, without any personal data, for anyone whose Privacy switch allows error reports. The installation\'s operator sees per form where the time went.';
+
+  @override
+  String get featurePerformanceTracesTitle => 'Form timings';
 
   @override
   String get featurePersonalInfo => 'Personal information';
@@ -37517,6 +37529,22 @@ class AppLocalizationsEn extends AppLocalizations {
       'How many error reports one person may send to this installation in an hour, from all their devices together. Further reports in that hour are dropped, never queued. 0 turns error reports off for everybody.';
 
   @override
+  String get settingHintTraceTimingMinMs =>
+      'A part of a form that took less than this is not stored. A form\'s own time to show is always kept.';
+
+  @override
+  String get settingHintTraceTimingsBatchMax =>
+      'The most timings one sending may carry. A larger sending is dropped; the app sends in smaller batches.';
+
+  @override
+  String get settingHintTraceTimingsPerHour =>
+      'How many form timings one person may send to this installation in an hour, from all their devices together. Further timings in that hour are dropped, never queued. 0 turns form timings off for everybody.';
+
+  @override
+  String get settingHintTraceTimingsRetentionDays =>
+      'How many days this installation keeps form timings. Older timings are deleted when new ones arrive.';
+
+  @override
   String get settingHintVatViesEvidenceDays =>
       'Days a valid VAT-number check stays recent enough to stand as evidence on a new invoice. A shorter value asks for a fresh check sooner; it is not proof that a transaction is valid.';
 
@@ -38027,6 +38055,19 @@ class AppLocalizationsEn extends AppLocalizations {
       'Error reports per person and hour';
 
   @override
+  String get settingLabelTraceTimingMinMs => 'Shortest form timing kept';
+
+  @override
+  String get settingLabelTraceTimingsBatchMax => 'Form timings in one sending';
+
+  @override
+  String get settingLabelTraceTimingsPerHour =>
+      'Form timings per person and hour';
+
+  @override
+  String get settingLabelTraceTimingsRetentionDays => 'Keep form timings';
+
+  @override
   String get settingLabelVatViesEvidenceDays => 'VAT-number check freshness';
 
   @override
@@ -38140,6 +38181,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingUnitMonths => 'months';
 
   @override
+  String get settingUnitMs => 'milliseconds';
+
+  @override
   String get settingUnitPages => 'pages';
 
   @override
@@ -38162,6 +38206,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingUnitSeconds => 'seconds';
+
+  @override
+  String get settingUnitSpans => 'spans';
 
   @override
   String get settingUnitTags => 'tags';

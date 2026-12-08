@@ -1,0 +1,14 @@
+{
+  "featurePerformanceTracesTitle": "Temps des formulaires",
+  "featurePerformanceTracesDesc": "Envoie à l'installation le temps que met chaque formulaire à s'afficher et ce qu'il attend (données, appels au serveur, tâches longues, images lentes), sans aucune donnée personnelle, pour chaque personne dont le réglage Confidentialité autorise les rapports d'erreur. L'opérateur de l'installation voit, par formulaire, où le temps est passé.",
+  "settingLabelTraceTimingsPerHour": "Temps de formulaires par personne et par heure",
+  "settingHintTraceTimingsPerHour": "Combien de temps de formulaires une personne peut envoyer à cette installation en une heure, tous ses appareils confondus. Les suivants de cette heure sont abandonnés, jamais mis en attente. 0 désactive les temps de formulaires pour tout le monde.",
+  "settingLabelTraceTimingMinMs": "Plus court temps de formulaire conservé",
+  "settingHintTraceTimingMinMs": "Une partie d'un formulaire plus rapide que cela n'est pas enregistrée. Le temps d'affichage du formulaire lui-même est toujours conservé.",
+  "settingLabelTraceTimingsRetentionDays": "Conserver les temps de formulaires",
+  "settingHintTraceTimingsRetentionDays": "Combien de jours cette installation conserve les temps de formulaires. Les plus anciens sont supprimés à l'arrivée de nouveaux.",
+  "settingLabelTraceTimingsBatchMax": "Temps de formulaires par envoi",
+  "settingHintTraceTimingsBatchMax": "Le plus grand nombre de temps qu'un envoi peut contenir. Un envoi plus grand est abandonné ; l'app envoie par lots plus petits.",
+  "settingUnitSpans": "durées",
+  "settingUnitMs": "millisecondes"
+}

@@ -973,5 +973,19 @@
  "optSessionGivenBack": "La sessione viene restituita",
  "optPlaces": "{n} posti",
  "optPeople": "{n} persone",
- "optNoMinimum": "Nessun minimo (predefinito)"
+ "optNoMinimum": "Nessun minimo (predefinito)",
+ "traceTimingsPerHour": "Tempi dei moduli per persona e ora",
+ "traceTimingsPerHourHint": "Dove un'azienda attiva i tempi dei moduli: quanti una persona connessa può inviarne in un'ora, da tutti i suoi dispositivi insieme. Nessuno li disattiva. Si imposta nelle impostazioni dell'app.",
+ "traceTimingMinMs": "Tempo di modulo più breve conservato",
+ "traceTimingMinMsHint": "Una parte di un modulo più breve non viene salvata; il tempo di comparsa del modulo sempre. Si imposta nelle impostazioni dell'app.",
+ "traceTimingsRetention": "Tempi dei moduli conservati per",
+ "traceTimingsRetentionHint": "Per quanto tempo questa installazione conserva i tempi dei moduli prima di eliminarli. Si imposta nelle impostazioni dell'app.",
+ "traceTimingsBatchMax": "Tempi dei moduli per invio",
+ "traceTimingsBatchMaxHint": "Il numero massimo di tempi per invio; l'app invia in lotti più piccoli. Si imposta nelle impostazioni dell'app.",
+ "optTimingsOff": "Nessuno (tempi dei moduli disattivati)",
+ "optMsAll": "Ogni durata",
+ "optMs": "{n} ms",
+ "optMsDefault": "{n} ms (predefinito)",
+ "optCount": "{n}",
+ "optCountDefault": "{n} (predefinito)"
 }

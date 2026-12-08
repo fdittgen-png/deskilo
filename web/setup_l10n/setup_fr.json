@@ -973,5 +973,19 @@
  "optSessionGivenBack": "La séance est rendue",
  "optPlaces": "{n} places",
  "optPeople": "{n} personnes",
- "optNoMinimum": "Aucun minimum (par défaut)"
+ "optNoMinimum": "Aucun minimum (par défaut)",
+ "traceTimingsPerHour": "Temps de formulaires par personne et par heure",
+ "traceTimingsPerHourHint": "Là où une entreprise active les temps de formulaires : combien une personne connectée peut en envoyer en une heure, tous ses appareils confondus. Aucun les désactive. Se règle dans les paramètres de l'app.",
+ "traceTimingMinMs": "Plus court temps de formulaire conservé",
+ "traceTimingMinMsHint": "Une partie d'un formulaire plus rapide n'est pas enregistrée ; le temps d'affichage du formulaire l'est toujours. Se règle dans les paramètres de l'app.",
+ "traceTimingsRetention": "Temps de formulaires conservés",
+ "traceTimingsRetentionHint": "Combien de temps cette installation conserve les temps de formulaires avant de les supprimer. Se règle dans les paramètres de l'app.",
+ "traceTimingsBatchMax": "Temps de formulaires par envoi",
+ "traceTimingsBatchMaxHint": "Le plus grand nombre de temps par envoi ; l'app envoie par lots plus petits. Se règle dans les paramètres de l'app.",
+ "optTimingsOff": "Aucun (temps de formulaires désactivés)",
+ "optMsAll": "Chaque durée",
+ "optMs": "{n} ms",
+ "optMsDefault": "{n} ms (par défaut)",
+ "optCount": "{n}",
+ "optCountDefault": "{n} (par défaut)"
 }

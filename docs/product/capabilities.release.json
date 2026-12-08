@@ -2128,6 +2128,12 @@
       "capabilities": []
     },
     {
+      "key": "performanceTraces",
+      "maturity": "beta",
+      "lifecycle": "active",
+      "capabilities": []
+    },
+    {
       "key": "personalInfo",
       "maturity": "beta",
       "lifecycle": "active",
