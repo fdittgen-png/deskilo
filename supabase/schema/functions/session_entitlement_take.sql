@@ -34,7 +34,7 @@ begin
   -- the applicable entitlements, the one that expires first then the oldest; each locked, then judged again under its lock
   for v_id in
     select e.id from public.session_entitlements e
-     where e.workspace_id = p_workspace_id and e.member_id = v_booking.member_id and e.state = 'active'
+     where e.workspace_id = p_workspace_id and e.member_id = v_booking.member_id and e.state = 'active' and e.unit = 'session'
        and e.valid_from <= v_day and (e.valid_until is null or e.valid_until >= v_day)
        and (jsonb_array_length(coalesce(e.product -> 'category_ids', '[]'::jsonb)) = 0
             or (v_category is not null and e.product -> 'category_ids' ? v_category::text))

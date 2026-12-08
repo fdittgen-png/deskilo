@@ -14,7 +14,7 @@ AS $function$
                      'sessions_left', e.sessions_left, 'valid_from', e.valid_from, 'valid_until', e.valid_until,
                      'state', e.state) as h
               from public.session_entitlements e
-             where e.workspace_id = c.workspace_id and e.member_id = c.member_id
+             where e.workspace_id = c.workspace_id and e.member_id = c.member_id and e.unit = 'session'
             union all
             select jsonb_build_object('holding_id', u.id, 'kind', 'subscription', 'product', u.product ->> 'name',
                      'sessions_left', null, 'valid_from', u.start_date, 'valid_until', u.end_date, 'state', u.state)

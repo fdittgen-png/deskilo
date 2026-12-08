@@ -36755,6 +36755,31 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String sessionRoomClashBooking(String person, String place) {
+    return '$person · $place';
+  }
+
+  @override
+  String sessionRoomClashWhen(String when, String className) {
+    return '$when, während $className';
+  }
+
+  @override
+  String get sessionRoomClashesHint =>
+      'Verschieben oder stornieren Sie jede Buchung oder den Kurs.';
+
+  @override
+  String sessionRoomClashesTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Buchungen treffen seine Kurse',
+      one: '1 Buchung trifft seine Kurse',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get sessionRoomEdit => 'Raum bearbeiten';
 
   @override
@@ -36779,7 +36804,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get sessionRoomPlaceNotice =>
-      'Ein Kursraum ist ein ganzes Büro, ein Tisch oder eine Etage, nie ein einzelner Platz. Seine Kurse und die Buchungen dieses Ortes oder eines Ortes darüber oder darin überschneiden sich nie.';
+      'Ein Kursraum ist ein ganzes Büro, ein Tisch oder eine Etage, nie ein einzelner Platz. Er wird auch gespeichert, wenn dieser Ort während seiner Kurse gebucht ist: Diese Buchungen stehen unter dem Raum. Danach überschneiden sich seine Kurse und die Buchungen dieses Ortes oder eines Ortes darüber oder darin nie.';
 
   @override
   String get sessionRoomsEmpty => 'Noch kein Raum.';

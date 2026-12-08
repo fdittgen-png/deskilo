@@ -372,9 +372,17 @@ $_valueColumns
       <row bold="true"><cell>${_esc(s.total)}</cell><cell>{{ total }}$_codeBesideTotal</cell></row>
     </table>
     {% if note != "" %}<spacer size="4mm"/><text>{{ note }}</text>{% endif %}
+$_quotePaymentClauses
     <spacer size="6mm"/>
     <text>${_esc(s.regards)}</text>
     <text>{{ issued_by }}</text>''';
+
+/// #4715 -- the payment clauses of the terms the quote names, else the customer's, as an invoice prints them.
+const _quotePaymentClauses = '''
+    {% if payment_terms != "" %}<spacer size="4mm"/><text style="small">{{ payment_terms }}</text>{% endif %}
+    {% if escompte != "" %}<text style="small">{{ escompte }}</text>{% endif %}
+    {% if late_penalty != "" %}<text style="small">{{ late_penalty }}</text>{% endif %}
+    {% if recovery_indemnity != "" %}<text style="small">{{ recovery_indemnity }}</text>{% endif %}''';
 
 /// #4561 — the body of a delivery note: when the goods left and the document they were sold on, each line with what
 /// this delivery took and what is left of it, and the regards. No price: the note goes with the goods.

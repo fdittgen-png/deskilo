@@ -25,7 +25,9 @@ import '../../helpers/mock_providers.dart';
 const _phone = Size(390, 844);
 
 Future<(DemoMoney, InMemorySessionResources)> _pump(WidgetTester tester, String route,
-    {Size size = const Size(800, 1400), List<Override> extra = const []}) async {
+    {Size size = const Size(800, 1400),
+    List<Override> extra = const [],
+    List<RoomPlaceClash> Function(String workspaceId, SessionRoom room)? clashes}) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
@@ -33,6 +35,7 @@ Future<(DemoMoney, InMemorySessionResources)> _pump(WidgetTester tester, String 
   final resources = InMemorySessionResources(
     offered: (ws, id) async =>
         (await money.commercialTerms.fetchServices(ws, includeInactive: true)).any((s) => s.id == id && s.session.offered),
+    clashes: clashes,
   );
   await tester.pumpWidget(
     ProviderScope(
@@ -121,6 +124,41 @@ void main() {
     await _tap(tester, _key('session-room-save'));
     final room = (await resources.rooms('ws-1')).single;
     expect(room.place, (kind: 'office', id: 'of-1'));
+  });
+
+  testWidgets('#4719 a room is given an office booked during its classes: it is saved, and the booking is listed under it',
+      (tester) async {
+    final (_, resources) = await _pump(tester, '/sessions/rooms', extra: [
+      sessionRoomPlacesProvider.overrideWith((ref) async => const [
+            TillBoardPlace(kind: 'office', id: 'of-1', label: 'Ground floor › Salle Lumière'),
+          ]),
+    ], clashes: (ws, room) => [
+      if (room.place?.id == 'of-1')
+        RoomPlaceClash(
+          reservationId: 'res-9',
+          person: 'Bruno Kessler',
+          place: 'Seat 1',
+          startsAt: DateTime.utc(2030, 3, 5, 9),
+          endsAt: DateTime.utc(2030, 3, 5, 10),
+          className: 'Yoga',
+          classStartsAt: DateTime.utc(2030, 3, 5, 9, 30),
+        ),
+    ]);
+    await tester.tap(_key('session-room-add'));
+    await _frames(tester);
+    await tester.enterText(_key('session-room-name'), 'Studio Lumière');
+    await _tap(tester, _key('session-room-place'));
+    await tester.tap(find.text('Ground floor › Salle Lumière').last);
+    await _frames(tester);
+    await _tap(tester, _key('session-room-save'));
+
+    final room = (await resources.rooms('ws-1')).single;
+    expect(room.place, (kind: 'office', id: 'of-1'), reason: 'saved although a seat in it is booked during a class');
+    expect(_key('session-room-clashes-${room.id}'), findsOneWidget);
+    expect(find.text('1 booking meets its classes'), findsOneWidget);
+    expect(find.text('Bruno Kessler · Seat 1'), findsOneWidget);
+    expect(find.textContaining('during Yoga'), findsOneWidget);
+    expect(_key('session-room-clash-${room.id}-res-9'), findsOneWidget, reason: 'each booking opens where it is moved');
   });
 
   testWidgets('a nameless room, or one beyond the capacity bound, is refused under its field and nothing is stored',

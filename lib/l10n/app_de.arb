@@ -21587,6 +21587,10 @@
   "sessionRoomCapacity": "Kapazität",
   "sessionRoomCapacityLine": "{kind} · {capacity, plural, one{{capacity} Person} other{{capacity} Personen}}",
   "sessionRoomCapacityRange": "Eine Kapazität von 1 bis {max}.",
+  "sessionRoomClashBooking": "{person} · {place}",
+  "sessionRoomClashWhen": "{when}, während {className}",
+  "sessionRoomClashesHint": "Verschieben oder stornieren Sie jede Buchung oder den Kurs.",
+  "sessionRoomClashesTitle": "{count, plural, one{1 Buchung trifft seine Kurse} other{{count} Buchungen treffen seine Kurse}}",
   "sessionRoomEdit": "Raum bearbeiten",
   "sessionRoomKind": "Raumart",
   "sessionRoomKindHint": "Wird mit der Raumart einer Leistung verglichen; leer für jede.",
@@ -21600,7 +21604,7 @@
   "@sessionRoomPlaceNone": {
     "description": "#4690 the room sheet: the choice for a room that is no place of the floor plan"
   },
-  "sessionRoomPlaceNotice": "Ein Kursraum ist ein ganzes Büro, ein Tisch oder eine Etage, nie ein einzelner Platz. Seine Kurse und die Buchungen dieses Ortes oder eines Ortes darüber oder darin überschneiden sich nie.",
+  "sessionRoomPlaceNotice": "Ein Kursraum ist ein ganzes Büro, ein Tisch oder eine Etage, nie ein einzelner Platz. Er wird auch gespeichert, wenn dieser Ort während seiner Kurse gebucht ist: Diese Buchungen stehen unter dem Raum. Danach überschneiden sich seine Kurse und die Buchungen dieses Ortes oder eines Ortes darüber oder darin nie.",
   "@sessionRoomPlaceNotice": {
     "description": "#4690 the room sheet, under a chosen place: the shared-room guard in words"
   },

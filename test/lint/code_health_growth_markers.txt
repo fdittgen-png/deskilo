@@ -38,3 +38,4 @@ lib/features/money/domain/customer_quote.dart :: #4712: the revision's and the i
 lib/features/workspace/domain/workspace_feature.dart :: #4623: salesOrders (+1), as the budget's reason says
 lib/core/help/help_anchors.dart :: #4623: the sales orders' anchor (+1), as the budget's reason says
 lib/features/task_recorder/domain/coverage_manifest.dart :: #4623: the sales orders' three routes (+3), as the budget's reason says
+lib/core/demo/data/money/demo_standalone_invoice_commands.dart :: #4715: the named terms frozen before the number, only when named (+2), as the budget's reason says
