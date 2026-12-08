@@ -15,5 +15,6 @@
   "spaceRentalTaken": "Dieser Raum ist in einem Teil dieser Zeit schon gebucht.",
   "spaceRentalPrices": "Berechnet zur niedrigsten Summe dieser Preise für die gewählte Zeit: {prices}",
   "spaceRentalOff": "Die Vermietung von Räumen ist in diesem Unternehmen ausgeschaltet.",
-  "spaceRentalBadPlace": "Wählen Sie ein Büro oder eine Etage dieses Unternehmens und ein Ende nach dem Beginn."
+  "spaceRentalBadPlace": "Wählen Sie ein Büro oder eine Etage dieses Unternehmens und ein Ende nach dem Beginn.",
+  "spaceRentalBandsOverlap": "Zwei Preisstufen dieses Platzes überschneiden sich für dieselbe Einheit. Lassen Sie jede Stufe nach dem Ende der vorherigen beginnen."
 }

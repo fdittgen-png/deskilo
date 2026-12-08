@@ -40781,6 +40781,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Elija una oficina o una planta de esta empresa y un final posterior al inicio.';
 
   @override
+  String get spaceRentalBandsOverlap =>
+      'Dos tramos de precio de este espacio se solapan para la misma unidad. Haz que cada tramo empiece después de que termine el anterior.';
+
+  @override
   String get spaceRentalCustomerGone =>
       'Este cliente está archivado o ya no es un cliente de facturación.';
 

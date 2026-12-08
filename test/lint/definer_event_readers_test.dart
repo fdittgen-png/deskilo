@@ -96,7 +96,7 @@ void main() {
 
   test('every reasoned exception of the places test is a definer routine of the contract', () {
     final listed = listedReaders(File(_placeListFile).readAsStringSync());
-    expect(listed, hasLength(65)); // #4690 the rental's two commands read the places; #4718 the catalogue's carnet use mirror
+    expect(listed, hasLength(66)); // #4690 the rental's two commands read the places; #4718 the catalogue's carnet use mirror; #4720 the rate card's place check
     expect(listed.every((l) => l.reason.trim().isNotEmpty), isTrue);
     final definers = contractDefiners(
       File('assets/instance/contract.txt').readAsStringSync(),

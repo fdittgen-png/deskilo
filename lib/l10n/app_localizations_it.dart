@@ -40823,6 +40823,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Scelga un ufficio o un piano di questa attività e una fine dopo l’inizio.';
 
   @override
+  String get spaceRentalBandsOverlap =>
+      'Due fasce di prezzo di questo spazio si sovrappongono per la stessa unità. Fai iniziare ogni fascia dopo la fine della precedente.';
+
+  @override
   String get spaceRentalCustomerGone =>
       'Questo cliente è archiviato o non è più un cliente di fatturazione.';
 
