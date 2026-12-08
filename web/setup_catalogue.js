@@ -2755,7 +2755,8 @@ window.SETUP_LEVELS={
       "instanceWizard",
       "memberEnvironments",
       "workspaceLibrary",
-      "configurableSettings"
+      "configurableSettings",
+      "performanceTraces"
      ],
      "needs": {}
     }
