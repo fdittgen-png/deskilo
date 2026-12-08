@@ -11,7 +11,7 @@ class DemoMessengerInbox {
 
   final DemoMessengerBook _b;
 
-  List<Map<String, dynamic>> rows() {
+  List<Map<String, Object?>> rows() {
     _b.guard();
     final visible = _b.inboxVisible;
     return visible == null

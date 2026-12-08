@@ -6372,6 +6372,7 @@ const List<String> uiKeyPatterns = [
   'inbox-{}',
   'inquiry-host-{}',
   'inquiry-reach-{}',
+  'inquiry-{}',
   'instance-admin-{}',
   'instance-approve-{}',
   'instance-block-{}',
