@@ -38536,6 +38536,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get settingUnitMonths => 'mesi';
 
   @override
+  String get settingUnitMs => 'millisecondi';
+
+  @override
   String get settingUnitPages => 'pagine';
 
   @override
@@ -38558,6 +38561,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get settingUnitSeconds => 'secondi';
+
+  @override
+  String get settingUnitSpans => 'intervalli';
 
   @override
   String get settingUnitTags => 'etichette';

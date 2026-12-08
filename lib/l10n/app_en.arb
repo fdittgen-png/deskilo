@@ -49532,6 +49532,10 @@
   "@settingUnitMonths": {
     "description": "#2487 settings: Unit."
   },
+  "settingUnitMs": "milliseconds",
+  "@settingUnitMs": {
+    "description": "#4731 Platform setting unit: milliseconds, written out (trace.timing_min_ms)."
+  },
   "settingUnitPages": "pages",
   "@settingUnitPages": {
     "description": "#2579 report limits"
@@ -49563,6 +49567,10 @@
   "settingUnitSeconds": "seconds",
   "@settingUnitSeconds": {
     "description": "#2484 settings: Unit."
+  },
+  "settingUnitSpans": "spans",
+  "@settingUnitSpans": {
+    "description": "#4731 Platform setting unit: the timed spans of a form, counted in one sending (trace.timings_batch_max)."
   },
   "settingUnitTags": "tags",
   "@settingUnitTags": {
