@@ -13,6 +13,7 @@ import 'package:deskilo/features/money/domain/customer_order.dart';
 import 'package:deskilo/features/money/domain/customer_quote.dart';
 import 'package:deskilo/features/money/providers/customer_order_providers.dart';
 import 'package:deskilo/features/money/providers/customer_quote_providers.dart';
+import 'package:deskilo/features/money/providers/goods_delivery_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -135,5 +136,26 @@ void main() {
     expect((await orders.orderById(id, quote.order!.id)).status, OrderStatus.invoiced);
     final after = await container.read(customerQuoteRepositoryProvider).quote(id, quote.id);
     expect((after.status, after.invoiceId), (QuoteStatus.converted, first.invoiceId));
+  });
+
+  test('#4623 SO5 the telephone order\'s six mugs left the store on the Thursday of its week, delivered from the order',
+      () async {
+    final id = (await container.read(currentWorkspaceProvider.future))!.id;
+    final telephone = (await container.read(customerOrdersProvider(id).future)).singleWhere(
+      (o) => o.originQuoteId == null && o.status == OrderStatus.confirmed && o.reference == 'ORD-${o.current!.orderedOn.year}-0001',
+    );
+    final port = container.read(goodsDeliveryPortProvider);
+    var made = const <GoodsDelivery>[];
+    // the stock kit seeds the delivery when it is first read
+    for (var i = 0; i < 200 && made.isEmpty; i++) {
+      made = await port.deliveries(id, GoodsDeliverySource.order, telephone.id);
+      if (made.isEmpty) await Future<void>.delayed(Duration.zero);
+    }
+    expect(made, hasLength(1));
+    expect(made.single.lines.values.single.text, '6');
+    final at = made.single.deliveredAt;
+    final monday = telephone.current!.orderedOn;
+    expect(at.weekday == DateTime.thursday || at.difference(monday).inDays < 3, isTrue,
+        reason: 'on the Thursday after the Monday it was ordered, or today when Thursday is still to come');
   });
 }

@@ -1,0 +1,54 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #4623 — what an order confirmation prints: the customer in the address
+// window, the order's reference, the day it was taken and the day it is wanted
+// by, the customer's own reference and the quote it came from, its lines and
+// what they come to as the issuer froze them at the confirmation, the VAT per
+// rate, the notes. Pure: the words and the formats come in; the amounts are the
+// confirmed revision's own, never worked out again here. The lines and the VAT
+// print as a quote's do.
+library;
+
+import 'customer_order.dart';
+import 'quote_report.dart';
+
+/// The data of [revision] of [order] to its customer for the `order` kind, under [letterhead] (the space's name and
+/// address). The payment clauses ([quotePaymentClauseKeys]) are empty: the print lays the clauses of the terms the
+/// revision names, else the customer's, over them.
+Map<String, Object?> orderReportData(
+  CustomerOrder order,
+  OrderRevision revision, {
+  required QuoteCustomer customer,
+  required QuoteFormats format,
+  required String issuedBy,
+  Map<String, Object?> letterhead = const {},
+}) {
+  final amounts = revision.amounts;
+  final net = amounts.fold<int>(0, (sum, a) => sum + a.netCents);
+  final tax = amounts.fold<int>(0, (sum, a) => sum + a.taxCents);
+  return {
+    ...letterhead,
+    'number': order.reference ?? '',
+    'ordered': format.date(revision.orderedOn),
+    'wanted': switch (revision.requestedOn) {
+      final day? => format.date(day),
+      null => '',
+    },
+    'issued_by': issuedBy,
+    'client_name': customer.name,
+    'client_address': customer.address,
+    'purchase_order': revision.buyerReference,
+    'origin_quote': order.originQuoteReference ?? '',
+    'lines': [
+      for (final (i, line) in revision.lines.indexed)
+        documentRow(line, i < amounts.length ? amounts[i] : null, format),
+    ],
+    'net_total': format.money(net),
+    'vat_total': format.money(tax),
+    'has_vat': tax != 0,
+    'vat': documentVatRows(revision.frozen, format),
+    'total': format.money(revision.totals?.totalCents ?? net + tax),
+    'note': revision.notes,
+    for (final key in quotePaymentClauseKeys) key: '',
+  };
+}

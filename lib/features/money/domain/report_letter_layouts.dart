@@ -48,6 +48,10 @@ class LetterStrings {
     this.expectedOn = 'Expected delivery',
     this.quote = 'Quote',
     this.validUntil = 'Valid until',
+    this.order = 'Order confirmation',
+    this.orderedOn = 'Ordered on',
+    this.wantedBy = 'Wanted by',
+    this.fromQuote = 'Quote',
     this.deliveryNote = 'Delivery note',
     this.deliveredOn = 'Delivered on',
     this.deliveredFor = 'For',
@@ -59,13 +63,15 @@ class LetterStrings {
       reminder, issuedOn, dueOn, orderRef, serviceRef, description, qty, unitPrice, total,
       paymentsLabel,
       balance, regards, page, records, creditNote, replaces, net, vat, vatNumber,
-      purchaseOrder, expectedOn, quote, validUntil, deliveryNote, deliveredOn, deliveredFor, left;
+      purchaseOrder, expectedOn, quote, validUntil, deliveryNote, deliveredOn, deliveredFor, left,
+      // #4623 — the order confirmation
+      order, orderedOn, wantedBy, fromQuote;
 }
 
 /// The kinds a person receives — the ones the standard binds.
 bool isPersonFacingKind(String kindId) =>
     const {'invoice', 'proforma', 'statement', 'agreement', 'payments', 'usage', 'status',
-        'purchase_order', 'quote', 'delivery_note'}
+        'purchase_order', 'quote', 'order', 'delivery_note'}
         .contains(kindId) ||
     RegExp(r'^r\d+$').hasMatch(kindId);
 
@@ -236,7 +242,7 @@ $simpleLines
     </table>''',
     // #3307 — the order the space sends its supplier, at the supplier's
     // address in the window.
-    'purchase_order' || 'quote' || 'delivery_note' => _salesBody(kindId, s, title, linesTable),
+    'purchase_order' || 'quote' || 'order' || 'delivery_note' => _salesBody(kindId, s, title, linesTable),
     'status' => '''
     <text style="heading">$title — {{ status_from }} → {{ status_to }}</text>
     <text style="small">{{ workspace }} · {{ issued }}</text>
@@ -337,6 +343,7 @@ String _letterTitle(String kindId, LetterStrings s, int level) =>
       'status' => s.status,
       'purchase_order' => s.purchaseOrder,
       'quote' => s.quote,
+      'order' => s.order,
       'delivery_note' => s.deliveryNote,
       _ => '${s.reminder} $level',
     };
@@ -345,6 +352,7 @@ String _letterTitle(String kindId, LetterStrings s, int level) =>
 /// purchase order to a supplier, a quote to a customer, the note that goes with goods delivered.
 String _salesBody(String kindId, LetterStrings s, String title, String lines) => switch (kindId) {
   'quote' => _quoteBody(s, title, lines),
+  'order' => _orderBody(s, title, lines), // #4623
   'delivery_note' => _deliveryNoteBody(s, title), // #4561
   _ => _purchaseOrderBody(s, title, lines),
 };
@@ -362,6 +370,30 @@ String _quoteBody(LetterStrings s, String title, String linesTable) =>
     <text style="small">${_esc(s.issuedOn)} {{ issued }} · ${_esc(s.validUntil)} {{ valid_until }}</text>
     {% if purchase_order != "" %}<text style="small">${_esc(s.orderRef)} {{ purchase_order }}</text>{% endif %}
     {% if buyer_reference != "" %}<text style="small">${_esc(s.serviceRef)} {{ buyer_reference }}</text>{% endif %}
+    <spacer size="4mm"/>
+$linesTable
+    <rule/>
+    <table>
+$_valueColumns
+      <row><cell>${_esc(s.net)}</cell><cell>{{ net_total }}</cell></row>
+      {% if has_vat %}{% for v in vat %}<row><cell>${_esc(s.vat)} {{ v.rate }}</cell><cell>{{ v.amount }}</cell></row>{% endfor %}{% endif %}
+      <row bold="true"><cell>${_esc(s.total)}</cell><cell>{{ total }}$_codeBesideTotal</cell></row>
+    </table>
+    {% if note != "" %}<spacer size="4mm"/><text>{{ note }}</text>{% endif %}
+$_quotePaymentClauses
+    <spacer size="6mm"/>
+    <text>${_esc(s.regards)}</text>
+    <text>{{ issued_by }}</text>''';
+
+/// #4623 — the body of an order confirmation: its reference, the day it was taken and the day it is wanted by, the
+/// customer's own reference and the quote it came from, the lines, the net, the VAT per rate, the total, the notes, the
+/// payment clauses of the terms it names and the regards.
+String _orderBody(LetterStrings s, String title, String linesTable) =>
+    '''
+    <text style="heading">$title {{ number }}</text>
+    <text style="small">${_esc(s.orderedOn)} {{ ordered }}{% if wanted != "" %} · ${_esc(s.wantedBy)} {{ wanted }}{% endif %}</text>
+    {% if purchase_order != "" %}<text style="small">${_esc(s.orderRef)} {{ purchase_order }}</text>{% endif %}
+    {% if origin_quote != "" %}<text style="small">${_esc(s.fromQuote)} {{ origin_quote }}</text>{% endif %}
     <spacer size="4mm"/>
 $linesTable
     <rule/>

@@ -497,6 +497,9 @@ abstract interface class DemoInvoiceGoods {
   /// none.
   Future<Map<int, List<LineTrack>>> sellOnInvoice(String invoiceId, List<({int n, String itemId, ExactQuantity quantity})> lines);
 
+  /// #4623 -- a delivery from an order takes its goods out of the main store, linked to [deliveryId].
+  Future<void> sellOnDelivery(String deliveryId, List<({String itemId, ExactQuantity quantity})> lines);
+
   /// #4558 -- the goods a credit note gives back return from the customer to the main store, linked to [creditId].
   Future<void> returnOnCredit(String creditId, List<({String itemId, ExactQuantity quantity})> lines);
 }

@@ -43954,6 +43954,19 @@
   "@reportDocJournals": {
     "description": "Report kind (#2376): the journals and their summary"
   },
+  "reportDocOrder": "Order confirmation",
+  "@reportDocOrder": {
+    "description": "#4623 the order confirmation as a printed document: its kind in the report designer and the word on the paper"
+  },
+  "reportDocOrderTitle": "Order confirmation {reference}",
+  "@reportDocOrderTitle": {
+    "description": "#4623 title of a printed order confirmation, with the order reference as numbered",
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
   "reportDocPayments": "Payments report",
   "@reportDocPayments": {
     "description": "Report suite: agreement/payments/workspace docs (#494)"

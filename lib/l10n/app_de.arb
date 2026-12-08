@@ -19386,6 +19386,19 @@
   },
   "reportDocGeneralLedger": "Hauptbuch",
   "reportDocJournals": "Journale",
+  "reportDocOrder": "Auftragsbestätigung",
+  "@reportDocOrder": {
+    "description": "#4623 the order confirmation as a printed document: its kind in the report designer and the word on the paper"
+  },
+  "reportDocOrderTitle": "Auftragsbestätigung {reference}",
+  "@reportDocOrderTitle": {
+    "description": "#4623 title of a printed order confirmation, with the order reference as numbered",
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
   "reportDocPayments": "Zahlungsbericht",
   "@reportDocPayments": {
     "description": "Report suite: agreement/payments/workspace docs (#494)"

@@ -1,0 +1,125 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #4623 — an order confirmation printed through the workspace's report system:
+// the `order` kind, its letter layout (the customer in the window) when the
+// letter standard is on, else its bands; quick view, save or share like every
+// document. It is the order as it stands — the revision in force, its amounts
+// as the issuer froze them at the confirmation — and it carries the order's
+// reference, never an invoice number.
+import 'package:deskilo_tax_reference/deskilo_tax_reference.dart'
+    show TaxReferenceSet;
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../core/ui/print_or_retry.dart';
+import '../domain/customer_order.dart';
+import '../domain/order_report.dart';
+import '../domain/quote_report.dart';
+import '../domain/report_data.dart' show legalMentionData;
+import '../providers/bank_statement_providers.dart'
+    show currentWorkspaceProvider;
+import '../providers/billing_customer_providers.dart';
+import 'invoice_actions.dart' show workspaceTaxReference;
+import 'invoice_documents.dart';
+import 'quote_print.dart' show documentCustomerBlock;
+import 'report_actions.dart';
+import 'report_facts_of.dart';
+import 'report_layout_actions.dart';
+import 'report_strings_l10n.dart' show reportStringsOf;
+
+/// The revision an order confirmation prints: the one in force, once the order was confirmed.
+OrderRevision? orderDocumentRevision(CustomerOrder order) =>
+    order.current ?? order.revisions.where((r) => r.confirmed).lastOrNull;
+
+/// Prints an order of the business.
+class OrderPrint {
+  const OrderPrint(this.context, this.ref);
+
+  final BuildContext context;
+  final WidgetRef ref;
+
+  /// Opens [order]'s confirmation: quick view, save or share. An order never confirmed has no document.
+  Future<void> show({
+    required String workspaceId,
+    required CustomerOrder order,
+  }) => printOrRetry(context, 'order', () async {
+    final revision = orderDocumentRevision(order);
+    if (revision == null) return;
+    await readDocumentPolicies(ref); // #3742 — the template and rules, read
+    final customers = await ref.read(
+      billingCustomersProvider(workspaceId).future,
+    );
+    if (!context.mounted) return;
+    // A customer has no language here: the order is written in the business's document language and its country's
+    // conventions, as a quote is.
+    final locale = businessDocumentLocale(ref);
+    final l10n = l10nForLanguage(locale.language);
+    final letterhead = quoteLetterheadOf(ref);
+    final customer = documentCustomerBlock(
+      customers.where((c) => c.subjectId == order.subjectId).firstOrNull,
+    );
+    // the clauses of the terms the revision names, else the customer's, as an invoice words them
+    final mentions = legalMentionData(
+      reportStringsOf(l10n, formatLocale: locale.formatLocale),
+      ref.read(currentWorkspaceProvider).value,
+      reference: workspaceTaxReference(ref) ?? const TaxReferenceSet([]),
+      memberTerms: memberTermsFor(
+        ref,
+        order.subjectId,
+        profileId: revision.paymentTermProfileId,
+      ),
+    );
+    final data = {
+      ...orderReportData(
+        order,
+        revision,
+        customer: customer,
+        format: quoteFormatsFor(
+          language: locale.language,
+          formatLocale: locale.formatLocale,
+          currency: revision.totals?.currency ?? letterhead.currency,
+        ),
+        issuedBy: letterhead.name,
+        letterhead: {
+          'workspace': letterhead.name,
+          'workspace_address': letterhead.address,
+        },
+      ),
+      for (final key in quotePaymentClauseKeys) key: mentions[key],
+    };
+    final rendered = renderLetterDoc(
+      context,
+      ref,
+      docId: 'order',
+      data: data,
+      language: locale.language,
+    );
+    final title = l10n.reportDocOrderTitle(order.reference ?? '');
+    await runReportActions(
+      context,
+      ref,
+      keyPrefix: 'order-print',
+      logMessage: 'order pdf failed',
+      render: () => rendered,
+      buildPdf: () async {
+        final pdf = await letterPdfOf(
+          ref,
+          (
+            report: rendered,
+            title: title,
+            layoutXml: letterLayoutXml(ref, docId: 'order'),
+            data: data,
+            images: const {},
+          ),
+          kind: 'order',
+          pageLabel: l10n.invoicePdfPage,
+          watermark: developmentMark(context, ref),
+        );
+        return (
+          bytes: pdf.bytes,
+          fileName: 'order-${order.reference ?? order.id}.pdf',
+        );
+      },
+    );
+  });
+}
