@@ -14211,6 +14211,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get featureMcpAccessTitle => 'MCP interface';
 
   @override
+  String get featureMeCalendarDesc =>
+      'Every date of every business you are connected to in one calendar of your own: your bookings and classes, your requests and their decisions, and the invoices and reminders a business sent you.';
+
+  @override
+  String get featureMeCalendarTitle => 'Your calendar';
+
+  @override
   String get featureMeetingRoomsDesc =>
       'A room on the plan with its own capacity, booked in its own slot (an hour by default) beside the seats\' slot. Off: no rooms.';
 
@@ -24568,6 +24575,57 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get meBusinessSeesTitle => 'What a business you join can see';
+
+  @override
+  String get meCalendarAllBusinesses => 'All businesses';
+
+  @override
+  String get meCalendarBusinessFilter => 'Business';
+
+  @override
+  String get meCalendarEmpty => 'Nothing on these days.';
+
+  @override
+  String meCalendarInvoiceLine(String number, String amount) {
+    return '$number · $amount';
+  }
+
+  @override
+  String get meCalendarKindClass => 'Class';
+
+  @override
+  String get meCalendarKindDecision => 'Decision';
+
+  @override
+  String get meCalendarKindInvoice => 'Invoice received';
+
+  @override
+  String get meCalendarKindInvoiceDue => 'Invoice due';
+
+  @override
+  String get meCalendarKindReminder => 'Reminder received';
+
+  @override
+  String get meCalendarKindRequest => 'Request waiting';
+
+  @override
+  String get meCalendarKindTeaching => 'Class you teach';
+
+  @override
+  String meCalendarMore(int count) {
+    return '$count more';
+  }
+
+  @override
+  String meCalendarOpenBusiness(String business) {
+    return 'Open $business';
+  }
+
+  @override
+  String get meCalendarOpenReceived => 'Open as received';
+
+  @override
+  String get meCalendarTitle => 'Calendar';
 
   @override
   String get meContextPersonal => 'Personal';

@@ -8430,6 +8430,14 @@
   "@featureMcpAccessTitle": {
     "description": "#1607 MCP access: featureMcpAccessTitle"
   },
+  "featureMeCalendarDesc": "Tutte le date di tutte le attività a cui è collegato, in un calendario tutto suo: le sue prenotazioni e lezioni, le sue richieste e le relative decisioni, e le fatture e i solleciti che un'attività le ha inviato.",
+  "@featureMeCalendarDesc": {
+    "description": "#4735 what the feature does"
+  },
+  "featureMeCalendarTitle": "Il suo calendario",
+  "@featureMeCalendarTitle": {
+    "description": "#4735 the feature's name"
+  },
   "featureMeetingRoomsDesc": "Una sala della pianta con la propria capienza, prenotata in una fascia propria (un'ora per impostazione predefinita) accanto alla fascia dei posti. Disattivato: nessuna sala.",
   "@featureMeetingRoomsDesc": {
     "description": "#2631 meeting rooms: featureMeetingRoomsDesc"
@@ -14493,6 +14501,65 @@
   "meBusinessSeesTitle": "Cosa vede un’attività a cui si unisce",
   "@meBusinessSeesTitle": {
     "description": "#3594 Me › Privacy: the card that says what a business a person joins can see"
+  },
+  "meCalendarAllBusinesses": "Tutte le attività",
+  "@meCalendarAllBusinesses": {
+    "description": "#4735 the business filter, nothing chosen"
+  },
+  "meCalendarBusinessFilter": "Attività",
+  "@meCalendarBusinessFilter": {
+    "description": "#4735 the business filter's label"
+  },
+  "meCalendarEmpty": "Niente in questi giorni.",
+  "@meCalendarEmpty": {
+    "description": "#4735 a period with no item"
+  },
+  "meCalendarInvoiceLine": "{number} · {amount}",
+  "@meCalendarInvoiceLine": {
+    "description": "#4735 an invoice item: its number, and its amount arriving formatted in its currency",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "meCalendarKindClass": "Lezione",
+  "@meCalendarKindClass": {
+    "description": "#4735 an item's kind: a class the person attends"
+  },
+  "meCalendarKindDecision": "Decisione",
+  "@meCalendarKindDecision": {
+    "description": "#4735 an item's kind"
+  },
+  "meCalendarKindInvoice": "Fattura ricevuta",
+  "@meCalendarKindInvoice": {
+    "description": "#4735 an item's kind"
+  },
+  "meCalendarKindInvoiceDue": "Fattura in scadenza",
+  "@meCalendarKindInvoiceDue": {
+    "description": "#4735 an item's kind"
+  },
+  "meCalendarKindReminder": "Sollecito ricevuto",
+  "@meCalendarKindReminder": {
+    "description": "#4735 an item's kind"
+  },
+  "meCalendarKindRequest": "Richiesta in attesa",
+  "@meCalendarKindRequest": {
+    "description": "#4735 an item's kind"
+  },
+  "meCalendarKindTeaching": "Lezione che tiene",
+  "@meCalendarKindTeaching": {
+    "description": "#4735 an item's kind"
+  },
+  "meCalendarMore": "altri {count}",
+  "meCalendarOpenBusiness": "Apri {business}",
+  "meCalendarOpenReceived": "Apri come ricevuto",
+  "meCalendarTitle": "Calendario",
+  "@meCalendarTitle": {
+    "description": "#4735 the Me calendar's page and menu entry"
   },
   "meContextPersonal": "Personale",
   "meCreateSpace": "Crea un'attività",

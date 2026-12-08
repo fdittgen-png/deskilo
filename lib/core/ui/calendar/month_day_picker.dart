@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:flutter/material.dart';
 
-import '../../../../core/i18n/format_controller.dart';
-import '../../../../core/i18n/week_start.dart';
-import '../../../../core/theme/app_radius.dart';
-import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/ui/weekday_header.dart';
+import '../../i18n/format_controller.dart';
+import '../../i18n/week_start.dart';
+import '../../theme/app_radius.dart';
+import '../../theme/app_spacing.dart';
+import '../weekday_header.dart';
 
 /// The month as a compact day picker (#478: the calendar is a picker, not
 /// the content itself): a weekday header, the month's days, a ring on

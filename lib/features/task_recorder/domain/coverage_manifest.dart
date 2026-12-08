@@ -58,6 +58,7 @@ const List<RouteCoverage> routeCoverage = [
   RouteCoverage('/me/spaces', CoverageStatus.planned, owner: '#1881 B'),
   RouteCoverage('/me/spaces/manage', CoverageStatus.planned, owner: '#1881 B'),
   RouteCoverage('/me/discover', CoverageStatus.planned, owner: '#1881 B'),
+  RouteCoverage('/me/calendar', CoverageStatus.planned, owner: '#1881 B'),
   RouteCoverage.excluded('/me/messages', ProtectedSurface.messenger),
   RouteCoverage('/me/data', CoverageStatus.planned, owner: '#1881 B'),
   RouteCoverage('/me/formats', CoverageStatus.planned, owner: '#1881 B'),

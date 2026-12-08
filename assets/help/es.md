@@ -357,6 +357,30 @@ Usted pertenece a varios espacios y quiere su propio orden. Los corazones, los g
 
 **Véase también:** [Perfiles: una cuenta, varios espacios](help:user.profile.profiles) · [Borrar mis datos](help:user.privacy.erase)
 
+### Su calendario
+
+**Público:** Todos
+
+Un solo calendario reúne las fechas de todas las empresas con las que está vinculado: sus reservas y las clases a las que asiste o que imparte, las solicitudes pendientes y las decisiones tomadas, y las facturas y recordatorios que una empresa le ha enviado, aunque no sea miembro. Su instalación lo ofrece o no.
+
+**Pasos**
+
+1. En Yo, abra el menú y elija **Calendario** (también en **Avanzado** en Yo › Yo).
+2. Elija la semana, el mes o la agenda, y avance con las flechas o **Hoy**.
+3. Toque un día para leer sus fechas. Cada una nombra su empresa, con el color de esta.
+4. Afine con **Empresa** (o **Todas las empresas**) y con **Reservas y presencia**, **Alertas y mensajes** o **Finanzas**.
+5. Toque una fecha. En una empresa de la que es miembro, esta se abre. Una factura o un recordatorio de otra empresa se abre en **Mis finanzas**, tal como lo recibió.
+
+En una pantalla ancha (una tableta en horizontal o un ordenador), las empresas y los grupos están a la izquierda, la semana, el mes o la agenda ocupan el centro, y el día elegido se detalla a la derecha. Haga clic en una fecha para verla allí con su empresa, su hora y, para un documento recibido, su número y su importe, y ábrala desde allí. Las teclas T (hoy), ← y → (el periodo anterior y el siguiente), W (semana) y M (mes) funcionan en esta página.
+
+**Conviene saber**
+
+- Una factura recibida muestra su número y su importe. No se muestra nada más de esa empresa.
+- Solo usted lee su calendario. Un asistente que actúa por usted no lo lee.
+- Si las fechas no pueden leerse, el calendario lo dice y ofrece **Reintentar**.
+
+**Véase también:** [Mantener sus espacios en orden](help:user.me.organise)
+
 ### Perfiles: una cuenta, varios espacios
 
 **Público:** Todos

@@ -445,6 +445,7 @@ void main() {
   const doors = {
     'lib/core/demo/data/till': 'demo_till_domain.dart',
     'lib/core/demo/data/reservations': 'demo_reservations_domain.dart',
+    'lib/core/demo/data/messenger': 'demo_messenger_domain.dart',
   };
   for (final MapEntry(key: dir, value: name) in doors.entries) {
     test('the Demo units under $dir reach the features only through their door (#4718)', () {

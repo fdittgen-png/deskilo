@@ -22821,6 +22821,18 @@ abstract class AppLocalizations {
   /// **'MCP interface'**
   String get featureMcpAccessTitle;
 
+  /// #4735 what the feature does
+  ///
+  /// In en, this message translates to:
+  /// **'Every date of every business you are connected to in one calendar of your own: your bookings and classes, your requests and their decisions, and the invoices and reminders a business sent you.'**
+  String get featureMeCalendarDesc;
+
+  /// #4735 the feature's name
+  ///
+  /// In en, this message translates to:
+  /// **'Your calendar'**
+  String get featureMeCalendarTitle;
+
   /// #2631 meeting rooms: featureMeetingRoomsDesc
   ///
   /// In en, this message translates to:
@@ -38978,6 +38990,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'What a business you join can see'**
   String get meBusinessSeesTitle;
+
+  /// #4735 the business filter, nothing chosen
+  ///
+  /// In en, this message translates to:
+  /// **'All businesses'**
+  String get meCalendarAllBusinesses;
+
+  /// #4735 the business filter's label
+  ///
+  /// In en, this message translates to:
+  /// **'Business'**
+  String get meCalendarBusinessFilter;
+
+  /// #4735 a period with no item
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing on these days.'**
+  String get meCalendarEmpty;
+
+  /// #4735 an invoice item: its number, and its amount arriving formatted in its currency
+  ///
+  /// In en, this message translates to:
+  /// **'{number} · {amount}'**
+  String meCalendarInvoiceLine(String number, String amount);
+
+  /// #4735 an item's kind: a class the person attends
+  ///
+  /// In en, this message translates to:
+  /// **'Class'**
+  String get meCalendarKindClass;
+
+  /// #4735 an item's kind
+  ///
+  /// In en, this message translates to:
+  /// **'Decision'**
+  String get meCalendarKindDecision;
+
+  /// #4735 an item's kind
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice received'**
+  String get meCalendarKindInvoice;
+
+  /// #4735 an item's kind
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice due'**
+  String get meCalendarKindInvoiceDue;
+
+  /// #4735 an item's kind
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder received'**
+  String get meCalendarKindReminder;
+
+  /// #4735 an item's kind
+  ///
+  /// In en, this message translates to:
+  /// **'Request waiting'**
+  String get meCalendarKindRequest;
+
+  /// #4735 an item's kind
+  ///
+  /// In en, this message translates to:
+  /// **'Class you teach'**
+  String get meCalendarKindTeaching;
+
+  /// #4735 a month's cell at the desk: how many more dates the day has than it shows
+  ///
+  /// In en, this message translates to:
+  /// **'{count} more'**
+  String meCalendarMore(int count);
+
+  /// #4735 the date pane at the desk: open the business the date belongs to
+  ///
+  /// In en, this message translates to:
+  /// **'Open {business}'**
+  String meCalendarOpenBusiness(String business);
+
+  /// #4735 the date pane at the desk: open a document a business sent, as the person received it
+  ///
+  /// In en, this message translates to:
+  /// **'Open as received'**
+  String get meCalendarOpenReceived;
+
+  /// #4735 the Me calendar's page and menu entry
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar'**
+  String get meCalendarTitle;
 
   /// #2552 the scope badge in the personal shell's header: this is the person's own layer, never a space.
   ///

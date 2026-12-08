@@ -6,11 +6,11 @@
 // keeps the selection and the queries, this file draws the row.
 import 'package:flutter/material.dart';
 
-import '../../../../core/calendar/calendar_item.dart';
-import '../../../../core/calendar/calendar_kind_labels.dart';
-import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/ui/app_sheet.dart';
+import '../../calendar/calendar_item.dart';
+import '../../calendar/calendar_kind_labels.dart';
+import '../../l10n/context_l10n.dart';
+import '../../theme/app_spacing.dart';
+import '../app_sheet.dart';
 
 /// The horizontal filter row above the feed.
 class CalendarKindChips extends StatelessWidget {

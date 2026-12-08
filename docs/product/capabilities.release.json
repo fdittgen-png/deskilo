@@ -1943,6 +1943,12 @@
       ]
     },
     {
+      "key": "meCalendar",
+      "maturity": "beta",
+      "lifecycle": "active",
+      "capabilities": []
+    },
+    {
       "key": "meetingRooms",
       "maturity": "beta",
       "lifecycle": "active",

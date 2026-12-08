@@ -3,7 +3,7 @@ import 'dart:async';
 
 import 'package:deskilo/app/shell/shell_bottom_bar.dart';
 import 'package:deskilo/app/shell/shell_center_button.dart';
-import 'package:deskilo/features/calendar/presentation/widgets/calendar_view_bar.dart'
+import 'package:deskilo/core/ui/calendar/calendar_view_bar.dart'
     show CalendarAlertsIcon;
 import 'package:deskilo/features/workspace/presentation/widgets/conversation_thread.dart';
 import 'package:flutter/material.dart';
