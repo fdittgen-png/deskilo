@@ -1824,7 +1824,7 @@ window.SETUP_L10N={
    ],
    "useCatalogue": [
     "Passes and memberships catalogue",
-    "See every membership, pass and single use the business sells on one page, the coworking's and the studio's alike: what one use is, how many uses, how long they stay valid and the price. Each entry opens the page that edits it, and a member's page shows what they hold."
+    "See every membership, pass and single use the business sells on one page, the coworking's and the studio's alike: what one use is, how many uses, how long they stay valid and the price. Each entry opens the page that edits it, and a member's page shows what they hold. With it on, a place booking beyond the month's share uses the member's passes, those expiring soonest first, and a cancellation gives the uses back."
    ]
   },
   "process": {
@@ -4071,7 +4071,7 @@ window.SETUP_L10N={
    ],
    "useCatalogue": [
     "Catalogue des abonnements et carnets",
-    "Voyez sur une seule page tous les abonnements, carnets et usages uniques que vend l'entreprise, ceux du coworking comme ceux du studio : ce qu'est un usage, combien d'usages, leur durée de validité et le prix. Chaque entrée ouvre la page qui la modifie, et la fiche d'un membre montre ce qu'il détient."
+    "Voyez sur une seule page tous les abonnements, carnets et usages uniques que vend l'entreprise, ceux du coworking comme ceux du studio : ce qu'est un usage, combien d'usages, leur durée de validité et le prix. Chaque entrée ouvre la page qui la modifie, et la fiche d'un membre montre ce qu'il détient. Activé, une réservation au-delà de la part du mois utilise les carnets du membre, ceux qui expirent le plus tôt d'abord, et une annulation rend les usages."
    ]
   },
   "process": {
@@ -6318,7 +6318,7 @@ window.SETUP_L10N={
    ],
    "useCatalogue": [
     "Katalog der Mitgliedschaften und Karten",
-    "Sehen Sie alle Mitgliedschaften, Mehrfachkarten und Einzelnutzungen des Unternehmens auf einer Seite, die des Coworkings wie die des Studios: was eine Nutzung ist, wie viele Nutzungen, wie lange sie gelten und der Preis. Jeder Eintrag öffnet die Seite, auf der er bearbeitet wird, und die Seite eines Mitglieds zeigt, was es besitzt."
+    "Sehen Sie alle Mitgliedschaften, Mehrfachkarten und Einzelnutzungen des Unternehmens auf einer Seite, die des Coworkings wie die des Studios: was eine Nutzung ist, wie viele Nutzungen, wie lange sie gelten und der Preis. Jeder Eintrag öffnet die Seite, auf der er bearbeitet wird, und die Seite eines Mitglieds zeigt, was es besitzt. Eingeschaltet nutzt eine Buchung über den Monatsanteil hinaus die Karten des Mitglieds, die zuerst ablaufenden zuerst, und eine Stornierung gibt die Nutzungen zurück."
    ]
   },
   "process": {
@@ -8565,7 +8565,7 @@ window.SETUP_L10N={
    ],
    "useCatalogue": [
     "Catálogo de abonos y bonos",
-    "Vea en una sola página todos los abonos, bonos y usos únicos que vende la empresa, los del coworking y los del estudio: qué es un uso, cuántos usos, cuánto tiempo son válidos y el precio. Cada entrada abre la página que la edita, y la ficha de un miembro muestra lo que tiene."
+    "Vea en una sola página todos los abonos, bonos y usos únicos que vende la empresa, los del coworking y los del estudio: qué es un uso, cuántos usos, cuánto tiempo son válidos y el precio. Cada entrada abre la página que la edita, y la ficha de un miembro muestra lo que tiene. Activado, una reserva más allá de la parte del mes usa los bonos del miembro, primero los que caducan antes, y una anulación devuelve los usos."
    ]
   },
   "process": {
@@ -10812,7 +10812,7 @@ window.SETUP_L10N={
    ],
    "useCatalogue": [
     "Catalogo di abbonamenti e carnet",
-    "Veda in una sola pagina tutti gli abbonamenti, i carnet e gli usi singoli che l'azienda vende, quelli del coworking come quelli dello studio: che cos'è un uso, quanti usi, quanto restano validi e il prezzo. Ogni voce apre la pagina che la modifica, e la scheda di un membro mostra ciò che possiede."
+    "Veda in una sola pagina tutti gli abbonamenti, i carnet e gli usi singoli che l'azienda vende, quelli del coworking come quelli dello studio: che cos'è un uso, quanti usi, quanto restano validi e il prezzo. Ogni voce apre la pagina che la modifica, e la scheda di un membro mostra ciò che possiede. Attivato, una prenotazione oltre la quota del mese usa i carnet del membro, prima quelli che scadono prima, e un annullamento restituisce gli usi."
    ]
   },
   "process": {

@@ -2907,6 +2907,7 @@ Everything a customer buys to use the business is listed on one page: the member
 
 - A share membership is priced by the fee band its share falls in, so changing a band changes its price here.
 - A day package is valid to the end of the month it was bought; a carnet for its months, or without end.
+- With the catalogue on, a place booking beyond the month's share spends the member's passes counted in half days, those that expire soonest first; cancelling or moving the booking gives the half days back.
 - The page is for reading and finding: an entry is still changed on the page that keeps it.
 
 ### Expense categories

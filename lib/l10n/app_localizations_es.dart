@@ -15031,7 +15031,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get featureUseCatalogueDesc =>
-      'Vea en una sola página todos los abonos, bonos y usos únicos que vende la empresa, los del coworking y los del estudio: qué es un uso, cuántos usos, cuánto tiempo son válidos y el precio. Cada entrada abre la página que la edita, y la ficha de un miembro muestra lo que tiene.';
+      'Vea en una sola página todos los abonos, bonos y usos únicos que vende la empresa, los del coworking y los del estudio: qué es un uso, cuántos usos, cuánto tiempo son válidos y el precio. Cada entrada abre la página que la edita, y la ficha de un miembro muestra lo que tiene. Activado, una reserva más allá de la parte del mes usa los bonos del miembro, primero los que caducan antes, y una anulación devuelve los usos.';
 
   @override
   String get featureUseCatalogueTitle => 'Catálogo de abonos y bonos';

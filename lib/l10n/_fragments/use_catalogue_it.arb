@@ -1,6 +1,6 @@
 {
   "featureUseCatalogueTitle": "Catalogo di abbonamenti e carnet",
-  "featureUseCatalogueDesc": "Veda in una sola pagina tutti gli abbonamenti, i carnet e gli usi singoli che l'azienda vende, quelli del coworking come quelli dello studio: che cos'è un uso, quanti usi, quanto restano validi e il prezzo. Ogni voce apre la pagina che la modifica, e la scheda di un membro mostra ciò che possiede.",
+  "featureUseCatalogueDesc": "Veda in una sola pagina tutti gli abbonamenti, i carnet e gli usi singoli che l'azienda vende, quelli del coworking come quelli dello studio: che cos'è un uso, quanti usi, quanto restano validi e il prezzo. Ogni voce apre la pagina che la modifica, e la scheda di un membro mostra ciò che possiede. Attivato, una prenotazione oltre la quota del mese usa i carnet del membro, prima quelli che scadono prima, e un annullamento restituisce gli usi.",
   "useCatalogueTitle": "Catalogo di abbonamenti e carnet",
   "useCatalogueSubtitle": "Tutto ciò che un cliente acquista per usare l'azienda. Ogni voce apre la pagina in cui si modifica.",
   "useCatalogueEmpty": "Non si vende ancora nulla.",
