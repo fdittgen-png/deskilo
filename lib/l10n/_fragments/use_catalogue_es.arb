@@ -21,6 +21,13 @@
   "heldUsesNone": "No tiene nada",
   "heldUsesLeft": "Quedan {units}",
   "heldUsesMembership": "Abono {name}",
-  "priceUnitCount": "{unit, select, session{{count, plural, one{{count} sesión} other{{count} sesiones}}} hour{{count, plural, one{{count} hora} other{{count} horas}}} half_day{{count, plural, one{{count} media jornada} other{{count} medias jornadas}}} day{{count, plural, one{{count} día} other{{count} días}}} week{{count, plural, one{{count} semana} other{{count} semanas}}} month{{count, plural, one{{count} mes} other{{count} meses}}} year{{count, plural, one{{count} año} other{{count} años}}} flat{{count, plural, one{{count} tarifa plana} other{{count} tarifas planas}}} other{{count, plural, one{{count}} other{{count}}}}}",
-  "useCatalogueLine": "{terms} · {price}"
+  "useCatalogueLine": "{terms} · {price}",
+  "priceUnitSessions": "{count, plural, one{{count} sesión} other{{count} sesiones}}",
+  "priceUnitHours": "{count, plural, one{{count} hora} other{{count} horas}}",
+  "priceUnitHalfDays": "{count, plural, one{{count} media jornada} other{{count} medias jornadas}}",
+  "priceUnitDays": "{count, plural, one{{count} día} other{{count} días}}",
+  "priceUnitWeeks": "{count, plural, one{{count} semana} other{{count} semanas}}",
+  "priceUnitMonths": "{count, plural, one{{count} mes} other{{count} meses}}",
+  "priceUnitYears": "{count, plural, one{{count} año} other{{count} años}}",
+  "priceUnitFlat": "{count, plural, one{{count} tarifa plana} other{{count} tarifas planas}}"
 }

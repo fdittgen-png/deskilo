@@ -29864,73 +29864,91 @@ class AppLocalizationsDe extends AppLocalizations {
       'Bruttopreis — was das Mitglied zahlt; die USt steckt darin.';
 
   @override
-  String priceUnitCount(String unit, int count) {
+  String priceUnitDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Tage',
+      one: '$count Tag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String priceUnitFlat(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Pauschalen',
+      one: '$count Pauschale',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String priceUnitHalfDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count halbe Tage',
+      one: '$count halber Tag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String priceUnitHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Stunden',
+      one: '$count Stunde',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String priceUnitMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Monate',
+      one: '$count Monat',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String priceUnitSessions(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
       other: '$count Einheiten',
       one: '$count Einheit',
     );
-    String _temp1 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count Stunden',
-      one: '$count Stunde',
-    );
-    String _temp2 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count halbe Tage',
-      one: '$count halber Tag',
-    );
-    String _temp3 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count Tage',
-      one: '$count Tag',
-    );
-    String _temp4 = intl.Intl.pluralLogic(
+    return '$_temp0';
+  }
+
+  @override
+  String priceUnitWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
       other: '$count Wochen',
       one: '$count Woche',
     );
-    String _temp5 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count Monate',
-      one: '$count Monat',
-    );
-    String _temp6 = intl.Intl.pluralLogic(
+    return '$_temp0';
+  }
+
+  @override
+  String priceUnitYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
       other: '$count Jahre',
       one: '$count Jahr',
     );
-    String _temp7 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count Pauschalen',
-      one: '$count Pauschale',
-    );
-    String _temp8 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count',
-      one: '$count',
-    );
-    String _temp9 = intl.Intl.selectLogic(unit, {
-      'session': '$_temp0',
-      'hour': '$_temp1',
-      'half_day': '$_temp2',
-      'day': '$_temp3',
-      'week': '$_temp4',
-      'month': '$_temp5',
-      'year': '$_temp6',
-      'flat': '$_temp7',
-      'other': '$_temp8',
-    });
-    return '$_temp9';
+    return '$_temp0';
   }
 
   @override

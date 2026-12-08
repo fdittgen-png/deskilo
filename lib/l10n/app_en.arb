@@ -38858,13 +38858,73 @@
   "@priceGrossHint": {
     "description": "Helper under price inputs clarifying gross-inclusive pricing (#537)"
   },
-  "priceUnitCount": "{unit, select, session{{count, plural, one{{count} session} other{{count} sessions}}} hour{{count, plural, one{{count} hour} other{{count} hours}}} half_day{{count, plural, one{{count} half day} other{{count} half days}}} day{{count, plural, one{{count} day} other{{count} days}}} week{{count, plural, one{{count} week} other{{count} weeks}}} month{{count, plural, one{{count} month} other{{count} months}}} year{{count, plural, one{{count} year} other{{count} years}}} flat{{count, plural, one{{count} whole} other{{count} whole}}} other{{count, plural, one{{count}} other{{count}}}}}",
-  "@priceUnitCount": {
-    "description": "#4718: a number of uses in a price unit, e.g. \"10 half days\" or \"1 session\".",
+  "priceUnitDays": "{count, plural, one{{count} day} other{{count} days}}",
+  "@priceUnitDays": {
+    "description": "#4718: a number of uses counted in days.",
     "placeholders": {
-      "unit": {
-        "type": "String"
-      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "priceUnitFlat": "{count, plural, one{{count} whole} other{{count} whole}}",
+  "@priceUnitFlat": {
+    "description": "#4718: a number of uses counted in flats.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "priceUnitHalfDays": "{count, plural, one{{count} half day} other{{count} half days}}",
+  "@priceUnitHalfDays": {
+    "description": "#4718: a number of uses counted in half days.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "priceUnitHours": "{count, plural, one{{count} hour} other{{count} hours}}",
+  "@priceUnitHours": {
+    "description": "#4718: a number of uses counted in hours.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "priceUnitMonths": "{count, plural, one{{count} month} other{{count} months}}",
+  "@priceUnitMonths": {
+    "description": "#4718: a number of uses counted in months.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "priceUnitSessions": "{count, plural, one{{count} session} other{{count} sessions}}",
+  "@priceUnitSessions": {
+    "description": "#4718: a number of uses counted in sessions.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "priceUnitWeeks": "{count, plural, one{{count} week} other{{count} weeks}}",
+  "@priceUnitWeeks": {
+    "description": "#4718: a number of uses counted in weeks.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "priceUnitYears": "{count, plural, one{{count} year} other{{count} years}}",
+  "@priceUnitYears": {
+    "description": "#4718: a number of uses counted in years.",
+    "placeholders": {
       "count": {
         "type": "int"
       }

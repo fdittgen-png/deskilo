@@ -47090,11 +47090,53 @@ abstract class AppLocalizations {
   /// **'Gross price — what the member pays; VAT is part of it.'**
   String get priceGrossHint;
 
-  /// #4718: a number of uses in a price unit, e.g. "10 half days" or "1 session".
+  /// #4718: a number of uses counted in days.
   ///
   /// In en, this message translates to:
-  /// **'{unit, select, session{{count, plural, one{{count} session} other{{count} sessions}}} hour{{count, plural, one{{count} hour} other{{count} hours}}} half_day{{count, plural, one{{count} half day} other{{count} half days}}} day{{count, plural, one{{count} day} other{{count} days}}} week{{count, plural, one{{count} week} other{{count} weeks}}} month{{count, plural, one{{count} month} other{{count} months}}} year{{count, plural, one{{count} year} other{{count} years}}} flat{{count, plural, one{{count} whole} other{{count} whole}}} other{{count, plural, one{{count}} other{{count}}}}}'**
-  String priceUnitCount(String unit, int count);
+  /// **'{count, plural, one{{count} day} other{{count} days}}'**
+  String priceUnitDays(int count);
+
+  /// #4718: a number of uses counted in flats.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} whole} other{{count} whole}}'**
+  String priceUnitFlat(int count);
+
+  /// #4718: a number of uses counted in half days.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} half day} other{{count} half days}}'**
+  String priceUnitHalfDays(int count);
+
+  /// #4718: a number of uses counted in hours.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} hour} other{{count} hours}}'**
+  String priceUnitHours(int count);
+
+  /// #4718: a number of uses counted in months.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} month} other{{count} months}}'**
+  String priceUnitMonths(int count);
+
+  /// #4718: a number of uses counted in sessions.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} session} other{{count} sessions}}'**
+  String priceUnitSessions(int count);
+
+  /// #4718: a number of uses counted in weeks.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} week} other{{count} weeks}}'**
+  String priceUnitWeeks(int count);
+
+  /// #4718: a number of uses counted in years.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} year} other{{count} years}}'**
+  String priceUnitYears(int count);
 
   /// Suffix after a gross price naming the included VAT rate (#537)
   ///

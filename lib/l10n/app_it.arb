@@ -16868,7 +16868,14 @@
   "@priceGrossHint": {
     "description": "Helper under price inputs clarifying gross-inclusive pricing (#537)"
   },
-  "priceUnitCount": "{unit, select, session{{count, plural, one{{count} sessione} other{{count} sessioni}}} hour{{count, plural, one{{count} ora} other{{count} ore}}} half_day{{count, plural, one{{count} mezza giornata} other{{count} mezze giornate}}} day{{count, plural, one{{count} giorno} other{{count} giorni}}} week{{count, plural, one{{count} settimana} other{{count} settimane}}} month{{count, plural, one{{count} mese} other{{count} mesi}}} year{{count, plural, one{{count} anno} other{{count} anni}}} flat{{count, plural, one{{count} forfait} other{{count} forfait}}} other{{count, plural, one{{count}} other{{count}}}}}",
+  "priceUnitDays": "{count, plural, one{{count} giorno} other{{count} giorni}}",
+  "priceUnitFlat": "{count, plural, one{{count} forfait} other{{count} forfait}}",
+  "priceUnitHalfDays": "{count, plural, one{{count} mezza giornata} other{{count} mezze giornate}}",
+  "priceUnitHours": "{count, plural, one{{count} ora} other{{count} ore}}",
+  "priceUnitMonths": "{count, plural, one{{count} mese} other{{count} mesi}}",
+  "priceUnitSessions": "{count, plural, one{{count} sessione} other{{count} sessioni}}",
+  "priceUnitWeeks": "{count, plural, one{{count} settimana} other{{count} settimane}}",
+  "priceUnitYears": "{count, plural, one{{count} anno} other{{count} anni}}",
   "priceVatIncluded": "IVA {rate} incl.",
   "@priceVatIncluded": {
     "description": "Suffix after a gross price naming the included VAT rate (#537)",

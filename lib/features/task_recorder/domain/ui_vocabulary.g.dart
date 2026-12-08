@@ -8132,6 +8132,7 @@ const Set<String> uiRoutes = {
   '/money/accounting/exports',
   '/money/accounting/chart',
   '/money/space-rental',
+  '/money/catalogue',
   '/money/accounting-export-profiles',
   '/money/vat-filing-profiles',
   '/accounting/connected',

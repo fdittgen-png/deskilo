@@ -21,6 +21,13 @@
   "heldUsesNone": "Non possiede nulla",
   "heldUsesLeft": "{units} rimasti",
   "heldUsesMembership": "Abbonamento {name}",
-  "priceUnitCount": "{unit, select, session{{count, plural, one{{count} sessione} other{{count} sessioni}}} hour{{count, plural, one{{count} ora} other{{count} ore}}} half_day{{count, plural, one{{count} mezza giornata} other{{count} mezze giornate}}} day{{count, plural, one{{count} giorno} other{{count} giorni}}} week{{count, plural, one{{count} settimana} other{{count} settimane}}} month{{count, plural, one{{count} mese} other{{count} mesi}}} year{{count, plural, one{{count} anno} other{{count} anni}}} flat{{count, plural, one{{count} forfait} other{{count} forfait}}} other{{count, plural, one{{count}} other{{count}}}}}",
-  "useCatalogueLine": "{terms} · {price}"
+  "useCatalogueLine": "{terms} · {price}",
+  "priceUnitSessions": "{count, plural, one{{count} sessione} other{{count} sessioni}}",
+  "priceUnitHours": "{count, plural, one{{count} ora} other{{count} ore}}",
+  "priceUnitHalfDays": "{count, plural, one{{count} mezza giornata} other{{count} mezze giornate}}",
+  "priceUnitDays": "{count, plural, one{{count} giorno} other{{count} giorni}}",
+  "priceUnitWeeks": "{count, plural, one{{count} settimana} other{{count} settimane}}",
+  "priceUnitMonths": "{count, plural, one{{count} mese} other{{count} mesi}}",
+  "priceUnitYears": "{count, plural, one{{count} anno} other{{count} anni}}",
+  "priceUnitFlat": "{count, plural, one{{count} forfait} other{{count} forfait}}"
 }

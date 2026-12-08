@@ -16868,7 +16868,14 @@
   "@priceGrossHint": {
     "description": "Helper under price inputs clarifying gross-inclusive pricing (#537)"
   },
-  "priceUnitCount": "{unit, select, session{{count, plural, one{{count} sesión} other{{count} sesiones}}} hour{{count, plural, one{{count} hora} other{{count} horas}}} half_day{{count, plural, one{{count} media jornada} other{{count} medias jornadas}}} day{{count, plural, one{{count} día} other{{count} días}}} week{{count, plural, one{{count} semana} other{{count} semanas}}} month{{count, plural, one{{count} mes} other{{count} meses}}} year{{count, plural, one{{count} año} other{{count} años}}} flat{{count, plural, one{{count} tarifa plana} other{{count} tarifas planas}}} other{{count, plural, one{{count}} other{{count}}}}}",
+  "priceUnitDays": "{count, plural, one{{count} día} other{{count} días}}",
+  "priceUnitFlat": "{count, plural, one{{count} tarifa plana} other{{count} tarifas planas}}",
+  "priceUnitHalfDays": "{count, plural, one{{count} media jornada} other{{count} medias jornadas}}",
+  "priceUnitHours": "{count, plural, one{{count} hora} other{{count} horas}}",
+  "priceUnitMonths": "{count, plural, one{{count} mes} other{{count} meses}}",
+  "priceUnitSessions": "{count, plural, one{{count} sesión} other{{count} sesiones}}",
+  "priceUnitWeeks": "{count, plural, one{{count} semana} other{{count} semanas}}",
+  "priceUnitYears": "{count, plural, one{{count} año} other{{count} años}}",
   "priceVatIncluded": "IVA {rate} incl.",
   "@priceVatIncluded": {
     "description": "Suffix after a gross price naming the included VAT rate (#537)",

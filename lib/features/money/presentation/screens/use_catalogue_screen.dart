@@ -72,7 +72,16 @@ String _editorOf(CatalogueEntry entry) => switch (entry.owner) {
 
 /// [count] uses of [unit], in words.
 String priceUnitCountText(AppLocalizations l10n, PriceUnit unit, int count) =>
-    l10n.priceUnitCount(unit.wire, count);
+    switch (unit) {
+      PriceUnit.session => l10n.priceUnitSessions(count),
+      PriceUnit.hour => l10n.priceUnitHours(count),
+      PriceUnit.halfDay => l10n.priceUnitHalfDays(count),
+      PriceUnit.day => l10n.priceUnitDays(count),
+      PriceUnit.week => l10n.priceUnitWeeks(count),
+      PriceUnit.month => l10n.priceUnitMonths(count),
+      PriceUnit.year => l10n.priceUnitYears(count),
+      PriceUnit.flat => l10n.priceUnitFlat(count),
+    };
 
 /// What [entry] holds and how long: its uses (a pass) or its allowance (a membership), then its validity.
 String _terms(AppLocalizations l10n, AppFormat format, CatalogueEntry entry) {
@@ -123,7 +132,9 @@ class _Entries extends StatelessWidget {
         child: ListTile(
           key: ValueKey('use-catalogue-open-${e.id}'),
           // a share is named by its percent, in the reader's format
-          title: Text(e.sharePct == null ? e.name : format.ratePercent(e.sharePct!)),
+          title: Text(
+            e.sharePct == null ? e.name : format.ratePercent(e.sharePct!),
+          ),
           subtitle: Text(
             l10n.useCatalogueLine(
               _terms(l10n, format, e),

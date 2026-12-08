@@ -21,6 +21,13 @@
   "heldUsesNone": "Nichts im Besitz",
   "heldUsesLeft": "{units} übrig",
   "heldUsesMembership": "Mitgliedschaft {name}",
-  "priceUnitCount": "{unit, select, session{{count, plural, one{{count} Einheit} other{{count} Einheiten}}} hour{{count, plural, one{{count} Stunde} other{{count} Stunden}}} half_day{{count, plural, one{{count} halber Tag} other{{count} halbe Tage}}} day{{count, plural, one{{count} Tag} other{{count} Tage}}} week{{count, plural, one{{count} Woche} other{{count} Wochen}}} month{{count, plural, one{{count} Monat} other{{count} Monate}}} year{{count, plural, one{{count} Jahr} other{{count} Jahre}}} flat{{count, plural, one{{count} Pauschale} other{{count} Pauschalen}}} other{{count, plural, one{{count}} other{{count}}}}}",
-  "useCatalogueLine": "{terms} · {price}"
+  "useCatalogueLine": "{terms} · {price}",
+  "priceUnitSessions": "{count, plural, one{{count} Einheit} other{{count} Einheiten}}",
+  "priceUnitHours": "{count, plural, one{{count} Stunde} other{{count} Stunden}}",
+  "priceUnitHalfDays": "{count, plural, one{{count} halber Tag} other{{count} halbe Tage}}",
+  "priceUnitDays": "{count, plural, one{{count} Tag} other{{count} Tage}}",
+  "priceUnitWeeks": "{count, plural, one{{count} Woche} other{{count} Wochen}}",
+  "priceUnitMonths": "{count, plural, one{{count} Monat} other{{count} Monate}}",
+  "priceUnitYears": "{count, plural, one{{count} Jahr} other{{count} Jahre}}",
+  "priceUnitFlat": "{count, plural, one{{count} Pauschale} other{{count} Pauschalen}}"
 }
