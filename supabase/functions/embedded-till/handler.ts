@@ -7,6 +7,9 @@
 //
 //   POST { action: "enrollment.claim", code, device_id, secret_hash, firmware, protocol, claim_request_id }
 //   POST { action: "enrollment.status", device_id, secret }
+//   POST { action: "enrollment.offer", device_id, secret, nonce, firmware, protocol, claim_request_id }
+//        #4734 -- a board without a keypad claims the code its owner was given for it with its secret and the value its
+//        QR shows now (till_terminal_claim_offered_v1, migration 1128); it asks within a budget of its own as well.
 //
 // #4454 (slice 2) -- the cashier and the board's commands (migration 0995):
 //   POST { action: "operator.request", device_id, secret, lease_hash }             the board asks for a cashier
@@ -93,6 +96,7 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const HEX64 = /^[0-9a-f]{64}$/;
 const CODE = /^[0-9A-Za-z -]{12,16}$/;
 const FIRMWARE = /^[!-~]{1,40}$/;
+const NONCE = /^[0-9a-f]{32}$/;
 
 function answer(body: unknown, status = 200): Response {
   return ok(body, status, CORS);
@@ -247,6 +251,27 @@ export async function handle(req: Request, deps: Deps): Promise<Response> {
         p_secret_hash: hash,
         p_firmware: firmware,
         p_protocol: protocol,
+        p_claim_request_id: request,
+      };
+      break;
+    }
+    case "enrollment.offer": {
+      // #4734 -- a board without a keypad asks for the code given for it: its secret and its QR's value prove it
+      const device = str(body.device_id), secret = str(body.secret), nonce = str(body.nonce);
+      const firmware = str(body.firmware), request = str(body.claim_request_id);
+      if (enrollmentMajor(body.protocol) !== PROTOCOL_MAJOR) return refused("protocol_unsupported", 400);
+      if (!UUID.test(device) || !HEX64.test(secret) || !NONCE.test(nonce) || !FIRMWARE.test(firmware) || !UUID.test(request)) {
+        return refused("pair_proof_invalid", 400);
+      }
+      // a budget per board too: however many sources ask for it, one board is asked for at a bounded pace
+      if (!deps.allow(`offer:${device}`)) return refused("rate_limited", 429);
+      fn = "till_terminal_claim_offered_v1";
+      args = {
+        p_device_id: device,
+        p_secret: secret,
+        p_offer_nonce: nonce,
+        p_firmware: firmware,
+        p_protocol: `v${PROTOCOL_MAJOR}`,
         p_claim_request_id: request,
       };
       break;

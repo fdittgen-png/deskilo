@@ -63,6 +63,62 @@ Deno.test("a board naming its protocol as {major, minor} enrolls as v1 (#4452)",
   assertEquals(d.calls[0].args.p_protocol, "v1");
 });
 
+// #4734 -- a board without a keypad asks for the code given for it, with its secret and its QR's value
+const offer = {
+  action: "enrollment.offer",
+  device_id: DEVICE,
+  secret: HASH,
+  nonce: "0123456789abcdef0123456789abcdef",
+  firmware: "a7e83a3",
+  protocol: "v1",
+  claim_request_id: REQUEST,
+};
+
+Deno.test("an offer reaches the board's own claim function with its secret and its QR's value (#4734)", async () => {
+  const d = db({ ok: true, status: "pending_approval" });
+  const res = await handle(post(offer), d.deps);
+  assertEquals(await res.json(), { ok: true, status: "pending_approval" });
+  assertEquals(d.calls, [{
+    fn: "till_terminal_claim_offered_v1",
+    args: {
+      p_device_id: DEVICE,
+      p_secret: HASH,
+      p_offer_nonce: "0123456789abcdef0123456789abcdef",
+      p_firmware: "a7e83a3",
+      p_protocol: "v1",
+      p_claim_request_id: REQUEST,
+    },
+  }]);
+});
+
+Deno.test("an offer that proves nothing, or speaks another protocol, is refused before the database (#4734)", async () => {
+  for (const [body, status, reason] of [
+    [{ ...offer, secret: "short" }, 400, "pair_proof_invalid"],
+    [{ ...offer, nonce: "0123" }, 400, "pair_proof_invalid"],
+    [{ ...offer, nonce: "0123456789ABCDEF0123456789ABCDEF" }, 400, "pair_proof_invalid"],
+    [{ ...offer, device_id: "not-a-uuid" }, 400, "pair_proof_invalid"],
+    [{ ...offer, claim_request_id: undefined }, 400, "pair_proof_invalid"],
+    [{ ...offer, protocol: "v2" }, 400, "protocol_unsupported"],
+  ] as const) {
+    const d = db();
+    const res = await handle(post(body), d.deps);
+    assertEquals([res.status, (await res.json()).reason, d.calls.length], [status, reason, 0]);
+  }
+});
+
+Deno.test("one board is asked for at a bounded pace, whatever source asks (#4734)", async () => {
+  const seen: string[] = [];
+  const d = db({ ok: true, status: "none" });
+  // every source has budget left; the board's own budget is spent
+  const allow = (key: string) => {
+    seen.push(key);
+    return !key.startsWith("offer:");
+  };
+  const res = await handle(post(offer), { ...d.deps, allow });
+  assertEquals([res.status, (await res.json()).reason, d.calls.length], [429, "rate_limited", 0]);
+  assertEquals(seen.includes(`offer:${DEVICE}`), true);
+});
+
 Deno.test("a status reaches the status function, the database's refusal comes back as it is", async () => {
   const d = db({ ok: false, reason: "device_revoked" });
   const res = await handle(post({ action: "enrollment.status", device_id: DEVICE, secret: HASH }), d.deps);
