@@ -119,34 +119,38 @@ DateTime? priceUnitSpanEnd(String unit, DateTime from, int n, tz.Location locati
     case PriceUnit.year:
       return _instant(_addMonths(s, 12 * n), location);
     case PriceUnit.halfDay:
-      // The count only grows at a candidate end, so the first candidate holding n is the end.
-      final candidates = <DateTime>[];
-      // A day holds at most two half days: the end falls no earlier than (n - 1) / 2 days after the start's.
-      for (var i = ((n - 1) ~/ 2 - 1).clamp(0, n); i <= n + 1; i++) {
-        final d0 = DateTime.utc(d.year, d.month, d.day + i);
-        final minutes = <int>[1440];
-        if (rules._inHours) {
-          final offset = i == 0 ? s.difference(d0).inMinutes : 0;
-          for (var j = 1; j <= 2; j++) {
-            minutes.add(offset + j * rules._halfMinutes);
-          }
-        } else {
-          minutes.add(rules.halfBoundaryMinutes);
-        }
-        for (final m in minutes) {
-          if (m >= 1 && m <= 1440) candidates.add(_instant(d0.add(Duration(minutes: m)), location));
-        }
-      }
-      candidates.sort();
-      for (final c in candidates) {
-        if (c.isAfter(from) && (priceUnitsIn(unit, from, c, location, rules) ?? 0) >= n) return c;
-      }
-      return null;
+      return _halfDaySpanEnd(from, n, location, rules);
     case PriceUnit.flat:
     case PriceUnit.session:
       return null;
   }
 }
+
+/// Where [n] half days from [from] end: the count only grows at a candidate end (a slot boundary, or with the hours
+/// granularity a half-day length), so the first candidate holding n is the end.
+DateTime? _halfDaySpanEnd(DateTime from, int n, tz.Location location, PriceUnitRules rules) {
+  final s = _wall(from, location);
+  final candidates = <DateTime>[];
+  // A day holds at most two half days: the end falls no earlier than (n - 1) / 2 days after the start's.
+  for (var i = ((n - 1) ~/ 2 - 1).clamp(0, n); i <= n + 1; i++) {
+    final d0 = DateTime.utc(s.year, s.month, s.day + i);
+    for (final m in _halfDayCandidateMinutes(rules, i == 0 ? s.difference(d0).inMinutes : 0)) {
+      if (m >= 1 && m <= 1440) candidates.add(_instant(d0.add(Duration(minutes: m)), location));
+    }
+  }
+  candidates.sort();
+  for (final c in candidates) {
+    if (c.isAfter(from) && (priceUnitsIn(PriceUnit.halfDay.wire, from, c, location, rules) ?? 0) >= n) return c;
+  }
+  return null;
+}
+
+/// The minutes into a day at which a half-day count can grow: midnight, and the boundary or (with the hours
+/// granularity) one and two half-day lengths after [offset], the start's minutes on its own day.
+List<int> _halfDayCandidateMinutes(PriceUnitRules rules, int offset) => [
+  1440,
+  if (rules._inHours) ...[offset + rules._halfMinutes, offset + 2 * rules._halfMinutes] else rules.halfBoundaryMinutes,
+];
 
 /// The local wall time of [instant], as a UTC value (so its arithmetic is calendar arithmetic).
 DateTime _wall(DateTime instant, tz.Location location) {
