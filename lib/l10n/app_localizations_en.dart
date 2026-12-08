@@ -14920,6 +14920,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'At month end a member receives what their participation paid for, what they actually consumed and what is left or exceeded — from the usage records, as a letter.';
 
   @override
+  String get featureUseCatalogueDesc =>
+      'See every membership, pass and single use the business sells on one page, the coworking\'s and the studio\'s alike: what one use is, how many uses, how long they stay valid and the price. Each entry opens the page that edits it, and a member\'s page shows what they hold.';
+
+  @override
+  String get featureUseCatalogueTitle => 'Passes and memberships catalogue';
+
+  @override
   String get featureValidationChainDesc =>
       'A validation rule can ask for its validations one after another, each step requested once the previous passed, and can let the owner — never an admin — validate their own act. Off: every validation is asked at once and nobody validates their own event.';
 
@@ -16689,6 +16696,22 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0 $_temp1 in all';
   }
+
+  @override
+  String heldUsesLeft(Object units) {
+    return '$units left';
+  }
+
+  @override
+  String heldUsesMembership(Object name) {
+    return 'Membership $name';
+  }
+
+  @override
+  String get heldUsesNone => 'Nothing held';
+
+  @override
+  String get heldUsesTitle => 'What they hold';
 
   @override
   String get helpContents => 'Contents';
@@ -29431,6 +29454,70 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get priceGrossHint =>
       'Gross price — what the member pays; VAT is part of it.';
+
+  @override
+  String priceUnitCount(String unit, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sessions',
+      one: '$count session',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hours',
+      one: '$count hour',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count half days',
+      one: '$count half day',
+    );
+    String _temp3 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '$count day',
+    );
+    String _temp4 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count weeks',
+      one: '$count week',
+    );
+    String _temp5 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count months',
+      one: '$count month',
+    );
+    String _temp6 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count years',
+      one: '$count year',
+    );
+    String _temp7 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count whole',
+      one: '$count whole',
+    );
+    String _temp8 = intl.Intl.selectLogic(unit, {
+      'session': '$_temp0',
+      'hour': '$_temp1',
+      'half_day': '$_temp2',
+      'day': '$_temp3',
+      'week': '$_temp4',
+      'month': '$_temp5',
+      'year': '$_temp6',
+      'flat': '$_temp7',
+      'other': '$count',
+    });
+    return '$_temp8';
+  }
 
   @override
   String priceVatIncluded(String rate) {
@@ -48492,6 +48579,87 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String usageWas(String before) {
     return 'was $before';
+  }
+
+  @override
+  String useCatalogueByBand(Object price) {
+    return '$price, by its fee band';
+  }
+
+  @override
+  String get useCatalogueEmpty => 'Nothing is sold yet.';
+
+  @override
+  String useCatalogueLine(Object price, Object terms) {
+    return '$terms · $price';
+  }
+
+  @override
+  String get useCatalogueMemberships => 'Memberships';
+
+  @override
+  String get useCatalogueNoEnd => 'without end';
+
+  @override
+  String get useCatalogueOpen => 'Edit where it is kept';
+
+  @override
+  String get useCataloguePasses => 'Passes';
+
+  @override
+  String useCatalogueQuota(int quota, String period) {
+    String _temp0 = intl.Intl.selectLogic(period, {
+      'week': 'week',
+      'month': 'month',
+      'other': 'period',
+    });
+    return '$quota per $_temp0';
+  }
+
+  @override
+  String get useCatalogueRetired => 'No longer offered';
+
+  @override
+  String useCatalogueShare(int pct) {
+    return '$pct % of the month\'s open half days';
+  }
+
+  @override
+  String get useCatalogueSingles => 'Single uses';
+
+  @override
+  String get useCatalogueSubtitle =>
+      'Everything a customer buys to use the business. Each entry opens the page where it is edited.';
+
+  @override
+  String get useCatalogueTitle => 'Passes and memberships catalogue';
+
+  @override
+  String get useCatalogueUnlimited => 'Unlimited';
+
+  @override
+  String useCatalogueValidDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '$count day',
+    );
+    return 'valid $_temp0';
+  }
+
+  @override
+  String get useCatalogueValidMonth => 'valid to the end of the month';
+
+  @override
+  String useCatalogueValidMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count months',
+      one: '$count month',
+    );
+    return 'valid $_temp0';
   }
 
   @override

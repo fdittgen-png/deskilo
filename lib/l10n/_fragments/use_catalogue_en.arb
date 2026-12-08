@@ -1,0 +1,129 @@
+{
+  "featureUseCatalogueTitle": "Passes and memberships catalogue",
+  "@featureUseCatalogueTitle": {
+    "description": "#4718: the name of the feature that shows the one catalogue of passes and memberships."
+  },
+  "featureUseCatalogueDesc": "See every membership, pass and single use the business sells on one page, the coworking's and the studio's alike: what one use is, how many uses, how long they stay valid and the price. Each entry opens the page that edits it, and a member's page shows what they hold.",
+  "@featureUseCatalogueDesc": {
+    "description": "#4718: what the passes and memberships catalogue feature does, on the features page."
+  },
+  "useCatalogueTitle": "Passes and memberships catalogue",
+  "@useCatalogueTitle": {
+    "description": "#4718: title of the Master data page listing every membership, pass and single use."
+  },
+  "useCatalogueSubtitle": "Everything a customer buys to use the business. Each entry opens the page where it is edited.",
+  "@useCatalogueSubtitle": {
+    "description": "#4718: the sentence under the catalogue page title."
+  },
+  "useCatalogueEmpty": "Nothing is sold yet.",
+  "@useCatalogueEmpty": {
+    "description": "#4718: the catalogue page when the business sells nothing yet."
+  },
+  "useCatalogueMemberships": "Memberships",
+  "@useCatalogueMemberships": {
+    "description": "#4718: section heading: memberships (recurring, with a period and an allowance)."
+  },
+  "useCataloguePasses": "Passes",
+  "@useCataloguePasses": {
+    "description": "#4718: section heading: passes of a number of uses."
+  },
+  "useCatalogueSingles": "Single uses",
+  "@useCatalogueSingles": {
+    "description": "#4718: section heading: single uses."
+  },
+  "useCatalogueRetired": "No longer offered",
+  "@useCatalogueRetired": {
+    "description": "#4718: section heading: entries no longer offered."
+  },
+  "useCatalogueShare": "{pct} % of the month's open half days",
+  "@useCatalogueShare": {
+    "description": "#4718: a coworking membership allows this share of the month's open half days.",
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "useCatalogueQuota": "{quota} per {period, select, week{week} month{month} other{period}}",
+  "@useCatalogueQuota": {
+    "description": "#4718: a studio membership allows this many uses per week or month.",
+    "placeholders": {
+      "quota": {
+        "type": "int"
+      },
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "useCatalogueUnlimited": "Unlimited",
+  "@useCatalogueUnlimited": {
+    "description": "#4718: a membership without a limit of uses."
+  },
+  "useCatalogueValidDays": "valid {count, plural, =1{{count} day} other{{count} days}}",
+  "@useCatalogueValidDays": {
+    "description": "#4718: how long a pass stays valid, in days.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "useCatalogueValidMonths": "valid {count, plural, =1{{count} month} other{{count} months}}",
+  "@useCatalogueValidMonths": {
+    "description": "#4718: how long a pass stays valid, in months.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "useCatalogueValidMonth": "valid to the end of the month",
+  "@useCatalogueValidMonth": {
+    "description": "#4718: a day package is valid to the end of the month it was bought."
+  },
+  "useCatalogueNoEnd": "without end",
+  "@useCatalogueNoEnd": {
+    "description": "#4718: a pass that never expires."
+  },
+  "useCatalogueByBand": "{price}, by its fee band",
+  "@useCatalogueByBand": {
+    "description": "#4718: a membership priced by the fee band its share falls in."
+  },
+  "useCatalogueOpen": "Edit where it is kept",
+  "@useCatalogueOpen": {
+    "description": "#4718: tooltip: open the page where this entry is edited."
+  },
+  "heldUsesTitle": "What they hold",
+  "@heldUsesTitle": {
+    "description": "#4718: on a member's page: the heading of what they hold of the catalogue."
+  },
+  "heldUsesNone": "Nothing held",
+  "@heldUsesNone": {
+    "description": "#4718: on a member's page: they hold nothing."
+  },
+  "heldUsesLeft": "{units} left",
+  "@heldUsesLeft": {
+    "description": "#4718: uses left, e.g. \"6 half days left\"."
+  },
+  "heldUsesMembership": "Membership {name}",
+  "@heldUsesMembership": {
+    "description": "#4718: a membership the member holds, by its name."
+  },
+  "priceUnitCount": "{unit, select, session{{count, plural, =1{{count} session} other{{count} sessions}}} hour{{count, plural, =1{{count} hour} other{{count} hours}}} half_day{{count, plural, =1{{count} half day} other{{count} half days}}} day{{count, plural, =1{{count} day} other{{count} days}}} week{{count, plural, =1{{count} week} other{{count} weeks}}} month{{count, plural, =1{{count} month} other{{count} months}}} year{{count, plural, =1{{count} year} other{{count} years}}} flat{{count, plural, =1{{count} whole} other{{count} whole}}} other{{count}}}",
+  "@priceUnitCount": {
+    "description": "#4718: a number of uses in a price unit, e.g. \"10 half days\" or \"1 session\".",
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "useCatalogueLine": "{terms} · {price}",
+  "@useCatalogueLine": {
+    "description": "#4718: one entry's line: its terms, then its price."
+  }
+}

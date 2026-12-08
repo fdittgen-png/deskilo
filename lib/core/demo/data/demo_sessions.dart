@@ -12,6 +12,7 @@
 // the first person waiting, a cancellation after the deadline marked late, and the same request answering the same
 // booking. Whoever reads their bookings the first time finds each state once: booked, waiting, a place given to them
 // from the list, cancelled in time and cancelled late.
+import 'package:deskilo/features/money/providers/use_catalogue_providers.dart';
 import 'package:deskilo/features/sessions/providers/session_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart' show Ref;
 import 'package:flutter_riverpod/misc.dart' show Override;
@@ -87,12 +88,40 @@ List<Override> demoSessionOverrides(
       _ => throw StateError('the Demo keeps its timetable in memory'),
     },
   ),
+  // #4718 -- the business's one catalogue: its coworking passes and shares beside the studio's products
+  useCatalogueRepositoryProvider.overrideWith(
+    (ref) => money(ref).useCatalogue
+      ..studio = (ws) async => [
+        for (final p in await ref.read(sessionProductRepositoryProvider).products(ws)) _catalogueEntryOf(p),
+      ],
+  ),
   // #3633 -- what each person holds in the reference business
   sessionHoldingsPortProvider.overrideWith((ref) {
     final now = money(ref).clock();
     return InMemorySessionHoldings((_, _) => demoSessionHoldings(DateTime(now.year, now.month, now.day)));
   }),
 ];
+
+/// #4718 -- a studio product as the catalogue lists it: counted in sessions.
+CatalogueEntry _catalogueEntryOf(SessionProduct p) => CatalogueEntry(
+  id: p.id,
+  kind: switch (p.kind) {
+    SessionProductKind.membership => UseKind.membership,
+    SessionProductKind.singleSession => UseKind.singleUse,
+    _ => UseKind.pass,
+  },
+  unit: PriceUnit.session,
+  name: p.name,
+  priceMinor: p.priceMinor,
+  currency: p.currency,
+  active: p.active,
+  owner: CatalogueOwner.studio,
+  uses: p.sessions,
+  validity: p.validityDays == null ? Validity.none : Validity.days,
+  validityDays: p.validityDays,
+  quota: p.quota,
+  quotaPeriod: p.quotaPeriod?.name,
+);
 
 /// #3633 -- what a person of the reference business holds on [today]: the ten-class pass part used, with a week frozen
 /// ahead; the membership of two classes a week, one used this week, from its monthly subscription billed to this month;

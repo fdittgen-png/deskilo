@@ -3023,6 +3023,26 @@ Un conto bancario è un unico record dell'attività: il conto in cui si importan
 - Un nome, un IBAN o un identificativo appartiene a un solo conto.
 - Un conto non più usato si archivia: i suoi estratti lo conservano.
 
+<!-- anchor: user.money.use.catalogue -->
+### Catalogo di abbonamenti e carnet
+
+**Destinatari:** Amministratore · Proprietario
+
+Tutto ciò che un cliente acquista per usare l'azienda è su una sola pagina: gli abbonamenti, i carnet di un numero di usi e gli usi singoli, quelli del coworking come quelli dello studio. Ogni voce indica che cos'è un uso (una mezza giornata, una sessione, un giorno o un'ora), quanti usi contiene o quale quota del mese consente un abbonamento, quanto restano validi gli usi e il prezzo.
+
+**Passaggi**
+
+1. Attivi **Catalogo di abbonamenti e carnet** in **Impostazioni**, poi **Funzionalità**.
+2. Apra **Impostazioni**, poi **Dati di base**, poi **Catalogo di abbonamenti e carnet**. **Abbonamenti**, **Carnet** e **Usi singoli** elencano ciò che è offerto; **Non più offerti** elenca il resto.
+3. Tocchi una voce per aprire la pagina in cui si modifica: le quote e le fasce tariffarie, i carnet e i pacchetti di giorni nella pagina di fatturazione, i pass ospite, oppure i carnet e gli abbonamenti dello studio.
+4. Nella scheda di un membro, **Ciò che possiede** mostra l'abbonamento in corso e gli usi che gli restano in ogni unità.
+
+**Da sapere**
+
+- Un abbonamento a quota è tariffato secondo la fascia in cui cade la sua quota: cambiare una fascia ne cambia qui il prezzo.
+- Un pacchetto di giorni è valido fino alla fine del mese in cui è stato acquistato; un carnet per i suoi mesi, o senza scadenza.
+- La pagina serve a leggere e a trovare: una voce si modifica sempre nella pagina che la gestisce.
+
 <!-- anchor: user.money.expense.categories -->
 ### Categorie di spesa
 

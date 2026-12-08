@@ -24064,6 +24064,18 @@ abstract class AppLocalizations {
   /// **'At month end a member receives what their participation paid for, what they actually consumed and what is left or exceeded — from the usage records, as a letter.'**
   String get featureUsageReportDesc;
 
+  /// #4718: what the passes and memberships catalogue feature does, on the features page.
+  ///
+  /// In en, this message translates to:
+  /// **'See every membership, pass and single use the business sells on one page, the coworking\'s and the studio\'s alike: what one use is, how many uses, how long they stay valid and the price. Each entry opens the page that edits it, and a member\'s page shows what they hold.'**
+  String get featureUseCatalogueDesc;
+
+  /// #4718: the name of the feature that shows the one catalogue of passes and memberships.
+  ///
+  /// In en, this message translates to:
+  /// **'Passes and memberships catalogue'**
+  String get featureUseCatalogueTitle;
+
   /// #840 - feature description
   ///
   /// In en, this message translates to:
@@ -26713,6 +26725,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{hours, plural, one{{hours} hour} other{{hours} hours}} {minutes, plural, one{{minutes} minute} other{{minutes} minutes}} in all'**
   String heldClassesTotal(int hours, int minutes);
+
+  /// #4718: uses left, e.g. "6 half days left".
+  ///
+  /// In en, this message translates to:
+  /// **'{units} left'**
+  String heldUsesLeft(Object units);
+
+  /// #4718: a membership the member holds, by its name.
+  ///
+  /// In en, this message translates to:
+  /// **'Membership {name}'**
+  String heldUsesMembership(Object name);
+
+  /// #4718: on a member's page: they hold nothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing held'**
+  String get heldUsesNone;
+
+  /// #4718: on a member's page: the heading of what they hold of the catalogue.
+  ///
+  /// In en, this message translates to:
+  /// **'What they hold'**
+  String get heldUsesTitle;
 
   /// Shown as a tooltip in help screen (help).
   ///
@@ -46885,6 +46921,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Gross price — what the member pays; VAT is part of it.'**
   String get priceGrossHint;
+
+  /// #4718: a number of uses in a price unit, e.g. "10 half days" or "1 session".
+  ///
+  /// In en, this message translates to:
+  /// **'{unit, select, session{{count, plural, =1{{count} session} other{{count} sessions}}} hour{{count, plural, =1{{count} hour} other{{count} hours}}} half_day{{count, plural, =1{{count} half day} other{{count} half days}}} day{{count, plural, =1{{count} day} other{{count} days}}} week{{count, plural, =1{{count} week} other{{count} weeks}}} month{{count, plural, =1{{count} month} other{{count} months}}} year{{count, plural, =1{{count} year} other{{count} years}}} flat{{count, plural, =1{{count} whole} other{{count} whole}}} other{{count}}}'**
+  String priceUnitCount(String unit, int count);
 
   /// Suffix after a gross price naming the included VAT rate (#537)
   ///
@@ -77479,6 +77521,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'was {before}'**
   String usageWas(String before);
+
+  /// #4718: a membership priced by the fee band its share falls in.
+  ///
+  /// In en, this message translates to:
+  /// **'{price}, by its fee band'**
+  String useCatalogueByBand(Object price);
+
+  /// #4718: the catalogue page when the business sells nothing yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is sold yet.'**
+  String get useCatalogueEmpty;
+
+  /// #4718: one entry's line: its terms, then its price.
+  ///
+  /// In en, this message translates to:
+  /// **'{terms} · {price}'**
+  String useCatalogueLine(Object price, Object terms);
+
+  /// #4718: section heading: memberships (recurring, with a period and an allowance).
+  ///
+  /// In en, this message translates to:
+  /// **'Memberships'**
+  String get useCatalogueMemberships;
+
+  /// #4718: a pass that never expires.
+  ///
+  /// In en, this message translates to:
+  /// **'without end'**
+  String get useCatalogueNoEnd;
+
+  /// #4718: tooltip: open the page where this entry is edited.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit where it is kept'**
+  String get useCatalogueOpen;
+
+  /// #4718: section heading: passes of a number of uses.
+  ///
+  /// In en, this message translates to:
+  /// **'Passes'**
+  String get useCataloguePasses;
+
+  /// #4718: a studio membership allows this many uses per week or month.
+  ///
+  /// In en, this message translates to:
+  /// **'{quota} per {period, select, week{week} month{month} other{period}}'**
+  String useCatalogueQuota(int quota, String period);
+
+  /// #4718: section heading: entries no longer offered.
+  ///
+  /// In en, this message translates to:
+  /// **'No longer offered'**
+  String get useCatalogueRetired;
+
+  /// #4718: a coworking membership allows this share of the month's open half days.
+  ///
+  /// In en, this message translates to:
+  /// **'{pct} % of the month\'s open half days'**
+  String useCatalogueShare(int pct);
+
+  /// #4718: section heading: single uses.
+  ///
+  /// In en, this message translates to:
+  /// **'Single uses'**
+  String get useCatalogueSingles;
+
+  /// #4718: the sentence under the catalogue page title.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything a customer buys to use the business. Each entry opens the page where it is edited.'**
+  String get useCatalogueSubtitle;
+
+  /// #4718: title of the Master data page listing every membership, pass and single use.
+  ///
+  /// In en, this message translates to:
+  /// **'Passes and memberships catalogue'**
+  String get useCatalogueTitle;
+
+  /// #4718: a membership without a limit of uses.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited'**
+  String get useCatalogueUnlimited;
+
+  /// #4718: how long a pass stays valid, in days.
+  ///
+  /// In en, this message translates to:
+  /// **'valid {count, plural, =1{{count} day} other{{count} days}}'**
+  String useCatalogueValidDays(int count);
+
+  /// #4718: a day package is valid to the end of the month it was bought.
+  ///
+  /// In en, this message translates to:
+  /// **'valid to the end of the month'**
+  String get useCatalogueValidMonth;
+
+  /// #4718: how long a pass stays valid, in months.
+  ///
+  /// In en, this message translates to:
+  /// **'valid {count, plural, =1{{count} month} other{{count} months}}'**
+  String useCatalogueValidMonths(int count);
 
   /// Shown as the text in me account tab (me).
   ///

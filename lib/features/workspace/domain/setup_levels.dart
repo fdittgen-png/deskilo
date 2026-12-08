@@ -178,6 +178,7 @@ const Map<SetupProcess, List<SetupLevel>> setupLevels = {
         // #3673 — invoices by e-mail, with the same sender.
         WorkspaceFeature.invoiceEmail,
         WorkspaceFeature.carnets,
+        WorkspaceFeature.useCatalogue, // #4718 the passes and memberships on one page
         WorkspaceFeature.adminInvoicing,
         WorkspaceFeature.subscriptionInvoices,
         WorkspaceFeature.usageInvoices,

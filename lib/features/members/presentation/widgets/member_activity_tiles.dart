@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/i18n/format_controller.dart';
 import '../../../money/presentation/widgets/consumption_sheet.dart';
+import '../../../money/presentation/widgets/held_uses_tile.dart';
 import '../../../money/presentation/widgets/member_billing_tiles.dart';
 import '../../../money/presentation/widgets/negotiation_card.dart';
 import '../../../workspace/domain/booking_policies.dart';
@@ -37,6 +38,9 @@ List<Widget> _memberMoneyTiles(
       memberId: m.id,
       canSell: p.contains(WorkspacePermission.issueInvoices),
     ), // #1279
+  // #4718 -- what the member holds of the business's catalogue
+  if (f.contains(WorkspaceFeature.useCatalogue) && !m.isKiosk)
+    HeldUsesTile(workspaceId: m.workspaceId, memberId: m.id),
   if (f.contains(WorkspaceFeature.viesVerification) &&
       !m.isKiosk &&
       p.contains(WorkspacePermission.issueInvoices))
