@@ -372,7 +372,7 @@ class FakePurchaseRepository
             creditorId: d.summary.supplierId ?? 'supplier-of-$purchaseId',
             creditorName: d.supplierName,
             amountCents: d.grossCents,
-            currency: d.summary.currency,
+            currency: d.summary.currency.isEmpty ? functionalCurrency : d.summary.currency,
             dueOn: d.dueOn,
             appliedCents: 0,
             remainingCents: d.grossCents,

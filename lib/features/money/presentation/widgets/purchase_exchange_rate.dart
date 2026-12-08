@@ -84,6 +84,7 @@ class _PurchaseCurrencyFieldsState
         DropdownButtonFormField<String?>(
           key: const ValueKey('purchase-currency'),
           initialValue: _currency,
+          isExpanded: true,
           decoration: InputDecoration(labelText: l10n.purchasesFxCurrency),
           items: [
             DropdownMenuItem<String?>(

@@ -48,8 +48,11 @@ void main() {
       period: kTestPeriod,
     );
     final at = money.invoices.indexWhere((x) => x.id == id);
-    money.invoices[at] = money.invoices[at]
-        .copyWith(issuedAt: kTestNow.subtract(const Duration(days: 20)));
+    money.invoices[at] = money.invoices[at].copyWith(
+      issuedAt: kTestNow.subtract(const Duration(days: 20)),
+      // #4051 the due date frozen at issue moves with it
+      dueOn: money.invoices[at].dueOn?.subtract(const Duration(days: 20)),
+    );
 
     await tester.pumpWidget(
       ProviderScope(

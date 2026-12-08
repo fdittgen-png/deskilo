@@ -44,6 +44,12 @@ static void payload(void) {
                        "&h=ab12cd3400000000000000000000000000000000000000000000000000000000"),
           "the code names the device, the board profile, the firmware, the fingerprint and the secret's hash");
     CHECK(strstr(out, "secret") == NULL, "and never a secret");
+    // the longest the payload gets: the longest profile key, a version as long as the app description holds (31) and the
+    // whole hash -- it fits PAIRING_PAYLOAD_LEN, which every buffer carrying it uses, and keeps the hash whole
+    char longest[PAIRING_PAYLOAD_LEN];
+    device_pairing_payload(&d, "ideaspark_st7789_v1", "v1.0.3+1746559-123-gb5f9d68d17x", longest, sizeof longest);
+    CHECK(strlen(longest) < sizeof longest - 1, "the longest payload fits the pairing buffer");
+    CHECK(strlen(strstr(longest, "&h=")) == 3 + 64, "and carries the secret's whole hash");
     char small[20];
     device_pairing_payload(&d, "ideaspark_st7789_v1", "1.0.3", small, sizeof small);
     CHECK(strlen(small) == sizeof small - 1, "a short buffer is cut, never overrun");

@@ -387,6 +387,8 @@ void main() {
       final i = money.invoices.indexWhere((x) => x.id == id);
       money.invoices[i] = money.invoices[i].copyWith(
         issuedAt: kTestNow.subtract(Duration(days: ageDays)),
+        // #4051 the due date frozen at issue moves with it
+        dueOn: money.invoices[i].dueOn?.subtract(Duration(days: ageDays)),
       );
       return id;
     }

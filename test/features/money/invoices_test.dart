@@ -658,8 +658,11 @@ void main() {
     final shared = <({String name, String mime, String? text})>[];
     final seeded = await seededMoney(matched: false);
     // #3587 R1-d — past its term, so the page leads with the reminder.
-    seeded.invoices[0] = seeded.invoices[0]
-        .copyWith(issuedAt: kTestNow.subtract(const Duration(days: 20)));
+    seeded.invoices[0] = seeded.invoices[0].copyWith(
+      issuedAt: kTestNow.subtract(const Duration(days: 20)),
+      // #4051 the due date frozen at issue moves with it
+      dueOn: seeded.invoices[0].dueOn?.subtract(const Duration(days: 20)),
+    );
     final money = await pumpInvoices(
       tester,
       money: seeded,
@@ -934,8 +937,11 @@ void main() {
       'exact match archives it with the Paid badge', (tester) async {
     final money = await seededMoney(matched: false);
     // #3587 R1-d — past its term, so the page leads with the reminder.
-    money.invoices[0] = money.invoices[0]
-        .copyWith(issuedAt: kTestNow.subtract(const Duration(days: 20)));
+    money.invoices[0] = money.invoices[0].copyWith(
+      issuedAt: kTestNow.subtract(const Duration(days: 20)),
+      // #4051 the due date frozen at issue moves with it
+      dueOn: money.invoices[0].dueOn?.subtract(const Duration(days: 20)),
+    );
     final events = FakeEventRepository();
     final sharedTexts = <String?>[];
     await pumpInvoices(
