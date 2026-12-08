@@ -137,10 +137,18 @@ begin
     end if;
   end if;
 
+  v_pass := gen_random_uuid();
+  -- #4718 P2b: with one catalogue, the pass is held there first
+  if public.use_catalogue_on(p_workspace_id) then
+    perform public.use_catalogue_put_guest_pass(jsonb_populate_record(null::public.guest_passes, jsonb_build_object(
+      'id', v_pass, 'workspace_id', p_workspace_id, 'offer_id', v_offer.id, 'member_id', v_member,
+      'starts_at', p_starts_at,
+      'ends_at', ((p_ends_at at time zone v_tz) + make_interval(days => p_days - 1)) at time zone v_tz)));
+  end if;
   insert into public.guest_passes
-    (workspace_id, offer_id, member_id, client_request_id, unit, units, unit_price_cents,
+    (id, workspace_id, offer_id, member_id, client_request_id, unit, units, unit_price_cents,
      amount_cents, starts_at, ends_at, reservation_ids, invoice_id, payment_event_id, sold_by)
-  values (p_workspace_id, v_offer.id, v_member, p_request_id, v_offer.unit, v_units,
+  values (v_pass, p_workspace_id, v_offer.id, v_member, p_request_id, v_offer.unit, v_units,
           v_offer.price_cents, v_amount, p_starts_at,
           ((p_ends_at at time zone v_tz) + make_interval(days => p_days - 1)) at time zone v_tz,
           v_res_ids, v_invoice, v_payment, auth.uid())

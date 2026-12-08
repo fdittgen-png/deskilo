@@ -16,6 +16,8 @@ create temp table listed (sig text primary key, tables text not null, reason tex
 insert into listed (sig, tables, reason) values
   ('use_catalogue_put_credit_use(member_credit_uses)', 'reservations',
    'writes: mirrors a carnet use into the catalogue (#4718), returns nothing, callable by the service role only'),
+  ('use_catalogue_rebalance(uuid,timestamp with time zone,uuid)', 'reservations',
+   'writes: spends and gives back a member-month''s passes from the catalogue (#4718), returns nothing, callable by the service role only'),
   ('analytics_seat_reopen(uuid)', 'desks,offices,seats',
    'callable by the service role only'),
   ('assert_member_quota(uuid,timestamp with time zone)', 'reservations',
@@ -184,7 +186,7 @@ select is((select coalesce(string_agg(l.sig, ', ' order by l.sig), '') from list
             where l.reason like 'callable by the service role only%'
               and has_function_privilege('authenticated', l.sig::regprocedure, 'execute')), '',
   'every entry listed as callable by the service role only is not executable by a signed-in client');
-select ok((select count(*) from listed) = 66, 'the list holds 66 reasoned exceptions');
+select ok((select count(*) from listed) = 67, 'the list holds 67 reasoned exceptions');
 
 select * from finish();
 rollback;
