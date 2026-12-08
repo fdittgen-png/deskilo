@@ -248,16 +248,3 @@ mixin DemoApprovals implements TillDiscountApprovalPort {
         given.percent >= pct;
   }
 }
-
-/// #4718 P4 -- [q] (an exact quantity) as whole units, or null when it is not a whole number.
-int? demoTillWhole(String q) {
-  final (units, one) = (counterQuantityUnits(q), counterQuantityUnits('1'));
-  return units % one == 0 ? units ~/ one : null;
-}
-
-/// #4718 P4 -- [receiptId]'s basket as the catalogue reads a sale: each line's id in the till's book, its item and its
-/// whole units (DemoTillUnits).
-List<({String lineId, String itemId, int? units})> demoTillUnits(String receiptId, List<TillLine>? basket) => [
-  for (final (i, l) in (basket ?? const <TillLine>[]).indexed)
-    (lineId: '$receiptId-line-${i + 1}', itemId: l.itemId, units: demoTillWhole(l.quantity)),
-];

@@ -23,6 +23,9 @@ final RegExp repositoryUse = RegExp(
 
 final RegExp importRe = RegExp("import '([^']+)'");
 
+/// #4718 -- an import or an export directive, its target in group 1: what [demoToFeatureImports] counts.
+final RegExp demoDirectiveRe = RegExp("(?:import|export) '([^']+)'");
+
 /// Source with comments and string literals removed.
 ///
 /// A scanner that reads raw text reports the comment EXPLAINING a rule as
@@ -255,11 +258,13 @@ String shortestCycle(Iterable<String> members, Iterable<String> edges) {
 
 /// #4404 -- the imports of `lib/core/demo` into each feature (the Demo mirrors the features by design, so
 /// [coreToFeatureImports] leaves it out), per feature name: a count that only falls while the move of #2495 waits.
+/// #4718 -- an `export` of feature code counts too: a door that re-exports a feature's files (the Demo till's
+/// till/demo_till_domain.dart) counts each file it exports once, so no door hides the coupling it carries.
 Map<String, int> demoToFeatureImports(Iterable<File> files) {
   final counts = <String, int>{};
   for (final file in files) {
     if (!file.path.startsWith('lib/core/demo/')) continue;
-    for (final m in importRe.allMatches(file.readAsStringSync())) {
+    for (final m in demoDirectiveRe.allMatches(file.readAsStringSync())) {
       final imp = m.group(1)!;
       final resolved = imp.startsWith('package:deskilo/')
           ? imp.replaceFirst('package:deskilo/', 'lib/')
