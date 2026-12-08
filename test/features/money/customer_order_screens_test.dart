@@ -65,12 +65,13 @@ Future<_Setup> _open(
   Set<WorkspacePermission>? permissions,
   bool withOrders = true,
   Size size = const Size(900, 1600),
+  FakeCustomerOrderRepository Function(DateTime Function() clock)? ordersOf,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   var clockNow = _now;
-  final orders = FakeCustomerOrderRepository(clock: () => clockNow);
+  final orders = (ordersOf ?? (clock) => FakeCustomerOrderRepository(clock: clock))(() => clockNow);
   final customers = FakeBillingCustomerRepository();
   final router = GoRouter(
     routes: [
@@ -79,6 +80,7 @@ Future<_Setup> _open(
       GoRoute(path: '/money/orders/:id', builder: (_, s) => Text('detail-${s.pathParameters['id']}')),
       GoRoute(path: '/money/orders/:id/edit', builder: (_, s) => Text('edit-${s.pathParameters['id']}')),
       GoRoute(path: '/money/quotes/:id', builder: (_, s) => Text('quote-${s.pathParameters['id']}')),
+      GoRoute(path: '/invoices/:id', builder: (_, s) => Text('invoice-${s.pathParameters['id']}')),
     ],
   );
   await pumpApp(
@@ -208,8 +210,9 @@ void main() {
     expect(find.byKey(const ValueKey('order-total')), findsOneWidget);
     expect(find.byKey(const ValueKey('order-wanted-by')), findsOneWidget);
     expect(find.byKey(const ValueKey('order-no-invoice-yet')), findsOneWidget);
-    // a confirmed order has no main action: nothing to confirm
-    expect(find.byType(BottomActionBar), findsNothing);
+    // a confirmed order's main action is its invoice (#4623 SO3): nothing is left to confirm
+    expect(_inBar('order-invoice'), findsOneWidget);
+    expect(_inBar('order-confirm'), findsNothing);
     await _more(tester, 'order-amend');
     expect(setup.orders.calls, contains('amend'));
     final after = await setup.orders.orderById(setup.workspaceId, 'order-1');
@@ -303,4 +306,90 @@ void main() {
     await _settle(tester);
     expect(find.text('quote-quote-9'), findsOneWidget);
   });
+
+  group('#4623 SO3 a confirmed order is invoiced once', () {
+    testWidgets('the invoice is checked against what the order froze, issued once, and the order then opens it', (
+      tester,
+    ) async {
+      final setup = await _open(tester, const CustomerOrderScreen(orderId: 'order-1'));
+      await tester.tap(_inBar('order-invoice'));
+      await _settle(tester);
+      expect(find.text(_en.orderInvoiceIntro), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('order-invoice-check')));
+      await _settle(tester);
+      expect(find.byKey(const ValueKey('order-invoice-accepted')), findsOneWidget);
+      expect(find.textContaining('345.60'), findsWidgets, reason: 'the total the order froze');
+      expect(find.byKey(const ValueKey('order-invoice-document')), findsOneWidget, reason: 'the frozen lines and their tax');
+      await tester.tap(find.byKey(const ValueKey('order-invoice-issue')));
+      await _settle(tester);
+      expect(find.byKey(const ValueKey('order-invoice-done')), findsOneWidget);
+      expect(setup.orders.calls.where((c) => c == 'invoice'), hasLength(1));
+      final again = await setup.orders.invoice(setup.workspaceId, 'order-1', draftRevision: 1, requestId: 'another');
+      expect((again.invoiceId, again.replayed), ('demo-order-invoice-order-1', true));
+      final order = await setup.orders.orderById(setup.workspaceId, 'order-1');
+      expect(order.status, OrderStatus.invoiced);
+      await tester.tap(find.byKey(const ValueKey('order-invoice-open')));
+      await _settle(tester);
+      expect(find.text('invoice-demo-order-invoice-order-1'), findsOneWidget);
+    });
+
+    testWidgets('an invoiced order opens its invoice and offers no correction', (tester) async {
+      final setup = await _open(tester, const CustomerOrderScreen(orderId: 'order-1'));
+      await setup.orders.invoice(setup.workspaceId, 'order-1', draftRevision: 1, requestId: 'r-1');
+      ProviderScope.containerOf(tester.element(find.byType(Scaffold).first))
+          .invalidate(customerOrderProvider((workspaceId: setup.workspaceId, orderId: 'order-1')));
+      await _settle(tester);
+      expect(_inBar('order-open-invoice'), findsOneWidget);
+      expect(_inBar('order-invoice'), findsNothing);
+      await expectLater(
+        setup.orders.cancel(setup.workspaceId, 'order-1', reason: 'late'),
+        throwsA(isA<OrderRefusal>()),
+      );
+    });
+
+    testWidgets('a draft, and a confirmed order with an open amendment, offer no invoice', (tester) async {
+      final setup = await _open(tester, const CustomerOrderScreen(orderId: 'order-2'));
+      expect(_inBar('order-invoice'), findsNothing);
+      await setup.orders.amend(setup.workspaceId, 'order-1');
+      await expectLater(
+        setup.orders.prepareInvoice(setup.workspaceId, 'order-1', serviceDate: _now, dueOn: _now),
+        throwsA(isA<OrderRefusal>()),
+      );
+    });
+
+    testWidgets('a lost answer to the invoicing is looked up in the order: the invoice is found, never issued twice', (
+      tester,
+    ) async {
+      final setup = await _open(
+        tester,
+        const CustomerOrderScreen(orderId: 'order-1'),
+        ordersOf: (clock) => _LostAfterInvoice(clock: clock),
+      );
+      await tester.tap(_inBar('order-invoice'));
+      await _settle(tester);
+      await tester.tap(find.byKey(const ValueKey('order-invoice-check')));
+      await _settle(tester);
+      await tester.tap(find.byKey(const ValueKey('order-invoice-issue')));
+      await _settle(tester);
+      expect(find.byKey(const ValueKey('order-invoice-done')), findsOneWidget);
+      expect(setup.orders.calls.where((c) => c == 'invoice'), hasLength(1));
+    });
+  });
+}
+
+/// A server that invoiced the order and whose answer was lost on the way back.
+class _LostAfterInvoice extends FakeCustomerOrderRepository {
+  _LostAfterInvoice({required super.clock});
+
+  @override
+  Future<QuoteConverted> invoice(
+    String workspaceId,
+    String orderId, {
+    required int draftRevision,
+    required String requestId,
+    String? reviewedDigest,
+  }) async {
+    await super.invoice(workspaceId, orderId, draftRevision: draftRevision, requestId: requestId);
+    throw StateError('the answer was lost');
+  }
 }
