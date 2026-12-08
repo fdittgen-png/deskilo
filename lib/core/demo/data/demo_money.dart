@@ -86,6 +86,15 @@ const demoStudioPasses = [
   ServiceItem(id: demoStudioPassTrialId, workspaceId: 'ws-1', name: "Cours d'essai", priceCents: 1500, active: true),
 ];
 
+/// #4718 P4 -- the space's carnet of 10 half-days and its 5-day pack as the till sells them: a catalogue item each, priced
+/// as the pass (DemoUseCatalogue names them as the passes' till items).
+const demoCarnetTenItem = 'demo-service-carnet-ten';
+const demoDayPackItem = 'demo-service-day-pack';
+const demoCoworkingPasses = [
+  ServiceItem(id: demoCarnetTenItem, workspaceId: 'ws-1', name: '10 half-days', priceCents: 15000, active: true),
+  ServiceItem(id: demoDayPackItem, workspaceId: 'ws-1', name: '5-day pack', priceCents: 4000, active: true),
+];
+
 /// #4051 -- the days the Demo business gives its customers to pay: its default payment-term profile, Net 10. An issued
 /// invoice falls due this many days after its issue day, as the server's maturity freeze sets it.
 const demoDueDays = 10;

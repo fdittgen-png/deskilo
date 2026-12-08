@@ -8,8 +8,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart' show Ref;
 import 'package:flutter_riverpod/misc.dart' show Override;
 
 import '../../../../features/money/providers/use_catalogue_providers.dart';
+import '../../../codes/dk_code.dart';
 import '../credit_repository.dart';
 import '../demo_money.dart';
+import '../demo_till_parts.dart' show demoTillRefused;
 import '../workspace_repository.dart';
 
 /// A studio product as the catalogue lists it: its kind's wire name, counted in sessions.
@@ -57,6 +59,10 @@ CatalogueEntry _studioEntry(DemoStudioProduct p) => CatalogueEntry(
   quotaPeriod: p.quotaPeriod,
 );
 
+/// #4718 P4 -- a receipt line as the till hands it over: its id in the till's book, its item and its whole units (null:
+/// not a whole number).
+typedef DemoTillUnits = ({String lineId, String itemId, int? units});
+
 class DemoUseCatalogue implements UseCatalogueRepository {
   DemoUseCatalogue(this._m);
 
@@ -71,8 +77,78 @@ class DemoUseCatalogue implements UseCatalogueRepository {
 
   String get _currency => _m.standaloneInvoiceCommands.currency;
 
-  /// #4718 P4 -- the till item named for a pass, by entry id (none: named off).
-  final _tillItems = <String, String?>{};
+  /// #4718 P4 -- the till item named for a pass, by entry id (none: named off): the space's carnet of 10 half-days and
+  /// its 5-day pack are sold at the till.
+  final _tillItems = <String, String?>{
+    'demo-carnet-demo-carnet-10': demoCarnetTenItem,
+    'demo-package-package-5': demoDayPackItem,
+  };
+
+  /// #4718 P4 -- the carnets a finalized sale wrote (`member_credits` naming its receipt line), one per unit sold.
+  final tillCarnets = <({String memberId, String productId, int halfDays, String lineId})>[];
+
+  /// #4718 P4 -- the months' extensions a finalized sale wrote (`quota_extensions` naming its receipt line), one per unit.
+  final extensions = <({String memberId, String period, int halfDays, String lineId})>[];
+
+  /// #4718 P4 -- a finalized sale of [workspaceId] to [holder], its [lines] as the till's book names them: each line
+  /// whose item is a carnet's or a day package's till item writes, per unit, a carnet or the month's extension, as
+  /// session_entitlements_on_counter_sale does (1123) with the catalogue on. A pass is sold to the person who holds it,
+  /// and whole ([DemoTillUnits.units] null); otherwise the sale is refused, unwritten.
+  void soldAtTill(String workspaceId, String? holder, List<DemoTillUnits> lines) {
+    if (!_on(workspaceId)) return;
+    final carnets = {for (final c in [...?credits?.products]) 'demo-carnet-${c.id}': c};
+    final packages = {
+      for (final p in _m.packages.where((p) => p.workspaceId == workspaceId)) 'demo-package-${p.id}': p,
+    };
+    final sold = <(String lineId, String entryId, int units)>[];
+    for (final l in lines) {
+      final entry = _tillItems.entries.where((t) => t.value == l.itemId).firstOrNull?.key;
+      if (entry == null || !(carnets.containsKey(entry) || packages.containsKey(entry))) continue;
+      if (holder == null) {
+        throw demoTillRefused(DkCode.dko07, 'a session product is sold to the person who will hold it',
+            reason: 'holder_required');
+      }
+      final units = l.units;
+      if (units == null || units < 1) {
+        throw demoTillRefused(DkCode.dko07, 'a session product is sold whole', reason: 'whole_units');
+      }
+      sold.add((l.lineId, entry, units));
+    }
+    final period = _period(_m.clock());
+    for (final (lineId, entry, units) in sold) {
+      for (var u = 0; u < units; u++) {
+        if (carnets[entry] case final c?) {
+          tillCarnets.add((memberId: holder!, productId: c.id, halfDays: c.halfDays, lineId: lineId));
+          credits!.balances[holder] = (credits!.balances[holder] ?? 0) + c.halfDays;
+        } else if (packages[entry] case final p?) {
+          extensions.add((memberId: holder!, period: period, halfDays: p.days * 2, lineId: lineId));
+        }
+      }
+    }
+  }
+
+  /// #4718 P4 -- a correction's [lines], each naming the sale line it credits and its whole units: as many of the carnets
+  /// that line sold no longer count (what is left of them leaves the balance) and as many of the months' extensions it
+  /// added are removed, as session_entitlements_on_counter_correction does (1123).
+  void correctedAtTill(List<DemoTillUnits> lines) {
+    for (final l in lines) {
+      final units = l.units ?? 0;
+      for (final c in tillCarnets.where((c) => c.lineId == l.lineId).take(units).toList()) {
+        tillCarnets.remove(c);
+        final left = credits?.balances[c.memberId] ?? 0;
+        credits?.balances[c.memberId] = left - (c.halfDays < left ? c.halfDays : left);
+      }
+      for (final e in extensions.where((e) => e.lineId == l.lineId).take(units).toList()) {
+        extensions.remove(e);
+      }
+    }
+  }
+
+  // the one catalogue switched on for the business (its raw switch, as demo_spaces reads a feature)
+  bool _on(String workspaceId) =>
+      business?.workspaces.where((w) => w.id == workspaceId).firstOrNull?.featureFlags['useCatalogue'] == true;
+
+  static String _period(DateTime d) => '${d.year}-${d.month.toString().padLeft(2, '0')}';
 
   @override
   Future<List<CatalogueEntry>> entries(String workspaceId) async => [
@@ -159,8 +235,12 @@ class DemoUseCatalogue implements UseCatalogueRepository {
       if (business case final b?) b.myMember,
     ].where((m) => m.id == memberId).firstOrNull;
     final pct = member?.subscriptionPct ?? 0;
+    // #4718 P4 -- this month's extensions count as half-days held, as the mirror holds them to the month's end
+    final month = _period(_m.clock());
+    final extended =
+        extensions.where((e) => e.memberId == memberId && e.period == month).fold(0, (n, e) => n + e.halfDays);
     return HeldUses(
-      left: {PriceUnit.halfDay: credits?.balances[memberId] ?? 0},
+      left: {PriceUnit.halfDay: (credits?.balances[memberId] ?? 0) + extended},
       memberships: [if (pct > 0) (name: '$pct', sharePct: pct)],
     );
   }

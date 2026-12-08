@@ -18,13 +18,14 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../codes/dk_code.dart';
 import '../../jurisdiction/installed_invoice_mentions.dart';
-import 'demo_money.dart' show demoStudioPassTenId, demoStudioPassTrialId;
+import 'demo_money.dart' show demoCarnetTenItem, demoDayPackItem, demoStudioPassTenId, demoStudioPassTrialId;
 import 'demo_promotions.dart';
 import 'demo_stock_registry.dart';
 import 'demo_till_drawer.dart';
 import 'demo_till_lots.dart';
 import 'demo_till_parts.dart';
 import 'demo_tse_signer.dart';
+import 'money/demo_use_catalogue.dart' show DemoUseCatalogue;
 
 /// The server's refusal: its SQLSTATE as the code, its words as the message.
 PostgrestException _refused(String code, String message, {String? reason, int? max}) => demoTillRefused(code, message, reason: reason, max: max);
@@ -35,7 +36,8 @@ const _beansName = 'Coffee beans';
 
 /// The prices, in cents, of Demo items the stock registry does not carry (the variants' T-shirt, the counter's day desk).
 const _unstocked = <String, int>{'demo-item-shirt': 1900, 'demo-item-basket': 3900, 'demo-item-apples': 1800,
-  demoDayDeskItem: 2500, demoStudioPassTenId: 12000, demoStudioPassTrialId: 1500}; // #4578 the studio's passes
+  demoDayDeskItem: 2500, demoStudioPassTenId: 12000, demoStudioPassTrialId: 1500, // #4578 the studio's passes
+  demoCarnetTenItem: 15000, demoDayPackItem: 4000}; // #4718 P4 the space's passes
 
 /// #4185 -- the service the Demo's counter sells: a day at a hot desk, no stock behind it.
 @visibleForTesting
@@ -138,7 +140,9 @@ typedef DemoSeededLine = ({String label, String quantity, String unit, int each,
 
 class DemoTill with DemoApprovals implements TillPort, TillOfflinePort, CounterBookPort, TillCopyPort, TillLotsSource {
   DemoTill({required this.country, required this.currency, required this.vatPercent, this.ready = true, this.minorDigits = 2,
-    this.drawer, this.clock, this.pricing = const DemoTillPricing(), this.tse});
+    this.drawer, this.clock, this.pricing = const DemoTillPricing(), this.tse, this.passes});
+  final DemoUseCatalogue Function()? passes; // #4718 P4 -- the passes a finalized sale writes, a correction takes back
+  void _withPasses(void Function(DemoUseCatalogue c) f) => switch (passes) { final p? => f(p()), null => null };
 
   /// #4476 -- the Demo business's discount limit and its cashier's right to change a price.
   @override final DemoTillPricing pricing;
@@ -331,6 +335,7 @@ class DemoTill with DemoApprovals implements TillPort, TillOfflinePort, CounterB
     // every accepted card tender of the sale is money taken: it counts, named or not
     sum += rec.tenders.where((t) => t.kind == 'card' && t.settles).fold<int>(0, (a, t) => a + t.amountMinor);
     if (sum != draft.totals.grossMinor) throw _refused(DkCode.dkl06, 'tender_sum');
+    _withPasses((c) => c.soldAtTill(workspaceId, rec.subjectId, demoTillUnits(receiptId, _lines[receiptId])));
     for (final t in tenders) {
       if (t.tenderId == null) {
         rec.tenders.add(CounterBookTender(id: 'demo-tender-${++_tenderSeq}', part: rec.tenders.length + 1, kind: t.kind, amountMinor: t.amountMinor, state: 'accepted'));
@@ -554,6 +559,9 @@ class DemoTill with DemoApprovals implements TillPort, TillOfflinePort, CounterB
       ));
     }
     if (made.isEmpty || gross <= 0) throw _refused(DkCode.dkl08, '{"reason":"empty"}');
+    _withPasses((c) => c.correctedAtTill([
+      for (final m in made) (lineId: m.correctsLineId!, itemId: '', units: demoTillWhole(m.quantity)),
+    ]));
     final rec = _Rec(
       id: 'demo-correction-${_book.length + 1}',
       kind: 'correction',
