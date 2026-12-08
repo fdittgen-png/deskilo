@@ -51,6 +51,13 @@ final sessionRoomsProvider = FutureProvider.family<List<SessionRoom>, String>(
   (ref, workspaceId) => ref.watch(sessionResourceRepositoryProvider).rooms(workspaceId),
 );
 
+/// #4719 -- the bookings that meet the planned classes of a room, read again whenever the rooms are (a save reads both).
+final sessionRoomClashesProvider =
+    FutureProvider.autoDispose.family<List<RoomPlaceClash>, ({String workspaceId, String roomId})>((ref, key) async {
+  await ref.watch(sessionRoomsProvider(key.workspaceId).future);
+  return ref.watch(sessionResourceRepositoryProvider).roomPlaceClashes(key.workspaceId, key.roomId);
+});
+
 /// The practitioners of [workspaceId], retired ones included, by name.
 final sessionPractitionersProvider = FutureProvider.family<List<SessionPractitioner>, String>(
   (ref, workspaceId) => ref.watch(sessionResourceRepositoryProvider).practitioners(workspaceId),

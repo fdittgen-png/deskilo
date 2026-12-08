@@ -36271,6 +36271,31 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String sessionRoomClashBooking(String person, String place) {
+    return '$person · $place';
+  }
+
+  @override
+  String sessionRoomClashWhen(String when, String className) {
+    return '$when, during $className';
+  }
+
+  @override
+  String get sessionRoomClashesHint =>
+      'Move or cancel each booking, or the class.';
+
+  @override
+  String sessionRoomClashesTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bookings meet its classes',
+      one: '1 booking meets its classes',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get sessionRoomEdit => 'Edit the room';
 
   @override
@@ -36295,7 +36320,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sessionRoomPlaceNotice =>
-      'A class room is a whole office, table or level, never a single seat. Its classes and the bookings of that place, or of a place above or in it, never overlap.';
+      'A class room is a whole office, table or level, never a single seat. It is saved even when that place is booked during its classes: those bookings are listed under the room. From then on, its classes and the bookings of that place, or of a place above or in it, never overlap.';
 
   @override
   String get sessionRoomsEmpty => 'No room yet.';

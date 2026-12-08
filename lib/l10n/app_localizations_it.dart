@@ -36587,6 +36587,31 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String sessionRoomClashBooking(String person, String place) {
+    return '$person · $place';
+  }
+
+  @override
+  String sessionRoomClashWhen(String when, String className) {
+    return '$when, durante $className';
+  }
+
+  @override
+  String get sessionRoomClashesHint =>
+      'Sposta o annulla ogni prenotazione, oppure la lezione.';
+
+  @override
+  String sessionRoomClashesTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count prenotazioni si sovrappongono alle sue lezioni',
+      one: '1 prenotazione si sovrappone alle sue lezioni',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get sessionRoomEdit => 'Modifica la sala';
 
   @override
@@ -36611,7 +36636,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get sessionRoomPlaceNotice =>
-      'Una sala corsi è un ufficio, un tavolo o un piano intero, mai una singola postazione. Le sue lezioni e le prenotazioni di quello spazio, o di uno spazio sopra o al suo interno, non si sovrappongono mai.';
+      'Una sala corsi è un ufficio, un tavolo o un piano intero, mai una singola postazione. Viene salvata anche se quello spazio è prenotato durante le sue lezioni: quelle prenotazioni sono elencate sotto la sala. Da allora, le sue lezioni e le prenotazioni di quello spazio, o di uno spazio sopra o al suo interno, non si sovrappongono mai.';
 
   @override
   String get sessionRoomsEmpty => 'Ancora nessuna sala.';
