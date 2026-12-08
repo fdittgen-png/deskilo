@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
@@ -60,7 +61,7 @@ class UseCatalogueScreen extends ConsumerWidget {
 }
 
 /// The route of the page that edits [entry] today.
-String useCatalogueEditorOf(CatalogueEntry entry) => switch (entry.owner) {
+String _editorOf(CatalogueEntry entry) => switch (entry.owner) {
   CatalogueOwner.shareLevels ||
   CatalogueOwner.carnets ||
   CatalogueOwner.dayPackages => Routes.billing,
@@ -74,10 +75,10 @@ String priceUnitCountText(AppLocalizations l10n, PriceUnit unit, int count) =>
     l10n.priceUnitCount(unit.wire, count);
 
 /// What [entry] holds and how long: its uses (a pass) or its allowance (a membership), then its validity.
-String useCatalogueTerms(AppLocalizations l10n, CatalogueEntry entry) {
+String _terms(AppLocalizations l10n, AppFormat format, CatalogueEntry entry) {
   final uses = switch (entry) {
     CatalogueEntry(kind: UseKind.membership, sharePct: final pct?) =>
-      l10n.useCatalogueShare(pct),
+      l10n.useCatalogueShare(format.ratePercent(pct)),
     CatalogueEntry(
       kind: UseKind.membership,
       quota: final q?,
@@ -121,10 +122,11 @@ class _Entries extends StatelessWidget {
         key: ValueKey('use-catalogue-${e.id}'),
         child: ListTile(
           key: ValueKey('use-catalogue-open-${e.id}'),
-          title: Text(e.name),
+          // a share is named by its percent, in the reader's format
+          title: Text(e.sharePct == null ? e.name : format.ratePercent(e.sharePct!)),
           subtitle: Text(
             l10n.useCatalogueLine(
-              useCatalogueTerms(l10n, e),
+              _terms(l10n, format, e),
               e.priceByBand ? l10n.useCatalogueByBand(price) : price,
             ),
           ),
@@ -132,7 +134,7 @@ class _Entries extends StatelessWidget {
             message: l10n.useCatalogueOpen,
             child: const Icon(Icons.chevron_right),
           ),
-          onTap: () => context.push(useCatalogueEditorOf(e)),
+          onTap: () => context.push(_editorOf(e)),
         ),
       );
     }

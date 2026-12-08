@@ -46925,7 +46925,7 @@ abstract class AppLocalizations {
   /// #4718: a number of uses in a price unit, e.g. "10 half days" or "1 session".
   ///
   /// In en, this message translates to:
-  /// **'{unit, select, session{{count, plural, =1{{count} session} other{{count} sessions}}} hour{{count, plural, =1{{count} hour} other{{count} hours}}} half_day{{count, plural, =1{{count} half day} other{{count} half days}}} day{{count, plural, =1{{count} day} other{{count} days}}} week{{count, plural, =1{{count} week} other{{count} weeks}}} month{{count, plural, =1{{count} month} other{{count} months}}} year{{count, plural, =1{{count} year} other{{count} years}}} flat{{count, plural, =1{{count} whole} other{{count} whole}}} other{{count}}}'**
+  /// **'{unit, select, session{{count, plural, one{{count} session} other{{count} sessions}}} hour{{count, plural, one{{count} hour} other{{count} hours}}} half_day{{count, plural, one{{count} half day} other{{count} half days}}} day{{count, plural, one{{count} day} other{{count} days}}} week{{count, plural, one{{count} week} other{{count} weeks}}} month{{count, plural, one{{count} month} other{{count} months}}} year{{count, plural, one{{count} year} other{{count} years}}} flat{{count, plural, one{{count} whole} other{{count} whole}}} other{{count, plural, one{{count}} other{{count}}}}}'**
   String priceUnitCount(String unit, int count);
 
   /// Suffix after a gross price naming the included VAT rate (#537)
@@ -77591,7 +77591,7 @@ abstract class AppLocalizations {
   /// #4718: a studio membership allows this many uses per week or month.
   ///
   /// In en, this message translates to:
-  /// **'{quota} per {period, select, week{week} month{month} other{period}}'**
+  /// **'{quota, plural, one{{quota} per {period, select, week{week} month{month} other{period}}} other{{quota} per {period, select, week{week} month{month} other{period}}}}'**
   String useCatalogueQuota(int quota, String period);
 
   /// #4718: section heading: entries no longer offered.
@@ -77600,11 +77600,11 @@ abstract class AppLocalizations {
   /// **'No longer offered'**
   String get useCatalogueRetired;
 
-  /// #4718: a coworking membership allows this share of the month's open half days.
+  /// #4718: a coworking membership allows this share (a formatted percent) of the month's open half days.
   ///
   /// In en, this message translates to:
-  /// **'{pct} % of the month\'s open half days'**
-  String useCatalogueShare(int pct);
+  /// **'{share} of the month\'s open half days'**
+  String useCatalogueShare(String share);
 
   /// #4718: section heading: single uses.
   ///
@@ -77633,7 +77633,7 @@ abstract class AppLocalizations {
   /// #4718: how long a pass stays valid, in days.
   ///
   /// In en, this message translates to:
-  /// **'valid {count, plural, =1{{count} day} other{{count} days}}'**
+  /// **'valid {count, plural, one{{count} day} other{{count} days}}'**
   String useCatalogueValidDays(int count);
 
   /// #4718: a day package is valid to the end of the month it was bought.
@@ -77645,7 +77645,7 @@ abstract class AppLocalizations {
   /// #4718: how long a pass stays valid, in months.
   ///
   /// In en, this message translates to:
-  /// **'valid {count, plural, =1{{count} month} other{{count} months}}'**
+  /// **'valid {count, plural, one{{count} month} other{{count} months}}'**
   String useCatalogueValidMonths(int count);
 
   /// Shown as the text in me account tab (me).

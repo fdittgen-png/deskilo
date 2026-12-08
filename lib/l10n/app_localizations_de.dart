@@ -29809,7 +29809,13 @@ class AppLocalizationsDe extends AppLocalizations {
       other: '$count Pauschalen',
       one: '$count Pauschale',
     );
-    String _temp8 = intl.Intl.selectLogic(unit, {
+    String _temp8 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count',
+      one: '$count',
+    );
+    String _temp9 = intl.Intl.selectLogic(unit, {
       'session': '$_temp0',
       'hour': '$_temp1',
       'half_day': '$_temp2',
@@ -29818,9 +29824,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'month': '$_temp5',
       'year': '$_temp6',
       'flat': '$_temp7',
-      'other': '$count',
+      'other': '$_temp8',
     });
-    return '$_temp8';
+    return '$_temp9';
   }
 
   @override
@@ -49196,15 +49202,26 @@ class AppLocalizationsDe extends AppLocalizations {
       'month': 'Monat',
       'other': 'Zeitraum',
     });
-    return '$quota pro $_temp0';
+    String _temp1 = intl.Intl.selectLogic(period, {
+      'week': 'Woche',
+      'month': 'Monat',
+      'other': 'Zeitraum',
+    });
+    String _temp2 = intl.Intl.pluralLogic(
+      quota,
+      locale: localeName,
+      other: '$quota pro $_temp0',
+      one: '$quota pro $_temp1',
+    );
+    return '$_temp2';
   }
 
   @override
   String get useCatalogueRetired => 'Nicht mehr angeboten';
 
   @override
-  String useCatalogueShare(int pct) {
-    return '$pct % der offenen halben Tage des Monats';
+  String useCatalogueShare(String share) {
+    return '$share der offenen halben Tage des Monats';
   }
 
   @override

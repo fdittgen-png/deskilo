@@ -5,6 +5,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../providers/use_catalogue_providers.dart';
@@ -23,6 +24,7 @@ class HeldUsesTile extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
+    final format = appFormatOf(context);
     final key = (workspaceId: workspaceId, memberId: memberId);
     return AsyncReadBody<HeldUses>.part(
       value: ref.watch(heldUsesProvider(key)),
@@ -36,7 +38,7 @@ class HeldUsesTile extends ConsumerWidget {
               ? l10n.heldUsesNone
               : [
                   for (final m in held.memberships)
-                    l10n.heldUsesMembership(m.name),
+                    l10n.heldUsesMembership(m.sharePct == null ? m.name : format.ratePercent(m.sharePct!)),
                   for (final MapEntry(key: unit, value: n) in held.left.entries)
                     if (n > 0)
                       l10n.heldUsesLeft(priceUnitCountText(l10n, unit, n)),

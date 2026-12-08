@@ -273,7 +273,9 @@ List<RouteBase> _purchaseRoutes(RouteEnv env) {
     // #4718 — the one catalogue of passes and memberships (Master data).
     GoRoute(
       path: Routes.useCatalogue,
-      redirect: env.guard(const RouteAccess(features: [WorkspaceFeature.useCatalogue], to: '/money')),
+      redirect: env.guard(
+        const RouteAccess(features: [WorkspaceFeature.useCatalogue], permission: WorkspacePermission.manageBilling, to: '/money'),
+      ),
       builder: (context, state) => const UseCatalogueScreen(),
     ),
     GoRoute(

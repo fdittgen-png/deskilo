@@ -8,11 +8,11 @@
   "useCataloguePasses": "Carnet",
   "useCatalogueSingles": "Usi singoli",
   "useCatalogueRetired": "Non più offerti",
-  "useCatalogueShare": "{pct} % delle mezze giornate aperte del mese",
-  "useCatalogueQuota": "{quota} a {period, select, week{settimana} month{mese} other{periodo}}",
+  "useCatalogueShare": "{share} delle mezze giornate aperte del mese",
+  "useCatalogueQuota": "{quota, plural, one{{quota} a {period, select, week{settimana} month{mese} other{periodo}}} other{{quota} a {period, select, week{settimana} month{mese} other{periodo}}}}",
   "useCatalogueUnlimited": "Illimitato",
-  "useCatalogueValidDays": "valido {count, plural, =1{{count} giorno} other{{count} giorni}}",
-  "useCatalogueValidMonths": "valido {count, plural, =1{{count} mese} other{{count} mesi}}",
+  "useCatalogueValidDays": "valido {count, plural, one{{count} giorno} other{{count} giorni}}",
+  "useCatalogueValidMonths": "valido {count, plural, one{{count} mese} other{{count} mesi}}",
   "useCatalogueValidMonth": "valido fino a fine mese",
   "useCatalogueNoEnd": "senza scadenza",
   "useCatalogueByBand": "{price}, secondo la sua fascia tariffaria",
@@ -21,6 +21,6 @@
   "heldUsesNone": "Non possiede nulla",
   "heldUsesLeft": "{units} rimasti",
   "heldUsesMembership": "Abbonamento {name}",
-  "priceUnitCount": "{unit, select, session{{count, plural, =1{{count} sessione} other{{count} sessioni}}} hour{{count, plural, =1{{count} ora} other{{count} ore}}} half_day{{count, plural, =1{{count} mezza giornata} other{{count} mezze giornate}}} day{{count, plural, =1{{count} giorno} other{{count} giorni}}} week{{count, plural, =1{{count} settimana} other{{count} settimane}}} month{{count, plural, =1{{count} mese} other{{count} mesi}}} year{{count, plural, =1{{count} anno} other{{count} anni}}} flat{{count, plural, =1{{count} forfait} other{{count} forfait}}} other{{count}}}",
+  "priceUnitCount": "{unit, select, session{{count, plural, one{{count} sessione} other{{count} sessioni}}} hour{{count, plural, one{{count} ora} other{{count} ore}}} half_day{{count, plural, one{{count} mezza giornata} other{{count} mezze giornate}}} day{{count, plural, one{{count} giorno} other{{count} giorni}}} week{{count, plural, one{{count} settimana} other{{count} settimane}}} month{{count, plural, one{{count} mese} other{{count} mesi}}} year{{count, plural, one{{count} anno} other{{count} anni}}} flat{{count, plural, one{{count} forfait} other{{count} forfait}}} other{{count, plural, one{{count}} other{{count}}}}}",
   "useCatalogueLine": "{terms} · {price}"
 }

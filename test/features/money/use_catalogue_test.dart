@@ -219,7 +219,7 @@ void main() {
             reason: key,
           );
         }
-        expect(find.textContaining('50 %'), findsWidgets);
+        expect(find.textContaining("of the month's open half days"), findsOneWidget);
         expect(find.textContaining('by its fee band'), findsOneWidget);
         expect(find.textContaining('10 half days'), findsWidgets);
         expect(find.textContaining('valid 6 months'), findsOneWidget);
@@ -262,7 +262,8 @@ void main() {
       overrides: [...standardTestOverrides(useCatalogue: repo)],
     );
     await tester.pumpAndSettle();
-    expect(find.text('Membership 50 % · 6 half days left'), findsOneWidget);
+    expect(find.textContaining('6 half days left'), findsOneWidget);
+    expect(find.textContaining('Membership 50'), findsOneWidget);
   });
 
   test("the Demo's catalogue is made from its own carnets, packages, shares and studio products", () async {

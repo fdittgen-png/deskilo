@@ -4,10 +4,58 @@
 // offer, priced by the band they fall in; its carnets and day packages as passes of half-days; the studio's passes and
 // memberships as they are. What a person holds is their carnet half-days left and their share in force. Read from the
 // stores each time, so an edit in the Demo shows here at once.
+import 'package:flutter_riverpod/flutter_riverpod.dart' show Ref;
+import 'package:flutter_riverpod/misc.dart' show Override;
+
 import '../../../../features/money/providers/use_catalogue_providers.dart';
 import '../credit_repository.dart';
 import '../demo_money.dart';
 import '../workspace_repository.dart';
+
+/// A studio product as the catalogue lists it: its kind's wire name, counted in sessions.
+typedef DemoStudioProduct = ({
+  String id,
+  String kind,
+  String name,
+  int priceMinor,
+  String currency,
+  bool active,
+  int? sessions,
+  int? validityDays,
+  int? quota,
+  String? quotaPeriod,
+});
+
+/// The Demo's catalogue for the open space, with [studio] the studio's products of a business.
+Override demoUseCatalogueOverride(
+  DemoMoney Function(Ref ref) money,
+  Future<List<DemoStudioProduct>> Function(Ref ref, String workspaceId) studio,
+) => useCatalogueRepositoryProvider.overrideWith(
+  (ref) => money(ref).useCatalogue
+    ..studio = (ws) async => [
+      for (final p in await studio(ref, ws)) _studioEntry(p),
+    ],
+);
+
+CatalogueEntry _studioEntry(DemoStudioProduct p) => CatalogueEntry(
+  id: p.id,
+  kind: switch (p.kind) {
+    'membership' => UseKind.membership,
+    'single_session' => UseKind.singleUse,
+    _ => UseKind.pass,
+  },
+  unit: PriceUnit.session,
+  name: p.name,
+  priceMinor: p.priceMinor,
+  currency: p.currency,
+  active: p.active,
+  owner: CatalogueOwner.studio,
+  uses: p.sessions,
+  validity: p.validityDays == null ? Validity.none : Validity.days,
+  validityDays: p.validityDays,
+  quota: p.quota,
+  quotaPeriod: p.quotaPeriod,
+);
 
 class DemoUseCatalogue implements UseCatalogueRepository {
   DemoUseCatalogue(this._m);
@@ -45,7 +93,7 @@ class DemoUseCatalogue implements UseCatalogueRepository {
             id: 'demo-share-$pct',
             kind: UseKind.membership,
             unit: PriceUnit.halfDay,
-            name: '$pct %',
+            name: '$pct',
             priceMinor: feeOf(pct),
             currency: _currency,
             active: true,
@@ -97,7 +145,7 @@ class DemoUseCatalogue implements UseCatalogueRepository {
     final pct = member?.subscriptionPct ?? 0;
     return HeldUses(
       left: {PriceUnit.halfDay: credits?.balances[memberId] ?? 0},
-      memberships: [if (pct > 0) (name: '$pct %', sharePct: pct)],
+      memberships: [if (pct > 0) (name: '$pct', sharePct: pct)],
     );
   }
 }

@@ -13,6 +13,8 @@ import '../../../../l10n/app_localizations.dart';
 import '../../domain/vies_check.dart';
 import '../../providers/vies_providers.dart';
 
+export 'held_uses_tile.dart' show HeldUsesTile; // #4718 the member page's money tiles
+
 export 'member_carnet_tile.dart';
 export 'member_tax_certificates.dart';
 

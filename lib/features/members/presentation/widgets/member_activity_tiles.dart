@@ -6,7 +6,6 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/i18n/format_controller.dart';
 import '../../../money/presentation/widgets/consumption_sheet.dart';
-import '../../../money/presentation/widgets/held_uses_tile.dart';
 import '../../../money/presentation/widgets/member_billing_tiles.dart';
 import '../../../money/presentation/widgets/negotiation_card.dart';
 import '../../../workspace/domain/booking_policies.dart';
