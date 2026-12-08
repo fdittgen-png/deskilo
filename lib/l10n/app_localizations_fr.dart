@@ -10272,7 +10272,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get diagnosticsPerformanceTab => 'Performance';
+  String get diagnosticsPerformanceTab => 'Temps de chargement';
 
   @override
   String diagnosticsSpanLine(String duration, String started) {

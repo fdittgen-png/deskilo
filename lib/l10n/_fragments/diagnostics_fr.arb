@@ -13,7 +13,7 @@
   "settingUnitMs": "millisecondes",
   "diagnosticsTitle": "Diagnostic",
   "diagnosticsErrorsTab": "Erreurs",
-  "diagnosticsPerformanceTab": "Performance",
+  "diagnosticsPerformanceTab": "Temps de chargement",
   "diagnosticsWindow": "{hours, plural, one{{hours} dernière heure} other{{hours} dernières heures}}",
   "diagnosticsForms": "Formulaires, les plus lents d'abord",
   "diagnosticsFormLine": "{opened} · d'habitude {p50} · lent {p95}",

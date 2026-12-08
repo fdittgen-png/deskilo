@@ -5872,7 +5872,7 @@
   "diagnosticsNone": "Pas encore de temps. Une entreprise les envoie une fois Temps des formulaires activé et les rapports d'erreur autorisés par ses membres.",
   "diagnosticsOpened": "{n, plural, one{Ouvert {n} fois} other{Ouvert {n} fois}}",
   "diagnosticsPartLine": "{times} · {total} en tout · lent {p95} · le plus long {max}",
-  "diagnosticsPerformanceTab": "Performance",
+  "diagnosticsPerformanceTab": "Temps de chargement",
   "diagnosticsSpanLine": "{duration}, à partir de {started} après l'ouverture",
   "diagnosticsTimes": "{n, plural, one{{n} fois} other{{n} fois}}",
   "diagnosticsTitle": "Diagnostic",
