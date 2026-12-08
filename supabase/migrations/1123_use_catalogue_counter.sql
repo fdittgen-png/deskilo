@@ -100,6 +100,7 @@ begin
     'the person holds nothing that pays for this session');
 end;
 $function$;
+revoke execute on function public.session_entitlement_take(uuid, uuid) from public, anon, authenticated;
 
 -- restates 1073: what the use took comes back (its units, one for a session)
 create or replace function public.session_entitlement_give_back(p_workspace_id uuid, p_booking_id uuid)
@@ -124,6 +125,7 @@ begin
   return jsonb_build_object('given_back', true, 'use_id', v_use.id, 'entitlement_id', v_use.entitlement_id);
 end;
 $function$;
+revoke execute on function public.session_entitlement_give_back(uuid, uuid) from public, anon, authenticated;
 
 -- ── every pass a till key ──────────────────────────────────────────────────────────────────────────────────────────────
 -- The last day a pass bought on [p_from] is valid, by its product's rule: days, months, to the end of the month, or none.
@@ -225,6 +227,7 @@ begin
   return null;
 end;
 $function$;
+revoke execute on function public.session_entitlements_on_counter_sale() from public, anon, authenticated;
 
 -- restates 1077: a corrected sale also removes the carnets and month's extensions it sold
 create or replace function public.session_entitlements_on_counter_correction()
@@ -273,6 +276,7 @@ begin
   return null;
 end;
 $function$;
+revoke execute on function public.session_entitlements_on_counter_correction() from public, anon, authenticated;
 
 -- ── who names a pass's till key ───────────────────────────────────────────────────────────────────────────────────────
 -- [p_item_id] becomes the till item that sells the coworking pass [p_product_id] (a carnet or a day package), or none when

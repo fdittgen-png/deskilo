@@ -189,7 +189,7 @@ abstract interface class UseCatalogueRepository {
 
   Future<HeldUses> held(String workspaceId, String memberId);
 
-  /// #4718 P4 -- names [itemId] the till item that sells the pass [entryId] of [workspaceId], or none when null; null
-  /// when done.
-  Future<TillKeyRefusal?> setTillItem(String workspaceId, String entryId, String? itemId);
+  /// #4718 P4 -- names [itemId] the till item that sells the pass [entryId] of [workspaceId], or none when null. A refusal
+  /// is thrown as the server's (DKO16, its reason in the detail).
+  Future<void> setTillItem(String workspaceId, String entryId, String? itemId);
 }

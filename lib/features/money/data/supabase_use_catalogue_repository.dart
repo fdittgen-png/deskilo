@@ -4,7 +4,6 @@
 // under the table's row policies; what a person holds is `use_catalogue_balance_v1`.
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../../../core/codes/dk_code.dart';
 import '../../../core/data/paged_fetch.dart' show fetchAllPages;
 import '../domain/use_catalogue.dart';
 
@@ -32,22 +31,10 @@ class SupabaseUseCatalogueRepository implements UseCatalogueRepository {
   }
 
   @override
-  Future<TillKeyRefusal?> setTillItem(String workspaceId, String entryId, String? itemId) async {
-    try {
-      await _client.rpc<Object?>(
-        'use_catalogue_set_till_item_v1',
-        params: {'p_workspace_id': workspaceId, 'p_product_id': entryId, 'p_item_id': itemId},
-      );
-      return null;
-    } on PostgrestException catch (e) {
-      // trace-exempt: a refusal is the answer, said on the page; the server logged its cause
-      return switch ((e.code, e.details?.toString() ?? '')) {
-        (DkCode.dko16, final d) when d.contains('item_taken') => TillKeyRefusal.itemTaken,
-        (DkCode.dko16, final d) when d.contains('not_allowed') => TillKeyRefusal.notAllowed,
-        _ => TillKeyRefusal.failed,
-      };
-    }
-  }
+  Future<void> setTillItem(String workspaceId, String entryId, String? itemId) => _client.rpc<Object?>(
+    'use_catalogue_set_till_item_v1',
+    params: {'p_workspace_id': workspaceId, 'p_product_id': entryId, 'p_item_id': itemId},
+  );
 
   @override
   Future<HeldUses> held(String workspaceId, String memberId) async =>

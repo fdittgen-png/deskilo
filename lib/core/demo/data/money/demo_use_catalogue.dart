@@ -81,12 +81,11 @@ class DemoUseCatalogue implements UseCatalogueRepository {
   ];
 
   @override
-  Future<TillKeyRefusal?> setTillItem(String workspaceId, String entryId, String? itemId) async {
+  Future<void> setTillItem(String workspaceId, String entryId, String? itemId) async {
     if (itemId != null && _tillItems.entries.any((t) => t.key != entryId && t.value == itemId)) {
-      return TillKeyRefusal.itemTaken;
+      throw useCatalogueTillItemTaken;
     }
     _tillItems[entryId] = itemId;
-    return null;
   }
 
   Future<List<CatalogueEntry>> _offered(String workspaceId) async {

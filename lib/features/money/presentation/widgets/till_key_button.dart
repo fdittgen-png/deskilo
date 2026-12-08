@@ -15,18 +15,18 @@ import '../../domain/service_item.dart';
 import '../../providers/money_providers.dart' show allServicesProvider;
 import '../../providers/use_catalogue_providers.dart';
 
-/// The button that names the till item selling [entry] of [workspaceId]; [onChanged] after a change.
+/// The button that names the till item selling [entry] of [workspaceId]; [afterChange] after a change.
 class TillKeyButton extends ConsumerWidget {
   const TillKeyButton({
     super.key,
     required this.workspaceId,
     required this.entry,
-    required this.onChanged,
+    required this.afterChange,
   });
 
   final String workspaceId;
   final CatalogueEntry entry;
-  final Future<void> Function() onChanged;
+  final Future<void> Function() afterChange;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -54,9 +54,9 @@ class TillKeyButton extends ConsumerWidget {
     );
     if (chosen == null || chosen.item == entry.catalogueItemId) return;
     final refusal = await ref
-        .read(useCatalogueRepositoryProvider)
-        .setTillItem(workspaceId, entry.id, chosen.item);
-    await onChanged();
+        .read(tillKeyCommandsProvider)
+        .set(workspaceId, entry, chosen.item);
+    await afterChange();
     if (refusal == null || !context.mounted) return;
     AppSnack.error(context, switch (refusal) {
       TillKeyRefusal.itemTaken => l10n.useCatalogueTillItemTaken,
@@ -100,6 +100,7 @@ class _TillKeyDialogState extends ConsumerState<_TillKeyDialog> {
       ),
       actions: [
         TextButton(
+          key: const ValueKey('use-catalogue-till-cancel'),
           onPressed: () => Navigator.of(context).pop(),
           child: Text(material.cancelButtonLabel),
         ),

@@ -5360,6 +5360,7 @@ const Set<String> uiKeys = {
   'usage-report-button-face',
   'use-catalogue-add',
   'use-catalogue-none',
+  'use-catalogue-till-cancel',
   'use-catalogue-till-item',
   'use-catalogue-till-save',
   'used-by',

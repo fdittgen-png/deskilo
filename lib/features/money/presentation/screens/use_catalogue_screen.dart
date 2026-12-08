@@ -118,7 +118,7 @@ class UseCatalogueScreen extends ConsumerWidget {
                           onSetActive: setActive,
                           sessionsOnly: sessionsOnly,
                           tillKeys: tillKeys
-                              ? (workspaceId: workspaceId, names: itemNames, onChanged: refresh)
+                              ? (workspaceId: workspaceId, names: itemNames, afterChange: refresh)
                               : null,
                         ),
                       ),
@@ -196,7 +196,7 @@ class _Entries extends StatelessWidget {
   final bool sessionsOnly;
 
   /// Where till keys are named: the business, its items' names, and what to do after a change; null where they are not.
-  final ({String workspaceId, Map<String, String> names, Future<void> Function() onChanged})? tillKeys;
+  final ({String workspaceId, Map<String, String> names, Future<void> Function() afterChange})? tillKeys;
 
   /// The action that opens [e]: its sheet here, the page that edits it, or nothing (the studio's own page, read only).
   VoidCallback? _tap(BuildContext context, CatalogueEntry e) {
@@ -209,7 +209,7 @@ class _Entries extends StatelessWidget {
   Widget? _tillKey(CatalogueEntry e) {
     final t = tillKeys;
     if (t == null || !e.takesTillKey || !e.active) return null;
-    return TillKeyButton(workspaceId: t.workspaceId, entry: e, onChanged: t.onChanged);
+    return TillKeyButton(workspaceId: t.workspaceId, entry: e, afterChange: t.afterChange);
   }
 
   /// Offering [e] again, or no longer, where its editor is in place.
