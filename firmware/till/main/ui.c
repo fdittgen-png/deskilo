@@ -9,6 +9,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "cfg.h"
+#include "device.h"
 #include "money_text.h"
 #include "strings.h"
 #include "trace.h"
@@ -223,7 +224,9 @@ static void calibrate_cb(lv_event_t *e);
 
 // ---- the pairing code (#4474): the QR the app scans, over everything, on every board ----
 static lv_obj_t *s_pairing;
-static char s_pair_payload[192], s_pair_fp[12], s_pair_readable[READABLE_CODE_LEN];
+// the QR's text whole: a shorter copy cut the secret's hash of a board whose firmware version is long, and the app
+// refused its QR ("No board shows this code")
+static char s_pair_payload[PAIRING_PAYLOAD_LEN], s_pair_fp[12], s_pair_readable[READABLE_CODE_LEN];
 bool ui_pairing_shown(void) { return s_pairing != NULL; }
 static void pairing_close_cb(lv_event_t *e) {
     if (s_pairing) { lv_obj_del(s_pairing); s_pairing = NULL; }
