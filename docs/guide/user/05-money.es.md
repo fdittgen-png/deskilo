@@ -609,6 +609,27 @@ Una cuenta bancaria es un único registro de la empresa: la cuenta en la que se 
 - Un nombre, un IBAN o un identificador pertenece a una sola cuenta.
 - Una cuenta que ya no se usa se archiva: sus extractos la conservan.
 
+<!-- anchor: user.money.use.catalogue -->
+### Catálogo de abonos y bonos
+
+**Público:** Administrador/a · Propietario
+
+Todo lo que un cliente compra para usar la empresa aparece en una sola página: los abonos, los bonos de un número de usos y los usos únicos, los del coworking y los del estudio. Cada entrada indica qué es un uso (media jornada, una sesión, un día o una hora), cuántos usos contiene o qué parte del mes permite un abono, cuánto tiempo son válidos los usos y el precio.
+
+**Pasos**
+
+1. Active **Catálogo de abonos y bonos** en **Ajustes** y luego **Funciones**.
+2. Abra **Ajustes**, luego **Datos maestros** y luego **Catálogo de abonos y bonos**. **Abonos**, **Bonos** y **Usos únicos** listan lo que se ofrece; **Ya no se ofrecen** lista el resto.
+3. Toque una entrada para abrir la página donde se edita: las cuotas y los tramos de tarifa, los bonos y los paquetes de días en la página de facturación, los pases de invitado, o los bonos y abonos del estudio.
+4. En la ficha de un miembro, **Lo que tiene** muestra su abono en vigor y los usos que le quedan en cada unidad.
+
+**Conviene saber**
+
+- Un abono por cuota se tarifa según el tramo en que cae su cuota: cambiar un tramo cambia aquí su precio.
+- Un paquete de días es válido hasta el final del mes en que se compró; un bono durante sus meses, o sin caducidad.
+- Con el catálogo activado, una reserva de puesto más allá de la parte del mes usa los bonos del miembro contados en medias jornadas, primero los que caducan antes; anular o mover la reserva devuelve las medias jornadas.
+- La página sirve para leer y encontrar: una entrada se sigue cambiando en la página que la gestiona.
+
 <!-- anchor: user.money.expense.categories -->
 ### Categorías de gastos
 
@@ -712,7 +733,7 @@ Un perfil de pago dice cuándo vence una factura o una factura de proveedor: los
 - Una factura de proveedor propone su vencimiento según el perfil de su proveedor, si no según los días del proveedor.
 - El perfil predeterminado nunca se retira: convierta antes otro en predeterminado. Un perfil nunca se elimina.
 - Los textos que la empresa ya imprimía como condiciones de pago se guardan en un perfil integrado, **Las condiciones de la empresa**, que es el predeterminado donde los ajustes de recordatorio indican sus días.
-- Un presupuesto conserva el perfil con el que se envió; una modificación parte de él, y la factura del presupuesto aceptado se emite con él. La factura emitida imprime las condiciones de ese perfil, no las del cliente.
+- Un presupuesto conserva el perfil con el que se envió; una modificación parte de él, y la factura del presupuesto aceptado se emite con él. La factura emitida imprime las condiciones de ese perfil, no las del cliente, y el propio presupuesto también.
 
 <!-- anchor: user.money.supplier.contacts -->
 ### Contactos y condiciones de proveedores
@@ -877,6 +898,21 @@ Cuando el cliente haya respondido, elija **Registrar la respuesta** en un presup
 El tiempo que un presupuesto nuevo permanece válido cuando no indica fecha de fin, y la validez máxima que acepta, son sus propios ajustes: **Validez predeterminada de un presupuesto** (30 días al principio) y **Validez máxima de un presupuesto** (365 días al principio), en los ajustes del espacio. Una validez mayor se rechaza al guardar el presupuesto.
 
 En un presupuesto enviado, **Compartir el PDF** abre la oferta como documento: un presupuesto, con su propia referencia y su plazo de validez, el cliente, las líneas y lo que suman tal como se fijaron al enviarlo (el neto, el IVA por tipo y el total). Nunca es una factura y no lleva número de factura. Puede verlo, guardarlo o compartirlo.
+
+<!-- anchor: user.money.orders -->
+### Pedidos de clientes
+
+**Público:** Administrador/a · Propietario
+
+Abra **Ventas y cobros** y luego **Pedidos de clientes**. Aquí anota lo que pidió un cliente facturado (por teléfono, por correo o en el mostrador) antes de entregarlo y facturarlo. La función está desactivada hasta que la active en **Funciones**; necesita los clientes facturados.
+
+Elija **Nuevo pedido**, el cliente, **Pedido el** y, si el cliente pidió un día, **Deseado para el**, la **Referencia del cliente** si dio una, y las líneas. **Guardar borrador** lo conserva; **Confirmar el pedido** congela esa revisión, toma el número siguiente de la serie de pedidos (ORD- y el año, para empezar) y calcula los importes según su propia configuración fiscal. Un borrador no muestra importes: solo existen una vez confirmado.
+
+Un pedido confirmado nunca cambia. En **Correcciones**, **Modificar** abre otra revisión para editar y confirmar, **Descartar el borrador** abandona una revisión que ya no quiere (un pedido nunca confirmado desaparece con ella) y **Cancelar el pedido** retira un pedido confirmado, con el motivo que indique. Un pedido confirmado nunca se borra.
+
+Un pedido no es una factura: no se debe, contabiliza ni paga nada por él, y no toma número de factura. Quien emite facturas toma y confirma pedidos; quien lee las finanzas los ve.
+
+**A partir de un presupuesto.** Cuando el cliente aceptó un presupuesto, ábralo y elija **Crear el pedido**: el pedido se escribe como borrador para el mismo cliente, con las líneas aceptadas, la orden de compra del cliente como referencia y las notas del presupuesto. Revíselo y confírmelo como cualquier pedido. El pedido muestra **Del presupuesto** y el número del presupuesto, a un toque del presupuesto; el presupuesto ofrece entonces **Abrir el pedido** en lugar de **Facturar este presupuesto**, porque se factura desde su pedido, nunca al lado. Un presupuesto tiene como mucho un pedido: volver a pedirlo, o que lo pida una segunda persona, abre el mismo pedido. Si el pedido se anula, el presupuesto puede volver a facturarse directamente. Sin los pedidos de clientes, un presupuesto aceptado se factura como antes.
 
 <!-- anchor: user.money.lines.service -->
 ### Elegir una línea entre sus servicios

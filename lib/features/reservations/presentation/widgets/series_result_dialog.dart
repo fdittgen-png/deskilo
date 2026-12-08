@@ -6,6 +6,7 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/workspace_time.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../domain/reservation_repository.dart';
 
 /// Outcome of a series booking (spec §5.2): how many instances landed and
@@ -18,7 +19,7 @@ Future<void> showSeriesResultDialog(
 ) {
   final l10n = context.l10n;
   final dateFormat = appFormatOf(context).dates(DateShape.weekdayMonthDay);
-  return showDialog<void>(
+  return showAppDialog<void>(
     context: context,
     builder: (context) => AlertDialog(
       title: Text(

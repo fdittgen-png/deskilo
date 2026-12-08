@@ -1,0 +1,10 @@
+{
+  "featureSalesOrdersTitle": "Sales orders",
+  "@featureSalesOrdersTitle": {
+    "description": "#4623 the sales order"
+  },
+  "featureSalesOrdersDesc": "Write down what a billing customer orders, by telephone, e-mail or at the counter, before you deliver and invoice it: the lines, the delivery date they asked for and their own reference. A confirmed order takes its number and no longer changes; a change is a new revision. Nothing is charged until it is invoiced. Asked for, under the billing customers.",
+  "@featureSalesOrdersDesc": {
+    "description": "#4623 the sales order"
+  }
+}

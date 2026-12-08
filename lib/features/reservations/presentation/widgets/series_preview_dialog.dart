@@ -11,6 +11,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/workspace_time.dart';
 import '../../../../core/trace/trace_logger.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../domain/series_preview.dart';
 import 'booking_sheet.dart';
 
@@ -40,7 +41,7 @@ Future<bool> confirmSeriesPreview(
   if (!context.mounted) return false;
   final l10n = context.l10n;
   final dateFormat = appFormatOf(context).dates(DateShape.weekdayMonthDay);
-  final go = await showDialog<bool>(
+  final go = await showAppDialog<bool>(
     context: context,
     builder: (context) => AlertDialog(
       key: const ValueKey('series-preview-dialog'),

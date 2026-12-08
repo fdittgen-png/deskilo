@@ -21,6 +21,7 @@ import '../../../core/scan/scan_prefs.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/ui/app_durations.dart';
+import '../../../core/ui/open_modal.dart';
 import '../domain/stock_scan_session.dart';
 import 'stock_scan_feed.dart';
 
@@ -29,7 +30,7 @@ bool get _cameraSupported => qrScanSupported;
 
 /// Opens the camera scanner over [feed]; the dialog stays until it is closed.
 Future<void> showStockCameraScan(BuildContext context, StockScanFeed feed) =>
-    showDialog<void>(context: context, builder: (_) => _CameraDialog(feed: feed));
+    showAppDialog<void>(context: context, builder: (_) => _CameraDialog(feed: feed));
 
 class _CameraDialog extends ConsumerStatefulWidget {
   const _CameraDialog({required this.feed});

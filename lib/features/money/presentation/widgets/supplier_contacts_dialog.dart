@@ -17,6 +17,7 @@ import '../../../../core/ui/currency_field.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/supplier_contact_commands.dart';
 import '../../domain/payment_term_profile.dart';
@@ -37,7 +38,7 @@ String _problemText(AppLocalizations l10n, SupplierContactProblem problem) => sw
 };
 
 /// Opens the contacts and the terms of [supplier].
-Future<void> showSupplierContactsDialog(BuildContext context, String workspaceId, Supplier supplier) => showDialog<void>(
+Future<void> showSupplierContactsDialog(BuildContext context, String workspaceId, Supplier supplier) => showAppDialog<void>(
   context: context,
   builder: (_) => _SupplierContactsDialog(workspaceId: workspaceId, supplier: supplier),
 );

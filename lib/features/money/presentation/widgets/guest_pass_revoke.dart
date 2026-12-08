@@ -11,6 +11,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/trace/refusal_text.dart';
 import '../../../../core/ui/kit/result_page.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../application/guest_pass_commands.dart';
 import '../../domain/guest_pass.dart';
 import 'guest_pass_invoice_line.dart';
@@ -28,7 +29,7 @@ Future<void> revokeGuestPasses(
   required VoidCallback onRevoked,
 }) async {
   final l10n = context.l10n;
-  final ok = await showDialog<bool>(
+  final ok = await showAppDialog<bool>(
     context: context,
     builder: (dialog) => AlertDialog(
       scrollable: true,
@@ -81,7 +82,7 @@ Future<void> revokeGuestPasses(
         ),
   ];
   if (!context.mounted) return;
-  await showDialog<void>(
+  await showAppDialog<void>(
     context: context,
     builder: (dialog) => Dialog.fullscreen(
       child: Scaffold(

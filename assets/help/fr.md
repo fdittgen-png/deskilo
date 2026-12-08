@@ -2890,6 +2890,26 @@ Un compte bancaire est un seul enregistrement de l'entreprise : le compte dans l
 - Un nom, un IBAN ou un identifiant n'appartient qu'à un seul compte.
 - Un compte qui ne sert plus est archivé : ses relevés le gardent.
 
+### Catalogue des abonnements et carnets
+
+**Public:** Administrateur·rice · Propriétaire
+
+Tout ce qu'un client achète pour utiliser l'entreprise figure sur une seule page : les abonnements, les carnets d'un nombre d'usages et les usages uniques, ceux du coworking comme ceux du studio. Chaque entrée indique ce qu'est un usage (une demi-journée, une séance, un jour ou une heure), combien d'usages elle contient ou quelle part du mois un abonnement permet, combien de temps les usages restent valables, et le prix.
+
+**Étapes**
+
+1. Activez **Catalogue des abonnements et carnets** dans **Paramètres**, puis **Fonctionnalités**.
+2. Ouvrez **Paramètres**, puis **Données de base**, puis **Catalogue des abonnements et carnets**. **Abonnements**, **Carnets** et **Usages uniques** listent ce qui est proposé ; **Plus proposés** liste le reste.
+3. Touchez une entrée pour ouvrir la page où elle se modifie : les parts et tranches tarifaires, les carnets et les forfaits de jours sur la page de facturation, les pass invités, ou les carnets et abonnements du studio.
+4. Sur la fiche d'un membre, **Ce qu'il détient** montre son abonnement en cours et les usages qu'il lui reste dans chaque unité.
+
+**Bon à savoir**
+
+- Un abonnement à une part est tarifé selon la tranche où tombe sa part : changer une tranche change son prix ici.
+- Un forfait de jours est valable jusqu'à la fin du mois de son achat ; un carnet pendant ses mois, ou sans limite.
+- Catalogue activé, une réservation de place au-delà de la part du mois utilise les carnets du membre comptés en demi-journées, ceux qui expirent le plus tôt d'abord ; annuler ou déplacer la réservation rend les demi-journées.
+- La page sert à lire et à retrouver : une entrée se modifie toujours sur la page qui la tient.
+
 ### Catégories de dépenses
 
 **Public:** Administrateur·rice · Propriétaire
@@ -2989,7 +3009,7 @@ Un profil de paiement dit quand une facture ou une facture fournisseur est due :
 - Une facture fournisseur propose son échéance d’après le profil de son fournisseur, sinon d’après les jours du fournisseur.
 - Le profil par défaut ne se retire jamais : faites d’abord d’un autre le profil par défaut. Un profil n’est jamais supprimé.
 - Les textes que l’entreprise imprimait déjà comme conditions de paiement sont gardés dans un profil intégré, **Les conditions de l'entreprise**, qui est le profil par défaut là où les réglages de relance indiquent leurs jours.
-- Un devis garde le profil avec lequel il a été envoyé ; un avenant part de celui-ci, et la facture du devis accepté est émise sous ce profil. La facture émise imprime les conditions de ce profil, non celles du client.
+- Un devis garde le profil avec lequel il a été envoyé ; un avenant part de celui-ci, et la facture du devis accepté est émise sous ce profil. La facture émise imprime les conditions de ce profil, non celles du client, et le devis lui-même aussi.
 
 ### Contacts et conditions des fournisseurs
 
@@ -3145,6 +3165,20 @@ Quand le client a répondu, choisissez **Enregistrer la réponse** sur un devis 
 La durée pendant laquelle un nouveau devis reste valable quand vous n’indiquez pas de date de fin, et la validité la plus longue que vous acceptez, sont vos propres réglages : **Validité par défaut d’un devis** (30 jours au départ) et **Validité maximale d’un devis** (365 jours au départ), dans les paramètres de l’espace. Une validité plus longue est refusée à l’enregistrement du devis.
 
 Sur un devis envoyé, **Partager le PDF** ouvre l’offre comme un document : un devis, avec sa propre référence et sa durée de validité, le client, les lignes et ce qu’elles représentent telles qu’elles ont été figées à l’envoi (le net, la TVA par taux et le total). Ce n’est jamais une facture et il ne porte aucun numéro de facture. Vous pouvez le consulter, l’enregistrer ou le partager.
+
+### Commandes clients
+
+**Public:** Administrateur·rice · Propriétaire
+
+Ouvrez **Ventes et encaissements** puis **Commandes clients**. C'est ici que vous notez ce qu'un client facturé a commandé (par téléphone, par e-mail ou au comptoir) avant de le livrer et de le facturer. La fonction est désactivée tant que vous ne l'activez pas dans **Fonctionnalités** ; elle a besoin des clients facturés.
+
+Choisissez **Nouvelle commande**, le client, la date **Commandée le** et, si le client a demandé un jour, **Souhaitée pour le**, la **Référence du client** s'il en a donné une, puis les lignes. **Enregistrer le brouillon** la garde ; **Confirmer la commande** fige cette révision, prend le numéro suivant de la série des commandes (ORD- et l'année, pour commencer) et calcule les montants selon vos propres réglages fiscaux. Un brouillon n'affiche aucun montant : ils n'existent qu'une fois la commande confirmée.
+
+Une commande confirmée ne change jamais. Sous **Corrections**, **Modifier** ouvre une autre révision à modifier et confirmer, **Supprimer le brouillon** abandonne une révision dont vous ne voulez plus (une commande jamais confirmée disparaît avec elle) et **Annuler la commande** retire une commande confirmée, avec le motif que vous donnez. Une commande confirmée n'est jamais supprimée.
+
+Une commande n'est pas une facture : rien n'est dû, comptabilisé ni payé par elle, et elle ne prend aucun numéro de facture. Qui émet les factures prend et confirme les commandes ; qui lit les finances les voit.
+
+**À partir d'un devis.** Quand le client a accepté un devis, ouvrez-le et choisissez **Créer la commande** : la commande est écrite en brouillon pour le même client, avec les lignes acceptées, le bon de commande du client comme référence et les notes du devis. Vérifiez-la et confirmez-la comme toute commande. La commande affiche **Issue du devis** et le numéro du devis, à un geste du devis ; le devis propose alors **Ouvrir la commande** au lieu de **Facturer ce devis**, car il est facturé par sa commande, jamais à côté. Un devis a au plus une commande : redemander, ou une seconde personne qui demande, ouvre la même commande. Si la commande est annulée, le devis peut de nouveau être facturé directement. Sans les commandes clients, un devis accepté est facturé comme avant.
 
 ### Choisir une ligne parmi vos services
 
@@ -3905,23 +3939,25 @@ Vous voulez qu'une pièce ou une table porte son propre nom et puisse être rés
 
 **Voir aussi:** [Réserver un étage entier](help:user.space.editor.level-booking) · [Propriétés d'une place](help:user.space.editor.seat)
 
-### Louer un bureau ou un niveau
+### Louer un espace
 
 **Public:** Propriétaire · Administrateur·rice facturation
 
-Vous louez un bureau ou un niveau entier de votre entreprise à une société qui n’est pas membre, à l’heure, à la demi-journée ou à la journée, et voulez le réserver et le facturer en une fois.
+Vous louez un niveau, un bureau, une table ou une place de votre entreprise à une société qui n’est pas membre, pour un nombre d’heures, de demi-journées, de jours, de semaines, de mois ou d’années, ou pour un temps libre, et voulez le réserver et le facturer en une fois.
 
 **Étapes**
 
 1. Activez **Location d’espaces** (avec **Clients facturés**) sur la page des fonctions.
-2. Ouvrez [Tarifs de location](app:/money/space-rental), sous **Ventes et encaissements** ou depuis sa carte de la page **Données de base**, touchez le bureau ou le niveau et fixez son tarif à l’heure, à la demi-journée ou à la journée.
-3. Sur le plan, touchez le bureau ou le niveau, puis **Louer**. Choisissez le moment, le client de facturation, et touchez **Louer**.
+2. Ouvrez [Tarifs de location](app:/money/space-rental), sous **Ventes et encaissements** ou depuis sa carte de la page **Données de base**, et touchez l’espace. **Ajouter un tarif** pour chaque ligne de sa grille : une **Unité**, la tranche qu’elle couvre (**De**, **À** ; un **À** vide est sans fin), **À l’unité** ou **Au total**, et son **Prix**. Par exemple : jour 1–4 à 120 € l’unité, jour à partir de 5 à 100 € l’unité, semaine à partir de 1 à 450 € l’unité.
+3. Sur le plan, touchez l’espace, puis **Louer**. Choisissez le début, le client de facturation et la **Durée** : **Comme choisi**, ou un nombre d’une unité. La tâche montre la fin de la location et le montant facturé selon quelle ligne. Touchez **Louer**.
 
 **Bon à savoir**
 
-- La location est une réservation du lieu pour le client : personne d’autre ne le réserve à ce moment, et un cours qui s’y tient refuse ce créneau.
-- Le client est facturé du total le plus bas des tarifs du lieu pour la durée choisie, sur son compte ; annuler la réservation reprend le montant.
-- Un lieu sans tarif pour cette durée ne peut pas être loué.
+- Une table, un bureau ou une place sans tarif propre n’est pas facturé aux tarifs de son parent, sauf si vous activez **Utiliser les tarifs de …** sur sa grille.
+- Une durée est facturée dans son unité, par la ligne dont la tranche contient le nombre ; une location comme choisie est facturée au total le plus bas des lignes de l’espace.
+- Les tranches d’une même unité ne se chevauchent pas ; la grille le signale avant l’enregistrement.
+- La location est une réservation de l’espace pour le client : personne d’autre ne le réserve à ce moment (un niveau loué bloque tout ce qu’il contient), et un cours qui s’y tient refuse ce créneau.
+- Le client est facturé sur son compte ; annuler la réservation reprend le montant. Un espace sans tarif pour cette durée ne peut pas être loué.
 
 ### Configurer une place
 

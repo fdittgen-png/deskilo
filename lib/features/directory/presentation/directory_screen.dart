@@ -17,6 +17,7 @@ import '../../../core/ui/kit/filled_field.dart';
 import '../../../core/ui/kit/page_back_button.dart';
 import '../../../core/ui/kit/page_title.dart';
 import '../../../core/ui/loading_view.dart';
+import '../../../core/ui/open_modal.dart';
 import '../../../core/ui/view_toggle.dart';
 import '../../auth/providers/auth_providers.dart';
 import '../../workspace/presentation/business_kind_names.dart';
@@ -440,7 +441,7 @@ class _DirectoryState extends ConsumerState<DirectoryScreen> {
       key: const ValueKey('directory-advanced'),
       tooltip: l.settingsSectionAdvanced,
       icon: const Icon(Icons.more_vert),
-      onSelected: (_) => showDialog<void>(
+      onSelected: (_) => showAppDialog<void>(
         context: context,
         builder: (_) =>
             DirectoryLinkDialog(initial: ref.read(personalEndpointProvider)),

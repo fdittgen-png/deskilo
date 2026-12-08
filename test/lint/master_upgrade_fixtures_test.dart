@@ -44,6 +44,7 @@ const Map<String, List<String>> _masterTables = {
   'serviceCategories': ['service_categories'],
   'sessionRooms': ['session_rooms'], // #3630
   'sessionProducts': ['session_entitlement_products'], // #3633
+  'useCatalogue': ['session_entitlement_products'], // #4718 the one catalogue (1116)
   'dayPackages': ['packages'], // #4653
   'carnets': ['credit_products'],
   'feeBands': ['fee_bands'],
@@ -88,6 +89,9 @@ final class _Owed extends _Proof {
 
 /// Every migration from [_floor] on that changes a master's shape and writes its rows, and what proves it.
 const Map<String, _Proof> _shapeChanges = {
+  '1116_use_catalogue.sql': _Fixture(
+    'supabase/tests/database/718_use_catalogue.sql',
+  ),
   '1107_supplier_party_link.sql': _NoOwnerRows(
     '#3855 a new empty column on the suppliers (person_id); its writes are the link commands and erasure',
   ),

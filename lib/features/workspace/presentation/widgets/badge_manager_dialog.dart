@@ -18,6 +18,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../money/presentation/batch_cover.dart';
 import '../../domain/badge_pdf.dart';
@@ -220,7 +221,7 @@ class _BadgeManagerDialogState
   Future<void> _registerNfc() async {
     final l10n = widget.l10n;
     final reader = ref.read(nfcUidReaderProvider);
-    final uid = await showDialog<String>(
+    final uid = await showAppDialog<String>(
       context: context,
       barrierDismissible: false,
       builder: (context) => NfcTapDialog(reader: reader, l10n: l10n),
@@ -282,7 +283,7 @@ class _BadgeManagerDialogState
   Future<bool> _delete(MemberBadge badge) async {
     final l10n = widget.l10n;
     // #523 — every swipe-delete in the app confirms before destroying.
-    final confirmed = await showDialog<bool>(
+    final confirmed = await showAppDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
         title: Text(l10n.memberNoteDelete),

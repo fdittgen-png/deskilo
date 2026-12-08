@@ -95,7 +95,7 @@ Positions read: label, field label, field hint, field helper, field error, field
 | `lib/features/money/data/in_memory_payment_term_profile_repository.dart:48` | label | 45 days end of month | features/money | KEEP_NON_UI_LITERAL |
 | `lib/features/money/presentation/report_sample_data.dart:20` | title | Receipt R-00042 | features/money | KEEP_NON_UI_LITERAL |
 | `lib/features/money/presentation/report_sample_data.dart:27` | label | Cash | features/money | KEEP_NON_UI_LITERAL |
-| `lib/features/money/presentation/widgets/report_texts_panel.dart:186` | field label | text.$key | features/money | KEEP_NON_UI_LITERAL |
+| `lib/features/money/presentation/widgets/report_texts_panel.dart:187` | field label | text.$key | features/money | KEEP_NON_UI_LITERAL |
 | `packages/deskilo_jurisdiction_ca/lib/src/ca_archive.dart:35` | document lines (list item) | Nothing declares these records kept in Canada (ETA s.286,  | deskilo_jurisdiction_ca/lib | KEEP_NON_UI_LITERAL |
 | `packages/deskilo_jurisdiction_ca/lib/src/ca_archive.dart:36` | document lines (list item) | ITA s.230). | deskilo_jurisdiction_ca/lib | KEEP_NON_UI_LITERAL |
 | `packages/deskilo_jurisdiction_ca/lib/src/ca_archive.dart:38` | document lines (list item) | These records are kept outside Canada (ETA s.286, ITA s.230). | deskilo_jurisdiction_ca/lib | KEEP_NON_UI_LITERAL |

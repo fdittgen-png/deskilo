@@ -12,13 +12,14 @@ import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/loading_view.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../domain/workspace_asset.dart';
 import '../../providers/asset_providers.dart';
 import 'premises_lease_dialogs.dart';
 
 /// Registers one of the equipment lines nobody has registered yet.
 Future<bool?> showEquipmentRegisterDialog(BuildContext context, String workspaceId) =>
-    showDialog<bool>(
+    showAppDialog<bool>(
       context: context,
       builder: (_) => _RegisterDialog(workspaceId: workspaceId),
     );
@@ -28,7 +29,7 @@ Future<bool?> showEquipmentDecideDialog(
   BuildContext context,
   String workspaceId,
   WorkspaceAsset asset,
-) => showDialog<bool>(
+) => showAppDialog<bool>(
   context: context,
   builder: (_) => _DecideDialog(workspaceId: workspaceId, asset: asset),
 );

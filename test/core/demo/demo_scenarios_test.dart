@@ -52,7 +52,6 @@ import 'package:deskilo/core/demo/data/lease_commitment_repository.dart';
 import 'package:deskilo/core/demo/data/premises_lease_repository.dart';
 import 'package:deskilo/core/demo/data/purchase_order_repository.dart';
 import 'package:deskilo/core/demo/data/room_rental_repository.dart';
-import 'package:deskilo/core/demo/data/space_rental_repository.dart';
 import 'package:deskilo/core/demo/data/workspace_asset_repository.dart';
 import 'package:deskilo/core/demo/demo_businesses_summary.dart';
 import 'package:deskilo/core/demo/demo_dataset.dart' show demoKioskDevice;
@@ -63,6 +62,8 @@ import 'package:deskilo/core/demo/demo_persona.dart';
 import 'package:deskilo/core/demo/demo_scope.dart';
 import 'package:deskilo/core/demo/demo_space_fulfilments.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
+import 'package:deskilo/core/demo/demo_space_orders.dart';
+import 'package:deskilo/core/demo/demo_space_rentals.dart';
 import 'package:deskilo/core/demo/demo_space_stores.dart';
 import 'package:deskilo/core/demo/demo_spaces.dart';
 import 'package:deskilo/core/demo/seed/demo_asset_seed.dart';
@@ -75,6 +76,7 @@ import 'package:deskilo/core/demo/seed/demo_purchase_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_room_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_session_seed.dart' show demoSessionProducts;
 import 'package:deskilo/core/demo/seed/demo_setup_seed.dart';
+import 'package:deskilo/core/demo/seed/demo_space_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_valuation_seed.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/money/domain/accounting_connection.dart';
@@ -85,6 +87,7 @@ import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/domain/billing_rules.dart';
 import 'package:deskilo/features/money/domain/book_chart.dart';
 import 'package:deskilo/features/money/domain/counter_book.dart';
+import 'package:deskilo/features/money/domain/customer_order.dart';
 import 'package:deskilo/features/money/domain/customer_quote.dart';
 import 'package:deskilo/features/money/domain/einvoice_inbox.dart';
 import 'package:deskilo/features/money/domain/lease_commitment.dart';
@@ -94,8 +97,10 @@ import 'package:deskilo/features/money/domain/purchase_order.dart';
 import 'package:deskilo/features/money/domain/service_fulfilment.dart';
 import 'package:deskilo/features/money/domain/service_item.dart' show ServiceItemKind;
 import 'package:deskilo/features/money/domain/service_session_facts.dart';
+import 'package:deskilo/features/money/domain/space_rental.dart' show RentalPlaceKind;
 import 'package:deskilo/features/money/domain/supplier_contact.dart' show SupplierContactDraft;
 import 'package:deskilo/features/money/domain/tse_connection.dart';
+import 'package:deskilo/features/money/domain/use_catalogue.dart' show CatalogueOwner;
 import 'package:deskilo/features/money/domain/vat_filing_profile.dart' show VatFilerProfile, VatFilingFactKeys, vatFilingProfileAt;
 import 'package:deskilo/features/money/domain/workspace_asset.dart';
 import 'package:deskilo/features/money/presentation/expense_category_names.dart' show activeExpenseCategories;
@@ -826,6 +831,17 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
     (w) =>
         (w.f.credits.balances['member-2'] ?? 0) > 0 &&
         w.f.credits.products.isNotEmpty,
+  ),
+  // #4718 — one catalogue: the shares, the carnets and the day packages read as uses in one list.
+  WorkspaceFeature.useCatalogue: _action(
+    _owner,
+    'Ada sees the shares and the carnets in one catalogue, and what Bruno still holds',
+    (w) async {
+      final catalogue = w.f.money.useCatalogue..credits ??= w.f.credits;
+      final entries = await catalogue.entries(demoFirstSpaceId);
+      return entries.any((e) => e.owner == CatalogueOwner.shareLevels) &&
+          entries.any((e) => e.owner == CatalogueOwner.carnets);
+    },
   ),
   // ── billingPayments / records ───────────────────────────────────────
   WorkspaceFeature.moneyTab: _state(
@@ -1726,14 +1742,28 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
           demoTillPrice('demo-item-basket', const {}) == 3400;
     },
   ),
-  // #4690 — renting out a space: the Studio priced by the hour, half day and day, rented to a billing customer.
+  // #4690, #4720 — renting out a space: one place of each kind rented to a billing customer by its own rate card.
   WorkspaceFeature.spaceRental: _action(
     _owner,
-    'Ada rents the Studio out to Atelier Lumi for a Saturday: the day price is cheaper than eight hours or two halves',
+    'Ada rents to Atelier Lumi the First floor for a day, the Studio for a Saturday (the day price beats eight hours), '
+        'the Team desk for three days and seat S1 for three hours; seat S2 takes the Team desk\'s prices',
     (w) async {
-      final rentals = FakeSpaceRentalRepository()..seedStudio('ws-1', 'demo-room-studio', w.now);
-      await Future<void>.delayed(Duration.zero);
-      return rentals.rentals.single.amountCents == 16000;
+      final rentals = demoSpaceRentals(w.f, DemoSpaceKey.home);
+      for (var i = 0; i < 10 && rentals.rentals.length < 4; i++) {
+        await Future<void>.delayed(Duration.zero);
+      }
+      final charged = {for (final r in rentals.rentals) r.place.kind: r.amountCents};
+      final s2 = await rentals.quote(
+        DemoSpaceKey.home.id,
+        (kind: RentalPlaceKind.seat, id: DemoSpace.studioSeats.last),
+        w.now,
+        w.now.add(const Duration(hours: 30)),
+      );
+      return charged[RentalPlaceKind.level] == 60000 &&
+          charged[RentalPlaceKind.office] == 16000 &&
+          charged[RentalPlaceKind.desk] == 13500 &&
+          charged[RentalPlaceKind.seat] == 1800 &&
+          s2?.owner.id == DemoSpace.teamDesk;
     },
   ),
   // #4621 — the summary of the businesses Ada runs: one card each, in its own currency.
@@ -2007,6 +2037,25 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
       final after = await quotes.quote(demoFirstSpaceId, draft.id);
       return sent.reference.startsWith('QUO-') &&
           after.status == QuoteStatus.sent &&
+          after.current?.totals != null;
+    },
+  ),
+  // #4623 — the owner confirms Hanna Weiss's draft order: the first
+  // confirmation takes the next reference from the order series, freezes the
+  // revision, and the telephone order of Monday stands confirmed beside it.
+  WorkspaceFeature.salesOrders: _action(
+    _owner,
+    'Ada confirms the draft order of Hanna Weiss and it takes the next order number',
+    (w) async {
+      final orders = demoCustomerOrders(w.f, DemoSpaceKey.home);
+      final all = await orders.orders(demoFirstSpaceId);
+      final draft = all.firstWhere((o) => o.status == OrderStatus.draft);
+      final rev = draft.draft!;
+      final done = await orders.confirm(demoFirstSpaceId, draft.id, revision: rev.revision, version: rev.draftVersion);
+      final after = await orders.orderById(demoFirstSpaceId, draft.id);
+      return all.any((o) => o.status == OrderStatus.confirmed && o.reference != null) &&
+          done.reference.startsWith('ORD-') &&
+          after.status == OrderStatus.confirmed &&
           after.current?.totals != null;
     },
   ),

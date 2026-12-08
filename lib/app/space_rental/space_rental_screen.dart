@@ -1,22 +1,17 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #4690 step 5 -- the rental prices of the business's places: every level and its offices as a table, each with its
-// prices per hour, half day and day; a place opens its prices as a task (a side panel at the desk, a sheet on a phone).
-// The same rows are what a rental is charged by, and the Master data page counts them.
+// #4690, #4720 -- the rate cards of the business's places: every level, its offices, their tables and seats as a table,
+// each with its lines (or the parent's it takes); a place opens its rate card as a task (a side panel at the desk, a
+// sheet on a phone). The same lines are what a rental is charged by, and the Master data page counts them.
 import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../core/failure/app_failure.dart';
-import '../../core/format/cents.dart';
 import '../../core/i18n/format_controller.dart';
 import '../../core/l10n/context_l10n.dart';
 import '../../core/theme/app_spacing.dart';
-import '../../core/ui/adaptive/task_surface.dart';
-import '../../core/ui/app_snack.dart';
 import '../../core/ui/async_read_body.dart';
-import '../../core/ui/form_kit.dart';
 import '../../core/ui/kit/page_bar.dart';
 import '../../core/ui/kit/records_table.dart';
 import '../../features/money/domain/space_rental.dart';
@@ -24,29 +19,40 @@ import '../../features/money/presentation/rental/rental_words.dart';
 import '../../features/money/providers/space_rental_providers.dart';
 import '../../features/plan/providers/floor_plan_providers.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
-import '../../l10n/app_localizations.dart';
+import 'rate_card_task.dart';
 
-/// A place that may be rented out: a level, or an office of it.
-typedef RentablePlace = ({String id, String name, String levelName, bool isLevel});
+/// A place that may be rented out: the place, its name, where it sits, and the place it may take its prices from.
+typedef RentablePlace = ({RentalPlace place, String name, String path, ({RentalPlace place, String name})? parent});
 
-/// Every level of the business and its offices, in the plan's order.
+/// Every level of the business, its offices, their tables and their seats, in the plan's order.
 final _rentablePlacesProvider = FutureProvider.autoDispose<List<RentablePlace>>((ref) async {
   final levels = await ref.watch(levelsProvider.future);
-  return [
-    for (final level in levels) ...[
-      (id: level.id, name: level.name, levelName: level.name, isLevel: true),
-      for (final office in (await ref.watch(floorPlanProvider(level.id).future)).offices)
-        (id: office.id, name: office.name, levelName: level.name, isLevel: false),
-    ],
-  ];
+  final out = <RentablePlace>[];
+  for (final level in levels) {
+    final plan = await ref.watch(floorPlanProvider(level.id).future);
+    final levelPlace = (kind: RentalPlaceKind.level, id: level.id);
+    out.add((place: levelPlace, name: level.name, path: level.name, parent: null));
+    for (final office in plan.offices) {
+      final officePlace = (kind: RentalPlaceKind.office, id: office.id);
+      final officePath = '${level.name} › ${office.name}';
+      out.add((place: officePlace, name: office.name, path: officePath, parent: (place: levelPlace, name: level.name)));
+      for (final desk in plan.desksOf(office.id)) {
+        final deskPlace = (kind: RentalPlaceKind.desk, id: desk.id);
+        final deskPath = '$officePath › ${desk.name}';
+        out.add((place: deskPlace, name: desk.name, path: deskPath, parent: (place: officePlace, name: office.name)));
+        for (final seat in plan.seatsOf(desk.id)) {
+          out.add((
+            place: (kind: RentalPlaceKind.seat, id: seat.id),
+            name: seat.name,
+            path: '$deskPath › ${seat.name}',
+            parent: (place: deskPlace, name: desk.name),
+          ));
+        }
+      }
+    }
+  }
+  return out;
 });
-
-/// The words for one unit's price.
-String _rentalUnitLabel(AppLocalizations l10n, RoomFeeUnit unit) => switch (unit) {
-  RoomFeeUnit.hour => l10n.guestPassUnitHour,
-  RoomFeeUnit.halfDay => l10n.spaceRentalPerHalfDay,
-  RoomFeeUnit.day => l10n.guestPassUnitDay,
-};
 
 class SpaceRentalScreen extends ConsumerWidget {
   const SpaceRentalScreen({super.key});
@@ -56,12 +62,37 @@ class SpaceRentalScreen extends ConsumerWidget {
     final l10n = context.l10n;
     final workspace = ref.watch(currentWorkspaceProvider).value;
     final places = ref.watch(_rentablePlacesProvider);
-    final fees = workspace == null ? null : ref.watch(spaceRentalFeesProvider(workspace.id));
+    final lines = workspace == null ? null : ref.watch(spaceRentalLinesProvider(workspace.id));
+    final fallbacks = workspace == null
+        ? const <String>{}
+        : ref.watch(spaceRentalFallbacksProvider(workspace.id)).value ?? const <String>{}; // empty-ok: none set yet
     final money = appFormatOf(context).moneyIn(workspace?.currencyCode);
-    String pricesOf(String placeId, List<SpaceRentalFee> all) => [
-      for (final f in all)
-        if (f.of(placeId)) '${_rentalUnitLabel(l10n, f.unit)} ${money.formatMinor(f.feeCents)}',
-    ].join(' · ');
+    String pricesOf(RentablePlace p, List<PriceRuleLine> all) {
+      final own = [
+        for (final l in all)
+          if (l.place.id == p.place.id) priceLineText(l10n, money, l),
+      ];
+      if (own.isNotEmpty) return own.join(' · ');
+      if (p.parent case final parent? when fallbacks.contains(p.place.id)) return l10n.spaceRentalUsesParent(parent.name);
+      return l10n.spaceRentalFeesNone;
+    }
+
+    void open(RentablePlace p, List<PriceRuleLine> all) {
+      if (workspace == null) return;
+      unawaited(
+        RateCardTask(
+          workspaceId: workspace.id,
+          currency: workspace.currencyCode,
+          place: p,
+          lines: [
+            for (final l in all)
+              if (l.place.id == p.place.id) l,
+          ],
+          fallback: fallbacks.contains(p.place.id),
+        ).open(context),
+      );
+    }
+
     return Scaffold(
       appBar: pageBar(context, title: l10n.spaceRentalFeesTitle),
       body: Padding(
@@ -70,23 +101,23 @@ class SpaceRentalScreen extends ConsumerWidget {
           value: places,
           onRetry: () => ref.invalidate(_rentablePlacesProvider),
           retryKey: const ValueKey('space-rental-retry'),
-          data: (rows) => AsyncReadBody<List<SpaceRentalFee>>(
-            value: fees ?? const AsyncValue.data([]),
-            onRetry: () => workspace == null ? null : ref.invalidate(spaceRentalFeesProvider(workspace.id)),
+          data: (rows) => AsyncReadBody<List<PriceRuleLine>>(
+            value: lines ?? const AsyncValue.data([]),
+            onRetry: () => workspace == null ? null : ref.invalidate(spaceRentalLinesProvider(workspace.id)),
             data: (all) => RecordsTable<RentablePlace>(
               tableId: 'space-rental',
               rows: rows,
-              keyOf: (p) => p.id,
-              searchText: (p) => '${p.name} ${p.levelName}',
-              onOpen: (p) => _open(context, workspace?.id, workspace?.currencyCode, p, all),
+              keyOf: (p) => p.place.id,
+              searchText: (p) => p.path,
+              onOpen: (p) => open(p, all),
               empty: Text(l10n.spaceRentalFeesNone),
               cardBuilder: (context, p) => ListTile(
-                key: ValueKey('space-rental-${p.id}'),
+                key: ValueKey('space-rental-${p.place.id}'),
                 contentPadding: EdgeInsets.zero,
-                title: Text(p.isLevel ? p.name : '${p.levelName} › ${p.name}'),
-                subtitle: Text(pricesOf(p.id, all).isEmpty ? l10n.spaceRentalFeesNone : pricesOf(p.id, all)),
+                title: Text(p.path),
+                subtitle: Text(pricesOf(p, all)),
                 trailing: const Icon(Icons.chevron_right),
-                onTap: () => _open(context, workspace?.id, workspace?.currencyCode, p, all),
+                onTap: () => open(p, all),
               ),
               columns: [
                 RecordColumn(
@@ -94,123 +125,20 @@ class SpaceRentalScreen extends ConsumerWidget {
                   label: l10n.spaceRentalFeesTitle,
                   flex: 4,
                   hideable: false,
-                  cell: (_, p) => Text(
-                    p.isLevel ? p.name : '${p.levelName} › ${p.name}',
-                    key: ValueKey('space-rental-${p.id}'),
-                    overflow: TextOverflow.ellipsis,
-                  ),
+                  cell: (_, p) =>
+                      Text(p.path, key: ValueKey('space-rental-${p.place.id}'), overflow: TextOverflow.ellipsis),
                 ),
                 RecordColumn(
                   id: 'prices',
                   label: l10n.spaceRentalPricesHint,
                   flex: 6,
-                  cell: (_, p) => Text(pricesOf(p.id, all), overflow: TextOverflow.ellipsis),
+                  cell: (_, p) => Text(pricesOf(p, all), overflow: TextOverflow.ellipsis),
                 ),
               ],
             ),
           ),
         ),
       ),
-    );
-  }
-
-  void _open(BuildContext context, String? workspaceId, String? currency, RentablePlace place, List<SpaceRentalFee> all) {
-    if (workspaceId == null || currency == null) return;
-    unawaited(
-      SpaceRentalFeesTask(
-        workspaceId: workspaceId,
-        currency: currency,
-        place: place,
-        fees: [for (final f in all) if (f.of(place.id)) f],
-      ).open(context),
-    );
-  }
-}
-
-/// The prices of one place, set as a task: per hour, half day and day; an empty one is no price for that unit.
-class SpaceRentalFeesTask extends ConsumerStatefulWidget {
-  const SpaceRentalFeesTask({
-    super.key,
-    required this.workspaceId,
-    required this.currency,
-    required this.place,
-    required this.fees,
-  });
-
-  final String workspaceId;
-
-  /// The business's currency: the prices' own.
-  final String currency;
-  final RentablePlace place;
-  final List<SpaceRentalFee> fees;
-
-  Future<bool> open(BuildContext context) async =>
-      await showTask<bool>(context, size: TaskSize.standard, builder: (_) => this) ?? false;
-
-  @override
-  ConsumerState<SpaceRentalFeesTask> createState() => _SpaceRentalFeesTaskState();
-}
-
-class _SpaceRentalFeesTaskState extends ConsumerState<SpaceRentalFeesTask> {
-  late final _fields = FormControllers({
-    for (final unit in RoomFeeUnit.values)
-      unit.wire: switch (widget.fees.where((f) => f.unit == unit).firstOrNull) {
-        final f? => centsToMajor(f.feeCents),
-        null => '',
-      },
-  });
-
-  String get _currency => widget.currency;
-
-  int? _cents(RoomFeeUnit unit) =>
-      appFormatOf(context).readAmount(_fields.text(unit.wire), currency: _currency, allowNegative: false).minor;
-
-  Future<String?> _save() async {
-    final l10n = context.l10n;
-    final outcome = await ref.read(spaceRentalsProvider).setFees(
-      widget.workspaceId,
-      officeId: widget.place.isLevel ? null : widget.place.id,
-      levelId: widget.place.isLevel ? widget.place.id : null,
-      fees: [
-        for (final unit in RoomFeeUnit.values)
-          if (_cents(unit) case final cents? when cents > 0) (unit: unit, feeCents: cents),
-      ],
-    );
-    switch (outcome) {
-      case CommandDone():
-        ref.invalidate(spaceRentalFeesProvider(widget.workspaceId));
-        if (mounted) AppSnack.success(context, l10n.spaceRentalFeesSaved);
-        return null;
-      case CommandRefused(:final refusal):
-        return rentalRefusalText(l10n, refusal);
-      case CommandHeld() || CommandUnreached():
-        return l10n.bookChartRefused;
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    return AppFormSheet(
-      title: widget.place.isLevel ? widget.place.name : '${widget.place.levelName} › ${widget.place.name}',
-      submitLabel: l10n.commonSave,
-      submitKey: const ValueKey('space-rental-save'),
-      onDispose: _fields.dispose,
-      onSubmit: _save,
-      builder: (context, refresh) => [
-        Text(l10n.spaceRentalPricesHint),
-        for (final unit in RoomFeeUnit.values) ...[
-          const FormGap(),
-          AppAmountField(
-            key: ValueKey('space-rental-fee-${unit.wire}'),
-            controller: _fields[unit.wire],
-            fieldKey: unit.wire,
-            label: _rentalUnitLabel(l10n, unit),
-            currency: _currency,
-            allowNegative: false,
-          ),
-        ],
-      ],
     );
   }
 }

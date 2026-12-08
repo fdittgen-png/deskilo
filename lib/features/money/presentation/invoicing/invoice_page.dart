@@ -25,6 +25,7 @@ import '../../../../core/ui/kit/page_back_button.dart';
 import '../../../../core/ui/kit/page_title.dart';
 import '../../../../core/ui/kit/story.dart';
 import '../../../../core/ui/loading_view.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../../core/ui/scoped_messenger.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/invoice_detail_facts.dart';
@@ -53,7 +54,7 @@ typedef _StoryFacts = ({
 /// opens an invoice at its address (#3607, #3614).
 @visibleForTesting
 Future<void> openInvoicePage(BuildContext context, String invoiceId) =>
-    showDialog<void>(
+    showAppDialog<void>(
       context: context,
       // Its own messenger: what an action says is said once, on the page,
       // not also on the home under it.

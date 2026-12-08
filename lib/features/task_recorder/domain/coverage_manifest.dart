@@ -409,6 +409,9 @@ const List<RouteCoverage> routeCoverage = [
   RouteCoverage('/money/quotes', CoverageStatus.planned, owner: '#1884'),
   RouteCoverage('/money/quotes/:id', CoverageStatus.planned, owner: '#1884'),
   RouteCoverage('/money/quotes/:id/edit', CoverageStatus.planned, owner: '#1884'),
+  RouteCoverage('/money/orders', CoverageStatus.planned, owner: '#1884'), // #4623
+  RouteCoverage('/money/orders/:id', CoverageStatus.planned, owner: '#1884'),
+  RouteCoverage('/money/orders/:id/edit', CoverageStatus.planned, owner: '#1884'),
   RouteCoverage('/money/engagements', CoverageStatus.planned, owner: '#1884'),
   RouteCoverage('/money/engagements/:id', CoverageStatus.planned, owner: '#1884'),
   RouteCoverage('/money/guest-passes', CoverageStatus.planned, owner: '#1884'),
@@ -421,7 +424,7 @@ const List<RouteCoverage> routeCoverage = [
   RouteCoverage('/money/sales', CoverageStatus.planned, owner: '#1884'),
   RouteCoverage('/money/cash', CoverageStatus.planned, owner: '#1884'),
   RouteCoverage('/money/accounting', CoverageStatus.planned, owner: '#1884'),
-  RouteCoverage('/money/accounting/exports', CoverageStatus.planned, owner: '#1884'), RouteCoverage('/money/accounting/chart', CoverageStatus.planned, owner: '#1884'), RouteCoverage('/money/space-rental', CoverageStatus.planned, owner: '#1884'), RouteCoverage('/money/accounting-export-profiles', CoverageStatus.planned, owner: '#1884'), RouteCoverage('/money/vat-filing-profiles', CoverageStatus.planned, owner: '#1884'),
+  RouteCoverage('/money/accounting/exports', CoverageStatus.planned, owner: '#1884'), RouteCoverage('/money/accounting/chart', CoverageStatus.planned, owner: '#1884'), RouteCoverage('/money/space-rental', CoverageStatus.planned, owner: '#1884'), RouteCoverage('/money/catalogue', CoverageStatus.planned, owner: '#1884'), RouteCoverage('/money/accounting-export-profiles', CoverageStatus.planned, owner: '#1884'), RouteCoverage('/money/vat-filing-profiles', CoverageStatus.planned, owner: '#1884'),
   RouteCoverage('/accounting/connected', CoverageStatus.planned, owner: '#1884'),
   RouteCoverage(
     '/money/repartition-wizard',

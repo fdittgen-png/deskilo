@@ -14700,6 +14700,13 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die zentrale Rolle→Berechtigung-Matrix: Der Inhaber entscheidet, welche Rolle welche Berechtigung hält; alle anderen lesen ihre eigenen. Aus: Es gelten einfach die Standardwerte.';
 
   @override
+  String get featureSalesOrdersDesc =>
+      'Halten Sie fest, was ein Rechnungskunde bestellt, per Telefon, E-Mail oder an der Theke, bevor Sie liefern und abrechnen: die Positionen, das gewünschte Lieferdatum und seine eigene Referenz. Ein bestätigter Auftrag erhält seine Nummer und ändert sich nicht mehr; eine Änderung ist eine neue Revision. Nichts wird berechnet, bevor die Rechnung ausgestellt ist. Auf Wunsch, unter den Rechnungskunden.';
+
+  @override
+  String get featureSalesOrdersTitle => 'Kundenaufträge';
+
+  @override
   String get featureSalesTaxDesc =>
       'Ein Verkäufer in den USA stellt Nettopreise aus und weist die Sales Tax der Postleitzahl des Standorts getrennt je Jurisdiktion aus; die Befreiungsbescheinigung eines Kunden nimmt eine Zeile aus der Steuer. Aus: ein solcher Verkäufer kann keine Rechnung stellen.';
 
@@ -14800,7 +14807,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get featureSpaceRentalDesc =>
-      'Vermieten Sie ein Büro oder eine Etage Ihres Unternehmens stundenweise, halbtags oder tageweise an einen Rechnungskunden. Die Buchung hält den Raum, und ihr Preis nach den Mietpreisen des Raums wird dem Kunden berechnet.';
+      'Vermieten Sie eine Etage, ein Büro, einen Tisch oder einen Platz Ihres Unternehmens an einen Rechnungskunden, für eine Dauer in Stunden, Halbtagen, Tagen, Wochen, Monaten oder Jahren oder für eine freie Zeit. Die Buchung hält den Platz, und sein Preis aus der Preisliste des Platzes wird dem Kunden berechnet.';
 
   @override
   String get featureSpaceRentalTitle => 'Vermietung von Räumen';
@@ -15057,6 +15064,14 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get featureUsageReportDesc =>
       'Zum Monatsende erhält ein Mitglied, was seine Teilnahme bezahlt hat, was es tatsächlich verbraucht hat und was übrig ist oder überschritten wurde — aus den Nutzungseinträgen, als Brief.';
+
+  @override
+  String get featureUseCatalogueDesc =>
+      'Sehen Sie alle Mitgliedschaften, Mehrfachkarten und Einzelnutzungen des Unternehmens auf einer Seite, die des Coworkings wie die des Studios: was eine Nutzung ist, wie viele Nutzungen, wie lange sie gelten und der Preis. Jeder Eintrag öffnet die Seite, auf der er bearbeitet wird, und die Seite eines Mitglieds zeigt, was es besitzt. Eingeschaltet nutzt eine Buchung über den Monatsanteil hinaus die Karten des Mitglieds, die zuerst ablaufenden zuerst, und eine Stornierung gibt die Nutzungen zurück.';
+
+  @override
+  String get featureUseCatalogueTitle =>
+      'Katalog der Mitgliedschaften und Karten';
 
   @override
   String get featureValidationChainDesc =>
@@ -16848,6 +16863,22 @@ class AppLocalizationsDe extends AppLocalizations {
     );
     return '$_temp0 $_temp1 insgesamt';
   }
+
+  @override
+  String heldUsesLeft(Object units) {
+    return '$units übrig';
+  }
+
+  @override
+  String heldUsesMembership(Object name) {
+    return 'Mitgliedschaft $name';
+  }
+
+  @override
+  String get heldUsesNone => 'Nichts im Besitz';
+
+  @override
+  String get heldUsesTitle => 'Was es besitzt';
 
   @override
   String get helpContents => 'Inhalt';
@@ -27359,6 +27390,115 @@ class AppLocalizationsDe extends AppLocalizations {
       'Zwei Räume gleichen Namens: einer zum Ausprobieren, einer, der echt ist. Beide gehören Ihnen.';
 
   @override
+  String get orderAmountsOnConfirm =>
+      'Die Beträge werden berechnet, wenn Sie den Auftrag bestätigen, nach Ihren eigenen Steuereinstellungen.';
+
+  @override
+  String get orderCancelAction => 'Auftrag stornieren';
+
+  @override
+  String get orderCancelKeep => 'Auftrag behalten';
+
+  @override
+  String get orderCancelReason => 'Warum wird er storniert? (optional)';
+
+  @override
+  String orderCancelledBecause(String reason) {
+    return 'Storniert: $reason';
+  }
+
+  @override
+  String get orderConfirm => 'Auftrag bestätigen';
+
+  @override
+  String get orderDocName => 'Kundenauftrag';
+
+  @override
+  String get orderEditTitle => 'Auftrag bearbeiten';
+
+  @override
+  String get orderFeatureOff =>
+      'Kundenaufträge sind in diesem Unternehmen ausgeschaltet.';
+
+  @override
+  String get orderFieldOrderedOn => 'Bestellt am';
+
+  @override
+  String get orderFieldRequestedOn => 'Gewünscht bis';
+
+  @override
+  String orderFromQuote(String reference) {
+    return 'Aus Angebot $reference';
+  }
+
+  @override
+  String orderIncomplete(String missing) {
+    return 'Der Auftrag ist noch nicht vollständig: $missing.';
+  }
+
+  @override
+  String get orderNoCustomers =>
+      'Legen Sie zuerst einen Rechnungskunden an: Ein Auftrag kommt von einem von ihnen.';
+
+  @override
+  String get orderNoInvoiceYet =>
+      'Ein bestätigter Auftrag ist keine Rechnung: Nichts ist geschuldet oder gebucht, bevor er in Rechnung gestellt wird.';
+
+  @override
+  String get orderNotAllowedAction =>
+      'Sie dürfen das mit Aufträgen in diesem Unternehmen nicht tun.';
+
+  @override
+  String orderOrderedOnLine(String date) {
+    return 'Bestellt am $date';
+  }
+
+  @override
+  String orderPageTitle(String number) {
+    return 'Auftrag $number';
+  }
+
+  @override
+  String get orderStale =>
+      'Dieser Entwurf hat sich geändert, seit Sie ihn geöffnet haben. Öffnen Sie ihn erneut, um den aktuellen zu sehen.';
+
+  @override
+  String get orderStateRefused =>
+      'Der Auftrag ist nicht mehr in einem Zustand, der das erlaubt. Öffnen Sie ihn erneut.';
+
+  @override
+  String get orderStatusCancelled => 'Storniert';
+
+  @override
+  String get orderStatusConfirmed => 'Bestätigt';
+
+  @override
+  String get orderStatusInvoiced => 'In Rechnung gestellt';
+
+  @override
+  String get orderUnreached =>
+      'Die Antwort kam nicht zurück, daher ist unklar, ob es erledigt wurde. Öffnen Sie den Auftrag, um seinen Stand zu sehen.';
+
+  @override
+  String orderWantedBy(String date) {
+    return 'Gewünscht bis $date';
+  }
+
+  @override
+  String get ordersEmpty =>
+      'Noch keine Aufträge. Nehmen Sie den ersten von einem Rechnungskunden auf.';
+
+  @override
+  String get ordersIntro =>
+      'Was Ihre Rechnungskunden bestellt haben, zwischen Angebot und Rechnung. Ein bestätigter Auftrag ändert sich nie; eine Änderung ist eine weitere Revision. Ein Auftrag ist keine Rechnung: Geschuldet ist erst, was Sie in Rechnung stellen.';
+
+  @override
+  String get ordersNew => 'Neuer Auftrag';
+
+  @override
+  String get ordersTitle => 'Kundenaufträge';
+
+  @override
   String get organisationAdd => 'Eines meiner Unternehmen hinzufügen';
 
   @override
@@ -29729,6 +29869,94 @@ class AppLocalizationsDe extends AppLocalizations {
       'Bruttopreis — was das Mitglied zahlt; die USt steckt darin.';
 
   @override
+  String priceUnitDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Tage',
+      one: '$count Tag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String priceUnitFlat(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Pauschalen',
+      one: '$count Pauschale',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String priceUnitHalfDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count halbe Tage',
+      one: '$count halber Tag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String priceUnitHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Stunden',
+      one: '$count Stunde',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String priceUnitMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Monate',
+      one: '$count Monat',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String priceUnitSessions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Einheiten',
+      one: '$count Einheit',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String priceUnitWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Wochen',
+      one: '$count Woche',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String priceUnitYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Jahre',
+      one: '$count Jahr',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String priceVatIncluded(String rate) {
     return 'inkl. $rate USt';
   }
@@ -31925,6 +32153,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'Sie halten diese Antwort als Aussteller fest. Sie ist nicht die Unterschrift des Kunden und berechnet nichts.';
 
   @override
+  String get quoteMakeOrder => 'Auftrag anlegen';
+
+  @override
   String get quoteNewTitle => 'Neues Angebot';
 
   @override
@@ -31934,6 +32165,9 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get quoteNotAllowedAction =>
       'Sie dürfen das mit Angeboten in diesem Unternehmen nicht tun.';
+
+  @override
+  String get quoteOpenOrder => 'Auftrag öffnen';
 
   @override
   String quoteOrderLine(String value) {
@@ -36644,6 +36878,31 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String sessionRoomClashBooking(String person, String place) {
+    return '$person · $place';
+  }
+
+  @override
+  String sessionRoomClashWhen(String when, String className) {
+    return '$when, während $className';
+  }
+
+  @override
+  String get sessionRoomClashesHint =>
+      'Verschieben oder stornieren Sie jede Buchung oder den Kurs.';
+
+  @override
+  String sessionRoomClashesTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Buchungen treffen seine Kurse',
+      one: '1 Buchung trifft seine Kurse',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get sessionRoomEdit => 'Raum bearbeiten';
 
   @override
@@ -36668,7 +36927,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get sessionRoomPlaceNotice =>
-      'Ein Kursraum ist ein ganzes Büro, ein Tisch oder eine Etage, nie ein einzelner Platz. Seine Kurse und die Buchungen dieses Ortes oder eines Ortes darüber oder darin überschneiden sich nie.';
+      'Ein Kursraum ist ein ganzes Büro, ein Tisch oder eine Etage, nie ein einzelner Platz. Er wird auch gespeichert, wenn dieser Ort während seiner Kurse gebucht ist: Diese Buchungen stehen unter dem Raum. Danach überschneiden sich seine Kurse und die Buchungen dieses Ortes oder eines Ortes darüber oder darin nie.';
 
   @override
   String get sessionRoomsEmpty => 'Noch kein Raum.';
@@ -40747,8 +41006,42 @@ class AppLocalizationsDe extends AppLocalizations {
   String get spaceRatingClear => 'Keine Bewertung';
 
   @override
+  String get spaceRentalAddLine => 'Preis hinzufügen';
+
+  @override
+  String get spaceRentalBadBand =>
+      'Eine Stufe beginnt bei 1 oder mehr und endet bei oder nach ihrem Beginn.';
+
+  @override
   String get spaceRentalBadPlace =>
-      'Wählen Sie ein Büro oder eine Etage dieses Unternehmens und ein Ende nach dem Beginn.';
+      'Wählen Sie einen Platz dieses Unternehmens und ein Ende nach dem Beginn.';
+
+  @override
+  String get spaceRentalBadPrice => 'Jeder Preis muss über null liegen.';
+
+  @override
+  String spaceRentalBandFrom(String from) {
+    return 'ab $from';
+  }
+
+  @override
+  String spaceRentalBandRange(String from, String to) {
+    return '$from–$to';
+  }
+
+  @override
+  String get spaceRentalBandsOverlap =>
+      'Zwei Preisstufen dieses Platzes überschneiden sich für dieselbe Einheit. Lassen Sie jede Stufe nach dem Ende der vorherigen beginnen.';
+
+  @override
+  String spaceRentalCharged(String amount, String line) {
+    return 'Berechnet $amount: $line';
+  }
+
+  @override
+  String spaceRentalChargedOf(String amount, String line) {
+    return 'Berechnet $amount: $line, nach den Preisen des Platzes, zu dem er gehört';
+  }
 
   @override
   String get spaceRentalCustomerGone =>
@@ -40760,6 +41053,16 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String spaceRentalEnds(String when) {
+    return 'Endet $when';
+  }
+
+  @override
+  String spaceRentalFallback(String parent) {
+    return 'Die Preise von $parent verwenden, solange dieser Platz keine eigenen hat';
+  }
+
+  @override
   String get spaceRentalFeesNone =>
       'Noch kein Mietpreis: Legen Sie mindestens einen fest, um diesen Raum zu vermieten.';
 
@@ -40768,6 +41071,43 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get spaceRentalFeesTitle => 'Mietpreise';
+
+  @override
+  String get spaceRentalLength => 'Dauer';
+
+  @override
+  String get spaceRentalLengthAsPicked => 'Wie gewählt';
+
+  @override
+  String get spaceRentalLengthCount => 'Wie viele';
+
+  @override
+  String spaceRentalLineEach(String unit, String band, String price) {
+    return '$unit $band: je $price';
+  }
+
+  @override
+  String get spaceRentalLineFrom => 'Von';
+
+  @override
+  String get spaceRentalLineMode => 'Berechnet';
+
+  @override
+  String get spaceRentalLineTo => 'Bis';
+
+  @override
+  String get spaceRentalLineToHint => 'Leer: ohne Ende';
+
+  @override
+  String spaceRentalLineWhole(String unit, String band, String price) {
+    return '$unit $band: $price insgesamt';
+  }
+
+  @override
+  String get spaceRentalModeEach => 'Pro Einheit';
+
+  @override
+  String get spaceRentalModeWhole => 'Insgesamt';
 
   @override
   String get spaceRentalNoFee =>
@@ -40790,6 +41130,13 @@ class AppLocalizationsDe extends AppLocalizations {
       'Berechnet zur niedrigsten Summe dieser Preise für die gewählte Zeit.';
 
   @override
+  String get spaceRentalRateCardHint =>
+      'Jede Zeile bepreist eine Anzahl ihrer Einheit, von der ersten bis zur letzten (leer: ohne Ende). Eine Vermietung für eine gewählte Dauer wird in dieser Einheit berechnet, eine wie gewählt zum niedrigsten Gesamtpreis.';
+
+  @override
+  String get spaceRentalRemoveLine => 'Diesen Preis entfernen';
+
+  @override
   String get spaceRentalRentOut => 'Vermieten';
 
   @override
@@ -40799,6 +41146,29 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String spaceRentalTaskTitle(String place) {
     return '$place vermieten';
+  }
+
+  @override
+  String get spaceRentalUnitFlat => 'Buchung';
+
+  @override
+  String get spaceRentalUnitHalfDay => 'Halbtag';
+
+  @override
+  String get spaceRentalUnitMonth => 'Monat';
+
+  @override
+  String get spaceRentalUnitSession => 'Termin';
+
+  @override
+  String get spaceRentalUnitWeek => 'Woche';
+
+  @override
+  String get spaceRentalUnitYear => 'Jahr';
+
+  @override
+  String spaceRentalUsesParent(String parent) {
+    return 'Übernimmt die Preise von $parent';
   }
 
   @override
@@ -49042,6 +49412,98 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String usageWas(String before) {
     return 'war $before';
+  }
+
+  @override
+  String useCatalogueByBand(Object price) {
+    return '$price, nach seiner Preisstufe';
+  }
+
+  @override
+  String get useCatalogueEmpty => 'Noch wird nichts verkauft.';
+
+  @override
+  String useCatalogueLine(Object price, Object terms) {
+    return '$terms · $price';
+  }
+
+  @override
+  String get useCatalogueMemberships => 'Mitgliedschaften';
+
+  @override
+  String get useCatalogueNoEnd => 'ohne Ablauf';
+
+  @override
+  String get useCatalogueOpen => 'Dort bearbeiten, wo er geführt wird';
+
+  @override
+  String get useCataloguePasses => 'Mehrfachkarten';
+
+  @override
+  String useCatalogueQuota(int quota, String period) {
+    String _temp0 = intl.Intl.selectLogic(period, {
+      'week': 'Woche',
+      'month': 'Monat',
+      'other': 'Zeitraum',
+    });
+    String _temp1 = intl.Intl.selectLogic(period, {
+      'week': 'Woche',
+      'month': 'Monat',
+      'other': 'Zeitraum',
+    });
+    String _temp2 = intl.Intl.pluralLogic(
+      quota,
+      locale: localeName,
+      other: '$quota pro $_temp0',
+      one: '$quota pro $_temp1',
+    );
+    return '$_temp2';
+  }
+
+  @override
+  String get useCatalogueRetired => 'Nicht mehr angeboten';
+
+  @override
+  String useCatalogueShare(String share) {
+    return '$share der offenen halben Tage des Monats';
+  }
+
+  @override
+  String get useCatalogueSingles => 'Einzelnutzungen';
+
+  @override
+  String get useCatalogueSubtitle =>
+      'Alles, was ein Kunde kauft, um das Unternehmen zu nutzen. Jeder Eintrag öffnet die Seite, auf der er bearbeitet wird.';
+
+  @override
+  String get useCatalogueTitle => 'Katalog der Mitgliedschaften und Karten';
+
+  @override
+  String get useCatalogueUnlimited => 'Unbegrenzt';
+
+  @override
+  String useCatalogueValidDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Tage',
+      one: '$count Tag',
+    );
+    return 'gültig $_temp0';
+  }
+
+  @override
+  String get useCatalogueValidMonth => 'gültig bis Monatsende';
+
+  @override
+  String useCatalogueValidMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Monate',
+      one: '$count Monat',
+    );
+    return 'gültig $_temp0';
   }
 
   @override

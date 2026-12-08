@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/open_modal.dart';
 
 /// #492 — the request dialog: explains that an owner/admin validates
 /// (forgotten check-in vs unused booking) and takes an optional reason.
@@ -13,7 +14,7 @@ Future<String?> askDeletionReason(BuildContext context) async {
   final l10n = context.l10n;
   // Not disposed here: the dialog is still animating out when this returns.
   final reasonController = TextEditingController();
-  final confirmed = await showDialog<bool>(
+  final confirmed = await showAppDialog<bool>(
     context: context,
     builder: (dialogContext) => AlertDialog(
       scrollable: true,

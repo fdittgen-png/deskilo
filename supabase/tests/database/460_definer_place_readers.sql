@@ -14,6 +14,10 @@ select plan(7);
 
 create temp table listed (sig text primary key, tables text not null, reason text not null check (length(reason) > 0));
 insert into listed (sig, tables, reason) values
+  ('use_catalogue_put_credit_use(member_credit_uses)', 'reservations',
+   'writes: mirrors a carnet use into the catalogue (#4718), returns nothing, callable by the service role only'),
+  ('use_catalogue_rebalance(uuid,timestamp with time zone,uuid)', 'reservations',
+   'writes: spends and gives back a member-month''s passes from the catalogue (#4718), returns nothing, callable by the service role only'),
   ('analytics_seat_reopen(uuid)', 'desks,offices,seats',
    'callable by the service role only'),
   ('assert_member_quota(uuid,timestamp with time zone)', 'reservations',
@@ -122,6 +126,8 @@ insert into listed (sig, tables, reason) values
    'writes or checks: returns an id, nothing, or a refusal about what the caller acts on, under the right to manage the rooms'),
   ('set_level_site(uuid,uuid)', 'levels',
    'under the sites right'),
+  ('price_rule_place_ours(uuid,text,uuid)', 'desks,levels,offices,seats',
+   'callable by the service role only'),
   ('set_space_rental_fees_v1(uuid,uuid,uuid,jsonb)', 'levels,offices',
    'writes or checks: returns nothing, or a refusal about what the caller acts on, under the billing right (#4690)'),
   ('space_rental_book_v1(uuid,uuid,uuid,uuid,uuid,timestamp with time zone,timestamp with time zone)', 'levels,offices',
@@ -164,7 +170,7 @@ select is((select coalesce(string_agg(l.sig, ', ' order by l.sig), '') from list
             join pg_temp.readers() r on r.sig = l.sig where r.applies), '',
   'no listed function applies the rules: it leaves the list');
 select is((select string_agg(r.sig, ', ' order by r.sig) from pg_temp.readers() r where r.applies),
-  'admin_create_reservation_for(uuid,uuid,uuid,timestamp with time zone,timestamp with time zone,uuid), booking_event_visible(uuid,uuid), booking_place_hidden(uuid,uuid,uuid,uuid,uuid), calendar_items(uuid,timestamp with time zone,timestamp with time zone,text[],uuid), cancel_reservation(uuid), create_reservation(uuid,uuid,uuid,timestamp with time zone,timestamp with time zone,boolean,uuid,uuid), create_series(uuid,uuid,timestamp with time zone,timestamp with time zone,text,timestamp with time zone,uuid,uuid,uuid), desk_room_visible(uuid), kiosk_act(uuid,text,text,uuid,timestamp with time zone,timestamp with time zone,uuid), kpi_seat_capacity(uuid,timestamp with time zone,timestamp with time zone,uuid), level_visible(uuid), mcp_place_v1(uuid,members,jsonb), mcp_read_v1(uuid,members,text,jsonb), my_favorites(uuid), place_visible_to(uuid,uuid,uuid), reservation_place_visible(uuid,uuid,uuid,uuid,uuid,uuid,boolean), set_seat_block(uuid,timestamp with time zone,timestamp with time zone)',
+  'admin_create_reservation_for(uuid,uuid,uuid,timestamp with time zone,timestamp with time zone,uuid), booking_event_visible(uuid,uuid), booking_place_hidden(uuid,uuid,uuid,uuid,uuid), calendar_items(uuid,timestamp with time zone,timestamp with time zone,text[],uuid), cancel_reservation(uuid), create_reservation(uuid,uuid,uuid,timestamp with time zone,timestamp with time zone,boolean,uuid,uuid), create_series(uuid,uuid,timestamp with time zone,timestamp with time zone,text,timestamp with time zone,uuid,uuid,uuid), desk_room_visible(uuid), kiosk_act(uuid,text,text,uuid,timestamp with time zone,timestamp with time zone,uuid), kpi_seat_capacity(uuid,timestamp with time zone,timestamp with time zone,uuid), level_visible(uuid), mcp_place_v1(uuid,members,jsonb), mcp_read_v1(uuid,members,text,jsonb), my_favorites(uuid), place_visible_to(uuid,uuid,uuid), reservation_place_visible(uuid,uuid,uuid,uuid,uuid,uuid,boolean), session_room_place_clashes_v1(uuid,uuid), set_seat_block(uuid,timestamp with time zone,timestamp with time zone)',
   'the readers that apply the rules');
 
 create function public.zz_fixture_place_reader(p_ws uuid) returns bigint language sql stable as
@@ -180,7 +186,7 @@ select is((select coalesce(string_agg(l.sig, ', ' order by l.sig), '') from list
             where l.reason like 'callable by the service role only%'
               and has_function_privilege('authenticated', l.sig::regprocedure, 'execute')), '',
   'every entry listed as callable by the service role only is not executable by a signed-in client');
-select ok((select count(*) from listed) = 64, 'the list holds 64 reasoned exceptions');
+select ok((select count(*) from listed) = 67, 'the list holds 67 reasoned exceptions');
 
 select * from finish();
 rollback;

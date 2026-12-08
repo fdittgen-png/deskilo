@@ -13,6 +13,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/bi_query.dart';
 import '../../domain/bi_saved_view.dart';
@@ -262,7 +263,7 @@ class _ViewsMenu {
   PopupMenuEntry<void Function()> _saveAs() => PopupMenuItem(
     key: const ValueKey('bi-views-save-as'),
     value: () => run(() async {
-      final answer = await showDialog<BiSaveAnswer>(
+      final answer = await showAppDialog<BiSaveAnswer>(
         context: context,
         builder: (_) => BiSaveDialog(
           query: query,
@@ -322,7 +323,7 @@ class _ViewsMenu {
   PopupMenuEntry<void Function()> _rename(BiSavedView open) => PopupMenuItem(
     key: const ValueKey('bi-views-rename'),
     value: () => run(() async {
-      final name = await showDialog<String>(
+      final name = await showAppDialog<String>(
         context: context,
         builder: (_) => BiNameDialog(initial: open.name),
       );
@@ -341,7 +342,7 @@ class _ViewsMenu {
   PopupMenuEntry<void Function()> _delete(BiSavedView open) => PopupMenuItem(
     key: const ValueKey('bi-views-delete'),
     value: () => run(() async {
-      final yes = await showDialog<bool>(
+      final yes = await showAppDialog<bool>(
         context: context,
         builder: (dialog) => AlertDialog(
           content: Text(l10n.biViewDeleteConfirm(open.name)),

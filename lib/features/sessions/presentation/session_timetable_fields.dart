@@ -14,6 +14,7 @@ import '../../../core/text/collation.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/form_choice_controls.dart';
 import '../../../core/ui/form_kit.dart';
+import '../../../core/ui/open_modal.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../money/domain/service_item.dart';
 import '../../money/providers/money_providers.dart' show allServicesProvider;
@@ -256,7 +257,7 @@ class _WhenAndHow extends StatelessWidget {
               ),
             ),
             onPressed: () async {
-              final picked = await showTimePicker(
+              final picked = await showAppTimePicker(
                 context: context,
                 initialTime: TimeOfDay(
                   hour: draft.startMinute ~/ 60,

@@ -9,11 +9,12 @@ import 'package:flutter/services.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../domain/conversion_factor.dart';
 
 /// Asks how many [base] one [unit] holds; answers the fraction, or null when the person leaves.
 Future<({int num, int den})?> askConversion(BuildContext context, {required String unit, required String base}) {
-  return showDialog<({int num, int den})?>(
+  return showAppDialog<({int num, int den})?>(
     context: context,
     builder: (context) => _ConversionDialog(unit: unit, base: base),
   );

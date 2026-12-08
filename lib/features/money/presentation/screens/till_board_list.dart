@@ -14,6 +14,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/till_board_bounds.dart';
 import '../../providers/till_layout_providers.dart';
@@ -68,7 +69,7 @@ class TillBoardRecord extends ConsumerWidget {
   }
 
   Future<bool> _confirm(BuildContext context, String title, String body, String action) async =>
-      await showDialog<bool>(
+      await showAppDialog<bool>(
         context: context,
         builder: (context) => AlertDialog(
           title: Text(title),

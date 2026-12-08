@@ -145,6 +145,7 @@ import 'package:deskilo/features/money/providers/service_category_providers.dart
 import 'package:deskilo/features/money/providers/settlement_review_providers.dart';
 import 'package:deskilo/features/money/providers/supplier_contact_providers.dart';
 import 'package:deskilo/features/money/providers/usage_read_providers.dart';
+import 'package:deskilo/features/money/providers/use_catalogue_providers.dart';
 import 'package:deskilo/features/money/providers/vat_filing_profile_providers.dart';
 import 'package:deskilo/features/money/providers/vies_providers.dart';
 import 'package:deskilo/features/plan/domain/accessory_repository.dart';
@@ -292,6 +293,8 @@ List<Override> standardTestOverrides({
   PrivacyRecordRepository? privacyRecords,
   VatFilingProfileRepository? vatFilingProfiles,
   PaymentTermProfileRepository? paymentTermProfiles,
+  // #4718 -- the one catalogue; empty unless a test gives one
+  UseCatalogueRepository? useCatalogue,
   SupplierContactRepository? supplierContacts,
   // #3630 -- the rooms and practitioners; none unless a test gives some
   SessionResourceRepository? sessionResources,
@@ -428,6 +431,7 @@ List<Override> standardTestOverrides({
     vatFilingProfileRepositoryProvider.overrideWith((ref) => vatFilingProfiles ?? InMemoryVatFilingProfiles()),
     // #4522 — the business's payment-term profiles, in memory: none until a test gives some.
     paymentTermProfileRepositoryProvider.overrideWith((ref) => paymentTermProfiles ?? InMemoryPaymentTermProfiles()),
+    useCatalogueRepositoryProvider.overrideWith((ref) => useCatalogue ?? InMemoryUseCatalogue()),
     sessionResourceRepositoryProvider.overrideWith(
       (ref) => sessionResources ?? InMemorySessionResources(offered: (_, _) async => false),
     ),

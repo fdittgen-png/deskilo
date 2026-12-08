@@ -6,6 +6,7 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/parties/customer_capacity.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
+import '../../../core/ui/open_modal.dart';
 import '../../../l10n/app_localizations.dart';
 import '../application/set_member_customer_capacity.dart';
 import '../domain/member.dart';
@@ -28,7 +29,7 @@ Future<void> pickMemberCustomerCapacity(
 ) async {
   final l10n = context.l10n;
   var chosen = member.customerCapacity ?? '';
-  final ok = await showDialog<bool>(
+  final ok = await showAppDialog<bool>(
     context: context,
     builder: (context) => StatefulBuilder(
       builder: (context, setState) => AlertDialog(scrollable: true,

@@ -11,6 +11,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/service_item.dart';
 import '../../domain/till_board_bounds.dart';
@@ -33,7 +34,7 @@ Future<void> showTillBoardPreview(
   required String tillId,
   required String tillName,
   BoardProfile? profile,
-}) => showDialog<void>(
+}) => showAppDialog<void>(
   context: context,
   builder: (context) => AlertDialog(
     key: const ValueKey('till-board-preview'),

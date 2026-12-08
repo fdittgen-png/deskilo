@@ -23,6 +23,8 @@ class SupabaseSessionProducts implements SessionProductRepository {
           .from(_table)
           .select()
           .eq('workspace_id', workspaceId)
+          // #4718: the catalogue also holds the coworking passes and memberships, counted in half-days
+          .eq('unit', 'session')
           .order('name', ascending: true),
     );
     return [for (final row in rows) ?SessionProduct.fromRow(row)];

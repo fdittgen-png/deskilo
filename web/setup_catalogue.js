@@ -826,6 +826,14 @@ window.SETUP_REGISTRY={
   [
    "spaceRental",
    false
+  ],
+  [
+   "salesOrders",
+   false
+  ],
+  [
+   "useCatalogue",
+   false
   ]
  ],
  "requires": {
@@ -977,7 +985,9 @@ window.SETUP_REGISTRY={
   "counterIscaFr": "counterTillSessions",
   "sessionPasses": "sessions",
   "promotions": "services",
-  "spaceRental": "placeBooking"
+  "spaceRental": "placeBooking",
+  "salesOrders": "billingCustomers",
+  "useCatalogue": "moneyTab"
  },
  "availableIn": {
   "recapitulativeStatement": [
@@ -2068,6 +2078,7 @@ window.SETUP_PROCESSES=[
      "memberPaymentTerms",
      "paymentTermProfiles",
      "carnets",
+     "useCatalogue",
      "counterReceipts",
      "counterTillSessions",
      "counterOfflineCash",
@@ -2154,6 +2165,7 @@ window.SETUP_PROCESSES=[
      "goodsDelivery",
      "billingCustomers",
      "customerQuotes",
+     "salesOrders",
      "serviceFulfilment"
     ]
    },
@@ -2525,7 +2537,9 @@ window.SETUP_LEVELS={
       "paymentTermProfiles",
       "invoiceCreditNotes",
       "sessions",
-      "sessionPasses"
+      "sessionPasses",
+      "salesOrders",
+      "useCatalogue"
      ],
      "needs": {}
     }

@@ -9,6 +9,7 @@ import '../../../core/trace/guarded.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/inline_banner.dart';
 import '../../../core/ui/kit/page_bar.dart';
+import '../../../core/ui/open_modal.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/domain/database_capabilities.dart';
 import '../../auth/providers/auth_providers.dart';
@@ -55,7 +56,7 @@ class _AssistantsScreenState extends ConsumerState<AssistantsScreen> {
   }
 
   Future<void> _disconnect(AppLocalizations l10n, McpConnectionInfo c) async {
-    final confirmed = await showDialog<bool>(
+    final confirmed = await showAppDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
         title: Text(

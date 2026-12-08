@@ -177,7 +177,7 @@ const Map<SetupProcess, List<SetupLevel>> setupLevels = {
         WorkspaceFeature.reminderEmail,
         // #3673 — invoices by e-mail, with the same sender.
         WorkspaceFeature.invoiceEmail,
-        WorkspaceFeature.carnets,
+        WorkspaceFeature.carnets, WorkspaceFeature.useCatalogue, // #4718 the passes and memberships on one page
         WorkspaceFeature.adminInvoicing,
         WorkspaceFeature.subscriptionInvoices,
         WorkspaceFeature.usageInvoices,
@@ -196,8 +196,8 @@ const Map<SetupProcess, List<SetupLevel>> setupLevels = {
         WorkspaceFeature.invoiceAddressWindow,
         // #4164 — the people and businesses invoiced without an account.
         WorkspaceFeature.billingCustomers,
-        // #4166 — the offers made to them before an invoice.
-        WorkspaceFeature.customerQuotes,
+        // #4166, #4623 — the offers made to them before an invoice, and what they then order.
+        WorkspaceFeature.customerQuotes, WorkspaceFeature.salesOrders,
         // #4178 — and the engagement a service becomes once it is ordered.
         WorkspaceFeature.serviceFulfilment, WorkspaceFeature.sessions, WorkspaceFeature.sessionPasses, // #3630, #3633 the sessions a studio gives its services as
       },

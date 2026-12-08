@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../domain/xero_invoice_csv.dart';
 
 /// Asks for the Xero settings of [rates]; null when the person backs out.
@@ -21,7 +22,7 @@ Future<XeroInvoiceSettings?> showXeroInvoiceDialog(
   final account = TextEditingController();
   final taxTypes = {for (final t in rates) xeroRateKey(t): TextEditingController()};
   var order = XeroDateOrder.dayFirst;
-  return showDialog<XeroInvoiceSettings>(
+  return showAppDialog<XeroInvoiceSettings>(
     context: context,
     builder: (context) => StatefulBuilder(
       builder: (context, setState) => AlertDialog(

@@ -14,6 +14,7 @@ import '../../../core/time/work_hours.dart';
 import '../../../core/ui/form_choice_controls.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/help_row.dart';
+import '../../../core/ui/open_modal.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/session_resources.dart';
 
@@ -312,7 +313,7 @@ class _SpanRow extends StatelessWidget {
       TimeOfDay(hour: minute ~/ 60, minute: minute % 60),
     );
     Future<int?> pick(int minute) async {
-      final picked = await showTimePicker(
+      final picked = await showAppTimePicker(
         context: context,
         initialTime: TimeOfDay(hour: minute ~/ 60, minute: minute % 60),
       );

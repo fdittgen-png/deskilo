@@ -10,6 +10,7 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/form_kit.dart';
+import '../../../core/ui/open_modal.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/public_workspace.dart';
 import '../providers/directory_providers.dart';
@@ -137,7 +138,7 @@ class _DirectoryLinkState extends ConsumerState<DirectoryLinkDialog> {
     // #2555 — a failed read is not kept: the next attempt asks again.
     if (!read && mounted) ref.invalidate(directoryHomeProvider);
     if (!read || !mounted || home == null) return;
-    final connected = await showDialog<bool>(
+    final connected = await showAppDialog<bool>(
       context: context,
       builder: (_) => ConnectionDialog(origin: home!.url, publicKey: home!.key),
     );

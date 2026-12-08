@@ -38,6 +38,7 @@ import 'money/demo_payment_gateway_repository.dart';
 import 'money/demo_report_template_repository.dart';
 import 'money/demo_standalone_invoice_commands.dart';
 import 'money/demo_tax_reporting_repository.dart';
+import 'money/demo_use_catalogue.dart';
 
 // #4569 -- the port adapters a test narrows to serve one port its own way.
 export 'money/demo_accounting_source_queries.dart';
@@ -426,6 +427,7 @@ class DemoMoney with DemoClaimsStore {
   late final standaloneInvoiceCommands = DemoStandaloneInvoiceCommands(this); // #4165
   late final taxReporting = DemoTaxReporting(this);
   late final commercialTerms = DemoCommercialTerms(this);
+  late final useCatalogue = DemoUseCatalogue(this); // #4718
   late final expenses = DemoExpenses(this);
   late final accountingSource = DemoAccountingSource(this);
   late final dunning = DemoDunning(this);

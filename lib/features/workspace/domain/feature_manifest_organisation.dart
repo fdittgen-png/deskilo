@@ -68,4 +68,24 @@ const Map<WorkspaceFeature, FeatureManifestEntry> organisationFeatureManifest =
         defaultOn: false,
         since: 1110,
       ),
+      // #4623 — what a billing customer ordered, between the quote and the invoice: confirmed, delivered and invoiced
+      // from it. Under the billing customers (who are invoiced); the quotes are optional. Asked for.
+      WorkspaceFeature.salesOrders: FeatureManifestEntry(
+        feature: WorkspaceFeature.salesOrders,
+        surface: FeatureSurface.money,
+        tier: FeatureTier.platform,
+        requires: WorkspaceFeature.billingCustomers,
+        defaultOn: false,
+        since: 1115,
+      ),
+      // #4718 — one catalogue of what a customer buys to use the business: the memberships, passes and single uses of
+      // the coworking and the studio on one Master data page. Under the money tab. Asked for.
+      WorkspaceFeature.useCatalogue: FeatureManifestEntry(
+        feature: WorkspaceFeature.useCatalogue,
+        surface: FeatureSurface.money,
+        tier: FeatureTier.platform,
+        requires: WorkspaceFeature.moneyTab,
+        defaultOn: false,
+        since: 1119,
+      ),
 };

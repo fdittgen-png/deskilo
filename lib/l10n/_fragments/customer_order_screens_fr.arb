@@ -1,0 +1,48 @@
+{
+  "@@locale": "fr",
+  "ordersTitle": "Commandes clients",
+  "ordersIntro": "Ce que vos clients facturés ont commandé, entre l'offre et la facture. Une commande confirmée ne change jamais ; une modification est une autre révision. Une commande n'est pas une facture : rien n'est dû avant que vous la facturiez.",
+  "ordersEmpty": "Aucune commande pour l'instant. Prenez la première d'un client facturé.",
+  "ordersNew": "Nouvelle commande",
+  "orderEditTitle": "Modifier la commande",
+  "orderDocName": "Commande client",
+  "orderPageTitle": "Commande {number}",
+  "orderStatusConfirmed": "Confirmée",
+  "orderStatusInvoiced": "Facturée",
+  "orderStatusCancelled": "Annulée",
+  "orderFieldOrderedOn": "Commandée le",
+  "orderFieldRequestedOn": "Souhaitée pour le",
+  "orderWantedBy": "Souhaitée pour le {date}",
+  "orderOrderedOnLine": "Commandée le {date}",
+  "orderNoCustomers": "Ajoutez d'abord un client facturé : une commande est prise auprès de l'un d'eux.",
+  "orderConfirm": "Confirmer la commande",
+  "orderCancelAction": "Annuler la commande",
+  "orderCancelKeep": "Garder la commande",
+  "orderCancelReason": "Pourquoi est-elle annulée ? (facultatif)",
+  "orderCancelledBecause": "Annulée : {reason}",
+  "orderAmountsOnConfirm": "Les montants sont calculés quand vous confirmez la commande, selon vos propres réglages fiscaux.",
+  "orderNoInvoiceYet": "Une commande confirmée n'est pas une facture : rien n'est dû ni comptabilisé avant sa facturation.",
+  "orderStale": "Ce brouillon a changé depuis que vous l'avez ouvert. Ouvrez-le à nouveau pour voir la version actuelle.",
+  "orderStateRefused": "La commande n'est plus dans un état qui le permet. Ouvrez-la à nouveau.",
+  "orderIncomplete": "La commande n'est pas encore complète : {missing}.",
+  "orderFeatureOff": "Les commandes clients sont désactivées dans cette entreprise.",
+  "orderNotAllowedAction": "Vous ne pouvez pas faire cela avec les commandes de cette entreprise.",
+  "orderUnreached": "La réponse n'est pas revenue : on ne sait pas si c'est fait. Ouvrez la commande pour voir où elle en est.",
+  "quoteMakeOrder": "Créer la commande",
+  "@quoteMakeOrder": {
+    "description": "sales orders: an order made from an accepted quote (#4623 SO2)"
+  },
+  "quoteOpenOrder": "Ouvrir la commande",
+  "@quoteOpenOrder": {
+    "description": "sales orders: an order made from an accepted quote (#4623 SO2)"
+  },
+  "orderFromQuote": "Issue du devis {reference}",
+  "@orderFromQuote": {
+    "description": "sales orders: an order made from an accepted quote (#4623 SO2): the quote's reference, as numbered",
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  }
+}

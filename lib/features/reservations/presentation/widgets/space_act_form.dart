@@ -7,6 +7,7 @@ import '../../../../core/l10n/lexicon.dart';
 import '../../../../core/settings/booking_windows.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../plan/domain/half_day_windows.dart';
 import '../../../workspace/domain/booking_granularity.dart';
@@ -180,7 +181,7 @@ class SpaceActFormState extends State<SpaceActForm> {
 
   Future<void> _pickTime({required bool isStart}) async {
     final base = isStart ? _start : _end;
-    final picked = await showTimePicker(
+    final picked = await showAppTimePicker(
       context: context,
       initialTime: TimeOfDay.fromDateTime(base),
     );

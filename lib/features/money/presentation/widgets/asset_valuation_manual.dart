@@ -5,6 +5,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/currency_field.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../domain/asset_valuation.dart';
 
 /// #2576 — types in the valuation of one asset instead of importing a file.
@@ -12,7 +13,7 @@ import '../../domain/asset_valuation.dart';
 /// reader, so a typed figure and an imported one are judged alike. Returns
 /// the CSV text once it is usable.
 Future<String?> showValuationManualDialog(BuildContext context) =>
-    showDialog<String>(context: context, builder: (_) => const _ManualDialog());
+    showAppDialog<String>(context: context, builder: (_) => const _ManualDialog());
 
 class _ManualDialog extends StatefulWidget {
   const _ManualDialog();

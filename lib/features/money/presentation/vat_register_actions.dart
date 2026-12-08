@@ -13,6 +13,7 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/form_kit.dart';
+import '../../../core/ui/open_modal.dart';
 import '../../../l10n/app_localizations.dart';
 import '../application/vat_register_files.dart';
 import '../domain/vat_filing_terms.dart';
@@ -119,7 +120,7 @@ class VatCountryRegisters extends ConsumerWidget {
   }
 
   Future<void> _esLibro(BuildContext context, WidgetRef ref) async {
-    final activity = await showDialog<String>(
+    final activity = await showAppDialog<String>(
       context: context,
       builder: (context) => _ActivityDialog(
         l10n: context.l10n,
@@ -138,7 +139,7 @@ class VatCountryRegisters extends ConsumerWidget {
 
   Future<void> _es347(BuildContext context, WidgetRef ref) async {
     final l10n = context.l10n;
-    final sii = await showDialog<bool>(
+    final sii = await showAppDialog<bool>(
       context: context,
       builder: (context) => _SiiDialog(l10n: l10n),
     );

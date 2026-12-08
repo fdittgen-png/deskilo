@@ -17,6 +17,7 @@ import '../../../../core/share/file_sharer.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../events/providers/event_providers.dart';
 import '../../../money/presentation/batch_cover.dart';
 import '../../../plan/providers/accessory_providers.dart';
@@ -110,7 +111,7 @@ class WorkspaceSettingsBackup {
   Future<void> exportSpaceCodes(Workspace workspace) async {
     final context = this.context;
     final l10n = context.l10n;
-    final options = await showDialog<SpaceCodesOptions>(
+    final options = await showAppDialog<SpaceCodesOptions>(
       context: context,
       builder: (_) => const SpaceCodesOptionsDialog(),
     );

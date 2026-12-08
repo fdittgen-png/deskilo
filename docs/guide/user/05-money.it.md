@@ -609,6 +609,27 @@ Un conto bancario è un unico record dell'attività: il conto in cui si importan
 - Un nome, un IBAN o un identificativo appartiene a un solo conto.
 - Un conto non più usato si archivia: i suoi estratti lo conservano.
 
+<!-- anchor: user.money.use.catalogue -->
+### Catalogo di abbonamenti e carnet
+
+**Destinatari:** Amministratore · Proprietario
+
+Tutto ciò che un cliente acquista per usare l'azienda è su una sola pagina: gli abbonamenti, i carnet di un numero di usi e gli usi singoli, quelli del coworking come quelli dello studio. Ogni voce indica che cos'è un uso (una mezza giornata, una sessione, un giorno o un'ora), quanti usi contiene o quale quota del mese consente un abbonamento, quanto restano validi gli usi e il prezzo.
+
+**Passaggi**
+
+1. Attivi **Catalogo di abbonamenti e carnet** in **Impostazioni**, poi **Funzionalità**.
+2. Apra **Impostazioni**, poi **Dati di base**, poi **Catalogo di abbonamenti e carnet**. **Abbonamenti**, **Carnet** e **Usi singoli** elencano ciò che è offerto; **Non più offerti** elenca il resto.
+3. Tocchi una voce per aprire la pagina in cui si modifica: le quote e le fasce tariffarie, i carnet e i pacchetti di giorni nella pagina di fatturazione, i pass ospite, oppure i carnet e gli abbonamenti dello studio.
+4. Nella scheda di un membro, **Ciò che possiede** mostra l'abbonamento in corso e gli usi che gli restano in ogni unità.
+
+**Da sapere**
+
+- Un abbonamento a quota è tariffato secondo la fascia in cui cade la sua quota: cambiare una fascia ne cambia qui il prezzo.
+- Un pacchetto di giorni è valido fino alla fine del mese in cui è stato acquistato; un carnet per i suoi mesi, o senza scadenza.
+- Con il catalogo attivo, una prenotazione di posto oltre la quota del mese usa i carnet del membro contati in mezze giornate, prima quelli che scadono prima; annullare o spostare la prenotazione restituisce le mezze giornate.
+- La pagina serve a leggere e a trovare: una voce si modifica sempre nella pagina che la gestisce.
+
 <!-- anchor: user.money.expense.categories -->
 ### Categorie di spesa
 
@@ -712,7 +733,7 @@ Un profilo di pagamento dice quando scade una fattura o una fattura del fornitor
 - Una fattura del fornitore propone la sua scadenza secondo il profilo del fornitore, altrimenti secondo i giorni del fornitore.
 - Il profilo predefinito non si ritira mai: renda prima predefinito un altro. Un profilo non si elimina mai.
 - I testi che l’azienda stampava già come condizioni di pagamento restano in un profilo integrato, **Le condizioni dell'azienda**, che è il predefinito dove le impostazioni dei solleciti indicano i loro giorni.
-- Un preventivo conserva il profilo con cui è stato inviato; una modifica parte da esso, e la fattura del preventivo accettato è emessa con esso. La fattura emessa stampa le condizioni di quel profilo, non quelle del cliente.
+- Un preventivo conserva il profilo con cui è stato inviato; una modifica parte da esso, e la fattura del preventivo accettato è emessa con esso. La fattura emessa stampa le condizioni di quel profilo, non quelle del cliente, e così il preventivo stesso.
 
 <!-- anchor: user.money.supplier.contacts -->
 ### Contatti e condizioni dei fornitori
@@ -877,6 +898,21 @@ Quando il cliente ha risposto, scegliere **Registrare la risposta** su un preven
 Per quanto tempo un nuovo preventivo resta valido quando non indica una data di fine, e la validità massima che accetta, sono impostazioni proprie: **Validità predefinita di un preventivo** (all’inizio 30 giorni) e **Validità massima di un preventivo** (all’inizio 365 giorni), nelle impostazioni dello spazio. Una validità maggiore viene rifiutata al salvataggio del preventivo.
 
 Su un preventivo inviato, **Condividi il PDF** apre l’offerta come documento: un preventivo, con un riferimento proprio e la durata di validità, il cliente, le righe e quanto risultano, così come sono state fissate all’invio (il netto, l’IVA per aliquota e il totale). Non è mai una fattura e non reca alcun numero di fattura. Può visualizzarlo, salvarlo o condividerlo.
+
+<!-- anchor: user.money.orders -->
+### Ordini clienti
+
+**Destinatari:** Amministratore · Proprietario
+
+Aprire **Vendite e incassi** e poi **Ordini clienti**. Qui si annota ciò che un cliente fatturato ha ordinato (per telefono, per e-mail o al banco) prima di consegnarlo e fatturarlo. La funzione è disattivata finché non la si attiva in **Funzionalità**; richiede i clienti fatturati.
+
+Scegliere **Nuovo ordine**, il cliente, **Ordinato il** e, se il cliente ha chiesto un giorno, **Desiderato entro il**, il **Riferimento del cliente** se ne ha dato uno, e le righe. **Salva bozza** la conserva; **Conferma l'ordine** congela quella revisione, prende il numero successivo della serie degli ordini (ORD- e l'anno, per cominciare) e calcola gli importi secondo le proprie impostazioni fiscali. Una bozza non mostra importi: esistono solo una volta confermato l'ordine.
+
+Un ordine confermato non cambia mai. In **Correzioni**, **Modifica** apre un'altra revisione da modificare e confermare, **Scarta la bozza** abbandona una revisione che non si vuole più (un ordine mai confermato sparisce con essa) e **Annulla l'ordine** ritira un ordine confermato, con il motivo indicato. Un ordine confermato non viene mai cancellato.
+
+Un ordine non è una fattura: nulla è dovuto, registrato o pagato per esso, e non prende alcun numero di fattura. Chi emette fatture prende e conferma gli ordini; chi legge le finanze li vede.
+
+**Da un preventivo.** Quando il cliente ha accettato un preventivo, lo apra e scelga **Creare l'ordine**: l'ordine viene scritto come bozza per lo stesso cliente, con le righe accettate, l'ordine d'acquisto del cliente come riferimento e le note del preventivo. Lo controlli e lo confermi come ogni ordine. L'ordine mostra **Dal preventivo** e il numero del preventivo, a un tocco dal preventivo; il preventivo offre allora **Aprire l'ordine** invece di **Fatturare questo preventivo**, perché viene fatturato dal suo ordine, mai accanto. Un preventivo ha al massimo un ordine: richiederlo, anche da parte di una seconda persona, apre lo stesso ordine. Se l'ordine viene annullato, il preventivo può di nuovo essere fatturato direttamente. Senza gli ordini dei clienti, un preventivo accettato viene fatturato come prima.
 
 <!-- anchor: user.money.lines.service -->
 ### Scegliere una riga tra i propri servizi

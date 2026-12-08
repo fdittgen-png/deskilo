@@ -31,6 +31,7 @@ import '../../core/ui/async_read_body.dart';
 import '../../core/ui/inline_banner.dart';
 import '../../core/ui/kit/list_detail_scaffold.dart';
 import '../../core/ui/loading_view.dart';
+import '../../core/ui/open_modal.dart';
 import '../../features/reservations/domain/booking_price.dart';
 import '../../features/reservations/domain/reservation.dart';
 import '../../features/reservations/presentation/widgets/my_reservations_layout.dart' show myReservationStatusWords;
@@ -462,7 +463,7 @@ class _DeskCalendarBodyState extends ConsumerState<DeskCalendarBody> {
     Map<String, String> placeNames,
   ) {
     final format = appFormatOf(context);
-    return showDialog<void>(
+    return showAppDialog<void>(
       context: context,
       builder: (dialogContext) => AlertDialog(
         key: const ValueKey('desk-month-hidden'),

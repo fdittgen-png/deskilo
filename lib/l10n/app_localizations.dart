@@ -23446,6 +23446,18 @@ abstract class AppLocalizations {
   /// **'The central role→permission matrix: the owner decides which role holds which permission; everyone else reads their own. Off, the defaults simply apply.'**
   String get featureRoleManagementDesc;
 
+  /// #4623 the sales order
+  ///
+  /// In en, this message translates to:
+  /// **'Write down what a billing customer orders, by telephone, e-mail or at the counter, before you deliver and invoice it: the lines, the delivery date they asked for and their own reference. A confirmed order takes its number and no longer changes; a change is a new revision. Nothing is charged until it is invoiced. Asked for, under the billing customers.'**
+  String get featureSalesOrdersDesc;
+
+  /// #4623 the sales order
+  ///
+  /// In en, this message translates to:
+  /// **'Sales orders'**
+  String get featureSalesOrdersTitle;
+
   /// #2362 sales tax: featureSalesTaxDesc
   ///
   /// In en, this message translates to:
@@ -23617,7 +23629,7 @@ abstract class AppLocalizations {
   /// #4690 renting out a space
   ///
   /// In en, this message translates to:
-  /// **'Rent an office or a level of your business to a billing customer by the hour, half day or day. The booking holds the place, and its price, from the place’s rental prices, is charged to the customer.'**
+  /// **'Rent a level, an office, a table or a seat of your business to a billing customer, for a length in hours, half days, days, weeks, months or years, or for any time. The booking holds the place, and its price, from the place’s rate card, is charged to the customer.'**
   String get featureSpaceRentalDesc;
 
   /// #4690 renting out a space
@@ -24051,6 +24063,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'At month end a member receives what their participation paid for, what they actually consumed and what is left or exceeded — from the usage records, as a letter.'**
   String get featureUsageReportDesc;
+
+  /// #4718: what the passes and memberships catalogue feature does, on the features page.
+  ///
+  /// In en, this message translates to:
+  /// **'See every membership, pass and single use the business sells on one page, the coworking\'s and the studio\'s alike: what one use is, how many uses, how long they stay valid and the price. Each entry opens the page that edits it, and a member\'s page shows what they hold. With it on, a place booking beyond the month\'s share uses the member\'s passes, those expiring soonest first, and a cancellation gives the uses back.'**
+  String get featureUseCatalogueDesc;
+
+  /// #4718: the name of the feature that shows the one catalogue of passes and memberships.
+  ///
+  /// In en, this message translates to:
+  /// **'Passes and memberships catalogue'**
+  String get featureUseCatalogueTitle;
 
   /// #840 - feature description
   ///
@@ -26701,6 +26725,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{hours, plural, one{{hours} hour} other{{hours} hours}} {minutes, plural, one{{minutes} minute} other{{minutes} minutes}} in all'**
   String heldClassesTotal(int hours, int minutes);
+
+  /// #4718: uses left, e.g. "6 half days left".
+  ///
+  /// In en, this message translates to:
+  /// **'{units} left'**
+  String heldUsesLeft(Object units);
+
+  /// #4718: a membership the member holds, by its name.
+  ///
+  /// In en, this message translates to:
+  /// **'Membership {name}'**
+  String heldUsesMembership(Object name);
+
+  /// #4718: on a member's page: they hold nothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing held'**
+  String get heldUsesNone;
+
+  /// #4718: on a member's page: the heading of what they hold of the catalogue.
+  ///
+  /// In en, this message translates to:
+  /// **'What they hold'**
+  String get heldUsesTitle;
 
   /// Shown as a tooltip in help screen (help).
   ///
@@ -43114,6 +43162,180 @@ abstract class AppLocalizations {
   /// **'Two workspaces with the same name: one to try things out, one that is real. You own both.'**
   String get onboardingWithTwinHint;
 
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'Amounts are worked out when you confirm the order, from your own tax settings.'**
+  String get orderAmountsOnConfirm;
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel the order'**
+  String get orderCancelAction;
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the order'**
+  String get orderCancelKeep;
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'Why is it cancelled? (optional)'**
+  String get orderCancelReason;
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled: {reason}'**
+  String orderCancelledBecause(String reason);
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm the order'**
+  String get orderConfirm;
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'Sales order'**
+  String get orderDocName;
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'Edit the order'**
+  String get orderEditTitle;
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'Sales orders are switched off in this business.'**
+  String get orderFeatureOff;
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'Ordered on'**
+  String get orderFieldOrderedOn;
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'Wanted by'**
+  String get orderFieldRequestedOn;
+
+  /// sales orders: an order made from an accepted quote (#4623 SO2): the quote's reference, as numbered
+  ///
+  /// In en, this message translates to:
+  /// **'From quote {reference}'**
+  String orderFromQuote(String reference);
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'The order is not complete yet: {missing}.'**
+  String orderIncomplete(String missing);
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'Add a billing customer first: an order is taken from one.'**
+  String get orderNoCustomers;
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'A confirmed order is no invoice: nothing is owed and nothing is booked until it is invoiced.'**
+  String get orderNoInvoiceYet;
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'You may not do this with orders in this business.'**
+  String get orderNotAllowedAction;
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'Ordered on {date}'**
+  String orderOrderedOnLine(String date);
+
+  /// the name of one order's page in its bar: the word and the order's number, a reference such as ORD-2026-0001 (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'Order {number}'**
+  String orderPageTitle(String number);
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'This draft changed since you opened it. Open it again to see the current one.'**
+  String get orderStale;
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'The order is no longer in a state that allows this. Open it again.'**
+  String get orderStateRefused;
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get orderStatusCancelled;
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed'**
+  String get orderStatusConfirmed;
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'Invoiced'**
+  String get orderStatusInvoiced;
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'The answer did not come back, so it is not known whether this was done. Open the order to see where it stands.'**
+  String get orderUnreached;
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'Wanted by {date}'**
+  String orderWantedBy(String date);
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'No orders yet. Take the first one from a billing customer.'**
+  String get ordersEmpty;
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'What your billing customers ordered, between the offer and the invoice. A confirmed order never changes; an amendment is another revision. An order is no invoice: nothing is owed until you invoice it.'**
+  String get ordersIntro;
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'New order'**
+  String get ordersNew;
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'Sales orders'**
+  String get ordersTitle;
+
   /// #4006 — the organisation page: organisationAdd.
   ///
   /// In en, this message translates to:
@@ -46874,6 +47096,54 @@ abstract class AppLocalizations {
   /// **'Gross price — what the member pays; VAT is part of it.'**
   String get priceGrossHint;
 
+  /// #4718: a number of uses counted in days.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} day} other{{count} days}}'**
+  String priceUnitDays(int count);
+
+  /// #4718: a number of uses counted in flats.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} whole} other{{count} whole}}'**
+  String priceUnitFlat(int count);
+
+  /// #4718: a number of uses counted in half days.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} half day} other{{count} half days}}'**
+  String priceUnitHalfDays(int count);
+
+  /// #4718: a number of uses counted in hours.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} hour} other{{count} hours}}'**
+  String priceUnitHours(int count);
+
+  /// #4718: a number of uses counted in months.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} month} other{{count} months}}'**
+  String priceUnitMonths(int count);
+
+  /// #4718: a number of uses counted in sessions.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} session} other{{count} sessions}}'**
+  String priceUnitSessions(int count);
+
+  /// #4718: a number of uses counted in weeks.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} week} other{{count} weeks}}'**
+  String priceUnitWeeks(int count);
+
+  /// #4718: a number of uses counted in years.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} year} other{{count} years}}'**
+  String priceUnitYears(int count);
+
   /// Suffix after a gross price naming the included VAT rate (#537)
   ///
   /// In en, this message translates to:
@@ -50452,6 +50722,12 @@ abstract class AppLocalizations {
   /// **'You record this answer as the issuer. It is not the customer\'s signature, and it invoices nothing.'**
   String get quoteIssuerRecordsNote;
 
+  /// sales orders: an order made from an accepted quote (#4623 SO2)
+  ///
+  /// In en, this message translates to:
+  /// **'Create the order'**
+  String get quoteMakeOrder;
+
   /// customer quotes: the quotes list, editor and detail (#4166)
   ///
   /// In en, this message translates to:
@@ -50469,6 +50745,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You may not do this with quotes in this business.'**
   String get quoteNotAllowedAction;
+
+  /// sales orders: an order made from an accepted quote (#4623 SO2)
+  ///
+  /// In en, this message translates to:
+  /// **'Open the order'**
+  String get quoteOpenOrder;
 
   /// customer quotes (#4166)
   ///
@@ -57741,6 +58023,30 @@ abstract class AppLocalizations {
   /// **'A capacity from 1 to {max}.'**
   String sessionRoomCapacityRange(String max);
 
+  /// #4719 one clash under a class room: who booked, and the booked place
+  ///
+  /// In en, this message translates to:
+  /// **'{person} · {place}'**
+  String sessionRoomClashBooking(String person, String place);
+
+  /// #4719 one clash under a class room: when the booking is, and the class it meets
+  ///
+  /// In en, this message translates to:
+  /// **'{when}, during {className}'**
+  String sessionRoomClashWhen(String when, String className);
+
+  /// #4719 the rooms list, under the clashes of a class room: what the owner does about them
+  ///
+  /// In en, this message translates to:
+  /// **'Move or cancel each booking, or the class.'**
+  String get sessionRoomClashesHint;
+
+  /// #4719 the rooms list, under a class room: how many bookings of its place meet its planned classes
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 booking meets its classes} other{{count} bookings meet its classes}}'**
+  String sessionRoomClashesTitle(int count);
+
   /// #3630 the rooms and practitioners editors: sessionRoomEdit
   ///
   /// In en, this message translates to:
@@ -57783,10 +58089,10 @@ abstract class AppLocalizations {
   /// **'Not a place of the plan'**
   String get sessionRoomPlaceNone;
 
-  /// #4690 the room sheet, under a chosen place: what a class room may be (office, table, level; never a seat, owner 7 Dec) and the shared-room guard in words
+  /// #4690 the room sheet, under a chosen place: what a class room may be (office, table, level; never a seat, owner 7 Dec), that it saves even when booked (#4719), and the shared-room guard in words
   ///
   /// In en, this message translates to:
-  /// **'A class room is a whole office, table or level, never a single seat. Its classes and the bookings of that place, or of a place above or in it, never overlap.'**
+  /// **'A class room is a whole office, table or level, never a single seat. It is saved even when that place is booked during its classes: those bookings are listed under the room. From then on, its classes and the bookings of that place, or of a place above or in it, never overlap.'**
   String get sessionRoomPlaceNotice;
 
   /// #3630 the rooms and practitioners editors: sessionRoomsEmpty
@@ -64076,11 +64382,59 @@ abstract class AppLocalizations {
   /// **'No rating'**
   String get spaceRatingClear;
 
+  /// #4720 a place's rate card
+  ///
+  /// In en, this message translates to:
+  /// **'Add a price'**
+  String get spaceRentalAddLine;
+
+  /// #4720 a place's rate card
+  ///
+  /// In en, this message translates to:
+  /// **'A band starts at 1 or more and ends at or after its start.'**
+  String get spaceRentalBadBand;
+
   /// #4690 renting out a space
   ///
   /// In en, this message translates to:
-  /// **'Pick one office or level of this business, and an end after the start.'**
+  /// **'Pick one place of this business, and an end after the start.'**
   String get spaceRentalBadPlace;
+
+  /// #4720 a place's rate card
+  ///
+  /// In en, this message translates to:
+  /// **'Each price must be above zero.'**
+  String get spaceRentalBadPrice;
+
+  /// #4720 a place's rate card
+  ///
+  /// In en, this message translates to:
+  /// **'from {from}'**
+  String spaceRentalBandFrom(String from);
+
+  /// #4720 a place's rate card
+  ///
+  /// In en, this message translates to:
+  /// **'{from}–{to}'**
+  String spaceRentalBandRange(String from, String to);
+
+  /// #4720 a place's rate card
+  ///
+  /// In en, this message translates to:
+  /// **'Two price bands of this place overlap for the same unit. Make each band start after the previous one ends.'**
+  String get spaceRentalBandsOverlap;
+
+  /// #4720 what a rental is charged; amount arrives formatted in the business's currency, line is the units counted and their price
+  ///
+  /// In en, this message translates to:
+  /// **'Charged {amount}: {line}'**
+  String spaceRentalCharged(String amount, String line);
+
+  /// #4720 what a rental is charged; amount arrives formatted in the business's currency, line is the units counted and their price
+  ///
+  /// In en, this message translates to:
+  /// **'Charged {amount}: {line}, by the prices of the place it belongs to'**
+  String spaceRentalChargedOf(String amount, String line);
 
   /// #4690 renting out a space
   ///
@@ -64093,6 +64447,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Rented to {customer}; the price is charged to their account.'**
   String spaceRentalDone(String customer);
+
+  /// #4720 a place's rate card
+  ///
+  /// In en, this message translates to:
+  /// **'Ends {when}'**
+  String spaceRentalEnds(String when);
+
+  /// #4720 a place's rate card
+  ///
+  /// In en, this message translates to:
+  /// **'Use the prices of {parent} while this place has none of its own'**
+  String spaceRentalFallback(String parent);
 
   /// #4690 renting out a space
   ///
@@ -64111,6 +64477,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Rental prices'**
   String get spaceRentalFeesTitle;
+
+  /// #4720 a place's rate card
+  ///
+  /// In en, this message translates to:
+  /// **'Length'**
+  String get spaceRentalLength;
+
+  /// #4720 a place's rate card
+  ///
+  /// In en, this message translates to:
+  /// **'As picked'**
+  String get spaceRentalLengthAsPicked;
+
+  /// #4720 a place's rate card
+  ///
+  /// In en, this message translates to:
+  /// **'How many'**
+  String get spaceRentalLengthCount;
+
+  /// #4720 a place's rate card
+  ///
+  /// In en, this message translates to:
+  /// **'{unit} {band}: {price} each'**
+  String spaceRentalLineEach(String unit, String band, String price);
+
+  /// #4720 a place's rate card
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get spaceRentalLineFrom;
+
+  /// #4720 a place's rate card
+  ///
+  /// In en, this message translates to:
+  /// **'Charged'**
+  String get spaceRentalLineMode;
+
+  /// #4720 a place's rate card
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get spaceRentalLineTo;
+
+  /// #4720 a place's rate card
+  ///
+  /// In en, this message translates to:
+  /// **'Empty: no end'**
+  String get spaceRentalLineToHint;
+
+  /// #4720 a place's rate card
+  ///
+  /// In en, this message translates to:
+  /// **'{unit} {band}: {price} in all'**
+  String spaceRentalLineWhole(String unit, String band, String price);
+
+  /// #4720 a place's rate card
+  ///
+  /// In en, this message translates to:
+  /// **'Per unit'**
+  String get spaceRentalModeEach;
+
+  /// #4720 a place's rate card
+  ///
+  /// In en, this message translates to:
+  /// **'In all'**
+  String get spaceRentalModeWhole;
 
   /// #4690 renting out a space
   ///
@@ -64142,6 +64574,18 @@ abstract class AppLocalizations {
   /// **'Charged at the lowest total of these prices for the time chosen.'**
   String get spaceRentalPricesHint;
 
+  /// #4720 a place's rate card
+  ///
+  /// In en, this message translates to:
+  /// **'Each line prices a count of its unit, from its first to its last (empty: no end). A rental for a length is charged by that unit; one as picked, by the lowest total.'**
+  String get spaceRentalRateCardHint;
+
+  /// #4720 a place's rate card
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this price'**
+  String get spaceRentalRemoveLine;
+
   /// #4690 renting out a space
   ///
   /// In en, this message translates to:
@@ -64159,6 +64603,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Rent out {place}'**
   String spaceRentalTaskTitle(String place);
+
+  /// #4720 a place's rate card
+  ///
+  /// In en, this message translates to:
+  /// **'booking'**
+  String get spaceRentalUnitFlat;
+
+  /// #4720 a place's rate card
+  ///
+  /// In en, this message translates to:
+  /// **'half day'**
+  String get spaceRentalUnitHalfDay;
+
+  /// #4720 a place's rate card
+  ///
+  /// In en, this message translates to:
+  /// **'month'**
+  String get spaceRentalUnitMonth;
+
+  /// #4720 a place's rate card
+  ///
+  /// In en, this message translates to:
+  /// **'session'**
+  String get spaceRentalUnitSession;
+
+  /// #4720 a place's rate card
+  ///
+  /// In en, this message translates to:
+  /// **'week'**
+  String get spaceRentalUnitWeek;
+
+  /// #4720 a place's rate card
+  ///
+  /// In en, this message translates to:
+  /// **'year'**
+  String get spaceRentalUnitYear;
+
+  /// #4720 a place's rate card
+  ///
+  /// In en, this message translates to:
+  /// **'Takes the prices of {parent}'**
+  String spaceRentalUsesParent(String parent);
 
   /// #3545 F: who runs a space, plain text under its address
   ///
@@ -77467,6 +77953,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'was {before}'**
   String usageWas(String before);
+
+  /// #4718: a membership priced by the fee band its share falls in.
+  ///
+  /// In en, this message translates to:
+  /// **'{price}, by its fee band'**
+  String useCatalogueByBand(Object price);
+
+  /// #4718: the catalogue page when the business sells nothing yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is sold yet.'**
+  String get useCatalogueEmpty;
+
+  /// #4718: one entry's line: its terms, then its price.
+  ///
+  /// In en, this message translates to:
+  /// **'{terms} · {price}'**
+  String useCatalogueLine(Object price, Object terms);
+
+  /// #4718: section heading: memberships (recurring, with a period and an allowance).
+  ///
+  /// In en, this message translates to:
+  /// **'Memberships'**
+  String get useCatalogueMemberships;
+
+  /// #4718: a pass that never expires.
+  ///
+  /// In en, this message translates to:
+  /// **'without end'**
+  String get useCatalogueNoEnd;
+
+  /// #4718: tooltip: open the page where this entry is edited.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit where it is kept'**
+  String get useCatalogueOpen;
+
+  /// #4718: section heading: passes of a number of uses.
+  ///
+  /// In en, this message translates to:
+  /// **'Passes'**
+  String get useCataloguePasses;
+
+  /// #4718: a studio membership allows this many uses per week or month.
+  ///
+  /// In en, this message translates to:
+  /// **'{quota, plural, one{{quota} per {period, select, week{week} month{month} other{period}}} other{{quota} per {period, select, week{week} month{month} other{period}}}}'**
+  String useCatalogueQuota(int quota, String period);
+
+  /// #4718: section heading: entries no longer offered.
+  ///
+  /// In en, this message translates to:
+  /// **'No longer offered'**
+  String get useCatalogueRetired;
+
+  /// #4718: a coworking membership allows this share (a formatted percent) of the month's open half days.
+  ///
+  /// In en, this message translates to:
+  /// **'{share} of the month\'s open half days'**
+  String useCatalogueShare(String share);
+
+  /// #4718: section heading: single uses.
+  ///
+  /// In en, this message translates to:
+  /// **'Single uses'**
+  String get useCatalogueSingles;
+
+  /// #4718: the sentence under the catalogue page title.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything a customer buys to use the business. Each entry opens the page where it is edited.'**
+  String get useCatalogueSubtitle;
+
+  /// #4718: title of the Master data page listing every membership, pass and single use.
+  ///
+  /// In en, this message translates to:
+  /// **'Passes and memberships catalogue'**
+  String get useCatalogueTitle;
+
+  /// #4718: a membership without a limit of uses.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited'**
+  String get useCatalogueUnlimited;
+
+  /// #4718: how long a pass stays valid, in days.
+  ///
+  /// In en, this message translates to:
+  /// **'valid {count, plural, one{{count} day} other{{count} days}}'**
+  String useCatalogueValidDays(int count);
+
+  /// #4718: a day package is valid to the end of the month it was bought.
+  ///
+  /// In en, this message translates to:
+  /// **'valid to the end of the month'**
+  String get useCatalogueValidMonth;
+
+  /// #4718: how long a pass stays valid, in months.
+  ///
+  /// In en, this message translates to:
+  /// **'valid {count, plural, one{{count} month} other{{count} months}}'**
+  String useCatalogueValidMonths(int count);
 
   /// Shown as the text in me account tab (me).
   ///

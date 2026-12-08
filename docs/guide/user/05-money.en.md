@@ -609,6 +609,27 @@ A bank account is one record of the business: the account its bank statements ar
 - A name, an IBAN or an identifier belongs to one account only.
 - An account no longer used is archived: its statements keep it.
 
+<!-- anchor: user.money.use.catalogue -->
+### Passes and memberships catalogue
+
+**Audience:** Administrator · Owner
+
+Everything a customer buys to use the business is listed on one page: the memberships, the passes of a number of uses, and the single uses, the coworking's and the studio's alike. Each entry says what one use is (a half day, a session, a day or an hour), how many uses it holds or what share of the month a membership allows, how long the uses stay valid, and the price.
+
+**Steps**
+
+1. Turn on **Passes and memberships catalogue** under **Settings**, then **Features**.
+2. Open **Settings**, then **Master data**, then **Passes and memberships catalogue**. **Memberships**, **Passes** and **Single uses** list what is offered; **No longer offered** lists the rest.
+3. Tap an entry to open the page where it is edited: the shares and fee bands, the carnets and the day packages on the billing page, the guest passes, or the studio's passes and memberships.
+4. On a member's page, **What they hold** shows their membership in force and the uses they have left in each unit.
+
+**Good to know**
+
+- A share membership is priced by the fee band its share falls in, so changing a band changes its price here.
+- A day package is valid to the end of the month it was bought; a carnet for its months, or without end.
+- With the catalogue on, a place booking beyond the month's share spends the member's passes counted in half days, those that expire soonest first; cancelling or moving the booking gives the half days back.
+- The page is for reading and finding: an entry is still changed on the page that keeps it.
+
 <!-- anchor: user.money.expense.categories -->
 ### Expense categories
 
@@ -712,7 +733,7 @@ A payment-term profile says when an invoice or a bill falls due: the days after 
 - A bill proposes its due date from its supplier's profile, else from the supplier's days.
 - The default profile is never retired: make another one the default first. A profile is never deleted.
 - The texts the business already printed as its payment conditions are kept in a built-in profile, **The business's terms**, which is the default where the reminder settings state their days.
-- A quote keeps the profile it was sent with; an amendment starts from it, and the invoice made from the accepted quote is issued under it. The issued invoice prints that profile's conditions, not the customer's.
+- A quote keeps the profile it was sent with; an amendment starts from it, and the invoice made from the accepted quote is issued under it. The issued invoice prints that profile's conditions, not the customer's, and so does the quote itself.
 
 <!-- anchor: user.money.supplier.contacts -->
 ### Supplier contacts and terms
@@ -877,6 +898,21 @@ Once the customer has answered, choose **Record the answer** on a sent quote: yo
 How long a new quote stays valid when you state no end date, and the longest validity you accept, are your own settings: **Default validity of a quote** (30 days to begin with) and **Longest validity of a quote** (365 days to begin with), in the workspace settings. A longer validity is refused when the quote is saved.
 
 On a sent quote, **Share the PDF** opens the offer as a document: a quote, with its own reference and how long it is valid, the customer, the lines and what they come to as they were frozen when it was sent (the net, the VAT per rate and the total). It is never an invoice and carries no invoice number. You can view it, save it or share it.
+
+<!-- anchor: user.money.orders -->
+### Sales orders
+
+**Audience:** Administrator · Owner
+
+Open **Sales & collections** and then **Sales orders**. This is where you write down what a billing customer ordered (by telephone, by email or at the counter) before you deliver and invoice it. The feature is off until you switch it on in **Features**; it needs the billing customers.
+
+Choose **New order**, pick the customer, set **Ordered on** and, when the customer asked for a day, **Wanted by**, add the **Customer reference** if they gave one, and the lines. **Save draft** keeps it; **Confirm the order** freezes that revision, takes the next number from the order series (ORD- and the year, to begin with) and works the amounts out from your own tax settings. A draft shows no amounts: they exist only once it is confirmed.
+
+A confirmed order never changes. Under **Corrections**, **Amend** opens another revision to edit and confirm, **Discard the draft** drops a revision you no longer want (an order never confirmed is gone with it), and **Cancel the order** withdraws a confirmed order, with the reason you give. An order that was confirmed is never deleted.
+
+An order is no invoice: nothing is owed, booked or paid by it, and it takes no invoice number. Who issues invoices takes and confirms orders; who reads the finances sees them.
+
+**From a quote.** When the customer accepted a quote, open it and choose **Create the order**: the order is written as a draft for the same customer, with the accepted lines, the customer's purchase order as its reference and the quote's notes. Check it and confirm it as any order. The order shows **From quote** and the quote's number, one tap from the quote; the quote now offers **Open the order** instead of **Invoice this quote**, because it is invoiced from its order, never beside it. A quote has one order at most: asking again, or a second person asking, opens the same order. If the order is cancelled, the quote can be invoiced directly again. With sales orders switched off, an accepted quote is invoiced as before.
 
 <!-- anchor: user.money.lines.service -->
 ### Picking a line from your services

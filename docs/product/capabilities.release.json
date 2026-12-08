@@ -2315,6 +2315,12 @@
       "capabilities": []
     },
     {
+      "key": "salesOrders",
+      "maturity": "beta",
+      "lifecycle": "active",
+      "capabilities": []
+    },
+    {
       "key": "salesTax",
       "maturity": "beta",
       "lifecycle": "active",
@@ -2591,6 +2597,12 @@
     },
     {
       "key": "usageReport",
+      "maturity": "beta",
+      "lifecycle": "active",
+      "capabilities": []
+    },
+    {
+      "key": "useCatalogue",
       "maturity": "beta",
       "lifecycle": "active",
       "capabilities": []

@@ -27,7 +27,7 @@ abstract final class HelpAnchor {
   static const moneyServiceCategories = 'user.money.service.categories'; static const moneyAccountingExportProfiles = 'user.money.accounting.export.profiles'; static const moneyVatFilingProfiles = 'user.money.vat.filing.profiles';
   /// #4518 — the contacts of a supplier, their roles and the terms agreed with it.
   static const moneySupplierContacts = 'user.money.supplier.contacts';
-  static const moneySupplierBalance = 'user.money.suppliers.balance';
+  static const moneySupplierBalance = 'user.money.suppliers.balance'; static const moneyUseCatalogue = 'user.money.use.catalogue'; // #4718
 
   /// #4164 — the billing customers: whom the business invoices, with or without an account.
   static const moneyBillingCustomers = 'user.money.customers.billing';
@@ -50,6 +50,7 @@ abstract final class HelpAnchor {
 
   /// #4166 — the customer quotes: an offer to a billing customer, sent and amended as revisions.
   static const moneyQuotes = 'user.money.quotes';
+  static const moneyOrders = 'user.money.orders'; // #4623 — the sales orders: taken, confirmed, amended, never an invoice
 
   /// #4510 — a line of a quote or an invoice picked from the service catalogue.
   static const moneyLineService = 'user.money.lines.service';

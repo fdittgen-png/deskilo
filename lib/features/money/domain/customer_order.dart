@@ -1,0 +1,321 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #4623 (SO1b) -- a sales order as the server answers it (1115): what a billing
+// customer ordered, with its revisions (a confirmed revision is its frozen
+// content, never changed). It reads as the quote reads: a draft has no total
+// and no number, a confirmed revision carries the totals the real issuer froze.
+// Nothing here computes an amount.
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
+import 'package:meta/meta.dart';
+
+import '../../../core/failure/app_failure.dart';
+import 'customer_quote.dart' show QuoteTotals;
+import 'customer_quote_lines.dart';
+import 'standalone_invoice.dart';
+
+// the line an order carries, for whoever reads an order (the Demo's orders among them)
+export 'standalone_invoice.dart' show StandaloneLine;
+
+/// How many calendar days after its order day an order may be wanted: the server refuses a later day (1115,
+/// `requested_on`).
+const orderLongestWaitDays = 366;
+
+/// Where an order stands. An order that was confirmed is never deleted.
+enum OrderStatus {
+  draft,
+  confirmed,
+  invoiced,
+  cancelled;
+
+  static OrderStatus? of(String wire) {
+    for (final s in values) {
+      if (s.name == wire) return s;
+    }
+    return null;
+  }
+}
+
+/// One revision of an order: the working draft (editable at its version) or a
+/// confirmed one (frozen: the lines are its snapshot).
+@immutable
+class OrderRevision {
+  const OrderRevision({
+    required this.revision,
+    required this.confirmed,
+    required this.draftVersion,
+    required this.orderedOn,
+    required this.requestedOn,
+    required this.buyerReference,
+    required this.notes,
+    required this.lines,
+    required this.totals,
+    required this.superseded,
+    this.amounts = const [],
+  });
+
+  factory OrderRevision.fromJson(JsonReader r) {
+    final confirmed = r.stringOr('status') == 'confirmed';
+    // A CONFIRMED revision is the invoice line snapshot the issuer froze,
+    // decoded once by the package; the working draft keeps the lines as entered.
+    final frozen = confirmed
+        ? [
+            for (final (i, l) in r.objects('lines', (row) => invoiceLineFromSnapshot(row.json)).indexed)
+              requireFrozenLine(l, i),
+          ]
+        : const <InvoiceLine>[];
+    final requested = r.stringOrNull('requested_on');
+    return OrderRevision(
+      revision: r.integer('revision'),
+      confirmed: confirmed,
+      draftVersion: r.integer('draft_version'),
+      orderedOn: DateTime.parse(r.string('ordered_on')),
+      requestedOn: requested == null ? null : DateTime.parse(requested),
+      buyerReference: r.stringOr('buyer_reference'),
+      notes: r.stringOr('notes'),
+      lines: confirmed
+          ? [for (final l in frozen) frozenQuoteLine(l)]
+          : r.objects('lines', StandaloneLine.fromJson),
+      amounts: [for (final l in frozen) QuoteLineAmounts.of(l)],
+      totals: r.objectOrNull('totals') == null ? null : QuoteTotals.fromJson(r.objectOrNull('totals')!),
+      superseded: r.isTrue('superseded'),
+    );
+  }
+
+  final int revision;
+
+  /// True for a confirmed (frozen) revision, false for the working draft.
+  final bool confirmed;
+
+  /// The version an edit of the working draft names; the server refuses a stale one.
+  final int draftVersion;
+  final DateTime orderedOn;
+
+  /// The day the customer wants the goods or the work; null: none was asked.
+  final DateTime? requestedOn;
+  final String buyerReference;
+  final String notes;
+  final List<StandaloneLine> lines;
+
+  /// What each line of a confirmed revision comes to (same order as [lines]).
+  final List<QuoteLineAmounts> amounts;
+
+  /// Null for a draft: its amounts exist only once the revision is confirmed.
+  final QuoteTotals? totals;
+
+  /// A newer revision was confirmed after this one.
+  final bool superseded;
+}
+
+/// An order with its revisions.
+@immutable
+class CustomerOrder {
+  const CustomerOrder({
+    required this.id,
+    required this.subjectId,
+    required this.reference,
+    required this.status,
+    required this.revisions,
+    this.originQuoteId,
+    this.originQuoteReference,
+    this.cancelReason = '',
+  });
+
+  factory CustomerOrder.fromJson(Object? raw) {
+    final r = JsonReader.of(raw, context: 'customer order');
+    final status = OrderStatus.of(r.string('status'));
+    if (status == null) {
+      throw FormatException('unknown order status: ${r.string('status')}');
+    }
+    return CustomerOrder(
+      id: r.string('order_id'),
+      subjectId: r.string('subject_id'),
+      reference: r.stringOrNull('reference'),
+      status: status,
+      revisions: r.objects('revisions', OrderRevision.fromJson),
+      originQuoteId: r.stringOrNull('origin_quote_id'),
+      originQuoteReference: r.stringOrNull('origin_quote_reference'),
+      cancelReason: r.stringOr('cancel_reason'),
+    );
+  }
+
+  final String id;
+
+  /// The billing customer (the financial subject) who ordered.
+  final String subjectId;
+
+  /// Null until the first confirmation: a draft takes no number.
+  final String? reference;
+  final OrderStatus status;
+  final List<OrderRevision> revisions;
+
+  /// The quote the order was made from, when it was.
+  final String? originQuoteId;
+
+  /// #4623 SO2 -- the number of that quote.
+  final String? originQuoteReference;
+
+  /// Why a cancelled order was cancelled, as the issuer wrote it.
+  final String cancelReason;
+
+  /// The revision an edit works on: the open draft, else none.
+  OrderRevision? get draft => revisions.where((r) => !r.confirmed).lastOrNull;
+
+  /// The revision in force: the latest confirmed, not superseded.
+  OrderRevision? get current => revisions.where((r) => r.confirmed && !r.superseded).lastOrNull;
+
+  /// Whether the issuer can still act on it: a draft or a confirmed order.
+  bool get openForActions => status == OrderStatus.draft || status == OrderStatus.confirmed;
+
+  /// What the list shows: the working draft, else the revision in force.
+  OrderRevision? get shown => draft ?? current ?? revisions.lastOrNull;
+}
+
+/// What the issuer enters for a draft revision.
+@immutable
+class OrderDraftInput {
+  const OrderDraftInput({
+    required this.subjectId,
+    required this.lines,
+    this.orderedOn,
+    this.requestedOn,
+    this.buyerReference = '',
+    this.notes = '',
+  });
+
+  final String subjectId;
+  final List<StandaloneLine> lines;
+
+  /// Null: the business's today.
+  final DateTime? orderedOn;
+
+  /// Null: the customer asked for no day.
+  final DateTime? requestedOn;
+  final String buyerReference;
+  final String notes;
+}
+
+/// A saved or amended draft: its order, revision and the version to edit next.
+@immutable
+class OrderSaved {
+  const OrderSaved({required this.orderId, required this.revision, required this.version});
+
+  factory OrderSaved.fromJson(Object? json) {
+    final r = JsonReader.of(json, context: 'customer order draft');
+    return OrderSaved(
+      orderId: r.string('order_id'),
+      revision: r.integer('revision'),
+      version: r.integer('version'),
+    );
+  }
+
+  final String orderId;
+  final int revision;
+  final int version;
+}
+
+/// A confirmed revision: its reference (taken from the order series at the first confirmation).
+@immutable
+class OrderConfirmed {
+  const OrderConfirmed({
+    required this.orderId,
+    required this.reference,
+    required this.revision,
+    required this.replayed,
+  });
+
+  factory OrderConfirmed.fromJson(Object? json) {
+    final r = JsonReader.of(json, context: 'confirm_customer_order_v1');
+    return OrderConfirmed(
+      orderId: r.string('order_id'),
+      reference: r.stringOr('reference'),
+      revision: r.integer('revision'),
+      replayed: r.isTrue('replayed'),
+    );
+  }
+
+  final String orderId;
+  final String reference;
+  final int revision;
+  final bool replayed;
+}
+
+/// #4623 SO2 -- the order of an accepted quote: made now, or the one it already has ([replayed]).
+@immutable
+class OrderFromQuote {
+  const OrderFromQuote({required this.orderId, required this.replayed});
+
+  factory OrderFromQuote.fromJson(Object? json) {
+    final r = JsonReader.of(json, context: 'create_order_from_quote_v1');
+    return OrderFromQuote(orderId: r.string('order_id'), replayed: r.isTrue('replayed'));
+  }
+
+  final String orderId;
+  final bool replayed;
+}
+
+/// What the server refused, by its own code: an order refuses with the codes of the quotes (1115).
+enum OrderRefusalKind {
+  /// DKQ02: the draft changed since it was read.
+  stale,
+
+  /// DKQ01, DKQ03, DKQ05: the order is unknown, or in a state that does not allow this.
+  state,
+
+  /// DKQ06 (or DKI01): the order is not complete; [OrderRefusal.missing] names what.
+  incomplete,
+
+  /// DKQ10: orders are switched off in this business.
+  featureOff,
+
+  /// DKN01 / DKQ07: not allowed (right, or an assistant session).
+  notAllowed,
+}
+
+class OrderRefusal implements TypedRefusal {
+  const OrderRefusal(this.kind, {this.missing = const []});
+
+  final OrderRefusalKind kind;
+
+  /// The facts the server named (`requested_on`, `line_1_quantity`...), if any.
+  final List<String> missing;
+
+  @override
+  String toString() => 'OrderRefusal($kind, $missing)';
+}
+
+/// The server's reads and writes of sales orders.
+abstract interface class CustomerOrderRepository {
+  Future<List<CustomerOrder>> orders(String workspaceId);
+
+  Future<CustomerOrder> orderById(String workspaceId, String orderId);
+
+  /// Creates an order ([orderId] null) or edits its working draft at [expectedVersion].
+  Future<OrderSaved> saveDraft(
+    String workspaceId, {
+    required OrderDraftInput input,
+    String? orderId,
+    int? expectedVersion,
+  });
+
+  /// Freezes [revision] at [version]; the first confirmation takes the reference.
+  Future<OrderConfirmed> confirm(
+    String workspaceId,
+    String orderId, {
+    required int revision,
+    required int version,
+  });
+
+  /// Opens a new working draft revision of a confirmed order.
+  Future<OrderSaved> amend(String workspaceId, String orderId);
+
+  /// Cancels a confirmed order that was not invoiced, with the issuer's [reason].
+  Future<void> cancel(String workspaceId, String orderId, {required String reason});
+
+  /// Discards the working draft; an order never confirmed is gone with it.
+  Future<void> discardDraft(String workspaceId, String orderId);
+
+  /// #4623 SO2 -- the order of the accepted quote [quoteId]: a draft with its customer and lines, or the order the
+  /// quote already has. One quote, at most one order.
+  Future<OrderFromQuote> fromQuote(String workspaceId, String quoteId);
+}

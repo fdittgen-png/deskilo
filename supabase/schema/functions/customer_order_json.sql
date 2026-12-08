@@ -1,0 +1,24 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
+CREATE OR REPLACE FUNCTION public.customer_order_json(o customer_orders)
+ RETURNS jsonb
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+  select jsonb_build_object(
+    'order_id', o.id, 'subject_id', o.subject_member_id, 'reference', o.reference, 'status', o.status,
+    'origin_quote_id', o.origin_quote_id,
+    'origin_quote_reference', (select q.reference from public.customer_quotes q where q.id = o.origin_quote_id),
+    'cancelled_at', o.cancelled_at, 'cancel_reason', o.cancel_reason,
+    'created_at', o.created_datetime,
+    'revisions', coalesce((select jsonb_agg(jsonb_build_object(
+        'revision', r.revision, 'status', r.status, 'draft_version', r.draft_version,
+        'ordered_on', r.ordered_on, 'requested_on', r.requested_on,
+        'buyer_reference', r.buyer_reference, 'notes', r.notes,
+        'lines', case when r.status = 'confirmed' then r.frozen -> 'lines' else r.lines end,
+        'totals', case when r.status = 'confirmed' then r.frozen -> 'totals' else null end,
+        'content_digest', r.content_digest, 'confirmed_at', r.confirmed_at, 'superseded', r.superseded_at is not null)
+        order by r.revision)
+      from public.customer_order_revisions r where r.order_id = o.id), '[]'::jsonb));
+$function$

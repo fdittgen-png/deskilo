@@ -169,6 +169,7 @@ const Map<String, Set<WorkspacePermission>> routePermissions = {
   '/report-editor': {_P.designDocuments, _P.manageDocuments},
   '/billing': {_P.manageBilling},
   '/money/space-rental': {_P.manageBilling}, // #4690, as set_space_rental_fees_v1
+  '/money/catalogue': {_P.manageBilling}, // #4718, as the pricing pages it opens
   '/settings/number-sequences': {_P.manageBilling},
   '/vat': {_P.manageBilling},
   // #4655 — the declarations are read under the finances (the server's read); the owner prepares and files them.

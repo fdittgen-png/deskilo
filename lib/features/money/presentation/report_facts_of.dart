@@ -193,11 +193,13 @@ String? memberCapacityFor(WidgetRef ref, String memberId) => ref
 ///
 /// #4522 -- with the payment-term profile in force (their own, else the business's default), from the profiles every print
 /// awaited first (`readDocumentPolicies`): a document not yet issued prints its clauses as an issued one will.
-PaymentTerms? memberTermsFor(WidgetRef ref, String memberId) {
+/// #4715 -- a document that names its own profile ([profileId], a quote's) prints that one in place of the member's.
+PaymentTerms? memberTermsFor(WidgetRef ref, String memberId, {String? profileId}) {
   final member = ref.read(workspaceMembersProvider).value?.where((m) => m.id == memberId).firstOrNull;
   final texts = member?.paymentTerms;
   final profiles = ref.read(documentPaymentTermProfilesProvider).value;
-  final profile = profiles == null ? null : profileInForce(profiles, member?.paymentTermProfileId);
+  final named = profiles?.where((p) => p.id == profileId).firstOrNull;
+  final profile = named ?? (profiles == null ? null : profileInForce(profiles, member?.paymentTermProfileId));
   if (profile == null) return texts;
   final terms = profile.clauseTerms(ref.read(currentWorkspaceProvider).value?.currencyCode ?? '');
   return texts?.withProfile(terms) ?? PaymentTerms.ofProfile(terms);

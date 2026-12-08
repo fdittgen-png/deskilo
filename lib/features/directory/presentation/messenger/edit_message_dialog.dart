@@ -3,12 +3,13 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/open_modal.dart';
 
 /// Correct a message you wrote (0382): the words in a field, nothing else.
 Future<String?> showEditMessageDialog(BuildContext context, String initial) {
   final l10n = context.l10n;
   final controller = TextEditingController(text: initial);
-  return showDialog<String>(
+  return showAppDialog<String>(
     context: context,
     builder: (dialog) => AlertDialog(scrollable: true,
       title: Text(l10n.messengerEditTitle),

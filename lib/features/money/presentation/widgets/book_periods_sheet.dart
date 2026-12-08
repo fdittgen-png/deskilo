@@ -17,6 +17,7 @@ import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/form_sheet.dart';
 import '../../../../core/ui/loading_view.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../providers/book_period_providers.dart';
 import 'premises_lease_dialogs.dart';
 
@@ -176,7 +177,7 @@ class BookPeriodsView extends ConsumerWidget {
 
 /// Closes a period of the books: its first and last day, both before today.
 Future<bool?> _showCloseDialog(BuildContext context, String workspaceId) =>
-    showDialog<bool>(
+    showAppDialog<bool>(
       context: context,
       builder: (_) => _CloseDialog(workspaceId: workspaceId),
     );
@@ -284,7 +285,7 @@ Future<bool?> _showReopenDialog(
   BuildContext context,
   String workspaceId,
   BookPeriod period,
-) => showDialog<bool>(
+) => showAppDialog<bool>(
   context: context,
   builder: (_) => _ReopenDialog(workspaceId: workspaceId, period: period),
 );

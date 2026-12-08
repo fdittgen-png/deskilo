@@ -191,7 +191,7 @@ void main() {
     expect(await dueShown(tester), addCalendarDays(day, 21), reason: "back to the customer's terms, back to the registered term");
   });
 
-  testWidgets('#4712 an invoice that names its terms is checked and issued', (tester) async {
+  testWidgets('#4712 #4715 an invoice that names its terms is checked and issued, and freezes them as the server does', (tester) async {
     await open(tester, const Size(1440, 900));
     await chooseCustomer(tester);
     await chooseTerms(tester, '45 days end of month');
@@ -200,6 +200,11 @@ void main() {
     expect(await reveal(tester, 'standalone-preview'), findsOneWidget);
     await tapVisible(tester, 'standalone-issue');
     expect(find.textContaining('invoice inv-'), findsOneWidget);
+    final id = RegExp(r'invoice (\S+)').firstMatch(tester.widget<Text>(find.textContaining('invoice inv-')).data!)!.group(1);
+    final issued = fixture.money.invoices.firstWhere((i) => i.id == id);
+    final frozen = issued.legalClauses?.terms;
+    expect((frozen?.dueDays, frozen?.endOfMonth, frozen?.discountPercent), (45, true, 2),
+        reason: "the named profile is the invoice's, so it prints those terms");
   });
 
   testWidgets('with the feature off the screen says so', (tester) async {

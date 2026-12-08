@@ -14,6 +14,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/open_modal.dart';
 
 /// The provisions of the Austrian EStG 1988 a book's profit follows.
 const _austrianProfitBases = ['§ 4 Abs. 1 EStG', '§ 4 Abs. 3 EStG', '§ 5 EStG'];
@@ -31,7 +32,7 @@ typedef SafTHeaderAnswers = ({
 /// The answers, or null when the person backed out. [austria] also asks
 /// Austria's two header facts.
 Future<SafTHeaderAnswers?> showSafTContactDialog(BuildContext context, {bool austria = false}) =>
-    showDialog<SafTHeaderAnswers>(
+    showAppDialog<SafTHeaderAnswers>(
       context: context,
       builder: (context) => _SafTContactDialog(austria: austria),
     );

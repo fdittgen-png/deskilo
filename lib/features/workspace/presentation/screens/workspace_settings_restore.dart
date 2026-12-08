@@ -12,6 +12,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/retention_text.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/setup_journey_save.dart';
 import '../../application/toggle_workspace_feature.dart';
@@ -48,7 +49,7 @@ class WorkspaceSettingsRestore {
   Future<void> resetWorkspace(Workspace workspace) async {
     final context = this.context;
     final l10n = context.l10n;
-    final confirmed = await showDialog<bool>(
+    final confirmed = await showAppDialog<bool>(
       context: context,
       builder: (_) => ResetConfirmDialog(
         phrase: l10n.workspaceResetConfirmPhrase,
@@ -221,7 +222,7 @@ class WorkspaceSettingsRestore {
     final configurationCount = choice.apply && configuration != null
         ? configurationCounts(configuration)
         : null;
-    final confirmed = await showDialog<bool>(
+    final confirmed = await showAppDialog<bool>(
       context: context,
       builder: (dialogContext) {
         final theme = Theme.of(dialogContext);

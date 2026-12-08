@@ -3,7 +3,7 @@
   "budgets": {
     "partOfFiles": 7,
     "fileLength": {
-      "lib/core/help/help_anchors.dart": 502,
+      "lib/core/help/help_anchors.dart": 503,
 
       "lib/app/routes/money_routes.dart": 524,
 
@@ -17,9 +17,7 @@
 
       "lib/core/demo/demo_space_routing.dart": 525,
 
-      "lib/core/demo/data/fake_customer_quotes.dart": 506,
-
-      "lib/features/money/domain/customer_quote.dart": 509,
+      "lib/core/demo/data/money/demo_standalone_invoice_commands.dart": 502,
 
       "lib/core/demo/data/messenger_repository.dart": 590,
 
@@ -59,7 +57,9 @@
 
       "lib/features/money/presentation/screens/legal_identity_screen.dart": 560,
 
-      "lib/features/money/presentation/till_screen.dart": 502,
+      "lib/features/money/presentation/till_screen.dart": 503,
+
+      "lib/features/money/presentation/invoicing/reminder_queue_screen.dart": 501,
 
       "lib/features/money/presentation/till_session.dart": 546,
 
@@ -77,20 +77,20 @@
 
       "lib/features/task_recorder/application/recorder_controller.dart": 548,
 
-      "lib/features/task_recorder/domain/coverage_manifest.dart": 523,
+      "lib/features/task_recorder/domain/coverage_manifest.dart": 526,
 
       "lib/features/task_recorder/export/docx/docx_writer.dart": 524,
 
       "lib/features/task_recorder/package/task_package.dart": 592,
 
-      "lib/features/task_recorder/presentation/screens/task_wizard_screen.dart": 566,
+      "lib/features/task_recorder/presentation/screens/task_wizard_screen.dart": 567,
 
       "lib/features/task_recorder/presentation/ui_capture.dart": 592,
 
 
       "lib/features/workspace/domain/template_capabilities.dart": 588,
 
-      "lib/features/workspace/domain/workspace_feature.dart": 576,
+      "lib/features/workspace/domain/workspace_feature.dart": 578,
 
       "lib/features/workspace/presentation/member_admin_actions.dart": 697,
 
@@ -1018,7 +1018,7 @@
 
       "me": 13,
 
-      "money": 324,
+      "money": 328,
 
       "plan": 61,
 

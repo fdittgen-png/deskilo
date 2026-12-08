@@ -10,6 +10,7 @@ import '../../../features/money/domain/customer_quote.dart';
 import '../../../features/money/domain/quote_validity.dart';
 import '../../../features/money/domain/standalone_invoice.dart';
 import '../demo_table.dart';
+import 'fake_customer_orders.dart' show DemoQuoteForOrder, demoFrozenLine, demoFrozenTotal;
 
 class FakeCustomerQuoteRepository implements CustomerQuoteRepository {
   FakeCustomerQuoteRepository({
@@ -46,6 +47,31 @@ class FakeCustomerQuoteRepository implements CustomerQuoteRepository {
 
   /// The calls the screens made, for tests.
   final List<String> calls = [];
+
+  /// #4623 SO2 -- the order made from a quote, as the space's orders name it (none until one is made).
+  ({String id, String? reference, String status})? Function(String workspaceId, String quoteId) orderOf = _noOrder;
+  static ({String id, String? reference, String status})? _noOrder(String workspaceId, String quoteId) => null;
+
+  /// Whether the quote has an order that stands: it is invoiced from its order, never beside it (1120).
+  bool _hasOrder(String workspaceId, String quoteId) {
+    final order = orderOf(workspaceId, quoteId);
+    return order != null && order.status != 'cancelled';
+  }
+
+  /// #4623 SO2 -- what an order takes from the accepted quote [quoteId]: null unless it is accepted and not invoiced.
+  DemoQuoteForOrder? forOrder(String workspaceId, String quoteId) {
+    final q = _of(workspaceId).byId(quoteId);
+    final decision = q?.decision;
+    if (q == null || q.status != QuoteStatus.accepted || decision == null) return null;
+    final accepted = q.revisions.firstWhere((r) => r.revision == decision.revision);
+    return (
+      subjectId: q.subjectId,
+      reference: q.reference,
+      lines: accepted.lines,
+      customerReference: accepted.purchaseOrder.isNotEmpty ? accepted.purchaseOrder : accepted.buyerReference,
+      notes: accepted.notes,
+    );
+  }
 
   DemoTable<_Quote> _of(String workspaceId) =>
       _byWorkspace.putIfAbsent(workspaceId, () => DemoTable<_Quote>((q) => q.id));
@@ -104,6 +130,9 @@ class FakeCustomerQuoteRepository implements CustomerQuoteRepository {
       );
   }
 
+  /// The id of the seeded quote [index] (0-based, in seed order).
+  String seededId(String workspaceId, int index) => _of(workspaceId)[index].id;
+
   /// Seeds a draft (never sent) for [subjectId].
   void seedDraft(
     String workspaceId, {
@@ -120,63 +149,20 @@ class FakeCustomerQuoteRepository implements CustomerQuoteRepository {
 
   String _newReference() => 'QUO-${(_reference++).toString().padLeft(4, '0')}';
 
-  /// Freezes the revision as the issuer does: each line's amounts worked out
-  /// at the Demo seller's one rate (half up, per line), the total the sum of
-  /// the lines.
+  /// Freezes the revision as the issuer does: each line at the Demo seller's
+  /// one rate (demoFrozenLine), the total the sum of the lines.
   void _freeze(_Rev rev) {
     rev
       ..sent = true
-      ..frozen = [for (final l in rev.lines) _frozenLine(l)];
-    rev.totalCents = rev.frozen.fold<int>(
-      0,
-      (sum, l) => sum + (l['amount_cents']! as int),
-    );
-  }
-
-  /// A line as `standalone_invoice_line_v1` freezes it: the invoice line
-  /// snapshot (`label`, the exact facts in `commercial`), never the input.
-  Map<String, Object?> _frozenLine(StandaloneLine l) {
-    final net = ((double.tryParse(l.quantity) ?? 0) *
-            (double.tryParse(l.unitPrice) ?? 0) * 100).round();
-    final tax = (net * vatPercent / 100).round();
-    return {
-      'kind': 'service',
-      'label': l.description,
-      'supply': l.supply,
-      'quantity': 1,
-      'vat_percent': vatPercent,
-      'amount_cents': net + tax,
-      'vat_category': 'S',
-      'commercial': {
-        'version': 1,
-        'line_id': l.lineId,
-        if (l.serviceId != null) 'service_id': l.serviceId,
-        'quantity': l.quantity,
-        'unit': {'code': l.unitCode, 'label': l.unitLabel, 'un_ece_code': l.unEceCode},
-        'supply': l.supply,
-        'unit_price': {
-          'amount': l.unitPrice,
-          'currency': currency,
-          'basis': l.grossPrice ? 'gross' : 'net',
-          'base_quantity': l.baseQuantity,
-        },
-        'tax_facts': {'category': 'S', 'vat_percent': vatPercent},
-        'amounts': {
-          'currency': currency,
-          'net_minor': '$net',
-          'tax_minor': '$tax',
-          'gross_minor': '${net + tax}',
-          'rule': 'half_up_per_line',
-        },
-      },
-    };
+      ..frozen = [for (final l in rev.lines) demoFrozenLine(l, vatPercent: vatPercent, currency: currency)];
+    rev.totalCents = demoFrozenTotal(rev.frozen);
   }
 
   static String _day(DateTime d) => d.toIso8601String().substring(0, 10);
 
   /// The quote as `customer_quote_v1` answers it, read back through the same
   /// reader the real repository uses: the Demo cannot drift from the shape.
-  CustomerQuote _view(_Quote q) {
+  CustomerQuote _view(String workspaceId, _Quote q) {
     final today = _clock();
     final day = DateTime(today.year, today.month, today.day);
     final current = q.revisions.where((r) => r.sent && !r.superseded).lastOrNull;
@@ -216,19 +202,23 @@ class FakeCustomerQuoteRepository implements CustomerQuoteRepository {
               'source': d.source,
               'evidence': d.evidence,
             },
+      'order': switch (orderOf(workspaceId, q.id)) {
+        final o? => {'order_id': o.id, 'reference': o.reference, 'status': o.status},
+        null => null,
+      },
       'conversion': q.invoiceId == null ? null : {'invoice_id': q.invoiceId},
     });
   }
   @override
   Future<List<CustomerQuote>> quotes(String workspaceId) async {
     _check('quotes');
-    return [for (final q in _of(workspaceId).reversed) _view(q)];
+    return [for (final q in _of(workspaceId).reversed) _view(workspaceId, q)];
   }
 
   @override
   Future<CustomerQuote> quote(String workspaceId, String quoteId) async {
     _check('quote');
-    return _view(_find(workspaceId, quoteId));
+    return _view(workspaceId, _find(workspaceId, quoteId));
   }
 
   List<StandaloneLine> _withIds(List<StandaloneLine> lines) => [
@@ -362,7 +352,9 @@ class FakeCustomerQuoteRepository implements CustomerQuoteRepository {
   }) async {
     _check('prepareConversion', write: true);
     final q = _find(workspaceId, quoteId);
-    if (q.status != QuoteStatus.accepted) throw const QuoteRefusal(QuoteRefusalKind.state);
+    if (q.status != QuoteStatus.accepted || _hasOrder(workspaceId, quoteId)) {
+      throw const QuoteRefusal(QuoteRefusalKind.state);
+    }
     final accepted = q.revisions.firstWhere((r) => r.revision == q.decision!.revision);
     final commands = invoicing;
     if (commands != null) return _previewInvoice(commands, workspaceId, q, accepted, serviceDate, dueOn);
@@ -429,7 +421,9 @@ class FakeCustomerQuoteRepository implements CustomerQuoteRepository {
     if (invoice != null) {
       return QuoteConverted(invoiceId: invoice, number: q.invoiceNumber, replayed: true);
     }
-    if (q.status != QuoteStatus.accepted) throw const QuoteRefusal(QuoteRefusalKind.state);
+    if (q.status != QuoteStatus.accepted || _hasOrder(workspaceId, quoteId)) {
+      throw const QuoteRefusal(QuoteRefusalKind.state);
+    }
     final commands = invoicing;
     if (commands != null) {
       final draftId = q.conversionDraftId;

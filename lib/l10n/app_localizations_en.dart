@@ -14556,6 +14556,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'The central role→permission matrix: the owner decides which role holds which permission; everyone else reads their own. Off, the defaults simply apply.';
 
   @override
+  String get featureSalesOrdersDesc =>
+      'Write down what a billing customer orders, by telephone, e-mail or at the counter, before you deliver and invoice it: the lines, the delivery date they asked for and their own reference. A confirmed order takes its number and no longer changes; a change is a new revision. Nothing is charged until it is invoiced. Asked for, under the billing customers.';
+
+  @override
+  String get featureSalesOrdersTitle => 'Sales orders';
+
+  @override
   String get featureSalesTaxDesc =>
       'A seller in the United States issues with net prices and the sales tax of the site\'s postal code stated apart, per jurisdiction; a customer\'s exemption certificate takes a line out of the tax. Off: such a seller cannot issue.';
 
@@ -14655,7 +14662,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get featureSpaceRentalDesc =>
-      'Rent an office or a level of your business to a billing customer by the hour, half day or day. The booking holds the place, and its price, from the place’s rental prices, is charged to the customer.';
+      'Rent a level, an office, a table or a seat of your business to a billing customer, for a length in hours, half days, days, weeks, months or years, or for any time. The booking holds the place, and its price, from the place’s rate card, is charged to the customer.';
 
   @override
   String get featureSpaceRentalTitle => 'Renting out spaces';
@@ -14911,6 +14918,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get featureUsageReportDesc =>
       'At month end a member receives what their participation paid for, what they actually consumed and what is left or exceeded — from the usage records, as a letter.';
+
+  @override
+  String get featureUseCatalogueDesc =>
+      'See every membership, pass and single use the business sells on one page, the coworking\'s and the studio\'s alike: what one use is, how many uses, how long they stay valid and the price. Each entry opens the page that edits it, and a member\'s page shows what they hold. With it on, a place booking beyond the month\'s share uses the member\'s passes, those expiring soonest first, and a cancellation gives the uses back.';
+
+  @override
+  String get featureUseCatalogueTitle => 'Passes and memberships catalogue';
 
   @override
   String get featureValidationChainDesc =>
@@ -16682,6 +16696,22 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0 $_temp1 in all';
   }
+
+  @override
+  String heldUsesLeft(Object units) {
+    return '$units left';
+  }
+
+  @override
+  String heldUsesMembership(Object name) {
+    return 'Membership $name';
+  }
+
+  @override
+  String get heldUsesNone => 'Nothing held';
+
+  @override
+  String get heldUsesTitle => 'What they hold';
 
   @override
   String get helpContents => 'Contents';
@@ -27087,6 +27117,115 @@ class AppLocalizationsEn extends AppLocalizations {
       'Two workspaces with the same name: one to try things out, one that is real. You own both.';
 
   @override
+  String get orderAmountsOnConfirm =>
+      'Amounts are worked out when you confirm the order, from your own tax settings.';
+
+  @override
+  String get orderCancelAction => 'Cancel the order';
+
+  @override
+  String get orderCancelKeep => 'Keep the order';
+
+  @override
+  String get orderCancelReason => 'Why is it cancelled? (optional)';
+
+  @override
+  String orderCancelledBecause(String reason) {
+    return 'Cancelled: $reason';
+  }
+
+  @override
+  String get orderConfirm => 'Confirm the order';
+
+  @override
+  String get orderDocName => 'Sales order';
+
+  @override
+  String get orderEditTitle => 'Edit the order';
+
+  @override
+  String get orderFeatureOff =>
+      'Sales orders are switched off in this business.';
+
+  @override
+  String get orderFieldOrderedOn => 'Ordered on';
+
+  @override
+  String get orderFieldRequestedOn => 'Wanted by';
+
+  @override
+  String orderFromQuote(String reference) {
+    return 'From quote $reference';
+  }
+
+  @override
+  String orderIncomplete(String missing) {
+    return 'The order is not complete yet: $missing.';
+  }
+
+  @override
+  String get orderNoCustomers =>
+      'Add a billing customer first: an order is taken from one.';
+
+  @override
+  String get orderNoInvoiceYet =>
+      'A confirmed order is no invoice: nothing is owed and nothing is booked until it is invoiced.';
+
+  @override
+  String get orderNotAllowedAction =>
+      'You may not do this with orders in this business.';
+
+  @override
+  String orderOrderedOnLine(String date) {
+    return 'Ordered on $date';
+  }
+
+  @override
+  String orderPageTitle(String number) {
+    return 'Order $number';
+  }
+
+  @override
+  String get orderStale =>
+      'This draft changed since you opened it. Open it again to see the current one.';
+
+  @override
+  String get orderStateRefused =>
+      'The order is no longer in a state that allows this. Open it again.';
+
+  @override
+  String get orderStatusCancelled => 'Cancelled';
+
+  @override
+  String get orderStatusConfirmed => 'Confirmed';
+
+  @override
+  String get orderStatusInvoiced => 'Invoiced';
+
+  @override
+  String get orderUnreached =>
+      'The answer did not come back, so it is not known whether this was done. Open the order to see where it stands.';
+
+  @override
+  String orderWantedBy(String date) {
+    return 'Wanted by $date';
+  }
+
+  @override
+  String get ordersEmpty =>
+      'No orders yet. Take the first one from a billing customer.';
+
+  @override
+  String get ordersIntro =>
+      'What your billing customers ordered, between the offer and the invoice. A confirmed order never changes; an amendment is another revision. An order is no invoice: nothing is owed until you invoice it.';
+
+  @override
+  String get ordersNew => 'New order';
+
+  @override
+  String get ordersTitle => 'Sales orders';
+
+  @override
   String get organisationAdd => 'Add one of my businesses';
 
   @override
@@ -29426,6 +29565,94 @@ class AppLocalizationsEn extends AppLocalizations {
       'Gross price — what the member pays; VAT is part of it.';
 
   @override
+  String priceUnitDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '$count day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String priceUnitFlat(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count whole',
+      one: '$count whole',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String priceUnitHalfDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count half days',
+      one: '$count half day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String priceUnitHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hours',
+      one: '$count hour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String priceUnitMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count months',
+      one: '$count month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String priceUnitSessions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sessions',
+      one: '$count session',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String priceUnitWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count weeks',
+      one: '$count week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String priceUnitYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count years',
+      one: '$count year',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String priceVatIncluded(String rate) {
     return 'incl. VAT $rate';
   }
@@ -31601,6 +31828,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'You record this answer as the issuer. It is not the customer\'s signature, and it invoices nothing.';
 
   @override
+  String get quoteMakeOrder => 'Create the order';
+
+  @override
   String get quoteNewTitle => 'New quote';
 
   @override
@@ -31610,6 +31840,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get quoteNotAllowedAction =>
       'You may not do this with quotes in this business.';
+
+  @override
+  String get quoteOpenOrder => 'Open the order';
 
   @override
   String quoteOrderLine(String value) {
@@ -36264,6 +36497,31 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String sessionRoomClashBooking(String person, String place) {
+    return '$person · $place';
+  }
+
+  @override
+  String sessionRoomClashWhen(String when, String className) {
+    return '$when, during $className';
+  }
+
+  @override
+  String get sessionRoomClashesHint =>
+      'Move or cancel each booking, or the class.';
+
+  @override
+  String sessionRoomClashesTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bookings meet its classes',
+      one: '1 booking meets its classes',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get sessionRoomEdit => 'Edit the room';
 
   @override
@@ -36288,7 +36546,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sessionRoomPlaceNotice =>
-      'A class room is a whole office, table or level, never a single seat. Its classes and the bookings of that place, or of a place above or in it, never overlap.';
+      'A class room is a whole office, table or level, never a single seat. It is saved even when that place is booked during its classes: those bookings are listed under the room. From then on, its classes and the bookings of that place, or of a place above or in it, never overlap.';
 
   @override
   String get sessionRoomsEmpty => 'No room yet.';
@@ -40314,8 +40572,42 @@ class AppLocalizationsEn extends AppLocalizations {
   String get spaceRatingClear => 'No rating';
 
   @override
+  String get spaceRentalAddLine => 'Add a price';
+
+  @override
+  String get spaceRentalBadBand =>
+      'A band starts at 1 or more and ends at or after its start.';
+
+  @override
   String get spaceRentalBadPlace =>
-      'Pick one office or level of this business, and an end after the start.';
+      'Pick one place of this business, and an end after the start.';
+
+  @override
+  String get spaceRentalBadPrice => 'Each price must be above zero.';
+
+  @override
+  String spaceRentalBandFrom(String from) {
+    return 'from $from';
+  }
+
+  @override
+  String spaceRentalBandRange(String from, String to) {
+    return '$from–$to';
+  }
+
+  @override
+  String get spaceRentalBandsOverlap =>
+      'Two price bands of this place overlap for the same unit. Make each band start after the previous one ends.';
+
+  @override
+  String spaceRentalCharged(String amount, String line) {
+    return 'Charged $amount: $line';
+  }
+
+  @override
+  String spaceRentalChargedOf(String amount, String line) {
+    return 'Charged $amount: $line, by the prices of the place it belongs to';
+  }
 
   @override
   String get spaceRentalCustomerGone =>
@@ -40327,6 +40619,16 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String spaceRentalEnds(String when) {
+    return 'Ends $when';
+  }
+
+  @override
+  String spaceRentalFallback(String parent) {
+    return 'Use the prices of $parent while this place has none of its own';
+  }
+
+  @override
   String get spaceRentalFeesNone =>
       'No rental price yet: set at least one to rent this place out.';
 
@@ -40335,6 +40637,43 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get spaceRentalFeesTitle => 'Rental prices';
+
+  @override
+  String get spaceRentalLength => 'Length';
+
+  @override
+  String get spaceRentalLengthAsPicked => 'As picked';
+
+  @override
+  String get spaceRentalLengthCount => 'How many';
+
+  @override
+  String spaceRentalLineEach(String unit, String band, String price) {
+    return '$unit $band: $price each';
+  }
+
+  @override
+  String get spaceRentalLineFrom => 'From';
+
+  @override
+  String get spaceRentalLineMode => 'Charged';
+
+  @override
+  String get spaceRentalLineTo => 'To';
+
+  @override
+  String get spaceRentalLineToHint => 'Empty: no end';
+
+  @override
+  String spaceRentalLineWhole(String unit, String band, String price) {
+    return '$unit $band: $price in all';
+  }
+
+  @override
+  String get spaceRentalModeEach => 'Per unit';
+
+  @override
+  String get spaceRentalModeWhole => 'In all';
 
   @override
   String get spaceRentalNoFee =>
@@ -40357,6 +40696,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Charged at the lowest total of these prices for the time chosen.';
 
   @override
+  String get spaceRentalRateCardHint =>
+      'Each line prices a count of its unit, from its first to its last (empty: no end). A rental for a length is charged by that unit; one as picked, by the lowest total.';
+
+  @override
+  String get spaceRentalRemoveLine => 'Remove this price';
+
+  @override
   String get spaceRentalRentOut => 'Rent out';
 
   @override
@@ -40366,6 +40712,29 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String spaceRentalTaskTitle(String place) {
     return 'Rent out $place';
+  }
+
+  @override
+  String get spaceRentalUnitFlat => 'booking';
+
+  @override
+  String get spaceRentalUnitHalfDay => 'half day';
+
+  @override
+  String get spaceRentalUnitMonth => 'month';
+
+  @override
+  String get spaceRentalUnitSession => 'session';
+
+  @override
+  String get spaceRentalUnitWeek => 'week';
+
+  @override
+  String get spaceRentalUnitYear => 'year';
+
+  @override
+  String spaceRentalUsesParent(String parent) {
+    return 'Takes the prices of $parent';
   }
 
   @override
@@ -48485,6 +48854,98 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String usageWas(String before) {
     return 'was $before';
+  }
+
+  @override
+  String useCatalogueByBand(Object price) {
+    return '$price, by its fee band';
+  }
+
+  @override
+  String get useCatalogueEmpty => 'Nothing is sold yet.';
+
+  @override
+  String useCatalogueLine(Object price, Object terms) {
+    return '$terms · $price';
+  }
+
+  @override
+  String get useCatalogueMemberships => 'Memberships';
+
+  @override
+  String get useCatalogueNoEnd => 'without end';
+
+  @override
+  String get useCatalogueOpen => 'Edit where it is kept';
+
+  @override
+  String get useCataloguePasses => 'Passes';
+
+  @override
+  String useCatalogueQuota(int quota, String period) {
+    String _temp0 = intl.Intl.selectLogic(period, {
+      'week': 'week',
+      'month': 'month',
+      'other': 'period',
+    });
+    String _temp1 = intl.Intl.selectLogic(period, {
+      'week': 'week',
+      'month': 'month',
+      'other': 'period',
+    });
+    String _temp2 = intl.Intl.pluralLogic(
+      quota,
+      locale: localeName,
+      other: '$quota per $_temp0',
+      one: '$quota per $_temp1',
+    );
+    return '$_temp2';
+  }
+
+  @override
+  String get useCatalogueRetired => 'No longer offered';
+
+  @override
+  String useCatalogueShare(String share) {
+    return '$share of the month\'s open half days';
+  }
+
+  @override
+  String get useCatalogueSingles => 'Single uses';
+
+  @override
+  String get useCatalogueSubtitle =>
+      'Everything a customer buys to use the business. Each entry opens the page where it is edited.';
+
+  @override
+  String get useCatalogueTitle => 'Passes and memberships catalogue';
+
+  @override
+  String get useCatalogueUnlimited => 'Unlimited';
+
+  @override
+  String useCatalogueValidDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '$count day',
+    );
+    return 'valid $_temp0';
+  }
+
+  @override
+  String get useCatalogueValidMonth => 'valid to the end of the month';
+
+  @override
+  String useCatalogueValidMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count months',
+      one: '$count month',
+    );
+    return 'valid $_temp0';
   }
 
   @override

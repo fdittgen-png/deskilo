@@ -3023,6 +3023,27 @@ Ein Bankkonto ist ein einziger Datensatz des Unternehmens: das Konto, in das sei
 - Ein Name, eine IBAN oder eine Kennung gehört nur zu einem Konto.
 - Ein nicht mehr genutztes Konto wird archiviert: Seine Auszüge behalten es.
 
+<!-- anchor: user.money.use.catalogue -->
+### Katalog der Mitgliedschaften und Karten
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Alles, was ein Kunde kauft, um das Unternehmen zu nutzen, steht auf einer Seite: die Mitgliedschaften, die Mehrfachkarten mit einer Zahl von Nutzungen und die Einzelnutzungen, die des Coworkings wie die des Studios. Jeder Eintrag sagt, was eine Nutzung ist (ein halber Tag, eine Einheit, ein Tag oder eine Stunde), wie viele Nutzungen er enthält oder welchen Anteil am Monat eine Mitgliedschaft erlaubt, wie lange die Nutzungen gelten und den Preis.
+
+**Schritte**
+
+1. Schalten Sie **Katalog der Mitgliedschaften und Karten** unter **Einstellungen**, dann **Funktionen** ein.
+2. Öffnen Sie **Einstellungen**, dann **Stammdaten**, dann **Katalog der Mitgliedschaften und Karten**. **Mitgliedschaften**, **Mehrfachkarten** und **Einzelnutzungen** listen, was angeboten wird; **Nicht mehr angeboten** listet den Rest.
+3. Tippen Sie auf einen Eintrag, um die Seite zu öffnen, auf der er bearbeitet wird: die Anteile und Preisstufen, die Karten und Tagespakete auf der Abrechnungsseite, die Gästepässe oder die Karten und Mitgliedschaften des Studios.
+4. Auf der Seite eines Mitglieds zeigt **Was es besitzt** seine laufende Mitgliedschaft und die Nutzungen, die ihm in jeder Einheit bleiben.
+
+**Gut zu wissen**
+
+- Eine Mitgliedschaft nach Anteil wird nach der Preisstufe berechnet, in die ihr Anteil fällt: Ändert sich eine Stufe, ändert sich hier ihr Preis.
+- Ein Tagespaket gilt bis zum Ende des Monats, in dem es gekauft wurde; eine Karte für ihre Monate oder ohne Ablauf.
+- Mit eingeschaltetem Katalog nutzt eine Platzbuchung über den Monatsanteil hinaus die in Halbtagen gezählten Karten des Mitglieds, die zuerst ablaufenden zuerst; eine stornierte oder verschobene Buchung gibt die Halbtage zurück.
+- Die Seite dient zum Lesen und Finden: Ein Eintrag wird weiterhin auf der Seite geändert, die ihn führt.
+
 <!-- anchor: user.money.expense.categories -->
 ### Ausgabenkategorien
 
@@ -3126,7 +3147,7 @@ Ein Zahlungsprofil sagt, wann eine Rechnung oder Eingangsrechnung fällig ist: d
 - Eine Eingangsrechnung schlägt ihr Fälligkeitsdatum nach dem Profil ihres Lieferanten vor, sonst nach den Tagen des Lieferanten.
 - Das Standardprofil wird nie stillgelegt: Machen Sie zuerst ein anderes zum Standard. Ein Profil wird nie gelöscht.
 - Die Texte, die das Unternehmen schon als Zahlungsbedingungen druckte, bleiben in einem eingebauten Profil, **Die Bedingungen des Unternehmens**, das dort der Standard ist, wo die Mahneinstellungen ihre Tage angeben.
-- Ein Angebot behält das Profil, mit dem es versandt wurde; eine Änderung beginnt damit, und die Rechnung aus dem angenommenen Angebot wird unter ihm ausgestellt. Die ausgestellte Rechnung druckt die Bedingungen dieses Profils, nicht die des Kunden.
+- Ein Angebot behält das Profil, mit dem es versandt wurde; eine Änderung beginnt damit, und die Rechnung aus dem angenommenen Angebot wird unter ihm ausgestellt. Die ausgestellte Rechnung druckt die Bedingungen dieses Profils, nicht die des Kunden, ebenso das Angebot selbst.
 
 <!-- anchor: user.money.supplier.contacts -->
 ### Lieferantenkontakte und Bedingungen
@@ -3291,6 +3312,21 @@ Hat der Kunde geantwortet, wählen Sie bei einem gesendeten Angebot **Antwort fe
 Wie lange ein neues Angebot gültig bleibt, wenn Sie kein Enddatum angeben, und die längste Gültigkeit, die Sie zulassen, sind Ihre eigenen Einstellungen: **Standardgültigkeit eines Angebots** (zunächst 30 Tage) und **Längste Gültigkeit eines Angebots** (zunächst 365 Tage), in den Einstellungen des Arbeitsbereichs. Eine längere Gültigkeit wird beim Speichern des Angebots abgelehnt.
 
 Bei einem gesendeten Angebot öffnet **PDF teilen** das Angebot als Dokument: ein Angebot mit eigener Referenz und Gültigkeit, dem Kunden, den Positionen und dem, was sie ergeben, so wie beim Senden festgeschrieben (netto, Umsatzsteuer je Satz und Gesamtbetrag). Es ist nie eine Rechnung und trägt keine Rechnungsnummer. Sie können es ansehen, speichern oder teilen.
+
+<!-- anchor: user.money.orders -->
+### Kundenaufträge
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Öffnen Sie **Verkauf & Zahlungseingang** und dann **Kundenaufträge**. Hier halten Sie fest, was ein Rechnungskunde bestellt hat (per Telefon, per E-Mail oder an der Theke), bevor Sie liefern und in Rechnung stellen. Die Funktion ist aus, bis Sie sie unter **Funktionen** einschalten; sie braucht die Rechnungskunden.
+
+Wählen Sie **Neuer Auftrag**, den Kunden, **Bestellt am** und, wenn der Kunde einen Tag genannt hat, **Gewünscht bis**, die **Referenz des Kunden**, falls er eine angegeben hat, und die Positionen. **Entwurf speichern** behält ihn; **Auftrag bestätigen** friert diese Revision ein, nimmt die nächste Nummer der Auftragsreihe (zu Beginn ORD- und das Jahr) und berechnet die Beträge nach Ihren eigenen Steuereinstellungen. Ein Entwurf zeigt keine Beträge: Sie entstehen erst mit der Bestätigung.
+
+Ein bestätigter Auftrag ändert sich nie. Unter **Korrekturen** öffnet **Ändern** eine weitere Revision zum Bearbeiten und Bestätigen, **Entwurf verwerfen** gibt eine Revision auf, die Sie nicht mehr wollen (ein nie bestätigter Auftrag verschwindet mit ihr), und **Auftrag stornieren** zieht einen bestätigten Auftrag zurück, mit dem Grund, den Sie angeben. Ein bestätigter Auftrag wird nie gelöscht.
+
+Ein Auftrag ist keine Rechnung: Durch ihn ist nichts geschuldet, gebucht oder bezahlt, und er erhält keine Rechnungsnummer. Wer Rechnungen ausstellt, nimmt Aufträge auf und bestätigt sie; wer die Finanzen liest, sieht sie.
+
+**Aus einem Angebot.** Hat der Kunde ein Angebot angenommen, öffnen Sie es und wählen Sie **Auftrag anlegen**: Der Auftrag wird als Entwurf für denselben Kunden geschrieben, mit den angenommenen Positionen, der Bestellnummer des Kunden als Referenz und den Notizen des Angebots. Prüfen und bestätigen Sie ihn wie jeden Auftrag. Der Auftrag zeigt **Aus Angebot** und die Nummer des Angebots, einen Tipp vom Angebot entfernt; das Angebot bietet dann **Auftrag öffnen** statt **Dieses Angebot berechnen**, denn es wird über seinen Auftrag berechnet, nie daneben. Ein Angebot hat höchstens einen Auftrag: Erneutes Anfragen, auch durch eine zweite Person, öffnet denselben Auftrag. Wird der Auftrag storniert, kann das Angebot wieder direkt berechnet werden. Ohne Kundenaufträge wird ein angenommenes Angebot wie bisher berechnet.
 
 <!-- anchor: user.money.lines.service -->
 ### Eine Zeile aus Ihren Leistungen wählen
@@ -4108,23 +4144,25 @@ Sie möchten, dass ein Raum oder ein Tisch einen eigenen Namen trägt und als Ga
 **Siehe auch:** [Eine ganze Etage buchbar machen](#mitglieder-eine-ganze-etage-buchen-lassen) · [Eigenschaften eines Platzes](#einen-platz-einrichten)
 
 <!-- anchor: user.space.rental -->
-### Ein Büro oder eine Etage vermieten
+### Einen Platz vermieten
 
 **Zielgruppe:** Inhaber · Abrechnungsadministrator:in
 
-Sie vermieten ein Büro oder eine ganze Etage Ihres Unternehmens stundenweise, halbtags oder tageweise an eine Firma, die kein Mitglied ist, und möchten sie in einem Schritt buchen und berechnen.
+Sie vermieten eine Etage, ein Büro, einen Tisch oder einen Platz Ihres Unternehmens an eine Firma, die kein Mitglied ist, für eine Anzahl Stunden, Halbtage, Tage, Wochen, Monate oder Jahre oder für eine freie Zeit, und möchten sie in einem Schritt buchen und berechnen.
 
 **Schritte**
 
 1. Schalten Sie **Vermietung von Räumen** (mit **Rechnungskunden**) auf der Funktionsseite ein.
-2. Öffnen Sie [Mietpreise](https://fdittgen-png.github.io/deskilo/#/money/space-rental) unter **Verkauf & Zahlungseingang** oder über die Karte auf der Seite **Stammdaten**, tippen Sie auf das Büro oder die Etage und legen Sie den Preis pro Stunde, Halbtag oder Tag fest.
-3. Tippen Sie im Plan auf das Büro oder die Etage, dann auf **Vermieten**. Wählen Sie die Zeit und den Rechnungskunden und tippen Sie auf **Vermieten**.
+2. Öffnen Sie [Mietpreise](https://fdittgen-png.github.io/deskilo/#/money/space-rental) unter **Verkauf & Zahlungseingang** oder über die Karte auf der Seite **Stammdaten** und tippen Sie auf den Platz. **Preis hinzufügen** für jede Zeile seiner Preisliste: eine **Einheit**, die Stufe, die sie abdeckt (**Von**, **Bis**; ein leeres **Bis** hat kein Ende), **Pro Einheit** oder **Insgesamt**, und ihr **Preis**. Zum Beispiel: Tag 1–4 je 120 €, Tag ab 5 je 100 €, Woche ab 1 je 450 €.
+3. Tippen Sie im Plan auf den Platz, dann auf **Vermieten**. Wählen Sie den Beginn, den Rechnungskunden und die **Dauer**: **Wie gewählt** oder eine Anzahl einer Einheit. Die Aufgabe zeigt, wann die Vermietung endet und was nach welcher Zeile berechnet wird. Tippen Sie auf **Vermieten**.
 
 **Gut zu wissen**
 
-- Die Vermietung ist eine Buchung des Raums für den Kunden: Niemand sonst bucht ihn dann, und ein Kurs darin lehnt die Zeit ab.
-- Dem Kunden wird die niedrigste Summe der Preise des Raums für die gewählte Zeit auf sein Konto berechnet; wird die Buchung storniert, wird der Betrag zurückgenommen.
-- Ein Raum ohne Preis für diese Dauer kann nicht vermietet werden.
+- Ein Tisch, ein Büro oder ein Platz ohne eigene Preise wird nicht nach den Preisen des übergeordneten Platzes berechnet, außer Sie schalten **Die Preise von … verwenden** in seiner Preisliste ein.
+- Eine Dauer wird in ihrer Einheit berechnet, nach der Zeile, deren Stufe die Anzahl enthält; eine Vermietung wie gewählt zum niedrigsten Gesamtpreis der Zeilen des Platzes.
+- Die Stufen einer Einheit dürfen sich nicht überschneiden; die Preisliste sagt es vor dem Speichern.
+- Die Vermietung ist eine Buchung des Platzes für den Kunden: Niemand sonst bucht ihn dann (eine vermietete Etage hält alles darin), und ein Kurs darin lehnt die Zeit ab.
+- Der Betrag wird dem Kunden auf sein Konto berechnet; wird die Buchung storniert, wird er zurückgenommen. Ein Platz ohne Preis für diese Dauer kann nicht vermietet werden.
 
 <!-- anchor: user.space.editor.seat -->
 ### Einen Platz einrichten

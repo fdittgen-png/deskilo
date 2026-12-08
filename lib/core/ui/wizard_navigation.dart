@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 
 import '../l10n/context_l10n.dart';
 import '../shortcuts/app_shortcuts.dart';
+import 'open_modal.dart';
 
 /// Connects the existing router's exit callback to the mounted flow.
 class WizardNavigationController {
@@ -72,7 +73,7 @@ class _WizardNavigationState extends State<WizardNavigation> {
     if (!(widget.draftNow?.call() ?? widget.hasDraft)) { _leaving = true; return true; }
     _asking = true;
     final l10n = context.l10n;
-    final leave = await showDialog<bool>(context: context,
+    final leave = await showAppDialog<bool>(context: context,
       builder: (dialogContext) => AlertDialog(
         title: Text(widget.leaveTitle ?? l10n.reportDesignerDiscardTitle),
         content: Text(widget.discardMessage),
