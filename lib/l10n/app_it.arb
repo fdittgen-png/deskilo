@@ -14554,7 +14554,7 @@
   "@meCalendarKindTeaching": {
     "description": "#4735 an item's kind"
   },
-  "meCalendarMore": "altri {count}",
+  "meCalendarMore": "{count, plural, one{altro {count}} other{altri {count}}}",
   "meCalendarOpenBusiness": "Apri {business}",
   "meCalendarOpenReceived": "Apri come ricevuto",
   "meCalendarTitle": "Calendario",

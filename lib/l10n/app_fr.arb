@@ -14554,7 +14554,7 @@
   "@meCalendarKindTeaching": {
     "description": "#4735 an item's kind"
   },
-  "meCalendarMore": "{count} de plus",
+  "meCalendarMore": "{count, plural, one{{count} de plus} other{{count} de plus}}",
   "meCalendarOpenBusiness": "Ouvrir {business}",
   "meCalendarOpenReceived": "Ouvrir tel que reçu",
   "meCalendarTitle": "Agenda",

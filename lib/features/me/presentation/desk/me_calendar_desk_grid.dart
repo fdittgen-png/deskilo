@@ -56,10 +56,7 @@ class MeCalendarChip extends StatelessWidget {
           borderRadius: AppRadius.smAll,
           onTap: onTap,
           child: Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: AppSpacing.xs,
-              vertical: AppSpacing.xs / 2,
-            ),
+            padding: AppSpacing.xsH,
             child: Row(
               children: [
                 Icon(
@@ -171,6 +168,7 @@ class MeCalendarWeekColumns extends StatelessWidget {
                       date: date,
                       today: date == today,
                       picked: date == day,
+                      // recorder-key-exempt: the header keys its own InkWell (me-calendar-desk-day-…)
                       onTap: () => onDay(date),
                     ),
                     const Divider(height: 1),
@@ -327,6 +325,9 @@ class MeCalendarAgendaDays extends StatelessWidget {
       children: [
         for (final date in days) ...[
           InkWell(
+            key: ValueKey(
+              'me-calendar-desk-agenda-day-${date.year}-${date.month}-${date.day}',
+            ),
             onTap: () => onDay(date),
             child: Padding(
               padding: const EdgeInsets.only(

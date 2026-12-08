@@ -121,7 +121,7 @@ void main() {
     expect(_row(_items[2]), findsOneWidget);
     expect(_row(_items[0]), findsNothing);
     await tester.tap(find.byKey(const ValueKey('me-calendar-group-bookings')));
-    await tester.pumpAndSettle();
+    await tester.pump();
     expect(_row(_items[2]), findsNothing, reason: 'an invoice is not a booking');
     expect(find.byKey(const ValueKey('me-calendar-empty')), findsOneWidget);
   });
@@ -178,15 +178,15 @@ void main() {
       expect(_chip(i), findsWidgets, reason: i.title);
     }
     await tester.tap(_chip(_items[2]).first);
-    await tester.pumpAndSettle();
+    await tester.pump();
     final pane = find.byKey(ValueKey('me-calendar-date-pane-${_items[2].key}'));
     expect(find.descendant(of: pane, matching: find.textContaining('KC-2026-0003')), findsOneWidget);
     expect(find.descendant(of: pane, matching: find.text('Kessler Conseil')), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('me-calendar-date-back')));
-    await tester.pumpAndSettle();
+    await tester.pump();
     expect(find.byKey(const ValueKey('me-calendar-day-pane')), findsOneWidget);
     await tester.tap(_chip(_items[1]).first);
-    await tester.pumpAndSettle();
+    await tester.pump();
     await tester.tap(find.byKey(const ValueKey('me-calendar-date-open')));
     await tester.pumpAndSettle();
     expect(opened, ['ws-2']);
@@ -195,16 +195,16 @@ void main() {
   testWidgets('at the desk: a business narrows the calendar, a group too; the keys move the period', (tester) async {
     final pumped = await _pump(tester, size: _desk);
     await tester.tap(find.byKey(const ValueKey('me-calendar-business-ws-10')));
-    await tester.pumpAndSettle();
+    await tester.pump();
     expect(_chip(_items[2]), findsWidgets);
     expect(_chip(_items[0]), findsNothing);
     await tester.tap(find.byKey(const ValueKey('me-calendar-group-bookings')));
-    await tester.pumpAndSettle();
+    await tester.pump();
     expect(_chip(_items[2]), findsNothing, reason: 'an invoice is not a booking');
     await tester.tap(find.byKey(const ValueKey('me-calendar-business-all')));
-    await tester.pumpAndSettle();
+    await tester.pump();
     await tester.tap(find.byKey(const ValueKey('me-calendar-group-bookings')));
-    await tester.pumpAndSettle();
+    await tester.pump();
     expect(_chip(_items[0]), findsWidgets);
     expect(
       tester.widget<ShortcutScope>(find.byType(ShortcutScope)).handlers.keys,

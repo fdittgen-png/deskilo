@@ -24867,7 +24867,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String meCalendarMore(int count) {
-    return '$count weitere';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count weitere',
+      one: '$count weiterer',
+    );
+    return '$_temp0';
   }
 
   @override

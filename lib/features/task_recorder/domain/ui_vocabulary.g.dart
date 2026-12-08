@@ -6578,6 +6578,7 @@ const List<String> uiKeyPatterns = [
   'mcp-usage-{}',
   'me-calendar-business-{}',
   'me-calendar-date-pane-{}',
+  'me-calendar-desk-agenda-day-{}-{}-{}',
   'me-calendar-desk-day-{}-{}-{}',
   'me-calendar-desk-item-{}',
   'me-calendar-group-{}',

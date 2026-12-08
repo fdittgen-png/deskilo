@@ -73,6 +73,14 @@ class _MeCalendarScreenState extends ConsumerState<MeCalendarScreen> {
     _group = group;
   });
 
+  void _select(CalendarSelection next) => setState(() => _selection = next);
+
+  /// A day picked: its dates are shown, no longer a date of another day.
+  void _pickDay(DateTime d) => setState(() {
+    _day = d;
+    _picked = null;
+  });
+
   @override
   Widget build(BuildContext context) {
     final today = personalDateOf(ref.watch(clockProvider).now());
@@ -94,10 +102,10 @@ class _MeCalendarScreenState extends ConsumerState<MeCalendarScreen> {
         children: [
           CalendarViewBar(
             view: s.view,
-            onView: (v) => setState(() => _selection = s.withView(v)),
+            onView: (v) => _select(s.withView(v)),
             onToday: () => _today(s, today),
           ),
-          _PeriodArrows(onStep: (n) => setState(() => _selection = s.shifted(n))),
+          _PeriodArrows(onStep: (n) => _select(s.shifted(n))),
           Expanded(
             child: AsyncReadBody<List<MeCalendarItem>>(
               value: read,
@@ -109,7 +117,7 @@ class _MeCalendarScreenState extends ConsumerState<MeCalendarScreen> {
                 items: items,
                 business: _business,
                 group: _group,
-                onDay: (d) => setState(() => _day = d),
+                onDay: _pickDay,
                 onFilter: _filter,
                 onOpen: _open,
               ),
@@ -120,19 +128,18 @@ class _MeCalendarScreenState extends ConsumerState<MeCalendarScreen> {
 
   /// At the desk: the keys T, ← → and W / M; the period above, the calendar and the date picked below.
   Widget _desk(CalendarSelection s, DateTime today, DateTime day, AsyncValue<List<MeCalendarItem>> read, VoidCallback retry) {
-    void select(CalendarSelection next) => setState(() => _selection = next);
     return ShortcutScope(
       handlers: {
         AppShortcutId.today: () => _today(s, today),
-        AppShortcutId.previousPeriod: () => select(s.shifted(-1)),
-        AppShortcutId.nextPeriod: () => select(s.shifted(1)),
-        AppShortcutId.viewWeek: () => select(s.withView(CalendarView.week)),
-        AppShortcutId.viewMonth: () => select(s.withView(CalendarView.month)),
+        AppShortcutId.previousPeriod: () => _select(s.shifted(-1)),
+        AppShortcutId.nextPeriod: () => _select(s.shifted(1)),
+        AppShortcutId.viewWeek: () => _select(s.withView(CalendarView.week)),
+        AppShortcutId.viewMonth: () => _select(s.withView(CalendarView.month)),
       },
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          MeCalendarDeskHeader(selection: s, onSelection: select, onToday: () => _today(s, today)),
+          MeCalendarDeskHeader(selection: s, onSelection: _select, onToday: () => _today(s, today)),
           const Divider(height: 1),
           Expanded(
             child: AsyncReadBody<List<MeCalendarItem>>(
@@ -146,10 +153,7 @@ class _MeCalendarScreenState extends ConsumerState<MeCalendarScreen> {
                 business: _business,
                 group: _group,
                 picked: _picked,
-                onDay: (d) => setState(() {
-                  _day = d;
-                  _picked = null;
-                }),
+                onDay: _pickDay,
                 onFilter: _filter,
                 onPick: (i) => setState(() => _picked = i?.key),
                 onOpen: _open,
