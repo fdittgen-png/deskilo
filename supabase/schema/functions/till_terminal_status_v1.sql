@@ -29,6 +29,6 @@ begin
   end if;
   update public.till_terminals set last_seen_at = now() where id = v_row.id;
   return jsonb_build_object('ok', true, 'status', v_row.status, 'terminal_id', v_row.id,
-                            'workspace_id', v_row.workspace_id, 'till_id', v_row.till_id);
+                            'workspace_id', v_row.workspace_id, 'till_id', v_row.till_id, 'purpose', v_row.purpose);
 end;
 $function$
