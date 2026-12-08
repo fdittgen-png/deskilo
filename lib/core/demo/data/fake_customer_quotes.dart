@@ -10,7 +10,7 @@ import '../../../features/money/domain/customer_quote.dart';
 import '../../../features/money/domain/quote_validity.dart';
 import '../../../features/money/domain/standalone_invoice.dart';
 import '../demo_table.dart';
-import 'fake_customer_orders.dart' show DemoQuoteForOrder, demoFrozenLine, demoFrozenTotal;
+import 'fake_customer_orders.dart' show DemoOrderOfQuote, DemoQuoteForOrder, demoFrozenLine, demoFrozenTotal;
 
 class FakeCustomerQuoteRepository implements CustomerQuoteRepository {
   FakeCustomerQuoteRepository({
@@ -49,14 +49,11 @@ class FakeCustomerQuoteRepository implements CustomerQuoteRepository {
   final List<String> calls = [];
 
   /// #4623 SO2 -- the order made from a quote, as the space's orders name it (none until one is made).
-  ({String id, String? reference, String status})? Function(String workspaceId, String quoteId) orderOf = _noOrder;
-  static ({String id, String? reference, String status})? _noOrder(String workspaceId, String quoteId) => null;
+  DemoOrderOfQuote? Function(String workspaceId, String quoteId) orderOf = (_, _) => null;
 
   /// Whether the quote has an order that stands: it is invoiced from its order, never beside it (1120).
-  bool _hasOrder(String workspaceId, String quoteId) {
-    final order = orderOf(workspaceId, quoteId);
-    return order != null && order.status != 'cancelled';
-  }
+  bool _hasOrder(String workspaceId, String quoteId) =>
+      (orderOf(workspaceId, quoteId)?.status ?? 'cancelled') != 'cancelled';
 
   /// #4623 SO2 -- what an order takes from the accepted quote [quoteId]: null unless it is accepted and not invoiced.
   DemoQuoteForOrder? forOrder(String workspaceId, String quoteId) {

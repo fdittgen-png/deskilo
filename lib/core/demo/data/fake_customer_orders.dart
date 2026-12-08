@@ -52,12 +52,12 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   static DemoQuoteForOrder? _noQuote(String workspaceId, String quoteId) => null;
 
   /// #4623 SO3 -- told when the order of [quoteId] is invoiced: the quote is converted with the same invoice.
-  void Function(String workspaceId, String quoteId, ({String id, String? number}) invoice) quoteInvoiced = _noQuoteInvoiced;
-  static void _noQuoteInvoiced(String workspaceId, String quoteId, ({String id, String? number}) invoice) {}
+  void Function(String workspaceId, String quoteId, ({String id, String? number}) invoice) quoteInvoiced =
+      (_, _, _) {};
   int _invoice = 950;
 
   /// The order made from [quoteId], as the quote names it: its id, its number and its state.
-  ({String id, String? reference, String status})? orderOfQuote(String workspaceId, String quoteId) {
+  DemoOrderOfQuote? orderOfQuote(String workspaceId, String quoteId) {
     final o = _of(workspaceId).where((o) => o.quoteId == quoteId).firstOrNull;
     return o == null ? null : (id: o.id, reference: o.reference, status: o.status.name);
   }
@@ -395,6 +395,9 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       ..status = OrderStatus.confirmed;
   }
 }
+
+/// #4623 SO2 -- the order of a quote as the quote names it: its id, its number and its state.
+typedef DemoOrderOfQuote = ({String id, String? reference, String status});
 
 /// #4623 SO2 -- what an order takes from its accepted quote.
 typedef DemoQuoteForOrder = ({
