@@ -14921,7 +14921,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get featureUseCatalogueDesc =>
-      'See every membership, pass and single use the business sells on one page, the coworking\'s and the studio\'s alike: what one use is, how many uses, how long they stay valid and the price. Each entry opens the page that edits it, and a member\'s page shows what they hold.';
+      'See every membership, pass and single use the business sells on one page, the coworking\'s and the studio\'s alike: what one use is, how many uses, how long they stay valid and the price. Each entry opens the page that edits it, and a member\'s page shows what they hold. With it on, a place booking beyond the month\'s share uses the member\'s passes, those expiring soonest first, and a cancellation gives the uses back.';
 
   @override
   String get featureUseCatalogueTitle => 'Passes and memberships catalogue';

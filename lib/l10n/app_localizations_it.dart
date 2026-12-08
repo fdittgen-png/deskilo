@@ -15042,7 +15042,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get featureUseCatalogueDesc =>
-      'Veda in una sola pagina tutti gli abbonamenti, i carnet e gli usi singoli che l\'azienda vende, quelli del coworking come quelli dello studio: che cos\'è un uso, quanti usi, quanto restano validi e il prezzo. Ogni voce apre la pagina che la modifica, e la scheda di un membro mostra ciò che possiede.';
+      'Veda in una sola pagina tutti gli abbonamenti, i carnet e gli usi singoli che l\'azienda vende, quelli del coworking come quelli dello studio: che cos\'è un uso, quanti usi, quanto restano validi e il prezzo. Ogni voce apre la pagina che la modifica, e la scheda di un membro mostra ciò che possiede. Attivato, una prenotazione oltre la quota del mese usa i carnet del membro, prima quelli che scadono prima, e un annullamento restituisce gli usi.';
 
   @override
   String get featureUseCatalogueTitle => 'Catalogo di abbonamenti e carnet';

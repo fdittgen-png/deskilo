@@ -15102,7 +15102,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get featureUseCatalogueDesc =>
-      'Voyez sur une seule page tous les abonnements, carnets et usages uniques que vend l\'entreprise, ceux du coworking comme ceux du studio : ce qu\'est un usage, combien d\'usages, leur durée de validité et le prix. Chaque entrée ouvre la page qui la modifie, et la fiche d\'un membre montre ce qu\'il détient.';
+      'Voyez sur une seule page tous les abonnements, carnets et usages uniques que vend l\'entreprise, ceux du coworking comme ceux du studio : ce qu\'est un usage, combien d\'usages, leur durée de validité et le prix. Chaque entrée ouvre la page qui la modifie, et la fiche d\'un membre montre ce qu\'il détient. Activé, une réservation au-delà de la part du mois utilise les carnets du membre, ceux qui expirent le plus tôt d\'abord, et une annulation rend les usages.';
 
   @override
   String get featureUseCatalogueTitle => 'Catalogue des abonnements et carnets';
