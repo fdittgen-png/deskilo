@@ -33,6 +33,7 @@ void main() {
 
   test('main.dart installs the observer on the root ProviderScope', () {
     final main = File('lib/main.dart').readAsStringSync();
-    expect(main, contains('observers: const [TraceProviderObserver()]'));
+    // #4731: other observers may stand beside it (the form timings'), the trace's comes first
+    expect(main, contains(RegExp(r'observers: const \[TraceProviderObserver\(\)[,\]]')));
   });
 }
