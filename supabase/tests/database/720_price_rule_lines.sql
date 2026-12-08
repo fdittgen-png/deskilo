@@ -6,7 +6,7 @@
 -- by band and by the cheapest unit, a seat taking its table's lines only when told to, a rental of a seat and of a
 -- table for a length, and an office priced by its fees as before (the fees are its lines now). Rolled back.
 begin;
-select plan(23);
+select plan(25);
 
 create temp table unit_cases (unit text, gran text, from_local text, to_local text, n int);
 insert into unit_cases values
@@ -93,7 +93,7 @@ select is((select string_agg(format('%s %s %s +%s: %s', c.unit, c.gran, c.from_l
 select is((select string_agg(format('%s %s +%s', u.unit, g.gran, n), '; ')
              from (values ('hour'), ('half_day'), ('day'), ('week'), ('month'), ('year')) u(unit)
              cross join (values ('half_day'), ('hours')) g(gran)
-             cross join generate_series(1, 5) n
+             cross join unnest(array[1, 2, 3, 4, 5, 17, 120]) n
              cross join (values ('2026-01-31 09:00'), ('2026-03-02 14:00'), ('2026-03-28 23:30')) s(from_local)
             where public.price_units_in(u.unit, pg_temp.at(s.from_local),
                                         public.price_unit_span_end(u.unit, pg_temp.at(s.from_local), n, 'Europe/Paris',
@@ -101,6 +101,12 @@ select is((select string_agg(format('%s %s +%s', u.unit, g.gran, n), '; ')
                                         'Europe/Paris', pg_temp.rules(g.gran)) <> n),
           null, 'a length of n units holds n units, for every unit');
 select is(public.price_unit_span_end('flat', now(), 1, 'Europe/Paris', '{}'), null, 'a flat price has no length');
+select is((select string_agg(coalesce(x::text, 'null'), ',') from (values
+             (public.price_unit_span_end('day', now(), 1001, 'Europe/Paris', '{}')),
+             (public.price_unit_span_end('half_day', now(), 121, 'Europe/Paris', '{}'))) v(x)), 'null,null',
+          'no length above 1000 units, or above 120 half days');
+select is(public.price_units_in('day', now(), now() + interval '3661 days', 'Europe/Paris', '{}'), null,
+          'a span longer than ten years has no count');
 
 -- ── a rate card ──
 create function pg_temp.u(n int) returns uuid language sql as $$

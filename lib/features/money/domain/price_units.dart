@@ -10,6 +10,11 @@ import 'package:timezone/timezone.dart' as tz;
 
 import '../../../core/time/wall_instant.dart';
 
+/// The longest span counted (the server's 3660 days), and the longest length chosen in one unit and in half days.
+const priceUnitsLongestSpan = Duration(days: 3660);
+const priceUnitsLongestLength = 1000;
+const priceUnitsLongestHalfDays = 120;
+
 /// How a price applies to what is used: the server's `price_unit_known`, one value each.
 enum PriceUnit {
   session('session'),
@@ -61,11 +66,13 @@ class PriceUnitRules {
   int get _halfMinutes => halfDayHours * 60;
 }
 
-/// How many [unit]s the span [from]–[to] holds in [location]: 0 for an empty span, null for a unit nobody knows.
+/// How many [unit]s the span [from]–[to] holds in [location]: 0 for an empty span, null for a unit nobody knows or a
+/// span longer than [priceUnitsLongestSpan].
 int? priceUnitsIn(String unit, DateTime from, DateTime to, tz.Location location, PriceUnitRules rules) {
   final u = PriceUnit.of(unit);
   if (u == null) return null;
   if (!to.isAfter(from)) return 0;
+  if (to.difference(from) > priceUnitsLongestSpan) return null;
   final s = _wall(from, location);
   final e = _wall(to, location);
   switch (u) {
@@ -91,11 +98,13 @@ int? priceUnitsIn(String unit, DateTime from, DateTime to, tz.Location location,
   }
 }
 
-/// Where a length of [n] [unit]s from [from] ends in [location]; null for a unit without a length or n below 1.
+/// Where a length of [n] [unit]s from [from] ends in [location]; null for a unit without a length, n below 1, or n
+/// above [priceUnitsLongestLength] ([priceUnitsLongestHalfDays] for half days).
 /// `priceUnitsIn(unit, from, priceUnitSpanEnd(unit, from, n)) == n`.
 DateTime? priceUnitSpanEnd(String unit, DateTime from, int n, tz.Location location, PriceUnitRules rules) {
   final u = PriceUnit.of(unit);
-  if (u == null || !u.hasLength || n < 1) return null;
+  if (u == null || !u.hasLength || n < 1 || n > priceUnitsLongestLength) return null;
+  if (u == PriceUnit.halfDay && n > priceUnitsLongestHalfDays) return null;
   final s = _wall(from, location);
   final d = DateTime.utc(s.year, s.month, s.day);
   switch (u) {
@@ -112,7 +121,8 @@ DateTime? priceUnitSpanEnd(String unit, DateTime from, int n, tz.Location locati
     case PriceUnit.halfDay:
       // The count only grows at a candidate end, so the first candidate holding n is the end.
       final candidates = <DateTime>[];
-      for (var i = 0; i <= n + 1; i++) {
+      // A day holds at most two half days: the end falls no earlier than (n - 1) / 2 days after the start's.
+      for (var i = ((n - 1) ~/ 2 - 1).clamp(0, n); i <= n + 1; i++) {
         final d0 = DateTime.utc(d.year, d.month, d.day + i);
         final minutes = <int>[1440];
         if (rules._inHours) {

@@ -58,7 +58,7 @@ void main() {
     for (final u in PriceUnit.values.where((u) => u.hasLength)) {
       for (final gran in ['half_day', 'hours']) {
         for (final start in ['2026-01-31 09:00', '2026-03-02 14:00', '2026-03-28 23:30']) {
-          for (var n = 1; n <= 5; n++) {
+          for (final n in [1, 2, 3, 4, 5, 17, 120]) {
             final end = priceUnitSpanEnd(u.wire, at(start), n, paris, rules(gran))!;
             expect(priceUnitsIn(u.wire, at(start), end, paris, rules(gran)), n, reason: '${u.wire} $gran $start +$n');
           }
@@ -67,9 +67,13 @@ void main() {
     }
   });
 
-  test('a unit nobody knows has no count, a flat price no length', () {
+  test('a unit nobody knows has no count, a flat price no length, and lengths and spans are bounded', () {
     expect(priceUnitsIn('fortnight', at('2026-03-02 09:00'), at('2026-03-03 09:00'), paris, rules('half_day')), isNull);
     expect(priceUnitSpanEnd('flat', at('2026-03-02 09:00'), 1, paris, rules('half_day')), isNull);
+    expect(priceUnitSpanEnd('day', at('2026-03-02 09:00'), 1001, paris, rules('half_day')), isNull);
+    expect(priceUnitSpanEnd('half_day', at('2026-03-02 09:00'), 121, paris, rules('half_day')), isNull);
+    expect(priceUnitSpanEnd('half_day', at('2026-03-02 09:00'), 120, paris, rules('half_day')), isNotNull);
+    expect(priceUnitsIn('day', at('2026-03-02 09:00'), at('2036-03-10 09:00'), paris, rules('half_day')), isNull);
   });
 
   test('the units are the ones the latest price_unit_known knows', () {
