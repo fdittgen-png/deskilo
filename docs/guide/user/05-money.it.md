@@ -620,7 +620,7 @@ Tutto ciò che un cliente acquista per usare l'azienda è su una sola pagina: gl
 
 1. Attivi **Catalogo di abbonamenti e carnet** in **Impostazioni**, poi **Funzionalità**.
 2. Apra **Impostazioni**, poi **Dati di base**, poi **Catalogo di abbonamenti e carnet**. **Abbonamenti**, **Carnet** e **Usi singoli** elencano ciò che è offerto; **Non più offerti** elenca il resto.
-3. Tocchi una voce per aprire la pagina in cui si modifica: le quote e le fasce tariffarie, i carnet e i pacchetti di giorni nella pagina di fatturazione, i pass ospite, oppure i carnet e gli abbonamenti dello studio.
+3. Tocchi un carnet o un abbonamento dello studio per modificarlo qui; **Aggiungi un prodotto** ne crea uno, il pulsante di archivio smette di offrirlo e **Offrire di nuovo** lo rimette in vendita. Le quote e le fasce tariffarie, i carnet, i pacchetti di giorni e i pass ospite aprono ancora la pagina in cui si modificano.
 4. Nella scheda di un membro, **Ciò che possiede** mostra l'abbonamento in corso e gli usi che gli restano in ogni unità.
 
 **Da sapere**

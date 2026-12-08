@@ -29,5 +29,7 @@
   "priceUnitWeeks": "{count, plural, one{{count} semaine} other{{count} semaines}}",
   "priceUnitMonths": "{count, plural, one{{count} mois} other{{count} mois}}",
   "priceUnitYears": "{count, plural, one{{count} an} other{{count} ans}}",
-  "priceUnitFlat": "{count, plural, one{{count} forfait} other{{count} forfaits}}"
+  "priceUnitFlat": "{count, plural, one{{count} forfait} other{{count} forfaits}}",
+  "useCatalogueRetire": "Ne plus proposer",
+  "useCatalogueRestore": "Proposer de nouveau"
 }

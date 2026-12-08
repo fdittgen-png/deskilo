@@ -620,7 +620,7 @@ Alles, was ein Kunde kauft, um das Unternehmen zu nutzen, steht auf einer Seite:
 
 1. Schalten Sie **Katalog der Mitgliedschaften und Karten** unter **Einstellungen**, dann **Funktionen** ein.
 2. Öffnen Sie **Einstellungen**, dann **Stammdaten**, dann **Katalog der Mitgliedschaften und Karten**. **Mitgliedschaften**, **Mehrfachkarten** und **Einzelnutzungen** listen, was angeboten wird; **Nicht mehr angeboten** listet den Rest.
-3. Tippen Sie auf einen Eintrag, um die Seite zu öffnen, auf der er bearbeitet wird: die Anteile und Preisstufen, die Karten und Tagespakete auf der Abrechnungsseite, die Gästepässe oder die Karten und Mitgliedschaften des Studios.
+3. Tippen Sie auf eine Karte oder Mitgliedschaft des Studios, um sie hier zu ändern; **Produkt hinzufügen** legt eine an, die Archiv-Schaltfläche bietet sie nicht mehr an und **Wieder anbieten** nimmt sie zurück ins Angebot. Die Anteile und Preisstufen, die Karten, die Tagespakete und die Gästepässe öffnen weiterhin die Seite, auf der sie bearbeitet werden.
 4. Auf der Seite eines Mitglieds zeigt **Was es besitzt** seine laufende Mitgliedschaft und die Nutzungen, die ihm in jeder Einheit bleiben.
 
 **Gut zu wissen**

@@ -761,6 +761,7 @@ Vous tenez ce que votre entreprise vend pour payer ses séances : une carte de p
 **Bon à savoir**
 
 - La carte apparaît quand la fonction **Cartes de séances** est active et que vous pouvez gérer les prestations.
+- Avec le **Catalogue des abonnements et carnets** activé, cette page est le catalogue limité à ce qui se compte en séances, et les carnets et abonnements du studio s'y modifient.
 - Une modification vaut pour la prochaine vente. Ce qu'une personne détient déjà garde les conditions de sa vente.
 - Deux produits actifs ne sont jamais vendus comme le même article de caisse.
 - Si quelqu'un a modifié le produit depuis que vous l'avez ouvert, votre modification est refusée et la liste est relue.

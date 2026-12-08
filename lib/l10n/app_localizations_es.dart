@@ -49188,6 +49188,12 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get useCatalogueRestore => 'Volver a ofrecer';
+
+  @override
+  String get useCatalogueRetire => 'Dejar de ofrecer';
+
+  @override
   String get useCatalogueRetired => 'Ya no se ofrecen';
 
   @override
