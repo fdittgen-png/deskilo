@@ -87,23 +87,35 @@ class SupabaseGoodsDelivery implements GoodsDeliveryPort {
       case GoodsDeliverySource.quote:
         return const [];
       case GoodsDeliverySource.invoice:
-        final orders = await _client
-            .from('customer_order_invoicings')
-            .select('order_id')
-            .eq('workspace_id', workspaceId)
-            .eq('invoice_id', sourceId);
+        final orders = await fetchAllPages(
+          table: 'customer_order_invoicings',
+          build: () => _client
+              .from('customer_order_invoicings')
+              .select('order_id')
+              .eq('workspace_id', workspaceId)
+              .eq('invoice_id', sourceId)
+              .order('order_id', ascending: true),
+        );
         return [for (final o in orders) JsonReader.of(o, context: 'order_invoicing').string('order_id')];
       case GoodsDeliverySource.order:
-        final orders = await _client
-            .from('customer_orders')
-            .select('origin_quote_id')
-            .eq('workspace_id', workspaceId)
-            .eq('id', sourceId);
-        final invoices = await _client
-            .from('customer_order_invoicings')
-            .select('invoice_id')
-            .eq('workspace_id', workspaceId)
-            .eq('order_id', sourceId);
+        final orders = await fetchAllPages(
+          table: 'customer_orders',
+          build: () => _client
+              .from('customer_orders')
+              .select('origin_quote_id')
+              .eq('workspace_id', workspaceId)
+              .eq('id', sourceId)
+              .order('id', ascending: true),
+        );
+        final invoices = await fetchAllPages(
+          table: 'customer_order_invoicings',
+          build: () => _client
+              .from('customer_order_invoicings')
+              .select('invoice_id')
+              .eq('workspace_id', workspaceId)
+              .eq('order_id', sourceId)
+              .order('invoice_id', ascending: true),
+        );
         return [
           for (final o in orders) ?JsonReader.of(o, context: 'order').stringOrNull('origin_quote_id'),
           for (final i in invoices) JsonReader.of(i, context: 'order_invoicing').string('invoice_id'),
