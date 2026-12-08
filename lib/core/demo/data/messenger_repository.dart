@@ -1,405 +1,167 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import 'package:supabase_flutter/supabase_flutter.dart';
-
-import '../../../features/directory/domain/account_group.dart';
-import '../../../features/directory/domain/group_details.dart';
-import '../../../features/directory/domain/message_marks.dart';
-import '../../../features/directory/domain/messenger.dart';
-import '../../../features/directory/domain/messenger_repository.dart';
+//
+// #1824 -- the messenger on one in-memory server. It keeps the rules the server keeps, because the widget tests read
+// their outcome from here. #2556: [DemoInboxPages] pages it.
+//
+// #4718 -- the facade over small units under messenger/: the pure rules (demo_messenger_rules.dart), the server's
+// state (demo_messenger_book.dart, which this class extends), and one class per concern: the groups
+// (demo_messenger_groups.dart), a conversation's details and marks (demo_messenger_conversations.dart), the inbox
+// (demo_messenger_inbox.dart), the inquiries (demo_messenger_inquiries.dart), the forwards
+// (demo_messenger_forwards.dart) and the direct conversations (demo_messenger_direct.dart). The directory's domain
+// comes in through one door (demo_messenger_domain.dart).
 import 'demo_account_blocks.dart';
 import 'demo_inbox_pages.dart';
-import 'demo_inquiry_requests.dart';
+import 'messenger/demo_messenger_book.dart';
+import 'messenger/demo_messenger_conversations.dart';
+import 'messenger/demo_messenger_direct.dart';
+import 'messenger/demo_messenger_domain.dart';
+import 'messenger/demo_messenger_forwards.dart';
+import 'messenger/demo_messenger_groups.dart';
+import 'messenger/demo_messenger_inbox.dart';
+import 'messenger/demo_messenger_inquiries.dart';
+import 'messenger/demo_messenger_rules.dart';
 
-/// #1824 — the messenger on one in-memory server. It keeps the rules the
-/// server keeps, because the widget tests read their outcome from here: a
-/// forward copies the message into the target with its origin, leaves a
-/// notice in the source and a `forwarded` event on it; a locked message
-/// refuses; a capture leaves a notice. #2556: [DemoInboxPages] pages it.
-class FakeMessengerRepository with DemoInboxPages, DemoAccountBlocks implements MessengerRepository {
-  FakeMessengerRepository({DateTime? now, String me = 'Me', String Function()? actingName})
-    : now = now ?? DateTime.utc(2026, 7, 15, 9), _me = actingName ?? (() => me);
-  final DateTime now;
-  final String Function() _me;
-  String get me => _me(); // #3293: messages are signed with the persona's name
+class FakeMessengerRepository extends DemoMessengerBook
+    with DemoInboxPages, DemoAccountBlocks
+    implements MessengerRepository {
+  FakeMessengerRepository({super.now, super.me, super.actingName});
 
-  /// `my_inbox` rows.
-  final inboxRows = <Map<String, dynamic>>[];
+  /// Where a context's messages are kept: `<context kind>|<context id>`.
+  static String threadKey(MessageContextKind kind, String id) => demoThreadKey(kind, id);
 
-  /// #2405 — which rows the signed-in person's inbox answers with, as the
-  /// server answers `my_inbox` per account; null shows every row.
-  bool Function(Map<String, dynamic> row)? inboxVisible;
-
-  // ── groups of people (0384) ─────────────────────────────────────────
-  final groups = <String, AccountGroupInfo>{};
-  final groupRoster = <String, List<GroupMember>>{};
-  final groupLog = <String>[];
-  final groupSharedIn = <String, List<({String id, String name})>>{};
-  GroupReach? groupReachResult;
+  late final _groups = DemoMessengerGroups(this);
+  late final _talk = DemoMessengerConversations(this);
+  late final _inbox = DemoMessengerInbox(this);
+  late final _inquiries = DemoMessengerInquiries(this);
+  late final _forwards = DemoMessengerForwards(this);
+  late final _direct = DemoMessengerDirect(this);
 
   @override
-  Future<String> createGroup(String title, List<String> users) async {
-    _check();
-    final id = 'g-${groups.length + 1}';
-    groups[id] = AccountGroupInfo(
-        id: id, title: title, memberCount: users.length + 1, iAmAdmin: true);
-    groupRoster[id] = [
-      GroupMember(userId: 'me', name: me, isAdmin: true),
-      for (final u in users) GroupMember(userId: u, name: u),
-    ];
-    groupLog.add('create:$title');
-    return id;
-  }
+  void checkAvailable() => guard();
+
+  // ── groups of people (messenger/demo_messenger_groups.dart) ──
 
   @override
-  Future<AccountGroupInfo> groupInfo(String group) async {
-    _check();
-    return groups[group] ?? AccountGroupInfo(id: group, title: '');
-  }
+  Future<String> createGroup(String title, List<String> users) async => _groups.create(title, users);
 
   @override
-  Future<List<GroupMember>> groupMembers(String group) async {
-    _check();
-    return groupRoster[group] ?? const [];
-  }
+  Future<AccountGroupInfo> groupInfo(String group) async => _groups.info(group);
 
   @override
-  Future<void> addGroupMember(String group, String user) async {
-    _check();
-    groupLog.add('add:$user');
-    groupRoster[group] = [...?groupRoster[group], GroupMember(userId: user, name: user)];
-  }
+  Future<List<GroupMember>> groupMembers(String group) async => _groups.members(group);
 
   @override
-  Future<void> removeGroupMember(String group, String user) async {
-    _check();
-    groupLog.add('remove:$user');
-    groupRoster[group] = [for (final m in groupRoster[group] ?? <GroupMember>[]) if (m.userId != user) m];
-  }
+  Future<void> addGroupMember(String group, String user) async => _groups.add(group, user);
 
   @override
-  Future<void> leaveGroup(String group) async {
-    _check();
-    groupLog.add('leave');
-  }
+  Future<void> removeGroupMember(String group, String user) async => _groups.remove(group, user);
 
   @override
-  Future<void> setGroupMeta(String group,
-      {String? title, String? description, bool? announceOnly}) async {
-    _check();
-    final g = groups[group] ?? AccountGroupInfo(id: group, title: '');
-    groups[group] = AccountGroupInfo(
-      id: group,
-      title: title ?? g.title,
-      description: description ?? g.description,
-      announceOnly: announceOnly ?? g.announceOnly,
-      memberCount: g.memberCount,
-      iAmAdmin: g.iAmAdmin,
-    );
-    groupLog.add('meta');
-  }
+  Future<void> leaveGroup(String group) async => _groups.leave(group);
 
   @override
-  Future<void> setGroupAdmin(String group, String user, {required bool admin}) async {
-    _check();
-    groupLog.add('admin:$user:$admin');
-  }
+  Future<void> setGroupMeta(String group, {String? title, String? description, bool? announceOnly}) async =>
+      _groups.setMeta(group, title: title, description: description, announceOnly: announceOnly);
 
   @override
-  Future<List<ContextMessage>> groupMessages(String group,
-      {DateTime? beforeAt, String? beforeId}) async {
-    _check();
-    return threads[threadKey(MessageContextKind.accountGroup, group)] ?? const [];
-  }
+  Future<void> setGroupAdmin(String group, String user, {required bool admin}) async =>
+      _groups.setAdmin(group, user, admin: admin);
 
   @override
-  Future<String> sendGroupMessage(String group, String body) async {
-    _check();
-    final key = threadKey(MessageContextKind.accountGroup, group);
-    final id = 'gm-${++_ids}';
-    threads[key] = [
-      _message(body, kind: MessageKind.groupMessage),
-      ...?threads[key],
-    ];
-    return id;
-  }
+  Future<List<ContextMessage>> groupMessages(String group, {DateTime? beforeAt, String? beforeId}) async =>
+      _groups.messages(group);
 
   @override
-  Future<void> markGroupRead(String group) async {
-    _check();
-    reads.add(group);
-  }
+  Future<String> sendGroupMessage(String group, String body) async => _groups.send(group, body);
 
   @override
-  Future<void> deleteGroupMessage(String message) async {
-    _check();
-    deleted.add(message);
-  }
+  Future<void> markGroupRead(String group) async => _groups.markRead(group);
 
   @override
-  Future<GroupReach> groupReach(String message) async {
-    _check();
-    return groupReachResult ?? const GroupReach();
-  }
+  Future<void> deleteGroupMessage(String message) async => _groups.deleteMessage(message);
 
   @override
-  Future<List<({String id, String name})>> groupSharedWorkspaces(String group) async {
-    _check();
-    return groupSharedIn[group] ?? const [];
-  }
-
-  final details = <String, ConversationDetails>{};
-  final adminChanges = <({String conversation, String member, bool admin})>[];
-  MessageReach? reach;
+  Future<GroupReach> groupReach(String message) async => _groups.reach(message);
 
   @override
-  Future<ConversationDetails> conversationDetails(String id) async {
-    _check();
-    return details[id] ?? ConversationDetails.none;
-  }
+  Future<List<({String id, String name})>> groupSharedWorkspaces(String group) async =>
+      _groups.sharedWorkspaces(group);
+
+  // ── a conversation's details and marks (messenger/demo_messenger_conversations.dart) ──
 
   @override
-  Future<void> setConversationDetails(
-    String id, {
-    required String description,
-    required bool announceOnly,
-  }) async {
-    _check();
-    details[id] = ConversationDetails(
-        description: description, announceOnly: announceOnly);
-  }
+  Future<ConversationDetails> conversationDetails(String id) async => _talk.details(id);
 
   @override
-  Future<void> setParticipantAdmin(String id, String memberId,
-      {required bool admin}) async {
-    _check();
-    adminChanges.add((conversation: id, member: memberId, admin: admin));
-  }
+  Future<void> setConversationDetails(String id, {required String description, required bool announceOnly}) async =>
+      _talk.setDetails(id, description: description, announceOnly: announceOnly);
 
   @override
-  Future<MessageReach> messageReach(String messageId) async {
-    _check();
-    return reach ?? MessageReach(sentAt: now);
-  }
-
-  /// Marks by `<context wire>|<context id>`; the fake also records writes.
-  final marksByContext = <String, MessageMarks>{};
-  final reactions = <({MessageKind kind, String id, String? emoji})>[];
-  final edits = <({MessageKind kind, String id, String body})>[];
-  final starredIds = <String>{};
+  Future<void> setParticipantAdmin(String id, String memberId, {required bool admin}) async =>
+      _talk.setAdmin(id, memberId, admin: admin);
 
   @override
-  Future<MessageMarks> marks(String contextWire, String contextId) async {
-    _check();
-    return marksByContext['$contextWire|$contextId'] ?? MessageMarks.none;
-  }
+  Future<MessageReach> messageReach(String messageId) async => _talk.reach(messageId);
 
   @override
-  Future<void> react(MessageKind kind, String messageId, String? emoji) async {
-    _check();
-    reactions.add((kind: kind, id: messageId, emoji: emoji));
-  }
+  Future<MessageMarks> marks(String contextWire, String contextId) async => _talk.marks(contextWire, contextId);
 
   @override
-  Future<bool> toggleStar(MessageKind kind, String messageId) async {
-    _check();
-    return starredIds.add(messageId) || !starredIds.remove(messageId);
-  }
+  Future<void> react(MessageKind kind, String messageId, String? emoji) async => _talk.react(kind, messageId, emoji);
 
   @override
-  Future<void> edit(MessageKind kind, String messageId, String body) async {
-    _check();
-    edits.add((kind: kind, id: messageId, body: body));
-  }
+  Future<bool> toggleStar(MessageKind kind, String messageId) async => _talk.toggleStar(messageId);
 
   @override
-  Future<List<StarredMessage>> starred() async {
-    _check();
-    return const [];
-  }
-
-  /// The workspaces shared with a person (0381), by user id.
-  final shared = <String, List<({String id, String name})>>{};
+  Future<void> edit(MessageKind kind, String messageId, String body) async => _talk.edit(kind, messageId, body);
 
   @override
-  Future<List<({String id, String name})>> sharedWorkspaces(String user) async {
-    _check();
-    return shared[user] ?? const [];
-  }
-
-  /// Messages per `<context kind>|<context id>`, newest first.
-  final threads = <String, List<ContextMessage>>{};
-  final roster = <String, List<HostRosterEntry>>{};
-  final inquiries = <InquirySummary>[];
-  final events = <String, List<MessageEvent>>{};
-  final reads = <String>[];
-  final captures = <String>[];
-  final forwards = <({String messageId, String target})>[];
-  final deleted = <String>[];
-  final closed = <String>[];
-  bool fail = false;
-
-  /// The server's refusal for the next forward, word for word (0316).
-  String? refuseForward;
-  int _ids = 0;
-
-  static String threadKey(MessageContextKind kind, String id) =>
-      '${kind.targetWire}|$id';
-
-  void _check() {
-    if (fail) throw StateError('messenger unavailable');
-  }
-
-  ({String key, int index})? _find(String messageId) {
-    for (final entry in threads.entries) {
-      final index = entry.value.indexWhere((m) => m.id == messageId);
-      if (index >= 0) return (key: entry.key, index: index);
-    }
-    return null;
-  }
-
-  ContextMessage _message(
-    String body, {
-    required MessageKind kind,
-    ForwardOrigin? origin,
-    MessageNotice? notice,
-  }) => ContextMessage(
-    id: 'msg-${++_ids}',
-    kind: kind,
-    body: body,
-    mine: true,
-    authorName: me,
-    createdAt: now.add(Duration(minutes: _ids)),
-    forwardedFrom: origin,
-    notice: notice,
-  );
-
-  void _post(String key, ContextMessage message) =>
-      (threads[key] ??= []).insert(0, message);
-
-  /// The requests waiting for an answer and the answers given (0388).
-  final requests = <MessageRequest>[];
-  final requestLog = <String>[];
+  Future<List<StarredMessage>> starred() async => _talk.starred();
 
   @override
-  Future<List<MessageRequest>> myMessageRequests() async {
-    _check();
-    return List.of(requests);
-  }
+  Future<List<({String id, String name})>> sharedWorkspaces(String user) async => _talk.sharedWorkspaces(user);
+
+  // ── the inbox (messenger/demo_messenger_inbox.dart) ──
 
   @override
-  Future<void> respondToMessageRequest(
-    String conversation, {
-    required bool accept,
-  }) async {
-    _check();
-    requests.removeWhere((r) => r.conversationId == conversation);
-    requestLog.add('$conversation:${accept ? 'accept' : 'ignore'}');
-  }
+  Future<List<Map<String, dynamic>>> inbox() async => _inbox.rows();
 
   @override
-  void checkAvailable() => _check();
-
-  /// The flags the fake keeps per workspace conversation, and the calls made.
-  final flagLog = <String>[];
+  Future<void> setConversationFlags(String conversation, {bool? pinned, bool? muted, bool? archived}) async =>
+      _inbox.setFlags(conversation, pinned: pinned, muted: muted, archived: archived);
 
   @override
-  Future<void> setConversationFlags(
-    String conversation, {
-    bool? pinned,
-    bool? muted,
-    bool? archived,
-  }) async {
-    _check();
-    for (final row in inboxRows) {
-      if (row['context_id'] != conversation) continue;
-      if (pinned != null) row['pinned'] = pinned;
-      if (muted != null) row['muted'] = muted;
-      if (archived != null) row['archived'] = archived;
-    }
-    flagLog.add('flags:$conversation');
-  }
+  Future<void> markConversationUnread(String conversation) async => _inbox.markUnread(conversation);
 
   @override
-  Future<void> markConversationUnread(String conversation) async {
-    _check();
-    for (final row in inboxRows) {
-      if (row['context_id'] == conversation && (row['unread'] ?? 0) == 0) {
-        row['unread'] = 1;
-      }
-    }
-    flagLog.add('unread:$conversation');
-  }
+  Future<List<MessageRequest>> myMessageRequests() async => _inbox.requests();
 
   @override
-  Future<List<Map<String, dynamic>>> inbox() async {
-    _check();
-    final visible = inboxVisible;
-    return visible == null ? inboxRows : inboxRows.where(visible).toList();
-  }
+  Future<void> respondToMessageRequest(String conversation, {required bool accept}) async =>
+      _inbox.respond(conversation, accept: accept);
 
   @override
-  Future<List<HostRosterEntry>> hostRoster(String workspace) async {
-    _check();
-    return roster[workspace] ?? const [];
-  }
+  Future<List<HostRosterEntry>> hostRoster(String workspace) async => _inbox.hostRoster(workspace);
+
+  // ── the inquiries (messenger/demo_messenger_inquiries.dart) ──
 
   @override
-  Future<String> startInquiry(String workspace, String body, {String? requestId}) async {
-    _check();
-    if (_requests.repeat(requestId, 'start|$workspace|${body.trim()}') case final id?) return id;
-    final id = 'inquiry-${++_ids}';
-    _post(
-      threadKey(MessageContextKind.inquiryOut, id),
-      _message(body, kind: MessageKind.inquiryMessage),
-    );
-    inboxRows.insert(0, {
-      'context_kind': MessageContextKind.inquiryOut.wire,
-      'context_id': id,
-      'workspace_id': workspace,
-      'title': workspace,
-      'last_body': body,
-      'last_at': now.toIso8601String(),
-      'unread': 0,
-    });
-    _requests.remember(requestId, 'start|$workspace|${body.trim()}', id);
-    return id;
-  }
+  Future<String> startInquiry(String workspace, String body, {String? requestId}) async =>
+      _inquiries.start(workspace, body, requestId: requestId);
 
   @override
-  Future<String> sendInquiryMessage(String inquiry, String body, {String? requestId}) async {
-    _check();
-    if (_requests.repeat(requestId, 'reply|$inquiry|${body.trim()}') case final id?) return id;
-    final message = _message(body, kind: MessageKind.inquiryMessage);
-    _post(threadKey(MessageContextKind.inquiryOut, inquiry), message);
-    _requests.remember(requestId, 'reply|$inquiry|${body.trim()}', message.id);
-    return message.id;
-  }
-
-  /// #3745 — the inquiry sends' request ids, as 0721 keeps them.
-  final _requests = DemoInquiryRequests();
+  Future<String> sendInquiryMessage(String inquiry, String body, {String? requestId}) async =>
+      _inquiries.reply(inquiry, body, requestId: requestId);
 
   @override
   Future<List<InquirySummary>> myInquiries() async => inquiries;
 
   @override
-  Future<List<InquirySummary>> workspaceInquiries(String workspace) async {
-    _check();
-    return [
-      for (final i in inquiries)
-        if (i.workspaceId == workspace) i,
-    ];
-  }
+  Future<List<InquirySummary>> workspaceInquiries(String workspace) async => _inquiries.ofWorkspace(workspace);
 
   @override
-  Future<List<ContextMessage>> inquiryMessages(
-    String inquiry, {
-    DateTime? beforeAt,
-    String? beforeId,
-  }) async {
-    _check();
-    return threads[threadKey(MessageContextKind.inquiryOut, inquiry)] ??
-        const [];
-  }
+  Future<List<ContextMessage>> inquiryMessages(String inquiry, {DateTime? beforeAt, String? beforeId}) async =>
+      _inquiries.messages(inquiry);
 
   @override
   Future<void> markInquiryRead(String inquiry) async => reads.add(inquiry);
@@ -407,172 +169,48 @@ class FakeMessengerRepository with DemoInboxPages, DemoAccountBlocks implements 
   @override
   Future<void> closeInquiry(String inquiry) async => closed.add(inquiry);
 
+  // ── the forwards (messenger/demo_messenger_forwards.dart) ──
+
   @override
   Future<String> forward({
     required MessageKind kind,
     required String messageId,
     required MessageContextKind targetKind,
     required String targetId,
-  }) async {
-    _check();
-    final refusal = refuseForward;
-    if (refusal != null) throw PostgrestException(message: refusal);
-    final target = inboxRows
-        .where((r) => r['context_id'] == targetId)
-        .map((r) => r['title'] as String? ?? '')
-        .firstOrNull;
-    forwards.add((messageId: messageId, target: targetId));
-    (events[messageId] ??= []).add(
-      MessageEvent(
-        event: 'forwarded',
-        at: now,
-        actorName: me,
-        detail: {'target_label': target ?? targetId},
-      ),
-    );
-    final at = _find(messageId);
-    // A space message lives in the workspace fake; the forward is still
-    // recorded, the copy and the notice are that server's business.
-    if (at == null) return 'forward-${forwards.length}';
-    final source = threads[at.key]![at.index];
-    if (source.noForward) {
-      forwards.removeLast();
-      events[messageId]!.removeLast();
-      throw StateError('message is locked');
-    }
-    final copy = _message(
-      source.body,
-      kind: targetKind.messageKind,
-      origin: ForwardOrigin(
-        kind: kind,
-        messageId: messageId,
-        contextLabel: at.key,
-        authorName: source.authorName,
-        sentAt: source.createdAt,
-      ),
-    );
-    _post(threadKey(targetKind, targetId), copy);
-    _post(
-      at.key,
-      _message(
-        '',
-        kind: kind,
-        notice: MessageNotice(
-          kind: NoticeKind.forwarded,
-          actorName: me,
-          targetLabel: target ?? targetId,
-        ),
-      ),
-    );
-    return copy.id;
-  }
+  }) async => _forwards.forward(kind, messageId, targetKind, targetId);
 
   @override
-  Future<void> setForwardLock(
-    MessageKind kind,
-    String messageId, {
-    required bool locked,
-  }) async {
-    _check();
-    final at = _find(messageId);
-    if (at == null) return;
-    final m = threads[at.key]![at.index];
-    threads[at.key]![at.index] = ContextMessage(
-      id: m.id,
-      kind: m.kind,
-      body: m.body,
-      mine: m.mine,
-      authorName: m.authorName,
-      createdAt: m.createdAt,
-      readAt: m.readAt,
-      noForward: locked,
-      forwardedFrom: m.forwardedFrom,
-      notice: m.notice,
-    );
-  }
+  Future<void> setForwardLock(MessageKind kind, String messageId, {required bool locked}) async =>
+      _forwards.setLock(messageId, locked: locked);
 
   @override
-  Future<List<MessageEvent>> history(MessageKind kind, String messageId) async {
-    _check();
-    return events[messageId] ?? const [];
-  }
+  Future<List<MessageEvent>> history(MessageKind kind, String messageId) async => _forwards.history(messageId);
 
   @override
-  Future<void> recordScreenCapture(
-    MessageContextKind kind,
-    String contextId,
-  ) async {
-    captures.add(contextId);
-    final key = threads.keys
-        .where((k) => k.endsWith('|$contextId'))
-        .firstOrNull;
-    if (key == null) return;
-    _post(
-      key,
-      _message(
-        '',
-        kind: kind.messageKind,
-        notice: MessageNotice(kind: NoticeKind.captured, actorName: me),
-      ),
-    );
-  }
+  Future<void> recordScreenCapture(MessageContextKind kind, String contextId) async =>
+      _forwards.recordCapture(kind, contextId);
+
+  // ── the direct conversations (messenger/demo_messenger_direct.dart) ──
 
   @override
-  Future<List<ContextMessage>> accountMessages(
-    String conversation, {
-    DateTime? beforeAt,
-    String? beforeId,
-  }) async {
-    _check();
-    return threads[threadKey(MessageContextKind.account, conversation)] ??
-        const [];
-  }
+  Future<List<ContextMessage>> accountMessages(String conversation, {DateTime? beforeAt, String? beforeId}) async =>
+      _direct.accountMessages(conversation);
 
   @override
-  Future<String> sendAccountMessage(String recipient, String body) async {
-    _check();
-    final conversation =
-        inboxRows
-            .where((r) => r['peer_id'] == recipient)
-            .map((r) => r['context_id'] as String)
-            .firstOrNull ??
-        recipient;
-    _post(
-      threadKey(MessageContextKind.account, conversation),
-      _message(body, kind: MessageKind.accountMessage),
-    );
-    return conversation;
-  }
+  Future<String> sendAccountMessage(String recipient, String body) async => _direct.sendAccount(recipient, body);
 
   @override
-  Future<void> markAccountConversationRead(String conversation) async =>
-      reads.add(conversation);
+  Future<void> markAccountConversationRead(String conversation) async => reads.add(conversation);
 
   @override
-  Future<void> deleteAccountMessage(String message) async {
-    _check();
-    deleted.add(message);
-    final at = _find(message);
-    if (at != null) threads[at.key]!.removeAt(at.index);
-  }
+  Future<void> deleteAccountMessage(String message) async => _direct.deleteAccount(message);
 
   @override
-  Future<List<ContextMessage>> spaceMessages(String conversation) async {
-    _check();
-    return threads[threadKey(MessageContextKind.space, conversation)] ??
-        const [];
-  }
+  Future<List<ContextMessage>> spaceMessages(String conversation) async => _direct.spaceMessages(conversation);
 
   @override
-  Future<void> sendSpaceMessage(String conversation, String body) async {
-    _check();
-    _post(
-      threadKey(MessageContextKind.space, conversation),
-      _message(body, kind: MessageKind.memberNote),
-    );
-  }
+  Future<void> sendSpaceMessage(String conversation, String body) async => _direct.sendSpace(conversation, body);
 
   @override
-  Future<void> markSpaceConversationRead(String conversation) async =>
-      reads.add(conversation);
+  Future<void> markSpaceConversationRead(String conversation) async => reads.add(conversation);
 }
