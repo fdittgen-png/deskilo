@@ -16,6 +16,7 @@ import '../../../core/i18n/week_start.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/time/clock.dart';
+import '../../../core/time/personal_day.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/calendar/calendar_group_style.dart';
 import '../../../core/ui/calendar/calendar_month_grid.dart';
@@ -28,18 +29,21 @@ import '../../../l10n/app_localizations.dart';
 import '../domain/me_calendar.dart';
 import '../providers/me_calendar_providers.dart';
 
+/// How strongly a date's circle is tinted by its business's colour.
+const _tint = 0.15;
+
 /// Opens the business [businessId] the person is a member of.
 typedef OpenMeBusiness = Future<void> Function(BuildContext context, WidgetRef ref, String businessId);
 
 /// The group a kind of date belongs to: the same three as a business's calendar.
-CalendarGroup meCalendarGroupOf(MeCalendarKind kind) => switch (kind) {
+CalendarGroup _groupOf(MeCalendarKind kind) => switch (kind) {
   MeCalendarKind.booking || MeCalendarKind.attendedClass || MeCalendarKind.teaching => CalendarGroup.bookings,
   MeCalendarKind.invoice || MeCalendarKind.invoiceDue || MeCalendarKind.reminder => CalendarGroup.money,
   MeCalendarKind.request || MeCalendarKind.decision || MeCalendarKind.unknown => CalendarGroup.activity,
 };
 
-String meCalendarKindLabel(AppLocalizations l10n, MeCalendarKind kind) => switch (kind) {
-  MeCalendarKind.booking => l10n.meCalendarKindBooking,
+String _kindLabel(AppLocalizations l10n, MeCalendarKind kind) => switch (kind) {
+  MeCalendarKind.booking => l10n.wordingSurfaceBooking,
   MeCalendarKind.attendedClass => l10n.meCalendarKindClass,
   MeCalendarKind.teaching => l10n.meCalendarKindTeaching,
   MeCalendarKind.request => l10n.meCalendarKindRequest,
@@ -51,7 +55,7 @@ String meCalendarKindLabel(AppLocalizations l10n, MeCalendarKind kind) => switch
 };
 
 /// A business's colour on the calendar: one of the scheme's accents, the same for a business wherever it is drawn.
-Color meCalendarBusinessColor(ColorScheme scheme, List<String> businesses, String businessId) {
+Color _businessColor(ColorScheme scheme, List<String> businesses, String businessId) {
   final palette = [scheme.primary, scheme.tertiary, scheme.secondary, scheme.error, scheme.inversePrimary];
   final i = businesses.indexOf(businessId);
   return palette[(i < 0 ? 0 : i) % palette.length];
@@ -83,8 +87,7 @@ class _MeCalendarScreenState extends ConsumerState<MeCalendarScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final now = ref.watch(clockProvider).now();
-    final today = DateTime(now.year, now.month, now.day);
+    final today = personalDateOf(ref.watch(clockProvider).now());
     final s = _current(today);
     final day = _day ?? today;
     final read = ref.watch(meCalendarProvider(_period(s)));
@@ -114,8 +117,10 @@ class _MeCalendarScreenState extends ConsumerState<MeCalendarScreen> {
                 business: _business,
                 group: _group,
                 onDay: (d) => setState(() => _day = d),
-                onBusiness: (b) => setState(() => _business = b),
-                onGroup: (g) => setState(() => _group = g),
+                onFilter: (business, group) => setState(() {
+                  _business = business;
+                  _group = group;
+                }),
                 onOpen: _open,
               ),
             ),
@@ -174,8 +179,7 @@ class _MeCalendarBody extends StatelessWidget {
     required this.business,
     required this.group,
     required this.onDay,
-    required this.onBusiness,
-    required this.onGroup,
+    required this.onFilter,
     required this.onOpen,
   });
 
@@ -186,11 +190,9 @@ class _MeCalendarBody extends StatelessWidget {
   final String? business;
   final CalendarGroup? group;
   final ValueChanged<DateTime> onDay;
-  final ValueChanged<String?> onBusiness;
-  final ValueChanged<CalendarGroup?> onGroup;
+  /// The business and the group the dates are narrowed to (null: all).
+  final void Function(String? business, CalendarGroup? group) onFilter;
   final ValueChanged<MeCalendarItem> onOpen;
-
-  static DateTime _dayOf(DateTime t) => DateTime(t.year, t.month, t.day);
 
   @override
   Widget build(BuildContext context) {
@@ -199,16 +201,16 @@ class _MeCalendarBody extends StatelessWidget {
     final order = businesses.keys.toList();
     final shown = [
       for (final i in items)
-        if ((business == null || i.businessId == business) && (group == null || meCalendarGroupOf(i.kind) == group)) i,
+        if ((business == null || i.businessId == business) && (group == null || _groupOf(i.kind) == group)) i,
     ];
     final groupsByDay = <DateTime, Set<CalendarGroup>>{};
     final countsByDay = <DateTime, int>{};
     for (final i in shown) {
-      final d = _dayOf(i.at);
-      (groupsByDay[d] ??= {}).add(meCalendarGroupOf(i.kind));
+      final d = personalDateOf(i.at);
+      (groupsByDay[d] ??= {}).add(_groupOf(i.kind));
       countsByDay[d] = (countsByDay[d] ?? 0) + 1;
     }
-    final listed = selection.view == CalendarView.agenda ? shown : [for (final i in shown) if (_dayOf(i.at) == day) i];
+    final listed = selection.view == CalendarView.agenda ? shown : [for (final i in shown) if (personalDateOf(i.at) == day) i];
     return ListView(
       key: const ValueKey('me-calendar'),
       padding: AppSpacing.smH,
@@ -218,7 +220,7 @@ class _MeCalendarBody extends StatelessWidget {
           label: l10n.meCalendarBusinessFilter,
           value: business,
           items: [(null, l10n.meCalendarAllBusinesses), for (final e in businesses.entries) (e.key, e.value)],
-          onChanged: onBusiness,
+          onChanged: (b) => onFilter(b, group),
         ),
         Wrap(
           spacing: AppSpacing.sm,
@@ -228,7 +230,7 @@ class _MeCalendarBody extends StatelessWidget {
                 key: ValueKey('me-calendar-group-${g.name}'),
                 label: Text(calendarGroupLabel(l10n, g)),
                 selected: group == g,
-                onSelected: (on) => onGroup(on ? g : null),
+                onSelected: (on) => onFilter(business, on ? g : null),
               ),
           ],
         ),
@@ -254,7 +256,7 @@ class _MeCalendarBody extends StatelessWidget {
             padding: AppSpacing.mdAll,
             child: Text(l10n.meCalendarEmpty, key: const ValueKey('me-calendar-empty')),
           ),
-        for (final i in listed) _MeCalendarRow(item: i, color: meCalendarBusinessColor(Theme.of(context).colorScheme, order, i.businessId), onOpen: onOpen),
+        for (final i in listed) _MeCalendarRow(item: i, color: _businessColor(Theme.of(context).colorScheme, order, i.businessId), onOpen: onOpen),
       ],
     );
   }
@@ -273,17 +275,17 @@ class _MeCalendarRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final format = appFormatOf(context);
-    final kind = meCalendarKindLabel(l10n, item.kind);
+    final kind = _kindLabel(l10n, item.kind);
     final amount = item.amountMinor;
     final number = item.number;
-    final money = amount == null ? null : format.moneyIn(item.currency ?? '').formatMinor(amount);
+    final money = amount == null ? null : format.moneyNamed(item.currency ?? '').formatMinor(amount);
     return ListTile(
       key: ValueKey('me-calendar-item-${item.key}'),
       leading: CircleAvatar(
         radius: 18,
-        backgroundColor: color.withValues(alpha: 0.15),
+        backgroundColor: color.withValues(alpha: _tint),
         foregroundColor: color,
-        child: Icon(calendarGroupIcon(meCalendarGroupOf(item.kind)), size: 20),
+        child: Icon(calendarGroupIcon(_groupOf(item.kind)), size: 20),
       ),
       title: Text(item.title.isEmpty ? kind : item.title, maxLines: 2, overflow: TextOverflow.ellipsis),
       subtitle: Text(

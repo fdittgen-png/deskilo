@@ -315,7 +315,7 @@ Vous appartenez à plusieurs espaces et voulez votre propre ordre. Les cœurs, l
 <!-- anchor: user.me.calendar -->
 ### Votre agenda
 
-**Public :** Tout le monde
+**Public:** Tout le monde
 
 Un seul agenda réunit les dates de toutes les entreprises auxquelles vous êtes lié : vos réservations et les cours que vous suivez ou donnez, les demandes en attente et les décisions prises, et les factures et relances qu'une entreprise vous a envoyées, même si vous n'en êtes pas membre. Votre installation le propose ou non.
 

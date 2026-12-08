@@ -163,7 +163,7 @@ revoke execute on function public.setup_level_catalogue() from public, anon, aut
 -- the template field of the new feature
 -- BEGIN TEMPLATE FIELD ROWS (dart run tool/build_template_field_registry_sql.dart)
 insert into public.template_field_entries (field_id, entry) values
-('workspace.feature_flags.meCalendar', '{"entity":"features","type":"boolean","portability":"literal","absent":"registry_default","process":"operations"}')
+('workspace.feature_flags.meCalendar', '{"entity":"features","type":"boolean","portability":"literal","absent":"registry_default","process":"coordination"}')
 on conflict (field_id) do update set entry = excluded.entry;
 -- END TEMPLATE FIELD ROWS
 

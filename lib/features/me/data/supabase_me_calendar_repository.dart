@@ -35,8 +35,8 @@ class SupabaseMeCalendarRepository implements MeCalendarRepository {
               businessId: i.string('business_id'),
               business: i.stringOr('business'),
               member: i.isTrue('member'),
-              at: i.dateTime('at').toLocal(),
-              until: i.dateTimeOrNull('until')?.toLocal(),
+              at: i.dateTime('at'),
+              until: i.dateTimeOrNull('until'),
               title: i.stringOr('title'),
               state: i.stringOr('state'),
               amountMinor: i.intOrNull('amount_minor'),
@@ -45,7 +45,7 @@ class SupabaseMeCalendarRepository implements MeCalendarRepository {
               key: i.string('key'),
             ),
       ],
-      next: next == null ? null : (at: next.dateTime('at').toLocal(), key: next.string('key')),
+      next: next == null ? null : (at: next.dateTime('at'), key: next.string('key')),
     );
   }
 }

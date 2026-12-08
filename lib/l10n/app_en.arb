@@ -32219,10 +32219,6 @@
       }
     }
   },
-  "meCalendarKindBooking": "Booking",
-  "@meCalendarKindBooking": {
-    "description": "#4735 an item's kind"
-  },
   "meCalendarKindClass": "Class",
   "@meCalendarKindClass": {
     "description": "#4735 an item's kind: a class the person attends"

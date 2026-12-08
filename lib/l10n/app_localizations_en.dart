@@ -24487,9 +24487,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get meCalendarKindBooking => 'Booking';
-
-  @override
   String get meCalendarKindClass => 'Class';
 
   @override

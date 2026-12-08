@@ -126,6 +126,7 @@ const List<RouteRule> routeRules = [
   RouteRule('/me/spaces/manage', RouteClass.nativeAccount),
   RouteRule('/me/discover', RouteClass.nativeAccount),
   RouteRule('/me/messages', RouteClass.nativeAccount),
+  RouteRule('/me/calendar', RouteClass.nativeAccount), // #4735
   RouteRule('/me/data', RouteClass.nativeAccount),
   RouteRule('/me/formats', RouteClass.nativeAccount),
   RouteRule('/me/account', RouteClass.nativeAccount),

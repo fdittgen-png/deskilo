@@ -13616,7 +13616,6 @@ const Set<String> uiLabelKeys = {
   'meCalendarAllBusinesses',
   'meCalendarBusinessFilter',
   'meCalendarEmpty',
-  'meCalendarKindBooking',
   'meCalendarKindClass',
   'meCalendarKindDecision',
   'meCalendarKindInvoice',

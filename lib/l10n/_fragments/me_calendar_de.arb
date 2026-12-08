@@ -23,10 +23,6 @@
   "@meCalendarEmpty": {
     "description": "#4735 a period with no item"
   },
-  "meCalendarKindBooking": "Buchung",
-  "@meCalendarKindBooking": {
-    "description": "#4735 an item's kind"
-  },
   "meCalendarKindClass": "Kurs",
   "@meCalendarKindClass": {
     "description": "#4735 an item's kind: a class the person attends"

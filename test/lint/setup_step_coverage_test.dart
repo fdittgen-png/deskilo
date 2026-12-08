@@ -34,6 +34,8 @@ const _switches = <WorkspaceFeature>{
   WorkspaceFeature.mainActivitiesOrder,
   // #4621 — the summary of several businesses: where a person opens, nothing to set up.
   WorkspaceFeature.businessesSummary,
+  // #4735 — the person's own calendar: on, it reads the dates the businesses already keep; nothing to set up.
+  WorkspaceFeature.meCalendar,
   // #3610 — search and keys: how the app is driven, nothing to set up.
   WorkspaceFeature.quickSearch,
   // #4004 — the organisation: an owner makes one from the head business

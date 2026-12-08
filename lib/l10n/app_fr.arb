@@ -14506,10 +14506,6 @@
       }
     }
   },
-  "meCalendarKindBooking": "Réservation",
-  "@meCalendarKindBooking": {
-    "description": "#4735 an item's kind"
-  },
   "meCalendarKindClass": "Cours",
   "@meCalendarKindClass": {
     "description": "#4735 an item's kind: a class the person attends"

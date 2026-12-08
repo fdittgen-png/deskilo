@@ -38890,12 +38890,6 @@ abstract class AppLocalizations {
   /// **'{number} · {amount}'**
   String meCalendarInvoiceLine(String number, String amount);
 
-  /// #4735 an item's kind
-  ///
-  /// In en, this message translates to:
-  /// **'Booking'**
-  String get meCalendarKindBooking;
-
   /// #4735 an item's kind: a class the person attends
   ///
   /// In en, this message translates to:

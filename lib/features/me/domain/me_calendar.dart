@@ -89,13 +89,13 @@ abstract interface class MeCalendarRepository {
 }
 
 /// The pages most a period is read in: a period beyond them is shown with what was read.
-const meCalendarMaxPages = 10;
+const _maxPages = 10;
 
-/// Every date of [from]..[to], page after page, at most [meCalendarMaxPages] pages.
+/// Every date of [from]..[to], page after page, at most ten pages.
 Future<List<MeCalendarItem>> readMeCalendar(MeCalendarRepository repository, DateTime from, DateTime to) async {
   final out = <MeCalendarItem>[];
   MeCalendarCursor? after;
-  for (var i = 0; i < meCalendarMaxPages; i++) {
+  for (var i = 0; i < _maxPages; i++) {
     final page = await repository.page(from, to, after: after);
     out.addAll(page.items);
     after = page.next;

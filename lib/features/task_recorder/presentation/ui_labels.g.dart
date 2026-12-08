@@ -1251,7 +1251,6 @@ Map<String, _Getter> _part2() => {
   'mcpStateRevoked': (l) => l.mcpStateRevoked,
   'mcpStatusLinkGoogle': (l) => l.mcpStatusLinkGoogle,
   'meBusinessSeesAsk': (l) => l.meBusinessSeesAsk,
-  'meCalendarKindBooking': (l) => l.meCalendarKindBooking,
   'meDemoSessionBadgeHint': (l) => l.meDemoSessionBadgeHint,
   'meHomeTitle': (l) => l.meHomeTitle,
   'meOverviewAttentionDocumentsUnavailable': (l) => l.meOverviewAttentionDocumentsUnavailable,
