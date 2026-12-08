@@ -8,6 +8,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/help/help_anchors.dart';
+import '../../../../core/help/help_dot.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
@@ -16,6 +18,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/page_measures.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/kit/page_back_button.dart';
 import '../../../../core/ui/kit/page_title.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../providers/bank_statement_providers.dart'
@@ -32,7 +35,13 @@ class UseCatalogueScreen extends ConsumerWidget {
       currentWorkspaceProvider.select((w) => w.value?.id),
     );
     return Scaffold(
-      appBar: AppBar(title: PageTitle(l10n.useCatalogueTitle)),
+      appBar: AppBar(
+        leading: PageBackButton.fallback(context),
+        title: PageTitle(l10n.useCatalogueTitle),
+        actions: [
+          HelpDot(l10n.useCatalogueTitle, anchor: HelpAnchor.moneyUseCatalogue),
+        ],
+      ),
       body: workspaceId == null
           ? const SizedBox.shrink()
           : SingleChildScrollView(
