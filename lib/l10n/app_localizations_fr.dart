@@ -27560,6 +27560,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get ordersTitle => 'Commandes clients';
 
   @override
+  String get ordersToDeliver => 'À livrer';
+
+  @override
   String get organisationAdd => 'Ajouter une de mes entreprises';
 
   @override

@@ -27246,6 +27246,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ordersTitle => 'Sales orders';
 
   @override
+  String get ordersToDeliver => 'To deliver';
+
+  @override
   String get organisationAdd => 'Add one of my businesses';
 
   @override

@@ -48,9 +48,17 @@ begin
      where i.id = p_source_id and i.workspace_id = p_workspace_id and i.issued_at is not null and i.voided_at is null
        for update;
     v_invoice := p_source_id;
+    perform 1 from public.customer_orders o
+     where o.workspace_id = p_workspace_id
+       and o.id in (select i.order_id from public.customer_order_invoicings i
+                     where i.workspace_id = p_workspace_id and i.invoice_id = p_source_id)
+       for update;
   elsif p_source_kind = 'quote' then
     perform 1 from public.customer_quotes q
-     where q.id = p_source_id and q.workspace_id = p_workspace_id and q.status = 'accepted' for update;
+     where q.id = p_source_id and q.workspace_id = p_workspace_id and q.status = 'accepted'
+       and not exists (select 1 from public.customer_orders o
+                        where o.origin_quote_id = q.id and o.status <> 'cancelled')
+       for update;
     if found then
       -- a quote's lines are stored flat (0828): read in the invoice's shape, the line id and quantity as its commercial
       -- part and the item as its stock part (a quote names no lot and no pieces)
@@ -63,6 +71,21 @@ begin
         join public.customer_quote_revisions rv on rv.id = d.revision_id
         cross join lateral jsonb_array_elements(rv.lines) e
        where d.quote_id = p_source_id;
+    end if;
+  elsif p_source_kind = 'order' then
+    -- #4623 SO4: a confirmed or invoiced order delivers the lines of its revision in force
+    perform 1 from public.customer_orders o
+     where o.id = p_source_id and o.workspace_id = p_workspace_id and o.status in ('confirmed', 'invoiced')
+       for update;
+    if found then
+      select jsonb_agg(jsonb_build_object(
+               'supply', e ->> 'supply',
+               'commercial', jsonb_build_object('line_id', e ->> 'line_id', 'quantity', e ->> 'quantity', 'unit', e -> 'unit'),
+               'stock', jsonb_strip_nulls(jsonb_build_object('item_id', e ->> 'item_id', 'variant_id', e ->> 'variant_id'))))
+        into v_src
+        from public.customer_order_revisions rv
+        cross join lateral jsonb_array_elements(rv.lines) e
+       where rv.order_id = p_source_id and rv.status = 'confirmed' and rv.superseded_at is null;
     end if;
   end if;
   if v_src is null or jsonb_typeof(p_lines) <> 'array' or jsonb_array_length(p_lines) = 0
@@ -93,9 +116,12 @@ begin
       - coalesce((select g.delivered from public.goods_delivered(p_workspace_id, p_source_kind, p_source_id) g
                    where g.line_id = v_line_id), 0);
     -- an invoice issued before deliveries were on took its goods out at issue: nothing is left on it
-    if v_invoice is not null and exists (
+    if exists (
          select 1 from public.stock_movements x
-          where x.workspace_id = p_workspace_id and x.invoice_id = v_invoice and x.invoice_line_id = v_line_id
+          where x.workspace_id = p_workspace_id and x.invoice_line_id = v_line_id
+            and x.invoice_id = coalesce(v_invoice, (select i.invoice_id from public.customer_order_invoicings i
+                                                     where p_source_kind = 'order' and i.workspace_id = p_workspace_id
+                                                       and i.order_id = p_source_id))
             and x.reason = 'sale'
             and not exists (select 1 from public.goods_delivery_movements gm where gm.movement_id = x.id)) then
       v_left := 0;

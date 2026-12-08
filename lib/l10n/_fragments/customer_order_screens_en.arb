@@ -178,5 +178,9 @@
   "orderInvoiceNeedsReview": "The invoice now differs from what the order froze. Check it again and confirm that you reviewed it.",
   "@orderInvoiceNeedsReview": {
     "description": "sales orders: a confirmed order invoiced (#4623 SO3)"
+  },
+  "ordersToDeliver": "To deliver",
+  "@ordersToDeliver": {
+    "description": "sales orders: the list filter of the orders with goods left to deliver (#4623 SO4)"
   }
 }

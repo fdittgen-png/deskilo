@@ -43366,6 +43366,12 @@ abstract class AppLocalizations {
   /// **'Sales orders'**
   String get ordersTitle;
 
+  /// sales orders: the list filter of the orders with goods left to deliver (#4623 SO4)
+  ///
+  /// In en, this message translates to:
+  /// **'To deliver'**
+  String get ordersToDeliver;
+
   /// #4006 — the organisation page: organisationAdd.
   ///
   /// In en, this message translates to:

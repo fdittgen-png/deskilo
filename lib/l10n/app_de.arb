@@ -15734,6 +15734,10 @@
   "ordersIntro": "Was Ihre Rechnungskunden bestellt haben, zwischen Angebot und Rechnung. Ein bestätigter Auftrag ändert sich nie; eine Änderung ist eine weitere Revision. Ein Auftrag ist keine Rechnung: Geschuldet ist erst, was Sie in Rechnung stellen.",
   "ordersNew": "Neuer Auftrag",
   "ordersTitle": "Kundenaufträge",
+  "ordersToDeliver": "Zu liefern",
+  "@ordersToDeliver": {
+    "description": "sales orders: the list filter of the orders with goods left to deliver (#4623 SO4)"
+  },
   "organisationAdd": "Eines meiner Unternehmen hinzufügen",
   "organisationAddNone": "Keines Ihrer Unternehmen kann beitreten: Jedes gehört bereits zu einer Organisation.",
   "organisationConfirmEnd": "{organisation} endet: {head} ist wieder ein eigenständiges Unternehmen.",
