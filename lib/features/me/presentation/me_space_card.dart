@@ -19,6 +19,7 @@ import '../../../core/time/clock.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/ui/adaptive/window_class.dart';
 import '../../../core/ui/app_snack.dart';
+import '../../../core/ui/open_modal.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../workspace/domain/member.dart';
 import '../../workspace/domain/workspace.dart';
@@ -251,7 +252,7 @@ Future<void> confirmLeaveSpace(
   // #3683 -- the container outlives this page: the lists are refreshed
   // whether or not the page is still there once the server has answered.
   final container = ProviderScope.containerOf(context);
-  final confirmed = await showDialog<bool>(
+  final confirmed = await showAppDialog<bool>(
     context: context,
     builder: (dialogContext) => AlertDialog(
       title: Text(l10n.meLeaveTitle(space.name)),

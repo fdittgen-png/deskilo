@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
+import '../../../core/ui/open_modal.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/discovery_view.dart';
 
@@ -27,7 +28,7 @@ class MapDisclosureDialog extends StatelessWidget {
     required MapServices services,
     required bool remembered,
   }) async =>
-      await showDialog<bool>(
+      await showAppDialog<bool>(
         context: context,
         builder: (_) =>
             MapDisclosureDialog(services: services, remembered: remembered),

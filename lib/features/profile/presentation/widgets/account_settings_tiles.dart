@@ -188,7 +188,7 @@ Widget _languageTile(BuildContext context, WidgetRef ref,
           : _endonyms[localeOverride.languageCode] ??
                 localeOverride.languageCode,
     ),
-    onTap: () => showDialog<void>(
+    onTap: () => showAppDialog<void>(
       context: context,
       builder: (_) => _LanguageDialog(defaultsOnly: defaultsOnly),
     ),
@@ -210,7 +210,7 @@ Widget _themeTile(BuildContext context, WidgetRef ref,
       ThemeMode.dark => l10n.themeDark,
       _ => l10n.themeSystem,
     }),
-    onTap: () => showDialog<void>(
+    onTap: () => showAppDialog<void>(
       context: context,
       builder: (_) => _ThemeDialog(defaultsOnly: defaultsOnly),
     ),
@@ -284,7 +284,7 @@ List<Widget> accountSettingsTiles(
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
         ),
-        onTap: () => showDialog<void>(
+        onTap: () => showAppDialog<void>(
           context: context,
           builder: (_) => const _AddressDialog(),
         ),
@@ -303,7 +303,7 @@ List<Widget> accountSettingsTiles(
               ? phoneDisplay(myProfile!.whatsappEntry)
               : (l10n.whatsappNotShared),
         ),
-        onTap: () => showDialog<void>(
+        onTap: () => showAppDialog<void>(
           context: context,
           builder: (_) => const WhatsappDialog(),
         ),
@@ -372,7 +372,7 @@ Widget? _navigationTile(BuildContext context, WidgetRef ref) {
       NavigationStyle.menu => menu,
       _ => '${l10n.navigationDefault} · $byDefault',
     }),
-    onTap: () => showDialog<void>(
+    onTap: () => showAppDialog<void>(
       context: context,
       builder: (_) => const _NavigationDialog(),
     ),

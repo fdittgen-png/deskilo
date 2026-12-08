@@ -26,6 +26,7 @@ import '../../../../core/ui/empty_state.dart';
 import '../../../../core/ui/inline_banner.dart';
 import '../../../../core/ui/kit/page_title.dart';
 import '../../../../core/ui/loading_view.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../../core/ui/print_or_retry.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../workspace/domain/workspace_feature.dart';
@@ -211,7 +212,7 @@ class _VatDeclarationsScreenState
   Future<void> _markFiled(VatDeclaration declaration) async {
     final l10n = context.l10n;
     // #2357 — filed with the authority's receipt reference, or not at all.
-    final receipt = await showDialog<String>(
+    final receipt = await showAppDialog<String>(
       context: context,
       builder: (dialogContext) => VatMarkFiledDialog(l10n: l10n),
     );

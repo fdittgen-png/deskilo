@@ -7,6 +7,7 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/ui/einvoice_scheme_field.dart';
 import '../../../core/ui/form_kit.dart';
+import '../../../core/ui/open_modal.dart';
 import '../application/set_member_einvoice_address.dart';
 import '../domain/member.dart';
 import '../providers/workspace_providers.dart';
@@ -22,7 +23,7 @@ class MemberEInvoiceAddressTile extends ConsumerWidget {
   Future<void> _edit(BuildContext context, WidgetRef ref) async {
     final l10n = context.l10n;
     // #4501 -- the dialog owns its fields, so they outlive its closing animation
-    final picked = await showDialog<({String id, String scheme, String county})>(
+    final picked = await showAppDialog<({String id, String scheme, String county})>(
       context: context,
       builder: (context) => _AddressDialog(member: member),
     );

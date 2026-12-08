@@ -27,6 +27,7 @@ import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/page_back_button.dart';
 import '../../../../core/ui/kit/page_title.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../domain/service_fulfilment.dart';
 import '../../providers/billing_customer_providers.dart';
 import '../../providers/service_fulfilment_providers.dart';
@@ -116,7 +117,7 @@ class _State extends ConsumerState<ServiceFulfilmentScreen> {
   }
 
   Future<void> _cancel(String workspaceId, ServiceFulfilment e) async {
-    final reason = await showDialog<String>(context: context, builder: (_) => const _ReasonDialog());
+    final reason = await showAppDialog<String>(context: context, builder: (_) => const _ReasonDialog());
     if (reason == null || !mounted) return;
     await _step(workspaceId, e, FulfilmentState.cancelled, reason: reason);
   }

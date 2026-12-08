@@ -20,6 +20,7 @@ import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/reminder_mail_commands.dart';
 import '../../application/reminder_queue.dart';
@@ -264,7 +265,7 @@ Future<bool> _confirmQueueMail(
   required int noAddress,
   required int toDecide,
 }) async =>
-    await showDialog<bool>(
+    await showAppDialog<bool>(
       context: context,
       builder: (dialog) {
         final l10n = dialog.l10n;

@@ -26,6 +26,7 @@ import '../../../../core/ui/form_error_summary.dart';
 import '../../../../core/ui/inline_banner.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/loading_view.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../../l10n/dictionary_labels.dart';
 import '../../application/process_activation.dart';
@@ -469,7 +470,7 @@ class _SetupLevelsScreenState extends ConsumerState<SetupLevelsScreen> {
   }
 
   Future<bool> _confirmOff(AppLocalizations l10n) async =>
-      await showDialog<bool>(
+      await showAppDialog<bool>(
         context: context,
         builder: (context) => AlertDialog(
           key: const ValueKey('setup-levels-confirm-off'),

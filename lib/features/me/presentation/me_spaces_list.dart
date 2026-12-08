@@ -15,6 +15,7 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/app_sheet.dart';
 import '../../../core/ui/async_read_body.dart';
+import '../../../core/ui/open_modal.dart';
 import '../../../core/ui/server_label.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../workspace/domain/member.dart';
@@ -81,7 +82,7 @@ class _MeSpacesListState extends ConsumerState<MeSpacesList> {
       };
 
   Future<String?> _askName(BuildContext context, {String initial = ''}) =>
-      showDialog<String>(
+      showAppDialog<String>(
         context: context,
         builder: (_) => GroupNameDialog(initial: initial),
       );

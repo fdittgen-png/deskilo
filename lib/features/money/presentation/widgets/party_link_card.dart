@@ -18,6 +18,7 @@ import '../../../../core/ui/adaptive/task_choice.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/party_link.dart';
 import '../../providers/billing_customer_providers.dart';
@@ -145,7 +146,7 @@ class _PartyLinkTaskState extends ConsumerState<_PartyLinkTask> {
 
   Future<void> _end(PartyLink link) async {
     final l10n = context.l10n;
-    final confirmed = await showDialog<bool>(
+    final confirmed = await showAppDialog<bool>(
       context: context,
       builder: (ask) => AlertDialog(
         key: const ValueKey('party-link-end-ask'),

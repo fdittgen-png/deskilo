@@ -11,6 +11,7 @@ import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/inline_banner.dart';
 import '../../../core/ui/kit/page_bar.dart';
+import '../../../core/ui/open_modal.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/providers/auth_providers.dart';
 import '../../workspace/providers/workspace_providers.dart';
@@ -102,7 +103,7 @@ class _AssistantSetupScreenState extends ConsumerState<AssistantSetupScreen> {
     final narrows = !policy.ownRecordsOnly;
     final unchanged =
         added.isEmpty && removed.isEmpty && !narrows && policy.enabled;
-    final apply = await showDialog<bool>(
+    final apply = await showAppDialog<bool>(
       context: context,
       builder: (context) => AssistantPreviewDialog(
         added: added,

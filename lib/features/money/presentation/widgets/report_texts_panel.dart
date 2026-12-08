@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 
 class ReportTextsPanel extends StatefulWidget {
@@ -71,7 +72,7 @@ class _ReportTextsPanelState extends State<ReportTextsPanel> {
     _keyController?.dispose();
     final controller = _keyController = TextEditingController();
     String? error;
-    final key = await showDialog<String>(
+    final key = await showAppDialog<String>(
       context: context,
       builder: (dialogContext) => StatefulBuilder(
         builder: (dialogContext, setDialogState) => AlertDialog(

@@ -15,6 +15,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/list_detail_route.dart';
 import '../../../../core/ui/kit/page_back_button.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../../core/ui/scoped_messenger.dart';
 import '../../application/receivables.dart';
 import '../../providers/money_providers.dart';
@@ -59,7 +60,7 @@ class CustomerActions {
   /// The payments [customerId] made that no invoice has taken, each with the
   /// open invoices of the business's currency it could settle; full screen,
   /// with its own messenger.
-  Future<void> paymentsToMatch(String customerId) => showDialog<void>(
+  Future<void> paymentsToMatch(String customerId) => showAppDialog<void>(
     context: context,
     builder: (_) => Dialog.fullscreen(
       child: ScopedMessenger(

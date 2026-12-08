@@ -13,6 +13,7 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/async_read_body.dart';
+import '../../../core/ui/open_modal.dart';
 import '../../auth/providers/auth_providers.dart';
 import '../providers/me_providers.dart';
 import '../providers/public_profile_providers.dart';
@@ -23,7 +24,7 @@ class PublicProfileTile extends ConsumerWidget {
   Future<void> _set(BuildContext context, WidgetRef ref, bool publish) async {
     final l10n = context.l10n;
     if (publish) {
-      final ok = await showDialog<bool>(
+      final ok = await showAppDialog<bool>(
         context: context,
         builder: (dialog) => AlertDialog(
           title: Text(

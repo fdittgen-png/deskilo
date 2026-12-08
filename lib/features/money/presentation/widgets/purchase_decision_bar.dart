@@ -9,6 +9,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../domain/purchase.dart';
 import '../../providers/purchase_approval_provider.dart';
 import '../../providers/purchase_providers.dart';
@@ -130,7 +131,7 @@ class PurchaseDecisionBar extends ConsumerWidget {
 
   Future<String?> _askReason(BuildContext context) {
     final controller = TextEditingController();
-    return showDialog<String>(
+    return showAppDialog<String>(
       context: context,
       builder: (dialog) => AlertDialog(
         title: Text(dialog.l10n.purchasesRejectTitle),

@@ -24,6 +24,7 @@ import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/kit/page_title.dart';
 import '../../../core/ui/kit/records_table.dart';
+import '../../../core/ui/open_modal.dart';
 import '../../money/presentation/widgets/session_holdings_button.dart';
 import '../../workspace/providers/workspace_providers.dart' show currentWorkspaceProvider, myMemberProvider;
 import '../application/session_booking_commands.dart';
@@ -267,7 +268,7 @@ class _SessionAct extends ConsumerWidget {
   Future<void> _cancel(BuildContext context, WidgetRef ref, MySessionBooking booking) async {
     final l10n = context.l10n;
     if (booking.lateAt(ref.read(clockProvider).now())) {
-      final go = await showDialog<bool>(
+      final go = await showAppDialog<bool>(
         context: context,
         builder: (context) => AlertDialog(
           title: Text(l10n.sessionBookingLateTitle),

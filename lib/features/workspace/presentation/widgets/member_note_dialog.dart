@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/ui/open_modal.dart';
 import 'member_note_actions.dart';
 import 'member_note_composer.dart';
 
@@ -18,7 +19,7 @@ Future<void> showMemberNoteDialog(
   required String recipientName,
 }) async {
   final l10n = context.l10n;
-  await showDialog<void>(
+  await showAppDialog<void>(
     context: context,
     builder: (dialogContext) => AlertDialog(
       title: Text(

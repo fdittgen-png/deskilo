@@ -6,8 +6,8 @@
 // page opened over another screen is a `PageSpec` (or `openLocation` for a
 // route the router already has), both in lib/core/navigation/page_spec.dart,
 // the one file that may push a page directly — for a widget pumped without
-// a router. Dialogs and sheets (`showDialog`, `showModalBottomSheet`) are
-// not pages and stay as they are.
+// a router. Dialogs and sheets are not pages: they open once through
+// lib/core/ui/open_modal.dart (#4722, modal_once_test.dart).
 import 'package:flutter_test/flutter_test.dart';
 
 import 'lint_sources.dart';

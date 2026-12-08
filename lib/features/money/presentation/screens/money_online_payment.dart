@@ -15,6 +15,7 @@ import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/form_sheet.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../profile/domain/personal_preferences.dart';
 import '../../../profile/providers/personal_preferences_providers.dart';
@@ -372,7 +373,7 @@ class MoneyOnlinePayment {
         if (entry.value.isNotEmpty)
           l10n.labelWithValue(entry.key, entry.value.join(', ')),
     ];
-    await showDialog<void>(
+    await showAppDialog<void>(
       context: _context,
       builder: (context) => PaymentDiagnosticsDialog(
         lines: lines,

@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/text/text_limits.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/open_modal.dart';
 
 /// Asks for the organisation's name.
 class OrganisationNameDialog extends StatefulWidget {
@@ -70,7 +71,7 @@ Future<bool> confirmOrganisationChange(
   required String action,
   bool destructive = true,
 }) async {
-  final agreed = await showDialog<bool>(
+  final agreed = await showAppDialog<bool>(
     context: context,
     builder: (dialog) {
       final scheme = Theme.of(dialog).colorScheme;

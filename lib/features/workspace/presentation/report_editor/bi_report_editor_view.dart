@@ -26,6 +26,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/window_class.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/kit/page_title.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../application/report_editor/bi_report_commands.dart';
 import '../../application/report_editor/bi_report_editor.dart';
 import '../../application/report_editor/bi_report_editor_state.dart';
@@ -449,7 +450,7 @@ enum _LeaveChoice { save, discard }
 /// dismissed) saves nothing and stays.
 Future<_LeaveChoice?> _showLeaveDialog(BuildContext context) {
   final l10n = context.l10n;
-  return showDialog<_LeaveChoice>(
+  return showAppDialog<_LeaveChoice>(
     context: context,
     builder: (context) => AlertDialog(
       key: const ValueKey('bi-editor-leave'),

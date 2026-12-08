@@ -23,6 +23,7 @@ import '../../../../core/trace/refusal_text.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/inline_banner.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/my_reservations.dart';
 import '../../domain/my_reservations_composition.dart';
@@ -80,7 +81,7 @@ class _MyReservationCardState extends ConsumerState<MyReservationCard> {
 
   Future<bool> _confirmCancel() async {
     final l10n = context.l10n;
-    final agreed = await showDialog<bool>(
+    final agreed = await showAppDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
         title: Text(l10n.myReservationsCancelTitle),

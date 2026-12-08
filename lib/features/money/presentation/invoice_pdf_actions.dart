@@ -18,6 +18,7 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/share/file_sharer.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/ui/app_snack.dart';
+import '../../../core/ui/open_modal.dart';
 import '../../../core/ui/print_or_retry.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../domain/invoice_pdf_template.dart';
@@ -61,7 +62,7 @@ Future<List<Invoice>?> askRegroupedAnnexes(
   final sources = _regroupedSourcesOf(ref, invoice);
   if (sources.isEmpty) return const [];
   final l10n = context.l10n;
-  final include = await showDialog<bool>(
+  final include = await showAppDialog<bool>(
     context: context,
     builder: (context) => AlertDialog(
       title: Text(

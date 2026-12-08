@@ -10,6 +10,7 @@ import '../../../core/trace/guarded.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/kit/page_bar.dart';
 import '../../../core/ui/loading_view.dart';
+import '../../../core/ui/open_modal.dart';
 import 'connection_dialog.dart';
 import 'connection_outcome_text.dart';
 
@@ -23,7 +24,7 @@ class ConnectionsScreen extends ConsumerWidget {
       appBar: pageBar(context, title: l.portalConnections),
       floatingActionButton: FloatingActionButton(
         key: const ValueKey('connections-portal-connect'),
-        onPressed: () => showDialog<bool>(
+        onPressed: () => showAppDialog<bool>(
           context: context,
           builder: (_) => const ConnectionDialog(),
         ),
@@ -96,7 +97,7 @@ class _ConnectionTile extends ConsumerWidget {
         : connectionRecovery(failure.reason);
 
     Future<void> reconnect() async {
-      final ok = await showDialog<bool>(
+      final ok = await showAppDialog<bool>(
         context: context,
         builder: (_) => ConnectionDialog(
           origin: source,

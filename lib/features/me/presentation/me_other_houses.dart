@@ -13,6 +13,7 @@ import '../../../core/i18n/country_names.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/app_snack.dart';
+import '../../../core/ui/open_modal.dart';
 import '../../workspace/domain/organisation.dart';
 import '../../workspace/presentation/widgets/organisation_sheet.dart';
 import '../../workspace/providers/organisation_providers.dart';
@@ -87,7 +88,7 @@ class MeOtherHouses extends ConsumerWidget {
     JoinableHouse house,
   ) async {
     final l10n = context.l10n;
-    final confirmed = await showDialog<bool>(
+    final confirmed = await showAppDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
         key: const ValueKey('house-join-sheet'),

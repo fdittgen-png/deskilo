@@ -4,11 +4,12 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/ui/open_modal.dart';
 
 /// Asks the operator to confirm that the customer is at least [minAge] for [name]; true only when confirmed.
 Future<bool> showTillAgeDialog(BuildContext context, {required String name, required int minAge}) async {
   final l10n = context.l10n;
-  final yes = await showDialog<bool>(
+  final yes = await showAppDialog<bool>(
     context: context,
     builder: (c) => AlertDialog(
       title: Text(name),

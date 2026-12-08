@@ -11,6 +11,7 @@ import '../../../core/trace/guarded.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/form_kit.dart';
+import '../../../core/ui/open_modal.dart';
 import '../../../l10n/app_localizations.dart';
 import '../application/jurisdiction/installed_vat_filings.dart';
 import '../application/save_vat_filing_file.dart';
@@ -130,7 +131,7 @@ Future<String?> _askTaxNumber(
   BuildContext context,
   AppLocalizations l10n,
   String initial,
-) => showDialog<String>(
+) => showAppDialog<String>(
   context: context,
   builder: (context) => _TaxNumberDialog(l10n: l10n, initial: initial),
 );

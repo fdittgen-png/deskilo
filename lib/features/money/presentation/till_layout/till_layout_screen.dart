@@ -21,6 +21,7 @@ import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/kit/page_back_button.dart';
 import '../../../../core/ui/kit/page_title.dart';
 import '../../../../core/ui/loading_view.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../domain/service_item.dart';
 import '../../domain/till_board_bounds.dart';
 import '../../domain/till_drawer.dart';
@@ -139,7 +140,7 @@ class _TillLayoutScreenState extends ConsumerState<TillLayoutScreen> {
   /// Back to the generated keys, once confirmed: the draft and the published layout are removed.
   Future<void> _reset() async {
     final l10n = context.l10n;
-    final sure = await showDialog<bool>(
+    final sure = await showAppDialog<bool>(
       context: context,
       builder: (d) => AlertDialog(
         title: Text(l10n.tillLayoutReset),
@@ -168,7 +169,7 @@ class _TillLayoutScreenState extends ConsumerState<TillLayoutScreen> {
     final l10n = context.l10n;
     // #4543 -- a layout with nothing to sell is published only once the person knows the till keeps its generated keys
     if (!(_edit.layout?.sells ?? true)) {
-      final sure = await showDialog<bool>(
+      final sure = await showAppDialog<bool>(
         context: context,
         builder: (d) => AlertDialog(
           title: Text(l10n.tillLayoutPublish),

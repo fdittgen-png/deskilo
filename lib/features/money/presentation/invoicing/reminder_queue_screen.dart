@@ -25,6 +25,7 @@ import '../../../../core/ui/kit/kit_card.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/result_page.dart';
 import '../../../../core/ui/kit/two_line_row.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/reminder_queue.dart';
 import '../../domain/invoice_report.dart';
@@ -289,7 +290,7 @@ class _ReminderQueueScreenState extends ConsumerState<ReminderQueueScreen> {
         ? const <String, Uint8List>{}
         : await resolveReportImages(ref, letter.report);
     if (!mounted) return;
-    final share = await showDialog<bool>(
+    final share = await showAppDialog<bool>(
       context: context,
       builder: (_) => Dialog.fullscreen(
         child: ReminderLetterPreviewPage(

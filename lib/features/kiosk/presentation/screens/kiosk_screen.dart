@@ -22,6 +22,7 @@ import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/empty_state.dart';
 import '../../../../core/ui/inline_banner.dart';
 import '../../../../core/ui/loading_view.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../events/providers/event_providers.dart';
 import '../../../plan/domain/floor_plan.dart';
 import '../../../plan/domain/level.dart';
@@ -162,7 +163,7 @@ class _KioskScreenState extends ConsumerState<KioskScreen> {
     final showPhoto = ref
         .read(enabledFeaturesSyncProvider)
         .contains(WorkspaceFeature.kioskMemberPhotos);
-    unawaited(showDialog<void>(
+    unawaited(showAppDialog<void>(
       context: context,
       builder: (_) => KioskSuccessCard(
         actionLabel: actionLabel,

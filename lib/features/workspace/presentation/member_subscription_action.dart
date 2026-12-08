@@ -8,6 +8,7 @@ import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
+import '../../../core/ui/open_modal.dart';
 import '../../money/providers/money_providers.dart';
 import '../application/set_member_subscription.dart';
 import '../domain/member.dart';
@@ -28,7 +29,7 @@ Future<void> pickMemberSubscription(
   if (!context.mounted) return;
 
   final custom = TextEditingController();
-  final pct = await showDialog<int>(
+  final pct = await showAppDialog<int>(
     context: context,
     builder: (context) => AlertDialog(scrollable: true,
       title: Text(l10n.memberSubscriptionLabel),

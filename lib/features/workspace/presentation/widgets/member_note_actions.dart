@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../domain/member_note.dart';
 import '../../providers/workspace_providers.dart';
 
@@ -87,7 +88,7 @@ Future<void> deleteMemberNoteGuarded(
 /// Deleting is destructive: every path asks first.
 Future<bool> _confirmMemberNoteDelete(BuildContext context) async {
   final l10n = context.l10n;
-  final confirmed = await showDialog<bool>(
+  final confirmed = await showAppDialog<bool>(
     context: context,
     builder: (dialogContext) => AlertDialog(
       title: Text(l10n.memberNoteDelete),

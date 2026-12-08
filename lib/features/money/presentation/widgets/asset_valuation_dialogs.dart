@@ -15,6 +15,7 @@ import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/asset_valuation.dart';
 import '../../providers/asset_valuation_providers.dart';
@@ -43,7 +44,7 @@ String _issueText(AppLocalizations l10n, ValuationIssue i) =>
 Future<bool?> showValuationImportDialog(
   BuildContext context,
   String workspaceId,
-) => showDialog<bool>(
+) => showAppDialog<bool>(
   context: context,
   builder: (_) => _ImportDialog(workspaceId: workspaceId),
 );
@@ -281,7 +282,7 @@ Future<bool?> showValuationConfirmDialog(
   String workspaceId,
   ValuationBatch batch,
   List<ValuationBatch> candidates,
-) => showDialog<bool>(
+) => showAppDialog<bool>(
   context: context,
   builder: (_) => _ConfirmDialog(
     workspaceId: workspaceId,

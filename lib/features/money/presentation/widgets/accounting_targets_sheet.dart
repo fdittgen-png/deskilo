@@ -20,6 +20,7 @@ import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/form_sheet.dart';
 import '../../../../core/ui/loading_view.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/accounting_connection.dart';
 import '../../domain/accounting_format.dart';
@@ -258,7 +259,7 @@ class _ConnectionCard extends ConsumerWidget {
     final c = connection;
     if (c == null) return;
     final l10n = context.l10n;
-    final sure = await showDialog<bool>(
+    final sure = await showAppDialog<bool>(
       context: context,
       builder: (dialog) => AlertDialog(
         title: Text(l10n.acctConnRevoke),

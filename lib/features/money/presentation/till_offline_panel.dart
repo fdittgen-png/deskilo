@@ -9,6 +9,7 @@ import '../../../core/help/help_anchors.dart';
 import '../../../core/help/help_dot.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
+import '../../../core/ui/open_modal.dart';
 import 'till_offline_mode.dart';
 
 class TillOfflinePanel extends StatelessWidget {
@@ -77,7 +78,7 @@ class _Strip extends StatelessWidget {
 /// The discard of unreadable offline data is asked twice: sales not sent yet are lost for good.
 Future<bool> confirmDiscardOffline(BuildContext context) async {
   final l10n = context.l10n;
-  final go = await showDialog<bool>(
+  final go = await showAppDialog<bool>(
     context: context,
     builder: (c) => AlertDialog(
       scrollable: true,
