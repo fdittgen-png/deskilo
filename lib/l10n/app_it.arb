@@ -8935,7 +8935,7 @@
   "@featureUsageReportDesc": {
     "description": "#873 consumption report: featureUsageReportDesc"
   },
-  "featureUseCatalogueDesc": "Veda in una sola pagina tutti gli abbonamenti, i carnet e gli usi singoli che l'azienda vende, quelli del coworking come quelli dello studio: che cos'è un uso, quanti usi, quanto restano validi e il prezzo. Ogni voce apre la pagina che la modifica, e la scheda di un membro mostra ciò che possiede.",
+  "featureUseCatalogueDesc": "Veda in una sola pagina tutti gli abbonamenti, i carnet e gli usi singoli che l'azienda vende, quelli del coworking come quelli dello studio: che cos'è un uso, quanti usi, quanto restano validi e il prezzo. Ogni voce apre la pagina che la modifica, e la scheda di un membro mostra ciò che possiede. Attivato, una prenotazione oltre la quota del mese usa i carnet del membro, prima quelli che scadono prima, e un annullamento restituisce gli usi.",
   "featureUseCatalogueTitle": "Catalogo di abbonamenti e carnet",
   "featureValidationChainDesc": "Una regola di convalida può chiedere le sue convalide una dopo l'altra, ogni passo richiesto quando il precedente è passato, e può consentire alla proprietà — mai a un admin — di convalidare il proprio atto. Disattivato: tutto è chiesto in una volta e nessuno convalida il proprio evento.",
   "featureValidationChainTitle": "Convalide concatenate",

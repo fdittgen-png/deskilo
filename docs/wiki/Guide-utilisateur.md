@@ -3041,6 +3041,7 @@ Tout ce qu'un client achète pour utiliser l'entreprise figure sur une seule pag
 
 - Un abonnement à une part est tarifé selon la tranche où tombe sa part : changer une tranche change son prix ici.
 - Un forfait de jours est valable jusqu'à la fin du mois de son achat ; un carnet pendant ses mois, ou sans limite.
+- Catalogue activé, une réservation de place au-delà de la part du mois utilise les carnets du membre comptés en demi-journées, ceux qui expirent le plus tôt d'abord ; annuler ou déplacer la réservation rend les demi-journées.
 - La page sert à lire et à retrouver : une entrée se modifie toujours sur la page qui la tient.
 
 <!-- anchor: user.money.expense.categories -->

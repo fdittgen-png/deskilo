@@ -8935,7 +8935,7 @@
   "@featureUsageReportDesc": {
     "description": "#873 consumption report: featureUsageReportDesc"
   },
-  "featureUseCatalogueDesc": "Vea en una sola página todos los abonos, bonos y usos únicos que vende la empresa, los del coworking y los del estudio: qué es un uso, cuántos usos, cuánto tiempo son válidos y el precio. Cada entrada abre la página que la edita, y la ficha de un miembro muestra lo que tiene.",
+  "featureUseCatalogueDesc": "Vea en una sola página todos los abonos, bonos y usos únicos que vende la empresa, los del coworking y los del estudio: qué es un uso, cuántos usos, cuánto tiempo son válidos y el precio. Cada entrada abre la página que la edita, y la ficha de un miembro muestra lo que tiene. Activado, una reserva más allá de la parte del mes usa los bonos del miembro, primero los que caducan antes, y una anulación devuelve los usos.",
   "featureUseCatalogueTitle": "Catálogo de abonos y bonos",
   "featureValidationChainDesc": "Una regla de validación puede pedir sus validaciones una tras otra, cada paso solicitado cuando el anterior ha pasado, y puede permitir que la propiedad —nunca un admin— valide su propio acto. Desactivado: todo se pide a la vez y nadie valida su propio evento.",
   "featureValidationChainTitle": "Validaciones encadenadas",

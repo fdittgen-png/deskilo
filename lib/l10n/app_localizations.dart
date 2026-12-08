@@ -24067,7 +24067,7 @@ abstract class AppLocalizations {
   /// #4718: what the passes and memberships catalogue feature does, on the features page.
   ///
   /// In en, this message translates to:
-  /// **'See every membership, pass and single use the business sells on one page, the coworking\'s and the studio\'s alike: what one use is, how many uses, how long they stay valid and the price. Each entry opens the page that edits it, and a member\'s page shows what they hold.'**
+  /// **'See every membership, pass and single use the business sells on one page, the coworking\'s and the studio\'s alike: what one use is, how many uses, how long they stay valid and the price. Each entry opens the page that edits it, and a member\'s page shows what they hold. With it on, a place booking beyond the month\'s share uses the member\'s passes, those expiring soonest first, and a cancellation gives the uses back.'**
   String get featureUseCatalogueDesc;
 
   /// #4718: the name of the feature that shows the one catalogue of passes and memberships.
