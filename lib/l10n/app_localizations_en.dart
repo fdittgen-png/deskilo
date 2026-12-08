@@ -33649,6 +33649,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportDocJournals => 'Journals';
 
   @override
+  String get reportDocOrder => 'Order confirmation';
+
+  @override
+  String reportDocOrderTitle(String reference) {
+    return 'Order confirmation $reference';
+  }
+
+  @override
   String get reportDocPayments => 'Payments report';
 
   @override

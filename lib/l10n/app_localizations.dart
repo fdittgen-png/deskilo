@@ -53554,6 +53554,18 @@ abstract class AppLocalizations {
   /// **'Journals'**
   String get reportDocJournals;
 
+  /// #4623 the order confirmation as a printed document: its kind in the report designer and the word on the paper
+  ///
+  /// In en, this message translates to:
+  /// **'Order confirmation'**
+  String get reportDocOrder;
+
+  /// #4623 title of a printed order confirmation, with the order reference as numbered
+  ///
+  /// In en, this message translates to:
+  /// **'Order confirmation {reference}'**
+  String reportDocOrderTitle(String reference);
+
   /// Report suite: agreement/payments/workspace docs (#494)
   ///
   /// In en, this message translates to:

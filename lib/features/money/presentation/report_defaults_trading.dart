@@ -66,6 +66,34 @@ ReportBands _quoteBands(AppLocalizations l10n) {
   );
 }
 
+/// #4623 — an order confirmation's bands: the letterhead, the customer, the order's reference and dates, the quote it
+/// came from, its lines and totals, the payment clauses of the terms it names.
+ReportBands _orderBands(AppLocalizations l10n) {
+  final title = l10n.reportDocOrder;
+  return ReportBands(
+    header:
+        '# {{ workspace }}\n> {{ workspace_address }}\n---\n'
+        '{{ client_name }}\n> {{ client_address }}\n---\n'
+        "# $title {{ number }}\n> ${l10n.orderOrderedOnLine('{{ ordered }}')}"
+        "{% if wanted != \"\" %} · ${l10n.orderWantedBy('{{ wanted }}')}{% endif %}"
+        "{% if origin_quote != \"\" %}\n> ${l10n.orderFromQuote('{{ origin_quote }}')}{% endif %}",
+    continuation: '{{ workspace }} — $title {{ number }}\n---',
+    body:
+        '{% for line in lines %}{{ line.label }} · {{ line.qty }} × '
+        '{{ line.unit_price }} | {{ line.amount }}\n{% endfor %}'
+        '---\n${l10n.vatPdfNet} | {{ net_total }}\n'
+        '{% if has_vat %}{% for v in vat %}${l10n.vatPdfVat} {{ v.rate }} | '
+        '{{ v.amount }}\n{% endfor %}{% endif %}'
+        '**${l10n.reportColTotal}** | **{{ total }}**\n'
+        '{% if note != "" %}\n{{ note }}\n{% endif %}'
+        '{% if payment_terms != "" %}\n> {{ payment_terms }}\n{% endif %}'
+        '{% if escompte != "" %}> {{ escompte }}\n{% endif %}'
+        '{% if late_penalty != "" %}> {{ late_penalty }}\n{% endif %}'
+        '{% if recovery_indemnity != "" %}> {{ recovery_indemnity }}\n{% endif %}',
+    footer: '> {{ workspace }} · {{ issued_by }}',
+  );
+}
+
 /// #4561 — a delivery note's bands: the letterhead, the customer, the date and the document the goods were sold on,
 /// each line with what this delivery took and what is left of it. No price: the note goes with the goods.
 ReportBands _deliveryNoteBands(AppLocalizations l10n) {
@@ -87,6 +115,7 @@ ReportBands _deliveryNoteBands(AppLocalizations l10n) {
 ReportBands tradingDocumentBands(String docId, AppLocalizations l10n) =>
     switch (ReportDocument.fromId(docId)) {
       ReportDocument.quote => _quoteBands(l10n),
+      ReportDocument.order => _orderBands(l10n), // #4623
       ReportDocument.deliveryNote => _deliveryNoteBands(l10n),
       ReportDocument.stockExpiry => stockExpiryBands(l10n),
       ReportDocument.tillReceipt || ReportDocument.tillDayReport => tillReportBands(), // #4481
