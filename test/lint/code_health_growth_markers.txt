@@ -38,3 +38,4 @@ lib/features/money/domain/customer_quote.dart :: #4712: the revision's and the i
 lib/core/demo/data/fake_customer_quotes.dart :: #4712: the revision's payment terms in the Demo's quotes (+6), as the budget's reason says
 lib/features/workspace/domain/workspace_feature.dart :: #4623: salesOrders (+1), as the budget's reason says
 lib/core/demo/data/money/demo_standalone_invoice_commands.dart :: #4715: the named terms frozen before the number, only when named (+2), as the budget's reason says
+lib/features/workspace/domain/workspace_feature.dart :: #4718: the useCatalogue flag (+1), as the budget's reason says

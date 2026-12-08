@@ -78,4 +78,14 @@ const Map<WorkspaceFeature, FeatureManifestEntry> organisationFeatureManifest =
         defaultOn: false,
         since: 1115,
       ),
+      // #4718 — one catalogue of what a customer buys to use the business: the memberships, passes and single uses of
+      // the coworking and the studio on one Master data page. Under the money tab. Asked for.
+      WorkspaceFeature.useCatalogue: FeatureManifestEntry(
+        feature: WorkspaceFeature.useCatalogue,
+        surface: FeatureSurface.money,
+        tier: FeatureTier.platform,
+        requires: WorkspaceFeature.moneyTab,
+        defaultOn: false,
+        since: 1118,
+      ),
 };
