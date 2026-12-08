@@ -37,6 +37,9 @@ List<Widget> _memberMoneyTiles(
       memberId: m.id,
       canSell: p.contains(WorkspacePermission.issueInvoices),
     ), // #1279
+  // #4718 -- what the member holds of the business's catalogue
+  if (f.contains(WorkspaceFeature.useCatalogue) && !m.isKiosk)
+    HeldUsesTile(workspaceId: m.workspaceId, memberId: m.id),
   if (f.contains(WorkspaceFeature.viesVerification) &&
       !m.isKiosk &&
       p.contains(WorkspacePermission.issueInvoices))

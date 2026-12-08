@@ -19620,6 +19620,14 @@
   "@featureUsageReportDesc": {
     "description": "#873 consumption report: featureUsageReportDesc"
   },
+  "featureUseCatalogueDesc": "See every membership, pass and single use the business sells on one page, the coworking's and the studio's alike: what one use is, how many uses, how long they stay valid and the price. Each entry opens the page that edits it, and a member's page shows what they hold.",
+  "@featureUseCatalogueDesc": {
+    "description": "#4718: what the passes and memberships catalogue feature does, on the features page."
+  },
+  "featureUseCatalogueTitle": "Passes and memberships catalogue",
+  "@featureUseCatalogueTitle": {
+    "description": "#4718: the name of the feature that shows the one catalogue of passes and memberships."
+  },
   "featureValidationChainDesc": "A validation rule can ask for its validations one after another, each step requested once the previous passed, and can let the owner — never an admin — validate their own act. Off: every validation is asked at once and nobody validates their own event.",
   "@featureValidationChainDesc": {
     "description": "#840 - feature description"
@@ -22015,6 +22023,22 @@
         "type": "int"
       }
     }
+  },
+  "heldUsesLeft": "{units} left",
+  "@heldUsesLeft": {
+    "description": "#4718: uses left, e.g. \"6 half days left\"."
+  },
+  "heldUsesMembership": "Membership {name}",
+  "@heldUsesMembership": {
+    "description": "#4718: a membership the member holds, by its name."
+  },
+  "heldUsesNone": "Nothing held",
+  "@heldUsesNone": {
+    "description": "#4718: on a member's page: they hold nothing."
+  },
+  "heldUsesTitle": "What they hold",
+  "@heldUsesTitle": {
+    "description": "#4718: on a member's page: the heading of what they hold of the catalogue."
   },
   "helpContents": "Contents",
   "@helpContents": {
@@ -38833,6 +38857,78 @@
   "priceGrossHint": "Gross price — what the member pays; VAT is part of it.",
   "@priceGrossHint": {
     "description": "Helper under price inputs clarifying gross-inclusive pricing (#537)"
+  },
+  "priceUnitDays": "{count, plural, one{{count} day} other{{count} days}}",
+  "@priceUnitDays": {
+    "description": "#4718: a number of uses counted in days.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "priceUnitFlat": "{count, plural, one{{count} whole} other{{count} whole}}",
+  "@priceUnitFlat": {
+    "description": "#4718: a number of uses counted in flats.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "priceUnitHalfDays": "{count, plural, one{{count} half day} other{{count} half days}}",
+  "@priceUnitHalfDays": {
+    "description": "#4718: a number of uses counted in half days.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "priceUnitHours": "{count, plural, one{{count} hour} other{{count} hours}}",
+  "@priceUnitHours": {
+    "description": "#4718: a number of uses counted in hours.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "priceUnitMonths": "{count, plural, one{{count} month} other{{count} months}}",
+  "@priceUnitMonths": {
+    "description": "#4718: a number of uses counted in months.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "priceUnitSessions": "{count, plural, one{{count} session} other{{count} sessions}}",
+  "@priceUnitSessions": {
+    "description": "#4718: a number of uses counted in sessions.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "priceUnitWeeks": "{count, plural, one{{count} week} other{{count} weeks}}",
+  "@priceUnitWeeks": {
+    "description": "#4718: a number of uses counted in weeks.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "priceUnitYears": "{count, plural, one{{count} year} other{{count} years}}",
+  "@priceUnitYears": {
+    "description": "#4718: a number of uses counted in years.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "priceVatIncluded": "incl. VAT {rate}",
   "@priceVatIncluded": {
@@ -63164,6 +63260,98 @@
     "placeholders": {
       "before": {
         "type": "String"
+      }
+    }
+  },
+  "useCatalogueByBand": "{price}, by its fee band",
+  "@useCatalogueByBand": {
+    "description": "#4718: a membership priced by the fee band its share falls in."
+  },
+  "useCatalogueEmpty": "Nothing is sold yet.",
+  "@useCatalogueEmpty": {
+    "description": "#4718: the catalogue page when the business sells nothing yet."
+  },
+  "useCatalogueLine": "{terms} · {price}",
+  "@useCatalogueLine": {
+    "description": "#4718: one entry's line: its terms, then its price."
+  },
+  "useCatalogueMemberships": "Memberships",
+  "@useCatalogueMemberships": {
+    "description": "#4718: section heading: memberships (recurring, with a period and an allowance)."
+  },
+  "useCatalogueNoEnd": "without end",
+  "@useCatalogueNoEnd": {
+    "description": "#4718: a pass that never expires."
+  },
+  "useCatalogueOpen": "Edit where it is kept",
+  "@useCatalogueOpen": {
+    "description": "#4718: tooltip: open the page where this entry is edited."
+  },
+  "useCataloguePasses": "Passes",
+  "@useCataloguePasses": {
+    "description": "#4718: section heading: passes of a number of uses."
+  },
+  "useCatalogueQuota": "{quota, plural, one{{quota} per {period, select, week{week} month{month} other{period}}} other{{quota} per {period, select, week{week} month{month} other{period}}}}",
+  "@useCatalogueQuota": {
+    "description": "#4718: a studio membership allows this many uses per week or month.",
+    "placeholders": {
+      "quota": {
+        "type": "int"
+      },
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "useCatalogueRetired": "No longer offered",
+  "@useCatalogueRetired": {
+    "description": "#4718: section heading: entries no longer offered."
+  },
+  "useCatalogueShare": "{share} of the month's open half days",
+  "@useCatalogueShare": {
+    "description": "#4718: a coworking membership allows this share (a formatted percent) of the month's open half days.",
+    "placeholders": {
+      "share": {
+        "type": "String",
+        "example": "50 %"
+      }
+    }
+  },
+  "useCatalogueSingles": "Single uses",
+  "@useCatalogueSingles": {
+    "description": "#4718: section heading: single uses."
+  },
+  "useCatalogueSubtitle": "Everything a customer buys to use the business. Each entry opens the page where it is edited.",
+  "@useCatalogueSubtitle": {
+    "description": "#4718: the sentence under the catalogue page title."
+  },
+  "useCatalogueTitle": "Passes and memberships catalogue",
+  "@useCatalogueTitle": {
+    "description": "#4718: title of the Master data page listing every membership, pass and single use."
+  },
+  "useCatalogueUnlimited": "Unlimited",
+  "@useCatalogueUnlimited": {
+    "description": "#4718: a membership without a limit of uses."
+  },
+  "useCatalogueValidDays": "valid {count, plural, one{{count} day} other{{count} days}}",
+  "@useCatalogueValidDays": {
+    "description": "#4718: how long a pass stays valid, in days.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "useCatalogueValidMonth": "valid to the end of the month",
+  "@useCatalogueValidMonth": {
+    "description": "#4718: a day package is valid to the end of the month it was bought."
+  },
+  "useCatalogueValidMonths": "valid {count, plural, one{{count} month} other{{count} months}}",
+  "@useCatalogueValidMonths": {
+    "description": "#4718: how long a pass stays valid, in months.",
+    "placeholders": {
+      "count": {
+        "type": "int"
       }
     }
   },

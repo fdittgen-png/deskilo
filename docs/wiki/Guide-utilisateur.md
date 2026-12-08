@@ -3023,6 +3023,26 @@ Un compte bancaire est un seul enregistrement de l'entreprise : le compte dans l
 - Un nom, un IBAN ou un identifiant n'appartient qu'à un seul compte.
 - Un compte qui ne sert plus est archivé : ses relevés le gardent.
 
+<!-- anchor: user.money.use.catalogue -->
+### Catalogue des abonnements et carnets
+
+**Public:** Administrateur·rice · Propriétaire
+
+Tout ce qu'un client achète pour utiliser l'entreprise figure sur une seule page : les abonnements, les carnets d'un nombre d'usages et les usages uniques, ceux du coworking comme ceux du studio. Chaque entrée indique ce qu'est un usage (une demi-journée, une séance, un jour ou une heure), combien d'usages elle contient ou quelle part du mois un abonnement permet, combien de temps les usages restent valables, et le prix.
+
+**Étapes**
+
+1. Activez **Catalogue des abonnements et carnets** dans **Paramètres**, puis **Fonctionnalités**.
+2. Ouvrez **Paramètres**, puis **Données de base**, puis **Catalogue des abonnements et carnets**. **Abonnements**, **Carnets** et **Usages uniques** listent ce qui est proposé ; **Plus proposés** liste le reste.
+3. Touchez une entrée pour ouvrir la page où elle se modifie : les parts et tranches tarifaires, les carnets et les forfaits de jours sur la page de facturation, les pass invités, ou les carnets et abonnements du studio.
+4. Sur la fiche d'un membre, **Ce qu'il détient** montre son abonnement en cours et les usages qu'il lui reste dans chaque unité.
+
+**Bon à savoir**
+
+- Un abonnement à une part est tarifé selon la tranche où tombe sa part : changer une tranche change son prix ici.
+- Un forfait de jours est valable jusqu'à la fin du mois de son achat ; un carnet pendant ses mois, ou sans limite.
+- La page sert à lire et à retrouver : une entrée se modifie toujours sur la page qui la tient.
+
 <!-- anchor: user.money.expense.categories -->
 ### Catégories de dépenses
 

@@ -24,6 +24,7 @@ import '../../time/workspace_calendar.dart' show workspaceLocationOf;
 import '../demo_table.dart';
 import '../seed/demo_session_seed.dart';
 import 'demo_money.dart';
+import 'money/demo_use_catalogue.dart' show demoUseCatalogueOverride;
 
 /// The overrides of the sessions in the business whose money is [money] and whose time zone is named by [zone].
 List<Override> demoSessionOverrides(
@@ -87,6 +88,12 @@ List<Override> demoSessionOverrides(
       _ => throw StateError('the Demo keeps its timetable in memory'),
     },
   ),
+  // #4718 -- the business's one catalogue: its coworking passes and shares beside the studio's products
+  demoUseCatalogueOverride(money, (ref, ws) async => [
+    for (final p in await ref.read(sessionProductRepositoryProvider).products(ws))
+      (id: p.id, kind: p.kind.wire, name: p.name, priceMinor: p.priceMinor, currency: p.currency, active: p.active,
+       sessions: p.sessions, validityDays: p.validityDays, quota: p.quota, quotaPeriod: p.quotaPeriod?.name),
+  ]),
   // #3633 -- what each person holds in the reference business
   sessionHoldingsPortProvider.overrideWith((ref) {
     final now = money(ref).clock();

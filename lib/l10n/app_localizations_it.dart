@@ -15041,6 +15041,13 @@ class AppLocalizationsIt extends AppLocalizations {
       'A fine mese il membro riceve ciò che la sua partecipazione ha pagato, ciò che ha realmente consumato e ciò che resta o eccede — dai record di utilizzo, come lettera.';
 
   @override
+  String get featureUseCatalogueDesc =>
+      'Veda in una sola pagina tutti gli abbonamenti, i carnet e gli usi singoli che l\'azienda vende, quelli del coworking come quelli dello studio: che cos\'è un uso, quanti usi, quanto restano validi e il prezzo. Ogni voce apre la pagina che la modifica, e la scheda di un membro mostra ciò che possiede.';
+
+  @override
+  String get featureUseCatalogueTitle => 'Catalogo di abbonamenti e carnet';
+
+  @override
   String get featureValidationChainDesc =>
       'Una regola di convalida può chiedere le sue convalide una dopo l\'altra, ogni passo richiesto quando il precedente è passato, e può consentire alla proprietà — mai a un admin — di convalidare il proprio atto. Disattivato: tutto è chiesto in una volta e nessuno convalida il proprio evento.';
 
@@ -16820,6 +16827,22 @@ class AppLocalizationsIt extends AppLocalizations {
     );
     return '$_temp0 $_temp1 in tutto';
   }
+
+  @override
+  String heldUsesLeft(Object units) {
+    return '$units rimasti';
+  }
+
+  @override
+  String heldUsesMembership(Object name) {
+    return 'Abbonamento $name';
+  }
+
+  @override
+  String get heldUsesNone => 'Non possiede nulla';
+
+  @override
+  String get heldUsesTitle => 'Ciò che possiede';
 
   @override
   String get helpContents => 'Indice';
@@ -29791,6 +29814,94 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get priceGrossHint =>
       'Prezzo lordo — ciò che paga il membro; l’IVA è compresa.';
+
+  @override
+  String priceUnitDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count giorni',
+      one: '$count giorno',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String priceUnitFlat(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count forfait',
+      one: '$count forfait',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String priceUnitHalfDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count mezze giornate',
+      one: '$count mezza giornata',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String priceUnitHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ore',
+      one: '$count ora',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String priceUnitMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count mesi',
+      one: '$count mese',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String priceUnitSessions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sessioni',
+      one: '$count sessione',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String priceUnitWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count settimane',
+      one: '$count settimana',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String priceUnitYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count anni',
+      one: '$count anno',
+    );
+    return '$_temp0';
+  }
 
   @override
   String priceVatIncluded(String rate) {
@@ -49081,6 +49192,98 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String usageWas(String before) {
     return 'era $before';
+  }
+
+  @override
+  String useCatalogueByBand(Object price) {
+    return '$price, secondo la sua fascia tariffaria';
+  }
+
+  @override
+  String get useCatalogueEmpty => 'Non si vende ancora nulla.';
+
+  @override
+  String useCatalogueLine(Object price, Object terms) {
+    return '$terms · $price';
+  }
+
+  @override
+  String get useCatalogueMemberships => 'Abbonamenti';
+
+  @override
+  String get useCatalogueNoEnd => 'senza scadenza';
+
+  @override
+  String get useCatalogueOpen => 'Modificare dove è tenuta';
+
+  @override
+  String get useCataloguePasses => 'Carnet';
+
+  @override
+  String useCatalogueQuota(int quota, String period) {
+    String _temp0 = intl.Intl.selectLogic(period, {
+      'week': 'settimana',
+      'month': 'mese',
+      'other': 'periodo',
+    });
+    String _temp1 = intl.Intl.selectLogic(period, {
+      'week': 'settimana',
+      'month': 'mese',
+      'other': 'periodo',
+    });
+    String _temp2 = intl.Intl.pluralLogic(
+      quota,
+      locale: localeName,
+      other: '$quota a $_temp0',
+      one: '$quota a $_temp1',
+    );
+    return '$_temp2';
+  }
+
+  @override
+  String get useCatalogueRetired => 'Non più offerti';
+
+  @override
+  String useCatalogueShare(String share) {
+    return '$share delle mezze giornate aperte del mese';
+  }
+
+  @override
+  String get useCatalogueSingles => 'Usi singoli';
+
+  @override
+  String get useCatalogueSubtitle =>
+      'Tutto ciò che un cliente acquista per usare l\'azienda. Ogni voce apre la pagina in cui si modifica.';
+
+  @override
+  String get useCatalogueTitle => 'Catalogo di abbonamenti e carnet';
+
+  @override
+  String get useCatalogueUnlimited => 'Illimitato';
+
+  @override
+  String useCatalogueValidDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count giorni',
+      one: '$count giorno',
+    );
+    return 'valido $_temp0';
+  }
+
+  @override
+  String get useCatalogueValidMonth => 'valido fino a fine mese';
+
+  @override
+  String useCatalogueValidMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count mesi',
+      one: '$count mese',
+    );
+    return 'valido $_temp0';
   }
 
   @override

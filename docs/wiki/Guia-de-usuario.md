@@ -3023,6 +3023,26 @@ Una cuenta bancaria es un único registro de la empresa: la cuenta en la que se 
 - Un nombre, un IBAN o un identificador pertenece a una sola cuenta.
 - Una cuenta que ya no se usa se archiva: sus extractos la conservan.
 
+<!-- anchor: user.money.use.catalogue -->
+### Catálogo de abonos y bonos
+
+**Público:** Administrador/a · Propietario
+
+Todo lo que un cliente compra para usar la empresa aparece en una sola página: los abonos, los bonos de un número de usos y los usos únicos, los del coworking y los del estudio. Cada entrada indica qué es un uso (media jornada, una sesión, un día o una hora), cuántos usos contiene o qué parte del mes permite un abono, cuánto tiempo son válidos los usos y el precio.
+
+**Pasos**
+
+1. Active **Catálogo de abonos y bonos** en **Ajustes** y luego **Funciones**.
+2. Abra **Ajustes**, luego **Datos maestros** y luego **Catálogo de abonos y bonos**. **Abonos**, **Bonos** y **Usos únicos** listan lo que se ofrece; **Ya no se ofrecen** lista el resto.
+3. Toque una entrada para abrir la página donde se edita: las cuotas y los tramos de tarifa, los bonos y los paquetes de días en la página de facturación, los pases de invitado, o los bonos y abonos del estudio.
+4. En la ficha de un miembro, **Lo que tiene** muestra su abono en vigor y los usos que le quedan en cada unidad.
+
+**Conviene saber**
+
+- Un abono por cuota se tarifa según el tramo en que cae su cuota: cambiar un tramo cambia aquí su precio.
+- Un paquete de días es válido hasta el final del mes en que se compró; un bono durante sus meses, o sin caducidad.
+- La página sirve para leer y encontrar: una entrada se sigue cambiando en la página que la gestiona.
+
 <!-- anchor: user.money.expense.categories -->
 ### Categorías de gastos
 

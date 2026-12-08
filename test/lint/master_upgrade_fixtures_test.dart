@@ -44,6 +44,7 @@ const Map<String, List<String>> _masterTables = {
   'serviceCategories': ['service_categories'],
   'sessionRooms': ['session_rooms'], // #3630
   'sessionProducts': ['session_entitlement_products'], // #3633
+  'useCatalogue': ['session_entitlement_products'], // #4718 the one catalogue (1116)
   'dayPackages': ['packages'], // #4653
   'carnets': ['credit_products'],
   'feeBands': ['fee_bands'],
