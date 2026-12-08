@@ -464,7 +464,8 @@ enum WorkspaceFeature {
   spaceRental,
   salesOrders,
   useCatalogue,
-  performanceTraces;
+  performanceTraces,
+  meCalendar;
 
   /// The key of this feature inside `workspaces.feature_flags`.
   String get dbKey => name;

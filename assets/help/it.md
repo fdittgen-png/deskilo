@@ -357,6 +357,30 @@ Appartiene a più spazi e vuole un ordine tutto suo. Cuori, gruppi, stelle e ord
 
 **Vedi anche:** [Profili: un account, più spazi](help:user.profile.profiles) · [Cancellare i miei dati](help:user.privacy.erase)
 
+### Il suo calendario
+
+**Destinatari:** Tutti
+
+Un solo calendario riunisce le date di tutte le attività a cui è collegato: le sue prenotazioni e le lezioni che segue o tiene, le richieste in attesa e le decisioni prese, e le fatture e i solleciti che un'attività le ha inviato, anche se non ne è membro. La sua installazione lo offre o no.
+
+**Passi**
+
+1. In Io, apra il menu e scelga **Calendario** (anche in **Avanzate** in Io › Io).
+2. Scelga la settimana, il mese o l'agenda, e si sposti con le frecce o **Oggi**.
+3. Tocchi un giorno per leggerne le date. Ognuna nomina la sua attività, nel colore di questa.
+4. Restringa con **Attività** (o **Tutte le attività**) e con **Prenotazioni e presenza**, **Avvisi e messaggi** o **Finanze**.
+5. Tocchi una data. In un'attività di cui è membro, questa si apre. Una fattura o un sollecito di un'altra attività si apre in **Le mie finanze**, come l'ha ricevuto.
+
+Su uno schermo ampio (un tablet in orizzontale o un computer), le attività e i gruppi stanno a sinistra, la settimana, il mese o l'agenda occupano il centro, e il giorno scelto è elencato a destra. Faccia clic su una data per vederla lì con la sua attività, l'ora e, per un documento ricevuto, il numero e l'importo, e la apra da lì. I tasti T (oggi), ← e → (il periodo precedente e quello successivo), W (settimana) e M (mese) funzionano in questa pagina.
+
+**Buono a sapersi**
+
+- Una fattura ricevuta mostra il suo numero e il suo importo. Nient'altro di quell'attività viene mostrato.
+- Solo lei legge il suo calendario. Un assistente che agisce per lei non lo legge.
+- Se le date non possono essere lette, il calendario lo dice e propone **Riprova**.
+
+**Vedi anche:** [Tenere in ordine i propri spazi](help:user.me.organise)
+
 ### Profili: un account, più spazi
 
 **Destinatari:** Tutti

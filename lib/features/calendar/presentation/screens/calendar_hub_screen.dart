@@ -20,6 +20,11 @@ import '../../../../core/ui/app_date_picker.dart';
 import '../../../../core/ui/app_frame.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/calendar/calendar_kind_chips.dart';
+import '../../../../core/ui/calendar/calendar_month_grid.dart';
+import '../../../../core/ui/calendar/calendar_view.dart';
+import '../../../../core/ui/calendar/calendar_view_bar.dart';
+import '../../../../core/ui/calendar/calendar_week_strip.dart';
 import '../../../../core/ui/controls_feed_body.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -44,12 +49,7 @@ import '../../../workspace/presentation/widgets/note_record_open.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../providers/calendar_providers.dart';
 import '../../providers/calendar_view_request.dart';
-import '../calendar_view.dart';
 import '../widgets/calendar_feed.dart';
-import '../widgets/calendar_kind_chips.dart';
-import '../widgets/calendar_month_grid.dart';
-import '../widgets/calendar_view_bar.dart';
-import '../widgets/calendar_week_strip.dart';
 
 /// THE CALENDAR HUB (#718): the dated view of everything.
 ///

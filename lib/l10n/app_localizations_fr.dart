@@ -14274,6 +14274,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get featureMcpAccessTitle => 'Interface MCP';
 
   @override
+  String get featureMeCalendarDesc =>
+      'Toutes les dates de toutes les entreprises auxquelles vous êtes lié, dans un agenda à vous : vos réservations et vos cours, vos demandes et leurs décisions, et les factures et relances qu\'une entreprise vous a envoyées.';
+
+  @override
+  String get featureMeCalendarTitle => 'Votre agenda';
+
+  @override
   String get featureMeetingRoomsDesc =>
       'Une salle du plan avec sa propre capacité, réservée dans son propre créneau (une heure par défaut) à côté du créneau des places. Désactivé : pas de salles.';
 
@@ -24760,6 +24767,57 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get meBusinessSeesTitle =>
       'Ce que voit une entreprise que vous rejoignez';
+
+  @override
+  String get meCalendarAllBusinesses => 'Toutes les entreprises';
+
+  @override
+  String get meCalendarBusinessFilter => 'Entreprise';
+
+  @override
+  String get meCalendarEmpty => 'Rien ces jours-là.';
+
+  @override
+  String meCalendarInvoiceLine(String number, String amount) {
+    return '$number · $amount';
+  }
+
+  @override
+  String get meCalendarKindClass => 'Cours';
+
+  @override
+  String get meCalendarKindDecision => 'Décision';
+
+  @override
+  String get meCalendarKindInvoice => 'Facture reçue';
+
+  @override
+  String get meCalendarKindInvoiceDue => 'Facture à échéance';
+
+  @override
+  String get meCalendarKindReminder => 'Relance reçue';
+
+  @override
+  String get meCalendarKindRequest => 'Demande en attente';
+
+  @override
+  String get meCalendarKindTeaching => 'Cours que vous donnez';
+
+  @override
+  String meCalendarMore(int count) {
+    return '$count de plus';
+  }
+
+  @override
+  String meCalendarOpenBusiness(String business) {
+    return 'Ouvrir $business';
+  }
+
+  @override
+  String get meCalendarOpenReceived => 'Ouvrir tel que reçu';
+
+  @override
+  String get meCalendarTitle => 'Agenda';
 
   @override
   String get meContextPersonal => 'Personnel';

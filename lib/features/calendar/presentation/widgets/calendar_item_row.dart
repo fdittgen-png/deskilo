@@ -7,29 +7,12 @@ import '../../../../core/calendar/calendar_kind_labels.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/status_colors.dart';
+import '../../../../core/ui/calendar/calendar_group_style.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../events/domain/workspace_event.dart';
 import '../../../events/presentation/event_labels.dart';
 import '../../../workspace/domain/member_note_refs.dart';
 import 'calendar_booking_title.dart';
-
-/// #818 — the group's colour, the same on the grid marker and the row.
-Color calendarGroupColor(ColorScheme scheme, CalendarGroup group) =>
-    switch (group) {
-      CalendarGroup.bookings => scheme.primary,
-      CalendarGroup.activity => scheme.tertiary,
-      CalendarGroup.money => scheme.secondary,
-    };
-
-String calendarGroupLabel(AppLocalizations l10n, CalendarGroup group) =>
-    switch (group) {
-      CalendarGroup.bookings =>
-        l10n.calendarGroupBookings,
-      CalendarGroup.activity =>
-        l10n.calendarGroupActivity,
-      CalendarGroup.money => l10n.calendarGroupMoney,
-    };
-
 
 /// One row of the hub's feed (#718): kind icon, what, who, when, and a
 /// chevron — because every row leads somewhere.

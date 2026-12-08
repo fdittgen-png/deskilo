@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:flutter/material.dart';
 
-import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/theme/app_spacing.dart';
-import '../calendar_view.dart';
+import '../../l10n/context_l10n.dart';
+import '../../theme/app_spacing.dart';
+import 'calendar_view.dart';
 
 /// The calendar hub's view switcher and its Today button.
 ///

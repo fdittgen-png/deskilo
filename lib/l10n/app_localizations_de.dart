@@ -14246,6 +14246,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get featureMcpAccessTitle => 'MCP-Schnittstelle';
 
   @override
+  String get featureMeCalendarDesc =>
+      'Alle Termine aller Unternehmen, mit denen Sie verbunden sind, in einem eigenen Kalender: Ihre Buchungen und Kurse, Ihre Anträge und deren Entscheidungen sowie die Rechnungen und Mahnungen, die ein Unternehmen Ihnen geschickt hat.';
+
+  @override
+  String get featureMeCalendarTitle => 'Ihr Kalender';
+
+  @override
   String get featureMeetingRoomsDesc =>
       'Ein Raum im Plan mit eigener Kapazität, gebucht in einem eigenen Zeitfenster (standardmäßig eine Stunde) neben dem Zeitfenster der Plätze. Aus: keine Räume.';
 
@@ -24718,6 +24725,57 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get meBusinessSeesTitle => 'Was ein Betrieb sieht, dem Sie beitreten';
+
+  @override
+  String get meCalendarAllBusinesses => 'Alle Unternehmen';
+
+  @override
+  String get meCalendarBusinessFilter => 'Unternehmen';
+
+  @override
+  String get meCalendarEmpty => 'An diesen Tagen ist nichts.';
+
+  @override
+  String meCalendarInvoiceLine(String number, String amount) {
+    return '$number · $amount';
+  }
+
+  @override
+  String get meCalendarKindClass => 'Kurs';
+
+  @override
+  String get meCalendarKindDecision => 'Entscheidung';
+
+  @override
+  String get meCalendarKindInvoice => 'Rechnung erhalten';
+
+  @override
+  String get meCalendarKindInvoiceDue => 'Rechnung fällig';
+
+  @override
+  String get meCalendarKindReminder => 'Mahnung erhalten';
+
+  @override
+  String get meCalendarKindRequest => 'Wartender Antrag';
+
+  @override
+  String get meCalendarKindTeaching => 'Kurs, den Sie geben';
+
+  @override
+  String meCalendarMore(int count) {
+    return '$count weitere';
+  }
+
+  @override
+  String meCalendarOpenBusiness(String business) {
+    return '$business öffnen';
+  }
+
+  @override
+  String get meCalendarOpenReceived => 'Wie erhalten öffnen';
+
+  @override
+  String get meCalendarTitle => 'Kalender';
 
   @override
   String get meContextPersonal => 'Persönlich';

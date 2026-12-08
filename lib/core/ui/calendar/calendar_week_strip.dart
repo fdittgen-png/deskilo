@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:flutter/material.dart';
 
-import '../../../../core/calendar/calendar_item.dart';
-import '../../../../core/i18n/format_controller.dart';
-import '../../../../core/i18n/week_start.dart';
-import '../../../../core/theme/app_radius.dart';
-import '../../../../core/theme/app_spacing.dart';
-import 'calendar_item_row.dart';
+import '../../calendar/calendar_item.dart';
+import '../../i18n/format_controller.dart';
+import '../../i18n/week_start.dart';
+import '../../theme/app_radius.dart';
+import '../../theme/app_spacing.dart';
+import 'calendar_group_style.dart';
 
 /// #818 — the week as a strip: seven pills, from the reader's first day of the week, each with
 /// its weekday, its number, its markers and a count. Tapping a pill
@@ -93,29 +93,7 @@ class CalendarWeekStrip extends StatelessWidget {
                                 open ? null : TextDecoration.lineThrough,
                           ),
                         ),
-                        SizedBox(
-                          height: 6,
-                          child: groups.isEmpty
-                              ? null
-                              : Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    for (final group in CalendarGroup.values)
-                                      if (groups.contains(group))
-                                        Padding(
-                                          padding: const EdgeInsets.symmetric(
-                                              horizontal: 1),
-                                          child: Icon(
-                                            Icons.circle,
-                                            size: 5,
-                                            color: calendarGroupColor(
-                                                scheme, group),
-                                          ),
-                                        ),
-                                  ],
-                                ),
-                        ),
+                        SizedBox(height: 6, child: groups.isEmpty ? null : _GroupDots(groups)),
                         Text(
                           count == 0 ? '' : '$count',
                           style: theme.textTheme.labelSmall?.copyWith(
@@ -130,6 +108,30 @@ class CalendarWeekStrip extends StatelessWidget {
             }),
           ),
       ]),
+    );
+  }
+}
+
+/// The groups a day holds, one dot each in its group's colour.
+class _GroupDots extends StatelessWidget {
+  const _GroupDots(this.groups);
+
+  final Set<CalendarGroup> groups;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        for (final group in CalendarGroup.values)
+          if (groups.contains(group))
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 1),
+              child: Icon(Icons.circle, size: 5, color: calendarGroupColor(scheme, group)),
+            ),
+      ],
     );
   }
 }

@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/backend/connected_installation_providers.dart';
@@ -12,6 +13,7 @@ import '../../auth/providers/auth_providers.dart';
 import '../../directory/providers/admission_requests_provider.dart';
 import '../../directory/providers/pending_admissions_provider.dart';
 import '../../reservations/providers/reservation_providers.dart';
+import '../../workspace/domain/workspace_feature.dart';
 import '../application/account_favorite.dart';
 import '../application/me_actions.dart';
 import '../application/my_reservation_sources.dart';
@@ -19,8 +21,10 @@ import '../application/workspace_exports.dart';
 import '../data/host_workspace_access_repository.dart';
 import '../data/host_workspace_export_repository.dart';
 import '../data/supabase_linked_me_repository.dart';
+import '../data/supabase_me_calendar_repository.dart';
 import '../data/supabase_me_repository.dart';
 import '../domain/linked_me_repository.dart';
+import '../domain/me_calendar.dart';
 import '../domain/me_repository.dart';
 import '../domain/my_spaces.dart';
 import '../domain/personal_export.dart';
@@ -225,3 +229,14 @@ AccountFavoriteCommand accountFavoriteCommand(Ref ref) =>
       keepOnDevice: ref.read(spacePrefsProvider.notifier).setFavorite,
       reloadAccount: () => ref.refresh(personalWorkspaceRefsProvider.future),
     );
+
+/// #4735 -- `meCalendar` is a platform flag read from the registry the installation serves, as `personalShell` is: the
+/// person's layer is the installation's decision, never the business in view. The Demo's installation states it on.
+/// Whether the installation offers the person's own calendar.
+final meCalendarEnabledProvider = Provider<bool>(
+  (ref) => effectiveFeatures(resolveEnabledFeatures(platformFeaturesOnByDefault)).contains(WorkspaceFeature.meCalendar),
+);
+
+final meCalendarRepositoryProvider = Provider<MeCalendarRepository>(
+  (ref) => SupabaseMeCalendarRepository(ref.watch(personalClientProvider)),
+);
