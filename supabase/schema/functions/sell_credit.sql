@@ -38,7 +38,7 @@ begin
   select timezone into v_tz from public.workspaces where id = p_workspace_id;
   v_period := to_char(now() at time zone v_tz, 'YYYY-MM');
   if public.workspace_charges_vat(p_workspace_id) then
-    select coalesce(public.vat_rate_percent_at(v_product.vat_rate_id, public.workspace_today(p_workspace_id)),
+    select coalesce(public.vat_rate_percent_at(v_product.vat_rate_id, current_date),
                     public.workspace_default_vat_percent(p_workspace_id))
       into v_vat;
   else
@@ -51,20 +51,10 @@ begin
           v_product.name, v_period, v_vat)
   returning id into v_ledger;
 
-  v_credit := gen_random_uuid();
-  -- #4718 P2b: with one catalogue, the carnet is held there first
-  if public.use_catalogue_on(p_workspace_id) then
-    perform public.use_catalogue_hold_credit(jsonb_populate_record(null::public.member_credits, jsonb_build_object(
-      'id', v_credit, 'workspace_id', p_workspace_id, 'member_id', p_member_id, 'product_id', v_product.id,
-      'half_days', v_product.half_days, 'purchased_at', now(), 'source', 'carnet',
-      'expires_at', case when v_product.validity_months is null then null
-                         else now() + make_interval(months => v_product.validity_months) end)),
-      v_product.half_days);
-  end if;
   insert into public.member_credits
-    (id, workspace_id, member_id, product_id, half_days, purchased_at, expires_at,
+    (workspace_id, member_id, product_id, half_days, purchased_at, expires_at,
      source, price_cents, vat_rate_id, ledger_entry_id)
-  values (v_credit, p_workspace_id, p_member_id, v_product.id, v_product.half_days, now(),
+  values (p_workspace_id, p_member_id, v_product.id, v_product.half_days, now(),
           case when v_product.validity_months is null then null
                else now() + make_interval(months => v_product.validity_months) end,
           'carnet', v_product.price_cents, v_product.vat_rate_id, v_ledger)

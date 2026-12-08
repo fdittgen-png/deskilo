@@ -4017,7 +4017,7 @@ routine public.business_payables_page_v1(p_workspace_id uuid, p_currency text, p
 routine public.business_receivable_rows(p_workspace_id uuid) -> TABLE(id uuid, number text, issued_at timestamp with time zone, due_on date, member_id uuid, member_name text, currency text, total_cents bigint, still_due_cents bigint, awaiting_cents bigint, bucket text) | function | definer | stable | exec:service_role | body:1c089d5911b1
 routine public.business_receivables_page_v1(p_workspace_id uuid, p_currency text, p_bucket text, p_after_issued timestamp with time zone, p_after_id uuid, p_limit integer) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:b92c1d4f910a
 routine public.business_receivables_summary_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:108c88dece61
-routine public.buy_package(p_workspace_id uuid, p_package_id uuid) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:a45bf56f3856
+routine public.buy_package(p_workspace_id uuid, p_package_id uuid) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:d3b206405454
 routine public.buy_package_once(p_workspace_id uuid, p_package_id uuid, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:d35f45a167a0
 routine public.calendar_items(p_workspace_id uuid, p_from timestamp with time zone, p_to timestamp with time zone, p_kinds text[], p_member_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:07a9e6fd97fd
 routine public.can_discuss_workspace_application(p_event_id uuid) -> boolean | function | definer | stable | exec:authenticated,service_role | body:72a2d4f87c06
@@ -5407,9 +5407,9 @@ routine public.seat_accessories_same_workspace() -> trigger | function | definer
 routine public.seat_is_resource(p_seat_id uuid) -> boolean | function | definer | stable | exec:service_role | body:fd49b32a046b
 routine public.seats_resource_guard() -> trigger | function | definer | volatile | exec:service_role | body:d44ec236e57c
 routine public.seed_default_plans() -> trigger | function | definer | volatile | exec:service_role | body:a5869cc6e468
-routine public.sell_credit(p_workspace_id uuid, p_member_id uuid, p_product_id uuid) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:ec9ec6b139bb
+routine public.sell_credit(p_workspace_id uuid, p_member_id uuid, p_product_id uuid) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:baa20b24f512
 routine public.sell_credit_once(p_workspace_id uuid, p_member_id uuid, p_product_id uuid, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:6146928783b5
-routine public.sell_guest_pass(p_workspace_id uuid, p_offer_id uuid, p_guest jsonb, p_seat_id uuid, p_starts_at timestamp with time zone, p_ends_at timestamp with time zone, p_request_id uuid, p_paid boolean, p_method text, p_days integer) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:45ad735e89e6
+routine public.sell_guest_pass(p_workspace_id uuid, p_offer_id uuid, p_guest jsonb, p_seat_id uuid, p_starts_at timestamp with time zone, p_ends_at timestamp with time zone, p_request_id uuid, p_paid boolean, p_method text, p_days integer) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:b8cc39ceea29
 routine public.send_account_group_message(p_group uuid, p_body text, p_expected_account uuid) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:853f8440175b
 routine public.send_account_message(p_recipient uuid, p_body text, p_expected_account uuid) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:897edf84f3ad
 routine public.send_conversation_message(p_conversation_id uuid, p_body text) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:47fa93ce998b
@@ -5922,6 +5922,9 @@ routine public.usage_records_read_v1(p_workspace_id uuid, p_period text, p_membe
 routine public.use_catalogue_balance_v1(p_workspace_id uuid, p_member_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:b53bdfa2a6e7
 routine public.use_catalogue_credit_product(p_credit member_credits) -> uuid | function | definer | volatile | exec:service_role | body:ff073b2ec70c
 routine public.use_catalogue_drop_holdings(p_workspace_id uuid, p_table text, p_ids text[]) -> void | function | definer | volatile | exec:service_role | body:99ec17c87451
+routine public.use_catalogue_first_credit() -> trigger | function | definer | volatile | exec:service_role | body:610578f05a80
+routine public.use_catalogue_first_extension() -> trigger | function | definer | volatile | exec:service_role | body:cbe9e65b7944
+routine public.use_catalogue_first_guest_pass() -> trigger | function | definer | volatile | exec:service_role | body:84055d04dbcb
 routine public.use_catalogue_give_back(p_use session_entitlement_uses, p_excess integer) -> integer | function | definer | volatile | exec:service_role | body:0d558c714666
 routine public.use_catalogue_hold_credit(p_credit member_credits, p_left integer) -> uuid | function | definer | volatile | exec:service_role | body:f409b4707282
 routine public.use_catalogue_last_day(p_end timestamp with time zone, p_tz text) -> date | function | invoker | stable | exec:service_role | body:6bc9c0590aeb
@@ -6289,6 +6292,7 @@ trigger guest_pass_offers.guest_pass_offers_use_catalogue CREATE TRIGGER guest_p
 trigger guest_pass_offers.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.guest_pass_offers FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger guest_passes.customer_subject_refused CREATE TRIGGER customer_subject_refused BEFORE INSERT OR UPDATE OF member_id ON public.guest_passes FOR EACH ROW EXECUTE FUNCTION reject_customer_subject('member_id')
 trigger guest_passes.guest_passes_use_catalogue CREATE TRIGGER guest_passes_use_catalogue AFTER INSERT OR DELETE OR UPDATE ON public.guest_passes FOR EACH ROW EXECUTE FUNCTION use_catalogue_mirror_guest_passes()
+trigger guest_passes.guest_passes_use_catalogue_first CREATE TRIGGER guest_passes_use_catalogue_first BEFORE INSERT ON public.guest_passes FOR EACH ROW EXECUTE FUNCTION use_catalogue_first_guest_pass()
 trigger guest_passes.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.guest_passes FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger hmrc_submissions.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.hmrc_submissions FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger identity_authority.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.identity_authority FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
@@ -6417,6 +6421,7 @@ trigger member_badges.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_s
 trigger member_credit_uses.member_credit_uses_use_catalogue CREATE TRIGGER member_credit_uses_use_catalogue AFTER INSERT OR DELETE OR UPDATE ON public.member_credit_uses FOR EACH ROW EXECUTE FUNCTION use_catalogue_mirror_credit_uses()
 trigger member_credit_uses.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.member_credit_uses FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger member_credits.member_credits_use_catalogue CREATE TRIGGER member_credits_use_catalogue AFTER INSERT OR DELETE OR UPDATE ON public.member_credits FOR EACH ROW EXECUTE FUNCTION use_catalogue_mirror_credits()
+trigger member_credits.member_credits_use_catalogue_first CREATE TRIGGER member_credits_use_catalogue_first BEFORE INSERT ON public.member_credits FOR EACH ROW EXECUTE FUNCTION use_catalogue_first_credit()
 trigger member_credits.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.member_credits FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger member_employment.customer_subject_refused CREATE TRIGGER customer_subject_refused BEFORE INSERT OR UPDATE OF member_id ON public.member_employment FOR EACH ROW EXECUTE FUNCTION reject_customer_subject('member_id')
 trigger member_employment.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.member_employment FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
@@ -6560,6 +6565,7 @@ trigger push_endpoints.customer_subject_refused CREATE TRIGGER customer_subject_
 trigger push_endpoints.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.push_endpoints FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger quota_extensions.quota_extensions_rebalance_credits CREATE TRIGGER quota_extensions_rebalance_credits AFTER INSERT OR DELETE ON public.quota_extensions FOR EACH ROW EXECUTE FUNCTION members_rebalance_credits()
 trigger quota_extensions.quota_extensions_use_catalogue CREATE TRIGGER quota_extensions_use_catalogue AFTER INSERT OR DELETE OR UPDATE ON public.quota_extensions FOR EACH ROW EXECUTE FUNCTION use_catalogue_mirror_extensions()
+trigger quota_extensions.quota_extensions_use_catalogue_first CREATE TRIGGER quota_extensions_use_catalogue_first BEFORE INSERT ON public.quota_extensions FOR EACH ROW EXECUTE FUNCTION use_catalogue_first_extension()
 trigger quota_extensions.realtime_deletion_signal CREATE TRIGGER realtime_deletion_signal AFTER DELETE ON public.quota_extensions REFERENCING OLD TABLE AS old_rows FOR EACH STATEMENT EXECUTE FUNCTION realtime_deletion_signal()
 trigger quota_extensions.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.quota_extensions FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger readiness_acknowledgements.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.readiness_acknowledgements FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()

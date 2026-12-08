@@ -1,7 +1,7 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- risk: transforming
 -- apps: additive
--- (new functions and anchored patches; with `useCatalogue` off every path is the one before; on, the coworking rows are
+-- (new functions, three triggers and one anchored patch; with `useCatalogue` off every path is the one before; on, the coworking rows are
 --  still written beside the catalogue's, so an app of the last release reads carnets, packages and guest passes as before)
 --
 -- #4718 P2b -- with `useCatalogue` on, a place booking spends from the one catalogue, and a sale writes there first.
@@ -12,7 +12,8 @@
 --     the catalogue) is spent there alone.
 --   * The month's live uses are read from the catalogue (member_credit_uses_in_period): the quota check, the statement and
 --     the rebalance count what was spent from any pass, not only from carnets.
---   * sell_credit, buy_package and sell_guest_pass write the holding first, under the id the coworking row then takes.
+--   * A carnet, a month's extension or a guest pass is held in the catalogue before its coworking row is written (a trigger
+--     before the insert, under the id the row takes), whoever sells it: sell_credit, buy_package, sell_guest_pass.
 --   * Off, nothing changes: the switch is read in each place, and the mirror keeps the catalogue current as in 1116.
 
 create or replace function pg_temp.anchor_once(p_def text, p_old text, p_new text, p_what text)
@@ -260,144 +261,60 @@ end
 $fn$;
 revoke execute on function public.use_catalogue_rebalance(uuid, timestamptz, uuid) from public, anon, authenticated;
 
--- ── the sales: the holding first, under the id the coworking row takes ─────────────────────────────────────
--- restates 0236: the carnet's holding written in the catalogue first when it is spent, under the id the carnet then takes; its VAT rate read on the business's day
-CREATE OR REPLACE FUNCTION public.sell_credit(p_workspace_id uuid, p_member_id uuid, p_product_id uuid)
- RETURNS uuid
- LANGUAGE plpgsql
- SECURITY DEFINER
- SET search_path TO 'public'
-AS $function$
-declare
-  v_member public.members;
-  v_product public.credit_products;
-  v_tz text;
-  v_period text;
-  v_vat numeric;
-  v_ledger uuid;
-  v_credit uuid;
+-- ── a sale held first ──────────────────────────────────────────────────────────────────────────────────
+-- Before a carnet, a month's extension (a day package bought) or a guest pass is written, its holding is written in the
+-- catalogue under the id the row is about to take; the mirror (1116) then meets that holding. One trigger per table, not
+-- one patch per seller (sell_credit, buy_package, sell_guest_pass and whatever else writes those rows).
+create or replace function public.use_catalogue_first_credit()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $fn$
 begin
-  if auth.uid() is null or not public.has_permission(p_workspace_id, 'issueInvoices') then
-    raise exception 'only someone who issues invoices sells a carnet';
+  if public.use_catalogue_on(new.workspace_id) then
+    perform public.use_catalogue_hold_credit(new, new.half_days);
   end if;
-  if not public.feature_effective(p_workspace_id, 'placeBooking') then
-    raise exception 'place booking is off in this workspace' using errcode = '55000';
-  end if;
-  if not public.feature_effective(p_workspace_id, 'carnets') then
-    raise exception 'carnets are off in this workspace';
-  end if;
-  select * into v_member from public.members
-   where id = p_member_id and workspace_id = p_workspace_id and status = 'active';
-  if v_member.id is null then
-    raise exception 'not an active member of this workspace';
-  end if;
-  select * into v_product from public.credit_products
-   where id = p_product_id and workspace_id = p_workspace_id and active;
-  if v_product.id is null then
-    raise exception 'unknown or inactive carnet';
-  end if;
+  return new;
+end
+$fn$;
+revoke execute on function public.use_catalogue_first_credit() from public, anon, authenticated;
+create trigger member_credits_use_catalogue_first before insert on public.member_credits
+  for each row execute function public.use_catalogue_first_credit();
 
-  select timezone into v_tz from public.workspaces where id = p_workspace_id;
-  v_period := to_char(now() at time zone v_tz, 'YYYY-MM');
-  if public.workspace_charges_vat(p_workspace_id) then
-    select coalesce(public.vat_rate_percent_at(v_product.vat_rate_id, public.workspace_today(p_workspace_id)),
-                    public.workspace_default_vat_percent(p_workspace_id))
-      into v_vat;
-  else
-    v_vat := 0;
-  end if;
-
-  insert into public.ledger_entries
-    (workspace_id, member_id, kind, category, amount_cents, description, period, vat_percent)
-  values (p_workspace_id, p_member_id, 'charge', 'package', v_product.price_cents,
-          v_product.name, v_period, v_vat)
-  returning id into v_ledger;
-
-  v_credit := gen_random_uuid();
-  -- #4718 P2b: with one catalogue, the carnet is held there first
-  if public.use_catalogue_on(p_workspace_id) then
-    perform public.use_catalogue_hold_credit(jsonb_populate_record(null::public.member_credits, jsonb_build_object(
-      'id', v_credit, 'workspace_id', p_workspace_id, 'member_id', p_member_id, 'product_id', v_product.id,
-      'half_days', v_product.half_days, 'purchased_at', now(), 'source', 'carnet',
-      'expires_at', case when v_product.validity_months is null then null
-                         else now() + make_interval(months => v_product.validity_months) end)),
-      v_product.half_days);
-  end if;
-  insert into public.member_credits
-    (id, workspace_id, member_id, product_id, half_days, purchased_at, expires_at,
-     source, price_cents, vat_rate_id, ledger_entry_id)
-  values (v_credit, p_workspace_id, p_member_id, v_product.id, v_product.half_days, now(),
-          case when v_product.validity_months is null then null
-               else now() + make_interval(months => v_product.validity_months) end,
-          'carnet', v_product.price_cents, v_product.vat_rate_id, v_ledger)
-  returning id into v_credit;
-  return v_credit;
-end $function$;
-
--- restates 0095: the month's extension held in the catalogue first when it is spent, under the id the extension then takes; its VAT rate read on the business's day
-CREATE OR REPLACE FUNCTION public.buy_package(p_workspace_id uuid, p_package_id uuid)
- RETURNS uuid
- LANGUAGE plpgsql
- SECURITY DEFINER
- SET search_path TO 'public'
-AS $function$
-declare
-  v_member public.members;
-  v_pkg public.packages;
-  v_tz text;
-  v_period text;
-  v_ext_id uuid;
-  v_vat numeric;
-  v_unit int;
+create or replace function public.use_catalogue_first_extension()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $fn$
 begin
-  if auth.uid() is null then raise exception 'not authenticated'; end if;
-  select * into v_member from public.members
-    where workspace_id = p_workspace_id and user_id = auth.uid() and status = 'active';
-  if v_member.id is null then raise exception 'not an active member'; end if;
-  if coalesce(v_member.overage_policy, 'blocked') <> 'package' then
-    raise exception 'member is not on the package plan';
+  if public.use_catalogue_on(new.workspace_id) then
+    perform public.use_catalogue_put_extension(new);
   end if;
+  return new;
+end
+$fn$;
+revoke execute on function public.use_catalogue_first_extension() from public, anon, authenticated;
+create trigger quota_extensions_use_catalogue_first before insert on public.quota_extensions
+  for each row execute function public.use_catalogue_first_extension();
 
-  select * into v_pkg from public.packages
-    where id = p_package_id and workspace_id = p_workspace_id and active;
-  if v_pkg.id is null then raise exception 'unknown or inactive package'; end if;
-
-  v_unit := coalesce(public.negotiated_item_price(v_member.id, 'packages', v_pkg.id), v_pkg.price_cents);
-  select timezone into v_tz from public.workspaces where id = p_workspace_id;
-  v_period := to_char(now() at time zone v_tz, 'YYYY-MM');
-
-  v_ext_id := gen_random_uuid();
-  -- #4718 P2b: with one catalogue, the month's extension is held there first
-  if public.use_catalogue_on(p_workspace_id) then
-    perform public.use_catalogue_put_extension(jsonb_populate_record(null::public.quota_extensions, jsonb_build_object(
-      'id', v_ext_id, 'workspace_id', p_workspace_id, 'member_id', v_member.id, 'period', v_period,
-      'half_days', v_pkg.days * 2)));
+create or replace function public.use_catalogue_first_guest_pass()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $fn$
+begin
+  if public.use_catalogue_on(new.workspace_id) then
+    perform public.use_catalogue_put_guest_pass(new);
   end if;
-  insert into public.quota_extensions
-    (id, workspace_id, member_id, period, half_days)
-  values (v_ext_id, p_workspace_id, v_member.id, v_period, v_pkg.days * 2)
-  returning id into v_ext_id;
-
-  if public.workspace_charges_vat(p_workspace_id) then
-    select coalesce(
-        public.vat_rate_percent_at(v_pkg.vat_rate_id, public.workspace_today(p_workspace_id)),
-        public.workspace_default_vat_percent(p_workspace_id))
-      into v_vat;
-  else
-    v_vat := 0;
-  end if;
-
-  insert into public.ledger_entries
-    (workspace_id, member_id, kind, category, amount_cents, description,
-     period, vat_percent)
-  values (
-    p_workspace_id, v_member.id, 'charge', 'package', v_unit,
-    v_pkg.name || ' (' || v_pkg.days || 'd)', v_period, v_vat
-  );
-
-  return v_ext_id;
-end;
-$function$;
+  return new;
+end
+$fn$;
+revoke execute on function public.use_catalogue_first_guest_pass() from public, anon, authenticated;
+create trigger guest_passes_use_catalogue_first before insert on public.guest_passes
+  for each row execute function public.use_catalogue_first_guest_pass();
 
 -- ── the anchored patches ───────────────────────────────────────────────────────────────────────────────
 do $patch$
@@ -415,26 +332,6 @@ begin
     'the member read');
   execute v_def;
 
-  -- sell_guest_pass: the pass held first, under the id its row takes
-  v_def := pg_get_functiondef(
-    'public.sell_guest_pass(uuid,uuid,jsonb,uuid,timestamptz,timestamptz,uuid,boolean,text,integer)'::regprocedure);
-  v_def := pg_temp.anchor_once(v_def,
-    E'  insert into public.guest_passes\n    (workspace_id, offer_id, member_id, client_request_id, unit, units, unit_price_cents,\n'
-    || E'     amount_cents, starts_at, ends_at, reservation_ids, invoice_id, payment_event_id, sold_by)\n'
-    || E'  values (p_workspace_id, v_offer.id, v_member, p_request_id, v_offer.unit, v_units,\n',
-    E'  v_pass := gen_random_uuid();\n'
-    || E'  -- #4718 P2b: with one catalogue, the pass is held there first\n'
-    || E'  if public.use_catalogue_on(p_workspace_id) then\n'
-    || E'    perform public.use_catalogue_put_guest_pass(jsonb_populate_record(null::public.guest_passes, jsonb_build_object(\n'
-    || E'      ''id'', v_pass, ''workspace_id'', p_workspace_id, ''offer_id'', v_offer.id, ''member_id'', v_member,\n'
-    || E'      ''starts_at'', p_starts_at,\n'
-    || E'      ''ends_at'', ((p_ends_at at time zone v_tz) + make_interval(days => p_days - 1)) at time zone v_tz)));\n'
-    || E'  end if;\n'
-    || E'  insert into public.guest_passes\n    (id, workspace_id, offer_id, member_id, client_request_id, unit, units, unit_price_cents,\n'
-    || E'     amount_cents, starts_at, ends_at, reservation_ids, invoice_id, payment_event_id, sold_by)\n'
-    || E'  values (v_pass, p_workspace_id, v_offer.id, v_member, p_request_id, v_offer.unit, v_units,\n',
-    'the pass written');
-  execute v_def;
 end
 $patch$;
 

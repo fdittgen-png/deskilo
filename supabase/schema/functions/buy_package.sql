@@ -27,25 +27,20 @@ begin
     where id = p_package_id and workspace_id = p_workspace_id and active;
   if v_pkg.id is null then raise exception 'unknown or inactive package'; end if;
 
-  v_unit := coalesce(public.negotiated_item_price(v_member.id, 'packages', v_pkg.id), v_pkg.price_cents);
+  -- #744 — the member's negotiated package price, the catalogue otherwise.
+  v_unit := coalesce(public.negotiated_item_price(v_member.id, 'packages', v_pkg.id),
+                     v_pkg.price_cents);
   select timezone into v_tz from public.workspaces where id = p_workspace_id;
   v_period := to_char(now() at time zone v_tz, 'YYYY-MM');
 
-  v_ext_id := gen_random_uuid();
-  -- #4718 P2b: with one catalogue, the month's extension is held there first
-  if public.use_catalogue_on(p_workspace_id) then
-    perform public.use_catalogue_put_extension(jsonb_populate_record(null::public.quota_extensions, jsonb_build_object(
-      'id', v_ext_id, 'workspace_id', p_workspace_id, 'member_id', v_member.id, 'period', v_period,
-      'half_days', v_pkg.days * 2)));
-  end if;
   insert into public.quota_extensions
-    (id, workspace_id, member_id, period, half_days)
-  values (v_ext_id, p_workspace_id, v_member.id, v_period, v_pkg.days * 2)
+    (workspace_id, member_id, period, half_days)
+  values (p_workspace_id, v_member.id, v_period, v_pkg.days * 2)
   returning id into v_ext_id;
 
   if public.workspace_charges_vat(p_workspace_id) then
     select coalesce(
-        public.vat_rate_percent_at(v_pkg.vat_rate_id, public.workspace_today(p_workspace_id)),
+        public.vat_rate_percent_at(v_pkg.vat_rate_id, current_date),
         public.workspace_default_vat_percent(p_workspace_id))
       into v_vat;
   else
