@@ -4,6 +4,7 @@
 // offer, priced by the band they fall in; its carnets and day packages as passes of half-days; the studio's passes and
 // memberships as they are. What a person holds is their carnet half-days left and their share in force. Read from the
 // stores each time, so an edit in the Demo shows here at once.
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show yearMonth;
 import 'package:flutter_riverpod/flutter_riverpod.dart' show Ref;
 import 'package:flutter_riverpod/misc.dart' show Override;
 
@@ -148,7 +149,7 @@ class DemoUseCatalogue implements UseCatalogueRepository {
   bool _on(String workspaceId) =>
       business?.workspaces.where((w) => w.id == workspaceId).firstOrNull?.featureFlags['useCatalogue'] == true;
 
-  static String _period(DateTime d) => '${d.year}-${d.month.toString().padLeft(2, '0')}';
+  static String _period(DateTime d) => yearMonth(d.year, d.month);
 
   @override
   Future<List<CatalogueEntry>> entries(String workspaceId) async => [
