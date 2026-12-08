@@ -10,6 +10,7 @@
 // administrator or owner, as admin_create_reservation_for and
 // cancel_reservation require.
 
+import '../../../features/money/domain/space_rental.dart' show RentalPlace, RentalPlaceKind;
 import '../../../features/reservations/domain/reservation_refusal.dart';
 import '../../../features/reservations/domain/reservation_repository.dart';
 import '../../../features/workspace/domain/booking_policies.dart';
@@ -180,16 +181,24 @@ class RightsCheckedReservationRepository extends FakeReservationRepository {
     );
   }
 
-  /// #4690 -- an office rented out: booked as the business's own booking of [officeId], then held for the billing
-  /// customer [customerId], who is no member.
-  Future<String> rentOffice(
+  /// #4690, #4720 -- a place rented out (a level, an office, a table or a seat): booked as the business's own booking
+  /// of [place], then held for the billing customer [customerId], who is no member.
+  Future<String> rentPlace(
     String workspaceId,
     String customerId,
-    String officeId,
+    RentalPlace place,
     DateTime startsAt,
     DateTime endsAt,
   ) async {
-    final id = await super.create(workspaceId: workspaceId, officeId: officeId, startsAt: startsAt, endsAt: endsAt);
+    final id = await super.create(
+      workspaceId: workspaceId,
+      levelId: place.kind == RentalPlaceKind.level ? place.id : null,
+      officeId: place.kind == RentalPlaceKind.office ? place.id : null,
+      deskId: place.kind == RentalPlaceKind.desk ? place.id : null,
+      seatId: place.kind == RentalPlaceKind.seat ? place.id : null,
+      startsAt: startsAt,
+      endsAt: endsAt,
+    );
     reservations[reservations.length - 1] = reservations.last.copyWith(memberId: customerId);
     return id;
   }

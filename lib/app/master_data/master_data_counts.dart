@@ -18,7 +18,7 @@ import '../../features/money/providers/money_providers.dart';
 import '../../features/money/providers/payment_term_profile_providers.dart';
 import '../../features/money/providers/service_catalogue_providers.dart';
 import '../../features/money/providers/service_category_providers.dart';
-import '../../features/money/providers/space_rental_providers.dart' show spaceRentalFeesProvider;
+import '../../features/money/providers/space_rental_providers.dart' show spaceRentalLinesProvider;
 import '../../features/money/providers/supplier_providers.dart';
 import '../../features/money/providers/till_drawer_providers.dart';
 import '../../features/money/providers/vat_filing_profile_providers.dart';
@@ -50,7 +50,7 @@ ProviderBase<AsyncValue<List<Object?>>> masterDataSource(
   MasterDataKind.customers => billingCustomersProvider(workspaceId),
   MasterDataKind.bankAccounts => bankAccountsProvider(workspaceId),
   MasterDataKind.chartOfAccounts => bookAccountsProvider, // #4645 every site's accounts
-  MasterDataKind.spaceRentalFees => spaceRentalFeesProvider(workspaceId), // #4690
+  MasterDataKind.spaceRentalFees => spaceRentalLinesProvider(workspaceId), // #4690, #4720 the rate-card lines
   MasterDataKind.expenseCategories => expenseCategoriesProvider(workspaceId),
   MasterDataKind.paymentTermProfiles => paymentTermProfilesProvider(workspaceId),
   MasterDataKind.serviceCategories => serviceCategoriesProvider(workspaceId),

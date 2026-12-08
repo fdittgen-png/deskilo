@@ -52,7 +52,6 @@ import 'package:deskilo/core/demo/data/lease_commitment_repository.dart';
 import 'package:deskilo/core/demo/data/premises_lease_repository.dart';
 import 'package:deskilo/core/demo/data/purchase_order_repository.dart';
 import 'package:deskilo/core/demo/data/room_rental_repository.dart';
-import 'package:deskilo/core/demo/data/space_rental_repository.dart';
 import 'package:deskilo/core/demo/data/workspace_asset_repository.dart';
 import 'package:deskilo/core/demo/demo_businesses_summary.dart';
 import 'package:deskilo/core/demo/demo_dataset.dart' show demoKioskDevice;
@@ -64,6 +63,7 @@ import 'package:deskilo/core/demo/demo_scope.dart';
 import 'package:deskilo/core/demo/demo_space_fulfilments.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
 import 'package:deskilo/core/demo/demo_space_orders.dart';
+import 'package:deskilo/core/demo/demo_space_rentals.dart';
 import 'package:deskilo/core/demo/demo_space_stores.dart';
 import 'package:deskilo/core/demo/demo_spaces.dart';
 import 'package:deskilo/core/demo/seed/demo_asset_seed.dart';
@@ -76,6 +76,7 @@ import 'package:deskilo/core/demo/seed/demo_purchase_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_room_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_session_seed.dart' show demoSessionProducts;
 import 'package:deskilo/core/demo/seed/demo_setup_seed.dart';
+import 'package:deskilo/core/demo/seed/demo_space_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_valuation_seed.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/money/domain/accounting_connection.dart';
@@ -96,6 +97,7 @@ import 'package:deskilo/features/money/domain/purchase_order.dart';
 import 'package:deskilo/features/money/domain/service_fulfilment.dart';
 import 'package:deskilo/features/money/domain/service_item.dart' show ServiceItemKind;
 import 'package:deskilo/features/money/domain/service_session_facts.dart';
+import 'package:deskilo/features/money/domain/space_rental.dart' show RentalPlaceKind;
 import 'package:deskilo/features/money/domain/supplier_contact.dart' show SupplierContactDraft;
 import 'package:deskilo/features/money/domain/tse_connection.dart';
 import 'package:deskilo/features/money/domain/vat_filing_profile.dart' show VatFilerProfile, VatFilingFactKeys, vatFilingProfileAt;
@@ -1728,14 +1730,28 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
           demoTillPrice('demo-item-basket', const {}) == 3400;
     },
   ),
-  // #4690 — renting out a space: the Studio priced by the hour, half day and day, rented to a billing customer.
+  // #4690, #4720 — renting out a space: one place of each kind rented to a billing customer by its own rate card.
   WorkspaceFeature.spaceRental: _action(
     _owner,
-    'Ada rents the Studio out to Atelier Lumi for a Saturday: the day price is cheaper than eight hours or two halves',
+    'Ada rents to Atelier Lumi the First floor for a day, the Studio for a Saturday (the day price beats eight hours), '
+        'the Team desk for three days and seat S1 for three hours; seat S2 takes the Team desk\'s prices',
     (w) async {
-      final rentals = FakeSpaceRentalRepository()..seedStudio('ws-1', 'demo-room-studio', w.now);
-      await Future<void>.delayed(Duration.zero);
-      return rentals.rentals.single.amountCents == 16000;
+      final rentals = demoSpaceRentals(w.f, DemoSpaceKey.home);
+      for (var i = 0; i < 10 && rentals.rentals.length < 4; i++) {
+        await Future<void>.delayed(Duration.zero);
+      }
+      final charged = {for (final r in rentals.rentals) r.place.kind: r.amountCents};
+      final s2 = await rentals.quote(
+        DemoSpaceKey.home.id,
+        (kind: RentalPlaceKind.seat, id: DemoSpace.studioSeats.last),
+        w.now,
+        w.now.add(const Duration(hours: 30)),
+      );
+      return charged[RentalPlaceKind.level] == 60000 &&
+          charged[RentalPlaceKind.office] == 16000 &&
+          charged[RentalPlaceKind.desk] == 13500 &&
+          charged[RentalPlaceKind.seat] == 1800 &&
+          s2?.owner.id == DemoSpace.teamDesk;
     },
   ),
   // #4621 — the summary of the businesses Ada runs: one card each, in its own currency.

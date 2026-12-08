@@ -1,12 +1,24 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #4690 -- the rental prices of the places (space_rental_fees, read under its policy) and the two commands
-// (set_space_rental_fees_v1, space_rental_book_v1). A refusal reaches the command as the server's code.
+// #4690, #4720 -- the places' rate cards (price_rule_lines and price_rule_fallbacks, read under their policies), the
+// one quote (price_rule_quote) and the commands (set_price_rule_lines_v1, set_price_rule_fallback_v1,
+// space_rental_book_v2). A refusal reaches the command as the server's code.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/data/paged_fetch.dart';
 import '../domain/space_rental.dart';
+
+/// The place a row names in its one set column of [kinds].
+RentalPlace? _placeOf(JsonReader r, Iterable<RentalPlaceKind> kinds) {
+  for (final kind in kinds) {
+    if (r.stringOrNull('${kind.wire}_id') case final id?) return (kind: kind, id: id);
+  }
+  return null;
+}
+
+RentalPlaceKind _kindOf(String? wire) =>
+    RentalPlaceKind.values.firstWhere((k) => k.wire == wire, orElse: () => RentalPlaceKind.office);
 
 class SupabaseSpaceRentalRepository implements SpaceRentalRepository {
   const SupabaseSpaceRentalRepository(this._client);
@@ -14,48 +26,127 @@ class SupabaseSpaceRentalRepository implements SpaceRentalRepository {
   final SupabaseClient _client;
 
   @override
-  Future<List<SpaceRentalFee>> fees(String workspaceId) async {
+  Future<List<PriceRuleLine>> lines(String workspaceId) async {
     final rows = await fetchConfigurationList(
-      table: 'space_rental_fees',
+      table: 'price_rule_lines',
       build: () => _client
-          .from('space_rental_fees')
-          .select('office_id, level_id, unit, fee_cents')
-          .eq('workspace_id', workspaceId),
+          .from('price_rule_lines')
+          .select('id, level_id, office_id, desk_id, seat_id, unit, from_units, to_units, mode, price_minor')
+          .eq('workspace_id', workspaceId)
+          .eq('active', true)
+          .isFilter('product_id', null),
     );
-    return [for (final r in rows) SpaceRentalFee.fromJson(r)];
+    return [
+      for (final row in rows)
+        if (JsonReader.of(row, context: 'price rule line') case final r)
+          if ((_placeOf(r, RentalPlaceKind.values), PriceUnit.of(r.string('unit'))) case (final place?, final unit?))
+            PriceRuleLine(
+              id: r.string('id'),
+              place: place,
+              unit: unit,
+              fromUnits: r.integer('from_units'),
+              toUnits: r.intOrNull('to_units'),
+              mode: PriceLineMode.of(r.stringOrNull('mode')),
+              priceMinor: r.integer('price_minor'),
+            ),
+    ];
   }
 
   @override
-  Future<void> setFees(
-    String workspaceId, {
-    String? officeId,
-    String? levelId,
-    required List<({RoomFeeUnit unit, int feeCents})> fees,
-  }) => _client.rpc<void>(
-    'set_space_rental_fees_v1',
+  Future<Set<String>> fallbacks(String workspaceId) async {
+    final rows = await fetchConfigurationList(
+      table: 'price_rule_fallbacks',
+      build: () =>
+          _client.from('price_rule_fallbacks').select('office_id, desk_id, seat_id').eq('workspace_id', workspaceId),
+    );
+    return {
+      for (final row in rows)
+        if (_placeOf(JsonReader.of(row, context: 'price rule fallback'), RentalPlaceKind.values) case final place?)
+          place.id,
+    };
+  }
+
+  @override
+  Future<void> setLines(String workspaceId, RentalPlace place, List<PriceRuleLine> lines) => _client.rpc<void>(
+    'set_price_rule_lines_v1',
     params: {
       'p_workspace_id': workspaceId,
-      'p_office_id': officeId,
-      'p_level_id': levelId,
-      'p_fees': [for (final f in fees) {'unit': f.unit.wire, 'fee_cents': f.feeCents}],
+      'p_kind': place.kind.wire,
+      'p_id': place.id,
+      'p_lines': [
+        for (final l in lines)
+          {
+            'unit': l.unit.wire,
+            'from_units': l.fromUnits,
+            'to_units': l.toUnits,
+            'mode': l.mode.wire,
+            'price_minor': l.priceMinor,
+          },
+      ],
     },
   );
 
   @override
+  Future<void> setFallback(String workspaceId, RentalPlace place, {required bool on}) => _client.rpc<void>(
+    'set_price_rule_fallback_v1',
+    params: {'p_workspace_id': workspaceId, 'p_kind': place.kind.wire, 'p_id': place.id, 'p_on': on},
+  );
+
+  @override
+  Future<RentalQuote?> quote(
+    String workspaceId,
+    RentalPlace place,
+    DateTime from,
+    DateTime to, {
+    PriceUnit? unit,
+  }) async {
+    final answer = await _client.rpc<Object?>(
+      'price_rule_quote',
+      params: {
+        'p_workspace_id': workspaceId,
+        'p_kind': place.kind.wire,
+        'p_id': place.id,
+        'p_from': from.toUtc().toIso8601String(),
+        'p_to': to.toUtc().toIso8601String(),
+        'p_unit': unit?.wire,
+      },
+    );
+    if (answer == null) return null;
+    final r = JsonReader.of(answer, context: 'rental quote');
+    final quoted = PriceUnit.of(r.string('unit'));
+    if (quoted == null) return null;
+    return RentalQuote(
+      lineId: r.string('line_id'),
+      owner: (kind: _kindOf(r.stringOrNull('owner_kind')), id: r.string('owner_id')),
+      unit: quoted,
+      mode: PriceLineMode.of(r.stringOrNull('mode')),
+      units: r.integer('units'),
+      unitPriceMinor: r.integer('unit_price_minor'),
+      amountMinor: r.integer('amount_minor'),
+    );
+  }
+
+  @override
   Future<SpaceRented> rent(String workspaceId, SpaceRentalAsk ask) async {
     final answer = await _client.rpc<Object?>(
-      'space_rental_book_v1',
+      'space_rental_book_v2',
       params: {
         'p_workspace_id': workspaceId,
         'p_request_id': ask.requestId,
         'p_customer_id': ask.customerId,
-        'p_office_id': ask.officeId,
-        'p_level_id': ask.levelId,
+        'p_kind': ask.place.kind.wire,
+        'p_place_id': ask.place.id,
         'p_starts_at': ask.startsAt.toUtc().toIso8601String(),
-        'p_ends_at': ask.endsAt.toUtc().toIso8601String(),
+        'p_unit': ask.unit?.wire,
+        'p_units': ask.units,
+        'p_ends_at': ask.endsAt?.toUtc().toIso8601String(),
       },
     );
     final r = JsonReader.of(answer, context: 'space rental');
-    return (reservationId: r.string('reservation_id'), amountCents: r.integer('amount_cents'));
+    return (
+      reservationId: r.string('reservation_id'),
+      endsAt: r.dateTime('ends_at'),
+      amountCents: r.integer('amount_cents'),
+    );
   }
 }

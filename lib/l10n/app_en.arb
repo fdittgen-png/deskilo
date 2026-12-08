@@ -19328,7 +19328,7 @@
   "@featureSpaceQrCodesDesc": {
     "description": "Subtitle of the space-QR feature toggle"
   },
-  "featureSpaceRentalDesc": "Rent an office or a level of your business to a billing customer by the hour, half day or day. The booking holds the place, and its price, from the place’s rental prices, is charged to the customer.",
+  "featureSpaceRentalDesc": "Rent a level, an office, a table or a seat of your business to a billing customer, for a length in hours, half days, days, weeks, months or years, or for any time. The booking holds the place, and its price, from the place’s rate card, is charged to the customer.",
   "@featureSpaceRentalDesc": {
     "description": "#4690 renting out a space"
   },
@@ -52425,13 +52425,70 @@
   "@spaceRatingClear": {
     "description": "Shown as the text in space row controls (me), and 1 other place."
   },
-  "spaceRentalBadPlace": "Pick one office or level of this business, and an end after the start.",
+  "spaceRentalAddLine": "Add a price",
+  "@spaceRentalAddLine": {
+    "description": "#4720 a place's rate card"
+  },
+  "spaceRentalBadBand": "A band starts at 1 or more and ends at or after its start.",
+  "@spaceRentalBadBand": {
+    "description": "#4720 a place's rate card"
+  },
+  "spaceRentalBadPlace": "Pick one place of this business, and an end after the start.",
   "@spaceRentalBadPlace": {
     "description": "#4690 renting out a space"
+  },
+  "spaceRentalBadPrice": "Each price must be above zero.",
+  "@spaceRentalBadPrice": {
+    "description": "#4720 a place's rate card"
+  },
+  "spaceRentalBandFrom": "from {from}",
+  "@spaceRentalBandFrom": {
+    "description": "#4720 a place's rate card",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      }
+    }
+  },
+  "spaceRentalBandRange": "{from}–{to}",
+  "@spaceRentalBandRange": {
+    "description": "#4720 a place's rate card",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
   },
   "spaceRentalBandsOverlap": "Two price bands of this place overlap for the same unit. Make each band start after the previous one ends.",
   "@spaceRentalBandsOverlap": {
     "description": "#4720 a place's rate card"
+  },
+  "spaceRentalCharged": "Charged {amount}: {line}",
+  "@spaceRentalCharged": {
+    "description": "#4720 a place's rate card",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "spaceRentalChargedOf": "Charged {amount}: {line}, by the prices of the place it belongs to",
+  "@spaceRentalChargedOf": {
+    "description": "#4720 a place's rate card",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "line": {
+        "type": "String"
+      }
+    }
   },
   "spaceRentalCustomerGone": "This customer is archived or no longer a billing customer.",
   "@spaceRentalCustomerGone": {
@@ -52442,6 +52499,24 @@
     "description": "#4690 renting out a space",
     "placeholders": {
       "customer": {
+        "type": "String"
+      }
+    }
+  },
+  "spaceRentalEnds": "Ends {when}",
+  "@spaceRentalEnds": {
+    "description": "#4720 a place's rate card",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "spaceRentalFallback": "Use the prices of {parent} while this place has none of its own",
+  "@spaceRentalFallback": {
+    "description": "#4720 a place's rate card",
+    "placeholders": {
+      "parent": {
         "type": "String"
       }
     }
@@ -52457,6 +52532,80 @@
   "spaceRentalFeesTitle": "Rental prices",
   "@spaceRentalFeesTitle": {
     "description": "#4690 renting out a space"
+  },
+  "spaceRentalLength": "Length",
+  "@spaceRentalLength": {
+    "description": "#4720 a place's rate card"
+  },
+  "spaceRentalLengthAsPicked": "As picked",
+  "@spaceRentalLengthAsPicked": {
+    "description": "#4720 a place's rate card"
+  },
+  "spaceRentalLengthCount": "How many",
+  "@spaceRentalLengthCount": {
+    "description": "#4720 a place's rate card"
+  },
+  "spaceRentalLineEach": "{unit} {band}: {price} each",
+  "@spaceRentalLineEach": {
+    "description": "#4720 a place's rate card",
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      },
+      "band": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "spaceRentalLineFrom": "From",
+  "@spaceRentalLineFrom": {
+    "description": "#4720 a place's rate card"
+  },
+  "spaceRentalLineMode": "Charged",
+  "@spaceRentalLineMode": {
+    "description": "#4720 a place's rate card"
+  },
+  "spaceRentalLinePrice": "Price",
+  "@spaceRentalLinePrice": {
+    "description": "#4720 a place's rate card"
+  },
+  "spaceRentalLineTo": "To",
+  "@spaceRentalLineTo": {
+    "description": "#4720 a place's rate card"
+  },
+  "spaceRentalLineToHint": "Empty: no end",
+  "@spaceRentalLineToHint": {
+    "description": "#4720 a place's rate card"
+  },
+  "spaceRentalLineUnit": "Unit",
+  "@spaceRentalLineUnit": {
+    "description": "#4720 a place's rate card"
+  },
+  "spaceRentalLineWhole": "{unit} {band}: {price} in all",
+  "@spaceRentalLineWhole": {
+    "description": "#4720 a place's rate card",
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      },
+      "band": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "spaceRentalModeEach": "Per unit",
+  "@spaceRentalModeEach": {
+    "description": "#4720 a place's rate card"
+  },
+  "spaceRentalModeWhole": "In all",
+  "@spaceRentalModeWhole": {
+    "description": "#4720 a place's rate card"
   },
   "spaceRentalNoFee": "This place has no rental price for this length. Set its rental prices first.",
   "@spaceRentalNoFee": {
@@ -52483,6 +52632,14 @@
   "@spaceRentalPricesHint": {
     "description": "#4690 renting out a space"
   },
+  "spaceRentalRateCardHint": "Each line prices a count of its unit, from its first to its last (empty: no end). A rental for a length is charged by that unit; one as picked, by the lowest total.",
+  "@spaceRentalRateCardHint": {
+    "description": "#4720 a place's rate card"
+  },
+  "spaceRentalRemoveLine": "Remove this price",
+  "@spaceRentalRemoveLine": {
+    "description": "#4720 a place's rate card"
+  },
   "spaceRentalRentOut": "Rent out",
   "@spaceRentalRentOut": {
     "description": "#4690 renting out a space"
@@ -52496,6 +52653,47 @@
     "description": "#4690 renting out a space",
     "placeholders": {
       "place": {
+        "type": "String"
+      }
+    }
+  },
+  "spaceRentalUnitDay": "day",
+  "@spaceRentalUnitDay": {
+    "description": "#4720 a place's rate card"
+  },
+  "spaceRentalUnitFlat": "booking",
+  "@spaceRentalUnitFlat": {
+    "description": "#4720 a place's rate card"
+  },
+  "spaceRentalUnitHalfDay": "half day",
+  "@spaceRentalUnitHalfDay": {
+    "description": "#4720 a place's rate card"
+  },
+  "spaceRentalUnitHour": "hour",
+  "@spaceRentalUnitHour": {
+    "description": "#4720 a place's rate card"
+  },
+  "spaceRentalUnitMonth": "month",
+  "@spaceRentalUnitMonth": {
+    "description": "#4720 a place's rate card"
+  },
+  "spaceRentalUnitSession": "session",
+  "@spaceRentalUnitSession": {
+    "description": "#4720 a place's rate card"
+  },
+  "spaceRentalUnitWeek": "week",
+  "@spaceRentalUnitWeek": {
+    "description": "#4720 a place's rate card"
+  },
+  "spaceRentalUnitYear": "year",
+  "@spaceRentalUnitYear": {
+    "description": "#4720 a place's rate card"
+  },
+  "spaceRentalUsesParent": "Takes the prices of {parent}",
+  "@spaceRentalUsesParent": {
+    "description": "#4720 a place's rate card",
+    "placeholders": {
+      "parent": {
         "type": "String"
       }
     }
