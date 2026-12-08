@@ -11,8 +11,7 @@ import 'open_modal.dart';
 /// parameters and their defaults are `showModalBottomSheet`'s, so moving a
 /// caller here changes nothing it shows; the body of a form sheet is a
 /// `SheetShell` (form_sheet.dart), which scrolls and clears the keyboard
-/// and the system bar. #4722 -- it opens once: a repeated tap answers the
-/// sheet already open (open_modal.dart).
+/// and the system bar. It opens once (#4722, open_modal.dart).
 Future<T?> showAppSheet<T>({
   required BuildContext context,
   required WidgetBuilder builder,
@@ -21,7 +20,7 @@ Future<T?> showAppSheet<T>({
   bool useSafeArea = false,
   BoxConstraints? constraints,
   AnimationStyle? sheetAnimationStyle,
-}) => showGatedBottomSheet<T>(
+}) => openModal<T>(context, kind: ModalKind.sheet, () => showModalBottomSheet<T>(
   context: context,
   builder: builder,
   isScrollControlled: isScrollControlled,
@@ -29,4 +28,4 @@ Future<T?> showAppSheet<T>({
   useSafeArea: useSafeArea,
   constraints: constraints,
   sheetAnimationStyle: sheetAnimationStyle,
-);
+));

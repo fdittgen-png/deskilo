@@ -153,7 +153,12 @@ void main() {
       }
     });
     expect(caught, isA<StateError>());
-    expect(modalHeld('x'), isFalse);
+    // its identity was freed: the same id opens again
+    var ran = false;
+    await tester.runAsync(() async {
+      await openModal<void>(context, () async => ran = true, id: 'x');
+    });
+    expect(ran, isTrue);
   });
 
   testWidgets('an opener that reads before it shows, tapped twice, shows one sheet (a class room)', (tester) async {

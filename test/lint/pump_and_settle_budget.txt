@@ -57,6 +57,8 @@
 # review {"path":"test/app/shell/nav_levels_renderings_test.dart","before":0,"after":14,"invariant":"#4622 the second levels of the menu through the app in its three renderings: each settle waits for the drawer, the sidebar or the rail flyout to open, a group or a level to expand, or a Tab move to land","cost":"seven tests of about 1 s each locally; each settle is one opening or expanding animation"}
 # review {"path":"test/app/shell/shell_drawer_test.dart","before":25,"after":26,"invariant":"#4622 the books group opens as a second level: the settle waits for its expansion where a fixed one-second pump stood","cost":"one settle in place of a fixed 1 s pump: no slower"}
 # review {"path":"test/features/money/legal_identity_test.dart","before":29,"after":31,"invariant":"the legal form is picked from a dropdown: the menu opens and closes with an animation before the capital is typed","cost":"two settles of a dropdown menu, under 100 ms each"}
+# review {"path":"test/core/ui/open_modal_test.dart","before":0,"after":11,"invariant":"#4722 each way a modal is asked twice (two presses, a mouse double click, a held Enter, a confirm in a form, a reopen, a read before the sheet, one id for two openers) settles once before the dialogs on screen are counted","cost":"7 tests in about 2 s locally"}
+# review {"path":"test/features/sessions/session_resources_screens_test.dart","before":0,"after":10,"invariant":"#4722 a class room clicked twice is added, then opened, each settled once before its sheets are counted, beside the rooms' and practitioners' own steps","cost":"one test of about 1 s locally"}
 19 test/app/desk_members/members_desk_test.dart
 11 test/app/entry_intents_flow_test.dart
 27 test/app/shell/desk_routes_test.dart
@@ -72,6 +74,7 @@
 19 test/core/ui/adaptive/task_surface_test.dart
 10 test/core/ui/canvas_controls_test.dart
 27 test/core/ui/kit/records_table_test.dart
+11 test/core/ui/open_modal_test.dart
 11 test/features/auth/auth_flow_test.dart
 10 test/features/auth/badge_sign_in_test.dart
 15 test/features/auth/federation_handoff_ui_test.dart
@@ -169,6 +172,7 @@
 11 test/features/reservations/seat_list_booking_actions_test.dart
 30 test/features/reservations/space_scan_test.dart
 17 test/features/search/search_palette_test.dart
+10 test/features/sessions/session_resources_screens_test.dart
 10 test/features/task_recorder/admin_journey_test.dart
 10 test/features/task_recorder/booking_journey_test.dart
 20 test/features/task_recorder/calendar_journey_test.dart
