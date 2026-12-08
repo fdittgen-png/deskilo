@@ -17,6 +17,7 @@ import 'package:deskilo/features/money/domain/purchase.dart';
 import 'package:deskilo/features/money/providers/bank_statement_providers.dart';
 import 'package:deskilo/features/money/providers/purchase_providers.dart';
 import 'package:deskilo/features/money/providers/supplier_balance_provider.dart';
+import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -279,4 +280,78 @@ void main() {
       expect(await owed(), before + 12050, reason: 'what is now owed to Net & Clair');
     },
   );
+
+  testWidgets('walk 6: how long customers have to pay is read from the default payment-term profile, unchanged', (
+    tester,
+  ) async {
+    final (_, container) = await _open(tester, persona: DemoPersona.owner, to: '/settings');
+    expect(_path(container), '/settings');
+    final en = AppLocalizationsEn();
+
+    // The business's master data, from the menu; a member's own payment terms in Settings are not what is asked.
+    final group = find.byKey(const PageStorageKey<String>('drawer-group-workspace-false'));
+    await tester.ensureVisible(group);
+    await tester.tap(find.descendant(of: group, matching: find.byType(ListTile)).first);
+    await _settle(tester);
+    await tester.tap(find.byKey(const ValueKey('drawer-master-data')));
+    await _settle(tester);
+    expect(_path(container), '/settings/master-data');
+    await tester.enterText(find.byKey(const ValueKey('master-data-search')), 'payment');
+    await _settle(tester);
+    final card = find.byKey(const ValueKey('master-data-card-paymentTermProfiles'));
+    await tester.ensureVisible(card);
+    await tester.tap(card);
+    await _settle(tester);
+
+    final net10 = find.byKey(const ValueKey('payment-term-profile-ws-1-terms-net10'));
+    expect(find.descendant(of: net10, matching: find.text('Net 10')), findsOneWidget);
+    expect(
+      find.descendant(of: net10, matching: find.textContaining(en.paymentTermProfileDefaultMark)),
+      findsOneWidget,
+      reason: 'the default profile says so',
+    );
+    final profiles = await container.read(paymentTermProfilesProvider('ws-1').future);
+    expect(
+      [
+        for (final p in profiles)
+          if (p.isDefault) (p.label, p.dueDays),
+      ],
+      [('Net 10', 10)],
+      reason: 'read, not changed',
+    );
+  });
+
+  testWidgets("walk 7: Bruno's message is answered, and the owner is back in the same business", (tester) async {
+    final (journey, container) = await _open(tester, persona: DemoPersona.owner, to: '/events');
+    expect(_path(container), '/calendar', reason: 'the alerts are a view of the calendar');
+    final notes = journey.fixture.workspaces.memberNotes;
+    expect(
+      notes.where((n) => n.conversationId == 'demo-conv-bruno' && n.readAt == null),
+      isNotEmpty,
+      reason: "Bruno's message waits unread",
+    );
+
+    // The alerts lead to the messages; Bruno's conversation; the reply.
+    await tester.tap(find.byKey(const ValueKey('inbox-messenger-door')));
+    await _settle(tester);
+    await tester.tap(find.byKey(const ValueKey('inbox-entry-demo-conv-bruno')));
+    await _settle(tester);
+    expect(find.textContaining('I will bring the coffee'), findsOneWidget);
+    await tester.enterText(find.byKey(const ValueKey('member-note-body')), 'Perfect, see you Thursday.');
+    await tester.tap(find.byKey(const ValueKey('member-note-send')));
+    await _settle(tester);
+    final reply = notes.singleWhere((n) => n.body == 'Perfect, see you Thursday.');
+    expect((reply.conversationId, reply.toMemberId), ('demo-conv-bruno', 'member-2'), reason: 'sent to Bruno');
+
+    // Back from the conversation to the person's home, and into the same business again.
+    await tester.tap(find.byKey(const ValueKey('conversation-back')));
+    await _settle(tester);
+    await tester.tap(find.byKey(const ValueKey('me-tab-home')));
+    await _settle(tester);
+    await tester.tap(find.byKey(const ValueKey('me-space-ws-1')));
+    await _settle(tester);
+    expect(container.read(currentWorkspaceProvider).value?.id, 'ws-1', reason: 'the same business');
+    // What the walk measures: the way back opens the business on its start page, not on the alerts it was left from.
+    expect(_path(container), '/reserve');
+  });
 }
