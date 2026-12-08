@@ -5,9 +5,12 @@
 // through a grant they accepted and that stands (Kessler Conseil, for Lindner Beratung), the invoices they received on
 // their issue and due days, with their amounts, and the reminders sent for them. Ordered by when, then kind, then id,
 // one page at a time.
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show Invoice;
+
 import '../../../features/me/domain/me_calendar.dart';
 import '../demo_fixture.dart';
 import '../demo_spaces.dart';
+import 'demo_money.dart';
 import 'fake_billing_access.dart';
 
 class DemoMeCalendarRepository implements MeCalendarRepository {
@@ -29,25 +32,6 @@ class DemoMeCalendarRepository implements MeCalendarRepository {
     return mine.userId == fixture.profiles.myUserId && mine.workspaceId == key.id && mine.status.name == 'active';
   }
 
-  MeCalendarItem _item(MeCalendarKind kind, String id, String ws, DateTime at,
-          {bool member = true, DateTime? until, String title = '', String state = '', int? amount, String? currency,
-          String? number}) =>
-      MeCalendarItem(
-        kind: kind,
-        id: id,
-        businessId: ws,
-        business: _name(ws),
-        member: member,
-        at: at,
-        until: until,
-        title: title,
-        state: state,
-        amountMinor: amount,
-        currency: currency,
-        number: number,
-        key: '${kind.wire}:$id',
-      );
-
   /// The persona's bookings in each house where it is an active member.
   Iterable<MeCalendarItem> _bookings(DateTime from, DateTime to) sync* {
     for (final key in DemoSpaceKey.values) {
@@ -56,36 +40,64 @@ class DemoMeCalendarRepository implements MeCalendarRepository {
       for (final r in fixture.spaceReservations.at(key).reservations) {
         if (r.memberId != mine.id || r.status.name == 'cancelled') continue;
         if (!r.startsAt.isBefore(to) || !r.endsAt.isAfter(from)) continue;
-        yield _item(MeCalendarKind.booking, r.id, key.id, r.startsAt, until: r.endsAt, title: r.spaceLabel ?? '',
-            state: r.status.name);
+        yield MeCalendarItem(
+          kind: MeCalendarKind.booking,
+          id: r.id,
+          businessId: key.id,
+          business: _name(key.id),
+          member: true,
+          at: r.startsAt,
+          until: r.endsAt,
+          title: r.spaceLabel ?? '',
+          state: r.status.name,
+          key: '${MeCalendarKind.booking.wire}:${r.id}',
+        );
       }
     }
   }
 
-  /// The documents the persona received from a business it is not a member of.
-  Iterable<MeCalendarItem> _received(DateTime from, DateTime to) sync* {
-    bool within(DateTime t) => !t.isBefore(from) && t.isBefore(to);
+  /// The invoices of the subjects the persona holds a grant for, in businesses it is not a member of (a business it
+  /// belongs to shows its own dates, not as received).
+  Iterable<(String, Invoice, DemoMoney)> _receivedInvoices() sync* {
     for (final (:workspaceId, :subjectId) in grants.heldBy(fixture.profiles.myUserId)) {
       final key = DemoSpaceKey.of(workspaceId);
-      // a business the persona is a member of shows its own dates, not as received
       if (_memberOf(key)) continue;
       final money = fixture.spaceMoney.at(key);
       for (final i in money.invoices) {
-        if (i.memberId != subjectId || i.isVoided || i.number.isEmpty) continue;
-        final due = i.dueOn;
-        Iterable<(MeCalendarKind, DateTime)> dates() sync* {
-          yield (MeCalendarKind.invoice, i.issuedAt);
-          if (due != null) yield (MeCalendarKind.invoiceDue, due);
-          for (final sent in money.invoiceReminders[i.id] ?? const <DateTime>[]) {
-            yield (MeCalendarKind.reminder, sent);
-          }
-        }
-        for (final (kind, at) in dates()) {
-          if (!within(at)) continue;
-          yield _item(kind, kind == MeCalendarKind.reminder ? '${i.id}@${at.toIso8601String()}' : i.id, workspaceId, at,
-              member: false, title: i.title, amount: kind == MeCalendarKind.reminder ? null : i.totalCents,
-              currency: i.currency, number: i.number);
-        }
+        if (i.memberId == subjectId && !i.isVoided && i.number.isNotEmpty) yield (workspaceId, i, money);
+      }
+    }
+  }
+
+  /// An invoice's dates: its issue, its due day, and each reminder sent for it.
+  static Iterable<(MeCalendarKind, DateTime)> _datesOf(Invoice i, DemoMoney money) sync* {
+    yield (MeCalendarKind.invoice, i.issuedAt);
+    if (i.dueOn case final due?) yield (MeCalendarKind.invoiceDue, due);
+    for (final sent in money.invoiceReminders[i.id] ?? const <DateTime>[]) {
+      yield (MeCalendarKind.reminder, sent);
+    }
+  }
+
+  /// The documents the persona received, on their dates in [from]..[to].
+  Iterable<MeCalendarItem> _received(DateTime from, DateTime to) sync* {
+    for (final (ws, i, money) in _receivedInvoices()) {
+      for (final (kind, at) in _datesOf(i, money)) {
+        if (at.isBefore(from) || !at.isBefore(to)) continue;
+        final reminder = kind == MeCalendarKind.reminder;
+        final id = reminder ? '${i.id}@${at.toIso8601String()}' : i.id;
+        yield MeCalendarItem(
+          kind: kind,
+          id: id,
+          businessId: ws,
+          business: _name(ws),
+          member: false,
+          at: at,
+          title: i.title,
+          amountMinor: reminder ? null : i.totalCents,
+          currency: i.currency,
+          number: i.number,
+          key: '${kind.wire}:$id',
+        );
       }
     }
   }
