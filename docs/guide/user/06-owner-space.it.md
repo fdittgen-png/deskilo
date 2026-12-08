@@ -763,6 +763,7 @@ Tiene ciò che l'attività vende per pagare le sue sessioni: un carnet di più s
 **Da sapere**
 
 - La scheda compare quando la funzione **Carnet di sessioni** è attiva e può gestire i servizi.
+- Con il **Catalogo di abbonamenti e carnet** attivo, questa pagina è il catalogo limitato a ciò che si conta in sessioni, e i carnet e gli abbonamenti dello studio si modificano lì.
 - Una modifica vale per la prossima vendita. Ciò che una persona possiede già conserva le condizioni con cui è stato venduto.
 - Due prodotti attivi non sono mai venduti come lo stesso articolo di cassa.
 - Se qualcuno ha modificato il prodotto da quando lo ha aperto, la modifica viene rifiutata e l'elenco viene riletto.

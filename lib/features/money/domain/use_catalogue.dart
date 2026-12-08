@@ -6,25 +6,10 @@
 // day packages, the guest passes); [CatalogueEntry.owner] says which, so the page opens the editor that changes them.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
-/// How a price applies to what is used (`price_unit_known`, 1116): per session, hour, half day, day, week, month or year,
-/// or flat for the whole.
-enum PriceUnit {
-  session('session'),
-  hour('hour'),
-  halfDay('half_day'),
-  day('day'),
-  week('week'),
-  month('month'),
-  year('year'),
-  flat('flat');
+import 'price_units.dart';
 
-  const PriceUnit(this.wire);
-
-  final String wire;
-
-  /// The unit named [wire]; null for one this app does not know yet (a newer server).
-  static PriceUnit? fromWire(String wire) => values.where((u) => u.wire == wire).firstOrNull;
-}
+// #4718, #4720 -- one price unit for the whole app: the catalogue counts its uses in the units the prices use.
+export 'price_units.dart' show PriceUnit;
 
 /// What a customer buys: a membership (recurring, with a period and an allowance), a pass of a number of uses, or one use.
 enum UseKind { membership, pass, singleUse }
@@ -54,12 +39,13 @@ class CatalogueEntry {
     this.quota,
     this.quotaPeriod,
     this.priceByBand = false,
+    this.catalogueItemId,
   });
 
   /// A row of `session_entitlement_products`; null for a kind or unit this app does not know.
   static CatalogueEntry? fromRow(Object? row) {
     final r = JsonReader.of(row, context: 'session_entitlement_products');
-    final unit = PriceUnit.fromWire(r.stringOr('unit', 'session'));
+    final unit = PriceUnit.of(r.stringOr('unit', 'session'));
     final kind = switch (r.string('kind')) {
       'membership' => UseKind.membership,
       'session_pass' || 'trial' => UseKind.pass,
@@ -89,6 +75,7 @@ class CatalogueEntry {
       quota: r.intOrNull('quota'),
       quotaPeriod: r.stringOrNull('quota_period'),
       priceByBand: r.stringOr('fee_rule', 'price') == 'share_band',
+      catalogueItemId: r.stringOrNull('catalogue_item_id'),
     );
   }
 
@@ -100,6 +87,34 @@ class CatalogueEntry {
     'guest_pass_offers' => CatalogueOwner.guestPasses,
     _ => CatalogueOwner.studio,
   };
+
+  /// #4718 P4 -- the till item that sells it, when one does.
+  final String? catalogueItemId;
+
+  /// Whether it is named a till key on the catalogue page: a carnet or a day package (a studio product is named on its
+  /// own sheet; a guest pass books a place at the sale and a share is a subscription), as use_catalogue_set_till_item_v1.
+  bool get takesTillKey => owner == CatalogueOwner.carnets || owner == CatalogueOwner.dayPackages;
+
+  /// This entry sold by the till item [itemId], or by none.
+  CatalogueEntry withTillItem(String? itemId) => CatalogueEntry(
+    id: id,
+    kind: kind,
+    unit: unit,
+    name: name,
+    priceMinor: priceMinor,
+    currency: currency,
+    active: active,
+    owner: owner,
+    uses: uses,
+    validity: validity,
+    validityDays: validityDays,
+    validityMonths: validityMonths,
+    sharePct: sharePct,
+    quota: quota,
+    quotaPeriod: quotaPeriod,
+    priceByBand: priceByBand,
+    catalogueItemId: itemId,
+  );
 
   final String id;
   final UseKind kind;
@@ -149,7 +164,7 @@ class HeldUses {
     final left = <PriceUnit, int>{};
     final byUnit = r.objectOrNull('left');
     for (final key in byUnit?.json.keys ?? const <String>[]) {
-      final unit = PriceUnit.fromWire(key);
+      final unit = PriceUnit.of(key);
       final n = byUnit?.intOrNull(key);
       if (unit != null && n != null) left[unit] = n;
     }
@@ -166,8 +181,15 @@ class HeldUses {
 }
 
 /// The catalogue's reads.
+/// Why a till key was not named.
+enum TillKeyRefusal { itemTaken, notAllowed, failed }
+
 abstract interface class UseCatalogueRepository {
   Future<List<CatalogueEntry>> entries(String workspaceId);
 
   Future<HeldUses> held(String workspaceId, String memberId);
+
+  /// #4718 P4 -- names [itemId] the till item that sells the pass [entryId] of [workspaceId], or none when null. A refusal
+  /// is thrown as the server's (DKO16, its reason in the detail).
+  Future<void> setTillItem(String workspaceId, String entryId, String? itemId);
 }

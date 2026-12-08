@@ -63,8 +63,8 @@ Future<String> openInvoice(DemoMoney money, {int ageDays = 0}) async {
     period: currentPeriod(kTestNow),
   );
   final i = money.invoices.indexWhere((x) => x.id == id);
-  money.invoices[i] = money.invoices[i].copyWith(
-    issuedAt: kTestNow.subtract(Duration(days: ageDays)),
-  );
+  // Its due day is frozen at issue (the Demo's Net 10), so it moves with the issue day.
+  final issued = kTestNow.subtract(Duration(days: ageDays));
+  money.invoices[i] = money.invoices[i].copyWith(issuedAt: issued, dueOn: demoDueOn(issued));
   return id;
 }

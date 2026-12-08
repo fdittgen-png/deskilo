@@ -14,6 +14,8 @@ declare
   v_e public.session_entitlements;
   v_id uuid;
   v_used int;
+  v_hours int;
+  v_units int;
 begin
   select * into v_use from public.session_entitlement_uses u
    where u.workspace_id = p_workspace_id and u.booking_id = p_booking_id and u.state = 'used';
@@ -24,9 +26,11 @@ begin
   if v_booking.id is null then
     perform public.refuse('DKO03', '{"reason": "booking_unknown"}'::jsonb, 'no such booking');
   end if;
-  -- the session's date in the business's time zone, and its service's category
-  select (s.starts_at at time zone coalesce(nullif(w.timezone, ''), 'UTC'))::date, sv.category_id
-    into v_day, v_category
+  -- the session's date in the business's time zone, its service's category, and (the catalogue on) its hours
+  select (s.starts_at at time zone coalesce(nullif(w.timezone, ''), 'UTC'))::date, sv.category_id,
+         case when public.use_catalogue_on(p_workspace_id)
+              then greatest(coalesce(public.price_units_in('hour', s.starts_at, s.ends_at, p_workspace_id), 1), 1) end
+    into v_day, v_category, v_hours
     from public.sessions s
     join public.workspaces w on w.id = s.workspace_id
     join public.services sv on sv.workspace_id = s.workspace_id and sv.id = s.service_id
@@ -34,7 +38,8 @@ begin
   -- the applicable entitlements, the one that expires first then the oldest; each locked, then judged again under its lock
   for v_id in
     select e.id from public.session_entitlements e
-     where e.workspace_id = p_workspace_id and e.member_id = v_booking.member_id and e.state = 'active' and e.unit = 'session'
+     where e.workspace_id = p_workspace_id and e.member_id = v_booking.member_id and e.state = 'active'
+       and (e.unit = 'session' or (v_hours is not null and e.unit = 'hour'))
        and e.valid_from <= v_day and (e.valid_until is null or e.valid_until >= v_day)
        and (jsonb_array_length(coalesce(e.product -> 'category_ids', '[]'::jsonb)) = 0
             or (v_category is not null and e.product -> 'category_ids' ? v_category::text))
@@ -44,17 +49,18 @@ begin
   loop
     select * into v_e from public.session_entitlements e where e.id = v_id and e.state = 'active' for update;
     continue when v_e.id is null;
+    v_units := case when v_e.unit = 'hour' then v_hours else 1 end;
     if v_e.sessions_left is not null then
-      continue when v_e.sessions_left < 1;
+      continue when v_e.sessions_left < v_units;
     elsif (v_e.product ->> 'quota') is not null then
-      select count(*)::int into v_used from public.session_entitlement_uses u
+      select coalesce(sum(u.units), 0)::int into v_used from public.session_entitlement_uses u
        where u.entitlement_id = v_e.id and u.state = 'used'
          and date_trunc(v_e.product ->> 'quota_period', u.period_date) = date_trunc(v_e.product ->> 'quota_period', v_day);
-      continue when v_used >= (v_e.product ->> 'quota')::int;
+      continue when v_used + v_units > (v_e.product ->> 'quota')::int;
     end if;
-    update public.session_entitlements set sessions_left = sessions_left - 1 where id = v_e.id and sessions_left is not null;
-    insert into public.session_entitlement_uses (workspace_id, entitlement_id, booking_id, period_date)
-    values (p_workspace_id, v_e.id, p_booking_id, v_day)
+    update public.session_entitlements set sessions_left = sessions_left - v_units where id = v_e.id and sessions_left is not null;
+    insert into public.session_entitlement_uses (workspace_id, entitlement_id, booking_id, period_date, units)
+    values (p_workspace_id, v_e.id, p_booking_id, v_day, v_units)
     returning * into v_use;
     update public.session_bookings set paid_kind = 'session_entitlement', paid_ref = v_use.id where id = p_booking_id;
     return jsonb_build_object('use_id', v_use.id, 'entitlement_id', v_e.id, 'replayed', false);

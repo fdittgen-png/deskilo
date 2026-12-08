@@ -27519,6 +27519,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get ordersTitle => 'Kundenaufträge';
 
   @override
+  String get ordersToDeliver => 'Zu liefern';
+
+  @override
   String get organisationAdd => 'Eines meiner Unternehmen hinzufügen';
 
   @override
@@ -33992,6 +33995,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get reportDocJournals => 'Journale';
+
+  @override
+  String get reportDocOrder => 'Auftragsbestätigung';
+
+  @override
+  String reportDocOrderTitle(String reference) {
+    return 'Auftragsbestätigung $reference';
+  }
 
   @override
   String get reportDocPayments => 'Zahlungsbericht';
@@ -49481,6 +49492,12 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get useCatalogueRestore => 'Wieder anbieten';
+
+  @override
+  String get useCatalogueRetire => 'Nicht mehr anbieten';
+
+  @override
   String get useCatalogueRetired => 'Nicht mehr angeboten';
 
   @override
@@ -49492,8 +49509,32 @@ class AppLocalizationsDe extends AppLocalizations {
   String get useCatalogueSingles => 'Einzelnutzungen';
 
   @override
+  String useCatalogueSoldAs(String item) {
+    return 'An der Kasse verkauft als $item';
+  }
+
+  @override
   String get useCatalogueSubtitle =>
       'Alles, was ein Kunde kauft, um das Unternehmen zu nutzen. Jeder Eintrag öffnet die Seite, auf der er bearbeitet wird.';
+
+  @override
+  String get useCatalogueTillItemTaken =>
+      'Dieser Kassenartikel verkauft bereits eine andere Karte.';
+
+  @override
+  String get useCatalogueTillKey => 'Kassentaste';
+
+  @override
+  String get useCatalogueTillKeyFailed =>
+      'Die Kassentaste konnte nicht gespeichert werden.';
+
+  @override
+  String get useCatalogueTillKeyNone => 'Nicht an der Kasse verkauft';
+
+  @override
+  String useCatalogueTillKeyTitle(String name) {
+    return '$name an der Kasse';
+  }
 
   @override
   String get useCatalogueTitle => 'Katalog der Mitgliedschaften und Karten';

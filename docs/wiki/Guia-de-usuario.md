@@ -3034,11 +3034,13 @@ Todo lo que un cliente compra para usar la empresa aparece en una sola página: 
 
 1. Active **Catálogo de abonos y bonos** en **Ajustes** y luego **Funciones**.
 2. Abra **Ajustes**, luego **Datos maestros** y luego **Catálogo de abonos y bonos**. **Abonos**, **Bonos** y **Usos únicos** listan lo que se ofrece; **Ya no se ofrecen** lista el resto.
-3. Toque una entrada para abrir la página donde se edita: las cuotas y los tramos de tarifa, los bonos y los paquetes de días en la página de facturación, los pases de invitado, o los bonos y abonos del estudio.
+3. Toque un bono o abono del estudio para cambiarlo aquí; **Añadir un producto** crea uno, el botón de archivo deja de ofrecerlo y **Volver a ofrecer** lo recupera. Las cuotas y los tramos de tarifa, los bonos, los paquetes de días y los pases de invitado siguen abriendo la página donde se editan.
 4. En la ficha de un miembro, **Lo que tiene** muestra su abono en vigor y los usos que le quedan en cada unidad.
+5. Con la caja activada, el botón de caja de un bono o de un paquete de días indica el artículo de caja que lo vende. Vender ese artículo en la caja da al cliente el bono o las medias jornadas extra del mes; un ticket corregido las retira.
 
 **Conviene saber**
 
+- Con el catálogo activado, un bono contado en horas paga una cita según su duración: una cita de dos horas usa dos, y anularla las devuelve.
 - Un abono por cuota se tarifa según el tramo en que cae su cuota: cambiar un tramo cambia aquí su precio.
 - Un paquete de días es válido hasta el final del mes en que se compró; un bono durante sus meses, o sin caducidad.
 - Con el catálogo activado, una reserva de puesto más allá de la parte del mes usa los bonos del miembro contados en medias jornadas, primero los que caducan antes; anular o mover la reserva devuelve las medias jornadas.
@@ -3329,6 +3331,10 @@ Un pedido no es una factura: no se debe, contabiliza ni paga nada por él, y no 
 **A partir de un presupuesto.** Cuando el cliente aceptó un presupuesto, ábralo y elija **Crear el pedido**: el pedido se escribe como borrador para el mismo cliente, con las líneas aceptadas, la orden de compra del cliente como referencia y las notas del presupuesto. Revíselo y confírmelo como cualquier pedido. El pedido muestra **Del presupuesto** y el número del presupuesto, a un toque del presupuesto; el presupuesto ofrece entonces **Abrir el pedido** en lugar de **Facturar este presupuesto**, porque se factura desde su pedido, nunca al lado. Un presupuesto tiene como mucho un pedido: volver a pedirlo, o que lo pida una segunda persona, abre el mismo pedido. Si el pedido se anula, el presupuesto puede volver a facturarse directamente. Sin los pedidos de clientes, un presupuesto aceptado se factura como antes.
 
 **Facturado.** Un pedido confirmado ofrece **Facturar este pedido**. Indique las fechas del servicio y de vencimiento y elija **Comprobar la factura**: la factura se calcula con sus propios ajustes fiscales y se compara con el total que el pedido fijó; si difiere (la fecha, los datos del cliente o los datos fiscales cambiaron), usted confirma que la ha revisado. **Emitir la factura** la emite una sola vez: volver a pedirlo, o que lo pida una segunda persona, da la misma factura, y una respuesta que no llegó se busca en el pedido antes de ofrecer cualquier otra cosa. La factura lleva la referencia del cliente y las **Condiciones de pago** que nombra el pedido; después el pedido queda facturado y abre su factura; ya no puede modificarse ni anularse. Un pedido con una modificación abierta se factura una vez confirmada o descartada la modificación. Cuando el pedido viene de un presupuesto, el presupuesto se factura con él, por la misma factura.
+
+**Entregado.** Cuando las mercancías salen con entregas propias, un pedido confirmado muestra sus líneas de mercancía con lo que queda de cada una; **Entregar** saca del stock toda o parte de una línea, nunca más de lo que queda, y un pedido ya facturado puede seguir entregándose. Lo entregado cuenta en toda la cadena: lo que el presupuesto entregó antes del pedido, lo que el pedido entregó y lo que su factura entregó se cuentan una vez, así que nada sale dos veces y la factura no saca nada. Un presupuesto con pedido entrega a través de su pedido. Un pedido del que se entregó algo no se anula: factúrelo, y una factura rectificativa devuelve lo que se devuelve. En la lista, **Por entregar** muestra los pedidos con mercancías pendientes de entrega.
+
+**La confirmación de pedido.** Un pedido confirmado tiene su documento: en **Confirmación de pedido**, elija **Ver** para mostrarlo, guardarlo o compartirlo, como con un presupuesto. Lleva el número del pedido, el día en que se tomó y el día deseado, la referencia propia de su cliente, el presupuesto del que viene, las líneas con su importe tal como se confirmaron, el IVA por tipo y las condiciones de pago que nombra el pedido. No es una factura y no lleva número de factura. Cuando la norma de carta está activada, la dirección de su cliente queda en la ventana del sobre.
 
 <!-- anchor: user.money.lines.service -->
 ### Elegir una línea entre sus servicios
@@ -4792,6 +4798,7 @@ Lleva lo que su negocio vende para pagar sus sesiones: un bono de varias sesione
 **Conviene saber**
 
 - La tarjeta aparece cuando la función **Bonos de sesiones** está activa y puede gestionar los servicios.
+- Con el **Catálogo de abonos y bonos** activado, esta página es el catálogo limitado a lo que se cuenta en sesiones, y los bonos y abonos del estudio se cambian allí.
 - Un cambio vale para la próxima venta. Lo que una persona ya tiene conserva las condiciones con que se vendió.
 - Dos productos activos nunca se venden como el mismo artículo de caja.
 - Si alguien cambió el producto desde que lo abrió, su cambio se rechaza y la lista se vuelve a leer.

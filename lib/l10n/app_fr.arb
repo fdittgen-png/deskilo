@@ -15734,6 +15734,10 @@
   "ordersIntro": "Ce que vos clients facturés ont commandé, entre l'offre et la facture. Une commande confirmée ne change jamais ; une modification est une autre révision. Une commande n'est pas une facture : rien n'est dû avant que vous la facturiez.",
   "ordersNew": "Nouvelle commande",
   "ordersTitle": "Commandes clients",
+  "ordersToDeliver": "À livrer",
+  "@ordersToDeliver": {
+    "description": "sales orders: the list filter of the orders with goods left to deliver (#4623 SO4)"
+  },
   "organisationAdd": "Ajouter une de mes entreprises",
   "organisationAddNone": "Aucune de vos entreprises ne peut rejoindre : chacune est déjà dans une organisation.",
   "organisationConfirmEnd": "{organisation} prend fin : {head} redevient une entreprise indépendante.",
@@ -19382,6 +19386,19 @@
   },
   "reportDocGeneralLedger": "Grand-livre",
   "reportDocJournals": "Journaux",
+  "reportDocOrder": "Confirmation de commande",
+  "@reportDocOrder": {
+    "description": "#4623 the order confirmation as a printed document: its kind in the report designer and the word on the paper"
+  },
+  "reportDocOrderTitle": "Confirmation de commande {reference}",
+  "@reportDocOrderTitle": {
+    "description": "#4623 title of a printed order confirmation, with the order reference as numbered",
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
   "reportDocPayments": "Rapport des paiements",
   "@reportDocPayments": {
     "description": "Report suite: agreement/payments/workspace docs (#494)"
@@ -28560,10 +28577,18 @@
   "useCatalogueOpen": "Modifier là où elle est tenue",
   "useCataloguePasses": "Carnets",
   "useCatalogueQuota": "{quota, plural, one{{quota} par {period, select, week{semaine} month{mois} other{période}}} other{{quota} par {period, select, week{semaine} month{mois} other{période}}}}",
+  "useCatalogueRestore": "Proposer de nouveau",
+  "useCatalogueRetire": "Ne plus proposer",
   "useCatalogueRetired": "Plus proposés",
   "useCatalogueShare": "{share} des demi-journées ouvertes du mois",
   "useCatalogueSingles": "Usages uniques",
+  "useCatalogueSoldAs": "Vendu à la caisse comme {item}",
   "useCatalogueSubtitle": "Tout ce qu'un client achète pour utiliser l'entreprise. Chaque entrée ouvre la page où elle se modifie.",
+  "useCatalogueTillItemTaken": "Cet article de caisse vend déjà un autre carnet.",
+  "useCatalogueTillKey": "Touche de caisse",
+  "useCatalogueTillKeyFailed": "La touche de caisse n'a pas pu être enregistrée.",
+  "useCatalogueTillKeyNone": "Pas vendu à la caisse",
+  "useCatalogueTillKeyTitle": "{name} à la caisse",
   "useCatalogueTitle": "Catalogue des abonnements et carnets",
   "useCatalogueUnlimited": "Illimité",
   "useCatalogueValidDays": "valable {count, plural, one{{count} jour} other{{count} jours}}",

@@ -3034,11 +3034,13 @@ Alles, was ein Kunde kauft, um das Unternehmen zu nutzen, steht auf einer Seite:
 
 1. Schalten Sie **Katalog der Mitgliedschaften und Karten** unter **Einstellungen**, dann **Funktionen** ein.
 2. Öffnen Sie **Einstellungen**, dann **Stammdaten**, dann **Katalog der Mitgliedschaften und Karten**. **Mitgliedschaften**, **Mehrfachkarten** und **Einzelnutzungen** listen, was angeboten wird; **Nicht mehr angeboten** listet den Rest.
-3. Tippen Sie auf einen Eintrag, um die Seite zu öffnen, auf der er bearbeitet wird: die Anteile und Preisstufen, die Karten und Tagespakete auf der Abrechnungsseite, die Gästepässe oder die Karten und Mitgliedschaften des Studios.
+3. Tippen Sie auf eine Karte oder Mitgliedschaft des Studios, um sie hier zu ändern; **Produkt hinzufügen** legt eine an, die Archiv-Schaltfläche bietet sie nicht mehr an und **Wieder anbieten** nimmt sie zurück ins Angebot. Die Anteile und Preisstufen, die Karten, die Tagespakete und die Gästepässe öffnen weiterhin die Seite, auf der sie bearbeitet werden.
 4. Auf der Seite eines Mitglieds zeigt **Was es besitzt** seine laufende Mitgliedschaft und die Nutzungen, die ihm in jeder Einheit bleiben.
+5. Mit eingeschalteter Kasse legt die Kassen-Schaltfläche einer Karte oder eines Tagespakets den Kassenartikel fest, der sie verkauft. Wird dieser Artikel an der Kasse verkauft, erhält die Kundin oder der Kunde die Karte oder die zusätzlichen Halbtage des Monats; ein korrigierter Beleg nimmt sie zurück.
 
 **Gut zu wissen**
 
+- Mit eingeschaltetem Katalog bezahlt eine in Stunden gezählte Karte einen Termin nach seiner Dauer: Ein zweistündiger Termin verbraucht zwei Stunden, und eine Stornierung gibt sie zurück.
 - Eine Mitgliedschaft nach Anteil wird nach der Preisstufe berechnet, in die ihr Anteil fällt: Ändert sich eine Stufe, ändert sich hier ihr Preis.
 - Ein Tagespaket gilt bis zum Ende des Monats, in dem es gekauft wurde; eine Karte für ihre Monate oder ohne Ablauf.
 - Mit eingeschaltetem Katalog nutzt eine Platzbuchung über den Monatsanteil hinaus die in Halbtagen gezählten Karten des Mitglieds, die zuerst ablaufenden zuerst; eine stornierte oder verschobene Buchung gibt die Halbtage zurück.
@@ -3329,6 +3331,10 @@ Ein Auftrag ist keine Rechnung: Durch ihn ist nichts geschuldet, gebucht oder be
 **Aus einem Angebot.** Hat der Kunde ein Angebot angenommen, öffnen Sie es und wählen Sie **Auftrag anlegen**: Der Auftrag wird als Entwurf für denselben Kunden geschrieben, mit den angenommenen Positionen, der Bestellnummer des Kunden als Referenz und den Notizen des Angebots. Prüfen und bestätigen Sie ihn wie jeden Auftrag. Der Auftrag zeigt **Aus Angebot** und die Nummer des Angebots, einen Tipp vom Angebot entfernt; das Angebot bietet dann **Auftrag öffnen** statt **Dieses Angebot berechnen**, denn es wird über seinen Auftrag berechnet, nie daneben. Ein Angebot hat höchstens einen Auftrag: Erneutes Anfragen, auch durch eine zweite Person, öffnet denselben Auftrag. Wird der Auftrag storniert, kann das Angebot wieder direkt berechnet werden. Ohne Kundenaufträge wird ein angenommenes Angebot wie bisher berechnet.
 
 **Berechnet.** Ein bestätigter Auftrag bietet **Diesen Auftrag berechnen**. Legen Sie Leistungs- und Fälligkeitsdatum fest und wählen Sie **Rechnung prüfen**: Die Rechnung wird nach Ihren eigenen Steuereinstellungen berechnet und dem Betrag gegenübergestellt, den der Auftrag festgeschrieben hat; weicht sie ab (das Datum, die Angaben des Kunden oder die Steuerdaten haben sich geändert), bestätigen Sie, dass Sie sie geprüft haben. **Rechnung ausstellen** stellt sie einmal aus: Erneutes Anfragen, auch durch eine zweite Person, ergibt dieselbe Rechnung, und eine Antwort, die nicht zurückkam, wird im Auftrag nachgesehen, bevor etwas anderes angeboten wird. Die Rechnung trägt die Referenz des Kunden und die **Zahlungsbedingungen**, die der Auftrag nennt; danach ist der Auftrag berechnet und öffnet seine Rechnung; er kann nicht mehr geändert oder storniert werden. Ein Auftrag mit einer offenen Änderung wird berechnet, sobald die Änderung bestätigt oder verworfen ist. Stammt der Auftrag aus einem Angebot, wird das Angebot mit ihm berechnet, durch dieselbe Rechnung.
+
+**Geliefert.** Gehen Waren mit eigenen Lieferungen hinaus, zeigt ein bestätigter Auftrag seine Warenpositionen mit dem, was von jeder übrig ist; **Liefern** nimmt eine Position ganz oder teilweise aus dem Lager, nie mehr als übrig ist, und ein bereits berechneter Auftrag kann noch geliefert werden. Was geliefert wurde, zählt entlang der ganzen Kette: Was das Angebot vor dem Auftrag geliefert hat, was der Auftrag geliefert hat und was seine Rechnung geliefert hat, zählt einmal, sodass nichts zweimal hinausgeht und die Rechnung nichts herausnimmt. Ein Angebot mit einem Auftrag liefert über seinen Auftrag. Ein Auftrag, aus dem etwas geliefert wurde, wird nicht storniert: Berechnen Sie ihn, und eine Gutschrift bringt zurück, was zurückgegeben wird. In der Liste zeigt **Zu liefern** die Aufträge, bei denen noch Waren zu liefern sind.
+
+**Die Auftragsbestätigung.** Ein bestätigter Auftrag hat sein Dokument: Wählen Sie unter **Auftragsbestätigung** **Ansehen**, um es anzuzeigen, zu speichern oder zu teilen, wie bei einem Angebot. Sie trägt die Nummer des Auftrags, den Tag der Aufnahme und den Wunschtermin, die eigene Referenz Ihres Kunden, das Angebot, aus dem der Auftrag stammt, die Positionen mit ihren Beträgen, wie sie bestätigt wurden, die Umsatzsteuer je Satz und die Zahlungsbedingungen, die der Auftrag nennt. Sie ist keine Rechnung und trägt keine Rechnungsnummer. Ist der Briefstandard eingeschaltet, steht die Adresse Ihres Kunden im Fenster des Umschlags.
 
 <!-- anchor: user.money.lines.service -->
 ### Eine Zeile aus Ihren Leistungen wählen
@@ -4792,6 +4798,7 @@ Sie führen, was Ihr Unternehmen verkauft, um seine Termine zu bezahlen: eine Me
 **Gut zu wissen**
 
 - Die Karte erscheint, wenn die Funktion **Sitzungskarten** eingeschaltet ist und Sie die Leistungen verwalten dürfen.
+- Mit eingeschaltetem **Katalog der Mitgliedschaften und Karten** ist diese Seite der Katalog, beschränkt auf das, was in Sitzungen gezählt wird, und die Karten und Mitgliedschaften des Studios werden dort geändert.
 - Eine Änderung gilt ab dem nächsten Verkauf. Was jemand bereits besitzt, behält die Bedingungen, zu denen es verkauft wurde.
 - Zwei aktive Produkte werden nie als derselbe Kassenartikel verkauft.
 - Hat jemand das Produkt geändert, seit Sie es geöffnet haben, wird Ihre Änderung abgelehnt und die Liste neu geladen.

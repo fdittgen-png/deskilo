@@ -23,5 +23,13 @@ AS $function$
         order by r.revision)
       from public.customer_order_revisions r where r.order_id = o.id), '[]'::jsonb),
     'invoicing', (select jsonb_build_object('invoice_id', i.invoice_id, 'number', v.number, 'invoiced_at', i.invoiced_at)
-      from public.customer_order_invoicings i join public.invoices v on v.id = i.invoice_id where i.order_id = o.id));
+      from public.customer_order_invoicings i join public.invoices v on v.id = i.invoice_id where i.order_id = o.id),
+    'goods_to_deliver', o.status in ('confirmed', 'invoiced') and exists (
+      select 1 from public.customer_order_revisions r
+       cross join lateral jsonb_array_elements(r.lines) e
+       where r.order_id = o.id and r.status = 'confirmed' and r.superseded_at is null
+         and e ->> 'supply' = 'goods'
+         and (e ->> 'quantity')::numeric > coalesce((
+               select g.delivered from public.goods_delivered(o.workspace_id, 'order', o.id) g
+                where g.line_id::text = e ->> 'line_id'), 0)));
 $function$

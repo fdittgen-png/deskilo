@@ -2900,11 +2900,13 @@ Everything a customer buys to use the business is listed on one page: the member
 
 1. Turn on **Passes and memberships catalogue** under **Settings**, then **Features**.
 2. Open **Settings**, then **Master data**, then **Passes and memberships catalogue**. **Memberships**, **Passes** and **Single uses** list what is offered; **No longer offered** lists the rest.
-3. Tap an entry to open the page where it is edited: the shares and fee bands, the carnets and the day packages on the billing page, the guest passes, or the studio's passes and memberships.
+3. Tap a studio pass or membership to change it here; **Add a product** creates one, the archive button stops offering it and **Offer again** brings it back. The shares and fee bands, the carnets, the day packages and the guest passes still open the page where they are edited.
 4. On a member's page, **What they hold** shows their membership in force and the uses they have left in each unit.
+5. With the counter on, the till button of a carnet or a day package names the till item that sells it. Selling that item at the till gives the customer the carnet or the month's extra half days; a corrected receipt takes them back.
 
 **Good to know**
 
+- With the catalogue on, a pass counted in hours pays for an appointment by its length: a two-hour appointment uses two hours, and cancelling it gives them back.
 - A share membership is priced by the fee band its share falls in, so changing a band changes its price here.
 - A day package is valid to the end of the month it was bought; a carnet for its months, or without end.
 - With the catalogue on, a place booking beyond the month's share spends the member's passes counted in half days, those that expire soonest first; cancelling or moving the booking gives the half days back.
@@ -3181,6 +3183,10 @@ An order is no invoice: nothing is owed, booked or paid by it, and it takes no i
 **From a quote.** When the customer accepted a quote, open it and choose **Create the order**: the order is written as a draft for the same customer, with the accepted lines, the customer's purchase order as its reference and the quote's notes. Check it and confirm it as any order. The order shows **From quote** and the quote's number, one tap from the quote; the quote now offers **Open the order** instead of **Invoice this quote**, because it is invoiced from its order, never beside it. A quote has one order at most: asking again, or a second person asking, opens the same order. If the order is cancelled, the quote can be invoiced directly again. With sales orders switched off, an accepted quote is invoiced as before.
 
 **Invoiced.** A confirmed order offers **Invoice this order**. Set the service and due dates and choose **Check the invoice**: the invoice is worked out by your own tax settings and set against the total the order froze; when it differs (the date, the customer's details or the tax facts changed), you confirm that you reviewed it. **Issue the invoice** issues it once: asking again, or a second person asking, gives the same invoice, and an answer that did not come back is looked up in the order before anything else is offered. The invoice carries the customer's reference and the **Payment terms** the order names, then the order is invoiced and opens its invoice; it can no longer be amended or cancelled. An order with an open amendment is invoiced once the amendment is confirmed or discarded. When the order came from a quote, the quote is invoiced with it, by the same invoice.
+
+**Delivered.** When goods leave on deliveries of their own, a confirmed order shows its goods lines with what is left of each; **Deliver** takes out of stock the whole of a line or a part of it, never more than is left, and an order invoiced already can still be delivered. What was delivered counts along the whole chain: what the quote delivered before the order existed, what the order delivered and what its invoice delivered are counted once, so nothing leaves twice and the invoice takes nothing out. A quote with an order delivers through its order. An order something was delivered from is not cancelled: invoice it, and a credit note brings back what is returned. In the list, **To deliver** shows the orders with goods left to deliver.
+
+**The order confirmation.** A confirmed order has its document: under **Order confirmation** choose **View** to see it, save it or share it, as with a quote. It carries the order's number, the day it was taken and the day it is wanted by, your customer's own reference, the quote it came from, the lines with what they come to as they were confirmed, the VAT per rate and the payment terms the order names. It is no invoice and carries no invoice number. When the letter standard is on, your customer's address sits in the envelope window.
 
 ### Picking a line from your services
 
@@ -4555,6 +4561,7 @@ You keep what your business sells to pay for its sessions: a pass of a number of
 **Good to know**
 
 - The card shows when the **Session passes** feature is on and you may manage the services.
+- With the **Passes and memberships catalogue** on, this page is the catalogue showing only what is counted in sessions, and the studio's passes and memberships are changed there.
 - A change applies to the next sale. What a person already holds keeps the terms it was sold with.
 - Two active products are never sold as the same till item.
 - If someone changed the product since you opened it, your change is refused and the list is read again.

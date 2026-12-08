@@ -43366,6 +43366,12 @@ abstract class AppLocalizations {
   /// **'Sales orders'**
   String get ordersTitle;
 
+  /// sales orders: the list filter of the orders with goods left to deliver (#4623 SO4)
+  ///
+  /// In en, this message translates to:
+  /// **'To deliver'**
+  String get ordersToDeliver;
+
   /// #4006 — the organisation page: organisationAdd.
   ///
   /// In en, this message translates to:
@@ -53547,6 +53553,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Journals'**
   String get reportDocJournals;
+
+  /// #4623 the order confirmation as a printed document: its kind in the report designer and the word on the paper
+  ///
+  /// In en, this message translates to:
+  /// **'Order confirmation'**
+  String get reportDocOrder;
+
+  /// #4623 title of a printed order confirmation, with the order reference as numbered
+  ///
+  /// In en, this message translates to:
+  /// **'Order confirmation {reference}'**
+  String reportDocOrderTitle(String reference);
 
   /// Report suite: agreement/payments/workspace docs (#494)
   ///
@@ -78032,6 +78050,18 @@ abstract class AppLocalizations {
   /// **'{quota, plural, one{{quota} per {period, select, week{week} month{month} other{period}}} other{{quota} per {period, select, week{week} month{month} other{period}}}}'**
   String useCatalogueQuota(int quota, String period);
 
+  /// Catalogue page (#4718): offers an entry that was no longer offered again.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer again'**
+  String get useCatalogueRestore;
+
+  /// Catalogue page (#4718): stops offering an entry edited in place; it moves under No longer offered.
+  ///
+  /// In en, this message translates to:
+  /// **'No longer offer'**
+  String get useCatalogueRetire;
+
   /// #4718: section heading: entries no longer offered.
   ///
   /// In en, this message translates to:
@@ -78050,11 +78080,47 @@ abstract class AppLocalizations {
   /// **'Single uses'**
   String get useCatalogueSingles;
 
+  /// Catalogue page (#4718): under a pass, the till item that sells it.
+  ///
+  /// In en, this message translates to:
+  /// **'Sold at the till as {item}'**
+  String useCatalogueSoldAs(String item);
+
   /// #4718: the sentence under the catalogue page title.
   ///
   /// In en, this message translates to:
   /// **'Everything a customer buys to use the business. Each entry opens the page where it is edited.'**
   String get useCatalogueSubtitle;
+
+  /// Catalogue page (#4718): refusal when the till item already sells another pass.
+  ///
+  /// In en, this message translates to:
+  /// **'That till item already sells another pass.'**
+  String get useCatalogueTillItemTaken;
+
+  /// Catalogue page (#4718): names the till item that sells a carnet or a day package.
+  ///
+  /// In en, this message translates to:
+  /// **'Till key'**
+  String get useCatalogueTillKey;
+
+  /// Catalogue page (#4718): the till key was not saved.
+  ///
+  /// In en, this message translates to:
+  /// **'The till key could not be saved.'**
+  String get useCatalogueTillKeyFailed;
+
+  /// Catalogue page (#4718): the choice that sells the pass at no till item.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sold at the till'**
+  String get useCatalogueTillKeyNone;
+
+  /// Catalogue page (#4718): title of the dialog naming the till item of a pass.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} at the till'**
+  String useCatalogueTillKeyTitle(String name);
 
   /// #4718: title of the Master data page listing every membership, pass and single use.
   ///

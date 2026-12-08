@@ -15734,6 +15734,10 @@
   "ordersIntro": "Lo que pidieron sus clientes facturados, entre la oferta y la factura. Un pedido confirmado nunca cambia; una modificación es otra revisión. Un pedido no es una factura: no se debe nada hasta que lo facture.",
   "ordersNew": "Nuevo pedido",
   "ordersTitle": "Pedidos de clientes",
+  "ordersToDeliver": "Por entregar",
+  "@ordersToDeliver": {
+    "description": "sales orders: the list filter of the orders with goods left to deliver (#4623 SO4)"
+  },
   "organisationAdd": "Añadir uno de mis negocios",
   "organisationAddNone": "Ninguno de sus negocios puede unirse: cada uno ya está en una organización.",
   "organisationConfirmEnd": "{organisation} termina: {head} vuelve a ser un negocio independiente.",
@@ -19382,6 +19386,19 @@
   },
   "reportDocGeneralLedger": "Libro mayor",
   "reportDocJournals": "Diarios",
+  "reportDocOrder": "Confirmación de pedido",
+  "@reportDocOrder": {
+    "description": "#4623 the order confirmation as a printed document: its kind in the report designer and the word on the paper"
+  },
+  "reportDocOrderTitle": "Confirmación de pedido {reference}",
+  "@reportDocOrderTitle": {
+    "description": "#4623 title of a printed order confirmation, with the order reference as numbered",
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
   "reportDocPayments": "Informe de pagos",
   "@reportDocPayments": {
     "description": "Report suite: agreement/payments/workspace docs (#494)"
@@ -28560,10 +28577,18 @@
   "useCatalogueOpen": "Editar donde se gestiona",
   "useCataloguePasses": "Bonos",
   "useCatalogueQuota": "{quota, plural, one{{quota} por {period, select, week{semana} month{mes} other{periodo}}} other{{quota} por {period, select, week{semana} month{mes} other{periodo}}}}",
+  "useCatalogueRestore": "Volver a ofrecer",
+  "useCatalogueRetire": "Dejar de ofrecer",
   "useCatalogueRetired": "Ya no se ofrecen",
   "useCatalogueShare": "{share} de las medias jornadas abiertas del mes",
   "useCatalogueSingles": "Usos únicos",
+  "useCatalogueSoldAs": "Se vende en la caja como {item}",
   "useCatalogueSubtitle": "Todo lo que un cliente compra para usar la empresa. Cada entrada abre la página donde se edita.",
+  "useCatalogueTillItemTaken": "Ese artículo de caja ya vende otro bono.",
+  "useCatalogueTillKey": "Tecla de caja",
+  "useCatalogueTillKeyFailed": "No se pudo guardar la tecla de caja.",
+  "useCatalogueTillKeyNone": "No se vende en la caja",
+  "useCatalogueTillKeyTitle": "{name} en la caja",
   "useCatalogueTitle": "Catálogo de abonos y bonos",
   "useCatalogueUnlimited": "Ilimitado",
   "useCatalogueValidDays": "válido {count, plural, one{{count} día} other{{count} días}}",

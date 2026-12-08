@@ -27560,6 +27560,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get ordersTitle => 'Commandes clients';
 
   @override
+  String get ordersToDeliver => 'À livrer';
+
+  @override
   String get organisationAdd => 'Ajouter une de mes entreprises';
 
   @override
@@ -34029,6 +34032,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get reportDocJournals => 'Journaux';
+
+  @override
+  String get reportDocOrder => 'Confirmation de commande';
+
+  @override
+  String reportDocOrderTitle(String reference) {
+    return 'Confirmation de commande $reference';
+  }
 
   @override
   String get reportDocPayments => 'Rapport des paiements';
@@ -49528,6 +49539,12 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get useCatalogueRestore => 'Proposer de nouveau';
+
+  @override
+  String get useCatalogueRetire => 'Ne plus proposer';
+
+  @override
   String get useCatalogueRetired => 'Plus proposés';
 
   @override
@@ -49539,8 +49556,32 @@ class AppLocalizationsFr extends AppLocalizations {
   String get useCatalogueSingles => 'Usages uniques';
 
   @override
+  String useCatalogueSoldAs(String item) {
+    return 'Vendu à la caisse comme $item';
+  }
+
+  @override
   String get useCatalogueSubtitle =>
       'Tout ce qu\'un client achète pour utiliser l\'entreprise. Chaque entrée ouvre la page où elle se modifie.';
+
+  @override
+  String get useCatalogueTillItemTaken =>
+      'Cet article de caisse vend déjà un autre carnet.';
+
+  @override
+  String get useCatalogueTillKey => 'Touche de caisse';
+
+  @override
+  String get useCatalogueTillKeyFailed =>
+      'La touche de caisse n\'a pas pu être enregistrée.';
+
+  @override
+  String get useCatalogueTillKeyNone => 'Pas vendu à la caisse';
+
+  @override
+  String useCatalogueTillKeyTitle(String name) {
+    return '$name à la caisse';
+  }
 
   @override
   String get useCatalogueTitle => 'Catalogue des abonnements et carnets';

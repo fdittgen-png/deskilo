@@ -27437,6 +27437,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get ordersTitle => 'Pedidos de clientes';
 
   @override
+  String get ordersToDeliver => 'Por entregar';
+
+  @override
   String get organisationAdd => 'Añadir uno de mis negocios';
 
   @override
@@ -33890,6 +33893,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get reportDocJournals => 'Diarios';
+
+  @override
+  String get reportDocOrder => 'Confirmación de pedido';
+
+  @override
+  String reportDocOrderTitle(String reference) {
+    return 'Confirmación de pedido $reference';
+  }
 
   @override
   String get reportDocPayments => 'Informe de pagos';
@@ -49315,6 +49326,12 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get useCatalogueRestore => 'Volver a ofrecer';
+
+  @override
+  String get useCatalogueRetire => 'Dejar de ofrecer';
+
+  @override
   String get useCatalogueRetired => 'Ya no se ofrecen';
 
   @override
@@ -49326,8 +49343,32 @@ class AppLocalizationsEs extends AppLocalizations {
   String get useCatalogueSingles => 'Usos únicos';
 
   @override
+  String useCatalogueSoldAs(String item) {
+    return 'Se vende en la caja como $item';
+  }
+
+  @override
   String get useCatalogueSubtitle =>
       'Todo lo que un cliente compra para usar la empresa. Cada entrada abre la página donde se edita.';
+
+  @override
+  String get useCatalogueTillItemTaken =>
+      'Ese artículo de caja ya vende otro bono.';
+
+  @override
+  String get useCatalogueTillKey => 'Tecla de caja';
+
+  @override
+  String get useCatalogueTillKeyFailed =>
+      'No se pudo guardar la tecla de caja.';
+
+  @override
+  String get useCatalogueTillKeyNone => 'No se vende en la caja';
+
+  @override
+  String useCatalogueTillKeyTitle(String name) {
+    return '$name en la caja';
+  }
 
   @override
   String get useCatalogueTitle => 'Catálogo de abonos y bonos';

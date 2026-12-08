@@ -13,7 +13,7 @@ import 'literal_ratchet.dart';
 const int _indexWhereCeiling = 145;
 
 /// The code lines of lib/core/demo longer than 120 characters today (comments not counted). Never raised.
-const int _longLineCeiling = 281;
+const int _longLineCeiling = 278;
 
 void main() {
   test('the Demo fakes search their rows by id with the shared table, and the hand-written searches only fall (#4404)', () {

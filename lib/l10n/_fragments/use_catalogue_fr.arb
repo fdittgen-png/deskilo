@@ -29,5 +29,13 @@
   "priceUnitWeeks": "{count, plural, one{{count} semaine} other{{count} semaines}}",
   "priceUnitMonths": "{count, plural, one{{count} mois} other{{count} mois}}",
   "priceUnitYears": "{count, plural, one{{count} an} other{{count} ans}}",
-  "priceUnitFlat": "{count, plural, one{{count} forfait} other{{count} forfaits}}"
+  "priceUnitFlat": "{count, plural, one{{count} forfait} other{{count} forfaits}}",
+  "useCatalogueRetire": "Ne plus proposer",
+  "useCatalogueRestore": "Proposer de nouveau",
+  "useCatalogueTillKey": "Touche de caisse",
+  "useCatalogueTillKeyTitle": "{name} à la caisse",
+  "useCatalogueTillKeyNone": "Pas vendu à la caisse",
+  "useCatalogueSoldAs": "Vendu à la caisse comme {item}",
+  "useCatalogueTillItemTaken": "Cet article de caisse vend déjà un autre carnet.",
+  "useCatalogueTillKeyFailed": "La touche de caisse n'a pas pu être enregistrée."
 }

@@ -27246,6 +27246,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ordersTitle => 'Sales orders';
 
   @override
+  String get ordersToDeliver => 'To deliver';
+
+  @override
   String get organisationAdd => 'Add one of my businesses';
 
   @override
@@ -33644,6 +33647,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportDocJournals => 'Journals';
+
+  @override
+  String get reportDocOrder => 'Order confirmation';
+
+  @override
+  String reportDocOrderTitle(String reference) {
+    return 'Order confirmation $reference';
+  }
 
   @override
   String get reportDocPayments => 'Payments report';
@@ -48923,6 +48934,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get useCatalogueRestore => 'Offer again';
+
+  @override
+  String get useCatalogueRetire => 'No longer offer';
+
+  @override
   String get useCatalogueRetired => 'No longer offered';
 
   @override
@@ -48934,8 +48951,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String get useCatalogueSingles => 'Single uses';
 
   @override
+  String useCatalogueSoldAs(String item) {
+    return 'Sold at the till as $item';
+  }
+
+  @override
   String get useCatalogueSubtitle =>
       'Everything a customer buys to use the business. Each entry opens the page where it is edited.';
+
+  @override
+  String get useCatalogueTillItemTaken =>
+      'That till item already sells another pass.';
+
+  @override
+  String get useCatalogueTillKey => 'Till key';
+
+  @override
+  String get useCatalogueTillKeyFailed => 'The till key could not be saved.';
+
+  @override
+  String get useCatalogueTillKeyNone => 'Not sold at the till';
+
+  @override
+  String useCatalogueTillKeyTitle(String name) {
+    return '$name at the till';
+  }
 
   @override
   String get useCatalogueTitle => 'Passes and memberships catalogue';

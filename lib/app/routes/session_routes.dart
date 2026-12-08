@@ -9,13 +9,13 @@ import 'package:go_router/go_router.dart';
 import '../../core/navigation/routes.dart';
 import '../../features/sessions/presentation/session_holdings_screen.dart';
 import '../../features/sessions/presentation/session_practitioners_screen.dart';
-import '../../features/sessions/presentation/session_products_screen.dart';
 import '../../features/sessions/presentation/session_rooms_screen.dart';
 import '../../features/sessions/presentation/session_roster_day_screen.dart';
 import '../../features/sessions/presentation/session_roster_screen.dart';
 import '../../features/sessions/presentation/session_timetable_screen.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/domain/workspace_permission.dart';
+import '../catalogue_editors.dart';
 import '../route_access.dart';
 import '../route_env.dart';
 
@@ -54,7 +54,7 @@ List<RouteBase> sessionRoutes(RouteEnv env) => [
         features: [WorkspaceFeature.sessions, WorkspaceFeature.sessionPasses],
       ),
     ),
-    builder: (context, state) => const SessionProductsScreen(),
+    builder: (context, state) => const StudioProductsPage(), // #4718 P3: the catalogue, filtered to sessions, when it is on
   ),
   // #3633 -- what a person holds: every member reads their own
   GoRoute(

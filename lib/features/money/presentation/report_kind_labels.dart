@@ -40,6 +40,7 @@ String reportKindLabel(AppLocalizations l10n, ReportKind kind) {
     // The documents a business sends in trading.
     ReportDocument.purchaseOrder ||
     ReportDocument.quote ||
+    ReportDocument.order ||
     ReportDocument.deliveryNote ||
     ReportDocument.stockExpiry => _tradingDocumentLabel(l10n, kind.document),
     // A reminder is named by its level above; an id this app does not
@@ -54,6 +55,7 @@ String _tradingDocumentLabel(AppLocalizations l10n, ReportDocument document) =>
     switch (document) {
       ReportDocument.purchaseOrder => l10n.reportDocPurchaseOrder,
       ReportDocument.quote => l10n.reportDocQuote,
+      ReportDocument.order => l10n.reportDocOrder, // #4623
       ReportDocument.deliveryNote => l10n.reportDocDeliveryNote,
       _ => l10n.reportDocStockExpiry,
     };

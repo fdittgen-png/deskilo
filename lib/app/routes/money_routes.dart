@@ -56,6 +56,7 @@ import '../../features/money/presentation/widgets/settlement_sheet.dart'
 import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/domain/workspace_permission.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
+import '../catalogue_editors.dart';
 import '../route_access.dart';
 import '../route_env.dart';
 import 'accounting_book_routes.dart';
@@ -270,7 +271,7 @@ List<RouteBase> _purchaseRoutes(RouteEnv env) {
     // The original short link goes through the canonical route's guards.
     GoRoute(path: '/suppliers', redirect: (context, state) => '/money/suppliers'),
     // #3308 — passes sold at the desk to guests who are not members.
-    GoRoute(path: Routes.useCatalogue, builder: (context, state) => const UseCatalogueScreen(), // #4718 (Master data)
+    GoRoute(path: Routes.useCatalogue, builder: (context, state) => UseCatalogueScreen(editor: studioCatalogueEditor), // #4718 (Master data)
       redirect: env.guard(const RouteAccess(features: [WorkspaceFeature.useCatalogue], permission: WorkspacePermission.manageBilling, to: '/money'))),
     GoRoute(
       path: Routes.guestPasses,
