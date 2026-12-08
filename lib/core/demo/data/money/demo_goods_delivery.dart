@@ -14,9 +14,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart' show Ref;
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
-import '../../../../features/money/domain/standalone_invoice.dart' show StandaloneLine;
 import '../../../codes/dk_code.dart';
 import '../demo_money.dart';
+import '../fake_customer_orders.dart' show DemoOrderLines;
 import 'demo_frozen_terms.dart' show DemoNamedTerms;
 
 class DemoGoodsDelivery implements GoodsDeliveryPort {
@@ -29,7 +29,7 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
   final List<({String sourceId, GoodsDelivery delivery})> _made = [];
 
   /// #4623 SO5 -- the lines of an order's revision in force (empty: an order this Demo does not hold).
-  List<StandaloneLine> Function(String workspaceId, String orderId) orderLines = (_, _) => const [];
+  DemoOrderLines orderLines = (_, _) => const [];
   final Map<String, DeliveryMade> _requests = {};
 
   /// What the deliveries of [invoiceId] took out of [lineId].
@@ -62,9 +62,15 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
   }
 
   /// #4623 SO5 -- the seed's delivery of the whole of [orderId]'s goods, on [at].
-  Future<DeliveryMade> deliverOrderGoods(String workspaceId, String orderId, {required String requestId, required DateTime at}) {
+  Future<DeliveryMade> deliverOrderGoods(
+    String workspaceId,
+    String orderId, {
+    required String requestId,
+    required DateTime at,
+  }) {
     final goods = goodsLinesOfQuote(orderLines(workspaceId, orderId));
-    return _deliverOrder(workspaceId, orderId, {for (final l in goods) l.lineId: l.quantity}, requestId: requestId, at: at);
+    final all = {for (final l in goods) l.lineId: l.quantity};
+    return _deliverOrder(workspaceId, orderId, all, requestId: requestId, at: at);
   }
 
   Future<DeliveryMade> _deliverOrder(
@@ -75,7 +81,8 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
     required DateTime at,
   }) async {
     final entered = orderLines(workspaceId, orderId);
-    final open = deliverableLines(goodsLinesOfQuote(entered), await deliveries(workspaceId, GoodsDeliverySource.order, orderId));
+    final made = await deliveries(workspaceId, GoodsDeliverySource.order, orderId);
+    final open = deliverableLines(goodsLinesOfQuote(entered), made);
     if (open.isEmpty || lines.isEmpty) throw _refused(DkCode.dkj02);
     final sold = <({String itemId, ExactQuantity quantity})>[];
     for (final MapEntry(:key, :value) in lines.entries) {
@@ -84,7 +91,8 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
       if (value > line.left) throw _refused(DkCode.dkj03);
       final entry = entered.firstWhere((l) => l.lineId == key);
       if (entry.itemId case final item?) {
-        sold.add((itemId: item, quantity: _goods()?.inInventoryUnit(item, entry.unitCode, value) ?? value));
+        final out = _goods()?.inInventoryUnit(item, entry.unitCode, value) ?? value;
+        sold.add((itemId: item, quantity: out));
       }
     }
     final id = 'demo-delivery-${_made.length + 1}';

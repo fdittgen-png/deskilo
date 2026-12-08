@@ -10,7 +10,6 @@
 // for twenty aprons, accepted last week, became the order confirmed that day.
 // #4623 SO5 -- the Demo delivers from orders too: the telephone order's six
 // mugs leave the store on the Thursday of its week (seedDemoOrderDelivery).
-import '../../features/money/domain/customer_order.dart';
 import '../time/calendar_days.dart';
 import 'data/demo_money.dart';
 import 'data/fake_customer_orders.dart';
@@ -46,21 +45,23 @@ DateTime _mondayOf(DateTime now) {
 
 /// #4623 SO5 -- the deliveries of [key]'s space deliver from its orders; in the reference space the telephone order's
 /// goods leave the store on the Thursday of its week (today, when Thursday is still to come).
-Future<void> seedDemoOrderDelivery(DemoFixture fixture, DemoSpaceKey key, DemoMoney money, DemoInvoiceGoods goods) async {
+Future<void> seedDemoOrderDelivery(
+  DemoFixture fixture,
+  DemoSpaceKey key,
+  DemoMoney money,
+  DemoInvoiceGoods goods,
+) async {
   final orders = demoCustomerOrders(fixture, key);
   final port = demoGoodsDeliveryOf(money, () => goods, money.clock)..orderLines = orders.linesInForce;
   if (key != DemoSpaceKey.home) return;
   final now = fixture.seededAt;
   final thursday = addCalendarDays(_mondayOf(now), 3);
-  final telephone = (await orders.orders(key.id)).where(
-    (o) => o.status == OrderStatus.confirmed && o.originQuoteId == null && goodsOfOrder(o).isNotEmpty,
-  );
-  for (final order in telephone) {
-    await port.deliverOrderGoods(key.id, order.id, requestId: 'demo-seed-order-delivery-${order.id}',
-        at: thursday.isAfter(now) ? now : thursday);
+  for (final order in await orders.orders(key.id)) {
+    // the telephone order: confirmed, taken without a quote, with goods
+    if (order.status.name != 'confirmed' || order.originQuoteId != null) continue;
+    if (!orders.linesInForce(key.id, order.id).any((l) => l.supply == 'goods')) continue;
+    await port.deliverOrderGoods(key.id, order.id,
+        requestId: 'demo-seed-order-delivery-${order.id}', at: thursday.isAfter(now) ? now : thursday);
+    orders.markDelivered(order.id); // all of its goods left
   }
 }
-
-/// The goods lines of [order]'s revision in force.
-List<StandaloneLine> goodsOfOrder(CustomerOrder order) =>
-    (order.current?.lines ?? const <StandaloneLine>[]).where((l) => l.supply == 'goods').toList();

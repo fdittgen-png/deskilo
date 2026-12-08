@@ -7,18 +7,14 @@
 // cancelled with its reason and never deleted. #4166 -- a line of a Demo quote
 // or order is frozen here as the issuer freezes it (demoFrozenLine), and
 // Atelier du Marché's telephone order is seeded here (seedTelephoneOrders).
-// #4623 SO2 -- an accepted quote becomes an order (fromQuote), read from the
-// space's quotes through [FakeCustomerOrderRepository.quoteOf]: one quote, at
-// most one order.
-// #4623 SO3 -- a confirmed order is invoiced once (prepareInvoice, invoice), as
-// a quote's conversion is: the invoice the Demo names, the order invoiced, and
-// the quote behind it converted through [FakeCustomerOrderRepository.quoteInvoiced].
+// #4623 -- an accepted quote becomes one order (fromQuote, [quoteOf]); a confirmed order is invoiced once, its quote
+// converted ([quoteInvoiced]); its lines in force are what the Demo delivers (linesInForce).
 import '../../../features/money/domain/customer_order.dart';
 import '../../time/calendar_days.dart';
 import '../demo_table.dart';
-import 'demo_frozen_lines.dart';
 
-export 'demo_frozen_lines.dart';
+/// #4623 SO5 -- the lines of an order's revision in force, as the Demo's deliveries read them.
+typedef DemoOrderLines = List<StandaloneLine> Function(String workspaceId, String orderId);
 
 class FakeCustomerOrderRepository implements CustomerOrderRepository {
   FakeCustomerOrderRepository({
@@ -134,14 +130,8 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   /// the store (#4623: delivered on the Thursday); and the draft of another
   /// for Hanna Weiss, taken [today].
   void seedTelephoneOrders(String workspaceId, {required DateTime monday, required DateTime today}) {
-    const aprons = StandaloneLine(
-      description: 'Linen apron',
-      quantity: '12',
-      unitCode: 'piece',
-      unitLabel: 'pc',
-      unEceCode: 'C62',
-      unitPrice: '24',
-    );
+    const aprons = StandaloneLine(description: 'Linen apron', quantity: '12', unitCode: 'piece', unitLabel: 'pc',
+        unEceCode: 'C62', unitPrice: '24');
     const workshop = StandaloneLine(
       description: 'Workshop day',
       quantity: '1',
@@ -150,16 +140,8 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       unEceCode: 'DAY',
       unitPrice: '650',
     );
-    const mugs = StandaloneLine(
-      description: 'Mugs',
-      quantity: '6',
-      unitCode: 'piece',
-      unitLabel: 'pc',
-      unEceCode: 'C62',
-      unitPrice: '9.50',
-      supply: 'goods',
-      itemId: 'demo-item-mugs',
-    );
+    const mugs = StandaloneLine(description: 'Mugs', quantity: '6', unitCode: 'piece', unitLabel: 'pc',
+        unEceCode: 'C62', unitPrice: '9.50', supply: 'goods', itemId: 'demo-item-mugs');
     seedConfirmed(
       workspaceId,
       subjectId: 'demo-customer-lumi',
@@ -465,3 +447,54 @@ class _Rev {
   /// The invoice line snapshots of a confirmed revision.
   List<Map<String, Object?>> frozen = const [];
 }
+
+/// A line of a Demo quote or order as the issuer freezes it when the document
+/// is sent or confirmed: the invoice line snapshot (`label`, the exact facts in
+/// `commercial`), never the input. Its amounts are worked out at the Demo
+/// seller's one rate, half up per line; nothing here is a second tax engine.
+/// [l] frozen at [vatPercent] in [currency].
+Map<String, Object?> demoFrozenLine(
+  StandaloneLine l, {
+  required int vatPercent,
+  required String currency,
+}) {
+  final quantity = double.tryParse(l.quantity) ?? 0;
+  final price = double.tryParse(l.unitPrice) ?? 0;
+  final net = (quantity * price * 100).round();
+  final tax = (net * vatPercent / 100).round();
+  return {
+    'kind': 'service',
+    'label': l.description,
+    'supply': l.supply,
+    'quantity': 1,
+    'vat_percent': vatPercent,
+    'amount_cents': net + tax,
+    'vat_category': 'S',
+    'commercial': {
+      'version': 1,
+      'line_id': l.lineId,
+      if (l.serviceId != null) 'service_id': l.serviceId,
+      'quantity': l.quantity,
+      'unit': {'code': l.unitCode, 'label': l.unitLabel, 'un_ece_code': l.unEceCode},
+      'supply': l.supply,
+      'unit_price': {
+        'amount': l.unitPrice,
+        'currency': currency,
+        'basis': l.grossPrice ? 'gross' : 'net',
+        'base_quantity': l.baseQuantity,
+      },
+      'tax_facts': {'category': 'S', 'vat_percent': vatPercent},
+      'amounts': {
+        'currency': currency,
+        'net_minor': '$net',
+        'tax_minor': '$tax',
+        'gross_minor': '${net + tax}',
+        'rule': 'half_up_per_line',
+      },
+    },
+  };
+}
+
+/// The total of frozen lines: the sum of their amounts.
+int demoFrozenTotal(List<Map<String, Object?>> frozen) =>
+    frozen.fold<int>(0, (sum, l) => sum + (l['amount_cents']! as int));
