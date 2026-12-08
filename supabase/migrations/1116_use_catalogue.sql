@@ -67,6 +67,16 @@ alter table public.session_entitlements
   drop constraint session_entitlements_source_kind_check,
   add constraint session_entitlements_source_kind_check check (source_kind in ('sale', 'grant', 'counter', 'migrated')),
   add constraint session_entitlements_migrated check ((source_kind = 'migrated') = (legacy is not null));
+-- what a person holds goes with them: a member row deleted (the sample data cleared, a test's fixture) takes its holdings,
+-- and their uses and freezes, along, whatever deletes it and in whatever order its rows go
+alter table public.session_entitlements
+  drop constraint session_entitlements_workspace_id_member_id_fkey,
+  add constraint session_entitlements_workspace_id_member_id_fkey
+    foreign key (workspace_id, member_id) references public.members (workspace_id, id) on delete cascade;
+alter table public.session_entitlement_freezes
+  drop constraint session_entitlement_freezes_workspace_id_entitlement_id_fkey,
+  add constraint session_entitlement_freezes_workspace_id_entitlement_id_fkey
+    foreign key (workspace_id, entitlement_id) references public.session_entitlements (workspace_id, id) on delete cascade;
 create unique index if not exists session_entitlements_legacy
   on public.session_entitlements (workspace_id, (legacy ->> 'table'), (legacy ->> 'id'))
   where legacy is not null and state <> 'revoked';
@@ -77,7 +87,10 @@ alter table public.session_entitlement_uses
   add column if not exists units int not null default 1 check (units between 1 and 500),
   add column if not exists legacy jsonb check (legacy is null or jsonb_typeof(legacy) = 'object'),
   alter column booking_id drop not null,
-  add constraint session_entitlement_uses_one_booking check ((booking_id is null) <> (reservation_id is null));
+  add constraint session_entitlement_uses_one_booking check ((booking_id is null) <> (reservation_id is null)),
+  drop constraint session_entitlement_uses_workspace_id_entitlement_id_fkey,
+  add constraint session_entitlement_uses_workspace_id_entitlement_id_fkey
+    foreign key (workspace_id, entitlement_id) references public.session_entitlements (workspace_id, id) on delete cascade;
 create unique index if not exists session_entitlement_uses_legacy
   on public.session_entitlement_uses (workspace_id, (legacy ->> 'table'), (legacy ->> 'id')) where legacy is not null;
 
@@ -323,6 +336,10 @@ declare
   v_p public.session_entitlement_products;
   v_id uuid;
 begin
+  -- a member already gone (deleted with their carnets) holds nothing more
+  if not exists (select 1 from public.members m where m.id = p_member_id) then
+    return null;
+  end if;
   select * into v_p from public.session_entitlement_products where id = p_product_id;
   insert into public.session_entitlements as e
     (workspace_id, member_id, product_id, product, sessions_left, valid_from, valid_until, state, source_kind, unit, legacy)
@@ -545,7 +562,7 @@ create trigger guest_passes_use_catalogue after insert or update or delete on pu
   for each row execute function public.use_catalogue_mirror_guest_passes();
 
 -- The share a member holds: one membership in force while it is above 0 % and the member is active. A member who goes
--- has no membership; a member row deleted takes its mirrored holdings with it first.
+-- has no membership; a member row deleted takes its holdings with it (the cascade above).
 create or replace function public.use_catalogue_mirror_share()
 returns trigger
 language plpgsql
@@ -577,8 +594,6 @@ end
 $fn$;
 revoke execute on function public.use_catalogue_mirror_share() from public, anon, authenticated;
 create trigger members_use_catalogue_share after insert or update of subscription_pct, status on public.members
-  for each row execute function public.use_catalogue_mirror_share();
-create trigger members_use_catalogue_gone before delete on public.members
   for each row execute function public.use_catalogue_mirror_share();
 
 -- ── what a person holds ────────────────────────────────────────────────────────────────────────────────

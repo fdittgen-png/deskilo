@@ -10,6 +10,10 @@ declare
   v_p public.session_entitlement_products;
   v_id uuid;
 begin
+  -- a member already gone (deleted with their carnets) holds nothing more
+  if not exists (select 1 from public.members m where m.id = p_member_id) then
+    return null;
+  end if;
   select * into v_p from public.session_entitlement_products where id = p_product_id;
   insert into public.session_entitlements as e
     (workspace_id, member_id, product_id, product, sessions_left, valid_from, valid_until, state, source_kind, unit, legacy)

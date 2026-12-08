@@ -2713,7 +2713,7 @@ constraint session_enrolments.system_company_present CHECK ((company_id IS NOT N
 constraint session_entitlement_freezes.session_entitlement_freezes_apart EXCLUDE USING gist (entitlement_id WITH =, daterange(from_date, to_date, '[]'::text) WITH &&)
 constraint session_entitlement_freezes.session_entitlement_freezes_check CHECK ((to_date >= from_date))
 constraint session_entitlement_freezes.session_entitlement_freezes_pkey PRIMARY KEY (id)
-constraint session_entitlement_freezes.session_entitlement_freezes_workspace_id_entitlement_id_fkey FOREIGN KEY (workspace_id, entitlement_id) REFERENCES session_entitlements(workspace_id, id)
+constraint session_entitlement_freezes.session_entitlement_freezes_workspace_id_entitlement_id_fkey FOREIGN KEY (workspace_id, entitlement_id) REFERENCES session_entitlements(workspace_id, id) ON DELETE CASCADE
 constraint session_entitlement_freezes.session_entitlement_freezes_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
 constraint session_entitlement_freezes.session_entitlement_freezes_workspace_id_frozen_by_member__fkey FOREIGN KEY (workspace_id, frozen_by_member_id) REFERENCES members(workspace_id, id)
 constraint session_entitlement_freezes.session_entitlement_freezes_workspace_id_id_key UNIQUE (workspace_id, id)
@@ -2764,7 +2764,7 @@ constraint session_entitlement_uses.session_entitlement_uses_reservation_id_fkey
 constraint session_entitlement_uses.session_entitlement_uses_state_check CHECK ((state = ANY (ARRAY['used'::text, 'given_back'::text])))
 constraint session_entitlement_uses.session_entitlement_uses_units_check CHECK (((units >= 1) AND (units <= 500)))
 constraint session_entitlement_uses.session_entitlement_uses_workspace_id_booking_id_fkey FOREIGN KEY (workspace_id, booking_id) REFERENCES session_bookings(workspace_id, id)
-constraint session_entitlement_uses.session_entitlement_uses_workspace_id_entitlement_id_fkey FOREIGN KEY (workspace_id, entitlement_id) REFERENCES session_entitlements(workspace_id, id)
+constraint session_entitlement_uses.session_entitlement_uses_workspace_id_entitlement_id_fkey FOREIGN KEY (workspace_id, entitlement_id) REFERENCES session_entitlements(workspace_id, id) ON DELETE CASCADE
 constraint session_entitlement_uses.session_entitlement_uses_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
 constraint session_entitlement_uses.session_entitlement_uses_workspace_id_id_key UNIQUE (workspace_id, id)
 constraint session_entitlement_uses.system_columns_order CHECK ((modified_datetime >= created_datetime))
@@ -2790,7 +2790,7 @@ constraint session_entitlements.session_entitlements_unit_check CHECK (price_uni
 constraint session_entitlements.session_entitlements_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
 constraint session_entitlements.session_entitlements_workspace_id_granted_by_member_id_fkey FOREIGN KEY (workspace_id, granted_by_member_id) REFERENCES members(workspace_id, id)
 constraint session_entitlements.session_entitlements_workspace_id_id_key UNIQUE (workspace_id, id)
-constraint session_entitlements.session_entitlements_workspace_id_member_id_fkey FOREIGN KEY (workspace_id, member_id) REFERENCES members(workspace_id, id)
+constraint session_entitlements.session_entitlements_workspace_id_member_id_fkey FOREIGN KEY (workspace_id, member_id) REFERENCES members(workspace_id, id) ON DELETE CASCADE
 constraint session_entitlements.session_entitlements_workspace_id_product_id_fkey FOREIGN KEY (workspace_id, product_id) REFERENCES session_entitlement_products(workspace_id, id)
 constraint session_entitlements.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint session_entitlements.system_company_present CHECK ((company_id IS NOT NULL))
@@ -5935,7 +5935,7 @@ routine public.use_catalogue_put_credit(p_credit_id uuid) -> uuid | function | d
 routine public.use_catalogue_put_credit_use(r member_credit_uses) -> void | function | definer | volatile | exec:service_role | body:411af8422f7c
 routine public.use_catalogue_put_extension(x quota_extensions) -> void | function | definer | volatile | exec:service_role | body:c310fa54e692
 routine public.use_catalogue_put_guest_pass(g guest_passes) -> void | function | definer | volatile | exec:service_role | body:251950b5fead
-routine public.use_catalogue_put_holding(p_workspace_id uuid, p_member_id uuid, p_product_id uuid, p_legacy jsonb, p_left integer, p_from date, p_until date) -> uuid | function | definer | volatile | exec:service_role | body:f863805c7ff6
+routine public.use_catalogue_put_holding(p_workspace_id uuid, p_member_id uuid, p_product_id uuid, p_legacy jsonb, p_left integer, p_from date, p_until date) -> uuid | function | definer | volatile | exec:service_role | body:41478e90ab46
 routine public.use_catalogue_put_levels(p_workspace_id uuid, p_levels jsonb) -> void | function | definer | volatile | exec:service_role | body:98517f41f2ed
 routine public.use_catalogue_put_product(p_workspace_id uuid, p_legacy jsonb, p_row jsonb) -> uuid | function | definer | volatile | exec:service_role | body:652b18313f7c
 routine public.use_catalogue_share_product(p_workspace_id uuid, p_pct integer) -> uuid | function | definer | volatile | exec:service_role | body:0c4ba8375cf2
@@ -6441,7 +6441,6 @@ trigger members.members_rebalance_credits CREATE TRIGGER members_rebalance_credi
 trigger members.members_return_guard CREATE TRIGGER members_return_guard BEFORE UPDATE OF status ON public.members FOR EACH ROW WHEN (((old.status = 'exited'::text) AND (new.status IS DISTINCT FROM old.status))) EXECUTE FUNCTION members_return_guard()
 trigger members.members_roles_released CREATE TRIGGER members_roles_released AFTER UPDATE OF status ON public.members FOR EACH ROW WHEN (((new.status = 'exited'::text) AND (old.status IS DISTINCT FROM 'exited'::text))) EXECUTE FUNCTION member_roles_released()
 trigger members.members_terms_by_command CREATE TRIGGER members_terms_by_command BEFORE UPDATE OF subscription_pct, status ON public.members FOR EACH ROW EXECUTE FUNCTION members_terms_by_command()
-trigger members.members_use_catalogue_gone CREATE TRIGGER members_use_catalogue_gone BEFORE DELETE ON public.members FOR EACH ROW EXECUTE FUNCTION use_catalogue_mirror_share()
 trigger members.members_use_catalogue_share CREATE TRIGGER members_use_catalogue_share AFTER INSERT OR UPDATE OF subscription_pct, status ON public.members FOR EACH ROW EXECUTE FUNCTION use_catalogue_mirror_share()
 trigger members.members_vies_guard CREATE TRIGGER members_vies_guard BEFORE INSERT OR UPDATE ON public.members FOR EACH ROW EXECUTE FUNCTION members_vies_guard()
 trigger members.members_zero_subscription_guard CREATE TRIGGER members_zero_subscription_guard BEFORE INSERT OR UPDATE OF subscription_pct, overage_policy ON public.members FOR EACH ROW EXECUTE FUNCTION members_zero_subscription_guard()
