@@ -62,7 +62,7 @@ begin
                          or exists (select 1 from public.sessions where workspace_id = p_workspace_id
                                       and state = 'scheduled' and starts_at > now()),
     'session_passes', exists (select 1 from public.session_entitlement_products
-                                where workspace_id = p_workspace_id and active),
+                                where workspace_id = p_workspace_id and active and unit = 'session'),
     -- #4690 one person in several roles: a teacher or a supplier linked to a member or to a business, and no business
     -- asked for a link still to answer
     'shared_roles', (exists (select 1 from public.session_practitioners
