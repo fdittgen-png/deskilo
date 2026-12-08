@@ -3036,9 +3036,11 @@ Tutto ciò che un cliente acquista per usare l'azienda è su una sola pagina: gl
 2. Apra **Impostazioni**, poi **Dati di base**, poi **Catalogo di abbonamenti e carnet**. **Abbonamenti**, **Carnet** e **Usi singoli** elencano ciò che è offerto; **Non più offerti** elenca il resto.
 3. Tocchi un carnet o un abbonamento dello studio per modificarlo qui; **Aggiungi un prodotto** ne crea uno, il pulsante di archivio smette di offrirlo e **Offrire di nuovo** lo rimette in vendita. Le quote e le fasce tariffarie, i carnet, i pacchetti di giorni e i pass ospite aprono ancora la pagina in cui si modificano.
 4. Nella scheda di un membro, **Ciò che possiede** mostra l'abbonamento in corso e gli usi che gli restano in ogni unità.
+5. Con la cassa attiva, il pulsante di cassa di un carnet o di un pacchetto di giorni indica l'articolo di cassa che lo vende. Vendere quell'articolo alla cassa dà al cliente il carnet o le mezze giornate in più del mese; uno scontrino corretto le riprende.
 
 **Da sapere**
 
+- Con il catalogo attivo, un carnet contato in ore paga un appuntamento in base alla sua durata: un appuntamento di due ore ne usa due, e annullarlo le restituisce.
 - Un abbonamento a quota è tariffato secondo la fascia in cui cade la sua quota: cambiare una fascia ne cambia qui il prezzo.
 - Un pacchetto di giorni è valido fino alla fine del mese in cui è stato acquistato; un carnet per i suoi mesi, o senza scadenza.
 - Con il catalogo attivo, una prenotazione di posto oltre la quota del mese usa i carnet del membro contati in mezze giornate, prima quelli che scadono prima; annullare o spostare la prenotazione restituisce le mezze giornate.

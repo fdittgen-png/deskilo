@@ -78128,11 +78128,47 @@ abstract class AppLocalizations {
   /// **'Single uses'**
   String get useCatalogueSingles;
 
+  /// Catalogue page (#4718): under a pass, the till item that sells it.
+  ///
+  /// In en, this message translates to:
+  /// **'Sold at the till as {item}'**
+  String useCatalogueSoldAs(String item);
+
   /// #4718: the sentence under the catalogue page title.
   ///
   /// In en, this message translates to:
   /// **'Everything a customer buys to use the business. Each entry opens the page where it is edited.'**
   String get useCatalogueSubtitle;
+
+  /// Catalogue page (#4718): refusal when the till item already sells another pass.
+  ///
+  /// In en, this message translates to:
+  /// **'That till item already sells another pass.'**
+  String get useCatalogueTillItemTaken;
+
+  /// Catalogue page (#4718): names the till item that sells a carnet or a day package.
+  ///
+  /// In en, this message translates to:
+  /// **'Till key'**
+  String get useCatalogueTillKey;
+
+  /// Catalogue page (#4718): the till key was not saved.
+  ///
+  /// In en, this message translates to:
+  /// **'The till key could not be saved.'**
+  String get useCatalogueTillKeyFailed;
+
+  /// Catalogue page (#4718): the choice that sells the pass at no till item.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sold at the till'**
+  String get useCatalogueTillKeyNone;
+
+  /// Catalogue page (#4718): title of the dialog naming the till item of a pass.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} at the till'**
+  String useCatalogueTillKeyTitle(String name);
 
   /// #4718: title of the Master data page listing every membership, pass and single use.
   ///
