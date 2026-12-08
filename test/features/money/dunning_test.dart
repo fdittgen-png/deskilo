@@ -11,6 +11,7 @@ import 'package:deskilo/features/money/domain/dunning.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/demo_money.dart' show demoDueOn;
 import '../../helpers/mock_providers.dart';
 import '../../helpers/navigation.dart';
 import '../../helpers/screens/invoices.dart' show openInvoice, owedBucketShown, pumpInvoices, seededMoney;
@@ -111,8 +112,9 @@ void main() {
     final shared = <({String name, Uint8List bytes})>[];
     final money = await seededMoney(matched: false);
     // 20 days old — past the 14-day default for level 1.
-    money.invoices[0] = money.invoices[0]
-        .copyWith(issuedAt: kTestNow.subtract(const Duration(days: 20)));
+    // Its due day is frozen at issue (Net 10), so it moves with the issue day.
+    final issued = kTestNow.subtract(const Duration(days: 20));
+    money.invoices[0] = money.invoices[0].copyWith(issuedAt: issued, dueOn: demoDueOn(issued));
     await pumpInvoices(
       tester,
       money: money,
