@@ -15734,6 +15734,10 @@
   "ordersIntro": "Lo que pidieron sus clientes facturados, entre la oferta y la factura. Un pedido confirmado nunca cambia; una modificación es otra revisión. Un pedido no es una factura: no se debe nada hasta que lo facture.",
   "ordersNew": "Nuevo pedido",
   "ordersTitle": "Pedidos de clientes",
+  "ordersToDeliver": "Por entregar",
+  "@ordersToDeliver": {
+    "description": "sales orders: the list filter of the orders with goods left to deliver (#4623 SO4)"
+  },
   "organisationAdd": "Añadir uno de mis negocios",
   "organisationAddNone": "Ninguno de sus negocios puede unirse: cada uno ya está en una organización.",
   "organisationConfirmEnd": "{organisation} termina: {head} vuelve a ser un negocio independiente.",

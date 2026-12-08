@@ -27478,6 +27478,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get ordersTitle => 'Ordini clienti';
 
   @override
+  String get ordersToDeliver => 'Da consegnare';
+
+  @override
   String get organisationAdd => 'Aggiungere una delle mie attività';
 
   @override

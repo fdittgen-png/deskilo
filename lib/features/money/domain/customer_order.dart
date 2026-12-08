@@ -132,6 +132,7 @@ class CustomerOrder {
     this.originQuoteReference,
     this.cancelReason = '',
     this.invoice,
+    this.goodsToDeliver = false,
   });
 
   factory CustomerOrder.fromJson(Object? raw) {
@@ -149,6 +150,7 @@ class CustomerOrder {
       originQuoteId: r.stringOrNull('origin_quote_id'),
       originQuoteReference: r.stringOrNull('origin_quote_reference'),
       cancelReason: r.stringOr('cancel_reason'),
+      goodsToDeliver: r.isTrue('goods_to_deliver'),
       invoice: switch (r.objectOrNull('invoicing')) {
         final i? => (id: i.string('invoice_id'), number: i.stringOrNull('number')),
         null => null,
@@ -177,6 +179,9 @@ class CustomerOrder {
 
   /// #4623 SO3 -- the one invoice the order became, when it did.
   final ({String id, String? number})? invoice;
+
+  /// #4623 SO4 -- goods of the order are left to deliver (the server counts the deliveries of its whole chain).
+  final bool goodsToDeliver;
 
   /// The revision an edit works on: the open draft, else none.
   OrderRevision? get draft => revisions.where((r) => !r.confirmed).lastOrNull;

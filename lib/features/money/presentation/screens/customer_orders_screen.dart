@@ -98,6 +98,7 @@ class _Body extends ConsumerWidget {
               orders: orders.value ?? const <CustomerOrder>[], // empty-ok: the table shows loading while it is not read
               state: orders.hasValue ? RecordsState.ready : RecordsState.loading,
               names: names,
+              deliveriesOn: MoneyViewData.gates(ref).goodsDeliveryOn,
             ),
           },
         ),
@@ -107,13 +108,16 @@ class _Body extends ConsumerWidget {
 }
 
 class _OrdersTable extends StatelessWidget {
-  const _OrdersTable({required this.orders, required this.state, required this.names});
+  const _OrdersTable({required this.orders, required this.state, required this.names, required this.deliveriesOn});
 
   final List<CustomerOrder> orders;
   final RecordsState state;
 
   /// The customers' names by subject.
   final Map<String, String> names;
+
+  /// #4623 SO4 -- goods leave on deliveries: what is ordered and not delivered is a filter.
+  final bool deliveriesOn;
 
   @override
   Widget build(BuildContext context) {
@@ -138,6 +142,7 @@ class _OrdersTable extends StatelessWidget {
       chips: [
         RecordChip(id: 'draft', label: l10n.invoicingStatusDraft, keeps: (o) => o.status == OrderStatus.draft),
         RecordChip(id: 'confirmed', label: l10n.orderStatusConfirmed, keeps: (o) => o.status == OrderStatus.confirmed),
+        if (deliveriesOn) RecordChip(id: 'to-deliver', label: l10n.ordersToDeliver, keeps: (o) => o.goodsToDeliver),
       ],
       amountOf: (o) => switch (o.shown?.totals) {
         final totals? => (currency: totals.currency, minor: totals.totalCents),

@@ -16,7 +16,10 @@ import 'standalone_invoice.dart' show StandaloneLine;
 /// What a delivery is made from. The wire word is [wire].
 enum GoodsDeliverySource {
   invoice('invoice'),
-  quote('quote');
+  quote('quote'),
+
+  /// #4623 SO4 -- a confirmed or invoiced sales order.
+  order('order');
 
   const GoodsDeliverySource(this.wire);
   final String wire;
