@@ -20,6 +20,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:deskilo_vat_declaration/deskilo_vat_declaration.dart';
 
+import '../../time/calendar_days.dart';
 import 'event_repository.dart';
 import 'fixture_clock.dart';
 import 'money/demo_accounting_source_queries.dart';
@@ -88,6 +89,10 @@ const demoStudioPasses = [
 /// #4051 -- the days the Demo business gives its customers to pay: its default payment-term profile, Net 10. An issued
 /// invoice falls due this many days after its issue day, as the server's maturity freeze sets it.
 const demoDueDays = 10;
+
+/// The day an invoice issued at [issuedAt] falls due: [demoDueDays] calendar days after its issue day.
+DateTime demoDueOn(DateTime issuedAt) =>
+    addCalendarDays(DateTime(issuedAt.year, issuedAt.month, issuedAt.day), demoDueDays);
 
 /// #4569 -- the Demo's in-memory money: the store every money port adapter reads and writes, and the adapters
 /// themselves; recorded payments are captured for assertions (they only become ledger credits after confirmation).

@@ -372,7 +372,8 @@ class FakePurchaseRepository
             creditorId: d.summary.supplierId ?? 'supplier-of-$purchaseId',
             creditorName: d.supplierName,
             amountCents: d.grossCents,
-            currency: d.summary.currency,
+            // a bill that names no currency is in the space's own (#4051)
+            currency: d.summary.currency.isEmpty ? functionalCurrency : d.summary.currency,
             dueOn: d.dueOn,
             appliedCents: 0,
             remainingCents: d.grossCents,

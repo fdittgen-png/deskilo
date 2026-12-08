@@ -55,7 +55,8 @@ mixin NoFiledPurchases implements PurchaseRepository {
 
 /// A draft as the server stores it under [id]: its lines numbered from 1,
 /// the next revision, a draft of its kind. A bill names its currency when it
-/// is not the space's; otherwise the demonstration names none.
+/// is not the space's; otherwise the demonstration names none. A bill keeps
+/// its supplier, whom it is owed to once approved (#4051).
 PurchaseDetail demoDraftDetail(String id, PurchaseDraft draft) => PurchaseDetail(
   summary: PurchaseSummary(
     id: id,
@@ -66,6 +67,7 @@ PurchaseDetail demoDraftDetail(String id, PurchaseDraft draft) => PurchaseDetail
     currency: draft is PurchaseBillDraft ? draft.currency ?? '' : '',
     grossCents: draft.lines.fold(0, (sum, l) => sum + l.grossCents),
     receivedOn: draft.originalDate,
+    supplierId: draft is PurchaseBillDraft ? draft.supplierId : null,
   ),
   revision: draft.expectedRevision + 1,
   lines: [

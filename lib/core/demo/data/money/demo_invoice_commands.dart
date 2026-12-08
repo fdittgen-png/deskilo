@@ -9,7 +9,6 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../../codes/dk_code.dart';
-import '../../../time/calendar_days.dart';
 import '../demo_money.dart';
 import 'demo_payment_apply.dart';
 
@@ -93,10 +92,7 @@ class DemoInvoiceCommands implements InvoiceCommands {
         throw const PostgrestException(message: 'invoice already replaced', code: DkCode.dki05);
       }
       if (!_m.invoices[i].isVoided) {
-        _m.invoices[i] = _m.invoices[i].copyWith(
-          voidedAt: _m.clock(),
-          voidedByName: 'Flo',
-        );
+        _m.invoices[i] = _m.invoices[i].copyWith(voidedAt: _m.clock(), voidedByName: 'Flo');
       }
       replacesNumber = _m.invoices[i].number;
     }
@@ -111,8 +107,7 @@ class DemoInvoiceCommands implements InvoiceCommands {
       memberId: memberId,
       number: series.format(counter, _m.clock()),
       issuedAt: _m.clock(),
-      // #4051 -- frozen at issue from the default profile, as invoice_maturity_freeze does
-      dueOn: addCalendarDays(DateTime(_m.clock().year, _m.clock().month, _m.clock().day), demoDueDays),
+      dueOn: demoDueOn(_m.clock()), // #4051 frozen at issue, as invoice_maturity_freeze does
       period: period,
       title: period,
       lines: lines,

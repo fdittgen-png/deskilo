@@ -13,6 +13,7 @@ import 'package:deskilo/core/demo/demo_persona.dart';
 import 'package:deskilo/core/demo/seed/demo_newcomers_seed.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/money/domain/bank/bank_records.dart';
+import 'package:deskilo/features/money/domain/purchase.dart';
 import 'package:deskilo/features/money/providers/bank_statement_providers.dart';
 import 'package:deskilo/features/money/providers/purchase_providers.dart';
 import 'package:deskilo/features/money/providers/supplier_balance_provider.dart';
@@ -221,46 +222,61 @@ void main() {
     expect(lumen.status, isNot(BankLineStatus.matched), reason: 'no reference: it waits for a person');
   });
 
-  testWidgets('walk 4: a supplier bill with a mistyped amount is refused under its field, corrected and saved', skip: true, (
-    tester,
-  ) async {
-    // WIP #4051: the saved bill is a draft awaiting approval (owed only once approved); a 30 px overflow in the bill
-    // dialog at the desk is being traced.
-    final (_, container) = await _open(tester, persona: DemoPersona.owner, to: '/money/purchases');
-    expect(_path(container), '/money/purchases');
-    Future<int> owed() async => (await container.read(supplierBalancesProvider('ws-1').future))
-        .singleWhere((b) => b.supplierId == 'demo-supplier-cleaning' && b.currency == 'EUR')
-        .remainingCents;
-    final before = await owed();
-    final purchases = container.read(purchaseRepositoryProvider) as FakePurchaseRepository;
-    final known = {for (final d in purchases.documents) d.summary.id};
+  testWidgets(
+    'walk 4: a supplier bill with a mistyped amount is refused under its field, corrected, saved and approved',
+    (tester) async {
+      final (_, container) = await _open(tester, persona: DemoPersona.owner, to: '/money/purchases');
+      expect(_path(container), '/money/purchases');
+      Future<int> owed() async =>
+          (await container.read(supplierBalancesProvider('ws-1').future))
+              .singleWhere((b) => b.supplierId == 'demo-supplier-cleaning' && b.currency == 'EUR')
+              .remainingCents;
+      final before = await owed();
+      final purchases = container.read(purchaseRepositoryProvider) as FakePurchaseRepository;
+      final known = {for (final d in purchases.documents) d.summary.id};
 
-    await tester.tap(find.byKey(const ValueKey('add-purchase')));
-    await _settle(tester);
-    await tester.tap(find.byKey(const ValueKey('add-purchase-unpaid')));
-    await _settle(tester);
-    await tester.tap(find.byKey(const ValueKey('purchase-supplier')));
-    await _settle(tester);
-    await tester.tap(find.text('2 · Net & Clair SARL').last);
-    await _settle(tester);
-    await tester.enterText(find.byKey(const ValueKey('purchase-gross')), '12O.50');
-    await tester.ensureVisible(find.byKey(const ValueKey('purchase-save')));
-    await tester.tap(find.byKey(const ValueKey('purchase-save')));
-    await _settle(tester);
-    expect(find.byKey(const ValueKey('purchase-invalid')), findsOneWidget, reason: 'nothing is saved');
-    expect(find.text('Not an amount. Use digits and one decimal separator.'), findsOneWidget);
-    expect(await owed(), before);
+      await tester.tap(find.byKey(const ValueKey('add-purchase')));
+      await _settle(tester);
+      await tester.tap(find.byKey(const ValueKey('add-purchase-unpaid')));
+      await _settle(tester);
+      await tester.tap(find.byKey(const ValueKey('purchase-supplier')));
+      await _settle(tester);
+      await tester.tap(find.text('2 · Net & Clair SARL').last);
+      await _settle(tester);
+      await tester.enterText(find.byKey(const ValueKey('purchase-reference')), 'NC-2026-118');
+      await tester.enterText(find.byKey(const ValueKey('purchase-gross')), '12O.50');
+      await tester.ensureVisible(find.byKey(const ValueKey('purchase-save')));
+      await tester.tap(find.byKey(const ValueKey('purchase-save')));
+      await _settle(tester);
+      expect(find.byKey(const ValueKey('purchase-invalid')), findsOneWidget, reason: 'nothing is saved');
+      expect(find.text('Not an amount. Use digits and one decimal separator.'), findsOneWidget);
+      expect(await owed(), before);
 
-    await tester.enterText(find.byKey(const ValueKey('purchase-gross')), '120.50');
-    await tester.ensureVisible(find.byKey(const ValueKey('purchase-save')));
-    await tester.tap(find.byKey(const ValueKey('purchase-save')));
-    await _settle(tester);
-    expect(find.byKey(const ValueKey('purchase-save')), findsNothing, reason: 'saved');
-    final bill = purchases.documents.singleWhere((d) => !known.contains(d.summary.id));
-    // ignore: avoid_print
-    print('B ${bill.summary.state} ${bill.summary.grossCents} ${bill.supplierName} ${bill.summary.kind}');
-    container.invalidate(supplierBalancesProvider('ws-1'));
-    // ignore: avoid_print
-    print('O ${await owed()} $before');
-  });
+      await tester.enterText(find.byKey(const ValueKey('purchase-gross')), '120.50');
+      await tester.ensureVisible(find.byKey(const ValueKey('purchase-save')));
+      await tester.tap(find.byKey(const ValueKey('purchase-save')));
+      await _settle(tester);
+      expect(find.byKey(const ValueKey('purchase-save')), findsNothing, reason: 'saved');
+      final bill = purchases.documents.singleWhere((d) => !known.contains(d.summary.id));
+      expect(
+        (bill.summary.supplierId, bill.summary.reference, bill.summary.grossCents),
+        ('demo-supplier-cleaning', 'NC-2026-118', 12050),
+      );
+      expect(bill.summary.state, PurchaseState.draft, reason: 'saved, not yet owed');
+
+      // The bill is found by its number in the purchases table, sent for approval and approved; only then is it owed.
+      await tester.enterText(find.byKey(const ValueKey('records-filter')), 'NC-2026-118');
+      await _settle(tester);
+      final row = find.byKey(ValueKey('records-row-${bill.summary.id}'));
+      await tester.ensureVisible(row);
+      await tester.tap(row);
+      await _settle(tester);
+      await tester.tap(find.byKey(const ValueKey('purchase-submit')));
+      await _settle(tester);
+      await tester.tap(find.byKey(const ValueKey('purchase-approve')));
+      await _settle(tester);
+      container.invalidate(supplierBalancesProvider('ws-1'));
+      expect(await owed(), before + 12050, reason: 'what is now owed to Net & Clair');
+    },
+  );
 }
