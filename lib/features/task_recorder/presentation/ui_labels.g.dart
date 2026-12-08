@@ -6312,6 +6312,7 @@ Map<String, _Getter> _part12() => {
   'sitesLevels': (l) => l.sitesLevels,
   'spaceFavoriteAdd': (l) => l.spaceFavoriteAdd,
   'spaceNotWholeBookable': (l) => l.spaceNotWholeBookable,
+  'spaceRentalBandsOverlap': (l) => l.spaceRentalBandsOverlap,
   'spaceRentalPricesHint': (l) => l.spaceRentalPricesHint,
   'spaceScanField': (l) => l.spaceScanField,
   'standaloneFieldDescription': (l) => l.standaloneFieldDescription,

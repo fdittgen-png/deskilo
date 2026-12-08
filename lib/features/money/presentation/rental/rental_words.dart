@@ -14,6 +14,7 @@ String rentalRefusalText(AppLocalizations l10n, Refusal refusal) => switch (refu
   DkCode.dkk39 => l10n.spaceRentalCustomerGone,
   DkCode.dkk40 => l10n.spaceRentalOff,
   DkCode.dkk41 => l10n.spaceRentalBadPlace,
+  DkCode.dkk42 => l10n.spaceRentalBandsOverlap, // #4720
   DkCode.dkk37 => l10n.bookingPlaceHoldsClass,
   PgCode.exclusionViolation => l10n.spaceRentalTaken,
   _ => knownRefusalText(l10n, refusal) ?? l10n.bookChartRefused,

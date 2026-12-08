@@ -2,9 +2,11 @@
 -- #4720 R1 (1118): a place's rental rate card on the shared price rule.
 -- The case rows between the markers are read by test/features/money/domain/price_units_test.dart, which runs the app's
 -- mirror on each: one list, so the server and the app cannot disagree silently. Times are local (Europe/Paris), the
--- half-day boundary 13:00 and the half-day length 4 hours. Rolled back.
+-- half-day boundary 13:00 and the half-day length 4 hours. Then a rate card: lines on a table and on a seat, priced
+-- by band and by the cheapest unit, a seat taking its table's lines only when told to, a rental of a seat and of a
+-- table for a length, and an office priced by its fees as before (the fees are its lines now). Rolled back.
 begin;
-select plan(5);
+select plan(23);
 
 create temp table unit_cases (unit text, gran text, from_local text, to_local text, n int);
 insert into unit_cases values
@@ -99,6 +101,124 @@ select is((select string_agg(format('%s %s +%s', u.unit, g.gran, n), '; ')
                                         'Europe/Paris', pg_temp.rules(g.gran)) <> n),
           null, 'a length of n units holds n units, for every unit');
 select is(public.price_unit_span_end('flat', now(), 1, 'Europe/Paris', '{}'), null, 'a flat price has no length');
+
+-- ── a rate card ──
+create function pg_temp.u(n int) returns uuid language sql as $$
+  select ('00000000-0000-4000-8000-00004720' || lpad(n::text, 4, '0'))::uuid;
+$$;
+insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
+select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated',
+       'rate4720-' || n || '@example.test', '', now(), now(), now()
+  from generate_series(1, 2) n;
+-- 1 the owner, 2 an admin who reads the finances only; a second business with a level of its own
+insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, role_permissions, feature_flags)
+values (pg_temp.u(101), 'Rate card 4720', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), '{"admin": ["viewFinances"], "member": []}',
+        '{"placeBooking": true, "billingCustomers": true, "spaceRental": true}'),
+       (pg_temp.u(102), 'Elsewhere 4720', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), '{}', '{}');
+insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status, joined_at) values
+  (pg_temp.u(201), pg_temp.u(101), pg_temp.u(1), true, true, 'active', '2026-01-01'),
+  (pg_temp.u(202), pg_temp.u(101), pg_temp.u(2), false, true, 'active', '2026-01-01');
+insert into public.members (id, workspace_id, user_id, status, origin, subscription_pct, overage_policy) values
+  (pg_temp.u(204), pg_temp.u(101), null, 'customer', 'delegated', 0, 'blocked');
+insert into public.billing_parties (member_id, workspace_id, company, archived_at) values
+  (pg_temp.u(204), pg_temp.u(101), 'Atelier Voisin SARL', null);
+-- level 301 > office 302 > table 303 > seats 304 (A1), 305 (A2); office 306 on the same level; level 391 elsewhere
+insert into public.levels (id, workspace_id, name) values (pg_temp.u(301), pg_temp.u(101), 'Rez'),
+  (pg_temp.u(391), pg_temp.u(102), 'Ailleurs');
+insert into public.offices (id, workspace_id, level_id, name, x, y, w, h) values
+  (pg_temp.u(302), pg_temp.u(101), pg_temp.u(301), 'Salle Lumière', 0, 0, 10, 10),
+  (pg_temp.u(306), pg_temp.u(101), pg_temp.u(301), 'Cabine', 20, 0, 10, 10);
+insert into public.desks (id, workspace_id, office_id, x, y, w, h) values
+  (pg_temp.u(303), pg_temp.u(101), pg_temp.u(302), 1, 1, 4, 2);
+insert into public.seats (id, workspace_id, desk_id, x, y, name) values
+  (pg_temp.u(304), pg_temp.u(101), pg_temp.u(303), 1, 1, 'A1'),
+  (pg_temp.u(305), pg_temp.u(101), pg_temp.u(303), 2, 1, 'A2');
+
+-- as person n: the text of a scalar, or the refusal's state
+create function pg_temp.q(n int, p_sql text) returns text language plpgsql as $f$
+declare v text;
+begin
+  perform set_config('request.jwt.claims', json_build_object('sub', pg_temp.u(n), 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  execute p_sql into v;
+  execute 'reset role';
+  return coalesce(v, 'null');
+exception when sqlstate 'DKK38' or sqlstate 'DKK40' or sqlstate 'DKK41' or sqlstate 'DKK42' or sqlstate 'DKN01'
+               or sqlstate '23514' or sqlstate '42501' or sqlstate '23P01' or sqlstate 'P0001' then
+  execute 'reset role';
+  return 'ERR ' || sqlstate;
+end $f$;
+create function pg_temp.lines(n int, kind text, place int, lines text) returns text language sql as $$
+  select pg_temp.q(n, format('select public.set_price_rule_lines_v1(%L, %L, %L, %L::jsonb)::text',
+    pg_temp.u(101), kind, pg_temp.u(place), lines));
+$$;
+create function pg_temp.quote(kind text, place int, starts text, ends text, unit text) returns jsonb language sql as $$
+  select pg_temp.q(1, format('select public.price_rule_quote(%L, %L, %L, %L, %L, %L)::text',
+    pg_temp.u(101), kind, pg_temp.u(place), starts, ends, unit))::jsonb;
+$$;
+create function pg_temp.rent(req int, kind text, place int, starts text, unit text, n int) returns jsonb language sql as $$
+  select pg_temp.q(1, format('select public.space_rental_book_v2(%L, %L, %L, %L, %L, %L, %L, %L, null)::text',
+    pg_temp.u(101), pg_temp.u(req), pg_temp.u(204), kind, pg_temp.u(place), starts, unit, n))::jsonb;
+$$;
+
+select is(pg_temp.lines(2, 'desk', 303, '[{"unit":"day","price_minor":12000}]'), 'ERR DKN01',
+          'a finance reader does not price a place');
+select is(pg_temp.lines(1, 'desk', 303, '[{"unit":"day","from_units":1,"to_units":4,"price_minor":12000},
+                                          {"unit":"day","from_units":5,"to_units":19,"price_minor":10000},
+                                          {"unit":"week","price_minor":45000}]'), '',
+          'the owner prices a table by the day in two bands and by the week');
+select is(pg_temp.lines(1, 'seat', 304, '[{"unit":"hour","price_minor":800}]'), '', 'and a seat by the hour');
+select is((select string_agg(l.unit || ':' || l.from_units || '-' || coalesce(l.to_units::text, '') || ':' || l.currency, ',' order by l.unit, l.from_units)
+             from public.price_rule_lines l where l.desk_id = pg_temp.u(303) or l.seat_id = pg_temp.u(304)),
+          'day:1-4:EUR,day:5-19:EUR,hour:1-:EUR,week:1-:EUR', 'the lines are kept on their table and their seat');
+select is(pg_temp.lines(1, 'level', 391, '[{"unit":"day","price_minor":1000}]'), 'ERR DKK41',
+          'a place of another business is refused');
+select throws_ok($$insert into public.price_rule_lines (workspace_id, desk_id, seat_id, unit, price_minor, currency)
+                   values ('00000000-0000-4000-8000-000047200101', '00000000-0000-4000-8000-000047200303',
+                           '00000000-0000-4000-8000-000047200304', 'day', 100, 'EUR')$$, '23514', null,
+                 'a line has exactly one owner');
+select is(pg_temp.lines(1, 'office', 302, '[{"unit":"day","from_units":1,"to_units":4,"price_minor":12000},
+                                            {"unit":"day","from_units":3,"to_units":6,"price_minor":11000}]'),
+          'ERR DKK42', 'the bands of one place and unit do not overlap');
+
+-- three days at the day price; six days are cheaper as a week, unless the length is chosen in days
+select is(pg_temp.quote('desk', 303, '2026-12-14 00:00+01', '2026-12-17 00:00+01', 'day') ->> 'amount_minor', '36000',
+          'three days: the first band, 3 × 120 €');
+select is((select q ->> 'unit' || ' ' || (q ->> 'amount_minor')
+             from pg_temp.quote('desk', 303, '2026-12-14 00:00+01', '2026-12-20 00:00+01', null) q),
+          'week 45000', 'six days with no unit chosen: the week is the cheapest');
+select is(pg_temp.quote('desk', 303, '2026-12-14 00:00+01', '2026-12-20 00:00+01', 'day') ->> 'amount_minor', '60000',
+          'six days chosen in days: the second band, 6 × 100 €');
+
+-- a seat without lines has no price, and takes its table's only when told to
+select is(pg_temp.quote('seat', 305, '2026-12-14 00:00+01', '2026-12-15 00:00+01', null), 'null'::jsonb,
+          'a seat without lines has no price');
+select is(pg_temp.q(1, format('select public.set_price_rule_fallback_v1(%L, ''seat'', %L, true)::text',
+                              pg_temp.u(101), pg_temp.u(305))), '', 'the owner lets the seat take its table''s prices');
+select is((select q ->> 'owner_kind' || ' ' || (q ->> 'amount_minor')
+             from pg_temp.quote('seat', 305, '2026-12-14 00:00+01', '2026-12-15 00:00+01', null) q),
+          'desk 12000', 'the seat is priced by its table''s line, and the quote says so');
+
+-- a rental of a seat for three hours, and of the table for two days
+select is((select r ->> 'amount_cents' || ' ' || (r ->> 'unit') || ' ' || (r ->> 'units')
+             from pg_temp.rent(401, 'seat', 304, '2026-12-21 09:00+01', 'hour', 3) r),
+          '2400 hour 3', 'a seat rented for three hours: 3 × 8 €');
+select is((select r.rental_unit || ' ' || to_char(r.ends_at at time zone 'Europe/Paris', 'HH24:MI') || ' ' ||
+                  (c.price_line_id = (select l.id from public.price_rule_lines l where l.seat_id = pg_temp.u(304)))::text
+             from public.reservations r join public.reservation_charges c on c.reservation_id = r.id
+            where r.seat_id = pg_temp.u(304) and r.rented),
+          'hour 12:00 true', 'the length set the end, and the charge names the seat''s line');
+select is((pg_temp.rent(402, 'desk', 303, '2026-12-22 09:00+01', 'day', 2) ->> 'amount_cents'), '24000',
+          'the table rented for two days: 2 × 120 €');
+
+-- an office priced by its fees, as before: the fees are its lines
+select is(pg_temp.q(1, format('select public.set_space_rental_fees_v1(%L, %L, null, %L::jsonb)::text', pg_temp.u(101),
+                              pg_temp.u(306), '[{"unit":"hour","fee_cents":3000},{"unit":"day","fee_cents":15000}]')), '',
+          'the owner prices an office by its fees');
+select is((pg_temp.q(1, format('select public.space_rental_book_v1(%L, %L, %L, %L, null, %L, %L)::text', pg_temp.u(101),
+                               pg_temp.u(403), pg_temp.u(204), pg_temp.u(306), '2026-12-23 08:00+01',
+                               '2026-12-23 18:00+01'))::jsonb ->> 'amount_cents'), '15000',
+          'its rental is charged the cheapest total of its fees');
 
 select * from finish();
 rollback;
