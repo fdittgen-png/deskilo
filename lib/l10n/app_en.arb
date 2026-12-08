@@ -35773,6 +35773,31 @@
       }
     }
   },
+  "orderInvoice": "Invoice this order",
+  "@orderInvoice": {
+    "description": "sales orders: a confirmed order invoiced (#4623 SO3)"
+  },
+  "orderInvoiceConfirmed": "Confirmed: {amount}",
+  "@orderInvoiceConfirmed": {
+    "description": "sales orders: a confirmed order invoiced (#4623 SO3): the total the order froze, formatted with its currency",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "orderInvoiceDiffers": "This invoice differs from what the order froze (the date, the customer's details or the tax facts changed). Review it before issuing.",
+  "@orderInvoiceDiffers": {
+    "description": "sales orders: a confirmed order invoiced (#4623 SO3)"
+  },
+  "orderInvoiceIntro": "Check the invoice before it is issued. It is made from the confirmed order, for the dates below; nothing is issued until you confirm.",
+  "@orderInvoiceIntro": {
+    "description": "sales orders: a confirmed order invoiced (#4623 SO3)"
+  },
+  "orderInvoiceNeedsReview": "The invoice now differs from what the order froze. Check it again and confirm that you reviewed it.",
+  "@orderInvoiceNeedsReview": {
+    "description": "sales orders: a confirmed order invoiced (#4623 SO3)"
+  },
   "orderNoCustomers": "Add a billing customer first: an order is taken from one.",
   "@orderNoCustomers": {
     "description": "sales orders: the orders list, editor and page (#4623)"

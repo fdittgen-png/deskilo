@@ -70,7 +70,7 @@ alter table public.customer_orders
     foreign key (workspace_id, origin_quote_id) references public.customer_quotes (workspace_id, id) on delete cascade;
 
 -- ── 2. an order names its payment terms ───────────────────────────────────────────────────────────────
--- audience: who reads an order reads the terms it names
+-- audience: all row readers (who reads an order reads the terms it names; who reads an invoice draft, its order)
 alter table public.customer_order_revisions
   add column payment_term_profile_id uuid references public.payment_term_profiles (id) on delete restrict;
 

@@ -70,7 +70,16 @@ class FakeCustomerQuoteRepository implements CustomerQuoteRepository {
       lines: accepted.lines,
       customerReference: accepted.purchaseOrder.isNotEmpty ? accepted.purchaseOrder : accepted.buyerReference,
       notes: accepted.notes,
+      termsProfileId: accepted.termsProfileId,
     );
+  }
+
+  /// #4623 SO3 -- the order of [quoteId] was invoiced: the quote is converted, its one initial invoice that one.
+  void convertedByOrder(String workspaceId, String quoteId, ({String id, String? number}) invoice) {
+    _find(workspaceId, quoteId)
+      ..status = QuoteStatus.converted
+      ..invoiceId = invoice.id
+      ..invoiceNumber = invoice.number;
   }
 
   DemoTable<_Quote> _of(String workspaceId) =>

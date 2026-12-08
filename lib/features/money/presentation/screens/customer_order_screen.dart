@@ -27,6 +27,7 @@ import '../../application/customer_order_commands.dart';
 import '../../domain/customer_order.dart';
 import '../../providers/billing_customer_providers.dart';
 import '../../providers/customer_order_providers.dart';
+import '../orders/order_invoice_sheet.dart';
 import '../orders/order_page_parts.dart';
 import '../orders/order_text.dart';
 import '../quotes/quote_text.dart';
@@ -113,10 +114,38 @@ class _CustomerOrderScreenState extends ConsumerState<CustomerOrderScreen> {
   }
 
   /// What the issuer does now, the main action last: a draft is edited and confirmed.
+  /// The invoicing sheet; the order is read again when it closes with something done.
+  Future<void> _invoice(String workspaceId, CustomerOrder order) async {
+    final done = await OrderInvoicing.show(context, workspaceId: workspaceId, order: order);
+    if (!done || !mounted) return;
+    ref
+      ..invalidate(customerOrdersProvider(workspaceId))
+      ..invalidate(customerOrderProvider((workspaceId: workspaceId, orderId: widget.orderId)));
+  }
+
   List<Widget> _actions(String workspaceId, CustomerOrder order) {
     final l10n = context.l10n;
     final draft = order.draft;
-    if (draft == null) return const [];
+    // #4623 SO3 -- a confirmed order is invoiced; an invoiced one opens its invoice
+    if (order.invoice case final invoice?) {
+      return [
+        FilledButton(
+          key: const ValueKey('order-open-invoice'),
+          onPressed: () => context.go(Routes.invoice(invoice.id)),
+          child: Text(l10n.quoteConvertOpenInvoice, textAlign: TextAlign.center),
+        ),
+      ];
+    }
+    if (draft == null) {
+      if (order.status != OrderStatus.confirmed) return const [];
+      return [
+        FilledButton(
+          key: const ValueKey('order-invoice'),
+          onPressed: _busy ? null : () => unawaited(_invoice(workspaceId, order)),
+          child: Text(l10n.orderInvoice, textAlign: TextAlign.center),
+        ),
+      ];
+    }
     return [
       OutlinedButton(
         key: const ValueKey('order-edit'),
@@ -149,7 +178,7 @@ class _CustomerOrderScreenState extends ConsumerState<CustomerOrderScreen> {
     // they stay away, so nothing is offered on an answer of before.
     // #4414 kept: a guard on the actions, the failure is drawn by AsyncReadBody
     final order = read == null || read.hasError ? null : read.value;
-    final acts = id != null && order != null && canIssue && order.openForActions;
+    final acts = id != null && order != null && canIssue && (order.openForActions || order.invoice != null);
     final actions = acts ? _actions(id, order) : const <Widget>[];
     return Scaffold(
       appBar: AppBar(

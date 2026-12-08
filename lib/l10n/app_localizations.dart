@@ -43240,6 +43240,36 @@ abstract class AppLocalizations {
   /// **'The order is not complete yet: {missing}.'**
   String orderIncomplete(String missing);
 
+  /// sales orders: a confirmed order invoiced (#4623 SO3)
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice this order'**
+  String get orderInvoice;
+
+  /// sales orders: a confirmed order invoiced (#4623 SO3): the total the order froze, formatted with its currency
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed: {amount}'**
+  String orderInvoiceConfirmed(String amount);
+
+  /// sales orders: a confirmed order invoiced (#4623 SO3)
+  ///
+  /// In en, this message translates to:
+  /// **'This invoice differs from what the order froze (the date, the customer\'s details or the tax facts changed). Review it before issuing.'**
+  String get orderInvoiceDiffers;
+
+  /// sales orders: a confirmed order invoiced (#4623 SO3)
+  ///
+  /// In en, this message translates to:
+  /// **'Check the invoice before it is issued. It is made from the confirmed order, for the dates below; nothing is issued until you confirm.'**
+  String get orderInvoiceIntro;
+
+  /// sales orders: a confirmed order invoiced (#4623 SO3)
+  ///
+  /// In en, this message translates to:
+  /// **'The invoice now differs from what the order froze. Check it again and confirm that you reviewed it.'**
+  String get orderInvoiceNeedsReview;
+
   /// sales orders: the orders list, editor and page (#4623)
   ///
   /// In en, this message translates to:

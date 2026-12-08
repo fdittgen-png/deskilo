@@ -15693,6 +15693,31 @@
     }
   },
   "orderIncomplete": "Der Auftrag ist noch nicht vollständig: {missing}.",
+  "orderInvoice": "Diesen Auftrag berechnen",
+  "@orderInvoice": {
+    "description": "sales orders: a confirmed order invoiced (#4623 SO3)"
+  },
+  "orderInvoiceConfirmed": "Bestätigt: {amount}",
+  "@orderInvoiceConfirmed": {
+    "description": "sales orders: a confirmed order invoiced (#4623 SO3): the total the order froze, formatted with its currency",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "orderInvoiceDiffers": "Diese Rechnung weicht von dem ab, was der Auftrag festgeschrieben hat (das Datum, die Angaben des Kunden oder die Steuerdaten haben sich geändert). Prüfen Sie sie vor dem Ausstellen.",
+  "@orderInvoiceDiffers": {
+    "description": "sales orders: a confirmed order invoiced (#4623 SO3)"
+  },
+  "orderInvoiceIntro": "Prüfen Sie die Rechnung, bevor sie ausgestellt wird. Sie entsteht aus dem bestätigten Auftrag, für die Daten unten; nichts wird ausgestellt, bevor Sie bestätigen.",
+  "@orderInvoiceIntro": {
+    "description": "sales orders: a confirmed order invoiced (#4623 SO3)"
+  },
+  "orderInvoiceNeedsReview": "Die Rechnung weicht jetzt von dem ab, was der Auftrag festgeschrieben hat. Prüfen Sie sie erneut und bestätigen Sie, dass Sie sie geprüft haben.",
+  "@orderInvoiceNeedsReview": {
+    "description": "sales orders: a confirmed order invoiced (#4623 SO3)"
+  },
   "orderNoCustomers": "Legen Sie zuerst einen Rechnungskunden an: Ein Auftrag kommt von einem von ihnen.",
   "orderNoInvoiceYet": "Ein bestätigter Auftrag ist keine Rechnung: Nichts ist geschuldet oder gebucht, bevor er in Rechnung gestellt wird.",
   "orderNotAllowedAction": "Sie dürfen das mit Aufträgen in diesem Unternehmen nicht tun.",

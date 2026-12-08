@@ -291,6 +291,7 @@ void main() {
       lines: const [_aprons],
       customerReference: 'PO-77',
       notes: '',
+      termsProfileId: null,
     );
     final made = await setup.orders.fromQuote(setup.workspaceId, 'quote-9');
     expect(made.orderId, 'order-3');

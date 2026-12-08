@@ -27478,6 +27478,26 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get orderInvoice => 'Facturer cette commande';
+
+  @override
+  String orderInvoiceConfirmed(String amount) {
+    return 'Confirmé : $amount';
+  }
+
+  @override
+  String get orderInvoiceDiffers =>
+      'Cette facture diffère de ce que la commande a figé (la date, les coordonnées du client ou les faits fiscaux ont changé). Vérifiez-la avant de l\'émettre.';
+
+  @override
+  String get orderInvoiceIntro =>
+      'Vérifiez la facture avant qu\'elle soit émise. Elle est faite à partir de la commande confirmée, pour les dates ci-dessous ; rien n\'est émis avant votre confirmation.';
+
+  @override
+  String get orderInvoiceNeedsReview =>
+      'La facture diffère désormais de ce que la commande a figé. Vérifiez-la de nouveau et confirmez l\'avoir examinée.';
+
+  @override
   String get orderNoCustomers =>
       'Ajoutez d\'abord un client facturé : une commande est prise auprès de l\'un d\'eux.';
 

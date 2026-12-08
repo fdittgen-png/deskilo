@@ -44,5 +44,30 @@
         "type": "String"
       }
     }
+  },
+  "orderInvoice": "Facturer cette commande",
+  "@orderInvoice": {
+    "description": "sales orders: a confirmed order invoiced (#4623 SO3)"
+  },
+  "orderInvoiceIntro": "Vérifiez la facture avant qu'elle soit émise. Elle est faite à partir de la commande confirmée, pour les dates ci-dessous ; rien n'est émis avant votre confirmation.",
+  "@orderInvoiceIntro": {
+    "description": "sales orders: a confirmed order invoiced (#4623 SO3)"
+  },
+  "orderInvoiceConfirmed": "Confirmé : {amount}",
+  "@orderInvoiceConfirmed": {
+    "description": "sales orders: a confirmed order invoiced (#4623 SO3): the total the order froze, formatted with its currency",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "orderInvoiceDiffers": "Cette facture diffère de ce que la commande a figé (la date, les coordonnées du client ou les faits fiscaux ont changé). Vérifiez-la avant de l'émettre.",
+  "@orderInvoiceDiffers": {
+    "description": "sales orders: a confirmed order invoiced (#4623 SO3)"
+  },
+  "orderInvoiceNeedsReview": "La facture diffère désormais de ce que la commande a figé. Vérifiez-la de nouveau et confirmez l'avoir examinée.",
+  "@orderInvoiceNeedsReview": {
+    "description": "sales orders: a confirmed order invoiced (#4623 SO3)"
   }
 }

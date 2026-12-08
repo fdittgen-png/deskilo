@@ -10,6 +10,9 @@
 // #4623 SO2 -- an accepted quote becomes an order (fromQuote), read from the
 // space's quotes through [FakeCustomerOrderRepository.quoteOf]: one quote, at
 // most one order.
+// #4623 SO3 -- a confirmed order is invoiced once (prepareInvoice, invoice), as
+// a quote's conversion is: the invoice the Demo names, the order invoiced, and
+// the quote behind it converted through [FakeCustomerOrderRepository.quoteInvoiced].
 import '../../../features/money/domain/customer_order.dart';
 import '../../time/calendar_days.dart';
 import '../demo_table.dart';
@@ -47,6 +50,11 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   /// accepted).
   DemoQuoteForOrder? Function(String workspaceId, String quoteId) quoteOf = _noQuote;
   static DemoQuoteForOrder? _noQuote(String workspaceId, String quoteId) => null;
+
+  /// #4623 SO3 -- told when the order of [quoteId] is invoiced: the quote is converted with the same invoice.
+  void Function(String workspaceId, String quoteId, ({String id, String? number}) invoice) quoteInvoiced = _noQuoteInvoiced;
+  static void _noQuoteInvoiced(String workspaceId, String quoteId, ({String id, String? number}) invoice) {}
+  int _invoice = 950;
 
   /// The order made from [quoteId], as the quote names it: its id, its number and its state.
   ({String id, String? reference, String status})? orderOfQuote(String workspaceId, String quoteId) {
@@ -166,6 +174,10 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     'origin_quote_id': o.quoteId,
     'origin_quote_reference': o.quoteReference,
     'cancel_reason': o.cancelReason,
+    'invoicing': switch (o.invoice) {
+      final i? => {'invoice_id': i.id, 'number': i.number},
+      null => null,
+    },
     'revisions': [
       for (final r in o.revisions)
         {
@@ -179,6 +191,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
           'lines': r.confirmed ? r.frozen : [for (final l in r.lines) l.toWire()],
           'totals': r.confirmed ? {'total_cents': r.totalCents, 'currency': currency} : null,
           'superseded': r.superseded,
+          'payment_term_profile_id': r.termsProfileId,
         },
     ],
   });
@@ -226,6 +239,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       ..buyerReference = input.buyerReference
       ..notes = input.notes
       ..lines = _withIds(input.lines);
+    if (input.terms case final terms?) rev.termsProfileId = terms.profileId;
     if (orderId == null) {
       _of(workspaceId).add(o);
     } else {
@@ -276,7 +290,8 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     final next = _Rev(last.revision + 1, last.orderedOn, last.lines)
       ..requestedOn = last.requestedOn
       ..buyerReference = last.buyerReference
-      ..notes = last.notes;
+      ..notes = last.notes
+      ..termsProfileId = last.termsProfileId;
     o.revisions.add(next);
     return OrderSaved(orderId: o.id, revision: next.revision, version: next.version);
   }
@@ -314,13 +329,61 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     final quote = quoteOf(workspaceId, quoteId) ?? (throw const OrderRefusal(OrderRefusalKind.state));
     final rev = _Rev(1, on, _withIds(quote.lines))
       ..buyerReference = quote.customerReference
-      ..notes = quote.notes;
+      ..notes = quote.notes
+      ..termsProfileId = quote.termsProfileId;
     final o = _Order('order-${_next++}', quote.subjectId)
       ..quoteId = quoteId
       ..quoteReference = quote.reference
       ..revisions.add(rev);
     _of(workspaceId).add(o);
     return o;
+  }
+
+  /// The revision an order is invoiced from: the confirmed one in force; an open amendment refuses.
+  _Rev _inForce(_Order o) {
+    if (o.status != OrderStatus.confirmed || o.invoice != null) throw const OrderRefusal(OrderRefusalKind.state);
+    if (o.revisions.any((r) => !r.confirmed)) throw const OrderRefusal(OrderRefusalKind.state);
+    return o.revisions.lastWhere((r) => r.confirmed && !r.superseded);
+  }
+
+  @override
+  Future<QuoteConversionPrep> prepareInvoice(
+    String workspaceId,
+    String orderId, {
+    required DateTime serviceDate,
+    required DateTime dueOn,
+  }) async {
+    _check('prepareInvoice', write: true);
+    final rev = _inForce(_find(workspaceId, orderId));
+    return QuoteConversionPrep(
+      draftRevision: 1,
+      missing: dueOn.isBefore(serviceDate) ? const ['due_on'] : const [],
+      acceptedTotalCents: rev.totalCents,
+      wouldBeTotalCents: rev.totalCents,
+      currency: currency,
+      contextChanged: false,
+      reviewDigest: 'demo-$orderId-${rev.totalCents}',
+    );
+  }
+
+  @override
+  Future<QuoteConverted> invoice(
+    String workspaceId,
+    String orderId, {
+    required int draftRevision,
+    required String requestId,
+    String? reviewedDigest,
+  }) async {
+    _check('invoice', write: true);
+    final o = _find(workspaceId, orderId);
+    if (o.invoice case final done?) return QuoteConverted(invoiceId: done.id, number: done.number, replayed: true);
+    _inForce(o);
+    final made = (id: 'demo-order-invoice-${o.id}', number: 'INV-${(_invoice++).toString().padLeft(4, '0')}');
+    o
+      ..invoice = made
+      ..status = OrderStatus.invoiced;
+    if (o.quoteId case final quoteId?) quoteInvoiced(workspaceId, quoteId, made);
+    return QuoteConverted(invoiceId: made.id, number: made.number, replayed: false);
   }
 
   /// Seeds the order of the accepted quote [quoteId], taken and confirmed on [on].
@@ -340,6 +403,7 @@ typedef DemoQuoteForOrder = ({
   List<StandaloneLine> lines,
   String customerReference,
   String notes,
+  String? termsProfileId,
 });
 
 class _Order {
@@ -352,6 +416,7 @@ class _Order {
   String cancelReason = '';
   String? quoteId;
   String? quoteReference;
+  ({String id, String? number})? invoice;
   final List<_Rev> revisions = [];
 }
 
@@ -368,6 +433,7 @@ class _Rev {
   bool confirmed = false;
   bool superseded = false;
   int totalCents = 0;
+  String? termsProfileId;
 
   /// The invoice line snapshots of a confirmed revision.
   List<Map<String, Object?>> frozen = const [];
