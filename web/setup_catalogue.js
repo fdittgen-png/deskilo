@@ -830,6 +830,10 @@ window.SETUP_REGISTRY={
   [
    "salesOrders",
    false
+  ],
+  [
+   "useCatalogue",
+   false
   ]
  ],
  "requires": {
@@ -982,7 +986,8 @@ window.SETUP_REGISTRY={
   "sessionPasses": "sessions",
   "promotions": "services",
   "spaceRental": "placeBooking",
-  "salesOrders": "billingCustomers"
+  "salesOrders": "billingCustomers",
+  "useCatalogue": "moneyTab"
  },
  "availableIn": {
   "recapitulativeStatement": [
@@ -2073,6 +2078,7 @@ window.SETUP_PROCESSES=[
      "memberPaymentTerms",
      "paymentTermProfiles",
      "carnets",
+     "useCatalogue",
      "counterReceipts",
      "counterTillSessions",
      "counterOfflineCash",
@@ -2532,7 +2538,8 @@ window.SETUP_LEVELS={
       "invoiceCreditNotes",
       "sessions",
       "sessionPasses",
-      "salesOrders"
+      "salesOrders",
+      "useCatalogue"
      ],
      "needs": {}
     }

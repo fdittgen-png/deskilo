@@ -82,6 +82,7 @@ signed-out on  /money/accounting/chart -> /auth
 signed-out on  /money/accounting/exports -> /auth
 signed-out on  /money/bank-accounts -> /auth
 signed-out on  /money/cash -> /auth
+signed-out on  /money/catalogue -> /auth
 signed-out on  /money/customers -> /auth
 signed-out on  /money/engagements -> /auth
 signed-out on  /money/engagements/:id -> /auth
@@ -294,6 +295,7 @@ signed-out off /money/accounting/chart -> /auth
 signed-out off /money/accounting/exports -> /auth
 signed-out off /money/bank-accounts -> /auth
 signed-out off /money/cash -> /auth
+signed-out off /money/catalogue -> /auth
 signed-out off /money/customers -> /auth
 signed-out off /money/engagements -> /auth
 signed-out off /money/engagements/:id -> /auth
@@ -506,6 +508,7 @@ no-space on  /money/accounting/chart -> /me
 no-space on  /money/accounting/exports -> /me
 no-space on  /money/bank-accounts -> /me
 no-space on  /money/cash -> /me
+no-space on  /money/catalogue -> /me
 no-space on  /money/customers -> /me
 no-space on  /money/engagements -> /me
 no-space on  /money/engagements/:id -> /me
@@ -718,6 +721,7 @@ no-space off /money/accounting/chart -> /me
 no-space off /money/accounting/exports -> /me
 no-space off /money/bank-accounts -> /me
 no-space off /money/cash -> /me
+no-space off /money/catalogue -> /me
 no-space off /money/customers -> /me
 no-space off /money/engagements -> /me
 no-space off /money/engagements/:id -> /me
@@ -930,6 +934,7 @@ member on  /money/accounting/chart -> /calendar
 member on  /money/accounting/exports -> /calendar
 member on  /money/bank-accounts -> /calendar
 member on  /money/cash -> /calendar
+member on  /money/catalogue -> /calendar
 member on  /money/customers -> /calendar
 member on  /money/engagements -> /calendar
 member on  /money/engagements/:id -> /calendar
@@ -1142,6 +1147,7 @@ member off /money/accounting/chart -> /messages
 member off /money/accounting/exports -> /messages
 member off /money/bank-accounts -> /messages
 member off /money/cash -> /messages
+member off /money/catalogue -> /messages
 member off /money/customers -> /messages
 member off /money/engagements -> /messages
 member off /money/engagements/:id -> /messages
@@ -1354,6 +1360,7 @@ admin on  /money/accounting/chart -> /money
 admin on  /money/accounting/exports -> /money
 admin on  /money/bank-accounts -> /money
 admin on  /money/cash -> (open)
+admin on  /money/catalogue -> /calendar
 admin on  /money/customers -> /money
 admin on  /money/engagements -> /money
 admin on  /money/engagements/:id -> /money
@@ -1567,6 +1574,7 @@ admin off /money/accounting/chart -> /messages
 admin off /money/accounting/exports -> /messages
 admin off /money/bank-accounts -> /messages
 admin off /money/cash -> /messages
+admin off /money/catalogue -> /messages
 admin off /money/customers -> /messages
 admin off /money/engagements -> /messages
 admin off /money/engagements/:id -> /messages
@@ -1779,6 +1787,7 @@ owner on  /money/accounting/chart -> /money
 owner on  /money/accounting/exports -> /money
 owner on  /money/bank-accounts -> /money
 owner on  /money/cash -> (open)
+owner on  /money/catalogue -> /money
 owner on  /money/customers -> /money
 owner on  /money/engagements -> /money
 owner on  /money/engagements/:id -> /money
@@ -1992,6 +2001,7 @@ owner off /money/accounting/chart -> /messages
 owner off /money/accounting/exports -> /messages
 owner off /money/bank-accounts -> /messages
 owner off /money/cash -> /messages
+owner off /money/catalogue -> /messages
 owner off /money/customers -> /messages
 owner off /money/engagements -> /messages
 owner off /money/engagements/:id -> /messages

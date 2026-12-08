@@ -1,0 +1,41 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #4718 -- the catalogue as the server keeps it (1116): its entries are the rows of `session_entitlement_products`, read
+// under the table's row policies; what a person holds is `use_catalogue_balance_v1`.
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+import '../../../core/data/paged_fetch.dart' show fetchAllPages;
+import '../domain/use_catalogue.dart';
+
+class SupabaseUseCatalogueRepository implements UseCatalogueRepository {
+  SupabaseUseCatalogueRepository(this._client);
+
+  final SupabaseClient _client;
+
+  static const _table = 'session_entitlement_products';
+
+  @override
+  Future<List<CatalogueEntry>> entries(String workspaceId) async {
+    final rows = await fetchAllPages(
+      table: _table,
+      build: () => _client
+          .from(_table)
+          .select(
+            'id, kind, unit, name, price_minor, currency, active, legacy, sessions, validity_rule, validity_days, '
+            'validity_months, share_pct, quota, quota_period, fee_rule',
+          )
+          .eq('workspace_id', workspaceId)
+          .order('name', ascending: true),
+    );
+    return [for (final row in rows) ?CatalogueEntry.fromRow(row)];
+  }
+
+  @override
+  Future<HeldUses> held(String workspaceId, String memberId) async =>
+      HeldUses.fromJson(
+        await _client.rpc<Object?>(
+          'use_catalogue_balance_v1',
+          params: {'p_workspace_id': workspaceId, 'p_member_id': memberId},
+        ),
+      );
+}
