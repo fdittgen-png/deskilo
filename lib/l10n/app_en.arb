@@ -47548,6 +47548,14 @@
   "@sessionPlannerEmpty": {
     "description": "#3636 the week planner at the desk"
   },
+  "sessionPlannerKeptBody": "Somebody booked these dates, so they keep their old time, room and practitioner. Change them one by one if they should move too.",
+  "@sessionPlannerKeptBody": {
+    "description": "#3636 the week planner after Publish: why the listed booked dates did not move"
+  },
+  "sessionPlannerKeptTitle": "Booked dates kept as they were",
+  "@sessionPlannerKeptTitle": {
+    "description": "#3636 the week planner after Publish: the booked sessions the publication left as they were (1131)"
+  },
   "sessionPlannerNew": "New class",
   "@sessionPlannerNew": {
     "description": "#3636 the week planner at the desk: its draft and its publication"

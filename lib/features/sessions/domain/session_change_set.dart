@@ -4,7 +4,7 @@
 // timetable until they are published together (1092). A change is an entry made or changed (its whole shape, as the
 // timetable's form writes it), or one date of an entry moved, restaffed or cancelled; each is planned on the revision of
 // its entry. Drag, form and keys all make one of these; the server applies them in order, all or none.
-import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show clockFromMinutes, isoDay;
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader, clockFromMinutes, isoDay;
 import 'package:meta/meta.dart';
 
 import 'session_timetable.dart';
@@ -148,6 +148,30 @@ class PublishRefusal {
   final String? day;
 }
 
+/// A booked session a publication left as it was (1131): its time, room and practitioner stay the old ones.
+typedef KeptSession = ({String sessionId, DateTime startsAt, String serviceId});
+
+/// What a publication did: how many changes it applied, and the booked sessions it kept, in the order they start.
+@immutable
+class PlanPublished {
+  const PlanPublished({required this.applied, this.kept = const []});
+
+  /// session_change_set_publish's answer.
+  factory PlanPublished.fromJson(Object? json) {
+    final r = JsonReader.of(json, context: 'session_change_set_publish');
+    return PlanPublished(
+      applied: r.list('applied').length,
+      kept: [
+        for (final s in r.list('kept').map((k) => JsonReader.of(k, context: 'session_change_set_publish.kept')))
+          (sessionId: s.string('session_id'), startsAt: s.dateTime('starts_at'), serviceId: s.string('service_id')),
+      ],
+    );
+  }
+
+  final int applied;
+  final List<KeptSession> kept;
+}
+
 /// Where a business's drafts are kept and published.
 abstract interface class SessionChangeSetPort {
   /// The business's open draft, the latest; null when it has none.
@@ -156,6 +180,6 @@ abstract interface class SessionChangeSetPort {
   /// [changes] saved whole as a new draft ([id] null) or over [revision].
   Future<SessionChangeSet> save(String workspaceId, List<PlanChange> changes, {String? id, int? revision});
 
-  /// The draft applied, once per [requestId]; the number of changes applied.
-  Future<int> publish(String workspaceId, {required String id, required int revision, required String requestId});
+  /// The draft applied, once per [requestId]: the changes applied and the booked sessions kept.
+  Future<PlanPublished> publish(String workspaceId, {required String id, required int revision, required String requestId});
 }

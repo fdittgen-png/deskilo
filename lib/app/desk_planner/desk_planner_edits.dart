@@ -23,8 +23,10 @@ import '../../features/sessions/domain/session_plan.dart';
 import '../../features/sessions/presentation/session_timetable_fields.dart';
 import '../../features/sessions/providers/session_plan_providers.dart';
 import '../../features/sessions/providers/session_providers.dart';
+import '../../features/workspace/providers/operation_context_providers.dart';
 import '../../l10n/app_localizations.dart';
 import 'desk_planner_grid.dart' show PlannerActions;
+import 'desk_planner_kept.dart';
 
 /// The words of a planned change: what it does to which class, on which day and at what time.
 class PlanChangeWords {
@@ -44,6 +46,10 @@ class PlanChangeWords {
   String _weekday(int weekday) => weekdayHeaders(format)[(weekday - weekStartOf(format) + 7) % 7].full;
 
   String _date(DateTime d) => format.dates(DateShape.weekdayMonthDay).format(d);
+
+  /// A booked session a publication kept: its service, its day and its time, as the business's clock reads [wall].
+  String kept(KeptSession session, DateTime wall) =>
+      '${services[session.serviceId] ?? ''} · ${_date(wall)} ${_clock(wall.hour * Duration.minutesPerHour + wall.minute)}';
 
   String of(PlanChange change) => switch (change) {
     EntryPlanned(:final entry, entryId: null) when entry.copiedFrom != null => l10n.sessionPlannerChangeCopied(
@@ -151,12 +157,16 @@ abstract final class PlannerEdits {
     final outcome = await ref.read(sessionPlanCommandsProvider).publish(workspaceId, draft);
     if (!context.mounted) return;
     final l10n = context.l10n;
-    if (outcome.applied case final applied?) {
+    if (outcome.published case final published?) {
       ref
         ..invalidate(sessionPlanDraftProvider(workspaceId))
         ..invalidate(sessionTimetableProvider(workspaceId))
         ..invalidate(sessionPlanWeekProvider);
-      AppSnack.success(context, l10n.sessionPlannerPublished(applied));
+      AppSnack.success(context, l10n.sessionPlannerPublished(published.applied));
+      // #3636 -- the booked dates it kept as they were, named
+      if (ref.read(readyWorkspaceContextProvider)?.calendar case final calendar?) {
+        await showKeptSessions(context, kept: published.kept, calendar: calendar, words: words);
+      }
       return;
     }
     if (outcome.lost) {

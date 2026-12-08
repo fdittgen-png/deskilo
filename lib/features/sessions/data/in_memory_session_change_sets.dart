@@ -3,7 +3,8 @@
 // #3636 (studio S7) -- the planner's drafts kept in memory (the Demo's, and the tests'), under the rules the server applies
 // (1092) that a fake can hold: a draft is saved whole over its revision (DKO05), a publication applies every change in
 // order or none -- each change's revision is checked first, a second change to one entry planned on the revision the
-// first leaves -- and the same request again answers the first publication.
+// first leaves -- and the same request again answers the first publication; the booked sessions a change keeps as
+// they were are named, each once, in the order they start (1131).
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../../core/codes/dk_code.dart';
@@ -17,8 +18,8 @@ class InMemorySessionChangeSets implements SessionChangeSetPort {
   final InMemorySessionTimetable _timetable;
   final Map<String, SessionChangeSet> _drafts = {};
 
-  /// The applied count of each request already answered.
-  final Map<String, int> _published = {};
+  /// The answer to each request already answered.
+  final Map<String, PlanPublished> _published = {};
   int _next = 0;
 
   @override
@@ -43,8 +44,8 @@ class InMemorySessionChangeSets implements SessionChangeSetPort {
   }
 
   @override
-  Future<int> publish(String workspaceId, {required String id, required int revision, required String requestId}) async {
-    if (_published[requestId] case final applied?) return applied;
+  Future<PlanPublished> publish(String workspaceId, {required String id, required int revision, required String requestId}) async {
+    if (_published[requestId] case final answered?) return answered;
     final held = _drafts[workspaceId];
     if (held == null || held.id != id) {
       throw const PostgrestException(message: 'no such draft', code: DkCode.dko01, details: 'set_unknown');
@@ -54,7 +55,11 @@ class InMemorySessionChangeSets implements SessionChangeSetPort {
     }
     await _check(workspaceId, held.changes);
     final revisions = <String, int>{};
+    final kept = <String, KeptSession>{};
     for (final change in held.changes) {
+      for (final k in await _keptBy(workspaceId, change)) {
+        kept[k.sessionId] ??= k;
+      }
       switch (change) {
         case EntryPlanned(:final entry, :final entryId, :final expectedRevision):
           final saved = await _timetable.saveEntry(
@@ -75,8 +80,18 @@ class InMemorySessionChangeSets implements SessionChangeSetPort {
       }
     }
     _drafts.remove(workspaceId);
-    return _published[requestId] = held.changes.length;
+    return _published[requestId] = PlanPublished(
+      applied: held.changes.length,
+      kept: kept.values.toList()..sort((a, b) => a.startsAt.compareTo(b.startsAt)),
+    );
   }
+
+  /// The booked sessions [change] leaves as they are, read before it is applied.
+  Future<List<KeptSession>> _keptBy(String workspaceId, PlanChange change) => switch (change) {
+    EntryPlanned(entryId: final id?) => _timetable.bookedOf(workspaceId, id),
+    EntryPlanned() => Future.value(const <KeptSession>[]),
+    DatePlanned(:final entryId, :final recurrenceDate) => _timetable.bookedOf(workspaceId, entryId, on: recurrenceDate),
+  };
 
   /// Every change checked before any is applied: its entry at the revision it was planned on (or the one an earlier
   /// change of the draft leaves), its shape within the table's bounds. A refusal names the change (hint item:n).

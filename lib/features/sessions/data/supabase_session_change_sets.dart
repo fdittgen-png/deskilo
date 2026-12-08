@@ -51,8 +51,8 @@ class SupabaseSessionChangeSets implements SessionChangeSetPort {
   }
 
   @override
-  Future<int> publish(String workspaceId, {required String id, required int revision, required String requestId}) async {
-    final answer = JsonReader.of(
+  Future<PlanPublished> publish(String workspaceId, {required String id, required int revision, required String requestId}) async {
+    return PlanPublished.fromJson(
       await _client.rpc<Object?>(
         'session_change_set_publish',
         params: {
@@ -62,9 +62,7 @@ class SupabaseSessionChangeSets implements SessionChangeSetPort {
           'p_request_id': requestId,
         },
       ),
-      context: 'session_change_set_publish',
     );
-    return answer.list('applied').length;
   }
 }
 

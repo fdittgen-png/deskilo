@@ -15,9 +15,9 @@ import '../domain/session_change_set.dart';
 /// The outcome of a change to the draft: the draft as saved, or the server's refusal.
 typedef PlanOutcome = ({SessionChangeSet? draft, PublishRefusal? refusal});
 
-/// The outcome of a publication: how many changes were applied, or the refusal (with the change it names), or [lost]
+/// The outcome of a publication: the changes applied and the booked sessions kept, or the refusal (with the change it names), or [lost]
 /// when no answer came (Publish again sends the same request).
-typedef PublishOutcome = ({int? applied, PublishRefusal? refusal, bool lost});
+typedef PublishOutcome = ({PlanPublished? published, PublishRefusal? refusal, bool lost});
 
 class SessionPlanCommands {
   SessionPlanCommands(this._port, {this._newId = newRequestId, bool Function(Object)? isLost})
@@ -69,18 +69,18 @@ class SessionPlanCommands {
     final intent = '${draft.id}@${draft.revision}';
     final id = _pending[intent] ??= _newId();
     try {
-      final applied = await _port.publish(workspaceId, id: draft.id, revision: draft.revision, requestId: id);
+      final published = await _port.publish(workspaceId, id: draft.id, revision: draft.revision, requestId: id);
       _pending.remove(intent);
-      return (applied: applied, refusal: null, lost: false);
+      return (published: published, refusal: null, lost: false);
     } on Object catch (e, st) {
       if (_isLost(e)) {
         // the request id stays: sent again, the server answers the first publication
         TraceLogger.instance.warn('sessions', 'a publication lost its answer', error: e, stackTrace: st);
-        return (applied: null, refusal: null, lost: true);
+        return (published: null, refusal: null, lost: true);
       }
       TraceLogger.instance.warn('sessions', 'a publication was refused', error: e, stackTrace: st);
       _pending.remove(intent);
-      return (applied: null, refusal: _refusalOf(e), lost: false);
+      return (published: null, refusal: _refusalOf(e), lost: false);
     }
   }
 
