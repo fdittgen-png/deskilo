@@ -22,6 +22,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/settings/active_settings.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/time/workspace_time.dart';
+import '../../../../core/trace/timings/timing_hooks.dart' show traceTask;
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../money/domain/invoice_pdf_template.dart';
@@ -147,19 +148,20 @@ Future<void> exportBiPdf(
     final pageLabel = l10n.invoicePdfPage;
     Uint8List? bytes;
     if (layout != null) {
-      bytes = await tryLayoutPdf(layoutXml: layout, data: data, what: title,
+      bytes = await traceTask('bi report pdf', () => tryLayoutPdf(layoutXml: layout, data: data, what: title, // #4731
           print: LayoutPrint(documentTitle: title, pageLabel: pageLabel, watermark: mark,
               additionalBody: biReportBodyWidgets(sections, estimateNote)),
           font: (asset) async => pw.Font.ttf(asset.contains('Bold') ? bold : regular),
-          image: (name) => layoutImage(ref, name));
+          image: (name) => layoutImage(ref, name)));
     }
-    bytes ??= await buildBiReportPdf(
+    final images = await resolveReportImages(ref, report, strict: true);
+    bytes ??= await traceTask<Uint8List>('bi report pdf', () => buildBiReportPdf( // #4731
       title: title, workspaceName: workspaceName, subtitle: subtitle,
       producedOn: producedOn, estimateNote: estimateNote, sections: sections,
-      report: report, images: await resolveReportImages(ref, report, strict: true),
+      report: report, images: images,
       pageLabel: pageLabel, watermark: mark,
       baseFont: pw.Font.ttf(regular), boldFont: pw.Font.ttf(bold),
-    );
+    ));
     if (!context.mounted || ref.read(currentWorkspaceProvider).value?.id != workspaceId) return;
     final path = await ref.read(fileSaverProvider)(
       bytes: bytes,
