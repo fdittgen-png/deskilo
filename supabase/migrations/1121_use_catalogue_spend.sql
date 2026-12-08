@@ -261,7 +261,7 @@ $fn$;
 revoke execute on function public.use_catalogue_rebalance(uuid, timestamptz, uuid) from public, anon, authenticated;
 
 -- ── the sales: the holding first, under the id the coworking row takes ─────────────────────────────────────
--- restates 0236: the carnet's holding written in the catalogue first when it is spent, under the id the carnet then takes
+-- restates 0236: the carnet's holding written in the catalogue first when it is spent, under the id the carnet then takes; its VAT rate read on the business's day
 CREATE OR REPLACE FUNCTION public.sell_credit(p_workspace_id uuid, p_member_id uuid, p_product_id uuid)
  RETURNS uuid
  LANGUAGE plpgsql
@@ -300,7 +300,7 @@ begin
   select timezone into v_tz from public.workspaces where id = p_workspace_id;
   v_period := to_char(now() at time zone v_tz, 'YYYY-MM');
   if public.workspace_charges_vat(p_workspace_id) then
-    select coalesce(public.vat_rate_percent_at(v_product.vat_rate_id, current_date),
+    select coalesce(public.vat_rate_percent_at(v_product.vat_rate_id, public.workspace_today(p_workspace_id)),
                     public.workspace_default_vat_percent(p_workspace_id))
       into v_vat;
   else
@@ -334,7 +334,7 @@ begin
   return v_credit;
 end $function$;
 
--- restates 0072: the month's extension held in the catalogue first when it is spent, under the id the extension then takes
+-- restates 0095: the month's extension held in the catalogue first when it is spent, under the id the extension then takes; its VAT rate read on the business's day
 CREATE OR REPLACE FUNCTION public.buy_package(p_workspace_id uuid, p_package_id uuid)
  RETURNS uuid
  LANGUAGE plpgsql
@@ -380,7 +380,7 @@ begin
 
   if public.workspace_charges_vat(p_workspace_id) then
     select coalesce(
-        public.vat_rate_percent_at(v_pkg.vat_rate_id, current_date),
+        public.vat_rate_percent_at(v_pkg.vat_rate_id, public.workspace_today(p_workspace_id)),
         public.workspace_default_vat_percent(p_workspace_id))
       into v_vat;
   else

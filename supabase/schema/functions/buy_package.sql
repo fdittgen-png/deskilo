@@ -45,7 +45,7 @@ begin
 
   if public.workspace_charges_vat(p_workspace_id) then
     select coalesce(
-        public.vat_rate_percent_at(v_pkg.vat_rate_id, current_date),
+        public.vat_rate_percent_at(v_pkg.vat_rate_id, public.workspace_today(p_workspace_id)),
         public.workspace_default_vat_percent(p_workspace_id))
       into v_vat;
   else

@@ -38,7 +38,7 @@ begin
   select timezone into v_tz from public.workspaces where id = p_workspace_id;
   v_period := to_char(now() at time zone v_tz, 'YYYY-MM');
   if public.workspace_charges_vat(p_workspace_id) then
-    select coalesce(public.vat_rate_percent_at(v_product.vat_rate_id, current_date),
+    select coalesce(public.vat_rate_percent_at(v_product.vat_rate_id, public.workspace_today(p_workspace_id)),
                     public.workspace_default_vat_percent(p_workspace_id))
       into v_vat;
   else
