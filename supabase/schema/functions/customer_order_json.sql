@@ -8,7 +8,9 @@ CREATE OR REPLACE FUNCTION public.customer_order_json(o customer_orders)
 AS $function$
   select jsonb_build_object(
     'order_id', o.id, 'subject_id', o.subject_member_id, 'reference', o.reference, 'status', o.status,
-    'origin_quote_id', o.origin_quote_id, 'cancelled_at', o.cancelled_at, 'cancel_reason', o.cancel_reason,
+    'origin_quote_id', o.origin_quote_id,
+    'origin_quote_reference', (select q.reference from public.customer_quotes q where q.id = o.origin_quote_id),
+    'cancelled_at', o.cancelled_at, 'cancel_reason', o.cancel_reason,
     'created_at', o.created_datetime,
     'revisions', coalesce((select jsonb_agg(jsonb_build_object(
         'revision', r.revision, 'status', r.status, 'draft_version', r.draft_version,
