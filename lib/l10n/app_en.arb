@@ -35706,6 +35706,143 @@
   "@onboardingWithTwinHint": {
     "description": "#987/#989 environment pairs: onboardingWithTwinHint"
   },
+  "orderAmountsOnConfirm": "Amounts are worked out when you confirm the order, from your own tax settings.",
+  "@orderAmountsOnConfirm": {
+    "description": "sales orders: the orders list, editor and page (#4623)"
+  },
+  "orderCancelAction": "Cancel the order",
+  "@orderCancelAction": {
+    "description": "sales orders: the orders list, editor and page (#4623)"
+  },
+  "orderCancelKeep": "Keep the order",
+  "@orderCancelKeep": {
+    "description": "sales orders: the orders list, editor and page (#4623)"
+  },
+  "orderCancelReason": "Why is it cancelled? (optional)",
+  "@orderCancelReason": {
+    "description": "sales orders: the orders list, editor and page (#4623)"
+  },
+  "orderCancelledBecause": "Cancelled: {reason}",
+  "@orderCancelledBecause": {
+    "description": "sales orders: the orders list, editor and page (#4623)",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "orderConfirm": "Confirm the order",
+  "@orderConfirm": {
+    "description": "sales orders: the orders list, editor and page (#4623)"
+  },
+  "orderDocName": "Sales order",
+  "@orderDocName": {
+    "description": "sales orders: the orders list, editor and page (#4623)"
+  },
+  "orderEditTitle": "Edit the order",
+  "@orderEditTitle": {
+    "description": "sales orders: the orders list, editor and page (#4623)"
+  },
+  "orderFeatureOff": "Sales orders are switched off in this business.",
+  "@orderFeatureOff": {
+    "description": "sales orders: the orders list, editor and page (#4623)"
+  },
+  "orderFieldOrderedOn": "Ordered on",
+  "@orderFieldOrderedOn": {
+    "description": "sales orders: the orders list, editor and page (#4623)"
+  },
+  "orderFieldRequestedOn": "Wanted by",
+  "@orderFieldRequestedOn": {
+    "description": "sales orders: the orders list, editor and page (#4623)"
+  },
+  "orderIncomplete": "The order is not complete yet: {missing}.",
+  "@orderIncomplete": {
+    "description": "sales orders: the orders list, editor and page (#4623)",
+    "placeholders": {
+      "missing": {
+        "type": "String"
+      }
+    }
+  },
+  "orderNoCustomers": "Add a billing customer first: an order is taken from one.",
+  "@orderNoCustomers": {
+    "description": "sales orders: the orders list, editor and page (#4623)"
+  },
+  "orderNoInvoiceYet": "A confirmed order is no invoice: nothing is owed and nothing is booked until it is invoiced.",
+  "@orderNoInvoiceYet": {
+    "description": "sales orders: the orders list, editor and page (#4623)"
+  },
+  "orderNotAllowedAction": "You may not do this with orders in this business.",
+  "@orderNotAllowedAction": {
+    "description": "sales orders: the orders list, editor and page (#4623)"
+  },
+  "orderOrderedOnLine": "Ordered on {date}",
+  "@orderOrderedOnLine": {
+    "description": "sales orders: the orders list, editor and page (#4623)",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "orderPageTitle": "Order {number}",
+  "@orderPageTitle": {
+    "description": "the name of one order's page in its bar: the word and the order's number, a reference such as ORD-2026-0001 (#4623)",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "orderStale": "This draft changed since you opened it. Open it again to see the current one.",
+  "@orderStale": {
+    "description": "sales orders: the orders list, editor and page (#4623)"
+  },
+  "orderStateRefused": "The order is no longer in a state that allows this. Open it again.",
+  "@orderStateRefused": {
+    "description": "sales orders: the orders list, editor and page (#4623)"
+  },
+  "orderStatusCancelled": "Cancelled",
+  "@orderStatusCancelled": {
+    "description": "sales orders: the orders list, editor and page (#4623)"
+  },
+  "orderStatusConfirmed": "Confirmed",
+  "@orderStatusConfirmed": {
+    "description": "sales orders: the orders list, editor and page (#4623)"
+  },
+  "orderStatusInvoiced": "Invoiced",
+  "@orderStatusInvoiced": {
+    "description": "sales orders: the orders list, editor and page (#4623)"
+  },
+  "orderUnreached": "The answer did not come back, so it is not known whether this was done. Open the order to see where it stands.",
+  "@orderUnreached": {
+    "description": "sales orders: the orders list, editor and page (#4623)"
+  },
+  "orderWantedBy": "Wanted by {date}",
+  "@orderWantedBy": {
+    "description": "sales orders: the orders list, editor and page (#4623)",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "ordersEmpty": "No orders yet. Take the first one from a billing customer.",
+  "@ordersEmpty": {
+    "description": "sales orders: the orders list, editor and page (#4623)"
+  },
+  "ordersIntro": "What your billing customers ordered, between the offer and the invoice. A confirmed order never changes; an amendment is another revision. An order is no invoice: nothing is owed until you invoice it.",
+  "@ordersIntro": {
+    "description": "sales orders: the orders list, editor and page (#4623)"
+  },
+  "ordersNew": "New order",
+  "@ordersNew": {
+    "description": "sales orders: the orders list, editor and page (#4623)"
+  },
+  "ordersTitle": "Sales orders",
+  "@ordersTitle": {
+    "description": "sales orders: the orders list, editor and page (#4623)"
+  },
   "organisationAdd": "Add one of my businesses",
   "@organisationAdd": {
     "description": "#4006 — the organisation page: organisationAdd."

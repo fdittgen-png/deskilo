@@ -48,9 +48,6 @@ const _notForTheApp = <String, String>{
       'a guard no screen offers: a billing customer is never given a '
       'booking, badge, role, plan, door or community place; the tables '
       'and members refuse it (0821)',
-  'DKQ01':
-      'a guard behind the quote screens (#4166 cut 2): the quote it names '
-      'is chosen from the business\'s own list (0828)',
   'DKQ09':
       'a guard no screen offers: the invoice draft of a quote changes and '
       'issues only through the quote, never in the invoice editor (0828)',
@@ -64,7 +61,7 @@ const _notForTheApp = <String, String>{
 
 /// #4415 -- RATCHET: how many codes a person never meets in the app. A new
 /// refusal arrives with its words; this list only shortens.
-const _notForTheAppCeiling = 13;
+const _notForTheAppCeiling = 12; // #4623: DKQ01 is read by the order screens
 
 final _raised = RegExp(
   r"errcode\s*=\s*'(DK[A-Z0-9]{3})'"

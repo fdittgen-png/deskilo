@@ -3312,6 +3312,19 @@ Wie lange ein neues Angebot gültig bleibt, wenn Sie kein Enddatum angeben, und 
 
 Bei einem gesendeten Angebot öffnet **PDF teilen** das Angebot als Dokument: ein Angebot mit eigener Referenz und Gültigkeit, dem Kunden, den Positionen und dem, was sie ergeben, so wie beim Senden festgeschrieben (netto, Umsatzsteuer je Satz und Gesamtbetrag). Es ist nie eine Rechnung und trägt keine Rechnungsnummer. Sie können es ansehen, speichern oder teilen.
 
+<!-- anchor: user.money.orders -->
+### Kundenaufträge
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Öffnen Sie **Verkauf & Zahlungseingang** und dann **Kundenaufträge**. Hier halten Sie fest, was ein Rechnungskunde bestellt hat (per Telefon, per E-Mail oder an der Theke), bevor Sie liefern und in Rechnung stellen. Die Funktion ist aus, bis Sie sie unter **Funktionen** einschalten; sie braucht die Rechnungskunden.
+
+Wählen Sie **Neuer Auftrag**, den Kunden, **Bestellt am** und, wenn der Kunde einen Tag genannt hat, **Gewünscht bis**, die **Referenz des Kunden**, falls er eine angegeben hat, und die Positionen. **Entwurf speichern** behält ihn; **Auftrag bestätigen** friert diese Revision ein, nimmt die nächste Nummer der Auftragsreihe (zu Beginn ORD- und das Jahr) und berechnet die Beträge nach Ihren eigenen Steuereinstellungen. Ein Entwurf zeigt keine Beträge: Sie entstehen erst mit der Bestätigung.
+
+Ein bestätigter Auftrag ändert sich nie. Unter **Korrekturen** öffnet **Ändern** eine weitere Revision zum Bearbeiten und Bestätigen, **Entwurf verwerfen** gibt eine Revision auf, die Sie nicht mehr wollen (ein nie bestätigter Auftrag verschwindet mit ihr), und **Auftrag stornieren** zieht einen bestätigten Auftrag zurück, mit dem Grund, den Sie angeben. Ein bestätigter Auftrag wird nie gelöscht.
+
+Ein Auftrag ist keine Rechnung: Durch ihn ist nichts geschuldet, gebucht oder bezahlt, und er erhält keine Rechnungsnummer. Wer Rechnungen ausstellt, nimmt Aufträge auf und bestätigt sie; wer die Finanzen liest, sieht sie.
+
 <!-- anchor: user.money.lines.service -->
 ### Eine Zeile aus Ihren Leistungen wählen
 

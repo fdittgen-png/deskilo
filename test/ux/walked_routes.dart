@@ -155,6 +155,10 @@ const List<DeskWalkPage> deskWalkPages = [
   // #4625 — the cash drawer: the tills as cards in a grid, the console beside them.
   ('/till/drawer', PageKind.dashboard, 'money', 'till-drawer'),
   ('/money/quotes/quote-2/edit', PageKind.task, 'money', 'quote-edit'),
+  // #4623 — the sales orders: the list, a confirmed order and the editor of a draft.
+  ('/money/orders', PageKind.document, 'money', 'orders'),
+  ('/money/orders/order-1', PageKind.document, 'money', 'order-open'),
+  ('/money/orders/order-2/edit', PageKind.task, 'money', 'order-edit'),
   // #3842 — the purchase orders as records, and an order beside the table.
   ('/money/purchase-orders', PageKind.records, 'money', 'purchase-orders'),
   (

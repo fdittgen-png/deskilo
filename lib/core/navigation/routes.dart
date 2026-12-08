@@ -16,6 +16,9 @@
 /// #4418 -- the id a quote's editor is opened with for a quote not yet made (`Routes.moneyQuoteNew`).
 const newQuoteId = 'new';
 
+/// #4623 -- the id an order's editor is opened with for an order not yet made (`Routes.moneyOrderNew`).
+const newOrderId = 'new';
+
 abstract final class Routes {
   static const accessories = '/accessories';
   static const accountActivity = '/account-activity';
@@ -61,6 +64,8 @@ abstract final class Routes {
   static const spaceRental = '/money/space-rental'; // #4690
   static const moneyCash = '/money/cash';
   static const moneyCustomers = '/money/customers';
+  static const moneyOrders = '/money/orders';
+  static const moneyOrderNew = '/money/orders/$newOrderId/edit';
   static const moneyPurchases = '/money/purchases';
   static const moneyQuotes = '/money/quotes';
   static const moneyQuoteNew = '/money/quotes/$newQuoteId/edit';
@@ -175,6 +180,8 @@ abstract final class Routes {
   static String membersManagedFor(String memberId) =>
       '/members/managed?member=$memberId';
   static String moneyEngagement(String id) => '/money/engagements/$id';
+  static String moneyOrder(String id) => '/money/orders/$id';
+  static String moneyOrderEdit(String id) => '/money/orders/$id/edit';
   static String moneyQuote(String id) => '/money/quotes/$id';
   static String moneyQuoteEdit(String id) => '/money/quotes/$id/edit';
   static String sessionRosterOf(String sessionId) => '/sessions/roster/$sessionId';

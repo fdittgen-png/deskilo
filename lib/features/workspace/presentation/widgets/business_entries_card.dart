@@ -73,6 +73,12 @@ class BusinessEntriesCard extends StatelessWidget {
                       l10n.quotesTitle,
                       '/money/quotes',
                     ),
+                    BusinessEntry.orders => entry(
+                      'business-entry-orders',
+                      Icons.shopping_bag_outlined,
+                      l10n.ordersTitle,
+                      '/money/orders',
+                    ),
                     BusinessEntry.engagements => entry(
                       'business-entry-engagements',
                       Icons.assignment_turned_in_outlined,
