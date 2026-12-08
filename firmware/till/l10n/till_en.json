@@ -55,6 +55,8 @@
   "pair_hint": "Hold BOOT for 3 seconds to show this code again. Tap or press BOOT to close.",
   "btn_pairing": "Show pairing code",
   "st_connect": "Connect this board: type the code from Deskilo > Devices.",
+  "st_connect_self": "Connect this board: scan its QR code in Deskilo > Devices and press Connect.",
+  "st_choose_use": "Approved. Choose in Deskilo > Devices what this board shows: a price tag or a seat display.",
   "st_code_bad": "A code has 12 symbols: 0–9 and A–Z without I, L, O and U.",
   "st_code_refused": "The code was not taken (%s). Get a new one in Deskilo > Devices.",
   "st_code_pending": "A payment on this board is not settled: connect it to its own till and settle it first.",

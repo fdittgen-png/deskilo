@@ -65,6 +65,8 @@ typedef struct {
     char fingerprint[10];
     // #4589 the published layout's version the board holds (the layout itself is read through the screen's port)
     uint32_t layout_rev;
+    // #4734 a board without a keypad whose use the app chose: "tag" or "seat" once the server named it, else ""
+    char show[8];
     // #4472 a price tag: whether it has read its item, the item, and for how many minutes it could not read it again (-1: current)
     bool has_tag;
     tag_item_t tag;

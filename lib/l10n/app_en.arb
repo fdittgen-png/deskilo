@@ -13055,6 +13055,15 @@
   "@devicePairingConnect": {
     "description": "#4466 Settings › Devices: connecting a till board by its QR code or its typed code"
   },
+  "devicePairingConnectsItself": "The board connects by itself within a few seconds, until {time}: keep its QR code on its screen. Then approve it here, comparing its fingerprint.",
+  "@devicePairingConnectsItself": {
+    "description": "#4734 a board without a touchscreen connects itself from the app: what happens after Connect; {time} is a business clock time",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "devicePairingFailed": "The server did not answer: try again.",
   "@devicePairingFailed": {
     "description": "#4454 Settings › Devices: the till boards stored, approved and removed, and the code that connects one"

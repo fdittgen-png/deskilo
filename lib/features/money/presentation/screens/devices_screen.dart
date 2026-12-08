@@ -329,6 +329,7 @@ class _FoundState extends ConsumerState<_Found> {
     if (_given case final given?) {
       return _GivenCode(
         given: given,
+        connectsItself: code.connectsItself,
         busy: _busy,
         onWithdraw: () => _run((port) async {
           await port.cancelCode(given.id);
@@ -340,6 +341,7 @@ class _FoundState extends ConsumerState<_Found> {
       workspaceId: workspaceId,
       tillId: _tillId,
       onTill: (id) => setState(() => _tillId = id),
+      connectsItself: code.connectsItself,
       onGetCode: _busy || _tillId == null
           ? null
           : () => _run((port) async {
@@ -376,12 +378,21 @@ class _FoundState extends ConsumerState<_Found> {
 }
 
 class _TillChoice extends ConsumerWidget {
-  const _TillChoice({required this.workspaceId, required this.tillId, required this.onTill, required this.onGetCode});
+  const _TillChoice({
+    required this.workspaceId,
+    required this.tillId,
+    required this.onTill,
+    required this.onGetCode,
+    this.connectsItself = false,
+  });
 
   final String workspaceId;
   final String? tillId;
   final ValueChanged<String?> onTill;
   final VoidCallback? onGetCode;
+
+  /// #4734 -- a board without a touchscreen: the button connects it, no code is shown to type.
+  final bool connectsItself;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -417,7 +428,7 @@ class _TillChoice extends ConsumerWidget {
                 FilledButton(
                   key: const ValueKey('device-pairing-get-code'),
                   onPressed: onGetCode,
-                  child: Text(l10n.devicePairingGetCode),
+                  child: Text(connectsItself ? l10n.mcpConsentApprove : l10n.devicePairingGetCode),
                 ),
               ],
             ),
@@ -429,9 +440,12 @@ class _TillChoice extends ConsumerWidget {
 }
 
 class _GivenCode extends StatelessWidget {
-  const _GivenCode({required this.given, required this.busy, required this.onWithdraw});
+  const _GivenCode({required this.given, required this.busy, required this.onWithdraw, this.connectsItself = false});
 
   final TillBoardCode given;
+
+  /// #4734 -- a board without a touchscreen connects itself: nothing is typed on it.
+  final bool connectsItself;
   final bool busy;
   final VoidCallback onWithdraw;
 
@@ -444,8 +458,12 @@ class _GivenCode extends StatelessWidget {
       key: const ValueKey('device-pairing-code-given'),
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        SelectableText(l10n.devicePairingCode(given.code), style: theme.textTheme.titleLarge),
-        Text(l10n.devicePairingCodeHint(time), style: theme.textTheme.bodySmall),
+        if (connectsItself)
+          Text(l10n.devicePairingConnectsItself(time), key: const ValueKey('device-pairing-connects-itself'))
+        else ...[
+          SelectableText(l10n.devicePairingCode(given.code), style: theme.textTheme.titleLarge),
+          Text(l10n.devicePairingCodeHint(time), style: theme.textTheme.bodySmall),
+        ],
         Align(
           alignment: AlignmentDirectional.centerEnd,
           child: TextButton(
