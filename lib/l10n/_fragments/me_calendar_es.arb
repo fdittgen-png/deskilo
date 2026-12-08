@@ -63,7 +63,7 @@
       }
     }
   },
-  "meCalendarMore": "{count} más",
+  "meCalendarMore": "{count, plural, one{{count} más} other{{count} más}}",
   "meCalendarOpenBusiness": "Abrir {business}",
   "meCalendarOpenReceived": "Abrir tal como se recibió"
 }

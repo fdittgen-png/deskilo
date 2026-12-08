@@ -38935,7 +38935,7 @@ abstract class AppLocalizations {
   /// #4735 a month's cell at the desk: how many more dates the day has than it shows
   ///
   /// In en, this message translates to:
-  /// **'{count} more'**
+  /// **'{count, plural, one{{count} more} other{{count} more}}'**
   String meCalendarMore(int count);
 
   /// #4735 the date pane at the desk: open the business the date belongs to

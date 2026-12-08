@@ -14534,7 +14534,7 @@
   "@meCalendarKindTeaching": {
     "description": "#4735 an item's kind"
   },
-  "meCalendarMore": "{count} más",
+  "meCalendarMore": "{count, plural, one{{count} más} other{{count} más}}",
   "meCalendarOpenBusiness": "Abrir {business}",
   "meCalendarOpenReceived": "Abrir tal como se recibió",
   "meCalendarTitle": "Calendario",

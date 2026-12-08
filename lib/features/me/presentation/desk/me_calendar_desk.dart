@@ -157,6 +157,7 @@ class MeCalendarDeskBody extends StatelessWidget {
       color: colorOf(i.businessId),
       picked: i.key == picked,
       compact: compact,
+      // recorder-key-exempt: the chip keys its own InkWell (me-calendar-desk-item-…)
       onTap: () => onPick(i),
     );
     final pickedItem = [
@@ -275,6 +276,7 @@ class _Filters extends StatelessWidget {
             for (final g in CalendarGroup.values)
               FilterChip(
                 key: ValueKey('me-calendar-group-${g.name}'),
+                showCheckmark: false,
                 avatar: Icon(
                   calendarGroupIcon(g),
                   size: 16,
