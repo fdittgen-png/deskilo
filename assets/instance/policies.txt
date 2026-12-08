@@ -858,3 +858,5 @@ storage.objects.invoice_originals_insert
 storage.objects.invoice_originals_select
 storage.objects.mcp_delegated_deny
 storage.objects.personal_native_session
+public.trace_timings.mcp_delegated_deny
+public.trace_timings.personal_native_session

@@ -88,4 +88,13 @@ const Map<WorkspaceFeature, FeatureManifestEntry> organisationFeatureManifest =
         defaultOn: false,
         since: 1119,
       ),
+      // #4731 — how long each form takes to show and what it waits for, sent to the installation's operator (beside the
+      // error reports, under the person's Privacy switch too). Platform administration; asked for.
+      WorkspaceFeature.performanceTraces: FeatureManifestEntry(
+        feature: WorkspaceFeature.performanceTraces,
+        surface: FeatureSurface.settings,
+        tier: FeatureTier.platform,
+        defaultOn: false,
+        since: 1127,
+      ),
 };

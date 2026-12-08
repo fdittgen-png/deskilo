@@ -1,0 +1,12 @@
+{
+  "featurePerformanceTracesTitle": "Tiempos de los formularios",
+  "featurePerformanceTracesDesc": "Envía a la instalación cuánto tarda cada formulario en mostrarse y qué espera (datos, llamadas al servidor, tareas largas, fotogramas lentos), sin ningún dato personal, para quien tenga los informes de error permitidos en Privacidad. El operador de la instalación ve, por formulario, en qué se fue el tiempo.",
+  "settingLabelTraceTimingsPerHour": "Tiempos de formularios por persona y hora",
+  "settingHintTraceTimingsPerHour": "Cuántos tiempos de formularios puede enviar una persona a esta instalación en una hora, sumando todos sus dispositivos. Los siguientes de esa hora se descartan, nunca se ponen en cola. 0 desactiva los tiempos de formularios para todos.",
+  "settingLabelTraceTimingMinMs": "Tiempo de formulario más corto conservado",
+  "settingHintTraceTimingMinMs": "Una parte de un formulario que tardó menos no se guarda. El tiempo que tarda el propio formulario en mostrarse siempre se conserva.",
+  "settingLabelTraceTimingsRetentionDays": "Conservar los tiempos de formularios",
+  "settingHintTraceTimingsRetentionDays": "Cuántos días conserva esta instalación los tiempos de formularios. Los más antiguos se eliminan cuando llegan otros nuevos.",
+  "settingLabelTraceTimingsBatchMax": "Tiempos de formularios por envío",
+  "settingHintTraceTimingsBatchMax": "El máximo de tiempos que puede llevar un envío. Un envío mayor se descarta; la app envía en lotes más pequeños."
+}

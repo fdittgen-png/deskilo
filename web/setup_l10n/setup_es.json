@@ -973,5 +973,19 @@
  "optSessionGivenBack": "La sesión se devuelve",
  "optPlaces": "{n} plazas",
  "optPeople": "{n} personas",
- "optNoMinimum": "Sin mínimo (por defecto)"
+ "optNoMinimum": "Sin mínimo (por defecto)",
+ "traceTimingsPerHour": "Tiempos de formularios por persona y hora",
+ "traceTimingsPerHourHint": "Donde una empresa activa los tiempos de formularios: cuántos puede enviar una persona con sesión iniciada en una hora, sumando todos sus dispositivos. Ninguno los desactiva. Se ajusta en los ajustes de la app.",
+ "traceTimingMinMs": "Tiempo de formulario más corto conservado",
+ "traceTimingMinMsHint": "Una parte de un formulario que tardó menos no se guarda; el tiempo que tarda el formulario en mostrarse siempre. Se ajusta en los ajustes de la app.",
+ "traceTimingsRetention": "Tiempos de formularios conservados",
+ "traceTimingsRetentionHint": "Cuánto tiempo conserva esta instalación los tiempos de formularios antes de eliminarlos. Se ajusta en los ajustes de la app.",
+ "traceTimingsBatchMax": "Tiempos de formularios por envío",
+ "traceTimingsBatchMaxHint": "El máximo de tiempos por envío; la app envía en lotes más pequeños. Se ajusta en los ajustes de la app.",
+ "optTimingsOff": "Ninguno (tiempos de formularios desactivados)",
+ "optMsAll": "Cada duración",
+ "optMs": "{n} ms",
+ "optMsDefault": "{n} ms (predeterminado)",
+ "optCount": "{n}",
+ "optCountDefault": "{n} (predeterminado)"
 }

@@ -14445,6 +14445,13 @@ class AppLocalizationsEs extends AppLocalizations {
       'Exporte la factura mensual y los informes de análisis como PDF.';
 
   @override
+  String get featurePerformanceTracesDesc =>
+      'Envía a la instalación cuánto tarda cada formulario en mostrarse y qué espera (datos, llamadas al servidor, tareas largas, fotogramas lentos), sin ningún dato personal, para quien tenga los informes de error permitidos en Privacidad. El operador de la instalación ve, por formulario, en qué se fue el tiempo.';
+
+  @override
+  String get featurePerformanceTracesTitle => 'Tiempos de los formularios';
+
+  @override
   String get featurePersonalInfo => 'Datos personales';
 
   @override
@@ -37794,6 +37801,22 @@ class AppLocalizationsEs extends AppLocalizations {
       'Cuántos informes de error puede enviar una persona a esta instalación en una hora, sumando todos sus dispositivos. Los siguientes de esa hora se descartan, nunca se ponen en cola. 0 desactiva los informes de error para todos.';
 
   @override
+  String get settingHintTraceTimingMinMs =>
+      'Una parte de un formulario que tardó menos no se guarda. El tiempo que tarda el propio formulario en mostrarse siempre se conserva.';
+
+  @override
+  String get settingHintTraceTimingsBatchMax =>
+      'El máximo de tiempos que puede llevar un envío. Un envío mayor se descarta; la app envía en lotes más pequeños.';
+
+  @override
+  String get settingHintTraceTimingsPerHour =>
+      'Cuántos tiempos de formularios puede enviar una persona a esta instalación en una hora, sumando todos sus dispositivos. Los siguientes de esa hora se descartan, nunca se ponen en cola. 0 desactiva los tiempos de formularios para todos.';
+
+  @override
+  String get settingHintTraceTimingsRetentionDays =>
+      'Cuántos días conserva esta instalación los tiempos de formularios. Los más antiguos se eliminan cuando llegan otros nuevos.';
+
+  @override
   String get settingHintVatViesEvidenceDays =>
       'Días que una comprobación válida del NIF-IVA sigue siendo lo bastante reciente para servir de prueba en una nueva factura. Un valor más corto pide una nueva comprobación antes; no prueba que una operación sea válida.';
 
@@ -38339,6 +38362,22 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get settingLabelTraceReportsPerHour =>
       'Informes de error por persona y hora';
+
+  @override
+  String get settingLabelTraceTimingMinMs =>
+      'Tiempo de formulario más corto conservado';
+
+  @override
+  String get settingLabelTraceTimingsBatchMax =>
+      'Tiempos de formularios por envío';
+
+  @override
+  String get settingLabelTraceTimingsPerHour =>
+      'Tiempos de formularios por persona y hora';
+
+  @override
+  String get settingLabelTraceTimingsRetentionDays =>
+      'Conservar los tiempos de formularios';
 
   @override
   String get settingLabelVatViesEvidenceDays =>

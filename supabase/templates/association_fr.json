@@ -182,6 +182,7 @@
         "paymentReminders": false,
         "paymentTermProfiles": false,
         "pdfExport": true,
+        "performanceTraces": false,
         "personalInfo": true,
         "personalShell": false,
         "placeBooking": true,

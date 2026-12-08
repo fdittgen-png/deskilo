@@ -23080,6 +23080,18 @@ abstract class AppLocalizations {
   /// **'Export the monthly bill and the analytics reports as a PDF.'**
   String get featurePdfExportDesc;
 
+  /// #4731 Feature switch: what the form timings do, for the features screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Send how long each form takes to show and what it waits for (data, server calls, long tasks, slow frames) to the installation, without any personal data, for anyone whose Privacy switch allows error reports. The installation\'s operator sees per form where the time went.'**
+  String get featurePerformanceTracesDesc;
+
+  /// #4731 Feature switch: the name of the form timings sent to the installation.
+  ///
+  /// In en, this message translates to:
+  /// **'Form timings'**
+  String get featurePerformanceTracesTitle;
+
   /// #886 personal-information form / feature: featurePersonalInfo
   ///
   /// In en, this message translates to:
@@ -59535,6 +59547,30 @@ abstract class AppLocalizations {
   /// **'How many error reports one person may send to this installation in an hour, from all their devices together. Further reports in that hour are dropped, never queued. 0 turns error reports off for everybody.'**
   String get settingHintTraceReportsPerHour;
 
+  /// #4731 Platform setting trace.timing_min_ms: what it decides, under its name
+  ///
+  /// In en, this message translates to:
+  /// **'A part of a form that took less than this is not stored. A form\'s own time to show is always kept.'**
+  String get settingHintTraceTimingMinMs;
+
+  /// #4731 Platform setting trace.timings_batch_max: what it decides, under its name
+  ///
+  /// In en, this message translates to:
+  /// **'The most timings one sending may carry. A larger sending is dropped; the app sends in smaller batches.'**
+  String get settingHintTraceTimingsBatchMax;
+
+  /// #4731 Platform setting trace.timings_per_hour: what it decides, under its name
+  ///
+  /// In en, this message translates to:
+  /// **'How many form timings one person may send to this installation in an hour, from all their devices together. Further timings in that hour are dropped, never queued. 0 turns form timings off for everybody.'**
+  String get settingHintTraceTimingsPerHour;
+
+  /// #4731 Platform setting trace.timings_retention_days: what it decides, under its name
+  ///
+  /// In en, this message translates to:
+  /// **'How many days this installation keeps form timings. Older timings are deleted when new ones arrive.'**
+  String get settingHintTraceTimingsRetentionDays;
+
   /// #2487 retention settings
   ///
   /// In en, this message translates to:
@@ -60398,6 +60434,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Error reports per person and hour'**
   String get settingLabelTraceReportsPerHour;
+
+  /// #4731 Platform setting trace.timing_min_ms: its name in the settings editor
+  ///
+  /// In en, this message translates to:
+  /// **'Shortest form timing kept'**
+  String get settingLabelTraceTimingMinMs;
+
+  /// #4731 Platform setting trace.timings_batch_max: its name in the settings editor
+  ///
+  /// In en, this message translates to:
+  /// **'Form timings in one sending'**
+  String get settingLabelTraceTimingsBatchMax;
+
+  /// #4731 Platform setting trace.timings_per_hour: its name in the settings editor
+  ///
+  /// In en, this message translates to:
+  /// **'Form timings per person and hour'**
+  String get settingLabelTraceTimingsPerHour;
+
+  /// #4731 Platform setting trace.timings_retention_days: its name in the settings editor
+  ///
+  /// In en, this message translates to:
+  /// **'Keep form timings'**
+  String get settingLabelTraceTimingsRetentionDays;
 
   /// #2487 retention settings
   ///

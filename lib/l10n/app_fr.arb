@@ -8561,6 +8561,8 @@
   },
   "featurePdfExport": "Export PDF",
   "featurePdfExportDesc": "Exporter la facture mensuelle et les rapports d’analyse en PDF.",
+  "featurePerformanceTracesDesc": "Envoie à l'installation le temps que met chaque formulaire à s'afficher et ce qu'il attend (données, appels au serveur, tâches longues, images lentes), sans aucune donnée personnelle, pour chaque personne dont le réglage Confidentialité autorise les rapports d'erreur. L'opérateur de l'installation voit, par formulaire, où le temps est passé.",
+  "featurePerformanceTracesTitle": "Temps des formulaires",
   "featurePersonalInfo": "Informations personnelles",
   "@featurePersonalInfo": {
     "description": "#886 personal-information form / feature: featurePersonalInfo"
@@ -22224,6 +22226,10 @@
   "settingHintTraceReportMaxBytes": "Le plus grand rapport d'erreur que cette installation accepte. L'application raccourcit la pile du rapport avant l'envoi ; un rapport encore trop grand est abandonné.",
   "settingHintTraceReportRetentionDays": "Combien de jours cette installation conserve un rapport d'erreur. Les rapports plus anciens sont supprimés à l'arrivée d'un nouveau.",
   "settingHintTraceReportsPerHour": "Combien de rapports d'erreur une personne peut envoyer à cette installation en une heure, tous ses appareils confondus. Les rapports suivants de cette heure sont abandonnés, jamais mis en attente. 0 désactive les rapports d'erreur pour tout le monde.",
+  "settingHintTraceTimingMinMs": "Une partie d'un formulaire plus rapide que cela n'est pas enregistrée. Le temps d'affichage du formulaire lui-même est toujours conservé.",
+  "settingHintTraceTimingsBatchMax": "Le plus grand nombre de temps qu'un envoi peut contenir. Un envoi plus grand est abandonné ; l'app envoie par lots plus petits.",
+  "settingHintTraceTimingsPerHour": "Combien de temps de formulaires une personne peut envoyer à cette installation en une heure, tous ses appareils confondus. Les suivants de cette heure sont abandonnés, jamais mis en attente. 0 désactive les temps de formulaires pour tout le monde.",
+  "settingHintTraceTimingsRetentionDays": "Combien de jours cette installation conserve les temps de formulaires. Les plus anciens sont supprimés à l'arrivée de nouveaux.",
   "settingHintVatViesEvidenceDays": "Jours pendant lesquels un contrôle valide du numéro de TVA reste assez récent pour servir de preuve sur une nouvelle facture. Une valeur plus courte demande un nouveau contrôle plus tôt ; ce n’est pas la preuve qu’une opération est valable.",
   "@settingHintVatViesEvidenceDays": {
     "description": "#2487 retention settings"
@@ -22545,6 +22551,10 @@
   "settingLabelTraceReportMaxBytes": "Taille maximale d'un rapport d'erreur",
   "settingLabelTraceReportRetentionDays": "Durée de conservation des rapports d'erreur",
   "settingLabelTraceReportsPerHour": "Rapports d'erreur par personne et par heure",
+  "settingLabelTraceTimingMinMs": "Plus court temps de formulaire conservé",
+  "settingLabelTraceTimingsBatchMax": "Temps de formulaires par envoi",
+  "settingLabelTraceTimingsPerHour": "Temps de formulaires par personne et par heure",
+  "settingLabelTraceTimingsRetentionDays": "Conserver les temps de formulaires",
   "settingLabelVatViesEvidenceDays": "Fraîcheur du contrôle du numéro de TVA",
   "@settingLabelVatViesEvidenceDays": {
     "description": "#2487 retention settings"

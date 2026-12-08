@@ -973,5 +973,19 @@
  "optSessionGivenBack": "The session comes back",
  "optPlaces": "{n} places",
  "optPeople": "{n} people",
- "optNoMinimum": "No minimum (default)"
+ "optNoMinimum": "No minimum (default)",
+ "traceTimingsPerHour": "Form timings per person and hour",
+ "traceTimingsPerHourHint": "Where a business turns form timings on: how many one signed-in person may send in an hour, from all their devices together. None turns form timings off. Set in the app's settings.",
+ "traceTimingMinMs": "Shortest form timing kept",
+ "traceTimingMinMsHint": "A part of a form that took less is not stored; a form's own time to show always is. Set in the app's settings.",
+ "traceTimingsRetention": "Form timings kept for",
+ "traceTimingsRetentionHint": "How long this installation keeps form timings before deleting them. Set in the app's settings.",
+ "traceTimingsBatchMax": "Form timings in one sending",
+ "traceTimingsBatchMaxHint": "The most timings one sending may carry; the app sends in smaller batches. Set in the app's settings.",
+ "optTimingsOff": "None (form timings off)",
+ "optMsAll": "Every span",
+ "optMs": "{n} ms",
+ "optMsDefault": "{n} ms (default)",
+ "optCount": "{n}",
+ "optCountDefault": "{n} (default)"
 }
