@@ -11,7 +11,7 @@ begin
   if not public.feature_effective(p_workspace_id, 'sessionPasses') then
     perform public.refuse('DKN01', null, 'the session passes are off');
   end if;
-  select * into v_p from public.session_entitlement_products p where p.workspace_id = p_workspace_id and p.id = p_product_id;
+  select * into v_p from public.session_entitlement_products p where p.workspace_id = p_workspace_id and p.id = p_product_id and p.unit = 'session';
   if v_p.id is null or not v_p.active then
     perform public.refuse('DKO07', '{"reason": "product_unknown"}'::jsonb, 'no such product on sale');
   end if;

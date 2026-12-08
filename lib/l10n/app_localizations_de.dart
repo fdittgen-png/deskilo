@@ -27366,6 +27366,110 @@ class AppLocalizationsDe extends AppLocalizations {
       'Zwei Räume gleichen Namens: einer zum Ausprobieren, einer, der echt ist. Beide gehören Ihnen.';
 
   @override
+  String get orderAmountsOnConfirm =>
+      'Die Beträge werden berechnet, wenn Sie den Auftrag bestätigen, nach Ihren eigenen Steuereinstellungen.';
+
+  @override
+  String get orderCancelAction => 'Auftrag stornieren';
+
+  @override
+  String get orderCancelKeep => 'Auftrag behalten';
+
+  @override
+  String get orderCancelReason => 'Warum wird er storniert? (optional)';
+
+  @override
+  String orderCancelledBecause(String reason) {
+    return 'Storniert: $reason';
+  }
+
+  @override
+  String get orderConfirm => 'Auftrag bestätigen';
+
+  @override
+  String get orderDocName => 'Kundenauftrag';
+
+  @override
+  String get orderEditTitle => 'Auftrag bearbeiten';
+
+  @override
+  String get orderFeatureOff =>
+      'Kundenaufträge sind in diesem Unternehmen ausgeschaltet.';
+
+  @override
+  String get orderFieldOrderedOn => 'Bestellt am';
+
+  @override
+  String get orderFieldRequestedOn => 'Gewünscht bis';
+
+  @override
+  String orderIncomplete(String missing) {
+    return 'Der Auftrag ist noch nicht vollständig: $missing.';
+  }
+
+  @override
+  String get orderNoCustomers =>
+      'Legen Sie zuerst einen Rechnungskunden an: Ein Auftrag kommt von einem von ihnen.';
+
+  @override
+  String get orderNoInvoiceYet =>
+      'Ein bestätigter Auftrag ist keine Rechnung: Nichts ist geschuldet oder gebucht, bevor er in Rechnung gestellt wird.';
+
+  @override
+  String get orderNotAllowedAction =>
+      'Sie dürfen das mit Aufträgen in diesem Unternehmen nicht tun.';
+
+  @override
+  String orderOrderedOnLine(String date) {
+    return 'Bestellt am $date';
+  }
+
+  @override
+  String orderPageTitle(String number) {
+    return 'Auftrag $number';
+  }
+
+  @override
+  String get orderStale =>
+      'Dieser Entwurf hat sich geändert, seit Sie ihn geöffnet haben. Öffnen Sie ihn erneut, um den aktuellen zu sehen.';
+
+  @override
+  String get orderStateRefused =>
+      'Der Auftrag ist nicht mehr in einem Zustand, der das erlaubt. Öffnen Sie ihn erneut.';
+
+  @override
+  String get orderStatusCancelled => 'Storniert';
+
+  @override
+  String get orderStatusConfirmed => 'Bestätigt';
+
+  @override
+  String get orderStatusInvoiced => 'In Rechnung gestellt';
+
+  @override
+  String get orderUnreached =>
+      'Die Antwort kam nicht zurück, daher ist unklar, ob es erledigt wurde. Öffnen Sie den Auftrag, um seinen Stand zu sehen.';
+
+  @override
+  String orderWantedBy(String date) {
+    return 'Gewünscht bis $date';
+  }
+
+  @override
+  String get ordersEmpty =>
+      'Noch keine Aufträge. Nehmen Sie den ersten von einem Rechnungskunden auf.';
+
+  @override
+  String get ordersIntro =>
+      'Was Ihre Rechnungskunden bestellt haben, zwischen Angebot und Rechnung. Ein bestätigter Auftrag ändert sich nie; eine Änderung ist eine weitere Revision. Ein Auftrag ist keine Rechnung: Geschuldet ist erst, was Sie in Rechnung stellen.';
+
+  @override
+  String get ordersNew => 'Neuer Auftrag';
+
+  @override
+  String get ordersTitle => 'Kundenaufträge';
+
+  @override
   String get organisationAdd => 'Eines meiner Unternehmen hinzufügen';
 
   @override
@@ -36651,6 +36755,31 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String sessionRoomClashBooking(String person, String place) {
+    return '$person · $place';
+  }
+
+  @override
+  String sessionRoomClashWhen(String when, String className) {
+    return '$when, während $className';
+  }
+
+  @override
+  String get sessionRoomClashesHint =>
+      'Verschieben oder stornieren Sie jede Buchung oder den Kurs.';
+
+  @override
+  String sessionRoomClashesTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Buchungen treffen seine Kurse',
+      one: '1 Buchung trifft seine Kurse',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get sessionRoomEdit => 'Raum bearbeiten';
 
   @override
@@ -36675,7 +36804,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get sessionRoomPlaceNotice =>
-      'Ein Kursraum ist ein ganzes Büro, ein Tisch oder eine Etage, nie ein einzelner Platz. Seine Kurse und die Buchungen dieses Ortes oder eines Ortes darüber oder darin überschneiden sich nie.';
+      'Ein Kursraum ist ein ganzes Büro, ein Tisch oder eine Etage, nie ein einzelner Platz. Er wird auch gespeichert, wenn dieser Ort während seiner Kurse gebucht ist: Diese Buchungen stehen unter dem Raum. Danach überschneiden sich seine Kurse und die Buchungen dieses Ortes oder eines Ortes darüber oder darin nie.';
 
   @override
   String get sessionRoomsEmpty => 'Noch kein Raum.';

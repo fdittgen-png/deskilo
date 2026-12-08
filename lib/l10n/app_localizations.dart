@@ -43126,6 +43126,174 @@ abstract class AppLocalizations {
   /// **'Two workspaces with the same name: one to try things out, one that is real. You own both.'**
   String get onboardingWithTwinHint;
 
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'Amounts are worked out when you confirm the order, from your own tax settings.'**
+  String get orderAmountsOnConfirm;
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel the order'**
+  String get orderCancelAction;
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the order'**
+  String get orderCancelKeep;
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'Why is it cancelled? (optional)'**
+  String get orderCancelReason;
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled: {reason}'**
+  String orderCancelledBecause(String reason);
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm the order'**
+  String get orderConfirm;
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'Sales order'**
+  String get orderDocName;
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'Edit the order'**
+  String get orderEditTitle;
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'Sales orders are switched off in this business.'**
+  String get orderFeatureOff;
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'Ordered on'**
+  String get orderFieldOrderedOn;
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'Wanted by'**
+  String get orderFieldRequestedOn;
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'The order is not complete yet: {missing}.'**
+  String orderIncomplete(String missing);
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'Add a billing customer first: an order is taken from one.'**
+  String get orderNoCustomers;
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'A confirmed order is no invoice: nothing is owed and nothing is booked until it is invoiced.'**
+  String get orderNoInvoiceYet;
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'You may not do this with orders in this business.'**
+  String get orderNotAllowedAction;
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'Ordered on {date}'**
+  String orderOrderedOnLine(String date);
+
+  /// the name of one order's page in its bar: the word and the order's number, a reference such as ORD-2026-0001 (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'Order {number}'**
+  String orderPageTitle(String number);
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'This draft changed since you opened it. Open it again to see the current one.'**
+  String get orderStale;
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'The order is no longer in a state that allows this. Open it again.'**
+  String get orderStateRefused;
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get orderStatusCancelled;
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed'**
+  String get orderStatusConfirmed;
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'Invoiced'**
+  String get orderStatusInvoiced;
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'The answer did not come back, so it is not known whether this was done. Open the order to see where it stands.'**
+  String get orderUnreached;
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'Wanted by {date}'**
+  String orderWantedBy(String date);
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'No orders yet. Take the first one from a billing customer.'**
+  String get ordersEmpty;
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'What your billing customers ordered, between the offer and the invoice. A confirmed order never changes; an amendment is another revision. An order is no invoice: nothing is owed until you invoice it.'**
+  String get ordersIntro;
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'New order'**
+  String get ordersNew;
+
+  /// sales orders: the orders list, editor and page (#4623)
+  ///
+  /// In en, this message translates to:
+  /// **'Sales orders'**
+  String get ordersTitle;
+
   /// #4006 — the organisation page: organisationAdd.
   ///
   /// In en, this message translates to:
@@ -57753,6 +57921,30 @@ abstract class AppLocalizations {
   /// **'A capacity from 1 to {max}.'**
   String sessionRoomCapacityRange(String max);
 
+  /// #4719 one clash under a class room: who booked, and the booked place
+  ///
+  /// In en, this message translates to:
+  /// **'{person} · {place}'**
+  String sessionRoomClashBooking(String person, String place);
+
+  /// #4719 one clash under a class room: when the booking is, and the class it meets
+  ///
+  /// In en, this message translates to:
+  /// **'{when}, during {className}'**
+  String sessionRoomClashWhen(String when, String className);
+
+  /// #4719 the rooms list, under the clashes of a class room: what the owner does about them
+  ///
+  /// In en, this message translates to:
+  /// **'Move or cancel each booking, or the class.'**
+  String get sessionRoomClashesHint;
+
+  /// #4719 the rooms list, under a class room: how many bookings of its place meet its planned classes
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 booking meets its classes} other{{count} bookings meet its classes}}'**
+  String sessionRoomClashesTitle(int count);
+
   /// #3630 the rooms and practitioners editors: sessionRoomEdit
   ///
   /// In en, this message translates to:
@@ -57795,10 +57987,10 @@ abstract class AppLocalizations {
   /// **'Not a place of the plan'**
   String get sessionRoomPlaceNone;
 
-  /// #4690 the room sheet, under a chosen place: what a class room may be (office, table, level; never a seat, owner 7 Dec) and the shared-room guard in words
+  /// #4690 the room sheet, under a chosen place: what a class room may be (office, table, level; never a seat, owner 7 Dec), that it saves even when booked (#4719), and the shared-room guard in words
   ///
   /// In en, this message translates to:
-  /// **'A class room is a whole office, table or level, never a single seat. Its classes and the bookings of that place, or of a place above or in it, never overlap.'**
+  /// **'A class room is a whole office, table or level, never a single seat. It is saved even when that place is booked during its classes: those bookings are listed under the room. From then on, its classes and the bookings of that place, or of a place above or in it, never overlap.'**
   String get sessionRoomPlaceNotice;
 
   /// #3630 the rooms and practitioners editors: sessionRoomsEmpty

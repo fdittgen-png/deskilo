@@ -409,6 +409,9 @@ const List<RouteCoverage> routeCoverage = [
   RouteCoverage('/money/quotes', CoverageStatus.planned, owner: '#1884'),
   RouteCoverage('/money/quotes/:id', CoverageStatus.planned, owner: '#1884'),
   RouteCoverage('/money/quotes/:id/edit', CoverageStatus.planned, owner: '#1884'),
+  RouteCoverage('/money/orders', CoverageStatus.planned, owner: '#1884'), // #4623
+  RouteCoverage('/money/orders/:id', CoverageStatus.planned, owner: '#1884'),
+  RouteCoverage('/money/orders/:id/edit', CoverageStatus.planned, owner: '#1884'),
   RouteCoverage('/money/engagements', CoverageStatus.planned, owner: '#1884'),
   RouteCoverage('/money/engagements/:id', CoverageStatus.planned, owner: '#1884'),
   RouteCoverage('/money/guest-passes', CoverageStatus.planned, owner: '#1884'),

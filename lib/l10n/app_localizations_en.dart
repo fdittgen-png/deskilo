@@ -27094,6 +27094,110 @@ class AppLocalizationsEn extends AppLocalizations {
       'Two workspaces with the same name: one to try things out, one that is real. You own both.';
 
   @override
+  String get orderAmountsOnConfirm =>
+      'Amounts are worked out when you confirm the order, from your own tax settings.';
+
+  @override
+  String get orderCancelAction => 'Cancel the order';
+
+  @override
+  String get orderCancelKeep => 'Keep the order';
+
+  @override
+  String get orderCancelReason => 'Why is it cancelled? (optional)';
+
+  @override
+  String orderCancelledBecause(String reason) {
+    return 'Cancelled: $reason';
+  }
+
+  @override
+  String get orderConfirm => 'Confirm the order';
+
+  @override
+  String get orderDocName => 'Sales order';
+
+  @override
+  String get orderEditTitle => 'Edit the order';
+
+  @override
+  String get orderFeatureOff =>
+      'Sales orders are switched off in this business.';
+
+  @override
+  String get orderFieldOrderedOn => 'Ordered on';
+
+  @override
+  String get orderFieldRequestedOn => 'Wanted by';
+
+  @override
+  String orderIncomplete(String missing) {
+    return 'The order is not complete yet: $missing.';
+  }
+
+  @override
+  String get orderNoCustomers =>
+      'Add a billing customer first: an order is taken from one.';
+
+  @override
+  String get orderNoInvoiceYet =>
+      'A confirmed order is no invoice: nothing is owed and nothing is booked until it is invoiced.';
+
+  @override
+  String get orderNotAllowedAction =>
+      'You may not do this with orders in this business.';
+
+  @override
+  String orderOrderedOnLine(String date) {
+    return 'Ordered on $date';
+  }
+
+  @override
+  String orderPageTitle(String number) {
+    return 'Order $number';
+  }
+
+  @override
+  String get orderStale =>
+      'This draft changed since you opened it. Open it again to see the current one.';
+
+  @override
+  String get orderStateRefused =>
+      'The order is no longer in a state that allows this. Open it again.';
+
+  @override
+  String get orderStatusCancelled => 'Cancelled';
+
+  @override
+  String get orderStatusConfirmed => 'Confirmed';
+
+  @override
+  String get orderStatusInvoiced => 'Invoiced';
+
+  @override
+  String get orderUnreached =>
+      'The answer did not come back, so it is not known whether this was done. Open the order to see where it stands.';
+
+  @override
+  String orderWantedBy(String date) {
+    return 'Wanted by $date';
+  }
+
+  @override
+  String get ordersEmpty =>
+      'No orders yet. Take the first one from a billing customer.';
+
+  @override
+  String get ordersIntro =>
+      'What your billing customers ordered, between the offer and the invoice. A confirmed order never changes; an amendment is another revision. An order is no invoice: nothing is owed until you invoice it.';
+
+  @override
+  String get ordersNew => 'New order';
+
+  @override
+  String get ordersTitle => 'Sales orders';
+
+  @override
   String get organisationAdd => 'Add one of my businesses';
 
   @override
@@ -36271,6 +36375,31 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String sessionRoomClashBooking(String person, String place) {
+    return '$person · $place';
+  }
+
+  @override
+  String sessionRoomClashWhen(String when, String className) {
+    return '$when, during $className';
+  }
+
+  @override
+  String get sessionRoomClashesHint =>
+      'Move or cancel each booking, or the class.';
+
+  @override
+  String sessionRoomClashesTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bookings meet its classes',
+      one: '1 booking meets its classes',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get sessionRoomEdit => 'Edit the room';
 
   @override
@@ -36295,7 +36424,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sessionRoomPlaceNotice =>
-      'A class room is a whole office, table or level, never a single seat. Its classes and the bookings of that place, or of a place above or in it, never overlap.';
+      'A class room is a whole office, table or level, never a single seat. It is saved even when that place is booked during its classes: those bookings are listed under the room. From then on, its classes and the bookings of that place, or of a place above or in it, never overlap.';
 
   @override
   String get sessionRoomsEmpty => 'No room yet.';

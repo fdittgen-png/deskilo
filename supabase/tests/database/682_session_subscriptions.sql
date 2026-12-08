@@ -129,7 +129,8 @@ select is(pg_temp.run_as(3, format('select (select count(*) from jsonb_array_ele
           'a person exports what they hold');
 select is(pg_temp.run_as(3, format('select (public.export_my_data(%L) -> ''session_subscriptions'' -> 0 ->> ''state'') || '' '' || jsonb_array_length(public.export_my_data(%L) -> ''session_subscription_periods'') || '' '' || jsonb_array_length(public.export_my_data(%L) -> ''session_subscription_changes'')', pg_temp.u(101), pg_temp.u(101), pg_temp.u(101))),
           'cancelled 1 1', 'their subscription, its billed month and its dated cancellation');
-select is(pg_temp.run_as(2, format('select jsonb_array_length(public.export_my_data(%L) -> ''session_entitlements'') + jsonb_array_length(public.export_my_data(%L) -> ''session_subscriptions'')', pg_temp.u(101), pg_temp.u(101))),
+-- #4718: the export also holds the person's own share, mirrored as half-days; the sessions are the studio's
+select is(pg_temp.run_as(2, format('select jsonb_array_length(jsonb_path_query_array(public.export_my_data(%L) -> ''session_entitlements'', ''$[*] ? (@.unit == "session")'')) + jsonb_array_length(public.export_my_data(%L) -> ''session_subscriptions'')', pg_temp.u(101), pg_temp.u(101))),
           '0', 'never another person''s');
 select * from finish();
 rollback;

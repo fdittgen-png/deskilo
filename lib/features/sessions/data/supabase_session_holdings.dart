@@ -34,6 +34,8 @@ class SupabaseSessionHoldings implements SessionHoldingsPort {
           )
           .eq('workspace_id', workspaceId)
           .eq('member_id', memberId)
+          // #4718: the catalogue also holds the coworking carnets and shares, counted in half-days
+          .eq('unit', 'session')
           .order('valid_from', ascending: false)
           .limit(_rowCap),
     );
