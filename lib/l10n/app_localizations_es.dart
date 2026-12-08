@@ -49332,8 +49332,32 @@ class AppLocalizationsEs extends AppLocalizations {
   String get useCatalogueSingles => 'Usos únicos';
 
   @override
+  String useCatalogueSoldAs(String item) {
+    return 'Se vende en la caja como $item';
+  }
+
+  @override
   String get useCatalogueSubtitle =>
       'Todo lo que un cliente compra para usar la empresa. Cada entrada abre la página donde se edita.';
+
+  @override
+  String get useCatalogueTillItemTaken =>
+      'Ese artículo de caja ya vende otro bono.';
+
+  @override
+  String get useCatalogueTillKey => 'Tecla de caja';
+
+  @override
+  String get useCatalogueTillKeyFailed =>
+      'No se pudo guardar la tecla de caja.';
+
+  @override
+  String get useCatalogueTillKeyNone => 'No se vende en la caja';
+
+  @override
+  String useCatalogueTillKeyTitle(String name) {
+    return '$name en la caja';
+  }
 
   @override
   String get useCatalogueTitle => 'Catálogo de abonos y bonos';

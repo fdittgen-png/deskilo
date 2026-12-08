@@ -3036,9 +3036,11 @@ Everything a customer buys to use the business is listed on one page: the member
 2. Open **Settings**, then **Master data**, then **Passes and memberships catalogue**. **Memberships**, **Passes** and **Single uses** list what is offered; **No longer offered** lists the rest.
 3. Tap a studio pass or membership to change it here; **Add a product** creates one, the archive button stops offering it and **Offer again** brings it back. The shares and fee bands, the carnets, the day packages and the guest passes still open the page where they are edited.
 4. On a member's page, **What they hold** shows their membership in force and the uses they have left in each unit.
+5. With the counter on, the till button of a carnet or a day package names the till item that sells it. Selling that item at the till gives the customer the carnet or the month's extra half days; a corrected receipt takes them back.
 
 **Good to know**
 
+- With the catalogue on, a pass counted in hours pays for an appointment by its length: a two-hour appointment uses two hours, and cancelling it gives them back.
 - A share membership is priced by the fee band its share falls in, so changing a band changes its price here.
 - A day package is valid to the end of the month it was bought; a carnet for its months, or without end.
 - With the catalogue on, a place booking beyond the month's share spends the member's passes counted in half days, those that expire soonest first; cancelling or moving the booking gives the half days back.

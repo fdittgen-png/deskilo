@@ -48940,8 +48940,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String get useCatalogueSingles => 'Single uses';
 
   @override
+  String useCatalogueSoldAs(String item) {
+    return 'Sold at the till as $item';
+  }
+
+  @override
   String get useCatalogueSubtitle =>
       'Everything a customer buys to use the business. Each entry opens the page where it is edited.';
+
+  @override
+  String get useCatalogueTillItemTaken =>
+      'That till item already sells another pass.';
+
+  @override
+  String get useCatalogueTillKey => 'Till key';
+
+  @override
+  String get useCatalogueTillKeyFailed => 'The till key could not be saved.';
+
+  @override
+  String get useCatalogueTillKeyNone => 'Not sold at the till';
+
+  @override
+  String useCatalogueTillKeyTitle(String name) {
+    return '$name at the till';
+  }
 
   @override
   String get useCatalogueTitle => 'Passes and memberships catalogue';

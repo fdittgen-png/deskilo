@@ -31,5 +31,11 @@
   "priceUnitYears": "{count, plural, one{{count} anno} other{{count} anni}}",
   "priceUnitFlat": "{count, plural, one{{count} forfait} other{{count} forfait}}",
   "useCatalogueRetire": "Non offrire più",
-  "useCatalogueRestore": "Offrire di nuovo"
+  "useCatalogueRestore": "Offrire di nuovo",
+  "useCatalogueTillKey": "Tasto di cassa",
+  "useCatalogueTillKeyTitle": "{name} alla cassa",
+  "useCatalogueTillKeyNone": "Non venduto alla cassa",
+  "useCatalogueSoldAs": "Venduto alla cassa come {item}",
+  "useCatalogueTillItemTaken": "Questo articolo di cassa vende già un altro carnet.",
+  "useCatalogueTillKeyFailed": "Non è stato possibile salvare il tasto di cassa."
 }

@@ -15,8 +15,9 @@ begin
     return jsonb_build_object('given_back', false);
   end if;
   update public.session_entitlement_uses set state = 'given_back', given_back_at = now() where id = v_use.id;
-  -- the session comes back to what paid for it; its validity stays as it is
-  update public.session_entitlements set sessions_left = sessions_left + 1 where id = v_use.entitlement_id and sessions_left is not null;
+  -- what paid for the session comes back to it; its validity stays as it is
+  update public.session_entitlements set sessions_left = sessions_left + v_use.units
+   where id = v_use.entitlement_id and sessions_left is not null;
   update public.session_bookings set paid_kind = null, paid_ref = null where id = p_booking_id and paid_ref = v_use.id;
   return jsonb_build_object('given_back', true, 'use_id', v_use.id, 'entitlement_id', v_use.entitlement_id);
 end;

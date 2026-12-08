@@ -31,5 +31,11 @@
   "priceUnitYears": "{count, plural, one{{count} Jahr} other{{count} Jahre}}",
   "priceUnitFlat": "{count, plural, one{{count} Pauschale} other{{count} Pauschalen}}",
   "useCatalogueRetire": "Nicht mehr anbieten",
-  "useCatalogueRestore": "Wieder anbieten"
+  "useCatalogueRestore": "Wieder anbieten",
+  "useCatalogueTillKey": "Kassentaste",
+  "useCatalogueTillKeyTitle": "{name} an der Kasse",
+  "useCatalogueTillKeyNone": "Nicht an der Kasse verkauft",
+  "useCatalogueSoldAs": "An der Kasse verkauft als {item}",
+  "useCatalogueTillItemTaken": "Dieser Kassenartikel verkauft bereits eine andere Karte.",
+  "useCatalogueTillKeyFailed": "Die Kassentaste konnte nicht gespeichert werden."
 }

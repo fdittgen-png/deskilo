@@ -71,8 +71,25 @@ class DemoUseCatalogue implements UseCatalogueRepository {
 
   String get _currency => _m.standaloneInvoiceCommands.currency;
 
+  /// #4718 P4 -- the till item named for a pass, by entry id (none: named off).
+  final _tillItems = <String, String?>{};
+
   @override
-  Future<List<CatalogueEntry>> entries(String workspaceId) async {
+  Future<List<CatalogueEntry>> entries(String workspaceId) async => [
+    for (final e in await _offered(workspaceId))
+      if (_tillItems.containsKey(e.id)) e.withTillItem(_tillItems[e.id]) else e,
+  ];
+
+  @override
+  Future<TillKeyRefusal?> setTillItem(String workspaceId, String entryId, String? itemId) async {
+    if (itemId != null && _tillItems.entries.any((t) => t.key != entryId && t.value == itemId)) {
+      return TillKeyRefusal.itemTaken;
+    }
+    _tillItems[entryId] = itemId;
+    return null;
+  }
+
+  Future<List<CatalogueEntry>> _offered(String workspaceId) async {
     final terms = _m.commercialTerms;
     final levels = await terms.fetchSubscriptionLevels(workspaceId);
     final bands = await terms.fetchFeeBands(workspaceId);

@@ -21,6 +21,16 @@ class InMemoryUseCatalogue implements UseCatalogueRepository {
   ];
 
   @override
+  Future<TillKeyRefusal?> setTillItem(String workspaceId, String entryId, String? itemId) async {
+    final all = _entries[workspaceId] ?? const <CatalogueEntry>[];
+    if (itemId != null && all.any((e) => e.id != entryId && e.catalogueItemId == itemId)) {
+      return TillKeyRefusal.itemTaken;
+    }
+    _entries[workspaceId] = [for (final e in all) if (e.id == entryId) e.withTillItem(itemId) else e];
+    return null;
+  }
+
+  @override
   Future<HeldUses> held(String workspaceId, String memberId) async =>
       _held[memberId] ?? const HeldUses(left: {}, memberships: []);
 }

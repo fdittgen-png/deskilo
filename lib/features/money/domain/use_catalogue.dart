@@ -39,6 +39,7 @@ class CatalogueEntry {
     this.quota,
     this.quotaPeriod,
     this.priceByBand = false,
+    this.catalogueItemId,
   });
 
   /// A row of `session_entitlement_products`; null for a kind or unit this app does not know.
@@ -74,6 +75,7 @@ class CatalogueEntry {
       quota: r.intOrNull('quota'),
       quotaPeriod: r.stringOrNull('quota_period'),
       priceByBand: r.stringOr('fee_rule', 'price') == 'share_band',
+      catalogueItemId: r.stringOrNull('catalogue_item_id'),
     );
   }
 
@@ -85,6 +87,34 @@ class CatalogueEntry {
     'guest_pass_offers' => CatalogueOwner.guestPasses,
     _ => CatalogueOwner.studio,
   };
+
+  /// #4718 P4 -- the till item that sells it, when one does.
+  final String? catalogueItemId;
+
+  /// Whether it is named a till key on the catalogue page: a carnet or a day package (a studio product is named on its
+  /// own sheet; a guest pass books a place at the sale and a share is a subscription), as use_catalogue_set_till_item_v1.
+  bool get takesTillKey => owner == CatalogueOwner.carnets || owner == CatalogueOwner.dayPackages;
+
+  /// This entry sold by the till item [itemId], or by none.
+  CatalogueEntry withTillItem(String? itemId) => CatalogueEntry(
+    id: id,
+    kind: kind,
+    unit: unit,
+    name: name,
+    priceMinor: priceMinor,
+    currency: currency,
+    active: active,
+    owner: owner,
+    uses: uses,
+    validity: validity,
+    validityDays: validityDays,
+    validityMonths: validityMonths,
+    sharePct: sharePct,
+    quota: quota,
+    quotaPeriod: quotaPeriod,
+    priceByBand: priceByBand,
+    catalogueItemId: itemId,
+  );
 
   final String id;
   final UseKind kind;
@@ -151,8 +181,15 @@ class HeldUses {
 }
 
 /// The catalogue's reads.
+/// Why a till key was not named.
+enum TillKeyRefusal { itemTaken, notAllowed, failed }
+
 abstract interface class UseCatalogueRepository {
   Future<List<CatalogueEntry>> entries(String workspaceId);
 
   Future<HeldUses> held(String workspaceId, String memberId);
+
+  /// #4718 P4 -- names [itemId] the till item that sells the pass [entryId] of [workspaceId], or none when null; null
+  /// when done.
+  Future<TillKeyRefusal?> setTillItem(String workspaceId, String entryId, String? itemId);
 }

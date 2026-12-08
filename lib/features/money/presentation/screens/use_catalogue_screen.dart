@@ -23,10 +23,17 @@ import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/page_back_button.dart';
 import '../../../../core/ui/kit/page_title.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../domain/service_item.dart';
 import '../../providers/bank_statement_providers.dart'
-    show currentWorkspaceProvider;
+    show
+        WorkspaceFeature,
+        currentWorkspaceProvider,
+        enabledFeaturesSyncProvider,
+        myPermissionsProvider;
+import '../../providers/money_providers.dart' show allServicesProvider;
 import '../../providers/use_catalogue_providers.dart';
 import '../catalogue_editor.dart';
+import '../widgets/till_key_button.dart';
 
 class UseCatalogueScreen extends ConsumerWidget {
   const UseCatalogueScreen({super.key, this.editor, this.sessionsOnly = false});
@@ -43,6 +50,16 @@ class UseCatalogueScreen extends ConsumerWidget {
     final workspace = ref.watch(currentWorkspaceProvider).value;
     final workspaceId = workspace?.id;
     final inPlace = editor?.mayEdit(ref) ?? false ? editor : null;
+    // #4718 P4 -- who manages billing names the till keys of the carnets and day packages, when the counter sells
+    final tillKeys =
+        !sessionsOnly &&
+        ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.counterReceipts) &&
+        ref.watch(myPermissionsProvider).any((p) => p.wireName == 'manageBilling');
+    final itemNames = <String, String>{
+      if (tillKeys)
+        // the names offer nothing while they load; an entry then shows no till item yet
+        for (final ServiceItem s in ref.watch(allServicesProvider).value ?? const []) s.id: s.name, // empty-ok: loading names
+    };
     final title = sessionsOnly ? l10n.sessionProductsTitle : l10n.useCatalogueTitle;
     Future<void> refresh() async => ref.invalidate(useCatalogueProvider(workspaceId!));
     Future<void> open(CatalogueEntry? entry) async {
@@ -100,6 +117,9 @@ class UseCatalogueScreen extends ConsumerWidget {
                           onOpen: open,
                           onSetActive: setActive,
                           sessionsOnly: sessionsOnly,
+                          tillKeys: tillKeys
+                              ? (workspaceId: workspaceId, names: itemNames, onChanged: refresh)
+                              : null,
                         ),
                       ),
                     ],
@@ -166,6 +186,7 @@ class _Entries extends StatelessWidget {
     required this.onOpen,
     required this.onSetActive,
     required this.sessionsOnly,
+    required this.tillKeys,
   });
 
   final List<CatalogueEntry> all;
@@ -174,11 +195,21 @@ class _Entries extends StatelessWidget {
   final Future<void> Function(CatalogueEntry entry, {required bool active}) onSetActive;
   final bool sessionsOnly;
 
+  /// Where till keys are named: the business, its items' names, and what to do after a change; null where they are not.
+  final ({String workspaceId, Map<String, String> names, Future<void> Function() onChanged})? tillKeys;
+
   /// The action that opens [e]: its sheet here, the page that edits it, or nothing (the studio's own page, read only).
   VoidCallback? _tap(BuildContext context, CatalogueEntry e) {
     if (inPlace?.edits(e) ?? false) return e.active ? () => onOpen(e) : null;
     if (sessionsOnly) return null;
     return () => context.push(_editorOf(e));
+  }
+
+  /// The till key of [e], where it takes one here.
+  Widget? _tillKey(CatalogueEntry e) {
+    final t = tillKeys;
+    if (t == null || !e.takesTillKey || !e.active) return null;
+    return TillKeyButton(workspaceId: t.workspaceId, entry: e, onChanged: t.onChanged);
   }
 
   /// Offering [e] again, or no longer, where its editor is in place.
@@ -221,13 +252,17 @@ class _Entries extends StatelessWidget {
             e.sharePct == null ? e.name : format.ratePercent(e.sharePct!),
           ),
           subtitle: Text(
-            l10n.useCatalogueLine(
-              _terms(l10n, format, e),
-              e.priceByBand ? l10n.useCatalogueByBand(price) : price,
-            ),
+            [
+              l10n.useCatalogueLine(
+                _terms(l10n, format, e),
+                e.priceByBand ? l10n.useCatalogueByBand(price) : price,
+              ),
+              if (tillKeys?.names[e.catalogueItemId] case final item?) l10n.useCatalogueSoldAs(item),
+            ].join('\n'),
           ),
           trailing:
               _offer(l10n, e) ??
+              _tillKey(e) ??
               (sessionsOnly
                   ? null
                   : Tooltip(
