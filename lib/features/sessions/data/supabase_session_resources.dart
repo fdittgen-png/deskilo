@@ -44,6 +44,13 @@ class SupabaseSessionResources implements SessionResourceRepository {
   }
 
   @override
+  Future<List<RoomPlaceClash>> roomPlaceClashes(String workspaceId, String roomId) async {
+    final rows = await _client.rpc<Object?>('session_room_place_clashes_v1',
+        params: {'p_workspace_id': workspaceId, 'p_room_id': roomId});
+    return [for (final row in (rows as List<Object?>?) ?? const []) RoomPlaceClash.fromJson(row)];
+  }
+
+  @override
   Future<void> setRoomRetired(String workspaceId, String id, {required DateTime? retiredAt}) => _client
       .from(_rooms)
       .update({'retired_at': retiredAt?.toUtc().toIso8601String()})

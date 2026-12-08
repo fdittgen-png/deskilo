@@ -23,6 +23,7 @@ import '../../workspace/providers/workspace_providers.dart' show currentWorkspac
 import '../application/session_resource_commands.dart';
 import '../domain/session_resources.dart';
 import '../providers/session_providers.dart';
+import 'widgets/room_place_clashes.dart';
 
 class SessionRoomsScreen extends ConsumerWidget {
   const SessionRoomsScreen({super.key});
@@ -199,17 +200,24 @@ class _Rooms extends ConsumerWidget {
         for (final r in active)
           Card(
             key: ValueKey('session-room-${r.id}'),
-            child: ListTile(
-              key: ValueKey('session-room-open-${r.id}'),
-              title: Text(r.name),
-              subtitle: Text(line(r)),
-              onTap: () => _Editor.open(context, ref, workspaceId, r),
-              trailing: IconButton(
-                key: ValueKey('session-room-retire-${r.id}'),
-                tooltip: l10n.sessionRetire,
-                icon: const Icon(Icons.archive_outlined),
-                onPressed: () => retire(r, retired: true),
-              ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                ListTile(
+                  key: ValueKey('session-room-open-${r.id}'),
+                  title: Text(r.name),
+                  subtitle: Text(line(r)),
+                  onTap: () => _Editor.open(context, ref, workspaceId, r),
+                  trailing: IconButton(
+                    key: ValueKey('session-room-retire-${r.id}'),
+                    tooltip: l10n.sessionRetire,
+                    icon: const Icon(Icons.archive_outlined),
+                    onPressed: () => retire(r, retired: true),
+                  ),
+                ),
+                // #4719 the bookings of its place that meet its classes, to move or cancel
+                if (r.place != null) RoomPlaceClashes(workspaceId: workspaceId, roomId: r.id),
+              ],
             ),
           ),
         if (retired.isNotEmpty) ...[
