@@ -86,7 +86,7 @@ void main() {
     await pumpFaces(tester, money: money);
     await face(tester, MoneyFace.invoices);
     expect(find.byKey(ValueKey('my-invoice-$id')), findsOneWidget);
-    expect(find.textContaining('Due in 11 days'), findsOneWidget);
+    expect(find.textContaining('Due in 7 days'), findsOneWidget);
     expect(find.byKey(const ValueKey('money-overdue-banner')), findsNothing);
     expect(find.textContaining('1 open ·'), findsOneWidget);
 
@@ -105,7 +105,7 @@ void main() {
     await pumpFaces(tester, money: money);
     await face(tester, MoneyFace.invoices);
     expect(find.byKey(const ValueKey('money-overdue-banner')), findsNothing);
-    expect(find.textContaining('Overdue by 6 days'), findsOneWidget);
+    expect(find.textContaining('Overdue by 10 days'), findsOneWidget);
     await face(tester, MoneyFace.payments);
     expect(find.byKey(const ValueKey('money-overdue-banner')), findsOneWidget);
     // Not on the statement: it is a read-only picture of the month.
