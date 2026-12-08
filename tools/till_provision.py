@@ -58,8 +58,10 @@ def esp_tools():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--port", required=True)
-    ap.add_argument("--role", choices=["till", "roll", "tag", "seat"], required=True,
-                    help="tag: a price tag (#4472), seat: a seat display (#4473); both connected with tools/till_code.py")
+    ap.add_argument("--role", choices=["till", "roll", "tag", "seat", "auto"], required=True,
+                    help="tag: a price tag (#4472), seat: a seat display (#4473); auto (#4734): a board without a "
+                         "touchscreen whose use is chosen in Deskilo > Devices, connected by scanning its QR code and "
+                         "pressing Connect, no code to send")
     ap.add_argument("--url", default=DEFAULT_URL)
     ap.add_argument("--lang", choices=["en", "de", "fr", "es", "it"], default="en", help="the language of the board's screen")
     ap.add_argument("--anon", default=os.environ.get("SUPABASE_ANON_KEY"), help="the project's public (publishable) key")

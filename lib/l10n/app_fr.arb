@@ -5791,6 +5791,19 @@
   "devicePairingCode": "Code de connexion : {code}",
   "devicePairingCodeHint": "Valable jusqu'à {time}, une seule fois, pour cet appareil uniquement.",
   "devicePairingConnect": "Relier un appareil",
+  "devicePairingConnectBoard": "Connecter",
+  "@devicePairingConnectBoard": {
+    "description": "#4734 a board without a touchscreen connects itself from the app: the button that connects it"
+  },
+  "devicePairingConnectsItself": "La carte se connecte d'elle-même en quelques secondes, jusqu'à {time} : laissez son QR code affiché. Approuvez-la ensuite ici en comparant son empreinte.",
+  "@devicePairingConnectsItself": {
+    "description": "#4734 a board without a touchscreen connects itself from the app: what happens after Connect; {time} is a business clock time",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "devicePairingFailed": "Le serveur n'a pas répondu : réessayez.",
   "devicePairingFingerprint": "Empreinte {fingerprint} : comparez-la avec l'écran du terminal.",
   "devicePairingFirmware": "Micrologiciel {version}",

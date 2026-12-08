@@ -9939,6 +9939,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get devicePairingConnect => 'Relier un appareil';
 
   @override
+  String get devicePairingConnectBoard => 'Connecter';
+
+  @override
+  String devicePairingConnectsItself(String time) {
+    return 'La carte se connecte d\'elle-même en quelques secondes, jusqu\'à $time : laissez son QR code affiché. Approuvez-la ensuite ici en comparant son empreinte.';
+  }
+
+  @override
   String get devicePairingFailed => 'Le serveur n\'a pas répondu : réessayez.';
 
   @override

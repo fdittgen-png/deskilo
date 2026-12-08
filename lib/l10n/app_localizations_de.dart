@@ -9924,6 +9924,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get devicePairingConnect => 'Gerät verbinden';
 
   @override
+  String get devicePairingConnectBoard => 'Verbinden';
+
+  @override
+  String devicePairingConnectsItself(String time) {
+    return 'Das Board verbindet sich in wenigen Sekunden selbst, bis $time: lassen Sie seinen QR-Code angezeigt. Geben Sie es dann hier frei und vergleichen Sie seinen Fingerabdruck.';
+  }
+
+  @override
   String get devicePairingFailed =>
       'Der Server hat nicht geantwortet: Versuchen Sie es erneut.';
 

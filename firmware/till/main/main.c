@@ -140,11 +140,17 @@ static void set_link_fn(void *a) {
 }
 static void set_link(link_t l) { int v = (int)l; s_link = l; with_lock(set_link_fn, &v); trace("link: %d", v); }
 
-// #4734 -- a board without a keypad: the one-time value its QR shows (drawn each time it shows its QR, new_offer_nonce),
-// and whether its use is the one chosen in the app (the setting "auto")
+// #4734 -- a board without a keypad: the one-time value its QR shows, drawn each time it shows its QR and every few
+// minutes while it does, and empty while the QR is not on screen (new_offer_nonce, end_offer_nonce): a code is claimed
+// only for the QR the board shows now. Written by the screen's task and read by the network's, always under s_lock.
 static char s_offer_nonce[33];
 static bool s_auto;
-static const char *offer_nonce(void) { return s_offer_nonce; }
+// [out] (33): a copy of the value the QR shows now, or "" when none is shown
+static void offer_nonce_copy(char *out) {
+    xSemaphoreTake(s_lock, portMAX_DELAY);
+    snprintf(out, 33, "%s", s_offer_nonce);
+    xSemaphoreGive(s_lock);
+}
 
 // Until the board sells: its status with the server; the owner's code typed and claimed; the owner's approval waited for;
 // a cashier asked for and waited for. The basket and a kept payment stay as they are meanwhile.
@@ -164,7 +170,9 @@ static void link_until_selling(void) {
             cmd_t c;
             if (xQueueReceive(s_cmd, &c, pdMS_TO_TICKS(5000)) != pdTRUE || c.kind != CMD_CODE) {
                 // #4734 -- a board without a keypad asks, every five seconds, for the code given for the QR it shows
-                if (!BOARD_HAS_TOUCH && offer_nonce()[0] && api_offer(offer_nonce(), status, sizeof status, why, sizeof why)
+                char nonce[33];
+                offer_nonce_copy(nonce);
+                if (!BOARD_HAS_TOUCH && nonce[0] && api_offer(nonce, status, sizeof status, why, sizeof why)
                     && strcmp(status, "none") != 0) {
                     trace("connected from the app: %s", status);
                     set_link(link_of_status(status));
@@ -623,18 +631,38 @@ static device_t s_device;
 static boot_button_t s_boot;
 // #4734 -- a board without a keypad draws a new one-time value each time it shows its QR, so a code is made only from
 // the QR it shows now; a board with a keypad types its code and shows none
+#define OFFER_NONCE_MS (5 * 60 * 1000)   // a QR shown longer than this shows a new value
+static int64_t s_nonce_at;
 static void new_offer_nonce(void) {
     if (BOARD_HAS_TOUCH) return;
     uint8_t b[16];
+    char fresh[33];
     esp_fill_random(b, sizeof b);
-    for (int i = 0; i < 16; i++) snprintf(s_offer_nonce + 2 * i, 3, "%02x", b[i]);
-    device_pairing_payload(&s_device, BOARD_PROFILE, esp_app_get_description()->version, s_offer_nonce, s_pairing,
-                           sizeof s_pairing);
+    for (int i = 0; i < 16; i++) snprintf(fresh + 2 * i, 3, "%02x", b[i]);
+    xSemaphoreTake(s_lock, portMAX_DELAY);
+    snprintf(s_offer_nonce, sizeof s_offer_nonce, "%s", fresh);
+    xSemaphoreGive(s_lock);
+    s_nonce_at = esp_timer_get_time();
+    device_pairing_payload(&s_device, BOARD_PROFILE, esp_app_get_description()->version, fresh, s_pairing, sizeof s_pairing);
+}
+// the QR closed: its value is no longer the board's
+static void end_offer_nonce(void) {
+    xSemaphoreTake(s_lock, portMAX_DELAY);
+    s_offer_nonce[0] = 0;
+    xSemaphoreGive(s_lock);
+}
+// opens the QR with a new value, or closes it and ends its value
+static void toggle_pairing(void) {
+    if (ui_pairing_shown()) { ui_toggle_pairing(NULL, NULL, NULL); end_offer_nonce(); return; }
+    new_offer_nonce();
+    ui_toggle_pairing(s_pairing, s_device.fingerprint, s_readable);
 }
 static void boot_cb(lv_timer_t *t) {
-    if (boot_button_poll(&s_boot, board_boot_button(), ui_pairing_shown())) {
-        if (!ui_pairing_shown()) new_offer_nonce();
-        ui_toggle_pairing(s_pairing, s_device.fingerprint, s_readable);
+    if (boot_button_poll(&s_boot, board_boot_button(), ui_pairing_shown())) toggle_pairing();
+    // a QR on screen for long shows a new value, so a photograph of it stops being one the board accepts
+    else if (!BOARD_HAS_TOUCH && ui_pairing_shown() && esp_timer_get_time() - s_nonce_at > (int64_t)OFFER_NONCE_MS * 1000) {
+        toggle_pairing();
+        toggle_pairing();
     }
 }
 
@@ -650,11 +678,11 @@ static void refresh_cb(lv_timer_t *t) {
     static char built[8];
     if (strcmp(copy.show, built) != 0) {
         snprintf(built, sizeof built, "%s", copy.show);
-        if (ui_pairing_shown()) ui_toggle_pairing(NULL, NULL, NULL);
+        if (ui_pairing_shown()) toggle_pairing();
         if (!strcmp(built, "tag")) ui_build_tag();
         else if (!strcmp(built, "seat")) ui_build_seat();
     } else if (!BOARD_HAS_TOUCH && copy.link != LINK_ENROLL && ui_pairing_shown() && !strcmp(g_cfg.role, "auto")) {
-        ui_toggle_pairing(NULL, NULL, NULL);
+        toggle_pairing();
     }
     ui_refresh(&copy);
 }
@@ -673,7 +701,6 @@ void app_main(void) {
     bool calibrate = BOARD_HAS_TOUCH && board_boot_button();   // BOOT held at start on a touch board: calibrate first
     if (device_identity(&s_device) == ESP_OK) {
         device_pairing_payload(&s_device, BOARD_PROFILE, esp_app_get_description()->version, "", s_pairing, sizeof s_pairing);
-        new_offer_nonce();   // #4734: a board without a keypad shows its QR with a one-time value
         device_readable_code(&s_device, BOARD_PROFILE_CODE, s_readable);
         trace("device %.8s, code %s", s_device.id, s_device.fingerprint);
     } else trace("the device identity cannot be read: the board shows no pairing code");
@@ -709,7 +736,7 @@ void app_main(void) {
     bool chosen = !strcmp(g_cfg.role, "auto");
     if (!cfg_complete() || (!BOARD_HAS_TOUCH && !tag && !seat && !chosen) || (BOARD_HAS_TOUCH && chosen)) {
         ui_build_not_set_up();
-        ui_toggle_pairing(s_pairing, s_device.fingerprint, s_readable);   // a board not set up shows its code by itself
+        toggle_pairing();   // a board not set up shows its code by itself
         trace("not set up: no settings on this board");
     } else {
         if (tag) { ui_build_tag(); serial_code_start(ui_send); }
@@ -717,7 +744,7 @@ void app_main(void) {
         else if (chosen) {
             // it shows its QR and connects itself once its owner pressed Connect in the app (a code over USB still works)
             ui_build_not_set_up();
-            ui_toggle_pairing(s_pairing, s_device.fingerprint, s_readable);
+            toggle_pairing();   // with a new one-time value
             serial_code_start(ui_send);
         }
         else if (!strcmp(g_cfg.role, "till")) ui_build_till(); else ui_build_roll();
