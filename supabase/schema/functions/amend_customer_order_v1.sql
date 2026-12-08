@@ -24,9 +24,9 @@ begin
   select * into v_last from public.customer_order_revisions r
    where r.order_id = v_o.id order by r.revision desc limit 1;
   insert into public.customer_order_revisions
-    (order_id, workspace_id, revision, ordered_on, requested_on, buyer_reference, notes, lines)
+    (order_id, workspace_id, revision, ordered_on, requested_on, buyer_reference, notes, lines, payment_term_profile_id)
   values (v_o.id, v_o.workspace_id, v_last.revision + 1, v_last.ordered_on, v_last.requested_on,
-          v_last.buyer_reference, v_last.notes, v_last.frozen -> 'lines_input')
+          v_last.buyer_reference, v_last.notes, v_last.frozen -> 'lines_input', v_last.payment_term_profile_id)
   returning * into v_new;
   return jsonb_build_object('order_id', v_o.id, 'revision', v_new.revision, 'version', v_new.draft_version);
 end

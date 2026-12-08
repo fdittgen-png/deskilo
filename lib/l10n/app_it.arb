@@ -15693,6 +15693,31 @@
     }
   },
   "orderIncomplete": "L'ordine non è ancora completo: {missing}.",
+  "orderInvoice": "Fatturare questo ordine",
+  "@orderInvoice": {
+    "description": "sales orders: a confirmed order invoiced (#4623 SO3)"
+  },
+  "orderInvoiceConfirmed": "Confermato: {amount}",
+  "@orderInvoiceConfirmed": {
+    "description": "sales orders: a confirmed order invoiced (#4623 SO3): the total the order froze, formatted with its currency",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "orderInvoiceDiffers": "Questa fattura differisce da ciò che l'ordine ha fissato (la data, i dati del cliente o i dati fiscali sono cambiati). La controlli prima di emetterla.",
+  "@orderInvoiceDiffers": {
+    "description": "sales orders: a confirmed order invoiced (#4623 SO3)"
+  },
+  "orderInvoiceIntro": "Controlli la fattura prima che venga emessa. È fatta a partire dall'ordine confermato, per le date qui sotto; nulla viene emesso finché Lei non conferma.",
+  "@orderInvoiceIntro": {
+    "description": "sales orders: a confirmed order invoiced (#4623 SO3)"
+  },
+  "orderInvoiceNeedsReview": "La fattura ora differisce da ciò che l'ordine ha fissato. La controlli di nuovo e confermi di averla esaminata.",
+  "@orderInvoiceNeedsReview": {
+    "description": "sales orders: a confirmed order invoiced (#4623 SO3)"
+  },
   "orderNoCustomers": "Aggiunga prima un cliente fatturato: un ordine si prende da uno di loro.",
   "orderNoInvoiceYet": "Un ordine confermato non è una fattura: nulla è dovuto né registrato finché non viene fatturato.",
   "orderNotAllowedAction": "Non può farlo con gli ordini di questa attività.",

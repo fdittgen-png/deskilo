@@ -121,4 +121,19 @@ void main() {
     final again = await container.read(customerOrderRepositoryProvider).fromQuote(id, withOrder.id);
     expect((again.orderId, again.replayed), (order.id, true));
   });
+
+  test('#4623 SO3 the head\'s order from a quote is invoiced once, and its quote is converted by the same invoice',
+      () async {
+    final id = (await container.read(currentWorkspaceProvider.future))!.id;
+    final quote = (await container.read(customerQuotesProvider(id).future)).singleWhere((q) => q.order != null);
+    final orders = container.read(customerOrderRepositoryProvider);
+    final prep = await orders.prepareInvoice(id, quote.order!.id, serviceDate: DateTime(2026, 12, 4), dueOn: DateTime(2026, 12, 31));
+    expect(prep.missing, isEmpty);
+    final first = await orders.invoice(id, quote.order!.id, draftRevision: prep.draftRevision, requestId: 'r-1');
+    final again = await orders.invoice(id, quote.order!.id, draftRevision: prep.draftRevision, requestId: 'r-2');
+    expect((again.invoiceId, again.replayed), (first.invoiceId, true));
+    expect((await orders.orderById(id, quote.order!.id)).status, OrderStatus.invoiced);
+    final after = await container.read(customerQuoteRepositoryProvider).quote(id, quote.id);
+    expect((after.status, after.invoiceId), (QuoteStatus.converted, first.invoiceId));
+  });
 }

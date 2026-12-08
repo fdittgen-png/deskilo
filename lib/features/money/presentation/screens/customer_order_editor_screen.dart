@@ -28,6 +28,7 @@ import '../../domain/customer_order.dart';
 import '../../providers/billing_customer_providers.dart';
 import '../../providers/business_day_provider.dart';
 import '../../providers/customer_order_providers.dart';
+import '../../providers/payment_term_profile_providers.dart' show paymentTermProfilesOnProvider;
 import '../orders/order_text.dart';
 import '../standalone/document_composer.dart';
 import 'money_view_data.dart';
@@ -66,7 +67,8 @@ class _OrderForm extends ChangeNotifier {
     doc
       ..subject = order.subjectId
       ..startDate = draft.orderedOn
-      ..endDate = draft.requestedOn;
+      ..endDate = draft.requestedOn
+      ..termsProfileId = draft.paymentTermProfileId;
     doc.reference.text = draft.buyerReference;
     doc.notes.text = draft.notes;
     version = draft.draftVersion;
@@ -74,8 +76,9 @@ class _OrderForm extends ChangeNotifier {
     doc.replaceLines(draft.lines);
   }
 
-  /// The draft as the server takes it, or null before a customer is chosen.
-  OrderDraftInput? input(BuildContext context) {
+  /// The draft as the server takes it, or null before a customer is chosen; [namesTerms] while the business keeps
+  /// payment-term profiles (#4712).
+  OrderDraftInput? input(BuildContext context, {required bool namesTerms}) {
     final subject = doc.subject;
     if (subject == null) return null;
     return OrderDraftInput(
@@ -85,6 +88,7 @@ class _OrderForm extends ChangeNotifier {
       buyerReference: doc.referenceText,
       notes: doc.notesText,
       lines: doc.toLines(context),
+      terms: namesTerms ? DocumentTerms(doc.termsProfileId) : null,
     );
   }
 
@@ -113,7 +117,7 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
 
   /// Saves the draft; true when the server kept it. Its line identities are read back so the next save keeps them.
   Future<bool> _save(String workspaceId) async {
-    final input = _form.input(context);
+    final input = _form.input(context, namesTerms: ref.read(paymentTermProfilesOnProvider));
     if (input == null) return false;
     final commands = ref.read(customerOrderCommandProvider);
     final outcome = await commands.saveDraft(
@@ -289,7 +293,6 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
               ],
               startShown: doc.startOn(today),
               endShown: doc.endDate,
-              offersTerms: false,
               locked: _form.busy,
               onChanged: _form.changed,
             ),

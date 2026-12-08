@@ -27437,6 +27437,26 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get orderInvoice => 'Diesen Auftrag berechnen';
+
+  @override
+  String orderInvoiceConfirmed(String amount) {
+    return 'Bestätigt: $amount';
+  }
+
+  @override
+  String get orderInvoiceDiffers =>
+      'Diese Rechnung weicht von dem ab, was der Auftrag festgeschrieben hat (das Datum, die Angaben des Kunden oder die Steuerdaten haben sich geändert). Prüfen Sie sie vor dem Ausstellen.';
+
+  @override
+  String get orderInvoiceIntro =>
+      'Prüfen Sie die Rechnung, bevor sie ausgestellt wird. Sie entsteht aus dem bestätigten Auftrag, für die Daten unten; nichts wird ausgestellt, bevor Sie bestätigen.';
+
+  @override
+  String get orderInvoiceNeedsReview =>
+      'Die Rechnung weicht jetzt von dem ab, was der Auftrag festgeschrieben hat. Prüfen Sie sie erneut und bestätigen Sie, dass Sie sie geprüft haben.';
+
+  @override
   String get orderNoCustomers =>
       'Legen Sie zuerst einen Rechnungskunden an: Ein Auftrag kommt von einem von ihnen.';
 

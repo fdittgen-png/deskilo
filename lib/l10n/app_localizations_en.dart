@@ -27164,6 +27164,26 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get orderInvoice => 'Invoice this order';
+
+  @override
+  String orderInvoiceConfirmed(String amount) {
+    return 'Confirmed: $amount';
+  }
+
+  @override
+  String get orderInvoiceDiffers =>
+      'This invoice differs from what the order froze (the date, the customer\'s details or the tax facts changed). Review it before issuing.';
+
+  @override
+  String get orderInvoiceIntro =>
+      'Check the invoice before it is issued. It is made from the confirmed order, for the dates below; nothing is issued until you confirm.';
+
+  @override
+  String get orderInvoiceNeedsReview =>
+      'The invoice now differs from what the order froze. Check it again and confirm that you reviewed it.';
+
+  @override
   String get orderNoCustomers =>
       'Add a billing customer first: an order is taken from one.';
 

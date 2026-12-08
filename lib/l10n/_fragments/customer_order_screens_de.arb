@@ -44,5 +44,30 @@
         "type": "String"
       }
     }
+  },
+  "orderInvoice": "Diesen Auftrag berechnen",
+  "@orderInvoice": {
+    "description": "sales orders: a confirmed order invoiced (#4623 SO3)"
+  },
+  "orderInvoiceIntro": "Prüfen Sie die Rechnung, bevor sie ausgestellt wird. Sie entsteht aus dem bestätigten Auftrag, für die Daten unten; nichts wird ausgestellt, bevor Sie bestätigen.",
+  "@orderInvoiceIntro": {
+    "description": "sales orders: a confirmed order invoiced (#4623 SO3)"
+  },
+  "orderInvoiceConfirmed": "Bestätigt: {amount}",
+  "@orderInvoiceConfirmed": {
+    "description": "sales orders: a confirmed order invoiced (#4623 SO3): the total the order froze, formatted with its currency",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "orderInvoiceDiffers": "Diese Rechnung weicht von dem ab, was der Auftrag festgeschrieben hat (das Datum, die Angaben des Kunden oder die Steuerdaten haben sich geändert). Prüfen Sie sie vor dem Ausstellen.",
+  "@orderInvoiceDiffers": {
+    "description": "sales orders: a confirmed order invoiced (#4623 SO3)"
+  },
+  "orderInvoiceNeedsReview": "Die Rechnung weicht jetzt von dem ab, was der Auftrag festgeschrieben hat. Prüfen Sie sie erneut und bestätigen Sie, dass Sie sie geprüft haben.",
+  "@orderInvoiceNeedsReview": {
+    "description": "sales orders: a confirmed order invoiced (#4623 SO3)"
   }
 }
