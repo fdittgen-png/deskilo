@@ -121,8 +121,9 @@ begin
     return 'off';
   end if;
   if v_device is null or v_device !~ '^[A-Za-z0-9_-]{8,64}$' or v_launch is null or v_launch !~ '^[A-Za-z0-9_-]{8,64}$'
-     or char_length(coalesce(p_meta ->> 'app_version', '')) not between 1 and 40
-     or char_length(coalesce(p_meta ->> 'platform', '')) not between 1 and 40
+     -- a version and a platform are words of a strict shape, never free text: nothing personal can ride in them
+     or coalesce(p_meta ->> 'app_version', '') !~ '^[0-9A-Za-z.+_-]{1,40}$'
+     or coalesce(p_meta ->> 'platform', '') !~ '^[a-z][a-z0-9_]{0,39}$'
      or jsonb_typeof(p_rows) is distinct from 'array' then
     return 'malformed';
   end if;
@@ -139,9 +140,9 @@ begin
   delete from public.trace_timings where reported_at < now() - make_interval(days => v_keep_days);
   insert into public.trace_timings
     (space_id, device_id, launch_id, app_version, schema_version, platform, route, kind, label, started_ms, duration_ms)
-  select p_space_id, v_device, v_launch, left(p_meta ->> 'app_version', 40),
+  select p_space_id, v_device, v_launch, p_meta ->> 'app_version',
          case when (p_meta ->> 'schema_version') ~ '^[0-9]{1,9}$' then (p_meta ->> 'schema_version')::integer end,
-         left(p_meta ->> 'platform', 40), x.route, x.kind, x.label, x.started_ms, x.duration_ms
+         p_meta ->> 'platform', x.route, x.kind, x.label, x.started_ms, x.duration_ms
     from (select public.trace_clean(r ->> 'route', 120) as route, r ->> 'kind' as kind,
                  public.trace_clean(r ->> 'label', 80) as label,
                  case when (r ->> 'started_ms') ~ '^[0-9]{1,7}$' then (r ->> 'started_ms')::integer end as started_ms,

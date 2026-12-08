@@ -6,7 +6,7 @@
 -- installation's settings and answer, never raise. Nobody reads the table; only the operator reads, per form and for one
 -- form. Rolled back.
 begin;
-select plan(24);
+select plan(25);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00004731' || lpad(n::text, 4, '0'))::uuid;
@@ -69,6 +69,9 @@ select is(pg_temp.send(3, 101, '[]'), 'not_member', 'a person who is not a membe
 select is(pg_temp.send(1, 102, jsonb_build_array(pg_temp.span('/money', 'screen', '', 900))), 'off',
   'where the business left form timings off nothing is stored');
 select is(pg_temp.send(1, 101, '[]', 'bad id'), 'malformed', 'a malformed device id is answered, not stored');
+select is(pg_temp.as_user(1, format($q$select public.submit_trace_timings_v1(%L, %L::jsonb, '[]'::jsonb)$q$, pg_temp.u(101),
+    '{"device_id": "device-aaaa-1", "launch_id": "launch-aaaa-1", "app_version": "3.4.0 jean.dupont@example.test", "platform": "android"}')),
+  'malformed', 'a version or a platform that is not a word of its shape is answered, never stored');
 
 -- 12-16. what is stored, redacted again
 select is(pg_temp.send(1, 101, jsonb_build_array(
