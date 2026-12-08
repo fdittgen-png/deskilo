@@ -22,13 +22,19 @@ class SupabaseUseCatalogueRepository implements UseCatalogueRepository {
           .from(_table)
           .select(
             'id, kind, unit, name, price_minor, currency, active, legacy, sessions, validity_rule, validity_days, '
-            'validity_months, share_pct, quota, quota_period, fee_rule',
+            'validity_months, share_pct, quota, quota_period, fee_rule, catalogue_item_id',
           )
           .eq('workspace_id', workspaceId)
           .order('name', ascending: true),
     );
     return [for (final row in rows) ?CatalogueEntry.fromRow(row)];
   }
+
+  @override
+  Future<void> setTillItem(String workspaceId, String entryId, String? itemId) => _client.rpc<Object?>(
+    'use_catalogue_set_till_item_v1',
+    params: {'p_workspace_id': workspaceId, 'p_product_id': entryId, 'p_item_id': itemId},
+  );
 
   @override
   Future<HeldUses> held(String workspaceId, String memberId) async =>

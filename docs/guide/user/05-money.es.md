@@ -622,9 +622,11 @@ Todo lo que un cliente compra para usar la empresa aparece en una sola página: 
 2. Abra **Ajustes**, luego **Datos maestros** y luego **Catálogo de abonos y bonos**. **Abonos**, **Bonos** y **Usos únicos** listan lo que se ofrece; **Ya no se ofrecen** lista el resto.
 3. Toque un bono o abono del estudio para cambiarlo aquí; **Añadir un producto** crea uno, el botón de archivo deja de ofrecerlo y **Volver a ofrecer** lo recupera. Las cuotas y los tramos de tarifa, los bonos, los paquetes de días y los pases de invitado siguen abriendo la página donde se editan.
 4. En la ficha de un miembro, **Lo que tiene** muestra su abono en vigor y los usos que le quedan en cada unidad.
+5. Con la caja activada, el botón de caja de un bono o de un paquete de días indica el artículo de caja que lo vende. Vender ese artículo en la caja da al cliente el bono o las medias jornadas extra del mes; un ticket corregido las retira.
 
 **Conviene saber**
 
+- Con el catálogo activado, un bono contado en horas paga una cita según su duración: una cita de dos horas usa dos, y anularla las devuelve.
 - Un abono por cuota se tarifa según el tramo en que cae su cuota: cambiar un tramo cambia aquí su precio.
 - Un paquete de días es válido hasta el final del mes en que se compró; un bono durante sus meses, o sin caducidad.
 - Con el catálogo activado, una reserva de puesto más allá de la parte del mes usa los bonos del miembro contados en medias jornadas, primero los que caducan antes; anular o mover la reserva devuelve las medias jornadas.

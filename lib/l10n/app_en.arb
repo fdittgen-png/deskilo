@@ -63570,9 +63570,45 @@
   "@useCatalogueSingles": {
     "description": "#4718: section heading: single uses."
   },
+  "useCatalogueSoldAs": "Sold at the till as {item}",
+  "@useCatalogueSoldAs": {
+    "description": "Catalogue page (#4718): under a pass, the till item that sells it.",
+    "placeholders": {
+      "item": {
+        "type": "String",
+        "example": "Carnet at the counter"
+      }
+    }
+  },
   "useCatalogueSubtitle": "Everything a customer buys to use the business. Each entry opens the page where it is edited.",
   "@useCatalogueSubtitle": {
     "description": "#4718: the sentence under the catalogue page title."
+  },
+  "useCatalogueTillItemTaken": "That till item already sells another pass.",
+  "@useCatalogueTillItemTaken": {
+    "description": "Catalogue page (#4718): refusal when the till item already sells another pass."
+  },
+  "useCatalogueTillKey": "Till key",
+  "@useCatalogueTillKey": {
+    "description": "Catalogue page (#4718): names the till item that sells a carnet or a day package."
+  },
+  "useCatalogueTillKeyFailed": "The till key could not be saved.",
+  "@useCatalogueTillKeyFailed": {
+    "description": "Catalogue page (#4718): the till key was not saved."
+  },
+  "useCatalogueTillKeyNone": "Not sold at the till",
+  "@useCatalogueTillKeyNone": {
+    "description": "Catalogue page (#4718): the choice that sells the pass at no till item."
+  },
+  "useCatalogueTillKeyTitle": "{name} at the till",
+  "@useCatalogueTillKeyTitle": {
+    "description": "Catalogue page (#4718): title of the dialog naming the till item of a pass.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Carnet 10"
+      }
+    }
   },
   "useCatalogueTitle": "Passes and memberships catalogue",
   "@useCatalogueTitle": {

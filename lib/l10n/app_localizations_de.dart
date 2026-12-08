@@ -49509,8 +49509,32 @@ class AppLocalizationsDe extends AppLocalizations {
   String get useCatalogueSingles => 'Einzelnutzungen';
 
   @override
+  String useCatalogueSoldAs(String item) {
+    return 'An der Kasse verkauft als $item';
+  }
+
+  @override
   String get useCatalogueSubtitle =>
       'Alles, was ein Kunde kauft, um das Unternehmen zu nutzen. Jeder Eintrag öffnet die Seite, auf der er bearbeitet wird.';
+
+  @override
+  String get useCatalogueTillItemTaken =>
+      'Dieser Kassenartikel verkauft bereits eine andere Karte.';
+
+  @override
+  String get useCatalogueTillKey => 'Kassentaste';
+
+  @override
+  String get useCatalogueTillKeyFailed =>
+      'Die Kassentaste konnte nicht gespeichert werden.';
+
+  @override
+  String get useCatalogueTillKeyNone => 'Nicht an der Kasse verkauft';
+
+  @override
+  String useCatalogueTillKeyTitle(String name) {
+    return '$name an der Kasse';
+  }
 
   @override
   String get useCatalogueTitle => 'Katalog der Mitgliedschaften und Karten';

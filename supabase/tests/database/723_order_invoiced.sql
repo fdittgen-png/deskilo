@@ -231,6 +231,7 @@ select set_config('c.x', pg_temp.as_user(4, format('select public.confirm_custom
 select ok(current_setting('c.x') not like 'ERR%', 'the other business confirms its order: ' || current_setting('c.x'));
 select is((select status from public.customer_orders where id = current_setting('o.x')::uuid), 'confirmed',
   'another business holds a confirmed order');
+alter table public.members disable trigger members_protect_last_owner;  -- as 490: the business goes with its last owner
 select lives_ok(format($s$delete from public.workspaces where id = %L$s$, pg_temp.u(102)),
   'a business with a confirmed order can be deleted');
 select is((select (select count(*) from public.customer_orders where workspace_id = pg_temp.u(102))
