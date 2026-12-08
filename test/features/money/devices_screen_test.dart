@@ -463,6 +463,24 @@ void main() {
         expect(find.byKey(const ValueKey('device-pairing-code-given')), findsNothing);
       });
 
+      testWidgets('#4734 a board without a touchscreen is connected by pressing Connect: no code is shown to type', (tester) async {
+        late ValueChanged<String> emit;
+        await _pump(tester, size, camera: true, onCamera: (e) => emit = e, connect: true);
+        emit('$_qr&n=0123456789abcdef0123456789abcdef');
+        for (var i = 0; i < 6; i++) {
+          await tester.pump(const Duration(milliseconds: 100));
+        }
+        await _tap(tester, const ValueKey('device-pairing-till'));
+        await tester.tap(find.text('Front counter').last);
+        for (var i = 0; i < 6; i++) {
+          await tester.pump(const Duration(milliseconds: 100));
+        }
+        expect(find.widgetWithText(FilledButton, _l10n.mcpConsentApprove), findsOneWidget, reason: 'the button reads Connect');
+        await _tap(tester, const ValueKey('device-pairing-get-code'));
+        expect(find.byKey(const ValueKey('device-pairing-connects-itself')), findsOneWidget);
+        expect(find.text(_l10n.devicePairingCode('K7M2-9QXR-4TNB')), findsNothing, reason: 'nothing is typed on such a board');
+      });
+
       testWidgets('#4472 the owner makes a board the price tag of a sellable item; a tag names its item', (tester) async {
         const paired = TillBoard(
           id: 'b3',

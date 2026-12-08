@@ -22,6 +22,12 @@ bool api_claim(const char *code, char *status, int status_cap, char *why, int ca
 // The board's status with the server; true with [status] when the server knows it, and the business and till it serves
 // set from the answer. False with the server's reason in [why_reason] (pair_proof_invalid: a board to connect).
 bool api_status(char *status, int status_cap, char *why_reason, int reason_cap);
+// #4734 -- a board without a keypad asks for the code given for it, presenting its secret and its QR's one-time value
+// [nonce]; true with [status] ("none", "pending_approval", "paired") when the server answered, else [why] says why.
+bool api_offer(const char *nonce, char *status, int status_cap, char *why, int cap);
+// #4734 -- the purpose the owner chose for this board, as the last status answer named it ("till", "price_tag",
+// "seat_display"), or "" before one was read.
+const char *api_purpose(void);
 // #4472 a price tag's one item: 1 with it in [out], 0 when the owner chose none or it is no longer sold, -1 with the reason
 int api_tag(tag_item_t *out, char *why_reason, int reason_cap);
 // #4473 a seat display's place: 1 with it in [out], 0 when the owner chose none or it was removed, -1 with the reason

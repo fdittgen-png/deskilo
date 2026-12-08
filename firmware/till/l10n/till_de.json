@@ -55,6 +55,8 @@
   "pair_hint": "BOOT 3 Sekunden halten, um diesen Code erneut zu zeigen. Tippen oder BOOT drücken zum Schließen.",
   "btn_pairing": "Kopplungscode zeigen",
   "st_connect": "Dieses Terminal verbinden: den Code aus Deskilo > Geräte eintippen.",
+  "st_connect_self": "Dieses Board verbinden: seinen QR-Code in Deskilo > Geräte scannen und Verbinden drücken.",
+  "st_choose_use": "Freigegeben. Wählen Sie in Deskilo > Geräte, was dieses Board zeigt: ein Preisschild oder eine Platzanzeige.",
   "st_code_bad": "Ein Code hat 12 Zeichen: 0–9 und A–Z ohne I, L, O und U.",
   "st_code_refused": "Der Code wurde nicht angenommen (%s). Holen Sie in Deskilo > Geräte einen neuen.",
   "st_code_pending": "Eine Zahlung auf diesem Terminal ist offen: erst mit seiner Kasse verbinden und abschließen.",

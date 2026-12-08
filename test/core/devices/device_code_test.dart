@@ -97,4 +97,17 @@ void main() {
     expect(older.connectable, isFalse, reason: "an older firmware's QR names no hash: such a board needs the new firmware");
     expect((readDeviceCode('3DNGP-UN9CG') as DeviceCodeOk).code.connectable, isFalse, reason: 'a typed code names no id');
   });
+
+  test('#4734 a board without a touchscreen names its QR\'s one-time value and connects itself; one with a touchscreen types its code', () {
+    const nonce = '0123456789abcdef0123456789abcdef';
+    final self = (readDeviceCode('$_qr&n=$nonce') as DeviceCodeOk).code;
+    expect((self.offerNonce, self.connectsItself), (nonce, true));
+    expect((readDeviceCode('$_qr&n=0123') as DeviceCodeRefused).reason, DeviceCodeRefusal.check, reason: 'a value of another form');
+    expect((readDeviceCode('$_qr&n=${nonce.toUpperCase()}') as DeviceCodeRefused).reason, DeviceCodeRefusal.check);
+    expect((readDeviceCode(_qr) as DeviceCodeOk).code.connectsItself, isFalse, reason: 'no value: its code is typed or sent');
+    final touch = (readDeviceCode('${_qr.replaceFirst('ideaspark_st7789_v1', 'lcdwiki_e32r40t_v1')}&n=$nonce') as DeviceCodeOk).code;
+    expect(touch.connectsItself, isFalse, reason: 'a board with a touchscreen types its code');
+    expect(BoardProfile.ideaspark.hasTouch, isFalse);
+    expect(BoardProfile.e32r40t.hasTouch, isTrue);
+  });
 }

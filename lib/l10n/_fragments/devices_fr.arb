@@ -70,5 +70,14 @@
   "devicePairingPlaceRefused": "Cette place n’est pas sur le plan de cette entreprise.",
   "devicesColBoard": "Carte",
   "devicesColStatus": "État",
-  "devicesColContact": "Dernier contact"
+  "devicesColContact": "Dernier contact",
+  "devicePairingConnectsItself": "La carte se connecte d'elle-même en quelques secondes, jusqu'à {time} : laissez son QR code affiché. Approuvez-la ensuite ici en comparant son empreinte.",
+  "@devicePairingConnectsItself": {
+    "description": "#4734 a board without a touchscreen connects itself from the app: what happens after Connect; {time} is a business clock time",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -5,14 +5,15 @@ import 'package:meta/meta.dart' show immutable;
 /// `BOARD_PROFILE_CODE`, firmware/till/main/board.h).
 enum BoardProfile {
   e32r40t('lcdwiki_e32r40t_v1', 'LCDwiki E32R40T', 480, 320),
-  ideaspark('ideaspark_st7789_v1', 'ideaspark ST7789', 170, 320),
+  // #4734 -- no touchscreen: it connects itself once its owner pressed Connect
+  ideaspark('ideaspark_st7789_v1', 'ideaspark ST7789', 170, 320, hasTouch: false),
   // #4474 -- the 2.8 in board (ESP32-32E, ILI9341)
   e32r28t('lcdwiki_e32r28t_v1', 'LCDwiki E32R28T', 320, 240),
   // #4675 -- the 10.1 in Elecrow CrowPanel Advance (ESP32-P4): the readable code's fourth and last profile value, so a fifth
   // board widens the code first
   crowpanelP4('elecrow_p4_101_v1', 'Elecrow CrowPanel Advance 10.1', 1024, 600);
 
-  const BoardProfile(this.key, this.model, this.screenWidth, this.screenHeight);
+  const BoardProfile(this.key, this.model, this.screenWidth, this.screenHeight, {this.hasTouch = true});
 
   /// The profile's name in the QR (`board=`).
   final String key;
@@ -22,6 +23,10 @@ enum BoardProfile {
 
   /// #4600 -- its screen as the firmware holds it, in pixels (`BOARD_LCD_W` x `BOARD_LCD_H`, board.h): wide or tall.
   final int screenWidth, screenHeight;
+
+  /// #4734 -- whether a connection code is typed on the board (`BOARD_HAS_TOUCH`); a board without a touchscreen
+  /// claims the code by itself.
+  final bool hasTouch;
 }
 
 /// Why a scanned or typed code is not a board's code.
@@ -52,6 +57,7 @@ class DeviceCode {
     this.fingerprint,
     this.firmware,
     this.secretHash,
+    this.offerNonce,
   });
 
   /// The first 8 hex digits of the board's id, upper case.
@@ -66,8 +72,15 @@ class DeviceCode {
   /// older firmware's QR and for a typed code: such a board cannot be connected until it shows a newer QR.
   final String? secretHash;
 
+  /// #4734 -- from the QR of a board without a touchscreen: the one-time value it shows now (32 lower-case hex). The
+  /// code made from this QR names it, and the board claims that code by itself.
+  final String? offerNonce;
+
   /// Whether this code names everything a connection code is made for.
   bool get connectable => id != null && secretHash != null;
+
+  /// #4734 -- whether the board connects itself once the owner pressed Connect (no code is typed on it).
+  bool get connectsItself => connectable && !profile.hasTouch && offerNonce != null;
 
   /// The fingerprint to compare with the board's screen: whole from the QR; from a typed code its first two digits.
   String get fingerprintShown => fingerprint ?? (proof >> 2).toRadixString(16).toUpperCase().padLeft(2, '0');
@@ -120,6 +133,9 @@ DeviceCodeRead _readQr(String t) {
           '${hash.substring(0, 4)}-${hash.substring(4, 8)}'.toUpperCase() != fp)) {
     return const DeviceCodeRefused(DeviceCodeRefusal.check);
   }
+  // #4734 -- the one-time value of a board without a touchscreen, when its QR names one
+  final nonce = q('n');
+  if (nonce != null && !RegExp(r'^[0-9a-f]{32}$').hasMatch(nonce)) return const DeviceCodeRefused(DeviceCodeRefusal.check);
   return DeviceCodeOk(DeviceCode(
     shortId: id.substring(0, 8).toUpperCase(),
     profile: profile,
@@ -128,6 +144,7 @@ DeviceCodeRead _readQr(String t) {
     fingerprint: fp,
     firmware: q('fw'),
     secretHash: hash,
+    offerNonce: nonce,
   ));
 }
 

@@ -15547,6 +15547,12 @@ abstract class AppLocalizations {
   /// **'Connect a device'**
   String get devicePairingConnect;
 
+  /// #4734 a board without a touchscreen connects itself from the app: what happens after Connect; {time} is a business clock time
+  ///
+  /// In en, this message translates to:
+  /// **'The board connects by itself within a few seconds, until {time}: keep its QR code on its screen. Then approve it here, comparing its fingerprint.'**
+  String devicePairingConnectsItself(String time);
+
   /// #4454 Settings › Devices: the till boards stored, approved and removed, and the code that connects one
   ///
   /// In en, this message translates to:
