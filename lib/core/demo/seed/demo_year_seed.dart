@@ -171,7 +171,7 @@ Invoice _usageInvoice(
   workspaceAddress: demoSpaceAddress,
   issuerName: 'Ada Lindqvist',
   signature: 'demo',
-  dueOn: addCalendarDays(issued, 10),
+  dueOn: addCalendarDays(issued, demoDueDays),
 );
 
 void _pay(
