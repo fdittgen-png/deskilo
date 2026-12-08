@@ -24795,7 +24795,64 @@ class AppLocalizationsIt extends AppLocalizations {
   String get meCalendarBusinessFilter => 'Attività';
 
   @override
+  String get meCalendarDownload => 'Salva come file di calendario';
+
+  @override
   String get meCalendarEmpty => 'Niente in questi giorni.';
+
+  @override
+  String get meCalendarFeedActive => 'Il tuo indirizzo è attivo.';
+
+  @override
+  String get meCalendarFeedBusyWord => 'Occupato';
+
+  @override
+  String get meCalendarFeedCopied => 'Indirizzo copiato';
+
+  @override
+  String get meCalendarFeedCopy => 'Copia l\'indirizzo';
+
+  @override
+  String get meCalendarFeedIntro =>
+      'Un indirizzo a cui il tuo altro calendario (Outlook, Calendario Apple, Google Calendar) si abbona. Segue ciò che cambia qui.';
+
+  @override
+  String get meCalendarFeedMake => 'Crea il mio indirizzo';
+
+  @override
+  String get meCalendarFeedNoBackend =>
+      'Questa installazione funziona senza server, quindi non c\'è un indirizzo a cui abbonarsi.';
+
+  @override
+  String get meCalendarFeedOnce =>
+      'Copialo ora: viene mostrato solo questa volta.';
+
+  @override
+  String get meCalendarFeedRevoke => 'Rimuovi l\'indirizzo';
+
+  @override
+  String get meCalendarFeedRotate => 'Nuovo indirizzo';
+
+  @override
+  String get meCalendarFeedRotateDesc =>
+      'L\'indirizzo attuale smette di funzionare: abbonati di nuovo con quello nuovo.';
+
+  @override
+  String get meCalendarFeedShowBusy => 'Solo orari occupati';
+
+  @override
+  String get meCalendarFeedShowBusyDesc =>
+      'Il tuo altro calendario mostra quando sei impegnato, e nient\'altro.';
+
+  @override
+  String get meCalendarFeedShowFull => 'Ogni data per intero';
+
+  @override
+  String get meCalendarFeedShowFullDesc =>
+      'Ogni data con il suo titolo e la sua attività.';
+
+  @override
+  String get meCalendarFeedTitle => 'Il tuo calendario altrove';
 
   @override
   String meCalendarInvoiceLine(String number, String amount) {
@@ -24841,6 +24898,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get meCalendarOpenReceived => 'Apri come ricevuto';
+
+  @override
+  String get meCalendarSubscribe => 'Abbonati da un altro calendario';
 
   @override
   String get meCalendarTitle => 'Calendario';

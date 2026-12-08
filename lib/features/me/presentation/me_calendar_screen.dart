@@ -6,12 +6,15 @@
 // a document a business sent them opens as they received it. From the expanded window class it is the desk's calendar
 // (desk/me_calendar_desk.dart): the week, the month or the agenda across the monitor, the date picked beside it.
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/calendar/calendar_item.dart' show CalendarGroup;
+import '../../../core/files/file_delivery.dart';
+import '../../../core/files/file_delivery_notice.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/i18n/week_start.dart';
 import '../../../core/l10n/context_l10n.dart';
@@ -30,8 +33,10 @@ import '../../../core/ui/calendar/calendar_week_strip.dart';
 import '../../../core/ui/dropdown_field.dart';
 import '../../../core/ui/kit/page_back_button.dart';
 import '../domain/me_calendar.dart';
+import '../domain/me_calendar_feed.dart';
 import '../providers/me_calendar_providers.dart';
 import 'desk/me_calendar_desk.dart';
+import 'me_calendar_feed_sheet.dart';
 import 'me_calendar_style.dart';
 
 /// Opens the business [businessId] the person is a member of.
@@ -89,7 +94,24 @@ class _MeCalendarScreenState extends ConsumerState<MeCalendarScreen> {
     final read = ref.watch(meCalendarProvider(_period(s)));
     void retry() => ref.invalidate(meCalendarProvider(_period(s)));
     return Scaffold(
-      appBar: AppBar(leading: PageBackButton.fallback(context), title: Text(context.l10n.meCalendarTitle)),
+      appBar: AppBar(
+        leading: PageBackButton.fallback(context),
+        title: Text(context.l10n.meCalendarTitle),
+        actions: [
+          IconButton(
+            key: const ValueKey('me-calendar-download'),
+            tooltip: context.l10n.meCalendarDownload,
+            icon: const Icon(Icons.download_outlined),
+            onPressed: read.value == null ? null : () => _save(read.value!, today),
+          ),
+          IconButton(
+            key: const ValueKey('me-calendar-subscribe'),
+            tooltip: context.l10n.meCalendarSubscribe,
+            icon: const Icon(Icons.event_repeat_outlined),
+            onPressed: () => showMeCalendarFeedSheet(context),
+          ),
+        ],
+      ),
       body: WindowClass.of(context).atLeast(WindowClass.expanded)
           ? _desk(s, today, day, read, retry)
           : _phone(s, today, day, read, retry),
@@ -163,6 +185,24 @@ class _MeCalendarScreenState extends ConsumerState<MeCalendarScreen> {
         ],
       ),
     );
+  }
+
+  /// The dates on screen as a calendar file, every one in full: the file stays with the person.
+  Future<void> _save(List<MeCalendarItem> items, DateTime today) async {
+    final l10n = context.l10n;
+    final text = meCalendarFileText(
+      items,
+      now: ref.read(clockProvider).now(),
+      titleOf: (i) => meCalendarTitleOf(l10n, i),
+      dayOf: personalDateOf,
+    );
+    final delivery = await deliverFile(
+      context,
+      ref,
+      bytes: utf8.encode(text),
+      fileName: 'calendar-${today.year}-${today.month.toString().padLeft(2, '0')}-${today.day.toString().padLeft(2, '0')}.ics',
+    );
+    if (mounted) announceFileDelivery(context, delivery);
   }
 
   void _open(MeCalendarItem item) {

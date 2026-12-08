@@ -21,10 +21,12 @@ import '../application/workspace_exports.dart';
 import '../data/host_workspace_access_repository.dart';
 import '../data/host_workspace_export_repository.dart';
 import '../data/supabase_linked_me_repository.dart';
+import '../data/supabase_me_calendar_feed_repository.dart';
 import '../data/supabase_me_calendar_repository.dart';
 import '../data/supabase_me_repository.dart';
 import '../domain/linked_me_repository.dart';
 import '../domain/me_calendar.dart';
+import '../domain/me_calendar_feed.dart';
 import '../domain/me_repository.dart';
 import '../domain/my_spaces.dart';
 import '../domain/personal_export.dart';
@@ -239,4 +241,9 @@ final meCalendarEnabledProvider = Provider<bool>(
 
 final meCalendarRepositoryProvider = Provider<MeCalendarRepository>(
   (ref) => SupabaseMeCalendarRepository(ref.watch(personalClientProvider)),
+);
+
+/// #4735 M2 -- where the person's calendar address is kept (the Demo keeps it in memory).
+final meCalendarFeedRepositoryProvider = Provider<MeCalendarFeedRepository>(
+  (ref) => SupabaseMeCalendarFeedRepository(ref.watch(personalClientProvider)),
 );

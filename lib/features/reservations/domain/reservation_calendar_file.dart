@@ -60,6 +60,7 @@ final class CalendarSnapshot {
     required this.summary,
     required this.location,
     required this.status,
+    this.allDay = false,
   });
 
   final String uid;
@@ -73,6 +74,10 @@ final class CalendarSnapshot {
   /// The venue — the workspace's name.
   final String location;
   final CalendarEventStatus status;
+
+  /// #4735 — a date that is a whole day (an invoice's due day): [startUtc] is that day at midnight UTC, [endUtc] the
+  /// day after, and the file writes them as dates.
+  final bool allDay;
 
   /// What a retime or a cancellation changes: the fields a reimport must
   /// see. The stamp is deliberately NOT part of it — two snapshots of the
@@ -145,24 +150,39 @@ const calendarProdId = '-//DesKilo//Reservation//EN';
 /// The file: one `VCALENDAR`, one `VEVENT`, CRLF line endings, every
 /// content line folded at 75 octets. The text is returned as a `String`
 /// whose UTF-8 encoding is the file's bytes.
-String serializeCalendarFile(CalendarSnapshot snapshot) {
+String serializeCalendarFile(CalendarSnapshot snapshot) =>
+    serializeCalendarEvents([snapshot]);
+
+/// #4735 — the file for several dates: one `VCALENDAR`, one `VEVENT` per
+/// snapshot, under [prodId]; a whole day is written as dates.
+String serializeCalendarEvents(
+  Iterable<CalendarSnapshot> events, {
+  String prodId = calendarProdId,
+}) {
   final lines = <String>[
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:$calendarProdId',
-    'BEGIN:VEVENT',
-    'UID:${snapshot.uid}',
-    'DTSTAMP:${formatCalendarInstant(snapshot.stampUtc)}',
-    'DTSTART:${formatCalendarInstant(snapshot.startUtc)}',
-    'DTEND:${formatCalendarInstant(snapshot.endUtc)}',
-    'SUMMARY:${escapeCalendarText(snapshot.summary)}',
-    if (snapshot.location.isNotEmpty)
-      'LOCATION:${escapeCalendarText(snapshot.location)}',
-    'STATUS:${switch (snapshot.status) {
-      CalendarEventStatus.confirmed => 'CONFIRMED',
-      CalendarEventStatus.cancelled => 'CANCELLED',
-    }}',
-    'END:VEVENT',
+    'PRODID:$prodId',
+    for (final snapshot in events) ...[
+      'BEGIN:VEVENT',
+      'UID:${snapshot.uid}',
+      'DTSTAMP:${formatCalendarInstant(snapshot.stampUtc)}',
+      if (snapshot.allDay) ...[
+        'DTSTART;VALUE=DATE:${ymd(snapshot.startUtc.toUtc())}',
+        'DTEND;VALUE=DATE:${ymd(snapshot.endUtc.toUtc())}',
+      ] else ...[
+        'DTSTART:${formatCalendarInstant(snapshot.startUtc)}',
+        'DTEND:${formatCalendarInstant(snapshot.endUtc)}',
+      ],
+      'SUMMARY:${escapeCalendarText(snapshot.summary)}',
+      if (snapshot.location.isNotEmpty)
+        'LOCATION:${escapeCalendarText(snapshot.location)}',
+      'STATUS:${switch (snapshot.status) {
+        CalendarEventStatus.confirmed => 'CONFIRMED',
+        CalendarEventStatus.cancelled => 'CANCELLED',
+      }}',
+      'END:VEVENT',
+    ],
     'END:VCALENDAR',
   ];
   final buffer = StringBuffer();

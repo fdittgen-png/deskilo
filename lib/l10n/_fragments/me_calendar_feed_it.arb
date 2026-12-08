@@ -1,0 +1,20 @@
+{
+  "meCalendarDownload": "Salva come file di calendario",
+  "meCalendarSubscribe": "Abbonati da un altro calendario",
+  "meCalendarFeedTitle": "Il tuo calendario altrove",
+  "meCalendarFeedIntro": "Un indirizzo a cui il tuo altro calendario (Outlook, Calendario Apple, Google Calendar) si abbona. Segue ciò che cambia qui.",
+  "meCalendarFeedShowBusy": "Solo orari occupati",
+  "meCalendarFeedShowBusyDesc": "Il tuo altro calendario mostra quando sei impegnato, e nient'altro.",
+  "meCalendarFeedShowFull": "Ogni data per intero",
+  "meCalendarFeedShowFullDesc": "Ogni data con il suo titolo e la sua attività.",
+  "meCalendarFeedMake": "Crea il mio indirizzo",
+  "meCalendarFeedOnce": "Copialo ora: viene mostrato solo questa volta.",
+  "meCalendarFeedCopy": "Copia l'indirizzo",
+  "meCalendarFeedCopied": "Indirizzo copiato",
+  "meCalendarFeedActive": "Il tuo indirizzo è attivo.",
+  "meCalendarFeedRotate": "Nuovo indirizzo",
+  "meCalendarFeedRotateDesc": "L'indirizzo attuale smette di funzionare: abbonati di nuovo con quello nuovo.",
+  "meCalendarFeedRevoke": "Rimuovi l'indirizzo",
+  "meCalendarFeedNoBackend": "Questa installazione funziona senza server, quindi non c'è un indirizzo a cui abbonarsi.",
+  "meCalendarFeedBusyWord": "Occupato"
+}
