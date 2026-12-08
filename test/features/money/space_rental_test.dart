@@ -145,7 +145,7 @@ void main() {
     await _frames(tester);
     await tester.tap(_key('space-rent-out-unit'));
     await _frames(tester);
-    await tester.tap(find.text(_en.spaceRentalUnitDay).last);
+    await tester.tap(find.text(_en.roomOfferUnitDay).last);
     await _frames(tester);
     await tester.enterText(_key('space-rent-out-count'), '6');
     await _frames(tester);

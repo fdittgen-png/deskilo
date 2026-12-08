@@ -24,9 +24,9 @@ String rentalRefusalText(AppLocalizations l10n, Refusal refusal) => switch (refu
 
 /// The name of one [unit].
 String priceUnitLabel(AppLocalizations l10n, PriceUnit unit) => switch (unit) {
-  PriceUnit.hour => l10n.spaceRentalUnitHour,
+  PriceUnit.hour => l10n.roomOfferUnitHour,
   PriceUnit.halfDay => l10n.spaceRentalUnitHalfDay,
-  PriceUnit.day => l10n.spaceRentalUnitDay,
+  PriceUnit.day => l10n.roomOfferUnitDay,
   PriceUnit.week => l10n.spaceRentalUnitWeek,
   PriceUnit.month => l10n.spaceRentalUnitMonth,
   PriceUnit.year => l10n.spaceRentalUnitYear,

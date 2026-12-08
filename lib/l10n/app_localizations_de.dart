@@ -40970,16 +40970,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get spaceRentalLineMode => 'Berechnet';
 
   @override
-  String get spaceRentalLinePrice => 'Preis';
-
-  @override
   String get spaceRentalLineTo => 'Bis';
 
   @override
   String get spaceRentalLineToHint => 'Leer: ohne Ende';
-
-  @override
-  String get spaceRentalLineUnit => 'Einheit';
 
   @override
   String spaceRentalLineWhole(String unit, String band, String price) {
@@ -41032,16 +41026,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get spaceRentalUnitDay => 'Tag';
-
-  @override
   String get spaceRentalUnitFlat => 'Buchung';
 
   @override
   String get spaceRentalUnitHalfDay => 'Halbtag';
-
-  @override
-  String get spaceRentalUnitHour => 'Stunde';
 
   @override
   String get spaceRentalUnitMonth => 'Monat';

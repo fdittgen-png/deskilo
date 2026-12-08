@@ -64322,13 +64322,13 @@ abstract class AppLocalizations {
   /// **'Two price bands of this place overlap for the same unit. Make each band start after the previous one ends.'**
   String get spaceRentalBandsOverlap;
 
-  /// #4720 a place's rate card
+  /// #4720 what a rental is charged; amount arrives formatted in the business's currency, line is the units counted and their price
   ///
   /// In en, this message translates to:
   /// **'Charged {amount}: {line}'**
   String spaceRentalCharged(String amount, String line);
 
-  /// #4720 a place's rate card
+  /// #4720 what a rental is charged; amount arrives formatted in the business's currency, line is the units counted and their price
   ///
   /// In en, this message translates to:
   /// **'Charged {amount}: {line}, by the prices of the place it belongs to'**
@@ -64415,12 +64415,6 @@ abstract class AppLocalizations {
   /// #4720 a place's rate card
   ///
   /// In en, this message translates to:
-  /// **'Price'**
-  String get spaceRentalLinePrice;
-
-  /// #4720 a place's rate card
-  ///
-  /// In en, this message translates to:
   /// **'To'**
   String get spaceRentalLineTo;
 
@@ -64429,12 +64423,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Empty: no end'**
   String get spaceRentalLineToHint;
-
-  /// #4720 a place's rate card
-  ///
-  /// In en, this message translates to:
-  /// **'Unit'**
-  String get spaceRentalLineUnit;
 
   /// #4720 a place's rate card
   ///
@@ -64517,12 +64505,6 @@ abstract class AppLocalizations {
   /// #4720 a place's rate card
   ///
   /// In en, this message translates to:
-  /// **'day'**
-  String get spaceRentalUnitDay;
-
-  /// #4720 a place's rate card
-  ///
-  /// In en, this message translates to:
   /// **'booking'**
   String get spaceRentalUnitFlat;
 
@@ -64531,12 +64513,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'half day'**
   String get spaceRentalUnitHalfDay;
-
-  /// #4720 a place's rate card
-  ///
-  /// In en, this message translates to:
-  /// **'hour'**
-  String get spaceRentalUnitHour;
 
   /// #4720 a place's rate card
   ///

@@ -229,7 +229,7 @@ class _LineFields extends StatelessWidget {
             Expanded(
               child: AppDropdownField<PriceUnit>(
                 key: ValueKey('space-rental-line-$index-unit'),
-                label: l10n.spaceRentalLineUnit,
+                label: l10n.standaloneInvoiceLineUnit,
                 value: draft.unit,
                 items: [for (final u in _lineUnits) (u, priceUnitLabel(l10n, u))],
                 onChanged: (u) {
@@ -291,7 +291,7 @@ class _LineFields extends StatelessWidget {
               child: AppAmountField(
                 key: ValueKey('space-rental-line-$index-price'),
                 controller: draft.price,
-                label: l10n.spaceRentalLinePrice,
+                label: l10n.servicesPrice,
                 currency: currency,
                 allowNegative: false,
               ),

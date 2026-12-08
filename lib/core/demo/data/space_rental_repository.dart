@@ -41,7 +41,16 @@ class FakeSpaceRentalRepository implements SpaceRentalRepository {
   /// The parents [seedOneOfEachKind] knows, by the place's id.
   final _parents = <String, RentalPlace>{};
   final rentals =
-      <({String requestId, String customerId, RentalPlace place, DateTime startsAt, DateTime endsAt, int amountCents})>[];
+      <
+        ({
+          String requestId,
+          String customerId,
+          RentalPlace place,
+          DateTime startsAt,
+          DateTime endsAt,
+          int amountCents,
+        })
+      >[];
   var _ids = 0;
 
   @override
@@ -171,8 +180,8 @@ class FakeSpaceRentalRepository implements SpaceRentalRepository {
   /// #4720 -- the Demo's rate cards and rentals: one place of each kind rented to [customerId], each by its own rate
   /// card, and the second seat taking its table's prices; every time in the space's clock, from [today].
   ///   the level   by the day, 1–4 days €600 each, from 5 days €500 each; one day, the Monday after next
-  ///   the office  by the hour €35, the half day €90, the day €160; next Saturday 9:00–17:00, as picked (the day is
-  ///               cheaper than eight hours or two halves)
+  ///   the office  by the hour €35, the half day €90, the day €160; next Saturday 9:00–17:00, as picked
+  ///               (the day is cheaper than eight hours or two halves)
   ///   the table   by the day €45, by the week €200; three days, Tuesday to Thursday next week
   ///   a seat      by the hour €6; three hours next Monday from 9:00
   ///   the other   no prices of its own: it takes the table's

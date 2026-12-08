@@ -52468,7 +52468,7 @@
   },
   "spaceRentalCharged": "Charged {amount}: {line}",
   "@spaceRentalCharged": {
-    "description": "#4720 a place's rate card",
+    "description": "#4720 what a rental is charged; amount arrives formatted in the business's currency, line is the units counted and their price",
     "placeholders": {
       "amount": {
         "type": "String"
@@ -52480,7 +52480,7 @@
   },
   "spaceRentalChargedOf": "Charged {amount}: {line}, by the prices of the place it belongs to",
   "@spaceRentalChargedOf": {
-    "description": "#4720 a place's rate card",
+    "description": "#4720 what a rental is charged; amount arrives formatted in the business's currency, line is the units counted and their price",
     "placeholders": {
       "amount": {
         "type": "String"
@@ -52568,20 +52568,12 @@
   "@spaceRentalLineMode": {
     "description": "#4720 a place's rate card"
   },
-  "spaceRentalLinePrice": "Price",
-  "@spaceRentalLinePrice": {
-    "description": "#4720 a place's rate card"
-  },
   "spaceRentalLineTo": "To",
   "@spaceRentalLineTo": {
     "description": "#4720 a place's rate card"
   },
   "spaceRentalLineToHint": "Empty: no end",
   "@spaceRentalLineToHint": {
-    "description": "#4720 a place's rate card"
-  },
-  "spaceRentalLineUnit": "Unit",
-  "@spaceRentalLineUnit": {
     "description": "#4720 a place's rate card"
   },
   "spaceRentalLineWhole": "{unit} {band}: {price} in all",
@@ -52657,20 +52649,12 @@
       }
     }
   },
-  "spaceRentalUnitDay": "day",
-  "@spaceRentalUnitDay": {
-    "description": "#4720 a place's rate card"
-  },
   "spaceRentalUnitFlat": "booking",
   "@spaceRentalUnitFlat": {
     "description": "#4720 a place's rate card"
   },
   "spaceRentalUnitHalfDay": "half day",
   "@spaceRentalUnitHalfDay": {
-    "description": "#4720 a place's rate card"
-  },
-  "spaceRentalUnitHour": "hour",
-  "@spaceRentalUnitHour": {
     "description": "#4720 a place's rate card"
   },
   "spaceRentalUnitMonth": "month",

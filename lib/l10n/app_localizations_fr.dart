@@ -41041,16 +41041,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get spaceRentalLineMode => 'Facturé';
 
   @override
-  String get spaceRentalLinePrice => 'Prix';
-
-  @override
   String get spaceRentalLineTo => 'À';
 
   @override
   String get spaceRentalLineToHint => 'Vide : sans fin';
-
-  @override
-  String get spaceRentalLineUnit => 'Unité';
 
   @override
   String spaceRentalLineWhole(String unit, String band, String price) {
@@ -41103,16 +41097,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get spaceRentalUnitDay => 'jour';
-
-  @override
   String get spaceRentalUnitFlat => 'réservation';
 
   @override
   String get spaceRentalUnitHalfDay => 'demi-journée';
-
-  @override
-  String get spaceRentalUnitHour => 'heure';
 
   @override
   String get spaceRentalUnitMonth => 'mois';

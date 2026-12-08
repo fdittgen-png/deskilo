@@ -188,12 +188,12 @@ class _RentOutTaskState extends ConsumerState<RentOutTask> {
     }
   }
 
-  /// "€360.00: 3 × day · €120.00", and whose prices they are when a parent's.
+  /// "€360.00: 3 × day · €120.00" (a price in all: "3 × day"), and whose prices they are when a parent's.
   String _chargedText(AppLocalizations l10n, MoneyFormat money, RentalQuote q) {
     final unit = priceUnitLabel(l10n, q.unit);
     final line = switch (q.mode) {
       PriceLineMode.perUnit => '${q.units} × $unit · ${money.formatMinor(q.unitPriceMinor)}',
-      PriceLineMode.flat => '${q.units} × $unit · ${l10n.spaceRentalModeWhole}',
+      PriceLineMode.flat => '${q.units} × $unit',
     };
     final amount = money.formatMinor(q.amountMinor);
     return q.owner.id == widget.place.id

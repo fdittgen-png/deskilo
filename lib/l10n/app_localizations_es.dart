@@ -14772,7 +14772,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get featureSpaceRentalDesc =>
-      'Alquila una planta, una oficina, una mesa o un puesto de tu empresa a un cliente facturado, por una duración en horas, medias jornadas, días, semanas, meses o años, o por un tiempo libre. La reserva ocupa el espacio y su precio, según la tarifa del espacio, se cobra al cliente.';
+      'Alquila una planta, una oficina, una mesa o un puesto de su empresa a un cliente facturado, por una duración en horas, medias jornadas, días, semanas, meses o años, o por un tiempo libre. La reserva ocupa el espacio y su precio, según la tarifa del espacio, se cobra al cliente.';
 
   @override
   String get featureSpaceRentalTitle => 'Alquiler de espacios';
@@ -40785,7 +40785,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get spaceRentalBadPlace =>
-      'Elige un espacio de esta empresa y un final posterior al inicio.';
+      'Elija un espacio de esta empresa y un final posterior al inicio.';
 
   @override
   String get spaceRentalBadPrice => 'Cada precio debe ser mayor que cero.';
@@ -40864,16 +40864,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get spaceRentalLineMode => 'Cobrado';
 
   @override
-  String get spaceRentalLinePrice => 'Precio';
-
-  @override
   String get spaceRentalLineTo => 'Hasta';
 
   @override
   String get spaceRentalLineToHint => 'Vacío: sin fin';
-
-  @override
-  String get spaceRentalLineUnit => 'Unidad';
 
   @override
   String spaceRentalLineWhole(String unit, String band, String price) {
@@ -40926,16 +40920,10 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get spaceRentalUnitDay => 'día';
-
-  @override
   String get spaceRentalUnitFlat => 'reserva';
 
   @override
   String get spaceRentalUnitHalfDay => 'media jornada';
-
-  @override
-  String get spaceRentalUnitHour => 'hora';
 
   @override
   String get spaceRentalUnitMonth => 'mes';

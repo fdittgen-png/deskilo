@@ -14779,7 +14779,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get featureSpaceRentalDesc =>
-      'Noleggia un piano, un ufficio, un tavolo o un posto della tua attività a un cliente fatturato, per una durata in ore, mezze giornate, giorni, settimane, mesi o anni, o per un tempo libero. La prenotazione occupa lo spazio e il suo prezzo, dal listino dello spazio, è addebitato al cliente.';
+      'Noleggia un piano, un ufficio, un tavolo o un posto della sua attività a un cliente fatturato, per una durata in ore, mezze giornate, giorni, settimane, mesi o anni, o per un tempo libero. La prenotazione occupa lo spazio e il suo prezzo, dal listino dello spazio, è addebitato al cliente.';
 
   @override
   String get featureSpaceRentalTitle => 'Affitto di spazi';
@@ -40906,16 +40906,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get spaceRentalLineMode => 'Addebitato';
 
   @override
-  String get spaceRentalLinePrice => 'Prezzo';
-
-  @override
   String get spaceRentalLineTo => 'A';
 
   @override
   String get spaceRentalLineToHint => 'Vuoto: senza fine';
-
-  @override
-  String get spaceRentalLineUnit => 'Unità';
 
   @override
   String spaceRentalLineWhole(String unit, String band, String price) {
@@ -40968,16 +40962,10 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get spaceRentalUnitDay => 'giorno';
-
-  @override
   String get spaceRentalUnitFlat => 'prenotazione';
 
   @override
   String get spaceRentalUnitHalfDay => 'mezza giornata';
-
-  @override
-  String get spaceRentalUnitHour => 'ora';
 
   @override
   String get spaceRentalUnitMonth => 'mese';

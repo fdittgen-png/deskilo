@@ -17,8 +17,13 @@ RentalPlace? _placeOf(JsonReader r, Iterable<RentalPlaceKind> kinds) {
   return null;
 }
 
-RentalPlaceKind _kindOf(String? wire) =>
-    RentalPlaceKind.values.firstWhere((k) => k.wire == wire, orElse: () => RentalPlaceKind.office);
+/// The kind of place [wire] names; null for one this app does not know.
+RentalPlaceKind? _kindOf(String? wire) {
+  for (final k in RentalPlaceKind.values) {
+    if (k.wire == wire) return k;
+  }
+  return null;
+}
 
 class SupabaseSpaceRentalRepository implements SpaceRentalRepository {
   const SupabaseSpaceRentalRepository(this._client);
@@ -114,10 +119,12 @@ class SupabaseSpaceRentalRepository implements SpaceRentalRepository {
     if (answer == null) return null;
     final r = JsonReader.of(answer, context: 'rental quote');
     final quoted = PriceUnit.of(r.string('unit'));
-    if (quoted == null) return null;
+    final owner = _kindOf(r.stringOrNull('owner_kind'));
+    // a unit or a kind of place this app does not know: no quote it could show
+    if (quoted == null || owner == null) return null;
     return RentalQuote(
       lineId: r.string('line_id'),
-      owner: (kind: _kindOf(r.stringOrNull('owner_kind')), id: r.string('owner_id')),
+      owner: (kind: owner, id: r.string('owner_id')),
       unit: quoted,
       mode: PriceLineMode.of(r.stringOrNull('mode')),
       units: r.integer('units'),

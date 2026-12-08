@@ -86,16 +86,8 @@
   "@spaceRentalBandsOverlap": {
     "description": "#4720 a place's rate card"
   },
-  "spaceRentalUnitHour": "hour",
-  "@spaceRentalUnitHour": {
-    "description": "#4720 a place's rate card"
-  },
   "spaceRentalUnitHalfDay": "half day",
   "@spaceRentalUnitHalfDay": {
-    "description": "#4720 a place's rate card"
-  },
-  "spaceRentalUnitDay": "day",
-  "@spaceRentalUnitDay": {
     "description": "#4720 a place's rate card"
   },
   "spaceRentalUnitWeek": "week",
@@ -195,10 +187,6 @@
   "@spaceRentalRemoveLine": {
     "description": "#4720 a place's rate card"
   },
-  "spaceRentalLineUnit": "Unit",
-  "@spaceRentalLineUnit": {
-    "description": "#4720 a place's rate card"
-  },
   "spaceRentalLineFrom": "From",
   "@spaceRentalLineFrom": {
     "description": "#4720 a place's rate card"
@@ -221,10 +209,6 @@
   },
   "spaceRentalModeWhole": "In all",
   "@spaceRentalModeWhole": {
-    "description": "#4720 a place's rate card"
-  },
-  "spaceRentalLinePrice": "Price",
-  "@spaceRentalLinePrice": {
     "description": "#4720 a place's rate card"
   },
   "spaceRentalBadBand": "A band starts at 1 or more and ends at or after its start.",
@@ -258,7 +242,7 @@
   },
   "spaceRentalCharged": "Charged {amount}: {line}",
   "@spaceRentalCharged": {
-    "description": "#4720 a place's rate card",
+    "description": "#4720 what a rental is charged; amount arrives formatted in the business's currency, line is the units counted and their price",
     "placeholders": {
       "amount": {
         "type": "String"
@@ -270,7 +254,7 @@
   },
   "spaceRentalChargedOf": "Charged {amount}: {line}, by the prices of the place it belongs to",
   "@spaceRentalChargedOf": {
-    "description": "#4720 a place's rate card",
+    "description": "#4720 what a rental is charged; amount arrives formatted in the business's currency, line is the units counted and their price",
     "placeholders": {
       "amount": {
         "type": "String"
