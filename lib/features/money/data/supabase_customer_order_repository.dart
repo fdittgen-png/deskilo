@@ -111,6 +111,16 @@ class SupabaseCustomerOrderRepository implements CustomerOrderRepository {
     );
   }
 
+  @override
+  Future<OrderFromQuote> fromQuote(String workspaceId, String quoteId) async => OrderFromQuote.fromJson(
+    await _asRefusal(
+      () => _client.rpc<Object?>(
+        'create_order_from_quote_v1',
+        params: {'p_workspace_id': workspaceId, 'p_quote_id': quoteId},
+      ),
+    ),
+  );
+
   /// The server's refusals of 1115 by code, the quotes' own: DKQ02 stale,
   /// DKQ01/DKQ03/DKQ05 the state, DKQ06 and DKI01 an incomplete order (the
   /// detail names the facts), DKQ10 switched off, DKN01 and DKQ07 not allowed.

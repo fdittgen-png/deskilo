@@ -5,8 +5,10 @@
 // lines) and the revisions. A confirmed revision is shown as it was frozen; a
 // draft shows no amount, they are worked out when it is confirmed.
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/navigation/routes.dart';
 import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
@@ -63,6 +65,16 @@ class OrderSummaryCard extends StatelessWidget {
               Text(l10n.orderWantedBy(quoteDate(context, day)), key: const ValueKey('order-wanted-by'), style: quiet),
             if (shown.buyerReference.isNotEmpty) Text(l10n.quoteReferenceLine(shown.buyerReference), style: quiet),
           ],
+          // #4623 SO2 -- the quote it was made from, one tap away
+          if ((order.originQuoteId, order.originQuoteReference) case (final quoteId?, final reference?))
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton(
+                key: const ValueKey('order-from-quote'),
+                onPressed: () => context.go(Routes.moneyQuote(quoteId)),
+                child: Text(l10n.orderFromQuote(reference)),
+              ),
+            ),
           if (order.status == OrderStatus.cancelled && order.cancelReason.isNotEmpty)
             Text(
               l10n.orderCancelledBecause(order.cancelReason),

@@ -27386,6 +27386,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get orderFieldRequestedOn => 'Desiderato entro il';
 
   @override
+  String orderFromQuote(String reference) {
+    return 'Dal preventivo $reference';
+  }
+
+  @override
   String orderIncomplete(String missing) {
     return 'L\'ordine non è ancora completo: $missing.';
   }
@@ -32094,6 +32099,9 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questa risposta viene registrata dall\'emittente. Non è la firma del cliente e non fattura nulla.';
 
   @override
+  String get quoteMakeOrder => 'Creare l\'ordine';
+
+  @override
   String get quoteNewTitle => 'Nuovo preventivo';
 
   @override
@@ -32103,6 +32111,9 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get quoteNotAllowedAction =>
       'Non è consentito farlo con i preventivi di questa attività.';
+
+  @override
+  String get quoteOpenOrder => 'Aprire l\'ordine';
 
   @override
   String quoteOrderLine(String value) {

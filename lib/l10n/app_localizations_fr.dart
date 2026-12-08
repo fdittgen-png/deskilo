@@ -27468,6 +27468,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get orderFieldRequestedOn => 'Souhaitée pour le';
 
   @override
+  String orderFromQuote(String reference) {
+    return 'Issue du devis $reference';
+  }
+
+  @override
   String orderIncomplete(String missing) {
     return 'La commande n\'est pas encore complète : $missing.';
   }
@@ -32191,6 +32196,9 @@ class AppLocalizationsFr extends AppLocalizations {
       'Vous enregistrez cette réponse comme émetteur. Ce n\'est pas la signature du client, et elle ne facture rien.';
 
   @override
+  String get quoteMakeOrder => 'Créer la commande';
+
+  @override
   String get quoteNewTitle => 'Nouveau devis';
 
   @override
@@ -32200,6 +32208,9 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get quoteNotAllowedAction =>
       'Vous ne pouvez pas faire cela avec les devis de cette activité.';
+
+  @override
+  String get quoteOpenOrder => 'Ouvrir la commande';
 
   @override
   String quoteOrderLine(String value) {

@@ -7,6 +7,7 @@
 // editor saves a draft at its version and says a stale save, and a send of an
 // incomplete quote names what is missing.
 import 'package:deskilo/core/demo/data/fake_billing_customers.dart';
+import 'package:deskilo/core/demo/data/fake_customer_orders.dart';
 import 'package:deskilo/core/demo/data/fake_customer_quotes.dart';
 import 'package:deskilo/core/failure/app_failure.dart';
 import 'package:deskilo/core/time/calendar_days.dart';
@@ -16,6 +17,7 @@ import 'package:deskilo/core/ui/kit/bottom_action_bar.dart';
 import 'package:deskilo/core/ui/kit/kit_card.dart';
 import 'package:deskilo/core/ui/kit/status_chip.dart';
 import 'package:deskilo/features/money/domain/billing_customer.dart';
+import 'package:deskilo/features/money/domain/customer_order.dart' show OrderStatus;
 import 'package:deskilo/features/money/domain/customer_quote.dart';
 import 'package:deskilo/features/money/domain/payment_term_profile.dart';
 import 'package:deskilo/features/money/domain/standalone_invoice.dart';
@@ -24,9 +26,11 @@ import 'package:deskilo/features/money/presentation/screens/customer_quote_scree
 import 'package:deskilo/features/money/presentation/screens/customer_quotes_screen.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/business_day_provider.dart';
+import 'package:deskilo/features/money/providers/customer_order_providers.dart';
 import 'package:deskilo/features/money/providers/customer_quote_providers.dart';
 import 'package:deskilo/features/money/providers/payment_term_profile_providers.dart';
 import 'package:deskilo/features/money/providers/standalone_invoice_providers.dart';
+import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
@@ -92,6 +96,7 @@ Future<_Setup> _open(
       GoRoute(path: '/money/quotes', builder: (_, _) => const Text('list-page')),
       GoRoute(path: '/money/quotes/:id', builder: (_, s) => Text('detail-${s.pathParameters['id']}')),
       GoRoute(path: '/money/quotes/:id/edit', builder: (_, s) => Text('edit-${s.pathParameters['id']}')),
+      GoRoute(path: '/money/orders/:id', builder: (_, s) => Text('order-${s.pathParameters['id']}')),
     ],
   );
   await pumpApp(
@@ -676,6 +681,95 @@ void main() {
       expect(find.byKey(const ValueKey('quote-convert-unknown')), findsNothing);
     });
   }
+
+  group('#4623 SO2 an accepted quote becomes an order', () {
+    /// The quote page over linked quotes and orders, quote-1 accepted; the orders on when [ordersOn].
+    Future<(_Setup, FakeCustomerOrderRepository)> openAccepted(WidgetTester tester, {bool ordersOn = true}) async {
+      final orders = FakeCustomerOrderRepository(clock: () => _now);
+      final setup = await _open(
+        tester,
+        const CustomerQuoteScreen(quoteId: 'quote-1'),
+        quotesOf: (clock) {
+          final quotes = FakeCustomerQuoteRepository(clock: clock);
+          orders.quoteOf = quotes.forOrder;
+          quotes.orderOf = orders.orderOfQuote;
+          return quotes;
+        },
+        extra: [
+          customerOrderRepositoryProvider.overrideWithValue(orders),
+          enabledFeaturesSyncProvider.overrideWithValue({
+            WorkspaceFeature.customerQuotes,
+            if (ordersOn) WorkspaceFeature.salesOrders,
+          }),
+        ],
+      );
+      await setup.quotes.recordDecision(
+        setup.workspaceId,
+        'quote-1',
+        QuoteDecisionInput(accepted: true, revision: 1, decidedOn: setup.today, source: 'email'),
+      );
+      ProviderScope.containerOf(tester.element(find.byType(Scaffold).first))
+          .invalidate(customerQuoteProvider((workspaceId: setup.workspaceId, quoteId: 'quote-1')));
+      await _settle(tester);
+      return (setup, orders);
+    }
+
+    testWidgets('Create the order makes one draft order with the quote\'s lines and opens it; '
+        'asking again answers the same order', (tester) async {
+      final (setup, orders) = await openAccepted(tester);
+      expect(_inBar('quote-make-order'), findsOneWidget);
+      expect(_inBar('quote-convert'), findsOneWidget, reason: 'until an order exists the quote may still be invoiced');
+      await tester.tap(_inBar('quote-make-order'));
+      await _settle(tester);
+      expect(orders.calls, contains('fromQuote'));
+      final made = (await orders.orders(setup.workspaceId)).single;
+      expect(find.text('order-${made.id}'), findsOneWidget, reason: 'the new order opens');
+      expect(made.status, OrderStatus.draft);
+      expect(made.originQuoteId, 'quote-1');
+      expect(made.subjectId, 'c-1');
+      expect(made.draft!.lines.single.description, _line.description);
+      expect(made.draft!.lines.single.lineId, isNotNull, reason: 'the accepted lines keep their identities');
+      final again = await orders.fromQuote(setup.workspaceId, 'quote-1');
+      expect((again.orderId, again.replayed), (made.id, true));
+      expect(await orders.orders(setup.workspaceId), hasLength(1));
+    });
+
+    testWidgets('a quote with an order opens it and is no longer invoiced beside it', (tester) async {
+      final (setup, orders) = await openAccepted(tester);
+      final made = await orders.fromQuote(setup.workspaceId, 'quote-1');
+      ProviderScope.containerOf(tester.element(find.byType(Scaffold).first))
+          .invalidate(customerQuoteProvider((workspaceId: setup.workspaceId, quoteId: 'quote-1')));
+      await _settle(tester);
+      expect(_inBar('quote-open-order'), findsOneWidget);
+      expect(_inBar('quote-make-order'), findsNothing);
+      expect(_inBar('quote-convert'), findsNothing);
+      await expectLater(
+        setup.quotes.prepareConversion(setup.workspaceId, 'quote-1', serviceDate: setup.today, dueOn: setup.today),
+        throwsA(isA<QuoteRefusal>()),
+      );
+      await tester.tap(_inBar('quote-open-order'));
+      await _settle(tester);
+      expect(find.text('order-${made.orderId}'), findsOneWidget);
+    });
+
+    testWidgets('a lost answer is said, and asking again makes the order once', (tester) async {
+      final (setup, orders) = await openAccepted(tester);
+      orders.failNext = StateError('offline');
+      await tester.tap(_inBar('quote-make-order'));
+      await _settle(tester);
+      expect(find.text(_en.orderUnreached), findsOneWidget);
+      expect(await orders.orders(setup.workspaceId), isEmpty);
+      await tester.tap(_inBar('quote-make-order'));
+      await _settle(tester);
+      expect(await orders.orders(setup.workspaceId), hasLength(1));
+    });
+
+    testWidgets('with the orders off an accepted quote offers no order and is invoiced as today', (tester) async {
+      await openAccepted(tester, ordersOn: false);
+      expect(_inBar('quote-make-order'), findsNothing);
+      expect(_inBar('quote-convert'), findsOneWidget);
+    });
+  });
 
   group('#4712 a quote names its own payment terms', () {
     // the business keeps the starter profiles: Net 30 (its default) and 45 days end of month
