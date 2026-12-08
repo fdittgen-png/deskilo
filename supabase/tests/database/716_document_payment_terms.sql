@@ -79,7 +79,7 @@ select is(pg_temp.terms('quote', current_setting('q.a'), 404), 'ERR DKX03', 'ano
 select is(pg_temp.terms('quote', current_setting('q.a'), 403), 'ERR DKX03', 'a retired profile is refused');
 select is(pg_temp.as_user(3, format($s$select public.set_document_payment_terms_v1(%L, 'quote', %L, %L)::text$s$,
   pg_temp.u(101), current_setting('q.a'), pg_temp.u(401))) like 'ERR %', true, 'a coworker names none');
-select is(pg_temp.terms('order', current_setting('q.a'), 402), 'ERR DKX03', 'only a quote or an invoice draft names terms');
+select is(pg_temp.terms('receipt', current_setting('q.a'), 402), 'ERR DKX03', 'only a quote, an order or an invoice draft names terms');
 select is(pg_temp.as_user(4, format($s$select public.set_document_payment_terms_v1(%L, 'invoice_draft', %L, %L)::text$s$,
   pg_temp.u(102), gen_random_uuid(), pg_temp.u(404))), 'ERR DKX03', 'while the profiles are off nothing is named');
 select is(pg_temp.as_user(1, format($s$select public.customer_quote_v1(%L, %L) #>> '{revisions,0,payment_term_profile_id}'$s$,
