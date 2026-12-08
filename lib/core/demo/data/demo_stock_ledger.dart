@@ -185,7 +185,15 @@ class DemoStockLedger implements DemoInvoiceGoods {
   /// #4433 -- the goods an issued invoice sells leave the main store for the customer, one sale per line, linked to the
   /// invoice. A line the main store cannot serve refuses them all and moves nothing, as the server does.
   @override
-  Future<Map<int, List<LineTrack>>> sellOnInvoice(String invoiceId, List<({int n, String itemId, ExactQuantity quantity})> lines) async {
+  Future<Map<int, List<LineTrack>>> sellOnInvoice(String invoiceId, List<({int n, String itemId, ExactQuantity quantity})> lines) async =>
+      _sell(lines, {'invoice': invoiceId});
+
+  /// #4623 -- a delivery from an order: the sale names the delivery, as the server's does (goods_delivery_id).
+  @override
+  Future<void> sellOnDelivery(String deliveryId, List<({String itemId, ExactQuantity quantity})> lines) =>
+      _sell([for (final (i, l) in lines.indexed) (n: i + 1, itemId: l.itemId, quantity: l.quantity)], {'goods_delivery': deliveryId});
+
+  Future<Map<int, List<LineTrack>>> _sell(List<({int n, String itemId, ExactQuantity quantity})> lines, Map<String, String> causes) async {
     final short = shortLine([for (final l in lines) (itemId: l.itemId, quantity: l.quantity)]);
     if (short != null) throw StockNotEnough('line ${short + 1}');
     final took = <int, List<LineTrack>>{};
@@ -196,12 +204,12 @@ class DemoStockLedger implements DemoInvoiceGoods {
       for (final lot in core.lotsAt(item.id, DemoStockPlace.main)) {
         if (!(ExactQuantity.zero < left)) break;
         final part = lot.quantity < left ? lot.quantity : left;
-        core.book(DemoStockPost(item: item, quantity: part, from: DemoStockPlace.main, to: DemoStockPlace.customer, reason: 'sale', lotId: lot.id, lotCode: lot.code, causes: {'invoice': invoiceId}));
+        core.book(DemoStockPost(item: item, quantity: part, from: DemoStockPlace.main, to: DemoStockPlace.customer, reason: 'sale', lotId: lot.id, lotCode: lot.code, causes: causes));
         (took[l.n] ??= []).add(LineTrack(kind: LineTrackKind.lot, code: lot.code, quantity: part.text));
         left = left - part;
       }
       if (ExactQuantity.zero < left) {
-        core.book(DemoStockPost(item: item, quantity: left, from: DemoStockPlace.main, to: DemoStockPlace.customer, reason: 'sale', causes: {'invoice': invoiceId}));
+        core.book(DemoStockPost(item: item, quantity: left, from: DemoStockPlace.main, to: DemoStockPlace.customer, reason: 'sale', causes: causes));
       }
     }
     return took;

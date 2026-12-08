@@ -100,6 +100,7 @@ import 'data/workspace_repository.dart' show FakeWorkspaceMembership;
 import 'demo_app_seams.dart';
 import 'demo_finance_commands.dart';
 import 'demo_fixture.dart';
+import 'demo_space_orders.dart' show seedDemoOrderDelivery;
 import 'demo_space_pick.dart';
 import 'demo_unit_overrides.dart';
 import 'seed/demo_customer_quote_seed.dart' show seedDemoCreditedGoods, seedDemoDeliveredGoods;
@@ -445,9 +446,9 @@ class _DemoStock {
     codeResolver = DemoStockCodeResolver(id, config, registry, tags);
     units = DemoStockHandlingUnits(ledger);
     expiry = DemoStockExpiry(now, tags, itemsOfGroup: (item, group) async => (await itemGroups.effective(id, item)).groupId == group);
-    seeded = key == DemoSpaceKey.home // #4558, #4561
+    seeded = (key == DemoSpaceKey.home // #4558, #4561; #4623 SO5: the orders deliver too
         ? seedDemoCreditedGoods(money, ledger, id, now()).then((_) => seedDemoDeliveredGoods(money, ledger, id, now()))
-        : Future.value();
+        : Future<void>.value()).then((_) => seedDemoOrderDelivery(fixture, key, money, ledger));
   }
 
   /// The business this kit belongs to: what every command, trace and count of the kit is scoped to.

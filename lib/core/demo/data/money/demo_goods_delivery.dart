@@ -5,6 +5,8 @@
 // delivery. In the Demo a delivery is made from an invoice; a quote's goods are delivered once it is invoiced. With
 // goods deliveries on, the Demo's invoice takes nothing out at its issue, and a credit gives back no more than was
 // delivered ([demoDeliveringCommands]).
+// #4623 SO5 -- an order delivers too: its lines in force come from the space's orders ([DemoGoodsDelivery.orderLines]),
+// and its goods leave the store on the delivery, before any invoice.
 import 'package:deskilo/features/money/providers/goods_delivery_providers.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
@@ -12,6 +14,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart' show Ref;
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
+import '../../../../features/money/domain/standalone_invoice.dart' show StandaloneLine;
 import '../../../codes/dk_code.dart';
 import '../demo_money.dart';
 import 'demo_frozen_terms.dart' show DemoNamedTerms;
@@ -24,6 +27,9 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
   final DateTime Function() _now;
 
   final List<({String sourceId, GoodsDelivery delivery})> _made = [];
+
+  /// #4623 SO5 -- the lines of an order's revision in force (empty: an order this Demo does not hold).
+  List<StandaloneLine> Function(String workspaceId, String orderId) orderLines = (_, _) => const [];
   final Map<String, DeliveryMade> _requests = {};
 
   /// What the deliveries of [invoiceId] took out of [lineId].
@@ -55,6 +61,38 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
     );
   }
 
+  /// #4623 SO5 -- the seed's delivery of the whole of [orderId]'s goods, on [at].
+  Future<DeliveryMade> deliverOrderGoods(String workspaceId, String orderId, {required String requestId, required DateTime at}) {
+    final goods = goodsLinesOfQuote(orderLines(workspaceId, orderId));
+    return _deliverOrder(workspaceId, orderId, {for (final l in goods) l.lineId: l.quantity}, requestId: requestId, at: at);
+  }
+
+  Future<DeliveryMade> _deliverOrder(
+    String workspaceId,
+    String orderId,
+    Map<String, ExactQuantity> lines, {
+    required String requestId,
+    required DateTime at,
+  }) async {
+    final entered = orderLines(workspaceId, orderId);
+    final open = deliverableLines(goodsLinesOfQuote(entered), await deliveries(workspaceId, GoodsDeliverySource.order, orderId));
+    if (open.isEmpty || lines.isEmpty) throw _refused(DkCode.dkj02);
+    final sold = <({String itemId, ExactQuantity quantity})>[];
+    for (final MapEntry(:key, :value) in lines.entries) {
+      final line = open.where((l) => l.lineId == key).firstOrNull;
+      if (line == null || value.isZero || value.isNegative) throw _refused(DkCode.dkj02);
+      if (value > line.left) throw _refused(DkCode.dkj03);
+      final entry = entered.firstWhere((l) => l.lineId == key);
+      if (entry.itemId case final item?) {
+        sold.add((itemId: item, quantity: _goods()?.inInventoryUnit(item, entry.unitCode, value) ?? value));
+      }
+    }
+    final id = 'demo-delivery-${_made.length + 1}';
+    if (sold.isNotEmpty) await _goods()?.sellOnDelivery(id, sold);
+    _made.add((sourceId: orderId, delivery: GoodsDelivery(id: id, deliveredAt: at, lines: Map.of(lines))));
+    return _requests[requestId] = DeliveryMade(deliveryId: id, replayed: false);
+  }
+
   @override
   Future<DeliveryMade> deliver(
     String workspaceId,
@@ -65,6 +103,9 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
   }) async {
     if (_requests[requestId] case final made?) {
       return DeliveryMade(deliveryId: made.deliveryId, replayed: true);
+    }
+    if (source == GoodsDeliverySource.order) {
+      return _deliverOrder(workspaceId, sourceId, lines, requestId: requestId, at: _now());
     }
     final invoice = source == GoodsDeliverySource.invoice
         ? _money.invoices.where((i) => i.id == sourceId && !i.isVoided).firstOrNull
