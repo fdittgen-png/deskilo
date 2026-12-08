@@ -449,6 +449,7 @@ void main() {
     'lib/core/demo/data/till': (name: 'demo_till_domain.dart', allowed: domainOnly),
     'lib/core/demo/data/reservations': (name: 'demo_reservations_domain.dart', allowed: domainOnly),
     'lib/core/demo/data/messenger': (name: 'demo_messenger_domain.dart', allowed: domainOnly),
+    'lib/core/demo/data/quotes': (name: 'demo_quotes_domain.dart', allowed: domainOnly),
     'lib/core/demo/routing': (
       name: 'demo_routing_features.dart',
       allowed: (layers: r'domain|providers', what: 'domain and provider files only'),

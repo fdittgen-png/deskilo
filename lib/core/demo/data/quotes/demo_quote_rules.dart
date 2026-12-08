@@ -1,0 +1,99 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #4718 -- the quotes' pure rules, as the server keeps them: the wire shape `customer_quote_v1` answers (read back
+// through the real reader, so the Demo cannot drift from it), what a send needs, and when a decision is refused.
+import '../fake_customer_orders.dart' show DemoOrderOfQuote;
+import 'demo_quote_records.dart';
+import 'demo_quotes_domain.dart';
+
+String _day(DateTime d) => d.toIso8601String().substring(0, 10);
+
+/// The day [at] falls on.
+DateTime demoQuoteDay(DateTime at) => DateTime(at.year, at.month, at.day);
+
+/// The quote [q] as `customer_quote_v1` answers it on [today], with its order [order] if one was made.
+CustomerQuote demoQuoteView(
+  DemoQuote q, {
+  required DateTime today,
+  required String currency,
+  required DemoOrderOfQuote? order,
+}) {
+  final current = q.current;
+  final d = q.decision;
+  return CustomerQuote.fromJson({
+    'quote_id': q.id,
+    'subject_id': q.subjectId,
+    'reference': q.reference,
+    'status': q.status.name,
+    'expired':
+        q.status == QuoteStatus.sent &&
+        (current == null || current.validUntil.isBefore(demoQuoteDay(today))),
+    'revisions': [
+      for (final r in q.revisions)
+        {
+          'revision': r.revision,
+          'status': r.sent ? 'sent' : 'draft',
+          'draft_version': r.version,
+          'issued_on': _day(r.issuedOn),
+          'valid_until': _day(r.validUntil),
+          'buyer_reference': r.buyerReference,
+          'purchase_order': r.purchaseOrder,
+          'notes': r.notes,
+          'lines': r.sent ? r.frozen : [for (final l in r.lines) l.toWire()],
+          'totals': r.sent
+              ? {'total_cents': r.totalCents, 'currency': currency}
+              : null,
+          'content_digest': r.sent ? 'demo-${q.id}-${r.revision}' : '',
+          'superseded': r.superseded,
+          'payment_term_profile_id': r.termsProfileId,
+        },
+    ],
+    'decision': d == null
+        ? null
+        : {
+            'decision': d.accepted ? 'accepted' : 'declined',
+            'revision': d.revision,
+            'decided_on': _day(d.decidedOn),
+            'source': d.source,
+            'evidence': d.evidence,
+          },
+    'order': switch (order) {
+      final o? => {
+        'order_id': o.id,
+        'reference': o.reference,
+        'status': o.status,
+      },
+      null => null,
+    },
+    'conversion': q.invoiceId == null ? null : {'invoice_id': q.invoiceId},
+  });
+}
+
+/// Whether [lines] can be sent: at least one, each with a description, a quantity and a price.
+bool demoQuoteLinesComplete(List<StandaloneLine> lines) =>
+    lines.isNotEmpty &&
+    !lines.any(
+      (l) => l.description.isEmpty || l.quantity.isEmpty || l.unitPrice.isEmpty,
+    );
+
+/// Why the decision [decision] on [current] is refused on [today], or null when it stands.
+QuoteRefusal? demoDecisionRefusal(
+  QuoteDecisionInput decision,
+  DemoQuoteRevision current,
+  DateTime today,
+) {
+  final day = demoQuoteDay(today);
+  if (decision.decidedOn.isAfter(day) ||
+      decision.decidedOn.isBefore(current.issuedOn)) {
+    return const QuoteRefusal(
+      QuoteRefusalKind.incomplete,
+      missing: ['decided_on'],
+    );
+  }
+  final late =
+      decision.decidedOn.isAfter(current.validUntil) ||
+      day.isAfter(current.validUntil);
+  return decision.accepted && late
+      ? const QuoteRefusal(QuoteRefusalKind.expired)
+      : null;
+}
