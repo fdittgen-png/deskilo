@@ -59,6 +59,8 @@ typedef enum {
     S_PAIR_HINT,
     S_BTN_PAIRING,
     S_ST_CONNECT,
+    S_ST_CONNECT_SELF,
+    S_ST_CHOOSE_USE,
     S_ST_CODE_BAD,
     S_ST_CODE_REFUSED,
     S_ST_CODE_PENDING,

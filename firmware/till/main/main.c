@@ -31,6 +31,7 @@
 #include "basket.h"
 #include "enroll.h"
 #include "serial_code.h"
+#include "esp_random.h"
 
 
 static const char *TAG = "till";
@@ -132,11 +133,18 @@ static void set_link_fn(void *a) {
     S.link = *(const int *)a;
     device_t d;
     if (device_identity(&d) == ESP_OK) snprintf(S.fingerprint, sizeof S.fingerprint, "%s", d.fingerprint);
-    const char *say = S.link == LINK_ENROLL ? T(S_ST_CONNECT) : S.link == LINK_PENDING ? T(S_ST_APPROVE)
+    const char *say = S.link == LINK_ENROLL ? (BOARD_HAS_TOUCH ? T(S_ST_CONNECT) : T(S_ST_CONNECT_SELF))
+                    : S.link == LINK_PENDING ? T(S_ST_APPROVE)
                     : S.link == LINK_ASKING ? T(S_ST_ASK) : T(S_ST_CHOOSE);
     snprintf(S.status, sizeof S.status, say, S.fingerprint);
 }
 static void set_link(link_t l) { int v = (int)l; s_link = l; with_lock(set_link_fn, &v); trace("link: %d", v); }
+
+// #4734 -- a board without a keypad: the one-time value its QR shows (drawn each time it shows its QR, new_offer_nonce),
+// and whether its use is the one chosen in the app (the setting "auto")
+static char s_offer_nonce[33];
+static bool s_auto;
+static const char *offer_nonce(void) { return s_offer_nonce; }
 
 // Until the board sells: its status with the server; the owner's code typed and claimed; the owner's approval waited for;
 // a cashier asked for and waited for. The basket and a kept payment stay as they are meanwhile.
@@ -154,7 +162,15 @@ static void link_until_selling(void) {
         }
         if (s_link == LINK_ENROLL) {
             cmd_t c;
-            if (xQueueReceive(s_cmd, &c, pdMS_TO_TICKS(5000)) != pdTRUE || c.kind != CMD_CODE) continue;
+            if (xQueueReceive(s_cmd, &c, pdMS_TO_TICKS(5000)) != pdTRUE || c.kind != CMD_CODE) {
+                // #4734 -- a board without a keypad asks, every five seconds, for the code given for the QR it shows
+                if (!BOARD_HAS_TOUCH && offer_nonce()[0] && api_offer(offer_nonce(), status, sizeof status, why, sizeof why)
+                    && strcmp(status, "none") != 0) {
+                    trace("connected from the app: %s", status);
+                    set_link(link_of_status(status));
+                }
+                continue;
+            }
             char code[ENROLL_CODE_LEN + 1];
             enroll_code_unpack(c.value, code);
             set_status(T(S_ST_SENDING));
@@ -165,7 +181,10 @@ static void link_until_selling(void) {
         }
         if (s_link == LINK_PENDING) { vTaskDelay(pdMS_TO_TICKS(3000)); continue; }
         // #4472 -- a price tag is connected once approved: it asks for no cashier
-        if (s_link == LINK_ASKING && (!strcmp(g_cfg.role, "tag") || !strcmp(g_cfg.role, "seat"))) { set_link(LINK_SELLING); return; }
+        if (s_link == LINK_ASKING && (!strcmp(g_cfg.role, "tag") || !strcmp(g_cfg.role, "seat") || !strcmp(g_cfg.role, "auto"))) {
+            set_link(LINK_SELLING);
+            return;
+        }
         if (s_link == LINK_ASKING) {
             if (!asked) {
                 reason[0] = 0;
@@ -187,6 +206,35 @@ static void link_until_selling(void) {
             continue;
         }
         return;
+    }
+}
+
+// #4734 -- a board without a keypad shows what its owner chose it for in the app: a price tag or a seat display. Until a
+// use is chosen it says so and asks again; once one is named, the screen follows (S.show) and so does this start's role.
+static void use_chosen_in_app(void) {
+    s_auto = true;
+    char status[24], reason[32];
+    for (;;) {
+        reason[0] = 0;
+        if (api_status(status, sizeof status, reason, sizeof reason)) {
+            const char *p = api_purpose();
+            const char *show = !strcmp(p, "price_tag") ? "tag" : !strcmp(p, "seat_display") ? "seat" : "";
+            if (show[0]) {
+                snprintf(g_cfg.role, sizeof g_cfg.role, "%s", show);   // this start only: the setting stays "auto"
+                xSemaphoreTake(s_lock, portMAX_DELAY);
+                snprintf(S.show, sizeof S.show, "%s", show);
+                S.version++;
+                xSemaphoreGive(s_lock);
+                trace("the app chose: %s", show);
+                return;
+            }
+            set_status(T(S_ST_CHOOSE_USE));
+        } else if (!strcmp(reason, "device_revoked") || !strcmp(reason, "pair_proof_invalid")) {
+            set_link(LINK_ENROLL);
+            link_until_selling();
+            continue;
+        }
+        vTaskDelay(pdMS_TO_TICKS(5000));
     }
 }
 
@@ -281,6 +329,7 @@ static void tag_loop(void) {
         S.version++;
         xSemaphoreGive(s_lock);
         if (got < 0) fail("tag", why);
+        if (s_auto && !strcmp(why, "purpose_till")) { trace("the app chose another use: starting again"); esp_restart(); }
         if (!strcmp(why, "device_revoked") || !strcmp(why, "pair_proof_invalid") || !strcmp(why, "pair_pending")) {
             set_link(!strcmp(why, "pair_pending") ? LINK_PENDING : LINK_ENROLL);
             link_until_selling();
@@ -313,6 +362,7 @@ static void seat_loop(void) {
         S.version++;
         xSemaphoreGive(s_lock);
         if (got < 0) fail("seat", why);
+        if (s_auto && !strcmp(why, "purpose_other")) { trace("the app chose another use: starting again"); esp_restart(); }
         if (!strcmp(why, "device_revoked") || !strcmp(why, "pair_proof_invalid") || !strcmp(why, "pair_pending")) {
             set_link(!strcmp(why, "pair_pending") ? LINK_PENDING : LINK_ENROLL);
             link_until_selling();
@@ -336,6 +386,7 @@ static void net_task(void *arg) {
     set_link(LINK_ENROLL);
     link_until_selling();
     xSemaphoreTake(s_lock, portMAX_DELAY); S.online = true; xSemaphoreGive(s_lock);
+    if (!strcmp(g_cfg.role, "auto")) use_chosen_in_app();   // #4734: becomes "tag" or "seat"
     if (!strcmp(g_cfg.role, "tag")) tag_loop();   // never returns
     if (!strcmp(g_cfg.role, "seat")) seat_loop();   // never returns
     if (!strcmp(g_cfg.role, "till")) {
@@ -570,8 +621,21 @@ static char s_pairing[PAIRING_PAYLOAD_LEN];   // the payload with its 64-charact
 static char s_readable[READABLE_CODE_LEN];   // #4466: the code typed instead of scanning
 static device_t s_device;
 static boot_button_t s_boot;
+// #4734 -- a board without a keypad draws a new one-time value each time it shows its QR, so a code is made only from
+// the QR it shows now; a board with a keypad types its code and shows none
+static void new_offer_nonce(void) {
+    if (BOARD_HAS_TOUCH) return;
+    uint8_t b[16];
+    esp_fill_random(b, sizeof b);
+    for (int i = 0; i < 16; i++) snprintf(s_offer_nonce + 2 * i, 3, "%02x", b[i]);
+    device_pairing_payload(&s_device, BOARD_PROFILE, esp_app_get_description()->version, s_offer_nonce, s_pairing,
+                           sizeof s_pairing);
+}
 static void boot_cb(lv_timer_t *t) {
-    if (boot_button_poll(&s_boot, board_boot_button(), ui_pairing_shown())) ui_toggle_pairing(s_pairing, s_device.fingerprint, s_readable);
+    if (boot_button_poll(&s_boot, board_boot_button(), ui_pairing_shown())) {
+        if (!ui_pairing_shown()) new_offer_nonce();
+        ui_toggle_pairing(s_pairing, s_device.fingerprint, s_readable);
+    }
 }
 
 static void refresh_cb(lv_timer_t *t) {
@@ -581,6 +645,17 @@ static void refresh_cb(lv_timer_t *t) {
     copy = S;
     xSemaphoreGive(s_lock);
     s_seen = copy.version;
+    // #4734 -- a board without a keypad: once connected its QR gives way to its state, and once the app named its use
+    // that screen is built
+    static char built[8];
+    if (strcmp(copy.show, built) != 0) {
+        snprintf(built, sizeof built, "%s", copy.show);
+        if (ui_pairing_shown()) ui_toggle_pairing(NULL, NULL, NULL);
+        if (!strcmp(built, "tag")) ui_build_tag();
+        else if (!strcmp(built, "seat")) ui_build_seat();
+    } else if (!BOARD_HAS_TOUCH && copy.link != LINK_ENROLL && ui_pairing_shown() && !strcmp(g_cfg.role, "auto")) {
+        ui_toggle_pairing(NULL, NULL, NULL);
+    }
     ui_refresh(&copy);
 }
 
@@ -597,7 +672,8 @@ void app_main(void) {
     if (touch_cal_load(&cal)) board_touch_set_cal(&cal);   // the calibration taken on this board, else the vendor's range
     bool calibrate = BOARD_HAS_TOUCH && board_boot_button();   // BOOT held at start on a touch board: calibrate first
     if (device_identity(&s_device) == ESP_OK) {
-        device_pairing_payload(&s_device, BOARD_PROFILE, esp_app_get_description()->version, s_pairing, sizeof s_pairing);
+        device_pairing_payload(&s_device, BOARD_PROFILE, esp_app_get_description()->version, "", s_pairing, sizeof s_pairing);
+        new_offer_nonce();   // #4734: a board without a keypad shows its QR with a one-time value
         device_readable_code(&s_device, BOARD_PROFILE_CODE, s_readable);
         trace("device %.8s, code %s", s_device.id, s_device.fingerprint);
     } else trace("the device identity cannot be read: the board shows no pairing code");
@@ -629,13 +705,21 @@ void app_main(void) {
     s_cmd = xQueueCreate(8, sizeof(cmd_t));
     // a board without touch has no till or roll screen: it is a price tag (#4472), a seat display (#4473) or shows its code
     bool tag = !strcmp(g_cfg.role, "tag"), seat = !strcmp(g_cfg.role, "seat");
-    if (!cfg_complete() || (!BOARD_HAS_TOUCH && !tag && !seat)) {
+    // #4734 -- "auto": a board without a keypad whose use is chosen in the app; a board with one is never set up so
+    bool chosen = !strcmp(g_cfg.role, "auto");
+    if (!cfg_complete() || (!BOARD_HAS_TOUCH && !tag && !seat && !chosen) || (BOARD_HAS_TOUCH && chosen)) {
         ui_build_not_set_up();
         ui_toggle_pairing(s_pairing, s_device.fingerprint, s_readable);   // a board not set up shows its code by itself
         trace("not set up: no settings on this board");
     } else {
         if (tag) { ui_build_tag(); serial_code_start(ui_send); }
         else if (seat) { ui_build_seat(); serial_code_start(ui_send); }
+        else if (chosen) {
+            // it shows its QR and connects itself once its owner pressed Connect in the app (a code over USB still works)
+            ui_build_not_set_up();
+            ui_toggle_pairing(s_pairing, s_device.fingerprint, s_readable);
+            serial_code_start(ui_send);
+        }
         else if (!strcmp(g_cfg.role, "till")) ui_build_till(); else ui_build_roll();
         lv_timer_create(refresh_cb, 200, NULL);
         xTaskCreatePinnedToCore(net_task, "net", 12288, NULL, 4, NULL, 0);
