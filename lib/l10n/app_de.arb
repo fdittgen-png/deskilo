@@ -15683,6 +15683,15 @@
   "orderFeatureOff": "Kundenaufträge sind in diesem Unternehmen ausgeschaltet.",
   "orderFieldOrderedOn": "Bestellt am",
   "orderFieldRequestedOn": "Gewünscht bis",
+  "orderFromQuote": "Aus Angebot {reference}",
+  "@orderFromQuote": {
+    "description": "sales orders: an order made from an accepted quote (#4623 SO2): the quote's reference, as numbered",
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
   "orderIncomplete": "Der Auftrag ist noch nicht vollständig: {missing}.",
   "orderNoCustomers": "Legen Sie zuerst einen Rechnungskunden an: Ein Auftrag kommt von einem von ihnen.",
   "orderNoInvoiceYet": "Ein bestätigter Auftrag ist keine Rechnung: Nichts ist geschuldet oder gebucht, bevor er in Rechnung gestellt wird.",
@@ -18325,9 +18334,17 @@
   "quoteFieldValidUntil": "Gültig bis",
   "quoteIncomplete": "Das Angebot ist noch nicht vollständig: {missing}.",
   "quoteIssuerRecordsNote": "Sie halten diese Antwort als Aussteller fest. Sie ist nicht die Unterschrift des Kunden und berechnet nichts.",
+  "quoteMakeOrder": "Auftrag anlegen",
+  "@quoteMakeOrder": {
+    "description": "sales orders: an order made from an accepted quote (#4623 SO2)"
+  },
   "quoteNewTitle": "Neues Angebot",
   "quoteNoCustomers": "Legen Sie zuerst einen Rechnungskunden an: ein Angebot gilt einem solchen.",
   "quoteNotAllowedAction": "Sie dürfen das mit Angeboten in diesem Unternehmen nicht tun.",
+  "quoteOpenOrder": "Auftrag öffnen",
+  "@quoteOpenOrder": {
+    "description": "sales orders: an order made from an accepted quote (#4623 SO2)"
+  },
   "quoteOrderLine": "Bestellnummer: {value}",
   "quotePageTitle": "Angebot {number}",
   "quoteRecordAnswer": "Antwort festhalten",

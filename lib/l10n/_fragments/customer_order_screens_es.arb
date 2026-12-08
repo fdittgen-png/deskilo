@@ -27,5 +27,22 @@
   "orderIncomplete": "El pedido aún no está completo: {missing}.",
   "orderFeatureOff": "Los pedidos de clientes están desactivados en esta empresa.",
   "orderNotAllowedAction": "No puede hacer esto con los pedidos de esta empresa.",
-  "orderUnreached": "La respuesta no llegó, así que no se sabe si se hizo. Abra el pedido para ver en qué punto está."
+  "orderUnreached": "La respuesta no llegó, así que no se sabe si se hizo. Abra el pedido para ver en qué punto está.",
+  "quoteMakeOrder": "Crear el pedido",
+  "@quoteMakeOrder": {
+    "description": "sales orders: an order made from an accepted quote (#4623 SO2)"
+  },
+  "quoteOpenOrder": "Abrir el pedido",
+  "@quoteOpenOrder": {
+    "description": "sales orders: an order made from an accepted quote (#4623 SO2)"
+  },
+  "orderFromQuote": "Del presupuesto {reference}",
+  "@orderFromQuote": {
+    "description": "sales orders: an order made from an accepted quote (#4623 SO2): the quote's reference, as numbered",
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  }
 }

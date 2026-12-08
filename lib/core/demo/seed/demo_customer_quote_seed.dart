@@ -28,6 +28,15 @@ const _consulting = StandaloneLine(
   unitPrice: '80',
 );
 
+const _aprons = StandaloneLine(
+  description: 'Linen apron',
+  quantity: '20',
+  unitCode: 'piece',
+  unitLabel: 'pc',
+  unEceCode: 'C62',
+  unitPrice: '24',
+);
+
 const _workshop = StandaloneLine(
   description: 'Workshop day',
   quantity: '1',
@@ -69,8 +78,20 @@ FakeCustomerQuoteRepository seedDemoCustomerQuotes(
       issuedOn: addCalendarDays(today, -12),
       validUntil: addCalendarDays(today, 18),
     )
-    ..seedAccepted(workspaceId, 2, decidedOn: addCalendarDays(today, -3));
+    ..seedAccepted(workspaceId, 2, decidedOn: addCalendarDays(today, -3))
+    // #4623 SO2 -- a fourth, accepted last week, became an order (demo_space_orders.dart)
+    ..seedSent(
+      workspaceId,
+      subjectId: 'demo-customer-lumi',
+      lines: const [_aprons],
+      issuedOn: addCalendarDays(today, -14),
+      validUntil: addCalendarDays(today, 16),
+    )
+    ..seedAccepted(workspaceId, 3, decidedOn: addCalendarDays(today, -7));
 }
+
+/// The index, in seed order, of the accepted quote that became an order.
+const demoQuoteWithOrder = 3;
 
 /// The goods seed's request ids: a second seed of the same session replays them and writes nothing twice.
 const _creditedGoodsRequests = (

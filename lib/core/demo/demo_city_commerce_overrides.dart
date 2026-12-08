@@ -105,6 +105,8 @@ List<Override> demoCityCommerceOverrides(DemoFixture fixture) {
     partyLinkRepositoryProvider.overrideWith((ref) => demoPartyLinks(fixture, buying.home.suppliers)),
     // #4166 — each space reads its own customer quotes.
     customerQuoteRepositoryProvider.overrideWith((ref) {
+      // #4623 SO2 — the space's orders are made with it: the quote names its order.
+      demoCustomerOrders(fixture, demoOpenSpace(ref));
       // #4291 — the Demo's quotes are as long-lived as its settings say.
       return demoPickSpace<FakeCustomerQuoteRepository>(
         ref,
