@@ -12,10 +12,12 @@ import 'package:meta/meta.dart';
 import '../../../core/failure/app_failure.dart';
 import 'customer_quote.dart' show QuoteTotals;
 import 'customer_quote_lines.dart';
+import 'quote_conversion.dart';
 import 'standalone_invoice.dart';
 
 // the line an order carries, for whoever reads an order (the Demo's orders among them)
-export 'standalone_invoice.dart' show StandaloneLine;
+export 'quote_conversion.dart';
+export 'standalone_invoice.dart' show DocumentTerms, StandaloneLine;
 
 /// How many calendar days after its order day an order may be wanted: the server refuses a later day (1115,
 /// `requested_on`).
@@ -52,6 +54,8 @@ class OrderRevision {
     required this.totals,
     required this.superseded,
     this.amounts = const [],
+    this.frozen = const [],
+    this.paymentTermProfileId,
   });
 
   factory OrderRevision.fromJson(JsonReader r) {
@@ -79,6 +83,8 @@ class OrderRevision {
       amounts: [for (final l in frozen) QuoteLineAmounts.of(l)],
       totals: r.objectOrNull('totals') == null ? null : QuoteTotals.fromJson(r.objectOrNull('totals')!),
       superseded: r.isTrue('superseded'),
+      frozen: frozen,
+      paymentTermProfileId: r.stringOrNull('payment_term_profile_id'),
     );
   }
 
@@ -105,6 +111,12 @@ class OrderRevision {
 
   /// A newer revision was confirmed after this one.
   final bool superseded;
+
+  /// The invoice line snapshots a confirmed revision froze; none for a draft.
+  final List<InvoiceLine> frozen;
+
+  /// #4712 -- the payment-term profile the revision names; null: the customer's.
+  final String? paymentTermProfileId;
 }
 
 /// An order with its revisions.
@@ -119,6 +131,7 @@ class CustomerOrder {
     this.originQuoteId,
     this.originQuoteReference,
     this.cancelReason = '',
+    this.invoice,
   });
 
   factory CustomerOrder.fromJson(Object? raw) {
@@ -136,6 +149,10 @@ class CustomerOrder {
       originQuoteId: r.stringOrNull('origin_quote_id'),
       originQuoteReference: r.stringOrNull('origin_quote_reference'),
       cancelReason: r.stringOr('cancel_reason'),
+      invoice: switch (r.objectOrNull('invoicing')) {
+        final i? => (id: i.string('invoice_id'), number: i.stringOrNull('number')),
+        null => null,
+      },
     );
   }
 
@@ -157,6 +174,9 @@ class CustomerOrder {
 
   /// Why a cancelled order was cancelled, as the issuer wrote it.
   final String cancelReason;
+
+  /// #4623 SO3 -- the one invoice the order became, when it did.
+  final ({String id, String? number})? invoice;
 
   /// The revision an edit works on: the open draft, else none.
   OrderRevision? get draft => revisions.where((r) => !r.confirmed).lastOrNull;
@@ -181,10 +201,14 @@ class OrderDraftInput {
     this.requestedOn,
     this.buyerReference = '',
     this.notes = '',
+    this.terms,
   });
 
   final String subjectId;
   final List<StandaloneLine> lines;
+
+  /// #4712 -- the terms the order names; null: none is named (the business keeps no profiles).
+  final DocumentTerms? terms;
 
   /// Null: the business's today.
   final DateTime? orderedOn;
@@ -259,6 +283,9 @@ enum OrderRefusalKind {
   /// DKQ02: the draft changed since it was read.
   stale,
 
+  /// DKQ08: the invoice differs from what the order froze: it is reviewed first (#4623 SO3).
+  needsReview,
+
   /// DKQ01, DKQ03, DKQ05: the order is unknown, or in a state that does not allow this.
   state,
 
@@ -318,4 +345,22 @@ abstract interface class CustomerOrderRepository {
   /// #4623 SO2 -- the order of the accepted quote [quoteId]: a draft with its customer and lines, or the order the
   /// quote already has. One quote, at most one order.
   Future<OrderFromQuote> fromQuote(String workspaceId, String quoteId);
+
+  /// #4623 SO3 -- the invoice draft of the confirmed order for the dates, and the real issuer's preview of it, set against
+  /// the total the order froze (the shape of a quote's conversion).
+  Future<QuoteConversionPrep> prepareInvoice(
+    String workspaceId,
+    String orderId, {
+    required DateTime serviceDate,
+    required DateTime dueOn,
+  });
+
+  /// Issues the order's one invoice under [requestId]; asked again, it answers the same invoice.
+  Future<QuoteConverted> invoice(
+    String workspaceId,
+    String orderId, {
+    required int draftRevision,
+    required String requestId,
+    String? reviewedDigest,
+  });
 }

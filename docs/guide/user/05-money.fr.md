@@ -627,6 +627,7 @@ Tout ce qu'un client achète pour utiliser l'entreprise figure sur une seule pag
 
 - Un abonnement à une part est tarifé selon la tranche où tombe sa part : changer une tranche change son prix ici.
 - Un forfait de jours est valable jusqu'à la fin du mois de son achat ; un carnet pendant ses mois, ou sans limite.
+- Catalogue activé, une réservation de place au-delà de la part du mois utilise les carnets du membre comptés en demi-journées, ceux qui expirent le plus tôt d'abord ; annuler ou déplacer la réservation rend les demi-journées.
 - La page sert à lire et à retrouver : une entrée se modifie toujours sur la page qui la tient.
 
 <!-- anchor: user.money.expense.categories -->
@@ -912,6 +913,8 @@ Une commande confirmée ne change jamais. Sous **Corrections**, **Modifier** ouv
 Une commande n'est pas une facture : rien n'est dû, comptabilisé ni payé par elle, et elle ne prend aucun numéro de facture. Qui émet les factures prend et confirme les commandes ; qui lit les finances les voit.
 
 **À partir d'un devis.** Quand le client a accepté un devis, ouvrez-le et choisissez **Créer la commande** : la commande est écrite en brouillon pour le même client, avec les lignes acceptées, le bon de commande du client comme référence et les notes du devis. Vérifiez-la et confirmez-la comme toute commande. La commande affiche **Issue du devis** et le numéro du devis, à un geste du devis ; le devis propose alors **Ouvrir la commande** au lieu de **Facturer ce devis**, car il est facturé par sa commande, jamais à côté. Un devis a au plus une commande : redemander, ou une seconde personne qui demande, ouvre la même commande. Si la commande est annulée, le devis peut de nouveau être facturé directement. Sans les commandes clients, un devis accepté est facturé comme avant.
+
+**Facturée.** Une commande confirmée propose **Facturer cette commande**. Indiquez les dates de prestation et d'échéance et choisissez **Vérifier la facture** : la facture est calculée selon vos propres réglages fiscaux et comparée au total figé par la commande ; si elle diffère (la date, les coordonnées du client ou les faits fiscaux ont changé), vous confirmez l'avoir examinée. **Émettre la facture** l'émet une seule fois : redemander, ou une seconde personne qui demande, donne la même facture, et une réponse qui n'est pas revenue est recherchée dans la commande avant que quoi que ce soit d'autre soit proposé. La facture reprend la référence du client et les **Conditions de paiement** que nomme la commande ; la commande est alors facturée et ouvre sa facture ; elle ne peut plus être modifiée ni annulée. Une commande dont une modification est ouverte est facturée une fois la modification confirmée ou abandonnée. Quand la commande vient d'un devis, le devis est facturé avec elle, par la même facture.
 
 <!-- anchor: user.money.lines.service -->
 ### Choisir une ligne parmi vos services

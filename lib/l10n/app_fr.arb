@@ -8778,7 +8778,7 @@
   },
   "featureSpaceQrCodes": "Codes QR des espaces",
   "featureSpaceQrCodesDesc": "Cartes QR imprimables par poste, table, bureau et niveau — scanner pour réserver ou pointer.",
-  "featureSpaceRentalDesc": "Louez un bureau ou un niveau de votre entreprise à un client facturé, à l’heure, à la demi-journée ou à la journée. La réservation tient le lieu, et son prix, selon les tarifs de location du lieu, est facturé au client.",
+  "featureSpaceRentalDesc": "Louez un niveau, un bureau, une table ou une place de votre entreprise à un client facturé, pour une durée en heures, demi-journées, jours, semaines, mois ou années, ou pour un temps libre. La réservation bloque l’espace, et son prix, tiré de la grille tarifaire de l’espace, est facturé au client.",
   "featureSpaceRentalTitle": "Location d’espaces",
   "featureStandaloneInvoicingDesc": "Facturer dès aujourd’hui un client nommé pour une prestation réalisée ou un livrable convenu, avec des lignes détaillées et des dates explicites, sans réservation, abonnement ni mois derrière. Le serveur calcule chaque montant ; vous confirmez un aperçu puis émettez la facture. Désactivé : les factures restent émises par membre et par mois.",
   "@featureStandaloneInvoicingDesc": {
@@ -8935,7 +8935,7 @@
   "@featureUsageReportDesc": {
     "description": "#873 consumption report: featureUsageReportDesc"
   },
-  "featureUseCatalogueDesc": "Voyez sur une seule page tous les abonnements, carnets et usages uniques que vend l'entreprise, ceux du coworking comme ceux du studio : ce qu'est un usage, combien d'usages, leur durée de validité et le prix. Chaque entrée ouvre la page qui la modifie, et la fiche d'un membre montre ce qu'il détient.",
+  "featureUseCatalogueDesc": "Voyez sur une seule page tous les abonnements, carnets et usages uniques que vend l'entreprise, ceux du coworking comme ceux du studio : ce qu'est un usage, combien d'usages, leur durée de validité et le prix. Chaque entrée ouvre la page qui la modifie, et la fiche d'un membre montre ce qu'il détient. Activé, une réservation au-delà de la part du mois utilise les carnets du membre, ceux qui expirent le plus tôt d'abord, et une annulation rend les usages.",
   "featureUseCatalogueTitle": "Catalogue des abonnements et carnets",
   "featureValidationChainDesc": "Une règle de validation peut demander ses validations l'une après l'autre, chaque étape sollicitée une fois la précédente passée, et peut autoriser le propriétaire — jamais un admin — à valider son propre acte. Désactivé : tout est demandé d'un coup et personne ne valide son propre événement.",
   "featureValidationChainTitle": "Validations enchaînées",
@@ -15693,6 +15693,31 @@
     }
   },
   "orderIncomplete": "La commande n'est pas encore complète : {missing}.",
+  "orderInvoice": "Facturer cette commande",
+  "@orderInvoice": {
+    "description": "sales orders: a confirmed order invoiced (#4623 SO3)"
+  },
+  "orderInvoiceConfirmed": "Confirmé : {amount}",
+  "@orderInvoiceConfirmed": {
+    "description": "sales orders: a confirmed order invoiced (#4623 SO3): the total the order froze, formatted with its currency",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "orderInvoiceDiffers": "Cette facture diffère de ce que la commande a figé (la date, les coordonnées du client ou les faits fiscaux ont changé). Vérifiez-la avant de l'émettre.",
+  "@orderInvoiceDiffers": {
+    "description": "sales orders: a confirmed order invoiced (#4623 SO3)"
+  },
+  "orderInvoiceIntro": "Vérifiez la facture avant qu'elle soit émise. Elle est faite à partir de la commande confirmée, pour les dates ci-dessous ; rien n'est émis avant votre confirmation.",
+  "@orderInvoiceIntro": {
+    "description": "sales orders: a confirmed order invoiced (#4623 SO3)"
+  },
+  "orderInvoiceNeedsReview": "La facture diffère désormais de ce que la commande a figé. Vérifiez-la de nouveau et confirmez l'avoir examinée.",
+  "@orderInvoiceNeedsReview": {
+    "description": "sales orders: a confirmed order invoiced (#4623 SO3)"
+  },
   "orderNoCustomers": "Ajoutez d'abord un client facturé : une commande est prise auprès de l'un d'eux.",
   "orderNoInvoiceYet": "Une commande confirmée n'est pas une facture : rien n'est dû ni comptabilisé avant sa facturation.",
   "orderNotAllowedAction": "Vous ne pouvez pas faire cela avec les commandes de cette entreprise.",
@@ -23590,21 +23615,50 @@
   "spacePreviewPrivacy": "Quand vous demandez, cette entreprise voit votre nom et votre photo. Une fois membre, ses administrateurs voient les coordonnées de contact et de facturation dont ils ont besoin pour vous facturer.",
   "spaceQrSizeLabel": "Taille du code QR",
   "spaceRatingClear": "Aucune note",
-  "spaceRentalBadPlace": "Choisissez un bureau ou un niveau de cette entreprise, et une fin après le début.",
+  "spaceRentalAddLine": "Ajouter un tarif",
+  "spaceRentalBadBand": "Une tranche commence à 1 ou plus et finit à son début ou après.",
+  "spaceRentalBadPlace": "Choisissez un espace de cette entreprise, et une fin après le début.",
+  "spaceRentalBadPrice": "Chaque prix doit être supérieur à zéro.",
+  "spaceRentalBandFrom": "à partir de {from}",
+  "spaceRentalBandRange": "{from}–{to}",
   "spaceRentalBandsOverlap": "Deux tranches de prix de cet espace se chevauchent pour la même unité. Faites commencer chaque tranche après la fin de la précédente.",
+  "spaceRentalCharged": "Facturé {amount} : {line}",
+  "spaceRentalChargedOf": "Facturé {amount} : {line}, aux tarifs de l’espace dont il fait partie",
   "spaceRentalCustomerGone": "Ce client est archivé ou n’est plus un client facturé.",
   "spaceRentalDone": "Loué à {customer} ; le prix est porté sur son compte.",
+  "spaceRentalEnds": "Se termine {when}",
+  "spaceRentalFallback": "Utiliser les tarifs de {parent} tant que cet espace n’en a pas",
   "spaceRentalFeesNone": "Pas encore de tarif de location : fixez-en au moins un pour louer ce lieu.",
   "spaceRentalFeesSaved": "Tarifs de location enregistrés.",
   "spaceRentalFeesTitle": "Tarifs de location",
+  "spaceRentalLength": "Durée",
+  "spaceRentalLengthAsPicked": "Comme choisi",
+  "spaceRentalLengthCount": "Combien",
+  "spaceRentalLineEach": "{unit} {band} : {price} l’unité",
+  "spaceRentalLineFrom": "De",
+  "spaceRentalLineMode": "Facturé",
+  "spaceRentalLineTo": "À",
+  "spaceRentalLineToHint": "Vide : sans fin",
+  "spaceRentalLineWhole": "{unit} {band} : {price} au total",
+  "spaceRentalModeEach": "À l’unité",
+  "spaceRentalModeWhole": "Au total",
   "spaceRentalNoFee": "Ce lieu n’a pas de tarif de location pour cette durée. Fixez d’abord ses tarifs.",
   "spaceRentalOff": "La location d’espaces est désactivée dans cette entreprise.",
   "spaceRentalPerHalfDay": "Par demi-journée",
   "spaceRentalPrices": "Facturé au total le plus bas de ces tarifs pour la durée choisie : {prices}",
   "spaceRentalPricesHint": "Facturé au total le plus bas de ces tarifs pour la durée choisie.",
+  "spaceRentalRateCardHint": "Chaque ligne fixe le prix d’un nombre de son unité, de la première à la dernière (vide : sans fin). Une location d’une durée choisie est facturée dans cette unité ; une location comme choisie, au total le plus bas.",
+  "spaceRentalRemoveLine": "Retirer ce tarif",
   "spaceRentalRentOut": "Louer",
   "spaceRentalTaken": "Ce lieu est déjà réservé pendant une partie de ce temps.",
   "spaceRentalTaskTitle": "Louer {place}",
+  "spaceRentalUnitFlat": "réservation",
+  "spaceRentalUnitHalfDay": "demi-journée",
+  "spaceRentalUnitMonth": "mois",
+  "spaceRentalUnitSession": "séance",
+  "spaceRentalUnitWeek": "semaine",
+  "spaceRentalUnitYear": "année",
+  "spaceRentalUsesParent": "Reprend les tarifs de {parent}",
   "spaceRunByAssociation": "Géré par une association",
   "spaceRunByCompany": "Géré par une entreprise",
   "spaceRunByPerson": "Géré par un particulier",

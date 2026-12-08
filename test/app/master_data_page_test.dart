@@ -84,7 +84,7 @@ List<Override> _reads({Exception? unitsFail}) => [
   allPackagesProvider.overrideWith((ref) async => const []), // #4653
   creditProductsProvider.overrideWith((ref) async => const []),
   feeBandsProvider.overrideWith((ref) async => const []),
-  spaceRentalFeesProvider(_ws).overrideWith((ref) async => const []), // #4690
+  spaceRentalLinesProvider(_ws).overrideWith((ref) async => const []), // #4690, #4720
 ];
 
 Future<GoRouter> _open(

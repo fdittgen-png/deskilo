@@ -1,0 +1,425 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #4166 (cut 3) -- invoicing a document that was agreed: an accepted quote, or
+// (#4623 SO3) a confirmed order. The issuer states the service and due dates
+// and CHECKS the invoice: the real issuer's own preview, set against what was
+// agreed. An invoice that differs (the date, the customer's details or the tax
+// facts moved) needs the issuer to say they reviewed exactly that preview; what
+// cannot be issued yet is named. Then it is issued once: one document makes one
+// invoice whatever the request, a second tap is the same attempt, and a lost
+// answer is looked up in the document before anything is offered. The document
+// gives the sheet its commands, its words and the keys of its controls.
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../../core/failure/app_failure.dart';
+import '../../../../core/i18n/format_controller.dart';
+import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/time/calendar_days.dart';
+import '../../../../core/ui/app_sheet.dart';
+import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/form_kit.dart';
+import '../../../../l10n/app_localizations.dart';
+import '../../application/issue_attempt.dart';
+import '../../domain/previewed_document.dart';
+import '../../domain/quote_conversion.dart';
+import '../../providers/business_day_provider.dart';
+import '../../providers/standalone_invoice_providers.dart';
+import 'previewed_document_card.dart';
+import 'standalone_missing_text.dart';
+
+/// What the agreed document says on the sheet, in its own words.
+@immutable
+class InvoiceFromDocumentWords {
+  const InvoiceFromDocumentWords({
+    required this.title,
+    required this.intro,
+    required this.agreed,
+    required this.differs,
+    required this.unreached,
+  });
+
+  final String title;
+  final String intro;
+
+  /// The total that was agreed, given the formatted amount.
+  final String Function(String amount) agreed;
+  final String differs;
+
+  /// The word for a check whose answer did not come.
+  final String unreached;
+}
+
+/// The agreed document the sheet invoices: its commands, its words and the keys of its controls.
+@immutable
+class InvoiceFromDocument {
+  const InvoiceFromDocument({
+    required this.keys,
+    required this.words,
+    required this.prepare,
+    required this.issue,
+    required this.look,
+    required this.documentOf,
+    required this.refusalText,
+    required this.settled,
+  });
+
+  /// The prefix of every control's key (`quote-convert`, `order-invoice`).
+  final String keys;
+  final InvoiceFromDocumentWords Function(AppLocalizations l10n) words;
+
+  /// The invoice draft for the dates, and the real issuer's preview of it.
+  final Future<CommandOutcome<QuoteConversionPrep>> Function(
+    WidgetRef ref,
+    DateTime serviceDate,
+    DateTime dueOn,
+  )
+  prepare;
+
+  /// Issues the checked invoice once under [requestId].
+  final Future<CommandOutcome<QuoteConverted>> Function(
+    WidgetRef ref,
+    QuoteConversionPrep prep,
+    String requestId,
+  )
+  issue;
+
+  /// Reads the document's own record of its invoice: the invoice when there is one, otherwise [unknown] again.
+  final Future<CommandOutcome<QuoteConverted>> Function(
+    WidgetRef ref,
+    CommandOutcome<QuoteConverted> unknown,
+  )
+  look;
+
+  /// The invoice as one previewed document: the agreed lines, set against the preview.
+  final PreviewedDocument Function(QuoteConversionPrep prep) documentOf;
+
+  /// The document's own words for a refusal it knows; null for any other.
+  final String? Function(AppLocalizations l10n, Object? cause) refusalText;
+
+  /// Called after every settled answer: the document is read again.
+  final void Function(WidgetRef ref) settled;
+}
+
+/// Opens the sheet over [source]; true when the document was invoiced.
+Future<bool> showInvoiceFromDocument(
+  BuildContext context,
+  InvoiceFromDocument source,
+) async =>
+    await showAppSheet<bool>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      useSafeArea: true,
+      builder: (_) => _InvoiceFromDocumentSheet(source: source),
+    ) ??
+    false;
+
+/// What the person has set on the sheet. Immutable: every step is a new state; the check, the issue and the answer that may not
+/// come are the [IssueAttempt]'s.
+@immutable
+class _Invoicing {
+  const _Invoicing({
+    required this.serviceDate,
+    required this.dueOn,
+    this.reviewed = false,
+    this.issued,
+  });
+
+  final DateTime serviceDate;
+  final DateTime dueOn;
+  final bool reviewed;
+  final QuoteConverted? issued;
+
+  /// The same invoicing for other dates: the checked invoice no longer stands.
+  _Invoicing withDates({DateTime? serviceDate, DateTime? dueOn}) => _Invoicing(
+    serviceDate: serviceDate ?? this.serviceDate,
+    dueOn: dueOn ?? this.dueOn,
+  );
+
+  _Invoicing copy({bool? reviewed, QuoteConverted? issued}) => _Invoicing(
+    serviceDate: serviceDate,
+    dueOn: dueOn,
+    reviewed: reviewed ?? this.reviewed,
+    issued: issued ?? this.issued,
+  );
+}
+
+class _InvoiceFromDocumentSheet extends ConsumerStatefulWidget {
+  const _InvoiceFromDocumentSheet({required this.source});
+
+  final InvoiceFromDocument source;
+
+  @override
+  ConsumerState<_InvoiceFromDocumentSheet> createState() =>
+      _InvoiceFromDocumentState();
+}
+
+class _InvoiceFromDocumentState
+    extends ConsumerState<_InvoiceFromDocumentSheet> {
+  late final ValueNotifier<_Invoicing> _state;
+
+  /// The one issue attempt: the checked invoice, what is missing, the request, an answer that did not come.
+  late final _attempt = IssueAttempt<QuoteConversionPrep, QuoteConverted>(
+    // recorder-key-exempt: a repaint callback of a state holder, not a control
+    onChanged: () {
+      if (mounted) setState(() {});
+    },
+  );
+
+  InvoiceFromDocument get _source => widget.source;
+  ValueKey<String> _key(String part) => ValueKey('${_source.keys}-$part');
+
+  @override
+  void initState() {
+    super.initState();
+    final today = ref.read(businessDayProvider);
+    _state = ValueNotifier(
+      _Invoicing(
+        serviceDate: today,
+        dueOn: addCalendarDays(today, ref.read(invoiceDueDaysProvider)),
+      ),
+    );
+    // The business's calendar and the payment term can arrive after the sheet opens: a date the person has not set follows
+    // them, one the person set is never overwritten.
+    ref
+      ..listenManual<DateTime>(businessDayProvider, (was, now) {
+        final c = _state.value;
+        final service = _serviceTouched ? c.serviceDate : now;
+        final due = _dueTouched
+            ? c.dueOn
+            : addCalendarDays(service, ref.read(invoiceDueDaysProvider));
+        _state.value = c.withDates(serviceDate: service, dueOn: due);
+      })
+      ..listenManual<int>(invoiceDueDaysProvider, (was, now) {
+        final c = _state.value;
+        if (!_dueTouched) {
+          _state.value = c.withDates(dueOn: addCalendarDays(c.serviceDate, now));
+        }
+      });
+  }
+
+  /// Whether the person has chosen a date: a chosen date is theirs, whatever arrives later.
+  bool _serviceTouched = false;
+  bool _dueTouched = false;
+
+  @override
+  void dispose() {
+    _state.dispose();
+    super.dispose();
+  }
+
+  void _set(_Invoicing next) => _state.value = next;
+
+  /// A change of date makes the checked invoice stale: it is checked again.
+  void _edit(_Invoicing next) {
+    _set(next);
+    _attempt.edited();
+  }
+
+  /// The invoice this document would make, as the attempt keeps it: the real issuer's own preview, set against what was agreed.
+  Future<void> _check() async {
+    final s = _state.value;
+    await _attempt.check(() async {
+      final outcome = await _source.prepare(ref, s.serviceDate, s.dueOn);
+      return switch (outcome) {
+        CommandDone(:final value) => CommandDone((
+          basis: value,
+          document: _source.documentOf(value),
+        )),
+        CommandRefused(:final refusal) => CommandRefused(refusal),
+        CommandUnreached(:final failure) => CommandUnreached(failure),
+        CommandHeld(:final eventId) => CommandHeld(eventId),
+      };
+    });
+    _set(_state.value.copy(reviewed: false));
+  }
+
+  /// Whether the invoice may be issued now: checked, nothing missing, and the review done when it differs from what was agreed.
+  bool _canIssue(_Invoicing s) {
+    final prep = _attempt.basis;
+    final document = _attempt.document;
+    return prep != null &&
+        prep.issuable &&
+        (document?.missing.isEmpty ?? false) &&
+        (!prep.contextChanged || s.reviewed) &&
+        !_attempt.busy &&
+        !_attempt.isUnknown;
+  }
+
+  Future<void> _issue() async {
+    final prep = _attempt.basis;
+    if (prep == null || !_canIssue(_state.value)) return;
+    final outcome = await _attempt.issue(
+      send: (requestId) => _source.issue(ref, prep, requestId),
+      look: (requestId, unknown) => _source.look(ref, unknown),
+    );
+    _arrive(outcome);
+  }
+
+  Future<void> _look() async => _arrive(await _attempt.lookAgain());
+
+  /// Where a settled answer leads: the invoice, or a word that a validation policy holds it.
+  void _arrive(CommandOutcome<QuoteConverted>? outcome) {
+    if (!mounted || outcome == null) return;
+    _source.settled(ref);
+    switch (outcome) {
+      case CommandDone(:final value):
+        _set(_state.value.copy(issued: value));
+      case CommandHeld():
+        AppSnack.info(context, context.l10n.validationSentForApproval);
+      // the invoice moved under the review: it is checked again, never issued unseen (the attempt dropped the checked one)
+      case CommandRefused() || CommandUnreached():
+        _set(_state.value.copy(reviewed: false));
+    }
+  }
+
+  /// What the document says about a check or an issue that did not go through, in its own words.
+  String? _said(AppLocalizations l10n, InvoiceFromDocumentWords words) =>
+      _source.refusalText(l10n, _attempt.refusal?.cause) ??
+      (_attempt.checkUnreached ? words.unreached : null);
+
+  @override
+  Widget build(BuildContext context) => ValueListenableBuilder<_Invoicing>(
+    valueListenable: _state,
+    builder: (context, s, _) => ListView(
+      padding: const EdgeInsets.all(AppSpacing.md),
+      shrinkWrap: true,
+      children: s.issued == null
+          ? _steps(context, s)
+          : _done(context, s.issued!),
+    ),
+  );
+
+  List<Widget> _steps(BuildContext context, _Invoicing s) {
+    final l10n = context.l10n;
+    final words = _source.words(l10n);
+    final said = _said(l10n, words);
+    final prep = _attempt.basis;
+    return [
+      Text(words.title, style: Theme.of(context).textTheme.titleMedium),
+      const FormGap(),
+      Text(words.intro),
+      const FormGap(),
+      AppDateField(
+        key: _key('service-date'),
+        label: l10n.standaloneInvoiceServiceDate,
+        value: s.serviceDate,
+        enabled: !_attempt.busy,
+        onChanged: (d) {
+          _serviceTouched = true;
+          _edit(s.withDates(serviceDate: d.date));
+        },
+      ),
+      const FormGap(),
+      AppDateField(
+        key: _key('due-date'),
+        label: l10n.standaloneInvoiceDueDate,
+        value: s.dueOn,
+        enabled: !_attempt.busy,
+        onChanged: (d) {
+          _dueTouched = true;
+          _edit(s.withDates(dueOn: d.date));
+        },
+      ),
+      const FormGap(),
+      OutlinedButton(
+        key: _key('check'),
+        onPressed: _attempt.busy || _attempt.isUnknown ? null : _check,
+        child: Text(l10n.quoteConvertCheck),
+      ),
+      if (said != null) ...[const FormGap(), Text(said, key: _key('said'))],
+      if (_attempt.isUnknown) ...[
+        const FormGap(),
+        Text(words.unreached, key: _key('unknown')),
+        TextButton(
+          key: _key('look'),
+          onPressed: _attempt.busy ? null : _look,
+          child: Text(l10n.standaloneInvoiceLookAgain),
+        ),
+      ],
+      if (prep != null) ..._preview(context, s, prep, words),
+    ];
+  }
+
+  List<Widget> _preview(
+    BuildContext context,
+    _Invoicing s,
+    QuoteConversionPrep prep,
+    InvoiceFromDocumentWords words,
+  ) {
+    final l10n = context.l10n;
+    final money = personalFormatOf(context).moneyNamed(prep.currency);
+    final document = _attempt.document;
+    return [
+      const FormGap(),
+      Text(
+        words.agreed(money.formatMinor(prep.acceptedTotalCents)),
+        key: _key('accepted'),
+      ),
+      if (prep.wouldBeTotalCents case final would?)
+        Text(
+          l10n.quoteConvertWouldBe(money.formatMinor(would)),
+          key: _key('would-be'),
+        ),
+      if (document != null && document.missing.isNotEmpty) ...[
+        const FormGap(),
+        Text(
+          l10n.quoteConvertMissing(
+            standaloneMissingList(l10n, document.missing),
+          ),
+          key: _key('missing'),
+        ),
+      ],
+      if (document != null && document.ready && !prep.contextChanged) ...[
+        const FormGap(),
+        PreviewedDocumentCard(key: _key('document'), preview: document),
+      ],
+      if (prep.contextChanged) ...[
+        const FormGap(),
+        Text(words.differs, key: _key('differs')),
+        CheckboxListTile(
+          key: _key('reviewed'),
+          contentPadding: EdgeInsets.zero,
+          value: s.reviewed,
+          title: Text(l10n.quoteConvertReviewed),
+          onChanged: _attempt.busy
+              ? null
+              : (v) => _set(s.copy(reviewed: v ?? false)),
+        ),
+      ],
+      const FormGap(),
+      FilledButton(
+        key: _key('issue'),
+        onPressed: _canIssue(s) ? _issue : null,
+        child: Text(l10n.quoteConvertIssue),
+      ),
+    ];
+  }
+
+  List<Widget> _done(BuildContext context, QuoteConverted done) {
+    final l10n = context.l10n;
+    final number = done.number;
+    return [
+      Text(
+        number == null || number.isEmpty
+            ? l10n.quoteStatusConverted
+            : l10n.quoteConvertDone(number),
+        key: _key('done'),
+        style: Theme.of(context).textTheme.titleMedium,
+      ),
+      const FormGap(),
+      FilledButton(
+        key: _key('open'),
+        onPressed: () {
+          final router = GoRouter.of(context);
+          Navigator.of(context).pop(true);
+          router.go('/invoices/${done.invoiceId}');
+        },
+        child: Text(l10n.quoteConvertOpenInvoice),
+      ),
+    ];
+  }
+}

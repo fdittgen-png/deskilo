@@ -16,9 +16,12 @@ AS $function$
         'revision', r.revision, 'status', r.status, 'draft_version', r.draft_version,
         'ordered_on', r.ordered_on, 'requested_on', r.requested_on,
         'buyer_reference', r.buyer_reference, 'notes', r.notes,
+        'payment_term_profile_id', r.payment_term_profile_id,
         'lines', case when r.status = 'confirmed' then r.frozen -> 'lines' else r.lines end,
         'totals', case when r.status = 'confirmed' then r.frozen -> 'totals' else null end,
         'content_digest', r.content_digest, 'confirmed_at', r.confirmed_at, 'superseded', r.superseded_at is not null)
         order by r.revision)
-      from public.customer_order_revisions r where r.order_id = o.id), '[]'::jsonb));
+      from public.customer_order_revisions r where r.order_id = o.id), '[]'::jsonb),
+    'invoicing', (select jsonb_build_object('invoice_id', i.invoice_id, 'number', v.number, 'invoiced_at', i.invoiced_at)
+      from public.customer_order_invoicings i join public.invoices v on v.id = i.invoice_id where i.order_id = o.id));
 $function$

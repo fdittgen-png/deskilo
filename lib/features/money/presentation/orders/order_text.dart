@@ -36,6 +36,7 @@ StatusChip orderStatusChip(AppLocalizations l10n, CustomerOrder o, {Key? key}) =
 /// What to say for a refusal of the server; nothing was written.
 String orderRefusalText(AppLocalizations l10n, OrderRefusal refusal) => switch (refusal.kind) {
   OrderRefusalKind.stale => l10n.orderStale,
+  OrderRefusalKind.needsReview => l10n.orderInvoiceNeedsReview,
   OrderRefusalKind.state => l10n.orderStateRefused,
   OrderRefusalKind.incomplete => l10n.orderIncomplete(refusal.missing.isEmpty ? '-' : refusal.missing.join(', ')),
   OrderRefusalKind.featureOff => l10n.orderFeatureOff,

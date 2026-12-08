@@ -627,6 +627,7 @@ Todo lo que un cliente compra para usar la empresa aparece en una sola página: 
 
 - Un abono por cuota se tarifa según el tramo en que cae su cuota: cambiar un tramo cambia aquí su precio.
 - Un paquete de días es válido hasta el final del mes en que se compró; un bono durante sus meses, o sin caducidad.
+- Con el catálogo activado, una reserva de puesto más allá de la parte del mes usa los bonos del miembro contados en medias jornadas, primero los que caducan antes; anular o mover la reserva devuelve las medias jornadas.
 - La página sirve para leer y encontrar: una entrada se sigue cambiando en la página que la gestiona.
 
 <!-- anchor: user.money.expense.categories -->
@@ -912,6 +913,8 @@ Un pedido confirmado nunca cambia. En **Correcciones**, **Modificar** abre otra 
 Un pedido no es una factura: no se debe, contabiliza ni paga nada por él, y no toma número de factura. Quien emite facturas toma y confirma pedidos; quien lee las finanzas los ve.
 
 **A partir de un presupuesto.** Cuando el cliente aceptó un presupuesto, ábralo y elija **Crear el pedido**: el pedido se escribe como borrador para el mismo cliente, con las líneas aceptadas, la orden de compra del cliente como referencia y las notas del presupuesto. Revíselo y confírmelo como cualquier pedido. El pedido muestra **Del presupuesto** y el número del presupuesto, a un toque del presupuesto; el presupuesto ofrece entonces **Abrir el pedido** en lugar de **Facturar este presupuesto**, porque se factura desde su pedido, nunca al lado. Un presupuesto tiene como mucho un pedido: volver a pedirlo, o que lo pida una segunda persona, abre el mismo pedido. Si el pedido se anula, el presupuesto puede volver a facturarse directamente. Sin los pedidos de clientes, un presupuesto aceptado se factura como antes.
+
+**Facturado.** Un pedido confirmado ofrece **Facturar este pedido**. Indique las fechas del servicio y de vencimiento y elija **Comprobar la factura**: la factura se calcula con sus propios ajustes fiscales y se compara con el total que el pedido fijó; si difiere (la fecha, los datos del cliente o los datos fiscales cambiaron), usted confirma que la ha revisado. **Emitir la factura** la emite una sola vez: volver a pedirlo, o que lo pida una segunda persona, da la misma factura, y una respuesta que no llegó se busca en el pedido antes de ofrecer cualquier otra cosa. La factura lleva la referencia del cliente y las **Condiciones de pago** que nombra el pedido; después el pedido queda facturado y abre su factura; ya no puede modificarse ni anularse. Un pedido con una modificación abierta se factura una vez confirmada o descartada la modificación. Cuando el pedido viene de un presupuesto, el presupuesto se factura con él, por la misma factura.
 
 <!-- anchor: user.money.lines.service -->
 ### Elegir una línea entre sus servicios

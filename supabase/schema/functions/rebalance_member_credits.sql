@@ -24,6 +24,11 @@ begin
   if v_member.id is null or coalesce(v_member.overage_policy, 'blocked') = 'payg' then
     return;
   end if;
+  -- #4718 P2b: with one catalogue, the passes it holds are spent from it
+  if public.use_catalogue_on(v_member.workspace_id) then
+    perform public.use_catalogue_rebalance(p_member_id, p_at, p_reservation_id);
+    return;
+  end if;
   select timezone into v_tz from public.workspaces where id = v_member.workspace_id;
   v_period := to_char(p_at at time zone v_tz, 'YYYY-MM');
   v_from := to_timestamp(v_period || '-01', 'YYYY-MM-DD') at time zone v_tz;

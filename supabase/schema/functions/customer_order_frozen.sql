@@ -6,6 +6,12 @@ CREATE OR REPLACE FUNCTION public.customer_order_frozen()
  SET search_path TO 'public'
 AS $function$
 begin
+  if tg_op = 'DELETE' and not exists (select 1 from public.workspaces w where w.id = old.workspace_id) then
+    return old;
+  end if;
+  if tg_table_name = 'customer_order_invoicings' then
+    raise exception 'an invoicing is never changed' using errcode = 'DKQ05';
+  end if;
   if tg_table_name = 'customer_order_revisions' then
     if tg_op = 'DELETE' then
       if old.status = 'confirmed' then

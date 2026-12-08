@@ -23629,7 +23629,7 @@ abstract class AppLocalizations {
   /// #4690 renting out a space
   ///
   /// In en, this message translates to:
-  /// **'Rent an office or a level of your business to a billing customer by the hour, half day or day. The booking holds the place, and its price, from the place’s rental prices, is charged to the customer.'**
+  /// **'Rent a level, an office, a table or a seat of your business to a billing customer, for a length in hours, half days, days, weeks, months or years, or for any time. The booking holds the place, and its price, from the place’s rate card, is charged to the customer.'**
   String get featureSpaceRentalDesc;
 
   /// #4690 renting out a space
@@ -24067,7 +24067,7 @@ abstract class AppLocalizations {
   /// #4718: what the passes and memberships catalogue feature does, on the features page.
   ///
   /// In en, this message translates to:
-  /// **'See every membership, pass and single use the business sells on one page, the coworking\'s and the studio\'s alike: what one use is, how many uses, how long they stay valid and the price. Each entry opens the page that edits it, and a member\'s page shows what they hold.'**
+  /// **'See every membership, pass and single use the business sells on one page, the coworking\'s and the studio\'s alike: what one use is, how many uses, how long they stay valid and the price. Each entry opens the page that edits it, and a member\'s page shows what they hold. With it on, a place booking beyond the month\'s share uses the member\'s passes, those expiring soonest first, and a cancellation gives the uses back.'**
   String get featureUseCatalogueDesc;
 
   /// #4718: the name of the feature that shows the one catalogue of passes and memberships.
@@ -43239,6 +43239,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The order is not complete yet: {missing}.'**
   String orderIncomplete(String missing);
+
+  /// sales orders: a confirmed order invoiced (#4623 SO3)
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice this order'**
+  String get orderInvoice;
+
+  /// sales orders: a confirmed order invoiced (#4623 SO3): the total the order froze, formatted with its currency
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed: {amount}'**
+  String orderInvoiceConfirmed(String amount);
+
+  /// sales orders: a confirmed order invoiced (#4623 SO3)
+  ///
+  /// In en, this message translates to:
+  /// **'This invoice differs from what the order froze (the date, the customer\'s details or the tax facts changed). Review it before issuing.'**
+  String get orderInvoiceDiffers;
+
+  /// sales orders: a confirmed order invoiced (#4623 SO3)
+  ///
+  /// In en, this message translates to:
+  /// **'Check the invoice before it is issued. It is made from the confirmed order, for the dates below; nothing is issued until you confirm.'**
+  String get orderInvoiceIntro;
+
+  /// sales orders: a confirmed order invoiced (#4623 SO3)
+  ///
+  /// In en, this message translates to:
+  /// **'The invoice now differs from what the order froze. Check it again and confirm that you reviewed it.'**
+  String get orderInvoiceNeedsReview;
 
   /// sales orders: the orders list, editor and page (#4623)
   ///
@@ -64382,17 +64412,59 @@ abstract class AppLocalizations {
   /// **'No rating'**
   String get spaceRatingClear;
 
+  /// #4720 a place's rate card
+  ///
+  /// In en, this message translates to:
+  /// **'Add a price'**
+  String get spaceRentalAddLine;
+
+  /// #4720 a place's rate card
+  ///
+  /// In en, this message translates to:
+  /// **'A band starts at 1 or more and ends at or after its start.'**
+  String get spaceRentalBadBand;
+
   /// #4690 renting out a space
   ///
   /// In en, this message translates to:
-  /// **'Pick one office or level of this business, and an end after the start.'**
+  /// **'Pick one place of this business, and an end after the start.'**
   String get spaceRentalBadPlace;
+
+  /// #4720 a place's rate card
+  ///
+  /// In en, this message translates to:
+  /// **'Each price must be above zero.'**
+  String get spaceRentalBadPrice;
+
+  /// #4720 a place's rate card
+  ///
+  /// In en, this message translates to:
+  /// **'from {from}'**
+  String spaceRentalBandFrom(String from);
+
+  /// #4720 a place's rate card
+  ///
+  /// In en, this message translates to:
+  /// **'{from}–{to}'**
+  String spaceRentalBandRange(String from, String to);
 
   /// #4720 a place's rate card
   ///
   /// In en, this message translates to:
   /// **'Two price bands of this place overlap for the same unit. Make each band start after the previous one ends.'**
   String get spaceRentalBandsOverlap;
+
+  /// #4720 what a rental is charged; amount arrives formatted in the business's currency, line is the units counted and their price
+  ///
+  /// In en, this message translates to:
+  /// **'Charged {amount}: {line}'**
+  String spaceRentalCharged(String amount, String line);
+
+  /// #4720 what a rental is charged; amount arrives formatted in the business's currency, line is the units counted and their price
+  ///
+  /// In en, this message translates to:
+  /// **'Charged {amount}: {line}, by the prices of the place it belongs to'**
+  String spaceRentalChargedOf(String amount, String line);
 
   /// #4690 renting out a space
   ///
@@ -64405,6 +64477,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Rented to {customer}; the price is charged to their account.'**
   String spaceRentalDone(String customer);
+
+  /// #4720 a place's rate card
+  ///
+  /// In en, this message translates to:
+  /// **'Ends {when}'**
+  String spaceRentalEnds(String when);
+
+  /// #4720 a place's rate card
+  ///
+  /// In en, this message translates to:
+  /// **'Use the prices of {parent} while this place has none of its own'**
+  String spaceRentalFallback(String parent);
 
   /// #4690 renting out a space
   ///
@@ -64423,6 +64507,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Rental prices'**
   String get spaceRentalFeesTitle;
+
+  /// #4720 a place's rate card
+  ///
+  /// In en, this message translates to:
+  /// **'Length'**
+  String get spaceRentalLength;
+
+  /// #4720 a place's rate card
+  ///
+  /// In en, this message translates to:
+  /// **'As picked'**
+  String get spaceRentalLengthAsPicked;
+
+  /// #4720 a place's rate card
+  ///
+  /// In en, this message translates to:
+  /// **'How many'**
+  String get spaceRentalLengthCount;
+
+  /// #4720 a place's rate card
+  ///
+  /// In en, this message translates to:
+  /// **'{unit} {band}: {price} each'**
+  String spaceRentalLineEach(String unit, String band, String price);
+
+  /// #4720 a place's rate card
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get spaceRentalLineFrom;
+
+  /// #4720 a place's rate card
+  ///
+  /// In en, this message translates to:
+  /// **'Charged'**
+  String get spaceRentalLineMode;
+
+  /// #4720 a place's rate card
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get spaceRentalLineTo;
+
+  /// #4720 a place's rate card
+  ///
+  /// In en, this message translates to:
+  /// **'Empty: no end'**
+  String get spaceRentalLineToHint;
+
+  /// #4720 a place's rate card
+  ///
+  /// In en, this message translates to:
+  /// **'{unit} {band}: {price} in all'**
+  String spaceRentalLineWhole(String unit, String band, String price);
+
+  /// #4720 a place's rate card
+  ///
+  /// In en, this message translates to:
+  /// **'Per unit'**
+  String get spaceRentalModeEach;
+
+  /// #4720 a place's rate card
+  ///
+  /// In en, this message translates to:
+  /// **'In all'**
+  String get spaceRentalModeWhole;
 
   /// #4690 renting out a space
   ///
@@ -64454,6 +64604,18 @@ abstract class AppLocalizations {
   /// **'Charged at the lowest total of these prices for the time chosen.'**
   String get spaceRentalPricesHint;
 
+  /// #4720 a place's rate card
+  ///
+  /// In en, this message translates to:
+  /// **'Each line prices a count of its unit, from its first to its last (empty: no end). A rental for a length is charged by that unit; one as picked, by the lowest total.'**
+  String get spaceRentalRateCardHint;
+
+  /// #4720 a place's rate card
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this price'**
+  String get spaceRentalRemoveLine;
+
   /// #4690 renting out a space
   ///
   /// In en, this message translates to:
@@ -64471,6 +64633,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Rent out {place}'**
   String spaceRentalTaskTitle(String place);
+
+  /// #4720 a place's rate card
+  ///
+  /// In en, this message translates to:
+  /// **'booking'**
+  String get spaceRentalUnitFlat;
+
+  /// #4720 a place's rate card
+  ///
+  /// In en, this message translates to:
+  /// **'half day'**
+  String get spaceRentalUnitHalfDay;
+
+  /// #4720 a place's rate card
+  ///
+  /// In en, this message translates to:
+  /// **'month'**
+  String get spaceRentalUnitMonth;
+
+  /// #4720 a place's rate card
+  ///
+  /// In en, this message translates to:
+  /// **'session'**
+  String get spaceRentalUnitSession;
+
+  /// #4720 a place's rate card
+  ///
+  /// In en, this message translates to:
+  /// **'week'**
+  String get spaceRentalUnitWeek;
+
+  /// #4720 a place's rate card
+  ///
+  /// In en, this message translates to:
+  /// **'year'**
+  String get spaceRentalUnitYear;
+
+  /// #4720 a place's rate card
+  ///
+  /// In en, this message translates to:
+  /// **'Takes the prices of {parent}'**
+  String spaceRentalUsesParent(String parent);
 
   /// #3545 F: who runs a space, plain text under its address
   ///

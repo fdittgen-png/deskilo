@@ -59,4 +59,54 @@ class CustomerOrderCommands {
   /// #4623 SO2 -- the order of an accepted quote; asking again answers the order it has.
   Future<CommandOutcome<OrderFromQuote>> fromQuote(String workspaceId, String quoteId) =>
       runCommand(() => _repository.fromQuote(workspaceId, quoteId), what: 'order not made from the quote');
+
+  /// #4623 SO3 -- the invoice of a confirmed order for the dates, previewed; nothing is issued.
+  Future<CommandOutcome<QuoteConversionPrep>> prepareInvoice(
+    String workspaceId,
+    String orderId, {
+    required DateTime serviceDate,
+    required DateTime dueOn,
+  }) => runCommand(
+    () => _repository.prepareInvoice(workspaceId, orderId, serviceDate: serviceDate, dueOn: dueOn),
+    what: 'order invoice not prepared',
+  );
+
+  /// Issues the order's one invoice. A lost answer is looked up in the order itself before anything is offered.
+  Future<CommandOutcome<QuoteConverted>> invoice(
+    String workspaceId,
+    String orderId, {
+    required int draftRevision,
+    required String requestId,
+    String? reviewedDigest,
+  }) async {
+    final outcome = await runCommand(
+      () => _repository.invoice(
+        workspaceId,
+        orderId,
+        draftRevision: draftRevision,
+        requestId: requestId,
+        reviewedDigest: reviewedDigest,
+      ),
+      what: 'order not invoiced',
+    );
+    // Done, or refused by the order's own rules: the answer is known. Anything else may have invoiced it: the order says.
+    final known = switch (outcome) {
+      CommandDone() => true,
+      CommandRefused(refusal: Refusal(cause: OrderRefusal())) => true,
+      _ => false,
+    };
+    return known ? outcome : lookInvoiced(workspaceId, orderId, outcome);
+  }
+
+  /// Reads the order's own record of its invoice: the invoice when there is one, otherwise [unknown] again. Never writes.
+  Future<CommandOutcome<QuoteConverted>> lookInvoiced(
+    String workspaceId,
+    String orderId,
+    CommandOutcome<QuoteConverted> unknown,
+  ) async {
+    final now = (await read(workspaceId, orderId))?.invoice;
+    return now == null
+        ? unknown
+        : CommandDone(QuoteConverted(invoiceId: now.id, number: now.number, replayed: true));
+  }
 }
