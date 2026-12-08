@@ -32,7 +32,7 @@ void _orderDemoRegister(DemoMoney money, {String owner = 'member-1'}) {
 void finishDemoMoney(DemoMoney money, DateTime now) {
   seedDemoYearOfMoney(money, now);
   if (!money.services.any((s) => s.id == demoStudioClassId)) money.services.add(demoStudioClass);
-  for (final pass in demoStudioPasses) { // #4578
+  for (final pass in [...demoStudioPasses, ...demoCoworkingPasses]) { // #4578, #4718 P4
     if (!money.services.any((s) => s.id == pass.id)) money.services.add(pass);
   }
   applyDemoVat(money);

@@ -184,9 +184,14 @@ class _UblWriter {
     }
     // #922 — BT-13, the purchase-order reference (Chorus Pro: numéro
     // d'engagement). After the period, before any billing reference.
-    if (buyer.orderReference.isNotEmpty) {
+    // #4736 — BT-14, the seller's sales order, is its SalesOrderID; UBL
+    // wants an ID beside it, 'NA' when the buyer named no order
+    // (PEPPOL-EN16931-R001's convention).
+    final salesOrder = input.seller.orderReference;
+    if (buyer.orderReference.isNotEmpty || salesOrder.isNotEmpty) {
       builder.element('cac:OrderReference', nest: () {
-        cbc('ID', buyer.orderReference);
+        cbc('ID', buyer.orderReference.isNotEmpty ? buyer.orderReference : 'NA');
+        if (salesOrder.isNotEmpty) cbc('SalesOrderID', salesOrder);
       });
     }
     billingReference();

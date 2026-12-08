@@ -29,6 +29,11 @@ import 'lint_sources.dart';
 /// `function` re-created after being patched, each verified by hand.
 /// Recorded as `function@recreating-migration`.
 const _reviewed = {
+  // #4736: 1126 restates standalone_invoice_issue_core from the snapshot of the LIVE body
+  // (supabase/schema/functions/, written from pg_get_functiondef after 1114), carrying 1114's patch (the draft's payment
+  // terms in force while the invoice is written: both set_config lines) and adding only the seller's sales order (BT-14);
+  // the diff against the snapshot is that one expression. Not probed on dev: pgTAP 727 and the database job are the proof.
+  'standalone_invoice_issue_core@1126',
   // #4718 P4: 1123 restates session_entitlement_take from the LIVE dev body (pg_get_functiondef at schema 1120, the
   // snapshot), carrying 1116's patch (only what is counted in sessions) and adding, with the catalogue on, the passes
   // counted in hours, spent by the session's length (price_units_in). Probed on dev with 724 (red first), 677, 679, 681,

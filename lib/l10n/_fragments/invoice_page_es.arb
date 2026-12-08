@@ -293,5 +293,17 @@
   "invoicingTodoKeepOriginals": "{count, plural, one{Conservar el original de {count} factura} other{Conservar los originales de {count} facturas}}",
   "invoicingTodoKeep": "Conservarlos",
   "invoiceOriginalsCouldNotKeep": "{count, plural, one{No se pudo conservar el original de {count} factura. Ábrala para ver por qué.} other{No se pudieron conservar los originales de {count} facturas. Abra una para ver por qué.}}",
-  "invoiceOriginalsKeeping": "{total, plural, one{Conservando el original: {done} de {total}} other{Conservando los originales: {done} de {total}}}"
+  "invoiceOriginalsKeeping": "{total, plural, one{Conservando el original: {done} de {total}} other{Conservando los originales: {done} de {total}}}",
+  "invoicePagePartSettled": "{settled} ya liquidados, {open} aún pendientes",
+  "@invoicePagePartSettled": {
+    "description": "#4737 under an invoice partly settled: settled and open arrive formatted in the invoice's currency",
+    "placeholders": {
+      "settled": {
+        "type": "String"
+      },
+      "open": {
+        "type": "String"
+      }
+    }
+  }
 }

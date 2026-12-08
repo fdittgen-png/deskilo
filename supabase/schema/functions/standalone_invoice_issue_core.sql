@@ -192,7 +192,11 @@ begin
       'tax_exemption_reason',
         case when v_site.id is not null and not v_site.is_default and v_site.tax_exemption_reason <> '' then v_site.tax_exemption_reason
              else coalesce(v_ws.tax_exemption_reason, '') end)
-      || public.workspace_einvoice_address(p_workspace_id),
+      || public.workspace_einvoice_address(p_workspace_id)
+      -- #4736: an invoice made from a sales order names the order's reference (BT-14)
+      || coalesce((select jsonb_build_object('order', o.reference) from public.customer_orders o
+                    where o.workspace_id = p_workspace_id and o.id = p_draft.origin_order_id and o.reference is not null),
+                  '{}'::jsonb),
     'buyer', (v_buyer || jsonb_build_object(
       'reference', left(btrim(coalesce(p_draft.buyer_reference, '')), 120),
       'order', left(btrim(coalesce(p_draft.purchase_order, '')), 120)))

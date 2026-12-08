@@ -20077,6 +20077,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get invoicePagePaidInFull => 'Paid in full';
 
   @override
+  String invoicePagePartSettled(String settled, String open) {
+    return '$settled already settled, $open still owed';
+  }
+
+  @override
   String get invoicePagePdf => 'Invoice PDF';
 
   @override

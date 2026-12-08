@@ -1225,8 +1225,8 @@ mixin _$InvoiceParty {
  String get taxExemptionReason;/// #886 — the contact the document is sent to (BT-43 / BT-42).
  String get email; String get phone;/// #922 — BT-10, the buyer reference: Chorus Pro's *code service
 /// exécutant*. Buyer only; frozen at issue.
- String get reference;/// #922 — BT-13, the purchase-order reference: the *numéro
-/// d'engagement*. Buyer only; frozen at issue.
+ String get reference;/// #922 — buyer: BT-13, the purchase order (*numéro d'engagement*).
+/// #4736 — seller: BT-14, the sales order invoiced. Frozen at issue.
  String get orderReference;/// #2358 — BT-34 (seller) / BT-49 (buyer), the electronic address a
 /// network delivers to: a Peppol participant id, the French
 /// directory address, an SdI recipient code or PEC mailbox.
@@ -1490,8 +1490,8 @@ class _InvoiceParty implements InvoiceParty {
 /// #922 — BT-10, the buyer reference: Chorus Pro's *code service
 /// exécutant*. Buyer only; frozen at issue.
 @override@JsonKey() final  String reference;
-/// #922 — BT-13, the purchase-order reference: the *numéro
-/// d'engagement*. Buyer only; frozen at issue.
+/// #922 — buyer: BT-13, the purchase order (*numéro d'engagement*).
+/// #4736 — seller: BT-14, the sales order invoiced. Frozen at issue.
 @override@JsonKey() final  String orderReference;
 /// #2358 — BT-34 (seller) / BT-49 (buyer), the electronic address a
 /// network delivers to: a Peppol participant id, the French
