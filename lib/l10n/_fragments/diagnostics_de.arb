@@ -8,5 +8,7 @@
   "settingLabelTraceTimingsRetentionDays": "Formularzeiten aufbewahren",
   "settingHintTraceTimingsRetentionDays": "Wie viele Tage diese Installation Formularzeiten aufbewahrt. Ältere werden gelöscht, wenn neue eintreffen.",
   "settingLabelTraceTimingsBatchMax": "Formularzeiten pro Sendung",
-  "settingHintTraceTimingsBatchMax": "Wie viele Zeiten eine Sendung höchstens enthalten darf. Eine größere Sendung wird verworfen; die App sendet in kleineren Paketen."
+  "settingHintTraceTimingsBatchMax": "Wie viele Zeiten eine Sendung höchstens enthalten darf. Eine größere Sendung wird verworfen; die App sendet in kleineren Paketen.",
+  "settingUnitSpans": "Zeitspannen",
+  "settingUnitMs": "Millisekunden"
 }

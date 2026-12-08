@@ -60663,6 +60663,12 @@ abstract class AppLocalizations {
   /// **'months'**
   String get settingUnitMonths;
 
+  /// #4731 Platform setting unit: milliseconds, written out (trace.timing_min_ms).
+  ///
+  /// In en, this message translates to:
+  /// **'milliseconds'**
+  String get settingUnitMs;
+
   /// #2579 report limits
   ///
   /// In en, this message translates to:
@@ -60710,6 +60716,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'seconds'**
   String get settingUnitSeconds;
+
+  /// #4731 Platform setting unit: the timed spans of a form, counted in one sending (trace.timings_batch_max).
+  ///
+  /// In en, this message translates to:
+  /// **'spans'**
+  String get settingUnitSpans;
 
   /// #4364 setting unit
   ///

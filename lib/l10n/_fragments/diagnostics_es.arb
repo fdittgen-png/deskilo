@@ -8,5 +8,7 @@
   "settingLabelTraceTimingsRetentionDays": "Conservar los tiempos de formularios",
   "settingHintTraceTimingsRetentionDays": "Cuántos días conserva esta instalación los tiempos de formularios. Los más antiguos se eliminan cuando llegan otros nuevos.",
   "settingLabelTraceTimingsBatchMax": "Tiempos de formularios por envío",
-  "settingHintTraceTimingsBatchMax": "El máximo de tiempos que puede llevar un envío. Un envío mayor se descarta; la app envía en lotes más pequeños."
+  "settingHintTraceTimingsBatchMax": "El máximo de tiempos que puede llevar un envío. Un envío mayor se descarta; la app envía en lotes más pequeños.",
+  "settingUnitSpans": "intervalos",
+  "settingUnitMs": "milisegundos"
 }
