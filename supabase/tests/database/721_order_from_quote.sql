@@ -7,13 +7,17 @@
 -- stranger, an assistant and an anonymous caller make none; with the orders switched off the command refuses and the
 -- quote converts as before. Making an order writes no invoice, ledger entry or invoice number. Rolled back.
 begin;
-select plan(27);
+select plan(29);
 
 create function pg_temp.u(n int) returns uuid language sql as $$
   select ('00000000-0000-4000-8000-00004624' || lpad(n::text, 4, '0'))::uuid;
 $$;
 create function pg_temp.today() returns date language sql stable security definer as $$
   select public.workspace_today(pg_temp.u(101))
+$$;
+-- the day of business ws: workspace_today is not the caller's to execute (0766), so the fixture reads it as its owner
+create function pg_temp.today_of(ws int) returns date language sql stable security definer as $$
+  select public.workspace_today(pg_temp.u(ws))
 $$;
 insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
 select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated',
@@ -81,8 +85,8 @@ begin
   perform pg_temp.as_user(n, format($s$select public.send_customer_quote_v1(%L, %L, 1, 1)::text$s$, pg_temp.u(ws), v_q));
   if p_accept then
     perform pg_temp.as_user(n, format(
-      $s$select public.record_customer_quote_decision_v1(%L, %L, 1, 'accepted', public.workspace_today(%L), 'email', 'mail')::text$s$,
-      pg_temp.u(ws), v_q, pg_temp.u(ws)));
+      $s$select public.record_customer_quote_decision_v1(%L, %L, 1, 'accepted', pg_temp.today_of(%s), 'email', 'mail')::text$s$,
+      pg_temp.u(ws), v_q, ws));
   end if;
   return v_q;
 end $f$;
@@ -99,7 +103,10 @@ do $setup$ begin
   perform set_config('q.d', pg_temp.quote(4, 102, true), false);   -- accepted, in the business without orders
   perform set_config('t.books', pg_temp.books(), false);
 end $setup$;
-select ok(current_setting('q.a') ~ '^[0-9a-f-]{36}$', 'an accepted quote of the business');
+select ok(current_setting('q.a') ~ '^[0-9a-f-]{36}$', 'a quote of the business');
+select is((select string_agg(status, ',' order by id::text) from public.customer_quotes
+            where id in (current_setting('q.a')::uuid, current_setting('q.c')::uuid, current_setting('q.d')::uuid)),
+          'accepted,accepted,accepted', 'the three answered quotes of the fixture are accepted');
 
 -- ── who makes none ──
 select is(pg_temp.make(1, current_setting('q.b')), 'ERR DKQ03', 'a quote with no answer makes no order');
@@ -116,6 +123,8 @@ select is((select count(*)::int from public.customer_orders where workspace_id =
 
 -- ── the issuer makes it ──
 select set_config('o.a', pg_temp.make(1, current_setting('q.a')), false);
+-- the answer itself, so a refusal shows its code before it is read as json
+select unlike(current_setting('o.a'), 'ERR%', 'the issuer''s request is answered, not refused');
 select is(current_setting('o.a')::jsonb ->> 'replayed', 'false', 'the issuer makes the order of the accepted quote');
 select is((select status || '|' || (origin_quote_id = current_setting('q.a')::uuid)::text from public.customer_orders
             where id = (current_setting('o.a')::jsonb ->> 'order_id')::uuid), 'draft|true',
@@ -176,8 +185,8 @@ select ok(pg_temp.as_user(1, format($s$select public.prepare_quote_conversion_v1
 -- ── the orders switched off: the quote converts as before ──
 select is(pg_temp.as_user(4, format($s$select public.create_order_from_quote_v1(%L, %L)::text$s$,
   pg_temp.u(102), current_setting('q.d'))), 'ERR DKQ10', 'with the orders off no order is made');
-select ok(pg_temp.as_user(4, format($s$select public.prepare_quote_conversion_v1(%L, %L, public.workspace_today(%L), public.workspace_today(%L) + 7)::text$s$,
-  pg_temp.u(102), current_setting('q.d'), pg_temp.u(102), pg_temp.u(102))) not like 'ERR %',
+select ok(pg_temp.as_user(4, format($s$select public.prepare_quote_conversion_v1(%L, %L, pg_temp.today_of(102), pg_temp.today_of(102) + 7)::text$s$,
+  pg_temp.u(102), current_setting('q.d'))) not like 'ERR %',
   'and the accepted quote is prepared for its invoice as today');
 
 select * from finish();
