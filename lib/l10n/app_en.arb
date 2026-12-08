@@ -35877,6 +35877,10 @@
   "@ordersTitle": {
     "description": "sales orders: the orders list, editor and page (#4623)"
   },
+  "ordersToDeliver": "To deliver",
+  "@ordersToDeliver": {
+    "description": "sales orders: the list filter of the orders with goods left to deliver (#4623 SO4)"
+  },
   "organisationAdd": "Add one of my businesses",
   "@organisationAdd": {
     "description": "#4006 — the organisation page: organisationAdd."

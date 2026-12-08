@@ -48,13 +48,16 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
 
   /// #4623 SO2 -- the accepted quote an order is made from, as the space's quotes read it (null: unknown or not
   /// accepted).
-  DemoQuoteForOrder? Function(String workspaceId, String quoteId) quoteOf = _noQuote;
-  static DemoQuoteForOrder? _noQuote(String workspaceId, String quoteId) => null;
+  DemoQuoteForOrder? Function(String workspaceId, String quoteId) quoteOf = (_, _) => null;
 
   /// #4623 SO3 -- told when the order of [quoteId] is invoiced: the quote is converted with the same invoice.
   void Function(String workspaceId, String quoteId, ({String id, String? number}) invoice) quoteInvoiced =
       (_, _, _) {};
   int _invoice = 950;
+  final Set<String> _delivered = {};
+
+  /// Marks the goods of [orderId] as all delivered.
+  void markDelivered(String orderId) => _delivered.add(orderId);
 
   /// The order made from [quoteId], as the quote names it: its id, its number and its state.
   DemoOrderOfQuote? orderOfQuote(String workspaceId, String quoteId) {
@@ -174,6 +177,9 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     'origin_quote_id': o.quoteId,
     'origin_quote_reference': o.quoteReference,
     'cancel_reason': o.cancelReason,
+    // #4623 SO4 -- goods left: a standing order with a goods line not marked delivered (Demo: from invoices only)
+    'goods_to_deliver': o.status != OrderStatus.cancelled && !_delivered.contains(o.id) &&
+        o.revisions.any((r) => r.confirmed && !r.superseded && r.lines.any((l) => l.supply == 'goods')),
     'invoicing': switch (o.invoice) {
       final i? => {'invoice_id': i.id, 'number': i.number},
       null => null,

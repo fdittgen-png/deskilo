@@ -25,8 +25,10 @@ import '../../../../core/ui/kit/page_more_menu.dart';
 import '../../../../core/ui/kit/page_title.dart';
 import '../../application/customer_order_commands.dart';
 import '../../domain/customer_order.dart';
+import '../../domain/goods_delivery.dart';
 import '../../providers/billing_customer_providers.dart';
 import '../../providers/customer_order_providers.dart';
+import '../goods_delivery_section.dart';
 import '../orders/order_invoice_sheet.dart';
 import '../orders/order_page_parts.dart';
 import '../orders/order_text.dart';
@@ -221,6 +223,10 @@ class _Content extends ConsumerWidget {
   /// What the last action answered when it was not done.
   final String? said;
 
+  /// #4623 SO4 -- the revision the goods are delivered from: the one in force, once the order stands.
+  OrderRevision? get _delivered =>
+      order.status == OrderStatus.confirmed || order.status == OrderStatus.invoiced ? order.current : null;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final names = quoteCustomerNames(
@@ -241,6 +247,19 @@ class _Content extends ConsumerWidget {
           ),
         OrderSummaryCard(order: order, customer: names[order.subjectId]),
         if (shown != null) ...[const SizedBox(height: AppSpacing.md), OrderLinesCard(shown: shown)],
+        // #4623 SO4 -- the order's goods leave on deliveries of their own
+        if (_delivered case final inForce? when MoneyViewData.gates(ref).goodsDeliveryOn) ...[
+          const SizedBox(height: AppSpacing.md),
+          GoodsDeliverySection(
+            workspaceId: workspaceId,
+            source: GoodsDeliverySource.order,
+            sourceId: order.id,
+            lines: goodsLinesOfQuote(inForce.lines),
+            canDeliver: MoneyViewData.purchasePermissionNames(ref).contains('issueInvoices'),
+            sourceNumber: order.reference ?? '',
+            customer: (name: names[order.subjectId] ?? '', address: ''),
+          ),
+        ],
         if (order.revisions.length > 1) ...[const SizedBox(height: AppSpacing.md), OrderRevisionsCard(order: order)],
       ],
     );

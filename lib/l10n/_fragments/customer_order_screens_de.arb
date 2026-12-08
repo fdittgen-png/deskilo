@@ -69,5 +69,9 @@
   "orderInvoiceNeedsReview": "Die Rechnung weicht jetzt von dem ab, was der Auftrag festgeschrieben hat. Prüfen Sie sie erneut und bestätigen Sie, dass Sie sie geprüft haben.",
   "@orderInvoiceNeedsReview": {
     "description": "sales orders: a confirmed order invoiced (#4623 SO3)"
+  },
+  "ordersToDeliver": "Zu liefern",
+  "@ordersToDeliver": {
+    "description": "sales orders: the list filter of the orders with goods left to deliver (#4623 SO4)"
   }
 }

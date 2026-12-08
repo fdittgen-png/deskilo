@@ -15734,6 +15734,10 @@
   "ordersIntro": "Ce que vos clients facturés ont commandé, entre l'offre et la facture. Une commande confirmée ne change jamais ; une modification est une autre révision. Une commande n'est pas une facture : rien n'est dû avant que vous la facturiez.",
   "ordersNew": "Nouvelle commande",
   "ordersTitle": "Commandes clients",
+  "ordersToDeliver": "À livrer",
+  "@ordersToDeliver": {
+    "description": "sales orders: the list filter of the orders with goods left to deliver (#4623 SO4)"
+  },
   "organisationAdd": "Ajouter une de mes entreprises",
   "organisationAddNone": "Aucune de vos entreprises ne peut rejoindre : chacune est déjà dans une organisation.",
   "organisationConfirmEnd": "{organisation} prend fin : {head} redevient une entreprise indépendante.",

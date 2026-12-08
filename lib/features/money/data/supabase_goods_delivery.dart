@@ -21,7 +21,8 @@ class SupabaseGoodsDelivery implements GoodsDeliveryPort {
     String sourceId,
   ) async {
     // an invoice made from a quote counts what was delivered from the quote before it existed
-    final sources = <String>[sourceId];
+    // #4623 SO4 -- the chain counts together: an invoice its order's deliveries, an order its quote's and its invoice's
+    final sources = <String>[sourceId, ...await _chain(workspaceId, source, sourceId)];
     if (source == GoodsDeliverySource.invoice) {
       final conversions = await fetchAllPages(
         table: 'customer_quote_conversions',
@@ -77,6 +78,49 @@ class SupabaseGoodsDelivery implements GoodsDeliveryPort {
             lines: byDelivery[r.string('id')] ?? const {},
           ),
     ];
+  }
+
+  /// The other documents of [sourceId]'s chain whose deliveries count for it (1125's goods_delivered): an invoice's
+  /// order; an order's quote and invoice.
+  Future<List<String>> _chain(String workspaceId, GoodsDeliverySource source, String sourceId) async {
+    switch (source) {
+      case GoodsDeliverySource.quote:
+        return const [];
+      case GoodsDeliverySource.invoice:
+        final orders = await fetchAllPages(
+          table: 'customer_order_invoicings',
+          build: () => _client
+              .from('customer_order_invoicings')
+              .select('order_id')
+              .eq('workspace_id', workspaceId)
+              .eq('invoice_id', sourceId)
+              .order('order_id', ascending: true),
+        );
+        return [for (final o in orders) JsonReader.of(o, context: 'order_invoicing').string('order_id')];
+      case GoodsDeliverySource.order:
+        final orders = await fetchAllPages(
+          table: 'customer_orders',
+          build: () => _client
+              .from('customer_orders')
+              .select('origin_quote_id')
+              .eq('workspace_id', workspaceId)
+              .eq('id', sourceId)
+              .order('id', ascending: true),
+        );
+        final invoices = await fetchAllPages(
+          table: 'customer_order_invoicings',
+          build: () => _client
+              .from('customer_order_invoicings')
+              .select('invoice_id')
+              .eq('workspace_id', workspaceId)
+              .eq('order_id', sourceId)
+              .order('invoice_id', ascending: true),
+        );
+        return [
+          for (final o in orders) ?JsonReader.of(o, context: 'order').stringOrNull('origin_quote_id'),
+          for (final i in invoices) JsonReader.of(i, context: 'order_invoicing').string('invoice_id'),
+        ];
+    }
   }
 
   @override

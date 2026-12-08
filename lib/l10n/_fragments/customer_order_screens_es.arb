@@ -69,5 +69,9 @@
   "orderInvoiceNeedsReview": "La factura difiere ahora de lo que el pedido fijó. Revísela de nuevo y confirme que la ha revisado.",
   "@orderInvoiceNeedsReview": {
     "description": "sales orders: a confirmed order invoiced (#4623 SO3)"
+  },
+  "ordersToDeliver": "Por entregar",
+  "@ordersToDeliver": {
+    "description": "sales orders: the list filter of the orders with goods left to deliver (#4623 SO4)"
   }
 }

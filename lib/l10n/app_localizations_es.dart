@@ -27437,6 +27437,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get ordersTitle => 'Pedidos de clientes';
 
   @override
+  String get ordersToDeliver => 'Por entregar';
+
+  @override
   String get organisationAdd => 'Añadir uno de mis negocios';
 
   @override
