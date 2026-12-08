@@ -401,7 +401,7 @@ String settingGroupLabel(AppLocalizations l10n, String group) => switch (Setting
 /// The name of each unit a setting is counted in; an unknown unit is shown as the server wrote it.
 final Map<String, String Function(AppLocalizations)> _unitLabels = {
   'seconds': (l) => l.settingUnitSeconds,
-  'milliseconds': (l) => l.settingUnitMilliseconds,
+  'milliseconds': (l) => l.settingUnitMilliseconds, 'ms': (l) => l.settingUnitMs, // #4731 trace.timing_min_ms
   'minutes': (l) => l.settingUnitMinutes,
   'hours': (l) => l.settingUnitHours,
   'days': (l) => l.settingUnitDays,
@@ -420,7 +420,7 @@ final Map<String, String Function(AppLocalizations)> _unitLabels = {
   'pages': (l) => l.settingUnitPages,
   'cards': (l) => l.settingUnitCards,
   'tags': (l) => l.settingUnitTags,
-  'cells': (l) => l.settingUnitCells,
+  'cells': (l) => l.settingUnitCells, 'spans': (l) => l.settingUnitSpans, // #4731 trace.timings_batch_max
   'bytes': (l) => l.settingUnitBytes,
   'url': (l) => l.settingUnitUrl,
   'url template': (l) => l.settingUnitUrlTemplate,

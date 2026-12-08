@@ -38,5 +38,13 @@
   "settingHintTraceTimingsBatchMax": "The most timings one sending may carry. A larger sending is dropped; the app sends in smaller batches.",
   "@settingHintTraceTimingsBatchMax": {
     "description": "#4731 Platform setting trace.timings_batch_max: what it decides, under its name"
+  },
+  "settingUnitSpans": "spans",
+  "@settingUnitSpans": {
+    "description": "#4731 Platform setting unit: the timed spans of a form, counted in one sending (trace.timings_batch_max)."
+  },
+  "settingUnitMs": "milliseconds",
+  "@settingUnitMs": {
+    "description": "#4731 Platform setting unit: milliseconds, written out (trace.timing_min_ms)."
   }
 }
