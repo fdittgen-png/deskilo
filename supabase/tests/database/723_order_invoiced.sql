@@ -8,7 +8,7 @@
 -- invoice takes them. A coworker, a stranger, an assistant and an anonymous caller invoice nothing. A business with
 -- confirmed orders can be deleted and they go with it. Rolled back.
 begin;
-select plan(39);
+select plan(40);
 
 create function pg_temp.u(n int) returns uuid language sql as $$
   select ('00000000-0000-4000-8000-00004625' || lpad(n::text, 4, '0'))::uuid;
@@ -221,10 +221,14 @@ do $other$
 declare v_customer text;
 begin
   v_customer := pg_temp.as_user(4, format(
-    $s$select public.billing_customer_create_v1(%L, '{"company": "Atelier Nord", "street": "2 rue du Port", "postal_code": "34120", "city": "Pezenas", "country_code": "FR"}'::jsonb, 'business')::text$s$,
+    $s$select public.billing_customer_create_v1(%L, '{"company": "Atelier Nord", "street": "2 rue du Port", "postal_code": "34120", "city": "Pezenas", "country_code": "FR", "vat_id": "FR12345678901"}'::jsonb, 'business')::text$s$,
     pg_temp.u(102)));
-  perform set_config('o.x', pg_temp.order_of(4, 102, v_customer, true), false);
+  perform set_config('o.x', pg_temp.order_of(4, 102, v_customer, false), false);
 end $other$;
+-- the confirmation's own answer, so a refusal shows its code
+select set_config('c.x', pg_temp.as_user(4, format('select public.confirm_customer_order_v1(%L, %L, 1, 1)::text',
+  pg_temp.u(102), current_setting('o.x'))), false);
+select ok(current_setting('c.x') not like 'ERR%', 'the other business confirms its order: ' || current_setting('c.x'));
 select is((select status from public.customer_orders where id = current_setting('o.x')::uuid), 'confirmed',
   'another business holds a confirmed order');
 select lives_ok(format($s$delete from public.workspaces where id = %L$s$, pg_temp.u(102)),
