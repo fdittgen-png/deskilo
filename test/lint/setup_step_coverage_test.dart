@@ -40,7 +40,7 @@ const _switches = <WorkspaceFeature>{
   // #4166 — customer quotes: their screens (cut 2) are where a quote is made
   // and decided, in the money area; the switch sets nothing up.
   WorkspaceFeature.customerQuotes,
-  // #4623 — sales orders: their screens (SO1b) are where an order is taken,
+  // #4623 — sales orders: their screens are where an order is taken,
   // confirmed and amended, in the money area; the switch sets nothing up.
   WorkspaceFeature.salesOrders,
   // #4178 — service fulfilment: its screens are where an engagement is opened

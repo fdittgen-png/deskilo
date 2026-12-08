@@ -1,0 +1,204 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #4623 (SO1b) -- the sales orders of the business (`/money/orders`): what a
+// billing customer ordered, and where each order stands. A records table like
+// the quotes beside it: number, customer, state, the day it is wanted and the
+// amount as columns (cards on a phone), a filter, the states as chips and the
+// total per currency. A list that could not be read says so: it is never shown
+// as "no orders". The right to issue invoices opens the New order door.
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../../core/help/help_anchors.dart';
+import '../../../../core/help/help_dot.dart';
+import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/navigation/routes.dart';
+import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/adaptive/page_measures.dart';
+import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/empty_state.dart';
+import '../../../../core/ui/kit/page_back_button.dart';
+import '../../../../core/ui/kit/page_bar.dart';
+import '../../../../core/ui/kit/page_title.dart';
+import '../../../../core/ui/kit/records_table.dart';
+import '../../domain/customer_order.dart';
+import '../../domain/customer_quote.dart' show QuoteTotals;
+import '../../providers/billing_customer_providers.dart';
+import '../../providers/customer_order_providers.dart';
+import '../orders/order_text.dart';
+import '../quotes/quote_text.dart';
+import 'money_view_data.dart';
+
+class CustomerOrdersScreen extends ConsumerWidget {
+  const CustomerOrdersScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final workspace = MoneyViewData.gates(ref).workspace;
+    final canIssue = MoneyViewData.purchasePermissionNames(ref).contains('issueInvoices');
+    return Scaffold(
+      appBar: AppBar(
+        leading: PageBackButton.fallback(context),
+        title: PageTitle(l10n.ordersTitle),
+        actions: [
+          if (canIssue && workspace != null)
+            pageBarAction(
+              key: const ValueKey('order-new'),
+              label: l10n.ordersNew,
+              onPressed: () => context.go(Routes.moneyOrderNew),
+            ),
+          HelpDot(l10n.ordersTitle, anchor: HelpAnchor.moneyOrders),
+        ],
+      ),
+      body: workspace == null ? const SizedBox.shrink() : _Body(workspaceId: workspace.id),
+    );
+  }
+}
+
+class _Body extends ConsumerWidget {
+  const _Body({required this.workspaceId});
+
+  final String workspaceId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final orders = ref.watch(customerOrdersProvider(workspaceId));
+    final names = quoteCustomerNames(
+      ref.watch(billingCustomersProvider(workspaceId)).value ?? const [], // empty-ok: the names only label the rows
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: const EdgeInsets.all(AppSpacing.md),
+          child: Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: kReadingColumnWidth),
+              child: Text(l10n.ordersIntro, style: Theme.of(context).textTheme.bodyMedium),
+            ),
+          ),
+        ),
+        Expanded(
+          child: switch (orders) {
+            // A typed refusal keeps its own words, which the table's plain failure does not carry.
+            AsyncError(:final error) => Padding(
+              padding: const EdgeInsets.all(AppSpacing.md),
+              child: ReadFailureBanner(
+                error: error,
+                refusal: error is OrderRefusal ? orderRefusalText(l10n, error) : null,
+                retryKey: const ValueKey('orders-retry'),
+                onRetry: () => ref.invalidate(customerOrdersProvider(workspaceId)),
+              ),
+            ),
+            _ => _OrdersTable(
+              orders: orders.value ?? const <CustomerOrder>[], // empty-ok: the table shows loading while it is not read
+              state: orders.hasValue ? RecordsState.ready : RecordsState.loading,
+              names: names,
+            ),
+          },
+        ),
+      ],
+    );
+  }
+}
+
+class _OrdersTable extends StatelessWidget {
+  const _OrdersTable({required this.orders, required this.state, required this.names});
+
+  final List<CustomerOrder> orders;
+  final RecordsState state;
+
+  /// The customers' names by subject.
+  final Map<String, String> names;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    String customer(CustomerOrder o) => names[o.subjectId] ?? '';
+    String wanted(CustomerOrder o) => switch (o.shown?.requestedOn) {
+      final day? => quoteDate(context, day),
+      null => '',
+    };
+    String amount(CustomerOrder o) => switch (o.shown?.totals) {
+      final totals? => quoteAmount(context, totals),
+      null => '',
+    };
+    return RecordsTable<CustomerOrder>(
+      tableId: 'customer-orders',
+      rows: orders,
+      state: state,
+      keyOf: (o) => o.id,
+      searchText: (o) => '${o.reference ?? ''} ${customer(o)}',
+      onOpen: (o) => context.go(Routes.moneyOrder(o.id)),
+      empty: EmptyState(key: const ValueKey('orders-empty'), icon: Icons.shopping_bag_outlined, title: l10n.ordersEmpty),
+      chips: [
+        RecordChip(id: 'draft', label: l10n.invoicingStatusDraft, keeps: (o) => o.status == OrderStatus.draft),
+        RecordChip(id: 'confirmed', label: l10n.orderStatusConfirmed, keeps: (o) => o.status == OrderStatus.confirmed),
+      ],
+      amountOf: (o) => switch (o.shown?.totals) {
+        final totals? => (currency: totals.currency, minor: totals.totalCents),
+        null => null,
+      },
+      amountColumn: 'total',
+      formatAmount: (currency, minor) => quoteAmount(context, QuoteTotals(totalCents: minor, currency: currency)),
+      columns: [
+        RecordColumn(
+          id: 'number',
+          label: l10n.invoiceRegisterNumber,
+          flex: 2,
+          hideable: false,
+          sortKey: (o) => o.reference ?? '',
+          cell: (_, o) => Text(o.reference ?? ''),
+        ),
+        RecordColumn(
+          id: 'customer',
+          label: l10n.invoicingColCustomer,
+          flex: 4,
+          sortKey: (o) => customer(o).toLowerCase(),
+          cell: (_, o) => Text(customer(o), overflow: TextOverflow.ellipsis),
+        ),
+        RecordColumn(
+          id: 'state',
+          label: l10n.invoicingColStatus,
+          flex: 3,
+          sortKey: (o) => o.status.index,
+          cell: (_, o) => Align(alignment: AlignmentDirectional.centerStart, child: orderStatusChip(l10n, o)),
+        ),
+        RecordColumn(
+          id: 'wanted-by',
+          label: l10n.orderFieldRequestedOn,
+          staysBeside: false,
+          flex: 3,
+          sortKey: (o) => o.shown?.requestedOn ?? DateTime(0),
+          cell: (_, o) => Text(wanted(o)),
+        ),
+        RecordColumn(
+          id: 'total',
+          label: l10n.invoiceRegisterTotal,
+          numeric: true,
+          flex: 3,
+          sortKey: (o) => o.shown?.totals?.totalCents ?? 0,
+          cell: (_, o) => Text(amount(o)),
+        ),
+      ],
+      cardBuilder: (context, o) {
+        // A draft has no number yet: its customer names the card.
+        final head = [?o.reference, if (customer(o).isNotEmpty) customer(o)];
+        return ListTile(
+          key: ValueKey('order-row-${o.id}'),
+          title: Text(head.isEmpty ? l10n.orderDocName : head.join(' · ')),
+          subtitle: wanted(o).isEmpty ? null : Text(l10n.orderWantedBy(wanted(o))),
+          trailing: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [if (amount(o).isNotEmpty) Text(amount(o)), orderStatusChip(l10n, o)],
+          ),
+        );
+      },
+    );
+  }
+}

@@ -10,6 +10,7 @@ import '../../../features/money/domain/customer_quote.dart';
 import '../../../features/money/domain/quote_validity.dart';
 import '../../../features/money/domain/standalone_invoice.dart';
 import '../demo_table.dart';
+import 'fake_customer_orders.dart' show demoFrozenLine, demoFrozenTotal;
 
 class FakeCustomerQuoteRepository implements CustomerQuoteRepository {
   FakeCustomerQuoteRepository({
@@ -120,56 +121,13 @@ class FakeCustomerQuoteRepository implements CustomerQuoteRepository {
 
   String _newReference() => 'QUO-${(_reference++).toString().padLeft(4, '0')}';
 
-  /// Freezes the revision as the issuer does: each line's amounts worked out
-  /// at the Demo seller's one rate (half up, per line), the total the sum of
-  /// the lines.
+  /// Freezes the revision as the issuer does: each line at the Demo seller's
+  /// one rate (demoFrozenLine), the total the sum of the lines.
   void _freeze(_Rev rev) {
     rev
       ..sent = true
-      ..frozen = [for (final l in rev.lines) _frozenLine(l)];
-    rev.totalCents = rev.frozen.fold<int>(
-      0,
-      (sum, l) => sum + (l['amount_cents']! as int),
-    );
-  }
-
-  /// A line as `standalone_invoice_line_v1` freezes it: the invoice line
-  /// snapshot (`label`, the exact facts in `commercial`), never the input.
-  Map<String, Object?> _frozenLine(StandaloneLine l) {
-    final net = ((double.tryParse(l.quantity) ?? 0) *
-            (double.tryParse(l.unitPrice) ?? 0) * 100).round();
-    final tax = (net * vatPercent / 100).round();
-    return {
-      'kind': 'service',
-      'label': l.description,
-      'supply': l.supply,
-      'quantity': 1,
-      'vat_percent': vatPercent,
-      'amount_cents': net + tax,
-      'vat_category': 'S',
-      'commercial': {
-        'version': 1,
-        'line_id': l.lineId,
-        if (l.serviceId != null) 'service_id': l.serviceId,
-        'quantity': l.quantity,
-        'unit': {'code': l.unitCode, 'label': l.unitLabel, 'un_ece_code': l.unEceCode},
-        'supply': l.supply,
-        'unit_price': {
-          'amount': l.unitPrice,
-          'currency': currency,
-          'basis': l.grossPrice ? 'gross' : 'net',
-          'base_quantity': l.baseQuantity,
-        },
-        'tax_facts': {'category': 'S', 'vat_percent': vatPercent},
-        'amounts': {
-          'currency': currency,
-          'net_minor': '$net',
-          'tax_minor': '$tax',
-          'gross_minor': '${net + tax}',
-          'rule': 'half_up_per_line',
-        },
-      },
-    };
+      ..frozen = [for (final l in rev.lines) demoFrozenLine(l, vatPercent: vatPercent, currency: currency)];
+    rev.totalCents = demoFrozenTotal(rev.frozen);
   }
 
   static String _day(DateTime d) => d.toIso8601String().substring(0, 10);

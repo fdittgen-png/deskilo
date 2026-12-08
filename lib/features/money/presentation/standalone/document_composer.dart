@@ -14,6 +14,7 @@ import '../../../../core/ui/form_kit.dart';
 import '../../domain/invoice_goods.dart';
 import '../../domain/invoice_services.dart';
 import '../../domain/line_unit.dart';
+import '../../domain/payment_term_profile.dart';
 import '../../domain/standalone_invoice.dart';
 import '../../domain/vat_rates_in_force.dart';
 import '../../providers/line_unit_offer.dart';
@@ -87,7 +88,7 @@ class DocumentComposerWords {
     required this.endLabel,
     required this.endKey,
     required this.referenceLabel,
-    required this.orderLabel,
+    this.orderLabel,
     this.notesLabel,
     this.noCustomers,
   });
@@ -100,7 +101,9 @@ class DocumentComposerWords {
   final String endLabel;
   final String endKey;
   final String referenceLabel;
-  final String orderLabel;
+
+  /// The buyer's order field's label, or null where the document is the order itself (#4623).
+  final String? orderLabel;
 
   /// The notes field's label, or null where the document has no notes.
   final String? notesLabel;
@@ -124,6 +127,7 @@ class DocumentComposer extends ConsumerWidget {
     required this.onChanged,
     this.pieces = false,
     this.onReferenceChanged,
+    this.offersTerms = true,
   });
 
   final String workspaceId;
@@ -133,9 +137,9 @@ class DocumentComposer extends ConsumerWidget {
   /// The people to choose from: id and name.
   final List<({String id, String name})> customers;
 
-  /// The dates the fields show: what was set, else what the screen proposes.
+  /// The dates the fields show: what was set, else what the screen proposes; an end left empty is none (#4623, the day an order is wanted by).
   final DateTime startShown;
-  final DateTime endShown;
+  final DateTime? endShown;
   final bool locked;
 
   /// Called after any edit: the screen rebuilds (and, for an invoice, drops its checked preview).
@@ -146,6 +150,9 @@ class DocumentComposer extends ConsumerWidget {
 
   /// Called when the reference or order is typed, for a screen that must know (an invoice's preview goes stale).
   final VoidCallback? onReferenceChanged;
+
+  /// Whether the document names payment terms (#4712); an order does not before it is invoiced (#4623).
+  final bool offersTerms;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -167,7 +174,7 @@ class DocumentComposer extends ConsumerWidget {
     final units = ref.watch(lineUnitOfferProvider((workspaceId: workspaceId, itemId: null, supplierId: null, use: LineUnitUse.sell, builtIn: const <LineUnit>[]))).units;
     final typed = onReferenceChanged ?? () {};
     // #4712 -- the payment-term profiles the document may name
-    final terms = documentTermsOffer(ref, workspaceId);
+    final terms = offersTerms ? documentTermsOffer(ref, workspaceId) : const <PaymentTermProfile>[];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -234,14 +241,16 @@ class DocumentComposer extends ConsumerWidget {
           onChanged: (_) => typed(),
         ),
         const FormGap(),
-        AppTextField(
-          key: ValueKey('$p-order'),
-          controller: draft.order,
-          label: words.orderLabel,
-          enabled: !locked,
-          onChanged: (_) => typed(),
-        ),
-        const FormGap(),
+        if (words.orderLabel case final orderLabel?) ...[
+          AppTextField(
+            key: ValueKey('$p-order'),
+            controller: draft.order,
+            label: orderLabel,
+            enabled: !locked,
+            onChanged: (_) => typed(),
+          ),
+          const FormGap(),
+        ],
         if (words.notesLabel != null) ...[
           AppTextField(key: ValueKey('$p-notes'), controller: draft.notes, label: words.notesLabel!, enabled: !locked),
           const FormGap(),

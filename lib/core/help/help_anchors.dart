@@ -50,6 +50,7 @@ abstract final class HelpAnchor {
 
   /// #4166 — the customer quotes: an offer to a billing customer, sent and amended as revisions.
   static const moneyQuotes = 'user.money.quotes';
+  static const moneyOrders = 'user.money.orders'; // #4623 — the sales orders: taken, confirmed, amended, never an invoice
 
   /// #4510 — a line of a quote or an invoice picked from the service catalogue.
   static const moneyLineService = 'user.money.lines.service';

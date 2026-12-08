@@ -1,0 +1,284 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #4623 (SO1b) -- the order screens as an issuer uses them: the list reads as
+// the seller's own with its states and the amounts a confirmed revision froze, a
+// list that could not be read is not an empty one, a draft is confirmed and
+// takes its number, a confirmed order offers Amend and Cancel (with a reason)
+// and each is the server's decision, and the editor saves a draft at its version
+// and says a stale save.
+import 'package:deskilo/core/demo/data/fake_billing_customers.dart';
+import 'package:deskilo/core/demo/data/fake_customer_orders.dart';
+import 'package:deskilo/core/time/calendar_days.dart';
+import 'package:deskilo/core/time/clock.dart';
+import 'package:deskilo/core/ui/kit/bottom_action_bar.dart';
+import 'package:deskilo/core/ui/kit/status_chip.dart';
+import 'package:deskilo/features/money/domain/billing_customer.dart';
+import 'package:deskilo/features/money/domain/customer_order.dart';
+import 'package:deskilo/features/money/presentation/screens/customer_order_editor_screen.dart';
+import 'package:deskilo/features/money/presentation/screens/customer_order_screen.dart';
+import 'package:deskilo/features/money/presentation/screens/customer_orders_screen.dart';
+import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
+import 'package:deskilo/features/money/providers/customer_order_providers.dart';
+import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
+import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
+import 'package:deskilo/l10n/app_localizations_en.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../helpers/mock_providers.dart';
+import '../../helpers/pump_app.dart';
+
+final _en = AppLocalizationsEn();
+final _now = DateTime(2026, 11, 21);
+
+const _aprons = StandaloneLine(
+  description: 'Linen apron',
+  quantity: '12',
+  unitCode: 'piece',
+  unitLabel: 'pc',
+  unEceCode: 'C62',
+  unitPrice: '24',
+);
+
+const _lumi = BillingParty(
+  subjectId: 'c-1',
+  revision: 1,
+  capacity: 'business',
+  draft: BillingPartyDraft(company: 'Atelier Lumi', city: 'Pezenas', countryCode: 'FR'),
+);
+
+class _Setup {
+  _Setup(this.orders, this.workspaceId);
+
+  final FakeCustomerOrderRepository orders;
+  final String workspaceId;
+}
+
+/// Opens [screen] over a fake with one confirmed order (order-1, ORD-2026-0001
+/// for Atelier Lumi, 12 aprons at 24.00 net: EUR 345.60 with 20 % VAT) and one
+/// draft (order-2).
+Future<_Setup> _open(
+  WidgetTester tester,
+  Widget screen, {
+  Set<WorkspacePermission>? permissions,
+  bool withOrders = true,
+  Size size = const Size(900, 1600),
+}) async {
+  tester.view.physicalSize = size;
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+  var clockNow = _now;
+  final orders = FakeCustomerOrderRepository(clock: () => clockNow);
+  final customers = FakeBillingCustomerRepository();
+  final router = GoRouter(
+    routes: [
+      GoRoute(path: '/', builder: (_, _) => screen),
+      GoRoute(path: '/money/orders', builder: (_, _) => const Text('list-page')),
+      GoRoute(path: '/money/orders/:id', builder: (_, s) => Text('detail-${s.pathParameters['id']}')),
+      GoRoute(path: '/money/orders/:id/edit', builder: (_, s) => Text('edit-${s.pathParameters['id']}')),
+    ],
+  );
+  await pumpApp(
+    tester,
+    null,
+    router: router,
+    overrides: [
+      ...standardTestOverrides(),
+      customerOrderRepositoryProvider.overrideWithValue(orders),
+      billingCustomerRepositoryProvider.overrideWithValue(customers),
+      myPermissionsProvider.overrideWithValue(
+        permissions ?? const {WorkspacePermission.issueInvoices, WorkspacePermission.viewFinances},
+      ),
+    ],
+  );
+  await _settle(tester);
+  final container = ProviderScope.containerOf(tester.element(find.byType(Scaffold).first));
+  final workspaceId = container.read(currentWorkspaceProvider).value!.id;
+  final read = container.read(clockProvider).now();
+  final today = DateTime(read.year, read.month, read.day);
+  clockNow = today;
+  customers.seed(workspaceId, _lumi);
+  if (withOrders) {
+    orders
+      ..seedConfirmed(
+        workspaceId,
+        subjectId: 'c-1',
+        lines: const [_aprons],
+        orderedOn: DateTime(2026, 11, 16),
+        extras: (requestedOn: DateTime(2026, 11, 19), buyerReference: 'By telephone', notes: ''),
+      )
+      ..seedDraft(workspaceId, subjectId: 'c-1', lines: const [_aprons], orderedOn: addCalendarDays(today, 0));
+  }
+  container
+    ..invalidate(customerOrdersProvider(workspaceId))
+    ..invalidate(billingCustomersProvider(workspaceId))
+    ..invalidate(customerOrderProvider((workspaceId: workspaceId, orderId: 'order-1')))
+    ..invalidate(customerOrderProvider((workspaceId: workspaceId, orderId: 'order-2')));
+  await _settle(tester);
+  return _Setup(orders, workspaceId);
+}
+
+/// Lets the futures and frames of one interaction finish: a few bounded pumps.
+Future<void> _settle(WidgetTester tester) async {
+  for (var i = 0; i < 6; i++) {
+    await tester.pump(const Duration(milliseconds: 100));
+  }
+}
+
+/// Presses [key] among the corrections behind the page's worded More.
+Future<void> _more(WidgetTester tester, String key) async {
+  await tester.tap(find.byKey(const ValueKey('order-more')));
+  await _settle(tester);
+  await tester.tap(find.byKey(ValueKey(key)));
+  await _settle(tester);
+}
+
+/// [key] among the buttons of the page's bottom bar.
+Finder _inBar(String key) => find.descendant(of: find.byType(BottomActionBar), matching: find.byKey(ValueKey(key)));
+
+void main() {
+  testWidgets('the list shows each order with its number, state and the amount its confirmed revision froze', (
+    tester,
+  ) async {
+    await _open(tester, const CustomerOrdersScreen());
+    expect(find.text(_en.ordersIntro), findsOneWidget);
+    expect(find.textContaining('ORD-2026-0001'), findsOneWidget);
+    expect(find.textContaining('Atelier Lumi'), findsWidgets);
+    expect(find.widgetWithText(StatusChip, _en.orderStatusConfirmed), findsOneWidget);
+    expect(find.widgetWithText(StatusChip, _en.invoicingStatusDraft), findsOneWidget);
+    // 12 aprons at 24.00 net, 20 % VAT: EUR 345.60, worked out when it was confirmed
+    expect(find.textContaining('345'), findsWidgets);
+  });
+
+  testWidgets('on a phone an order is a card; a draft without a number is named by its customer', (tester) async {
+    await _open(tester, const CustomerOrdersScreen(), size: const Size(390, 844));
+    final confirmed = find.byKey(const ValueKey('order-row-order-1'));
+    final draft = find.byKey(const ValueKey('order-row-order-2'));
+    expect(find.descendant(of: confirmed, matching: find.textContaining('ORD-2026-0001')), findsOneWidget);
+    expect(find.descendant(of: confirmed, matching: find.textContaining('345')), findsOneWidget);
+    expect(find.descendant(of: draft, matching: find.text('Atelier Lumi')), findsOneWidget);
+  });
+
+  testWidgets('a row opens its order', (tester) async {
+    await _open(tester, const CustomerOrdersScreen());
+    await tester.tap(find.text('ORD-2026-0001'));
+    await _settle(tester);
+    expect(find.text('detail-order-1'), findsOneWidget);
+  });
+
+  testWidgets('a list that could not be read says so and tries again; it is never an empty list', (tester) async {
+    final setup = await _open(tester, const CustomerOrdersScreen(), withOrders: false);
+    expect(find.byKey(const ValueKey('orders-empty')), findsOneWidget);
+    setup.orders.failNext = Exception('offline');
+    ProviderScope.containerOf(
+      tester.element(find.byType(Scaffold).first),
+    ).invalidate(customerOrdersProvider(setup.workspaceId));
+    await _settle(tester);
+    expect(find.byKey(const ValueKey('read-failure')), findsOneWidget);
+    expect(find.byKey(const ValueKey('orders-empty')), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('orders-retry')));
+    await _settle(tester);
+    expect(find.byKey(const ValueKey('orders-empty')), findsOneWidget);
+  });
+
+  testWidgets('a list the server refuses says why in its own words', (tester) async {
+    final setup = await _open(tester, const CustomerOrdersScreen(), withOrders: false);
+    setup.orders.failNext = const OrderRefusal(OrderRefusalKind.featureOff);
+    ProviderScope.containerOf(
+      tester.element(find.byType(Scaffold).first),
+    ).invalidate(customerOrdersProvider(setup.workspaceId));
+    await _settle(tester);
+    expect(find.textContaining(_en.orderFeatureOff), findsOneWidget);
+  });
+
+  testWidgets('a person without the right to issue reads the orders and finds no New order', (tester) async {
+    await _open(tester, const CustomerOrdersScreen(), permissions: const {WorkspacePermission.viewFinances});
+    expect(find.textContaining('ORD-2026-0001'), findsOneWidget);
+    expect(find.byKey(const ValueKey('order-new')), findsNothing);
+  });
+
+  testWidgets('a confirmed order shows what was frozen, says it is no invoice, and offers Amend and Cancel', (
+    tester,
+  ) async {
+    final setup = await _open(tester, const CustomerOrderScreen(orderId: 'order-1'));
+    expect(find.text(_en.orderPageTitle('ORD-2026-0001')), findsOneWidget);
+    expect(find.byKey(const ValueKey('order-total')), findsOneWidget);
+    expect(find.byKey(const ValueKey('order-wanted-by')), findsOneWidget);
+    expect(find.byKey(const ValueKey('order-no-invoice-yet')), findsOneWidget);
+    // a confirmed order has no main action: nothing to confirm
+    expect(find.byType(BottomActionBar), findsNothing);
+    await _more(tester, 'order-amend');
+    expect(setup.orders.calls, contains('amend'));
+    final after = await setup.orders.orderById(setup.workspaceId, 'order-1');
+    expect(after.revisions, hasLength(2));
+    expect(after.draft, isNotNull);
+  });
+
+  testWidgets('cancelling asks why: keeping the order does nothing, cancelling records the reason', (tester) async {
+    final setup = await _open(tester, const CustomerOrderScreen(orderId: 'order-1'));
+    await _more(tester, 'order-cancel');
+    await tester.tap(find.byKey(const ValueKey('order-cancel-keep')));
+    await _settle(tester);
+    expect(setup.orders.calls, isNot(contains('cancel')));
+    await _more(tester, 'order-cancel');
+    await tester.enterText(find.byKey(const ValueKey('order-cancel-reason-field')), 'The customer changed their mind');
+    await tester.tap(find.byKey(const ValueKey('order-cancel-confirm')));
+    await _settle(tester);
+    final after = await setup.orders.orderById(setup.workspaceId, 'order-1');
+    expect(after.status, OrderStatus.cancelled);
+    expect(after.cancelReason, 'The customer changed their mind');
+    expect(find.byKey(const ValueKey('order-cancel-reason')), findsOneWidget);
+  });
+
+  testWidgets('a draft is confirmed from its page and takes the next order number', (tester) async {
+    final setup = await _open(tester, const CustomerOrderScreen(orderId: 'order-2'));
+    expect(find.text(_en.orderDocName), findsOneWidget);
+    expect(find.byKey(const ValueKey('order-amounts-on-confirm')), findsOneWidget);
+    await tester.tap(_inBar('order-confirm'));
+    await _settle(tester);
+    final after = await setup.orders.orderById(setup.workspaceId, 'order-2');
+    expect(after.status, OrderStatus.confirmed);
+    expect(after.reference, startsWith('ORD-'));
+  });
+
+  testWidgets('a refused confirmation is said and nothing changes', (tester) async {
+    final setup = await _open(tester, const CustomerOrderScreen(orderId: 'order-2'));
+    setup.orders.failNext = const OrderRefusal(OrderRefusalKind.incomplete, missing: ['line_1_quantity']);
+    await tester.tap(_inBar('order-confirm'));
+    await _settle(tester);
+    expect(find.text(_en.orderIncomplete('line_1_quantity')), findsOneWidget);
+    expect((await setup.orders.orderById(setup.workspaceId, 'order-2')).status, OrderStatus.draft);
+  });
+
+  testWidgets('a first draft is discarded with its order, and the page goes back to the list', (tester) async {
+    final setup = await _open(tester, const CustomerOrderScreen(orderId: 'order-2'));
+    await _more(tester, 'order-discard');
+    expect(setup.orders.calls, contains('discardDraft'));
+    expect(find.text('list-page'), findsOneWidget);
+    expect(await setup.orders.orders(setup.workspaceId), hasLength(1));
+  });
+
+  testWidgets('the editor saves the draft at the version it read and says a stale save', (tester) async {
+    final setup = await _open(tester, const CustomerOrderEditorScreen(orderId: 'order-2'));
+    expect(find.byKey(const ValueKey('order-composer')), findsOneWidget);
+    // an order is the order itself: no purchase order field, no payment terms before it is invoiced
+    expect(find.byKey(const ValueKey('order-order')), findsNothing);
+    expect(find.byKey(const ValueKey('order-terms')), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('order-save-draft')));
+    await _settle(tester);
+    expect(find.text(_en.quoteDraftSaved), findsOneWidget);
+    // someone else saved meanwhile: the next save names a version that is no longer current
+    final current = (await setup.orders.orderById(setup.workspaceId, 'order-2')).draft!;
+    await setup.orders.saveDraft(
+      setup.workspaceId,
+      input: const OrderDraftInput(subjectId: 'c-1', lines: [_aprons]),
+      orderId: 'order-2',
+      expectedVersion: current.draftVersion,
+    );
+    await tester.tap(find.byKey(const ValueKey('order-save-draft')));
+    await _settle(tester);
+    expect(find.text(_en.orderStale), findsOneWidget);
+  });
+}

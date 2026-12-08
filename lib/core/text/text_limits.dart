@@ -57,6 +57,9 @@ abstract final class TextLimits {
   /// The note of a refund request (request_refund).
   static const int refundNote = 300;
 
+  /// Why a sales order was cancelled (customer_orders.cancel_reason).
+  static const int salesOrderCancelReason = 500;
+
   /// The reason of a write-off request (request_invoice_writeoff).
   static const int writeOffReason = 300;
 

@@ -26,6 +26,7 @@ import 'route_redirect.dart';
 import 'routes/accounting_export_profile_routes.dart';
 import 'routes/auth_routes.dart';
 import 'routes/billing_customer_routes.dart';
+import 'routes/customer_order_routes.dart';
 import 'routes/customer_quote_routes.dart';
 import 'routes/directory_routes.dart';
 import 'routes/editor_routes.dart';
@@ -143,6 +144,7 @@ GoRouter router(Ref ref) {
       ...sessionRoutes(env), // #3630
       ...stockRoutes(env),
       ...customerQuoteRoutes(env),
+      ...customerOrderRoutes(env), // #4623
       ...serviceFulfilmentRoutes(env),
     ],
   );
