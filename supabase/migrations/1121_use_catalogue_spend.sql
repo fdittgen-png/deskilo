@@ -42,6 +42,7 @@ revoke execute on function public.use_catalogue_on(uuid) from public, anon, auth
 
 -- ── the month's live uses ───────────────────────────────────────────────────────────────────────────────
 -- audience: TIME (the half-days a member-month holds: from the catalogue when it is spent, else from the carnets' uses)
+-- restates 0237: the same sum of a member-month's live carnet uses, or the catalogue's uses when it is spent
 create or replace function public.member_credit_uses_in_period(
   p_member_id uuid, p_from timestamptz, p_to timestamptz)
 returns int
