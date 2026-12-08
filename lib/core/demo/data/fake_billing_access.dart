@@ -121,6 +121,13 @@ class FakeBillingAccessRepository implements BillingAccessRepository {
           ? r.expiresAt.isAfter(clock())
           : r.principal == account);
 
+  /// #4735 -- the subjects [userId] reads through a grant they accepted and that stands, each with its business.
+  List<({String workspaceId, String subjectId})> heldBy(String userId) => [
+    for (final r in _rows)
+      if (r.principal == userId && r.acceptedAt != null && r.revokedAt == null)
+        (workspaceId: r.workspaceId, subjectId: r.subjectId),
+  ];
+
   @override
   Future<List<BillingAccessGrant>> grantsOf(
     String workspaceId,

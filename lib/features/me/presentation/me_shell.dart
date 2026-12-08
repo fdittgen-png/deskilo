@@ -30,6 +30,7 @@ import '../../directory/providers/messenger_providers.dart';
 import '../../profile/presentation/widgets/personal_avatar.dart';
 import '../../workspace/application/pending_invitation.dart';
 import 'me_account_tab.dart';
+import 'me_calendar_entry.dart';
 import 'me_home_tab.dart';
 import 'me_messages_tab.dart';
 import 'task_wizard_entry.dart';
@@ -239,6 +240,7 @@ class _MeShellState extends ConsumerState<MeShell> {
                     for (final tab in MeTab.legacy.takeWhile((t) => t != MeTab.me))
                       destination(tab, permanent: permanent),
                     // The task wizard sits between Messages and the profile.
+                    MeCalendarEntry(entryKey: 'me-drawer-calendar', closesDrawer: !permanent),
                     TaskWizardEntry(
                         entryKey: 'me-drawer-task-wizard', closesDrawer: !permanent),
                     destination(MeTab.me, permanent: permanent),

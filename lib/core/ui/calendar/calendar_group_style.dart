@@ -23,3 +23,10 @@ String calendarGroupLabel(AppLocalizations l10n, CalendarGroup group) =>
         l10n.calendarGroupActivity,
       CalendarGroup.money => l10n.calendarGroupMoney,
     };
+
+/// #4735 — a group's icon, where a date is drawn by its group rather than its kind.
+IconData calendarGroupIcon(CalendarGroup group) => switch (group) {
+  CalendarGroup.bookings => Icons.event_seat_outlined,
+  CalendarGroup.activity => Icons.notifications_none,
+  CalendarGroup.money => Icons.receipt_long_outlined,
+};

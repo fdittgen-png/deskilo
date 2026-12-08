@@ -30,6 +30,7 @@ import '../../directory/providers/messenger_providers.dart';
 import '../../profile/presentation/widgets/personal_avatar.dart';
 import '../providers/personal_return_providers.dart';
 import 'me_account_tab.dart';
+import 'me_calendar_entry.dart';
 import 'me_shell.dart';
 import 'task_wizard_entry.dart';
 
@@ -141,6 +142,7 @@ class _MePersonalShellState extends ConsumerState<MePersonalShell>
             selected: widget.path.startsWith(MeTab.me.path),
             onTap: () => go(_openAccount),
           ),
+          MeCalendarEntry(entryKey: 'me-drawer-calendar', closesDrawer: !permanent),
           TaskWizardEntry(
               entryKey: 'me-drawer-task-wizard', closesDrawer: !permanent),
           ListTile(
