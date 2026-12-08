@@ -65,6 +65,7 @@ begin
       do update set half_days = public.member_credit_uses.half_days + excluded.half_days;
       v_take := v_take - least(v_take, v_credit.left_over);
     end loop;
+    -- What is still missing is assert_member_quota's to refuse.
   elsif v_need < v_held then
     v_excess := v_held - v_need;
     for v_use in
