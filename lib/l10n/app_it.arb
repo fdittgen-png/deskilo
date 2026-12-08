@@ -8561,6 +8561,8 @@
   },
   "featurePdfExport": "Esportazione PDF",
   "featurePdfExportDesc": "Esporti la fattura mensile e i report di analisi come PDF.",
+  "featurePerformanceTracesDesc": "Invia all'installazione quanto impiega ogni modulo a comparire e cosa attende (dati, chiamate al server, attività lunghe, fotogrammi lenti), senza alcun dato personale, per chi ha le segnalazioni di errore consentite in Privacy. L'operatore dell'installazione vede, per modulo, dove è andato il tempo.",
+  "featurePerformanceTracesTitle": "Tempi dei moduli",
   "featurePersonalInfo": "Dati personali",
   "@featurePersonalInfo": {
     "description": "#886 personal-information form / feature: featurePersonalInfo"
@@ -22199,6 +22201,10 @@
   "settingHintTraceReportMaxBytes": "La segnalazione di errore più grande che questa installazione accetta. L'app accorcia lo stack della segnalazione prima dell'invio; una segnalazione ancora più grande viene scartata.",
   "settingHintTraceReportRetentionDays": "Per quanti giorni questa installazione conserva una segnalazione di errore. Le segnalazioni più vecchie vengono eliminate all'arrivo di una nuova.",
   "settingHintTraceReportsPerHour": "Quante segnalazioni di errore una persona può inviare a questa installazione in un'ora, da tutti i suoi dispositivi insieme. Le successive di quell'ora vengono scartate, mai messe in coda. 0 disattiva le segnalazioni di errore per tutti.",
+  "settingHintTraceTimingMinMs": "Una parte di un modulo che ha impiegato meno non viene salvata. Il tempo di comparsa del modulo stesso è sempre conservato.",
+  "settingHintTraceTimingsBatchMax": "Il numero massimo di tempi che un invio può contenere. Un invio più grande viene scartato; l'app invia in lotti più piccoli.",
+  "settingHintTraceTimingsPerHour": "Quanti tempi dei moduli una persona può inviare a questa installazione in un'ora, da tutti i suoi dispositivi insieme. Quelli successivi di quell'ora vengono scartati, mai messi in coda. 0 disattiva i tempi dei moduli per tutti.",
+  "settingHintTraceTimingsRetentionDays": "Per quanti giorni questa installazione conserva i tempi dei moduli. I più vecchi vengono eliminati all'arrivo di nuovi.",
   "settingHintVatViesEvidenceDays": "Giorni in cui un controllo valido della partita IVA resta abbastanza recente da fungere da prova su una nuova fattura. Un valore più breve richiede prima un nuovo controllo; non prova che un’operazione sia valida.",
   "@settingHintVatViesEvidenceDays": {
     "description": "#2487 retention settings"
@@ -22520,6 +22526,10 @@
   "settingLabelTraceReportMaxBytes": "Dimensione massima di una segnalazione di errore",
   "settingLabelTraceReportRetentionDays": "Conservare le segnalazioni di errore per",
   "settingLabelTraceReportsPerHour": "Segnalazioni di errore per persona e ora",
+  "settingLabelTraceTimingMinMs": "Tempo di modulo più breve conservato",
+  "settingLabelTraceTimingsBatchMax": "Tempi dei moduli per invio",
+  "settingLabelTraceTimingsPerHour": "Tempi dei moduli per persona e ora",
+  "settingLabelTraceTimingsRetentionDays": "Conservare i tempi dei moduli",
   "settingLabelVatViesEvidenceDays": "Validità del controllo della partita IVA",
   "@settingLabelVatViesEvidenceDays": {
     "description": "#2487 retention settings"

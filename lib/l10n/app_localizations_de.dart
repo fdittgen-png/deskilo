@@ -14484,6 +14484,13 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Monatsrechnung und die Analyseberichte als PDF exportieren.';
 
   @override
+  String get featurePerformanceTracesDesc =>
+      'Sendet der Installation, wie lange jedes Formular zum Anzeigen braucht und worauf es wartet (Daten, Serveraufrufe, lange Aufgaben, langsame Bilder), ohne personenbezogene Daten, für alle, deren Datenschutz-Schalter Fehlerberichte erlaubt. Der Betreiber der Installation sieht pro Formular, wo die Zeit geblieben ist.';
+
+  @override
+  String get featurePerformanceTracesTitle => 'Formularzeiten';
+
+  @override
   String get featurePersonalInfo => 'Persönliche Angaben';
 
   @override
@@ -37894,6 +37901,22 @@ class AppLocalizationsDe extends AppLocalizations {
       'Wie viele Fehlerberichte eine Person in einer Stunde an diese Installation senden darf, über alle ihre Geräte zusammen. Weitere Berichte in dieser Stunde werden verworfen, nie zurückgestellt. 0 schaltet Fehlerberichte für alle ab.';
 
   @override
+  String get settingHintTraceTimingMinMs =>
+      'Ein Teil eines Formulars, der kürzer dauerte, wird nicht gespeichert. Die Zeit bis zur Anzeige des Formulars selbst wird immer behalten.';
+
+  @override
+  String get settingHintTraceTimingsBatchMax =>
+      'Wie viele Zeiten eine Sendung höchstens enthalten darf. Eine größere Sendung wird verworfen; die App sendet in kleineren Paketen.';
+
+  @override
+  String get settingHintTraceTimingsPerHour =>
+      'Wie viele Formularzeiten eine Person in einer Stunde an diese Installation senden darf, über alle ihre Geräte zusammen. Weitere in dieser Stunde werden verworfen, nie zurückgestellt. 0 schaltet Formularzeiten für alle ab.';
+
+  @override
+  String get settingHintTraceTimingsRetentionDays =>
+      'Wie viele Tage diese Installation Formularzeiten aufbewahrt. Ältere werden gelöscht, wenn neue eintreffen.';
+
+  @override
   String get settingHintVatViesEvidenceDays =>
       'Tage, die eine gültige Prüfung der USt-IdNr. aktuell genug bleibt, um auf einer neuen Rechnung als Nachweis zu dienen. Ein kürzerer Wert verlangt früher eine neue Prüfung; er beweist nicht, dass ein Geschäft gültig ist.';
 
@@ -38420,6 +38443,21 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get settingLabelTraceReportsPerHour =>
       'Fehlerberichte pro Person und Stunde';
+
+  @override
+  String get settingLabelTraceTimingMinMs =>
+      'Kürzeste gespeicherte Formularzeit';
+
+  @override
+  String get settingLabelTraceTimingsBatchMax => 'Formularzeiten pro Sendung';
+
+  @override
+  String get settingLabelTraceTimingsPerHour =>
+      'Formularzeiten pro Person und Stunde';
+
+  @override
+  String get settingLabelTraceTimingsRetentionDays =>
+      'Formularzeiten aufbewahren';
 
   @override
   String get settingLabelVatViesEvidenceDays =>

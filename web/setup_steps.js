@@ -72,6 +72,11 @@ const STEPS=[
   selectEl(T('traceReportsPerHour'),'traceReports.perHour',opts(TRACE_PER_HOUR),T('traceReportsPerHourHint'),null,'identity'),
   selectEl(T('traceReportMaxBytes'),'traceReports.maxBytes',opts(TRACE_MAX_BYTES),T('traceReportMaxBytesHint'),null,'identity'),
   selectEl(T('traceReportRetention'),'traceReports.retentionDays',opts(TRACE_RETENTION),T('traceReportRetentionHint'),null,'identity'),
+  // #4731 — and, where a business turns form timings on, how long its forms take, within these limits.
+  selectEl(T('traceTimingsPerHour'),'traceTimings.perHour',opts(TIMINGS_PER_HOUR),T('traceTimingsPerHourHint'),null,'identity'),
+  selectEl(T('traceTimingMinMs'),'traceTimings.minMs',opts(TIMING_MIN_MS),T('traceTimingMinMsHint'),null,'identity'),
+  selectEl(T('traceTimingsRetention'),'traceTimings.retentionDays',opts(TIMINGS_RETENTION),T('traceTimingsRetentionHint'),null,'identity'),
+  selectEl(T('traceTimingsBatchMax'),'traceTimings.batchMax',opts(TIMINGS_BATCH),T('traceTimingsBatchMaxHint'),null,'identity'),
   ...(S.network.roles==='combined'?[selectEl(T('dirPageSize'),'directory.pageSize',opts(DIR_PAGE),T('dirPageSizeHint'),null,'identity'),selectEl(T('dirQueryLength'),'directory.queryLength',opts(DIR_QUERY),T('dirQueryLengthHint'),null,'identity')]:[]),
   // #2556 — every server reads its part of the inbox one page at a time.
   selectEl(T('inboxPageSize'),'inbox.pageSize',opts(INBOX_PAGE),T('inboxPageSizeHint'),null,'identity'),

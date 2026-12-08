@@ -18959,6 +18959,14 @@
   "@featurePdfExportDesc": {
     "description": "One-line description under the PDF export switch"
   },
+  "featurePerformanceTracesDesc": "Send how long each form takes to show and what it waits for (data, server calls, long tasks, slow frames) to the installation, without any personal data, for anyone whose Privacy switch allows error reports. The installation's operator sees per form where the time went.",
+  "@featurePerformanceTracesDesc": {
+    "description": "#4731 Feature switch: what the form timings do, for the features screen."
+  },
+  "featurePerformanceTracesTitle": "Form timings",
+  "@featurePerformanceTracesTitle": {
+    "description": "#4731 Feature switch: the name of the form timings sent to the installation."
+  },
   "featurePersonalInfo": "Personal information",
   "@featurePersonalInfo": {
     "description": "#886 personal-information form / feature: featurePersonalInfo"
@@ -48717,6 +48725,22 @@
   "@settingHintTraceReportsPerHour": {
     "description": "#4416 Platform setting trace.reports_per_hour: what it decides, under its name"
   },
+  "settingHintTraceTimingMinMs": "A part of a form that took less than this is not stored. A form's own time to show is always kept.",
+  "@settingHintTraceTimingMinMs": {
+    "description": "#4731 Platform setting trace.timing_min_ms: what it decides, under its name"
+  },
+  "settingHintTraceTimingsBatchMax": "The most timings one sending may carry. A larger sending is dropped; the app sends in smaller batches.",
+  "@settingHintTraceTimingsBatchMax": {
+    "description": "#4731 Platform setting trace.timings_batch_max: what it decides, under its name"
+  },
+  "settingHintTraceTimingsPerHour": "How many form timings one person may send to this installation in an hour, from all their devices together. Further timings in that hour are dropped, never queued. 0 turns form timings off for everybody.",
+  "@settingHintTraceTimingsPerHour": {
+    "description": "#4731 Platform setting trace.timings_per_hour: what it decides, under its name"
+  },
+  "settingHintTraceTimingsRetentionDays": "How many days this installation keeps form timings. Older timings are deleted when new ones arrive.",
+  "@settingHintTraceTimingsRetentionDays": {
+    "description": "#4731 Platform setting trace.timings_retention_days: what it decides, under its name"
+  },
   "settingHintVatViesEvidenceDays": "Days a valid VAT-number check stays recent enough to stand as evidence on a new invoice. A shorter value asks for a fresh check sooner; it is not proof that a transaction is valid.",
   "@settingHintVatViesEvidenceDays": {
     "description": "#2487 retention settings"
@@ -49292,6 +49316,22 @@
   "settingLabelTraceReportsPerHour": "Error reports per person and hour",
   "@settingLabelTraceReportsPerHour": {
     "description": "#4416 Platform setting trace.reports_per_hour: its name in the settings editor"
+  },
+  "settingLabelTraceTimingMinMs": "Shortest form timing kept",
+  "@settingLabelTraceTimingMinMs": {
+    "description": "#4731 Platform setting trace.timing_min_ms: its name in the settings editor"
+  },
+  "settingLabelTraceTimingsBatchMax": "Form timings in one sending",
+  "@settingLabelTraceTimingsBatchMax": {
+    "description": "#4731 Platform setting trace.timings_batch_max: its name in the settings editor"
+  },
+  "settingLabelTraceTimingsPerHour": "Form timings per person and hour",
+  "@settingLabelTraceTimingsPerHour": {
+    "description": "#4731 Platform setting trace.timings_per_hour: its name in the settings editor"
+  },
+  "settingLabelTraceTimingsRetentionDays": "Keep form timings",
+  "@settingLabelTraceTimingsRetentionDays": {
+    "description": "#4731 Platform setting trace.timings_retention_days: its name in the settings editor"
   },
   "settingLabelVatViesEvidenceDays": "VAT-number check freshness",
   "@settingLabelVatViesEvidenceDays": {

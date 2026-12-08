@@ -22,6 +22,8 @@ const Set<WorkspaceFeature> defaultOffFeatures = {
   WorkspaceFeature.salesOrders,
   // #4718 — one catalogue of uses: asked for, under the money tab.
   WorkspaceFeature.useCatalogue,
+  // #4731 — form timings sent to the installation: asked for.
+  WorkspaceFeature.performanceTraces,
   WorkspaceFeature.publicListings,
   // #3630 — classes and appointments: proposed by the studio, salon and practice kinds, asked for elsewhere.
   WorkspaceFeature.sessions,
@@ -347,6 +349,7 @@ void main() {
       'spaceRental': true, // #4690
       'salesOrders': true, // #4623
       'useCatalogue': true, // #4718
+      'performanceTraces': true, // #4731
       'goodsDelivery': true,
       'standaloneInvoicing': true,
       'billingCustomers': true,

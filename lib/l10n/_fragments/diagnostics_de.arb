@@ -1,0 +1,12 @@
+{
+  "featurePerformanceTracesTitle": "Formularzeiten",
+  "featurePerformanceTracesDesc": "Sendet der Installation, wie lange jedes Formular zum Anzeigen braucht und worauf es wartet (Daten, Serveraufrufe, lange Aufgaben, langsame Bilder), ohne personenbezogene Daten, für alle, deren Datenschutz-Schalter Fehlerberichte erlaubt. Der Betreiber der Installation sieht pro Formular, wo die Zeit geblieben ist.",
+  "settingLabelTraceTimingsPerHour": "Formularzeiten pro Person und Stunde",
+  "settingHintTraceTimingsPerHour": "Wie viele Formularzeiten eine Person in einer Stunde an diese Installation senden darf, über alle ihre Geräte zusammen. Weitere in dieser Stunde werden verworfen, nie zurückgestellt. 0 schaltet Formularzeiten für alle ab.",
+  "settingLabelTraceTimingMinMs": "Kürzeste gespeicherte Formularzeit",
+  "settingHintTraceTimingMinMs": "Ein Teil eines Formulars, der kürzer dauerte, wird nicht gespeichert. Die Zeit bis zur Anzeige des Formulars selbst wird immer behalten.",
+  "settingLabelTraceTimingsRetentionDays": "Formularzeiten aufbewahren",
+  "settingHintTraceTimingsRetentionDays": "Wie viele Tage diese Installation Formularzeiten aufbewahrt. Ältere werden gelöscht, wenn neue eintreffen.",
+  "settingLabelTraceTimingsBatchMax": "Formularzeiten pro Sendung",
+  "settingHintTraceTimingsBatchMax": "Wie viele Zeiten eine Sendung höchstens enthalten darf. Eine größere Sendung wird verworfen; die App sendet in kleineren Paketen."
+}

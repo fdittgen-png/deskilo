@@ -288,6 +288,14 @@ abstract final class SettingDefaults {
   static const int traceReportRetentionDays = 30;
   /// `trace.reports_per_hour`
   static const int traceReportsPerHour = 20;
+  /// `trace.timing_min_ms`
+  static const int traceTimingMinMs = 50;
+  /// `trace.timings_batch_max`
+  static const int traceTimingsBatchMax = 200;
+  /// `trace.timings_per_hour`
+  static const int traceTimingsPerHour = 2000;
+  /// `trace.timings_retention_days`
+  static const int traceTimingsRetentionDays = 14;
   /// `vat.vies_evidence_days`
   static const int vatViesEvidenceDays = 90;
 }

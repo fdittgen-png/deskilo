@@ -8561,6 +8561,8 @@
   },
   "featurePdfExport": "Exportar PDF",
   "featurePdfExportDesc": "Exporte la factura mensual y los informes de análisis como PDF.",
+  "featurePerformanceTracesDesc": "Envía a la instalación cuánto tarda cada formulario en mostrarse y qué espera (datos, llamadas al servidor, tareas largas, fotogramas lentos), sin ningún dato personal, para quien tenga los informes de error permitidos en Privacidad. El operador de la instalación ve, por formulario, en qué se fue el tiempo.",
+  "featurePerformanceTracesTitle": "Tiempos de los formularios",
   "featurePersonalInfo": "Datos personales",
   "@featurePersonalInfo": {
     "description": "#886 personal-information form / feature: featurePersonalInfo"
@@ -22199,6 +22201,10 @@
   "settingHintTraceReportMaxBytes": "El mayor informe de error que acepta esta instalación. La app acorta la pila del informe antes de enviarlo; un informe que siga siendo mayor se descarta.",
   "settingHintTraceReportRetentionDays": "Cuántos días conserva esta instalación un informe de error. Los informes más antiguos se borran cuando llega uno nuevo.",
   "settingHintTraceReportsPerHour": "Cuántos informes de error puede enviar una persona a esta instalación en una hora, sumando todos sus dispositivos. Los siguientes de esa hora se descartan, nunca se ponen en cola. 0 desactiva los informes de error para todos.",
+  "settingHintTraceTimingMinMs": "Una parte de un formulario que tardó menos no se guarda. El tiempo que tarda el propio formulario en mostrarse siempre se conserva.",
+  "settingHintTraceTimingsBatchMax": "El máximo de tiempos que puede llevar un envío. Un envío mayor se descarta; la app envía en lotes más pequeños.",
+  "settingHintTraceTimingsPerHour": "Cuántos tiempos de formularios puede enviar una persona a esta instalación en una hora, sumando todos sus dispositivos. Los siguientes de esa hora se descartan, nunca se ponen en cola. 0 desactiva los tiempos de formularios para todos.",
+  "settingHintTraceTimingsRetentionDays": "Cuántos días conserva esta instalación los tiempos de formularios. Los más antiguos se eliminan cuando llegan otros nuevos.",
   "settingHintVatViesEvidenceDays": "Días que una comprobación válida del NIF-IVA sigue siendo lo bastante reciente para servir de prueba en una nueva factura. Un valor más corto pide una nueva comprobación antes; no prueba que una operación sea válida.",
   "@settingHintVatViesEvidenceDays": {
     "description": "#2487 retention settings"
@@ -22520,6 +22526,10 @@
   "settingLabelTraceReportMaxBytes": "Tamaño máximo de un informe de error",
   "settingLabelTraceReportRetentionDays": "Conservar los informes de error durante",
   "settingLabelTraceReportsPerHour": "Informes de error por persona y hora",
+  "settingLabelTraceTimingMinMs": "Tiempo de formulario más corto conservado",
+  "settingLabelTraceTimingsBatchMax": "Tiempos de formularios por envío",
+  "settingLabelTraceTimingsPerHour": "Tiempos de formularios por persona y hora",
+  "settingLabelTraceTimingsRetentionDays": "Conservar los tiempos de formularios",
   "settingLabelVatViesEvidenceDays": "Vigencia de la comprobación del NIF-IVA",
   "@settingLabelVatViesEvidenceDays": {
     "description": "#2487 retention settings"

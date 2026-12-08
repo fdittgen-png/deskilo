@@ -14513,6 +14513,13 @@ class AppLocalizationsFr extends AppLocalizations {
       'Exporter la facture mensuelle et les rapports d’analyse en PDF.';
 
   @override
+  String get featurePerformanceTracesDesc =>
+      'Envoie à l\'installation le temps que met chaque formulaire à s\'afficher et ce qu\'il attend (données, appels au serveur, tâches longues, images lentes), sans aucune donnée personnelle, pour chaque personne dont le réglage Confidentialité autorise les rapports d\'erreur. L\'opérateur de l\'installation voit, par formulaire, où le temps est passé.';
+
+  @override
+  String get featurePerformanceTracesTitle => 'Temps des formulaires';
+
+  @override
   String get featurePersonalInfo => 'Informations personnelles';
 
   @override
@@ -37940,6 +37947,22 @@ class AppLocalizationsFr extends AppLocalizations {
       'Combien de rapports d\'erreur une personne peut envoyer à cette installation en une heure, tous ses appareils confondus. Les rapports suivants de cette heure sont abandonnés, jamais mis en attente. 0 désactive les rapports d\'erreur pour tout le monde.';
 
   @override
+  String get settingHintTraceTimingMinMs =>
+      'Une partie d\'un formulaire plus rapide que cela n\'est pas enregistrée. Le temps d\'affichage du formulaire lui-même est toujours conservé.';
+
+  @override
+  String get settingHintTraceTimingsBatchMax =>
+      'Le plus grand nombre de temps qu\'un envoi peut contenir. Un envoi plus grand est abandonné ; l\'app envoie par lots plus petits.';
+
+  @override
+  String get settingHintTraceTimingsPerHour =>
+      'Combien de temps de formulaires une personne peut envoyer à cette installation en une heure, tous ses appareils confondus. Les suivants de cette heure sont abandonnés, jamais mis en attente. 0 désactive les temps de formulaires pour tout le monde.';
+
+  @override
+  String get settingHintTraceTimingsRetentionDays =>
+      'Combien de jours cette installation conserve les temps de formulaires. Les plus anciens sont supprimés à l\'arrivée de nouveaux.';
+
+  @override
   String get settingHintVatViesEvidenceDays =>
       'Jours pendant lesquels un contrôle valide du numéro de TVA reste assez récent pour servir de preuve sur une nouvelle facture. Une valeur plus courte demande un nouveau contrôle plus tôt ; ce n’est pas la preuve qu’une opération est valable.';
 
@@ -38479,6 +38502,22 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get settingLabelTraceReportsPerHour =>
       'Rapports d\'erreur par personne et par heure';
+
+  @override
+  String get settingLabelTraceTimingMinMs =>
+      'Plus court temps de formulaire conservé';
+
+  @override
+  String get settingLabelTraceTimingsBatchMax =>
+      'Temps de formulaires par envoi';
+
+  @override
+  String get settingLabelTraceTimingsPerHour =>
+      'Temps de formulaires par personne et par heure';
+
+  @override
+  String get settingLabelTraceTimingsRetentionDays =>
+      'Conserver les temps de formulaires';
 
   @override
   String get settingLabelVatViesEvidenceDays =>

@@ -113,6 +113,9 @@ const DEFAULTS={
  // #4416 — the error reports apps send (platform settings trace.reports_per_hour, trace.report_max_bytes,
  // trace.report_retention_days).
  traceReports:{perHour:'20',maxBytes:'16384',retentionDays:'30'},
+ // #4731 — the form timings apps send (platform settings trace.timings_per_hour, trace.timing_min_ms,
+ // trace.timings_retention_days, trace.timings_batch_max).
+ traceTimings:{perHour:'2000',minMs:'50',retentionDays:'14',batchMax:'200'},
  // #4217 — how long after its first sending a checkout may be sent again under
  // its original request, per provider (platform settings payments.resend_window_*_minutes).
  paymentResend:{mollie:'50',paypal:'330',stripe:'1380'},

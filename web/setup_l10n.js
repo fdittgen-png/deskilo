@@ -979,6 +979,20 @@ window.SETUP_L10N={
    "optPlaces": "{n} places",
    "optPeople": "{n} people",
    "optNoMinimum": "No minimum (default)",
+   "traceTimingsPerHour": "Form timings per person and hour",
+   "traceTimingsPerHourHint": "Where a business turns form timings on: how many one signed-in person may send in an hour, from all their devices together. None turns form timings off. Set in the app's settings.",
+   "traceTimingMinMs": "Shortest form timing kept",
+   "traceTimingMinMsHint": "A part of a form that took less is not stored; a form's own time to show always is. Set in the app's settings.",
+   "traceTimingsRetention": "Form timings kept for",
+   "traceTimingsRetentionHint": "How long this installation keeps form timings before deleting them. Set in the app's settings.",
+   "traceTimingsBatchMax": "Form timings in one sending",
+   "traceTimingsBatchMaxHint": "The most timings one sending may carry; the app sends in smaller batches. Set in the app's settings.",
+   "optTimingsOff": "None (form timings off)",
+   "optMsAll": "Every span",
+   "optMs": "{n} ms",
+   "optMsDefault": "{n} ms (default)",
+   "optCount": "{n}",
+   "optCountDefault": "{n} (default)",
    "vatex79cLabel": "Costs paid on the customer's behalf (art. 79 c)",
    "vatex79cText": "Exempt based on article 79, point c of Council Directive 2006/112/EC",
    "vatex132Label": "Activities in the public interest (art. 132)",
@@ -1825,6 +1839,10 @@ window.SETUP_L10N={
    "useCatalogue": [
     "Passes and memberships catalogue",
     "See every membership, pass and single use the business sells on one page, the coworking's and the studio's alike: what one use is, how many uses, how long they stay valid and the price. Each entry opens the page that edits it, and a member's page shows what they hold. With it on, a place booking beyond the month's share uses the member's passes, those expiring soonest first, and a cancellation gives the uses back."
+   ],
+   "performanceTraces": [
+    "Form timings",
+    "Send how long each form takes to show and what it waits for (data, server calls, long tasks, slow frames) to the installation, without any personal data, for anyone whose Privacy switch allows error reports. The installation's operator sees per form where the time went."
    ]
   },
   "process": {
@@ -3226,6 +3244,20 @@ window.SETUP_L10N={
    "optPlaces": "{n} places",
    "optPeople": "{n} personnes",
    "optNoMinimum": "Aucun minimum (par défaut)",
+   "traceTimingsPerHour": "Temps de formulaires par personne et par heure",
+   "traceTimingsPerHourHint": "Là où une entreprise active les temps de formulaires : combien une personne connectée peut en envoyer en une heure, tous ses appareils confondus. Aucun les désactive. Se règle dans les paramètres de l'app.",
+   "traceTimingMinMs": "Plus court temps de formulaire conservé",
+   "traceTimingMinMsHint": "Une partie d'un formulaire plus rapide n'est pas enregistrée ; le temps d'affichage du formulaire l'est toujours. Se règle dans les paramètres de l'app.",
+   "traceTimingsRetention": "Temps de formulaires conservés",
+   "traceTimingsRetentionHint": "Combien de temps cette installation conserve les temps de formulaires avant de les supprimer. Se règle dans les paramètres de l'app.",
+   "traceTimingsBatchMax": "Temps de formulaires par envoi",
+   "traceTimingsBatchMaxHint": "Le plus grand nombre de temps par envoi ; l'app envoie par lots plus petits. Se règle dans les paramètres de l'app.",
+   "optTimingsOff": "Aucun (temps de formulaires désactivés)",
+   "optMsAll": "Chaque durée",
+   "optMs": "{n} ms",
+   "optMsDefault": "{n} ms (par défaut)",
+   "optCount": "{n}",
+   "optCountDefault": "{n} (par défaut)",
    "vatex79cLabel": "Débours pour le compte du client (art. 79 c)",
    "vatex79cText": "Exonération de TVA, article 79, point c) de la directive 2006/112/CE",
    "vatex132Label": "Activités d'intérêt général (art. 132)",
@@ -4072,6 +4104,10 @@ window.SETUP_L10N={
    "useCatalogue": [
     "Catalogue des abonnements et carnets",
     "Voyez sur une seule page tous les abonnements, carnets et usages uniques que vend l'entreprise, ceux du coworking comme ceux du studio : ce qu'est un usage, combien d'usages, leur durée de validité et le prix. Chaque entrée ouvre la page qui la modifie, et la fiche d'un membre montre ce qu'il détient. Activé, une réservation au-delà de la part du mois utilise les carnets du membre, ceux qui expirent le plus tôt d'abord, et une annulation rend les usages."
+   ],
+   "performanceTraces": [
+    "Temps des formulaires",
+    "Envoie à l'installation le temps que met chaque formulaire à s'afficher et ce qu'il attend (données, appels au serveur, tâches longues, images lentes), sans aucune donnée personnelle, pour chaque personne dont le réglage Confidentialité autorise les rapports d'erreur. L'opérateur de l'installation voit, par formulaire, où le temps est passé."
    ]
   },
   "process": {
@@ -5473,6 +5509,20 @@ window.SETUP_L10N={
    "optPlaces": "{n} Plätze",
    "optPeople": "{n} Personen",
    "optNoMinimum": "Kein Minimum (Standard)",
+   "traceTimingsPerHour": "Formularzeiten pro Person und Stunde",
+   "traceTimingsPerHourHint": "Wo ein Unternehmen Formularzeiten einschaltet: wie viele eine angemeldete Person in einer Stunde senden darf, über alle ihre Geräte zusammen. Keine schaltet sie ab. Einstellbar in den Einstellungen der App.",
+   "traceTimingMinMs": "Kürzeste gespeicherte Formularzeit",
+   "traceTimingMinMsHint": "Ein kürzerer Teil eines Formulars wird nicht gespeichert; die Zeit bis zur Anzeige des Formulars immer. Einstellbar in den Einstellungen der App.",
+   "traceTimingsRetention": "Formularzeiten aufbewahrt für",
+   "traceTimingsRetentionHint": "Wie lange diese Installation Formularzeiten aufbewahrt, bevor sie gelöscht werden. Einstellbar in den Einstellungen der App.",
+   "traceTimingsBatchMax": "Formularzeiten pro Sendung",
+   "traceTimingsBatchMaxHint": "Wie viele Zeiten eine Sendung höchstens enthält; die App sendet in kleineren Paketen. Einstellbar in den Einstellungen der App.",
+   "optTimingsOff": "Keine (Formularzeiten aus)",
+   "optMsAll": "Jede Dauer",
+   "optMs": "{n} ms",
+   "optMsDefault": "{n} ms (Standard)",
+   "optCount": "{n}",
+   "optCountDefault": "{n} (Standard)",
    "vatex79cLabel": "Auslagen im Namen des Kunden (Art. 79 c)",
    "vatex79cText": "Steuerbefreit nach Artikel 79 Buchstabe c der Richtlinie 2006/112/EG",
    "vatex132Label": "Dem Gemeinwohl dienende Tätigkeiten (Art. 132)",
@@ -6319,6 +6369,10 @@ window.SETUP_L10N={
    "useCatalogue": [
     "Katalog der Mitgliedschaften und Karten",
     "Sehen Sie alle Mitgliedschaften, Mehrfachkarten und Einzelnutzungen des Unternehmens auf einer Seite, die des Coworkings wie die des Studios: was eine Nutzung ist, wie viele Nutzungen, wie lange sie gelten und der Preis. Jeder Eintrag öffnet die Seite, auf der er bearbeitet wird, und die Seite eines Mitglieds zeigt, was es besitzt. Eingeschaltet nutzt eine Buchung über den Monatsanteil hinaus die Karten des Mitglieds, die zuerst ablaufenden zuerst, und eine Stornierung gibt die Nutzungen zurück."
+   ],
+   "performanceTraces": [
+    "Formularzeiten",
+    "Sendet der Installation, wie lange jedes Formular zum Anzeigen braucht und worauf es wartet (Daten, Serveraufrufe, lange Aufgaben, langsame Bilder), ohne personenbezogene Daten, für alle, deren Datenschutz-Schalter Fehlerberichte erlaubt. Der Betreiber der Installation sieht pro Formular, wo die Zeit geblieben ist."
    ]
   },
   "process": {
@@ -7720,6 +7774,20 @@ window.SETUP_L10N={
    "optPlaces": "{n} plazas",
    "optPeople": "{n} personas",
    "optNoMinimum": "Sin mínimo (por defecto)",
+   "traceTimingsPerHour": "Tiempos de formularios por persona y hora",
+   "traceTimingsPerHourHint": "Donde una empresa activa los tiempos de formularios: cuántos puede enviar una persona con sesión iniciada en una hora, sumando todos sus dispositivos. Ninguno los desactiva. Se ajusta en los ajustes de la app.",
+   "traceTimingMinMs": "Tiempo de formulario más corto conservado",
+   "traceTimingMinMsHint": "Una parte de un formulario que tardó menos no se guarda; el tiempo que tarda el formulario en mostrarse siempre. Se ajusta en los ajustes de la app.",
+   "traceTimingsRetention": "Tiempos de formularios conservados",
+   "traceTimingsRetentionHint": "Cuánto tiempo conserva esta instalación los tiempos de formularios antes de eliminarlos. Se ajusta en los ajustes de la app.",
+   "traceTimingsBatchMax": "Tiempos de formularios por envío",
+   "traceTimingsBatchMaxHint": "El máximo de tiempos por envío; la app envía en lotes más pequeños. Se ajusta en los ajustes de la app.",
+   "optTimingsOff": "Ninguno (tiempos de formularios desactivados)",
+   "optMsAll": "Cada duración",
+   "optMs": "{n} ms",
+   "optMsDefault": "{n} ms (predeterminado)",
+   "optCount": "{n}",
+   "optCountDefault": "{n} (predeterminado)",
    "vatex79cLabel": "Suplidos por cuenta del cliente (art. 79 c)",
    "vatex79cText": "Exento en virtud del artículo 79, letra c), de la Directiva 2006/112/CE",
    "vatex132Label": "Actividades de interés general (art. 132)",
@@ -8566,6 +8634,10 @@ window.SETUP_L10N={
    "useCatalogue": [
     "Catálogo de abonos y bonos",
     "Vea en una sola página todos los abonos, bonos y usos únicos que vende la empresa, los del coworking y los del estudio: qué es un uso, cuántos usos, cuánto tiempo son válidos y el precio. Cada entrada abre la página que la edita, y la ficha de un miembro muestra lo que tiene. Activado, una reserva más allá de la parte del mes usa los bonos del miembro, primero los que caducan antes, y una anulación devuelve los usos."
+   ],
+   "performanceTraces": [
+    "Tiempos de los formularios",
+    "Envía a la instalación cuánto tarda cada formulario en mostrarse y qué espera (datos, llamadas al servidor, tareas largas, fotogramas lentos), sin ningún dato personal, para quien tenga los informes de error permitidos en Privacidad. El operador de la instalación ve, por formulario, en qué se fue el tiempo."
    ]
   },
   "process": {
@@ -9967,6 +10039,20 @@ window.SETUP_L10N={
    "optPlaces": "{n} posti",
    "optPeople": "{n} persone",
    "optNoMinimum": "Nessun minimo (predefinito)",
+   "traceTimingsPerHour": "Tempi dei moduli per persona e ora",
+   "traceTimingsPerHourHint": "Dove un'azienda attiva i tempi dei moduli: quanti una persona connessa può inviarne in un'ora, da tutti i suoi dispositivi insieme. Nessuno li disattiva. Si imposta nelle impostazioni dell'app.",
+   "traceTimingMinMs": "Tempo di modulo più breve conservato",
+   "traceTimingMinMsHint": "Una parte di un modulo più breve non viene salvata; il tempo di comparsa del modulo sempre. Si imposta nelle impostazioni dell'app.",
+   "traceTimingsRetention": "Tempi dei moduli conservati per",
+   "traceTimingsRetentionHint": "Per quanto tempo questa installazione conserva i tempi dei moduli prima di eliminarli. Si imposta nelle impostazioni dell'app.",
+   "traceTimingsBatchMax": "Tempi dei moduli per invio",
+   "traceTimingsBatchMaxHint": "Il numero massimo di tempi per invio; l'app invia in lotti più piccoli. Si imposta nelle impostazioni dell'app.",
+   "optTimingsOff": "Nessuno (tempi dei moduli disattivati)",
+   "optMsAll": "Ogni durata",
+   "optMs": "{n} ms",
+   "optMsDefault": "{n} ms (predefinito)",
+   "optCount": "{n}",
+   "optCountDefault": "{n} (predefinito)",
    "vatex79cLabel": "Spese anticipate per conto del cliente (art. 79 c)",
    "vatex79cText": "Esente ai sensi dell'articolo 79, lettera c), della direttiva 2006/112/CE",
    "vatex132Label": "Attività di interesse pubblico (art. 132)",
@@ -10813,6 +10899,10 @@ window.SETUP_L10N={
    "useCatalogue": [
     "Catalogo di abbonamenti e carnet",
     "Veda in una sola pagina tutti gli abbonamenti, i carnet e gli usi singoli che l'azienda vende, quelli del coworking come quelli dello studio: che cos'è un uso, quanti usi, quanto restano validi e il prezzo. Ogni voce apre la pagina che la modifica, e la scheda di un membro mostra ciò che possiede. Attivato, una prenotazione oltre la quota del mese usa i carnet del membro, prima quelli che scadono prima, e un annullamento restituisce gli usi."
+   ],
+   "performanceTraces": [
+    "Tempi dei moduli",
+    "Invia all'installazione quanto impiega ogni modulo a comparire e cosa attende (dati, chiamate al server, attività lunghe, fotogrammi lenti), senza alcun dato personale, per chi ha le segnalazioni di errore consentite in Privacy. L'operatore dell'installazione vede, per modulo, dove è andato il tempo."
    ]
   },
   "process": {

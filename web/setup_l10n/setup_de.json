@@ -973,5 +973,19 @@
  "optSessionGivenBack": "Die Sitzung kommt zurück",
  "optPlaces": "{n} Plätze",
  "optPeople": "{n} Personen",
- "optNoMinimum": "Kein Minimum (Standard)"
+ "optNoMinimum": "Kein Minimum (Standard)",
+ "traceTimingsPerHour": "Formularzeiten pro Person und Stunde",
+ "traceTimingsPerHourHint": "Wo ein Unternehmen Formularzeiten einschaltet: wie viele eine angemeldete Person in einer Stunde senden darf, über alle ihre Geräte zusammen. Keine schaltet sie ab. Einstellbar in den Einstellungen der App.",
+ "traceTimingMinMs": "Kürzeste gespeicherte Formularzeit",
+ "traceTimingMinMsHint": "Ein kürzerer Teil eines Formulars wird nicht gespeichert; die Zeit bis zur Anzeige des Formulars immer. Einstellbar in den Einstellungen der App.",
+ "traceTimingsRetention": "Formularzeiten aufbewahrt für",
+ "traceTimingsRetentionHint": "Wie lange diese Installation Formularzeiten aufbewahrt, bevor sie gelöscht werden. Einstellbar in den Einstellungen der App.",
+ "traceTimingsBatchMax": "Formularzeiten pro Sendung",
+ "traceTimingsBatchMaxHint": "Wie viele Zeiten eine Sendung höchstens enthält; die App sendet in kleineren Paketen. Einstellbar in den Einstellungen der App.",
+ "optTimingsOff": "Keine (Formularzeiten aus)",
+ "optMsAll": "Jede Dauer",
+ "optMs": "{n} ms",
+ "optMsDefault": "{n} ms (Standard)",
+ "optCount": "{n}",
+ "optCountDefault": "{n} (Standard)"
 }
