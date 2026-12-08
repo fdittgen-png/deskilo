@@ -14,7 +14,6 @@ import '../../../../core/ui/form_kit.dart';
 import '../../domain/invoice_goods.dart';
 import '../../domain/invoice_services.dart';
 import '../../domain/line_unit.dart';
-import '../../domain/payment_term_profile.dart';
 import '../../domain/standalone_invoice.dart';
 import '../../domain/vat_rates_in_force.dart';
 import '../../providers/line_unit_offer.dart';
@@ -127,7 +126,6 @@ class DocumentComposer extends ConsumerWidget {
     required this.onChanged,
     this.pieces = false,
     this.onReferenceChanged,
-    this.offersTerms = true,
   });
 
   final String workspaceId;
@@ -151,9 +149,6 @@ class DocumentComposer extends ConsumerWidget {
   /// Called when the reference or order is typed, for a screen that must know (an invoice's preview goes stale).
   final VoidCallback? onReferenceChanged;
 
-  /// Whether the document names payment terms (#4712); an order does not before it is invoiced (#4623).
-  final bool offersTerms;
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
@@ -174,7 +169,7 @@ class DocumentComposer extends ConsumerWidget {
     final units = ref.watch(lineUnitOfferProvider((workspaceId: workspaceId, itemId: null, supplierId: null, use: LineUnitUse.sell, builtIn: const <LineUnit>[]))).units;
     final typed = onReferenceChanged ?? () {};
     // #4712 -- the payment-term profiles the document may name
-    final terms = offersTerms ? documentTermsOffer(ref, workspaceId) : const <PaymentTermProfile>[];
+    final terms = documentTermsOffer(ref, workspaceId);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

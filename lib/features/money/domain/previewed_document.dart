@@ -100,8 +100,10 @@ extension QuoteConversionDocument on QuoteConversionPrep {
   /// accepted revision's own. The frozen lines must add up to the total that
   /// was accepted; if they do not, the document is refused with
   /// [StandaloneDraftFact.totalMismatch], never shown with one of the two.
-  PreviewedDocument documentOf(QuoteRevision accepted) {
-    final lines = accepted.frozen;
+  PreviewedDocument documentOf(QuoteRevision accepted) => documentOfLines(accepted.frozen);
+
+  /// The same, from the frozen [lines] of the agreed revision (a quote's accepted one, an order's confirmed one, #4623).
+  PreviewedDocument documentOfLines(List<InvoiceLine> lines) {
     final disagrees = lines.isNotEmpty && _grossOfLines(lines) != acceptedTotalCents;
     final keys = [...missing, if (disagrees && !missing.contains(_totalMismatch)) _totalMismatch];
     if (keys.isNotEmpty) return PreviewedDocument(missing: keys, currency: currency);

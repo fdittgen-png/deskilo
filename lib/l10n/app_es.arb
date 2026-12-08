@@ -15693,6 +15693,31 @@
     }
   },
   "orderIncomplete": "El pedido aún no está completo: {missing}.",
+  "orderInvoice": "Facturar este pedido",
+  "@orderInvoice": {
+    "description": "sales orders: a confirmed order invoiced (#4623 SO3)"
+  },
+  "orderInvoiceConfirmed": "Confirmado: {amount}",
+  "@orderInvoiceConfirmed": {
+    "description": "sales orders: a confirmed order invoiced (#4623 SO3): the total the order froze, formatted with its currency",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "orderInvoiceDiffers": "Esta factura difiere de lo que el pedido fijó (la fecha, los datos del cliente o los datos fiscales cambiaron). Revísela antes de emitirla.",
+  "@orderInvoiceDiffers": {
+    "description": "sales orders: a confirmed order invoiced (#4623 SO3)"
+  },
+  "orderInvoiceIntro": "Revise la factura antes de emitirla. Se hace a partir del pedido confirmado, para las fechas siguientes; no se emite nada hasta que usted confirme.",
+  "@orderInvoiceIntro": {
+    "description": "sales orders: a confirmed order invoiced (#4623 SO3)"
+  },
+  "orderInvoiceNeedsReview": "La factura difiere ahora de lo que el pedido fijó. Revísela de nuevo y confirme que la ha revisado.",
+  "@orderInvoiceNeedsReview": {
+    "description": "sales orders: a confirmed order invoiced (#4623 SO3)"
+  },
   "orderNoCustomers": "Añada primero un cliente facturado: un pedido se toma de uno de ellos.",
   "orderNoInvoiceYet": "Un pedido confirmado no es una factura: no se debe ni se contabiliza nada hasta facturarlo.",
   "orderNotAllowedAction": "No puede hacer esto con los pedidos de esta empresa.",
@@ -15709,6 +15734,10 @@
   "ordersIntro": "Lo que pidieron sus clientes facturados, entre la oferta y la factura. Un pedido confirmado nunca cambia; una modificación es otra revisión. Un pedido no es una factura: no se debe nada hasta que lo facture.",
   "ordersNew": "Nuevo pedido",
   "ordersTitle": "Pedidos de clientes",
+  "ordersToDeliver": "Por entregar",
+  "@ordersToDeliver": {
+    "description": "sales orders: the list filter of the orders with goods left to deliver (#4623 SO4)"
+  },
   "organisationAdd": "Añadir uno de mis negocios",
   "organisationAddNone": "Ninguno de sus negocios puede unirse: cada uno ya está en una organización.",
   "organisationConfirmEnd": "{organisation} termina: {head} vuelve a ser un negocio independiente.",
@@ -28535,10 +28564,18 @@
   "useCatalogueOpen": "Editar donde se gestiona",
   "useCataloguePasses": "Bonos",
   "useCatalogueQuota": "{quota, plural, one{{quota} por {period, select, week{semana} month{mes} other{periodo}}} other{{quota} por {period, select, week{semana} month{mes} other{periodo}}}}",
+  "useCatalogueRestore": "Volver a ofrecer",
+  "useCatalogueRetire": "Dejar de ofrecer",
   "useCatalogueRetired": "Ya no se ofrecen",
   "useCatalogueShare": "{share} de las medias jornadas abiertas del mes",
   "useCatalogueSingles": "Usos únicos",
+  "useCatalogueSoldAs": "Se vende en la caja como {item}",
   "useCatalogueSubtitle": "Todo lo que un cliente compra para usar la empresa. Cada entrada abre la página donde se edita.",
+  "useCatalogueTillItemTaken": "Ese artículo de caja ya vende otro bono.",
+  "useCatalogueTillKey": "Tecla de caja",
+  "useCatalogueTillKeyFailed": "No se pudo guardar la tecla de caja.",
+  "useCatalogueTillKeyNone": "No se vende en la caja",
+  "useCatalogueTillKeyTitle": "{name} en la caja",
   "useCatalogueTitle": "Catálogo de abonos y bonos",
   "useCatalogueUnlimited": "Ilimitado",
   "useCatalogueValidDays": "válido {count, plural, one{{count} día} other{{count} días}}",

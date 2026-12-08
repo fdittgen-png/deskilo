@@ -11,6 +11,7 @@ import '../../../core/data/app_failure_from.dart';
 import '../../../core/failure/app_failure.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../domain/customer_order.dart';
+import 'supabase_standalone_invoice_commands.dart' show setDocumentPaymentTermsRpc;
 
 class SupabaseCustomerOrderRepository implements CustomerOrderRepository {
   const SupabaseCustomerOrderRepository(this._client);
@@ -42,10 +43,11 @@ class SupabaseCustomerOrderRepository implements CustomerOrderRepository {
     required OrderDraftInput input,
     String? orderId,
     int? expectedVersion,
-  }) async => OrderSaved.fromJson(
-    await _asRefusal(
-      () => _client.rpc<Object?>(
-        'save_customer_order_draft_v1',
+  }) async {
+    final saved = OrderSaved.fromJson(
+      await _asRefusal(
+        () => _client.rpc<Object?>(
+          'save_customer_order_draft_v1',
         params: {
           'p_workspace_id': workspaceId,
           'p_order_id': orderId,
@@ -58,8 +60,25 @@ class SupabaseCustomerOrderRepository implements CustomerOrderRepository {
           'p_lines': [for (final l in input.lines) l.toWire()],
         },
       ),
-    ),
-  );
+      ),
+    );
+    // #4712 -- the terms the order names, on the draft just saved (1122)
+    final terms = input.terms;
+    if (terms != null) {
+      await _asRefusal(
+        () => _client.rpc<Object?>(
+          setDocumentPaymentTermsRpc,
+          params: {
+            'p_workspace_id': workspaceId,
+            'p_document': 'order',
+            'p_document_id': saved.orderId,
+            'p_profile_id': terms.profileId,
+          },
+        ),
+      );
+    }
+    return saved;
+  }
 
   @override
   Future<OrderConfirmed> confirm(
@@ -121,6 +140,48 @@ class SupabaseCustomerOrderRepository implements CustomerOrderRepository {
     ),
   );
 
+  @override
+  Future<QuoteConversionPrep> prepareInvoice(
+    String workspaceId,
+    String orderId, {
+    required DateTime serviceDate,
+    required DateTime dueOn,
+  }) async => QuoteConversionPrep.fromJson(
+    await _asRefusal(
+      () => _client.rpc<Object?>(
+        'prepare_order_invoice_v1',
+        params: {
+          'p_workspace_id': workspaceId,
+          'p_order_id': orderId,
+          'p_service_date': isoDay(serviceDate),
+          'p_due_on': isoDay(dueOn),
+        },
+      ),
+    ),
+  );
+
+  @override
+  Future<QuoteConverted> invoice(
+    String workspaceId,
+    String orderId, {
+    required int draftRevision,
+    required String requestId,
+    String? reviewedDigest,
+  }) async => QuoteConverted.fromJson(
+    await _asRefusal(
+      () => _client.rpc<Object?>(
+        'invoice_customer_order_v1',
+        params: {
+          'p_workspace_id': workspaceId,
+          'p_order_id': orderId,
+          'p_draft_revision': draftRevision,
+          'p_request_id': requestId,
+          'p_reviewed_digest': reviewedDigest,
+        },
+      ),
+    ),
+  );
+
   /// The server's refusals of 1115 by code, the quotes' own: DKQ02 stale,
   /// DKQ01/DKQ03/DKQ05 the state, DKQ06 and DKI01 an incomplete order (the
   /// detail names the facts), DKQ10 switched off, DKN01 and DKQ07 not allowed.
@@ -134,6 +195,7 @@ class SupabaseCustomerOrderRepository implements CustomerOrderRepository {
       if (failure is! Refusal) rethrow;
       final kind = switch (failure.code) {
         DkCode.dkq02 => OrderRefusalKind.stale,
+        DkCode.dkq08 => OrderRefusalKind.needsReview,
         DkCode.dkq01 || DkCode.dkq03 || DkCode.dkq05 => OrderRefusalKind.state,
         DkCode.dkq06 || DkCode.dki01 => OrderRefusalKind.incomplete,
         DkCode.dkq10 => OrderRefusalKind.featureOff,

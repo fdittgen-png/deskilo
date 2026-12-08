@@ -29,6 +29,11 @@ import 'lint_sources.dart';
 /// `function` re-created after being patched, each verified by hand.
 /// Recorded as `function@recreating-migration`.
 const _reviewed = {
+  // #4718 P4: 1123 restates session_entitlement_take from the LIVE dev body (pg_get_functiondef at schema 1120, the
+  // snapshot), carrying 1116's patch (only what is counted in sessions) and adding, with the catalogue on, the passes
+  // counted in hours, spent by the session's length (price_units_in). Probed on dev with 724 (red first), 677, 679, 681,
+  // 718 and the schema-wide set, rolled back.
+  'session_entitlement_take@1123',
   // #4690 step 5: 1110 restates enforce_one_place from the LIVE dev body (pg_get_functiondef at schema 1108), carried
   // verbatim with every earlier patch, adding `not new.rented` and `not r.rented`: a booking of a place rented to a
   // billing customer neither meets the member's one-place rule nor counts against it. Probed on dev with 710 (red

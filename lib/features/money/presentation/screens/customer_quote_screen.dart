@@ -359,7 +359,8 @@ class _Content extends ConsumerWidget {
             source: GoodsDeliverySource.quote,
             sourceId: quote.id,
             lines: goodsLinesOfQuote(shown.lines),
-            canDeliver: canIssue && quote.status == QuoteStatus.accepted,
+            // #4623 SO4 -- a quote with an order that stands delivers through its order
+            canDeliver: canIssue && quote.status == QuoteStatus.accepted && !quote.invoicedFromOrder,
             sourceNumber: quote.reference ?? '',
             customer: (name: names[quote.subjectId] ?? '', address: ''),
           ),

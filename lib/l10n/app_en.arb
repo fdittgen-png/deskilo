@@ -35773,6 +35773,31 @@
       }
     }
   },
+  "orderInvoice": "Invoice this order",
+  "@orderInvoice": {
+    "description": "sales orders: a confirmed order invoiced (#4623 SO3)"
+  },
+  "orderInvoiceConfirmed": "Confirmed: {amount}",
+  "@orderInvoiceConfirmed": {
+    "description": "sales orders: a confirmed order invoiced (#4623 SO3): the total the order froze, formatted with its currency",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "orderInvoiceDiffers": "This invoice differs from what the order froze (the date, the customer's details or the tax facts changed). Review it before issuing.",
+  "@orderInvoiceDiffers": {
+    "description": "sales orders: a confirmed order invoiced (#4623 SO3)"
+  },
+  "orderInvoiceIntro": "Check the invoice before it is issued. It is made from the confirmed order, for the dates below; nothing is issued until you confirm.",
+  "@orderInvoiceIntro": {
+    "description": "sales orders: a confirmed order invoiced (#4623 SO3)"
+  },
+  "orderInvoiceNeedsReview": "The invoice now differs from what the order froze. Check it again and confirm that you reviewed it.",
+  "@orderInvoiceNeedsReview": {
+    "description": "sales orders: a confirmed order invoiced (#4623 SO3)"
+  },
   "orderNoCustomers": "Add a billing customer first: an order is taken from one.",
   "@orderNoCustomers": {
     "description": "sales orders: the orders list, editor and page (#4623)"
@@ -35851,6 +35876,10 @@
   "ordersTitle": "Sales orders",
   "@ordersTitle": {
     "description": "sales orders: the orders list, editor and page (#4623)"
+  },
+  "ordersToDeliver": "To deliver",
+  "@ordersToDeliver": {
+    "description": "sales orders: the list filter of the orders with goods left to deliver (#4623 SO4)"
   },
   "organisationAdd": "Add one of my businesses",
   "@organisationAdd": {
@@ -63502,6 +63531,14 @@
       }
     }
   },
+  "useCatalogueRestore": "Offer again",
+  "@useCatalogueRestore": {
+    "description": "Catalogue page (#4718): offers an entry that was no longer offered again."
+  },
+  "useCatalogueRetire": "No longer offer",
+  "@useCatalogueRetire": {
+    "description": "Catalogue page (#4718): stops offering an entry edited in place; it moves under No longer offered."
+  },
   "useCatalogueRetired": "No longer offered",
   "@useCatalogueRetired": {
     "description": "#4718: section heading: entries no longer offered."
@@ -63520,9 +63557,45 @@
   "@useCatalogueSingles": {
     "description": "#4718: section heading: single uses."
   },
+  "useCatalogueSoldAs": "Sold at the till as {item}",
+  "@useCatalogueSoldAs": {
+    "description": "Catalogue page (#4718): under a pass, the till item that sells it.",
+    "placeholders": {
+      "item": {
+        "type": "String",
+        "example": "Carnet at the counter"
+      }
+    }
+  },
   "useCatalogueSubtitle": "Everything a customer buys to use the business. Each entry opens the page where it is edited.",
   "@useCatalogueSubtitle": {
     "description": "#4718: the sentence under the catalogue page title."
+  },
+  "useCatalogueTillItemTaken": "That till item already sells another pass.",
+  "@useCatalogueTillItemTaken": {
+    "description": "Catalogue page (#4718): refusal when the till item already sells another pass."
+  },
+  "useCatalogueTillKey": "Till key",
+  "@useCatalogueTillKey": {
+    "description": "Catalogue page (#4718): names the till item that sells a carnet or a day package."
+  },
+  "useCatalogueTillKeyFailed": "The till key could not be saved.",
+  "@useCatalogueTillKeyFailed": {
+    "description": "Catalogue page (#4718): the till key was not saved."
+  },
+  "useCatalogueTillKeyNone": "Not sold at the till",
+  "@useCatalogueTillKeyNone": {
+    "description": "Catalogue page (#4718): the choice that sells the pass at no till item."
+  },
+  "useCatalogueTillKeyTitle": "{name} at the till",
+  "@useCatalogueTillKeyTitle": {
+    "description": "Catalogue page (#4718): title of the dialog naming the till item of a pass.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Carnet 10"
+      }
+    }
   },
   "useCatalogueTitle": "Passes and memberships catalogue",
   "@useCatalogueTitle": {

@@ -15,6 +15,10 @@ begin
   if v_o.status <> 'confirmed' then
     raise exception 'only a confirmed order that was not invoiced is cancelled' using errcode = 'DKQ03';
   end if;
+  if exists (select 1 from public.goods_deliveries d
+              where d.workspace_id = p_workspace_id and d.source_kind = 'order' and d.source_id = v_o.id) then
+    raise exception 'goods were delivered from this order: invoice it' using errcode = 'DKQ03';
+  end if;
   if char_length(coalesce(btrim(p_reason), '')) > 500 then
     raise exception 'the reason is too long' using errcode = 'DKQ06', detail = 'reason';
   end if;

@@ -21,7 +21,9 @@ FakeCustomerOrderRepository demoCustomerOrders(DemoFixture fixture, DemoSpaceKey
     (_made[fixture] ??= {}).putIfAbsent(key, () {
       final now = fixture.seededAt;
       final quotes = fixture.stores.at(key).customerQuotes;
-      final orders = FakeCustomerOrderRepository(clock: () => now)..quoteOf = quotes.forOrder;
+      final orders = FakeCustomerOrderRepository(clock: () => now)
+        ..quoteOf = quotes.forOrder
+        ..quoteInvoiced = quotes.convertedByOrder;
       quotes.orderOf = orders.orderOfQuote;
       if (key != DemoSpaceKey.home) return orders;
       final today = DateTime(now.year, now.month, now.day);

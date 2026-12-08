@@ -27478,6 +27478,26 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get orderInvoice => 'Facturer cette commande';
+
+  @override
+  String orderInvoiceConfirmed(String amount) {
+    return 'Confirmé : $amount';
+  }
+
+  @override
+  String get orderInvoiceDiffers =>
+      'Cette facture diffère de ce que la commande a figé (la date, les coordonnées du client ou les faits fiscaux ont changé). Vérifiez-la avant de l\'émettre.';
+
+  @override
+  String get orderInvoiceIntro =>
+      'Vérifiez la facture avant qu\'elle soit émise. Elle est faite à partir de la commande confirmée, pour les dates ci-dessous ; rien n\'est émis avant votre confirmation.';
+
+  @override
+  String get orderInvoiceNeedsReview =>
+      'La facture diffère désormais de ce que la commande a figé. Vérifiez-la de nouveau et confirmez l\'avoir examinée.';
+
+  @override
   String get orderNoCustomers =>
       'Ajoutez d\'abord un client facturé : une commande est prise auprès de l\'un d\'eux.';
 
@@ -27538,6 +27558,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get ordersTitle => 'Commandes clients';
+
+  @override
+  String get ordersToDeliver => 'À livrer';
 
   @override
   String get organisationAdd => 'Ajouter une de mes entreprises';
@@ -49508,6 +49531,12 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get useCatalogueRestore => 'Proposer de nouveau';
+
+  @override
+  String get useCatalogueRetire => 'Ne plus proposer';
+
+  @override
   String get useCatalogueRetired => 'Plus proposés';
 
   @override
@@ -49519,8 +49548,32 @@ class AppLocalizationsFr extends AppLocalizations {
   String get useCatalogueSingles => 'Usages uniques';
 
   @override
+  String useCatalogueSoldAs(String item) {
+    return 'Vendu à la caisse comme $item';
+  }
+
+  @override
   String get useCatalogueSubtitle =>
       'Tout ce qu\'un client achète pour utiliser l\'entreprise. Chaque entrée ouvre la page où elle se modifie.';
+
+  @override
+  String get useCatalogueTillItemTaken =>
+      'Cet article de caisse vend déjà un autre carnet.';
+
+  @override
+  String get useCatalogueTillKey => 'Touche de caisse';
+
+  @override
+  String get useCatalogueTillKeyFailed =>
+      'La touche de caisse n\'a pas pu être enregistrée.';
+
+  @override
+  String get useCatalogueTillKeyNone => 'Pas vendu à la caisse';
+
+  @override
+  String useCatalogueTillKeyTitle(String name) {
+    return '$name à la caisse';
+  }
 
   @override
   String get useCatalogueTitle => 'Catalogue des abonnements et carnets';

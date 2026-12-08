@@ -19,11 +19,15 @@ import 'package:deskilo/features/money/presentation/screens/customer_order_scree
 import 'package:deskilo/features/money/presentation/screens/customer_orders_screen.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/customer_order_providers.dart';
+import 'package:deskilo/features/money/providers/goods_delivery_providers.dart';
+import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
@@ -65,12 +69,14 @@ Future<_Setup> _open(
   Set<WorkspacePermission>? permissions,
   bool withOrders = true,
   Size size = const Size(900, 1600),
+  FakeCustomerOrderRepository Function(DateTime Function() clock)? ordersOf,
+  List<Override> extra = const [],
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   var clockNow = _now;
-  final orders = FakeCustomerOrderRepository(clock: () => clockNow);
+  final orders = (ordersOf ?? (clock) => FakeCustomerOrderRepository(clock: clock))(() => clockNow);
   final customers = FakeBillingCustomerRepository();
   final router = GoRouter(
     routes: [
@@ -79,6 +85,7 @@ Future<_Setup> _open(
       GoRoute(path: '/money/orders/:id', builder: (_, s) => Text('detail-${s.pathParameters['id']}')),
       GoRoute(path: '/money/orders/:id/edit', builder: (_, s) => Text('edit-${s.pathParameters['id']}')),
       GoRoute(path: '/money/quotes/:id', builder: (_, s) => Text('quote-${s.pathParameters['id']}')),
+      GoRoute(path: '/invoices/:id', builder: (_, s) => Text('invoice-${s.pathParameters['id']}')),
     ],
   );
   await pumpApp(
@@ -88,6 +95,7 @@ Future<_Setup> _open(
     overrides: [
       ...standardTestOverrides(),
       customerOrderRepositoryProvider.overrideWithValue(orders),
+      ...extra,
       billingCustomerRepositoryProvider.overrideWithValue(customers),
       myPermissionsProvider.overrideWithValue(
         permissions ?? const {WorkspacePermission.issueInvoices, WorkspacePermission.viewFinances},
@@ -208,8 +216,9 @@ void main() {
     expect(find.byKey(const ValueKey('order-total')), findsOneWidget);
     expect(find.byKey(const ValueKey('order-wanted-by')), findsOneWidget);
     expect(find.byKey(const ValueKey('order-no-invoice-yet')), findsOneWidget);
-    // a confirmed order has no main action: nothing to confirm
-    expect(find.byType(BottomActionBar), findsNothing);
+    // a confirmed order's main action is its invoice (#4623 SO3): nothing is left to confirm
+    expect(_inBar('order-invoice'), findsOneWidget);
+    expect(_inBar('order-confirm'), findsNothing);
     await _more(tester, 'order-amend');
     expect(setup.orders.calls, contains('amend'));
     final after = await setup.orders.orderById(setup.workspaceId, 'order-1');
@@ -291,6 +300,7 @@ void main() {
       lines: const [_aprons],
       customerReference: 'PO-77',
       notes: '',
+      termsProfileId: null,
     );
     final made = await setup.orders.fromQuote(setup.workspaceId, 'quote-9');
     expect(made.orderId, 'order-3');
@@ -302,4 +312,176 @@ void main() {
     await _settle(tester);
     expect(find.text('quote-quote-9'), findsOneWidget);
   });
+
+  group('#4623 SO3 a confirmed order is invoiced once', () {
+    testWidgets('the invoice is checked against what the order froze, issued once, and the order then opens it', (
+      tester,
+    ) async {
+      final setup = await _open(tester, const CustomerOrderScreen(orderId: 'order-1'));
+      await tester.tap(_inBar('order-invoice'));
+      await _settle(tester);
+      expect(find.text(_en.orderInvoiceIntro), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('order-invoice-check')));
+      await _settle(tester);
+      expect(find.byKey(const ValueKey('order-invoice-accepted')), findsOneWidget);
+      expect(find.textContaining('345.60'), findsWidgets, reason: 'the total the order froze');
+      expect(find.byKey(const ValueKey('order-invoice-document')), findsOneWidget, reason: 'the frozen lines and their tax');
+      await tester.tap(find.byKey(const ValueKey('order-invoice-issue')));
+      await _settle(tester);
+      expect(find.byKey(const ValueKey('order-invoice-done')), findsOneWidget);
+      expect(setup.orders.calls.where((c) => c == 'invoice'), hasLength(1));
+      final again = await setup.orders.invoice(setup.workspaceId, 'order-1', draftRevision: 1, requestId: 'another');
+      expect((again.invoiceId, again.replayed), ('demo-order-invoice-order-1', true));
+      final order = await setup.orders.orderById(setup.workspaceId, 'order-1');
+      expect(order.status, OrderStatus.invoiced);
+      await tester.tap(find.byKey(const ValueKey('order-invoice-open')));
+      await _settle(tester);
+      expect(find.text('invoice-demo-order-invoice-order-1'), findsOneWidget);
+    });
+
+    testWidgets('an invoiced order opens its invoice and offers no correction', (tester) async {
+      final setup = await _open(tester, const CustomerOrderScreen(orderId: 'order-1'));
+      await setup.orders.invoice(setup.workspaceId, 'order-1', draftRevision: 1, requestId: 'r-1');
+      ProviderScope.containerOf(tester.element(find.byType(Scaffold).first))
+          .invalidate(customerOrderProvider((workspaceId: setup.workspaceId, orderId: 'order-1')));
+      await _settle(tester);
+      expect(_inBar('order-open-invoice'), findsOneWidget);
+      expect(_inBar('order-invoice'), findsNothing);
+      await expectLater(
+        setup.orders.cancel(setup.workspaceId, 'order-1', reason: 'late'),
+        throwsA(isA<OrderRefusal>()),
+      );
+    });
+
+    testWidgets('a draft, and a confirmed order with an open amendment, offer no invoice', (tester) async {
+      final setup = await _open(tester, const CustomerOrderScreen(orderId: 'order-2'));
+      expect(_inBar('order-invoice'), findsNothing);
+      await setup.orders.amend(setup.workspaceId, 'order-1');
+      await expectLater(
+        setup.orders.prepareInvoice(setup.workspaceId, 'order-1', serviceDate: _now, dueOn: _now),
+        throwsA(isA<OrderRefusal>()),
+      );
+    });
+
+    testWidgets('a lost answer to the invoicing is looked up in the order: the invoice is found, never issued twice', (
+      tester,
+    ) async {
+      final setup = await _open(
+        tester,
+        const CustomerOrderScreen(orderId: 'order-1'),
+        ordersOf: (clock) => _LostAfterInvoice(clock: clock),
+      );
+      await tester.tap(_inBar('order-invoice'));
+      await _settle(tester);
+      await tester.tap(find.byKey(const ValueKey('order-invoice-check')));
+      await _settle(tester);
+      await tester.tap(find.byKey(const ValueKey('order-invoice-issue')));
+      await _settle(tester);
+      expect(find.byKey(const ValueKey('order-invoice-done')), findsOneWidget);
+      expect(setup.orders.calls.where((c) => c == 'invoice'), hasLength(1));
+    });
+  });
+
+  group('#4623 SO4 goods are delivered from the order', () {
+    const mugs = StandaloneLine(
+      description: 'Mugs',
+      quantity: '2',
+      unitCode: 'piece',
+      unitLabel: 'pc',
+      unEceCode: 'C62',
+      unitPrice: '10',
+      supply: 'goods',
+    );
+    final features = enabledFeaturesSyncProvider.overrideWithValue({
+      WorkspaceFeature.salesOrders,
+      WorkspaceFeature.goodsDelivery,
+    });
+
+    testWidgets('a confirmed order of goods shows its deliveries, delivered from the order', (tester) async {
+      final port = _Deliveries();
+      final setup = await _open(
+        tester,
+        const CustomerOrderScreen(orderId: 'order-3'),
+        extra: [features, goodsDeliveryPortProvider.overrideWithValue(port)],
+      );
+      setup.orders.seedConfirmed(setup.workspaceId, subjectId: 'c-1', lines: const [mugs], orderedOn: _now);
+      ProviderScope.containerOf(tester.element(find.byType(Scaffold).first))
+          .invalidate(customerOrderProvider((workspaceId: setup.workspaceId, orderId: 'order-3')));
+      await _settle(tester);
+      expect(find.byKey(const ValueKey('goods-delivery')), findsOneWidget);
+      await tester.ensureVisible(find.byKey(const ValueKey('goods-deliver')));
+      await tester.tap(find.byKey(const ValueKey('goods-deliver')));
+      await _settle(tester);
+      final confirm = find.byKey(const ValueKey('goods-delivery-confirm'));
+      if (confirm.evaluate().isNotEmpty) {
+        await tester.tap(confirm);
+        await _settle(tester);
+      }
+      expect(port.asked.map((a) => a.$1), everyElement(GoodsDeliverySource.order));
+    });
+
+    testWidgets('an order of services, or a draft, shows no deliveries', (tester) async {
+      await _open(
+        tester,
+        const CustomerOrderScreen(orderId: 'order-1'),
+        extra: [features, goodsDeliveryPortProvider.overrideWithValue(_Deliveries())],
+      );
+      expect(find.byKey(const ValueKey('goods-delivery')), findsNothing);
+    });
+
+    testWidgets('the list filters the orders with goods left to deliver', (tester) async {
+      // on a phone each order is a card keyed by its id
+      final setup = await _open(tester, const CustomerOrdersScreen(), extra: [features], size: const Size(390, 844));
+      setup.orders
+        ..seedConfirmed(setup.workspaceId, subjectId: 'c-1', lines: const [mugs], orderedOn: _now)
+        ..seedConfirmed(setup.workspaceId, subjectId: 'c-1', lines: const [mugs], orderedOn: _now)
+        ..markDelivered('order-4');
+      ProviderScope.containerOf(tester.element(find.byType(Scaffold).first))
+          .invalidate(customerOrdersProvider(setup.workspaceId));
+      await _settle(tester);
+      expect(find.textContaining(_en.ordersToDeliver), findsWidgets);
+      await tester.tap(find.byKey(const ValueKey('records-chip-to-deliver')));
+      await _settle(tester);
+      expect(find.byKey(const ValueKey('order-row-order-3')), findsOneWidget);
+      expect(find.byKey(const ValueKey('order-row-order-4')), findsNothing, reason: 'all of it was delivered');
+      expect(find.byKey(const ValueKey('order-row-order-1')), findsNothing, reason: 'an order of services delivers no goods');
+    });
+  });
+}
+
+/// A delivery port that records what was asked of it: the source and the lines.
+class _Deliveries implements GoodsDeliveryPort {
+  final asked = <(GoodsDeliverySource, String)>[];
+
+  @override
+  Future<List<GoodsDelivery>> deliveries(String workspaceId, GoodsDeliverySource source, String sourceId) async => const [];
+
+  @override
+  Future<DeliveryMade> deliver(
+    String workspaceId,
+    GoodsDeliverySource source,
+    String sourceId, {
+    required Map<String, ExactQuantity> lines,
+    required String requestId,
+  }) async {
+    asked.add((source, sourceId));
+    return const DeliveryMade(deliveryId: 'd1', replayed: false);
+  }
+}
+
+/// A server that invoiced the order and whose answer was lost on the way back.
+class _LostAfterInvoice extends FakeCustomerOrderRepository {
+  _LostAfterInvoice({required super.clock});
+
+  @override
+  Future<QuoteConverted> invoice(
+    String workspaceId,
+    String orderId, {
+    required int draftRevision,
+    required String requestId,
+    String? reviewedDigest,
+  }) async {
+    await super.invoice(workspaceId, orderId, draftRevision: draftRevision, requestId: requestId);
+    throw StateError('the answer was lost');
+  }
 }

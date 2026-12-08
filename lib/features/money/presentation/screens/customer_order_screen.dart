@@ -25,8 +25,11 @@ import '../../../../core/ui/kit/page_more_menu.dart';
 import '../../../../core/ui/kit/page_title.dart';
 import '../../application/customer_order_commands.dart';
 import '../../domain/customer_order.dart';
+import '../../domain/goods_delivery.dart';
 import '../../providers/billing_customer_providers.dart';
 import '../../providers/customer_order_providers.dart';
+import '../goods_delivery_section.dart';
+import '../orders/order_invoice_sheet.dart';
 import '../orders/order_page_parts.dart';
 import '../orders/order_text.dart';
 import '../quotes/quote_text.dart';
@@ -113,10 +116,38 @@ class _CustomerOrderScreenState extends ConsumerState<CustomerOrderScreen> {
   }
 
   /// What the issuer does now, the main action last: a draft is edited and confirmed.
+  /// The invoicing sheet; the order is read again when it closes with something done.
+  Future<void> _invoice(String workspaceId, CustomerOrder order) async {
+    final done = await OrderInvoicing.show(context, workspaceId: workspaceId, order: order);
+    if (!done || !mounted) return;
+    ref
+      ..invalidate(customerOrdersProvider(workspaceId))
+      ..invalidate(customerOrderProvider((workspaceId: workspaceId, orderId: widget.orderId)));
+  }
+
   List<Widget> _actions(String workspaceId, CustomerOrder order) {
     final l10n = context.l10n;
     final draft = order.draft;
-    if (draft == null) return const [];
+    // #4623 SO3 -- a confirmed order is invoiced; an invoiced one opens its invoice
+    if (order.invoice case final invoice?) {
+      return [
+        FilledButton(
+          key: const ValueKey('order-open-invoice'),
+          onPressed: () => context.go(Routes.invoice(invoice.id)),
+          child: Text(l10n.quoteConvertOpenInvoice, textAlign: TextAlign.center),
+        ),
+      ];
+    }
+    if (draft == null) {
+      if (order.status != OrderStatus.confirmed) return const [];
+      return [
+        FilledButton(
+          key: const ValueKey('order-invoice'),
+          onPressed: _busy ? null : () => unawaited(_invoice(workspaceId, order)),
+          child: Text(l10n.orderInvoice, textAlign: TextAlign.center),
+        ),
+      ];
+    }
     return [
       OutlinedButton(
         key: const ValueKey('order-edit'),
@@ -149,7 +180,7 @@ class _CustomerOrderScreenState extends ConsumerState<CustomerOrderScreen> {
     // they stay away, so nothing is offered on an answer of before.
     // #4414 kept: a guard on the actions, the failure is drawn by AsyncReadBody
     final order = read == null || read.hasError ? null : read.value;
-    final acts = id != null && order != null && canIssue && order.openForActions;
+    final acts = id != null && order != null && canIssue && (order.openForActions || order.invoice != null);
     final actions = acts ? _actions(id, order) : const <Widget>[];
     return Scaffold(
       appBar: AppBar(
@@ -192,6 +223,10 @@ class _Content extends ConsumerWidget {
   /// What the last action answered when it was not done.
   final String? said;
 
+  /// #4623 SO4 -- the revision the goods are delivered from: the one in force, once the order stands.
+  OrderRevision? get _delivered =>
+      order.status == OrderStatus.confirmed || order.status == OrderStatus.invoiced ? order.current : null;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final names = quoteCustomerNames(
@@ -212,6 +247,19 @@ class _Content extends ConsumerWidget {
           ),
         OrderSummaryCard(order: order, customer: names[order.subjectId]),
         if (shown != null) ...[const SizedBox(height: AppSpacing.md), OrderLinesCard(shown: shown)],
+        // #4623 SO4 -- the order's goods leave on deliveries of their own
+        if (_delivered case final inForce? when MoneyViewData.gates(ref).goodsDeliveryOn) ...[
+          const SizedBox(height: AppSpacing.md),
+          GoodsDeliverySection(
+            workspaceId: workspaceId,
+            source: GoodsDeliverySource.order,
+            sourceId: order.id,
+            lines: goodsLinesOfQuote(inForce.lines),
+            canDeliver: MoneyViewData.purchasePermissionNames(ref).contains('issueInvoices'),
+            sourceNumber: order.reference ?? '',
+            customer: (name: names[order.subjectId] ?? '', address: ''),
+          ),
+        ],
         if (order.revisions.length > 1) ...[const SizedBox(height: AppSpacing.md), OrderRevisionsCard(order: order)],
       ],
     );

@@ -3034,11 +3034,13 @@ Tout ce qu'un client achète pour utiliser l'entreprise figure sur une seule pag
 
 1. Activez **Catalogue des abonnements et carnets** dans **Paramètres**, puis **Fonctionnalités**.
 2. Ouvrez **Paramètres**, puis **Données de base**, puis **Catalogue des abonnements et carnets**. **Abonnements**, **Carnets** et **Usages uniques** listent ce qui est proposé ; **Plus proposés** liste le reste.
-3. Touchez une entrée pour ouvrir la page où elle se modifie : les parts et tranches tarifaires, les carnets et les forfaits de jours sur la page de facturation, les pass invités, ou les carnets et abonnements du studio.
+3. Touchez un carnet ou un abonnement du studio pour le modifier ici ; **Ajouter un produit** en crée un, le bouton d'archive cesse de le proposer et **Proposer de nouveau** le remet en vente. Les parts et tranches tarifaires, les carnets, les forfaits de jours et les pass invités ouvrent toujours la page où ils se modifient.
 4. Sur la fiche d'un membre, **Ce qu'il détient** montre son abonnement en cours et les usages qu'il lui reste dans chaque unité.
+5. Avec la caisse activée, le bouton de caisse d'un carnet ou d'un forfait de jours désigne l'article de caisse qui le vend. Vendre cet article à la caisse donne au client le carnet ou les demi-journées en plus du mois ; un ticket corrigé les reprend.
 
 **Bon à savoir**
 
+- Catalogue activé, un carnet compté en heures paie un rendez-vous selon sa durée : un rendez-vous de deux heures en utilise deux, et l'annuler les rend.
 - Un abonnement à une part est tarifé selon la tranche où tombe sa part : changer une tranche change son prix ici.
 - Un forfait de jours est valable jusqu'à la fin du mois de son achat ; un carnet pendant ses mois, ou sans limite.
 - Catalogue activé, une réservation de place au-delà de la part du mois utilise les carnets du membre comptés en demi-journées, ceux qui expirent le plus tôt d'abord ; annuler ou déplacer la réservation rend les demi-journées.
@@ -3327,6 +3329,10 @@ Une commande confirmée ne change jamais. Sous **Corrections**, **Modifier** ouv
 Une commande n'est pas une facture : rien n'est dû, comptabilisé ni payé par elle, et elle ne prend aucun numéro de facture. Qui émet les factures prend et confirme les commandes ; qui lit les finances les voit.
 
 **À partir d'un devis.** Quand le client a accepté un devis, ouvrez-le et choisissez **Créer la commande** : la commande est écrite en brouillon pour le même client, avec les lignes acceptées, le bon de commande du client comme référence et les notes du devis. Vérifiez-la et confirmez-la comme toute commande. La commande affiche **Issue du devis** et le numéro du devis, à un geste du devis ; le devis propose alors **Ouvrir la commande** au lieu de **Facturer ce devis**, car il est facturé par sa commande, jamais à côté. Un devis a au plus une commande : redemander, ou une seconde personne qui demande, ouvre la même commande. Si la commande est annulée, le devis peut de nouveau être facturé directement. Sans les commandes clients, un devis accepté est facturé comme avant.
+
+**Facturée.** Une commande confirmée propose **Facturer cette commande**. Indiquez les dates de prestation et d'échéance et choisissez **Vérifier la facture** : la facture est calculée selon vos propres réglages fiscaux et comparée au total figé par la commande ; si elle diffère (la date, les coordonnées du client ou les faits fiscaux ont changé), vous confirmez l'avoir examinée. **Émettre la facture** l'émet une seule fois : redemander, ou une seconde personne qui demande, donne la même facture, et une réponse qui n'est pas revenue est recherchée dans la commande avant que quoi que ce soit d'autre soit proposé. La facture reprend la référence du client et les **Conditions de paiement** que nomme la commande ; la commande est alors facturée et ouvre sa facture ; elle ne peut plus être modifiée ni annulée. Une commande dont une modification est ouverte est facturée une fois la modification confirmée ou abandonnée. Quand la commande vient d'un devis, le devis est facturé avec elle, par la même facture.
+
+**Livrée.** Quand les marchandises sortent par des livraisons à part, une commande confirmée affiche ses lignes de marchandises avec ce qui reste de chacune ; **Livrer** sort du stock tout ou partie d'une ligne, jamais plus que ce qui reste, et une commande déjà facturée peut encore être livrée. Ce qui a été livré compte sur toute la chaîne : ce que le devis a livré avant la commande, ce que la commande a livré et ce que sa facture a livré sont comptés une seule fois, si bien que rien ne sort deux fois et que la facture ne sort rien. Un devis qui a une commande livre par sa commande. Une commande dont quelque chose a été livré ne s'annule pas : facturez-la, et un avoir ramène ce qui est rendu. Dans la liste, **À livrer** montre les commandes dont des marchandises restent à livrer.
 
 <!-- anchor: user.money.lines.service -->
 ### Choisir une ligne parmi vos services
@@ -4790,6 +4796,7 @@ Vous tenez ce que votre entreprise vend pour payer ses séances : une carte de p
 **Bon à savoir**
 
 - La carte apparaît quand la fonction **Cartes de séances** est active et que vous pouvez gérer les prestations.
+- Avec le **Catalogue des abonnements et carnets** activé, cette page est le catalogue limité à ce qui se compte en séances, et les carnets et abonnements du studio s'y modifient.
 - Une modification vaut pour la prochaine vente. Ce qu'une personne détient déjà garde les conditions de sa vente.
 - Deux produits actifs ne sont jamais vendus comme le même article de caisse.
 - Si quelqu'un a modifié le produit depuis que vous l'avez ouvert, votre modification est refusée et la liste est relue.

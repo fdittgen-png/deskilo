@@ -27437,6 +27437,26 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get orderInvoice => 'Diesen Auftrag berechnen';
+
+  @override
+  String orderInvoiceConfirmed(String amount) {
+    return 'Bestätigt: $amount';
+  }
+
+  @override
+  String get orderInvoiceDiffers =>
+      'Diese Rechnung weicht von dem ab, was der Auftrag festgeschrieben hat (das Datum, die Angaben des Kunden oder die Steuerdaten haben sich geändert). Prüfen Sie sie vor dem Ausstellen.';
+
+  @override
+  String get orderInvoiceIntro =>
+      'Prüfen Sie die Rechnung, bevor sie ausgestellt wird. Sie entsteht aus dem bestätigten Auftrag, für die Daten unten; nichts wird ausgestellt, bevor Sie bestätigen.';
+
+  @override
+  String get orderInvoiceNeedsReview =>
+      'Die Rechnung weicht jetzt von dem ab, was der Auftrag festgeschrieben hat. Prüfen Sie sie erneut und bestätigen Sie, dass Sie sie geprüft haben.';
+
+  @override
   String get orderNoCustomers =>
       'Legen Sie zuerst einen Rechnungskunden an: Ein Auftrag kommt von einem von ihnen.';
 
@@ -27497,6 +27517,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get ordersTitle => 'Kundenaufträge';
+
+  @override
+  String get ordersToDeliver => 'Zu liefern';
 
   @override
   String get organisationAdd => 'Eines meiner Unternehmen hinzufügen';
@@ -49461,6 +49484,12 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get useCatalogueRestore => 'Wieder anbieten';
+
+  @override
+  String get useCatalogueRetire => 'Nicht mehr anbieten';
+
+  @override
   String get useCatalogueRetired => 'Nicht mehr angeboten';
 
   @override
@@ -49472,8 +49501,32 @@ class AppLocalizationsDe extends AppLocalizations {
   String get useCatalogueSingles => 'Einzelnutzungen';
 
   @override
+  String useCatalogueSoldAs(String item) {
+    return 'An der Kasse verkauft als $item';
+  }
+
+  @override
   String get useCatalogueSubtitle =>
       'Alles, was ein Kunde kauft, um das Unternehmen zu nutzen. Jeder Eintrag öffnet die Seite, auf der er bearbeitet wird.';
+
+  @override
+  String get useCatalogueTillItemTaken =>
+      'Dieser Kassenartikel verkauft bereits eine andere Karte.';
+
+  @override
+  String get useCatalogueTillKey => 'Kassentaste';
+
+  @override
+  String get useCatalogueTillKeyFailed =>
+      'Die Kassentaste konnte nicht gespeichert werden.';
+
+  @override
+  String get useCatalogueTillKeyNone => 'Nicht an der Kasse verkauft';
+
+  @override
+  String useCatalogueTillKeyTitle(String name) {
+    return '$name an der Kasse';
+  }
 
   @override
   String get useCatalogueTitle => 'Katalog der Mitgliedschaften und Karten';

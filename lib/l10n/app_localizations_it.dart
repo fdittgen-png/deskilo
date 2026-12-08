@@ -27396,6 +27396,26 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get orderInvoice => 'Fatturare questo ordine';
+
+  @override
+  String orderInvoiceConfirmed(String amount) {
+    return 'Confermato: $amount';
+  }
+
+  @override
+  String get orderInvoiceDiffers =>
+      'Questa fattura differisce da ciò che l\'ordine ha fissato (la data, i dati del cliente o i dati fiscali sono cambiati). La controlli prima di emetterla.';
+
+  @override
+  String get orderInvoiceIntro =>
+      'Controlli la fattura prima che venga emessa. È fatta a partire dall\'ordine confermato, per le date qui sotto; nulla viene emesso finché Lei non conferma.';
+
+  @override
+  String get orderInvoiceNeedsReview =>
+      'La fattura ora differisce da ciò che l\'ordine ha fissato. La controlli di nuovo e confermi di averla esaminata.';
+
+  @override
   String get orderNoCustomers =>
       'Aggiunga prima un cliente fatturato: un ordine si prende da uno di loro.';
 
@@ -27456,6 +27476,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get ordersTitle => 'Ordini clienti';
+
+  @override
+  String get ordersToDeliver => 'Da consegnare';
 
   @override
   String get organisationAdd => 'Aggiungere una delle mie attività';
@@ -49359,6 +49382,12 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get useCatalogueRestore => 'Offrire di nuovo';
+
+  @override
+  String get useCatalogueRetire => 'Non offrire più';
+
+  @override
   String get useCatalogueRetired => 'Non più offerti';
 
   @override
@@ -49370,8 +49399,32 @@ class AppLocalizationsIt extends AppLocalizations {
   String get useCatalogueSingles => 'Usi singoli';
 
   @override
+  String useCatalogueSoldAs(String item) {
+    return 'Venduto alla cassa come $item';
+  }
+
+  @override
   String get useCatalogueSubtitle =>
       'Tutto ciò che un cliente acquista per usare l\'azienda. Ogni voce apre la pagina in cui si modifica.';
+
+  @override
+  String get useCatalogueTillItemTaken =>
+      'Questo articolo di cassa vende già un altro carnet.';
+
+  @override
+  String get useCatalogueTillKey => 'Tasto di cassa';
+
+  @override
+  String get useCatalogueTillKeyFailed =>
+      'Non è stato possibile salvare il tasto di cassa.';
+
+  @override
+  String get useCatalogueTillKeyNone => 'Non venduto alla cassa';
+
+  @override
+  String useCatalogueTillKeyTitle(String name) {
+    return '$name alla cassa';
+  }
 
   @override
   String get useCatalogueTitle => 'Catalogo di abbonamenti e carnet';

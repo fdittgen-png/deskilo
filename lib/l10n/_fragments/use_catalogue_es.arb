@@ -29,5 +29,13 @@
   "priceUnitWeeks": "{count, plural, one{{count} semana} other{{count} semanas}}",
   "priceUnitMonths": "{count, plural, one{{count} mes} other{{count} meses}}",
   "priceUnitYears": "{count, plural, one{{count} año} other{{count} años}}",
-  "priceUnitFlat": "{count, plural, one{{count} tarifa plana} other{{count} tarifas planas}}"
+  "priceUnitFlat": "{count, plural, one{{count} tarifa plana} other{{count} tarifas planas}}",
+  "useCatalogueRetire": "Dejar de ofrecer",
+  "useCatalogueRestore": "Volver a ofrecer",
+  "useCatalogueTillKey": "Tecla de caja",
+  "useCatalogueTillKeyTitle": "{name} en la caja",
+  "useCatalogueTillKeyNone": "No se vende en la caja",
+  "useCatalogueSoldAs": "Se vende en la caja como {item}",
+  "useCatalogueTillItemTaken": "Ese artículo de caja ya vende otro bono.",
+  "useCatalogueTillKeyFailed": "No se pudo guardar la tecla de caja."
 }

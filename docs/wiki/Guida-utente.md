@@ -3034,11 +3034,13 @@ Tutto ciò che un cliente acquista per usare l'azienda è su una sola pagina: gl
 
 1. Attivi **Catalogo di abbonamenti e carnet** in **Impostazioni**, poi **Funzionalità**.
 2. Apra **Impostazioni**, poi **Dati di base**, poi **Catalogo di abbonamenti e carnet**. **Abbonamenti**, **Carnet** e **Usi singoli** elencano ciò che è offerto; **Non più offerti** elenca il resto.
-3. Tocchi una voce per aprire la pagina in cui si modifica: le quote e le fasce tariffarie, i carnet e i pacchetti di giorni nella pagina di fatturazione, i pass ospite, oppure i carnet e gli abbonamenti dello studio.
+3. Tocchi un carnet o un abbonamento dello studio per modificarlo qui; **Aggiungi un prodotto** ne crea uno, il pulsante di archivio smette di offrirlo e **Offrire di nuovo** lo rimette in vendita. Le quote e le fasce tariffarie, i carnet, i pacchetti di giorni e i pass ospite aprono ancora la pagina in cui si modificano.
 4. Nella scheda di un membro, **Ciò che possiede** mostra l'abbonamento in corso e gli usi che gli restano in ogni unità.
+5. Con la cassa attiva, il pulsante di cassa di un carnet o di un pacchetto di giorni indica l'articolo di cassa che lo vende. Vendere quell'articolo alla cassa dà al cliente il carnet o le mezze giornate in più del mese; uno scontrino corretto le riprende.
 
 **Da sapere**
 
+- Con il catalogo attivo, un carnet contato in ore paga un appuntamento in base alla sua durata: un appuntamento di due ore ne usa due, e annullarlo le restituisce.
 - Un abbonamento a quota è tariffato secondo la fascia in cui cade la sua quota: cambiare una fascia ne cambia qui il prezzo.
 - Un pacchetto di giorni è valido fino alla fine del mese in cui è stato acquistato; un carnet per i suoi mesi, o senza scadenza.
 - Con il catalogo attivo, una prenotazione di posto oltre la quota del mese usa i carnet del membro contati in mezze giornate, prima quelli che scadono prima; annullare o spostare la prenotazione restituisce le mezze giornate.
@@ -3327,6 +3329,10 @@ Un ordine confermato non cambia mai. In **Correzioni**, **Modifica** apre un'alt
 Un ordine non è una fattura: nulla è dovuto, registrato o pagato per esso, e non prende alcun numero di fattura. Chi emette fatture prende e conferma gli ordini; chi legge le finanze li vede.
 
 **Da un preventivo.** Quando il cliente ha accettato un preventivo, lo apra e scelga **Creare l'ordine**: l'ordine viene scritto come bozza per lo stesso cliente, con le righe accettate, l'ordine d'acquisto del cliente come riferimento e le note del preventivo. Lo controlli e lo confermi come ogni ordine. L'ordine mostra **Dal preventivo** e il numero del preventivo, a un tocco dal preventivo; il preventivo offre allora **Aprire l'ordine** invece di **Fatturare questo preventivo**, perché viene fatturato dal suo ordine, mai accanto. Un preventivo ha al massimo un ordine: richiederlo, anche da parte di una seconda persona, apre lo stesso ordine. Se l'ordine viene annullato, il preventivo può di nuovo essere fatturato direttamente. Senza gli ordini dei clienti, un preventivo accettato viene fatturato come prima.
+
+**Fatturato.** Un ordine confermato offre **Fatturare questo ordine**. Indichi le date della prestazione e di scadenza e scelga **Controllare la fattura**: la fattura è calcolata secondo le Sue impostazioni fiscali e confrontata con il totale che l'ordine ha fissato; se differisce (la data, i dati del cliente o i dati fiscali sono cambiati), Lei conferma di averla esaminata. **Emettere la fattura** la emette una sola volta: richiederlo, anche da parte di una seconda persona, dà la stessa fattura, e una risposta che non è tornata viene cercata nell'ordine prima di offrire qualsiasi altra cosa. La fattura riporta il riferimento del cliente e le **Condizioni di pagamento** indicate dall'ordine; poi l'ordine è fatturato e apre la sua fattura; non può più essere modificato né annullato. Un ordine con una modifica aperta viene fatturato quando la modifica è confermata o scartata. Quando l'ordine viene da un preventivo, il preventivo è fatturato con esso, con la stessa fattura.
+
+**Consegnato.** Quando le merci escono con consegne proprie, un ordine confermato mostra le sue righe di merci con ciò che resta di ciascuna; **Consegnare** toglie dal magazzino tutta o parte di una riga, mai più di quanto resta, e un ordine già fatturato può ancora essere consegnato. Ciò che è stato consegnato conta lungo tutta la catena: ciò che il preventivo ha consegnato prima dell'ordine, ciò che l'ordine ha consegnato e ciò che la sua fattura ha consegnato si contano una sola volta, così nulla esce due volte e la fattura non toglie nulla. Un preventivo con un ordine consegna tramite il suo ordine. Un ordine da cui è stato consegnato qualcosa non si annulla: lo fatturi, e una nota di credito riporta ciò che viene reso. Nell'elenco, **Da consegnare** mostra gli ordini con merci ancora da consegnare.
 
 <!-- anchor: user.money.lines.service -->
 ### Scegliere una riga tra i propri servizi
@@ -4790,6 +4796,7 @@ Tiene ciò che l'attività vende per pagare le sue sessioni: un carnet di più s
 **Da sapere**
 
 - La scheda compare quando la funzione **Carnet di sessioni** è attiva e può gestire i servizi.
+- Con il **Catalogo di abbonamenti e carnet** attivo, questa pagina è il catalogo limitato a ciò che si conta in sessioni, e i carnet e gli abbonamenti dello studio si modificano lì.
 - Una modifica vale per la prossima vendita. Ciò che una persona possiede già conserva le condizioni con cui è stato venduto.
 - Due prodotti attivi non sono mai venduti come lo stesso articolo di cassa.
 - Se qualcuno ha modificato il prodotto da quando lo ha aperto, la modifica viene rifiutata e l'elenco viene riletto.

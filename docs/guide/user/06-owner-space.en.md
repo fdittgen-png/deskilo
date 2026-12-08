@@ -763,6 +763,7 @@ You keep what your business sells to pay for its sessions: a pass of a number of
 **Good to know**
 
 - The card shows when the **Session passes** feature is on and you may manage the services.
+- With the **Passes and memberships catalogue** on, this page is the catalogue showing only what is counted in sessions, and the studio's passes and memberships are changed there.
 - A change applies to the next sale. What a person already holds keeps the terms it was sold with.
 - Two active products are never sold as the same till item.
 - If someone changed the product since you opened it, your change is refused and the list is read again.

@@ -27164,6 +27164,26 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get orderInvoice => 'Invoice this order';
+
+  @override
+  String orderInvoiceConfirmed(String amount) {
+    return 'Confirmed: $amount';
+  }
+
+  @override
+  String get orderInvoiceDiffers =>
+      'This invoice differs from what the order froze (the date, the customer\'s details or the tax facts changed). Review it before issuing.';
+
+  @override
+  String get orderInvoiceIntro =>
+      'Check the invoice before it is issued. It is made from the confirmed order, for the dates below; nothing is issued until you confirm.';
+
+  @override
+  String get orderInvoiceNeedsReview =>
+      'The invoice now differs from what the order froze. Check it again and confirm that you reviewed it.';
+
+  @override
   String get orderNoCustomers =>
       'Add a billing customer first: an order is taken from one.';
 
@@ -27224,6 +27244,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ordersTitle => 'Sales orders';
+
+  @override
+  String get ordersToDeliver => 'To deliver';
 
   @override
   String get organisationAdd => 'Add one of my businesses';
@@ -48903,6 +48926,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get useCatalogueRestore => 'Offer again';
+
+  @override
+  String get useCatalogueRetire => 'No longer offer';
+
+  @override
   String get useCatalogueRetired => 'No longer offered';
 
   @override
@@ -48914,8 +48943,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String get useCatalogueSingles => 'Single uses';
 
   @override
+  String useCatalogueSoldAs(String item) {
+    return 'Sold at the till as $item';
+  }
+
+  @override
   String get useCatalogueSubtitle =>
       'Everything a customer buys to use the business. Each entry opens the page where it is edited.';
+
+  @override
+  String get useCatalogueTillItemTaken =>
+      'That till item already sells another pass.';
+
+  @override
+  String get useCatalogueTillKey => 'Till key';
+
+  @override
+  String get useCatalogueTillKeyFailed => 'The till key could not be saved.';
+
+  @override
+  String get useCatalogueTillKeyNone => 'Not sold at the till';
+
+  @override
+  String useCatalogueTillKeyTitle(String name) {
+    return '$name at the till';
+  }
 
   @override
   String get useCatalogueTitle => 'Passes and memberships catalogue';
