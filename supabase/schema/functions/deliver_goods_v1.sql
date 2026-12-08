@@ -48,6 +48,11 @@ begin
      where i.id = p_source_id and i.workspace_id = p_workspace_id and i.issued_at is not null and i.voided_at is null
        for update;
     v_invoice := p_source_id;
+    perform 1 from public.customer_orders o
+     where o.workspace_id = p_workspace_id
+       and o.id in (select i.order_id from public.customer_order_invoicings i
+                     where i.workspace_id = p_workspace_id and i.invoice_id = p_source_id)
+       for update;
   elsif p_source_kind = 'quote' then
     perform 1 from public.customer_quotes q
      where q.id = p_source_id and q.workspace_id = p_workspace_id and q.status = 'accepted'
@@ -111,9 +116,12 @@ begin
       - coalesce((select g.delivered from public.goods_delivered(p_workspace_id, p_source_kind, p_source_id) g
                    where g.line_id = v_line_id), 0);
     -- an invoice issued before deliveries were on took its goods out at issue: nothing is left on it
-    if v_invoice is not null and exists (
+    if exists (
          select 1 from public.stock_movements x
-          where x.workspace_id = p_workspace_id and x.invoice_id = v_invoice and x.invoice_line_id = v_line_id
+          where x.workspace_id = p_workspace_id and x.invoice_line_id = v_line_id
+            and x.invoice_id = coalesce(v_invoice, (select i.invoice_id from public.customer_order_invoicings i
+                                                     where p_source_kind = 'order' and i.workspace_id = p_workspace_id
+                                                       and i.order_id = p_source_id))
             and x.reason = 'sale'
             and not exists (select 1 from public.goods_delivery_movements gm where gm.movement_id = x.id)) then
       v_left := 0;

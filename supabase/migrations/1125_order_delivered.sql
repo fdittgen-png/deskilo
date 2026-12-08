@@ -10,6 +10,8 @@
 --   * What a line has had delivered is counted across the chain, whichever document a delivery was made from: an order
 --     counts its quote's deliveries and its invoice's; an invoice counts its quote's and its order's. Nothing leaves twice.
 --   * A quote with an order that stands delivers through its order, never beside it (DKJ02).
+--   * An order's deliveries and its invoice's take turns under the order's lock, and an order whose invoice took its
+--     goods out at issue (deliveries were off then) has nothing left to deliver.
 --   * A void and a credit note bring back what an order's deliveries took, as they do a quote's (invoice_sale_movements).
 --   * The order says whether goods are left to deliver on it: the list filters what is ordered and not delivered.
 
@@ -151,6 +153,29 @@ begin
     || E'    end if;\n'
     || E'  end if;\n  if v_src is null or jsonb_typeof(p_lines) <> ''array''',
     'the sources');
+  -- an invoice made from an order is delivered under the order's lock too: an order's deliveries and its invoice's
+  -- take turns, so the chain is never delivered beyond its lines
+  v_def := pg_temp.anchor_once(v_def,
+    E'    v_invoice := p_source_id;\n',
+    E'    v_invoice := p_source_id;\n'
+    || E'    perform 1 from public.customer_orders o\n'
+    || E'     where o.workspace_id = p_workspace_id\n'
+    || E'       and o.id in (select i.order_id from public.customer_order_invoicings i\n'
+    || E'                     where i.workspace_id = p_workspace_id and i.invoice_id = p_source_id)\n'
+    || E'       for update;\n',
+    'the invoice source');
+  -- an order whose invoice took its goods out at issue (deliveries were off then) has nothing left either
+  v_def := pg_temp.anchor_once(v_def,
+    E'    if v_invoice is not null and exists (\n'
+    || E'         select 1 from public.stock_movements x\n'
+    || E'          where x.workspace_id = p_workspace_id and x.invoice_id = v_invoice and x.invoice_line_id = v_line_id\n',
+    E'    if exists (\n'
+    || E'         select 1 from public.stock_movements x\n'
+    || E'          where x.workspace_id = p_workspace_id and x.invoice_line_id = v_line_id\n'
+    || E'            and x.invoice_id = coalesce(v_invoice, (select i.invoice_id from public.customer_order_invoicings i\n'
+    || E'                                                     where p_source_kind = ''order'' and i.workspace_id = p_workspace_id\n'
+    || E'                                                       and i.order_id = p_source_id))\n',
+    'the issued-before check');
   execute v_def;
 end
 $patch$;

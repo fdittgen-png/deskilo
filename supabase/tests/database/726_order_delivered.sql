@@ -6,7 +6,7 @@
 -- order, and a quote with an order that stands delivers through its order (DKJ02). A coworker delivers nothing. Stock is
 -- read as MAIN holds it. Rolled back.
 begin;
-select plan(22);
+select plan(25);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00046260' || lpad(n::text, 4, '0'))::uuid;
@@ -173,6 +173,24 @@ select is(pg_temp.code(pg_temp.deliver(1, 'order', current_setting('o.c')::uuid,
   'its order counts what the quote delivered: 1 is left');
 select is(pg_temp.code(pg_temp.deliver(1, 'order', current_setting('o.c')::uuid, current_setting('l.c'), '1', 933)), 'ok',
   'and delivers the last one');
+
+-- ── an order invoiced while deliveries were off: its invoice took the goods out, nothing is left ──
+update public.workspaces set feature_flags = feature_flags || '{"goodsDelivery": false}' where id = pg_temp.u(101);
+do $off$
+declare v_o uuid; v_p jsonb;
+begin
+  v_o := pg_temp.order_of(true);
+  perform set_config('o.d', v_o::text, false);
+  v_p := pg_temp.run_as(1, format('select public.prepare_order_invoice_v1(%L, %L, %L, %L)::text',
+    pg_temp.u(101), v_o, pg_temp.today(), pg_temp.today() + 30))::jsonb;
+  perform set_config('i.d', pg_temp.run_as(1, format('select public.invoice_customer_order_v1(%L, %L, %s, %L)::text',
+    pg_temp.u(101), v_o, v_p ->> 'draft_revision', pg_temp.u(940))), false);
+end $off$;
+update public.workspaces set feature_flags = feature_flags || '{"goodsDelivery": true}' where id = pg_temp.u(101);
+select is(pg_temp.code(current_setting('i.d')), 'ok', 'with deliveries off an order is invoiced: ' || current_setting('i.d'));
+select is(pg_temp.main(), '1', 'and its issue takes the 2 mugs out');
+select is(pg_temp.code(pg_temp.deliver(1, 'order', current_setting('o.d')::uuid, pg_temp.line_of(current_setting('o.d')::uuid), '1', 941)),
+  'DKJ03', 'deliveries on again, that order has nothing left to deliver');
 
 select * from finish();
 rollback;
