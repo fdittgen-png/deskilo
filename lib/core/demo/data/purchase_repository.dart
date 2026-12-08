@@ -26,9 +26,12 @@ class FakePurchaseRepository extends DemoPurchaseBook
     implements PurchaseRepository {
   FakePurchaseRepository({
     super.actor,
-    super.functionalCurrency,
+    this.functionalCurrency = 'EUR',
     super.workspaceId,
   });
+
+  @override
+  final String functionalCurrency;
 
   /// The demo space: two approved claims of the demo members, one untouched
   /// and one part-paid, so the To-pay tab, a payment and a reversal can all
