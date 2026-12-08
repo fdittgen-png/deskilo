@@ -7,6 +7,7 @@
 // is. What leaves the device is cleaned here first and again by the server (1127 trace_clean).
 //
 // Pure Dart: the clock is given, nothing here reads the device.
+import 'package:meta/meta.dart' show visibleForTesting;
 
 /// What was measured.
 enum TimingKind { screen, provider, rpc, task, frame }
@@ -45,6 +46,7 @@ final _uuid = RegExp(
 final _digits = RegExp(r'[0-9]{3,}');
 final _other = RegExp(r'[^A-Za-z0-9_.:/ -]');
 
+@visibleForTesting
 /// [text] without its query or fragment, with every e-mail, uuid and run of three digits or more replaced, and nothing
 /// but letters, digits and `_ . : / -` and spaces left, cut to [max]: the server's trace_clean, applied before sending.
 String cleanTimingText(String text, int max) {

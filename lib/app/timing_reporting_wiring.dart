@@ -9,9 +9,9 @@ import 'dart:math';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:supabase_flutter/supabase_flutter.dart' show SupabaseClient;
 
 import '../core/app_info.dart';
+import '../core/data/supabase_timing_sink.dart';
 import '../core/demo/demo_entry.dart';
 import '../core/instance/schema_compatibility.dart';
 import '../core/settings/active_settings.dart';
@@ -32,15 +32,12 @@ import 'router.dart';
 import 'trace_reporting_wiring.dart';
 
 /// The trace area this measuring writes its own lines under.
-const timingArea = 'trace-timing';
+const _timingArea = 'trace-timing';
 
 /// Where the spans go: the business's installation.
-@visibleForTesting
-final timingSubmitProvider = Provider<TimingSubmit>((ref) {
-  final SupabaseClient client = ref.watch(selectedWorkspaceClientProvider);
-  return (spaceId, meta, rows) async =>
-      '${await client.rpc<Object?>('submit_trace_timings_v1', params: {'p_space_id': spaceId, 'p_meta': meta, 'p_rows': rows})}';
-});
+final _timingSinkProvider = Provider<SupabaseTimingSink>(
+  (ref) => SupabaseTimingSink(ref.watch(selectedWorkspaceClientProvider)),
+);
 
 /// Whether form timings are measured now, and for which business; null while they are off.
 @visibleForTesting
@@ -61,11 +58,11 @@ final timingSpaceProvider = Provider<String?>((ref) {
 final diagnosticsReportingProvider = Provider<void>((ref) {
   ref
     ..watch(traceReportingProvider)
-    ..watch(timingReportingProvider);
+    ..watch(_timingReportingProvider);
 });
 
 /// Builds to nothing while form timings are off.
-final timingReportingProvider = Provider<void>((ref) {
+final _timingReportingProvider = Provider<void>((ref) {
   final spaceId = ref.watch(timingSpaceProvider);
   if (spaceId == null) return;
   final settings = ref.watch(platformSettingsProvider).value;
@@ -92,13 +89,13 @@ final timingReportingProvider = Provider<void>((ref) {
   final sender = TimingSender(
     recorder: recorder,
     send: (rows) async =>
-        ref.read(timingSubmitProvider)(spaceId, await meta(), rows),
+        ref.read(_timingSinkProvider).submit(spaceId, await meta(), rows),
     batchMax: () => setting(
       'trace.timings_batch_max',
       SettingDefaults.traceTimingsBatchMax,
     ),
     warn: (message, [error, stack]) =>
-        trace.warn(timingArea, message, error: error, stackTrace: stack),
+        trace.warn(_timingArea, message, error: error, stackTrace: stack),
   );
   // the form open: the pattern the router matched, never the ids in it; its first frame closes its showing
   final router = ref.read(routerProvider);

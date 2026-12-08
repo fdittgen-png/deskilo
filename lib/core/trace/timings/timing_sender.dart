@@ -10,17 +10,13 @@ import 'timing_recorder.dart';
 /// What the installation answered for a sending (1127 submit_trace_timings_v1).
 typedef TimingAnswer = String;
 
-/// Sends [rows] measured on the business [spaceId] with [meta] (device, launch, versions, platform).
-typedef TimingSubmit = Future<TimingAnswer> Function(
-  String spaceId,
-  Map<String, Object> meta,
-  List<Map<String, Object>> rows,
-);
-
 /// Sends one batch of [rows] to the business's installation, with the device, launch, versions and platform.
 typedef TimingSend = Future<TimingAnswer> Function(
   List<Map<String, Object>> rows,
 );
+
+/// How often the waiting spans leave: every half minute.
+const _timingSendEvery = Duration(seconds: 30);
 
 class TimingSender {
   TimingSender({
@@ -28,7 +24,7 @@ class TimingSender {
     required this.send,
     required this.batchMax,
     required this.warn,
-    Duration every = const Duration(seconds: 30),
+    Duration every = _timingSendEvery,
   }) {
     _timer = Timer.periodic(every, (_) => unawaited(flush()));
   }
