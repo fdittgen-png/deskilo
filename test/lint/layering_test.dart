@@ -440,24 +440,29 @@ void main() {
             'lowered (dart run tool/code_health.dart --baseline):\n${failures.join('\n')}');
   });
 
-  // #4718 -- the Demo till's units speak the money domain through one door (till/demo_till_domain.dart), which counts each
-  // file it exports once above: a unit that imports money itself would add coupling the door was made to hold in one place.
-  test('the Demo till reaches the money domain only through its door (#4718)', () {
-    const dir = 'lib/core/demo/data/till';
-    const door = '$dir/demo_till_domain.dart';
-    final units = handWrittenDartFiles(dir).toList();
-    expect(units.map((f) => f.path), contains(door), reason: 'the door is where the till units say it is');
-    final around = [
-      for (final f in units)
-        if (f.path != door)
-          for (final m in layering.demoDirectiveRe.allMatches(f.readAsStringSync()))
-            if (m.group(1)!.contains('features/money/')) '${f.path}: ${m.group(1)}',
-    ];
-    expect(around, isEmpty, reason: 'import the money domain through $door, never directly:\n${around.join('\n')}');
-    final exported = [
-      for (final m in layering.demoDirectiveRe.allMatches(File(door).readAsStringSync())) m.group(1)!,
-    ];
-    expect(exported.where((e) => !e.startsWith('package:deskilo/features/money/domain/')), isEmpty,
-        reason: 'the door exports the money domain only: no presentation, no data');
-  });
+  // #4718 -- the Demo's split units speak the features' domain through one door per folder, which counts each file it
+  // exports once above: a unit that imports a feature itself would add coupling the door was made to hold in one place.
+  const doors = {
+    'lib/core/demo/data/till': 'demo_till_domain.dart',
+    'lib/core/demo/data/reservations': 'demo_reservations_domain.dart',
+  };
+  for (final MapEntry(key: dir, value: name) in doors.entries) {
+    test('the Demo units under $dir reach the features only through their door (#4718)', () {
+      final door = '$dir/$name';
+      final units = handWrittenDartFiles(dir).toList();
+      expect(units.map((f) => f.path), contains(door), reason: 'the door is where the units say it is');
+      final around = [
+        for (final f in units)
+          if (f.path != door)
+            for (final m in layering.demoDirectiveRe.allMatches(f.readAsStringSync()))
+              if (m.group(1)!.contains('features/')) '${f.path}: ${m.group(1)}',
+      ];
+      expect(around, isEmpty, reason: 'import the features through $door, never directly:\n${around.join('\n')}');
+      final exported = [
+        for (final m in layering.demoDirectiveRe.allMatches(File(door).readAsStringSync())) m.group(1)!,
+      ];
+      expect(exported.where((e) => !RegExp(r'^package:deskilo/features/\w+/domain/').hasMatch(e)), isEmpty,
+          reason: 'the door exports domain files only: no presentation, no data');
+    });
+  }
 }
