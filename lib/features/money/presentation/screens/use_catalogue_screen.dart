@@ -23,8 +23,6 @@ import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/page_back_button.dart';
 import '../../../../core/ui/kit/page_title.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../workspace/providers/workspace_providers.dart'
-    show enabledFeaturesSyncProvider, myPermissionsProvider;
 import '../../providers/bank_statement_providers.dart'
     show currentWorkspaceProvider;
 import '../../providers/use_catalogue_providers.dart';
@@ -44,13 +42,7 @@ class UseCatalogueScreen extends ConsumerWidget {
     final l10n = context.l10n;
     final workspace = ref.watch(currentWorkspaceProvider).value;
     final workspaceId = workspace?.id;
-    final inPlace = editor?.allows(
-                  ref.watch(myPermissionsProvider),
-                  ref.watch(enabledFeaturesSyncProvider),
-                ) ==
-                true
-        ? editor
-        : null;
+    final inPlace = editor?.mayEdit(ref) ?? false ? editor : null;
     final title = sessionsOnly ? l10n.sessionProductsTitle : l10n.useCatalogueTitle;
     Future<void> refresh() async => ref.invalidate(useCatalogueProvider(workspaceId!));
     Future<void> open(CatalogueEntry? entry) async {

@@ -17,13 +17,19 @@ import '../features/sessions/providers/session_product_providers.dart';
 import '../features/workspace/domain/workspace_feature.dart';
 import '../features/workspace/domain/workspace_permission.dart';
 import '../features/workspace/providers/workspace_providers.dart'
-    show enabledFeaturesSyncProvider;
+    show enabledFeaturesSyncProvider, myPermissionsProvider;
 
 /// The studio's passes and memberships, edited on the catalogue page.
 final studioCatalogueEditor = CatalogueEditor(
   owner: CatalogueOwner.studio,
-  permission: WorkspacePermission.manageServices,
-  features: const [WorkspaceFeature.sessions, WorkspaceFeature.sessionPasses],
+  mayEdit: (ref) =>
+      ref
+          .watch(myPermissionsProvider)
+          .contains(WorkspacePermission.manageServices) &&
+      ref.watch(enabledFeaturesSyncProvider).containsAll(const [
+        WorkspaceFeature.sessions,
+        WorkspaceFeature.sessionPasses,
+      ]),
   addLabel: (l10n) => l10n.sessionProductAdd,
   open: (context, ref, workspaceId, currency, entry) async {
     final products = await ref.read(

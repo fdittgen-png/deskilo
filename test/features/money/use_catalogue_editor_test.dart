@@ -53,8 +53,13 @@ class _Recorder {
 
   CatalogueEditor get editor => CatalogueEditor(
     owner: CatalogueOwner.studio,
-    permission: WorkspacePermission.manageServices,
-    features: const [WorkspaceFeature.sessionPasses],
+    mayEdit: (ref) =>
+        ref
+            .watch(myPermissionsProvider)
+            .contains(WorkspacePermission.manageServices) &&
+        ref
+            .watch(enabledFeaturesSyncProvider)
+            .contains(WorkspaceFeature.sessionPasses),
     addLabel: (_) => 'Add a pass',
     open: (context, ref, workspaceId, currency, entry) async =>
         opened.add(entry?.id),

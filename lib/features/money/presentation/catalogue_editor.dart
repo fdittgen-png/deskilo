@@ -7,8 +7,6 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../l10n/app_localizations.dart';
-import '../../workspace/domain/workspace_feature.dart';
-import '../../workspace/domain/workspace_permission.dart';
 import '../domain/use_catalogue.dart';
 
 /// Opens [entry] of [workspaceId] in its sheet, or a new entry priced in [currency] when [entry] is null.
@@ -33,8 +31,7 @@ typedef CatalogueSetActive = Future<String?> Function(
 class CatalogueEditor {
   const CatalogueEditor({
     required this.owner,
-    required this.permission,
-    required this.features,
+    required this.mayEdit,
     required this.addLabel,
     required this.open,
     required this.setActive,
@@ -42,18 +39,13 @@ class CatalogueEditor {
 
   final CatalogueOwner owner;
 
-  /// The right that edits these entries, and the features that must be on.
-  final WorkspacePermission permission;
-  final List<WorkspaceFeature> features;
+  /// Whether the reader edits here: the right that edits these entries, and the features in force.
+  final bool Function(WidgetRef ref) mayEdit;
 
   /// The words of the action that adds an entry.
   final String Function(AppLocalizations l10n) addLabel;
   final CatalogueOpen open;
   final CatalogueSetActive setActive;
-
-  /// Whether someone holding [held] edits here, with [on] the features in force.
-  bool allows(Set<WorkspacePermission> held, Set<WorkspaceFeature> on) =>
-      held.contains(permission) && features.every(on.contains);
 
   /// Whether [entry] is one of this editor's.
   bool edits(CatalogueEntry entry) => entry.owner == owner;
