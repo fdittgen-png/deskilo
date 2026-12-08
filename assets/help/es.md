@@ -2242,6 +2242,7 @@ Usted quiere saber qué envía la app cuando algo falla, o impedirlo.
 - Indica la versión de la app, la plataforma, el tipo de error y el lugar de la app donde ocurrió. Nunca lleva lo que usted escribió, el texto del error, una dirección de correo, un nombre ni una clave.
 - Cada persona envía como mucho un número fijado de informes por hora, un informe tiene un tamaño máximo y la instalación borra los informes tras un número fijado de días. El operador fija los tres.
 - Desactivado, nada sale del dispositivo: el error queda en el registro de este dispositivo. Un asistente conectado a su cuenta nunca envía un informe.
+- Donde una empresa activa **Tiempos de los formularios**, el mismo interruptor permite también a la app enviar cuánto tardó cada formulario en mostrarse y qué esperó: el patrón de dirección del formulario, los nombres de lo que cargó y cuánto duró cada parte. Nunca un identificador, un valor escrito, una dirección de correo o un nombre; la instalación los limpia de nuevo antes de guardarlos. Desactivado, ningún tiempo sale del dispositivo.
 
 **Véase también:** [Tus datos, tus derechos](help:user.privacy.consent)
 

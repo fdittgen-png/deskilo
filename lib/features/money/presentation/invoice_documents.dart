@@ -22,6 +22,7 @@ import '../../../core/files/file_names.dart';
 import '../../../core/i18n/money_format.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/locale/report_language.dart';
+import '../../../core/trace/timings/timing_hooks.dart' show traceTask;
 import '../../../core/trace/trace_logger.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../events/providers/event_providers.dart';
@@ -266,6 +267,12 @@ Future<pw.Font> _asset(String asset) async =>
     pw.Font.ttf(await rootBundle.load(asset));
 
 Future<({List<int> bytes, String fileName})> buildInvoicePdfFile(
+  BuildContext context,
+  Invoice invoice,
+  InvoicePdfFileOptions options,
+) => traceTask('invoice pdf', () => _invoicePdfFile(context, invoice, options)); // #4731
+
+Future<({List<int> bytes, String fileName})> _invoicePdfFile(
   BuildContext context,
   Invoice invoice,
   InvoicePdfFileOptions options,
