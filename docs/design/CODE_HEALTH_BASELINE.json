@@ -11,8 +11,6 @@
 
       "lib/core/backend/secondary_federation.dart": 528,
 
-      "lib/core/demo/data/money/demo_standalone_invoice_commands.dart": 505,
-
       "lib/core/demo/data/purchase_repository.dart": 504,
 
       "lib/core/demo/demo_dataset.dart": 501,
