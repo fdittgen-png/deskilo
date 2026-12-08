@@ -56,7 +56,7 @@
   "btn_pairing": "Afficher le code d'appairage",
   "st_connect": "Relier ce terminal : tapez le code de Deskilo > Appareils.",
   "st_connect_self": "Connecter cette carte : scannez son QR code dans Deskilo > Appareils et appuyez sur Connecter.",
-  "st_choose_use": "Approuvée. Choisissez dans Deskilo > Appareils ce que cette carte affiche : une étiquette de prix ou un affichage de place.",
+  "st_choose_use": "Approuvée. Choisissez dans Deskilo > Appareils ce que cette carte affiche : une étiquette de prix ou un afficheur de place.",
   "st_code_bad": "Un code a 12 symboles : 0–9 et A–Z sans I, L, O ni U.",
   "st_code_refused": "Le code n'a pas été accepté (%s). Demandez-en un nouveau dans Deskilo > Appareils.",
   "st_code_pending": "Un paiement de ce terminal n'est pas réglé : reliez-le à sa caisse et réglez-le d'abord.",

@@ -56,7 +56,7 @@
   "btn_pairing": "Mostrare il codice di abbinamento",
   "st_connect": "Colleghi questo terminale: digiti il codice di Deskilo > Dispositivi.",
   "st_connect_self": "Collegare questa scheda: scansioni il suo codice QR in Deskilo > Dispositivi e prema Collega.",
-  "st_choose_use": "Approvata. Scelga in Deskilo > Dispositivi cosa mostra questa scheda: un'etichetta di prezzo o un display del posto.",
+  "st_choose_use": "Approvata. Scelga in Deskilo > Dispositivi cosa mostra questa scheda: un cartellino prezzo o un display del posto.",
   "st_code_bad": "Un codice ha 12 simboli: 0–9 e A–Z senza I, L, O e U.",
   "st_code_refused": "Il codice non è stato accettato (%s). Ne chieda uno nuovo in Deskilo > Dispositivi.",
   "st_code_pending": "Un pagamento di questo terminale non è chiuso: lo colleghi alla sua cassa e lo chiuda prima.",
