@@ -84,6 +84,11 @@ void main() {
     expect(summary, findsOneWidget);
     expect(find.descendant(of: summary, matching: find.text('€113.28')), findsOneWidget);
     expect(find.descendant(of: summary, matching: find.text('open of €226.55 · due 8 May')), findsOneWidget);
+    expect(
+      find.descendant(of: summary, matching: find.text('€113.27 already settled, €113.28 still owed')),
+      findsOneWidget,
+      reason: 'her payment, said on the invoice (#4737)',
+    );
   });
 
   testWidgets('walk 2: Studio Nord is billed for April once its missing address is added from the Fix', (tester) async {
@@ -127,7 +132,14 @@ void main() {
     expect(nord.totalCents, 9000);
     expect(nord.dueOn, DateTime(2026, 5, 23), reason: 'issued on 13 May, Net 10: due as the server freezes it');
 
-    // Its number: on Studio Nord's record, and on the invoice it opens.
+    // Its number: on the result (#4737), on Studio Nord's record, and on the invoice it opens.
+    expect(
+      find.descendant(
+        of: find.byKey(const ValueKey('invoice-month-result')),
+        matching: find.textContaining(nord.number),
+      ),
+      findsOneWidget,
+    );
     await tester.tap(find.byKey(const ValueKey('result-done')));
     await _settle(tester);
     final nordRow = find.byKey(const ValueKey('records-row-$demoStudioNord-EUR'));
@@ -288,12 +300,13 @@ void main() {
     expect(_path(container), '/settings');
     final en = AppLocalizationsEn();
 
-    // The business's master data, from the menu; a member's own payment terms in Settings are not what is asked.
-    final group = find.byKey(const PageStorageKey<String>('drawer-group-workspace-false'));
-    await tester.ensureVisible(group);
-    await tester.tap(find.descendant(of: group, matching: find.byType(ListTile)).first);
+    // The business's master data, from the business tab of Settings (#4737); a member's own payment terms are not
+    // what is asked.
+    await tester.tap(find.byKey(const ValueKey('settings-workspace-tab')));
     await _settle(tester);
-    await tester.tap(find.byKey(const ValueKey('drawer-master-data')));
+    final masterData = find.byKey(const ValueKey('settings-master-data'));
+    await tester.ensureVisible(masterData);
+    await tester.tap(masterData);
     await _settle(tester);
     expect(_path(container), '/settings/master-data');
     await tester.enterText(find.byKey(const ValueKey('master-data-search')), 'payment');
@@ -321,7 +334,9 @@ void main() {
     );
   });
 
-  testWidgets("walk 7: Bruno's message is answered, and the owner is back in the same business", (tester) async {
+  testWidgets("walk 7: Bruno's message is answered, and the owner is back on the alerts, in the same business", (
+    tester,
+  ) async {
     final (journey, container) = await _open(tester, persona: DemoPersona.owner, to: '/events');
     expect(_path(container), '/calendar', reason: 'the alerts are a view of the calendar');
     final notes = journey.fixture.workspaces.memberNotes;
@@ -343,15 +358,13 @@ void main() {
     final reply = notes.singleWhere((n) => n.body == 'Perfect, see you Thursday.');
     expect((reply.conversationId, reply.toMemberId), ('demo-conv-bruno', 'member-2'), reason: 'sent to Bruno');
 
-    // Back from the conversation to the person's home, and into the same business again.
+    // Back from the conversation to the messages, and back again to the alerts it was opened from (#4737).
     await tester.tap(find.byKey(const ValueKey('conversation-back')));
     await _settle(tester);
-    await tester.tap(find.byKey(const ValueKey('me-tab-home')));
+    await tester.tap(find.byType(BackButton));
     await _settle(tester);
-    await tester.tap(find.byKey(const ValueKey('me-space-ws-1')));
-    await _settle(tester);
+    expect(container.read(routerProvider).routeInformationProvider.value.uri.toString(), '/calendar?view=alerts');
     expect(container.read(currentWorkspaceProvider).value?.id, 'ws-1', reason: 'the same business');
-    // What the walk measures: the way back opens the business on its start page, not on the alerts it was left from.
-    expect(_path(container), '/reserve');
+    await tester.pump(const Duration(seconds: 6)); // the sent note's notice runs out
   });
 }

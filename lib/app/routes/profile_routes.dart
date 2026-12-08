@@ -26,6 +26,7 @@ import '../../features/profile/presentation/widgets/regional_formats_section.dar
 import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/presentation/screens/organisation_overview_screen.dart';
 import '../desk_businesses/businesses_summary_page.dart';
+import '../master_data/master_data_kinds.dart';
 import '../route_access.dart';
 import '../route_env.dart';
 import '../schema_gate.dart';
@@ -36,7 +37,9 @@ List<RouteBase> profileRoutes(RouteEnv env) {
   return [
     GoRoute(
       path: '/settings',
-      builder: (context, state) => const SettingsScreen(),
+      builder: (context, state) => SettingsScreen(
+        masterDataOpens: (features, held) => masterDataKindsFor(features.contains, held).isNotEmpty,
+      ),
     ),
     GoRoute(
       path: '/profiles',

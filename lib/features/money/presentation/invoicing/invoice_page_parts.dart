@@ -120,6 +120,12 @@ class InvoiceSummaryCard extends StatelessWidget {
                     ),
               style: TextStyle(color: theme.colorScheme.onSurfaceVariant),
             ),
+          // #4737 -- part of it already settled: what was, and what is still owed
+          if (r.isOutstanding && r.openMinor > 0 && r.openMinor < r.totalMinor)
+            Text(
+              l.invoicePagePartSettled(money.formatMinor(r.totalMinor - r.openMinor), money.formatMinor(r.openMinor)),
+              key: const ValueKey('invoice-page-part-settled'),
+            ),
           if (termNote case final note?)
             Text(
               note,
