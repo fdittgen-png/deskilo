@@ -77,7 +77,7 @@ class _MeCalendarScreenState extends ConsumerState<MeCalendarScreen> {
   CalendarGroup? _group;
 
   CalendarSelection _current(DateTime today) =>
-      _selection ??= CalendarSelection(view: CalendarView.week, anchor: today, firstWeekday: weekStartOf(appFormatOf(context)));
+      _selection ??= CalendarSelection(view: CalendarView.week, anchor: today, firstWeekday: weekStartOf(personalFormatOf(context)));
 
   MeCalendarPeriod _period(CalendarSelection s) => switch (s.view) {
     CalendarView.month => (from: s.monthStart, to: s.monthEnd),
@@ -274,7 +274,7 @@ class _MeCalendarRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final format = appFormatOf(context);
+    final format = personalFormatOf(context);
     final kind = _kindLabel(l10n, item.kind);
     final amount = item.amountMinor;
     final number = item.number;

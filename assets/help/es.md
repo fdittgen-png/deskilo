@@ -359,7 +359,7 @@ Usted pertenece a varios espacios y quiere su propio orden. Los corazones, los g
 
 ### Su calendario
 
-**Para:** Todos
+**Público:** Todos
 
 Un solo calendario reúne las fechas de todas las empresas con las que está vinculado: sus reservas y las clases a las que asiste o que imparte, las solicitudes pendientes y las decisiones tomadas, y las facturas y recordatorios que una empresa le ha enviado, aunque no sea miembro. Su instalación lo ofrece o no.
 

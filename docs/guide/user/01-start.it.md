@@ -315,7 +315,7 @@ Appartiene a più spazi e vuole un ordine tutto suo. Cuori, gruppi, stelle e ord
 <!-- anchor: user.me.calendar -->
 ### Il suo calendario
 
-**Per:** Tutti
+**Destinatari:** Tutti
 
 Un solo calendario riunisce le date di tutte le attività a cui è collegato: le sue prenotazioni e le lezioni che segue o tiene, le richieste in attesa e le decisioni prese, e le fatture e i solleciti che un'attività le ha inviato, anche se non ne è membro. La sua installazione lo offre o no.
 

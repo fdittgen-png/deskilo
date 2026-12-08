@@ -315,7 +315,7 @@ Sie gehören mehreren Spaces an und möchten Ihre eigene Reihenfolge. Herzen, Gr
 <!-- anchor: user.me.calendar -->
 ### Ihr Kalender
 
-**Für:** Alle
+**Zielgruppe:** Alle
 
 Ein Kalender vereint die Termine aller Unternehmen, mit denen Sie verbunden sind: Ihre Buchungen und die Kurse, die Sie besuchen oder geben, Ihre wartenden Anträge und die getroffenen Entscheidungen sowie die Rechnungen und Mahnungen, die ein Unternehmen Ihnen geschickt hat, auch wenn Sie dort kein Mitglied sind. Ihre Installation bietet ihn an oder nicht.
 
