@@ -69,6 +69,7 @@ revoke execute on function public.create_order_from_quote_v1(uuid, uuid) from pu
 grant execute on function public.create_order_from_quote_v1(uuid, uuid) to authenticated;
 
 -- ── the order names its quote ──────────────────────────────────────────────────────────────────────────
+-- restates 1115: one line is added (origin_quote_reference), the rest is unchanged
 create or replace function public.customer_order_json(o public.customer_orders) returns jsonb
 language sql stable security definer set search_path = public as $fn$
   select jsonb_build_object(
