@@ -27,7 +27,7 @@ begin
     from (select (d.d0 + make_interval(mins => m.m)) at time zone p_tz as t
             -- a day holds at most two half days: the end falls no earlier than (n - 1) / 2 days after the start's
             from generate_series((v_s::date + greatest(0, (p_n - 1) / 2 - 1))::timestamp, (v_s::date + p_n + 1)::timestamp,
-                                 interval '1 day') g
+                                 make_interval(days => 1)) g
             cross join lateral (select g as d0) d
             cross join lateral (
               select 1440 as m

@@ -15,7 +15,7 @@ declare
 begin
   if not public.price_unit_known(p_unit) or p_from is null or p_to is null then return null; end if;
   if p_to <= p_from then return 0; end if;
-  if p_to - p_from > interval '3660 days' then return null; end if;
+  if p_to - p_from > make_interval(days => 3660) then return null; end if;
   if v_bound <= 0 or v_bound >= 1440 then v_bound := 720; end if;
   if p_unit in ('hour', 'half_day', 'day') then
     return public.room_use_units(p_unit, p_from, p_to, p_tz, v_bound, p_rules->>'granularity', v_half);

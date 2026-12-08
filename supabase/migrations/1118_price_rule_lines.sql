@@ -4,8 +4,8 @@
 --
 -- #4720 R1 -- a place's rental rate card, on the shared price rule of #4718 (1116: price_unit_known).
 --   * How many units a span holds, and where a length of n units ends, are defined once: price_units_in and
---     price_unit_span_end, in the business's time zone and by its booking rules. The app's mirror
---     (lib/features/money/domain/price_units.dart) is pinned to the case rows of pgTAP 720.
+--     price_unit_span_end, in the business's time zone and by its booking rules; pgTAP 720 holds their cases as one
+--     list of rows, for any other reader of the rules to run.
 
 -- ── how many units a span holds ────────────────────────────────────────────────────────────────────────
 -- hour, half_day and day are counted by room_use_units (the leases' count), so the two never drift apart.
@@ -29,7 +29,7 @@ declare
 begin
   if not public.price_unit_known(p_unit) or p_from is null or p_to is null then return null; end if;
   if p_to <= p_from then return 0; end if;
-  if p_to - p_from > interval '3660 days' then return null; end if;
+  if p_to - p_from > make_interval(days => 3660) then return null; end if;
   if v_bound <= 0 or v_bound >= 1440 then v_bound := 720; end if;
   if p_unit in ('hour', 'half_day', 'day') then
     return public.room_use_units(p_unit, p_from, p_to, p_tz, v_bound, p_rules->>'granularity', v_half);
@@ -98,7 +98,7 @@ begin
     from (select (d.d0 + make_interval(mins => m.m)) at time zone p_tz as t
             -- a day holds at most two half days: the end falls no earlier than (n - 1) / 2 days after the start's
             from generate_series((v_s::date + greatest(0, (p_n - 1) / 2 - 1))::timestamp, (v_s::date + p_n + 1)::timestamp,
-                                 interval '1 day') g
+                                 make_interval(days => 1)) g
             cross join lateral (select g as d0) d
             cross join lateral (
               select 1440 as m
@@ -293,12 +293,9 @@ declare
   v_revision int;
   v_currency text;
 begin
-  if auth.uid() is null or public.mcp_is_delegated() or not public.has_permission(p_workspace_id, 'manageBilling') then
-    raise exception 'only someone who manages billing prices a rental' using errcode = 'DKN01';
-  end if;
-  if not public.feature_effective(p_workspace_id, 'spaceRental') then
-    raise exception 'renting out spaces is not switched on' using errcode = 'DKK40';
-  end if;
+  perform public.command_actor(p_workspace_id, 'manageBilling', 'spaceRental',
+                                'only someone who manages billing prices a rental', 'renting out spaces is not switched on',
+                                'DKK40');
   if not public.price_rule_place_ours(p_workspace_id, p_kind, p_id) then
     raise exception 'the place is not of this business' using errcode = 'DKK41', detail = 'price_rule_place_unknown';
   end if;
@@ -323,12 +320,9 @@ grant execute on function public.set_price_rule_lines_v1(uuid, text, uuid, jsonb
 create or replace function public.set_price_rule_fallback_v1(p_workspace_id uuid, p_kind text, p_id uuid, p_on boolean)
 returns void language plpgsql volatile security definer set search_path = public as $fn$
 begin
-  if auth.uid() is null or public.mcp_is_delegated() or not public.has_permission(p_workspace_id, 'manageBilling') then
-    raise exception 'only someone who manages billing prices a rental' using errcode = 'DKN01';
-  end if;
-  if not public.feature_effective(p_workspace_id, 'spaceRental') then
-    raise exception 'renting out spaces is not switched on' using errcode = 'DKK40';
-  end if;
+  perform public.command_actor(p_workspace_id, 'manageBilling', 'spaceRental',
+                                'only someone who manages billing prices a rental', 'renting out spaces is not switched on',
+                                'DKK40');
   if p_kind not in ('office', 'desk', 'seat') or not public.price_rule_place_ours(p_workspace_id, p_kind, p_id) then
     raise exception 'an office, a table or a seat of this business' using errcode = 'DKK41',
           detail = 'price_rule_place_unknown';

@@ -7,12 +7,9 @@ CREATE OR REPLACE FUNCTION public.set_price_rule_fallback_v1(p_workspace_id uuid
  SET search_path TO 'public'
 AS $function$
 begin
-  if auth.uid() is null or public.mcp_is_delegated() or not public.has_permission(p_workspace_id, 'manageBilling') then
-    raise exception 'only someone who manages billing prices a rental' using errcode = 'DKN01';
-  end if;
-  if not public.feature_effective(p_workspace_id, 'spaceRental') then
-    raise exception 'renting out spaces is not switched on' using errcode = 'DKK40';
-  end if;
+  perform public.command_actor(p_workspace_id, 'manageBilling', 'spaceRental',
+                                'only someone who manages billing prices a rental', 'renting out spaces is not switched on',
+                                'DKK40');
   if p_kind not in ('office', 'desk', 'seat') or not public.price_rule_place_ours(p_workspace_id, p_kind, p_id) then
     raise exception 'an office, a table or a seat of this business' using errcode = 'DKK41',
           detail = 'price_rule_place_unknown';

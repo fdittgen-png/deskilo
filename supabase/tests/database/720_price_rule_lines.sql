@@ -1,7 +1,7 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- #4720 R1 (1118): a place's rental rate card on the shared price rule.
--- The case rows between the markers are read by test/features/money/domain/price_units_test.dart, which runs the app's
--- mirror on each: one list, so the server and the app cannot disagree silently. Times are local (Europe/Paris), the
+-- The case rows between the markers are the one list of cases, in a shape another reader of the rules can run as
+-- well. Times are local (Europe/Paris), the
 -- half-day boundary 13:00 and the half-day length 4 hours. Then a rate card: lines on a table and on a seat, priced
 -- by band and by the cheapest unit, a seat taking its table's lines only when told to, a rental of a seat and of a
 -- table for a length, and an office priced by its fees as before (the fees are its lines now). Rolled back.
