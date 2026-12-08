@@ -19,11 +19,15 @@ import 'package:deskilo/features/money/presentation/screens/customer_order_scree
 import 'package:deskilo/features/money/presentation/screens/customer_orders_screen.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/customer_order_providers.dart';
+import 'package:deskilo/features/money/providers/goods_delivery_providers.dart';
+import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
@@ -66,6 +70,7 @@ Future<_Setup> _open(
   bool withOrders = true,
   Size size = const Size(900, 1600),
   FakeCustomerOrderRepository Function(DateTime Function() clock)? ordersOf,
+  List<Override> extra = const [],
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -90,6 +95,7 @@ Future<_Setup> _open(
     overrides: [
       ...standardTestOverrides(),
       customerOrderRepositoryProvider.overrideWithValue(orders),
+      ...extra,
       billingCustomerRepositoryProvider.overrideWithValue(customers),
       myPermissionsProvider.overrideWithValue(
         permissions ?? const {WorkspacePermission.issueInvoices, WorkspacePermission.viewFinances},
@@ -375,6 +381,92 @@ void main() {
       expect(setup.orders.calls.where((c) => c == 'invoice'), hasLength(1));
     });
   });
+
+  group('#4623 SO4 goods are delivered from the order', () {
+    const mugs = StandaloneLine(
+      description: 'Mugs',
+      quantity: '2',
+      unitCode: 'piece',
+      unitLabel: 'pc',
+      unEceCode: 'C62',
+      unitPrice: '10',
+      supply: 'goods',
+    );
+    final features = enabledFeaturesSyncProvider.overrideWithValue({
+      WorkspaceFeature.salesOrders,
+      WorkspaceFeature.goodsDelivery,
+    });
+
+    testWidgets('a confirmed order of goods shows its deliveries, delivered from the order', (tester) async {
+      final port = _Deliveries();
+      final setup = await _open(
+        tester,
+        const CustomerOrderScreen(orderId: 'order-3'),
+        extra: [features, goodsDeliveryPortProvider.overrideWithValue(port)],
+      );
+      setup.orders.seedConfirmed(setup.workspaceId, subjectId: 'c-1', lines: const [mugs], orderedOn: _now);
+      ProviderScope.containerOf(tester.element(find.byType(Scaffold).first))
+          .invalidate(customerOrderProvider((workspaceId: setup.workspaceId, orderId: 'order-3')));
+      await _settle(tester);
+      expect(find.byKey(const ValueKey('goods-delivery')), findsOneWidget);
+      await tester.ensureVisible(find.byKey(const ValueKey('goods-deliver')));
+      await tester.tap(find.byKey(const ValueKey('goods-deliver')));
+      await _settle(tester);
+      final confirm = find.byKey(const ValueKey('goods-delivery-confirm'));
+      if (confirm.evaluate().isNotEmpty) {
+        await tester.tap(confirm);
+        await _settle(tester);
+      }
+      expect(port.asked.map((a) => a.$1), everyElement(GoodsDeliverySource.order));
+    });
+
+    testWidgets('an order of services, or a draft, shows no deliveries', (tester) async {
+      await _open(
+        tester,
+        const CustomerOrderScreen(orderId: 'order-1'),
+        extra: [features, goodsDeliveryPortProvider.overrideWithValue(_Deliveries())],
+      );
+      expect(find.byKey(const ValueKey('goods-delivery')), findsNothing);
+    });
+
+    testWidgets('the list filters the orders with goods left to deliver', (tester) async {
+      // on a phone each order is a card keyed by its id
+      final setup = await _open(tester, const CustomerOrdersScreen(), extra: [features], size: const Size(390, 844));
+      setup.orders
+        ..seedConfirmed(setup.workspaceId, subjectId: 'c-1', lines: const [mugs], orderedOn: _now)
+        ..seedConfirmed(setup.workspaceId, subjectId: 'c-1', lines: const [mugs], orderedOn: _now)
+        ..markDelivered('order-4');
+      ProviderScope.containerOf(tester.element(find.byType(Scaffold).first))
+          .invalidate(customerOrdersProvider(setup.workspaceId));
+      await _settle(tester);
+      expect(find.textContaining(_en.ordersToDeliver), findsWidgets);
+      await tester.tap(find.byKey(const ValueKey('records-chip-to-deliver')));
+      await _settle(tester);
+      expect(find.byKey(const ValueKey('order-row-order-3')), findsOneWidget);
+      expect(find.byKey(const ValueKey('order-row-order-4')), findsNothing, reason: 'all of it was delivered');
+      expect(find.byKey(const ValueKey('order-row-order-1')), findsNothing, reason: 'an order of services delivers no goods');
+    });
+  });
+}
+
+/// A delivery port that records what was asked of it: the source and the lines.
+class _Deliveries implements GoodsDeliveryPort {
+  final asked = <(GoodsDeliverySource, String)>[];
+
+  @override
+  Future<List<GoodsDelivery>> deliveries(String workspaceId, GoodsDeliverySource source, String sourceId) async => const [];
+
+  @override
+  Future<DeliveryMade> deliver(
+    String workspaceId,
+    GoodsDeliverySource source,
+    String sourceId, {
+    required Map<String, ExactQuantity> lines,
+    required String requestId,
+  }) async {
+    asked.add((source, sourceId));
+    return const DeliveryMade(deliveryId: 'd1', replayed: false);
+  }
 }
 
 /// A server that invoiced the order and whose answer was lost on the way back.
