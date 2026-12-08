@@ -9893,9 +9893,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get devicePairingConnect => 'Conectar un dispositivo';
 
   @override
-  String get devicePairingConnectBoard => 'Conectar';
-
-  @override
   String devicePairingConnectsItself(String time) {
     return 'La placa se conecta sola en unos segundos, hasta las $time: deje su código QR en pantalla. Después apruébela aquí comparando su huella.';
   }

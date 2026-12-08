@@ -15547,12 +15547,6 @@ abstract class AppLocalizations {
   /// **'Connect a device'**
   String get devicePairingConnect;
 
-  /// #4734 a board without a touchscreen connects itself from the app: the button that connects it
-  ///
-  /// In en, this message translates to:
-  /// **'Connect'**
-  String get devicePairingConnectBoard;
-
   /// #4734 a board without a touchscreen connects itself from the app: what happens after Connect; {time} is a business clock time
   ///
   /// In en, this message translates to:

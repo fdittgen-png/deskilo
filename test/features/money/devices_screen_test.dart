@@ -467,11 +467,15 @@ void main() {
         late ValueChanged<String> emit;
         await _pump(tester, size, camera: true, onCamera: (e) => emit = e, connect: true);
         emit('$_qr&n=0123456789abcdef0123456789abcdef');
-        await tester.pumpAndSettle();
+        for (var i = 0; i < 6; i++) {
+          await tester.pump(const Duration(milliseconds: 100));
+        }
         await _tap(tester, const ValueKey('device-pairing-till'));
         await tester.tap(find.text('Front counter').last);
-        await tester.pumpAndSettle();
-        expect(find.widgetWithText(FilledButton, _l10n.devicePairingConnectBoard), findsOneWidget);
+        for (var i = 0; i < 6; i++) {
+          await tester.pump(const Duration(milliseconds: 100));
+        }
+        expect(find.widgetWithText(FilledButton, _l10n.mcpConsentApprove), findsOneWidget, reason: 'the button reads Connect');
         await _tap(tester, const ValueKey('device-pairing-get-code'));
         expect(find.byKey(const ValueKey('device-pairing-connects-itself')), findsOneWidget);
         expect(find.text(_l10n.devicePairingCode('K7M2-9QXR-4TNB')), findsNothing, reason: 'nothing is typed on such a board');

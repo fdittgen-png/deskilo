@@ -428,7 +428,7 @@ class _TillChoice extends ConsumerWidget {
                 FilledButton(
                   key: const ValueKey('device-pairing-get-code'),
                   onPressed: onGetCode,
-                  child: Text(connectsItself ? l10n.devicePairingConnectBoard : l10n.devicePairingGetCode),
+                  child: Text(connectsItself ? l10n.mcpConsentApprove : l10n.devicePairingGetCode),
                 ),
               ],
             ),

@@ -3539,7 +3539,6 @@ Map<String, _Getter> _part7() => {
   'deploymentConfirmTitleDev': (l) => l.deploymentConfirmTitleDev,
   'deploymentIntroFromDev': (l) => l.deploymentIntroFromDev,
   'deploymentNothingToDo': (l) => l.deploymentNothingToDo,
-  'devicePairingConnectBoard': (l) => l.devicePairingConnectBoard,
   'devicePairingTillPick': (l) => l.devicePairingTillPick,
   'discoveryKindServices': (l) => l.discoveryKindServices,
   'discoveryMapRemembered': (l) => l.discoveryMapRemembered,

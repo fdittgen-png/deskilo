@@ -9838,9 +9838,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get devicePairingConnect => 'Connect a device';
 
   @override
-  String get devicePairingConnectBoard => 'Connect';
-
-  @override
   String devicePairingConnectsItself(String time) {
     return 'The board connects by itself within a few seconds, until $time: keep its QR code on its screen. Then approve it here, comparing its fingerprint.';
   }

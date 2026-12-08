@@ -10326,7 +10326,6 @@ const Set<String> uiLabelKeys = {
   'devicePairingApprove',
   'devicePairingCheck',
   'devicePairingConnect',
-  'devicePairingConnectBoard',
   'devicePairingFailed',
   'devicePairingFound',
   'devicePairingGetCode',
