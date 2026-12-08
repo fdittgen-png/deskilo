@@ -9,7 +9,7 @@
 --   public.trace_timings          insert-only: one measured span per row -- the form's route (a pattern, never an id),
 --                                 what was measured (screen, provider, rpc, task, frame) and its name, when it started
 --                                 from the form's opening and how long it took; the device, the app launch, the versions
---                                 and the platform. No member reads it: it has no `workspace_id` and no select grant.
+--                                 and the platform. No member reads it: it has no business column and no select grant.
 --   trace_clean(text, int)        the server's own redaction: a route or a name loses its query, every e-mail, every
 --                                 uuid and every run of three digits or more, and any other character. The app redacts
 --                                 first; what arrives is redacted again, whatever sent it.
@@ -52,7 +52,7 @@ on conflict (key) do nothing;
 create table if not exists public.trace_timings (
   id uuid primary key default gen_random_uuid(),
   reported_at timestamptz not null default now(),
-  -- the business the form belongs to: never `workspace_id`, which would give its members a read policy
+  -- the business the form belongs to, under a name of its own: its members get no read policy, nobody does
   space_id uuid not null references public.workspaces (id) on delete cascade,
   device_id text not null check (device_id ~ '^[A-Za-z0-9_-]{8,64}$'),
   launch_id text not null check (launch_id ~ '^[A-Za-z0-9_-]{8,64}$'),

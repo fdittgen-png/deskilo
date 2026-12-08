@@ -77,6 +77,13 @@ const FED_FACT_BATCH=[['100','optEntries',{n:100}],['250','optEntries',{n:250}],
 const APP_SUPPORT_WINDOW=[['7','optDays',{n:7}],['14','optDays',{n:14}],['30','optDaysDefault',{n:30}],['60','optDays',{n:60}],['90','optDays',{n:90}],['180','optDays',{n:180}]];
 // #3732 (K5) — the support window's question, then the channels the apps are promised on (platform settings
 // apps.promises_<channel>): nothing promised, no raise of the oldest app accepted is ever due.
+// #4731 — the form timings a business may turn on reach this installation within these limits.
+function traceTimingEls(){return [
+  selectEl(T('traceTimingsPerHour'),'traceTimings.perHour',opts(TIMINGS_PER_HOUR),T('traceTimingsPerHourHint'),null,'identity'),
+  selectEl(T('traceTimingMinMs'),'traceTimings.minMs',opts(TIMING_MIN_MS),T('traceTimingMinMsHint'),null,'identity'),
+  selectEl(T('traceTimingsRetention'),'traceTimings.retentionDays',opts(TIMINGS_RETENTION),T('traceTimingsRetentionHint'),null,'identity'),
+  selectEl(T('traceTimingsBatchMax'),'traceTimings.batchMax',opts(TIMINGS_BATCH),T('traceTimingsBatchMaxHint'),null,'identity'),
+]}
 function appSupportEls(){return [
  selectEl(T('appSupportWindow'),'appSupport.windowDays',opts(APP_SUPPORT_WINDOW),T('appSupportWindowHint'),null,'identity'),
  checkbox(T('appPromisesWeb'),T('appPromisesHint'),S.appSupport.promisesWeb,v=>set('appSupport.promisesWeb',v),'','identity'),
