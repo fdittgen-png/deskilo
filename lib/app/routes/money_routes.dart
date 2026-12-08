@@ -270,14 +270,8 @@ List<RouteBase> _purchaseRoutes(RouteEnv env) {
     // The original short link goes through the canonical route's guards.
     GoRoute(path: '/suppliers', redirect: (context, state) => '/money/suppliers'),
     // #3308 — passes sold at the desk to guests who are not members.
-    // #4718 — the one catalogue of passes and memberships (Master data).
-    GoRoute(
-      path: Routes.useCatalogue,
-      redirect: env.guard(
-        const RouteAccess(features: [WorkspaceFeature.useCatalogue], permission: WorkspacePermission.manageBilling, to: '/money'),
-      ),
-      builder: (context, state) => const UseCatalogueScreen(),
-    ),
+    GoRoute(path: Routes.useCatalogue, builder: (context, state) => const UseCatalogueScreen(), // #4718 (Master data)
+      redirect: env.guard(const RouteAccess(features: [WorkspaceFeature.useCatalogue], permission: WorkspacePermission.manageBilling, to: '/money'))),
     GoRoute(
       path: Routes.guestPasses,
       redirect: env.guard(
