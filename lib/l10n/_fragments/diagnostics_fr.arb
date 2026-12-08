@@ -8,5 +8,7 @@
   "settingLabelTraceTimingsRetentionDays": "Conserver les temps de formulaires",
   "settingHintTraceTimingsRetentionDays": "Combien de jours cette installation conserve les temps de formulaires. Les plus anciens sont supprimés à l'arrivée de nouveaux.",
   "settingLabelTraceTimingsBatchMax": "Temps de formulaires par envoi",
-  "settingHintTraceTimingsBatchMax": "Le plus grand nombre de temps qu'un envoi peut contenir. Un envoi plus grand est abandonné ; l'app envoie par lots plus petits."
+  "settingHintTraceTimingsBatchMax": "Le plus grand nombre de temps qu'un envoi peut contenir. Un envoi plus grand est abandonné ; l'app envoie par lots plus petits.",
+  "settingUnitSpans": "durées",
+  "settingUnitMs": "millisecondes"
 }

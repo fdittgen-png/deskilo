@@ -357,6 +357,28 @@ You belong to several spaces and want your own order. Hearts, groups, stars and 
 
 **See also:** [Profiles: one account, several spaces](help:user.profile.profiles) · [Erase my data](help:user.privacy.erase)
 
+### Your own calendar
+
+**Audience:** Everyone
+
+One calendar holds the dates of every business you are connected to: your bookings and the classes you attend or teach, the requests you are waiting on and the decisions taken on them, and the invoices and reminders a business sent you even where you are not a member. Your installation offers it or not.
+
+**Steps**
+
+1. In Me, open the menu and choose **Calendar** (also under **Advanced** in Me › Me).
+2. Choose the week, the month or the agenda, and move with the arrows or **Today**.
+3. Tap a day to read its dates. Each one names its business, in that business's colour.
+4. Narrow the dates with **Business** (or **All businesses**) and with **Bookings & presence**, **Alerts & messages** or **Money**.
+5. Tap a date. In a business you belong to, that business opens. An invoice or a reminder another business sent you opens in **My finances**, as you received it.
+
+**Good to know**
+
+- An invoice you received shows its number and its amount. Nothing else of that business is shown.
+- Only you read your calendar. An assistant acting for you does not.
+- If the dates cannot be read, the calendar says so and offers **Try again**.
+
+**See also:** [Keep your spaces in order](help:user.me.organise)
+
 ### Profiles: one account, several spaces
 
 **Audience:** Everyone

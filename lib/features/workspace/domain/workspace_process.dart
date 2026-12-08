@@ -26,9 +26,6 @@ const internalCapabilities = <WorkspaceFeature, String>{
       'Read from the installation registry defaults, never from a workspace '
       '(#2552): a per-workspace switch has no effect until the personal home '
       'publishes its own platform values (#2561, #2563).',
-  WorkspaceFeature.meCalendar:
-      'The person\'s own calendar, in Me (#4735): read from the installation registry, as the personal shell is, '
-      'never from a workspace.',
 };
 
 const workspaceProcesses = <WorkspaceProcess>[
@@ -116,6 +113,8 @@ const workspaceProcesses = <WorkspaceProcess>[
       WorkspaceFeature.calendarHub,
       WorkspaceFeature.calendarViews,
       WorkspaceFeature.calendarValidations,
+      // #4735 — the person's own calendar, across every business they are connected to.
+      WorkspaceFeature.meCalendar,
     ]),
     WorkspaceSubprocess('decisions', [
       WorkspaceFeature.eventsTab,

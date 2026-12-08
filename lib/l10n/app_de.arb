@@ -22797,6 +22797,7 @@
   "@settingUnitMonths": {
     "description": "#2487 settings: Unit."
   },
+  "settingUnitMs": "Millisekunden",
   "settingUnitPages": "Seiten",
   "@settingUnitPages": {
     "description": "#2579 report limits"
@@ -22823,6 +22824,7 @@
   "@settingUnitSeconds": {
     "description": "#2484 settings: Unit."
   },
+  "settingUnitSpans": "Zeitspannen",
   "settingUnitTags": "Etiketten",
   "settingUnitUrl": "Adresse",
   "settingUnitUrlTemplate": "Adressvorlage",

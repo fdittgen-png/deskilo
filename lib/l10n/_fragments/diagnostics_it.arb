@@ -8,5 +8,7 @@
   "settingLabelTraceTimingsRetentionDays": "Conservare i tempi dei moduli",
   "settingHintTraceTimingsRetentionDays": "Per quanti giorni questa installazione conserva i tempi dei moduli. I più vecchi vengono eliminati all'arrivo di nuovi.",
   "settingLabelTraceTimingsBatchMax": "Tempi dei moduli per invio",
-  "settingHintTraceTimingsBatchMax": "Il numero massimo di tempi che un invio può contenere. Un invio più grande viene scartato; l'app invia in lotti più piccoli."
+  "settingHintTraceTimingsBatchMax": "Il numero massimo di tempi che un invio può contenere. Un invio più grande viene scartato; l'app invia in lotti più piccoli.",
+  "settingUnitSpans": "intervalli",
+  "settingUnitMs": "millisecondi"
 }

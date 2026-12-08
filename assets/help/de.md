@@ -357,6 +357,28 @@ Sie gehören mehreren Spaces an und möchten Ihre eigene Reihenfolge. Herzen, Gr
 
 **Siehe auch:** [Profile: ein Konto, mehrere Spaces](help:user.profile.profiles) · [Meine Daten löschen](help:user.privacy.erase)
 
+### Ihr Kalender
+
+**Für:** Alle
+
+Ein Kalender vereint die Termine aller Unternehmen, mit denen Sie verbunden sind: Ihre Buchungen und die Kurse, die Sie besuchen oder geben, Ihre wartenden Anträge und die getroffenen Entscheidungen sowie die Rechnungen und Mahnungen, die ein Unternehmen Ihnen geschickt hat, auch wenn Sie dort kein Mitglied sind. Ihre Installation bietet ihn an oder nicht.
+
+**Schritte**
+
+1. Öffnen Sie in Ich das Menü und wählen Sie **Kalender** (auch unter **Erweitert** in Ich › Ich).
+2. Wählen Sie Woche, Monat oder Agenda und blättern Sie mit den Pfeilen oder **Heute**.
+3. Tippen Sie auf einen Tag, um seine Termine zu lesen. Jeder nennt sein Unternehmen, in dessen Farbe.
+4. Grenzen Sie mit **Unternehmen** (oder **Alle Unternehmen**) und mit **Buchungen & Anwesenheit**, **Hinweise & Nachrichten** oder **Finanzen** ein.
+5. Tippen Sie auf einen Termin. In einem Unternehmen, dem Sie angehören, öffnet sich dieses. Eine Rechnung oder Mahnung eines anderen Unternehmens öffnet sich in **Meine Finanzen**, so wie Sie sie erhalten haben.
+
+**Gut zu wissen**
+
+- Eine erhaltene Rechnung zeigt ihre Nummer und ihren Betrag. Sonst wird nichts von diesem Unternehmen gezeigt.
+- Nur Sie lesen Ihren Kalender. Ein Assistent, der für Sie handelt, liest ihn nicht.
+- Können die Termine nicht gelesen werden, sagt der Kalender es und bietet **Erneut versuchen** an.
+
+**Siehe auch:** [Ihre Spaces ordnen](help:user.me.organise)
+
 ### Profile: ein Konto, mehrere Spaces
 
 **Zielgruppe:** Alle

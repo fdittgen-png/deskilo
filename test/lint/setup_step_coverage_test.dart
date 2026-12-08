@@ -24,6 +24,9 @@ const _withoutStepBaseline = 0;
 /// (#2871). Every other level feature is a step's own or taken in by a
 /// step's page (`setupStepTakesIn`).
 const _switches = <WorkspaceFeature>{
+  // #4731 — form timings: on, the app measures and sends; their limits are the installation's settings, not a
+  // business's step.
+  WorkspaceFeature.performanceTraces,
   // #4718 — the catalogue page reads what the pricing pages already set up: nothing to set up of its own.
   WorkspaceFeature.useCatalogue,
   // #4620 — which main activity comes first: on, each role keeps its order

@@ -2042,7 +2042,8 @@ window.SETUP_PROCESSES=[
      "calendarTab",
      "calendarHub",
      "calendarViews",
-     "calendarValidations"
+     "calendarValidations",
+     "meCalendar"
     ]
    },
    {
@@ -2481,7 +2482,8 @@ window.SETUP_LEVELS={
       "managedProfileAccess",
       "memberOrigin",
       "customRoles",
-      "customFields"
+      "customFields",
+      "meCalendar"
      ],
      "needs": {}
     }
@@ -2759,7 +2761,8 @@ window.SETUP_LEVELS={
       "instanceWizard",
       "memberEnvironments",
       "workspaceLibrary",
-      "configurableSettings"
+      "configurableSettings",
+      "performanceTraces"
      ],
      "needs": {}
     }
