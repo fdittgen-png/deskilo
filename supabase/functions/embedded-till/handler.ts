@@ -263,8 +263,9 @@ export async function handle(req: Request, deps: Deps): Promise<Response> {
       if (!UUID.test(device) || !HEX64.test(secret) || !NONCE.test(nonce) || !FIRMWARE.test(firmware) || !UUID.test(request)) {
         return refused("pair_proof_invalid", 400);
       }
-      // a budget per board too: however many sources ask for it, one board is asked for at a bounded pace
-      if (!deps.allow(`offer:${device}`)) return refused("rate_limited", 429);
+      // a budget per board and secret too: the board itself asks at a bounded pace, and only who holds its secret can
+      // spend that budget (its id alone, read from the QR, cannot); anyone else stays within the budget of a source
+      if (!deps.allow(`offer:${device}:${await sha256Hex(secret)}`)) return refused("rate_limited", 429);
       fn = "till_terminal_claim_offered_v1";
       args = {
         p_device_id: device,

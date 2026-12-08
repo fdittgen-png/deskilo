@@ -106,17 +106,22 @@ Deno.test("an offer that proves nothing, or speaks another protocol, is refused 
   }
 });
 
-Deno.test("one board is asked for at a bounded pace, whatever source asks (#4734)", async () => {
+Deno.test("a board asks within a budget of its own, which its id alone cannot spend (#4734)", async () => {
   const seen: string[] = [];
   const d = db({ ok: true, status: "none" });
-  // every source has budget left; the board's own budget is spent
+  // every source has budget left; the budget of this board and secret is spent
   const allow = (key: string) => {
     seen.push(key);
     return !key.startsWith("offer:");
   };
   const res = await handle(post(offer), { ...d.deps, allow });
   assertEquals([res.status, (await res.json()).reason, d.calls.length], [429, "rate_limited", 0]);
-  assertEquals(seen.includes(`offer:${DEVICE}`), true);
+  const own = seen.find((k) => k.startsWith(`offer:${DEVICE}:`));
+  assertEquals(own !== undefined && !own.includes(HASH), true, "the key names the board and a hash of its secret, never the secret");
+  // the same board id with another secret counts on another budget
+  seen.length = 0;
+  await handle(post({ ...offer, secret: "f".repeat(64) }), { ...d.deps, allow });
+  assertEquals(seen.some((k) => k.startsWith(`offer:${DEVICE}:`) && k !== own), true);
 });
 
 Deno.test("a status reaches the status function, the database's refusal comes back as it is", async () => {
