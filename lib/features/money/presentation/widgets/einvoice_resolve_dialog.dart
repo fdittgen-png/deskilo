@@ -9,6 +9,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../application/einvoice_resolve.dart';
 import '../../domain/einvoice_resolution.dart';
 
@@ -21,7 +22,7 @@ Future<void> showEInvoiceResolveDialog(
   BuildContext context, {
   required String workspaceId,
   required String transmissionId,
-}) => showDialog<void>(
+}) => showAppDialog<void>(
   context: context,
   builder: (_) => _ResolveDialog(
     workspaceId: workspaceId,

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/open_modal.dart';
 
 /// #1851 — the explicit opt-in before an alpha or beta feature is
 /// switched on. True only when the owner confirms; dismissing it writes
@@ -19,7 +20,7 @@ Future<bool> confirmExperimentalOptIn(
 }) async {
   final l10n = context.l10n;
   final names = featureNames.join(', ');
-  final answer = await showDialog<bool>(
+  final answer = await showAppDialog<bool>(
     context: context,
     builder: (context) => AlertDialog(
       key: const ValueKey('feature-opt-in'),

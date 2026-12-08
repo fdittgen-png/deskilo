@@ -23,6 +23,7 @@ import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/form_sheet.dart';
 import '../../../../core/ui/inline_banner.dart';
 import '../../../../core/ui/loading_view.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../domain/bank/bank_match.dart';
 import '../../domain/bank/bank_records.dart';
 import '../../providers/bank_statement_providers.dart';
@@ -160,7 +161,7 @@ class _BankLinesViewState extends ConsumerState<BankLinesView> {
         if (duplicate == null) return;
         action = () => commands.review(line, duplicate: duplicate);
       case BankLineStatus.open || BankLineStatus.recorded when line.isMoneyIn:
-        final choice = await showDialog<BankMatchChoice>(
+        final choice = await showAppDialog<BankMatchChoice>(
           context: context,
           builder: (_) => BankMatchDialog(
             line: line,

@@ -8,6 +8,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/instance_responsibles.dart';
 import '../../providers/instance_providers.dart';
@@ -90,7 +91,7 @@ class _InstanceOwnerSheetState extends ConsumerState<InstanceOwnerSheet> {
     final id = who.userId;
     if (id == null) return;
     final l10n = _l10n;
-    final sure = await showDialog<bool>(
+    final sure = await showAppDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
         title: Text(

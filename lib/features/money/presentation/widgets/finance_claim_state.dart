@@ -17,6 +17,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/finance_overview.dart';
 import '../../domain/payment_claims.dart';
@@ -54,7 +55,7 @@ class FinanceClaimState extends ConsumerWidget {
     final requests = ref.read(paymentRequestIdsProvider);
     final declared = invoice.claimPaymentId == null;
     final named = _named(ref);
-    final yes = await showDialog<bool>(
+    final yes = await showAppDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
         key: const ValueKey('finances-withdraw-confirm'),

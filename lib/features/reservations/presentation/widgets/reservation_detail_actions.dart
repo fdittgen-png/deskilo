@@ -18,6 +18,7 @@ import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../plan/domain/half_day_windows.dart';
 import '../../../plan/providers/plan_focus_controller.dart';
 import '../../../workspace/domain/booking_granularity.dart';
@@ -388,7 +389,7 @@ class ReservationDetailActions {
     if (granularity.isDayBased) {
       newEnd = HalfDayWindows.fullDay(day).end;
     } else {
-      final picked = await showTimePicker(
+      final picked = await showAppTimePicker(
         context: context,
         initialTime: TimeOfDay.fromDateTime(appFormatOf(context).wall(r.endsAt)),
       );
@@ -422,7 +423,7 @@ class ReservationDetailActions {
       if (boundary == null) return; // the button is not offered then
       newEnd = boundary;
     } else {
-      final picked = await showTimePicker(
+      final picked = await showAppTimePicker(
         context: context,
         initialTime: TimeOfDay.fromDateTime(appFormatOf(context).wall(r.endsAt)),
       );

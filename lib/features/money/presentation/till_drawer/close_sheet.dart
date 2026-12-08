@@ -15,6 +15,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/till_drawer_commands.dart';
 import '../../domain/till_drawer.dart';
@@ -246,7 +247,7 @@ Future<void> showDrawerClosedDialog(BuildContext context, DrawerClosed closed, {
   final l10n = context.l10n;
   final money = appFormatOf(context).moneyIn(currency);
   final difference = closed.differenceMinor;
-  return showDialog<void>(
+  return showAppDialog<void>(
     context: context,
     builder: (c) => AlertDialog(
       scrollable: true,

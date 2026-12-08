@@ -9,11 +9,12 @@ import '../../../core/codes/dk_code.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/refusal_text.dart';
+import '../../../core/ui/open_modal.dart';
 import 'till_offline_mode.dart';
 import 'till_text.dart';
 
 /// Says the answer of a send; completes when it has been read.
-Future<void> showOfflineReport(BuildContext context, OfflineReport report) => showDialog<void>(
+Future<void> showOfflineReport(BuildContext context, OfflineReport report) => showAppDialog<void>(
   context: context,
   builder: (c) => AlertDialog(
     key: const ValueKey('till-offline-report'),

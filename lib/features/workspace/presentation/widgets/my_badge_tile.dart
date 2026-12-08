@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../auth/providers/auth_providers.dart';
 import '../../../profile/providers/profile_providers.dart';
 import '../../domain/member.dart';
@@ -39,7 +40,7 @@ class MyBadgeTile extends ConsumerWidget {
             final workspace =
                 ref.read(currentWorkspaceProvider).value;
             if (workspace == null) return;
-            unawaited(showDialog<void>(
+            unawaited(showAppDialog<void>(
               context: context,
               builder: (_) => BadgeManagerDialog(
                 workspaceId: workspace.id,

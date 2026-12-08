@@ -21,6 +21,7 @@ import '../../../core/trace/guarded.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/app_sheet.dart';
 import '../../../core/ui/app_snack.dart';
+import '../../../core/ui/open_modal.dart';
 import '../../../l10n/app_localizations.dart';
 import '../application/reminder_mail_commands.dart';
 import '../domain/reminder_mail.dart';
@@ -217,7 +218,7 @@ class ReminderEmailFlow {
       'reminder e-mail failed',
       error: unreached.error,
     );
-    final again = await showDialog<bool>(
+    final again = await showAppDialog<bool>(
       context: context,
       builder: (dialog) => AlertDialog(
         content: Text(dialog.l10n.reminderEmailRetry),
@@ -240,7 +241,7 @@ class ReminderEmailFlow {
 
   /// A person decides an e-mail nobody could confirm: did it arrive?
   Future<void> _decide(Invoice invoice, ReminderMailSend send) async {
-    final delivered = await showDialog<bool>(
+    final delivered = await showAppDialog<bool>(
       context: context,
       builder: (dialog) {
         final l10n = dialog.l10n;

@@ -36,6 +36,7 @@ import '../../../../core/ui/kit/page_back_button.dart';
 import '../../../../core/ui/kit/page_more_menu.dart';
 import '../../../../core/ui/kit/page_title.dart';
 import '../../../../core/ui/loading_view.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../../core/ui/scoped_messenger.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../application/receivables.dart';
@@ -390,7 +391,7 @@ class _InvoicingHomeScreenState extends ConsumerState<InvoicingHomeScreen> {
   }
 
   /// Full screen, with its own messenger, so what it says is said there.
-  Future<void> _fullScreen(Widget child) => showDialog<void>(
+  Future<void> _fullScreen(Widget child) => showAppDialog<void>(
     context: context,
     builder: (_) => Dialog.fullscreen(child: ScopedMessenger(child: child)),
   );
@@ -412,7 +413,7 @@ class _InvoicingHomeScreenState extends ConsumerState<InvoicingHomeScreen> {
     final overview = ref.read(invoicingOverviewProvider).value;
     final workspace = ref.read(currentWorkspaceProvider).value;
     if (overview == null || workspace == null) return;
-    await showDialog<void>(
+    await showAppDialog<void>(
       context: context,
       builder: (_) => Dialog.fullscreen(
         // Its own messenger: what the month says is said once, here, not

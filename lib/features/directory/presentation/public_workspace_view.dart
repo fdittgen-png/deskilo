@@ -19,6 +19,7 @@ import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/kit/copy_value.dart';
 import '../../../core/ui/kit/kit_card.dart';
 import '../../../core/ui/kit/page_back_button.dart';
+import '../../../core/ui/open_modal.dart';
 import '../../../core/ui/server_label.dart';
 import '../../auth/providers/auth_providers.dart';
 import '../../workspace/domain/known_business_kind.dart';
@@ -88,7 +89,7 @@ class PublicWorkspaceView extends ConsumerWidget {
   /// connecting is confirmed once more, with the space's name.
   Future<bool> _confirmApply(BuildContext context) async {
     final l = context.l10n;
-    return await showDialog<bool>(
+    return await showAppDialog<bool>(
           context: context,
           builder: (context) => AlertDialog(
             key: const ValueKey('identity-connect-confirm-apply'),

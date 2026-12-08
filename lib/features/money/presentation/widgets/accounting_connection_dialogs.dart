@@ -13,6 +13,7 @@ import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/form_sheet.dart';
 import '../../../../core/ui/loading_view.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/accounting_connection_commands.dart';
 import '../../domain/accounting_connection.dart';
@@ -122,7 +123,7 @@ class _MappingsView extends ConsumerWidget {
             .value ??
         const AccountingMapChoices(); // empty-ok: a record not read is named by its key, never offered
     Future<void> edit([AccountingMap? map]) async {
-      final saved = await showDialog<bool>(
+      final saved = await showAppDialog<bool>(
         context: context,
         builder: (_) => _MapDialog(
           connectionId: c.id,

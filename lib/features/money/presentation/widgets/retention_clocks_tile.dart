@@ -6,6 +6,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/settings/active_settings.dart';
 import '../../../../core/settings/setting_defaults.g.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../../core/vat/retention.dart';
 import '../../../../l10n/app_localizations.dart';
 import 'retention_holds_section.dart';
@@ -60,7 +61,7 @@ class RetentionClocksTile extends ConsumerWidget {
         [for (final r in rules) l10n.labelWithValue(retentionClassName(l10n, r.docClass), '${r.years}')].join(' · '),
       ),
       trailing: const Icon(Icons.chevron_right),
-      onTap: () => showDialog<void>(
+      onTap: () => showAppDialog<void>(
         context: context,
         builder: (_) => AlertDialog(
           key: const ValueKey('retention-clocks-dialog'),

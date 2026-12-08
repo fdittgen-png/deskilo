@@ -11,6 +11,7 @@ import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/inline_banner.dart';
 import '../../../../core/ui/loading_view.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/apply_template.dart';
 import '../../domain/template_preview.dart';
@@ -103,7 +104,7 @@ class _TemplateApplySheetState extends ConsumerState<TemplateApplySheet> {
           templateGroupLabel(l10n, g.group),
     ];
     if (sensitive.isNotEmpty) {
-      final ok = await showDialog<bool>(
+      final ok = await showAppDialog<bool>(
         context: context,
         builder: (ctx) => AlertDialog(
           content: Text(l10n.libraryConfirmSensitive(sensitive.join(', '))),

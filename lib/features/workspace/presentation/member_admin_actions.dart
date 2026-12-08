@@ -9,6 +9,7 @@ import '../../../core/share/file_sharer.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/ui/app_snack.dart';
+import '../../../core/ui/open_modal.dart';
 import '../../auth/providers/auth_providers.dart';
 import '../../events/providers/event_providers.dart';
 import '../../money/domain/report_data_letters.dart';
@@ -59,7 +60,7 @@ Future<void> pickMemberOveragePolicy(
       l10n.overagePolicyPackage
     ),
   ];
-  final chosen = await showDialog<OveragePolicy>(
+  final chosen = await showAppDialog<OveragePolicy>(
     context: context,
     builder: (context) => SimpleDialog(
       title: HelpDotTitle(
@@ -197,7 +198,7 @@ Future<void> pickMemberCoOwner(
       l10n.coOwnerPassive
     ),
   ];
-  final chosen = await showDialog<CoOwnerStatus>(
+  final chosen = await showAppDialog<CoOwnerStatus>(
     context: context,
     builder: (context) => SimpleDialog(
       title: HelpDotTitle(
@@ -299,7 +300,7 @@ Future<void> pickMemberReservationLimit(
   const presets = [1, 2, 3, 5, 10];
   const noLimitSentinel = -1;
   final custom = TextEditingController();
-  final chosen = await showDialog<int>(
+  final chosen = await showAppDialog<int>(
     context: context,
     builder: (context) => AlertDialog(scrollable: true,
       title: Text(
@@ -397,7 +398,7 @@ Future<void> pickMemberSimultaneousLimit(
   final l10n = context.l10n;
   const presets = [1, 2, 3, 5];
   const defaultSentinel = -1;
-  final chosen = await showDialog<int>(
+  final chosen = await showAppDialog<int>(
     context: context,
     builder: (context) => AlertDialog(scrollable: true,
       title: HelpDotTitle(
@@ -524,7 +525,7 @@ Future<void> decideMemberJoin(
   final l10n = context.l10n;
   final account = ref.read(authStateProvider).value;
   if (account == null) return;
-  final comment = approve ? '' : await showDialog<String>(context: context,
+  final comment = approve ? '' : await showAppDialog<String>(context: context,
     builder: (_) => const ApplicationCommentDialog());
   if (comment == null || !context.mounted || ref.read(authStateProvider).value != account) return;
   if (!await runGuarded(
@@ -556,7 +557,7 @@ Future<void> showMemberBadgesDialog(
   final l10n = context.l10n;
   final workspace = ref.read(currentWorkspaceProvider).value;
   if (workspace == null) return;
-  await showDialog<void>(
+  await showAppDialog<void>(
     context: context,
     builder: (context) => BadgeManagerDialog(
       workspaceId: workspace.id,
@@ -656,7 +657,7 @@ Future<void> _pickHomeSiteAmong(
   List<Site> sites,
 ) async {
   final l10n = context.l10n;
-  final chosen = await showDialog<String>(
+  final chosen = await showAppDialog<String>(
     context: context,
     builder: (context) => SimpleDialog(
       title: Text(l10n.memberHomeSiteLabel),

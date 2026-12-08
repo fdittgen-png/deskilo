@@ -34,6 +34,7 @@ import '../../../../core/ui/app_tab_bar.dart';
 import '../../../../core/ui/help_row.dart';
 import '../../../../core/ui/kit/page_back_button.dart';
 import '../../../../core/ui/kit/page_title.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../auth/presentation/widgets/badge_pin_tile.dart';
 import '../../../mcp/presentation/widgets/mcp_settings_tiles.dart';
@@ -86,7 +87,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     String workspaceId,
   ) async {
     final l10n = context.l10n;
-    final confirmed = await showDialog<bool>(
+    final confirmed = await showAppDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
         title: Text(l10n.kioskRevertTitle),
@@ -268,7 +269,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   ? myProfile!.statusText
                   : (l10n.profileStatusNone),
             ),
-            onTap: () => showDialog<void>(
+            onTap: () => showAppDialog<void>(
               context: context,
               builder: (_) => const _StatusDialog(),
             ),
@@ -294,7 +295,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   lexiconText(context, key: 'reserveFullDayChip', fallback: l10n.reserveFullDayChip),
                 null => l10n.defaultPeriodNone,
               }),
-              onTap: () => showDialog<void>(
+              onTap: () => showAppDialog<void>(
                 context: context,
                 builder: (dialogContext) => SimpleDialog(
                   title: Text(

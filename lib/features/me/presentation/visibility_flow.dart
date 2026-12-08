@@ -9,6 +9,7 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/app_snack.dart';
+import '../../../core/ui/open_modal.dart';
 import '../domain/visibility.dart';
 import '../domain/visibility_write.dart';
 import 'visibility_labels.dart';
@@ -95,7 +96,7 @@ Future<bool> _reviewConflict(
 ) async {
   final l10n = context.l10n;
   final saved = conflict.current;
-  return await showDialog<bool>(
+  return await showAppDialog<bool>(
         context: context,
         builder: (dialog) => AlertDialog(
           key: const ValueKey('visibility-conflict'),
@@ -156,7 +157,7 @@ Future<bool> _askBeforeWidening(
   final who = audienceSummary(l10n, choice);
   final diff = FieldAudience.spacesDiff(current, choice);
   String names(List<String> ids) => ids.map(spaceName!).join(', ');
-  return await showDialog<bool>(
+  return await showAppDialog<bool>(
         context: context,
         builder: (dialog) => AlertDialog(
           content: SingleChildScrollView(

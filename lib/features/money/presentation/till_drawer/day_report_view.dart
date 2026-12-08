@@ -7,6 +7,7 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/cash_reason.dart';
 import '../../domain/counter_book.dart' show TenderKind;
@@ -16,7 +17,7 @@ import 'day_report_print.dart';
 
 /// Shows [report] full screen; closed with the back button or the close icon. A difference's reason is said by the name of
 /// one of [reasons] (#4514).
-Future<void> showDayReport(BuildContext context, DayReport report, {required String currency, List<CashReason> reasons = const []}) => showDialog<void>(
+Future<void> showDayReport(BuildContext context, DayReport report, {required String currency, List<CashReason> reasons = const []}) => showAppDialog<void>(
   context: context,
   builder: (c) => Dialog.fullscreen(
     child: Scaffold(

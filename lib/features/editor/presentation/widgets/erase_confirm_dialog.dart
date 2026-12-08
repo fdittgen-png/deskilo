@@ -2,12 +2,13 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/ui/open_modal.dart';
 
 /// Asks whether to delete the selected element, saying [text]; true only
 /// when the member confirms.
 Future<bool> confirmElementErase(BuildContext context, String text) async {
   final l10n = context.l10n;
-  final confirmed = await showDialog<bool>(
+  final confirmed = await showAppDialog<bool>(
     context: context,
     builder: (context) => AlertDialog(
       title: Text(l10n.commonDelete),

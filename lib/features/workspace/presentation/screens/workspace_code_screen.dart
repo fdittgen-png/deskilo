@@ -17,6 +17,7 @@ import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/loading_view.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../domain/invite_uri.dart';
 import '../../providers/workspace_providers.dart';
 import '../qr_png.dart';
@@ -72,7 +73,7 @@ class _WorkspaceCodeScreenState extends ConsumerState<WorkspaceCodeScreen> {
     final workspace = ref.read(currentWorkspaceProvider).value;
     if (workspace == null) return;
     final controller = TextEditingController(text: workspace.inviteCode);
-    final code = await showDialog<String>(
+    final code = await showAppDialog<String>(
       context: context,
       builder: (context) => AlertDialog(
         title: Text(l10n.workspaceCodeEdit),

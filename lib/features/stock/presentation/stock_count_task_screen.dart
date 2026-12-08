@@ -20,6 +20,7 @@ import '../../../core/ui/adaptive/task_surface.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/loading_view.dart';
+import '../../../core/ui/open_modal.dart';
 import '../domain/stock_config.dart';
 import '../domain/stock_cycle_counts.dart';
 import '../domain/stock_page.dart';
@@ -88,7 +89,7 @@ class _State extends ConsumerState<StockCountTaskScreen> {
   }
 
   /// Which of several pending lines the scanned code is for: one button per line, by its place.
-  Future<CountTaskLine?> _choose(List<CountTaskLine> lines, Map<String, String> places) => showDialog<CountTaskLine>(
+  Future<CountTaskLine?> _choose(List<CountTaskLine> lines, Map<String, String> places) => showAppDialog<CountTaskLine>(
     context: context,
     builder: (c) => SimpleDialog(
       title: Text(c.l10n.stockCycleScanWhich),

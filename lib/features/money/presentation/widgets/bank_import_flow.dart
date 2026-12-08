@@ -14,6 +14,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/bank_import_commands.dart';
 import '../../domain/bank/bank_file.dart';
@@ -63,7 +64,7 @@ class BankImportFlow {
     }
     final bytes = await file.readAsBytes();
     if (!context.mounted) return;
-    final format = await showDialog<BankFileFormat>(
+    final format = await showAppDialog<BankFileFormat>(
       context: context,
       builder: (_) => _BankFormatDialog(detected: detectBankFormat(bytes)),
     );
@@ -138,7 +139,7 @@ class BankImportFlow {
       return null;
     }
     if (active.length == 1) return active.single;
-    return showDialog<BankAccount>(context: context, builder: (_) => _BankAccountDialog(accounts: active));
+    return showAppDialog<BankAccount>(context: context, builder: (_) => _BankAccountDialog(accounts: active));
   }
 }
 

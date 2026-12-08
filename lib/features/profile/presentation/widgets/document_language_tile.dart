@@ -6,6 +6,7 @@ import '../../../../core/i18n/country_names.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/personal_preferences.dart';
 import '../../providers/personal_preferences_providers.dart';
@@ -36,7 +37,7 @@ class DocumentLanguageTile extends ConsumerWidget {
             : localizedLanguageName(l10n, chosen),
       ),
       trailing: const Icon(Icons.chevron_right),
-      onTap: () => showDialog<void>(
+      onTap: () => showAppDialog<void>(
         context: context,
         builder: (_) => _DocumentLanguageDialog(current: chosen),
       ),

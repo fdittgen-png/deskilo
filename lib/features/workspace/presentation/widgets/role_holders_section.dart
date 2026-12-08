@@ -15,6 +15,7 @@ import '../../../../core/text/collation.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../task_recorder/domain/action_registry.dart';
 import '../../../task_recorder/presentation/recorder_seam.dart';
 import '../../application/assign_role.dart';
@@ -77,7 +78,7 @@ class RoleHoldersSection extends ConsumerWidget {
     List<Member> candidates,
     Map<String, String> names,
   ) async {
-    final chosen = await showDialog<String>(
+    final chosen = await showAppDialog<String>(
       context: context,
       builder: (dialogContext) => SimpleDialog(
         title: Text(

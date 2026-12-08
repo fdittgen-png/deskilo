@@ -16,6 +16,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/form_kit.dart';
+import '../../../core/ui/open_modal.dart';
 import '../application/search_run.dart';
 import '../domain/search_result.dart';
 import '../providers/search_providers.dart';
@@ -40,7 +41,7 @@ Future<void> showSearchPalette(
   BuildContext context, {
   required SearchOffers Function(BuildContext context, WidgetRef ref) offers,
   required ValueChanged<String> openRoute,
-}) => showDialog<void>(
+}) => showAppDialog<void>(
   context: context,
   builder: (_) => _SearchPalette(offers: offers, openRoute: openRoute),
 );

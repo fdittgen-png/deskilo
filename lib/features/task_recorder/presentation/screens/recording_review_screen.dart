@@ -22,6 +22,7 @@ import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/kit/page_back_button.dart';
 import '../../../../core/ui/kit/page_title.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../domain/stored_recording.dart';
 import '../../domain/task_recording_codec.dart';
 import '../../export/docx_export.dart';
@@ -108,7 +109,7 @@ class _RecordingReviewScreenState extends ConsumerState<RecordingReviewScreen> {
 
   Future<void> _delete() async {
     final l10n = context.l10n;
-    final ok = await showDialog<bool>(
+    final ok = await showAppDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
         content: Text(

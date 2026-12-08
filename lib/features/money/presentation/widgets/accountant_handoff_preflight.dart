@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/accountant_handoff.dart';
 
@@ -96,7 +97,7 @@ Future<bool> showAccountantHandoffPreflight(
         ),
       ),
   ];
-  final save = await showDialog<bool>(
+  final save = await showAppDialog<bool>(
     context: context,
     builder: (context) => AlertDialog(
       key: const ValueKey('handoff-preflight'),

@@ -20,6 +20,7 @@ import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/sectioned_page.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../auth/providers/sign_out.dart';
 import '../../../calendar/presentation/widgets/access_sheet.dart';
 import '../../../calendar/providers/calendar_providers.dart';
@@ -269,7 +270,7 @@ class _PrivacyEraseTileState extends ConsumerState<PrivacyEraseTile> {
     // #1915 — say what goes and what stays before anything is asked.
     final preview = await previewErasureOrNull(ref, workspace.id);
     if (!mounted) return;
-    final confirmed = await showDialog<bool>(
+    final confirmed = await showAppDialog<bool>(
       context: context,
       // An irreversible question is closed by Cancel, never by a stray tap beside it.
       barrierDismissible: false,

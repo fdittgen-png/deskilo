@@ -11,6 +11,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/workspace_time.dart';
 import '../../../../core/ui/app_date_picker.dart';
 import '../../../../core/ui/form_sheet.dart';
+import '../../../../core/ui/open_modal.dart';
 
 /// #2016 — Reserve (the default) or Check in now in the booking sheet: an
 /// explicit choice, never inferred from how the sheet was opened.
@@ -96,7 +97,7 @@ class BookingTimeTile extends StatelessWidget {
       title: Text(label),
       trailing: Text(timeFormat.time(value)),
       onTap: () async {
-        final picked = await showTimePicker(
+        final picked = await showAppTimePicker(
           context: context,
           initialTime: TimeOfDay.fromDateTime(appFormatOf(context).wall(value)),
         );

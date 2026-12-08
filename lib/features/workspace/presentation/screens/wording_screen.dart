@@ -34,6 +34,7 @@ import '../../../../core/ui/kit/kit_metrics.dart';
 import '../../../../core/ui/kit/page_back_button.dart';
 import '../../../../core/ui/kit/page_title.dart';
 import '../../../../core/ui/loading_view.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/workspace_feature.dart';
 import '../../providers/workspace_providers.dart';
@@ -330,7 +331,7 @@ class _TermTile extends StatelessWidget {
 
   Future<void> _edit(BuildContext context) async {
     final controller = TextEditingController(text: word ?? product);
-    final text = await showDialog<String>(
+    final text = await showAppDialog<String>(
       context: context,
       builder: (context) => AlertDialog(
         title: Text(product),

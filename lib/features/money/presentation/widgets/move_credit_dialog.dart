@@ -13,6 +13,7 @@ import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../../workspace/domain/member.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../application/credit_move_commands.dart';
@@ -85,7 +86,7 @@ typedef _CreditMoveChoice = ({String toMemberId, String reason});
 Future<_CreditMoveChoice?> _showMoveCreditDialog(
   BuildContext context, {
   required String fromMemberId,
-}) => showDialog<_CreditMoveChoice>(
+}) => showAppDialog<_CreditMoveChoice>(
   context: context,
   builder: (_) => _MoveCreditDialog(fromMemberId: fromMemberId),
 );
