@@ -134,14 +134,17 @@ void main() {
     var fail = false;
     final sender = TimingSender(
       recorder: recorder,
-      spaceId: 'ws-1',
-      meta: () async => {
-        'device_id': 'device-test-0001',
-        'launch_id': 'launch-test-0001',
-      },
-      submit: (space, meta, rows) async {
+      // the wiring's send: the business and the device's details beside the rows
+      send: (rows) async {
         if (fail) throw StateError('offline');
-        sent.add((space, meta, rows.length));
+        sent.add((
+          'ws-1',
+          const {
+            'device_id': 'device-test-0001',
+            'launch_id': 'launch-test-0001',
+          },
+          rows.length,
+        ));
         return 'stored';
       },
       batchMax: () => 200,

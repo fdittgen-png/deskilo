@@ -29,6 +29,7 @@ import '../features/workspace/providers/operation_context_providers.dart'
 import '../features/workspace/providers/workspace_providers.dart'
     show currentWorkspaceProvider, enabledFeaturesSyncProvider;
 import 'router.dart';
+import 'trace_reporting_wiring.dart';
 
 /// The trace area this measuring writes its own lines under.
 const timingArea = 'trace-timing';
@@ -55,7 +56,15 @@ final timingSpaceProvider = Provider<String?>((ref) {
   return ref.watch(currentWorkspaceProvider.select((w) => w.value?.id));
 });
 
-/// Watched by the composition root; builds to nothing while form timings are off.
+/// What the app reports to its installation: the errors (#4416) and the form timings (#4731), watched by the
+/// composition root as one.
+final diagnosticsReportingProvider = Provider<void>((ref) {
+  ref
+    ..watch(traceReportingProvider)
+    ..watch(timingReportingProvider);
+});
+
+/// Builds to nothing while form timings are off.
 final timingReportingProvider = Provider<void>((ref) {
   final spaceId = ref.watch(timingSpaceProvider);
   if (spaceId == null) return;
@@ -73,18 +82,17 @@ final timingReportingProvider = Provider<void>((ref) {
   );
   final launch = _launchId();
   final store = ref.read(traceReportDeviceStoreProvider);
+  Future<Map<String, Object>> meta() async => {
+    'device_id': await store.deviceId(),
+    'launch_id': launch,
+    'app_version': await ref.read(appVersionProvider.future),
+    'schema_version': requiredSchemaVersion,
+    'platform': kIsWeb ? 'web' : defaultTargetPlatform.name.toLowerCase(),
+  };
   final sender = TimingSender(
     recorder: recorder,
-    spaceId: spaceId,
-    meta: () async => {
-      'device_id': await store.deviceId(),
-      'launch_id': launch,
-      'app_version': await ref.read(appVersionProvider.future),
-      'schema_version': requiredSchemaVersion,
-      'platform': kIsWeb ? 'web' : defaultTargetPlatform.name.toLowerCase(),
-    },
-    submit: (space, meta, rows) =>
-        ref.read(timingSubmitProvider)(space, meta, rows),
+    send: (rows) async =>
+        ref.read(timingSubmitProvider)(spaceId, await meta(), rows),
     batchMax: () => setting(
       'trace.timings_batch_max',
       SettingDefaults.traceTimingsBatchMax,

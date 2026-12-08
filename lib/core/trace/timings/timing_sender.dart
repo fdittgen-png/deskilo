@@ -17,12 +17,15 @@ typedef TimingSubmit = Future<TimingAnswer> Function(
   List<Map<String, Object>> rows,
 );
 
+/// Sends one batch of [rows] to the business's installation, with the device, launch, versions and platform.
+typedef TimingSend = Future<TimingAnswer> Function(
+  List<Map<String, Object>> rows,
+);
+
 class TimingSender {
   TimingSender({
     required this.recorder,
-    required this.spaceId,
-    required this.meta,
-    required this.submit,
+    required this.send,
     required this.batchMax,
     required this.warn,
     Duration every = const Duration(seconds: 30),
@@ -31,11 +34,7 @@ class TimingSender {
   }
 
   final TimingRecorder recorder;
-  final String spaceId;
-
-  /// The device, the launch, the versions and the platform, read when a sending goes.
-  final Future<Map<String, Object>> Function() meta;
-  final TimingSubmit submit;
+  final TimingSend send;
 
   /// The installation's trace.timings_batch_max.
   final int Function() batchMax;
@@ -52,7 +51,7 @@ class TimingSender {
     _sending = true;
     final rows = [for (final s in recorder.take(batchMax())) s.toJson()];
     try {
-      await submit(spaceId, await meta(), rows);
+      await send(rows);
     } on Object catch (e, st) {
       // dropped, never resent: a sending that cannot go is not a loop
       if (!_warned) {

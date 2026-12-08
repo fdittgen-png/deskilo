@@ -38,7 +38,6 @@ import 'shell/window_title.dart';
 import 'switcher_cover_host.dart';
 import 'theme.dart';
 import 'timing_reporting_wiring.dart';
-import 'trace_reporting_wiring.dart';
 
 /// The composition root: the real app, or the demonstration space
 /// wrapped around it (#1379).
@@ -72,8 +71,7 @@ class DeskiloApp extends ConsumerWidget {
       ..watch(activeTaxReferenceProvider)
       // #2559 C2 — a tapped notification opens only what it may.
       ..watch(notificationTapRoutingProvider)
-      ..watch(traceReportingProvider) // #4416 errors reach the installation as allowed
-      ..watch(timingReportingProvider); // #4731 form timings, where the business and the person allow them
+      ..watch(diagnosticsReportingProvider); // #4416 errors, #4731 form timings: as the person and business allow
     // Motion pass (#611): the `uiAnimations` flag decides route
     // transitions (baked into the theme) and, via [MotionSettings] in
     // the builder, every in-app animation. Watching the feature set here
