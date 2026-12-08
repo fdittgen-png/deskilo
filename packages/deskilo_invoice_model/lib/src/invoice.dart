@@ -195,7 +195,9 @@ sealed class InvoiceParty with _$InvoiceParty {
     @Default('') String reference,
 
     /// #922 — BT-13, the purchase-order reference: the *numéro
-    /// d'engagement*. Buyer only; frozen at issue.
+    /// d'engagement*, on the buyer. #4736 — on the seller, BT-14: the
+    /// reference of the sales order the invoice was made from. Frozen
+    /// at issue.
     @Default('') String orderReference,
 
     /// #2358 — BT-34 (seller) / BT-49 (buyer), the electronic address a
