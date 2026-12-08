@@ -1,0 +1,94 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #4718 -- the money ports of the space the scope is looking at: each has its own demo adapter over that space's one
+// in-memory store (#2591), and the HMRC port London holds (#2470).
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
+
+import '../data/demo_money.dart';
+import '../data/demo_sessions.dart';
+import '../data/money/demo_credit_moves.dart';
+import '../data/money/demo_goods_delivery.dart';
+import '../data/money/demo_invoice_goods_catalogue.dart';
+import '../data/money/demo_settlement_reviews.dart';
+import '../demo_fixture.dart';
+import 'demo_routing_features.dart';
+import 'demo_space_stock_kit.dart';
+
+/// The money ports of the space [money] answers for, the goods ones over [stocks]' ledger.
+List<Override> demoMoneyPortOverrides(
+  DemoMoney Function(Ref ref) money,
+  DemoStocks stocks,
+) => [
+  memberAccountQueriesProvider.overrideWith((ref) => money(ref).accountQueries),
+  memberAccountCommandsProvider.overrideWith(
+    (ref) => money(ref).accountCommands,
+  ),
+  creditMoveRepositoryProvider.overrideWith(
+    (ref) => DemoCreditMoves(money(ref)),
+  ),
+  reportTemplateRepositoryProvider.overrideWith(
+    (ref) => money(ref).reportTemplates,
+  ),
+  invoiceCommandsProvider.overrideWith((ref) => money(ref).invoiceCommands),
+  // #4165, #4433: sells from the goods ledger; #4561: delivers goods apart; #4715: freezes the terms a draft names
+  standaloneInvoiceCommandsProvider.overrideWith(
+    (ref) => demoDeliveringCommands(
+      money(ref),
+      stocks.of(ref).ledger,
+      () => ref.read(goodsOnDeliveryProvider),
+      (w, id, c) async =>
+          (await ref.read(paymentTermProfileRepositoryProvider).profiles(w))
+              .where((p) => p.id == id)
+              .firstOrNull
+              ?.snapshotTerms(c),
+    ),
+  ),
+  demoGoodsDeliveryPort(money, (ref) => stocks.of(ref).ledger),
+  invoiceGoodsCatalogueProvider.overrideWith(
+    (ref) => DemoInvoiceGoodsCatalogue(stocks.of(ref).ledger),
+  ),
+  // #4510
+  invoiceServiceCatalogueProvider.overrideWith(
+    (ref) => ServiceItemCatalogue(money(ref).commercialTerms.fetchServices),
+  ),
+  taxReportingRepositoryProvider.overrideWith((ref) => money(ref).taxReporting),
+  commercialTermsProvider.overrideWith((ref) => money(ref).commercialTerms),
+  // #3630, #3631, #3632
+  ...demoSessionOverrides(
+    money,
+    (ref) => ref.read(currentWorkspaceProvider).value?.timezone,
+  ),
+  expenseRepositoryProvider.overrideWith((ref) => money(ref).expenses),
+  dunningRepositoryProvider.overrideWith((ref) => money(ref).dunning),
+  billingRulesRepositoryProvider.overrideWith((ref) => money(ref).billing),
+  documentNumberingProvider.overrideWith((ref) => money(ref).numbering),
+  paymentGatewayRepositoryProvider.overrideWith(
+    (ref) => money(ref).paymentGateway,
+  ),
+  // #3510 — one settlement report waits for review in the Demo.
+  settlementReviewsRepositoryProvider.overrideWith(
+    (ref) => DemoSettlementReviews(),
+  ),
+  eInvoiceTransmissionsProvider.overrideWith((ref) => money(ref).eInvoices),
+  // #2365
+  accountingSourceQueriesProvider.overrideWith(
+    (ref) => money(ref).accountingSource,
+  ),
+];
+
+/// #2470 — the HMRC port is the Demo's: nothing leaves the process, so the browser's fraud-prevention values are
+/// synthetic too and the journey is the same on every build. London holds it, and is built when it is first read.
+List<Override> demoHmrcOverrides(DemoFixture fixture) => [
+  hmrcRepositoryProvider.overrideWith((ref) => fixture.london.hmrc),
+  hmrcClientValuesProvider.overrideWith(
+    (ref) async => const HmrcClientValues(
+      browserJsUserAgent: 'Demo browser',
+      deviceId: 'demo-device',
+      timezone: 'UTC+00:00',
+      screens: 'width=1280&height=800&scaling-factor=1&colour-depth=24',
+      windowSize: 'width=1280&height=720',
+      doNotTrack: false,
+    ),
+  ),
+];

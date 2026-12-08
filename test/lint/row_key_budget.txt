@@ -46,7 +46,7 @@
 4 lib/core/demo/demo_link.dart
 1 lib/core/demo/demo_payment_approval.dart
 2 lib/core/demo/demo_reload_marker.dart
-1 lib/core/demo/demo_space_routing.dart
+1 lib/core/demo/routing/demo_space_stock_kit.dart
 1 lib/core/demo/seed/demo_einvoice_seed.dart
 2 lib/core/demo/seed/demo_network_seed.dart
 5 lib/core/demo/seed/demo_public_offer.dart

@@ -442,12 +442,19 @@ void main() {
 
   // #4718 -- the Demo's split units speak the features' domain through one door per folder, which counts each file it
   // exports once above: a unit that imports a feature itself would add coupling the door was made to hold in one place.
+  // A data folder's door exports domain files only; the space routing overrides the features' providers, so its door
+  // exports those too, and never a presentation or data file.
+  const domainOnly = (layers: r'domain', what: 'domain files only');
   const doors = {
-    'lib/core/demo/data/till': 'demo_till_domain.dart',
-    'lib/core/demo/data/reservations': 'demo_reservations_domain.dart',
-    'lib/core/demo/data/messenger': 'demo_messenger_domain.dart',
+    'lib/core/demo/data/till': (name: 'demo_till_domain.dart', allowed: domainOnly),
+    'lib/core/demo/data/reservations': (name: 'demo_reservations_domain.dart', allowed: domainOnly),
+    'lib/core/demo/data/messenger': (name: 'demo_messenger_domain.dart', allowed: domainOnly),
+    'lib/core/demo/routing': (
+      name: 'demo_routing_features.dart',
+      allowed: (layers: r'domain|providers', what: 'domain and provider files only'),
+    ),
   };
-  for (final MapEntry(key: dir, value: name) in doors.entries) {
+  for (final MapEntry(key: dir, value: (:name, :allowed)) in doors.entries) {
     test('the Demo units under $dir reach the features only through their door (#4718)', () {
       final door = '$dir/$name';
       final units = handWrittenDartFiles(dir).toList();
@@ -462,8 +469,9 @@ void main() {
       final exported = [
         for (final m in layering.demoDirectiveRe.allMatches(File(door).readAsStringSync())) m.group(1)!,
       ];
-      expect(exported.where((e) => !RegExp(r'^package:deskilo/features/\w+/domain/').hasMatch(e)), isEmpty,
-          reason: 'the door exports domain files only: no presentation, no data');
+      final layer = RegExp('^package:deskilo/features/\\w+/(${allowed.layers})/');
+      expect(exported.where((e) => !layer.hasMatch(e)), isEmpty,
+          reason: 'the door exports ${allowed.what}: no presentation, no data');
     });
   }
 }
