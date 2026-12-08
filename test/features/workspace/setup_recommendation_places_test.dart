@@ -5,6 +5,7 @@
 // places, only an explicit answer (door tablet, several rooms or sites) raises
 // its bookings level, and one answer recomputes only the processes whose rules
 // name that question.
+import 'package:deskilo/features/workspace/domain/setup_level_rules.dart';
 import 'package:deskilo/features/workspace/domain/setup_levels.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -81,8 +82,8 @@ void main() {
     };
     final checked = holdRecomputedAtNeeds(candidate, {SetupProcess.money});
     expect(
-      setupLevelRank(SetupProcess.money, checked.vector[SetupProcess.money]!),
-      greaterThanOrEqualTo(setupLevelRank(SetupProcess.money, 'invoices')),
+      const SetupLevelRules(setupLevels).rank(SetupProcess.money, checked.vector[SetupProcess.money]!),
+      greaterThanOrEqualTo(const SetupLevelRules(setupLevels).rank(SetupProcess.money, 'invoices')),
     );
     expect(checked.held[SetupProcess.money]!.by, SetupProcess.tax);
     expect(setupVectorGaps(checked.vector), isEmpty);
