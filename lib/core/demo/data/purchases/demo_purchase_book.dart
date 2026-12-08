@@ -5,18 +5,17 @@
 // units read and write it; the repository extends it, so the tests' fields stay where they were.
 import 'demo_purchases_domain.dart';
 
-class DemoPurchaseBook {
-  DemoPurchaseBook({
-    String Function()? actor,
-    this.functionalCurrency = 'EUR',
-    this.workspaceId,
-  }) : actor = actor ?? _defaultActor;
+abstract class DemoPurchaseBook {
+  DemoPurchaseBook({String Function()? actor, this.workspaceId})
+    : actor = actor ?? _defaultActor;
 
   static String _defaultActor() => 'member-1';
 
   /// Who acts in the Demo.
   final String Function() actor;
-  final String functionalCurrency;
+
+  /// The space's own currency; the repository holds it, so a mixin's default never shadows it.
+  String get functionalCurrency;
 
   /// #3797 — the one space these documents are read for (null: any, a test).
   final String? workspaceId;
