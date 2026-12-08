@@ -124,7 +124,7 @@ select is((select count(*)::int from public.customer_orders where workspace_id =
 -- ── the issuer makes it ──
 select set_config('o.a', pg_temp.make(1, current_setting('q.a')), false);
 -- the answer itself, so a refusal shows its code before it is read as json
-select unlike(current_setting('o.a'), 'ERR%', 'the issuer''s request is answered, not refused');
+select unalike(current_setting('o.a'), 'ERR%', 'the issuer''s request is answered, not refused');
 select is(current_setting('o.a')::jsonb ->> 'replayed', 'false', 'the issuer makes the order of the accepted quote');
 select is((select status || '|' || (origin_quote_id = current_setting('q.a')::uuid)::text from public.customer_orders
             where id = (current_setting('o.a')::jsonb ->> 'order_id')::uuid), 'draft|true',
