@@ -19,6 +19,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/i18n/money_format.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/app_sheet.dart';
+import '../../providers/purchase_providers.dart';
 import 'expense_sheet.dart';
 import 'expense_vat_fields.dart';
 import 'purchase_dialogs.dart';
@@ -57,7 +58,9 @@ class AddPurchaseButton extends ConsumerWidget {
         await whenExpenseVatRead(context, ref, unopened: null, () => showExpenseSheet(context, ref, currency));
       case PurchasePayer.unpaid || PurchasePayer.space:
         if (workspace == null) return;
-        await showPurchaseBillDialog(context, workspace);
+        final saved = await showPurchaseBillDialog(context, workspace);
+        // #4051 -- the saved bill is listed at once, as from the quick search
+        if ((saved ?? false) && context.mounted) ref.invalidate(purchasesProvider(workspace));
     }
   }
 

@@ -92,10 +92,7 @@ class DemoInvoiceCommands implements InvoiceCommands {
         throw const PostgrestException(message: 'invoice already replaced', code: DkCode.dki05);
       }
       if (!_m.invoices[i].isVoided) {
-        _m.invoices[i] = _m.invoices[i].copyWith(
-          voidedAt: _m.clock(),
-          voidedByName: 'Flo',
-        );
+        _m.invoices[i] = _m.invoices[i].copyWith(voidedAt: _m.clock(), voidedByName: 'Flo');
       }
       replacesNumber = _m.invoices[i].number;
     }
@@ -110,6 +107,7 @@ class DemoInvoiceCommands implements InvoiceCommands {
       memberId: memberId,
       number: series.format(counter, _m.clock()),
       issuedAt: _m.clock(),
+      dueOn: demoDueOn(_m.clock()), // #4051 frozen at issue, as invoice_maturity_freeze does
       period: period,
       title: period,
       lines: lines,
