@@ -3,7 +3,7 @@
   "budgets": {
     "partOfFiles": 7,
     "fileLength": {
-      "lib/core/help/help_anchors.dart": 502,
+      "lib/core/help/help_anchors.dart": 503,
 
       "lib/app/routes/money_routes.dart": 524,
 
@@ -16,8 +16,6 @@
       "lib/core/demo/data/demo_till_drawer.dart": 547,
 
       "lib/core/demo/demo_space_routing.dart": 525,
-
-      "lib/core/demo/data/fake_customer_quotes.dart": 506,
 
       "lib/core/demo/data/money/demo_standalone_invoice_commands.dart": 502,
 
@@ -79,7 +77,7 @@
 
       "lib/features/task_recorder/application/recorder_controller.dart": 548,
 
-      "lib/features/task_recorder/domain/coverage_manifest.dart": 523,
+      "lib/features/task_recorder/domain/coverage_manifest.dart": 526,
 
       "lib/features/task_recorder/export/docx/docx_writer.dart": 524,
 
@@ -1020,7 +1018,7 @@
 
       "me": 13,
 
-      "money": 324,
+      "money": 326,
 
       "plan": 61,
 

@@ -116,6 +116,7 @@ List<_GroupSpec> _groupSpecs(AppLocalizations labels) {
       Icons.sell_outlined,
       operations: [
         'drawer-quotes',
+        'drawer-orders',
         'drawer-invoices',
         'drawer-till',
         'drawer-till-drawer',

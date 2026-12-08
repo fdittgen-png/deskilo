@@ -1,0 +1,302 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #4623 (SO1b) -- the order editor (`/money/orders/:id/edit`, `new` for a new
+// order): the customer, the day it was ordered and the day it is wanted by, the
+// customer's reference, the notes and the lines of the working draft revision,
+// saved at the version it was read. The lines are the composer's own (#4165):
+// the server reads quantities and prices exactly and works the amounts out when
+// the order is confirmed, so the editor shows none. Save draft and Confirm stand
+// in the bottom bar with what the last one answered above them; a stale save,
+// an incomplete order and a lost answer are each said, never swallowed. At the
+// desk the form keeps the reading width, centred.
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../../core/failure/app_failure.dart';
+import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/navigation/routes.dart';
+import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/adaptive/page_measures.dart';
+import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/kit/bottom_action_bar.dart';
+import '../../../../core/ui/kit/page_title.dart';
+import '../../domain/billing_customer.dart';
+import '../../domain/customer_order.dart';
+import '../../providers/billing_customer_providers.dart';
+import '../../providers/business_day_provider.dart';
+import '../../providers/customer_order_providers.dart';
+import '../orders/order_text.dart';
+import '../standalone/document_composer.dart';
+import 'money_view_data.dart';
+
+class CustomerOrderEditorScreen extends ConsumerStatefulWidget {
+  const CustomerOrderEditorScreen({super.key, required this.orderId});
+
+  /// The order being edited, or `new`.
+  final String orderId;
+
+  @override
+  ConsumerState<CustomerOrderEditorScreen> createState() => _EditorState();
+}
+
+/// What the editor holds: the fields of the working draft, the order and draft
+/// version it edits (null until the first save of a new order) and where the
+/// save stands. A change tells its listeners; the screen rebuilds from it.
+class _OrderForm extends ChangeNotifier {
+  _OrderForm(this.orderId);
+
+  final doc = CommercialDocumentDraft();
+  String? orderId;
+  int? version;
+  int? revision;
+  bool loaded = false;
+  bool busy = false;
+  String? said;
+
+  void changed() => notifyListeners();
+
+  /// Takes the working draft of [order] into the form (once), without telling anyone: it runs while the screen builds.
+  void load(CustomerOrder order) {
+    loaded = true;
+    final draft = order.draft;
+    if (draft == null) return;
+    doc
+      ..subject = order.subjectId
+      ..startDate = draft.orderedOn
+      ..endDate = draft.requestedOn;
+    doc.reference.text = draft.buyerReference;
+    doc.notes.text = draft.notes;
+    version = draft.draftVersion;
+    revision = draft.revision;
+    doc.replaceLines(draft.lines);
+  }
+
+  /// The draft as the server takes it, or null before a customer is chosen.
+  OrderDraftInput? input(BuildContext context) {
+    final subject = doc.subject;
+    if (subject == null) return null;
+    return OrderDraftInput(
+      subjectId: subject,
+      orderedOn: doc.startDate,
+      requestedOn: doc.endDate,
+      buyerReference: doc.referenceText,
+      notes: doc.notesText,
+      lines: doc.toLines(context),
+    );
+  }
+
+  @override
+  void dispose() {
+    doc.dispose();
+    super.dispose();
+  }
+}
+
+class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
+  late final _OrderForm _form = _OrderForm(_isNew ? null : widget.orderId);
+
+  bool get _isNew => widget.orderId == newOrderId;
+
+  @override
+  void dispose() {
+    _form.dispose();
+    super.dispose();
+  }
+
+  void _say(String? words, {bool busy = false}) => _form
+    ..busy = busy
+    ..said = words
+    ..changed();
+
+  /// Saves the draft; true when the server kept it. Its line identities are read back so the next save keeps them.
+  Future<bool> _save(String workspaceId) async {
+    final input = _form.input(context);
+    if (input == null) return false;
+    final commands = ref.read(customerOrderCommandProvider);
+    final outcome = await commands.saveDraft(
+      workspaceId,
+      input: input,
+      orderId: _form.orderId,
+      expectedVersion: _form.version,
+    );
+    if (!mounted) return false;
+    final l10n = context.l10n;
+    switch (outcome) {
+      case CommandDone(:final value):
+        _form
+          ..orderId = value.orderId
+          ..version = value.version
+          ..revision = value.revision;
+        final read = await commands.read(workspaceId, value.orderId);
+        _form.doc.takeLineIds(read?.draft?.lines ?? const <StandaloneLine>[]);
+        ref.invalidate(customerOrdersProvider(workspaceId));
+        return true;
+      case CommandRefused(refusal: Refusal(cause: final OrderRefusal refusal)):
+        _say(orderRefusalText(l10n, refusal), busy: true);
+      case _:
+        _say(l10n.orderUnreached, busy: true);
+    }
+    return false;
+  }
+
+  Future<void> _saveDraft(String workspaceId) async {
+    _say(null, busy: true);
+    final ok = await _save(workspaceId);
+    if (!mounted) return;
+    _say(ok ? context.l10n.quoteDraftSaved : _form.said);
+  }
+
+  Future<void> _confirm(String workspaceId) async {
+    _say(null, busy: true);
+    final ok = await _save(workspaceId);
+    final id = _form.orderId;
+    final revision = _form.revision;
+    final version = _form.version;
+    if (!ok || id == null || revision == null || version == null) {
+      if (mounted) _say(_form.said);
+      return;
+    }
+    final outcome = await ref
+        .read(customerOrderCommandProvider)
+        .confirm(workspaceId, id, revision: revision, version: version);
+    if (!mounted) return;
+    final l10n = context.l10n;
+    ref
+      ..invalidate(customerOrdersProvider(workspaceId))
+      ..invalidate(customerOrderProvider((workspaceId: workspaceId, orderId: id)));
+    switch (outcome) {
+      case CommandDone():
+        context.go(Routes.moneyOrder(id));
+      case CommandRefused(refusal: Refusal(cause: final OrderRefusal refusal)):
+        _say(orderRefusalText(l10n, refusal));
+      case _:
+        _say(l10n.orderUnreached);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final id = MoneyViewData.gates(ref).workspace?.id;
+    final read = id == null || _isNew || _form.loaded
+        ? null
+        : ref.watch(customerOrderProvider((workspaceId: id, orderId: widget.orderId)));
+    // The working draft is taken before the page under it is built, so the
+    // bar's actions and the fields say the same order from the first frame.
+    // #4414 kept: a guard on the draft taken, the failure is drawn below
+    if (read != null && read.hasValue && !read.hasError) _form.load(read.requireValue);
+    final Widget body;
+    if (id == null) {
+      body = const SizedBox.shrink();
+    } else if (read != null && !_form.loaded) {
+      body = AsyncReadBody(
+        value: read,
+        refusal: (e) => e is OrderRefusal ? orderRefusalText(l10n, e) : null,
+        onRetry: () => ref.invalidate(customerOrderProvider((workspaceId: id, orderId: widget.orderId))),
+        data: (order) => _body(context, id, order),
+      );
+    } else {
+      body = _body(context, id, null);
+    }
+    return Scaffold(
+      appBar: AppBar(
+        title: PageTitle(_isNew ? l10n.ordersNew : l10n.orderEditTitle),
+        leading: CloseButton(
+          key: const ValueKey('order-editor-close'),
+          onPressed: () => context.go(_form.orderId == null ? Routes.moneyOrders : Routes.moneyOrder(_form.orderId!)),
+        ),
+      ),
+      bottomNavigationBar: id == null
+          ? null
+          : ListenableBuilder(listenable: _form, builder: (context, _) => _actions(context, id)),
+      body: body,
+    );
+  }
+
+  /// Save draft and Confirm, the main one last, under what the last action
+  /// answered. Neither is offered before the order has a customer.
+  Widget _actions(BuildContext context, String workspaceId) {
+    final l10n = context.l10n;
+    final off = _form.busy || _form.doc.subject == null;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (_form.said case final said?)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.sm, AppSpacing.md, AppSpacing.sm),
+            child: Text(said, key: const ValueKey('order-said')),
+          ),
+        BottomActionBar(
+          maxWidth: kReadingColumnWidth,
+          actions: [
+            OutlinedButton(
+              key: const ValueKey('order-save-draft'),
+              onPressed: off ? null : () => unawaited(_saveDraft(workspaceId)),
+              child: Text(l10n.quoteSaveDraft, textAlign: TextAlign.center),
+            ),
+            FilledButton(
+              key: const ValueKey('order-confirm-now'),
+              onPressed: off ? null : () => unawaited(_confirm(workspaceId)),
+              child: Text(l10n.orderConfirm, textAlign: TextAlign.center),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget _body(BuildContext context, String workspaceId, CustomerOrder? order) {
+    if (order != null && !_form.loaded) _form.load(order);
+    return ListenableBuilder(listenable: _form, builder: (context, _) => _fields(context, workspaceId));
+  }
+
+  Widget _fields(BuildContext context, String workspaceId) {
+    final l10n = context.l10n;
+    // empty-ok: no customer list means nothing to choose and the form says so
+    final customers = ref.watch(billingCustomersProvider(workspaceId)).value ?? const <BillingParty>[]; // empty-ok: no customer list means nothing to choose
+    final today = ref.watch(businessDayProvider);
+    final doc = _form.doc;
+    // At the desk the form keeps the reading width, centred; on a phone it fills the page.
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: kReadingColumnWidth),
+        child: ListView(
+          padding: AppSpacing.mdAll,
+          children: [
+            DocumentComposer(
+              key: const ValueKey('order-composer'),
+              workspaceId: workspaceId,
+              draft: doc,
+              words: DocumentComposerWords(
+                keyPrefix: 'order',
+                customerHint: l10n.quoteChooseCustomer,
+                startLabel: l10n.orderFieldOrderedOn,
+                startKey: 'order-ordered-on',
+                endLabel: l10n.orderFieldRequestedOn,
+                endKey: 'order-wanted-by',
+                referenceLabel: l10n.quoteFieldReference,
+                notesLabel: l10n.quoteFieldNotes,
+                noCustomers: l10n.orderNoCustomers,
+              ),
+              // #4642 -- an archived customer is offered for nothing new; the order's own stays named
+              customers: [
+                for (final c in customers)
+                  if (!c.archived || c.subjectId == doc.subject) (id: c.subjectId, name: c.displayName),
+              ],
+              startShown: doc.startOn(today),
+              endShown: doc.endDate,
+              offersTerms: false,
+              locked: _form.busy,
+              onChanged: _form.changed,
+            ),
+            Text(l10n.orderAmountsOnConfirm, key: const ValueKey('order-amounts-on-confirm')),
+          ],
+        ),
+      ),
+    );
+  }
+}

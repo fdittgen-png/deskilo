@@ -10,6 +10,7 @@ import '../../features/money/providers/billing_customer_providers.dart';
 import '../../features/money/providers/book_period_providers.dart';
 import '../../features/money/providers/book_profile_providers.dart';
 import '../../features/money/providers/business_receivables_providers.dart';
+import '../../features/money/providers/customer_order_providers.dart';
 import '../../features/money/providers/customer_quote_providers.dart';
 import '../../features/money/providers/einvoice_inbox_providers.dart';
 import '../../features/money/providers/premises_lease_providers.dart';
@@ -37,6 +38,7 @@ import 'demo_fixture.dart';
 import 'demo_purchase_order_overrides.dart';
 import 'demo_purchasing_overrides.dart';
 import 'demo_space_fulfilments.dart';
+import 'demo_space_orders.dart';
 import 'demo_space_pick.dart';
 import 'demo_space_rentals.dart';
 import 'demo_space_routing.dart' show kDemoInstallationId;
@@ -109,6 +111,8 @@ List<Override> demoCityCommerceOverrides(DemoFixture fixture) {
         demoMapSpaces(stores, (s) => s.customerQuotes),
       )..validity = () => QuoteValidity.fromSettings(ref.read(activeSettingsProvider));
     }),
+    // #4623 — each space reads its own sales orders.
+    customerOrderRepositoryProvider.overrideWith((ref) => demoCustomerOrders(fixture, demoOpenSpace(ref))),
     // #4178 — each space reads its own engagements.
     serviceFulfilmentRepositoryProvider.overrideWith(
       (ref) => demoServiceFulfilments(fixture, demoOpenSpace(ref)),

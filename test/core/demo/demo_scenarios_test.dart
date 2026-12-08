@@ -63,6 +63,7 @@ import 'package:deskilo/core/demo/demo_persona.dart';
 import 'package:deskilo/core/demo/demo_scope.dart';
 import 'package:deskilo/core/demo/demo_space_fulfilments.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
+import 'package:deskilo/core/demo/demo_space_orders.dart';
 import 'package:deskilo/core/demo/demo_space_stores.dart';
 import 'package:deskilo/core/demo/demo_spaces.dart';
 import 'package:deskilo/core/demo/seed/demo_asset_seed.dart';
@@ -85,6 +86,7 @@ import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/domain/billing_rules.dart';
 import 'package:deskilo/features/money/domain/book_chart.dart';
 import 'package:deskilo/features/money/domain/counter_book.dart';
+import 'package:deskilo/features/money/domain/customer_order.dart';
 import 'package:deskilo/features/money/domain/customer_quote.dart';
 import 'package:deskilo/features/money/domain/einvoice_inbox.dart';
 import 'package:deskilo/features/money/domain/lease_commitment.dart';
@@ -2007,6 +2009,25 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
       final after = await quotes.quote(demoFirstSpaceId, draft.id);
       return sent.reference.startsWith('QUO-') &&
           after.status == QuoteStatus.sent &&
+          after.current?.totals != null;
+    },
+  ),
+  // #4623 — the owner confirms Hanna Weiss's draft order: the first
+  // confirmation takes the next reference from the order series, freezes the
+  // revision, and the telephone order of Monday stands confirmed beside it.
+  WorkspaceFeature.salesOrders: _action(
+    _owner,
+    'Ada confirms the draft order of Hanna Weiss and it takes the next order number',
+    (w) async {
+      final orders = demoCustomerOrders(w.f, DemoSpaceKey.home);
+      final all = await orders.orders(demoFirstSpaceId);
+      final draft = all.firstWhere((o) => o.status == OrderStatus.draft);
+      final rev = draft.draft!;
+      final done = await orders.confirm(demoFirstSpaceId, draft.id, revision: rev.revision, version: rev.draftVersion);
+      final after = await orders.orderById(demoFirstSpaceId, draft.id);
+      return all.any((o) => o.status == OrderStatus.confirmed && o.reference != null) &&
+          done.reference.startsWith('ORD-') &&
+          after.status == OrderStatus.confirmed &&
           after.current?.totals != null;
     },
   ),
