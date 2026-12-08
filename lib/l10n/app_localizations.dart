@@ -31795,6 +31795,12 @@ abstract class AppLocalizations {
   /// **'Paid in full'**
   String get invoicePagePaidInFull;
 
+  /// #4737 under an invoice partly settled: settled and open arrive formatted in the invoice's currency
+  ///
+  /// In en, this message translates to:
+  /// **'{settled} already settled, {open} still owed'**
+  String invoicePagePartSettled(String settled, String open);
+
   /// #3587 R1-d the document card
   ///
   /// In en, this message translates to:

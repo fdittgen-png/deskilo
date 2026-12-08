@@ -20278,6 +20278,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get invoicePagePaidInFull => 'Vollständig bezahlt';
 
   @override
+  String invoicePagePartSettled(String settled, String open) {
+    return '$settled bereits beglichen, $open noch offen';
+  }
+
+  @override
   String get invoicePagePdf => 'Rechnungs-PDF';
 
   @override

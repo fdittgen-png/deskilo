@@ -5,10 +5,12 @@
 // the issue form uses, with a Fix when a detail is missing), and a retry for
 // those that can be retried. Nothing is claimed that the server did not
 // record; no e-mail and no notification is ever mentioned.
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/codes/dk_code.dart';
+import '../../../../core/failure/app_failure.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/trace/refusal_text.dart';
@@ -155,6 +157,14 @@ class MonthResultView extends ConsumerWidget {
     final byId = {for (final e in entries) e.memberId: e};
     String nameOf(String id) => byId[id]?.name ?? id;
     String amount(String id) => money.formatMinor(byId[id]?.totalCents ?? 0);
+    // #4737 -- each issued invoice by its number, read from the archive the issue refreshed
+    final numbers = {
+      for (final i in ref.watch(invoicesProvider).value ?? const <Invoice>[]) i.id: i.number, // empty-ok: no number until read
+    };
+    String issuedDetail(String id) => switch (report.lines[id]?.outcome) {
+      CommandDone(:final value) when (numbers[value] ?? '').isNotEmpty => '${numbers[value]} · ${amount(id)}',
+      _ => amount(id),
+    };
     final notDone = _notDone(l10n, nameOf);
     return ResultPage(
       key: const ValueKey('invoice-month-result'),
@@ -167,7 +177,7 @@ class MonthResultView extends ConsumerWidget {
         for (final id in report.issued)
           (
             title: nameOf(id),
-            detail: amount(id),
+            detail: issuedDetail(id),
             outcome: l10n.invoiceMonthIssued,
           ),
         for (final id in report.held)

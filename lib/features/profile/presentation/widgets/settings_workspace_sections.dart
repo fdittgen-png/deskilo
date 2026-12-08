@@ -43,6 +43,7 @@ List<Widget> workspaceSettingsTiles(
   required Set<WorkspaceFeature> features,
   required bool isOwner,
   required bool hasTwin,
+  bool masterData = false,
 }) {
   final workspace = <Widget>[
     ?_configureTile(context, l10n, perms, features),
@@ -51,6 +52,12 @@ List<Widget> workspaceSettingsTiles(
         leading: const Icon(Icons.summarize_outlined),
         title: Text(l10n.uxReportsTitle),
         onTap: () => context.push(Routes.reports)),
+    // #4737 -- the business's master data, here as in the menu
+    if (masterData)
+      ListTile(key: const ValueKey('settings-master-data'),
+        leading: const Icon(Icons.dataset_outlined),
+        title: Text(l10n.deploymentKindMasterData),
+        onTap: () => context.push(Routes.settingsMasterData)),
     if (perms.contains(WorkspacePermission.workspaceSettings))
       ListTile(key: const ValueKey('settings-workspace-sections-workspace-settings-title'),
         leading: const Icon(Icons.business_outlined),
