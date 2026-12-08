@@ -22,9 +22,16 @@ begin
   delete from public.space_rental_fees f
    where f.workspace_id = p_workspace_id
      and (f.office_id = p_office_id or f.level_id = p_level_id);
+  -- #4720 the place's lines of these units are replaced too: the charge prices by lines
+  delete from public.price_rule_lines l
+   where l.workspace_id = p_workspace_id and coalesce(l.office_id, l.level_id) = coalesce(p_office_id, p_level_id)
+     and l.unit in ('half_day', 'hour', 'day');
   for v_fee in select * from jsonb_array_elements(coalesce(p_fees, '[]'::jsonb)) loop
     insert into public.space_rental_fees (workspace_id, office_id, level_id, unit, fee_cents)
     values (p_workspace_id, p_office_id, p_level_id, v_fee->>'unit', (v_fee->>'fee_cents')::bigint);
+    insert into public.price_rule_lines (workspace_id, office_id, level_id, unit, price_minor, currency)
+    values (p_workspace_id, p_office_id, p_level_id, v_fee->>'unit', (v_fee->>'fee_cents')::bigint,
+            (select w.currency_code from public.workspaces w where w.id = p_workspace_id));
   end loop;
 end;
 $function$

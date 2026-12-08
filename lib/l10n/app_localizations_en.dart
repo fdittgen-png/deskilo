@@ -40565,6 +40565,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Pick one office or level of this business, and an end after the start.';
 
   @override
+  String get spaceRentalBandsOverlap =>
+      'Two price bands of this place overlap for the same unit. Make each band start after the previous one ends.';
+
+  @override
   String get spaceRentalCustomerGone =>
       'This customer is archived or no longer a billing customer.';
 

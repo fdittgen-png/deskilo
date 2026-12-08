@@ -64370,6 +64370,12 @@ abstract class AppLocalizations {
   /// **'Pick one office or level of this business, and an end after the start.'**
   String get spaceRentalBadPlace;
 
+  /// #4720 a place's rate card
+  ///
+  /// In en, this message translates to:
+  /// **'Two price bands of this place overlap for the same unit. Make each band start after the previous one ends.'**
+  String get spaceRentalBandsOverlap;
+
   /// #4690 renting out a space
   ///
   /// In en, this message translates to:

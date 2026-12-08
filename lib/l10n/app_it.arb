@@ -23574,6 +23574,7 @@
   "spaceQrSizeLabel": "Dimensione del codice QR",
   "spaceRatingClear": "Nessuna valutazione",
   "spaceRentalBadPlace": "Scelga un ufficio o un piano di questa attività e una fine dopo l’inizio.",
+  "spaceRentalBandsOverlap": "Due fasce di prezzo di questo spazio si sovrappongono per la stessa unità. Fai iniziare ogni fascia dopo la fine della precedente.",
   "spaceRentalCustomerGone": "Questo cliente è archiviato o non è più un cliente di fatturazione.",
   "spaceRentalDone": "Affittato a {customer}; il prezzo è addebitato sul suo conto.",
   "spaceRentalFeesNone": "Ancora nessuna tariffa d’affitto: ne fissi almeno una per affittare questo spazio.",

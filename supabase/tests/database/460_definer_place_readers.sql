@@ -124,6 +124,8 @@ insert into listed (sig, tables, reason) values
    'writes or checks: returns an id, nothing, or a refusal about what the caller acts on, under the right to manage the rooms'),
   ('set_level_site(uuid,uuid)', 'levels',
    'under the sites right'),
+  ('price_rule_place_ours(uuid,text,uuid)', 'desks,levels,offices,seats',
+   'callable by the service role only'),
   ('set_space_rental_fees_v1(uuid,uuid,uuid,jsonb)', 'levels,offices',
    'writes or checks: returns nothing, or a refusal about what the caller acts on, under the billing right (#4690)'),
   ('space_rental_book_v1(uuid,uuid,uuid,uuid,uuid,timestamp with time zone,timestamp with time zone)', 'levels,offices',
@@ -182,7 +184,7 @@ select is((select coalesce(string_agg(l.sig, ', ' order by l.sig), '') from list
             where l.reason like 'callable by the service role only%'
               and has_function_privilege('authenticated', l.sig::regprocedure, 'execute')), '',
   'every entry listed as callable by the service role only is not executable by a signed-in client');
-select ok((select count(*) from listed) = 65, 'the list holds 65 reasoned exceptions');
+select ok((select count(*) from listed) = 66, 'the list holds 66 reasoned exceptions');
 
 select * from finish();
 rollback;

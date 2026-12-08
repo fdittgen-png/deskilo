@@ -86,6 +86,6 @@ const Map<WorkspaceFeature, FeatureManifestEntry> organisationFeatureManifest =
         tier: FeatureTier.platform,
         requires: WorkspaceFeature.moneyTab,
         defaultOn: false,
-        since: 1118,
+        since: 1119,
       ),
 };

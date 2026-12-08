@@ -23574,6 +23574,7 @@
   "spaceQrSizeLabel": "Größe des QR-Codes",
   "spaceRatingClear": "Keine Bewertung",
   "spaceRentalBadPlace": "Wählen Sie ein Büro oder eine Etage dieses Unternehmens und ein Ende nach dem Beginn.",
+  "spaceRentalBandsOverlap": "Zwei Preisstufen dieses Platzes überschneiden sich für dieselbe Einheit. Lassen Sie jede Stufe nach dem Ende der vorherigen beginnen.",
   "spaceRentalCustomerGone": "Dieser Kunde ist archiviert oder kein Rechnungskunde mehr.",
   "spaceRentalDone": "An {customer} vermietet; der Preis wird dem Kundenkonto belastet.",
   "spaceRentalFeesNone": "Noch kein Mietpreis: Legen Sie mindestens einen fest, um diesen Raum zu vermieten.",

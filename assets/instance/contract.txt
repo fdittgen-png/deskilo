@@ -1979,6 +1979,31 @@ constraint price_negotiations.price_negotiations_subscription_pct_check CHECK ((
 constraint price_negotiations.price_negotiations_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
 constraint price_negotiations.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint price_negotiations.system_company_present CHECK ((company_id IS NOT NULL))
+constraint price_rule_fallbacks.price_rule_fallbacks_check CHECK ((num_nonnulls(office_id, desk_id, seat_id) = 1))
+constraint price_rule_fallbacks.price_rule_fallbacks_desk_id_fkey FOREIGN KEY (desk_id) REFERENCES desks(id) ON DELETE CASCADE
+constraint price_rule_fallbacks.price_rule_fallbacks_office_id_fkey FOREIGN KEY (office_id) REFERENCES offices(id) ON DELETE CASCADE
+constraint price_rule_fallbacks.price_rule_fallbacks_pkey PRIMARY KEY (id)
+constraint price_rule_fallbacks.price_rule_fallbacks_seat_id_fkey FOREIGN KEY (seat_id) REFERENCES seats(id) ON DELETE CASCADE
+constraint price_rule_fallbacks.price_rule_fallbacks_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+constraint price_rule_fallbacks.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint price_rule_fallbacks.system_company_present CHECK ((company_id IS NOT NULL))
+constraint price_rule_lines.price_rule_lines_check CHECK (((to_units IS NULL) OR (to_units >= from_units)))
+constraint price_rule_lines.price_rule_lines_check1 CHECK ((num_nonnulls(product_id, level_id, office_id, desk_id, seat_id) = 1))
+constraint price_rule_lines.price_rule_lines_currency_check CHECK ((currency ~ '^[A-Z]{3}$'::text))
+constraint price_rule_lines.price_rule_lines_desk_id_fkey FOREIGN KEY (desk_id) REFERENCES desks(id) ON DELETE CASCADE
+constraint price_rule_lines.price_rule_lines_from_units_check CHECK ((from_units >= 1))
+constraint price_rule_lines.price_rule_lines_level_id_fkey FOREIGN KEY (level_id) REFERENCES levels(id) ON DELETE CASCADE
+constraint price_rule_lines.price_rule_lines_mode_check CHECK ((mode = ANY (ARRAY['per_unit'::text, 'flat'::text])))
+constraint price_rule_lines.price_rule_lines_office_id_fkey FOREIGN KEY (office_id) REFERENCES offices(id) ON DELETE CASCADE
+constraint price_rule_lines.price_rule_lines_pkey PRIMARY KEY (id)
+constraint price_rule_lines.price_rule_lines_price_minor_check CHECK ((price_minor > 0))
+constraint price_rule_lines.price_rule_lines_revision_check CHECK ((revision >= 1))
+constraint price_rule_lines.price_rule_lines_seat_id_fkey FOREIGN KEY (seat_id) REFERENCES seats(id) ON DELETE CASCADE
+constraint price_rule_lines.price_rule_lines_unit_check CHECK (price_unit_known(unit))
+constraint price_rule_lines.price_rule_lines_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+constraint price_rule_lines.price_rule_lines_workspace_id_product_id_fkey FOREIGN KEY (workspace_id, product_id) REFERENCES session_entitlement_products(workspace_id, id) ON DELETE CASCADE
+constraint price_rule_lines.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint price_rule_lines.system_company_present CHECK ((company_id IS NOT NULL))
 constraint privacy_data_stores.privacy_data_stores_name_check CHECK (((char_length(btrim(name)) >= 1) AND (char_length(btrim(name)) <= 120)))
 constraint privacy_data_stores.privacy_data_stores_pkey PRIMARY KEY (id)
 constraint privacy_data_stores.privacy_data_stores_purpose_check CHECK (((char_length(btrim(purpose)) >= 1) AND (char_length(btrim(purpose)) <= 500)))
@@ -2337,9 +2362,10 @@ constraint reservation_charges.reservation_charges_check CHECK ((amount_cents = 
 constraint reservation_charges.reservation_charges_check1 CHECK (((ledger_reversal_id IS NULL) = (reversed_at IS NULL)))
 constraint reservation_charges.reservation_charges_period_check CHECK ((period ~ '^[0-9]{4}-[0-9]{2}$'::text))
 constraint reservation_charges.reservation_charges_pkey PRIMARY KEY (id)
+constraint reservation_charges.reservation_charges_price_line_id_fkey FOREIGN KEY (price_line_id) REFERENCES price_rule_lines(id) ON DELETE SET NULL
 constraint reservation_charges.reservation_charges_rental_id_fkey FOREIGN KEY (rental_id) REFERENCES room_rentals(id) ON DELETE SET NULL
 constraint reservation_charges.reservation_charges_reservation_id_fkey FOREIGN KEY (reservation_id) REFERENCES reservations(id) ON DELETE SET NULL
-constraint reservation_charges.reservation_charges_unit_check CHECK ((unit = ANY (ARRAY['half_day'::text, 'hour'::text, 'day'::text])))
+constraint reservation_charges.reservation_charges_unit_check CHECK (price_unit_known(unit))
 constraint reservation_charges.reservation_charges_unit_fee_cents_check CHECK ((unit_fee_cents > 0))
 constraint reservation_charges.reservation_charges_units_check CHECK ((units >= 1))
 constraint reservation_charges.reservation_charges_vat_percent_check CHECK (((vat_percent >= (0)::numeric) AND (vat_percent < (100)::numeric)))
@@ -2397,6 +2423,7 @@ CASE
     ELSE 1
 END) = 1) OR ((seat_id IS NULL) AND (desk_id IS NULL) AND (office_id IS NULL) AND (level_id IS NULL) AND (space_label IS NOT NULL))))
 constraint reservations.reservations_pkey PRIMARY KEY (id)
+constraint reservations.reservations_rental_unit_check CHECK (((rental_unit IS NULL) OR price_unit_known(rental_unit)))
 constraint reservations.reservations_seat_id_fkey FOREIGN KEY (seat_id) REFERENCES seats(id) ON DELETE RESTRICT
 constraint reservations.reservations_seat_no_overlap EXCLUDE USING gist (seat_id WITH =, tstzrange(starts_at, ends_at) WITH &&) WHERE (((status = ANY (ARRAY['reserved'::text, 'checked_in'::text])) AND (seat_id IS NOT NULL)))
 constraint reservations.reservations_series_pattern_check CHECK ((series_pattern = ANY (ARRAY['daily'::text, 'weekdays'::text, 'weekly'::text])))
@@ -5050,7 +5077,14 @@ routine public.preview_my_member_profile(p_as text) -> jsonb | function | define
 routine public.preview_series(p_workspace_id uuid, p_seat_id uuid, p_first_start timestamp with time zone, p_first_end timestamp with time zone, p_pattern text, p_until timestamp with time zone, p_desk_id uuid, p_office_id uuid, p_level_id uuid) -> jsonb | function | invoker | volatile | exec:authenticated,service_role | body:7fd3ab9e7e9a
 routine public.preview_standalone_invoice_v1(p_workspace_id uuid, p_draft_id uuid, p_revision integer) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:9a45d31da05d
 routine public.preview_workspace_template(p_workspace_id uuid, p_template_id uuid, p_groups text[]) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:b115c43eb789
+routine public.price_rule_guard() -> trigger | function | definer | volatile | exec:service_role | body:1de016b8042e
+routine public.price_rule_place_ours(p_workspace_id uuid, p_kind text, p_id uuid) -> boolean | function | definer | stable | exec:service_role | body:04e0458c59dc
+routine public.price_rule_quote(p_workspace_id uuid, p_kind text, p_id uuid, p_from timestamp with time zone, p_to timestamp with time zone, p_unit text) -> jsonb | function | invoker | stable | exec:authenticated,service_role | body:c301062f25a8
 routine public.price_unit_known(p_unit text) -> boolean | function | invoker | immutable | exec:authenticated,service_role | body:2375150cb3d8
+routine public.price_unit_span_end(p_unit text, p_from timestamp with time zone, p_n integer, p_tz text, p_rules jsonb) -> timestamp with time zone | function | invoker | stable | exec:authenticated,service_role | body:3a074506fdce
+routine public.price_unit_span_end(p_unit text, p_from timestamp with time zone, p_n integer, p_workspace_id uuid) -> timestamp with time zone | function | invoker | stable | exec:authenticated,service_role | body:afd2ac0b0d00
+routine public.price_units_in(p_unit text, p_from timestamp with time zone, p_to timestamp with time zone, p_tz text, p_rules jsonb) -> integer | function | invoker | stable | exec:authenticated,service_role | body:81196673eb87
+routine public.price_units_in(p_unit text, p_from timestamp with time zone, p_to timestamp with time zone, p_workspace_id uuid) -> integer | function | invoker | stable | exec:authenticated,service_role | body:211ae25eb6f6
 routine public.privacy_data_store_retire_v1(p_workspace_id uuid, p_request_id uuid, p_id uuid, p_retired boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:8a921583b5db
 routine public.privacy_data_store_save_v1(p_workspace_id uuid, p_request_id uuid, p_store jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:150f970b2dd0
 routine public.privacy_notice_manifest_valid(p jsonb) -> boolean | function | invoker | immutable | exec:authenticated,service_role | body:0b1c7298273b
@@ -5248,7 +5282,7 @@ routine public.reservation_place_visible(p_workspace uuid, p_member uuid, p_seat
 routine public.reservation_rental_guard() -> trigger | function | definer | volatile | exec:service_role | body:329a5c31b214
 routine public.reservation_request_digest(p_seat_id uuid, p_desk_id uuid, p_office_id uuid, p_level_id uuid, p_starts_at timestamp with time zone, p_ends_at timestamp with time zone, p_check_in boolean) -> text | function | invoker | immutable | exec:authenticated,service_role | body:b608096ed673
 routine public.reservation_request_outcome(p_workspace_id uuid, p_client_request_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:63e40a5f99f5
-routine public.reservation_room_charge() -> trigger | function | definer | volatile | exec:service_role | body:e886e9b8ca8a
+routine public.reservation_room_charge() -> trigger | function | definer | volatile | exec:service_role | body:66f778684242
 routine public.reservation_room_charge_drop() -> trigger | function | definer | volatile | exec:service_role | body:c08936c14f7a
 routine public.reservation_shared_room_guard() -> trigger | function | definer | volatile | exec:service_role | body:b6d1ddd57e66
 routine public.reservation_site(r reservations) -> sites | function | definer | stable | exec:service_role | body:de2e85b69935
@@ -5517,6 +5551,8 @@ routine public.set_organisation_head(p_organisation uuid, p_head uuid) -> void |
 routine public.set_participant_admin(p_conversation_id uuid, p_member_id uuid, p_admin boolean) -> void | function | definer | volatile | exec:authenticated,service_role | body:619987e97aef
 routine public.set_payment_credentials(p_workspace_id uuid, p_provider text, p_config jsonb) -> void | function | definer | volatile | exec:authenticated,service_role | body:455afc1d0b3b
 routine public.set_personal_preferences(p_patch jsonb, p_workspace_id uuid, p_expected_account uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:6bb92534836b
+routine public.set_price_rule_fallback_v1(p_workspace_id uuid, p_kind text, p_id uuid, p_on boolean) -> void | function | definer | volatile | exec:authenticated,service_role | body:f800d399f2b9
+routine public.set_price_rule_lines_v1(p_workspace_id uuid, p_kind text, p_id uuid, p_lines jsonb) -> void | function | definer | volatile | exec:authenticated,service_role | body:23cf6c33c1f9
 routine public.set_public_profile(p_publish boolean) -> void | function | definer | volatile | exec:authenticated,service_role | body:8c68799c6b52
 routine public.set_rating(p_workspace uuid, p_kind text, p_resource uuid, p_stars integer) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:52f6fe395e15
 routine public.set_repartition_rule(p_workspace_id uuid, p_rule jsonb) -> void | function | definer | volatile | exec:authenticated,service_role | body:ad46798f1026
@@ -5526,7 +5562,7 @@ routine public.set_room_rental_audience_v1(p_workspace_id uuid, p_rental_id uuid
 routine public.set_room_rental_fees_v1(p_workspace_id uuid, p_rental_id uuid, p_fees jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:add64c860328
 routine public.set_seat_block(p_seat_id uuid, p_blocked_from timestamp with time zone, p_blocked_to timestamp with time zone) -> void | function | definer | volatile | exec:authenticated,service_role | body:ce91f32479ec
 routine public.set_setting(p_workspace uuid, p_key text, p_value jsonb, p_note text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:090fc9dcaf37
-routine public.set_space_rental_fees_v1(p_workspace_id uuid, p_office_id uuid, p_level_id uuid, p_fees jsonb) -> void | function | definer | volatile | exec:authenticated,service_role | body:2641a6fd07f7
+routine public.set_space_rental_fees_v1(p_workspace_id uuid, p_office_id uuid, p_level_id uuid, p_fees jsonb) -> void | function | definer | volatile | exec:authenticated,service_role | body:7e22ffbe95fe
 routine public.set_stock_home_v1(p_workspace_id uuid, p_item_id uuid, p_variant_id uuid, p_location_id uuid, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:84b78397657a
 routine public.set_supplier_bank(p_supplier_id uuid, p_account_holder text, p_iban text, p_bic text) -> integer | function | definer | volatile | exec:authenticated,service_role | body:cd9a4434261e
 routine public.set_supplier_status(p_supplier_id uuid, p_status text) -> void | function | definer | volatile | exec:authenticated,service_role | body:0d297c73d180
@@ -5586,6 +5622,7 @@ routine public.shares_workspace_with(other uuid) -> boolean | function | definer
 routine public.sold_by_weight_in_force(s services) -> boolean | function | invoker | stable | exec:authenticated,service_role | body:5e707a31941d
 routine public.space_host_roster(p_workspace uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:3d97723637de
 routine public.space_rental_book_v1(p_workspace_id uuid, p_request_id uuid, p_customer_id uuid, p_office_id uuid, p_level_id uuid, p_starts_at timestamp with time zone, p_ends_at timestamp with time zone) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:31e1e2b69555
+routine public.space_rental_book_v2(p_workspace_id uuid, p_request_id uuid, p_customer_id uuid, p_kind text, p_place_id uuid, p_starts_at timestamp with time zone, p_unit text, p_units integer, p_ends_at timestamp with time zone) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:55a48e54e0e5
 routine public.stage_asset_valuations_v1(p_workspace_id uuid, p_request_id uuid, p_metadata jsonb, p_rows jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:aafe660685fe
 routine public.stamp_accessory_supplements_since() -> trigger | function | invoker | volatile | exec:service_role | body:3f79931d6627
 routine public.standalone_invoice_buyer(p_workspace_id uuid, p_subject uuid) -> jsonb | function | definer | stable | exec:service_role | body:142f8bb03646
@@ -6462,6 +6499,10 @@ trigger platform_admins.zz_system_columns_stamp CREATE TRIGGER zz_system_columns
 trigger premises_leases.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.premises_leases FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger presence.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.presence FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger price_negotiations.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.price_negotiations FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger price_rule_fallbacks.price_rule_fallbacks_guard CREATE TRIGGER price_rule_fallbacks_guard BEFORE INSERT OR UPDATE ON public.price_rule_fallbacks FOR EACH ROW EXECUTE FUNCTION price_rule_guard()
+trigger price_rule_fallbacks.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.price_rule_fallbacks FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger price_rule_lines.price_rule_lines_guard CREATE TRIGGER price_rule_lines_guard BEFORE INSERT OR UPDATE ON public.price_rule_lines FOR EACH ROW EXECUTE FUNCTION price_rule_guard()
+trigger price_rule_lines.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.price_rule_lines FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger privacy_data_stores.privacy_data_stores_rules CREATE TRIGGER privacy_data_stores_rules BEFORE DELETE OR UPDATE ON public.privacy_data_stores FOR EACH ROW EXECUTE FUNCTION privacy_records_guard()
 trigger privacy_data_stores.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.privacy_data_stores FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger privacy_notice_acknowledgments.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.privacy_notice_acknowledgments FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
