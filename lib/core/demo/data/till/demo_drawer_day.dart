@@ -1,0 +1,178 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #4367, #4576 -- the Demo drawer's day close: the day's closed sessions numbered in one report (cash and card sales,
+// the counts and their differences, the cash moved in and out), the closes listed, and the Demo's seeded closed day.
+import '../../../codes/dk_code.dart';
+import 'demo_drawer_rules.dart';
+import 'demo_drawer_setup.dart';
+import 'demo_drawer_store.dart';
+import 'demo_till_domain.dart';
+
+class DemoDrawerDay {
+  DemoDrawerDay(this._t, this._s);
+
+  final DemoDrawerSetup _t;
+  final DemoDrawerStore _s;
+
+  Future<List<DayCloseRow>> dayCloses(String workspaceId) async {
+    if (!_t.canSeeFinances()) {
+      throw demoDrawerRefused(
+        DkCode.dkn01,
+        'not allowed to see the finances of the counter',
+      );
+    }
+    final rows = [
+      for (final (_, r) in _s.closes)
+        DayCloseRow(
+          id: r.dayCloseId,
+          number: r.number,
+          businessDate: r.businessDate,
+        ),
+    ];
+    return rows.reversed.toList();
+  }
+
+  /// The report of the closed sessions not yet in a close. Its sales by tax rate stay empty here: the Demo's till keeps the
+  /// cash taken per session, not the tax breakdown of each receipt.
+  Future<DayReport> closeDay(
+    String workspaceId, {
+    required String requestId,
+    String? siteId,
+    required String businessDate,
+  }) async {
+    if (_s.answered[requestId] != null) return _s.replayed(requestId);
+    if (!_t.canSeeFinances()) {
+      throw demoDrawerRefused(
+        DkCode.dkn01,
+        'not allowed to see the finances of the counter',
+      );
+    }
+    if (_s.closes.any((c) => c.$2.businessDate == businessDate)) {
+      throw demoDrawerRefused(
+        DkCode.dkl14,
+        'this day is already closed',
+        reason: 'day_closed',
+      );
+    }
+    for (final t in _s.tills) {
+      if (_s.openOn(t.id) != null) {
+        throw demoDrawerRefused(
+          DkCode.dkl14,
+          'a till is still open',
+          reason: 'till_open',
+          more: {'till_id': t.id, 'name': t.name},
+        );
+      }
+    }
+    final sessions = _s.sessions.values
+        .where((s) => s.closed && !s.inDayClose)
+        .toList();
+    if (sessions.isEmpty) {
+      throw demoDrawerRefused(
+        DkCode.dkl14,
+        'nothing to close on this day',
+        reason: 'nothing_to_close',
+      );
+    }
+    final report = _report(sessions, businessDate);
+    for (final s in sessions) {
+      s.inDayClose = true;
+    }
+    _s.closes.add((businessDate, report));
+    return _s.answered[requestId] = report;
+  }
+
+  /// The numbered report of the closed [sessions] on [businessDate].
+  DayReport _report(List<DemoDrawerSession> sessions, String businessDate) {
+    final sold = sessions.fold<int>(0, (a, s) => a + s.cashSales);
+    final card = sessions.fold<int>(0, (a, s) => a + s.cardSales);
+    final numbers = [for (final s in sessions) ...s.receipts];
+    return DayReport(
+      dayCloseId: _s.id('day'),
+      number: 'DC-${(_s.closes.length + 1).toString().padLeft(4, '0')}',
+      businessDate: businessDate,
+      sessions: [
+        for (final s in sessions)
+          DaySession(
+            till: _s.tills.firstWhere((t) => t.id == s.tillId).name,
+            floatMinor: s.floatMinor,
+            expectedMinor: s.expected,
+            countedMinor: s.counted,
+            differenceMinor: s.counted - s.expected,
+            differenceReason: s.reason,
+            bankedMinor: s.banked,
+            unresolvedCardMinor: 0,
+          ),
+      ],
+      differencesMinor: sessions.fold(0, (a, s) => a + s.counted - s.expected),
+      salesByRate: const [],
+      salesByTender: {if (sold != 0) 'cash': sold, if (card != 0) 'card': card},
+      salesTotalMinor: sold + card,
+      firstReceipt: numbers.isEmpty ? '' : numbers.first,
+      lastReceipt: numbers.isEmpty ? '' : numbers.last,
+      correctionsMinor: 0,
+      refunds: const {},
+      paidInMinor: sessions.fold(0, (a, s) => a + s.sum('paid_in')),
+      paidOutMinor: sessions.fold(0, (a, s) => a + s.sum('paid_out')),
+    );
+  }
+
+  /// #4367 -- the Demo's closed day, as the server keeps one: a paid-out of [paidOutMinor] for the expense
+  /// [purchaseId] paid, the count of [countedMinor] closed with the business's own reason [reason] (named
+  /// [reasonName] in the list of reasons), and the day [businessDate] closed with the session in its report.
+  void seedClosedDay(
+    String sessionId, {
+    required ({int minor, String purchaseId}) paidOut,
+    required int countedMinor,
+    required ({String code, String name}) reason,
+    required String businessDate,
+  }) {
+    if (!_s.reasons.any((r) => r.code == reason.code)) {
+      _s.reasons.add(
+        CashReason(
+          code: reason.code,
+          builtin: false,
+          name: reason.name,
+          processes: const {CashReasonProcess.countDifference},
+          position: 100,
+        ),
+      );
+    }
+    final s = _s.sessions[sessionId]!
+      ..entries.add(
+        DemoDrawerEntry(
+          'paid_out',
+          paidOut.minor,
+          purchase: paidOut.purchaseId,
+        ),
+      )
+      ..closed = true
+      ..counted = countedMinor
+      ..reason = reason.code
+      ..inDayClose = true;
+    _s.closes.add((businessDate, _report([s], businessDate)));
+  }
+
+  Future<DayReport> dayReport(
+    String workspaceId, {
+    required String dayCloseId,
+  }) async {
+    if (!_t.canSeeFinances()) {
+      throw demoDrawerRefused(
+        DkCode.dkn01,
+        'not allowed to read the day report',
+      );
+    }
+    final found = _s.closes
+        .where((c) => c.$2.dayCloseId == dayCloseId)
+        .firstOrNull;
+    if (found == null) {
+      throw demoDrawerRefused(
+        DkCode.dkl14,
+        'not a day close of this business',
+        reason: 'day_unknown',
+      );
+    }
+    return found.$2;
+  }
+}
