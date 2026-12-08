@@ -3158,6 +3158,8 @@ Un ordine confermato non cambia mai. In **Correzioni**, **Modifica** apre un'alt
 
 Un ordine non è una fattura: nulla è dovuto, registrato o pagato per esso, e non prende alcun numero di fattura. Chi emette fatture prende e conferma gli ordini; chi legge le finanze li vede.
 
+**Da un preventivo.** Quando il cliente ha accettato un preventivo, lo apra e scelga **Creare l'ordine**: l'ordine viene scritto come bozza per lo stesso cliente, con le righe accettate, l'ordine d'acquisto del cliente come riferimento e le note del preventivo. Lo controlli e lo confermi come ogni ordine. L'ordine mostra **Dal preventivo** e il numero del preventivo, a un tocco dal preventivo; il preventivo offre allora **Aprire l'ordine** invece di **Fatturare questo preventivo**, perché viene fatturato dal suo ordine, mai accanto. Un preventivo ha al massimo un ordine: richiederlo, anche da parte di una seconda persona, apre lo stesso ordine. Se l'ordine viene annullato, il preventivo può di nuovo essere fatturato direttamente. Senza gli ordini dei clienti, un preventivo accettato viene fatturato come prima (#4623).
+
 ### Scegliere una riga tra i propri servizi
 
 **Destinatari:** Amministratore · Proprietario

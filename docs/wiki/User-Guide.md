@@ -3305,6 +3305,8 @@ A confirmed order never changes. Under **Corrections**, **Amend** opens another 
 
 An order is no invoice: nothing is owed, booked or paid by it, and it takes no invoice number. Who issues invoices takes and confirms orders; who reads the finances sees them.
 
+**From a quote.** When the customer accepted a quote, open it and choose **Create the order**: the order is written as a draft for the same customer, with the accepted lines, the customer's purchase order as its reference and the quote's notes. Check it and confirm it as any order. The order shows **From quote** and the quote's number, one tap from the quote; the quote now offers **Open the order** instead of **Invoice this quote**, because it is invoiced from its order, never beside it. A quote has one order at most: asking again, or a second person asking, opens the same order. If the order is cancelled, the quote can be invoiced directly again. With sales orders switched off, an accepted quote is invoiced as before (#4623).
+
 <!-- anchor: user.money.lines.service -->
 ### Picking a line from your services
 
