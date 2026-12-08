@@ -445,7 +445,7 @@ void main() {
   test('the Demo till reaches the money domain only through its door (#4718)', () {
     const dir = 'lib/core/demo/data/till';
     const door = '$dir/demo_till_domain.dart';
-    final units = Directory(dir).listSync().whereType<File>().where((f) => f.path.endsWith('.dart')).toList();
+    final units = handWrittenDartFiles(dir).toList();
     expect(units.map((f) => f.path), contains(door), reason: 'the door is where the till units say it is');
     final around = [
       for (final f in units)
