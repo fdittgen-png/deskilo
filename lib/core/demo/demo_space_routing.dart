@@ -509,7 +509,7 @@ DemoSpaces<DemoTill> _demoTills(DemoFixture fixture, DemoSpaces<DemoTillDrawer> 
   final till = DemoTill(
     drawer: drawers.at(key), country: country,
     currency: key.currency, vatPercent: 20, clock: () => fixture.seededAt, // #4436 -- a sale is kept with the Demo's day, so the trace finds it from its track IDs
-    tse: signer,
+    tse: signer, passes: () => fixture.space(key).money.useCatalogue, // #4718 P4 -- the passes a sale writes
   );
   return switch (key) {
     DemoSpaceKey.home => seedDemoSaturday(till..seed()..seedGiftBaskets()), // #4367, #4372

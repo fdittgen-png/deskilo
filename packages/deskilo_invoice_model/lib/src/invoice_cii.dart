@@ -259,6 +259,13 @@ class _CiiWriter {
       if (buyer.reference.isNotEmpty) ram('BuyerReference', buyer.reference);
       party('SellerTradeParty', seller, isSeller: true);
       party('BuyerTradeParty', buyer, isSeller: false);
+      // #4736 — BT-14, the seller's sales order, precedes the buyer's
+      // purchase order in CII's element order.
+      if (seller.orderReference.isNotEmpty) {
+        builder.element('ram:SellerOrderReferencedDocument', nest: () {
+          ram('IssuerAssignedID', seller.orderReference);
+        });
+      }
       // #922 — BT-13 follows the parties.
       if (buyer.orderReference.isNotEmpty) {
         builder.element('ram:BuyerOrderReferencedDocument', nest: () {
