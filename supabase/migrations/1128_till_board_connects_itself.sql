@@ -30,7 +30,7 @@ alter table public.till_terminal_codes
 -- ── the code names the QR it was made from ────────────────────────────────────────────────────────────────────
 -- the code's function takes one defaulted parameter more: its old signature goes first, or a call is ambiguous
 drop function if exists public.till_terminal_code_create_v1(uuid, uuid, uuid, text, text);
--- restates 1016: a QR's value (p_offer_nonce, 32 hex), when it names one, is kept as its sha256 with the code
+-- restates 1086: a QR's value (p_offer_nonce, 32 hex), when it names one, is kept as its sha256 with the code
 create or replace function public.till_terminal_code_create_v1(
   p_workspace_id uuid, p_till_id uuid, p_device_id uuid, p_board_profile text, p_secret_hash text,
   p_offer_nonce text default null)
