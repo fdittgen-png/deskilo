@@ -450,6 +450,7 @@ void main() {
     'lib/core/demo/data/reservations': (name: 'demo_reservations_domain.dart', allowed: domainOnly),
     'lib/core/demo/data/messenger': (name: 'demo_messenger_domain.dart', allowed: domainOnly),
     'lib/core/demo/data/quotes': (name: 'demo_quotes_domain.dart', allowed: domainOnly),
+    'lib/core/demo/data/money/standalone': (name: 'demo_standalone_domain.dart', allowed: domainOnly),
     'lib/core/demo/data/purchases': (name: 'demo_purchases_domain.dart', allowed: domainOnly),
     'lib/core/demo/routing': (
       name: 'demo_routing_features.dart',
