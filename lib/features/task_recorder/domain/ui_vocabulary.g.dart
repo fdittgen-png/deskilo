@@ -17253,6 +17253,7 @@ const Set<String> uiLabelKeys = {
   'spaceQrSizeLabel',
   'spaceRatingClear',
   'spaceRentalBadPlace',
+  'spaceRentalBandsOverlap',
   'spaceRentalCustomerGone',
   'spaceRentalFeesNone',
   'spaceRentalFeesSaved',

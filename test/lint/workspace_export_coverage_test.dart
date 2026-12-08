@@ -78,6 +78,8 @@ final Set<String> _exported = {
 /// disagree with in review.
 const Map<String, String> _notExported = {
   'space_rental_fees': 'a place\'s rental prices (#4690): a few prices the business sets again on the office or level, or on Master data; every rental booked is exported as a booking with its frozen charge (reservation_charges) and the customer\'s ledger entry',
+  'price_rule_lines': 'a place\'s rate card (#4720): the prices a business sets again on the level, office, table or seat; every rental booked is exported as a booking with its frozen charge (reservation_charges) and the customer\'s ledger entry',
+  'price_rule_fallbacks': 'whether a place takes its parent\'s rate card (#4720): a switch the business sets again on the place\'s card, with its prices',
   'counter_tse_connections': 'a business\'s connection to its cloud TSE (#4369): the TSS id of this installation\'s provider account, its secrets kept in Vault, which must never leave in a workbook; a space connects its own TSE again',
   'counter_tse_clients': 'the TSE client each till signs with (#4369): an id registered at the provider for this installation\'s tills, which a workbook of one business does not carry',
   'counter_tse_transactions': 'what the TSE signed for each German sale (#4369): fiscal records kept with the receipts that cite them (each frozen receipt carries its TSE block) and leaving in the tax authority\'s own export format (DSFinV-K, #4370), never in a workbook',
@@ -717,6 +719,9 @@ const Map<String, Set<String>> _notExportedColumns = {
     // customer) and its frozen charge, which say it was a rental; the marker follows when the
     // workspace export is next restated.
     'rented',
+    // #4720 — the unit a rental's length was chosen in: its frozen charge (exported) names the unit and count it was
+    // priced by; the marker follows when the workspace export is next restated.
+    'rental_unit',
   },
   'invoices': {
     // #3853 — whether this installation keeps the invoice's stored original:

@@ -40958,6 +40958,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Choisissez un bureau ou un niveau de cette entreprise, et une fin après le début.';
 
   @override
+  String get spaceRentalBandsOverlap =>
+      'Deux tranches de prix de cet espace se chevauchent pour la même unité. Faites commencer chaque tranche après la fin de la précédente.';
+
+  @override
   String get spaceRentalCustomerGone =>
       'Ce client est archivé ou n’est plus un client facturé.';
 

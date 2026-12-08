@@ -26,6 +26,8 @@ declare
   v_desc text;
   v_charge uuid;
   v_want boolean := false;
+  v_quote jsonb;
+  v_line uuid;
 begin
   select * into v_open from public.reservation_charges c
    where c.reservation_id = new.id and c.reversed_at is null;
@@ -43,10 +45,13 @@ begin
     v_desk := coalesce(new.desk_id, (select s.desk_id from public.seats s where s.id = new.seat_id));
     v_office := coalesce(new.office_id, (select d.office_id from public.desks d where d.id = v_desk));
     if new.rented then
-      -- #4690 a place of the business rented out: priced by its own rental fees, no inbound lease
-      v_want := exists (select 1 from public.space_rental_fees f
-                         where f.workspace_id = new.workspace_id
-                           and (f.office_id = new.office_id or f.level_id = new.level_id));
+      -- #4690, #4720 a place of the business rented out: priced by its rate card, in the unit the rental chose
+      v_quote := public.price_rule_quote(new.workspace_id,
+                   case when new.seat_id is not null then 'seat' when new.desk_id is not null then 'desk'
+                        when new.office_id is not null then 'office' else 'level' end,
+                   coalesce(new.seat_id, new.desk_id, new.office_id, new.level_id), new.starts_at, new.ends_at,
+                   new.rental_unit);
+      v_want := v_quote is not null;
     else
       select * into v_rental from public.room_rentals r
        where r.office_id = v_office and r.status = 'active' and new.level_id is null;
@@ -60,17 +65,19 @@ begin
   if v_bound <= 0 or v_bound >= 1440 then v_bound := 720; end if;
   v_half := greatest(1, coalesce((v_rules->>'half_day_hours')::int, 4)) * 60.0;
 
-  if v_want then
+  if v_want and new.rented then
+    -- a flat line is one whole; amount = units × the unit's fee either way
+    v_unit := v_quote ->> 'unit';
+    v_line := (v_quote ->> 'line_id')::uuid;
+    v_units := case when v_quote ->> 'mode' = 'flat' then 1 else (v_quote ->> 'units')::int end;
+    v_fee := case when v_quote ->> 'mode' = 'flat' then (v_quote ->> 'amount_minor')::bigint
+                  else (v_quote ->> 'unit_price_minor')::bigint end;
+  elsif v_want then
     select q.unit, q.n, q.fee_cents into v_unit, v_units, v_fee
       from (select f.unit, f.fee_cents,
                    public.room_use_units(f.unit, new.starts_at, new.ends_at, v_tz, v_bound,
                                          v_rules->>'granularity', v_half) as n
-              from (select r.unit, r.fee_cents from public.room_fees_for(v_rental.id, new.member_id) r
-                     where not new.rented
-                    union all
-                    select s.unit, s.fee_cents from public.space_rental_fees s
-                     where new.rented and s.workspace_id = new.workspace_id
-                       and (s.office_id = new.office_id or s.level_id = new.level_id)) f
+              from (select r.unit, r.fee_cents from public.room_fees_for(v_rental.id, new.member_id) r) f
              where f.fee_cents > 0) q
      order by q.n * q.fee_cents, q.unit
      limit 1;
@@ -81,7 +88,8 @@ begin
   if v_want and v_open.id is not null
      and v_open.rental_id is not distinct from v_rental.id
      and v_open.member_id = new.member_id
-     and v_open.unit = v_unit and v_open.units = v_units then
+     and v_open.unit = v_unit and v_open.units = v_units
+     and v_open.price_line_id is not distinct from v_line then
     return new;
   end if;
 
@@ -92,7 +100,12 @@ begin
 
   v_day := (new.starts_at at time zone v_tz)::date;
   v_period := to_char(v_day, 'YYYY-MM');
-  select o.name into v_name from public.offices o where o.id = v_office;
+  if new.rented and new.seat_id is not null then
+    select s.name into v_name from public.seats s where s.id = new.seat_id;
+  end if;
+  if v_name is null then
+    select o.name into v_name from public.offices o where o.id = v_office;
+  end if;
   if v_name is null and new.level_id is not null then
     select l.name into v_name from public.levels l where l.id = new.level_id;
   end if;
@@ -115,9 +128,9 @@ begin
   returning id into v_charge;
   insert into public.reservation_charges
     (workspace_id, reservation_id, member_id, rental_id, rental_revision, unit, units,
-     unit_fee_cents, amount_cents, vat_percent, period, description, ledger_charge_id)
+     unit_fee_cents, amount_cents, vat_percent, period, description, ledger_charge_id, price_line_id)
   values (new.workspace_id, new.id, new.member_id, v_rental.id, coalesce(v_rental.revision, 0), v_unit, v_units,
-          v_fee, (v_units * v_fee)::int, v_vat, v_period, v_desc, v_charge);
+          v_fee, (v_units * v_fee)::int, v_vat, v_period, v_desc, v_charge, v_line);
   return new;
 end;
 $function$

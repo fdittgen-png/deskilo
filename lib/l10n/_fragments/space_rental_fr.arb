@@ -15,5 +15,6 @@
   "spaceRentalTaken": "Ce lieu est déjà réservé pendant une partie de ce temps.",
   "spaceRentalPrices": "Facturé au total le plus bas de ces tarifs pour la durée choisie : {prices}",
   "spaceRentalOff": "La location d’espaces est désactivée dans cette entreprise.",
-  "spaceRentalBadPlace": "Choisissez un bureau ou un niveau de cette entreprise, et une fin après le début."
+  "spaceRentalBadPlace": "Choisissez un bureau ou un niveau de cette entreprise, et une fin après le début.",
+  "spaceRentalBandsOverlap": "Deux tranches de prix de cet espace se chevauchent pour la même unité. Faites commencer chaque tranche après la fin de la précédente."
 }

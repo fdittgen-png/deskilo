@@ -23560,6 +23560,7 @@
   "spaceQrSizeLabel": "Taille du code QR",
   "spaceRatingClear": "Aucune note",
   "spaceRentalBadPlace": "Choisissez un bureau ou un niveau de cette entreprise, et une fin après le début.",
+  "spaceRentalBandsOverlap": "Deux tranches de prix de cet espace se chevauchent pour la même unité. Faites commencer chaque tranche après la fin de la précédente.",
   "spaceRentalCustomerGone": "Ce client est archivé ou n’est plus un client facturé.",
   "spaceRentalDone": "Loué à {customer} ; le prix est porté sur son compte.",
   "spaceRentalFeesNone": "Pas encore de tarif de location : fixez-en au moins un pour louer ce lieu.",
