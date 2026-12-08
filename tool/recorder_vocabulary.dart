@@ -147,7 +147,7 @@ List<String> labelKeys() {
 
 /// The routes of the coverage manifest, in its order.
 List<String> manifestRoutes() => [
-  for (final m in RegExp(r"RouteCoverage\(\s*'([^']+)'").allMatches(
+  for (final m in RegExp(r"RouteCoverage(?:\.excluded)?\(\s*'([^']+)'").allMatches(
     File('lib/features/task_recorder/domain/coverage_manifest.dart')
         .readAsStringSync(),
   ))

@@ -240,7 +240,7 @@ abstract final class HelpAnchor {
   static const privacyErrorReports = 'user.privacy.error-reports';
 
   /// The error reports the installation's operator reads (#4416).
-  static const advancedErrorReports = 'user.advanced.error-reports';
+  static const advancedErrorReports = 'user.advanced.error-reports'; static const advancedDiagnostics = 'user.advanced.diagnostics'; // #4731
 
   /// Since when each app is available on each promised channel (#3732).
   static const advancedAppAvailability = 'user.advanced.app-availability';

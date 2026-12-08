@@ -392,6 +392,7 @@
   "user.advanced.assistants-approve": "Approvals and confirmations for assistants",
   "user.advanced.assistants-policy": "What assistants may do in a workspace",
   "user.advanced.error-reports": "Error reports",
+  "user.advanced.diagnostics": "Diagnostics",
   "user.advanced.recorder": "The task recorder and guided tours",
   "user.advanced.recorder-record": "Record a task",
   "user.advanced.recorder-review": "Review, edit and export a recording",

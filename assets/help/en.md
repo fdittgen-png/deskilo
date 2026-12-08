@@ -7758,6 +7758,27 @@ You run the installation and want to see what went wrong in the apps signed in t
 
 **See also:** [Send error reports](help:user.privacy.error-reports)
 
+### Diagnostics
+
+**Audience:** Operator
+
+You run the installation and want to see, in one place, what went wrong in the apps and where each form's time goes.
+
+**Steps**
+
+1. Open **Places**. As the installation's operator you see **Diagnostics** beside **Create a business**.
+2. **Errors** lists the error reports, the newest first, as under Error reports.
+3. **Performance** lists the forms opened in the chosen window (the last day, week or two weeks), the slowest first: how often each was opened, how long it usually took to show and how long the slow openings took.
+4. Tap a form to see where its time went: the data it loaded, the server calls, the tasks such as a PDF, and the slow frames, each with its total, its slow case and its longest, then the form's longest waits.
+
+**Good to know**
+
+- Timings arrive only from the businesses that turned on **Form timings**, and only from the people whose Privacy switch allows error reports.
+- A timing names the form by its address pattern and what it waited for by its name, never an id, a typed value, an e-mail address or a name; the installation cleans them again before keeping them.
+- In the settings, **Form timings per person and hour**, **Shortest form timing kept**, **Keep form timings** and **Form timings in one sending** set how many arrive and for how long.
+
+**See also:** [Error reports](help:user.advanced.error-reports)
+
 ### The task recorder and guided tours
 
 **Audience:** Everyone

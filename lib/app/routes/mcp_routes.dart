@@ -5,9 +5,11 @@
 // the lists.
 import 'package:go_router/go_router.dart';
 
+import '../../core/navigation/routes.dart';
 import '../../features/mcp/presentation/assistant_setup_screen.dart';
 import '../../features/mcp/presentation/assistants_screen.dart';
 import '../../features/mcp/presentation/connect_assistant_screen.dart';
+import '../../features/mcp/presentation/diagnostics_screen.dart';
 import '../../features/mcp/presentation/eligibility_review_screen.dart';
 import '../../features/mcp/presentation/instance_assistants_screen.dart';
 import '../../features/mcp/presentation/mcp_confirmation_screen.dart';
@@ -38,6 +40,11 @@ List<RouteBase> mcpRoutes(RouteEnv env) {
     GoRoute(
       path: '/installation/assistants',
       builder: (context, state) => const InstanceAssistantsScreen(),
+    ),
+    // #4731 — the installation's errors and its forms' timings, for the operator (the server refuses everyone else, 1127).
+    GoRoute(
+      path: Routes.installationDiagnostics,
+      builder: (context, state) => const DiagnosticsScreen(),
     ),
     // #1627 — database administrators review eligibility; the server
     // checks administrator status and the second factor on every call.

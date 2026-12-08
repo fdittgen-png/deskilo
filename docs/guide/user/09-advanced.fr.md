@@ -358,6 +358,28 @@ Vous exploitez l'installation et voulez voir ce qui s'est mal passé dans les ap
 
 **Voir aussi:** [Envoyer les rapports d'erreur](help:user.privacy.error-reports)
 
+<!-- anchor: user.advanced.diagnostics -->
+### Diagnostic
+
+**Public:** Opérateur·rice
+
+Vous gérez l'installation et voulez voir, au même endroit, ce qui s'est mal passé dans les apps et où passe le temps de chaque formulaire.
+
+**Étapes**
+
+1. Ouvrez **Lieux**. En tant qu'opérateur de l'installation, vous voyez **Diagnostic** à côté de **Créer une entreprise**.
+2. **Erreurs** liste les rapports d'erreur, les plus récents d'abord, comme sous Rapports d'erreur.
+3. **Temps de chargement** liste les formulaires ouverts dans la période choisie (le dernier jour, la dernière semaine ou les deux dernières), les plus lents d'abord : combien de fois chacun a été ouvert, le temps habituel d'affichage et celui des ouvertures lentes.
+4. Touchez un formulaire pour voir où son temps est passé : les données chargées, les appels au serveur, les tâches comme un PDF et les images lentes, chacun avec son total, son cas lent et son plus long, puis les attentes les plus longues du formulaire.
+
+**Bon à savoir**
+
+- Les temps n'arrivent que des entreprises qui ont activé **Temps des formulaires**, et seulement des personnes dont le réglage Confidentialité autorise les rapports d'erreur.
+- Un temps nomme le formulaire par son modèle d'adresse et ce qu'il a attendu par son nom, jamais un identifiant, une saisie, une adresse e-mail ou un nom ; l'installation les nettoie encore avant de les garder.
+- Dans les paramètres, **Temps de formulaires par personne et par heure**, **Plus court temps de formulaire conservé**, **Conserver les temps de formulaires** et **Temps de formulaires par envoi** fixent combien en arrivent et pour combien de temps.
+
+**Voir aussi:** [Rapports d'erreur](help:user.advanced.error-reports)
+
 <!-- anchor: user.advanced.recorder -->
 ### L'enregistreur de tâches et les visites guidées
 

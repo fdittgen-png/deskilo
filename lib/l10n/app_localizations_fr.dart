@@ -10204,6 +10204,110 @@ class AppLocalizationsFr extends AppLocalizations {
   String get devicesColStatus => 'État';
 
   @override
+  String get diagnosticsErrorsTab => 'Erreurs';
+
+  @override
+  String diagnosticsFormLine(String opened, String p50, String p95) {
+    return '$opened · d\'habitude $p50 · lent $p95';
+  }
+
+  @override
+  String get diagnosticsForms => 'Formulaires, les plus lents d\'abord';
+
+  @override
+  String get diagnosticsKindFrame => 'Image lente';
+
+  @override
+  String get diagnosticsKindProvider => 'Données';
+
+  @override
+  String get diagnosticsKindRpc => 'Appel au serveur';
+
+  @override
+  String get diagnosticsKindScreen => 'Affichage du formulaire';
+
+  @override
+  String get diagnosticsKindTask => 'Tâche';
+
+  @override
+  String get diagnosticsLongestSpans => 'Ses attentes les plus longues';
+
+  @override
+  String get diagnosticsLongestTasks => 'Tâches les plus longues';
+
+  @override
+  String diagnosticsMs(int ms) {
+    String _temp0 = intl.Intl.pluralLogic(
+      ms,
+      locale: localeName,
+      other: '$ms ms',
+      one: '$ms ms',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get diagnosticsNone =>
+      'Pas encore de temps. Une entreprise les envoie une fois Temps des formulaires activé et les rapports d\'erreur autorisés par ses membres.';
+
+  @override
+  String diagnosticsOpened(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Ouvert $n fois',
+      one: 'Ouvert $n fois',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String diagnosticsPartLine(
+    String times,
+    String total,
+    String p95,
+    String max,
+  ) {
+    return '$times · $total en tout · lent $p95 · le plus long $max';
+  }
+
+  @override
+  String get diagnosticsPerformanceTab => 'Temps de chargement';
+
+  @override
+  String diagnosticsSpanLine(String duration, String started) {
+    return '$duration, à partir de $started après l\'ouverture';
+  }
+
+  @override
+  String diagnosticsTimes(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n fois',
+      one: '$n fois',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get diagnosticsTitle => 'Diagnostic';
+
+  @override
+  String get diagnosticsWhereTimeWent => 'Où le temps est passé';
+
+  @override
+  String diagnosticsWindow(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '$hours dernières heures',
+      one: '$hours dernière heure',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get directoryApproximate => 'Position approximative de l’adresse';
 
   @override
