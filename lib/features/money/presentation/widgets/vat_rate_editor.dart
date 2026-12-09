@@ -200,7 +200,7 @@ class VatRateRow extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               name,
-              const SizedBox(height: AppSpacing.sm),
+              const FormGap.small(),
               Row(
                 children: [
                   percent,

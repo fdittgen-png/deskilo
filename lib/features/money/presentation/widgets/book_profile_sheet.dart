@@ -267,7 +267,7 @@ class _BookProfileSheetState extends ConsumerState<_BookProfileSheet> {
                 ),
               ],
             ),
-            const SizedBox(height: AppSpacing.sm),
+            const FormGap.small(),
             AppDropdownField<String>(
               key: const ValueKey('book-issuer'),
               label: l10n.bookIssuer,
@@ -282,7 +282,7 @@ class _BookProfileSheetState extends ConsumerState<_BookProfileSheet> {
                   ? (v) => setState(() => _issuer = v)
                   : null,
             ),
-            const SizedBox(height: AppSpacing.sm),
+            const FormGap.small(),
             RadioGroup<BookAuthority>(
               key: const ValueKey('book-profile-sheet-radio-group'),
               groupValue: _authority,
@@ -308,7 +308,7 @@ class _BookProfileSheetState extends ConsumerState<_BookProfileSheet> {
               label: l10n.bookCurrency,
               helper: workspace.currencyCode,
             ),
-            const SizedBox(height: AppSpacing.sm),
+            const FormGap.small(),
             Text(l10n.bookFiscalStart),
             FiscalStartField(
               key: const ValueKey('book-fiscal-start'),
@@ -359,7 +359,7 @@ class _BookProfileSheetState extends ConsumerState<_BookProfileSheet> {
             // #4645 — a Save that cannot be pressed says why beside it
             if (_issuer == null)
               Text(l10n.bookPickIssuer, key: const ValueKey('book-save-why')),
-            const SizedBox(height: AppSpacing.md),
+            const FormGap(),
             FilledButton(
               key: const ValueKey('book-save'),
               onPressed:
