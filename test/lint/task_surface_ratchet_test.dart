@@ -17,14 +17,16 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'lint_sources.dart';
 
-/// Measured 2026-11-11 on the branch that introduced `showTask`.
-const int _formSheetCeiling = 21;
+/// Measured 2026-11-11 on the branch that introduced `showTask` (21).
+/// 44 since #4746: the detector counts private widgets (`_Form(`); the forms are unchanged, the count now sees them.
+const int _formSheetCeiling = 44;
 
 final _call = RegExp(r'\bshowAppSheet\s*(<[^(]*>)?\s*\(');
 final _field = RegExp(
   r'\b(AppTextField|AmountField|DateField|TextField|TextFormField)\s*\(',
 );
-final _built = RegExp(r'\b([A-Z]\w*)\s*(?:<[^(]*>)?\s*\(');
+// #4746 -- a private widget (`_Form(`) is built the same way as a public one: the call carries its fields too.
+final _built = RegExp(r'(?<![\w$])(_?[A-Z]\w*)\s*(?:<[^(]*>)?\s*\(');
 final _declared = RegExp(
   r'^(?:abstract\s+|final\s+)?class\s+(\w+)',
   multiLine: true,
@@ -47,15 +49,26 @@ String _code(File file) => file
     .join('\n');
 
 /// The direct `showAppSheet` calls that carry a form, as `path: n`.
-List<String> formSheetCalls() {
-  final files = handWrittenDartFiles('lib').toList();
-  final code = {for (final f in files) f.path: _code(f)};
+List<String> formSheetCalls() => formSheetCallsIn({
+  for (final f in handWrittenDartFiles('lib')) f.path: _code(f),
+});
+
+/// The file declaring [name] as [path]'s call sees it: [path] itself for a private class it declares.
+String? _declaredFor(String name, String path, String code, Map<String, String> declaredIn) =>
+    name.startsWith('_')
+        ? (_declared.allMatches(code).any((m) => m.group(1) == name) ? path : null)
+        : declaredIn[name];
+
+/// [formSheetCalls] over sources already read, comment lines removed: path -> code.
+List<String> formSheetCallsIn(Map<String, String> code) {
   final withField = <String, bool>{
     for (final e in code.entries) e.key: _field.hasMatch(e.value),
   };
+  // A public class resolves to the file that declares it; a private one only ever to the calling file's own.
   final declaredIn = <String, String>{
     for (final e in code.entries)
-      for (final m in _declared.allMatches(e.value)) m.group(1)!: e.key,
+      for (final m in _declared.allMatches(e.value))
+        if (!m.group(1)!.startsWith('_')) m.group(1)!: e.key,
   };
   final found = <String>[];
   for (final e in code.entries) {
@@ -66,7 +79,7 @@ List<String> formSheetCalls() {
           _field.hasMatch(args) ||
           _built
               .allMatches(args)
-              .map((b) => declaredIn[b.group(1)])
+              .map((b) => _declaredFor(b.group(1)!, e.key, e.value, declaredIn))
               .any((path) => path != null && withField[path]!);
       if (carries) found.add('${e.key}:${m.start}');
     }
@@ -95,9 +108,11 @@ final _rawChoice = RegExp(
 Map<String, int> rawChoicesInTasks() {
   final files = handWrittenDartFiles('lib').toList();
   final code = {for (final f in files) f.path: _code(f)};
+  // A public class resolves to the file that declares it; a private one only ever to the calling file's own.
   final declaredIn = <String, String>{
     for (final e in code.entries)
-      for (final m in _declared.allMatches(e.value)) m.group(1)!: e.key,
+      for (final m in _declared.allMatches(e.value))
+        if (!m.group(1)!.startsWith('_')) m.group(1)!: e.key,
   };
   final regions = <String, String>{};
   for (final e in code.entries) {
@@ -137,6 +152,29 @@ void main() {
       _rawChoiceCeiling,
       reason: 'The count fell to $count — lower the ceiling in this commit.',
     );
+  });
+
+  group('the detector (#4746)', () {
+    test('a private widget that carries a field counts, as a public one does', () {
+      expect(
+        formSheetCallsIn({
+          'lib/features/a/presentation/x.dart': 'void open() => showAppSheet(builder: (_) => _Form());\n'
+              'class _Form extends StatelessWidget { Widget build() => TextField(); }',
+        }),
+        hasLength(1),
+      );
+    });
+
+    test('a private widget without a field, or one of the same name in another file, does not count', () {
+      expect(
+        formSheetCallsIn({
+          'lib/features/a/presentation/x.dart': 'void open() => showAppSheet(builder: (_) => _Form());\n'
+              'class _Form extends StatelessWidget { Widget build() => Text(""); }',
+          'lib/features/b/presentation/y.dart': 'class _Form extends StatelessWidget { Widget build() => TextField(); }',
+        }),
+        isEmpty,
+      );
+    });
   });
 
   test('direct showAppSheet calls that carry a form only ever fall', () {
