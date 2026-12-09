@@ -6,13 +6,13 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart' show Provider;
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import '../../workspace/providers/workspace_providers.dart';
 import '../domain/fee_band.dart';
 import '../domain/package.dart';
 import '../domain/service_item.dart';
 import '../domain/subscription_levels.dart';
 import '../domain/vat_rates_in_force.dart';
 import 'money_queries_providers.dart';
+import 'money_workspace_seam.dart';
 
 part 'money_catalogue_providers.g.dart';
 

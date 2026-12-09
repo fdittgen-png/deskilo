@@ -4,7 +4,6 @@
 
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import '../../workspace/providers/workspace_providers.dart';
 import '../application/book_repartition.dart';
 import '../application/declare_vat.dart';
 import '../application/record_consumption.dart';
@@ -14,6 +13,7 @@ import '../application/schedule_expense.dart';
 import '../application/settle_invoices.dart';
 import '../application/submit_expense.dart';
 import 'money_queries_providers.dart';
+import 'money_workspace_seam.dart';
 
 part 'money_command_providers.g.dart';
 

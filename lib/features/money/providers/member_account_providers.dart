@@ -5,12 +5,12 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/trace/traced.dart';
-import '../../workspace/providers/workspace_providers.dart';
 import '../domain/member_account.dart';
 import '../domain/payment_intent.dart';
 import '../domain/statement.dart';
 import 'invoice_book_providers.dart';
 import 'money_queries_providers.dart';
+import 'money_workspace_seam.dart';
 
 part 'member_account_providers.g.dart';
 

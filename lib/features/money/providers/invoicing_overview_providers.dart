@@ -7,11 +7,9 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/text/collation.dart';
 import '../../../core/time/clock.dart';
-import '../../workspace/domain/member.dart';
-import '../../workspace/domain/workspace_feature.dart';
-import '../../workspace/providers/workspace_providers.dart';
 import 'invoice_book_providers.dart';
 import 'money_queries_providers.dart';
+import 'money_workspace_seam.dart';
 
 part 'invoicing_overview_providers.g.dart';
 

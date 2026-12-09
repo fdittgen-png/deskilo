@@ -8,11 +8,10 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../../core/i18n/money_format.dart';
 import '../../../core/state/policy_read.dart';
 import '../../../core/trace/traced.dart';
-import '../../workspace/domain/workspace_feature.dart';
-import '../../workspace/providers/workspace_providers.dart';
 import '../domain/price_negotiation.dart';
 import '../domain/workspace_status.dart';
 import 'money_queries_providers.dart';
+import 'money_workspace_seam.dart';
 
 export '../domain/bill_sections.dart' show currentPeriod;
 export 'credit_providers.dart' show InvoicingBusiness, invoicingBusinessProvider;

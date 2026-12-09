@@ -9,13 +9,12 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../../core/settings/settings.dart';
 import '../../../core/state/policy_read.dart';
 import '../../../core/trace/trace_logger.dart';
-import '../../workspace/providers/settings_providers.dart';
-import '../../workspace/providers/workspace_providers.dart';
 import '../domain/billing_rules.dart' show BillingRules;
 import '../domain/dunning.dart';
 import '../domain/einvoice_gateway.dart';
 import '../domain/invoice_pdf_template.dart';
 import 'money_queries_providers.dart';
+import 'money_workspace_seam.dart';
 
 part 'invoice_book_providers.g.dart';
 
