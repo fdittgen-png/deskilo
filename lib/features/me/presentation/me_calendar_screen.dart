@@ -108,7 +108,13 @@ class _MeCalendarScreenState extends ConsumerState<MeCalendarScreen> {
             tooltip: context.l10n.meMeetingNew,
             icon: const Icon(Icons.group_add_outlined),
             onPressed: () async {
-              if (await showMeMeetingForm(context, ref, day: day)) ref.invalidate(meCalendarProvider);
+              final set = await showMeMeetingForm(
+                context,
+                ref.read(meMeetingCommandsProvider),
+                now: ref.read(clockProvider).now,
+                day: day,
+              );
+              if (set) ref.invalidate(meCalendarProvider);
             },
           ),
           IconButton(

@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
+import '../../../core/time/clock.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/ui/app_sheet.dart';
 import '../../../core/ui/async_read_body.dart';
@@ -36,6 +37,8 @@ class _MeMeetingSheet extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) => AsyncReadBody<MeMeeting>(
     value: ref.watch(meMeetingProvider(id)),
     onRetry: () => ref.invalidate(meMeetingProvider(id)),
+    // a meeting no longer there for the person (called off and declined, a block): said so, not as a failure
+    refusal: (error) => error is MeMeetingGone ? context.l10n.meMeetingGone : null,
     data: (m) => _MeetingBody(meeting: m),
   );
 }
@@ -111,7 +114,13 @@ class _MeetingBody extends ConsumerWidget {
             FilledButton.tonal(
               key: const ValueKey('me-meeting-change'),
               onPressed: () async {
-                if (await showMeMeetingForm(context, ref, meeting: meeting)) {
+                final set = await showMeMeetingForm(
+                  context,
+                  ref.read(meMeetingCommandsProvider),
+                  now: ref.read(clockProvider).now,
+                  meeting: meeting,
+                );
+                if (set) {
                   ref
                     ..invalidate(meMeetingProvider(meeting.id))
                     ..invalidate(meCalendarProvider);
@@ -175,4 +184,5 @@ String _answerWord(AppLocalizations l10n, MeMeetingAnswer a) => switch (a) {
   MeMeetingAnswer.pending => l10n.meMeetingAnswerPending,
   MeMeetingAnswer.accepted => l10n.meMeetingAnswerAccepted,
   MeMeetingAnswer.declined => l10n.meMeetingAnswerDeclined,
+  MeMeetingAnswer.unknown => '',
 };

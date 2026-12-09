@@ -5,6 +5,7 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../../core/codes/dk_code.dart';
 import '../domain/me_meeting.dart';
 
 class SupabaseMeMeetingRepository implements MeMeetingRepository {
@@ -24,11 +25,16 @@ class SupabaseMeMeetingRepository implements MeMeetingRepository {
 
   @override
   Future<MeMeeting> read(String id) async {
-    final r = JsonReader.of(
-      await _client.rpc<Object?>('me_meeting_v1', params: {'p_meeting': id}),
-      context: 'meeting',
-    );
-    final answer = r.stringOrNull('answer');
+    final Object? answer;
+    try {
+      answer = await _client.rpc<Object?>('me_meeting_v1', params: {'p_meeting': id});
+    } on PostgrestException catch (e, st) {
+      // a meeting gone is the reader's answer, said in the sheet; any other failure goes on as it came
+      if (e.code == DkCode.dkn04) throw const MeMeetingGone();
+      Error.throwWithStackTrace(e, st);
+    }
+    final r = JsonReader.of(answer, context: 'meeting');
+    final mine = r.stringOrNull('answer');
     return MeMeeting(
       id: r.string('id'),
       title: r.stringOr('title'),
@@ -40,7 +46,7 @@ class SupabaseMeMeetingRepository implements MeMeetingRepository {
       cancelled: r.isTrue('cancelled'),
       mine: r.isTrue('mine'),
       organiser: r.stringOr('organiser'),
-      answer: answer == null ? null : MeMeetingAnswer.of(answer),
+      answer: mine == null ? null : MeMeetingAnswer.of(mine),
       guests: [
         for (final row in r.list('guests'))
           if (JsonReader.of(row, context: 'guest') case final g)

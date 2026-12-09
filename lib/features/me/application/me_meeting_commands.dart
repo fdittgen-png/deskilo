@@ -2,6 +2,7 @@
 //
 // #4735 M3 -- what the person does with a meeting, decided here rather than in the sheets: who they may invite, a
 // meeting set (refused before it leaves when it breaks a rule), called off, accepted or declined.
+import '../../../core/codes/dk_code.dart';
 import '../../../core/data/server_error.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../domain/me_meeting.dart';
@@ -36,7 +37,7 @@ class MeMeetingCommands {
       await _repository.save(draft);
       return MeMeetingSaved.saved;
     } on Object catch (e, st) {
-      if (serverErrorCode(e) == 'DKN03') {
+      if (serverErrorCode(e) == DkCode.dkn03) {
         TraceLogger.instance.warn('me', 'meeting guest no longer invitable', error: e, stackTrace: st);
         return MeMeetingSaved.guestUnavailable;
       }

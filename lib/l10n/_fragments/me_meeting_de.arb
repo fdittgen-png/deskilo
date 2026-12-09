@@ -13,7 +13,6 @@
   "meMeetingGuests": "Gäste",
   "meMeetingAddGuests": "Personen einladen",
   "meMeetingGuestSearch": "Nach Namen suchen",
-  "meMeetingGuestsUnreadable": "Die Personen, die Sie einladen können, konnten nicht gelesen werden.",
   "meMeetingNoOneToInvite": "Niemand einzuladen: Nur Personen, mit denen Sie ein Unternehmen teilen und die es erlauben, können eingeladen werden.",
   "meMeetingGuestUnavailable": "Einer der Gäste kann nicht mehr eingeladen werden. Entfernen Sie ihn und speichern Sie erneut.",
   "meMeetingTitleNeeded": "Sagen Sie, worum es in der Besprechung geht.",
@@ -35,5 +34,6 @@
   "meMeetingAccept": "Zusagen",
   "meMeetingDecline": "Ablehnen",
   "meMeetingSaveFailed": "Die Besprechung konnte nicht gespeichert werden. Versuchen Sie es erneut.",
-  "meMeetingActionFailed": "Das hat nicht geklappt. Versuchen Sie es erneut."
+  "meMeetingActionFailed": "Das hat nicht geklappt. Versuchen Sie es erneut.",
+  "meMeetingGone": "Diese Besprechung ist nicht mehr in Ihrem Kalender."
 }

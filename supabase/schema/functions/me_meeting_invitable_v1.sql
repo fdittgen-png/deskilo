@@ -13,6 +13,7 @@ begin
     select distinct b.user_id as id, public.me_meeting_name(b.user_id) as name
       from public.members a join public.members b on b.workspace_id = a.workspace_id
      where a.user_id = v_me and a.status in ('active', 'paused') and not a.is_kiosk
+       and b.status in ('active', 'paused') and not b.is_kiosk
        and b.user_id is not null and b.user_id <> v_me
        and public.me_meeting_may_invite(v_me, b.user_id)
        and public.me_meeting_name(b.user_id) ilike '%' || coalesce(btrim(p_query), '') || '%'

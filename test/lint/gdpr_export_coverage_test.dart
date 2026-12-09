@@ -54,7 +54,6 @@ String _latestExportBody() {
 /// return, and why each is right to leave out.
 const Map<String, String> _notExported = {
   // #4735 M3 -- the person's meetings belong to their account, not to a business.
-  'me_meetings': 'in export_my_personal_data_v1 (meetings)',
   'me_meeting_guests': 'in export_my_personal_data_v1 (meeting_invitations)',
   // #4735 M2 -- the person's calendar address: the hash of a secret nobody can read back, and what it shows.
   'me_calendar_feeds': 'the hash of the address\'s secret and the choice of what it shows; the dates it serves are '

@@ -5,6 +5,7 @@
 // again; a meeting called off stays in its calendar, said so; a declined one leaves the guest's calendar. Seeded with
 // one meeting the persona organises tomorrow and one it is invited to the day after.
 import '../../../features/me/domain/me_meeting.dart';
+import '../../text/collation.dart';
 import '../demo_clock.dart';
 import '../demo_fixture.dart';
 import '../demo_spaces.dart';
@@ -33,14 +34,19 @@ class DemoMeMeetings implements MeMeetingRepository {
     _meetings.add(_Meeting(
       id: 'demo-meeting-1',
       organiser: _me,
-      draft: MeMeetingDraft(title: 'Project review', startsAt: tomorrow, endsAt: tomorrow.add(const Duration(hours: 1)), place: 'Café du Marché'),
+      draft: MeMeetingDraft(
+        title: 'Project review',
+        startsAt: tomorrow,
+        endsAt: tomorrow.add(meMeetingDefaultLength),
+        place: 'Café du Marché',
+      ),
       guests: {people.first.id: MeMeetingAnswer.accepted},
     ));
     final after = DateTime(now.year, now.month, now.day + 2, 14);
     _meetings.add(_Meeting(
       id: 'demo-meeting-2',
       organiser: people.first.id,
-      draft: MeMeetingDraft(title: 'Coffee and planning', startsAt: after, endsAt: after.add(const Duration(minutes: 45))),
+      draft: MeMeetingDraft(title: 'Coffee and planning', startsAt: after, endsAt: after.add(meMeetingDefaultLength)),
       guests: {_me: MeMeetingAnswer.pending},
     ));
   }
@@ -68,7 +74,7 @@ class DemoMeMeetings implements MeMeetingRepository {
         out[m.userId] = MeMeetingPerson(id: m.userId, name: name);
       }
     }
-    return out.values.toList()..sort((a, b) => a.name.compareTo(b.name));
+    return out.values.toList()..sort((a, b) => compareNames(a.name, b.name));
   }
 
   _Meeting _seen(String id) => _meetings.firstWhere(
@@ -112,7 +118,9 @@ class DemoMeMeetings implements MeMeetingRepository {
     if (draft.id case final id?) {
       final m = _meetings.firstWhere((m) => m.id == id && m.organiser == _me && !m.cancelled);
       final moved = m.draft.startsAt != draft.startsAt || m.draft.endsAt != draft.endsAt;
-      final kept = {for (final g in draft.guests) g: moved ? MeMeetingAnswer.pending : (m.guests[g] ?? MeMeetingAnswer.pending)};
+      final kept = {
+        for (final g in draft.guests) g: moved ? MeMeetingAnswer.pending : (m.guests[g] ?? MeMeetingAnswer.pending),
+      };
       m
         ..draft = draft
         ..guests.clear()
@@ -120,7 +128,8 @@ class DemoMeMeetings implements MeMeetingRepository {
       return id;
     }
     final id = 'demo-meeting-${_next++}';
-    _meetings.add(_Meeting(id: id, organiser: _me, draft: draft, guests: {for (final g in draft.guests) g: MeMeetingAnswer.pending}));
+    final asked = {for (final g in draft.guests) g: MeMeetingAnswer.pending};
+    _meetings.add(_Meeting(id: id, organiser: _me, draft: draft, guests: asked));
     return id;
   }
 

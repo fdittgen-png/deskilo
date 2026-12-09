@@ -34,7 +34,7 @@ create table if not exists public.me_meetings (
   link text not null default '' check (link = '' or (link ~ '^https://' and char_length(link) <= 500)),
   note text not null default '' check (char_length(note) <= 2000),
   cancelled_at timestamptz,
-  check (ends_at > starts_at and ends_at - starts_at <= interval '7 days')
+  check (ends_at > starts_at and ends_at - starts_at <= make_interval(days => 7))
 );
 select public.ensure_system_columns('me_meetings');
 select public.ensure_table_guards('public.me_meetings', null, null);
@@ -101,6 +101,7 @@ begin
     select distinct b.user_id as id, public.me_meeting_name(b.user_id) as name
       from public.members a join public.members b on b.workspace_id = a.workspace_id
      where a.user_id = v_me and a.status in ('active', 'paused') and not a.is_kiosk
+       and b.status in ('active', 'paused') and not b.is_kiosk
        and b.user_id is not null and b.user_id <> v_me
        and public.me_meeting_may_invite(v_me, b.user_id)
        and public.me_meeting_name(b.user_id) ilike '%' || coalesce(btrim(p_query), '') || '%'
@@ -125,7 +126,7 @@ declare
 begin
   if char_length(btrim(coalesce(p_title, ''))) not between 1 and 200
      or p_starts_at is null or p_ends_at is null or p_ends_at <= p_starts_at
-     or p_ends_at - p_starts_at > interval '7 days'
+     or p_ends_at - p_starts_at > make_interval(days => 7)
      or char_length(coalesce(p_place, '')) > 200 or char_length(coalesce(p_note, '')) > 2000
      or (coalesce(p_link, '') <> '' and (p_link !~ '^https://' or char_length(p_link) > 500))
      or cardinality(v_guests) > 50 then
@@ -144,7 +145,7 @@ begin
   -- a meeting is set from now on, and ends after now: a new one, and a moved one (one left at its times keeps them,
   -- even once past)
   if (p_meeting is null or p_starts_at <> v_row.starts_at or p_ends_at <> v_row.ends_at)
-     and (p_starts_at < now() - interval '1 hour' or p_ends_at <= now()) then
+     and (p_starts_at < now() - make_interval(hours => 1) or p_ends_at <= now()) then
     raise exception 'a meeting starts from now on' using errcode = 'DKN02', detail = 'meeting_past';
   end if;
   -- at most 200 to come, those called off among them until they end: counted for a new meeting and for one that

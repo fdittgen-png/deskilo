@@ -32861,6 +32861,10 @@
       }
     }
   },
+  "meMeetingGone": "This meeting is no longer in your calendar.",
+  "@meMeetingGone": {
+    "description": "#4735 M3 the meeting sheet: the meeting is not there for the person any more (a block, never theirs)"
+  },
   "meMeetingGuestSearch": "Search by name",
   "@meMeetingGuestSearch": {
     "description": "#4735 M3 the guest search: the search field"
@@ -32872,10 +32876,6 @@
   "meMeetingGuests": "Guests",
   "@meMeetingGuests": {
     "description": "#4735 M3 the meeting form and sheet: its guests"
-  },
-  "meMeetingGuestsUnreadable": "The people you can invite could not be read.",
-  "@meMeetingGuestsUnreadable": {
-    "description": "#4735 M3 the guest search: the read failed"
   },
   "meMeetingLink": "Link to join",
   "@meMeetingLink": {

@@ -25269,6 +25269,9 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get meMeetingGone => 'Cette réunion n\'est plus dans votre agenda.';
+
+  @override
   String get meMeetingGuestSearch => 'Chercher par nom';
 
   @override
@@ -25277,10 +25280,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get meMeetingGuests => 'Invités';
-
-  @override
-  String get meMeetingGuestsUnreadable =>
-      'Les personnes que vous pouvez inviter n\'ont pas pu être lues.';
 
   @override
   String get meMeetingLink => 'Lien pour rejoindre';
@@ -25300,7 +25299,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Personne à inviter : seules les personnes avec qui vous partagez une entreprise, et qui l\'acceptent, peuvent être invitées.';
 
   @override
-  String get meMeetingNote => 'Note';
+  String get meMeetingNote => 'Remarque';
 
   @override
   String meMeetingOrganisedBy(String name) {

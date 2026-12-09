@@ -9,11 +9,10 @@
   "meMeetingPlace": "Où",
   "meMeetingLink": "Lien pour rejoindre",
   "meMeetingLinkHelp": "Une adresse commençant par https://, ou rien",
-  "meMeetingNote": "Note",
+  "meMeetingNote": "Remarque",
   "meMeetingGuests": "Invités",
   "meMeetingAddGuests": "Inviter des personnes",
   "meMeetingGuestSearch": "Chercher par nom",
-  "meMeetingGuestsUnreadable": "Les personnes que vous pouvez inviter n'ont pas pu être lues.",
   "meMeetingNoOneToInvite": "Personne à inviter : seules les personnes avec qui vous partagez une entreprise, et qui l'acceptent, peuvent être invitées.",
   "meMeetingGuestUnavailable": "L'un des invités ne peut plus être invité. Retirez-le et enregistrez à nouveau.",
   "meMeetingTitleNeeded": "Dites ce qu'est la réunion.",
@@ -35,5 +34,6 @@
   "meMeetingAccept": "Accepter",
   "meMeetingDecline": "Refuser",
   "meMeetingSaveFailed": "La réunion n'a pas pu être enregistrée. Réessayez.",
-  "meMeetingActionFailed": "Cela n'a pas abouti. Réessayez."
+  "meMeetingActionFailed": "Cela n'a pas abouti. Réessayez.",
+  "meMeetingGone": "Cette réunion n'est plus dans votre agenda."
 }

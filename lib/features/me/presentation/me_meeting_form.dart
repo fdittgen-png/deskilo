@@ -4,44 +4,53 @@
 // when it starts and ends, where (a place, a link to join at), a note, and its guests. The rules are the domain's
 // (meMeetingProblems); a guest the server no longer lets the person invite is said so above the buttons.
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
-import '../../../core/time/clock.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/open_modal.dart';
 import '../../../l10n/app_localizations.dart';
 import '../application/me_meeting_commands.dart';
 import '../domain/me_meeting.dart';
-import '../providers/me_calendar_providers.dart';
 import 'me_meeting_guests.dart';
 
-/// Opens the form for a new meeting on [day], or for [meeting] (which the person organises); true when it was set.
-Future<bool> showMeMeetingForm(BuildContext context, WidgetRef ref, {DateTime? day, MeMeeting? meeting}) {
+/// The form's fields, by the key each shows its problem under.
+const _title = 'title', _place = 'place', _link = 'link', _note = 'note', _times = 'times';
+
+/// Opens the form for a new meeting on [day], or for [meeting] (which the person organises), set through [commands] at
+/// the time [now] tells; true when it was set.
+Future<bool> showMeMeetingForm(
+  BuildContext context,
+  MeMeetingCommands commands, {
+  required DateTime Function() now,
+  DateTime? day,
+  MeMeeting? meeting,
+}) {
   final l10n = context.l10n;
-  final now = ref.read(clockProvider).now();
-  final start = meeting?.startsAt.toLocal() ?? _nextHour(now, day);
-  final end = meeting?.endsAt.toLocal() ?? start.add(const Duration(hours: 1));
+  // the times on the person's own wall clock, as their calendar shows them
+  final wall = personalFormatOf(context).wall;
+  final start = meeting == null ? _nextHour(wall(now()), day) : wall(meeting.startsAt);
+  final end = meeting == null ? start.add(meMeetingDefaultLength) : wall(meeting.endsAt);
   final fields = FormControllers({
-    'title': meeting?.title ?? '',
-    'place': meeting?.place ?? '',
-    'link': meeting?.link ?? '',
-    'note': meeting?.note ?? '',
+    _title: meeting?.title ?? '',
+    _place: meeting?.place ?? '',
+    _link: meeting?.link ?? '',
+    _note: meeting?.note ?? '',
   });
   final when = _When(DateTime(start.year, start.month, start.day), TimeOfDay.fromDateTime(start), TimeOfDay.fromDateTime(end));
   var guests = [for (final g in meeting?.guests ?? const <MeMeetingPerson>[]) if (g.id.isNotEmpty) g];
   MeMeetingDraft draft() => MeMeetingDraft(
     id: meeting?.id,
-    title: fields['title'].text,
+    title: fields[_title].text,
     startsAt: when.start,
     endsAt: when.end,
-    place: fields['place'].text,
-    link: fields['link'].text,
-    note: fields['note'].text,
+    place: fields[_place].text,
+    link: fields[_link].text,
+    note: fields[_note].text,
     guests: [for (final g in guests) g.id],
   );
-  bool kept() => meeting != null && when.start == meeting.startsAt.toLocal() && when.end == meeting.endsAt.toLocal();
+  bool kept() => meeting != null && when.start == start && when.end == end;
   return showAppFormSheet(
     context,
     AppFormSheet(
@@ -50,11 +59,11 @@ Future<bool> showMeMeetingForm(BuildContext context, WidgetRef ref, {DateTime? d
       submitKey: const ValueKey('me-meeting-save'),
       onDispose: fields.dispose,
       validate: () => {
-        for (final p in meMeetingProblems(draft(), now: ref.read(clockProvider).now(), keptTimes: kept()))
+        for (final p in meMeetingProblems(draft(), now: now(), keptTimes: kept()))
           _fieldOf(p): _sentenceOf(l10n, p),
       },
       onSubmit: () async {
-        final saved = await ref.read(meMeetingCommandsProvider).save(draft(), now: ref.read(clockProvider).now(), keptTimes: kept());
+        final saved = await commands.save(draft(), now: now(), keptTimes: kept());
         return switch (saved) {
           MeMeetingSaved.saved => null,
           MeMeetingSaved.guestUnavailable => l10n.meMeetingGuestUnavailable,
@@ -65,10 +74,10 @@ Future<bool> showMeMeetingForm(BuildContext context, WidgetRef ref, {DateTime? d
       builder: (context, refresh) => [
         AppTextField(
           key: const ValueKey('me-meeting-title'),
-          controller: fields['title'],
-          fieldKey: 'title',
+          controller: fields[_title],
+          fieldKey: _title,
           label: l10n.meMeetingTitle,
-          maxLength: 200,
+          maxLength: meMeetingMaxTitle,
           textCapitalization: TextCapitalization.sentences,
         ),
         const FormGap(),
@@ -87,16 +96,16 @@ Future<bool> showMeMeetingForm(BuildContext context, WidgetRef ref, {DateTime? d
         const FormGap(),
         AppTextField(
           key: const ValueKey('me-meeting-place'),
-          controller: fields['place'],
-          fieldKey: 'place',
+          controller: fields[_place],
+          fieldKey: _place,
           label: l10n.meMeetingPlace,
-          maxLength: 200,
+          maxLength: meMeetingMaxPlace,
         ),
         const FormGap(),
         AppTextField(
           key: const ValueKey('me-meeting-link'),
-          controller: fields['link'],
-          fieldKey: 'link',
+          controller: fields[_link],
+          fieldKey: _link,
           label: l10n.meMeetingLink,
           helper: l10n.meMeetingLinkHelp,
           keyboardType: TextInputType.url,
@@ -105,11 +114,11 @@ Future<bool> showMeMeetingForm(BuildContext context, WidgetRef ref, {DateTime? d
         const FormGap(),
         AppTextField(
           key: const ValueKey('me-meeting-note'),
-          controller: fields['note'],
-          fieldKey: 'note',
+          controller: fields[_note],
+          fieldKey: _note,
           label: l10n.meMeetingNote,
           maxLines: 4,
-          maxLength: 2000,
+          maxLength: meMeetingMaxNote,
         ),
         const FormGap(),
         MeMeetingGuests(
@@ -125,16 +134,16 @@ Future<bool> showMeMeetingForm(BuildContext context, WidgetRef ref, {DateTime? d
   );
 }
 
-/// The next whole hour after [now], on [day] when one is given and is not today.
+/// The next whole hour after [now] (on the wall clock), on [day] when one is given and is not today.
 DateTime _nextHour(DateTime now, DateTime? day) {
-  final local = now.toLocal();
-  final next = DateTime(local.year, local.month, local.day, local.hour + 1);
+  final next = DateTime(now.year, now.month, now.day, now.hour + 1);
   if (day == null || (day.year == next.year && day.month == next.month && day.day == next.day)) return next;
   return DateTime(day.year, day.month, day.day, next.hour);
 }
 
 String _fieldOf(MeMeetingProblem p) => switch (p) {
-  MeMeetingProblem.starts || MeMeetingProblem.ends => 'times',
+  MeMeetingProblem.starts || MeMeetingProblem.ends => _times,
+  MeMeetingProblem.guests => meMeetingGuestsField,
   _ => p.name,
 };
 
@@ -161,7 +170,7 @@ class _When {
   /// An end at or before the start is the next day's (a meeting past midnight).
   DateTime get end {
     final at = _at(to);
-    return at.isAfter(start) ? at : at.add(const Duration(days: 1));
+    return at.isAfter(start) ? at : DateTime(day.year, day.month, day.day + 1, to.hour, to.minute);
   }
 }
 
@@ -176,7 +185,7 @@ class _Times extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final words = MaterialLocalizations.of(context);
-    final problem = FormErrorsScope.maybeOf(context)?.errors['times'];
+    final problem = FormErrorsScope.maybeOf(context)?.errors[_times];
     Future<void> pick({required bool start}) async {
       final picked = await showAppTimePicker(context: context, initialTime: start ? when.from : when.to);
       if (picked == null) return;

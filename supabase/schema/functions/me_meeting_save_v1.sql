@@ -14,7 +14,7 @@ declare
 begin
   if char_length(btrim(coalesce(p_title, ''))) not between 1 and 200
      or p_starts_at is null or p_ends_at is null or p_ends_at <= p_starts_at
-     or p_ends_at - p_starts_at > interval '7 days'
+     or p_ends_at - p_starts_at > make_interval(days => 7)
      or char_length(coalesce(p_place, '')) > 200 or char_length(coalesce(p_note, '')) > 2000
      or (coalesce(p_link, '') <> '' and (p_link !~ '^https://' or char_length(p_link) > 500))
      or cardinality(v_guests) > 50 then
@@ -33,7 +33,7 @@ begin
   -- a meeting is set from now on, and ends after now: a new one, and a moved one (one left at its times keeps them,
   -- even once past)
   if (p_meeting is null or p_starts_at <> v_row.starts_at or p_ends_at <> v_row.ends_at)
-     and (p_starts_at < now() - interval '1 hour' or p_ends_at <= now()) then
+     and (p_starts_at < now() - make_interval(hours => 1) or p_ends_at <= now()) then
     raise exception 'a meeting starts from now on' using errcode = 'DKN02', detail = 'meeting_past';
   end if;
   -- at most 200 to come, those called off among them until they end: counted for a new meeting and for one that

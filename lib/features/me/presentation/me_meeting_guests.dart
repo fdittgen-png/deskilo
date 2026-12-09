@@ -2,17 +2,20 @@
 //
 // #4735 M3 -- the guests of a meeting being set: each a chip the organiser can take away, and a search of the people they
 // may invite (people they share a business with who allow it; me_meeting_invitable_v1), at most fifty guests.
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
+import '../../../core/ui/async_read_body.dart';
+import '../../../core/ui/debouncer.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/open_modal.dart';
 import '../domain/me_meeting.dart';
 import '../providers/me_calendar_providers.dart';
+
+/// The key the guests' problem is shown under.
+const meMeetingGuestsField = 'guests';
 
 /// The guests chosen, and the button that adds more.
 class MeMeetingGuests extends ConsumerWidget {
@@ -24,7 +27,7 @@ class MeMeetingGuests extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final problem = FormErrorsScope.maybeOf(context)?.errors['guests'];
+    final problem = FormErrorsScope.maybeOf(context)?.errors[meMeetingGuestsField];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -76,13 +79,13 @@ class MeMeetingGuestSearch extends ConsumerStatefulWidget {
 class _MeMeetingGuestSearchState extends ConsumerState<MeMeetingGuestSearch> {
   final _query = TextEditingController();
   late Future<List<MeMeetingPerson>> _people = _read();
-  Timer? _wait;
+  final _wait = Debouncer();
 
   Future<List<MeMeetingPerson>> _read() => ref.read(meMeetingCommandsProvider).invitable(_query.text);
 
   @override
   void dispose() {
-    _wait?.cancel();
+    _wait.dispose();
     _query.dispose();
     super.dispose();
   }
@@ -103,8 +106,7 @@ class _MeMeetingGuestSearchState extends ConsumerState<MeMeetingGuestSearch> {
               label: l10n.meMeetingGuestSearch,
               autofocus: true,
               onChanged: (_) {
-                _wait?.cancel();
-                _wait = Timer(const Duration(milliseconds: 300), () {
+                _wait.run(() {
                   if (mounted) setState(() => _people = _read());
                 });
               },
@@ -114,7 +116,9 @@ class _MeMeetingGuestSearchState extends ConsumerState<MeMeetingGuestSearch> {
               child: FutureBuilder<List<MeMeetingPerson>>(
                 future: _people,
                 builder: (context, read) {
-                  if (read.hasError) return Text(l10n.meMeetingGuestsUnreadable);
+                  if (read.error case final error?) {
+                    return ReadFailureBanner(error: error, onRetry: () => setState(() => _people = _read()));
+                  }
                   final people = [for (final p in read.data ?? const <MeMeetingPerson>[]) if (!widget.chosen.contains(p.id)) p];
                   if (read.connectionState != ConnectionState.done) return const LinearProgressIndicator();
                   if (people.isEmpty) return Text(l10n.meMeetingNoOneToInvite, key: const ValueKey('me-meeting-no-one'));

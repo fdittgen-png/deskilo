@@ -39645,6 +39645,12 @@ abstract class AppLocalizations {
   /// **'{from} – {to}'**
   String meMeetingFromTo(String from, String to);
 
+  /// #4735 M3 the meeting sheet: the meeting is not there for the person any more (a block, never theirs)
+  ///
+  /// In en, this message translates to:
+  /// **'This meeting is no longer in your calendar.'**
+  String get meMeetingGone;
+
   /// #4735 M3 the guest search: the search field
   ///
   /// In en, this message translates to:
@@ -39662,12 +39668,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Guests'**
   String get meMeetingGuests;
-
-  /// #4735 M3 the guest search: the read failed
-  ///
-  /// In en, this message translates to:
-  /// **'The people you can invite could not be read.'**
-  String get meMeetingGuestsUnreadable;
 
   /// #4735 M3 the meeting form: a web address to join at
   ///

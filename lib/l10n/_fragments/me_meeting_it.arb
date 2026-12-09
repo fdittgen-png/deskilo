@@ -13,7 +13,6 @@
   "meMeetingGuests": "Ospiti",
   "meMeetingAddGuests": "Inviti persone",
   "meMeetingGuestSearch": "Cerchi per nome",
-  "meMeetingGuestsUnreadable": "Non è stato possibile leggere le persone che può invitare.",
   "meMeetingNoOneToInvite": "Nessuno da invitare: si possono invitare solo le persone con cui condivide un'attività e che lo consentono.",
   "meMeetingGuestUnavailable": "Uno degli ospiti non può più essere invitato. Lo tolga e salvi di nuovo.",
   "meMeetingTitleNeeded": "Indichi di che cosa tratta la riunione.",
@@ -35,5 +34,6 @@
   "meMeetingAccept": "Accetti",
   "meMeetingDecline": "Rifiuti",
   "meMeetingSaveFailed": "Non è stato possibile salvare la riunione. Riprovi.",
-  "meMeetingActionFailed": "Non è andato a buon fine. Riprovi."
+  "meMeetingActionFailed": "Non è andato a buon fine. Riprovi.",
+  "meMeetingGone": "Questa riunione non è più nel Suo calendario."
 }

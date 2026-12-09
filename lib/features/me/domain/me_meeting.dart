@@ -8,14 +8,18 @@
 enum MeMeetingAnswer {
   pending('pending'),
   accepted('accepted'),
-  declined('declined');
+  declined('declined'),
+
+  /// An answer this app does not know: shown as none, and nothing follows from it.
+  unknown('');
 
   const MeMeetingAnswer(this.wire);
 
   final String wire;
 
-  /// An answer this app does not know is read as [pending]: not yet answered.
-  static MeMeetingAnswer of(String? wire) => values.firstWhere((a) => a.wire == wire, orElse: () => pending);
+  /// An answer this app does not know is read as [unknown].
+  static MeMeetingAnswer of(String? wire) =>
+      values.firstWhere((a) => a != unknown && a.wire == wire, orElse: () => unknown);
 }
 
 /// Someone who can be invited, or a guest of a meeting.
@@ -104,10 +108,19 @@ enum MeMeetingProblem { title, ends, starts, link, place, note, guests }
 /// The most guests of one meeting, the longest meeting, and the lengths of its words (as 1133 keeps them).
 const meMeetingMaxGuests = 50;
 const _maxLength = Duration(days: 7);
-const _maxTitle = 200;
-const _maxPlace = 200;
-const _maxNote = 2000;
+const meMeetingMaxTitle = 200;
+const meMeetingMaxPlace = 200;
+const meMeetingMaxNote = 2000;
 const _maxLink = 500;
+
+/// How long a new meeting lasts until its organiser says otherwise.
+const meMeetingDefaultLength = Duration(hours: 1);
+
+/// The meeting is not there for the person: it never was, it is not theirs, or its organiser and they block each other
+/// (the server says so in the same words for each, DKN04).
+class MeMeetingGone implements Exception {
+  const MeMeetingGone();
+}
 
 /// What [draft] breaks. A meeting set from now on starts no earlier than an hour ago (the server's grace) and ends after
 /// now; one left at its times ([keptTimes]) keeps them, even once past.
@@ -115,14 +128,14 @@ Set<MeMeetingProblem> meMeetingProblems(MeMeetingDraft draft, {required DateTime
   final title = draft.title.trim();
   final link = draft.link.trim();
   return {
-    if (title.isEmpty || title.length > _maxTitle) MeMeetingProblem.title,
+    if (title.isEmpty || title.length > meMeetingMaxTitle) MeMeetingProblem.title,
     if (!draft.endsAt.isAfter(draft.startsAt) || draft.endsAt.difference(draft.startsAt) > _maxLength)
       MeMeetingProblem.ends,
     if (!keptTimes && (draft.startsAt.isBefore(now.subtract(const Duration(hours: 1))) || !draft.endsAt.isAfter(now)))
       MeMeetingProblem.starts,
     if (link.isNotEmpty && (!link.startsWith('https://') || link.length > _maxLink)) MeMeetingProblem.link,
-    if (draft.place.length > _maxPlace) MeMeetingProblem.place,
-    if (draft.note.length > _maxNote) MeMeetingProblem.note,
+    if (draft.place.length > meMeetingMaxPlace) MeMeetingProblem.place,
+    if (draft.note.length > meMeetingMaxNote) MeMeetingProblem.note,
     if (draft.guests.toSet().length > meMeetingMaxGuests) MeMeetingProblem.guests,
   };
 }

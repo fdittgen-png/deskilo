@@ -13,7 +13,6 @@
   "meMeetingGuests": "Guests",
   "meMeetingAddGuests": "Invite people",
   "meMeetingGuestSearch": "Search by name",
-  "meMeetingGuestsUnreadable": "The people you can invite could not be read.",
   "meMeetingNoOneToInvite": "No one to invite: only people you share a business with, and who allow it, can be invited.",
   "meMeetingGuestUnavailable": "One of the guests can no longer be invited. Take them away and save again.",
   "meMeetingTitleNeeded": "Say what the meeting is.",
@@ -36,6 +35,7 @@
   "meMeetingDecline": "Decline",
   "meMeetingSaveFailed": "The meeting could not be saved. Try again.",
   "meMeetingActionFailed": "That did not go through. Try again.",
+  "meMeetingGone": "This meeting is no longer in your calendar.",
   "@meCalendarKindMeeting": {
     "description": "#4735 M3 a date of the calendar: a meeting"
   },
@@ -87,9 +87,6 @@
   },
   "@meMeetingGuestSearch": {
     "description": "#4735 M3 the guest search: the search field"
-  },
-  "@meMeetingGuestsUnreadable": {
-    "description": "#4735 M3 the guest search: the read failed"
   },
   "@meMeetingNoOneToInvite": {
     "description": "#4735 M3 the guest search: no one may be invited"
@@ -174,5 +171,8 @@
   },
   "@meMeetingActionFailed": {
     "description": "#4735 M3 the meeting sheet: an answer or a calling off failed"
+  },
+  "@meMeetingGone": {
+    "description": "#4735 M3 the meeting sheet: the meeting is not there for the person any more (a block, never theirs)"
   }
 }

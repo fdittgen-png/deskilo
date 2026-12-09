@@ -24969,6 +24969,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get meMeetingGone => 'This meeting is no longer in your calendar.';
+
+  @override
   String get meMeetingGuestSearch => 'Search by name';
 
   @override
@@ -24977,10 +24980,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get meMeetingGuests => 'Guests';
-
-  @override
-  String get meMeetingGuestsUnreadable =>
-      'The people you can invite could not be read.';
 
   @override
   String get meMeetingLink => 'Link to join';
