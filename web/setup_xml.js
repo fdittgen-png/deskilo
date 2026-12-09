@@ -331,7 +331,8 @@ function parseBack(text){
   // #3703 — each answer's source comes back, and "not sure yet" (value="undecided") is unresolved again
   tags.forEach(a=>{if(a.getAttribute('value')==='undecided')unknownQs.add(a.getAttribute('question'))});
   ans.journey=pf?{used:true,answers:Object.fromEntries(tags.map(a=>[a.getAttribute('question'),a.getAttribute('value')==='true'])),
-   sources:Object.fromEntries(tags.filter(a=>a.getAttribute('source')).map(a=>[a.getAttribute('question'),a.getAttribute('source')]))}:{used:false,answers:{},sources:{}}}
+   // only a source this page writes is kept: a file's own text never travels on into the next export
+   sources:Object.fromEntries(tags.filter(a=>ANSWER_SOURCES.includes(a.getAttribute('source'))).map(a=>[a.getAttribute('question'),a.getAttribute('source')]))}:{used:false,answers:{},sources:{}}}
  S=normalize(ans);
 }
 // The <setup> blocks a page before #2925 wrote, read onto `ans` exactly as

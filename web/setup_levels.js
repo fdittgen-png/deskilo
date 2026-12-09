@@ -50,9 +50,11 @@ function markUnknown(q){unknownQs.add(q)}
 function unknownNote(q){return unknownQs.has(q)?JT('setupChoicesNeedsDecision'):''}
 // #3703 — where an answer came from (ADR 0054): the owner's, assumed from what the space already does (before any
 // answer), or given before answers kept their source (earlier); the profile writes it, the app offers it to confirm.
+const ANSWER_SOURCES=['owner','kind','inferred','earlier'];
 function answerSourceOf(q){if(unknownQs.has(q))return 'undecided';
  if(!S.journey.used)return shownAnswers()[q]===true&&LEVELS.evidence[q]?'inferred':'';
- return (S.journey.sources||{})[q]||(S.journey.answers[q]===true?'earlier':'')}
+ const s=(S.journey.sources||{})[q];if(ANSWER_SOURCES.includes(s))return s;
+ return S.journey.answers[q]===true?'earlier':''}
 function sourceNote(q){const s=answerSourceOf(q);return s==='inferred'?JT('setupAnswerSourceInferred'):s==='earlier'?JT('setupAnswerSourceEarlier'):''}
 const questionGroups=[
  ['bookings','setupChoicesBookings',['approve_bookings','several_rooms_or_sites','public_page']],
