@@ -140,6 +140,12 @@ void main() {
       expect(meMeetingProblems(past, now: _now, keptTimes: true), isEmpty);
       expect(meMeetingProblems(_draft(starts: _now.subtract(const Duration(minutes: 30))), now: _now), isEmpty,
           reason: 'the server allows an hour of grace');
+      expect(
+        meMeetingProblems(_draft(starts: _now.subtract(const Duration(minutes: 50)), length: const Duration(minutes: 40)),
+            now: _now),
+        {MeMeetingProblem.starts},
+        reason: 'nor is a meeting set that is already over',
+      );
     });
 
     test('a draft that breaks a rule is not sent', () async {
@@ -222,6 +228,8 @@ void main() {
       final from = mine.startsAt.subtract(const Duration(days: 1));
       final to = mine.startsAt.add(const Duration(days: 5));
       expect(demo.calendarMeetings(from, to).map((m) => m.id), containsAll(['demo-meeting-1', 'demo-meeting-2']));
+      await demo.cancel(mine.id);
+      await expectLater(demo.answer(mine.id, MeMeetingAnswer.accepted), throwsStateError);
       await demo.answer('demo-meeting-2', MeMeetingAnswer.declined);
       expect(demo.calendarMeetings(from, to).map((m) => m.id), isNot(contains('demo-meeting-2')));
     });

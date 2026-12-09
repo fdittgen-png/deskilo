@@ -7,7 +7,7 @@
 -- said so, and takes no answer. A stranger, a guest who is not its organiser and an assistant cannot read or change
 -- it, and nobody reads the tables. The person's own export carries the meetings. Rolled back.
 begin;
-select plan(35);
+select plan(38);
 
 create or replace function pg_temp.seed() returns void language plpgsql as $seed$
 declare
@@ -156,10 +156,14 @@ select is(left(pg_temp.err($$select pg_temp.save(null, array[pg_temp.u('a2')], -
           'a new meeting does not start in the past');
 select is(left(pg_temp.err(format('select pg_temp.save(%L, array[pg_temp.u(''a2'')], -48)', (select id from meet))), 5),
           'DKN02', 'nor is a meeting moved into the past');
+select is(left(pg_temp.err($$select public.me_meeting_save_v1(null, 'Over', now() - interval '50 minutes',
+                                                               now() - interval '10 minutes', '', '', '', null)$$), 5),
+          'DKN02', 'nor is a meeting set that is already over');
 reset role;
--- an ended meeting set again counts among the 200 to come
-insert into public.me_meetings (organiser, title, starts_at, ends_at, place, link, note)
-select pg_temp.u('a1'), 'Filler', now() + make_interval(days => 2), now() + make_interval(days => 2, hours => 1), '', '', ''
+-- an ended meeting set again counts among the 200 to come, and so do those called off until they end
+insert into public.me_meetings (organiser, title, starts_at, ends_at, place, link, note, cancelled_at)
+select pg_temp.u('a1'), 'Filler', now() + make_interval(days => 2), now() + make_interval(days => 2, hours => 1), '', '', '',
+       now()
   from generate_series(1, 199);
 insert into public.me_meetings (organiser, title, starts_at, ends_at, place, link, note)
 values (pg_temp.u('a1'), 'Ended', now() - interval '3 days', now() - interval '3 days' + interval '1 hour', '', '', '');
@@ -203,7 +207,10 @@ set local role authenticated;
 select is(pg_temp.cal_state(), 'cancelled@' || to_char((date_trunc('day', now()) + make_interval(hours => 14)) at time zone 'UTC', 'HH24'),
           'the guest''s calendar says it is called off, at its new time');
 select is(pg_temp.err(format('select public.me_meeting_answer_v1(%L, ''accepted'')', (select id from meet))),
-          'DKN04 no such meeting', 'a meeting called off takes no answer');
+          'DKN04 no such meeting', 'a meeting called off takes no acceptance');
+select is(public.me_meeting_answer_v1((select id from meet), 'declined') ->> 'answer', 'declined',
+          'but its guest declines it');
+select is(pg_temp.cal_state(), '', 'and it leaves their calendar');
 reset role;
 
 select * from finish();

@@ -96,7 +96,8 @@ class _MeetingBody extends ConsumerWidget {
             trailing: m.mine ? Text(_answerWord(l10n, g.answer)) : null,
           ),
         if (m.otherGuests > 0) ListTile(dense: true, title: Text(l10n.meMeetingOtherGuests(m.otherGuests))),
-        if (!m.cancelled)
+        // a meeting called off: its guest may still decline it, to take it out of their calendar
+        if (!m.cancelled || !m.mine)
           Padding(padding: const EdgeInsets.only(top: AppSpacing.md), child: _actions(context, ref, l10n)),
       ],
     );
@@ -147,7 +148,8 @@ class _MeetingBody extends ConsumerWidget {
             ),
           ]
         : [
-            FilledButton(
+            if (!m.cancelled)
+              FilledButton(
               key: const ValueKey('me-meeting-accept'),
               onPressed: m.answer == MeMeetingAnswer.accepted
                   ? null

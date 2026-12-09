@@ -21,6 +21,8 @@ begin
     raise exception 'a meeting has a title, ends after it starts within a week, and at most 50 guests'
       using errcode = 'DKN02', detail = 'meeting_fields';
   end if;
+  -- one save of an organiser at a time: the counts below hold against parallel saves
+  perform pg_advisory_xact_lock(hashtextextended('me_meeting:' || v_me::text, 0));
   if p_meeting is not null then
     select * into v_row from public.me_meetings m
      where m.id = p_meeting and m.organiser = v_me and m.cancelled_at is null for update;
@@ -28,15 +30,17 @@ begin
       raise exception 'no such meeting' using errcode = 'DKN04', detail = 'meeting_not_found';
     end if;
   end if;
-  -- a meeting is set from now on: a new one, and a moved one (one left at its times keeps them, even once past)
+  -- a meeting is set from now on, and ends after now: a new one, and a moved one (one left at its times keeps them,
+  -- even once past)
   if (p_meeting is null or p_starts_at <> v_row.starts_at or p_ends_at <> v_row.ends_at)
-     and p_starts_at < now() - interval '1 hour' then
+     and (p_starts_at < now() - interval '1 hour' or p_ends_at <= now()) then
     raise exception 'a meeting starts from now on' using errcode = 'DKN02', detail = 'meeting_past';
   end if;
-  -- at most 200 to come: counted for a new meeting and for one that ended and is set again
+  -- at most 200 to come, those called off among them until they end: counted for a new meeting and for one that
+  -- ended and is set again
   if (p_meeting is null or v_row.ends_at <= now())
      and (select count(*) from public.me_meetings m
-           where m.organiser = v_me and m.cancelled_at is null and m.ends_at > now()) >= 200 then
+           where m.organiser = v_me and m.ends_at > now()) >= 200 then
     raise exception 'at most 200 meetings to come' using errcode = 'DKN02', detail = 'meeting_count';
   end if;
   -- every guest, new or kept, is asked again: someone who since stopped allowing it leaves the meeting unannounced; a
@@ -49,9 +53,9 @@ begin
     if not public.me_meeting_may_invite(v_me, v_new) then
       raise exception 'this person cannot be invited' using errcode = 'DKN03', detail = 'guest_unavailable';
     end if;
-    -- a guest holds at most 20 open invitations from one organiser
+    -- a guest holds at most 20 open invitations from one organiser, those called off among them until they end
     if (select count(*) from public.me_meeting_guests k join public.me_meetings m on m.id = k.meeting_id
-         where k.user_id = v_new and m.organiser = v_me and k.answer = 'pending' and m.cancelled_at is null
+         where k.user_id = v_new and m.organiser = v_me and k.answer = 'pending'
            and m.ends_at > now() and m.id is distinct from p_meeting) >= 20 then
       raise exception 'this person cannot be invited' using errcode = 'DKN03', detail = 'guest_unavailable';
     end if;

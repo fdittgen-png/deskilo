@@ -109,8 +109,8 @@ const _maxPlace = 200;
 const _maxNote = 2000;
 const _maxLink = 500;
 
-/// What [draft] breaks. A meeting set from now on starts no earlier than an hour ago (the server's grace); one left at
-/// its times ([keptTimes]) keeps them, even once past.
+/// What [draft] breaks. A meeting set from now on starts no earlier than an hour ago (the server's grace) and ends after
+/// now; one left at its times ([keptTimes]) keeps them, even once past.
 Set<MeMeetingProblem> meMeetingProblems(MeMeetingDraft draft, {required DateTime now, bool keptTimes = false}) {
   final title = draft.title.trim();
   final link = draft.link.trim();
@@ -118,7 +118,8 @@ Set<MeMeetingProblem> meMeetingProblems(MeMeetingDraft draft, {required DateTime
     if (title.isEmpty || title.length > _maxTitle) MeMeetingProblem.title,
     if (!draft.endsAt.isAfter(draft.startsAt) || draft.endsAt.difference(draft.startsAt) > _maxLength)
       MeMeetingProblem.ends,
-    if (!keptTimes && draft.startsAt.isBefore(now.subtract(const Duration(hours: 1)))) MeMeetingProblem.starts,
+    if (!keptTimes && (draft.startsAt.isBefore(now.subtract(const Duration(hours: 1))) || !draft.endsAt.isAfter(now)))
+      MeMeetingProblem.starts,
     if (link.isNotEmpty && (!link.startsWith('https://') || link.length > _maxLink)) MeMeetingProblem.link,
     if (draft.place.length > _maxPlace) MeMeetingProblem.place,
     if (draft.note.length > _maxNote) MeMeetingProblem.note,

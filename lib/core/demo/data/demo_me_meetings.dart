@@ -131,7 +131,10 @@ class DemoMeMeetings implements MeMeetingRepository {
   @override
   Future<void> answer(String id, MeMeetingAnswer answer) async {
     final m = _seen(id);
-    if (m.cancelled || !m.guests.containsKey(_me)) throw StateError('no such meeting');
+    // a meeting called off is only declined: it then leaves the guest's calendar
+    if ((m.cancelled && answer != MeMeetingAnswer.declined) || !m.guests.containsKey(_me)) {
+      throw StateError('no such meeting');
+    }
     m.guests[_me] = answer;
   }
 
