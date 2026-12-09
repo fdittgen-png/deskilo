@@ -72,6 +72,7 @@ const _clean = <String>[
   // its operations half and the plan/calendar readers the selected
   // workspace's.
   'lib/features/workspace/providers/workspace_providers.dart',
+  'lib/features/workspace/providers/workspace_core_providers.dart',
   'lib/features/calendar/providers/calendar_providers.dart',
   'lib/features/plan/providers/floor_plan_providers.dart',
   'lib/features/plan/providers/charging_station_providers.dart',
