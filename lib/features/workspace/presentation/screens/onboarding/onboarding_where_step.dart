@@ -35,6 +35,7 @@ class OnboardingWhereStep extends StatelessWidget {
   Widget build(BuildContext context) => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          // recorder-key-exempt: a section, not a control; its dropdown carries the key
           OnboardingCountryField(countryCode: countryCode, onChanged: onCountry),
           const SizedBox(height: AppSpacing.md),
           PlaceFields(

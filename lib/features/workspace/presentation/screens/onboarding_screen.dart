@@ -325,6 +325,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       onPressed: _busy ? null : () async => signOutAndForget(ref),
     );
     final modeSwitch = OnboardingModeSwitch(join: _joinMode,
+        // recorder-key-exempt: a section, not a control; its segmented button is the control
         onChanged: _busy ? null : (join) => setState(() => _joinMode = join));
     if (_joinMode) {
       return Scaffold(
