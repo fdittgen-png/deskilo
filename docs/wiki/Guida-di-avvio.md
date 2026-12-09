@@ -710,6 +710,7 @@ Un livello è un passo dentro un processo; un'aggiunta è una capacità che si a
 - **Proposto.** Emettere fatture propone le quattro aggiunte del denaro; ciascuna resta disattivata finché non la attiva.
 - **Serve prima.** Un'aggiunta la cui funzione principale resta disattivata non viene applicata; indica ciò che serve prima.
 - **Scelte precedenti.** Uno spazio, un file o un modello creato prima delle aggiunte conserva tutto ciò che aveva: i suoi livelli sono letti come erano intesi allora, comprese le aggiunte che portavano, e un avvio rapido attiva quelle aggiunte con i suoi livelli.
+- **L'assistente.** Un assistente collegato può anch'esso attivare o disattivare un'aggiunta, con il suo nome; come per i livelli, Lei conferma prima la modifica nell'app.
 - **File.** Il questionario offline scrive lo stato di ogni aggiunta nel suo file; un'aggiunta sconosciuta a questa versione dell'app è conservata così com'è.
 
 <!-- anchor: setup.features.profile-tiny -->

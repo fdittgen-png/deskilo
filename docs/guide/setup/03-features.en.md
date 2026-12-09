@@ -202,6 +202,7 @@ A level is a step inside one process; an addition is a capability you switch on 
 - **Suggested.** Issuing invoices suggests the four money additions; each stays off until you switch it on.
 - **It needs first.** An addition whose parent feature stays off is not applied; it names what it needs first.
 - **Earlier choices.** A space, a file or a template made before additions keeps everything it had: its levels are read as they were meant then, including the additions they carried, and a quick start switches those additions on with its levels.
+- **The assistant.** A connected assistant can switch an addition too, by its name; as with the levels, you confirm the change in the app first.
 - **Files.** The offline questionnaire writes each addition's state into its file; an addition this version of the app does not know is kept as it is.
 
 <!-- anchor: setup.features.profile-tiny -->
