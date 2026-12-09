@@ -25,7 +25,6 @@ fileLength lib/features/workspace/presentation/screens/members_screen.dart // #2
 fileLength lib/features/workspace/presentation/widgets/badge_manager_dialog.dart // #2386 within the former 600-line budget; split when next changed
 fileLength lib/features/workspace/presentation/widgets/bi_charts.dart // #2386 within the former 600-line budget; split when next changed
 fileLength lib/features/workspace/presentation/widgets/ref_picker_sheet.dart // #2386 within the former 600-line budget; split when next changed
-fileLength lib/features/workspace/presentation/widgets/template_gallery.dart // #2386 within the former 600-line budget; split when next changed
 fileLength packages/deskilo_invoice_model/lib/src/invoice.dart // #2440: the Spanish correction reason (R1-R5) frozen in the parties.
 fileLength packages/deskilo_tax_reference/lib/src/tax_value.dart // #2539: +28, the sealed TaxValue family must live in one library (a new `part of` is refused by part_of_test); the rate_component value joins it and its helper class is its own file; #2363 (2026-10-26): +11, a threshold's charge (Italian stamp duty) and the issuing gate's outside-VAT postal codes (Canary Islands, Ceuta, Melilla), the effect list in threshold_effects.dart
 fontSize lib/features/money/presentation/widgets/report_visual_editor_actions.dart // #2494 moved unchanged from report_visual_editor_part1.dart (one library became several); the same refusals and sizes as before the split
