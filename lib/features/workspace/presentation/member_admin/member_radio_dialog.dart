@@ -14,14 +14,14 @@ import '../../../../core/ui/open_modal.dart';
 typedef MemberChoiceTitle = ({String title, String anchor});
 
 /// Asks for one of [options] (value, label), [current] marked; [offered]
-/// false greys an option out. Null when dismissed. Each row is keyed
-/// `'$keyPrefix-<name>'`.
+/// false greys an option out. Null when dismissed. [keyOf] keys each row, a
+/// literal pattern at the call so the task recorder names the row.
 Future<T?> showMemberChoice<T extends Enum>(
   BuildContext context, {
   required MemberChoiceTitle title,
   required List<(T, String)> options,
   required T current,
-  required String keyPrefix,
+  required Key Function(T value) keyOf,
   bool Function(T value)? offered,
 }) {
   final l10n = context.l10n;
@@ -36,7 +36,7 @@ Future<T?> showMemberChoice<T extends Enum>(
       children: [
         for (final (value, label) in options)
           SimpleDialogOption(
-            key: ValueKey('$keyPrefix-${value.name}'),
+            key: keyOf(value),
             onPressed: offered?.call(value) ?? true
                 ? () => Navigator.of(context).pop(value)
                 : null,

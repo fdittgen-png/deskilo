@@ -45,7 +45,7 @@ Future<void> pickMemberOveragePolicy(
       (OveragePolicy.package, l10n.overagePolicyPackage),
     ],
     current: member.overagePolicy,
-    keyPrefix: 'overage-policy',
+    keyOf: (p) => ValueKey('overage-policy-${p.name}'),
     offered: (policy) => overagePolicyOffered(member, policy),
   );
   if (chosen == null || chosen == member.overagePolicy) return;

@@ -54,7 +54,7 @@ Future<void> pickMemberCoOwner(
       (CoOwnerStatus.passive, l10n.coOwnerPassive),
     ],
     current: member.coOwner,
-    keyPrefix: 'co-owner',
+    keyOf: (s) => ValueKey('co-owner-${s.name}'),
   );
   if (chosen == null || chosen == member.coOwner) return;
   if (!context.mounted) return;
