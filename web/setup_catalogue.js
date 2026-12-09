@@ -838,6 +838,10 @@ window.SETUP_REGISTRY={
   [
    "performanceTraces",
    false
+  ],
+  [
+   "meCalendar",
+   false
   ]
  ],
  "requires": {
@@ -2038,7 +2042,8 @@ window.SETUP_PROCESSES=[
      "calendarTab",
      "calendarHub",
      "calendarViews",
-     "calendarValidations"
+     "calendarValidations",
+     "meCalendar"
     ]
    },
    {
@@ -2477,7 +2482,8 @@ window.SETUP_LEVELS={
       "managedProfileAccess",
       "memberOrigin",
       "customRoles",
-      "customFields"
+      "customFields",
+      "meCalendar"
      ],
      "needs": {}
     }

@@ -8,9 +8,9 @@ import 'dart:io';
 
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/calendar/calendar_item.dart';
-import 'package:deskilo/features/calendar/presentation/calendar_view.dart';
-import 'package:deskilo/features/calendar/presentation/widgets/calendar_month_grid.dart';
-import 'package:deskilo/features/calendar/presentation/widgets/calendar_week_strip.dart';
+import 'package:deskilo/core/ui/calendar/calendar_month_grid.dart';
+import 'package:deskilo/core/ui/calendar/calendar_view.dart';
+import 'package:deskilo/core/ui/calendar/calendar_week_strip.dart';
 import 'package:deskilo/features/workspace/domain/closure_day.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

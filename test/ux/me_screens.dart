@@ -8,6 +8,7 @@
 import 'package:deskilo/core/demo/data/account_activity_repository.dart';
 import 'package:deskilo/core/demo/data/public_directory_repository.dart';
 import 'package:deskilo/features/directory/domain/public_workspace.dart';
+import 'package:deskilo/features/me/domain/me_calendar.dart';
 import 'package:deskilo/features/me/providers/me_providers.dart';
 import 'package:deskilo/features/me/providers/personal_shell_providers.dart';
 import 'package:deskilo/features/money/domain/finance_overview.dart';
@@ -138,6 +139,62 @@ List<Override> _shell({_Hosts? hosts}) => [
   myReservationsRepositoryProvider.overrideWithValue(hosts ?? _Hosts()),
   myReservationsSourcesProvider.overrideWith((ref) async => const [_host]),
 ];
+
+/// #4735 — the person's calendar, answering [items] (or failing).
+class _Calendar implements MeCalendarRepository {
+  const _Calendar(this.items, {this.failing = false});
+
+  final List<MeCalendarItem> items;
+  final bool failing;
+
+  @override
+  Future<MeCalendarPage> page(DateTime from, DateTime to, {MeCalendarCursor? after, int limit = 200}) async {
+    if (failing) throw StateError('the calendar could not be read');
+    return MeCalendarPage(after == null ? items : const []);
+  }
+}
+
+List<Override> _calendar(_Calendar calendar) => [
+  ..._shell(),
+  meCalendarEnabledProvider.overrideWithValue(true),
+  meCalendarRepositoryProvider.overrideWithValue(calendar),
+];
+
+MeScenario _calendarPopulated() => MeScenario(
+  workspace: twoSpaces(),
+  overrides: _calendar(
+    _Calendar([
+      MeCalendarItem(
+        kind: MeCalendarKind.booking,
+        id: 'b1',
+        businessId: 'ws-1',
+        business: 'Atelier du Marché',
+        member: true,
+        at: meGuardNow,
+        title: 'Desk 4',
+        key: 'booking:b1',
+      ),
+      MeCalendarItem(
+        kind: MeCalendarKind.invoice,
+        id: 'i1',
+        businessId: 'ws-10',
+        business: 'Kessler Conseil',
+        member: false,
+        at: meGuardNow,
+        title: 'Workshop preparation',
+        amountMinor: 10800,
+        currency: 'EUR',
+        number: 'KC-2026-0003',
+        key: 'invoice:i1',
+      ),
+    ]),
+  ),
+);
+
+MeScenario _calendarEmpty() => MeScenario(workspace: twoSpaces(), overrides: _calendar(const _Calendar([])));
+
+MeScenario _calendarFailed() =>
+    MeScenario(workspace: twoSpaces(), overrides: _calendar(const _Calendar([], failing: true)));
 
 MeScenario _populated() => MeScenario(
   workspace: twoSpaces(),
@@ -296,6 +353,13 @@ const Map<String, MeStateBuilder> _states = {
 
 /// The Me screens, one row each.
 final List<MeScreen> meScreens = [
+  // #4735 — the person's own calendar: dates of two businesses, none, or a read that fails.
+  const MeScreen(
+    id: 'calendar',
+    route: '/me/calendar',
+    sources: ['me_calendar_screen.dart'],
+    states: {'populated': _calendarPopulated, 'empty': _calendarEmpty, 'one source failed': _calendarFailed},
+  ),
   const MeScreen(
     id: 'home',
     route: '/me',

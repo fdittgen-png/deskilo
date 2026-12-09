@@ -4,9 +4,9 @@
 // that says how many are chosen; its sheet chooses them at once (the list
 // follows) and clears them. The Alerts control is named with its count.
 import 'package:deskilo/core/calendar/calendar_item.dart';
-import 'package:deskilo/features/calendar/presentation/calendar_view.dart';
-import 'package:deskilo/features/calendar/presentation/widgets/calendar_kind_chips.dart';
-import 'package:deskilo/features/calendar/presentation/widgets/calendar_view_bar.dart';
+import 'package:deskilo/core/ui/calendar/calendar_kind_chips.dart';
+import 'package:deskilo/core/ui/calendar/calendar_view.dart';
+import 'package:deskilo/core/ui/calendar/calendar_view_bar.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';

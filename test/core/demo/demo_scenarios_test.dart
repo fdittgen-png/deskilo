@@ -24,6 +24,7 @@ import 'package:deskilo/core/demo/data/book_period_repository.dart';
 import 'package:deskilo/core/demo/data/book_profile_repository.dart';
 import 'package:deskilo/core/demo/data/demo_item_groups.dart';
 import 'package:deskilo/core/demo/data/demo_kiosk_devices.dart';
+import 'package:deskilo/core/demo/data/demo_me_calendar.dart';
 import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/demo/data/demo_promotions.dart';
 import 'package:deskilo/core/demo/data/demo_stock_code_resolver.dart';
@@ -79,6 +80,7 @@ import 'package:deskilo/core/demo/seed/demo_setup_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_space_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_valuation_seed.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
+import 'package:deskilo/features/me/domain/me_calendar.dart';
 import 'package:deskilo/features/money/domain/accounting_connection.dart';
 import 'package:deskilo/features/money/domain/accounting_export_profile.dart' show DatevProfileSettings;
 import 'package:deskilo/features/money/domain/asset_valuation.dart';
@@ -1764,6 +1766,25 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
           charged[RentalPlaceKind.desk] == 13500 &&
           charged[RentalPlaceKind.seat] == 1800 &&
           s2?.owner.id == DemoSpace.teamDesk;
+    },
+  ),
+  // #4735 — the person's own calendar: dates of several houses, and an invoice another business sent them.
+  WorkspaceFeature.meCalendar: _state(
+    _owner,
+    'Ada reads her own calendar: her bookings in several houses, and the invoice KC-2026-0003 that Kessler Conseil '
+        'sent Lindner Beratung, which she reads through her grant, with its amount',
+    (w) async {
+      final items = await readMeCalendar(
+        DemoMeCalendarRepository(w.f, w.f.stores.home.billingAccess),
+        w.now.subtract(const Duration(days: 30)),
+        w.now.add(const Duration(days: 30)),
+      );
+      final houses = {for (final i in items) if (i.member && i.kind == MeCalendarKind.booking) i.businessId};
+      final received = items.where((i) => !i.member && i.number == 'KC-2026-0003').firstOrNull;
+      return houses.length >= 2 &&
+          received != null &&
+          received.business == 'Kessler Conseil' &&
+          received.amountMinor != null;
     },
   ),
   // #4621 — the summary of the businesses Ada runs: one card each, in its own currency.

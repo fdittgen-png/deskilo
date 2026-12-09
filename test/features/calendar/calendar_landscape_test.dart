@@ -8,7 +8,7 @@
 // with no way to scroll to the rest, and the bottom bar kept the full
 // 88 dp it takes on a 2316 px-tall portrait screen.
 import 'package:deskilo/app/shell/shell_bottom_bar.dart';
-import 'package:deskilo/features/calendar/presentation/widgets/calendar_month_grid.dart';
+import 'package:deskilo/core/ui/calendar/calendar_month_grid.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

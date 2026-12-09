@@ -8410,6 +8410,14 @@
   "@featureMcpAccessTitle": {
     "description": "#1607 MCP access: featureMcpAccessTitle"
   },
+  "featureMeCalendarDesc": "Toutes les dates de toutes les entreprises auxquelles vous êtes lié, dans un agenda à vous : vos réservations et vos cours, vos demandes et leurs décisions, et les factures et relances qu'une entreprise vous a envoyées.",
+  "@featureMeCalendarDesc": {
+    "description": "#4735 what the feature does"
+  },
+  "featureMeCalendarTitle": "Votre agenda",
+  "@featureMeCalendarTitle": {
+    "description": "#4735 the feature's name"
+  },
   "featureMeetingRoomsDesc": "Une salle du plan avec sa propre capacité, réservée dans son propre créneau (une heure par défaut) à côté du créneau des places. Désactivé : pas de salles.",
   "@featureMeetingRoomsDesc": {
     "description": "#2631 meeting rooms: featureMeetingRoomsDesc"
@@ -14473,6 +14481,65 @@
   "meBusinessSeesTitle": "Ce que voit une entreprise que vous rejoignez",
   "@meBusinessSeesTitle": {
     "description": "#3594 Me › Privacy: the card that says what a business a person joins can see"
+  },
+  "meCalendarAllBusinesses": "Toutes les entreprises",
+  "@meCalendarAllBusinesses": {
+    "description": "#4735 the business filter, nothing chosen"
+  },
+  "meCalendarBusinessFilter": "Entreprise",
+  "@meCalendarBusinessFilter": {
+    "description": "#4735 the business filter's label"
+  },
+  "meCalendarEmpty": "Rien ces jours-là.",
+  "@meCalendarEmpty": {
+    "description": "#4735 a period with no item"
+  },
+  "meCalendarInvoiceLine": "{number} · {amount}",
+  "@meCalendarInvoiceLine": {
+    "description": "#4735 an invoice item: its number, and its amount arriving formatted in its currency",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "meCalendarKindClass": "Cours",
+  "@meCalendarKindClass": {
+    "description": "#4735 an item's kind: a class the person attends"
+  },
+  "meCalendarKindDecision": "Décision",
+  "@meCalendarKindDecision": {
+    "description": "#4735 an item's kind"
+  },
+  "meCalendarKindInvoice": "Facture reçue",
+  "@meCalendarKindInvoice": {
+    "description": "#4735 an item's kind"
+  },
+  "meCalendarKindInvoiceDue": "Facture à échéance",
+  "@meCalendarKindInvoiceDue": {
+    "description": "#4735 an item's kind"
+  },
+  "meCalendarKindReminder": "Relance reçue",
+  "@meCalendarKindReminder": {
+    "description": "#4735 an item's kind"
+  },
+  "meCalendarKindRequest": "Demande en attente",
+  "@meCalendarKindRequest": {
+    "description": "#4735 an item's kind"
+  },
+  "meCalendarKindTeaching": "Cours que vous donnez",
+  "@meCalendarKindTeaching": {
+    "description": "#4735 an item's kind"
+  },
+  "meCalendarMore": "{count, plural, one{{count} de plus} other{{count} de plus}}",
+  "meCalendarOpenBusiness": "Ouvrir {business}",
+  "meCalendarOpenReceived": "Ouvrir tel que reçu",
+  "meCalendarTitle": "Agenda",
+  "@meCalendarTitle": {
+    "description": "#4735 the Me calendar's page and menu entry"
   },
   "meContextPersonal": "Personnel",
   "meCreateSpace": "Créer une entreprise",

@@ -17,8 +17,6 @@
 
       "lib/core/demo/data/fake_customer_quotes.dart": 506,
 
-      "lib/core/demo/data/messenger_repository.dart": 590,
-
       "lib/core/demo/data/purchase_repository.dart": 504,
 
       "lib/core/demo/demo_dataset.dart": 501,
@@ -86,7 +84,7 @@
 
       "lib/features/workspace/domain/template_capabilities.dart": 588,
 
-      "lib/features/workspace/domain/workspace_feature.dart": 579,
+      "lib/features/workspace/domain/workspace_feature.dart": 580,
 
       "lib/features/workspace/presentation/member_admin_actions.dart": 697,
 
@@ -528,8 +526,6 @@
     "colorLiteral": {
       "lib/features/calendar/presentation/screens/calendar_screen.dart": 6,
 
-      "lib/features/calendar/presentation/widgets/month_day_picker.dart": 2,
-
       "lib/features/money/presentation/widgets/report_page_designer.dart": 1,
 
       "lib/features/money/presentation/widgets/report_page_style.dart": 5,
@@ -667,10 +663,6 @@
 
       "lib/features/calendar/presentation/widgets/calendar_feed.dart": 1,
 
-      "lib/features/calendar/presentation/widgets/calendar_month_grid.dart": 1,
-
-      "lib/features/calendar/presentation/widgets/calendar_week_strip.dart": 2,
-
       "lib/features/calendar/presentation/widgets/day_timeline_axis.dart": 1,
 
       "lib/features/directory/presentation/directory_map.dart": 2,
@@ -799,8 +791,6 @@
       "lib/features/calendar/presentation/screens/calendar_screen.dart": 1,
 
       "lib/features/calendar/presentation/widgets/day_timeline_cells.dart": 1,
-
-      "lib/features/calendar/presentation/widgets/month_day_picker.dart": 1,
 
       "lib/features/directory/presentation/directory_carousel.dart": 1,
 
@@ -1012,7 +1002,7 @@
 
       "mcp": 12,
 
-      "me": 13,
+      "me": 14,
 
       "money": 328,
 
@@ -1082,7 +1072,6 @@
     {"id":"lib/core/ui/wizard_scaffold.dart#WizardScaffold.build(BuildContext context)","cog":43,"cyc":21,"len":118,"params":1},
     {"id":"lib/features/auth/presentation/oauth_consent_screen.dart#_OAuthConsentScreenState.build(BuildContext context)","cog":31,"cyc":14,"len":77,"params":1},
     {"id":"lib/features/calendar/presentation/widgets/calendar_feed.dart#CalendarFeed.build(BuildContext context,WidgetRef ref)","cog":25,"cyc":25,"len":130,"params":2},
-    {"id":"lib/features/calendar/presentation/widgets/calendar_week_strip.dart#CalendarWeekStrip.build(BuildContext context)","cog":33,"cyc":15,"len":95,"params":1},
     {"id":"lib/features/directory/presentation/messenger/account_group_sheet.dart#_GroupSheet.build(BuildContext context,WidgetRef ref)","cog":37,"cyc":31,"len":164,"params":2},
     {"id":"lib/features/directory/presentation/messenger/context_bubble.dart#ContextBubble.build(BuildContext context,WidgetRef ref)","cog":26,"cyc":22,"len":151,"params":2},
     {"id":"lib/features/directory/presentation/messenger/message_actions_sheet.dart#showMessageActions(BuildContext context,WidgetRef ref,MessageRef message,{bool forwarding,Future<void> Function()? onDelete,VoidCallback? onChanged,VoidCallback? onInfo})","cog":2,"cyc":3,"len":39,"params":7},

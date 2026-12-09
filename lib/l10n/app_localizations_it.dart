@@ -14217,6 +14217,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get featureMcpAccessTitle => 'Interfaccia MCP';
 
   @override
+  String get featureMeCalendarDesc =>
+      'Tutte le date di tutte le attività a cui è collegato, in un calendario tutto suo: le sue prenotazioni e lezioni, le sue richieste e le relative decisioni, e le fatture e i solleciti che un\'attività le ha inviato.';
+
+  @override
+  String get featureMeCalendarTitle => 'Il suo calendario';
+
+  @override
   String get featureMeetingRoomsDesc =>
       'Una sala della pianta con la propria capienza, prenotata in una fascia propria (un\'ora per impostazione predefinita) accanto alla fascia dei posti. Disattivato: nessuna sala.';
 
@@ -24676,6 +24683,63 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get meBusinessSeesTitle => 'Cosa vede un’attività a cui si unisce';
+
+  @override
+  String get meCalendarAllBusinesses => 'Tutte le attività';
+
+  @override
+  String get meCalendarBusinessFilter => 'Attività';
+
+  @override
+  String get meCalendarEmpty => 'Niente in questi giorni.';
+
+  @override
+  String meCalendarInvoiceLine(String number, String amount) {
+    return '$number · $amount';
+  }
+
+  @override
+  String get meCalendarKindClass => 'Lezione';
+
+  @override
+  String get meCalendarKindDecision => 'Decisione';
+
+  @override
+  String get meCalendarKindInvoice => 'Fattura ricevuta';
+
+  @override
+  String get meCalendarKindInvoiceDue => 'Fattura in scadenza';
+
+  @override
+  String get meCalendarKindReminder => 'Sollecito ricevuto';
+
+  @override
+  String get meCalendarKindRequest => 'Richiesta in attesa';
+
+  @override
+  String get meCalendarKindTeaching => 'Lezione che tiene';
+
+  @override
+  String meCalendarMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'altri $count',
+      one: 'altro $count',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String meCalendarOpenBusiness(String business) {
+    return 'Apri $business';
+  }
+
+  @override
+  String get meCalendarOpenReceived => 'Apri come ricevuto';
+
+  @override
+  String get meCalendarTitle => 'Calendario';
 
   @override
   String get meContextPersonal => 'Personale';

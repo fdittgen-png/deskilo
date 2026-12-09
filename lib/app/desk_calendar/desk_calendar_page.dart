@@ -20,10 +20,10 @@ import '../../core/shortcuts/app_shortcuts.dart';
 import '../../core/shortcuts/shortcut_scope.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/time/clock.dart';
+import '../../core/ui/calendar/calendar_view_bar.dart'
+    show CalendarAlertsIcon;
 import '../../core/ui/loading_view.dart';
 import '../../features/calendar/presentation/screens/calendar_hub_screen.dart';
-import '../../features/calendar/presentation/widgets/calendar_view_bar.dart'
-    show CalendarAlertsIcon;
 import '../../features/calendar/providers/calendar_view_request.dart';
 import '../../features/events/presentation/widgets/calendar_decisions.dart'
     show pendingAlertCount;

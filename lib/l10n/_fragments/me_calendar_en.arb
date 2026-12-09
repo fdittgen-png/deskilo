@@ -1,0 +1,88 @@
+{
+  "featureMeCalendarTitle": "Your calendar",
+  "@featureMeCalendarTitle": {
+    "description": "#4735 the feature's name"
+  },
+  "featureMeCalendarDesc": "Every date of every business you are connected to in one calendar of your own: your bookings and classes, your requests and their decisions, and the invoices and reminders a business sent you.",
+  "@featureMeCalendarDesc": {
+    "description": "#4735 what the feature does"
+  },
+  "meCalendarTitle": "Calendar",
+  "@meCalendarTitle": {
+    "description": "#4735 the Me calendar's page and menu entry"
+  },
+  "meCalendarAllBusinesses": "All businesses",
+  "@meCalendarAllBusinesses": {
+    "description": "#4735 the business filter, nothing chosen"
+  },
+  "meCalendarBusinessFilter": "Business",
+  "@meCalendarBusinessFilter": {
+    "description": "#4735 the business filter's label"
+  },
+  "meCalendarEmpty": "Nothing on these days.",
+  "@meCalendarEmpty": {
+    "description": "#4735 a period with no item"
+  },
+  "meCalendarKindClass": "Class",
+  "@meCalendarKindClass": {
+    "description": "#4735 an item's kind: a class the person attends"
+  },
+  "meCalendarKindTeaching": "Class you teach",
+  "@meCalendarKindTeaching": {
+    "description": "#4735 an item's kind"
+  },
+  "meCalendarKindRequest": "Request waiting",
+  "@meCalendarKindRequest": {
+    "description": "#4735 an item's kind"
+  },
+  "meCalendarKindDecision": "Decision",
+  "@meCalendarKindDecision": {
+    "description": "#4735 an item's kind"
+  },
+  "meCalendarKindInvoice": "Invoice received",
+  "@meCalendarKindInvoice": {
+    "description": "#4735 an item's kind"
+  },
+  "meCalendarKindInvoiceDue": "Invoice due",
+  "@meCalendarKindInvoiceDue": {
+    "description": "#4735 an item's kind"
+  },
+  "meCalendarKindReminder": "Reminder received",
+  "@meCalendarKindReminder": {
+    "description": "#4735 an item's kind"
+  },
+  "meCalendarInvoiceLine": "{number} · {amount}",
+  "@meCalendarInvoiceLine": {
+    "description": "#4735 an invoice item: its number, and its amount arriving formatted in its currency",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "meCalendarMore": "{count, plural, one{{count} more} other{{count} more}}",
+  "meCalendarOpenBusiness": "Open {business}",
+  "meCalendarOpenReceived": "Open as received",
+  "@meCalendarMore": {
+    "description": "#4735 a month's cell at the desk: how many more dates the day has than it shows",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@meCalendarOpenBusiness": {
+    "description": "#4735 the date pane at the desk: open the business the date belongs to",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "@meCalendarOpenReceived": {
+    "description": "#4735 the date pane at the desk: open a document a business sent, as the person received it"
+  }
+}

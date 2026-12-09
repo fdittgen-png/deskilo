@@ -17,6 +17,7 @@ import '../../../../core/ui/app_frame.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/calendar/month_day_picker.dart';
 import '../../../../core/ui/empty_state.dart';
 import '../../../../core/ui/inline_banner.dart';
 import '../../../../core/ui/motion.dart';
@@ -33,7 +34,6 @@ import '../../../task_recorder/domain/action_registry.dart';
 import '../../../task_recorder/presentation/recorder_seam.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../widgets/day_timeline.dart';
-import '../widgets/month_day_picker.dart';
 
 /// Reservations calendar (spec §6): month grid with markers + day list.
 /// Every member can switch between their own bookings and everyone's: the
