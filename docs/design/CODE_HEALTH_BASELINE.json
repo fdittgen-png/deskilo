@@ -7,8 +7,6 @@
 
       "lib/app/routes/money_routes.dart": 524,
 
-      "lib/core/backend/backend_settings.dart": 572,
-
       "lib/core/backend/secondary_federation.dart": 528,
 
       "lib/core/instance/mcp_readiness_checks.dart": 554,
