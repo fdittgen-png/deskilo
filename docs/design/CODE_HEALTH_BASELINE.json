@@ -64,7 +64,6 @@
 
       "lib/features/workspace/presentation/screens/members_screen.dart": 540,
 
-      "lib/features/workspace/presentation/screens/onboarding_screen.dart": 637,
 
       "lib/features/workspace/presentation/widgets/badge_manager_dialog.dart": 565,
 
@@ -1186,7 +1185,6 @@
     {"id":"lib/features/workspace/presentation/excel_export.dart#exportWorkspaceExcel(BuildContext context,WidgetRef ref,Workspace workspace)","cog":34,"cyc":16,"len":176,"params":3},
     {"id":"lib/features/workspace/presentation/onboarding_handoff.dart#runOnboardingAction({required BuildContext context,required WidgetRef ref,required Future<String?> Function() action,WizardNavigationController? navigation,String? over})","cog":43,"cyc":31,"len":71,"params":5},
     {"id":"lib/features/workspace/presentation/screens/message_search_screen.dart#_MessageSearchScreenState.build(BuildContext context)","cog":41,"cyc":35,"len":126,"params":1},
-    {"id":"lib/features/workspace/presentation/screens/onboarding_screen.dart#_OnboardingScreenState.build(BuildContext context)","cog":30,"cyc":23,"len":84,"params":1},
     {"id":"lib/features/workspace/presentation/screens/roles_screen_labels.dart#permissionLabel(AppLocalizations l10n,WorkspacePermission permission)","cog":1,"cyc":27,"len":54,"params":2},
     {"id":"lib/features/workspace/presentation/screens/sites_screen.dart#SitesScreen.build(BuildContext context,WidgetRef ref)","cog":46,"cyc":20,"len":87,"params":2},
     {"id":"lib/features/workspace/presentation/screens/workspace_code_screen.dart#_WorkspaceCodeScreenState.build(BuildContext context)","cog":29,"cyc":19,"len":211,"params":1},

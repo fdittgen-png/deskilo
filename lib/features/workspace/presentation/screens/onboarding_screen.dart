@@ -6,14 +6,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../app/entry_intent.dart';
 import '../../../../app/entry_intents.dart';
-import '../../../../core/backend/backend_settings.dart';
 import '../../../../core/country/country_catalog.dart';
-import '../../../../core/i18n/country_names.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/locale/device_locale.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/inline_banner.dart';
 import '../../../../core/ui/kit/page_back_button.dart';
 import '../../../../core/ui/kit/page_title.dart';
@@ -33,10 +30,15 @@ import '../../providers/workspace_providers.dart';
 import '../onboarding_handoff.dart';
 import '../widgets/application_requests_entry.dart';
 import '../widgets/invitation_join_panel.dart';
-import '../widgets/local_setup_views.dart';
 import '../widgets/onboarding_creation.dart';
 import '../widgets/template_picker.dart';
-import '../widgets/template_region_notice.dart';
+import 'onboarding/onboarding_confirm_step.dart';
+import 'onboarding/onboarding_kept_invitation.dart';
+import 'onboarding/onboarding_mode_switch.dart';
+import 'onboarding/onboarding_name_step.dart';
+import 'onboarding/onboarding_steps.dart';
+import 'onboarding/onboarding_template_outline.dart';
+import 'onboarding/onboarding_where_step.dart';
 
 /// First-run screen for a signed-in user without a workspace: create one
 /// (become owner) or join via invite code (spec §11 onboarding).
@@ -90,34 +92,17 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 
   bool _failedWithTemplate = false;
 
-  String? _outlineFor;
-  Future<TemplateOutline>? _outline;
-  TemplateOutline? _outlineValue;
+  /// #1660 — the chosen template's outline, read once per template.
+  late final _outlines = OnboardingTemplateOutline((id) => ref.read(workspaceStartProvider).outlineOf(id));
 
-  Future<TemplateOutline> _outlineOf(String templateId) {
-    if (_outlineFor != templateId || _outline == null) {
-      _outlineFor = templateId;
-      _outlineValue = null;
-      _outline = ref
-          .read(workspaceStartProvider)
-          .outlineOf(templateId)
-          .then((outline) {
-        if (mounted && _outlineFor == templateId) {
-          setState(() => _outlineValue = outline);
-        }
-        return outline;
-      });
-    }
-    return _outline!;
-  }
-  bool get _templateRefused =>
-      _templateId != null &&
-      _outlineFor == _templateId &&
-      !templateUsable(_outlineValue);
+  Future<TemplateOutline> _outlineOf(String templateId) =>
+      _outlines.of(templateId, onArrived: () { if (mounted) setState(() {}); });
 
-  static const _nameStep = 0;
-  static const _whereStep = 1;
-  static const _confirmStep = 3;
+  bool get _templateRefused => _outlines.refuses(_templateId);
+
+  static const _nameStep = onboardingNameStep;
+  static const _whereStep = onboardingWhereStep;
+  static const _confirmStep = onboardingConfirmStep;
 
   @override
   void initState() {
@@ -155,20 +140,11 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   /// #1652 — an invitation kept for THIS server across the switch to it
   /// comes back into the field, and Join is selected. Nothing is joined.
   Future<void> _offerKeptInvitation() async {
-    final String? text;
-    try {
-      final active = await ref.read(activeBackendProvider.future);
-      text = await ref.read(pendingInvitationsProvider).offeredOn(active);
-    } on Object catch (e, st) {
-      // Storage unavailable: the field stays empty.
-      TraceLogger.instance.warn('workspace', 'kept invitation unreadable',
-          error: e, stackTrace: st);
-      return;
-    }
+    final text = await keptInvitationText(ref);
     if (!mounted || text == null || _inviteCode.text.isNotEmpty) return;
     setState(() {
       _joinMode = true;
-      _inviteCode.text = text!;
+      _inviteCode.text = text;
     });
   }
 
@@ -211,13 +187,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 
   @override
   void dispose() {
-    _nameFocus.dispose();
-    _currencyFocus.dispose();
-    _timezoneFocus.dispose();
-    _name.dispose();
-    _currency.dispose();
-    _timezone.dispose();
-    _inviteCode.dispose();
+    for (final owned in <ChangeNotifier>[_nameFocus, _currencyFocus, _timezoneFocus, _name, _currency, _timezone, _inviteCode]) {
+      owned.dispose();
+    }
     super.dispose();
   }
 
@@ -293,11 +265,11 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     }
     _completed.add(_step);
     _skipped.remove(_step);
-    _goTo((_step + (widget.hostLabel != null && _step == 1 ? 2 : 1)).clamp(0, _confirmStep));
+    _goTo(onboardingStepAfter(_step, hosted: widget.hostLabel != null));
   }
 
   void _goTo(int step) {
-    if (_busy || step == _step || (step == 2 && widget.hostLabel != null)) return;
+    if (_busy || step == _step || !onboardingStepOpens(step, hosted: widget.hostLabel != null)) return;
     _skipped.remove(step);
     FocusManager.instance.primaryFocus?.unfocus();
     setState(() => _step = step);
@@ -308,13 +280,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     });
   }
 
-  WizardStepState _stateOf(int step) {
-    if (_skipped.contains(step)) return WizardStepState.skipped;
-    if (_completed.contains(step) && (step != 0 || _nameValid) &&
-        (step != 1 || _whereValid)) { return WizardStepState.completed; }
-    return step > _step && (!_nameValid || !_whereValid)
-        ? WizardStepState.unavailable : WizardStepState.available;
-  }
+  WizardStepState _stateOf(int step) => onboardingStepState(step, current: _step,
+      passed: (completed: _completed, skipped: _skipped), nameValid: _nameValid, whereValid: _whereValid);
 
   Future<void> _create() async {
     final intent = _intent, start = ref.read(workspaceStartProvider);
@@ -335,7 +302,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
             environment: intent.shape.environment,
             withTwin: intent.shape.withTwin,
             templateId: intent.templateId,
-            outline: _outlineFor == _templateId ? _outlineValue : null,
+            outline: _outlines.valueFor(_templateId),
           );
       return result.outcome == StartOutcome.created ? result.workspaceId : null;
     });
@@ -357,23 +324,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       tooltip: l10n.authSignOut,
       onPressed: _busy ? null : () async => signOutAndForget(ref),
     );
-    final modeSwitch = SegmentedButton<bool>(
-      direction: MediaQuery.textScalerOf(context).scale(1) > 1.3
-          ? Axis.vertical : Axis.horizontal,
-      segments: [
-        ButtonSegment(
-          value: false,
-          label: Text(l10n.onboardingCreateTab),
-        ),
-        ButtonSegment(
-          value: true,
-          label: Text(l10n.onboardingJoinTab),
-        ),
-      ],
-      selected: {_joinMode},
-      onSelectionChanged: _busy ? null : (selection) =>
-          setState(() => _joinMode = selection.first),
-    );
+    final modeSwitch = OnboardingModeSwitch(join: _joinMode,
+        onChanged: _busy ? null : (join) => setState(() => _joinMode = join));
     if (_joinMode) {
       return Scaffold(
         appBar: AppBar(leading: PageBackButton.fallback(context),
@@ -411,9 +363,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       onStepTap: _busy
           ? null
           : (i) {
-              if (i <= _step || (_nameValid && _whereValid)) {
-                _goTo(i);
-              }
+              if (onboardingStepReachable(i, current: _step, valid: _nameValid && _whereValid)) _goTo(i);
             },
       onBack: _step == 0 || _busy ? null : back,
       onNext: _busy ? null : _next,
@@ -425,7 +375,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         key: _createFormKey,
         child: switch (_step) {
           _nameStep => _nameStepBody(l10n, modeSwitch),
-          _whereStep => _whereStepBody(l10n),
+          _whereStep => _whereStepBody(),
           _confirmStep => _confirmStepBody(l10n),
           _ => _startFromStepBody(),
         },
@@ -447,91 +397,41 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         ),
       );
 
-  Widget _nameStepBody(AppLocalizations l10n, Widget modeSwitch) => Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          if (widget.hostLabel case final host?) OnboardingHostLine(host) else modeSwitch,
-          const SizedBox(height: AppSpacing.xl),
-          TextFormField(
-            key: const ValueKey('onboarding-name'),
-            controller: _name,
-            focusNode: _nameFocus,
-            decoration: InputDecoration(
-              labelText: l10n.workspaceNameLabel,
-            ),
-            onChanged: (_) => setState(() {}),
-            validator: (v) => (v == null || v.trim().isEmpty)
-                ? (l10n.taxRefRequired)
-                : null,
-          ),
-          const SizedBox(height: AppSpacing.md),
-          TextButton.icon(
-            key: const ValueKey('onboarding-use-suggested'),
-            onPressed: _busy || !_nameValid
-                ? null
-                : () {
-                    _completed.add(_nameStep);
-                    _skipped.addAll([1, 2]);
-                    _goTo(_confirmStep);
-                  },
-            icon: const Icon(Icons.fast_forward_outlined),
-            label: Text(
-                l10n.onboardingUseSuggested),
-          ),
-        ],
+  Widget _nameStepBody(AppLocalizations l10n, Widget modeSwitch) => OnboardingNameStep(
+        header: switch (widget.hostLabel) { final host? => OnboardingHostLine(host), _ => modeSwitch },
+        name: (controller: _name, focus: _nameFocus),
+        onEdited: () => setState(() {}),
+        onUseSuggested: _busy || !_nameValid ? null : _useSuggested,
       );
 
-  Widget _whereStepBody(AppLocalizations l10n) => Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          DropdownButtonFormField<String>(
-            key: const ValueKey('onboarding-workspace-country-label'),
-            isExpanded: true,
-            initialValue: _countryCode,
-            decoration: InputDecoration(
-              labelText: l10n.workspaceCountryLabel,
-            ),
-            items: [
-              for (final country in CountryCatalog.countries)
-                DropdownMenuItem(
-                  value: country.code,
-                  child: Text(localizedCountryName(l10n, country.code)),
-                ),
-            ],
-            onChanged: (code) {
-              if (code == null) return;
-              final country = CountryCatalog.byCode(code);
-              setState(() {
-                _countryCode = code;
-                // #1636 — only a value still at its derived default follows
-                // the country; an owner's own choice stays.
-                if (_currency.text.trim() == _derivedCurrency) {
-                  _currency.text = country.currencyCode;
-                }
-                if (_timezone.text.trim() == _derivedTimezone) {
-                  _timezone.text = country.defaultTimezone;
-                }
-                _derivedCurrency = country.currencyCode;
-                _derivedTimezone = country.defaultTimezone;
-              });
-            },
-          ),
-          const SizedBox(height: AppSpacing.md),
-          PlaceFields(
-            currency: _currency,
-            currencyFocus: _currencyFocus,
-            timezone: _timezone,
-            timezoneFocus: _timezoneFocus,
-          ),
-          const SizedBox(height: AppSpacing.md),
-          CreationShapeSelector(
-            key: const ValueKey('onboarding-creation-shape-selector'),
-            value: _shape,
-            enabled: !_busy,
-            onChanged: (shape) => setState(() => _shape = shape),
-          ),
-        ],
+  /// "Use the suggested settings": the name is enough, the place and the template keep their defaults.
+  void _useSuggested() {
+    _completed.add(_nameStep);
+    _skipped.addAll([_whereStep, onboardingStartStep]);
+    _goTo(_confirmStep);
+  }
+
+  Widget _whereStepBody() => OnboardingWhereStep(
+        countryCode: _countryCode,
+        onCountry: _setCountry,
+        place: (currency: _currency, currencyFocus: _currencyFocus, timezone: _timezone, timezoneFocus: _timezoneFocus),
+        shape: _shape,
+        onShape: _busy ? null : (shape) => setState(() => _shape = shape),
       );
+
+  void _setCountry(String code) {
+    final country = CountryCatalog.byCode(code);
+    final next = (currency: country.currencyCode, timezone: country.defaultTimezone);
+    setState(() {
+      _countryCode = code;
+      final place = placeAfterCountry((currency: _currency.text, timezone: _timezone.text),
+          derived: (currency: _derivedCurrency, timezone: _derivedTimezone), next: next);
+      if (place.currency != _currency.text) _currency.text = place.currency;
+      if (place.timezone != _timezone.text) _timezone.text = place.timezone;
+      _derivedCurrency = next.currency;
+      _derivedTimezone = next.timezone;
+    });
+  }
 
   Widget _startFromStepBody() => Consumer(builder: (context, ref, _) {
         _resolveDefaultTemplate(ref);
@@ -561,77 +461,31 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         final templates = ref.watch(workspaceTemplatesProvider).value ?? const [];
         final template =
             templates.where((t) => t.id == _templateId).firstOrNull;
-        return Column(
-          key: const ValueKey('onboarding-confirm'),
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            if (_uncertain && _sent != null)
-              CreationPendingBanner(
-                  changed: _intentChanged || !_intent.sameMaterial(_sent!),
-                  onRetryAsSent: _retryAsSent),
-            Text(l10n.onboardingConfirmIntro,
-                style: Theme.of(context).textTheme.titleMedium),
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              leading: const Icon(Icons.business_outlined),
-              title: Text(_name.text.trim()),
-            ),
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              leading: const Icon(Icons.public),
-              title: Text(localizedCountryName(l10n, _countryCode)),
-              subtitle: Text(
-                  '${_currency.text.trim().toUpperCase()} · ${_timezone.text.trim()}'),
-            ),
-            if (template != null)
-              TemplateRegionNotice(
-                suggestion: template.regional,
-                countryCode: _countryCode,
-                currencyCode: _currency.text,
-                timezone: _timezone.text,
-                enabled: !_busy,
-                onUse: () => setState(() => _useRegion(template.regional)),
-              ),
-            if (template != null) TemplateLocalNeedsView(templateId: template.id),
-            CreationSummary(shape: _shape),
-            // #1660 — no list arrived and nobody chose: say so.
-            if (!_templateResolved) const TemplatesFailedNotice(),
-            ListTile(
-              key: const ValueKey('onboarding-confirm-template'),
-              contentPadding: EdgeInsets.zero,
-              leading: const Icon(Icons.grid_view_outlined),
-              title: Text(template?.name ??
-                  (l10n.onboardingStartEmpty)),
-              subtitle: template == null
-                  ? null
-                  : Text([
-                      l10n.libraryCounts(template.counts.levels,
-                              template.counts.desks, template.counts.seats),
-                      if (template.carriesConfiguration)
-                        l10n.libraryCarriesSettings,
-                    ].join(' · ')),
-            ),
-            if (template != null)
-              FutureBuilder<TemplateOutline>(
-                future: _outlineOf(template.id),
-                builder: (context, snap) => TemplateOutlineView(outline: snap.data),
-              ),
-            if (_failedWithTemplate || _templateRefused)
-              OutlinedButton(
-                key: const ValueKey('onboarding-create-without-template'),
-                onPressed: _busy
-                    ? null
-                    : () {
-                        setState(() {
-                          _templateId = null;
-                          _templateResolved = true;
-                          _failedWithTemplate = false;
-                        });
-                        unawaited(_create());
-                      },
-                child: Text(l10n.onboardingCreateWithoutTemplate),
-              ),
-          ],
+        final sent = _sent;
+        return OnboardingConfirmStep(
+          intent: _intent,
+          template: template,
+          view: (
+            busy: _busy,
+            pendingChanged: _uncertain && sent != null ? _intentChanged || !_intent.sameMaterial(sent) : null,
+            templatesResolved: _templateResolved,
+            offerWithoutTemplate: _failedWithTemplate || _templateRefused,
+          ),
+          actions: (
+            retryAsSent: _retryAsSent,
+            useRegion: (regional) => setState(() => _useRegion(regional)),
+            createWithoutTemplate: _createWithoutTemplate,
+            outlineOf: _outlineOf,
+          ),
         );
       });
+
+  void _createWithoutTemplate() {
+    setState(() {
+      _templateId = null;
+      _templateResolved = true;
+      _failedWithTemplate = false;
+    });
+    unawaited(_create());
+  }
 }
