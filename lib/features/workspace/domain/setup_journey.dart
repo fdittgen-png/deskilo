@@ -65,7 +65,7 @@ enum SetupLevelSource {
 }
 
 /// #3703 -- the questions-and-levels catalogue this app asks; a journey records the one it was saved against.
-const setupCatalogueVersion = 1;
+const setupCatalogueVersion = setupAdditionsCatalogueVersion; // #3704: 2, the catalogue with additions
 
 /// #3703 (ADR 0054) -- where each answer and level of a journey came from, and what is still undecided. Nothing stored
 /// (a journey from before 1137) means every answer and level is [SetupAnswerSource.earlier]: kept, offered for

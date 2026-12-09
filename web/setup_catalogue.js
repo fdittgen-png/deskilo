@@ -2332,6 +2332,103 @@ window.SETUP_LEVELS={
   "public_page",
   "organised"
  ],
+ "catalogueVersion": 2,
+ "additions": [
+  {
+   "id": "door_tablet",
+   "process": "bookings",
+   "needs": "simple",
+   "features": [
+    "kioskMode",
+    "nfcBadges",
+    "qrBadges",
+    "kioskMemberPhotos",
+    "badgeSignIn",
+    "kioskEnrolment"
+   ]
+  },
+  {
+   "id": "payment_reminders",
+   "process": "money",
+   "needs": "invoices",
+   "features": [
+    "dunning",
+    "paymentReminders",
+    "reminderEmail"
+   ]
+  },
+  {
+   "id": "carnets",
+   "process": "money",
+   "needs": "invoices",
+   "features": [
+    "carnets"
+   ]
+  },
+  {
+   "id": "guest_passes",
+   "process": "money",
+   "needs": "invoices",
+   "features": [
+    "guestPasses"
+   ]
+  },
+  {
+   "id": "report_design",
+   "process": "money",
+   "needs": "invoices",
+   "features": [
+    "reportDesignExchange",
+    "reportLayouts",
+    "reportTexts",
+    "reportDesigner"
+   ]
+  },
+  {
+   "id": "stock",
+   "process": "purchases",
+   "needs": "expenses",
+   "features": [
+    "stockManagement",
+    "stockLots",
+    "stockReceiving",
+    "stockTakeOut",
+    "stockReorder",
+    "stockReturns",
+    "stockCounts",
+    "stockCycleCounts",
+    "stockItemGroups",
+    "stockTags",
+    "stockScanning",
+    "stockTagReads",
+    "stockExpiryReport",
+    "stockHandlingUnits",
+    "stockLabels",
+    "stockCountReasons",
+    "goodsDelivery"
+   ]
+  }
+ ],
+ "legacyAdditions": {
+  "bookings": {
+   "measured": [
+    "door_tablet"
+   ]
+  },
+  "money": {
+   "invoices": [
+    "payment_reminders",
+    "carnets",
+    "guest_passes",
+    "report_design"
+   ]
+  },
+  "purchases": {
+   "full": [
+    "stock"
+   ]
+  }
+ },
  "evidence": {
   "members_owe_money": {
    "process": "money",
@@ -2423,15 +2520,9 @@ window.SETUP_LEVELS={
     {
      "id": "measured",
      "features": [
-      "kioskMode",
-      "nfcBadges",
       "autoCheckInOut",
       "nfcSeatTags",
-      "qrBadges",
-      "kioskMemberPhotos",
-      "badgeSignIn",
-      "capacityKpi",
-      "kioskEnrolment"
+      "capacityKpi"
      ],
      "needs": {}
     }
@@ -2513,27 +2604,18 @@ window.SETUP_LEVELS={
       "adminInvoicing",
       "invoicePdfTemplate",
       "invoiceAddressWindow",
-      "dunning",
-      "paymentReminders",
       "usageRecords",
-      "reportDesignExchange",
-      "reportLayouts",
       "numberSequences",
       "workspaceStatus",
       "memberPaymentTerms",
-      "reportTexts",
       "usageReport",
       "letterStandard",
       "subscriptionInvoices",
       "usageInvoices",
       "invoiceSettlement",
       "invoiceJourney",
-      "reportDesigner",
       "invoicingWizard",
       "settlementFold",
-      "carnets",
-      "guestPasses",
-      "reminderEmail",
       "invoiceEmail",
       "standaloneInvoicing",
       "billingCustomers",
@@ -2645,34 +2727,17 @@ window.SETUP_LEVELS={
       "purchaseAnalytics",
       "foreignCurrencyPurchases",
       "purchaseOrders",
-      "stockManagement",
-      "stockLots",
-      "stockReceiving",
-      "stockTakeOut",
-      "stockReorder",
-      "stockReturns",
-      "stockCounts",
-      "stockCycleCounts",
-      "stockItemGroups",
-      "stockTags",
-      "stockScanning",
       "counterReceipts",
       "counterTillSessions",
-      "stockTagReads",
-      "stockExpiryReport",
-      "stockHandlingUnits",
       "counterOfflineCash",
       "unitsOfMeasure",
       "counterTillLayout",
       "counterReceiptPrinter",
       "counterEmbeddedTerminal",
       "counterCashReasons",
-      "stockLabels",
       "counterStockOnKeys",
       "tillCategories",
-      "stockCountReasons",
       "counterTagSales",
-      "goodsDelivery",
       "counterTseDe",
       "counterIscaFr"
      ],

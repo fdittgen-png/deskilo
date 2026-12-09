@@ -6,6 +6,8 @@
 // level that bundled them (`measured`, money `invoices`, purchases `full`). Catalogue version 2 is the one with
 // additions; a journey, a file or a template of version 1 (or none) reads its levels with their earlier meaning
 // (setupLegacyAdditions), and its explicit feature choices still win.
+import 'levels/setup_level_table.dart';
+import 'setup_level.dart';
 import 'setup_process.dart';
 import 'workspace_feature.dart';
 
@@ -102,4 +104,22 @@ const Map<SetupProcess, Map<String, Set<String>>> setupLegacyAdditions = {
   SetupProcess.purchases: {
     'full': {'stock'},
   },
+};
+
+/// #3704 -- the additions [vector]'s levels carried in their earlier meaning: a process at or above a level of
+/// [setupLegacyAdditions] carried its additions. A preset keeps them, so its effective features stay as they were.
+Set<String> setupLegacyAdditionsOf(SetupLevelVector vector) {
+  int rank(SetupProcess p, String? level) => setupLevels[p]!.indexWhere((l) => l.id == level);
+  return {
+    for (final MapEntry(key: process, value: byLevel) in setupLegacyAdditions.entries)
+      for (final MapEntry(key: level, value: additions) in byLevel.entries)
+        if (vector[process] != null && rank(process, vector[process]) >= rank(process, level)) ...additions,
+  };
+}
+
+/// #3704 -- the features [level] of [process] switched on in its earlier meaning: its own and those of the additions it
+/// carried. The server's catalogue keeps this meaning for the readers that do not know additions yet.
+Set<WorkspaceFeature> setupLegacyLevelFeatures(SetupProcess process, SetupLevel level) => {
+  ...level.features,
+  for (final id in setupLegacyAdditions[process]?[level.id] ?? const <String>{}) ...?setupAdditionOf(id)?.features,
 };

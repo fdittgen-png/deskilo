@@ -22,9 +22,11 @@ Map<String, Object?> _setupLevelCatalogue() => {
           for (final level in setupLevels[process]!)
             {
               'level': level.id,
+              // #3704 -- the earlier meaning (the level and the additions it carried): the server's readers and the
+              // assistant switch on exactly what they did; the additions are listed beside, for the app
               'features': [
                 for (final f in WorkspaceFeature.values)
-                  if (level.features.contains(f)) f.dbKey,
+                  if (setupLegacyLevelFeatures(process, level).contains(f)) f.dbKey,
               ],
               'needs': [
                 for (final MapEntry(key: needed, value: minimum)
@@ -32,6 +34,19 @@ Map<String, Object?> _setupLevelCatalogue() => {
                   {'process': needed.name, 'level': minimum},
               ],
             },
+        ],
+      },
+  ],
+  'catalogue_version': setupAdditionsCatalogueVersion,
+  'additions': [
+    for (final a in setupAdditions)
+      {
+        'addition': a.id,
+        'process': a.process.name,
+        'needs': a.needs,
+        'features': [
+          for (final f in WorkspaceFeature.values)
+            if (a.features.contains(f)) f.dbKey,
         ],
       },
   ],
@@ -43,6 +58,11 @@ Map<String, Object?> _setupLevelCatalogue() => {
           for (final process in SetupProcess.values)
             if (setupPresets[preset]![process] case final level?)
               {'process': process.name, 'level': level},
+        ],
+        // #3704 -- the additions that keep the preset's effective features as they were
+        'additions': [
+          for (final a in setupAdditions)
+            if (setupLegacyAdditionsOf(setupPresets[preset]!).contains(a.id)) a.id,
         ],
       },
   ],

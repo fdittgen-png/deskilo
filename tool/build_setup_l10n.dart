@@ -359,6 +359,24 @@ String buildSetupCatalogue() {
 /// screen reads, so the page cannot recommend anything the app would not.
 Map<String, Object?> setupLevelsData() => {
   'questions': setupQuestions,
+  // #3704 -- the additions beside the levels, and the catalogue they belong to
+  'catalogueVersion': setupAdditionsCatalogueVersion,
+  'additions': [
+    for (final a in setupAdditions)
+      {
+        'id': a.id,
+        'process': a.process.name,
+        'needs': a.needs,
+        'features': [
+          for (final f in WorkspaceFeature.values)
+            if (a.features.contains(f)) f.name,
+        ],
+      },
+  ],
+  'legacyAdditions': {
+    for (final MapEntry(key: p, value: byLevel) in setupLegacyAdditions.entries)
+      p.name: {for (final MapEntry(key: level, value: ids) in byLevel.entries) level: [...ids]},
+  },
   'evidence': {
     for (final MapEntry(key: q, value: e) in setupQuestionEvidence.entries)
       q: {'process': e.process.name, 'level': e.level},
