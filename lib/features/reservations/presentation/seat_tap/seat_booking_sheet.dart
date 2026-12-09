@@ -111,16 +111,7 @@ Future<void> openSeatBookingSheet(
       seatId: seat.id,
       seatName: seat.name,
       timezone: workspace.timezone,
-      resourceContext: [
-        workspace.name,
-        ?ref
-            .read(levelsProvider)
-            .value
-            ?.where((l) => l.id == seatPlan?.levelId)
-            .firstOrNull
-            ?.name,
-        ?seatPlan?.desks.where((d) => d.id == seat.deskId).firstOrNull?.name,
-      ],
+      resourceContext: _resourceContext(scope, workspace.name, seatPlan, seat),
       start: booked.start,
       initialEnd: opening.end,
       cap: next?.startsAt,
@@ -132,18 +123,7 @@ Future<void> openSeatBookingSheet(
       // #2016 — the check-in-right-away switch follows the window the member
       // edits, not the one the hub browsed.
       now: ref.read(clockProvider).now(),
-      overlaps: seatPlan == null
-          ? null
-          : (start, end) =>
-                seatStateInRange(
-                  plan: seatPlan,
-                  seat: seat,
-                  reservations: at.reservations,
-                  myMemberId: myMemberId,
-                  from: start,
-                  to: end,
-                ) !=
-                SeatState.free,
+      overlaps: _overlapsOf(seatPlan, at, myMemberId),
       fixedEnd: effective.isDayBased,
       members: scope.bookingCandidates,
       myMemberId: myMemberId,
@@ -195,6 +175,42 @@ Future<void> openSeatBookingSheet(
     bound: bound,
   ));
 }
+
+/// Where the seat is: the workspace, its level and its desk, those known.
+List<String> _resourceContext(
+  SeatActionScope scope,
+  String workspaceName,
+  FloorPlan? seatPlan,
+  Seat seat,
+) => [
+  workspaceName,
+  ?scope.ref
+      .read(levelsProvider)
+      .value
+      ?.where((l) => l.id == seatPlan?.levelId)
+      .firstOrNull
+      ?.name,
+  ?seatPlan?.desks.where((d) => d.id == seat.deskId).firstOrNull?.name,
+];
+
+/// Whether a window the member picks overlaps another booking on the seat;
+/// null without the seat's plan (the server re-checks every booking).
+bool Function(DateTime start, DateTime end)? _overlapsOf(
+  FloorPlan? seatPlan,
+  SeatTapAt at,
+  String? myMemberId,
+) => seatPlan == null
+    ? null
+    : (start, end) =>
+          seatStateInRange(
+            plan: seatPlan,
+            seat: at.seat,
+            reservations: at.reservations,
+            myMemberId: myMemberId,
+            from: start,
+            to: end,
+          ) !=
+          SeatState.free;
 
 /// The plan containing [seatId] — the Day/Week hub surfaces span all levels,
 /// so a tapped seat's plan is resolved from the loaded plans (#452).
