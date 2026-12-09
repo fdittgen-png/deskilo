@@ -68,7 +68,7 @@ enum SetupLevelSource {
 const setupCatalogueVersion = 1;
 
 /// #3703 (ADR 0054) -- where each answer and level of a journey came from, and what is still undecided. Nothing stored
-/// (a journey from before 1138) means every answer and level is [SetupAnswerSource.earlier]: kept, offered for
+/// (a journey from before 1137) means every answer and level is [SetupAnswerSource.earlier]: kept, offered for
 /// confirmation, never taken as said.
 class SetupProvenance {
   const SetupProvenance({
@@ -167,7 +167,7 @@ class SetupJourney {
     this.provenance = const SetupProvenance(),
   });
 
-  /// #3703 -- where each answer and level came from; empty (all earlier) for a journey saved before 1138.
+  /// #3703 -- where each answer and level came from; empty (all earlier) for a journey saved before 1137.
   final SetupProvenance provenance;
 
   final SetupAnswers answers;

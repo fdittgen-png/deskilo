@@ -1194,6 +1194,8 @@ const Set<String> uiKeys = {
   'demo-item-shirt',
   'demo-item-syrup',
   'demo-join-request',
+  'demo-journey-earlier',
+  'demo-journey-head',
   'demo-kiosk-front-desk',
   'demo-lease-premises',
   'demo-leave',
