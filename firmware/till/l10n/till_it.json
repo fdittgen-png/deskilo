@@ -102,5 +102,6 @@
   "kiosk_tap": "Tocchi un posto, poi lo scansioni con l'app Deskilo per fare il check-in o prenotare",
   "kiosk_more": "Altri posti su questo piano: vedi l'app Deskilo",
   "st_kiosk_none": "Nessun piano scelto per questo chiosco",
-  "st_kiosk_other": "Questa scheda non è un chiosco in Deskilo: scelga Chiosco in Dispositivi"
+  "st_kiosk_other": "Questa scheda non è un chiosco in Deskilo: scelga Chiosco in Dispositivi",
+  "st_tag_gone": "Non più in vendita"
 }
