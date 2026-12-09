@@ -8,7 +8,8 @@
 --   * `me_calendar_v1(p_from, p_to, p_after_at, p_after_key, p_limit)` answers for the caller only, from the caller's own
 --     rows, ordered by when, then kind, then id, one page at a time:
 --       - in each business where the caller is an active member: their bookings, the classes they attend and the
---         classes they teach, the requests they made while they wait, and the decisions taken on them;
+--         classes they teach, the requests they made while they wait, and the decisions taken on them (each under the
+--         events' reading rule, event_readable_by: a type whose restrictive right the person lacks stays out);
 --       - from a business where the caller is not a member, through a billing access grant the caller accepted and that
 --         stands: the invoices they received, on their issue day and on their due day, and the reminders sent for them.
 --   * Each item names its business and says whether the caller is a member there (a member opens the business's page;
@@ -68,10 +69,12 @@ begin
     select 'request', e.id, e.workspace_id, true, e.created_at, null, e.type || '.' || e.action, e.status, null, null, null
       from public.events e join mine on mine.id = e.actor_member_id
      where e.status = 'pending' and e.created_at >= p_from and e.created_at < p_to
+       and public.event_readable_by(mine.id, e.workspace_id, e.type, e.actor_member_id, e.subject_member_id)
     union all
     select 'decision', e.id, e.workspace_id, true, e.decided_at, null, e.type || '.' || e.action, e.status, null, null, null
       from public.events e join mine on mine.id = e.actor_member_id
      where e.status <> 'pending' and e.decided_at >= p_from and e.decided_at < p_to
+       and public.event_readable_by(mine.id, e.workspace_id, e.type, e.actor_member_id, e.subject_member_id)
     union all
     select 'invoice', i.id, i.workspace_id, false, i.issued_at, null, i.title, 'issued', i.total_cents, i.currency, i.number
       from public.invoices i join received g on g.workspace_id = i.workspace_id and g.financial_subject_id = i.member_id
