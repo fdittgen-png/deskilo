@@ -15,7 +15,7 @@ A repository read from `presentation/` is **not** a defect by itself. What #1234
 | Booking | `calendar` | 1 |
 | Booking | `editor` | 3 |
 | Finance | `money` | 7 |
-| Workspace configuration | `workspace` | 26 |
+| Workspace configuration | `workspace` | 25 |
 | Workspace configuration | `members` | 3 |
 | Workspace configuration | `profile` | 7 |
 | — | `auth` | 4 |
@@ -133,9 +133,7 @@ The budget line of `test/lint/file_length_test.dart`. A file here is not necessa
 - `lib/core/mcp/mcp_operations.dart`
 - `lib/features/calendar/presentation/screens/calendar_hub_screen.dart`
 - `lib/features/directory/presentation/messenger/context_thread_screen.dart`
-- `lib/features/plan/data/supabase_floor_plan_repository.dart`
 - `lib/features/reservations/presentation/widgets/booking_sheet.dart`
-- `lib/features/workspace/presentation/member_admin_actions.dart`
 - `lib/features/workspace/presentation/screens/onboarding_screen.dart`
 - `lib/features/workspace/presentation/widgets/conversation_thread.dart`
 - `lib/features/workspace/providers/workspace_providers.dart`

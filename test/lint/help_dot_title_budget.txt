@@ -7,7 +7,8 @@
 1 lib/features/money/presentation/widgets/dunning_rules_dialog.dart
 1 lib/features/profile/presentation/screens/personal_info_screen.dart
 5 lib/features/profile/presentation/screens/privacy_screen.dart
-3 lib/features/workspace/presentation/member_admin_actions.dart
+1 lib/features/workspace/presentation/member_admin/member_limit_actions.dart
+1 lib/features/workspace/presentation/member_admin/member_radio_dialog.dart
 1 lib/features/workspace/presentation/member_vat_treatment.dart
 3 lib/features/workspace/presentation/screens/availability_policies.dart
 6 lib/features/workspace/presentation/screens/workspace_settings_screen.dart

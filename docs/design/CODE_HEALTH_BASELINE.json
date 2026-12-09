@@ -43,8 +43,6 @@
 
       "lib/features/money/presentation/till_session.dart": 546,
 
-      "lib/features/plan/data/supabase_floor_plan_repository.dart": 714,
-
       "lib/features/reservations/presentation/widgets/booking_sheet.dart": 644,
 
       "lib/features/stock/presentation/item_group_sheet.dart": 539,
@@ -63,8 +61,6 @@
       "lib/features/workspace/domain/template_capabilities.dart": 588,
 
       "lib/features/workspace/domain/workspace_feature.dart": 580,
-
-      "lib/features/workspace/presentation/member_admin_actions.dart": 697,
 
       "lib/features/workspace/presentation/screens/members_screen.dart": 540,
 
@@ -206,7 +202,7 @@
 
       "reservations": 5,
 
-      "workspace": 26
+      "workspace": 25
     },
     "pairBudget": {
       "calendar -> events": 4,
@@ -221,7 +217,7 @@
 
       "calendar -> workspace": 16,
 
-      "editor -> plan": 42,
+      "editor -> plan": 43,
 
       "editor -> workspace": 8,
 
@@ -263,7 +259,7 @@
 
       "money -> profile": 9,
 
-      "money -> workspace": 135,
+      "money -> workspace": 144,
 
       "plan -> money": 3,
 
@@ -283,15 +279,15 @@
 
       "reservations -> calendar": 1,
 
-      "reservations -> events": 5,
+      "reservations -> events": 6,
 
-      "reservations -> plan": 79,
+      "reservations -> plan": 87,
 
       "reservations -> profile": 1,
 
-      "reservations -> task_recorder": 6,
+      "reservations -> task_recorder": 9,
 
-      "reservations -> workspace": 73,
+      "reservations -> workspace": 78,
 
       "task_recorder -> workspace": 6,
 
@@ -438,7 +434,7 @@
 
       "lib/features/workspace/presentation/excel_export.dart": 1,
 
-      "lib/features/workspace/presentation/member_admin_actions.dart": 13,
+      "lib/features/workspace/presentation/member_admin/member_command.dart": 1,
 
       "lib/features/workspace/presentation/member_vat_treatment.dart": 1,
 

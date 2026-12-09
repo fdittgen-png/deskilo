@@ -1,0 +1,77 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #825, #4746 — what an admin asks of ONE member, said as the change they
+// mean: pause or resume, kiosk on or off, the whole-level grant flipped, admin
+// asked for or taken away, the home site set (the default site stored as none).
+// The member admin actions call these; none reaches the repository itself.
+import '../domain/badge_repository.dart';
+import '../domain/member.dart';
+import '../domain/overage_policy.dart';
+import '../domain/workspace_repository.dart';
+
+class MemberAdminCommands {
+  const MemberAdminCommands(this._members);
+
+  final WorkspaceRepository _members;
+
+  Future<void> setOveragePolicy(Member member, OveragePolicy policy) =>
+      _members.updateMemberOveragePolicy(member.id, policy);
+
+  /// A paused member resumes; any other is paused.
+  Future<void> togglePaused(Member member) => _members.updateMemberStatus(
+    member.id,
+    member.status == MemberStatus.paused
+        ? MemberStatus.active
+        : MemberStatus.paused,
+  );
+
+  Future<void> toggleKiosk(Member member) =>
+      _members.setMemberKiosk(member.id, isKiosk: !member.isKiosk);
+
+  /// The kiosk account reverting itself (0056).
+  Future<void> revertMyKiosk(Member member) =>
+      _members.unsetMyKiosk(member.workspaceId);
+
+  Future<void> toggleLevelPermission(Member member) => _members
+      .setMemberLevelPermission(member.id, allowed: !member.canReserveLevel);
+
+  Future<void> setCoOwner(Member member, CoOwnerStatus status) =>
+      _members.setCoOwner(member.id, status);
+
+  Future<void> activateCoOwner(Member member) =>
+      _members.activateCoOwner(member.id);
+
+  /// An admin is asked to step down, anyone else to become one (0035).
+  Future<void> requestAdminToggle(String workspaceId, Member member) =>
+      _members.requestRoleChange(
+        workspaceId,
+        memberId: member.id,
+        makeAdmin: !member.isAdmin,
+      );
+
+  Future<void> setReservationLimit(Member member, int? limit) =>
+      _members.setMemberReservationLimit(member.id, limit);
+
+  Future<void> setSimultaneousLimit(Member member, int? limit) =>
+      _members.setMemberSimultaneousLimit(member.id, limit);
+
+  /// Admits or turns away a pending member, on the account that decided.
+  Future<void> decideJoin(
+    Member member, {
+    required bool approve,
+    required String comment,
+    required String account,
+  }) => _members.decideMemberJoin(
+    member.id,
+    approve: approve,
+    comment: comment,
+    expectedAccount: account,
+  );
+
+  /// [siteId] empty is the workspace's default site, stored as none.
+  Future<void> setHomeSite(Member member, String siteId) =>
+      _members.setMemberHomeSite(member.id, siteId.isEmpty ? null : siteId);
+
+  /// The badge operations of one member's badge manager (0043, 0046, 0055).
+  BadgeRepository get badges => _members;
+}
