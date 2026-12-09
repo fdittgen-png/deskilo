@@ -66,6 +66,7 @@ mixin SupabaseWorkspaceRows {
     deskOpacity: (row['desk_opacity'] as num?)?.toInt() ?? 100,
     invitationTemplate: row['invitation_template'] as String? ?? '',
     vatRegime: row['vat_regime'] as String? ?? 'not_subject',
+    vatRegimeConfirmedAt: JsonReader.of(row, context: 'workspace').dateTimeOrNull('vat_regime_confirmed_at'),
     vatId: row['vat_id'] as String? ?? '',
     legalId: row['legal_id'] as String? ?? '',
     taxExemptionReason: row['tax_exemption_reason'] as String? ?? '',

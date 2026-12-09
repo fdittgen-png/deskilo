@@ -37,7 +37,8 @@ void main() {
     bool scanned(String path) =>
         path.endsWith('.dart') &&
         !path.endsWith('.g.dart') &&
-        !path.endsWith('mcp_operations.dart') &&
+        // the generated catalogue and its groups (#4746) are where the ids are written
+        !RegExp(r'mcp_operations(_[a-z_]+)?\.dart$').hasMatch(path) &&
         (path.startsWith('lib/features/mcp/') ||
             path.startsWith('lib/core/mcp/') ||
             RegExp(r'^lib/core/instance/mcp_\w+\.dart$').hasMatch(path));

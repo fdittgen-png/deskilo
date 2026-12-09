@@ -71,7 +71,7 @@ const List<({String command, String owns})> _order = [
   ),
   (
     command: 'dart run tool/build_mcp_contract.dart',
-    owns: 'contracts/mcp/generated/*, lib/core/mcp/mcp_operations.dart, _shared/mcp_contract.ts',
+    owns: 'contracts/mcp/generated/*, lib/core/mcp/mcp_operations*.dart, _shared/mcp_contract.ts',
   ),
   (
     command: 'dart run tool/build_public_network_contract.dart',
