@@ -156,7 +156,6 @@ demoFeatureImports money // #4623 the Demo's sales orders are read per space thr
 demoFeatureImports money // #4720 the Demo's rentals (data/space_rental_repository.dart) count a rental's units as the server does through their new domain (money/domain/price_units.dart), once (owner, 1 Dec 2026: such a +1 is allowed)
 fileLength lib/features/workspace/domain/workspace_feature.dart // #4718 the enum names every feature, useCatalogue among them: one line per flag (577 -> 578)
 demoFeatureImports money // #4718 the Demo's catalogue (data/money/demo_use_catalogue.dart) imports its new domain (money/providers/use_catalogue_providers.dart), the port it implements: one import of a new domain, the owner's standing +1 (30 Nov)
-fileLength lib/features/money/presentation/invoicing/reminder_queue_screen.dart // #4722 the import of the one modal gate (core/ui/open_modal.dart) its dialogs open through, one line; the file stood at 500
 fileLength lib/features/money/presentation/till_screen.dart // #4722 the import of the one modal gate (core/ui/open_modal.dart) its dialogs open through, one line; the file stood at 502
 fileLength lib/features/task_recorder/presentation/screens/task_wizard_screen.dart // #4722 the import of the one modal gate (core/ui/open_modal.dart) its dialogs open through, one line; the file stood at 566
 
