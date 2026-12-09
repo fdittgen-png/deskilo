@@ -1768,25 +1768,6 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
           s2?.owner.id == DemoSpace.teamDesk;
     },
   ),
-  // #4735 — the person's own calendar: dates of several houses, and an invoice another business sent them.
-  WorkspaceFeature.meCalendar: _state(
-    _owner,
-    'Ada reads her own calendar: her bookings in several houses, and the invoice KC-2026-0003 that Kessler Conseil '
-        'sent Lindner Beratung, which she reads through her grant, with its amount',
-    (w) async {
-      final items = await readMeCalendar(
-        DemoMeCalendarRepository(w.f, w.f.stores.home.billingAccess),
-        w.now.subtract(const Duration(days: 30)),
-        w.now.add(const Duration(days: 30)),
-      );
-      final houses = {for (final i in items) if (i.member && i.kind == MeCalendarKind.booking) i.businessId};
-      final received = items.where((i) => !i.member && i.number == 'KC-2026-0003').firstOrNull;
-      return houses.length >= 2 &&
-          received != null &&
-          received.business == 'Kessler Conseil' &&
-          received.amountMinor != null;
-    },
-  ),
   // #4621 — the summary of the businesses Ada runs: one card each, in its own currency.
   WorkspaceFeature.businessesSummary: _action(
     _owner,
@@ -2424,6 +2405,27 @@ bool _somethingToInvoice(_World w) {
   );
 }
 
+// #4735, #4758 — the person's own calendar, no feature since #4758 (always there): dates of several houses, and an invoice
+// another business sent them.
+final _meCalendarReads = _state(
+    _owner,
+    'Ada reads her own calendar: her bookings in several houses, and the invoice KC-2026-0003 that Kessler Conseil '
+        'sent Lindner Beratung, which she reads through her grant, with its amount',
+    (w) async {
+      final items = await readMeCalendar(
+        DemoMeCalendarRepository(w.f, w.f.stores.home.billingAccess),
+        w.now.subtract(const Duration(days: 30)),
+        w.now.add(const Duration(days: 30)),
+      );
+      final houses = {for (final i in items) if (i.member && i.kind == MeCalendarKind.booking) i.businessId};
+      final received = items.where((i) => !i.member && i.number == 'KC-2026-0003').firstOrNull;
+      return houses.length >= 2 &&
+          received != null &&
+          received.business == 'Kessler Conseil' &&
+          received.amountMinor != null;
+    },
+  );
+
 void main() {
   setUpAll(() => initializeDateFormatting('fr'));
   final world = _World(DemoFixture.build());
@@ -2591,6 +2593,10 @@ void main() {
       throwsStateError,
     );
     expect(await readsLondon.check(world.within(readsLondon.business)), isTrue);
+  });
+
+  test('#4758: the person reads their own calendar across houses (always there, no switch)', () async {
+    expect(await _meCalendarReads.check(world.within(_meCalendarReads.business)), isTrue);
   });
 
   test('the budget bites: a planted extra switch is counted', () {

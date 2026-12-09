@@ -360,6 +360,8 @@ public.mcp_runtime.personal_native_session
 public.mcp_usage.mcp_delegated_deny
 public.me_calendar_feeds.mcp_delegated_deny
 public.me_calendar_feeds.personal_native_session
+public.me_function_preferences.mcp_delegated_deny
+public.me_function_preferences.personal_native_session
 public.me_meeting_guests.mcp_delegated_deny
 public.me_meeting_guests.personal_native_session
 public.me_meetings.mcp_delegated_deny

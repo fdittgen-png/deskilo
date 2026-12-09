@@ -14,6 +14,8 @@ import '../../../core/trace/refusal_text.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../domain/counter_book.dart' show TenderKind, TenderState;
 import '../domain/counter_till.dart';
+import '../domain/till_attempt.dart';
+import '../domain/till_basket.dart';
 import '../domain/till_keypad.dart';
 import '../domain/till_quantity.dart';
 import 'till_offline_controller.dart';
@@ -21,17 +23,6 @@ import 'till_offline_mode.dart';
 import 'till_state.dart';
 
 export 'till_state.dart';
-
-/// One pricing call as it was sent: the same call again (a retry after a lost answer) reuses its request id, so the
-/// server answers the first one instead of making a second.
-class _Attempt {
-  const _Attempt(this.key, this.requestId, {this.receiptId, this.revision});
-
-  final String key;
-  final String requestId;
-  final String? receiptId;
-  final int? revision;
-}
 
 class TillSession {
   TillSession({required this.port, required this.workspaceId, String Function()? requestIds, this.callTimeout = NetTimeouts.request})
@@ -73,10 +64,10 @@ class TillSession {
   int _queued = 0;
   bool _disposed = false;
 
-  _Attempt? _draftAttempt;
-  _Attempt? _finalAttempt;
-  _Attempt? _cardAttempt;
-  _Attempt? _answerAttempt;
+  TillAttempt? _draftAttempt;
+  TillAttempt? _finalAttempt;
+  TillAttempt? _cardAttempt;
+  TillAttempt? _answerAttempt;
   List<TillTender>? _tenders;
   int _givenMinor = 0;
 
@@ -105,10 +96,6 @@ class TillSession {
   /// Whether the basket may still be changed: not once it is sold, and not while a sale is waiting to be confirmed.
   bool get _open => _now.sold == null && !_now.unconfirmed && _now.card == null;
 
-  String _linesKey(List<TillLine> lines) => [
-    for (final l in lines) '${l.itemId}:${l.quantity}:${l.pieces.join('+')}:${l.price ?? ''}:${l.priceReason ?? ''}:${l.priceReasonCode ?? ''}:${l.discount ?? ''}:${l.discountApproval ?? ''}:${l.lot?.id ?? ''}:${l.returned ? 'r' : ''}:${l.askedMinor ?? ''}',
-  ].join(',');
-
   /// Rings up [quantity] (one by default) of [itemId]: a new line, or more on the line it already has. [ageConfirmed] is
   /// the age the operator confirmed for the line; [deposit] is the item whose deposit goes with it, as a line that
   /// follows this one's quantity. A quantity that is not exact and above zero rings up nothing and says so. #4574: a
@@ -128,19 +115,8 @@ class TillSession {
       _set(_now.copyWith(problem: () => const TillQuantityMissing()));
       return Future.value();
     }
-    final lines = [..._now.lines];
-    final at = lines.indexWhere((l) => l.itemId == itemId && l.depositFor == null && !l.returned);
-    if (at < 0) {
-      lines.add(TillLine(itemId: itemId, name: name, quantity: q, unit: unit, ageConfirmed: ageConfirmed, askedMinor: askedMinor));
-    } else {
-      final more = tillQuantitySum(lines[at].quantity, q);
-      if (more == null) return Future.value();
-      final had = lines[at];
-      lines[at] = TillLine(itemId: itemId, name: name, quantity: more, unit: unit, ageConfirmed: ageConfirmed ?? had.ageConfirmed)
-          .withPricing(price: had.price, reason: had.priceReason, reasonCode: had.priceReasonCode, discount: had.discount, discountApproval: had.discountApproval, discountApprovedBy: had.discountApprovedBy);
-    }
-    if (deposit != null) _followDeposit(lines, itemId, deposit);
-    return _price(lines);
+    final lines = tillLinesWithItem(_now.lines, (itemId: itemId, name: name, unit: unit, quantity: q, ageConfirmed: ageConfirmed, askedMinor: askedMinor, deposit: deposit));
+    return lines == null ? Future.value() : _price(lines);
   });
 
   /// #4436 -- rings up the piece tagged [tag] of [itemId]: a new line naming it, or one more named piece on the item's
@@ -148,16 +124,10 @@ class TillSession {
   Future<void> addPiece({required String itemId, required String name, required String unit, required String tag, required String twice}) =>
       _serial(() {
         if (!_open) return Future.value();
-        final lines = [..._now.lines];
-        if (lines.any((l) => l.pieces.contains(tag))) {
+        final lines = tillLinesWithPiece(_now.lines, itemId: itemId, name: name, unit: unit, tag: tag);
+        if (lines == null) {
           _set(_now.copyWith(problem: () => twice));
           return Future.value();
-        }
-        final at = lines.indexWhere((l) => l.itemId == itemId);
-        if (at < 0) {
-          lines.add(TillLine(itemId: itemId, name: name, quantity: '0', unit: unit).withPiece(tag));
-        } else {
-          lines[at] = lines[at].withPiece(tag);
         }
         return _price(lines);
       });
@@ -166,29 +136,9 @@ class TillSession {
   /// new line sold from it.
   Future<void> addLot({required String itemId, required String name, required String unit, required TillLot lot}) => _serial(() {
     if (!_open) return Future.value();
-    final lines = [..._now.lines];
-    final at = lines.indexWhere((l) => l.itemId == itemId && l.lot?.id == lot.id && l.pieces.isEmpty && l.depositFor == null && !l.returned);
-    if (at < 0) {
-      lines.add(TillLine(itemId: itemId, name: name, quantity: '1', unit: unit).withLot(lot));
-    } else {
-      final more = tillQuantitySum(lines[at].quantity, '1');
-      if (more == null) return Future.value();
-      lines[at] = lines[at].withQuantity(more);
-    }
-    return _price(lines);
+    final lines = tillLinesWithLot(_now.lines, itemId: itemId, name: name, unit: unit, lot: lot);
+    return lines == null ? Future.value() : _price(lines);
   });
-
-  /// Keeps the deposit line of [itemId] at the quantity of the line it belongs to.
-  void _followDeposit(List<TillLine> lines, String itemId, ({String itemId, String name, String unit}) deposit) {
-    final parent = lines.indexWhere((l) => l.itemId == itemId && l.depositFor == null && !l.returned);
-    final at = lines.indexWhere((l) => l.depositFor == itemId);
-    final line = TillLine(itemId: deposit.itemId, name: deposit.name, quantity: lines[parent].quantity, unit: deposit.unit, depositFor: itemId);
-    if (at < 0) {
-      lines.insert(parent + 1, line);
-    } else {
-      lines[at] = line;
-    }
-  }
 
   /// Sets the quantity of line [index] to [typed]; false when it is not an exact quantity above zero. The deposit line
   /// that belongs to it follows.
@@ -197,15 +147,7 @@ class TillSession {
     if (q == null || index < 0 || index >= _now.lines.length) return false;
     await _serial(() {
       if (!_open || index >= _now.lines.length) return Future.value();
-      final lines = [..._now.lines];
-      final line = lines[index];
-      lines[index] = line.withQuantity(q);
-      if (line.depositFor == null) {
-        for (var i = 0; i < lines.length; i++) {
-          if (lines[i].depositFor == line.itemId) lines[i] = lines[i].withQuantity(q);
-        }
-      }
-      return _price(lines);
+      return _price(tillLinesWithQuantity(_now.lines, index, q));
     });
     return true;
   }
@@ -253,11 +195,7 @@ class TillSession {
   /// Takes line [index] out; a line's deposit goes with it.
   Future<void> remove(int index) => _serial(() {
     if (!_open || index < 0 || index >= _now.lines.length) return Future.value();
-    final gone = _now.lines[index];
-    return _price([
-      for (var i = 0; i < _now.lines.length; i++)
-        if (i != index && (gone.depositFor != null || _now.lines[i].depositFor != gone.itemId)) _now.lines[i],
-    ]);
+    return _price(tillLinesWithout(_now.lines, index));
   });
 
   /// #4583 -- sets the customer's note: the basket is priced again with it, so the receipt carries it. Not once the
@@ -294,7 +232,7 @@ class TillSession {
     }
     try {
       final draft = await _draft(lines, receiptId: _last?.receiptId, revision: _last?.revision, reuse: again ? _draftAttempt : null);
-      if (!_describes(draft, lines)) throw const TillDraftMismatch();
+      if (!tillDraftDescribes(draft, lines)) throw const TillDraftMismatch();
       _set(_now.copyWith(draft: () => draft));
     } on Object catch (e, st) {
       TraceLogger.instance.error('money', 'till pricing refused', error: e, stackTrace: st);
@@ -307,21 +245,11 @@ class TillSession {
     }
   }
 
-  /// The draft prices the basket on the screen: the same lines, the same quantities.
-  bool _describes(TillDraft draft, List<TillLine> lines) {
-    if (draft.lines.length != lines.length) return false;
-    for (var i = 0; i < lines.length; i++) {
-      final said = draft.lines[i].quantity;
-      if (said.isNotEmpty && (tillQuantityOf(said) ?? said) != (tillQuantityOf(lines[i].quantity) ?? lines[i].quantity)) return false;
-    }
-    return true;
-  }
-
-  Future<TillDraft> _draft(List<TillLine> lines, {String? receiptId, int? revision, _Attempt? reuse}) async {
-    Future<TillDraft> call(String? rid, int? rev, {_Attempt? same}) {
+  Future<TillDraft> _draft(List<TillLine> lines, {String? receiptId, int? revision, TillAttempt? reuse}) async {
+    Future<TillDraft> call(String? rid, int? rev, {TillAttempt? same}) {
       final header = TillDraftHeader(tillId: tillId, note: note.value, customerId: customer.value?.id);
-      final key = '${_linesKey(lines)}|${rid ?? ''}|${rev ?? ''}|${tillId ?? ''}|${note.value}|${header.customerId ?? ''}';
-      final attempt = same != null && same.key == key ? same : _Attempt(key, _requestIds(), receiptId: rid, revision: rev);
+      final key = '${tillLinesKey(lines)}|${rid ?? ''}|${rev ?? ''}|${tillId ?? ''}|${note.value}|${header.customerId ?? ''}';
+      final attempt = TillAttempt.again(same, key, _requestIds);
       _draftAttempt = attempt;
       return port.draft(workspaceId, requestId: attempt.requestId, lines: lines, receiptId: rid, expectedRevision: rev, header: header).timeout(callTimeout);
     }
@@ -370,8 +298,7 @@ class TillSession {
     if (draft == null || !_open) return;
     final total = draft.totals.grossMinor;
     final key = '${draft.receiptId}|${draft.revision}|card:$total';
-    final prior = _cardAttempt;
-    final attempt = prior != null && prior.key == key ? prior : _Attempt(key, _requestIds());
+    final attempt = TillAttempt.again(_cardAttempt, key, _requestIds);
     _cardAttempt = attempt;
     _set(_now.copyWith(problem: () => null));
     try {
@@ -392,8 +319,7 @@ class TillSession {
     final draft = _now.draft;
     if (card == null || draft == null || _now.cardUnknown || _now.sold != null) return;
     final key = '${card.tenderId}|$outcome|$providerRef';
-    final prior = _answerAttempt;
-    final attempt = prior != null && prior.key == key ? prior : _Attempt(key, _requestIds());
+    final attempt = TillAttempt.again(_answerAttempt, key, _requestIds);
     _answerAttempt = attempt;
     _set(_now.copyWith(problem: () => null));
     try {
@@ -433,8 +359,7 @@ class TillSession {
     _tenders = sent;
     _set(_now.copyWith(problem: () => null));
     final key = '${draft.receiptId}|${draft.revision}|${[for (final t in sent) t.tenderId ?? '${t.kind}:${t.amountMinor}'].join(',')}';
-    final prior = _finalAttempt;
-    final attempt = prior != null && prior.key == key ? prior : _Attempt(key, _requestIds());
+    final attempt = TillAttempt.again(_finalAttempt, key, _requestIds);
     _finalAttempt = attempt;
     try {
       final sold = await port
