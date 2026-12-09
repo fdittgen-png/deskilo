@@ -20,7 +20,7 @@ lib/core/demo/seed/demo_commerce_seed.dart :: 1 :: the demonstration spaces' see
 lib/core/demo/seed/demo_london_seed.dart :: 5 :: the demonstration spaces' seed data and fixtures (their countries): data, not a rule
 lib/core/demo/seed/demo_new_york_seed.dart :: 6 :: the demonstration spaces' seed data and fixtures (their countries): data, not a rule
 lib/core/demo/seed/demo_people_seed.dart :: 2 :: the demonstration spaces' seed data and fixtures (their countries): data, not a rule
-lib/core/demo/seed/demo_purchase_seed.dart :: 7 :: the demonstration spaces' seed data and fixtures (their countries): data, not a rule
+lib/core/demo/seed/purchasing/demo_purchase_suppliers.dart :: 7 :: the demonstration spaces' seed data and fixtures (their countries): data, not a rule
 lib/core/demo/seed/demo_second_space_seed.dart :: 2 :: the demonstration spaces' seed data and fixtures (their countries): data, not a rule
 lib/core/demo/seed/demo_trade_city_seed.dart :: 6 :: the demonstration spaces' seed data and fixtures (their countries): data, not a rule
 lib/core/demo/seed/demo_year_seed.dart :: 3 :: the demonstration spaces' seed data and fixtures (their countries): data, not a rule
