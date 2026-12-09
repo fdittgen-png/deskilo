@@ -32336,9 +32336,77 @@
   "@meCalendarBusinessFilter": {
     "description": "#4735 the business filter's label"
   },
+  "meCalendarDownload": "Save as calendar file",
+  "@meCalendarDownload": {
+    "description": "#4735 M2 the person's calendar: save the period on screen as an .ics file"
+  },
   "meCalendarEmpty": "Nothing on these days.",
   "@meCalendarEmpty": {
     "description": "#4735 a period with no item"
+  },
+  "meCalendarFeedActive": "Your address is active.",
+  "@meCalendarFeedActive": {
+    "description": "#4735 M2 the person has an address"
+  },
+  "meCalendarFeedBusyWord": "Busy",
+  "@meCalendarFeedBusyWord": {
+    "description": "#4735 M2 the title every busy time carries in the other calendar"
+  },
+  "meCalendarFeedCopied": "Address copied",
+  "@meCalendarFeedCopied": {
+    "description": "#4735 M2 snack bar after copying"
+  },
+  "meCalendarFeedCopy": "Copy the address",
+  "@meCalendarFeedCopy": {
+    "description": "#4735 M2 button: copy the address"
+  },
+  "meCalendarFeedIntro": "An address your other calendar (Outlook, Apple Calendar, Google Calendar) subscribes to. It follows what changes here.",
+  "@meCalendarFeedIntro": {
+    "description": "#4735 M2 the subscription sheet: what the address is for"
+  },
+  "meCalendarFeedMake": "Make my address",
+  "@meCalendarFeedMake": {
+    "description": "#4735 M2 button: make the subscription address"
+  },
+  "meCalendarFeedNoBackend": "This installation runs without a server, so there is no address to subscribe to.",
+  "@meCalendarFeedNoBackend": {
+    "description": "#4735 M2 the Demo has no server to serve an address"
+  },
+  "meCalendarFeedOnce": "Copy it now: it is shown only this once.",
+  "@meCalendarFeedOnce": {
+    "description": "#4735 M2 the address is shown only once"
+  },
+  "meCalendarFeedRevoke": "Remove the address",
+  "@meCalendarFeedRevoke": {
+    "description": "#4735 M2 button: remove the address"
+  },
+  "meCalendarFeedRotate": "New address",
+  "@meCalendarFeedRotate": {
+    "description": "#4735 M2 button: replace the address with a new one"
+  },
+  "meCalendarFeedRotateDesc": "The current address stops working: subscribe again with the new one.",
+  "@meCalendarFeedRotateDesc": {
+    "description": "#4735 M2 what a new address does to the old one"
+  },
+  "meCalendarFeedShowBusy": "Busy times only",
+  "@meCalendarFeedShowBusy": {
+    "description": "#4735 M2 what the address shows: the busy times only (default)"
+  },
+  "meCalendarFeedShowBusyDesc": "Your other calendar shows when you are taken, and nothing else.",
+  "@meCalendarFeedShowBusyDesc": {
+    "description": "#4735 M2 explains the busy-only choice"
+  },
+  "meCalendarFeedShowFull": "Every date in full",
+  "@meCalendarFeedShowFull": {
+    "description": "#4735 M2 what the address shows: every date with its title"
+  },
+  "meCalendarFeedShowFullDesc": "Each date with its title and its business.",
+  "@meCalendarFeedShowFullDesc": {
+    "description": "#4735 M2 explains the full choice"
+  },
+  "meCalendarFeedTitle": "Your calendar elsewhere",
+  "@meCalendarFeedTitle": {
+    "description": "#4735 M2 the subscription sheet's title"
   },
   "meCalendarInvoiceLine": "{number} · {amount}",
   "@meCalendarInvoiceLine": {
@@ -32401,6 +32469,10 @@
   "meCalendarOpenReceived": "Open as received",
   "@meCalendarOpenReceived": {
     "description": "#4735 the date pane at the desk: open a document a business sent, as the person received it"
+  },
+  "meCalendarSubscribe": "Subscribe from another calendar",
+  "@meCalendarSubscribe": {
+    "description": "#4735 M2 the person's calendar: open the subscription address sheet"
   },
   "meCalendarTitle": "Calendar",
   "@meCalendarTitle": {

@@ -86,6 +86,9 @@ verify_jwt = false
 [functions.federation-inbox]
 verify_jwt = false
 
+[functions.me-calendar-feed]
+verify_jwt = false
+
 [functions.mollie-webhook]
 verify_jwt = false
 

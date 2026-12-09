@@ -14510,10 +14510,27 @@
   "@meCalendarBusinessFilter": {
     "description": "#4735 the business filter's label"
   },
+  "meCalendarDownload": "Als Kalenderdatei speichern",
   "meCalendarEmpty": "An diesen Tagen ist nichts.",
   "@meCalendarEmpty": {
     "description": "#4735 a period with no item"
   },
+  "meCalendarFeedActive": "Ihre Adresse ist aktiv.",
+  "meCalendarFeedBusyWord": "Belegt",
+  "meCalendarFeedCopied": "Adresse kopiert",
+  "meCalendarFeedCopy": "Adresse kopieren",
+  "meCalendarFeedIntro": "Eine Adresse, die Ihr anderer Kalender (Outlook, Apple Kalender, Google Kalender) abonniert. Sie folgt dem, was sich hier ändert.",
+  "meCalendarFeedMake": "Meine Adresse erstellen",
+  "meCalendarFeedNoBackend": "Diese Installation läuft ohne Server, daher gibt es keine Adresse zum Abonnieren.",
+  "meCalendarFeedOnce": "Kopieren Sie sie jetzt: Sie wird nur dieses eine Mal gezeigt.",
+  "meCalendarFeedRevoke": "Adresse entfernen",
+  "meCalendarFeedRotate": "Neue Adresse",
+  "meCalendarFeedRotateDesc": "Die aktuelle Adresse funktioniert nicht mehr: Abonnieren Sie mit der neuen erneut.",
+  "meCalendarFeedShowBusy": "Nur belegte Zeiten",
+  "meCalendarFeedShowBusyDesc": "Ihr anderer Kalender zeigt, wann Sie belegt sind, und sonst nichts.",
+  "meCalendarFeedShowFull": "Jeder Termin vollständig",
+  "meCalendarFeedShowFullDesc": "Jeder Termin mit seinem Titel und seinem Unternehmen.",
+  "meCalendarFeedTitle": "Ihr Kalender anderswo",
   "meCalendarInvoiceLine": "{number} · {amount}",
   "@meCalendarInvoiceLine": {
     "description": "#4735 an invoice item: its number, and its amount arriving formatted in its currency",
@@ -14557,6 +14574,7 @@
   "meCalendarMore": "{count, plural, one{{count} weiterer} other{{count} weitere}}",
   "meCalendarOpenBusiness": "{business} öffnen",
   "meCalendarOpenReceived": "Wie erhalten öffnen",
+  "meCalendarSubscribe": "Aus einem anderen Kalender abonnieren",
   "meCalendarTitle": "Kalender",
   "@meCalendarTitle": {
     "description": "#4735 the Me calendar's page and menu entry"

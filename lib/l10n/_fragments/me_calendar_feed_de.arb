@@ -1,0 +1,20 @@
+{
+  "meCalendarDownload": "Als Kalenderdatei speichern",
+  "meCalendarSubscribe": "Aus einem anderen Kalender abonnieren",
+  "meCalendarFeedTitle": "Ihr Kalender anderswo",
+  "meCalendarFeedIntro": "Eine Adresse, die Ihr anderer Kalender (Outlook, Apple Kalender, Google Kalender) abonniert. Sie folgt dem, was sich hier ändert.",
+  "meCalendarFeedShowBusy": "Nur belegte Zeiten",
+  "meCalendarFeedShowBusyDesc": "Ihr anderer Kalender zeigt, wann Sie belegt sind, und sonst nichts.",
+  "meCalendarFeedShowFull": "Jeder Termin vollständig",
+  "meCalendarFeedShowFullDesc": "Jeder Termin mit seinem Titel und seinem Unternehmen.",
+  "meCalendarFeedMake": "Meine Adresse erstellen",
+  "meCalendarFeedOnce": "Kopieren Sie sie jetzt: Sie wird nur dieses eine Mal gezeigt.",
+  "meCalendarFeedCopy": "Adresse kopieren",
+  "meCalendarFeedCopied": "Adresse kopiert",
+  "meCalendarFeedActive": "Ihre Adresse ist aktiv.",
+  "meCalendarFeedRotate": "Neue Adresse",
+  "meCalendarFeedRotateDesc": "Die aktuelle Adresse funktioniert nicht mehr: Abonnieren Sie mit der neuen erneut.",
+  "meCalendarFeedRevoke": "Adresse entfernen",
+  "meCalendarFeedNoBackend": "Diese Installation läuft ohne Server, daher gibt es keine Adresse zum Abonnieren.",
+  "meCalendarFeedBusyWord": "Belegt"
+}

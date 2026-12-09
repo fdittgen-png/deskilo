@@ -1,0 +1,20 @@
+{
+  "meCalendarDownload": "Enregistrer comme fichier d'agenda",
+  "meCalendarSubscribe": "S'abonner depuis un autre agenda",
+  "meCalendarFeedTitle": "Votre agenda ailleurs",
+  "meCalendarFeedIntro": "Une adresse à laquelle votre autre agenda (Outlook, Calendrier Apple, Google Agenda) s'abonne. Elle suit ce qui change ici.",
+  "meCalendarFeedShowBusy": "Heures occupées seulement",
+  "meCalendarFeedShowBusyDesc": "Votre autre agenda montre quand vous êtes pris, et rien d'autre.",
+  "meCalendarFeedShowFull": "Chaque date en entier",
+  "meCalendarFeedShowFullDesc": "Chaque date avec son titre et son entreprise.",
+  "meCalendarFeedMake": "Créer mon adresse",
+  "meCalendarFeedOnce": "Copiez-la maintenant : elle n'est montrée que cette fois.",
+  "meCalendarFeedCopy": "Copier l'adresse",
+  "meCalendarFeedCopied": "Adresse copiée",
+  "meCalendarFeedActive": "Votre adresse est active.",
+  "meCalendarFeedRotate": "Nouvelle adresse",
+  "meCalendarFeedRotateDesc": "L'adresse actuelle cesse de fonctionner : abonnez-vous de nouveau avec la nouvelle.",
+  "meCalendarFeedRevoke": "Supprimer l'adresse",
+  "meCalendarFeedNoBackend": "Cette installation fonctionne sans serveur : il n'y a pas d'adresse à laquelle s'abonner.",
+  "meCalendarFeedBusyWord": "Occupé"
+}

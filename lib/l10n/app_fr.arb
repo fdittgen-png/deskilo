@@ -14510,10 +14510,27 @@
   "@meCalendarBusinessFilter": {
     "description": "#4735 the business filter's label"
   },
+  "meCalendarDownload": "Enregistrer comme fichier d'agenda",
   "meCalendarEmpty": "Rien ces jours-là.",
   "@meCalendarEmpty": {
     "description": "#4735 a period with no item"
   },
+  "meCalendarFeedActive": "Votre adresse est active.",
+  "meCalendarFeedBusyWord": "Occupé",
+  "meCalendarFeedCopied": "Adresse copiée",
+  "meCalendarFeedCopy": "Copier l'adresse",
+  "meCalendarFeedIntro": "Une adresse à laquelle votre autre agenda (Outlook, Calendrier Apple, Google Agenda) s'abonne. Elle suit ce qui change ici.",
+  "meCalendarFeedMake": "Créer mon adresse",
+  "meCalendarFeedNoBackend": "Cette installation fonctionne sans serveur : il n'y a pas d'adresse à laquelle s'abonner.",
+  "meCalendarFeedOnce": "Copiez-la maintenant : elle n'est montrée que cette fois.",
+  "meCalendarFeedRevoke": "Supprimer l'adresse",
+  "meCalendarFeedRotate": "Nouvelle adresse",
+  "meCalendarFeedRotateDesc": "L'adresse actuelle cesse de fonctionner : abonnez-vous de nouveau avec la nouvelle.",
+  "meCalendarFeedShowBusy": "Heures occupées seulement",
+  "meCalendarFeedShowBusyDesc": "Votre autre agenda montre quand vous êtes pris, et rien d'autre.",
+  "meCalendarFeedShowFull": "Chaque date en entier",
+  "meCalendarFeedShowFullDesc": "Chaque date avec son titre et son entreprise.",
+  "meCalendarFeedTitle": "Votre agenda ailleurs",
   "meCalendarInvoiceLine": "{number} · {amount}",
   "@meCalendarInvoiceLine": {
     "description": "#4735 an invoice item: its number, and its amount arriving formatted in its currency",
@@ -14557,6 +14574,7 @@
   "meCalendarMore": "{count, plural, one{{count} de plus} other{{count} de plus}}",
   "meCalendarOpenBusiness": "Ouvrir {business}",
   "meCalendarOpenReceived": "Ouvrir tel que reçu",
+  "meCalendarSubscribe": "S'abonner depuis un autre agenda",
   "meCalendarTitle": "Agenda",
   "@meCalendarTitle": {
     "description": "#4735 the Me calendar's page and menu entry"

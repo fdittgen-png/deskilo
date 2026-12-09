@@ -14,8 +14,8 @@ select plan(7);
 
 create temp table listed (sig text primary key, tables text not null, reason text not null check (length(reason) > 0));
 insert into listed (sig, tables, reason) values
-  ('me_calendar_v1(timestamp with time zone,timestamp with time zone,timestamp with time zone,text,integer)', 'reservations',
-   'the caller''s own bookings across the businesses they belong to (#4735): their own rows, never another member''s'),
+  ('me_calendar_page(uuid,timestamp with time zone,timestamp with time zone,timestamp with time zone,text,integer)', 'reservations',
+   'one person''s own bookings across the businesses they belong to (#4735): their own rows, never another member''s; no client calls it, only me_calendar_v1 (the caller) and the feed (its address''s person)'),
   ('use_catalogue_put_credit_use(member_credit_uses)', 'reservations',
    'writes: mirrors a carnet use into the catalogue (#4718), returns nothing, callable by the service role only'),
   ('use_catalogue_rebalance(uuid,timestamp with time zone,uuid)', 'reservations',

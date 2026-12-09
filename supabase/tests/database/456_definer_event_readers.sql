@@ -121,7 +121,7 @@ select is((select string_agg(r.sig, ', ' order by r.sig) from pg_temp.readers() 
   'calendar_items(uuid,timestamp with time zone,timestamp with time zone,text[],uuid), '
   || 'can_discuss_workspace_application(uuid), export_my_data(uuid), mcp_read_v1(uuid,members,text,jsonb), '
   || 'mcp_target(uuid,text,jsonb), '
-  || 'me_calendar_v1(timestamp with time zone,timestamp with time zone,timestamp with time zone,text,integer), '
+  || 'me_calendar_page(uuid,timestamp with time zone,timestamp with time zone,timestamp with time zone,text,integer), '
   || 'my_workspace_applications(timestamp with time zone,uuid), respond_to_event(uuid,boolean)',
   'the readers that apply the rule');
 

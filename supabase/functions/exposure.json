@@ -77,6 +77,10 @@
       "class": "webhook",
       "authority": "PayPal verify-webhook-signature"
     },
+    "me-calendar-feed": {
+      "class": "user_facing",
+      "authority": "the person's calendar address in the path, known to me_calendar_feed_read_v1 as a hash only; only the service role in this function may call it"
+    },
     "federation-inbox": {
       "class": "webhook",
       "authority": "the backchannel envelope: HMAC-SHA256 with the key of one installation relationship and direction, verified in the database"
