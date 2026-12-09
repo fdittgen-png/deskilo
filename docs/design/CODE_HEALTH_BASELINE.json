@@ -65,8 +65,6 @@
 
       "lib/features/workspace/domain/workspace_feature.dart": 580,
 
-      "lib/features/workspace/presentation/member_admin_actions.dart": 697,
-
       "lib/features/workspace/presentation/screens/members_screen.dart": 540,
 
       "lib/features/workspace/presentation/screens/onboarding_screen.dart": 637,
@@ -207,7 +205,7 @@
 
       "reservations": 5,
 
-      "workspace": 26
+      "workspace": 25
     },
     "pairBudget": {
       "calendar -> events": 4,
@@ -435,7 +433,7 @@
 
       "lib/features/workspace/presentation/excel_export.dart": 1,
 
-      "lib/features/workspace/presentation/member_admin_actions.dart": 13,
+      "lib/features/workspace/presentation/member_admin/member_command.dart": 1,
 
       "lib/features/workspace/presentation/member_vat_treatment.dart": 1,
 
