@@ -283,8 +283,10 @@ function buildXml(){
  // #2868 — the answers and the levels the switches above reach; only once
  // the questions step was used, so a file made without it is as before.
  if(on('setupGuide')&&S.journey.used){const now=levelsNow(),preset=presetOf(now);
-  push(`    <profile${preset?` preset="${preset}"`:''}>`);
-  for(const q of LEVELS.questions)push(`      <answer question="${q}" value="${S.journey.answers[q]===true}"/>`);
+  push(`    <profile catalogue="1"${preset?` preset="${preset}"`:''}>`);
+  // #3703 — each answer with where it came from, and "not sure yet" as value="undecided"
+  for(const q of LEVELS.questions){const src=answerSourceOf(q);
+   push(`      <answer question="${q}" value="${src==='undecided'?'undecided':S.journey.answers[q]===true}"${src&&src!=='undecided'?` source="${src}"`:''}/>`)}
   for(const pr of LEVELS.processes)push(`      <level of="${pr.key}" value="${now[pr.key]}"/>`);
   push('    </profile>')}
  push('  </setup>');
