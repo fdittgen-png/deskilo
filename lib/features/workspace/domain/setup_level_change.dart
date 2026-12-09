@@ -5,6 +5,7 @@
 // recommendation never switches off what a process the owner left alone
 // already uses. The change is written against its read-set, like every
 // feature write (0245), so a concurrent change is refused, not overwritten.
+import 'setup_addition.dart';
 import 'setup_levels.dart';
 import 'workspace_feature.dart';
 
@@ -35,6 +36,23 @@ SetupLevelVector currentSetupLevels(
     }(),
 };
 
+/// #3704 -- an addition as the stored features say: every feature on, none, or some (a custom choice, never collapsed).
+enum SetupAdditionState { on, off, partial }
+
+/// Each addition's state as the stored features [on] say; a feature the [country] does not offer does not count.
+Map<String, SetupAdditionState> currentSetupAdditions(Set<WorkspaceFeature> on, {String? country}) => {
+  for (final a in setupAdditions)
+    a.id: () {
+      final offered = a.features.where((f) => _offered(f, country)).toList();
+      final have = offered.where(on.contains).length;
+      return have == 0
+          ? SetupAdditionState.off
+          : have == offered.length
+          ? SetupAdditionState.on
+          : SetupAdditionState.partial;
+    }(),
+};
+
 /// What choosing [chosen] over [current] writes.
 class SetupLevelChange {
   const SetupLevelChange({
@@ -44,7 +62,16 @@ class SetupLevelChange {
     required this.flags,
     required this.expected,
     this.levels = const {},
+    this.additions = const {},
+    this.conflicts = const {},
   });
+
+  /// #3704 -- each addition the owner switched, on or off.
+  final Map<String, bool> additions;
+
+  /// #3704 -- each addition switched on whose feature needs a parent that stays off: shown, never applied
+  /// (addition id -> the features it would need first).
+  final Map<String, List<WorkspaceFeature>> conflicts;
 
   /// The processes whose level changes.
   final Set<SetupProcess> processes;
@@ -71,12 +98,40 @@ SetupLevelChange planSetupLevels({
   required SetupLevelVector current,
   required SetupLevelVector chosen,
   String? country,
+  Map<String, bool> additions = const {},
 }) {
   final changed = {
     for (final MapEntry(key: process, value: level) in chosen.entries)
       if (current[process] != level) process,
   };
   final delta = setupFeatureDelta({for (final p in changed) p: chosen[p]!});
+  // #3704 -- only an addition the owner switched takes part, and only towards what was asked: an untouched or custom
+  // addition keeps every feature as stored.
+  final now = currentSetupAdditions(stored, country: country);
+  final asked = {
+    for (final MapEntry(key: id, value: want) in additions.entries)
+      if (setupAdditionOf(id) case final a? when now[id] != (want ? SetupAdditionState.on : SetupAdditionState.off))
+        a: want,
+  };
+  final conflicts = <String, List<WorkspaceFeature>>{};
+  for (final MapEntry(key: a, value: want) in asked.entries) {
+    (want ? delta.on : delta.off).addAll(a.features);
+  }
+  // a feature switched on whose parent stays off is no change: its addition is in conflict
+  final after = {...stored, ...delta.on}..removeAll(delta.off);
+  for (final MapEntry(key: a, value: want) in asked.entries) {
+    if (!want) continue;
+    final missing = [
+      for (final f in a.features)
+        if (featureManifest[f]?.requires case final parent?
+            when !a.features.contains(parent) && !after.contains(parent))
+          parent,
+    ];
+    if (missing.isNotEmpty) {
+      conflicts[a.id] = missing.toSet().toList();
+      delta.on.removeAll(a.features.where((f) => !stored.contains(f)));
+    }
+  }
   final on = [
     for (final f in WorkspaceFeature.values)
       if (delta.on.contains(f) && !stored.contains(f) && _offered(f, country))
@@ -95,6 +150,8 @@ SetupLevelChange planSetupLevels({
     },
     switchOn: on,
     switchOff: off,
+    additions: {for (final MapEntry(key: a, value: want) in asked.entries) if (!conflicts.containsKey(a.id)) a.id: want},
+    conflicts: conflicts,
     flags: {
       for (final f in on) f.dbKey: true,
       for (final f in off) f.dbKey: false,
