@@ -1,0 +1,166 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #4718 -- the purchases' pure rules, as the server states them: a claim of the demo space, an obligation restated
+// after a settlement, a document in another state, a supplier's payable once a bill is approved, a reversal.
+import '../../../time/calendar_days.dart';
+import 'demo_purchases_domain.dart';
+
+/// The day the demo claims arrived: three weeks before [today], by the calendar.
+DateTime? demoThreeWeeksBefore(DateTime? today) =>
+    today == null ? null : addCalendarDays(today, -21);
+
+/// A member's approved claim of [amount] for [category], with what was [settled] of it so far.
+PayableRow demoClaimRow(
+  String id,
+  String member,
+  int amount,
+  String category, {
+  ({int paid, List<SettlementAllocation> allocations, DateTime? received})
+  settled = (
+    paid: 0,
+    allocations: const [],
+    received: null,
+  ),
+}) => PayableRow(
+  obligation: PurchaseObligation(
+    id: id,
+    purchaseId: 'p-$id',
+    creditorKind: CreditorKind.member,
+    creditorId: member,
+    amountCents: amount,
+    currency: 'EUR',
+    paidCents: settled.paid,
+    appliedCents: 0,
+    remainingCents: amount - settled.paid,
+    allocations: settled.allocations,
+  ),
+  purchase: PurchaseSummary(
+    id: 'p-$id',
+    kind: PurchaseKind.memberReceipt,
+    state: PurchaseState.approved,
+    category: category,
+    reference: '',
+    currency: 'EUR',
+    grossCents: amount,
+    receivedOn: settled.received,
+  ),
+);
+
+/// [o] with [paid] settled through [allocations], at its next revision.
+PurchaseObligation demoRestate(
+  PurchaseObligation o, {
+  required int paid,
+  required List<SettlementAllocation> allocations,
+}) => PurchaseObligation(
+  id: o.id,
+  purchaseId: o.purchaseId,
+  creditorKind: o.creditorKind,
+  creditorId: o.creditorId,
+  amountCents: o.amountCents,
+  currency: o.currency,
+  state: o.state,
+  dueOn: o.dueOn,
+  paidCents: paid,
+  appliedCents: o.appliedCents,
+  remainingCents: o.amountCents - paid - o.appliedCents,
+  revision: o.revision + 1,
+  mine: o.mine,
+  allocations: allocations,
+  appliedInvoice: o.appliedInvoice,
+);
+
+/// [d] in [state], everything else as it was.
+PurchaseDetail demoInState(PurchaseDetail d, PurchaseState state) {
+  final x = d.summary;
+  return PurchaseDetail(
+    summary: PurchaseSummary(
+      id: x.id,
+      kind: x.kind,
+      state: state,
+      category: x.category,
+      reference: x.reference,
+      currency: x.currency,
+      grossCents: x.grossCents,
+      receivedOn: x.receivedOn,
+      originalDate: x.originalDate,
+      supplierId: x.supplierId,
+      legacy: x.legacy,
+    ),
+    revision: d.revision,
+    lines: d.lines,
+    sources: d.sources,
+    supplierName: d.supplierName,
+    supplierNumber: d.supplierNumber,
+    dueOn: d.dueOn,
+  );
+}
+
+/// [d] as its detail reads, with the [obligations] it gave rise to.
+PurchaseDetail demoWithObligations(
+  PurchaseDetail d,
+  List<PurchaseObligation> obligations,
+) => PurchaseDetail(
+  summary: d.summary,
+  revision: d.revision,
+  lines: d.lines,
+  sources: d.sources,
+  obligations: obligations,
+  supplierName: d.supplierName,
+  supplierNumber: d.supplierNumber,
+  dueOn: d.dueOn,
+);
+
+/// What the approved bill [bill] owes its supplier [supplierId] in [currency], [paid] of it through [payments].
+PayableRow demoSupplierPayable(
+  PurchaseDetail bill,
+  String supplierId, {
+  required String currency,
+  List<SettlementAllocation> payments = const [],
+}) {
+  final paid = payments.fold(0, (s, p) => s + p.amountCents);
+  return PayableRow(
+    obligation: PurchaseObligation(
+      id: 'demo-payable-${bill.summary.id}',
+      purchaseId: bill.summary.id,
+      creditorKind: CreditorKind.supplier,
+      creditorId: supplierId,
+      creditorName: bill.supplierName,
+      amountCents: bill.grossCents,
+      currency: currency,
+      dueOn: bill.dueOn,
+      paidCents: paid,
+      appliedCents: 0,
+      remainingCents: bill.grossCents - paid,
+      allocations: payments,
+    ),
+    purchase: bill.summary,
+  );
+}
+
+/// The allocations of [o] once [a] is reversed for [reason]: [a] marked reversed, and its reversal after them.
+List<SettlementAllocation> demoReversed(
+  PurchaseObligation o,
+  SettlementAllocation a,
+  String reason,
+) => [
+  for (final x in o.allocations)
+    if (x.id == a.id)
+      SettlementAllocation(
+        id: x.id,
+        isReversal: false,
+        amountCents: x.amountCents,
+        method: x.method,
+        reference: x.reference,
+        paidOn: x.paidOn,
+        reversed: true,
+      )
+    else
+      x,
+  SettlementAllocation(
+    id: 'demo-reversal-${o.allocations.length + 1}',
+    isReversal: true,
+    amountCents: -a.amountCents,
+    method: a.method,
+    reference: reason,
+  ),
+];
