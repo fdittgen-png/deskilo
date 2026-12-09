@@ -2,7 +2,6 @@
 //
 // #4746 -- the creation form of a recurring expense: what, how much, from when, how often, how long, and the VAT
 // every occurrence carries (#2357).
-import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show VatRate;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -18,16 +17,15 @@ import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/form_sheet.dart';
-import '../../../events/providers/event_providers.dart';
-import '../../../workspace/providers/workspace_providers.dart';
 import '../../application/schedule_expense.dart';
 import '../../domain/expense_schedule.dart';
 import '../../providers/money_providers.dart';
+import 'expense_schedule_refresh.dart';
 import 'expense_schedule_texts.dart';
 import 'expense_vat_fields.dart';
 import 'schedule_supplier_field.dart';
 
-/// What the form holds while it is open.
+/// What the form holds while it is open, and its write once submitted.
 class _ScheduleDraft {
   _ScheduleDraft(this.now) : startsOn = now;
 
@@ -44,26 +42,68 @@ class _ScheduleDraft {
   DateRead ends = (date: null, problem: null);
   bool invalid = false;
   String? supplierId;
+
+  /// The submitted form, written: refused with the reason when it lacks a fact, else scheduled for [workspaceId]
+  /// and sent for validation.
+  Future<bool> create(
+    BuildContext context,
+    WidgetRef ref,
+    String workspaceId,
+    ExpenseVatChoice vat,
+  ) async {
+    final l10n = context.l10n;
+    final cents = appFormatOf(context).parseMinor(amount.text);
+    // #1449 — the command refuses it and writes nothing; the sheet says so.
+    if (!isSchedulable(title: title.text, amountCents: cents)) {
+      AppSnack.error(context, l10n.scheduleMissingFields);
+      return false;
+    }
+    final vatProblem = vat.problem(l10n, appFormatOf(context).locale);
+    if (vatProblem != null) {
+      AppSnack.error(context, vatProblem);
+      return false;
+    }
+    final ok = await runGuarded(
+      context,
+      domain: 'money',
+      message: 'create expense schedule failed',
+      errorText: l10n.workspaceGenericError,
+      action: () => ref
+          .read(expenseScheduleCommandProvider)
+          .schedule(
+            workspaceId: workspaceId,
+            title: title.text,
+            amountCents: cents,
+            startsOn: startsOn,
+            unit: unit,
+            every: int.tryParse(every.text) ?? 1,
+            repeatCount: int.tryParse(times.text),
+            endsOn: endsOn,
+            details: ScheduleDetails(
+              description: description.text.trim(),
+              vat: vat.payload(appFormatOf(context).locale),
+              supplierId: supplierId,
+            ),
+          ),
+    );
+    if (!ok || !context.mounted) return false;
+    AppSnack.success(context, l10n.schedulePending);
+    refreshExpenseDecisions(ref);
+    return true;
+  }
 }
 
-/// The open form: its draft, the workspace it schedules for, and the VAT it offers.
-typedef _ScheduleForm = ({
-  _ScheduleDraft draft,
-  String workspaceId,
-  MoneyFormat currency,
-  List<VatRate> vatRates,
-  ExpenseVatChoice vat,
-});
+/// The workspace a schedule is created for: its id, VAT regime and country, as the list read them.
+typedef ScheduleTarget = ({String id, String vatRegime, String countryCode});
 
 /// The creation form: what, how much, from when, how often, how long.
 Future<bool> showCreateExpenseScheduleSheet(
   BuildContext context,
   WidgetRef ref,
   MoneyFormat currency,
+  ScheduleTarget workspace,
 ) async {
   final l10n = context.l10n;
-  final workspace = ref.read(currentWorkspaceProvider).value;
-  if (workspace == null) return false;
   final draft = _ScheduleDraft(ref.read(clockProvider).now());
   // #2357 — the VAT every occurrence will carry.
   final vatRates = await expenseVatRates(ref, workspace.vatRegime);
@@ -74,13 +114,7 @@ Future<bool> showCreateExpenseScheduleSheet(
     FormControllers({'deductible': '100'}),
     keyPrefix: 'schedule',
   );
-  final form = (
-    draft: draft,
-    workspaceId: workspace.id,
-    currency: currency,
-    vatRates: vatRates,
-    vat: vat,
-  );
+  final workspaceId = workspace.id;
 
   final submitted = await showAppSheet<bool>(
     context: context,
@@ -88,75 +122,77 @@ Future<bool> showCreateExpenseScheduleSheet(
     builder: (context) => StatefulBuilder(
       builder: (context, setSheetState) => SheetShell(
         title: l10n.scheduleNew,
-        children: _scheduleFields(context, form, setSheetState),
+        children: [
+          Align(
+            alignment: Alignment.centerRight,
+            child: HelpDot(
+              l10n.helpTopicScheduledExpenses,
+              anchor: HelpAnchor.expenseSchedule,
+            ),
+          ),
+          TextField(
+            key: const ValueKey('schedule-title'),
+            controller: draft.title,
+            autofocus: true,
+            decoration: InputDecoration(labelText: l10n.scheduleTitleLabel),
+          ),
+          const SizedBox(height: AppSpacing.md),
+          AppAmountField(
+            key: const ValueKey('schedule-amount'),
+            controller: draft.amount,
+            label: l10n.moneyAmountLabel,
+            currency: currency.code,
+            allowNegative: false,
+            showProblem: draft.invalid,
+          ),
+          const SizedBox(height: AppSpacing.md),
+          TextField(
+            controller: draft.description,
+            decoration: InputDecoration(labelText: l10n.moneyDescriptionLabel),
+          ),
+          ...expenseVatFields(
+            l10n: l10n,
+            currency: currency,
+            rates: vatRates,
+            choice: vat,
+            amount: draft.amount.text,
+            refresh: () => setSheetState(() {}),
+          ),
+          ScheduleSupplierField(
+            key: const ValueKey('schedule-supplier-field'),
+            workspaceId: workspaceId,
+            value: draft.supplierId,
+            onChanged: (v) => setSheetState(() => draft.supplierId = v),
+          ),
+          const SizedBox(height: AppSpacing.md),
+          ScheduleStartsField(
+            key: const ValueKey('schedule-starts'),
+            now: draft.now,
+            value: draft.starts.date,
+            showProblem: draft.invalid,
+            onChanged: (read) => setSheetState(() {
+              draft.starts = read;
+              draft.startsOn = read.date ?? draft.startsOn;
+            }),
+          ),
+          ..._cadenceFields(context, draft, currency, setSheetState),
+        ],
       ),
     ),
   );
   if (submitted != true || !context.mounted) return false;
-  return _createSchedule(context, ref, form);
+  return draft.create(context, ref, workspaceId, vat);
 }
 
-/// The form's fields, in the order a person answers them.
-List<Widget> _scheduleFields(
+/// The cadence half of the form: how often, how many times or until when, then the send.
+List<Widget> _cadenceFields(
   BuildContext context,
-  _ScheduleForm form,
+  _ScheduleDraft draft,
+  MoneyFormat currency,
   StateSetter setSheetState,
 ) {
   final l10n = context.l10n;
-  final (:draft, :workspaceId, :currency, :vatRates, :vat) = form;
   return [
-    Align(
-      alignment: Alignment.centerRight,
-      child: HelpDot(
-        l10n.helpTopicScheduledExpenses,
-        anchor: HelpAnchor.expenseSchedule,
-      ),
-    ),
-    TextField(
-      key: const ValueKey('schedule-title'),
-      controller: draft.title,
-      autofocus: true,
-      decoration: InputDecoration(labelText: l10n.scheduleTitleLabel),
-    ),
-    const SizedBox(height: AppSpacing.md),
-    AppAmountField(
-      key: const ValueKey('schedule-amount'),
-      controller: draft.amount,
-      label: l10n.moneyAmountLabel,
-      currency: currency.code,
-      allowNegative: false,
-      showProblem: draft.invalid,
-    ),
-    const SizedBox(height: AppSpacing.md),
-    TextField(
-      controller: draft.description,
-      decoration: InputDecoration(labelText: l10n.moneyDescriptionLabel),
-    ),
-    ...expenseVatFields(
-      l10n: l10n,
-      currency: currency,
-      rates: vatRates,
-      choice: vat,
-      amount: draft.amount.text,
-      refresh: () => setSheetState(() {}),
-    ),
-    ScheduleSupplierField(
-      key: const ValueKey('schedule-supplier-field'),
-      workspaceId: workspaceId,
-      value: draft.supplierId,
-      onChanged: (v) => setSheetState(() => draft.supplierId = v),
-    ),
-    const SizedBox(height: AppSpacing.md),
-    ScheduleStartsField(
-      key: const ValueKey('schedule-starts'),
-      now: draft.now,
-      value: draft.starts.date,
-      showProblem: draft.invalid,
-      onChanged: (read) => setSheetState(() {
-        draft.starts = read;
-        draft.startsOn = read.date ?? draft.startsOn;
-      }),
-    ),
     Row(
       children: [
         Expanded(
@@ -222,53 +258,4 @@ List<Widget> _scheduleFields(
       child: Text(l10n.scheduleSubmit),
     ),
   ];
-}
-
-/// The submitted form, written: refused with the reason when it lacks a fact, else scheduled and sent for
-/// validation.
-Future<bool> _createSchedule(
-  BuildContext context,
-  WidgetRef ref,
-  _ScheduleForm form,
-) async {
-  final l10n = context.l10n;
-  final (draft, workspaceId, vat) = (form.draft, form.workspaceId, form.vat);
-  final cents = appFormatOf(context).parseMinor(draft.amount.text);
-  // #1449 — the command refuses it and writes nothing; the sheet says so.
-  if (!isSchedulable(title: draft.title.text, amountCents: cents)) {
-    AppSnack.error(context, l10n.scheduleMissingFields);
-    return false;
-  }
-  final vatProblem = vat.problem(l10n, appFormatOf(context).locale);
-  if (vatProblem != null) {
-    AppSnack.error(context, vatProblem);
-    return false;
-  }
-  final ok = await runGuarded(
-    context,
-    domain: 'money',
-    message: 'create expense schedule failed',
-    errorText: l10n.workspaceGenericError,
-    action: () => ref
-        .read(expenseScheduleCommandProvider)
-        .schedule(
-          workspaceId: workspaceId,
-          title: draft.title.text,
-          amountCents: cents,
-          startsOn: draft.startsOn,
-          unit: draft.unit,
-          every: int.tryParse(draft.every.text) ?? 1,
-          repeatCount: int.tryParse(draft.times.text),
-          endsOn: draft.endsOn,
-          details: ScheduleDetails(
-            description: draft.description.text.trim(),
-            vat: vat.payload(appFormatOf(context).locale),
-            supplierId: draft.supplierId,
-          ),
-        ),
-  );
-  if (!ok || !context.mounted) return false;
-  AppSnack.success(context, l10n.schedulePending);
-  ref.invalidate(eventsProvider);
-  return true;
 }

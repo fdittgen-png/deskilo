@@ -14,11 +14,11 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
-import '../../../events/providers/event_providers.dart';
 import '../../application/schedule_expense.dart';
 import '../../domain/expense_schedule.dart';
 import '../../providers/expense_schedule_providers.dart';
 import '../../providers/money_providers.dart';
+import 'expense_schedule_refresh.dart';
 
 /// One presented occurrence on the Payments face: due date, amount
 /// (editable), the mandatory explanation when it differs, confirm — and
@@ -176,8 +176,7 @@ class _ExpenseOccurrenceCardState extends ConsumerState<ExpenseOccurrenceCard> {
       case OccurrenceAnswer.settled:
         AppSnack.success(context, l10n.occurrenceAdded);
     }
-    ref
-      ..invalidate(expenseOccurrencesProvider(workspaceId))
-      ..invalidate(eventsProvider);
+    ref.invalidate(expenseOccurrencesProvider(workspaceId));
+    refreshExpenseDecisions(ref);
   }
 }

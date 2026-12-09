@@ -113,7 +113,7 @@ class _SchedulesSheet extends ConsumerWidget {
               context,
               ref,
               unopened: false,
-              () => showCreateExpenseScheduleSheet(context, ref, currency),
+              () => _create(context, ref),
             );
             if (created && context.mounted) {
               ref.invalidate(expenseSchedulesProvider(workspaceId));
@@ -145,6 +145,19 @@ class _SchedulesSheet extends ConsumerWidget {
           ),
       ],
     );
+  }
+}
+
+extension on _SchedulesSheet {
+  /// The creation form, for the workspace as it is read now (none: nothing to create).
+  Future<bool> _create(BuildContext context, WidgetRef ref) async {
+    final ws = ref.read(currentWorkspaceProvider).value;
+    if (ws == null) return false;
+    return showCreateExpenseScheduleSheet(context, ref, currency, (
+      id: ws.id,
+      vatRegime: ws.vatRegime,
+      countryCode: ws.countryCode,
+    ));
   }
 }
 
