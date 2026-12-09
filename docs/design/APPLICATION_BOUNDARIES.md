@@ -133,7 +133,6 @@ The budget line of `test/lint/file_length_test.dart`. A file here is not necessa
 - `lib/core/mcp/mcp_operations.dart`
 - `lib/features/calendar/presentation/screens/calendar_hub_screen.dart`
 - `lib/features/directory/presentation/messenger/context_thread_screen.dart`
-- `lib/features/plan/data/supabase_floor_plan_repository.dart`
 - `lib/features/reservations/presentation/widgets/booking_sheet.dart`
 - `lib/features/workspace/presentation/member_admin_actions.dart`
 - `lib/features/workspace/presentation/screens/onboarding_screen.dart`

@@ -45,7 +45,6 @@
 
       "lib/features/money/presentation/widgets/expense_schedule_sheet.dart": 576,
 
-      "lib/features/plan/data/supabase_floor_plan_repository.dart": 714,
 
       "lib/features/reservations/presentation/widgets/booking_sheet.dart": 644,
 
@@ -223,7 +222,7 @@
 
       "calendar -> workspace": 16,
 
-      "editor -> plan": 42,
+      "editor -> plan": 43,
 
       "editor -> workspace": 8,
 
@@ -265,7 +264,7 @@
 
       "money -> profile": 9,
 
-      "money -> workspace": 135,
+      "money -> workspace": 144,
 
       "plan -> money": 3,
 
@@ -285,15 +284,15 @@
 
       "reservations -> calendar": 1,
 
-      "reservations -> events": 5,
+      "reservations -> events": 6,
 
-      "reservations -> plan": 79,
+      "reservations -> plan": 87,
 
       "reservations -> profile": 1,
 
-      "reservations -> task_recorder": 6,
+      "reservations -> task_recorder": 9,
 
-      "reservations -> workspace": 73,
+      "reservations -> workspace": 78,
 
       "task_recorder -> workspace": 6,
 
