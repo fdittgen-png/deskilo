@@ -132,19 +132,23 @@ begin
     raise exception 'a meeting has a title, ends after it starts within a week, and at most 50 guests'
       using errcode = 'DKN02', detail = 'meeting_fields';
   end if;
-  if p_meeting is null and p_starts_at < now() - interval '1 hour' then
-    raise exception 'a new meeting starts from now on' using errcode = 'DKN02', detail = 'meeting_past';
-  end if;
-  if p_meeting is null and (select count(*) from public.me_meetings m
-                             where m.organiser = v_me and m.cancelled_at is null and m.ends_at > now()) >= 200 then
-    raise exception 'at most 200 meetings to come' using errcode = 'DKN02', detail = 'meeting_count';
-  end if;
   if p_meeting is not null then
     select * into v_row from public.me_meetings m
      where m.id = p_meeting and m.organiser = v_me and m.cancelled_at is null for update;
     if not found then
       raise exception 'no such meeting' using errcode = 'DKN04', detail = 'meeting_not_found';
     end if;
+  end if;
+  -- a meeting is set from now on: a new one, and a moved one (one left at its times keeps them, even once past)
+  if (p_meeting is null or p_starts_at <> v_row.starts_at or p_ends_at <> v_row.ends_at)
+     and p_starts_at < now() - interval '1 hour' then
+    raise exception 'a meeting starts from now on' using errcode = 'DKN02', detail = 'meeting_past';
+  end if;
+  -- at most 200 to come: counted for a new meeting and for one that ended and is set again
+  if (p_meeting is null or v_row.ends_at <= now())
+     and (select count(*) from public.me_meetings m
+           where m.organiser = v_me and m.cancelled_at is null and m.ends_at > now()) >= 200 then
+    raise exception 'at most 200 meetings to come' using errcode = 'DKN02', detail = 'meeting_count';
   end if;
   -- every guest, new or kept, is asked again: someone who since stopped allowing it leaves the meeting unannounced; a
   -- new one who does not allow it is refused, in the same words as someone who does not exist

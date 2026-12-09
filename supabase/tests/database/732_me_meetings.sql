@@ -7,7 +7,7 @@
 -- said so, and takes no answer. A stranger, a guest who is not its organiser and an assistant cannot read or change
 -- it, and nobody reads the tables. The person's own export carries the meetings. Rolled back.
 begin;
-select plan(33);
+select plan(35);
 
 create or replace function pg_temp.seed() returns void language plpgsql as $seed$
 declare
@@ -154,7 +154,24 @@ select pg_temp.act('a1');
 set local role authenticated;
 select is(left(pg_temp.err($$select pg_temp.save(null, array[pg_temp.u('a2')], -48)$$), 5), 'DKN02',
           'a new meeting does not start in the past');
+select is(left(pg_temp.err(format('select pg_temp.save(%L, array[pg_temp.u(''a2'')], -48)', (select id from meet))), 5),
+          'DKN02', 'nor is a meeting moved into the past');
 reset role;
+-- an ended meeting set again counts among the 200 to come
+insert into public.me_meetings (organiser, title, starts_at, ends_at, place, link, note)
+select pg_temp.u('a1'), 'Filler', now() + make_interval(days => 2), now() + make_interval(days => 2, hours => 1), '', '', ''
+  from generate_series(1, 199);
+insert into public.me_meetings (organiser, title, starts_at, ends_at, place, link, note)
+values (pg_temp.u('a1'), 'Ended', now() - interval '3 days', now() - interval '3 days' + interval '1 hour', '', '', '');
+create temp table ended as select id from public.me_meetings where title = 'Ended';
+grant all on ended to authenticated;
+select pg_temp.act('a1');
+set local role authenticated;
+select is(left(pg_temp.err(format('select pg_temp.save(%L, array[]::uuid[])',
+                                  (select id from ended))), 5),
+          'DKN02', 'an ended meeting set again is held to the 200 to come');
+reset role;
+delete from public.me_meetings where title in ('Filler', 'Ended');
 insert into public.account_field_audience (user_id, field, audience) values (pg_temp.u('a3'), 'reachability', 'nobody');
 select pg_temp.act('a1');
 set local role authenticated;
