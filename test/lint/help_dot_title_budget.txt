@@ -2,7 +2,7 @@
 # Only falls: test/lint/help_dot_title_budget_test.dart explains and records.
 7 lib/features/events/presentation/widgets/policy_editor_sheet.dart
 1 lib/features/events/presentation/widgets/validation_policy_card.dart
-2 lib/features/money/presentation/screens/legal_identity_screen.dart
+1 lib/features/money/presentation/screens/legal_identity_screen.dart
 1 lib/features/money/presentation/screens/my_payment_terms_screen.dart
 1 lib/features/money/presentation/widgets/dunning_rules_dialog.dart
 1 lib/features/profile/presentation/screens/personal_info_screen.dart

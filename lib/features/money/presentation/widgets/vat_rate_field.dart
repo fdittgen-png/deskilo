@@ -120,10 +120,13 @@ class SupplyClassField extends ConsumerWidget {
     // #4441 — a class this app does not know is shown as such and kept: it
     // is not offered, and no other class stands in for it.
     if (value == SupplyClass.unknown) {
-      return InputDecorator(
+      return AppDropdownField<SupplyClass>(
         key: const ValueKey('supply-class-unknown'),
-        decoration: InputDecoration(labelText: l10n.supplyClassLabel),
-        child: Text(l10n.supplyClassUnknown),
+        label: l10n.supplyClassLabel,
+        value: SupplyClass.unknown,
+        items: [(SupplyClass.unknown, l10n.supplyClassUnknown)],
+        // shown and kept, never chosen
+        onChanged: null,
       );
     }
     // #4704 -- the kit's dropdown: each class says how it is taxed under its name

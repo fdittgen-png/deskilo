@@ -25,7 +25,11 @@ class AppDropdownField<T> extends StatelessWidget {
     this.helper,
     this.details,
     this.itemKey,
+    this.help,
   });
+
+  /// #4662 -- a help symbol at the end of the field, for a choice the guide explains on its own.
+  final Widget? help;
 
   /// #4704 -- a line under the field saying what the choice decides.
   final String? helper;
@@ -59,7 +63,13 @@ class AppDropdownField<T> extends StatelessWidget {
       isExpanded: true,
       initialValue: value,
       focusNode: fieldKey == null ? null : scope?.focusNodeFor?.call(fieldKey!),
-      decoration: InputDecoration(labelText: label, errorText: shown, helperText: helper, helperMaxLines: 5),
+      decoration: InputDecoration(
+        labelText: label,
+        errorText: shown,
+        helperText: helper,
+        helperMaxLines: 5,
+        suffixIcon: help,
+      ),
       hint: hint == null ? null : Text(hint!),
       selectedItemBuilder: describe == null
           ? null
