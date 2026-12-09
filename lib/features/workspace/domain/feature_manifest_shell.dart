@@ -14,12 +14,13 @@ const Map<WorkspaceFeature, FeatureManifestEntry> shellFeatureManifest = {
     defaultOn: false,
   ),
   // #4735 — the person's own calendar: every date of every business they are connected to, in Me. The person's layer is
-  // the installation's decision, read from the feature set the installation serves (as personalShell); asked for.
+  // the installation's decision, read from the feature set the installation serves (as personalShell). On by default
+  // (owner, 9 Dec): the platform owner can switch it off for the installation.
   WorkspaceFeature.meCalendar: FeatureManifestEntry(
     feature: WorkspaceFeature.meCalendar,
     surface: FeatureSurface.everywhere,
     tier: FeatureTier.platform,
-    defaultOn: false,
+    defaultOn: true,
     since: 1130,
   ),
 };

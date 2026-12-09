@@ -361,7 +361,7 @@ Vous appartenez à plusieurs espaces et voulez votre propre ordre. Les cœurs, l
 
 **Public:** Tout le monde
 
-Un seul agenda réunit les dates de toutes les entreprises auxquelles vous êtes lié : vos réservations et les cours que vous suivez ou donnez, les demandes en attente et les décisions prises, et les factures et relances qu'une entreprise vous a envoyées, même si vous n'en êtes pas membre. Votre installation le propose ou non : son opérateur l'active dans [Profils](app:/profiles) → **Tous les espaces (opérateur de la plateforme)** → **Fonctions de cette installation** → **Votre agenda**.
+Un seul agenda réunit les dates de toutes les entreprises auxquelles vous êtes lié : vos réservations et les cours que vous suivez ou donnez, les demandes en attente et les décisions prises, et les factures et relances qu'une entreprise vous a envoyées, même si vous n'en êtes pas membre. Il est activé par défaut ; l'opérateur de la plateforme peut le désactiver pour toute l'installation dans [Profils](app:/profiles) → **Tous les espaces (opérateur de la plateforme)** → **Fonctions de cette installation** → **Votre agenda**.
 
 **Étapes**
 

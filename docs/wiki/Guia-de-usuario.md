@@ -378,7 +378,7 @@ Usted pertenece a varios espacios y quiere su propio orden. Los corazones, los g
 
 **Público:** Todos
 
-Un solo calendario reúne las fechas de todas las empresas con las que está vinculado: sus reservas y las clases a las que asiste o que imparte, las solicitudes pendientes y las decisiones tomadas, y las facturas y recordatorios que una empresa le ha enviado, aunque no sea miembro. Su instalación lo ofrece o no: su operador lo activa en [Perfiles](https://fdittgen-png.github.io/deskilo/#/profiles) → **Todos los espacios (operador de la plataforma)** → **Funciones de esta instalación** → **Su calendario**.
+Un solo calendario reúne las fechas de todas las empresas con las que está vinculado: sus reservas y las clases a las que asiste o que imparte, las solicitudes pendientes y las decisiones tomadas, y las facturas y recordatorios que una empresa le ha enviado, aunque no sea miembro. Está activado por defecto; el operador de la plataforma puede desactivarlo para toda la instalación en [Perfiles](https://fdittgen-png.github.io/deskilo/#/profiles) → **Todos los espacios (operador de la plataforma)** → **Funciones de esta instalación** → **Su calendario**.
 
 **Pasos**
 

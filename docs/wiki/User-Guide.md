@@ -378,7 +378,7 @@ You belong to several spaces and want your own order. Hearts, groups, stars and 
 
 **Audience:** Everyone
 
-One calendar holds the dates of every business you are connected to: your bookings and the classes you attend or teach, the requests you are waiting on and the decisions taken on them, and the invoices and reminders a business sent you even where you are not a member. Your installation offers it or not: its platform owner switches it on in [Profiles](https://fdittgen-png.github.io/deskilo/#/profiles) → **Every workspace (platform owner)** → **Features of this installation** → **Your calendar**.
+One calendar holds the dates of every business you are connected to: your bookings and the classes you attend or teach, the requests you are waiting on and the decisions taken on them, and the invoices and reminders a business sent you even where you are not a member. It is on by default; the platform owner can switch it off for the whole installation in [Profiles](https://fdittgen-png.github.io/deskilo/#/profiles) → **Every workspace (platform owner)** → **Features of this installation** → **Your calendar**.
 
 **Steps**
 

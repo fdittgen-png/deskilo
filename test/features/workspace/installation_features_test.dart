@@ -96,6 +96,9 @@ void main() {
         builtIn.contains(WorkspaceFeature.meCalendar),
         reason: 'a server before 1135 answers no key',
       );
+      // #4735 -- the owner's decision (9 Dec): the calendar is on until the installation says otherwise
+      expect(builtIn.contains(WorkspaceFeature.meCalendar), isTrue);
+      expect(builtIn.contains(WorkspaceFeature.personalShell), isFalse);
     },
   );
 

@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- #4735: the installation's own features. Unchosen, each is the registry's default; the platform owner switches one, and
+-- #4735: the installation's own features. Unchosen, each is the registry's default (the calendar on since 1135, the shell off); the platform owner switches one, and
 -- every signed-in person reads the choice; a member, an assistant and nobody signed in cannot switch it, nor can
 -- anyone switch a flag that is a business's. Rolled back.
 begin;
@@ -23,7 +23,7 @@ grant execute on all functions in schema pg_temp to authenticated, anon;
 
 select pg_temp.act('a2');
 set local role authenticated;
-select is(public.installation_features_v1(), '{"meCalendar": false, "personalShell": false}'::jsonb,
+select is(public.installation_features_v1(), '{"meCalendar": true, "personalShell": false}'::jsonb,
           'unchosen, each is the registry''s default');
 reset role;
 
@@ -46,7 +46,7 @@ reset role;
 
 select pg_temp.act('a1');
 set local role authenticated;
-select is(public.set_installation_feature_v1('meCalendar', true) ->> 'meCalendar', 'true', 'the platform owner switches it on');
+select is(public.set_installation_feature_v1('meCalendar', false) ->> 'meCalendar', 'false', 'the platform owner switches it off');
 select is(pg_temp.err($$select public.set_installation_feature_v1('invoicing', false)$$), 'DKN02',
           'a business''s flag is not the installation''s');
 select is(pg_temp.err($$select count(*) from public.installation_features$$), '42501', 'nobody reads the table');
@@ -54,7 +54,7 @@ reset role;
 
 select pg_temp.act('a2');
 set local role authenticated;
-select is(public.installation_features_v1() ->> 'meCalendar', 'true', 'everyone reads the choice');
+select is(public.installation_features_v1() ->> 'meCalendar', 'false', 'everyone reads the choice');
 reset role;
 set local role anon;
 select is(pg_temp.err($$select public.set_installation_feature_v1('personalShell', true)$$)
