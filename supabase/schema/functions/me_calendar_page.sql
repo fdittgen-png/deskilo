@@ -75,7 +75,8 @@ begin
            null, null, null
       from public.me_meetings mt
       left join public.me_meeting_guests gu on gu.meeting_id = mt.id and gu.user_id = p_me
-     where (mt.organiser = p_me or (gu.user_id is not null and gu.answer <> 'declined'))
+     where (mt.organiser = p_me or (gu.user_id is not null and gu.answer <> 'declined'
+                                    and not public.account_blocked_between(mt.organiser, p_me)))
        and mt.starts_at < p_to and mt.ends_at > p_from
   ),
   page as (

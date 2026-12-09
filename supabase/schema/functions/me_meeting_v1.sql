@@ -17,7 +17,8 @@ begin
     v_mine := v_row.organiser = v_me;
     select g.answer into v_answer from public.me_meeting_guests g where g.meeting_id = v_row.id and g.user_id = v_me;
   end if;
-  if v_row.id is null or not (v_mine or v_answer is not null) then
+  if v_row.id is null or not (v_mine or (v_answer is not null
+                                          and not public.account_blocked_between(v_row.organiser, v_me))) then
     raise exception 'no such meeting' using errcode = 'DKN04', detail = 'meeting_not_found';
   end if;
   return jsonb_build_object(
@@ -28,7 +29,8 @@ begin
         (select coalesce(jsonb_agg(jsonb_build_object('id', g.user_id, 'name', public.me_meeting_name(g.user_id),
                                                       'answer', g.answer) order by public.me_meeting_name(g.user_id)),
                          '[]'::jsonb)
-           from public.me_meeting_guests g where g.meeting_id = v_row.id)
+           from public.me_meeting_guests g where g.meeting_id = v_row.id
+            and public.account_field_visible_to(g.user_id, 'identity', v_me))
       else
         (select coalesce(jsonb_agg(jsonb_build_object('name', public.me_meeting_name(g.user_id))
                                    order by public.me_meeting_name(g.user_id)), '[]'::jsonb)
@@ -36,7 +38,9 @@ begin
           where g.meeting_id = v_row.id and g.user_id <> v_me
             and public.account_field_visible_to(g.user_id, 'identity', v_me))
       end,
-    'other_guests', case when v_mine then 0 else
+    'other_guests', case when v_mine then
+        (select count(*) from public.me_meeting_guests g
+          where g.meeting_id = v_row.id and not public.account_field_visible_to(g.user_id, 'identity', v_me)) else
         (select count(*) from public.me_meeting_guests g
           where g.meeting_id = v_row.id and g.user_id <> v_me
             and not public.account_field_visible_to(g.user_id, 'identity', v_me)) end);

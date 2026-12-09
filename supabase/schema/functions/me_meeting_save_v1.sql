@@ -21,6 +21,13 @@ begin
     raise exception 'a meeting has a title, ends after it starts within a week, and at most 50 guests'
       using errcode = 'DKN02', detail = 'meeting_fields';
   end if;
+  if p_meeting is null and p_starts_at < now() - interval '1 hour' then
+    raise exception 'a new meeting starts from now on' using errcode = 'DKN02', detail = 'meeting_past';
+  end if;
+  if p_meeting is null and (select count(*) from public.me_meetings m
+                             where m.organiser = v_me and m.cancelled_at is null and m.ends_at > now()) >= 200 then
+    raise exception 'at most 200 meetings to come' using errcode = 'DKN02', detail = 'meeting_count';
+  end if;
   if p_meeting is not null then
     select * into v_row from public.me_meetings m
      where m.id = p_meeting and m.organiser = v_me and m.cancelled_at is null for update;
@@ -28,9 +35,20 @@ begin
       raise exception 'no such meeting' using errcode = 'DKN04', detail = 'meeting_not_found';
     end if;
   end if;
+  -- every guest, new or kept, is asked again: someone who since stopped allowing it leaves the meeting unannounced; a
+  -- new one who does not allow it is refused, in the same words as someone who does not exist
+  v_guests := coalesce((select array_agg(g) from unnest(v_guests) g
+                         where public.me_meeting_may_invite(v_me, g)
+                            or not exists (select 1 from public.me_meeting_guests k
+                                            where k.meeting_id = p_meeting and k.user_id = g)), '{}');
   foreach v_new in array v_guests loop
-    if not exists (select 1 from public.me_meeting_guests g where g.meeting_id = p_meeting and g.user_id = v_new)
-       and not public.me_meeting_may_invite(v_me, v_new) then
+    if not public.me_meeting_may_invite(v_me, v_new) then
+      raise exception 'this person cannot be invited' using errcode = 'DKN03', detail = 'guest_unavailable';
+    end if;
+    -- a guest holds at most 20 open invitations from one organiser
+    if (select count(*) from public.me_meeting_guests k join public.me_meetings m on m.id = k.meeting_id
+         where k.user_id = v_new and m.organiser = v_me and k.answer = 'pending' and m.cancelled_at is null
+           and m.ends_at > now() and m.id is distinct from p_meeting) >= 20 then
       raise exception 'this person cannot be invited' using errcode = 'DKN03', detail = 'guest_unavailable';
     end if;
   end loop;

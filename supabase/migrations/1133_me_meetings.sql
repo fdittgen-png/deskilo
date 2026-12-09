@@ -13,8 +13,11 @@
 --   * Each guest (`me_meeting_guests`) sees the meeting in their own calendar and accepts or declines it. What a guest
 --     sees of the other guests is what each of them lets them see of their name; the others are a number. The
 --     organiser sees every guest and their answer.
---   * A new time asks every guest again; a meeting called off stays in every guest's calendar, said so, and leaves the
---     calendar address (the feed).
+--   * A new time asks every guest again; a meeting called off stays in every guest's calendar, said so. The calendar
+--     address (the feed) carries only the meetings the person arranged or accepted.
+--   * Each save asks every guest again: one who since stopped allowing it leaves the meeting unannounced. A guest who
+--     blocked the organiser no longer sees it. A new meeting starts from now on; an organiser holds at most 200 meetings
+--     to come, and a guest at most 20 open invitations from one organiser.
 --   * `me_meeting_invitable_v1`, `me_meeting_save_v1`, `me_meeting_cancel_v1`, `me_meeting_answer_v1`, `me_meeting_v1`:
 --     the person signed in only, never an assistant. A meeting the caller neither arranged nor was invited to is
 --     "no such meeting", as one that does not exist.
@@ -129,6 +132,13 @@ begin
     raise exception 'a meeting has a title, ends after it starts within a week, and at most 50 guests'
       using errcode = 'DKN02', detail = 'meeting_fields';
   end if;
+  if p_meeting is null and p_starts_at < now() - interval '1 hour' then
+    raise exception 'a new meeting starts from now on' using errcode = 'DKN02', detail = 'meeting_past';
+  end if;
+  if p_meeting is null and (select count(*) from public.me_meetings m
+                             where m.organiser = v_me and m.cancelled_at is null and m.ends_at > now()) >= 200 then
+    raise exception 'at most 200 meetings to come' using errcode = 'DKN02', detail = 'meeting_count';
+  end if;
   if p_meeting is not null then
     select * into v_row from public.me_meetings m
      where m.id = p_meeting and m.organiser = v_me and m.cancelled_at is null for update;
@@ -136,9 +146,20 @@ begin
       raise exception 'no such meeting' using errcode = 'DKN04', detail = 'meeting_not_found';
     end if;
   end if;
+  -- every guest, new or kept, is asked again: someone who since stopped allowing it leaves the meeting unannounced; a
+  -- new one who does not allow it is refused, in the same words as someone who does not exist
+  v_guests := coalesce((select array_agg(g) from unnest(v_guests) g
+                         where public.me_meeting_may_invite(v_me, g)
+                            or not exists (select 1 from public.me_meeting_guests k
+                                            where k.meeting_id = p_meeting and k.user_id = g)), '{}');
   foreach v_new in array v_guests loop
-    if not exists (select 1 from public.me_meeting_guests g where g.meeting_id = p_meeting and g.user_id = v_new)
-       and not public.me_meeting_may_invite(v_me, v_new) then
+    if not public.me_meeting_may_invite(v_me, v_new) then
+      raise exception 'this person cannot be invited' using errcode = 'DKN03', detail = 'guest_unavailable';
+    end if;
+    -- a guest holds at most 20 open invitations from one organiser
+    if (select count(*) from public.me_meeting_guests k join public.me_meetings m on m.id = k.meeting_id
+         where k.user_id = v_new and m.organiser = v_me and k.answer = 'pending' and m.cancelled_at is null
+           and m.ends_at > now() and m.id is distinct from p_meeting) >= 20 then
       raise exception 'this person cannot be invited' using errcode = 'DKN03', detail = 'guest_unavailable';
     end if;
   end loop;
@@ -196,7 +217,8 @@ begin
   end if;
   update public.me_meeting_guests g set answer = p_answer, answered_at = now()
    where g.meeting_id = p_meeting and g.user_id = v_me
-     and exists (select 1 from public.me_meetings m where m.id = g.meeting_id and m.cancelled_at is null);
+     and exists (select 1 from public.me_meetings m where m.id = g.meeting_id and m.cancelled_at is null
+                   and not public.account_blocked_between(m.organiser, v_me));
   if not found then
     raise exception 'no such meeting' using errcode = 'DKN04', detail = 'meeting_not_found';
   end if;
@@ -222,7 +244,8 @@ begin
     v_mine := v_row.organiser = v_me;
     select g.answer into v_answer from public.me_meeting_guests g where g.meeting_id = v_row.id and g.user_id = v_me;
   end if;
-  if v_row.id is null or not (v_mine or v_answer is not null) then
+  if v_row.id is null or not (v_mine or (v_answer is not null
+                                          and not public.account_blocked_between(v_row.organiser, v_me))) then
     raise exception 'no such meeting' using errcode = 'DKN04', detail = 'meeting_not_found';
   end if;
   return jsonb_build_object(
@@ -233,7 +256,8 @@ begin
         (select coalesce(jsonb_agg(jsonb_build_object('id', g.user_id, 'name', public.me_meeting_name(g.user_id),
                                                       'answer', g.answer) order by public.me_meeting_name(g.user_id)),
                          '[]'::jsonb)
-           from public.me_meeting_guests g where g.meeting_id = v_row.id)
+           from public.me_meeting_guests g where g.meeting_id = v_row.id
+            and public.account_field_visible_to(g.user_id, 'identity', v_me))
       else
         (select coalesce(jsonb_agg(jsonb_build_object('name', public.me_meeting_name(g.user_id))
                                    order by public.me_meeting_name(g.user_id)), '[]'::jsonb)
@@ -241,7 +265,9 @@ begin
           where g.meeting_id = v_row.id and g.user_id <> v_me
             and public.account_field_visible_to(g.user_id, 'identity', v_me))
       end,
-    'other_guests', case when v_mine then 0 else
+    'other_guests', case when v_mine then
+        (select count(*) from public.me_meeting_guests g
+          where g.meeting_id = v_row.id and not public.account_field_visible_to(g.user_id, 'identity', v_me)) else
         (select count(*) from public.me_meeting_guests g
           where g.meeting_id = v_row.id and g.user_id <> v_me
             and not public.account_field_visible_to(g.user_id, 'identity', v_me)) end);
@@ -251,7 +277,7 @@ revoke execute on function public.me_meeting_v1(uuid) from public, anon;
 grant execute on function public.me_meeting_v1(uuid) to authenticated;
 
 -- ── the calendar reads the meetings too
--- restates 1132: 15 of 100 lines change
+-- restates 1132: 16 of 101 lines change
 create or replace function public.me_calendar_page(p_me uuid, p_from timestamptz, p_to timestamptz,
                                                    p_after_at timestamptz default null, p_after_key text default null,
                                                    p_limit integer default 200)
@@ -325,7 +351,8 @@ begin
            null, null, null
       from public.me_meetings mt
       left join public.me_meeting_guests gu on gu.meeting_id = mt.id and gu.user_id = p_me
-     where (mt.organiser = p_me or (gu.user_id is not null and gu.answer <> 'declined'))
+     where (mt.organiser = p_me or (gu.user_id is not null and gu.answer <> 'declined'
+                                    and not public.account_blocked_between(mt.organiser, p_me)))
        and mt.starts_at < p_to and mt.ends_at > p_from
   ),
   page as (
@@ -389,7 +416,8 @@ begin
   end loop;
   for v_item in select value from jsonb_array_elements(v_items) loop
     -- a meeting called off leaves the other calendar
-    continue when v_item ->> 'kind' = 'meeting' and v_item ->> 'state' = 'cancelled';
+    -- and one the person has not accepted stays out of it: only what they arranged or said yes to
+    continue when v_item ->> 'kind' = 'meeting' and v_item ->> 'state' not in ('organiser', 'accepted');
     if v_row.detail = 'busy' then
       -- busy: only what takes the person's time, with no word of what or where
       continue when v_item ->> 'until' is null;

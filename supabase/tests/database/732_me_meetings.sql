@@ -7,7 +7,7 @@
 -- said so, and takes no answer. A stranger, a guest who is not its organiser and an assistant cannot read or change
 -- it, and nobody reads the tables. The person's own export carries the meetings. Rolled back.
 begin;
-select plan(27);
+select plan(33);
 
 create or replace function pg_temp.seed() returns void language plpgsql as $seed$
 declare
@@ -66,7 +66,9 @@ create or replace function pg_temp.cal_state() returns text language sql as $$
                               -> 'items') i where i ->> 'kind' = 'meeting'
 $$;
 create temp table meet (id uuid);
+create temp table feed_tok (t text);
 grant all on meet to authenticated;
+grant all on feed_tok to authenticated;
 grant execute on all functions in schema pg_temp to authenticated;
 
 -- ── whom the organiser may invite ────────────────────────────────────────
@@ -103,7 +105,18 @@ select is((select public.me_meeting_v1((select id from meet)) -> 'guests'), '[]'
 select is((select (public.me_meeting_v1((select id from meet)) ->> 'other_guests')::int), 1, 'only that there is one more');
 select is(pg_temp.cal_state(), 'pending@' || to_char((date_trunc('day', now()) + make_interval(hours => 10)) at time zone 'UTC', 'HH24'),
           'the meeting is in the guest''s calendar, waiting for their answer');
+insert into feed_tok select public.me_calendar_feed_rotate_v1() ->> 'token';
+reset role;
+select is((select count(*)::int from jsonb_array_elements(public.me_calendar_feed_read_v1((select t from feed_tok)) -> 'items')),
+          0, 'a meeting the guest has not accepted stays out of their calendar address');
+select pg_temp.act('a2');
+set local role authenticated;
 select is((public.me_meeting_answer_v1((select id from meet), 'accepted') ->> 'answer'), 'accepted', 'the guest accepts');
+reset role;
+select is((select count(*)::int from jsonb_array_elements(public.me_calendar_feed_read_v1((select t from feed_tok)) -> 'items')),
+          1, 'accepted, it is in their calendar address');
+select pg_temp.act('a2');
+set local role authenticated;
 select is(pg_temp.err(format('select public.me_meeting_save_v1(%L, ''Mine now'', now(), now() + interval ''1 hour'', '''', '''', '''', null)',
                              (select id from meet))),
           'DKN04 no such meeting', 'a guest does not change the meeting');
@@ -136,12 +149,34 @@ set local role authenticated;
 select is(left(pg_temp.err($$select public.me_meeting_invitable_v1()$$), 5), 'DKN01', 'an assistant arranges nothing');
 reset role;
 
+-- ── a start in the past, consent withdrawn, a block ──────────────────────
+select pg_temp.act('a1');
+set local role authenticated;
+select is(left(pg_temp.err($$select pg_temp.save(null, array[pg_temp.u('a2')], -48)$$), 5), 'DKN02',
+          'a new meeting does not start in the past');
+reset role;
+insert into public.account_field_audience (user_id, field, audience) values (pg_temp.u('a3'), 'reachability', 'nobody');
+select pg_temp.act('a1');
+set local role authenticated;
+select pg_temp.save((select id from meet), array[pg_temp.u('a2'), pg_temp.u('a3')]);
+select is((select jsonb_array_length(public.me_meeting_v1((select id from meet)) -> 'guests')), 1,
+          'a guest who since stopped allowing it leaves the meeting when it is next saved');
+reset role;
+insert into public.account_blocks (blocker, blocked) values (pg_temp.u('a2'), pg_temp.u('a1'));
+select pg_temp.act('a2');
+set local role authenticated;
+select is(pg_temp.err(format('select public.me_meeting_v1(%L)', (select id from meet))), 'DKN04 no such meeting',
+          'a guest who blocked the organiser no longer sees the meeting');
+select is(pg_temp.cal_state(), '', 'nor finds it in their calendar');
+reset role;
+delete from public.account_blocks where blocker = pg_temp.u('a2');
+
 -- ── a new time, a meeting called off ─────────────────────────────────────
 select pg_temp.act('a1');
 set local role authenticated;
-select pg_temp.save((select id from meet), array[pg_temp.u('a2'), pg_temp.u('a3')], 14);
+select pg_temp.save((select id from meet), array[pg_temp.u('a2')], 14);
 select is((select string_agg(g ->> 'answer', ',') from jsonb_array_elements(public.me_meeting_v1((select id from meet)) -> 'guests') g),
-          'pending,pending', 'a new time asks every guest again');
+          'pending', 'a new time asks the guest again');
 select is((public.me_meeting_cancel_v1((select id from meet)) ->> 'cancelled')::boolean, true, 'the organiser calls it off');
 select is((select jsonb_array_length(public.export_my_personal_data_v1() -> 'meetings')), 1,
           'the organiser''s own export carries the meeting');
