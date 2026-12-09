@@ -30,7 +30,6 @@ const List<SetupLevel> moneyLevels = [
       WorkspaceFeature.invoicing,
       WorkspaceFeature.workspaceStatus,
       WorkspaceFeature.usageReport,
-      WorkspaceFeature.letterStandard,
       // #3673 — invoices by e-mail, with the same sender.
       WorkspaceFeature.invoiceEmail,
       WorkspaceFeature

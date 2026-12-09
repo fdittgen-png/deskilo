@@ -66,6 +66,8 @@ final List<SetupAddition> setupAdditions = [
       WorkspaceFeature.reportTexts,
       WorkspaceFeature.reportLayouts,
       WorkspaceFeature.reportDesigner,
+      // the manifest makes the letter standard a child of the layouts: it goes with them
+      WorkspaceFeature.letterStandard,
     },
   ),
   SetupAddition('stock', process: SetupProcess.purchases, needs: 'expenses', features: stockAdditionFeatures()),

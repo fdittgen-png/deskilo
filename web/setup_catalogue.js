@@ -2381,6 +2381,7 @@ window.SETUP_LEVELS={
     "reportDesignExchange",
     "reportLayouts",
     "reportTexts",
+    "letterStandard",
     "reportDesigner"
    ]
   },
@@ -2457,10 +2458,6 @@ window.SETUP_LEVELS={
   "several_rooms_or_sites": {
    "process": "bookings",
    "level": "resources"
-  },
-  "door_tablet": {
-   "process": "bookings",
-   "level": "measured"
   },
   "public_page": {
    "process": "presentation",
@@ -2609,7 +2606,6 @@ window.SETUP_LEVELS={
       "workspaceStatus",
       "memberPaymentTerms",
       "usageReport",
-      "letterStandard",
       "subscriptionInvoices",
       "usageInvoices",
       "invoiceSettlement",
@@ -2886,7 +2882,7 @@ window.SETUP_LEVELS={
  "rules": {
   "bookings": [
    {
-    "level": "measured",
+    "level": "simple",
     "reason": "door_tablet",
     "any": [
      "door_tablet"
