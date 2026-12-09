@@ -31,6 +31,7 @@ import '../../../core/ui/calendar/calendar_view.dart';
 import '../../../core/ui/calendar/calendar_view_bar.dart';
 import '../../../core/ui/calendar/calendar_week_strip.dart';
 import '../../../core/ui/dropdown_field.dart';
+import '../../../core/ui/edge_fade_scroll.dart';
 import '../../../core/ui/kit/page_back_button.dart';
 import '../domain/me_calendar.dart';
 import '../domain/me_calendar_feed.dart';
@@ -320,9 +321,9 @@ class _MeCalendarBody extends StatelessWidget {
               // seven days a finger wide each, with their margins; narrower, the week scrolls sideways
               const fit = DateTime.daysPerWeek * (kMinInteractiveDimension + AppSpacing.xs) + 2 * AppSpacing.sm;
               if (box.maxWidth >= fit) return strip; // content-fit: seven finger-wide days
-              return SingleChildScrollView(
+              // the week fades at the edge it continues past
+              return EdgeFadeScroll(
                 key: const ValueKey('me-calendar-week-scroll'),
-                scrollDirection: Axis.horizontal,
                 child: SizedBox(width: fit, child: strip),
               );
             },
