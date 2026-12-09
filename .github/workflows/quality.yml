@@ -667,7 +667,8 @@ jobs:
     # #3166 — before the four-way split: 22.8 min (money and workspace)
     # and 22.7 min (other); after it 809-1157 s per job over three green
     # runs (largest 19.3 min). 30 minutes leaves 55 % headroom.
-    timeout-minutes: 30
+    # #4746 — run 48358988855 (9 Dec 2026): 28:08 of 30 min. 40 stops the cuts at no runner cost; past 35, split it.
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       # subosito/flutter-action v2.23.0, pinned to its commit.
@@ -752,7 +753,8 @@ jobs:
     # #3166 — before the four-way split: 22.8 min (money and workspace)
     # and 22.7 min (other); after it 809-1157 s per job over three green
     # runs (largest 19.3 min). 30 minutes leaves 55 % headroom.
-    timeout-minutes: 30
+    # #4746 — run 48358988855 (9 Dec 2026): 27:03 of 30 min. 40 stops the cuts at no runner cost; past 35, split it.
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
@@ -840,7 +842,8 @@ jobs:
     # #3166 — before the four-way split: 22.8 min (money and workspace)
     # and 22.7 min (other); after it 809-1157 s per job over three green
     # runs (largest 19.3 min). 30 minutes leaves 55 % headroom.
-    timeout-minutes: 30
+    # #4746 — run 48358988855 (9 Dec 2026): 27:00 of 30 min. 40 stops the cuts at no runner cost; past 35, split it.
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
@@ -924,7 +927,8 @@ jobs:
     # #3166 — before the four-way split: 22.8 min (money and workspace)
     # and 22.7 min (other); after it 809-1157 s per job over three green
     # runs (largest 19.3 min). 30 minutes leaves 55 % headroom.
-    timeout-minutes: 30
+    # #4746 — run 48358988855 (9 Dec 2026): 28:09 of 30 min. 40 stops the cuts at no runner cost; past 35, split it.
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
