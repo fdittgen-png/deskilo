@@ -1,0 +1,19 @@
+{
+  "setupAdditionsTitle": "Aggiunte",
+  "setupAdditionDoorTablet": "Un tablet all'ingresso",
+  "setupAdditionDoorTabletDesc": "I membri si registrano all'ingresso con un badge, un codice QR o la loro foto.",
+  "setupAdditionPaymentReminders": "Solleciti di pagamento",
+  "setupAdditionPaymentRemindersDesc": "Solleciti per le fatture non pagate, secondo un calendario, via e-mail.",
+  "setupAdditionCarnets": "Carnet",
+  "setupAdditionCarnetsDesc": "Carnet di visite prepagati, venduti e usati.",
+  "setupAdditionGuestPasses": "Pass ospiti",
+  "setupAdditionGuestPassesDesc": "Pass per gli ospiti dei membri.",
+  "setupAdditionReportDesign": "Impaginazione dei documenti",
+  "setupAdditionReportDesignDesc": "I Suoi layout e testi per fatture e lettere.",
+  "setupAdditionStock": "Magazzino",
+  "setupAdditionStockDesc": "Merci in magazzino: lotti, inventari, etichette e consegne.",
+  "setupAdditionCustom": "Personalizzato: alcune sue funzioni sono attive, altre no; resta così finché non lo cambia.",
+  "setupAdditionSuggested": "Proposto con le Sue fatture: lo attivi se Le serve.",
+  "setupAdditionConflict": "Serve prima: {features}",
+  "setupAdditionUnsupported": "Sconosciuto a questa versione dell'app: conservato così com'è."
+}

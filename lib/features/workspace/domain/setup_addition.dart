@@ -13,7 +13,12 @@ import 'workspace_feature.dart';
 
 /// One addition of a process.
 class SetupAddition {
-  const SetupAddition(this.id, {required this.process, required this.features, required this.needs});
+  const SetupAddition(
+    this.id, {
+    required this.process,
+    required this.features,
+    required this.needs,
+  });
 
   /// Stable id (`door_tablet`, `payment_reminders`, ...); the same id a journey, a file and a template store.
   final String id;
@@ -48,9 +53,18 @@ final List<SetupAddition> setupAdditions = [
     'payment_reminders',
     process: SetupProcess.money,
     needs: 'invoices',
-    features: {WorkspaceFeature.paymentReminders, WorkspaceFeature.dunning, WorkspaceFeature.reminderEmail},
+    features: {
+      WorkspaceFeature.paymentReminders,
+      WorkspaceFeature.dunning,
+      WorkspaceFeature.reminderEmail,
+    },
   ),
-  const SetupAddition('carnets', process: SetupProcess.money, needs: 'invoices', features: {WorkspaceFeature.carnets}),
+  const SetupAddition(
+    'carnets',
+    process: SetupProcess.money,
+    needs: 'invoices',
+    features: {WorkspaceFeature.carnets},
+  ),
   const SetupAddition(
     'guest_passes',
     process: SetupProcess.money,
@@ -70,7 +84,12 @@ final List<SetupAddition> setupAdditions = [
       WorkspaceFeature.letterStandard,
     },
   ),
-  SetupAddition('stock', process: SetupProcess.purchases, needs: 'expenses', features: stockAdditionFeatures()),
+  SetupAddition(
+    'stock',
+    process: SetupProcess.purchases,
+    needs: 'expenses',
+    features: stockAdditionFeatures(),
+  ),
 ];
 
 /// The stock addition: `stockManagement` and every feature whose parent chain reaches it, read from the manifest (a
@@ -83,7 +102,10 @@ Set<WorkspaceFeature> stockAdditionFeatures() {
     return false;
   }
 
-  return {for (final f in WorkspaceFeature.values) if (reaches(f)) f};
+  return {
+    for (final f in WorkspaceFeature.values)
+      if (reaches(f)) f,
+  };
 }
 
 /// The addition named [id]; null for one this app does not know (it stays visible as unsupported, never read as off).
@@ -101,7 +123,12 @@ const Map<SetupProcess, Map<String, Set<String>>> setupLegacyAdditions = {
     'measured': {'door_tablet'},
   },
   SetupProcess.money: {
-    'invoices': {'payment_reminders', 'carnets', 'guest_passes', 'report_design'},
+    'invoices': {
+      'payment_reminders',
+      'carnets',
+      'guest_passes',
+      'report_design',
+    },
   },
   SetupProcess.purchases: {
     'full': {'stock'},
@@ -111,17 +138,25 @@ const Map<SetupProcess, Map<String, Set<String>>> setupLegacyAdditions = {
 /// #3704 -- the additions [vector]'s levels carried in their earlier meaning: a process at or above a level of
 /// [setupLegacyAdditions] carried its additions. A preset keeps them, so its effective features stay as they were.
 Set<String> setupLegacyAdditionsOf(SetupLevelVector vector) {
-  int rank(SetupProcess p, String? level) => setupLevels[p]!.indexWhere((l) => l.id == level);
+  int rank(SetupProcess p, String? level) =>
+      setupLevels[p]!.indexWhere((l) => l.id == level);
   return {
-    for (final MapEntry(key: process, value: byLevel) in setupLegacyAdditions.entries)
+    for (final MapEntry(key: process, value: byLevel)
+        in setupLegacyAdditions.entries)
       for (final MapEntry(key: level, value: additions) in byLevel.entries)
-        if (vector[process] != null && rank(process, vector[process]) >= rank(process, level)) ...additions,
+        if (vector[process] != null &&
+            rank(process, vector[process]) >= rank(process, level))
+          ...additions,
   };
 }
 
 /// #3704 -- the features [level] of [process] switched on in its earlier meaning: its own and those of the additions it
 /// carried. The server's catalogue keeps this meaning for the readers that do not know additions yet.
-Set<WorkspaceFeature> setupLegacyLevelFeatures(SetupProcess process, SetupLevel level) => {
+Set<WorkspaceFeature> setupLegacyLevelFeatures(
+  SetupProcess process,
+  SetupLevel level,
+) => {
   ...level.features,
-  for (final id in setupLegacyAdditions[process]?[level.id] ?? const <String>{}) ...?setupAdditionOf(id)?.features,
+  for (final id in setupLegacyAdditions[process]?[level.id] ?? const <String>{})
+    ...?setupAdditionOf(id)?.features,
 };

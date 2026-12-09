@@ -50287,6 +50287,79 @@
   "@settlementVatNote": {
     "description": "Shown as a text in invoice detail sections (money)."
   },
+  "setupAdditionCarnets": "Carnets",
+  "@setupAdditionCarnets": {
+    "description": "#3704 the carnets addition's name"
+  },
+  "setupAdditionCarnetsDesc": "Prepaid carnets of visits, sold and used.",
+  "@setupAdditionCarnetsDesc": {
+    "description": "#3704 its sentence"
+  },
+  "setupAdditionConflict": "It needs first: {features}",
+  "@setupAdditionConflict": {
+    "description": "#3704 an addition switched on whose parent feature is off: what it needs first",
+    "placeholders": {
+      "features": {
+        "type": "String"
+      }
+    }
+  },
+  "setupAdditionCustom": "Custom: some of its features are on, some off; it stays as it is until you switch it.",
+  "@setupAdditionCustom": {
+    "description": "#3704 an addition with some of its features on: kept as it is"
+  },
+  "setupAdditionDoorTablet": "A tablet at the door",
+  "@setupAdditionDoorTablet": {
+    "description": "#3704 the door tablet addition's name"
+  },
+  "setupAdditionDoorTabletDesc": "Members sign in at the door with a badge, a QR code or their photo.",
+  "@setupAdditionDoorTabletDesc": {
+    "description": "#3704 the door tablet addition's sentence"
+  },
+  "setupAdditionGuestPasses": "Guest passes",
+  "@setupAdditionGuestPasses": {
+    "description": "#3704 the guest passes addition's name"
+  },
+  "setupAdditionGuestPassesDesc": "Passes for guests of members.",
+  "@setupAdditionGuestPassesDesc": {
+    "description": "#3704 its sentence"
+  },
+  "setupAdditionPaymentReminders": "Payment reminders",
+  "@setupAdditionPaymentReminders": {
+    "description": "#3704 the payment reminders addition's name"
+  },
+  "setupAdditionPaymentRemindersDesc": "Reminders for unpaid invoices, on a schedule, by e-mail.",
+  "@setupAdditionPaymentRemindersDesc": {
+    "description": "#3704 its sentence"
+  },
+  "setupAdditionReportDesign": "Report design",
+  "@setupAdditionReportDesign": {
+    "description": "#3704 the report design addition's name"
+  },
+  "setupAdditionReportDesignDesc": "Your own layouts and texts for invoices and letters.",
+  "@setupAdditionReportDesignDesc": {
+    "description": "#3704 its sentence"
+  },
+  "setupAdditionStock": "Stock",
+  "@setupAdditionStock": {
+    "description": "#3704 the stock addition's name"
+  },
+  "setupAdditionStockDesc": "Goods kept in stock: lots, counts, labels and deliveries.",
+  "@setupAdditionStockDesc": {
+    "description": "#3704 its sentence"
+  },
+  "setupAdditionSuggested": "Suggested with your invoices: switch it on if you need it.",
+  "@setupAdditionSuggested": {
+    "description": "#3704 an addition suggested by the invoices, left off"
+  },
+  "setupAdditionUnsupported": "Not known to this version of the app: kept as it is.",
+  "@setupAdditionUnsupported": {
+    "description": "#3704 an addition id this app version does not know: kept"
+  },
+  "setupAdditionsTitle": "Additions",
+  "@setupAdditionsTitle": {
+    "description": "#3704 the setup screen: the additions section's title"
+  },
   "setupAdvancedSettings": "Advanced settings",
   "@setupAdvancedSettings": {
     "description": "#3282 the collapsed section of the setup guide with the workspace settings, the feature switches and the plan editor."

@@ -38,19 +38,26 @@ Map<String, Object?> _setupLevelCatalogue() => {
       },
   ],
   'catalogue_version': setupAdditionsCatalogueVersion,
-  'additions': [
-    for (final a in setupAdditions)
-      {
-        'addition': a.id,
-        'process': a.process.name,
-        'needs': a.needs,
-        'features': [
-          for (final f in WorkspaceFeature.values)
-            if (a.features.contains(f)) f.dbKey,
-        ],
-      },
-  ],
-  'presets': [
+  'additions': _additionsJson(),
+  'presets': _presetsJson(),
+};
+
+/// #3704 -- the additions, each with its process, the level it needs and its features by stored key.
+List<Object?> _additionsJson() => [
+  for (final a in setupAdditions)
+    {
+      'addition': a.id,
+      'process': a.process.name,
+      'needs': a.needs,
+      'features': [
+        for (final f in WorkspaceFeature.values)
+          if (a.features.contains(f)) f.dbKey,
+      ],
+    },
+];
+
+/// The presets, each with its levels and the additions that keep its features as they were.
+List<Object?> _presetsJson() => [
     for (final preset in SetupPreset.values)
       {
         'preset': preset.name,
@@ -65,8 +72,7 @@ Map<String, Object?> _setupLevelCatalogue() => {
             if (setupLegacyAdditionsOf(setupPresets[preset]!).contains(a.id)) a.id,
         ],
       },
-  ],
-};
+  ];
 
 /// The statement a migration carries verbatim.
 String setupLevelCatalogueSql() =>

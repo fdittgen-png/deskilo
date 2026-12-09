@@ -39115,6 +39115,67 @@ class AppLocalizationsIt extends AppLocalizations {
       'Le righe e la loro IVA sono riprese dalle fatture raggruppate; la dichiarazione IVA conta gli originali una sola volta.';
 
   @override
+  String get setupAdditionCarnets => 'Carnet';
+
+  @override
+  String get setupAdditionCarnetsDesc =>
+      'Carnet di visite prepagati, venduti e usati.';
+
+  @override
+  String setupAdditionConflict(String features) {
+    return 'Serve prima: $features';
+  }
+
+  @override
+  String get setupAdditionCustom =>
+      'Personalizzato: alcune sue funzioni sono attive, altre no; resta così finché non lo cambia.';
+
+  @override
+  String get setupAdditionDoorTablet => 'Un tablet all\'ingresso';
+
+  @override
+  String get setupAdditionDoorTabletDesc =>
+      'I membri si registrano all\'ingresso con un badge, un codice QR o la loro foto.';
+
+  @override
+  String get setupAdditionGuestPasses => 'Pass ospiti';
+
+  @override
+  String get setupAdditionGuestPassesDesc => 'Pass per gli ospiti dei membri.';
+
+  @override
+  String get setupAdditionPaymentReminders => 'Solleciti di pagamento';
+
+  @override
+  String get setupAdditionPaymentRemindersDesc =>
+      'Solleciti per le fatture non pagate, secondo un calendario, via e-mail.';
+
+  @override
+  String get setupAdditionReportDesign => 'Impaginazione dei documenti';
+
+  @override
+  String get setupAdditionReportDesignDesc =>
+      'I Suoi layout e testi per fatture e lettere.';
+
+  @override
+  String get setupAdditionStock => 'Magazzino';
+
+  @override
+  String get setupAdditionStockDesc =>
+      'Merci in magazzino: lotti, inventari, etichette e consegne.';
+
+  @override
+  String get setupAdditionSuggested =>
+      'Proposto con le Sue fatture: lo attivi se Le serve.';
+
+  @override
+  String get setupAdditionUnsupported =>
+      'Sconosciuto a questa versione dell\'app: conservato così com\'è.';
+
+  @override
+  String get setupAdditionsTitle => 'Aggiunte';
+
+  @override
   String get setupAdvancedSettings => 'Impostazioni avanzate';
 
   @override
