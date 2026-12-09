@@ -17871,6 +17871,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get inboxSourceWorkspaces => 'Los mensajes de sus lugares';
 
   @override
+  String get installationFeaturesIntro =>
+      'Lo que esta instalación ofrece a cada persona, sea cual sea su empresa. Una empresa no puede cambiarlas.';
+
+  @override
+  String get installationFeaturesTitle => 'Funciones de esta instalación';
+
+  @override
   String get instanceAccessTitle => 'Acceso a los asistentes';
 
   @override

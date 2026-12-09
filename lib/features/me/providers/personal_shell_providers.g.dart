@@ -49,4 +49,4 @@ final class PersonalShellEnabledProvider
 }
 
 String _$personalShellEnabledHash() =>
-    r'a1102901e076f847f9f64939fb22c79f03313389';
+    r'08c25848bc8aba0f9efd15462047e1b4214bcefe';
