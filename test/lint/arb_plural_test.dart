@@ -38,7 +38,7 @@ const _codeChoices = <String, String>{
       'reminder level 1 is the friendly letter: a position, not a count',
   'lib/features/money/presentation/report_defaults_reminder.dart':
       'reminder level 1 is the friendly letter: a position, not a count',
-  'lib/features/money/presentation/widgets/expense_schedule_sheet.dart':
+  'lib/features/money/presentation/widgets/expense_schedule_texts.dart':
       'every 1 is the word daily / weekly / monthly / yearly; the plural of '
       'the others lives in the scheduleEvery… messages',
   'lib/features/money/presentation/widgets/setup_reminders_step.dart':
