@@ -21,6 +21,32 @@
 
 <br>
 
+## Philosophy: independent businesses, connected people
+
+DesKilo starts from a simple principle: people should be able to work, trade, share resources and cooperate without surrendering control of their business, data or identity. A business should adapt its software to its operations, not adapt its operations to its software.
+
+| Principle | How DesKilo translates it into software |
+|---|---|
+| One person, many roles | **Me Space** connects a person's memberships, bookings, communications and financial relationships across businesses and connected servers, without merging business permissions. |
+| A business is not a building | A workspace represents a business; sites and bookable resources represent its physical operations. Organizations can connect businesses in different countries and currencies. |
+| Configure rather than fork | Business kinds, feature dependencies, roles, reference data and setup guidance let operators choose relevant processes without requiring every module. |
+| Connect the real economy | Booking, classes, purchasing, stock, sales, invoicing and payments belong to related business workflows rather than isolated applications. |
+| Transparency and accountability | Shared financial records, approvals, audit history, server-enforced permissions and explicit data-integrity contracts protect consistency and responsibility. |
+| Independence and accessibility | AGPL source, self-hosting or hosted deployment, multilingual cross-platform clients and explicit privacy controls reduce dependence on a single vendor. |
+| Open to devices and assistants | Device integration and MCP/WebMCP extend the same business workflows; permissions and validation remain authoritative on the server. |
+
+### Who is it for?
+
+- **Stores:** grocery stores, village groceries, convenience stores, independent shops and specialty retailers.
+- **Independent professionals:** freelancers, consultants, teachers and practitioners.
+- **Classes and appointments:** yoga, gymnastics, fitness, language lessons, courses, massage and wellness studios.
+- **Shared and rented resources:** coworking, office and room rentals, parking and associations.
+- **Organizations:** businesses with multiple sites or related businesses across countries.
+
+For example, an independent yoga teacher may operate a business, teach for a studio, rent a coworking desk and receive payments from customers. Me Space is the personal point of continuity, while each business retains its own configuration, records and access rules. These scenarios describe the product model; verify individual workflow availability in the current [process catalogue](docs/design/process-catalogue.md) and [capability evidence](docs/product/CAPABILITIES.md).
+
+Connected retail workflows include till sessions, inventory, receiving, labels and device pairing. ESP32 firmware, Wi-Fi electronic price tags and specific peripherals must be qualified by their implementation and hardware-validation status, not assumed production-ready.
+
 ## Three questions, answered
 
 <table>
@@ -102,7 +128,7 @@ Also: a members directory, QR/NFC check-in and kiosk mode for a wall tablet, bus
 
 These are beta capabilities described in the [generated process catalogue](docs/design/process-catalogue.md), not a claim of production readiness or fiscal certification. Device pairing does not establish that a particular embedded terminal is ready for production. Validate hardware, payment providers and statutory workflows independently.
 
-## From idea to first booking
+## From idea to first business workflow
 
 <table>
 <tr>
@@ -112,11 +138,11 @@ Open the <a href="https://fdittgen-png.github.io/deskilo/">web app</a> and choos
 </td>
 <td width="33%" valign="top">
 <h3>2 · Build your space</h3>
-Follow the <a href="https://fdittgen-png.github.io/deskilo/guide/setup-en.html">Setup Guide</a>: a name, a plan, opening times and someone to say yes — about twenty minutes. Money, invoices and a look of your own come later.
+Follow the <a href="https://fdittgen-png.github.io/deskilo/guide/setup-en.html">Setup Guide</a>: choose a business kind, configure its relevant processes, roles and reference data, and add sites or resources when needed.
 </td>
 <td width="33%" valign="top">
 <h3>3 · Invite people</h3>
-Share the workspace ID or a QR code. Members join, you approve, the first booking appears on the plan. The <a href="https://fdittgen-png.github.io/deskilo/guide/en.html">User Guide</a> covers every screen, by audience.
+Share the workspace ID or a QR code. Invite the relevant people and test the first business workflow: a booking, class, purchase or sale, depending on configuration. The <a href="https://fdittgen-png.github.io/deskilo/guide/en.html">User Guide</a> covers every screen, by audience.
 </td>
 </tr>
 </table>
