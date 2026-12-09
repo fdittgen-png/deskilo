@@ -8827,7 +8827,7 @@ The first needs no template. The second is the ready-made template of the app. T
 
 **Audience:** Owner · Co-owner
 
-A level is a step inside one process; an addition is a capability you switch on or off on its own, once its process has reached the level it needs. There are six (#3704): **A tablet at the door** (bookings, from the simple level), **Payment reminders**, **Carnets**, **Guest passes** and **Report design** (money, from invoices), and **Stock** (purchases, from expenses). They are under the advanced section, each below its process, with its own switch and a sentence on what it does.
+A level is a step inside one process; an addition is a capability you switch on or off on its own, once its process has reached the level it needs. There are six: **A tablet at the door** (bookings, from the simple level), **Payment reminders**, **Carnets**, **Guest passes** and **Report design** (money, from invoices), and **Stock** (purchases, from expenses). They are under the advanced section, each below its process, with its own switch and a sentence on what it does.
 
 - **Custom.** When only some of an addition's features are on, it says so and stays as it is until you switch it: answering questions or changing a level never touches it.
 - **Suggested.** Issuing invoices suggests the four money additions; each stays off until you switch it on.

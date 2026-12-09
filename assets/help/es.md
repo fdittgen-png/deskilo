@@ -8827,7 +8827,7 @@ El primero no necesita plantilla. El segundo es la plantilla lista para usar de 
 
 **Público:** Propietario · Copropietario
 
-Un nivel es un paso dentro de un proceso; un complemento es una capacidad que activa o desactiva por separado, una vez que su proceso alcanza el nivel que necesita. Hay seis (#3704): **Una tableta en la entrada** (reservas, desde el nivel simple), **Recordatorios de pago**, **Bonos**, **Pases de invitado** y **Diseño de documentos** (dinero, desde las facturas), y **Existencias** (compras, desde los gastos). Están en la sección avanzada, cada uno bajo su proceso, con su interruptor y una frase sobre lo que hace.
+Un nivel es un paso dentro de un proceso; un complemento es una capacidad que activa o desactiva por separado, una vez que su proceso alcanza el nivel que necesita. Hay seis: **Una tableta en la entrada** (reservas, desde el nivel simple), **Recordatorios de pago**, **Bonos**, **Pases de invitado** y **Diseño de documentos** (dinero, desde las facturas), y **Existencias** (compras, desde los gastos). Están en la sección avanzada, cada uno bajo su proceso, con su interruptor y una frase sobre lo que hace.
 
 - **Personalizado.** Cuando solo algunas funciones de un complemento están activas, lo indica y queda así hasta que lo cambie: responder preguntas o cambiar un nivel nunca lo toca.
 - **Propuesto.** Emitir facturas propone los cuatro complementos de dinero; cada uno queda desactivado hasta que lo active.
