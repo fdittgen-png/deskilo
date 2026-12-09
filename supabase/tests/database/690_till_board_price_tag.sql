@@ -2,7 +2,7 @@
 -- #4472 (1089): a till board may be a price tag of one item. The owner chooses it; the board reads that item's name,
 -- its price and the business's currency, and nothing else. An item of another business, a non-owner, a till with an
 -- item and an item not sold are refused; a till board reads no tag, a tag gets no cashier, an item no longer sold
--- shows no item and (1140) says one was chosen, a tag with no item says none was, a removed tag reads nothing, and
+-- shows no item and (1141) says one was chosen, a tag with no item says none was, a removed tag reads nothing, and
 -- no client role calls the board's read. Rolled back.
 begin;
 select plan(16);
