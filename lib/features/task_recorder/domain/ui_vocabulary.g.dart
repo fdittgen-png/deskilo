@@ -2815,6 +2815,7 @@ const Set<String> uiKeys = {
   'me-calendar-previous',
   'me-calendar-today',
   'me-calendar-view',
+  'me-calendar-week-scroll',
   'me-data-personal',
   'me-data-personal-export',
   'me-data-personal-failed',
