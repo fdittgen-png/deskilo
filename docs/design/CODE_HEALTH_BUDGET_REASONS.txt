@@ -173,3 +173,4 @@ genericError lib/features/money/presentation/widgets/expense_schedule_create_she
 genericError lib/features/money/presentation/widgets/expense_occurrence_card.dart // #4746 moved with its line from expense_schedule_sheet.dart: the confirm of an occurrence falls back to the generic error, as it did there
 rawGap lib/features/money/presentation/widgets/expense_schedule_create_sheet.dart // #4746 moved with its line from expense_schedule_sheet.dart: the every/unit row's gap, as it was there
 demoFeatureImports me // #4735 M3 the Demo's meetings (data/demo_me_meetings.dart) import their new domain (me/domain/me_meeting.dart), the port they implement: one import of a new domain, the owner's standing +1 (30 Nov)
+demoFeatureImports me // #4758 the Demo person's choice of what Me shows (data/demo_me_functions.dart) imports its new domain (me/domain/me_functions.dart), the port it implements: one import of a new domain, the owner's standing +1 (30 Nov)

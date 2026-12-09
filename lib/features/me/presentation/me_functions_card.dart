@@ -15,7 +15,7 @@ import '../domain/me_functions.dart';
 import '../providers/me_providers.dart';
 
 /// What [function] is called in the person's settings.
-String meFunctionName(AppLocalizations l10n, MeFunction function) =>
+String _meFunctionName(AppLocalizations l10n, MeFunction function) =>
     switch (function) {
       MeFunction.calendar => l10n.meFunctionCalendar,
       MeFunction.meetings => l10n.meFunctionMeetings,
@@ -30,6 +30,7 @@ class MeFunctionsCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
+    // empty-ok: every switch shows on until the person's own choice is read
     final hidden =
         ref.watch(meHiddenFunctionsProvider).value ?? const <MeFunction>{};
     Future<void> change(MeFunction function, {required bool shown}) async {
@@ -61,7 +62,7 @@ class MeFunctionsCard extends ConsumerWidget {
         for (final function in MeFunction.values)
           SwitchListTile(
             key: ValueKey('me-function-${function.wire}'),
-            title: Text(meFunctionName(l10n, function)),
+            title: Text(_meFunctionName(l10n, function)),
             // a function that lives in the calendar waits for the calendar
             subtitle: switch (function.within) {
               final parent? when hidden.contains(parent) => Text(

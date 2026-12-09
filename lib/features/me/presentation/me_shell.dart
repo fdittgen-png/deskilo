@@ -225,6 +225,7 @@ class _MeShellState extends ConsumerState<MeShell> {
         ? Badge.count(count: unread, maxCount: 99, child: Icon(data)) : Icon(data);
     final menu = ref.watch(webShellProvider);
     // #4758 -- the tabs the person did not hide; a hidden one opened by a link shows Home
+    // empty-ok: every tab shows until the person's own choice is read
     final tabs = visibleMeTabs(MeTab.legacy, ref.watch(meHiddenFunctionsProvider).value ?? const {});
     final shown = tabs.contains(_tab) ? _tab : MeTab.home;
     final wideNavigation = menu &&

@@ -1,5 +1,5 @@
 {
-  "meFunctionsIntro": "What your Me space shows. Hide what you do not use: it leaves your menu and pages on every device, and comes back as it was when you show it again.",
+  "meFunctionsIntro": "What Me shows. Hide what you do not use: it leaves your menu and pages on every device, and comes back as it was when you show it again.",
   "meFunctionCalendar": "Calendar",
   "meFunctionMeetings": "Shared meetings",
   "meFunctionCalendarFeed": "Calendar export and subscription",
@@ -20,10 +20,10 @@
     "description": "#4758 the calendar's download and subscription address"
   },
   "@meFunctionDiscover": {
-    "description": "#4758 Discover"
+    "description": "#4758 the switch that shows or hides the Discover tab of Me, where the person finds businesses"
   },
   "@meFunctionMessages": {
-    "description": "#4758 Messages"
+    "description": "#4758 the switch that shows or hides the Messages tab of Me, where the person's conversations are"
   },
   "@meFunctionWithCalendar": {
     "description": "#4758 a switch waiting because the calendar is hidden"

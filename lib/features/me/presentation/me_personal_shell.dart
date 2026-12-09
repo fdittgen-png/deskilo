@@ -167,6 +167,7 @@ class _MePersonalShellState extends ConsumerState<MePersonalShell>
     final shell = widget.navigationShell;
     final current = MeTab.destinations[shell.currentIndex];
     // #4758 -- the destinations the person did not hide; a hidden one left open goes back to Home
+    // empty-ok: every tab shows until the person's own choice is read
     final tabs = visibleMeTabs(MeTab.destinations, ref.watch(meHiddenFunctionsProvider).value ?? const {});
     if (!tabs.contains(current)) {
       WidgetsBinding.instance.addPostFrameCallback((_) {

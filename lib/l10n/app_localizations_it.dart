@@ -25042,7 +25042,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get meFunctionsIntro =>
-      'Ciò che mostra il Suo spazio Io. Nasconda ciò che non usa: scompare dal menu e dalle pagine su tutti i Suoi dispositivi e torna com\'era quando lo mostra di nuovo.';
+      'Ciò che mostra Io. Nasconda ciò che non usa: scompare dal menu e dalle pagine su tutti i Suoi dispositivi e torna com\'era quando lo mostra di nuovo.';
 
   @override
   String meGreetingAfternoon(String name) {

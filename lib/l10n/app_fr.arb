@@ -14619,7 +14619,7 @@
   "meFunctionMessages": "Messages",
   "meFunctionWithCalendar": "Masqué avec l'agenda",
   "meFunctionsFailed": "Votre choix n'a pas pu être enregistré. Réessayez.",
-  "meFunctionsIntro": "Ce que votre espace Moi affiche. Masquez ce que vous n'utilisez pas : il quitte votre menu et vos pages sur tous vos appareils, et revient tel quel quand vous l'affichez à nouveau.",
+  "meFunctionsIntro": "Ce que Moi affiche. Masquez ce que vous n'utilisez pas : il quitte votre menu et vos pages sur tous vos appareils, et revient tel quel quand vous l'affichez à nouveau.",
   "meGreetingAfternoon": "Bon après-midi, {name}",
   "meGreetingEvening": "Bonsoir, {name}",
   "meGreetingMorning": "Bonjour, {name}",

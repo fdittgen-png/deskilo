@@ -32624,7 +32624,7 @@
   },
   "meFunctionDiscover": "Discover",
   "@meFunctionDiscover": {
-    "description": "#4758 Discover"
+    "description": "#4758 the switch that shows or hides the Discover tab of Me, where the person finds businesses"
   },
   "meFunctionMeetings": "Shared meetings",
   "@meFunctionMeetings": {
@@ -32632,7 +32632,7 @@
   },
   "meFunctionMessages": "Messages",
   "@meFunctionMessages": {
-    "description": "#4758 Messages"
+    "description": "#4758 the switch that shows or hides the Messages tab of Me, where the person's conversations are"
   },
   "meFunctionWithCalendar": "Hidden with the calendar",
   "@meFunctionWithCalendar": {
@@ -32642,7 +32642,7 @@
   "@meFunctionsFailed": {
     "description": "#4758 the switch could not be saved"
   },
-  "meFunctionsIntro": "What your Me space shows. Hide what you do not use: it leaves your menu and pages on every device, and comes back as it was when you show it again.",
+  "meFunctionsIntro": "What Me shows. Hide what you do not use: it leaves your menu and pages on every device, and comes back as it was when you show it again.",
   "@meFunctionsIntro": {
     "description": "#4758 the Me functions card: what it is for"
   },

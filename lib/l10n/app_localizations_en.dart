@@ -24826,7 +24826,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get meFunctionsIntro =>
-      'What your Me space shows. Hide what you do not use: it leaves your menu and pages on every device, and comes back as it was when you show it again.';
+      'What Me shows. Hide what you do not use: it leaves your menu and pages on every device, and comes back as it was when you show it again.';
 
   @override
   String meGreetingAfternoon(String name) {

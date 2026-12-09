@@ -254,6 +254,7 @@ final meHiddenFunctionsProvider = FutureProvider<Set<MeFunction>>(
 
 /// #4758 -- whether [MeFunction] shows for the person: always, unless they hid it (or the function it lives in).
 final meFunctionShownProvider = Provider.family<bool, MeFunction>(
+  // empty-ok: every Me function shows until the person's own choice is read
   (ref, function) => meFunctionShown(ref.watch(meHiddenFunctionsProvider).value ?? const {}, function),
 );
 

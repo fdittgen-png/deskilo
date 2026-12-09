@@ -25082,7 +25082,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get meFunctionsIntro =>
-      'Was Ihr Ich-Bereich zeigt. Blenden Sie aus, was Sie nicht nutzen: Es verschwindet auf all Ihren Geräten aus Menü und Seiten und kommt unverändert zurück, wenn Sie es wieder einblenden.';
+      'Was Ich zeigt. Blenden Sie aus, was Sie nicht nutzen: Es verschwindet auf all Ihren Geräten aus Menü und Seiten und kommt unverändert zurück, wenn Sie es wieder einblenden.';
 
   @override
   String meGreetingAfternoon(String name) {

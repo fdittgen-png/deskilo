@@ -39381,7 +39381,7 @@ abstract class AppLocalizations {
   /// **'Calendar export and subscription'**
   String get meFunctionCalendarFeed;
 
-  /// #4758 Discover
+  /// #4758 the switch that shows or hides the Discover tab of Me, where the person finds businesses
   ///
   /// In en, this message translates to:
   /// **'Discover'**
@@ -39393,7 +39393,7 @@ abstract class AppLocalizations {
   /// **'Shared meetings'**
   String get meFunctionMeetings;
 
-  /// #4758 Messages
+  /// #4758 the switch that shows or hides the Messages tab of Me, where the person's conversations are
   ///
   /// In en, this message translates to:
   /// **'Messages'**
@@ -39414,7 +39414,7 @@ abstract class AppLocalizations {
   /// #4758 the Me functions card: what it is for
   ///
   /// In en, this message translates to:
-  /// **'What your Me space shows. Hide what you do not use: it leaves your menu and pages on every device, and comes back as it was when you show it again.'**
+  /// **'What Me shows. Hide what you do not use: it leaves your menu and pages on every device, and comes back as it was when you show it again.'**
   String get meFunctionsIntro;
 
   /// #3545 The Home greeting from noon until 6 pm; {name} is the first name of the account.

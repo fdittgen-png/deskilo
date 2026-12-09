@@ -25125,7 +25125,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get meFunctionsIntro =>
-      'Ce que votre espace Moi affiche. Masquez ce que vous n\'utilisez pas : il quitte votre menu et vos pages sur tous vos appareils, et revient tel quel quand vous l\'affichez à nouveau.';
+      'Ce que Moi affiche. Masquez ce que vous n\'utilisez pas : il quitte votre menu et vos pages sur tous vos appareils, et revient tel quel quand vous l\'affichez à nouveau.';
 
   @override
   String meGreetingAfternoon(String name) {
