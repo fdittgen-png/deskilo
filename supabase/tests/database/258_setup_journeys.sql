@@ -4,8 +4,8 @@
 -- under the same request id answers the first save again without a second
 -- bump; a save against a version that moved raises 40001 ("setup journey
 -- changed: …") and leaves the other configurer's answers as they were;
--- answers that are not booleans and levels that are not names are 22023;
--- someone who does not configure the space is refused (42501), and nobody
+-- answers that are not booleans and levels that are not names are DKN02 (22023 before 1135);
+-- someone who does not configure the space is refused (DKN01; 42501 before 1135), and nobody
 -- reads the table directly; and saving answers never changes the space's
 -- features or its setup status.
 begin;
@@ -84,18 +84,18 @@ select is(pg_temp.journey()->>'updated_by_name', 'Zoe SECOND', 'naming the secon
 
 -- Refusals.
 select throws_ok($$select pg_temp.save('[true]', '{}', 3, '00000000-0000-4000-8000-000000286806')$$,
-  '22023', null, 'answers that are not an object are refused');
+  'DKN02', null, 'answers that are not an object are refused');
 select throws_ok($$select pg_temp.save('{"issue_invoices":"yes"}', '{}', 3, '00000000-0000-4000-8000-000000286807')$$,
-  '22023', null, 'an answer that is not true or false is refused');
+  'DKN02', null, 'an answer that is not true or false is refused');
 select throws_ok($$select pg_temp.save('{}', '{"money":3}', 3, '00000000-0000-4000-8000-000000286808')$$,
-  '22023', null, 'a level that is not a name is refused');
+  'DKN02', null, 'a level that is not a name is refused');
 select throws_ok($$select public.save_setup_journey('00000000-0000-4000-8000-0000002868b1', '{}', '{}', 3, null)$$,
-  '22023', null, 'a save without a request id is refused');
+  'DKN02', null, 'a save without a request id is refused');
 
 select pg_temp.as_user('a2');
-select throws_ok($$select pg_temp.journey()$$, '42501', null, 'a plain member cannot read the answers');
+select throws_ok($$select pg_temp.journey()$$, 'DKN01', null, 'a plain member cannot read the answers');
 select throws_ok($$select pg_temp.save('{}', '{}', 3, '00000000-0000-4000-8000-000000286809')$$,
-  '42501', null, 'nor save them');
+  'DKN01', null, 'nor save them');
 select ok(not has_table_privilege('authenticated', 'public.workspace_setup_journeys', 'select'),
   'nobody reads the table except through the functions');
 select is((select version from public.workspace_setup_journeys
