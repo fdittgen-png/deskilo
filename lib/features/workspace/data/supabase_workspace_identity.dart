@@ -70,6 +70,8 @@ mixin SupabaseWorkspaceIdentity on SupabaseWorkspaceRows
     // level up (#1532).
     await updateWorkspaceRow(workspaceId, {
       'vat_regime': vatRegime,
+      // #3703 -- the editor confirms the regime as saved; the server stamps its own time over this
+      'vat_regime_confirmed_at': 'now',
       'vat_id': vatId.trim(),
       'legal_id': legalId.trim(),
       'tax_exemption_reason': taxExemptionReason.trim(),

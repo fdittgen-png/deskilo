@@ -146,13 +146,28 @@ class SetupProvenance {
 /// #3703 -- where the questionnaire's answers come from when it opens: the saved journey's sources, or, for a business
 /// that saved none, assumed from what it already does (a question whose evidence its levels reach is assumed yes; the
 /// others are asked).
-Map<String, SetupAnswerSource> setupAnswerSourcesOf(SetupJourney? saved, SetupAnswers prefilled) => {
+/// A confirmed VAT regime ([vatRegistered], null while none is confirmed) answers `vat_registered` from the record.
+Map<String, SetupAnswerSource> setupAnswerSourcesOf(SetupJourney? saved, SetupAnswers prefilled, {bool? vatRegistered}) => {
   for (final q in setupQuestions)
-    if (saved != null)
+    if (q == 'vat_registered' && vatRegistered != null)
+      q: SetupAnswerSource.record
+    else if (saved != null)
       q: saved.provenance.answerSource(q)
     else if (setupQuestionEvidence.containsKey(q) && prefilled[q])
       q: SetupAnswerSource.inferred,
 };
+
+/// #3703 -- the answers the questionnaire opens with: the saved ones, or those the levels already stand for; a
+/// confirmed VAT regime ([vatRegistered]) answers `vat_registered` whatever was said before, as the business's record.
+SetupAnswers setupOpeningAnswers(SetupJourney? saved, SetupLevelVector current, {bool? vatRegistered}) {
+  final answers = saved?.answers ?? setupAnswersFromLevels(current);
+  return vatRegistered == null ? answers : answers.withAnswer('vat_registered', yes: vatRegistered);
+}
+
+/// #3703 -- whether [regime] (a `VatRegime` wire value) confirmed at [confirmedAt] registers the business for VAT; null
+/// while the regime is not confirmed, so the questionnaire asks.
+bool? vatRegisteredOnRecord(String regime, DateTime? confirmedAt) =>
+    confirmedAt == null ? null : regime == 'vat_registered';
 
 /// #3703 -- what a save of the questionnaire stores: the answers' [sources], the [undecided] questions, and each level
 /// as the owner's where they [chosen] it, the recommendation's otherwise.
