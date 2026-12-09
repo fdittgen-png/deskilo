@@ -18,6 +18,10 @@ import 'package:flutter_test/flutter_test.dart';
 
 const _handlerFiles = [
   'lib/features/reservations/presentation/reserve_seat_actions.dart',
+  'lib/features/reservations/presentation/seat_tap/my_seat_tap.dart',
+  'lib/features/reservations/presentation/seat_tap/seat_action_scope.dart',
+  'lib/features/reservations/presentation/seat_tap/seat_booking_sheet.dart',
+  'lib/features/reservations/presentation/seat_tap/seat_booking_submit.dart',
   'lib/features/reservations/presentation/widgets/reservation_detail_actions.dart',
   'lib/features/reservations/presentation/widgets/reservation_detail_sheet.dart',
   'lib/app/desk_calendar/desk_booking_pane.dart',

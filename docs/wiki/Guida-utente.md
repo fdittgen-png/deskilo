@@ -390,6 +390,8 @@ Un solo calendario riunisce le date di tutte le attività a cui è collegato: le
 
 Su uno schermo ampio (un tablet in orizzontale o un computer), le attività e i gruppi stanno a sinistra, la settimana, il mese o l'agenda occupano il centro, e il giorno scelto è elencato a destra. Faccia clic su una data per vederla lì con la sua attività, l'ora e, per un documento ricevuto, il numero e l'importo, e la apra da lì. I tasti T (oggi), ← e → (il periodo precedente e quello successivo), W (settimana) e M (mese) funzionano in questa pagina.
 
+**Il Suo calendario altrove.** Il pulsante di download in alto salva le date sullo schermo come file di calendario (.ics) che Outlook, Calendario Apple o Google Calendar importano, ogni data per intero. Per tenere aggiornato un altro calendario, tocchi **Si abboni da un altro calendario** e **Crea il mio indirizzo**: mostra **Solo orari occupati** (quando è impegnato, con la parola «Occupato», e nient'altro), a meno che non scelga **Ogni data per intero**. L'indirizzo viene mostrato una sola volta: **Copia l'indirizzo** e lo aggiunga come abbonamento nell'altro calendario. Segue ciò che cambia qui. **Nuovo indirizzo** lo sostituisce (quello attuale smette di funzionare) e **Rimuovi l'indirizzo** lo chiude.
+
 **Buono a sapersi**
 
 - Una fattura ricevuta mostra il suo numero e il suo importo. Nient'altro di quell'attività viene mostrato.

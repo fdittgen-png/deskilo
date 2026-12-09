@@ -24879,7 +24879,64 @@ class AppLocalizationsFr extends AppLocalizations {
   String get meCalendarBusinessFilter => 'Entreprise';
 
   @override
+  String get meCalendarDownload => 'Enregistrer comme fichier d\'agenda';
+
+  @override
   String get meCalendarEmpty => 'Rien ces jours-là.';
+
+  @override
+  String get meCalendarFeedActive => 'Votre adresse est active.';
+
+  @override
+  String get meCalendarFeedBusyWord => 'Occupé';
+
+  @override
+  String get meCalendarFeedCopied => 'Adresse copiée';
+
+  @override
+  String get meCalendarFeedCopy => 'Copier l\'adresse';
+
+  @override
+  String get meCalendarFeedIntro =>
+      'Une adresse à laquelle votre autre agenda (Outlook, Calendrier Apple, Google Agenda) s\'abonne. Elle suit ce qui change ici.';
+
+  @override
+  String get meCalendarFeedMake => 'Créer mon adresse';
+
+  @override
+  String get meCalendarFeedNoBackend =>
+      'Cette installation fonctionne sans serveur : il n\'y a pas d\'adresse à laquelle s\'abonner.';
+
+  @override
+  String get meCalendarFeedOnce =>
+      'Copiez-la maintenant : elle n\'est montrée que cette fois.';
+
+  @override
+  String get meCalendarFeedRevoke => 'Supprimer l\'adresse';
+
+  @override
+  String get meCalendarFeedRotate => 'Nouvelle adresse';
+
+  @override
+  String get meCalendarFeedRotateDesc =>
+      'L\'adresse actuelle cesse de fonctionner : abonnez-vous de nouveau avec la nouvelle.';
+
+  @override
+  String get meCalendarFeedShowBusy => 'Heures occupées seulement';
+
+  @override
+  String get meCalendarFeedShowBusyDesc =>
+      'Votre autre agenda montre quand vous êtes pris, et rien d\'autre.';
+
+  @override
+  String get meCalendarFeedShowFull => 'Chaque date en entier';
+
+  @override
+  String get meCalendarFeedShowFullDesc =>
+      'Chaque date avec son titre et son entreprise.';
+
+  @override
+  String get meCalendarFeedTitle => 'Votre agenda ailleurs';
 
   @override
   String meCalendarInvoiceLine(String number, String amount) {
@@ -24925,6 +24982,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get meCalendarOpenReceived => 'Ouvrir tel que reçu';
+
+  @override
+  String get meCalendarSubscribe => 'S\'abonner depuis un autre agenda';
 
   @override
   String get meCalendarTitle => 'Agenda';

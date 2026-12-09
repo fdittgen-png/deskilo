@@ -24583,7 +24583,63 @@ class AppLocalizationsEn extends AppLocalizations {
   String get meCalendarBusinessFilter => 'Business';
 
   @override
+  String get meCalendarDownload => 'Save as calendar file';
+
+  @override
   String get meCalendarEmpty => 'Nothing on these days.';
+
+  @override
+  String get meCalendarFeedActive => 'Your address is active.';
+
+  @override
+  String get meCalendarFeedBusyWord => 'Busy';
+
+  @override
+  String get meCalendarFeedCopied => 'Address copied';
+
+  @override
+  String get meCalendarFeedCopy => 'Copy the address';
+
+  @override
+  String get meCalendarFeedIntro =>
+      'An address your other calendar (Outlook, Apple Calendar, Google Calendar) subscribes to. It follows what changes here.';
+
+  @override
+  String get meCalendarFeedMake => 'Make my address';
+
+  @override
+  String get meCalendarFeedNoBackend =>
+      'This installation runs without a server, so there is no address to subscribe to.';
+
+  @override
+  String get meCalendarFeedOnce => 'Copy it now: it is shown only this once.';
+
+  @override
+  String get meCalendarFeedRevoke => 'Remove the address';
+
+  @override
+  String get meCalendarFeedRotate => 'New address';
+
+  @override
+  String get meCalendarFeedRotateDesc =>
+      'The current address stops working: subscribe again with the new one.';
+
+  @override
+  String get meCalendarFeedShowBusy => 'Busy times only';
+
+  @override
+  String get meCalendarFeedShowBusyDesc =>
+      'Your other calendar shows when you are taken, and nothing else.';
+
+  @override
+  String get meCalendarFeedShowFull => 'Every date in full';
+
+  @override
+  String get meCalendarFeedShowFullDesc =>
+      'Each date with its title and its business.';
+
+  @override
+  String get meCalendarFeedTitle => 'Your calendar elsewhere';
 
   @override
   String meCalendarInvoiceLine(String number, String amount) {
@@ -24629,6 +24685,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get meCalendarOpenReceived => 'Open as received';
+
+  @override
+  String get meCalendarSubscribe => 'Subscribe from another calendar';
 
   @override
   String get meCalendarTitle => 'Calendar';

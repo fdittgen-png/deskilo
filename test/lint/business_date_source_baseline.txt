@@ -35,7 +35,7 @@ lib/features/money/presentation/widgets/setup_accounting_step.dart: 1
 lib/features/money/presentation/widgets/setup_einvoicing_step.dart: 1
 lib/features/money/presentation/widgets/suppliers_sheet.dart: 1
 lib/features/money/providers/credit_providers.dart: 2
-lib/features/money/providers/money_providers.dart: 1
+lib/features/money/providers/invoicing_overview_providers.dart: 1
 lib/features/profile/domain/profile.dart: 1
 lib/features/profile/presentation/widgets/birthday_field.dart: 1
 lib/features/reservations/domain/my_reservations.dart: 2
