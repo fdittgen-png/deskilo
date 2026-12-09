@@ -17,6 +17,7 @@ const _shardJobs = {
   gateShard: 'gate',
   gate2Shard: 'gate2',
   moneyShard: 'money',
+  reservationsShard: 'reservations',
   money2Shard: 'money2',
   workspaceShard: 'workspace',
   restShard: 'rest',
@@ -28,14 +29,18 @@ const _shardJobs = {
 /// included) against the 18-minute bar; the six-way split puts each feature
 /// shard at about 11-12 minutes of tests. The 30-minute cap still ends a
 /// hung job instead of holding the runner for three quarters of an hour.
+/// #4746 (9 Dec 2026) — core, workspace, rest and money2 measured 27-28 minutes in one run (48358988855);
+/// their cap is 40, not another split: a job costs 3-4 minutes of setup and a runner, the scarcer resource.
+/// A shard past 35 minutes is split instead.
 const _timeouts = {
   gateShard: '30',
   gate2Shard: '30',
   moneyShard: '30',
-  money2Shard: '30',
-  workspaceShard: '30',
-  restShard: '30',
-  coreShard: '30',
+  reservationsShard: '30',
+  money2Shard: '40',
+  workspaceShard: '40',
+  restShard: '40',
+  coreShard: '40',
 };
 
 YamlMap _jobs() =>

@@ -106,7 +106,10 @@ class DemoSetupRepository extends FakeLocalSetupRepository {
     Map<String, Set<String>> acknowledged = const {},
   }) : _acknowledged = {
          for (final e in acknowledged.entries) e.key: {...e.value},
-       };
+       } {
+    // #3703 -- one journey from before sources, one with a confirmed answer and an assumed one
+    seedDemoJourneys(earlier: DemoSpaceKey.leipzig.id, head: DemoSpaceKey.home.id);
+  }
 
   final FakeWorkspaceRepository rows;
   final Map<String, DemoSetupSources> spaces;

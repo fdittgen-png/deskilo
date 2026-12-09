@@ -36,6 +36,12 @@ const mcpLabelLocales = ['en', 'fr', 'de', 'es', 'it'];
 String mcpLabelFragmentPath(String locale) =>
     'lib/l10n/_fragments/mcp_operations_$locale.arb';
 
+/// #4746 -- the file holding the specs of operation group [group].
+String mcpOperationsGroupFile(String group) => 'mcp_operations_$group.dart';
+
+/// #4746 -- `get_my_statement` -> `mcpOpGetMyStatement`, the constant holding its spec.
+String mcpOperationConstName(String id) => 'mcpOp${camelCase(id)[0].toUpperCase()}${camelCase(id).substring(1)}';
+
 /// `get_my_statement` -> `getMyStatement`, the generated enum value.
 String mcpEnumName(String id) => camelCase(id);
 
@@ -622,12 +628,24 @@ Map<String, String> renderMcpContract(Map<String, dynamic> contract) {
   }
   ts.writeln('};');
 
+  // #4746 -- the catalogue in its groups: each operation's spec is a constant in its group's file
+  // (mcp_operations_<group>.dart), and mcpOperations names them in the contract's order, so the
+  // map reads as before while no file grows past its length with the catalogue.
   final dart = StringBuffer()
     ..writeln('// SPDX-License-Identifier: AGPL-3.0-or-later')
     ..writeln('//')
     ..writeln('// $_header')
     ..writeln('// ignore_for_file: lines_longer_than_80_chars')
-    ..writeln()
+    ..writeln();
+  final groups = <String, StringBuffer>{};
+  for (final op in ops) {
+    groups.putIfAbsent(mcpOperationGroupOf(op), StringBuffer.new);
+  }
+  final groupNames = groups.keys.toList()..sort();
+  for (final g in groupNames) {
+    dart.writeln("import '${mcpOperationsGroupFile(g)}';");
+  }
+  dart
     ..writeln("import 'mcp_spec.dart';")
     ..writeln()
     ..writeln("export 'mcp_contract.g.dart';")
@@ -635,27 +653,29 @@ Map<String, String> renderMcpContract(Map<String, dynamic> contract) {
     ..writeln('/// The contract version these specs were generated from.')
     ..writeln('const int mcpContractVersion = ${contract['version']};')
     ..writeln()
-    ..writeln('/// Every catalogued operation, handler or not.')
+    ..writeln('/// Every catalogued operation, handler or not, in the contract\'s order.')
     ..writeln('const Map<String, McpOperationSpec> mcpOperations = {');
   for (final op in ops) {
+    dart.writeln("  '${op['id']}': ${mcpOperationConstName(op['id'] as String)},");
     final input = Map<String, dynamic>.from(op['input'] as Map);
     final authority = Map<String, dynamic>.from(op['authority'] as Map);
     // The scalar properties three to a line: one block per
     // operation still, a third of the length.
-    dart
-      ..writeln("  '${op['id']}': McpOperationSpec(")
-      ..writeln("    id: '${op['id']}', rpc: ${op['rpc'] == null ? 'null' : "'${op['rpc']}'"}, "
+    final g = groups[mcpOperationGroupOf(op)]!
+      ..writeln()
+      ..writeln('const McpOperationSpec ${mcpOperationConstName(op['id'] as String)} = McpOperationSpec(')
+      ..writeln("  id: '${op['id']}', rpc: ${op['rpc'] == null ? 'null' : "'${op['rpc']}'"}, "
           'handler: ${op['handler'] == true}, dispatch: ${op['dispatch'] == true},')
-      ..writeln('    authority: McpAuthority.${authority['kind']}, '
+      ..writeln('  authority: McpAuthority.${authority['kind']}, '
           'permission: ${authority['permission'] == null ? 'null' : "'${authority['permission']}'"}, '
           'features: [${[for (final f in op['features'] as List) "'$f'"].join(', ')}],')
-      ..writeln('    scope: McpScope.${op['scope']}, mutation: McpMutation.${op['mutation']}, '
+      ..writeln('  scope: McpScope.${op['scope']}, mutation: McpMutation.${op['mutation']}, '
           "idempotent: ${op['idempotency'] == 'request_id'}, nativeConfirmation: ${op['confirmation'] == 'native'},")
-      ..writeln('    fields: {');
+      ..writeln('  fields: {');
     for (final e in input.entries) {
       final f = Map<String, dynamic>.from(e.value as Map);
       final type = f['type'] == 'enum' ? 'enum_' : camelCase(f['type'] as String);
-      dart.writeln("      '${e.key}': McpField(McpFieldType.$type"
+      g.writeln("    '${e.key}': McpField(McpFieldType.$type"
           "${f['required'] == true ? ', required: true' : ''}"
           "${f['min'] != null ? ', min: ${f['min']}' : ''}"
           "${f['max'] != null ? ', max: ${f['max']}' : ''}"
@@ -663,13 +683,26 @@ Map<String, String> renderMcpContract(Map<String, dynamic> contract) {
           "${f['values'] != null ? ', values: [${[for (final v in f['values'] as List) "'$v'"].join(', ')}]' : ''}"
           "${f['param'] != null ? ", param: '${f['param']}'" : ''}),");
     }
-    dart
-      ..writeln('    },')
-      ..writeln('    output: [${[for (final o in op['output'] as List) "'$o'"].join(', ')}], '
+    g
+      ..writeln('  },')
+      ..writeln('  output: [${[for (final o in op['output'] as List) "'$o'"].join(', ')}], '
           "group: '${mcpOperationGroupOf(op)}',")
-      ..writeln('  ),');
+      ..writeln(');');
   }
   dart.writeln('};');
+  final groupFiles = {
+    for (final g in groupNames)
+      'lib/core/mcp/${mcpOperationsGroupFile(g)}': (StringBuffer()
+            ..writeln('// SPDX-License-Identifier: AGPL-3.0-or-later')
+            ..writeln('//')
+            ..writeln('// $_header')
+            ..writeln('//')
+            ..writeln("// The operations of the '$g' group; mcp_operations.dart names them in the contract's order.")
+            ..writeln()
+            ..writeln("import 'mcp_spec.dart';")
+            ..write(groups[g]))
+          .toString(),
+  };
 
   // The three shared constants live with the contract types: the catalogue
   // grows by an entry per operation and this file must stay under its budget.
@@ -870,6 +903,7 @@ Map<String, String> renderMcpContract(Map<String, dynamic> contract) {
     generatedPaths.tools: prettyJson(tools),
     generatedPaths.typescript: ts.toString(),
     generatedPaths.dart: dart.toString(),
+    ...groupFiles,
     generatedPaths.openapi: prettyJson(openapi),
     generatedPaths.webOpenapi: prettyJson(openapi),
     generatedPaths.labels: labels.toString(),

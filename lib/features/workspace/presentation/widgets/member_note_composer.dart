@@ -2,32 +2,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/i18n/app_format.dart';
-import '../../../../core/i18n/format_controller.dart';
-import '../../../../core/i18n/reference_when.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/time/calendar_days.dart';
-import '../../../../core/time/clock.dart';
 import '../../../../core/ui/adaptive/window_class.dart';
-import '../../../../core/ui/app_sheet.dart';
-import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/composer_send_keys.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../plan/providers/floor_plan_providers.dart';
-import '../../../reservations/domain/reservation.dart';
-import '../../../reservations/domain/space_code.dart';
-import '../../../reservations/providers/reservation_providers.dart';
 import '../../domain/member_note.dart';
 import '../../domain/member_note_refs.dart';
 import '../../domain/workspace_feature.dart';
 import '../../providers/workspace_providers.dart';
-import '../reference_locale.dart';
 import 'composer_attach_menu.dart';
-import 'note_record_choices.dart';
+import 'member_note_composer/composer_reference_pickers.dart';
+import 'member_note_composer/composer_text_rules.dart';
 import 'note_record_open.dart';
-import 'ref_picker_sheet.dart';
 
 /// The ONE message composer (#523/refactor): text field, the two
 /// reference chips (any participant's reservation/check-in, any
@@ -93,7 +81,7 @@ class MemberNoteComposer extends ConsumerStatefulWidget {
       _MemberNoteComposerState();
 }
 
-class _MemberNoteComposerState extends ConsumerState<MemberNoteComposer> {
+class _MemberNoteComposerState extends ConsumerState<MemberNoteComposer> with ComposerReferencePickers {
   final _body = TextEditingController();
   bool _sending = false;
 
@@ -135,233 +123,14 @@ class _MemberNoteComposerState extends ConsumerState<MemberNoteComposer> {
 
   /// Inserts [token] at the caret (or the end), padded with spaces so
   /// the link never glues to a word.
-  void _insert(String token) {
-    final text = _body.text;
+  @override
+  void insertToken(String token) {
     final selection = _body.selection;
-    final at = selection.isValid ? selection.start : text.length;
-    final before = text.substring(0, at);
-    final after = text.substring(selection.isValid ? selection.end : at);
-    final glued = StringBuffer(before);
-    if (before.isNotEmpty && !before.endsWith(' ')) glued.write(' ');
-    glued.write(token);
-    if (!after.startsWith(' ')) glued.write(' ');
-    final caret = glued.length;
-    glued.write(after);
-    _body.text = glued.toString();
-    _body.selection = TextSelection.collapsed(offset: caret);
+    final next = textWithToken(_body.text,
+        start: selection.isValid ? selection.start : null, end: selection.isValid ? selection.end : null, token: token);
+    _body.text = next.text;
+    _body.selection = TextSelection.collapsed(offset: next.caret);
     setState(() {});
-  }
-
-  /// The label a reservation reference carries: who · space · when —
-  /// the name matters because ANY participant's booking or check-in can
-  /// be the subject of the conversation, not just my own.
-  String _reservationLabel(
-    Reservation reservation,
-    Map<String, String> spaceNames,
-    Map<String, String> memberNames,
-    String? localeName, {
-    AppFormat? reader,
-  }) {
-    final target = reservation.seatId ??
-        reservation.deskId ??
-        reservation.officeId ??
-        reservation.levelId;
-    final (who, space) = (memberNames[reservation.memberId] ?? '', spaceNames[target] ?? '');
-    final when = referenceWhen(reservation.startsAt, localeName, reader: reader);
-    return [who, space, when].where((p) => p.isNotEmpty).join(' · ');
-  }
-
-  Future<void> _pickMention() async {
-    final picked = await showAppSheet<({String id, String name})>(
-      context: context,
-      builder: (sheet) => SafeArea(
-        child: ListView(
-          shrinkWrap: true,
-          children: [
-            for (final c in widget.mentionCandidates)
-              ListTile(
-                key: ValueKey('mention-${c.name}'),
-                leading: const Icon(Icons.alternate_email),
-                title: Text(c.name),
-                onTap: () => Navigator.of(sheet).pop(c),
-              ),
-          ],
-        ),
-      ),
-    );
-    if (picked == null) return;
-    _insert(widget.mentionTokens
-        ? mentionToken(picked.id, picked.name)
-        : '@${picked.name}');
-  }
-
-  Future<void> _pickReservation() async {
-    final l10n = context.l10n;
-    final localeName = Localizations.maybeLocaleOf(context)?.toString();
-    final workspace = ref.read(currentWorkspaceProvider).value;
-    final me = ref.read(myMemberProvider).value;
-    if (workspace == null) return;
-    // EVERY participant's linkable booking: still-running or upcoming
-    // reservations AND live check-ins of the whole workspace (the
-    // conversation is often about someone else's seat) — mine first.
-    final now = ref.read(clockProvider).now();
-    final window =
-        await ref.read(reservationRepositoryProvider).fetchWindow(
-              workspace.id,
-              from: now,
-              to: addCalendarDays(now, 7),
-            );
-    final spaceNames = await ref.read(targetNamesProvider.future);
-    final memberNames = await ref.read(memberNamesProvider.future);
-    if (!mounted) return;
-    final reservations = window
-        .where((r) =>
-            (r.status == ReservationStatus.reserved ||
-                r.status == ReservationStatus.checkedIn) &&
-            r.endsAt.isAfter(now))
-        .toList()
-      ..sort((a, b) {
-        final aMine = a.memberId == me?.id ? 0 : 1;
-        final bMine = b.memberId == me?.id ? 0 : 1;
-        if (aMine != bMine) return aMine - bMine;
-        return a.startsAt.compareTo(b.startsAt);
-      });
-    if (reservations.isEmpty) {
-      AppSnack.info(
-        context,
-        l10n.noteRefNoReservations,
-      );
-      return;
-    }
-    // #842 — the same filterable sheet every reference uses. A busy
-    // workspace has dozens of live bookings in a week; a flat list of
-    // them is a list you scroll past, not one you choose from.
-    final pickedId = await showRefPicker(
-      context,
-      title: l10n.noteRefReservation,
-      keyPrefix: 'note-ref-res',
-      candidates: [
-        for (final reservation in reservations)
-          refCandidate(
-            id: reservation.id,
-            label: _reservationLabel(
-                reservation, spaceNames, memberNames, localeName,
-                reader: appFormatOf(context)),
-            icon: reservation.status == ReservationStatus.checkedIn
-                ? Icons.login_outlined
-                : Icons.event_available_outlined,
-          ),
-      ],
-    );
-    if (pickedId == null || !mounted) return;
-    final picked =
-        reservations.where((r) => r.id == pickedId).firstOrNull;
-    if (picked == null || !mounted) return;
-    _insert(reservationToken(
-        picked.id,
-        // #1179 — baked in the WORKSPACE's language, not this phone's.
-        _reservationLabel(picked, spaceNames, memberNames,
-            referenceLocale(ref, context))));
-  }
-
-  Future<void> _pickSpace() async {
-    final l10n = context.l10n;
-    final levels = await ref.read(levelsProvider.future);
-    if (!mounted || levels.isEmpty) return;
-    // Step 1: the level. Step 2: the level itself, or one of its rooms,
-    // tables and seats — every kind a future booking can be about.
-    final levelId = levels.length == 1
-        ? levels.single.id
-        : await showRefPicker(
-            context,
-            title: l10n.noteRefSpace,
-            keyPrefix: 'note-ref-level',
-            candidates: [
-              for (final candidate in levels)
-                refCandidate(
-                  id: candidate.id,
-                  label: candidate.name,
-                  icon: Icons.layers_outlined,
-                ),
-            ],
-          );
-    if (levelId == null || !mounted) return;
-    final level = levels.where((l) => l.id == levelId).firstOrNull;
-    if (level == null || !mounted) return;
-    final plan = await ref.read(floorPlanProvider(level.id).future);
-    if (!mounted) return;
-    // Every bookable thing on the level, in one searchable list: a
-    // level with sixty seats was sixty rows to scroll before #842.
-    final spaces = <({SpaceKind kind, String id, String label})>[
-      (kind: SpaceKind.level, id: level.id, label: level.name),
-      for (final office in plan.offices)
-        (kind: SpaceKind.office, id: office.id, label: office.name),
-      for (final desk in plan.desks)
-        (kind: SpaceKind.desk, id: desk.id, label: desk.name),
-      for (final seat in plan.seats)
-        (kind: SpaceKind.seat, id: seat.id, label: seat.name),
-    ];
-    final pickedKey = await showRefPicker(
-      context,
-      title: l10n.noteRefSpace,
-      keyPrefix: 'note-ref-space',
-      candidates: [
-        for (final space in spaces)
-          refCandidate(
-            // The key stays `note-ref-space-<kind>-<id>`: one sheet now,
-            // same address as the four lists it replaced.
-            id: '${space.kind.name}-${space.id}',
-            label: space.kind == SpaceKind.level
-                ? l10n.titleDashDetail(level.name, l10n.noteRefWholeLevel)
-                : space.label,
-            icon: switch (space.kind) {
-              SpaceKind.level => Icons.layers_outlined,
-              SpaceKind.office => Icons.meeting_room_outlined,
-              SpaceKind.desk => Icons.table_restaurant_outlined,
-              SpaceKind.seat => Icons.chair_outlined,
-            },
-          ),
-      ],
-    );
-    if (pickedKey == null || !mounted) return;
-    final picked = spaces
-        .where((s) => '${s.kind.name}-${s.id}' == pickedKey)
-        .firstOrNull;
-    if (picked == null || !mounted) return;
-    _insert(spaceToken(picked.kind, picked.id, picked.label));
-  }
-
-  /// #842 — an alert, the validation trail behind one, an invoice or a
-  /// month's payments. Every list goes through the same filterable
-  /// sheet, because every one of them is long in a real workspace.
-  Future<void> _pickRecord(NoteRecordKind kind) async {
-    final l10n = context.l10n;
-    final (:candidates, :baked, :facets, :formatAmount) =
-        await noteRecordChoices(ref, context, kind);
-
-    if (!mounted) return;
-    if (candidates.isEmpty) {
-      AppSnack.info(
-          context, l10n.noteRefNone);
-      return;
-    }
-    final picked = await showRefPicker(
-      context,
-      title: switch (kind) {
-        NoteRecordKind.alert => l10n.noteRefPickAlert,
-        NoteRecordKind.validation =>
-          l10n.noteRefPickValidation,
-        NoteRecordKind.payment =>
-          l10n.noteRefPickPayment,
-        _ => l10n.noteRefPickInvoice,
-      },
-      keyPrefix: 'note-ref-${kind.name}',
-      candidates: candidates,
-      facets: facets,
-      formatAmount: formatAmount,
-    );
-    if (picked == null || !mounted) return;
-    _insert(recordToken(kind, picked, baked[picked] ?? picked));
   }
 
   /// #842 — the reference kinds this workspace offers. A refund opens
@@ -412,10 +181,10 @@ class _MemberNoteComposerState extends ConsumerState<MemberNoteComposer> {
       kinds: _recordKinds,
       labelOf: (kind) => _recordLabel(l10n, kind),
       withMention: widget.mentionCandidates.isNotEmpty,
-      onReservation: _pickReservation,
-      onSpace: _pickSpace,
-      onMention: _pickMention,
-      onRecord: _pickRecord,
+      onReservation: pickReservation,
+      onSpace: pickSpace,
+      onMention: pickMention,
+      onRecord: pickRecord,
     );
     // #4060 — at desk width the attach menu, the field and send are one row.
     final oneRow =
@@ -437,9 +206,8 @@ class _MemberNoteComposerState extends ConsumerState<MemberNoteComposer> {
             border: const OutlineInputBorder(),
             // #821 — silent until the limit is near, then it says how
             // much room is left instead of just stopping the keys.
-            counterText: widget.compact &&
-                    MemberNoteRules.maxLength - _body.text.length <=
-                        _counterFrom
+            counterText: counterShown(compact: widget.compact,
+                    left: MemberNoteRules.maxLength - _body.text.length, from: _counterFrom)
                 ? (l10n.composerCharsLeft(
                         MemberNoteRules.maxLength - _body.text.length))
                 : '',
@@ -490,7 +258,7 @@ class _MemberNoteComposerState extends ConsumerState<MemberNoteComposer> {
               IconButton(
                 key: const ValueKey('member-note-mention'),
                 tooltip: l10n.composerMention,
-                onPressed: _pickMention,
+                onPressed: pickMention,
                 icon: const Icon(Icons.alternate_email),
               ),
             Tooltip(
@@ -537,20 +305,20 @@ class _MemberNoteComposerState extends ConsumerState<MemberNoteComposer> {
                         const Icon(Icons.event_available_outlined, size: 18),
                     label: Text(
                         l10n.noteRefReservation),
-                    onPressed: _pickReservation,
+                    onPressed: pickReservation,
                   ),
                   ActionChip(
                     key: const ValueKey('member-note-ref-space'),
                     avatar: const Icon(Icons.chair_outlined, size: 18),
                     label: Text(l10n.noteRefSpace),
-                    onPressed: _pickSpace,
+                    onPressed: pickSpace,
                   ),
                   for (final kind in _recordKinds)
                     ActionChip(
                       key: ValueKey('member-note-ref-${kind.name}'),
                       avatar: Icon(noteRecordIcon(kind), size: 18),
                       label: Text(_recordLabel(l10n, kind)),
-                      onPressed: () => _pickRecord(kind),
+                      onPressed: () => pickRecord(kind),
                     ),
                 ],
               ),
