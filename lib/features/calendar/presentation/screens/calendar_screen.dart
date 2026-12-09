@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/help/help_hint.dart';
-import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/motion/motion.dart';
@@ -17,11 +16,9 @@ import '../../../../core/ui/app_frame.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
-import '../../../../core/ui/calendar/month_day_picker.dart';
 import '../../../../core/ui/empty_state.dart';
 import '../../../../core/ui/inline_banner.dart';
 import '../../../../core/ui/motion.dart';
-import '../../../../core/ui/view_toggle.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../events/providers/event_providers.dart';
 import '../../../plan/providers/floor_plan_providers.dart';
@@ -34,6 +31,10 @@ import '../../../task_recorder/domain/action_registry.dart';
 import '../../../task_recorder/presentation/recorder_seam.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../widgets/day_timeline.dart';
+import 'calendar_screen/calendar_month_card.dart';
+import 'calendar_screen/calendar_month_navigator.dart';
+import 'calendar_screen/calendar_screen_rules.dart';
+import 'calendar_screen/calendar_whose_and_view.dart';
 
 /// Reservations calendar (spec §6): month grid with markers + day list.
 /// Every member can switch between their own bookings and everyone's: the
@@ -68,7 +69,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
 
   void _changeMonth(int delta) => setState(() {
         _monthDelta = delta;
-        _month = DateTime(_month.year, _month.month + delta);
+        _month = monthAfter(_month, delta);
       });
 
   @override
@@ -164,159 +165,33 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
     invalidateBookingData(ref);
   }
 
-  Widget _monthNavigator(AppLocalizations l10n) => Padding(
-          padding: AppSpacing.smH,
-          child: Row(
-            children: [
-              IconButton(
-                key: const ValueKey('calendar-previous-month'),
-                icon: const Icon(Icons.chevron_left),
-                tooltip: l10n.calendarPreviousMonth,
-                onPressed: () => _goToMonth(-1),
-              ),
-              Expanded(
-                child: Text(
-                  appFormatOf(context).dates(DateShape.monthYear).format(_month),
-                  textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.titleMedium,
-                ),
-              ),
-              IconButton(
-                key: const ValueKey('calendar-next-month'),
-                icon: const Icon(Icons.chevron_right),
-                tooltip: l10n.calendarNextMonth,
-                onPressed: () => _goToMonth(1),
-              ),
-            ],
-          ),
-        );
+  void _setWhose(bool everyone) {
+    recordTaskStep(ref, RecorderActions.calendarChooseWhose,
+        payload: {'calendar_of': everyone ? 'everyone' : 'mine'}); // #1881 B
+    setState(() => _everyone = everyone);
+  }
 
-  Widget _whoseAndView(AppLocalizations l10n) => Padding(
-          padding: AppSpacing.lgH,
-          child: Row(
-            children: [
-              Expanded(
-                child: SegmentedButton<bool>(
-                  segments: [
-                    ButtonSegment(
-                      value: false,
-                      label: Text(l10n.calendarMineTab),
-                    ),
-                    ButtonSegment(
-                      value: true,
-                      label: Text(l10n.calendarEveryoneTab),
-                    ),
-                  ],
-                  selected: {_everyone},
-                  onSelectionChanged: (selection) {
-                    recordTaskStep(ref, RecorderActions.calendarChooseWhose,
-                        payload: {
-                          'calendar_of':
-                              selection.first ? 'everyone' : 'mine',
-                        }); // #1881 B
-                    setState(() => _everyone = selection.first);
-                  },
-                ),
-              ),
-              // #187: list vs. timeline for the selected-day area — the
-              // shared toggle idiom at full 48dp tap height (#211).
-              ViewToggle<bool>(
-                key: const ValueKey('calendar-view-switch'),
-                options: [
-                  ViewToggleOption(
-                    value: false,
-                    icon: Icons.view_list_outlined,
-                    tooltip: l10n.calendarListView,
-                  ),
-                  ViewToggleOption(
-                    value: true,
-                    icon: Icons.view_timeline_outlined,
-                    tooltip: l10n.calendarTimelineView,
-                  ),
-                ],
-                selected: _timeline,
-                onChanged: (timeline) {
-                  recordTaskStep(ref, RecorderActions.calendarSwitchView,
-                      payload: {'view_mode': timeline ? 'timeline' : 'list'});
-                  setState(() => _timeline = timeline);
-                },
-              ),
-            ],
-          ),
-        );
+  void _setView(bool timeline) {
+    recordTaskStep(ref, RecorderActions.calendarSwitchView, payload: {'view_mode': timeline ? 'timeline' : 'list'});
+    setState(() => _timeline = timeline);
+  }
 
-  /// The month sits on a soft rounded card — a calmer, more modern
-  /// surface than a bare grid on the scaffold; [visible] marks its days.
-  Widget _monthCard(List<Reservation> visible, String? myMemberId) => Container(
-          margin: const EdgeInsets.fromLTRB(
-            AppSpacing.screenGutter,
-            AppSpacing.xs,
-            AppSpacing.screenGutter,
-            AppSpacing.sm,
-          ),
-          padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
-          decoration: BoxDecoration(
-            color: Theme.of(context).colorScheme.surfaceContainerLow,
-            borderRadius: AppRadius.xlAll,
-            boxShadow: AppElevation.low(Theme.of(context).brightness),
-          ),
-          // The slide must not paint outside the rounded card (#611).
-          clipBehavior: Clip.antiAlias,
-          // #611 — month navigation slides horizontally in the sense of
-          // travel: "next" enters from the right, "previous" from the
-          // left; the outgoing month leaves through the opposite edge.
-          child: AnimatedSwitcher(
-            duration: motionDuration(context, MotionTokens.emphasized),
-            switchInCurve: MotionTokens.enter,
-            switchOutCurve: MotionTokens.ease,
-            transitionBuilder: (child, animation) {
-              final incoming = child.key ==
-                  ValueKey<String>('month-${monthKeyOf(_month)}');
-              // The outgoing grid reverses toward its own begin offset,
-              // so mirroring it sends old and new the same way.
-              final dx = (_monthDelta >= 0 ? 0.25 : -0.25) *
-                  (incoming ? 1 : -1);
-              return FadeTransition(
-                opacity: animation,
-                child: SlideTransition(
-                  position: Tween<Offset>(
-                    begin: Offset(dx, 0),
-                    end: Offset.zero,
-                  ).animate(animation),
-                  child: child,
-                ),
-              );
-            },
-            child: KeyedSubtree(
-              key: ValueKey<String>('month-${monthKeyOf(_month)}'),
-              child: MonthDayPicker(
-            month: _month,
-            selectedDay: _selectedDay,
-            today: WorkspaceTime.dateOf(ref.watch(clockProvider).now()),
-            // Mine vs others' markers (field request): a day with any of
-            // MY bookings carries a red dot, a day with other members'
-            // a blue one — a day with BOTH shows both dots side by side.
-            myDays: {
-              for (final r in visible)
-                if (r.memberId == myMemberId)
-                  WorkspaceTime.dateOf(r.startsAt),
-            },
-            otherDays: {
-              for (final r in visible)
-                if (r.memberId != myMemberId)
-                  WorkspaceTime.dateOf(r.startsAt),
-            },
-            onSelect: (day) {
-              recordTaskStep(ref, RecorderActions.calendarSelectDay, payload: {
-                'date_relation': dateRelation(
-                    day, WorkspaceTime.dateOf(ref.read(clockProvider).now())),
-              }); // #1881 B
-              setState(() => _selectedDay = day);
-            },
-              ),
-            ),
-          ),
-        );
+  void _selectDay(DateTime day) {
+    recordTaskStep(ref, RecorderActions.calendarSelectDay, payload: {
+      'date_relation': dateRelation(day, WorkspaceTime.dateOf(ref.read(clockProvider).now())),
+    }); // #1881 B
+    setState(() => _selectedDay = day);
+  }
+
+  /// The month on its card; [visible] marks its days.
+  Widget _monthCard(List<Reservation> visible, String? myMemberId) => CalendarMonthCard(
+        slide: (month: _month, key: monthKeyOf(_month), delta: _monthDelta),
+        selectedDay: _selectedDay,
+        today: WorkspaceTime.dateOf(ref.watch(clockProvider).now()),
+        days: calendarMarkerDays(visible,
+            me: myMemberId, memberOf: (r) => r.memberId, dayOf: (r) => WorkspaceTime.dateOf(r.startsAt)),
+        onSelect: _selectDay,
+      );
 
   /// The selected day as a timeline or a list; [read] tells an empty day
   /// from a failed read (#1848).
@@ -406,8 +281,8 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
         // #611 — eased in/out at the call site instead of popping.
         const MotionReveal(child: HelpHint(HelpHintId.calendar)),
         const UnreadableRowsNotice(areas: [reservationsArea]), // #3884
-        _monthNavigator(l10n),
-        _whoseAndView(l10n),
+        CalendarMonthNavigator(month: _month, onStep: _goToMonth),
+        CalendarWhoseAndView(everyone: _everyone, timeline: _timeline, onWhose: _setWhose, onView: _setView),
         _monthCard(visible, myMember?.id),
         const SizedBox(height: AppSpacing.xs),
       ],
