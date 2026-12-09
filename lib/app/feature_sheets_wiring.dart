@@ -42,7 +42,6 @@ import '../features/workspace/domain/setting_place.dart';
 import '../features/workspace/domain/site.dart';
 import '../features/workspace/domain/workspace_feature.dart';
 import '../features/workspace/domain/workspace_permission.dart';
-import '../features/workspace/presentation/widgets/installation_features_sheet.dart';
 import '../features/workspace/providers/allocation_categories_provider.dart';
 import '../features/workspace/providers/business_kind_providers.dart' show placesInUseProvider;
 import '../features/workspace/providers/setting_places_provider.dart';
@@ -57,7 +56,6 @@ final List<Override> featureSheetsFromApp = [
     FeatureSheet.dataAccess: showAccessSheet,
     FeatureSheet.taxReferenceEditor: (context, ref) =>
         showTaxReferenceScreen(context, canEdit: true),
-    FeatureSheet.installationFeatures: (context, ref) => showInstallationFeaturesSheet(context),
   }),
   memberProfileOpenerProvider.overrideWithValue(openMemberProfile),
   // #4619 — the business's floors, read from the plan for the kind sheet (the workspace never imports it).

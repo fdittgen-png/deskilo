@@ -1944,9 +1944,10 @@
     },
     {
       "key": "meCalendar",
-      "maturity": "beta",
-      "lifecycle": "active",
-      "capabilities": []
+      "maturity": "unreviewed",
+      "lifecycle": "retired",
+      "capabilities": [],
+      "deprecated_in": "1.0.3"
     },
     {
       "key": "meetingRooms",

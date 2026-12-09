@@ -32,7 +32,6 @@
 
       "lib/features/money/presentation/till_screen.dart": 503,
 
-      "lib/features/money/presentation/invoicing/reminder_queue_screen.dart": 501,
 
       "lib/features/stock/presentation/item_group_sheet.dart": 539,
 
@@ -57,7 +56,6 @@
 
       "lib/features/workspace/presentation/widgets/bi_charts.dart": 509,
 
-      "lib/features/workspace/presentation/widgets/conversation_thread.dart": 623,
 
 
       "lib/features/workspace/presentation/widgets/ref_picker_sheet.dart": 501,
@@ -960,7 +958,7 @@
 
       "mcp": 12,
 
-      "me": 16,
+      "me": 17,
 
       "money": 328,
 

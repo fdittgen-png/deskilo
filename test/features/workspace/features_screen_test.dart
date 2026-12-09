@@ -116,8 +116,8 @@ void main() {
     // #4623 — salesOrders: the sales orders are asked for.
     // #4718 — useCatalogue: one catalogue of uses is asked for.
     // #4731 — performanceTraces: form timings are asked for.
-    // #4735 — meCalendar: the person's own calendar is asked for.
-    expect(onCount, featureManifest.length - 102);
+    // #4735 — meCalendar was asked for until the owner made it on by default (9 Dec).
+    expect(onCount, featureManifest.length - 101);
   });
 
   testWidgets(

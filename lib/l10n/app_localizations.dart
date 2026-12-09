@@ -28351,18 +28351,6 @@ abstract class AppLocalizations {
   /// **'Your places\' messages'**
   String get inboxSourceWorkspaces;
 
-  /// #4735 explains that these features are the installation's, not a business's
-  ///
-  /// In en, this message translates to:
-  /// **'What this installation offers every person, whatever business they belong to. A business cannot switch these.'**
-  String get installationFeaturesIntro;
-
-  /// #4735 the platform owner's switches for the installation's own features (the person's own layer)
-  ///
-  /// In en, this message translates to:
-  /// **'Features of this installation'**
-  String get installationFeaturesTitle;
-
   /// #2145 assistant onboarding: instanceAccessTitle
   ///
   /// In en, this message translates to:
@@ -39380,6 +39368,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Find a space'**
   String get meFindSpace;
+
+  /// #4758 the calendar
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar'**
+  String get meFunctionCalendar;
+
+  /// #4758 the calendar's download and subscription address
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar export and subscription'**
+  String get meFunctionCalendarFeed;
+
+  /// #4758 the switch that shows or hides the Discover tab of Me, where the person finds businesses
+  ///
+  /// In en, this message translates to:
+  /// **'Discover'**
+  String get meFunctionDiscover;
+
+  /// #4758 shared meetings
+  ///
+  /// In en, this message translates to:
+  /// **'Shared meetings'**
+  String get meFunctionMeetings;
+
+  /// #4758 the switch that shows or hides the Messages tab of Me, where the person's conversations are
+  ///
+  /// In en, this message translates to:
+  /// **'Messages'**
+  String get meFunctionMessages;
+
+  /// #4758 a switch waiting because the calendar is hidden
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden with the calendar'**
+  String get meFunctionWithCalendar;
+
+  /// #4758 the switch could not be saved
+  ///
+  /// In en, this message translates to:
+  /// **'Your choice could not be saved. Try again.'**
+  String get meFunctionsFailed;
+
+  /// #4758 the Me functions card: what it is for
+  ///
+  /// In en, this message translates to:
+  /// **'What Me shows. Hide what you do not use: it leaves your menu and pages on every device, and comes back as it was when you show it again.'**
+  String get meFunctionsIntro;
 
   /// #3545 The Home greeting from noon until 6 pm; {name} is the first name of the account.
   ///

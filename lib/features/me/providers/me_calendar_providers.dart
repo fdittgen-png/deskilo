@@ -17,7 +17,12 @@ import '../domain/me_meeting.dart';
 import 'me_providers.dart';
 
 export 'me_providers.dart'
-    show meCalendarEnabledProvider, meCalendarFeedRepositoryProvider, meCalendarRepositoryProvider, meMeetingRepositoryProvider;
+    show
+        meCalendarEnabledProvider,
+        meCalendarFeedRepositoryProvider,
+        meCalendarRepositoryProvider,
+        meFunctionShownProvider,
+        meMeetingRepositoryProvider;
 
 /// A period of the calendar: its first instant, and the instant after its last.
 typedef MeCalendarPeriod = ({DateTime from, DateTime to});

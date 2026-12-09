@@ -27,7 +27,6 @@ fileLength lib/features/workspace/domain/workspace_feature.dart // #2566 the unc
 fileLength lib/features/workspace/presentation/screens/members_screen.dart // #2313 every control keyed for the task recorder
 fileLength lib/features/workspace/presentation/widgets/badge_manager_dialog.dart // #2386 within the former 600-line budget; split when next changed
 fileLength lib/features/workspace/presentation/widgets/bi_charts.dart // #2386 within the former 600-line budget; split when next changed
-fileLength lib/features/workspace/presentation/widgets/conversation_thread.dart // #2389 the stricter lints — cascades one section per line, reasoned ignores, if-elements.
 fileLength lib/features/workspace/presentation/widgets/ref_picker_sheet.dart // #2386 within the former 600-line budget; split when next changed
 fileLength lib/features/workspace/presentation/widgets/template_gallery.dart // #2386 within the former 600-line budget; split when next changed
 fileLength packages/deskilo_invoice_model/lib/src/invoice.dart // #2440: the Spanish correction reason (R1-R5) frozen in the parties.
@@ -155,7 +154,6 @@ demoFeatureImports money // #4623 the Demo's sales orders are read per space thr
 demoFeatureImports money // #4720 the Demo's rentals (data/space_rental_repository.dart) count a rental's units as the server does through their new domain (money/domain/price_units.dart), once (owner, 1 Dec 2026: such a +1 is allowed)
 fileLength lib/features/workspace/domain/workspace_feature.dart // #4718 the enum names every feature, useCatalogue among them: one line per flag (577 -> 578)
 demoFeatureImports money // #4718 the Demo's catalogue (data/money/demo_use_catalogue.dart) imports its new domain (money/providers/use_catalogue_providers.dart), the port it implements: one import of a new domain, the owner's standing +1 (30 Nov)
-fileLength lib/features/money/presentation/invoicing/reminder_queue_screen.dart // #4722 the import of the one modal gate (core/ui/open_modal.dart) its dialogs open through, one line; the file stood at 500
 fileLength lib/features/money/presentation/till_screen.dart // #4722 the import of the one modal gate (core/ui/open_modal.dart) its dialogs open through, one line; the file stood at 502
 fileLength lib/features/task_recorder/presentation/screens/task_wizard_screen.dart // #4722 the import of the one modal gate (core/ui/open_modal.dart) its dialogs open through, one line; the file stood at 566
 
@@ -167,3 +165,4 @@ genericError lib/features/money/presentation/widgets/expense_schedule_create_she
 genericError lib/features/money/presentation/widgets/expense_occurrence_card.dart // #4746 moved with its line from expense_schedule_sheet.dart: the confirm of an occurrence falls back to the generic error, as it did there
 rawGap lib/features/money/presentation/widgets/expense_schedule_create_sheet.dart // #4746 moved with its line from expense_schedule_sheet.dart: the every/unit row's gap, as it was there
 demoFeatureImports me // #4735 M3 the Demo's meetings (data/demo_me_meetings.dart) import their new domain (me/domain/me_meeting.dart), the port they implement: one import of a new domain, the owner's standing +1 (30 Nov)
+demoFeatureImports me // #4758 the Demo person's choice of what Me shows (data/demo_me_functions.dart) imports its new domain (me/domain/me_functions.dart), the port it implements: one import of a new domain, the owner's standing +1 (30 Nov)
