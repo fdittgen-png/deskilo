@@ -126,6 +126,8 @@ const _gateCalls = {
   'on',
   '_on',
   'isOn',
+  // #4735: a flag of the installation's own layer (installation_features_v1).
+  'installationFeatureOnProvider',
 };
 
 final RegExp _positional = RegExp(r'^WorkspaceFeature\.(\w+)$');

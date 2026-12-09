@@ -7,17 +7,16 @@
 // is read from the registry the installation serves, exactly as the server
 // choice reads its features before any space exists — never from the
 // workspace the person happens to be in. Entering or leaving a space
-// therefore never flips the shell, and never rebuilds the route table the
-// router composes from it (app/routes/me_routes.dart). The day the personal
-// home publishes its own platform values, this line reads them and nothing
-// downstream changes.
+// therefore never flips the shell (app/routes/me_routes.dart). #4735: the
+// installation serves its own flags (installation_features_v1); this line
+// reads them, and the built-in default stands until they are read.
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../workspace/domain/workspace_feature.dart';
+import '../../workspace/providers/instance_providers.dart';
 
 part 'personal_shell_providers.g.dart';
 
 @Riverpod(keepAlive: true)
 bool personalShellEnabled(Ref ref) =>
-    effectiveFeatures(resolveEnabledFeatures(platformFeaturesOnByDefault))
-        .contains(WorkspaceFeature.personalShell);
+    ref.watch(installationFeatureOnProvider(WorkspaceFeature.personalShell));

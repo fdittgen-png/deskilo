@@ -8,8 +8,9 @@
 //     dynamic parts as `{}` (`'perm-${a}-${b}'` → `perm-{}-{}`): a tapped
 //     control is named only by one of these, so a key that carries an id
 //     or a typed value is recorded as its pattern, never as itself;
-//   * every literal `message:` of a `runGuarded(...)` call: the name a
-//     command is recorded under;
+//   * every literal `message:` of a `runGuarded(...)` call, or of a wrapper
+//     that passes it on unchanged ([guardedCalls]): the name a command is
+//     recorded under;
 //   * every ARB message without placeholders: the words a control may be
 //     labelled with, stored as the message KEY and shown back in the
 //     reader's language;
@@ -67,27 +68,41 @@ String? keyName(String literal) {
   return letters.length < 3 ? null : pattern;
 }
 
-/// The literal `message:` strings of every runGuarded call.
+/// The guarded calls whose `message:` names a command: runGuarded, and the
+/// wrappers that hand their message to it unchanged.
+const guardedCalls = [
+  'runGuarded',
+  // #4746 lib/features/workspace/presentation/member_admin/member_command.dart
+  'runMemberCommand',
+];
+
+/// The literal `message:` strings of every guarded call.
 Set<String> guardedMessages(Iterable<String> sources) {
   final out = <String>{};
   for (final text in sources) {
-    var from = 0;
-    while (true) {
-      final at = text.indexOf('runGuarded(', from);
-      if (at < 0) break;
-      from = at + 1;
-      final call = _callText(text, at + 'runGuarded'.length);
-      final m = RegExp(r'\bmessage:\s*').firstMatch(call);
-      if (m == null) continue;
-      final arg = _argument(call, m.end);
-      for (final lit in RegExp(r"'((?:[^'\\$]|\\.)*)'").allMatches(arg)) {
-        if (!arg.substring(lit.start, lit.end).contains(r'$')) {
-          out.add(lit.group(1)!);
-        }
-      }
+    for (final name in guardedCalls) {
+      out.addAll(_messagesOf(text, name));
     }
   }
   return out;
+}
+
+Iterable<String> _messagesOf(String text, String name) sync* {
+  var from = 0;
+  while (true) {
+    final at = text.indexOf('$name(', from);
+    if (at < 0) break;
+    from = at + 1;
+    final call = _callText(text, at + name.length);
+    final m = RegExp(r'\bmessage:\s*').firstMatch(call);
+    if (m == null) continue;
+    final arg = _argument(call, m.end);
+    for (final lit in RegExp(r"'((?:[^'\\$]|\\.)*)'").allMatches(arg)) {
+      if (!arg.substring(lit.start, lit.end).contains(r'$')) {
+        yield lit.group(1)!;
+      }
+    }
+  }
 }
 
 String _callText(String text, int open) {
