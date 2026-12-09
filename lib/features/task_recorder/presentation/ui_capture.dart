@@ -28,7 +28,6 @@ import 'dart:async';
 import 'package:deskilo_task_recording/step_values.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 
 import '../../../core/trace/guarded.dart';
 import '../../../core/trace/trace_logger.dart';
@@ -40,6 +39,8 @@ import '../domain/action_registry.dart';
 import '../guide/guide_session.dart';
 import 'guided_command.dart';
 import 'toggle_capture.dart';
+import 'ui_capture/ui_key_names.dart';
+import 'ui_capture/ui_tree.dart';
 import 'ui_label_words.dart';
 export 'ui_capture_observer.dart' show RecorderWindowObserver;
 
@@ -61,9 +62,6 @@ class UiCapture implements GuardedCommandWatcher {
   final Map<int, (Offset, Duration, String?)> _downs = {};
   FocusNode? _focused;
   String? _focusedPage;
-  static final List<(String, List<String>)> _patterns = [
-    for (final p in uiKeyPatterns) (p, p.split('{}')),
-  ];
 
   bool get _recording => controller().state == RecorderState.recording;
 
@@ -113,67 +111,10 @@ class UiCapture implements GuardedCommandWatcher {
   }
 
   /// A key as the recorder may name it: listed, its pattern, or a gap.
-  static String nameOfKey(String? key) {
-    if (key == null) return uiUnkeyed;
-    if (uiKeys.contains(key)) return key;
-    String? best;
-    for (final (pattern, parts) in _patterns) {
-      if (!_fits(parts, key)) continue;
-      if (best == null || pattern.length > best.length) best = pattern;
-    }
-    return best ?? uiUnkeyed;
-  }
+  static String nameOfKey(String? key) => nameOfUiKey(key);
 
-  /// Whether [key] is [parts] with something non-empty between each
-  /// two: the first part a prefix, the last a suffix, the middle ones in
-  /// order. Linear: no regular expression, nothing to backtrack.
-  static bool _fits(List<String> parts, String key) {
-    if (!key.startsWith(parts.first) || !key.endsWith(parts.last)) {
-      return false;
-    }
-    final end = key.length - parts.last.length;
-    var at = parts.first.length;
-    for (var i = 1; i < parts.length - 1; i++) {
-      final found = key.indexOf(parts[i], at + 1);
-      if (found < 0 || found + parts[i].length > end) return false;
-      at = found + parts[i].length;
-    }
-    return end > at;
-  }
-
-  /// #1867 — the mounted control the recorder would name [target] (its
-  /// key or its pattern), on the route on top; null when it is not on
-  /// screen. The live guide points at it; it never guesses another one.
-  static Element? findControl(String target) {
-    Element? found;
-    var matches = 0;
-    var seen = 0;
-    _walk(
-      (e) {
-        final key = e.widget.key;
-        if (key is ValueKey<String> &&
-            (key.value == target || nameOfKey(key.value) == target)) {
-          final route = ModalRoute.of(e);
-          if (route == null || route.isCurrent) {
-            found = e;
-            matches++;
-          }
-        }
-        return ++seen < 40000;
-      },
-      skip: (w) =>
-          (w is TickerMode && !w.enabled) || (w is Offstage && w.offstage),
-    );
-    return matches == 1 ? found : null;
-  }
-
-  static bool _isRecorderControl(String? key) =>
-      key != null &&
-      (key.startsWith('recording-indicator') ||
-          key.startsWith('task-recorder') ||
-          key.startsWith('task-recording') ||
-          key.startsWith('task-workbench') ||
-          key.startsWith('guide-'));
+  /// #1867 — the one mounted control the recorder would name [target], on the route on top; null otherwise.
+  static Element? findControl(String target) => controlNamed(target);
 
   // ── taps ────────────────────────────────────────────────────────────
 
@@ -259,14 +200,14 @@ class UiCapture implements GuardedCommandWatcher {
     // this finds; while a recording captures values their tap is noted too,
     // because their new state is exactly such a value.
     final element =
-        _tappedElement(result) ??
+        tappedElement(result) ??
         (_recording && controller().capturesValues
             ? toggleElementAt(result)
             : null);
     if (element == null) return null;
-    final keyed = _keyedAncestor(element);
+    final keyed = keyedAncestor(element);
     final key = keyed?.key;
-    if (_isRecorderControl(key)) return null;
+    if (isRecorderControlKey(key)) return null;
     return (
       target: nameOfKey(key),
       label: _labelWithin(keyed?.element ?? element) ?? _labelAbove(element),
@@ -274,108 +215,12 @@ class UiCapture implements GuardedCommandWatcher {
     );
   }
 
-  /// The innermost gesture detector under the pointer that handles taps:
-  /// the hit render objects are matched to their elements in one walk,
-  /// deepest first.
-  static Element? _tappedElement(HitTestResult result) {
-    final hit = <RenderObject, int>{};
-    var depth = 0;
-    for (final entry in result.path) {
-      final target = entry.target;
-      if (target is RenderObject) hit.putIfAbsent(target, () => depth++);
-    }
-    Element? best;
-    var bestDepth = 1 << 30;
-    void visit(Element e) {
-      if (e is RenderObjectElement && e.widget is Listener) {
-        final at = hit[e.renderObject];
-        if (at != null && at < bestDepth) {
-          Element? detector;
-          e.visitAncestorElements((parent) {
-            final w = parent.widget;
-            if (w is RawGestureDetector &&
-                w.gestures.containsKey(TapGestureRecognizer)) {
-              detector = parent;
-            }
-            return false;
-          });
-          if (detector != null) {
-            best = detector;
-            bestDepth = at;
-          }
-        }
-      }
-    }
-
-    _walk(visit);
-    return best;
-  }
-
-  /// Visits the element tree from [from] (the root by default) in
-  /// document order without recursion, so a deep tree costs no stack;
-  /// [visit] returning false stops the walk, [skip] prunes a subtree.
-  static void _walk(
-    Object? Function(Element e) visit, {
-    Element? from,
-    bool Function(Widget w)? skip,
-  }) {
-    final start = from ?? WidgetsBinding.instance.rootElement;
-    if (start == null) return;
-    final stack = <Element>[start];
-    while (stack.isNotEmpty) {
-      final e = stack.removeLast();
-      if (skip != null && skip(e.widget)) continue;
-      if (visit(e) == false) return;
-      final children = <Element>[];
-      e.visitChildElements(children.add);
-      stack.addAll(children.reversed);
-    }
-  }
-
-  /// The control's string key: the nearest above [from] within the
-  /// control (the walk stops at another control, a scrollable, a
-  /// scaffold or a navigator, whose keys name something else), else the
-  /// first inside it (a key on a segment's label).
-  static ({String key, Element element})? _keyedAncestor(
-    Element from, {
-    bool control = true,
-  }) {
-    ({String key, Element element})? found;
-    var steps = 0;
-    bool check(Element e) {
-      final key = e.widget.key;
-      if (key is ValueKey<String>) {
-        found = (key: key.value, element: e);
-        return false;
-      }
-      final w = e.widget;
-      if (w is Scrollable || w is Scaffold || w is Navigator) return false;
-      // Another control above this one: its key is not this control's.
-      if (control && steps > 0 && w is RawGestureDetector) return false;
-      return ++steps < 40;
-    }
-
-    if (check(from)) from.visitAncestorElements(check);
-    if (found != null) return found;
-    // A key on what the control shows (a segment's label): inside it.
-    var seen = 0;
-    _walk((e) {
-      final key = e.widget.key;
-      if (!identical(e, from) && key is ValueKey<String>) {
-        found = (key: key.value, element: e);
-        return false;
-      }
-      return ++seen < 200;
-    }, from: from);
-    return found;
-  }
-
   /// The first app message shown inside [root].
   String? _labelWithin(Element root) {
     String? label;
     var seen = 0;
-    _walk((e) {
-      label ??= labelKeyOf(_textOf(e.widget));
+    walkElements((e) {
+      label ??= labelKeyOf(textOfWidget(e.widget));
       return label == null && ++seen < 400;
     }, from: root);
     return label;
@@ -386,20 +231,11 @@ class UiCapture implements GuardedCommandWatcher {
     String? label;
     var steps = 0;
     from.visitAncestorElements((e) {
-      label = labelKeyOf(_textOf(e.widget));
+      label = labelKeyOf(textOfWidget(e.widget));
       return label == null && ++steps < 12;
     });
     return label;
   }
-
-  static String? _textOf(Widget w) => switch (w) {
-    Text(:final data?) => data,
-    RichText(:final text) => text.toPlainText(),
-    Tooltip(:final message?) => message,
-    final IconButton button => button.tooltip,
-    Semantics(properties: SemanticsProperties(:final label?)) => label,
-    _ => null,
-  };
 
   // ── fields ──────────────────────────────────────────────────────────
 
@@ -417,8 +253,8 @@ class UiCapture implements GuardedCommandWatcher {
       final field = context.findAncestorWidgetOfExactType<EditableText>();
       if (field == null) return;
       final element = context as Element;
-      final keyed = _keyedAncestor(element, control: false);
-      if (_isRecorderControl(keyed?.key)) return;
+      final keyed = keyedAncestor(element, control: false);
+      if (isRecorderControlKey(keyed?.key)) return;
       final decoration = context
           .findAncestorWidgetOfExactType<TextField>()
           ?.decoration;
@@ -488,7 +324,7 @@ class UiCapture implements GuardedCommandWatcher {
   String? _visibleTitle() {
     String? label;
     var seen = 0;
-    _walk((e) {
+    walkElements((e) {
       final w = e.widget;
       if (w is AppBar && w.title != null) {
         final route = ModalRoute.of(e);
