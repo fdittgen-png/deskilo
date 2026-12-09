@@ -98,6 +98,10 @@ sealed class Workspace with _$Workspace implements SystemStamped, SpaceSide {
     /// carry a VAT id at all (BR-O-02 / BR-CO-26).
     @Default('not_subject') String vatRegime,
 
+    /// #3703 -- when the owner last confirmed [vatRegime] on its editor (the server's time); null: never confirmed,
+    /// so the regime is a value of the row, not a confirmed record of the business.
+    DateTime? vatRegimeConfirmedAt,
+
     /// BT-31, the VAT identification number ('FR12345678901').
     @Default('') String vatId,
 
