@@ -14,7 +14,7 @@ const _reviewed = {
   // the one reader of the installation's flags: its fallback while the installation has not said it
   'lib/features/workspace/domain/installation_features.dart',
   // a business's flags while its workspace loads, or when there is none
-  'lib/features/workspace/providers/workspace_providers.dart',
+  'lib/features/workspace/providers/workspace_core_providers.dart',
   // the Demo's businesses, created with the defaults
   'lib/core/demo/data/workspace_repository.dart',
   // the server choice: no installation is chosen yet, so none can answer
