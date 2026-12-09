@@ -16,6 +16,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/help_row.dart';
 import '../../../../core/ui/inline_banner.dart';
 import '../../../../core/ui/kit/field_pair.dart';
 import '../../domain/vat_rates_in_force.dart';
@@ -113,15 +114,13 @@ class LegalIdentityVatFields extends ConsumerWidget {
           help: HelpDot(l10n.helpTopicVat, anchor: HelpAnchor.moneyVatAccount),
         ),
         if (rates)
-          ListTile(
+          HelpRow(
             key: const ValueKey('legal-identity-vat-rates'),
             contentPadding: EdgeInsets.zero,
             leading: const Icon(Icons.percent),
-            title: HelpDotTitle(
-              l10n.vatRatesTile,
-              l10n.helpTopicVat,
-              anchor: HelpAnchor.moneyVatRates,
-            ),
+            title: l10n.vatRatesTile,
+            topic: l10n.helpTopicVat,
+            anchor: HelpAnchor.moneyVatRates,
             subtitle: inForce.isEmpty
                 ? Text(l10n.vatEmpty)
                 : Text(
