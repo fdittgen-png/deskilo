@@ -147,7 +147,7 @@ function load(locale, stored, { browser = 'fr-FR', remembered = null, modelConte
   eval(l10nSource);
   eval(patch(src) + `
 ;globalThis.__STEPS=STEPS; globalThis.__FEATURES=FEATURES; globalThis.__exportXml=exportXml; globalThis.__S=S;
-globalThis.__chooseLevel=applyLevel; globalThis.__applyLevels=applyLevels; globalThis.__recommend=recommendLevels; globalThis.__answer=answerQuestion; globalThis.__levelsNow=levelsNow; globalThis.__parseBack=parseBack;
+globalThis.__chooseLevel=applyLevel; globalThis.__applyLevels=applyLevels; globalThis.__recommend=recommendLevels; globalThis.__answer=answerQuestion; globalThis.__levelsNow=levelsNow; globalThis.__parseBack=parseBack; globalThis.__applyPreset=applyPreset; globalThis.__additionState=additionState;
 globalThis.__applicable=()=>applicable().map(st=>st.id); globalThis.__go=go; globalThis.__setExpert=setExpert; globalThis.__cur=()=>cur;
 globalThis.__setMode=setMode; globalThis.__migrate=migrate; globalThis.__shown=shownAnswers; globalThis.__unknown=markUnknown; globalThis.__note=unknownNote;
 `);
@@ -608,6 +608,18 @@ const fakeContext = () => {
   // With the guide switched off the page is as before: no questions step.
   load('en', { name: 'Off Space', features: { setupGuide: false } });
   if (globalThis.__STEPS.find((st) => st.id === 'levels').applies()) fail('profile: the questions step shows with setupGuide off');
+}
+// #3704 — a preset keeps the additions its levels carried: Complet switches on the tablet at the door, the reminders
+// and the stock as it always did; the export names each addition and says catalogue 2.
+{
+  const page = load('en', { name: 'Preset Space' });
+  globalThis.__answer('issue_invoices', true);
+  globalThis.__applyPreset('complet');
+  const F = globalThis.window.__setup.S.features;
+  for (const k of ['kioskMode', 'dunning', 'paymentReminders', 'carnets', 'reportLayouts']) if (!F[k]) fail(`additions: Complet left ${k} off`);
+  const xml = page.exportXml();
+  if (!xml.includes('<profile catalogue="2"') || !xml.includes('<addition id="door_tablet" value="on"/>')) fail('additions: the export lacks catalogue 2 or the door tablet');
+  else console.log('additions: Complet keeps its additions; the export names them');
 }
 // #2868 — the switches are the expert view: the questions are the way
 // through, and every way to the features step still arrives there.

@@ -237,7 +237,14 @@ class _SetupLevelsScreenState extends ConsumerState<SetupLevelsScreen> {
                   recommended: recommended,
                   busy: _busy,
                   chosenAny: _chosen.isNotEmpty,
-                  onPreset: _choose,
+                  // #3704 -- a preset keeps the additions its levels carried; the way back drops the switched ones
+                  onPreset: (levels) {
+                    _choose(levels);
+                    setState(() {
+                      _additions.clear();
+                      if (levels != null) _additions.addAll({for (final id in setupLegacyAdditionsOf(levels)) id: true});
+                    });
+                  },
                   onLevel: (p, level) => setState(() => _chosen[p] = level),
                   onSeeDemo: (route) => _seeDemo(route, workspace.id),
                   additions: currentSetupAdditions(stored, country: country),

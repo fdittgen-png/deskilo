@@ -7,6 +7,7 @@
 //     places: a plan from nothing never leaves a feature whose parent stays off; a missing parent is a conflict.
 //   * Fixtures: a custom addition stays as it is; a dormant child stays stored; invoices alone request no money addition;
 //     an addition whose parent stays off is a conflict, never applied; a tablet at the door asks bookings `simple`.
+import 'package:deskilo/features/workspace/domain/setup_journey.dart';
 import 'package:deskilo/features/workspace/domain/setup_level_change.dart';
 import 'package:deskilo/features/workspace/domain/setup_levels.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
@@ -197,5 +198,17 @@ void main() {
         expect(change.switchOn, isNot(contains(f)), reason: f.name);
       }
     });
+  });
+
+  test('a file names its additions; an unknown one is kept as unsupported, a strange value is no statement', () {
+    const xml =
+        '<deskilo-workspace><setup><profile catalogue="2">'
+        '<addition id="door_tablet" value="on"/><addition id="carnets" value="partial"/>'
+        '<addition id="laundry_robot" value="on"/><addition id="stock" value="maybe"/>'
+        '</profile></setup></deskilo-workspace>';
+    final profile = SetupProfile.fromWorkspaceXml(xml)!;
+    expect(profile.provenance.catalogueVersion, 2);
+    expect(profile.additions, {'door_tablet': 'on', 'carnets': 'partial', 'laundry_robot': 'on'});
+    expect(profile.unsupportedAdditions, {'laundry_robot'});
   });
 }
