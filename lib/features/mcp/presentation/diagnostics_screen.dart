@@ -53,14 +53,8 @@ class DiagnosticsScreen extends StatelessWidget {
             ],
           ),
         ),
-        body: TabBarView(
-          children: [
-            ListView(
-              padding: AppSpacing.lgAll,
-              children: const [InstanceErrorReportsList()],
-            ),
-            const _Performance(),
-          ],
+        body: const TabBarView(
+          children: [InstanceErrorReportsList(), _Performance()],
         ),
       ),
     );
