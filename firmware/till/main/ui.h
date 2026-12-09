@@ -24,6 +24,11 @@ void ui_build_roll(void);
 void ui_build_tag(void);   // #4472
 void ui_build_seat(void);   // #4473
 const char *ui_seat_code(void);   // #4473
+void ui_build_kiosk(void);   // #4761
+// #4761 -- the space code of the place whose card is open on the kiosk ("" while none is): the host tests read it.
+const char *ui_kiosk_code(void);
+// #4761 -- opens the card of the kiosk's place [i] (as a tap on its tile does): the host tests drive it.
+void ui_kiosk_open(int i);
 // Shows [state]: the keys, the basket, the roll, the payment's phase and the cash count.
 void ui_refresh(const shared_t *state);
 // The touch calibration: four crosses, touched one after the other; the result goes to the port's save_cal.

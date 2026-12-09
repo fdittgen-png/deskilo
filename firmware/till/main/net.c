@@ -412,6 +412,16 @@ int api_seat(seat_state_t *out, char *why_reason, int reason_cap) {
     return got;
 }
 
+int api_kiosk(kiosk_t *out, char *why_reason, int reason_cap) {
+    cJSON *b = cJSON_CreateObject();
+    put_str(b, "action", "kiosk.read");
+    if (!add_proof(b)) { cJSON_Delete(b); snprintf(why_reason, reason_cap, "no identity"); return -1; }
+    int st = edge(b);
+    if (st < 0) { snprintf(why_reason, reason_cap, "uncertain"); return -1; }
+    if (st != 200) { reason_of_answer(why_reason, reason_cap); return -1; }
+    return kiosk_parse(s_resp, out, why_reason, reason_cap);   // #4761: the rules are kiosk.c's, read on the host too
+}
+
 bool api_ask_cashier(char *why_reason, int reason_cap) {
     uint8_t raw[32], hash[32];
     esp_fill_random(raw, sizeof raw);
