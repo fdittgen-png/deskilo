@@ -17,6 +17,7 @@ import '../../../money/presentation/report_strings_l10n.dart';
 import '../../application/set_member_subscription.dart';
 import '../../domain/member.dart';
 import '../../domain/overage_policy.dart';
+import '../../providers/member_admin_providers.dart';
 import '../../providers/workspace_providers.dart';
 import '../../providers/workspace_tax_reference.dart'
     show requireWorkspaceTaxReference;
@@ -52,9 +53,8 @@ Future<void> pickMemberOveragePolicy(
   if (!await runMemberCommand(
     context,
     message: 'member overage policy update failed',
-    action: () => ref
-        .read(workspaceRepositoryProvider)
-        .updateMemberOveragePolicy(member.id, chosen),
+    action: () =>
+        ref.read(memberAdminCommandsProvider).setOveragePolicy(member, chosen),
   )) {
     return;
   }

@@ -10,6 +10,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../auth/providers/auth_providers.dart';
 import '../../domain/member.dart';
+import '../../providers/member_admin_providers.dart';
 import '../../providers/workspace_application_providers.dart';
 import '../../providers/workspace_providers.dart';
 import '../widgets/application_comment_dialog.dart';
@@ -41,12 +42,12 @@ Future<void> decideMemberJoin(
     context,
     message: 'member join decision failed',
     action: () => ref
-        .read(workspaceRepositoryProvider)
-        .decideMemberJoin(
-          member.id,
+        .read(memberAdminCommandsProvider)
+        .decideJoin(
+          member,
           approve: approve,
           comment: comment,
-          expectedAccount: account,
+          account: account,
         ),
   )) {
     return;
@@ -79,17 +80,23 @@ Future<void> showMemberBadgesDialog(
       // Admin operations (0043/0046) — the member's Settings entry
       // injects the self-service RPCs instead (0053).
       issue: () => ref
-          .read(workspaceRepositoryProvider)
+          .read(memberAdminCommandsProvider)
+          .badges
           .issueMemberBadge(workspace.id, member.id),
       registerNfc: (uid) => ref
-          .read(workspaceRepositoryProvider)
+          .read(memberAdminCommandsProvider)
+          .badges
           .registerNfcBadge(workspace.id, member.id, uid: uid),
-      revoke: (badgeId) =>
-          ref.read(workspaceRepositoryProvider).revokeMemberBadge(badgeId),
+      revoke: (badgeId) => ref
+          .read(memberAdminCommandsProvider)
+          .badges
+          .revokeMemberBadge(badgeId),
       // Deletion is one shared RPC: the server allows the badge's own
       // member or an admin (0055).
-      delete: (badgeId) =>
-          ref.read(workspaceRepositoryProvider).deleteRevokedBadge(badgeId),
+      delete: (badgeId) => ref
+          .read(memberAdminCommandsProvider)
+          .badges
+          .deleteRevokedBadge(badgeId),
     ),
   );
 }

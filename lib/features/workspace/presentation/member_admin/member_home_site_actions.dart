@@ -10,6 +10,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../domain/member.dart';
 import '../../domain/site.dart';
+import '../../providers/member_admin_providers.dart';
 import '../../providers/workspace_providers.dart';
 import 'member_command.dart';
 
@@ -76,8 +77,7 @@ Future<void> _pickHomeSiteAmong(
   await runMemberCommand(
     context,
     message: 'home site change failed',
-    action: () => ref
-        .read(workspaceRepositoryProvider)
-        .setMemberHomeSite(member.id, chosen.isEmpty ? null : chosen),
+    action: () =>
+        ref.read(memberAdminCommandsProvider).setHomeSite(member, chosen),
   );
 }

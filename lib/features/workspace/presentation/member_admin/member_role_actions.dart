@@ -12,6 +12,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../events/providers/event_providers.dart';
 import '../../domain/member.dart';
+import '../../providers/member_admin_providers.dart';
 import '../../providers/workspace_providers.dart';
 import 'member_command.dart';
 import 'member_radio_dialog.dart';
@@ -31,8 +32,7 @@ Future<void> revertMyKiosk(
   if (await runMemberCommand(
     context,
     message: 'kiosk self-revert failed',
-    action: () =>
-        ref.read(workspaceRepositoryProvider).unsetMyKiosk(member.workspaceId),
+    action: () => ref.read(memberAdminCommandsProvider).revertMyKiosk(member),
   )) {
     _reloadMembers(ref);
   }
@@ -62,7 +62,7 @@ Future<void> pickMemberCoOwner(
     context,
     message: 'co-owner update failed',
     action: () =>
-        ref.read(workspaceRepositoryProvider).setCoOwner(member.id, chosen),
+        ref.read(memberAdminCommandsProvider).setCoOwner(member, chosen),
   )) {
     _reloadMembers(ref);
   }
@@ -77,8 +77,7 @@ Future<void> activateMemberCoOwner(
   if (await runMemberCommand(
     context,
     message: 'co-owner activation failed',
-    action: () =>
-        ref.read(workspaceRepositoryProvider).activateCoOwner(member.id),
+    action: () => ref.read(memberAdminCommandsProvider).activateCoOwner(member),
   )) {
     _reloadMembers(ref);
   }
@@ -89,16 +88,10 @@ Future<void> toggleMemberPaused(
   WidgetRef ref,
   Member member,
 ) async {
-  final paused = member.status == MemberStatus.paused;
   if (await runMemberCommand(
     context,
     message: 'member status update failed',
-    action: () => ref
-        .read(workspaceRepositoryProvider)
-        .updateMemberStatus(
-          member.id,
-          paused ? MemberStatus.active : MemberStatus.paused,
-        ),
+    action: () => ref.read(memberAdminCommandsProvider).togglePaused(member),
   )) {
     ref.invalidate(workspaceMembersProvider);
   }
@@ -115,9 +108,7 @@ Future<void> toggleMemberKiosk(
   if (await runMemberCommand(
     context,
     message: 'kiosk toggle failed',
-    action: () => ref
-        .read(workspaceRepositoryProvider)
-        .setMemberKiosk(member.id, isKiosk: !member.isKiosk),
+    action: () => ref.read(memberAdminCommandsProvider).toggleKiosk(member),
   )) {
     ref.invalidate(workspaceMembersProvider);
   }
@@ -133,9 +124,8 @@ Future<void> toggleMemberLevelPermission(
   if (await runMemberCommand(
     context,
     message: 'level permission toggle failed',
-    action: () => ref
-        .read(workspaceRepositoryProvider)
-        .setMemberLevelPermission(member.id, allowed: !member.canReserveLevel),
+    action: () =>
+        ref.read(memberAdminCommandsProvider).toggleLevelPermission(member),
   )) {
     ref.invalidate(workspaceMembersProvider);
   }
@@ -152,17 +142,12 @@ Future<void> requestMemberRoleChange(
   final l10n = context.l10n;
   final workspace = ref.read(currentWorkspaceProvider).value;
   if (workspace == null) return;
-  final makeAdmin = !member.isAdmin;
   if (!await runMemberCommand(
     context,
     message: 'role change request failed',
     action: () => ref
-        .read(workspaceRepositoryProvider)
-        .requestRoleChange(
-          workspace.id,
-          memberId: member.id,
-          makeAdmin: makeAdmin,
-        ),
+        .read(memberAdminCommandsProvider)
+        .requestAdminToggle(workspace.id, member),
   )) {
     return;
   }

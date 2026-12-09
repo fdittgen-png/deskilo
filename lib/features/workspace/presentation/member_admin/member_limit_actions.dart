@@ -12,6 +12,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../domain/member.dart';
+import '../../providers/member_admin_providers.dart';
 import '../../providers/workspace_providers.dart';
 import 'member_command.dart';
 import 'member_limit_rules.dart';
@@ -100,8 +101,8 @@ Future<void> pickMemberReservationLimit(
     context,
     message: 'reservation limit update failed',
     action: () => ref
-        .read(workspaceRepositoryProvider)
-        .setMemberReservationLimit(member.id, limit),
+        .read(memberAdminCommandsProvider)
+        .setReservationLimit(member, limit),
   )) {
     return;
   }
@@ -173,8 +174,8 @@ Future<void> pickMemberSimultaneousLimit(
     context,
     message: 'simultaneous limit update failed',
     action: () => ref
-        .read(workspaceRepositoryProvider)
-        .setMemberSimultaneousLimit(member.id, limit),
+        .read(memberAdminCommandsProvider)
+        .setSimultaneousLimit(member, limit),
   )) {
     return;
   }
