@@ -21,7 +21,6 @@ fileLength packages/deskilo_accounting_interchange/lib/src/fec_writer.dart // #2
 fileLength lib/features/task_recorder/application/recorder_controller.dart // #2386 within the former 600-line budget; split when next changed
 fileLength lib/features/task_recorder/export/docx/docx_writer.dart // #2384 @visibleForTesting on the declarations only tests read, and its import
 fileLength lib/features/task_recorder/presentation/screens/task_wizard_screen.dart // #2386 within the former 600-line budget; #4418 +3 for the row menu's named choices (owner 2 Dec: a thumb rule); the guide list (_MyGuides, _GuideTile) is the split when the screen next grows
-fileLength lib/features/task_recorder/presentation/ui_capture.dart // #2386 within the former 600-line budget; split when next changed
 fileLength lib/features/workspace/domain/template_capabilities.dart // #2386 within the former 600-line budget; split when next changed
 fileLength lib/features/workspace/domain/workspace_feature.dart // #2566 the unchosen-flag predicate and the platform-on-by-default map (the resolver lives here). #4372 +1: the enum names counterTagSales, one value a line. #4561 +1: the enum names goodsDelivery, one value a line.
 fileLength lib/features/workspace/presentation/screens/members_screen.dart // #2313 every control keyed for the task recorder
