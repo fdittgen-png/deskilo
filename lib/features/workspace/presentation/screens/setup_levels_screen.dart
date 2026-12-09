@@ -328,6 +328,9 @@ class _SetupLevelsScreenState extends ConsumerState<SetupLevelsScreen> {
         _unknown
           ..clear()
           ..addAll(held.unknown);
+        _additions
+          ..clear()
+          ..addAll(held.additions);
         WidgetsBinding.instance.addPostFrameCallback((_) {
           if (mounted) {
             ref.read(heldSetupChoicesControllerProvider.notifier).clear();
@@ -363,6 +366,7 @@ class _SetupLevelsScreenState extends ConsumerState<SetupLevelsScreen> {
                     answered: _answered,
                     chosen: Map.of(_chosen),
                     unknown: Set.of(_unknown),
+                    additions: Map.of(_additions),
                   ),
                 ),
     );

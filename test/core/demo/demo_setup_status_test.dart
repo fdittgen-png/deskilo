@@ -93,7 +93,7 @@ void main() {
         SetupStepState.notApplicable,
       );
 
-      // The kiosk belongs to the measured bookings level.
+      // #3704 -- the kiosk belongs to the door tablet, an addition beside the measured bookings level.
       final change = planSetupLevels(
         stored: on(demoSecondSpaceId),
         current: currentSetupLevels(on(demoSecondSpaceId)),
@@ -101,6 +101,7 @@ void main() {
           ...currentSetupLevels(on(demoSecondSpaceId)),
           SetupProcess.bookings: 'measured',
         },
+        additions: const {'door_tablet': true},
       );
       await fixture.secondSpace.workspaces.setFeatureFlags(
         demoSecondSpaceId,
