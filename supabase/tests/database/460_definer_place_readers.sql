@@ -134,6 +134,8 @@ insert into listed (sig, tables, reason) values
    'writes or checks: returns nothing, or a refusal about what the caller acts on, under the billing right (#4690)'),
   ('space_rental_book_v1(uuid,uuid,uuid,uuid,uuid,timestamp with time zone,timestamp with time zone)', 'levels,offices',
    'writes or checks: returns the rental''s id and price, or a refusal about what the caller acts on, under the billing right (#4690)'),
+  ('till_terminal_kiosk_v1(uuid,text)', 'desks,offices,reservations,seats',
+   'callable by the service role only, for a paired kiosk (#4761): its level''s places by name, each Free or Taken with the booking''s times and the next booking today; no member, no booking id'),
   ('till_terminal_seat_v1(uuid,text)', 'desks,offices,reservations,seats',
    'callable by the service role only, for a paired seat display: its one place''s name, Free or Taken with the booking''s times, and the next booking today; no member, no booking id'),
   ('update_reservation(uuid,timestamp with time zone,timestamp with time zone)', 'reservations',

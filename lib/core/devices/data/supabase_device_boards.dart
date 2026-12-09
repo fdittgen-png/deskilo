@@ -126,6 +126,11 @@ class SupabaseTillBoards implements TillBoardPort {
       await _call('till_terminal_place_set_v1', {'p_terminal_id': boardId, 'p_place_kind': place.kind, 'p_place_id': place.id}) ==
       true;
 
+  /// #4761 -- till_terminal_kiosk_set_v1 (migration 1137).
+  @override
+  Future<bool> setKiosk(String boardId, TillBoardPlace level) async =>
+      await _call('till_terminal_kiosk_set_v1', {'p_terminal_id': boardId, 'p_level_id': level.id}) == true;
+
   @override
   Future<List<TillBoard>> cashierBoards(String workspaceId) async {
     final rows = await _call('till_terminal_cashier_boards_v1', {'p_workspace_id': workspaceId});

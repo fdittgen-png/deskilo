@@ -9927,6 +9927,14 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questo articolo non è venduto in questa attività.';
 
   @override
+  String get devicePairingKioskNoLevel => 'Chiosco: nessun piano scelto';
+
+  @override
+  String devicePairingKioskOf(String level) {
+    return 'Chiosco: $level';
+  }
+
+  @override
   String devicePairingLastContact(String when) {
     return 'Ultimo contatto: $when';
   }
@@ -10051,6 +10059,16 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get devicePairingPurposeItemRequired =>
       'Scegli l’articolo che il cartellino mostra';
+
+  @override
+  String get devicePairingPurposeKiosk => 'Chiosco';
+
+  @override
+  String get devicePairingPurposeLevel => 'Piano mostrato';
+
+  @override
+  String get devicePairingPurposeLevelRequired =>
+      'Scegli il piano che il chiosco mostra';
 
   @override
   String get devicePairingPurposePlace => 'Posto mostrato';

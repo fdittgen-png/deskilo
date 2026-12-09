@@ -13101,6 +13101,19 @@
   "@devicePairingItemRefused": {
     "description": "#4472 Settings › Devices: a board is a till or the price tag of one item"
   },
+  "devicePairingKioskNoLevel": "Kiosk: no level chosen",
+  "@devicePairingKioskNoLevel": {
+    "description": "#4761 Settings › Devices: a board is the kiosk of one level"
+  },
+  "devicePairingKioskOf": "Kiosk: {level}",
+  "@devicePairingKioskOf": {
+    "description": "#4761 Settings › Devices: a board is the kiosk of one level",
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
   "devicePairingLastContact": "Last contact: {when}",
   "@devicePairingLastContact": {
     "description": "#4455 Settings › Devices: when the server last heard from a till board; when arrives formatted",
@@ -13242,6 +13255,18 @@
   "devicePairingPurposeItemRequired": "Choose the item the tag shows",
   "@devicePairingPurposeItemRequired": {
     "description": "#4472 Settings › Devices: a board is a till or the price tag of one item"
+  },
+  "devicePairingPurposeKiosk": "Kiosk",
+  "@devicePairingPurposeKiosk": {
+    "description": "#4761 Settings › Devices: a board is the kiosk of one level"
+  },
+  "devicePairingPurposeLevel": "Level shown",
+  "@devicePairingPurposeLevel": {
+    "description": "#4761 Settings › Devices: a board is the kiosk of one level"
+  },
+  "devicePairingPurposeLevelRequired": "Choose the level the kiosk shows",
+  "@devicePairingPurposeLevelRequired": {
+    "description": "#4761 Settings › Devices: a board is the kiosk of one level"
   },
   "devicePairingPurposePlace": "Place shown",
   "@devicePairingPurposePlace": {
