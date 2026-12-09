@@ -597,6 +597,55 @@ static void seat_display(void) {
 }
 
 
+// #4761 -- the kiosk on the same glass: a level not read shows no place, never "Free"; read, each place in its tile, Free
+// or Taken with its time and the next booking; a tile opens its card with the place's space code; a place gone from the
+// level closes its card.
+static void kiosk_wall(void) {
+    s_lang = "kiosk";
+    strings_set_lang("en");
+    lv_obj_t *scr = lv_obj_create(NULL);
+    lv_scr_load(scr);
+    ui_build_kiosk();
+    static shared_t s;
+    memset(&s, 0, sizeof s);
+    s.link = LINK_SELLING;
+    s.kiosk_stale_min = -1;
+    ui_refresh(&s); pump(50);
+    CHECK(!find(scr, T(S_SEAT_FREE)) && !find_prefix(scr, T(S_SEAT_TAKEN)), "a level not read shows no place, never Free");
+    s.has_kiosk = true;
+    snprintf(s.kiosk.level, sizeof s.kiosk.level, "Ground");
+    snprintf(s.kiosk.ws, sizeof s.kiosk.ws, "22222222-2222-4222-8222-222222222222");
+    s.kiosk.n = 2;
+    snprintf(s.kiosk.places[0].name, sizeof s.kiosk.places[0].name, "Meeting room");
+    snprintf(s.kiosk.places[0].kind, sizeof s.kiosk.places[0].kind, "office");
+    snprintf(s.kiosk.places[0].id, sizeof s.kiosk.places[0].id, "33333333-3333-4333-8333-333333333333");
+    s.kiosk.places[0].has_next = true;
+    snprintf(s.kiosk.places[0].next_from, 6, "14:00"); snprintf(s.kiosk.places[0].next_to, 6, "15:00");
+    snprintf(s.kiosk.places[1].name, sizeof s.kiosk.places[1].name, "Window seat");
+    snprintf(s.kiosk.places[1].kind, sizeof s.kiosk.places[1].kind, "seat");
+    snprintf(s.kiosk.places[1].id, sizeof s.kiosk.places[1].id, "11111111-1111-4111-8111-111111111111");
+    s.kiosk.places[1].taken = true;
+    snprintf(s.kiosk.places[1].now_from, 6, "09:00"); snprintf(s.kiosk.places[1].now_to, 6, "12:30");
+    ui_refresh(&s); pump(50);
+    CHECK(find(scr, "Ground") && find(scr, T(S_KIOSK_TAP)), "the level's name, and what to do");
+    CHECK(find(scr, "Meeting room") && find(scr, T(S_SEAT_FREE)) && find(scr, "Next: 14:00 - 15:00"), "a free room with its next booking");
+    CHECK(find(scr, "Window seat") && find_prefix(scr, T(S_SEAT_TAKEN)) && find(scr, T(S_SEAT_NO_NEXT)), "a taken seat, nothing else today");
+    CHECK(!find(scr, T(S_KIOSK_MORE)), "nothing more on the level");
+    ui_kiosk_open(1); pump(50);
+    CHECK(!strcmp(ui_kiosk_code(), "deskilo://space?ws=22222222-2222-4222-8222-222222222222&kind=seat&id=11111111-1111-4111-8111-111111111111"),
+          "its card shows the place's space code, as the printed labels carry it");
+    CHECK(find_qr(scr) != NULL && find(scr, T(S_SEAT_SCAN)), "the code is shown, with what to do with it");
+    s.kiosk.n = 1;   // the seat is gone from the level
+    s.kiosk.more = true;
+    ui_refresh(&s); pump(50);
+    CHECK(ui_kiosk_code()[0] == 0, "a place gone from the level closes its card");
+    CHECK(find(scr, T(S_KIOSK_MORE)), "more places than the board shows: it says so");
+    s.has_kiosk = false;
+    ui_refresh(&s); pump(50);
+    CHECK(!find(scr, "Meeting room"), "a level no longer read shows no place");
+}
+
+
 int main(void) {
     lv_init();
     lv_disp_draw_buf_init(&draw, buf, NULL, 480 * 40);
@@ -615,6 +664,7 @@ int main(void) {
     large_glass_till();
     price_tag();
     seat_display();
+    kiosk_wall();
     printf("%d passed, %d failed\n", passed, failed);
     return failed ? 1 : 0;
 }

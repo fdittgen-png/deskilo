@@ -152,6 +152,14 @@ static void offer_nonce_copy(char *out) {
     xSemaphoreGive(s_lock);
 }
 
+// #4734/#4761 -- the app chose another use for a board whose use it chooses: it starts again, on a board with a keypad
+// with its kept use cleared, so the next start asks the server which one (cfg_chosen_use).
+static void another_use(void) {
+    if (BOARD_HAS_TOUCH) cfg_set_chosen_use("");
+    trace("the app chose another use: starting again");
+    esp_restart();
+}
+
 // Until the board sells: its status with the server; the owner's code typed and claimed; the owner's approval waited for;
 // a cashier asked for and waited for. The basket and a kept payment stay as they are meanwhile.
 static void link_until_selling(void) {
@@ -172,7 +180,8 @@ static void link_until_selling(void) {
                 // #4734 -- a board without a keypad asks, every five seconds, for the code given for the QR it shows
                 char nonce[33];
                 offer_nonce_copy(nonce);
-                if (!BOARD_HAS_TOUCH && nonce[0] && api_offer(nonce, status, sizeof status, why, sizeof why)
+                if ((!BOARD_HAS_TOUCH || !strcmp(g_cfg.role, "auto")) && nonce[0]   // #4761: any board whose use the app chooses
+                    && api_offer(nonce, status, sizeof status, why, sizeof why)
                     && strcmp(status, "none") != 0) {
                     trace("connected from the app: %s", status);
                     set_link(link_of_status(status));
@@ -189,7 +198,8 @@ static void link_until_selling(void) {
         }
         if (s_link == LINK_PENDING) { vTaskDelay(pdMS_TO_TICKS(3000)); continue; }
         // #4472 -- a price tag is connected once approved: it asks for no cashier
-        if (s_link == LINK_ASKING && (!strcmp(g_cfg.role, "tag") || !strcmp(g_cfg.role, "seat") || !strcmp(g_cfg.role, "auto"))) {
+        if (s_link == LINK_ASKING && (!strcmp(g_cfg.role, "tag") || !strcmp(g_cfg.role, "seat") || !strcmp(g_cfg.role, "kiosk")
+                                      || !strcmp(g_cfg.role, "auto"))) {
             set_link(LINK_SELLING);
             return;
         }
@@ -197,6 +207,7 @@ static void link_until_selling(void) {
             if (!asked) {
                 reason[0] = 0;
                 if (!api_ask_cashier(reason, sizeof reason)) {
+                    if (s_auto && !strncmp(reason, "purpose_", 8)) another_use();
                     link_t l = link_on(LINK_ASKING, reason);
                     if (l != LINK_ASKING) set_link(l);
                     vTaskDelay(pdMS_TO_TICKS(3000));
@@ -207,6 +218,7 @@ static void link_until_selling(void) {
             }
             reason[0] = 0;
             if (api_leased(reason, sizeof reason)) { set_link(LINK_SELLING); trace("a cashier took the board"); return; }
+            if (s_auto && !strncmp(reason, "purpose_", 8)) another_use();
             link_t l = link_on(LINK_ASKING, reason);
             if (l != LINK_ASKING) { asked = false; set_link(l); continue; }
             if (strcmp(reason, "operator_pending") != 0 && strcmp(reason, "uncertain") != 0) asked = false;   // the request ended: ask again
@@ -219,6 +231,8 @@ static void link_until_selling(void) {
 
 // #4734 -- a board without a keypad shows what its owner chose it for in the app: a price tag or a seat display. Until a
 // use is chosen it says so and asks again; once one is named, the screen follows (S.show) and so does this start's role.
+// #4761 -- a kiosk too; and a board with a keypad set up so is also a till when the app says so: one image, its use
+// chosen in the app.
 static void use_chosen_in_app(void) {
     s_auto = true;
     char status[24], reason[32];
@@ -226,7 +240,14 @@ static void use_chosen_in_app(void) {
         reason[0] = 0;
         if (api_status(status, sizeof status, reason, sizeof reason)) {
             const char *p = api_purpose();
-            const char *show = !strcmp(p, "price_tag") ? "tag" : !strcmp(p, "seat_display") ? "seat" : "";
+            const char *show = !strcmp(p, "price_tag") ? "tag" : !strcmp(p, "seat_display") ? "seat"
+                             : !strcmp(p, "kiosk") ? "kiosk" : (BOARD_HAS_TOUCH && !strcmp(p, "till")) ? "till" : "";
+            if (show[0] && BOARD_HAS_TOUCH) {
+                // #4761 -- a board with a keypad starts again on the use's own screen, built whole at its start
+                if (cfg_set_chosen_use(show) != ESP_OK) trace("the use chosen in the app could not be kept");
+                trace("the app chose: %s, starting on it", show);
+                esp_restart();
+            }
             if (show[0]) {
                 snprintf(g_cfg.role, sizeof g_cfg.role, "%s", show);   // this start only: the setting stays "auto"
                 xSemaphoreTake(s_lock, portMAX_DELAY);
@@ -337,7 +358,7 @@ static void tag_loop(void) {
         S.version++;
         xSemaphoreGive(s_lock);
         if (got < 0) fail("tag", why);
-        if (s_auto && !strcmp(why, "purpose_till")) { trace("the app chose another use: starting again"); esp_restart(); }
+        if (s_auto && !strcmp(why, "purpose_till")) another_use();
         if (!strcmp(why, "device_revoked") || !strcmp(why, "pair_proof_invalid") || !strcmp(why, "pair_pending")) {
             set_link(!strcmp(why, "pair_pending") ? LINK_PENDING : LINK_ENROLL);
             link_until_selling();
@@ -370,7 +391,7 @@ static void seat_loop(void) {
         S.version++;
         xSemaphoreGive(s_lock);
         if (got < 0) fail("seat", why);
-        if (s_auto && !strcmp(why, "purpose_other")) { trace("the app chose another use: starting again"); esp_restart(); }
+        if (s_auto && !strcmp(why, "purpose_other")) another_use();
         if (!strcmp(why, "device_revoked") || !strcmp(why, "pair_proof_invalid") || !strcmp(why, "pair_pending")) {
             set_link(!strcmp(why, "pair_pending") ? LINK_PENDING : LINK_ENROLL);
             link_until_selling();
@@ -378,6 +399,39 @@ static void seat_loop(void) {
         }
         cmd_t c;
         if (xQueueReceive(s_cmd, &c, pdMS_TO_TICKS(SEAT_EVERY_MS)) == pdTRUE && c.kind == CMD_REPORT)
+            set_status(api_report(g_cfg.role, "till.traces_sent", "") ? T(S_ST_TRACES_SENT) : T(S_ST_TRACES_NOT_SENT));
+    }
+}
+
+// #4761 -- a kiosk: its level read again every 30 seconds, as a seat display reads its place. A read that fails keeps
+// what the screen showed and says for how long; a level never read shows no place at all, so none is shown free unread.
+#define KIOSK_EVERY_MS 30000
+static void kiosk_loop(void) {
+    static kiosk_t k;
+    char why[32];
+    int64_t last_ok = esp_timer_get_time();
+    for (;;) {
+        why[0] = 0;
+        int got = api_kiosk(&k, why, sizeof why);
+        if (got >= 0) last_ok = esp_timer_get_time();
+        int stale = (int)((esp_timer_get_time() - last_ok) / 60000000);
+        xSemaphoreTake(s_lock, portMAX_DELAY);
+        if (got == 1) { S.kiosk = k; S.has_kiosk = true; S.kiosk_stale_min = -1; S.status[0] = 0; }
+        else if (got == 0) { S.has_kiosk = false; S.kiosk_stale_min = -1; snprintf(S.status, sizeof S.status, "%s", T(S_ST_KIOSK_NONE)); }
+        else if (!strcmp(why, "purpose_other")) { S.has_kiosk = false; snprintf(S.status, sizeof S.status, "%s", T(S_ST_KIOSK_OTHER)); }
+        else if (S.has_kiosk) { S.kiosk_stale_min = stale; snprintf(S.status, sizeof S.status, T(S_ST_TAG_STALE), stale); }
+        else snprintf(S.status, sizeof S.status, "%s", why);
+        S.version++;
+        xSemaphoreGive(s_lock);
+        if (got < 0) fail("kiosk", why);
+        if (s_auto && !strcmp(why, "purpose_other")) another_use();
+        if (!strcmp(why, "device_revoked") || !strcmp(why, "pair_proof_invalid") || !strcmp(why, "pair_pending")) {
+            set_link(!strcmp(why, "pair_pending") ? LINK_PENDING : LINK_ENROLL);
+            link_until_selling();
+            continue;
+        }
+        cmd_t c;
+        if (xQueueReceive(s_cmd, &c, pdMS_TO_TICKS(KIOSK_EVERY_MS)) == pdTRUE && c.kind == CMD_REPORT)
             set_status(api_report(g_cfg.role, "till.traces_sent", "") ? T(S_ST_TRACES_SENT) : T(S_ST_TRACES_NOT_SENT));
     }
 }
@@ -394,9 +448,11 @@ static void net_task(void *arg) {
     set_link(LINK_ENROLL);
     link_until_selling();
     xSemaphoreTake(s_lock, portMAX_DELAY); S.online = true; xSemaphoreGive(s_lock);
-    if (!strcmp(g_cfg.role, "auto")) use_chosen_in_app();   // #4734: becomes "tag" or "seat"
+    // #4734: becomes "tag", "seat" or #4761 "kiosk"; a board with a keypad starts again on the use the app named
+    if (!strcmp(g_cfg.role, "auto")) use_chosen_in_app();
     if (!strcmp(g_cfg.role, "tag")) tag_loop();   // never returns
     if (!strcmp(g_cfg.role, "seat")) seat_loop();   // never returns
+    if (!strcmp(g_cfg.role, "kiosk")) kiosk_loop();   // never returns, #4761
     if (!strcmp(g_cfg.role, "till")) {
         profile_t prof;
         int n = api_products(prods, MAX_PRODUCTS, &s_layout_read, &prof, why, sizeof why);
@@ -660,7 +716,8 @@ static void toggle_pairing(void) {
 static void boot_cb(lv_timer_t *t) {
     if (boot_button_poll(&s_boot, board_boot_button(), ui_pairing_shown())) toggle_pairing();
     // a QR on screen for long shows a new value, so a photograph of it stops being one the board accepts
-    else if (!BOARD_HAS_TOUCH && ui_pairing_shown() && esp_timer_get_time() - s_nonce_at > (int64_t)OFFER_NONCE_MS * 1000) {
+    else if ((!BOARD_HAS_TOUCH || !strcmp(g_cfg.role, "auto")) && ui_pairing_shown()
+             && esp_timer_get_time() - s_nonce_at > (int64_t)OFFER_NONCE_MS * 1000) {
         toggle_pairing();
         toggle_pairing();
     }
@@ -681,6 +738,7 @@ static void refresh_cb(lv_timer_t *t) {
         if (ui_pairing_shown()) toggle_pairing();
         if (!strcmp(built, "tag")) ui_build_tag();
         else if (!strcmp(built, "seat")) ui_build_seat();
+        else if (!strcmp(built, "kiosk")) ui_build_kiosk();   // #4761
     } else if (!BOARD_HAS_TOUCH && copy.link != LINK_ENROLL && ui_pairing_shown() && !strcmp(g_cfg.role, "auto")) {
         toggle_pairing();
     }
@@ -690,6 +748,15 @@ static void refresh_cb(lv_timer_t *t) {
 void app_main(void) {
     trace_init();
     ESP_ERROR_CHECK(cfg_load());
+    // #4761 -- a board with a keypad whose use the app chose starts as that use; the server's answer still decides
+    if (BOARD_HAS_TOUCH && !strcmp(g_cfg.role, "auto")) {
+        char use[8];
+        cfg_chosen_use(use, sizeof use);
+        if (!strcmp(use, "till") || !strcmp(use, "kiosk") || !strcmp(use, "tag") || !strcmp(use, "seat")) {
+            snprintf(g_cfg.role, sizeof g_cfg.role, "%s", use);
+            s_auto = true;
+        }
+    }
     strings_set_lang(g_cfg.lang);
     if (pending_init() != ESP_OK) {   // the attempts area unreadable: a pending payment may be in it, so nothing is sold
         trace("the payment store cannot be read: nothing is sold until it is looked at");
@@ -730,17 +797,19 @@ void app_main(void) {
     static const ui_port_t port = {.send = ui_send, .factory_reset = ui_reset, .raw_touch = board_touch_raw, .save_cal = save_cal, .layout = ui_layout};
     ui_init(&port);
     s_cmd = xQueueCreate(8, sizeof(cmd_t));
-    // a board without touch has no till or roll screen: it is a price tag (#4472), a seat display (#4473) or shows its code
-    bool tag = !strcmp(g_cfg.role, "tag"), seat = !strcmp(g_cfg.role, "seat");
-    // #4734 -- "auto": a board without a keypad whose use is chosen in the app; a board with one is never set up so
+    // a board without touch has no till or roll screen: it is a price tag (#4472), a seat display (#4473), a kiosk (#4761)
+    // or shows its code
+    bool tag = !strcmp(g_cfg.role, "tag"), seat = !strcmp(g_cfg.role, "seat"), kiosk = !strcmp(g_cfg.role, "kiosk");
+    // #4734 -- "auto": a board whose use is chosen in the app; #4761 a board with a keypad too (till or kiosk)
     bool chosen = !strcmp(g_cfg.role, "auto");
-    if (!cfg_complete() || (!BOARD_HAS_TOUCH && !tag && !seat && !chosen) || (BOARD_HAS_TOUCH && chosen)) {
+    if (!cfg_complete() || (!BOARD_HAS_TOUCH && !tag && !seat && !kiosk && !chosen)) {
         ui_build_not_set_up();
         toggle_pairing();   // a board not set up shows its code by itself
         trace("not set up: no settings on this board");
     } else {
         if (tag) { ui_build_tag(); serial_code_start(ui_send); }
         else if (seat) { ui_build_seat(); serial_code_start(ui_send); }
+        else if (kiosk) { ui_build_kiosk(); serial_code_start(ui_send); }
         else if (chosen) {
             // it shows its QR and connects itself once its owner pressed Connect in the app (a code over USB still works)
             ui_build_not_set_up();

@@ -58,6 +58,24 @@ esp_err_t cfg_set_tall(bool tall) {
     return e;
 }
 
+void cfg_chosen_use(char *out, int cap) {
+    nvs_handle_t h;
+    out[0] = 0;
+    if (nvs_open(NS, NVS_READONLY, &h) != ESP_OK) return;
+    get(h, "use", out, (size_t)cap);
+    nvs_close(h);
+}
+
+esp_err_t cfg_set_chosen_use(const char *use) {
+    nvs_handle_t h;
+    esp_err_t e = nvs_open(NS, NVS_READWRITE, &h);
+    if (e != ESP_OK) return e;
+    e = nvs_set_str(h, "use", use);
+    if (e == ESP_OK) e = nvs_commit(h);
+    nvs_close(h);
+    return e;
+}
+
 esp_err_t cfg_erase(void) {
     nvs_handle_t h;
     esp_err_t e = nvs_open(NS, NVS_READWRITE, &h);

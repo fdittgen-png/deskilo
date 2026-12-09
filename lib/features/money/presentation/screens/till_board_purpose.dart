@@ -2,7 +2,7 @@
 //
 // #4472 -- what a till board is for, chosen by the owner on Settings › Devices: a till, or the price tag of one item
 // the business sells. The item is picked from the business's sellable items; the server checks it is one of them.
-// #4473 -- or the seat display of one place on the business's plan.
+// #4473 -- or the seat display of one place on the business's plan; #4761 -- or the kiosk of one level of it.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -18,8 +18,10 @@ import 'till_board_list.dart' show tillBoardFailureText;
 
 const _itemField = 'item';
 const _placeField = 'place';
+const _levelField = 'level';
 
-/// What the owner chose for a board: its purpose, and the item of a price tag or the place of a seat display.
+/// What the owner chose for a board: its purpose, and the item of a price tag, the place of a seat display or the level
+/// of a kiosk.
 typedef TillBoardChoice = ({TillBoardPurpose purpose, String? itemId, TillBoardPlace? place});
 
 /// The line a board's card shows for its purpose: nothing for a till, the item for a price tag.
@@ -33,11 +35,14 @@ String? tillBoardPurposeLine(BuildContext context, TillBoard board) => switch (b
     final TillBoardPlace p => context.l10n.devicePairingSeatOf(p.label),
     null => context.l10n.devicePairingSeatNoPlace,
   },
+  TillBoardPurpose.kiosk => switch (board.place) {
+    final TillBoardPlace p => context.l10n.devicePairingKioskOf(p.label),
+    null => context.l10n.devicePairingKioskNoLevel,
+  },
 };
 
 /// Opens the purpose of [board]; [save] sends the choice (the item only for a price tag, the place only for a seat
-/// display) and throws the server's
-/// refusal. True when it was saved.
+/// display, the level only for a kiosk) and throws the server's refusal. True when it was saved.
 Future<bool> showTillBoardPurposeSheet(
   BuildContext context, {
   required TillBoard board,
@@ -46,7 +51,8 @@ Future<bool> showTillBoardPurposeSheet(
   final l10n = context.l10n;
   var purpose = board.purpose;
   String? item = board.tagItemId;
-  TillBoardPlace? place = board.place;
+  TillBoardPlace? place = board.purpose == TillBoardPurpose.seatDisplay ? board.place : null;
+  TillBoardPlace? level = board.purpose == TillBoardPurpose.kiosk ? board.place : null;
   return showAppFormSheet(
     context,
     AppFormSheet(
@@ -56,6 +62,7 @@ Future<bool> showTillBoardPurposeSheet(
       validate: () => switch (purpose) {
         TillBoardPurpose.priceTag when item == null => {_itemField: l10n.devicePairingPurposeItemRequired},
         TillBoardPurpose.seatDisplay when place == null => {_placeField: l10n.devicePairingPurposePlaceRequired},
+        TillBoardPurpose.kiosk when level == null => {_levelField: l10n.devicePairingPurposeLevelRequired},
         _ => const {},
       },
       onSubmit: () async {
@@ -63,7 +70,11 @@ Future<bool> showTillBoardPurposeSheet(
           await save((
             purpose: purpose,
             itemId: purpose == TillBoardPurpose.priceTag ? item : null,
-            place: purpose == TillBoardPurpose.seatDisplay ? place : null,
+            place: switch (purpose) {
+              TillBoardPurpose.seatDisplay => place,
+              TillBoardPurpose.kiosk => level,
+              _ => null,
+            },
           ));
           return null;
         } on Object catch (e, st) {
@@ -90,6 +101,11 @@ Future<bool> showTillBoardPurposeSheet(
               label: l10n.devicePairingPurposeSeat,
               key: const ValueKey('device-board-purpose-seat'),
             ),
+            AppChoice(
+              value: TillBoardPurpose.kiosk,
+              label: l10n.memberKioskLabel,
+              key: const ValueKey('device-board-purpose-kiosk'),
+            ),
           ],
           selected: purpose,
           onSelected: (v) {
@@ -115,6 +131,18 @@ Future<bool> showTillBoardPurposeSheet(
             value: place,
             onChanged: (v) {
               place = v;
+              refresh();
+            },
+          ),
+        ],
+        if (purpose == TillBoardPurpose.kiosk) ...[
+          const FormGap(),
+          _PlacePicker(
+            key: const ValueKey('device-board-purpose-levels'),
+            levelsOnly: true,
+            value: level,
+            onChanged: (v) {
+              level = v;
               refresh();
             },
           ),
@@ -151,24 +179,30 @@ class _ItemPicker extends ConsumerWidget {
   }
 }
 
-/// #4473 -- the places on the business's plan, by their path; a chosen place no longer on it is not offered.
+/// #4473 -- the places on the business's plan, by their path; a chosen place no longer on it is not offered. #4761 --
+/// [levelsOnly]: the levels alone, for a kiosk.
 class _PlacePicker extends ConsumerWidget {
-  const _PlacePicker({super.key, required this.value, required this.onChanged});
+  const _PlacePicker({super.key, required this.value, required this.onChanged, this.levelsOnly = false});
 
   final TillBoardPlace? value;
   final ValueChanged<TillBoardPlace?> onChanged;
+  final bool levelsOnly;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final places = [...?ref.watch(tillBoardPlacesProvider).value];
+    final places = [
+      for (final p in [...?ref.watch(tillBoardPlacesProvider).value])
+        if (!levelsOnly || p.isLevel) p,
+    ];
+    final field = levelsOnly ? _levelField : _placeField;
     return AppDropdownField<TillBoardPlace>(
-      key: const ValueKey('device-board-purpose-place'),
-      label: context.l10n.devicePairingPurposePlace,
+      key: ValueKey(levelsOnly ? 'device-board-purpose-level' : 'device-board-purpose-place'),
+      label: levelsOnly ? context.l10n.devicePairingPurposeLevel : context.l10n.devicePairingPurposePlace,
       value: places.contains(value) ? value : null,
       items: [for (final p in places) (p, p.label)],
-      error: FormErrorsScope.maybeOf(context)?.errors[_placeField],
+      error: FormErrorsScope.maybeOf(context)?.errors[field],
       onChanged: (v) {
-        FormErrorsScope.maybeOf(context)?.onEdit(_placeField);
+        FormErrorsScope.maybeOf(context)?.onEdit(field);
         onChanged(v);
       },
     );

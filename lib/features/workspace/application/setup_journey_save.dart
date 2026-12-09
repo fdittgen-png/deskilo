@@ -58,6 +58,8 @@ Future<void> saveImportedSetupProfile(
       answers: profile.answers,
       levels: profile.levels,
       expectedVersion: read?.version,
+      // #3703 -- a file proves no business: its sources are offered for confirmation, never taken as said here
+      provenance: profile.provenance.asImported,
     );
   } on SetupJourneyConflict catch (e, st) {
     TraceLogger.instance.warn(

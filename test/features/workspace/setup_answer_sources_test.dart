@@ -180,4 +180,93 @@ void main() {
       );
     },
   );
+
+  group('#3703 part 2', () {
+    test('a file says where each answer came from; nothing proves its business, so the import offers them again', () {
+      const xml = """<?xml version="1.0" encoding="UTF-8"?>
+<deskilo-workspace version="2"><setup><profile catalogue="1">
+  <answer question="issue_invoices" value="true" source="owner"/>
+  <answer question="pay_online" value="true" source="inferred"/>
+  <answer question="vat_registered" value="true" source="record"/>
+  <answer question="keep_books" value="undecided"/>
+  <level of="money" value="invoices"/>
+</profile></setup></deskilo-workspace>""";
+      final profile = SetupProfile.fromWorkspaceXml(xml)!;
+      final p = profile.provenance;
+      expect(p.answerSource('issue_invoices'), SetupAnswerSource.owner);
+      expect(p.answerSource('keep_books'), SetupAnswerSource.undecided);
+      expect(
+        profile.answers.keepBooks,
+        isFalse,
+        reason: 'undecided is no answer',
+      );
+      expect(p.catalogueVersion, 1);
+      final imported = p.asImported;
+      expect(
+        imported.answerSource('issue_invoices'),
+        SetupAnswerSource.earlier,
+        reason: "an owner's choice is offered again",
+      );
+      expect(
+        imported.answerSource('pay_online'),
+        SetupAnswerSource.inferred,
+        reason: 'an assumption is never promoted',
+      );
+      expect(imported.answerSource('keep_books'), SetupAnswerSource.undecided);
+      expect(
+        imported.answerSources.containsKey('vat_registered'),
+        isFalse,
+        reason: "a record is read here, not taken from a file",
+      );
+      expect(
+        imported.levelSource(SetupProcess.money),
+        SetupLevelSource.earlier,
+      );
+    });
+
+    test('a confirmed VAT regime answers from the record; an unconfirmed one stays asked', () {
+      expect(
+        vatRegisteredOnRecord('vat_registered', null),
+        isNull,
+        reason: 'a default value is no confirmation',
+      );
+      expect(
+        vatRegisteredOnRecord('not_subject', DateTime.utc(2026, 12, 9)),
+        isFalse,
+        reason: 'confirming the default value is a confirmed no',
+      );
+      expect(
+        vatRegisteredOnRecord('vat_registered', DateTime.utc(2026, 12, 9)),
+        isTrue,
+      );
+      final saved = SetupJourney.fromJson({
+        'answers': {'vat_registered': true},
+        'levels': <String, Object?>{},
+        'answer_sources': {'vat_registered': 'owner'},
+        'version': 1,
+      });
+      final answers = setupOpeningAnswers(
+        saved,
+        const {},
+        vatRegistered: false,
+      );
+      expect(
+        answers.vatRegistered,
+        isFalse,
+        reason: 'the record is the current fact',
+      );
+      expect(
+        setupAnswerSourcesOf(
+          saved,
+          answers,
+          vatRegistered: false,
+        )['vat_registered'],
+        SetupAnswerSource.record,
+      );
+      expect(
+        setupAnswerSourcesOf(saved, answers)['vat_registered'],
+        SetupAnswerSource.owner,
+      );
+    });
+  });
 }

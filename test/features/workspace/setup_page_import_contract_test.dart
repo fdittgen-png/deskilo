@@ -350,6 +350,11 @@ void main() {
       ).entries)
         key: value.level,
     });
+    // #3703 -- each answer says it is the owner's, in catalogue 1; a file proves no business, so the import offers
+    // them again as earlier.
+    expect(profile.provenance.answerSource('issue_invoices'), SetupAnswerSource.owner);
+    expect(profile.provenance.catalogueVersion, 1);
+    expect(profile.provenance.asImported.answerSource('issue_invoices'), SetupAnswerSource.earlier);
     // The same file is one the import takes.
     expect(parseWorkspaceXml(xml).settings.name, 'Profile Space');
   });
