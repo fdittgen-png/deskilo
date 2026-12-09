@@ -442,6 +442,7 @@
       "lib/features/workspace/presentation/screens/workspace_settings_screen.dart": 2,
 
       "lib/features/workspace/presentation/widgets/badge_manager/badge_sheet_pdf.dart": 1,
+
       "lib/features/workspace/presentation/widgets/badge_manager_dialog.dart": 5,
 
       "lib/features/workspace/presentation/widgets/conversation_thread.dart": 1,
