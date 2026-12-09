@@ -1,27 +1,22 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4746 -- how the generic capture names a key, apart from the capture.
+import 'package:deskilo/features/task_recorder/domain/registry_ui.dart' show uiUnkeyed;
 import 'package:deskilo/features/task_recorder/presentation/ui_capture/ui_key_names.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  group('a key fits a pattern', () {
-    final perm = 'perm-{}-{}'.split('{}');
-    test('something non-empty in each hole', () {
-      expect(keyFitsParts(perm, 'perm-admin-member'), isTrue);
+  group('a key is named by the vocabulary', () {
+    test('a listed key by itself', () {
+      expect(nameOfUiKey('booking-confirm'), 'booking-confirm');
     });
-    test('an empty hole does not fit', () {
-      expect(keyFitsParts(perm, 'perm--member'), isFalse);
-      expect(keyFitsParts(perm, 'perm-admin-'), isFalse);
+    test('a key that fits a pattern by the pattern, with something in each hole', () {
+      expect(nameOfUiKey('perm-admin-member-0042'), 'perm-{}-{}');
     });
-    test('another prefix or suffix does not fit', () {
-      expect(keyFitsParts(perm, 'role-admin-member'), isFalse);
-      expect(keyFitsParts('{}-row'.split('{}'), 'a-rows'), isFalse);
-    });
-    test('the middle parts come in order', () {
-      final parts = 'a-{}-b-{}-c'.split('{}');
-      expect(keyFitsParts(parts, 'a-1-b-2-c'), isTrue);
-      expect(keyFitsParts(parts, 'a-1-2-c'), isFalse);
+    test('anything else, and no key, is a gap', () {
+      expect(nameOfUiKey('typed by somebody'), uiUnkeyed);
+      expect(nameOfUiKey('perm-'), uiUnkeyed);
+      expect(nameOfUiKey(null), uiUnkeyed);
     });
   });
 

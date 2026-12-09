@@ -16,7 +16,7 @@ String nameOfUiKey(String? key) {
   if (uiKeys.contains(key)) return key;
   String? best;
   for (final (pattern, parts) in _patterns) {
-    if (!keyFitsParts(parts, key)) continue;
+    if (!_fits(parts, key)) continue;
     if (best == null || pattern.length > best.length) best = pattern;
   }
   return best ?? uiUnkeyed;
@@ -24,11 +24,13 @@ String nameOfUiKey(String? key) {
 
 /// Whether [key] is [parts] with something non-empty between each two: the first part a prefix, the last a
 /// suffix, the middle ones in order. Linear: no regular expression, nothing to backtrack.
-bool keyFitsParts(List<String> parts, String key) {
+bool _fits(List<String> parts, String key) {
   if (!key.startsWith(parts.first) || !key.endsWith(parts.last)) return false;
   final end = key.length - parts.last.length;
   var at = parts.first.length;
   for (var i = 1; i < parts.length - 1; i++) {
+    // A hole needs at least one character: a key that ends first does not fit (indexOf past the end throws).
+    if (at + 1 > end) return false;
     final found = key.indexOf(parts[i], at + 1);
     if (found < 0 || found + parts[i].length > end) return false;
     at = found + parts[i].length;
