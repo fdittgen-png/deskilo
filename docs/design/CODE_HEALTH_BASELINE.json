@@ -21,7 +21,6 @@
 
       "lib/features/auth/presentation/screens/auth_screen.dart": 525,
 
-      "lib/features/calendar/presentation/screens/calendar_hub_screen.dart": 662,
 
       "lib/features/calendar/presentation/screens/calendar_screen.dart": 576,
 
@@ -89,7 +88,7 @@
 
       "lib/features/auth/presentation/widgets/badge_sign_in_sheet.dart": 6,
 
-      "lib/features/calendar/presentation/screens/calendar_hub_screen.dart": 13,
+      "lib/features/calendar/presentation/screens/calendar_hub_screen.dart": 12,
 
       "lib/features/directory/presentation/connect_with_identity_sheet.dart": 8,
 
@@ -620,7 +619,6 @@
       "lib/features/workspace/presentation/widgets/feature_capability_list.dart": 1
     },
     "inlineRoute": {
-      "lib/features/calendar/presentation/screens/calendar_hub_screen.dart": 2,
 
       "lib/features/money/presentation/screens/customer_quote_editor_screen.dart": 1,
 
