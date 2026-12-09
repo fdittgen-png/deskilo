@@ -12,6 +12,7 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/ui/app_sheet.dart';
 import '../../../core/ui/async_read_body.dart';
+import '../application/me_calendar_feed_commands.dart';
 import '../domain/me_calendar_feed.dart';
 import '../providers/me_calendar_providers.dart';
 
@@ -41,10 +42,10 @@ class _MeCalendarFeedSheetState extends ConsumerState<MeCalendarFeedSheet> {
   bool _busy = false;
 
   Future<void> _run(
-    Future<MeCalendarFeed> Function(MeCalendarFeedRepository repo) change,
+    Future<MeCalendarFeed> Function(MeCalendarFeedCommands commands) change,
   ) async {
     final l10n = context.l10n;
-    final repo = ref.read(meCalendarFeedRepositoryProvider);
+    final commands = ref.read(meCalendarFeedCommandsProvider);
     setState(() => _busy = true);
     MeCalendarFeed? answer;
     await runGuarded(
@@ -52,7 +53,7 @@ class _MeCalendarFeedSheetState extends ConsumerState<MeCalendarFeedSheet> {
       domain: 'me',
       message: 'calendar address change failed',
       errorText: l10n.commonSaveFailed,
-      action: () async => answer = await change(repo),
+      action: () async => answer = await change(commands),
     );
     if (!mounted) return;
     setState(() {
@@ -125,7 +126,7 @@ class _MeCalendarFeedSheetState extends ConsumerState<MeCalendarFeedSheet> {
           onSelectionChanged: _busy
               ? null
               : (s) => feed.active
-                    ? _run((repo) => repo.show(s.first, busyLabel: busyWord))
+                    ? _run((c) => c.show(s.first, busyWord: busyWord))
                     : setState(() => _choice = s.first),
         ),
         const SizedBox(height: AppSpacing.xs),
@@ -155,9 +156,7 @@ class _MeCalendarFeedSheetState extends ConsumerState<MeCalendarFeedSheet> {
             key: const ValueKey('me-calendar-feed-make'),
             onPressed: _busy
                 ? null
-                : () => _run(
-                    (repo) => repo.rotate(detail: _choice, busyLabel: busyWord),
-                  ),
+                : () => _run((c) => c.make(_choice, busyWord: busyWord)),
             child: Text(l10n.meCalendarFeedMake),
           ),
         if (feed.active) ...[
@@ -171,7 +170,7 @@ class _MeCalendarFeedSheetState extends ConsumerState<MeCalendarFeedSheet> {
             key: const ValueKey('me-calendar-feed-rotate'),
             onPressed: _busy
                 ? null
-                : () => _run((repo) => repo.rotate(busyLabel: busyWord)),
+                : () => _run((c) => c.renew(busyWord: busyWord)),
             child: Text(l10n.meCalendarFeedRotate),
           ),
           const SizedBox(height: AppSpacing.xs),
@@ -179,7 +178,7 @@ class _MeCalendarFeedSheetState extends ConsumerState<MeCalendarFeedSheet> {
           const SizedBox(height: AppSpacing.sm),
           TextButton(
             key: const ValueKey('me-calendar-feed-revoke'),
-            onPressed: _busy ? null : () => _run((repo) => repo.revoke()),
+            onPressed: _busy ? null : () => _run((c) => c.remove()),
             child: Text(l10n.meCalendarFeedRevoke),
           ),
         ],

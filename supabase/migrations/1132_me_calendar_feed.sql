@@ -109,6 +109,7 @@ $fn$;
 revoke execute on function public.me_calendar_page(uuid, timestamptz, timestamptz, timestamptz, text, integer)
   from public, anon, authenticated;
 
+-- restates 1130
 create or replace function public.me_calendar_v1(p_from timestamptz, p_to timestamptz, p_after_at timestamptz default null,
                                                  p_after_key text default null, p_limit integer default 200)
 returns jsonb language plpgsql stable security definer set search_path = public as $fn$

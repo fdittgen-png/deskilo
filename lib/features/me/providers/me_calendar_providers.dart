@@ -9,6 +9,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/backend/backend_settings.dart';
+import '../application/me_calendar_feed_commands.dart';
 import '../domain/me_calendar.dart';
 import '../domain/me_calendar_feed.dart';
 import 'me_providers.dart';
@@ -32,3 +33,8 @@ final meCalendarFeedProvider = FutureProvider.autoDispose<MeCalendarFeed>(
 
 /// #4735 M2 -- the backend the address is served from (empty in the Demo and in tests: no address to copy).
 final meCalendarFeedBackendProvider = Provider<String>((ref) => ref.watch(bootedBackendUrlProvider));
+
+/// #4735 M2 -- what the person does with their calendar address.
+final meCalendarFeedCommandsProvider = Provider<MeCalendarFeedCommands>(
+  (ref) => MeCalendarFeedCommands(ref.watch(meCalendarFeedRepositoryProvider)),
+);
