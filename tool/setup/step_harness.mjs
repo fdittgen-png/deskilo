@@ -591,7 +591,8 @@ const fakeContext = () => {
   const levels = JSON.stringify(globalThis.__levelsNow());
   const answers = JSON.stringify(P.S.journey.answers);
   const first = page.exportXml();
-  if (!first.includes('<answer question="vat_registered" value="true"/>') || !first.includes('<level of="tax" value="vat"/>')) fail('profile: the export lacks the answers or the levels');
+  // #3703 — an answer the owner gave says so (source="owner")
+  if (!first.includes('<answer question="vat_registered" value="true" source="owner"/>') || !first.includes('<level of="tax" value="vat"/>')) fail('profile: the export lacks the answers or the levels');
   P.reset();
   globalThis.DOMParser = class { parseFromString(text) { return miniXml(text); } };
   globalThis.__parseBack(first);

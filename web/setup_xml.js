@@ -327,7 +327,11 @@ function parseBack(text){
  if(lvls.length)ans.levels=lvls.map(l=>({name:l.getAttribute('name'),site:l.getAttribute('site')||'',bookable:l.getAttribute('bookable-as-whole')==='true',offices:[...l.querySelectorAll('office')].map(o=>({name:o.getAttribute('name'),bookable:o.getAttribute('bookable-as-whole')==='true',price:o.hasAttribute('price-cents')?String((parseInt(o.getAttribute('price-cents'))||0)/100):'',desks:[...o.querySelectorAll('desk')].map(d=>{const seats=[...d.querySelectorAll('seat')];const first=seats[0]?.getAttribute('name')||XML_SEAT_FALLBACK+' 1';return{name:d.getAttribute('name'),seats:seats.length,prefix:first.replace(/\s*\d+$/,'')||XML_SEAT_FALLBACK}})}))}));
  // #2868 — the answers come back as given; the levels are the switches
  // the file already carries.
- if(su){const pf=childOf(su,'profile');ans.journey=pf?{used:true,answers:Object.fromEntries([...pf.children].filter(a=>a.tagName==='answer').map(a=>[a.getAttribute('question'),a.getAttribute('value')==='true']))}:{used:false,answers:{}}}
+ if(su){const pf=childOf(su,'profile'),tags=pf?[...pf.children].filter(a=>a.tagName==='answer'):[];
+  // #3703 — each answer's source comes back, and "not sure yet" (value="undecided") is unresolved again
+  tags.forEach(a=>{if(a.getAttribute('value')==='undecided')unknownQs.add(a.getAttribute('question'))});
+  ans.journey=pf?{used:true,answers:Object.fromEntries(tags.map(a=>[a.getAttribute('question'),a.getAttribute('value')==='true'])),
+   sources:Object.fromEntries(tags.filter(a=>a.getAttribute('source')).map(a=>[a.getAttribute('question'),a.getAttribute('source')]))}:{used:false,answers:{},sources:{}}}
  S=normalize(ans);
 }
 // The <setup> blocks a page before #2925 wrote, read onto `ans` exactly as

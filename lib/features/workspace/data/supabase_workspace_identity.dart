@@ -63,14 +63,11 @@ mixin SupabaseWorkspaceIdentity on SupabaseWorkspaceRows
     required String vatAccount,
     required Map<String, Object?> invoiceLegal,
   }) async {
-    // Owner-only via workspaces_update RLS; the 0069 column checks cap
-    // every field. ONE row update, so an identity can never be
-    // half-declared — and the statutory mentions ride in it, because a
-    // VAT regime saved without them is the same half-declaration one
-    // level up (#1532).
+    // Owner-only via workspaces_update RLS; the 0069 column checks cap every field. ONE row update, so an identity
+    // can never be half-declared — and the statutory mentions ride in it, because a VAT regime saved without them is
+    // the same half-declaration one level up (#1532). #3703: the save confirms the regime (the server stamps its time).
     await updateWorkspaceRow(workspaceId, {
       'vat_regime': vatRegime,
-      // #3703 -- the editor confirms the regime as saved; the server stamps its own time over this
       'vat_regime_confirmed_at': 'now',
       'vat_id': vatId.trim(),
       'legal_id': legalId.trim(),
