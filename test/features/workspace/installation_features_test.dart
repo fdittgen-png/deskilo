@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #4735 -- the installation's own features: the person's calendar and the personal shell are on when the installation
-// says on, off when it says off, and the built-in default stands while it has not said it (a read that fails). The
-// platform owner's switches show each one and switch it; the server's keys are the app's.
+// #4735, #4758 -- the installation decides the personal shell, and only it: on as the installation says, off as it says,
+// the built-in default while it has said nothing, signed out, or cannot be read. The Me functions are no installation
+// flag since #4758: an installation that says the calendar is off hides nothing. The server names the same keys.
 import 'dart:io';
 
 import 'package:deskilo/core/session/session_source.dart';
@@ -10,34 +10,19 @@ import 'package:deskilo/features/me/providers/me_providers.dart';
 import 'package:deskilo/features/me/providers/personal_shell_providers.dart';
 import 'package:deskilo/features/workspace/domain/installation_features.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
-import 'package:deskilo/features/workspace/presentation/widgets/installation_features_sheet.dart';
 import 'package:deskilo/features/workspace/providers/instance_providers.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import '../../helpers/pump_app.dart';
 
 class _Installation implements InstallationFeaturesRepository {
   _Installation(this.flags, {this.fails = false});
 
-  Map<String, bool> flags;
+  final Map<String, bool> flags;
   final bool fails;
-  final switched = <String>[];
 
   @override
   Future<Map<String, bool>> read() async {
     if (fails) throw Exception('offline');
-    return {...flags};
-  }
-
-  @override
-  Future<Map<String, bool>> set(
-    WorkspaceFeature feature, {
-    required bool on,
-  }) async {
-    switched.add('${feature.dbKey}=$on');
-    flags = {...flags, feature.dbKey: on};
     return {...flags};
   }
 }
@@ -66,17 +51,17 @@ void main() {
     resolveEnabledFeatures(platformFeaturesOnByDefault),
   );
 
-  test('on when the installation says on, off when it says off', () async {
-    final on = await _read(
-      _Installation({'meCalendar': true, 'personalShell': true}),
+  test('the personal shell is on when the installation says on, off when it says off', () async {
+    expect(
+      (await _read(_Installation({'personalShell': true})))
+          .read(personalShellEnabledProvider),
+      isTrue,
     );
-    expect(on.read(meCalendarEnabledProvider), isTrue);
-    expect(on.read(personalShellEnabledProvider), isTrue);
-    final off = await _read(
-      _Installation({'meCalendar': false, 'personalShell': false}),
+    expect(
+      (await _read(_Installation({'personalShell': false})))
+          .read(personalShellEnabledProvider),
+      isFalse,
     );
-    expect(off.read(meCalendarEnabledProvider), isFalse);
-    expect(off.read(personalShellEnabledProvider), isFalse);
   });
 
   test(
@@ -84,72 +69,36 @@ void main() {
     () async {
       final failed = await _read(_Installation(const {}, fails: true));
       expect(
-        failed.read(meCalendarEnabledProvider),
-        builtIn.contains(WorkspaceFeature.meCalendar),
-      );
-      expect(
         failed.read(personalShellEnabledProvider),
         builtIn.contains(WorkspaceFeature.personalShell),
       );
+      final out = await _read(
+        _Installation({'personalShell': true}),
+        signedIn: null,
+      );
       expect(
-        installationFeatureOn(const {}, WorkspaceFeature.meCalendar),
-        builtIn.contains(WorkspaceFeature.meCalendar),
-        reason: 'a server before 1135 answers no key',
+        out.read(personalShellEnabledProvider),
+        builtIn.contains(WorkspaceFeature.personalShell),
+        reason: 'signed out, nothing is read',
       );
     },
   );
 
-  test('signed out, nothing is read and the built-in default stands', () async {
-    final installation = _Installation({'meCalendar': true}, fails: true);
-    final out = await _read(installation, signedIn: null);
-    expect(
-      out.read(meCalendarEnabledProvider),
-      builtIn.contains(WorkspaceFeature.meCalendar),
+  test('#4758: the calendar is no installation flag: an installation saying off hides nothing', () async {
+    final off = await _read(
+      _Installation({'meCalendar': false, 'personalShell': false}),
     );
+    expect(off.read(meCalendarEnabledProvider), isTrue);
+    expect(installationFeatures.map((f) => f.dbKey), ['personalShell']);
   });
 
   test('the server decides the same flags for the installation as the app', () {
     final sql = File('supabase/schema/functions/installation_feature_keys.sql')
         .readAsStringSync();
-    final keys = RegExp(r"array\[([^\]]*)\]").firstMatch(sql)!.group(1)!;
+    final keys = RegExp(r'array\[([^\]]*)\]').firstMatch(sql)!.group(1)!;
     expect(
       {for (final m in RegExp(r"'(\w+)'").allMatches(keys)) m.group(1)},
       {for (final f in installationFeatures) f.dbKey},
-    );
-  });
-
-  testWidgets('the platform owner sees each switch and switches it', (
-    tester,
-  ) async {
-    final installation = _Installation({
-      'meCalendar': false,
-      'personalShell': false,
-    });
-    await pumpApp(
-      tester,
-      const Material(child: InstallationFeaturesSheet()),
-      overrides: [
-        installationFeaturesRepositoryProvider.overrideWithValue(installation),
-        sessionStateProvider.overrideWith((ref) => Stream.value('owner')),
-      ],
-    );
-    await tester.pumpAndSettle();
-    final calendar = find.byKey(
-      const ValueKey('installation-feature-meCalendar'),
-    );
-    expect(calendar, findsOneWidget);
-    expect(
-      find.byKey(const ValueKey('installation-feature-personalShell')),
-      findsOneWidget,
-    );
-    expect(tester.widget<SwitchListTile>(calendar).value, isFalse);
-    await tester.tap(calendar);
-    await tester.pumpAndSettle();
-    expect(installation.switched, ['meCalendar=true']);
-    expect(
-      tester.widget<SwitchListTile>(calendar).value,
-      isTrue,
-      reason: 'read again after the switch',
     );
   });
 }

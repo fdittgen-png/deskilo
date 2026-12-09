@@ -317,7 +317,7 @@ You belong to several spaces and want your own order. Hearts, groups, stars and 
 
 **Audience:** Everyone
 
-One calendar holds the dates of every business you are connected to: your bookings and the classes you attend or teach, the requests you are waiting on and the decisions taken on them, and the invoices and reminders a business sent you even where you are not a member. Your installation offers it or not: its platform owner switches it on in [Profiles](app:/profiles) → **Every workspace (platform owner)** → **Features of this installation** → **Your calendar**.
+One calendar holds the dates of every business you are connected to: your bookings and the classes you attend or teach, the requests you are waiting on and the decisions taken on them, and the invoices and reminders a business sent you even where you are not a member. It is always there. If you do not use it, hide it for yourself in **Me** → **Preferences**: the same place hides **Shared meetings**, **Calendar export and subscription**, **Discover** and **Messages**. A hidden function leaves your menu and pages on every device, and comes back as it was when you show it again. **Home**, your spaces and **My data**, where the invoices you received are, always stay.
 
 **Steps**
 
