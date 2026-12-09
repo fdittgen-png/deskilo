@@ -13,10 +13,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/features/enabled_feature_keys.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/trace/guarded.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/app_snack.dart';
 import '../application/generic_journal_export.dart';
 import '../domain/accounting_format.dart';
+import '../domain/accounting_journals.dart';
 import '../domain/archive_bundle.dart';
 import '../domain/invoice_line_text.dart';
 import '../providers/book_period_providers.dart';
@@ -24,6 +26,7 @@ import 'accounting_export_journal.dart';
 import 'accounting_export_run.dart';
 import 'book_report_actions.dart';
 import 'vat_tax_point_labels.dart';
+import 'widgets/export_accounts_dialogs.dart';
 
 /// Who the FEC is for: the space, the currency it books in (the FEC is
 /// written in euros only), the issuer's legal id, and whether the space's
@@ -292,4 +295,30 @@ extension FrenchAccountingExports on AccountingExportRun {
       taxPoints: taxPoints,
       vatPendingLabel: vatWords(l10n).fecAccountVatPending,
     ));
+
+  /// The FEC export of the run: a local book's postings on its own chart
+  /// (#2365), or the documents on the accounts the owner confirms — their
+  /// own VAT account (0072) if they set one; the dialog is where it can
+  /// still be corrected.
+  Future<void> fecExport() async {
+    if (posted case final journal?) return fecActions.exportPosted(journal, save: save);
+    if (!fecActions.currencyAllowed()) return;
+    final accounts = await showFecAccountsDialog(
+      context,
+      initial: fecAccountsOf(reference: taxReference, journals: journals,
+          vat: workspace.vatAccount.isEmpty ? null : workspace.vatAccount),
+    );
+    if (accounts == null || !context.mounted) return;
+    await runGuarded(
+      context,
+      domain: 'money',
+      message: 'FEC export failed',
+      errorText: l10n.workspaceGenericError,
+      action: () => save(
+        documentFec(accounts),
+        fecFileName(company.legalId, DateTime(year, 12, 31),
+            development: development),
+      ),
+    );
+  }
 }

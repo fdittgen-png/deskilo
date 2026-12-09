@@ -343,9 +343,14 @@ void main() {
   );
 
   test('the export run reaches the books only through the one reader', () {
-    final run = _source(
-      'lib/features/money/presentation/accounting_export_run.dart',
-    );
+    // The run and its units (#4746): what the run did, wherever it lives.
+    final run = [
+      'accounting_export_run',
+      'accounting_export_accountant',
+      'accounting_export_archive',
+      'accounting_export_e_reporting',
+      'accounting_export_saft_audit',
+    ].map((n) => _source('lib/features/money/presentation/$n.dart')).join();
     final journal = _source(
       'lib/features/money/presentation/accounting_export_journal.dart',
     );
