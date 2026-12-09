@@ -169,4 +169,4 @@ fileLength lib/features/task_recorder/presentation/screens/task_wizard_screen.da
 
 fileLength lib/features/workspace/domain/workspace_feature.dart // #4731 the enum names every feature, performanceTraces among them: one line per flag (578 -> 579)
 fileLength lib/features/workspace/domain/workspace_feature.dart // #4735 the enum names every feature, meCalendar among them: one line per flag (579 -> 580)
-
+demoFeatureImports me // #4735 the Demo's calendar address (data/demo_me_calendar_feed.dart) imports its new domain (me/domain/me_calendar_feed.dart), the port it implements: one import of a new domain, the owner's standing +1 (30 Nov)

@@ -11,6 +11,7 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/ui/app_sheet.dart';
+import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../application/me_calendar_feed_commands.dart';
 import '../domain/me_calendar_feed.dart';
@@ -25,6 +26,7 @@ Future<void> showMeCalendarFeedSheet(BuildContext context) =>
       builder: (_) => const MeCalendarFeedSheet(),
     );
 
+@visibleForTesting
 class MeCalendarFeedSheet extends ConsumerStatefulWidget {
   const MeCalendarFeedSheet({super.key});
 
@@ -65,10 +67,9 @@ class _MeCalendarFeedSheetState extends ConsumerState<MeCalendarFeedSheet> {
   }
 
   Future<void> _copy(String text) async {
-    final messenger = ScaffoldMessenger.of(context);
     final copied = context.l10n.meCalendarFeedCopied;
     await Clipboard.setData(ClipboardData(text: text));
-    messenger.showSnackBar(SnackBar(content: Text(copied)));
+    if (mounted) AppSnack.success(context, copied);
   }
 
   @override

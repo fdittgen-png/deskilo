@@ -14515,22 +14515,22 @@
   "@meCalendarEmpty": {
     "description": "#4735 a period with no item"
   },
-  "meCalendarFeedActive": "Il tuo indirizzo è attivo.",
+  "meCalendarFeedActive": "Il Suo indirizzo è attivo.",
   "meCalendarFeedBusyWord": "Occupato",
   "meCalendarFeedCopied": "Indirizzo copiato",
   "meCalendarFeedCopy": "Copia l'indirizzo",
-  "meCalendarFeedIntro": "Un indirizzo a cui il tuo altro calendario (Outlook, Calendario Apple, Google Calendar) si abbona. Segue ciò che cambia qui.",
+  "meCalendarFeedIntro": "Un indirizzo a cui il Suo altro calendario (Outlook, Calendario Apple, Google Calendar) si abbona. Segue ciò che cambia qui.",
   "meCalendarFeedMake": "Crea il mio indirizzo",
   "meCalendarFeedNoBackend": "Questa installazione funziona senza server, quindi non c'è un indirizzo a cui abbonarsi.",
-  "meCalendarFeedOnce": "Copialo ora: viene mostrato solo questa volta.",
+  "meCalendarFeedOnce": "Lo copi ora: viene mostrato solo questa volta.",
   "meCalendarFeedRevoke": "Rimuovi l'indirizzo",
   "meCalendarFeedRotate": "Nuovo indirizzo",
-  "meCalendarFeedRotateDesc": "L'indirizzo attuale smette di funzionare: abbonati di nuovo con quello nuovo.",
+  "meCalendarFeedRotateDesc": "L'indirizzo attuale smette di funzionare: si abboni di nuovo con quello nuovo.",
   "meCalendarFeedShowBusy": "Solo orari occupati",
-  "meCalendarFeedShowBusyDesc": "Il tuo altro calendario mostra quando sei impegnato, e nient'altro.",
+  "meCalendarFeedShowBusyDesc": "Il Suo altro calendario mostra quando è impegnato, e nient'altro.",
   "meCalendarFeedShowFull": "Ogni data per intero",
   "meCalendarFeedShowFullDesc": "Ogni data con il suo titolo e la sua attività.",
-  "meCalendarFeedTitle": "Il tuo calendario altrove",
+  "meCalendarFeedTitle": "Il Suo calendario altrove",
   "meCalendarInvoiceLine": "{number} · {amount}",
   "@meCalendarInvoiceLine": {
     "description": "#4735 an invoice item: its number, and its amount arriving formatted in its currency",
@@ -14574,7 +14574,7 @@
   "meCalendarMore": "{count, plural, one{altro {count}} other{altri {count}}}",
   "meCalendarOpenBusiness": "Apri {business}",
   "meCalendarOpenReceived": "Apri come ricevuto",
-  "meCalendarSubscribe": "Abbonati da un altro calendario",
+  "meCalendarSubscribe": "Si abboni da un altro calendario",
   "meCalendarTitle": "Calendario",
   "@meCalendarTitle": {
     "description": "#4735 the Me calendar's page and menu entry"

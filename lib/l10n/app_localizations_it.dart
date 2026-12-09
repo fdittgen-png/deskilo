@@ -24801,7 +24801,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get meCalendarEmpty => 'Niente in questi giorni.';
 
   @override
-  String get meCalendarFeedActive => 'Il tuo indirizzo è attivo.';
+  String get meCalendarFeedActive => 'Il Suo indirizzo è attivo.';
 
   @override
   String get meCalendarFeedBusyWord => 'Occupato';
@@ -24814,7 +24814,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get meCalendarFeedIntro =>
-      'Un indirizzo a cui il tuo altro calendario (Outlook, Calendario Apple, Google Calendar) si abbona. Segue ciò che cambia qui.';
+      'Un indirizzo a cui il Suo altro calendario (Outlook, Calendario Apple, Google Calendar) si abbona. Segue ciò che cambia qui.';
 
   @override
   String get meCalendarFeedMake => 'Crea il mio indirizzo';
@@ -24825,7 +24825,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get meCalendarFeedOnce =>
-      'Copialo ora: viene mostrato solo questa volta.';
+      'Lo copi ora: viene mostrato solo questa volta.';
 
   @override
   String get meCalendarFeedRevoke => 'Rimuovi l\'indirizzo';
@@ -24835,14 +24835,14 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get meCalendarFeedRotateDesc =>
-      'L\'indirizzo attuale smette di funzionare: abbonati di nuovo con quello nuovo.';
+      'L\'indirizzo attuale smette di funzionare: si abboni di nuovo con quello nuovo.';
 
   @override
   String get meCalendarFeedShowBusy => 'Solo orari occupati';
 
   @override
   String get meCalendarFeedShowBusyDesc =>
-      'Il tuo altro calendario mostra quando sei impegnato, e nient\'altro.';
+      'Il Suo altro calendario mostra quando è impegnato, e nient\'altro.';
 
   @override
   String get meCalendarFeedShowFull => 'Ogni data per intero';
@@ -24852,7 +24852,7 @@ class AppLocalizationsIt extends AppLocalizations {
       'Ogni data con il suo titolo e la sua attività.';
 
   @override
-  String get meCalendarFeedTitle => 'Il tuo calendario altrove';
+  String get meCalendarFeedTitle => 'Il Suo calendario altrove';
 
   @override
   String meCalendarInvoiceLine(String number, String amount) {
@@ -24900,7 +24900,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get meCalendarOpenReceived => 'Apri come ricevuto';
 
   @override
-  String get meCalendarSubscribe => 'Abbonati da un altro calendario';
+  String get meCalendarSubscribe => 'Si abboni da un altro calendario';
 
   @override
   String get meCalendarTitle => 'Calendario';

@@ -8,6 +8,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -201,7 +202,7 @@ class _MeCalendarScreenState extends ConsumerState<MeCalendarScreen> {
       context,
       ref,
       bytes: utf8.encode(text),
-      fileName: 'calendar-${today.year}-${today.month.toString().padLeft(2, '0')}-${today.day.toString().padLeft(2, '0')}.ics',
+      fileName: 'calendar-${isoDay(today)}.ics',
     );
     if (mounted) announceFileDelivery(context, delivery);
   }

@@ -5,6 +5,7 @@
 import 'dart:convert';
 
 import 'package:crypto/crypto.dart';
+import 'package:meta/meta.dart';
 
 import '../../reservations/domain/reservation_calendar_file.dart';
 import 'me_calendar.dart';
@@ -60,7 +61,7 @@ abstract interface class MeCalendarFeedRepository {
 }
 
 /// The function that serves the addresses.
-const meCalendarFeedSlug = 'me-calendar-feed';
+const _meCalendarFeedSlug = 'me-calendar-feed';
 
 /// The address a calendar client subscribes to, on the backend at [backendUrl]: https, or null without a backend (the
 /// Demo, tests) or a token.
@@ -70,7 +71,7 @@ Uri? meCalendarFeedUri(String backendUrl, String? token) {
   if (base.scheme != 'https' && base.scheme != 'http') return null;
   final path = base.path.replaceAll(RegExp(r'/+$'), '');
   return base.replace(
-    path: '$path/functions/v1/$meCalendarFeedSlug/$token.ics',
+    path: '$path/functions/v1/$_meCalendarFeedSlug/$token.ics',
   );
 }
 
@@ -78,11 +79,12 @@ Uri? meCalendarFeedUri(String backendUrl, String? token) {
 Uri meCalendarWebcalUri(Uri feed) => feed.replace(scheme: 'webcal');
 
 /// A date's UID in the file and in the feed: the same for the same date, naming no row (as me_calendar_feed_read_v1).
+@visibleForTesting
 String meCalendarUid(MeCalendarItem item) =>
     '${sha256.convert(utf8.encode('deskilo-me|${item.key}'))}@deskilo.app';
 
 /// The product identifier of the person's calendar file.
-const meCalendarProdId = '-//DesKilo//Calendar//EN';
+const _meCalendarProdId = '-//DesKilo//Calendar//EN';
 
 /// The file of [items]: each date with its title ([titleOf]) and business; a date without an end is a whole day, the
 /// day [dayOf] gives it.
@@ -114,4 +116,4 @@ String meCalendarFileText(
         status: CalendarEventStatus.confirmed,
         allDay: true,
       ),
-], prodId: meCalendarProdId);
+], prodId: _meCalendarProdId);
