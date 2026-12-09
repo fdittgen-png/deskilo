@@ -71,9 +71,29 @@ def register_path():
 
 
 def read_mac(port, chip):
-    out = subprocess.run(["esptool.py", "--port", port, "--chip", chip, "read_mac"], capture_output=True, text=True)
+    # #4761 -- the board stays in its download mode after the check: a reset here drops an ESP32-P4's own USB port (it
+    # is the chip's, not a separate USB-serial chip's) before the write that follows can open it
+    out = subprocess.run(["esptool.py", "--port", port, "--chip", chip, "--after", "no_reset", "read_mac"],
+                         capture_output=True, text=True)
     m = re.search(r"MAC: ((?:[0-9a-f]{2}:){5}[0-9a-f]{2})", out.stdout + out.stderr)
     return m.group(1) if m else None
+
+
+def port_settled(port, timeout=20.0, quiet=2.0):
+    """#4761 -- waits until [port] has been there for [quiet] seconds: an ESP32-P4's own USB port goes away for a moment
+    after the MAC check closes it and comes back, and a write opened in that gap fails with 'the port is busy'."""
+    import time
+    seen = None
+    end = time.monotonic() + timeout
+    while time.monotonic() < end:
+        if os.path.exists(port):
+            seen = seen or time.monotonic()
+            if time.monotonic() - seen >= quiet:
+                return True
+        else:
+            seen = None
+        time.sleep(0.25)
+    return False
 
 
 def main():
@@ -96,6 +116,7 @@ def main():
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "w") as f:
             json.dump(known, f, indent=2, sort_keys=True)
+    port_settled(a.port)
     return subprocess.run(["esptool.py", "--chip", chip, "--port", a.port, "-b", "460800", "--before", "default_reset",
                            "--after", "hard_reset", "write_flash", "@flash_args"], cwd=a.build).returncode
 

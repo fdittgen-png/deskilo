@@ -147,6 +147,18 @@ Deno.test("a seat display reads its one place through the seat function, with it
   assertEquals(d.calls[0], { fn: "till_terminal_seat_v1", args: { p_device_id: DEVICE, p_secret: HASH } });
 });
 
+Deno.test("a kiosk reads its level through the kiosk function, with its own proof only (#4761)", async () => {
+  const level = {
+    ok: true, more: false,
+    level: { id: DEVICE, name: "Ground", workspace_id: REQUEST },
+    places: [{ kind: "seat", id: DEVICE, name: "Window seat", now: { from: "09:00", to: "12:00" }, next: null }],
+  };
+  const d = db(level);
+  const res = await handle(post({ action: "kiosk.read", device_id: DEVICE, secret: HASH }), d.deps);
+  assertEquals([res.status, await res.json()], [200, level]);
+  assertEquals(d.calls[0], { fn: "till_terminal_kiosk_v1", args: { p_device_id: DEVICE, p_secret: HASH } });
+});
+
 Deno.test("what is not a board's request is refused before the database", async () => {
   const cases: [Request, number, string][] = [
     [new Request("http://x", { method: "GET" }), 405, "protocol_unsupported"],
@@ -166,6 +178,7 @@ Deno.test("what is not a board's request is refused before the database", async 
     [post({ action: "enrollment.status", device_id: DEVICE, secret: "short" }), 400, "pair_proof_invalid"],
     [post({ action: "tag.read", device_id: "not-a-uuid", secret: HASH }), 400, "pair_proof_invalid"],
     [post({ action: "seat.read", device_id: DEVICE, secret: "short" }), 400, "pair_proof_invalid"],
+    [post({ action: "kiosk.read", device_id: "not-a-uuid", secret: HASH }), 400, "pair_proof_invalid"],
   ];
   for (const [req, status, reason] of cases) {
     const d = db();

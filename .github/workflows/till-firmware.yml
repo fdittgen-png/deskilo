@@ -75,6 +75,8 @@ jobs:
           git diff --exit-code -- dependencies.lock
       - name: Host tests of the screens in five languages
         run: IDF_PATH="$RUNNER_TEMP/esp-idf" bash firmware/till/test/host/run_ui.sh
+      # #4761 -- each build's sdkconfig.h travels with its image: tools/till_flash.py reads the profile and the chip from it,
+      # and refuses an image that names none
       - name: Keep the images
         uses: actions/upload-artifact@v4
         with:
@@ -90,6 +92,7 @@ jobs:
             firmware/till/build/deskilo_till.bin
             firmware/till/build/deskilo_till.elf
             firmware/till/build/size-report.txt
+            firmware/till/build/config/sdkconfig.h
             firmware/till/build-ideaspark/flasher_args.json
             firmware/till/build-ideaspark/flash_args
             firmware/till/build-ideaspark/bootloader/bootloader.bin
@@ -98,6 +101,7 @@ jobs:
             firmware/till/build-ideaspark/deskilo_till.bin
             firmware/till/build-ideaspark/deskilo_till.elf
             firmware/till/build-ideaspark/size-report.txt
+            firmware/till/build-ideaspark/config/sdkconfig.h
             firmware/till/build-e32r28t/flasher_args.json
             firmware/till/build-e32r28t/flash_args
             firmware/till/build-e32r28t/bootloader/bootloader.bin
@@ -106,6 +110,7 @@ jobs:
             firmware/till/build-e32r28t/deskilo_till.bin
             firmware/till/build-e32r28t/deskilo_till.elf
             firmware/till/build-e32r28t/size-report.txt
+            firmware/till/build-e32r28t/config/sdkconfig.h
             firmware/till/third_party/
 
   # #4675 -- the Elecrow CrowPanel Advance 10.1 in (ESP32-P4): its image on the P4's own pinned ESP-IDF. Its components are
@@ -156,4 +161,5 @@ jobs:
             firmware/till/build-crowpanel-p4/deskilo_till.bin
             firmware/till/build-crowpanel-p4/deskilo_till.elf
             firmware/till/build-crowpanel-p4/size-report.txt
+            firmware/till/build-crowpanel-p4/config/sdkconfig.h
             firmware/till/build-crowpanel-p4/dependencies.lock.esp32p4

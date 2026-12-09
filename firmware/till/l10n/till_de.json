@@ -56,7 +56,7 @@
   "btn_pairing": "Kopplungscode zeigen",
   "st_connect": "Dieses Terminal verbinden: den Code aus Deskilo > Geräte eintippen.",
   "st_connect_self": "Dieses Board verbinden: seinen QR-Code in Deskilo > Geräte scannen und Verbinden drücken.",
-  "st_choose_use": "Freigegeben. Wählen Sie in Deskilo > Geräte, was dieses Board zeigt: ein Preisschild oder eine Platzanzeige.",
+  "st_choose_use": "Freigegeben. Wählen Sie in Deskilo > Geräte, was dieses Board zeigt: eine Kasse, einen Kiosk, ein Preisschild oder eine Platzanzeige.",
   "st_code_bad": "Ein Code hat 12 Zeichen: 0–9 und A–Z ohne I, L, O und U.",
   "st_code_refused": "Der Code wurde nicht angenommen (%s). Holen Sie in Deskilo > Geräte einen neuen.",
   "st_code_pending": "Eine Zahlung auf diesem Terminal ist offen: erst mit seiner Kasse verbinden und abschließen.",
@@ -98,5 +98,9 @@
   "seat_no_next": "Heute sonst nichts gebucht",
   "seat_scan": "Scannen zum Einchecken oder Buchen",
   "st_seat_none": "Kein Platz für diese Anzeige gewählt",
-  "st_seat_other": "Dieses Terminal ist in Deskilo keine Platzanzeige: unter Geräte Platzanzeige wählen"
+  "st_seat_other": "Dieses Terminal ist in Deskilo keine Platzanzeige: unter Geräte Platzanzeige wählen",
+  "kiosk_tap": "Tippen Sie auf einen Platz und scannen Sie ihn mit der Deskilo-App, um einzuchecken oder zu buchen",
+  "kiosk_more": "Weitere Plätze auf dieser Etage: siehe Deskilo-App",
+  "st_kiosk_none": "Für diesen Kiosk ist keine Etage gewählt",
+  "st_kiosk_other": "Dieses Board ist in Deskilo kein Kiosk: wählen Sie Kiosk unter Geräte"
 }
