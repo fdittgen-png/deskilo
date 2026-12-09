@@ -11,7 +11,6 @@ lib/core/mcp/mcp_operations.dart :: #3641: the five session operations of the as
 lib/features/money/presentation/till_session.dart :: #4583: the sale's customer, the note's twin in the session's one queue, as the budget's reason says; #4372: a batch tag's line (+14)
 lib/features/task_recorder/presentation/screens/task_wizard_screen.dart :: #4418: the row menu's choices as a named enum instead of strings (+3), as the budget's reason says; the guide list is the split when the screen next grows
 lib/features/workspace/domain/workspace_feature.dart :: #3630: the feature enum gains `sessions` (+1), as the budget's reason says
-lib/features/money/presentation/till_screen.dart :: #4372: a batch tag's case in the scan's switch (+2), as the budget's reason says
 lib/features/workspace/domain/workspace_feature.dart :: #4372: counterTagSales (+1), as the budget's reason says
 lib/features/workspace/domain/workspace_feature.dart :: #4561: goodsDelivery (+1), as the budget's reason says
 lib/features/workspace/domain/workspace_feature.dart :: #4369: counterTseDe (+1), as the budget's reason says
@@ -29,7 +28,6 @@ lib/features/workspace/domain/workspace_feature.dart :: #4623: salesOrders (+1),
 lib/core/help/help_anchors.dart :: #4623: the sales orders' anchor (+1), as the budget's reason says
 lib/features/task_recorder/domain/coverage_manifest.dart :: #4623: the sales orders' three routes (+3), as the budget's reason says
 lib/features/workspace/domain/workspace_feature.dart :: #4718: the useCatalogue flag (+1), as the budget's reason says
-lib/features/money/presentation/till_screen.dart :: #4722: the modal gate's import (+1), as the budget's reason says
 lib/features/task_recorder/presentation/screens/task_wizard_screen.dart :: #4722: the modal gate's import (+1), as the budget's reason says
 lib/features/workspace/domain/workspace_feature.dart :: #4731: the performanceTraces flag (+1), as the budget's reason says
 lib/features/workspace/domain/workspace_feature.dart :: #4735: the meCalendar flag (+1), as the budget's reason says
