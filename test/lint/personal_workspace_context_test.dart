@@ -57,6 +57,11 @@ const _clean = <String>[
   'lib/core/push/push_providers.dart',
   // #2564 O3: the money sources of the selected workspace.
   'lib/features/money/providers/money_providers.dart',
+  'lib/features/money/providers/invoice_book_providers.dart',
+  'lib/features/money/providers/invoicing_overview_providers.dart',
+  'lib/features/money/providers/member_account_providers.dart',
+  'lib/features/money/providers/money_catalogue_providers.dart',
+  'lib/features/money/providers/money_command_providers.dart',
   'lib/features/money/providers/money_queries_providers.dart',
   'lib/features/money/providers/credit_providers.dart',
   'lib/features/money/providers/book_profile_providers.dart',
