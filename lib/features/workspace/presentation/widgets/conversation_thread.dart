@@ -400,7 +400,9 @@ class _ConversationThreadState extends ConsumerState<ConversationThread> {
             const <ConversationParticipant>[])
         : const <ConversationParticipant>[];
     final details = isGroup
-        ? (ref.watch(conversationDetailsProvider(widget.conversationId)).value ?? ConversationDetails.none)
+        ? (ref.watch(conversationDetailsProvider(widget.conversationId))
+                .value ??
+            ConversationDetails.none)
         : ConversationDetails.none;
     return ConversationComposerSection(
       conversationId: widget.conversationId,
