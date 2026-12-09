@@ -1117,6 +1117,9 @@ constraint identity_status_outbox.identity_status_outbox_status_check CHECK ((st
 constraint identity_status_outbox.identity_status_outbox_subject_check CHECK (((length(subject) >= 1) AND (length(subject) <= 255)))
 constraint identity_status_outbox.identity_status_outbox_target_installation_id_fkey FOREIGN KEY (target_installation_id) REFERENCES enrolled_installations(installation_id)
 constraint identity_status_outbox.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint installation_features.installation_features_feature_key_fkey FOREIGN KEY (feature_key) REFERENCES feature_registry_entries(feature_key) ON DELETE CASCADE
+constraint installation_features.installation_features_pkey PRIMARY KEY (feature_key)
+constraint installation_features.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint installation_identity.installation_identity_installation_id_key UNIQUE (installation_id)
 constraint installation_identity.installation_identity_personal_home_check CHECK (((personal_home_kind = ANY (ARRAY['unset'::text, 'self'::text, 'endpoint'::text])) AND ((personal_home_kind = 'endpoint'::text) = (personal_home_url IS NOT NULL)) AND ((personal_home_url IS NULL) = (personal_home_key IS NULL)) AND ((personal_home_url IS NULL) OR (personal_home_url ~ '^https://[a-z0-9-]+(\.[a-z0-9-]+)+(:[0-9]{1,5})?$'::text)) AND ((personal_home_key IS NULL) OR is_publishable_backend_key(personal_home_key))))
 constraint installation_identity.installation_identity_pkey PRIMARY KEY (singleton)
@@ -4481,6 +4484,8 @@ routine public.inquiry_request_digest(p_kind text, p_target uuid, p_body text) -
 routine public.inquiry_request_outcome(p_kind text, p_request_id uuid, p_digest text) -> uuid | function | definer | volatile | exec:service_role | body:0416fb6af763
 routine public.inquiry_role(p_inquiry uuid) -> text | function | definer | stable | exec:service_role | body:6d6850efc529
 routine public.inspect_workspace_template(p_template_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:5dd5106a7ff9
+routine public.installation_feature_keys() -> text[] | function | invoker | immutable | exec:service_role | body:dd1e402563ed
+routine public.installation_features_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:948df317872b
 routine public.installation_id() -> uuid | function | definer | stable | exec:service_role | body:018086b07da5
 routine public.instance_grant_database_admin(p_target uuid, p_can_provision boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:4421fcc6f12a
 routine public.instance_grant_mcp_eligibility(p_subject uuid, p_reason text, p_days integer) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:0f7183059de9
@@ -5596,6 +5601,7 @@ routine public.set_expense_schedule_vat(p_schedule_id uuid, p_vat jsonb) -> void
 routine public.set_favorite(p_workspace uuid, p_kind text, p_resource uuid, p_on boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:de88f8ec85e3
 routine public.set_feature_flags(p_workspace_id uuid, p_flags jsonb, p_expected jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:c859fb44ef6b
 routine public.set_house_members_welcome(p_house uuid, p_on boolean) -> void | function | definer | volatile | exec:authenticated,service_role | body:d83eaac331f8
+routine public.set_installation_feature_v1(p_key text, p_on boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:87f1738c2213
 routine public.set_invitation_roles(p_workspace_id uuid, p_code text, p_role_keys text[]) -> void | function | definer | volatile | exec:authenticated,service_role | body:4e01f7f49035
 routine public.set_invoice_pdf_template(p_workspace_id uuid, p_template jsonb) -> void | function | definer | volatile | exec:authenticated,service_role | body:eef14ac15c75
 routine public.set_level_kind_v1(p_workspace_id uuid, p_level_id uuid, p_kind text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:60810e505bbf
@@ -6384,6 +6390,7 @@ trigger identity_status_assertions.protect_federation_history CREATE TRIGGER pro
 trigger identity_status_assertions.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.identity_status_assertions FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger identity_status_outbox.protect_federation_history CREATE TRIGGER protect_federation_history BEFORE DELETE OR UPDATE ON public.identity_status_outbox FOR EACH ROW EXECUTE FUNCTION protect_federation_history()
 trigger identity_status_outbox.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.identity_status_outbox FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger installation_features.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.installation_features FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger installation_identity.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.installation_identity FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger instance_delegates.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.instance_delegates FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger instance_notices.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.instance_notices FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()

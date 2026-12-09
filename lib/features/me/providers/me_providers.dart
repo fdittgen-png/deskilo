@@ -14,6 +14,7 @@ import '../../directory/providers/admission_requests_provider.dart';
 import '../../directory/providers/pending_admissions_provider.dart';
 import '../../reservations/providers/reservation_providers.dart';
 import '../../workspace/domain/workspace_feature.dart';
+import '../../workspace/providers/instance_providers.dart';
 import '../application/account_favorite.dart';
 import '../application/me_actions.dart';
 import '../application/my_reservation_sources.dart';
@@ -234,11 +235,11 @@ AccountFavoriteCommand accountFavoriteCommand(Ref ref) =>
       reloadAccount: () => ref.refresh(personalWorkspaceRefsProvider.future),
     );
 
-/// #4735 -- `meCalendar` is a platform flag read from the registry the installation serves, as `personalShell` is: the
+/// #4735 -- `meCalendar` is one of the installation's own flags (installation_features_v1), as `personalShell` is: the
 /// person's layer is the installation's decision, never the business in view. The Demo's installation states it on.
 /// Whether the installation offers the person's own calendar.
 final meCalendarEnabledProvider = Provider<bool>(
-  (ref) => effectiveFeatures(resolveEnabledFeatures(platformFeaturesOnByDefault)).contains(WorkspaceFeature.meCalendar),
+  (ref) => ref.watch(installationFeatureOnProvider(WorkspaceFeature.meCalendar)),
 );
 
 final meCalendarRepositoryProvider = Provider<MeCalendarRepository>(

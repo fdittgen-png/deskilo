@@ -28351,6 +28351,18 @@ abstract class AppLocalizations {
   /// **'Your places\' messages'**
   String get inboxSourceWorkspaces;
 
+  /// #4735 explains that these features are the installation's, not a business's
+  ///
+  /// In en, this message translates to:
+  /// **'What this installation offers every person, whatever business they belong to. A business cannot switch these.'**
+  String get installationFeaturesIntro;
+
+  /// #4735 the platform owner's switches for the installation's own features (the person's own layer)
+  ///
+  /// In en, this message translates to:
+  /// **'Features of this installation'**
+  String get installationFeaturesTitle;
+
   /// #2145 assistant onboarding: instanceAccessTitle
   ///
   /// In en, this message translates to:

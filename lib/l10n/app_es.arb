@@ -10288,6 +10288,8 @@
   "inboxSourcePersonal": "Sus mensajes personales",
   "inboxSourceUnavailable": "{source} no está disponible con su sesión actual. Sus conversaciones faltan en esta lista.",
   "inboxSourceWorkspaces": "Los mensajes de sus lugares",
+  "installationFeaturesIntro": "Lo que esta instalación ofrece a cada persona, sea cual sea su empresa. Una empresa no puede cambiarlas.",
+  "installationFeaturesTitle": "Funciones de esta instalación",
   "instanceAccessTitle": "Acceso a los asistentes",
   "instanceAccessUntil": "Hasta el {date}",
   "instanceAccountIntro": "Cree una cuenta gratuita en supabase.com, luego un token de acceso personal (Account → Access Tokens) y péguelo aquí. El asistente lo usa para crear y configurar el proyecto; nunca se guarda.",

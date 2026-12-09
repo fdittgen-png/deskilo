@@ -10288,6 +10288,8 @@
   "inboxSourcePersonal": "Ihre persönlichen Nachrichten",
   "inboxSourceUnavailable": "{source} ist mit Ihrer aktuellen Anmeldung nicht erreichbar. Deren Unterhaltungen fehlen in dieser Liste.",
   "inboxSourceWorkspaces": "Die Nachrichten Ihrer Orte",
+  "installationFeaturesIntro": "Was diese Installation jeder Person bietet, gleich zu welchem Unternehmen sie gehört. Ein Unternehmen kann sie nicht umschalten.",
+  "installationFeaturesTitle": "Funktionen dieser Installation",
   "instanceAccessTitle": "Assistenten-Zugang",
   "instanceAccessUntil": "Bis {date}",
   "instanceAccountIntro": "Legen Sie ein kostenloses Konto auf supabase.com an, erstellen Sie dann ein persönliches Zugriffstoken (Account → Access Tokens) und fügen Sie es hier ein. Der Assistent nutzt es, um das Projekt anzulegen und einzurichten; es wird nie gespeichert.",

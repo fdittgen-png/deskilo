@@ -17742,6 +17742,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get inboxSourceWorkspaces => 'Your places\' messages';
 
   @override
+  String get installationFeaturesIntro =>
+      'What this installation offers every person, whatever business they belong to. A business cannot switch these.';
+
+  @override
+  String get installationFeaturesTitle => 'Features of this installation';
+
+  @override
   String get instanceAccessTitle => 'Assistant access';
 
   @override

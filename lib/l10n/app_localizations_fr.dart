@@ -17953,6 +17953,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get inboxSourceWorkspaces => 'Les messages de vos lieux';
 
   @override
+  String get installationFeaturesIntro =>
+      'Ce que cette installation offre à chaque personne, quelle que soit son entreprise. Une entreprise ne peut pas les changer.';
+
+  @override
+  String get installationFeaturesTitle => 'Fonctions de cette installation';
+
+  @override
   String get instanceAccessTitle => 'Accès aux assistants';
 
   @override

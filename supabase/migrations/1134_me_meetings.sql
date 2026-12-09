@@ -548,4 +548,4 @@ $fn$;
 revoke execute on function public.export_my_personal_data_v1() from public, anon;
 grant execute on function public.export_my_personal_data_v1() to authenticated;
 
-select public.set_deskilo_schema_version(1133);
+select public.set_deskilo_schema_version(1134);
