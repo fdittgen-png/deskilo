@@ -6,12 +6,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/capture/capture_shield.dart';
-import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/feature_sheets.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_sheet.dart';
@@ -31,10 +29,11 @@ import '../../providers/conversation_providers.dart';
 import '../../providers/workspace_providers.dart';
 import 'composer_frame.dart';
 import 'conversation_bubble.dart';
-import 'conversation_day_separator.dart';
 import 'conversation_header.dart';
+import 'conversation_thread/conversation_composer_section.dart';
+import 'conversation_thread/conversation_message_list.dart';
+import 'conversation_thread/conversation_thread_rules.dart';
 import 'group_info_sheet.dart';
-import 'member_note_composer.dart';
 import 'message_reach_sheet.dart';
 
 /// A conversation, by id (#687) — the thread behind a row of the
@@ -308,86 +307,26 @@ class _ConversationThreadState extends ConsumerState<ConversationThread> {
     return () => openMemberProfile(context, ref, memberId: other);
   }
 
-  Widget _earlierRow(List<MemberNote> newest) {
-    return Center(
-                  child: _loadingEarlier
-                      ? const Padding(
-                          padding: EdgeInsets.all(AppSpacing.sm),
-                          child: SizedBox(
-                            width: 20,
-                            height: 20,
-                            child: CircularProgressIndicator(strokeWidth: 2),
-                          ),
-                        )
-                      : TextButton.icon(
-                          key: const ValueKey('conversation-load-earlier'),
-                          onPressed: () => _loadEarlier(newest),
-                          icon: const Icon(Icons.history, size: 18),
-                          label: Text(context.l10n.conversationLoadEarlier),
-                        ),
-                );
-  }
-
-  Widget _composer({
-    required bool postingClosed,
-    required List<({String id, String name})> mentionNames,
-  }) {
-    final conversationId = widget.conversationId;
-    final hub = _hub;
-    final frame = widget.composerFrame;
-    Widget note(String? seed, ValueChanged<String>? onChanged,
-            Future<bool> Function(String body) onSend) =>
-        MemberNoteComposer(
-          key: const ValueKey('conversation-thread-member-note-composer'),
-          autofocus: false,
-          seedBody: seed,
-          onChanged: onChanged,
-          compact: hub,
-          mentionCandidates: mentionNames,
-          mentionTokens: ref.watch(messageMentionsOnProvider),
-          quoted: _quoted,
-          onCancelQuote: () => setState(() => _quoted = null),
-          onSend: onSend,
-        );
-    return postingClosed
-        ? Padding(
-            padding: AppSpacing.lgAll,
-            child: Text(
-              context.l10n.groupPostingClosed,
-              key: const ValueKey('group-posting-closed'),
-              textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
-          )
-        : Padding(
-      padding: const EdgeInsets.fromLTRB(
-        AppSpacing.lg,
-        0,
-        AppSpacing.lg,
-        AppSpacing.lg,
-      ),
-      child: frame != null
-          ? frame((body) => _send(context, ref, body), note)
-          : note(
-              (hub ? ref.read(conversationDraftsProvider)[conversationId] : null) ??
-                  widget.seedBody,
-              hub ? (t) => ref.read(conversationDraftsProvider.notifier).set(conversationId, t) : null,
-              (body) => _send(context, ref, body)),
-    );
-  }
+  Widget _earlierRow(List<MemberNote> newest) => Center(
+        child: _loadingEarlier
+            ? const Padding(
+                padding: EdgeInsets.all(AppSpacing.sm),
+                child: SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2)),
+              )
+            : TextButton.icon(
+                key: const ValueKey('conversation-load-earlier'),
+                onPressed: () => _loadEarlier(newest),
+                icon: const Icon(Icons.history, size: 18),
+                label: Text(context.l10n.conversationLoadEarlier),
+              ),
+      );
 
   void _marksFollow(Object? _, AsyncValue<Object?> next) {
     if (!next.isLoading) ref.invalidate(messageMarksProvider(_marksKey));
   }
 
-  String _title(Conversation? conversation, Map<String, String> names) {
-    final l10n = context.l10n;
-    if (conversation == null) return '';
-    return conversation.isGroup
-        ? (conversation.title ?? (l10n.taxRefGroup))
-        : (names[conversation.otherMemberId] ??
-            (l10n.conversationUnknownMember));
-  }
+  String _title(Conversation? conversation, Map<String, String> names) => conversationTitle(conversation, names,
+      group: context.l10n.taxRefGroup, unknown: context.l10n.conversationUnknownMember);
 
   Widget _bubble(
     MemberNote note,
@@ -413,14 +352,10 @@ class _ConversationThreadState extends ConsumerState<ConversationThread> {
                     ? () => _messageActions(note, mine: note.fromMemberId == me?.id)
                     : null,
                 selfIds: {?me?.id},
-                mentions: {
-                  for (final p in ref
-                          .watch(conversationParticipantsProvider(
-                              widget.conversationId))
-                          .value ??
-                      const <ConversationParticipant>[])
-                    if ((names[p.memberId] ?? '').isNotEmpty) names[p.memberId]!,
-                },
+                mentions: mentionedNames(
+                    ref.watch(conversationParticipantsProvider(widget.conversationId)).value ??
+                        const <ConversationParticipant>[],
+                    names),
                 marks: ref.watch(messageMarksProvider(_marksKey)).value ??
                     MessageMarks.none,
                 onReact: (emoji) => _react(note, emoji),
@@ -431,32 +366,9 @@ class _ConversationThreadState extends ConsumerState<ConversationThread> {
                   );
                 }),
                 // A GROUP bubble names its sender; a direct one does not.
-                senderName: (conversation?.isGroup ?? false) &&
-                        note.fromMemberId != me?.id
-                    ? names[note.fromMemberId]
-                    : null,
+                senderName: senderNameOf(note.fromMemberId,
+                    isGroup: conversation?.isGroup ?? false, myId: me?.id, names: names),
               );
-  }
-
-  /// The message at [i] (oldest first), behind a date separator where
-  /// the day changes, so the bubbles can carry the time alone (#821).
-  Widget _messageAt(
-    List<MemberNote> messages,
-    int i,
-    Widget bubble,
-  ) {
-    final note = messages[i];
-    final previous = i > 0 ? messages[i - 1] : null;
-    if (!_hub || (previous != null && sameLocalDay(appFormatOf(context), previous.createdAt, note.createdAt))) {
-      return bubble;
-    }
-    return Column(children: [
-      ConversationDaySeparator(
-        day: appFormatOf(context).wall(note.createdAt),
-        today: ref.read(clockProvider).now(),
-      ),
-      bubble,
-    ]);
   }
 
   Widget _messageList(
@@ -465,38 +377,18 @@ class _ConversationThreadState extends ConsumerState<ConversationThread> {
     Map<String, String> names,
     Conversation? conversation,
   ) {
-    final messages = [..._earlier, ...newest];
-    final canLoadEarlier = _hub &&
-        !_noMoreEarlier &&
-        newest.length >= 200 - 1 &&
-        !_loadingEarlier;
-    return messages.isEmpty
-        ? Center(
-            child: Text(
-              context.l10n.conversationEmpty,
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
-          )
-        : ListView.builder(
-            // Reversed so the newest message is in view and stays there
-            // when the keyboard opens.
-            reverse: true,
-            padding: const EdgeInsets.symmetric(
-              horizontal: AppSpacing.lg,
-              vertical: AppSpacing.sm,
-            ),
-            itemCount: messages.length + (canLoadEarlier || _loadingEarlier ? 1 : 0),
-            itemBuilder: (context, index) {
-              if (index == messages.length) return _earlierRow(newest);
-              final i = messages.length - 1 - index;
-              return _messageAt(
-                  messages, i, _bubble(messages[i], me, names, conversation));
-            },
-          );
+    final more = offersEarlierPage(
+        hub: _hub, newest: newest.length, exhausted: _noMoreEarlier, loading: _loadingEarlier);
+    return ConversationMessageList(
+      messages: [..._earlier, ...newest],
+      hub: _hub,
+      earlierRow: more || _loadingEarlier ? _earlierRow(newest) : null,
+      bubbleOf: (note) => _bubble(note, me, names, conversation),
+    );
   }
 
-  /// A group: its roster (for @mentions and who may post) and whether only
-  /// admins post (0383); a direct conversation is always open to both.
+  /// A group: its roster (for @mentions and who may post) and whether only admins post (0383); a direct
+  /// conversation is always open to both.
   Widget _composerFor(
     Conversation? conversation,
     Member? me,
@@ -504,24 +396,23 @@ class _ConversationThreadState extends ConsumerState<ConversationThread> {
   ) {
     final isGroup = conversation?.isGroup ?? false;
     final roster = isGroup
-        ? (ref.watch(conversationParticipantsProvider(widget.conversationId))
-                .value ??
+        ? (ref.watch(conversationParticipantsProvider(widget.conversationId)).value ??
             const <ConversationParticipant>[])
         : const <ConversationParticipant>[];
-    final groupDetails = isGroup
-        ? (ref.watch(conversationDetailsProvider(widget.conversationId))
-                .value ??
-            ConversationDetails.none)
+    final details = isGroup
+        ? (ref.watch(conversationDetailsProvider(widget.conversationId)).value ?? ConversationDetails.none)
         : ConversationDetails.none;
-    final iAmGroupAdmin = roster
-        .any((p) => p.memberId == me?.id && p.isAdmin && p.isActive);
-    return _composer(
-      postingClosed: isGroup && groupDetails.announceOnly && !iAmGroupAdmin,
-      mentionNames: [
-        for (final p in roster)
-          if (p.isActive && p.memberId != me?.id && (names[p.memberId] ?? '').isNotEmpty)
-            (id: p.memberId, name: names[p.memberId]!),
-      ],
+    return ConversationComposerSection(
+      conversationId: widget.conversationId,
+      frame: widget.composerFrame,
+      quote: (quoted: _quoted, cancel: () => setState(() => _quoted = null)),
+      view: (
+        hub: _hub,
+        closed: postingClosedFor(roster, isGroup: isGroup, announceOnly: details.announceOnly, myId: me?.id),
+        mentions: mentionCandidates(roster, myId: me?.id, names: names),
+        seedBody: widget.seedBody,
+      ),
+      onSend: (body) => _send(context, ref, body),
     );
   }
 
@@ -581,7 +472,6 @@ class _ConversationThreadState extends ConsumerState<ConversationThread> {
       ),
     );
   }
-
 
   Future<bool> _send(BuildContext context, WidgetRef ref, String body) async {
     final conversationId = widget.conversationId;
