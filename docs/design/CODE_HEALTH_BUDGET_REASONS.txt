@@ -136,7 +136,6 @@ demoFeatureImports reservations // #4404 the Demo mirrors the features by design
 demoFeatureImports stock // #4404 the Demo mirrors the features by design until its move (#2495); the count of its imports only falls
 demoFeatureImports visits // #4404 the Demo mirrors the features by design until its move (#2495); the count of its imports only falls
 demoFeatureImports workspace // #4404 the Demo mirrors the features by design until its move (#2495); the count of its imports only falls
-fileLength lib/core/demo/demo_dataset.dart // #4420 its day steps go through the calendar (addCalendarDays), one import more; the file stood at 500
 fileLength lib/features/workspace/domain/workspace_feature.dart // #3630 the enum gains `sessions`, one value a line (the scale tool reads the enum line by line); the file stood at 567
 demoFeatureImports sessions // #3630 the Demo keeps the studio's rooms and practitioners in memory (InMemorySessionResources) and seeds the reference business's (seed/demo_session_seed.dart): two imports of the new sessions domain (the owner's standing allowance for a new domain's Demo fake)
 demoFeatureImports sessions // #3633 the Demo seeds the reference studio's passes and memberships (seed/demo_session_seed.dart imports the new products domain): one import of the new session-products domain
