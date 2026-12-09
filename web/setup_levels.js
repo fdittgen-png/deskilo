@@ -48,6 +48,14 @@ const shownAnswers=()=>S.journey.used?S.journey.answers:answersFromLevels(levels
 const unknownQs=new Set();
 function markUnknown(q){unknownQs.add(q)}
 function unknownNote(q){return unknownQs.has(q)?JT('setupChoicesNeedsDecision'):''}
+// #3703 — where an answer came from (ADR 0054): the owner's, assumed from what the space already does (before any
+// answer), or given before answers kept their source (earlier); the profile writes it, the app offers it to confirm.
+const ANSWER_SOURCES=['owner','kind','inferred','earlier'];
+function answerSourceOf(q){if(unknownQs.has(q))return 'undecided';
+ if(!S.journey.used)return shownAnswers()[q]===true&&LEVELS.evidence[q]?'inferred':'';
+ const s=(S.journey.sources||{})[q];if(ANSWER_SOURCES.includes(s))return s;
+ return S.journey.answers[q]===true?'earlier':''}
+function sourceNote(q){const s=answerSourceOf(q);return s==='inferred'?JT('setupAnswerSourceInferred'):s==='earlier'?JT('setupAnswerSourceEarlier'):''}
 const questionGroups=[
  ['bookings','setupChoicesBookings',['approve_bookings','several_rooms_or_sites','public_page']],
  ['money','setupChoicesMoney',['members_owe_money','issue_invoices','pay_online','vat_registered']],
@@ -58,7 +66,7 @@ function questionRows(){return questionGroups.map(([id,title,questions])=>{
  const d=h('details',{class:'adv',...(openQuestionGroups.has(id)?{open:''}:{})},h('summary',{},JT(title)),
  ...questions.flatMap(q=>[checkbox(jw('question',q),null,shownAnswers()[q]===true,v=>answerQuestion(q,v)),
  chip(JT('setupAnswerUnknown'),unknownQs.has(q),o=>{if(o)markUnknown(q);else unknownQs.delete(q)}),
- ...(unknownQs.has(q)?[h('p',{class:'hint'},unknownNote(q))]:[])]));
+ ...(unknownQs.has(q)?[h('p',{class:'hint'},unknownNote(q))]:sourceNote(q)?[h('p',{class:'hint'},sourceNote(q))]:[])]));
  d.ontoggle=()=>{d.open?openQuestionGroups.add(id):openQuestionGroups.delete(id)};return d})}
 let levelsAdvancedOpen=false;
 function advancedLevels(now,rec,preset){const d=h('details',{class:'adv',...(levelsAdvancedOpen?{open:''}:{})},h('summary',{},JT('setupChoicesAdvanced')),
@@ -73,7 +81,7 @@ function holdAtNeeds(pairs,named){const vec={...levelsNow()};pairs.forEach(([p,l
  for(const pr of LEVELS.processes){if(named.has(pr.key))continue;pr.levels.slice(0,levelRank(pr.key,vec[pr.key])+1).forEach(l=>{for(const[np,min]of Object.entries(l.needs||{}))if(named.has(np)&&levelRank(np,vec[np])<levelRank(np,min))vec[np]=min})}
  return pairs.map(([p])=>[p,vec[p]])}
 function answerQuestion(q,v){unknownQs.delete(q);const a={...shownAnswers(),[q]:v},rec=recommendLevels(a);
- const named=processesNaming(q);applyLevels(holdAtNeeds(Object.entries(rec).filter(([p])=>named.has(p)).map(([p,r])=>[p,chosenLevels.get(p)??r.level]),named),[['journey.answers',Object.fromEntries(Object.entries(a).filter(([,x])=>x))]])}
+ const named=processesNaming(q);applyLevels(holdAtNeeds(Object.entries(rec).filter(([p])=>named.has(p)).map(([p,r])=>[p,chosenLevels.get(p)??r.level]),named),[['journey.answers',Object.fromEntries(Object.entries(a).filter(([,x])=>x))],['journey.sources',{...(S.journey.sources||{}),[q]:'owner'}]])}
 function applyPreset(name){chosenLevels.clear();for(const[p,l]of Object.entries(LEVELS.presets[name]||{}))chosenLevels.set(p,l);applyLevels([...chosenLevels])}
 const presetOf=now=>Object.keys(LEVELS.presets).find(n=>LEVELS.processes.every(pr=>LEVELS.presets[n][pr.key]===now[pr.key]))||'';
 // What a vector lacks: each chosen level (and those below it) whose needs

@@ -591,7 +591,8 @@ const fakeContext = () => {
   const levels = JSON.stringify(globalThis.__levelsNow());
   const answers = JSON.stringify(P.S.journey.answers);
   const first = page.exportXml();
-  if (!first.includes('<answer question="vat_registered" value="true"/>') || !first.includes('<level of="tax" value="vat"/>')) fail('profile: the export lacks the answers or the levels');
+  // #3703 — an answer the owner gave says so (source="owner")
+  if (!first.includes('<answer question="vat_registered" value="true" source="owner"/>') || !first.includes('<level of="tax" value="vat"/>')) fail('profile: the export lacks the answers or the levels');
   P.reset();
   globalThis.DOMParser = class { parseFromString(text) { return miniXml(text); } };
   globalThis.__parseBack(first);
@@ -600,6 +601,10 @@ const fakeContext = () => {
   if (JSON.stringify(back) !== answers) fail(`profile: answers after import ${JSON.stringify(back)}, want ${answers}`);
   if (page.exportXml() !== first) fail('profile: the re-exported file differs from the imported one');
   else console.log('profile: round-trips');
+  // #3703 — a file's own source text is never written back: only a source the page knows travels on.
+  P.reset();
+  globalThis.__parseBack(first.replace('source="owner"', 'source="owner&quot;/&gt;&lt;evil/&gt;"'));
+  if (/evil/.test(page.exportXml())) fail('profile: a crafted answer source travelled into the export');
   // With the guide switched off the page is as before: no questions step.
   load('en', { name: 'Off Space', features: { setupGuide: false } });
   if (globalThis.__STEPS.find((st) => st.id === 'levels').applies()) fail('profile: the questions step shows with setupGuide off');
