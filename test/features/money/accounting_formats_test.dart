@@ -87,10 +87,16 @@ void main() {
     // DATEV was built, committed, and called by nothing. It is easy to
     // repeat: a domain file compiles and its tests pass whether or not
     // anything invokes it.
-    // The run and its German (DATEV, GoBD), Swiss and Sage exports, which
-    // it dispatches to.
+    // The run and the format families it dispatches to: German (DATEV,
+    // GoBD), Swiss, Sage, and (#4746) FEC, SAF-T, the accountant handoff,
+    // the archive and the e-reporting, each in its own unit.
     final export = [
       'lib/features/money/presentation/accounting_export_run.dart',
+      'lib/features/money/presentation/accounting_export_fec.dart',
+      'lib/features/money/presentation/accounting_export_saft_audit.dart',
+      'lib/features/money/presentation/accounting_export_accountant.dart',
+      'lib/features/money/presentation/accounting_export_archive.dart',
+      'lib/features/money/presentation/accounting_export_e_reporting.dart',
       'lib/features/money/presentation/accounting_export_german.dart',
       'lib/features/money/presentation/accounting_export_swiss.dart',
       'lib/features/money/presentation/accounting_export_sage.dart',
@@ -565,7 +571,7 @@ void main() {
       // the declaration at all, so adding them would break the very
       // thing that makes that file valid.
       final export =
-          File('lib/features/money/presentation/accounting_export_run.dart')
+          File('lib/features/money/presentation/accounting_export_saft_audit.dart')
               .readAsStringSync();
       expect(export, contains('if (!portugal)'));
     });
