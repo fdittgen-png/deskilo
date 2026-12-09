@@ -267,13 +267,25 @@ class _MeCalendarBody extends StatelessWidget {
           ],
         ),
         if (selection.view == CalendarView.week)
-          CalendarWeekStrip(
-            weekStart: selection.weekStart,
-            selectedDay: day,
-            today: today,
-            groupsByDay: groupsByDay,
-            countsByDay: countsByDay,
-            onSelect: onDay,
+          LayoutBuilder(
+            builder: (context, box) {
+              final strip = CalendarWeekStrip(
+                weekStart: selection.weekStart,
+                selectedDay: day,
+                today: today,
+                groupsByDay: groupsByDay,
+                countsByDay: countsByDay,
+                onSelect: onDay,
+              );
+              // seven days a finger wide each, with their margins; narrower, the week scrolls sideways
+              const fit = DateTime.daysPerWeek * (kMinInteractiveDimension + AppSpacing.xs) + 2 * AppSpacing.sm;
+              if (box.maxWidth >= fit) return strip; // content-fit: seven finger-wide days
+              return SingleChildScrollView(
+                key: const ValueKey('me-calendar-week-scroll'),
+                scrollDirection: Axis.horizontal,
+                child: SizedBox(width: fit, child: strip),
+              );
+            },
           ),
         if (selection.view == CalendarView.month)
           CalendarMonthGrid(
@@ -320,16 +332,14 @@ class _MeCalendarRow extends StatelessWidget {
         child: Icon(calendarGroupIcon(meCalendarGroupOf(item.kind)), size: 20),
       ),
       title: Text(item.title.isEmpty ? kind : item.title, maxLines: 2, overflow: TextOverflow.ellipsis),
+      // the amount on a line of its own: beside the title it would take the tile's width on a narrow phone
       subtitle: Text(
-        [format.time(item.at), item.business, if (item.title.isNotEmpty && kind.isNotEmpty) kind].join(' · '),
+        [
+          [format.time(item.at), item.business, if (item.title.isNotEmpty && kind.isNotEmpty) kind].join(' · '),
+          if (money != null && number != null) l10n.meCalendarInvoiceLine(number, money),
+        ].join('\n'),
       ),
-      trailing: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          if (money != null && number != null) Text(l10n.meCalendarInvoiceLine(number, money)),
-          const Icon(Icons.chevron_right),
-        ],
-      ),
+      trailing: const Icon(Icons.chevron_right),
       onTap: () => onOpen(item),
     );
   }

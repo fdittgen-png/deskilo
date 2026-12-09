@@ -120,7 +120,9 @@ select is((select coalesce(string_agg(l.sig, ', ' order by l.sig), '') from list
 select is((select string_agg(r.sig, ', ' order by r.sig) from pg_temp.readers() r where r.applies),
   'calendar_items(uuid,timestamp with time zone,timestamp with time zone,text[],uuid), '
   || 'can_discuss_workspace_application(uuid), export_my_data(uuid), mcp_read_v1(uuid,members,text,jsonb), '
-  || 'mcp_target(uuid,text,jsonb), my_workspace_applications(timestamp with time zone,uuid), respond_to_event(uuid,boolean)',
+  || 'mcp_target(uuid,text,jsonb), '
+  || 'me_calendar_v1(timestamp with time zone,timestamp with time zone,timestamp with time zone,text,integer), '
+  || 'my_workspace_applications(timestamp with time zone,uuid), respond_to_event(uuid,boolean)',
   'the readers that apply the rule');
 
 -- a reader under a quoted, schema-less name, made definer afterwards, is
