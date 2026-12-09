@@ -32444,6 +32444,10 @@
   "@meCalendarKindInvoiceDue": {
     "description": "#4735 an item's kind"
   },
+  "meCalendarKindMeeting": "Meeting",
+  "@meCalendarKindMeeting": {
+    "description": "#4735 M3 a date of the calendar: a meeting"
+  },
   "meCalendarKindReminder": "Reminder received",
   "@meCalendarKindReminder": {
     "description": "#4735 an item's kind"
@@ -32791,6 +32795,178 @@
   "meManageSpaces": "Manage my places",
   "@meManageSpaces": {
     "description": "Button on the Me home: the detailed list of spaces (default at start, site)."
+  },
+  "meMeetingAccept": "Accept",
+  "@meMeetingAccept": {
+    "description": "#4735 M3 the meeting sheet: a guest accepts"
+  },
+  "meMeetingActionFailed": "That did not go through. Try again.",
+  "@meMeetingActionFailed": {
+    "description": "#4735 M3 the meeting sheet: an answer or a calling off failed"
+  },
+  "meMeetingAddGuests": "Invite people",
+  "@meMeetingAddGuests": {
+    "description": "#4735 M3 the meeting form: open the search of people to invite"
+  },
+  "meMeetingAnswerAccepted": "Accepted",
+  "@meMeetingAnswerAccepted": {
+    "description": "#4735 M3 the meeting sheet: a guest accepted"
+  },
+  "meMeetingAnswerDeclined": "Declined",
+  "@meMeetingAnswerDeclined": {
+    "description": "#4735 M3 the meeting sheet: a guest declined"
+  },
+  "meMeetingAnswerPending": "Not answered",
+  "@meMeetingAnswerPending": {
+    "description": "#4735 M3 the meeting sheet: a guest has not answered"
+  },
+  "meMeetingCallOff": "Call it off",
+  "@meMeetingCallOff": {
+    "description": "#4735 M3 the meeting sheet: the organiser calls it off"
+  },
+  "meMeetingCallOffQuestion": "Call the meeting off? Each guest's calendar will say so.",
+  "@meMeetingCallOffQuestion": {
+    "description": "#4735 M3 the meeting sheet: confirm calling it off"
+  },
+  "meMeetingCancelled": "Called off",
+  "@meMeetingCancelled": {
+    "description": "#4735 M3 the meeting sheet: the meeting was called off"
+  },
+  "meMeetingChange": "Change the meeting",
+  "@meMeetingChange": {
+    "description": "#4735 M3 the meeting's action and the form's title: its organiser changes it"
+  },
+  "meMeetingDay": "Day",
+  "@meMeetingDay": {
+    "description": "#4735 M3 the meeting form: its day"
+  },
+  "meMeetingDecline": "Decline",
+  "@meMeetingDecline": {
+    "description": "#4735 M3 the meeting sheet: a guest declines"
+  },
+  "meMeetingEndsAfter": "A meeting ends after it starts, within a week.",
+  "@meMeetingEndsAfter": {
+    "description": "#4735 M3 the meeting form: the end is before the start or over a week later"
+  },
+  "meMeetingEndsAt": "Ends {time}",
+  "@meMeetingEndsAt": {
+    "description": "#4735 M3 the meeting form: the end time button",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "meMeetingFromTo": "{from} – {to}",
+  "@meMeetingFromTo": {
+    "description": "#4735 M3 the meeting sheet: start and end times",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "meMeetingGone": "This meeting is no longer in your calendar.",
+  "@meMeetingGone": {
+    "description": "#4735 M3 the meeting sheet: the meeting is not there for the person any more (a block, never theirs)"
+  },
+  "meMeetingGuestSearch": "Search by name",
+  "@meMeetingGuestSearch": {
+    "description": "#4735 M3 the guest search: the search field"
+  },
+  "meMeetingGuestUnavailable": "One of the guests can no longer be invited. Take them away and save again.",
+  "@meMeetingGuestUnavailable": {
+    "description": "#4735 M3 the meeting form: the server no longer lets a guest be invited"
+  },
+  "meMeetingGuests": "Guests",
+  "@meMeetingGuests": {
+    "description": "#4735 M3 the meeting form and sheet: its guests"
+  },
+  "meMeetingLink": "Link to join",
+  "@meMeetingLink": {
+    "description": "#4735 M3 the meeting form: a web address to join at"
+  },
+  "meMeetingLinkHelp": "An address starting with https://, or nothing",
+  "@meMeetingLinkHelp": {
+    "description": "#4735 M3 the meeting form: under the link field"
+  },
+  "meMeetingLinkHttps": "The link starts with https://.",
+  "@meMeetingLinkHttps": {
+    "description": "#4735 M3 the meeting form: the link is not https"
+  },
+  "meMeetingNew": "New meeting",
+  "@meMeetingNew": {
+    "description": "#4735 M3 the calendar's action and the form's title: set a new meeting"
+  },
+  "meMeetingNoOneToInvite": "No one to invite: only people you share a business with, and who allow it, can be invited.",
+  "@meMeetingNoOneToInvite": {
+    "description": "#4735 M3 the guest search: no one may be invited"
+  },
+  "meMeetingNote": "Note",
+  "@meMeetingNote": {
+    "description": "#4735 M3 the meeting form: a note"
+  },
+  "meMeetingOrganisedBy": "Organised by {name}",
+  "@meMeetingOrganisedBy": {
+    "description": "#4735 M3 the meeting sheet: who organises it",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "meMeetingOtherGuests": "{count, plural, one{{count} other guest} other{{count} other guests}}",
+  "@meMeetingOtherGuests": {
+    "description": "#4735 M3 the meeting sheet: guests whose name the reader may not see",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "meMeetingPlace": "Where",
+  "@meMeetingPlace": {
+    "description": "#4735 M3 the meeting form: the place"
+  },
+  "meMeetingSaveFailed": "The meeting could not be saved. Try again.",
+  "@meMeetingSaveFailed": {
+    "description": "#4735 M3 the meeting form: the save failed"
+  },
+  "meMeetingStartsAt": "Starts {time}",
+  "@meMeetingStartsAt": {
+    "description": "#4735 M3 the meeting form: the start time button",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "meMeetingStartsFromNow": "A meeting starts from now on.",
+  "@meMeetingStartsFromNow": {
+    "description": "#4735 M3 the meeting form: the start is in the past"
+  },
+  "meMeetingTitle": "What",
+  "@meMeetingTitle": {
+    "description": "#4735 M3 the meeting form: its title"
+  },
+  "meMeetingTitleNeeded": "Say what the meeting is.",
+  "@meMeetingTitleNeeded": {
+    "description": "#4735 M3 the meeting form: the title is missing"
+  },
+  "meMeetingTooLong": "This is too long.",
+  "@meMeetingTooLong": {
+    "description": "#4735 M3 the meeting form: a field over its length"
+  },
+  "meMeetingTooManyGuests": "At most 50 guests.",
+  "@meMeetingTooManyGuests": {
+    "description": "#4735 M3 the meeting form: over fifty guests"
+  },
+  "meMeetingYouOrganise": "You organise it",
+  "@meMeetingYouOrganise": {
+    "description": "#4735 M3 the meeting sheet: the reader organises it"
   },
   "meMySpaces": "My places",
   "@meMySpaces": {

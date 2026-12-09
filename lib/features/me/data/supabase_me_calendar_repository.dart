@@ -32,7 +32,7 @@ class SupabaseMeCalendarRepository implements MeCalendarRepository {
             MeCalendarItem(
               kind: MeCalendarKind.of(i.stringOrNull('kind')),
               id: i.string('id'),
-              businessId: i.string('business_id'),
+              businessId: i.stringOr('business_id'),
               business: i.stringOr('business'),
               member: i.isTrue('member'),
               at: i.dateTime('at'),

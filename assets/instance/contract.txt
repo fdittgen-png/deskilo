@@ -1593,6 +1593,19 @@ constraint me_calendar_feeds.me_calendar_feeds_token_hash_check CHECK ((token_ha
 constraint me_calendar_feeds.me_calendar_feeds_token_hash_key UNIQUE (token_hash)
 constraint me_calendar_feeds.me_calendar_feeds_user_id_fkey FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE
 constraint me_calendar_feeds.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint me_meeting_guests.me_meeting_guests_answer_check CHECK ((answer = ANY (ARRAY['pending'::text, 'accepted'::text, 'declined'::text])))
+constraint me_meeting_guests.me_meeting_guests_meeting_id_fkey FOREIGN KEY (meeting_id) REFERENCES me_meetings(id) ON DELETE CASCADE
+constraint me_meeting_guests.me_meeting_guests_pkey PRIMARY KEY (meeting_id, user_id)
+constraint me_meeting_guests.me_meeting_guests_user_id_fkey FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE
+constraint me_meeting_guests.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint me_meetings.me_meetings_check CHECK (((ends_at > starts_at) AND ((ends_at - starts_at) <= make_interval(days => 7))))
+constraint me_meetings.me_meetings_link_check CHECK (((link = ''::text) OR ((link ~ '^https://'::text) AND (char_length(link) <= 500))))
+constraint me_meetings.me_meetings_note_check CHECK ((char_length(note) <= 2000))
+constraint me_meetings.me_meetings_organiser_fkey FOREIGN KEY (organiser) REFERENCES auth.users(id) ON DELETE CASCADE
+constraint me_meetings.me_meetings_pkey PRIMARY KEY (id)
+constraint me_meetings.me_meetings_place_check CHECK ((char_length(place) <= 200))
+constraint me_meetings.me_meetings_title_check CHECK (((char_length(btrim(title)) >= 1) AND (char_length(btrim(title)) <= 200)))
+constraint me_meetings.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint member_badges.member_badges_kind_check CHECK ((kind = ANY (ARRAY['qr'::text, 'nfc'::text])))
 constraint member_badges.member_badges_label_check CHECK ((char_length(label) <= 60))
 constraint member_badges.member_badges_member_id_fkey FOREIGN KEY (member_id) REFERENCES members(id) ON DELETE CASCADE
@@ -4373,7 +4386,7 @@ routine public.expire_einvoice_dispatches_v1(p_workspace_id uuid) -> integer | f
 routine public.export_entities(p_workspace_id uuid, p_entities text[]) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:918db3b450bc
 routine public.export_floor_plan(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:fba8d3f34792
 routine public.export_my_data(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:0a7a21fb7039
-routine public.export_my_personal_data_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:d7b715189c7e
+routine public.export_my_personal_data_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:551e350dc3dd
 routine public.export_workspace_configuration(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:92590453f1db
 routine public.export_workspace_records(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:5844666a90df
 routine public.extend_rights_request(p_request_id uuid, p_reason text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:04408416313f
@@ -4843,13 +4856,21 @@ routine public.mcp_usage_summary_workspace(p_workspace_id uuid) -> jsonb | funct
 routine public.mcp_uuid_arg(p_args jsonb, p_key text, p_required boolean) -> uuid | function | invoker | immutable | exec:service_role | body:8e8deb6fc5c3
 routine public.mcp_workspace_context(p_workspace_id uuid) -> jsonb | function | invoker | stable | exec:service_role | body:de063ca7a958
 routine public.me_calendar_feed_caller() -> uuid | function | definer | stable | exec:service_role | body:c84e872988ce
-routine public.me_calendar_feed_read_v1(p_token text) -> jsonb | function | definer | stable | exec:service_role | body:3ead8f35e437
+routine public.me_calendar_feed_read_v1(p_token text) -> jsonb | function | definer | stable | exec:service_role | body:105490b04546
 routine public.me_calendar_feed_revoke_v1() -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:8bc61bd040a9
 routine public.me_calendar_feed_rotate_v1(p_detail text, p_busy_label text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:f832ae465b39
 routine public.me_calendar_feed_set_v1(p_detail text, p_busy_label text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:7480d2dba6ad
 routine public.me_calendar_feed_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:afba9173f5db
-routine public.me_calendar_page(p_me uuid, p_from timestamp with time zone, p_to timestamp with time zone, p_after_at timestamp with time zone, p_after_key text, p_limit integer) -> jsonb | function | definer | stable | exec:service_role | body:10945ab87851
+routine public.me_calendar_page(p_me uuid, p_from timestamp with time zone, p_to timestamp with time zone, p_after_at timestamp with time zone, p_after_key text, p_limit integer) -> jsonb | function | definer | stable | exec:service_role | body:044924c1f38a
 routine public.me_calendar_v1(p_from timestamp with time zone, p_to timestamp with time zone, p_after_at timestamp with time zone, p_after_key text, p_limit integer) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:3de9c4f4511d
+routine public.me_meeting_answer_v1(p_meeting uuid, p_answer text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:d922a13986ba
+routine public.me_meeting_caller() -> uuid | function | definer | stable | exec:service_role | body:69773ef96a78
+routine public.me_meeting_cancel_v1(p_meeting uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:1396838f9d45
+routine public.me_meeting_invitable_v1(p_query text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:854cc3f77e61
+routine public.me_meeting_may_invite(p_organiser uuid, p_guest uuid) -> boolean | function | definer | stable | exec:service_role | body:32ef9c57d31e
+routine public.me_meeting_name(p_user uuid) -> text | function | definer | stable | exec:service_role | body:8817d000ae0d
+routine public.me_meeting_save_v1(p_meeting uuid, p_title text, p_starts_at timestamp with time zone, p_ends_at timestamp with time zone, p_place text, p_link text, p_note text, p_guests uuid[]) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:6cc96bed163f
+routine public.me_meeting_v1(p_meeting uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:3ff64a50fc6a
 routine public.member_account(p_member_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:8608debffbd0
 routine public.member_base_role(p_member uuid) -> text | function | definer | stable | exec:authenticated,service_role | body:948be5c9a18d
 routine public.member_billable_in(p_member_id uuid, p_period text, p_kind text) -> boolean | function | definer | stable | exec:service_role | body:091942ecd1a7
@@ -6478,6 +6499,8 @@ trigger mcp_limits.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stam
 trigger mcp_runtime.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.mcp_runtime FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger mcp_usage.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.mcp_usage FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger me_calendar_feeds.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.me_calendar_feeds FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger me_meeting_guests.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.me_meeting_guests FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger me_meetings.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.me_meetings FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger member_badges.customer_subject_refused CREATE TRIGGER customer_subject_refused BEFORE INSERT OR UPDATE OF member_id ON public.member_badges FOR EACH ROW EXECUTE FUNCTION reject_customer_subject('member_id')
 trigger member_badges.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.member_badges FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger member_credit_uses.member_credit_uses_use_catalogue CREATE TRIGGER member_credit_uses_use_catalogue AFTER INSERT OR DELETE OR UPDATE ON public.member_credit_uses FOR EACH ROW EXECUTE FUNCTION use_catalogue_mirror_credit_uses()

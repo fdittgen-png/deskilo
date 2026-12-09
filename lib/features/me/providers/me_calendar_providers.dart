@@ -10,11 +10,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/backend/backend_settings.dart';
 import '../application/me_calendar_feed_commands.dart';
+import '../application/me_meeting_commands.dart';
 import '../domain/me_calendar.dart';
 import '../domain/me_calendar_feed.dart';
+import '../domain/me_meeting.dart';
 import 'me_providers.dart';
 
-export 'me_providers.dart' show meCalendarEnabledProvider, meCalendarFeedRepositoryProvider, meCalendarRepositoryProvider;
+export 'me_providers.dart'
+    show meCalendarEnabledProvider, meCalendarFeedRepositoryProvider, meCalendarRepositoryProvider, meMeetingRepositoryProvider;
 
 /// A period of the calendar: its first instant, and the instant after its last.
 typedef MeCalendarPeriod = ({DateTime from, DateTime to});
@@ -37,4 +40,15 @@ final meCalendarFeedBackendProvider = Provider<String>((ref) => ref.watch(booted
 /// #4735 M2 -- what the person does with their calendar address.
 final meCalendarFeedCommandsProvider = Provider<MeCalendarFeedCommands>(
   (ref) => MeCalendarFeedCommands(ref.watch(meCalendarFeedRepositoryProvider)),
+);
+
+/// #4735 M3 -- a meeting as the person may see it.
+final meMeetingProvider = FutureProvider.autoDispose.family<MeMeeting, String>(
+  (ref, id) => ref.watch(meMeetingRepositoryProvider).read(id),
+  retry: (_, _) => null,
+);
+
+/// #4735 M3 -- what the person does with a meeting.
+final meMeetingCommandsProvider = Provider<MeMeetingCommands>(
+  (ref) => MeMeetingCommands(ref.watch(meMeetingRepositoryProvider)),
 );

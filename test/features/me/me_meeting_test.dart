@@ -1,0 +1,243 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #4735 M3 -- meetings in the person's calendar. A meeting has a title, ends after it starts within a week, starts from
+// now on unless it keeps its times, links only to https, has at most fifty guests; a draft that breaks a rule is not
+// sent. From the calendar the person sets a meeting with a guest; a guest accepts the meeting they open; its organiser
+// calls it off after saying so. The Demo keeps them: a new time asks every guest again, a declined meeting leaves the
+// guest's calendar.
+import 'package:deskilo/core/demo/data/demo_me_meetings.dart';
+import 'package:deskilo/core/demo/demo_fixture.dart';
+import 'package:deskilo/core/time/clock.dart';
+import 'package:deskilo/features/me/application/me_meeting_commands.dart';
+import 'package:deskilo/features/me/domain/me_calendar.dart';
+import 'package:deskilo/features/me/domain/me_meeting.dart';
+import 'package:deskilo/features/me/presentation/me_calendar_screen.dart';
+import 'package:deskilo/features/me/providers/me_calendar_providers.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../helpers/pump_app.dart';
+
+final _now = DateTime(2026, 5, 13, 8);
+
+MeMeetingDraft _draft({
+  String title = 'Review',
+  DateTime? starts,
+  Duration length = const Duration(hours: 1),
+  String link = '',
+  List<String> guests = const [],
+}) {
+  final at = starts ?? _now.add(const Duration(hours: 2));
+  return MeMeetingDraft(title: title, startsAt: at, endsAt: at.add(length), link: link, guests: guests);
+}
+
+class _Meetings implements MeMeetingRepository {
+  _Meetings(this.meeting);
+
+  MeMeeting meeting;
+  final saved = <MeMeetingDraft>[];
+  final answers = <MeMeetingAnswer>[];
+  int cancelled = 0;
+
+  @override
+  Future<List<MeMeetingPerson>> invitable(String query) async =>
+      const [MeMeetingPerson(id: 'u-ana', name: 'Ana Weber')];
+
+  @override
+  Future<MeMeeting> read(String id) async => meeting;
+
+  @override
+  Future<String> save(MeMeetingDraft draft) async {
+    saved.add(draft);
+    return 'm-new';
+  }
+
+  @override
+  Future<void> cancel(String id) async => cancelled++;
+
+  @override
+  Future<void> answer(String id, MeMeetingAnswer answer) async => answers.add(answer);
+}
+
+class _Calendar implements MeCalendarRepository {
+  @override
+  Future<MeCalendarPage> page(DateTime from, DateTime to, {MeCalendarCursor? after, int limit = 200}) async =>
+      MeCalendarPage([
+        MeCalendarItem(
+          kind: MeCalendarKind.meeting,
+          id: 'm-1',
+          businessId: '',
+          business: '',
+          member: true,
+          at: DateTime(2026, 5, 13, 10),
+          until: DateTime(2026, 5, 13, 11),
+          title: 'Coffee and planning',
+          state: 'pending',
+          key: 'meeting:m-1',
+        ),
+      ]);
+}
+
+MeMeeting _meeting({bool mine = false}) => MeMeeting(
+  id: 'm-1',
+  title: 'Coffee and planning',
+  startsAt: DateTime(2026, 5, 13, 10),
+  endsAt: DateTime(2026, 5, 13, 11),
+  mine: mine,
+  organiser: mine ? 'Me' : 'Ana Weber',
+  answer: mine ? null : MeMeetingAnswer.pending,
+  guests: const [MeMeetingPerson(id: '', name: 'Ben Koch')],
+  otherGuests: 1,
+);
+
+/// The sheet opens, the change reaches the store, the screen reads it again.
+Future<void> _settle(WidgetTester tester) async {
+  for (var i = 0; i < 4; i++) {
+    await tester.pump(const Duration(milliseconds: 300));
+  }
+}
+
+Future<void> _screen(WidgetTester tester, _Meetings meetings) async {
+  final router = GoRouter(
+    initialLocation: '/me/calendar',
+    routes: [GoRoute(path: '/me/calendar', builder: (_, _) => MeCalendarScreen(openBusiness: (_, _, _) async {}))],
+  );
+  await pumpApp(
+    tester,
+    null,
+    router: router,
+    size: const Size(420, 1400),
+    overrides: [
+      clockProvider.overrideWithValue(FixedClock(_now)),
+      meCalendarRepositoryProvider.overrideWithValue(_Calendar()),
+      meMeetingRepositoryProvider.overrideWithValue(meetings),
+    ],
+  );
+  await _settle(tester);
+}
+
+void main() {
+  group('the rules a meeting keeps', () {
+    test('a sound draft breaks none', () {
+      expect(meMeetingProblems(_draft(link: 'https://meet.example/x'), now: _now), isEmpty);
+    });
+
+    test('each broken rule is named', () {
+      expect(meMeetingProblems(_draft(title: '  '), now: _now), {MeMeetingProblem.title});
+      expect(meMeetingProblems(_draft(length: Duration.zero), now: _now), {MeMeetingProblem.ends});
+      expect(meMeetingProblems(_draft(length: const Duration(days: 8)), now: _now), {MeMeetingProblem.ends});
+      expect(meMeetingProblems(_draft(link: 'http://meet.example'), now: _now), {MeMeetingProblem.link});
+      expect(
+        meMeetingProblems(_draft(guests: [for (var i = 0; i <= meMeetingMaxGuests; i++) 'u$i']), now: _now),
+        {MeMeetingProblem.guests},
+      );
+    });
+
+    test('a meeting is set from now on, unless it keeps its times', () {
+      final past = _draft(starts: _now.subtract(const Duration(hours: 3)));
+      expect(meMeetingProblems(past, now: _now), {MeMeetingProblem.starts});
+      expect(meMeetingProblems(past, now: _now, keptTimes: true), isEmpty);
+      expect(meMeetingProblems(_draft(starts: _now.subtract(const Duration(minutes: 30))), now: _now), isEmpty,
+          reason: 'the server allows an hour of grace');
+      expect(
+        meMeetingProblems(_draft(starts: _now.subtract(const Duration(minutes: 50)), length: const Duration(minutes: 40)),
+            now: _now),
+        {MeMeetingProblem.starts},
+        reason: 'nor is a meeting set that is already over',
+      );
+    });
+
+    test('a draft that breaks a rule is not sent', () async {
+      final meetings = _Meetings(_meeting());
+      final commands = MeMeetingCommands(meetings);
+      expect(await commands.save(_draft(title: ''), now: _now), MeMeetingSaved.broken);
+      expect(meetings.saved, isEmpty);
+      expect(await commands.save(_draft(), now: _now), MeMeetingSaved.saved);
+    });
+  });
+
+  testWidgets('from the calendar the person sets a meeting with a guest', (tester) async {
+    final meetings = _Meetings(_meeting());
+    await _screen(tester, meetings);
+    await tester.tap(find.byKey(const ValueKey('me-calendar-new-meeting')));
+    await _settle(tester);
+    await tester.enterText(find.byKey(const ValueKey('me-meeting-title')), 'Project review');
+    await tester.ensureVisible(find.byKey(const ValueKey('me-meeting-add-guests')));
+    await tester.tap(find.byKey(const ValueKey('me-meeting-add-guests')));
+    await _settle(tester);
+    await tester.tap(find.byKey(const ValueKey('me-meeting-invite-u-ana')));
+    await _settle(tester);
+    expect(find.byKey(const ValueKey('me-meeting-guest-u-ana')), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('me-meeting-save')));
+    await _settle(tester);
+    final saved = meetings.saved.single;
+    expect(saved.title, 'Project review');
+    expect(saved.guests, ['u-ana']);
+    expect(saved.endsAt.difference(saved.startsAt), const Duration(hours: 1));
+    expect(saved.startsAt.isAfter(_now), isTrue);
+  });
+
+  testWidgets('a guest opens the meeting and accepts it; the others are named only where they may be', (tester) async {
+    final meetings = _Meetings(_meeting());
+    await _screen(tester, meetings);
+    await tester.tap(find.byKey(const ValueKey('me-calendar-item-meeting:m-1')));
+    await _settle(tester);
+    expect(find.text('Organised by Ana Weber'), findsOneWidget);
+    expect(find.text('Ben Koch'), findsOneWidget);
+    expect(find.text('1 other guest'), findsOneWidget);
+    expect(find.byKey(const ValueKey('me-meeting-call-off')), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('me-meeting-accept')));
+    await _settle(tester);
+    expect(meetings.answers, [MeMeetingAnswer.accepted]);
+  });
+
+  testWidgets('its organiser calls it off once they said so', (tester) async {
+    final meetings = _Meetings(_meeting(mine: true));
+    await _screen(tester, meetings);
+    await tester.tap(find.byKey(const ValueKey('me-calendar-item-meeting:m-1')));
+    await _settle(tester);
+    expect(find.byKey(const ValueKey('me-meeting-accept')), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('me-meeting-call-off')));
+    await _settle(tester);
+    await tester.tap(find.byKey(const ValueKey('me-meeting-call-off-keep')));
+    await _settle(tester);
+    expect(meetings.cancelled, 0);
+    await tester.tap(find.byKey(const ValueKey('me-meeting-call-off')));
+    await _settle(tester);
+    await tester.tap(find.byKey(const ValueKey('me-meeting-call-off-sure')));
+    await _settle(tester);
+    expect(meetings.cancelled, 1);
+  });
+
+  group('the Demo keeps the meetings', () {
+    test('a new time asks every guest again; a declined meeting leaves the calendar', () async {
+      final demo = DemoMeMeetings(DemoFixture.build());
+      final mine = await demo.read('demo-meeting-1');
+      expect(mine.mine, isTrue);
+      expect(mine.guests.single.answer, MeMeetingAnswer.accepted);
+      await demo.save(MeMeetingDraft(
+        id: mine.id,
+        title: mine.title,
+        startsAt: mine.startsAt.add(const Duration(hours: 1)),
+        endsAt: mine.endsAt.add(const Duration(hours: 1)),
+        guests: [for (final g in mine.guests) g.id],
+      ));
+      expect((await demo.read(mine.id)).guests.single.answer, MeMeetingAnswer.pending);
+
+      final from = mine.startsAt.subtract(const Duration(days: 1));
+      final to = mine.startsAt.add(const Duration(days: 5));
+      expect(demo.calendarMeetings(from, to).map((m) => m.id), containsAll(['demo-meeting-1', 'demo-meeting-2']));
+      await demo.cancel(mine.id);
+      await expectLater(demo.answer(mine.id, MeMeetingAnswer.accepted), throwsStateError);
+      await demo.answer('demo-meeting-2', MeMeetingAnswer.declined);
+      expect(demo.calendarMeetings(from, to).map((m) => m.id), isNot(contains('demo-meeting-2')));
+    });
+
+    test('only people the persona shares a house with can be invited', () async {
+      final demo = DemoMeMeetings(DemoFixture.build());
+      expect(await demo.invitable(''), isNotEmpty);
+      expect(() => demo.save(_draft(guests: ['someone-else'])), throwsStateError);
+    });
+  });
+}

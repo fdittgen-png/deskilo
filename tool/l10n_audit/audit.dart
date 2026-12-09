@@ -117,6 +117,12 @@ const Map<String, ({int allowed, String reason})> classifiedLiterals = {
   // data stored as a business keeps it, read back by the same port.
   // #4479 -- the Demo's packaging units are the BUSINESS's own words for its own units (a box, a carton, a roll: master data a
   // business names itself), shown in the language they were given, as the Demo's colour and zone names are.
+  // #4735 M3 -- the Demo persona's two seeded meetings: their titles are what their organiser typed, kept as typed, as a
+  // business's own names are.
+  'lib/core/demo/data/demo_me_meetings.dart': (
+    allowed: 2,
+    reason: 'the titles the Demo meetings\' organisers typed: a person\'s own words, not interface text',
+  ),
   'lib/core/demo/data/demo_workspace_units.dart': (
     allowed: 4,
     reason: 'the Demo business\'s own names for its packaging units, master data and not interface text',
