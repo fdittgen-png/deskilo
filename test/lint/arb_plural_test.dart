@@ -36,7 +36,7 @@ const _codeChoices = <String, String>{
       'a refresh happened or not (reads > 1), not a count of things',
   'lib/features/money/presentation/invoice_reminder_letter.dart':
       'reminder level 1 is the friendly letter: a position, not a count',
-  'lib/features/money/presentation/report_defaults.dart':
+  'lib/features/money/presentation/report_defaults_reminder.dart':
       'reminder level 1 is the friendly letter: a position, not a count',
   'lib/features/money/presentation/widgets/expense_schedule_sheet.dart':
       'every 1 is the word daily / weekly / monthly / yearly; the plural of '

@@ -93,7 +93,7 @@ const _allowed = <String, Map<String, Allowed>>{
       2,
       'a machine file: the Xero import label, point-decimal',
     ),
-    'lib/features/money/presentation/report_defaults.dart': (
+    'lib/features/money/presentation/report_defaults_letters.dart': (
       1,
       'a template: the Jinja-style `{% if %}` blocks of a stored report design, not a rate',
     ),
