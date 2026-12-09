@@ -21,6 +21,7 @@ CalendarGroup meCalendarGroupOf(MeCalendarKind kind) => switch (kind) {
   MeCalendarKind.reminder => CalendarGroup.money,
   MeCalendarKind.request ||
   MeCalendarKind.decision ||
+  MeCalendarKind.meeting ||
   MeCalendarKind.unknown => CalendarGroup.activity,
 };
 
@@ -35,6 +36,7 @@ String meCalendarKindLabel(AppLocalizations l10n, MeCalendarKind kind) =>
       MeCalendarKind.invoice => l10n.meCalendarKindInvoice,
       MeCalendarKind.invoiceDue => l10n.meCalendarKindInvoiceDue,
       MeCalendarKind.reminder => l10n.meCalendarKindReminder,
+      MeCalendarKind.meeting => l10n.meCalendarKindMeeting,
       MeCalendarKind.unknown => '',
     };
 
@@ -59,9 +61,10 @@ Color meCalendarBusinessColor(
   return palette[(i < 0 ? 0 : i) % palette.length];
 }
 
-/// The businesses of [items] by id, in the order they first come.
+/// The businesses of [items] by id, in the order they first come (a date of no business names none).
 Map<String, String> meCalendarBusinesses(List<MeCalendarItem> items) => {
-  for (final i in items) i.businessId: i.business,
+  for (final i in items)
+    if (i.businessId.isNotEmpty) i.businessId: i.business,
 };
 
 /// The dates of [items] the business [business] and the group [group] leave (null: all).

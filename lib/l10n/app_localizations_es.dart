@@ -24849,6 +24849,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get meCalendarKindInvoiceDue => 'Factura con vencimiento';
 
   @override
+  String get meCalendarKindMeeting => 'Reunión';
+
+  @override
   String get meCalendarKindReminder => 'Recordatorio recibido';
 
   @override
@@ -25104,6 +25107,137 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get meManageSpaces => 'Gestionar mis lugares';
+
+  @override
+  String get meMeetingAccept => 'Aceptar';
+
+  @override
+  String get meMeetingActionFailed =>
+      'No se ha podido hacer. Inténtelo de nuevo.';
+
+  @override
+  String get meMeetingAddGuests => 'Invitar a personas';
+
+  @override
+  String get meMeetingAnswerAccepted => 'Aceptada';
+
+  @override
+  String get meMeetingAnswerDeclined => 'Rechazada';
+
+  @override
+  String get meMeetingAnswerPending => 'Sin respuesta';
+
+  @override
+  String get meMeetingCallOff => 'Cancelarla';
+
+  @override
+  String get meMeetingCallOffQuestion =>
+      '¿Cancelar la reunión? El calendario de cada invitado lo indicará.';
+
+  @override
+  String get meMeetingCancelled => 'Cancelada';
+
+  @override
+  String get meMeetingChange => 'Cambiar la reunión';
+
+  @override
+  String get meMeetingDay => 'Día';
+
+  @override
+  String get meMeetingDecline => 'Rechazar';
+
+  @override
+  String get meMeetingEndsAfter =>
+      'Una reunión termina después de empezar, dentro de una semana.';
+
+  @override
+  String meMeetingEndsAt(String time) {
+    return 'Termina $time';
+  }
+
+  @override
+  String meMeetingFromTo(String from, String to) {
+    return '$from – $to';
+  }
+
+  @override
+  String get meMeetingGone => 'Esta reunión ya no está en su calendario.';
+
+  @override
+  String get meMeetingGuestSearch => 'Buscar por nombre';
+
+  @override
+  String get meMeetingGuestUnavailable =>
+      'Uno de los invitados ya no puede ser invitado. Quítelo y guarde de nuevo.';
+
+  @override
+  String get meMeetingGuests => 'Invitados';
+
+  @override
+  String get meMeetingLink => 'Enlace para unirse';
+
+  @override
+  String get meMeetingLinkHelp =>
+      'Una dirección que empieza por https://, o nada';
+
+  @override
+  String get meMeetingLinkHttps => 'El enlace empieza por https://.';
+
+  @override
+  String get meMeetingNew => 'Nueva reunión';
+
+  @override
+  String get meMeetingNoOneToInvite =>
+      'Nadie a quien invitar: solo se puede invitar a personas con quienes comparte un negocio y que lo permiten.';
+
+  @override
+  String get meMeetingNote => 'Nota';
+
+  @override
+  String meMeetingOrganisedBy(String name) {
+    return 'Organizada por $name';
+  }
+
+  @override
+  String meMeetingOtherGuests(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count invitados más',
+      one: '$count invitado más',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get meMeetingPlace => 'Dónde';
+
+  @override
+  String get meMeetingSaveFailed =>
+      'No se pudo guardar la reunión. Inténtelo de nuevo.';
+
+  @override
+  String meMeetingStartsAt(String time) {
+    return 'Empieza $time';
+  }
+
+  @override
+  String get meMeetingStartsFromNow => 'Una reunión empieza a partir de ahora.';
+
+  @override
+  String get meMeetingTitle => 'Qué';
+
+  @override
+  String get meMeetingTitleNeeded => 'Diga de qué trata la reunión.';
+
+  @override
+  String get meMeetingTooLong => 'Es demasiado largo.';
+
+  @override
+  String get meMeetingTooManyGuests => 'Como máximo 50 invitados.';
+
+  @override
+  String get meMeetingYouOrganise => 'Usted la organiza';
 
   @override
   String get meMySpaces => 'Mis lugares';
