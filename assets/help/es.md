@@ -361,7 +361,7 @@ Usted pertenece a varios espacios y quiere su propio orden. Los corazones, los g
 
 **Público:** Todos
 
-Un solo calendario reúne las fechas de todas las empresas con las que está vinculado: sus reservas y las clases a las que asiste o que imparte, las solicitudes pendientes y las decisiones tomadas, y las facturas y recordatorios que una empresa le ha enviado, aunque no sea miembro. Está activado por defecto; el operador de la plataforma puede desactivarlo para toda la instalación en [Perfiles](app:/profiles) → **Todos los espacios (operador de la plataforma)** → **Funciones de esta instalación** → **Su calendario**.
+Un solo calendario reúne las fechas de todas las empresas con las que está vinculado: sus reservas y las clases a las que asiste o que imparte, las solicitudes pendientes y las decisiones tomadas, y las facturas y recordatorios que una empresa le ha enviado, aunque no sea miembro. Siempre está ahí. Si no lo usa, ocúltelo para usted en **Yo** → **Preferencias**: en el mismo lugar se ocultan **Reuniones compartidas**, **Exportación y suscripción del calendario**, **Descubrir** y **Mensajes**. Una función oculta desaparece de su menú y sus páginas en todos sus dispositivos y vuelve tal como estaba cuando la muestra de nuevo. **Inicio**, sus espacios y **Mis datos**, donde están las facturas recibidas, siempre permanecen.
 
 **Pasos**
 

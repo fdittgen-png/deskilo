@@ -17924,13 +17924,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get inboxSourceWorkspaces => 'Die Nachrichten Ihrer Orte';
 
   @override
-  String get installationFeaturesIntro =>
-      'Was diese Installation jeder Person bietet, gleich zu welchem Unternehmen sie gehört. Ein Unternehmen kann sie nicht umschalten.';
-
-  @override
-  String get installationFeaturesTitle => 'Funktionen dieser Installation';
-
-  @override
   String get instanceAccessTitle => 'Assistenten-Zugang';
 
   @override
@@ -25064,6 +25057,32 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get meFindSpace => 'Space finden';
+
+  @override
+  String get meFunctionCalendar => 'Kalender';
+
+  @override
+  String get meFunctionCalendarFeed => 'Kalenderexport und Abonnement';
+
+  @override
+  String get meFunctionDiscover => 'Entdecken';
+
+  @override
+  String get meFunctionMeetings => 'Gemeinsame Besprechungen';
+
+  @override
+  String get meFunctionMessages => 'Nachrichten';
+
+  @override
+  String get meFunctionWithCalendar => 'Mit dem Kalender ausgeblendet';
+
+  @override
+  String get meFunctionsFailed =>
+      'Ihre Wahl konnte nicht gespeichert werden. Versuchen Sie es erneut.';
+
+  @override
+  String get meFunctionsIntro =>
+      'Was Ihr Ich-Bereich zeigt. Blenden Sie aus, was Sie nicht nutzen: Es verschwindet auf all Ihren Geräten aus Menü und Seiten und kommt unverändert zurück, wenn Sie es wieder einblenden.';
 
   @override
   String meGreetingAfternoon(String name) {

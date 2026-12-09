@@ -350,7 +350,6 @@ void main() {
       'salesOrders': true, // #4623
       'useCatalogue': true, // #4718
       'performanceTraces': true, // #4731
-      'meCalendar': true, // #4735
       'goodsDelivery': true,
       'standaloneInvoicing': true,
       'billingCustomers': true,

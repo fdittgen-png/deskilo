@@ -37,6 +37,7 @@ import '../../../core/ui/edge_fade_scroll.dart';
 import '../../../core/ui/kit/page_back_button.dart';
 import '../domain/me_calendar.dart';
 import '../domain/me_calendar_feed.dart';
+import '../domain/me_functions.dart';
 import '../providers/me_calendar_providers.dart';
 import 'desk/me_calendar_desk.dart';
 import 'me_calendar_feed_sheet.dart';
@@ -96,13 +97,19 @@ class _MeCalendarScreenState extends ConsumerState<MeCalendarScreen> {
     final today = personalDateOf(ref.watch(clockProvider).now());
     final s = _current(today);
     final day = _day ?? today;
-    final read = ref.watch(meCalendarProvider(_period(s)));
+    // #4758 -- meetings and the calendar's export show unless the person hid them
+    final meetings = ref.watch(meFunctionShownProvider(MeFunction.meetings));
+    final feed = ref.watch(meFunctionShownProvider(MeFunction.calendarFeed));
+    final read = ref.watch(meCalendarProvider(_period(s))).whenData(
+      (items) => meetings ? items : [for (final i in items) if (i.kind != MeCalendarKind.meeting) i],
+    );
     void retry() => ref.invalidate(meCalendarProvider(_period(s)));
     return Scaffold(
       appBar: AppBar(
         leading: PageBackButton.fallback(context),
         title: Text(context.l10n.meCalendarTitle),
         actions: [
+          if (meetings)
           IconButton(
             key: const ValueKey('me-calendar-new-meeting'),
             tooltip: context.l10n.meMeetingNew,
@@ -117,12 +124,14 @@ class _MeCalendarScreenState extends ConsumerState<MeCalendarScreen> {
               if (set) ref.invalidate(meCalendarProvider);
             },
           ),
+          if (feed)
           IconButton(
             key: const ValueKey('me-calendar-download'),
             tooltip: context.l10n.meCalendarDownload,
             icon: const Icon(Icons.download_outlined),
             onPressed: read.value == null ? null : () => _save(read.value!, today),
           ),
+          if (feed)
           IconButton(
             key: const ValueKey('me-calendar-subscribe'),
             tooltip: context.l10n.meCalendarSubscribe,

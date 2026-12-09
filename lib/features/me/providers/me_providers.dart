@@ -8,15 +8,15 @@ import '../../../core/backend/connected_pool_host_resolver.dart';
 import '../../../core/backend/context_client_providers.dart';
 import '../../../core/backend/context_clients.dart'
     show ActiveInstallationHostResolver;
+import '../../../core/session/session_source.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../auth/providers/auth_providers.dart';
 import '../../directory/providers/admission_requests_provider.dart';
 import '../../directory/providers/pending_admissions_provider.dart';
 import '../../reservations/providers/reservation_providers.dart';
-import '../../workspace/domain/workspace_feature.dart';
-import '../../workspace/providers/instance_providers.dart';
 import '../application/account_favorite.dart';
 import '../application/me_actions.dart';
+import '../application/me_function_commands.dart';
 import '../application/my_reservation_sources.dart';
 import '../application/workspace_exports.dart';
 import '../data/host_workspace_access_repository.dart';
@@ -24,11 +24,13 @@ import '../data/host_workspace_export_repository.dart';
 import '../data/supabase_linked_me_repository.dart';
 import '../data/supabase_me_calendar_feed_repository.dart';
 import '../data/supabase_me_calendar_repository.dart';
+import '../data/supabase_me_functions_repository.dart';
 import '../data/supabase_me_meeting_repository.dart';
 import '../data/supabase_me_repository.dart';
 import '../domain/linked_me_repository.dart';
 import '../domain/me_calendar.dart';
 import '../domain/me_calendar_feed.dart';
+import '../domain/me_functions.dart';
 import '../domain/me_meeting.dart';
 import '../domain/me_repository.dart';
 import '../domain/my_spaces.dart';
@@ -235,11 +237,35 @@ AccountFavoriteCommand accountFavoriteCommand(Ref ref) =>
       reloadAccount: () => ref.refresh(personalWorkspaceRefsProvider.future),
     );
 
-/// #4735 -- `meCalendar` is one of the installation's own flags (installation_features_v1), as `personalShell` is: the
-/// person's layer is the installation's decision, never the business in view. The Demo's installation states it on.
-/// Whether the installation offers the person's own calendar.
+/// #4758 -- where the person's choice of what their Me space shows is kept (the Demo keeps it in memory).
+final meFunctionsRepositoryProvider = Provider<MeFunctionsRepository>(
+  (ref) => SupabaseMeFunctionsRepository(ref.watch(personalClientProvider)),
+);
+
+/// #4758 -- the Me functions the person hides, read again at each sign-in; none while signed out, being read, or
+/// unreadable: every Me function is available until the person hides it.
+final meHiddenFunctionsProvider = FutureProvider<Set<MeFunction>>(
+  (ref) async {
+    if (await ref.watch(sessionStateProvider.future) == null) return const {};
+    return ref.watch(meFunctionsRepositoryProvider).hidden();
+  },
+  retry: (_, _) => null,
+);
+
+/// #4758 -- whether [MeFunction] shows for the person: always, unless they hid it (or the function it lives in).
+final meFunctionShownProvider = Provider.family<bool, MeFunction>(
+  (ref, function) => meFunctionShown(ref.watch(meHiddenFunctionsProvider).value ?? const {}, function),
+);
+
+/// #4758 -- what the person does with what their Me space shows.
+final meFunctionCommandsProvider = Provider<MeFunctionCommands>(
+  (ref) => MeFunctionCommands(ref.watch(meFunctionsRepositoryProvider)),
+);
+
+/// #4758 -- whether the person's own calendar shows: it is no feature switch any more (owner, 9 Dec); every person has
+/// it until they hide it in their profile settings.
 final meCalendarEnabledProvider = Provider<bool>(
-  (ref) => ref.watch(installationFeatureOnProvider(WorkspaceFeature.meCalendar)),
+  (ref) => ref.watch(meFunctionShownProvider(MeFunction.calendar)),
 );
 
 final meCalendarRepositoryProvider = Provider<MeCalendarRepository>(

@@ -1,0 +1,34 @@
+{
+  "meFunctionsIntro": "What your Me space shows. Hide what you do not use: it leaves your menu and pages on every device, and comes back as it was when you show it again.",
+  "meFunctionCalendar": "Calendar",
+  "meFunctionMeetings": "Shared meetings",
+  "meFunctionCalendarFeed": "Calendar export and subscription",
+  "meFunctionDiscover": "Discover",
+  "meFunctionMessages": "Messages",
+  "meFunctionWithCalendar": "Hidden with the calendar",
+  "meFunctionsFailed": "Your choice could not be saved. Try again.",
+  "@meFunctionsIntro": {
+    "description": "#4758 the Me functions card: what it is for"
+  },
+  "@meFunctionCalendar": {
+    "description": "#4758 the calendar"
+  },
+  "@meFunctionMeetings": {
+    "description": "#4758 shared meetings"
+  },
+  "@meFunctionCalendarFeed": {
+    "description": "#4758 the calendar's download and subscription address"
+  },
+  "@meFunctionDiscover": {
+    "description": "#4758 Discover"
+  },
+  "@meFunctionMessages": {
+    "description": "#4758 Messages"
+  },
+  "@meFunctionWithCalendar": {
+    "description": "#4758 a switch waiting because the calendar is hidden"
+  },
+  "@meFunctionsFailed": {
+    "description": "#4758 the switch could not be saved"
+  }
+}

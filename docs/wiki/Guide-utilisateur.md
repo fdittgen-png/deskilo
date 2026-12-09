@@ -378,7 +378,7 @@ Vous appartenez à plusieurs espaces et voulez votre propre ordre. Les cœurs, l
 
 **Public:** Tout le monde
 
-Un seul agenda réunit les dates de toutes les entreprises auxquelles vous êtes lié : vos réservations et les cours que vous suivez ou donnez, les demandes en attente et les décisions prises, et les factures et relances qu'une entreprise vous a envoyées, même si vous n'en êtes pas membre. Il est activé par défaut ; l'opérateur de la plateforme peut le désactiver pour toute l'installation dans [Profils](https://fdittgen-png.github.io/deskilo/#/profiles) → **Tous les espaces (opérateur de la plateforme)** → **Fonctions de cette installation** → **Votre agenda**.
+Un seul agenda réunit les dates de toutes les entreprises auxquelles vous êtes lié : vos réservations et les cours que vous suivez ou donnez, les demandes en attente et les décisions prises, et les factures et relances qu'une entreprise vous a envoyées, même si vous n'en êtes pas membre. Il est toujours là. Si vous ne l'utilisez pas, masquez-le pour vous-même dans **Moi** → **Préférences** : au même endroit se masquent **Réunions partagées**, **Export et abonnement de l'agenda**, **Découvrir** et **Messages**. Une fonction masquée quitte votre menu et vos pages sur tous vos appareils, et revient telle quelle quand vous l'affichez à nouveau. L'**Accueil**, vos espaces et **Mes données**, où se trouvent les factures reçues, restent toujours là.
 
 **Étapes**
 

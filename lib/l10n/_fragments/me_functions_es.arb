@@ -1,0 +1,10 @@
+{
+  "meFunctionsIntro": "Lo que muestra su espacio Yo. Oculte lo que no usa: desaparece de su menú y sus páginas en todos sus dispositivos y vuelve tal como estaba cuando lo muestra de nuevo.",
+  "meFunctionCalendar": "Calendario",
+  "meFunctionMeetings": "Reuniones compartidas",
+  "meFunctionCalendarFeed": "Exportación y suscripción del calendario",
+  "meFunctionDiscover": "Descubrir",
+  "meFunctionMessages": "Mensajes",
+  "meFunctionWithCalendar": "Oculto con el calendario",
+  "meFunctionsFailed": "No se pudo guardar su elección. Inténtelo de nuevo."
+}

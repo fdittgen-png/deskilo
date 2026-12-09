@@ -29,6 +29,8 @@ import '../../directory/presentation/directory_screen.dart';
 import '../../directory/providers/messenger_providers.dart';
 import '../../profile/presentation/widgets/personal_avatar.dart';
 import '../../workspace/application/pending_invitation.dart';
+import '../domain/me_functions.dart';
+import '../providers/me_providers.dart';
 import 'me_account_tab.dart';
 import 'me_calendar_entry.dart';
 import 'me_home_tab.dart';
@@ -148,6 +150,17 @@ Future<void> offerKeptInvitation(
   }
 }
 
+/// #4758 -- the tabs of [tabs] the person did not hide (Discover and Messages may be hidden; the others always show).
+List<MeTab> visibleMeTabs(List<MeTab> tabs, Set<MeFunction> hidden) => [
+  for (final tab in tabs)
+    if (switch (tab) {
+      MeTab.discover => !hidden.contains(MeFunction.discover),
+      MeTab.messages => !hidden.contains(MeFunction.messages),
+      _ => true,
+    })
+      tab,
+];
+
 class MeShell extends ConsumerStatefulWidget {
   const MeShell({super.key, this.tab = MeTab.home, this.link});
 
@@ -211,15 +224,18 @@ class _MeShellState extends ConsumerState<MeShell> {
     Widget icon(MeTab tab, IconData data) => tab == MeTab.messages && unread > 0
         ? Badge.count(count: unread, maxCount: 99, child: Icon(data)) : Icon(data);
     final menu = ref.watch(webShellProvider);
+    // #4758 -- the tabs the person did not hide; a hidden one opened by a link shows Home
+    final tabs = visibleMeTabs(MeTab.legacy, ref.watch(meHiddenFunctionsProvider).value ?? const {});
+    final shown = tabs.contains(_tab) ? _tab : MeTab.home;
     final wideNavigation = menu &&
         WindowClass.of(context).atLeast(WindowClass.expanded) &&
         MediaQuery.textScalerOf(context).scale(100) <= kWideNavigationMaxTextScale;
-    final selected = MeTab.legacy.indexOf(_tab);
+    final selected = MeTab.legacy.indexOf(shown);
     Widget destination(MeTab tab, {required bool permanent}) => ListTile(
           key: ValueKey(tab.destinationKey),
           leading: icon(tab, tab.icon),
           title: Text(tab.label(l10n)),
-          selected: _tab == tab,
+          selected: shown == tab,
           selectedTileColor: Theme.of(context).colorScheme.secondaryContainer,
           selectedColor: Theme.of(context).colorScheme.onSecondaryContainer,
           onTap: () {
@@ -237,7 +253,7 @@ class _MeShellState extends ConsumerState<MeShell> {
                       ),
                     ),
                     const Divider(),
-                    for (final tab in MeTab.legacy.takeWhile((t) => t != MeTab.me))
+                    for (final tab in tabs.takeWhile((t) => t != MeTab.me))
                       destination(tab, permanent: permanent),
                     // The task wizard sits between Messages and the profile.
                     MeCalendarEntry(entryKey: 'me-drawer-calendar', closesDrawer: !permanent),
@@ -287,7 +303,7 @@ class _MeShellState extends ConsumerState<MeShell> {
         children: [
           for (final tab in MeTab.legacy)
             TickerMode(
-              enabled: _tab == tab,
+              enabled: shown == tab,
               child: _visited.contains(tab)
                   ? _page(tab)
                   : const SizedBox.shrink(),
@@ -298,10 +314,10 @@ class _MeShellState extends ConsumerState<MeShell> {
       bottomNavigationBar: menu
           ? null
           : NavigationBar(
-              selectedIndex: selected,
-              onDestinationSelected: (i) => _show(MeTab.legacy[i]),
+              selectedIndex: tabs.indexOf(shown),
+              onDestinationSelected: (i) => _show(tabs[i]),
               destinations: [
-                for (final tab in MeTab.legacy)
+                for (final tab in tabs)
                   NavigationDestination(
                     key: ValueKey(tab.destinationKey),
                     icon: icon(tab, tab.icon),
