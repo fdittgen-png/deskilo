@@ -5,7 +5,10 @@
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart';
 
 /// The people the demo space buys from.
-const demoPurchaseSuppliers = [
+///
+/// #4746 -- a getter over the const list, not a bare const: a library holding only a const value has no executable
+/// line, so coverage writes no record for it and its country codes read as never loaded by any test.
+List<Supplier> get demoPurchaseSuppliers => const [
   Supplier(
     id: 'demo-supplier-landlord',
     number: '1',
