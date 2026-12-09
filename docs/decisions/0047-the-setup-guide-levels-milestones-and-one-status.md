@@ -137,3 +137,5 @@ person or calls a production provider.
   booking, paid coworking with a passing test invoice, interrupt and resume,
   safety, sample data and launch), with accessibility and the five languages
   across all of them.
+- Stored, effective and ready, and where an answer or a level came from: ADR 0054. Its *applied configuration* is
+  0054's *stored*; *effective* is new there.
