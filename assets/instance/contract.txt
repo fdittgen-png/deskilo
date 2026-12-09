@@ -1593,6 +1593,9 @@ constraint me_calendar_feeds.me_calendar_feeds_token_hash_check CHECK ((token_ha
 constraint me_calendar_feeds.me_calendar_feeds_token_hash_key UNIQUE (token_hash)
 constraint me_calendar_feeds.me_calendar_feeds_user_id_fkey FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE
 constraint me_calendar_feeds.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint me_function_preferences.me_function_preferences_pkey PRIMARY KEY (user_id, function_key)
+constraint me_function_preferences.me_function_preferences_user_id_fkey FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE
+constraint me_function_preferences.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint me_meeting_guests.me_meeting_guests_answer_check CHECK ((answer = ANY (ARRAY['pending'::text, 'accepted'::text, 'declined'::text])))
 constraint me_meeting_guests.me_meeting_guests_meeting_id_fkey FOREIGN KEY (meeting_id) REFERENCES me_meetings(id) ON DELETE CASCADE
 constraint me_meeting_guests.me_meeting_guests_pkey PRIMARY KEY (meeting_id, user_id)
@@ -4484,7 +4487,7 @@ routine public.inquiry_request_digest(p_kind text, p_target uuid, p_body text) -
 routine public.inquiry_request_outcome(p_kind text, p_request_id uuid, p_digest text) -> uuid | function | definer | volatile | exec:service_role | body:0416fb6af763
 routine public.inquiry_role(p_inquiry uuid) -> text | function | definer | stable | exec:service_role | body:6d6850efc529
 routine public.inspect_workspace_template(p_template_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:5dd5106a7ff9
-routine public.installation_feature_keys() -> text[] | function | invoker | immutable | exec:service_role | body:dd1e402563ed
+routine public.installation_feature_keys() -> text[] | function | invoker | immutable | exec:service_role | body:cb6ef7e1202f
 routine public.installation_features_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:948df317872b
 routine public.installation_id() -> uuid | function | definer | stable | exec:service_role | body:018086b07da5
 routine public.instance_grant_database_admin(p_target uuid, p_can_provision boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:4421fcc6f12a
@@ -4863,6 +4866,8 @@ routine public.me_calendar_feed_set_v1(p_detail text, p_busy_label text) -> json
 routine public.me_calendar_feed_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:afba9173f5db
 routine public.me_calendar_page(p_me uuid, p_from timestamp with time zone, p_to timestamp with time zone, p_after_at timestamp with time zone, p_after_key text, p_limit integer) -> jsonb | function | definer | stable | exec:service_role | body:044924c1f38a
 routine public.me_calendar_v1(p_from timestamp with time zone, p_to timestamp with time zone, p_after_at timestamp with time zone, p_after_key text, p_limit integer) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:3de9c4f4511d
+routine public.me_function_caller() -> uuid | function | definer | stable | exec:service_role | body:a0c8b2c8052c
+routine public.me_hideable_functions() -> text[] | function | invoker | immutable | exec:service_role | body:a992d64b4db9
 routine public.me_meeting_answer_v1(p_meeting uuid, p_answer text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:d922a13986ba
 routine public.me_meeting_caller() -> uuid | function | definer | stable | exec:service_role | body:69773ef96a78
 routine public.me_meeting_cancel_v1(p_meeting uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:1396838f9d45
@@ -4985,6 +4990,7 @@ routine public.my_inbox() -> jsonb | function | definer | stable | exec:authenti
 routine public.my_inquiries() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:91cf56b4d10b
 routine public.my_instance_notices() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:da5e446e7c43
 routine public.my_mcp_connections() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:f9722c099712
+routine public.my_me_functions_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:d88ef9968bb6
 routine public.my_message_requests() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:f04fa74b6d8e
 routine public.my_organisation_houses_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:43d304bcaef2
 routine public.my_organisations_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:ed9f8d83c22d
@@ -5620,6 +5626,7 @@ routine public.set_member_simultaneous_limit(p_member_id uuid, p_limit integer) 
 routine public.set_member_vat_treatment(p_member_id uuid, p_treatment text, p_reason text) -> void | function | definer | volatile | exec:authenticated,service_role | body:b823b0155cab
 routine public.set_message_forward_lock(p_kind text, p_message_id uuid, p_locked boolean) -> void | function | definer | volatile | exec:authenticated,service_role | body:0af773e28797
 routine public.set_my_about(p_profession text, p_bio text) -> void | function | definer | volatile | exec:authenticated,service_role | body:db713fc7e16b
+routine public.set_my_me_function_v1(p_function text, p_shown boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:d5e122c550c0
 routine public.set_number_sequence(p_workspace_id uuid, p_journal text, p_prefix text, p_suffix text, p_date_part text, p_digits integer, p_reset text, p_next_value bigint) -> void | function | definer | volatile | exec:authenticated,service_role | body:fd0b9cb1c2f7
 routine public.set_organisation_head(p_organisation uuid, p_head uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:8732a0d954f6
 routine public.set_participant_admin(p_conversation_id uuid, p_member_id uuid, p_admin boolean) -> void | function | definer | volatile | exec:authenticated,service_role | body:619987e97aef
@@ -6499,6 +6506,7 @@ trigger mcp_limits.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stam
 trigger mcp_runtime.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.mcp_runtime FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger mcp_usage.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.mcp_usage FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger me_calendar_feeds.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.me_calendar_feeds FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger me_function_preferences.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.me_function_preferences FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger me_meeting_guests.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.me_meeting_guests FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger me_meetings.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.me_meetings FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger member_badges.customer_subject_refused CREATE TRIGGER customer_subject_refused BEFORE INSERT OR UPDATE OF member_id ON public.member_badges FOR EACH ROW EXECUTE FUNCTION reject_customer_subject('member_id')

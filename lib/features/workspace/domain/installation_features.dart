@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #4735 -- the flags of the person's own layer are the installation's decision, not a business's: the installation
+// #4735 -- the personal shell is the installation's decision (since #4758 the Me functions are not: each person hides
+// what they do not use, in their own profile settings); its flag is the installation's decision, not a business's: the installation
 // serves them (installation_features_v1, 1135) and its platform owner switches them. One reader for every such flag:
 // what the installation says, or the registry's built-in default while it has not said it (loading, offline, or a
 // server before 1135).
@@ -9,7 +10,6 @@ import 'workspace_feature.dart';
 /// The flags decided for the whole installation (installation_feature_keys() on the server says the same).
 const installationFeatures = {
   WorkspaceFeature.personalShell,
-  WorkspaceFeature.meCalendar,
 };
 
 /// Whether [feature] is on: the installation's answer [served] when it gave one, the built-in default otherwise.
