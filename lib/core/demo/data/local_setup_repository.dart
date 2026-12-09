@@ -154,6 +154,7 @@ class FakeLocalSetupRepository implements LocalSetupRepository {
     required SetupLevelVector levels,
     required int? expectedVersion,
     required String requestId,
+    SetupProvenance? provenance,
   }) async {
     final stored = _journeys[workspaceId];
     if (stored != null && stored.$2 == requestId) return stored.$1.version;
@@ -167,6 +168,8 @@ class FakeLocalSetupRepository implements LocalSetupRepository {
       answers: answers,
       levels: {...levels},
       version: (stored?.$1.version ?? 0) + 1,
+      // #3703 -- as save_setup_journey: named sources are stored; none named keeps the stored ones
+      provenance: provenance ?? stored?.$1.provenance ?? const SetupProvenance(),
     );
     _journeys[workspaceId] = (next, requestId);
     return next.version;

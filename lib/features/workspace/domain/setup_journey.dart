@@ -22,6 +22,114 @@ SetupLevelVector _knownSetupLevels(Map<String, Object?> levels) => {
       p: level,
 };
 
+/// #3703 (ADR 0054) -- where an answer came from. A record is read from the business itself, never stored as said.
+enum SetupAnswerSource {
+  owner('owner'),
+  record('record'),
+  kind('kind'),
+  inferred('inferred'),
+  undecided('undecided'),
+  earlier('earlier');
+
+  const SetupAnswerSource(this.wire);
+
+  final String wire;
+
+  /// The source named [wire]; null for one this app does not know (it is left out: the answer reads as earlier).
+  static SetupAnswerSource? of(Object? wire) {
+    for (final s in values) {
+      if (s.wire == wire) return s;
+    }
+    return null;
+  }
+}
+
+/// #3703 (ADR 0054) -- where a level came from.
+enum SetupLevelSource {
+  owner('owner'),
+  kind('kind'),
+  recommendation('recommendation'),
+  earlier('earlier');
+
+  const SetupLevelSource(this.wire);
+
+  final String wire;
+
+  /// The source named [wire]; null for one this app does not know.
+  static SetupLevelSource? of(Object? wire) {
+    for (final s in values) {
+      if (s.wire == wire) return s;
+    }
+    return null;
+  }
+}
+
+/// #3703 -- the questions-and-levels catalogue this app asks; a journey records the one it was saved against.
+const setupCatalogueVersion = 1;
+
+/// #3703 (ADR 0054) -- where each answer and level of a journey came from, and what is still undecided. Nothing stored
+/// (a journey from before 1138) means every answer and level is [SetupAnswerSource.earlier]: kept, offered for
+/// confirmation, never taken as said.
+class SetupProvenance {
+  const SetupProvenance({
+    this.answerSources = const {},
+    this.levelSources = const {},
+    this.undecided = const {},
+    this.catalogueVersion,
+  });
+
+  /// question -> source, for the answers whose source is known.
+  final Map<String, SetupAnswerSource> answerSources;
+  final Map<SetupProcess, SetupLevelSource> levelSources;
+
+  /// The questions answered "not sure yet": their boolean is no answer.
+  final Set<String> undecided;
+  final int? catalogueVersion;
+
+  /// Where the answer to [question] came from.
+  SetupAnswerSource answerSource(String question) =>
+      undecided.contains(question) ? SetupAnswerSource.undecided : answerSources[question] ?? SetupAnswerSource.earlier;
+
+  /// Where the level of [process] came from.
+  SetupLevelSource levelSource(SetupProcess process) => levelSources[process] ?? SetupLevelSource.earlier;
+
+  /// What a save stores: every source but a record's (a record is read, never stored) and an undecided one (kept in
+  /// [undecided]).
+  Map<String, String> get storedAnswerSources => {
+    for (final MapEntry(:key, :value) in answerSources.entries)
+      if (value != SetupAnswerSource.record && value != SetupAnswerSource.undecided) key: value.wire,
+  };
+
+  Map<String, String> get storedLevelSources => {
+    for (final MapEntry(:key, :value) in levelSources.entries) key.name: value.wire,
+  };
+
+  /// The provenance [r] reads: the answer of `get_setup_journey`, or a file's.
+  static SetupProvenance fromJson(JsonReader r) => SetupProvenance(
+    answerSources: {
+      for (final MapEntry(:key, :value) in r.objectOrEmpty('answer_sources').entries)
+        key: ?SetupAnswerSource.of(value),
+    },
+    levelSources: {
+      for (final p in SetupProcess.values)
+        p: ?SetupLevelSource.of(r.objectOrEmpty('level_sources')[p.name]),
+    },
+    undecided: {
+      for (final q in r.json['undecided_answers'] is List ? r.list('undecided_answers') : const <Object?>[])
+        if (q is String) q,
+    },
+    catalogueVersion: r.intOrNull('catalogue_version'),
+  );
+
+  /// This provenance with [question] answered by the owner, or left undecided.
+  SetupProvenance withAnswer(String question, {required bool undecided}) => SetupProvenance(
+    answerSources: {...answerSources, question: SetupAnswerSource.owner},
+    levelSources: levelSources,
+    undecided: undecided ? {...this.undecided, question} : {...this.undecided}..remove(question),
+    catalogueVersion: catalogueVersion,
+  );
+}
+
 /// The journey the server holds for one workspace.
 class SetupJourney {
   const SetupJourney({
@@ -29,7 +137,11 @@ class SetupJourney {
     required this.levels,
     required this.version,
     this.updatedByName,
+    this.provenance = const SetupProvenance(),
   });
+
+  /// #3703 -- where each answer and level came from; empty (all earlier) for a journey saved before 1138.
+  final SetupProvenance provenance;
 
   final SetupAnswers answers;
 
@@ -53,6 +165,7 @@ class SetupJourney {
       levels: _knownSetupLevels(levels),
       version: r.integer('version'),
       updatedByName: r.stringOrNull('updated_by_name'),
+      provenance: SetupProvenance.fromJson(r),
     );
   }
 }

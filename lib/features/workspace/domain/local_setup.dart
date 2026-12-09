@@ -126,13 +126,15 @@ abstract interface class LocalSetupRepository {
   /// #2868 — stores [answers] and [levels] against [expectedVersion]
   /// (null: nothing was saved yet) and answers the new version. Throws
   /// [SetupJourneyConflict] when the journey moved since; the same
-  /// [requestId] answers its first write again.
+  /// [requestId] answers its first write again. #3703 -- with [provenance], the sources and the undecided answers are
+  /// stored too; without, the stored ones are kept (except for a value this save changes).
   Future<int> saveSetupJourney(
     String workspaceId, {
     required SetupAnswers answers,
     required SetupLevelVector levels,
     required int? expectedVersion,
     required String requestId,
+    SetupProvenance? provenance,
   });
 
   /// 9999 — reports one finished session on a step. The same session
