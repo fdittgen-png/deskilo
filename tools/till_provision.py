@@ -58,10 +58,11 @@ def esp_tools():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--port", required=True)
-    ap.add_argument("--role", choices=["till", "roll", "tag", "seat", "auto"], required=True,
-                    help="tag: a price tag (#4472), seat: a seat display (#4473); auto (#4734): a board without a "
-                         "touchscreen whose use is chosen in Deskilo > Devices, connected by scanning its QR code and "
-                         "pressing Connect, no code to send")
+    ap.add_argument("--role", choices=["till", "roll", "tag", "seat", "kiosk", "auto"], required=True,
+                    help="tag: a price tag (#4472), seat: a seat display (#4473), kiosk: a level's places (#4761); "
+                         "auto (#4734, #4761): a board whose use is chosen in Deskilo > Devices (till, kiosk, price tag "
+                         "or seat display) and changed there without a new flash, connected by scanning its QR code "
+                         "and pressing Connect, no code to send")
     ap.add_argument("--url", default=DEFAULT_URL)
     ap.add_argument("--lang", choices=["en", "de", "fr", "es", "it"], default="en", help="the language of the board's screen")
     ap.add_argument("--anon", default=os.environ.get("SUPABASE_ANON_KEY"), help="the project's public (publishable) key")
@@ -89,10 +90,11 @@ def main():
         idf, py = esp_tools()
         gen = os.path.join(idf, "components/nvs_flash/nvs_partition_generator/nvs_partition_gen.py")
         subprocess.check_call([py, gen, "generate", src, binf, hex(NVS_SIZE)])
-        subprocess.check_call([py, "-m", "esptool", "--chip", "esp32", "--port", a.port, "--baud", "460800", "write_flash", hex(NVS_OFFSET), binf])
+        subprocess.check_call([py, "-m", "esptool", "--chip", "auto", "--port", a.port, "--baud", "460800", "write_flash", hex(NVS_OFFSET), binf])
     finally:
         shutil.rmtree(work, ignore_errors=True)
-    how = ("send it with tools/till_code.py" if a.role in ("tag", "seat") else "type it on the board")
+    how = ("scan its QR code there and press Connect" if a.role == "auto"
+           else "send it with tools/till_code.py" if a.role in ("tag", "seat", "kiosk") else "type it on the board")
     print(f"\nBoard provisioned as '{a.role}'. Reset it (EN button), then connect it: get its code in Deskilo > Devices and {how}.")
 
 

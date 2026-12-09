@@ -160,7 +160,7 @@ class _SetupLevelsScreenState extends ConsumerState<SetupLevelsScreen> {
     // #3702 — the stored flag, not the reached level (one off feature is not "no places").
     final books = stored.contains(WorkspaceFeature.placeBooking);
     final saved =
-        _restoreOnce(journey, current, workspace.id, booksPlaces: books);
+        _restoreOnce(journey, current, workspace.id, booksPlaces: books, vat: vatRegisteredOnRecord(workspace.vatRegime, workspace.vatRegimeConfirmedAt));
     // #3702 — places-aware; one answer recomputes only what it names.
     final recommended = recommendSetupLevels(_answers, booksPlaces: books);
     final checked = setupCandidate(
@@ -317,13 +317,13 @@ class _SetupLevelsScreenState extends ConsumerState<SetupLevelsScreen> {
   /// the space already does (#3076).
   SetupJourney? _restoreOnce(AsyncValue<SetupJourney?> journey,
       SetupLevelVector current, String workspaceId,
-      {required bool booksPlaces}) {
+      {required bool booksPlaces, bool? vat}) {
     final saved = journey.value;
     if (!_restored && journey.hasValue && !journey.isLoading) {
       _restored = true;
       _unknown.clear();
-      _answers = saved?.answers ?? setupAnswersFromLevels(current);
-      _sources = setupAnswerSourcesOf(saved, _answers);
+      _answers = setupOpeningAnswers(saved, current, vatRegistered: vat);
+      _sources = setupAnswerSourcesOf(saved, _answers, vatRegistered: vat);
       _unknown.addAll(saved?.provenance.undecided ?? const {});
       if (saved != null) {
         final suggested =

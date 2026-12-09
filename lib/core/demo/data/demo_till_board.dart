@@ -108,6 +108,16 @@ class DemoTillBoards implements TillBoardPort {
     return true;
   }
 
+  @override
+  Future<bool> setKiosk(String boardId, TillBoardPlace level) async {
+    final b = _boards[boardId];
+    if (b == null) return false;
+    if (!level.isLevel) throw const TillBoardRefused(TillBoardRefusal.place);
+    if (b.pending != null) throw const TillBoardRefused(TillBoardRefusal.pending);
+    _boards[boardId] = _with(b, purpose: TillBoardPurpose.kiosk, place: level);
+    return true;
+  }
+
   /// [b] for another purpose: a board that is not a till asks for no cashier, and its lease ends.
   TillBoard _with(TillBoard b, {required TillBoardPurpose purpose, String? itemId, TillBoardPlace? place}) => TillBoard(
     id: b.id,

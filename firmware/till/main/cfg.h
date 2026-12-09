@@ -8,8 +8,8 @@
 #include "esp_err.h"
 
 typedef struct {
-    char role[8];        // "till" (picks products), "roll" (shows the receipt roll) "tag" (#4472: one item's price), "seat" (#4473)
-                         // or "auto" (#4734: a board without a keypad, its use chosen in the app)
+    char role[8];        // "till" (picks products), "roll" (shows the receipt roll) "tag" (#4472: one item's price), "seat" (#4473),
+                         // "kiosk" (#4761: a level's places) or "auto" (#4734: its use chosen in the app)
     char ssid[33];
     char wifi_pass[65];
     char url[96];        // https://<ref>.supabase.co
@@ -28,3 +28,8 @@ esp_err_t cfg_erase(void);
 // #4600 -- whether the screen is turned tall: the published layout's orientation, kept so the board starts turned
 bool cfg_tall(void);
 esp_err_t cfg_set_tall(bool tall);
+// #4761 -- a board with a keypad whose use is chosen in the app ("auto"): the use the app last named ("till", "kiosk",
+// "tag", "seat"), kept so the board starts on that screen; "" before one was named. Only a cache: the server's answer
+// decides, and a board whose use changed starts again on the new one.
+void cfg_chosen_use(char *out, int cap);
+esp_err_t cfg_set_chosen_use(const char *use);

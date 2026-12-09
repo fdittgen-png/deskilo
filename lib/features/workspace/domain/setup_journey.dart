@@ -118,6 +118,22 @@ class SetupProvenance {
     catalogueVersion: r.intOrNull('catalogue_version'),
   );
 
+  /// #3703 -- what a file's provenance is worth here: nothing in a workspace file proves which business wrote it, so
+  /// an owner's or a kind's answer is offered again as earlier, an assumed or undecided one stays so, a record is read
+  /// from this business's own record (dropped here), and every level is earlier.
+  SetupProvenance get asImported => SetupProvenance(
+    answerSources: {
+      for (final MapEntry(:key, :value) in answerSources.entries)
+        if (value != SetupAnswerSource.record)
+          key: switch (value) {
+            SetupAnswerSource.owner || SetupAnswerSource.kind => SetupAnswerSource.earlier,
+            _ => value,
+          },
+    },
+    undecided: {...undecided},
+    catalogueVersion: catalogueVersion,
+  );
+
   /// This provenance with [question] answered by the owner, or left undecided.
   SetupProvenance withAnswer(String question, {required bool undecided}) => SetupProvenance(
     answerSources: {...answerSources, question: SetupAnswerSource.owner},
@@ -130,13 +146,28 @@ class SetupProvenance {
 /// #3703 -- where the questionnaire's answers come from when it opens: the saved journey's sources, or, for a business
 /// that saved none, assumed from what it already does (a question whose evidence its levels reach is assumed yes; the
 /// others are asked).
-Map<String, SetupAnswerSource> setupAnswerSourcesOf(SetupJourney? saved, SetupAnswers prefilled) => {
+/// A confirmed VAT regime ([vatRegistered], null while none is confirmed) answers `vat_registered` from the record.
+Map<String, SetupAnswerSource> setupAnswerSourcesOf(SetupJourney? saved, SetupAnswers prefilled, {bool? vatRegistered}) => {
   for (final q in setupQuestions)
-    if (saved != null)
+    if (q == 'vat_registered' && vatRegistered != null)
+      q: SetupAnswerSource.record
+    else if (saved != null)
       q: saved.provenance.answerSource(q)
     else if (setupQuestionEvidence.containsKey(q) && prefilled[q])
       q: SetupAnswerSource.inferred,
 };
+
+/// #3703 -- the answers the questionnaire opens with: the saved ones, or those the levels already stand for; a
+/// confirmed VAT regime ([vatRegistered]) answers `vat_registered` whatever was said before, as the business's record.
+SetupAnswers setupOpeningAnswers(SetupJourney? saved, SetupLevelVector current, {bool? vatRegistered}) {
+  final answers = saved?.answers ?? setupAnswersFromLevels(current);
+  return vatRegistered == null ? answers : answers.withAnswer('vat_registered', yes: vatRegistered);
+}
+
+/// #3703 -- whether [regime] (a `VatRegime` wire value) confirmed at [confirmedAt] registers the business for VAT; null
+/// while the regime is not confirmed, so the questionnaire asks.
+bool? vatRegisteredOnRecord(String regime, DateTime? confirmedAt) =>
+    confirmedAt == null ? null : regime == 'vat_registered';
 
 /// #3703 -- what a save of the questionnaire stores: the answers' [sources], the [undecided] questions, and each level
 /// as the owner's where they [chosen] it, the recommendation's otherwise.
@@ -218,10 +249,14 @@ class SetupJourneyConflict implements Exception {
 /// questions step was used: each answer, and the level each process
 /// reached.
 class SetupProfile {
-  const SetupProfile({required this.answers, required this.levels});
+  const SetupProfile({required this.answers, required this.levels, this.provenance = const SetupProvenance()});
 
   final SetupAnswers answers;
   final SetupLevelVector levels;
+
+  /// #3703 -- where each answer came from as the file says (`source`, and `value="undecided"`); read through
+  /// [SetupProvenance.asImported] before it is kept.
+  final SetupProvenance provenance;
 
   /// The profile of the workspace file [xml]; null when it carries none
   /// (made without the questions step, or exported by the app). Answers
@@ -232,12 +267,17 @@ class SetupProfile {
       xml,
     ).rootElement.getElement('setup')?.getElement('profile');
     if (profile == null) return null;
+    final answerTags = [
+      for (final a in profile.findElements('answer'))
+        if (a.getAttribute('question') case final String q) (q, a.getAttribute('value'), a.getAttribute('source')),
+    ];
     return SetupProfile(
-      answers: SetupAnswers.fromJson({
-        for (final a in profile.findElements('answer'))
-          if (a.getAttribute('question') case final String q)
-            q: a.getAttribute('value') == 'true',
-      }),
+      answers: SetupAnswers.fromJson({for (final (q, value, _) in answerTags) q: value == 'true'}),
+      provenance: SetupProvenance(
+        answerSources: {for (final (q, _, source) in answerTags) q: ?SetupAnswerSource.of(source)},
+        undecided: {for (final (q, value, _) in answerTags) if (value == 'undecided') q},
+        catalogueVersion: int.tryParse(profile.getAttribute('catalogue') ?? ''),
+      ),
       levels: _knownSetupLevels({
         for (final l in profile.findElements('level'))
           if (l.getAttribute('of') case final String p)
