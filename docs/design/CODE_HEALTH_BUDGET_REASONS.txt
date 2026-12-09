@@ -26,7 +26,6 @@ fileLength lib/features/money/presentation/report_defaults.dart // #2389 the str
 fileLength lib/features/money/presentation/widgets/expense_schedule_sheet.dart // #2357 the schedule asks the VAT its occurrences carry (expense_vat_fields.dart, shared with the expense sheet).
 fileLength lib/features/money/providers/money_providers.dart // #2484 the dunning rules provider reads the workspace's settings snapshot for the first reminder's delay (a setting now).
 fileLength lib/features/plan/data/supabase_floor_plan_repository.dart // #2011 +3: fetchTargetNames pages its three tables through one local helper
-fileLength lib/features/reservations/presentation/reserve_seat_actions.dart // #2328 my seat sheet offers cancel or request deletion by the same rule as the booking's detail sheet, and files the request
 fileLength lib/features/reservations/presentation/widgets/booking_sheet.dart // #2389 the stricter lints — cascades one section per line, reasoned ignores, if-elements.
 fileLength lib/features/task_recorder/application/recorder_controller.dart // #2386 within the former 600-line budget; split when next changed
 fileLength lib/features/task_recorder/export/docx/docx_writer.dart // #2384 @visibleForTesting on the declarations only tests read, and its import
@@ -57,6 +56,8 @@ genericError lib/features/money/presentation/invoice_pdf_actions.dart // #2494 m
 genericError lib/features/money/presentation/widgets/invoice_issue_runner.dart // #2585 the refusal fallback moved here unchanged from invoice_form_sheet.dart
 genericError lib/features/money/presentation/widgets/invoice_template_editor_actions.dart // #2494 moved unchanged from invoice_template_sheet_part1.dart (one library became several); the same refusals and sizes as before the split
 genericError lib/features/reservations/presentation/widgets/space_sheet_booking.dart // #2494 the space sheet's bookings moved here unchanged from space_scan_part1.dart; each refusal falls back to the same generic text
+genericError lib/features/reservations/presentation/seat_tap/blocked_seat_tap.dart // moved from reserve_seat_actions.dart (one library became several): its two seat-block calls are one helper now, so 3 uses there are 2 here
+genericError lib/features/reservations/presentation/seat_tap/my_seat_tap.dart // moved unchanged from reserve_seat_actions.dart (one library became several); the same refusal as before the split
 pairBudget calendar -> events // #1306 S2 — the calendar carries the pending decisions when the events bell is off: one import of the events feature's widget.
 pairBudget calendar -> plan // #2276: feed rows reuse authorized location providers.
 pairBudget calendar -> reservations // #2276: feed rows reuse the month reservation cache.

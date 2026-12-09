@@ -1,7 +1,7 @@
 {
   "thresholds": {"cognitive":30,"cyclomatic":25,"length":150,"parameters":7},
   "budgets": {
-    "partOfFiles": 7,
+    "partOfFiles": 6,
     "fileLength": {
       "lib/core/help/help_anchors.dart": 503,
 
@@ -52,8 +52,6 @@
       "lib/features/money/providers/money_providers.dart": 601,
 
       "lib/features/plan/data/supabase_floor_plan_repository.dart": 714,
-
-      "lib/features/reservations/presentation/reserve_seat_actions.dart": 834,
 
       "lib/features/reservations/presentation/widgets/booking_sheet.dart": 644,
 
@@ -430,7 +428,9 @@
 
       "lib/features/profile/presentation/widgets/regional_formats_section.dart": 1,
 
-      "lib/features/reservations/presentation/reserve_seat_actions.dart": 3,
+      "lib/features/reservations/presentation/seat_tap/blocked_seat_tap.dart": 1,
+
+      "lib/features/reservations/presentation/seat_tap/my_seat_tap.dart": 1,
 
       "lib/features/reservations/presentation/widgets/reservation_detail_actions.dart": 1,
 

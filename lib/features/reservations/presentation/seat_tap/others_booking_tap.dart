@@ -4,20 +4,32 @@
 // holder, or who has it until when. The plan's tap on a reserved or
 // occupied seat opens it, and so does that booking's row in the seat-day
 // sheet (#1813) — one answer, whichever way the booking was reached.
-part of 'reserve_seat_actions.dart';
+import '../../../../core/i18n/format_controller.dart';
+import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/settings/booking_windows.dart';
+import '../../../../core/time/clock.dart';
+import '../../../../core/ui/app_snack.dart';
+import '../../../events/providers/event_providers.dart';
+import '../../../plan/domain/seat.dart';
+import '../../../plan/presentation/widgets/admin_seat_actions.dart';
+import '../../../workspace/providers/workspace_providers.dart';
+import '../../domain/reservation.dart';
+import '../../domain/seat_state_logic.dart';
+import '../booking_gate_scope.dart';
+import '../booking_trace_points.dart';
+import '../widgets/message_reserver.dart';
+import 'seat_action_scope.dart';
 
-/// [state] says whether the seat reads occupied or reserved; [isLive] and
-/// [canCheckInForOthers] decide whether a check-in for them is offered.
-Future<void> _openOthersBooking(
-  BuildContext context,
-  WidgetRef ref, {
-  required Seat seat,
-  required Reservation other,
-  required SeatState state,
-  required bool isLive,
-  required bool canCheckInForOthers,
-  required BookingGranularity granularity,
-}) async {
+/// [state] says whether the seat reads occupied or reserved; the hub's live
+/// mode and the staff's powers decide whether a check-in for them is offered.
+Future<void> openOthersBooking(
+  SeatActionScope scope,
+  Seat seat,
+  Reservation other,
+  SeatState state,
+) async {
+  final SeatActionScope(:context, :ref, :granularity, :isLive) = scope;
+  final canCheckInForOthers = scope.actsForOthers;
   final l10n = context.l10n;
   final names = ref.read(memberNamesProvider).value ?? const {};
   final name = names[other.memberId] ?? '';
@@ -26,7 +38,11 @@ Future<void> _openOthersBooking(
   // (#408 — live only, window open, bookForOthers gate) and
   // overrule, which removes the reservation with a notification
   // (#412 — any admin, any time). The server re-checks both.
-  final windowOpen = other.checkInWindowOpen(ref.read(clockProvider).now(), granularity: granularity, leeway: ref.read(bookingWindowsProvider).checkInLeeway);
+  final windowOpen = other.checkInWindowOpen(
+    ref.read(clockProvider).now(),
+    granularity: granularity,
+    leeway: ref.read(bookingWindowsProvider).checkInLeeway,
+  );
   final offerCheckIn = isLive && canCheckInForOthers && windowOpen;
   if (!offerCheckIn) {
     traceCheckInNotOffered(

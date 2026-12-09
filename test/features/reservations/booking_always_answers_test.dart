@@ -203,19 +203,25 @@ void main() {
     // ReserveSeatActions. The assertion follows the code: what matters
     // is that the path which BOOKS also speaks.
     test('the seat booking path announces success AND failure', () {
-      for (final path in [
-        'lib/features/reservations/presentation/reserve_seat_actions.dart',
-      ]) {
-        final source = File(path).readAsStringSync();
-        // announceBooking is the shared confirmation call — the screens
-        // reach the message through it rather than building the string
-        // themselves, so THAT is the token that proves the success path
-        // still speaks.
-        expect(source, contains('announceBooking'),
-            reason: '$path must confirm a booking it made');
-        expect(source, contains('bookingErrorText'),
-            reason: '$path must explain a booking it could not make');
-      }
+      // The path is split by concern (seat_tap/): what it sends and says in
+      // one file, the refusal's sentence in the scope every action shares.
+      const paths = [
+        'lib/features/reservations/presentation/seat_tap/seat_booking_submit.dart',
+        'lib/features/reservations/presentation/seat_tap/seat_action_scope.dart',
+      ];
+      final source = paths.map((p) => File(p).readAsStringSync()).join('\n');
+      // announceBooking is the shared confirmation call — the screens reach
+      // the message through it rather than building the string themselves, so
+      // THAT is the token that proves the success path still speaks.
+      expect(source, contains('announceBooking'),
+          reason: '$paths must confirm a booking they made');
+      expect(source, contains('bookingErrorText'),
+          reason: '$paths must explain a booking they could not make');
+      expect(
+        File(paths.first).readAsStringSync(),
+        contains('scope.errorText'),
+        reason: 'the failure path maps the refusal through the scope',
+      );
     });
   });
 }
