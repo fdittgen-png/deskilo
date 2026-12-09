@@ -13,8 +13,6 @@
 
       "lib/core/instance/mcp_readiness_checks.dart": 554,
 
-      "lib/core/mcp/mcp_operations.dart": 607,
-
       "lib/core/ui/canvas_controls.dart": 504,
 
       "lib/features/auth/data/supabase_auth_repository.dart": 581,
@@ -37,7 +35,6 @@
 
       "lib/features/task_recorder/export/docx/docx_writer.dart": 524,
 
-      "lib/features/task_recorder/package/task_package.dart": 592,
 
       "lib/features/task_recorder/presentation/screens/task_wizard_screen.dart": 567,
 

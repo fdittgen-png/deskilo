@@ -111,3 +111,5 @@ entities, applied through the same writers in merge mode.**
 - The UI half (the publish flow, group choice and preview) is #1280. It
   consumes `preview_workspace_template` and never computes a difference
   itself.
+- A business kind's recipe (#3705) travels in the template as a fragment; what a business asks of it is stored
+  with the business: ADR 0054.

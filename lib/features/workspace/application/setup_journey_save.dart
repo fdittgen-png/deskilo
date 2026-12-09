@@ -18,6 +18,7 @@ Future<void> saveSetupJourney(
   required SetupAnswers answers,
   required SetupLevelVector levels,
   required int? expectedVersion,
+  SetupProvenance? provenance,
 }) async {
   try {
     await ref
@@ -28,6 +29,7 @@ Future<void> saveSetupJourney(
           levels: levels,
           expectedVersion: expectedVersion,
           requestId: newRequestId(),
+          provenance: provenance,
         );
   } finally {
     ref.invalidate(setupJourneyProvider(workspaceId));

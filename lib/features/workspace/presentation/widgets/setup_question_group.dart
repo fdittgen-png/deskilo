@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../l10n/dictionary_labels.dart';
+import '../../domain/setup_journey.dart';
 import '../../domain/setup_levels.dart';
 import '../../providers/business_kind_providers.dart';
 
@@ -26,7 +27,11 @@ class SetupQuestionGroup extends ConsumerWidget {
     required this.focusOf,
     required this.onAnswer,
     this.open = false,
+    this.sources = const {},
   });
+
+  /// #3703 -- where each answer came from: an answer not said by the owner says so under its switch.
+  final Map<String, SetupAnswerSource> sources;
 
   final SetupQuestionArea id;
   final String title;
@@ -86,6 +91,19 @@ class SetupQuestionGroup extends ConsumerWidget {
                 key: ValueKey('setup-question-$key-example'),
               ),
             ),
+            // #3703 — an answer the owner did not say says where it came from, until they confirm or change it.
+            if (switch (sources[key]) {
+              SetupAnswerSource.inferred => l10n.setupAnswerSourceInferred,
+              SetupAnswerSource.earlier => l10n.setupAnswerSourceEarlier,
+              SetupAnswerSource.kind => l10n.setupAnswerSourceKind,
+              SetupAnswerSource.record => l10n.setupAnswerSourceRecord,
+              _ => null,
+            } case final from? when !unknown.contains(key))
+              Text(
+                from,
+                key: ValueKey('setup-question-$key-source'),
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
             // #3076 — the third answer: the safe level, and what stays there.
             Align(
               alignment: AlignmentDirectional.centerStart,

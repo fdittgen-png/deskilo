@@ -134,10 +134,12 @@ class SupabaseLocalSetupRepository implements LocalSetupRepository {
     required SetupLevelVector levels,
     required int? expectedVersion,
     required String requestId,
+    SetupProvenance? provenance,
   }) async {
     try {
       final saved = await _client.rpc<Object?>(
-        'save_setup_journey',
+        // #3703 -- the save that names the sources (1137); without them, the old save keeps the stored ones
+        provenance == null ? 'save_setup_journey' : 'save_setup_journey_v2',
         params: {
           'p_workspace_id': workspaceId,
           'p_answers': answers.toJson(),
@@ -147,6 +149,12 @@ class SupabaseLocalSetupRepository implements LocalSetupRepository {
           },
           'p_expected_version': expectedVersion,
           'p_request_id': requestId,
+          if (provenance != null) ...{
+            'p_answer_sources': provenance.storedAnswerSources,
+            'p_level_sources': provenance.storedLevelSources,
+            'p_undecided': provenance.undecided.toList()..sort(),
+            'p_catalogue_version': provenance.catalogueVersion ?? setupCatalogueVersion,
+          },
         },
       );
       return JsonReader.of(saved, context: 'save_setup_journey')

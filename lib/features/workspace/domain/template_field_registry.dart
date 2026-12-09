@@ -163,6 +163,8 @@ List<TemplateFieldSpec> _workspaceColumns() => [
           reason: 'the birth record of this row on its own installation'),
       _f('workspace.stock_initialized_at', 'workspace', TemplateFieldType.date, p: _never,
           reason: 'when this space first opened its stock ledger (#4170): history, never a setting'),
+      _f('workspace.vat_regime_confirmed_at', 'identity', TemplateFieldType.date, p: _never,
+          reason: 'when the owner last confirmed the VAT regime on its editor (#3703): history, never a setting'),
       _f('workspace.organisation_id', 'workspace', _text, p: _never,
           reason: 'the organisation of this business on its own installation (#4004)'),
       _f('workspace.dev_mode', 'workspace', _bool, p: _never, reason: "this space's own switch"),

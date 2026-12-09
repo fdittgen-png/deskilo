@@ -1,0 +1,6 @@
+{
+  "setupAnswerSourceInferred": "Supposé d'après ce que fait déjà votre entreprise : confirmez ou modifiez.",
+  "setupAnswerSourceEarlier": "Répondu avant que les réponses disent leur origine : confirmez ou modifiez.",
+  "setupAnswerSourceKind": "Proposé par votre type d'entreprise : confirmez ou modifiez.",
+  "setupAnswerSourceRecord": "D'après la fiche de votre entreprise (son identité légale)."
+}
