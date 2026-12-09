@@ -1,7 +1,7 @@
 {
   "thresholds": {"cognitive":30,"cyclomatic":25,"length":150,"parameters":7},
   "budgets": {
-    "partOfFiles": 7,
+    "partOfFiles": 6,
     "fileLength": {
       "lib/core/help/help_anchors.dart": 503,
 
@@ -48,8 +48,6 @@
       "lib/features/money/providers/money_providers.dart": 601,
 
       "lib/features/plan/data/supabase_floor_plan_repository.dart": 714,
-
-      "lib/features/reservations/presentation/reserve_seat_actions.dart": 834,
 
       "lib/features/reservations/presentation/widgets/booking_sheet.dart": 644,
 
@@ -289,15 +287,15 @@
 
       "reservations -> calendar": 1,
 
-      "reservations -> events": 6,
+      "reservations -> events": 5,
 
-      "reservations -> plan": 86,
+      "reservations -> plan": 79,
 
       "reservations -> profile": 1,
 
-      "reservations -> task_recorder": 9,
+      "reservations -> task_recorder": 6,
 
-      "reservations -> workspace": 77,
+      "reservations -> workspace": 73,
 
       "task_recorder -> workspace": 6,
 
@@ -426,7 +424,9 @@
 
       "lib/features/profile/presentation/widgets/regional_formats_section.dart": 1,
 
-      "lib/features/reservations/presentation/reserve_seat_actions.dart": 3,
+      "lib/features/reservations/presentation/seat_tap/blocked_seat_tap.dart": 1,
+
+      "lib/features/reservations/presentation/seat_tap/my_seat_tap.dart": 1,
 
       "lib/features/reservations/presentation/widgets/reservation_detail_actions.dart": 1,
 
@@ -1142,7 +1142,6 @@
     {"id":"lib/features/reservations/domain/whole_space_blocking.dart#wholeSpaceBlocking({required SpaceKind kind,required FloorPlan? plan,required Iterable<Reservation> reservations,required DateTime from,required DateTime to,String? deskId,String? officeId,String? levelId})","cog":30,"cyc":29,"len":73,"params":8},
     {"id":"lib/features/reservations/presentation/booking_feedback.dart#announceBooking(BuildContext context,AppLocalizations l10n,{required bool checkedIn,required DateTime start,required DateTime end,String? spaceName,DateTime? now,VoidCallback? onOpen})","cog":1,"cyc":2,"len":41,"params":8},
     {"id":"lib/features/reservations/presentation/booking_trace_points.dart#traceBookingFailed({required Object error,required StackTrace stackTrace,required Seat seat,required DateTime start,required DateTime end,required bool checkIn,required bool series,required String? member})","cog":0,"cyc":1,"len":28,"params":8},
-    {"id":"lib/features/reservations/presentation/others_booking_tap.dart#_openOthersBooking(BuildContext context,WidgetRef ref,{required Seat seat,required Reservation other,required SeatState state,required bool isLive,required bool canCheckInForOthers,required BookingGranularity granularity})","cog":7,"cyc":13,"len":79,"params":8},
     {"id":"lib/features/reservations/presentation/widgets/message_reserver.dart#showBlockedSpaceSheet(BuildContext context,WidgetRef ref,{required String title,required String infoLine,required Reservation blocking,required String name,required String spaceName})","cog":6,"cyc":5,"len":44,"params":7},
     {"id":"lib/features/reservations/presentation/widgets/month_grid.dart#MonthGrid.build(BuildContext context,WidgetRef ref)","cog":38,"cyc":26,"len":123,"params":2},
     {"id":"lib/features/reservations/presentation/widgets/reserve_canvas.dart#ReserveCanvas.build(BuildContext context,WidgetRef ref)","cog":33,"cyc":21,"len":144,"params":2},
