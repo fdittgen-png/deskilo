@@ -15,7 +15,6 @@
 
       "lib/core/ui/canvas_controls.dart": 504,
 
-      "lib/features/auth/data/supabase_auth_repository.dart": 581,
 
       "lib/features/auth/presentation/screens/auth_screen.dart": 525,
 
