@@ -13,15 +13,7 @@ import 'lint_sources.dart';
 
 /// Horizontal scrollers that are NOT chip rows, with the reason.
 const _exempt = <String, String>{
-  'lib/features/calendar/presentation/widgets/day_timeline.dart':
-      'a time axis, not a row of choices — it has hour labels of its own',
-  'lib/features/reservations/presentation/widgets/seat_legend.dart':
-      'a legend: nothing in it is tappable, so nothing is missed',
-  'lib/features/reservations/presentation/widgets/week_grid.dart':
-      'a grid of days with its own header row',
   'lib/features/money/presentation/widgets/report_page_designer.dart':
-      'a zoomable page canvas',
-  'lib/features/money/presentation/widgets/report_preview.dart':
       'a zoomable page canvas',
 };
 
@@ -32,14 +24,7 @@ void main() {
     for (final file in handWrittenDartFiles('lib')) {
       final path = file.path;
       if (_exempt.containsKey(path)) continue;
-      final src = file.readAsStringSync();
-      if (!src.contains('scrollDirection: Axis.horizontal')) continue;
-      // Only rows of choices: a chip, a segmented button, a tab.
-      final chips = RegExp(r'(Filter|Choice|Action|Input)Chip\(')
-              .hasMatch(src) ||
-          src.contains('SegmentedButton<');
-      if (!chips) continue;
-      if (!src.contains('EdgeFadeScroll')) offenders.add(path);
+      if (_cutRow(file.readAsStringSync())) offenders.add(path);
     }
     expect(
       offenders,
@@ -51,4 +36,17 @@ void main() {
           '_exempt with the reason it is not a row of choices.',
     );
   });
+
+  test('every exempt file is still a row the rule would flag (#4746)', () {
+    expect(staleEntries(_exempt.keys, _cutRow), isEmpty);
+  });
+}
+
+/// A horizontal row of choices (a chip, a segmented button) with no edge
+/// affordance: the row ends on a chip cut in half by the screen edge.
+bool _cutRow(String src) {
+  if (!src.contains('scrollDirection: Axis.horizontal')) return false;
+  final chips = RegExp(r'(Filter|Choice|Action|Input)Chip\(').hasMatch(src) ||
+      src.contains('SegmentedButton<');
+  return chips && !src.contains('EdgeFadeScroll');
 }

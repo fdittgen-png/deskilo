@@ -133,6 +133,29 @@ List<String> scanLines(
   return violations;
 }
 
+/// #4746 -- the entries of an allowlist that went stale: a listed file that is
+/// gone, or whose source no longer [stillNeeds] the entry (it no longer
+/// contains what it was listed for). A stale entry is not harmless: it
+/// silently exempts the next code written in that file. A list of files that
+/// must stay clean passes no [stillNeeds]: its entries only have to exist.
+List<String> staleEntries(
+  Iterable<String> paths, [
+  bool Function(String source)? stillNeeds,
+]) => [
+  for (final path in paths)
+    if (!File(path).existsSync())
+      '$path: gone, drop its entry'
+    else if (stillNeeds != null && !stillNeeds(File(path).readAsStringSync()))
+      '$path: no longer contains what it was listed for, drop its entry',
+];
+
+/// True when a line of [source] outside a `//` comment [matches]: what
+/// [scanLines] counts, for one file's text.
+bool inCode(String source, bool Function(String line) matches) => source
+    .split('\n')
+    .map((l) => l.trim())
+    .any((l) => !l.startsWith('//') && matches(l));
+
 /// The first [bytes] of [file] as text — for header checks. Reading the
 /// whole file to inspect its first lines swept megabytes per lint run
 /// while claiming to "read the first lines".

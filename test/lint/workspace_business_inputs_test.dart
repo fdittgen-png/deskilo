@@ -110,6 +110,15 @@ void main() {
     ratchet('tax reference', _taxRead, _taxBudget, '_taxBudget');
   });
 
+  test('every listed file still exists and still needs its entry (#4746)', () {
+    expect(staleEntries(_definitions), isEmpty);
+    expect(staleEntries(_clean), isEmpty);
+    expect(
+      staleEntries(_allowed.keys, (s) => inCode(s, (l) => _calendarRead.hasMatch(l) || _taxRead.hasMatch(l))),
+      isEmpty,
+    );
+  });
+
   test('moved readers stay off the statics', () {
     for (final path in _clean) {
       expect(

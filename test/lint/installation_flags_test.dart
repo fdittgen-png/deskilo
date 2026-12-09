@@ -34,4 +34,8 @@ void main() {
       reason: 'a flag of the installation reads installationFeatureOnProvider; a business flag reads its workspace',
     );
   });
+
+  test('every reviewed file still reads the built-in defaults (#4746)', () {
+    expect(staleEntries(_reviewed, (s) => s.contains('platformFeaturesOnByDefault')), isEmpty);
+  });
 }
