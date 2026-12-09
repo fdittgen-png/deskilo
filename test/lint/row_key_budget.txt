@@ -39,7 +39,8 @@
 5 lib/core/backend/native_federation_flow.dart
 4 lib/core/backend/personal_home.dart
 1 lib/core/backend/personal_home_providers.dart
-4 lib/core/backend/secondary_federation.dart
+2 lib/core/backend/secondary_federation.dart
+2 lib/core/backend/secondary_federation_identity.dart
 4 lib/core/cache/cache_store.dart
 16 lib/core/calendar/calendar_item.dart
 1 lib/core/demo/demo_assistant_overrides.dart
