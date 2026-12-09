@@ -18,9 +18,10 @@ export 'reference_backend.dart';
 
 part 'backend_settings.g.dart';
 
-/// #780 -- the device's server: its store, the URL the process was booted on, the endpoint in force with its switch
-/// and undo, and the probe's transport. #4746: the endpoint's rules, the store, the probe and the words are units of
-/// their own, exported from here.
+// #780 -- the device's server: its store, the URL the process was booted on, the endpoint in force with its switch
+// and undo, and the probe's transport. #4746: the endpoint's rules, the store, the probe and the words are units of
+// their own, exported from here.
+
 @Riverpod(keepAlive: true)
 BackendSettingsStore backendSettingsStore(Ref ref) =>
     const PrefsBackendSettingsStore();
