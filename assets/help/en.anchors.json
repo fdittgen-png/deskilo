@@ -435,6 +435,7 @@
   "setup.features.off": "Switching off deletes nothing",
   "setup.features.maturity": "Beta, Unreviewed and the question before you switch on",
   "setup.features.profiles": "Three starting points",
+  "setup.features.additions": "Additions beside the levels",
   "setup.features.profile-tiny": "A few shared places",
   "setup.features.profile-association": "An association with a room",
   "setup.features.profile-invoicing": "A coworking that invoices",

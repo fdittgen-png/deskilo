@@ -56,6 +56,8 @@ SetupLevelChange _planFor(FakeWorkspaceRepository repo, SetupLevelVector v) {
     current: current,
     chosen: {...current, ...v},
     country: country,
+    // #3704 -- a preset asks for the additions its levels carried
+    additions: {for (final id in setupLegacyAdditionsOf(v)) id: true},
   );
 }
 
