@@ -30,9 +30,8 @@ class MeFunctionsCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    // empty-ok: every switch shows on until the person's own choice is read
     final hidden =
-        ref.watch(meHiddenFunctionsProvider).value ?? const <MeFunction>{};
+        ref.watch(meHiddenFunctionsProvider).value ?? const <MeFunction>{}; // empty-ok: every switch shows on until the person's own choice is read
     Future<void> change(MeFunction function, {required bool shown}) async {
       final ok = await runGuarded(
         context,
