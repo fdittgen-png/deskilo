@@ -3,7 +3,8 @@
 // #4735 M1 -- the person's own calendar: every date of every business they are connected to, on the calendar the
 // businesses use (the shared view bar, week strip and month grid). Each date names its business, in that business's
 // colour; the person narrows by business and by group. A date of a business where they are a member opens that business;
-// a document a business sent them opens as they received it. From the expanded window class it is the desk's calendar
+// a document a business sent them opens as they received it. A meeting (#4735 M3) is the person's own, of no business:
+// they set one from here, and open one to answer it, change it or call it off. From the expanded window class it is the desk's calendar
 // (desk/me_calendar_desk.dart): the week, the month or the agenda across the monitor, the date picked beside it.
 import 'dart:async';
 import 'dart:convert';
@@ -40,6 +41,8 @@ import '../providers/me_calendar_providers.dart';
 import 'desk/me_calendar_desk.dart';
 import 'me_calendar_feed_sheet.dart';
 import 'me_calendar_style.dart';
+import 'me_meeting_form.dart';
+import 'me_meeting_sheet.dart';
 
 /// Opens the business [businessId] the person is a member of.
 typedef OpenMeBusiness = Future<void> Function(BuildContext context, WidgetRef ref, String businessId);
@@ -100,6 +103,20 @@ class _MeCalendarScreenState extends ConsumerState<MeCalendarScreen> {
         leading: PageBackButton.fallback(context),
         title: Text(context.l10n.meCalendarTitle),
         actions: [
+          IconButton(
+            key: const ValueKey('me-calendar-new-meeting'),
+            tooltip: context.l10n.meMeetingNew,
+            icon: const Icon(Icons.group_add_outlined),
+            onPressed: () async {
+              final set = await showMeMeetingForm(
+                context,
+                ref.read(meMeetingCommandsProvider),
+                now: ref.read(clockProvider).now,
+                day: day,
+              );
+              if (set) ref.invalidate(meCalendarProvider);
+            },
+          ),
           IconButton(
             key: const ValueKey('me-calendar-download'),
             tooltip: context.l10n.meCalendarDownload,
@@ -208,7 +225,9 @@ class _MeCalendarScreenState extends ConsumerState<MeCalendarScreen> {
   }
 
   void _open(MeCalendarItem item) {
-    if (item.member) {
+    if (item.kind == MeCalendarKind.meeting) {
+      unawaited(showMeMeetingSheet(context, item.id));
+    } else if (item.member) {
       unawaited(widget.openBusiness(context, ref, item.businessId));
     } else {
       // the documents a business sent the person, as they received them
@@ -377,7 +396,7 @@ class _MeCalendarRow extends StatelessWidget {
       // the amount on a line of its own: beside the title it would take the tile's width on a narrow phone
       subtitle: Text(
         [
-          [format.time(item.at), item.business, if (item.title.isNotEmpty && kind.isNotEmpty) kind].join(' · '),
+          [format.time(item.at), if (item.business.isNotEmpty) item.business, if (item.title.isNotEmpty && kind.isNotEmpty) kind].join(' · '),
           if (money != null && number != null) l10n.meCalendarInvoiceLine(number, money),
         ].join('\n'),
       ),

@@ -65,6 +65,19 @@ begin
       from public.invoice_reminders rm join public.invoices i on i.id = rm.invoice_id
       join received g on g.workspace_id = i.workspace_id and g.financial_subject_id = i.member_id
      where i.voided_at is null and rm.sent_at >= p_from and rm.sent_at < p_to
+    union all
+    -- #4735 M3: the person's own meetings, those they organise and those they were invited to and did not decline; a
+    -- meeting called off stays, said so, so that every invitee learns it. A meeting belongs to no business.
+    select 'meeting', mt.id, null::uuid, true, mt.starts_at, mt.ends_at, mt.title,
+           case when mt.cancelled_at is not null then 'cancelled'
+                when mt.organiser = p_me then 'organiser'
+                else coalesce(gu.answer, 'pending') end,
+           null, null, null
+      from public.me_meetings mt
+      left join public.me_meeting_guests gu on gu.meeting_id = mt.id and gu.user_id = p_me
+     where (mt.organiser = p_me or (gu.user_id is not null and gu.answer <> 'declined'
+                                    and not public.account_blocked_between(mt.organiser, p_me)))
+       and mt.starts_at < p_to and mt.ends_at > p_from
   ),
   page as (
     select it.*, it.kind || ':' || it.id::text as key from items it
@@ -73,13 +86,13 @@ begin
      limit v_limit + 1
   )
   select coalesce(jsonb_agg(jsonb_build_object(
-           'kind', p.kind, 'id', p.id, 'business_id', p.workspace_id, 'business', w.name, 'member', p.member,
+           'kind', p.kind, 'id', p.id, 'business_id', p.workspace_id, 'business', coalesce(w.name, ''), 'member', p.member,
            'at', p.at, 'until', p.until, 'title', p.title, 'state', p.state, 'amount_minor', p.amount_minor,
            'currency', p.currency, 'number', p.number, 'key', p.key,
-           'day', (p.at at time zone w.timezone)::date) order by p.at, p.key), '[]'::jsonb),
+           'day', (p.at at time zone coalesce(w.timezone, 'UTC'))::date) order by p.at, p.key), '[]'::jsonb),
          count(*)
     into v_items, v_count
-    from page p join public.workspaces w on w.id = p.workspace_id;
+    from page p left join public.workspaces w on w.id = p.workspace_id;
 
   if v_count > v_limit then
     v_items := v_items - v_limit;

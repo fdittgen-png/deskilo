@@ -29,6 +29,10 @@ import 'lint_sources.dart';
 /// `function` re-created after being patched, each verified by hand.
 /// Recorded as `function@recreating-migration`.
 const _reviewed = {
+  // #4735 M3: 1134 restates export_my_personal_data_v1 from pg_get_functiondef on the dev project (8 Dec), carrying
+  // 0616's, 0670's and 0801's patches (presence, birthday, personal invoice groups); a line diff of the live body
+  // against 1134's is the meetings and the invitations added at its end, nothing else.
+  'export_my_personal_data_v1@1134',
   // #4736: 1126 restates standalone_invoice_issue_core from the snapshot of the LIVE body
   // (supabase/schema/functions/, written from pg_get_functiondef after 1114), carrying 1114's patch (the draft's payment
   // terms in force while the invoice is written: both set_config lines) and adding only the seller's sales order (BT-14);
@@ -455,7 +459,6 @@ const _overPatchCeiling = <String, int>{
   'create_workspace_twin': 3,
   'delete_plan_object': 3,
   'deployable_entities': 7,
-  'export_my_personal_data_v1': 3,
   'export_workspace_configuration': 15,
   'import_floor_plan_v3': 3,
   'import_workspace_configuration': 21,
