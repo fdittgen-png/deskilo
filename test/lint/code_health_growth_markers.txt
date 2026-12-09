@@ -29,7 +29,6 @@ lib/features/workspace/domain/workspace_feature.dart :: #4623: salesOrders (+1),
 lib/core/help/help_anchors.dart :: #4623: the sales orders' anchor (+1), as the budget's reason says
 lib/features/task_recorder/domain/coverage_manifest.dart :: #4623: the sales orders' three routes (+3), as the budget's reason says
 lib/features/workspace/domain/workspace_feature.dart :: #4718: the useCatalogue flag (+1), as the budget's reason says
-lib/features/money/presentation/invoicing/reminder_queue_screen.dart :: #4722: the modal gate's import (+1), as the budget's reason says
 lib/features/money/presentation/till_screen.dart :: #4722: the modal gate's import (+1), as the budget's reason says
 lib/features/task_recorder/presentation/screens/task_wizard_screen.dart :: #4722: the modal gate's import (+1), as the budget's reason says
 lib/features/workspace/domain/workspace_feature.dart :: #4731: the performanceTraces flag (+1), as the budget's reason says
