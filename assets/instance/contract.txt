@@ -4851,12 +4851,12 @@ routine public.mcp_usage_summary_workspace(p_workspace_id uuid) -> jsonb | funct
 routine public.mcp_uuid_arg(p_args jsonb, p_key text, p_required boolean) -> uuid | function | invoker | immutable | exec:service_role | body:8e8deb6fc5c3
 routine public.mcp_workspace_context(p_workspace_id uuid) -> jsonb | function | invoker | stable | exec:service_role | body:de063ca7a958
 routine public.me_calendar_feed_caller() -> uuid | function | definer | stable | exec:service_role | body:c84e872988ce
-routine public.me_calendar_feed_read_v1(p_token text) -> jsonb | function | definer | stable | exec:service_role | body:3ead8f35e437
+routine public.me_calendar_feed_read_v1(p_token text) -> jsonb | function | definer | stable | exec:service_role | body:105490b04546
 routine public.me_calendar_feed_revoke_v1() -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:8bc61bd040a9
 routine public.me_calendar_feed_rotate_v1(p_detail text, p_busy_label text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:f832ae465b39
 routine public.me_calendar_feed_set_v1(p_detail text, p_busy_label text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:7480d2dba6ad
 routine public.me_calendar_feed_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:afba9173f5db
-routine public.me_calendar_page(p_me uuid, p_from timestamp with time zone, p_to timestamp with time zone, p_after_at timestamp with time zone, p_after_key text, p_limit integer) -> jsonb | function | definer | stable | exec:service_role | body:10945ab87851
+routine public.me_calendar_page(p_me uuid, p_from timestamp with time zone, p_to timestamp with time zone, p_after_at timestamp with time zone, p_after_key text, p_limit integer) -> jsonb | function | definer | stable | exec:service_role | body:044924c1f38a
 routine public.me_calendar_v1(p_from timestamp with time zone, p_to timestamp with time zone, p_after_at timestamp with time zone, p_after_key text, p_limit integer) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:3de9c4f4511d
 routine public.me_meeting_answer_v1(p_meeting uuid, p_answer text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:d922a13986ba
 routine public.me_meeting_caller() -> uuid | function | definer | stable | exec:service_role | body:69773ef96a78
