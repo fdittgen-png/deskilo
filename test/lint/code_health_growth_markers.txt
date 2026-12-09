@@ -17,7 +17,6 @@ lib/features/workspace/domain/workspace_feature.dart :: #4561: goodsDelivery (+1
 lib/features/workspace/domain/workspace_feature.dart :: #4369: counterTseDe (+1), as the budget's reason says
 lib/features/workspace/domain/workspace_feature.dart :: #4371: counterIscaFr (+1), as the budget's reason says
 lib/features/workspace/domain/workspace_feature.dart :: #3633: sessionPasses (+1), as the budget's reason says
-lib/features/calendar/presentation/screens/calendar_hub_screen.dart :: #3636: the classes in the calendar (+5), as the budget's reason says
 lib/features/workspace/domain/workspace_feature.dart :: #4620: mainActivitiesOrder (+1), as the budget's reason says
 lib/features/workspace/domain/workspace_feature.dart :: #4621: businessesSummary (+1), as the budget's reason says
 lib/features/task_recorder/domain/coverage_manifest.dart :: #4621: /businesses (+1), as the budget's reason says

@@ -282,7 +282,7 @@ class LegalPartyFields extends StatelessWidget {
                 color: Theme.of(context).colorScheme.onSurfaceVariant,
               ),
         ),
-        const SizedBox(height: AppSpacing.md),
+        const FormGap(),
         // #484 — associations invoice differently: no B2B clause
         // defaults, RNA instead of a trade register, an exemption
         // mention instead of VAT.
@@ -311,7 +311,7 @@ class LegalPartyFields extends StatelessWidget {
             anchor: HelpAnchor.legalSellerKind,
           ),
         ]),
-        const SizedBox(height: AppSpacing.md),
+        const FormGap(),
         // #1916 — the customers' capacity decides the clauses, not the
         // seller's legal form; a member's own capacity wins.
         Text(l10n.invoiceLegalCustomerCapacityField),
@@ -336,7 +336,7 @@ class LegalPartyFields extends StatelessWidget {
                 color: Theme.of(context).colorScheme.onSurfaceVariant,
               ),
         ),
-        const SizedBox(height: AppSpacing.md),
+        const FormGap(),
       ],
     );
   }
