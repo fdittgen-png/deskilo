@@ -16,25 +16,14 @@ import '../../../core/features/enabled_feature_keys.dart';
 import '../../../core/files/file_names.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/time/clock.dart';
-import '../../../core/time/workspace_time.dart';
-import '../../../core/trace/guarded.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../workspace/providers/workspace_providers.dart';
-import '../application/jurisdiction/installed_vat_filings.dart';
-import '../application/originals_summary.dart';
-import '../domain/accountant_csv.dart';
-import '../domain/accountant_handoff.dart';
 import '../domain/accounting_connection.dart';
 import '../domain/accounting_journals.dart';
 import '../domain/accounting_targets_saft.dart';
-import '../domain/accounting_view.dart';
-import '../domain/archive_bundle.dart';
-import '../domain/audit_trail.dart';
 import '../domain/document_numbering.dart';
 import '../domain/export_year.dart';
-import '../domain/fr_ereporting.dart';
-import '../domain/invoice_line_text.dart';
 import '../domain/invoice_queries.dart';
 import '../domain/report_data.dart';
 import '../domain/vat_account.dart';
@@ -43,29 +32,27 @@ import '../providers/book_period_providers.dart';
 import '../providers/book_profile_providers.dart';
 import '../providers/money_providers.dart';
 import '../providers/vat_declaration_providers.dart';
+import 'accounting_export_accountant.dart';
+import 'accounting_export_archive.dart';
 import 'accounting_export_bc.dart';
 import 'accounting_export_context.dart';
+import 'accounting_export_e_reporting.dart';
 import 'accounting_export_fec.dart';
 import 'accounting_export_german.dart';
-import 'accounting_export_handover.dart';
 import 'accounting_export_journal.dart';
 import 'accounting_export_saft.dart';
+import 'accounting_export_saft_audit.dart';
 import 'accounting_export_sage.dart';
 import 'accounting_export_sage50_ca.dart';
 import 'accounting_export_swiss.dart';
 import 'accounting_export_xero.dart';
-import 'bank_reconciliation_archive.dart';
 import 'e_invoice_identity.dart';
 import 'export_year_books.dart';
-import 'fr_ereporting_blocked_text.dart';
 import 'invoice_actions.dart';
 import 'invoice_documents.dart';
-import 'invoice_original_document.dart';
 import 'report_strings_l10n.dart';
 import 'vat_report_actions.dart';
-import 'widgets/accountant_handoff_preflight.dart';
 import 'widgets/accounting_export_sheet.dart';
-import 'widgets/export_accounts_dialogs.dart';
 
 /// THE ACCOUNTING EXPORT, one run: [start] gathers the books and asks
 /// which format, then the format's own method writes the file.
@@ -134,6 +121,9 @@ class AccountingExportRun {
   DocumentNumbering get repo => ref.read(documentNumberingProvider);
 
   void refreshSources() => ref.invalidate(memberNamesProvider); // #3680 Retry
+
+  /// True while the space this run exports is still the selected one.
+  bool get stillTheSelectedSpace => ref.read(currentWorkspaceProvider).value?.id == workspace.id;
 
   /// Gathers the books, asks which format and for its details, and
   /// exports.
@@ -209,7 +199,7 @@ class AccountingExportRun {
     // #3334 -- the writer family the format declares, not its id.
     switch (format.kind) {
       case ExportKind.fec:
-        await _fec();
+        await fecExport();
       case ExportKind.datev: await datevExport();
       case ExportKind.sage: await sageExport();
       case ExportKind.xeroInvoices: await xeroInvoiceFileExport();
@@ -217,18 +207,18 @@ class AccountingExportRun {
         await swissJournalExport(SwissJournalLayout.kmu, stem: 'mwst buchungen');
       case ExportKind.swissBanana:
         await swissJournalExport(SwissJournalLayout.banana, stem: 'banana');
-      case ExportKind.saftPortugal: await _safT(portugal: true);
-      case ExportKind.saft: await _safT(portugal: false);
+      case ExportKind.saftPortugal: await safTExport(portugal: true);
+      case ExportKind.saft: await safTExport(portugal: false);
       case ExportKind.accountantCsv:
-        await _accountantCsv();
+        await accountantCsvExport();
       case ExportKind.archiveBundle:
-        await _bundle();
+        await archiveBundleExport();
       case ExportKind.gobd:
         await gobdExport();
       case ExportKind.frEReporting:
-        await _frEReporting();
+        await frEReportingExport();
       case ExportKind.auditTrail:
-        await _auditTrail();
+        await auditTrailExport();
       case ExportKind.bookReport:
         await fecActions.bookReport(format.id, posted, letterhead: {'workspace': workspace.name,
             'workspace_address': workspace.address, 'currency': workspace.currencyCode, ...legalMentionData(words, workspace, reference: taxReference)});
@@ -256,299 +246,4 @@ class AccountingExportRun {
   FecJournals get journals => accountingJournalsOf(workspace.accountingJournals); // #3470: one read for every file
 
   String named(String stem) => '${safeFileSlug('$stem ${workspace.name} $label')}.${format.extension}';
-
-  Future<void> _fec() async {
-    // #2365 — a local book's FEC is its postings, on its own chart.
-    if (posted case final journal?) return fecActions.exportPosted(journal, save: save);
-    if (!fecActions.currencyAllowed()) return;
-    // The owner's own VAT account (0072) if they set one — the dialog
-    // is where it can still be corrected.
-    final accounts = await showFecAccountsDialog(
-      context,
-      initial: fecAccountsOf(reference: taxReference, journals: journals,
-          vat: workspace.vatAccount.isEmpty ? null : workspace.vatAccount),
-    );
-    if (accounts == null || !context.mounted) return;
-    await runGuarded(
-      context,
-      domain: 'money',
-      message: 'FEC export failed',
-      errorText: l10n.workspaceGenericError,
-      action: () => save(
-        documentFec(accounts),
-        fecFileName(company.legalId, DateTime(year, 12, 31),
-            development: development),
-      ),
-    );
-  }
-
-  Future<void> _safT({required bool portugal}) async {
-    // #669 — the generic file can carry derived postings, which is
-    // what makes it importable rather than merely readable. Offered,
-    // never assumed: it needs an account mapping, and inventing one
-    // is the thing this whole feature refuses to do.
-    //
-    // NOT offered for Portugal. Under TaxAccountingBasis 'F' the
-    // ledger sections are not part of the declaration at all, so
-    // adding them would break the very thing that makes that file
-    // valid.
-    String file({SafTLedgerAccounts? accounts, List<Posting>? posted}) => buildSafTFile(SafTRequest(
-          invoices: exported, matches: matches, company: company, currency: workspace.currencyCode,
-          softwareVersion: safTSoftwareVersion, createdAt: now,
-          lineText: invoiceLineTextOfBooks(words, exported, liveAssociation: association),
-          fallbackDescription: l10n.featureInvoicing,
-          profile: portugal ? SafTProfile.portugal : SafTProfile.generic,
-          ledgerAccounts: accounts, bookPostings: posted, reference: taxReference, journalCode: journalCodeOf(journals)));
-    // #2365 — a local book's ledger is its postings; no mapping is asked.
-    if (posted case final journal?) {
-      return exportGenericJournal(context,
-          () async => writtenWith(journal, (b) => file(posted: b.postings)),
-          save: (content) => save(content, named('saf-t')));
-    }
-    SafTLedgerAccounts? postings;
-    if (!portugal) {
-      final accounts = await showSafTLedgerDialog(
-        context,
-        initial: fecAccountsOf(reference: taxReference, journals: journals,
-          vat: workspace.vatAccount.isEmpty ? null : workspace.vatAccount),
-      );
-      if (!context.mounted) return;
-      // The dialog distinguishes "no postings" from "cancelled": a
-      // dismissed dialog aborts, choosing documents-only proceeds.
-      if (accounts case final chosen?) {
-        postings = chosen.withPostings
-            ? SafTLedgerAccounts(
-                customers: chosen.accounts.customers,
-                revenue: chosen.accounts.revenue,
-                bank: chosen.accounts.bank,
-                vat: chosen.accounts.vat, writeOff: chosen.accounts.writeOff,
-              )
-            : null;
-      } else {
-        return;
-      }
-    }
-    await runGuarded(
-      context,
-      domain: 'money',
-      message: 'accounting export failed',
-      errorText: l10n.workspaceGenericError,
-      action: () => save(file(accounts: postings), named(portugal ? 'saft pt' : 'saf-t')),
-    );
-  }
-
-  Future<void> _accountantCsv() async {
-    await runGuarded(
-      context,
-      domain: 'money',
-      message: 'accountant CSV export failed',
-      errorText: l10n.workspaceGenericError,
-      action: () async {
-        // #1640 — the file and its report are built first, shown, and
-        // saved only on an explicit Save with nothing blocking.
-        final csv = buildAccountantCsv(
-          invoices: exported,
-          matches: matches,
-          generatedAt: now,
-          workspaceName: workspace.name,
-        );
-        final report = buildAccountantHandoff(
-          invoices: exported,
-          matches: matches,
-          csv: csv,
-          generatedAt: now,
-        ).quoting(await handoffTransfers());
-        if (!context.mounted) return;
-        if (!await showAccountantHandoffPreflight(context, report)) return;
-        // #1640 — a bounded recheck: the same documents read again from
-        // the server must give the same fingerprint, in the same space,
-        // or the reviewed file no longer describes the books.
-        // #2365 — both sides cut to the file's documents: the export's
-        // matches are its source's, not every year's.
-        final ids = {for (final i in invoices) i.id};
-        final fresh = accountingView(
-          [
-            for (final i in await invoiceQueries.fetchInvoices(workspace.id))
-              if (ids.contains(i.id)) i,
-          ],
-          await invoiceQueries.fetchInvoiceMatches(workspace.id),
-        );
-        if (!context.mounted) return;
-        final kept = {for (final i in exported) i.id};
-        if (ref.read(currentWorkspaceProvider).value?.id != workspace.id ||
-            accountantScopeDigest(fresh.invoices, fresh.matches, kept) !=
-                accountantScopeDigest(exported, matches, kept)) {
-          AppSnack.error(
-            context,
-            l10n.handoffChanged,
-          );
-          return;
-        }
-        // The CSV and its report travel together.
-        final stem = safeFileSlug('accounting ${workspace.name} $label');
-        final bytes = accountantHandoffArchive(
-          csv: csv,
-          csvName: '$stem.csv',
-          report: report,
-        );
-        if (!context.mounted) return;
-        await savePdfToDownloads(context, ref,
-            bytes: bytes, fileName: '$stem.zip');
-      },
-    );
-  }
-
-  Future<void> _bundle() async {
-    // #957 — the fiscal year in one download: every invoice as PDF/A-3
-    // with its embedded e-invoice, the register with each document's
-    // integrity word, the FEC on the default accounts, the audit trail.
-    await runGuarded(
-      context,
-      domain: 'money',
-      message: 'archive bundle failed',
-      errorText: l10n.workspaceGenericError,
-      action: () async {
-        // #2365 — a local book's archive carries its posted FEC, the one
-        // the FEC export writes; a role left unmapped stops the archive.
-        if (fecActions.archiveYearBlocked(archiveYears)) return;
-        final yearInvoices = exported;
-        // #1154 — the signature checks are independent server calls:
-        // all of them in flight at once, not one round-trip per invoice.
-        // PDF generation stays sequential to limit memory.
-        final verdicts = await Future.wait<String>(
-          yearInvoices.map((i) => repo.verifyInvoiceSignature(i.id)),
-        );
-        // #2377 — a Swiss archive's procedures, or null: refused, said.
-        final procedures = await archiveProcedures();
-        if (procedures == null) return;
-        final vatFiles = await vatAccountFiles();
-        if (!context.mounted) return;
-        final files = {...vatFiles, ...procedures, ...await BankReconciliationArchive(context, ref).build(workspaceId: workspace.id, year: year)};
-        // #2377 — every file already handed out for the year, with who and when.
-        final exports = await ref.read(bookPeriodCommandProvider).exportLog(workspace.id, year);
-        if (!context.mounted) return;
-        final integrity = <String, String>{
-          for (var i = 0; i < yearInvoices.length; i++)
-            yearInvoices[i].id: verdicts[i],
-        };
-        final vouchers = <String, Map<String, List<int>>>{};
-        final filed = <String, FiledVoucher>{};
-        for (final invoice in yearInvoices) {
-          // #3853 — the stored original, made first if it is missing; an invoice
-          // issued before originals were kept renders as before.
-          final pdf = filed[invoice.id] = await InvoiceDocumentFlow(context, ref).voucherOf(invoice,
-              seller: sellerOf(invoice, workspace), buyer: buyerOf(invoice, workspace), iban: workspaceIban(workspace));
-          // #1885 — a document that did not render ends the bundle: an
-          // archive missing an invoice must never be saved as complete.
-          if (pdf.bytes.isEmpty) return;
-          files['invoices/${pdf.fileName}'] = pdf.bytes;
-          vouchers[invoice.id] = {'invoices/${pdf.fileName}': pdf.bytes};
-        }
-        files.addAll(originalsSummaryFiles(withoutOriginal(yearInvoices, filed))); // #4120 — filed without their original, named
-        files['register.csv'] = textBytes(buildInvoiceRegisterCsv(yearInvoices, integrity: integrity));
-        final events = buildAuditEvents(invoices: yearInvoices, matches: matches, ledger: ledger,
-            exports: exports, memberNames: memberNames);
-        files.addAll(await readableHandover(vouchers: vouchers, auditEvents: events));
-        files['audit-trail.csv'] = textBytes(buildAuditTrailCsv(
-          events: events,
-          generatedAt: now,
-          workspaceName: workspace.name,
-          source: books.revisions, currencyCode: workspace.currencyCode,
-        ));
-        final fecAccounts = fecAccountsOf(reference: taxReference, journals: journals,
-          vat: workspace.vatAccount.isEmpty ? null : workspace.vatAccount);
-        if (!context.mounted || !await fecActions.addYearFec(files, country: country, years: archiveYears, year: year,
-            documents: (thirdParties: {fecAccounts.customers}, fec: () => buildFecFile(FecRequest(
-          dayOf: workspaceDayOf,
-          reference: taxReference,
-          currency: workspace.currencyCode, invoices: yearInvoices,
-          matches: matches,
-          company: company,
-          accounts: fecAccounts,
-          lineText: invoiceLineTextOfBooks(words, yearInvoices, liveAssociation: association),
-          ledger: ledger,
-          memberNames: memberNames,
-          repartitions: repartitions,
-          taxPoints: taxPoints,
-        )))) || !context.mounted) {
-          return;
-        }
-        // #2377 — the manifest names every member's digest; the archive's
-        // own digest is logged with who downloaded it and when.
-        final bytes = zipBundle(withManifest(withRetentionNotice(files, country, year)));
-        final handedOut = await savePdfToDownloads(
-          context,
-          ref,
-          bytes: bytes,
-          fileName: archiveBundleFileName(company.legalId, year, development: development),
-        );
-        // A download that did not happen is no access to the books.
-        if (!handedOut) return;
-        await ref.read(bookPeriodCommandProvider).logExportBytes(workspace.id,
-            formatId: format.id, year: year, bytes: bytes, counts: (rows: files.length, documents: yearInvoices.length));
-      },
-    );
-  }
-
-  Future<void> _frEReporting() async {
-    // #2358 — the month of the latest invoice: transactions on the
-    // invoice date, payments on receipts (the French default) unless
-    // the workspace opted for the débits.
-    final last = invoices.map((i) => i.issuedAt).reduce((a, b) => a.isAfter(b) ? a : b);
-    final month = WorkspaceTime.dateOf(last);
-    await runGuarded(
-      context,
-      domain: 'money',
-      message: 'France e-reporting export failed',
-      action: () async {
-        final report = frEReport(
-          exported,
-          start: DateTime(month.year, month.month),
-          end: DateTime(month.year, month.month + 1, 0),
-          reference: taxReference, dayOf: workspaceDayOf,
-          matches: matches,
-          instalments: books.instalments,
-          basis: EReportingBasis(homeCountry: eReportingCountry,
-            onReceipts: workspaceTaxPointBasis(workspace.invoiceLegal, workspace.countryCode, reference: taxReference).onReceipts),
-          currency: workspace.currencyCode,
-        );
-        // #4163 -- a report that cannot sort a document is not written.
-        if (!report.isComplete) {
-          if (!context.mounted) return;
-          return AppSnack.error(context, frEReportingBlockedText(l10n, report.unresolved));
-        }
-        await save(report.toXml(), named('e-reporting'));
-      },
-    );
-  }
-
-  Future<void> _auditTrail() async {
-    await runGuarded(
-      context,
-      domain: 'money',
-      message: 'audit trail export failed',
-      errorText: l10n.workspaceGenericError,
-      action: () async {
-        // The ledger is the export year's, read with the invoices in
-        // the one source response above: never a cached provider.
-        // #2377 — the files handed out for the year are accesses too.
-        final exports = await ref.read(bookPeriodCommandProvider).exportLog(workspace.id, year);
-        await save(
-          buildAuditTrailCsv(
-            events: buildAuditEvents(
-              invoices: exported,
-              matches: matches,
-              ledger: ledger,
-              exports: exports,
-              memberNames: memberNames,
-            ),
-            generatedAt: now,
-            workspaceName: workspace.name,
-            source: books.revisions, currencyCode: workspace.currencyCode,
-          ),
-          named('audit trail'),
-        );
-      },
-    );
-  }
 }
