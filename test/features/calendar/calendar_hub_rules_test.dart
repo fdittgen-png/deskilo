@@ -65,10 +65,10 @@ void main() {
       _item('b', WorkspaceTime.at(2026, 9, 4, 10), CalendarKind.reservation),
     ]);
     test('the agenda and the week show the whole page', () {
-      expect(calendarFeedPage(_at(CalendarView.week, DateTime(2026, 9, 3)), page), same(page));
+      expect(calendarFeedPage(_at(CalendarView.week, DateTime(2026, 9, 3)), page, WorkspaceTime.dateOf), same(page));
     });
     test("the month shows the selected day's items, and keeps whose page it is and what is locked", () {
-      final shown = calendarFeedPage(_at(CalendarView.month, DateTime(2026, 9, 3)), page);
+      final shown = calendarFeedPage(_at(CalendarView.month, DateTime(2026, 9, 3)), page, WorkspaceTime.dateOf);
       expect(shown.items.map((i) => i.id), ['a']);
       expect(shown.subjectMemberId, 'm-1');
       expect(shown.locked, page.locked);
@@ -80,7 +80,7 @@ void main() {
       _item('a', WorkspaceTime.at(2026, 9, 3, 9), CalendarKind.reservation),
       _item('b', WorkspaceTime.at(2026, 9, 3, 15), CalendarKind.invoice),
       _item('c', WorkspaceTime.at(2026, 9, 5, 9), CalendarKind.reservation),
-    ]);
+    ], WorkspaceTime.dateOf);
     expect(markers.counts, {DateTime(2026, 9, 3): 2, DateTime(2026, 9, 5): 1});
     expect(markers.groups[DateTime(2026, 9, 3)], {CalendarKind.reservation.group, CalendarKind.invoice.group});
     expect(markers.groups[DateTime(2026, 9, 5)], {CalendarKind.reservation.group});

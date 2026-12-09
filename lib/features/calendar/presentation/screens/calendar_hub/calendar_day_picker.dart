@@ -20,6 +20,7 @@ class CalendarDayPicker extends ConsumerWidget {
     required this.today,
     required this.isDayOpen,
     required this.onSelect,
+    required this.dayOf,
   });
 
   final CalendarSelection selection;
@@ -32,9 +33,12 @@ class CalendarDayPicker extends ConsumerWidget {
   final bool Function(DateTime day)? isDayOpen;
   final ValueChanged<DateTime> onSelect;
 
+  /// The day a moment falls on, in the workspace's calendar.
+  final DateTime Function(DateTime at) dayOf;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final markers = calendarDayMarkers(page?.items ?? const <CalendarItem>[]);
+    final markers = calendarDayMarkers(page?.items ?? const <CalendarItem>[], dayOf);
     final format = ref.watch(appFormatProvider);
     final s = selection;
     return switch (s.view) {

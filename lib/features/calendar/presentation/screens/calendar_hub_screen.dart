@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/calendar/calendar_item.dart';
 import '../../../../core/help/help_hint.dart';
+import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/i18n/week_start.dart';
 import '../../../../core/l10n/context_l10n.dart';
@@ -18,6 +19,7 @@ import '../../../../core/ui/calendar/calendar_view.dart';
 import '../../../../core/ui/calendar/calendar_view_bar.dart';
 import '../../../../core/ui/controls_feed_body.dart';
 import '../../../../core/ui/loading_view.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../events/presentation/widgets/calendar_decisions.dart';
 import '../../../task_recorder/application/booking_observation.dart'
     show dateRelation;
@@ -62,7 +64,7 @@ class CalendarHubScreen extends ConsumerStatefulWidget {
   ConsumerState<CalendarHubScreen> createState() => _CalendarHubScreenState();
 }
 
-class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> {
+class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> with CalendarItemOpening {
   // ── the plain selector (flag off) ─────────────────────────────────
   late DateTime _from;
   late DateTime _to;
@@ -228,7 +230,7 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> {
       recordTaskStep(ref, RecorderActions.calendarOpenItem,
           payload: {'item_kind': opened});
     }
-    await openCalendarItem(context, ref, item,
+    await openCalendarItem(item,
         showAlerts: () => setState(() => _alerts = true),
         country: () => ref.read(currentWorkspaceProvider).value?.countryCode ?? '');
   }
@@ -307,9 +309,9 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> {
     final alerts = widget.deskAlerts ?? _alerts;
     final selector = Column(mainAxisSize: MainAxisSize.min, children: [
       ?viewBar,
-      CalendarStepBar(selection: _selection, onStep: _step, onJump: _jump),
+      CalendarStepBar(label: _stepLabel(l10n), onStep: _step, onJump: _jump),
       if (_selection.view != CalendarView.agenda) ...[
-        CalendarDayPicker(selection: _selection, page: page.value, today: _today, isDayOpen: _isDayOpen, onSelect: _selectDay),
+        CalendarDayPicker(selection: _selection, page: page.value, today: _today, isDayOpen: _isDayOpen, onSelect: _selectDay, dayOf: WorkspaceTime.dateOf),
         const CalendarLegend(),
       ],
     ]);
@@ -373,6 +375,23 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> {
         },
       );
 
+  /// The step bar's label of what is on screen: "Next 30 days · 2 Sep", "1 – 7 Sep", "September 2026".
+  String _stepLabel(AppLocalizations l10n) {
+    final format = ref.watch(appFormatProvider);
+    final s = _selection;
+    return switch (s.view) {
+      CalendarView.agenda =>
+        '${l10n.calendarAgendaRange(calendarAgendaDays)}'
+            ' · ${format.shortDate(WorkspaceTime.at(s.anchor.year, s.anchor.month, s.anchor.day, 12))}',
+      CalendarView.week => () {
+          final end = DateTime(s.weekStart.year, s.weekStart.month, s.weekStart.day + 6);
+          return '${format.shortDate(WorkspaceTime.at(s.weekStart.year, s.weekStart.month, s.weekStart.day, 12))}'
+              ' – ${format.shortDate(WorkspaceTime.at(end.year, end.month, end.day, 12))}';
+        }(),
+      CalendarView.month => format.dates(DateShape.monthYear).format(s.anchor),
+    };
+  }
+
   /// The step bar's arrows: one view back or forward.
   void _step(int by) => _move(by < 0 ? 'previous' : 'next', () => _selection = _selection.shifted(by));
 
@@ -411,7 +430,7 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> {
     // The agenda and the week list only the days that carry something (or are closed); the month's
     // single day always shows its header.
     return CalendarFeed(
-      page: calendarFeedPage(s, page),
+      page: calendarFeedPage(s, page, WorkspaceTime.dateOf),
       names: names,
       onOpen: _open,
       onRefresh: () async => ref.invalidate(calendarItemsProvider),
