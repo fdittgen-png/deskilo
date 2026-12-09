@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- #4761 (1137): a till board may be the kiosk of one level. The owner binds it; the board reads the level's places
+-- #4761 (1138): a till board may be the kiosk of one level. The owner binds it; the board reads the level's places
 -- (rooms and desks booked as a whole, then seats), each Free or Taken with the booking's local times and the next one
 -- today, and never who booked. A booking of the desk that holds a seat holds it; a booking of the level holds every
 -- place; a cancelled booking holds nothing. Another business's level, a non-owner, a board keeping a payment, a till

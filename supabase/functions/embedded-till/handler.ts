@@ -304,7 +304,7 @@ export async function handle(req: Request, deps: Deps): Promise<Response> {
     }
     case "kiosk.read": {
       // #4761 -- a kiosk reads its level: each place Free or Taken, now and next as local times, never who booked
-      // (till_terminal_kiosk_v1, migration 1137)
+      // (till_terminal_kiosk_v1, migration 1138)
       const device = str(body.device_id), secret = str(body.secret);
       if (!UUID.test(device) || !HEX64.test(secret)) return refused("pair_proof_invalid", 400);
       fn = "till_terminal_kiosk_v1";
