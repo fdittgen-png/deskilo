@@ -103,7 +103,7 @@ enum MeMeetingProblem { title, ends, starts, link, place, note, guests }
 
 /// The most guests of one meeting, the longest meeting, and the lengths of its words (as 1133 keeps them).
 const meMeetingMaxGuests = 50;
-const meMeetingMaxLength = Duration(days: 7);
+const _maxLength = Duration(days: 7);
 const _maxTitle = 200;
 const _maxPlace = 200;
 const _maxNote = 2000;
@@ -116,7 +116,7 @@ Set<MeMeetingProblem> meMeetingProblems(MeMeetingDraft draft, {required DateTime
   final link = draft.link.trim();
   return {
     if (title.isEmpty || title.length > _maxTitle) MeMeetingProblem.title,
-    if (!draft.endsAt.isAfter(draft.startsAt) || draft.endsAt.difference(draft.startsAt) > meMeetingMaxLength)
+    if (!draft.endsAt.isAfter(draft.startsAt) || draft.endsAt.difference(draft.startsAt) > _maxLength)
       MeMeetingProblem.ends,
     if (!keptTimes && draft.startsAt.isBefore(now.subtract(const Duration(hours: 1)))) MeMeetingProblem.starts,
     if (link.isNotEmpty && (!link.startsWith('https://') || link.length > _maxLink)) MeMeetingProblem.link,

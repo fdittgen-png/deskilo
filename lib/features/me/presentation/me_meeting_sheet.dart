@@ -24,12 +24,11 @@ Future<void> showMeMeetingSheet(BuildContext context, String id) => showAppSheet
   context: context,
   isScrollControlled: true,
   useSafeArea: true,
-  builder: (_) => MeMeetingSheet(id: id),
+  builder: (_) => _MeMeetingSheet(id: id),
 );
 
-@visibleForTesting
-class MeMeetingSheet extends ConsumerWidget {
-  const MeMeetingSheet({super.key, required this.id});
+class _MeMeetingSheet extends ConsumerWidget {
+  const _MeMeetingSheet({required this.id});
 
   final String id;
 

@@ -5,15 +5,14 @@
 // (meMeetingProblems); a guest the server no longer lets the person invite is said so above the buttons.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/time/clock.dart';
-import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/open_modal.dart';
 import '../../../l10n/app_localizations.dart';
+import '../application/me_meeting_commands.dart';
 import '../domain/me_meeting.dart';
 import '../providers/me_calendar_providers.dart';
 import 'me_meeting_guests.dart';
@@ -55,16 +54,13 @@ Future<bool> showMeMeetingForm(BuildContext context, WidgetRef ref, {DateTime? d
           _fieldOf(p): _sentenceOf(l10n, p),
       },
       onSubmit: () async {
-        try {
-          await ref.read(meMeetingCommandsProvider).save(draft(), now: ref.read(clockProvider).now(), keptTimes: kept());
-          return null;
-        } on PostgrestException catch (e, st) {
-          TraceLogger.instance.error('me', 'meeting save refused', error: e, stackTrace: st);
-          return e.code == 'DKN03' ? l10n.meMeetingGuestUnavailable : l10n.meMeetingSaveFailed;
-        } on Object catch (e, st) {
-          TraceLogger.instance.error('me', 'meeting save failed', error: e, stackTrace: st);
-          return l10n.meMeetingSaveFailed;
-        }
+        final saved = await ref.read(meMeetingCommandsProvider).save(draft(), now: ref.read(clockProvider).now(), keptTimes: kept());
+        return switch (saved) {
+          MeMeetingSaved.saved => null,
+          MeMeetingSaved.guestUnavailable => l10n.meMeetingGuestUnavailable,
+          // validate() shows a broken rule under its field before this runs
+          MeMeetingSaved.broken || MeMeetingSaved.failed => l10n.meMeetingSaveFailed,
+        };
       },
       builder: (context, refresh) => [
         AppTextField(
@@ -86,6 +82,7 @@ Future<bool> showMeMeetingForm(BuildContext context, WidgetRef ref, {DateTime? d
           },
         ),
         const FormGap(),
+        // recorder-key-exempt: a data callback; its two time buttons carry keys
         _Times(when: when, onChanged: refresh),
         const FormGap(),
         AppTextField(
@@ -117,6 +114,7 @@ Future<bool> showMeMeetingForm(BuildContext context, WidgetRef ref, {DateTime? d
         const FormGap(),
         MeMeetingGuests(
           guests: guests,
+          // recorder-key-exempt: a data callback; its chips and its button carry keys
           onChanged: (next) {
             guests = next;
             refresh();

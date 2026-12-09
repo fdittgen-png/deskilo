@@ -106,9 +106,27 @@ class DemoMeCalendarRepository implements MeCalendarRepository {
     }
   }
 
+  /// The persona's meetings: of no business.
+  Iterable<MeCalendarItem> _meetings(DateTime from, DateTime to) sync* {
+    for (final m in meetings?.calendarMeetings(from, to) ?? const <Never>[]) {
+      yield MeCalendarItem(
+        kind: MeCalendarKind.meeting,
+        id: m.id,
+        businessId: '',
+        business: '',
+        member: true,
+        at: m.startsAt,
+        until: m.endsAt,
+        title: m.title,
+        state: m.state,
+        key: '${MeCalendarKind.meeting.wire}:${m.id}',
+      );
+    }
+  }
+
   @override
   Future<MeCalendarPage> page(DateTime from, DateTime to, {MeCalendarCursor? after, int limit = 200}) async {
-    final all = [..._bookings(from, to), ..._received(from, to), ...?meetings?.calendarItems(from, to)]
+    final all = [..._bookings(from, to), ..._received(from, to), ..._meetings(from, to)]
       ..sort((a, b) {
         final c = a.at.compareTo(b.at);
         return c != 0 ? c : a.key.compareTo(b.key);

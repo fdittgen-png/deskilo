@@ -1209,6 +1209,8 @@ const Set<String> uiKeys = {
   'demo-map-1',
   'demo-map-revenue',
   'demo-map-vat-20',
+  'demo-meeting-1',
+  'demo-meeting-2',
   'demo-meeting-room',
   'demo-member',
   'demo-member-owner',

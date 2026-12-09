@@ -4,7 +4,6 @@
 // invites the people it shares a house with (every one of them allows it in the Demo); a new time asks every guest
 // again; a meeting called off stays in its calendar, said so; a declined one leaves the guest's calendar. Seeded with
 // one meeting the persona organises tomorrow and one it is invited to the day after.
-import '../../../features/me/domain/me_calendar.dart';
 import '../../../features/me/domain/me_meeting.dart';
 import '../demo_clock.dart';
 import '../demo_fixture.dart';
@@ -136,24 +135,23 @@ class DemoMeMeetings implements MeMeetingRepository {
     m.guests[_me] = answer;
   }
 
-  /// The persona's meetings in [from]..[to], as its calendar shows them (a declined one is not).
-  Iterable<MeCalendarItem> calendarItems(DateTime from, DateTime to) sync* {
+  /// The persona's meetings in [from]..[to], as its calendar shows them (a declined one is not): [state] is
+  /// `cancelled`, `organiser` or the persona's answer.
+  Iterable<({String id, String title, DateTime startsAt, DateTime endsAt, String state})> calendarMeetings(
+    DateTime from,
+    DateTime to,
+  ) sync* {
     for (final m in _meetings) {
       final mine = m.organiser == _me;
       final answer = m.guests[_me];
       if (!mine && (answer == null || answer == MeMeetingAnswer.declined)) continue;
       if (!m.draft.startsAt.isBefore(to) || !m.draft.endsAt.isAfter(from)) continue;
-      yield MeCalendarItem(
-        kind: MeCalendarKind.meeting,
+      yield (
         id: m.id,
-        businessId: '',
-        business: '',
-        member: true,
-        at: m.draft.startsAt,
-        until: m.draft.endsAt,
         title: m.draft.title,
+        startsAt: m.draft.startsAt,
+        endsAt: m.draft.endsAt,
         state: m.cancelled ? 'cancelled' : (mine ? 'organiser' : answer!.wire),
-        key: '${MeCalendarKind.meeting.wire}:${m.id}',
       );
     }
   }

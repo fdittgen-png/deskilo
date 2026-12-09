@@ -145,9 +145,9 @@ void main() {
     test('a draft that breaks a rule is not sent', () async {
       final meetings = _Meetings(_meeting());
       final commands = MeMeetingCommands(meetings);
-      expect(await commands.save(_draft(title: ''), now: _now), isNull);
+      expect(await commands.save(_draft(title: ''), now: _now), MeMeetingSaved.broken);
       expect(meetings.saved, isEmpty);
-      expect(await commands.save(_draft(), now: _now), 'm-new');
+      expect(await commands.save(_draft(), now: _now), MeMeetingSaved.saved);
     });
   });
 
@@ -221,9 +221,9 @@ void main() {
 
       final from = mine.startsAt.subtract(const Duration(days: 1));
       final to = mine.startsAt.add(const Duration(days: 5));
-      expect(demo.calendarItems(from, to).map((i) => i.id), containsAll(['demo-meeting-1', 'demo-meeting-2']));
+      expect(demo.calendarMeetings(from, to).map((m) => m.id), containsAll(['demo-meeting-1', 'demo-meeting-2']));
       await demo.answer('demo-meeting-2', MeMeetingAnswer.declined);
-      expect(demo.calendarItems(from, to).map((i) => i.id), isNot(contains('demo-meeting-2')));
+      expect(demo.calendarMeetings(from, to).map((m) => m.id), isNot(contains('demo-meeting-2')));
     });
 
     test('only people the persona shares a house with can be invited', () async {
