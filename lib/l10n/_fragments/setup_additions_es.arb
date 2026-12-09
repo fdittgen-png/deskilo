@@ -1,0 +1,19 @@
+{
+  "setupAdditionsTitle": "Complementos",
+  "setupAdditionDoorTablet": "Una tableta en la entrada",
+  "setupAdditionDoorTabletDesc": "Los miembros se registran en la entrada con una credencial, un código QR o su foto.",
+  "setupAdditionPaymentReminders": "Recordatorios de pago",
+  "setupAdditionPaymentRemindersDesc": "Recordatorios de facturas impagadas, según un calendario, por correo.",
+  "setupAdditionCarnets": "Bonos",
+  "setupAdditionCarnetsDesc": "Bonos de visitas prepagados, vendidos y usados.",
+  "setupAdditionGuestPasses": "Pases de invitado",
+  "setupAdditionGuestPassesDesc": "Pases para los invitados de los miembros.",
+  "setupAdditionReportDesign": "Diseño de documentos",
+  "setupAdditionReportDesignDesc": "Sus propios diseños y textos para facturas y cartas.",
+  "setupAdditionStock": "Existencias",
+  "setupAdditionStockDesc": "Mercancías en existencias: lotes, recuentos, etiquetas y entregas.",
+  "setupAdditionCustom": "Personalizado: algunas de sus funciones están activas y otras no; queda así hasta que lo cambie.",
+  "setupAdditionSuggested": "Propuesto con sus facturas: actívelo si lo necesita.",
+  "setupAdditionConflict": "Necesita antes: {features}",
+  "setupAdditionUnsupported": "Desconocido para esta versión de la aplicación: se conserva tal cual."
+}

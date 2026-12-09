@@ -31,38 +31,10 @@ const List<SetupLevel> purchasesLevels = [
       WorkspaceFeature.purchaseAnalytics,
       WorkspaceFeature.foreignCurrencyPurchases,
       WorkspaceFeature.purchaseOrders,
-      // #3824 — the goods ledger: what is bought and kept on a shelf; #4561 its goods leave on deliveries.
-      WorkspaceFeature.stockManagement, WorkspaceFeature.goodsDelivery,
-      // #4169 — lots and expiry on those goods.
-      WorkspaceFeature.stockLots,
-      // #4171 — a delivery put away into stock.
-      WorkspaceFeature.stockReceiving,
-      // #4170 — goods taken out for use or as a loss.
-      WorkspaceFeature.stockTakeOut,
-      // #4294 — reorder points, low-stock alerts and the replenishment list.
-      WorkspaceFeature.stockReorder,
-      // #4172 — bounded returns and corrections of stock movements.
-      WorkspaceFeature.stockReturns,
-      // #4172 — counts of stock, approved before they move it.
-      WorkspaceFeature.stockCounts,
-      // #4295 — scheduled cycle counts; #4537 — a count's coded reasons.
-      WorkspaceFeature.stockCycleCounts, WorkspaceFeature.stockCountReasons,
-      // #4361 item groups; #4523 shelf labels and price tags.
-      WorkspaceFeature.stockItemGroups, WorkspaceFeature.stockLabels,
-      // #4362 — RFID tags.
-      WorkspaceFeature.stockTags,
-      // #4359 — scanning.
-      WorkspaceFeature.stockScanning,
       // #4184
       WorkspaceFeature.counterReceipts,
       // #4367
       WorkspaceFeature.counterTillSessions,
-      // #4364
-      WorkspaceFeature.stockTagReads,
-      // #4431
-      WorkspaceFeature.stockExpiryReport,
-      // #4435
-      WorkspaceFeature.stockHandlingUnits,
       // #4373
       WorkspaceFeature.counterOfflineCash,
       // #4442

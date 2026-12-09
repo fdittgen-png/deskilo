@@ -1,0 +1,19 @@
+{
+  "setupAdditionsTitle": "Ajouts",
+  "setupAdditionDoorTablet": "Une tablette à l'entrée",
+  "setupAdditionDoorTabletDesc": "Les membres s'enregistrent à l'entrée avec un badge, un QR code ou leur photo.",
+  "setupAdditionPaymentReminders": "Relances de paiement",
+  "setupAdditionPaymentRemindersDesc": "Des relances pour les factures impayées, selon un calendrier, par e-mail.",
+  "setupAdditionCarnets": "Carnets",
+  "setupAdditionCarnetsDesc": "Des carnets de visites prépayés, vendus et utilisés.",
+  "setupAdditionGuestPasses": "Pass invités",
+  "setupAdditionGuestPassesDesc": "Des pass pour les invités des membres.",
+  "setupAdditionReportDesign": "Mise en page des documents",
+  "setupAdditionReportDesignDesc": "Vos propres mises en page et textes pour les factures et les lettres.",
+  "setupAdditionStock": "Stock",
+  "setupAdditionStockDesc": "Des marchandises en stock : lots, inventaires, étiquettes et livraisons.",
+  "setupAdditionCustom": "Personnalisé : certaines de ses fonctions sont activées, d'autres non ; il reste ainsi tant que vous ne le changez pas.",
+  "setupAdditionSuggested": "Proposé avec vos factures : activez-le si vous en avez besoin.",
+  "setupAdditionConflict": "Il faut d'abord : {features}",
+  "setupAdditionUnsupported": "Inconnu de cette version de l'application : conservé tel quel."
+}

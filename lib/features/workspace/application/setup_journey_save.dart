@@ -48,6 +48,10 @@ Future<void> saveImportedSetupProfile(
 }) async {
   final profile = SetupProfile.fromWorkspaceXml(xml);
   if (profile == null) return;
+  // #3704 -- an addition a newer page wrote is not dropped silently: its features came with the file
+  if (profile.unsupportedAdditions case final unknown when unknown.isNotEmpty) {
+    TraceLogger.instance.warn('workspace', 'imported setup profile names additions this app does not know: $unknown');
+  }
   final read = await ref
       .read(localSetupRepositoryProvider)
       .setupJourney(workspaceId);

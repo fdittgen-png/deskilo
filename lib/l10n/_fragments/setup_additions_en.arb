@@ -1,0 +1,75 @@
+{
+  "setupAdditionsTitle": "Additions",
+  "setupAdditionDoorTablet": "A tablet at the door",
+  "setupAdditionDoorTabletDesc": "Members sign in at the door with a badge, a QR code or their photo.",
+  "setupAdditionPaymentReminders": "Payment reminders",
+  "setupAdditionPaymentRemindersDesc": "Reminders for unpaid invoices, on a schedule, by e-mail.",
+  "setupAdditionCarnets": "Carnets",
+  "setupAdditionCarnetsDesc": "Prepaid carnets of visits, sold and used.",
+  "setupAdditionGuestPasses": "Guest passes",
+  "setupAdditionGuestPassesDesc": "Passes for guests of members.",
+  "setupAdditionReportDesign": "Report design",
+  "setupAdditionReportDesignDesc": "Your own layouts and texts for invoices and letters.",
+  "setupAdditionStock": "Stock",
+  "setupAdditionStockDesc": "Goods kept in stock: lots, counts, labels and deliveries.",
+  "setupAdditionCustom": "Custom: some of its features are on, some off; it stays as it is until you switch it.",
+  "setupAdditionSuggested": "Suggested with your invoices: switch it on if you need it.",
+  "setupAdditionConflict": "It needs first: {features}",
+  "setupAdditionUnsupported": "Not known to this version of the app: kept as it is.",
+  "@setupAdditionsTitle": {
+    "description": "#3704 the setup screen: the additions section's title"
+  },
+  "@setupAdditionDoorTablet": {
+    "description": "#3704 the door tablet addition's name"
+  },
+  "@setupAdditionDoorTabletDesc": {
+    "description": "#3704 the door tablet addition's sentence"
+  },
+  "@setupAdditionPaymentReminders": {
+    "description": "#3704 the payment reminders addition's name"
+  },
+  "@setupAdditionPaymentRemindersDesc": {
+    "description": "#3704 its sentence"
+  },
+  "@setupAdditionCarnets": {
+    "description": "#3704 the carnets addition's name"
+  },
+  "@setupAdditionCarnetsDesc": {
+    "description": "#3704 its sentence"
+  },
+  "@setupAdditionGuestPasses": {
+    "description": "#3704 the guest passes addition's name"
+  },
+  "@setupAdditionGuestPassesDesc": {
+    "description": "#3704 its sentence"
+  },
+  "@setupAdditionReportDesign": {
+    "description": "#3704 the report design addition's name"
+  },
+  "@setupAdditionReportDesignDesc": {
+    "description": "#3704 its sentence"
+  },
+  "@setupAdditionStock": {
+    "description": "#3704 the stock addition's name"
+  },
+  "@setupAdditionStockDesc": {
+    "description": "#3704 its sentence"
+  },
+  "@setupAdditionCustom": {
+    "description": "#3704 an addition with some of its features on: kept as it is"
+  },
+  "@setupAdditionSuggested": {
+    "description": "#3704 an addition suggested by the invoices, left off"
+  },
+  "@setupAdditionConflict": {
+    "description": "#3704 an addition switched on whose parent feature is off: what it needs first",
+    "placeholders": {
+      "features": {
+        "type": "String"
+      }
+    }
+  },
+  "@setupAdditionUnsupported": {
+    "description": "#3704 an addition id this app version does not know: kept"
+  }
+}

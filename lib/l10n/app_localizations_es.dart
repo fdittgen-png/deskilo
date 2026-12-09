@@ -39088,6 +39088,68 @@ class AppLocalizationsEs extends AppLocalizations {
       'Las líneas y su IVA se toman de las facturas reagrupadas; la declaración de IVA cuenta las originales una sola vez.';
 
   @override
+  String get setupAdditionCarnets => 'Bonos';
+
+  @override
+  String get setupAdditionCarnetsDesc =>
+      'Bonos de visitas prepagados, vendidos y usados.';
+
+  @override
+  String setupAdditionConflict(String features) {
+    return 'Necesita antes: $features';
+  }
+
+  @override
+  String get setupAdditionCustom =>
+      'Personalizado: algunas de sus funciones están activas y otras no; queda así hasta que lo cambie.';
+
+  @override
+  String get setupAdditionDoorTablet => 'Una tableta en la entrada';
+
+  @override
+  String get setupAdditionDoorTabletDesc =>
+      'Los miembros se registran en la entrada con una credencial, un código QR o su foto.';
+
+  @override
+  String get setupAdditionGuestPasses => 'Pases de invitado';
+
+  @override
+  String get setupAdditionGuestPassesDesc =>
+      'Pases para los invitados de los miembros.';
+
+  @override
+  String get setupAdditionPaymentReminders => 'Recordatorios de pago';
+
+  @override
+  String get setupAdditionPaymentRemindersDesc =>
+      'Recordatorios de facturas impagadas, según un calendario, por correo.';
+
+  @override
+  String get setupAdditionReportDesign => 'Diseño de documentos';
+
+  @override
+  String get setupAdditionReportDesignDesc =>
+      'Sus propios diseños y textos para facturas y cartas.';
+
+  @override
+  String get setupAdditionStock => 'Existencias';
+
+  @override
+  String get setupAdditionStockDesc =>
+      'Mercancías en existencias: lotes, recuentos, etiquetas y entregas.';
+
+  @override
+  String get setupAdditionSuggested =>
+      'Propuesto con sus facturas: actívelo si lo necesita.';
+
+  @override
+  String get setupAdditionUnsupported =>
+      'Desconocido para esta versión de la aplicación: se conserva tal cual.';
+
+  @override
+  String get setupAdditionsTitle => 'Complementos';
+
+  @override
   String get setupAdvancedSettings => 'Ajustes avanzados';
 
   @override
