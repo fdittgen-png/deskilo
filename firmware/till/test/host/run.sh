@@ -54,5 +54,17 @@ cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$here/../../main" -I"
 cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$here/../../main" -I"$here/stubs" -I"$idf/components/json/cJSON" \
   "$here/kiosk_test.c" "$here/../../main/kiosk.c" "$here/../../main/text_copy.c" "$idf/components/json/cJSON/cJSON.c" -o "$out/kiosk_test"
 "$out/kiosk_test"
+# #4460 (E09) -- an update's rules: the manifest judged against the board, the restart held while money or the drawer is in
+# flight, and the new image proven or rolled back within bounded attempts
+ota="$here/../../components/ota"
+cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$ota" -I"$idf/components/json/cJSON" \
+  "$here/manifest_validation_test.c" "$ota/update_manifest.c" "$idf/components/json/cJSON/cJSON.c" -o "$out/manifest_validation_test"
+"$out/manifest_validation_test"
+cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$ota" \
+  "$here/ota_activation_guard_test.c" "$ota/update_controller.c" -o "$out/ota_activation_guard_test"
+"$out/ota_activation_guard_test"
+cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$ota" \
+  "$here/ota_health_state_test.c" "$ota/boot_health.c" "$ota/update_controller.c" -o "$out/ota_health_state_test"
+"$out/ota_health_state_test"
 # #4474 -- the flash guard: an image of another board profile than the one a board is registered with is refused
 python3 "$here/../../../../tools/till_flash_test.py"
