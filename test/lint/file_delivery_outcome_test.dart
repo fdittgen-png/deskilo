@@ -81,4 +81,8 @@ void main() {
       reason: 'lower _readBudget to $reads (progress is recorded)',
     );
   });
+
+  test('every allowed file still names the untyped seam (#4746)', () {
+    expect(staleEntries(_allowed, (s) => inCode(s, (l) => l.contains(_seam))), isEmpty);
+  });
 }

@@ -7,14 +7,14 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'lint_sources.dart';
 
-const _exempt = ['lib/core/theme/app_radius.dart'];
+// #4746: AppRadius itself no longer calls BorderRadius.circular, so its
+// exemption was stale and is gone: the rule holds in every file.
 
 void main() {
   test('no inline BorderRadius.circular outside AppRadius', () {
     final violations = <String>[];
 
-    final files = handWrittenDartFiles('lib')
-        .where((f) => !_exempt.contains(f.path));
+    final files = handWrittenDartFiles('lib');
     violations.addAll(
       scanLines(files, (line) => line.contains('BorderRadius.circular(')),
     );
