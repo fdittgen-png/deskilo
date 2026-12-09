@@ -6,8 +6,6 @@
 lib/features/money/presentation/widgets/book_profile_sheet.dart#_BookProfileSheetState.build(BuildContext context) :: #3680: one guard that shows the failed or waiting read instead of an empty list
 lib/features/money/presentation/widgets/expense_repartition_sheet.dart#_RepartitionWizardState.build(BuildContext context) :: #3680: one guard that shows the failed or waiting read instead of an empty list
 lib/features/money/presentation/widgets/negotiation_card.dart#NegotiationCard.build(BuildContext context,WidgetRef ref) :: #3680: one guard that shows the failed or waiting read instead of an empty list
-lib/core/mcp/mcp_operations.dart :: #3937: the generated contract grows by one spec per operation: the four dated plan-change operations of the assistant (one read, two scheduled writes and a cancel), 47 lines, as the budget's reason already says
-lib/core/mcp/mcp_operations.dart :: #3641: the five session operations of the assistant (three reads, a booking and a cancel), 33 lines, as the budget's reason already says
 lib/features/money/presentation/till_session.dart :: #4583: the sale's customer, the note's twin in the session's one queue, as the budget's reason says; #4372: a batch tag's line (+14)
 lib/features/task_recorder/presentation/screens/task_wizard_screen.dart :: #4418: the row menu's choices as a named enum instead of strings (+3), as the budget's reason says; the guide list is the split when the screen next grows
 lib/features/workspace/domain/workspace_feature.dart :: #3630: the feature enum gains `sessions` (+1), as the budget's reason says
