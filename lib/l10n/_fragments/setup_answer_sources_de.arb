@@ -1,0 +1,6 @@
+{
+  "setupAnswerSourceInferred": "Angenommen nach dem, was Ihr Unternehmen schon tut: bestätigen oder ändern Sie es.",
+  "setupAnswerSourceEarlier": "Beantwortet, bevor Antworten ihre Herkunft nannten: bestätigen oder ändern Sie es.",
+  "setupAnswerSourceKind": "Vorgeschlagen von Ihrer Art von Unternehmen: bestätigen oder ändern Sie es.",
+  "setupAnswerSourceRecord": "Aus den eigenen Angaben Ihres Unternehmens (seine rechtliche Identität)."
+}

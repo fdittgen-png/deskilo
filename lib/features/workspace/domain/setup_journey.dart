@@ -130,6 +130,33 @@ class SetupProvenance {
   );
 }
 
+/// #3703 -- where the questionnaire's answers come from when it opens: the saved journey's sources, or, for a business
+/// that saved none, assumed from what it already does (a question whose evidence its levels reach is assumed yes; the
+/// others are asked).
+Map<String, SetupAnswerSource> setupAnswerSourcesOf(SetupJourney? saved, SetupAnswers prefilled) => {
+  for (final q in setupQuestions)
+    if (saved != null)
+      q: saved.provenance.answerSource(q)
+    else if (setupQuestionEvidence.containsKey(q) && prefilled[q])
+      q: SetupAnswerSource.inferred,
+};
+
+/// #3703 -- what a save of the questionnaire stores: the answers' [sources], the [undecided] questions, and each level
+/// as the owner's where they [chosen] it, the recommendation's otherwise.
+SetupProvenance setupProvenanceToSave(
+  Map<String, SetupAnswerSource> sources,
+  Set<String> undecided,
+  Iterable<SetupProcess> chosen,
+) => SetupProvenance(
+  answerSources: {...sources},
+  levelSources: {
+    for (final p in SetupProcess.values)
+      p: chosen.contains(p) ? SetupLevelSource.owner : SetupLevelSource.recommendation,
+  },
+  undecided: {...undecided},
+  catalogueVersion: setupCatalogueVersion,
+);
+
 /// The journey the server holds for one workspace.
 class SetupJourney {
   const SetupJourney({
