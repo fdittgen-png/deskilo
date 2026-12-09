@@ -14,7 +14,9 @@
 //              test/a11y/ and test/ux/ (lint, tool, i18n, perf and anything a new
 //              root folder adds)
 //   gate2      test/ux/ (#4252: the gate shard reached its 30-minute limit)
-//   money      test/features/money/ files named a..m, and reservations/
+//   money      test/features/money/ files named a..m
+//   reservations  test/features/reservations/ (#4746: "money a-m and reservations" hit its
+//              30-minute limit three times on 9 Dec 2026)
 //   money2     test/features/money/ files named n..z, and me/ and auth/
 //   workspace  test/features/workspace/
 //   rest       the other feature folders (a new one lands here)
@@ -48,6 +50,7 @@ import 'shards.dart';
 const gateShard = 'gate';
 const gate2Shard = 'gate2';
 const moneyShard = 'money';
+const reservationsShard = 'reservations';
 const money2Shard = 'money2';
 const restShard = 'rest';
 const workspaceShard = 'workspace';
@@ -59,7 +62,7 @@ const _moneyRoot = 'test/features/money/';
 /// The first path under [_moneyRoot] that belongs to money2: names before
 /// it run in money, names from it on in money2.
 const _moneySplit = 'n';
-const _moneyFolders = ['test/features/reservations/'];
+const _reservationsFolders = ['test/features/reservations/'];
 const _money2Folders = ['test/features/me/', 'test/features/auth/'];
 const _workspaceFolders = ['test/features/workspace/'];
 
@@ -110,7 +113,7 @@ String shardOf(String path) {
         : money2Shard;
   }
   if (!path.startsWith('test/features/')) return gateShard;
-  if (under(_moneyFolders)) return moneyShard;
+  if (under(_reservationsFolders)) return reservationsShard;
   if (under(_money2Folders)) return money2Shard;
   if (under(_workspaceFolders)) return workspaceShard;
   return restShard;
@@ -123,6 +126,7 @@ List<ShardSpec> defaultShards(Iterable<String> files) {
     gateShard: [],
     gate2Shard: [],
     moneyShard: [],
+    reservationsShard: [],
     money2Shard: [],
     workspaceShard: [],
     restShard: [],

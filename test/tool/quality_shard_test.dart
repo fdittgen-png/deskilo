@@ -61,6 +61,7 @@ const _allShards = [
   gateShard,
   gate2Shard,
   moneyShard,
+  reservationsShard,
   money2Shard,
   workspaceShard,
   restShard,
@@ -118,7 +119,7 @@ void main() {
       expect(shardOf('test/features/money/m_test.dart'), moneyShard);
       expect(shardOf('test/features/money/n_test.dart'), money2Shard);
       expect(shardOf('test/features/money/sub/z_test.dart'), money2Shard);
-      expect(shardOf('test/features/reservations/a_test.dart'), moneyShard);
+      expect(shardOf('test/features/reservations/a_test.dart'), reservationsShard);
       expect(
         shardOf('test/features/workspace/domain/a_test.dart'),
         workspaceShard,
