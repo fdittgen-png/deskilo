@@ -11,4 +11,15 @@ mixin PlanWriteSeam {
 
   /// Drops the cached plan and levels after a write.
   Future<void> bustPlanCache();
+
+  /// #587 — a level, office, desk or seat deleted through the owner-only RPC,
+  /// which snapshots the reservations naming it into their audit text before
+  /// the delete cascades.
+  Future<void> deletePlanObject(String kind, String id) async {
+    await planClient.rpc<void>(
+      'delete_plan_object',
+      params: {'p_kind': kind, 'p_id': id},
+    );
+    await bustPlanCache();
+  }
 }

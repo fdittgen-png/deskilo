@@ -106,7 +106,7 @@ class SupabaseFloorPlanRepository
         .maybeSingle();
     if (seatRow == null) return null;
     final deskRow = await _client
-        .from('desks')
+        .from(ServerTable.desks)
         .select('name, office_id')
         .eq('id', seatRow['desk_id'] as String)
         .maybeSingle();
@@ -180,7 +180,7 @@ class SupabaseFloorPlanRepository
       deskRows = await fetchAllIn(
         table: 'desks',
         ids: officeIds,
-        build: (chunk) => _client.from('desks').select().inFilter('office_id', chunk).order('id', ascending: true),
+        build: (chunk) => _client.from(ServerTable.desks).select().inFilter('office_id', chunk).order('id', ascending: true),
       );
       final deskIds = deskRows.map((row) => row['id'] as String).toList();
       if (deskIds.isNotEmpty) {

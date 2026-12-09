@@ -60,15 +60,8 @@ mixin PlanLevelWrites on PlanWriteSeam {
     await bustPlanCache();
   }
 
-  Future<void> deleteLevel(String levelId) async {
-    // #587 — the owner-only RPC snapshots referencing reservations into their
-    // audit substitution text before the delete cascades.
-    await planClient.rpc<void>(
-      'delete_plan_object',
-      params: {'p_kind': 'level', 'p_id': levelId},
-    );
-    await bustPlanCache();
-  }
+  Future<void> deleteLevel(String levelId) =>
+      deletePlanObject('level', levelId);
 
   Future<LevelReorderOutcome> reorderLevels(
     String workspaceId,

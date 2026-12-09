@@ -25,7 +25,7 @@ Level levelFromRow(Map<String, dynamic> row) => Level(
   priceCents: (row['price_cents'] as num?)?.toInt() ?? 0,
 );
 
-GridRect rectFromRow(Map<String, dynamic> row) => GridRect(
+GridRect _rectFromRow(Map<String, dynamic> row) => GridRect(
   x: row['x'] as int,
   y: row['y'] as int,
   w: row['w'] as int,
@@ -41,7 +41,7 @@ Office officeFromRow(Map<String, dynamic> row) => Office(
   color: row['color'] as int,
   bookableAsWhole: row['bookable_as_whole'] as bool,
   priceCents: (row['price_cents'] as num?)?.toInt() ?? 0,
-  rect: rectFromRow(row),
+  rect: _rectFromRow(row),
   areaKind: enumOr(
     AreaKind.values,
     row['area_kind'] as String?,
@@ -58,7 +58,7 @@ Desk deskFromRow(Map<String, dynamic> row) => Desk(
   name: row['name'] as String,
   bookableAsWhole: row['bookable_as_whole'] as bool? ?? false,
   priceCents: (row['price_cents'] as num?)?.toInt() ?? 0,
-  rect: rectFromRow(row),
+  rect: _rectFromRow(row),
 );
 
 DateTime? _instant(Object? v) => v == null ? null : DateTime.parse(v as String);
@@ -106,7 +106,7 @@ PlanImage planImageFromRow(Map<String, dynamic> row) => PlanImage(
   system: SystemColumns.fromRow(row),
   id: row['id'] as String,
   levelId: row['level_id'] as String,
-  rect: rectFromRow(row),
+  rect: _rectFromRow(row),
   storagePath: row['storage_path'] as String?,
   kind: PlanDecorKind.fromWire(row['kind'] as String?),
   quarterTurns: (row['quarter_turns'] as num?)?.toInt() ?? 0,

@@ -12,16 +12,6 @@ import 'plan_rows.dart';
 import 'plan_write_seam.dart';
 
 mixin PlanSpaceWrites on PlanWriteSeam {
-  /// #587 — the owner-only RPC that snapshots referencing reservations before
-  /// the delete cascades.
-  Future<void> _deletePlanObject(String kind, String id) async {
-    await planClient.rpc<void>(
-      'delete_plan_object',
-      params: {'p_kind': kind, 'p_id': id},
-    );
-    await bustPlanCache();
-  }
-
   Map<String, int> _rect(GridRect rect) => {
     'x': rect.x,
     'y': rect.y,
@@ -68,7 +58,7 @@ mixin PlanSpaceWrites on PlanWriteSeam {
   }
 
   Future<void> deleteOffice(String officeId) =>
-      _deletePlanObject('office', officeId);
+      deletePlanObject('office', officeId);
 
   Future<Desk> createDesk({
     required String workspaceId,
@@ -77,7 +67,7 @@ mixin PlanSpaceWrites on PlanWriteSeam {
     required GridRect rect,
   }) async {
     final row = await planClient
-        .from('desks')
+        .from(ServerTable.desks)
         .insert({
           'workspace_id': workspaceId,
           'office_id': officeId,
@@ -92,7 +82,7 @@ mixin PlanSpaceWrites on PlanWriteSeam {
 
   Future<void> updateDesk(Desk desk) async {
     await planClient
-        .from('desks')
+        .from(ServerTable.desks)
         .update({
           'name': desk.name,
           'bookable_as_whole': desk.bookableAsWhole,
@@ -103,7 +93,7 @@ mixin PlanSpaceWrites on PlanWriteSeam {
     await bustPlanCache();
   }
 
-  Future<void> deleteDesk(String deskId) => _deletePlanObject('desk', deskId);
+  Future<void> deleteDesk(String deskId) => deletePlanObject('desk', deskId);
 
   Future<Seat> createSeat({
     required String workspaceId,
@@ -160,7 +150,7 @@ mixin PlanSpaceWrites on PlanWriteSeam {
     return (rows as List).isEmpty ? null : (rows.first as Map)['id'] as String;
   }
 
-  Future<void> deleteSeat(String seatId) => _deletePlanObject('seat', seatId);
+  Future<void> deleteSeat(String seatId) => deletePlanObject('seat', seatId);
 
   Future<void> setSeatBlock(
     String seatId, {
