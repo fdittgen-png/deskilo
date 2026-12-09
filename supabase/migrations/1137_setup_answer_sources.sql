@@ -2,7 +2,7 @@
 -- risk: additive
 -- apps: additive
 -- (two columns on workspaces, four on workspace_setup_journeys, one trigger; the two journey functions restated, a
--- second save added beside the first)
+-- second save, save_setup_journey_v2, added beside the first)
 --
 -- #3703 (configuration C2, ADR 0054) -- every answer of the setup journey and every level remembers where it came from,
 -- and "not sure yet" is kept:
@@ -18,7 +18,7 @@
 -- get_setup_journey answers the four new fields. save_setup_journey keeps its five arguments for an app of the last
 -- release: it writes the answers and levels as before and keeps the stored sources, except for an answer or a level
 -- whose value it changed, whose source is no longer known (it becomes `earlier`), and an undecided question it answered.
--- The nine-argument save writes the sources too.
+-- save_setup_journey_v2 writes the sources too.
 
 alter table public.workspaces add column if not exists vat_regime_confirmed_at timestamptz;
 -- audience: all row readers (when the business's own VAT regime was confirmed, no more than the regime beside it says)
@@ -217,9 +217,8 @@ $fn$;
 revoke execute on function public.save_setup_journey(uuid, jsonb, jsonb, int, uuid) from public, anon;
 grant execute on function public.save_setup_journey(uuid, jsonb, jsonb, int, uuid) to authenticated;
 
--- restates 0554: a second save_setup_journey, the one that names where each answer and level came from, and what is
--- still undecided (#3703)
-create or replace function public.save_setup_journey(
+-- #3703: the save that names where each answer and level came from, and what is still undecided
+create or replace function public.save_setup_journey_v2(
   p_workspace_id uuid,
   p_answers jsonb,
   p_levels jsonb,
@@ -234,9 +233,16 @@ create or replace function public.save_setup_journey(
                                     coalesce(p_answer_sources, '{}'::jsonb), coalesce(p_level_sources, '{}'::jsonb),
                                     coalesce(p_undecided, '{}'), p_catalogue_version);
 $fn$;
-revoke execute on function public.save_setup_journey(uuid, jsonb, jsonb, int, uuid, jsonb, jsonb, text[], int)
+revoke execute on function public.save_setup_journey_v2(uuid, jsonb, jsonb, int, uuid, jsonb, jsonb, text[], int)
   from public, anon;
-grant execute on function public.save_setup_journey(uuid, jsonb, jsonb, int, uuid, jsonb, jsonb, text[], int)
+grant execute on function public.save_setup_journey_v2(uuid, jsonb, jsonb, int, uuid, jsonb, jsonb, text[], int)
   to authenticated;
+
+-- the confirmation stamp is a business's own history, never a template setting
+-- BEGIN TEMPLATE FIELD ROWS (dart run tool/build_template_field_registry_sql.dart)
+insert into public.template_field_entries (field_id, entry) values
+('workspace.vat_regime_confirmed_at', '{"entity":"identity","type":"date","portability":"never","absent":"inherit","reason":"when the owner last confirmed the VAT regime on its editor (#3703): history, never a setting","process":"operations"}')
+on conflict (field_id) do update set entry = excluded.entry;
+-- END TEMPLATE FIELD ROWS
 
 select public.set_deskilo_schema_version(1137);

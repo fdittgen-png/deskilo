@@ -2,7 +2,7 @@
 -- #3703 (configuration C2, 1137): every answer and level of the setup journey says where it came from, and "not sure
 -- yet" is kept.
 --   * A journey saved before 1137 reads with no sources: every answer and level is earlier.
---   * The nine-argument save stores the sources, the undecided questions and the catalogue version.
+--   * save_setup_journey_v2 stores the sources, the undecided questions and the catalogue version.
 --   * The save of an app of the last release keeps the stored sources, except for a value it changes, and answers an
 --     undecided question.
 --   * A record is never a stored source; the codes of a refused save are mapped.
@@ -44,8 +44,8 @@ select is(pg_temp.journey() -> 'answer_sources', '{}'::jsonb, 'a journey from be
 select is(pg_temp.journey() -> 'level_sources', '{}'::jsonb, 'nor a level source');
 select is(pg_temp.journey() ->> 'catalogue_version', null, 'nor a catalogue version');
 
--- The nine-argument save.
-select is(public.save_setup_journey('00000000-0000-4000-8000-0000003703b1',
+-- The save that names its sources.
+select is(public.save_setup_journey_v2('00000000-0000-4000-8000-0000003703b1',
           '{"vat_registered":true,"issue_invoices":true,"pay_online":false}', '{"tax":"vat","money":"invoices"}', 4,
           '00000000-0000-4000-8000-000000370301',
           '{"vat_registered":"owner","issue_invoices":"inferred"}', '{"tax":"recommendation","money":"owner"}',
@@ -66,7 +66,7 @@ select is(pg_temp.journey() -> 'undecided_answers', '[]'::jsonb, 'an undecided q
 select is(pg_temp.journey() ->> 'catalogue_version', '1', 'and the catalogue version stays');
 
 -- Refusals.
-select is(pg_temp.err($$select public.save_setup_journey('00000000-0000-4000-8000-0000003703b1', '{}', '{}', 6,
+select is(pg_temp.err($$select public.save_setup_journey_v2('00000000-0000-4000-8000-0000003703b1', '{}', '{}', 6,
           '00000000-0000-4000-8000-000000370303', '{"vat_registered":"record"}', '{}', null, 1)$$), 'DKN02',
           'a record is never a stored source: the app reads the record itself');
 reset role;
