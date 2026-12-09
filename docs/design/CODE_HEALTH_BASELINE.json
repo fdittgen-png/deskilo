@@ -13,8 +13,6 @@
 
       "lib/core/instance/mcp_readiness_checks.dart": 554,
 
-      "lib/core/mcp/mcp_operations.dart": 607,
-
       "lib/core/ui/canvas_controls.dart": 504,
 
       "lib/features/auth/data/supabase_auth_repository.dart": 581,
@@ -37,7 +35,6 @@
 
       "lib/features/task_recorder/export/docx/docx_writer.dart": 524,
 
-      "lib/features/task_recorder/package/task_package.dart": 592,
 
       "lib/features/task_recorder/presentation/screens/task_wizard_screen.dart": 567,
 
@@ -54,7 +51,6 @@
       "lib/features/workspace/presentation/widgets/bi_charts.dart": 509,
 
 
-      "lib/features/workspace/presentation/widgets/member_note_composer.dart": 588,
 
       "lib/features/workspace/presentation/widgets/ref_picker_sheet.dart": 501,
 
@@ -1171,7 +1167,7 @@
     {"id":"lib/features/workspace/presentation/widgets/feature_switch_flow.dart#switchWorkspaceFeature(BuildContext context,WidgetRef ref,{required Workspace workspace,required Set<WorkspaceFeature> enabled,required WorkspaceFeature feature,required bool value,required Map<WorkspaceFeature, FeatureAssessment> assessments})","cog":22,"cyc":19,"len":131,"params":7},
     {"id":"lib/features/workspace/presentation/widgets/group_info_sheet.dart#_GroupInfoSheet.build(BuildContext context,WidgetRef ref)","cog":34,"cyc":33,"len":185,"params":2},
     {"id":"lib/features/workspace/presentation/widgets/invite_sheet.dart#buildInvitationMessage({required Workspace workspace,required String code,required InviteRole role,required String languageCode,String firstName,String lastName,String phone,bool monospaceCode,BackendEndpoint? target})","cog":6,"cyc":7,"len":53,"params":9},
-    {"id":"lib/features/workspace/presentation/widgets/member_note_composer.dart#_MemberNoteComposerState.build(BuildContext context)","cog":23,"cyc":15,"len":162,"params":1},
+    {"id":"lib/features/workspace/presentation/widgets/member_note_composer.dart#_MemberNoteComposerState.build(BuildContext context)","cog":22,"cyc":14,"len":161,"params":1},
     {"id":"lib/features/workspace/presentation/widgets/member_note_sheet.dart#showMemberNoteSheet(BuildContext context,WidgetRef ref,{required MemberNote note,required String title,String? replyToMemberId,String replyToName,Future<void> Function()? onDelete})","cog":7,"cyc":5,"len":81,"params":7},
     {"id":"lib/features/workspace/presentation/widgets/note_record_choices.dart#noteRecordChoices(WidgetRef ref,BuildContext context,NoteRecordKind kind)","cog":42,"cyc":35,"len":175,"params":3},
     {"id":"lib/features/workspace/presentation/widgets/process_overview.dart#_ProcessOverviewState.build(BuildContext context)","cog":35,"cyc":15,"len":125,"params":1},
