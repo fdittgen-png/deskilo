@@ -6,12 +6,21 @@
 
 </div>
 
-> **DesKilo** is free, privacy-first, open-source software for small self-organized coworking communities: visual desk booking, the community money layer and a private-by-default social network of spaces. It runs on Android (Play), iPhone and iPad (TestFlight), macOS, Windows and in the browser — one app, live-synced across every device — on a backend you host yourself or on the reference deployment operated by Florian DITTGEN.
+> **DesKilo** is a configurable open-source ERP and business management platform for small businesses and self-organized communities. Its scope includes coworking, service sessions, commerce, inventory, purchasing, billing and personal access across workspaces. Features depend on configuration and permissions; beta functionality is not a claim of external validation.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/diagram-docs-map-dark.svg">
   <img src="images/diagram-docs-map-light.svg" alt="Documentation map: use it through the guide site (user guide, setup guide, demo workspace, setup questionnaire); understand it through the architecture, technical reference, product specification and decision records; build it through the implementation page, contributing, migrations and tests, and the release guide." width="100%">
 </picture>
+
+## Choose your workflow
+
+| Audience | Starting point |
+|---|---|
+| Member or customer | [User guide](https://fdittgen-png.github.io/deskilo/guide/en.html): personal account, bookings and financial records |
+| Owner or administrator | [Setup guide](https://fdittgen-png.github.io/deskilo/guide/setup-en.html): business type, features, roles and configuration |
+| Retail or purchasing operator | [Process catalogue](https://github.com/fdittgen-png/deskilo/blob/master/docs/design/process-catalogue.md): till, stock, receiving, sales and purchasing |
+| Accountant or integration operator | [Capabilities and evidence](https://github.com/fdittgen-png/deskilo/blob/master/docs/product/CAPABILITIES.md): validation limits and prerequisites |
 
 ## Use it
 
