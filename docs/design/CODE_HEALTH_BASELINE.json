@@ -43,8 +43,6 @@
 
       "lib/features/money/presentation/till_session.dart": 546,
 
-      "lib/features/money/presentation/widgets/expense_schedule_sheet.dart": 576,
-
       "lib/features/plan/data/supabase_floor_plan_repository.dart": 714,
 
       "lib/features/reservations/presentation/widgets/booking_sheet.dart": 644,
@@ -380,7 +378,11 @@
 
       "lib/features/money/presentation/widgets/expense_repartition_sheet.dart": 1,
 
-      "lib/features/money/presentation/widgets/expense_schedule_sheet.dart": 3,
+      "lib/features/money/presentation/widgets/expense_occurrence_card.dart": 1,
+
+      "lib/features/money/presentation/widgets/expense_schedule_create_sheet.dart": 1,
+
+      "lib/features/money/presentation/widgets/expense_schedules_list_sheet.dart": 1,
 
       "lib/features/money/presentation/widgets/expense_sheet.dart": 1,
 
@@ -795,7 +797,7 @@
 
       "lib/features/money/presentation/widgets/dev_label.dart": 1,
 
-      "lib/features/money/presentation/widgets/expense_schedule_sheet.dart": 1,
+      "lib/features/money/presentation/widgets/expense_schedule_create_sheet.dart": 1,
 
       "lib/features/money/presentation/widgets/invoice_detail_sections.dart": 1,
 
@@ -1110,8 +1112,6 @@
     {"id":"lib/features/money/presentation/widgets/e_invoice_sheet.dart#showEInvoiceSheet(BuildContext context,{required EInvoiceRoute route,required EInvoiceReadiness readiness,required bool canFixIdentity,bool canSend,bool canSendCustomer,bool identityFixedSince,String validator,String sendChannel,List<ChannelGap> sendGaps,List<EInvoiceMandate> mandates,required DateTime today})","cog":0,"cyc":1,"len":37,"params":12},
     {"id":"lib/features/money/presentation/widgets/e_invoice_sheet.dart#_EInvoiceBody.build(BuildContext context)","cog":35,"cyc":29,"len":257,"params":1},
     {"id":"lib/features/money/presentation/widgets/expense_repartition_sheet.dart#_RepartitionWizardState.build(BuildContext context)","cog":26,"cyc":20,"len":211,"params":1},
-    {"id":"lib/features/money/presentation/widgets/expense_schedule_sheet.dart#showExpenseSchedulesSheet(BuildContext context,WidgetRef ref,MoneyFormat currency)","cog":33,"cyc":12,"len":124,"params":3},
-    {"id":"lib/features/money/presentation/widgets/expense_schedule_sheet.dart#_showCreateExpenseScheduleSheet(BuildContext context,WidgetRef ref,MoneyFormat currency)","cog":11,"cyc":13,"len":191,"params":3},
     {"id":"lib/features/money/presentation/widgets/expense_sheet.dart#showExpenseSheet(BuildContext context,WidgetRef ref,MoneyFormat currency)","cog":29,"cyc":18,"len":223,"params":3},
     {"id":"lib/features/money/presentation/widgets/guest_pass_sale_section.dart#GuestPassSaleSection._with({GuestPassOffer? offer,String? seatId,DateTime? day,int? startMinutes,int? endMinutes,int? days,bool? paid,String? method})","cog":1,"cyc":10,"len":22,"params":8},
     {"id":"lib/features/money/presentation/widgets/invoice_archive_tab.dart#_InvoiceArchiveTabState._body(BuildContext context,AppLocalizations l10n,List<Invoice> invoices)","cog":40,"cyc":35,"len":134,"params":3},
