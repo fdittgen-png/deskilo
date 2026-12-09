@@ -1,0 +1,183 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #3703 (configuration C2, ADR 0054) -- every answer and level of the setup journey says where it came from.
+//   * A journey saved before sources existed reads with every answer and level earlier.
+//   * The sources, the undecided questions and the catalogue version round-trip; a record is never stored as said.
+//   * Opening without a saved journey, an answer the levels already stand for is assumed; with one, its sources hold.
+//   * A save marks the levels the owner chose as theirs, the others as recommended.
+//   * A save that names no sources keeps the stored ones; the Demo shows an earlier journey and an assumed answer.
+//   * The questionnaire says where an answer came from until the owner confirms it.
+import 'package:deskilo/core/demo/data/local_setup_repository.dart';
+import 'package:deskilo/features/workspace/domain/setup_journey.dart';
+import 'package:deskilo/features/workspace/domain/setup_levels.dart';
+import 'package:deskilo/features/workspace/presentation/widgets/setup_question_group.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../../helpers/pump_app.dart';
+
+void main() {
+  test(
+    'a journey from before sources reads every answer and level as earlier',
+    () {
+      final j = SetupJourney.fromJson({
+        'answers': {'issue_invoices': true},
+        'levels': {'money': 'invoices'},
+        'version': 3,
+      })!;
+      expect(
+        j.provenance.answerSource('issue_invoices'),
+        SetupAnswerSource.earlier,
+      );
+      expect(
+        j.provenance.answerSource('pay_online'),
+        SetupAnswerSource.earlier,
+      );
+      expect(
+        j.provenance.levelSource(SetupProcess.money),
+        SetupLevelSource.earlier,
+      );
+      expect(j.provenance.catalogueVersion, isNull);
+    },
+  );
+
+  test('sources, undecided answers and the catalogue round-trip; a record is never stored', () {
+    final j = SetupJourney.fromJson({
+      'answers': {'issue_invoices': true, 'pay_online': false},
+      'levels': {'money': 'invoices'},
+      'answer_sources': {
+        'issue_invoices': 'owner',
+        'vat_registered': 'inferred',
+        'unknown_q': 'someday',
+      },
+      'level_sources': {'money': 'recommendation'},
+      'undecided_answers': ['pay_online'],
+      'catalogue_version': 1,
+      'version': 4,
+    })!;
+    final p = j.provenance;
+    expect(p.answerSource('issue_invoices'), SetupAnswerSource.owner);
+    expect(p.answerSource('vat_registered'), SetupAnswerSource.inferred);
+    expect(p.answerSource('pay_online'), SetupAnswerSource.undecided);
+    expect(
+      p.answerSources.containsKey('unknown_q'),
+      isFalse,
+      reason: 'a source this app does not know is left out',
+    );
+    expect(p.levelSource(SetupProcess.money), SetupLevelSource.recommendation);
+    expect(p.catalogueVersion, 1);
+    const withRecord = SetupProvenance(
+      answerSources: {
+        'vat_registered': SetupAnswerSource.record,
+        'issue_invoices': SetupAnswerSource.owner,
+      },
+    );
+    expect(withRecord.storedAnswerSources, {'issue_invoices': 'owner'});
+  });
+
+  test('opening without a saved journey, what the business already does is assumed; with one, its sources hold', () {
+    const prefilled = SetupAnswers(issueInvoices: true);
+    final assumed = setupAnswerSourcesOf(null, prefilled);
+    expect(assumed['issue_invoices'], SetupAnswerSource.inferred);
+    expect(
+      assumed.containsKey('association'),
+      isFalse,
+      reason: 'a question with no evidence is asked, not assumed',
+    );
+    final saved = SetupJourney.fromJson({
+      'answers': {'issue_invoices': true},
+      'levels': <String, Object?>{},
+      'answer_sources': {'issue_invoices': 'owner'},
+      'version': 1,
+    });
+    expect(
+      setupAnswerSourcesOf(saved, prefilled)['issue_invoices'],
+      SetupAnswerSource.owner,
+    );
+    expect(
+      setupAnswerSourcesOf(saved, prefilled)['pay_online'],
+      SetupAnswerSource.earlier,
+    );
+  });
+
+  test('a save marks the levels the owner chose as theirs, the others as recommended', () {
+    final p = setupProvenanceToSave(
+      {'issue_invoices': SetupAnswerSource.owner},
+      {'pay_online'},
+      [SetupProcess.money],
+    );
+    expect(p.levelSource(SetupProcess.money), SetupLevelSource.owner);
+    expect(p.levelSource(SetupProcess.tax), SetupLevelSource.recommendation);
+    expect(p.undecided, {'pay_online'});
+    expect(p.catalogueVersion, setupCatalogueVersion);
+  });
+
+  test('a save naming no sources keeps the stored ones; the Demo shows an earlier journey and an assumed answer', () async {
+    final repo = FakeLocalSetupRepository()
+      ..seedDemoJourneys(earlier: 'ws-2', head: 'ws-1');
+    final earlier = (await repo.setupJourney('ws-2'))!;
+    expect(
+      earlier.provenance.answerSource('issue_invoices'),
+      SetupAnswerSource.earlier,
+    );
+    final head = (await repo.setupJourney('ws-1'))!;
+    expect(
+      head.provenance.answerSource('issue_invoices'),
+      SetupAnswerSource.owner,
+    );
+    expect(
+      head.provenance.answerSource('pay_online'),
+      SetupAnswerSource.inferred,
+    );
+    await repo.saveSetupJourney(
+      'ws-1',
+      answers: head.answers,
+      levels: head.levels,
+      expectedVersion: head.version,
+      requestId: 'r-1',
+    );
+    expect(
+      (await repo.setupJourney('ws-1'))!.provenance.answerSource('pay_online'),
+      SetupAnswerSource.inferred,
+    );
+  });
+
+  testWidgets(
+    'the questionnaire says where an answer came from until the owner confirms it',
+    (tester) async {
+      await pumpApp(
+        tester,
+        Material(
+          child: SingleChildScrollView(
+            child: SetupQuestionGroup(
+              id: SetupQuestionArea.money,
+              title: 'Money',
+              questions: const ['issue_invoices', 'pay_online'],
+              answers: const SetupAnswers(issueInvoices: true, payOnline: true),
+              unknown: const {},
+              busy: false,
+              open: true,
+              controller: ExpansibleController(),
+              focusOf: (_) => FocusNode(),
+              onAnswer: (_, {required yes, unknown = false}) {},
+              sources: const {
+                'issue_invoices': SetupAnswerSource.owner,
+                'pay_online': SetupAnswerSource.inferred,
+              },
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(
+        find.byKey(const ValueKey('setup-question-pay_online-source')),
+        findsOneWidget,
+      );
+      expect(
+        find.byKey(const ValueKey('setup-question-issue_invoices-source')),
+        findsNothing,
+        reason: 'what the owner said needs no note',
+      );
+    },
+  );
+}
