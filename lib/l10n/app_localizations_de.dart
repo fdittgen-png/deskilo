@@ -9953,6 +9953,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieser Artikel wird in diesem Unternehmen nicht verkauft.';
 
   @override
+  String get devicePairingKioskNoLevel => 'Kiosk: keine Etage gewählt';
+
+  @override
+  String devicePairingKioskOf(String level) {
+    return 'Kiosk für $level';
+  }
+
+  @override
   String devicePairingLastContact(String when) {
     return 'Letzter Kontakt: $when';
   }
@@ -10078,6 +10086,13 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get devicePairingPurposeItemRequired =>
       'Wählen Sie den Artikel, den das Schild zeigt';
+
+  @override
+  String get devicePairingPurposeLevel => 'Angezeigte Etage';
+
+  @override
+  String get devicePairingPurposeLevelRequired =>
+      'Wählen Sie die Etage, die der Kiosk zeigt';
 
   @override
   String get devicePairingPurposePlace => 'Angezeigter Platz';

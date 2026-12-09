@@ -3515,9 +3515,9 @@ constraint till_terminals.till_terminals_firmware_check CHECK ((firmware ~ '^[!-
 constraint till_terminals.till_terminals_pending_since CHECK (((pending_payment IS NULL) = (pending_since IS NULL)))
 constraint till_terminals.till_terminals_pkey PRIMARY KEY (id)
 constraint till_terminals.till_terminals_place_kind_check CHECK ((place_kind = ANY (ARRAY['seat'::text, 'desk'::text, 'office'::text, 'level'::text])))
-constraint till_terminals.till_terminals_place_purpose CHECK ((((place_kind IS NULL) = (place_id IS NULL)) AND ((place_id IS NULL) OR (purpose = 'seat_display'::text))))
+constraint till_terminals.till_terminals_place_purpose CHECK ((((place_kind IS NULL) = (place_id IS NULL)) AND ((place_id IS NULL) OR (purpose = ANY (ARRAY['seat_display'::text, 'kiosk'::text]))) AND ((purpose <> 'kiosk'::text) OR (place_kind = 'level'::text))))
 constraint till_terminals.till_terminals_protocol_check CHECK ((protocol ~ '^v[0-9]{1,3}$'::text))
-constraint till_terminals.till_terminals_purpose_check CHECK ((purpose = ANY (ARRAY['till'::text, 'price_tag'::text, 'seat_display'::text])))
+constraint till_terminals.till_terminals_purpose_check CHECK ((purpose = ANY (ARRAY['till'::text, 'price_tag'::text, 'seat_display'::text, 'kiosk'::text])))
 constraint till_terminals.till_terminals_revoked_by_fkey FOREIGN KEY (revoked_by) REFERENCES members(id) ON DELETE SET NULL
 constraint till_terminals.till_terminals_secret_hash_check CHECK ((secret_hash ~ '^[0-9a-f]{64}$'::text))
 constraint till_terminals.till_terminals_status_check CHECK ((status = ANY (ARRAY['pending_approval'::text, 'paired'::text, 'revoked'::text])))
@@ -5963,6 +5963,8 @@ routine public.till_terminal_code_create_v1(p_workspace_id uuid, p_till_id uuid,
 routine public.till_terminal_code_normal(p_code text) -> text | function | invoker | immutable | exec:service_role | body:3313a21d56bb
 routine public.till_terminal_current_lease(p_terminal_id uuid) -> till_terminal_leases | function | definer | stable | exec:service_role | body:5beb62dad1cf
 routine public.till_terminal_fingerprint(p_secret_hash text) -> text | function | invoker | immutable | exec:service_role | body:96803719c623
+routine public.till_terminal_kiosk_set_v1(p_terminal_id uuid, p_level_id uuid) -> boolean | function | definer | volatile | exec:authenticated,service_role | body:6009d9f2fa8b
+routine public.till_terminal_kiosk_v1(p_device_id uuid, p_secret text) -> jsonb | function | definer | volatile | exec:service_role | body:68459c2c743d
 routine public.till_terminal_lease_grant_v1(p_terminal_id uuid, p_token_ciphertext bytea, p_token_nonce bytea, p_token_expires_at timestamp with time zone) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:3a155bd507f1
 routine public.till_terminal_lease_request_v1(p_device_id uuid, p_secret text, p_lease_hash text) -> jsonb | function | definer | volatile | exec:service_role | body:74681a93ddcc
 routine public.till_terminal_lease_resolve_v1(p_device_id uuid, p_secret text, p_lease_hash text) -> jsonb | function | definer | volatile | exec:service_role | body:1a1ee5322a2e

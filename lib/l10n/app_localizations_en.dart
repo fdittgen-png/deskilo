@@ -9866,6 +9866,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'This item is not sold in this business.';
 
   @override
+  String get devicePairingKioskNoLevel => 'Kiosk: no level chosen';
+
+  @override
+  String devicePairingKioskOf(String level) {
+    return 'Kiosk: $level';
+  }
+
+  @override
   String devicePairingLastContact(String when) {
     return 'Last contact: $when';
   }
@@ -9989,6 +9997,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get devicePairingPurposeItemRequired =>
       'Choose the item the tag shows';
+
+  @override
+  String get devicePairingPurposeLevel => 'Level shown';
+
+  @override
+  String get devicePairingPurposeLevelRequired =>
+      'Choose the level the kiosk shows';
 
   @override
   String get devicePairingPurposePlace => 'Place shown';
