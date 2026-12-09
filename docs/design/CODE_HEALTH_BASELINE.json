@@ -38,8 +38,6 @@
 
       "lib/features/money/presentation/invoicing/reminder_queue_screen.dart": 501,
 
-      "lib/features/money/presentation/till_session.dart": 546,
-
       "lib/features/reservations/presentation/widgets/booking_sheet.dart": 644,
 
       "lib/features/stock/presentation/item_group_sheet.dart": 539,
