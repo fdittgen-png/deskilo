@@ -118,6 +118,22 @@ class SetupProvenance {
     catalogueVersion: r.intOrNull('catalogue_version'),
   );
 
+  /// #3703 -- what a file's provenance is worth here: nothing in a workspace file proves which business wrote it, so
+  /// an owner's or a kind's answer is offered again as earlier, an assumed or undecided one stays so, a record is read
+  /// from this business's own record (dropped here), and every level is earlier.
+  SetupProvenance get asImported => SetupProvenance(
+    answerSources: {
+      for (final MapEntry(:key, :value) in answerSources.entries)
+        if (value != SetupAnswerSource.record)
+          key: switch (value) {
+            SetupAnswerSource.owner || SetupAnswerSource.kind => SetupAnswerSource.earlier,
+            _ => value,
+          },
+    },
+    undecided: {...undecided},
+    catalogueVersion: catalogueVersion,
+  );
+
   /// This provenance with [question] answered by the owner, or left undecided.
   SetupProvenance withAnswer(String question, {required bool undecided}) => SetupProvenance(
     answerSources: {...answerSources, question: SetupAnswerSource.owner},
@@ -218,10 +234,14 @@ class SetupJourneyConflict implements Exception {
 /// questions step was used: each answer, and the level each process
 /// reached.
 class SetupProfile {
-  const SetupProfile({required this.answers, required this.levels});
+  const SetupProfile({required this.answers, required this.levels, this.provenance = const SetupProvenance()});
 
   final SetupAnswers answers;
   final SetupLevelVector levels;
+
+  /// #3703 -- where each answer came from as the file says (`source`, and `value="undecided"`); read through
+  /// [SetupProvenance.asImported] before it is kept.
+  final SetupProvenance provenance;
 
   /// The profile of the workspace file [xml]; null when it carries none
   /// (made without the questions step, or exported by the app). Answers
@@ -232,12 +252,17 @@ class SetupProfile {
       xml,
     ).rootElement.getElement('setup')?.getElement('profile');
     if (profile == null) return null;
+    final answerTags = [
+      for (final a in profile.findElements('answer'))
+        if (a.getAttribute('question') case final String q) (q, a.getAttribute('value'), a.getAttribute('source')),
+    ];
     return SetupProfile(
-      answers: SetupAnswers.fromJson({
-        for (final a in profile.findElements('answer'))
-          if (a.getAttribute('question') case final String q)
-            q: a.getAttribute('value') == 'true',
-      }),
+      answers: SetupAnswers.fromJson({for (final (q, value, _) in answerTags) q: value == 'true'}),
+      provenance: SetupProvenance(
+        answerSources: {for (final (q, _, source) in answerTags) q: ?SetupAnswerSource.of(source)},
+        undecided: {for (final (q, value, _) in answerTags) if (value == 'undecided') q},
+        catalogueVersion: int.tryParse(profile.getAttribute('catalogue') ?? ''),
+      ),
       levels: _knownSetupLevels({
         for (final l in profile.findElements('level'))
           if (l.getAttribute('of') case final String p)
