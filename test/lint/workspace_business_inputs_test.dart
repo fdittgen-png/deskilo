@@ -47,6 +47,7 @@ const _installers = <String, String>{
 const _clean = <String>[
   'lib/features/workspace/providers/kpi_providers.dart',
   'lib/features/workspace/providers/workspace_providers.dart',
+  'lib/features/workspace/providers/workspace_rules_providers.dart',
   'lib/features/workspace/providers/operation_context_providers.dart',
   'lib/features/money/presentation/invoice_actions.dart',
   'lib/features/workspace/presentation/widgets/setup_obligations_card.dart',
