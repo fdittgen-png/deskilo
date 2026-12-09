@@ -34,4 +34,34 @@ void main() {
     expect(_reads('ref.read(moneyRepositoryProviderX)'), isFalse);
     expect(_reads('myref.read(moneyRepositoryProvider)'), isFalse);
   });
+
+  group('the feature pair measure (#4746)', () {
+    Map<String, int> measure(Map<String, String> files) =>
+        crossFeatureDirectives([for (final e in files.entries) (path: e.key, source: e.value)]);
+
+    test('an import of another feature counts toward the pair', () {
+      expect(measure({'lib/features/money/a.dart': "import '../workspace/b.dart';"}), {'money -> workspace': 1});
+    });
+
+    test('a file re-exporting another feature counts toward the pair, as an import would', () {
+      expect(
+        measure({
+          'lib/features/money/providers/seam.dart': "export '../../workspace/domain/member.dart';\n"
+              "export 'package:deskilo/features/workspace/providers/workspace_providers.dart';",
+          'lib/features/money/providers/a.dart': "import 'seam.dart';",
+        }),
+        {'money -> workspace': 2},
+      );
+    });
+
+    test('a directive inside the same feature, or outside lib/features, is no pair', () {
+      expect(
+        measure({
+          'lib/features/money/a.dart': "export 'b.dart';\nimport '../money/c.dart';",
+          'lib/core/x.dart': "export '../features/money/a.dart';",
+        }),
+        isEmpty,
+      );
+    });
+  });
 }

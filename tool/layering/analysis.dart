@@ -23,8 +23,10 @@ final RegExp repositoryUse = RegExp(
 
 final RegExp importRe = RegExp("import '([^']+)'");
 
-/// #4718 -- an import or an export directive, its target in group 1: what [demoToFeatureImports] counts.
-final RegExp demoDirectiveRe = RegExp("(?:import|export) '([^']+)'");
+/// An import or an export directive, its target in group 1: what a coupling measure counts (#4718 the Demo's,
+/// #4746 the feature pairs'). A re-export of another feature's file is coupling as much as an import of it: a door
+/// or a seam moves the directive, it does not remove it.
+final RegExp directiveRe = RegExp("(?:import|export) '([^']+)'");
 
 /// Source with comments and string literals removed.
 ///
@@ -96,22 +98,24 @@ Map<String, List<String>> repositoryReadsByFeature(Iterable<File> files) {
   return found;
 }
 
-/// How many imports stand behind each `source -> target` feature pair.
-Map<String, int> crossFeatureImports(Iterable<File> files) {
+/// How many import and export directives stand behind each `source -> target` feature pair (#4746: exports count).
+Map<String, int> crossFeatureImports(Iterable<File> files) => crossFeatureDirectives([
+  for (final file in files) (path: file.path, source: file.readAsStringSync()),
+]);
+
+/// [crossFeatureImports] over sources already read: each `path` repo-relative.
+Map<String, int> crossFeatureDirectives(Iterable<({String path, String source})> sources) {
   final counts = <String, int>{};
-  for (final file in files) {
-    final src = featureOf(file.path);
+  for (final (:path, :source) in sources) {
+    final src = featureOf(path);
     if (src == null) continue;
-    for (final m in importRe.allMatches(file.readAsStringSync())) {
+    for (final m in directiveRe.allMatches(source)) {
       final imp = m.group(1)!;
       String? target;
       if (imp.startsWith('package:deskilo/features/')) {
         target = imp.split('/')[2];
       } else {
-        final resolved = resolveRelative(
-          file.path.substring(0, file.path.lastIndexOf('/')),
-          imp,
-        );
+        final resolved = resolveRelative(path.substring(0, path.lastIndexOf('/')), imp);
         if (resolved != null) target = featureOf(resolved);
       }
       if (target != null && target != src) {
@@ -264,7 +268,7 @@ Map<String, int> demoToFeatureImports(Iterable<File> files) {
   final counts = <String, int>{};
   for (final file in files) {
     if (!file.path.startsWith('lib/core/demo/')) continue;
-    for (final m in demoDirectiveRe.allMatches(file.readAsStringSync())) {
+    for (final m in directiveRe.allMatches(file.readAsStringSync())) {
       final imp = m.group(1)!;
       final resolved = imp.startsWith('package:deskilo/')
           ? imp.replaceFirst('package:deskilo/', 'lib/')

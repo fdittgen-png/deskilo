@@ -382,24 +382,8 @@ void main() {
 
   test('cross-feature import pairs stay inside the committed set (ratchet)',
       () {
-    final live = <String>{};
-    for (final file in _featureFiles()) {
-      final src = layering.featureOf(file.path)!;
-      for (final m in layering.importRe.allMatches(file.readAsStringSync())) {
-        final imp = m.group(1)!;
-        String? target;
-        if (imp.startsWith('package:deskilo/features/')) {
-          target = imp.split('/')[2];
-        } else {
-          final resolved = layering.resolveRelative(
-              file.path.substring(0, file.path.lastIndexOf('/')), imp);
-          if (resolved != null) target = layering.featureOf(resolved);
-        }
-        if (target != null && target != src) {
-          live.add('$src -> $target');
-        }
-      }
-    }
+    // #4746 -- the one measure the budgets read, exports included.
+    final live = layering.crossFeatureImports(_featureFiles()).keys.toSet();
 
     final added = live.difference(_knownPairs);
     expect(
@@ -467,12 +451,12 @@ void main() {
       final around = [
         for (final f in units)
           if (f.path != door)
-            for (final m in layering.demoDirectiveRe.allMatches(f.readAsStringSync()))
+            for (final m in layering.directiveRe.allMatches(f.readAsStringSync()))
               if (m.group(1)!.contains('features/')) '${f.path}: ${m.group(1)}',
       ];
       expect(around, isEmpty, reason: 'import the features through $door, never directly:\n${around.join('\n')}');
       final exported = [
-        for (final m in layering.demoDirectiveRe.allMatches(File(door).readAsStringSync())) m.group(1)!,
+        for (final m in layering.directiveRe.allMatches(File(door).readAsStringSync())) m.group(1)!,
       ];
       final layer = RegExp('^package:deskilo/features/\\w+/(${allowed.layers})/');
       expect(exported.where((e) => !layer.hasMatch(e)), isEmpty,
