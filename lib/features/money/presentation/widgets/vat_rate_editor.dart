@@ -10,6 +10,7 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/vat_catalogue.dart';
@@ -228,23 +229,17 @@ class VatRateRow extends StatelessWidget {
   static const double _percentWidth = 112;
 
   Widget _groupPicker(AppLocalizations l10n) =>
-      DropdownButtonFormField<VatGroup>(
+      AppDropdownField<VatGroup>(
         key: ValueKey('vat-rate-group-$index'),
-        initialValue: draft.group,
-        isExpanded: true,
-        decoration: InputDecoration(
-          labelText: l10n.taxRefGroup,
-          // The group is its own documented object, and its own paragraph
-          // in the guide.
-          suffixIcon: HelpDot(
-            l10n.helpTopicVat,
-            anchor: HelpAnchor.moneyVatGroups,
-          ),
+        label: l10n.taxRefGroup,
+        value: draft.group,
+        // The group is its own documented object, and its own paragraph
+        // in the guide.
+        help: HelpDot(
+          l10n.helpTopicVat,
+          anchor: HelpAnchor.moneyVatGroups,
         ),
-        items: [
-          for (final g in VatGroup.values)
-            DropdownMenuItem(value: g, child: Text(vatGroupName(l10n, g))),
-        ],
+        items: [for (final g in VatGroup.values) (g, vatGroupName(l10n, g))],
         onChanged: actions.onGroup,
       );
 }

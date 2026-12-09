@@ -16,6 +16,7 @@ import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/currency_field.dart';
+import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/inline_banner.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -267,23 +268,15 @@ class _BookProfileSheetState extends ConsumerState<_BookProfileSheet> {
               ],
             ),
             const SizedBox(height: AppSpacing.sm),
-            DropdownButtonFormField<String>(
+            AppDropdownField<String>(
               key: const ValueKey('book-issuer'),
-              initialValue: _issuer,
-              isExpanded: true,
-              decoration: InputDecoration(
-                labelText: l10n.bookIssuer,
-              ),
+              label: l10n.bookIssuer,
+              value: _issuer,
               items: [
+                // Two issuers may share a name; the registration tells them
+                // apart.
                 for (final s in sites)
-                  DropdownMenuItem(
-                    value: s.id,
-                    // Two issuers may share a name; the registration
-                    // tells them apart.
-                    child: Text(
-                      s.legalId.isEmpty ? s.name : '${s.name} · ${s.legalId}',
-                    ),
-                  ),
+                  (s.id, s.legalId.isEmpty ? s.name : '${s.name} · ${s.legalId}'),
               ],
               onChanged: widget.editing == null
                   ? (v) => setState(() => _issuer = v)
