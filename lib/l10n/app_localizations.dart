@@ -15589,6 +15589,18 @@ abstract class AppLocalizations {
   /// **'This item is not sold in this business.'**
   String get devicePairingItemRefused;
 
+  /// #4761 Settings › Devices: a board is the kiosk of one level
+  ///
+  /// In en, this message translates to:
+  /// **'Kiosk: no level chosen'**
+  String get devicePairingKioskNoLevel;
+
+  /// #4761 Settings › Devices: a board is the kiosk of one level
+  ///
+  /// In en, this message translates to:
+  /// **'Kiosk: {level}'**
+  String devicePairingKioskOf(String level);
+
   /// #4455 Settings › Devices: when the server last heard from a till board; when arrives formatted
   ///
   /// In en, this message translates to:
@@ -15730,6 +15742,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose the item the tag shows'**
   String get devicePairingPurposeItemRequired;
+
+  /// #4761 Settings › Devices: a board is the kiosk of one level
+  ///
+  /// In en, this message translates to:
+  /// **'Level shown'**
+  String get devicePairingPurposeLevel;
+
+  /// #4761 Settings › Devices: a board is the kiosk of one level
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the level the kiosk shows'**
+  String get devicePairingPurposeLevelRequired;
 
   /// #4473 Settings › Devices: a board is the seat display of one place
   ///

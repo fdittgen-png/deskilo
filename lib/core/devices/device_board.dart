@@ -19,11 +19,12 @@ enum TillBoardStatus {
 }
 
 /// #4472 -- what a board is for: a till sells as a cashier; a price tag shows one item and sells nothing; #4473 a seat
-/// display shows one place, free or taken.
+/// display shows one place, free or taken; #4761 a kiosk shows every place of one level, each free or taken.
 enum TillBoardPurpose {
   till('till'),
   priceTag('price_tag'),
-  seatDisplay('seat_display');
+  seatDisplay('seat_display'),
+  kiosk('kiosk');
 
   const TillBoardPurpose(this.wire);
   final String wire;
@@ -117,6 +118,9 @@ class TillBoardPlace {
   final String kind;
   final String id;
   final String label;
+
+  /// #4761 -- a level: what a kiosk shows.
+  bool get isLevel => kind == 'level';
 
   @override
   bool operator ==(Object other) => other is TillBoardPlace && other.kind == kind && other.id == id;
@@ -215,6 +219,10 @@ abstract interface class TillBoardPort {
   /// #4473 -- makes [boardId] the seat display of [place]; false when the board was removed already. Throws
   /// [TillBoardRefused] (`place` for a place this business does not have).
   Future<bool> setPlace(String boardId, TillBoardPlace place);
+
+  /// #4761 -- makes [boardId] the kiosk of [level] (a place of kind `level`); false when the board was removed already.
+  /// Throws [TillBoardRefused] (`place` for a level this business does not have).
+  Future<bool> setKiosk(String boardId, TillBoardPlace level);
 
   /// #4517 -- the paired boards, for whom may sell: whether each asks for a cashier and who sells on it.
   Future<List<TillBoard>> cashierBoards(String workspaceId);

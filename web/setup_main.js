@@ -143,7 +143,7 @@ const DEFAULTS={
  // what lets the importing space keep applying them.
  features:{...Object.fromEntries(FEATURES.map(f=>[f[0],!!f[1]])),configurationTransfer:true,dataExport:true},
  sites:[],levels:[{name:T('defaultFirstLevel'),offices:[newOffice(1)]}],
- journey:{used:false,answers:{}},
+ journey:{used:false,answers:{},sources:{}},
  accessories:[],services:[],tiers:[{from:0,to:100,fee:'',over:''}],subLevels:['25','50','75','100'],freeLevel:false,packages:[],
  pay:{iban:'',paypal_me:'',wero:'',lydia:'',wise:'',reference:'',bank_name:'',account_number:'',bank_code:'',bic:'',qr_iban:''},
  org:'association',customerCapacity:'',vatRegime:'not_subject',vatExigibility:'standard',numbering:{prefix:'INV-',datePart:'year',digits:'4',reset:'yearly'},memberNumbering:{prefix:'M-',digits:'4'},regNumber:'',vatId:'',exemption:'',street:'',postal:'',city:'',subdivision:'',vatRates:[],

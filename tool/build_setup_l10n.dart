@@ -215,6 +215,8 @@ const _journeyStrings = [
   'setupLevelsChoice',
   'setupLevelsGap',
   'setupAnswerUnknown',
+  'setupAnswerSourceInferred',
+  'setupAnswerSourceEarlier',
   'setupAnswerUnknownNote',
   'setupChoicesBookings',
   'setupChoicesMoney',
