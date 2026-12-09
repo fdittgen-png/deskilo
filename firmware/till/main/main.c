@@ -29,6 +29,7 @@
 #include "trace.h"
 #include "strings.h"
 #include "basket.h"
+#include "sale_send.h"
 #include "enroll.h"
 #include "serial_code.h"
 #include "esp_random.h"
@@ -286,6 +287,14 @@ static bool lease_still_held(void) {
     }
     return false;
 }
+
+// #4519 -- the draft and the lease as sale_send (sale_send.h) calls them: the same basket again once a lease is taken again.
+typedef struct { roll_t *roll; char *why; int why_cap; } draft_ctx_t;
+static bool draft_of(const basket_t *sent, void *ctx) {
+    draft_ctx_t *c = ctx;
+    return api_draft(sent->lines, sent->n, c->roll, c->why, c->why_cap);
+}
+static bool lease_held_of(void *ctx) { return lease_still_held(); }
 
 // What an answer does to the sale: only a proven one moves it on; anything else keeps it uncertain and the next customer waits.
 static void conclude(const pending_t *p, pay_result_t r, const char *number, const char *why) {
@@ -594,8 +603,8 @@ static void net_task(void *arg) {
         if (basket_is_confirmed(&sent)) continue;
         set_status(T(S_ST_SENDING));
         const int64_t t0 = esp_timer_get_time();
-        bool ok = api_draft(sent.lines, sent.n, &roll, why, sizeof why);
-        if (!ok && !lease_still_held()) ok = api_draft(sent.lines, sent.n, &roll, why, sizeof why);   // the same basket, once taken again
+        draft_ctx_t dc = {.roll = &roll, .why = why, .why_cap = sizeof why};
+        bool ok = sale_send(&sent, &(sale_send_t){.draft = draft_of, .lease_held = lease_held_of, .ctx = &dc});
         xSemaphoreTake(s_lock, portMAX_DELAY);
         if (ok) {
             S.roll = roll; S.has_roll = true; basket_confirm(&s_local, sent.seq); s_last = sent; s_last.confirmed = sent.seq;

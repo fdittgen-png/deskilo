@@ -13,9 +13,9 @@
 #include "cfg.h"
 #include "device.h"
 #include "enroll.h"
-#include "mbedtls/sha256.h"
 #include "pay_logic.h"
 #include "layout_keys.h"
+#include "lease.h"
 #include "board_layout.h"
 #include "text_copy.h"
 #include "esp_crt_bundle.h"
@@ -172,7 +172,7 @@ const char *api_last_code(void) { return s_last_code; }
 // ---- #4519: the board's own calls, through the installation's embedded-till function ----
 static void copy(char *d, size_t cap, const cJSON *s);
 #define EDGE "/functions/v1/embedded-till"
-static char s_lease[65];          // the lease token: random, in memory only, never written or traced
+static lease_t s_lease;           // the lease token: random, in memory only, never written or traced (lease.h)
 static char s_link_reason[32];    // why the last command was refused by the lease, until main takes it
 static char s_claim_req[37];      // one claim request id per code: a lost answer is asked again the same
 
@@ -222,7 +222,7 @@ static int command(const char *op, cJSON *args) {
     cJSON *b = cJSON_CreateObject();
     put_str(b, "action", "command");
     if (!add_proof(b)) { cJSON_Delete(b); cJSON_Delete(args); return -1; }
-    put_str(b, "lease_token", s_lease);
+    put_str(b, "lease_token", s_lease.token);
     put_str(b, "op", op);
     cJSON_AddItemToObject(b, "args", args ? args : cJSON_CreateObject());
     int st = edge(b);
@@ -423,17 +423,14 @@ int api_kiosk(kiosk_t *out, char *why_reason, int reason_cap) {
 }
 
 bool api_ask_cashier(char *why_reason, int reason_cap) {
-    uint8_t raw[32], hash[32];
+    uint8_t raw[32];
     esp_fill_random(raw, sizeof raw);
-    for (int i = 0; i < 32; i++) snprintf(s_lease + 2 * i, 3, "%02x", raw[i]);
-    mbedtls_sha256((const unsigned char *)s_lease, 64, hash, 0);
+    lease_new(&s_lease, raw);
     memset(raw, 0, sizeof raw);
-    char lease_hash[65];
-    for (int i = 0; i < 32; i++) snprintf(lease_hash + 2 * i, 3, "%02x", hash[i]);
     cJSON *b = cJSON_CreateObject();
     put_str(b, "action", "operator.request");
     if (!add_proof(b)) { cJSON_Delete(b); snprintf(why_reason, reason_cap, "no identity"); return false; }
-    put_str(b, "lease_hash", lease_hash);
+    put_str(b, "lease_hash", s_lease.hash);
     int st = edge(b);
     cJSON *j = cJSON_Parse(s_resp);
     bool took = st == 200 && cJSON_IsTrue(j ? cJSON_GetObjectItem(j, "ok") : NULL);

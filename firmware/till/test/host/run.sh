@@ -54,5 +54,16 @@ cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$here/../../main" -I"
 cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$here/../../main" -I"$here/stubs" -I"$idf/components/json/cJSON" \
   "$here/kiosk_test.c" "$here/../../main/kiosk.c" "$here/../../main/text_copy.c" "$idf/components/json/cJSON/cJSON.c" -o "$out/kiosk_test"
 "$out/kiosk_test"
+# #4519 -- the board's secret made once and kept across a restart; the lease token in memory only, never written or
+# traced; a lease that ends sends the same basket again once taken, and never empties it
+cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$here/../../main" -I"$here/stubs" \
+  "$here/device_test.c" "$here/../../main/device.c" "$here/stubs/nvs_host.c" "$here/stubs/esp_random_host.c" "$here/stubs/sha256_host.c" -o "$out/device_test"
+"$out/device_test"
+cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$here/../../main" -I"$here/stubs" \
+  "$here/lease_test.c" "$here/../../main/lease.c" "$here/stubs/nvs_host.c" "$here/stubs/sha256_host.c" "$here/trace_host.c" -o "$out/lease_test"
+"$out/lease_test" "$here/../../main"
+cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$here/../../main" \
+  "$here/sale_send_test.c" "$here/../../main/sale_send.c" "$here/../../main/basket.c" -o "$out/sale_send_test"
+"$out/sale_send_test"
 # #4474 -- the flash guard: an image of another board profile than the one a board is registered with is refused
 python3 "$here/../../../../tools/till_flash_test.py"
