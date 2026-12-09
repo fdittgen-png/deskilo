@@ -114,10 +114,7 @@ class SetupProvenance {
       for (final p in SetupProcess.values)
         p: ?SetupLevelSource.of(r.objectOrEmpty('level_sources')[p.name]),
     },
-    undecided: {
-      for (final q in r.json['undecided_answers'] is List ? r.list('undecided_answers') : const <Object?>[])
-        if (q is String) q,
-    },
+    undecided: {...r.strings('undecided_answers')},
     catalogueVersion: r.intOrNull('catalogue_version'),
   );
 
