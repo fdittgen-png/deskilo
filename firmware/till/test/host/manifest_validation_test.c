@@ -60,6 +60,8 @@ static void unreadable(void) {
     CHECK(verdict("source_commit", "\"main\"") == UM_UNREADABLE, "a source that is not a commit");
     CHECK(verdict("url", "\"http://releases.example/x.bin\"") == UM_UNREADABLE, "a download that is not https");
     CHECK(verdict("image_size", "0") == UM_UNREADABLE && verdict("image_size", "1.5") == UM_UNREADABLE, "a size that is no length");
+    CHECK(verdict("image_size", "1e400") == UM_UNREADABLE && verdict("expires", "-1e400") == UM_UNREADABLE,
+          "a number past every range is refused before it is cast");
     CHECK(verdict("protocol_max", "0") == UM_UNREADABLE, "a protocol range that ends before it starts");
     CHECK(verdict("journal_read_min", "3") == UM_UNREADABLE, "a journal read newer than the one written");
     update_manifest_t m;

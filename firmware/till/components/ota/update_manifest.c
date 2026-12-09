@@ -34,7 +34,9 @@ static bool num(const cJSON *j, const char *key, int64_t lo, int64_t hi, int64_t
     const cJSON *v = cJSON_GetObjectItemCaseSensitive(j, key);
     if (!cJSON_IsNumber(v)) return false;
     double d = v->valuedouble;
-    if (d != (double)(int64_t)d || d < (double)lo || d > (double)hi) return false;
+    // the range first (a NaN, an infinity or 1e400 fails it), so the cast below is always defined
+    if (!(d >= (double)lo && d <= (double)hi)) return false;
+    if (d != (double)(int64_t)d) return false;
     *out = (int64_t)d;
     return true;
 }
