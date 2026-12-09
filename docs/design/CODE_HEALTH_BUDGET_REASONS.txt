@@ -7,7 +7,6 @@
 # History of a number is in git, not here.
 fileLength lib/core/backend/backend_settings.dart // #2386 within the former 600-line budget; split when next changed
 fileLength lib/core/backend/secondary_federation.dart // #2386 within the former 600-line budget; split when next changed
-fileLength lib/core/instance/mcp_readiness_checks.dart // #2386 within the former 600-line budget; split when next changed
 fileLength lib/core/ui/canvas_controls.dart // #2386 within the former 600-line budget; split when next changed
 fileLength lib/features/auth/data/supabase_auth_repository.dart // #2386 within the former 600-line budget; split when next changed
 fileLength lib/features/auth/presentation/screens/auth_screen.dart // #2459: +5 for the welcome link (import + the Wrap beside Discover); was 590 (2026-10-11 #2386: the budget fell 600→500; this file was within the old one).
