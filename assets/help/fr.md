@@ -373,6 +373,8 @@ Un seul agenda réunit les dates de toutes les entreprises auxquelles vous êtes
 
 Sur un grand écran (une tablette à l'horizontale ou un ordinateur), les entreprises et les groupes sont à gauche, la semaine, le mois ou l'agenda occupe le milieu, et le jour choisi est détaillé à droite. Cliquez sur une date pour la voir à droite avec son entreprise, son heure et, pour un document reçu, son numéro et son montant, puis ouvrez-la de là. Les touches T (aujourd'hui), ← et → (la période précédente et la suivante), W (semaine) et M (mois) fonctionnent sur cette page.
 
+**Votre agenda ailleurs.** Le bouton de téléchargement en haut enregistre les dates affichées dans un fichier d'agenda (.ics) qu'Outlook, Calendrier Apple ou Google Agenda importent, chaque date en entier. Pour tenir un autre agenda à jour, touchez **S'abonner depuis un autre agenda** puis **Créer mon adresse** : elle montre les **Heures occupées seulement** (quand vous êtes pris, sous le mot « Occupé », et rien d'autre), sauf si vous choisissez **Chaque date en entier**. L'adresse n'est montrée qu'une fois : **Copier l'adresse**, puis ajoutez-la comme abonnement dans votre autre agenda. Elle suit ce qui change ici. **Nouvelle adresse** la remplace (l'actuelle cesse de fonctionner), et **Supprimer l'adresse** y met fin.
+
 **Bon à savoir**
 
 - Une facture reçue montre son numéro et son montant. Rien d'autre de cette entreprise n'apparaît.

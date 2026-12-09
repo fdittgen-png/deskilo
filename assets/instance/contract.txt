@@ -4843,7 +4843,7 @@ routine public.me_calendar_feed_revoke_v1() -> jsonb | function | definer | vola
 routine public.me_calendar_feed_rotate_v1(p_detail text, p_busy_label text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:f832ae465b39
 routine public.me_calendar_feed_set_v1(p_detail text, p_busy_label text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:7480d2dba6ad
 routine public.me_calendar_feed_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:afba9173f5db
-routine public.me_calendar_page(p_me uuid, p_from timestamp with time zone, p_to timestamp with time zone, p_after_at timestamp with time zone, p_after_key text, p_limit integer) -> jsonb | function | definer | stable | exec:service_role | body:d6c3ead567ba
+routine public.me_calendar_page(p_me uuid, p_from timestamp with time zone, p_to timestamp with time zone, p_after_at timestamp with time zone, p_after_key text, p_limit integer) -> jsonb | function | definer | stable | exec:service_role | body:10945ab87851
 routine public.me_calendar_v1(p_from timestamp with time zone, p_to timestamp with time zone, p_after_at timestamp with time zone, p_after_key text, p_limit integer) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:3de9c4f4511d
 routine public.member_account(p_member_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:8608debffbd0
 routine public.member_base_role(p_member uuid) -> text | function | definer | stable | exec:authenticated,service_role | body:948be5c9a18d

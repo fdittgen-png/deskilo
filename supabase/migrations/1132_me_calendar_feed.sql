@@ -4,7 +4,7 @@
 -- (one new table nobody reads directly; the calendar reader split so the feed reads the same dates; four new functions)
 --
 -- #4735 M2 -- the person's calendar in the calendar they already keep (Outlook, Apple Calendar, any iCalendar client).
---   * `me_calendar_page(p_me, ...)` is the reader of 1130, unchanged, for a person named by the caller. Only the
+--   * `me_calendar_page(p_me, ...)` is the reader of 1130 (events under their reading rule, event_readable_by), unchanged, for a person named by the caller. Only the
 --     functions of this file call it: `me_calendar_v1` for the person signed in, the feed for the person whose address
 --     it is.
 --   * `me_calendar_feeds`: one subscription address per person, kept as the SHA-256 of its secret only, with what it
@@ -58,10 +58,12 @@ begin
     select 'request', e.id, e.workspace_id, true, e.created_at, null, e.type || '.' || e.action, e.status, null, null, null
       from public.events e join mine on mine.id = e.actor_member_id
      where e.status = 'pending' and e.created_at >= p_from and e.created_at < p_to
+       and public.event_readable_by(mine.id, e.workspace_id, e.type, e.actor_member_id, e.subject_member_id)
     union all
     select 'decision', e.id, e.workspace_id, true, e.decided_at, null, e.type || '.' || e.action, e.status, null, null, null
       from public.events e join mine on mine.id = e.actor_member_id
      where e.status <> 'pending' and e.decided_at >= p_from and e.decided_at < p_to
+       and public.event_readable_by(mine.id, e.workspace_id, e.type, e.actor_member_id, e.subject_member_id)
     union all
     select 'invoice', i.id, i.workspace_id, false, i.issued_at, null, i.title, 'issued', i.total_cents, i.currency, i.number
       from public.invoices i join received g on g.workspace_id = i.workspace_id and g.financial_subject_id = i.member_id

@@ -54,26 +54,32 @@ class MeCalendarChip extends StatelessWidget {
         child: InkWell(
           key: ValueKey('me-calendar-desk-item-${item.key}'),
           borderRadius: AppRadius.smAll,
-          onTap: onTap,
-          child: Padding(
-            padding: AppSpacing.xsH,
-            child: Row(
-              children: [
-                Icon(
-                  calendarGroupIcon(meCalendarGroupOf(item.kind)),
-                  size: 14,
-                  color: color,
-                ),
-                const SizedBox(width: AppSpacing.xs),
-                Expanded(
-                  child: Text(
-                    line,
-                    maxLines: compact ? 1 : 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: Theme.of(context).textTheme.bodySmall,
+          // in a month's cell the date is a line of the day: the cell opens the day, and the day lists it
+          onTap: compact ? null : onTap,
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              minHeight: compact ? 0 : kMinInteractiveDimension,
+            ),
+            child: Padding(
+              padding: AppSpacing.xsH,
+              child: Row(
+                children: [
+                  Icon(
+                    calendarGroupIcon(meCalendarGroupOf(item.kind)),
+                    size: 14,
+                    color: color,
                   ),
-                ),
-              ],
+                  const SizedBox(width: AppSpacing.xs),
+                  Expanded(
+                    child: Text(
+                      line,
+                      maxLines: compact ? 1 : 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ),

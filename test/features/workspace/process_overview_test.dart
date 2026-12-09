@@ -99,7 +99,7 @@ void main() {
       _inCard(
         'coordination',
         '0 of 3 subprocesses active · '
-            '0 of 17 features on',
+            '0 of 18 features on',
       ),
       findsOneWidget,
     );
