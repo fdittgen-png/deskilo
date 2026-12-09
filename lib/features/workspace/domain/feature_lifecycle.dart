@@ -289,7 +289,6 @@ const Map<WorkspaceFeature, FeatureAssessment> featureAssessments = {
   WorkspaceFeature.salesOrders: _ownerBeta, // #4623
   WorkspaceFeature.useCatalogue: _ownerBeta, // #4718
   WorkspaceFeature.performanceTraces: _ownerBeta, // #4731
-  WorkspaceFeature.meCalendar: _ownerBeta, // #4735
   WorkspaceFeature.serviceFulfilment: _ownerBeta,
 };
 
@@ -297,6 +296,15 @@ const Map<WorkspaceFeature, FeatureAssessment> featureAssessments = {
 /// retired key is never reused for something else with the old meaning
 /// still sitting in stored flag maps and templates.
 const Map<String, FeatureAssessment> retiredFeatureAssessments = {
+  // #4758 -- the person's own calendar is no switch any more (owner, 9 Dec): every Me function is always available,
+  // and each person hides what they do not use in their own profile settings. A stored value of it is ignored.
+  'meCalendar': FeatureAssessment(
+    maturity: FeatureMaturity.unreviewed,
+    lifecycle: FeatureLifecycle.retired,
+    deprecatedIn: '1.0.3',
+    rationale:
+        'Retired (#4758): the Me functions are always available; a person hides one in their own profile settings.',
+  ),
   // #3997 — reserved and never read: a document names its site whatever
   // the flag said (0169). A stored value of it is ignored.
   'siteDocuments': FeatureAssessment(

@@ -17,9 +17,6 @@ enum FeatureSheet {
 
   /// The platform's tax reference, editable (#2484), owned by money.
   taxReferenceEditor,
-
-  /// The installation's own features, switched by the platform owner (#4735), owned by the workspace.
-  installationFeatures,
 }
 
 /// The openers by sheet, each completing when its sheet is closed; empty

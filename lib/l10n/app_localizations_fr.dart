@@ -17968,13 +17968,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get inboxSourceWorkspaces => 'Les messages de vos lieux';
 
   @override
-  String get installationFeaturesIntro =>
-      'Ce que cette installation offre à chaque personne, quelle que soit son entreprise. Une entreprise ne peut pas les changer.';
-
-  @override
-  String get installationFeaturesTitle => 'Fonctions de cette installation';
-
-  @override
   String get instanceAccessTitle => 'Accès aux assistants';
 
   @override
@@ -25122,6 +25115,32 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get meFindSpace => 'Trouver un espace';
+
+  @override
+  String get meFunctionCalendar => 'Agenda';
+
+  @override
+  String get meFunctionCalendarFeed => 'Export et abonnement de l\'agenda';
+
+  @override
+  String get meFunctionDiscover => 'Découvrir';
+
+  @override
+  String get meFunctionMeetings => 'Réunions partagées';
+
+  @override
+  String get meFunctionMessages => 'Messages';
+
+  @override
+  String get meFunctionWithCalendar => 'Masqué avec l\'agenda';
+
+  @override
+  String get meFunctionsFailed =>
+      'Votre choix n\'a pas pu être enregistré. Réessayez.';
+
+  @override
+  String get meFunctionsIntro =>
+      'Ce que Moi affiche. Masquez ce que vous n\'utilisez pas : il quitte votre menu et vos pages sur tous vos appareils, et revient tel quel quand vous l\'affichez à nouveau.';
 
   @override
   String meGreetingAfternoon(String name) {

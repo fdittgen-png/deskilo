@@ -17,6 +17,7 @@ import 'blocked_people_card.dart';
 import 'business_sees_card.dart';
 import 'linked_visibility_card.dart';
 import 'me_calendar_entry.dart';
+import 'me_functions_card.dart';
 import 'task_wizard_entry.dart';
 import 'visibility_card.dart';
 
@@ -80,6 +81,8 @@ class _MeAccountTabState extends ConsumerState<MeAccountTab> {
         ...accountSettingsTiles(context, ref, only: AccountTileGroup.account),
         _Door('me-activity', Icons.account_balance_wallet_outlined,
             l10n.tabMoney, '/account-activity'),
+        // #4758 -- what the person's own Me space shows
+        const MeFunctionsCard(),
       ]),
       _Section(3, l10n.uxAdvancedSection, const [
         MeCalendarEntry(entryKey: 'me-calendar', chevron: true),

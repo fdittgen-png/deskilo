@@ -17757,13 +17757,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get inboxSourceWorkspaces => 'Your places\' messages';
 
   @override
-  String get installationFeaturesIntro =>
-      'What this installation offers every person, whatever business they belong to. A business cannot switch these.';
-
-  @override
-  String get installationFeaturesTitle => 'Features of this installation';
-
-  @override
   String get instanceAccessTitle => 'Assistant access';
 
   @override
@@ -24824,6 +24817,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get meFindSpace => 'Find a space';
+
+  @override
+  String get meFunctionCalendar => 'Calendar';
+
+  @override
+  String get meFunctionCalendarFeed => 'Calendar export and subscription';
+
+  @override
+  String get meFunctionDiscover => 'Discover';
+
+  @override
+  String get meFunctionMeetings => 'Shared meetings';
+
+  @override
+  String get meFunctionMessages => 'Messages';
+
+  @override
+  String get meFunctionWithCalendar => 'Hidden with the calendar';
+
+  @override
+  String get meFunctionsFailed => 'Your choice could not be saved. Try again.';
+
+  @override
+  String get meFunctionsIntro =>
+      'What Me shows. Hide what you do not use: it leaves your menu and pages on every device, and comes back as it was when you show it again.';
 
   @override
   String meGreetingAfternoon(String name) {

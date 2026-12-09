@@ -34,9 +34,6 @@
 
       "lib/features/money/presentation/invoicing/reminder_queue_screen.dart": 501,
 
-      "lib/features/money/presentation/till_session.dart": 546,
-
-
       "lib/features/stock/presentation/item_group_sheet.dart": 539,
 
       "lib/features/task_recorder/application/recorder_controller.dart": 548,
@@ -710,7 +707,6 @@
 
       "lib/features/reservations/presentation/widgets/booking_controls.dart": 1,
 
-
       "lib/features/reservations/presentation/widgets/month_grid.dart": 1,
 
       "lib/features/reservations/presentation/widgets/place_feedback_bar.dart": 1,
@@ -965,7 +961,7 @@
 
       "mcp": 12,
 
-      "me": 16,
+      "me": 17,
 
       "money": 328,
 
