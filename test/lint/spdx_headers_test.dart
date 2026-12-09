@@ -53,13 +53,8 @@ const _alsoCheck = [
   'analysis_options.yaml',
 ];
 
-/// Files exempt from carrying a header, each for a stated reason.
-/// This list may only ever SHRINK.
-const _exempt = <String, String>{
-  // Records the superseded MIT decision; quoting the old identifier is the
-  // point of the document.
-  'docs/decisions/0004-mit-license.md': 'documents the superseded licence',
-};
+// #4746: the one exemption (docs/decisions/0004-mit-license.md) was stale --
+// no scanned tree holds a Markdown file -- and is gone; the list was to shrink.
 
 bool _generated(String path) =>
     isGenerated(path) || path.contains('/app_localizations');
@@ -79,17 +74,14 @@ void main() {
           // Installed dependencies retain their upstream licences.
           .where((f) => !f.uri.pathSegments.contains('node_modules'))
           .where((f) => _extensions.any(f.path.endsWith))
-          .where((f) => !_generated(f.path))
-          .where((f) => !_exempt.containsKey(f.path));
+          .where((f) => !_generated(f.path));
 
       _check(files, missing, wrong);
     }
 
-    _check(
-      _alsoCheck.map(File.new).where((f) => f.existsSync()),
-      missing,
-      wrong,
-    );
+    // #4746: a named file that moved is a stale entry, not a silent skip.
+    expect(staleEntries(_alsoCheck), isEmpty);
+    _check(_alsoCheck.map(File.new), missing, wrong);
 
     expect(
       wrong,

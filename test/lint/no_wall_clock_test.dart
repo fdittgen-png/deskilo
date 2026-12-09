@@ -51,13 +51,6 @@ const _exempt = <String, String>{
   'test/core/notifications/reminder_overlap_test.dart':
       'exercises the real-clock reminder sweep',
   'lib/app/boot.dart': 'boot-time housekeeping, nothing asserts on it',
-
-  // Pure-Dart default for call sites with no Ref; every widget call site
-  // passes the clock explicitly.
-  'lib/features/money/domain/bill_sections.dart': 'optional now parameter',
-
-  // Mirrors cache_store.dart above.
-  'test/helpers/mock_providers.dart': 'InMemoryCacheStore mirrors real expiry',
 };
 
 /// #3659 (i18n I13) — a calendar day about a business fact is the
@@ -245,6 +238,13 @@ void main() {
           'In test/: seed from `kTestNow` / `kTestPeriod` '
           '(test/helpers/test_clock.dart), which is what '
           'standardTestOverrides pins the app to.',
+    );
+  });
+
+  test('every exempt file still reads the wall clock (#4746)', () {
+    expect(
+      staleEntries(_exempt.keys, (s) => inCode(s, (l) => l.contains('DateTime.now()'))),
+      isEmpty,
     );
   });
 }

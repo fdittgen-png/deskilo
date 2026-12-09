@@ -13,6 +13,12 @@ import 'lint_sources.dart';
 /// A literal `: ` between two interpolations, or after one and before a value.
 final _join = RegExp(r'(\$\{[^}]+\}|\$[A-Za-z_]\w*): \$');
 
+/// A label joined to its value with a literal colon; a log line or an
+/// exception message is not a screen.
+bool _joins(String line) =>
+    _join.hasMatch(line) &&
+    !RegExp(r'debugPrint|TraceLogger|throw |Exception\(').hasMatch(line);
+
 /// Files that keep such a join, and why.
 const _allowed = <String, String>{
   'lib/features/money/presentation/bank_reconciliation_words.dart': "a document: the reconciliation report's own word bundle, printed in the report's language",
@@ -30,18 +36,17 @@ void main() {
               f.path.startsWith('lib/core/ui/')) &&
           !_allowed.containsKey(f.path),
     );
-    final hits = scanLines(
-      files,
-      (line) =>
-          _join.hasMatch(line) &&
-          !RegExp(r'debugPrint|TraceLogger|throw |Exception\(').hasMatch(line),
-    );
+    final hits = scanLines(files, _joins);
     expect(
       hits,
       isEmpty,
       reason:
           'join them with l10n.labelWithValue(label, value):\n${hits.join('\n')}',
     );
+  });
+
+  test('every allowed file still joins a label to its value (#4746)', () {
+    expect(staleEntries(_allowed.keys, (s) => inCode(s, _joins)), isEmpty);
   });
 
   test('the join is seen, and the message is not', () {

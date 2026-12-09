@@ -40,4 +40,8 @@ void main() {
           'a missing one reads "Currency unavailable" (#3658)',
     );
   });
+
+  test('every allowed file still uses the default currency (#4746)', () {
+    expect(staleEntries(_allowed.keys, (s) => s.contains('localeDefaultCurrency')), isEmpty);
+  });
 }
