@@ -39099,6 +39099,22 @@ class AppLocalizationsEs extends AppLocalizations {
   String get setupAllStepsNote => 'Incluye los pasos para más adelante';
 
   @override
+  String get setupAnswerSourceEarlier =>
+      'Respondido antes de que las respuestas dijeran su origen: confírmelo o cámbielo.';
+
+  @override
+  String get setupAnswerSourceInferred =>
+      'Supuesto por lo que su negocio ya hace: confírmelo o cámbielo.';
+
+  @override
+  String get setupAnswerSourceKind =>
+      'Propuesto por su tipo de negocio: confírmelo o cámbielo.';
+
+  @override
+  String get setupAnswerSourceRecord =>
+      'De la ficha de su negocio (su identidad legal).';
+
+  @override
   String get setupAnswerUnknown => 'Aún no lo sé';
 
   @override

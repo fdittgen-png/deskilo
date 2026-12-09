@@ -266,7 +266,9 @@ void main() {
     // cache, so a dispatched folder run starts as fast as a test shard: 13.
     // 2026-11-21 #4252: the gate shard is split in two, so the second half
     // restores the same lockfile-keyed pub cache: 14.
-    expect(seen, 14, reason: 'cache steps counted on 2026-11-02: pub x7, '
+    // 2026-12-09 #4746: "money a-m and reservations" reached its 30-minute limit three times in a day;
+    // reservations is its own shard and restores the same lockfile-keyed pub cache: 15.
+    expect(seen, 15, reason: 'cache steps counted on 2026-11-02: pub x7, '
         'pods, avd — a new one is a deliberate decision, bump with a reason');
   });
 }

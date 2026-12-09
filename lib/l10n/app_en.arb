@@ -50328,6 +50328,22 @@
   "@setupAllStepsNote": {
     "description": "#4074 the line under the all-steps count: it includes steps for later."
   },
+  "setupAnswerSourceEarlier": "Answered before answers said where they came from: confirm or change it.",
+  "@setupAnswerSourceEarlier": {
+    "description": "#3703 the setup questions: an answer saved before sources were kept, until the owner confirms it"
+  },
+  "setupAnswerSourceInferred": "Assumed from what your business already does: confirm or change it.",
+  "@setupAnswerSourceInferred": {
+    "description": "#3703 the setup questions: an answer assumed from the features already on, until the owner confirms it"
+  },
+  "setupAnswerSourceKind": "Suggested by your kind of business: confirm or change it.",
+  "@setupAnswerSourceKind": {
+    "description": "#3703 the setup questions: an answer a business kind suggested, until the owner confirms it"
+  },
+  "setupAnswerSourceRecord": "From your business's own record (its legal identity).",
+  "@setupAnswerSourceRecord": {
+    "description": "#3703 the setup questions: an answer read from the business's confirmed record, such as its VAT regime"
+  },
   "setupAnswerUnknown": "Not sure yet",
   "@setupAnswerUnknown": {
     "description": "#3076 setup questions: the third answer, not decided yet"

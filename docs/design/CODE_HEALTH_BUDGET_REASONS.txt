@@ -16,18 +16,15 @@ fileLength lib/features/calendar/presentation/screens/calendar_screen.dart // #2
 fileLength lib/features/directory/data/supabase_messenger_repository.dart // #2386 within the former 600-line budget; split when next changed
 fileLength lib/features/directory/domain/messenger.dart // #2386 within the former 600-line budget; split when next changed
 fileLength lib/features/kiosk/presentation/screens/kiosk_screen.dart // #1289 the kiosk plan paints the workspace's own room colours
-fileLength lib/features/money/presentation/till_screen.dart // #4372 the scan's one switch says what each code rings up: a tag on a batch is its case, beside the piece and the item; the file stood at 500
 fileLength packages/deskilo_accounting_interchange/lib/src/fec_writer.dart // #2494 buildFecFile (cognitive 109, 480 lines) became FecWriter, moved whole from fec.dart (547 lines there); the length falls when the invoice, expense and repartition books split into their own files
 fileLength lib/features/task_recorder/application/recorder_controller.dart // #2386 within the former 600-line budget; split when next changed
 fileLength lib/features/task_recorder/export/docx/docx_writer.dart // #2384 @visibleForTesting on the declarations only tests read, and its import
 fileLength lib/features/task_recorder/presentation/screens/task_wizard_screen.dart // #2386 within the former 600-line budget; #4418 +3 for the row menu's named choices (owner 2 Dec: a thumb rule); the guide list (_MyGuides, _GuideTile) is the split when the screen next grows
-fileLength lib/features/task_recorder/presentation/ui_capture.dart // #2386 within the former 600-line budget; split when next changed
 fileLength lib/features/workspace/domain/template_capabilities.dart // #2386 within the former 600-line budget; split when next changed
 fileLength lib/features/workspace/domain/workspace_feature.dart // #2566 the unchosen-flag predicate and the platform-on-by-default map (the resolver lives here). #4372 +1: the enum names counterTagSales, one value a line. #4561 +1: the enum names goodsDelivery, one value a line.
 fileLength lib/features/workspace/presentation/screens/members_screen.dart // #2313 every control keyed for the task recorder
 fileLength lib/features/workspace/presentation/widgets/badge_manager_dialog.dart // #2386 within the former 600-line budget; split when next changed
 fileLength lib/features/workspace/presentation/widgets/bi_charts.dart // #2386 within the former 600-line budget; split when next changed
-fileLength lib/features/workspace/presentation/widgets/conversation_thread.dart // #2389 the stricter lints — cascades one section per line, reasoned ignores, if-elements.
 fileLength lib/features/workspace/presentation/widgets/member_note_composer.dart // #2386 within the former 600-line budget; split when next changed
 fileLength lib/features/workspace/presentation/widgets/ref_picker_sheet.dart // #2386 within the former 600-line budget; split when next changed
 fileLength lib/features/workspace/presentation/widgets/template_gallery.dart // #2386 within the former 600-line budget; split when next changed
@@ -97,7 +94,7 @@ repositoryInWidgets workspace // #2210 the legacy conversation list left lib/
 setState lib/features/profile/presentation/screens/settings_screen.dart // A library whose parts were each within 5 before #2386 counted them together.
 fileLength lib/app/routes/money_routes.dart // #4165 the standalone invoice composer's route (one entry in the money route table); split with the next route
 fileLength lib/features/stock/presentation/item_group_sheet.dart // #4366 the item group sheet carries the till's six parameters (category, colour, minimum age, deposit item, weighed, label template) beside the stock ones; one sheet edits one group
-inlineRoute lib/features/money/presentation/till_screen.dart // #4422 owned by the till lane while its v2.2 work is open
+inlineRoute lib/features/money/presentation/till_gates.dart // #4422 owned by the till lane while its v2.2 work is open (#4746: moved with its line from till_screen.dart)
 inlineRoute lib/features/money/presentation/till_drawer/till_drawer_screen.dart // #4422 owned by the till lane while its v2.2 work is open
 inlineRoute lib/features/money/presentation/screens/customer_quote_editor_screen.dart // #4422 owned by the quote and invoice editor lane (#4405) while it is open
 inlineRoute lib/features/money/presentation/screens/vat_declarations_screen.dart // #4422 at the 500-line default: the Routes import is one line more; swept when the file is split
@@ -115,7 +112,7 @@ rawGap lib/features/money/presentation/standalone/standalone_invoice_screen.dart
 rawGap lib/features/money/presentation/standalone/standalone_line_form.dart // #4421 owned by the quote and invoice editor lane (#4405) while it is open
 rawMaxWidth lib/features/money/presentation/till_drawer/day_report_view.dart // #4421 owned by the till lane while its v2.2 work is open
 rawMaxWidth lib/features/money/presentation/till_drawer/till_day_screen.dart // #4421 owned by the till lane while its v2.2 work is open
-rawMaxWidth lib/features/money/presentation/till_screen.dart // #4421 owned by the till lane while its v2.2 work is open
+rawMaxWidth lib/features/money/presentation/till_gates.dart // #4421 owned by the till lane while its v2.2 work is open (#4746: moved with its line from till_screen.dart)
 demoFeatureImports auth // #4404 the Demo mirrors the features by design until its move (#2495); the count of its imports only falls
 demoFeatureImports calendar // #4404 the Demo mirrors the features by design until its move (#2495); the count of its imports only falls
 demoFeatureImports directory // #4404 the Demo mirrors the features by design until its move (#2495); the count of its imports only falls
@@ -156,7 +153,6 @@ demoFeatureImports money // #4623 the Demo's sales orders are read per space thr
 demoFeatureImports money // #4720 the Demo's rentals (data/space_rental_repository.dart) count a rental's units as the server does through their new domain (money/domain/price_units.dart), once (owner, 1 Dec 2026: such a +1 is allowed)
 fileLength lib/features/workspace/domain/workspace_feature.dart // #4718 the enum names every feature, useCatalogue among them: one line per flag (577 -> 578)
 demoFeatureImports money // #4718 the Demo's catalogue (data/money/demo_use_catalogue.dart) imports its new domain (money/providers/use_catalogue_providers.dart), the port it implements: one import of a new domain, the owner's standing +1 (30 Nov)
-fileLength lib/features/money/presentation/till_screen.dart // #4722 the import of the one modal gate (core/ui/open_modal.dart) its dialogs open through, one line; the file stood at 502
 fileLength lib/features/task_recorder/presentation/screens/task_wizard_screen.dart // #4722 the import of the one modal gate (core/ui/open_modal.dart) its dialogs open through, one line; the file stood at 566
 
 fileLength lib/features/workspace/domain/workspace_feature.dart // #4731 the enum names every feature, performanceTraces among them: one line per flag (578 -> 579)

@@ -824,5 +824,9 @@ const Map<String, Set<String>> _notExportedColumns = {
     // installation: a link to other businesses, which an export of one does
     // not carry; its owners set the organisation up again.
     'organisation_id',
+    // #3703 — when the owner last confirmed the VAT regime on its editor: a
+    // to-do of this space like the document language's, stamped by this
+    // installation's clock; the regime itself is exported.
+    'vat_regime_confirmed_at',
   },
 };

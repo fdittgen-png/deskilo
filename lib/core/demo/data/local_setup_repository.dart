@@ -141,6 +141,32 @@ class FakeLocalSetupRepository implements LocalSetupRepository {
   /// #2868 — the journeys by workspace, and each save's request id.
   final Map<String, (SetupJourney, String)> _journeys = {};
 
+  /// #3703 -- the Demo's journeys: [earlier]'s was saved before answers said where they came from (each reads as
+  /// earlier); [head]'s owner confirmed that the business issues invoices, and that it takes payments online is assumed
+  /// from what it already does. Each journey's levels are the ones its answers recommend.
+  void seedDemoJourneys({required String earlier, required String head}) {
+    SetupJourney journey(SetupAnswers answers, SetupProvenance provenance) => SetupJourney(
+      answers: answers,
+      levels: {for (final MapEntry(:key, :value) in recommendSetupLevels(answers).entries) key: value.level},
+      version: 1,
+      provenance: provenance,
+    );
+    _journeys[earlier] = (
+      journey(const SetupAnswers(issueInvoices: true, membersOweMoney: true), const SetupProvenance()),
+      'demo-journey-earlier',
+    );
+    _journeys[head] = (
+      journey(
+        const SetupAnswers(issueInvoices: true, payOnline: true),
+        const SetupProvenance(
+          answerSources: {'issue_invoices': SetupAnswerSource.owner, 'pay_online': SetupAnswerSource.inferred},
+          catalogueVersion: setupCatalogueVersion,
+        ),
+      ),
+      'demo-journey-head',
+    );
+  }
+
   @override
   Future<SetupJourney?> setupJourney(String workspaceId) async =>
       _journeys[workspaceId]?.$1;
@@ -154,6 +180,7 @@ class FakeLocalSetupRepository implements LocalSetupRepository {
     required SetupLevelVector levels,
     required int? expectedVersion,
     required String requestId,
+    SetupProvenance? provenance,
   }) async {
     final stored = _journeys[workspaceId];
     if (stored != null && stored.$2 == requestId) return stored.$1.version;
@@ -167,6 +194,8 @@ class FakeLocalSetupRepository implements LocalSetupRepository {
       answers: answers,
       levels: {...levels},
       version: (stored?.$1.version ?? 0) + 1,
+      // #3703 -- as save_setup_journey: named sources are stored; none named keeps the stored ones
+      provenance: provenance ?? stored?.$1.provenance ?? const SetupProvenance(),
     );
     _journeys[workspaceId] = (next, requestId);
     return next.version;

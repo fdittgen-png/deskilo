@@ -30,8 +30,6 @@
 
       "lib/features/kiosk/presentation/screens/kiosk_screen.dart": 586,
 
-      "lib/features/money/presentation/till_screen.dart": 503,
-
 
       "lib/features/stock/presentation/item_group_sheet.dart": 539,
 
@@ -43,7 +41,6 @@
 
       "lib/features/task_recorder/presentation/screens/task_wizard_screen.dart": 567,
 
-      "lib/features/task_recorder/presentation/ui_capture.dart": 592,
 
       "lib/features/workspace/domain/template_capabilities.dart": 588,
 
@@ -56,7 +53,6 @@
 
       "lib/features/workspace/presentation/widgets/bi_charts.dart": 509,
 
-      "lib/features/workspace/presentation/widgets/conversation_thread.dart": 623,
 
       "lib/features/workspace/presentation/widgets/member_note_composer.dart": 588,
 
@@ -621,7 +617,7 @@
 
       "lib/features/money/presentation/till_drawer/till_drawer_screen.dart": 1,
 
-      "lib/features/money/presentation/till_screen.dart": 1
+      "lib/features/money/presentation/till_gates.dart": 1
     },
     "rawInsets": {
       "lib/app/shell/shell_swipe_coach_mark.dart": 1,
@@ -927,7 +923,7 @@
 
       "lib/features/money/presentation/till_drawer/till_day_screen.dart": 1,
 
-      "lib/features/money/presentation/till_screen.dart": 1,
+      "lib/features/money/presentation/till_gates.dart": 1,
 
       "lib/features/money/presentation/widgets/report_layout_preview_dialog.dart": 1,
 

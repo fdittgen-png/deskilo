@@ -61610,6 +61610,30 @@ abstract class AppLocalizations {
   /// **'Includes steps for later'**
   String get setupAllStepsNote;
 
+  /// #3703 the setup questions: an answer saved before sources were kept, until the owner confirms it
+  ///
+  /// In en, this message translates to:
+  /// **'Answered before answers said where they came from: confirm or change it.'**
+  String get setupAnswerSourceEarlier;
+
+  /// #3703 the setup questions: an answer assumed from the features already on, until the owner confirms it
+  ///
+  /// In en, this message translates to:
+  /// **'Assumed from what your business already does: confirm or change it.'**
+  String get setupAnswerSourceInferred;
+
+  /// #3703 the setup questions: an answer a business kind suggested, until the owner confirms it
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested by your kind of business: confirm or change it.'**
+  String get setupAnswerSourceKind;
+
+  /// #3703 the setup questions: an answer read from the business's confirmed record, such as its VAT regime
+  ///
+  /// In en, this message translates to:
+  /// **'From your business\'s own record (its legal identity).'**
+  String get setupAnswerSourceRecord;
+
   /// #3076 setup questions: the third answer, not decided yet
   ///
   /// In en, this message translates to:
