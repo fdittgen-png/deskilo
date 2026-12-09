@@ -4,6 +4,8 @@
 #include <stdbool.h>
 #include <stdint.h>
 
+#include "kiosk.h"
+
 // #4589: a published layout may name more products than the fixed screen shows (8): its keys sell up to 24
 #define MAX_PRODUCTS 24
 #define MAX_LINES 24
@@ -65,7 +67,8 @@ typedef struct {
     char fingerprint[10];
     // #4589 the published layout's version the board holds (the layout itself is read through the screen's port)
     uint32_t layout_rev;
-    // #4734 a board without a keypad whose use the app chose: "tag" or "seat" once the server named it, else ""
+    // #4734 a board whose use the app chose: "tag", "seat", #4761 "kiosk" or (a board with a keypad) "till" once the
+    // server named it, else ""
     char show[8];
     // #4472 a price tag: whether it has read its item, the item, and for how many minutes it could not read it again (-1: current)
     bool has_tag;
@@ -75,5 +78,10 @@ typedef struct {
     bool has_seat;
     seat_state_t seat;
     int seat_stale_min;
+    // #4761 a kiosk: whether it has read its level, the level and its places, and for how many minutes it could not (-1:
+    // current)
+    bool has_kiosk;
+    kiosk_t kiosk;
+    int kiosk_stale_min;
     uint32_t version;
 } shared_t;

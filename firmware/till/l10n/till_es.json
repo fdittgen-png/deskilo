@@ -56,7 +56,7 @@
   "btn_pairing": "Mostrar el código de emparejamiento",
   "st_connect": "Conecte este terminal: escriba el código de Deskilo > Dispositivos.",
   "st_connect_self": "Conectar esta placa: escanee su código QR en Deskilo > Dispositivos y pulse Conectar.",
-  "st_choose_use": "Aprobada. Elija en Deskilo > Dispositivos qué muestra esta placa: una etiqueta de precio o una pantalla de puesto.",
+  "st_choose_use": "Aprobada. Elija en Deskilo > Dispositivos qué muestra esta placa: una caja, un quiosco, una etiqueta de precio o una pantalla de puesto.",
   "st_code_bad": "Un código tiene 12 símbolos: 0–9 y A–Z sin I, L, O ni U.",
   "st_code_refused": "El código no se aceptó (%s). Pida uno nuevo en Deskilo > Dispositivos.",
   "st_code_pending": "Un pago de este terminal no está cerrado: conéctelo a su caja y ciérrelo primero.",
@@ -98,5 +98,9 @@
   "seat_no_next": "Nada más reservado hoy",
   "seat_scan": "Escanee para llegar o reservar",
   "st_seat_none": "Ningún puesto elegido para esta pantalla",
-  "st_seat_other": "Este terminal no es una pantalla de puesto en Deskilo: elija Pantalla de puesto en Dispositivos"
+  "st_seat_other": "Este terminal no es una pantalla de puesto en Deskilo: elija Pantalla de puesto en Dispositivos",
+  "kiosk_tap": "Toque un puesto y escanéelo con la app Deskilo para registrarse o reservar",
+  "kiosk_more": "Más puestos en esta planta: vea la app Deskilo",
+  "st_kiosk_none": "Ninguna planta elegida para este quiosco",
+  "st_kiosk_other": "Esta placa no es un quiosco en Deskilo: elija Quiosco en Dispositivos"
 }

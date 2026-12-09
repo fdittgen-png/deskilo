@@ -100,6 +100,19 @@ Seat display** and the place on its card. Every 30 seconds it reads its place (`
 (`deskilo://space?ws=…&kind=…&id=…`, as the printed place labels): whoever scans it in the Deskilo app checks in or books
 there as themselves. A place never read shows no state at all, never **Free**.
 
+**A kiosk** (#4761): the wall screen of one level, best on the CrowPanel P4. Provision the board with `--role auto`
+(or `--role kiosk`), connect it by scanning its QR code and pressing **Connect**, approve it, then choose **What it is for
+› Kiosk** and the level on its card. Every 30 seconds it reads its level (`kiosk.read`): each place (the rooms and desks
+booked as a whole, then the seats; at most 60 on the P4, 8 on the small boards), **Free** or **Taken** with the
+booking's time, and the next booking today; never who booked. A tap on a place opens its card with the place's space
+code, which the person scans in their own Deskilo app to check in or book; the card closes by itself after a minute.
+A level never read shows no place at all, never **Free**; a read that fails keeps the last state and says since when.
+
+**One image, its use chosen in the app** (#4734, #4761): a board provisioned with `--role auto` follows what the owner
+chooses under **What it is for**. A board without touch shows the price tag, seat display or kiosk at once; a board
+with touch (the CrowPanel P4) keeps the use in its settings and starts again on that screen, a till or a kiosk, so
+changing it in the app needs no new flash. When the app chooses another use, the board starts again on it.
+
 The firmware version shown in the pairing code is ESP-IDF's: `git describe` of the source, with `-dirty` when the
 tree had changes. The CI workflow `.github/workflows/till-firmware.yml` runs the host tests, builds the three ESP32
 images and, in a job of its own on the P4's ESP-IDF, the CrowPanel image, and keeps them as artifacts for 30 days.
