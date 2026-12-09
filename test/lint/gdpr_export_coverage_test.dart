@@ -56,6 +56,8 @@ const Map<String, String> _notExported = {
   // #4735 M3 -- the person's meetings belong to their account, not to a business.
   'me_meeting_guests': 'in export_my_personal_data_v1 (meeting_invitations)',
   // #4735 M2 -- the person's calendar address: the hash of a secret nobody can read back, and what it shows.
+  'me_function_preferences': 'which Me functions the person hides: a display choice of their own, shown and changed '
+      'in their own profile settings, holding nothing about them',
   'me_calendar_feeds': 'the hash of the address\'s secret and the choice of what it shows; the dates it serves are '
       'the person\'s own, exported from their tables',
   // #3630 (S1) -- a person's bookings, enrolments and notices are exported since 1080 (#3632); a practitioner's

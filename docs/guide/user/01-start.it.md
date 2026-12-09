@@ -317,7 +317,7 @@ Appartiene a più spazi e vuole un ordine tutto suo. Cuori, gruppi, stelle e ord
 
 **Destinatari:** Tutti
 
-Un solo calendario riunisce le date di tutte le attività a cui è collegato: le sue prenotazioni e le lezioni che segue o tiene, le richieste in attesa e le decisioni prese, e le fatture e i solleciti che un'attività le ha inviato, anche se non ne è membro. La sua installazione lo offre o no: il suo operatore lo attiva in [Profili](app:/profiles) → **Tutti gli spazi (operatore della piattaforma)** → **Funzioni di questa installazione** → **Il suo calendario**.
+Un solo calendario riunisce le date di tutte le attività a cui è collegato: le sue prenotazioni e le lezioni che segue o tiene, le richieste in attesa e le decisioni prese, e le fatture e i solleciti che un'attività le ha inviato, anche se non ne è membro. È sempre presente. Se non lo usa, lo nasconda per sé in **Io** → **Preferenze**: nello stesso punto si nascondono **Riunioni condivise**, **Esportazione e abbonamento del calendario**, **Scopri** e **Messaggi**. Una funzione nascosta scompare dal menu e dalle pagine su tutti i Suoi dispositivi e torna com'era quando la mostra di nuovo. La **Home**, i Suoi spazi e **I miei dati**, dove sono le fatture ricevute, restano sempre.
 
 **Passi**
 
