@@ -206,4 +206,22 @@ void main() {
       expect(markdownFiles(dir.path, recursive: false).map(name), ['note.md']);
     });
   });
+
+  group('staleEntries (#4746)', () {
+    test('a gone file and a file that no longer needs its entry are stale', () {
+      final fixture = createTemporaryFixture('stale_entries');
+      addTearDown(() => fixture.directory.deleteSync(recursive: true));
+      final needed = File('${fixture.directory.path}/needed.dart')
+        ..writeAsStringSync('final x = needle();\n');
+      final commented = File('${fixture.directory.path}/commented.dart')
+        ..writeAsStringSync('// needle() was here\n');
+      final gone = '${fixture.directory.path}/gone.dart';
+      bool reads(String s) => inCode(s, (l) => l.contains('needle()'));
+
+      expect(staleEntries([needed.path], reads), isEmpty);
+      expect(staleEntries([commented.path], reads).single, contains('no longer contains'));
+      expect(staleEntries([gone]).single, contains('gone'));
+      expect(staleEntries([commented.path]), isEmpty, reason: 'a clean list only needs the file');
+    });
+  });
 }
