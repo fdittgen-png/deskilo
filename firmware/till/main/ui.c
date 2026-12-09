@@ -1065,11 +1065,12 @@ void ui_kiosk_open(int i) {
 
 static void kiosk_tile_cb(lv_event_t *e) { ui_kiosk_open((int)(intptr_t)lv_event_get_user_data(e)); }
 
+// a line of a tile: a text longer than the tile scrolls through it, so the wall never shows a word cut short
 static lv_obj_t *kiosk_tile_label(lv_obj_t *tile, const lv_font_t *font, lv_coord_t y) {
     lv_obj_t *l = lv_label_create(tile);
     lv_obj_set_style_text_font(l, font, 0);
     lv_obj_set_style_text_color(l, lv_color_white(), 0);
-    lv_label_set_long_mode(l, LV_LABEL_LONG_DOT);
+    lv_label_set_long_mode(l, LV_LABEL_LONG_SCROLL_CIRCULAR);
     lv_obj_set_width(l, lv_pct(100));
     lv_obj_align(l, LV_ALIGN_TOP_LEFT, 0, y);
     lv_label_set_text(l, "");
@@ -1098,11 +1099,11 @@ void ui_build_kiosk(void) {
     lv_obj_align(s_kiosk_title, LV_ALIGN_LEFT_MID, 4, 0);
     s_kiosk_hint = lv_label_create(scr);
     lv_obj_set_style_text_font(s_kiosk_hint, large ? &till_font_16 : &till_font_14, 0);
-    lv_label_set_long_mode(s_kiosk_hint, LV_LABEL_LONG_DOT);
+    lv_label_set_long_mode(s_kiosk_hint, LV_LABEL_LONG_WRAP);   // two lines on a small board
     lv_obj_set_width(s_kiosk_hint, w - 16);
     lv_obj_align(s_kiosk_hint, LV_ALIGN_TOP_LEFT, 8, (large ? 64 : 36) + 6);
     lv_label_set_text(s_kiosk_hint, "");
-    lv_coord_t top = (large ? 64 : 36) + (large ? 34 : 26), bottom = large ? 36 : 28;
+    lv_coord_t top = (large ? 64 : 36) + (large ? 34 : 44), bottom = large ? 36 : 28;
     s_kiosk_grid = lv_obj_create(scr);   // the places, row after row; more than one screen scrolls
     lv_obj_set_size(s_kiosk_grid, w, h - top - bottom);
     lv_obj_align(s_kiosk_grid, LV_ALIGN_TOP_MID, 0, top);
