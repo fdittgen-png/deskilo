@@ -7,29 +7,26 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/capture/capture_shield.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/settings/messaging_windows.dart';
-import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../core/ui/open_modal.dart';
-import '../../../../l10n/app_localizations.dart';
 import '../../../auth/providers/auth_providers.dart';
-import '../../../workspace/presentation/widgets/member_note_composer.dart';
-import '../../../workspace/providers/workspace_providers.dart';
 import '../../domain/conversation_delivery.dart';
 import '../../domain/conversation_target.dart';
 import '../../domain/message_marks.dart';
 import '../../domain/messenger.dart';
 import '../../providers/conversation_pane_providers.dart';
-import '../../providers/inbox_marks.dart';
 import '../../providers/message_marks_providers.dart';
 import '../../providers/messenger_providers.dart';
 import 'account_group_reach_sheet.dart';
 import 'account_group_sheet.dart';
 import 'block_person.dart';
-import 'context_bubble.dart';
+import 'context_thread/context_thread_composer.dart';
+import 'context_thread/context_thread_list.dart';
+import 'context_thread/context_thread_rules.dart';
 import 'context_thread_parts.dart';
 import 'foreground_poll.dart';
 import 'message_actions_sheet.dart';
@@ -88,9 +85,6 @@ class _ContextThreadState extends ConsumerState<ContextThreadScreen> {
   bool _busy = false;
   bool _loadingEarlier = false;
   late final ForegroundPoll _poll;
-  String? _previousWorkspace;
-  bool _switchedWorkspace = false;
-  bool _autoChosen = false;
 
   /// The composer's seed and its generation: a send that settles after the
   /// thread opened gives the composer the draft as it is then.
@@ -99,9 +93,6 @@ class _ContextThreadState extends ConsumerState<ContextThreadScreen> {
 
   bool get _isInquiry => widget.kind.isInquiry;
   bool get _isGroup => widget.kind == MessageContextKind.accountGroup;
-
-  late final ActiveWorkspaceId _activeNotifier =
-      ref.read(activeWorkspaceIdProvider.notifier);
 
   late final _draft = ThreadDraft(
     ref.read(authStateProvider).value,
@@ -113,7 +104,6 @@ class _ContextThreadState extends ConsumerState<ContextThreadScreen> {
   @override
   void initState() {
     super.initState();
-    _activeNotifier;
     _body
       ..text = _draft.restored
       ..addListener(() => _draft.keep(_body.text));
@@ -148,23 +138,7 @@ class _ContextThreadState extends ConsumerState<ContextThreadScreen> {
   void dispose() {
     _poll.dispose();
     _body.dispose();
-    // The workspace chosen for references is only lent to this thread.
-    final previous = _previousWorkspace;
-    if (_switchedWorkspace && previous != null) {
-      final notifier = _activeNotifier;
-      unawaited(Future.microtask(() => notifier.select(previous)));
-    }
     super.dispose();
-  }
-
-  /// References (a reservation, a space, an invoice…) belong to a workspace:
-  /// when I belong to several, I choose which one the picker and the links
-  /// speak about.
-  Future<void> _chooseWorkspace(String id) async {
-    _previousWorkspace ??= await ref.read(activeWorkspaceIdProvider.future);
-    _switchedWorkspace = true;
-    // The composer watches the active workspace: it rebuilds on its own.
-    await ref.read(activeWorkspaceIdProvider.notifier).select(id);
   }
 
   ContextMessagesProvider get _provider =>
@@ -386,11 +360,7 @@ class _ContextThreadState extends ConsumerState<ContextThreadScreen> {
         starred: marks.starred.contains(message.id),
         myReaction: marks.myReaction(message.id),
       ),
-      onDelete: message.mine &&
-              (message.kind == MessageKind.accountMessage ||
-                  message.kind == MessageKind.groupMessage)
-          ? () => _delete(message)
-          : null,
+      onDelete: deletableByMe(message) ? () => _delete(message) : null,
       onInfo: message.mine && _isGroup
           ? () => showGroupReachSheet(context, ref, messageId: message.id)
           : null,
@@ -433,7 +403,7 @@ class _ContextThreadState extends ConsumerState<ContextThreadScreen> {
       ref.listen(_provider, (previous, next) {
         final before = previous?.value?.length ?? 0;
         final after = next.value?.length ?? 0;
-        if (after > before && before > 0) unawaited(_markRead());
+        if (messagesLanded(before: before, after: after)) unawaited(_markRead());
       });
     }
     final note = _deliveryNote();
@@ -476,10 +446,8 @@ class _ContextThreadState extends ConsumerState<ContextThreadScreen> {
           children: [
             Expanded(
               child: switch (messages) {
-                AsyncData(value: final newest) => _list(context, [
-                  ...newest,
-                  ..._earlier,
-                ], full: newest.length >= MessengerRules.pageSize),
+                AsyncData(value: final newest) => _list([...newest, ..._earlier],
+                    full: newest.length >= MessengerRules.pageSize),
                 AsyncError(:final error) => ReadFailureBanner(
                   error: error,
                   retryKey: const ValueKey('context-thread-retry'),
@@ -490,142 +458,32 @@ class _ContextThreadState extends ConsumerState<ContextThreadScreen> {
             ),
             if (_draft.restored.isNotEmpty) const DraftSessionNote(),
             ?note,
-            _composer(l10n),
+            _composer(),
           ],
         ),
       ),
     );
   }
 
-  Widget _list(
-    BuildContext context,
-    List<ContextMessage> rows, {
-    required bool full,
-  }) {
-    final l10n = context.l10n;
-    if (rows.isEmpty) {
-      return Center(
-        child: Text(
-          l10n.applicationNoMessages,
-          key: const ValueKey('context-thread-empty'),
-        ),
-      );
-    }
-    final more = full && widget.kind != MessageContextKind.space;
-    return ListView.builder(
-      key: const ValueKey('context-thread-list'),
-      reverse: true,
-      padding: AppSpacing.mdAll,
-      itemCount: rows.length + (more ? 1 : 0),
-      itemBuilder: (context, index) {
-        if (index == rows.length) {
-          return Center(
-            child: TextButton.icon(
-              key: const ValueKey('context-load-earlier'),
-              onPressed: _loadingEarlier ? null : () => _loadEarlier(rows.last),
-              icon: const Icon(Icons.history, size: 18),
-              label: Text(l10n.conversationLoadEarlier),
-            ),
-          );
-        }
-        final message = rows[index];
-        return ContextBubble(
-          message: message,
-          onActions: message.isNotice ? null : () => _actions(message),
-          marks:
-              ref.watch(messageMarksProvider(_marksKey)).value ?? MessageMarks.none,
-          onReact: message.isNotice ? null : (emoji) => _react(message, emoji),
+  Widget _list(List<ContextMessage> rows, {required bool full}) => ContextThreadList(
+        rows: rows,
+        view: (
+          more: offersEarlierMessages(widget.kind, fullPage: full),
+          loadingEarlier: _loadingEarlier,
+          marks: ref.watch(messageMarksProvider(_marksKey)).value ?? MessageMarks.none,
           selfId: ref.watch(myAccountIdProvider),
-        );
-      },
-    );
-  }
-
-  /// A group's other members, who can be mentioned.
-  List<({String id, String name})> _mentions() => [
-    if (_isGroup && _contextId.isNotEmpty)
-      for (final m in ref.watch(accountGroupMembersProvider(_contextId)).value ?? const <Never>[])
-        if (m.userId != ref.watch(myAccountIdProvider) && m.name.isNotEmpty)
-          (id: m.userId, name: m.name),
-  ];
-
-  /// Local conversations carry references: the shared composer (text, the
-  /// attach menu for reservations, spaces and documents, send) plus, for
-  /// someone in several workspaces, the choice of which workspace the
-  /// references speak about. A remote server's thread keeps the plain field.
-  Widget _composer(AppLocalizations l10n) {
-    if (widget.source.isNotEmpty) {
-      return PlainComposer(controller: _body, busy: _busy, onSend: _send);
-    }
-    final mine = ref.watch(myWorkspacesProvider).value ?? const [];
-    final active = ref.watch(activeWorkspaceIdProvider).value;
-    // References only point at a workspace both people belong to (0381).
-    final peer = widget.peer;
-    final shared = _isGroup
-        ? (ref.watch(groupSharedWorkspacesProvider(_contextId)).value ?? const [])
-        : peer == null || widget.kind.isInquiry
-            ? const <({String id, String name})>[]
-            : (ref.watch(sharedWorkspacesProvider(peer)).value ?? const []);
-    // An announcement-only group: only admins post.
-    final groupInfo = _isGroup && _contextId.isNotEmpty
-        ? ref.watch(accountGroupInfoProvider(_contextId)).value
-        : null;
-    final postingClosed =
-        groupInfo != null && groupInfo.announceOnly && !groupInfo.iAmAdmin;
-    if (postingClosed) {
-      return SafeArea(
-        top: false,
-        child: Padding(
-          padding: AppSpacing.mdAll,
-          child: Text(
-            l10n.groupPostingClosed,
-            key: const ValueKey('group-posting-closed'),
-            textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.bodySmall,
-          ),
         ),
+        actions: (loadEarlier: _loadEarlier, open: _actions, react: _react),
       );
-    }
-    final sharedIds = {for (final w in shared) w.id};
-    final workspaces = [for (final w in mine) if (sharedIds.contains(w.id)) w];
-    final canRef = workspaces.isNotEmpty;
-    // The references speak about a workspace both belong to: when the
-    // selected one is not among them, take the first.
-    if (canRef && !workspaces.any((w) => w.id == active) && !_autoChosen) {
-      _autoChosen = true;
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) unawaited(_chooseWorkspace(workspaces.first.id));
-      });
-    }
-    return SafeArea(
-      top: false,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          if (workspaces.length > 1)
-            ThreadRefsWorkspacePicker(
-              workspaces: workspaces,
-              active: active,
-              onChoose: (id) => unawaited(_chooseWorkspace(id)),
-            ),
-          KeyedSubtree(key: ValueKey(_seedGen), child: MemberNoteComposer(
-            key: const ValueKey('context-composer'),
-            compact: true,
-            autofocus: false,
-            referencesAllowed: canRef,
-            mentionCandidates: _mentions(),
-            mentionTokens: ref.watch(messageMentionsOnProvider),
-            referencesHint: l10n.threadNoRefs,
-            seedBody: _seed,
-            onChanged: (text) => _body.text = text,
-            onSend: (body) async {
-              _body.text = body;
-              await _send();
-              return _body.text.isEmpty;
-            },
-          )),
-        ],
-      ),
-    );
-  }
+
+  /// A remote server's thread keeps the plain field; a local one, the composer with references.
+  Widget _composer() => widget.source.isNotEmpty
+      ? PlainComposer(controller: _body, busy: _busy, onSend: _send)
+      : ContextThreadComposer(
+          thread: (kind: widget.kind, contextId: _contextId, peer: widget.peer),
+          selfId: ref.watch(myAccountIdProvider),
+          body: _body,
+          seed: (text: _seed, gen: _seedGen),
+          onSend: _send,
+        );
 }

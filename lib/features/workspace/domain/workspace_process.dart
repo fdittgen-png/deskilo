@@ -113,8 +113,6 @@ const workspaceProcesses = <WorkspaceProcess>[
       WorkspaceFeature.calendarHub,
       WorkspaceFeature.calendarViews,
       WorkspaceFeature.calendarValidations,
-      // #4735 — the person's own calendar, across every business they are connected to.
-      WorkspaceFeature.meCalendar,
     ]),
     WorkspaceSubprocess('decisions', [
       WorkspaceFeature.eventsTab,

@@ -404,6 +404,7 @@ fr mcpConnectTabCursor
 fr mcpConnectTabVscode
 fr mcpGroupFinancial
 fr mcpGroupValidations
+fr meFunctionMessages
 fr measureDimensionVolume
 fr memberBadgesTitle
 fr memberBadgesTooltip

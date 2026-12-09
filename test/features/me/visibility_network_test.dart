@@ -231,6 +231,9 @@ void main() {
       // #3281: words first; the server address is behind a details tile.
       expect(find.text('Your personal home'), findsOneWidget);
       expect(find.textContaining('Personal home: '), findsNothing);
+      // #4758: the Preferences above it are taller (what Me shows), so the tile is brought into view first
+      await tester.ensureVisible(find.text('Your personal home'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Your personal home'));
       await tester.pumpAndSettle();
       expect(_key('visibility-home-detail'), findsOneWidget);

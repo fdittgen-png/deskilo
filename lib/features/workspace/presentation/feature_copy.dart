@@ -190,7 +190,6 @@ String featureDescription(AppLocalizations l10n, WorkspaceFeature feature) => sw
       WorkspaceFeature.salesOrders => l10n.featureSalesOrdersDesc,
       WorkspaceFeature.useCatalogue => l10n.featureUseCatalogueDesc,
       WorkspaceFeature.performanceTraces => l10n.featurePerformanceTracesDesc,
-      WorkspaceFeature.meCalendar => l10n.featureMeCalendarDesc,
       WorkspaceFeature.serviceFulfilment => l10n.featureServiceFulfilmentDesc,
       WorkspaceFeature.stockManagement => l10n.featureStockManagementDesc,
       WorkspaceFeature.stockLots => l10n.featureStockLotsDesc,
