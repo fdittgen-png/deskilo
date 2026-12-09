@@ -23,7 +23,6 @@ fileLength lib/features/money/presentation/till_session.dart // #4574 a line run
 fileLength packages/deskilo_accounting_interchange/lib/src/fec_writer.dart // #2494 buildFecFile (cognitive 109, 480 lines) became FecWriter, moved whole from fec.dart (547 lines there); the length falls when the invoice, expense and repartition books split into their own files
 fileLength lib/features/money/presentation/accounting_export_run.dart // #2494 exportAccountingFile (cognitive 94) became AccountingExportRun, one method per format, moved whole from accounting_export.dart (505 lines there); the length falls when the bundle and SAF-T methods get their own files
 fileLength lib/features/money/presentation/widgets/expense_schedule_sheet.dart // #2357 the schedule asks the VAT its occurrences carry (expense_vat_fields.dart, shared with the expense sheet).
-fileLength lib/features/money/providers/money_providers.dart // #2484 the dunning rules provider reads the workspace's settings snapshot for the first reminder's delay (a setting now).
 fileLength lib/features/plan/data/supabase_floor_plan_repository.dart // #2011 +3: fetchTargetNames pages its three tables through one local helper
 fileLength lib/features/reservations/presentation/reserve_seat_actions.dart // #2328 my seat sheet offers cancel or request deletion by the same rule as the booking's detail sheet, and files the request
 fileLength lib/features/reservations/presentation/widgets/booking_sheet.dart // #2389 the stricter lints — cascades one section per line, reasoned ignores, if-elements.

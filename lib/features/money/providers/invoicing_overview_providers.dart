@@ -1,0 +1,127 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #4718 -- the invoicing hub's overview: what to invoice for the month before, and what is still open.
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
+
+import '../../../core/text/collation.dart';
+import '../../../core/time/clock.dart';
+import '../../workspace/domain/member.dart';
+import '../../workspace/domain/workspace_feature.dart';
+import '../../workspace/providers/workspace_providers.dart';
+import 'invoice_book_providers.dart';
+import 'money_queries_providers.dart';
+
+part 'invoicing_overview_providers.g.dart';
+
+/// One "ready to invoice" row of the invoicing hub: a member with
+/// derivable positions for the month and no invoice yet.
+typedef ToInvoiceEntry = ({String memberId, String name, int totalCents});
+
+/// One OPEN invoice (0067 lifecycle): issued, not voided/replaced and
+/// without a match yet — or with a match still awaiting its validation
+/// quorum ([pendingMatch]). Only matching closes an invoice.
+typedef OpenInvoiceEntry = ({Invoice invoice, InvoiceMatch? pendingMatch});
+
+/// What the invoicing hub shows the issuer (field request: "the user
+/// sees what to invoice, what to remind, what has been invoiced").
+typedef InvoicingOverview = ({
+  String period,
+  List<ToInvoiceEntry> toInvoice,
+  List<OpenInvoiceEntry> open,
+});
+
+/// yyyy-MM of the month BEFORE [now] — the natural billing moment: a
+/// completed month whose positions no longer move.
+String previousPeriodOf(DateTime now) {
+  final prev = DateTime(now.year, now.month - 1);
+  return yearMonth(prev.year, prev.month);
+}
+
+/// The invoicing overview (issuers only — callers gate on canIssue).
+///
+///  * TO INVOICE: every active non-kiosk member whose PREVIOUS month
+///    derives positions and has no non-voided invoice covering it.
+///  * OPEN: non-voided, non-replaced invoices whose month's LIVE solde
+///    (re-derived) is still positive; the live amount is what is shown
+///    as outstanding. Legacy invoices without a period fall back to
+///    their stored total.
+///
+/// Derivations run in parallel; the provider re-evaluates when the
+/// archive changes (issue/void/replace all invalidate invoicesProvider).
+@Riverpod(keepAlive: true)
+Future<InvoicingOverview> invoicingOverview(Ref ref) async {
+  final workspace = await ref.watch(currentWorkspaceProvider.future);
+  final invoices = await ref.watch(invoicesProvider.future);
+  if (workspace == null) {
+    return (
+      period: previousPeriodOf(ref.read(clockProvider).now()),
+      toInvoice: const <ToInvoiceEntry>[],
+      open: const <OpenInvoiceEntry>[],
+    );
+  }
+  final repo = ref.read(invoiceQueriesProvider);
+  final period = previousPeriodOf(ref.read(clockProvider).now());
+  final members = (await ref.watch(workspaceMembersProvider.future))
+      .where((m) => m.status == MemberStatus.active && !m.isKiosk)
+      .toList();
+  final names = await ref.watch(memberNamesProvider.future);
+
+  final invoicedMemberIds = {
+    for (final invoice in invoices)
+      if (!invoice.isVoided && invoice.period == period) invoice.memberId,
+  };
+  final replacedIds = {
+    for (final invoice in invoices) ?invoice.replacesInvoiceId,
+  };
+
+  final toInvoice =
+      (await Future.wait([
+          for (final member in members)
+            if (!invoicedMemberIds.contains(member.id))
+              repo
+                  .previewInvoice(
+                    workspaceId: workspace.id,
+                    memberId: member.id,
+                    period: period,
+                  )
+                  .then<ToInvoiceEntry?>(
+                    (preview) => preview.lines.isEmpty
+                        ? null
+                        : (
+                            memberId: member.id,
+                            name: names[member.id] ?? '',
+                            totalCents: preview.totalCents,
+                          ),
+                    // A member whose statement fails must not sink the hub.
+                    onError: (Object e, StackTrace st) => null,
+                  ),
+        ])).whereType<ToInvoiceEntry>().toList()
+        ..sort((a, b) => compareNames(a.name, b.name));
+
+  // 0067/#504 — the lifecycle is EXPLICIT: an invoice stays open until
+  // FULLY settled. A pending match awaits its quorum here; a standing
+  // PARTIAL match (under_accepted, remainder not written off) stays
+  // open too — the rest is owed until the validated write-off.
+  final matches = await ref.watch(invoiceMatchesProvider.future);
+  bool stillOpen(InvoiceMatch? match) =>
+      match == null ||
+      match.pending ||
+      (match.settles == MatchResolution.underAccepted &&
+          match.writeoffAt == null);
+  // #831 — a settled source is documentation under its settlement.
+  final fold = ref
+      .watch(enabledFeaturesSyncProvider)
+      .contains(WorkspaceFeature.settlementFold);
+  final open = [
+    for (final invoice in invoices)
+      if (!invoice.isVoided &&
+          !(fold && invoice.isFolded) &&
+          !replacedIds.contains(invoice.id) &&
+          stillOpen(matches[invoice.id]))
+        (invoice: invoice, pendingMatch: matches[invoice.id]),
+  ]..sort((a, b) => a.invoice.issuedAt.compareTo(b.invoice.issuedAt));
+
+  return (period: period, toInvoice: toInvoice, open: open);
+}
