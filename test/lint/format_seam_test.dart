@@ -85,7 +85,7 @@ const _allowed = <String, (int, String)>{
     2,
     "a document: the configuration report prints its generation date",
   ),
-  'lib/features/workspace/presentation/widgets/badge_manager_dialog.dart': (
+  'lib/features/workspace/presentation/widgets/badge_manager/badge_sheet_pdf.dart': (
     1,
     "a document: the badge sheet's cover prints its issue date",
   ),
