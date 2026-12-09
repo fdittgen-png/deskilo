@@ -9,7 +9,6 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
-import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/trace/guarded.dart';
@@ -17,7 +16,6 @@ import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/inline_banner.dart';
-import '../../../../core/ui/kit/field_pair.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/sectioned_page.dart';
 import '../../../../core/ui/unsaved_changes_guard.dart';
@@ -28,7 +26,6 @@ import '../../../workspace/providers/workspace_providers.dart';
 import '../../application/jurisdiction/installed_vat_filings.dart';
 import '../../application/save_legal_identity.dart' show LegalIdentityRequest;
 import '../../domain/address_window.dart';
-import '../../domain/vat_rates_in_force.dart';
 import '../../providers/money_providers.dart';
 import '../invoice_actions.dart' show watchWorkspaceTaxReference, workspaceTaxReference;
 import '../widgets/address_window_field.dart';
@@ -36,10 +33,9 @@ import '../widgets/book_profile_sheet.dart';
 import '../widgets/canada_tax_fields.dart';
 import '../widgets/einvoice_identity_fields.dart';
 import '../widgets/legal_identity_sections.dart';
+import '../widgets/legal_identity_vat_fields.dart';
 import '../widgets/swiss_letting_fields.dart';
 import '../widgets/uk_land_taxation_fields.dart';
-import '../widgets/vat_declaration_period_field.dart';
-import '../widgets/vat_tax_point_field.dart';
 
 /// The workspace's LEGAL IDENTITY (0069) — owner-only, and the reason the
 /// e-invoice export can be valid at all.
@@ -243,79 +239,6 @@ class _LegalIdentityScreenState extends ConsumerState<LegalIdentityScreen> {
 
   /// What a VAT-registered space adds: the reverse charge, the tax point beside the filing period, the rates as a door
   /// (a warning only without a rate, #3680: of rates read), the VAT account. Empty for a space that charges no VAT.
-  List<Widget> _vatFields(AppLocalizations l10n) {
-    if (_regime != VatRegime.vatRegistered) return const [];
-    if (readsStandIn(ref, [vatRatesProvider]) case final s?) return [s];
-    final rates = ref.watch(vatRatesProvider).requireValue.inForce; // #4658 only a rate in force is a rate
-    final features = ref.watch(enabledFeaturesSyncProvider);
-    // #896/#2355 -- when the tax falls due, as the country allows.
-    final taxPoint = VatTaxPointField(
-      key: const ValueKey('legal-identity-tax-point'),
-      country: ref.watch(currentWorkspaceProvider).value?.countryCode ?? '',
-      value: _taxPoint,
-      onChanged: (v) => setState(() {
-        _taxPointPending = false;
-        _taxPoint = v;
-      }),
-    );
-    return [
-      // #895 -- the customer's tax, across the border.
-      SwitchListTile(
-        key: const ValueKey('legal-identity-reverse-charge'),
-        contentPadding: EdgeInsets.zero,
-        value: _reverseCharge,
-        title: Text(l10n.reverseChargeTitle),
-        subtitle: Text(l10n.reverseChargeSubtitle),
-        onChanged: (v) => setState(() => _reverseCharge = v),
-      ),
-      const FormGap.small(),
-      // #2357 -- how often the return is filed, beside when the tax falls due (#4644).
-      if (features.contains(WorkspaceFeature.vatDeclarations))
-        FieldPair(
-          first: taxPoint,
-          second: VatDeclarationPeriodField(
-            key: const ValueKey('legal-identity-period-field'),
-            value: _declarationPeriod ?? VatDeclarationPeriod.fallback,
-            onChanged: (v) => setState(() => _declarationPeriod = v),
-          ),
-        )
-      else
-        taxPoint,
-      if (rates.isEmpty)
-        InlineBanner(
-          key: const ValueKey('legal-identity-vat-warning'),
-          icon: Icons.warning_amber_outlined,
-          text: l10n.legalIdentityVatWarning,
-        ),
-      const FormGap(),
-      AppTextField(
-        key: const ValueKey('legal-identity-vat-account'),
-        controller: _vatAccount,
-        label: l10n.vatAccountField,
-        helper: l10n.vatAccountHint,
-        help: HelpDot(l10n.helpTopicVat, anchor: HelpAnchor.moneyVatAccount),
-      ),
-      if (features.contains(WorkspaceFeature.vatManagement))
-        ListTile(
-          key: const ValueKey('legal-identity-vat-rates'),
-          contentPadding: EdgeInsets.zero,
-          leading: const Icon(Icons.percent),
-          title: HelpDotTitle(
-            l10n.vatRatesTile,
-            l10n.helpTopicVat,
-            anchor: HelpAnchor.moneyVatRates,
-          ),
-          subtitle: rates.isEmpty
-              ? Text(l10n.vatEmpty)
-              : Text(rates
-                  .map((rate) => '${rate.label} (${appFormatOf(context).ratePercent(rate.percent)})')
-                  .join(' · ')),
-          trailing: const Icon(Icons.chevron_right),
-          onTap: () => context.push(Routes.vat),
-        ),
-    ];
-  }
-
   List<Widget> _identifierFields(AppLocalizations l10n) => [
           // Only the identifier the declared regime needs — the other one
           // would make the document invalid, not merely redundant.
@@ -372,7 +295,6 @@ class _LegalIdentityScreenState extends ConsumerState<LegalIdentityScreen> {
   /// #4644 -- the page's sections, each name beside its card at the desk; Save in the page's action bar.
   List<PageSection> _sections(BuildContext context, String countryCode, Set<WorkspaceFeature> features) {
     final l10n = context.l10n;
-    final vat = _vatFields(l10n);
     final country = _countryFields();
     return [
         PageSection(
@@ -397,8 +319,29 @@ class _LegalIdentityScreenState extends ConsumerState<LegalIdentityScreen> {
             ..._identifierFields(l10n),
           ],
         ),
-        if (vat.isNotEmpty)
-          PageSection(id: 'vat', title: l10n.legalSectionVat, padded: true, children: vat),
+        if (_regime == VatRegime.vatRegistered)
+          PageSection(
+            id: 'vat',
+            title: l10n.legalSectionVat,
+            padded: true,
+            children: [
+              LegalIdentityVatFields(
+                reverseCharge: _reverseCharge,
+                onReverseCharge: (v) => setState(() => _reverseCharge = v),
+                taxPoint: _taxPoint,
+                onTaxPoint: (v) => setState(() {
+                  _taxPointPending = false;
+                  _taxPoint = v;
+                }),
+                declarationPeriod: _declarationPeriod,
+                onDeclarationPeriod: (v) => setState(() => _declarationPeriod = v),
+                vatAccount: _vatAccount,
+                country: countryCode,
+                declarations: features.contains(WorkspaceFeature.vatDeclarations),
+                rates: features.contains(WorkspaceFeature.vatManagement),
+              ),
+            ],
+          ),
         PageSection(
           id: 'address',
           title: l10n.legalSectionAddress,
