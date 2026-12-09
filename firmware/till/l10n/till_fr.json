@@ -56,7 +56,7 @@
   "btn_pairing": "Afficher le code d'appairage",
   "st_connect": "Relier ce terminal : tapez le code de Deskilo > Appareils.",
   "st_connect_self": "Connecter cette carte : scannez son QR code dans Deskilo > Appareils et appuyez sur Connecter.",
-  "st_choose_use": "Approuvée. Choisissez dans Deskilo > Appareils ce que cette carte affiche : une étiquette de prix ou un afficheur de place.",
+  "st_choose_use": "Approuvée. Choisissez dans Deskilo > Appareils ce que cette carte affiche : une caisse, une borne, une étiquette de prix ou un afficheur de place.",
   "st_code_bad": "Un code a 12 symboles : 0–9 et A–Z sans I, L, O ni U.",
   "st_code_refused": "Le code n'a pas été accepté (%s). Demandez-en un nouveau dans Deskilo > Appareils.",
   "st_code_pending": "Un paiement de ce terminal n'est pas réglé : reliez-le à sa caisse et réglez-le d'abord.",
@@ -98,5 +98,9 @@
   "seat_no_next": "Rien d'autre de réservé aujourd'hui",
   "seat_scan": "Scannez pour arriver ou réserver",
   "st_seat_none": "Aucune place choisie pour cet afficheur",
-  "st_seat_other": "Ce terminal n'est pas un afficheur de place dans Deskilo : choisissez Afficheur de place sous Appareils"
+  "st_seat_other": "Ce terminal n'est pas un afficheur de place dans Deskilo : choisissez Afficheur de place sous Appareils",
+  "kiosk_tap": "Touchez une place, puis scannez-la avec l'app Deskilo pour vous enregistrer ou réserver",
+  "kiosk_more": "D'autres places à ce niveau : voir l'app Deskilo",
+  "st_kiosk_none": "Aucun niveau choisi pour cette borne",
+  "st_kiosk_other": "Cette carte n'est pas une borne dans Deskilo : choisissez Borne sous Appareils"
 }
