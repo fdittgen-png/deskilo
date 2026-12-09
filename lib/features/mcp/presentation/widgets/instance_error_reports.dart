@@ -36,13 +36,7 @@ class InstanceErrorReportsTile extends StatelessWidget {
       onTap: () => showAppSheet<void>(
         context: context,
         isScrollControlled: true,
-        builder: (_) => SafeArea(
-          child: ListView(
-            shrinkWrap: true,
-            padding: AppSpacing.lgAll,
-            children: const [InstanceErrorReportsList()],
-          ),
-        ),
+        builder: (_) => const SafeArea(child: InstanceErrorReportsList()),
       ),
     );
   }
@@ -108,7 +102,11 @@ class _ErrorReportsListState extends ConsumerState<InstanceErrorReportsList> {
         ),
       );
     }
-    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: children);
+    return ListView(
+      shrinkWrap: true,
+      padding: AppSpacing.lgAll,
+      children: children,
+    );
   }
 }
 
