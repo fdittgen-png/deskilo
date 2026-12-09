@@ -46,7 +46,7 @@ class VatFilingProfilesScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(leading: PageBackButton.fallback(context),
         title: PageTitle(l10n.featureVatFilingProfilesTitle),
-        actions: [HelpDot(l10n.featureVatFilingProfilesTitle, anchor: HelpAnchor.moneyVatFilingProfiles)],
+        actions: [HelpDot(l10n.featureVatFilingProfilesTitle, anchor: MoneyHelpAnchor.moneyVatFilingProfiles)],
       ),
       floatingActionButton: workspace == null
           ? null

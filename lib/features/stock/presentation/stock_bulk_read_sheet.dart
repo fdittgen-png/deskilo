@@ -149,7 +149,7 @@ class _State extends ConsumerState<StockBulkReadSheet> {
               Row(
                 children: [
                   Expanded(child: Text(l10n.stockBulkReadTitle, style: theme.textTheme.titleLarge)),
-                  HelpDot(l10n.stockBulkReadTitle, anchor: HelpAnchor.moneyStockBulkRead),
+                  HelpDot(l10n.stockBulkReadTitle, anchor: MoneyHelpAnchor.moneyStockBulkRead),
                 ],
               ),
               const SizedBox(height: AppSpacing.xs),

@@ -277,7 +277,7 @@ class StandaloneLineEditor extends StatelessWidget {
       initialValue: held,
       decoration: InputDecoration(
         labelText: l.standaloneInvoiceLineService,
-        suffixIcon: HelpDot(l.standaloneInvoiceLineService, anchor: HelpAnchor.moneyLineService),
+        suffixIcon: HelpDot(l.standaloneInvoiceLineService, anchor: MoneyHelpAnchor.moneyLineService),
       ),
       items: [
         DropdownMenuItem<String?>(child: Text(l.standaloneInvoiceLineNoService)),

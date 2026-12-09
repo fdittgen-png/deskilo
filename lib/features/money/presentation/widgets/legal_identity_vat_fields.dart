@@ -111,7 +111,7 @@ class LegalIdentityVatFields extends ConsumerWidget {
           controller: vatAccount,
           label: l10n.vatAccountField,
           helper: l10n.vatAccountHint,
-          help: HelpDot(l10n.helpTopicVat, anchor: HelpAnchor.moneyVatAccount),
+          help: HelpDot(l10n.helpTopicVat, anchor: MoneyHelpAnchor.moneyVatAccount),
         ),
         if (rates)
           HelpRow(
@@ -120,7 +120,7 @@ class LegalIdentityVatFields extends ConsumerWidget {
             leading: const Icon(Icons.percent),
             title: l10n.vatRatesTile,
             topic: l10n.helpTopicVat,
-            anchor: HelpAnchor.moneyVatRates,
+            anchor: MoneyHelpAnchor.moneyVatRates,
             subtitle: inForce.isEmpty
                 ? Text(l10n.vatEmpty)
                 : Text(

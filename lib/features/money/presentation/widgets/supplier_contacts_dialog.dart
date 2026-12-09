@@ -232,7 +232,7 @@ class _SupplierContactsDialog extends ConsumerWidget {
       title: Row(
         children: [
           Expanded(child: Text(l10n.supplierContactsTitle(supplier.name))),
-          HelpDot(l10n.suppliersContacts, anchor: HelpAnchor.moneySupplierContacts),
+          HelpDot(l10n.suppliersContacts, anchor: MoneyHelpAnchor.moneySupplierContacts),
         ],
       ),
       content: SizedBox(

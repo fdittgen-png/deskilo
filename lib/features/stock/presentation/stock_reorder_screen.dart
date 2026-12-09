@@ -47,7 +47,7 @@ class StockReorderScreen extends ConsumerWidget {
     final l10n = context.l10n;
     return StockPageShell(
       title: l10n.stockReorderTitle,
-      anchor: HelpAnchor.moneyStockReorder,
+      anchor: MoneyHelpAnchor.moneyStockReorder,
       helpTopic: l10n.permModuleStock,
       reloadKey: const ValueKey('stock-reorder-reload'),
       reloads: (workspaceId) => [stockLowProvider(workspaceId), stockReplenishmentProvider(workspaceId)],

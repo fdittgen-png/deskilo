@@ -260,7 +260,7 @@ class _VatDeclarationsScreenState
         ),
       ),
       HelpDot(l10n.helpTopicVat,
-        anchor: HelpAnchor.moneyVatDeclaration,
+        anchor: MoneyHelpAnchor.moneyVatDeclaration,
       ),
       const SizedBox(width: AppSpacing.sm),
       if (_files)

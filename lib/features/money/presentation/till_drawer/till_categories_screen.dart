@@ -39,7 +39,7 @@ class TillCategoriesScreen extends ConsumerWidget {
         actions: [
           HelpDot(
             l10n.tillCategoriesTitle,
-            anchor: HelpAnchor.moneyTillCategories,
+            anchor: MoneyHelpAnchor.moneyTillCategories,
           ),
         ],
       ),

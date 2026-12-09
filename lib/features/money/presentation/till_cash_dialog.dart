@@ -57,7 +57,7 @@ class _CashDialogState extends State<_CashDialog> {
       title: Row(
         children: [
           Expanded(child: Text(l10n.tillPayCash)),
-          HelpDot(l10n.tillPayCash, anchor: HelpAnchor.moneyTillPay),
+          HelpDot(l10n.tillPayCash, anchor: MoneyHelpAnchor.moneyTillPay),
         ],
       ),
       content: ValueListenableBuilder<String?>(

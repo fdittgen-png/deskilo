@@ -213,7 +213,7 @@ class _BillingAccessDialogState extends State<_BillingAccessDialog> {
               Expanded(child: Text(l10n.billingAccessIntro)),
               HelpDot(
                 l10n.billingAccessAction,
-                anchor: HelpAnchor.moneyBillingAccess,
+                anchor: MoneyHelpAnchor.moneyBillingAccess,
               ),
             ],
           ),

@@ -68,7 +68,7 @@ class StockItemsScreen extends ConsumerWidget {
     final l10n = context.l10n;
     return StockPageShell(
       title: l10n.stockItemsTitle,
-      anchor: HelpAnchor.moneyStockRegistry,
+      anchor: MoneyHelpAnchor.moneyStockRegistry,
       helpTopic: l10n.permModuleStock,
       body: (context, ref, workspaceId) => OpenRecord(
         listPath: Routes.stockItems,

@@ -51,7 +51,7 @@ class StockCountsScreen extends ConsumerWidget {
     final mayCount = held.contains(WorkspacePermission.manageStock);
     return StockPageShell(
       title: l10n.stockCountsTitle,
-      anchor: HelpAnchor.moneyStockReversals,
+      anchor: MoneyHelpAnchor.moneyStockReversals,
       helpTopic: l10n.permModuleStock,
       reloadKey: const ValueKey('stock-counts-reload'),
       reloads: (workspaceId) => [stockCountsProvider(workspaceId)],

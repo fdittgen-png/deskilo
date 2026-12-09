@@ -40,7 +40,7 @@ class SupplierContactRolesScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(leading: PageBackButton.fallback(context),
         title: PageTitle(l10n.supplierContactRolesTitle),
-        actions: [HelpDot(l10n.supplierContactRolesTitle, anchor: HelpAnchor.moneySupplierContacts)],
+        actions: [HelpDot(l10n.supplierContactRolesTitle, anchor: MoneyHelpAnchor.moneySupplierContacts)],
       ),
       floatingActionButton: workspace == null
           ? null

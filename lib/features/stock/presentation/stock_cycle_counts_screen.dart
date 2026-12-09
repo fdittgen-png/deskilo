@@ -49,7 +49,7 @@ class StockCycleCountsScreen extends ConsumerWidget {
       length: tabs.length,
       child: StockPageShell(
         title: l10n.stockCycleTitle,
-        anchor: HelpAnchor.moneyStockCycleCounts,
+        anchor: MoneyHelpAnchor.moneyStockCycleCounts,
         helpTopic: l10n.permModuleStock,
         // a counter who only counts has one page: no tabs to choose between
         bottom: tabs.length < 2 ? null : TabBar(tabs: [for (final t in tabs) Tab(key: ValueKey('stock-cycle-tab-${t.$2}'), text: t.$1)]),

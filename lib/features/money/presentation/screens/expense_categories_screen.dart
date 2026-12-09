@@ -40,7 +40,7 @@ class ExpenseCategoriesScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(leading: PageBackButton.fallback(context),
         title: PageTitle(l10n.expenseCategoriesTitle),
-        actions: [HelpDot(l10n.expenseCategoriesTitle, anchor: HelpAnchor.moneyExpenseCategories)],
+        actions: [HelpDot(l10n.expenseCategoriesTitle, anchor: MoneyHelpAnchor.moneyExpenseCategories)],
       ),
       floatingActionButton: workspace == null
           ? null

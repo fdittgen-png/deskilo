@@ -3,7 +3,6 @@
   "budgets": {
     "partOfFiles": 6,
     "fileLength": {
-      "lib/core/help/help_anchors.dart": 503,
 
       "lib/app/routes/money_routes.dart": 524,
 

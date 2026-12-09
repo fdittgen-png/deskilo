@@ -39,7 +39,7 @@ class ServiceCategoriesScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(leading: PageBackButton.fallback(context),
         title: PageTitle(l10n.serviceCategoriesTitle),
-        actions: [HelpDot(l10n.serviceCategoriesTitle, anchor: HelpAnchor.moneyServiceCategories)],
+        actions: [HelpDot(l10n.serviceCategoriesTitle, anchor: MoneyHelpAnchor.moneyServiceCategories)],
       ),
       floatingActionButton: workspace == null
           ? null

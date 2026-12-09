@@ -288,7 +288,7 @@ class _BarState extends ConsumerState<FinanceSelectionBar> {
                   if (selection.isStandalone)
                     HelpDot(
                       l10n.standaloneInvoiceMore,
-                      anchor: HelpAnchor.moneyStandalonePayment,
+                      anchor: MoneyHelpAnchor.moneyStandalonePayment,
                     ),
                 ],
               ),
