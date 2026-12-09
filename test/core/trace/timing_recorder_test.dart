@@ -225,4 +225,9 @@ void main() {
       );
     });
   });
+
+  test('a kind sent back is read by its name; one this app does not know is unknown', () {
+    expect(TimingKind.of('rpc'), TimingKind.rpc);
+    expect(TimingKind.of('gpu'), TimingKind.unknown);
+  });
 }

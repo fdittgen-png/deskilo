@@ -1,0 +1,116 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #4166 / #4718 -- the state of the Demo's customer quotes: each space's quotes, the numbers they take, and the
+// switches the widget tests turn (who may issue, a failure the next call raises, the calls made, the order a quote
+// became). The units read and write it; the repository extends it, so the tests' fields stay where they were.
+import '../../demo_table.dart';
+import '../fake_customer_orders.dart'
+    show DemoOrderOfQuote, demoFrozenLine, demoFrozenTotal;
+import 'demo_quote_records.dart';
+import 'demo_quote_rules.dart';
+import 'demo_quotes_domain.dart';
+
+class DemoQuoteBook {
+  DemoQuoteBook({
+    this.mayIssue = _always,
+    this.vatPercent = 20,
+    this.currency = 'EUR',
+    required DateTime Function() clock,
+  }) : now = clock;
+
+  static bool _always() => true;
+
+  /// Whether the signed-in person holds the right to issue invoices.
+  bool Function() mayIssue;
+
+  /// The Demo seller's one VAT rate, the percent every net line is taxed at.
+  final int vatPercent;
+  final String currency;
+
+  /// #4168 — when set, a conversion issues the REAL invoice into the space's money.
+  StandaloneInvoiceCommands? invoicing;
+
+  /// #4291 — how long a quote stays valid: the business's settings, else the default.
+  QuoteValidity Function() validity = () => const QuoteValidity();
+
+  /// The Demo's clock.
+  final DateTime Function() now;
+
+  final Map<String, DemoTable<DemoQuote>> _byWorkspace = {};
+  int _next = 1;
+  int _reference = 1;
+  int _line = 1;
+  int _invoice = 900;
+
+  /// An error the next call raises, once.
+  Object? failNext;
+
+  /// The calls the screens made, for tests.
+  final List<String> calls = [];
+
+  /// #4623 SO2 -- the order made from a quote, as the space's orders name it (none until one is made).
+  DemoOrderOfQuote? Function(String workspaceId, String quoteId) orderOf = (
+    _,
+    _,
+  ) => null;
+
+  /// Whether the quote has an order that stands: it is invoiced from its order, never beside it (1120).
+  bool hasOrder(String workspaceId, String quoteId) =>
+      (orderOf(workspaceId, quoteId)?.status ?? 'cancelled') != 'cancelled';
+
+  /// The quotes of [workspaceId], in the order they were made.
+  DemoTable<DemoQuote> of(String workspaceId) => _byWorkspace.putIfAbsent(
+    workspaceId,
+    () => DemoTable<DemoQuote>((q) => q.id),
+  );
+
+  /// Records [call], raises the failure set for it, and refuses a write the person may not make.
+  void check(String call, {bool write = false}) {
+    calls.add(call);
+    final failure = failNext;
+    if (failure != null) {
+      failNext = null;
+      Error.throwWithStackTrace(failure, StackTrace.current);
+    }
+    if (write && !mayIssue()) {
+      throw const QuoteRefusal(QuoteRefusalKind.notAllowed);
+    }
+  }
+
+  DemoQuote find(String workspaceId, String id) =>
+      of(workspaceId).byId(id) ??
+      (throw const QuoteRefusal(QuoteRefusalKind.state));
+
+  /// A new quote for [subjectId], not yet kept.
+  DemoQuote newQuote(String subjectId) =>
+      DemoQuote('quote-${_next++}', subjectId);
+
+  String newReference() => 'QUO-${(_reference++).toString().padLeft(4, '0')}';
+
+  /// The Demo's next invoice number, for a conversion without real invoicing.
+  String newInvoiceNumber() => 'INV-${(_invoice++).toString().padLeft(4, '0')}';
+
+  List<StandaloneLine> withIds(List<StandaloneLine> lines) => [
+    for (final l in lines)
+      if (l.lineId == null) l.withLineId('line-${_line++}') else l,
+  ];
+
+  /// Freezes the revision as the issuer does: each line at the Demo seller's one rate (demoFrozenLine), the total
+  /// the sum of the lines.
+  void freeze(DemoQuoteRevision rev) {
+    rev
+      ..sent = true
+      ..frozen = [
+        for (final l in rev.lines)
+          demoFrozenLine(l, vatPercent: vatPercent, currency: currency),
+      ];
+    rev.totalCents = demoFrozenTotal(rev.frozen);
+  }
+
+  CustomerQuote view(String workspaceId, DemoQuote q) => demoQuoteView(
+    q,
+    today: now(),
+    currency: currency,
+    order: orderOf(workspaceId, q.id),
+  );
+}

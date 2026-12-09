@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import '../../../features/workspace/domain/instance_responsibles.dart';
 import '../../../features/workspace/domain/instance_trace_report.dart';
+import '../../../features/workspace/domain/instance_trace_timings.dart';
 
 /// #1829 — in-memory instance owner and delegates for tests and Demo
 /// (where nobody is named: the visitor is not a Deskilo account).
@@ -43,4 +44,15 @@ class FakeInstanceRepository implements InstanceRepository {
     for (final r in traceReportRows)
       if (before == null || r.reportedAt.isBefore(before)) r,
   ].take(traceReportsPageSize).toList();
+
+  /// #4731 — what the installation answers for the forms' timings.
+  TimingOverview overview = TimingOverview.empty;
+  final breakdowns = <String, FormBreakdown>{};
+
+  @override
+  Future<TimingOverview> timingOverview({required DateTime since}) async => overview;
+
+  @override
+  Future<FormBreakdown> formBreakdown(String route, {required DateTime since}) async =>
+      breakdowns[route] ?? FormBreakdown(route: route, parts: const [], longest: const []);
 }

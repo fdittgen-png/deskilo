@@ -4565,6 +4565,7 @@ Sie tragen Ihre Kurse einmal in die Woche ein; ihre Sitzungen werden für die ko
 - Wird ein Eintrag außer Betrieb genommen, entfallen seine Sitzungen ohne Buchung; eine gebuchte Sitzung bleibt, wie sie ist.
 - Auf einem breiten Bildschirm zeigt **Wochenplanung** unter **Kurse und Termine** die Kurse der Woche mit den **Kursräumen** oder den **Fachkräften** als Spalten und den Stunden nach unten; die Pfeile und **Heute** wechseln die Woche. Ein Betrieb, der auch Plätze bucht, wechselt oben im **Kalender** mit **Plätze** und **Kurse** zwischen beiden.
 - In der **Wochenplanung** fügt ein Klick auf eine freie Zeit (oder N) einen neuen Kurs hinzu, ein auf einen anderen Tag, eine andere Stunde oder Spalte gezogener Kurs verschiebt diesen Termin, und ein Tippen auf einen Kurs verschiebt ihn, gibt ihm einen anderen Raum oder eine andere Fachkraft oder sagt diesen Termin ab. Jede Änderung kommt in den **Entwurf** neben der Woche, wo Sie sie wieder entfernen können; nichts erreicht den Stundenplan oder die Buchenden vor **Veröffentlichen**, das alle Änderungen anwendet oder keine. Lässt sich eine Änderung nicht mehr anwenden (der Kurs wurde inzwischen geändert, ein Raum oder eine Fachkraft ist belegt), bleibt der Entwurf, wie er war, und die Planung nennt diese Änderung, damit Sie sie entfernen oder zum Entwurf zurückkehren können.
+- Nach **Veröffentlichen** behält ein Termin, den jemand gebucht hatte, seine alte Uhrzeit, seinen Raum und seine Fachkraft, damit sich keine Buchung unbemerkt verschiebt. Die Planung listet diese Termine dann unter **Gebuchte Termine unverändert**, jeweils mit Kurs, Tag und Uhrzeit; ändern Sie sie einzeln, wenn sie sich auch ändern sollen.
 - Auf einem Telefon zeigt die **Wochenplanung** einen Tag als Liste; die Pfeile führen zum Tag davor oder danach. Ein Tippen auf einen Kurs öffnet dieselben Möglichkeiten (eine andere Stunde, ein anderer Raum oder eine andere Fachkraft, ein anderer Tag seiner Woche oder dieser Termin abgesagt), die in den Entwurf kommen; **Veröffentlichen** steht unter der Liste. Neue Kurse und das Kopieren einer Woche erledigen Sie am Schreibtisch.
 - **Letzte Woche kopieren** fügt dem Entwurf jeden Kurs der Vorwoche hinzu, den der Stundenplan nicht von selbst wiederbringt (einen Kurs nur an einem Datum), zur Stunde und im Raum, in dem er stattfand; jede Kopie nennt den Kurs, von dem sie stammt, und ein bereits auf diesen Tag kopierter Kurs wird nicht noch einmal kopiert. Die wöchentlichen Kurse bleiben außen vor: sie kommen von selbst wieder.
 
@@ -7757,6 +7758,27 @@ Sie betreiben die Installation und möchten sehen, was in den angemeldeten Apps 
 - In den Einstellungen legen **Fehlerberichte pro Person und Stunde**, **Größter Fehlerbericht** und **Fehlerberichte aufbewahren für** fest, wie viele ankommen, wie groß und wie lange. Jede Person kann Berichte auf ihrem Gerät ausschalten.
 
 **Siehe auch:** [Fehlerberichte senden](help:user.privacy.error-reports)
+
+### Diagnose
+
+**Zielgruppe:** Betreiber:in
+
+Sie betreiben die Installation und möchten an einer Stelle sehen, was in den Apps schiefging und wo die Zeit jedes Formulars bleibt.
+
+**Schritte**
+
+1. Öffnen Sie **Orte**. Als Betreiber der Installation sehen Sie **Diagnose** neben **Betrieb gründen**.
+2. **Fehler** listet die Fehlerberichte, die neuesten zuerst, wie unter Fehlerberichte.
+3. **Leistung** listet die im gewählten Zeitraum (letzter Tag, letzte Woche oder letzte zwei Wochen) geöffneten Formulare, die langsamsten zuerst: wie oft jedes geöffnet wurde, wie lange es meist zum Anzeigen brauchte und wie lange die langsamen Öffnungen dauerten.
+4. Tippen Sie auf ein Formular, um zu sehen, wo seine Zeit blieb: die geladenen Daten, die Serveraufrufe, Aufgaben wie ein PDF und die langsamen Bilder, jeweils mit Summe, langsamem Fall und längstem Wert, dann die längsten Wartezeiten des Formulars.
+
+**Gut zu wissen**
+
+- Zeiten kommen nur von Unternehmen, die **Formularzeiten** eingeschaltet haben, und nur von Personen, deren Datenschutz-Schalter Fehlerberichte erlaubt.
+- Eine Zeit nennt das Formular nach seinem Adressmuster und das, worauf es wartete, nach seinem Namen, nie eine Kennung, eine Eingabe, eine E-Mail-Adresse oder einen Namen; die Installation bereinigt sie vor dem Speichern noch einmal.
+- In den Einstellungen legen **Formularzeiten pro Person und Stunde**, **Kürzeste gespeicherte Formularzeit**, **Formularzeiten aufbewahren** und **Formularzeiten pro Sendung** fest, wie viele ankommen und wie lange.
+
+**Siehe auch:** [Fehlerberichte](help:user.advanced.error-reports)
 
 ### Der Aufgabenrekorder und geführte Touren
 

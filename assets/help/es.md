@@ -4565,6 +4565,7 @@ Pone sus clases una vez en la semana; sus sesiones se crean para las próximas s
 - Retirar una entrada quita sus sesiones sin reservas; una sesión reservada se queda como está.
 - En una pantalla ancha, **Planificador semanal** en **Clases y citas** muestra las sesiones de la semana con las **Salas de sesiones** o los **Profesionales** como columnas y las horas hacia abajo; las flechas y **Hoy** cambian de semana. Un negocio que también reserva plazas pasa de uno a otro con **Plazas** y **Clases** arriba del **Calendario**.
 - En el **Planificador semanal**, un clic en un hueco libre (o N) añade una clase nueva, una clase arrastrada a otro día, otra hora u otra columna mueve esa fecha, y un toque en una clase la mueve, le da otra sala u otro profesional, o cancela esa fecha. Cada cambio va al **Borrador** junto a la semana, donde puede quitarse; nada llega al horario ni a quienes reservan antes de **Publicar**, que aplica todos los cambios o ninguno. Cuando un cambio ya no puede aplicarse (la clase cambió entretanto, una sala o un profesional está ocupado), el borrador queda como estaba y el planificador nombra ese cambio, para que pueda quitarlo o volver al borrador.
+- Después de **Publicar**, una fecha que alguien había reservado conserva su hora, su sala y su profesional anteriores, para que ninguna reserva cambie sin aviso. El planificador lista entonces esas fechas en **Fechas reservadas sin cambios**, cada una con su clase, su día y su hora; cámbielas una a una si también deben cambiar.
 - En un teléfono, el **Planificador semanal** muestra un día como lista; las flechas llevan al día anterior o al siguiente. Un toque en una clase abre las mismas opciones (otra hora, sala o profesional, otro día de su semana, o esa fecha cancelada), que van al borrador; **Publicar** está debajo de la lista. Las clases nuevas y la copia de una semana se hacen en el escritorio.
 - **Copiar la semana pasada** añade al borrador cada clase de la semana anterior que el horario no repite por sí mismo (una clase de una sola fecha), a la hora y en la sala en que tuvo lugar; cada copia nombra la clase de la que procede, y una clase ya copiada en ese día no se copia otra vez. Las clases semanales se dejan fuera: vuelven por sí mismas.
 
@@ -7757,6 +7758,27 @@ Usted opera la instalación y quiere ver qué falló en las apps conectadas a el
 - En los ajustes, **Informes de error por persona y hora**, **Tamaño máximo de un informe de error** y **Conservar los informes de error durante** fijan cuántos llegan, su tamaño y cuánto tiempo. Cada persona puede desactivar los informes en su dispositivo.
 
 **Véase también:** [Enviar informes de error](help:user.privacy.error-reports)
+
+### Diagnóstico
+
+**Público:** Operador/a
+
+Usted gestiona la instalación y quiere ver, en un solo lugar, qué falló en las apps y en qué se va el tiempo de cada formulario.
+
+**Pasos**
+
+1. Abra **Lugares**. Como operador de la instalación verá **Diagnóstico** junto a **Crear un negocio**.
+2. **Errores** lista los informes de error, primero los más recientes, como en Informes de error.
+3. **Rendimiento** lista los formularios abiertos en el periodo elegido (el último día, la última semana o las dos últimas), primero los más lentos: cuántas veces se abrió cada uno, cuánto tardó normalmente en mostrarse y cuánto tardaron las aperturas lentas.
+4. Toque un formulario para ver en qué se fue su tiempo: los datos que cargó, las llamadas al servidor, las tareas como un PDF y los fotogramas lentos, cada uno con su total, su caso lento y el más largo, y luego las esperas más largas del formulario.
+
+**Conviene saber**
+
+- Los tiempos solo llegan de las empresas que activaron **Tiempos de los formularios**, y solo de las personas cuyo interruptor de Privacidad permite los informes de error.
+- Un tiempo nombra el formulario por su patrón de dirección y lo que esperó por su nombre, nunca un identificador, un valor escrito, una dirección de correo o un nombre; la instalación los limpia de nuevo antes de guardarlos.
+- En los ajustes, **Tiempos de formularios por persona y hora**, **Tiempo de formulario más corto conservado**, **Conservar los tiempos de formularios** y **Tiempos de formularios por envío** fijan cuántos llegan y durante cuánto tiempo.
+
+**Véase también:** [Informes de error](help:user.advanced.error-reports)
 
 ### El grabador de tareas y las visitas guiadas
 

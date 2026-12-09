@@ -36,20 +36,21 @@ class InstanceErrorReportsTile extends StatelessWidget {
       onTap: () => showAppSheet<void>(
         context: context,
         isScrollControlled: true,
-        builder: (_) => const _ErrorReportsSheet(),
+        builder: (_) => const SafeArea(child: InstanceErrorReportsList()),
       ),
     );
   }
 }
 
-class _ErrorReportsSheet extends ConsumerStatefulWidget {
-  const _ErrorReportsSheet();
+/// #4416, #4731 — the error reports, newest first, a page at a time: in the sheet above and on the Diagnostics page.
+class InstanceErrorReportsList extends ConsumerStatefulWidget {
+  const InstanceErrorReportsList({super.key});
 
   @override
-  ConsumerState<_ErrorReportsSheet> createState() => _ErrorReportsSheetState();
+  ConsumerState<InstanceErrorReportsList> createState() => _ErrorReportsListState();
 }
 
-class _ErrorReportsSheetState extends ConsumerState<_ErrorReportsSheet> {
+class _ErrorReportsListState extends ConsumerState<InstanceErrorReportsList> {
   /// The pages read so far, each by the instant its reports are older than.
   final _pages = <DateTime?>[null];
 
@@ -101,12 +102,10 @@ class _ErrorReportsSheetState extends ConsumerState<_ErrorReportsSheet> {
         ),
       );
     }
-    return SafeArea(
-      child: ListView(
-        shrinkWrap: true,
-        padding: AppSpacing.lgAll,
-        children: children,
-      ),
+    return ListView(
+      shrinkWrap: true,
+      padding: AppSpacing.lgAll,
+      children: children,
     );
   }
 }

@@ -4565,6 +4565,7 @@ Vous mettez vos cours une fois dans la semaine ; leurs séances sont créées po
 - Retirer une ligne enlève ses séances que personne n'a réservées ; une séance réservée reste telle quelle.
 - Sur un grand écran, **Planning de la semaine** dans **Cours et rendez-vous** montre les séances de la semaine avec les **Salles des séances** ou les **Intervenants** en colonnes et les heures vers le bas ; les flèches et **Aujourd'hui** changent de semaine. Une entreprise qui réserve aussi des places passe de l'un à l'autre avec **Emplacements** et **Cours** en haut du **Calendrier**.
 - Dans le **Planning de la semaine**, un clic sur un créneau libre (ou N) ajoute un nouveau cours, un cours déplacé vers un autre jour, une autre heure ou une autre colonne déplace cette date, et un appui sur un cours le déplace, lui donne une autre salle ou un autre intervenant, ou annule cette date. Chaque modification va dans le **Brouillon** à côté de la semaine, où elle peut être retirée ; rien n'atteint le planning ni les personnes qui réservent avant **Publier**, qui applique toutes les modifications ou aucune. Quand une modification ne peut plus être appliquée (le cours a changé entre-temps, une salle ou un intervenant est pris), le brouillon reste tel quel et le planning nomme cette modification, pour que vous puissiez la retirer ou revenir au brouillon.
+- Après **Publier**, une date que quelqu'un avait réservée garde son ancienne heure, sa salle et son intervenant, pour qu'aucune réservation ne bouge sous les pieds de personne. Le planning liste alors ces dates sous **Dates réservées gardées telles quelles**, chacune avec son cours, son jour et son heure ; modifiez-les une à une si elles doivent changer aussi.
 - Sur un téléphone, le **Planning de la semaine** montre un jour sous forme de liste ; les flèches mènent au jour précédent ou suivant. Un appui sur un cours ouvre les mêmes choix (une autre heure, salle ou un autre intervenant, un autre jour de sa semaine, ou cette date annulée), qui vont dans le brouillon ; **Publier** se trouve sous la liste. Les nouveaux cours et la copie d'une semaine se font au bureau.
 - **Copier la semaine dernière** ajoute au brouillon chaque cours de la semaine précédente que le planning ne ramène pas de lui-même (un cours donné à une seule date), à l'heure et dans la salle où il a eu lieu ; chaque copie nomme le cours dont elle vient, et un cours déjà copié sur ce jour ne l'est pas une seconde fois. Les cours hebdomadaires sont laissés de côté : ils reviennent d'eux-mêmes.
 
@@ -7757,6 +7758,27 @@ Vous exploitez l'installation et voulez voir ce qui s'est mal passé dans les ap
 - Dans les paramètres, **Rapports d'erreur par personne et par heure**, **Taille maximale d'un rapport d'erreur** et **Durée de conservation des rapports d'erreur** fixent combien en arrivent, leur taille et leur durée. Chaque personne peut désactiver les rapports sur son appareil.
 
 **Voir aussi:** [Envoyer les rapports d'erreur](help:user.privacy.error-reports)
+
+### Diagnostic
+
+**Public:** Opérateur·rice
+
+Vous gérez l'installation et voulez voir, au même endroit, ce qui s'est mal passé dans les apps et où passe le temps de chaque formulaire.
+
+**Étapes**
+
+1. Ouvrez **Lieux**. En tant qu'opérateur de l'installation, vous voyez **Diagnostic** à côté de **Créer une entreprise**.
+2. **Erreurs** liste les rapports d'erreur, les plus récents d'abord, comme sous Rapports d'erreur.
+3. **Temps de chargement** liste les formulaires ouverts dans la période choisie (le dernier jour, la dernière semaine ou les deux dernières), les plus lents d'abord : combien de fois chacun a été ouvert, le temps habituel d'affichage et celui des ouvertures lentes.
+4. Touchez un formulaire pour voir où son temps est passé : les données chargées, les appels au serveur, les tâches comme un PDF et les images lentes, chacun avec son total, son cas lent et son plus long, puis les attentes les plus longues du formulaire.
+
+**Bon à savoir**
+
+- Les temps n'arrivent que des entreprises qui ont activé **Temps des formulaires**, et seulement des personnes dont le réglage Confidentialité autorise les rapports d'erreur.
+- Un temps nomme le formulaire par son modèle d'adresse et ce qu'il a attendu par son nom, jamais un identifiant, une saisie, une adresse e-mail ou un nom ; l'installation les nettoie encore avant de les garder.
+- Dans les paramètres, **Temps de formulaires par personne et par heure**, **Plus court temps de formulaire conservé**, **Conserver les temps de formulaires** et **Temps de formulaires par envoi** fixent combien en arrivent et pour combien de temps.
+
+**Voir aussi:** [Rapports d'erreur](help:user.advanced.error-reports)
 
 ### L'enregistreur de tâches et les visites guidées
 

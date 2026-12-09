@@ -3,10 +3,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/backend/context_client_providers.dart';
+import '../../../core/time/clock.dart';
 import '../application/instance_roles.dart';
 import '../data/supabase_instance_repository.dart';
 import '../domain/instance_responsibles.dart';
 import '../domain/instance_trace_report.dart';
+import '../domain/instance_trace_timings.dart';
 
 part 'instance_providers.g.dart';
 
@@ -28,6 +30,20 @@ final instanceTraceReportsProvider = FutureProvider.autoDispose
       (ref, before) =>
           ref.watch(instanceRepositoryProvider).traceReports(before: before),
     );
+
+/// #4731 — the forms' timings of the last [hours] hours, for the installation's operator.
+final instanceTimingOverviewProvider = FutureProvider.autoDispose.family<TimingOverview, int>(
+  (ref, hours) => ref
+      .watch(instanceRepositoryProvider)
+      .timingOverview(since: ref.read(clockProvider).now().subtract(Duration(hours: hours))),
+);
+
+/// #4731 — where the time of one form went in the last hours, by its route.
+final instanceFormBreakdownProvider = FutureProvider.autoDispose.family<FormBreakdown, ({String route, int hours})>(
+  (ref, q) => ref
+      .watch(instanceRepositoryProvider)
+      .formBreakdown(q.route, since: ref.read(clockProvider).now().subtract(Duration(hours: q.hours))),
+);
 
 /// What the owner asks of the instance's roles (#1829).
 @Riverpod(keepAlive: true)

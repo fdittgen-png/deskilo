@@ -4802,6 +4802,7 @@ Metti le lezioni una volta nella settimana; le loro sessioni si creano per le pr
 - Ritirare una voce toglie le sue sessioni senza prenotazioni; una sessione prenotata resta com'è.
 - Su uno schermo ampio, **Pianificazione settimanale** in **Lezioni e appuntamenti** mostra le sessioni della settimana con le **Sale delle sessioni** o i **Professionisti** in colonna e le ore verso il basso; le frecce e **Oggi** cambiano settimana. Se la Sua attività prenota anche dei posti, **Posti** e **Corsi** in alto nel **Calendario** passano dall'uno all'altro.
 - Nella **Pianificazione settimanale**, un clic su un orario libero (o N) aggiunge un nuovo corso, un corso trascinato su un altro giorno, un'altra ora o un'altra colonna sposta quella data, e un tocco su un corso lo sposta, gli assegna un'altra sala o un altro professionista, o annulla quella data. Ogni modifica va nella **Bozza** accanto alla settimana, dove può essere tolta; nulla raggiunge l'orario o chi prenota prima di **Pubblica**, che applica tutte le modifiche o nessuna. Quando una modifica non può più essere applicata (il corso è cambiato nel frattempo, una sala o un professionista è occupato), la bozza resta com'era e la pianificazione indica quella modifica, perché Lei possa toglierla o tornare alla bozza.
+- Dopo **Pubblica**, una data che qualcuno aveva prenotato mantiene l’orario, la sala e il professionista di prima, così nessuna prenotazione si sposta a sua insaputa. La pianificazione elenca allora queste date sotto **Date prenotate lasciate com’erano**, ciascuna con il suo corso, il giorno e l’ora; modificale una alla volta se devono cambiare anche loro.
 - Su un telefono, la **Pianificazione settimanale** mostra un giorno come elenco; le frecce portano al giorno prima o dopo. Un tocco su una lezione apre le stesse scelte (un'altra ora, sala o professionista, un altro giorno della sua settimana, o quella data annullata), che vanno nella bozza; **Pubblica** si trova sotto l'elenco. Le nuove lezioni e la copia di una settimana si fanno alla scrivania.
 - **Copia la settimana scorsa** aggiunge alla bozza ogni lezione della settimana precedente che l'orario non riporta da sé (una lezione di una sola data), all'ora e nella sala in cui si è svolta; ogni copia indica la lezione da cui proviene, e una lezione già copiata in quel giorno non viene copiata di nuovo. Le lezioni settimanali restano fuori: tornano da sole.
 
@@ -8208,6 +8209,28 @@ Gestisce l'installazione e vuole vedere che cosa è andato storto nelle app coll
 - Nelle impostazioni, **Segnalazioni di errore per persona e ora**, **Dimensione massima di una segnalazione di errore** e **Conservare le segnalazioni di errore per** stabiliscono quante ne arrivano, quanto grandi e per quanto tempo. Ogni persona può disattivare le segnalazioni sul proprio dispositivo.
 
 **Vedi anche:** [Inviare le segnalazioni di errore](#inviare-le-segnalazioni-di-errore)
+
+<!-- anchor: user.advanced.diagnostics -->
+### Diagnostica
+
+**Destinatari:** Operatore
+
+Gestisce l'installazione e vuole vedere, in un solo posto, cosa è andato storto nelle app e dove va il tempo di ogni modulo.
+
+**Passaggi**
+
+1. Apra **Posti**. Come operatore dell'installazione vede **Diagnostica** accanto a **Crea un'attività**.
+2. **Errori** elenca le segnalazioni di errore, prima le più recenti, come in Segnalazioni di errore.
+3. **Prestazioni** elenca i moduli aperti nel periodo scelto (l'ultimo giorno, l'ultima settimana o le ultime due), prima i più lenti: quante volte è stato aperto ciascuno, quanto ha impiegato di solito a comparire e quanto le aperture lente.
+4. Tocchi un modulo per vedere dove è andato il suo tempo: i dati caricati, le chiamate al server, le attività come un PDF e i fotogrammi lenti, ognuno con il totale, il caso lento e il più lungo, poi le attese più lunghe del modulo.
+
+**Da sapere**
+
+- I tempi arrivano solo dalle aziende che hanno attivato **Tempi dei moduli**, e solo dalle persone il cui interruttore Privacy consente le segnalazioni di errore.
+- Un tempo indica il modulo con lo schema del suo indirizzo e ciò che ha atteso con il suo nome, mai un identificativo, un valore digitato, un indirizzo e-mail o un nome; l'installazione li ripulisce di nuovo prima di conservarli.
+- Nelle impostazioni, **Tempi dei moduli per persona e ora**, **Tempo di modulo più breve conservato**, **Conservare i tempi dei moduli** e **Tempi dei moduli per invio** stabiliscono quanti ne arrivano e per quanto tempo.
+
+**Vedi anche:** [Segnalazioni di errore](#segnalazioni-di-errore)
 
 <!-- anchor: user.advanced.recorder -->
 ### Il registratore di attività e le visite guidate

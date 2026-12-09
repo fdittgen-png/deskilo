@@ -4565,6 +4565,7 @@ You put your classes on the week once; their sessions are made for the coming we
 - Retiring an entry takes away its sessions nobody booked; a booked session stays as it is.
 - On a wide screen, **Week planner** in **Classes and appointments** shows the week's sessions with the **Session rooms** or the **Practitioners** as columns and the hours down; the arrows and **Today** move the week. A business that also books places switches between the two with **Places** and **Classes** at the top of the **Calendar**.
 - In the **Week planner**, a click on a free time (or N) adds a new class, a class dragged to another day, hour or column moves that date, and a tap on a class moves it, gives it another room or practitioner, or cancels that date. Each change goes into the **Draft** beside the week, where it can be taken out; nothing reaches the timetable or the people who book until **Publish**, which applies every change or none. When one change can no longer be applied (the class changed meanwhile, a room or a practitioner is taken), the draft stays as it was and the planner names that change, so you can take it out or go back to the draft.
+- After **Publish**, a date somebody had booked keeps its old time, room and practitioner, so nobody's booking moves under them. The planner then lists those dates under **Booked dates kept as they were**, each with its class, its day and its time; change them one by one if they should move too.
 - On a phone, the **Week planner** shows one day as a list; the arrows go to the day before or after. A tap on a class opens the same choices (another hour, room or practitioner, another day of its week, or that date cancelled), which go into the draft; **Publish** stands below the list. New classes and copying a week are done at the desk.
 - **Copy last week** adds to the draft each class of the week before that the timetable does not bring back by itself (a class given on one date only), at the hour and in the room it ran; each copy names the class it was copied from, and a class already copied into that day is not copied again. The weekly classes are left out: they come back on their own.
 
@@ -7757,6 +7758,27 @@ You run the installation and want to see what went wrong in the apps signed in t
 - In the settings, **Error reports per person and hour**, **Largest error report** and **Error reports kept for** set how many arrive, how large and for how long. Each person can switch reports off on their device.
 
 **See also:** [Send error reports](help:user.privacy.error-reports)
+
+### Diagnostics
+
+**Audience:** Operator
+
+You run the installation and want to see, in one place, what went wrong in the apps and where each form's time goes.
+
+**Steps**
+
+1. Open **Places**. As the installation's operator you see **Diagnostics** beside **Create a business**.
+2. **Errors** lists the error reports, the newest first, as under Error reports.
+3. **Performance** lists the forms opened in the chosen window (the last day, week or two weeks), the slowest first: how often each was opened, how long it usually took to show and how long the slow openings took.
+4. Tap a form to see where its time went: the data it loaded, the server calls, the tasks such as a PDF, and the slow frames, each with its total, its slow case and its longest, then the form's longest waits.
+
+**Good to know**
+
+- Timings arrive only from the businesses that turned on **Form timings**, and only from the people whose Privacy switch allows error reports.
+- A timing names the form by its address pattern and what it waited for by its name, never an id, a typed value, an e-mail address or a name; the installation cleans them again before keeping them.
+- In the settings, **Form timings per person and hour**, **Shortest form timing kept**, **Keep form timings** and **Form timings in one sending** set how many arrive and for how long.
+
+**See also:** [Error reports](help:user.advanced.error-reports)
 
 ### The task recorder and guided tours
 

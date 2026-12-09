@@ -18,92 +18,27 @@ import '../../app/business_day_wiring.dart';
 import '../../app/finance_hosts_wiring.dart';
 import '../../app/member_roles_wiring.dart';
 import '../../app/private_values_wiring.dart';
-import '../../features/calendar/providers/calendar_providers.dart';
-import '../../features/events/providers/event_providers.dart';
-import '../../features/me/providers/me_providers.dart' show myReservationsSourcesFromMe, pendingAdmissionsFromMe;
-import '../../features/money/domain/hmrc_submission.dart';
-import '../../features/money/domain/till_drawer.dart' show DrawerSettings;
-import '../../features/money/providers/bank_statement_providers.dart';
-import '../../features/money/providers/counter_book_providers.dart';
-import '../../features/money/providers/credit_move_providers.dart';
-import '../../features/money/providers/credit_providers.dart';
-import '../../features/money/providers/guest_pass_providers.dart';
-import '../../features/money/providers/hmrc_providers.dart';
-import '../../features/money/providers/invoice_original_providers.dart';
-import '../../features/money/providers/money_providers.dart';
-import '../../features/money/providers/purchase_order_providers.dart';
-import '../../features/money/providers/purchase_providers.dart';
-import '../../features/money/providers/recorded_payments_providers.dart';
-import '../../features/money/providers/settlement_review_providers.dart';
-import '../../features/money/providers/standalone_invoice_providers.dart';
-import '../../features/money/providers/till_drawer_providers.dart';
-import '../../features/money/providers/till_providers.dart';
-import '../../features/plan/providers/accessory_providers.dart';
-import '../../features/plan/providers/charging_station_providers.dart';
-import '../../features/plan/providers/floor_plan_providers.dart';
-import '../../features/reservations/providers/reservation_providers.dart';
-import '../../features/stock/providers/stock_providers.dart';
-import '../../features/stock/providers/workspace_units_providers.dart';
-import '../../features/workspace/domain/member.dart';
-import '../../features/workspace/domain/workspace_permission.dart';
-import '../../features/workspace/providers/kpi_providers.dart';
-import '../../features/workspace/providers/settings_providers.dart'
-    show activeSettingsFromWorkspace, currentSettingsProvider;
-import '../../features/workspace/providers/workspace_fields_providers.dart';
-import '../../features/workspace/providers/workspace_providers.dart';
-import '../../features/workspace/providers/workspace_roles_providers.dart';
-import '../settings/settings.dart' show SettingsSet;
 import '../storage/resume_place_store.dart';
-import '../time/clock.dart';
 import 'data/bank_statement_repository.dart';
 import 'data/demo_booking_prices.dart';
-import 'data/demo_item_groups.dart';
 import 'data/demo_money.dart';
-import 'data/demo_sessions.dart';
-import 'data/demo_stock_candidates.dart';
-import 'data/demo_stock_code_resolver.dart';
-import 'data/demo_stock_config_commands.dart';
-import 'data/demo_stock_cycle_counts.dart';
-import 'data/demo_stock_expiry.dart';
-import 'data/demo_stock_handling_units.dart';
-import 'data/demo_stock_ledger.dart';
-import 'data/demo_stock_operations.dart';
-import 'data/demo_stock_queries.dart';
-import 'data/demo_stock_receiving_commands.dart';
-import 'data/demo_stock_registry.dart';
-import 'data/demo_stock_reorder.dart';
-import 'data/demo_stock_reversals.dart';
-import 'data/demo_stock_tags.dart';
-import 'data/demo_stock_trace.dart';
-import 'data/demo_stock_trace_chain.dart';
-import 'data/demo_stock_track_find.dart';
-import 'data/demo_stock_where_is.dart';
-import 'data/demo_till.dart';
 import 'data/demo_till_drawer.dart';
-import 'data/demo_till_lots.dart' show DemoTillStock;
-import 'data/demo_till_saturday.dart' show seedDemoSaturday;
-import 'data/demo_tse_connection.dart';
-import 'data/demo_tse_counter.dart';
-import 'data/demo_tse_signer.dart';
 import 'data/finance_kpi_repository.dart';
-import 'data/money/demo_credit_moves.dart';
-import 'data/money/demo_goods_delivery.dart';
-import 'data/money/demo_invoice_goods_catalogue.dart';
 import 'data/money/demo_invoice_issue_drafts.dart';
 import 'data/money/demo_invoice_original_repository.dart';
-import 'data/money/demo_settlement_reviews.dart';
 import 'data/my_reservations_repository.dart';
-import 'data/purchase_order_repository.dart';
-import 'data/purchase_repository.dart';
 import 'data/series_previewer.dart';
 import 'data/workspace_repository.dart' show FakeWorkspaceMembership;
 import 'demo_app_seams.dart';
 import 'demo_finance_commands.dart';
 import 'demo_fixture.dart';
-import 'demo_space_orders.dart' show seedDemoOrderDelivery;
 import 'demo_space_pick.dart';
-import 'demo_unit_overrides.dart';
-import 'seed/demo_customer_quote_seed.dart' show seedDemoCreditedGoods, seedDemoDeliveredGoods;
+import 'routing/demo_routing_features.dart';
+import 'routing/demo_space_money_ports.dart';
+import 'routing/demo_space_routing_rules.dart';
+import 'routing/demo_space_stock_kit.dart';
+import 'routing/demo_space_stock_ports.dart';
+import 'routing/demo_space_till_ports.dart';
 
 /// Demo's one fictional installation: nothing is verified against a server, and every client borrows the fakes (#1625).
 const kDemoInstallationId = '00000000-0000-4000-8000-00000000de30';
@@ -134,10 +69,6 @@ Iterable<DemoReservationSource> _everySpace(DemoFixture fixture) sync* {
 DemoFinanceKpiRepository _cityKpi(DemoFixture fixture, DemoMoney money) =>
     DemoFinanceKpiRepository(money: money, workspaces: fixture.workspaces, now: fixture.seededAt);
 
-/// Whether [me] is an active administrator or owner of the space.
-bool _administers(Member? me) =>
-    me != null && me.status == MemberStatus.active && (me.isAdmin || me.isOwner);
-
 /// The per-space overrides of a Demo scope over [fixture]. Each provider
 /// answers with the space being looked at, and that space is built when it is
 /// first read (#3846): nothing here builds the others.
@@ -159,9 +90,9 @@ List<Override> demoSpaceOverrides(DemoFixture fixture) {
     );
   });
   final drawers = demoSpacesOf((key) => DemoTillDrawer(currency: key.currency));
-  final tills = _demoTills(fixture, drawers);
+  final tills = demoTills(fixture, drawers);
   final myReservations = _myReservations(fixture);
-  final stocks = _DemoStocks(fixture);
+  final stocks = DemoStocks(fixture);
   // #3865 — each space's last bank statement lives on the fixture.
   final banks = demoMapSpaces(fixture.stores, (s) => s.bank);
   // #3853 — the stored originals, one store for the Demo's invoices.
@@ -187,7 +118,7 @@ List<Override> demoSpaceOverrides(DemoFixture fixture) {
             .read(myPermissionsProvider)
             .contains(WorkspacePermission.makeReservations))
         // #3293 -- another member's booking is an administrator's act.
-        ..mayActForOthers = (() => _administers(ref.read(myMemberProvider).value))
+        ..mayActForOthers = (() => demoAdministers(ref.read(myMemberProvider).value))
         ..isActiveMember = ((id) =>
             open(ref).workspaces.memberOf(id)?.status == MemberStatus.active),
     ),
@@ -246,7 +177,8 @@ List<Override> demoSpaceOverrides(DemoFixture fixture) {
     invoiceIssueDraftsProvider.overrideWith(
       (ref) => DemoInvoiceIssueDrafts(ref.watch(invoiceQueriesProvider)),
     ),
-    ..._moneyPortOverrides(money, stocks),
+    ...demoMoneyPortOverrides(money, stocks),
+    ...demoStockPortOverrides(stocks),
     // #2585
     invoiceActionCommandsProvider.overrideWith(
       (ref) => demoPickSpace(ref, actions),
@@ -276,251 +208,11 @@ List<Override> demoSpaceOverrides(DemoFixture fixture) {
     // #1924 — the finance cards sum the space's own invoices and matches,
     // with the server's predicates.
     financeKpiRepositoryProvider.overrideWith((ref) => demoPickSpace(ref, kpi)),
-    ..._hmrcOverrides(fixture),
+    ...demoHmrcOverrides(fixture),
     // #2578 — the payments behind the collected figure, from the same
     // matches the finance cards sum.
     recordedPaymentsRepositoryProvider.overrideWith((ref) => demoPickSpace(ref, payments)),
-    ..._tillOverrides(tills),
-    ..._stockTraceOverrides(stocks, tills),
+    ...demoTillOverrides(tills),
+    ...demoStockTraceOverrides(stocks, tills),
   ];
 }
-
-/// The money ports of the space the scope is looking at: each has its own
-/// demo adapter over that space's one in-memory store (#2591).
-List<Override> _moneyPortOverrides(DemoMoney Function(Ref ref) money, _DemoStocks stocks) => [
-  memberAccountQueriesProvider.overrideWith(
-    (ref) => money(ref).accountQueries,
-  ),
-  memberAccountCommandsProvider.overrideWith(
-    (ref) => money(ref).accountCommands,
-  ),
-  creditMoveRepositoryProvider.overrideWith((ref) => DemoCreditMoves(money(ref))),
-  reportTemplateRepositoryProvider.overrideWith(
-    (ref) => money(ref).reportTemplates,
-  ),
-  invoiceCommandsProvider.overrideWith((ref) => money(ref).invoiceCommands),
-  // #4165, #4433: sells from the goods ledger; #4561: delivers goods apart; #4715: freezes the terms a draft names
-  standaloneInvoiceCommandsProvider.overrideWith((ref) => demoDeliveringCommands(money(ref), stocks.of(ref).ledger,
-      () => ref.read(goodsOnDeliveryProvider), (w, id, c) async => (await ref.read(paymentTermProfileRepositoryProvider)
-          .profiles(w)).where((p) => p.id == id).firstOrNull?.snapshotTerms(c))),
-  demoGoodsDeliveryPort(money, (ref) => stocks.of(ref).ledger),
-  invoiceGoodsCatalogueProvider.overrideWith((ref) => DemoInvoiceGoodsCatalogue(stocks.of(ref).ledger)), invoiceServiceCatalogueProvider.overrideWith((ref) => ServiceItemCatalogue(money(ref).commercialTerms.fetchServices)), // #4510
-  taxReportingRepositoryProvider.overrideWith(
-    (ref) => money(ref).taxReporting,
-  ),
-  commercialTermsProvider.overrideWith((ref) => money(ref).commercialTerms),
-  ...demoSessionOverrides(money, (ref) => ref.read(currentWorkspaceProvider).value?.timezone), // #3630, #3631, #3632
-  expenseRepositoryProvider.overrideWith((ref) => money(ref).expenses),
-  dunningRepositoryProvider.overrideWith((ref) => money(ref).dunning),
-  billingRulesRepositoryProvider.overrideWith((ref) => money(ref).billing),
-  documentNumberingProvider.overrideWith((ref) => money(ref).numbering),
-  paymentGatewayRepositoryProvider.overrideWith(
-    (ref) => money(ref).paymentGateway,
-  ),
-  // #3510 — one settlement report waits for review in the Demo.
-  settlementReviewsRepositoryProvider.overrideWith(
-    (ref) => DemoSettlementReviews(),
-  ),
-  eInvoiceTransmissionsProvider.overrideWith((ref) => money(ref).eInvoices),
-  // #2365
-  accountingSourceQueriesProvider.overrideWith(
-    (ref) => money(ref).accountingSource,
-  ),
-  // #4161 — the reference business keeps a small shop stock, and so does the shop (#4365): each its own goods ledger in memory,
-  // made when first read and kept for the session; the reference business's purchase orders, deliveries and cycle counts stay its own.
-  stockQueriesProvider.overrideWith((ref) => DemoStockQueries(stocks.of(ref).ledger, ready: stocks.of(ref).seeded)),
-  // #4169 — and edits its units, codes and places in memory.
-  stockConfigCommandsProvider.overrideWith((ref) => stocks.of(ref).config),
-  supplierTermsReaderProvider.overrideWith((ref) => stocks.of(ref).config), // #4521
-  // #4294 — and keeps reorder points: two shop items are below theirs, read from that same stock.
-  stockReorderProvider.overrideWith((ref) => stocks.of(ref).reorder),
-  // #4293 — and keeps a registry of those items: barcode, price, cost, a home address.
-  stockRegistryProvider.overrideWith((ref) => stocks.of(ref).registry),
-  // #4359 — and resolves a scanned code (a place, an item, a carton) from its own registry and units.
-  stockCodeResolverProvider.overrideWith((ref) => stocks.of(ref).codeResolver),
-  // #4363 — and keeps tags (an NFC chip on a shelf and on the mugs) in memory.
-  stockTagsStoreProvider.overrideWith((ref) => stocks.of(ref).tags),
-  ...demoUnitOverrides((ref) => stocks.of(ref).ledger.itemList.map((i) => i.unit), (ref, ws, code) => stocks.of(ref).config.packages(ws, code)), // #4442
-  // #4435 — and keeps handling units (a pallet and a carton at the main store) over that same ledger.
-  stockHandlingUnitsProvider.overrideWith((ref) => stocks.of(ref).units),
-  // #4431 — the expiry report answers from the lots the Demo keeps with their dates.
-  stockExpiryProvider.overrideWith((ref) => stocks.of(ref).expiry),
-  // #4171 — and receives the deliveries of its orders into that stock.
-  stockReceivingCommandsProvider.overrideWith(
-    (ref) => DemoStockReceivingCommands(
-      stocks.of(ref).id,
-      ref.watch(purchaseOrderRepositoryProvider) as FakePurchaseOrderRepository,
-      stocks.of(ref).config,
-      stocks.of(ref).ledger,
-      tags: stocks.of(ref).tags,
-    ),
-  ),
-  // #4173 — and traces its goods to the orders they were put away from, and values them.
-  stockTraceReaderProvider.overrideWith(
-    (ref) => DemoStockTrace(
-      stocks.of(ref).id,
-      stocks.of(ref).ledger,
-      ref.watch(purchaseOrderRepositoryProvider) as FakePurchaseOrderRepository,
-      ref.watch(stockReceivingCommandsProvider) as DemoStockReceivingCommands,
-      ref.watch(purchaseRepositoryProvider) as FakePurchaseRepository,
-    ),
-  ),
-  // #4170 — and moves, transfers between its sites and takes out of that same stock.
-  stockOperationsProvider.overrideWith((ref) => stocks.of(ref).operations),
-  // #4172 — and returns, corrects and counts on that same stock.
-  stockReversalsProvider.overrideWith((ref) => stocks.of(ref).reversals),
-  // #4361 — and keeps item groups: drinks (with hot drinks beneath) and homeware, the syrup keeping its own shelf life.
-  itemGroupsProvider.overrideWith((ref) => stocks.of(ref).itemGroups),
-  stockLabelsProvider.overrideWith((ref) => ref.watch(portStockLabelsProvider)),
-  // #4434 — and answers where an item is, now and on a past day, from that same ledger.
-  stockWhereIsProvider.overrideWith((ref) => DemoStockWhereIs(stocks.of(ref).ledger, stocks.of(ref).tags)),
-  // #4295 — and keeps a cycle count plan for its high-value shelf, whose task counts into those same counts.
-  stockCycleCountsProvider.overrideWith(
-    (ref) => DemoStockCycleCounts(
-      stocks.of(ref).id,
-      stocks.of(ref).ledger,
-      stocks.of(ref).reversals,
-      stocks.of(ref).registry,
-      stocks.of(ref).tags,
-      () => ref.read(myPermissionsProvider),
-      (ref.watch(purchaseOrderRepositoryProvider) as FakePurchaseOrderRepository).now,
-    ),
-  ),
-];
-
-/// #4432 — the whole chain of a lot, from the business's own ledger; #4436 — and of a line its till sold, read
-/// backwards, and what carries a track ID: the lots, the pieces and those sales.
-List<Override> _stockTraceOverrides(_DemoStocks stocks, DemoSpaces<DemoTill> tills) => [
-  tillStockPortProvider.overrideWith((ref) => DemoTillStock(stocks.of(ref).ledger, stocks.of(ref).itemGroups)), // #4520 the stock from the ledger
-  stockTraceChainReaderProvider.overrideWith(
-    (ref) => DemoStockTraceChain(stocks.of(ref).ledger, sold: () => demoPickSpace(ref, tills).soldLines),
-  ),
-  stockTrackFinderProvider.overrideWith(
-    (ref) => DemoStockTrackFind(
-      stocks.of(ref).ledger,
-      stocks.of(ref).expiry,
-      stocks.of(ref).tags,
-      sold: () => demoPickSpace(ref, tills).soldLines,
-      held: () => ref.read(myPermissionsProvider),
-    ),
-  ),
-];
-
-/// #4170 / #4365 -- one goods ledger per business: the Stock screen's reads, a delivery put away and every stock
-/// command of a business share its own, so what one does the others show. Each is made when its business is first
-/// read (the reference business mirrors into the shop: the same four items and places, the same movements).
-class _DemoStocks {
-  _DemoStocks(this._fixture);
-
-  final DemoFixture _fixture;
-  final Map<DemoSpaceKey, _DemoStock> _kits = {};
-
-  _DemoStock of(Ref ref) {
-    // the reference business and the shop keep stock; every other one answers as the reference does for an id not its own: nothing
-    final key = demoOpenSpace(ref) == DemoSpaceKey.shop ? DemoSpaceKey.shop : DemoSpaceKey.home;
-    return _kits.putIfAbsent(key, () => _DemoStock(_fixture, key, ref));
-  }
-}
-
-class _DemoStock {
-  _DemoStock(DemoFixture fixture, DemoSpaceKey key, Ref ref) {
-    id = key.id;
-    final (now, money) = (ref.watch(clockProvider).now, fixture.space(key).money);
-    final candidates = DemoStockCandidates(() async => [
-      for (final s in await money.commercialTerms.fetchServices(id))
-        if (s.active) (id: s.id, name: s.name),
-    ]);
-    config = DemoStockConfigCommands(id, candidates: candidates);
-    ledger = DemoStockLedger(id, config, now, candidates, ref.read(unitConversionsProvider));
-    registry = DemoStockRegistry(id, ledger, config);
-    config.newItems = (service: (name, price, vat, request) async => (await money.commercialTerms.createService(id, name: name, priceCents: price, vatRateId: vat, requestId: request)).id,
-        home: (item, place, request) => registry.setHome(id, itemId: item, variantId: null, placeId: place, requestId: request));
-    reorder = DemoStockReorder(id, ledger, config);
-    operations = DemoStockOperations(ledger);
-    reversals = DemoStockReversals(ledger);
-    itemGroups = DemoItemGroups(id, config, now);
-    tags = DemoStockTags(
-      tagModeOf: (item) async => (await itemGroups.effective(id, item)).params['tag_mode']?.value as String?,
-      nameOf: (item) async => DemoStockLedger.items.where((i) => i.id == item).firstOrNull?.name,
-    );
-    codeResolver = DemoStockCodeResolver(id, config, registry, tags);
-    units = DemoStockHandlingUnits(ledger);
-    expiry = DemoStockExpiry(now, tags, itemsOfGroup: (item, group) async => (await itemGroups.effective(id, item)).groupId == group);
-    seeded = (key == DemoSpaceKey.home // #4558, #4561; #4623 SO5: the orders deliver too
-        ? seedDemoCreditedGoods(money, ledger, id, now()).then((_) => seedDemoDeliveredGoods(money, ledger, id, now()))
-        : Future<void>.value()).then((_) => seedDemoOrderDelivery(fixture, key, money, ledger));
-  }
-
-  /// The business this kit belongs to: what every command, trace and count of the kit is scoped to.
-  late final String id;
-  late final DemoStockConfigCommands config;
-  late final DemoStockLedger ledger;
-  late final Future<void> seeded; // what the business's seed still writes into the ledger; the reads wait for it
-  late final DemoStockRegistry registry;
-  late final DemoStockReorder reorder;
-  late final DemoStockOperations operations;
-  late final DemoStockReversals reversals;
-  late final DemoItemGroups itemGroups;
-  late final DemoStockTags tags;
-  late final DemoStockExpiry expiry;
-  late final DemoStockHandlingUnits units;
-  late final DemoStockCodeResolver codeResolver;
-}
-
-/// #2470 — the HMRC port is the Demo's: nothing leaves the process, so the
-/// browser's fraud-prevention values are synthetic too and the journey is the
-/// same on every build. London holds it, and is built when it is first read.
-List<Override> _hmrcOverrides(DemoFixture fixture) => [
-  hmrcRepositoryProvider.overrideWith((ref) => fixture.london.hmrc),
-  hmrcClientValuesProvider.overrideWith(
-    (ref) async => const HmrcClientValues(
-      browserJsUserAgent: 'Demo browser',
-      deviceId: 'demo-device',
-      timezone: 'UTC+00:00',
-      screens: 'width=1280&height=800&scaling-factor=1&colour-depth=24',
-      windowSize: 'width=1280&height=720',
-      doNotTrack: false,
-    ),
-  ),
-];
-
-/// #4366 — each space's till: its own counter, its own numbers (#4185: the reference business opens its book with a cash
-/// sale and a sale whose card answer was lost). The till's ports: its sales, its drawer (following the business's settings and the person's rights) and its offline sales.
-List<Override> _tillOverrides(DemoSpaces<DemoTill> tills) => [
-    tillPortProvider.overrideWith((ref) => demoPickSpace(ref, tills)),
-    counterBookPortProvider.overrideWith((ref) => demoPickSpace(ref, tills)),
-    // #4367 — the drawer follows the business's settings and the person's rights, as the server does.
-    tillDrawerPortProvider.overrideWith((ref) {
-      return demoPickSpace<DemoTill>(ref, tills).drawer! // the till's own drawer: the till seeds it (#4367)
-        ..rules = (() => ref.read(currentSettingsProvider).asData?.value == null
-            ? const DrawerSettings(blindCount: true, byDenomination: false, paidOutLimitMinor: 0)
-            : _drawerSettingsOf(ref.read(currentSettingsProvider).requireValue))
-        ..canSeeFinances = (() => ref.read(myPermissionsProvider).contains(WorkspacePermission.viewFinances))
-        ..canRecordOutgoing = (() => ref.read(myPermissionsProvider).contains(WorkspacePermission.recordOutgoingPayments))
-        ..me = (() => ref.read(myMemberProvider).value?.id ?? 'demo-member');
-    }),
-    tillOfflinePortProvider.overrideWith((ref) => demoPickSpace(ref, tills)),
-    tseConnectionPortProvider.overrideWithValue(DemoTseConnection()), // #4369 -- the German TSE, kept in memory
-];
-
-DemoSpaces<DemoTill> _demoTills(DemoFixture fixture, DemoSpaces<DemoTillDrawer> drawers) => demoSpacesOf((key) {
-  final country = fixture.workspaces.workspaces.firstWhere((w) => w.id == key.id).countryCode;
-  final signer = drawers.at(key).tse = demoTseSignerFor(country); // #4369, #4614 -- one TSE for the till and its drawer
-  final till = DemoTill(
-    drawer: drawers.at(key), country: country,
-    currency: key.currency, vatPercent: 20, clock: () => fixture.seededAt, // #4436 -- a sale is kept with the Demo's day, so the trace finds it from its track IDs
-    tse: signer, passes: () => fixture.space(key).money.useCatalogue, // #4718 P4 -- the passes a sale writes
-  );
-  return switch (key) {
-    DemoSpaceKey.home => seedDemoSaturday(till..seed()..seedGiftBaskets()), // #4367, #4372
-    DemoSpaceKey.leipzig => seedDemoTseCounter(till), // #4369 -- a sale signed, one during an outage
-    _ => till,
-  };
-});
-
-/// #4367 — the drawer's settings as the business has them.
-DrawerSettings _drawerSettingsOf(SettingsSet settings) => DrawerSettings(
-  blindCount: settings.read<bool>('counter.blind_count'),
-  byDenomination: settings.read<bool>('counter.count_by_denomination'),
-  paidOutLimitMinor: settings.read<int>('counter.paid_out_limit_minor'),
-);

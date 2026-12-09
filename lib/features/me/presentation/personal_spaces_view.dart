@@ -35,6 +35,7 @@ import '../../visits/domain/guest_participation.dart';
 import '../../visits/presentation/my_visits_section.dart';
 import '../../visits/providers/visits_providers.dart';
 import '../../workspace/domain/workspace.dart';
+import '../../workspace/providers/instance_providers.dart' show instanceResponsiblesProvider;
 import '../../workspace/providers/workspace_host_providers.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../application/personal_spaces_view.dart';
@@ -437,6 +438,15 @@ class _Actions extends ConsumerWidget {
           label: Text(l10n.meCreateSpace),
           onPressed: () => unawaited(CreateHostSheet.start(context, ref)),
         ),
+        // #4731 — the installation's operator: its errors and where its forms' time goes
+        if (ref.watch(instanceResponsiblesProvider).value?.isOperator ?? false)
+          TextButton.icon(
+            key: const ValueKey('my-spaces-diagnostics'),
+            style: TextButton.styleFrom(minimumSize: target),
+            icon: const Icon(Icons.monitor_heart_outlined),
+            label: Text(l10n.diagnosticsTitle),
+            onPressed: () => context.push(Routes.installationDiagnostics),
+          ),
       ],
     );
   }

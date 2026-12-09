@@ -1,0 +1,80 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #4718 -- the pure shapes of a seeded purchase document: a line at a French rate, who and when around it, and the
+// document itself in its kind and state.
+import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart';
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+
+import '../../data/purchase_exchange_rates.dart';
+import 'demo_purchasing_domain.dart';
+
+/// One line of a document at a French rate (null: the document did not say), classified as [kind] (#3794;
+/// `unresolved` while nobody has read it).
+PurchaseLine demoBought(
+  int no,
+  String what,
+  int gross,
+  double? rate, {
+  String kind = 'operating',
+}) {
+  final split = rate == null ? null : vatSplit(gross, rate);
+  return PurchaseLine(
+    lineNo: no,
+    description: what,
+    grossCents: gross,
+    netCents: split?.netCents,
+    taxCents: split?.vatCents,
+    taxRatePercent: rate,
+    recoverableTaxCents: split?.vatCents,
+    recognitionKind: kind,
+  );
+}
+
+/// Who and when around a document: its reference, the day it arrived, the supplier and the due date when it has them.
+typedef DemoDocumentMeta = ({
+  String reference,
+  DateTime received,
+  Supplier? supplier,
+  DateTime? dueOn,
+});
+
+DemoDocumentMeta demoMeta(
+  String reference,
+  DateTime received, {
+  Supplier? supplier,
+  DateTime? dueOn,
+}) => (
+  reference: reference,
+  received: received,
+  supplier: supplier,
+  dueOn: dueOn,
+);
+
+/// A document of [kind] in [state], its category its first line's.
+PurchaseDetail demoPurchaseDocument(
+  String id,
+  PurchaseKind kind,
+  PurchaseState state,
+  DemoDocumentMeta meta,
+  List<PurchaseLine> lines, {
+  String currency = DemoPurchaseExchangeRates.spaceCurrency,
+}) => PurchaseDetail(
+  summary: PurchaseSummary(
+    id: id,
+    kind: kind,
+    state: state,
+    category: lines.first.description,
+    reference: meta.reference,
+    currency: currency,
+    grossCents: lines.fold(0, (s, l) => s + l.grossCents),
+    receivedOn: meta.received,
+    supplierId:
+        meta.supplier?.id, // #4492: the list names the supplier by this id
+  ),
+  revision: 1,
+  lines: lines,
+  sources: const [],
+  supplierName: meta.supplier?.name,
+  supplierNumber: meta.supplier?.number,
+  dueOn: meta.dueOn,
+);
