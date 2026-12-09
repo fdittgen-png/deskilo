@@ -7,6 +7,7 @@
 //     places: a plan from nothing never leaves a feature whose parent stays off; a missing parent is a conflict.
 //   * Fixtures: a custom addition stays as it is; a dormant child stays stored; invoices alone request no money addition;
 //     an addition whose parent stays off is a conflict, never applied; a tablet at the door asks bookings `simple`.
+import 'package:deskilo/core/demo/seed/demo_flags.dart';
 import 'package:deskilo/features/workspace/domain/setup_journey.dart';
 import 'package:deskilo/features/workspace/domain/setup_level_change.dart';
 import 'package:deskilo/features/workspace/domain/setup_levels.dart';
@@ -210,5 +211,12 @@ void main() {
     expect(profile.provenance.catalogueVersion, 2);
     expect(profile.additions, {'door_tablet': 'on', 'carnets': 'partial', 'laundry_robot': 'on'});
     expect(profile.unsupportedAdditions, {'laundry_robot'});
+  });
+
+  test('the Demo head shows the additions on, and the stock as custom (a stock child is left off)', () {
+    final states = currentSetupAdditions(resolveEnabledFeatures(demoFeatureFlags));
+    expect(states['door_tablet'], SetupAdditionState.on);
+    expect(states['payment_reminders'], SetupAdditionState.on);
+    expect(states['stock'], SetupAdditionState.partial);
   });
 }

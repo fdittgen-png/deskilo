@@ -8647,6 +8647,7 @@ Dans ce chapitre :
 - [Désactiver ne supprime rien](help:setup.features.off)
 - [Bêta, non évaluée, et la question avant d’activer](help:setup.features.maturity)
 - [Trois points de départ](help:setup.features.profiles)
+- [Ajouts à côté des niveaux](help:setup.features.additions)
 - [L’ordre d’activation](help:setup.features.order)
 - [Activer une fonctionnalité en sécurité](help:setup.features.safely)
 - [Éviter les fonctionnalités qui se contredisent](help:setup.features.consistency)
@@ -8820,6 +8821,18 @@ Pour choisir ce que fait l’espace, répondez aux questions regroupées autour 
 Vous ne voulez pas décider cent choses. Voici trois points de départ réalistes ; chacun liste exactement ce qui est activé. Choisissez le plus proche, puis ajustez.
 
 Le premier n’a besoin d’aucun modèle. Le deuxième est le modèle prêt à l’emploi de l’application. Le troisième est construit à partir des fonctionnalités elles-mêmes. Ils portent le nom de ce qu’ils offrent, pas d’une taille.
+
+### Ajouts à côté des niveaux
+
+**Public:** Propriétaire · Copropriétaire
+
+Un niveau est une étape dans un processus ; un ajout est une capacité que vous activez ou désactivez seule, dès que son processus a atteint le niveau requis. Il y en a six (#3704) : **Une tablette à l'entrée** (réservations, dès le niveau simple), **Relances de paiement**, **Carnets**, **Pass invités** et **Mise en page des documents** (argent, dès les factures), et **Stock** (achats, dès les dépenses). Ils se trouvent dans la section avancée, chacun sous son processus, avec son interrupteur et une phrase sur ce qu'il fait.
+
+- **Personnalisé.** Quand seules certaines fonctions d'un ajout sont activées, il l'indique et reste ainsi tant que vous ne le changez pas : répondre aux questions ou changer un niveau n'y touche jamais.
+- **Proposé.** Émettre des factures propose les quatre ajouts d'argent ; chacun reste désactivé tant que vous ne l'activez pas.
+- **Il faut d'abord.** Un ajout dont la fonction parente reste désactivée n'est pas appliqué ; il nomme ce qu'il faut d'abord.
+- **Choix antérieurs.** Un espace, un fichier ou un modèle créé avant les ajouts garde tout ce qu'il avait : ses niveaux sont lus comme ils l'étaient alors, ajouts compris, et un démarrage rapide active ces ajouts avec ses niveaux.
+- **Fichiers.** Le questionnaire hors ligne écrit l'état de chaque ajout dans son fichier ; un ajout inconnu de cette version de l'application est conservé tel quel.
 
 ### Quelques places partagées
 

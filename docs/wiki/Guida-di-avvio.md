@@ -518,6 +518,7 @@ In questo capitolo:
 - [Disattivare non cancella nulla](#disattivare-non-cancella-nulla)
 - [Beta, Non valutata e la domanda prima di attivare](#beta-non-valutata-e-la-domanda-prima-di-attivare)
 - [Tre punti di partenza](#tre-punti-di-partenza)
+- [Aggiunte accanto ai livelli](#aggiunte-accanto-ai-livelli)
 - [L’ordine in cui attivare le cose](#lordine-in-cui-attivare-le-cose)
 - [Attivare una funzionalità in sicurezza](#attivare-una-funzionalità-in-sicurezza)
 - [Evitare funzionalità in contraddizione tra loro](#evitare-funzionalità-in-contraddizione-tra-loro)
@@ -697,6 +698,19 @@ Scelga cosa fa lo spazio rispondendo alle domande raggruppate su prenotazioni, d
 Non vuole decidere cento cose. Ecco tre punti di partenza realistici; ciascuno elenca esattamente che cosa è attivo. Scelga il più vicino, poi adatti.
 
 Il primo non richiede alcun modello. Il secondo è il modello già pronto dell’app. Il terzo è costruito a partire dalle funzionalità stesse. Prendono il nome da ciò che offrono, non da una dimensione.
+
+<!-- anchor: setup.features.additions -->
+### Aggiunte accanto ai livelli
+
+**Destinatari:** Proprietario · Comproprietario
+
+Un livello è un passo dentro un processo; un'aggiunta è una capacità che si attiva o disattiva da sola, una volta che il suo processo ha raggiunto il livello richiesto. Sono sei (#3704): **Un tablet all'ingresso** (prenotazioni, dal livello semplice), **Solleciti di pagamento**, **Carnet**, **Pass ospiti** e **Impaginazione dei documenti** (denaro, dalle fatture), e **Magazzino** (acquisti, dalle spese). Si trovano nella sezione avanzata, ciascuna sotto il suo processo, con il suo interruttore e una frase su ciò che fa.
+
+- **Personalizzato.** Quando solo alcune funzioni di un'aggiunta sono attive, lo indica e resta così finché non la cambia: rispondere alle domande o cambiare un livello non la tocca mai.
+- **Proposto.** Emettere fatture propone le quattro aggiunte del denaro; ciascuna resta disattivata finché non la attiva.
+- **Serve prima.** Un'aggiunta la cui funzione principale resta disattivata non viene applicata; indica ciò che serve prima.
+- **Scelte precedenti.** Uno spazio, un file o un modello creato prima delle aggiunte conserva tutto ciò che aveva: i suoi livelli sono letti come erano intesi allora, comprese le aggiunte che portavano, e un avvio rapido attiva quelle aggiunte con i suoi livelli.
+- **File.** Il questionario offline scrive lo stato di ogni aggiunta nel suo file; un'aggiunta sconosciuta a questa versione dell'app è conservata così com'è.
 
 <!-- anchor: setup.features.profile-tiny -->
 ### Pochi posti condivisi

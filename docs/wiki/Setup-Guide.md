@@ -518,6 +518,7 @@ In this chapter:
 - [Switching off deletes nothing](#switching-off-deletes-nothing)
 - [Beta, Unreviewed and the question before you switch on](#beta-unreviewed-and-the-question-before-you-switch-on)
 - [Three starting points](#three-starting-points)
+- [Additions beside the levels](#additions-beside-the-levels)
 - [The order to switch things on](#the-order-to-switch-things-on)
 - [Switch a feature on safely](#switch-a-feature-on-safely)
 - [Avoid features that contradict each other](#avoid-features-that-contradict-each-other)
@@ -697,6 +698,19 @@ To choose what the workspace does, answer the questions grouped around bookings,
 You do not want to decide a hundred things. Here are three realistic starting points; each one lists exactly what is on. Pick the nearest, then adjust.
 
 The first needs no template. The second is the ready-made template of the app. The third is built from the features themselves. They are named after what they offer, not after a size.
+
+<!-- anchor: setup.features.additions -->
+### Additions beside the levels
+
+**Audience:** Owner · Co-owner
+
+A level is a step inside one process; an addition is a capability you switch on or off on its own, once its process has reached the level it needs. There are six (#3704): **A tablet at the door** (bookings, from the simple level), **Payment reminders**, **Carnets**, **Guest passes** and **Report design** (money, from invoices), and **Stock** (purchases, from expenses). They are under the advanced section, each below its process, with its own switch and a sentence on what it does.
+
+- **Custom.** When only some of an addition's features are on, it says so and stays as it is until you switch it: answering questions or changing a level never touches it.
+- **Suggested.** Issuing invoices suggests the four money additions; each stays off until you switch it on.
+- **It needs first.** An addition whose parent feature stays off is not applied; it names what it needs first.
+- **Earlier choices.** A space, a file or a template made before additions keeps everything it had: its levels are read as they were meant then, including the additions they carried, and a quick start switches those additions on with its levels.
+- **Files.** The offline questionnaire writes each addition's state into its file; an addition this version of the app does not know is kept as it is.
 
 <!-- anchor: setup.features.profile-tiny -->
 ### A few shared places
