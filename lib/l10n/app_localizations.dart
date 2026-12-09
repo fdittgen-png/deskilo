@@ -15746,12 +15746,6 @@ abstract class AppLocalizations {
   /// #4761 Settings › Devices: a board is the kiosk of one level
   ///
   /// In en, this message translates to:
-  /// **'Kiosk'**
-  String get devicePairingPurposeKiosk;
-
-  /// #4761 Settings › Devices: a board is the kiosk of one level
-  ///
-  /// In en, this message translates to:
   /// **'Level shown'**
   String get devicePairingPurposeLevel;
 

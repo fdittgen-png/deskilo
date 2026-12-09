@@ -5831,7 +5831,6 @@
   "devicePairingPurpose": "Uso",
   "devicePairingPurposeItem": "Artículo mostrado",
   "devicePairingPurposeItemRequired": "Elija el artículo que muestra la etiqueta",
-  "devicePairingPurposeKiosk": "Quiosco",
   "devicePairingPurposeLevel": "Planta mostrada",
   "devicePairingPurposeLevelRequired": "Elija la planta que muestra el quiosco",
   "devicePairingPurposePlace": "Puesto mostrado",

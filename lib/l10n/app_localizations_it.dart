@@ -10061,9 +10061,6 @@ class AppLocalizationsIt extends AppLocalizations {
       'Scegli l’articolo che il cartellino mostra';
 
   @override
-  String get devicePairingPurposeKiosk => 'Chiosco';
-
-  @override
   String get devicePairingPurposeLevel => 'Piano mostrato';
 
   @override

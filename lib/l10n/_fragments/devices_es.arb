@@ -68,7 +68,6 @@
   "devicePairingPurposePlace": "Puesto mostrado",
   "devicePairingPurposePlaceRequired": "Elija el puesto que muestra la pantalla",
   "devicePairingPlaceRefused": "Este puesto no está en el plano de este negocio.",
-  "devicePairingPurposeKiosk": "Quiosco",
   "devicePairingKioskOf": "Quiosco: {level}",
   "devicePairingKioskNoLevel": "Quiosco: ninguna planta elegida",
   "devicePairingPurposeLevel": "Planta mostrada",

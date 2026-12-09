@@ -5831,7 +5831,6 @@
   "devicePairingPurpose": "Usage",
   "devicePairingPurposeItem": "Article affiché",
   "devicePairingPurposeItemRequired": "Choisissez l’article que l’étiquette affiche",
-  "devicePairingPurposeKiosk": "Borne",
   "devicePairingPurposeLevel": "Niveau affiché",
   "devicePairingPurposeLevelRequired": "Choisissez le niveau que la borne montre",
   "devicePairingPurposePlace": "Place affichée",

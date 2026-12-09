@@ -119,6 +119,9 @@ class TillBoardPlace {
   final String id;
   final String label;
 
+  /// #4761 -- a level: what a kiosk shows.
+  bool get isLevel => kind == 'level';
+
   @override
   bool operator ==(Object other) => other is TillBoardPlace && other.kind == kind && other.id == id;
 

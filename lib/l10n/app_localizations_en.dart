@@ -9999,9 +9999,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Choose the item the tag shows';
 
   @override
-  String get devicePairingPurposeKiosk => 'Kiosk';
-
-  @override
   String get devicePairingPurposeLevel => 'Level shown';
 
   @override

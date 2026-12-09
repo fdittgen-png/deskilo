@@ -112,7 +112,7 @@ class DemoTillBoards implements TillBoardPort {
   Future<bool> setKiosk(String boardId, TillBoardPlace level) async {
     final b = _boards[boardId];
     if (b == null) return false;
-    if (level.kind != 'level') throw const TillBoardRefused(TillBoardRefusal.place);
+    if (!level.isLevel) throw const TillBoardRefused(TillBoardRefusal.place);
     if (b.pending != null) throw const TillBoardRefused(TillBoardRefusal.pending);
     _boards[boardId] = _with(b, purpose: TillBoardPurpose.kiosk, place: level);
     return true;

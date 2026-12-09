@@ -5831,7 +5831,6 @@
   "devicePairingPurpose": "Uso",
   "devicePairingPurposeItem": "Articolo mostrato",
   "devicePairingPurposeItemRequired": "Scegli l’articolo che il cartellino mostra",
-  "devicePairingPurposeKiosk": "Chiosco",
   "devicePairingPurposeLevel": "Piano mostrato",
   "devicePairingPurposeLevelRequired": "Scegli il piano che il chiosco mostra",
   "devicePairingPurposePlace": "Posto mostrato",

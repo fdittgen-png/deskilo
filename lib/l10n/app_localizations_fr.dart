@@ -10102,9 +10102,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Choisissez l’article que l’étiquette affiche';
 
   @override
-  String get devicePairingPurposeKiosk => 'Borne';
-
-  @override
   String get devicePairingPurposeLevel => 'Niveau affiché';
 
   @override

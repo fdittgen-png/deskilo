@@ -9957,7 +9957,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String devicePairingKioskOf(String level) {
-    return 'Kiosk: $level';
+    return 'Kiosk für $level';
   }
 
   @override
@@ -10086,9 +10086,6 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get devicePairingPurposeItemRequired =>
       'Wählen Sie den Artikel, den das Schild zeigt';
-
-  @override
-  String get devicePairingPurposeKiosk => 'Kiosk';
 
   @override
   String get devicePairingPurposeLevel => 'Angezeigte Etage';

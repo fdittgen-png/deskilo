@@ -103,7 +103,7 @@ Future<bool> showTillBoardPurposeSheet(
             ),
             AppChoice(
               value: TillBoardPurpose.kiosk,
-              label: l10n.devicePairingPurposeKiosk,
+              label: l10n.memberKioskLabel,
               key: const ValueKey('device-board-purpose-kiosk'),
             ),
           ],
@@ -192,7 +192,7 @@ class _PlacePicker extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final places = [
       for (final p in [...?ref.watch(tillBoardPlacesProvider).value])
-        if (!levelsOnly || p.kind == 'level') p,
+        if (!levelsOnly || p.isLevel) p,
     ];
     final field = levelsOnly ? _levelField : _placeField;
     return AppDropdownField<TillBoardPlace>(

@@ -10056,9 +10056,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'Elija el artículo que muestra la etiqueta';
 
   @override
-  String get devicePairingPurposeKiosk => 'Quiosco';
-
-  @override
   String get devicePairingPurposeLevel => 'Planta mostrada';
 
   @override

@@ -86,7 +86,7 @@ String _purpose(AppLocalizations l10n, TillBoard b) => switch (b.purpose) {
   TillBoardPurpose.till => l10n.devicePairingTillPick,
   TillBoardPurpose.priceTag => l10n.devicePairingPurposePriceTag,
   TillBoardPurpose.seatDisplay => l10n.devicePairingPurposeSeat,
-  TillBoardPurpose.kiosk => l10n.devicePairingPurposeKiosk,
+  TillBoardPurpose.kiosk => l10n.memberKioskLabel,
 };
 
 String _status(AppLocalizations l10n, TillBoard b) =>
