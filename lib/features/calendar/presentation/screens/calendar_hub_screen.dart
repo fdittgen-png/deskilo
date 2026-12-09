@@ -1,9 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/calendar/calendar_item.dart';
 import '../../../../core/help/help_hint.dart';
@@ -11,30 +8,19 @@ import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/i18n/week_start.dart';
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/navigation/routes.dart';
-import '../../../../core/text/collation.dart';
-import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/time/workspace_time.dart';
 import '../../../../core/ui/app_date_picker.dart';
 import '../../../../core/ui/app_frame.dart';
-import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/calendar/calendar_kind_chips.dart';
-import '../../../../core/ui/calendar/calendar_month_grid.dart';
+import '../../../../core/ui/calendar/calendar_month_grid.dart' show CalendarLegend;
 import '../../../../core/ui/calendar/calendar_view.dart';
 import '../../../../core/ui/calendar/calendar_view_bar.dart';
-import '../../../../core/ui/calendar/calendar_week_strip.dart';
 import '../../../../core/ui/controls_feed_body.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../events/presentation/widgets/calendar_decisions.dart';
-import '../../../money/domain/money_face.dart';
-import '../../../money/presentation/invoice_actions.dart' show workspaceIsEu;
-import '../../../money/presentation/widgets/invoice_detail_sheet.dart';
-import '../../../money/providers/money_face_controller.dart';
-import '../../../money/providers/money_focus_controller.dart';
-import '../../../money/providers/money_providers.dart';
 import '../../../task_recorder/application/booking_observation.dart'
     show dateRelation;
 import '../../../task_recorder/application/calendar_observation.dart';
@@ -43,13 +29,16 @@ import '../../../task_recorder/presentation/recorder_seam.dart';
 import '../../../workspace/domain/workspace_feature.dart';
 import '../../../workspace/domain/workspace_permission.dart';
 import '../../../workspace/presentation/screens/inbox_screen.dart' show InboxFace;
-import '../../../workspace/presentation/widgets/conversation_avatar.dart';
-import '../../../workspace/presentation/widgets/conversation_thread.dart';
-import '../../../workspace/presentation/widgets/note_record_open.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../providers/calendar_providers.dart';
 import '../../providers/calendar_view_request.dart';
 import '../widgets/calendar_feed.dart';
+import 'calendar_hub/calendar_day_picker.dart';
+import 'calendar_hub/calendar_hub_rules.dart';
+import 'calendar_hub/calendar_item_open.dart';
+import 'calendar_hub/calendar_member_picker.dart';
+import 'calendar_hub/calendar_plain_selector.dart';
+import 'calendar_hub/calendar_step_bar.dart';
 
 /// THE CALENDAR HUB (#718): the dated view of everything.
 ///
@@ -75,7 +64,7 @@ class CalendarHubScreen extends ConsumerStatefulWidget {
   ConsumerState<CalendarHubScreen> createState() => _CalendarHubScreenState();
 }
 
-class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> {
+class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> with CalendarItemOpening {
   // ── the plain selector (flag off) ─────────────────────────────────
   late DateTime _from;
   late DateTime _to;
@@ -124,11 +113,7 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> {
 
   /// The kinds to ask for: null means "everything the workspace offers",
   /// which is not the same as everything the server knows.
-  Set<CalendarKind>? get _askedKinds {
-    if (_kinds != null) return _kinds;
-    if (_validationsOn) return null;
-    return CalendarKind.values.toSet()..remove(CalendarKind.validation);
-  }
+  Set<CalendarKind>? get _askedKinds => askedCalendarKinds(_kinds, validations: _validationsOn);
 
   /// Half-open UTC bounds of the plain selection, anchored in the
   /// workspace clock like every booking window (#490).
@@ -185,9 +170,9 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> {
   }
 
   void _shift(int days) => _move(calendarDirection(days), () {
-        final span = _to.difference(_from).inDays + 1;
-        _from = _from.add(Duration(days: days * span));
-        _to = _to.add(Duration(days: days * span));
+        final next = shiftedCalendarRange(_from, _to, days);
+        _from = next.from;
+        _to = next.to;
       });
 
   Future<void> _jump() async {
@@ -245,47 +230,9 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> {
       recordTaskStep(ref, RecorderActions.calendarOpenItem,
           payload: {'item_kind': opened});
     }
-    switch (item.link) {
-      case ReservationLink(:final id):
-        unawaited(context.push('/res/$id'));
-      case ConversationLink(:final id):
-        await showConversationThread(context, ref, conversationId: id);
-      case EventLink(:final id):
-        // #843 — a validation row promised a decision, so it opens the trail, not the feed the
-        // alert lives in.
-        if (item.kind == CalendarKind.validation) {
-          await showValidationTrailSheet(context, eventId: id);
-          return;
-        }
-        // Alerts live in this calendar now: show them here.
-        setState(() => _alerts = true);
-      case SessionLink(:final staff): // #3636 the timetable for who runs the class, else the classes
-        unawaited(context.push(staff ? Routes.sessionTimetable : Routes.sessionBooking));
-      case LedgerLink(:final period):
-        // #720 — a payment lands on the Payments face of that month.
-        ref.read(moneyFaceControllerProvider.notifier).show(MoneyFace.payments);
-        ref.read(moneyFocusControllerProvider.notifier).setPeriod(period);
-        context.go('/money');
-      case InvoiceLink(:final id):
-        final invoices = await ref.read(invoicesProvider.future);
-        final invoice = invoices.where((i) => i.id == id).firstOrNull;
-        if (invoice == null || !mounted) return;
-        final matches = ref.read(invoiceMatchesProvider).value ?? const {};
-        final country =
-            ref.read(currentWorkspaceProvider).value?.countryCode ?? '';
-        await showInvoiceDetailSheet(
-          context,
-          ref: ref,
-          view: InvoiceDetailView(
-            invoice: invoice,
-            match: matches[invoice.id],
-            canIssue: mayIssueInvoices(ref),
-            isEu: workspaceIsEu(ref, country),
-          ),
-        );
-      case null:
-        break;
-    }
+    await openCalendarItem(item,
+        showAlerts: () => setState(() => _alerts = true),
+        country: () => ref.read(currentWorkspaceProvider).value?.countryCode ?? '');
   }
 
   @override
@@ -306,7 +253,7 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> {
         .contains(WorkspaceFeature.eventsTab);
     final page = ref.watch(calendarItemsProvider(viewsOn ? _viewQuery : _plainQuery));
 
-    final mine = _memberId == null && _kinds?.length == 1 && _kinds!.contains(CalendarKind.reservation);
+    final mine = onlyMyBookings(_memberId, _kinds);
     final chips = CalendarKindChips(
       kinds: _kinds,
       myBookings: mine,
@@ -353,7 +300,7 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> {
         body: ControlsFeedBody(feed: feed, controls: [
           const HelpHint(HelpHintId.calendar),
           _decisions(alertsOffered), // #1306, #4055
-          _plainSelector(l10n),
+          _plainSelector(),
           chips,
         ]),
       );
@@ -362,9 +309,9 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> {
     final alerts = widget.deskAlerts ?? _alerts;
     final selector = Column(mainAxisSize: MainAxisSize.min, children: [
       ?viewBar,
-      _stepBar(l10n),
+      CalendarStepBar(label: _stepLabel(l10n), onStep: _step, onJump: _jump),
       if (_selection.view != CalendarView.agenda) ...[
-        _picker(page.value),
+        CalendarDayPicker(selection: _selection, page: page.value, today: _today, isDayOpen: _isDayOpen, onSelect: _selectDay, dayOf: WorkspaceTime.dateOf),
         const CalendarLegend(),
       ],
     ]);
@@ -413,74 +360,26 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> {
   }
 
   // ── flag OFF: the plain selector ───────────────────────────────────
-  Widget _plainSelector(AppLocalizations l10n) {
-    final format = ref.watch(appFormatProvider);
-    return Padding(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.sm,
-        vertical: AppSpacing.xs,
-      ),
-      child: Row(children: [
-        IconButton(
-          key: const ValueKey('calendar-prev'),
-          tooltip: l10n.calendarPrevious,
-          icon: const Icon(Icons.chevron_left),
-          onPressed: () => _shift(-1),
-        ),
-        Expanded(
-          child: TextButton(
-            key: const ValueKey('calendar-date-button'),
-            onPressed: _range ? _pickRange : _pickDay,
-            child: Text(
-              _range && !_from.isAtSameMomentAs(_to)
-                  ? '${format.shortDate(_from)} – ${format.shortDate(_to)}'
-                  : format.date(_from),
-              overflow: TextOverflow.ellipsis,
-            ),
-          ),
-        ),
-        IconButton(
-          key: const ValueKey('calendar-next'),
-          tooltip: l10n.calendarNext,
-          icon: const Icon(Icons.chevron_right),
-          onPressed: () => _shift(1),
-        ),
-        SegmentedButton<bool>(
-          key: const ValueKey('calendar-range-toggle'),
-          showSelectedIcon: false,
-          segments: [
-            ButtonSegment(
-              value: false,
-              icon: const Icon(Icons.today_outlined),
-              tooltip: l10n.calendarDay,
-            ),
-            ButtonSegment(
-              value: true,
-              icon: const Icon(Icons.date_range_outlined),
-              tooltip: l10n.calendarRange,
-            ),
-          ],
-          selected: {_range},
-          onSelectionChanged: (s) {
-            recordTaskStep(ref, RecorderActions.calendarSwitchView,
-                payload: {'view_mode': s.first ? 'range' : 'day'});
-            setState(() {
-              _range = s.first;
-              if (!_range) _to = _from;
-            });
-          },
-        ),
-      ]),
-    );
-  }
+  Widget _plainSelector() => CalendarPlainSelector(
+        dates: (from: _from, to: _to),
+        range: _range,
+        onShift: _shift,
+        onPick: _range ? _pickRange : _pickDay,
+        onRange: (range) {
+          recordTaskStep(ref, RecorderActions.calendarSwitchView,
+              payload: {'view_mode': range ? 'range' : 'day'});
+          setState(() {
+            _range = range;
+            if (!_range) _to = _from;
+          });
+        },
+      );
 
-  /// The arrows and the label of what is on screen: "Next 30 days · from
-  /// 2 Sep", "1 – 7 Sep", "September 2026". The label opens a date
-  /// picker that jumps the anchor.
-  Widget _stepBar(AppLocalizations l10n) {
+  /// The step bar's label of what is on screen: "Next 30 days · 2 Sep", "1 – 7 Sep", "September 2026".
+  String _stepLabel(AppLocalizations l10n) {
     final format = ref.watch(appFormatProvider);
     final s = _selection;
-    final label = switch (s.view) {
+    return switch (s.view) {
       CalendarView.agenda =>
         '${l10n.calendarAgendaRange(calendarAgendaDays)}'
             ' · ${format.shortDate(WorkspaceTime.at(s.anchor.year, s.anchor.month, s.anchor.day, 12))}',
@@ -491,30 +390,10 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> {
         }(),
       CalendarView.month => format.dates(DateShape.monthYear).format(s.anchor),
     };
-    return Row(children: [
-      IconButton(
-        key: const ValueKey('calendar-prev'),
-        tooltip: l10n.calendarPrevious,
-        icon: const Icon(Icons.chevron_left),
-        onPressed: () =>
-            _move('previous', () => _selection = _selection.shifted(-1)),
-      ),
-      Expanded(
-        child: TextButton(
-          key: const ValueKey('calendar-date-button'),
-          onPressed: _jump,
-          child: Text(label, overflow: TextOverflow.ellipsis),
-        ),
-      ),
-      IconButton(
-        key: const ValueKey('calendar-next'),
-        tooltip: l10n.calendarNext,
-        icon: const Icon(Icons.chevron_right),
-        onPressed: () =>
-            _move('next', () => _selection = _selection.shifted(1)),
-      ),
-    ]);
   }
+
+  /// The step bar's arrows: one view back or forward.
+  void _step(int by) => _move(by < 0 ? 'previous' : 'next', () => _selection = _selection.shifted(by));
 
   bool Function(DateTime day)? get _isDayOpen {
     final weekdays = ref.watch(openWeekdaysProvider).value;
@@ -528,46 +407,10 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> {
             c.day.day == day.day);
   }
 
-  /// The month grid or the week strip, fed by the page's markers.
-  Widget _picker(CalendarPage? page) {
-    final groups = <DateTime, Set<CalendarGroup>>{};
-    final counts = <DateTime, int>{};
-    for (final item in page?.items ?? const <CalendarItem>[]) {
-      final d = WorkspaceTime.dateOf(item.at);
-      final day = DateTime(d.year, d.month, d.day);
-      groups.putIfAbsent(day, () => {}).add(item.kind.group);
-      counts[day] = (counts[day] ?? 0) + 1;
-    }
-    final format = ref.watch(appFormatProvider);
-    final s = _selection;
-    return switch (s.view) {
-      CalendarView.month => CalendarMonthGrid(
-          month: s.monthStart,
-          selectedDay: s.anchor,
-          today: _today,
-          groupsByDay: groups,
-          isDayOpen: _isDayOpen,
-          locale: format.locale,
-          onSelect: (day) {
-            setState(() => _selection = _selection.withAnchor(day));
-            _recordDay(day);
-          },
-        ),
-      CalendarView.week => CalendarWeekStrip(
-          weekStart: s.weekStart,
-          selectedDay: s.anchor,
-          today: _today,
-          groupsByDay: groups,
-          countsByDay: counts,
-          isDayOpen: _isDayOpen,
-          locale: format.locale,
-          onSelect: (day) {
-            setState(() => _selection = _selection.withAnchor(day));
-            _recordDay(day);
-          },
-        ),
-      CalendarView.agenda => const SizedBox.shrink(),
-    };
+  /// A day picked on the month grid or the week strip.
+  void _selectDay(DateTime day) {
+    setState(() => _selection = _selection.withAnchor(day));
+    _recordDay(day);
   }
 
   /// The feed the view serves: the whole agenda or week, or the one
@@ -579,47 +422,21 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> {
   ) {
     final l10n = context.l10n;
     final s = _selection;
-    final CalendarPage shown;
-    final List<DateTime> days;
-    final String empty;
-    switch (s.view) {
-      case CalendarView.agenda:
-        shown = page;
-        days = [
-          for (var i = 0; i < calendarAgendaDays; i++)
-            DateTime(s.anchor.year, s.anchor.month, s.anchor.day + i),
-        ];
-        empty = l10n.calendarAgendaEmpty(calendarAgendaDays);
-      case CalendarView.week:
-        shown = page;
-        days = [
-          for (var i = 0; i < 7; i++)
-            DateTime(s.weekStart.year, s.weekStart.month, s.weekStart.day + i),
-        ];
-        empty = l10n.calendarWeekEmpty;
-      case CalendarView.month:
-        shown = CalendarPage(
-          subjectMemberId: page.subjectMemberId,
-          locked: page.locked,
-          items: [
-            for (final item in page.items)
-              if (DateUtils.isSameDay(WorkspaceTime.dateOf(item.at), s.anchor))
-                item,
-          ],
-        );
-        days = [s.anchor];
-        empty = l10n.calendarDayEmpty;
-    }
+    final empty = switch (s.view) {
+      CalendarView.agenda => l10n.calendarAgendaEmpty(calendarAgendaDays),
+      CalendarView.week => l10n.calendarWeekEmpty,
+      CalendarView.month => l10n.calendarDayEmpty,
+    };
     // The agenda and the week list only the days that carry something (or are closed); the month's
     // single day always shows its header.
     return CalendarFeed(
-      page: shown,
+      page: calendarFeedPage(s, page, WorkspaceTime.dateOf),
       names: names,
       onOpen: _open,
       onRefresh: () async => ref.invalidate(calendarItemsProvider),
       view: s.view,
       today: _today,
-      days: days,
+      days: calendarFeedDays(s),
       closures: ref.watch(closureDaysProvider).value ?? const [],
       openWeekdays: ref.watch(openWeekdaysProvider).value,
       relative: true,
@@ -630,29 +447,7 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> {
 
   // ── the filters ────────────────────────────────────────────────────
   Future<void> _pickMember(Map<String, String> names, String? myId) async {
-    final l10n = context.l10n;
-    final entries = names.entries.toList()..sort((a, b) => compareNames(a.value, b.value));
-    final picked = await showAppSheet<String?>(
-      context: context,
-      builder: (_) => SafeArea(
-        child: ListView(children: [
-          ListTile(
-            key: const ValueKey('calendar-member-me'),
-            leading: const Icon(Icons.person_outline),
-            title: Text(l10n.calendarMemberMe),
-            onTap: () => Navigator.of(context).pop(myId),
-          ),
-          for (final e in entries)
-            if (e.key != myId)
-              ListTile(
-                key: ValueKey('calendar-member-${e.key}'),
-                leading: MemberAvatarByMember(memberId: e.key, name: e.value),
-                title: Text(e.value),
-                onTap: () => Navigator.of(context).pop(e.key),
-              ),
-        ]),
-      ),
-    );
+    final picked = await pickCalendarMember(context, names, myId);
     if (picked == null) return;
     recordTaskStep(ref, RecorderActions.calendarChooseWhose, payload: {
       'calendar_of': picked == myId ? 'mine' : 'someone_else',
