@@ -36907,6 +36907,13 @@ class AppLocalizationsDe extends AppLocalizations {
       'Noch keine Räume oder Fachkräfte zum Planen.';
 
   @override
+  String get sessionPlannerKeptBody =>
+      'Jemand hat diese Termine gebucht, daher behalten sie ihre alte Uhrzeit, ihren Raum und ihre Fachkraft. Ändern Sie sie einzeln, wenn sie sich auch ändern sollen.';
+
+  @override
+  String get sessionPlannerKeptTitle => 'Gebuchte Termine unverändert';
+
+  @override
   String get sessionPlannerNew => 'Neuer Kurs';
 
   @override

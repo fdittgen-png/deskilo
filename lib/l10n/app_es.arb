@@ -21730,6 +21730,8 @@
   "sessionPlannerDraftCount": "{count, plural, one{{count} cambio por publicar} other{{count} cambios por publicar}}",
   "sessionPlannerDraftEmpty": "Nada planificado todavía. Haga clic en un hueco libre, arrastre una clase o pulse N.",
   "sessionPlannerEmpty": "Aún no hay salas ni profesionales para planificar.",
+  "sessionPlannerKeptBody": "Alguien reservó estas fechas, así que conservan su hora, su sala y su profesional anteriores. Cámbielas una a una si también deben cambiar.",
+  "sessionPlannerKeptTitle": "Fechas reservadas sin cambios",
   "sessionPlannerNew": "Nueva clase",
   "sessionPlannerNothingToCopy": "La semana pasada no tiene ninguna clase que su horario no repita ya.",
   "sessionPlannerOnline": "En línea",

@@ -58082,6 +58082,18 @@ abstract class AppLocalizations {
   /// **'No rooms or practitioners to plan with yet.'**
   String get sessionPlannerEmpty;
 
+  /// #3636 the week planner after Publish: why the listed booked dates did not move
+  ///
+  /// In en, this message translates to:
+  /// **'Somebody booked these dates, so they keep their old time, room and practitioner. Change them one by one if they should move too.'**
+  String get sessionPlannerKeptBody;
+
+  /// #3636 the week planner after Publish: the booked sessions the publication left as they were (1131)
+  ///
+  /// In en, this message translates to:
+  /// **'Booked dates kept as they were'**
+  String get sessionPlannerKeptTitle;
+
   /// #3636 the week planner at the desk: its draft and its publication
   ///
   /// In en, this message translates to:

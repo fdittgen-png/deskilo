@@ -2,10 +2,12 @@
 //
 // #3636 (studio S7) -- editing the week in the Demo: a class dragged to Wednesday and the same class moved by its form make
 // the same change of the draft; Publish moves the class and closes the draft; N opens the form of a new class; a change
-// planned on an entry that changed since is refused with its position, nothing applied, and taken out from the dialog.
+// planned on an entry that changed since is refused with its position, nothing applied, and taken out from the dialog;
+// a publication that touches the Demo's booked Thursday names it after Publish, kept as it was (1131).
 import 'package:deskilo/app/desk_planner/desk_planner_draft.dart';
 import 'package:deskilo/app/desk_planner/desk_planner_page.dart';
 import 'package:deskilo/features/sessions/domain/session_change_set.dart';
+import 'package:deskilo/features/sessions/providers/session_plan_providers.dart';
 import 'package:deskilo/features/sessions/providers/session_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -16,6 +18,7 @@ import '../../helpers/screens/desk_calendar.dart';
 
 const _ws = 'ws-1';
 const _tuesday = 'demo-timetable-yoga-tuesday';
+const _thursday = 'demo-timetable-yoga-thursday';
 
 /// The Monday a week after the Demo's "now", and the Tuesday and Wednesday of that week.
 DateTime _monday() {
@@ -27,6 +30,8 @@ String _iso(DateTime d) => '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.
 
 DateTime _tue() => _monday().add(const Duration(days: 1));
 DateTime _wed() => _monday().add(const Duration(days: 2));
+DateTime _thu() => _monday().add(const Duration(days: 3));
+DateTime _fri() => _monday().add(const Duration(days: 4));
 
 Finder _block(String entry, DateTime on) => find.byKey(ValueKey('planner-session-$entry@${_iso(on)}'));
 Finder _dayHeader(DateTime d) => find.byKey(ValueKey('planner-day-${d.year}-${d.month}-${d.day}'));
@@ -118,5 +123,33 @@ void main() {
       lessThan(tester.getTopLeft(_dayHeader(_wed())).dx),
       reason: 'nothing was applied',
     );
+  });
+
+  testWidgets('a publication that touches a booked date names it after Publish, kept as it was', (tester) async {
+    await _open(tester);
+    expect(_block(_thursday, _thu()), findsOneWidget, reason: 'the Demo\'s booked Thursday');
+    // the booked Thursday moved to Friday, as its date form plans it
+    await _scope(tester).read(sessionPlanCommandsProvider).plan(
+      _ws,
+      DatePlanned(
+        entryId: _thursday,
+        expectedRevision: 1,
+        recurrenceDate: _thu(),
+        change: DateMoved(date: _fri(), startMinute: 18 * 60 + 30),
+      ),
+    );
+    _scope(tester).invalidate(sessionPlanDraftProvider(_ws));
+    await _settle(tester);
+    expect((await _draft(tester))!.changes.single, isA<DatePlanned>());
+
+    await tester.tap(find.byKey(deskPlannerPublishKey));
+    await _settle(tester);
+    expect(find.byKey(const ValueKey('planner-kept')), findsOneWidget);
+    expect(find.byKey(ValueKey('planner-kept-$_thursday@${_iso(_thu())}')), findsOneWidget);
+    expect(find.textContaining('18:30'), findsWidgets, reason: 'named at its old time');
+    await tester.tap(find.byKey(const ValueKey('planner-kept-close')));
+    await _settle(tester);
+    expect(find.byKey(const ValueKey('planner-kept')), findsNothing);
+    expect(tester.takeException(), isNull);
   });
 }

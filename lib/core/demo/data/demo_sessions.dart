@@ -60,6 +60,7 @@ List<Override> demoSessionOverrides(
       today: money(ref).clock,
       location: () => workspaceLocationOf(zone(ref) ?? 'UTC'),
       entries: demoSessionTimetable(money(ref).clock()),
+      booked: demoSessionBooked(money(ref).clock()),
     ),
   ),
   // #4690 1b -- no class room is placed on the Demo's plan yet (step 6): no room is booked

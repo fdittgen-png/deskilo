@@ -36843,6 +36843,13 @@ class AppLocalizationsIt extends AppLocalizations {
       'Non ci sono ancora sale o professionisti da pianificare.';
 
   @override
+  String get sessionPlannerKeptBody =>
+      'Qualcuno ha prenotato queste date, quindi mantengono l’orario, la sala e il professionista di prima. Modificale una alla volta se devono cambiare anche loro.';
+
+  @override
+  String get sessionPlannerKeptTitle => 'Date prenotate lasciate com’erano';
+
+  @override
   String get sessionPlannerNew => 'Nuovo corso';
 
   @override
