@@ -294,6 +294,7 @@ class _BookingSheetState extends State<BookingSheet> {
             if (refusal != null) BookingRefusalRow(text: _refusalText(refusal, l10n)),
             if (_showRepeat)
               BookingRepeatOptions(repeat: (pattern: _pattern, until: _until), first: widget.start,
+                  // recorder-key-exempt: a section, not a control; its dropdown and date tile carry their keys
                   maxSeriesDays: widget.maxSeriesDays, onChanged: _setRepeat),
             if (_liveWindow && !_offerModes) _checkInSwitch(l10n), // #3284 one "present"
             if (widget.seatId != null) BookingRateOption(seatId: widget.seatId!),
