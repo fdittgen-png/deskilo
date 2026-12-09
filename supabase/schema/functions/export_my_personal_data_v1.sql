@@ -82,6 +82,15 @@ begin
                         from public.personal_invoice_group_items i
                        where i.group_id = g.id and i.user_id = v_me))
          order by g.name), '[]'::jsonb)
-       from public.personal_invoice_groups g where g.user_id = v_me));
+       from public.personal_invoice_groups g where g.user_id = v_me))
+    -- #4735 M3: the meetings the person arranged, and the invitations they received with their answers
+    || jsonb_build_object('meetings', (select coalesce(jsonb_agg(to_jsonb(m) order by m.starts_at), '[]'::jsonb)
+                                         from public.me_meetings m where m.organiser = v_me),
+                          'meeting_invitations', (select coalesce(jsonb_agg(jsonb_build_object(
+                              'meeting_id', g.meeting_id, 'title', m.title, 'starts_at', m.starts_at,
+                              'ends_at', m.ends_at, 'answer', g.answer, 'answered_at', g.answered_at)
+                              order by m.starts_at), '[]'::jsonb)
+                            from public.me_meeting_guests g join public.me_meetings m on m.id = g.meeting_id
+                           where g.user_id = v_me));
 end;
 $function$

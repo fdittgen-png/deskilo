@@ -251,7 +251,7 @@ revoke execute on function public.me_meeting_v1(uuid) from public, anon;
 grant execute on function public.me_meeting_v1(uuid) to authenticated;
 
 -- ── the calendar reads the meetings too
--- restates 1132
+-- restates 1132: 15 of 100 lines change
 create or replace function public.me_calendar_page(p_me uuid, p_from timestamptz, p_to timestamptz,
                                                    p_after_at timestamptz default null, p_after_key text default null,
                                                    p_limit integer default 200)
@@ -412,7 +412,7 @@ revoke execute on function public.me_calendar_feed_read_v1(text) from public, an
 grant execute on function public.me_calendar_feed_read_v1(text) to service_role;
 
 -- ── the person's own export: their meetings
--- restates 0801
+-- restates 0566: 10 of 94 lines change
 CREATE OR REPLACE FUNCTION public.export_my_personal_data_v1()
  RETURNS jsonb
  LANGUAGE plpgsql

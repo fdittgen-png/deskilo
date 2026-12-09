@@ -35,6 +35,8 @@ begin
     v_after_key := v_page -> 'next' ->> 'key';
   end loop;
   for v_item in select value from jsonb_array_elements(v_items) loop
+    -- a meeting called off leaves the other calendar
+    continue when v_item ->> 'kind' = 'meeting' and v_item ->> 'state' = 'cancelled';
     if v_row.detail = 'busy' then
       -- busy: only what takes the person's time, with no word of what or where
       continue when v_item ->> 'until' is null;
