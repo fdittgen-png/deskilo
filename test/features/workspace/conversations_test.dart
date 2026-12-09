@@ -348,7 +348,7 @@ void main() {
       // An inbox reporting your own outbox. This was already right at
       // the note level and must stay that way.
       final providers = File('lib/features/workspace/providers/'
-              'workspace_providers.dart')
+              'member_notes_providers.dart')
           .readAsStringSync();
       expect(providers, contains('n.fromMemberId != me?.id'));
     });
