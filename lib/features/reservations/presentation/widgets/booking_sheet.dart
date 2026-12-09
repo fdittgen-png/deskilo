@@ -10,55 +10,21 @@ import '../../../../core/time/calendar_days.dart';
 import '../../../../core/time/workspace_time.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../plan/domain/half_day_windows.dart';
 import '../../../plan/presentation/widgets/seat_accessory_row.dart';
 import '../../../workspace/domain/booking_granularity.dart';
-import '../../domain/booking_gate.dart';
+import '../../domain/booking_gate.dart' show BookingRefusal;
 import '../../domain/picked_time.dart';
 import '../../domain/reservation_repository.dart';
-import 'booking_range_text.dart';
 import 'booking_review_summary.dart';
+import 'booking_sheet/booking_choice.dart';
+import 'booking_sheet/booking_duration_slider.dart';
+import 'booking_sheet/booking_period_chips.dart';
+import 'booking_sheet/booking_refusal_row.dart';
+import 'booking_sheet/booking_repeat_options.dart';
+import 'booking_sheet/booking_sheet_rules.dart';
 import 'booking_sheet_parts.dart';
 
-/// What the booking sheet returns: the chosen window (start + end), an optional recurrence and who the booking is for (null/self = caller).
-class BookingChoice {
-  const BookingChoice(
-    this.start,
-    this.end,
-    this.pattern,
-    this.until,
-    this.forMemberId, {
-    this.block = false,
-    this.checkInNow = false,
-    this.walkUp = false,
-  });
-
-  final DateTime start;
-  final DateTime end;
-  final SeriesPattern? pattern;
-  final DateTime? until;
-  final String? forMemberId;
-
-  /// True: block the seat for maintenance instead of booking it (#161). Every other field is ignored then.
-  final bool block;
-
-  /// #772 — reserve AND check in in one gesture (browsed window contains now); false for a plain reservation.
-  final bool checkInNow;
-
-  /// #2016 — the action CONFIRMED in the sheet was a walk-up check-in
-  /// ("I am sitting here now"). The caller writes what the member chose
-  /// here, never a flag it captured before the sheet opened.
-  final bool walkUp;
-}
-
-/// #2016 — the walk-up a reservation sheet may switch to: "check in now"
-/// as an explicit choice, with its own window and next-booking cap.
-typedef WalkUpOption = ({
-  DateTime start,
-  DateTime end,
-  DateTime? cap,
-  bool capped,
-});
+export 'booking_sheet/booking_choice.dart';
 
 /// Bottom-sheet body for booking a seat (#206): walk-up check-in or a
 /// punctual reservation. The **period is editable right here** — a
@@ -200,12 +166,8 @@ class _BookingSheetState extends State<BookingSheet> {
       : widget.capped;
 
   /// #772/#2016 — the edited window contains this very moment.
-  bool get _liveWindow {
-    if (_walkUp) return false;
-    final now = widget.now;
-    if (now == null) return widget.liveWindow;
-    return !_start.isAfter(now) && _end.isAfter(now);
-  }
+  bool get _liveWindow => bookingWindowIsLive((start: _start, end: _end),
+      walkUp: _walkUp, now: widget.now, opened: widget.liveWindow);
 
   void _setMode(bool walkUp) {
     final option = widget.walkUpOption;
@@ -226,14 +188,8 @@ class _BookingSheetState extends State<BookingSheet> {
   }
   SeriesPattern? _pattern;
   late DateTime _until = addCalendarDays(widget.start, 28);
-  // #638 — the subject defaults to me, EXCEPT when the caller offered a
-  // roster I am not part of (a delegated admin who may assign a whole
-  // level without holding the personal grant): the booking then lands on
-  // the first candidate, never silently on a subject the server refuses.
-  late String? _forMemberId = widget.members.isEmpty ||
-          widget.members.any((m) => m.id == widget.myMemberId)
-      ? widget.myMemberId
-      : widget.members.first.id;
+  // #638 — the subject defaults to me, unless the roster offered leaves me out.
+  late String? _forMemberId = initialBookingSubject(widget.members, widget.myMemberId);
 
   bool get _forOther =>
       _forMemberId != null && _forMemberId != widget.myMemberId;
@@ -241,19 +197,7 @@ class _BookingSheetState extends State<BookingSheet> {
   /// The workspace-local day the booking sits on (canonical windows).
   DateTime get _day => WorkspaceTime.dateOf(widget.start);
 
-  String _patternLabel(AppLocalizations l10n, SeriesPattern? pattern) {
-    return switch (pattern) {
-      null => l10n.repeatNone,
-      SeriesPattern.daily => l10n.repeatDaily,
-      SeriesPattern.weekdays => l10n.repeatWeekdays,
-      SeriesPattern.weekly => l10n.repeatWeekly,
-    };
-  }
-
-  bool _isWindow(HalfDayWindow w) =>
-      _start.isAtSameMomentAs(w.start) && _end.isAtSameMomentAs(w.end);
-
-  void _selectWindow(HalfDayWindow w) {
+  void _selectWindow(({DateTime start, DateTime end}) w) {
     setState(() {
       _start = w.start;
       _end = w.end;
@@ -273,13 +217,8 @@ class _BookingSheetState extends State<BookingSheet> {
         _ => null,
       };
 
-  /// Shown whenever there is a real choice OR the only subject is not
-  /// me — the actor must always SEE who it lands on (#638, the rule the
-  /// deleted level sheet enforced).
-  bool get _offersMemberChoice =>
-      widget.members.length > 1 ||
-      (widget.members.length == 1 &&
-          widget.members.first.id != widget.myMemberId);
+  /// #638 — the actor must always SEE who the booking lands on.
+  bool get _offersMemberChoice => offersBookingSubjectChoice(widget.members, widget.myMemberId);
 
   // Half-day granularity offers the three canonical windows (hours
   // offers them as shortcuts too, #446); full-day is a single locked
@@ -330,14 +269,14 @@ class _BookingSheetState extends State<BookingSheet> {
             // ── period (fits the workspace granularity) ──
             if (_showHalfDayPicker) ...[
               const SizedBox(height: AppSpacing.sm),
-              _periodChips(l10n),
+              BookingPeriodChips(day: _day, window: (start: _start, end: _end), onSelect: _selectWindow),
             ],
             if (_showTimePickers) ...[
               _fromTile(l10n),
               _untilTile(l10n),
             ],
             if (showDurationSlider)
-              ..._durationSlider(l10n, gridStep, maxDuration),
+              BookingDurationSlider(window: (start: _start, end: _end), step: gridStep, longest: maxDuration, onEnd: _slideEnd),
             // #446 hours walk-up: the check-in creates the reservation
             // implicitly — the start is "now", the end is the user's to
             // fill (prefilled with the end of the working day).
@@ -352,8 +291,10 @@ class _BookingSheetState extends State<BookingSheet> {
                 style: Theme.of(context).textTheme.bodySmall,
               ),
             if (overlap) const BookingOverlapNotice(),
-            if (refusal != null) _refusalRow(refusal, l10n),
-            if (_showRepeat) _moreOptions(l10n),
+            if (refusal != null) BookingRefusalRow(text: _refusalText(refusal, l10n)),
+            if (_showRepeat)
+              BookingRepeatOptions(repeat: (pattern: _pattern, until: _until), first: widget.start,
+                  maxSeriesDays: widget.maxSeriesDays, onChanged: _setRepeat),
             if (_liveWindow && !_offerModes) _checkInSwitch(l10n), // #3284 one "present"
             if (widget.seatId != null) BookingRateOption(seatId: widget.seatId!),
             if (widget.allowBlocking)
@@ -362,6 +303,22 @@ class _BookingSheetState extends State<BookingSheet> {
       ],
     );
   }
+
+  void _slideEnd(DateTime end) {
+    setState(() => _end = end);
+    widget.onFieldCommitted?.call('time');
+  }
+
+  void _setRepeat(({SeriesPattern? pattern, DateTime until}) repeat) {
+    setState(() {
+      _pattern = repeat.pattern;
+      _until = repeat.until;
+    });
+    widget.onFieldCommitted?.call('repeat');
+  }
+
+  String _refusalText(BookingRefusal refusal, AppLocalizations l10n) =>
+      widget.refusalTextOf?.call(refusal) ?? l10n.bookingGateBlocked;
 
   Widget _confirmButton(AppLocalizations l10n, {required bool blocked}) =>
       FilledButton(
@@ -414,41 +371,10 @@ class _BookingSheetState extends State<BookingSheet> {
               window: (start: _start, end: _end), timezone: widget.timezone, walkUp: _walkUp,
               today: WorkspaceTime.dateOf(widget.now ?? widget.start),
               recurrence: _pattern == null || _forOther
-                  ? _patternLabel(l10n, null)
-                  : '${_patternLabel(l10n, _pattern)} · '
+                  ? seriesPatternLabel(l10n, null)
+                  : '${seriesPatternLabel(l10n, _pattern)} · '
                       '${appFormatOf(context).date(_until)}',
             );
-
-  List<Widget> _durationSlider(AppLocalizations l10n, int gridStep, int maxDuration) => [
-              const SizedBox(height: AppSpacing.sm),
-              Text(
-                '${lexiconText(context, key: 'planDurationLabel', fallback: l10n.planDurationLabel)} · '
-                '${bookingRangeText(context, appFormatOf(context), l10n, _start, _end)}',
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color:
-                          Theme.of(context).colorScheme.onSurfaceVariant,
-                    ),
-              ),
-              Slider(
-                key: const ValueKey('booking-duration-slider'),
-                value: _end
-                    .difference(_start)
-                    .inMinutes
-                    .clamp(gridStep, maxDuration)
-                    .toDouble(),
-                min: gridStep.toDouble(),
-                max: maxDuration.toDouble(),
-                divisions:
-                    ((maxDuration - gridStep) ~/ gridStep).clamp(1, 288),
-                label: bookingRangeText(context, appFormatOf(context), l10n, _start, _end),
-                onChanged: (v) {
-                  final minutes = (v / gridStep).round() * gridStep;
-                  setState(() =>
-                      _end = _start.add(Duration(minutes: minutes)));
-                  widget.onFieldCommitted?.call('time');
-                },
-              ),
-            ];
 
   Widget _memberPicker(AppLocalizations l10n) => DropdownButtonFormField<String>(
                 key: const ValueKey('booking-for-member'),
@@ -487,12 +413,7 @@ class _BookingSheetState extends State<BookingSheet> {
                 label: l10n.planUntilLabel,
                 value: _end,
                 onPicked: (t) {
-                  var end = _snap(pickedInstantAt(_day, t.hour, t.minute));
-                  if (!end.isAfter(_start)) {
-                    end = addCalendarDays(end, 1);
-                  }
-                  final cap = _cap;
-                  if (cap != null && end.isAfter(cap)) end = cap;
+                  final end = endAfterUntilPick(_snap(pickedInstantAt(_day, t.hour, t.minute)), start: _start, cap: _cap);
                   setState(() => _end = end);
                   widget.onFieldCommitted?.call('time');
                 },
@@ -503,79 +424,13 @@ class _BookingSheetState extends State<BookingSheet> {
                 label: lexiconText(context, key: 'planFromLabel', fallback: l10n.planFromLabel),
                 value: _start,
                 onPicked: (t) {
-                  final start = _snap(pickedInstantAt(_day, t.hour, t.minute));
-                  var end = _end;
-                  if (!end.isAfter(start)) end = start.add(_slot);
+                  final next = windowAfterFromPick(_snap(pickedInstantAt(_day, t.hour, t.minute)), end: _end, slot: _slot);
                   setState(() {
-                    _start = start;
-                    _end = end;
+                    _start = next.start;
+                    _end = next.end;
                   });
                   widget.onFieldCommitted?.call('time');
                 },
-              );
-
-  Widget _refusalRow(BookingRefusal refusal, AppLocalizations l10n) => Padding(
-                padding: const EdgeInsets.only(top: AppSpacing.sm),
-                child: Row(
-                  key: const ValueKey('booking-gate-refusal'),
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Icon(Icons.info_outline,
-                        size: 18, color: Theme.of(context).colorScheme.error),
-                    const SizedBox(width: AppSpacing.sm),
-                    Expanded(
-                      child: Text(
-                        widget.refusalTextOf?.call(refusal) ??
-                            (l10n.bookingGateBlocked),
-                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                              color: Theme.of(context).colorScheme.error,
-                            ),
-                      ),
-                    ),
-                  ],
-                ),
-              );
-
-  Widget _moreOptions(AppLocalizations l10n) => ExpansionTile(
-                key: const ValueKey('booking-more-options'),
-                tilePadding: EdgeInsets.zero,
-                childrenPadding: EdgeInsets.zero,
-                initiallyExpanded: _pattern != null,
-                title: Text(l10n.bookingMoreOptions),
-                children: [
-                  // ── repeat (spec §5.2) — available whenever booking for self ──
-                  ...[
-                    DropdownButtonFormField<SeriesPattern?>(
-                      key: const ValueKey('booking-repeat'),
-                      initialValue: _pattern,
-                      decoration: InputDecoration(
-                        labelText: l10n.planRepeatLabel,
-                      ),
-                      items: [
-                        for (final p in [null, ...SeriesPattern.values])
-                          DropdownMenuItem(
-                            value: p,
-                            child: Text(_patternLabel(l10n, p)),
-                          ),
-                      ],
-                      onChanged: (p) {
-                        setState(() => _pattern = p);
-                        widget.onFieldCommitted?.call('repeat');
-                      },
-                    ),
-                    if (_pattern != null)
-                      BookingDateTile(
-                        label: l10n.planUntilDateLabel,
-                        value: _until,
-                        first: widget.start,
-                        lastDays: widget.maxSeriesDays ?? seriesDaysWhenUnread,
-                        onPicked: (d) {
-                          setState(() => _until = d);
-                          widget.onFieldCommitted?.call('repeat');
-                        },
-                      ),
-                  ],
-                ],
               );
 
   /// Whether a Riverpod scope is above this sheet (#763): the scope's
@@ -591,18 +446,9 @@ class _BookingSheetState extends State<BookingSheet> {
     }
   }
 
-  /// The longest grid-aligned duration from [_start] (#574): bounded by
-  /// the next reservation on the seat ([widget.cap]) or the day's last
-  /// slot, floored to the step.
-  int _maxDurationMinutes(int step) {
-    final lastSlot =
-        WorkspaceTime.at(_day.year, _day.month, _day.day, 23, 45);
-    final cap = _cap;
-    final limit =
-        cap != null && cap.isBefore(lastSlot) ? cap : lastSlot;
-    final minutes = limit.difference(_start).inMinutes;
-    return (minutes ~/ step) * step;
-  }
+  /// The longest grid-aligned duration from [_start] (#574), up to the day's last slot on the workspace clock.
+  int _maxDurationMinutes(int step) => longestGridMinutes(_start,
+      cap: _cap, lastSlot: WorkspaceTime.at(_day.year, _day.month, _day.day, 23, 45), step: step);
 
   Duration get _slot => Duration(
         minutes: widget.granularity.stepMinutes ?? 15,
@@ -615,30 +461,5 @@ class _BookingSheetState extends State<BookingSheet> {
     // snapped result must be rebuilt in that zone, not the device's.
     final m = widget.granularity.snapMinutesOfDay(t.hour * 60 + t.minute);
     return pickedInstantAt(t, m ~/ 60, m % 60);
-  }
-
-  /// Morning / Afternoon / Full day under half-day granularity — the same
-  /// language as the hub chips, but here it edits the booking's window.
-  Widget _periodChips(AppLocalizations l10n) {
-    Widget chip(String key, String label, HalfDayWindow w) => Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 2),
-          child: ChoiceChip(
-            key: ValueKey(key),
-            label: Text(label),
-            selected: _isWindow(w),
-            onSelected: (_) => _selectWindow(w),
-          ),
-        );
-    return Wrap(
-      spacing: AppSpacing.xs,
-      children: [
-        chip('booking-am', lexiconText(context, key: 'planMorningChip', fallback: l10n.planMorningChip),
-            HalfDayWindows.morning(_day)),
-        chip('booking-pm', lexiconText(context, key: 'planAfternoonChip', fallback: l10n.planAfternoonChip),
-            HalfDayWindows.afternoon(_day)),
-        chip('booking-day', lexiconText(context, key: 'reserveFullDayChip', fallback: l10n.reserveFullDayChip),
-            HalfDayWindows.fullDay(_day)),
-      ],
-    );
   }
 }
