@@ -15,8 +15,12 @@ import argparse, glob, csv, getpass, os, re, shutil, subprocess, sys, tempfile
 
 NVS_OFFSET, NVS_SIZE = 0x9000, 0x6000
 DEFAULT_URL = "https://zwzbynivewivvjmripeb.supabase.co"
-
-
+# what the board's flash holds for each key (cfg.h, less the end); #4466: up to three networks, tried in this order
+LIMITS = {"lang": 5, "role": 8, "url": 95, "anon": 199,
+          "ssid": 32, "wifi_pass": 64, "ssid2": 32, "wifi_pass2": 64, "ssid3": 32, "wifi_pass3": 64}
+NET_KEYS = [("ssid", "wifi_pass"), ("ssid2", "wifi_pass2"), ("ssid3", "wifi_pass3")]
+_LABEL = r"(?!-)[A-Za-z0-9-]{1,63}(?<!-)"
+SERVER = re.compile(rf"^https://(?=[^:/]{{1,253}}(?::|/|$)){_LABEL}(?:\.{_LABEL})*(?::(\d{{1,5}}))?(?:/[!-~]*)?$")
 
 
 def server_ok(url):
@@ -36,6 +40,19 @@ def check(rows):
             sys.exit("the server must be a plain https://host[:port] address, without a user, a query or a fragment")
 
 
+def network_rows(ask, ask_secret):
+    """#4466 -- up to three networks, in the order the board tries them: the first is required, an empty name ends the list."""
+    rows = []
+    for i, (k_ssid, k_pass) in enumerate(NET_KEYS):
+        ssid = ask("Wi-Fi name: " if i == 0 else "Another Wi-Fi the board may use (Enter for none): ").strip()
+        if not ssid:
+            if i == 0:
+                sys.exit("a Wi-Fi name is required")
+            break
+        rows += [(k_ssid, ssid), (k_pass, ask_secret(f"Password of {ssid}: "))]
+    return rows
+
+
 def esp_tools():
     """ESP-IDF and its Python (which has esptool), found without `export.sh`: $IDF_PATH, else ~/esp/esp-idf."""
     idf = os.environ.get("IDF_PATH") or os.path.expanduser("~/esp/esp-idf")
@@ -47,12 +64,6 @@ def esp_tools():
         envs = sorted(glob.glob(os.path.expanduser("~/.espressif/python_env/idf*_env/bin/python")))
         py = envs[-1] if envs else sys.executable
     return idf, py
-
-
-
-
-
-
 
 
 def main():
@@ -70,12 +81,12 @@ def main():
     if not a.anon:
         sys.exit("--anon (or SUPABASE_ANON_KEY) is required")
     esp_tools()   # before any question: a missing tool is said first, not after the sign-in
-    ssid = input("Wi-Fi name: ").strip()
-    wpass = getpass.getpass("Wi-Fi password: ")
-    print(f"\nAbout to write board {a.port}:\n  role     {a.role}\n  Wi-Fi    {ssid}\n  server   {a.url}")
+    nets = network_rows(input, getpass.getpass)
+    names = ", ".join(v for k, v in nets if k.startswith("ssid"))
+    print(f"\nAbout to write board {a.port}:\n  role     {a.role}\n  Wi-Fi    {names}\n  server   {a.url}")
     if input("Write it? (y/N): ").strip().lower() not in ("y", "yes"):
         sys.exit("nothing written")
-    rows = [("lang", a.lang), ("role", a.role), ("ssid", ssid), ("wifi_pass", wpass), ("url", a.url), ("anon", a.anon)]
+    rows = [("lang", a.lang), ("role", a.role), *nets, ("url", a.url), ("anon", a.anon)]
     check(rows)
     work = tempfile.mkdtemp(prefix="till-provision-")   # mode 0700: it holds the Wi-Fi key until it is flashed
     try:

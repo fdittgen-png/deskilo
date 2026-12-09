@@ -39,13 +39,33 @@ static bool s_up;
 static char s_receipt[40];
 static int s_revision;
 
-static void on_event(void *arg, esp_event_base_t base, int32_t id, void *data) {
-    if (base == WIFI_EVENT && id == WIFI_EVENT_STA_START) esp_wifi_connect();
-    else if (base == WIFI_EVENT && id == WIFI_EVENT_STA_DISCONNECTED) { s_up = false; xEventGroupClearBits(s_ev, BIT_UP); esp_wifi_connect(); }
-    else if (base == IP_EVENT && id == IP_EVENT_STA_GOT_IP) { s_up = true; xEventGroupSetBits(s_ev, BIT_UP); }
+// #4466 -- the networks the board knows and the one it tries (wifi_order.h): one that does not answer gives way to the next
+static wifi_net_t s_nets[WIFI_NETS];
+static wifi_order_t s_order;
+
+static void use_net(int i) {
+    wifi_config_t w = {0};
+    strncpy((char *)w.sta.ssid, s_nets[i].ssid, sizeof w.sta.ssid - 1);
+    strncpy((char *)w.sta.password, s_nets[i].pass, sizeof w.sta.password - 1);
+    esp_wifi_set_config(WIFI_IF_STA, &w);
+    memset(&w, 0, sizeof w);
 }
 
-esp_err_t net_connect(const char *ssid, const char *pass) {
+static void on_event(void *arg, esp_event_base_t base, int32_t id, void *data) {
+    if (base == WIFI_EVENT && id == WIFI_EVENT_STA_START) esp_wifi_connect();
+    else if (base == WIFI_EVENT && id == WIFI_EVENT_STA_DISCONNECTED) {
+        s_up = false;
+        xEventGroupClearBits(s_ev, BIT_UP);
+        int was = s_order.current, now = wifi_order_failed(&s_order);
+        if (now != was) { trace("Wi-Fi: %.32s does not answer, trying %.32s", s_nets[was].ssid, s_nets[now].ssid); use_net(now); }
+        esp_wifi_connect();
+    } else if (base == IP_EVENT && id == IP_EVENT_STA_GOT_IP) { wifi_order_up(&s_order); s_up = true; xEventGroupSetBits(s_ev, BIT_UP); }
+}
+
+esp_err_t net_connect(const wifi_net_t *nets, int n) {
+    if (n <= 0) return ESP_ERR_INVALID_ARG;
+    memcpy(s_nets, nets, sizeof s_nets[0] * (size_t)(n > WIFI_NETS ? WIFI_NETS : n));
+    wifi_order_init(&s_order, n);
     s_ev = xEventGroupCreate();
     ESP_ERROR_CHECK(esp_netif_init());
     ESP_ERROR_CHECK(esp_event_loop_create_default());
@@ -54,13 +74,11 @@ esp_err_t net_connect(const char *ssid, const char *pass) {
     ESP_ERROR_CHECK(esp_wifi_init(&init));
     ESP_ERROR_CHECK(esp_event_handler_register(WIFI_EVENT, ESP_EVENT_ANY_ID, on_event, NULL));
     ESP_ERROR_CHECK(esp_event_handler_register(IP_EVENT, IP_EVENT_STA_GOT_IP, on_event, NULL));
-    wifi_config_t w = {0};
-    strncpy((char *)w.sta.ssid, ssid, sizeof w.sta.ssid - 1);
-    strncpy((char *)w.sta.password, pass, sizeof w.sta.password - 1);
     ESP_ERROR_CHECK(esp_wifi_set_mode(WIFI_MODE_STA));
-    ESP_ERROR_CHECK(esp_wifi_set_config(WIFI_IF_STA, &w));
+    use_net(0);
     ESP_ERROR_CHECK(esp_wifi_start());
-    if (!(xEventGroupWaitBits(s_ev, BIT_UP, pdFALSE, pdTRUE, pdMS_TO_TICKS(30000)) & BIT_UP)) return ESP_ERR_TIMEOUT;
+    // 30 s for each network the board knows before it says none answered; it keeps trying them in the background
+    if (!(xEventGroupWaitBits(s_ev, BIT_UP, pdFALSE, pdTRUE, pdMS_TO_TICKS(30000 * s_order.n)) & BIT_UP)) return ESP_ERR_TIMEOUT;
     esp_sntp_setoperatingmode(SNTP_OPMODE_POLL);
     esp_sntp_setservername(0, "pool.ntp.org");
     esp_sntp_init();

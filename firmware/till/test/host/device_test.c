@@ -4,6 +4,7 @@
 //   kept           -- a restart reads the same id, secret and fingerprint and draws nothing new
 //   presented      -- the secret the board presents hashes to the hash its code is bound to, and is not that hash
 //   wiped          -- a wiped flash makes a new identity
+//   forgotten      -- #4466 the factory reset wipes the id and the secret, a payment kept beside them stays
 // Run: ./run.sh (exit 0 = all passed).
 #include <stdio.h>
 #include <string.h>
@@ -72,12 +73,28 @@ static void wiped(void) {
           "and makes a new identity");
 }
 
+static void forgotten(void) {
+    device_t before, after;
+    char secret[65];
+    nvs_handle_t h;
+    device_identity(&before);
+    nvs_open_from_partition("attempts", "pending", NVS_READWRITE, &h);
+    nvs_set_blob(h, "attempt", "kept", 4);
+    CHECK(device_forget() == ESP_OK, "the factory reset wipes the identity");
+    CHECK(device_secret_hex(secret) != ESP_OK, "no secret is presented after it");
+    CHECK(nvs_host_holds("kept"), "a payment kept beside it stays");
+    CHECK(device_identity(&after) == ESP_OK && strcmp(after.id, before.id) && strcmp(after.secret_hash, before.secret_hash),
+          "the next start makes a new identity: a new code");
+    CHECK(device_forget() == ESP_OK && device_forget() == ESP_OK, "a reset of a board with no identity is no error");
+}
+
 int main(void) {
     sha_is_sha();
     made_once();
     kept();
     presented();
     wiped();
+    forgotten();
     printf("device: %d passed, %d failed\n", passed, failed);
     return failed ? 1 : 0;
 }

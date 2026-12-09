@@ -313,7 +313,7 @@ static void open_settings_cb(lv_event_t *e) {
     lv_obj_center(s_settings);
     lv_obj_t *t = lv_label_create(s_settings);
     lv_label_set_text_fmt(t, T(S_SETTINGS),
-        or_unset(g_cfg.role), or_unset(g_cfg.ssid), or_unset(g_cfg.workspace_name), or_unset(g_cfg.till));
+        or_unset(g_cfg.role), or_unset(g_cfg.nets[0].ssid), or_unset(g_cfg.workspace_name), or_unset(g_cfg.till));
     lv_obj_set_style_text_font(t, &till_font_16, 0);
     lv_obj_align(t, LV_ALIGN_TOP_LEFT, 0, 0);
     lv_obj_t *b1 = lv_btn_create(s_settings);

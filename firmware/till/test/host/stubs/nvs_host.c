@@ -41,6 +41,19 @@ esp_err_t nvs_get_str(nvs_handle_t h, const char *key, char *out, size_t *len) {
     return ESP_OK;
 }
 esp_err_t nvs_set_str(nvs_handle_t h, const char *key, const char *value) { return put(key, value, strlen(value) + 1); }
+esp_err_t nvs_get_u8(nvs_handle_t h, const char *key, uint8_t *out) {
+    size_t n = 1;
+    return nvs_get_blob(h, key, out, &n);
+}
+esp_err_t nvs_set_u8(nvs_handle_t h, const char *key, uint8_t value) { return put(key, &value, 1); }
+esp_err_t nvs_erase_key(nvs_handle_t h, const char *key) {
+    int i = find(key);
+    if (i < 0) return ESP_ERR_NVS_NOT_FOUND;
+    memset(&s_kv[i], 0, sizeof s_kv[i]);
+    return ESP_OK;
+}
+esp_err_t nvs_erase_all(nvs_handle_t h) { nvs_host_erase(); return ESP_OK; }
+esp_err_t nvs_open(const char *ns, nvs_open_mode_t mode, nvs_handle_t *h) { *h = 1; return ESP_OK; }
 esp_err_t nvs_commit(nvs_handle_t h) { return ESP_OK; }
 void nvs_close(nvs_handle_t h) {}
 int nvs_host_writes(void) { return s_writes; }

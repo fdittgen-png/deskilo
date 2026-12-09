@@ -65,5 +65,11 @@ cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$here/../../main" -I"
 cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$here/../../main" \
   "$here/sale_send_test.c" "$here/../../main/sale_send.c" "$here/../../main/basket.c" -o "$out/sale_send_test"
 "$out/sale_send_test"
+# #4466 -- the networks a board tries in order and keeps, a board set up with one included
+cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$here/../../main" -I"$here/stubs" \
+  "$here/wifi_order_test.c" "$here/../../main/wifi_order.c" "$here/../../main/cfg.c" "$here/../../main/server_url.c" "$here/stubs/nvs_host.c" -o "$out/wifi_order_test"
+"$out/wifi_order_test"
 # #4474 -- the flash guard: an image of another board profile than the one a board is registered with is refused
 python3 "$here/../../../../tools/till_flash_test.py"
+# #4466 -- what the provisioning tool writes: up to three networks, each key within what the flash holds
+python3 "$here/../../../../tools/till_provision_test.py"

@@ -452,7 +452,7 @@ static void net_task(void *arg) {
     int seen_revision = -1;
     trace("start: role %s, firmware %s", g_cfg.role, esp_app_get_description()->version);
     set_status(T(S_ST_WIFI));
-    if (net_connect(g_cfg.ssid, g_cfg.wifi_pass) != ESP_OK) { trace("Wi-Fi or time failed"); set_status("Wi-Fi or time failed: check Settings"); vTaskDelete(NULL); }
+    if (net_connect(g_cfg.nets, g_cfg.n_nets) != ESP_OK) { trace("Wi-Fi or time failed"); set_status("Wi-Fi or time failed: check Settings"); vTaskDelete(NULL); }
     trace("Wi-Fi up");
     set_link(LINK_ENROLL);
     link_until_selling();
@@ -663,6 +663,8 @@ static bool ui_reset(char *why, int cap) {
         return false;
     }
     cfg_erase();
+    // #4466 -- a new identity at the next start: the board shows a new code, and its old enrollment is refused
+    if (device_forget() != ESP_OK) trace("factory reset: the board's identity was not wiped");
     esp_restart();
     return true;
 }
