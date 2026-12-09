@@ -11,7 +11,7 @@
 --     itself, so a file or a save cannot claim one.
 --   * level_sources: process -> owner | kind | recommendation | earlier, the same way.
 --   * undecided_answers: the questions answered "not sure yet"; their boolean, if any, is not an answer.
---   * catalogue_version: the questions-and-levels catalogue the journey was saved against (null: before 1135).
+--   * catalogue_version: the questions-and-levels catalogue the journey was saved against (null: before 1138).
 --   * workspaces.vat_regime_confirmed_at: when the VAT regime was last confirmed on its own editor. A save that sends
 --     a new stamp confirms the regime as it then stands (the server writes its own time); a change of the regime by
 --     any other write leaves it unconfirmed. A value equal to the default is confirmed like any other.
@@ -239,4 +239,4 @@ revoke execute on function public.save_setup_journey(uuid, jsonb, jsonb, int, uu
 grant execute on function public.save_setup_journey(uuid, jsonb, jsonb, int, uuid, jsonb, jsonb, text[], int)
   to authenticated;
 
-select public.set_deskilo_schema_version(1135);
+select public.set_deskilo_schema_version(1138);

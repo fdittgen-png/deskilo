@@ -48,7 +48,7 @@ List<RouteBase> meRoutes(RouteEnv env) => [
         _personalShell(env)
       else
         ..._legacyMe(),
-      // #4735 — the person's own calendar, under either shell; offered by the installation.
+      // #4735 — the person's own calendar, under either shell; #4758: always there unless the person hid it.
       GoRoute(
         path: MeCalendarEntry.path,
         redirect: (context, state) => env.ref.read(meCalendarEnabledProvider) ? null : '/me',

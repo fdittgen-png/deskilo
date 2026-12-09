@@ -1,7 +1,7 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- #3703 (configuration C2, 1135): every answer and level of the setup journey says where it came from, and "not sure
+-- #3703 (configuration C2, 1138): every answer and level of the setup journey says where it came from, and "not sure
 -- yet" is kept.
---   * A journey saved before 1135 reads with no sources: every answer and level is earlier.
+--   * A journey saved before 1138 reads with no sources: every answer and level is earlier.
 --   * The nine-argument save stores the sources, the undecided questions and the catalogue version.
 --   * The save of an app of the last release keeps the stored sources, except for a value it changes, and answers an
 --     undecided question.
@@ -34,7 +34,7 @@ create function pg_temp.err(p_sql text) returns text language plpgsql as $$
 begin execute p_sql; return null; exception when others then return sqlstate; end $$;
 grant execute on all functions in schema pg_temp to authenticated, anon;
 
--- A journey saved before 1135: answers and levels, no sources.
+-- A journey saved before 1138: answers and levels, no sources.
 insert into public.workspace_setup_journeys (workspace_id, answers, levels, version)
 values ('00000000-0000-4000-8000-0000003703b1', '{"vat_registered":true,"issue_invoices":true}', '{"tax":"vat"}', 4);
 

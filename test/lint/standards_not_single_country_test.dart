@@ -39,6 +39,10 @@ Set<String> _declared(String source) {
 }
 
 void main() {
+  test('every allowed file still exists (#4746)', () {
+    expect(staleEntries(_allowed.keys.map((n) => '$_standards/lib/src/$n')), isEmpty);
+  });
+
   test(
     'every standards file is used by at least two jurisdiction packages',
     () {

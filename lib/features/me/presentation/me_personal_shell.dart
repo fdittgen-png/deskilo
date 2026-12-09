@@ -28,6 +28,7 @@ import '../../directory/presentation/messenger/conversation_pane.dart';
 import '../../directory/providers/conversation_pane_providers.dart';
 import '../../directory/providers/messenger_providers.dart';
 import '../../profile/presentation/widgets/personal_avatar.dart';
+import '../providers/me_providers.dart' show meHiddenFunctionsProvider;
 import '../providers/personal_return_providers.dart';
 import 'me_account_tab.dart';
 import 'me_calendar_entry.dart';
@@ -109,6 +110,7 @@ class _MePersonalShellState extends ConsumerState<MePersonalShell>
     required bool permanent,
     required MeTab current,
     required int unread,
+    required List<MeTab> tabs,
   }) {
     final l10n = context.l10n;
     void go(VoidCallback action) {
@@ -126,7 +128,7 @@ class _MePersonalShellState extends ConsumerState<MePersonalShell>
                 children: [_MeScopeBadge()]),
           ),
           const Divider(),
-          for (final tab in MeTab.destinations)
+          for (final tab in tabs)
             ListTile(
               key: ValueKey(tab.destinationKey),
               leading: _icon(tab, tab.icon, unread),
@@ -164,6 +166,13 @@ class _MePersonalShellState extends ConsumerState<MePersonalShell>
     final l10n = context.l10n;
     final shell = widget.navigationShell;
     final current = MeTab.destinations[shell.currentIndex];
+    // #4758 -- the destinations the person did not hide; a hidden one left open goes back to Home
+    final tabs = visibleMeTabs(MeTab.destinations, ref.watch(meHiddenFunctionsProvider).value ?? const {}); // empty-ok: every tab shows until the person's own choice is read
+    if (!tabs.contains(current)) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _open(MeTab.home);
+      });
+    }
     _visited.add(shell.currentIndex);
     if (!_visited.contains(MeTab.destinations.indexOf(MeTab.messages))) {
       ref.watch(inboxBadgeRefreshProvider);
@@ -236,7 +245,7 @@ class _MePersonalShellState extends ConsumerState<MePersonalShell>
           ? Drawer(
               key: const ValueKey('me-drawer'),
               child: _navigation(
-                  permanent: false, current: current, unread: unread))
+                  permanent: false, current: current, unread: unread, tabs: tabs))
           : null,
       body: Row(children: [
         if (layout == PersonalLayout.sidebar) ...[
@@ -247,14 +256,14 @@ class _MePersonalShellState extends ConsumerState<MePersonalShell>
               color: tokens.subtle,
               child: FocusTraversalGroup(
                 child: _navigation(
-                    permanent: true, current: current, unread: unread),
+                    permanent: true, current: current, unread: unread, tabs: tabs),
               ),
             ),
           ),
           const VerticalDivider(width: 1),
         ],
         if (layout == PersonalLayout.rail) ...[
-          _PersonalRail(current: current, unread: unread, onOpen: _open),
+          _PersonalRail(current: current, unread: unread, onOpen: _open, tabs: tabs),
           const VerticalDivider(width: 1),
         ],
         // A branch's semantics must not hide the navigation beside it.
@@ -265,10 +274,10 @@ class _MePersonalShellState extends ConsumerState<MePersonalShell>
               key: const ValueKey('me-bar'),
               height: PersonalShellMetrics.barHeightFor(theme.platform,
                   web: ref.watch(platformIsWebProvider)),
-              selectedIndex: shell.currentIndex,
-              onDestinationSelected: (i) => _open(MeTab.destinations[i]),
+              selectedIndex: tabs.contains(current) ? tabs.indexOf(current) : 0,
+              onDestinationSelected: (i) => _open(tabs[i]),
               destinations: [
-                for (final tab in MeTab.destinations)
+                for (final tab in tabs)
                   NavigationDestination(
                     key: ValueKey(tab.destinationKey),
                     icon: _icon(tab, tab.icon, unread),
@@ -316,8 +325,11 @@ class _PersonalRail extends StatelessWidget {
     required this.current,
     required this.unread,
     required this.onOpen,
+    required this.tabs,
   });
 
+  /// The destinations the person did not hide (#4758).
+  final List<MeTab> tabs;
   final MeTab current;
   final int unread;
   final ValueChanged<MeTab> onOpen;
@@ -335,7 +347,7 @@ class _PersonalRail extends StatelessWidget {
           child: ListView(
             padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
             children: [
-              for (final tab in MeTab.destinations)
+              for (final tab in tabs)
                 _RailItem(
                   itemKey: tab.destinationKey,
                   tab: tab,

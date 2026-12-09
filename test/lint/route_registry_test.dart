@@ -62,6 +62,7 @@ const Set<String> _structuralRedirects = {'/plan', '/pending'};
 /// workspace flag can own them.
 const Map<String, String> _notWorkspace = {
   '/me': 'account',
+  '/me/calendar': 'account -- the person\'s own calendar, always there; the person hides it in their settings (#4758)',
   '/onboarding': 'account',
   '/settings':
       'account — sign-out and status; workspace sections gate inside (#2521)',

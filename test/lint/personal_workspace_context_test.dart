@@ -110,6 +110,7 @@ void main() {
   final files = handWrittenDartFiles('lib').toList();
 
   test('migrated consumers do not name the process-wide client', () {
+    expect(staleEntries(_clean), isEmpty, reason: 'a moved or deleted consumer leaves the list (#4746)');
     for (final path in _clean) {
       expect(
         scanLines([File(path)], _names),

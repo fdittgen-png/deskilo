@@ -4,8 +4,8 @@
 -- under the same request id answers the first save again without a second
 -- bump; a save against a version that moved raises 40001 ("setup journey
 -- changed: …") and leaves the other configurer's answers as they were;
--- answers that are not booleans and levels that are not names are DKN02 (22023 before 1135);
--- someone who does not configure the space is refused (DKN01; 42501 before 1135), and nobody
+-- answers that are not booleans and levels that are not names are DKN02 (22023 before 1138);
+-- someone who does not configure the space is refused (DKN01; 42501 before 1138), and nobody
 -- reads the table directly; and saving answers never changes the space's
 -- features or its setup status.
 begin;
