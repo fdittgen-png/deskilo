@@ -39240,6 +39240,22 @@ class AppLocalizationsFr extends AppLocalizations {
   String get setupAllStepsNote => 'Avec les étapes pour plus tard';
 
   @override
+  String get setupAnswerSourceEarlier =>
+      'Répondu avant que les réponses disent leur origine : confirmez ou modifiez.';
+
+  @override
+  String get setupAnswerSourceInferred =>
+      'Supposé d\'après ce que fait déjà votre entreprise : confirmez ou modifiez.';
+
+  @override
+  String get setupAnswerSourceKind =>
+      'Proposé par votre type d\'entreprise : confirmez ou modifiez.';
+
+  @override
+  String get setupAnswerSourceRecord =>
+      'D\'après la fiche de votre entreprise (son identité légale).';
+
+  @override
   String get setupAnswerUnknown => 'Je ne sais pas encore';
 
   @override

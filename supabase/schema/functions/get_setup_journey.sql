@@ -11,8 +11,7 @@ declare
 begin
   perform public.mcp_require_native();
   if not public.has_permission(p_workspace_id, 'manageConfiguration') then
-    raise exception 'only someone who configures this workspace reads its setup answers'
-      using errcode = '42501';
+    perform public.refuse('DKN01', null, 'only someone who configures this workspace reads its setup answers');
   end if;
   select * into v from public.workspace_setup_journeys where workspace_id = p_workspace_id;
   if not found then
@@ -21,6 +20,10 @@ begin
   return jsonb_build_object(
     'answers', v.answers,
     'levels', v.levels,
+    'answer_sources', v.answer_sources,
+    'level_sources', v.level_sources,
+    'undecided_answers', to_jsonb(v.undecided_answers),
+    'catalogue_version', v.catalogue_version,
     'version', v.version,
     'updated_at', v.updated_at,
     'updated_by_name', (select public.profile_full_name(p) from public.profiles p where p.id = v.updated_by));

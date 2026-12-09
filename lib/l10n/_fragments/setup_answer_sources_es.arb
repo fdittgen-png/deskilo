@@ -1,0 +1,6 @@
+{
+  "setupAnswerSourceInferred": "Supuesto por lo que su negocio ya hace: confírmelo o cámbielo.",
+  "setupAnswerSourceEarlier": "Respondido antes de que las respuestas dijeran su origen: confírmelo o cámbielo.",
+  "setupAnswerSourceKind": "Propuesto por su tipo de negocio: confírmelo o cámbielo.",
+  "setupAnswerSourceRecord": "De la ficha de su negocio (su identidad legal)."
+}

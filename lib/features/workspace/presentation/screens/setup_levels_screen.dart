@@ -87,6 +87,7 @@ class _SetupLevelsScreenState extends ConsumerState<SetupLevelsScreen> {
 
   /// Unresolved answers keep their previous value and cannot be applied.
   final _unknown = <String>{};
+  var _sources = <String, SetupAnswerSource>{}; // #3703 where each answer came from
   var _busy = false;
   final _reviewKey = GlobalKey();
 
@@ -213,6 +214,7 @@ class _SetupLevelsScreenState extends ConsumerState<SetupLevelsScreen> {
                     questions: questions,
                     answers: _answers,
                     unknown: _unknown,
+                    sources: _sources,
                     busy: _busy,
                     open: id == SetupQuestionArea.bookings,
                     controller: _groups[id]!,
@@ -321,6 +323,8 @@ class _SetupLevelsScreenState extends ConsumerState<SetupLevelsScreen> {
       _restored = true;
       _unknown.clear();
       _answers = saved?.answers ?? setupAnswersFromLevels(current);
+      _sources = setupAnswerSourcesOf(saved, _answers);
+      _unknown.addAll(saved?.provenance.undecided ?? const {});
       if (saved != null) {
         final suggested =
             recommendSetupLevels(saved.answers, booksPlaces: booksPlaces);
@@ -402,6 +406,7 @@ class _SetupLevelsScreenState extends ConsumerState<SetupLevelsScreen> {
   void _answer(String key, {required bool yes, bool unknown = false}) =>
       setState(() {
         if (!unknown) _answers = _answers.withAnswer(key, yes: yes);
+        _sources[key] = unknown ? SetupAnswerSource.undecided : SetupAnswerSource.owner;
         _answered = true;
         _touched.add(key);
         unknown ? _unknown.add(key) : _unknown.remove(key);
@@ -437,6 +442,7 @@ class _SetupLevelsScreenState extends ConsumerState<SetupLevelsScreen> {
             answers: _answers,
             levels: vector,
             expectedVersion: journeyVersion,
+            provenance: setupProvenanceToSave(_sources, _unknown, _chosen.keys),
           );
           messenger.showSnackBar(
             SnackBar(content: Text(l10n.setupLevelsApplied)),

@@ -41,8 +41,6 @@ language sql immutable as $q$
   values
     ('posting_parties',
      'returns the payer''s display_name as a label on booked documents; access is decided before, by has_permission(viewFinances)'),
-    ('get_setup_journey',
-     'renders updated_by_name through profile_full_name; the match is the journey row''s own v.updated_at, not the profile''s'),
     ('get_setup_step_draft',
      'renders updated_by_name through profile_full_name; the match is the draft row''s own v.updated_at, not the profile''s'),
     ('move_payment_credit_v1',
