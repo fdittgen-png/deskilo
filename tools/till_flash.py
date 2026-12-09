@@ -71,7 +71,10 @@ def register_path():
 
 
 def read_mac(port, chip):
-    out = subprocess.run(["esptool.py", "--port", port, "--chip", chip, "read_mac"], capture_output=True, text=True)
+    # #4761 -- the board stays in its download mode after the check: a reset here drops an ESP32-P4's own USB port (it
+    # is the chip's, not a separate USB-serial chip's) before the write that follows can open it
+    out = subprocess.run(["esptool.py", "--port", port, "--chip", chip, "--after", "no_reset", "read_mac"],
+                         capture_output=True, text=True)
     m = re.search(r"MAC: ((?:[0-9a-f]{2}:){5}[0-9a-f]{2})", out.stdout + out.stderr)
     return m.group(1) if m else None
 
