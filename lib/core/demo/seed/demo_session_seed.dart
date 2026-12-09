@@ -71,6 +71,14 @@ Map<String, List<TimetableEntry>> demoSessionTimetable(DateTime today) {
     ],
   };
 }
+/// #3636 -- the dates of the Demo's timetable somebody booked: next week's Thursday class. A published change to that
+/// class keeps that date as it was, and the planner names it after Publish (1131).
+Map<String, Set<DateTime>> demoSessionBooked(DateTime today) => {
+  'demo-timetable-yoga-thursday': {
+    DateTime(today.year, today.month, today.day - today.weekday + DateTime.thursday + DateTime.daysPerWeek),
+  },
+};
+
 /// #3633 -- the passes and memberships the reference business sells: a pass of ten classes, a trial class, and a membership
 /// of two classes a week (billed monthly), with an archived pass that is no longer sold. #4578: the pass and the trial are
 /// sold at the till as their catalogue items.

@@ -21712,6 +21712,8 @@
   "sessionPlannerDraftCount": "{count, plural, one{{count} modification à publier} other{{count} modifications à publier}}",
   "sessionPlannerDraftEmpty": "Rien de prévu pour l’instant. Cliquez sur un créneau libre, déplacez un cours ou appuyez sur N.",
   "sessionPlannerEmpty": "Aucune salle ni aucun intervenant pour planifier pour l'instant.",
+  "sessionPlannerKeptBody": "Quelqu'un a réservé ces dates : elles gardent leur ancienne heure, leur salle et leur intervenant. Modifiez-les une à une si elles doivent changer aussi.",
+  "sessionPlannerKeptTitle": "Dates réservées gardées telles quelles",
   "sessionPlannerNew": "Nouveau cours",
   "sessionPlannerNothingToCopy": "La semaine dernière n'a aucun cours que son planning ne ramène déjà.",
   "sessionPlannerOnline": "En ligne",

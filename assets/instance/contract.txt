@@ -4830,7 +4830,7 @@ routine public.mcp_usage_summary_mine(p_installation_id uuid) -> jsonb | functio
 routine public.mcp_usage_summary_workspace(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:333612b2f6ec
 routine public.mcp_uuid_arg(p_args jsonb, p_key text, p_required boolean) -> uuid | function | invoker | immutable | exec:service_role | body:8e8deb6fc5c3
 routine public.mcp_workspace_context(p_workspace_id uuid) -> jsonb | function | invoker | stable | exec:service_role | body:de063ca7a958
-routine public.me_calendar_v1(p_from timestamp with time zone, p_to timestamp with time zone, p_after_at timestamp with time zone, p_after_key text, p_limit integer) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:b18e074aecdf
+routine public.me_calendar_v1(p_from timestamp with time zone, p_to timestamp with time zone, p_after_at timestamp with time zone, p_after_key text, p_limit integer) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:a5e97b509d50
 routine public.member_account(p_member_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:8608debffbd0
 routine public.member_base_role(p_member uuid) -> text | function | definer | stable | exec:authenticated,service_role | body:948be5c9a18d
 routine public.member_billable_in(p_member_id uuid, p_period text, p_kind text) -> boolean | function | definer | stable | exec:service_role | body:091942ecd1a7
@@ -5479,7 +5479,7 @@ routine public.session_book_once_core(p_workspace_id uuid, p_request_id uuid, p_
 routine public.session_booking_rules(p_workspace_id uuid, p_service_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:8a2f5d95bb7c
 routine public.session_cancel_core(p_workspace_id uuid, p_request_id uuid, p_booking_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:31fc6c9ecfb6
 routine public.session_change_item_check(p_item jsonb, p_position integer) -> void | function | invoker | immutable | exec:service_role | body:b7e7496ffc5f
-routine public.session_change_set_publish(p_workspace_id uuid, p_set_id uuid, p_expected_revision integer, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:a0004fe932c9
+routine public.session_change_set_publish(p_workspace_id uuid, p_set_id uuid, p_expected_revision integer, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:add112a27a9b
 routine public.session_change_set_save(p_workspace_id uuid, p_set_id uuid, p_expected_revision integer, p_title text, p_items jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:4df34c769f36
 routine public.session_check_in_core(p_workspace_id uuid, p_request_id uuid, p_booking_id uuid, p_via text) -> jsonb | function | definer | volatile | exec:service_role | body:d6236dc409a8
 routine public.session_check_in_door_v1(p_workspace_id uuid, p_request_id uuid, p_badge_token text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:07449176bf1f

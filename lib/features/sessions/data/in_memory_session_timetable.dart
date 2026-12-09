@@ -3,7 +3,8 @@
 // #3631 (studio S2) -- the timetable kept in memory (the Demo's, and the tests'): entries and their revision, under the
 // rules the server applies (1074) that a fake can hold -- a change from an old revision is refused (DKO05), the bounds of
 // the table are checked; the sessions it would make are counted with the same walk the form previews. #3636 -- and the
-// dates of an entry moved, restaffed or cancelled (session_exception_save), each raising the entry's revision.
+// dates of an entry moved, restaffed or cancelled (session_exception_save), each raising the entry's revision; a date
+// somebody booked is kept as it was by a change (1074's affected), and named (1131).
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 import 'package:timezone/timezone.dart' as tz;
@@ -21,6 +22,7 @@ class InMemorySessionTimetable implements SessionTimetableRepository {
     required this.location,
     Map<String, List<TimetableEntry>> entries = const {},
     this.productWeeksAhead = 8,
+    this.booked = const {},
   }) : _entries = {
          for (final e in entries.entries) e.key: [...e.value],
        };
@@ -32,6 +34,9 @@ class InMemorySessionTimetable implements SessionTimetableRepository {
   final int productWeeksAhead;
   final Map<String, List<TimetableEntry>> _entries;
   final Map<String, int> _weeks = {};
+
+  /// The dates somebody booked, by entry id.
+  final Map<String, Set<DateTime>> booked;
 
   /// What becomes of a date of an entry, by entry id and recurrence date.
   final Map<String, Map<DateTime, DateChange>> _dates = {};
@@ -130,6 +135,30 @@ class InMemorySessionTimetable implements SessionTimetableRepository {
   Future<void> setWeeksAhead(String workspaceId, int weeks) async {
     if (weeks < 1 || weeks > 52) throw _check('generate_weeks_ahead');
     _weeks[workspaceId] = weeks;
+  }
+
+  /// The booked sessions of [entryId] a change would keep as they are, as the entry stands now, in the order they start:
+  /// its booked dates from today, or only [on].
+  Future<List<KeptSession>> bookedOf(String workspaceId, String entryId, {DateTime? on}) async {
+    final entry = (_entries[workspaceId] ?? const <TimetableEntry>[]).where((e) => e.id == entryId).firstOrNull;
+    if (entry == null) return const [];
+    final from = today();
+    final dates = [
+      for (final d in booked[entryId] ?? const <DateTime>{})
+        if (on == null ? !d.isBefore(DateTime(from.year, from.month, from.day)) : d == on) d,
+    ]..sort();
+    return [
+      for (final d in dates)
+        (
+          sessionId: '$entryId@${isoDay(d)}',
+          // an instant, as the server answers it
+          startsAt: DateTime.fromMillisecondsSinceEpoch(
+            tz.TZDateTime(location(), d.year, d.month, d.day, 0, entry.startMinute).millisecondsSinceEpoch,
+            isUtc: true,
+          ),
+          serviceId: entry.serviceId,
+        ),
+    ];
   }
 
   /// The dates of [entryId] that changed, by recurrence date.

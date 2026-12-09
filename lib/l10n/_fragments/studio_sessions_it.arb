@@ -439,5 +439,7 @@
   },
   "sessionTimetableDayCount": "{count, plural, =0{Nessuna lezione} one{{count} lezione} other{{count} lezioni}}",
   "sessionTimetableAddShort": "Aggiungi",
-  "sessionTimetableAddOn": "Aggiungi una lezione il {day}"
+  "sessionTimetableAddOn": "Aggiungi una lezione il {day}",
+  "sessionPlannerKeptTitle": "Date prenotate lasciate com’erano",
+  "sessionPlannerKeptBody": "Qualcuno ha prenotato queste date, quindi mantengono l’orario, la sala e il professionista di prima. Modificale una alla volta se devono cambiare anche loro."
 }

@@ -15,6 +15,7 @@ declare
   v_revisions jsonb := '{}'::jsonb;
   v_result jsonb;
   v_applied jsonb := '[]'::jsonb;
+  v_kept uuid[] := array[]::uuid[];
   v_outcome jsonb;
   v_state text;
   v_message text;
@@ -63,11 +64,16 @@ begin
             hint = 'item:' || v_position || coalesce(' ' || nullif(v_hint, ''), '');
     end;
     v_revisions := v_revisions || jsonb_build_object(v_result ->> 'entry_id', (v_result ->> 'revision')::int);
+    -- the booked sessions the change left as they were (session_generate's affected)
+    v_kept := v_kept || array(select jsonb_array_elements_text(coalesce(v_result -> 'sessions' -> 'affected', '[]'))::uuid);
     v_applied := v_applied || jsonb_build_array(jsonb_build_object(
       'position', v_position, 'entry_id', v_result ->> 'entry_id', 'revision', (v_result ->> 'revision')::int));
   end loop;
 
-  v_outcome := jsonb_build_object('set_id', s.id, 'revision', s.revision + 1, 'applied', v_applied);
+  v_outcome := jsonb_build_object('set_id', s.id, 'revision', s.revision + 1, 'applied', v_applied,
+    'kept', (select coalesce(jsonb_agg(jsonb_build_object('session_id', k.id, 'starts_at', k.starts_at,
+                                                         'service_id', k.service_id) order by k.starts_at, k.id), '[]')
+               from public.sessions k where k.id = any(v_kept)));
   update public.session_change_sets
      set state = 'published', published_at = now(), published_request_id = p_request_id, publish_outcome = v_outcome,
          revision = revision + 1

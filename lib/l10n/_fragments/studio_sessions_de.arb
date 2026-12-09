@@ -439,5 +439,7 @@
   },
   "sessionTimetableDayCount": "{count, plural, =0{Kein Kurs} one{{count} Kurs} other{{count} Kurse}}",
   "sessionTimetableAddShort": "Hinzufügen",
-  "sessionTimetableAddOn": "Einen Kurs am {day} hinzufügen"
+  "sessionTimetableAddOn": "Einen Kurs am {day} hinzufügen",
+  "sessionPlannerKeptTitle": "Gebuchte Termine unverändert",
+  "sessionPlannerKeptBody": "Jemand hat diese Termine gebucht, daher behalten sie ihre alte Uhrzeit, ihren Raum und ihre Fachkraft. Ändern Sie sie einzeln, wenn sie sich auch ändern sollen."
 }

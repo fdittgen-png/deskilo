@@ -36894,6 +36894,14 @@ class AppLocalizationsFr extends AppLocalizations {
       'Aucune salle ni aucun intervenant pour planifier pour l\'instant.';
 
   @override
+  String get sessionPlannerKeptBody =>
+      'Quelqu\'un a réservé ces dates : elles gardent leur ancienne heure, leur salle et leur intervenant. Modifiez-les une à une si elles doivent changer aussi.';
+
+  @override
+  String get sessionPlannerKeptTitle =>
+      'Dates réservées gardées telles quelles';
+
+  @override
   String get sessionPlannerNew => 'Nouveau cours';
 
   @override

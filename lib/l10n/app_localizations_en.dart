@@ -36467,6 +36467,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'No rooms or practitioners to plan with yet.';
 
   @override
+  String get sessionPlannerKeptBody =>
+      'Somebody booked these dates, so they keep their old time, room and practitioner. Change them one by one if they should move too.';
+
+  @override
+  String get sessionPlannerKeptTitle => 'Booked dates kept as they were';
+
+  @override
   String get sessionPlannerNew => 'New class';
 
   @override

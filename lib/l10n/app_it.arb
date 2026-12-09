@@ -21712,6 +21712,8 @@
   "sessionPlannerDraftCount": "{count, plural, one{{count} modifica da pubblicare} other{{count} modifiche da pubblicare}}",
   "sessionPlannerDraftEmpty": "Ancora nulla di pianificato. Clicchi su un orario libero, trascini un corso o prema N.",
   "sessionPlannerEmpty": "Non ci sono ancora sale o professionisti da pianificare.",
+  "sessionPlannerKeptBody": "Qualcuno ha prenotato queste date, quindi mantengono l’orario, la sala e il professionista di prima. Modificale una alla volta se devono cambiare anche loro.",
+  "sessionPlannerKeptTitle": "Date prenotate lasciate com’erano",
   "sessionPlannerNew": "Nuovo corso",
   "sessionPlannerNothingToCopy": "La settimana scorsa non ha lezioni che il suo orario non riporti già.",
   "sessionPlannerOnline": "A distanza",
