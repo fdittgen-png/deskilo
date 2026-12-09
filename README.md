@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/readme/hero-dark.svg">
-  <img src="docs/readme/hero-light.svg" alt="DesKilo — your space, working together. Bookings, memberships and shared finances for community-run coworking spaces." width="100%">
+  <img src="docs/readme/hero-light.svg" alt="DesKilo — your space, working together. Configurable business management, commerce, bookings and shared finances." width="100%">
 </picture>
 
 <br>
@@ -17,7 +17,7 @@
 
 <br>
 
-> **A coworking space belongs to the people who use it.** DesKilo gives a community a floor plan to book, a fair account for every member and the rules it chooses for itself — free software, on your phone or in a browser, on a server you can run yourself.
+> **Run your business, your way.** DesKilo is a configurable open-source business management and ERP platform for small businesses and self-organized communities, combining commerce, stock, bookings, finances and personal workspace access. Coworking remains a first-class use case.
 
 <br>
 
@@ -49,7 +49,7 @@ Roles, invitations and confirmations by the people the community named, with a h
   <sub>The demo workspace <em>Atelier du Marché</em> — every person and every figure is invented.</sub>
 </p>
 
-## Everything a community needs
+## Business and community capabilities
 
 <table>
 <tr>
@@ -89,6 +89,18 @@ A messenger in <em>Me</em>: conversations, groups, references to bookings and in
 </table>
 
 Also: a members directory, QR/NFC check-in and kiosk mode for a wall tablet, business analytics, reminders and push notifications. Availability depends on the workspace's configuration, device capabilities and connected services.
+
+## Business workflows beyond coworking
+
+| Workflow | Implemented scope (configuration and permissions apply) |
+|---|---|
+| Retail and counter sales | Till sessions, cash counts, receipts, configurable till layouts, cash-only offline sales and supported network receipt printers. |
+| Goods and inventory | Items and groups, units and conversions, receiving, transfers, returns, counts, reorder points, lots, expiry and barcode/tag tracking. |
+| Purchasing | Suppliers, purchase orders, deliveries, supplier bills, foreign-currency purchases and payables. |
+| Sales and services | Catalogue, promotions, sales orders, invoices, credit notes, deliveries and service sessions (classes, appointments and courses). |
+| Organizations | A head business and houses with their own country and currency rules; personal access remains distinct from business permissions. |
+
+These are beta capabilities described in the [generated process catalogue](docs/design/process-catalogue.md), not a claim of production readiness or fiscal certification. Device pairing does not establish that a particular embedded terminal is ready for production. Validate hardware, payment providers and statutory workflows independently.
 
 ## From idea to first booking
 
