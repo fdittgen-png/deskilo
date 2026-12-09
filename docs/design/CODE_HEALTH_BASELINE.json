@@ -40,7 +40,6 @@
 
       "lib/features/money/presentation/till_session.dart": 546,
 
-      "lib/features/reservations/presentation/widgets/booking_sheet.dart": 644,
 
       "lib/features/stock/presentation/item_group_sheet.dart": 539,
 
@@ -142,7 +141,7 @@
 
       "lib/features/reservations/presentation/screens/reserve_screen.dart": 10,
 
-      "lib/features/reservations/presentation/widgets/booking_sheet.dart": 9,
+      "lib/features/reservations/presentation/widgets/booking_sheet.dart": 8,
 
       "lib/features/reservations/presentation/widgets/space_act_form.dart": 6,
 
@@ -711,7 +710,6 @@
 
       "lib/features/reservations/presentation/widgets/booking_controls.dart": 1,
 
-      "lib/features/reservations/presentation/widgets/booking_sheet.dart": 1,
 
       "lib/features/reservations/presentation/widgets/month_grid.dart": 1,
 
