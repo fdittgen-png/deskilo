@@ -4,20 +4,24 @@
 // house where the persona is an active member, their bookings (not a cancelled one); from a business that bills them
 // through a grant they accepted and that stands (Kessler Conseil, for Lindner Beratung), the invoices they received on
 // their issue and due days, with their amounts, and the reminders sent for them. Ordered by when, then kind, then id,
-// one page at a time.
+// one page at a time. And the persona's meetings (#4735 M3).
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show Invoice;
 
 import '../../../features/me/domain/me_calendar.dart';
 import '../demo_fixture.dart';
 import '../demo_spaces.dart';
+import 'demo_me_meetings.dart';
 import 'demo_money.dart';
 import 'fake_billing_access.dart';
 
 class DemoMeCalendarRepository implements MeCalendarRepository {
-  DemoMeCalendarRepository(this.fixture, this.grants);
+  DemoMeCalendarRepository(this.fixture, this.grants, {this.meetings});
 
   final DemoFixture fixture;
   final FakeBillingAccessRepository grants;
+
+  /// #4735 M3 -- the persona's meetings, of no business.
+  final DemoMeMeetings? meetings;
 
   String _name(String workspaceId) =>
       [
@@ -104,7 +108,7 @@ class DemoMeCalendarRepository implements MeCalendarRepository {
 
   @override
   Future<MeCalendarPage> page(DateTime from, DateTime to, {MeCalendarCursor? after, int limit = 200}) async {
-    final all = [..._bookings(from, to), ..._received(from, to)]
+    final all = [..._bookings(from, to), ..._received(from, to), ...?meetings?.calendarItems(from, to)]
       ..sort((a, b) {
         final c = a.at.compareTo(b.at);
         return c != 0 ? c : a.key.compareTo(b.key);

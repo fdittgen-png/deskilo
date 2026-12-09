@@ -1,0 +1,155 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #4735 M3 -- the Demo person's meetings, kept in memory as me_meeting_save_v1 keeps them on the server: the persona
+// invites the people it shares a house with (every one of them allows it in the Demo); a new time asks every guest
+// again; a meeting called off stays in its calendar, said so; a declined one leaves the guest's calendar. Seeded with
+// one meeting the persona organises tomorrow and one it is invited to the day after.
+import '../../../features/me/domain/me_calendar.dart';
+import '../../../features/me/domain/me_meeting.dart';
+import '../demo_clock.dart';
+import '../demo_fixture.dart';
+import '../demo_spaces.dart';
+
+class _Meeting {
+  _Meeting({required this.id, required this.organiser, required this.draft, required this.guests});
+
+  final String id;
+  final String organiser;
+  MeMeetingDraft draft;
+
+  /// The guests' answers by user id.
+  final Map<String, MeMeetingAnswer> guests;
+  bool cancelled = false;
+}
+
+class DemoMeMeetings implements MeMeetingRepository {
+  DemoMeMeetings(this.fixture) {
+    final people = _people();
+    if (people.isEmpty) return;
+    final now = demoSeedNow;
+    final tomorrow = DateTime(now.year, now.month, now.day + 1, 10);
+    _meetings.add(_Meeting(
+      id: 'demo-meeting-1',
+      organiser: _me,
+      draft: MeMeetingDraft(title: 'Project review', startsAt: tomorrow, endsAt: tomorrow.add(const Duration(hours: 1)), place: 'Café du Marché'),
+      guests: {people.first.id: MeMeetingAnswer.accepted},
+    ));
+    final after = DateTime(now.year, now.month, now.day + 2, 14);
+    _meetings.add(_Meeting(
+      id: 'demo-meeting-2',
+      organiser: people.first.id,
+      draft: MeMeetingDraft(title: 'Coffee and planning', startsAt: after, endsAt: after.add(const Duration(minutes: 45))),
+      guests: {_me: MeMeetingAnswer.pending},
+    ));
+  }
+
+  final DemoFixture fixture;
+  final _meetings = <_Meeting>[];
+  var _next = 3;
+
+  String get _me => fixture.profiles.myUserId;
+
+  String _name(String userId) =>
+      [for (final p in fixture.profiles.profiles) if (p.id == userId) p.fullName].firstOrNull ?? '';
+
+  /// The people the persona shares a house with, each once, by name.
+  List<MeMeetingPerson> _people() {
+    final out = <String, MeMeetingPerson>{};
+    for (final key in DemoSpaceKey.values) {
+      final space = fixture.space(key).workspaces;
+      if (space.myMember.userId != _me || space.myMember.status.name != 'active') continue;
+      for (final m in space.otherMembers) {
+        final name = _name(m.userId);
+        if (m.isManaged || m.userId == _me || name.isEmpty) continue;
+        out[m.userId] = MeMeetingPerson(id: m.userId, name: name);
+      }
+    }
+    return out.values.toList()..sort((a, b) => a.name.compareTo(b.name));
+  }
+
+  _Meeting _seen(String id) => _meetings.firstWhere(
+    (m) => m.id == id && (m.organiser == _me || m.guests.containsKey(_me)),
+    orElse: () => throw StateError('no such meeting'),
+  );
+
+  @override
+  Future<List<MeMeetingPerson>> invitable(String query) async => [
+    for (final p in _people())
+      if (p.name.toLowerCase().contains(query.toLowerCase())) p,
+  ];
+
+  @override
+  Future<MeMeeting> read(String id) async {
+    final m = _seen(id);
+    final mine = m.organiser == _me;
+    return MeMeeting(
+      id: m.id,
+      title: m.draft.title,
+      startsAt: m.draft.startsAt,
+      endsAt: m.draft.endsAt,
+      place: m.draft.place,
+      link: m.draft.link,
+      note: m.draft.note,
+      cancelled: m.cancelled,
+      mine: mine,
+      organiser: _name(m.organiser),
+      answer: mine ? null : m.guests[_me],
+      guests: [
+        for (final MapEntry(key: user, value: answer) in m.guests.entries)
+          if (mine || user != _me) MeMeetingPerson(id: mine ? user : '', name: _name(user), answer: answer),
+      ],
+    );
+  }
+
+  @override
+  Future<String> save(MeMeetingDraft draft) async {
+    final allowed = {for (final p in _people()) p.id};
+    if (draft.guests.any((g) => !allowed.contains(g))) throw StateError('this person cannot be invited');
+    if (draft.id case final id?) {
+      final m = _meetings.firstWhere((m) => m.id == id && m.organiser == _me && !m.cancelled);
+      final moved = m.draft.startsAt != draft.startsAt || m.draft.endsAt != draft.endsAt;
+      final kept = {for (final g in draft.guests) g: moved ? MeMeetingAnswer.pending : (m.guests[g] ?? MeMeetingAnswer.pending)};
+      m
+        ..draft = draft
+        ..guests.clear()
+        ..guests.addAll(kept);
+      return id;
+    }
+    final id = 'demo-meeting-${_next++}';
+    _meetings.add(_Meeting(id: id, organiser: _me, draft: draft, guests: {for (final g in draft.guests) g: MeMeetingAnswer.pending}));
+    return id;
+  }
+
+  @override
+  Future<void> cancel(String id) async =>
+      _meetings.firstWhere((m) => m.id == id && m.organiser == _me && !m.cancelled).cancelled = true;
+
+  @override
+  Future<void> answer(String id, MeMeetingAnswer answer) async {
+    final m = _seen(id);
+    if (m.cancelled || !m.guests.containsKey(_me)) throw StateError('no such meeting');
+    m.guests[_me] = answer;
+  }
+
+  /// The persona's meetings in [from]..[to], as its calendar shows them (a declined one is not).
+  Iterable<MeCalendarItem> calendarItems(DateTime from, DateTime to) sync* {
+    for (final m in _meetings) {
+      final mine = m.organiser == _me;
+      final answer = m.guests[_me];
+      if (!mine && (answer == null || answer == MeMeetingAnswer.declined)) continue;
+      if (!m.draft.startsAt.isBefore(to) || !m.draft.endsAt.isAfter(from)) continue;
+      yield MeCalendarItem(
+        kind: MeCalendarKind.meeting,
+        id: m.id,
+        businessId: '',
+        business: '',
+        member: true,
+        at: m.draft.startsAt,
+        until: m.draft.endsAt,
+        title: m.draft.title,
+        state: m.cancelled ? 'cancelled' : (mine ? 'organiser' : answer!.wire),
+        key: '${MeCalendarKind.meeting.wire}:${m.id}',
+      );
+    }
+  }
+}

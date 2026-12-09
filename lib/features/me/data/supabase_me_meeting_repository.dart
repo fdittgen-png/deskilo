@@ -1,0 +1,81 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #4735 M3 -- the person's meetings on the server: me_meeting_invitable_v1, me_meeting_v1, me_meeting_save_v1,
+// me_meeting_cancel_v1 and me_meeting_answer_v1 (1133).
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+import '../domain/me_meeting.dart';
+
+class SupabaseMeMeetingRepository implements MeMeetingRepository {
+  const SupabaseMeMeetingRepository(this._client);
+
+  final SupabaseClient _client;
+
+  @override
+  Future<List<MeMeetingPerson>> invitable(String query) async {
+    final rows = await _client.rpc<List<Object?>?>('me_meeting_invitable_v1', params: {'p_query': query});
+    return [
+      for (final row in rows ?? const <Object?>[])
+        if (JsonReader.of(row, context: 'person to invite') case final p)
+          MeMeetingPerson(id: p.string('id'), name: p.stringOr('name')),
+    ];
+  }
+
+  @override
+  Future<MeMeeting> read(String id) async {
+    final r = JsonReader.of(
+      await _client.rpc<Object?>('me_meeting_v1', params: {'p_meeting': id}),
+      context: 'meeting',
+    );
+    final answer = r.stringOrNull('answer');
+    return MeMeeting(
+      id: r.string('id'),
+      title: r.stringOr('title'),
+      startsAt: r.dateTime('starts_at'),
+      endsAt: r.dateTime('ends_at'),
+      place: r.stringOr('place'),
+      link: r.stringOr('link'),
+      note: r.stringOr('note'),
+      cancelled: r.isTrue('cancelled'),
+      mine: r.isTrue('mine'),
+      organiser: r.stringOr('organiser'),
+      answer: answer == null ? null : MeMeetingAnswer.of(answer),
+      guests: [
+        for (final row in r.list('guests'))
+          if (JsonReader.of(row, context: 'guest') case final g)
+            MeMeetingPerson(
+              id: g.stringOr('id'),
+              name: g.stringOr('name'),
+              answer: MeMeetingAnswer.of(g.stringOrNull('answer')),
+            ),
+      ],
+      otherGuests: r.intOrNull('other_guests') ?? 0,
+    );
+  }
+
+  @override
+  Future<String> save(MeMeetingDraft draft) async {
+    final answer = await _client.rpc<Object?>(
+      'me_meeting_save_v1',
+      params: {
+        'p_meeting': draft.id,
+        'p_title': draft.title.trim(),
+        'p_starts_at': draft.startsAt.toUtc().toIso8601String(),
+        'p_ends_at': draft.endsAt.toUtc().toIso8601String(),
+        'p_place': draft.place.trim(),
+        'p_link': draft.link.trim(),
+        'p_note': draft.note.trim(),
+        'p_guests': draft.guests,
+      },
+    );
+    return JsonReader.of(answer, context: 'meeting saved').string('id');
+  }
+
+  @override
+  Future<void> cancel(String id) => _client.rpc<Object?>('me_meeting_cancel_v1', params: {'p_meeting': id});
+
+  @override
+  Future<void> answer(String id, MeMeetingAnswer answer) =>
+      _client.rpc<Object?>('me_meeting_answer_v1', params: {'p_meeting': id, 'p_answer': answer.wire});
+}

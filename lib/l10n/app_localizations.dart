@@ -39141,6 +39141,12 @@ abstract class AppLocalizations {
   /// **'Invoice due'**
   String get meCalendarKindInvoiceDue;
 
+  /// #4735 M3 a date of the calendar: a meeting
+  ///
+  /// In en, this message translates to:
+  /// **'Meeting'**
+  String get meCalendarKindMeeting;
+
   /// #4735 an item's kind
   ///
   /// In en, this message translates to:
@@ -39548,6 +39554,222 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Manage my places'**
   String get meManageSpaces;
+
+  /// #4735 M3 the meeting sheet: a guest accepts
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get meMeetingAccept;
+
+  /// #4735 M3 the meeting sheet: an answer or a calling off failed
+  ///
+  /// In en, this message translates to:
+  /// **'That did not go through. Try again.'**
+  String get meMeetingActionFailed;
+
+  /// #4735 M3 the meeting form: open the search of people to invite
+  ///
+  /// In en, this message translates to:
+  /// **'Invite people'**
+  String get meMeetingAddGuests;
+
+  /// #4735 M3 the meeting sheet: a guest accepted
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted'**
+  String get meMeetingAnswerAccepted;
+
+  /// #4735 M3 the meeting sheet: a guest declined
+  ///
+  /// In en, this message translates to:
+  /// **'Declined'**
+  String get meMeetingAnswerDeclined;
+
+  /// #4735 M3 the meeting sheet: a guest has not answered
+  ///
+  /// In en, this message translates to:
+  /// **'Not answered'**
+  String get meMeetingAnswerPending;
+
+  /// #4735 M3 the meeting sheet: the organiser calls it off
+  ///
+  /// In en, this message translates to:
+  /// **'Call it off'**
+  String get meMeetingCallOff;
+
+  /// #4735 M3 the meeting sheet: confirm calling it off
+  ///
+  /// In en, this message translates to:
+  /// **'Call the meeting off? Each guest\'s calendar will say so.'**
+  String get meMeetingCallOffQuestion;
+
+  /// #4735 M3 the meeting sheet: the meeting was called off
+  ///
+  /// In en, this message translates to:
+  /// **'Called off'**
+  String get meMeetingCancelled;
+
+  /// #4735 M3 the meeting's action and the form's title: its organiser changes it
+  ///
+  /// In en, this message translates to:
+  /// **'Change the meeting'**
+  String get meMeetingChange;
+
+  /// #4735 M3 the meeting form: its day
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get meMeetingDay;
+
+  /// #4735 M3 the meeting sheet: a guest declines
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get meMeetingDecline;
+
+  /// #4735 M3 the meeting form: the end is before the start or over a week later
+  ///
+  /// In en, this message translates to:
+  /// **'A meeting ends after it starts, within a week.'**
+  String get meMeetingEndsAfter;
+
+  /// #4735 M3 the meeting form: the end time button
+  ///
+  /// In en, this message translates to:
+  /// **'Ends {time}'**
+  String meMeetingEndsAt(String time);
+
+  /// #4735 M3 the meeting sheet: start and end times
+  ///
+  /// In en, this message translates to:
+  /// **'{from} – {to}'**
+  String meMeetingFromTo(String from, String to);
+
+  /// #4735 M3 the guest search: the search field
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name'**
+  String get meMeetingGuestSearch;
+
+  /// #4735 M3 the meeting form: the server no longer lets a guest be invited
+  ///
+  /// In en, this message translates to:
+  /// **'One of the guests can no longer be invited. Take them away and save again.'**
+  String get meMeetingGuestUnavailable;
+
+  /// #4735 M3 the meeting form and sheet: its guests
+  ///
+  /// In en, this message translates to:
+  /// **'Guests'**
+  String get meMeetingGuests;
+
+  /// #4735 M3 the guest search: the read failed
+  ///
+  /// In en, this message translates to:
+  /// **'The people you can invite could not be read.'**
+  String get meMeetingGuestsUnreadable;
+
+  /// #4735 M3 the meeting form: a web address to join at
+  ///
+  /// In en, this message translates to:
+  /// **'Link to join'**
+  String get meMeetingLink;
+
+  /// #4735 M3 the meeting form: under the link field
+  ///
+  /// In en, this message translates to:
+  /// **'An address starting with https://, or nothing'**
+  String get meMeetingLinkHelp;
+
+  /// #4735 M3 the meeting form: the link is not https
+  ///
+  /// In en, this message translates to:
+  /// **'The link starts with https://.'**
+  String get meMeetingLinkHttps;
+
+  /// #4735 M3 the calendar's action and the form's title: set a new meeting
+  ///
+  /// In en, this message translates to:
+  /// **'New meeting'**
+  String get meMeetingNew;
+
+  /// #4735 M3 the guest search: no one may be invited
+  ///
+  /// In en, this message translates to:
+  /// **'No one to invite: only people you share a business with, and who allow it, can be invited.'**
+  String get meMeetingNoOneToInvite;
+
+  /// #4735 M3 the meeting form: a note
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get meMeetingNote;
+
+  /// #4735 M3 the meeting sheet: who organises it
+  ///
+  /// In en, this message translates to:
+  /// **'Organised by {name}'**
+  String meMeetingOrganisedBy(String name);
+
+  /// #4735 M3 the meeting sheet: guests whose name the reader may not see
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} other guest} other{{count} other guests}}'**
+  String meMeetingOtherGuests(int count);
+
+  /// #4735 M3 the meeting form: the place
+  ///
+  /// In en, this message translates to:
+  /// **'Where'**
+  String get meMeetingPlace;
+
+  /// #4735 M3 the meeting form: the save failed
+  ///
+  /// In en, this message translates to:
+  /// **'The meeting could not be saved. Try again.'**
+  String get meMeetingSaveFailed;
+
+  /// #4735 M3 the meeting form: the start time button
+  ///
+  /// In en, this message translates to:
+  /// **'Starts {time}'**
+  String meMeetingStartsAt(String time);
+
+  /// #4735 M3 the meeting form: the start is in the past
+  ///
+  /// In en, this message translates to:
+  /// **'A meeting starts from now on.'**
+  String get meMeetingStartsFromNow;
+
+  /// #4735 M3 the meeting form: its title
+  ///
+  /// In en, this message translates to:
+  /// **'What'**
+  String get meMeetingTitle;
+
+  /// #4735 M3 the meeting form: the title is missing
+  ///
+  /// In en, this message translates to:
+  /// **'Say what the meeting is.'**
+  String get meMeetingTitleNeeded;
+
+  /// #4735 M3 the meeting form: a field over its length
+  ///
+  /// In en, this message translates to:
+  /// **'This is too long.'**
+  String get meMeetingTooLong;
+
+  /// #4735 M3 the meeting form: over fifty guests
+  ///
+  /// In en, this message translates to:
+  /// **'At most 50 guests.'**
+  String get meMeetingTooManyGuests;
+
+  /// #4735 M3 the meeting sheet: the reader organises it
+  ///
+  /// In en, this message translates to:
+  /// **'You organise it'**
+  String get meMeetingYouOrganise;
 
   /// Heading above the list of spaces the person belongs to.
   ///
