@@ -3210,7 +3210,7 @@
     {
       "name": "deskilo_list_setup_levels",
       "title": "The setup levels",
-      "description": "The levels each process can be set to (bookings, community, money, payments, tax, purchases, presentation, operations, assistant), lowest first, with the features each level adds and the level of another process it needs; the three quick starts (essentiel, standard, complet); and the space's current level of each process (`current`). Read only: deskilo_preview_setup_levels says what a choice would switch on and off.",
+      "description": "The levels each process can be set to (bookings, community, money, payments, tax, purchases, presentation, operations, assistant), lowest first, with the features each level adds and the level of another process it needs; the three quick starts (essentiel, standard, complet); the additions beside the levels (`additions`: each with its process, the level it needs and its features); the space's current level of each process (`current`) and the state of each addition (`current_additions`: on, off, or partial, kept as it is until switched). Read only: deskilo_preview_setup_levels says what a choice would switch on and off.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -3412,7 +3412,7 @@
     {
       "name": "deskilo_preview_setup_levels",
       "title": "Preview a change of levels",
-      "description": "What choosing levels would change, without changing anything: per process `changes` (from, to), the features switched on and off, and `gaps` (a chosen level that needs a higher level of another process: raise that one too). Name a preset, single processes, or both; a process left out keeps its level. Show the person this answer, in words, before deskilo_apply_setup_levels with the same choice. ready_to_apply is false when there is a gap or nothing changes.",
+      "description": "What choosing levels would change, without changing anything: per process `changes` (from, to), the features switched on and off, and `gaps` (a chosen level that needs a higher level of another process: raise that one too; or an addition whose process is below the level it needs). Name a preset, single processes, additions (true or false), or any of them; a process left out keeps its level. Show the person this answer, in words, before deskilo_apply_setup_levels with the same choice. ready_to_apply is false when there is a gap or nothing changes.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -3515,6 +3515,30 @@
               "on"
             ],
             "description": "The level of assistant, lowest first: off, on. Left out: it keeps its level."
+          },
+          "door_tablet": {
+            "type": "boolean",
+            "description": "A tablet at the door (needs bookings at simple): members sign in with a badge, a QR code or their photo. True switches all of its features on, false all off, whatever the levels carry; left out: it stays as it is."
+          },
+          "payment_reminders": {
+            "type": "boolean",
+            "description": "Payment reminders (needs money at invoices): reminders for unpaid invoices, on a schedule, by e-mail. True switches all of its features on, false all off, whatever the levels carry; left out: it stays as it is."
+          },
+          "carnets": {
+            "type": "boolean",
+            "description": "Carnets (needs money at invoices): prepaid carnets of visits. True switches all of its features on, false all off, whatever the levels carry; left out: it stays as it is."
+          },
+          "guest_passes": {
+            "type": "boolean",
+            "description": "Guest passes (needs money at invoices): passes for guests of members. True switches all of its features on, false all off, whatever the levels carry; left out: it stays as it is."
+          },
+          "report_design": {
+            "type": "boolean",
+            "description": "Report design (needs money at invoices): own layouts and texts for invoices and letters. True switches all of its features on, false all off, whatever the levels carry; left out: it stays as it is."
+          },
+          "stock": {
+            "type": "boolean",
+            "description": "Stock (needs purchases at expenses): goods kept in stock, lots, counts, labels and deliveries. True switches all of its features on, false all off, whatever the levels carry; left out: it stays as it is."
           }
         },
         "required": [
@@ -3696,6 +3720,30 @@
               "on"
             ],
             "description": "The level of assistant, lowest first: off, on. Left out: it keeps its level."
+          },
+          "door_tablet": {
+            "type": "boolean",
+            "description": "A tablet at the door (needs bookings at simple): members sign in with a badge, a QR code or their photo. True switches all of its features on, false all off, whatever the levels carry; left out: it stays as it is."
+          },
+          "payment_reminders": {
+            "type": "boolean",
+            "description": "Payment reminders (needs money at invoices): reminders for unpaid invoices, on a schedule, by e-mail. True switches all of its features on, false all off, whatever the levels carry; left out: it stays as it is."
+          },
+          "carnets": {
+            "type": "boolean",
+            "description": "Carnets (needs money at invoices): prepaid carnets of visits. True switches all of its features on, false all off, whatever the levels carry; left out: it stays as it is."
+          },
+          "guest_passes": {
+            "type": "boolean",
+            "description": "Guest passes (needs money at invoices): passes for guests of members. True switches all of its features on, false all off, whatever the levels carry; left out: it stays as it is."
+          },
+          "report_design": {
+            "type": "boolean",
+            "description": "Report design (needs money at invoices): own layouts and texts for invoices and letters. True switches all of its features on, false all off, whatever the levels carry; left out: it stays as it is."
+          },
+          "stock": {
+            "type": "boolean",
+            "description": "Stock (needs purchases at expenses): goods kept in stock, lots, counts, labels and deliveries. True switches all of its features on, false all off, whatever the levels carry; left out: it stays as it is."
           }
         },
         "required": [

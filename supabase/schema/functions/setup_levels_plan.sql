@@ -22,6 +22,12 @@ declare
   v_process text;
   v_changed boolean;
   v_rank int;
+  -- #3704 the additions named in the arguments: switched whole, after the levels
+  v_states jsonb;
+  v_want boolean;
+  v_add_on text[] := '{}';
+  v_add_off text[] := '{}';
+  a jsonb;
   p jsonb;
   l jsonb;
   i int;
@@ -79,6 +85,32 @@ begin
       end if;
     end loop;
   end loop;
+  -- #3704 -- an addition named true or false is switched whole, whatever the levels carried; one already so is no
+  -- change; one whose process stays below the level it needs is a gap, never applied; a value that is not a boolean
+  -- is a gap too.
+  select coalesce(jsonb_object_agg(e->>'addition', e->>'state'), '{}'::jsonb) into v_states
+    from jsonb_array_elements(public.setup_current_additions(v_flags, v_country)) e;
+  for a in select x from jsonb_array_elements(coalesce(v_cat->'additions', '[]'::jsonb)) x loop
+    continue when not p_args ? (a->>'addition');
+    if jsonb_typeof(p_args->(a->>'addition')) is distinct from 'boolean' then
+      v_gaps := v_gaps || jsonb_build_array(jsonb_build_object('addition', a->>'addition', 'needs', 'true or false'));
+      continue;
+    end if;
+    v_want := (p_args->>(a->>'addition'))::boolean;
+    if v_want and public.setup_level_rank(a->>'process', v_chosen->>(a->>'process'))
+                  < public.setup_level_rank(a->>'process', a->>'needs') then
+      v_gaps := v_gaps || jsonb_build_array(jsonb_build_object('addition', a->>'addition',
+        'needs', jsonb_build_object('process', a->>'process', 'level', a->>'needs')));
+      continue;
+    end if;
+    if v_want then
+      v_add_on := v_add_on || array(select jsonb_array_elements_text(a->'features'));
+    else
+      v_add_off := v_add_off || array(select jsonb_array_elements_text(a->'features'));
+    end if;
+  end loop;
+  v_on := array(select f from unnest(v_on) f where not f = any (v_add_off)) || v_add_on;
+  v_off := array(select f from unnest(v_off) f where not f = any (v_add_on)) || v_add_off;
   v_switch_on := array(select f from unnest(v_on) with ordinality u(f, o)
                         where not public.feature_raw(v_flags, f) and public.feature_available_in(v_country, f)
                         group by f order by min(o));

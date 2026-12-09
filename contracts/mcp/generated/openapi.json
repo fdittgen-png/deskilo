@@ -2801,6 +2801,30 @@
               "on"
             ],
             "description": "The level of assistant, lowest first: off, on. Left out: it keeps its level."
+          },
+          "door_tablet": {
+            "type": "boolean",
+            "description": "A tablet at the door (needs bookings at simple): members sign in with a badge, a QR code or their photo. True switches all of its features on, false all off, whatever the levels carry; left out: it stays as it is."
+          },
+          "payment_reminders": {
+            "type": "boolean",
+            "description": "Payment reminders (needs money at invoices): reminders for unpaid invoices, on a schedule, by e-mail. True switches all of its features on, false all off, whatever the levels carry; left out: it stays as it is."
+          },
+          "carnets": {
+            "type": "boolean",
+            "description": "Carnets (needs money at invoices): prepaid carnets of visits. True switches all of its features on, false all off, whatever the levels carry; left out: it stays as it is."
+          },
+          "guest_passes": {
+            "type": "boolean",
+            "description": "Guest passes (needs money at invoices): passes for guests of members. True switches all of its features on, false all off, whatever the levels carry; left out: it stays as it is."
+          },
+          "report_design": {
+            "type": "boolean",
+            "description": "Report design (needs money at invoices): own layouts and texts for invoices and letters. True switches all of its features on, false all off, whatever the levels carry; left out: it stays as it is."
+          },
+          "stock": {
+            "type": "boolean",
+            "description": "Stock (needs purchases at expenses): goods kept in stock, lots, counts, labels and deliveries. True switches all of its features on, false all off, whatever the levels carry; left out: it stays as it is."
           }
         },
         "required": [
@@ -2920,6 +2944,30 @@
               "on"
             ],
             "description": "The level of assistant, lowest first: off, on. Left out: it keeps its level."
+          },
+          "door_tablet": {
+            "type": "boolean",
+            "description": "A tablet at the door (needs bookings at simple): members sign in with a badge, a QR code or their photo. True switches all of its features on, false all off, whatever the levels carry; left out: it stays as it is."
+          },
+          "payment_reminders": {
+            "type": "boolean",
+            "description": "Payment reminders (needs money at invoices): reminders for unpaid invoices, on a schedule, by e-mail. True switches all of its features on, false all off, whatever the levels carry; left out: it stays as it is."
+          },
+          "carnets": {
+            "type": "boolean",
+            "description": "Carnets (needs money at invoices): prepaid carnets of visits. True switches all of its features on, false all off, whatever the levels carry; left out: it stays as it is."
+          },
+          "guest_passes": {
+            "type": "boolean",
+            "description": "Guest passes (needs money at invoices): passes for guests of members. True switches all of its features on, false all off, whatever the levels carry; left out: it stays as it is."
+          },
+          "report_design": {
+            "type": "boolean",
+            "description": "Report design (needs money at invoices): own layouts and texts for invoices and letters. True switches all of its features on, false all off, whatever the levels carry; left out: it stays as it is."
+          },
+          "stock": {
+            "type": "boolean",
+            "description": "Stock (needs purchases at expenses): goods kept in stock, lots, counts, labels and deliveries. True switches all of its features on, false all off, whatever the levels carry; left out: it stays as it is."
           }
         },
         "required": [
