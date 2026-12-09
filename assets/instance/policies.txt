@@ -356,6 +356,8 @@ public.mcp_limits.personal_native_session
 public.mcp_runtime.mcp_delegated_deny
 public.mcp_runtime.personal_native_session
 public.mcp_usage.mcp_delegated_deny
+public.me_calendar_feeds.mcp_delegated_deny
+public.me_calendar_feeds.personal_native_session
 public.member_badges.mcp_delegated_deny
 public.member_badges.member_badges_select
 public.member_credit_uses.mcp_delegated_deny

@@ -1,0 +1,117 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- #4735 M2: the person's calendar address. Made, it is shown once and kept as its hash only; its feed shows the busy
+-- times by default, each called by the person's word and nothing else, and the full dates when the person asks; a new
+-- address replaces the old one, which no longer answers, and a removed one answers nothing; a text that is not an
+-- address, the stored hash itself and nothing at all answer nothing. A person manages only their own address; an
+-- assistant, an anonymous caller and a member cannot read a feed. Rolled back.
+begin;
+select plan(20);
+
+create or replace function pg_temp.seed() returns void language plpgsql as $seed$
+declare
+  u_p uuid := '00000000-0000-4000-8000-0000047351a1';
+  u_x uuid := '00000000-0000-4000-8000-0000047351a3';
+  ws_a uuid; m_p uuid; t timestamptz := date_trunc('day', now()) + make_interval(hours => 9);
+begin
+  insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
+  select u, '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated',
+         'mefeed-' || u || '@deskilo.test', '', now(), now(), now()
+    from unnest(array[u_p, u_x]) u;
+  insert into public.workspaces (name, country_code, currency_code, timezone, created_by)
+  values ('Feed home', 'FR', 'EUR', 'Europe/Paris', u_p) returning id into ws_a;
+  insert into public.members (workspace_id, user_id, is_owner, is_admin, status, joined_at)
+  values (ws_a, u_p, true, true, 'active', '2026-01-01');
+  select id into m_p from public.members where workspace_id = ws_a and user_id = u_p;
+  insert into public.reservations (workspace_id, member_id, starts_at, ends_at, status, space_label)
+  values (ws_a, m_p, t + make_interval(days => 1), t + make_interval(days => 1, hours => 8), 'reserved', 'Desk 4');
+  insert into public.events (workspace_id, type, action, actor_member_id, subject_member_id, payload, status, created_at)
+  values (ws_a, 'expense', 'submitted', m_p, m_p, '{}'::jsonb, 'pending', t - make_interval(days => 1));
+end;
+$seed$;
+select pg_temp.seed();
+
+create or replace function pg_temp.act(p_user text, p_extra jsonb default '{}') returns void language plpgsql as $$
+begin
+  perform set_config('request.jwt.claims',
+    (jsonb_build_object('sub', '00000000-0000-4000-8000-0000047351' || p_user, 'role', 'authenticated') || p_extra)::text,
+    true);
+end $$;
+create or replace function pg_temp.refusal_code(p_sql text) returns text language plpgsql as $$
+begin execute p_sql; return null; exception when others then return sqlstate; end $$;
+create temp table feed_tokens (name text primary key, token text);
+grant all on feed_tokens to authenticated;
+grant execute on all functions in schema pg_temp to authenticated;
+
+-- ── the person makes their address ───────────────────────────────────────
+select pg_temp.act('a1');
+set local role authenticated;
+select is((public.me_calendar_feed_v1() ->> 'active')::boolean, false, 'no address before one is made');
+insert into feed_tokens select 'first', public.me_calendar_feed_rotate_v1(null, 'Occupé') ->> 'token';
+select ok((select token ~ '^[0-9a-f]{64}$' from feed_tokens where name = 'first'), 'the address is 32 random bytes, shown once');
+select is(public.me_calendar_feed_v1() ->> 'detail', 'busy', 'it shows the busy times by default');
+select is(public.me_calendar_feed_v1() ? 'token', false, 'and is never shown again');
+select is(pg_temp.refusal_code($$select * from public.me_calendar_feeds$$), '42501', 'the person does not read the table');
+reset role;
+
+select is((select token_hash from public.me_calendar_feeds where user_id = '00000000-0000-4000-8000-0000047351a1'),
+          (select encode(extensions.digest(token, 'sha256'), 'hex') from feed_tokens where name = 'first'),
+          'only its hash is kept');
+
+-- ── what the feed serves ─────────────────────────────────────────────────
+select is((select jsonb_agg(i - 'uid' - 'start' - 'end') from jsonb_array_elements(
+             public.me_calendar_feed_read_v1((select token from feed_tokens where name = 'first')) -> 'items') i),
+          '[{"title": "Occupé"}]'::jsonb, 'busy: only the booking, called by the person''s word, nothing else');
+select ok((select (i ->> 'uid') ~ '^[0-9a-f]{64}@deskilo.app$' from jsonb_array_elements(
+             public.me_calendar_feed_read_v1((select token from feed_tokens where name = 'first')) -> 'items') i),
+          'each date has a stable uid that names no row');
+
+select pg_temp.act('a1');
+set local role authenticated;
+select is(public.me_calendar_feed_set_v1('full') ->> 'detail', 'full', 'the person asks for the full dates');
+reset role;
+select is((select string_agg(i ->> 'title' || '@' || (i ->> 'business'), ',' order by i ->> 'title')
+             from jsonb_array_elements(
+               public.me_calendar_feed_read_v1((select token from feed_tokens where name = 'first')) -> 'items') i),
+          'Desk 4@Feed home,expense.submitted@Feed home', 'full: every date with its title and business');
+
+-- ── addresses that answer nothing ────────────────────────────────────────
+select is(public.me_calendar_feed_read_v1(
+            (select token_hash from public.me_calendar_feeds where user_id = '00000000-0000-4000-8000-0000047351a1')),
+          null, 'the stored hash is no address');
+select is(public.me_calendar_feed_read_v1('not-an-address'), null, 'nor a text that is not one');
+select is(public.me_calendar_feed_read_v1(null), null, 'nor nothing');
+
+select pg_temp.act('a1');
+set local role authenticated;
+insert into feed_tokens select 'second', public.me_calendar_feed_rotate_v1() ->> 'token';
+reset role;
+select is(public.me_calendar_feed_read_v1((select token from feed_tokens where name = 'first')), null,
+          'a replaced address answers nothing');
+select isnt(public.me_calendar_feed_read_v1((select token from feed_tokens where name = 'second')), null,
+            'its replacement answers, showing what the person chose');
+
+-- ── another person, an assistant, nobody ─────────────────────────────────
+select pg_temp.act('a3');
+set local role authenticated;
+select is((public.me_calendar_feed_revoke_v1() ->> 'active')::boolean, false, 'a stranger removes only their own');
+reset role;
+select isnt(public.me_calendar_feed_read_v1((select token from feed_tokens where name = 'second')), null,
+            'so the person''s address still answers');
+
+select pg_temp.act('a1', '{"client_id": "assistant"}'::jsonb);
+set local role authenticated;
+select is(pg_temp.refusal_code($$select public.me_calendar_feed_rotate_v1()$$), 'DKN01',
+          'an assistant does not make the address');
+select is(pg_temp.refusal_code($$select public.me_calendar_feed_read_v1('00')$$), '42501',
+          'a signed-in caller cannot read a feed');
+reset role;
+
+select pg_temp.act('a1');
+set local role authenticated;
+select public.me_calendar_feed_revoke_v1();
+reset role;
+select is(public.me_calendar_feed_read_v1((select token from feed_tokens where name = 'second')), null,
+          'a removed address answers nothing');
+
+select * from finish();
+rollback;

@@ -39003,11 +39003,113 @@ abstract class AppLocalizations {
   /// **'Business'**
   String get meCalendarBusinessFilter;
 
+  /// #4735 M2 the person's calendar: save the period on screen as an .ics file
+  ///
+  /// In en, this message translates to:
+  /// **'Save as calendar file'**
+  String get meCalendarDownload;
+
   /// #4735 a period with no item
   ///
   /// In en, this message translates to:
   /// **'Nothing on these days.'**
   String get meCalendarEmpty;
+
+  /// #4735 M2 the person has an address
+  ///
+  /// In en, this message translates to:
+  /// **'Your address is active.'**
+  String get meCalendarFeedActive;
+
+  /// #4735 M2 the title every busy time carries in the other calendar
+  ///
+  /// In en, this message translates to:
+  /// **'Busy'**
+  String get meCalendarFeedBusyWord;
+
+  /// #4735 M2 snack bar after copying
+  ///
+  /// In en, this message translates to:
+  /// **'Address copied'**
+  String get meCalendarFeedCopied;
+
+  /// #4735 M2 button: copy the address
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the address'**
+  String get meCalendarFeedCopy;
+
+  /// #4735 M2 the subscription sheet: what the address is for
+  ///
+  /// In en, this message translates to:
+  /// **'An address your other calendar (Outlook, Apple Calendar, Google Calendar) subscribes to. It follows what changes here.'**
+  String get meCalendarFeedIntro;
+
+  /// #4735 M2 button: make the subscription address
+  ///
+  /// In en, this message translates to:
+  /// **'Make my address'**
+  String get meCalendarFeedMake;
+
+  /// #4735 M2 the Demo has no server to serve an address
+  ///
+  /// In en, this message translates to:
+  /// **'This installation runs without a server, so there is no address to subscribe to.'**
+  String get meCalendarFeedNoBackend;
+
+  /// #4735 M2 the address is shown only once
+  ///
+  /// In en, this message translates to:
+  /// **'Copy it now: it is shown only this once.'**
+  String get meCalendarFeedOnce;
+
+  /// #4735 M2 button: remove the address
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the address'**
+  String get meCalendarFeedRevoke;
+
+  /// #4735 M2 button: replace the address with a new one
+  ///
+  /// In en, this message translates to:
+  /// **'New address'**
+  String get meCalendarFeedRotate;
+
+  /// #4735 M2 what a new address does to the old one
+  ///
+  /// In en, this message translates to:
+  /// **'The current address stops working: subscribe again with the new one.'**
+  String get meCalendarFeedRotateDesc;
+
+  /// #4735 M2 what the address shows: the busy times only (default)
+  ///
+  /// In en, this message translates to:
+  /// **'Busy times only'**
+  String get meCalendarFeedShowBusy;
+
+  /// #4735 M2 explains the busy-only choice
+  ///
+  /// In en, this message translates to:
+  /// **'Your other calendar shows when you are taken, and nothing else.'**
+  String get meCalendarFeedShowBusyDesc;
+
+  /// #4735 M2 what the address shows: every date with its title
+  ///
+  /// In en, this message translates to:
+  /// **'Every date in full'**
+  String get meCalendarFeedShowFull;
+
+  /// #4735 M2 explains the full choice
+  ///
+  /// In en, this message translates to:
+  /// **'Each date with its title and its business.'**
+  String get meCalendarFeedShowFullDesc;
+
+  /// #4735 M2 the subscription sheet's title
+  ///
+  /// In en, this message translates to:
+  /// **'Your calendar elsewhere'**
+  String get meCalendarFeedTitle;
 
   /// #4735 an invoice item: its number, and its amount arriving formatted in its currency
   ///
@@ -39074,6 +39176,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open as received'**
   String get meCalendarOpenReceived;
+
+  /// #4735 M2 the person's calendar: open the subscription address sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Subscribe from another calendar'**
+  String get meCalendarSubscribe;
 
   /// #4735 the Me calendar's page and menu entry
   ///

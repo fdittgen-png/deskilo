@@ -8,10 +8,13 @@
 // Demo's installation states it on (its overrides).
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/backend/backend_settings.dart';
+import '../application/me_calendar_feed_commands.dart';
 import '../domain/me_calendar.dart';
+import '../domain/me_calendar_feed.dart';
 import 'me_providers.dart';
 
-export 'me_providers.dart' show meCalendarEnabledProvider, meCalendarRepositoryProvider;
+export 'me_providers.dart' show meCalendarEnabledProvider, meCalendarFeedRepositoryProvider, meCalendarRepositoryProvider;
 
 /// A period of the calendar: its first instant, and the instant after its last.
 typedef MeCalendarPeriod = ({DateTime from, DateTime to});
@@ -20,4 +23,18 @@ typedef MeCalendarPeriod = ({DateTime from, DateTime to});
 final meCalendarProvider = FutureProvider.autoDispose.family<List<MeCalendarItem>, MeCalendarPeriod>(
   (ref, period) => readMeCalendar(ref.watch(meCalendarRepositoryProvider), period.from, period.to),
   retry: (_, _) => null,
+);
+
+/// #4735 M2 -- the person's calendar address, as the server tells it.
+final meCalendarFeedProvider = FutureProvider.autoDispose<MeCalendarFeed>(
+  (ref) => ref.watch(meCalendarFeedRepositoryProvider).read(),
+  retry: (_, _) => null,
+);
+
+/// #4735 M2 -- the backend the address is served from (empty in the Demo and in tests: no address to copy).
+final meCalendarFeedBackendProvider = Provider<String>((ref) => ref.watch(bootedBackendUrlProvider));
+
+/// #4735 M2 -- what the person does with their calendar address.
+final meCalendarFeedCommandsProvider = Provider<MeCalendarFeedCommands>(
+  (ref) => MeCalendarFeedCommands(ref.watch(meCalendarFeedRepositoryProvider)),
 );

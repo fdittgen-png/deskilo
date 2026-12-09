@@ -390,6 +390,8 @@ Ein Kalender vereint die Termine aller Unternehmen, mit denen Sie verbunden sind
 
 Auf einem großen Bildschirm (ein Tablet quer oder ein Computer) stehen die Unternehmen und die Gruppen links, Woche, Monat oder Agenda füllen die Mitte, und der gewählte Tag steht rechts. Klicken Sie auf einen Termin, um ihn dort mit seinem Unternehmen, seiner Uhrzeit und bei einem erhaltenen Dokument seiner Nummer und seinem Betrag zu sehen, und öffnen Sie ihn von dort. Die Tasten T (heute), ← und → (voriger und nächster Zeitraum), W (Woche) und M (Monat) wirken auf dieser Seite.
 
+**Ihr Kalender anderswo.** Die Download-Schaltfläche oben speichert die angezeigten Termine als Kalenderdatei (.ics), die Outlook, Apple Kalender oder Google Kalender importieren, jeden Termin vollständig. Um stattdessen einen anderen Kalender aktuell zu halten, tippen Sie auf **Aus einem anderen Kalender abonnieren** und **Meine Adresse erstellen**: Sie zeigt **Nur belegte Zeiten** (wann Sie belegt sind, als „Belegt“, und sonst nichts), außer Sie wählen **Jeder Termin vollständig**. Die Adresse wird nur einmal gezeigt: **Adresse kopieren** und als Abonnement in Ihrem anderen Kalender hinzufügen. Sie folgt dem, was sich hier ändert. **Neue Adresse** ersetzt sie (die aktuelle funktioniert nicht mehr), und **Adresse entfernen** beendet sie.
+
 **Gut zu wissen**
 
 - Eine erhaltene Rechnung zeigt ihre Nummer und ihren Betrag. Sonst wird nichts von diesem Unternehmen gezeigt.

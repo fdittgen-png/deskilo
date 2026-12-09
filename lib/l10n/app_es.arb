@@ -14510,10 +14510,27 @@
   "@meCalendarBusinessFilter": {
     "description": "#4735 the business filter's label"
   },
+  "meCalendarDownload": "Guardar como archivo de calendario",
   "meCalendarEmpty": "Nada en estos días.",
   "@meCalendarEmpty": {
     "description": "#4735 a period with no item"
   },
+  "meCalendarFeedActive": "Su dirección está activa.",
+  "meCalendarFeedBusyWord": "Ocupado",
+  "meCalendarFeedCopied": "Dirección copiada",
+  "meCalendarFeedCopy": "Copiar la dirección",
+  "meCalendarFeedIntro": "Una dirección a la que su otro calendario (Outlook, Calendario de Apple, Google Calendar) se suscribe. Sigue lo que cambia aquí.",
+  "meCalendarFeedMake": "Crear mi dirección",
+  "meCalendarFeedNoBackend": "Esta instalación funciona sin servidor, así que no hay dirección a la que suscribirse.",
+  "meCalendarFeedOnce": "Cópiela ahora: solo se muestra esta vez.",
+  "meCalendarFeedRevoke": "Eliminar la dirección",
+  "meCalendarFeedRotate": "Nueva dirección",
+  "meCalendarFeedRotateDesc": "La dirección actual deja de funcionar: suscríbase de nuevo con la nueva.",
+  "meCalendarFeedShowBusy": "Solo horas ocupadas",
+  "meCalendarFeedShowBusyDesc": "Su otro calendario muestra cuándo está ocupado, y nada más.",
+  "meCalendarFeedShowFull": "Cada fecha completa",
+  "meCalendarFeedShowFullDesc": "Cada fecha con su título y su empresa.",
+  "meCalendarFeedTitle": "Su calendario en otro lugar",
   "meCalendarInvoiceLine": "{number} · {amount}",
   "@meCalendarInvoiceLine": {
     "description": "#4735 an invoice item: its number, and its amount arriving formatted in its currency",
@@ -14557,6 +14574,7 @@
   "meCalendarMore": "{count, plural, one{{count} más} other{{count} más}}",
   "meCalendarOpenBusiness": "Abrir {business}",
   "meCalendarOpenReceived": "Abrir tal como se recibió",
+  "meCalendarSubscribe": "Suscribirse desde otro calendario",
   "meCalendarTitle": "Calendario",
   "@meCalendarTitle": {
     "description": "#4735 the Me calendar's page and menu entry"

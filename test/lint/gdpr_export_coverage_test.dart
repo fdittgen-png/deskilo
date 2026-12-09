@@ -53,6 +53,9 @@ String _latestExportBody() {
 /// Tables with a member or user column that `export_my_data` does not
 /// return, and why each is right to leave out.
 const Map<String, String> _notExported = {
+  // #4735 M2 -- the person's calendar address: the hash of a secret nobody can read back, and what it shows.
+  'me_calendar_feeds': 'the hash of the address\'s secret and the choice of what it shows; the dates it serves are '
+      'the person\'s own, exported from their tables',
   // #3630 (S1) -- a person's bookings, enrolments and notices are exported since 1080 (#3632); a practitioner's
   // member link is written by #3855's link editor, which adds it there.
   'session_practitioners': 'no member link is written yet (#3855 adds it to export_my_data)',

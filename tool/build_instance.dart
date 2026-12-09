@@ -35,6 +35,9 @@ const Map<String, bool> functionVerifyJwt = {
   // #2562 — another installation posts identity statuses; the envelope's
   // HMAC is the authority, checked by federation_inbox_accept.
   'federation-inbox': false,
+  // #4735 — a calendar client subscribes with the person's address and sends no token; the address is the authority,
+  // known to me_calendar_feed_read_v1 as a hash only. Tested in supabase/functions/me-calendar-feed/handler_test.ts.
+  'me-calendar-feed': false,
   // #4369 — a cashier's own session asks for the sale's transaction; the business's TSE secrets stay with the
   // service role. Tested in supabase/functions/counter-tse-de/handler_test.ts.
   'counter-tse-de': true,
