@@ -45,8 +45,6 @@
 
       "lib/features/money/presentation/widgets/expense_schedule_sheet.dart": 576,
 
-      "lib/features/money/providers/money_providers.dart": 601,
-
       "lib/features/plan/data/supabase_floor_plan_repository.dart": 714,
 
       "lib/features/reservations/presentation/widgets/booking_sheet.dart": 644,
