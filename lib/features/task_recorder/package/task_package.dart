@@ -36,216 +36,17 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
-import 'package:crypto/crypto.dart';
 import 'package:deskilo_task_recording/task_recording.dart';
 
 import '../../../core/trace/trace_logger.dart';
 import '../domain/task_recording_codec.dart';
 import 'storyboard_review.dart';
+import 'task_package_format.dart';
 import 'task_package_inflate.dart';
 
-const String _taskPackageFormat = 'deskilo.task-package';
-
-/// The newest package version this build writes and reads. Version 2
-/// (#1876) adds the optional reviewed storyboard; a package without one
-/// is still written as version 1, so older readers keep reading it.
-const int _taskPackageVersion = 2;
-const String taskPackageExtension = '.deskilo-task.zip';
-
-const String _manifestPath = 'manifest.json';
-const String _recordingPath = 'recording.json';
-const String _transcriptPath = 'transcript.md';
-const String _storyboardPath = 'storyboard.json';
-
-/// The media a package may carry, by extension.
-const Map<String, String> _taskPackageMediaTypes = {
-  'png': 'image/png',
-  'jpg': 'image/jpeg',
-  'jpeg': 'image/jpeg',
-  'webp': 'image/webp',
-  'mp4': 'video/mp4',
-  'webm': 'video/webm',
-  'vtt': 'text/vtt',
-};
-
-final RegExp _mediaPath = RegExp(
-  r'^media/[a-z0-9][a-z0-9_-]{0,60}\.(png|jpg|jpeg|webp|mp4|webm|vtt)$',
-);
-
-/// The bounds a package is read within.
-class TaskPackageLimits {
-  const TaskPackageLimits({
-    this.maxPackageBytes = 64 * 1024 * 1024,
-    this.maxEntries = 64,
-    this.maxTextBytes = 1024 * 1024,
-    this.maxMediaBytes = 48 * 1024 * 1024,
-    this.maxExpandedBytes = 96 * 1024 * 1024,
-    this.maxClaims = 8,
-    this.maxClaimLength = 200,
-  });
-
-  final int maxPackageBytes;
-  final int maxEntries;
-
-  /// manifest, recording and transcript, each.
-  final int maxTextBytes;
-
-  /// One media file.
-  final int maxMediaBytes;
-
-  /// Everything inflated together.
-  final int maxExpandedBytes;
-  final int maxClaims;
-  final int maxClaimLength;
-}
-
-/// One media file in a package.
-class TaskPackageAsset {
-  const TaskPackageAsset(this.path, this.bytes);
-
-  /// `media/<name>.<ext>`, from the allow-list.
-  final String path;
-  final Uint8List bytes;
-
-  String get mediaType =>
-      _taskPackageMediaTypes[path.substring(path.lastIndexOf('.') + 1)]!;
-}
-
-/// A package read back. Always an untrusted private draft.
-class TaskPackage {
-  const TaskPackage({
-    required this.recording,
-    required this.runnable,
-    this.transcript,
-    this.assets = const [],
-    this.claims = const {},
-    this.storyboard,
-  });
-
-  final TaskRecording recording;
-
-  /// #1876 — what the maker decided about the storyboard, if they kept
-  /// one: replayed on a storyboard derived again (storyboard_review.dart).
-  final StoryboardReview? storyboard;
-
-  /// False when a step names an action this build does not know: a
-  /// transcript may be shown, a guide may not run.
-  final bool runnable;
-  final String? transcript;
-  final List<TaskPackageAsset> assets;
-
-  /// What the maker said, kept as claims. Grants nothing.
-  final Map<String, String> claims;
-}
-
-enum TaskPackageIssueCode {
-  tooLarge,
-  notAZip,
-  tooManyEntries,
-  unsafePath,
-  unexpectedEntry,
-  duplicateEntry,
-  symbolicLink,
-  encrypted,
-  unsupportedCompression,
-  entryTooLarge,
-  expandedTooLarge,
-  sizeMismatch,
-  missingManifest,
-  badManifest,
-  unsupportedVersion,
-  missingFile,
-  unlistedFile,
-  checksumMismatch,
-  badText,
-  badRecording,
-  inconsistent,
-}
-
-/// What reading a package produced.
-class TaskPackageReadResult {
-  const TaskPackageReadResult(
-    this.package,
-    this.issues, {
-    this.recordingIssues = const [],
-  });
-
-  final TaskPackage? package;
-  final List<TaskPackageIssueCode> issues;
-
-  /// The canonical validator's findings on recording.json.
-  final List<RecordingIssue> recordingIssues;
-
-  bool get accepted => package != null;
-}
-
-String _sha256(List<int> bytes) => sha256.convert(bytes).toString();
-
-/// Builds a package. [transcript] is the readable text the caller made
-/// in the person's language; [claims] are informative only.
-Uint8List writeTaskPackage(
-  TaskRecording recording, {
-  String? transcript,
-  List<TaskPackageAsset> assets = const [],
-  Map<String, String> claims = const {},
-  StoryboardReview? storyboard,
-}) {
-  final storyboardBytes = storyboard == null
-      ? null
-      : utf8.encode(storyboard.toText());
-  final recordingBytes = utf8.encode('${encodeRecordingText(recording)}\n');
-  final transcriptBytes = transcript == null ? null : utf8.encode(transcript);
-  for (final a in assets) {
-    if (!_mediaPath.hasMatch(a.path)) {
-      throw ArgumentError.value(a.path, 'assets', 'not a package media path');
-    }
-  }
-  Map<String, Object?> entry(String path, List<int> bytes) => {
-    'path': path,
-    'sha256': _sha256(bytes),
-    'bytes': bytes.length,
-  };
-  final manifest = {
-    'format': _taskPackageFormat,
-    'package_version': storyboardBytes == null ? 1 : _taskPackageVersion,
-    'product': 'deskilo',
-    'recording': {
-      ...entry(_recordingPath, recordingBytes),
-      'schema_version': schemaVersionOf(recording),
-      'action_contract_version': recording.actionContractVersion,
-      'kind': recording.kind.wire,
-      'completeness': recording.completeness.wire,
-    },
-    if (transcriptBytes != null)
-      'transcript': entry(_transcriptPath, transcriptBytes),
-    if (storyboardBytes != null)
-      'storyboard': entry(_storyboardPath, storyboardBytes),
-    'assets': [
-      for (final a in assets)
-        {...entry(a.path, a.bytes), 'media_type': a.mediaType},
-    ],
-    'claims': {for (final c in claims.entries) c.key: c.value},
-  };
-  final archive = Archive();
-  void add(String name, List<int> bytes) {
-    final file = ArchiveFile.bytes(name, bytes)
-      // A fixed time: the same recording always packs to the same bytes.
-      ..lastModTime = 0x21000000;
-    archive.add(file);
-  }
-
-  add(
-    _manifestPath,
-    utf8.encode(const JsonEncoder.withIndent('  ').convert(manifest)),
-  );
-  add(_recordingPath, recordingBytes);
-  if (transcriptBytes != null) add(_transcriptPath, transcriptBytes);
-  if (storyboardBytes != null) add(_storyboardPath, storyboardBytes);
-  for (final a in assets) {
-    add(a.path, a.bytes);
-  }
-  return Uint8List.fromList(ZipEncoder().encode(archive));
-}
+export 'task_package_format.dart'
+    show TaskPackage, TaskPackageAsset, TaskPackageIssueCode, TaskPackageLimits, TaskPackageReadResult, taskPackageExtension;
+export 'task_package_writer.dart' show writeTaskPackage;
 
 /// Reads and validates [bytes] as a package.
 TaskPackageReadResult readTaskPackage(
@@ -282,7 +83,7 @@ TaskPackageReadResult readTaskPackage(
   var expanded = 0;
   for (final header in headers) {
     final name = header.filename;
-    final pathIssue = _pathIssue(name);
+    final pathIssue = taskPackagePathIssue(name);
     if (pathIssue != null) return refuse(pathIssue);
     if (files.containsKey(name)) {
       return refuse(TaskPackageIssueCode.duplicateEntry);
@@ -343,26 +144,6 @@ TaskPackageReadResult readTaskPackage(
   return _readManifest(files, limits, recordingLimits);
 }
 
-TaskPackageIssueCode? _pathIssue(String name) {
-  if (name == _manifestPath ||
-      name == _recordingPath ||
-      name == _transcriptPath ||
-      name == _storyboardPath ||
-      _mediaPath.hasMatch(name)) {
-    return null;
-  }
-  final unsafe =
-      name.isEmpty ||
-      name.startsWith('/') ||
-      name.contains('\\') ||
-      name.contains(':') ||
-      name.split('/').any((s) => s == '..' || s == '.' || s.isEmpty) ||
-      name.runes.any((r) => r < 0x20 || r == 0x7f);
-  return unsafe
-      ? TaskPackageIssueCode.unsafePath
-      : TaskPackageIssueCode.unexpectedEntry;
-}
-
 TaskPackageReadResult _readManifest(
   Map<String, Uint8List> files,
   TaskPackageLimits limits,
@@ -394,7 +175,7 @@ class _ManifestReader {
   final Map<String, Uint8List> files;
   final TaskPackageLimits limits;
   final RecordingLimits recordingLimits;
-  final Set<String> listed = {_manifestPath};
+  final Set<String> listed = {taskPackageManifestPath};
   late final int version;
 
   static const _rootKeys = {
@@ -416,7 +197,7 @@ class _ManifestReader {
       'action_contract_version',
       'kind',
       'completeness',
-    }, path: _recordingPath);
+    }, path: taskPackageRecordingPath);
     final transcript = _transcript(json);
     final storyboard = _storyboard(json);
     final assets = _assets(json['assets']);
@@ -426,7 +207,7 @@ class _ManifestReader {
     final claims = _claims(json['claims']);
 
     final decoded = decodeRecordingText(
-      _text(_recordingPath),
+      _text(taskPackageRecordingPath),
       limits: recordingLimits,
     );
     if (!decoded.accepted) {
@@ -458,7 +239,7 @@ class _ManifestReader {
 
   /// The manifest object, its format and its version.
   Map<Object?, Object?> _root() {
-    final raw = files[_manifestPath];
+    final raw = files[taskPackageManifestPath];
     if (raw == null) throw const _Refused(TaskPackageIssueCode.missingManifest);
     final Object? json;
     try {
@@ -468,11 +249,11 @@ class _ManifestReader {
     }
     if (json is! Map ||
         !json.keys.every(_rootKeys.contains) ||
-        json['format'] != _taskPackageFormat) {
+        json['format'] != taskPackageFormat) {
       throw const _Refused(TaskPackageIssueCode.badManifest);
     }
     final v = json['package_version'];
-    if (v is! int || v < 1 || v > _taskPackageVersion) {
+    if (v is! int || v < 1 || v > taskPackageVersion) {
       throw const _Refused(TaskPackageIssueCode.unsupportedVersion);
     }
     version = v;
@@ -494,7 +275,7 @@ class _ManifestReader {
     final p = entry['path'];
     if (p is! String ||
         (path != null && p != path) ||
-        (media && !_mediaPath.hasMatch(p))) {
+        (media && !taskPackageMediaPath.hasMatch(p))) {
       throw const _Refused(TaskPackageIssueCode.badManifest);
     }
     if (!listed.add(p)) {
@@ -503,7 +284,7 @@ class _ManifestReader {
     final content = files[p];
     if (content == null) throw const _Refused(TaskPackageIssueCode.missingFile);
     if (entry['bytes'] != content.length ||
-        entry['sha256'] != _sha256(content)) {
+        entry['sha256'] != taskPackageSha256(content)) {
       throw const _Refused(TaskPackageIssueCode.checksumMismatch);
     }
   }
@@ -518,16 +299,16 @@ class _ManifestReader {
 
   String? _transcript(Map<Object?, Object?> json) {
     if (json['transcript'] == null) return null;
-    _check(json['transcript'], const {}, path: _transcriptPath);
-    return _text(_transcriptPath);
+    _check(json['transcript'], const {}, path: taskPackageTranscriptPath);
+    return _text(taskPackageTranscriptPath);
   }
 
   StoryboardReview? _storyboard(Map<Object?, Object?> json) {
     if (json['storyboard'] == null) return null;
     // A storyboard needs version 2; a version-1 package never has one.
     if (version < 2) throw const _Refused(TaskPackageIssueCode.badManifest);
-    _check(json['storyboard'], const {}, path: _storyboardPath);
-    return StoryboardReview.parse(_text(_storyboardPath)) ??
+    _check(json['storyboard'], const {}, path: taskPackageStoryboardPath);
+    return StoryboardReview.parse(_text(taskPackageStoryboardPath)) ??
         (throw const _Refused(TaskPackageIssueCode.badManifest));
   }
 
