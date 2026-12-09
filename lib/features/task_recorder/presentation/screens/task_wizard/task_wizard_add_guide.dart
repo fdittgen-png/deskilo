@@ -9,7 +9,6 @@ import 'package:file_selector/file_selector.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../../core/files/file_picker.dart';
 import '../../../../../core/l10n/context_l10n.dart';
 import '../../../../../core/theme/app_spacing.dart';
 import '../../../../../core/trace/trace_logger.dart';
@@ -26,7 +25,8 @@ import '../task_workbench_screen.dart' show refusalText;
 import 'task_wizard_rules.dart';
 
 /// The two ways to add a guide.
-Future<void> addGuide(BuildContext context, WidgetRef ref) async {
+/// [fromFile] takes a task file through the picker: it stays beside the screen's drop zone (#3623).
+Future<void> addGuide(BuildContext context, WidgetRef ref, {required Future<void> Function() fromFile}) async {
   final l10n = context.l10n;
   final choice = await showAppSheet<_AddChoice>(
     context: context,
@@ -66,7 +66,7 @@ Future<void> addGuide(BuildContext context, WidgetRef ref) async {
     case _AddChoice.recording:
       await _pickRecording(context, ref);
     case _AddChoice.file:
-      await _addFromFile(context, ref);
+      await fromFile();
   }
 }
 
@@ -170,19 +170,6 @@ XTypeGroup taskFileTypes(AppLocalizations l10n) => XTypeGroup(
   label: l10n.taskWorkbenchFileType,
   extensions: workbenchExtensions,
 );
-
-Future<void> _addFromFile(BuildContext context, WidgetRef ref) async {
-  if (ref.read(guideStoreProvider) == null) return;
-  final XFile? file;
-  try {
-    file = await ref.read(filePickerProvider)(taskFileTypes(context.l10n));
-  } on Object catch (e, st) {
-    TraceLogger.instance.warn('recorder', 'picker failed', stackTrace: st);
-    return;
-  }
-  if (file == null || !context.mounted) return;
-  await openGuideFromTaskFile(context, file, ref);
-}
 
 /// #3818 — what a picked or a dropped task file comes to: a guide draft,
 /// or the reason it is refused.

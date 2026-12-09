@@ -18,13 +18,16 @@
 import 'dart:async';
 
 import 'package:deskilo_task_recording/task_guide.dart';
+import 'package:file_selector/file_selector.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/files/file_drop.dart';
+import '../../../../core/files/file_picker.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../domain/stored_guide.dart';
@@ -98,7 +101,7 @@ class TaskWizardScreen extends ConsumerWidget {
             title: l10n.taskWizardGuides,
             action: FilledButton.tonalIcon(
               key: const ValueKey('task-wizard-add-guide'),
-              onPressed: () => addGuide(context, ref),
+              onPressed: () => addGuide(context, ref, fromFile: () => _addFromFile(context, ref)),
               icon: const Icon(Icons.library_add_outlined),
               label: Text(l10n.taskWizardAddGuide),
             ),
@@ -178,7 +181,7 @@ class _MyGuides extends ConsumerWidget {
         text: l10n.taskWizardNoGuides,
         actionKey: const ValueKey('task-wizard-no-guides-add'),
         actionLabel: l10n.taskWizardAddGuide,
-        onAction: () => unawaited(addGuide(context, ref)),
+        onAction: () => unawaited(addGuide(context, ref, fromFile: () => _addFromFile(context, ref))),
       );
     }
     return Column(
@@ -339,3 +342,16 @@ class _Recordings extends ConsumerWidget {
 
 /// #4418 -- what a stored guide's row menu offers.
 enum _WizardAction { edit, delete }
+
+Future<void> _addFromFile(BuildContext context, WidgetRef ref) async {
+  if (ref.read(guideStoreProvider) == null) return;
+  final XFile? file;
+  try {
+    file = await ref.read(filePickerProvider)(taskFileTypes(context.l10n));
+  } on Object catch (e, st) {
+    TraceLogger.instance.warn('recorder', 'picker failed', stackTrace: st);
+    return;
+  }
+  if (file == null || !context.mounted) return;
+  await openGuideFromTaskFile(context, file, ref);
+}
