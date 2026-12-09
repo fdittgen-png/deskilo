@@ -47,7 +47,7 @@ AuthResult authResultOf(Object e, AuthRefusal unnamed) {
         code == ErrorCode.overEmailSendRateLimit.code ||
         code == ErrorCode.overRequestRateLimit.code) {
       return AuthResult.rateLimited(
-        retryAfter: retryAfterIn(e.message),
+        retryAfter: _retryAfterIn(e.message),
         trace: code ?? '429',
       );
     }
@@ -65,7 +65,7 @@ AuthResult authResultOf(Object e, AuthRefusal unnamed) {
 /// gotrue names its e-mail cooldown only in prose — "For security
 /// purposes, you can only request this after 47 seconds." A number
 /// found there is the server's own wait; none found is no claim.
-Duration? retryAfterIn(String message) {
+Duration? _retryAfterIn(String message) {
   final seconds = RegExp(r'after (\d+) seconds').firstMatch(message);
   return seconds == null ? null : Duration(seconds: int.parse(seconds[1]!));
 }
