@@ -134,9 +134,9 @@ Future<bool> showMeMeetingForm(
   );
 }
 
-/// The next whole hour after [now] (on the wall clock), on [day] when one is given and is not today.
-DateTime _nextHour(DateTime now, DateTime? day) {
-  final next = DateTime(now.year, now.month, now.day, now.hour + 1);
+/// The next whole hour after [wallNow] (the person's wall clock), on [day] when one is given and is not today.
+DateTime _nextHour(DateTime wallNow, DateTime? day) {
+  final next = DateTime(wallNow.year, wallNow.month, wallNow.day, wallNow.hour + 1);
   if (day == null || (day.year == next.year && day.month == next.month && day.day == next.day)) return next;
   return DateTime(day.year, day.month, day.day, next.hour);
 }

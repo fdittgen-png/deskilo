@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4735 M3 -- a meeting between people, outside any business: its organiser sets it in their own calendar and invites
-// people they share a business with who allow it (me_meeting_save_v1, 1133); each guest accepts or declines it in theirs.
+// people they share a business with who allow it (me_meeting_save_v1, 1134); each guest accepts or declines it in theirs.
 // Pure Dart: the rules a meeting keeps are checked here before the server checks them again.
+import '../../../core/failure/app_failure.dart' show TypedRefusal;
 
 /// What a guest answered.
 enum MeMeetingAnswer {
@@ -105,7 +106,7 @@ class MeMeetingDraft {
 /// What a draft breaks, field by field.
 enum MeMeetingProblem { title, ends, starts, link, place, note, guests }
 
-/// The most guests of one meeting, the longest meeting, and the lengths of its words (as 1133 keeps them).
+/// The most guests of one meeting, the longest meeting, and the lengths of its words (as 1134 keeps them).
 const meMeetingMaxGuests = 50;
 const _maxLength = Duration(days: 7);
 const meMeetingMaxTitle = 200;
@@ -118,7 +119,7 @@ const meMeetingDefaultLength = Duration(hours: 1);
 
 /// The meeting is not there for the person: it never was, it is not theirs, or its organiser and they block each other
 /// (the server says so in the same words for each, DKN04).
-class MeMeetingGone implements Exception {
+final class MeMeetingGone implements TypedRefusal {
   const MeMeetingGone();
 }
 

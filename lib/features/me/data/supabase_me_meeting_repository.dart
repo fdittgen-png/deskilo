@@ -1,11 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4735 M3 -- the person's meetings on the server: me_meeting_invitable_v1, me_meeting_v1, me_meeting_save_v1,
-// me_meeting_cancel_v1 and me_meeting_answer_v1 (1133).
+// me_meeting_cancel_v1 and me_meeting_answer_v1 (1134).
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/codes/dk_code.dart';
+import '../../../core/data/app_failure_from.dart';
+import '../../../core/failure/app_failure.dart';
 import '../domain/me_meeting.dart';
 
 class SupabaseMeMeetingRepository implements MeMeetingRepository {
@@ -28,10 +30,11 @@ class SupabaseMeMeetingRepository implements MeMeetingRepository {
     final Object? answer;
     try {
       answer = await _client.rpc<Object?>('me_meeting_v1', params: {'p_meeting': id});
-    } on PostgrestException catch (e, st) {
-      // a meeting gone is the reader's answer, said in the sheet; any other failure goes on as it came
-      if (e.code == DkCode.dkn04) throw const MeMeetingGone();
-      Error.throwWithStackTrace(e, st);
+    } on Object catch (e, st) {
+      // a meeting gone is the reader's answer, said in the sheet; any other failure goes on as the app's failure
+      final failure = appFailureFrom(e);
+      if (failure is Refusal && failure.code == DkCode.dkn04) throw const MeMeetingGone();
+      Error.throwWithStackTrace(failure, st);
     }
     final r = JsonReader.of(answer, context: 'meeting');
     final mine = r.stringOrNull('answer');
