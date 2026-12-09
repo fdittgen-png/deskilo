@@ -10,19 +10,8 @@ import '../../../../core/time/clock.dart';
 import '../../../../core/time/work_hours.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/app_snack.dart';
-import '../../../plan/domain/floor_plan.dart';
-import '../../../plan/domain/half_day_windows.dart';
-import '../../../plan/domain/seat.dart';
-import '../../../plan/providers/floor_plan_providers.dart';
-import '../../../task_recorder/domain/action_registry.dart'
-    show RecorderActions;
-import '../../../task_recorder/presentation/recorder_seam.dart';
-import '../../../workspace/domain/booking_granularity.dart';
-import '../../../workspace/domain/workspace_feature.dart';
-import '../../../workspace/providers/workspace_providers.dart';
 import '../../domain/booking_gate.dart';
 import '../../domain/seat_state_logic.dart';
-import '../../domain/seat_tap_rules.dart';
 import '../../providers/default_period_controller.dart';
 import '../booking_error_text.dart';
 import '../booking_gate_scope.dart';
@@ -31,6 +20,8 @@ import '../screens/reserve_window_rules.dart';
 import '../widgets/booking_sheet.dart';
 import 'seat_action_scope.dart';
 import 'seat_booking_submit.dart';
+import 'seat_tap_features.dart';
+import 'seat_tap_rules.dart';
 
 /// The booking sheet for [at]: [walkUp] is whether it STARTS as "I am sitting
 /// here now"; [offerWalkUp] lets the member choose it there (#2016). A Day-row

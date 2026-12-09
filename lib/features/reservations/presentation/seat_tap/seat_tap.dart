@@ -9,11 +9,8 @@ import 'package:flutter/material.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/ui/app_snack.dart';
-import '../../../plan/domain/floor_plan.dart';
-import '../../../workspace/providers/workspace_providers.dart';
 import '../../domain/reservation.dart';
 import '../../domain/seat_state_logic.dart';
-import '../../domain/seat_tap_rules.dart';
 import '../../domain/upcoming_on_seat.dart';
 import '../booking_trace_points.dart';
 import 'blocked_seat_tap.dart';
@@ -21,6 +18,8 @@ import 'my_seat_tap.dart';
 import 'others_booking_tap.dart';
 import 'seat_action_scope.dart';
 import 'seat_day_tap.dart';
+import 'seat_tap_features.dart';
+import 'seat_tap_rules.dart';
 
 /// What the hub knows of the day a tap lands on.
 typedef SeatTapDay = ({

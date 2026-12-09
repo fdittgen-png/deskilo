@@ -9,16 +9,13 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/settings/booking_windows.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/ui/app_snack.dart';
-import '../../../events/providers/event_providers.dart';
-import '../../../plan/domain/seat.dart';
-import '../../../plan/presentation/widgets/admin_seat_actions.dart';
-import '../../../workspace/providers/workspace_providers.dart';
 import '../../domain/reservation.dart';
 import '../../domain/seat_state_logic.dart';
 import '../booking_gate_scope.dart';
 import '../booking_trace_points.dart';
 import '../widgets/message_reserver.dart';
 import 'seat_action_scope.dart';
+import 'seat_tap_features.dart';
 
 /// [state] says whether the seat reads occupied or reserved; the hub's live
 /// mode and the staff's powers decide whether a check-in for them is offered.

@@ -9,19 +9,13 @@ import '../../../../core/settings/booking_windows.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/act_trace.dart';
 import '../../../../core/ui/app_snack.dart';
-import '../../../events/providers/event_providers.dart';
-import '../../../plan/domain/seat.dart';
-import '../../../plan/presentation/widgets/check_in_sheets.dart';
-import '../../../task_recorder/application/booking_observation.dart';
-import '../../../task_recorder/domain/action_registry.dart'
-    show RecorderActions, RecorderOutcomes;
-import '../../../task_recorder/presentation/recorder_seam.dart';
 import '../../domain/own_booking_removal.dart';
 import '../../domain/reservation.dart';
 import '../booking_trace_points.dart';
 import '../widgets/reservation_detail_sheet.dart'
     show ownBookingRemovalOf, requestBookingDeletion;
 import 'seat_action_scope.dart';
+import 'seat_tap_features.dart';
 
 /// My own booking [mine] on [seat], acted on through the context it was opened
 /// in (#4157).

@@ -1,14 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../plan/domain/floor_plan.dart';
-import '../../plan/domain/half_day_windows.dart';
-import '../../plan/domain/seat.dart';
-import '../../workspace/domain/booking_granularity.dart';
 import '../domain/reservation.dart';
 import 'seat_tap/seat_action_scope.dart';
 import 'seat_tap/seat_booking_sheet.dart';
 import 'seat_tap/seat_tap.dart';
+import 'seat_tap/seat_tap_features.dart';
 
 /// ACTING ON A SEAT (#687), lifted out of the Reserve hub.
 ///

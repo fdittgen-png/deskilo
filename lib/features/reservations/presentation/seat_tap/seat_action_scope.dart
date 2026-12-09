@@ -10,14 +10,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../plan/domain/seat_block_policy.dart';
-import '../../../workspace/domain/booking_granularity.dart';
-import '../../../workspace/domain/member.dart';
-import '../../../workspace/providers/workspace_providers.dart';
-import '../../domain/seat_tap_rules.dart';
 import '../booking_error_text.dart';
 import '../widgets/reservation_detail_sheet.dart'
     show BoundReservation, StaleReservationContext, captureBoundReservation;
+import 'seat_tap_features.dart';
+import 'seat_tap_rules.dart';
 
 /// The hub a seat is acted on from.
 class SeatActionScope {

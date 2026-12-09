@@ -5,14 +5,10 @@
 // window while browsing), whether the gate refuses before a sheet opens, and
 // who an admin may book for or check in. Pure Dart: the facts in, the answer
 // out.
-import '../../plan/domain/floor_plan.dart';
-import '../../plan/domain/half_day_windows.dart';
-import '../../plan/domain/seat.dart';
-import '../../workspace/domain/member.dart';
-import '../../workspace/domain/workspace_feature.dart';
-import 'booking_gate.dart';
-import 'reservation.dart';
-import 'seat_state_logic.dart';
+import '../../domain/booking_gate.dart';
+import '../../domain/reservation.dart';
+import '../../domain/seat_state_logic.dart';
+import 'seat_tap_features.dart';
 
 /// A tap on [seat] of [plan], with the bookings it is judged against and the
 /// window the hub shows; [plan] is null where a Day or Week view booked a seat

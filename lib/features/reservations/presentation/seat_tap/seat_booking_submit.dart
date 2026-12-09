@@ -12,13 +12,6 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
-import '../../../events/providers/event_providers.dart';
-import '../../../plan/domain/seat.dart';
-import '../../../task_recorder/application/booking_observation.dart';
-import '../../../task_recorder/domain/action_registry.dart'
-    show RecorderActions;
-import '../../../task_recorder/presentation/recorder_seam.dart';
-import '../../../workspace/providers/workspace_providers.dart';
 import '../../application/book_seat.dart';
 import '../../application/booking_outcome_observation.dart';
 import '../../application/booking_recovery.dart';
@@ -34,6 +27,7 @@ import '../widgets/series_preview_dialog.dart';
 import '../widgets/series_result_dialog.dart';
 import 'blocked_seat_tap.dart';
 import 'seat_action_scope.dart';
+import 'seat_tap_features.dart';
 
 /// Where a choice is booked: the workspace, who books, whether the sheet
 /// opened on the live window, and the context it is bound to (#4157).

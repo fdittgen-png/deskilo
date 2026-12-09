@@ -2,7 +2,7 @@
 //
 // #687 — the rules a seat tap follows, apart from its sheets: who staff may
 // act for, and which members the "Book for" picker lists.
-import 'package:deskilo/features/reservations/domain/seat_tap_rules.dart';
+import 'package:deskilo/features/reservations/presentation/seat_tap/seat_tap_rules.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:flutter_test/flutter_test.dart';

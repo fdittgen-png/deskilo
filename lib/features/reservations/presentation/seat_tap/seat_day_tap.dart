@@ -6,16 +6,14 @@
 // opens on its own seat (#1813).
 import '../../../../core/time/clock.dart';
 import '../../../../core/time/work_hours.dart';
-import '../../../plan/domain/floor_plan.dart';
-import '../../../workspace/domain/workspace_feature.dart';
-import '../../../workspace/providers/workspace_providers.dart';
 import '../../domain/seat_state_logic.dart';
-import '../../domain/seat_tap_rules.dart';
 import '../booking_gate_scope.dart';
 import '../widgets/seat_day_sheet.dart';
 import 'my_seat_tap.dart';
 import 'others_booking_tap.dart';
 import 'seat_action_scope.dart';
+import 'seat_tap_features.dart';
+import 'seat_tap_rules.dart';
 
 /// The day on the tapped seat of [plan], when more than one booking shares it;
 /// true when the tap was handled here, false when the ordinary tap goes on.

@@ -6,10 +6,9 @@
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_sheet.dart';
-import '../../../plan/domain/seat.dart';
-import '../../../plan/providers/floor_plan_providers.dart';
 import '../widgets/blocked_seat_sheet.dart';
 import 'seat_action_scope.dart';
+import 'seat_tap_features.dart';
 
 /// Offers to unblock [seat]; the plan reloads after the answer.
 Future<void> openBlockedSeat(SeatActionScope scope, Seat seat) async {
