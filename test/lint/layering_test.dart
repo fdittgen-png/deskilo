@@ -243,23 +243,10 @@ const Set<String> _backendTypeOutsideData = {
 
 void main() {
   test('presentation/ never imports data/ (AGENT_RULES layering)', () {
-    final violations = <String>[];
-    for (final file in _featureFiles()) {
-      if (!file.path.contains('/presentation/')) continue;
-      final lines = file.readAsLinesSync();
-      for (var i = 0; i < lines.length; i++) {
-        final m = layering.importRe.firstMatch(lines[i]);
-        if (m == null) continue;
-        final imp = m.group(1)!;
-        final resolved = imp.startsWith('package:deskilo/')
-            ? imp.replaceFirst('package:deskilo/', 'lib/')
-            : layering.resolveRelative(
-                file.path.substring(0, file.path.lastIndexOf('/')), imp);
-        if (resolved != null && resolved.contains('/data/')) {
-          violations.add('${file.path}:${i + 1}: ${lines[i].trim()}');
-        }
-      }
-    }
+    // #4746 -- the one directive measure: imports and exports alike.
+    final violations = layering.presentationDataDirectives([
+      for (final file in _featureFiles()) (path: file.path, source: file.readAsStringSync()),
+    ]);
     expect(
       violations,
       isEmpty,

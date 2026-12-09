@@ -64,4 +64,27 @@ void main() {
       );
     });
   });
+
+  group('every directive check counts exports (#4746)', () {
+    test('a core file re-exporting a feature counts toward its area, as an import does', () {
+      expect(
+        coreToFeatureDirectives([
+          (path: 'lib/core/ui/a.dart', source: "import '../../features/money/domain/x.dart';"),
+          (path: 'lib/core/ui/b.dart', source: "export 'package:deskilo/features/plan/domain/y.dart';"),
+          (path: 'lib/core/demo/c.dart', source: "export '../../features/money/domain/x.dart';"),
+        ]),
+        {'core/ui': 2},
+      );
+    });
+
+    test('a presentation file exporting a data file is a violation, as importing one is', () {
+      expect(
+        presentationDataDirectives([
+          (path: 'lib/features/money/presentation/a.dart', source: "import '../domain/x.dart';\nexport '../data/repo.dart';"),
+          (path: 'lib/features/money/providers/b.dart', source: "export '../data/repo.dart';"),
+        ]),
+        ["lib/features/money/presentation/a.dart:2: export '../data/repo.dart';"],
+      );
+    });
+  });
 }

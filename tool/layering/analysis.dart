@@ -21,8 +21,6 @@ import 'dart:io';
 final RegExp repositoryUse = RegExp(
     r'\bref\s*\.\s*(read|watch)\s*\(\s*[a-zA-Z]+RepositoryProvider\b');
 
-final RegExp importRe = RegExp("import '([^']+)'");
-
 /// An import or an export directive, its target in group 1: what a coupling measure counts (#4718 the Demo's,
 /// #4746 the feature pairs'). A re-export of another feature's file is coupling as much as an import of it: a door
 /// or a seam moves the directive, it does not remove it.
@@ -280,19 +278,21 @@ Map<String, int> demoToFeatureImports(Iterable<File> files) {
   return counts;
 }
 
-/// Imports from `lib/core` (outside `core/demo`, which mirrors the
-/// features by design) into a feature, counted per `core/<area>`.
-Map<String, int> coreToFeatureImports(Iterable<File> files) {
+/// Import and export directives from `lib/core` (outside `core/demo`, which mirrors the
+/// features by design) into a feature, counted per `core/<area>` (#4746: exports count).
+Map<String, int> coreToFeatureImports(Iterable<File> files) => coreToFeatureDirectives([
+  for (final file in files) (path: file.path, source: file.readAsStringSync()),
+]);
+
+/// [coreToFeatureImports] over sources already read: each `path` repo-relative.
+Map<String, int> coreToFeatureDirectives(Iterable<({String path, String source})> sources) {
   final counts = <String, int>{};
-  for (final file in files) {
-    final parts = file.path.split('/');
+  for (final (:path, :source) in sources) {
+    final parts = path.split('/');
     if (parts.length < 4 || parts[0] != 'lib' || parts[1] != 'core') continue;
     if (parts[2] == 'demo') continue;
-    for (final m in importRe.allMatches(file.readAsStringSync())) {
-      final imp = m.group(1)!;
-      final resolved = imp.startsWith('package:deskilo/')
-          ? imp.replaceFirst('package:deskilo/', 'lib/')
-          : resolveRelative(file.path.substring(0, file.path.lastIndexOf('/')), imp);
+    for (final m in directiveRe.allMatches(source)) {
+      final resolved = _resolveDirective(path, m.group(1)!);
       if (resolved != null && featureOf(resolved) != null) {
         counts.update('core/${parts[2]}', (n) => n + 1, ifAbsent: () => 1);
       }
@@ -300,6 +300,21 @@ Map<String, int> coreToFeatureImports(Iterable<File> files) {
   }
   return counts;
 }
+
+/// The directives of a feature's `presentation/` that reach a `data/` file, as `path:line: directive` (#4746: an
+/// export leaks a data file as surely as an import).
+List<String> presentationDataDirectives(Iterable<({String path, String source})> sources) => [
+  for (final (:path, :source) in sources)
+    if (path.contains('/presentation/'))
+      for (final (i, line) in source.split('\n').indexed)
+        if (directiveRe.firstMatch(line) case final m?)
+          if (_resolveDirective(path, m.group(1)!)?.contains('/data/') ?? false) '$path:${i + 1}: ${line.trim()}',
+];
+
+/// The repo-relative file a directive of [path] names, or null for a package or SDK library outside this one.
+String? _resolveDirective(String path, String target) => target.startsWith('package:deskilo/')
+    ? target.replaceFirst('package:deskilo/', 'lib/')
+    : resolveRelative(path.substring(0, path.lastIndexOf('/')), target);
 
 /// The `a -> b` pairs of [counts] that import UPWARD in [layers] (an
 /// ordered list, lowest first; a feature in no layer is ignored), with
