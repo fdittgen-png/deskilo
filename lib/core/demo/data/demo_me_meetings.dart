@@ -23,6 +23,9 @@ class _Meeting {
 }
 
 class DemoMeMeetings implements MeMeetingRepository {
+  /// The one set of meetings of [fixture]: its calendar and its meetings read the same.
+  factory DemoMeMeetings.of(DemoFixture fixture) => _byFixture[fixture] ??= DemoMeMeetings(fixture);
+
   DemoMeMeetings(this.fixture) {
     final people = _people();
     if (people.isEmpty) return;
@@ -42,6 +45,8 @@ class DemoMeMeetings implements MeMeetingRepository {
       guests: {_me: MeMeetingAnswer.pending},
     ));
   }
+
+  static final _byFixture = Expando<DemoMeMeetings>();
 
   final DemoFixture fixture;
   final _meetings = <_Meeting>[];
