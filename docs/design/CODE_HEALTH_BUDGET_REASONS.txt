@@ -17,7 +17,6 @@ fileLength lib/features/directory/data/supabase_messenger_repository.dart // #23
 fileLength lib/features/directory/domain/messenger.dart // #2386 within the former 600-line budget; split when next changed
 fileLength lib/features/kiosk/presentation/screens/kiosk_screen.dart // #1289 the kiosk plan paints the workspace's own room colours
 fileLength lib/features/money/presentation/till_screen.dart // #4372 the scan's one switch says what each code rings up: a tag on a batch is its case, beside the piece and the item; the file stood at 500
-fileLength lib/features/money/presentation/till_session.dart // #4574 a line rung up by price keeps the amount asked in the basket's key and its new line (+2); the session is one serial owner of the basket; #4583 the session is the one queue every act of the sale runs in (lines, prices, the customer's note, the tenders); a part outside it would reach its private state; #4583 the sale's customer is the note's twin in the same queue (set, sent with every draft, kept once sold, gone for the next customer); #4420 the call wait is NetTimeouts.request, named where every request a person waits on is (+1: its import); #4372 +14: a tag on a batch rings up one of its item from that batch on its own line (addLot), in the same queue
 fileLength packages/deskilo_accounting_interchange/lib/src/fec_writer.dart // #2494 buildFecFile (cognitive 109, 480 lines) became FecWriter, moved whole from fec.dart (547 lines there); the length falls when the invoice, expense and repartition books split into their own files
 fileLength lib/features/task_recorder/application/recorder_controller.dart // #2386 within the former 600-line budget; split when next changed
 fileLength lib/features/task_recorder/export/docx/docx_writer.dart // #2384 @visibleForTesting on the declarations only tests read, and its import
@@ -156,7 +155,6 @@ demoFeatureImports money // #4623 the Demo's sales orders are read per space thr
 demoFeatureImports money // #4720 the Demo's rentals (data/space_rental_repository.dart) count a rental's units as the server does through their new domain (money/domain/price_units.dart), once (owner, 1 Dec 2026: such a +1 is allowed)
 fileLength lib/features/workspace/domain/workspace_feature.dart // #4718 the enum names every feature, useCatalogue among them: one line per flag (577 -> 578)
 demoFeatureImports money // #4718 the Demo's catalogue (data/money/demo_use_catalogue.dart) imports its new domain (money/providers/use_catalogue_providers.dart), the port it implements: one import of a new domain, the owner's standing +1 (30 Nov)
-fileLength lib/features/money/presentation/invoicing/reminder_queue_screen.dart // #4722 the import of the one modal gate (core/ui/open_modal.dart) its dialogs open through, one line; the file stood at 500
 fileLength lib/features/money/presentation/till_screen.dart // #4722 the import of the one modal gate (core/ui/open_modal.dart) its dialogs open through, one line; the file stood at 502
 fileLength lib/features/task_recorder/presentation/screens/task_wizard_screen.dart // #4722 the import of the one modal gate (core/ui/open_modal.dart) its dialogs open through, one line; the file stood at 566
 
@@ -168,3 +166,4 @@ genericError lib/features/money/presentation/widgets/expense_schedule_create_she
 genericError lib/features/money/presentation/widgets/expense_occurrence_card.dart // #4746 moved with its line from expense_schedule_sheet.dart: the confirm of an occurrence falls back to the generic error, as it did there
 rawGap lib/features/money/presentation/widgets/expense_schedule_create_sheet.dart // #4746 moved with its line from expense_schedule_sheet.dart: the every/unit row's gap, as it was there
 demoFeatureImports me // #4735 M3 the Demo's meetings (data/demo_me_meetings.dart) import their new domain (me/domain/me_meeting.dart), the port they implement: one import of a new domain, the owner's standing +1 (30 Nov)
+demoFeatureImports me // #4758 the Demo person's choice of what Me shows (data/demo_me_functions.dart) imports its new domain (me/domain/me_functions.dart), the port it implements: one import of a new domain, the owner's standing +1 (30 Nov)

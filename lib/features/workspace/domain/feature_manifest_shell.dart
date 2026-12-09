@@ -13,13 +13,4 @@ const Map<WorkspaceFeature, FeatureManifestEntry> shellFeatureManifest = {
     tier: FeatureTier.platform,
     defaultOn: false,
   ),
-  // #4735 — the person's own calendar: every date of every business they are connected to, in Me. The person's layer is
-  // the installation's decision, read from the feature set the installation serves (as personalShell); asked for.
-  WorkspaceFeature.meCalendar: FeatureManifestEntry(
-    feature: WorkspaceFeature.meCalendar,
-    surface: FeatureSurface.everywhere,
-    tier: FeatureTier.platform,
-    defaultOn: false,
-    since: 1130,
-  ),
 };

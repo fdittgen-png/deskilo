@@ -23,7 +23,6 @@ import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/kit/bottom_action_bar.dart';
 import '../../../../core/ui/kit/kit_card.dart';
 import '../../../../core/ui/kit/page_bar.dart';
-import '../../../../core/ui/kit/result_page.dart';
 import '../../../../core/ui/kit/two_line_row.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -35,6 +34,9 @@ import '../invoice_actions.dart' show requireWorkspaceTaxReference;
 import '../invoice_documents.dart';
 import '../invoice_journey.dart' show invoiceRemainingCents;
 import 'reminder_letter_preview_page.dart';
+import 'reminder_queue/reminder_check_first.dart';
+import 'reminder_queue/reminder_queue_result.dart';
+import 'reminder_queue/reminder_queue_rules.dart';
 import 'reminder_queue_line.dart';
 import 'reminder_queue_mail.dart';
 
@@ -337,45 +339,10 @@ class _ReminderQueueScreenState extends ConsumerState<ReminderQueueScreen> {
                 ),
               ],
               // Their money is held unassigned: not chased, checked FIRST.
-              if (q.checkFirst.isNotEmpty) ...[
-                const SizedBox(height: AppSpacing.md),
-                KitLabel(l10n.reminderQueueCheckFirst),
-                const SizedBox(height: AppSpacing.sm),
-                RowList(
-                  rows: [
-                    for (final c in q.checkFirst)
-                      Padding(
-                        key: ValueKey('reminder-queue-check-${c.customerId}'),
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: AppSpacing.md,
-                          vertical: AppSpacing.sm,
-                        ),
-                        child: Row(
-                          children: [
-                            Expanded(
-                              child: Text(
-                                c.customerName,
-                                style: Theme.of(context).textTheme.titleSmall,
-                              ),
-                            ),
-                            FilledButton.tonal(
-                              key: ValueKey(
-                                'reminder-queue-match-${c.customerId}',
-                              ),
-                              style: FilledButton.styleFrom(
-                                minimumSize: const Size(48, 48),
-                              ),
-                              onPressed: _checking
-                                  ? null
-                                  : () => widget.onMatch(c.customerId),
-                              child: Text(l10n.invoicingActionMatch),
-                            ),
-                          ],
-                        ),
-                      ),
-                  ],
-                ),
-              ],
+              if (q.checkFirst.isNotEmpty)
+                ReminderCheckFirst(customers: q.checkFirst,
+                    // recorder-key-exempt: a section, not a control; each Match button carries its key
+                    onMatch: _checking ? null : widget.onMatch),
               for (final level in q.levels) ...[
                 const SizedBox(height: AppSpacing.md),
                 KitLabel(l10n.reminderQueueLevel(level)),
@@ -404,13 +371,11 @@ class _ReminderQueueScreenState extends ConsumerState<ReminderQueueScreen> {
               onPressed: next == null || _working.value != null || _checking
                   ? null
                   : () => _share(next),
-              child: Text(
-                next != null
-                    ? l10n.reminderQueueShareNext(next.receivable.customerName)
-                    : _checking
-                    ? l10n.reminderQueueShare
-                    : l10n.reminderQueueDoneEmpty,
-              ),
+              child: Text(switch (reminderNextWord(hasNext: next != null, checking: _checking)) {
+                ReminderNextWord.next => l10n.reminderQueueShareNext(next!.receivable.customerName),
+                ReminderNextWord.checking => l10n.reminderQueueShare,
+                ReminderNextWord.done => l10n.reminderQueueDoneEmpty,
+              }),
             ),
           ],
         ),
@@ -439,63 +404,15 @@ class _ReminderQueueScreenState extends ConsumerState<ReminderQueueScreen> {
         ),
       );
 
-  Widget _recordButton(
-    AppLocalizations l10n,
-    QueuedReminder line, {
-    required bool busy,
-  }) => FilledButton.tonal(
-    key: ValueKey('reminder-queue-record-${line.invoiceId}'),
-    style: FilledButton.styleFrom(minimumSize: const Size(48, 48)),
-    onPressed: busy ? null : () => _record(line),
-    child: Text(l10n.reminderQueueRecord),
-  );
-
-  Widget _result(AppLocalizations l10n, ReminderQueue q) {
-    ResultLine line(QueuedReminder l, String detail, String outcome) =>
-        (title: l.receivable.customerName, detail: detail, outcome: outcome);
-    // #3673 — e-mailed and to decide are the server's rows, read again.
-    String mailText(QueuedReminder l) =>
-        queueMailText(l10n, l, _mail.lines.value[l.invoiceId], null) ?? '';
-    final sent = q.shared.length + q.emailed.length;
-    final busy = _working.value != null;
-    return ResultPage(
-      key: const ValueKey('reminder-queue-result'),
-      tone: q.unrecorded.isEmpty && q.toDecide.isEmpty
-          ? ResultTone.ok
-          : ResultTone.partial,
-      title: sent == 0
-          ? l10n.reminderQueueResultNone
-          : q.emailed.isEmpty
-          ? l10n.reminderQueueResultTitle(sent)
-          : l10n.reminderQueueResultSentTitle(sent),
-      subtitle: l10n.reminderQueueResultSubtitle,
-      done: [
-        for (final l in q.shared)
-          line(l, l.receivable.number, l10n.reminderQueueShared),
-        for (final l in q.emailed) line(l, l.receivable.number, mailText(l)),
-      ],
-      // Shared, but the level is not on the invoice: Record, never Share.
-      // An e-mail nobody confirmed: the person decides it.
-      notDone: [
-        for (final l in q.unrecorded)
-          line(l, l.receivable.number, l10n.reminderQueueSharedNotRecorded),
-        for (final l in q.toDecide) line(l, l.receivable.number, mailText(l)),
-      ],
-      notDoneActions: [
-        for (final l in q.unrecorded) _recordButton(l10n, l, busy: busy),
-        for (final l in q.toDecide)
-          FilledButton.tonal(
-            key: ValueKey('reminder-queue-result-arrived-${l.invoiceId}'),
-            onPressed: busy ? null : () => _decide(l, delivered: true),
-            child: Text(l10n.purchaseOrderSendArrived),
-          ),
-      ],
-      notDoneHeading: q.toDecide.isEmpty
-          ? l10n.reminderQueueNotRecordedHeading
-          : l10n.reminderQueueStillOpenHeading,
-      staysNote: l10n.reminderQueueRecordStays,
-      doneLabel: l10n.reminderQueueDone,
-      onDone: () => Navigator.of(context).maybePop(),
-    );
-  }
+  Widget _result(AppLocalizations l10n, ReminderQueue q) => ReminderQueueResult(
+        queue: q,
+        // #3673 — e-mailed and to decide are the server's rows, read again.
+        mailText: (l) => queueMailText(l10n, l, _mail.lines.value[l.invoiceId], null) ?? '',
+        busy: _working.value != null,
+        actions: (
+          record: _record,
+          arrived: (l) => _decide(l, delivered: true),
+          done: () => Navigator.of(context).maybePop(),
+        ),
+      );
 }
