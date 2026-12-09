@@ -91,7 +91,7 @@ function additionState(a){const fs=a.features.filter(k=>k in S.features&&availab
 function setAddition(id,v){const a=ADDITIONS.find(x=>x.id===id);if(!a)return;for(const k of a.features)if(k in S.features&&availableHere(k))S.features[k]=v}
 function legacyAdditionsOf(vec){const out=[];for(const[p,byLevel]of Object.entries(LEVELS.legacyAdditions||{}))for(const[l,ids]of Object.entries(byLevel))if(vec[p]&&levelRank(p,vec[p])>=levelRank(p,l))out.push(...ids);return out}
 const ADDITION_WORDS={door_tablet:'DoorTablet',payment_reminders:'PaymentReminders',carnets:'Carnets',guest_passes:'GuestPasses',report_design:'ReportDesign',stock:'Stock'};
-function additionRows(p){return ADDITIONS.filter(a=>a.process===p&&ADDITION_WORDS[a.id]).map(a=>{const st=additionState(a),w=ADDITION_WORDS[a.id];
+function additionRows(p){return ADDITIONS.filter(a=>p===a.process&&ADDITION_WORDS[a.id]).map(a=>{const st=additionState(a),w=ADDITION_WORDS[a.id];
  return checkbox(JT('setupAddition'+w),JT('setupAddition'+w+'Desc')+(st==='partial'?' '+JT('setupAdditionCustom'):''),st==='on',v=>{setAddition(a.id,v);save()})})}
 const presetOf=now=>Object.keys(LEVELS.presets).find(n=>LEVELS.processes.every(pr=>LEVELS.presets[n][pr.key]===now[pr.key]))||'';
 // What a vector lacks: each chosen level (and those below it) whose needs

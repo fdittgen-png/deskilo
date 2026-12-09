@@ -196,7 +196,7 @@ Il primo non richiede alcun modello. Il secondo è il modello già pronto dell�
 
 **Destinatari:** Proprietario · Comproprietario
 
-Un livello è un passo dentro un processo; un'aggiunta è una capacità che si attiva o disattiva da sola, una volta che il suo processo ha raggiunto il livello richiesto. Sono sei (#3704): **Un tablet all'ingresso** (prenotazioni, dal livello semplice), **Solleciti di pagamento**, **Carnet**, **Pass ospiti** e **Impaginazione dei documenti** (denaro, dalle fatture), e **Magazzino** (acquisti, dalle spese). Si trovano nella sezione avanzata, ciascuna sotto il suo processo, con il suo interruttore e una frase su ciò che fa.
+Un livello è un passo dentro un processo; un'aggiunta è una capacità che si attiva o disattiva da sola, una volta che il suo processo ha raggiunto il livello richiesto. Sono sei: **Un tablet all'ingresso** (prenotazioni, dal livello semplice), **Solleciti di pagamento**, **Carnet**, **Pass ospiti** e **Impaginazione dei documenti** (denaro, dalle fatture), e **Magazzino** (acquisti, dalle spese). Si trovano nella sezione avanzata, ciascuna sotto il suo processo, con il suo interruttore e una frase su ciò che fa.
 
 - **Personalizzato.** Quando solo alcune funzioni di un'aggiunta sono attive, lo indica e resta così finché non la cambia: rispondere alle domande o cambiare un livello non la tocca mai.
 - **Proposto.** Emettere fatture propone le quattro aggiunte del denaro; ciascuna resta disattivata finché non la attiva.

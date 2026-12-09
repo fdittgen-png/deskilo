@@ -88,13 +88,13 @@ final List<SetupAddition> setupAdditions = [
     'stock',
     process: SetupProcess.purchases,
     needs: 'expenses',
-    features: stockAdditionFeatures(),
+    features: _stockAdditionFeatures(),
   ),
 ];
 
 /// The stock addition: `stockManagement` and every feature whose parent chain reaches it, read from the manifest (a
 /// stock child joins by its own manifest entry, never by a list here).
-Set<WorkspaceFeature> stockAdditionFeatures() {
+Set<WorkspaceFeature> _stockAdditionFeatures() {
   bool reaches(WorkspaceFeature f) {
     for (WorkspaceFeature? p = f; p != null; p = featureManifest[p]?.requires) {
       if (p == WorkspaceFeature.stockManagement) return true;

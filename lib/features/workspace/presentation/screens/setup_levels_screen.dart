@@ -237,21 +237,14 @@ class _SetupLevelsScreenState extends ConsumerState<SetupLevelsScreen> {
                   recommended: recommended,
                   busy: _busy,
                   chosenAny: _chosen.isNotEmpty,
-                  // #3704 -- a preset keeps the additions its levels carried; the way back drops the switched ones
-                  onPreset: (levels) {
-                    _choose(levels);
-                    setState(() {
-                      _additions.clear();
-                      if (levels != null) _additions.addAll({for (final id in setupLegacyAdditionsOf(levels)) id: true});
-                    });
-                  },
-                  onLevel: (p, level) => setState(() => _chosen[p] = level),
+                  onPreset: _choose,
+                  onLevel: (p, level) => _edit(() => _chosen[p] = level),
                   onSeeDemo: (route) => _seeDemo(route, workspace.id),
                   additions: currentSetupAdditions(stored, country: country),
                   requested: requested,
                   suggested: asked.suggested,
                   conflicts: change.conflicts,
-                  onAddition: (id, {required on}) => setState(() => _additions[id] = on),
+                  onAddition: (id, {required on}) => _edit(() => _additions[id] = on),
                 ),
                 for (final gap in gaps)
                   InlineBanner(
@@ -281,10 +274,19 @@ class _SetupLevelsScreenState extends ConsumerState<SetupLevelsScreen> {
     );
   }
 
+  /// One choice of the advanced section: a level or an addition (never while saving).
+  void _edit(VoidCallback change) {
+    if (!_busy) setState(change);
+  }
+
   void _choose(SetupLevelVector? levels) => setState(() {
     _chosen
       ..clear()
       ..addAll(levels ?? {});
+    // #3704 -- a preset keeps the additions its levels carried; the way back drops the switched ones
+    _additions
+      ..clear()
+      ..addAll({if (levels != null) for (final id in setupLegacyAdditionsOf(levels)) id: true});
     if (levels == null) _answered = true;
     if (levels == null) _touched.addAll(setupQuestions);
   });

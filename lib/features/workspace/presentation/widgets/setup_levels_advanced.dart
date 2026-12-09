@@ -127,32 +127,24 @@ class SetupLevelsAdvanced extends StatelessWidget {
     return SwitchListTile(
       key: ValueKey('setup-addition-${a.id}'),
       contentPadding: const EdgeInsetsDirectional.only(start: AppSpacing.lg),
-      title: Text(setupAdditionName(l10n, a.id)),
-      subtitle: Text([setupAdditionSentence(l10n, a.id), ?note].join('\n')),
+      title: Text(_name(l10n, a.id)),
+      subtitle: Text([_sentence(l10n, a.id), ?note].join('\n')),
       value: on,
       onChanged: busy ? null : (v) => onAddition(a.id, on: v),
     );
   }
 }
 
-/// What an addition is called.
-String setupAdditionName(AppLocalizations l10n, String id) => switch (id) {
-  'door_tablet' => l10n.setupAdditionDoorTablet,
-  'payment_reminders' => l10n.setupAdditionPaymentReminders,
-  'carnets' => l10n.setupAdditionCarnets,
-  'guest_passes' => l10n.setupAdditionGuestPasses,
-  'report_design' => l10n.setupAdditionReportDesign,
-  'stock' => l10n.setupAdditionStock,
-  _ => l10n.setupAdditionUnsupported,
+/// What each addition is called and what it lets the business do; an id this app does not know reads as unsupported.
+final Map<String, (String Function(AppLocalizations) name, String Function(AppLocalizations) sentence)> _words = {
+  'door_tablet': ((l) => l.setupAdditionDoorTablet, (l) => l.setupAdditionDoorTabletDesc),
+  'payment_reminders': ((l) => l.setupAdditionPaymentReminders, (l) => l.setupAdditionPaymentRemindersDesc),
+  'carnets': ((l) => l.setupAdditionCarnets, (l) => l.setupAdditionCarnetsDesc),
+  'guest_passes': ((l) => l.setupAdditionGuestPasses, (l) => l.setupAdditionGuestPassesDesc),
+  'report_design': ((l) => l.setupAdditionReportDesign, (l) => l.setupAdditionReportDesignDesc),
+  'stock': ((l) => l.setupAdditionStock, (l) => l.setupAdditionStockDesc),
 };
 
-/// What an addition lets the business do.
-String setupAdditionSentence(AppLocalizations l10n, String id) => switch (id) {
-  'door_tablet' => l10n.setupAdditionDoorTabletDesc,
-  'payment_reminders' => l10n.setupAdditionPaymentRemindersDesc,
-  'carnets' => l10n.setupAdditionCarnetsDesc,
-  'guest_passes' => l10n.setupAdditionGuestPassesDesc,
-  'report_design' => l10n.setupAdditionReportDesignDesc,
-  'stock' => l10n.setupAdditionStockDesc,
-  _ => l10n.setupAdditionUnsupported,
-};
+String _name(AppLocalizations l10n, String id) => _words[id]?.$1(l10n) ?? l10n.setupAdditionUnsupported;
+
+String _sentence(AppLocalizations l10n, String id) => _words[id]?.$2(l10n) ?? l10n.setupAdditionUnsupported;
