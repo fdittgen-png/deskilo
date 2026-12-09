@@ -378,7 +378,7 @@ Usted pertenece a varios espacios y quiere su propio orden. Los corazones, los g
 
 **Público:** Todos
 
-Un solo calendario reúne las fechas de todas las empresas con las que está vinculado: sus reservas y las clases a las que asiste o que imparte, las solicitudes pendientes y las decisiones tomadas, y las facturas y recordatorios que una empresa le ha enviado, aunque no sea miembro. Su instalación lo ofrece o no.
+Un solo calendario reúne las fechas de todas las empresas con las que está vinculado: sus reservas y las clases a las que asiste o que imparte, las solicitudes pendientes y las decisiones tomadas, y las facturas y recordatorios que una empresa le ha enviado, aunque no sea miembro. Su instalación lo ofrece o no: su operador lo activa en [Perfiles](https://fdittgen-png.github.io/deskilo/#/profiles) → **Todos los espacios (operador de la plataforma)** → **Funciones de esta instalación** → **Su calendario**.
 
 **Pasos**
 
@@ -392,10 +392,13 @@ En una pantalla ancha (una tableta en horizontal o un ordenador), las empresas y
 
 **Su calendario en otro lugar.** El botón de descarga de arriba guarda las fechas en pantalla como un archivo de calendario (.ics) que Outlook, Calendario de Apple o Google Calendar importan, cada fecha completa. Para mantener otro calendario al día, toque **Suscribirse desde otro calendario** y **Crear mi dirección**: muestra **Solo horas ocupadas** (cuándo está ocupado, con la palabra «Ocupado», y nada más), salvo que elija **Cada fecha completa**. La dirección se muestra una sola vez: **Copiar la dirección** y añádala como suscripción en su otro calendario. Sigue lo que cambia aquí. **Nueva dirección** la sustituye (la actual deja de funcionar) y **Eliminar la dirección** la termina.
 
+**Reuniones.** Para reunirse con personas fuera de cualquier negocio, toque **Nueva reunión** (el icono de personas arriba): indique **Qué**, el **Día**, cuándo **Empieza** y **Termina**, **Dónde** o un **Enlace para unirse** (una dirección que empieza por https://), una **Nota**, e **Invitar a personas**. Puede invitar a las personas con quienes comparte un negocio y que lo permiten. La reunión entra en el calendario de cada invitado, que la abre para **Aceptar** o **Rechazar**; una reunión rechazada sale de su calendario. Abra una reunión que organiza para ver la respuesta de cada invitado, para **Cambiar la reunión** (una nueva hora pregunta de nuevo a cada invitado) o para **Cancelarla**: sigue en el calendario de cada invitado, marcada **Cancelada**, hasta que el invitado la rechace. Un invitado ve a los demás invitados cuyo nombre puede ver, y solo el número de los demás. Su dirección de suscripción lleva las reuniones que organiza o ha aceptado.
+
 **Conviene saber**
 
 - Una factura recibida muestra su número y su importe. No se muestra nada más de esa empresa.
 - Solo usted lee su calendario. Un asistente que actúa por usted no lo lee.
+- Un asistente que actúa por usted no puede crear, cambiar ni responder a una reunión.
 - Si las fechas no pueden leerse, el calendario lo dice y ofrece **Reintentar**.
 
 **Véase también:** [Mantener sus espacios en orden](#mantener-sus-espacios-en-orden)

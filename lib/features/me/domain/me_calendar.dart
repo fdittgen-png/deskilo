@@ -14,6 +14,9 @@ enum MeCalendarKind {
   invoice('invoice'),
   invoiceDue('invoice_due'),
   reminder('reminder'),
+
+  /// #4735 M3 -- a meeting the person organises or is invited to: of no business.
+  meeting('meeting'),
   unknown('');
 
   const MeCalendarKind(this.wire);
@@ -54,9 +57,10 @@ class MeCalendarItem {
 
   final MeCalendarKind kind;
   final String id;
+  /// Empty for a date of no business (a meeting).
   final String businessId;
 
-  /// The business's name.
+  /// The business's name; empty for a date of no business.
   final String business;
 
   /// Whether the person is a member of that business: a member opens its page, anyone else the document received.

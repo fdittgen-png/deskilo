@@ -14,6 +14,7 @@ import '../../directory/providers/admission_requests_provider.dart';
 import '../../directory/providers/pending_admissions_provider.dart';
 import '../../reservations/providers/reservation_providers.dart';
 import '../../workspace/domain/workspace_feature.dart';
+import '../../workspace/providers/instance_providers.dart';
 import '../application/account_favorite.dart';
 import '../application/me_actions.dart';
 import '../application/my_reservation_sources.dart';
@@ -23,10 +24,12 @@ import '../data/host_workspace_export_repository.dart';
 import '../data/supabase_linked_me_repository.dart';
 import '../data/supabase_me_calendar_feed_repository.dart';
 import '../data/supabase_me_calendar_repository.dart';
+import '../data/supabase_me_meeting_repository.dart';
 import '../data/supabase_me_repository.dart';
 import '../domain/linked_me_repository.dart';
 import '../domain/me_calendar.dart';
 import '../domain/me_calendar_feed.dart';
+import '../domain/me_meeting.dart';
 import '../domain/me_repository.dart';
 import '../domain/my_spaces.dart';
 import '../domain/personal_export.dart';
@@ -232,11 +235,11 @@ AccountFavoriteCommand accountFavoriteCommand(Ref ref) =>
       reloadAccount: () => ref.refresh(personalWorkspaceRefsProvider.future),
     );
 
-/// #4735 -- `meCalendar` is a platform flag read from the registry the installation serves, as `personalShell` is: the
+/// #4735 -- `meCalendar` is one of the installation's own flags (installation_features_v1), as `personalShell` is: the
 /// person's layer is the installation's decision, never the business in view. The Demo's installation states it on.
 /// Whether the installation offers the person's own calendar.
 final meCalendarEnabledProvider = Provider<bool>(
-  (ref) => effectiveFeatures(resolveEnabledFeatures(platformFeaturesOnByDefault)).contains(WorkspaceFeature.meCalendar),
+  (ref) => ref.watch(installationFeatureOnProvider(WorkspaceFeature.meCalendar)),
 );
 
 final meCalendarRepositoryProvider = Provider<MeCalendarRepository>(
@@ -246,4 +249,9 @@ final meCalendarRepositoryProvider = Provider<MeCalendarRepository>(
 /// #4735 M2 -- where the person's calendar address is kept (the Demo keeps it in memory).
 final meCalendarFeedRepositoryProvider = Provider<MeCalendarFeedRepository>(
   (ref) => SupabaseMeCalendarFeedRepository(ref.watch(personalClientProvider)),
+);
+
+/// #4735 M3 -- where the person's meetings are set and read (the Demo keeps them in memory).
+final meMeetingRepositoryProvider = Provider<MeMeetingRepository>(
+  (ref) => SupabaseMeMeetingRepository(ref.watch(personalClientProvider)),
 );

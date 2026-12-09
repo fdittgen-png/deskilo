@@ -166,7 +166,7 @@ void main() {
     final read = await readMeCalendar(calendar, DateTime(2026, 5, 11), DateTime(2026, 5, 18));
     expect(read, hasLength(450));
     expect(calendar.asked, hasLength(3), reason: 'two full pages, then the last');
-    expect(MeCalendarKind.of('meeting'), MeCalendarKind.unknown);
+    expect(MeCalendarKind.of('gathering'), MeCalendarKind.unknown);
     expect(MeCalendarKind.of('invoice_due'), MeCalendarKind.invoiceDue);
     expect(MeCalendarKind.invoiceDue.received, isTrue);
   });

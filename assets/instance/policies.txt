@@ -255,6 +255,8 @@ public.identity_status_assertions.mcp_delegated_deny
 public.identity_status_assertions.personal_native_session
 public.identity_status_outbox.mcp_delegated_deny
 public.identity_status_outbox.personal_native_session
+public.installation_features.mcp_delegated_deny
+public.installation_features.personal_native_session
 public.installation_identity.identity_public_installation
 public.installation_identity.mcp_delegated_deny
 public.installation_identity.personal_native_session
@@ -358,6 +360,10 @@ public.mcp_runtime.personal_native_session
 public.mcp_usage.mcp_delegated_deny
 public.me_calendar_feeds.mcp_delegated_deny
 public.me_calendar_feeds.personal_native_session
+public.me_meeting_guests.mcp_delegated_deny
+public.me_meeting_guests.personal_native_session
+public.me_meetings.mcp_delegated_deny
+public.me_meetings.personal_native_session
 public.member_badges.mcp_delegated_deny
 public.member_badges.member_badges_select
 public.member_credit_uses.mcp_delegated_deny

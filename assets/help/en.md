@@ -361,7 +361,7 @@ You belong to several spaces and want your own order. Hearts, groups, stars and 
 
 **Audience:** Everyone
 
-One calendar holds the dates of every business you are connected to: your bookings and the classes you attend or teach, the requests you are waiting on and the decisions taken on them, and the invoices and reminders a business sent you even where you are not a member. Your installation offers it or not.
+One calendar holds the dates of every business you are connected to: your bookings and the classes you attend or teach, the requests you are waiting on and the decisions taken on them, and the invoices and reminders a business sent you even where you are not a member. Your installation offers it or not: its platform owner switches it on in [Profiles](app:/profiles) → **Every workspace (platform owner)** → **Features of this installation** → **Your calendar**.
 
 **Steps**
 
@@ -375,10 +375,13 @@ On a wide screen (a tablet on its side or a computer), the businesses and the gr
 
 **Your calendar elsewhere.** The download button at the top saves the dates on screen as a calendar file (.ics) that Outlook, Apple Calendar or Google Calendar imports, every date in full. To keep another calendar up to date instead, tap **Subscribe from another calendar** and **Make my address**: it shows **Busy times only** (when you are taken, called "Busy", and nothing else) unless you choose **Every date in full**. The address is shown once: **Copy the address** and add it to your other calendar as a subscription. It follows what changes here. **New address** replaces it (the current one stops working), and **Remove the address** ends it.
 
+**Meetings.** To meet people outside any business, tap **New meeting** (the people icon at the top): say **What**, the **Day**, when it **Starts** and **Ends**, **Where** or a **Link to join** (an address starting with https://), a **Note**, and **Invite people**. You can invite the people you share a business with who allow it. The meeting enters each guest's calendar, who opens it to **Accept** or **Decline** it; a declined meeting leaves their calendar. Open a meeting you organise to see each guest's answer, to **Change the meeting** (a new time asks every guest again) or to **Call it off**: it stays in every guest's calendar, marked **Called off**, until the guest declines it. A guest sees the other guests whose name they may see, and only the number of the others. Your subscription address carries the meetings you organise or accepted.
+
 **Good to know**
 
 - An invoice you received shows its number and its amount. Nothing else of that business is shown.
 - Only you read your calendar. An assistant acting for you does not.
+- An assistant acting for you cannot set, change or answer a meeting.
 - If the dates cannot be read, the calendar says so and offers **Try again**.
 
 **See also:** [Keep your spaces in order](help:user.me.organise)
