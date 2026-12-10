@@ -69,6 +69,20 @@ cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$here/../../main" \
 cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$here/../../main" -I"$here/stubs" \
   "$here/wifi_order_test.c" "$here/../../main/wifi_order.c" "$here/../../main/cfg.c" "$here/../../main/server_url.c" "$here/stubs/nvs_host.c" -o "$out/wifi_order_test"
 "$out/wifi_order_test"
+# #4460 (E09) -- an update's rules: the manifest judged against the board, the restart held while money or the drawer is in
+# flight, and the new image proven or rolled back within bounded attempts
+ota="$here/../../components/ota"
+cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$ota" -I"$idf/components/json/cJSON" \
+  "$here/manifest_validation_test.c" "$ota/update_manifest.c" "$idf/components/json/cJSON/cJSON.c" -o "$out/manifest_validation_test"
+"$out/manifest_validation_test" "$here/fixtures/update_manifest.json"
+# #4460 -- the release package: signature, slot sizes, release identity (keys made for the run only)
+python3 "$here/../../tools/package_release_test.py"
+cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$ota" \
+  "$here/ota_activation_guard_test.c" "$ota/update_controller.c" -o "$out/ota_activation_guard_test"
+"$out/ota_activation_guard_test"
+cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$ota" \
+  "$here/ota_health_state_test.c" "$ota/boot_health.c" "$ota/update_controller.c" -o "$out/ota_health_state_test"
+"$out/ota_health_state_test"
 # #4474 -- the flash guard: an image of another board profile than the one a board is registered with is refused
 python3 "$here/../../../../tools/till_flash_test.py"
 # #4466 -- what the provisioning tool writes: up to three networks, each key within what the flash holds
