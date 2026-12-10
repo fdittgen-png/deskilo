@@ -5,6 +5,7 @@
 // sent. From the calendar the person sets a meeting with a guest; a guest accepts the meeting they open; its organiser
 // calls it off after saying so. The Demo keeps them: a new time asks every guest again, a declined meeting leaves the
 // guest's calendar.
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/demo_me_meetings.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/time/clock.dart';
@@ -168,10 +169,10 @@ void main() {
         return commands.save(_draft(), now: _now);
       }
 
-      expect(await refused('DKN02', 'meeting_count'), MeMeetingSaved.tooMany);
-      expect(await refused('DKN02', 'meeting_past'), MeMeetingSaved.past);
-      expect(await refused('DKN04', 'meeting_not_found'), MeMeetingSaved.gone);
-      expect(await refused('DKN03', 'guest_unavailable'), MeMeetingSaved.guestUnavailable);
+      expect(await refused(DkCode.dkn02, 'meeting_count'), MeMeetingSaved.tooMany);
+      expect(await refused(DkCode.dkn02, 'meeting_past'), MeMeetingSaved.past);
+      expect(await refused(DkCode.dkn04, 'meeting_not_found'), MeMeetingSaved.gone);
+      expect(await refused(DkCode.dkn03, 'guest_unavailable'), MeMeetingSaved.guestUnavailable);
       expect(await refused('XX000', ''), MeMeetingSaved.failed);
     });
 

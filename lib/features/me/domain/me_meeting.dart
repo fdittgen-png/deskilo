@@ -134,7 +134,7 @@ Set<MeMeetingProblem> meMeetingProblems(MeMeetingDraft draft, {required DateTime
       MeMeetingProblem.ends,
     if (!keptTimes && (draft.startsAt.isBefore(now.subtract(const Duration(hours: 1))) || !draft.endsAt.isAfter(now)))
       MeMeetingProblem.starts,
-    if (link.isNotEmpty && (!meMeetingLinkIsAddress(link) || link.length > meMeetingMaxLink)) MeMeetingProblem.link,
+    if (link.isNotEmpty && (!_linkIsAddress(link) || link.length > meMeetingMaxLink)) MeMeetingProblem.link,
     if (draft.place.length > meMeetingMaxPlace) MeMeetingProblem.place,
     if (draft.note.length > meMeetingMaxNote) MeMeetingProblem.note,
     if (draft.guests.toSet().length > meMeetingMaxGuests) MeMeetingProblem.guests,
@@ -142,7 +142,7 @@ Set<MeMeetingProblem> meMeetingProblems(MeMeetingDraft draft, {required DateTime
 }
 
 /// #4807 -- a meeting link is an https address with a host and no space: `https://` alone or `https://my room` is not.
-bool meMeetingLinkIsAddress(String link) {
+bool _linkIsAddress(String link) {
   final uri = Uri.tryParse(link);
   return !link.contains(RegExp(r'\s')) && uri != null && uri.scheme == 'https' && uri.host.isNotEmpty;
 }

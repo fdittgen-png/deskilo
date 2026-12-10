@@ -86,7 +86,7 @@ class _MeetingBody extends ConsumerWidget {
           subtitle: Text(
             l10n.meMeetingFromTo(
               format.time(m.startsAt),
-              _sameDay(m.startsAt, m.endsAt) ? format.time(m.endsAt) : '${format.date(m.endsAt)} ${format.time(m.endsAt)}',
+              format.date(m.startsAt) == format.date(m.endsAt) ? format.time(m.endsAt) : '${format.date(m.endsAt)} ${format.time(m.endsAt)}',
             ),
           ),
         ),
@@ -192,9 +192,3 @@ String _answerWord(AppLocalizations l10n, MeMeetingAnswer a) => switch (a) {
   MeMeetingAnswer.declined => l10n.meMeetingAnswerDeclined,
   MeMeetingAnswer.unknown => '',
 };
-
-/// Whether [a] and [b] fall on the same day of the person's wall clock.
-bool _sameDay(DateTime a, DateTime b) {
-  final x = a.toLocal(), y = b.toLocal();
-  return x.year == y.year && x.month == y.month && x.day == y.day;
-}
