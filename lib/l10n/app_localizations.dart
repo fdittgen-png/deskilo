@@ -9389,6 +9389,18 @@ abstract class AppLocalizations {
   /// **'Blocked people'**
   String get blockedPeopleTitle;
 
+  /// #4810 error when unblocking a person failed.
+  ///
+  /// In en, this message translates to:
+  /// **'This person could not be unblocked. Try again.'**
+  String get blockedUnblockFailed;
+
+  /// #4810 a blocked person whose name is unknown, instead of their id.
+  ///
+  /// In en, this message translates to:
+  /// **'Unnamed person'**
+  String get blockedUnnamed;
+
   /// #4517 a cashier authorizes a till board
   ///
   /// In en, this message translates to:
@@ -26323,11 +26335,35 @@ abstract class AppLocalizations {
   /// **'Make admin'**
   String get groupMakeAdmin;
 
+  /// #4810 the label of a group's name field.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get groupNameLabel;
+
+  /// #4810 a group name left blank.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the group a name.'**
+  String get groupNameNeeded;
+
+  /// #4810 a group name another group (one of mine, Favorites or Other) already has.
+  ///
+  /// In en, this message translates to:
+  /// **'A group already has this name.'**
+  String get groupNameTaken;
+
   /// messenger: creating a group of people
   ///
   /// In en, this message translates to:
   /// **'Add at least one person.'**
   String get groupNeedsPeople;
+
+  /// #4810 title of the dialog that creates one of my groups.
+  ///
+  /// In en, this message translates to:
+  /// **'New group'**
+  String get groupNewTitle;
 
   /// messenger: creating a group of people
   ///
@@ -49560,6 +49596,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This profile is not public.'**
   String get publicPersonUnavailable;
+
+  /// #4810 error when publishing or withdrawing the public profile failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your public profile could not be changed. Try again.'**
+  String get publicProfileChangeFailed;
 
   /// Public profile: Contacts.
   ///

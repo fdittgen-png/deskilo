@@ -136,15 +136,19 @@ class _WorkspaceExportRowState extends ConsumerState<_WorkspaceExportRow> {
       _busy = true;
       _last = null;
     });
-    final outcome = await ref
-        .read(workspaceExportCommandProvider)
-        .run(widget.source, principal: _principal);
-    if (!mounted) return;
-    setState(() => _last = outcome);
-    if (outcome is WorkspaceExportReady) {
-      await _deliver(outcome.export);
+    // #4810 -- the button comes back whatever the export or its delivery does, a throw included
+    try {
+      final outcome = await ref
+          .read(workspaceExportCommandProvider)
+          .run(widget.source, principal: _principal);
+      if (!mounted) return;
+      setState(() => _last = outcome);
+      if (outcome is WorkspaceExportReady) {
+        await _deliver(outcome.export);
+      }
+    } finally {
+      if (mounted) setState(() => _busy = false);
     }
-    if (mounted) setState(() => _busy = false);
   }
 
   Future<void> _deliver(WorkspaceExport export) async {

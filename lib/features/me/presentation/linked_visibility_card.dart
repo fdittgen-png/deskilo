@@ -153,8 +153,11 @@ class LinkedVisibilityCard extends ConsumerWidget {
         offered = true;
         return draft.choice;
       },
-      save: (choice, _) async {
-        await ref.read(meActionsProvider).chooseOn(source, field, choice);
+      // #4810 -- checked against what the person saw, as at home
+      save: (choice, expected) async {
+        await ref
+            .read(meActionsProvider)
+            .chooseOn(source, field, choice, expected: expected);
         done = true;
       },
     );

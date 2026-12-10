@@ -3304,6 +3304,8 @@
   "blockedPeopleEmpty": "Non ha bloccato nessuno.",
   "blockedPeopleHint": "Una persona bloccata non può vederla né scriverle, e Lei non può vedere né raggiungere quella persona.",
   "blockedPeopleTitle": "Persone bloccate",
+  "blockedUnblockFailed": "Non è stato possibile sbloccare questa persona. Riprovi.",
+  "blockedUnnamed": "Persona senza nome",
   "boardCashierAsks": "Chiede un cassiere",
   "boardCashierAuthorized": "Il terminale vende a Suo nome fino alle {time}.",
   "boardCashierEnd": "Terminare",
@@ -9793,10 +9795,14 @@
   "@groupMakeAdmin": {
     "description": "workspace groups: rename, description, admins, info"
   },
+  "groupNameLabel": "Nome",
+  "groupNameNeeded": "Dia un nome al gruppo.",
+  "groupNameTaken": "Un gruppo ha già questo nome.",
   "groupNeedsPeople": "Aggiunga almeno una persona.",
   "@groupNeedsPeople": {
     "description": "messenger: creating a group of people"
   },
+  "groupNewTitle": "Nuovo gruppo",
   "groupPeople": "Persone del gruppo",
   "@groupPeople": {
     "description": "messenger: creating a group of people"
@@ -17684,6 +17690,7 @@
   "publicPageHoursFollow": "Gli orari seguono la disponibilità configurata e il fuso orario di questa attività.",
   "publicPageHoursNoteHelp": "Descriva gli orari abituali nel fuso dell’attività. Lasci vuoto se non vengono pubblicati.",
   "publicPersonUnavailable": "Questo profilo non è pubblico.",
+  "publicProfileChangeFailed": "Non è stato possibile modificare il suo profilo pubblico. Riprovi.",
   "publicProfileContacts": "Opzioni di contatto",
   "publicProfileCopied": "Link copiato.",
   "publicProfileCopy": "Copia il link",
