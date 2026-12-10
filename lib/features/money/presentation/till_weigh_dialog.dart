@@ -111,6 +111,7 @@ class _WeighDialogState extends State<_WeighDialog> {
               controller: _weight,
               label: l10n.tillWeightTitle(unit),
               helper: l10n.tillWeightHint,
+              error: _error, // #4874 -- a missing or zero weight is said here
               keyboardType: const TextInputType.numberWithOptions(decimal: true),
               inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]'))],
               autofocus: true,
