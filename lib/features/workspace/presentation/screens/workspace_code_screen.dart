@@ -255,25 +255,7 @@ class _WorkspaceCodeScreenState extends ConsumerState<WorkspaceCodeScreen> {
                   ),
                 ),
               ] else ...[
-              // #4879 -- the Demo's code joins nobody on a server: no QR names one, a sentence says so instead
-              if (demo)
-                Text(
-                  key: const ValueKey('workspace-code-demo-no-qr'),
-                  l10n.workspaceCodeDemoNoQr,
-                  textAlign: TextAlign.center,
-                )
-              else
-              Container(
-                color: Colors.white,
-                padding: AppSpacing.lgAll,
-                child: QrImageView(
-                  data: payload,
-                  // The invite URL doubles as the screen-reader
-                  // description — it names the role the QR grants.
-                  semanticsLabel: payload,
-                  size: 240,
-                ),
-              ),
+              _CodeImage(demo: demo, payload: payload),
               const SizedBox(height: AppSpacing.xl),
               // Selectable so the owner can copy the ID with a long
               // press too, not only via the Copy button.
@@ -328,15 +310,7 @@ class _WorkspaceCodeScreenState extends ConsumerState<WorkspaceCodeScreen> {
                 ],
               ),
               const SizedBox(height: AppSpacing.md),
-              if (!demo)
-              OutlinedButton.icon(
-                key: const ValueKey('workspace-code-share-png'),
-                onPressed: () => _sharePng(context, code, payload),
-                icon: const Icon(Icons.image_outlined),
-                label: Text(
-                  l10n.workspaceCodeSharePng,
-                ),
-              ),
+              _ShareImageButton(demo: demo, onPressed: () => _sharePng(context, code, payload)),
               if (isAdminInvite) ...[
                 const SizedBox(height: AppSpacing.md),
                 // Each admin invitation is single-use — mint the next
@@ -378,4 +352,49 @@ class _WorkspaceCodeScreenState extends ConsumerState<WorkspaceCodeScreen> {
       ),
     );
   }
+}
+
+/// #4879 -- the code's QR code; in the Demo, whose code exists nowhere else, a sentence in its place: no QR code names
+/// a server with it.
+class _CodeImage extends StatelessWidget {
+  const _CodeImage({required this.demo, required this.payload});
+
+  final bool demo;
+  final String payload;
+
+  @override
+  Widget build(BuildContext context) => demo
+      ? Text(
+          key: const ValueKey('workspace-code-demo-no-qr'),
+          context.l10n.workspaceCodeDemoNoQr,
+          textAlign: TextAlign.center,
+        )
+      : Container(
+          color: Colors.white,
+          padding: AppSpacing.lgAll,
+          child: QrImageView(
+            data: payload,
+            // The invite URL doubles as the screen-reader description -- it names the role the QR grants.
+            semanticsLabel: payload,
+            size: 240,
+          ),
+        );
+}
+
+/// #4879 -- the QR code shared as an image; none in the Demo.
+class _ShareImageButton extends StatelessWidget {
+  const _ShareImageButton({required this.demo, required this.onPressed});
+
+  final bool demo;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) => demo
+      ? const SizedBox.shrink()
+      : OutlinedButton.icon(
+          key: const ValueKey('workspace-code-share-png'),
+          onPressed: onPressed,
+          icon: const Icon(Icons.image_outlined),
+          label: Text(context.l10n.workspaceCodeSharePng),
+        );
 }

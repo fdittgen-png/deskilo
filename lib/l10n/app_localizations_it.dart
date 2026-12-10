@@ -52350,7 +52350,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get workspaceCodeDemoNoQr =>
-      'Nella demo questo codice non fa entrare nessuno. Il vostro spazio mostra il codice QR che i coworker scansionano.';
+      'Nella demo questo codice non fa entrare nessuno. Il Suo spazio di lavoro mostra il codice QR che i coworker scansionano.';
 
   @override
   String get workspaceCodeEdit => 'Cambia l\'ID dello spazio';
