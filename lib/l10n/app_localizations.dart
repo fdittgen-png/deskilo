@@ -3062,6 +3062,48 @@ abstract class AppLocalizations {
   /// **'Add closure day'**
   String get availabilityAddClosure;
 
+  /// #2833 shown apart: a session without its minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'not compared: no duration stated'**
+  String get availabilityApartCoveredTime;
+
+  /// #2833 shown apart: eligibility not stated.
+  ///
+  /// In en, this message translates to:
+  /// **'not compared: who may take it is not stated'**
+  String get availabilityApartEligibility;
+
+  /// #2833 shown apart: the quote expired.
+  ///
+  /// In en, this message translates to:
+  /// **'not compared: the quote expired'**
+  String get availabilityApartExpired;
+
+  /// #2833 shown apart: mandatory fees not stated.
+  ///
+  /// In en, this message translates to:
+  /// **'not compared: fees not stated'**
+  String get availabilityApartFees;
+
+  /// #2833 shown apart: for how many is not stated.
+  ///
+  /// In en, this message translates to:
+  /// **'not compared: no party size stated'**
+  String get availabilityApartPartySize;
+
+  /// #2833 shown apart: what is offered is not stated.
+  ///
+  /// In en, this message translates to:
+  /// **'not compared: no resource stated'**
+  String get availabilityApartResource;
+
+  /// #2833 an offer shown apart because its unit is not stated.
+  ///
+  /// In en, this message translates to:
+  /// **'not compared: no unit stated'**
+  String get availabilityApartUnit;
+
   /// Section header above the list of one-off closure days
   ///
   /// In en, this message translates to:
@@ -3169,6 +3211,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open weekdays'**
   String get availabilityOpenWeekdays;
+
+  /// #2833 outcome: the business has room, quoted price.
+  ///
+  /// In en, this message translates to:
+  /// **'Available'**
+  String get availabilityOutcomeAvailable;
+
+  /// #2833 outcome: the business's answer or quote no longer holds.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer expired: search again'**
+  String get availabilityOutcomeExpired;
+
+  /// #2833 outcome: the business has room; the price is its published rate, not a quote.
+  ///
+  /// In en, this message translates to:
+  /// **'Available, list price'**
+  String get availabilityOutcomeIndicative;
+
+  /// #2833 outcome: the business checked and has no room.
+  ///
+  /// In en, this message translates to:
+  /// **'No room for these dates'**
+  String get availabilityOutcomeUnavailable;
+
+  /// #2833 outcome: the business did not answer in time.
+  ///
+  /// In en, this message translates to:
+  /// **'Did not answer'**
+  String get availabilityOutcomeUnreachable;
+
+  /// #2833 outcome: the business does not answer this question.
+  ///
+  /// In en, this message translates to:
+  /// **'Does not answer this search'**
+  String get availabilityOutcomeUnsupported;
+
+  /// #2833 Discover action that opens the availability search over the listed businesses.
+  ///
+  /// In en, this message translates to:
+  /// **'Search these businesses for availability'**
+  String get availabilitySearchAction;
+
+  /// #2833 marks the cheapest quoted current offer of a comparable group.
+  ///
+  /// In en, this message translates to:
+  /// **'Cheapest'**
+  String get availabilitySearchCheapest;
+
+  /// #2833 the dates field.
+  ///
+  /// In en, this message translates to:
+  /// **'Dates'**
+  String get availabilitySearchDates;
+
+  /// #2833 banner: some businesses did not answer; never the same sentence as no results.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 business did not answer: this search is incomplete.} other{{count} businesses did not answer: this search is incomplete.}}'**
+  String availabilitySearchIncomplete(int count);
+
+  /// #2833 shown when the page has no businesses to ask.
+  ///
+  /// In en, this message translates to:
+  /// **'Search the directory first: the businesses it lists are the ones asked.'**
+  String get availabilitySearchNoHosts;
+
+  /// #2833 no business that answered has room; never said for an incomplete search alone.
+  ///
+  /// In en, this message translates to:
+  /// **'None of the businesses that answered has room for these dates.'**
+  String get availabilitySearchNoneFound;
+
+  /// #2833 what the answers did not check.
+  ///
+  /// In en, this message translates to:
+  /// **'Each business confirms its opening hours, rules and approval when you book. A search books nothing.'**
+  String get availabilitySearchNotChecked;
+
+  /// #2833 opens the business's public page from its result.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get availabilitySearchOpenHost;
+
+  /// #2833 the party size field.
+  ///
+  /// In en, this message translates to:
+  /// **'For how many people'**
+  String get availabilitySearchParty;
+
+  /// #2833 error under the party size field.
+  ///
+  /// In en, this message translates to:
+  /// **'Between 1 and 1000 people'**
+  String get availabilitySearchPartyProblem;
+
+  /// #2833 button that opens the date range picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the dates'**
+  String get availabilitySearchPickDates;
+
+  /// #2833 the resource type asked for (desk, meeting room, parking, office).
+  ///
+  /// In en, this message translates to:
+  /// **'What'**
+  String get availabilitySearchResource;
+
+  /// #2833 stops a running search; what came back is kept.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get availabilitySearchStop;
+
+  /// #2833 title of the availability search page.
+  ///
+  /// In en, this message translates to:
+  /// **'Search for availability'**
+  String get availabilitySearchTitle;
 
   /// App-bar title of the owner availability editor and its settings tile
   ///
@@ -21765,6 +21927,18 @@ abstract class AppLocalizations {
   /// **'Reservations never checked in or out complete themselves once their time has passed.'**
   String get featureAutoCheckInOutDesc;
 
+  /// #2833 Features screen: what the availability search does and that it books nothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the published businesses whether they have a desk, a room, a parking place or an office free for you, and compare their prices side by side. Each business answers for itself; a search books nothing.'**
+  String get featureAvailabilitySearchDesc;
+
+  /// #2833 Features screen: the person's search of the businesses' own availability, an installation flag.
+  ///
+  /// In en, this message translates to:
+  /// **'Search for availability'**
+  String get featureAvailabilitySearchTitle;
+
   /// #2454 feature availability by country
   ///
   /// In en, this message translates to:
@@ -28374,6 +28548,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your places\' messages'**
   String get inboxSourceWorkspaces;
+
+  /// #4735 explains that these features are the installation's, not a business's
+  ///
+  /// In en, this message translates to:
+  /// **'What this installation offers every person, whatever business they belong to. A business cannot switch these.'**
+  String get installationFeaturesIntro;
+
+  /// #4735 the platform owner's switches for the installation's own features (the person's own layer)
+  ///
+  /// In en, this message translates to:
+  /// **'Features of this installation'**
+  String get installationFeaturesTitle;
 
   /// #2145 assistant onboarding: instanceAccessTitle
   ///
@@ -57774,7 +57960,7 @@ abstract class AppLocalizations {
   /// #2833 the service sheet: the terms a public price is compared by
   ///
   /// In en, this message translates to:
-  /// **'A parking space'**
+  /// **'A parking place'**
   String get serviceOfferResourceParking;
 
   /// #2833 the service sheet: the terms a public price is compared by

@@ -26,6 +26,10 @@ const internalCapabilities = <WorkspaceFeature, String>{
       'Read from the installation registry defaults, never from a workspace '
       '(#2552): a per-workspace switch has no effect until the personal home '
       'publishes its own platform values (#2561, #2563).',
+  WorkspaceFeature.availabilitySearch:
+      'The installation decides it, never a business (#2833, ADR 0055 '
+      'decision 7): the person searches the businesses other installations '
+      'publish, so no process of one business owns it.',
 };
 
 const workspaceProcesses = <WorkspaceProcess>[

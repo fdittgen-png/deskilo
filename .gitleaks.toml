@@ -73,3 +73,10 @@ targetRules = ["generic-api-key"]
 condition = "AND"
 paths = ['''^test/fixtures/till_boards/round_trip\.json$''']
 regexes = ['''^4ca14526b2751b640d549ce7caf8ac39438592211a0ec370064d57666a682ad6$''']
+
+[[allowlists]]
+description = "Typed sequential placeholder in a host-test fixture of an earlier commit (#4466); replaced by a key-free fixture one commit later, never a real key"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['''^firmware/till/test/host/prov_setup_test\.c$''']
+regexes = ['''^sb_publishable_0123456789abcdefABCDEF$''']
