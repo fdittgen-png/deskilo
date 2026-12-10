@@ -53,10 +53,8 @@ import 'lint_sources.dart';
 /// which any widget in it touching a repository fails.
 
 const Set<String> _knownPairs = {
-  // #3634 — the person's sessions are read from the same hosts as their place
-  // bookings: sessions reuses reservations' sources, host resolver and limits;
-  // Me composes the sessions beside the bookings (reservations imports neither).
-  'sessions -> reservations',
+  // #3634 — Me composes the person's sessions beside their place bookings,
+  // and gives the sessions feature the personal home's hosts (mySessionsFromMe).
   'me -> sessions',
   // #4171 — receiving into stock: the stock's put-away of a purchase-order
   // delivery reads the order and its deliveries (money's domain and providers)

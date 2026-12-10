@@ -92,7 +92,6 @@ The direction is the dependency: `a -> b` means files in `a` import `b`. A pair 
 - `reservations -> workspace`
 - `search -> workspace`
 - `sessions -> money`
-- `sessions -> reservations`
 - `sessions -> workspace`
 - `stock -> money`
 - `stock -> workspace`

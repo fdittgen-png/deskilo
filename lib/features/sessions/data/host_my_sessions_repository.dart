@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #3634 PR 3 -- the strict adapter of `my_sessions_page_v1` (1144), beside the one of the place bookings: it asks the
-// host a source names through that host's own verified client (the same resolver, so a host not connected here or
+// host a source names through that host's own verified client (the personal hosts' resolver, so a host not connected here or
 // answering as another installation is refused, never another host's answer), decodes the page strictly and attaches
 // the zone of each business from the same host. A refusal the host raises on purpose is typed; an older host that has
 // no such read says so (unsupported), never zero sessions.
@@ -15,19 +15,17 @@ import '../../../core/data/host_read_rpc.dart';
 import '../../../core/data/paged_fetch.dart';
 import '../../../core/data/server_names.dart';
 import '../../../core/trace/trace_logger.dart';
-import '../../reservations/data/host_my_reservations_repository.dart' show verifiedMyReservationsHost;
-import '../../reservations/domain/my_reservations.dart' show MyReservationsSource;
 import '../domain/my_sessions.dart';
 
 class HostMySessionsRepository implements MySessionsRepository {
   const HostMySessionsRepository({required this.hostOf});
 
   /// The verified host of a source, with its own client.
-  final Future<ResolvedWorkspaceHost> Function(MyReservationsSource source) hostOf;
+  final Future<ResolvedWorkspaceHost> Function(PersonalSource source) hostOf;
 
   @override
-  Future<MySessionsPage> page(MyReservationsSource source, HostQuery query) async {
-    final host = await verifiedMyReservationsHost(hostOf, source);
+  Future<MySessionsPage> page(PersonalSource source, HostQuery query) async {
+    final host = await verifiedPersonalHost(hostOf, source);
     try {
       final page = await _page(host.client, query);
       return page.withZones(await _zones(host.client, page));

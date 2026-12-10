@@ -1,28 +1,41 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #3634 PR 3 -- the person's sessions composed across every host their account names, as their place bookings are:
-// the same sources, the same limits and the same host read loop (core/data/host_read_loop.dart). A host that fails or
-// is not reachable keeps its own state beside the others; another account never sees what was read for this one.
+// the same host read loop (core/data/host_read_loop.dart), and the hosts, limits and verified clients the personal home
+// gives it -- Me wires them (`mySessionsFromMe`), so this feature reads nothing of another's. Unwired, there is no host
+// to read: no sessions, never a guess. A host that fails or is not reachable keeps its own state beside the others;
+// another account never sees what was read for this one.
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/backend/bounded_reads.dart';
+import '../../../core/backend/context_clients.dart' show ResolvedWorkspaceHost;
 import '../../../core/data/host_composition.dart';
 import '../../../core/data/host_read.dart';
 import '../../../core/data/host_read_loop.dart';
+import '../../../core/data/host_read_rpc.dart';
 import '../../../core/lifecycle/app_foreground.dart';
 import '../../../core/session/session_source.dart';
-import '../../reservations/data/host_my_reservations_repository.dart' show myReservationsRetry;
-import '../../reservations/domain/my_reservations.dart' show MyReservationsSource;
-import '../../reservations/providers/my_reservations_providers.dart' show myReservationsLimitsProvider, personalHostOf;
-import '../../reservations/providers/reservation_providers.dart' show myReservationsSourcesProvider;
 import '../data/host_my_sessions_repository.dart';
 import '../domain/my_sessions.dart';
 
+/// The hosts the person's sessions are read from; none until Me names its account's.
+final mySessionsSourcesProvider = FutureProvider<List<PersonalSource>>((ref) async => const []);
+
+/// The personal home's limits of a read; Me gives them (they are read only when there is a host).
+final mySessionsLimitsProvider = FutureProvider<PersonalReadLimits>(
+  (ref) => Future.error(const HostReadRefused(HostReadFailure.noContext)),
+);
+
+/// The verified client of a source; Me gives the personal home's resolver.
+final mySessionsHostProvider = Provider<Future<ResolvedWorkspaceHost> Function(PersonalSource source)>(
+  (ref) => (source) => Future.error(const HostReadRefused(HostReadFailure.hostUnavailable)),
+);
+
 /// Where the person's sessions are read from; the Demo puts its own in its scope.
 final mySessionsRepositoryProvider = Provider<MySessionsRepository>(
-  (ref) => HostMySessionsRepository(hostOf: (source) => personalHostOf(ref, source)),
+  (ref) => HostMySessionsRepository(hostOf: (source) => ref.read(mySessionsHostProvider)(source)),
 );
 
 /// The composition of one window of the person's sessions: every source's first page read through the bounded reads,
@@ -30,7 +43,7 @@ final mySessionsRepositoryProvider = Provider<MySessionsRepository>(
 final mySessionsComposerProvider =
     AsyncNotifierProvider.family<MySessionsComposer, MySessionsComposition, HostQuery>(
       MySessionsComposer.new,
-      retry: myReservationsRetry,
+      retry: personalReadRetry,
     );
 
 class MySessionsComposer extends AsyncNotifier<MySessionsComposition> {
@@ -39,7 +52,7 @@ class MySessionsComposer extends AsyncNotifier<MySessionsComposition> {
   final HostQuery query;
   int _generation = 0;
   String? _principal;
-  HostReadLoop<MyReservationsSource, MySessionItem, HostCursor>? _loop;
+  HostReadLoop<PersonalSource, MySessionItem, HostCursor>? _loop;
 
   @override
   Future<MySessionsComposition> build() async {
@@ -48,10 +61,9 @@ class MySessionsComposer extends AsyncNotifier<MySessionsComposition> {
     // What this window showed before, only for the same account.
     final shown = state.value;
     final carried = shown != null && shown.principal == principal ? shown : null;
-    final limitsAnswer = ref.watch(myReservationsLimitsProvider.future);
-    final sourcesAnswer = ref.watch(myReservationsSourcesProvider.future)..ignore();
-    final limits = await limitsAnswer;
-    final sources = await sourcesAnswer;
+    final sources = await ref.watch(mySessionsSourcesProvider.future);
+    if (sources.isEmpty) return MySessionsComposition(const [], direction: query.direction, principal: principal);
+    final limits = await ref.watch(mySessionsLimitsProvider.future);
     final reads = BoundedReads(limits.concurrency);
     ref.onDispose(reads.close);
     if (!ref.read(appForegroundProvider)) reads.pause();

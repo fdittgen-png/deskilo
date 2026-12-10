@@ -12,8 +12,6 @@
 // workspace decides how many hosts are read, how long, or how far.
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../../../core/backend/connected_target.dart';
-import '../../../core/backend/connection_outcome.dart';
 import '../../../core/backend/context_clients.dart';
 import '../../../core/codes/pg_code.dart';
 import '../../../core/data/host_read_rpc.dart';
@@ -22,78 +20,6 @@ import '../../../core/data/server_names.dart';
 import '../../../core/settings/settings.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../domain/my_reservations.dart';
-
-/// How a personal read retries. A typed refusal or any answer of the host
-/// itself is final: asking again returns the same, and the default (ten
-/// tries, minutes in all, in every provider that watches this one) would
-/// hammer a host that said no. Only a transport failure is tried again,
-/// twice and quickly.
-Duration? myReservationsRetry(int retryCount, Object error) {
-  if (retryCount >= 2) return null;
-  return switch (error) {
-    MyReservationsRefused() || PostgrestException() => null,
-    _ => Duration(milliseconds: 200 << retryCount),
-  };
-}
-
-/// The verified host of [source]: the installation the app is signed in to
-/// for a workspace of my personal home, else the [connected] installation
-/// whose verified identity is the source's, through the existing resolver
-/// ([resolverFor] the connected origin, null for the signed-in one). Not
-/// connected here is the typed refusal, never another host's answer.
-Future<ResolvedWorkspaceHost> resolveMyReservationsHost(
-  MyReservationsSource source, {
-  required Future<List<ConnectedInstallation>> Function() connected,
-  required WorkspaceHostResolver Function(String? origin) resolverFor,
-}) async {
-  String? origin;
-  if (!source.hostedHere) {
-    for (final c in await connected()) {
-      if (c.installationId == source.installationId) origin = c.endpoint.url;
-    }
-    if (origin == null) {
-      throw MyReservationsRefused(
-        MyReservationsFailure.hostUnavailable,
-        detail: '${source.installationId} is not connected here',
-      );
-    }
-  }
-  return resolverFor(origin).resolve(source.workspaceIds.first);
-}
-
-/// The verified host of [source] through [hostOf]: a host that cannot be
-/// reached, is unverified or answers as another installation is the typed
-/// [MyReservationsFailure.hostUnavailable], never another host's client.
-/// The caller releases the lease.
-Future<ResolvedWorkspaceHost> verifiedMyReservationsHost(
-  Future<ResolvedWorkspaceHost> Function(MyReservationsSource source) hostOf,
-  MyReservationsSource source,
-) async {
-  final ResolvedWorkspaceHost host;
-  try {
-    host = await hostOf(source);
-  } on UnverifiedInstallation catch (e, st) {
-    // trace-exempt: rethrown typed; the slot says its host is unavailable.
-    Error.throwWithStackTrace(
-      MyReservationsRefused(MyReservationsFailure.hostUnavailable, detail: '$e'),
-      st,
-    );
-  } on ConnectionFailure catch (e, st) {
-    // trace-exempt: rethrown typed; the slot says its host is unavailable.
-    Error.throwWithStackTrace(
-      MyReservationsRefused(MyReservationsFailure.hostUnavailable, detail: '$e'),
-      st,
-    );
-  }
-  if (host.installationId != source.installationId) {
-    host.lease?.release();
-    throw MyReservationsRefused(
-      MyReservationsFailure.hostUnavailable,
-      detail: 'asked ${source.installationId}, answered ${host.installationId}',
-    );
-  }
-  return host;
-}
 
 class HostMyReservationsRepository implements MyReservationsRepository {
   const HostMyReservationsRepository({
@@ -139,7 +65,7 @@ class HostMyReservationsRepository implements MyReservationsRepository {
   }
 
   Future<ResolvedWorkspaceHost> _host(MyReservationsSource source) =>
-      verifiedMyReservationsHost(hostOf, source);
+      verifiedPersonalHost(hostOf, source);
 
   @override
   Future<MyReservationsPage> page(

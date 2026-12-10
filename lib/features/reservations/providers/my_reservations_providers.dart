@@ -17,6 +17,7 @@ import '../../../core/backend/context_client_providers.dart';
 import '../../../core/backend/context_clients.dart'
     show ActiveInstallationHostResolver, ResolvedWorkspaceHost;
 import '../../../core/data/host_read_loop.dart';
+import '../../../core/data/host_read_rpc.dart';
 import '../../../core/lifecycle/app_foreground.dart';
 import '../../../core/session/session_source.dart';
 import '../../../core/settings/active_settings.dart';
@@ -67,7 +68,7 @@ MyReservationActions myReservationActions(Ref ref) => HostMyReservationActions(
 /// or the connected pool's pinned client for the source's origin.
 /// #3634 -- the verified host of [source] for any personal read (my bookings, my sessions).
 Future<ResolvedWorkspaceHost> personalHostOf(Ref ref, MyReservationsSource source) =>
-    resolveMyReservationsHost(
+    resolvePersonalHost(
       source,
       connected: () => ref.read(connectedSourcesProvider.future),
       resolverFor: (origin) => ConnectedPoolHostResolver(
@@ -83,14 +84,14 @@ Future<ResolvedWorkspaceHost> personalHostOf(Ref ref, MyReservationsSource sourc
 
 /// The personal home's limits for these reads; a registry without the
 /// rows fails typed.
-@Riverpod(retry: myReservationsRetry)
+@Riverpod(retry: personalReadRetry)
 Future<MyReservationsLimits> myReservationsLimits(Ref ref) {
   ref.watch(sessionStateProvider.select((s) => s.value));
   return ref.watch(myReservationsRepositoryProvider).limits();
 }
 
 /// The window a person starts with and the longest one they may ask for.
-@Riverpod(retry: myReservationsRetry)
+@Riverpod(retry: personalReadRetry)
 class MyReservationsWindowController extends _$MyReservationsWindowController {
   @override
   Future<MyReservationsWindow> build() async {
@@ -113,7 +114,7 @@ class MyReservationsWindowController extends _$MyReservationsWindowController {
 
 /// #2553 C3 -- the period of the Past tab: by default the days that end
 /// with today, read newest first; changed like the other.
-@Riverpod(retry: myReservationsRetry)
+@Riverpod(retry: personalReadRetry)
 class MyPastReservationsWindowController
     extends _$MyPastReservationsWindowController {
   @override
@@ -175,7 +176,7 @@ class MyReservationsFilterController extends _$MyReservationsFilterController {
 /// The composition of one [MyReservationsQuery] (a window): every source's
 /// first page read through the bounded reads, each slot emitted as soon as
 /// its host answers; [loadMore] and [retry] per host.
-@Riverpod(retry: myReservationsRetry)
+@Riverpod(retry: personalReadRetry)
 class MyReservationsComposer extends _$MyReservationsComposer {
   int _generation = 0;
   String? _principal;

@@ -133,73 +133,11 @@ typedef MyReservationsFailure = HostReadFailure;
 /// A typed refusal of the read (#3634: the refusal of every host read).
 typedef MyReservationsRefused = HostReadRefused;
 
-/// What the personal home lets a read be, as its platform registry says:
-/// the default span a person starts with and the longest one asked
-/// (`personal.reservation_window_days`, `personal.reservation_max_window_days`),
-/// how many hosts are read at once (`personal.read_concurrency`) and how
-/// long one host is waited for (`personal.read_timeout_seconds`).
-@immutable
-class MyReservationsLimits {
-  const MyReservationsLimits({
-    required this.windowDays,
-    required this.maxDays,
-    required this.concurrency,
-    required this.timeout,
-  });
+/// What the personal home lets a read be (#3634: the limits of every personal host read).
+typedef MyReservationsLimits = PersonalReadLimits;
 
-  final int windowDays;
-  final int maxDays;
-  final int concurrency;
-  final Duration timeout;
-}
-
-/// #2553 C2 -- one workspace host my account names: the installation, the
-/// workspaces of mine it holds (by local id) and their names where known.
-/// A source is read with its own verified client, never another's.
-@immutable
-class MyReservationsSource implements HostSource {
-  const MyReservationsSource({
-    required this.installationId,
-    required this.workspaceIds,
-    this.hostedHere = false,
-    this.labels = const [],
-  });
-
-  @override
-  final String installationId;
-  @override
-  final List<String> workspaceIds;
-
-  /// The host is the installation my personal home is (combined).
-  final bool hostedHere;
-
-  /// The names of its workspaces I may read; empty when none is known.
-  final List<String> labels;
-
-  @override
-  bool operator ==(Object other) =>
-      other is MyReservationsSource &&
-      other.installationId == installationId &&
-      other.hostedHere == hostedHere &&
-      _sameList(other.workspaceIds, workspaceIds) &&
-      _sameList(other.labels, labels);
-
-  @override
-  int get hashCode => Object.hash(
-        installationId,
-        hostedHere,
-        Object.hashAll(workspaceIds),
-        Object.hashAll(labels),
-      );
-}
-
-bool _sameList(List<String> a, List<String> b) {
-  if (a.length != b.length) return false;
-  for (var i = 0; i < a.length; i++) {
-    if (a[i] != b[i]) return false;
-  }
-  return true;
-}
+/// One workspace host my account names (#3634: the source of every personal host read).
+typedef MyReservationsSource = PersonalSource;
 
 /// The boundary a page reads through: one host per call, the caller's own
 /// rows.

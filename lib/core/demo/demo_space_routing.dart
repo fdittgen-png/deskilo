@@ -144,7 +144,7 @@ List<Override> demoSpaceOverrides(DemoFixture fixture) {
       DemoMyReservationActions(myReservations),
     ),
     // #2553 C2 / #3696 — read for every space the persona's personal home names.
-    myReservationsSourcesFromMe, pendingAdmissionsFromMe,
+    myReservationsSourcesFromMe, ...mySessionsFromMe, pendingAdmissionsFromMe,
     // #2557 C5 — Me › Finances reads the same hosts; the fixture's spaces
     // are the personal home's own, answered by its own read.
     financeHostsFromMe, financeHomeFromMe, demoFinanceCommands(fixture), demoBilledFinanceCommands(fixture),
