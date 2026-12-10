@@ -137,6 +137,10 @@ class InMemorySessionTimetable implements SessionTimetableRepository {
     _weeks[workspaceId] = weeks;
   }
 
+  @override
+  Future<int> bookedAhead(String workspaceId, String entryId, DateTime from) async =>
+      (await bookedOf(workspaceId, entryId)).length;
+
   /// The booked sessions of [entryId] a change would keep as they are, as the entry stands now, in the order they start:
   /// its booked dates from today, or only [on].
   Future<List<KeptSession>> bookedOf(String workspaceId, String entryId, {DateTime? on}) async {

@@ -4221,6 +4221,7 @@ const Set<String> uiKeys = {
   'session-send-again',
   'session-timetable-add',
   'session-timetable-board-scroll',
+  'session-timetable-booked-kept',
   'session-timetable-capacity',
   'session-timetable-closures',
   'session-timetable-days',

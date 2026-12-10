@@ -83,6 +83,13 @@ final sessionWeeksAheadProvider = FutureProvider.family<int, String>(
   (ref, workspaceId) => ref.watch(sessionTimetableRepositoryProvider).weeksAhead(workspaceId),
 );
 
+/// #3631 -- how many sessions of an entry ahead somebody booked, by business and entry.
+final sessionTimetableBookedAheadProvider = FutureProvider.family<int, ({String workspaceId, String entryId})>(
+  (ref, key) => ref
+      .watch(sessionTimetableRepositoryProvider)
+      .bookedAhead(key.workspaceId, key.entryId, ref.read(clockProvider).now()),
+);
+
 /// What the timetable's editor does.
 final sessionTimetableCommandsProvider = Provider<SessionTimetableCommands>(
   (ref) => SessionTimetableCommands(ref.watch(sessionTimetableRepositoryProvider)),
