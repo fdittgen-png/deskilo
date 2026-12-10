@@ -81,11 +81,29 @@ class _MeSpacesListState extends ConsumerState<MeSpacesList> {
         _ => prefs.groups.firstWhere((g) => g.id == id).name,
       };
 
-  Future<String?> _askName(BuildContext context, {String initial = ''}) =>
-      showAppDialog<String>(
-        context: context,
-        builder: (_) => GroupNameDialog(initial: initial),
-      );
+  /// #4810 -- the name of a group: refused in the dialog when blank or another group's, the fixed ones by the names
+  /// they show.
+  Future<String?> _askName(
+    BuildContext context, {
+    String initial = '',
+    String? exceptId,
+  }) {
+    final l10n = context.l10n;
+    final prefs = ref.read(spacePrefsProvider).value;
+    final names = {
+      l10n.meGroupFavorites.toLowerCase(),
+      l10n.meGroupOther.toLowerCase(),
+      for (final g in prefs?.groups ?? const <SpaceGroup>[])
+        if (g.id != exceptId) g.name.toLowerCase(),
+    };
+    return showAppDialog<String>(
+      context: context,
+      builder: (_) => GroupNameDialog(
+        initial: initial,
+        taken: (name) => names.contains(name.toLowerCase()),
+      ),
+    );
+  }
 
   Future<void> _addGroup(BuildContext context, {String? thenMove}) async {
     final name = await _askName(context);
@@ -219,7 +237,11 @@ class _MeSpacesListState extends ConsumerState<MeSpacesList> {
         own: prefs.groups.any((g) => g.id == id),
         onToggle: () => notifier.toggleFolded(id),
         onRename: () async {
-          final name = await _askName(context, initial: _groupName(l10n, prefs, id));
+          final name = await _askName(
+            context,
+            initial: _groupName(l10n, prefs, id),
+            exceptId: id,
+          );
           if (name != null) await notifier.renameGroup(id, name);
         },
         onDelete: () => notifier.removeGroup(id),

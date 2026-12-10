@@ -569,5 +569,21 @@
   "memberOriginGuest": "Bought a guest pass at the desk",
   "@memberOriginGuest": {
     "description": "#3308 a customer record made by a guest pass sale"
+  },
+  "groupNewTitle": "New group",
+  "@groupNewTitle": {
+    "description": "#4810 title of the dialog that creates one of my groups."
+  },
+  "groupNameLabel": "Name",
+  "@groupNameLabel": {
+    "description": "#4810 the label of a group's name field."
+  },
+  "groupNameNeeded": "Give the group a name.",
+  "@groupNameNeeded": {
+    "description": "#4810 a group name left blank."
+  },
+  "groupNameTaken": "A group already has this name.",
+  "@groupNameTaken": {
+    "description": "#4810 a group name another group (one of mine, Favorites or Other) already has."
   }
 }

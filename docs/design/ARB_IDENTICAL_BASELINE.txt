@@ -71,6 +71,7 @@ de exportValueNameW
 de featureMaturityAlpha
 de featureMaturityBeta
 de federationDetailServer
+de groupNameLabel
 de guestPassChoose
 de guestPassName
 de holidayImportRegion
