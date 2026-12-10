@@ -22,7 +22,6 @@ import 'package:deskilo_vat_declaration/deskilo_vat_declaration.dart';
 
 import '../../time/calendar_days.dart';
 import '../demo_space_ids.dart';
-import 'demo_stock_registry.dart';
 import 'event_repository.dart';
 import 'fixture_clock.dart';
 import 'money/demo_accounting_source_queries.dart';

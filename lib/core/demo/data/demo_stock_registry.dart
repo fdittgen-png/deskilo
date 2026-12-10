@@ -5,7 +5,6 @@
 // ledger holds. A home place is advice kept here: naming one moves nothing in the ledger. The
 // rules are the server's: only a real, active place of the business is a home, the filters keep
 // what is homed in a place or below it, and a page is bounded and continues from its cursor.
-import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:deskilo/features/stock/domain/stock_config.dart';
 import 'package:deskilo/features/stock/domain/stock_config_commands.dart';
 import 'package:deskilo/features/stock/domain/stock_page.dart';
@@ -123,11 +122,3 @@ class DemoStockRegistry implements StockRegistry {
     _homes[itemId] = placeId;
   }
 }
-
-/// #4874 -- the shop's goods as rows of the business's catalogue, at the prices this registry keeps: one services table,
-/// as on the server, so the till prices its keys from it and a weighed item may be sold by the amount asked.
-List<ServiceItem> demoShopServices(String workspaceId) => [
-  for (final i in DemoStockLedger.items)
-    if (DemoStockRegistry.catalogue[i.id] case final c?)
-      ServiceItem(id: i.id, workspaceId: workspaceId, name: i.name, priceCents: c.$2, active: true),
-];
