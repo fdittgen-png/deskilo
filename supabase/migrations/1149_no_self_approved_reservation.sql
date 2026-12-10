@@ -9,7 +9,7 @@
 -- whose own booking waited for validation could accept it themself; the subject's say now covers only what someone else
 -- did to them, as it already did for payments, service charges and usage deletions.
 
--- restates 0101: 3 of 240 lines change
+-- restates 0101: 6 of 240 lines change
 -- (from the live definition, carrying every anchored patch since: the subject decides only what another did)
 CREATE OR REPLACE FUNCTION public.respond_to_event(p_event_id uuid, p_accept boolean)
  RETURNS void
@@ -35,13 +35,13 @@ begin
      and not public.booking_event_visible(v_event.workspace_id, v_event.reservation_id) then
     v_event := null;
   end if;
-  if v_event.id is null then raise exception 'unknown event'; end if;
+  if v_event.id is null then raise exception 'unknown event' using errcode = 'DKN01', detail = '{"reason": "event"}'; end if;
   if v_event.status <> 'pending' then raise exception 'already decided' using errcode = 'DKD01'; end if;
 
   select m.* into v_caller from public.members m
     where m.workspace_id = v_event.workspace_id and m.user_id = auth.uid()
       and m.status = 'active';
-  if v_caller.id is null then raise exception 'not a member'; end if;
+  if v_caller.id is null then raise exception 'not a member' using errcode = 'DKN01', detail = '{"reason": "member"}'; end if;
   -- #4146 -- a decision needs the right to read the event; the owner always
   -- decides. A request to join is read as its reviewer, never by being its
   -- member (#4143).
@@ -108,7 +108,7 @@ begin
   elsif v_in_pool then
     null;
   else
-    raise exception 'you are not an eligible validator for this event';
+    raise exception 'you are not an eligible validator for this event' using errcode = 'DKN01';
   end if;
 
   insert into public.event_decisions (event_id, member_id, decision)

@@ -31,7 +31,8 @@ import 'lint_sources.dart';
 const _reviewed = {
   // #4881: 1149 restates respond_to_event from pg_get_functiondef on the dev project (10 Dec), carrying every anchored
   // patch since 0101 (0742's codes, 0800, 0803's and 0804's reading rules, 0813); a line diff of the live body against
-  // 1149's is the subject's say limited to another's act (v_subject_decides), nothing else. pgTAP 749 runs.
+  // 1149's is the subject's say limited to another's act (v_subject_decides) and three refusals naming DKN01, nothing
+  // else. pgTAP 749 runs.
   'respond_to_event@1149',
   // #2833 slice 2: 1142 restates public_workspace_offer from pg_get_functiondef on the dev project (10 Dec), carrying
   // 1022's patch (a stockable item is a product, never on the page, and the page's order and limit); a line diff of the
