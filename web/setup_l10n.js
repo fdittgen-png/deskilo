@@ -1843,6 +1843,10 @@ window.SETUP_L10N={
    "performanceTraces": [
     "Form timings",
     "Send how long each form takes to show and what it waits for (data, server calls, long tasks, slow frames) to the installation, without any personal data, for anyone whose Privacy switch allows error reports. The installation's operator sees per form where the time went."
+   ],
+   "availabilitySearch": [
+    "Search for availability",
+    "Ask the published businesses whether they have a desk, a room, a parking place or an office free for you, and compare their prices side by side. Each business answers for itself; a search books nothing."
    ]
   },
   "process": {
@@ -4124,6 +4128,10 @@ window.SETUP_L10N={
    "performanceTraces": [
     "Temps des formulaires",
     "Envoie à l'installation le temps que met chaque formulaire à s'afficher et ce qu'il attend (données, appels au serveur, tâches longues, images lentes), sans aucune donnée personnelle, pour chaque personne dont le réglage Confidentialité autorise les rapports d'erreur. L'opérateur de l'installation voit, par formulaire, où le temps est passé."
+   ],
+   "availabilitySearch": [
+    "Recherche de disponibilités",
+    "Demandez aux entreprises publiées si elles ont un poste, une salle, une place de parking ou un bureau libre pour vous, et comparez leurs prix côte à côte. Chaque entreprise répond pour elle-même ; une recherche ne réserve rien."
    ]
   },
   "process": {
@@ -6405,6 +6413,10 @@ window.SETUP_L10N={
    "performanceTraces": [
     "Formularzeiten",
     "Sendet der Installation, wie lange jedes Formular zum Anzeigen braucht und worauf es wartet (Daten, Serveraufrufe, lange Aufgaben, langsame Bilder), ohne personenbezogene Daten, für alle, deren Datenschutz-Schalter Fehlerberichte erlaubt. Der Betreiber der Installation sieht pro Formular, wo die Zeit geblieben ist."
+   ],
+   "availabilitySearch": [
+    "Verfügbarkeit suchen",
+    "Fragen Sie die veröffentlichten Betriebe, ob sie einen Arbeitsplatz, einen Raum, einen Parkplatz oder ein Büro für Sie frei haben, und vergleichen Sie ihre Preise nebeneinander. Jeder Betrieb antwortet für sich; eine Suche bucht nichts."
    ]
   },
   "process": {
@@ -8686,6 +8698,10 @@ window.SETUP_L10N={
    "performanceTraces": [
     "Tiempos de los formularios",
     "Envía a la instalación cuánto tarda cada formulario en mostrarse y qué espera (datos, llamadas al servidor, tareas largas, fotogramas lentos), sin ningún dato personal, para quien tenga los informes de error permitidos en Privacidad. El operador de la instalación ve, por formulario, en qué se fue el tiempo."
+   ],
+   "availabilitySearch": [
+    "Buscar disponibilidad",
+    "Pregunte a los negocios publicados si tienen un puesto, una sala, una plaza de aparcamiento o una oficina libre para usted, y compare sus precios uno al lado del otro. Cada negocio responde por sí mismo; una búsqueda no reserva nada."
    ]
   },
   "process": {
@@ -10967,6 +10983,10 @@ window.SETUP_L10N={
    "performanceTraces": [
     "Tempi dei moduli",
     "Invia all'installazione quanto impiega ogni modulo a comparire e cosa attende (dati, chiamate al server, attività lunghe, fotogrammi lenti), senza alcun dato personale, per chi ha le segnalazioni di errore consentite in Privacy. L'operatore dell'installazione vede, per modulo, dove è andato il tempo."
+   ],
+   "availabilitySearch": [
+    "Cerca disponibilità",
+    "Chiedete alle attività pubblicate se hanno una postazione, una sala, un posto auto o un ufficio libero per voi, e confrontate i loro prezzi fianco a fianco. Ogni attività risponde per sé; una ricerca non prenota nulla."
    ]
   },
   "process": {

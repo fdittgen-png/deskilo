@@ -10,6 +10,7 @@ import 'workspace_feature.dart';
 /// The flags decided for the whole installation (installation_feature_keys() on the server says the same).
 const installationFeatures = {
   WorkspaceFeature.personalShell,
+  WorkspaceFeature.availabilitySearch,
 };
 
 /// Whether [feature] is on: the installation's answer [served] when it gave one, the built-in default otherwise.

@@ -13698,6 +13698,13 @@ class AppLocalizationsIt extends AppLocalizations {
       'Le prenotazioni senza check-in o check-out si completano da sole una volta trascorso il loro orario.';
 
   @override
+  String get featureAvailabilitySearchDesc =>
+      'Chiedete alle attività pubblicate se hanno una postazione, una sala, un posto auto o un ufficio libero per voi, e confrontate i loro prezzi fianco a fianco. Ogni attività risponde per sé; una ricerca non prenota nulla.';
+
+  @override
+  String get featureAvailabilitySearchTitle => 'Cerca disponibilità';
+
+  @override
   String featureAvailableOnlyIn(String countries) {
     return 'Disponibile in: $countries';
   }

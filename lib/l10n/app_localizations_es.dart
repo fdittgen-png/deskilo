@@ -13690,6 +13690,13 @@ class AppLocalizationsEs extends AppLocalizations {
       'Las reservas sin entrada o salida registradas se completan solas cuando pasa su horario.';
 
   @override
+  String get featureAvailabilitySearchDesc =>
+      'Pregunte a los negocios publicados si tienen un puesto, una sala, una plaza de aparcamiento o una oficina libre para usted, y compare sus precios uno al lado del otro. Cada negocio responde por sí mismo; una búsqueda no reserva nada.';
+
+  @override
+  String get featureAvailabilitySearchTitle => 'Buscar disponibilidad';
+
+  @override
   String featureAvailableOnlyIn(String countries) {
     return 'Disponible en: $countries';
   }

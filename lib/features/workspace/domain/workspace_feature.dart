@@ -464,7 +464,9 @@ enum WorkspaceFeature {
   spaceRental,
   salesOrders,
   useCatalogue,
-  performanceTraces;
+  performanceTraces,
+  /// #2833 — the person's search of the businesses' own availability (ADR 0055): an installation flag.
+  availabilitySearch;
 
   /// The key of this feature inside `workspaces.feature_flags`.
   String get dbKey => name;

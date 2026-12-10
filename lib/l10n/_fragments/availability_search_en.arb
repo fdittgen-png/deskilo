@@ -1,0 +1,10 @@
+{
+  "featureAvailabilitySearchTitle": "Search for availability",
+  "@featureAvailabilitySearchTitle": {
+    "description": "#2833 Features screen: the person's search of the businesses' own availability, an installation flag."
+  },
+  "featureAvailabilitySearchDesc": "Ask the published businesses whether they have a desk, a room, a parking place or an office free for you, and compare their prices side by side. Each business answers for itself; a search books nothing.",
+  "@featureAvailabilitySearchDesc": {
+    "description": "#2833 Features screen: what the availability search does and that it books nothing."
+  }
+}

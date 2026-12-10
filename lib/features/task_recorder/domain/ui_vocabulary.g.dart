@@ -11331,6 +11331,8 @@ const Set<String> uiLabelKeys = {
   'featureAssetRegisterTitle',
   'featureAutoCheckInOut',
   'featureAutoCheckInOutDesc',
+  'featureAvailabilitySearchDesc',
+  'featureAvailabilitySearchTitle',
   'featureBadgeSignInDesc',
   'featureBadgeSignInTitle',
   'featureBankImportDesc',

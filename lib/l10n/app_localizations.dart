@@ -21765,6 +21765,18 @@ abstract class AppLocalizations {
   /// **'Reservations never checked in or out complete themselves once their time has passed.'**
   String get featureAutoCheckInOutDesc;
 
+  /// #2833 Features screen: what the availability search does and that it books nothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the published businesses whether they have a desk, a room, a parking place or an office free for you, and compare their prices side by side. Each business answers for itself; a search books nothing.'**
+  String get featureAvailabilitySearchDesc;
+
+  /// #2833 Features screen: the person's search of the businesses' own availability, an installation flag.
+  ///
+  /// In en, this message translates to:
+  /// **'Search for availability'**
+  String get featureAvailabilitySearchTitle;
+
   /// #2454 feature availability by country
   ///
   /// In en, this message translates to:

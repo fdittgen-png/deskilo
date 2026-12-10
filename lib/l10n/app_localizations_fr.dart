@@ -13751,6 +13751,13 @@ class AppLocalizationsFr extends AppLocalizations {
       'Les réservations sans arrivée ou départ enregistrés se clôturent seules une fois leur créneau passé.';
 
   @override
+  String get featureAvailabilitySearchDesc =>
+      'Demandez aux entreprises publiées si elles ont un poste, une salle, une place de parking ou un bureau libre pour vous, et comparez leurs prix côte à côte. Chaque entreprise répond pour elle-même ; une recherche ne réserve rien.';
+
+  @override
+  String get featureAvailabilitySearchTitle => 'Recherche de disponibilités';
+
+  @override
   String featureAvailableOnlyIn(String countries) {
     return 'Disponible dans : $countries';
   }

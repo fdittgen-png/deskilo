@@ -8033,6 +8033,8 @@
   },
   "featureAutoCheckInOut": "Arrivée/départ auto en fin de journée",
   "featureAutoCheckInOutDesc": "Les réservations sans arrivée ou départ enregistrés se clôturent seules une fois leur créneau passé.",
+  "featureAvailabilitySearchDesc": "Demandez aux entreprises publiées si elles ont un poste, une salle, une place de parking ou un bureau libre pour vous, et comparez leurs prix côte à côte. Chaque entreprise répond pour elle-même ; une recherche ne réserve rien.",
+  "featureAvailabilitySearchTitle": "Recherche de disponibilités",
   "featureAvailableOnlyIn": "Disponible dans : {countries}",
   "@featureAvailableOnlyIn": {
     "description": "#2454 feature availability by country",

@@ -8033,6 +8033,8 @@
   },
   "featureAutoCheckInOut": "Auto-Check-in/-out am Tagesende",
   "featureAutoCheckInOutDesc": "Reservierungen ohne Check-in oder Check-out schließen sich selbst, sobald ihre Zeit vorbei ist.",
+  "featureAvailabilitySearchDesc": "Fragen Sie die veröffentlichten Betriebe, ob sie einen Arbeitsplatz, einen Raum, einen Parkplatz oder ein Büro für Sie frei haben, und vergleichen Sie ihre Preise nebeneinander. Jeder Betrieb antwortet für sich; eine Suche bucht nichts.",
+  "featureAvailabilitySearchTitle": "Verfügbarkeit suchen",
   "featureAvailableOnlyIn": "Verfügbar in: {countries}",
   "@featureAvailableOnlyIn": {
     "description": "#2454 feature availability by country",

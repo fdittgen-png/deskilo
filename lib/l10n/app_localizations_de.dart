@@ -13730,6 +13730,13 @@ class AppLocalizationsDe extends AppLocalizations {
       'Reservierungen ohne Check-in oder Check-out schließen sich selbst, sobald ihre Zeit vorbei ist.';
 
   @override
+  String get featureAvailabilitySearchDesc =>
+      'Fragen Sie die veröffentlichten Betriebe, ob sie einen Arbeitsplatz, einen Raum, einen Parkplatz oder ein Büro für Sie frei haben, und vergleichen Sie ihre Preise nebeneinander. Jeder Betrieb antwortet für sich; eine Suche bucht nichts.';
+
+  @override
+  String get featureAvailabilitySearchTitle => 'Verfügbarkeit suchen';
+
+  @override
   String featureAvailableOnlyIn(String countries) {
     return 'Verfügbar in: $countries';
   }

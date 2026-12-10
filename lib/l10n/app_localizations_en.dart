@@ -13594,6 +13594,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Reservations never checked in or out complete themselves once their time has passed.';
 
   @override
+  String get featureAvailabilitySearchDesc =>
+      'Ask the published businesses whether they have a desk, a room, a parking place or an office free for you, and compare their prices side by side. Each business answers for itself; a search books nothing.';
+
+  @override
+  String get featureAvailabilitySearchTitle => 'Search for availability';
+
+  @override
   String featureAvailableOnlyIn(String countries) {
     return 'Available in $countries';
   }

@@ -497,4 +497,14 @@ const Map<WorkspaceFeature, FeatureManifestEntry> lateFeatureManifest = {
     surface: FeatureSurface.everywhere,
     tier: FeatureTier.core,
   ),
+  // #2833 (ADR 0055, decision 7) — the person's search of the published
+  // businesses' own availability, compared under one key. The person's, not
+  // a business's: the installation decides it, as the personal shell. A
+  // business decides only what it publishes and whether it answers.
+  WorkspaceFeature.availabilitySearch: FeatureManifestEntry(
+    feature: WorkspaceFeature.availabilitySearch,
+    surface: FeatureSurface.everywhere,
+    tier: FeatureTier.platform,
+    defaultOn: false,
+  ),
 };
