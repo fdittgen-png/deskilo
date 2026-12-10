@@ -290,6 +290,7 @@ fr appChannelAndroidFdroid
 fr appChannelAndroidPlay
 fr appChannelIos
 fr appTitle
+fr availabilitySearchDates
 fr badgeDefaultLabel
 fr bankFormatMt940
 fr biEditorPages

@@ -28,6 +28,7 @@ signed-out on  /deployment -> /auth
 signed-out on  /developer -> /auth
 signed-out on  /directory -> /auth
 signed-out on  /discover -> (open)
+signed-out on  /discover-availability -> /discover
 signed-out on  /discover/workspace -> /discover
 signed-out on  /documents -> /auth
 signed-out on  /editor -> /auth
@@ -243,6 +244,7 @@ signed-out off /deployment -> /auth
 signed-out off /developer -> /auth
 signed-out off /directory -> /auth
 signed-out off /discover -> (open)
+signed-out off /discover-availability -> /discover
 signed-out off /discover/workspace -> /discover
 signed-out off /documents -> /auth
 signed-out off /editor -> /auth
@@ -458,6 +460,7 @@ no-space on  /deployment -> /me
 no-space on  /developer -> (open)
 no-space on  /directory -> /me
 no-space on  /discover -> (open)
+no-space on  /discover-availability -> /discover
 no-space on  /discover/workspace -> /discover
 no-space on  /documents -> /me
 no-space on  /editor -> /me
@@ -673,6 +676,7 @@ no-space off /deployment -> /me
 no-space off /developer -> (open)
 no-space off /directory -> /me
 no-space off /discover -> (open)
+no-space off /discover-availability -> /discover
 no-space off /discover/workspace -> /discover
 no-space off /documents -> /me
 no-space off /editor -> /me
@@ -888,6 +892,7 @@ member on  /deployment -> /calendar
 member on  /developer -> (open)
 member on  /directory -> (open)
 member on  /discover -> (open)
+member on  /discover-availability -> /discover
 member on  /discover/workspace -> /discover
 member on  /documents -> (open)
 member on  /editor -> /calendar
@@ -1103,6 +1108,7 @@ member off /deployment -> /messages
 member off /developer -> (open)
 member off /directory -> /messages
 member off /discover -> (open)
+member off /discover-availability -> /discover
 member off /discover/workspace -> /discover
 member off /documents -> /messages
 member off /editor -> /messages
@@ -1318,6 +1324,7 @@ admin on  /deployment -> /settings
 admin on  /developer -> (open)
 admin on  /directory -> (open)
 admin on  /discover -> (open)
+admin on  /discover-availability -> /discover
 admin on  /discover/workspace -> /discover
 admin on  /documents -> (open)
 admin on  /editor -> (open)
@@ -1534,6 +1541,7 @@ admin off /deployment -> /settings
 admin off /developer -> (open)
 admin off /directory -> /messages
 admin off /discover -> (open)
+admin off /discover-availability -> /discover
 admin off /discover/workspace -> /discover
 admin off /documents -> /messages
 admin off /editor -> /messages
@@ -1749,6 +1757,7 @@ owner on  /deployment -> /settings
 owner on  /developer -> (open)
 owner on  /directory -> (open)
 owner on  /discover -> (open)
+owner on  /discover-availability -> /discover
 owner on  /discover/workspace -> /discover
 owner on  /documents -> (open)
 owner on  /editor -> (open)
@@ -1965,6 +1974,7 @@ owner off /deployment -> /settings
 owner off /developer -> (open)
 owner off /directory -> /messages
 owner off /discover -> (open)
+owner off /discover-availability -> /discover
 owner off /discover/workspace -> /discover
 owner off /documents -> /messages
 owner off /editor -> /messages
