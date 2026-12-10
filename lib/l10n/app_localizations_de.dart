@@ -12332,6 +12332,16 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String eventDecidedAccepted(String what) {
+    return 'Angenommen: $what';
+  }
+
+  @override
+  String eventDecidedDeclined(String what) {
+    return 'Abgelehnt: $what';
+  }
+
+  @override
   String get eventEinvoiceNoticeEnded => 'Erledigt';
 
   @override
@@ -12560,7 +12570,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String eventReservationDeleteLine(String actor, String date, String state) {
-    return '$actor bittet um Löschung der Buchung vom $date ($state)';
+    return '$actor bittet um Stornierung der Buchung vom $date ($state)';
   }
 
   @override
@@ -24976,6 +24986,30 @@ class AppLocalizationsDe extends AppLocalizations {
   String get meCalendarFeedActive => 'Ihre Adresse ist aktiv.';
 
   @override
+  String get meCalendarFeedAskFullBody =>
+      'Wer die Adresse Ihres Kalenders hat, liest jeden Termin mit Titel und die Namen der Betriebe.';
+
+  @override
+  String get meCalendarFeedAskFullConfirm => 'Details zeigen';
+
+  @override
+  String get meCalendarFeedAskFullTitle => 'Alle Details zeigen?';
+
+  @override
+  String get meCalendarFeedAskRemoveBody =>
+      'Jeder Kalender, der sie abonniert hat, erhält Ihre Termine nicht mehr.';
+
+  @override
+  String get meCalendarFeedAskRemoveTitle => 'Adresse entfernen?';
+
+  @override
+  String get meCalendarFeedAskRenewBody =>
+      'Kalender, die mit der alten Adresse abonniert sind, erhalten Ihre Termine erst wieder, wenn sie die neue abonnieren.';
+
+  @override
+  String get meCalendarFeedAskRenewTitle => 'Neue Adresse erstellen?';
+
+  @override
   String get meCalendarFeedBusyWord => 'Belegt';
 
   @override
@@ -25750,6 +25784,40 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get meUtilityHelp => 'Hilfe und Assistent';
+
+  @override
+  String get meWaitingGiveUp => 'Verzichten';
+
+  @override
+  String meWaitingGiveUpConfirm(String what, String business, String when) {
+    return 'Auf Ihren Platz für $what bei $business, $when, verzichten?';
+  }
+
+  @override
+  String meWaitingGivenUp(String what) {
+    return 'Sie haben auf Ihren Platz für $what verzichtet';
+  }
+
+  @override
+  String meWaitingOfferedUntil(String time) {
+    return 'Ein Platz ist für Sie bis $time reserviert';
+  }
+
+  @override
+  String meWaitingPosition(String position) {
+    return 'Nr. $position auf der Warteliste';
+  }
+
+  @override
+  String get meWaitingTake => 'Platz nehmen';
+
+  @override
+  String meWaitingTaken(String what, String business) {
+    return 'Gebucht: $what bei $business';
+  }
+
+  @override
+  String get meWaitingTitle => 'Warten auf einen Platz';
 
   @override
   String get meWelcomeSubtitle => 'Wonach suchen Sie?';
@@ -31483,7 +31551,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get publicProfileOn =>
-      'Wer den Link hat, liest Ihren Namen, Ihren Beruf und Ihre Vorstellung.';
+      'Wer den Link hat, liest Ihren Namen; Ihren Beruf und Ihre Vorstellung auch, solange „Über mich“ für „Alle Angemeldeten“ sichtbar ist.';
 
   @override
   String get publicProfileOverview => 'Überblick';
@@ -31493,7 +31561,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get publicProfilePublishBody =>
-      'Jede Person im Internet, angemeldet oder nicht, kann über Ihren Link Ihren Namen, Ihren Beruf und Ihre Vorstellung lesen. Kontaktdaten, Anwesenheit und Orte bleiben privat.';
+      'Jede Person im Internet, angemeldet oder nicht, kann über Ihren Link Ihren Namen lesen, und Ihren Beruf und Ihre Vorstellung, solange „Über mich“ für „Alle Angemeldeten“ sichtbar ist. Kontaktdaten, Anwesenheit und Orte bleiben privat.';
 
   @override
   String get publicProfilePublishTitle =>
@@ -35383,14 +35451,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get reservationDeleteRequestExplain =>
-      'Vergangene oder eingecheckte Buchungen werden nicht direkt gelöscht. Inhaber oder Admin entscheiden: wurde der Check-in nur vergessen (die Buchung bleibt), oder wurde sie nie genutzt (sie wird entfernt)? Bis zur Entscheidung bleibt die Buchung unverändert; nichts wird automatisch erstattet oder gelöscht.';
+      'Vergangene oder eingecheckte Buchungen werden nicht direkt storniert. Inhaber oder Admin entscheiden: wurde der Check-in nur vergessen (die Buchung bleibt), oder wurde sie nie genutzt (sie wird entfernt)? Bis zur Entscheidung bleibt die Buchung unverändert; nichts wird automatisch erstattet oder gelöscht.';
 
   @override
   String get reservationDeleteSubmit => 'Anfrage senden';
 
   @override
   String get reservationDeleteSubmitted =>
-      'Löschung beantragt — Inhaber oder Admin entscheiden.';
+      'Stornierung beantragt — Inhaber oder Admin entscheiden.';
 
   @override
   String get reservationEditTimes => 'Zeit ändern';
@@ -51830,6 +51898,9 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get visibilityPreviewNothing =>
       'Diese Personen sehen nichts von Ihnen.';
+
+  @override
+  String get visibilityPreviewPublic => 'Alle, angemeldet oder nicht';
 
   @override
   String get visibilityPreviewSignedIn => 'Alle Angemeldeten';

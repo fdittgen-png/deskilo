@@ -12293,6 +12293,16 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String eventDecidedAccepted(String what) {
+    return 'Aceptado: $what';
+  }
+
+  @override
+  String eventDecidedDeclined(String what) {
+    return 'Rechazado: $what';
+  }
+
+  @override
   String get eventEinvoiceNoticeEnded => 'Resuelto';
 
   @override
@@ -12521,7 +12531,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String eventReservationDeleteLine(String actor, String date, String state) {
-    return '$actor pide eliminar la reserva del $date ($state)';
+    return '$actor pide cancelar la reserva del $date ($state)';
   }
 
   @override
@@ -24902,6 +24912,30 @@ class AppLocalizationsEs extends AppLocalizations {
   String get meCalendarFeedActive => 'Su dirección está activa.';
 
   @override
+  String get meCalendarFeedAskFullBody =>
+      'Cualquiera con la dirección de su calendario leerá cada fecha con su título y el nombre de los negocios.';
+
+  @override
+  String get meCalendarFeedAskFullConfirm => 'Mostrar detalles';
+
+  @override
+  String get meCalendarFeedAskFullTitle => '¿Mostrar todos los detalles?';
+
+  @override
+  String get meCalendarFeedAskRemoveBody =>
+      'Cada calendario suscrito a ella deja de recibir sus fechas.';
+
+  @override
+  String get meCalendarFeedAskRemoveTitle => '¿Eliminar la dirección?';
+
+  @override
+  String get meCalendarFeedAskRenewBody =>
+      'Los calendarios suscritos con la dirección antigua dejan de recibir sus fechas hasta que se suscriban con la nueva.';
+
+  @override
+  String get meCalendarFeedAskRenewTitle => '¿Crear una dirección nueva?';
+
+  @override
   String get meCalendarFeedBusyWord => 'Ocupado';
 
   @override
@@ -25671,6 +25705,40 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get meUtilityHelp => 'Ayuda y asistente';
+
+  @override
+  String get meWaitingGiveUp => 'Renunciar';
+
+  @override
+  String meWaitingGiveUpConfirm(String what, String business, String when) {
+    return '¿Renunciar a su plaza para $what en $business, $when?';
+  }
+
+  @override
+  String meWaitingGivenUp(String what) {
+    return 'Ha renunciado a su plaza para $what';
+  }
+
+  @override
+  String meWaitingOfferedUntil(String time) {
+    return 'Le guardamos una plaza hasta las $time';
+  }
+
+  @override
+  String meWaitingPosition(String position) {
+    return 'N.º $position en la lista de espera';
+  }
+
+  @override
+  String get meWaitingTake => 'Aceptar la plaza';
+
+  @override
+  String meWaitingTaken(String what, String business) {
+    return 'Reservado: $what en $business';
+  }
+
+  @override
+  String get meWaitingTitle => 'Esperando una plaza';
 
   @override
   String get meWelcomeSubtitle => '¿Qué busca?';
@@ -31385,7 +31453,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get publicProfileOn =>
-      'Cualquiera con el enlace lee su nombre, su profesión y su presentación.';
+      'Cualquiera con el enlace lee su nombre; también su profesión y su presentación mientras «Sobre mí» se muestre a «Cualquiera con sesión iniciada».';
 
   @override
   String get publicProfileOverview => 'Resumen';
@@ -31395,7 +31463,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get publicProfilePublishBody =>
-      'Cualquier persona en Internet, con sesión o sin ella, podrá leer su nombre, su profesión y su presentación en su enlace. Sus datos de contacto, su presencia y sus lugares siguen siendo privados.';
+      'Cualquier persona en Internet, con sesión o sin ella, podrá leer su nombre en su enlace, y su profesión y su presentación mientras «Sobre mí» se muestre a «Cualquiera con sesión iniciada». Sus datos de contacto, su presencia y sus lugares siguen siendo privados.';
 
   @override
   String get publicProfilePublishTitle => '¿Publicar un perfil público?';
@@ -35276,14 +35344,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get reservationDeleteRequestExplain =>
-      'Las reservas pasadas o con registro no se eliminan directamente. Un propietario o admin decidirá: ¿se olvidó simplemente el registro (la reserva se mantiene) o nunca se usó (se elimina)? Hasta su decisión, la reserva se mantiene; nada se reembolsa ni se elimina automáticamente.';
+      'Las reservas pasadas o con registro no se cancelan directamente. Un propietario o admin decidirá: ¿se olvidó simplemente el registro (la reserva se mantiene) o nunca se usó (se elimina)? Hasta su decisión, la reserva se mantiene; nada se reembolsa ni se elimina automáticamente.';
 
   @override
   String get reservationDeleteSubmit => 'Enviar solicitud';
 
   @override
   String get reservationDeleteSubmitted =>
-      'Eliminación solicitada — un propietario o admin decidirá.';
+      'Cancelación solicitada — un propietario o admin decidirá.';
 
   @override
   String get reservationEditTimes => 'Cambiar horario';
@@ -51659,6 +51727,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get visibilityPreviewNothing => 'No ven nada de usted.';
+
+  @override
+  String get visibilityPreviewPublic => 'Cualquiera, con sesión o sin ella';
 
   @override
   String get visibilityPreviewSignedIn => 'Cualquiera con sesión iniciada';

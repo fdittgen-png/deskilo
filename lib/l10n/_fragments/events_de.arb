@@ -3,6 +3,8 @@
   "eventsPendingHeader": "Wartet auf Ihre Bestätigung",
   "eventAccept": "Annehmen",
   "eventReject": "Ablehnen",
+  "eventDecidedAccepted": "Angenommen: {what}",
+  "eventDecidedDeclined": "Abgelehnt: {what}",
   "eventsEmpty": "Noch keine Ereignisse.",
   "eventsFilterAll": "Alle",
   "eventTypeReservation": "Reservierung",
@@ -22,7 +24,7 @@
   "@eventTypeReservationDelete": {
     "description": "Reservation deletion requests (#492)"
   },
-  "eventReservationDeleteLine": "{actor} bittet um Löschung der Buchung vom {date} ({state})",
+  "eventReservationDeleteLine": "{actor} bittet um Stornierung der Buchung vom {date} ({state})",
   "@eventReservationDeleteLine": {
     "description": "Reservation deletion requests (#492)",
     "placeholders": {
@@ -53,7 +55,7 @@
   "@reservationDeleteRequestButton": {
     "description": "Reservation deletion requests (#492)"
   },
-  "reservationDeleteRequestExplain": "Vergangene oder eingecheckte Buchungen werden nicht direkt gelöscht. Inhaber oder Admin entscheiden: wurde der Check-in nur vergessen (die Buchung bleibt), oder wurde sie nie genutzt (sie wird entfernt)? Bis zur Entscheidung bleibt die Buchung unverändert; nichts wird automatisch erstattet oder gelöscht.",
+  "reservationDeleteRequestExplain": "Vergangene oder eingecheckte Buchungen werden nicht direkt storniert. Inhaber oder Admin entscheiden: wurde der Check-in nur vergessen (die Buchung bleibt), oder wurde sie nie genutzt (sie wird entfernt)? Bis zur Entscheidung bleibt die Buchung unverändert; nichts wird automatisch erstattet oder gelöscht.",
   "@reservationDeleteRequestExplain": {
     "description": "Reservation deletion requests (#492)"
   },
@@ -65,7 +67,7 @@
   "@reservationDeleteSubmit": {
     "description": "Reservation deletion requests (#492)"
   },
-  "reservationDeleteSubmitted": "Löschung beantragt — Inhaber oder Admin entscheiden.",
+  "reservationDeleteSubmitted": "Stornierung beantragt — Inhaber oder Admin entscheiden.",
   "@reservationDeleteSubmitted": {
     "description": "Reservation deletion requests (#492)"
   },

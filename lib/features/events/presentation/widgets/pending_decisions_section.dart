@@ -42,7 +42,7 @@ class PendingDecisionsSection extends ConsumerWidget {
   final bool recorded;
 
   Future<void> _decide(BuildContext context, WidgetRef ref,
-      WorkspaceEvent event, bool accept) async {
+      WorkspaceEvent event, bool accept, String line) async {
     final l10n = context.l10n;
     final attempt = recorded
         ? recordTaskAttempt(ref, RecorderActions.decideEvent,
@@ -52,7 +52,12 @@ class PendingDecisionsSection extends ConsumerWidget {
     attempt?.resolve(reason == null
         ? RecorderOutcomes.eventDecided
         : RecorderOutcomes.eventNotConfirmed);
-    if (reason == null || !context.mounted) return;
+    if (!context.mounted) return;
+    if (reason == null) {
+      // #4813 -- a decision says what it did, naming the request
+      AppSnack.success(context, accept ? l10n.eventDecidedAccepted(line) : l10n.eventDecidedDeclined(line));
+      return;
+    }
     final base = l10n.workspaceGenericError;
     AppSnack.error(context, reason.isEmpty ? base : '$base\n$reason');
   }
@@ -175,7 +180,7 @@ class PendingDecisionsSection extends ConsumerWidget {
                   key: ValueKey('pending-decisions-section-event-reject-${event.id}'),
                   tooltip: l10n.eventReject,
                   color: Theme.of(context).colorScheme.error,
-                  onPressed: () => _decide(context, ref, event, false),
+                  onPressed: () => _decide(context, ref, event, false, eventLine(l10n, event, names, targets, currency)),
                   icon: const Icon(Icons.close),
                 ),
                 FilledButton.icon(
@@ -201,7 +206,7 @@ class PendingDecisionsSection extends ConsumerWidget {
                       Theme.of(context).brightness,
                     ),
                   ),
-                  onPressed: () => _decide(context, ref, event, true),
+                  onPressed: () => _decide(context, ref, event, true, eventLine(l10n, event, names, targets, currency)),
                   icon: const Icon(Icons.check, size: 18),
                   label: Text(l10n.eventAccept),
                 ),

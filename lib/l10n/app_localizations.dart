@@ -19367,6 +19367,18 @@ abstract class AppLocalizations {
     String keys,
   );
 
+  /// #4813 the notice after a request was accepted from the decisions list: what the decision did
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted: {what}'**
+  String eventDecidedAccepted(String what);
+
+  /// #4813 the notice after a request was declined from the decisions list
+  ///
+  /// In en, this message translates to:
+  /// **'Declined: {what}'**
+  String eventDecidedDeclined(String what);
+
   /// #4325 suffix of a notice whose transmission moved on.
   ///
   /// In en, this message translates to:
@@ -19644,7 +19656,7 @@ abstract class AppLocalizations {
   /// Reservation deletion requests (#492)
   ///
   /// In en, this message translates to:
-  /// **'{actor} asks to delete the booking of {date} ({state})'**
+  /// **'{actor} asks to cancel the booking of {date} ({state})'**
   String eventReservationDeleteLine(String actor, String date, String state);
 
   /// Reservation deletion requests (#492)
@@ -39231,6 +39243,48 @@ abstract class AppLocalizations {
   /// **'Your address is active.'**
   String get meCalendarFeedActive;
 
+  /// #4808 what switching to full detail shows, and to whom.
+  ///
+  /// In en, this message translates to:
+  /// **'Anyone with your calendar address will read every titled date and the businesses\' names.'**
+  String get meCalendarFeedAskFullBody;
+
+  /// #4808 confirms switching the feed to full detail.
+  ///
+  /// In en, this message translates to:
+  /// **'Show details'**
+  String get meCalendarFeedAskFullConfirm;
+
+  /// #4808 confirmation before an active feed switches from busy to full detail.
+  ///
+  /// In en, this message translates to:
+  /// **'Show every detail?'**
+  String get meCalendarFeedAskFullTitle;
+
+  /// #4808 what removing the address breaks.
+  ///
+  /// In en, this message translates to:
+  /// **'Every calendar subscribed to it stops receiving your dates.'**
+  String get meCalendarFeedAskRemoveBody;
+
+  /// #4808 confirmation before the feed address is removed.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the address?'**
+  String get meCalendarFeedAskRemoveTitle;
+
+  /// #4808 what renewing the address breaks.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendars subscribed with the old address stop receiving your dates until they subscribe again with the new one.'**
+  String get meCalendarFeedAskRenewBody;
+
+  /// #4808 confirmation before the feed address is renewed.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a new address?'**
+  String get meCalendarFeedAskRenewTitle;
+
   /// #4735 M2 the title every busy time carries in the other calendar
   ///
   /// In en, this message translates to:
@@ -40484,6 +40538,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Help and assistant'**
   String get meUtilityHelp;
+
+  /// #3634 Me Next up: the button that leaves the waiting list or declines an offered place
+  ///
+  /// In en, this message translates to:
+  /// **'Give up'**
+  String get meWaitingGiveUp;
+
+  /// #3634 Me Next up: the question before leaving a waiting list: the class, the business and its day and time
+  ///
+  /// In en, this message translates to:
+  /// **'Give up your place for {what} at {business}, {when}?'**
+  String meWaitingGiveUpConfirm(String what, String business, String when);
+
+  /// #3634 Me Next up: said once the person left a waiting list, naming the class
+  ///
+  /// In en, this message translates to:
+  /// **'You gave up your place for {what}'**
+  String meWaitingGivenUp(String what);
+
+  /// #3634 Me Next up: a place offered to the person from the waiting list, held until a time of the business's day
+  ///
+  /// In en, this message translates to:
+  /// **'A place is held for you until {time}'**
+  String meWaitingOfferedUntil(String time);
+
+  /// #3634 Me Next up: a place on a class's waiting list; position is its rank, already written as a number
+  ///
+  /// In en, this message translates to:
+  /// **'No. {position} on the waiting list'**
+  String meWaitingPosition(String position);
+
+  /// #3634 Me Next up: the button that takes an offered place
+  ///
+  /// In en, this message translates to:
+  /// **'Take the place'**
+  String get meWaitingTake;
+
+  /// #3634 Me Next up: said once an offered place is booked, naming the class and the business
+  ///
+  /// In en, this message translates to:
+  /// **'Booked: {what} at {business}'**
+  String meWaitingTaken(String what, String business);
+
+  /// #3634 Me Next up: the heading of the places the person waits for or is offered
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for a place'**
+  String get meWaitingTitle;
 
   /// #3545 First visit: the line under the welcome heading.
   ///
@@ -49480,7 +49582,7 @@ abstract class AppLocalizations {
   /// Shown as the text in public profile tile (me).
   ///
   /// In en, this message translates to:
-  /// **'Anyone with the link reads your name, profession and bio.'**
+  /// **'Anyone with the link reads your name; your profession and bio too while About me is shown to “Anyone signed in”.'**
   String get publicProfileOn;
 
   /// Public profile: Overview.
@@ -49498,7 +49600,7 @@ abstract class AppLocalizations {
   /// Shown as the text in public profile tile (me).
   ///
   /// In en, this message translates to:
-  /// **'Anyone on the internet, signed in or not, will be able to read your name, profession and bio at your link. Your contact details, presence and places stay private.'**
+  /// **'Anyone on the internet, signed in or not, will be able to read your name at your link, and your profession and bio while About me is shown to “Anyone signed in”. Your contact details, presence and places stay private.'**
   String get publicProfilePublishBody;
 
   /// Shown as the text in public profile tile (me).
@@ -55902,7 +56004,7 @@ abstract class AppLocalizations {
   /// Reservation deletion requests (#492)
   ///
   /// In en, this message translates to:
-  /// **'Past or checked-in bookings are not deleted directly. An owner or admin will decide: was the check-in simply forgotten (the booking stays), or was it never used (it is removed)? Until they decide, the booking stays as it is; nothing is refunded or deleted automatically.'**
+  /// **'Past or checked-in bookings are not cancelled directly. An owner or admin will decide: was the check-in simply forgotten (the booking stays), or was it never used (it is removed)? Until they decide, the booking stays as it is; nothing is refunded or deleted automatically.'**
   String get reservationDeleteRequestExplain;
 
   /// Reservation deletion requests (#492)
@@ -55914,7 +56016,7 @@ abstract class AppLocalizations {
   /// Reservation deletion requests (#492)
   ///
   /// In en, this message translates to:
-  /// **'Deletion requested — an owner or admin will decide.'**
+  /// **'Cancellation requested — an owner or admin will decide.'**
   String get reservationDeleteSubmitted;
 
   /// Detail-sheet action opening the granularity-aware window edit (0033)
@@ -81785,6 +81887,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'They see nothing of you.'**
   String get visibilityPreviewNothing;
+
+  /// #4809 preview audience: anyone on the internet, signed in or not, who reads the published public card.
+  ///
+  /// In en, this message translates to:
+  /// **'Anyone, signed in or not'**
+  String get visibilityPreviewPublic;
 
   /// Preview audience chip: anyone signed in.
   ///

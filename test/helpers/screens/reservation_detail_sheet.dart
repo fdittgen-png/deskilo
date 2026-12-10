@@ -34,6 +34,8 @@ Reservation reservationAt(DateTime start, {String? seatId, String? officeId}) {
 /// Pumps the app with the small seeded plan (level-1 'Ground floor',
 /// office-2 'Main room', desk-3 'Window desk', seat-4 'A1') and switches
 /// to the Calendar tab.
+final _owner = FakeWorkspaceRepository.withWorkspace().myMember;
+
 Future<InMemoryDefaultLevelStore> pumpCalendarApp(
   WidgetTester tester, {
   required List<Reservation> seed,
@@ -41,6 +43,8 @@ Future<InMemoryDefaultLevelStore> pumpCalendarApp(
   FakeEventRepository? events,
   bool twoLevels = false,
   String? storedLevelId,
+  // #4814 -- false: the booking's own member does not decide requests (no manageReservations)
+  bool decides = true,
 }) async {
   final plans = FakeFloorPlanRepository()..seedSmallPlan();
   if (twoLevels) {
@@ -61,7 +65,7 @@ Future<InMemoryDefaultLevelStore> pumpCalendarApp(
         // #718 — the CLASSIC calendar is under test here.
         workspace: FakeWorkspaceRepository.withWorkspace(
           featureFlags: const {'calendarHub': false},
-        ),
+        )..myMember = decides ? _owner : _owner.copyWith(isAdmin: false, isOwner: false),
         floorPlan: plans,
         reservations: FakeReservationRepository()..reservations.addAll(seed),
         accessories: accessories ?? FakeAccessoryRepository(),
