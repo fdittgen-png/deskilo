@@ -21864,6 +21864,7 @@
   "sessionProductCategories": "Categorie di servizi coperte",
   "sessionProductCategoriesHint": "Nessuna scelta: tutti i servizi a sessione.",
   "sessionProductEdit": "Modifica il prodotto",
+  "sessionProductEditedInCatalogue": "le sue condizioni si cambiano nel catalogo di abbonamenti e carnet",
   "sessionProductItem": "Venduto in cassa come",
   "sessionProductItemNone": "Non venduto in cassa",
   "sessionProductItemTaken": "Un altro prodotto attivo è già venduto come questo articolo.",

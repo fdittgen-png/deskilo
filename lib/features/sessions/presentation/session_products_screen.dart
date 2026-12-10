@@ -96,6 +96,9 @@ class _Products extends ConsumerWidget {
         validityDays: p.validityDays,
         quotaPeriod: p.quotaPeriod,
         quota: p.quota,
+        share: p.sharePct == null ? null : format.ratePercent(p.sharePct!),
+        validityRule: p.validityRule,
+        validityMonths: p.validityMonths,
       ),
       format.money(p.priceMinor, currency: p.currency),
     );
@@ -104,8 +107,9 @@ class _Products extends ConsumerWidget {
       child: ListTile(
         key: ValueKey('session-product-open-${p.id}'),
         title: Text(p.name),
-        subtitle: Text(line(p)),
-        onTap: p.active ? () => SessionProductSheet.open(context, ref, workspaceId, currency, p) : null,
+        // #4799 -- a product with terms this sheet does not hold is edited in the catalogue, never saved from here
+        subtitle: Text(p.editableHere ? line(p) : l10n.labelWithValue(line(p), l10n.sessionProductEditedInCatalogue)),
+        onTap: p.active && p.editableHere ? () => SessionProductSheet.open(context, ref, workspaceId, currency, p) : null,
         trailing: p.active
             ? IconButton(
                 key: ValueKey('session-product-archive-${p.id}'),

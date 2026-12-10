@@ -37281,6 +37281,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get sessionProductEdit => 'Editar el producto';
 
   @override
+  String get sessionProductEditedInCatalogue =>
+      'sus condiciones se cambian en el catálogo de abonos y bonos';
+
+  @override
   String get sessionProductItem => 'Vendido en caja como';
 
   @override

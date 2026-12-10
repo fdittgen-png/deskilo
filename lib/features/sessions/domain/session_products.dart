@@ -56,6 +56,11 @@ class SessionProduct {
     this.catalogueItemId,
     this.active = true,
     this.revision = 1,
+    this.unit = 'session',
+    this.validityRule = 'days',
+    this.validityMonths,
+    this.sharePct,
+    this.feeRule = 'price',
   });
 
   /// A row of `session_entitlement_products`; null when its kind is one this app does not know.
@@ -83,6 +88,11 @@ class SessionProduct {
       catalogueItemId: r.stringOrNull('catalogue_item_id'),
       active: r.boolOr('active', fallback: true),
       revision: r.intOrNull('revision') ?? 1,
+      unit: r.stringOr('unit', 'session'),
+      validityRule: r.stringOr('validity_rule', 'days'),
+      validityMonths: r.intOrNull('validity_months'),
+      sharePct: r.intOrNull('share_pct'),
+      feeRule: r.stringOr('fee_rule', 'price'),
     );
   }
 
@@ -113,6 +123,24 @@ class SessionProduct {
 
   /// Raised by every change: a sale keeps the revision it was sold at.
   final int revision;
+
+  /// #4799 -- the terms of the one catalogue (1116), as their columns name them: what one use is, how long a pass stays
+  /// valid (`days`, `months`, `calendar_month`, `none`) and for how many months, a membership's share of the month's open
+  /// half days, and how it is priced (`price`, `share_band`, `rule`). The catalogue edits them (use_catalogue.dart).
+  final String unit;
+  final String validityRule;
+  final int? validityMonths;
+  final int? sharePct;
+  final String feeRule;
+
+  /// Whether this page's sheet holds every term of the product: a session counted with its own price, a fixed quota, and
+  /// a pass valid for a number of days. Any other product is edited in the catalogue; saving it from here would write
+  /// terms it does not have.
+  bool get editableHere =>
+      unit == 'session' &&
+      feeRule == 'price' &&
+      sharePct == null &&
+      (kind == SessionProductKind.membership || validityRule == 'days');
 
   SessionProductDraft get draft => SessionProductDraft(
     kind: kind,
