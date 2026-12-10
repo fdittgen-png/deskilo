@@ -36,8 +36,8 @@ Reservation _booking(
   );
 }
 
-OwnBookingRemoval _rule(Reservation r, {bool requests = true}) =>
-    ownBookingRemoval(r, now: kTestNow, deletionRequests: requests);
+OwnBookingRemoval _rule(Reservation r, {bool requests = true, bool manages = false}) =>
+    ownBookingRemoval(r, now: kTestNow, deletionRequests: requests, manages: manages);
 
 Future<void> _pumpApp(WidgetTester tester, Widget home) async {
   tester.view.physicalSize = const Size(800, 1600);
@@ -45,6 +45,9 @@ Future<void> _pumpApp(WidgetTester tester, Widget home) async {
   addTearDown(tester.view.reset);
   final plans = FakeFloorPlanRepository()..seedSmallPlan();
   await pumpApp(tester, Scaffold(body: home), overrides: standardTestOverrides(
+        // #4814 -- the booking's member does not decide requests (an owner cancels instead)
+        workspace: FakeWorkspaceRepository.withWorkspace()
+          ..myMember = FakeWorkspaceRepository.withWorkspace().myMember.copyWith(isAdmin: false, isOwner: false),
         floorPlan: plans,
         reservations: FakeReservationRepository(),
         accessories: FakeAccessoryRepository(),
@@ -54,6 +57,22 @@ Future<void> _pumpApp(WidgetTester tester, Widget home) async {
 
 void main() {
   setUpAll(() => WorkspaceTime.install('Europe/Berlin'));
+
+  group('#4814 -- whoever decides such requests cancels a started booking of their own', () {
+    test('a started or checked-in booking of a manager is cancelled directly, never a request to themself', () {
+      expect(_rule(_booking(ReservationStatus.reserved), manages: true), OwnBookingRemoval.cancel);
+      expect(_rule(_booking(ReservationStatus.checkedIn), manages: true), OwnBookingRemoval.cancel);
+    });
+
+    test('a completed booking still goes by request, as cancel_reservation refuses it', () {
+      expect(_rule(_booking(ReservationStatus.completed), manages: true), OwnBookingRemoval.requestDeletion);
+    });
+
+    test('a member who does not decide still asks', () {
+      expect(_rule(_booking(ReservationStatus.reserved)), OwnBookingRemoval.requestDeletion);
+      expect(_rule(_booking(ReservationStatus.checkedIn)), OwnBookingRemoval.requestDeletion);
+    });
+  });
   tearDownAll(WorkspaceTime.reset);
 
   group('ownBookingRemoval', () {

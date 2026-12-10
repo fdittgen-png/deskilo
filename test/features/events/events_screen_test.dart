@@ -537,7 +537,7 @@ void main() {
     /// entry per deletion row on screen, in feed order.
     List<String> statusLines(WidgetTester tester) {
       final tiles = find.ancestor(
-        of: find.textContaining('asks to delete'),
+        of: find.textContaining('asks to cancel'),
         matching: find.byType(ListTile),
       );
       return [
@@ -565,7 +565,7 @@ void main() {
       expect(statusLine(tester), contains('· Auto-validated'));
       // The event line itself is untouched — the marker rides the
       // status line, it does not rewrite what happened.
-      expect(find.textContaining('asks to delete'), findsOneWidget);
+      expect(find.textContaining('asks to cancel'), findsOneWidget);
     });
 
     testWidgets('a peer-reviewed deletion renders exactly as before',
@@ -574,7 +574,7 @@ void main() {
 
       expect(find.textContaining('Auto-validated'), findsNothing);
       expect(statusLine(tester), isNot(contains('·  ')));
-      expect(find.textContaining('asks to delete'), findsOneWidget);
+      expect(find.textContaining('asks to cancel'), findsOneWidget);
     });
 
     testWidgets('side by side, the two rows differ ONLY by the suffix',
