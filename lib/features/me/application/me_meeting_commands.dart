@@ -18,6 +18,15 @@ enum MeMeetingSaved {
   /// A guest the person may no longer invite (DKN03): taken away, it can be saved again.
   guestUnavailable,
 
+  /// #4806 -- the person has as many meetings to come as the server keeps (DKN02 `meeting_count`): trying again will not do.
+  tooMany,
+
+  /// #4806 -- the server finds the start past (DKN02 `meeting_past`; the device's clock may run ahead).
+  past,
+
+  /// #4806 -- the meeting is not there any more (DKN04): called off or gone meanwhile.
+  gone,
+
   /// It did not reach the server, or the server failed (traced).
   failed,
 }
@@ -37,9 +46,16 @@ class MeMeetingCommands {
       await _repository.save(draft);
       return MeMeetingSaved.saved;
     } on Object catch (e, st) {
-      if (serverErrorCode(e) == DkCode.dkn03) {
-        TraceLogger.instance.warn('me', 'meeting guest no longer invitable', error: e, stackTrace: st);
-        return MeMeetingSaved.guestUnavailable;
+      final refused = switch ((serverErrorCode(e), serverErrorDetails(e))) {
+        (DkCode.dkn03, _) => MeMeetingSaved.guestUnavailable,
+        (DkCode.dkn02, 'meeting_count') => MeMeetingSaved.tooMany,
+        (DkCode.dkn02, 'meeting_past') => MeMeetingSaved.past,
+        (DkCode.dkn04, _) => MeMeetingSaved.gone,
+        _ => null,
+      };
+      if (refused != null) {
+        TraceLogger.instance.warn('me', 'meeting refused: ${refused.name}', error: e, stackTrace: st);
+        return refused;
       }
       TraceLogger.instance.error('me', 'meeting save failed', error: e, stackTrace: st);
       return MeMeetingSaved.failed;

@@ -33105,6 +33105,10 @@
   "@meMeetingDecline": {
     "description": "#4735 M3 the meeting sheet: a guest declines"
   },
+  "meMeetingEndDay": "Ends on",
+  "@meMeetingEndDay": {
+    "description": "#4805 the day a meeting ends, when it runs past midnight or over several days."
+  },
   "meMeetingEndsAfter": "A meeting ends after it starts, within a week.",
   "@meMeetingEndsAfter": {
     "description": "#4735 M3 the meeting form: the end is before the start or over a week later"
@@ -33130,9 +33134,9 @@
       }
     }
   },
-  "meMeetingGone": "This meeting is no longer in your calendar.",
+  "meMeetingGone": "This meeting is no longer there: it was called off or removed meanwhile.",
   "@meMeetingGone": {
-    "description": "#4735 M3 the meeting sheet: the meeting is not there for the person any more (a block, never theirs)"
+    "description": "#4806 refusal: the meeting was called off or removed meanwhile."
   },
   "meMeetingGuestSearch": "Search by name",
   "@meMeetingGuestSearch": {
@@ -33220,6 +33224,10 @@
   "meMeetingTooLong": "This is too long.",
   "@meMeetingTooLong": {
     "description": "#4735 M3 the meeting form: a field over its length"
+  },
+  "meMeetingTooMany": "You have as many meetings to come as can be kept. Remove one before adding another.",
+  "@meMeetingTooMany": {
+    "description": "#4806 refusal: the person has the most upcoming meetings the server keeps; retrying cannot help."
   },
   "meMeetingTooManyGuests": "At most 50 guests.",
   "@meMeetingTooManyGuests": {

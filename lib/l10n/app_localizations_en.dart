@@ -25167,6 +25167,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get meMeetingDecline => 'Decline';
 
   @override
+  String get meMeetingEndDay => 'Ends on';
+
+  @override
   String get meMeetingEndsAfter =>
       'A meeting ends after it starts, within a week.';
 
@@ -25181,7 +25184,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get meMeetingGone => 'This meeting is no longer in your calendar.';
+  String get meMeetingGone =>
+      'This meeting is no longer there: it was called off or removed meanwhile.';
 
   @override
   String get meMeetingGuestSearch => 'Search by name';
@@ -25252,6 +25256,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get meMeetingTooLong => 'This is too long.';
+
+  @override
+  String get meMeetingTooMany =>
+      'You have as many meetings to come as can be kept. Remove one before adding another.';
 
   @override
   String get meMeetingTooManyGuests => 'At most 50 guests.';
