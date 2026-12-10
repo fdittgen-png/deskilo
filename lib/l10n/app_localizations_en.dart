@@ -32486,7 +32486,27 @@ class AppLocalizationsEn extends AppLocalizations {
       'You record this answer as the issuer. It is not the customer\'s signature, and it invoices nothing.';
 
   @override
+  String quoteLineComesTo(String line, String amount) {
+    return '$line = $amount';
+  }
+
+  @override
+  String quoteLineReading(String quantity, String price) {
+    return '$quantity × $price';
+  }
+
+  @override
+  String quoteLineWithDetail(String description, String detail) {
+    return '$description: $detail';
+  }
+
+  @override
   String get quoteMakeOrder => 'Create the order';
+
+  @override
+  String quoteNetSoFar(String amount) {
+    return 'Before VAT: $amount';
+  }
 
   @override
   String get quoteNewTitle => 'New quote';
@@ -32533,6 +32553,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get quoteSend => 'Send';
+
+  @override
+  String get quoteSendSavedBody => 'It goes out with these lines:';
+
+  @override
+  String get quoteSendSavedTitle => 'Send the quote as last saved?';
 
   @override
   String quoteSentAs(String reference) {
@@ -41938,10 +41964,55 @@ class AppLocalizationsEn extends AppLocalizations {
   String get standaloneUnitHour => 'hour';
 
   @override
+  String standaloneUnitHoursCount(num count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString hours',
+      one: '$countString hour',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get standaloneUnitJob => 'job';
 
   @override
+  String standaloneUnitJobsCount(num count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString jobs',
+      one: '$countString job',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get standaloneUnitPiece => 'piece';
+
+  @override
+  String standaloneUnitPiecesCount(num count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString pieces',
+      one: '$countString piece',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get statementDeskBalanceCredit =>

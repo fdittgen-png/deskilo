@@ -395,6 +395,11 @@ void main() {
     expect(find.widgetWithText(StatusChip, _en.invoicingStatusDraft), findsOneWidget);
     await tester.tap(_inBar('quote-send'));
     await _settle(tester);
+    // #4817 -- the page sends the draft as last saved, and says so with the lines that go out
+    expect(find.byKey(const ValueKey('quote-send-question')), findsOneWidget);
+    expect(find.text(_en.quoteSendSavedTitle), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('quote-send-confirm')));
+    await _settle(tester);
     expect(find.text(_en.quotePageTitle('QUO-0002')), findsOneWidget);
     expect(find.byKey(const ValueKey('quote-total')), findsOneWidget);
     expect(setup.quotes.calls, contains('send'));
