@@ -35,5 +35,7 @@
   "meMeetingDecline": "Ablehnen",
   "meMeetingSaveFailed": "Die Besprechung konnte nicht gespeichert werden. Versuchen Sie es erneut.",
   "meMeetingActionFailed": "Das hat nicht geklappt. Versuchen Sie es erneut.",
-  "meMeetingGone": "Diese Besprechung ist nicht mehr in Ihrem Kalender."
+  "meMeetingGone": "Dieses Treffen gibt es nicht mehr: Es wurde inzwischen abgesagt oder entfernt.",
+  "meMeetingEndDay": "Endet am",
+  "meMeetingTooMany": "Sie haben so viele kommende Treffen, wie möglich sind. Entfernen Sie eines, bevor Sie ein weiteres hinzufügen."
 }
