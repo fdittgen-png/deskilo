@@ -27,6 +27,7 @@ import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../helpers/mock_providers.dart';
+import '../../helpers/no_my_sessions.dart';
 import 'me_app.dart';
 
 Map<String, Object?> _export({
@@ -131,6 +132,7 @@ Future<GoRouter> _pump(
     personalShellEnabledProvider.overrideWithValue(true),
     fileDeliveryModeProvider.overrideWithValue(FileDeliveryMode.direct),
     typedFileSaverProvider.overrideWithValue((saver ?? _Saver()).save),
+    noMySessions,
     myReservationsRepositoryProvider.overrideWithValue(
       reservations ?? _Reservations(),
     ),

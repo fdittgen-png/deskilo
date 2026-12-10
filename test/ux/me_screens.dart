@@ -21,6 +21,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 
 import '../features/me/me_app.dart';
 import '../helpers/mock_providers.dart';
+import '../helpers/no_my_sessions.dart';
 import '../helpers/screens/my_finances_screen.dart' show invoice;
 
 /// What a state pumps: the workspace repository, the account repositories and
@@ -136,6 +137,7 @@ const List<int> twoCurrencyCents = [10000, 8000];
 
 List<Override> _shell({_Hosts? hosts}) => [
   personalShellEnabledProvider.overrideWithValue(true),
+  noMySessions,
   myReservationsRepositoryProvider.overrideWithValue(hosts ?? _Hosts()),
   myReservationsSourcesProvider.overrideWith((ref) async => const [_host]),
 ];

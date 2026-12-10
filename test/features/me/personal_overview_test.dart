@@ -30,6 +30,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../helpers/fake_profile_repository.dart';
 import '../../helpers/mock_providers.dart';
+import '../../helpers/no_my_sessions.dart';
 import '../../helpers/screens/my_finances_screen.dart' show invoice;
 import 'me_app.dart';
 
@@ -173,6 +174,7 @@ Future<GoRouter> _pump(
     size: size,
     extraOverrides: <Override>[
       personalShellEnabledProvider.overrideWithValue(shell),
+      noMySessions,
       myReservationsRepositoryProvider.overrideWithValue(host),
       myReservationActionsProvider.overrideWithValue(host),
       myReservationsSourcesProvider.overrideWith((ref) async => sources),
@@ -680,6 +682,7 @@ void main() {
         size: const Size(420, 2600),
         extraOverrides: <Override>[
           personalShellEnabledProvider.overrideWithValue(true),
+          noMySessions,
           myReservationsRepositoryProvider.overrideWithValue(_Hosts()),
           myReservationActionsProvider.overrideWithValue(_Hosts()),
           myReservationsSourcesProvider.overrideWith((ref) async => const [_a]),

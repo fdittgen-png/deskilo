@@ -34,7 +34,7 @@ import 'core/trace/trace_provider_observer.dart';
 import 'core/ui/failed_part_tile.dart';
 import 'features/auth/providers/auth_providers.dart';
 import 'features/me/providers/me_providers.dart'
-    show myReservationsSourcesFromMe, pendingAdmissionsFromMe;
+    show myReservationsSourcesFromMe, mySessionsFromMe, pendingAdmissionsFromMe;
 import 'features/money/providers/expense_schedule_providers.dart'
     show eventSourceOpenersFromMoney;
 import 'features/profile/providers/profile_providers.dart';
@@ -145,7 +145,7 @@ Future<void> main() async {
         platformSettingsFromWorkspace, // #2553
         audienceRolesFromWorkspace, // #2575
         audienceMembersFromReservations, // #2575
-        myReservationsSourcesFromMe, // #2553
+        myReservationsSourcesFromMe, ...mySessionsFromMe, // #2553, #3634
         pendingAdmissionsFromMe, // #3696
         financeHostsFromMe, ...memberRolesFromFeatures, // #2557, #4690
         financeHomeFromMe, // #3556

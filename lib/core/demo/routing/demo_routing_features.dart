@@ -5,7 +5,7 @@
 export 'package:deskilo/features/calendar/providers/calendar_providers.dart';
 export 'package:deskilo/features/events/providers/event_providers.dart';
 export 'package:deskilo/features/me/providers/me_providers.dart'
-    show myReservationsSourcesFromMe, pendingAdmissionsFromMe;
+    show myReservationsSourcesFromMe, mySessionsFromMe, pendingAdmissionsFromMe;
 export 'package:deskilo/features/money/domain/hmrc_submission.dart';
 export 'package:deskilo/features/money/domain/till_drawer.dart'
     show DrawerSettings;
