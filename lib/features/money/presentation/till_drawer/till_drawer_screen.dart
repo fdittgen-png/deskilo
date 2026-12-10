@@ -100,7 +100,7 @@ class TillDrawerScreen extends ConsumerWidget {
                 for (final door in doors) PopupMenuItem(key: ValueKey(door.key), value: door, child: Text(door.label)),
               ],
             ),
-          HelpDot(l10n.tillDrawerManage, anchor: HelpAnchor.moneyTillDrawer)],
+          HelpDot(l10n.tillDrawerManage, anchor: MoneyHelpAnchor.moneyTillDrawer)],
       ),
       bottomNavigationBar: add != null && addBelow
           ? BottomActionBar(actions: [FilledButton(key: addKey, onPressed: add, child: Text(l10n.tillDrawerAddTill))])

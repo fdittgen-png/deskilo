@@ -30,7 +30,7 @@ begin
     when sqlstate 'DKP03' or sqlstate 'DKP04' or sqlstate 'DKP05' or sqlstate 'DKP06' or sqlstate 'DKP07' or sqlstate 'DKP08' then
       return public.mcp_usage_note(c.spec, public.mcp_envelope(p_request_id, c.operation, c.workspace_id,
         'validation_error', null, public.mcp_outcome_of(sqlstate, sqlerrm)->>'code'));
-    when invalid_parameter_value or invalid_text_representation then
+    when invalid_parameter_value or invalid_text_representation or sqlstate 'DKS02' then
       return public.mcp_usage_note(c.spec, public.mcp_envelope(p_request_id, c.operation, c.workspace_id,
         'validation_error', null, 'invalid_arguments'));
   end;

@@ -94,7 +94,7 @@ class _TillKeysState extends State<TillKeys> {
                           ),
                         ),
                 ),
-                HelpDot(l10n.tillKeysTitle, anchor: HelpAnchor.moneyTillKeys),
+                HelpDot(l10n.tillKeysTitle, anchor: MoneyHelpAnchor.moneyTillKeys),
               ],
             ),
             Expanded(

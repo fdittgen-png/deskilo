@@ -43,7 +43,7 @@ class TillOfflinePanel extends StatelessWidget {
           Row(
             children: [
               Expanded(child: Text(l10n.tillOfflineBanner, style: Theme.of(context).textTheme.titleSmall)),
-              HelpDot(l10n.tillOfflineReportTitle, anchor: HelpAnchor.moneyTillOffline),
+              HelpDot(l10n.tillOfflineReportTitle, anchor: MoneyHelpAnchor.moneyTillOffline),
             ],
           ),
         Wrap(

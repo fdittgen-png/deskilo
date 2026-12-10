@@ -231,8 +231,8 @@ void main() {
           expect(
             anchors,
             containsAll([
-              HelpAnchor.moneyTillLayoutCanvas,
-              HelpAnchor.moneyTillLayoutPreview,
+              MoneyHelpAnchor.moneyTillLayoutCanvas,
+              MoneyHelpAnchor.moneyTillLayoutPreview,
             ]),
           );
         },
@@ -265,7 +265,7 @@ void main() {
         expect({
           for (final d in tester.widgetList<HelpDot>(find.byType(HelpDot)))
             d.anchor,
-        }, contains(HelpAnchor.moneyTillLayoutCatalogue));
+        }, contains(MoneyHelpAnchor.moneyTillLayoutCatalogue));
       });
     });
   }

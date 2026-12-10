@@ -162,7 +162,7 @@ class _TillJournalScreenState extends ConsumerState<TillJournalScreen> {
         actions: [
           HelpDot(
             l10n.featureCounterIscaFrTitle,
-            anchor: HelpAnchor.moneyTillJournal,
+            anchor: MoneyHelpAnchor.moneyTillJournal,
           ),
         ],
       ),

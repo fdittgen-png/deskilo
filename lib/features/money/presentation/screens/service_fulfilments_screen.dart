@@ -59,7 +59,7 @@ class ServiceFulfilmentsScreen extends ConsumerWidget {
         title: l10n.engagementsTitle,
         actions: [
           if (add != null && !addBelow) pageBarAction(key: addKey, label: l10n.engagementsNew, onPressed: add),
-          HelpDot(l10n.engagementsTitle, anchor: HelpAnchor.moneyEngagements),
+          HelpDot(l10n.engagementsTitle, anchor: MoneyHelpAnchor.moneyEngagements),
         ],
       ),
       bottomNavigationBar: add != null && addBelow

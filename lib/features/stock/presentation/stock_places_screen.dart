@@ -28,7 +28,7 @@ class StockPlacesScreen extends ConsumerWidget {
       // the bar and the wait for the open business, as on every stock page
       return StockPageShell(
         title: context.l10n.stockPlacesTitle,
-        anchor: HelpAnchor.moneyStockPlaces,
+        anchor: MoneyHelpAnchor.moneyStockPlaces,
         helpTopic: context.l10n.permModuleStock,
         body: (_, _, _) => const LoadingView(),
       );

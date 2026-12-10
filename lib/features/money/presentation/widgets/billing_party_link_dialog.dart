@@ -171,7 +171,7 @@ class _BillingPartyLinkDialogState
               ),
               HelpDot(
                 l10n.billingCustomerLinkAction,
-                anchor: HelpAnchor.moneyBillingLink,
+                anchor: MoneyHelpAnchor.moneyBillingLink,
               ),
             ],
           ),

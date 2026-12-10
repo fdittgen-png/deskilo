@@ -437,6 +437,15 @@
       }
     }
   },
+  "sessionTimetableBookedKept": "{count, plural, one{{count} séance réservée à venir garde son heure et sa salle.} other{{count} séances réservées à venir gardent leur heure et leur salle.}}",
+  "@sessionTimetableBookedKept": {
+    "description": "#3631 the timetable entry sheet: the booked sessions ahead of an edited entry keep their time and place (the save never moves or cancels a booked session)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "sessionTimetableDayCount": "{count, plural, =0{Aucun cours} one{{count} cours} other{{count} cours}}",
   "sessionTimetableAddShort": "Ajouter",
   "sessionTimetableAddOn": "Ajouter un cours le {day}",

@@ -5,6 +5,7 @@
 // signs in as nobody: it proves itself with its secret and its lease token, which lives in memory only. Every call is
 // HTTPS; the server owns prices, tax and numbers.
 #pragma once
+#include "wifi_order.h"
 #include <stdbool.h>
 #include "esp_err.h"
 #include "pending.h"
@@ -14,7 +15,7 @@
 #include "till_types.h"
 #include "board_layout.h"
 
-esp_err_t net_connect(const char *ssid, const char *pass);   // Wi-Fi and the time (TLS needs it)
+esp_err_t net_connect(const wifi_net_t *nets, int n);   // Wi-Fi (#4466: the first of [nets] that answers) and the time (TLS needs it)
 bool net_online(void);
 // #4519 -- the board's connection. The board presents the owner's [code] (normal, enroll.h) with its id and its secret's
 // hash; true when the server took it, with the board's status ("pending_approval", "paired") in [status].

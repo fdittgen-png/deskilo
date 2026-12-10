@@ -202,6 +202,7 @@ Un nivel es un paso dentro de un proceso; un complemento es una capacidad que ac
 - **Propuesto.** Emitir facturas propone los cuatro complementos de dinero; cada uno queda desactivado hasta que lo active.
 - **Necesita antes.** Un complemento cuya función principal sigue desactivada no se aplica; indica lo que necesita antes.
 - **Elecciones anteriores.** Un espacio, un archivo o una plantilla anterior a los complementos conserva todo lo que tenía: sus niveles se leen como se entendían entonces, con los complementos que incluían, y un inicio rápido activa esos complementos con sus niveles.
+- **El asistente.** Un asistente conectado también puede activar o desactivar un complemento, por su nombre; como con los niveles, usted confirma antes el cambio en la aplicación.
 - **Archivos.** El cuestionario sin conexión escribe el estado de cada complemento en su archivo; un complemento desconocido para esta versión de la aplicación se conserva tal cual.
 
 <!-- anchor: setup.features.profile-tiny -->

@@ -212,7 +212,7 @@ class _TillPrintPanelState extends ConsumerState<TillPrintPanel> {
                 Row(
                   children: [
                     Expanded(child: Text(l10n.tillNotPrinted, key: const ValueKey('till-not-printed'), style: TextStyle(color: Theme.of(context).colorScheme.error))),
-                    HelpDot(l10n.tillPrinterTitle, anchor: HelpAnchor.moneyTillPrinter),
+                    HelpDot(l10n.tillPrinterTitle, anchor: MoneyHelpAnchor.moneyTillPrinter),
                   ],
                 ),
                 TextButton(key: const ValueKey('till-print-again'), onPressed: _print, child: Text(l10n.tillPrintCopy)),

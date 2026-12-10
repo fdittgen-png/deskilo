@@ -370,7 +370,7 @@ class LegalRegimeField extends StatelessWidget {
             onChanged: (picked) => onChanged(picked ?? value),
           ),
         ),
-        HelpDot(l10n.helpTopicVat, anchor: HelpAnchor.moneyVatRegime),
+        HelpDot(l10n.helpTopicVat, anchor: MoneyHelpAnchor.moneyVatRegime),
       ],
     );
   }

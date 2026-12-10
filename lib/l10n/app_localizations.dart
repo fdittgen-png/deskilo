@@ -59048,6 +59048,12 @@ abstract class AppLocalizations {
   /// **'Add'**
   String get sessionTimetableAddShort;
 
+  /// #3631 the timetable entry sheet: the booked sessions ahead of an edited entry keep their time and place (the save never moves or cancels a booked session)
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 booked session ahead keeps its time and place.} other{{count} booked sessions ahead keep their time and place.}}'**
+  String sessionTimetableBookedKept(int count);
+
   /// #3631 the timetable: sessionTimetableCapacity
   ///
   /// In en, this message translates to:

@@ -129,7 +129,7 @@ class StockItemsFilters extends StatelessWidget {
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             ...choices,
-            HelpDot(l10n.stockItemsTitle, anchor: HelpAnchor.moneyStockActions),
+            HelpDot(l10n.stockItemsTitle, anchor: MoneyHelpAnchor.moneyStockActions),
           ],
         ),
       ],
@@ -173,7 +173,7 @@ class StockItemsToolbar extends StatelessWidget {
     final name = selected;
     final help = HelpDot(
       l10n.stockItemsTitle,
-      anchor: HelpAnchor.moneyStockActions,
+      anchor: MoneyHelpAnchor.moneyStockActions,
     );
     final print = onPrintLabels == null
         ? null
