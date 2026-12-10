@@ -1597,7 +1597,7 @@ Vous voulez que des personnes extérieures à vos espaces puissent lire quelques
 
 **Bon à savoir**
 
-- Toute personne qui a le lien, connectée ou non, lit votre nom, votre profession et votre présentation. Les coordonnées, la présence et les espaces restent privés.
+- Toute personne qui a le lien, connectée ou non, lit votre nom. Votre métier et votre présentation n'y figurent que tant que **À propos de moi** est montré à **Toute personne connectée**. Les coordonnées, la présence et les espaces restent privés.
 - Le lien vers un profil retiré ou inconnu indique **Ce profil n'est pas public.**
 - **Comment les autres me voient** donne un aperçu de ce que voit chaque public.
 
