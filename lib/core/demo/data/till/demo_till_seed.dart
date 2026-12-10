@@ -119,7 +119,7 @@ class DemoTillSeed {
           )
           ..state = 'finalized'
           ..number = _s.number()
-          ..finalizedAt = DateTime.utc(2026, 11, 23, 9);
+          ..finalizedAt = demoTillStamp(_t.clock, 8); // #4873: before the Demo's 10:00, so a sale made now is the newest
     cash.tenders.add(
       CounterBookTender(
         id: 'demo-tender-${++_s.tenderSeq}',
@@ -208,7 +208,7 @@ class DemoTillSeed {
           )
           ..state = 'finalized'
           ..number = _s.number()
-          ..finalizedAt = DateTime.utc(2026, 11, 23, 11);
+          ..finalizedAt = demoTillStamp(_t.clock, 9);
     final tender = ++_s.tenderSeq;
     sale.tenders.add(
       CounterBookTender(
@@ -232,7 +232,7 @@ class DemoTillSeed {
           )
           ..state = 'finalized'
           ..number = _s.number()
-          ..finalizedAt = DateTime.utc(2026, 11, 23, 12);
+          ..finalizedAt = demoTillStamp(_t.clock, 9, 30);
     correction.returned['$back-line-1'] = counterQuantityUnits('1');
     _s.book[back] = correction;
     _s.piecesBack.add(demoTillGiftBasketTags.first);

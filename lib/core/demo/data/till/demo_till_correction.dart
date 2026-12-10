@@ -107,7 +107,7 @@ class DemoTillCorrection {
           )
           ..state = 'finalized'
           ..number = _s.number()
-          ..finalizedAt = DateTime.utc(2026, 11, 23, 10, _s.sales);
+          ..finalizedAt = demoTillStamp(_t.clock, 10, _s.sales); // #4873
     _s.book[rec.id] = rec;
     final sold = _s.frozen[orig.id];
     if (_t.tse != null && sold != null) {
@@ -158,7 +158,7 @@ class DemoTillCorrection {
       },
       'tse': _t.tse!.sign(
         number: rec.number,
-        at: DateTime.utc(2026, 11, 23, 10, _s.sales),
+        at: demoTillStamp(_t.clock, 10, _s.sales),
         grossMinor: -t.grossMinor,
         currency: _t.currency,
       ),

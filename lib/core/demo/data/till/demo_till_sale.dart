@@ -291,7 +291,7 @@ class DemoTillSale {
     rec
       ..state = 'finalized'
       ..number = sold.number
-      ..finalizedAt = DateTime.utc(2026, 11, 23, 10, _s.sales);
+      ..finalizedAt = demoTillStamp(_t.clock, 10, _s.sales); // #4873
     _s.drafts.remove(receiptId);
     final till = _s.tillOf.remove(receiptId);
     if (till != null) {
@@ -337,7 +337,7 @@ class DemoTillSale {
     int grossMinor,
   ) => _t.tse?.sign(
     number: number,
-    at: at ?? DateTime.utc(2026, 11, 23, 10, _s.sales),
+    at: at ?? demoTillStamp(_t.clock, 10, _s.sales),
     grossMinor: grossMinor,
     currency: _t.currency,
   );
