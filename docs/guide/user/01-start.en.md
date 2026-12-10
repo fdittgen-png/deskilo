@@ -1,7 +1,7 @@
 <!-- anchor: user.start.overview -->
 ## Getting started
 
-DesKilo is where a community that shares a workspace books its places, keeps its memberships and settles what is owed. This chapter takes you from the first launch to a space you can work in.
+DesKilo helps small businesses and independent professionals manage configured workflows: sales, stock, purchases, classes, appointments, rentals, bookings and finances. This chapter introduces your personal account and business workspaces.
 
 In this chapter:
 - [What DesKilo is and who does what](help:user.start.what-is)
@@ -23,7 +23,7 @@ In this chapter:
 
 **Audience:** Everyone
 
-You want to know what the app is for and what you may do in it. DesKilo answers three everyday questions of a shared workspace: where can I work, what do I owe, and who needs to approve this. Around the spaces sits **Me**, your own account, which follows you into every space you belong to.
+You want to know what the app is for and what you may do in it. A workspace represents a business, not necessarily a building. A grocery store, freelancer, yoga studio, language school or coworking operator selects the processes it needs. A small organization may have sites in different countries. **Me** connects your personal activities across businesses: for example, an independent teacher may run a business, teach for a studio and rent a coworking desk. Business records and permissions remain separate.
 
 <p><img src="images/user-start-what-is.en.jpg" width="280"></p>
 
@@ -205,7 +205,7 @@ You were given a workspace ID, a QR code or an invitation message, and you want 
 
 **Audience:** Everyone
 
-You run a community and want a space of your own. You become its owner at once.
+You run a small business or community and want a workspace of your own. You become its owner at once.
 
 <p><img src="images/user-start-create.en.jpg" width="280"></p>
 
