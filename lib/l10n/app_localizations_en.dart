@@ -36184,6 +36184,79 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get serviceOfferEligibility => 'Who may take it';
+
+  @override
+  String get serviceOfferEligibilityAnyone => 'Anyone';
+
+  @override
+  String get serviceOfferEligibilityMembers => 'Members only';
+
+  @override
+  String get serviceOfferFees => 'Fees on top';
+
+  @override
+  String get serviceOfferFeesHint =>
+      'Fees every visitor pays on top of the price; 0 if there are none.';
+
+  @override
+  String get serviceOfferFeesProblem => 'An amount of 0 or more.';
+
+  @override
+  String get serviceOfferNotStated => 'Not stated';
+
+  @override
+  String get serviceOfferPartySize => 'For how many people';
+
+  @override
+  String serviceOfferPartySizeProblem(int max) {
+    return 'Between 1 and $max people.';
+  }
+
+  @override
+  String get serviceOfferResource => 'What it offers';
+
+  @override
+  String get serviceOfferResourceAppointment => 'An appointment';
+
+  @override
+  String get serviceOfferResourceClass => 'A class';
+
+  @override
+  String get serviceOfferResourceDesk => 'A desk';
+
+  @override
+  String get serviceOfferResourceEventSpace => 'An event space';
+
+  @override
+  String get serviceOfferResourceMeetingRoom => 'A meeting room';
+
+  @override
+  String get serviceOfferResourceOffice => 'An office';
+
+  @override
+  String get serviceOfferResourceParking => 'A parking space';
+
+  @override
+  String get serviceOfferTermsHint =>
+      'Visitors can compare this price with other places only when every term below is stated. Leave one empty and the service is shown on its own.';
+
+  @override
+  String get serviceOfferTermsSection => 'Terms for comparison';
+
+  @override
+  String get serviceOfferUnit => 'Price per';
+
+  @override
+  String get serviceOfferUnitDay => 'Day';
+
+  @override
+  String get serviceOfferUnitMonth => 'Month';
+
+  @override
+  String get serviceOfferUnitSession => 'Session (its duration)';
+
+  @override
   String get serviceOutOfStock => 'Out of stock';
 
   @override

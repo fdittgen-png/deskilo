@@ -77,6 +77,7 @@ class DemoCommercialTerms implements CommercialTermsRepository {
       category: details.category,
       categoryId: details.categoryId,
       isPublic: details.isPublic,
+      offerTerms: details.offerTerms, // #2833
       supplyClass: supplyClass,
       id: 'service-${_m.services.length + 1}',
       workspaceId: workspaceId,
@@ -100,6 +101,7 @@ class DemoCommercialTerms implements CommercialTermsRepository {
       category: d.category,
       categoryId: d.categoryId,
       isPublic: d.isPublic,
+      offerTerms: d.offerTerms, // #2833
       supplyClass: change.supplyClass ?? _m.services[i].supplyClass,
       session: change.session ?? _m.services[i].session, // #3630
       promotion: change.promotion ?? _m.services[i].promotion, // #4681

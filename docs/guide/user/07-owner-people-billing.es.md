@@ -493,6 +493,7 @@ Vende algo que no es un puesto: una taquilla, impresión, café. Lo da de alta u
 - Un servicio que procede de un stock muestra cuántas unidades quedan, o **Agotado**.
 - Para registrar uno a un miembro, use **Añadir un servicio** en su ficha.
 - **Mostrar en nuestra página pública**: la página pública, su ficha en Descubrir y la búsqueda por servicio recogen los 12 primeros servicios públicos, en el orden de la lista de servicios (categoría y luego nombre). La lista indica cuántos servicios son públicos y señala los que la página no muestra.
+- **Condiciones de comparación**: una vez público un servicio, indique por qué se entiende su precio, qué ofrece, para cuántas personas, quién puede contratarlo y los cargos adicionales. Los visitantes solo comparan su precio con el de otro lugar si se indica cada una de estas condiciones, en la misma moneda; una condición en **No indicado** muestra el servicio por separado, nunca clasificado.
 
 **Véase también:** [Accesorios](help:user.money.accessories) · [La ficha del miembro](help:user.members.page)
 

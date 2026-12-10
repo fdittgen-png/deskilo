@@ -126,7 +126,7 @@ class SupabaseCommercialTermsRepository implements CommercialTermsRepository {
         'p_workspace_id': workspaceId,
         'p_request_id': requestId ?? newRequestId(),
         'p_service': {
-          ...details.toRow(),
+          ...details.toCreateRow(),
           'supply_class': supplyClass.wire,
           'name': name,
           'price_cents': priceCents,
@@ -136,7 +136,10 @@ class SupabaseCommercialTermsRepository implements CommercialTermsRepository {
         },
       },
     );
-    return _serviceFromRow((raw! as Map).cast<String, Object?>());
+    final created = _serviceFromRow((raw! as Map).cast<String, Object?>());
+    // #2833 -- the terms its public price is compared by go to the row it made, when the owner stated any
+    if (details.offerTerms == ServiceOfferTerms.none) return created;
+    return updateService(created.id, ServiceChange(details: details));
   }
 
   @override
@@ -279,5 +282,6 @@ class SupabaseCommercialTermsRepository implements CommercialTermsRepository {
     sellable: row['sellable'] as bool? ?? true,
     session: ServiceSessionFacts.fromRow(row),
     promotion: itemPromotionFromRow(row), // #4681
+    offerTerms: ServiceOfferTerms.fromRow(row), // #2833
   );
 }

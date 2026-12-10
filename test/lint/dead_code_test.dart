@@ -18,6 +18,9 @@ import '../../tool/dead_code/scan.dart';
 
 /// `path::name` → why it stays, naming the issue that resolves it.
 const Map<String, String> _allowed = {
+  // #2833 slice 1 -- the comparison of decision 2 lands before its searcher; slice 4 (the search screen) wires it in.
+  'lib/features/directory/domain/offer_comparison.dart::compareOffers':
+      '#2833 — the searcher of slice 4 calls it; until then its oracle tests pin decision 2',
   // The registry as JSON and the keys a rows block writes: the generator's own checks read them (feature_registry_sql,
   // feature_countries, feature_registry tests) while the registry moves to rows; #4396 removes them with its last table.
   'lib/features/workspace/domain/feature_registry_sql.dart::featureRegistryJson':

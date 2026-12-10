@@ -120,6 +120,11 @@ class PublicService {
     required this.taxTreatment,
     this.category,
     this.durationMinutes,
+    this.unit,
+    this.resource,
+    this.partySize,
+    this.eligibility,
+    this.feesMinor,
   });
 
   /// The service in a published document, or null when it is not one this
@@ -138,6 +143,8 @@ class PublicService {
     }
     final category = raw['category'];
     final duration = raw['duration_minutes'];
+    String? text(String key) => raw[key] is String ? raw[key] as String : null;
+    int? whole(String key) => raw[key] is int ? raw[key] as int : null;
     return PublicService(
       name: name,
       priceMinor: price,
@@ -145,6 +152,12 @@ class PublicService {
       taxTreatment: tax,
       category: category is String ? category : null,
       durationMinutes: duration is int ? duration : null,
+      // #2833 -- the terms it is compared by, each only when the host states it
+      unit: text('unit'),
+      resource: text('resource'),
+      partySize: whole('party_size'),
+      eligibility: text('eligibility'),
+      feesMinor: whole('fees_minor'),
     );
   }
 
@@ -154,6 +167,15 @@ class PublicService {
   final int priceMinor;
   final String currency;
   final PublicTaxTreatment taxTreatment;
+
+  /// #2833 -- what the price is per (`session`, `day`, `month`), as the host names it; null when not stated.
+  final String? unit;
+  final String? resource;
+  final int? partySize;
+  final String? eligibility;
+
+  /// Fees on top of the price, in [currency]; 0 when there are none; null when not stated.
+  final int? feesMinor;
 }
 
 /// #2086 — the public fields that have a counterpart in the workspace's
