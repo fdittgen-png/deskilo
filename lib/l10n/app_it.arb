@@ -18576,10 +18576,12 @@
   "quoteFieldValidUntil": "Valido fino al",
   "quoteIncomplete": "Il preventivo non è ancora completo: {missing}.",
   "quoteIssuerRecordsNote": "Questa risposta viene registrata dall'emittente. Non è la firma del cliente e non fattura nulla.",
+  "quoteLineComesTo": "{line} = {amount}",
   "quoteMakeOrder": "Creare l'ordine",
   "@quoteMakeOrder": {
     "description": "sales orders: an order made from an accepted quote (#4623 SO2)"
   },
+  "quoteNetSoFar": "IVA esclusa: {amount}",
   "quoteNewTitle": "Nuovo preventivo",
   "quoteNoCustomers": "Aggiungere prima un cliente fatturato: un preventivo è rivolto a uno.",
   "quoteNotAllowedAction": "Non è consentito farlo con i preventivi di questa attività.",

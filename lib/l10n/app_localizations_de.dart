@@ -32734,7 +32734,17 @@ class AppLocalizationsDe extends AppLocalizations {
       'Sie halten diese Antwort als Aussteller fest. Sie ist nicht die Unterschrift des Kunden und berechnet nichts.';
 
   @override
+  String quoteLineComesTo(String line, String amount) {
+    return '$line = $amount';
+  }
+
+  @override
   String get quoteMakeOrder => 'Auftrag anlegen';
+
+  @override
+  String quoteNetSoFar(String amount) {
+    return 'Vor MwSt.: $amount';
+  }
 
   @override
   String get quoteNewTitle => 'Neues Angebot';

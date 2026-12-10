@@ -51627,11 +51627,23 @@ abstract class AppLocalizations {
   /// **'You record this answer as the issuer. It is not the customer\'s signature, and it invoices nothing.'**
   String get quoteIssuerRecordsNote;
 
+  /// #4817 the editor: one line as entered and what it comes to before VAT
+  ///
+  /// In en, this message translates to:
+  /// **'{line} = {amount}'**
+  String quoteLineComesTo(String line, String amount);
+
   /// sales orders: an order made from an accepted quote (#4623 SO2)
   ///
   /// In en, this message translates to:
   /// **'Create the order'**
   String get quoteMakeOrder;
+
+  /// #4817 the editor: the lines' sum before VAT, while the quote is edited (VAT is set when it is sent)
+  ///
+  /// In en, this message translates to:
+  /// **'Before VAT: {amount}'**
+  String quoteNetSoFar(String amount);
 
   /// customer quotes: the quotes list, editor and detail (#4166)
   ///

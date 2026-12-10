@@ -26,6 +26,8 @@
   "quoteSend": "Senden",
   "quoteSendSavedTitle": "Angebot im zuletzt gespeicherten Stand senden?",
   "quoteSendSavedBody": "Es geht mit diesen Positionen hinaus:",
+  "quoteLineComesTo": "{line} = {amount}",
+  "quoteNetSoFar": "Vor MwSt.: {amount}",
   "quoteAmend": "Ändern",
   "quoteCancelAction": "Angebot stornieren",
   "quoteDiscardDraft": "Entwurf verwerfen",

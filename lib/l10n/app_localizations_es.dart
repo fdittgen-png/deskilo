@@ -32634,7 +32634,17 @@ class AppLocalizationsEs extends AppLocalizations {
       'Usted registra esta respuesta como emisor. No es la firma del cliente y no factura nada.';
 
   @override
+  String quoteLineComesTo(String line, String amount) {
+    return '$line = $amount';
+  }
+
+  @override
   String get quoteMakeOrder => 'Crear el pedido';
+
+  @override
+  String quoteNetSoFar(String amount) {
+    return 'Antes de IVA: $amount';
+  }
 
   @override
   String get quoteNewTitle => 'Nuevo presupuesto';

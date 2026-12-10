@@ -26,6 +26,8 @@
   "quoteSend": "Envoyer",
   "quoteSendSavedTitle": "Envoyer le devis tel qu’enregistré en dernier ?",
   "quoteSendSavedBody": "Il part avec ces lignes :",
+  "quoteLineComesTo": "{line} = {amount}",
+  "quoteNetSoFar": "Hors TVA : {amount}",
   "quoteAmend": "Modifier",
   "quoteCancelAction": "Annuler le devis",
   "quoteDiscardDraft": "Supprimer le brouillon",

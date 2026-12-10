@@ -18,6 +18,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/failure/app_failure.dart';
+import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -324,6 +325,35 @@ class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
     );
   }
 
+  /// #4817 -- each line as entered with what it comes to, and their sum before VAT; a line not yet a number is left out
+  /// of the sum, which is then not shown.
+  List<Widget> _amounts(BuildContext context) {
+    final l10n = context.l10n;
+    final format = appFormatOf(context);
+    final currency = format.currencyCode;
+    final lines = [
+      for (final line in _form.doc.toLines(context))
+        if (line.description.trim().isNotEmpty || line.quantity.isNotEmpty) line,
+    ];
+    final nets = [for (final line in lines) quoteLineNetMinor(line)];
+    return [
+      for (final (i, line) in lines.indexed)
+        if (nets[i] case final net?)
+          Text(
+            l10n.quoteLineComesTo(
+              '${line.description}: ${quoteLineText(l10n, format, line, currency)}',
+              format.money(net, currency: currency),
+            ),
+            key: ValueKey('quote-line-amount-$i'),
+          ),
+      if (lines.isNotEmpty && !nets.contains(null))
+        Text(
+          l10n.quoteNetSoFar(format.money(nets.fold<int>(0, (a, b) => a + b!), currency: currency)),
+          key: const ValueKey('quote-net-so-far'),
+        ),
+    ];
+  }
+
   Widget _body(BuildContext context, String workspaceId, CustomerQuote? quote) {
     if (quote != null && !_form.loaded) {
       _form
@@ -373,6 +403,8 @@ class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
           locked: locked,
           onChanged: _form.changed,
         ),
+        // #4817 -- the lines as entered and what they come to before VAT, while the quote is edited
+        ..._amounts(context),
         Text(l10n.quoteAmountsOnSend, key: const ValueKey('quote-amounts-on-send')),
       ],
     );

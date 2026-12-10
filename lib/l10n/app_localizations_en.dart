@@ -32397,7 +32397,17 @@ class AppLocalizationsEn extends AppLocalizations {
       'You record this answer as the issuer. It is not the customer\'s signature, and it invoices nothing.';
 
   @override
+  String quoteLineComesTo(String line, String amount) {
+    return '$line = $amount';
+  }
+
+  @override
   String get quoteMakeOrder => 'Create the order';
+
+  @override
+  String quoteNetSoFar(String amount) {
+    return 'Before VAT: $amount';
+  }
 
   @override
   String get quoteNewTitle => 'New quote';

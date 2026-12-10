@@ -18576,10 +18576,12 @@
   "quoteFieldValidUntil": "Válido hasta",
   "quoteIncomplete": "El presupuesto aún no está completo: {missing}.",
   "quoteIssuerRecordsNote": "Usted registra esta respuesta como emisor. No es la firma del cliente y no factura nada.",
+  "quoteLineComesTo": "{line} = {amount}",
   "quoteMakeOrder": "Crear el pedido",
   "@quoteMakeOrder": {
     "description": "sales orders: an order made from an accepted quote (#4623 SO2)"
   },
+  "quoteNetSoFar": "Antes de IVA: {amount}",
   "quoteNewTitle": "Nuevo presupuesto",
   "quoteNoCustomers": "Añada primero un cliente facturado: un presupuesto se hace para uno.",
   "quoteNotAllowedAction": "No puede hacer esto con los presupuestos de este negocio.",

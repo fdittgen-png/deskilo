@@ -32775,7 +32775,17 @@ class AppLocalizationsFr extends AppLocalizations {
       'Vous enregistrez cette réponse comme émetteur. Ce n\'est pas la signature du client, et elle ne facture rien.';
 
   @override
+  String quoteLineComesTo(String line, String amount) {
+    return '$line = $amount';
+  }
+
+  @override
   String get quoteMakeOrder => 'Créer la commande';
+
+  @override
+  String quoteNetSoFar(String amount) {
+    return 'Hors TVA : $amount';
+  }
 
   @override
   String get quoteNewTitle => 'Nouveau devis';

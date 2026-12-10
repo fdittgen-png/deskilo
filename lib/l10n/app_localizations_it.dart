@@ -32675,7 +32675,17 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questa risposta viene registrata dall\'emittente. Non è la firma del cliente e non fattura nulla.';
 
   @override
+  String quoteLineComesTo(String line, String amount) {
+    return '$line = $amount';
+  }
+
+  @override
   String get quoteMakeOrder => 'Creare l\'ordine';
+
+  @override
+  String quoteNetSoFar(String amount) {
+    return 'IVA esclusa: $amount';
+  }
 
   @override
   String get quoteNewTitle => 'Nuovo preventivo';

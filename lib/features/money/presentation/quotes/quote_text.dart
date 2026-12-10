@@ -102,3 +102,12 @@ int? _minorOf(String decimal) {
   final minor = int.parse(m[2]!) * 100 + int.parse((m[3] ?? '').padRight(2, '0'));
   return m[1] == '-' ? -minor : minor;
 }
+
+/// #4817 -- what [line] comes to before VAT, in minor units, as entered: its quantity times its unit price (a price
+/// given with VAT included counts as entered); null while either is not a number yet.
+int? quoteLineNetMinor(StandaloneLine line) {
+  final quantity = num.tryParse(line.quantity);
+  final price = _minorOf(line.unitPrice);
+  if (quantity == null || price == null) return null;
+  return (quantity * price).round();
+}

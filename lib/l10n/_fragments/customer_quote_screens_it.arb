@@ -26,6 +26,8 @@
   "quoteSend": "Invia",
   "quoteSendSavedTitle": "Inviare il preventivo come salvato l’ultima volta?",
   "quoteSendSavedBody": "Parte con queste righe:",
+  "quoteLineComesTo": "{line} = {amount}",
+  "quoteNetSoFar": "IVA esclusa: {amount}",
   "quoteAmend": "Modifica",
   "quoteCancelAction": "Annulla il preventivo",
   "quoteDiscardDraft": "Scarta la bozza",

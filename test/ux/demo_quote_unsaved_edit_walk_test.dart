@@ -33,6 +33,8 @@ void main() {
     await tester.ensureVisible(quantity);
     await tester.enterText(quantity, '3');
     await _settle(tester);
+    // the form says what its lines come to as entered, before VAT
+    expect(find.byKey(const ValueKey('quote-net-so-far'), skipOffstage: false), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('quote-editor-close')));
     await _settle(tester);
     expect(find.byKey(const ValueKey('unsaved-changes-dialog')), findsOneWidget);

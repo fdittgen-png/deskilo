@@ -114,6 +114,27 @@
   "@quoteSendSavedBody": {
     "description": "#4817 under the send question: the lines that will go out follow"
   },
+  "quoteLineComesTo": "{line} = {amount}",
+  "@quoteLineComesTo": {
+    "description": "#4817 the editor: one line as entered and what it comes to before VAT",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "quoteNetSoFar": "Before VAT: {amount}",
+  "@quoteNetSoFar": {
+    "description": "#4817 the editor: the lines' sum before VAT, while the quote is edited (VAT is set when it is sent)",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "quoteAmend": "Amend",
   "@quoteAmend": {
     "description": "customer quotes: the quotes list, editor and detail (#4166)"
