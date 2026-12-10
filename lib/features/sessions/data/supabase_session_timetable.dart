@@ -54,21 +54,29 @@ class SupabaseSessionTimetable implements SessionTimetableRepository {
   /// cancelled, as session_generate counts it): both tables are read by whoever manages the services.
   @override
   Future<int> bookedAhead(String workspaceId, String entryId, DateTime from) async {
-    final sessions = await _client
-        .from(sessionsTable)
-        .select('id')
-        .eq('workspace_id', workspaceId)
-        .eq('entry_id', entryId)
-        .eq('state', 'scheduled')
-        .gte('starts_at', from.toUtc().toIso8601String());
+    final sessions = await fetchAllPages(
+      table: sessionsTable,
+      build: () => _client
+          .from(sessionsTable)
+          .select('id')
+          .eq('workspace_id', workspaceId)
+          .eq('entry_id', entryId)
+          .eq('state', 'scheduled')
+          .gte('starts_at', from.toUtc().toIso8601String())
+          .order('id', ascending: true),
+    );
     final ids = [for (final row in sessions) row['id'] as String];
     if (ids.isEmpty) return 0;
-    final bookings = await _client
-        .from(sessionBookingsTable)
-        .select('session_id')
-        .eq('workspace_id', workspaceId)
-        .inFilter('session_id', ids)
-        .neq('state', 'cancelled');
+    final bookings = await fetchAllPages(
+      table: sessionBookingsTable,
+      build: () => _client
+          .from(sessionBookingsTable)
+          .select('id, session_id')
+          .eq('workspace_id', workspaceId)
+          .inFilter('session_id', ids)
+          .neq('state', 'cancelled')
+          .order('id', ascending: true),
+    );
     return {for (final row in bookings) row['session_id']}.length;
   }
 
