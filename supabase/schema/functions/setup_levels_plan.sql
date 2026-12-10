@@ -36,7 +36,7 @@ begin
   select coalesce(feature_flags, '{}'::jsonb), country_code into v_flags, v_country
     from public.workspaces where id = p_workspace_id;
   if not found then
-    raise exception 'unknown workspace' using errcode = '22023';
+    perform public.refuse('DKS02', '{"reason": "workspace_unknown"}'::jsonb, 'unknown workspace');
   end if;
   select coalesce(jsonb_object_agg(e->>'process', e->>'level'), '{}'::jsonb) into v_current
     from jsonb_array_elements(public.setup_current_levels(v_flags, v_country)) e;
@@ -45,7 +45,8 @@ begin
     select pr->'levels' into v_preset from jsonb_array_elements(v_cat->'presets') pr
      where pr->>'preset' = p_args->>'preset';
     if v_preset is null then
-      raise exception 'unknown preset %', p_args->>'preset' using errcode = '22023';
+      perform public.refuse('DKS02', jsonb_build_object('reason', 'preset_unknown', 'preset', p_args->>'preset'),
+        'unknown preset');
     end if;
     select v_chosen || coalesce(jsonb_object_agg(e->>'process', e->>'level'), '{}'::jsonb) into v_chosen
       from jsonb_array_elements(v_preset) e;
@@ -54,7 +55,8 @@ begin
     v_process := p->>'process';
     if p_args ? v_process then
       if public.setup_level_rank(v_process, p_args->>v_process) < 0 then
-        raise exception 'unknown level % of %', p_args->>v_process, v_process using errcode = '22023';
+        perform public.refuse('DKS02', jsonb_build_object('reason', 'level_unknown', 'process', v_process,
+          'level', p_args->>v_process), 'unknown level');
       end if;
       v_chosen := v_chosen || jsonb_build_object(v_process, p_args->>v_process);
     end if;

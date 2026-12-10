@@ -4,7 +4,7 @@
 -- true below the level it needs, or with a value that is not true or false, is a gap; the list says each one's state.
 -- Rolled back.
 begin;
-select plan(9);
+select plan(11);
 
 create temp table t_ws on commit drop as
   select id from public.workspaces where name ilike 'COWORKONTI%' order by name limit 1;
@@ -38,6 +38,11 @@ select is((select e->>'state' from jsonb_array_elements(public.setup_current_add
           'partial', 'some of its features on: partial');
 select is((select e->>'state' from jsonb_array_elements(public.setup_current_additions('{}'::jsonb, null)) e
             where e->>'addition' = 'stock'), 'off', 'none on: off');
+
+select throws_ok($$ select public.setup_levels_plan((select id from t_ws), '{"preset": "everything"}'::jsonb) $$,
+  'DKS02', 'unknown preset', 'an unknown preset is refused with DKS02');
+select is(public.mcp_outcome_of('DKS02', 'unknown level')->>'code', 'invalid_arguments',
+  'the assistant reads DKS02 as invalid_arguments');
 
 select * from finish();
 rollback;

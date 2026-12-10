@@ -43,7 +43,7 @@ begin
   begin
     v_target := public.mcp_target_of(v_c.workspace_id, v_c.operation, v_c.preview->'arguments');
   exception when sqlstate 'DKS01' or insufficient_privilege or invalid_parameter_value
-                 or invalid_text_representation
+                 or invalid_text_representation or sqlstate 'DKS02'
                  -- #4647 -- arguments now refused: the target has changed
                  or sqlstate 'DKP03' or sqlstate 'DKP04' or sqlstate 'DKP05' or sqlstate 'DKP06' or sqlstate 'DKP07' or sqlstate 'DKP08' then
     v_target := null;
