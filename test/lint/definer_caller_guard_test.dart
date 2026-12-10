@@ -15,6 +15,9 @@
 // `name/parameters | status`. Nobody has READ them yet: the list is the work
 // to do, not a verdict, and it only shrinks. A new definer function without a
 // guard fails here; so does an entry whose function is guarded or gone.
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 
 import 'definer_scan.dart';
@@ -38,7 +41,53 @@ end;
 $fn$;
 ''';
 
+/// #2833 (ADR 0055) -- an anonymous public read has no caller to check: anyone may ask it. Only the RPC of an operation
+/// the public network catalogue marks both anonymous and a read is exempt; public_network_contract_test pins each such
+/// operation as a read executable by anon, and the test below pins that its function writes no table but its own
+/// rate-limit table (`<rpc>s`).
+Set<String> _anonymousCatalogueReads() {
+  final catalogue =
+      jsonDecode(File('contracts/public_network/operations.json').readAsStringSync()) as Map<String, dynamic>;
+  return {
+    for (final op in (catalogue['operations'] as List).cast<Map<String, dynamic>>())
+      if (op['principal'] == 'anonymous' &&
+          op['mutation'] == 'read' &&
+          (op['binding'] as Map)['kind'] == 'rpc')
+        (op['binding'] as Map)['rpc'] as String,
+  };
+}
+
+/// The tables the latest definition of `public.[name]` in [migrations] inserts into, updates or deletes from.
+Set<String> _writtenTables(List<MigrationText> migrations, String name) {
+  final head = RegExp('create\\s+or\\s+replace\\s+function\\s+public\\.$name\\s*\\(', caseSensitive: false);
+  for (final m in migrations.reversed) {
+    final at = head.firstMatch(m.sql);
+    if (at == null) continue;
+    final tag = RegExp(r'as\s+(\$[a-z_]*\$)', caseSensitive: false).firstMatch(m.sql.substring(at.start))!;
+    final start = at.start + tag.end;
+    final body = m.sql.substring(start, m.sql.indexOf(tag.group(1)!, start));
+    return {
+      for (final w in RegExp(
+        r'\b(?:insert\s+into|update(?!\s+set\b)|delete\s+from)\s+(?:public\.)?([a-z_]+)',
+        caseSensitive: false,
+      ).allMatches(body.replaceAll(RegExp(r'--[^\n]*'), '')))
+        w.group(1)!,
+    };
+  }
+  return const {};
+}
+
 void main() {
+  test('#2833 an anonymous catalogue read writes nothing but its own rate-limit table', () {
+    final migrations = repositoryMigrations(sqlFiles('supabase/migrations'));
+    final reads = _anonymousCatalogueReads();
+    expect(reads, contains('public_availability_read'));
+    for (final rpc in reads) {
+      expect(_writtenTables(migrations, rpc).difference({'${rpc}s'}), isEmpty, reason: rpc);
+    }
+    expect(_writtenTables(migrations, 'public_availability_read'), {'public_availability_reads'});
+  });
+
   group('the scanner', () {
     test('a body ends at its own dollar-quote, not at the next function', () {
       expect(unguardedExposedDefiners(_sql([_wrapped])), ['reads/1']);
@@ -140,9 +189,10 @@ returns int language sql security definer as $$ select public.one(p_workspace_id
   });
 
   test('every exposed definer function checks its caller, or is listed', () {
+    final anonymous = _anonymousCatalogueReads();
     final found = unguardedExposedDefiners(
       repositoryMigrations(sqlFiles('supabase/migrations')),
-    );
+    ).where((f) => !anonymous.contains(f.split('/').first)).toList();
     final listed = <String>{
       for (final line in File2.lines('test/lint/definer_unreviewed.txt'))
         if (line.trim().isNotEmpty && !line.trim().startsWith('#'))

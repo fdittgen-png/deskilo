@@ -5,7 +5,7 @@
 -- business that is not published, is unsupported, never unavailable; an interval outside the published bounds is
 -- too_wide; asked too often, it is rate_limited. Rolled back.
 begin;
-select plan(14);
+select plan(18);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -52,7 +52,7 @@ set local role anon;
 
 select is((select o -> 'limits' from jsonb_array_elements(public.public_network_descriptor() -> 'operations') o
             where o ->> 'id' = 'directory.availability.read'),
-          '{"max_interval_days": 31, "answer_ttl_seconds": 300, "reads_per_minute": 60}'::jsonb,
+          '{"max_interval_days": 31, "answer_ttl_seconds": 300, "reads_per_minute": 20, "business_reads_per_minute": 600}'::jsonb,
           'the descriptor lists the read with the bounds it applies');
 
 insert into answers values
@@ -92,15 +92,31 @@ select is((select a ->> 'status' from answers where k = 'past'), 'too_wide', 'an
 select throws_ok($$ select * from public.public_availability_reads $$, '42501', null,
                  'nobody outside the read sees how often it was asked');
 
+-- caller A (behind the gateway's hop 10.0.0.1) has used up its minute; caller B (10.0.0.2) has not
+create or replace function pg_temp.ask_as(p_hops text) returns text language plpgsql as $f$
+begin
+  perform set_config('request.headers', json_build_object('x-forwarded-for', p_hops)::text, true);
+  return public.public_availability_read(pg_temp.u(101), current_setting('t.from')::timestamptz,
+                                         current_setting('t.to')::timestamptz, 'desk', 1) ->> 'status';
+end;
+$f$;
+grant execute on function pg_temp.ask_as(text) to anon;
+select is(pg_temp.ask_as('10.0.0.1'), 'available', 'caller A is answered');
 reset role;
-update public.public_availability_reads set reads = 60 where workspace_id = pg_temp.u(101);
+update public.public_availability_reads set reads = 20 where workspace_id = pg_temp.u(101) and caller <> '*';
 set local role anon;
-select is((public.public_availability_read(pg_temp.u(101), current_setting('t.from')::timestamptz,
-                                           current_setting('t.to')::timestamptz, 'desk', 1)) ->> 'status',
-          'rate_limited', 'asked more than its reads per minute, it is rate limited');
-select ok((public.public_availability_read(pg_temp.u(101), current_setting('t.from')::timestamptz,
-                                           current_setting('t.to')::timestamptz, 'desk', 1) ->> 'retry_after')::int
-            between 1 and 60, 'and says when to ask again');
+select is(pg_temp.ask_as('10.0.0.1'), 'rate_limited', 'a caller asking more than its reads per minute is rate limited');
+select is(pg_temp.ask_as('198.51.100.7, 10.0.0.1'), 'rate_limited',
+          'a value the client puts in front of the gateway''s hop does not make it another caller');
+select is(pg_temp.ask_as('10.0.0.2'), 'available', 'another caller of the same business is still answered');
+select ok((select (set_config('request.headers', '{"x-forwarded-for": "10.0.0.1"}', true) is not null)
+             and (public.public_availability_read(pg_temp.u(101), current_setting('t.from')::timestamptz,
+                    current_setting('t.to')::timestamptz, 'desk', 1) ->> 'retry_after')::int between 1 and 60),
+          'a limited caller is told when to ask again');
+reset role;
+update public.public_availability_reads set reads = 600 where workspace_id = pg_temp.u(101) and caller = '*';
+set local role anon;
+select is(pg_temp.ask_as('10.0.0.3'), 'rate_limited', 'past the business''s ceiling, every caller is rate limited');
 
 select * from finish();
 rollback;

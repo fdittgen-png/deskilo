@@ -27,6 +27,10 @@ writes nothing and holds nothing. The booking flow revalidates everything on the
 asks it only of a host that advertises it. A host that does not is shown as **unsupported**, never as unavailable.
 Like every negotiated capability, it grants nothing: the host's grants and checks decide.
 
+The read is anonymous, so it checks no caller. Only the RPC of an operation that the public network catalogue marks
+both anonymous and a read may run with the host's rights without a caller check. Such a function writes no table but
+its own rate-limit table (`test/lint/definer_caller_guard_test.dart`).
+
 ### 3. The question
 
 Anonymous. Arguments, all required:

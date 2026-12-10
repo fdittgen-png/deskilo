@@ -939,7 +939,7 @@
         }
       },
       "OperationLimits": {
-        "description": "#2833: the bounds an installation applies to one operation, published so a client asks within them. The installation's own configuration, never constants of the protocol.",
+        "description": "#2833: the bounds an installation applies to one operation, published so a client asks within them. The installation's own configuration, never constants of the protocol. reads_per_minute is per caller, where the installation's gateway names the caller's network address (the last x-forwarded-for hop); a request without it is limited by business_reads_per_minute alone, the ceiling for all callers of one business together.",
         "type": "object",
         "additionalProperties": true,
         "required": [],
@@ -953,6 +953,10 @@
             "minimum": 1
           },
           "reads_per_minute": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "business_reads_per_minute": {
             "type": "integer",
             "minimum": 1
           }

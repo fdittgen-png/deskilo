@@ -11,7 +11,11 @@ declare
   v_limits jsonb;
   v_tz text;
   v_answer jsonb;
+  v_minute timestamptz;
+  v_address text;
+  v_caller text;
   v_reads integer;
+  v_business_reads integer;
   v_offers jsonb;
   v_need integer;
 begin
@@ -28,21 +32,31 @@ begin
   if v_tz is null or p_resource is null or p_party_size is null or p_party_size not between 1 and 1000 then
     return v_answer || '{"status": "unsupported"}'::jsonb;
   end if;
-
-  insert into public.public_availability_reads as r (workspace_id, minute, reads)
-  values (p_workspace, date_trunc('minute', v_now), 1)
-  on conflict (workspace_id, minute) do update set reads = r.reads + 1
-  returning r.reads into v_reads;
-  delete from public.public_availability_reads
-   where workspace_id = p_workspace and minute < date_trunc('minute', v_now) - interval '1 hour';
-  if v_reads > (v_limits ->> 'reads_per_minute')::integer then
-    return v_answer || jsonb_build_object('status', 'rate_limited',
-      'retry_after', greatest(1, ceil(extract(epoch from date_trunc('minute', v_now) + interval '1 minute' - v_now))::integer));
-  end if;
-
-  if p_from is null or p_to is null or p_to <= p_from or p_from < v_now - interval '5 minutes'
+  -- a question outside the bounds is answered before it is counted (five minutes of clock skew allowed)
+  if p_from is null or p_to is null or p_to <= p_from or p_from < v_now - make_interval(mins => 5)
      or p_to - p_from > make_interval(days => (v_limits ->> 'max_interval_days')::integer) then
     return v_answer || '{"status": "too_wide"}'::jsonb;
+  end if;
+
+  -- counted for the caller and for the business; whichever is over its limit answers rate_limited
+  v_minute := date_trunc('minute', v_now);
+  -- the caller is the last x-forwarded-for hop, the one this installation's own gateway appends (a client may prepend
+  -- any value, never choose that one); a request without it is limited by the business's ceiling alone
+  v_address := nullif(btrim(regexp_replace(
+                 coalesce(current_setting('request.headers', true)::jsonb ->> 'x-forwarded-for', ''), '^.*,', '')), '');
+  v_caller := case when v_address is not null then md5(v_minute::text || '|' || v_address) end;
+  delete from public.public_availability_reads where minute < v_minute - make_interval(mins => 2);
+  insert into public.public_availability_reads as r (workspace_id, minute, caller, reads)
+  select p_workspace, v_minute, c, 1 from unnest(array['*', v_caller]) c where c is not null
+  on conflict (workspace_id, minute, caller) do update set reads = r.reads + 1;
+  select max(r.reads) filter (where r.caller = v_caller), max(r.reads) filter (where r.caller = '*')
+    into v_reads, v_business_reads
+    from public.public_availability_reads r
+   where r.workspace_id = p_workspace and r.minute = v_minute and r.caller in (v_caller, '*');
+  if coalesce(v_reads, 0) > (v_limits ->> 'reads_per_minute')::integer
+     or v_business_reads > (v_limits ->> 'business_reads_per_minute')::integer then
+    return v_answer || jsonb_build_object('status', 'rate_limited',
+      'retry_after', greatest(1, ceil(extract(epoch from v_minute + make_interval(mins => 1) - v_now))::integer));
   end if;
 
   select jsonb_agg(jsonb_strip_nulls(jsonb_build_object(

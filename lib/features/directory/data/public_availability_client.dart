@@ -6,10 +6,12 @@
 // host's own identity as their source. A host that cannot be reached throws: the searcher (slice 4) bounds and reports
 // each host.
 import 'package:http/http.dart' as http;
+import 'package:meta/meta.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/backend/connected_installations.dart';
 import '../../../core/codes/pg_code.dart';
+import '../../../core/data/server_error.dart';
 import '../../../core/public_network/data/public_network_client.dart';
 import '../../../core/public_network/public_network_codec.dart';
 import '../../../core/public_network/public_network_negotiator.dart';
@@ -69,9 +71,9 @@ class PublicAvailabilityClient {
           )
           .timeout(Duration(seconds: _read.timeoutSeconds ?? 12));
       return readAvailabilityAnswer(raw, source: origin);
-    } on PostgrestException catch (e, st) {
+    } on Object catch (e, st) {
       // A descriptor that listed the read on a server without it: still not offered, never unavailable.
-      if (e.code != PgCode.pgrstFunctionNotFound) rethrow;
+      if (serverErrorCode(e) != PgCode.pgrstFunctionNotFound) rethrow;
       negotiator.forget(origin);
       TraceLogger.instance.log(
         TraceLevel.info,
@@ -88,6 +90,7 @@ class PublicAvailabilityClient {
 
 /// Reads a host's answer under the contract; throws [PublicContractRefusal] when it cannot be honoured (no status,
 /// a status this version does not know, or a term it must understand and does not). Pure.
+@visibleForTesting
 AvailabilityAnswer readAvailabilityAnswer(
   Object? raw, {
   required String source,

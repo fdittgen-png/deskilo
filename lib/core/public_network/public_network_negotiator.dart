@@ -12,6 +12,7 @@
 // [PublicActionRefusal]; every other action keeps working. #1832 owns how
 // a refusal is presented and recovered.
 import '../trace/trace_logger.dart';
+import 'data/operation_limits.dart';
 import 'public_network_codec.dart';
 import 'public_network_operations.dart';
 import 'public_network_spec.dart';
@@ -174,11 +175,7 @@ PublicServerProfile readPublicDescriptor(Object? raw) {
         lifecycle: lifecycle == null
             ? null
             : PublicLifecycleMetadata(lifecycle),
-        limits: {
-          for (final MapEntry(:key, :value)
-              in (o['limits'] as Map<String, Object?>? ?? const {}).entries)
-            if (value is int) key: value,
-        },
+        limits: operationLimitsOf(o),
       );
     } on PublicContractRefusal catch (r, st) {
       TraceLogger.instance.warn(

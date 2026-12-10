@@ -219,7 +219,8 @@ void main() {
       expect(profile.offers['directory.availability.read']!.limits, {
         'max_interval_days': 31,
         'answer_ttl_seconds': 300,
-        'reads_per_minute': 60,
+        'reads_per_minute': 20,
+        'business_reads_per_minute': 600,
       });
     });
 

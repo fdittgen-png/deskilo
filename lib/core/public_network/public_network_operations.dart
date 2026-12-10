@@ -180,6 +180,7 @@ const Map<String, PublicSchema> publicNetworkSchemas = {
       'max_interval_days': PublicField(PublicFieldType.integer, min: 1),
       'answer_ttl_seconds': PublicField(PublicFieldType.integer, min: 1),
       'reads_per_minute': PublicField(PublicFieldType.integer, min: 1),
+      'business_reads_per_minute': PublicField(PublicFieldType.integer, min: 1),
     },
   ),
   'AvailabilityAnswer': PublicSchema(
