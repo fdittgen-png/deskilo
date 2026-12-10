@@ -10,7 +10,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/diagram-docs-map-dark.svg">
-  <img src="images/diagram-docs-map-light.svg" alt="Documentation map: use it through the guide site (user guide, setup guide, demo workspace, setup questionnaire); understand it through the architecture, technical reference, product specification and decision records; build it through the implementation page, contributing, migrations and tests, and the release guide." width="100%">
+  <img src="images/diagram-docs-map-light.svg" alt="Documentation map: use it through the guide site (user guide, setup guide, demo workspace, in-app setup guide); understand it through the architecture, technical reference, product specification and decision records; build it through the implementation page, contributing, migrations and tests, and the release guide." width="100%">
 </picture>
 
 ## Use it
@@ -32,7 +32,7 @@ For a future owner: what is possible, what is necessary, in which order. <br><su
 <td width="33%" valign="top">
 <img src="images/icon-plan.svg" width="44" alt=""><br>
 <b><a href="https://fdittgen-png.github.io/deskilo/">Try it first</a></b><br>
-The demo workspace: a fictional community as owner, administrator or member. Nothing you do there reaches a server. <br><sub><a href="https://fdittgen-png.github.io/deskilo/setup.html">Setup questionnaire</a></sub>
+The demo workspace: a fictional community as owner, administrator or member. Nothing you do there reaches a server. <br><sub><a href="https://fdittgen-png.github.io/deskilo/guide/setup-en.html">In-app setup guidance</a></sub>
 </td>
 </tr>
 </table>
