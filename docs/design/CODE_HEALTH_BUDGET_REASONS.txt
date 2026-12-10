@@ -81,7 +81,6 @@ repositoryInWidgets profile // #1449 A2 inventory correction (scanner, not growt
 repositoryInWidgets reservations // #1449 A2 inventory correction (scanner, not growth): the scanner now matches ref.read/watch across line breaks and ignores block comments and strings, which made these pre-existing
 repositoryInWidgets workspace // #2210 the legacy conversation list left lib/
 setState lib/features/profile/presentation/screens/settings_screen.dart // A library whose parts were each within 5 before #2386 counted them together.
-fileLength lib/app/routes/money_routes.dart // #4165 the standalone invoice composer's route (one entry in the money route table); split with the next route
 fileLength lib/features/stock/presentation/item_group_sheet.dart // #4366 the item group sheet carries the till's six parameters (category, colour, minimum age, deposit item, weighed, label template) beside the stock ones; one sheet edits one group
 inlineRoute lib/features/money/presentation/till_gates.dart // #4422 owned by the till lane while its v2.2 work is open (#4746: moved with its line from till_screen.dart)
 inlineRoute lib/features/money/presentation/till_drawer/till_drawer_screen.dart // #4422 owned by the till lane while its v2.2 work is open
