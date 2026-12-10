@@ -36,12 +36,25 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  testWidgets('#4814 an owner, who decides such requests, cancels a started booking of their own directly',
+      (tester) async {
+    final reservation = pastReservation();
+    await pumpCalendarApp(tester, seed: [reservation]);
+    await openSheet(tester, reservation.startsAt);
+    expect(find.byKey(const ValueKey('reservation-delete-request')), findsNothing,
+        reason: 'a request to themself would reach nobody');
+    expect(find.byKey(const ValueKey('reservation-edit')), findsNothing, reason: 'a started booking is not edited');
+    final cancel = find.byKey(const ValueKey('reservation-cancel'));
+    await tester.ensureVisible(cancel);
+    expect(cancel, findsOneWidget);
+  });
+
   testWidgets(
       'a PAST un-checked-in reservation offers "Request cancellation" — '
       'never a direct cancel — and files the pending event with the '
       'reason (#492)', (tester) async {
     final reservation = pastReservation();
-    await pumpCalendarApp(tester, seed: [reservation]);
+    await pumpCalendarApp(tester, decides: false, seed: [reservation]);
     await openSheet(tester, reservation.startsAt);
 
     // The direct actions are gone; the REQUEST wording is there.
@@ -65,7 +78,7 @@ void main() {
         .tap(find.byKey(const ValueKey('reservation-delete-submit')));
     await tester.pumpAndSettle();
 
-    expect(find.textContaining('Deletion requested'), findsOneWidget);
+    expect(find.textContaining('Cancellation requested'), findsOneWidget);
   });
 
   testWidgets(
@@ -73,7 +86,7 @@ void main() {
       (tester) async {
     final reservation =
         pastReservation(status: ReservationStatus.checkedIn);
-    await pumpCalendarApp(tester, seed: [reservation]);
+    await pumpCalendarApp(tester, decides: false, seed: [reservation]);
     await openSheet(tester, reservation.startsAt);
 
     expect(find.byKey(const ValueKey('reservation-cancel')), findsNothing);
@@ -89,7 +102,7 @@ void main() {
       WorkspaceTime.at(now.year, now.month, now.day, 23),
       seatId: 'seat-4',
     );
-    await pumpCalendarApp(tester, seed: [reservation]);
+    await pumpCalendarApp(tester, decides: false, seed: [reservation]);
     await tester.tap(find.textContaining('23:00'));
     await tester.pumpAndSettle();
 
@@ -119,7 +132,7 @@ void main() {
       'pending event and files a fresh one — no error', (tester) async {
     final reservation = pastReservation();
     final events = FakeEventRepository();
-    await pumpCalendarApp(tester, seed: [reservation], events: events);
+    await pumpCalendarApp(tester, decides: false, seed: [reservation], events: events);
 
     Future<void> request(String reason) async {
       await openSheet(tester, reservation.startsAt);
@@ -135,7 +148,7 @@ void main() {
       await tester
           .tap(find.byKey(const ValueKey('reservation-delete-submit')));
       await tester.pumpAndSettle();
-      expect(find.textContaining('Deletion requested'), findsOneWidget);
+      expect(find.textContaining('Cancellation requested'), findsOneWidget);
       // The sheet popped on submit; let the snack expire so it never
       // occludes the next round's request button.
       await tester.pump(const Duration(seconds: 5));
