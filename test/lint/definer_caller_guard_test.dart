@@ -88,6 +88,14 @@ void main() {
     expect(_writtenTables(migrations, 'public_availability_read'), {'public_availability_reads'});
   });
 
+  test('#2833 the schema guarantee excepts exactly the catalogue\'s anonymous reads', () {
+    final sql = File('supabase/tests/database/00_schema_guarantees.sql').readAsStringSync();
+    final listed = RegExp(r"p\.proname <> all \(array\[([^\]]*)\]\)").firstMatch(sql);
+    expect(listed, isNotNull, reason: '00_schema_guarantees test 3 names the published anonymous reads');
+    final names = {for (final m in RegExp("'([a-z_]+)'").allMatches(listed!.group(1)!)) m.group(1)!};
+    expect(names, _anonymousCatalogueReads());
+  });
+
   group('the scanner', () {
     test('a body ends at its own dollar-quote, not at the next function', () {
       expect(unguardedExposedDefiners(_sql([_wrapped])), ['reads/1']);

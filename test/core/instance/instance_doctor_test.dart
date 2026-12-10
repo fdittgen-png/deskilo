@@ -227,6 +227,27 @@ void _installChecks() {
           reason: findings.join('\n'));
     });
 
+    test('#2833 a published anonymous read is the one definer anon may '
+        'execute, and the doctor names it', () {
+      final f = named(
+          examine(row(anonDefiners: 'public_availability_read')),
+          'Definer functions');
+      expect(f.level, DoctorLevel.ok);
+      expect(f.detail, contains('other than the published anonymous reads: '
+          'public_availability_read'));
+    });
+
+    test('#2833 any other definer anon can execute is still an ALARM, '
+        'beside a published read', () {
+      final f = named(
+          examine(row(
+              anonDefiners: 'public_availability_read, create_reservation')),
+          'callable without signing in');
+      expect(f.level, DoctorLevel.alarm);
+      expect(f.detail, startsWith('create_reservation'));
+      expect(f.detail, isNot(contains('public_availability_read')));
+    });
+
     test('an empty project is an ALARM and says which command fixes it', () {
       final f = named(examine(row(marker: null, tables: 0)), 'Schema');
       expect(f.level, DoctorLevel.alarm);

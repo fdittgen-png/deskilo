@@ -27,9 +27,15 @@ writes nothing and holds nothing. The booking flow revalidates everything on the
 asks it only of a host that advertises it. A host that does not is shown as **unsupported**, never as unavailable.
 Like every negotiated capability, it grants nothing: the host's grants and checks decide.
 
-The read is anonymous, so it checks no caller. Only the RPC of an operation that the public network catalogue marks
-both anonymous and a read may run with the host's rights without a caller check. Such a function writes no table but
-its own rate-limit table (`test/lint/definer_caller_guard_test.dart`).
+The read is anonymous, so it checks no caller. Owner's decision of 10 December 2026: the only SECURITY DEFINER
+functions that `anon` may execute are the RPCs of operations that the public network catalogue marks both anonymous
+and a read. Such a function writes no table but its own counter table. One rule holds this in all three guards:
+
+- the definer lint (`test/lint/definer_caller_guard_test.dart`), which also keeps the next guard's list equal to the
+  catalogue;
+- the schema guarantee (`00_schema_guarantees`, test 3), which names the functions;
+- the instance doctor, which takes them from the generated operations, names them in its finding ("other than the
+  published anonymous reads: …") and raises its alarm for any other.
 
 ### 3. The question
 
