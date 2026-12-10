@@ -35,7 +35,7 @@ Only **Open** is required to start. Stop after any level: nothing forces you on.
 
 *Two companions*
 
-- **The setup wizard page** (`setup.html`) lets you prepare everything in your browser before you touch the app: answers are saved in the browser, nothing is sent anywhere, and you can export a file the app reads. It is the best place to think with your accountant. See [Prepare a space with the setup questionnaire](help:user.start.questionnaire).
+- **The in-app setup guide** lets you configure your business directly in DesKilo. Follow the recommended tasks and verify readiness from saved settings. See [Configure a business with the in-app setup guide](help:user.start.questionnaire).
 
 <p><img src="images/setup-guide-wizard.en.jpg" width="280"></p>
 
