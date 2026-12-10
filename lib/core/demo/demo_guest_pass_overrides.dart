@@ -61,6 +61,8 @@ List<GuestPassOffer> _offers(DemoSpaceKey key) => switch (key) {
   // #4168 — a freelancer's business has no places either.
   DemoSpaceKey.freelancer ||
   DemoSpaceKey.shop ||
+  // #3631 — a studio sells classes, not days at a place.
+  DemoSpaceKey.studio ||
   DemoSpaceKey.twin => const [],
 };
 

@@ -28,10 +28,12 @@ import '../../../app/till_wiring.dart' show counterCustomerRequiredFromApp, devi
 import '../../../features/workspace/providers/active_workspace_providers.dart';
 import '../../locale/locale_controller.dart';
 import '../demo_entry.dart';
+import '../demo_fixture.dart';
 import '../demo_link.dart';
 import '../demo_reload_marker_provider.dart';
 import '../demo_scope.dart';
 import '../demo_session.dart';
+import '../demo_space_ids.dart';
 import 'demo_environment.dart';
 
 // Tests and the Demo's own files have always found these here.
@@ -81,18 +83,20 @@ class _DemoWorkspaceState extends ConsumerState<DemoWorkspace> {
     // no provider changes while the tree builds.
     if (ref.read(pendingDemoLinkProvider) != null) {
       WidgetsBinding.instance
-          .addPostFrameCallback((_) => _applyLink(container));
+          .addPostFrameCallback((_) => _applyLink(container, session.fixture));
     }
     return container;
   }
 
   /// #2872 — the space and the screen the visitor's link named, once.
-  Future<void> _applyLink(ProviderContainer container) async {
+  Future<void> _applyLink(ProviderContainer container, DemoFixture fixture) async {
     bool current() => mounted && identical(container, _container);
     if (!current()) return;
     final link = ref.read(pendingDemoLinkProvider.notifier).take();
     if (link == null) return;
     if (link.workspaceId case final id?) {
+      // #3631 — the studio is dormant until its link opens it
+      if (id == demoStudioSpaceId) fixture.revealStudio();
       // A switch as the space switcher makes it, once the session has
       // resolved its first space: the session's default moves with it, so
       // a later re-resolution (the sign-in settling) does not fall back.

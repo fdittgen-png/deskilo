@@ -37490,6 +37490,17 @@ class AppLocalizationsIt extends AppLocalizations {
   String get sessionTimetableAddShort => 'Aggiungi';
 
   @override
+  String sessionTimetableBookedKept(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sessioni prenotate in arrivo mantengono orario e sala.',
+      one: '1 sessione prenotata in arrivo mantiene orario e sala.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get sessionTimetableCapacity => 'Posti';
 
   @override

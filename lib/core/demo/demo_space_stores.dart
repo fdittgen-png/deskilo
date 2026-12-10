@@ -138,7 +138,7 @@ DemoSpaceStores buildDemoSpaceStores(DemoFixture fixture, DemoSpaceKey key) =>
       DemoSpaceKey.practice => _practice(fixture),
       DemoSpaceKey.house => _house(fixture),
       DemoSpaceKey.freelancer => _freelancer(fixture),
-      DemoSpaceKey.shop => _shop(fixture),
+      DemoSpaceKey.shop || DemoSpaceKey.studio => _withPurchases(fixture, key),
       DemoSpaceKey.twin => _twin(fixture),
     };
 
@@ -221,8 +221,6 @@ DemoSpaceStores _freelancer(DemoFixture fixture) => _withPurchases(
   DemoSpaceKey.freelancer,
   seed: (purchases) => seedFreelancerPurchases(purchases, fixture.seededAt),
 );
-
-DemoSpaceStores _shop(DemoFixture fixture) => _withPurchases(fixture, DemoSpaceKey.shop);
 
 /// #4005 — the house abroad's own purchases and books, empty: it is new.
 DemoSpaceStores _house(DemoFixture fixture) {

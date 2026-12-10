@@ -41,6 +41,8 @@ enum DemoSpaceKey {
   freelancer(demoFreelancerSpaceId, 'Kessler Conseil', 'EUR'),
   // #4365 — a shop, outside the organisation (no places, a goods ledger).
   shop(demoShopSpaceId, 'Épicerie du Marché', 'EUR'),
+  // #3631 — Studio Brighton, a studio outside the organisation (no places, the sessions); #3642 extends it.
+  studio(demoStudioSpaceId, 'Studio Brighton', 'GBP'),
   twin(demoTwinSpaceId, 'the development twin', 'EUR');
 
   const DemoSpaceKey(this.id, this.label, this.currency);
@@ -50,7 +52,7 @@ enum DemoSpaceKey {
   /// freelancer's business (#4168), which only its owner, Bruno, belongs to.
   static List<DemoSpaceKey> get listedAtStart => [
     for (final key in values)
-      if (key != house && key != freelancer && key != shop) key,
+      if (key != house && key != freelancer && key != shop && key != studio) key,
   ];
 
   final String id;
@@ -116,6 +118,7 @@ class DemoSpaces<T> {
   T get house => at(DemoSpaceKey.house);
   T get freelancer => at(DemoSpaceKey.freelancer);
   T get shop => at(DemoSpaceKey.shop);
+  T get studio => at(DemoSpaceKey.studio);
   T get twin => at(DemoSpaceKey.twin);
 }
 
