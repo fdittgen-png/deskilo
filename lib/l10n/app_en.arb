@@ -7826,6 +7826,14 @@
   "@blockedPeopleTitle": {
     "description": "Shown as a title in blocked people card (me)."
   },
+  "blockedUnblockFailed": "This person could not be unblocked. Try again.",
+  "@blockedUnblockFailed": {
+    "description": "#4810 error when unblocking a person failed."
+  },
+  "blockedUnnamed": "Unnamed person",
+  "@blockedUnnamed": {
+    "description": "#4810 a blocked person whose name is unknown, instead of their id."
+  },
   "boardCashierAsks": "Asks for a cashier",
   "@boardCashierAsks": {
     "description": "#4517 a cashier authorizes a till board"
@@ -21656,9 +21664,25 @@
   "@groupMakeAdmin": {
     "description": "workspace groups: rename, description, admins, info"
   },
+  "groupNameLabel": "Name",
+  "@groupNameLabel": {
+    "description": "#4810 the label of a group's name field."
+  },
+  "groupNameNeeded": "Give the group a name.",
+  "@groupNameNeeded": {
+    "description": "#4810 a group name left blank."
+  },
+  "groupNameTaken": "A group already has this name.",
+  "@groupNameTaken": {
+    "description": "#4810 a group name another group (one of mine, Favorites or Other) already has."
+  },
   "groupNeedsPeople": "Add at least one person.",
   "@groupNeedsPeople": {
     "description": "messenger: creating a group of people"
+  },
+  "groupNewTitle": "New group",
+  "@groupNewTitle": {
+    "description": "#4810 title of the dialog that creates one of my groups."
   },
   "groupPeople": "People in the group",
   "@groupPeople": {
@@ -40954,6 +40978,10 @@
   "@publicPersonUnavailable": {
     "description": "Shown as the title in public person screen (me)."
   },
+  "publicProfileChangeFailed": "Your public profile could not be changed. Try again.",
+  "@publicProfileChangeFailed": {
+    "description": "#4810 error when publishing or withdrawing the public profile failed."
+  },
   "publicProfileContacts": "Contact options",
   "@publicProfileContacts": {
     "description": "Public profile: Contacts."
@@ -48342,6 +48370,10 @@
   "sessionProductEdit": "Edit the product",
   "@sessionProductEdit": {
     "description": "#3633 the session products editor"
+  },
+  "sessionProductEditedInCatalogue": "its terms are changed in the passes and memberships catalogue",
+  "@sessionProductEditedInCatalogue": {
+    "description": "#4799 after a product's line on the studio's products page: its terms (a share of the month, a validity in months, a price by band) are edited in the use catalogue, so this page does not open it"
   },
   "sessionProductItem": "Sold at the till as",
   "@sessionProductItem": {

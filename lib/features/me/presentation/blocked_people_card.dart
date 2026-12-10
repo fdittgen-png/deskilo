@@ -32,6 +32,7 @@ class _BlockedPeopleCardState extends ConsumerState<BlockedPeopleCard> {
         context,
         domain: 'messages',
         message: 'unblock failed',
+        errorText: context.l10n.blockedUnblockFailed,
         action: () =>
             ref.read(messengerActionsProvider()).unblockAccount(userId),
       );
@@ -78,7 +79,7 @@ class _BlockedPeopleCardState extends ConsumerState<BlockedPeopleCard> {
         for (final b in blocks)
           ListTile(
             key: ValueKey('blocked-${b.userId}'),
-            title: Text(b.name.isEmpty ? b.userId : b.name),
+            title: Text(b.name.isEmpty ? context.l10n.blockedUnnamed : b.name),
             trailing: TextButton(
               key: ValueKey('unblock-${b.userId}'),
               onPressed: _unblocking.contains(b.userId)

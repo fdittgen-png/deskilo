@@ -115,7 +115,7 @@ class _SpacePrefsNotifier extends AsyncNotifier<SpacePrefs> {
     return id;
   }
 
-  /// True when a group (own, or one of the two fixed ones) already has [name].
+  /// True when one of my own groups already has [name] (the dialog refuses the fixed groups' shown names too, #4810).
   bool _nameTaken(String name, {String? exceptId}) {
     final low = name.toLowerCase();
     return _now.groups.any(

@@ -6007,6 +6007,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get blockedPeopleTitle => 'Personnes bloquées';
 
   @override
+  String get blockedUnblockFailed =>
+      'Cette personne n’a pas pu être débloquée. Réessayez.';
+
+  @override
+  String get blockedUnnamed => 'Personne sans nom';
+
+  @override
   String get boardCashierAsks => 'Demande un caissier';
 
   @override
@@ -16619,7 +16626,19 @@ class AppLocalizationsFr extends AppLocalizations {
   String get groupMakeAdmin => 'Nommer admin';
 
   @override
+  String get groupNameLabel => 'Nom';
+
+  @override
+  String get groupNameNeeded => 'Donnez un nom au groupe.';
+
+  @override
+  String get groupNameTaken => 'Un groupe porte déjà ce nom.';
+
+  @override
   String get groupNeedsPeople => 'Ajoutez au moins une personne.';
+
+  @override
+  String get groupNewTitle => 'Nouveau groupe';
 
   @override
   String get groupPeople => 'Personnes du groupe';
@@ -31582,6 +31601,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get publicPersonUnavailable => 'Ce profil n\'est pas public.';
 
   @override
+  String get publicProfileChangeFailed =>
+      'Votre profil public n’a pas pu être modifié. Réessayez.';
+
+  @override
   String get publicProfileContacts => 'Moyens de contact';
 
   @override
@@ -37514,6 +37537,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get sessionProductEdit => 'Modifier le produit';
+
+  @override
+  String get sessionProductEditedInCatalogue =>
+      'ses conditions se modifient dans le catalogue des abonnements et carnets';
 
   @override
   String get sessionProductItem => 'Vendu en caisse comme';
