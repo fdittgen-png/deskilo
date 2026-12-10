@@ -240,6 +240,11 @@ abstract final class SessionProductRules {
         SessionProductProblem.sessions,
       if (d.quota != null && !within(d.quota, SessionProductLimits.maxQuota))
         SessionProductProblem.quota,
+      // #4796 -- a membership with a period and no quota is not unlimited: the period asks for its number
+      if (draft.kind == SessionProductKind.membership &&
+          draft.quotaPeriod != null &&
+          draft.quota == null)
+        SessionProductProblem.quota,
       if (d.kind.counted &&
           !within(d.validityDays, SessionProductLimits.maxValidityDays))
         SessionProductProblem.validity,
