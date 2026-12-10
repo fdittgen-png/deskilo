@@ -65,7 +65,7 @@ enum SetupLevelSource {
 }
 
 /// #3703 -- the questions-and-levels catalogue this app asks; a journey records the one it was saved against.
-const setupCatalogueVersion = 1;
+const setupCatalogueVersion = setupAdditionsCatalogueVersion; // #3704: 2, the catalogue with additions
 
 /// #3703 (ADR 0054) -- where each answer and level of a journey came from, and what is still undecided. Nothing stored
 /// (a journey from before 1137) means every answer and level is [SetupAnswerSource.earlier]: kept, offered for
@@ -249,7 +249,12 @@ class SetupJourneyConflict implements Exception {
 /// questions step was used: each answer, and the level each process
 /// reached.
 class SetupProfile {
-  const SetupProfile({required this.answers, required this.levels, this.provenance = const SetupProvenance()});
+  const SetupProfile({
+    required this.answers,
+    required this.levels,
+    this.provenance = const SetupProvenance(),
+    this.additions = const {},
+  });
 
   final SetupAnswers answers;
   final SetupLevelVector levels;
@@ -257,6 +262,16 @@ class SetupProfile {
   /// #3703 -- where each answer came from as the file says (`source`, and `value="undecided"`); read through
   /// [SetupProvenance.asImported] before it is kept.
   final SetupProvenance provenance;
+
+  /// #3704 -- each addition as the file says (`on`, `off`, `partial`), unknown ids included: the file's features are
+  /// what an import applies; these say what the page meant, and an id this app does not know is reported, never dropped.
+  final Map<String, String> additions;
+
+  /// The additions this app does not know (written by a newer page): kept visible as unsupported.
+  Set<String> get unsupportedAdditions => {
+    for (final id in additions.keys)
+      if (setupAdditionOf(id) == null) id,
+  };
 
   /// The profile of the workspace file [xml]; null when it carries none
   /// (made without the questions step, or exported by the app). Answers
@@ -278,6 +293,12 @@ class SetupProfile {
         undecided: {for (final (q, value, _) in answerTags) if (value == 'undecided') q},
         catalogueVersion: int.tryParse(profile.getAttribute('catalogue') ?? ''),
       ),
+      additions: {
+        for (final a in profile.findElements('addition'))
+          if ((a.getAttribute('id'), a.getAttribute('value')) case (final String id, final String value)
+              when _additionValues.contains(value))
+            id: value,
+      },
       levels: _knownSetupLevels({
         for (final l in profile.findElements('level'))
           if (l.getAttribute('of') case final String p)
@@ -286,3 +307,6 @@ class SetupProfile {
     );
   }
 }
+
+/// The states a file's `<addition value=…>` may carry; any other value is no statement.
+const _additionValues = {'on', 'off', 'partial'};

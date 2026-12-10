@@ -61,4 +61,4 @@ $function$;
 revoke execute on function public.till_terminal_tag_v1(uuid, text) from public, anon, authenticated;
 grant execute on function public.till_terminal_tag_v1(uuid, text) to service_role;
 
-select public.set_deskilo_schema_version(1141);
+select public.set_deskilo_schema_version(1140);

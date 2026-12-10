@@ -16,7 +16,6 @@
 // signed-in account, as it always did; the screen says so when it cannot.
 
 import 'dart:async';
-import 'dart:convert';
 
 import 'package:deskilo_task_recording/task_guide.dart';
 import 'package:file_selector/file_selector.dart';
@@ -29,17 +28,12 @@ import '../../../../core/files/file_picker.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
-import '../../../../core/ui/app_sheet.dart';
-import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/open_modal.dart';
-import '../../../../l10n/app_localizations.dart';
-import '../../application/workbench_import.dart';
 import '../../domain/stored_guide.dart';
 import '../../domain/stored_recording.dart';
 import '../../guide/builtin_guides.dart';
 import '../../guide/guide_codec.dart';
-import '../../guide/guide_compiler.dart';
 import '../../guide/guide_destination.dart';
 import '../../guide/guide_session.dart';
 import '../../providers/recorder_providers.dart';
@@ -48,9 +42,9 @@ import '../recorder_pages.dart';
 import '../route_classification.dart';
 import 'guide_draft_screen.dart';
 import 'recording_review_screen.dart';
+import 'task_wizard/task_wizard_add_guide.dart';
 import 'task_wizard_empty_line.dart';
 import 'task_wizard_section_header.dart';
-import 'task_workbench_screen.dart' show refusalText;
 
 class TaskWizardScreen extends ConsumerWidget {
   const TaskWizardScreen({super.key});
@@ -65,9 +59,9 @@ class TaskWizardScreen extends ConsumerWidget {
       // #3818 — a task file dropped on the page goes where the menu's
       // "add from file" sends a picked one.
       body: FileDropZone(
-        typeGroup: _taskFileTypes(l10n),
+        typeGroup: taskFileTypes(l10n),
         enabled: ref.watch(guideStoreProvider) != null,
-        onFile: (file) async => _openTaskFile(context, file, ref),
+        onFile: (file) async => openGuideFromTaskFile(context, file, ref),
         child: ListView(
         key: const ValueKey('task-wizard'),
         padding: AppSpacing.gutterAll,
@@ -107,7 +101,7 @@ class TaskWizardScreen extends ConsumerWidget {
             title: l10n.taskWizardGuides,
             action: FilledButton.tonalIcon(
               key: const ValueKey('task-wizard-add-guide'),
-              onPressed: () => _addGuide(context, ref),
+              onPressed: () => addGuide(context, ref, fromFile: () => _addFromFile(context, ref)),
               icon: const Icon(Icons.library_add_outlined),
               label: Text(l10n.taskWizardAddGuide),
             ),
@@ -174,223 +168,6 @@ void _start(BuildContext context, WidgetRef ref, TaskGuide guide) {
   Navigator.of(context).popUntil((route) => route.isFirst);
 }
 
-/// The two ways to add a guide.
-Future<void> _addGuide(BuildContext context, WidgetRef ref) async {
-  final l10n = context.l10n;
-  final choice = await showAppSheet<_AddChoice>(
-    context: context,
-    showDragHandle: true,
-    builder: (sheet) => SafeArea(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          ListTile(
-            key: const ValueKey('task-wizard-add-from-recording'),
-            leading: const Icon(Icons.list_alt),
-            title: Text(
-              l10n.taskWizardFromRecording,
-            ),
-            subtitle: Text(
-              l10n.taskWizardFromRecordingHint,
-            ),
-            onTap: () => Navigator.of(sheet).pop(_AddChoice.recording),
-          ),
-          ListTile(
-            key: const ValueKey('task-wizard-add-from-file'),
-            leading: const Icon(Icons.inventory_2_outlined),
-            title: Text(
-              l10n.taskWizardFromFile,
-            ),
-            subtitle: Text(
-              l10n.taskWizardFromFileHint,
-            ),
-            onTap: () => Navigator.of(sheet).pop(_AddChoice.file),
-          ),
-        ],
-      ),
-    ),
-  );
-  if (choice == null || !context.mounted) return;
-  switch (choice) {
-    case _AddChoice.recording:
-      await _pickRecording(context, ref);
-    case _AddChoice.file:
-      await _addFromFile(context, ref);
-  }
-}
-
-enum _AddChoice { recording, file }
-
-Future<void> _pickRecording(BuildContext context, WidgetRef ref) async {
-  final l10n = context.l10n;
-  final recordings =
-      (ref.read(myRecordingsProvider).value ?? const <StoredRecording>[])
-          .where((r) => r.recording != null)
-          .toList();
-  if (recordings.isEmpty) {
-    AppSnack.error(
-      context,
-      l10n.taskRecorderNoRecordings,
-    );
-    return;
-  }
-  final picked = await showAppSheet<StoredRecording>(
-    context: context,
-    showDragHandle: true,
-    isScrollControlled: true,
-    builder: (sheet) => SafeArea(
-      child: ListView(
-        shrinkWrap: true,
-        children: [
-          Padding(
-            padding: AppSpacing.gutterH,
-            child: Text(
-              l10n.taskWizardFromRecording,
-              style: Theme.of(sheet).textTheme.titleMedium,
-            ),
-          ),
-          for (final r in recordings)
-            ListTile(
-              key: ValueKey('task-wizard-pick-${r.id}'),
-              leading: const Icon(Icons.list_alt),
-              title: Text(
-                r.recording!.title ??
-                    (l10n.taskRecorderUntitled),
-              ),
-              subtitle: Text(
-                l10n.taskRecorderStepCount(r.recording!.steps.length),
-              ),
-              onTap: () => Navigator.of(sheet).pop(r),
-            ),
-        ],
-      ),
-    ),
-  );
-  if (picked == null || !context.mounted) return;
-  await _makeGuide(context, ref, picked);
-}
-
-/// A recording becomes a guide in the library at once; the person can edit
-/// it from the library whenever they like.
-Future<void> _makeGuide(
-  BuildContext context,
-  WidgetRef ref,
-  StoredRecording stored,
-) async {
-  final l10n = context.l10n;
-  final recording = stored.recording;
-  final store = ref.read(guideStoreProvider);
-  if (recording == null || store == null) return;
-  try {
-    final guide = compileGuide(recording);
-    final id = await store.add(guide);
-    ref.invalidate(myGuidesProvider);
-    if (!context.mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        key: const ValueKey('task-wizard-guide-added'),
-        content: Text(l10n.taskWizardGuideAdded),
-        action: SnackBarAction(
-          key: const ValueKey('task-wizard-guide-added-edit'),
-          label: l10n.taskWizardEdit,
-          onPressed: () => guideDraftPage.open<void>(
-            context,
-            GuideDraftScreen(guide: guide, libraryId: id),
-          ),
-        ),
-      ),
-    );
-  } on Object catch (e, st) {
-    TraceLogger.instance.warn(
-      'recorder',
-      'guide not made (${e.runtimeType})',
-      stackTrace: st,
-    );
-    if (!context.mounted) return;
-    AppSnack.error(
-      context,
-      l10n.taskWizardGuideNotSaved,
-    );
-  }
-}
-
-/// What "add from file" takes: the same group for the picker and the drop.
-XTypeGroup _taskFileTypes(AppLocalizations l10n) => XTypeGroup(
-  label: l10n.taskWorkbenchFileType,
-  extensions: workbenchExtensions,
-);
-
-Future<void> _addFromFile(BuildContext context, WidgetRef ref) async {
-  if (ref.read(guideStoreProvider) == null) return;
-  final XFile? file;
-  try {
-    file = await ref.read(filePickerProvider)(_taskFileTypes(context.l10n));
-  } on Object catch (e, st) {
-    TraceLogger.instance.warn('recorder', 'picker failed', stackTrace: st);
-    return;
-  }
-  if (file == null || !context.mounted) return;
-  await _openTaskFile(context, file, ref);
-}
-
-/// #3818 — what a picked or a dropped task file comes to: a guide draft,
-/// or the reason it is refused.
-Future<void> _openTaskFile(
-  BuildContext context,
-  XFile file,
-  WidgetRef ref,
-) async {
-  final l10n = context.l10n;
-  TaskGuide? guide;
-  WorkbenchRefusal? refusal;
-  try {
-    if (await file.length() > workbenchMaxBytes) {
-      refusal = WorkbenchRefusal.tooLarge;
-    } else {
-      final bytes = await file.readAsBytes();
-      // A guide file first (the format marker is on its first line), else
-      // a recording or package, compiled the same way a recording is.
-      guide = _guideOf(bytes);
-      if (guide == null) {
-        switch (openTaskFile(bytes)) {
-          case final WorkbenchOpened opened:
-            guide = compileGuide(opened.recording);
-          case WorkbenchRefused(:final reason):
-            refusal = reason;
-        }
-      }
-    }
-  } on Object catch (e, st) {
-    TraceLogger.instance.warn(
-      'recorder',
-      'task file not read (${e.runtimeType})',
-      stackTrace: st,
-    );
-    refusal = WorkbenchRefusal.unsupported;
-  }
-  if (!context.mounted) return;
-  if (guide == null) {
-    AppSnack.error(
-      context,
-      refusalText(l10n, refusal ?? WorkbenchRefusal.unsupported),
-    );
-    return;
-  }
-  // Opened as a draft first: the person names it and keeps it.
-  await guideDraftPage.open<void>(context, GuideDraftScreen(guide: guide));
-  ref.invalidate(myGuidesProvider);
-}
-
-TaskGuide? _guideOf(List<int> bytes) {
-  try {
-    final text = utf8.decode(bytes);
-    if (!text.contains(taskGuideFormat)) return null;
-    return decodeGuideText(text).guide;
-  } on FormatException catch (e, st) { TraceLogger.instance.log(TraceLevel.info, 'task_recorder', 'task_wizard_screen: FormatException handled', error: e, stackTrace: st);
-    return null;
-  }
-}
-
 class _MyGuides extends ConsumerWidget {
   const _MyGuides();
 
@@ -404,7 +181,7 @@ class _MyGuides extends ConsumerWidget {
         text: l10n.taskWizardNoGuides,
         actionKey: const ValueKey('task-wizard-no-guides-add'),
         actionLabel: l10n.taskWizardAddGuide,
-        onAction: () => unawaited(_addGuide(context, ref)),
+        onAction: () => unawaited(addGuide(context, ref, fromFile: () => _addFromFile(context, ref))),
       );
     }
     return Column(
@@ -553,7 +330,7 @@ class _Recordings extends ConsumerWidget {
                 ? null
                 : TextButton.icon(
                     key: ValueKey('task-wizard-make-guide-${stored.id}'),
-                    onPressed: () => _makeGuide(context, ref, stored),
+                    onPressed: () => makeGuide(context, ref, stored),
                     icon: const Icon(Icons.route_outlined),
                     label: Text(l10n.taskWizardMakeGuide),
                   ),
@@ -565,3 +342,16 @@ class _Recordings extends ConsumerWidget {
 
 /// #4418 -- what a stored guide's row menu offers.
 enum _WizardAction { edit, delete }
+
+Future<void> _addFromFile(BuildContext context, WidgetRef ref) async {
+  if (ref.read(guideStoreProvider) == null) return;
+  final XFile? file;
+  try {
+    file = await ref.read(filePickerProvider)(taskFileTypes(context.l10n));
+  } on Object catch (e, st) {
+    TraceLogger.instance.warn('recorder', 'picker failed', stackTrace: st);
+    return;
+  }
+  if (file == null || !context.mounted) return;
+  await openGuideFromTaskFile(context, file, ref);
+}
