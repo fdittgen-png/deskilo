@@ -70,5 +70,33 @@
   },
   "@meCalendarFeedBusyWord": {
     "description": "#4735 M2 the title every busy time carries in the other calendar"
+  },
+  "meCalendarFeedAskFullTitle": "Show every detail?",
+  "@meCalendarFeedAskFullTitle": {
+    "description": "#4808 confirmation before an active feed switches from busy to full detail."
+  },
+  "meCalendarFeedAskFullBody": "Anyone with your calendar address will read every titled date and the businesses' names.",
+  "@meCalendarFeedAskFullBody": {
+    "description": "#4808 what switching to full detail shows, and to whom."
+  },
+  "meCalendarFeedAskFullConfirm": "Show details",
+  "@meCalendarFeedAskFullConfirm": {
+    "description": "#4808 confirms switching the feed to full detail."
+  },
+  "meCalendarFeedAskRenewTitle": "Make a new address?",
+  "@meCalendarFeedAskRenewTitle": {
+    "description": "#4808 confirmation before the feed address is renewed."
+  },
+  "meCalendarFeedAskRenewBody": "Calendars subscribed with the old address stop receiving your dates until they subscribe again with the new one.",
+  "@meCalendarFeedAskRenewBody": {
+    "description": "#4808 what renewing the address breaks."
+  },
+  "meCalendarFeedAskRemoveTitle": "Remove the address?",
+  "@meCalendarFeedAskRemoveTitle": {
+    "description": "#4808 confirmation before the feed address is removed."
+  },
+  "meCalendarFeedAskRemoveBody": "Every calendar subscribed to it stops receiving your dates.",
+  "@meCalendarFeedAskRemoveBody": {
+    "description": "#4808 what removing the address breaks."
   }
 }

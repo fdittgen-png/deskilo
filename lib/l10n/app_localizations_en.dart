@@ -24725,6 +24725,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get meCalendarFeedActive => 'Your address is active.';
 
   @override
+  String get meCalendarFeedAskFullBody =>
+      'Anyone with your calendar address will read every titled date and the businesses\' names.';
+
+  @override
+  String get meCalendarFeedAskFullConfirm => 'Show details';
+
+  @override
+  String get meCalendarFeedAskFullTitle => 'Show every detail?';
+
+  @override
+  String get meCalendarFeedAskRemoveBody =>
+      'Every calendar subscribed to it stops receiving your dates.';
+
+  @override
+  String get meCalendarFeedAskRemoveTitle => 'Remove the address?';
+
+  @override
+  String get meCalendarFeedAskRenewBody =>
+      'Calendars subscribed with the old address stop receiving your dates until they subscribe again with the new one.';
+
+  @override
+  String get meCalendarFeedAskRenewTitle => 'Make a new address?';
+
+  @override
   String get meCalendarFeedBusyWord => 'Busy';
 
   @override
@@ -25489,6 +25513,40 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get meUtilityHelp => 'Help and assistant';
+
+  @override
+  String get meWaitingGiveUp => 'Give up';
+
+  @override
+  String meWaitingGiveUpConfirm(String what, String business, String when) {
+    return 'Give up your place for $what at $business, $when?';
+  }
+
+  @override
+  String meWaitingGivenUp(String what) {
+    return 'You gave up your place for $what';
+  }
+
+  @override
+  String meWaitingOfferedUntil(String time) {
+    return 'A place is held for you until $time';
+  }
+
+  @override
+  String meWaitingPosition(String position) {
+    return 'No. $position on the waiting list';
+  }
+
+  @override
+  String get meWaitingTake => 'Take the place';
+
+  @override
+  String meWaitingTaken(String what, String business) {
+    return 'Booked: $what at $business';
+  }
+
+  @override
+  String get meWaitingTitle => 'Waiting for a place';
 
   @override
   String get meWelcomeSubtitle => 'What are you looking for?';
