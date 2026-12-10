@@ -27,6 +27,8 @@ export '../data/timetable_session_plan.dart' show TimetableSessionPlan;
 // #3632 -- what the Demo's book of bookings needs, through the one import the Demo makes of the sessions
 export '../domain/session_booking.dart';
 export '../domain/session_booking_refusal.dart' show SessionBookingRefusal;
+// #3631 -- what becomes of a single date of the timetable, as the Demo's seed writes it
+export '../domain/session_change_set.dart' show DateChange, DateMoved;
 // #3631 -- what the Demo's seed builds its rooms, practitioners and timetable from, through the same one import
 export '../domain/session_resources.dart' show SessionPractitioner, SessionRoom;
 export '../domain/session_roster.dart';
@@ -81,6 +83,13 @@ final sessionTimetableProvider = FutureProvider.family<List<TimetableEntry>, Str
 /// How many weeks ahead [workspaceId]'s sessions are made.
 final sessionWeeksAheadProvider = FutureProvider.family<int, String>(
   (ref, workspaceId) => ref.watch(sessionTimetableRepositoryProvider).weeksAhead(workspaceId),
+);
+
+/// #3631 -- how many sessions of an entry ahead somebody booked, by business and entry.
+final sessionTimetableBookedAheadProvider = FutureProvider.family<int, ({String workspaceId, String entryId})>(
+  (ref, key) => ref
+      .watch(sessionTimetableRepositoryProvider)
+      .bookedAhead(key.workspaceId, key.entryId, ref.read(clockProvider).now()),
 );
 
 /// What the timetable's editor does.

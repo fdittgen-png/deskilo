@@ -320,7 +320,7 @@ class _VatScreenState extends ConsumerState<VatScreen> {
               title: l10n.vatGroupExamples,
               help: HelpDot(
                 l10n.helpTopicVat,
-                anchor: HelpAnchor.moneyVatGroups,
+                anchor: MoneyHelpAnchor.moneyVatGroups,
               ),
               padded: true,
               children: [VatGroupExamples(countryCode: workspace.countryCode)],
@@ -414,7 +414,7 @@ class _VatScreenState extends ConsumerState<VatScreen> {
         mainAxisSize: MainAxisSize.min,
         children: [
           Flexible(child: Text(l10n.vatDeclTitle)),
-          HelpDot(l10n.helpTopicVat, anchor: HelpAnchor.moneyVatDeclaration),
+          HelpDot(l10n.helpTopicVat, anchor: MoneyHelpAnchor.moneyVatDeclaration),
         ],
       ),
     );

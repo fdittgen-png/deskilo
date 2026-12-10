@@ -6,12 +6,13 @@
 #pragma once
 #include <stdbool.h>
 #include "esp_err.h"
+#include "wifi_order.h"
 
 typedef struct {
     char role[8];        // "till" (picks products), "roll" (shows the receipt roll) "tag" (#4472: one item's price), "seat" (#4473),
                          // "kiosk" (#4761: a level's places) or "auto" (#4734: its use chosen in the app)
-    char ssid[33];
-    char wifi_pass[65];
+    wifi_net_t nets[WIFI_NETS];   // #4466: the networks in the order the board tries them (wifi_order.h); unset ones last
+    int n_nets;
     char url[96];        // https://<ref>.supabase.co
     char anon[200];      // the project's public (publishable) key
     char workspace[40];  // the company: a uuid, from the server's answer (never provisioned)
@@ -24,7 +25,7 @@ extern cfg_t g_cfg;
 
 esp_err_t cfg_load(void);                  // reads the namespace; false fields stay empty
 bool cfg_complete(void);                   // everything a board needs to sell or show the roll
-esp_err_t cfg_erase(void);
+esp_err_t cfg_erase(void);                 // the whole setup: networks, server, role, language
 // #4600 -- whether the screen is turned tall: the published layout's orientation, kept so the board starts turned
 bool cfg_tall(void);
 esp_err_t cfg_set_tall(bool tall);

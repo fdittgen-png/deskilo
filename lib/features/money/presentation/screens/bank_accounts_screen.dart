@@ -35,7 +35,7 @@ class BankAccountsScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(leading: PageBackButton.fallback(context),
         title: PageTitle(l10n.bankAccountsTitle),
-        actions: [HelpDot(l10n.bankAccountsTitle, anchor: HelpAnchor.moneyBankAccounts)],
+        actions: [HelpDot(l10n.bankAccountsTitle, anchor: MoneyHelpAnchor.moneyBankAccounts)],
       ),
       floatingActionButton: workspace == null
           ? null

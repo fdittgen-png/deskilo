@@ -47,7 +47,7 @@ class StockScanBar extends ConsumerWidget {
                   key: const ValueKey('stock-scan-place'),
                   children: [
                     Expanded(child: Text(l10n.stockScanPlacing(place.code.isEmpty ? place.name : '${place.code} ${place.name}'), style: style.titleSmall)),
-                    HelpDot(l10n.stockScanHelp, anchor: HelpAnchor.moneyStockScanning),
+                    HelpDot(l10n.stockScanHelp, anchor: MoneyHelpAnchor.moneyStockScanning),
                   ],
                 ),
               Wrap(

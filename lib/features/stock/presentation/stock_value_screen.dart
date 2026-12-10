@@ -35,7 +35,7 @@ class StockValueScreen extends ConsumerWidget {
     final seesCost = held.contains(WorkspacePermission.viewFinances) || held.contains(WorkspacePermission.managePurchases);
     return StockPageShell(
       title: l10n.stockValueTitle,
-      anchor: HelpAnchor.moneyStockValue,
+      anchor: MoneyHelpAnchor.moneyStockValue,
       helpTopic: l10n.permModuleStock,
       body: (context, ref, workspaceId) {
         if (!seesCost) {

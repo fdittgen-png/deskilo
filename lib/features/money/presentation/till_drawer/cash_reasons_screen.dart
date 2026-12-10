@@ -40,7 +40,7 @@ class CashReasonsScreen extends ConsumerWidget {
       appBar: AppBar(leading: PageBackButton.fallback(context),
         title: PageTitle(l10n.cashReasonsTitle),
         actions: [
-          HelpDot(l10n.cashReasonsTitle, anchor: HelpAnchor.moneyTillDrawer),
+          HelpDot(l10n.cashReasonsTitle, anchor: MoneyHelpAnchor.moneyTillDrawer),
         ],
       ),
       floatingActionButton: id == null

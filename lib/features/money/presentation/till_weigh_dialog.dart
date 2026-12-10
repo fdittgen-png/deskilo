@@ -76,7 +76,7 @@ class _WeighDialogState extends State<_WeighDialog> {
       title: Row(
         children: [
           Expanded(child: Text(widget.current.name)),
-          HelpDot(l10n.tillWeightTitle(unit), anchor: HelpAnchor.moneyTillWeighed),
+          HelpDot(l10n.tillWeightTitle(unit), anchor: MoneyHelpAnchor.moneyTillWeighed),
         ],
       ),
       content: Column(

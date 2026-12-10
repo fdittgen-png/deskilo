@@ -264,7 +264,7 @@ Future<TillPickedWidget?> showTillWidgetPicker(BuildContext context, Future<List
   final kind = await _choose(
     context,
     heading: l10n.tillLayoutAdd,
-    help: HelpDot(l10n.tillLayoutCatalogueHelp, anchor: HelpAnchor.moneyTillLayoutCatalogue),
+    help: HelpDot(l10n.tillLayoutCatalogueHelp, anchor: MoneyHelpAnchor.moneyTillLayoutCatalogue),
     [
     for (final k in TillWidgetKind.values)
       if ((k.onTill || (passes && k == TillWidgetKind.studioPasses)) && (k != TillWidgetKind.categoryKey || pages.length > 1))

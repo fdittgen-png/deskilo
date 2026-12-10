@@ -8834,6 +8834,7 @@ Un niveau est une étape dans un processus ; un ajout est une capacité que vous
 - **Proposé.** Émettre des factures propose les quatre ajouts d'argent ; chacun reste désactivé tant que vous ne l'activez pas.
 - **Il faut d'abord.** Un ajout dont la fonction parente reste désactivée n'est pas appliqué ; il nomme ce qu'il faut d'abord.
 - **Choix antérieurs.** Un espace, un fichier ou un modèle créé avant les ajouts garde tout ce qu'il avait : ses niveaux sont lus comme ils l'étaient alors, ajouts compris, et un démarrage rapide active ces ajouts avec ses niveaux.
+- **L'assistant.** Un assistant connecté peut aussi activer ou désactiver un ajout, par son nom ; comme pour les niveaux, vous confirmez d'abord le changement dans l'application.
 - **Fichiers.** Le questionnaire hors ligne écrit l'état de chaque ajout dans son fichier ; un ajout inconnu de cette version de l'application est conservé tel quel.
 
 ### Quelques places partagées

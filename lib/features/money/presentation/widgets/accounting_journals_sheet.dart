@@ -127,7 +127,7 @@ class AccountingJournalsDoor extends ConsumerWidget {
               Expanded(child: Text(l10n.accountingJournalsIntro)),
               HelpDot(
                 l10n.accountingJournalsTitle,
-                anchor: HelpAnchor.moneyAccountingJournals,
+                anchor: MoneyHelpAnchor.moneyAccountingJournals,
               ),
             ],
           ),

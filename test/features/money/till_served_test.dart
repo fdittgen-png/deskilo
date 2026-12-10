@@ -129,16 +129,16 @@ void main() {
     testWidgets('at ${size.width.toInt()} the basket, the quick keys, a weighed line and the cash tender each open their own help', (tester) async {
       await _open(tester, size);
       Iterable<String?> anchors() => tester.widgetList<HelpDot>(find.byType(HelpDot, skipOffstage: false)).map((d) => d.anchor);
-      expect(anchors(), containsAll([HelpAnchor.moneyTill, HelpAnchor.moneyTillBasket, HelpAnchor.moneyTillKeys]));
+      expect(anchors(), containsAll([MoneyHelpAnchor.moneyTill, MoneyHelpAnchor.moneyTillBasket, MoneyHelpAnchor.moneyTillKeys]));
 
       await _tap(tester, 'till-key-demo-item-beans');
-      expect(anchors(), contains(HelpAnchor.moneyTillWeighed), reason: 'the weight asked of a weighed item');
+      expect(anchors(), contains(MoneyHelpAnchor.moneyTillWeighed), reason: 'the weight asked of a weighed item');
       await tester.enterText(find.byKey(const ValueKey('till-quantity')), '0.350');
       await _tap(tester, 'till-quantity-confirm');
-      expect(anchors(), isNot(contains(HelpAnchor.moneyTillWeighed)));
+      expect(anchors(), isNot(contains(MoneyHelpAnchor.moneyTillWeighed)));
 
       await _tap(tester, 'till-pay');
-      expect(anchors(), contains(HelpAnchor.moneyTillPay), reason: 'the cash tender');
+      expect(anchors(), contains(MoneyHelpAnchor.moneyTillPay), reason: 'the cash tender');
       expect(tester.takeException(), isNull);
     });
   }

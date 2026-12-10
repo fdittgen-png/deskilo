@@ -9,7 +9,8 @@ AS $function$
   select case
     when p_sqlstate = '22023' and p_message ilike '%not in this workspace%'
       then public.mcp_outcome('not_found', null, 'not_found')
-    when p_sqlstate in ('22023', '22P02', '22007', '22008')
+    -- #3704 DKS02: an assistant's setup choice that is no choice
+    when p_sqlstate in ('22023', '22P02', '22007', '22008', 'DKS02')
       then public.mcp_outcome('validation_error', null, 'invalid_arguments')
     -- #4647
     when p_sqlstate in ('DKP03', 'DKP04', 'DKP05', 'DKP06', 'DKP07', 'DKP08')

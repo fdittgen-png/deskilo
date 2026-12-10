@@ -136,7 +136,7 @@ class _TagsDialogState extends ConsumerState<_TagsDialog> {
       title: Row(
         children: [
           Expanded(child: Text(l10n.stockTagsTitle(widget.name))),
-          HelpDot(l10n.stockTagsOpen, anchor: HelpAnchor.moneyStockNfc),
+          HelpDot(l10n.stockTagsOpen, anchor: MoneyHelpAnchor.moneyStockNfc),
         ],
       ),
       content: SizedBox(

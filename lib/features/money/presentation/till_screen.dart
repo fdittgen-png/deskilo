@@ -59,7 +59,7 @@ class TillScreen extends ConsumerWidget {
               icon: const Icon(Icons.fact_check_outlined),
               onPressed: () => unawaited(showCounterReadinessSheet(context, workspaceId: workspaceId)),
             ),
-          HelpDot(context.l10n.tillTitle, anchor: HelpAnchor.moneyTill),
+          HelpDot(context.l10n.tillTitle, anchor: MoneyHelpAnchor.moneyTill),
         ],
       ),
       body: workspaceId == null ? const LoadingView() : TillReadinessGate(workspaceId: workspaceId, keys: keys, scan: scan, currency: currency),

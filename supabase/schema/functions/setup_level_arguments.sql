@@ -7,5 +7,7 @@ CREATE OR REPLACE FUNCTION public.setup_level_arguments()
  SET search_path TO 'public'
 AS $function$
   select array['workspace_id', 'request_id', 'preset']
-         || array(select p->>'process' from jsonb_array_elements(public.setup_level_catalogue()->'processes') p);
+         || array(select p->>'process' from jsonb_array_elements(public.setup_level_catalogue()->'processes') p)
+         -- #3704 each addition by its id, true or false
+         || array(select a->>'addition' from jsonb_array_elements(public.setup_level_catalogue()->'additions') a);
 $function$

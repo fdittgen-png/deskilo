@@ -80,7 +80,7 @@ class UseCatalogueScreen extends ConsumerWidget {
         actions: [
           HelpDot(
             title,
-            anchor: sessionsOnly ? HelpAnchor.sessionProducts : HelpAnchor.moneyUseCatalogue,
+            anchor: sessionsOnly ? HelpAnchor.sessionProducts : MoneyHelpAnchor.moneyUseCatalogue,
           ),
         ],
       ),

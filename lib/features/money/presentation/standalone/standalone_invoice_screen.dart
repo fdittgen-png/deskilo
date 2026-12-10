@@ -264,7 +264,7 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
     actions: [
       HelpDot(
         context.l10n.standaloneInvoiceMore,
-        anchor: HelpAnchor.moneyStandaloneInvoice,
+        anchor: MoneyHelpAnchor.moneyStandaloneInvoice,
       ),
     ],
     leading: CloseButton(

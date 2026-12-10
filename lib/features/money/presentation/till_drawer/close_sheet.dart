@@ -188,7 +188,7 @@ class _CloseForm {
           children: [
             Align(
               alignment: AlignmentDirectional.centerEnd,
-              child: HelpDot(_l10n.tillDrawerCounted, anchor: HelpAnchor.moneyTillDrawerCount),
+              child: HelpDot(_l10n.tillDrawerCounted, anchor: MoneyHelpAnchor.moneyTillDrawerCount),
             ),
             DenominationFields(rows: _rows, currency: _currency),
           ],
@@ -199,7 +199,7 @@ class _CloseForm {
           fieldKey: 'amount',
           label: _l10n.tillDrawerCounted,
           helper: (_input.expected == null ? _l10n.tillDrawerCountedHelpBlind : _l10n.tillDrawerCountedHelp),
-          help: HelpDot(_l10n.tillDrawerCounted, anchor: HelpAnchor.moneyTillDrawerCount),
+          help: HelpDot(_l10n.tillDrawerCounted, anchor: MoneyHelpAnchor.moneyTillDrawerCount),
           currency: _currency,
           allowNegative: false,
           autofocus: true,
@@ -211,7 +211,7 @@ class _CloseForm {
     Row(
       children: [
         Expanded(child: Text(_l10n.tillDrawerDifferenceReason, style: Theme.of(_context).textTheme.titleSmall)),
-        HelpDot(_l10n.tillDrawerDifferenceReason, anchor: HelpAnchor.moneyTillDrawerDifference),
+        HelpDot(_l10n.tillDrawerDifferenceReason, anchor: MoneyHelpAnchor.moneyTillDrawerDifference),
       ],
     ),
     if (_askReason) Text(_l10n.tillDrawerDifferenceAsked),

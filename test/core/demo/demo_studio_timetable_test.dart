@@ -3,17 +3,23 @@
 // #3631 (studio S2) -- the Demo's timetable: Yoga is a class of the reference business, Inès gives it, and the timetable
 // places it twice a week in the studio, within her hours; the in-memory timetable starts from it. #3636 -- and once more on
 // the Tuesday of the week, for that date only.
-import 'package:deskilo/core/demo/data/demo_money.dart' show demoStudioClassId;
+import 'package:deskilo/core/demo/data/demo_money.dart' show demoStudioClassId, demoStudioPilatesMatId, demoStudioYogaFlowId;
 import 'package:deskilo/core/demo/demo_fixture.dart';
+import 'package:deskilo/core/demo/demo_space_ids.dart';
+import 'package:deskilo/core/demo/demo_spaces.dart';
 import 'package:deskilo/core/demo/seed/demo_session_seed.dart';
 import 'package:deskilo/features/money/domain/service_session_facts.dart';
 import 'package:deskilo/features/sessions/data/in_memory_session_timetable.dart';
+import 'package:deskilo/features/sessions/domain/session_change_set.dart';
+import 'package:deskilo/features/sessions/domain/session_timetable.dart';
+import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:timezone/timezone.dart' as tz;
 
 void main() {
   final today = DateTime(2026, 12, 4);
-  final timetable = demoSessionTimetable(today)['ws-1']!;
+  List<TimetableEntry> timetable(String ws) => demoSessionTimetable(today)[ws]!;
+  final reference = timetable('ws-1');
 
   test('Yoga is a class of the reference business', () {
     final fixture = DemoFixture.build();
@@ -33,8 +39,8 @@ void main() {
       (r) => r.id == 'demo-room-studio',
     );
     expect(ines.serviceIds, contains(demoStudioClassId));
-    expect(timetable, hasLength(3));
-    for (final e in timetable) {
+    expect(reference, hasLength(3));
+    for (final e in reference) {
       expect(e.serviceId, demoStudioClassId);
       expect(e.practitionerId, ines.id);
       expect(e.roomId, studio.id);
@@ -74,4 +80,88 @@ void main() {
       expect((extra.validFrom, extra.validUntil), (DateTime(2026, 12), DateTime(2026, 12)), reason: 'the Tuesday of the week');
     },
   );
+
+  // #3631 -- the Demo's second business with a timetable: Studio Brighton, a studio without places (#3644). Its week is
+  // five classes in Studio A with Dalia, 52 places; one Friday class moves to the Saturday; its closure day makes none.
+  group('Studio Brighton', () {
+    final fixture = DemoFixture.build(now: today);
+    final studio = timetable(demoStudioSpaceId);
+
+    test('is the studio space: in Great Britain, in pounds, on London time, with the sessions and no places', () {
+      expect(DemoSpaceKey.of(demoStudioSpaceId), DemoSpaceKey.studio);
+      expect(DemoSpaceKey.listedAtStart, isNot(contains(DemoSpaceKey.studio)), reason: 'it is reached by its link');
+      bool listed() => fixture.workspaces.workspaces.any((w) => w.id == demoStudioSpaceId);
+      expect(listed(), isFalse, reason: 'dormant until its link opens it');
+      fixture.revealStudio();
+      expect(listed(), isTrue, reason: 'Ada owns it once it is open');
+      final row = fixture.space(DemoSpaceKey.studio).workspaces.workspaces.singleWhere((w) => w.id == demoStudioSpaceId);
+      expect((row.countryCode, row.currencyCode, row.timezone), ('GB', 'GBP', 'Europe/London'));
+      expect(row.featureFlags[WorkspaceFeature.sessions.dbKey], isTrue);
+      expect(row.featureFlags[WorkspaceFeature.placeBooking.dbKey], isFalse);
+    });
+
+    test('its classes are Yoga Flow and Pilates Mat, offered as classes in its own money', () async {
+      final services = await fixture.space(DemoSpaceKey.studio).money.commercialTerms.fetchServices(demoStudioSpaceId);
+      expect({for (final s in services) s.id}, {demoStudioYogaFlowId, demoStudioPilatesMatId});
+      for (final s in services) {
+        expect(s.session.offeredAs, ServiceOffer.klass);
+      }
+    });
+
+    test('its week is five classes with Dalia in Studio A, within her hours: 52 places', () {
+      final dalia = demoSessionPractitioners[demoStudioSpaceId]!.single;
+      final room = demoSessionRooms[demoStudioSpaceId]!.single;
+      expect(studio, hasLength(5));
+      expect(studio.fold<int>(0, (sum, e) => sum + e.capacity), 52);
+      expect(studio.map((e) => e.weekday).toSet(), {1, 2, 3, 4, 5});
+      for (final e in studio) {
+        expect((e.practitionerId, e.roomId), (dalia.id, room.id));
+        expect(dalia.serviceIds, contains(e.serviceId));
+        expect(e.capacity, lessThanOrEqualTo(room.capacity));
+        expect(
+          dalia.hours.any(
+            (h) => h.weekday == e.weekday && h.startMinute <= e.startMinute && e.startMinute + e.durationMinutes <= h.endMinute,
+          ),
+          isTrue,
+          reason: '${e.id} lies within one of her hours',
+        );
+      }
+    });
+
+    test('one Friday class runs on the Saturday morning, within her hours', () {
+      final changes = demoSessionDateChanges(today);
+      expect(changes, hasLength(1));
+      final friday = studio.singleWhere((e) => e.weekday == DateTime.friday);
+      final moved = changes[friday.id]!.entries.single;
+      expect(moved.key.weekday, DateTime.friday);
+      final to = moved.value as DateMoved;
+      expect(to.date, moved.key.add(const Duration(days: 1)));
+      final saturday = demoSessionPractitioners[demoStudioSpaceId]!.single.hours.singleWhere(
+        (h) => h.weekday == DateTime.saturday,
+      );
+      expect(saturday.startMinute <= to.startMinute && to.startMinute + friday.durationMinutes <= saturday.endMinute, isTrue);
+    });
+
+    test('its closure day is a Wednesday, and the Wednesday class makes no session that day', () {
+      final closure = fixture.space(DemoSpaceKey.studio).workspaces.closureDays.singleWhere(
+        (c) => c.workspaceId == demoStudioSpaceId,
+      );
+      expect(closure.day.weekday, DateTime.wednesday);
+      expect(closure.day.difference(today).inDays, inInclusiveRange(1, 13), reason: 'in the week after today\'s');
+      final wednesday = studio.singleWhere((e) => e.weekday == DateTime.wednesday);
+      final week = (from: closure.day.subtract(const Duration(days: 2)), until: closure.day.add(const Duration(days: 4)));
+      List<DateTime> made({Set<DateTime> closed = const {}}) => [
+        for (final o in occurrencesOf(
+          wednesday.draft,
+          location: tz.UTC,
+          from: week.from,
+          until: week.until,
+          closed: closed,
+        ))
+          o.recurrenceDate,
+      ];
+      expect(made(), [closure.day]);
+      expect(made(closed: {closure.day}), isEmpty);
+    });
+  });
 }

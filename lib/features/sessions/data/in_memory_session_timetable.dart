@@ -23,9 +23,14 @@ class InMemorySessionTimetable implements SessionTimetableRepository {
     Map<String, List<TimetableEntry>> entries = const {},
     this.productWeeksAhead = 8,
     this.booked = const {},
+    Map<String, Map<DateTime, DateChange>> dates = const {},
   }) : _entries = {
          for (final e in entries.entries) e.key: [...e.value],
-       };
+       } {
+    for (final e in dates.entries) {
+      _dates[e.key] = {...e.value};
+    }
+  }
 
   final DateTime Function() today;
   final tz.Location Function() location;
@@ -136,6 +141,10 @@ class InMemorySessionTimetable implements SessionTimetableRepository {
     if (weeks < 1 || weeks > 52) throw _check('generate_weeks_ahead');
     _weeks[workspaceId] = weeks;
   }
+
+  @override
+  Future<int> bookedAhead(String workspaceId, String entryId, DateTime from) async =>
+      (await bookedOf(workspaceId, entryId)).length;
 
   /// The booked sessions of [entryId] a change would keep as they are, as the entry stands now, in the order they start:
   /// its booked dates from today, or only [on].

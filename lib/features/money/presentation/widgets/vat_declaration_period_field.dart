@@ -74,7 +74,7 @@ class VatDeclarationPeriodField extends StatelessWidget {
         helperText: words.vatDeclPeriodHint,
         suffixIcon: HelpDot(
           words.helpTopicVat,
-          anchor: HelpAnchor.moneyVatDeclaration,
+          anchor: MoneyHelpAnchor.moneyVatDeclaration,
         ),
       ),
     );

@@ -35,7 +35,7 @@ class ItemGroupsScreen extends ConsumerWidget {
     final mayManage = ref.watch(myPermissionsProvider).contains(WorkspacePermission.manageStock);
     return StockPageShell(
       title: l10n.itemGroupsTitle,
-      anchor: HelpAnchor.moneyStockGroups,
+      anchor: MoneyHelpAnchor.moneyStockGroups,
       reading: true,
       body: (context, ref, workspaceId) => StockRead(
         keyName: 'item-groups',

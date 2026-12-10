@@ -47,7 +47,7 @@ class _State extends ConsumerState<StockWhereIsScreen> {
     final l10n = context.l10n;
     return StockPageShell(
       title: l10n.stockWhereIsTitle,
-      anchor: HelpAnchor.moneyStockWhereIs,
+      anchor: MoneyHelpAnchor.moneyStockWhereIs,
       body: _body,
     );
   }

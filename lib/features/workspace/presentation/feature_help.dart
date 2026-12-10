@@ -8,5 +8,5 @@ import '../domain/workspace_feature.dart';
 /// Feature -> the guide section its row opens.
 const Map<WorkspaceFeature, String> featureHelpAnchors = {
   // the goods ledger: the Stock menu, with its items, places, deliveries and moves
-  WorkspaceFeature.stockManagement: HelpAnchor.moneyStock,
+  WorkspaceFeature.stockManagement: MoneyHelpAnchor.moneyStock,
 };

@@ -363,7 +363,7 @@ Widget _kindField(
         labelText: words.expenseVatTreatment,
         suffixIcon: HelpDot(
           words.expenseVatTreatment,
-          anchor: HelpAnchor.moneyExpenseVat,
+          anchor: MoneyHelpAnchor.moneyExpenseVat,
         ),
       ),
       items: [
@@ -466,7 +466,7 @@ Widget _rateField(
       labelText: words.expenseVatRate,
       suffixIcon: HelpDot(
         words.expenseVatRate,
-        anchor: HelpAnchor.moneyExpenseVat,
+        anchor: MoneyHelpAnchor.moneyExpenseVat,
       ),
     ),
     items: [
