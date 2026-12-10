@@ -68,9 +68,7 @@ void seedDemoDecisions(FakeEventRepository events, DateTime now) {
       EventType.reservationDelete,
       'member-2',
       {
-        // #4813 -- as request_reservation_deletion files it: the booking in the payload, never the event's own
-        // reservation (a refusal frees what an event's reservation held, which a deletion request does not hold)
-        'reservation_id': 'demo-past',
+        'reservation_id': 'demo-past', // #4813: in the payload, as the server files it
         'starts_at': addCalendarDays(now, -1).toIso8601String(),
         'was_checked_in': false,
       },

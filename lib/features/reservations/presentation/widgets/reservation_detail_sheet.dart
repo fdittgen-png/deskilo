@@ -21,7 +21,6 @@ import '../../../task_recorder/domain/action_registry.dart'
     show RecorderActions;
 import '../../../task_recorder/presentation/recorder_seam.dart';
 import '../../../workspace/domain/workspace_feature.dart';
-import '../../../workspace/domain/workspace_permission.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../application/bound_reservation.dart';
 import '../../domain/own_booking_removal.dart';
@@ -444,7 +443,7 @@ OwnBookingRemoval ownBookingRemovalOf(WidgetRef ref, Reservation r) =>
       deletionRequests: ref
           .read(enabledFeaturesSyncProvider)
           .contains(WorkspaceFeature.deletionRequests),
-      manages: ref.read(myPermissionsProvider).contains(WorkspacePermission.manageReservations),
+      manages: ref.read(actsForReservationsProvider),
     );
 
 /// #492 — the request dialog: explains that an owner/admin validates
