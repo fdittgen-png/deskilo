@@ -3304,6 +3304,8 @@
   "blockedPeopleEmpty": "No ha bloqueado a nadie.",
   "blockedPeopleHint": "Una persona bloqueada no puede verle ni escribirle, y usted no puede verla ni contactarla.",
   "blockedPeopleTitle": "Personas bloqueadas",
+  "blockedUnblockFailed": "No se pudo desbloquear a esta persona. Inténtelo de nuevo.",
+  "blockedUnnamed": "Persona sin nombre",
   "boardCashierAsks": "Pide un cajero",
   "boardCashierAuthorized": "El terminal vende a su nombre hasta las {time}.",
   "boardCashierEnd": "Terminar",
@@ -9793,10 +9795,14 @@
   "@groupMakeAdmin": {
     "description": "workspace groups: rename, description, admins, info"
   },
+  "groupNameLabel": "Nombre",
+  "groupNameNeeded": "Dé un nombre al grupo.",
+  "groupNameTaken": "Ya hay un grupo con este nombre.",
   "groupNeedsPeople": "Añada al menos una persona.",
   "@groupNeedsPeople": {
     "description": "messenger: creating a group of people"
   },
+  "groupNewTitle": "Grupo nuevo",
   "groupPeople": "Personas del grupo",
   "@groupPeople": {
     "description": "messenger: creating a group of people"
@@ -14717,10 +14723,11 @@
   "meMeetingChange": "Cambiar la reunión",
   "meMeetingDay": "Día",
   "meMeetingDecline": "Rechazar",
+  "meMeetingEndDay": "Termina el",
   "meMeetingEndsAfter": "Una reunión termina después de empezar, dentro de una semana.",
   "meMeetingEndsAt": "Termina {time}",
   "meMeetingFromTo": "{from} – {to}",
-  "meMeetingGone": "Esta reunión ya no está en su calendario.",
+  "meMeetingGone": "Esta reunión ya no está: se canceló o se eliminó mientras tanto.",
   "meMeetingGuestSearch": "Buscar por nombre",
   "meMeetingGuestUnavailable": "Uno de los invitados ya no puede ser invitado. Quítelo y guarde de nuevo.",
   "meMeetingGuests": "Invitados",
@@ -14739,6 +14746,7 @@
   "meMeetingTitle": "Qué",
   "meMeetingTitleNeeded": "Diga de qué trata la reunión.",
   "meMeetingTooLong": "Es demasiado largo.",
+  "meMeetingTooMany": "Tiene tantas reuniones próximas como es posible. Elimine una antes de añadir otra.",
   "meMeetingTooManyGuests": "Como máximo 50 invitados.",
   "meMeetingYouOrganise": "Usted la organiza",
   "meMySpaces": "Mis lugares",
@@ -17682,6 +17690,7 @@
   "publicPageHoursFollow": "El horario sigue la disponibilidad configurada y la zona horaria de este negocio.",
   "publicPageHoursNoteHelp": "Describa el horario habitual en la zona horaria del negocio. Déjelo vacío si no se publica.",
   "publicPersonUnavailable": "Este perfil no es público.",
+  "publicProfileChangeFailed": "No se pudo cambiar su perfil público. Inténtelo de nuevo.",
   "publicProfileContacts": "Opciones de contacto",
   "publicProfileCopied": "Enlace copiado.",
   "publicProfileCopy": "Copiar el enlace",

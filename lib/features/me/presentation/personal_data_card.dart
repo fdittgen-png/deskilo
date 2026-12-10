@@ -44,14 +44,19 @@ class _PersonalDataCardState extends ConsumerState<PersonalDataCard> {
   Future<void> _deliver(PersonalExport export) async {
     if (_delivering) return;
     setState(() => _delivering = true);
-    final delivery = await deliverFile(
-      context,
-      ref,
-      bytes: export.bytes(),
-      fileName: export.fileName,
-    );
+    // #4810 -- the button comes back whatever the delivery does, a throw included
+    final FileDelivery delivery;
+    try {
+      delivery = await deliverFile(
+        context,
+        ref,
+        bytes: export.bytes(),
+        fileName: export.fileName,
+      );
+    } finally {
+      if (mounted) setState(() => _delivering = false);
+    }
     if (!mounted) return;
-    setState(() => _delivering = false);
     announceFileDelivery(context, delivery, retry: () => _deliver(export));
   }
 

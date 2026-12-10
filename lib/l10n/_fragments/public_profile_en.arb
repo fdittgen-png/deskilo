@@ -38,5 +38,9 @@
   "visibilityPreviewPublic": "Anyone, signed in or not",
   "@visibilityPreviewPublic": {
     "description": "#4809 preview audience: anyone on the internet, signed in or not, who reads the published public card."
+  },
+  "publicProfileChangeFailed": "Your public profile could not be changed. Try again.",
+  "@publicProfileChangeFailed": {
+    "description": "#4810 error when publishing or withdrawing the public profile failed."
   }
 }

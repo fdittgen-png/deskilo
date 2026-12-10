@@ -27,7 +27,10 @@ Future<({Future<String?> answer})> _open(WidgetTester tester) async {
   );
   final answer = showDialog<String>(
     context: context,
-    builder: (_) => const GroupNameDialog(initial: 'Travel'),
+    builder: (_) => GroupNameDialog(
+      initial: 'Travel',
+      taken: (name) => {'clients', 'favorites'}.contains(name.toLowerCase()),
+    ),
   );
   await tester.pumpAndSettle();
   return (answer: answer);
@@ -58,5 +61,24 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('me-group-cancel')));
     await tester.pumpAndSettle();
     expect(await answer, isNull);
+  }, experimentalLeakTesting: LeakTesting.settings.withTrackedAll());
+
+  testWidgets('#4810 a blank name or one another group has is refused in the dialog, with its reason', (
+    tester,
+  ) async {
+    final (:answer) = await _open(tester);
+    final field = find.byKey(const ValueKey('me-group-name-field'));
+    await tester.enterText(field, '   ');
+    await tester.tap(find.byKey(const ValueKey('me-group-save')));
+    await tester.pumpAndSettle();
+    expect(find.text('Give the group a name.'), findsOneWidget);
+    await tester.enterText(field, 'Clients');
+    await tester.tap(find.byKey(const ValueKey('me-group-save')));
+    await tester.pumpAndSettle();
+    expect(find.text('A group already has this name.'), findsOneWidget);
+    await tester.enterText(field, '  Trips ');
+    await tester.tap(find.byKey(const ValueKey('me-group-save')));
+    await tester.pumpAndSettle();
+    expect(await answer, 'Trips', reason: 'trimmed');
   }, experimentalLeakTesting: LeakTesting.settings.withTrackedAll());
 }
