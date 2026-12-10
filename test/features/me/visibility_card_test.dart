@@ -210,4 +210,21 @@ void main() {
     expect(router.state.uri.toString(), '/me?tab=me');
     expect(find.byKey(const ValueKey('me-visibility-card')), findsOneWidget);
   });
+
+  testWidgets('#4809 the public preview shows the published card: the name alone until About is shown to anyone '
+      'signed in', (tester) async {
+    me.published.add('user-1');
+    final router = await pumpMeApp(tester, workspace: twoSpaces(), me: me);
+    await goTo(tester, router, '/me?tab=me');
+    await openMoreSharing(tester);
+    await _previewAs(tester, PreviewAudience.public);
+    Finder inPreview(Finder f) =>
+        find.descendant(of: find.byKey(const ValueKey('visibility-preview')), matching: f);
+    expect(inPreview(find.textContaining('Test User')), findsWidgets);
+    expect(inPreview(find.textContaining('Designer')), findsNothing);
+
+    await _choose(tester, VisibilityField.about, VisibilityAudience.signedIn);
+    await _previewAs(tester, PreviewAudience.public);
+    expect(inPreview(find.textContaining('Designer')), findsWidgets);
+  });
 }

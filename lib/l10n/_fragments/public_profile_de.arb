@@ -1,11 +1,12 @@
 {
   "publicProfileTitle": "Öffentliches Profil",
-  "publicProfileOn": "Wer den Link hat, liest Ihren Namen, Ihren Beruf und Ihre Vorstellung.",
+  "publicProfileOn": "Wer den Link hat, liest Ihren Namen; Ihren Beruf und Ihre Vorstellung auch, solange „Über mich“ für „Alle Angemeldeten“ sichtbar ist.",
   "publicProfileOff": "Aus: Nicht angemeldete Personen sehen nichts von Ihnen.",
   "publicProfilePublishTitle": "Öffentliches Profil veröffentlichen?",
-  "publicProfilePublishBody": "Jede Person im Internet, angemeldet oder nicht, kann über Ihren Link Ihren Namen, Ihren Beruf und Ihre Vorstellung lesen. Kontaktdaten, Anwesenheit und Orte bleiben privat.",
+  "publicProfilePublishBody": "Jede Person im Internet, angemeldet oder nicht, kann über Ihren Link Ihren Namen lesen, und Ihren Beruf und Ihre Vorstellung, solange „Über mich“ für „Alle Angemeldeten“ sichtbar ist. Kontaktdaten, Anwesenheit und Orte bleiben privat.",
   "publicProfilePublishAction": "Veröffentlichen",
   "publicProfileCopy": "Link kopieren",
   "publicProfileCopied": "Link kopiert.",
-  "publicPersonUnavailable": "Dieses Profil ist nicht öffentlich."
+  "publicPersonUnavailable": "Dieses Profil ist nicht öffentlich.",
+  "visibilityPreviewPublic": "Alle, angemeldet oder nicht"
 }
