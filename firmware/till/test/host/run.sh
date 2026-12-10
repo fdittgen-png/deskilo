@@ -69,6 +69,12 @@ cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$here/../../main" \
 cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$here/../../main" -I"$here/stubs" \
   "$here/wifi_order_test.c" "$here/../../main/wifi_order.c" "$here/../../main/cfg.c" "$here/../../main/server_url.c" "$here/stubs/nvs_host.c" -o "$out/wifi_order_test"
 "$out/wifi_order_test"
+# #4466 -- what the app hands a board over its setup link, kept only whole and valid; the link's proof
+cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$here/../../main" -I"$here/stubs" -I"$idf/components/json/cJSON" \
+  "$here/prov_setup_test.c" "$here/../../main/prov_setup.c" "$here/../../main/prov_pop.c" "$here/../../main/cfg.c" \
+  "$here/../../main/server_url.c" "$here/../../main/wifi_order.c" "$here/../../main/enroll.c" "$here/stubs/nvs_host.c" \
+  "$idf/components/json/cJSON/cJSON.c" -o "$out/prov_setup_test"
+"$out/prov_setup_test"
 # #4460 (E09) -- an update's rules: the manifest judged against the board, the restart held while money or the drawer is in
 # flight, and the new image proven or rolled back within bounded attempts
 ota="$here/../../components/ota"

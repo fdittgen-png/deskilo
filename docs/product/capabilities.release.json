@@ -1460,6 +1460,12 @@
       ]
     },
     {
+      "key": "availabilitySearch",
+      "maturity": "beta",
+      "lifecycle": "active",
+      "capabilities": []
+    },
+    {
       "key": "badgeSignIn",
       "maturity": "beta",
       "lifecycle": "active",

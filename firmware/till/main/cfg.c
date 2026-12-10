@@ -93,3 +93,33 @@ esp_err_t cfg_erase(void) {
     memset(&g_cfg, 0, sizeof g_cfg);
     return e;
 }
+
+esp_err_t cfg_save_setup(const wifi_net_t *net, const char *url, const char *anon, const char *lang, const char *code) {
+    nvs_handle_t h;
+    esp_err_t e = nvs_open(NS, NVS_READWRITE, &h);
+    if (e != ESP_OK) return e;
+    const char *pairs[][2] = {{"ssid", net->ssid}, {"wifi_pass", net->pass}, {"url", url}, {"anon", anon},
+                              {"role", "auto"}, {"setup_code", code}};
+    for (unsigned i = 0; i < sizeof pairs / sizeof *pairs && e == ESP_OK; i++) e = nvs_set_str(h, pairs[i][0], pairs[i][1]);
+    if (e == ESP_OK && lang && lang[0]) e = nvs_set_str(h, "lang", lang);
+    if (e == ESP_OK) e = nvs_commit(h);
+    nvs_close(h);
+    return e;
+}
+
+bool cfg_setup_code(char *out, int cap) {
+    nvs_handle_t h;
+    out[0] = 0;
+    if (nvs_open(NS, NVS_READONLY, &h) != ESP_OK) return false;
+    get(h, "setup_code", out, (size_t)cap);
+    nvs_close(h);
+    return out[0] != 0;
+}
+
+void cfg_forget_setup_code(void) {
+    nvs_handle_t h;
+    if (nvs_open(NS, NVS_READWRITE, &h) != ESP_OK) return;
+    nvs_erase_key(h, "setup_code");
+    nvs_commit(h);
+    nvs_close(h);
+}

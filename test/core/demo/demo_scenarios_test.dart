@@ -22,6 +22,7 @@ import 'package:deskilo/core/demo/data/asset_valuation_repository.dart';
 import 'package:deskilo/core/demo/data/bank_statement_demo_seed.dart';
 import 'package:deskilo/core/demo/data/book_period_repository.dart';
 import 'package:deskilo/core/demo/data/book_profile_repository.dart';
+import 'package:deskilo/core/demo/data/demo_availability.dart';
 import 'package:deskilo/core/demo/data/demo_item_groups.dart';
 import 'package:deskilo/core/demo/data/demo_kiosk_devices.dart';
 import 'package:deskilo/core/demo/data/demo_me_calendar.dart';
@@ -48,6 +49,7 @@ import 'package:deskilo/core/demo/data/demo_tse_counter.dart';
 import 'package:deskilo/core/demo/data/demo_tse_signer.dart';
 import 'package:deskilo/core/demo/data/demo_workspace_units.dart';
 import 'package:deskilo/core/demo/data/fake_organisation_repository.dart';
+import 'package:deskilo/core/demo/data/fixture_clock.dart';
 import 'package:deskilo/core/demo/data/kpi_repositories.dart';
 import 'package:deskilo/core/demo/data/lease_commitment_repository.dart';
 import 'package:deskilo/core/demo/data/premises_lease_repository.dart';
@@ -79,6 +81,10 @@ import 'package:deskilo/core/demo/seed/demo_session_seed.dart' show demoSessionP
 import 'package:deskilo/core/demo/seed/demo_setup_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_space_seed.dart';
 import 'package:deskilo/core/demo/seed/demo_valuation_seed.dart';
+import 'package:deskilo/features/directory/application/availability_search.dart';
+import 'package:deskilo/features/directory/domain/availability_answer.dart';
+import 'package:deskilo/features/directory/domain/availability_outcome.dart';
+import 'package:deskilo/features/directory/domain/offer_comparison.dart' show compareOffers;
 import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/me/domain/me_calendar.dart';
 import 'package:deskilo/features/money/domain/accounting_connection.dart';
@@ -2109,6 +2115,36 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
   // platform's defaults), not a business's state; performable when the Demo
   // holds its own installation defaults.
   WorkspaceFeature.personalShell: _toggle('Me as five destinations'),
+  // #2833 — the installation's answer, on in the Demo: its businesses answer
+  // a desk search with each outcome (demo_availability.dart).
+  WorkspaceFeature.availabilitySearch: _state(
+    _member,
+    'a desk search over the directory: two quotes compared, a list price, '
+    'an expired answer, one that does not answer',
+    (w) async {
+      final result = await searchAvailability(
+        hosts: w.f.directory.cards,
+        query: AvailabilityQuery(
+          from: kTestNow,
+          to: kTestNow.add(const Duration(hours: 8)),
+          resource: 'desk',
+          partySize: 1,
+        ),
+        ask: demoAvailabilityAsk(() => kTestNow),
+        now: () => kTestNow,
+      );
+      final outcomes = {for (final h in result.hosts) h.outcome};
+      return outcomes.containsAll({
+            HostOutcome.available,
+            HostOutcome.indicative,
+            HostOutcome.expired,
+            HostOutcome.unsupported,
+          }) &&
+          compareOffers(result.offers, kTestNow).groups.any(
+            (g) => g.cheapest != null,
+          );
+    },
+  ),
   WorkspaceFeature.memberAccountMenu: _state(
     _member,
     'a member sees "Account" instead of Settings, an owner and an admin do '

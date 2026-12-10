@@ -16,10 +16,15 @@ import '../demo_fixture.dart';
 import '../demo_space_pick.dart';
 import 'demo_routing_features.dart';
 import 'demo_space_routing_rules.dart';
+import 'demo_space_stock_kit.dart' show DemoStocks;
 
 /// The till ports of the space being looked at.
-List<Override> demoTillOverrides(DemoSpaces<DemoTill> tills) => [
-  tillPortProvider.overrideWith((ref) => demoPickSpace(ref, tills)),
+List<Override> demoTillOverrides(DemoSpaces<DemoTill> tills, DemoStocks stocks) => [
+  // #4811 -- a sale's goods leave the business's own stock ledger (the till checks the ledger is its business's)
+  tillPortProvider.overrideWith((ref) {
+    final ledger = stocks.of(ref).ledger;
+    return demoPickSpace<DemoTill>(ref, tills)..goods = (() => ledger);
+  }),
   counterBookPortProvider.overrideWith((ref) => demoPickSpace(ref, tills)),
   // #4367 — the drawer follows the business's settings and the person's rights, as the server does.
   tillDrawerPortProvider.overrideWith((ref) {

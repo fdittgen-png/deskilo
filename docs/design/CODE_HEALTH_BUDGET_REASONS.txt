@@ -12,8 +12,6 @@ fileLength packages/deskilo_accounting_interchange/lib/src/fec_writer.dart // #2
 fileLength lib/features/task_recorder/export/docx/docx_writer.dart // #2384 @visibleForTesting on the declarations only tests read, and its import
 fileLength lib/features/workspace/domain/workspace_feature.dart // #2566 the unchosen-flag predicate and the platform-on-by-default map (the resolver lives here). #4372 +1: the enum names counterTagSales, one value a line. #4561 +1: the enum names goodsDelivery, one value a line.
 fileLength lib/features/workspace/presentation/screens/members_screen.dart // #2313 every control keyed for the task recorder
-fileLength lib/features/workspace/presentation/widgets/bi_charts.dart // #2386 within the former 600-line budget; split when next changed
-fileLength lib/features/workspace/presentation/widgets/ref_picker_sheet.dart // #2386 within the former 600-line budget; split when next changed
 fileLength packages/deskilo_invoice_model/lib/src/invoice.dart // #2440: the Spanish correction reason (R1-R5) frozen in the parties.
 fileLength packages/deskilo_tax_reference/lib/src/tax_value.dart // #2539: +28, the sealed TaxValue family must live in one library (a new `part of` is refused by part_of_test); the rate_component value joins it and its helper class is its own file; #2363 (2026-10-26): +11, a threshold's charge (Italian stamp duty) and the issuing gate's outside-VAT postal codes (Canary Islands, Ceuta, Melilla), the effect list in threshold_effects.dart
 fontSize lib/features/money/presentation/widgets/report_visual_editor_actions.dart // #2494 moved unchanged from report_visual_editor_part1.dart (one library became several); the same refusals and sizes as before the split
@@ -100,7 +98,7 @@ rawMaxWidth lib/features/money/presentation/till_drawer/till_day_screen.dart // 
 rawMaxWidth lib/features/money/presentation/till_gates.dart // #4421 owned by the till lane while its v2.2 work is open (#4746: moved with its line from till_screen.dart)
 demoFeatureImports auth // #4404 the Demo mirrors the features by design until its move (#2495); the count of its imports only falls
 demoFeatureImports calendar // #4404 the Demo mirrors the features by design until its move (#2495); the count of its imports only falls
-demoFeatureImports directory // #4404 the Demo mirrors the features by design until its move (#2495); the count of its imports only falls
+demoFeatureImports directory // #4404 the Demo mirrors the features by design until its move (#2495); the count of its imports only falls; #2833 the Demo fake of a new domain (availability answers) imports that domain once (owner, 1 Dec 2026: such a +1 is allowed)
 demoFeatureImports events // #4404 the Demo mirrors the features by design until its move (#2495); the count of its imports only falls
 demoFeatureImports kiosk // #4404 the Demo mirrors the features by design until its move (#2495); the count of its imports only falls
 demoFeatureImports mcp // #4404 the Demo mirrors the features by design until its move (#2495); the count of its imports only falls
