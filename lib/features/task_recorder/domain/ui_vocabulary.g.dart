@@ -16225,6 +16225,7 @@ const Set<String> uiLabelKeys = {
   'reservationExtendButton',
   'reservationExtendLaterOnly',
   'reservationLimitError',
+  'reservationNotUsedRequestButton',
   'reservationNoteOverNotCheckedIn',
   'reservationNoteRecordedAfterEnd',
   'reservationRecurring',

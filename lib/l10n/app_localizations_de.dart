@@ -35512,6 +35512,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Reservierungslimit erreicht — Sie halten bereits die maximale Zahl offener Reservierungen.';
 
   @override
+  String get reservationNotUsedRequestButton =>
+      'Nicht genutzt? Aus der Abrechnung nehmen lassen';
+
+  @override
   String reservationNoteCheckedOutAt(String time) {
     return 'Abgeschlossen: ausgecheckt um $time.';
   }

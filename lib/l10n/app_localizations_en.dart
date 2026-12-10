@@ -35142,6 +35142,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Reservation limit reached — you already hold the maximum number of open reservations.';
 
   @override
+  String get reservationNotUsedRequestButton =>
+      'Not used? Ask to take it off the bill';
+
+  @override
   String reservationNoteCheckedOutAt(String time) {
     return 'Completed: checked out at $time.';
   }

@@ -20509,6 +20509,7 @@
     "description": "Extend flow: picked time not after the current end (#574)"
   },
   "reservationLimitError": "Límite de reservas alcanzado — ya tiene el máximo de reservas abiertas.",
+  "reservationNotUsedRequestButton": "¿No la usó? Pedir que se quite de la factura",
   "reservationNoteCheckedOutAt": "Completada: salida registrada a las {time}.",
   "@reservationNoteCheckedOutAt": {
     "placeholders": {
