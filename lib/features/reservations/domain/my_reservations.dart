@@ -13,6 +13,7 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:meta/meta.dart';
 
+import '../../../core/data/host_composition.dart';
 import '../../../core/data/unreadable_rows.dart';
 import 'my_reservation_item.dart';
 
@@ -47,14 +48,8 @@ class MyReservationsCursor {
   int get hashCode => Object.hash(afterStart, afterId);
 }
 
-/// Which way a page walks the person's bookings.
-enum MyReservationsDirection {
-  ascending('asc'),
-  descending('desc');
-
-  const MyReservationsDirection(this.wire);
-  final String wire;
-}
+/// Which way a page walks the person's bookings (#3634: the one direction of every host read).
+typedef MyReservationsDirection = HostDirection;
 
 /// One read: the half-open window `[from, to)`, an optional workspace
 /// filter, the direction and the cursor to continue from. Equal queries
@@ -111,7 +106,7 @@ class MyReservationsQuery {
 /// One page of a person's own bookings from one host, with the host it
 /// came from attached by the adapter that verified it.
 @immutable
-class MyReservationsPage {
+class MyReservationsPage implements HostPage<MyReservationItem, MyReservationsCursor> {
   const MyReservationsPage({
     required this.source,
     required this.items,
@@ -172,8 +167,11 @@ class MyReservationsPage {
 
   /// The installation id the page was read from.
   final String source;
+  @override
   final List<MyReservationItem> items;
+  @override
   final MyReservationsCursor? next;
+  @override
   final bool hasMore;
 
   /// #3884 -- how many bookings of this page were left out because their
@@ -183,6 +181,7 @@ class MyReservationsPage {
   /// #2553 C2 -- the IANA zone of each workspace the items name, as the
   /// host's own workspace row holds it: a day is that workspace's day.
   /// A workspace missing here has no known zone.
+  @override
   final Map<String, String> zones;
 
   /// This page with the [zones] its host named.
@@ -231,11 +230,20 @@ enum MyReservationsFailure {
 }
 
 /// A typed refusal of the read, carrying the server's detail when one came.
-class MyReservationsRefused implements Exception {
+class MyReservationsRefused implements Exception, HostWithdrawal {
   const MyReservationsRefused(this.failure, {this.detail});
 
   final MyReservationsFailure failure;
   final String? detail;
+
+  /// #2553 C4 -- it refused me, it cannot be reached with its own verified client (not connected here, quarantined,
+  /// another installation), or nobody is signed in. Anything else -- a lost network, a timeout, an answer this app
+  /// cannot read -- is an outage: what was read stays, marked stale.
+  @override
+  bool get withdraws => switch (failure) {
+    MyReservationsFailure.forbidden || MyReservationsFailure.hostUnavailable || MyReservationsFailure.noContext => true,
+    _ => false,
+  };
 
   @override
   String toString() =>
@@ -266,7 +274,7 @@ class MyReservationsLimits {
 /// workspaces of mine it holds (by local id) and their names where known.
 /// A source is read with its own verified client, never another's.
 @immutable
-class MyReservationsSource {
+class MyReservationsSource implements HostSource {
   const MyReservationsSource({
     required this.installationId,
     required this.workspaceIds,
@@ -274,7 +282,9 @@ class MyReservationsSource {
     this.labels = const [],
   });
 
+  @override
   final String installationId;
+  @override
   final List<String> workspaceIds;
 
   /// The host is the installation my personal home is (combined).

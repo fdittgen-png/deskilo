@@ -66,7 +66,8 @@ const _deviceDayFiles = <String, int>{
   'lib/features/money/domain/einvoice_gateway.dart': 2,
   'lib/features/money/domain/vies_check.dart': 1,
   'lib/features/profile/domain/rights_request.dart': 1,
-  'lib/features/reservations/domain/my_reservations_composition.dart': 2,
+  // #3634: my_reservations_composition.dart's 2 moved with the host composition to lib/core/data/host_composition.dart
+  // (the device-zone fallback for a row whose business names no zone), outside this scan.
   'lib/features/reservations/domain/my_reservations.dart': 2,
 };
 
