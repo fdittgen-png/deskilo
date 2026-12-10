@@ -15,66 +15,10 @@ library;
 
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
+import 'messenger_kinds.dart';
 import 'messenger_wire.dart';
 
-export 'messenger_requests.dart';
-
-/// The context a conversation belongs to, on the wire `my_inbox` speaks.
-enum MessageContextKind {
-  /// A conversation inside a space (direct or group).
-  space('space'),
-
-  /// Person to person, across servers.
-  account('account'),
-
-  /// A group of people (0384): members of one workspace, several or none.
-  accountGroup('account_group'),
-
-  /// An inquiry I wrote to a space.
-  inquiryOut('inquiry_out'),
-
-  /// An inquiry a person wrote to a space I host.
-  inquiryIn('inquiry_in');
-
-  const MessageContextKind(this.wire);
-  final String wire;
-
-  static MessageContextKind? fromWire(Object? value) =>
-      values.where((k) => k.wire == value).firstOrNull;
-
-  /// The message table behind the context — what `forward_message`,
-  /// `message_history` and the lock name as `p_kind`.
-  MessageKind get messageKind => switch (this) {
-    space => MessageKind.memberNote,
-    account => MessageKind.accountMessage,
-    accountGroup => MessageKind.groupMessage,
-    inquiryOut || inquiryIn => MessageKind.inquiryMessage,
-  };
-
-  /// What `forward_message` calls a conversation of this context.
-  String get targetWire => switch (this) {
-    space => 'conversation',
-    account => 'account_conversation',
-    accountGroup => 'account_group',
-    inquiryOut || inquiryIn => 'inquiry',
-  };
-
-  bool get isInquiry => this == inquiryOut || this == inquiryIn;
-}
-
-/// The three message tables, as the server names them.
-enum MessageKind {
-  memberNote('member_note'),
-  accountMessage('account_message'),
-  inquiryMessage('inquiry_message'),
-  groupMessage('group_message');
-
-  const MessageKind(this.wire);
-  final String wire;
-
-  static MessageKind? fromWire(Object? value) =>
-      values.where((k) => k.wire == value).firstOrNull;
-}
+export 'messenger_kinds.dart';
 
 /// One row of the unified inbox: a conversation on ONE server.
 class InboxEntry {
@@ -426,3 +370,43 @@ List<InboxEntry> forwardTargets(
             entry.kind.targetWire == fromKind.targetWire))
       entry,
 ];
+
+/// A first message from someone outside my reachability, held until I answer
+/// (0388): accept, ignore or block.
+class MessageRequest {
+  const MessageRequest({
+    required this.conversationId,
+    required this.userId,
+    this.name = '',
+    this.body = '',
+  });
+  final String conversationId;
+  final String userId;
+  final String name;
+  final String body;
+
+  static MessageRequest? fromRow(Map<String, dynamic> row) {
+    final id = row['conversation_id'];
+    final user = row['user_id'];
+    if (id is! String || user is! String) return null;
+    return MessageRequest(
+      conversationId: id,
+      userId: user,
+      name: wireText(row['name']),
+      body: wireText(row['body']),
+    );
+  }
+}
+
+/// An account I blocked (0387): neither of us sees or reaches the other.
+class BlockedAccount {
+  const BlockedAccount({required this.userId, this.name = ''});
+  final String userId;
+  final String name;
+
+  static BlockedAccount? fromRow(Map<String, dynamic> row) {
+    final id = row['user_id'];
+    if (id is! String) return null;
+    return BlockedAccount(userId: id, name: wireText(row['name']));
+  }
+}
