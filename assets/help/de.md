@@ -1580,6 +1580,27 @@ Sie möchten Workspaces finden, die sich selbst veröffentlichen, und deren Gast
 
 **Siehe auch:** [Eine Unterhaltung oder eine Gruppe beginnen](help:user.collaborate.messages-new)
 
+### Verfügbarkeit suchen
+
+**Zielgruppe:** Alle
+
+Sie wollen wissen, welche der in Entdecken gelisteten Betriebe einen Arbeitsplatz, einen Raum, einen Parkplatz oder ein Büro für Sie frei haben, und ihre Preise vergleichen.
+
+**Schritte**
+
+1. Suchen Sie in [Entdecken](app:/discover) die Betriebe, die Sie fragen wollen.
+2. Tippen Sie oben auf **Diese Betriebe nach Verfügbarkeit fragen**.
+3. Wählen Sie **Was**, **Für wie viele Personen** und die Daten (morgen, wenn Sie sie nicht ändern), dann tippen Sie auf **Suchen**. Mit **Anhalten** behalten Sie nur, was bereits zurückkam.
+4. Lesen Sie die Antwort jedes Betriebs unter seinem Namen: **Verfügbar**, **Verfügbar, Listenpreis**, **Kein Platz an diesen Daten**, **Beantwortet diese Suche nicht**, **Hat nicht geantwortet** oder **Antwort abgelaufen: erneut suchen**.
+5. Tippen Sie neben einem Angebot auf **Öffnen**, um die Seite des Betriebs zu lesen und dort zu buchen.
+
+**Gut zu wissen**
+
+- Jeder Betrieb antwortet für sich. Eine Suche bucht nichts: Der Betrieb bestätigt beim Buchen seine Öffnungszeiten, Regeln und Freigabe.
+- Preise stehen nur nebeneinander, wenn sie für dasselbe gelten: dieselbe Einheit, das Angebot, für wie viele, wer es nutzen darf, dieselbe Steuerbehandlung und die Gebühren. **Am günstigsten** kennzeichnet den niedrigsten noch gültigen angebotenen Preis; ein Angebot, das nicht verglichen werden kann, sagt warum.
+- Antwortet ein Betrieb nicht, sagt die Seite, dass die Suche unvollständig ist. Das ist nie dasselbe wie kein Platz.
+- Die Installation entscheidet, ob diese Suche angeboten wird.
+
 ### Ihr öffentliches Profil
 
 **Zielgruppe:** Alle
@@ -1597,7 +1618,7 @@ Sie möchten, dass Menschen außerhalb Ihrer Spaces ein paar Worte über Sie les
 
 **Gut zu wissen**
 
-- Jeder mit dem Link, angemeldet oder nicht, liest Ihren Namen, Ihren Beruf und Ihre Kurzbiografie. Kontaktdaten, Anwesenheit und Spaces bleiben privat.
+- Jeder mit dem Link, angemeldet oder nicht, liest Ihren Namen. Ihr Beruf und Ihre Vorstellung erscheinen nur, solange **Über mich** für **Alle Angemeldeten** sichtbar ist. Kontaktdaten, Anwesenheit und Spaces bleiben privat.
 - Ein Link zu einem zurückgezogenen oder unbekannten Profil sagt **Dieses Profil ist nicht öffentlich.**
 - **Wie andere mich sehen** zeigt vorab, was jedes Publikum sieht.
 

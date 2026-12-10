@@ -1894,6 +1894,32 @@ class AppLocalizationsIt extends AppLocalizations {
   String get availabilityAddClosure => 'Aggiungi giorno di chiusura';
 
   @override
+  String get availabilityApartCoveredTime =>
+      'non confrontato: nessuna durata indicata';
+
+  @override
+  String get availabilityApartEligibility =>
+      'non confrontato: non è indicato chi può usufruirne';
+
+  @override
+  String get availabilityApartExpired =>
+      'non confrontato: il preventivo è scaduto';
+
+  @override
+  String get availabilityApartFees => 'non confrontato: costi non indicati';
+
+  @override
+  String get availabilityApartPartySize =>
+      'non confrontato: numero di persone non indicato';
+
+  @override
+  String get availabilityApartResource =>
+      'non confrontato: non è indicato cosa si offre';
+
+  @override
+  String get availabilityApartUnit => 'non confrontato: nessuna unità indicata';
+
+  @override
   String get availabilityClosureDays => 'Giorni di chiusura';
 
   @override
@@ -1952,6 +1978,78 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get availabilityOpenWeekdays => 'Giorni di apertura';
+
+  @override
+  String get availabilityOutcomeAvailable => 'Disponibile';
+
+  @override
+  String get availabilityOutcomeExpired => 'Risposta scaduta: cerchi di nuovo';
+
+  @override
+  String get availabilityOutcomeIndicative => 'Disponibile, prezzo di listino';
+
+  @override
+  String get availabilityOutcomeUnavailable => 'Nessun posto in queste date';
+
+  @override
+  String get availabilityOutcomeUnreachable => 'Non ha risposto';
+
+  @override
+  String get availabilityOutcomeUnsupported => 'Non risponde a questa ricerca';
+
+  @override
+  String get availabilitySearchAction =>
+      'Cerca disponibilità presso queste attività';
+
+  @override
+  String get availabilitySearchCheapest => 'Il più economico';
+
+  @override
+  String get availabilitySearchDates => 'Date';
+
+  @override
+  String availabilitySearchIncomplete(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count attività non hanno risposto: questa ricerca è incompleta.',
+      one: '1 attività non ha risposto: questa ricerca è incompleta.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get availabilitySearchNoHosts =>
+      'Cerchi prima nell’elenco: vengono interpellate le attività che elenca.';
+
+  @override
+  String get availabilitySearchNoneFound =>
+      'Nessuna delle attività che hanno risposto ha posto in queste date.';
+
+  @override
+  String get availabilitySearchNotChecked =>
+      'Ogni attività conferma orari, regole e approvazione quando prenota. Una ricerca non prenota nulla.';
+
+  @override
+  String get availabilitySearchOpenHost => 'Apri';
+
+  @override
+  String get availabilitySearchParty => 'Per quante persone';
+
+  @override
+  String get availabilitySearchPartyProblem => 'Tra 1 e 1000 persone';
+
+  @override
+  String get availabilitySearchPickDates => 'Scegli le date';
+
+  @override
+  String get availabilitySearchResource => 'Cosa';
+
+  @override
+  String get availabilitySearchStop => 'Interrompi';
+
+  @override
+  String get availabilitySearchTitle => 'Cerca disponibilità';
 
   @override
   String get availabilityTitle => 'Disponibilità';
@@ -13698,6 +13796,13 @@ class AppLocalizationsIt extends AppLocalizations {
       'Le prenotazioni senza check-in o check-out si completano da sole una volta trascorso il loro orario.';
 
   @override
+  String get featureAvailabilitySearchDesc =>
+      'Chieda alle attività pubblicate se hanno una postazione, una sala, un posto auto o un ufficio libero per Lei, e ne confronti i prezzi fianco a fianco. Ogni attività risponde per sé; una ricerca non prenota nulla.';
+
+  @override
+  String get featureAvailabilitySearchTitle => 'Cerca disponibilità';
+
+  @override
   String featureAvailableOnlyIn(String countries) {
     return 'Disponibile in: $countries';
   }
@@ -17895,6 +18000,13 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get inboxSourceWorkspaces => 'I messaggi dei Suoi posti';
+
+  @override
+  String get installationFeaturesIntro =>
+      'Ciò che questa installazione offre a ogni persona, qualunque sia la sua attività. Un\'attività non può cambiarle.';
+
+  @override
+  String get installationFeaturesTitle => 'Funzioni di questa installazione';
 
   @override
   String get instanceAccessTitle => 'Accesso agli assistenti';
@@ -31315,7 +31427,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get publicProfileOn =>
-      'Chiunque abbia il link legge il suo nome, la sua professione e la sua presentazione.';
+      'Chiunque abbia il link legge il suo nome; anche la sua professione e la sua presentazione finché «Su di me» è mostrato a «Chiunque abbia effettuato l\'accesso».';
 
   @override
   String get publicProfileOverview => 'Panoramica';
@@ -31325,7 +31437,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get publicProfilePublishBody =>
-      'Chiunque su Internet, con o senza accesso, potrà leggere il suo nome, la sua professione e la sua presentazione tramite il suo link. Contatti, presenza e posti restano privati.';
+      'Chiunque su Internet, con o senza accesso, potrà leggere il suo nome tramite il suo link, e la sua professione e la sua presentazione finché «Su di me» è mostrato a «Chiunque abbia effettuato l\'accesso». Contatti, presenza e posti restano privati.';
 
   @override
   String get publicProfilePublishTitle => 'Pubblicare un profilo pubblico?';
@@ -51613,6 +51725,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get visibilityPreviewNothing => 'Non vedono nulla di Lei.';
+
+  @override
+  String get visibilityPreviewPublic => 'Chiunque, con o senza accesso';
 
   @override
   String get visibilityPreviewSignedIn =>

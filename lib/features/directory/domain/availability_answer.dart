@@ -4,6 +4,18 @@
 // status, never a mix, the host's own clock and time zone, and its offers under the terms they are compared by. Pure
 // Dart; the client that asks is lib/features/directory/data/public_availability_client.dart.
 import 'offer_comparison.dart';
+import 'public_workspace.dart';
+
+// The terms an answer's offers carry, for a reader of answers (the Demo's fake answers among them).
+export 'offer_comparison.dart' show Offer, OfferCertainty, OfferTerms, OfferUnit;
+export 'public_workspace.dart' show PublicTaxTreatment, PublicWorkspace;
+
+/// Asks one host one question (the data client's `read`, bound to the host's origin and key).
+typedef AvailabilityAsk =
+    Future<AvailabilityAnswer> Function(
+      PublicWorkspace host,
+      AvailabilityQuestion question,
+    );
 
 /// What the host answered.
 enum AvailabilityStatus {
@@ -31,6 +43,30 @@ enum AvailabilityStatus {
     'rate_limited' => rateLimited,
     _ => null,
   };
+}
+
+/// What a search asks every host: an interval, a resource type and a party.
+class AvailabilityQuery {
+  const AvailabilityQuery({
+    required this.from,
+    required this.to,
+    required this.resource,
+    required this.partySize,
+  });
+
+  final DateTime from;
+  final DateTime to;
+  final String resource;
+  final int partySize;
+
+  /// The question for the business [workspaceId].
+  AvailabilityQuestion of(String workspaceId) => AvailabilityQuestion(
+    workspaceId: workspaceId,
+    from: from,
+    to: to,
+    resource: resource,
+    partySize: partySize,
+  );
 }
 
 /// One question: a published business, an interval, a resource type and a party.

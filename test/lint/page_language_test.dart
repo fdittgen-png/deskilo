@@ -1,0 +1,119 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #4795 -- one design language across the app: a page is built from the kit (lib/core/ui), not from its own bar,
+// buttons, spinners, tabs and spacing. Each count below is what the app holds today outside the kit; it only falls.
+// A fall lowers its ceiling in the same change (the measured number is printed), and a slice of #4795 lowers the
+// ones it closes. At the end of #4795 they are all 0, but the last.
+//
+//   * a floating action button: the page's main action is `pageBarAction`, filled and worded in its bar;
+//   * a page's raw `appBar: AppBar(` in a file that never calls `pageBar(`: a page's bar is `pageBar`, a record pane's header the
+//     kit's (the shell's own bars and Me's are the chrome itself, outside this count);
+//   * a `PopupMenuButton` outside an editor's toolbar: a page's menu is `PageMoreMenu`, a row's `RowMenu`;
+//   * a raw `CircularProgressIndicator`: a read waits in `AsyncReadBody` / `LoadingView`, a button in flight is the
+//     kit's busy action;
+//   * a raw `TabBar(`: tabs are `AppTabBar`;
+//   * a numeric `EdgeInsets` in presentation code: spacing is `AppSpacing`;
+//   * a screen whose body is a `ListView` of `ListTile`s with none of the kit's page shapes (`RecordsTable`,
+//     `ListDetailScaffold`, `SectionedPage`, `DashboardGrid`, `LongTaskPage`).
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+
+import 'lint_sources.dart';
+
+/// The ceilings, measured on 10 Dec 2026 (#4795 slice 1) by the rules below. Only fall. (They differ from the
+/// estimates in #4795's plan where a rule counts more than the page files the plan listed: the raw bar counts every
+/// Scaffold of a full-screen dialog too, the insets every presentation file.)
+const _ceilings = <String, int>{
+  'floatingActionButton': 28,
+  'rawAppBar': 88, // slice 1: the stock shell and the desk booking pane use the kit's bars
+  'popupMenuButton': 30,
+  'rawProgress': 15,
+  'rawTabBar': 4,
+  'numericEdgeInsets': 157,
+  'tileListScreen': 38,
+};
+
+/// The chrome itself: the shell's bars and Me's, outside the raw-bar count.
+bool _chrome(String path) => path.startsWith('lib/app/shell/') || path.startsWith('lib/features/me/presentation/');
+
+/// An editor's toolbar keeps its menus (the report designer, a level's background, the overview's layout).
+bool _editor(String path) =>
+    path.contains('/editor/') ||
+    path.contains('report_designer') ||
+    path.contains('report_editor') ||
+    path.contains('level_background') ||
+    path.contains('overview_layout');
+
+String _norm(String path) => path.replaceAll(Platform.pathSeparator, '/');
+
+/// The hand-written app code outside the kit, with its text.
+Iterable<(String, String)> _sources() sync* {
+  for (final f in handWrittenDartFilesIn(const ['lib/app', 'lib/features'])) {
+    yield (_norm(f.path), f.readAsStringSync());
+  }
+}
+
+int _count(RegExp pattern, bool Function(String path) where) => [
+  for (final (path, text) in _sources())
+    if (where(path)) pattern.allMatches(text).length,
+].fold(0, (a, b) => a + b);
+
+final _numericInsets = RegExp(
+  r'EdgeInsets(?:Directional)?\.(?:all|symmetric|only|fromLTRB|fromSTEB)\(([^()]*)\)',
+);
+final _digit = RegExp(r'(?<![\w.])\d+(?:\.\d+)?(?![\w])');
+
+/// What the app holds of each count today.
+Map<String, int> measure() => {
+  'floatingActionButton': _count(RegExp(r'\bFloatingActionButton\b'), (_) => true),
+  'rawAppBar': [
+    for (final (path, text) in _sources())
+      if (!_chrome(path) && RegExp(r'appBar:\s*AppBar\(').hasMatch(text) && !text.contains('pageBar(')) path,
+  ].length,
+  'popupMenuButton': _count(RegExp(r'\bPopupMenuButton\b'), (path) => !_editor(path)),
+  'rawProgress': _count(RegExp(r'\bCircularProgressIndicator\('), (_) => true),
+  'rawTabBar': _count(RegExp(r'(?<![\w.])TabBar\('), (_) => true),
+  'numericEdgeInsets': [
+    for (final (path, text) in _sources())
+      if (path.contains('/presentation/') || path.startsWith('lib/app/'))
+        for (final m in _numericInsets.allMatches(text))
+          if (_digit.hasMatch(m.group(1)!.replaceAll(RegExp(r'AppSpacing\.\w+'), ''))) m,
+  ].length,
+  'tileListScreen': [
+    for (final (path, text) in _sources())
+      if (path.contains('/presentation/screens/') &&
+          text.contains('ListView') &&
+          text.contains('ListTile(') &&
+          !RegExp(r'\b(RecordsTable|ListDetailScaffold|SectionedPage|DashboardGrid|LongTaskPage)\b').hasMatch(text))
+        path,
+  ].length,
+};
+
+void main() {
+  test('each count of a page built outside the kit only falls (#4795)', () {
+    final now = measure();
+    final moved = [
+      for (final MapEntry(:key, :value) in _ceilings.entries)
+        if (now[key] != value) '$key: ${now[key]} (ceiling $value)',
+    ];
+    expect(
+      moved,
+      isEmpty,
+      reason:
+          'one grew: build it from the kit (pageBar, pageBarAction, PageMoreMenu, RowMenu, AsyncReadBody, AppTabBar, '
+          'AppSpacing, RecordsTable); or one fell: lower its ceiling to the number printed.\n${moved.join('\n')}',
+    );
+  });
+
+  test('the counts see what they count', () {
+    final insets = _numericInsets.firstMatch('padding: EdgeInsets.all(12)')!;
+    expect(_digit.hasMatch(insets.group(1)!), isTrue);
+    final kit = _numericInsets.firstMatch('padding: EdgeInsets.all(AppSpacing.md)')!;
+    expect(_digit.hasMatch(kit.group(1)!.replaceAll(RegExp(r'AppSpacing\.\w+'), '')), isFalse);
+    expect(RegExp(r'appBar:\s*AppBar\(').hasMatch('appBar: SliverAppBar('), isFalse);
+    expect(RegExp(r'appBar:\s*AppBar\(').hasMatch('appBar: AppBar(title: t)'), isTrue);
+    expect(_chrome('lib/app/shell/desk_frame.dart'), isTrue);
+    expect(_editor('lib/features/money/presentation/report_designer/canvas.dart'), isTrue);
+  });
+}

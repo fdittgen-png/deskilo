@@ -1648,6 +1648,28 @@ You want to find workspaces that publish themselves, and write to their hosts.
 
 **See also:** [Start a conversation or a group](#start-a-conversation-or-a-group)
 
+<!-- anchor: user.collaborate.availability-search -->
+### Search for availability
+
+**Audience:** Everyone
+
+You want to know which of the businesses Discover lists has a desk, a meeting room, a parking place or an office free for you, and compare their prices.
+
+**Steps**
+
+1. Search in [Discover](https://fdittgen-png.github.io/deskilo/#/discover) for the businesses you want to ask.
+2. Tap **Search these businesses for availability** at the top.
+3. Choose **What**, **For how many people** and the dates (tomorrow unless you change them), then tap **Search**. Tap **Stop** to keep only what has come back so far.
+4. Read each business's answer under its name: **Available**, **Available, list price**, **No room for these dates**, **Does not answer this search**, **Did not answer** or **Answer expired: search again**.
+5. Tap **Open** beside an offer to read that business's page and book there.
+
+**Good to know**
+
+- Each business answers for itself. A search books nothing: the business confirms its opening hours, rules and approval when you book.
+- Prices stand side by side only when they are for the same thing: the same unit, what is offered, for how many, who may take it, the same tax treatment and the fees. **Cheapest** marks the lowest quoted current price; an offer that cannot be compared says why.
+- When a business does not answer, the page says the search is incomplete. That is never the same as no room.
+- The installation decides whether this search is offered.
+
 <!-- anchor: user.collaborate.public-profile -->
 ### Your public profile
 
@@ -1666,7 +1688,7 @@ You want people outside your spaces to be able to read a few words about you.
 
 **Good to know**
 
-- Anyone with the link, signed in or not, reads your name, profession and bio. Contact details, presence and spaces stay private.
+- Anyone with the link, signed in or not, reads your name. Your profession and bio appear too only while **About me** is shown to **Anyone signed in**. Contact details, presence and spaces stay private.
 - A link to a profile that is withdrawn or unknown says **This profile is not public.**
 - **How others see me** previews what each audience sees.
 
