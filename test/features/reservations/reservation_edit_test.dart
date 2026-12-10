@@ -199,6 +199,8 @@ void main() {
     await pumpHub(
       tester,
       seed: [_mine(_seedDay, status: ReservationStatus.checkedIn)],
+      // #4814 -- a member who does not decide requests: an owner cancels a checked-in booking of their own
+      configureWorkspace: (w) => w.myMember = w.myMember.copyWith(isAdmin: false, isOwner: false),
     );
 
     await openDetail(tester);

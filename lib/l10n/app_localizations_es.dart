@@ -12293,6 +12293,16 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String eventDecidedAccepted(String what) {
+    return 'Aceptado: $what';
+  }
+
+  @override
+  String eventDecidedDeclined(String what) {
+    return 'Rechazado: $what';
+  }
+
+  @override
   String get eventEinvoiceNoticeEnded => 'Resuelto';
 
   @override
@@ -12521,7 +12531,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String eventReservationDeleteLine(String actor, String date, String state) {
-    return '$actor pide eliminar la reserva del $date ($state)';
+    return '$actor pide cancelar la reserva del $date ($state)';
   }
 
   @override
@@ -31385,7 +31395,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get publicProfileOn =>
-      'Cualquiera con el enlace lee su nombre, su profesión y su presentación.';
+      'Cualquiera con el enlace lee su nombre; también su profesión y su presentación mientras «Sobre mí» se muestre a «Cualquiera con sesión iniciada».';
 
   @override
   String get publicProfileOverview => 'Resumen';
@@ -31395,7 +31405,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get publicProfilePublishBody =>
-      'Cualquier persona en Internet, con sesión o sin ella, podrá leer su nombre, su profesión y su presentación en su enlace. Sus datos de contacto, su presencia y sus lugares siguen siendo privados.';
+      'Cualquier persona en Internet, con sesión o sin ella, podrá leer su nombre en su enlace, y su profesión y su presentación mientras «Sobre mí» se muestre a «Cualquiera con sesión iniciada». Sus datos de contacto, su presencia y sus lugares siguen siendo privados.';
 
   @override
   String get publicProfilePublishTitle => '¿Publicar un perfil público?';
@@ -35276,14 +35286,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get reservationDeleteRequestExplain =>
-      'Las reservas pasadas o con registro no se eliminan directamente. Un propietario o admin decidirá: ¿se olvidó simplemente el registro (la reserva se mantiene) o nunca se usó (se elimina)? Hasta su decisión, la reserva se mantiene; nada se reembolsa ni se elimina automáticamente.';
+      'Las reservas pasadas o con registro no se cancelan directamente. Un propietario o admin decidirá: ¿se olvidó simplemente el registro (la reserva se mantiene) o nunca se usó (se elimina)? Hasta su decisión, la reserva se mantiene; nada se reembolsa ni se elimina automáticamente.';
 
   @override
   String get reservationDeleteSubmit => 'Enviar solicitud';
 
   @override
   String get reservationDeleteSubmitted =>
-      'Eliminación solicitada — un propietario o admin decidirá.';
+      'Cancelación solicitada — un propietario o admin decidirá.';
 
   @override
   String get reservationEditTimes => 'Cambiar horario';
@@ -51659,6 +51669,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get visibilityPreviewNothing => 'No ven nada de usted.';
+
+  @override
+  String get visibilityPreviewPublic => 'Cualquiera, con sesión o sin ella';
 
   @override
   String get visibilityPreviewSignedIn => 'Cualquiera con sesión iniciada';

@@ -12350,6 +12350,16 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String eventDecidedAccepted(String what) {
+    return 'Accepté : $what';
+  }
+
+  @override
+  String eventDecidedDeclined(String what) {
+    return 'Refusé : $what';
+  }
+
+  @override
   String get eventEinvoiceNoticeEnded => 'Réglé';
 
   @override
@@ -12578,7 +12588,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String eventReservationDeleteLine(String actor, String date, String state) {
-    return '$actor demande la suppression de la réservation du $date ($state)';
+    return '$actor demande l\'annulation de la réservation du $date ($state)';
   }
 
   @override
@@ -31523,7 +31533,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get publicProfileOn =>
-      'Toute personne ayant le lien lit votre nom, votre métier et votre présentation.';
+      'Toute personne ayant le lien lit votre nom ; votre métier et votre présentation aussi tant que « À propos de moi » est montré à « Toute personne connectée ».';
 
   @override
   String get publicProfileOverview => 'Présentation';
@@ -31533,7 +31543,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get publicProfilePublishBody =>
-      'N\'importe qui sur Internet, connecté ou non, pourra lire votre nom, votre métier et votre présentation via votre lien. Vos coordonnées, votre présence et vos lieux restent privés.';
+      'N\'importe qui sur Internet, connecté ou non, pourra lire votre nom via votre lien, et votre métier et votre présentation tant que « À propos de moi » est montré à « Toute personne connectée ». Vos coordonnées, votre présence et vos lieux restent privés.';
 
   @override
   String get publicProfilePublishTitle => 'Publier un profil public ?';
@@ -35423,14 +35433,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get reservationDeleteRequestExplain =>
-      'Les réservations passées ou pointées ne sont pas supprimées directement. Un propriétaire ou un admin décidera : le pointage a-t-il simplement été oublié (la réservation reste), ou n\'a-t-elle jamais été utilisée (elle est supprimée) ? En attendant leur décision, la réservation reste inchangée ; rien n\'est remboursé ni supprimé automatiquement.';
+      'Les réservations passées ou pointées ne sont pas annulées directement. Un propriétaire ou un admin décidera : le pointage a-t-il simplement été oublié (la réservation reste), ou n\'a-t-elle jamais été utilisée (elle est supprimée) ? En attendant leur décision, la réservation reste inchangée ; rien n\'est remboursé ni supprimé automatiquement.';
 
   @override
   String get reservationDeleteSubmit => 'Envoyer la demande';
 
   @override
   String get reservationDeleteSubmitted =>
-      'Suppression demandée — un propriétaire ou un admin décidera.';
+      'Annulation demandée — un propriétaire ou un admin décidera.';
 
   @override
   String get reservationEditTimes => 'Modifier l\'horaire';
@@ -51877,6 +51887,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get visibilityPreviewNothing => 'Ils ne voient rien de vous.';
+
+  @override
+  String get visibilityPreviewPublic => 'Tout le monde, connecté ou non';
 
   @override
   String get visibilityPreviewSignedIn => 'Toute personne connectée';

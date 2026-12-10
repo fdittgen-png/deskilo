@@ -7311,6 +7311,8 @@
   "eventCredentialCleared": "{actor} ha cancellato le credenziali di {provider} ({area}): {keys}.",
   "eventCredentialReplaced": "{actor} ha sostituito le credenziali di {provider} ({area}): {keys}.",
   "eventCredentialSet": "{actor} ha impostato le credenziali di {provider} ({area}): {keys}.",
+  "eventDecidedAccepted": "Accettato: {what}",
+  "eventDecidedDeclined": "Rifiutato: {what}",
   "eventEinvoiceNoticeEnded": "Regolata",
   "eventEinvoiceOutcomeUncertain": "L’esito di una fattura elettronica è sconosciuto: il suo invio si è fermato prima che fosse registrata una risposta. Non viene inviata di nuovo. Controlli il registro della piattaforma, poi la regoli a mano.",
   "eventEinvoiceStuckPrepared": "Una fattura elettronica è stata preparata e mai inviata. La invii di nuovo dalla sua fattura, oppure la lasci.",
@@ -7449,7 +7451,7 @@
   "@eventReservationDeleteCheckedIn": {
     "description": "Reservation deletion requests (#492)"
   },
-  "eventReservationDeleteLine": "{actor} chiede di eliminare la prenotazione del {date} ({state})",
+  "eventReservationDeleteLine": "{actor} chiede di annullare la prenotazione del {date} ({state})",
   "@eventReservationDeleteLine": {
     "description": "Reservation deletion requests (#492)",
     "placeholders": {
@@ -17670,10 +17672,10 @@
   "publicProfileCopy": "Copia il link",
   "publicProfileInformation": "Informazioni aggiuntive",
   "publicProfileOff": "Disattivato: chi non ha effettuato l'accesso non vede nulla di Lei.",
-  "publicProfileOn": "Chiunque abbia il link legge il suo nome, la sua professione e la sua presentazione.",
+  "publicProfileOn": "Chiunque abbia il link legge il suo nome; anche la sua professione e la sua presentazione finché «Su di me» è mostrato a «Chiunque abbia effettuato l'accesso».",
   "publicProfileOverview": "Panoramica",
   "publicProfilePublishAction": "Pubblica",
-  "publicProfilePublishBody": "Chiunque su Internet, con o senza accesso, potrà leggere il suo nome, la sua professione e la sua presentazione tramite il suo link. Contatti, presenza e posti restano privati.",
+  "publicProfilePublishBody": "Chiunque su Internet, con o senza accesso, potrà leggere il suo nome tramite il suo link, e la sua professione e la sua presentazione finché «Su di me» è mostrato a «Chiunque abbia effettuato l'accesso». Contatti, presenza e posti restano privati.",
   "publicProfilePublishTitle": "Pubblicare un profilo pubblico?",
   "publicProfilePublishedInfo": "Informazioni pubblicate da questa attività. Un’informazione mancante non indica che una dotazione sia assente.",
   "publicProfileRefreshing": "Aggiornamento delle informazioni pubblicate…",
@@ -20459,7 +20461,7 @@
   "@reservationDeleteRequestButton": {
     "description": "Reservation deletion requests (#492)"
   },
-  "reservationDeleteRequestExplain": "Le prenotazioni passate o con check-in non vengono eliminate direttamente. Un proprietario o admin deciderà: il check-in è stato semplicemente dimenticato (la prenotazione resta) o non è mai stata usata (viene rimossa)? Fino alla decisione la prenotazione resta invariata; nulla viene rimborsato né eliminato automaticamente.",
+  "reservationDeleteRequestExplain": "Le prenotazioni passate o con check-in non vengono annullate direttamente. Un proprietario o admin deciderà: il check-in è stato semplicemente dimenticato (la prenotazione resta) o non è mai stata usata (viene rimossa)? Fino alla decisione la prenotazione resta invariata; nulla viene rimborsato né eliminato automaticamente.",
   "@reservationDeleteRequestExplain": {
     "description": "Reservation deletion requests (#492)"
   },
@@ -20467,7 +20469,7 @@
   "@reservationDeleteSubmit": {
     "description": "Reservation deletion requests (#492)"
   },
-  "reservationDeleteSubmitted": "Eliminazione richiesta — un proprietario o admin deciderà.",
+  "reservationDeleteSubmitted": "Annullamento richiesto — un proprietario o admin deciderà.",
   "@reservationDeleteSubmitted": {
     "description": "Reservation deletion requests (#492)"
   },
@@ -30105,6 +30107,7 @@
   "visibilityPreviewMySpaces": "Un membro dei miei posti",
   "visibilityPreviewNobody": "Solo io",
   "visibilityPreviewNothing": "Non vedono nulla di Lei.",
+  "visibilityPreviewPublic": "Chiunque, con o senza accesso",
   "visibilityPreviewSignedIn": "Chiunque abbia effettuato l'accesso",
   "visibilityPreviewTitle": "Come mi vedono gli altri",
   "visibilityProfession": "Professione",

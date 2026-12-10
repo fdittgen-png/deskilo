@@ -12332,6 +12332,16 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String eventDecidedAccepted(String what) {
+    return 'Angenommen: $what';
+  }
+
+  @override
+  String eventDecidedDeclined(String what) {
+    return 'Abgelehnt: $what';
+  }
+
+  @override
   String get eventEinvoiceNoticeEnded => 'Erledigt';
 
   @override
@@ -12560,7 +12570,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String eventReservationDeleteLine(String actor, String date, String state) {
-    return '$actor bittet um Löschung der Buchung vom $date ($state)';
+    return '$actor bittet um Stornierung der Buchung vom $date ($state)';
   }
 
   @override
@@ -31483,7 +31493,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get publicProfileOn =>
-      'Wer den Link hat, liest Ihren Namen, Ihren Beruf und Ihre Vorstellung.';
+      'Wer den Link hat, liest Ihren Namen; Ihren Beruf und Ihre Vorstellung auch, solange „Über mich“ für „Alle Angemeldeten“ sichtbar ist.';
 
   @override
   String get publicProfileOverview => 'Überblick';
@@ -31493,7 +31503,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get publicProfilePublishBody =>
-      'Jede Person im Internet, angemeldet oder nicht, kann über Ihren Link Ihren Namen, Ihren Beruf und Ihre Vorstellung lesen. Kontaktdaten, Anwesenheit und Orte bleiben privat.';
+      'Jede Person im Internet, angemeldet oder nicht, kann über Ihren Link Ihren Namen lesen, und Ihren Beruf und Ihre Vorstellung, solange „Über mich“ für „Alle Angemeldeten“ sichtbar ist. Kontaktdaten, Anwesenheit und Orte bleiben privat.';
 
   @override
   String get publicProfilePublishTitle =>
@@ -35383,14 +35393,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get reservationDeleteRequestExplain =>
-      'Vergangene oder eingecheckte Buchungen werden nicht direkt gelöscht. Inhaber oder Admin entscheiden: wurde der Check-in nur vergessen (die Buchung bleibt), oder wurde sie nie genutzt (sie wird entfernt)? Bis zur Entscheidung bleibt die Buchung unverändert; nichts wird automatisch erstattet oder gelöscht.';
+      'Vergangene oder eingecheckte Buchungen werden nicht direkt storniert. Inhaber oder Admin entscheiden: wurde der Check-in nur vergessen (die Buchung bleibt), oder wurde sie nie genutzt (sie wird entfernt)? Bis zur Entscheidung bleibt die Buchung unverändert; nichts wird automatisch erstattet oder gelöscht.';
 
   @override
   String get reservationDeleteSubmit => 'Anfrage senden';
 
   @override
   String get reservationDeleteSubmitted =>
-      'Löschung beantragt — Inhaber oder Admin entscheiden.';
+      'Stornierung beantragt — Inhaber oder Admin entscheiden.';
 
   @override
   String get reservationEditTimes => 'Zeit ändern';
@@ -51830,6 +51840,9 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get visibilityPreviewNothing =>
       'Diese Personen sehen nichts von Ihnen.';
+
+  @override
+  String get visibilityPreviewPublic => 'Alle, angemeldet oder nicht';
 
   @override
   String get visibilityPreviewSignedIn => 'Alle Angemeldeten';

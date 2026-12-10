@@ -216,7 +216,7 @@ class _Two {
   /// With a [granularity] the business keeps Berlin time, the clock stands at
   /// ten in the morning of today and the workspace offers that granularity: the
   /// detail's pickers are then the canonical windows, which a test can tap.
-  _Two({this.granularity}) {
+  _Two({this.granularity, this.decides = true}) {
     for (final repo in [a, b]) {
       if (granularity != null) repo.now = () => berlin(10);
       repo.reservations.add(
@@ -227,6 +227,9 @@ class _Two {
   }
 
   final BookingGranularity? granularity;
+
+  /// #4814 -- false: the booking's member does not decide requests.
+  final bool decides;
   final a = _Counting();
   final b = _Counting();
   final eventsA = FakeEventRepository();
@@ -248,7 +251,10 @@ class _Two {
       reservations: shown,
       events: shownEvents,
       workspace: granularity == null
-          ? null
+          ? (decides
+                ? null
+                : (FakeWorkspaceRepository.withWorkspace()
+                    ..myMember = FakeWorkspaceRepository.withWorkspace().myMember.copyWith(isAdmin: false, isOwner: false)))
           : (FakeWorkspaceRepository.withWorkspace()
               ..memberNames = {'member-1': 'Flo'}
               ..openWeekdays['ws-1'] = [1, 2, 3, 4, 5, 6, 7]
@@ -447,7 +453,7 @@ void main() {
 
     testWidgets('ReservationDetailActions.requestDeletion, submitted after the '
         'switch, files nothing on either installation', (tester) async {
-      final two = _Two();
+      final two = _Two(decides: false);
       // A started booking: the person may only ask for its deletion.
       final started = reservationOn(
         kTestNow,
@@ -474,7 +480,7 @@ void main() {
 
     testWidgets('in an unchanged context the deletion request is filed on A '
         'alone', (tester) async {
-      final two = _Two();
+      final two = _Two(decides: false);
       final started = reservationOn(
         kTestNow,
         id: 'r-started',

@@ -254,21 +254,24 @@ class _ReservationDetailSheetState
   ) {
     final l10n = context.l10n;
     return [
-            if (offered.editable) ...[
+            // #4814 -- edited while still to come; cancelled also once started, by whoever decides such requests
+            if (offered.editable || offered.cancellable) ...[
               const SizedBox(height: AppSpacing.sm),
               Row(
                 children: [
-                  Expanded(
-                    child: OutlinedButton.icon(
-                      key: const ValueKey('reservation-edit'),
-                      icon: const Icon(Icons.edit_calendar_outlined),
-                      onPressed: () => actions.editTimes(context, ref),
-                      label: Text(
-                        l10n.reservationEditTimes,
+                  if (offered.editable) ...[
+                    Expanded(
+                      child: OutlinedButton.icon(
+                        key: const ValueKey('reservation-edit'),
+                        icon: const Icon(Icons.edit_calendar_outlined),
+                        onPressed: () => actions.editTimes(context, ref),
+                        label: Text(
+                          l10n.reservationEditTimes,
+                        ),
                       ),
                     ),
-                  ),
-                  const SizedBox(width: AppSpacing.sm),
+                    const SizedBox(width: AppSpacing.sm),
+                  ],
                   Expanded(
                     child: OutlinedButton.icon(
                       key: const ValueKey('reservation-cancel'),
@@ -392,6 +395,7 @@ ReservationDetailActions reservationActionsOf(
 /// What a booking's own member may do with it now.
 typedef OwnBookingOffers = ({
   bool editable,
+  bool cancellable,
   bool extendable,
   bool endEarlyable,
   bool deletionRequestable,
@@ -418,7 +422,9 @@ OwnBookingOffers ownBookingOffers(
       r.status == ReservationStatus.checkedIn &&
       r.endsAt.isAfter(now);
   return (
-    editable: mine && removal == OwnBookingRemoval.cancel,
+    // #4814 -- edited only while still to come; cancelled also when started, by whoever decides such requests
+    editable: mine && removal == OwnBookingRemoval.cancel && r.startsAt.isAfter(now),
+    cancellable: mine && removal == OwnBookingRemoval.cancel,
     extendable: running && actions.laterEndFor(r) != null,
     endEarlyable: running && actions.earlierEndFor(r, now) != null,
     deletionRequestable: mine && removal == OwnBookingRemoval.requestDeletion,
@@ -437,6 +443,7 @@ OwnBookingRemoval ownBookingRemovalOf(WidgetRef ref, Reservation r) =>
       deletionRequests: ref
           .read(enabledFeaturesSyncProvider)
           .contains(WorkspaceFeature.deletionRequests),
+      manages: ref.read(actsForReservationsProvider),
     );
 
 /// #492 — the request dialog: explains that an owner/admin validates

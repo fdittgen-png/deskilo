@@ -7311,6 +7311,8 @@
   "eventCredentialCleared": "{actor} hat die Zugangsdaten von {provider} ({area}) gelöscht: {keys}.",
   "eventCredentialReplaced": "{actor} hat die Zugangsdaten von {provider} ({area}) ersetzt: {keys}.",
   "eventCredentialSet": "{actor} hat die Zugangsdaten von {provider} ({area}) hinterlegt: {keys}.",
+  "eventDecidedAccepted": "Angenommen: {what}",
+  "eventDecidedDeclined": "Abgelehnt: {what}",
   "eventEinvoiceNoticeEnded": "Erledigt",
   "eventEinvoiceOutcomeUncertain": "Das Ergebnis einer E-Rechnung ist unbekannt: Ihr Versand blieb stehen, bevor eine Antwort erfasst wurde. Sie wird nicht erneut gesendet. Prüfen Sie den Eintrag der Plattform und regeln Sie es von Hand.",
   "eventEinvoiceStuckPrepared": "Eine E-Rechnung wurde vorbereitet und nie gesendet. Senden Sie sie erneut über ihre Rechnung oder lassen Sie sie liegen.",
@@ -7449,7 +7451,7 @@
   "@eventReservationDeleteCheckedIn": {
     "description": "Reservation deletion requests (#492)"
   },
-  "eventReservationDeleteLine": "{actor} bittet um Löschung der Buchung vom {date} ({state})",
+  "eventReservationDeleteLine": "{actor} bittet um Stornierung der Buchung vom {date} ({state})",
   "@eventReservationDeleteLine": {
     "description": "Reservation deletion requests (#492)",
     "placeholders": {
@@ -17670,10 +17672,10 @@
   "publicProfileCopy": "Link kopieren",
   "publicProfileInformation": "Weitere Angaben",
   "publicProfileOff": "Aus: Nicht angemeldete Personen sehen nichts von Ihnen.",
-  "publicProfileOn": "Wer den Link hat, liest Ihren Namen, Ihren Beruf und Ihre Vorstellung.",
+  "publicProfileOn": "Wer den Link hat, liest Ihren Namen; Ihren Beruf und Ihre Vorstellung auch, solange „Über mich“ für „Alle Angemeldeten“ sichtbar ist.",
   "publicProfileOverview": "Überblick",
   "publicProfilePublishAction": "Veröffentlichen",
-  "publicProfilePublishBody": "Jede Person im Internet, angemeldet oder nicht, kann über Ihren Link Ihren Namen, Ihren Beruf und Ihre Vorstellung lesen. Kontaktdaten, Anwesenheit und Orte bleiben privat.",
+  "publicProfilePublishBody": "Jede Person im Internet, angemeldet oder nicht, kann über Ihren Link Ihren Namen lesen, und Ihren Beruf und Ihre Vorstellung, solange „Über mich“ für „Alle Angemeldeten“ sichtbar ist. Kontaktdaten, Anwesenheit und Orte bleiben privat.",
   "publicProfilePublishTitle": "Öffentliches Profil veröffentlichen?",
   "publicProfilePublishedInfo": "Von diesem Betrieb veröffentlichte Angaben. Eine fehlende Angabe bedeutet nicht, dass eine Ausstattung nicht vorhanden ist.",
   "publicProfileRefreshing": "Veröffentlichte Angaben werden aktualisiert…",
@@ -20459,7 +20461,7 @@
   "@reservationDeleteRequestButton": {
     "description": "Reservation deletion requests (#492)"
   },
-  "reservationDeleteRequestExplain": "Vergangene oder eingecheckte Buchungen werden nicht direkt gelöscht. Inhaber oder Admin entscheiden: wurde der Check-in nur vergessen (die Buchung bleibt), oder wurde sie nie genutzt (sie wird entfernt)? Bis zur Entscheidung bleibt die Buchung unverändert; nichts wird automatisch erstattet oder gelöscht.",
+  "reservationDeleteRequestExplain": "Vergangene oder eingecheckte Buchungen werden nicht direkt storniert. Inhaber oder Admin entscheiden: wurde der Check-in nur vergessen (die Buchung bleibt), oder wurde sie nie genutzt (sie wird entfernt)? Bis zur Entscheidung bleibt die Buchung unverändert; nichts wird automatisch erstattet oder gelöscht.",
   "@reservationDeleteRequestExplain": {
     "description": "Reservation deletion requests (#492)"
   },
@@ -20467,7 +20469,7 @@
   "@reservationDeleteSubmit": {
     "description": "Reservation deletion requests (#492)"
   },
-  "reservationDeleteSubmitted": "Löschung beantragt — Inhaber oder Admin entscheiden.",
+  "reservationDeleteSubmitted": "Stornierung beantragt — Inhaber oder Admin entscheiden.",
   "@reservationDeleteSubmitted": {
     "description": "Reservation deletion requests (#492)"
   },
@@ -30105,6 +30107,7 @@
   "visibilityPreviewMySpaces": "Ein Mitglied meiner Orte",
   "visibilityPreviewNobody": "Nur ich",
   "visibilityPreviewNothing": "Diese Personen sehen nichts von Ihnen.",
+  "visibilityPreviewPublic": "Alle, angemeldet oder nicht",
   "visibilityPreviewSignedIn": "Alle Angemeldeten",
   "visibilityPreviewTitle": "Wie andere mich sehen",
   "visibilityProfession": "Beruf",

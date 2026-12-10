@@ -12299,6 +12299,16 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String eventDecidedAccepted(String what) {
+    return 'Accettato: $what';
+  }
+
+  @override
+  String eventDecidedDeclined(String what) {
+    return 'Rifiutato: $what';
+  }
+
+  @override
   String get eventEinvoiceNoticeEnded => 'Regolata';
 
   @override
@@ -12527,7 +12537,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String eventReservationDeleteLine(String actor, String date, String state) {
-    return '$actor chiede di eliminare la prenotazione del $date ($state)';
+    return '$actor chiede di annullare la prenotazione del $date ($state)';
   }
 
   @override
@@ -31427,7 +31437,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get publicProfileOn =>
-      'Chiunque abbia il link legge il suo nome, la sua professione e la sua presentazione.';
+      'Chiunque abbia il link legge il suo nome; anche la sua professione e la sua presentazione finché «Su di me» è mostrato a «Chiunque abbia effettuato l\'accesso».';
 
   @override
   String get publicProfileOverview => 'Panoramica';
@@ -31437,7 +31447,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get publicProfilePublishBody =>
-      'Chiunque su Internet, con o senza accesso, potrà leggere il suo nome, la sua professione e la sua presentazione tramite il suo link. Contatti, presenza e posti restano privati.';
+      'Chiunque su Internet, con o senza accesso, potrà leggere il suo nome tramite il suo link, e la sua professione e la sua presentazione finché «Su di me» è mostrato a «Chiunque abbia effettuato l\'accesso». Contatti, presenza e posti restano privati.';
 
   @override
   String get publicProfilePublishTitle => 'Pubblicare un profilo pubblico?';
@@ -35317,14 +35327,14 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get reservationDeleteRequestExplain =>
-      'Le prenotazioni passate o con check-in non vengono eliminate direttamente. Un proprietario o admin deciderà: il check-in è stato semplicemente dimenticato (la prenotazione resta) o non è mai stata usata (viene rimossa)? Fino alla decisione la prenotazione resta invariata; nulla viene rimborsato né eliminato automaticamente.';
+      'Le prenotazioni passate o con check-in non vengono annullate direttamente. Un proprietario o admin deciderà: il check-in è stato semplicemente dimenticato (la prenotazione resta) o non è mai stata usata (viene rimossa)? Fino alla decisione la prenotazione resta invariata; nulla viene rimborsato né eliminato automaticamente.';
 
   @override
   String get reservationDeleteSubmit => 'Invia richiesta';
 
   @override
   String get reservationDeleteSubmitted =>
-      'Eliminazione richiesta — un proprietario o admin deciderà.';
+      'Annullamento richiesto — un proprietario o admin deciderà.';
 
   @override
   String get reservationEditTimes => 'Modifica orario';
@@ -51721,6 +51731,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get visibilityPreviewNothing => 'Non vedono nulla di Lei.';
+
+  @override
+  String get visibilityPreviewPublic => 'Chiunque, con o senza accesso';
 
   @override
   String get visibilityPreviewSignedIn =>

@@ -19367,6 +19367,18 @@ abstract class AppLocalizations {
     String keys,
   );
 
+  /// #4813 the notice after a request was accepted from the decisions list: what the decision did
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted: {what}'**
+  String eventDecidedAccepted(String what);
+
+  /// #4813 the notice after a request was declined from the decisions list
+  ///
+  /// In en, this message translates to:
+  /// **'Declined: {what}'**
+  String eventDecidedDeclined(String what);
+
   /// #4325 suffix of a notice whose transmission moved on.
   ///
   /// In en, this message translates to:
@@ -19644,7 +19656,7 @@ abstract class AppLocalizations {
   /// Reservation deletion requests (#492)
   ///
   /// In en, this message translates to:
-  /// **'{actor} asks to delete the booking of {date} ({state})'**
+  /// **'{actor} asks to cancel the booking of {date} ({state})'**
   String eventReservationDeleteLine(String actor, String date, String state);
 
   /// Reservation deletion requests (#492)
@@ -49480,7 +49492,7 @@ abstract class AppLocalizations {
   /// Shown as the text in public profile tile (me).
   ///
   /// In en, this message translates to:
-  /// **'Anyone with the link reads your name, profession and bio.'**
+  /// **'Anyone with the link reads your name; your profession and bio too while About me is shown to “Anyone signed in”.'**
   String get publicProfileOn;
 
   /// Public profile: Overview.
@@ -49498,7 +49510,7 @@ abstract class AppLocalizations {
   /// Shown as the text in public profile tile (me).
   ///
   /// In en, this message translates to:
-  /// **'Anyone on the internet, signed in or not, will be able to read your name, profession and bio at your link. Your contact details, presence and places stay private.'**
+  /// **'Anyone on the internet, signed in or not, will be able to read your name at your link, and your profession and bio while About me is shown to “Anyone signed in”. Your contact details, presence and places stay private.'**
   String get publicProfilePublishBody;
 
   /// Shown as the text in public profile tile (me).
@@ -55902,7 +55914,7 @@ abstract class AppLocalizations {
   /// Reservation deletion requests (#492)
   ///
   /// In en, this message translates to:
-  /// **'Past or checked-in bookings are not deleted directly. An owner or admin will decide: was the check-in simply forgotten (the booking stays), or was it never used (it is removed)? Until they decide, the booking stays as it is; nothing is refunded or deleted automatically.'**
+  /// **'Past or checked-in bookings are not cancelled directly. An owner or admin will decide: was the check-in simply forgotten (the booking stays), or was it never used (it is removed)? Until they decide, the booking stays as it is; nothing is refunded or deleted automatically.'**
   String get reservationDeleteRequestExplain;
 
   /// Reservation deletion requests (#492)
@@ -55914,7 +55926,7 @@ abstract class AppLocalizations {
   /// Reservation deletion requests (#492)
   ///
   /// In en, this message translates to:
-  /// **'Deletion requested — an owner or admin will decide.'**
+  /// **'Cancellation requested — an owner or admin will decide.'**
   String get reservationDeleteSubmitted;
 
   /// Detail-sheet action opening the granularity-aware window edit (0033)
@@ -81785,6 +81797,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'They see nothing of you.'**
   String get visibilityPreviewNothing;
+
+  /// #4809 preview audience: anyone on the internet, signed in or not, who reads the published public card.
+  ///
+  /// In en, this message translates to:
+  /// **'Anyone, signed in or not'**
+  String get visibilityPreviewPublic;
 
   /// Preview audience chip: anyone signed in.
   ///
