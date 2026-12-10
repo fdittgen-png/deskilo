@@ -341,7 +341,7 @@ class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
         if (nets[i] case final net?)
           Text(
             l10n.quoteLineComesTo(
-              '${line.description}: ${quoteLineText(l10n, format, line, currency)}',
+              l10n.quoteLineWithDetail(line.description, quoteLineText(l10n, format, line, currency)),
               format.money(net, currency: currency),
             ),
             key: ValueKey('quote-line-amount-$i'),

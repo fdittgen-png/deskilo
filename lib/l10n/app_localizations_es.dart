@@ -32728,6 +32728,11 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String quoteLineWithDetail(String description, String detail) {
+    return '$description: $detail';
+  }
+
+  @override
   String get quoteMakeOrder => 'Crear el pedido';
 
   @override

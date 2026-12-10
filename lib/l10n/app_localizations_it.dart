@@ -32769,6 +32769,11 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String quoteLineWithDetail(String description, String detail) {
+    return '$description: $detail';
+  }
+
+  @override
   String get quoteMakeOrder => 'Creare l\'ordine';
 
   @override

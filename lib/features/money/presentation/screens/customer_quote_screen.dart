@@ -167,6 +167,7 @@ class _CustomerQuoteScreenState extends ConsumerState<CustomerQuoteScreen> {
       context: context,
       builder: (dialog) => AlertDialog(
         key: const ValueKey('quote-send-question'),
+        scrollable: true,
         title: Text(l10n.quoteSendSavedTitle),
         content: Column(
           mainAxisSize: MainAxisSize.min,
@@ -174,7 +175,7 @@ class _CustomerQuoteScreenState extends ConsumerState<CustomerQuoteScreen> {
           children: [
             Text(l10n.quoteSendSavedBody),
             for (final line in draft.lines)
-              Text('${line.description}: ${quoteLineText(l10n, format, line, currency)}'),
+              Text(l10n.quoteLineWithDetail(line.description, quoteLineText(l10n, format, line, currency))),
           ],
         ),
         actions: [

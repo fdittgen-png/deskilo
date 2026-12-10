@@ -51777,6 +51777,12 @@ abstract class AppLocalizations {
   /// **'{line} = {amount}'**
   String quoteLineComesTo(String line, String amount);
 
+  /// #4817 a quote line's description and how it reads ("2 hours × 100.00 €"); both arrive formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{description}: {detail}'**
+  String quoteLineWithDetail(String description, String detail);
+
   /// sales orders: an order made from an accepted quote (#4623 SO2)
   ///
   /// In en, this message translates to:

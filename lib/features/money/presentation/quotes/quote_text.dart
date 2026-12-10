@@ -83,7 +83,7 @@ Map<String, String> quoteCustomerNames(List<BillingParty> customers) => {
 /// #4817 -- a line as a person reads it: "2 hours × 100.00 €", the quantity with its unit in its plural and the unit
 /// price as money of [currency]; a unit of the business's own keeps its label after the quantity.
 String quoteLineText(AppLocalizations l10n, AppFormat format, StandaloneLine line, String currency) {
-  final count = num.tryParse(line.quantity);
+  final count = line.quantityValue;
   final quantity = count == null
       ? line.quantity
       : switch (line.unitCode) {
@@ -92,23 +92,16 @@ String quoteLineText(AppLocalizations l10n, AppFormat format, StandaloneLine lin
           lineUnitJob => l10n.standaloneUnitJobsCount(count),
           _ => '${format.quantity(ExactQuantity.parse(line.quantity))} ${line.unitLabel}'.trim(),
         };
-  final price = _minorOf(line.unitPrice);
+  final price = line.unitPriceMinor;
   return '$quantity × ${price == null ? line.unitPrice : format.money(price, currency: currency)}';
 }
 
-/// The minor units of a canonical decimal price ("100", "100.5"); null when it is not one.
-int? _minorOf(String decimal) {
-  final m = RegExp(r'^(-?)(\d+)(?:\.(\d{1,2}))?$').firstMatch(decimal.trim());
-  if (m == null) return null;
-  final minor = int.parse(m[2]!) * 100 + int.parse((m[3] ?? '').padRight(2, '0'));
-  return m[1] == '-' ? -minor : minor;
-}
 
 /// #4817 -- what [line] comes to before VAT, in minor units, as entered: its quantity times its unit price (a price
 /// given with VAT included counts as entered); null while either is not a number yet.
 int? quoteLineNetMinor(StandaloneLine line) {
-  final quantity = num.tryParse(line.quantity);
-  final price = _minorOf(line.unitPrice);
+  final quantity = line.quantityValue;
+  final price = line.unitPriceMinor;
   if (quantity == null || price == null) return null;
   return (quantity * price).round();
 }

@@ -114,6 +114,18 @@
   "@quoteSendSavedBody": {
     "description": "#4817 under the send question: the lines that will go out follow"
   },
+  "quoteLineWithDetail": "{description}: {detail}",
+  "@quoteLineWithDetail": {
+    "description": "#4817 a quote line's description and how it reads (\"2 hours \u00d7 100.00 \u20ac\"); both arrive formatted",
+    "placeholders": {
+      "description": {
+        "type": "String"
+      },
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
   "quoteLineComesTo": "{line} = {amount}",
   "@quoteLineComesTo": {
     "description": "#4817 the editor: one line as entered and what it comes to before VAT (the amount arrives formatted)",

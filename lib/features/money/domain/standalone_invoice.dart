@@ -133,6 +133,17 @@ class StandaloneLine {
     variantId: itemId == null ? null : variant,
   );
 
+  /// #4817 -- the quantity as a number (the canonical dot-decimal the line keeps); null while it is not one yet.
+  num? get quantityValue => num.tryParse(quantity);
+
+  /// #4817 -- the unit price in minor units (the canonical "100" or "100.5" the line keeps); null while it is not one.
+  int? get unitPriceMinor {
+    final m = RegExp(r'^(-?)(\d+)(?:\.(\d{1,2}))?$').firstMatch(unitPrice.trim());
+    if (m == null) return null;
+    final minor = int.parse(m[2]!) * 100 + int.parse((m[3] ?? '').padRight(2, '0'));
+    return m[1] == '-' ? -minor : minor;
+  }
+
   Map<String, Object?> toWire() => {
     if (lineId != null) 'line_id': lineId,
     'description': description,

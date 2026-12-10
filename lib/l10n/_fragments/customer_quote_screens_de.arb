@@ -26,6 +26,7 @@
   "quoteSend": "Senden",
   "quoteSendSavedTitle": "Angebot im zuletzt gespeicherten Stand senden?",
   "quoteSendSavedBody": "Es geht mit diesen Positionen hinaus:",
+  "quoteLineWithDetail": "{description}: {detail}",
   "quoteLineComesTo": "{line} = {amount}",
   "quoteNetSoFar": "Vor MwSt.: {amount}",
   "quoteAmend": "Ändern",

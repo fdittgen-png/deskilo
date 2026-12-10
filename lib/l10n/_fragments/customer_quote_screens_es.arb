@@ -26,6 +26,7 @@
   "quoteSend": "Enviar",
   "quoteSendSavedTitle": "¿Enviar el presupuesto tal como se guardó por última vez?",
   "quoteSendSavedBody": "Se envía con estas líneas:",
+  "quoteLineWithDetail": "{description}: {detail}",
   "quoteLineComesTo": "{line} = {amount}",
   "quoteNetSoFar": "Antes de IVA: {amount}",
   "quoteAmend": "Modificar",
