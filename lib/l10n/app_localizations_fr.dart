@@ -39244,6 +39244,68 @@ class AppLocalizationsFr extends AppLocalizations {
       'Les lignes et leur TVA sont reprises des factures regroupées ; la déclaration de TVA compte les originales une seule fois.';
 
   @override
+  String get setupAdditionCarnets => 'Carnets';
+
+  @override
+  String get setupAdditionCarnetsDesc =>
+      'Des carnets de visites prépayés, vendus et utilisés.';
+
+  @override
+  String setupAdditionConflict(String features) {
+    return 'Il faut d\'abord : $features';
+  }
+
+  @override
+  String get setupAdditionCustom =>
+      'Personnalisé : certaines de ses fonctions sont activées, d\'autres non ; il reste ainsi tant que vous ne le changez pas.';
+
+  @override
+  String get setupAdditionDoorTablet => 'Une tablette à l\'entrée';
+
+  @override
+  String get setupAdditionDoorTabletDesc =>
+      'Les membres s\'enregistrent à l\'entrée avec un badge, un QR code ou leur photo.';
+
+  @override
+  String get setupAdditionGuestPasses => 'Pass invités';
+
+  @override
+  String get setupAdditionGuestPassesDesc =>
+      'Des pass pour les invités des membres.';
+
+  @override
+  String get setupAdditionPaymentReminders => 'Relances de paiement';
+
+  @override
+  String get setupAdditionPaymentRemindersDesc =>
+      'Des relances pour les factures impayées, selon un calendrier, par e-mail.';
+
+  @override
+  String get setupAdditionReportDesign => 'Mise en page des documents';
+
+  @override
+  String get setupAdditionReportDesignDesc =>
+      'Vos propres mises en page et textes pour les factures et les lettres.';
+
+  @override
+  String get setupAdditionStock => 'Stock';
+
+  @override
+  String get setupAdditionStockDesc =>
+      'Des marchandises en stock : lots, inventaires, étiquettes et livraisons.';
+
+  @override
+  String get setupAdditionSuggested =>
+      'Proposé avec vos factures : activez-le si vous en avez besoin.';
+
+  @override
+  String get setupAdditionUnsupported =>
+      'Inconnu de cette version de l\'application : conservé tel quel.';
+
+  @override
+  String get setupAdditionsTitle => 'Ajouts';
+
+  @override
   String get setupAdvancedSettings => 'Réglages avancés';
 
   @override
