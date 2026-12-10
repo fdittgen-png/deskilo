@@ -39,6 +39,7 @@ begin
     from public.services s
     join public.workspaces w on w.id = s.workspace_id
    where s.workspace_id = v_row.workspace_id and s.id = v_row.tag_item_id and s.active and s.sellable;
-  return jsonb_build_object('ok', true, 'item', v_item);
+  -- #4472: whether an item was chosen, so an item no longer sold is said as such, not as "no item chosen"
+  return jsonb_build_object('ok', true, 'item', v_item, 'chosen', v_row.tag_item_id is not null);
 end;
 $function$

@@ -102,5 +102,6 @@
   "kiosk_tap": "Touchez une place, puis scannez-la avec l'app Deskilo pour vous enregistrer ou réserver",
   "kiosk_more": "D'autres places à ce niveau : voir l'app Deskilo",
   "st_kiosk_none": "Aucun niveau choisi pour cette borne",
-  "st_kiosk_other": "Cette carte n'est pas une borne dans Deskilo : choisissez Borne sous Appareils"
+  "st_kiosk_other": "Cette carte n'est pas une borne dans Deskilo : choisissez Borne sous Appareils",
+  "st_tag_gone": "N'est plus en vente"
 }
