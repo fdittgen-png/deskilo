@@ -36,6 +36,7 @@ import '../../features/reservations/presentation/widgets/reservation_detail_shee
         BoundReservation,
         captureBoundReservation,
         ownBookingOffers,
+        removalRequestLabel,
         reservationActionsOf,
         watchReservationPlace;
 import '../../features/reservations/presentation/widgets/reservation_status_note.dart';
@@ -266,7 +267,7 @@ class _DeskBookingPaneState extends ConsumerState<DeskBookingPane> {
         button(
           'desk-pane-delete-request',
           Icons.delete_outline,
-          l10n.reservationDeleteRequestButton,
+          removalRequestLabel(l10n, completed: r.status == ReservationStatus.completed),
           actions.requestDeletion,
         ),
     ];

@@ -295,11 +295,14 @@ class DemoTillSale {
     _s.drafts.remove(receiptId);
     final till = _s.tillOf.remove(receiptId);
     if (till != null) {
-      _t.drawer?.recordCashSale(
+      // #4867 -- the whole sale reaches the day: its cash into the drawer, the rest by card, and its tax by rate
+      _s.soldOn[receiptId] = till;
+      _t.drawer?.recordSale(
         till,
-        tenders
-            .where((t) => t.kind == 'cash')
-            .fold(0, (a, t) => a + t.amountMinor),
+        grossMinor: draft.totals.grossMinor,
+        taxMinor: draft.totals.taxMinor,
+        vatPercent: _t.vatPercent,
+        cashMinor: tenders.where((t) => t.kind == 'cash').fold(0, (a, t) => a + t.amountMinor),
         number: sold.number,
       );
     }

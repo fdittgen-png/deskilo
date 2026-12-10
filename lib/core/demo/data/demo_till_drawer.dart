@@ -88,6 +88,19 @@ class DemoTillDrawer implements TillDrawerPort {
   void recordCardSale(String tillId, int amountMinor, {String number = ''}) =>
       _cash.recordCardSale(tillId, amountMinor, number: number);
 
+  /// #4867 -- a sale on [tillId]'s open session: its cash into the drawer, all of it into the day's sales by tender and rate.
+  void recordSale(String tillId, {required int grossMinor, required int taxMinor, required int vatPercent,
+      required int cashMinor, String number = ''}) =>
+      _cash.recordSale(tillId, grossMinor: grossMinor, taxMinor: taxMinor, vatPercent: vatPercent, cashMinor: cashMinor,
+          number: number);
+
+  /// #4867 -- a correction of a sale made on [tillId].
+  void recordCorrection(String tillId, int grossMinor, {String number = ''}) =>
+      _cash.recordCorrection(tillId, grossMinor, number: number);
+
+  /// #4868 -- money given back on [tillId]: cash leaves the drawer.
+  void recordRefund(String tillId, String kind, int amountMinor) => _cash.recordRefund(tillId, kind, amountMinor);
+
   /// #4373 -- whether [sessionId] is a session still open: an offline sale is sent into it, a closed one takes nothing.
   bool sessionIsOpen(String sessionId) => _cash.sessionIsOpen(sessionId);
 

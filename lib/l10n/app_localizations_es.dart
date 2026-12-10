@@ -35406,6 +35406,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Límite de reservas alcanzado — ya tiene el máximo de reservas abiertas.';
 
   @override
+  String get reservationNotUsedRequestButton =>
+      '¿No la usó? Pedir que se quite de la factura';
+
+  @override
   String reservationNoteCheckedOutAt(String time) {
     return 'Completada: salida registrada a las $time.';
   }

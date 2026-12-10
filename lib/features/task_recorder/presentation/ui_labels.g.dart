@@ -10327,6 +10327,7 @@ Map<String, _Getter> _part20() => {
   'reportPreviewFit': (l) => l.reportPreviewFit,
   'reportSpaceCodesFooter': (l) => l.reportSpaceCodesFooter,
   'requestIgnore': (l) => l.requestIgnore,
+  'reservationNotUsedRequestButton': (l) => l.reservationNotUsedRequestButton,
   'reservationRecurring': (l) => l.reservationRecurring,
   'retentionHoldEveryIssuer': (l) => l.retentionHoldEveryIssuer,
   'roleEditorNotYourself': (l) => l.roleEditorNotYourself,

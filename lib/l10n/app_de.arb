@@ -20509,6 +20509,7 @@
     "description": "Extend flow: picked time not after the current end (#574)"
   },
   "reservationLimitError": "Reservierungslimit erreicht — Sie halten bereits die maximale Zahl offener Reservierungen.",
+  "reservationNotUsedRequestButton": "Nicht genutzt? Aus der Abrechnung nehmen lassen",
   "reservationNoteCheckedOutAt": "Abgeschlossen: ausgecheckt um {time}.",
   "@reservationNoteCheckedOutAt": {
     "placeholders": {

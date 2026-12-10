@@ -45873,6 +45873,10 @@
   "@reservationLimitError": {
     "description": "Booking error when the enforce_reservation_limit trigger (0044) rejects a reservation beyond the member's cap"
   },
+  "reservationNotUsedRequestButton": "Not used? Ask to take it off the bill",
+  "@reservationNotUsedRequestButton": {
+    "description": "#4815 the request on a completed booking that was never used (#492): it asks to take the booking off the bill, never to cancel a visit that is over"
+  },
   "reservationNoteCheckedOutAt": "Completed: checked out at {time}.",
   "@reservationNoteCheckedOutAt": {
     "description": "Reservation details: a completed stay and its check-out time",
