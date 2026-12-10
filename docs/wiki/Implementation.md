@@ -15,7 +15,7 @@
 <td width="33%" valign="top">
 <img src="images/icon-roles.svg" width="44" alt=""><br>
 <b>The rules</b><br>
-Five hard rules, a coding standard and a flag lifetime rule, kept in <code>docs/AGENT_RULES.md</code>.
+Binding coding, feature, configuration and data-integrity rules in <code>docs/AGENT_RULES.md</code> and the domain contracts.
 </td>
 <td width="33%" valign="top">
 <img src="images/icon-server.svg" width="44" alt=""><br>
@@ -52,7 +52,7 @@ See [AI project architecture](AI-Project-Architecture) for the organizational pr
 | `supabase/tests/database/` | pgTAP files, run by CI against a replayed database |
 | `test/` | `lint/` (ratchets and registry pins), `features/`, `app/`, `core/`, `a11y/`, `property/`, `perf/`, `tool/`, with fakes in `helpers/` |
 | `integration_test/` | the boot test |
-| `tool/`, `scripts/` | generators (`build_*.dart`), checkers, and the shell steps CI calls |
+| `tool/`, `scripts/` | generators (`build_*.dart`), including process catalogue and help/guide generation, checkers, and the shell steps CI calls |
 | `web/` | the browser target and the setup questionnaire (`setup.html`) |
 | `packages/` | `deskilo_push` (FCM) and `deskilo_push_foss` (no Google dependency) |
 | `assets/` | the instance bundle (`assets/instance/`), generated help, fonts |
