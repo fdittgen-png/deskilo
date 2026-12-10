@@ -16,6 +16,7 @@ import 'package:deskilo/features/me/providers/me_calendar_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../helpers/pump_app.dart';
 
@@ -47,8 +48,12 @@ class _Meetings implements MeMeetingRepository {
   @override
   Future<MeMeeting> read(String id) async => meeting;
 
+  /// #4806 -- when set, the save is refused as the server refuses it.
+  Exception? refuse;
+
   @override
   Future<String> save(MeMeetingDraft draft) async {
+    if (refuse case final e?) throw e;
     saved.add(draft);
     return 'm-new';
   }
@@ -148,6 +153,28 @@ void main() {
       );
     });
 
+    test('#4807 a link is an https address with a host and no space', () {
+      for (final bad in ['https://', 'https://my room', 'meet.example/x', 'http://meet.example']) {
+        expect(meMeetingProblems(_draft(link: bad), now: _now), {MeMeetingProblem.link}, reason: bad);
+      }
+      expect(meMeetingProblems(_draft(link: 'https://meet.example/room?id=1'), now: _now), isEmpty);
+    });
+
+    test('#4806 each refusal is its own outcome, never a "try again"', () async {
+      final meetings = _Meetings(_meeting());
+      final commands = MeMeetingCommands(meetings);
+      Future<MeMeetingSaved> refused(String code, String details) {
+        meetings.refuse = PostgrestException(message: 'refused', code: code, details: details);
+        return commands.save(_draft(), now: _now);
+      }
+
+      expect(await refused('DKN02', 'meeting_count'), MeMeetingSaved.tooMany);
+      expect(await refused('DKN02', 'meeting_past'), MeMeetingSaved.past);
+      expect(await refused('DKN04', 'meeting_not_found'), MeMeetingSaved.gone);
+      expect(await refused('DKN03', 'guest_unavailable'), MeMeetingSaved.guestUnavailable);
+      expect(await refused('XX000', ''), MeMeetingSaved.failed);
+    });
+
     test('a draft that breaks a rule is not sent', () async {
       final meetings = _Meetings(_meeting());
       final commands = MeMeetingCommands(meetings);
@@ -176,6 +203,7 @@ void main() {
     expect(saved.guests, ['u-ana']);
     expect(saved.endsAt.difference(saved.startsAt), const Duration(hours: 1));
     expect(saved.startsAt.isAfter(_now), isTrue);
+    expect(find.byKey(const ValueKey('me-meeting-end-day')), findsNothing, reason: 'the sheet closed on save');
   });
 
   testWidgets('a guest opens the meeting and accepts it; the others are named only where they may be', (tester) async {

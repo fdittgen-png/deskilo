@@ -35,7 +35,7 @@
   "meMeetingDecline": "Decline",
   "meMeetingSaveFailed": "The meeting could not be saved. Try again.",
   "meMeetingActionFailed": "That did not go through. Try again.",
-  "meMeetingGone": "This meeting is no longer in your calendar.",
+  "meMeetingGone": "This meeting is no longer there: it was called off or removed meanwhile.",
   "@meCalendarKindMeeting": {
     "description": "#4735 M3 a date of the calendar: a meeting"
   },
@@ -173,6 +173,14 @@
     "description": "#4735 M3 the meeting sheet: an answer or a calling off failed"
   },
   "@meMeetingGone": {
-    "description": "#4735 M3 the meeting sheet: the meeting is not there for the person any more (a block, never theirs)"
+    "description": "#4806 refusal: the meeting was called off or removed meanwhile."
+  },
+  "meMeetingEndDay": "Ends on",
+  "@meMeetingEndDay": {
+    "description": "#4805 the day a meeting ends, when it runs past midnight or over several days."
+  },
+  "meMeetingTooMany": "You have as many meetings to come as can be kept. Remove one before adding another.",
+  "@meMeetingTooMany": {
+    "description": "#4806 refusal: the person has the most upcoming meetings the server keeps; retrying cannot help."
   }
 }

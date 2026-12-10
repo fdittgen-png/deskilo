@@ -112,7 +112,7 @@ const _maxLength = Duration(days: 7);
 const meMeetingMaxTitle = 200;
 const meMeetingMaxPlace = 200;
 const meMeetingMaxNote = 2000;
-const _maxLink = 500;
+const meMeetingMaxLink = 500;
 
 /// How long a new meeting lasts until its organiser says otherwise.
 const meMeetingDefaultLength = Duration(hours: 1);
@@ -134,11 +134,17 @@ Set<MeMeetingProblem> meMeetingProblems(MeMeetingDraft draft, {required DateTime
       MeMeetingProblem.ends,
     if (!keptTimes && (draft.startsAt.isBefore(now.subtract(const Duration(hours: 1))) || !draft.endsAt.isAfter(now)))
       MeMeetingProblem.starts,
-    if (link.isNotEmpty && (!link.startsWith('https://') || link.length > _maxLink)) MeMeetingProblem.link,
+    if (link.isNotEmpty && (!meMeetingLinkIsAddress(link) || link.length > meMeetingMaxLink)) MeMeetingProblem.link,
     if (draft.place.length > meMeetingMaxPlace) MeMeetingProblem.place,
     if (draft.note.length > meMeetingMaxNote) MeMeetingProblem.note,
     if (draft.guests.toSet().length > meMeetingMaxGuests) MeMeetingProblem.guests,
   };
+}
+
+/// #4807 -- a meeting link is an https address with a host and no space: `https://` alone or `https://my room` is not.
+bool meMeetingLinkIsAddress(String link) {
+  final uri = Uri.tryParse(link);
+  return !link.contains(RegExp(r'\s')) && uri != null && uri.scheme == 'https' && uri.host.isNotEmpty;
 }
 
 /// The person's meetings, read and set for the person only.

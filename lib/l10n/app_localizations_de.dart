@@ -25381,6 +25381,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get meMeetingDecline => 'Ablehnen';
 
   @override
+  String get meMeetingEndDay => 'Endet am';
+
+  @override
   String get meMeetingEndsAfter =>
       'Eine Besprechung endet nach ihrem Beginn, innerhalb einer Woche.';
 
@@ -25396,7 +25399,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get meMeetingGone =>
-      'Diese Besprechung ist nicht mehr in Ihrem Kalender.';
+      'Dieses Treffen gibt es nicht mehr: Es wurde inzwischen abgesagt oder entfernt.';
 
   @override
   String get meMeetingGuestSearch => 'Nach Namen suchen';
@@ -25468,6 +25471,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get meMeetingTooLong => 'Das ist zu lang.';
+
+  @override
+  String get meMeetingTooMany =>
+      'Sie haben so viele kommende Treffen, wie möglich sind. Entfernen Sie eines, bevor Sie ein weiteres hinzufügen.';
 
   @override
   String get meMeetingTooManyGuests => 'Höchstens 50 Gäste.';

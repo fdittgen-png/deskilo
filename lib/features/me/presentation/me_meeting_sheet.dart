@@ -82,7 +82,13 @@ class _MeetingBody extends ConsumerWidget {
         ListTile(
           leading: const Icon(Icons.schedule_outlined),
           title: Text(format.date(m.startsAt)),
-          subtitle: Text(l10n.meMeetingFromTo(format.time(m.startsAt), format.time(m.endsAt))),
+          // #4805 -- an end on another day names that day
+          subtitle: Text(
+            l10n.meMeetingFromTo(
+              format.time(m.startsAt),
+              _sameDay(m.startsAt, m.endsAt) ? format.time(m.endsAt) : '${format.date(m.endsAt)} ${format.time(m.endsAt)}',
+            ),
+          ),
         ),
         if (m.place.isNotEmpty) ListTile(leading: const Icon(Icons.place_outlined), title: Text(m.place)),
         if (m.link.isNotEmpty) ListTile(leading: const Icon(Icons.link), title: SelectableText(m.link)),
@@ -186,3 +192,9 @@ String _answerWord(AppLocalizations l10n, MeMeetingAnswer a) => switch (a) {
   MeMeetingAnswer.declined => l10n.meMeetingAnswerDeclined,
   MeMeetingAnswer.unknown => '',
 };
+
+/// Whether [a] and [b] fall on the same day of the person's wall clock.
+bool _sameDay(DateTime a, DateTime b) {
+  final x = a.toLocal(), y = b.toLocal();
+  return x.year == y.year && x.month == y.month && x.day == y.day;
+}
