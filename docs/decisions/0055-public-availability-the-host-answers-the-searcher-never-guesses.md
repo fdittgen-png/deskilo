@@ -1,7 +1,8 @@
 # ADR 0055 — Public availability and comparable offers: the host answers, the searcher never guesses
 
-Status: proposed (#2833 slice 1), 10 December 2026. Extends the public-network protocol (#1847, #2551, #2555) and the
-public document (#2832, #3553). Decision 2 of #2833 (11 November 2026) is binding here.
+**Status:** accepted · **Date:** 2026-12-10 · **Refs:** #2833, #2834, #2835, #3553, #3643, #2832, #2551, #2555, #1847
+
+Extends the public-network protocol and the public document. Decision 2 of #2833 (11 November 2026) is binding here.
 
 ## Context
 
