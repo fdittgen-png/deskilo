@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>DesKilo menu — today and proposed</title>
+<style>
+:root{--bg:#f6f1ee;--ink:#1f1a17;--mute:#6f625b;--line:#d9cdc5;--sel:#ebd9c6;--rust:#b23a12;--page:#fff}
+*{box-sizing:border-box}body{margin:0;font:14px/1.3 Roboto,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#e9e4e0;padding:20px 24px}
+h1{font-size:18px;margin:0 0 4px}p.sub{margin:0 0 16px;color:var(--mute)}
+.cols{display:flex;gap:28px;align-items:flex-start}
+.col h2{font-size:13px;font-weight:600;margin:0 0 8px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.col h2 b{color:var(--ink)}
+.side{width:272px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px;height:810px;overflow:hidden;position:relative}
+.head{padding:6px 16px 10px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.head .biz{font-size:19px;font-weight:500}.head .me{color:var(--mute);font-size:12.5px;margin-top:6px}
+.row{display:flex;align-items:center;height:44px;border-radius:10px;padding:0 12px 0 14px;position:relative}
+.row .ic{width:22px;height:22px;border:1.6px solid #4a403a;border-radius:5px;margin-right:16px;flex:none;opacity:.8}
+.row .lb{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
+.row .ch{width:9px;height:9px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);margin:-4px 8px 0 8px;flex:none}
+.row .ch.up{transform:rotate(-135deg);margin-top:4px}
+.row.sel{background:var(--sel)}
+.bd{background:#1565d8;color:#fff;border-radius:9px;font-size:11px;padding:1px 6px;margin-left:6px}
+.sep{height:1px;background:var(--line);margin:6px 0}
+/* today */
+.old .ch.open{border-color:var(--rust)}
+.old .lvl{height:36px;padding-left:52px}.old .lvl .lb{font-size:12px;color:var(--mute);font-weight:400}
+.old .grp .lb{padding-left:4px}
+/* proposed */
+.new .sec{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding:12px 14px 4px}
+.new .mod.open .lb{font-weight:700}
+.new .kids{margin-left:25px;border-left:1.5px solid var(--line);padding-left:0}
+.new .kid{height:34px;padding-left:27px;border-radius:0 10px 10px 0}
+.new .kid .lb{font-weight:400}
+.new .kid.sel{background:var(--sel);box-shadow:-1.5px 0 0 var(--rust)}
+.new .kid.sel .lb{font-weight:600}
+.new .fold .lb{color:var(--ink)}
+.new .fold .n{color:var(--mute);font-size:12px;margin-right:2px}
+.new .kids .kids{margin-left:27px}.new .kids .kids .kid{padding-left:16px}
+.note{width:300px;font-size:13px}.note li{margin:0 0 9px}.note code{background:#fff;padding:0 3px;border-radius:3px}
+.tag{position:absolute;right:-6px;font-size:11px;color:var(--rust);background:#fff;border:1px solid var(--rust);border-radius:4px;padding:0 4px}
+</style></head><body>
+<h1>The business menu — today and proposed</h1>
+<p class="sub">Owner, Atelier du Marché, desk sidebar 272 px, "Classes and appointments" open on Roster. Same entries on both sides.</p>
+<div class="cols">
+ <div class="col"><h2><b>Today</b> — build 068a00124</h2><div class="side old" id="old"></div></div>
+ <div class="col"><h2><b>Proposed</b> — Setup folded</h2><div class="side new" id="new1"></div></div>
+ <div class="col"><h2><b>Proposed</b> — Setup open</h2><div class="side new" id="new2"></div></div>
+ <div class="col note"><h2><b>What changes</b></h2><ol>
+  <li><b>Indentation says the level.</b> Icon = first level. A module's pages have no icon and start in the column of its title, beside a guide line. Today they start left of their own parent.</li>
+  <li><b>One fold, not two.</b> A module's daily pages follow its title directly. <i>Operations</i> is no heading any more. <i>Reports</i> and <i>Setup</i> are rows of the module, drawn as its other rows, with the number they hold.</li>
+  <li><b>Three named parts.</b> The person's activities, then <i>Manage</i> (the modules), then <i>This space</i>.</li>
+  <li><b>A module is complete.</b> Timetable is back under Classes and appointments, also when it is one of the main activities; Members is under People &amp; access.</li>
+  <li><b>One open module</b>, one highlighted row, chevrons in one quiet colour. A title wraps; it is never cut.</li>
+  <li><b>The business stays in view</b>: name and Back to Me do not scroll.</li></ol></div>
+</div>
+<script>
+const main=[["Overview"],["Calendar",6],["Reserve"],["Timetable"],["Till"],["Classes"],["What needs you"],["Members"],["My finances",2],["Task wizard"]];
+const mods=["Reporting","People & access","Classes and appointments","Sales & collections","Purchases & suppliers","Stock","Cash & accounting","Workspace setup"];
+const foot=["Document library","Privacy & data","Settings"];
+const row=(l,o={})=>`<div class="row ${o.c||''}">${o.noic?'':'<span class="ic"></span>'}<span class="lb">${l}</span>${o.n?`<span class="n">${o.n}</span>`:''}${o.b?`<span class="bd">${o.b}</span>`:''}${o.ch?`<span class="ch ${o.ch}"></span>`:''}</div>`;
+const head='<div class="head"><div class="biz">Atelier du Marché ▾</div><div class="me">‹ Back to Me · My places</div></div>';
+// today: scrolled as on screen when the group is open
+let o='<div style="margin-top:-250px">'+head+main.map(m=>row(m[0],{b:m[1]})).join('')+'<div class="sep"></div>';
+mods.forEach(m=>{const open=m.startsWith('Classes');o+=row(m,{c:'grp',ch:open?'up open':'x'});
+ if(open)o+=row('Operations',{c:'lvl',noic:1,ch:'up open'})+row('Roster',{c:'sel'})+row('Week planner')+row('Setup',{c:'lvl',noic:1,ch:'up open'})+row('Session rooms')+row('Practitioners')+row('Passes and memberships');
+ if(m==='Reporting')o+='<div class="sep"></div>';});
+o+='<div class="sep"></div>'+foot.map(f=>row(f)).join('')+'</div>';document.getElementById('old').innerHTML=o;
+function neu(setupOpen,sel){let h=head;
+ [["Overview"],["Calendar",6],["Reserve"],["Classes"],["Till"],["What needs you"],["My finances",2]].forEach(m=>h+=row(m[0],{b:m[1]}));
+ h+='<div class="sec">Manage</div>';
+ mods.forEach(m=>{const open=m.startsWith('Classes');
+  h+=`<div class="row mod ${open?'open':''}" style="${open?'height:auto;min-height:44px':''}"><span class="ic"></span><span class="lb" style="${open?'white-space:normal':''}">${m}</span><span class="ch ${open?'up':''}"></span></div>`;
+  if(open){h+='<div class="kids">'+['Roster','Week planner','Timetable'].map(k=>row(k,{c:'kid '+(k===sel?'sel':''),noic:1})).join('');
+   h+=row('Setup',{c:'kid fold',noic:1,n:setupOpen?'':'3',ch:setupOpen?'up':'x'});
+   if(setupOpen)h+='<div class="kids">'+['Session rooms','Practitioners','Passes and memberships'].map(k=>row(k,{c:'kid '+(k===sel?'sel':''),noic:1})).join('')+'</div>';
+   h+='</div>';}});
+ h+='<div class="sec">This space</div>'+["Task wizard",...foot].map(f=>row(f)).join('');return h;}
+document.getElementById('new1').innerHTML=neu(false,'Roster');document.getElementById('new2').innerHTML=neu(true,'Practitioners');
+</script></body></html>
