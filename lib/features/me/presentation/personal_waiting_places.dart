@@ -15,19 +15,20 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/theme/personal_theme.dart';
+import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/open_modal.dart';
 import '../application/personal_commitments.dart';
 import '../domain/personal_commitment.dart';
 
 /// The waiting places of Next up, with their heading; nothing when there are none.
 class PersonalWaitingPlaces extends StatelessWidget {
-  const PersonalWaitingPlaces({super.key, required this.places, required this.format, required this.onChanged});
+  const PersonalWaitingPlaces({super.key, required this.places, required this.format, required this.afterChange});
 
   final List<PersonalWaitingPlace> places;
   final AppFormat format;
 
   /// Called after a place was given up or taken, so the lists are read again.
-  final VoidCallback onChanged;
+  final VoidCallback afterChange;
 
   @override
   Widget build(BuildContext context) {
@@ -39,18 +40,18 @@ class PersonalWaitingPlaces extends StatelessWidget {
       children: [
         const SizedBox(height: AppSpacing.md),
         Text(context.l10n.meWaitingTitle, style: theme.textTheme.titleSmall?.strong),
-        for (final p in places) _WaitingRow(place: p, format: format, onChanged: onChanged),
+        for (final p in places) _WaitingRow(place: p, format: format, afterChange: afterChange),
       ],
     );
   }
 }
 
 class _WaitingRow extends ConsumerStatefulWidget {
-  const _WaitingRow({required this.place, required this.format, required this.onChanged});
+  const _WaitingRow({required this.place, required this.format, required this.afterChange});
 
   final PersonalWaitingPlace place;
   final AppFormat format;
-  final VoidCallback onChanged;
+  final VoidCallback afterChange;
 
   @override
   ConsumerState<_WaitingRow> createState() => _WaitingRowState();
@@ -115,13 +116,16 @@ class _WaitingRowState extends ConsumerState<_WaitingRow> {
     Future<SessionCommandOutcome> Function(SessionBookingCommands commands) act, {
     required String done,
   }) async {
-    final messenger = ScaffoldMessenger.maybeOf(context);
-    final failed = context.l10n.myReservationsActionFailed;
     setState(() => _busy = true);
     final outcome = await act(ref.read(mySessionCommandsProvider(widget.place.host)));
-    if (outcome is SessionCommandDone) widget.onChanged();
-    messenger?.showSnackBar(SnackBar(content: Text(outcome is SessionCommandDone ? done : failed)));
-    if (mounted) setState(() => _busy = false);
+    if (outcome is SessionCommandDone) widget.afterChange();
+    if (!mounted) return;
+    if (outcome is SessionCommandDone) {
+      AppSnack.success(context, done);
+    } else {
+      AppSnack.error(context, context.l10n.myReservationsActionFailed);
+    }
+    setState(() => _busy = false);
   }
 
   @override

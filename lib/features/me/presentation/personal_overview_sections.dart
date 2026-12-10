@@ -205,7 +205,7 @@ class _NextBody extends ConsumerWidget {
         PersonalWaitingPlaces(
           places: waitingPlacesOf(sessions, ref.watch(clockProvider).now()),
           format: format,
-          onChanged: () => ref.invalidate(mySessionsComposerProvider(query)),
+          afterChange: () => ref.invalidate(mySessionsComposerProvider(query)),
         ),
       ],
     );

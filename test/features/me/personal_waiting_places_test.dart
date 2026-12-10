@@ -88,7 +88,7 @@ Future<(_Port, List<String>)> _pump(WidgetTester tester, List<PersonalWaitingPla
         supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: SingleChildScrollView(
-            child: PersonalWaitingPlaces(places: places, format: _format, onChanged: () {}),
+            child: PersonalWaitingPlaces(places: places, format: _format, afterChange: () {}),
           ),
         ),
       ),
