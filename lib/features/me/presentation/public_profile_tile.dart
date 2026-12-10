@@ -53,6 +53,7 @@ class PublicProfileTile extends ConsumerWidget {
       context,
       domain: 'me',
       message: 'publish public profile failed',
+      errorText: context.l10n.publicProfileChangeFailed,
       action: () => ref.read(meActionsProvider).publishProfile(publish: publish),
     );
     if (done) ref.invalidate(myPublicProfileProvider);

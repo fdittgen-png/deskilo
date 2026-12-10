@@ -3,13 +3,22 @@ import 'package:flutter/material.dart';
 
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/text/text_limits.dart';
+import '../../../core/ui/form_kit.dart';
 
-/// Asks for the name of one of my groups; pops the name typed, or null.
+/// Asks for the name of one of my groups; pops the name, trimmed, or null. #4810 -- a blank name, or one another group
+/// already has ([taken]), is refused here with its reason, never dropped after the dialog closed.
 class GroupNameDialog extends StatefulWidget {
-  const GroupNameDialog({super.key, this.initial = ''});
+  const GroupNameDialog({
+    super.key,
+    this.initial = '',
+    required this.taken,
+  });
 
   /// The current name when renaming; empty for a new group.
   final String initial;
+
+  /// Whether another group (one of mine, or a fixed one by the name it shows) already has the name.
+  final bool Function(String name) taken;
 
   @override
   State<GroupNameDialog> createState() => _GroupNameDialogState();
@@ -17,6 +26,19 @@ class GroupNameDialog extends StatefulWidget {
 
 class _GroupNameDialogState extends State<GroupNameDialog> {
   late final _name = TextEditingController(text: widget.initial);
+  String? _problem;
+
+  void _save() {
+    final l10n = context.l10n;
+    final clean = _name.text.trim();
+    final problem = clean.isEmpty
+        ? l10n.groupNameNeeded
+        : widget.taken(clean)
+        ? l10n.groupNameTaken
+        : null;
+    if (problem != null) return setState(() => _problem = problem);
+    Navigator.of(context).pop(clean);
+  }
 
   @override
   void dispose() {
@@ -28,14 +50,21 @@ class _GroupNameDialogState extends State<GroupNameDialog> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return AlertDialog(
-      title: Text(l10n.groupRenameTitle),
-      content: TextField(
+      title: Text(
+        widget.initial.isEmpty ? l10n.groupNewTitle : l10n.groupRenameTitle,
+      ),
+      content: AppTextField(
         key: const ValueKey('me-group-name-field'),
         controller: _name,
+        label: l10n.groupNameLabel,
         autofocus: true,
         maxLength: TextLimits.meGroupName,
         textCapitalization: TextCapitalization.sentences,
-        onSubmitted: (v) => Navigator.of(context).pop(v),
+        error: _problem,
+        onChanged: (_) {
+          if (_problem != null) setState(() => _problem = null);
+        },
+        onSubmitted: (_) => _save(),
       ),
       actions: [
         TextButton(
@@ -45,7 +74,7 @@ class _GroupNameDialogState extends State<GroupNameDialog> {
         ),
         FilledButton(
           key: const ValueKey('me-group-save'),
-          onPressed: () => Navigator.of(context).pop(_name.text),
+          onPressed: _save,
           child: Text(l10n.commonSave),
         ),
       ],

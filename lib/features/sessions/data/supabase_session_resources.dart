@@ -122,42 +122,28 @@ class SupabaseSessionResources implements SessionResourceRepository {
     );
   }
 
+  /// #4798 -- the practitioner, its services and its week and exceptions in one call (1148): all of it is kept, or none
+  /// of it, so a connection lost halfway never leaves the practitioner without its hours.
   @override
   Future<SessionPractitioner> savePractitioner(String workspaceId, PractitionerDraft draft, {String? id}) async {
-    final values = {'display_name': draft.displayName.trim(), 'public_lines': draft.publicLines.trim()};
-    final row = id == null
-        ? await _client.from(_practitioners).insert({'workspace_id': workspaceId, ...values}).select().single()
-        : await _client.from(_practitioners).update(values).eq('id', id).eq('workspace_id', workspaceId).select().single();
-    final saved = JsonReader.of(row, context: _practitioners).string('id');
-    await _client.from(_services).delete().eq('workspace_id', workspaceId).eq('practitioner_id', saved);
-    if (draft.serviceIds.isNotEmpty) {
-      await _client.from(_services).insert([
-        for (final s in draft.serviceIds) {'workspace_id': workspaceId, 'practitioner_id': saved, 'service_id': s},
-      ]);
-    }
-    // the week and its exceptions are written whole: what the sheet holds is what the practitioner keeps
-    await _client.from(_hours).delete().eq('workspace_id', workspaceId).eq('practitioner_id', saved);
-    if (draft.hours.isNotEmpty || draft.exceptions.isNotEmpty) {
-      await _client.from(_hours).insert([
+    final saved = await _client.rpc<String>('session_practitioner_save_v1', params: {
+      'p_workspace_id': workspaceId,
+      'p_id': id,
+      'p_display_name': draft.displayName.trim(),
+      'p_public_lines': draft.publicLines.trim(),
+      'p_service_ids': [...draft.serviceIds],
+      'p_hours': [
         for (final h in draft.hours)
-          {
-            'workspace_id': workspaceId,
-            'practitioner_id': saved,
-            'weekday': h.weekday,
-            'starts': clockFromMinutes(h.startMinute),
-            'ends': clockFromMinutes(h.endMinute),
-          },
+          {'weekday': h.weekday, 'starts': clockFromMinutes(h.startMinute), 'ends': clockFromMinutes(h.endMinute)},
         for (final e in draft.exceptions)
           {
-            'workspace_id': workspaceId,
-            'practitioner_id': saved,
             'on_date': isoDay(e.day),
             'starts': clockFromMinutes(e.startMinute),
             'ends': clockFromMinutes(e.endMinute),
             'available': e.available,
           },
-      ]);
-    }
+      ],
+    });
     return (await practitioners(workspaceId)).firstWhere((p) => p.id == saved);
   }
 

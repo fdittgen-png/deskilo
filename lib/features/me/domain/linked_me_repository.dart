@@ -12,10 +12,13 @@ abstract interface class LinkedMeRepository {
   /// `my_visibility()` on [source]: what people on that server see of me.
   Future<MyVisibility> visibility(String source);
 
-  /// `set_visibility` on [source].
+  /// The audience of [field] on [source]. #4810 -- with [expected], the write is checked: refused with
+  /// `VisibilityConflict` when the server holds another choice than the one the person saw (a server without the checked
+  /// writer takes it as before).
   Future<void> setVisibility(
     String source,
     VisibilityField field,
-    FieldAudience audience,
-  );
+    FieldAudience audience, {
+    FieldAudience? expected,
+  });
 }

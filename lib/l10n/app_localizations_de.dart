@@ -5994,6 +5994,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get blockedPeopleTitle => 'Blockierte Personen';
 
   @override
+  String get blockedUnblockFailed =>
+      'Diese Person konnte nicht entsperrt werden. Versuchen Sie es erneut.';
+
+  @override
+  String get blockedUnnamed => 'Person ohne Namen';
+
+  @override
   String get boardCashierAsks => 'Bittet um einen Kassierer';
 
   @override
@@ -16583,7 +16590,19 @@ class AppLocalizationsDe extends AppLocalizations {
   String get groupMakeAdmin => 'Zum Admin machen';
 
   @override
+  String get groupNameLabel => 'Name';
+
+  @override
+  String get groupNameNeeded => 'Geben Sie der Gruppe einen Namen.';
+
+  @override
+  String get groupNameTaken => 'Eine Gruppe hat diesen Namen schon.';
+
+  @override
   String get groupNeedsPeople => 'Fügen Sie mindestens eine Person hinzu.';
+
+  @override
+  String get groupNewTitle => 'Neue Gruppe';
 
   @override
   String get groupPeople => 'Personen der Gruppe';
@@ -31539,6 +31558,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get publicPersonUnavailable => 'Dieses Profil ist nicht öffentlich.';
+
+  @override
+  String get publicProfileChangeFailed =>
+      'Ihr öffentliches Profil konnte nicht geändert werden. Versuchen Sie es erneut.';
 
   @override
   String get publicProfileContacts => 'Kontaktmöglichkeiten';
