@@ -272,6 +272,89 @@
         }
       }
     },
+    "/rest/v1/rpc/public_availability_read": {
+      "post": {
+        "operationId": "directoryAvailabilityRead",
+        "summary": "Ask one published business whether a resource type is available for a party in an interval: one status, the host's own clock and time zone, and its offers. Reserves nothing.",
+        "x-deskilo-operation": "directory.availability.read",
+        "x-deskilo-surface": "public",
+        "x-deskilo-principal": "anonymous",
+        "x-deskilo-mutation": "read",
+        "x-deskilo-features": [
+          "publicListings"
+        ],
+        "x-deskilo-limits": {
+          "timeout_seconds": 12
+        },
+        "x-deskilo-cardinality": "one",
+        "security": [
+          {
+            "publishableKey": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "p_workspace",
+                  "p_from",
+                  "p_to",
+                  "p_resource",
+                  "p_party_size"
+                ],
+                "properties": {
+                  "p_workspace": {
+                    "type": "string",
+                    "format": "uuid",
+                    "x-sql-type": "uuid"
+                  },
+                  "p_from": {
+                    "type": "string",
+                    "format": "date-time",
+                    "x-sql-type": "timestamp with time zone"
+                  },
+                  "p_to": {
+                    "type": "string",
+                    "format": "date-time",
+                    "x-sql-type": "timestamp with time zone"
+                  },
+                  "p_resource": {
+                    "type": "string",
+                    "x-sql-type": "text"
+                  },
+                  "p_party_size": {
+                    "type": "integer",
+                    "x-sql-type": "integer"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The allow-listed answer",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AvailabilityAnswer"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No or an invalid publishable key"
+          },
+          "400": {
+            "description": "A refusal: PostgREST error body with the SQL message"
+          }
+        }
+      }
+    },
     "/rest/v1/rpc/register_public_directory": {
       "post": {
         "operationId": "directorySourcesRegister",
@@ -789,6 +872,9 @@
           "lifecycle": {
             "$ref": "#/components/schemas/OperationLifecycle"
           },
+          "limits": {
+            "$ref": "#/components/schemas/OperationLimits"
+          },
           "must_understand": {
             "type": "array",
             "items": {
@@ -849,6 +935,164 @@
           "note": {
             "type": "string",
             "maxLength": 4000
+          }
+        }
+      },
+      "OperationLimits": {
+        "description": "#2833: the bounds an installation applies to one operation, published so a client asks within them. The installation's own configuration, never constants of the protocol.",
+        "type": "object",
+        "additionalProperties": true,
+        "required": [],
+        "properties": {
+          "max_interval_days": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "answer_ttl_seconds": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "reads_per_minute": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      },
+      "AvailabilityAnswer": {
+        "description": "#2833 (ADR 0055): the host's answer to one availability question, one status and never a mix. available: offers follow; unavailable: the host checked and nothing of that type fits; unsupported: the host does not answer this type or this question; too_wide: the interval is outside the published bounds; rate_limited: asked too often, retry_after seconds. Always the host's own checked_at, expires_at and time zone, and what it did not check (the booking flow revalidates those). Never bookings, names or place ids.",
+        "type": "object",
+        "additionalProperties": true,
+        "required": [
+          "status",
+          "checked_at",
+          "expires_at",
+          "time_zone"
+        ],
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "available",
+              "unavailable",
+              "unsupported",
+              "too_wide",
+              "rate_limited"
+            ]
+          },
+          "checked_at": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+          },
+          "time_zone": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "retry_after": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "not_checked": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 200
+            }
+          },
+          "offers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AvailabilityOffer"
+            },
+            "maxItems": 12
+          },
+          "must_understand": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Terms the reader must understand; an unknown one refuses the record."
+          }
+        },
+        "x-must-understand": "must_understand"
+      },
+      "AvailabilityOffer": {
+        "description": "#2833: one offer of an available answer, with the terms its price is compared by (each only when the business states it). certainty: quoted for this interval until valid_until, or indicative (a list price). Nothing is converted.",
+        "type": "object",
+        "additionalProperties": true,
+        "required": [
+          "name",
+          "amount_minor",
+          "currency",
+          "tax_treatment",
+          "certainty",
+          "resource"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "amount_minor": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "tax_treatment": {
+            "type": "string",
+            "enum": [
+              "included",
+              "excluded",
+              "none"
+            ]
+          },
+          "certainty": {
+            "type": "string",
+            "enum": [
+              "quoted",
+              "indicative"
+            ]
+          },
+          "valid_until": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "(Z|[+-]\\d{2}:\\d{2})$"
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "session",
+              "day",
+              "month"
+            ]
+          },
+          "duration_minutes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "resource": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "party_size": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "eligibility": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "fees_minor": {
+            "type": "integer",
+            "minimum": 0
           }
         }
       }

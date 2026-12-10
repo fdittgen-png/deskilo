@@ -533,6 +533,10 @@
         "lifecycle": {
           "type": "object",
           "schema": "OperationLifecycle"
+        },
+        "limits": {
+          "type": "object",
+          "schema": "OperationLimits"
         }
       }
     },
@@ -568,6 +572,133 @@
         "note": {
           "type": "text",
           "maxLength": 4000
+        }
+      }
+    },
+    "OperationLimits": {
+      "description": "#2833: the bounds an installation applies to one operation, published so a client asks within them. The installation's own configuration, never constants of the protocol.",
+      "fields": {
+        "max_interval_days": {
+          "type": "integer",
+          "min": 1
+        },
+        "answer_ttl_seconds": {
+          "type": "integer",
+          "min": 1
+        },
+        "reads_per_minute": {
+          "type": "integer",
+          "min": 1
+        }
+      }
+    },
+    "AvailabilityAnswer": {
+      "description": "#2833 (ADR 0055): the host's answer to one availability question, one status and never a mix. available: offers follow; unavailable: the host checked and nothing of that type fits; unsupported: the host does not answer this type or this question; too_wide: the interval is outside the published bounds; rate_limited: asked too often, retry_after seconds. Always the host's own checked_at, expires_at and time zone, and what it did not check (the booking flow revalidates those). Never bookings, names or place ids.",
+      "must_understand": "must_understand",
+      "fields": {
+        "status": {
+          "type": "enum",
+          "required": true,
+          "values": [
+            "available",
+            "unavailable",
+            "unsupported",
+            "too_wide",
+            "rate_limited"
+          ]
+        },
+        "checked_at": {
+          "type": "datetime",
+          "required": true
+        },
+        "expires_at": {
+          "type": "datetime",
+          "required": true
+        },
+        "time_zone": {
+          "type": "text",
+          "required": true,
+          "maxLength": 64
+        },
+        "retry_after": {
+          "type": "integer",
+          "min": 1
+        },
+        "not_checked": {
+          "type": "string_list"
+        },
+        "offers": {
+          "type": "array",
+          "items": "AvailabilityOffer",
+          "maxItems": 12
+        }
+      }
+    },
+    "AvailabilityOffer": {
+      "description": "#2833: one offer of an available answer, with the terms its price is compared by (each only when the business states it). certainty: quoted for this interval until valid_until, or indicative (a list price). Nothing is converted.",
+      "fields": {
+        "name": {
+          "type": "text",
+          "required": true,
+          "maxLength": 80
+        },
+        "amount_minor": {
+          "type": "integer",
+          "required": true,
+          "min": 0
+        },
+        "currency": {
+          "type": "currency",
+          "required": true
+        },
+        "tax_treatment": {
+          "type": "enum",
+          "required": true,
+          "values": [
+            "included",
+            "excluded",
+            "none"
+          ]
+        },
+        "certainty": {
+          "type": "enum",
+          "required": true,
+          "values": [
+            "quoted",
+            "indicative"
+          ]
+        },
+        "valid_until": {
+          "type": "datetime"
+        },
+        "unit": {
+          "type": "enum",
+          "values": [
+            "session",
+            "day",
+            "month"
+          ]
+        },
+        "duration_minutes": {
+          "type": "integer",
+          "min": 0
+        },
+        "resource": {
+          "type": "text",
+          "required": true,
+          "maxLength": 40
+        },
+        "party_size": {
+          "type": "integer",
+          "min": 1
+        },
+        "eligibility": {
+          "type": "text",
+          "maxLength": 40
+        },
+        "fees_minor": {
+          "type": "integer",
+          "min": 0
         }
       }
     }
@@ -745,6 +876,53 @@
       ],
       "requires": [],
       "baseline": true
+    },
+    {
+      "id": "directory.availability.read",
+      "summary": "Ask one published business whether a resource type is available for a party in an interval: one status, the host's own clock and time zone, and its offers. Reserves nothing.",
+      "surface": "public",
+      "principal": "anonymous",
+      "binding": {
+        "kind": "rpc",
+        "method": "POST",
+        "rpc": "public_availability_read",
+        "params": {
+          "p_workspace": "uuid",
+          "p_from": "timestamp with time zone",
+          "p_to": "timestamp with time zone",
+          "p_resource": "text",
+          "p_party_size": "integer"
+        }
+      },
+      "limits": {
+        "timeout_seconds": 12
+      },
+      "published_limits": {
+        "max_interval_days": 31,
+        "answer_ttl_seconds": 300,
+        "reads_per_minute": 60
+      },
+      "output": {
+        "schema": "AvailabilityAnswer",
+        "cardinality": "one"
+      },
+      "mutation": "read",
+      "features": [
+        "publicListings"
+      ],
+      "versions": [
+        1
+      ],
+      "requires": [],
+      "baseline": false,
+      "absent": "PGRST202 (no such function), or not in the descriptor: the host does not answer availability (unsupported, never unavailable)",
+      "consumers": [
+        "lib/features/directory/data/public_availability_client.dart"
+      ],
+      "tests": [
+        "test/features/directory/public_availability_client_test.dart",
+        "supabase/tests/database/744_public_availability_read.sql"
+      ]
     },
     {
       "id": "publication.page.read",

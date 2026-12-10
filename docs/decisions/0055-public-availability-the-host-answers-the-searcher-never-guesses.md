@@ -48,7 +48,9 @@ One status, never a mix:
 - `available` — offers follow;
 - `unavailable` — the host checked and nothing of that type fits;
 - `unsupported` — the host does not answer this resource type, or this question;
-- `too_wide` — the interval is outside the host's published bounds.
+- `too_wide` — the interval is outside the host's published bounds;
+- `rate_limited` — the business was asked more often than its published reads per minute; `retry_after` says when to
+  ask again (added with slice 3, #2833).
 
 Always: `checked_at` and `expires_at` (the host's own clock), and the host's time zone.
 

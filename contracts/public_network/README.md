@@ -52,5 +52,19 @@ to own the existing hours settings.
 The contract for a host-answered availability read and for comparing published offers is
 [ADR 0055](../../docs/decisions/0055-public-availability-the-host-answers-the-searcher-never-guesses.md): the host is
 the only authority, the read is a capability the host advertises, and two prices stand side by side only under the
-full key of currency, unit and covered time, resource, party size, eligibility, tax and mandatory fees. No operation
-of this catalogue carries it yet.
+full key of currency, unit and covered time, resource, party size, eligibility, tax and mandatory fees.
+
+`directory.availability.read` (`public_availability_read`) is that read. It is anonymous and takes five arguments:
+the business's card id, `from` and `to` with an offset, the resource type and the party size. It answers one status:
+`available`, `unavailable`, `unsupported`, `too_wide` or `rate_limited`. The answer always carries the host's
+`checked_at`, `expires_at` and time zone, and `available` carries the host's public services of that type as
+indicative offers. The host answers the types it books as places (`desk`, `meeting_room`, `parking`, `office`) when
+it publishes a service for that type, and checks for each place:
+
+- whether it is blocked;
+- whether a booking overlaps the interval.
+
+It does not check opening hours, booking rules, quotas, eligibility or approval, and names them in `not_checked`; the
+booking flow revalidates them. The descriptor lists the read with its `limits`: `max_interval_days`,
+`answer_ttl_seconds` and `reads_per_minute` per business. A client asks within them. The answer never contains a
+booking, a name or a place id, and nothing about the caller is stored.

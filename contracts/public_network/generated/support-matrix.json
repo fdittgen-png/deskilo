@@ -44,6 +44,14 @@
       "requires": [],
       "baseline": true
     },
+    "directory.availability.read": {
+      "surface": "public",
+      "versions": [
+        1
+      ],
+      "requires": [],
+      "baseline": false
+    },
     "publication.page.read": {
       "surface": "management",
       "versions": [
@@ -220,19 +228,19 @@
   ],
   "hashes": {
     "sources": {
-      "contracts/public_network/operations.json": "3f09dc3d24203023ecb414a763baca307f2e9322f58e310fcf2bcecb31df593c",
+      "contracts/public_network/operations.json": "3c88bee16fe9d71ca89c2bd7e752dd44df2206ce5f1031ed706d507a8f462ac5",
       "contracts/public_network/support.json": "8457a89593641d6ef7fe028be57520f5884deb49ca28d69ba265f54b1cf85585"
     },
     "artifacts": {
-      "lib/core/public_network/public_network_operations.dart": "0ec90a6fc847eecf1fc36c1a8bea8b1ed526a0baa909539dbed6eb8145657bf4",
-      "public_network_descriptor()": "12e9358680bb9028ce51768e58c7febd6fe9a8919aa44ec4f92e12cd3c3fa269"
+      "lib/core/public_network/public_network_operations.dart": "468f563c1722ea6466d3cd7f3c05923d06f116d773f6cdbf23ed6fb44655db83",
+      "public_network_descriptor()": "1575f6e37aa6288638a2e6818f610be43e260faab5669fbedc91a3d2506e8ecd"
     },
     "evidence": {
       "supabase/tests/database/130_public_network_negotiation.sql": "1e9e84cc05cacff545b9e686c65d14066fdacf49fd15a48fd797c53fc953acb8",
       "test/core/public_network/public_network_codec_test.dart": "a446a0310f2b8f91be2fb2e729ffeabe6e4bfdd176f0a66d9f26dbc509697c02",
       "test/core/public_network/public_network_negotiation_test.dart": "a6459cc264e6fb44080fcdf360933155ff1eb9448820f091e3ebdc4353f2a2f8",
       "test/features/directory/participant_negotiation_test.dart": "d398b2c1e406a3acf86211a03380243883fc1705b65d79cb647a5b1b1c1e974e",
-      "test/fixtures/public_network/descriptor_current.json": "9a35aa288361bc0bacb5115511ffaf73f943eb89feff1b8e2968a7b650c8be35",
+      "test/fixtures/public_network/descriptor_current.json": "b6608bc03da78015ac87dc983b3d884d3abc7e3c33e519deac15374ed5fb7ca2",
       "test/fixtures/public_network/legacy_server_no_descriptor.json": "577eea25d7b5cd945504ed49c6eef95096155d8d46185587fab3efdbd86b9859",
       "test/fixtures/public_network/released_client_requests.json": "35192f11ad727121ab15c4f108efb99315afdcbd973506f01dab57d6c9cd42e0",
       "test/fixtures/public_network/synthetic_newer_server.json": "92c5f27107d9d09b21b8bf0e667508e822c31754f38c6a845f9ba053319cfdbf",
