@@ -14,6 +14,7 @@ import '../../domain/invoice_line_text.dart';
 import '../invoice_journey.dart';
 import '../invoice_status.dart';
 import '../report_strings_l10n.dart';
+import 'bill_view_cards.dart';
 import 'einvoice_receipt_line.dart';
 import 'invoice_line_measure.dart';
 import 'sent_einvoice_download.dart';
@@ -29,6 +30,7 @@ class InvoiceDetailSections {
     required this.replacedByNumber,
     required this.transmission,
     required this.journey,
+    this.balance,
   });
 
   final Invoice invoice;
@@ -38,6 +40,9 @@ class InvoiceDetailSections {
   final String replacedByNumber;
   final InvoiceTransmission? transmission;
   final InvoiceJourney? journey;
+
+  /// #4854 — what the invoice still owes; null shows the total alone.
+  final InvoiceBalance? balance;
 
   Widget kindRow(BuildContext context) {
     final l10n = context.l10n;
@@ -147,7 +152,7 @@ class InvoiceDetailSections {
         children: [
           Expanded(
             child: Text(
-              l10n.invoiceBalance,
+              l10n.billInvoiceTotal,
               style: const TextStyle(fontWeight: FontWeight.bold),
             ),
           ),
@@ -160,6 +165,8 @@ class InvoiceDetailSections {
           ),
         ],
       ),
+      if (balance case final balance?)
+        ...invoiceBalanceLines(l10n, balance, currency.formatMinor),
     ];
   }
 

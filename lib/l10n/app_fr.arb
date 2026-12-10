@@ -3032,6 +3032,10 @@
       }
     }
   },
+  "billInvoiceCredited": "Avoirs déduits",
+  "@billInvoiceCredited": {
+    "description": "Invoice balance: what the credit notes citing the invoice gave back"
+  },
   "billInvoicePaid": "Déjà réglé",
   "@billInvoicePaid": {
     "description": "Bill invoice card: validated instalments on a partially paid invoice"

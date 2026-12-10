@@ -8310,6 +8310,12 @@ abstract class AppLocalizations {
   /// **'Invoice {number}'**
   String billInvoiceCard(String number);
 
+  /// Invoice balance: what the credit notes citing the invoice gave back
+  ///
+  /// In en, this message translates to:
+  /// **'Credited'**
+  String get billInvoiceCredited;
+
   /// Bill invoice card: validated instalments on a partially paid invoice
   ///
   /// In en, this message translates to:

@@ -5346,6 +5346,9 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get billInvoiceCredited => 'Avoirs déduits';
+
+  @override
   String get billInvoicePaid => 'Déjà réglé';
 
   @override

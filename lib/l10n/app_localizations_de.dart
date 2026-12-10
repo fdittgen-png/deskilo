@@ -5332,6 +5332,9 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get billInvoiceCredited => 'Gutgeschrieben';
+
+  @override
   String get billInvoicePaid => 'Bereits bezahlt';
 
   @override

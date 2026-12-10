@@ -29,6 +29,7 @@ import '../invoice_status.dart';
 import '../period_label.dart';
 import '../widgets/invoice_detail_sheet.dart';
 import '../widgets/invoice_integrity_chip.dart';
+import '../widgets/invoice_remaining_column.dart';
 
 /// The REGISTER: every invoice on one line — date, name, amount, status —
 /// sorted by date, newest or oldest first.
@@ -44,6 +45,7 @@ import '../widgets/invoice_integrity_chip.dart';
 /// (RLS already scopes the rows to their own).
 /// What the register's table reads beside the invoices.
 typedef _RegisterView = ({
+  List<Invoice> all,
   Map<String, InvoiceMatch> matches,
   Map<String, ({int count, DateTime last})> reminders,
   DateFormat dateFormat,
@@ -178,6 +180,7 @@ class _InvoiceRegisterScreenState
               context,
               invoices: _visible(invoices, canIssue),
               view: (
+                all: invoices,
                 matches: matches,
                 reminders: reminders,
                 dateFormat: dateFormat,
@@ -372,6 +375,7 @@ class _InvoiceRegisterScreenState
         cell: (_, i) =>
             Text(format.moneyIn(i.currency).formatMinor(i.totalCents)),
       ),
+      invoiceRemainingColumn(context, all: view.all, matches: view.matches),
       RecordColumn(
         id: 'status',
         label: l10n.invoiceRegisterStatus,
