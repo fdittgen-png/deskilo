@@ -5,7 +5,7 @@
 <!-- anchor: user.guide.about -->
 ## Independent businesses, connected people
 
-DesKilo is configurable ERP software for freelancers, grocery stores, shops, yoga and fitness studios, language schools, coworking, rentals, parking and international organizations. A workspace represents a business, with optional sites and resources. Me Space connects personal activities across businesses without merging their records or permissions. Depending on configuration, businesses manage classes, bookings, purchasing, inventory, till sales and finances.
+DesKilo is configurable ERP software for freelancers, grocery stores, shops, yoga and fitness studios, language schools, coworking, rentals, parking and small organizations with sites in different countries. A workspace represents a business, with optional sites and resources. Me Space connects personal activities across businesses without merging their records or permissions. Depending on configuration, businesses manage classes, bookings, purchasing, inventory, till sales and finances.
 
 - **Know where you can sit.** A live floor plan, bookings by half-day or by the hour, check-in and check-out, a shared calendar.
 - **Know what you owe.** One honest account per member: subscription, extra days, shared expenses, payments, statements and invoices — the same figures for the member and for the person who runs the space.
