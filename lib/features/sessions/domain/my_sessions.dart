@@ -10,6 +10,7 @@ import 'package:meta/meta.dart';
 
 import '../../../core/data/host_composition.dart';
 import '../../../core/data/host_read.dart';
+import '../../reservations/domain/my_reservations.dart' show MyReservationsSource;
 
 const int _schemaVersion = 1;
 
@@ -164,4 +165,12 @@ class MySessionsPage implements HostPage<MySessionItem, HostCursor> {
   /// This page with the [zones] its host named.
   MySessionsPage withZones(Map<String, String> zones) =>
       MySessionsPage(items: items, next: next, hasMore: hasMore, zones: Map.unmodifiable(zones));
+}
+
+/// Where the person's sessions are read from: one page of one host at a time (a host as the account names it, the
+/// same sources My reservations reads).
+abstract interface class MySessionsRepository {
+  /// One page of [source]'s sessions of the person's for [query], with the zones of its businesses; a typed
+  /// [HostReadRefused] when the host refuses, is unavailable or answers what this app cannot read.
+  Future<MySessionsPage> page(MyReservationsSource source, HostQuery query);
 }

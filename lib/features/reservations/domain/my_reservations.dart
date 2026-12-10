@@ -32,57 +32,8 @@ typedef MyReservationsCursor = HostCursor;
 /// Which way a page walks the person's bookings (#3634: the one direction of every host read).
 typedef MyReservationsDirection = HostDirection;
 
-/// One read: the half-open window `[from, to)`, an optional workspace
-/// filter, the direction and the cursor to continue from. Equal queries
-/// share one feed; a changed window, filter or direction is a new one.
-@immutable
-class MyReservationsQuery {
-  const MyReservationsQuery({
-    required this.from,
-    required this.to,
-    this.workspaceId,
-    this.direction = MyReservationsDirection.ascending,
-    this.after,
-  });
-
-  final DateTime from;
-  final DateTime to;
-  final String? workspaceId;
-  final MyReservationsDirection direction;
-  final MyReservationsCursor? after;
-
-  /// The same read, continued after [cursor].
-  MyReservationsQuery continuedAfter(MyReservationsCursor cursor) =>
-      MyReservationsQuery(
-        from: from,
-        to: to,
-        workspaceId: workspaceId,
-        direction: direction,
-        after: cursor,
-      );
-
-  /// The parameters of `my_reservations_page_v1`, instants in UTC.
-  Map<String, Object?> toRpcParams() => {
-        'p_from': from.toUtc().toIso8601String(),
-        'p_to': to.toUtc().toIso8601String(),
-        'p_workspace_id': workspaceId,
-        'p_direction': direction.wire,
-        'p_after_start': after?.afterStart.toUtc().toIso8601String(),
-        'p_after_id': after?.afterId,
-      };
-
-  @override
-  bool operator ==(Object other) =>
-      other is MyReservationsQuery &&
-      other.from == from &&
-      other.to == to &&
-      other.workspaceId == workspaceId &&
-      other.direction == direction &&
-      other.after == after;
-
-  @override
-  int get hashCode => Object.hash(from, to, workspaceId, direction, after);
-}
+/// One read of a host (#3634: the one query of every host read).
+typedef MyReservationsQuery = HostQuery;
 
 /// One page of a person's own bookings from one host, with the host it
 /// came from attached by the adapter that verified it.

@@ -84,3 +84,55 @@ class HostReadRefused implements Exception, HostWithdrawal {
   String toString() =>
       'HostReadRefused(${failure.name}${detail == null ? '' : ': $detail'})';
 }
+
+/// One read: the half-open window `[from, to)`, an optional workspace
+/// filter, the direction and the cursor to continue from. Equal queries
+/// share one feed; a changed window, filter or direction is a new one.
+@immutable
+class HostQuery {
+  const HostQuery({
+    required this.from,
+    required this.to,
+    this.workspaceId,
+    this.direction = HostDirection.ascending,
+    this.after,
+  });
+
+  final DateTime from;
+  final DateTime to;
+  final String? workspaceId;
+  final HostDirection direction;
+  final HostCursor? after;
+
+  /// The same read, continued after [cursor].
+  HostQuery continuedAfter(HostCursor cursor) =>
+      HostQuery(
+        from: from,
+        to: to,
+        workspaceId: workspaceId,
+        direction: direction,
+        after: cursor,
+      );
+
+  /// The parameters of `my_reservations_page_v1`, instants in UTC.
+  Map<String, Object?> toRpcParams() => {
+        'p_from': from.toUtc().toIso8601String(),
+        'p_to': to.toUtc().toIso8601String(),
+        'p_workspace_id': workspaceId,
+        'p_direction': direction.wire,
+        'p_after_start': after?.afterStart.toUtc().toIso8601String(),
+        'p_after_id': after?.afterId,
+      };
+
+  @override
+  bool operator ==(Object other) =>
+      other is HostQuery &&
+      other.from == from &&
+      other.to == to &&
+      other.workspaceId == workspaceId &&
+      other.direction == direction &&
+      other.after == after;
+
+  @override
+  int get hashCode => Object.hash(from, to, workspaceId, direction, after);
+}
