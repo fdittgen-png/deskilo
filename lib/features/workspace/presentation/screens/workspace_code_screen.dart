@@ -8,6 +8,7 @@ import 'package:qr_flutter/qr_flutter.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../../../core/backend/backend_settings.dart';
+import '../../../../core/demo/demo_entry.dart';
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
@@ -170,6 +171,7 @@ class _WorkspaceCodeScreenState extends ConsumerState<WorkspaceCodeScreen> {
     }
 
     final isAdminInvite = _role == InviteRole.admin && isOwner;
+    final demo = ref.watch(demoEntryProvider);
     final code = isAdminInvite ? _adminCode : workspace.inviteCode;
     final payload = code == null
         ? null
@@ -253,6 +255,14 @@ class _WorkspaceCodeScreenState extends ConsumerState<WorkspaceCodeScreen> {
                   ),
                 ),
               ] else ...[
+              // #4879 -- the Demo's code joins nobody on a server: no QR names one, a sentence says so instead
+              if (demo)
+                Text(
+                  key: const ValueKey('workspace-code-demo-no-qr'),
+                  l10n.workspaceCodeDemoNoQr,
+                  textAlign: TextAlign.center,
+                )
+              else
               Container(
                 color: Colors.white,
                 padding: AppSpacing.lgAll,
@@ -284,8 +294,11 @@ class _WorkspaceCodeScreenState extends ConsumerState<WorkspaceCodeScreen> {
                 style: Theme.of(context).textTheme.bodySmall,
               ),
               const SizedBox(height: AppSpacing.lg),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
+              // #4879 -- the two buttons wrap on a phone instead of running past its edge
+              Wrap(
+                alignment: WrapAlignment.center,
+                spacing: AppSpacing.md,
+                runSpacing: AppSpacing.sm,
                 children: [
                   OutlinedButton.icon(
                     key: const ValueKey('workspace-code-copied'),
@@ -303,7 +316,6 @@ class _WorkspaceCodeScreenState extends ConsumerState<WorkspaceCodeScreen> {
                     ),
                   ),
                   if (!isAdminInvite) ...[
-                    const SizedBox(width: AppSpacing.md),
                     FilledButton.icon(
                       key: const ValueKey('workspace-code-edit'),
                       onPressed: () => _editCode(context),
@@ -316,6 +328,7 @@ class _WorkspaceCodeScreenState extends ConsumerState<WorkspaceCodeScreen> {
                 ],
               ),
               const SizedBox(height: AppSpacing.md),
+              if (!demo)
               OutlinedButton.icon(
                 key: const ValueKey('workspace-code-share-png'),
                 onPressed: () => _sharePng(context, code, payload),

@@ -30457,6 +30457,7 @@
   "workspaceAddressLabel": "Adresse des Workspace",
   "workspaceCodeCopied": "Kopiert",
   "workspaceCodeCopy": "ID kopieren",
+  "workspaceCodeDemoNoQr": "In der Demo tritt mit diesem Code niemand bei. Ihr eigener Bereich zeigt den QR-Code, den Ihre Coworker scannen.",
   "workspaceCodeEdit": "Workspace-ID ändern",
   "workspaceCodeExplainer": "Coworker scannen diesen QR-Code — oder tippen die ID ein — um diesem Workspace beizutreten.",
   "workspaceCodeHint": "4–20 Buchstaben oder Ziffern, eindeutig",

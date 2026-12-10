@@ -52455,6 +52455,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get workspaceCodeCopy => 'ID kopieren';
 
   @override
+  String get workspaceCodeDemoNoQr =>
+      'In der Demo tritt mit diesem Code niemand bei. Ihr eigener Bereich zeigt den QR-Code, den Ihre Coworker scannen.';
+
+  @override
   String get workspaceCodeEdit => 'Workspace-ID ändern';
 
   @override
