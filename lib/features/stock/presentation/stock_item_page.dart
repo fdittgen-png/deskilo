@@ -62,7 +62,7 @@ class StockItemPage extends ConsumerWidget {
       key: ValueKey('stock-item-page-$itemId'),
       title:
           service?.name ?? rows.firstOrNull?.itemName ?? l10n.stockItemsTitle,
-      anchor: HelpAnchor.moneyStockItem,
+      anchor: MoneyHelpAnchor.moneyStockItem,
       helpTopic: l10n.stockItemsTitle,
       reading: true,
       impliesBack: onClose == null,

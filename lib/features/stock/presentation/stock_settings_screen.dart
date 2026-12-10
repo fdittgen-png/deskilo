@@ -38,7 +38,7 @@ class StockSettingsScreen extends ConsumerWidget {
     final held = ref.watch(myPermissionsProvider);
     return StockPageShell(
       title: l10n.stockSettingsTitle,
-      anchor: HelpAnchor.moneyStock,
+      anchor: MoneyHelpAnchor.moneyStock,
       helpTopic: l10n.permModuleStock,
       body: (context, ref, workspaceId) => SectionedPage(
         id: 'stock-settings',
@@ -75,7 +75,7 @@ class StockSettingsScreen extends ConsumerWidget {
             description: l10n.stockScanSettingsHint,
             help: HelpDot(
               l10n.stockScanHelp,
-              anchor: HelpAnchor.moneyStockScanning,
+              anchor: MoneyHelpAnchor.moneyStockScanning,
             ),
             padded: true,
             children: const [StockScanSettings()],

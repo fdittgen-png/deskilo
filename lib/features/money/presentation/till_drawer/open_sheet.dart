@@ -68,7 +68,7 @@ Future<bool> showOpenTillSheet(
         if (byDenomination) ...[
           Align(
             alignment: AlignmentDirectional.centerEnd,
-            child: HelpDot(l10n.tillDrawerFloat, anchor: HelpAnchor.moneyTillDrawerOpen),
+            child: HelpDot(l10n.tillDrawerFloat, anchor: MoneyHelpAnchor.moneyTillDrawerOpen),
           ),
           DenominationFields(rows: rows, currency: currency),
         ]
@@ -79,7 +79,7 @@ Future<bool> showOpenTillSheet(
             fieldKey: 'amount',
             label: l10n.tillDrawerFloat,
             helper: l10n.tillDrawerFloatHelp,
-            help: HelpDot(l10n.tillDrawerFloat, anchor: HelpAnchor.moneyTillDrawerOpen),
+            help: HelpDot(l10n.tillDrawerFloat, anchor: MoneyHelpAnchor.moneyTillDrawerOpen),
             currency: currency,
             allowNegative: false,
             autofocus: true,

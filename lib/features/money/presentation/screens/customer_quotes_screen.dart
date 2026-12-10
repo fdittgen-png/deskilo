@@ -47,7 +47,7 @@ class CustomerQuotesScreen extends ConsumerWidget {
               label: l10n.quotesNew,
               onPressed: () => context.go(Routes.moneyQuoteNew),
             ),
-          HelpDot(l10n.quotesTitle, anchor: HelpAnchor.moneyQuotes),
+          HelpDot(l10n.quotesTitle, anchor: MoneyHelpAnchor.moneyQuotes),
         ],
       ),
       body: workspace == null

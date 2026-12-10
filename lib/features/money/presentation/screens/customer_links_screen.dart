@@ -71,7 +71,7 @@ class _CustomerLinksScreenState extends ConsumerState<CustomerLinksScreen> {
         actions: [
           HelpDot(
             l10n.businessLinksAskedTitle,
-            anchor: HelpAnchor.moneyBillingLink,
+            anchor: MoneyHelpAnchor.moneyBillingLink,
           ),
         ],
       ),

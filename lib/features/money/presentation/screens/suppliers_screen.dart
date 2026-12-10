@@ -87,7 +87,7 @@ class _SuppliersScreenState extends ConsumerState<SuppliersScreen> {
                 ),
               HelpDot(
                 l10n.bookRoleSuppliers,
-                anchor: HelpAnchor.moneySupplierBalance,
+                anchor: MoneyHelpAnchor.moneySupplierBalance,
               ),
             ],
           ),
@@ -98,7 +98,7 @@ class _SuppliersScreenState extends ConsumerState<SuppliersScreen> {
     return Scaffold(
       appBar: AppBar(leading: PageBackButton.fallback(context),
         title: PageTitle(l10n.bookRoleSuppliers),
-        actions: [HelpDot(l10n.bookRoleSuppliers, anchor: HelpAnchor.moneySupplierBalance)],
+        actions: [HelpDot(l10n.bookRoleSuppliers, anchor: MoneyHelpAnchor.moneySupplierBalance)],
       ),
       body: workspace == null
           ? const SizedBox.shrink()

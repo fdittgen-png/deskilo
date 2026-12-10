@@ -196,7 +196,7 @@ class InvoiceCreditNoteSheet {
           Expanded(child: Text(l10n.invoiceCreditNoteIntro)),
           HelpDot(
             l10n.invoiceCreditNoteAction,
-            anchor: HelpAnchor.moneyInvoiceCreditNote,
+            anchor: MoneyHelpAnchor.moneyInvoiceCreditNote,
           ),
         ],
       ),

@@ -47,7 +47,7 @@ class AccountingExportProfilesScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(leading: PageBackButton.fallback(context),
         title: PageTitle(l10n.accountingExportProfilesTitle),
-        actions: [HelpDot(l10n.accountingExportProfilesTitle, anchor: HelpAnchor.moneyAccountingExportProfiles)],
+        actions: [HelpDot(l10n.accountingExportProfilesTitle, anchor: MoneyHelpAnchor.moneyAccountingExportProfiles)],
       ),
       floatingActionButton: workspace == null
           ? null

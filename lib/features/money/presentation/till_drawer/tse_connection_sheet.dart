@@ -162,7 +162,7 @@ class _StatusLine extends StatelessWidget {
             status.connected ? l10n.tillTseConnected(status.clients, status.openOutages) : l10n.tillTseNotConnected,
           ),
         ),
-        HelpDot(l10n.tillTseConnectionTitle, anchor: HelpAnchor.moneyTillDrawerTse),
+        HelpDot(l10n.tillTseConnectionTitle, anchor: MoneyHelpAnchor.moneyTillDrawerTse),
       ],
     );
   }

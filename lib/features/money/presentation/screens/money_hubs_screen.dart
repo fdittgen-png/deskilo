@@ -57,7 +57,7 @@ class PurchasesHubScreen extends ConsumerWidget {
             title: PageTitle(l10n.hubPurchasesTitle),
             actions: [
               add,
-              HelpDot(l10n.hubPurchasesTitle, anchor: HelpAnchor.moneyPurchases),
+              HelpDot(l10n.hubPurchasesTitle, anchor: MoneyHelpAnchor.moneyPurchases),
             ],
           ),
           body: PurchasesDesk(
@@ -75,7 +75,7 @@ class PurchasesHubScreen extends ConsumerWidget {
       appBar: AppBar(leading: PageBackButton.fallback(context),
         title: PageTitle(l10n.hubPurchasesTitle),
         actions: [
-          HelpDot(l10n.hubPurchasesTitle, anchor: HelpAnchor.moneyPurchases),
+          HelpDot(l10n.hubPurchasesTitle, anchor: MoneyHelpAnchor.moneyPurchases),
         ],
       ),
       body: ListView(
@@ -122,7 +122,7 @@ class CashHubScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(leading: PageBackButton.fallback(context),
         title: PageTitle(l10n.hubCashTitle),
-        actions: [HelpDot(l10n.hubCashTitle, anchor: HelpAnchor.moneyCash)],
+        actions: [HelpDot(l10n.hubCashTitle, anchor: MoneyHelpAnchor.moneyCash)],
       ),
       body: ListView(
         key: const ValueKey('cash-hub'),

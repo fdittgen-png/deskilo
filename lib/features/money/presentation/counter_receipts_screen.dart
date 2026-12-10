@@ -43,7 +43,7 @@ class CounterReceiptsScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(leading: PageBackButton.fallback(context),
         title: PageTitle(l10n.counterSaleReceiptsTitle),
-        actions: [HelpDot(l10n.counterSaleReceiptsTitle, anchor: HelpAnchor.moneyTillReceipts)],
+        actions: [HelpDot(l10n.counterSaleReceiptsTitle, anchor: MoneyHelpAnchor.moneyTillReceipts)],
       ),
       body: workspaceId == null
           ? const LoadingView()
