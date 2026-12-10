@@ -15,7 +15,7 @@ void nvs_host_erase(void);
 static int failed, passed;
 #define CHECK(cond, what) do { if (cond) passed++; else { failed++; printf("FAIL %s:%d %s\n", __FILE__, __LINE__, what); } } while (0)
 
-static const char *KEY = "sb_publishable_0123456789abcdefABCDEF";
+static const char *KEY = "host-test-anon-key-0123456789";
 
 static ps_verdict_t parse(const char *json, prov_setup_t *out) { return prov_setup_parse(json, strlen(json), out); }
 
