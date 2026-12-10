@@ -51,7 +51,7 @@ part 'my_reservations_providers.g.dart';
 MyReservationsRepository myReservationsRepository(Ref ref) =>
     HostMyReservationsRepository(
       platformSettings: () => ref.read(platformSettingsProvider.future),
-      hostOf: (source) => _hostOf(ref, source),
+      hostOf: (source) => personalHostOf(ref, source),
     );
 
 /// #2553 C3 -- View, Cancel and Check in of a row, each through the host
@@ -60,12 +60,13 @@ MyReservationsRepository myReservationsRepository(Ref ref) =>
 @riverpod
 MyReservationActions myReservationActions(Ref ref) => HostMyReservationActions(
       pages: ref.watch(myReservationsRepositoryProvider),
-      hostOf: (source) => _hostOf(ref, source),
+      hostOf: (source) => personalHostOf(ref, source),
     );
 
 /// The verified host of [source]: the installation the app is signed in to,
 /// or the connected pool's pinned client for the source's origin.
-Future<ResolvedWorkspaceHost> _hostOf(Ref ref, MyReservationsSource source) =>
+/// #3634 -- the verified host of [source] for any personal read (my bookings, my sessions).
+Future<ResolvedWorkspaceHost> personalHostOf(Ref ref, MyReservationsSource source) =>
     resolveMyReservationsHost(
       source,
       connected: () => ref.read(connectedSourcesProvider.future),

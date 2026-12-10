@@ -25,6 +25,7 @@ export '../data/in_memory_session_timetable.dart' show InMemorySessionTimetable;
 // #3636 -- the Demo's planner week is made from its timetable
 export '../data/timetable_session_plan.dart' show TimetableSessionPlan;
 // #3632 -- what the Demo's book of bookings needs, through the one import the Demo makes of the sessions
+export '../domain/my_sessions.dart' show MySessionItem, MySessionsPage, MySessionsRepository; // #3634: my sessions in Me
 export '../domain/session_booking.dart';
 export '../domain/session_booking_refusal.dart' show SessionBookingRefusal;
 // #3631 -- what becomes of a single date of the timetable, as the Demo's seed writes it
@@ -33,6 +34,7 @@ export '../domain/session_change_set.dart' show DateChange, DateMoved;
 export '../domain/session_resources.dart' show SessionPractitioner, SessionRoom;
 export '../domain/session_roster.dart';
 export '../domain/session_timetable.dart' show TimetableEntry;
+export 'my_sessions_providers.dart' show mySessionsRepositoryProvider; // #3634
 export 'session_booking_providers.dart' show sessionBookingPortProvider;
 export 'session_holding_providers.dart'; // #3633: what a person holds
 export 'session_plan_providers.dart' show InMemorySessionChangeSets, sessionChangeSetPortProvider; // #3636: the drafts

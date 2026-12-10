@@ -26,6 +26,7 @@ import '../application/personal_commitments.dart';
 import '../application/personal_overview.dart';
 import '../domain/personal_commitment.dart';
 import 'commitment_words.dart';
+import 'me_calendar_entry.dart' show MeCalendarEntry;
 import 'me_data_tab.dart';
 
 /// One section of the Overview: a titled surface, never a button itself.
@@ -166,7 +167,9 @@ class _NextBody extends ConsumerWidget {
             )
           : const SectionLoading(key: ValueKey('me-overview-next-loading'));
     }
-    final next = nextCommitmentOf(composition, ref.watch(clockProvider).now());
+    // #3634 -- the classes the person holds a place in, from the same hosts and window.
+    final sessions = ref.watch(mySessionsComposerProvider(query)).value;
+    final next = nextCommitmentOf(composition, ref.watch(clockProvider).now(), sessions: sessions);
     final format = ref.watch(personalFormatProvider);
     final composer = ref.read(myReservationsComposerProvider(query).notifier);
     final commitment = next.commitment;
@@ -181,7 +184,10 @@ class _NextBody extends ConsumerWidget {
                   ? l10n.meSourceUnnamed
                   : slot.labels.join(', '),
             ),
-            onRetry: () => composer.retry(slot.sourceId),
+            onRetry: () {
+              composer.retry(slot.sourceId);
+              ref.read(mySessionsComposerProvider(query).notifier).retry(slot.sourceId);
+            },
           ),
         if (next.reading)
           const SectionLoading(key: ValueKey('me-overview-next-loading'))
@@ -251,7 +257,7 @@ class _Commitment extends StatelessWidget {
                 tone: c.state == CommitmentState.ongoing
                     ? StatusTone.ok
                     : StatusTone.neutral,
-                label: commitmentStateWords(l10n, c.state),
+                label: commitmentStateWords(l10n, c.state, kind: c.kind),
               ),
             ),
           ],
@@ -262,10 +268,19 @@ class _Commitment extends StatelessWidget {
           style: theme.textTheme.bodyLarge,
         ),
         Text(
-          kind.isEmpty ? c.businessName : '$kind · ${c.businessName}',
+          [kind, c.givenBy, c.businessName].where((w) => w.isNotEmpty).join(' · '),
           style: secondary,
         ),
         if (showZone) Text(l10n.meOverviewNextZone(zone), style: secondary),
+        // #3634 -- the cancellation deadline in words, on the business's clock.
+        if (c.cancelDeadline case final by? when c.state == CommitmentState.upcoming)
+          Text(
+            l10n.meCommitmentCancelBy(
+              '${format.dates(DateShape.weekdayMonthDay).format(wall(by))} ${format.wallTime(wall(by))}',
+            ),
+            key: ValueKey('me-overview-next-cancel-by-${c.id}'),
+            style: secondary,
+          ),
         const SizedBox(height: AppSpacing.sm),
         Align(
           alignment: AlignmentDirectional.centerEnd,
@@ -315,7 +330,9 @@ class _NextActionState extends State<_NextAction> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final open = widget.commitment.canCheckIn;
+    // #3634 -- a class is checked in from its own place (S6); its details are in the person's calendar.
+    final session = widget.commitment.kind == CommitmentKind.session;
+    final open = widget.commitment.canCheckIn && !session;
     return FilledButton(
       key: const ValueKey('me-overview-next-action'),
       style: FilledButton.styleFrom(
@@ -325,7 +342,7 @@ class _NextActionState extends State<_NextAction> {
           ? null
           : open
               ? _checkIn
-              : () => context.go(meDataRoute(view: MeDataView.reservations)),
+              : () => context.go(session ? MeCalendarEntry.path : meDataRoute(view: MeDataView.reservations)),
       child: Text(open ? l10n.myReservationsCheckIn : l10n.bookingOpenDetails),
     );
   }

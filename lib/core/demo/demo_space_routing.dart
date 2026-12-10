@@ -22,6 +22,7 @@ import '../storage/resume_place_store.dart';
 import 'data/bank_statement_repository.dart';
 import 'data/demo_booking_prices.dart';
 import 'data/demo_money.dart';
+import 'data/demo_my_sessions_repository.dart';
 import 'data/demo_till_drawer.dart';
 import 'data/finance_kpi_repository.dart';
 import 'data/money/demo_invoice_issue_drafts.dart';
@@ -124,6 +125,8 @@ List<Override> demoSpaceOverrides(DemoFixture fixture) {
     ),
     // #2553 — the visitor's own bookings of both spaces, one installation.
     myReservationsRepositoryProvider.overrideWithValue(myReservations),
+    // #3634 — the visitor's own classes, beside their bookings, for Me.
+    demoMySessionsOverride(fixture),
     // Where the visitor was last stays inside the demonstration.
     resumePlaceStoreProvider.overrideWithValue(fixture.prefs.resumePlaces),
     // #2553 C3 — View, Check in and Cancel on the fixture's own spaces.

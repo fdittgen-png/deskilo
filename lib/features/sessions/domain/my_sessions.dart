@@ -11,32 +11,9 @@ import 'package:meta/meta.dart';
 import '../../../core/data/host_composition.dart';
 import '../../../core/data/host_read.dart';
 import '../../reservations/domain/my_reservations.dart' show MyReservationsSource;
+import 'session_booking.dart' show SessionBookingState;
 
 const int _schemaVersion = 1;
-
-/// Where a booking of a session stands, as its host says; [unknown] for a state of a later host.
-enum MySessionState {
-  booked('booked'),
-  waiting('waiting'),
-  offered('offered'),
-  held('held'),
-  cancelled('cancelled'),
-  attended('attended'),
-  noShow('no_show'),
-  unknown('');
-
-  const MySessionState(this.wire);
-  final String wire;
-
-  static MySessionState of(String wire) =>
-      values.firstWhere((s) => s != unknown && s.wire == wire, orElse: () => unknown);
-
-  /// A place the person holds in the session: it is theirs to turn up to.
-  bool get confirmed => this == booked || this == held || this == attended;
-
-  /// A place the person waits for or is offered: its own row, never a commitment.
-  bool get waits => this == waiting || this == offered;
-}
 
 /// One booking of a session of the person's, in one business.
 @immutable
@@ -63,7 +40,7 @@ class MySessionItem implements HostRow {
   factory MySessionItem.fromJson(Object? raw, {required String context}) {
     final r = JsonReader.of(raw, context: context);
     final wire = r.string('state');
-    final state = MySessionState.of(wire);
+    final state = SessionBookingState.of(wire);
     return MySessionItem(
       id: r.string('id'),
       workspaceId: r.string('workspace_id'),
@@ -78,7 +55,7 @@ class MySessionItem implements HostRow {
       state: state,
       stateWire: wire,
       // A state this build does not know offers nothing, whatever the host says.
-      canCheckIn: state != MySessionState.unknown && r.isTrue('can_check_in'),
+      canCheckIn: state != SessionBookingState.unknown && r.isTrue('can_check_in'),
       waitingPosition: r.intOrNull('waiting_position'),
       offeredUntil: r.dateTimeOrNull('offered_until')?.toUtc(),
       cancelDeadline: r.dateTimeOrNull('cancel_deadline')?.toUtc(),
@@ -103,7 +80,7 @@ class MySessionItem implements HostRow {
   @override
   final DateTime startsAt;
   final DateTime endsAt;
-  final MySessionState state;
+  final SessionBookingState state;
 
   /// The state as the host wrote it, kept for a state this build does not know.
   final String stateWire;
@@ -166,6 +143,9 @@ class MySessionsPage implements HostPage<MySessionItem, HostCursor> {
   MySessionsPage withZones(Map<String, String> zones) =>
       MySessionsPage(items: items, next: next, hasMore: hasMore, zones: Map.unmodifiable(zones));
 }
+
+/// The person's sessions across hosts.
+typedef MySessionsComposition = HostComposition<MyReservationsSource, MySessionItem, HostCursor>;
 
 /// Where the person's sessions are read from: one page of one host at a time (a host as the account names it, the
 /// same sources My reservations reads).

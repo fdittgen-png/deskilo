@@ -12,6 +12,7 @@
 // the first person waiting, a cancellation after the deadline marked late, and the same request answering the same
 // booking. Whoever reads their bookings the first time finds each state once: booked, waiting, a place given to them
 // from the list, cancelled in time and cancelled late.
+
 import 'package:deskilo/features/sessions/providers/session_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart' show Ref;
 import 'package:flutter_riverpod/misc.dart' show Override;
@@ -25,6 +26,9 @@ import '../demo_table.dart';
 import '../seed/demo_session_seed.dart';
 import 'demo_money.dart';
 import 'money/demo_use_catalogue.dart' show demoUseCatalogueOverride;
+
+export 'package:deskilo/features/sessions/providers/session_providers.dart'
+    show MySessionItem, MySessionsPage, MySessionsRepository, mySessionsRepositoryProvider;
 
 /// The overrides of the sessions in the business whose money is [money] and whose time zone is named by [zone].
 List<Override> demoSessionOverrides(
@@ -172,6 +176,10 @@ const _Where _cabine = (room: 'Cabine 2', practitionerId: 'demo-practitioner-tom
 /// Hours before a class its booking is cancelled in time (the default of `sessions.cancel_deadline_hours`).
 const _cancelHours = 12;
 
+/// #3634 -- minutes before a class a person may check in from the app (the default of
+/// `sessions.self_check_in_minutes`, 1097).
+const _selfCheckInMinutes = 15;
+
 @visibleForTesting
 class DemoSessionBooking implements SessionBookingPort {
   DemoSessionBooking(DateTime Function() now) : _now = now {
@@ -287,6 +295,39 @@ class DemoSessionBooking implements SessionBookingPort {
               title: s.serviceName,
               status: b.booking.state.wire,
               link: SessionLink(s.id),
+            ),
+    ];
+  }
+
+  /// #3634 -- [memberId]'s bookings as `my_sessions_page_v1` answers them in the business [workspaceId] named
+  /// [workspaceName]: every state, the check-in open as the server opens it for a check-in from Me.
+  List<MySessionItem> mineOf(String memberId, {required String workspaceId, required String workspaceName}) {
+    _seed(memberId);
+    final now = _now();
+    return [
+      for (final b in _bookings)
+        if (b.memberId == memberId)
+          if (_sessions.byId(b.booking.sessionId) case final s?)
+            MySessionItem(
+              id: b.booking.id,
+              workspaceId: workspaceId,
+              workspaceName: workspaceName,
+              sessionId: s.id,
+              serviceId: s.id,
+              serviceName: s.serviceName,
+              practitionerName: '',
+              roomName: s.roomName,
+              startsAt: s.startsAt,
+              endsAt: s.endsAt,
+              state: b.booking.state,
+              stateWire: b.booking.state.wire,
+              canCheckIn:
+                  (b.booking.state == SessionBookingState.booked || b.booking.state == SessionBookingState.held) &&
+                  !now.isBefore(s.startsAt.subtract(const Duration(minutes: _selfCheckInMinutes))) &&
+                  now.isBefore(s.endsAt),
+              waitingPosition: b.booking.waitingPosition,
+              offeredUntil: b.booking.offeredUntil,
+              cancelDeadline: b.booking.cancelDeadline,
             ),
     ];
   }
@@ -428,6 +469,14 @@ final _books = Expando<DemoSessionBooking>('demo session bookings');
 /// #3636 -- the classes [memberId] holds in the Demo business whose money is [money], for its calendar.
 List<CalendarItem> demoSessionCalendar(DemoMoney money, String memberId) =>
     _demoSessionBookingOf(money, money.clock).calendarOf(memberId);
+
+/// #3634 -- [memberId]'s bookings in the Demo business [workspaceId] whose money is [money], for Me.
+List<MySessionItem> demoMySessions(
+  DemoMoney money,
+  String memberId, {
+  required String workspaceId,
+  required String workspaceName,
+}) => _demoSessionBookingOf(money, money.clock).mineOf(memberId, workspaceId: workspaceId, workspaceName: workspaceName);
 
 /// The bookings of one Demo business ([owner], its money): one book for the session, on the Demo's clock.
 DemoSessionBooking _demoSessionBookingOf(

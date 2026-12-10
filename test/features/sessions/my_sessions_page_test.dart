@@ -5,6 +5,7 @@
 // version or shape refused.
 import 'package:deskilo/core/data/host_read.dart';
 import 'package:deskilo/features/sessions/domain/my_sessions.dart';
+import 'package:deskilo/features/sessions/domain/session_booking.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -37,7 +38,7 @@ void main() {
   test('a confirmed class and a waiting one are each read in their own state', () {
     final page = MySessionsPage.decode(_page([_row('b1', 'booked', checkIn: true), _row('b2', 'waiting', position: 2)]));
     final [booked, waiting] = page.items;
-    expect(booked.state, MySessionState.booked);
+    expect(booked.state, SessionBookingState.booked);
     expect(booked.state.confirmed, isTrue);
     expect(booked.canCheckIn, isTrue);
     expect(booked.cancelDeadline, DateTime.utc(2026, 12, 11, 6));
@@ -50,7 +51,7 @@ void main() {
 
   test('a state of a later host stays a readable row that offers nothing, whatever the host says', () {
     final [row] = MySessionsPage.decode(_page([_row('b3', 'moved_online', checkIn: true)])).items;
-    expect(row.state, MySessionState.unknown);
+    expect(row.state, SessionBookingState.unknown);
     expect(row.stateWire, 'moved_online');
     expect(row.canCheckIn, isFalse);
     expect(row.state.confirmed || row.state.waits, isFalse);
