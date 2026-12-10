@@ -59,6 +59,72 @@
       }
     }
   },
+  "meWaitingTitle": "Waiting for a place",
+  "@meWaitingTitle": {
+    "description": "#3634 Me Next up: the heading of the places the person waits for or is offered"
+  },
+  "meWaitingPosition": "No. {position} on the waiting list",
+  "@meWaitingPosition": {
+    "description": "#3634 Me Next up: a place on a class's waiting list; position is its rank, already written as a number",
+    "placeholders": {
+      "position": {
+        "type": "String"
+      }
+    }
+  },
+  "meWaitingOfferedUntil": "A place is held for you until {time}",
+  "@meWaitingOfferedUntil": {
+    "description": "#3634 Me Next up: a place offered to the person from the waiting list, held until a time of the business's day",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "meWaitingTake": "Take the place",
+  "@meWaitingTake": {
+    "description": "#3634 Me Next up: the button that takes an offered place"
+  },
+  "meWaitingGiveUp": "Give up",
+  "@meWaitingGiveUp": {
+    "description": "#3634 Me Next up: the button that leaves the waiting list or declines an offered place"
+  },
+  "meWaitingGiveUpConfirm": "Give up your place for {what} at {business}, {when}?",
+  "@meWaitingGiveUpConfirm": {
+    "description": "#3634 Me Next up: the question before leaving a waiting list: the class, the business and its day and time",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      },
+      "business": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "meWaitingTaken": "Booked: {what} at {business}",
+  "@meWaitingTaken": {
+    "description": "#3634 Me Next up: said once an offered place is booked, naming the class and the business",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      },
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "meWaitingGivenUp": "You gave up your place for {what}",
+  "@meWaitingGivenUp": {
+    "description": "#3634 Me Next up: said once the person left a waiting list, naming the class",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
   "meOverviewView": "View",
   "@meOverviewView": {
     "description": "#2554 Overview: open the next commitment in My reservations"

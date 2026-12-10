@@ -322,6 +322,7 @@ class DemoSessionBooking implements SessionBookingPort {
               endsAt: s.endsAt,
               state: b.booking.state,
               stateWire: b.booking.state.wire,
+              memberId: memberId,
               canCheckIn:
                   (b.booking.state == SessionBookingState.booked || b.booking.state == SessionBookingState.held) &&
                   !now.isBefore(s.startsAt.subtract(const Duration(minutes: _selfCheckInMinutes))) &&
@@ -471,15 +472,19 @@ final _books = Expando<DemoSessionBooking>('demo session bookings');
 List<CalendarItem> demoSessionCalendar(DemoMoney money, String memberId) =>
     _demoSessionBookingOf(money, money.clock).calendarOf(memberId);
 
-/// #3634 -- Me's sessions in the Demo: [memberId]'s bookings of the reference business's classes ([workspaceId], whose
+/// #3634 -- Me's sessions in the Demo, read and acted on: [memberId]'s bookings of the reference business's classes ([workspaceId], whose
 /// money is [money]), named and zoned as its workspace row says.
-Override demoMySessionsOverride(DemoMoney money, String Function() memberId, String workspaceId, {
+List<Override> demoMySessionsOverride(DemoMoney money, String Function() memberId, String workspaceId, {
   required String Function(String workspaceId) nameOf,
   required String? Function(String workspaceId) zoneOf,
-}) => mySessionsRepositoryProvider.overrideWithValue(InMemoryMySessions(
-  items: () => _demoMySessions(money, memberId(), workspaceId: workspaceId, workspaceName: nameOf(workspaceId)),
-  zoneOf: zoneOf,
-));
+}) => [
+  mySessionsRepositoryProvider.overrideWithValue(InMemoryMySessions(
+    items: () => _demoMySessions(money, memberId(), workspaceId: workspaceId, workspaceName: nameOf(workspaceId)),
+    zoneOf: zoneOf,
+  )),
+  // a place waited for is given back or taken in the same book the class page uses
+  mySessionBookingPortProvider.overrideWith((ref, source) => _demoSessionBookingOf(money, money.clock)),
+];
 
 /// #3634 -- [memberId]'s bookings in the Demo business [workspaceId] whose money is [money], for Me.
 List<MySessionItem> _demoMySessions(

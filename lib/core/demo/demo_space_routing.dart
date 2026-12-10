@@ -68,8 +68,8 @@ Iterable<DemoReservationSource> _everySpace(DemoFixture fixture) sync* {
   }
 }
 
-/// #3634 — the visitor's own classes, read in the reference business.
-Override _mySessions(DemoFixture fixture) => demoMySessionsOverride(
+/// #3634 — the visitor's own classes, read and acted on in the reference business.
+List<Override> _mySessions(DemoFixture fixture) => demoMySessionsOverride(
   fixture.money,
   () => fixture.actor.memberId,
   demoFirstSpaceId,
@@ -136,7 +136,7 @@ List<Override> demoSpaceOverrides(DemoFixture fixture) {
     // #2553 — the visitor's own bookings of both spaces, one installation.
     myReservationsRepositoryProvider.overrideWithValue(myReservations),
     // #3634 — the visitor's own classes, beside their bookings, for Me.
-    _mySessions(fixture),
+    ..._mySessions(fixture),
     // Where the visitor was last stays inside the demonstration.
     resumePlaceStoreProvider.overrideWithValue(fixture.prefs.resumePlaces),
     // #2553 C3 — View, Check in and Cancel on the fixture's own spaces.
