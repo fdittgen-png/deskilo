@@ -153,12 +153,13 @@ class MeActions {
   Future<void> chooseOn(
     String source,
     VisibilityField field,
-    FieldAudience choice,
-  ) {
+    FieldAudience choice, {
+    FieldAudience? expected,
+  }) {
     if (!field.allowedAudiences.contains(choice.audience) ||
         choice.audience == VisibilityAudience.chosenSpaces) {
       throw const MeRefused(MeRefusal.audienceNotAllowed);
     }
-    return _linked.setVisibility(source, field, choice);
+    return _linked.setVisibility(source, field, choice, expected: expected);
   }
 }
