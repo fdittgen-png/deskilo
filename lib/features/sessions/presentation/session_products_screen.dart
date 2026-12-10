@@ -89,17 +89,7 @@ class _Products extends ConsumerWidget {
 
     String line(SessionProduct p) => l10n.sessionProductLine(
       sessionProductKindName(l10n, p.kind),
-      sessionProductTerms(
-        l10n,
-        kind: p.kind,
-        sessions: p.sessions,
-        validityDays: p.validityDays,
-        quotaPeriod: p.quotaPeriod,
-        quota: p.quota,
-        share: p.sharePct == null ? null : format.ratePercent(p.sharePct!),
-        validity: p.validity,
-        validityMonths: p.validityMonths,
-      ),
+      sessionProductLineTerms(l10n, p, share: p.sharePct == null ? null : format.ratePercent(p.sharePct!)),
       format.money(p.priceMinor, currency: p.currency),
     );
     Widget card(SessionProduct p) => Card(

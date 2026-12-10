@@ -23,17 +23,12 @@ Map<String, Object?> _row(Map<String, Object?> over) => {
   ...over,
 };
 
-String _terms(SessionProduct p, AppLocalizations l10n) => sessionProductTerms(
-  l10n,
-  kind: p.kind,
-  sessions: p.sessions,
-  validityDays: p.validityDays,
-  quotaPeriod: p.quotaPeriod,
-  quota: p.quota,
-  share: p.sharePct == null ? null : '${p.sharePct} %',
-  validity: p.validity,
-  validityMonths: p.validityMonths,
-);
+String _terms(SessionProduct p, AppLocalizations l10n) =>
+    sessionProductLineTerms(
+      l10n,
+      p,
+      share: p.sharePct == null ? null : '${p.sharePct} %',
+    );
 
 void main() {
   final l10n = lookupAppLocalizations(const Locale('en'));

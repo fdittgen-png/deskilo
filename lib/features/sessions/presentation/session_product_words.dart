@@ -13,9 +13,8 @@ String sessionProductKindName(AppLocalizations l10n, SessionProductKind kind) =>
   SessionProductKind.membership => l10n.sessionProductKindMembership,
 };
 
-/// What a product of [kind] gives, in one line: its [sessions] and how long they stay valid ([validity], with
-/// [validityDays] or [validityMonths]), or a membership's [quota] per [quotaPeriod], or its [share] of the month's open
-/// half days (#4799: a formatted percent), unlimited without either.
+/// What a product of [kind] gives, in one line: its [sessions] and [validityDays], or a membership's [quota] per
+/// [quotaPeriod] (unlimited without one).
 String sessionProductTerms(
   AppLocalizations l10n, {
   required SessionProductKind kind,
@@ -23,19 +22,29 @@ String sessionProductTerms(
   int? validityDays,
   SessionQuotaPeriod? quotaPeriod,
   int? quota,
-  String? share,
-  Validity validity = Validity.days,
-  int? validityMonths,
 }) => switch ((kind, quotaPeriod, quota)) {
-  (SessionProductKind.membership, _, _) when share != null => l10n.useCatalogueShare(share),
   (SessionProductKind.membership, SessionQuotaPeriod.week, final int q) => l10n.sessionProductTermsWeekly(q),
   (SessionProductKind.membership, SessionQuotaPeriod.month, final int q) => l10n.sessionProductTermsMonthly(q),
   (SessionProductKind.membership, _, _) => l10n.sessionProductTermsUnlimited,
-  _ => switch (validity) {
-    Validity.days => l10n.sessionProductTermsCounted(sessions ?? 0, validityDays ?? 0),
-    Validity.months =>
-      l10n.labelWithValue(l10n.priceUnitSessions(sessions ?? 0), l10n.useCatalogueValidMonths(validityMonths ?? 0)),
-    Validity.calendarMonth => l10n.labelWithValue(l10n.priceUnitSessions(sessions ?? 0), l10n.useCatalogueValidMonth),
-    Validity.none => l10n.labelWithValue(l10n.priceUnitSessions(sessions ?? 0), l10n.useCatalogueNoEnd),
-  },
+  _ => l10n.sessionProductTermsCounted(sessions ?? 0, validityDays ?? 0),
 };
+
+/// #4799 -- what product [p] gives, with the catalogue's terms (1116): a membership's [share] of the month's open half
+/// days (a formatted percent, when it has one), a pass valid for months, to the end of the month or without end.
+String sessionProductLineTerms(AppLocalizations l10n, SessionProduct p, {String? share}) {
+  if (p.kind == SessionProductKind.membership && share != null) return l10n.useCatalogueShare(share);
+  final sessions = l10n.priceUnitSessions(p.sessions ?? 0);
+  return switch ((p.kind, p.validity)) {
+    (SessionProductKind.membership, _) || (_, Validity.days) => sessionProductTerms(
+      l10n,
+      kind: p.kind,
+      sessions: p.sessions,
+      validityDays: p.validityDays,
+      quotaPeriod: p.quotaPeriod,
+      quota: p.quota,
+    ),
+    (_, Validity.months) => l10n.labelWithValue(sessions, l10n.useCatalogueValidMonths(p.validityMonths ?? 0)),
+    (_, Validity.calendarMonth) => l10n.labelWithValue(sessions, l10n.useCatalogueValidMonth),
+    (_, Validity.none) => l10n.labelWithValue(sessions, l10n.useCatalogueNoEnd),
+  };
+}
