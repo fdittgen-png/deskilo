@@ -40854,7 +40854,7 @@
   "@publicProfileOff": {
     "description": "Shown as the text in public profile tile (me)."
   },
-  "publicProfileOn": "Anyone with the link reads your name, profession and bio.",
+  "publicProfileOn": "Anyone with the link reads your name; your profession and bio too while About me is shown to “Anyone signed in”.",
   "@publicProfileOn": {
     "description": "Shown as the text in public profile tile (me)."
   },
@@ -40866,7 +40866,7 @@
   "@publicProfilePublishAction": {
     "description": "Shown as the text in public profile tile (me)."
   },
-  "publicProfilePublishBody": "Anyone on the internet, signed in or not, will be able to read your name, profession and bio at your link. Your contact details, presence and places stay private.",
+  "publicProfilePublishBody": "Anyone on the internet, signed in or not, will be able to read your name at your link, and your profession and bio while About me is shown to “Anyone signed in”. Your contact details, presence and places stay private.",
   "@publicProfilePublishBody": {
     "description": "Shown as the text in public profile tile (me)."
   },
@@ -66524,6 +66524,10 @@
   "visibilityPreviewNothing": "They see nothing of you.",
   "@visibilityPreviewNothing": {
     "description": "Preview when the audience sees nothing."
+  },
+  "visibilityPreviewPublic": "Anyone, signed in or not",
+  "@visibilityPreviewPublic": {
+    "description": "#4809 preview audience: anyone on the internet, signed in or not, who reads the published public card."
   },
   "visibilityPreviewSignedIn": "Anyone signed in",
   "@visibilityPreviewSignedIn": {
