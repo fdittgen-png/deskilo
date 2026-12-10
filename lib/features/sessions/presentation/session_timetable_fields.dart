@@ -290,12 +290,11 @@ class _WhenAndHow extends StatelessWidget {
         const FormGap(),
         AppDateField(
           key: const ValueKey('session-timetable-from'),
+          fieldKey: 'from',
           label: l10n.sessionTimetableFrom,
           value: draft.validFrom,
           isRequired: true,
-          onChanged: (read) {
-            if (read.date case final d?) draft.validFrom = d;
-          },
+          onChanged: draft.readFrom,
         ),
         const FormGap(),
         AppDateField(
@@ -303,7 +302,7 @@ class _WhenAndHow extends StatelessWidget {
           fieldKey: 'until',
           label: l10n.sessionTimetableUntil,
           value: draft.validUntil,
-          onChanged: (read) => draft.validUntil = read.date,
+          onChanged: draft.readUntil,
         ),
         const FormGap(),
         Text(
@@ -378,18 +377,39 @@ class TimetableSheetDraft {
   DateTime? validUntil;
   DstPolicy dstPolicy;
 
+  /// #4797 -- what the two dates' texts read as: an unreadable or empty "From" and an unreadable "Until" are problems
+  /// under their fields, never a date kept from before or an entry without an end.
+  DateInputProblem? fromProblem, untilProblem;
+  bool fromMissing = false;
+
+  void readFrom(DateRead read) {
+    fromProblem = read.problem;
+    fromMissing = read.date == null && read.problem == null;
+    if (read.date case final d?) validFrom = d;
+  }
+
+  void readUntil(DateRead read) {
+    untilProblem = read.problem;
+    validUntil = read.date;
+  }
+
   /// What the form names before saving, by field.
   FieldErrors problems(FormControllers fields, AppLocalizations l10n) {
     final made = build(fields);
     final problems = timetableProblems(made, roomNeeded: roomNeeded);
     return {
+      if (fromProblem case final p?)
+        'from': dateInputProblemText(l10n, p)
+      else if (fromMissing)
+        'from': l10n.dateFieldRequired,
+      if (untilProblem case final p?) 'until': dateInputProblemText(l10n, p),
       if (problems.contains(TimetableProblem.serviceMissing))
         'service': l10n.sessionTimetableChooseService,
       if (problems.contains(TimetableProblem.practitionerMissing))
         'practitioner': l10n.sessionTimetableChoosePractitioner,
       if (problems.contains(TimetableProblem.roomMissing))
         'room': l10n.sessionTimetableChooseRoom,
-      if (problems.contains(TimetableProblem.untilBeforeFrom))
+      if (untilProblem == null && problems.contains(TimetableProblem.untilBeforeFrom))
         'until': l10n.sessionTimetableUntilBeforeFrom,
       if (problems.contains(TimetableProblem.capacityOutOfRange))
         'entryCapacity': l10n.sessionTimetableCapacityRange(
