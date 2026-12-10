@@ -249,6 +249,7 @@ const List<DeskWalkPage> deskWalkMorePages = [
   ('/demo', PageKind.task, 'account', 'demo'),
   ('/developer', PageKind.task, 'account', 'developer'),
   ('/discover', PageKind.task, 'account', 'discover'),
+  ('/discover-availability', PageKind.task, 'account', 'discover-availability'),
   ('/help', PageKind.task, 'account', 'help'),
   ('/help/support-bundle', PageKind.task, 'account', 'support-bundle'),
   ('/installation/assistants', PageKind.task, 'account', 'installation'),

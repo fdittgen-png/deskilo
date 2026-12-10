@@ -84,3 +84,14 @@ final installationFeatureOnProvider = Provider.family<bool, WorkspaceFeature>(
     feature,
   ),
 );
+
+/// The platform owner switches one of the installation's flags; the flags are read again.
+final switchInstallationFeatureProvider =
+    Provider<Future<void> Function(WorkspaceFeature, {required bool on})>(
+      (ref) => (feature, {required on}) async {
+        await ref
+            .read(installationFeaturesRepositoryProvider)
+            .set(feature, on: on);
+        ref.invalidate(installationFeaturesProvider);
+      },
+    );

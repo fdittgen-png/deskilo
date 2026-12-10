@@ -1,11 +1,12 @@
 {
   "publicProfileTitle": "Profil public",
-  "publicProfileOn": "Toute personne ayant le lien lit votre nom, votre métier et votre présentation.",
+  "publicProfileOn": "Toute personne ayant le lien lit votre nom ; votre métier et votre présentation aussi tant que « À propos de moi » est montré à « Toute personne connectée ».",
   "publicProfileOff": "Désactivé : les personnes non connectées ne voient rien de vous.",
   "publicProfilePublishTitle": "Publier un profil public ?",
-  "publicProfilePublishBody": "N'importe qui sur Internet, connecté ou non, pourra lire votre nom, votre métier et votre présentation via votre lien. Vos coordonnées, votre présence et vos lieux restent privés.",
+  "publicProfilePublishBody": "N'importe qui sur Internet, connecté ou non, pourra lire votre nom via votre lien, et votre métier et votre présentation tant que « À propos de moi » est montré à « Toute personne connectée ». Vos coordonnées, votre présence et vos lieux restent privés.",
   "publicProfilePublishAction": "Publier",
   "publicProfileCopy": "Copier le lien",
   "publicProfileCopied": "Lien copié.",
-  "publicPersonUnavailable": "Ce profil n'est pas public."
+  "publicPersonUnavailable": "Ce profil n'est pas public.",
+  "visibilityPreviewPublic": "Tout le monde, connecté ou non"
 }

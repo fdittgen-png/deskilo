@@ -22,6 +22,7 @@ import 'demo_tse_signer.dart';
 import 'money/demo_use_catalogue.dart' show DemoUseCatalogue;
 import 'till/demo_till_correction.dart';
 import 'till/demo_till_domain.dart';
+import 'till/demo_till_goods.dart';
 import 'till/demo_till_passes.dart';
 import 'till/demo_till_rules.dart' show demoTillReadiness;
 import 'till/demo_till_sale.dart';
@@ -36,6 +37,10 @@ export 'till/demo_till_store.dart' show DemoSeededLine, DemoSoldLine;
 class DemoTill with DemoApprovals implements TillPort, TillOfflinePort, CounterBookPort, TillCopyPort, TillLotsSource {
   DemoTill({required this.country, required this.currency, required this.vatPercent, this.ready = true,
     this.minorDigits = 2, this.drawer, this.clock, this.pricing = const DemoTillPricing(), this.tse, this.passes});
+
+  /// #4811 -- the business's stock ledger the goods of a finalized sale leave; set with the till's port, null where
+  /// the Demo keeps no stock for this business.
+  DemoCounterGoods? Function()? goods;
 
   /// #4718 P4 -- the catalogue whose passes a finalized sale writes and a correction takes back.
   final DemoUseCatalogue Function()? passes;
@@ -67,7 +72,7 @@ class DemoTill with DemoApprovals implements TillPort, TillOfflinePort, CounterB
   late final _setup = DemoTillSetup(country: country, currency: currency, vatPercent: vatPercent, ready: ready,
       minorDigits: minorDigits, drawer: drawer, clock: clock, pricing: pricing, tse: tse);
   late final _passes = DemoTillPasses(passes);
-  late final _sale = DemoTillSale(_setup, _s, this, _passes, _line);
+  late final _sale = DemoTillSale(_setup, _s, this, _passes, _line, () => goods?.call());
   late final _correction = DemoTillCorrection(_setup, _s, _passes);
   late final _tenders = DemoTillTenders(_setup, _s, _sale, _line);
   late final _seeded = DemoTillSeed(_setup, _s);

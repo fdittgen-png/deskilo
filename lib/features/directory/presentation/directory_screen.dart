@@ -27,6 +27,7 @@ import '../providers/discovery_listing_providers.dart';
 import '../providers/discovery_search_providers.dart';
 import '../providers/discovery_view_providers.dart';
 import '../providers/saved_places_providers.dart';
+import 'availability_search_action.dart';
 import 'directory_carousel.dart';
 import 'directory_link_dialog.dart';
 import 'directory_map.dart';
@@ -475,6 +476,7 @@ class _DirectoryState extends ConsumerState<DirectoryScreen> {
             ? null
             : PageTitle(l.meTabDiscover),
         actions: [
+          AvailabilitySearchAction(listed: rows.value?.workspaces ?? const []),
           _viewSwitch(map),
           if (ref.watch(authStateProvider).value != null)
             _advancedMenu(),

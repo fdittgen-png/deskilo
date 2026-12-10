@@ -20,7 +20,6 @@
 
       "lib/features/stock/presentation/item_group_sheet.dart": 539,
 
-      "lib/features/task_recorder/application/recorder_controller.dart": 548,
 
       "lib/features/task_recorder/export/docx/docx_writer.dart": 524,
 
@@ -34,11 +33,9 @@
 
 
 
-      "lib/features/workspace/presentation/widgets/bi_charts.dart": 509,
 
 
 
-      "lib/features/workspace/presentation/widgets/ref_picker_sheet.dart": 501,
 
 
       "packages/deskilo_accounting_interchange/lib/src/fec_writer.dart": 529,
@@ -931,7 +928,7 @@
 
       "calendar": 2,
 
-      "directory": 27,
+      "directory": 28,
 
       "events": 28,
 

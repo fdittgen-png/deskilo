@@ -838,6 +838,10 @@ window.SETUP_REGISTRY={
   [
    "performanceTraces",
    false
+  ],
+  [
+   "availabilitySearch",
+   false
   ]
  ],
  "requires": {

@@ -8,8 +8,9 @@ policy permits, the signing key's id, the policy sequence and the end of the man
 SHA-256, DER) over its exact bytes with `openssl`, never with code of our own.
 
 Packaging refuses an image larger than either update slot of the board's partition table (less the declared headroom),
-a partition table without two update slots, a source that is not one commit, and in --production a development key
-or a key id that is not a release key. A package never holds a private key, a Wi-Fi setting or any secret: only the
+a partition table without two update slots, a source that is not one commit, and in --production a development key,
+a key id that is not a release key, or an image built to trust the development key (its build's sdkconfig.h, #4460:
+CONFIG_DESKILO_OTA_DEV_TRUST). A package never holds a private key, a Wi-Fi setting or any secret: only the
 image, `manifest.json`, `manifest.sig` and `SHA256SUMS`.
 
     package_release.py --image build/deskilo_till.bin --partitions partitions.csv --profile lcdwiki_e32r40t_v1 \\
@@ -112,9 +113,19 @@ def verify(data, sig, pub_pem_path):
         os.unlink(f.name)
 
 
+def dev_trust_built(sdkconfig_h):
+    """True when the build whose config/sdkconfig.h is [sdkconfig_h] trusts the development key."""
+    with open(sdkconfig_h) as f:
+        return re.search(r"^#define CONFIG_DESKILO_OTA_DEV_TRUST 1$", f.read(), re.M) is not None
+
+
 def package(a):
     with open(a.image, "rb") as f:
         image = f.read()
+    if a.production and not a.sdkconfig:
+        raise Refused("a production package names its build's sdkconfig.h (--sdkconfig): what the image trusts is read there")
+    if a.production and dev_trust_built(a.sdkconfig):
+        raise Refused("this image trusts the development key: it is a development build, never a release")
     if a.production and a.dev_key_marker and os.path.exists(a.dev_key_marker):
         raise Refused("a development key is present in this signing environment: no production package here")
     with open(a.partitions) as f:
@@ -154,6 +165,7 @@ def parser():
     ap.add_argument("--journal-read-min", type=int, default=0)
     ap.add_argument("--production", action="store_true", help="a release package: a release key only")
     ap.add_argument("--dev-key-marker", default=None, help="a file whose presence marks a development signing environment")
+    ap.add_argument("--sdkconfig", default=None, help="the build's config/sdkconfig.h (required with --production)")
     ap.add_argument("--out", required=True)
     return ap
 

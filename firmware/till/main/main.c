@@ -9,6 +9,9 @@
 #include "board.h"
 #include "cfg.h"
 #include "esp_ota_ops.h"
+#include "ota_update.h"
+#include "prov.h"
+#include "prov_pop.h"
 #include "esp_log.h"
 #include "esp_system.h"
 #include "esp_timer.h"
@@ -169,13 +172,27 @@ static void link_until_selling(void) {
     for (;;) {
         if (s_link == LINK_ENROLL || s_link == LINK_PENDING) {
             reason[0] = 0;
-            if (api_status(status, sizeof status, reason, sizeof reason)) {
+            bool answered = api_status(status, sizeof status, reason, sizeof reason);
+            if (answered || (reason[0] && strcmp(reason, "uncertain") != 0)) ota_server_answered();   // #4460: a refusal answers too
+            if (answered) {
                 link_t l = link_of_status(status);
                 if (l != s_link || l != LINK_PENDING) set_link(l);
             } else if (!strcmp(reason, "uncertain")) { vTaskDelay(pdMS_TO_TICKS(3000)); continue; }
             else if (s_link != LINK_ENROLL) set_link(LINK_ENROLL);
         }
         if (s_link == LINK_ENROLL) {
+            // #4466 -- the code the app handed over the setup link is presented by the board itself: three tries, then it
+            // is forgotten (a new one comes from scanning the board again)
+            static int setup_tries;
+            char kept[ENROLL_CODE_LEN + 1];
+            if (setup_tries < 3 && cfg_setup_code(kept, sizeof kept)) {
+                setup_tries++;
+                bool took = api_claim(kept, status, sizeof status, why, sizeof why);
+                if (took || setup_tries >= 3) cfg_forget_setup_code();
+                memset(kept, 0, sizeof kept);
+                if (took) { trace("the setup's connection code taken: %s", status); set_link(link_of_status(status)); continue; }
+                trace("the setup's connection code refused: %s", why);
+            }
             cmd_t c;
             if (xQueueReceive(s_cmd, &c, pdMS_TO_TICKS(5000)) != pdTRUE || c.kind != CMD_CODE) {
                 // #4734 -- a board without a keypad asks, every five seconds, for the code given for the QR it shows
@@ -446,6 +463,21 @@ static void kiosk_loop(void) {
     }
 }
 
+// #4460 -- what holds a restart into a new image: a payment sent or kept and not settled, a basket or a payment screen the
+// person is in. The drawer is never driven by this firmware (board.c), so no pulse waits.
+static void ota_guard(up_guard_t *g) {
+    if (strcmp(g_cfg.role, "till") != 0) return;
+    pending_t p;
+    bool kept = pending_load(&p);
+    xSemaphoreTake(s_lock, portMAX_DELAY);
+    int phase = S.phase;
+    xSemaphoreGive(s_lock);
+    g->payment_in_flight = phase == PH_PAYING;
+    g->intent_unresolved = kept || phase == PH_UNCERTAIN || phase == PH_BLOCKED;
+    g->ui_busy = phase != PH_SELL || s_local.n > 0;
+    g->reconciled = !kept;
+}
+
 static void net_task(void *arg) {
     static roll_t roll;
     static product_t prods[MAX_PRODUCTS];
@@ -455,6 +487,7 @@ static void net_task(void *arg) {
     set_status(T(S_ST_WIFI));
     if (net_connect(g_cfg.nets, g_cfg.n_nets) != ESP_OK) { trace("Wi-Fi or time failed"); set_status("Wi-Fi or time failed: check Settings"); vTaskDelete(NULL); }
     trace("Wi-Fi up");
+    ota_start(ota_guard);   // #4460: a build with a trusted key looks for updates; any other never does
     set_link(LINK_ENROLL);
     link_until_selling();
     xSemaphoreTake(s_lock, portMAX_DELAY); S.online = true; xSemaphoreGive(s_lock);
@@ -693,6 +726,7 @@ static void save_cal(const touch_cal_t *cal) {
 }
 // Hands the screen a copy of the shared state whenever its version changed.
 // ---- the pairing code (#4474): BOOT held for 3 s shows it, on every board; pressed again, it closes ----
+static char s_pop[PROV_POP_LEN + 1];   // #4466: the setup link's proof while the board offers one (never traced)
 static char s_pairing[PAIRING_PAYLOAD_LEN];   // the payload with its 64-character hash (device.h)
 static char s_readable[READABLE_CODE_LEN];   // #4466: the code typed instead of scanning
 static device_t s_device;
@@ -711,7 +745,7 @@ static void new_offer_nonce(void) {
     snprintf(s_offer_nonce, sizeof s_offer_nonce, "%s", fresh);
     xSemaphoreGive(s_lock);
     s_nonce_at = esp_timer_get_time();
-    device_pairing_payload(&s_device, BOARD_PROFILE, esp_app_get_description()->version, fresh, s_pairing, sizeof s_pairing);
+    device_pairing_payload(&s_device, BOARD_PROFILE, esp_app_get_description()->version, fresh, s_pop, s_pairing, sizeof s_pairing);
 }
 // the QR closed: its value is no longer the board's
 static void end_offer_nonce(void) {
@@ -759,6 +793,7 @@ static void refresh_cb(lv_timer_t *t) {
 
 void app_main(void) {
     trace_init();
+    ota_boot();   // #4460: whether this image is on trial, before anything else is judged
     ESP_ERROR_CHECK(cfg_load());
     // #4761 -- a board with a keypad whose use the app chose starts as that use; the server's answer still decides
     if (BOARD_HAS_TOUCH && !strcmp(g_cfg.role, "auto")) {
@@ -770,7 +805,9 @@ void app_main(void) {
         }
     }
     strings_set_lang(g_cfg.lang);
-    if (pending_init() != ESP_OK) {   // the attempts area unreadable: a pending payment may be in it, so nothing is sold
+    bool records = true;   // #4460: what an image on trial must read (ota_local_checks)
+    if (pending_init() != ESP_OK) {
+        records = false;   // the attempts area unreadable: a pending payment may be in it, so nothing is sold
         trace("the payment store cannot be read: nothing is sold until it is looked at");
         S.phase = PH_BLOCKED;
     }
@@ -778,11 +815,20 @@ void app_main(void) {
     touch_cal_t cal;
     if (touch_cal_load(&cal)) board_touch_set_cal(&cal);   // the calibration taken on this board, else the vendor's range
     bool calibrate = BOARD_HAS_TOUCH && board_boot_button();   // BOOT held at start on a touch board: calibrate first
-    if (device_identity(&s_device) == ESP_OK) {
-        device_pairing_payload(&s_device, BOARD_PROFILE, esp_app_get_description()->version, "", s_pairing, sizeof s_pairing);
+    bool identity = device_identity(&s_device) == ESP_OK;
+    // #4466 -- a board not set up offers its setup link with a new proof at every start; the QR carries it
+    bool offer_link = identity && !cfg_complete() && prov_available();
+    if (offer_link) {
+        uint8_t raw[8];
+        esp_fill_random(raw, sizeof raw);
+        prov_pop_make(raw, s_pop);
+        memset(raw, 0, sizeof raw);
+    }
+    if (identity) {
+        device_pairing_payload(&s_device, BOARD_PROFILE, esp_app_get_description()->version, "", s_pop, s_pairing, sizeof s_pairing);
         device_readable_code(&s_device, BOARD_PROFILE_CODE, s_readable);
         trace("device %.8s, code %s", s_device.id, s_device.fingerprint);
-    } else trace("the device identity cannot be read: the board shows no pairing code");
+    } else { records = false; trace("the device identity cannot be read: the board shows no pairing code"); }
     lv_init();
     static lv_color_t buf1[BOARD_LCD_W * BUF_LINES], buf2[BOARD_LCD_W * BUF_LINES];
     lv_disp_draw_buf_init(&s_draw, buf1, buf2, BOARD_LCD_W * BUF_LINES);
@@ -817,6 +863,12 @@ void app_main(void) {
     if (!cfg_complete() || (!BOARD_HAS_TOUCH && !tag && !seat && !kiosk && !chosen)) {
         ui_build_not_set_up();
         toggle_pairing();   // a board not set up shows its code by itself
+        if (offer_link) {
+            char service[16];
+            snprintf(service, sizeof service, "DESKILO-%.6s", s_device.id);
+            for (char *c = service; *c; c++) if (*c >= 'a' && *c <= 'z') *c -= 32;
+            if (prov_start(service, s_pop, NULL) != ESP_OK) trace("the setup link could not be opened");
+        }
         trace("not set up: no settings on this board");
     } else {
         if (tag) { ui_build_tag(); serial_code_start(ui_send); }
@@ -836,9 +888,9 @@ void app_main(void) {
     boot_button_init(&s_boot);
     lv_timer_create(boot_cb, 100, NULL);
     board_backlight(true);
-    // #4474: the screens are up, so this image works: an update that never got here is rolled back at the next start
-    esp_err_t valid = esp_ota_mark_app_valid_cancel_rollback();
-    if (valid != ESP_OK) trace("this image could not be marked as working: %s", esp_err_to_name(valid));
+    // #4474: the screens are up, so this image works: an update that never got here is rolled back at the next start.
+    // #4460: an image on trial also waits for the server's answer within bounded attempts (ota_update.h)
+    ota_local_checks(records, true, s_indev.read_cb != NULL);
     ESP_LOGI(TAG, "up (%s, %s): free heap %lu", g_cfg.role[0] ? g_cfg.role : "no settings", esp_app_get_description()->version,
              (unsigned long)esp_get_free_heap_size());
     for (;;) {

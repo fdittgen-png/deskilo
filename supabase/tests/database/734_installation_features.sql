@@ -23,8 +23,8 @@ grant execute on all functions in schema pg_temp to authenticated, anon;
 
 select pg_temp.act('a2');
 set local role authenticated;
-select is(public.installation_features_v1(), '{"personalShell": false}'::jsonb,
-          'unchosen, the personal shell is the registry''s default; the Me functions are no installation flag (#4758)');
+select is(public.installation_features_v1(), '{"personalShell": false, "availabilitySearch": false}'::jsonb,
+          'unchosen, the personal shell and the availability search (#2833) are the registry''s default; the Me functions are no installation flag (#4758)');
 reset role;
 
 select pg_temp.act('a2');

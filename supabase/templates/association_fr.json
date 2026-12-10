@@ -78,6 +78,7 @@
         "adminSeatBlocking": false,
         "assetRegister": false,
         "autoCheckInOut": false,
+        "availabilitySearch": false,
         "badgeSignIn": false,
         "bankImport": false,
         "biReportDesigner": false,

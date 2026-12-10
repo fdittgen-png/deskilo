@@ -225,7 +225,7 @@ List<Override> demoSpaceOverrides(DemoFixture fixture) {
     // #2578 — the payments behind the collected figure, from the same
     // matches the finance cards sum.
     recordedPaymentsRepositoryProvider.overrideWith((ref) => demoPickSpace(ref, payments)),
-    ...demoTillOverrides(tills),
+    ...demoTillOverrides(tills, stocks),
     ...demoStockTraceOverrides(stocks, tills),
   ];
 }
