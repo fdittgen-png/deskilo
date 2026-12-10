@@ -93,7 +93,7 @@ String quoteLineText(AppLocalizations l10n, AppFormat format, StandaloneLine lin
           _ => '${format.quantity(ExactQuantity.parse(line.quantity))} ${line.unitLabel}'.trim(),
         };
   final price = line.unitPriceMinor;
-  return '$quantity × ${price == null ? line.unitPrice : format.money(price, currency: currency)}';
+  return l10n.quoteLineReading(quantity, price == null ? line.unitPrice : format.money(price, currency: currency));
 }
 
 

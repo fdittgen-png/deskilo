@@ -18601,6 +18601,7 @@
   "quoteIncomplete": "Il preventivo non è ancora completo: {missing}.",
   "quoteIssuerRecordsNote": "Questa risposta viene registrata dall'emittente. Non è la firma del cliente e non fattura nulla.",
   "quoteLineComesTo": "{line} = {amount}",
+  "quoteLineReading": "{quantity} × {price}",
   "quoteLineWithDetail": "{description}: {detail}",
   "quoteMakeOrder": "Creare l'ordine",
   "@quoteMakeOrder": {

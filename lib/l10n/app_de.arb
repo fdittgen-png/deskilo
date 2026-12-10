@@ -18601,6 +18601,7 @@
   "quoteIncomplete": "Das Angebot ist noch nicht vollständig: {missing}.",
   "quoteIssuerRecordsNote": "Sie halten diese Antwort als Aussteller fest. Sie ist nicht die Unterschrift des Kunden und berechnet nichts.",
   "quoteLineComesTo": "{line} = {amount}",
+  "quoteLineReading": "{quantity} × {price}",
   "quoteLineWithDetail": "{description}: {detail}",
   "quoteMakeOrder": "Auftrag anlegen",
   "@quoteMakeOrder": {

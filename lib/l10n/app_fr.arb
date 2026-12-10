@@ -18601,6 +18601,7 @@
   "quoteIncomplete": "Le devis n'est pas encore complet : {missing}.",
   "quoteIssuerRecordsNote": "Vous enregistrez cette réponse comme émetteur. Ce n'est pas la signature du client, et elle ne facture rien.",
   "quoteLineComesTo": "{line} = {amount}",
+  "quoteLineReading": "{quantity} × {price}",
   "quoteLineWithDetail": "{description} : {detail}",
   "quoteMakeOrder": "Créer la commande",
   "@quoteMakeOrder": {

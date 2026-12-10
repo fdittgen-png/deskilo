@@ -32827,6 +32827,11 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String quoteLineReading(String quantity, String price) {
+    return '$quantity × $price';
+  }
+
+  @override
   String quoteLineWithDetail(String description, String detail) {
     return '$description: $detail';
   }
