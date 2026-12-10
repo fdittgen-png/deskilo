@@ -25,12 +25,14 @@ void device_readable_code(const device_t *d, int profile, char *out);
 
 // The room the pairing code's text takes, its end included: the fixed parts (103 characters), the longest board profile
 // key (24), the firmware's version as the app description holds it (up to 31), the secret's 64-character hash and
-// (#4734) the QR's one-time value with its name (35) come to 257; every buffer that carries the text is this long, or the
+// (#4734) the QR's one-time value with its name (35) and (#4466) the setup link's proof with its name (15) come to 272;
+// every buffer that carries the text is this long, or the
 // hash is cut and the app refuses the QR (it needs the whole hash to bind the board's connection code to it).
 #define PAIRING_PAYLOAD_LEN 288
 
 // The text of the pairing code for this board (deskilo-device:v1?...), into [out]. #4734: [nonce], when not empty, is
 // the one-time value (32 lower-case hex) a board without a keypad draws each time it shows its QR (`n=`): the code made
 // from this QR names it, and the board claims that code by presenting it with its secret.
+// #4466: [pop], when not empty, is the proof of possession of the board's local setup link (`p=`, last).
 void device_pairing_payload(const device_t *d, const char *board_profile, const char *firmware, const char *nonce,
-                            char *out, int cap);
+                            const char *pop, char *out, int cap);
