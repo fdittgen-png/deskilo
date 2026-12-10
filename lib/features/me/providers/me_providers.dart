@@ -85,10 +85,22 @@ Future<MyVisibility> myVisibility(Ref ref) {
 
 /// "How others see me": what [audience] would read.
 @riverpod
-Future<AccountView> visibilityPreview(Ref ref, PreviewAudience audience) {
+Future<AccountView> visibilityPreview(Ref ref, PreviewAudience audience) async {
   // A change of any field re-asks the preview.
   ref.watch(myVisibilityProvider);
-  return ref.watch(meRepositoryProvider).previewMyAccount(audience);
+  final repository = ref.watch(meRepositoryProvider);
+  if (audience == PreviewAudience.public) {
+    // #4809 -- what anyone reads is the published card (its profession and bio follow the About audience), or nothing.
+    final me = ref.watch(authStateProvider).value;
+    final card = me == null ? null : await repository.publicPerson(me);
+    if (card == null) return const AccountView();
+    return AccountView(
+      name: card.name,
+      profession: card.profession.isEmpty ? null : card.profession,
+      bio: card.bio.isEmpty ? null : card.bio,
+    );
+  }
+  return repository.previewMyAccount(audience);
 }
 
 /// #2211 — who sees what of me on the linked server [source]; the

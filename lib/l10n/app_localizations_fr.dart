@@ -31547,7 +31547,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get publicProfileOn =>
-      'Toute personne ayant le lien lit votre nom, votre métier et votre présentation.';
+      'Toute personne ayant le lien lit votre nom ; votre métier et votre présentation aussi tant que « À propos de moi » est montré à « Toute personne connectée ».';
 
   @override
   String get publicProfileOverview => 'Présentation';
@@ -31557,7 +31557,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get publicProfilePublishBody =>
-      'N\'importe qui sur Internet, connecté ou non, pourra lire votre nom, votre métier et votre présentation via votre lien. Vos coordonnées, votre présence et vos lieux restent privés.';
+      'N\'importe qui sur Internet, connecté ou non, pourra lire votre nom via votre lien, et votre métier et votre présentation tant que « À propos de moi » est montré à « Toute personne connectée ». Vos coordonnées, votre présence et vos lieux restent privés.';
 
   @override
   String get publicProfilePublishTitle => 'Publier un profil public ?';
@@ -51901,6 +51901,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get visibilityPreviewNothing => 'Ils ne voient rien de vous.';
+
+  @override
+  String get visibilityPreviewPublic => 'Tout le monde, connecté ou non';
 
   @override
   String get visibilityPreviewSignedIn => 'Toute personne connectée';

@@ -1688,7 +1688,7 @@ You want people outside your spaces to be able to read a few words about you.
 
 **Good to know**
 
-- Anyone with the link, signed in or not, reads your name, profession and bio. Contact details, presence and spaces stay private.
+- Anyone with the link, signed in or not, reads your name. Your profession and bio appear too only while **About me** is shown to **Anyone signed in**. Contact details, presence and spaces stay private.
 - A link to a profile that is withdrawn or unknown says **This profile is not public.**
 - **How others see me** previews what each audience sees.
 

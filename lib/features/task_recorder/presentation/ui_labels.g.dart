@@ -1524,6 +1524,7 @@ Map<String, _Getter> _part2() => {
   'vatex309Text': (l) => l.vatex309Text,
   'visibilityHomePlain': (l) => l.visibilityHomePlain,
   'visibilityPreviewMySpaces': (l) => l.visibilityPreviewMySpaces,
+  'visibilityPreviewPublic': (l) => l.visibilityPreviewPublic,
   'visitStatusRequested': (l) => l.visitStatusRequested,
   'wizardWriteoff': (l) => l.wizardWriteoff,
   'workbookExportCancelled': (l) => l.workbookExportCancelled,

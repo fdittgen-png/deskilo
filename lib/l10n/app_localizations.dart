@@ -49522,7 +49522,7 @@ abstract class AppLocalizations {
   /// Shown as the text in public profile tile (me).
   ///
   /// In en, this message translates to:
-  /// **'Anyone with the link reads your name, profession and bio.'**
+  /// **'Anyone with the link reads your name; your profession and bio too while About me is shown to “Anyone signed in”.'**
   String get publicProfileOn;
 
   /// Public profile: Overview.
@@ -49540,7 +49540,7 @@ abstract class AppLocalizations {
   /// Shown as the text in public profile tile (me).
   ///
   /// In en, this message translates to:
-  /// **'Anyone on the internet, signed in or not, will be able to read your name, profession and bio at your link. Your contact details, presence and places stay private.'**
+  /// **'Anyone on the internet, signed in or not, will be able to read your name at your link, and your profession and bio while About me is shown to “Anyone signed in”. Your contact details, presence and places stay private.'**
   String get publicProfilePublishBody;
 
   /// Shown as the text in public profile tile (me).
@@ -81827,6 +81827,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'They see nothing of you.'**
   String get visibilityPreviewNothing;
+
+  /// #4809 preview audience: anyone on the internet, signed in or not, who reads the published public card.
+  ///
+  /// In en, this message translates to:
+  /// **'Anyone, signed in or not'**
+  String get visibilityPreviewPublic;
 
   /// Preview audience chip: anyone signed in.
   ///

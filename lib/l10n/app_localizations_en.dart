@@ -31182,7 +31182,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get publicProfileOn =>
-      'Anyone with the link reads your name, profession and bio.';
+      'Anyone with the link reads your name; your profession and bio too while About me is shown to “Anyone signed in”.';
 
   @override
   String get publicProfileOverview => 'Overview';
@@ -31192,7 +31192,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get publicProfilePublishBody =>
-      'Anyone on the internet, signed in or not, will be able to read your name, profession and bio at your link. Your contact details, presence and places stay private.';
+      'Anyone on the internet, signed in or not, will be able to read your name at your link, and your profession and bio while About me is shown to “Anyone signed in”. Your contact details, presence and places stay private.';
 
   @override
   String get publicProfilePublishTitle => 'Publish a public profile?';
@@ -51262,6 +51262,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get visibilityPreviewNothing => 'They see nothing of you.';
+
+  @override
+  String get visibilityPreviewPublic => 'Anyone, signed in or not';
 
   @override
   String get visibilityPreviewSignedIn => 'Anyone signed in';
