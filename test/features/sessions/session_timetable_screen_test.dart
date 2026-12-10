@@ -147,6 +147,36 @@ void main() {
   );
 
   testWidgets(
+    '#4797: a From that cannot be read or is empty, and an Until that cannot be read, are refused under their fields',
+    (tester) async {
+      final (timetable, ids) = await _pump(tester, classes: ['Yoga']);
+      Finder text(String field) =>
+          find.descendant(of: _key('session-timetable-$field'), matching: find.byType(EditableText));
+      await _tap(tester, _key('session-timetable-add'));
+      await _tap(tester, _key('session-timetable-service-${ids.single}'));
+      await _tap(tester, _key('session-timetable-practitioner-ana'));
+      await _tap(tester, _key('session-timetable-room-room-1'));
+
+      await tester.enterText(text('from'), '13/31/2026');
+      await _tap(tester, _key('session-timetable-save'));
+      expect(find.text('This date does not exist.'), findsOneWidget, reason: 'month 13 under From');
+      expect(await timetable.entries('ws-1'), isEmpty);
+
+      await tester.enterText(text('from'), '');
+      await _tap(tester, _key('session-timetable-save'));
+      expect(find.text('Enter a date.'), findsOneWidget, reason: 'an empty From');
+      expect(await timetable.entries('ws-1'), isEmpty);
+
+      await tester.enterText(text('from'), '1/5/2027');
+      await tester.enterText(text('until'), '2/31/2027');
+      await _tap(tester, _key('session-timetable-save'));
+      expect(find.text('This date does not exist.'), findsOneWidget, reason: '31 February under Until');
+      expect(await timetable.entries('ws-1'), isEmpty, reason: 'never saved without its end');
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
     'on a phone, a sheet saved with nothing chosen names what is missing and stores nothing',
     (tester) async {
       final (timetable, _) = await _pump(
