@@ -12299,6 +12299,16 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String eventDecidedAccepted(String what) {
+    return 'Accettato: $what';
+  }
+
+  @override
+  String eventDecidedDeclined(String what) {
+    return 'Rifiutato: $what';
+  }
+
+  @override
   String get eventEinvoiceNoticeEnded => 'Regolata';
 
   @override
@@ -12527,7 +12537,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String eventReservationDeleteLine(String actor, String date, String state) {
-    return '$actor chiede di eliminare la prenotazione del $date ($state)';
+    return '$actor chiede di annullare la prenotazione del $date ($state)';
   }
 
   @override
@@ -24931,6 +24941,30 @@ class AppLocalizationsIt extends AppLocalizations {
   String get meCalendarFeedActive => 'Il Suo indirizzo è attivo.';
 
   @override
+  String get meCalendarFeedAskFullBody =>
+      'Chiunque abbia l’indirizzo del suo calendario leggerà ogni data con il titolo e il nome delle attività.';
+
+  @override
+  String get meCalendarFeedAskFullConfirm => 'Mostra i dettagli';
+
+  @override
+  String get meCalendarFeedAskFullTitle => 'Mostrare tutti i dettagli?';
+
+  @override
+  String get meCalendarFeedAskRemoveBody =>
+      'Ogni calendario abbonato non riceve più le sue date.';
+
+  @override
+  String get meCalendarFeedAskRemoveTitle => 'Rimuovere l’indirizzo?';
+
+  @override
+  String get meCalendarFeedAskRenewBody =>
+      'I calendari abbonati con il vecchio indirizzo non ricevono più le sue date finché non si abbonano a quello nuovo.';
+
+  @override
+  String get meCalendarFeedAskRenewTitle => 'Creare un nuovo indirizzo?';
+
+  @override
   String get meCalendarFeedBusyWord => 'Occupato';
 
   @override
@@ -35317,14 +35351,14 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get reservationDeleteRequestExplain =>
-      'Le prenotazioni passate o con check-in non vengono eliminate direttamente. Un proprietario o admin deciderà: il check-in è stato semplicemente dimenticato (la prenotazione resta) o non è mai stata usata (viene rimossa)? Fino alla decisione la prenotazione resta invariata; nulla viene rimborsato né eliminato automaticamente.';
+      'Le prenotazioni passate o con check-in non vengono annullate direttamente. Un proprietario o admin deciderà: il check-in è stato semplicemente dimenticato (la prenotazione resta) o non è mai stata usata (viene rimossa)? Fino alla decisione la prenotazione resta invariata; nulla viene rimborsato né eliminato automaticamente.';
 
   @override
   String get reservationDeleteSubmit => 'Invia richiesta';
 
   @override
   String get reservationDeleteSubmitted =>
-      'Eliminazione richiesta — un proprietario o admin deciderà.';
+      'Annullamento richiesto — un proprietario o admin deciderà.';
 
   @override
   String get reservationEditTimes => 'Modifica orario';

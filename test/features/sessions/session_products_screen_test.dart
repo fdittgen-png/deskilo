@@ -3,7 +3,8 @@
 // #3633 (studio S4, PR 4) -- the passes and memberships, edited from Master data while the session passes are on: a pass is
 // added with its sessions, days and price; a membership asks for its quota, not for days; a pass without sessions or price
 // is refused under its fields and nothing is stored; a change made over someone else's is refused and the list read again;
-// a product is archived and brought back. It fits a phone.
+// a product is archived and brought back. It fits a phone. #4796: a membership with a period and no quota is refused,
+// never saved as unlimited.
 import 'dart:async';
 
 import 'package:deskilo/app/app.dart';
@@ -123,6 +124,25 @@ void main() {
       (SessionProductKind.membership, null, null, SessionQuotaPeriod.week, 2),
     );
   });
+
+  testWidgets(
+    '#4796: a membership per week whose quota is cleared is refused under the quota, and nothing is stored',
+    (tester) async {
+      final repo = await _pump(tester);
+      await _tap(tester, _key('session-product-add'));
+      await _tap(tester, _key('session-product-kind-membership'));
+      await tester.enterText(_key('session-product-name'), 'Per week');
+      await _tap(tester, _key('session-product-quota-week'));
+      await tester.enterText(_key('session-product-productQuota'), '');
+      await tester.enterText(_key('session-product-price'), '59');
+      await _tap(tester, _key('session-product-save'));
+      expect(
+        find.text('A number from 1 to ${SessionProductLimits.maxQuota}.'),
+        findsOneWidget,
+      );
+      expect(await repo.products('ws-1'), isEmpty, reason: 'never saved as unlimited');
+    },
+  );
 
   testWidgets(
     'a pass without sessions or price is refused under its fields, and nothing is stored',

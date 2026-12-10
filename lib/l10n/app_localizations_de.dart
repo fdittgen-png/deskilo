@@ -12332,6 +12332,16 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String eventDecidedAccepted(String what) {
+    return 'Angenommen: $what';
+  }
+
+  @override
+  String eventDecidedDeclined(String what) {
+    return 'Abgelehnt: $what';
+  }
+
+  @override
   String get eventEinvoiceNoticeEnded => 'Erledigt';
 
   @override
@@ -12560,7 +12570,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String eventReservationDeleteLine(String actor, String date, String state) {
-    return '$actor bittet um Löschung der Buchung vom $date ($state)';
+    return '$actor bittet um Stornierung der Buchung vom $date ($state)';
   }
 
   @override
@@ -24976,6 +24986,30 @@ class AppLocalizationsDe extends AppLocalizations {
   String get meCalendarFeedActive => 'Ihre Adresse ist aktiv.';
 
   @override
+  String get meCalendarFeedAskFullBody =>
+      'Wer die Adresse Ihres Kalenders hat, liest jeden Termin mit Titel und die Namen der Betriebe.';
+
+  @override
+  String get meCalendarFeedAskFullConfirm => 'Details zeigen';
+
+  @override
+  String get meCalendarFeedAskFullTitle => 'Alle Details zeigen?';
+
+  @override
+  String get meCalendarFeedAskRemoveBody =>
+      'Jeder Kalender, der sie abonniert hat, erhält Ihre Termine nicht mehr.';
+
+  @override
+  String get meCalendarFeedAskRemoveTitle => 'Adresse entfernen?';
+
+  @override
+  String get meCalendarFeedAskRenewBody =>
+      'Kalender, die mit der alten Adresse abonniert sind, erhalten Ihre Termine erst wieder, wenn sie die neue abonnieren.';
+
+  @override
+  String get meCalendarFeedAskRenewTitle => 'Neue Adresse erstellen?';
+
+  @override
   String get meCalendarFeedBusyWord => 'Belegt';
 
   @override
@@ -35383,14 +35417,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get reservationDeleteRequestExplain =>
-      'Vergangene oder eingecheckte Buchungen werden nicht direkt gelöscht. Inhaber oder Admin entscheiden: wurde der Check-in nur vergessen (die Buchung bleibt), oder wurde sie nie genutzt (sie wird entfernt)? Bis zur Entscheidung bleibt die Buchung unverändert; nichts wird automatisch erstattet oder gelöscht.';
+      'Vergangene oder eingecheckte Buchungen werden nicht direkt storniert. Inhaber oder Admin entscheiden: wurde der Check-in nur vergessen (die Buchung bleibt), oder wurde sie nie genutzt (sie wird entfernt)? Bis zur Entscheidung bleibt die Buchung unverändert; nichts wird automatisch erstattet oder gelöscht.';
 
   @override
   String get reservationDeleteSubmit => 'Anfrage senden';
 
   @override
   String get reservationDeleteSubmitted =>
-      'Löschung beantragt — Inhaber oder Admin entscheiden.';
+      'Stornierung beantragt — Inhaber oder Admin entscheiden.';
 
   @override
   String get reservationEditTimes => 'Zeit ändern';

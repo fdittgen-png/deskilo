@@ -16080,6 +16080,24 @@
       }
     }
   },
+  "eventDecidedAccepted": "Accepted: {what}",
+  "@eventDecidedAccepted": {
+    "description": "#4813 the notice after a request was accepted from the decisions list: what the decision did",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "eventDecidedDeclined": "Declined: {what}",
+  "@eventDecidedDeclined": {
+    "description": "#4813 the notice after a request was declined from the decisions list",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
   "eventEinvoiceNoticeEnded": "Settled",
   "@eventEinvoiceNoticeEnded": {
     "description": "#4325 suffix of a notice whose transmission moved on."
@@ -16486,7 +16504,7 @@
   "@eventReservationDeleteCheckedIn": {
     "description": "Reservation deletion requests (#492)"
   },
-  "eventReservationDeleteLine": "{actor} asks to delete the booking of {date} ({state})",
+  "eventReservationDeleteLine": "{actor} asks to cancel the booking of {date} ({state})",
   "@eventReservationDeleteLine": {
     "description": "Reservation deletion requests (#492)",
     "placeholders": {
@@ -32498,6 +32516,34 @@
   "@meCalendarFeedActive": {
     "description": "#4735 M2 the person has an address"
   },
+  "meCalendarFeedAskFullBody": "Anyone with your calendar address will read every titled date and the businesses' names.",
+  "@meCalendarFeedAskFullBody": {
+    "description": "#4808 what switching to full detail shows, and to whom."
+  },
+  "meCalendarFeedAskFullConfirm": "Show details",
+  "@meCalendarFeedAskFullConfirm": {
+    "description": "#4808 confirms switching the feed to full detail."
+  },
+  "meCalendarFeedAskFullTitle": "Show every detail?",
+  "@meCalendarFeedAskFullTitle": {
+    "description": "#4808 confirmation before an active feed switches from busy to full detail."
+  },
+  "meCalendarFeedAskRemoveBody": "Every calendar subscribed to it stops receiving your dates.",
+  "@meCalendarFeedAskRemoveBody": {
+    "description": "#4808 what removing the address breaks."
+  },
+  "meCalendarFeedAskRemoveTitle": "Remove the address?",
+  "@meCalendarFeedAskRemoveTitle": {
+    "description": "#4808 confirmation before the feed address is removed."
+  },
+  "meCalendarFeedAskRenewBody": "Calendars subscribed with the old address stop receiving your dates until they subscribe again with the new one.",
+  "@meCalendarFeedAskRenewBody": {
+    "description": "#4808 what renewing the address breaks."
+  },
+  "meCalendarFeedAskRenewTitle": "Make a new address?",
+  "@meCalendarFeedAskRenewTitle": {
+    "description": "#4808 confirmation before the feed address is renewed."
+  },
   "meCalendarFeedBusyWord": "Busy",
   "@meCalendarFeedBusyWord": {
     "description": "#4735 M2 the title every busy time carries in the other calendar"
@@ -45689,7 +45735,7 @@
   "@reservationDeleteRequestButton": {
     "description": "Reservation deletion requests (#492)"
   },
-  "reservationDeleteRequestExplain": "Past or checked-in bookings are not deleted directly. An owner or admin will decide: was the check-in simply forgotten (the booking stays), or was it never used (it is removed)? Until they decide, the booking stays as it is; nothing is refunded or deleted automatically.",
+  "reservationDeleteRequestExplain": "Past or checked-in bookings are not cancelled directly. An owner or admin will decide: was the check-in simply forgotten (the booking stays), or was it never used (it is removed)? Until they decide, the booking stays as it is; nothing is refunded or deleted automatically.",
   "@reservationDeleteRequestExplain": {
     "description": "Reservation deletion requests (#492)"
   },
@@ -45697,7 +45743,7 @@
   "@reservationDeleteSubmit": {
     "description": "Reservation deletion requests (#492)"
   },
-  "reservationDeleteSubmitted": "Deletion requested — an owner or admin will decide.",
+  "reservationDeleteSubmitted": "Cancellation requested — an owner or admin will decide.",
   "@reservationDeleteSubmitted": {
     "description": "Reservation deletion requests (#492)"
   },

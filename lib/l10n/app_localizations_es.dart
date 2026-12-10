@@ -12293,6 +12293,16 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String eventDecidedAccepted(String what) {
+    return 'Aceptado: $what';
+  }
+
+  @override
+  String eventDecidedDeclined(String what) {
+    return 'Rechazado: $what';
+  }
+
+  @override
   String get eventEinvoiceNoticeEnded => 'Resuelto';
 
   @override
@@ -12521,7 +12531,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String eventReservationDeleteLine(String actor, String date, String state) {
-    return '$actor pide eliminar la reserva del $date ($state)';
+    return '$actor pide cancelar la reserva del $date ($state)';
   }
 
   @override
@@ -24902,6 +24912,30 @@ class AppLocalizationsEs extends AppLocalizations {
   String get meCalendarFeedActive => 'Su dirección está activa.';
 
   @override
+  String get meCalendarFeedAskFullBody =>
+      'Cualquiera con la dirección de su calendario leerá cada fecha con su título y el nombre de los negocios.';
+
+  @override
+  String get meCalendarFeedAskFullConfirm => 'Mostrar detalles';
+
+  @override
+  String get meCalendarFeedAskFullTitle => '¿Mostrar todos los detalles?';
+
+  @override
+  String get meCalendarFeedAskRemoveBody =>
+      'Cada calendario suscrito a ella deja de recibir sus fechas.';
+
+  @override
+  String get meCalendarFeedAskRemoveTitle => '¿Eliminar la dirección?';
+
+  @override
+  String get meCalendarFeedAskRenewBody =>
+      'Los calendarios suscritos con la dirección antigua dejan de recibir sus fechas hasta que se suscriban con la nueva.';
+
+  @override
+  String get meCalendarFeedAskRenewTitle => '¿Crear una dirección nueva?';
+
+  @override
   String get meCalendarFeedBusyWord => 'Ocupado';
 
   @override
@@ -35276,14 +35310,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get reservationDeleteRequestExplain =>
-      'Las reservas pasadas o con registro no se eliminan directamente. Un propietario o admin decidirá: ¿se olvidó simplemente el registro (la reserva se mantiene) o nunca se usó (se elimina)? Hasta su decisión, la reserva se mantiene; nada se reembolsa ni se elimina automáticamente.';
+      'Las reservas pasadas o con registro no se cancelan directamente. Un propietario o admin decidirá: ¿se olvidó simplemente el registro (la reserva se mantiene) o nunca se usó (se elimina)? Hasta su decisión, la reserva se mantiene; nada se reembolsa ni se elimina automáticamente.';
 
   @override
   String get reservationDeleteSubmit => 'Enviar solicitud';
 
   @override
   String get reservationDeleteSubmitted =>
-      'Eliminación solicitada — un propietario o admin decidirá.';
+      'Cancelación solicitada — un propietario o admin decidirá.';
 
   @override
   String get reservationEditTimes => 'Cambiar horario';

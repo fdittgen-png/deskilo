@@ -74,6 +74,7 @@ class DeskGridRow extends StatelessWidget {
 
 /// #4815 -- what a place's row says: its name, and its kind before a name that is a number alone ("Seat 15", never
 /// a bare "15").
+@visibleForTesting
 String deskPlaceLabel(AppLocalizations l10n, DeskPlace place) {
   final seat = place.seat;
   if (seat == null || !RegExp(r'^\s*\d+\s*$').hasMatch(place.name)) return place.name;

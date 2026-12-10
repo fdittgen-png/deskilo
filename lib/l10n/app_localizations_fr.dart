@@ -12350,6 +12350,16 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String eventDecidedAccepted(String what) {
+    return 'Accepté : $what';
+  }
+
+  @override
+  String eventDecidedDeclined(String what) {
+    return 'Refusé : $what';
+  }
+
+  @override
   String get eventEinvoiceNoticeEnded => 'Réglé';
 
   @override
@@ -12578,7 +12588,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String eventReservationDeleteLine(String actor, String date, String state) {
-    return '$actor demande la suppression de la réservation du $date ($state)';
+    return '$actor demande l\'annulation de la réservation du $date ($state)';
   }
 
   @override
@@ -25018,6 +25028,30 @@ class AppLocalizationsFr extends AppLocalizations {
   String get meCalendarFeedActive => 'Votre adresse est active.';
 
   @override
+  String get meCalendarFeedAskFullBody =>
+      'Toute personne qui a l’adresse de votre calendrier lira chaque date avec son titre et le nom des entreprises.';
+
+  @override
+  String get meCalendarFeedAskFullConfirm => 'Afficher les détails';
+
+  @override
+  String get meCalendarFeedAskFullTitle => 'Afficher tous les détails ?';
+
+  @override
+  String get meCalendarFeedAskRemoveBody =>
+      'Chaque calendrier qui y est abonné ne reçoit plus vos dates.';
+
+  @override
+  String get meCalendarFeedAskRemoveTitle => 'Supprimer l’adresse ?';
+
+  @override
+  String get meCalendarFeedAskRenewBody =>
+      'Les calendriers abonnés avec l’ancienne adresse ne reçoivent plus vos dates tant qu’ils ne se réabonnent pas avec la nouvelle.';
+
+  @override
+  String get meCalendarFeedAskRenewTitle => 'Créer une nouvelle adresse ?';
+
+  @override
   String get meCalendarFeedBusyWord => 'Occupé';
 
   @override
@@ -35423,14 +35457,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get reservationDeleteRequestExplain =>
-      'Les réservations passées ou pointées ne sont pas supprimées directement. Un propriétaire ou un admin décidera : le pointage a-t-il simplement été oublié (la réservation reste), ou n\'a-t-elle jamais été utilisée (elle est supprimée) ? En attendant leur décision, la réservation reste inchangée ; rien n\'est remboursé ni supprimé automatiquement.';
+      'Les réservations passées ou pointées ne sont pas annulées directement. Un propriétaire ou un admin décidera : le pointage a-t-il simplement été oublié (la réservation reste), ou n\'a-t-elle jamais été utilisée (elle est supprimée) ? En attendant leur décision, la réservation reste inchangée ; rien n\'est remboursé ni supprimé automatiquement.';
 
   @override
   String get reservationDeleteSubmit => 'Envoyer la demande';
 
   @override
   String get reservationDeleteSubmitted =>
-      'Suppression demandée — un propriétaire ou un admin décidera.';
+      'Annulation demandée — un propriétaire ou un admin décidera.';
 
   @override
   String get reservationEditTimes => 'Modifier l\'horaire';

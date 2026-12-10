@@ -11,6 +11,7 @@ import '../../../../core/settings/booking_windows.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/workspace_time.dart';
 import '../../../../core/ui/app_sheet.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../reservations/domain/reservation.dart';
 import '../../../workspace/domain/booking_granularity.dart';
 import '../../domain/seat.dart';
@@ -114,10 +115,7 @@ Future<MySeatAction?> showMySeatSheet(
               key: ValueKey('check-in-sheets-request-deletion-button-${granularity?.name}'),
               leading: const Icon(Icons.delete_outline),
               title: Text(
-                // #4815 -- as removalRequestLabel: a completed visit is asked off the bill, never "cancelled"
-                mine.status == ReservationStatus.completed
-                    ? l10n.reservationNotUsedRequestButton
-                    : l10n.reservationDeleteRequestButton,
+                _requestLabel(l10n, mine),
               ),
               onTap: () => Navigator.of(context).pop(MySeatAction.requestDeletion),
             ),
@@ -222,3 +220,8 @@ Future<OtherSeatAction?> showCheckInOtherSheet(
     ),
   );
 }
+
+/// #4815 -- as removalRequestLabel: a completed visit is asked off the bill, never "cancelled".
+String _requestLabel(AppLocalizations l10n, Reservation mine) => mine.status == ReservationStatus.completed
+    ? l10n.reservationNotUsedRequestButton
+    : l10n.reservationDeleteRequestButton;

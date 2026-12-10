@@ -7311,6 +7311,8 @@
   "eventCredentialCleared": "{actor} borró las credenciales de {provider} ({area}): {keys}.",
   "eventCredentialReplaced": "{actor} sustituyó las credenciales de {provider} ({area}): {keys}.",
   "eventCredentialSet": "{actor} registró las credenciales de {provider} ({area}): {keys}.",
+  "eventDecidedAccepted": "Aceptado: {what}",
+  "eventDecidedDeclined": "Rechazado: {what}",
   "eventEinvoiceNoticeEnded": "Resuelto",
   "eventEinvoiceOutcomeUncertain": "Se desconoce el resultado de una factura electrónica: su envío se detuvo antes de registrar una respuesta. No se vuelve a enviar. Compruebe el registro de la plataforma y resuélvalo a mano.",
   "eventEinvoiceStuckPrepared": "Una factura electrónica se preparó y nunca se envió. Envíela de nuevo desde su factura, o déjela.",
@@ -7449,7 +7451,7 @@
   "@eventReservationDeleteCheckedIn": {
     "description": "Reservation deletion requests (#492)"
   },
-  "eventReservationDeleteLine": "{actor} pide eliminar la reserva del {date} ({state})",
+  "eventReservationDeleteLine": "{actor} pide cancelar la reserva del {date} ({state})",
   "@eventReservationDeleteLine": {
     "description": "Reservation deletion requests (#492)",
     "placeholders": {
@@ -14551,6 +14553,13 @@
     "description": "#4735 a period with no item"
   },
   "meCalendarFeedActive": "Su dirección está activa.",
+  "meCalendarFeedAskFullBody": "Cualquiera con la dirección de su calendario leerá cada fecha con su título y el nombre de los negocios.",
+  "meCalendarFeedAskFullConfirm": "Mostrar detalles",
+  "meCalendarFeedAskFullTitle": "¿Mostrar todos los detalles?",
+  "meCalendarFeedAskRemoveBody": "Cada calendario suscrito a ella deja de recibir sus fechas.",
+  "meCalendarFeedAskRemoveTitle": "¿Eliminar la dirección?",
+  "meCalendarFeedAskRenewBody": "Los calendarios suscritos con la dirección antigua dejan de recibir sus fechas hasta que se suscriban con la nueva.",
+  "meCalendarFeedAskRenewTitle": "¿Crear una dirección nueva?",
   "meCalendarFeedBusyWord": "Ocupado",
   "meCalendarFeedCopied": "Dirección copiada",
   "meCalendarFeedCopy": "Copiar la dirección",
@@ -20459,7 +20468,7 @@
   "@reservationDeleteRequestButton": {
     "description": "Reservation deletion requests (#492)"
   },
-  "reservationDeleteRequestExplain": "Las reservas pasadas o con registro no se eliminan directamente. Un propietario o admin decidirá: ¿se olvidó simplemente el registro (la reserva se mantiene) o nunca se usó (se elimina)? Hasta su decisión, la reserva se mantiene; nada se reembolsa ni se elimina automáticamente.",
+  "reservationDeleteRequestExplain": "Las reservas pasadas o con registro no se cancelan directamente. Un propietario o admin decidirá: ¿se olvidó simplemente el registro (la reserva se mantiene) o nunca se usó (se elimina)? Hasta su decisión, la reserva se mantiene; nada se reembolsa ni se elimina automáticamente.",
   "@reservationDeleteRequestExplain": {
     "description": "Reservation deletion requests (#492)"
   },
@@ -20467,7 +20476,7 @@
   "@reservationDeleteSubmit": {
     "description": "Reservation deletion requests (#492)"
   },
-  "reservationDeleteSubmitted": "Eliminación solicitada — un propietario o admin decidirá.",
+  "reservationDeleteSubmitted": "Cancelación solicitada — un propietario o admin decidirá.",
   "@reservationDeleteSubmitted": {
     "description": "Reservation deletion requests (#492)"
   },
