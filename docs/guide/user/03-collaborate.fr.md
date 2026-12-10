@@ -482,6 +482,28 @@ Vous voulez trouver des espaces qui se publient, et écrire à leurs hôtes.
 
 **Voir aussi:** [Démarrer une conversation ou un groupe](help:user.collaborate.messages-new)
 
+<!-- anchor: user.collaborate.availability-search -->
+### Recherche de disponibilités
+
+**Public:** Tout le monde
+
+Vous voulez savoir lesquelles des entreprises listées dans Découvrir ont un poste, une salle, une place de parking ou un bureau libre pour vous, et comparer leurs prix.
+
+**Étapes**
+
+1. Cherchez dans [Découvrir](app:/discover) les entreprises à interroger.
+2. Touchez **Rechercher des disponibilités chez ces entreprises** en haut.
+3. Choisissez **Quoi**, **Pour combien de personnes** et **Choisir les dates**, puis touchez **Rechercher**. Touchez **Arrêter** pour ne garder que ce qui est déjà revenu.
+4. Lisez la réponse de chaque entreprise sous son nom : **Disponible**, **Disponible, prix catalogue**, **Pas de place à ces dates**, **Ne répond pas à cette recherche**, **N’a pas répondu** ou **Réponse expirée : recherchez à nouveau**.
+5. Touchez **Ouvrir** à côté d’une offre pour lire la page de l’entreprise et y réserver.
+
+**Bon à savoir**
+
+- Chaque entreprise répond pour elle-même. Une recherche ne réserve rien : l’entreprise confirme ses horaires, ses règles et son accord quand vous réservez.
+- Les prix ne sont côte à côte que pour la même chose : la même unité, ce qui est proposé, pour combien, qui peut en profiter, le même traitement de la taxe et les frais. **Le moins cher** désigne le plus bas prix devisé encore valable ; une offre qui ne peut être comparée dit pourquoi.
+- Quand une entreprise ne répond pas, la page dit que la recherche est incomplète. Ce n’est jamais la même chose que « pas de place ».
+- L’installation décide si cette recherche est proposée.
+
 <!-- anchor: user.collaborate.public-profile -->
 ### Votre profil public
 

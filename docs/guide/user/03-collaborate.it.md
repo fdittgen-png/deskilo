@@ -482,6 +482,28 @@ Vuole trovare gli spazi di lavoro che si pubblicano e scrivere ai loro gestori.
 
 **Vedi anche:** [Avviare una conversazione o un gruppo](help:user.collaborate.messages-new)
 
+<!-- anchor: user.collaborate.availability-search -->
+### Cerca disponibilità
+
+**Destinatari:** Tutti
+
+Volete sapere quali delle attività elencate in Scopri hanno una postazione, una sala, un posto auto o un ufficio libero per voi, e confrontarne i prezzi.
+
+**Passaggi**
+
+1. Cercate in [Scopri](app:/discover) le attività da interpellare.
+2. Toccate **Cerca disponibilità presso queste attività** in alto.
+3. Scegliete **Cosa**, **Per quante persone** e **Scegli le date**, poi toccate **Cerca**. Toccate **Interrompi** per tenere solo ciò che è già arrivato.
+4. Leggete la risposta di ogni attività sotto il suo nome: **Disponibile**, **Disponibile, prezzo di listino**, **Nessun posto in queste date**, **Non risponde a questa ricerca**, **Non ha risposto** o **Risposta scaduta: cercate di nuovo**.
+5. Toccate **Apri** accanto a un'offerta per leggere la pagina dell'attività e prenotare lì.
+
+**Da sapere**
+
+- Ogni attività risponde per sé. Una ricerca non prenota nulla: l'attività conferma orari, regole e approvazione quando prenotate.
+- I prezzi stanno fianco a fianco solo quando valgono per la stessa cosa: la stessa unità, ciò che si offre, per quante persone, chi può usufruirne, lo stesso trattamento fiscale e i costi. **Il più economico** indica il prezzo preventivato più basso ancora valido; un'offerta che non si può confrontare dice perché.
+- Quando un'attività non risponde, la pagina dice che la ricerca è incompleta. Non è mai la stessa cosa di nessun posto.
+- L'installazione decide se questa ricerca è offerta.
+
 <!-- anchor: user.collaborate.public-profile -->
 ### Il suo profilo pubblico
 
