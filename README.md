@@ -109,7 +109,7 @@ Share the workspace ID or a QR code. Invite the relevant people and test the fir
 </tr>
 </table>
 
-The [setup questionnaire](https://fdittgen-png.github.io/deskilo/setup.html) lets a business prepare its configuration and operating rules in a browser, with an accountant if it helps, before touching the app.
+The in-app setup guide helps owners configure their business, choose relevant processes and complete readiness tasks. Use the [Setup Guide](https://fdittgen-png.github.io/deskilo/guide/setup-en.html) as a companion.
 
 ## Where it runs
 
