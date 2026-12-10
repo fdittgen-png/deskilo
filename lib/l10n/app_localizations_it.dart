@@ -37450,6 +37450,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get sessionProductEdit => 'Modifica il prodotto';
 
   @override
+  String get sessionProductEditedInCatalogue =>
+      'le sue condizioni si cambiano nel catalogo di abbonamenti e carnet';
+
+  @override
   String get sessionProductItem => 'Venduto in cassa come';
 
   @override

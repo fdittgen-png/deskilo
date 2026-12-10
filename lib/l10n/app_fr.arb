@@ -21896,6 +21896,7 @@
   "sessionProductCategories": "Catégories de services couvertes",
   "sessionProductCategoriesHint": "Aucune choisie : tous les services en séance.",
   "sessionProductEdit": "Modifier le produit",
+  "sessionProductEditedInCatalogue": "ses conditions se modifient dans le catalogue des abonnements et carnets",
   "sessionProductItem": "Vendu en caisse comme",
   "sessionProductItemNone": "Pas vendu en caisse",
   "sessionProductItemTaken": "Un autre produit actif est déjà vendu comme cet article.",

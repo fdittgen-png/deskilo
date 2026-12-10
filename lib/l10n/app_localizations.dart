@@ -59078,6 +59078,12 @@ abstract class AppLocalizations {
   /// **'Edit the product'**
   String get sessionProductEdit;
 
+  /// #4799 after a product's line on the studio's products page: its terms (a share of the month, a validity in months, a price by band) are edited in the use catalogue, so this page does not open it
+  ///
+  /// In en, this message translates to:
+  /// **'its terms are changed in the passes and memberships catalogue'**
+  String get sessionProductEditedInCatalogue;
+
   /// #3633 the session products editor
   ///
   /// In en, this message translates to:

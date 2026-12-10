@@ -46,5 +46,6 @@
   "refusalSessionSaleWhole": "Un carnet si vende intero: uno o più, mai una parte.",
   "@refusalSessionSaleWhole": {
     "description": "#4578 a session product rung up at the till in a part of one (DKO07 whole_units, 1077)"
-  }
+  },
+  "sessionProductEditedInCatalogue": "le sue condizioni si cambiano nel catalogo di abbonamenti e carnet"
 }
