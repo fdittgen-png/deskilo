@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- #3634 (1144, 1146): my_sessions_page_v1 -- the person's own session bookings, read like their place bookings: a confirmed
+-- #3634 (1144, 1147): my_sessions_page_v1 -- the person's own session bookings, read like their place bookings: a confirmed
 -- class and a waiting one each as they stand, the check-in only where the host opens it, nobody else's row, nothing of a
 -- business whose sessions are off, and no read without a signed-in person. Rolled back.
 begin;
@@ -68,11 +68,11 @@ select is(jsonb_array_length(pg_temp.page(1) -> 'items'), 1, 'the owner reads on
 select is(jsonb_array_length(pg_temp.page(3) -> 'items'), 0, 'a business whose sessions are off is read for nobody');
 select is((pg_temp.page(2) ->> 'schema_version')::int, 1, 'the page names its version');
 select is((pg_temp.page(2) -> 'items' -> 0 ->> 'member_id'), pg_temp.u(202)::text,
-          '1146: each row names the person''s own membership of its business, which an offered place is booked for');
+          '1147: each row names the person''s own membership of its business, which an offered place is booked for');
 select is((select string_agg(distinct e ->> 'member_id', ',')
              from jsonb_array_elements(pg_temp.page(1) -> 'items') e),
           pg_temp.u(201)::text,
-          '1146: the owner, booked in the class Bruno waits for, reads only their own membership -- never Bruno''s');
+          '1147: the owner, booked in the class Bruno waits for, reads only their own membership -- never Bruno''s');
 select ok(not has_function_privilege('anon', 'public.my_sessions_page_v1(timestamptz, timestamptz, uuid, text, timestamptz, uuid)', 'execute'),
           'an anonymous caller may not ask');
 
