@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- #4809 (1147): the public profile card follows the About audience. It carries the profession and the bio only while
+-- #4809 (1146): the public profile card follows the About audience. It carries the profession and the bio only while
 -- every signed-in person may read About; otherwise the name alone. Changing who reads About refreshes it. Rolled back.
 begin;
 select plan(6);

@@ -4,6 +4,7 @@
 // public profile on purpose. Publishing asks first and names the audience;
 // cancelling publishes nothing; withdrawing is immediate. The public page
 // shows the name, the profession and the bio — and never a contact channel.
+import 'package:deskilo/features/me/domain/visibility.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -46,6 +47,12 @@ void main() {
     tester,
   ) async {
     final me = FakeMeRepository()..published.add('user-1');
+    // #4809 -- profession and bio are on the card while About is shown to anyone signed in.
+    final account = me.accounts['user-1']!;
+    account.visibility = account.visibility.withField(
+      VisibilityField.about,
+      const FieldAudience(VisibilityAudience.signedIn),
+    );
     final router = await pumpMeApp(tester, workspace: twoSpaces(), me: me);
     await goTo(tester, router, '/p/user-1');
     expect(find.byKey(const ValueKey('public-person')), findsOneWidget);

@@ -43,4 +43,4 @@ create trigger public_person_card_on_audience
 -- Every card published before this follows its About audience now.
 select public.refresh_public_person_card(user_id) from public.account_public_profiles;
 
-select public.set_deskilo_schema_version(1147);
+select public.set_deskilo_schema_version(1146);

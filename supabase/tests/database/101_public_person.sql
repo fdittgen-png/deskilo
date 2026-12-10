@@ -13,7 +13,7 @@ update public.profiles set display_name = 'Pub Lic', email = 'secret@contact.tes
  where id = '00000000-0000-4000-8000-0000002211a1';
 insert into public.account_about(user_id, profession, bio)
 values ('00000000-0000-4000-8000-0000002211a1', 'Architect', 'Draws things');
--- #4809: the card carries profession and bio while About is shown to anyone signed in (747 covers the others).
+-- #4809: the card carries profession and bio while About is shown to anyone signed in (746 covers the others).
 insert into public.account_field_audience (user_id, field, audience)
 values ('00000000-0000-4000-8000-0000002211a1', 'about', 'signed_in');
 
