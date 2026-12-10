@@ -5,9 +5,6 @@
 # holds the reason, one line per exempt entry:
 #   <category> <key> // #<issue> <reason>
 # History of a number is in git, not here.
-fileLength lib/core/backend/backend_settings.dart // #2386 within the former 600-line budget; split when next changed
-fileLength lib/core/backend/secondary_federation.dart // #2386 within the former 600-line budget; split when next changed
-fileLength lib/core/instance/mcp_readiness_checks.dart // #2386 within the former 600-line budget; split when next changed
 fileLength lib/features/auth/presentation/screens/auth_screen.dart // #2459: +5 for the welcome link (import + the Wrap beside Discover); was 590 (2026-10-11 #2386: the budget fell 600→500; this file was within the old one).
 fileLength lib/features/directory/data/supabase_messenger_repository.dart // #2386 within the former 600-line budget; split when next changed
 fileLength lib/features/directory/domain/messenger.dart // #2386 within the former 600-line budget; split when next changed
@@ -15,13 +12,10 @@ fileLength lib/features/kiosk/presentation/screens/kiosk_screen.dart // #1289 th
 fileLength packages/deskilo_accounting_interchange/lib/src/fec_writer.dart // #2494 buildFecFile (cognitive 109, 480 lines) became FecWriter, moved whole from fec.dart (547 lines there); the length falls when the invoice, expense and repartition books split into their own files
 fileLength lib/features/task_recorder/application/recorder_controller.dart // #2386 within the former 600-line budget; split when next changed
 fileLength lib/features/task_recorder/export/docx/docx_writer.dart // #2384 @visibleForTesting on the declarations only tests read, and its import
-fileLength lib/features/task_recorder/presentation/screens/task_wizard_screen.dart // #2386 within the former 600-line budget; #4418 +3 for the row menu's named choices (owner 2 Dec: a thumb rule); the guide list (_MyGuides, _GuideTile) is the split when the screen next grows
 fileLength lib/features/workspace/domain/workspace_feature.dart // #2566 the unchosen-flag predicate and the platform-on-by-default map (the resolver lives here). #4372 +1: the enum names counterTagSales, one value a line. #4561 +1: the enum names goodsDelivery, one value a line.
 fileLength lib/features/workspace/presentation/screens/members_screen.dart // #2313 every control keyed for the task recorder
-fileLength lib/features/workspace/presentation/widgets/badge_manager_dialog.dart // #2386 within the former 600-line budget; split when next changed
 fileLength lib/features/workspace/presentation/widgets/bi_charts.dart // #2386 within the former 600-line budget; split when next changed
 fileLength lib/features/workspace/presentation/widgets/ref_picker_sheet.dart // #2386 within the former 600-line budget; split when next changed
-fileLength lib/features/workspace/presentation/widgets/template_gallery.dart // #2386 within the former 600-line budget; split when next changed
 fileLength packages/deskilo_invoice_model/lib/src/invoice.dart // #2440: the Spanish correction reason (R1-R5) frozen in the parties.
 fileLength packages/deskilo_tax_reference/lib/src/tax_value.dart // #2539: +28, the sealed TaxValue family must live in one library (a new `part of` is refused by part_of_test); the rate_component value joins it and its helper class is its own file; #2363 (2026-10-26): +11, a threshold's charge (Italian stamp duty) and the issuing gate's outside-VAT postal codes (Canary Islands, Ceuta, Melilla), the effect list in threshold_effects.dart
 fontSize lib/features/money/presentation/widgets/report_visual_editor_actions.dart // #2494 moved unchanged from report_visual_editor_part1.dart (one library became several); the same refusals and sizes as before the split
@@ -147,7 +141,6 @@ demoFeatureImports money // #4623 the Demo's sales orders are read per space thr
 demoFeatureImports money // #4720 the Demo's rentals (data/space_rental_repository.dart) count a rental's units as the server does through their new domain (money/domain/price_units.dart), once (owner, 1 Dec 2026: such a +1 is allowed)
 fileLength lib/features/workspace/domain/workspace_feature.dart // #4718 the enum names every feature, useCatalogue among them: one line per flag (577 -> 578)
 demoFeatureImports money // #4718 the Demo's catalogue (data/money/demo_use_catalogue.dart) imports its new domain (money/providers/use_catalogue_providers.dart), the port it implements: one import of a new domain, the owner's standing +1 (30 Nov)
-fileLength lib/features/task_recorder/presentation/screens/task_wizard_screen.dart // #4722 the import of the one modal gate (core/ui/open_modal.dart) its dialogs open through, one line; the file stood at 566
 
 fileLength lib/features/workspace/domain/workspace_feature.dart // #4731 the enum names every feature, performanceTraces among them: one line per flag (578 -> 579)
 fileLength lib/features/workspace/domain/workspace_feature.dart // #4735 the enum names every feature, meCalendar among them: one line per flag (579 -> 580)
@@ -155,6 +148,7 @@ demoFeatureImports me // #4735 the Demo's calendar address (data/demo_me_calenda
 genericError lib/features/money/presentation/widgets/expense_schedules_list_sheet.dart // #4746 moved with its line from expense_schedule_sheet.dart: the cancel of a schedule falls back to the generic error, as it did there
 genericError lib/features/money/presentation/widgets/expense_schedule_create_sheet.dart // #4746 moved with its line from expense_schedule_sheet.dart: the creation of a schedule falls back to the generic error, as it did there
 genericError lib/features/money/presentation/widgets/expense_occurrence_card.dart // #4746 moved with its line from expense_schedule_sheet.dart: the confirm of an occurrence falls back to the generic error, as it did there
+genericError lib/features/workspace/presentation/widgets/badge_manager/badge_sheet_pdf.dart // #4746 moved unchanged from badge_manager_dialog.dart (the badge PDF export became a mixin of its State); the same refusal and words
 rawGap lib/features/money/presentation/widgets/expense_schedule_create_sheet.dart // #4746 moved with its line from expense_schedule_sheet.dart: the every/unit row's gap, as it was there
 demoFeatureImports me // #4735 M3 the Demo's meetings (data/demo_me_meetings.dart) import their new domain (me/domain/me_meeting.dart), the port they implement: one import of a new domain, the owner's standing +1 (30 Nov)
 demoFeatureImports me // #4758 the Demo person's choice of what Me shows (data/demo_me_functions.dart) imports its new domain (me/domain/me_functions.dart), the port it implements: one import of a new domain, the owner's standing +1 (30 Nov)

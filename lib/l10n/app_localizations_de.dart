@@ -39183,6 +39183,67 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Positionen und ihre MwSt. sind aus den zusammengefassten Rechnungen übernommen; die Umsatzsteuererklärung zählt die Originale einmal.';
 
   @override
+  String get setupAdditionCarnets => 'Mehrfachkarten';
+
+  @override
+  String get setupAdditionCarnetsDesc =>
+      'Vorausbezahlte Karten für Besuche, verkauft und genutzt.';
+
+  @override
+  String setupAdditionConflict(String features) {
+    return 'Zuerst nötig: $features';
+  }
+
+  @override
+  String get setupAdditionCustom =>
+      'Angepasst: Einige seiner Funktionen sind an, andere aus; es bleibt so, bis Sie es umschalten.';
+
+  @override
+  String get setupAdditionDoorTablet => 'Ein Tablet am Eingang';
+
+  @override
+  String get setupAdditionDoorTabletDesc =>
+      'Mitglieder melden sich am Eingang mit Ausweis, QR-Code oder Foto an.';
+
+  @override
+  String get setupAdditionGuestPasses => 'Gästepässe';
+
+  @override
+  String get setupAdditionGuestPassesDesc => 'Pässe für Gäste von Mitgliedern.';
+
+  @override
+  String get setupAdditionPaymentReminders => 'Zahlungserinnerungen';
+
+  @override
+  String get setupAdditionPaymentRemindersDesc =>
+      'Erinnerungen für unbezahlte Rechnungen, nach Plan, per E-Mail.';
+
+  @override
+  String get setupAdditionReportDesign => 'Dokumentgestaltung';
+
+  @override
+  String get setupAdditionReportDesignDesc =>
+      'Eigene Layouts und Texte für Rechnungen und Briefe.';
+
+  @override
+  String get setupAdditionStock => 'Lager';
+
+  @override
+  String get setupAdditionStockDesc =>
+      'Waren im Lager: Chargen, Zählungen, Etiketten und Lieferungen.';
+
+  @override
+  String get setupAdditionSuggested =>
+      'Mit Ihren Rechnungen vorgeschlagen: Schalten Sie es ein, wenn Sie es brauchen.';
+
+  @override
+  String get setupAdditionUnsupported =>
+      'Dieser App-Version unbekannt: bleibt, wie es ist.';
+
+  @override
+  String get setupAdditionsTitle => 'Ergänzungen';
+
+  @override
   String get setupAdvancedSettings => 'Erweiterte Einstellungen';
 
   @override

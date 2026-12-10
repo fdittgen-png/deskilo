@@ -102,5 +102,6 @@
   "kiosk_tap": "Tippen Sie auf einen Platz und scannen Sie ihn mit der Deskilo-App, um einzuchecken oder zu buchen",
   "kiosk_more": "Weitere Plätze auf dieser Etage: siehe Deskilo-App",
   "st_kiosk_none": "Für diesen Kiosk ist keine Etage gewählt",
-  "st_kiosk_other": "Dieses Board ist in Deskilo kein Kiosk: wählen Sie Kiosk unter Geräte"
+  "st_kiosk_other": "Dieses Board ist in Deskilo kein Kiosk: wählen Sie Kiosk unter Geräte",
+  "st_tag_gone": "Nicht mehr im Verkauf"
 }
