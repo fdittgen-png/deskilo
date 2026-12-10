@@ -5,7 +5,7 @@
 <!-- anchor: user.guide.about -->
 ## Des entreprises indépendantes, des personnes connectées
 
-DesKilo est un ERP configurable pour les indépendants, épiceries, commerces, studios de yoga et de sport, écoles de langues, espaces de coworking, locations, parkings et organisations internationales. Un espace de travail représente une entreprise, avec des sites et ressources facultatifs. L’espace personnel Me relie les activités entre entreprises sans fusionner leurs données ni leurs droits. Selon la configuration, les entreprises gèrent les cours, réservations, achats, stocks, ventes en caisse et finances.
+DesKilo est un ERP configurable pour les indépendants, épiceries, commerces, studios de yoga et de sport, écoles de langues, espaces de coworking, locations, parkings et petites organisations ayant des sites dans différents pays. Un espace de travail représente une entreprise, avec des sites et ressources facultatifs. L’espace personnel Me relie les activités entre entreprises sans fusionner leurs données ni leurs droits. Selon la configuration, les entreprises gèrent les cours, réservations, achats, stocks, ventes en caisse et finances.
 
 - **Savoir où s’asseoir.** Un plan vivant des lieux, des réservations à la demi-journée ou à l’heure, l’arrivée et le départ, un calendrier partagé.
 - **Savoir ce que l’on doit.** Un compte honnête par membre : abonnement, jours en plus, dépenses communes, paiements, relevés et factures — les mêmes chiffres pour le membre et pour la personne qui anime l’espace.
