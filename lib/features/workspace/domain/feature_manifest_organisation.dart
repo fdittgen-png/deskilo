@@ -97,4 +97,13 @@ const Map<WorkspaceFeature, FeatureManifestEntry> organisationFeatureManifest =
         defaultOn: false,
         since: 1127,
       ),
+      // #2833 (ADR 0055, decision 7) — the person's search of the published businesses' own availability, compared
+      // under one key: the installation decides it, as the personal shell; a business only what it publishes.
+      WorkspaceFeature.availabilitySearch: FeatureManifestEntry(
+        feature: WorkspaceFeature.availabilitySearch,
+        surface: FeatureSurface.everywhere,
+        tier: FeatureTier.platform,
+        defaultOn: false,
+        since: 1145,
+      ),
 };

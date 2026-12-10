@@ -98,7 +98,7 @@ rawMaxWidth lib/features/money/presentation/till_drawer/till_day_screen.dart // 
 rawMaxWidth lib/features/money/presentation/till_gates.dart // #4421 owned by the till lane while its v2.2 work is open (#4746: moved with its line from till_screen.dart)
 demoFeatureImports auth // #4404 the Demo mirrors the features by design until its move (#2495); the count of its imports only falls
 demoFeatureImports calendar // #4404 the Demo mirrors the features by design until its move (#2495); the count of its imports only falls
-demoFeatureImports directory // #4404 the Demo mirrors the features by design until its move (#2495); the count of its imports only falls
+demoFeatureImports directory // #4404 the Demo mirrors the features by design until its move (#2495); the count of its imports only falls; #2833 the Demo fake of a new domain (availability answers) imports that domain once (owner, 1 Dec 2026: such a +1 is allowed)
 demoFeatureImports events // #4404 the Demo mirrors the features by design until its move (#2495); the count of its imports only falls
 demoFeatureImports kiosk // #4404 the Demo mirrors the features by design until its move (#2495); the count of its imports only falls
 demoFeatureImports mcp // #4404 the Demo mirrors the features by design until its move (#2495); the count of its imports only falls

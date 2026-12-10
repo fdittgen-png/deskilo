@@ -482,6 +482,28 @@ Usted quiere encontrar espacios que se publican a sí mismos y escribir a sus an
 
 **Véase también:** [Iniciar una conversación o un grupo](help:user.collaborate.messages-new)
 
+<!-- anchor: user.collaborate.availability-search -->
+### Buscar disponibilidad
+
+**Público:** Todos
+
+Quiere saber cuáles de los negocios que lista Descubrir tienen un puesto, una sala, una plaza de aparcamiento o una oficina libre para usted, y comparar sus precios.
+
+**Pasos**
+
+1. Busque en [Descubrir](app:/discover) los negocios a los que quiere preguntar.
+2. Toque **Buscar disponibilidad en estos negocios** arriba.
+3. Elija **Qué**, **Para cuántas personas** y las fechas (mañana si no las cambia), y toque **Buscar**. Toque **Detener** para quedarse solo con lo que ya ha llegado.
+4. Lea la respuesta de cada negocio bajo su nombre: **Disponible**, **Disponible, precio de lista**, **Sin sitio en esas fechas**, **No responde a esta búsqueda**, **No respondió** o **Respuesta caducada: busque de nuevo**.
+5. Toque **Abrir** junto a una oferta para leer la página del negocio y reservar allí.
+
+**Conviene saber**
+
+- Cada negocio responde por sí mismo. Una búsqueda no reserva nada: el negocio confirma su horario, sus normas y su aprobación cuando reserva.
+- Los precios solo se muestran uno al lado del otro cuando son por lo mismo: la misma unidad, lo que se ofrece, para cuántos, quién puede usarlo, el mismo trato fiscal y las tasas. **El más barato** marca el precio presupuestado más bajo aún vigente; una oferta que no puede compararse dice por qué.
+- Cuando un negocio no responde, la página dice que la búsqueda está incompleta. Nunca es lo mismo que no haber sitio.
+- La instalación decide si se ofrece esta búsqueda.
+
 <!-- anchor: user.collaborate.public-profile -->
 ### Su perfil público
 

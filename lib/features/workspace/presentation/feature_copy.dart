@@ -168,6 +168,7 @@ String featureDescription(AppLocalizations l10n, WorkspaceFeature feature) => sw
       WorkspaceFeature.setupGuide => l10n.featureSetupGuideDesc,
       WorkspaceFeature.dataReport => l10n.featureDataReportDesc,
       WorkspaceFeature.personalShell => l10n.featurePersonalShellDesc,
+      WorkspaceFeature.availabilitySearch => l10n.featureAvailabilitySearchDesc,
       WorkspaceFeature.foreignCurrencyPurchases => l10n.featureForeignCurrencyPurchasesDesc,
       WorkspaceFeature.accountingConnectors => l10n.featureAccountingConnectorsDesc,
       WorkspaceFeature.bankImport => l10n.featureBankImportDesc,

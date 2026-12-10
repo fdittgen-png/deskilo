@@ -65,6 +65,7 @@ const List<RouteCoverage> routeCoverage = [
   RouteCoverage('/me/account', CoverageStatus.planned, owner: '#1881 B'),
   RouteCoverage.excluded('/me/account/connections', ProtectedSurface.provider),
   RouteCoverage('/discover', CoverageStatus.planned, owner: '#1881 B'),
+  RouteCoverage('/discover-availability', CoverageStatus.planned, owner: '#1881 B'),
   RouteCoverage('/p/:id', CoverageStatus.planned, owner: '#1881 B'),
   RouteCoverage.excluded('/connections', ProtectedSurface.provider),
   RouteCoverage.excluded('/account-messages', ProtectedSurface.messenger),

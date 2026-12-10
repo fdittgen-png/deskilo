@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #4735 -- the installation's own flags on the server: installation_features_v1 (1133). Since #4758 the app switches none
-// of them itself: the only one left, the personal shell, is the operator's.
+// #4735 -- the installation's own flags on the server: installation_features_v1 / set_installation_feature_v1 (1135).
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../domain/installation_features.dart';
+import '../domain/workspace_feature.dart';
 
 class SupabaseInstallationFeaturesRepository
     implements InstallationFeaturesRepository {
@@ -22,4 +22,15 @@ class SupabaseInstallationFeaturesRepository
   @override
   Future<Map<String, bool>> read() async =>
       _flags(await _client.rpc<Object?>('installation_features_v1'));
+
+  @override
+  Future<Map<String, bool>> set(
+    WorkspaceFeature feature, {
+    required bool on,
+  }) async => _flags(
+    await _client.rpc<Object?>(
+      'set_installation_feature_v1',
+      params: {'p_key': feature.dbKey, 'p_on': on},
+    ),
+  );
 }

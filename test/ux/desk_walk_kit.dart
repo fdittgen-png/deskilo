@@ -71,6 +71,7 @@ import 'package:deskilo/features/workspace/domain/organisation_overview.dart';
 import 'package:deskilo/features/workspace/domain/site.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/report_pages.dart';
+import 'package:deskilo/features/workspace/providers/instance_providers.dart';
 import 'package:deskilo/features/workspace/providers/kpi_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart';
@@ -368,6 +369,11 @@ Future<void> openWalkPage(
       // #4645 — a site with its chart, so the chart of accounts has rows.
       if (path == '/money/accounting/chart')
         bookProfileRepositoryProvider.overrideWithValue(_chartBooks()),
+      // #2833 — the installation offers the availability search, as the Demo does.
+      if (path == '/discover-availability')
+        installationFeaturesProvider.overrideWith(
+          (ref) async => const {'availabilitySearch': true},
+        ),
       // #4690 — the places' rental prices, in memory.
       if (path == '/money/space-rental')
         spaceRentalRepositoryProvider.overrideWithValue(FakeSpaceRentalRepository()),

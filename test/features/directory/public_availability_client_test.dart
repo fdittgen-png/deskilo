@@ -11,14 +11,12 @@ import 'package:deskilo/core/public_network/public_network_codec.dart';
 import 'package:deskilo/core/public_network/public_network_negotiator.dart';
 import 'package:deskilo/features/directory/data/public_availability_client.dart';
 import 'package:deskilo/features/directory/domain/availability_answer.dart';
-import 'package:deskilo/features/directory/domain/offer_comparison.dart';
-import 'package:deskilo/features/directory/domain/public_workspace.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 
 const origin = 'https://host.example';
-const key = 'sb_publishable_host_test_key';
+const key = 'host-test-key';
 
 final question = AvailabilityQuestion(
   workspaceId: '00000000-0000-4000-8000-000000002833',
