@@ -6,21 +6,12 @@
 
 </div>
 
-> **DesKilo** is a configurable open-source ERP and business management platform for small businesses and self-organized communities. Its scope includes coworking, service sessions, commerce, inventory, purchasing, billing and personal access across workspaces. Features depend on configuration and permissions; beta functionality is not a claim of external validation.
+> **DesKilo** is free, privacy-conscious, configurable open-source ERP software for freelancers, grocery stores, shops, studios, language schools, coworking, rentals, parking and international organizations. A workspace represents a business with optional sites and resources; Me Space connects personal activities across businesses. Commerce, stock, bookings, classes, finance and connected devices share configurable workflows. It runs on Android, iPhone, iPad, macOS, Windows and the browser, on a self-hosted backend or the reference deployment operated by Florian DITTGEN. Features and external validation vary; see the capability evidence below.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/diagram-docs-map-dark.svg">
   <img src="images/diagram-docs-map-light.svg" alt="Documentation map: use it through the guide site (user guide, setup guide, demo workspace, setup questionnaire); understand it through the architecture, technical reference, product specification and decision records; build it through the implementation page, contributing, migrations and tests, and the release guide." width="100%">
 </picture>
-
-## Choose your workflow
-
-| Audience | Starting point |
-|---|---|
-| Member or customer | [User guide](https://fdittgen-png.github.io/deskilo/guide/en.html): personal account, bookings and financial records |
-| Owner or administrator | [Setup guide](https://fdittgen-png.github.io/deskilo/guide/setup-en.html): business type, features, roles and configuration |
-| Retail or purchasing operator | [Process catalogue](https://github.com/fdittgen-png/deskilo/blob/master/docs/design/process-catalogue.md): till, stock, receiving, sales and purchasing |
-| Accountant or integration operator | [Capabilities and evidence](https://github.com/fdittgen-png/deskilo/blob/master/docs/product/CAPABILITIES.md): validation limits and prerequisites |
 
 ## Use it
 
@@ -31,7 +22,7 @@ The user guide and the setup guide live on the **guide site**, not in this wiki:
 <td width="33%" valign="top">
 <img src="images/icon-documents.svg" width="44" alt=""><br>
 <b><a href="https://fdittgen-png.github.io/deskilo/guide/en.html">User guide</a></b><br>
-Every screen by audience — member, administrator, owner, operator. <br><sub><a href="https://fdittgen-png.github.io/deskilo/guide/en.html">English</a> · <a href="https://fdittgen-png.github.io/deskilo/guide/fr.html">Français</a> · <a href="https://fdittgen-png.github.io/deskilo/guide/de.html">Deutsch</a> · <a href="https://fdittgen-png.github.io/deskilo/guide/es.html">Español</a> · <a href="https://fdittgen-png.github.io/deskilo/guide/it.html">Italiano</a></sub>
+Business and personal workflows by audience — member, customer, practitioner, administrator, owner, operator. <br><sub><a href="https://fdittgen-png.github.io/deskilo/guide/en.html">English</a> · <a href="https://fdittgen-png.github.io/deskilo/guide/fr.html">Français</a> · <a href="https://fdittgen-png.github.io/deskilo/guide/de.html">Deutsch</a> · <a href="https://fdittgen-png.github.io/deskilo/guide/es.html">Español</a> · <a href="https://fdittgen-png.github.io/deskilo/guide/it.html">Italiano</a></sub>
 </td>
 <td width="33%" valign="top">
 <img src="images/icon-rocket.svg" width="44" alt=""><br>
@@ -48,14 +39,14 @@ The demo workspace: a fictional community as owner, administrator or member. Not
 
 ## Understand it
 
-Every feature serves at least one of four goals — the *feature filter*: **know where you can sit**, **know what you owe or are owed**, **run the space without a landlord platform**, and **belong to a network, not a silo**. These pages explain how the product is built to serve them.
+Every feature serves the philosophy of independent businesses and connected people: **configure operations to suit the business**, **know what you owe or are owed**, **retain control of data and decisions**, and **connect personal activities across businesses without merging their records or permissions**. These pages explain how the product is built to serve them.
 
 <table>
 <tr>
 <td width="33%" valign="top">
 <img src="images/icon-network.svg" width="44" alt=""><br>
 <b><a href="Architecture">Architecture</a></b><br>
-The system in diagrams: clients, Supabase backend, layers, the life of a booking, permissions, environments, platforms.
+The system in diagrams: clients, Supabase backend, layers, booking and business workflows, permissions, environments and platforms.
 </td>
 <td width="33%" valign="top">
 <img src="images/icon-globe.svg" width="44" alt=""><br>
