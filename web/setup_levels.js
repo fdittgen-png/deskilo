@@ -73,7 +73,7 @@ function advancedLevels(now,rec,preset){const d=h('details',{class:'adv',...(lev
  h('p',{},JT('setupLevelsPresets')),
  h('div',{class:'chips'},...Object.keys(LEVELS.presets).map(n=>chip(jw('preset',n),n===preset,()=>applyPreset(n)))),
  ...(chosenLevels.size?[h('p',{class:'hint'},JT('setupChoicesManual')),h('button',{class:'btn ghost',type:'button',onclick:()=>{chosenLevels.clear();applyLevels(Object.entries(recommendLevels(shownAnswers())).map(([p,r])=>[p,r.level]));render()}},JT('setupChoicesReset'))]:[]),
- ...LEVELS.processes.map(pr=>levelSelect(pr,now,rec)));
+ ...LEVELS.processes.flatMap(pr=>[levelSelect(pr,now,rec),...additionRows(pr.key)]));
  d.ontoggle=()=>{levelsAdvancedOpen=d.open};return d}
 // A recomputed level is never set below what a level that stays needs
 // (holdRecomputedAtNeeds): money is not lowered under invoices while tax stays at vat.
@@ -82,7 +82,17 @@ function holdAtNeeds(pairs,named){const vec={...levelsNow()};pairs.forEach(([p,l
  return pairs.map(([p])=>[p,vec[p]])}
 function answerQuestion(q,v){unknownQs.delete(q);const a={...shownAnswers(),[q]:v},rec=recommendLevels(a);
  const named=processesNaming(q);applyLevels(holdAtNeeds(Object.entries(rec).filter(([p])=>named.has(p)).map(([p,r])=>[p,chosenLevels.get(p)??r.level]),named),[['journey.answers',Object.fromEntries(Object.entries(a).filter(([,x])=>x))],['journey.sources',{...(S.journey.sources||{}),[q]:'owner'}]])}
-function applyPreset(name){chosenLevels.clear();for(const[p,l]of Object.entries(LEVELS.presets[name]||{}))chosenLevels.set(p,l);applyLevels([...chosenLevels])}
+function applyPreset(name){chosenLevels.clear();for(const[p,l]of Object.entries(LEVELS.presets[name]||{}))chosenLevels.set(p,l);applyLevels([...chosenLevels]);
+ // #3704 — a preset keeps the additions its levels carried, so it switches on what it always did
+ for(const id of legacyAdditionsOf(LEVELS.presets[name]||{}))setAddition(id,true)}
+// #3704 — the additions beside the levels: each on, off or custom ('partial') as the switches say; switched whole
+const ADDITIONS=LEVELS.additions||[];
+function additionState(a){const fs=a.features.filter(k=>k in S.features&&availableHere(k)),on=fs.filter(k=>S.features[k]).length;return !fs.length||on===0?'off':on===fs.length?'on':'partial'}
+function setAddition(id,v){const a=ADDITIONS.find(x=>x.id===id);if(!a)return;for(const k of a.features)if(k in S.features&&availableHere(k))S.features[k]=v}
+function legacyAdditionsOf(vec){const out=[];for(const[p,byLevel]of Object.entries(LEVELS.legacyAdditions||{}))for(const[l,ids]of Object.entries(byLevel))if(vec[p]&&levelRank(p,vec[p])>=levelRank(p,l))out.push(...ids);return out}
+const ADDITION_WORDS={door_tablet:'DoorTablet',payment_reminders:'PaymentReminders',carnets:'Carnets',guest_passes:'GuestPasses',report_design:'ReportDesign',stock:'Stock'};
+function additionRows(p){return ADDITIONS.filter(a=>p===a.process&&ADDITION_WORDS[a.id]).map(a=>{const st=additionState(a),w=ADDITION_WORDS[a.id];
+ return checkbox(JT('setupAddition'+w),JT('setupAddition'+w+'Desc')+(st==='partial'?' '+JT('setupAdditionCustom'):''),st==='on',v=>{setAddition(a.id,v);save()})})}
 const presetOf=now=>Object.keys(LEVELS.presets).find(n=>LEVELS.processes.every(pr=>LEVELS.presets[n][pr.key]===now[pr.key]))||'';
 // What a vector lacks: each chosen level (and those below it) whose needs
 // another process does not meet — setupVectorGaps.

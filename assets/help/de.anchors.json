@@ -435,6 +435,7 @@
   "setup.features.off": "Ausschalten löscht nichts",
   "setup.features.maturity": "Beta, Nicht bewertet und die Frage vor dem Einschalten",
   "setup.features.profiles": "Drei Ausgangspunkte",
+  "setup.features.additions": "Ergänzungen neben den Stufen",
   "setup.features.profile-tiny": "Ein paar gemeinsame Plätze",
   "setup.features.profile-association": "Ein Verein mit einem Raum",
   "setup.features.profile-invoicing": "Ein Coworking, das Rechnungen stellt",
