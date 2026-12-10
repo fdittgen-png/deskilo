@@ -39987,6 +39987,12 @@ abstract class AppLocalizations {
   /// **'This meeting is no longer there: it was called off or removed meanwhile.'**
   String get meMeetingGone;
 
+  /// #4806 the guest holds the most open invitations from this organiser; removing them does not help.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} already has as many of your invitations waiting for an answer as can be. Wait for their answers before inviting them again.'**
+  String meMeetingGuestInvitationsCap(String name);
+
   /// #4735 M3 the guest search: the search field
   ///
   /// In en, this message translates to:
@@ -39999,11 +40005,23 @@ abstract class AppLocalizations {
   /// **'One of the guests can no longer be invited. Take them away and save again.'**
   String get meMeetingGuestUnavailable;
 
+  /// #4806 the refused guest named.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} can no longer be invited. Take them away and save again.'**
+  String meMeetingGuestUnavailableNamed(String name);
+
   /// #4735 M3 the meeting form and sheet: its guests
   ///
   /// In en, this message translates to:
   /// **'Guests'**
   String get meMeetingGuests;
+
+  /// #4806 after a save, the guests the server left out because they no longer accept invitations.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved. No longer invited, as they no longer accept invitations: {names}.'**
+  String meMeetingGuestsDropped(String names);
 
   /// #4735 M3 the meeting form: a web address to join at
   ///

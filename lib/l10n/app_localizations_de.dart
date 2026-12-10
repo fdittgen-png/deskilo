@@ -25436,6 +25436,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieses Treffen gibt es nicht mehr: Es wurde inzwischen abgesagt oder entfernt.';
 
   @override
+  String meMeetingGuestInvitationsCap(String name) {
+    return '$name hat schon so viele Ihrer Einladungen offen, wie möglich. Warten Sie auf die Antworten, bevor Sie die Person erneut einladen.';
+  }
+
+  @override
   String get meMeetingGuestSearch => 'Nach Namen suchen';
 
   @override
@@ -25443,7 +25448,17 @@ class AppLocalizationsDe extends AppLocalizations {
       'Einer der Gäste kann nicht mehr eingeladen werden. Entfernen Sie ihn und speichern Sie erneut.';
 
   @override
+  String meMeetingGuestUnavailableNamed(String name) {
+    return '$name kann nicht mehr eingeladen werden. Entfernen Sie die Person und speichern Sie erneut.';
+  }
+
+  @override
   String get meMeetingGuests => 'Gäste';
+
+  @override
+  String meMeetingGuestsDropped(String names) {
+    return 'Gespeichert. Nicht mehr eingeladen, da sie keine Einladungen mehr annehmen: $names.';
+  }
 
   @override
   String get meMeetingLink => 'Link zum Teilnehmen';

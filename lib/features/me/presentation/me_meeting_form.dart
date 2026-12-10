@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
+import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/open_modal.dart';
 import '../../../l10n/app_localizations.dart';
@@ -69,9 +70,22 @@ Future<bool> showMeMeetingForm(
       },
       onSubmit: () async {
         final saved = await commands.save(draft(), now: now(), keptTimes: kept());
-        return switch (saved) {
+        // #4806 -- the guest a refusal names, by the name the form shows
+        String? nameOf(String? id) => guests.where((g) => g.id == id).firstOrNull?.name;
+        final named = nameOf(saved.guest);
+        if (saved.outcome == MeMeetingSaved.saved && saved.dropped.isNotEmpty && context.mounted) {
+          AppSnack.info(
+            context,
+            l10n.meMeetingGuestsDropped(
+              [for (final id in saved.dropped) nameOf(id) ?? id].join(', '),
+            ),
+          );
+        }
+        return switch (saved.outcome) {
           MeMeetingSaved.saved => null,
-          MeMeetingSaved.guestUnavailable => l10n.meMeetingGuestUnavailable,
+          MeMeetingSaved.guestUnavailable =>
+            named == null ? l10n.meMeetingGuestUnavailable : l10n.meMeetingGuestUnavailableNamed(named),
+          MeMeetingSaved.guestInvitationsCap => l10n.meMeetingGuestInvitationsCap(named ?? ''),
           MeMeetingSaved.tooMany => l10n.meMeetingTooMany,
           MeMeetingSaved.past => l10n.meMeetingStartsFromNow,
           MeMeetingSaved.gone => l10n.meMeetingGone,

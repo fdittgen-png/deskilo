@@ -37,5 +37,8 @@
   "meMeetingActionFailed": "Das hat nicht geklappt. Versuchen Sie es erneut.",
   "meMeetingGone": "Dieses Treffen gibt es nicht mehr: Es wurde inzwischen abgesagt oder entfernt.",
   "meMeetingEndDay": "Endet am",
-  "meMeetingTooMany": "Sie haben so viele kommende Treffen, wie möglich sind. Entfernen Sie eines, bevor Sie ein weiteres hinzufügen."
+  "meMeetingTooMany": "Sie haben so viele kommende Treffen, wie möglich sind. Entfernen Sie eines, bevor Sie ein weiteres hinzufügen.",
+  "meMeetingGuestUnavailableNamed": "{name} kann nicht mehr eingeladen werden. Entfernen Sie die Person und speichern Sie erneut.",
+  "meMeetingGuestInvitationsCap": "{name} hat schon so viele Ihrer Einladungen offen, wie möglich. Warten Sie auf die Antworten, bevor Sie die Person erneut einladen.",
+  "meMeetingGuestsDropped": "Gespeichert. Nicht mehr eingeladen, da sie keine Einladungen mehr annehmen: {names}."
 }

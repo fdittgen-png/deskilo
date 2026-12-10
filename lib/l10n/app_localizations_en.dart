@@ -25169,6 +25169,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'This meeting is no longer there: it was called off or removed meanwhile.';
 
   @override
+  String meMeetingGuestInvitationsCap(String name) {
+    return '$name already has as many of your invitations waiting for an answer as can be. Wait for their answers before inviting them again.';
+  }
+
+  @override
   String get meMeetingGuestSearch => 'Search by name';
 
   @override
@@ -25176,7 +25181,17 @@ class AppLocalizationsEn extends AppLocalizations {
       'One of the guests can no longer be invited. Take them away and save again.';
 
   @override
+  String meMeetingGuestUnavailableNamed(String name) {
+    return '$name can no longer be invited. Take them away and save again.';
+  }
+
+  @override
   String get meMeetingGuests => 'Guests';
+
+  @override
+  String meMeetingGuestsDropped(String names) {
+    return 'Saved. No longer invited, as they no longer accept invitations: $names.';
+  }
 
   @override
   String get meMeetingLink => 'Link to join';
