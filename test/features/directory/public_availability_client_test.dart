@@ -16,7 +16,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 
 const origin = 'https://host.example';
-const key = 'sb_publishable_host_test_key';
+const key = 'host-test-key';
 
 final question = AvailabilityQuestion(
   workspaceId: '00000000-0000-4000-8000-000000002833',
