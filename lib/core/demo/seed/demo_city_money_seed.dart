@@ -129,8 +129,30 @@ class _CityMoney {
       }
       month = DateTime(month.year, month.month + 1);
     }
+    _series();
     _template();
   }
+
+  /// #4880 -- the series the seeded invoices were numbered by (`PREFIX-YYYY-MM-n`, n counting from 1 each month):
+  /// the space's one invoice series, so its next invoice follows them; and the buyer an issued invoice names, as the
+  /// seeded ones name them.
+  void _series() {
+    money.numberSequences['invoice'] = NumberSequence(
+      journal: 'invoice',
+      prefix: '${spec.prefix.toUpperCase()}-',
+      datePart: NumberDatePart.yearMonth,
+      digits: 1,
+      reset: NumberReset.monthly,
+      stored: true,
+    );
+    money.invoiceQueries.buyers.of ??= _buyer;
+  }
+
+  /// The buyer an invoice of [memberId] names: the member, at the address the business bills its members at.
+  ({String name, String address}) _buyer(String memberId) => (
+    name: workspace.memberNames[memberId] ?? 'Demo member',
+    address: words?.memberAddress ?? _memberAddress(spec.currency),
+  );
 
   String _paperOf(String workspaceId) {
     final country = workspace.workspaces
@@ -198,7 +220,7 @@ class _CityMoney {
         id: id,
         workspaceId: workspaceId,
         memberId: member.id,
-        number: '${prefix.toUpperCase()}-$period-$index',
+        number: '${prefix.toUpperCase()}-$period-${index + 1}', // the series of _series
         issuedAt: issued,
         period: period,
         title: '${words?.title ?? 'Coworking'} · $period',
@@ -256,8 +278,8 @@ class _CityMoney {
                 ),
               ],
         currency: currency,
-        memberName: workspace.memberNames[member.id] ?? 'Demo member',
-        memberAddress: words?.memberAddress ?? _memberAddress(currency),
+        memberName: _buyer(member.id).name,
+        memberAddress: _buyer(member.id).address,
         workspaceName: name,
         workspaceAddress: workspace.workspaces
             .firstWhere((w) => w.id == workspaceId)
