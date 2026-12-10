@@ -47,6 +47,8 @@ saved=$(q "$as_owner select public.session_entry_save('$ws', null, null, $(entry
 entry=$(q "select '$saved'::jsonb ->> 'entry_id'")
 [[ "$entry" =~ ^[0-9a-f-]{36}$ ]] || { echo "::error::fixture incomplete: '$saved'" >&2; exit 1; }
 rev=$(q "select revision from public.session_timetable_entries where id = '$entry'")
+# the hourly run is the server's (session_generate is executed by the scheduled job, never by a signed-in person)
+as_server="reset role; select set_config('request.jwt.claims', '', true);"
 occurrences() { q "select count(*) || '/' || count(distinct (recurrence_date, occurrence_index)) from public.sessions where entry_id = '$entry' and state = 'scheduled'"; }
 first=$(occurrences)
 [[ "${first%%/*}" -ge 2 && "${first%%/*}" == "${first##*/}" ]] || { echo "::error::the first save made '$first'" >&2; exit 1; }
@@ -98,7 +100,7 @@ SQL
 }
 
 # (E) the hourly run and an operator's edit
-race edit "select public.session_generate('$entry', public.session_horizon('$ws'))::text;" \
+race edit "$as_server select public.session_generate('$entry', public.session_horizon('$ws'))::text;" \
   "select public.session_entry_save('$ws', '$entry', $rev, $(entry_json 11:00 "$weekday"))::text;"
 [[ "$(cat "$scratch/edit.exit")" == 0 ]] || { echo "::error::the operator's save after the run was refused" >&2; cat "$scratch/edit.b" >&2; exit 1; }
 rev2=$(q "select revision from public.session_timetable_entries where id = '$entry'")
@@ -111,8 +113,8 @@ expect "the edit kept every occurrence" "${after%%/*}" "${first%%/*}"
 echo "edit: the operator's save waited for the run, then applied revision $rev2 to $after sessions"
 
 # (G) two runs of the same entry
-race twice "select public.session_generate('$entry', public.session_horizon('$ws'))::text;" \
-  "select public.session_generate('$entry', public.session_horizon('$ws')) ->> 'made';"
+race twice "$as_server select public.session_generate('$entry', public.session_horizon('$ws'))::text;" \
+  "$as_server select public.session_generate('$entry', public.session_horizon('$ws')) ->> 'made';"
 [[ "$(cat "$scratch/twice.exit")" == 0 ]] || { echo "::error::the second run failed" >&2; cat "$scratch/twice.b" >&2; exit 1; }
 expect "the second run made nothing" "$(grep -E '^[0-9]+$' "$scratch/twice.b" | tail -1)" "0"
 expect "still one session per occurrence" "$(occurrences)" "$after"
