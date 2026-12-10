@@ -16,5 +16,12 @@
   "meCalendarFeedRotateDesc": "Die aktuelle Adresse funktioniert nicht mehr: Abonnieren Sie mit der neuen erneut.",
   "meCalendarFeedRevoke": "Adresse entfernen",
   "meCalendarFeedNoBackend": "Diese Installation läuft ohne Server, daher gibt es keine Adresse zum Abonnieren.",
-  "meCalendarFeedBusyWord": "Belegt"
+  "meCalendarFeedBusyWord": "Belegt",
+  "meCalendarFeedAskFullTitle": "Alle Details zeigen?",
+  "meCalendarFeedAskFullBody": "Wer die Adresse Ihres Kalenders hat, liest jeden Termin mit Titel und die Namen der Betriebe.",
+  "meCalendarFeedAskFullConfirm": "Details zeigen",
+  "meCalendarFeedAskRenewTitle": "Neue Adresse erstellen?",
+  "meCalendarFeedAskRenewBody": "Kalender, die mit der alten Adresse abonniert sind, erhalten Ihre Termine erst wieder, wenn sie die neue abonnieren.",
+  "meCalendarFeedAskRemoveTitle": "Adresse entfernen?",
+  "meCalendarFeedAskRemoveBody": "Jeder Kalender, der sie abonniert hat, erhält Ihre Termine nicht mehr."
 }

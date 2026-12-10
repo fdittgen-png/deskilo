@@ -14553,6 +14553,13 @@
     "description": "#4735 a period with no item"
   },
   "meCalendarFeedActive": "Votre adresse est active.",
+  "meCalendarFeedAskFullBody": "Toute personne qui a l’adresse de votre calendrier lira chaque date avec son titre et le nom des entreprises.",
+  "meCalendarFeedAskFullConfirm": "Afficher les détails",
+  "meCalendarFeedAskFullTitle": "Afficher tous les détails ?",
+  "meCalendarFeedAskRemoveBody": "Chaque calendrier qui y est abonné ne reçoit plus vos dates.",
+  "meCalendarFeedAskRemoveTitle": "Supprimer l’adresse ?",
+  "meCalendarFeedAskRenewBody": "Les calendriers abonnés avec l’ancienne adresse ne reçoivent plus vos dates tant qu’ils ne se réabonnent pas avec la nouvelle.",
+  "meCalendarFeedAskRenewTitle": "Créer une nouvelle adresse ?",
   "meCalendarFeedBusyWord": "Occupé",
   "meCalendarFeedCopied": "Adresse copiée",
   "meCalendarFeedCopy": "Copier l'adresse",

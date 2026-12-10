@@ -24725,6 +24725,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get meCalendarFeedActive => 'Your address is active.';
 
   @override
+  String get meCalendarFeedAskFullBody =>
+      'Anyone with your calendar address will read every titled date and the businesses\' names.';
+
+  @override
+  String get meCalendarFeedAskFullConfirm => 'Show details';
+
+  @override
+  String get meCalendarFeedAskFullTitle => 'Show every detail?';
+
+  @override
+  String get meCalendarFeedAskRemoveBody =>
+      'Every calendar subscribed to it stops receiving your dates.';
+
+  @override
+  String get meCalendarFeedAskRemoveTitle => 'Remove the address?';
+
+  @override
+  String get meCalendarFeedAskRenewBody =>
+      'Calendars subscribed with the old address stop receiving your dates until they subscribe again with the new one.';
+
+  @override
+  String get meCalendarFeedAskRenewTitle => 'Make a new address?';
+
+  @override
   String get meCalendarFeedBusyWord => 'Busy';
 
   @override

@@ -39243,6 +39243,48 @@ abstract class AppLocalizations {
   /// **'Your address is active.'**
   String get meCalendarFeedActive;
 
+  /// #4808 what switching to full detail shows, and to whom.
+  ///
+  /// In en, this message translates to:
+  /// **'Anyone with your calendar address will read every titled date and the businesses\' names.'**
+  String get meCalendarFeedAskFullBody;
+
+  /// #4808 confirms switching the feed to full detail.
+  ///
+  /// In en, this message translates to:
+  /// **'Show details'**
+  String get meCalendarFeedAskFullConfirm;
+
+  /// #4808 confirmation before an active feed switches from busy to full detail.
+  ///
+  /// In en, this message translates to:
+  /// **'Show every detail?'**
+  String get meCalendarFeedAskFullTitle;
+
+  /// #4808 what removing the address breaks.
+  ///
+  /// In en, this message translates to:
+  /// **'Every calendar subscribed to it stops receiving your dates.'**
+  String get meCalendarFeedAskRemoveBody;
+
+  /// #4808 confirmation before the feed address is removed.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the address?'**
+  String get meCalendarFeedAskRemoveTitle;
+
+  /// #4808 what renewing the address breaks.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendars subscribed with the old address stop receiving your dates until they subscribe again with the new one.'**
+  String get meCalendarFeedAskRenewBody;
+
+  /// #4808 confirmation before the feed address is renewed.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a new address?'**
+  String get meCalendarFeedAskRenewTitle;
+
   /// #4735 M2 the title every busy time carries in the other calendar
   ///
   /// In en, this message translates to:

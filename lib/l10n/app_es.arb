@@ -14553,6 +14553,13 @@
     "description": "#4735 a period with no item"
   },
   "meCalendarFeedActive": "Su dirección está activa.",
+  "meCalendarFeedAskFullBody": "Cualquiera con la dirección de su calendario leerá cada fecha con su título y el nombre de los negocios.",
+  "meCalendarFeedAskFullConfirm": "Mostrar detalles",
+  "meCalendarFeedAskFullTitle": "¿Mostrar todos los detalles?",
+  "meCalendarFeedAskRemoveBody": "Cada calendario suscrito a ella deja de recibir sus fechas.",
+  "meCalendarFeedAskRemoveTitle": "¿Eliminar la dirección?",
+  "meCalendarFeedAskRenewBody": "Los calendarios suscritos con la dirección antigua dejan de recibir sus fechas hasta que se suscriban con la nueva.",
+  "meCalendarFeedAskRenewTitle": "¿Crear una dirección nueva?",
   "meCalendarFeedBusyWord": "Ocupado",
   "meCalendarFeedCopied": "Dirección copiada",
   "meCalendarFeedCopy": "Copiar la dirección",
