@@ -46,7 +46,8 @@ int sdkCatches(String source) => _sdkCatch.allMatches(_code(source)).length;
 const _exceptionClassCeiling = <String, int>{
   'core/backend': 10,
   'core/cache': 1,
-  'core/data': 2,
+  // #3634: the host read's refusal moved here from features/reservations (core/data +1, reservations -1).
+  'core/data': 3,
   'core/demo': 1,
   'core/files': 1,
   'core/i18n': 1,
@@ -63,7 +64,7 @@ const _exceptionClassCeiling = <String, int>{
   'features/me': 7,
   'features/money': 25,
   'features/profile': 1,
-  'features/reservations': 7,
+  'features/reservations': 6,
   'features/stock': 2,
   'features/task_recorder': 8,
   'features/workspace': 19,

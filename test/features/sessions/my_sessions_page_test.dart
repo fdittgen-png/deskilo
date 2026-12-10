@@ -50,7 +50,7 @@ void main() {
 
   test('a state of a later host stays a readable row that offers nothing, whatever the host says', () {
     final [row] = MySessionsPage.decode(_page([_row('b3', 'moved_online', checkIn: true)])).items;
-    expect(row.state, MySessionState.other);
+    expect(row.state, MySessionState.unknown);
     expect(row.stateWire, 'moved_online');
     expect(row.canCheckIn, isFalse);
     expect(row.state.confirmed || row.state.waits, isFalse);

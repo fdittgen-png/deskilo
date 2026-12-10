@@ -14,7 +14,7 @@
 --     and the room as named, and `can_check_in` as the host decides it now (the window of `session_check_in_core`
 --     for a check-in from Me): the app never computes it.
 --   * Only the caller's rows: the booking's member is a membership of auth.uid(); a delegated caller and an
---     anonymous one are refused (42501), as the reservations page refuses them. A billing binding grants nothing here.
+--     anonymous one are refused (DKN01), a window or cursor that does not hold with DKN02. A billing binding grants nothing here.
 
 create or replace function public.my_sessions_page_v1(
   p_from timestamptz,
@@ -33,17 +33,16 @@ declare
   v_has_more boolean;
   v_asc boolean;
 begin
-  if auth.uid() is null or public.mcp_is_delegated() then
-    raise exception 'personal read unavailable' using errcode = '42501';
+  if auth.uid() is null then
+    raise exception 'sign in to read your sessions' using errcode = 'DKN01', detail = 'not_signed_in';
   end if;
-  if p_from is null then
-    raise exception 'a start is required' using errcode = '22023';
+  if public.mcp_is_delegated() then
+    raise exception 'an assistant does not read the person''s sessions' using errcode = 'DKN01', detail = 'assistant';
   end if;
-  if p_direction is null or p_direction not in ('asc', 'desc') then
-    raise exception 'the direction is asc or desc' using errcode = '22023';
-  end if;
-  if (p_after_start is null) <> (p_after_id is null) then
-    raise exception 'a cursor names both its start and its id' using errcode = '22023';
+  if p_from is null or p_direction is null or p_direction not in ('asc', 'desc')
+     or (p_after_start is null) <> (p_after_id is null) then
+    raise exception 'a window has a start, a direction asc or desc, and a cursor names both its start and its id'
+      using errcode = 'DKN02', detail = 'sessions_page';
   end if;
   v_asc := p_direction = 'asc';
 
@@ -54,11 +53,9 @@ begin
     v_to := p_from + make_interval(days =>
       (public.setting_value(null::uuid, 'personal.reservation_window_days') #>> '{}')::int);
   end if;
-  if v_to <= p_from then
-    raise exception 'the window ends before it starts' using errcode = '22023';
-  end if;
-  if v_to - p_from > make_interval(days => v_max_days) then
-    raise exception 'the window is longer than % days', v_max_days using errcode = '22023';
+  if v_to <= p_from or v_to - p_from > make_interval(days => v_max_days) then
+    raise exception 'the window ends after it starts and spans at most % days', v_max_days
+      using errcode = 'DKN02', detail = 'sessions_window';
   end if;
 
   select coalesce(jsonb_agg(to_jsonb(p) order by

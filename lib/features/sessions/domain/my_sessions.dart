@@ -13,7 +13,7 @@ import '../../../core/data/host_read.dart';
 
 const int _schemaVersion = 1;
 
-/// Where a booking of a session stands, as its host says; [other] for a state of a later host.
+/// Where a booking of a session stands, as its host says; [unknown] for a state of a later host.
 enum MySessionState {
   booked('booked'),
   waiting('waiting'),
@@ -22,13 +22,13 @@ enum MySessionState {
   cancelled('cancelled'),
   attended('attended'),
   noShow('no_show'),
-  other('');
+  unknown('');
 
   const MySessionState(this.wire);
   final String wire;
 
   static MySessionState of(String wire) =>
-      values.firstWhere((s) => s != other && s.wire == wire, orElse: () => other);
+      values.firstWhere((s) => s != unknown && s.wire == wire, orElse: () => unknown);
 
   /// A place the person holds in the session: it is theirs to turn up to.
   bool get confirmed => this == booked || this == held || this == attended;
@@ -77,7 +77,7 @@ class MySessionItem implements HostRow {
       state: state,
       stateWire: wire,
       // A state this build does not know offers nothing, whatever the host says.
-      canCheckIn: state != MySessionState.other && r.isTrue('can_check_in'),
+      canCheckIn: state != MySessionState.unknown && r.isTrue('can_check_in'),
       waitingPosition: r.intOrNull('waiting_position'),
       offeredUntil: r.dateTimeOrNull('offered_until')?.toUtc(),
       cancelDeadline: r.dateTimeOrNull('cancel_deadline')?.toUtc(),
