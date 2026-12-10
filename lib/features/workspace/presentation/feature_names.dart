@@ -162,6 +162,7 @@ String featureName(AppLocalizations l10n, WorkspaceFeature feature) => switch (f
       WorkspaceFeature.setupGuide => l10n.featureSetupGuideTitle,
       WorkspaceFeature.dataReport => l10n.featureDataReportTitle,
       WorkspaceFeature.personalShell => l10n.featurePersonalShellTitle,
+      WorkspaceFeature.availabilitySearch => l10n.featureAvailabilitySearchTitle,
       WorkspaceFeature.foreignCurrencyPurchases => l10n.featureForeignCurrencyPurchasesTitle,
       WorkspaceFeature.accountingConnectors => l10n.featureAccountingConnectorsTitle,
       WorkspaceFeature.bankImport => l10n.featureBankImportTitle,

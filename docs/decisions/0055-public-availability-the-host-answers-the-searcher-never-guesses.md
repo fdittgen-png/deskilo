@@ -120,4 +120,7 @@ controls only what it publishes and whether it answers the read.
   wide, rate-limited, no private data.
 - **Slice 4** is the searcher (per-host bound, cancellable, incomplete), the seven outcomes in the UI, and the Demo:
   two comparable offers, one unsupported, one stale, open the host. The flag of §7, ARB ×5, the guide ×5.
+- **Delivered with slice 4.** The search is offered under the installation's `availabilitySearch`, which its
+  platform owner switches on under Profile → Platform tools → Features of this installation. Discover opens it on the
+  businesses it lists. The search's page is `/discover-availability`.
 - #3643's sessions reuse the read with their own resource type. #2834 ranks only what this contract returns.

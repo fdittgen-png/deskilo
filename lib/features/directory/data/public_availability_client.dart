@@ -18,8 +18,6 @@ import '../../../core/public_network/public_network_negotiator.dart';
 import '../../../core/public_network/public_network_operations.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../domain/availability_answer.dart';
-import '../domain/offer_comparison.dart';
-import '../domain/public_workspace.dart';
 
 class PublicAvailabilityClient {
   PublicAvailabilityClient({

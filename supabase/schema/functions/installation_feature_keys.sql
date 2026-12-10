@@ -6,5 +6,5 @@ CREATE OR REPLACE FUNCTION public.installation_feature_keys()
  IMMUTABLE
  SET search_path TO 'public'
 AS $function$
-  select array['personalShell']::text[];
+  select array['personalShell', 'availabilitySearch']::text[];
 $function$

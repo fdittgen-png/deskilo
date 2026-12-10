@@ -39,6 +39,13 @@ class PlatformToolsEntries extends ConsumerWidget {
             title: Text(context.l10n.appAvailabilityTitle),
             onTap: () => showAppAvailabilitySheet(context),
           ),
+          // #4735 — the installation's own features: the person's own layer.
+          ListTile(
+            key: const ValueKey('profiles-installation-features'),
+            leading: const Icon(Icons.toggle_on_outlined),
+            title: Text(context.l10n.installationFeaturesTitle),
+            onTap: () => openFeatureSheet(context, ref, FeatureSheet.installationFeatures),
+          ),
           // #2484 — the platform's default values of the settings registry.
           if (ref
               .watch(enabledFeaturesSyncProvider)
