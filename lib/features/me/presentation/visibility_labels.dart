@@ -52,6 +52,7 @@ String previewAudienceLabel(AppLocalizations l10n, PreviewAudience as) =>
       PreviewAudience.signedIn =>
         l10n.visibilityPreviewSignedIn,
       PreviewAudience.nobody => l10n.visibilityPreviewNobody,
+      PreviewAudience.public => l10n.visibilityPreviewPublic,
     };
 
 /// #2558 — what a chosen space is called: its name where the home may
