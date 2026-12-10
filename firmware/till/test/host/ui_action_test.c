@@ -490,18 +490,21 @@ static void calibration(void) {
 }
 
 
-// #4472 -- the price tag on the ideaspark's 170 x 320 glass: the item's name and its price, large and inside the glass;
-// no item chosen says so; a read that failed keeps the price and says for how long.
-static lv_disp_draw_buf_t draw_tag;
-static lv_color_t buf_tag[170 * 40];
-static lv_disp_drv_t disp_tag;
-static void price_tag(void) {
-    s_lang = "tag";
-    strings_set_lang("en");
-    lv_disp_draw_buf_init(&draw_tag, buf_tag, NULL, 170 * 40);
-    lv_disp_drv_init(&disp_tag);
-    disp_tag.hor_res = 170; disp_tag.ver_res = 320; disp_tag.flush_cb = flush; disp_tag.draw_buf = &draw_tag;
-    lv_disp_set_default(lv_disp_drv_register(&disp_tag));
+// #4472 -- the price tag on every board's glass (the ideaspark's 170 x 320, the 2.8 in 320 x 240, the 4 in 480 x 320,
+// the CrowPanel's 1024 x 600), in the five languages: the item's name and its price, large and inside the glass; no
+// item chosen says so; a read that failed keeps the price and says for how long; a promotion shows both prices.
+#define TAG_SIZES 4
+static const int k_tag_w[TAG_SIZES] = {170, 320, 480, 1024}, k_tag_h[TAG_SIZES] = {320, 240, 320, 600};
+static lv_disp_draw_buf_t draw_tag[TAG_SIZES];
+static lv_color_t buf_tag[TAG_SIZES][1024 * 40];
+static lv_disp_drv_t disp_tag[TAG_SIZES];
+static lv_disp_t *tag_disp[TAG_SIZES];
+
+static void price_tag_on(int w, int h, const char *lang) {
+    static char where[32];
+    snprintf(where, sizeof where, "tag %s %dx%d", lang, w, h);
+    s_lang = where;
+    strings_set_lang(lang);
     lv_obj_t *scr = lv_obj_create(NULL);
     lv_scr_load(scr);
     ui_build_tag();
@@ -523,18 +526,30 @@ static void price_tag(void) {
         lv_area_t n, p;
         lv_obj_get_coords(name, &n);
         lv_obj_get_coords(price, &p);
-        CHECK(n.x1 >= 0 && n.x2 <= 170 && p.x1 >= 0 && p.x2 <= 170 && p.y2 <= 320, "both fit on the 170 x 320 glass");
+        CHECK(n.x1 >= 0 && n.x2 <= w && p.x1 >= 0 && p.x2 <= w && p.y2 <= h, "both fit on the glass");
         CHECK(n.y2 <= p.y1, "the name stands above the price");
     }
     s.has_tag = false;
     snprintf(s.status, sizeof s.status, "%s", T(S_ST_TAG_NONE));
     ui_refresh(&s); pump(50);
     CHECK(find(scr, T(S_ST_TAG_NONE)) && !find(scr, "Espresso"), "no item chosen: said, and no old price stands");
+    snprintf(s.status, sizeof s.status, "%s", T(S_ST_TAG_GONE));
+    ui_refresh(&s); pump(50);
+    lv_obj_update_layout(scr);
+    lv_obj_t *gone = find(scr, T(S_ST_TAG_GONE));
+    CHECK(gone != NULL && !find(scr, "Espresso"), "an item no longer sold: said, and no old price stands");
+    if (gone) {
+        lv_area_t g;
+        lv_obj_get_coords(gone, &g);
+        CHECK(g.x1 >= 0 && g.x2 <= w && g.y2 <= h, "the words fit on the glass");
+    }
     s.has_tag = true;
     s.tag_stale_min = 4;
-    snprintf(s.status, sizeof s.status, T(S_ST_TAG_STALE), 4);
+    char stale[96];
+    snprintf(stale, sizeof stale, T(S_ST_TAG_STALE), 4);
+    snprintf(s.status, sizeof s.status, "%s", stale);
     ui_refresh(&s); pump(50);
-    CHECK(find(scr, "Espresso") && find(scr, "Not updated for 4 min"), "a failed read keeps the price and says for how long");
+    CHECK(find(scr, "Espresso") && find(scr, stale), "a failed read keeps the price and says for how long");
     // #4681 a promotion: its price large, the regular price above it, struck through, both inside the glass
     s.tag_stale_min = -1;
     s.status[0] = 0;
@@ -549,12 +564,28 @@ static void price_tag(void) {
         lv_area_t a, b;
         lv_obj_get_coords(regular, &a);
         lv_obj_get_coords(promo, &b);
-        CHECK(a.y2 <= b.y1 && a.x1 >= 0 && a.x2 <= 170, "the regular price stands above the promotion's, inside the glass");
+        CHECK(a.y2 <= b.y1 && a.x1 >= 0 && a.x2 <= w && b.x2 <= w && b.y2 <= h,
+              "the regular price stands above the promotion's, both inside the glass");
         CHECK(lv_obj_get_style_text_decor(regular, 0) & LV_TEXT_DECOR_STRIKETHROUGH, "the regular price is struck through");
     }
     s.tag.regular_minor = -1;
     ui_refresh(&s); pump(50);
     CHECK(!find_prefix(scr, "2.50"), "the promotion over, the regular price is gone");
+}
+
+static void price_tag(void) {
+    const char *langs[] = {"en", "de", "fr", "es", "it"};
+    for (int i = 0; i < TAG_SIZES; i++) {
+        lv_disp_draw_buf_init(&draw_tag[i], buf_tag[i], NULL, k_tag_w[i] * 40);
+        lv_disp_drv_init(&disp_tag[i]);
+        disp_tag[i].hor_res = k_tag_w[i]; disp_tag[i].ver_res = k_tag_h[i];
+        disp_tag[i].flush_cb = flush; disp_tag[i].draw_buf = &draw_tag[i];
+        tag_disp[i] = lv_disp_drv_register(&disp_tag[i]);
+        lv_disp_set_default(tag_disp[i]);
+        for (int l = 0; l < 5; l++) price_tag_on(k_tag_w[i], k_tag_h[i], langs[l]);
+    }
+    strings_set_lang("en");
+    lv_disp_set_default(tag_disp[0]);   // the seat display below is drawn on the ideaspark's 170 x 320, as before
 }
 
 
