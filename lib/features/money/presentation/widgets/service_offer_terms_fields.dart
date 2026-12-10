@@ -4,6 +4,7 @@
 // is per, what it offers, for how many, who may take it, and the fees on top. Each is optional: a term left empty keeps
 // the service from being compared with others on the public page, it never guesses one.
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/i18n/app_format.dart';
@@ -129,6 +130,7 @@ class ServiceOfferTermsFields extends ConsumerWidget {
             controller: draft.party,
             label: l10n.serviceOfferPartySize,
             keyboardType: TextInputType.number,
+            inputFormatters: [FilteringTextInputFormatter.digitsOnly],
             error: draft.partyProblem
                 ? l10n.serviceOfferPartySizeProblem(
                     ServiceOfferLimits.maxPartySize,

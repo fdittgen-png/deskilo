@@ -322,6 +322,7 @@ const List<ExportSource> workspaceExportSources = [
     headers: {
       'price_cents': 'price',
       'promo_price_cents': 'promo_price', // #4681
+      'offer_fees_cents': 'offer_fees', // #2833
     },
     sheets: ['Service catalog'],
     columns: {

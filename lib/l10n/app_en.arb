@@ -47194,7 +47194,7 @@
   },
   "serviceOfferPartySizeProblem": "Between 1 and {max} people.",
   "@serviceOfferPartySizeProblem": {
-    "description": "#2833 the service sheet: the terms a public price is compared by",
+    "description": "#2833 the service sheet: the terms a public price is compared by [not a count: max]",
     "placeholders": {
       "max": {
         "type": "int"

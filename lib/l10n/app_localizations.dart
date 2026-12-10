@@ -57705,7 +57705,7 @@ abstract class AppLocalizations {
   /// **'For how many people'**
   String get serviceOfferPartySize;
 
-  /// #2833 the service sheet: the terms a public price is compared by
+  /// #2833 the service sheet: the terms a public price is compared by [not a count: max]
   ///
   /// In en, this message translates to:
   /// **'Between 1 and {max} people.'**

@@ -32,7 +32,7 @@ comment on column public.services.offer_eligibility is
 comment on column public.services.offer_fees_cents is
   '#2833 -- fees a person pays on top of the price, in the workspace currency; 0: none; null: not stated';
 
--- restates 1022 (pg_get_functiondef on dev: its anchored patch, products never on the page, is carried)
+-- restates 0790 (pg_get_functiondef on dev: 1022's anchored patch, products never on the page, is carried)
 create or replace function public.public_workspace_offer(p_workspace uuid)
  RETURNS jsonb
  LANGUAGE sql
@@ -78,5 +78,23 @@ AS $fn$
                limit public.public_page_service_limit()) s), '[]'::jsonb),
     'takes_inquiries', public.feature_effective(p_workspace, 'spaceInquiries'));
 $fn$;
+
+-- #2833 -- the fees on top are an amount in the business's currency: a house in another currency gets them fenced like
+-- the price (pgTAP 434).
+-- restates 1096 (pg_get_functiondef on dev)
+create or replace function public.organisation_house_fenced_amounts()
+ returns jsonb
+ language sql
+ immutable
+ set search_path to 'public'
+as $fn$
+  select '{"services": ["price_cents", "default_sale_price_cents", "promo_price_cents", "offer_fees_cents"],
+           "packages": ["price_cents"],
+           "validation_policies": ["min_amount_cents"],
+           "closure_days": []}'::jsonb
+$fn$;
+revoke execute on function public.organisation_house_fenced_amounts() from public, anon;
+grant execute on function public.organisation_house_fenced_amounts() to authenticated;
+revoke execute on function public.public_workspace_offer(uuid) from public, anon, authenticated;
 
 select public.set_deskilo_schema_version(1142);

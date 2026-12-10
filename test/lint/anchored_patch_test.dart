@@ -29,6 +29,10 @@ import 'lint_sources.dart';
 /// `function` re-created after being patched, each verified by hand.
 /// Recorded as `function@recreating-migration`.
 const _reviewed = {
+  // #2833 slice 2: 1142 restates public_workspace_offer from pg_get_functiondef on the dev project (10 Dec), carrying
+  // 1022's patch (a stockable item is a product, never on the page, and the page's order and limit); a line diff of the
+  // live body against 1142's is the five offer terms added to each service's card, nothing else. pgTAP 626 and 742 run.
+  'public_workspace_offer@1142',
   // #4735 M3: 1134 restates export_my_personal_data_v1 from pg_get_functiondef on the dev project (8 Dec), carrying
   // 0616's, 0670's and 0801's patches (presence, birthday, personal invoice groups); a line diff of the live body
   // against 1134's is the meetings and the invitations added at its end, nothing else.
