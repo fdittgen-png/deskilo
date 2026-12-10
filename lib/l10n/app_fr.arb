@@ -18595,6 +18595,8 @@
   "quoteRevisionsTitle": "Révisions",
   "quoteSaveDraft": "Enregistrer le brouillon",
   "quoteSend": "Envoyer",
+  "quoteSendSavedBody": "Il part avec ces lignes :",
+  "quoteSendSavedTitle": "Envoyer le devis tel qu’enregistré en dernier ?",
   "quoteSentAs": "Envoyé sous la référence {reference}. Cette révision ne change jamais.",
   "quoteSourceEmail": "Par e-mail",
   "quoteSourceOther": "Autre",
@@ -24351,14 +24353,17 @@
   "@standaloneUnitHour": {
     "description": "#4165 standalone invoice composer: standaloneUnitHour"
   },
+  "standaloneUnitHoursCount": "{count, plural, one{{count} heure} other{{count} heures}}",
   "standaloneUnitJob": "forfait",
   "@standaloneUnitJob": {
     "description": "#4165 standalone invoice composer: standaloneUnitJob"
   },
+  "standaloneUnitJobsCount": "{count, plural, one{{count} prestation} other{{count} prestations}}",
   "standaloneUnitPiece": "pièce",
   "@standaloneUnitPiece": {
     "description": "#4165 standalone invoice composer: standaloneUnitPiece"
   },
+  "standaloneUnitPiecesCount": "{count, plural, one{{count} pièce} other{{count} pièces}}",
   "statementDeskBalanceCredit": "Avoir : ce montant est en votre faveur",
   "statementDeskBalanceOwed": "Dû : vous devez ce montant",
   "statementDeskBalanceSettled": "Soldé : rien n'est dû",

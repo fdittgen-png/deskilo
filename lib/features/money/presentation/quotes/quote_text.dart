@@ -2,6 +2,7 @@
 //
 // #4166 (cut 2) -- the words of the quote screens that more than one of them
 // says: a status, a server refusal, the amount of a sent revision and a date.
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 import 'package:flutter/material.dart';
 
 import '../../../../core/i18n/app_format.dart';
@@ -11,6 +12,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../application/receivables.dart' show InvoiceStatusKind;
 import '../../domain/billing_customer.dart';
 import '../../domain/customer_quote.dart';
+import '../../domain/standalone_invoice.dart' show StandaloneLine;
 import '../invoicing/invoicing_words.dart' show statusToneOf;
 
 /// The status a person reads: a sent quote past its validity says expired.
@@ -76,3 +78,27 @@ String quoteAmount(BuildContext context, QuoteTotals totals) =>
 Map<String, String> quoteCustomerNames(List<BillingParty> customers) => {
   for (final c in customers) c.subjectId: c.displayName,
 };
+
+/// #4817 -- a line as a person reads it: "2 hours × 100.00 €", the quantity with its unit in its plural and the unit
+/// price as money of [currency]; a unit of the business's own keeps its label after the quantity.
+String quoteLineText(AppLocalizations l10n, AppFormat format, StandaloneLine line, String currency) {
+  final count = num.tryParse(line.quantity);
+  final quantity = count == null
+      ? line.quantity
+      : switch (line.unitCode) {
+          'hour' => l10n.standaloneUnitHoursCount(count),
+          'piece' => l10n.standaloneUnitPiecesCount(count),
+          'job' => l10n.standaloneUnitJobsCount(count),
+          _ => '${format.quantity(ExactQuantity.parse(line.quantity))} ${line.unitLabel}'.trim(),
+        };
+  final price = _minorOf(line.unitPrice);
+  return '$quantity × ${price == null ? line.unitPrice : format.money(price, currency: currency)}';
+}
+
+/// The minor units of a canonical decimal price ("100", "100.5"); null when it is not one.
+int? _minorOf(String decimal) {
+  final m = RegExp(r'^(-?)(\d+)(?:\.(\d{1,2}))?$').firstMatch(decimal.trim());
+  if (m == null) return null;
+  final minor = int.parse(m[2]!) * 100 + int.parse((m[3] ?? '').padRight(2, '0'));
+  return m[1] == '-' ? -minor : minor;
+}

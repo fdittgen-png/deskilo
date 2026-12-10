@@ -18595,6 +18595,8 @@
   "quoteRevisionsTitle": "Revisionen",
   "quoteSaveDraft": "Entwurf speichern",
   "quoteSend": "Senden",
+  "quoteSendSavedBody": "Es geht mit diesen Positionen hinaus:",
+  "quoteSendSavedTitle": "Angebot im zuletzt gespeicherten Stand senden?",
   "quoteSentAs": "Gesendet als {reference}. Diese Revision ändert sich nie.",
   "quoteSourceEmail": "Per E-Mail",
   "quoteSourceOther": "Sonstiges",
@@ -24351,14 +24353,17 @@
   "@standaloneUnitHour": {
     "description": "#4165 standalone invoice composer: standaloneUnitHour"
   },
+  "standaloneUnitHoursCount": "{count, plural, one{{count} Stunde} other{{count} Stunden}}",
   "standaloneUnitJob": "Pauschale",
   "@standaloneUnitJob": {
     "description": "#4165 standalone invoice composer: standaloneUnitJob"
   },
+  "standaloneUnitJobsCount": "{count, plural, one{{count} Auftrag} other{{count} Aufträge}}",
   "standaloneUnitPiece": "Stück",
   "@standaloneUnitPiece": {
     "description": "#4165 standalone invoice composer: standaloneUnitPiece"
   },
+  "standaloneUnitPiecesCount": "{count, plural, one{{count} Stück} other{{count} Stück}}",
   "statementDeskBalanceCredit": "Guthaben: dieser Betrag steht Ihnen zu",
   "statementDeskBalanceOwed": "Geschuldet: Sie schulden diesen Betrag",
   "statementDeskBalanceSettled": "Ausgeglichen: nichts ist offen",

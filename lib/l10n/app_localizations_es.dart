@@ -32683,6 +32683,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get quoteSend => 'Enviar';
 
   @override
+  String get quoteSendSavedBody => 'Se envía con estas líneas:';
+
+  @override
+  String get quoteSendSavedTitle =>
+      '¿Enviar el presupuesto tal como se guardó por última vez?';
+
+  @override
   String quoteSentAs(String reference) {
     return 'Enviado como $reference. Esta revisión nunca cambia.';
   }
@@ -42189,10 +42196,55 @@ class AppLocalizationsEs extends AppLocalizations {
   String get standaloneUnitHour => 'hora';
 
   @override
+  String standaloneUnitHoursCount(num count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString horas',
+      one: '$countString hora',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get standaloneUnitJob => 'trabajo';
 
   @override
+  String standaloneUnitJobsCount(num count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString trabajos',
+      one: '$countString trabajo',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get standaloneUnitPiece => 'unidad';
+
+  @override
+  String standaloneUnitPiecesCount(num count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString piezas',
+      one: '$countString pieza',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get statementDeskBalanceCredit =>

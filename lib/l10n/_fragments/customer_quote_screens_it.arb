@@ -24,6 +24,8 @@
   "quoteAmountsOnSend": "Gli importi vengono calcolati all'invio del preventivo, in base alle impostazioni fiscali proprie.",
   "quoteSaveDraft": "Salva bozza",
   "quoteSend": "Invia",
+  "quoteSendSavedTitle": "Inviare il preventivo come salvato l’ultima volta?",
+  "quoteSendSavedBody": "Parte con queste righe:",
   "quoteAmend": "Modifica",
   "quoteCancelAction": "Annulla il preventivo",
   "quoteDiscardDraft": "Scarta la bozza",

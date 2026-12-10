@@ -24,6 +24,8 @@
   "quoteAmountsOnSend": "Les montants sont calculés à l'envoi du devis, d'après vos propres réglages fiscaux.",
   "quoteSaveDraft": "Enregistrer le brouillon",
   "quoteSend": "Envoyer",
+  "quoteSendSavedTitle": "Envoyer le devis tel qu’enregistré en dernier ?",
+  "quoteSendSavedBody": "Il part avec ces lignes :",
   "quoteAmend": "Modifier",
   "quoteCancelAction": "Annuler le devis",
   "quoteDiscardDraft": "Supprimer le brouillon",

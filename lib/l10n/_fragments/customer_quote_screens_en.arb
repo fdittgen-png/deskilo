@@ -106,6 +106,14 @@
   "@quoteSend": {
     "description": "customer quotes: the quotes list, editor and detail (#4166)"
   },
+  "quoteSendSavedTitle": "Send the quote as last saved?",
+  "@quoteSendSavedTitle": {
+    "description": "#4817 the question before a quote is sent from its page: it goes out as it was last saved"
+  },
+  "quoteSendSavedBody": "It goes out with these lines:",
+  "@quoteSendSavedBody": {
+    "description": "#4817 under the send question: the lines that will go out follow"
+  },
   "quoteAmend": "Amend",
   "@quoteAmend": {
     "description": "customer quotes: the quotes list, editor and detail (#4166)"

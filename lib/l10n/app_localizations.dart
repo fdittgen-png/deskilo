@@ -51705,6 +51705,18 @@ abstract class AppLocalizations {
   /// **'Send'**
   String get quoteSend;
 
+  /// #4817 under the send question: the lines that will go out follow
+  ///
+  /// In en, this message translates to:
+  /// **'It goes out with these lines:'**
+  String get quoteSendSavedBody;
+
+  /// #4817 the question before a quote is sent from its page: it goes out as it was last saved
+  ///
+  /// In en, this message translates to:
+  /// **'Send the quote as last saved?'**
+  String get quoteSendSavedTitle;
+
   /// customer quotes: the quotes list, editor and detail (#4166)
   ///
   /// In en, this message translates to:
@@ -66481,17 +66493,35 @@ abstract class AppLocalizations {
   /// **'hour'**
   String get standaloneUnitHour;
 
+  /// #4817 a quote or invoice line's quantity with its unit, as a person reads it (2 hours, 1.5 hours)
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} hour} other{{count} hours}}'**
+  String standaloneUnitHoursCount(num count);
+
   /// #4165 standalone invoice composer: standaloneUnitJob
   ///
   /// In en, this message translates to:
   /// **'job'**
   String get standaloneUnitJob;
 
+  /// #4817 a quote or invoice line's quantity with its unit, as a person reads it (2 hours, 1.5 hours)
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} job} other{{count} jobs}}'**
+  String standaloneUnitJobsCount(num count);
+
   /// #4165 standalone invoice composer: standaloneUnitPiece
   ///
   /// In en, this message translates to:
   /// **'piece'**
   String get standaloneUnitPiece;
+
+  /// #4817 a quote or invoice line's quantity with its unit, as a person reads it (2 hours, 1.5 hours)
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} piece} other{{count} pieces}}'**
+  String standaloneUnitPiecesCount(num count);
 
   /// #4068 Note under the balance tile when the balance is positive (a credit).
   ///
