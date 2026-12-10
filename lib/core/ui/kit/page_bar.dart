@@ -46,7 +46,7 @@ PreferredSizeWidget pageBar(
 }
 
 /// #4795 slice 1 -- the recipe of a list with an editor task, every records page the same: `pageBar` with one
-/// `pageBarAction` worded "New <thing>" (the page's main action), a `RecordsTable` for the rows, and the editor opened
+/// `pageBarAction` worded "New …" (the page's main action), a `RecordsTable` for the rows, and the editor opened
 /// on the kit's task surface (a sheet on a phone, a dialog or the side panel on the desk). No floating button, no
 /// icon-only "+".
 ///
