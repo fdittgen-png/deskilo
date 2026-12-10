@@ -32,7 +32,7 @@ const _reviewed = {
   // #3704 C3 part 2: 1141 restates mcp_execute_v1 from pg_get_functiondef on the dev project (10 Dec), carrying every
   // anchored patch through 1104 (the DKK, DKI, DKN01 and DKP03..08 catch lists); a line diff of the live body against
   // 1141's is DKS02 added to the invalid_parameter_value branch, nothing else. pgTAP 259 answers the same before and after.
-  'mcp_execute_v1@1140',
+  'mcp_execute_v1@1141',
   // #4735 M3: 1134 restates export_my_personal_data_v1 from pg_get_functiondef on the dev project (8 Dec), carrying
   // 0616's, 0670's and 0801's patches (presence, birthday, personal invoice groups); a line diff of the live body
   // against 1134's is the meetings and the invitations added at its end, nothing else.

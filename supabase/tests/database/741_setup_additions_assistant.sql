@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- #3704 (configuration C3 part 2, 1140): the assistant switches the additions beside the levels. A call without them
+-- #3704 (configuration C3 part 2, 1141): the assistant switches the additions beside the levels. A call without them
 -- plans exactly as before; an addition named false leaves its features out of the level that carried them; one named
 -- true below the level it needs, or with a value that is not true or false, is a gap; the list says each one's state.
 -- Rolled back.
