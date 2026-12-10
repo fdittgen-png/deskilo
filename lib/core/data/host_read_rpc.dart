@@ -6,7 +6,7 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../data/host_read.dart';
+import 'host_read.dart';
 
 /// [function] called with [params] on [client] and its answer read by [decode]; the host's refusals named by
 /// [refusalOf] and an unreadable answer are a [HostReadRefused], anything else is rethrown.
@@ -19,6 +19,7 @@ Future<T> hostReadRpc<T>(
 }) async {
   final Object? raw;
   try {
+    // consumer-contract: my_reservations_page_v1, my_sessions_page_v1
     raw = await client.rpc<Object?>(function, params: params);
   } on PostgrestException catch (e, st) {
     // trace-exempt: rethrown typed; the slot says which refusal.
