@@ -1,0 +1,21 @@
+menu "DesKilo updates"
+    config DESKILO_OTA_DEV_TRUST
+        bool "Trust the development signing key (a development build only)"
+        default n
+        help
+            #4460 -- a board takes an update only when its manifest is signed by a key of its trust list. This switch puts
+            the development public key in that list. Without it the list is empty and every update is refused: a release
+            build has no trusted key until a release key exists. tools/package_release.py --production refuses an image
+            built with this switch.
+    config DESKILO_OTA_DEV_KEY
+        string "The development public key (PEM file; relative paths start at the project)"
+        depends on DESKILO_OTA_DEV_TRUST
+        default ""
+    config DESKILO_OTA_DEV_KEY_ID
+        string "Its key id, as the manifest names it"
+        depends on DESKILO_OTA_DEV_TRUST
+        default "deskilo-dev-local"
+    config DESKILO_OTA_MANIFEST_URL
+        string "Where the board looks for an update's manifest.json (https; empty: it never looks)"
+        default ""
+endmenu
