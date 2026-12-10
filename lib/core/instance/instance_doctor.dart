@@ -20,6 +20,8 @@
 import 'package:intl/intl.dart';
 
 import '../diagnostics/doctor_english.dart';
+import '../public_network/public_network_operations.dart';
+import '../public_network/public_network_spec.dart';
 import 'app_url_setting.dart';
 import 'doctor_finding.dart';
 import 'instance_auth_check.dart';
@@ -349,6 +351,16 @@ select
     ];
   }
 
+  /// #2833 -- the RPCs of the public network operations that are anonymous
+  /// reads: the only definer functions anon may execute (ADR 0055 §2).
+  static final Set<String> publishedAnonymousReads = {
+    for (final op in publicNetworkOperations.values)
+      if (op.principal == PublicPrincipal.anonymous &&
+          op.mutation == PublicMutation.read &&
+          op.rpc != null)
+        op.rpc!,
+  };
+
   /// Is the installed schema closed to the people it must be closed to?
   static List<DoctorFinding> checkSecurity(List<Map<String, Object?>> rows) {
     if (rows.isEmpty) {
@@ -389,11 +401,27 @@ select
                 'opens it, and the grant says it is allowed.',
           ));
 
-    // The hole 0191 swept, which existed for months.
-    final definers = text('anon_definers');
+    // The hole 0191 swept, which existed for months. #2833 (ADR 0055, the
+    // owner's decision of 10 December 2026): the one exception is a published
+    // anonymous read, named here so the operator sees which and why.
+    final all = text('anon_definers')
+        .split(',')
+        .map((d) => d.trim())
+        .where((d) => d.isNotEmpty);
+    final published = [
+      for (final d in all)
+        if (publishedAnonymousReads.contains(d)) d,
+    ];
+    final definers = [
+      for (final d in all)
+        if (!publishedAnonymousReads.contains(d)) d,
+    ].join(', ');
     findings.add(definers.isEmpty
-        ? const DoctorFinding(DoctorLevel.ok, 'Definer functions',
-            'none is executable by anon')
+        ? DoctorFinding(DoctorLevel.ok, 'Definer functions',
+            published.isEmpty
+                ? 'none is executable by anon'
+                : 'none is executable by anon, other than the published '
+                    'anonymous reads: ${published.join(', ')}')
         : DoctorFinding(
             DoctorLevel.alarm,
             'A SECURITY DEFINER function is callable without signing in',
