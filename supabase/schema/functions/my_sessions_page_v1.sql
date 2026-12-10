@@ -44,7 +44,7 @@ begin
            case when not v_asc then p.starts_at end desc, case when not v_asc then p.id end desc), '[]'::jsonb)
     into v_rows
     from (
-      select b.id, b.workspace_id, w.name as workspace_name, b.session_id,
+      select b.id, b.workspace_id, w.name as workspace_name, b.session_id, b.member_id,
              s.service_id, coalesce(v.name, '') as service_name,
              coalesce(pr.display_name, '') as practitioner_name, coalesce(r.name, '') as room_name,
              s.starts_at, s.ends_at, b.state, b.waiting_position, b.offered_until, b.cancel_deadline,

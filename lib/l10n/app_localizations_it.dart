@@ -24941,6 +24941,30 @@ class AppLocalizationsIt extends AppLocalizations {
   String get meCalendarFeedActive => 'Il Suo indirizzo è attivo.';
 
   @override
+  String get meCalendarFeedAskFullBody =>
+      'Chiunque abbia l’indirizzo del suo calendario leggerà ogni data con il titolo e il nome delle attività.';
+
+  @override
+  String get meCalendarFeedAskFullConfirm => 'Mostra i dettagli';
+
+  @override
+  String get meCalendarFeedAskFullTitle => 'Mostrare tutti i dettagli?';
+
+  @override
+  String get meCalendarFeedAskRemoveBody =>
+      'Ogni calendario abbonato non riceve più le sue date.';
+
+  @override
+  String get meCalendarFeedAskRemoveTitle => 'Rimuovere l’indirizzo?';
+
+  @override
+  String get meCalendarFeedAskRenewBody =>
+      'I calendari abbonati con il vecchio indirizzo non ricevono più le sue date finché non si abbonano a quello nuovo.';
+
+  @override
+  String get meCalendarFeedAskRenewTitle => 'Creare un nuovo indirizzo?';
+
+  @override
   String get meCalendarFeedBusyWord => 'Occupato';
 
   @override
@@ -25712,6 +25736,40 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get meUtilityHelp => 'Aiuto e assistente';
+
+  @override
+  String get meWaitingGiveUp => 'Rinuncia';
+
+  @override
+  String meWaitingGiveUpConfirm(String what, String business, String when) {
+    return 'Rinunciare al suo posto per $what presso $business, $when?';
+  }
+
+  @override
+  String meWaitingGivenUp(String what) {
+    return 'Ha rinunciato al suo posto per $what';
+  }
+
+  @override
+  String meWaitingOfferedUntil(String time) {
+    return 'Un posto è riservato per lei fino alle $time';
+  }
+
+  @override
+  String meWaitingPosition(String position) {
+    return 'N. $position nella lista d’attesa';
+  }
+
+  @override
+  String get meWaitingTake => 'Prendi il posto';
+
+  @override
+  String meWaitingTaken(String what, String business) {
+    return 'Prenotato: $what presso $business';
+  }
+
+  @override
+  String get meWaitingTitle => 'In attesa di un posto';
 
   @override
   String get meWelcomeSubtitle => 'Che cosa cerca?';

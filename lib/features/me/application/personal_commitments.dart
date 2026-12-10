@@ -5,6 +5,8 @@
 // the few reservation providers Me needs are re-exported from here, so no
 // file of Me's presentation imports `features/reservations` (a lint pins it).
 // A later business kind adds its own adapter beside this one.
+import '../../../core/data/host_composition.dart';
+import '../../../core/data/host_read.dart';
 import '../../reservations/domain/my_reservations.dart';
 import '../../reservations/domain/reservation.dart';
 import '../../sessions/domain/my_sessions.dart';
@@ -18,7 +20,9 @@ export '../../reservations/providers/reservation_providers.dart'
         myReservationsComposerProvider,
         myReservationsLimitsProvider,
         myReservationsWindowControllerProvider;
-export '../../sessions/providers/my_sessions_providers.dart' show mySessionsComposerProvider;
+export '../../sessions/application/session_booking_commands.dart'
+    show SessionBookingCommands, SessionCommandDone, SessionCommandLost, SessionCommandOutcome, SessionCommandRefused;
+export '../../sessions/providers/my_sessions_providers.dart' show mySessionCommandsProvider, mySessionsComposerProvider;
 
 /// The commitment a reservation [item] is. [now] decides whether a check-in
 /// is open: the rule IS `Reservation.checkInWindowOpen`, without a
@@ -101,3 +105,26 @@ PersonalCommitment? commitmentOfSession(
     givenBy: item.practitionerName,
   );
 }
+
+/// #3634 -- the places the person waits for or is offered in [sessions], in its order: a session still to come, and an
+/// offer only while it holds. Each keeps its host, so it is given back or taken where it was read.
+List<PersonalWaitingPlace> waitingPlacesOf(MySessionsComposition? sessions, DateTime now) => [
+  for (final slot in sessions?.slots ?? const <HostSlot<PersonalSource, MySessionItem, HostCursor>>[])
+    for (final item in slot.items)
+      if (item.state.waits &&
+          item.startsAt.isAfter(now) &&
+          (item.state != SessionBookingState.offered || (item.offeredUntil?.isAfter(now) ?? false)))
+        PersonalWaitingPlace(
+          id: item.id,
+          host: slot.source,
+          businessId: item.workspaceId,
+          businessName: item.workspaceName,
+          label: item.serviceName,
+          startsAt: item.startsAt,
+          zone: slot.zones[item.workspaceId],
+          sessionId: item.sessionId,
+          memberId: item.memberId,
+          position: item.state == SessionBookingState.waiting ? item.waitingPosition : null,
+          offeredUntil: item.state == SessionBookingState.offered ? item.offeredUntil : null,
+        ),
+]..sort((a, b) => a.startsAt.compareTo(b.startsAt));
