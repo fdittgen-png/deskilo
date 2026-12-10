@@ -11,8 +11,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-Widget _gate(Future<void> Function() loader) => ProviderScope(
-  overrides: [demoLibraryLoaderProvider.overrideWithValue(loader)],
+Widget _gate(
+  Future<void> Function() loader, {
+  bool online = true,
+  bool Function()? reload,
+}) => ProviderScope(
+  overrides: [
+    demoLibraryLoaderProvider.overrideWithValue(loader),
+    demoPageProvider.overrideWithValue((
+      online: () => online,
+      reload: reload ?? () => false,
+    )),
+  ],
   child: DemoGate(
     child: Builder(
       builder: (context) => Text(
@@ -71,6 +81,49 @@ void main() {
     await _settle(tester);
     expect(attempts, 2);
     expect(find.byKey(DemoGate.failedKey), findsNothing);
+    expect(find.text('in the demo'), findsOneWidget);
+  });
+
+  testWidgets('#4831 a part gone with a new build, online: the gate says a new version was published and reloads', (
+    tester,
+  ) async {
+    var attempts = 0;
+    var reloads = 0;
+    await tester.pumpWidget(
+      _gate(
+        () async {
+          attempts++;
+          throw DeferredLoadException('main.dart.js_1.part.js');
+        },
+        reload: () {
+          reloads++;
+          return true;
+        },
+      ),
+    );
+    await _settle(tester);
+    expect(find.textContaining('A new version of DesKilo was published'), findsOneWidget);
+    await tester.tap(find.byKey(DemoGate.retryKey));
+    await _settle(tester);
+    expect(reloads, 1, reason: 'the page is reloaded to fetch the published build whole');
+    expect(attempts, 1, reason: 'not fetched again from the build that is gone');
+  });
+
+  testWidgets('#4831 the same failure offline is no new version: it says it could not open and retries', (
+    tester,
+  ) async {
+    var attempts = 0;
+    await tester.pumpWidget(
+      _gate(() async {
+        attempts++;
+        if (attempts == 1) throw DeferredLoadException('offline');
+      }, online: false),
+    );
+    await _settle(tester);
+    expect(find.textContaining('A new version'), findsNothing);
+    await tester.tap(find.byKey(DemoGate.retryKey));
+    await _settle(tester);
+    expect(attempts, 2);
     expect(find.text('in the demo'), findsOneWidget);
   });
 }

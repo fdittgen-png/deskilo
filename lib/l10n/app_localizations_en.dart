@@ -9561,6 +9561,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The demo is not available in this workspace.';
 
   @override
+  String get demoNewVersion =>
+      'A new version of DesKilo was published since this page opened. Reload the page to open the demo.';
+
+  @override
   String demoOrganisationBody(
     String organisation,
     int countries,
@@ -9613,6 +9617,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get demoProviderPageTitle => 'Payment page (demonstration)';
+
+  @override
+  String get demoReloadPage => 'Reload';
 
   @override
   String get demoSessionBadge => 'Demo';
