@@ -25,8 +25,8 @@ import 'lint_sources.dart';
 /// estimates in #4795's plan where a rule counts more than the page files the plan listed: the raw bar counts every
 /// Scaffold of a full-screen dialog too, the insets every presentation file.)
 const _ceilings = <String, int>{
-  'floatingActionButton': 27, // slice 8: the till's reasons
-  'rawAppBar': 87, // slice 1: the stock shell and the desk booking pane; slice 8: the till's back office
+  'floatingActionButton': 26, // slice 8: the till's reasons and categories
+  'rawAppBar': 86, // slice 1: the stock shell and the desk booking pane; slice 8: the till's back office
   'popupMenuButton': 30,
   'rawProgress': 15,
   'rawTabBar': 4,
