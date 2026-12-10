@@ -6,5 +6,122 @@
   "featureAvailabilitySearchDesc": "Ask the published businesses whether they have a desk, a room, a parking place or an office free for you, and compare their prices side by side. Each business answers for itself; a search books nothing.",
   "@featureAvailabilitySearchDesc": {
     "description": "#2833 Features screen: what the availability search does and that it books nothing."
+  },
+  "availabilitySearchTitle": "Search for availability",
+  "@availabilitySearchTitle": {
+    "description": "#2833 title of the availability search page."
+  },
+  "availabilitySearchAction": "Search these businesses for availability",
+  "@availabilitySearchAction": {
+    "description": "#2833 Discover action that opens the availability search over the listed businesses."
+  },
+  "availabilitySearchResource": "What",
+  "@availabilitySearchResource": {
+    "description": "#2833 the resource type asked for (desk, meeting room, parking, office)."
+  },
+  "availabilitySearchParty": "For how many people",
+  "@availabilitySearchParty": {
+    "description": "#2833 the party size field."
+  },
+  "availabilitySearchPartyProblem": "Between 1 and 1000 people",
+  "@availabilitySearchPartyProblem": {
+    "description": "#2833 error under the party size field."
+  },
+  "availabilitySearchDates": "Dates",
+  "@availabilitySearchDates": {
+    "description": "#2833 the dates field."
+  },
+  "availabilitySearchPickDates": "Choose the dates",
+  "@availabilitySearchPickDates": {
+    "description": "#2833 button that opens the date range picker."
+  },
+  "availabilitySearchRun": "Search",
+  "@availabilitySearchRun": {
+    "description": "#2833 starts the search."
+  },
+  "availabilitySearchStop": "Stop",
+  "@availabilitySearchStop": {
+    "description": "#2833 stops a running search; what came back is kept."
+  },
+  "availabilitySearchNoHosts": "Search the directory first: the businesses it lists are the ones asked.",
+  "@availabilitySearchNoHosts": {
+    "description": "#2833 shown when the page has no businesses to ask."
+  },
+  "availabilitySearchNoneFound": "None of the businesses that answered has room for these dates.",
+  "@availabilitySearchNoneFound": {
+    "description": "#2833 no business that answered has room; never said for an incomplete search alone."
+  },
+  "availabilitySearchNotChecked": "Each business confirms its opening hours, rules and approval when you book. A search books nothing.",
+  "@availabilitySearchNotChecked": {
+    "description": "#2833 what the answers did not check."
+  },
+  "availabilitySearchCheapest": "Cheapest",
+  "@availabilitySearchCheapest": {
+    "description": "#2833 marks the cheapest quoted current offer of a comparable group."
+  },
+  "availabilitySearchOpenHost": "Open",
+  "@availabilitySearchOpenHost": {
+    "description": "#2833 opens the business's public page from its result."
+  },
+  "availabilityOutcomeAvailable": "Available",
+  "@availabilityOutcomeAvailable": {
+    "description": "#2833 outcome: the business has room, quoted price."
+  },
+  "availabilityOutcomeIndicative": "Available, list price",
+  "@availabilityOutcomeIndicative": {
+    "description": "#2833 outcome: the business has room; the price is its published rate, not a quote."
+  },
+  "availabilityOutcomeExpired": "Answer expired: search again",
+  "@availabilityOutcomeExpired": {
+    "description": "#2833 outcome: the business's answer or quote no longer holds."
+  },
+  "availabilityOutcomeUnsupported": "Does not answer this search",
+  "@availabilityOutcomeUnsupported": {
+    "description": "#2833 outcome: the business does not answer this question."
+  },
+  "availabilityOutcomeUnreachable": "Did not answer",
+  "@availabilityOutcomeUnreachable": {
+    "description": "#2833 outcome: the business did not answer in time."
+  },
+  "availabilityOutcomeUnavailable": "No room for these dates",
+  "@availabilityOutcomeUnavailable": {
+    "description": "#2833 outcome: the business checked and has no room."
+  },
+  "availabilityApartUnit": "not compared: no unit stated",
+  "@availabilityApartUnit": {
+    "description": "#2833 an offer shown apart because its unit is not stated."
+  },
+  "availabilityApartCoveredTime": "not compared: no duration stated",
+  "@availabilityApartCoveredTime": {
+    "description": "#2833 shown apart: a session without its minutes."
+  },
+  "availabilityApartResource": "not compared: no resource stated",
+  "@availabilityApartResource": {
+    "description": "#2833 shown apart: what is offered is not stated."
+  },
+  "availabilityApartPartySize": "not compared: no party size stated",
+  "@availabilityApartPartySize": {
+    "description": "#2833 shown apart: for how many is not stated."
+  },
+  "availabilityApartEligibility": "not compared: who may take it is not stated",
+  "@availabilityApartEligibility": {
+    "description": "#2833 shown apart: eligibility not stated."
+  },
+  "availabilityApartFees": "not compared: fees not stated",
+  "@availabilityApartFees": {
+    "description": "#2833 shown apart: mandatory fees not stated."
+  },
+  "availabilityApartExpired": "not compared: the quote expired",
+  "@availabilityApartExpired": {
+    "description": "#2833 shown apart: the quote expired."
+  },
+  "availabilitySearchIncomplete": "{count, plural, one{1 business did not answer: this search is incomplete.} other{{count} businesses did not answer: this search is incomplete.}}",
+  "@availabilitySearchIncomplete": {
+    "description": "#2833 banner: some businesses did not answer; never the same sentence as no results.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

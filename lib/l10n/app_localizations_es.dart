@@ -1895,6 +1895,31 @@ class AppLocalizationsEs extends AppLocalizations {
   String get availabilityAddClosure => 'Añadir día de cierre';
 
   @override
+  String get availabilityApartCoveredTime =>
+      'sin comparar: no se indica la duración';
+
+  @override
+  String get availabilityApartEligibility =>
+      'sin comparar: no se indica quién puede usarlo';
+
+  @override
+  String get availabilityApartExpired => 'sin comparar: el presupuesto caducó';
+
+  @override
+  String get availabilityApartFees => 'sin comparar: no se indican las tasas';
+
+  @override
+  String get availabilityApartPartySize =>
+      'sin comparar: no se indica para cuántas personas';
+
+  @override
+  String get availabilityApartResource =>
+      'sin comparar: no se indica qué se ofrece';
+
+  @override
+  String get availabilityApartUnit => 'sin comparar: no se indica la unidad';
+
+  @override
   String get availabilityClosureDays => 'Días de cierre';
 
   @override
@@ -1953,6 +1978,82 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get availabilityOpenWeekdays => 'Días de apertura';
+
+  @override
+  String get availabilityOutcomeAvailable => 'Disponible';
+
+  @override
+  String get availabilityOutcomeExpired =>
+      'Respuesta caducada: busque de nuevo';
+
+  @override
+  String get availabilityOutcomeIndicative => 'Disponible, precio de lista';
+
+  @override
+  String get availabilityOutcomeUnavailable => 'Sin sitio en esas fechas';
+
+  @override
+  String get availabilityOutcomeUnreachable => 'No respondió';
+
+  @override
+  String get availabilityOutcomeUnsupported => 'No responde a esta búsqueda';
+
+  @override
+  String get availabilitySearchAction =>
+      'Buscar disponibilidad en estos negocios';
+
+  @override
+  String get availabilitySearchCheapest => 'El más barato';
+
+  @override
+  String get availabilitySearchDates => 'Fechas';
+
+  @override
+  String availabilitySearchIncomplete(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count negocios no respondieron: esta búsqueda está incompleta.',
+      one: '1 negocio no respondió: esta búsqueda está incompleta.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get availabilitySearchNoHosts =>
+      'Busque primero en el directorio: se pregunta a los negocios que lista.';
+
+  @override
+  String get availabilitySearchNoneFound =>
+      'Ninguno de los negocios que respondieron tiene sitio en esas fechas.';
+
+  @override
+  String get availabilitySearchNotChecked =>
+      'Cada negocio confirma su horario, sus normas y su aprobación cuando reserva. Una búsqueda no reserva nada.';
+
+  @override
+  String get availabilitySearchOpenHost => 'Abrir';
+
+  @override
+  String get availabilitySearchParty => 'Para cuántas personas';
+
+  @override
+  String get availabilitySearchPartyProblem => 'Entre 1 y 1000 personas';
+
+  @override
+  String get availabilitySearchPickDates => 'Elegir las fechas';
+
+  @override
+  String get availabilitySearchResource => 'Qué';
+
+  @override
+  String get availabilitySearchRun => 'Buscar';
+
+  @override
+  String get availabilitySearchStop => 'Detener';
+
+  @override
+  String get availabilitySearchTitle => 'Buscar disponibilidad';
 
   @override
   String get availabilityTitle => 'Disponibilidad';

@@ -1896,6 +1896,34 @@ class AppLocalizationsDe extends AppLocalizations {
   String get availabilityAddClosure => 'Schließtag hinzufügen';
 
   @override
+  String get availabilityApartCoveredTime =>
+      'nicht verglichen: keine Dauer angegeben';
+
+  @override
+  String get availabilityApartEligibility =>
+      'nicht verglichen: nicht angegeben, wer es nutzen darf';
+
+  @override
+  String get availabilityApartExpired =>
+      'nicht verglichen: das Angebot ist abgelaufen';
+
+  @override
+  String get availabilityApartFees =>
+      'nicht verglichen: Gebühren nicht angegeben';
+
+  @override
+  String get availabilityApartPartySize =>
+      'nicht verglichen: keine Personenzahl angegeben';
+
+  @override
+  String get availabilityApartResource =>
+      'nicht verglichen: das Angebot ist nicht angegeben';
+
+  @override
+  String get availabilityApartUnit =>
+      'nicht verglichen: keine Einheit angegeben';
+
+  @override
   String get availabilityClosureDays => 'Schließtage';
 
   @override
@@ -1954,6 +1982,82 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get availabilityOpenWeekdays => 'Geöffnete Wochentage';
+
+  @override
+  String get availabilityOutcomeAvailable => 'Verfügbar';
+
+  @override
+  String get availabilityOutcomeExpired => 'Antwort abgelaufen: erneut suchen';
+
+  @override
+  String get availabilityOutcomeIndicative => 'Verfügbar, Listenpreis';
+
+  @override
+  String get availabilityOutcomeUnavailable => 'Kein Platz an diesen Daten';
+
+  @override
+  String get availabilityOutcomeUnreachable => 'Hat nicht geantwortet';
+
+  @override
+  String get availabilityOutcomeUnsupported => 'Beantwortet diese Suche nicht';
+
+  @override
+  String get availabilitySearchAction =>
+      'Diese Betriebe nach Verfügbarkeit fragen';
+
+  @override
+  String get availabilitySearchCheapest => 'Am günstigsten';
+
+  @override
+  String get availabilitySearchDates => 'Daten';
+
+  @override
+  String availabilitySearchIncomplete(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count Betriebe haben nicht geantwortet: Diese Suche ist unvollständig.',
+      one: '1 Betrieb hat nicht geantwortet: Diese Suche ist unvollständig.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get availabilitySearchNoHosts =>
+      'Suchen Sie zuerst im Verzeichnis: Gefragt werden die Betriebe, die es auflistet.';
+
+  @override
+  String get availabilitySearchNoneFound =>
+      'Keiner der Betriebe, die geantwortet haben, hat an diesen Daten Platz.';
+
+  @override
+  String get availabilitySearchNotChecked =>
+      'Jeder Betrieb bestätigt beim Buchen seine Öffnungszeiten, Regeln und Freigabe. Eine Suche bucht nichts.';
+
+  @override
+  String get availabilitySearchOpenHost => 'Öffnen';
+
+  @override
+  String get availabilitySearchParty => 'Für wie viele Personen';
+
+  @override
+  String get availabilitySearchPartyProblem => 'Zwischen 1 und 1000 Personen';
+
+  @override
+  String get availabilitySearchPickDates => 'Daten wählen';
+
+  @override
+  String get availabilitySearchResource => 'Was';
+
+  @override
+  String get availabilitySearchRun => 'Suchen';
+
+  @override
+  String get availabilitySearchStop => 'Anhalten';
+
+  @override
+  String get availabilitySearchTitle => 'Verfügbarkeit suchen';
 
   @override
   String get availabilityTitle => 'Verfügbarkeit';

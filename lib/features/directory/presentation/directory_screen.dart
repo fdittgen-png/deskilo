@@ -3,6 +3,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../core/backend/personal_home.dart';
 import '../../../core/backend/personal_home_providers.dart';
@@ -20,9 +21,12 @@ import '../../../core/ui/loading_view.dart';
 import '../../../core/ui/open_modal.dart';
 import '../../../core/ui/view_toggle.dart';
 import '../../auth/providers/auth_providers.dart';
+import '../../workspace/domain/workspace_feature.dart';
 import '../../workspace/presentation/business_kind_names.dart';
+import '../../workspace/providers/instance_providers.dart';
 import '../domain/discovery_paging.dart';
 import '../domain/public_workspace.dart';
+import '../providers/availability_search_providers.dart';
 import '../providers/discovery_listing_providers.dart';
 import '../providers/discovery_search_providers.dart';
 import '../providers/discovery_view_providers.dart';
@@ -475,6 +479,21 @@ class _DirectoryState extends ConsumerState<DirectoryScreen> {
             ? null
             : PageTitle(l.meTabDiscover),
         actions: [
+          // #2833 -- ask the businesses listed here whether they have room
+          if (ref.watch(
+            installationFeatureOnProvider(WorkspaceFeature.availabilitySearch),
+          ))
+            IconButton(
+              key: const ValueKey('discover-availability'),
+              tooltip: l.availabilitySearchAction,
+              icon: const Icon(Icons.event_available),
+              onPressed: () {
+                ref
+                    .read(availabilityHostsProvider.notifier)
+                    .listed(rows.value?.workspaces ?? const []);
+                unawaited(context.push('/discover/availability'));
+              },
+            ),
           _viewSwitch(map),
           if (ref.watch(authStateProvider).value != null)
             _advancedMenu(),

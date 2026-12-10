@@ -1880,6 +1880,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get availabilityAddClosure => 'Add closure day';
 
   @override
+  String get availabilityApartCoveredTime => 'not compared: no duration stated';
+
+  @override
+  String get availabilityApartEligibility =>
+      'not compared: who may take it is not stated';
+
+  @override
+  String get availabilityApartExpired => 'not compared: the quote expired';
+
+  @override
+  String get availabilityApartFees => 'not compared: fees not stated';
+
+  @override
+  String get availabilityApartPartySize => 'not compared: no party size stated';
+
+  @override
+  String get availabilityApartResource => 'not compared: no resource stated';
+
+  @override
+  String get availabilityApartUnit => 'not compared: no unit stated';
+
+  @override
   String get availabilityClosureDays => 'Closure days';
 
   @override
@@ -1937,6 +1959,81 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get availabilityOpenWeekdays => 'Open weekdays';
+
+  @override
+  String get availabilityOutcomeAvailable => 'Available';
+
+  @override
+  String get availabilityOutcomeExpired => 'Answer expired: search again';
+
+  @override
+  String get availabilityOutcomeIndicative => 'Available, list price';
+
+  @override
+  String get availabilityOutcomeUnavailable => 'No room for these dates';
+
+  @override
+  String get availabilityOutcomeUnreachable => 'Did not answer';
+
+  @override
+  String get availabilityOutcomeUnsupported => 'Does not answer this search';
+
+  @override
+  String get availabilitySearchAction =>
+      'Search these businesses for availability';
+
+  @override
+  String get availabilitySearchCheapest => 'Cheapest';
+
+  @override
+  String get availabilitySearchDates => 'Dates';
+
+  @override
+  String availabilitySearchIncomplete(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count businesses did not answer: this search is incomplete.',
+      one: '1 business did not answer: this search is incomplete.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get availabilitySearchNoHosts =>
+      'Search the directory first: the businesses it lists are the ones asked.';
+
+  @override
+  String get availabilitySearchNoneFound =>
+      'None of the businesses that answered has room for these dates.';
+
+  @override
+  String get availabilitySearchNotChecked =>
+      'Each business confirms its opening hours, rules and approval when you book. A search books nothing.';
+
+  @override
+  String get availabilitySearchOpenHost => 'Open';
+
+  @override
+  String get availabilitySearchParty => 'For how many people';
+
+  @override
+  String get availabilitySearchPartyProblem => 'Between 1 and 1000 people';
+
+  @override
+  String get availabilitySearchPickDates => 'Choose the dates';
+
+  @override
+  String get availabilitySearchResource => 'What';
+
+  @override
+  String get availabilitySearchRun => 'Search';
+
+  @override
+  String get availabilitySearchStop => 'Stop';
+
+  @override
+  String get availabilitySearchTitle => 'Search for availability';
 
   @override
   String get availabilityTitle => 'Availability';
