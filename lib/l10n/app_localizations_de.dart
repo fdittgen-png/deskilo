@@ -36562,6 +36562,79 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get serviceOfferEligibility => 'Wer es nutzen darf';
+
+  @override
+  String get serviceOfferEligibilityAnyone => 'Alle';
+
+  @override
+  String get serviceOfferEligibilityMembers => 'Nur Mitglieder';
+
+  @override
+  String get serviceOfferFees => 'Zusätzliche Gebühren';
+
+  @override
+  String get serviceOfferFeesHint =>
+      'Gebühren, die jeder Besucher zusätzlich zum Preis zahlt; 0, wenn es keine gibt.';
+
+  @override
+  String get serviceOfferFeesProblem => 'Ein Betrag von 0 oder mehr.';
+
+  @override
+  String get serviceOfferNotStated => 'Nicht angegeben';
+
+  @override
+  String get serviceOfferPartySize => 'Für wie viele Personen';
+
+  @override
+  String serviceOfferPartySizeProblem(int max) {
+    return 'Zwischen 1 und $max Personen.';
+  }
+
+  @override
+  String get serviceOfferResource => 'Was angeboten wird';
+
+  @override
+  String get serviceOfferResourceAppointment => 'Ein Termin';
+
+  @override
+  String get serviceOfferResourceClass => 'Ein Kurs';
+
+  @override
+  String get serviceOfferResourceDesk => 'Ein Arbeitsplatz';
+
+  @override
+  String get serviceOfferResourceEventSpace => 'Ein Veranstaltungsraum';
+
+  @override
+  String get serviceOfferResourceMeetingRoom => 'Ein Besprechungsraum';
+
+  @override
+  String get serviceOfferResourceOffice => 'Ein Büro';
+
+  @override
+  String get serviceOfferResourceParking => 'Ein Parkplatz';
+
+  @override
+  String get serviceOfferTermsHint =>
+      'Besucher können diesen Preis nur dann mit anderen Orten vergleichen, wenn alle Bedingungen unten angegeben sind. Bleibt eine leer, wird die Leistung für sich gezeigt.';
+
+  @override
+  String get serviceOfferTermsSection => 'Vergleichsbedingungen';
+
+  @override
+  String get serviceOfferUnit => 'Preis pro';
+
+  @override
+  String get serviceOfferUnitDay => 'Tag';
+
+  @override
+  String get serviceOfferUnitMonth => 'Monat';
+
+  @override
+  String get serviceOfferUnitSession => 'Termin (seine Dauer)';
+
+  @override
   String get serviceOutOfStock => 'Ausverkauft';
 
   @override

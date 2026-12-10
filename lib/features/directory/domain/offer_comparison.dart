@@ -48,16 +48,23 @@ class OfferTerms {
     this.validUntil,
   });
 
-  /// The terms a published service states today (#3553): currency, price, tax and its minutes. The rest is not
-  /// published yet, so the service compares with nothing until it is.
-  factory OfferTerms.ofService(PublicService s) => OfferTerms(
-    currency: s.currency,
-    priceMinor: s.priceMinor,
-    taxTreatment: s.taxTreatment,
-    certainty: OfferCertainty.indicative,
-    unit: s.durationMinutes == null ? null : OfferUnit.session,
-    coveredMinutes: s.durationMinutes,
-  );
+  /// The terms a published service states (#3553, #2833 slice 2): an unknown unit, or a term its host leaves out,
+  /// keeps it apart. A published price is indicative: it was not checked against an interval.
+  factory OfferTerms.ofService(PublicService s) {
+    final unit = OfferUnit.values.where((u) => u.name == s.unit).firstOrNull;
+    return OfferTerms(
+      currency: s.currency,
+      priceMinor: s.priceMinor,
+      taxTreatment: s.taxTreatment,
+      certainty: OfferCertainty.indicative,
+      unit: unit,
+      coveredMinutes: unit == OfferUnit.session ? s.durationMinutes : null,
+      resource: s.resource,
+      partySize: s.partySize,
+      eligibility: s.eligibility,
+      mandatoryFeesMinor: s.feesMinor,
+    );
+  }
 
   final String currency;
   final int priceMinor;

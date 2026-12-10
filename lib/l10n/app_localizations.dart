@@ -57657,6 +57657,144 @@ abstract class AppLocalizations {
   /// **'Service charge settlement — {supplier}'**
   String serviceChargeSettlementOf(String supplier);
 
+  /// #2833 the service sheet: the terms a public price is compared by
+  ///
+  /// In en, this message translates to:
+  /// **'Who may take it'**
+  String get serviceOfferEligibility;
+
+  /// #2833 the service sheet: the terms a public price is compared by
+  ///
+  /// In en, this message translates to:
+  /// **'Anyone'**
+  String get serviceOfferEligibilityAnyone;
+
+  /// #2833 the service sheet: the terms a public price is compared by
+  ///
+  /// In en, this message translates to:
+  /// **'Members only'**
+  String get serviceOfferEligibilityMembers;
+
+  /// #2833 the service sheet: the terms a public price is compared by
+  ///
+  /// In en, this message translates to:
+  /// **'Fees on top'**
+  String get serviceOfferFees;
+
+  /// #2833 the service sheet: the terms a public price is compared by
+  ///
+  /// In en, this message translates to:
+  /// **'Fees every visitor pays on top of the price; 0 if there are none.'**
+  String get serviceOfferFeesHint;
+
+  /// #2833 the service sheet: the terms a public price is compared by
+  ///
+  /// In en, this message translates to:
+  /// **'An amount of 0 or more.'**
+  String get serviceOfferFeesProblem;
+
+  /// #2833 the service sheet: the terms a public price is compared by
+  ///
+  /// In en, this message translates to:
+  /// **'Not stated'**
+  String get serviceOfferNotStated;
+
+  /// #2833 the service sheet: the terms a public price is compared by
+  ///
+  /// In en, this message translates to:
+  /// **'For how many people'**
+  String get serviceOfferPartySize;
+
+  /// #2833 the service sheet: the terms a public price is compared by
+  ///
+  /// In en, this message translates to:
+  /// **'Between 1 and {max} people.'**
+  String serviceOfferPartySizeProblem(int max);
+
+  /// #2833 the service sheet: the terms a public price is compared by
+  ///
+  /// In en, this message translates to:
+  /// **'What it offers'**
+  String get serviceOfferResource;
+
+  /// #2833 the service sheet: the terms a public price is compared by
+  ///
+  /// In en, this message translates to:
+  /// **'An appointment'**
+  String get serviceOfferResourceAppointment;
+
+  /// #2833 the service sheet: the terms a public price is compared by
+  ///
+  /// In en, this message translates to:
+  /// **'A class'**
+  String get serviceOfferResourceClass;
+
+  /// #2833 the service sheet: the terms a public price is compared by
+  ///
+  /// In en, this message translates to:
+  /// **'A desk'**
+  String get serviceOfferResourceDesk;
+
+  /// #2833 the service sheet: the terms a public price is compared by
+  ///
+  /// In en, this message translates to:
+  /// **'An event space'**
+  String get serviceOfferResourceEventSpace;
+
+  /// #2833 the service sheet: the terms a public price is compared by
+  ///
+  /// In en, this message translates to:
+  /// **'A meeting room'**
+  String get serviceOfferResourceMeetingRoom;
+
+  /// #2833 the service sheet: the terms a public price is compared by
+  ///
+  /// In en, this message translates to:
+  /// **'An office'**
+  String get serviceOfferResourceOffice;
+
+  /// #2833 the service sheet: the terms a public price is compared by
+  ///
+  /// In en, this message translates to:
+  /// **'A parking space'**
+  String get serviceOfferResourceParking;
+
+  /// #2833 the service sheet: the terms a public price is compared by
+  ///
+  /// In en, this message translates to:
+  /// **'Visitors can compare this price with other places only when every term below is stated. Leave one empty and the service is shown on its own.'**
+  String get serviceOfferTermsHint;
+
+  /// #2833 the service sheet: the terms a public price is compared by
+  ///
+  /// In en, this message translates to:
+  /// **'Terms for comparison'**
+  String get serviceOfferTermsSection;
+
+  /// #2833 the service sheet: the terms a public price is compared by
+  ///
+  /// In en, this message translates to:
+  /// **'Price per'**
+  String get serviceOfferUnit;
+
+  /// #2833 the service sheet: the terms a public price is compared by
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get serviceOfferUnitDay;
+
+  /// #2833 the service sheet: the terms a public price is compared by
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get serviceOfferUnitMonth;
+
+  /// #2833 the service sheet: the terms a public price is compared by
+  ///
+  /// In en, this message translates to:
+  /// **'Session (its duration)'**
+  String get serviceOfferUnitSession;
+
   /// Shown as a text in services screen (money), and 1 other place.
   ///
   /// In en, this message translates to:

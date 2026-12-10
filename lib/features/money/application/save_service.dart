@@ -26,6 +26,7 @@ class ServiceDraft {
     this.session,
     this.promotion,
     this.promotionIsPrice = true,
+    this.offerTermsAreNumbers = true,
   });
 
   final String name;
@@ -51,10 +52,22 @@ class ServiceDraft {
 
   /// #4681 -- false when a promotional price was typed that is not a price.
   final bool promotionIsPrice;
+
+  /// #2833 -- false when a party size or fees were typed that are not ones the server keeps.
+  final bool offerTermsAreNumbers;
 }
 
 /// A field of the draft that cannot be saved as it is.
-enum ServiceProblem { name, price, duration, offeredWithoutDuration, usualCapacity, promotionPrice, promotionDates }
+enum ServiceProblem {
+  name,
+  price,
+  duration,
+  offeredWithoutDuration,
+  usualCapacity,
+  promotionPrice,
+  promotionDates,
+  offerTerms, // #2833
+}
 
 /// The problems of [draft], none when it can be saved.
 Set<ServiceProblem> serviceProblems(ServiceDraft draft) => {
@@ -71,6 +84,8 @@ Set<ServiceProblem> serviceProblems(ServiceDraft draft) => {
   },
   // #4681 -- a promotion the server keeps: above zero, below the regular price, ending on or after it starts
   if (!draft.promotionIsPrice) ServiceProblem.promotionPrice,
+  // #2833 -- a party size of 1 to 1000 and fees of 0 or more (the checks of public.services)
+  if (!draft.offerTermsAreNumbers) ServiceProblem.offerTerms,
   if (draft.priceCents case final regular?) ...switch (draft.promotion?.problem(regular)) {
     ItemPromotionProblem.price => {ServiceProblem.promotionPrice},
     ItemPromotionProblem.dates => {ServiceProblem.promotionDates},

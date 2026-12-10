@@ -220,11 +220,11 @@
   ],
   "hashes": {
     "sources": {
-      "contracts/public_network/operations.json": "8aa221337f2afea26203e0f6974e1e0d70604569026f3e7607b4b80aab17c8d3",
+      "contracts/public_network/operations.json": "3f09dc3d24203023ecb414a763baca307f2e9322f58e310fcf2bcecb31df593c",
       "contracts/public_network/support.json": "8457a89593641d6ef7fe028be57520f5884deb49ca28d69ba265f54b1cf85585"
     },
     "artifacts": {
-      "lib/core/public_network/public_network_operations.dart": "7e7dbc8090b26154564f874ba4d488a9c11137ef2e6c88e24d11ce411acb2bfa",
+      "lib/core/public_network/public_network_operations.dart": "0ec90a6fc847eecf1fc36c1a8bea8b1ed526a0baa909539dbed6eb8145657bf4",
       "public_network_descriptor()": "12e9358680bb9028ce51768e58c7febd6fe9a8919aa44ec4f92e12cd3c3fa269"
     },
     "evidence": {

@@ -163,7 +163,7 @@ void main() {
     expect(after.groups.length, before.groups.length);
   });
 
-  test("a service published today (#3553) compares with nothing: what it does not state is the reason", () {
+  test("a service that states only its price and minutes compares with nothing: the first term it leaves out is the reason", () {
     const service = PublicService(
       name: 'Day pass',
       priceMinor: 2500,
@@ -175,6 +175,26 @@ void main() {
       Offer(source: 's', terms: OfferTerms.ofService(service)),
     ], _now);
     expect(c.groups, isEmpty);
-    expect(c.apart.single.$2, NotComparableReason.resource);
+    expect(c.apart.single.$2, NotComparableReason.unit);
+  });
+
+  test('two services that state every term compare, both indicative: ranked, none named cheapest', () {
+    PublicService day(int price) => PublicService(
+      name: 'Day pass',
+      priceMinor: price,
+      currency: 'EUR',
+      taxTreatment: PublicTaxTreatment.included,
+      unit: 'day',
+      resource: 'desk',
+      partySize: 1,
+      eligibility: 'anyone',
+      feesMinor: 0,
+    );
+    final c = compareOffers([
+      Offer(source: 'b', terms: OfferTerms.ofService(day(3000))),
+      Offer(source: 'a', terms: OfferTerms.ofService(day(2500))),
+    ], _now);
+    expect(c.groups.single.offers.map((o) => o.source), ['a', 'b']);
+    expect(c.groups.single.cheapest, isNull);
   });
 }
