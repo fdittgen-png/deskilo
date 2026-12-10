@@ -13,6 +13,9 @@ enum SessionBookingState {
   offered('offered'),
   held('held'),
   cancelled('cancelled'),
+  // #3634 -- the two states attendance writes (1097), read in the person's own list.
+  attended('attended'),
+  noShow('no_show'),
   unknown('');
 
   const SessionBookingState(this.wire);
@@ -24,6 +27,12 @@ enum SessionBookingState {
 
   /// The booking holds a place (or a place is held for the person).
   bool get holdsPlace => this == booked || this == held || this == offered;
+
+  /// #3634 -- a place the person holds in the session: it is theirs to turn up to (a commitment in Me).
+  bool get confirmed => this == booked || this == held || this == attended;
+
+  /// #3634 -- a place the person waits for or is offered: its own row, never a commitment.
+  bool get waits => this == waiting || this == offered;
 }
 
 /// A session to come, as the booking page lists it.

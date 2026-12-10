@@ -104,15 +104,27 @@ with open(os.path.join(here, "..", "partitions_p4.csv")) as f:
 check(p4 == 0x400000 and slot == 0x180000, "the slots are read from each board's own table (4 MB on the P4, 1.5 MB here)")
 
 # release_identity_test
+release_cfg = os.path.join(tmp, "release-sdkconfig.h")
+with open(release_cfg, "w") as f:
+    f.write("#define CONFIG_IDF_TARGET \"esp32\"\n")
+dev_cfg = os.path.join(tmp, "dev-sdkconfig.h")
+with open(dev_cfg, "w") as f:
+    f.write("#define CONFIG_IDF_TARGET \"esp32\"\n#define CONFIG_DESKILO_OTA_DEV_TRUST 1\n")
 code, out = packaged(commit="master")
 check(code == 1, "a branch name is no source: the commit is pinned")
-code, out = packaged(production=True)
+code, out = packaged(production=True, sdkconfig=release_cfg)
 check(code == 1, "a production package refuses a development key")
-code, out = packaged(production=True, key_id="deskilo-rel-1")
+code, out = packaged(production=True, key_id="deskilo-rel-1", sdkconfig=release_cfg)
 check(code == 0, "and is made with a release key id")
+code, out = packaged(production=True, key_id="deskilo-rel-1")
+check(code == 1, "a production package names the build's sdkconfig.h")
+code, out = packaged(production=True, key_id="deskilo-rel-1", sdkconfig=dev_cfg)
+check(code == 1, "an image built to trust the development key is never a release")
+code, out = packaged(sdkconfig=dev_cfg)
+check(code == 0, "it is packaged as a development update")
 marker = os.path.join(tmp, "dev-signing-environment")
 open(marker, "w").close()
-code, out = packaged(production=True, key_id="deskilo-rel-1", dev_key_marker=marker)
+code, out = packaged(production=True, key_id="deskilo-rel-1", dev_key_marker=marker, sdkconfig=release_cfg)
 check(code == 1, "never where a development key is present")
 code, out = packaged()
 check(sorted(os.listdir(out)) == sorted(["SHA256SUMS", "lcdwiki_e32r40t_v1-1.5.0.bin", "manifest.json", "manifest.sig"]),

@@ -16,6 +16,8 @@ import '../../../core/backend/connected_pool_host_resolver.dart';
 import '../../../core/backend/context_client_providers.dart';
 import '../../../core/backend/context_clients.dart'
     show ActiveInstallationHostResolver, ResolvedWorkspaceHost;
+import '../../../core/data/host_read_loop.dart';
+import '../../../core/data/host_read_rpc.dart';
 import '../../../core/lifecycle/app_foreground.dart';
 import '../../../core/session/session_source.dart';
 import '../../../core/settings/active_settings.dart';
@@ -50,7 +52,7 @@ part 'my_reservations_providers.g.dart';
 MyReservationsRepository myReservationsRepository(Ref ref) =>
     HostMyReservationsRepository(
       platformSettings: () => ref.read(platformSettingsProvider.future),
-      hostOf: (source) => _hostOf(ref, source),
+      hostOf: (source) => personalHostOf(ref, source),
     );
 
 /// #2553 C3 -- View, Cancel and Check in of a row, each through the host
@@ -59,13 +61,14 @@ MyReservationsRepository myReservationsRepository(Ref ref) =>
 @riverpod
 MyReservationActions myReservationActions(Ref ref) => HostMyReservationActions(
       pages: ref.watch(myReservationsRepositoryProvider),
-      hostOf: (source) => _hostOf(ref, source),
+      hostOf: (source) => personalHostOf(ref, source),
     );
 
 /// The verified host of [source]: the installation the app is signed in to,
 /// or the connected pool's pinned client for the source's origin.
-Future<ResolvedWorkspaceHost> _hostOf(Ref ref, MyReservationsSource source) =>
-    resolveMyReservationsHost(
+/// #3634 -- the verified host of [source] for any personal read (my bookings, my sessions).
+Future<ResolvedWorkspaceHost> personalHostOf(Ref ref, MyReservationsSource source) =>
+    resolvePersonalHost(
       source,
       connected: () => ref.read(connectedSourcesProvider.future),
       resolverFor: (origin) => ConnectedPoolHostResolver(
@@ -81,14 +84,14 @@ Future<ResolvedWorkspaceHost> _hostOf(Ref ref, MyReservationsSource source) =>
 
 /// The personal home's limits for these reads; a registry without the
 /// rows fails typed.
-@Riverpod(retry: myReservationsRetry)
+@Riverpod(retry: personalReadRetry)
 Future<MyReservationsLimits> myReservationsLimits(Ref ref) {
   ref.watch(sessionStateProvider.select((s) => s.value));
   return ref.watch(myReservationsRepositoryProvider).limits();
 }
 
 /// The window a person starts with and the longest one they may ask for.
-@Riverpod(retry: myReservationsRetry)
+@Riverpod(retry: personalReadRetry)
 class MyReservationsWindowController extends _$MyReservationsWindowController {
   @override
   Future<MyReservationsWindow> build() async {
@@ -111,7 +114,7 @@ class MyReservationsWindowController extends _$MyReservationsWindowController {
 
 /// #2553 C3 -- the period of the Past tab: by default the days that end
 /// with today, read newest first; changed like the other.
-@Riverpod(retry: myReservationsRetry)
+@Riverpod(retry: personalReadRetry)
 class MyPastReservationsWindowController
     extends _$MyPastReservationsWindowController {
   @override
@@ -173,12 +176,11 @@ class MyReservationsFilterController extends _$MyReservationsFilterController {
 /// The composition of one [MyReservationsQuery] (a window): every source's
 /// first page read through the bounded reads, each slot emitted as soon as
 /// its host answers; [loadMore] and [retry] per host.
-@Riverpod(retry: myReservationsRetry)
+@Riverpod(retry: personalReadRetry)
 class MyReservationsComposer extends _$MyReservationsComposer {
   int _generation = 0;
   String? _principal;
-  BoundedReads? _reads;
-  Duration _timeout = Duration.zero;
+  HostReadLoop<MyReservationsSource, MyReservationItem, MyReservationsCursor>? _loop;
 
   @override
   Future<MyReservationsComposition> build(MyReservationsQuery query) async {
@@ -203,8 +205,17 @@ class MyReservationsComposer extends _$MyReservationsComposer {
       (_, foreground) => foreground ? reads.resume() : reads.pause(),
     );
     _principal = principal;
-    _reads = reads;
-    _timeout = limits.timeout;
+    _loop = HostReadLoop(
+      reads: reads,
+      timeout: limits.timeout,
+      area: 'reservations',
+      view: HostViewOf(
+        current: _current,
+        built: () => future,
+        read: () => state.value,
+        write: (composition) => state = AsyncData(composition),
+      ),
+    );
     for (final source in sources) {
       unawaited(_read(generation, source, query, first: true));
     }
@@ -232,68 +243,24 @@ class MyReservationsComposer extends _$MyReservationsComposer {
     MyReservationsQuery asked, {
     required bool first,
   }) async {
-    final reads = _reads;
-    if (reads == null) return;
+    final loop = _loop;
+    if (loop == null) return;
     final repository = ref.read(myReservationsRepositoryProvider);
-    MyReservationsPage? page;
-    Object? failure;
-    try {
-      page = await reads.run(
-        () => repository.page(source, asked).timeout(_timeout),
-      );
-    } on Object catch (e, st) {
-      failure = e;
-      TraceLogger.instance.warn(
-        'reservations',
-        'a host of my reservations did not answer',
-        error: e,
-        stackTrace: st,
-      );
-    }
-    if (!_current(generation)) return;
-    // The first slots are emitted by build; a page may come before them.
-    // A failed build has nothing to place the answer in.
-    try {
-      await future;
-    } on Object {
-      // trace-exempt: the build's own failure is the view's state.
-      return;
-    }
-    if (!_current(generation)) return;
-    final composition = state.value;
-    if (composition == null) return;
-    state = AsyncData(
-      composition.answered(source, page: page, failure: failure, first: first),
-    );
+    await loop.read(generation, source, () => repository.page(source, asked), first: first);
   }
 
   /// The next page of every host that has one, or of host [only]; the
   /// pages already read stay on screen while it comes.
   void loadMore({String? only}) {
-    final composition = state.value;
-    if (composition == null) return;
-    final (next, asks) = composition.askingMore(only: only);
-    if (asks.isEmpty) return;
-    state = AsyncData(next);
-    for (final (source, cursor) in asks) {
-      unawaited(_read(_generation, source, query.continuedAfter(cursor), first: false));
-    }
+    final repository = ref.read(myReservationsRepositoryProvider);
+    _loop?.loadMore(_generation, (source, cursor) => repository.page(source, query.continuedAfter(cursor)), only: only);
   }
 
   /// Reads the first page of the host [installationId] again; the other
   /// hosts' bookings stay as they are.
   void retry(String installationId) {
-    final composition = state.value;
-    final slot = composition?.slotOf(installationId);
-    if (composition == null ||
-        slot == null ||
-        slot.state != MyReservationsSlotState.failed) {
-      return;
-    }
-    state = AsyncData(
-      composition.replacing(MyReservationsSlot.refreshing(slot)),
-    );
-    unawaited(_read(_generation, slot.source, query, first: true));
+    final repository = ref.read(myReservationsRepositoryProvider);
+    _loop?.retry(_generation, installationId, (source) => repository.page(source, query));
   }
 
   /// C3 -- the row [reservationId] of host [installationId] and that

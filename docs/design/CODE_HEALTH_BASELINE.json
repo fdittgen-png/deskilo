@@ -20,7 +20,6 @@
 
       "lib/features/stock/presentation/item_group_sheet.dart": 539,
 
-      "lib/features/task_recorder/application/recorder_controller.dart": 548,
 
       "lib/features/task_recorder/export/docx/docx_writer.dart": 524,
 
