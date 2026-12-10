@@ -35,5 +35,7 @@
   "meMeetingDecline": "Refuser",
   "meMeetingSaveFailed": "La réunion n'a pas pu être enregistrée. Réessayez.",
   "meMeetingActionFailed": "Cela n'a pas abouti. Réessayez.",
-  "meMeetingGone": "Cette réunion n'est plus dans votre agenda."
+  "meMeetingGone": "Cette réunion n’existe plus : elle a été annulée ou supprimée entre-temps.",
+  "meMeetingEndDay": "Se termine le",
+  "meMeetingTooMany": "Vous avez autant de réunions à venir que possible. Supprimez-en une avant d’en ajouter une autre."
 }

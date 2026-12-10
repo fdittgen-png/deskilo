@@ -5939,6 +5939,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get blockedPeopleTitle => 'Blocked people';
 
   @override
+  String get blockedUnblockFailed =>
+      'This person could not be unblocked. Try again.';
+
+  @override
+  String get blockedUnnamed => 'Unnamed person';
+
+  @override
   String get boardCashierAsks => 'Asks for a cashier';
 
   @override
@@ -16418,7 +16425,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get groupMakeAdmin => 'Make admin';
 
   @override
+  String get groupNameLabel => 'Name';
+
+  @override
+  String get groupNameNeeded => 'Give the group a name.';
+
+  @override
+  String get groupNameTaken => 'A group already has this name.';
+
+  @override
   String get groupNeedsPeople => 'Add at least one person.';
+
+  @override
+  String get groupNewTitle => 'New group';
 
   @override
   String get groupPeople => 'People in the group';
@@ -25148,6 +25167,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get meMeetingDecline => 'Decline';
 
   @override
+  String get meMeetingEndDay => 'Ends on';
+
+  @override
   String get meMeetingEndsAfter =>
       'A meeting ends after it starts, within a week.';
 
@@ -25162,7 +25184,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get meMeetingGone => 'This meeting is no longer in your calendar.';
+  String get meMeetingGone =>
+      'This meeting is no longer there: it was called off or removed meanwhile.';
 
   @override
   String get meMeetingGuestSearch => 'Search by name';
@@ -25233,6 +25256,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get meMeetingTooLong => 'This is too long.';
+
+  @override
+  String get meMeetingTooMany =>
+      'You have as many meetings to come as can be kept. Remove one before adding another.';
 
   @override
   String get meMeetingTooManyGuests => 'At most 50 guests.';
@@ -31207,6 +31234,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get publicPersonUnavailable => 'This profile is not public.';
+
+  @override
+  String get publicProfileChangeFailed =>
+      'Your public profile could not be changed. Try again.';
 
   @override
   String get publicProfileContacts => 'Contact options';

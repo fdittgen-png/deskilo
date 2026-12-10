@@ -393,9 +393,14 @@ class FakeLinkedMeRepository implements LinkedMeRepository {
   Future<void> setVisibility(
     String source,
     VisibilityField field,
-    FieldAudience audience,
-  ) async {
+    FieldAudience audience, {
+    FieldAudience? expected,
+  }) async {
     if (unavailable.contains(source)) throw StateError('server unavailable');
+    final held = (linkedVisibility[source] ?? MyVisibility.defaults).of(field);
+    if (expected != null && !_sameAudience(held, expected)) {
+      throw const VisibilityConflict();
+    }
     // 0392 — the same cap as at home; chosen spaces are not offered there.
     if (!field.allowedAudiences.contains(audience.audience) ||
         audience.audience == VisibilityAudience.chosenSpaces) {
@@ -406,3 +411,9 @@ class FakeLinkedMeRepository implements LinkedMeRepository {
             .withField(field, audience);
   }
 }
+
+/// #4810 -- the same choice: one audience, and the same spaces when it names some.
+bool _sameAudience(FieldAudience a, FieldAudience b) =>
+    a.audience == b.audience &&
+    a.workspaces.length == b.workspaces.length &&
+    a.workspaces.containsAll(b.workspaces);

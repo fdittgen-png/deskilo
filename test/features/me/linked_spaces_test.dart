@@ -305,8 +305,9 @@ class _GatedSpaces implements LinkedMeRepository {
   Future<void> setVisibility(
     String source,
     VisibilityField field,
-    FieldAudience audience,
-  ) => Future.value();
+    FieldAudience audience, {
+    FieldAudience? expected,
+  }) => Future.value();
 }
 
 /// What the fake entry was asked, and how it answers.

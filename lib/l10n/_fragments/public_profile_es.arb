@@ -8,5 +8,6 @@
   "publicProfileCopy": "Copiar el enlace",
   "publicProfileCopied": "Enlace copiado.",
   "publicPersonUnavailable": "Este perfil no es público.",
-  "visibilityPreviewPublic": "Cualquiera, con sesión o sin ella"
+  "visibilityPreviewPublic": "Cualquiera, con sesión o sin ella",
+  "publicProfileChangeFailed": "No se pudo cambiar su perfil público. Inténtelo de nuevo."
 }
