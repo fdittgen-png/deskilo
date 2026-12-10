@@ -109,6 +109,7 @@ static const char *const TEXTS[5][S__COUNT] = {
         "More places on this level: see the Deskilo app",
         "No level chosen for this kiosk",
         "This board is not a kiosk in Deskilo: choose Kiosk under Devices",
+        "No longer for sale",
     },
     { /* de */
         "DesKilo Kasse",
@@ -215,6 +216,7 @@ static const char *const TEXTS[5][S__COUNT] = {
         "Weitere Plätze auf dieser Etage: siehe Deskilo-App",
         "Für diesen Kiosk ist keine Etage gewählt",
         "Dieses Board ist in Deskilo kein Kiosk: wählen Sie Kiosk unter Geräte",
+        "Nicht mehr im Verkauf",
     },
     { /* fr */
         "Caisse DesKilo",
@@ -321,6 +323,7 @@ static const char *const TEXTS[5][S__COUNT] = {
         "D'autres places à ce niveau : voir l'app Deskilo",
         "Aucun niveau choisi pour cette borne",
         "Cette carte n'est pas une borne dans Deskilo : choisissez Borne sous Appareils",
+        "N'est plus en vente",
     },
     { /* es */
         "Caja DesKilo",
@@ -427,6 +430,7 @@ static const char *const TEXTS[5][S__COUNT] = {
         "Más puestos en esta planta: vea la app Deskilo",
         "Ninguna planta elegida para este quiosco",
         "Esta placa no es un quiosco en Deskilo: elija Quiosco en Dispositivos",
+        "Ya no está a la venta",
     },
     { /* it */
         "Cassa DesKilo",
@@ -533,6 +537,7 @@ static const char *const TEXTS[5][S__COUNT] = {
         "Altri posti su questo piano: vedi l'app Deskilo",
         "Nessun piano scelto per questo chiosco",
         "Questa scheda non è un chiosco in Deskilo: scelga Chiosco in Dispositivi",
+        "Non più in vendita",
     },
 };
 

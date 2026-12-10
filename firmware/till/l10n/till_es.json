@@ -102,5 +102,6 @@
   "kiosk_tap": "Toque un puesto y escanéelo con la app Deskilo para registrarse o reservar",
   "kiosk_more": "Más puestos en esta planta: vea la app Deskilo",
   "st_kiosk_none": "Ninguna planta elegida para este quiosco",
-  "st_kiosk_other": "Esta placa no es un quiosco en Deskilo: elija Quiosco en Dispositivos"
+  "st_kiosk_other": "Esta placa no es un quiosco en Deskilo: elija Quiosco en Dispositivos",
+  "st_tag_gone": "Ya no está a la venta"
 }

@@ -2,9 +2,10 @@
 -- #4472 (1089): a till board may be a price tag of one item. The owner chooses it; the board reads that item's name,
 -- its price and the business's currency, and nothing else. An item of another business, a non-owner, a till with an
 -- item and an item not sold are refused; a till board reads no tag, a tag gets no cashier, an item no longer sold
--- shows nothing, a removed tag reads nothing, and no client role calls the board's read. Rolled back.
+-- shows no item and (1140) says one was chosen, a tag with no item says none was, a removed tag reads nothing, and
+-- no client role calls the board's read. Rolled back.
 begin;
-select plan(15);
+select plan(16);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -59,7 +60,7 @@ values (pg_temp.u(601), pg_temp.u(101), pg_temp.u(401), pg_temp.u(501), 'ideaspa
        (pg_temp.u(602), pg_temp.u(101), pg_temp.u(401), pg_temp.u(502), 'lcdwiki_e32r40t_v1', 'AB12-CD35', '1.0.4', 'v1', pg_temp.sha(2), 'paired', now());
 
 select is(pg_temp.set_(1, 601, 'price_tag', 301), 'true', 'the owner makes a board the price tag of an item');
-select is(pg_temp.tag(501, 1), '{"ok": true, "item": {"name": "Espresso", "currency": "EUR", "price_minor": 250}}'::jsonb,
+select is(pg_temp.tag(501, 1), '{"ok": true, "chosen": true, "item": {"name": "Espresso", "currency": "EUR", "price_minor": 250}}'::jsonb,
   'the tag reads its item''s name, its price and the currency, and nothing else');
 select is(pg_temp.set_(1, 601, 'price_tag', 303), 'ERR DKL02', 'an item of another business is refused');
 select is(pg_temp.set_(2, 601, 'price_tag', 302), 'ERR DKN01', 'an admin who is not the owner chooses no purpose');
@@ -77,7 +78,10 @@ select is((select string_agg(r ->> 'id', ',')
              from jsonb_array_elements(pg_temp.run_as(pg_temp.u(1), format('select public.till_terminal_cashier_boards_v1(%L)::text', pg_temp.u(101)))::jsonb) r),
   pg_temp.u(602)::text, 'whom may sell sees the till only, not the price tag');
 update public.services set active = false where id = pg_temp.u(301);
-select is(pg_temp.tag(501, 1), '{"ok": true, "item": null}'::jsonb, 'an item no longer sold shows nothing');
+select is(pg_temp.tag(501, 1), '{"ok": true, "chosen": true, "item": null}'::jsonb,
+  'an item no longer sold shows no item, and says one was chosen: the board says it is no longer for sale');
+update public.till_terminals set purpose = 'price_tag', tag_item_id = null where id = pg_temp.u(602);
+select is(pg_temp.tag(502, 2), '{"ok": true, "chosen": false, "item": null}'::jsonb, 'a tag with no item chosen says so');
 update public.till_terminals set status = 'revoked', revoked_at = now(), approved_at = null where id = pg_temp.u(601);
 select is(pg_temp.tag(501, 1) ->> 'reason', 'device_revoked', 'a removed tag reads nothing');
 select ok(not has_function_privilege('authenticated', 'public.till_terminal_tag_v1(uuid, text)', 'execute'),

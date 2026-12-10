@@ -11,10 +11,7 @@ import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/debouncer.dart';
-import '../../../../core/ui/edge_fade_scroll.dart';
 import '../../../../core/ui/empty_state.dart';
-import '../../../../core/ui/inline_banner.dart';
-import '../../../../l10n/app_localizations.dart';
 import '../../application/template_compare.dart';
 import '../../application/template_search.dart';
 import '../../application/template_workbook.dart';
@@ -28,6 +25,10 @@ import '../workspace_pages.dart';
 import 'template_capability_browser.dart';
 import 'template_card.dart';
 import 'template_empty_space.dart';
+import 'template_gallery/template_gallery_rules.dart';
+import 'template_gallery/template_search_field.dart';
+import 'template_gallery/template_search_status.dart';
+import 'template_gallery/template_tag_row.dart';
 import 'template_requirements.dart';
 import 'workbook_export_dialog.dart';
 
@@ -272,15 +273,8 @@ class _TemplateGalleryState extends ConsumerState<TemplateGallery> {
           .contains(word)));
 
   /// Capability search answered: its matches decide; otherwise the words.
-  bool _shows(WorkspaceTemplate t) {
-    if (!t.tags.toSet().containsAll(_tags)) return false;
-    final capability = _capability;
-    if (_checking) return false;
-    if (capability != null) {
-      return !capability.unavailable && capability.matchedIds.contains(t.id);
-    }
-    return TemplateGallery.matches(t, _query, _tags);
-  }
+  bool _shows(WorkspaceTemplate t) => galleryShows(t,
+      tags: _tags, checking: _checking, capability: _capability, byWords: () => TemplateGallery.matches(t, _query, _tags));
 
   @override
   Widget build(BuildContext context) {
@@ -297,8 +291,11 @@ class _TemplateGalleryState extends ConsumerState<TemplateGallery> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _searchField(l10n),
-        ..._capabilityStatus(l10n),
+        TemplateSearchField(controller: _search, onQuery: _onQuery, onBrowse: _browseCapabilities),
+        TemplateSearchStatus(capability: _capability, suggestion: _suggestion, onSuggest: (word) {
+          _search.text = word;
+          _onQuery(word);
+        }),
         TemplateRequirementChips(
           offered: _offered,
           required: _required,
@@ -314,7 +311,7 @@ class _TemplateGalleryState extends ConsumerState<TemplateGallery> {
           preferred: _preferred,
           onPrefer: (id) => _setRequired(() => _preferred.add(id)),
         ),
-        if (allTags.isNotEmpty) ..._tagRow(allTags),
+        if (allTags.isNotEmpty) TemplateTagRow(tags: allTags, chosen: _tags, onToggle: _toggleTag),
         // #1660 — a narrowed list says how many it shows, and a screen
         // reader hears the count change; focus stays where it was.
         if (_narrowed && !_checking)
@@ -393,50 +390,15 @@ extension on _TemplateGalleryState {
     return (rows: rows, shownAll: shownAll, anyTemplate: anyTemplate);
   }
 
-  Widget _searchField(AppLocalizations l10n) {
-    return TextField(
-  key: const ValueKey('template-search'),
-  controller: _search,
-  onChanged: _onQuery,
-  decoration: InputDecoration(
-    prefixIcon: const Icon(Icons.search),
-    // #1660 — every capability, by process, for whoever does not
-    // know the word to type.
-    suffixIcon: IconButton(
-      key: const ValueKey('template-browse-capabilities'),
-      tooltip: l10n.capabilityBrowserTitle,
-      icon: const Icon(Icons.account_tree_outlined),
-      onPressed: () async {
-        final choice = await showCapabilityBrowser(context);
-        if (choice == null || !mounted) return;
-        _setRequired(() {
-          _required.remove(choice.id);
-          _preferred.remove(choice.id);
-          (choice.required ? _required : _preferred).add(choice.id);
-        });
-      },
-    ),
-    hintText: l10n.librarySearchHint,
-  ),
-);
-  }
-
-  List<Widget> _tagRow(List<String> allTags) {
-    return [
-        const SizedBox(height: AppSpacing.sm),
-        EdgeFadeScroll(
-          child: Row(children: [
-            for (final tag in allTags)
-              Padding(padding: const EdgeInsets.only(right: AppSpacing.sm),
-                child: FilterChip(
-                key: ValueKey('template-tag-$tag'),
-                label: Text(tag),
-                selected: _tags.contains(tag),
-                onSelected: (on) => _toggleTag(tag, on: on),
-              )),
-          ]),
-        ),
-    ];
+  /// #1660 — every capability, by process, for whoever does not know the word to type.
+  Future<void> _browseCapabilities() async {
+    final choice = await showCapabilityBrowser(context);
+    if (choice == null || !mounted) return;
+    _setRequired(() {
+      _required.remove(choice.id);
+      _preferred.remove(choice.id);
+      (choice.required ? _required : _preferred).add(choice.id);
+    });
   }
 
   Widget _results(List<Object> rows, bool anyTemplate) {
@@ -510,45 +472,5 @@ extension on _TemplateGalleryState {
               onTap: () => widget.onSelected?.call(null),
             ),
     };
-  }
-
-  /// What the search understood, or why it could not answer.
-  List<Widget> _capabilityStatus(AppLocalizations l10n) {
-    final capability = _capability;
-    final suggestion = _suggestion;
-    return [
-      if (capability != null && !capability.unavailable)
-        Padding(
-          padding: const EdgeInsets.only(top: AppSpacing.sm),
-          child: Text(
-            key: const ValueKey('template-search-capabilities'),
-            l10n.librarySearchCapabilities(capability.capabilities
-                    .map((id) => capabilityLabel(l10n, id))
-                    .join(', ')),
-            style: Theme.of(context).textTheme.bodySmall,
-          ),
-        ),
-      if (capability != null && capability.unavailable)
-        Padding(
-          padding: const EdgeInsets.only(top: AppSpacing.sm),
-          child: InlineBanner(
-            key: const ValueKey('template-search-unavailable'),
-            icon: Icons.cloud_off_outlined,
-            text: l10n.librarySearchUnavailable,
-          ),
-        ),
-      if (suggestion != null)
-        Align(
-          alignment: AlignmentDirectional.centerStart,
-          child: TextButton(
-            key: const ValueKey('template-search-suggestion'),
-            onPressed: () {
-              _search.text = suggestion;
-              _onQuery(suggestion);
-            },
-            child: Text(l10n.librarySearchSuggestion(suggestion)),
-          ),
-        ),
-    ];
   }
 }
