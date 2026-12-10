@@ -27,6 +27,7 @@ import 'package:deskilo/core/backend/connected_installation_providers.dart';
 import 'package:deskilo/core/backend/operation_context.dart';
 import 'package:deskilo/core/demo/data/business_kind_repository.dart';
 import 'package:deskilo/core/demo/data/connected_installations.dart';
+import 'package:deskilo/core/demo/data/demo_availability.dart';
 import 'package:deskilo/core/demo/data/demo_bi_export_repository.dart';
 import 'package:deskilo/core/demo/data/demo_kiosk_devices.dart';
 import 'package:deskilo/core/demo/data/demo_my_business_kinds.dart';
@@ -55,6 +56,7 @@ import 'package:deskilo/core/demo/demo_workspace_exports.dart';
 import 'package:deskilo/core/demo/seed/demo_vat_numbers_seed.dart' show demoVatIdOf;
 import 'package:deskilo/core/instance/settings_bundle_asset.dart';
 import 'package:deskilo/core/session/session_source.dart';
+import 'package:deskilo/features/directory/providers/availability_search_providers.dart';
 import 'package:deskilo/features/directory/providers/directory_location_providers.dart';
 import 'package:deskilo/features/directory/providers/directory_providers.dart';
 import 'package:deskilo/features/directory/providers/discovery_view_providers.dart';
@@ -303,7 +305,7 @@ List<Override> demoOverrides(DemoFixture fixture) {
       publicDiscoveryRepositoryProvider.overrideWith((ref)=>directory),
       publicationRepositoryProvider.overrideWith((ref)=>directory),
       directoryParticipantRepositoryProvider.overrideWith((ref)=>directory),
-      meRepositoryProvider.overrideWith((ref) => _demoMe(fixture)), installationFeaturesProvider.overrideWith((ref) async => const {}), meFunctionsRepositoryProvider.overrideWith((ref) => DemoMeFunctions.of(fixture)), meCalendarRepositoryProvider.overrideWith((ref) => DemoMeCalendarRepository(fixture, fixture.stores.home.billingAccess, meetings: DemoMeMeetings.of(fixture))), meMeetingRepositoryProvider.overrideWith((ref) => DemoMeMeetings.of(fixture)), meCalendarFeedRepositoryProvider.overrideWith((ref) => DemoMeCalendarFeedRepository()), linkedMeRepositoryProvider.overrideWith((ref) => FakeLinkedMeRepository()), organisationRepositoryProvider.overrideWith((ref) => FakeOrganisationRepository.from(() => demoOrganisations(fixture.workspaces), businesses: () => demoBusinessesAsHouses(fixture.workspaces), createBusiness: (r) => revealDemoHouse(fixture, name: r.name), onlyHouse: (country: demoHouseCountry, currency: demoHouseCurrency), joinableSource: () => demoJoinableHouses(fixture), join: (id, {required welcome}) => demoJoinHouse(fixture, id, welcome: welcome), welcoming: fixture.houseWelcomes, overviewOf: (organisation, month) => demoOrganisationOverview(fixture, organisation, month))), houseCountryProposalProvider.overrideWithValue(demoHouseCountry), workspaceAccessRepositoryProvider.overrideWith((ref) => FakeMeRepository()), workspaceExportRepositoryProvider.overrideWith((ref) => demoWorkspaceExports(fixture)), // #1823, #2563, #2557 C3
+      meRepositoryProvider.overrideWith((ref) => _demoMe(fixture)), installationFeaturesProvider.overrideWith((ref) async => const {'availabilitySearch': true}), availabilityAskProvider.overrideWith((ref) => demoAvailabilityAsk(ref.read(clockProvider).now)), meFunctionsRepositoryProvider.overrideWith((ref) => DemoMeFunctions.of(fixture)), meCalendarRepositoryProvider.overrideWith((ref) => DemoMeCalendarRepository(fixture, fixture.stores.home.billingAccess, meetings: DemoMeMeetings.of(fixture))), meMeetingRepositoryProvider.overrideWith((ref) => DemoMeMeetings.of(fixture)), meCalendarFeedRepositoryProvider.overrideWith((ref) => DemoMeCalendarFeedRepository()), linkedMeRepositoryProvider.overrideWith((ref) => FakeLinkedMeRepository()), organisationRepositoryProvider.overrideWith((ref) => FakeOrganisationRepository.from(() => demoOrganisations(fixture.workspaces), businesses: () => demoBusinessesAsHouses(fixture.workspaces), createBusiness: (r) => revealDemoHouse(fixture, name: r.name), onlyHouse: (country: demoHouseCountry, currency: demoHouseCurrency), joinableSource: () => demoJoinableHouses(fixture), join: (id, {required welcome}) => demoJoinHouse(fixture, id, welcome: welcome), welcoming: fixture.houseWelcomes, overviewOf: (organisation, month) => demoOrganisationOverview(fixture, organisation, month))), houseCountryProposalProvider.overrideWithValue(demoHouseCountry), workspaceAccessRepositoryProvider.overrideWith((ref) => FakeMeRepository()), workspaceExportRepositoryProvider.overrideWith((ref) => demoWorkspaceExports(fixture)), // #1823, #2563, #2557 C3
       // #1835 — the visitor's own visits, in memory (#2327: seeded).
       guestParticipationRepositoryProvider.overrideWithValue(fixture.guests),
       ..._demoContacts(fixture), ...demoBusinessesSummaryOverrides(fixture), // #2472 #4621

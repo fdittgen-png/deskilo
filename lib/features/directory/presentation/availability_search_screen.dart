@@ -193,16 +193,24 @@ class _AvailabilitySearchScreenState
     final unanswered = result.hosts
         .where((h) => h.outcome == HostOutcome.unreachable)
         .length;
-    PublicWorkspace? hostOf(String source) =>
-        hosts.where((h) => h.source == source).firstOrNull;
+    // one installation hosts several businesses under one origin: an offer is its business's through the answer it
+    // came in, never by its source alone
+    PublicWorkspace? hostById(String id) =>
+        hosts.where((h) => h.id == id).firstOrNull;
+    final offerHost = Map<Offer, PublicWorkspace?>.identity();
+    for (final h in result.hosts) {
+      for (final o in h.answer?.offers ?? const <Offer>[]) {
+        offerHost[o] = hostById(h.workspaceId);
+      }
+    }
     final money = personalFormatOf(context);
     String priced(Offer o) => money
         .moneyNamed(o.terms.currency)
         .formatMinor(o.terms.priceMinor + (o.terms.mandatoryFeesMinor ?? 0));
     Widget offerTile(Offer o, {String? note, bool cheapest = false}) {
-      final host = hostOf(o.source);
+      final host = offerHost[o];
       return ListTile(
-        key: ValueKey('availability-offer-${o.source}-${o.terms.priceMinor}'),
+        key: ObjectKey(o),
         title: Text(host?.name ?? o.source),
         subtitle: Text(
           [
@@ -242,8 +250,8 @@ class _AvailabilitySearchScreenState
       const Divider(),
       for (final h in result.hosts)
         ListTile(
-          key: ValueKey('availability-host-${h.source}'),
-          title: Text(hostOf(h.source)?.name ?? h.source),
+          key: ValueKey('availability-host-${h.workspaceId}'),
+          title: Text(hostById(h.workspaceId)?.name ?? h.source),
           subtitle: Text(_outcomeWords[h.outcome]!(l)),
         ),
     ];
