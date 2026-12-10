@@ -82,7 +82,13 @@ class _MeetingBody extends ConsumerWidget {
         ListTile(
           leading: const Icon(Icons.schedule_outlined),
           title: Text(format.date(m.startsAt)),
-          subtitle: Text(l10n.meMeetingFromTo(format.time(m.startsAt), format.time(m.endsAt))),
+          // #4805 -- an end on another day names that day
+          subtitle: Text(
+            l10n.meMeetingFromTo(
+              format.time(m.startsAt),
+              format.date(m.startsAt) == format.date(m.endsAt) ? format.time(m.endsAt) : '${format.date(m.endsAt)} ${format.time(m.endsAt)}',
+            ),
+          ),
         ),
         if (m.place.isNotEmpty) ListTile(leading: const Icon(Icons.place_outlined), title: Text(m.place)),
         if (m.link.isNotEmpty) ListTile(leading: const Icon(Icons.link), title: SelectableText(m.link)),
