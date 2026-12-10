@@ -21890,6 +21890,7 @@
   "sessionProductCategories": "Categorías de servicios que cubre",
   "sessionProductCategoriesHint": "Ninguna elegida: todos los servicios por sesión.",
   "sessionProductEdit": "Editar el producto",
+  "sessionProductEditedInCatalogue": "sus condiciones se cambian en el catálogo de abonos y bonos",
   "sessionProductItem": "Vendido en caja como",
   "sessionProductItemNone": "No se vende en caja",
   "sessionProductItemTaken": "Otro producto activo ya se vende como este artículo.",

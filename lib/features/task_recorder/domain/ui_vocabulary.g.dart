@@ -16621,6 +16621,7 @@ const Set<String> uiLabelKeys = {
   'sessionProductCategories',
   'sessionProductCategoriesHint',
   'sessionProductEdit',
+  'sessionProductEditedInCatalogue',
   'sessionProductItem',
   'sessionProductItemNone',
   'sessionProductItemTaken',

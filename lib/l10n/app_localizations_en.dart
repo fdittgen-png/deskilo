@@ -37100,6 +37100,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionProductEdit => 'Edit the product';
 
   @override
+  String get sessionProductEditedInCatalogue =>
+      'its terms are changed in the passes and memberships catalogue';
+
+  @override
   String get sessionProductItem => 'Sold at the till as';
 
   @override

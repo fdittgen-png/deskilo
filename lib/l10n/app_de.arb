@@ -21890,6 +21890,7 @@
   "sessionProductCategories": "Abgedeckte Leistungskategorien",
   "sessionProductCategoriesHint": "Keine gewählt: jede Terminleistung.",
   "sessionProductEdit": "Produkt bearbeiten",
+  "sessionProductEditedInCatalogue": "seine Bedingungen werden im Katalog der Mitgliedschaften und Karten geändert",
   "sessionProductItem": "An der Kasse verkauft als",
   "sessionProductItemNone": "Nicht an der Kasse verkauft",
   "sessionProductItemTaken": "Ein anderes aktives Produkt wird bereits als dieser Artikel verkauft.",

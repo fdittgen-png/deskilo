@@ -8848,6 +8848,7 @@ Map<String, _Getter> _part17() => {
   'servicesOfferedAppointment': (l) => l.servicesOfferedAppointment,
   'servicesOfferedNeedsDuration': (l) => l.servicesOfferedNeedsDuration,
   'sessionPlannerDiscard': (l) => l.sessionPlannerDiscard,
+  'sessionProductEditedInCatalogue': (l) => l.sessionProductEditedInCatalogue,
   'sessionProductKindPass': (l) => l.sessionProductKindPass,
   'sessionRosterFailed': (l) => l.sessionRosterFailed,
   'sessionRosterPeopleNone': (l) => l.sessionRosterPeopleNone,
