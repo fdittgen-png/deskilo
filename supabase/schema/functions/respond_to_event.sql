@@ -55,9 +55,9 @@ begin
       into v_policy;
   end if;
 
-  v_subject_decides := v_event.type = 'reservation'
-    or (v_event.type in ('payment','service_charge','usage_record_delete')
-        and v_event.actor_member_id <> v_event.subject_member_id);
+  -- #4881 -- the subject's say decides only what someone else did to them: never their own request
+  v_subject_decides := v_event.type in ('reservation','payment','service_charge','usage_record_delete')
+    and v_event.actor_member_id <> v_event.subject_member_id;
 
   select count(*) into v_pool_size from public.members m
     where m.workspace_id = v_event.workspace_id and m.status = 'active'
@@ -213,7 +213,6 @@ begin
     elsif v_event.type = 'invoice_payment' then
       update public.invoice_matches set status = 'confirmed'
         where event_id = v_event.id;
-      -- #506 — a validated ADDITIONAL payment lands on the aggregate.
       if coalesce(v_event.payload->>'additional', 'false') = 'true' then
         update public.invoice_matches m
           set paid_cents = m.paid_cents + jr.amount_cents,
@@ -233,9 +232,6 @@ begin
         where id = (v_event.payload->>'reservation_id')::uuid
           and status in ('reserved','checked_in','completed');
     elsif v_event.type = 'invoice_writeoff' then
-      -- #504 — the validated write-off: the remainder is forgiven and
-      -- the invoice finally reads CLOSED (partially paid, remainder
-      -- cancelled).
       update public.invoice_matches
         set writeoff_at = now(), writeoff_event_id = v_event.id
         where invoice_id = (v_event.payload->>'invoice_id')::uuid
