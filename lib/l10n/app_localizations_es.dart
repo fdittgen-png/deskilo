@@ -12195,6 +12195,16 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String eventDecidedAccepted(String what) {
+    return 'Aceptado: $what';
+  }
+
+  @override
+  String eventDecidedDeclined(String what) {
+    return 'Rechazado: $what';
+  }
+
+  @override
   String get eventEinvoiceNoticeEnded => 'Resuelto';
 
   @override

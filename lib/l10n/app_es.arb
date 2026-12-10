@@ -7284,6 +7284,8 @@
   "eventCredentialCleared": "{actor} borró las credenciales de {provider} ({area}): {keys}.",
   "eventCredentialReplaced": "{actor} sustituyó las credenciales de {provider} ({area}): {keys}.",
   "eventCredentialSet": "{actor} registró las credenciales de {provider} ({area}): {keys}.",
+  "eventDecidedAccepted": "Aceptado: {what}",
+  "eventDecidedDeclined": "Rechazado: {what}",
   "eventEinvoiceNoticeEnded": "Resuelto",
   "eventEinvoiceOutcomeUncertain": "Se desconoce el resultado de una factura electrónica: su envío se detuvo antes de registrar una respuesta. No se vuelve a enviar. Compruebe el registro de la plataforma y resuélvalo a mano.",
   "eventEinvoiceStuckPrepared": "Una factura electrónica se preparó y nunca se envió. Envíela de nuevo desde su factura, o déjela.",

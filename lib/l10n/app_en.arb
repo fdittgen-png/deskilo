@@ -15967,6 +15967,24 @@
       }
     }
   },
+  "eventDecidedAccepted": "Accepted: {what}",
+  "@eventDecidedAccepted": {
+    "description": "#4813 the notice after a request was accepted from the decisions list: what the decision did",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "eventDecidedDeclined": "Declined: {what}",
+  "@eventDecidedDeclined": {
+    "description": "#4813 the notice after a request was declined from the decisions list",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
   "eventEinvoiceNoticeEnded": "Settled",
   "@eventEinvoiceNoticeEnded": {
     "description": "#4325 suffix of a notice whose transmission moved on."

@@ -7284,6 +7284,8 @@
   "eventCredentialCleared": "{actor} hat die Zugangsdaten von {provider} ({area}) gelöscht: {keys}.",
   "eventCredentialReplaced": "{actor} hat die Zugangsdaten von {provider} ({area}) ersetzt: {keys}.",
   "eventCredentialSet": "{actor} hat die Zugangsdaten von {provider} ({area}) hinterlegt: {keys}.",
+  "eventDecidedAccepted": "Angenommen: {what}",
+  "eventDecidedDeclined": "Abgelehnt: {what}",
   "eventEinvoiceNoticeEnded": "Erledigt",
   "eventEinvoiceOutcomeUncertain": "Das Ergebnis einer E-Rechnung ist unbekannt: Ihr Versand blieb stehen, bevor eine Antwort erfasst wurde. Sie wird nicht erneut gesendet. Prüfen Sie den Eintrag der Plattform und regeln Sie es von Hand.",
   "eventEinvoiceStuckPrepared": "Eine E-Rechnung wurde vorbereitet und nie gesendet. Senden Sie sie erneut über ihre Rechnung oder lassen Sie sie liegen.",

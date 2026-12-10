@@ -3,6 +3,8 @@
   "eventsPendingHeader": "Esperando su confirmación",
   "eventAccept": "Aceptar",
   "eventReject": "Rechazar",
+  "eventDecidedAccepted": "Aceptado: {what}",
+  "eventDecidedDeclined": "Rechazado: {what}",
   "eventsEmpty": "Aún no hay eventos.",
   "eventsFilterAll": "Todos",
   "eventTypeReservation": "Reserva",

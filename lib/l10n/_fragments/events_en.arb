@@ -12,6 +12,24 @@
   "@eventReject": {
     "description": "Reject button on a pending event; voids what it would apply"
   },
+  "eventDecidedAccepted": "Accepted: {what}",
+  "@eventDecidedAccepted": {
+    "description": "#4813 the notice after a request was accepted from the decisions list: what the decision did",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "eventDecidedDeclined": "Declined: {what}",
+  "@eventDecidedDeclined": {
+    "description": "#4813 the notice after a request was declined from the decisions list",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
   "eventsEmpty": "No events yet.",
   "@eventsEmpty": {
     "description": "Empty state of the Events tab"

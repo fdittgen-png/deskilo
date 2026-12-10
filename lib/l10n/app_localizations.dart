@@ -19205,6 +19205,18 @@ abstract class AppLocalizations {
     String keys,
   );
 
+  /// #4813 the notice after a request was accepted from the decisions list: what the decision did
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted: {what}'**
+  String eventDecidedAccepted(String what);
+
+  /// #4813 the notice after a request was declined from the decisions list
+  ///
+  /// In en, this message translates to:
+  /// **'Declined: {what}'**
+  String eventDecidedDeclined(String what);
+
   /// #4325 suffix of a notice whose transmission moved on.
   ///
   /// In en, this message translates to:

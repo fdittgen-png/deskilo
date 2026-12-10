@@ -7284,6 +7284,8 @@
   "eventCredentialCleared": "{actor} a effacé les identifiants de {provider} ({area}) : {keys}.",
   "eventCredentialReplaced": "{actor} a remplacé les identifiants de {provider} ({area}) : {keys}.",
   "eventCredentialSet": "{actor} a enregistré les identifiants de {provider} ({area}) : {keys}.",
+  "eventDecidedAccepted": "Accepté : {what}",
+  "eventDecidedDeclined": "Refusé : {what}",
   "eventEinvoiceNoticeEnded": "Réglé",
   "eventEinvoiceOutcomeUncertain": "Le résultat d’une facture électronique est inconnu : son envoi s’est arrêté avant qu’une réponse soit enregistrée. Elle n’est pas renvoyée. Vérifiez le relevé de la plateforme, puis réglez-le à la main.",
   "eventEinvoiceStuckPrepared": "Une facture électronique a été préparée et jamais envoyée. Renvoyez-la depuis sa facture, ou laissez-la.",
