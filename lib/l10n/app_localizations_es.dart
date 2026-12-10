@@ -12293,6 +12293,16 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String eventDecidedAccepted(String what) {
+    return 'Aceptado: $what';
+  }
+
+  @override
+  String eventDecidedDeclined(String what) {
+    return 'Rechazado: $what';
+  }
+
+  @override
   String get eventEinvoiceNoticeEnded => 'Resuelto';
 
   @override
@@ -12521,7 +12531,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String eventReservationDeleteLine(String actor, String date, String state) {
-    return '$actor pide eliminar la reserva del $date ($state)';
+    return '$actor pide cancelar la reserva del $date ($state)';
   }
 
   @override
@@ -35310,14 +35320,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get reservationDeleteRequestExplain =>
-      'Las reservas pasadas o con registro no se eliminan directamente. Un propietario o admin decidirá: ¿se olvidó simplemente el registro (la reserva se mantiene) o nunca se usó (se elimina)? Hasta su decisión, la reserva se mantiene; nada se reembolsa ni se elimina automáticamente.';
+      'Las reservas pasadas o con registro no se cancelan directamente. Un propietario o admin decidirá: ¿se olvidó simplemente el registro (la reserva se mantiene) o nunca se usó (se elimina)? Hasta su decisión, la reserva se mantiene; nada se reembolsa ni se elimina automáticamente.';
 
   @override
   String get reservationDeleteSubmit => 'Enviar solicitud';
 
   @override
   String get reservationDeleteSubmitted =>
-      'Eliminación solicitada — un propietario o admin decidirá.';
+      'Cancelación solicitada — un propietario o admin decidirá.';
 
   @override
   String get reservationEditTimes => 'Cambiar horario';

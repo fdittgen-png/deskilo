@@ -127,7 +127,6 @@ class _AvailabilitySearchScreenState
     final l = context.l10n;
     final hosts = ref.watch(availabilityHostsProvider);
     return Scaffold(
-      // #4795 -- the kit's page bar, which gives a page reached by a link its way back
       appBar: pageBar(context, title: l.availabilitySearchTitle),
       body: ListView(
         padding: AppSpacing.lgAll,

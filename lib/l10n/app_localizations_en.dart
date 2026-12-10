@@ -12203,6 +12203,16 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String eventDecidedAccepted(String what) {
+    return 'Accepted: $what';
+  }
+
+  @override
+  String eventDecidedDeclined(String what) {
+    return 'Declined: $what';
+  }
+
+  @override
   String get eventEinvoiceNoticeEnded => 'Settled';
 
   @override
@@ -12431,7 +12441,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String eventReservationDeleteLine(String actor, String date, String state) {
-    return '$actor asks to delete the booking of $date ($state)';
+    return '$actor asks to cancel the booking of $date ($state)';
   }
 
   @override
@@ -35047,14 +35057,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reservationDeleteRequestExplain =>
-      'Past or checked-in bookings are not deleted directly. An owner or admin will decide: was the check-in simply forgotten (the booking stays), or was it never used (it is removed)? Until they decide, the booking stays as it is; nothing is refunded or deleted automatically.';
+      'Past or checked-in bookings are not cancelled directly. An owner or admin will decide: was the check-in simply forgotten (the booking stays), or was it never used (it is removed)? Until they decide, the booking stays as it is; nothing is refunded or deleted automatically.';
 
   @override
   String get reservationDeleteSubmit => 'Send request';
 
   @override
   String get reservationDeleteSubmitted =>
-      'Deletion requested — an owner or admin will decide.';
+      'Cancellation requested — an owner or admin will decide.';
 
   @override
   String get reservationEditTimes => 'Edit times';

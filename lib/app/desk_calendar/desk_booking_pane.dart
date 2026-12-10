@@ -233,20 +233,21 @@ class _DeskBookingPaneState extends ConsumerState<DeskBookingPane> {
           },
         );
     final row = [
-      if (offered.editable) ...[
+      if (offered.editable)
         button(
           'desk-pane-edit',
           Icons.edit_calendar_outlined,
           l10n.reservationEditTimes,
           actions.editTimes,
         ),
+      // #4814 -- cancelled also once started, by whoever decides such requests
+      if (offered.cancellable)
         button(
           'desk-pane-cancel',
           Icons.event_busy_outlined,
           l10n.planCancelReservationButton,
           actions.cancel,
         ),
-      ],
       if (offered.extendable)
         button(
           'desk-pane-extend',
