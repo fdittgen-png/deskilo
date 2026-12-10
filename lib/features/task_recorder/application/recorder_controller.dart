@@ -101,19 +101,6 @@ class RecorderController {
     _page = page == null ? null : guidePageForTarget(page);
   }
 
-  String? _referencePage({
-    String? action,
-    String? surface,
-    String? target,
-    String? page,
-  }) {
-    if (page != null) return isGuideDestination(page) ? page : null;
-    if (action == RecorderActions.uiOpenScreen) {
-      return guidePageForTarget(target);
-    }
-    return _page ?? guideSurfaceRoutes[surface];
-  }
-
   int _startMs = 0;
   int _bytes = 0;
   int _nextOp = 1;
@@ -196,7 +183,7 @@ class RecorderController {
     }
     if (_live) {
       // Another start won the race while this one waited for the store.
-      unawaited(_quietly(writer.discard));
+      unawaited(_quietlyDone(writer.discard));
       return false;
     }
     _epoch++;
@@ -271,7 +258,7 @@ class RecorderController {
     _endReason = null;
     _emit();
     await _drain();
-    await _quietly(writer.discard);
+    await _quietlyDone(writer.discard);
   }
 
   /// Ends a live recording whose scope is no longer [next] — a sign-out,
@@ -485,64 +472,4 @@ class RecorderController {
 
   // -------------------------------------------------------------------
 
-  int _elapsed() => max(0, _clock() - _startMs);
-
-  bool _append(RecordedStep step) {
-    final attemptPage = step.kind == StepKind.observation
-        ? _steps.where((s) => s.isAttempt && s.op == step.op).firstOrNull?.page
-        : null;
-    final page =
-        attemptPage ??
-        _referencePage(
-          action: step.action,
-          surface: step.surface,
-          target: step.target,
-          page: step.page,
-        );
-    if (page == null) {
-      _end(RecordingEndReason.referenceMissing);
-      return false;
-    }
-    _page ??= page;
-    step = step.renumbered(step.seq, page: page);
-    if (_steps.length >= limits.maxSteps ||
-        step.elapsedMs > limits.maxDuration.inMilliseconds) {
-      _end(RecordingEndReason.limitReached);
-      return false;
-    }
-    final size = utf8.encode(jsonEncode(encodeStep(step))).length + 1;
-    if (_bytes + size > limits.maxBytes) {
-      _end(RecordingEndReason.limitReached);
-      return false;
-    }
-    _bytes += size;
-    _steps.add(step);
-    _enqueue((w) => w.step(step));
-    _emit();
-    return true;
-  }
-
-  void _emit() {
-    if (!_changes.isClosed) _changes.add(status);
-  }
-
-  List<Prerequisite> _validPrerequisites(List<Prerequisite> given) => [
-    for (final p in given.take(limits.maxPrerequisites))
-      if (registry.prerequisite(p.id) case final spec?)
-        if ((spec.values.isEmpty && p.value == null) ||
-            spec.values.contains(p.value))
-          p,
-  ];
-
-  static Future<void> _quietly(Future<void> Function() body) async {
-    try {
-      await body();
-    } on Object catch (e, st) {
-      TraceLogger.instance.warn(
-        'recorder',
-        'discard failed (${e.runtimeType})',
-        stackTrace: st,
-      );
-    }
-  }
 }
