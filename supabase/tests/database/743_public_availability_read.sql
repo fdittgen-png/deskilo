@@ -5,7 +5,7 @@
 -- business that is not published, is unsupported, never unavailable; an interval outside the published bounds is
 -- too_wide; asked too often, it is rate_limited. Rolled back.
 begin;
-select plan(22);
+select plan(24);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -126,6 +126,10 @@ values (pg_temp.u(101), date_trunc('minute', now()), md5(date_trunc('minute', no
 set local role anon;
 select is(pg_temp.ask_with('{"cf-connecting-ip": "2001:db8:1:2::abcd"}'), 'rate_limited',
           'another address in the same IPv6 /64 is the same caller');
+select is(pg_temp.ask_with('{"cf-connecting-ip": "::ffff:10.0.0.1"}'), 'rate_limited',
+          'an IPv4 address written as IPv6 is that IPv4 caller');
+select is(pg_temp.ask_with('{"cf-connecting-ip": "::ffff:10.0.0.9"}'), 'available',
+          'and another IPv4 address written so is another caller');
 select is(pg_temp.ask_with('{"cf-connecting-ip": "10.0.0.1", "x-forwarded-for": "10.0.0.2"}'), 'rate_limited',
           'the address the edge names wins over a forged x-forwarded-for');
 reset role;
