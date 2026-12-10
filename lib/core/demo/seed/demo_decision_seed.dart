@@ -68,10 +68,10 @@ void seedDemoDecisions(FakeEventRepository events, DateTime now) {
       EventType.reservationDelete,
       'member-2',
       {
+        'reservation_id': 'demo-past', // #4813: in the payload, as the server files it
         'starts_at': addCalendarDays(now, -1).toIso8601String(),
         'was_checked_in': false,
       },
-      reservationId: 'demo-past',
       hoursAgo: 8,
     ),
     // Bruno's whole meeting room, held until a validator decides.

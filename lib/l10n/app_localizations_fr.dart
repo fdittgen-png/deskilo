@@ -12350,6 +12350,16 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String eventDecidedAccepted(String what) {
+    return 'Accepté : $what';
+  }
+
+  @override
+  String eventDecidedDeclined(String what) {
+    return 'Refusé : $what';
+  }
+
+  @override
   String get eventEinvoiceNoticeEnded => 'Réglé';
 
   @override
@@ -12578,7 +12588,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String eventReservationDeleteLine(String actor, String date, String state) {
-    return '$actor demande la suppression de la réservation du $date ($state)';
+    return '$actor demande l\'annulation de la réservation du $date ($state)';
   }
 
   @override
@@ -35447,14 +35457,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get reservationDeleteRequestExplain =>
-      'Les réservations passées ou pointées ne sont pas supprimées directement. Un propriétaire ou un admin décidera : le pointage a-t-il simplement été oublié (la réservation reste), ou n\'a-t-elle jamais été utilisée (elle est supprimée) ? En attendant leur décision, la réservation reste inchangée ; rien n\'est remboursé ni supprimé automatiquement.';
+      'Les réservations passées ou pointées ne sont pas annulées directement. Un propriétaire ou un admin décidera : le pointage a-t-il simplement été oublié (la réservation reste), ou n\'a-t-elle jamais été utilisée (elle est supprimée) ? En attendant leur décision, la réservation reste inchangée ; rien n\'est remboursé ni supprimé automatiquement.';
 
   @override
   String get reservationDeleteSubmit => 'Envoyer la demande';
 
   @override
   String get reservationDeleteSubmitted =>
-      'Suppression demandée — un propriétaire ou un admin décidera.';
+      'Annulation demandée — un propriétaire ou un admin décidera.';
 
   @override
   String get reservationEditTimes => 'Modifier l\'horaire';

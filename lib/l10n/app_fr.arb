@@ -7311,6 +7311,8 @@
   "eventCredentialCleared": "{actor} a effacé les identifiants de {provider} ({area}) : {keys}.",
   "eventCredentialReplaced": "{actor} a remplacé les identifiants de {provider} ({area}) : {keys}.",
   "eventCredentialSet": "{actor} a enregistré les identifiants de {provider} ({area}) : {keys}.",
+  "eventDecidedAccepted": "Accepté : {what}",
+  "eventDecidedDeclined": "Refusé : {what}",
   "eventEinvoiceNoticeEnded": "Réglé",
   "eventEinvoiceOutcomeUncertain": "Le résultat d’une facture électronique est inconnu : son envoi s’est arrêté avant qu’une réponse soit enregistrée. Elle n’est pas renvoyée. Vérifiez le relevé de la plateforme, puis réglez-le à la main.",
   "eventEinvoiceStuckPrepared": "Une facture électronique a été préparée et jamais envoyée. Renvoyez-la depuis sa facture, ou laissez-la.",
@@ -7449,7 +7451,7 @@
   "@eventReservationDeleteCheckedIn": {
     "description": "Reservation deletion requests (#492)"
   },
-  "eventReservationDeleteLine": "{actor} demande la suppression de la réservation du {date} ({state})",
+  "eventReservationDeleteLine": "{actor} demande l'annulation de la réservation du {date} ({state})",
   "@eventReservationDeleteLine": {
     "description": "Reservation deletion requests (#492)",
     "placeholders": {
@@ -20466,7 +20468,7 @@
   "@reservationDeleteRequestButton": {
     "description": "Reservation deletion requests (#492)"
   },
-  "reservationDeleteRequestExplain": "Les réservations passées ou pointées ne sont pas supprimées directement. Un propriétaire ou un admin décidera : le pointage a-t-il simplement été oublié (la réservation reste), ou n'a-t-elle jamais été utilisée (elle est supprimée) ? En attendant leur décision, la réservation reste inchangée ; rien n'est remboursé ni supprimé automatiquement.",
+  "reservationDeleteRequestExplain": "Les réservations passées ou pointées ne sont pas annulées directement. Un propriétaire ou un admin décidera : le pointage a-t-il simplement été oublié (la réservation reste), ou n'a-t-elle jamais été utilisée (elle est supprimée) ? En attendant leur décision, la réservation reste inchangée ; rien n'est remboursé ni supprimé automatiquement.",
   "@reservationDeleteRequestExplain": {
     "description": "Reservation deletion requests (#492)"
   },
@@ -20474,7 +20476,7 @@
   "@reservationDeleteSubmit": {
     "description": "Reservation deletion requests (#492)"
   },
-  "reservationDeleteSubmitted": "Suppression demandée — un propriétaire ou un admin décidera.",
+  "reservationDeleteSubmitted": "Annulation demandée — un propriétaire ou un admin décidera.",
   "@reservationDeleteSubmitted": {
     "description": "Reservation deletion requests (#492)"
   },
