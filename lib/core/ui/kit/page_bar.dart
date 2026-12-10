@@ -13,15 +13,18 @@ import '../../theme/app_spacing.dart';
 import 'page_back_button.dart';
 import 'page_title.dart';
 
-/// The bar of a page titled [title], for [Scaffold.appBar].
+/// The bar of a page titled [title], for [Scaffold.appBar]. [impliesBack] false: a page standing beside its list,
+/// with no way back of its own.
 PreferredSizeWidget pageBar(
   BuildContext context, {
   required String title,
   Widget? leading,
   List<Widget> actions = const [],
   PreferredSizeWidget? bottom,
+  bool impliesBack = true,
 }) {
   final impliedBack =
+      impliesBack &&
       leading == null &&
       (ModalRoute.of(context)?.impliesAppBarDismissal ?? false);
   final nothingToShow =
@@ -34,12 +37,19 @@ PreferredSizeWidget pageBar(
   return AppBar(
     title: PageTitle(title),
     // #4618 -- a page reached by a link has a way back where nothing implies one
-    leading: leading ?? PageBackButton.fallback(context),
+    leading: leading ?? (impliesBack ? PageBackButton.fallback(context) : null),
+    // #4795 -- a page standing beside its list has its own close, never a back arrow
+    automaticallyImplyLeading: impliesBack,
     actions: actions,
     bottom: bottom,
   );
 }
 
+/// #4795 slice 1 -- the recipe of a list with an editor task, every records page the same: `pageBar` with one
+/// `pageBarAction` worded "New <thing>" (the page's main action), a `RecordsTable` for the rows, and the editor opened
+/// on the kit's task surface (a sheet on a phone, a dialog or the side panel on the desk). No floating button, no
+/// icon-only "+".
+///
 /// #4492 — the one main action of a page's bar (sheets A1 and B1 of
 /// docs/design/ux-2026-11): filled and worded, never an icon alone, the same
 /// on every records page. [key] is the button's own, so a test and the

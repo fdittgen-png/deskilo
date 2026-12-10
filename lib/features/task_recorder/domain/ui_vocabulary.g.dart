@@ -3821,6 +3821,7 @@ const Set<String> uiKeys = {
   'recipient-suggestion-list',
   'recipient-suggestions',
   'recipient-typeahead',
+  'record-pane-close',
   'recorded-payments',
   'recorded-payments-empty',
   'recorded-payments-more',
