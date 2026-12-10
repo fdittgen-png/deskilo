@@ -73,7 +73,7 @@ Purchases, supplier bills, invoices, credit notes, VAT, accounting exports, anal
 <td width="33%" valign="top">
 <img src="docs/readme/icon-tune.svg" width="44" alt=""><br>
 <b>Run it your way</b><br>
-Business kinds, feature dependencies, roles, reference data, sites and resources, international organizations and configuration import/export.
+Business kinds, feature dependencies, roles, reference data, sites and resources, small organizations with sites in different countries and configuration import/export.
 </td>
 <td width="33%" valign="top">
 <img src="docs/readme/icon-network.svg" width="44" alt=""><br>
