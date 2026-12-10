@@ -15,9 +15,6 @@ import 'lint_sources.dart';
 /// Codes the app does not read, each with its reason. A name here must be
 /// raised by some migration and read by no app file.
 const _notForTheApp = <String, String>{
-  'DKS02':
-      'an assistant\'s setup choice that is no choice (an unknown preset, level or workspace): only the assistant\'s '
-      'setup levels raise it, and the dispatcher answers it as invalid_arguments, as it answered 22023 (#3704, 1141)',
   'DKN02':
       'the person\'s calendar refusing a period that is no period (an end before its start, more than 366 days): the app '
       'only ever asks a week, a month or 30 days (1130)',
@@ -67,7 +64,7 @@ const _notForTheApp = <String, String>{
 
 /// #4415 -- RATCHET: how many codes a person never meets in the app. A new
 /// refusal arrives with its words; this list only shortens.
-const _notForTheAppCeiling = 14; // #4623: DKQ01 is read by the order screens; #4735: DKN02, a guard of the calendar's period; #3704: DKS02, the assistant's setup choice (the dispatcher reads it, never the app)
+const _notForTheAppCeiling = 13; // #4623: DKQ01 is read by the order screens; #4735: DKN02, a guard of the calendar's period
 
 final _raised = RegExp(
   r"errcode\s*=\s*'(DK[A-Z0-9]{3})'"
