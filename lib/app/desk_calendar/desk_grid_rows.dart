@@ -5,8 +5,11 @@
 // and the row itself.
 import 'package:flutter/material.dart';
 
+import '../../core/l10n/context_l10n.dart';
 import '../../core/theme/app_spacing.dart';
+import '../../l10n/app_localizations.dart';
 import 'desk_calendar.dart';
+import 'desk_filter_row.dart' show deskKindWords;
 import 'desk_metrics.dart';
 
 /// One line of a places-down grid: a level's header or a place.
@@ -69,6 +72,14 @@ class DeskGridRow extends StatelessWidget {
   );
 }
 
+/// #4815 -- what a place's row says: its name, and its kind before a name that is a number alone ("Seat 15", never
+/// a bare "15").
+String deskPlaceLabel(AppLocalizations l10n, DeskPlace place) {
+  final seat = place.seat;
+  if (seat == null || !RegExp(r'^\s*\d+\s*$').hasMatch(place.name)) return place.name;
+  return '${deskKindWords(l10n, seat.resourceKind)} ${place.name.trim()}';
+}
+
 /// The name of a place, in the column at a grid's start.
 class DeskPlaceName extends StatelessWidget {
   const DeskPlaceName(this.entry, {super.key});
@@ -87,7 +98,7 @@ class DeskPlaceName extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
           child: Text(
-            header ?? entry.place!.name,
+            header ?? deskPlaceLabel(context.l10n, entry.place!),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: header == null
