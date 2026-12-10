@@ -4,6 +4,7 @@
 // counter_receipt_finalize does (1084): each goods line leaves the main store for the customer, linked to the receipt,
 // in the item's inventory unit; a line the store cannot serve refuses the whole sale and moves nothing; the receipt
 // names the lots the stock gave (none for loose stock), not a lot the stock does not hold.
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/demo_stock_config_commands.dart';
 import 'package:deskilo/core/demo/data/demo_stock_ledger.dart';
 import 'package:deskilo/core/demo/data/demo_till.dart';
@@ -180,7 +181,7 @@ void main() {
           tenders: [TillTender(kind: 'cash', amountMinor: d.totals.grossMinor)],
         ),
         throwsA(
-          isA<PostgrestException>().having((e) => e.code, 'code', 'DKL07'),
+          isA<PostgrestException>().having((e) => e.code, 'code', DkCode.dkl07),
         ),
       );
       expect(ledger.movements.length, before, reason: 'nothing moved');
