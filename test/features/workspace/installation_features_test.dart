@@ -120,7 +120,10 @@ void main() {
     final installation = _Installation({'personalShell': false, 'availabilitySearch': false});
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [installationFeaturesRepositoryProvider.overrideWithValue(installation)],
+        overrides: [
+          installationFeaturesRepositoryProvider.overrideWithValue(installation),
+          sessionStateProvider.overrideWith((ref) => Stream.value('owner')),
+        ],
         child: const MaterialApp(
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,

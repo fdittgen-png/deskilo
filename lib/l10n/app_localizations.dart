@@ -57960,7 +57960,7 @@ abstract class AppLocalizations {
   /// #2833 the service sheet: the terms a public price is compared by
   ///
   /// In en, this message translates to:
-  /// **'A parking space'**
+  /// **'A parking place'**
   String get serviceOfferResourceParking;
 
   /// #2833 the service sheet: the terms a public price is compared by

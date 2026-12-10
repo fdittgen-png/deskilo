@@ -36354,7 +36354,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get serviceOfferResourceOffice => 'An office';
 
   @override
-  String get serviceOfferResourceParking => 'A parking space';
+  String get serviceOfferResourceParking => 'A parking place';
 
   @override
   String get serviceOfferTermsHint =>

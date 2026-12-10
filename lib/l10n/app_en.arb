@@ -47375,7 +47375,7 @@
   "@serviceOfferResourceOffice": {
     "description": "#2833 the service sheet: the terms a public price is compared by"
   },
-  "serviceOfferResourceParking": "A parking space",
+  "serviceOfferResourceParking": "A parking place",
   "@serviceOfferResourceParking": {
     "description": "#2833 the service sheet: the terms a public price is compared by"
   },
