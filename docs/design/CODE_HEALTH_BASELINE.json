@@ -7,7 +7,6 @@
 
       "lib/app/routes/money_routes.dart": 524,
 
-      "lib/core/backend/secondary_federation.dart": 528,
 
       "lib/core/ui/canvas_controls.dart": 504,
 
@@ -968,7 +967,6 @@
     {"id":"lib/app/route_policy.dart#resolveDestination(RouteRequest request,RouteFacts facts)","cog":30,"cyc":39,"len":120,"params":2},
     {"id":"lib/core/backend/connection_outcome.dart#classifyConnectionError(Object error,{required String source,bool afterSend})","cog":23,"cyc":27,"len":55,"params":3},
     {"id":"lib/core/backend/native_federation_flow.dart#NativeFederationFlow.complete(Uri callback)","cog":25,"cyc":28,"len":116,"params":1},
-    {"id":"lib/core/backend/secondary_federation.dart#SecondaryFederation.complete(Uri uri)","cog":25,"cyc":27,"len":106,"params":1},
     {"id":"lib/core/cache/cached_fetch.dart#cachedFetch({required CacheStore cache,required String key,required Duration ttl,required CacheReadMode mode,required Future<Object?> Function() fetchRaw,required T Function(Object? payload) parse,bool Function(Object? payload)? cacheable})","cog":21,"cyc":14,"len":91,"params":7},
     {"id":"lib/core/demo/data/book_profile_repository.dart#FakeBookProfileRepository.saveBookMapping({required String workspaceId,required String issuerSiteId,required BookRole role,required String accountId,required DateTime effectiveFrom,required int expectedRevision,String? qualifier})","cog":6,"cyc":8,"len":36,"params":7},
     {"id":"lib/core/demo/data/booking_right_reservations.dart#RightsCheckedReservationRepository.create({required String workspaceId,String? seatId,String? deskId,String? officeId,String? levelId,required DateTime startsAt,required DateTime endsAt,bool checkIn,String? requestId})","cog":1,"cyc":2,"len":25,"params":9},

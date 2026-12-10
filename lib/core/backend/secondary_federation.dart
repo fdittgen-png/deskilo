@@ -43,40 +43,9 @@ import 'identity_connect.dart';
 import 'installation_auth_storage.dart';
 import 'native_federation_flow.dart' show NativeFederationFlow;
 import 'schema_version.dart' show isMissingFunction;
+import 'secondary_federation_identity.dart';
 
 export 'identity_connect.dart';
-
-/// The person's identity at the authority, read from this app's server.
-/// Null when this server does not say (an anonymous or federated account
-/// without a provider subject): connecting by identity is then refused.
-Future<CanonicalIdentity?> _canonicalIdentityOf(SupabaseClient active) async {
-  final user = active.auth.currentUser;
-  if (user == null) return null;
-  final authority = FederationAuthority.parse(
-    await active.rpc<Object?>(ServerRpc.publicIdentityAuthority),
-  );
-  if (authority != null) {
-    // A federated server: the person's subject is their Deskilo identity.
-    final sub = deskiloSubjectOf(user);
-    return sub == null ? null : CanonicalIdentity(authority.issuer, sub);
-  }
-  // This server is its own identity authority: other servers that accept
-  // it as their Deskilo provider see this account's id as the subject.
-  return CanonicalIdentity(
-    '${Uri.parse(active.rest.url).origin}/auth/v1',
-    user.id,
-  );
-}
-
-/// #2562 C1b -- the personal session a flow was started in: the account
-/// AND its sign-in. Signing out and in again (even as the same person)
-/// starts another epoch, and a browser return of the earlier one is
-/// refused before anything is exchanged. A token refresh is the same epoch.
-String? _personalEpochOf(SupabaseClient active) {
-  final user = active.auth.currentUser;
-  if (user == null) return null;
-  return '${user.id}\n${user.lastSignInAt ?? ''}';
-}
 
 /// One callback intent: the captured target (inside [readiness]) and the
 /// personal epoch (account and sign-in) it was begun in.
@@ -93,7 +62,7 @@ class _Pending {
   final AuthCallbackGuard guard;
   final IdentityConnectReadiness readiness;
 
-  /// Names the account too: see [_personalEpochOf].
+  /// Names the account too: see [personalEpochOf].
   final String epoch;
 }
 
@@ -169,7 +138,7 @@ class SecondaryFederation implements IdentityConnector {
     final endpoint = _canonical(target);
     final CanonicalIdentity? identity;
     try {
-      identity = await _canonicalIdentityOf(active);
+      identity = await canonicalIdentityOf(active);
     } on Object catch (e, st) {
       TraceLogger.instance.warn(
         'connections',
@@ -236,7 +205,7 @@ class SecondaryFederation implements IdentityConnector {
   @override
   Future<String> begin(SecondaryConnectIntent intent) async {
     final account = active.auth.currentUser?.id;
-    final epoch = _personalEpochOf(active);
+    final epoch = personalEpochOf(active);
     if (account == null || epoch == null) {
       throw const FederationStartFailure(FederationFailure.wrongAccount);
     }
@@ -264,7 +233,7 @@ class SecondaryFederation implements IdentityConnector {
         redirectTo: redirect,
         scopes: 'openid profile',
       );
-      if (_personalEpochOf(active) != epoch) {
+      if (personalEpochOf(active) != epoch) {
         throw const FederationStartFailure(FederationFailure.wrongAccount);
       }
       _pending = _Pending(flow, intent, guard, readiness, epoch);
@@ -328,9 +297,7 @@ class SecondaryFederation implements IdentityConnector {
       final authority = FederationAuthority.parse(
         await client.rpc<Object?>(ServerRpc.publicIdentityAuthority),
       );
-      if (authority?.issuer != pending.readiness.authority.issuer ||
-          authority?.installationId !=
-              pending.readiness.authority.installationId) {
+      if (!sameFederationAuthority(authority, pending.readiness.authority)) {
         throw const _Refused(FederationFailure.incompatibleServer);
       }
       // The SAME person at the SAME authority — never an e-mail match.
@@ -340,9 +307,7 @@ class SecondaryFederation implements IdentityConnector {
       final binding = await client.rpc<Object?>(ServerRpc.finalizeIdentityBinding);
       final refusal = federationFailureFromBinding(binding);
       if (refusal != null) throw _Refused(refusal);
-      if (binding is! Map ||
-          binding['issuer'] != authority!.issuer ||
-          binding['installation_id'] != authority.installationId) {
+      if (!bindingNamesAuthority(binding, authority!)) {
         throw const _Refused(FederationFailure.incompatibleServer);
       }
       if (_pending?.flow != flow) throw const _Refused();
@@ -400,7 +365,7 @@ class SecondaryFederation implements IdentityConnector {
   }
 
   bool _sameSignIn(_Pending pending) =>
-      _personalEpochOf(active) == pending.epoch;
+      personalEpochOf(active) == pending.epoch;
 
   /// #2562 C1b -- adopts [session] into the pool under the canonical
   /// identity and the verified installation; a refusal there keeps nothing.
@@ -431,17 +396,9 @@ class SecondaryFederation implements IdentityConnector {
       );
       // A target that refused or ended the session is a refusal with its
       // own next step; only this device failing to keep it is notSaved.
-      return switch (failure.reason) {
-        ConnectionFailureReason.expired =>
-          _failed(pending, FederationFailure.expired),
-        ConnectionFailureReason.changedIdentity ||
-        ConnectionFailureReason.unsupported =>
-          _failed(pending, FederationFailure.incompatibleServer),
-        ConnectionFailureReason.denied =>
-          _failed(pending, FederationFailure.refused),
-        ConnectionFailureReason.cancelled =>
-          _failed(pending, FederationFailure.wrongAccount),
-        _ => SecondaryConnectEvent(
+      return switch (federationFailureOfConnection(failure.reason)) {
+        final FederationFailure refused => _failed(pending, refused),
+        null => SecondaryConnectEvent(
           pending.flow,
           pending.intent,
           SecondaryConnectStatus.notSaved,
