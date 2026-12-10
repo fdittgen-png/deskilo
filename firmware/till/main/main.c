@@ -9,6 +9,7 @@
 #include "board.h"
 #include "cfg.h"
 #include "esp_ota_ops.h"
+#include "ota_update.h"
 #include "esp_log.h"
 #include "esp_system.h"
 #include "esp_timer.h"
@@ -169,7 +170,9 @@ static void link_until_selling(void) {
     for (;;) {
         if (s_link == LINK_ENROLL || s_link == LINK_PENDING) {
             reason[0] = 0;
-            if (api_status(status, sizeof status, reason, sizeof reason)) {
+            bool answered = api_status(status, sizeof status, reason, sizeof reason);
+            if (answered || (reason[0] && strcmp(reason, "uncertain") != 0)) ota_server_answered();   // #4460: a refusal answers too
+            if (answered) {
                 link_t l = link_of_status(status);
                 if (l != s_link || l != LINK_PENDING) set_link(l);
             } else if (!strcmp(reason, "uncertain")) { vTaskDelay(pdMS_TO_TICKS(3000)); continue; }
@@ -446,6 +449,21 @@ static void kiosk_loop(void) {
     }
 }
 
+// #4460 -- what holds a restart into a new image: a payment sent or kept and not settled, a basket or a payment screen the
+// person is in. The drawer is never driven by this firmware (board.c), so no pulse waits.
+static void ota_guard(up_guard_t *g) {
+    if (strcmp(g_cfg.role, "till") != 0) return;
+    pending_t p;
+    bool kept = pending_load(&p);
+    xSemaphoreTake(s_lock, portMAX_DELAY);
+    int phase = S.phase;
+    xSemaphoreGive(s_lock);
+    g->payment_in_flight = phase == PH_PAYING;
+    g->intent_unresolved = kept || phase == PH_UNCERTAIN || phase == PH_BLOCKED;
+    g->ui_busy = phase != PH_SELL || s_local.n > 0;
+    g->reconciled = !kept;
+}
+
 static void net_task(void *arg) {
     static roll_t roll;
     static product_t prods[MAX_PRODUCTS];
@@ -455,6 +473,7 @@ static void net_task(void *arg) {
     set_status(T(S_ST_WIFI));
     if (net_connect(g_cfg.nets, g_cfg.n_nets) != ESP_OK) { trace("Wi-Fi or time failed"); set_status("Wi-Fi or time failed: check Settings"); vTaskDelete(NULL); }
     trace("Wi-Fi up");
+    ota_start(ota_guard);   // #4460: a build with a trusted key looks for updates; any other never does
     set_link(LINK_ENROLL);
     link_until_selling();
     xSemaphoreTake(s_lock, portMAX_DELAY); S.online = true; xSemaphoreGive(s_lock);
@@ -759,6 +778,7 @@ static void refresh_cb(lv_timer_t *t) {
 
 void app_main(void) {
     trace_init();
+    ota_boot();   // #4460: whether this image is on trial, before anything else is judged
     ESP_ERROR_CHECK(cfg_load());
     // #4761 -- a board with a keypad whose use the app chose starts as that use; the server's answer still decides
     if (BOARD_HAS_TOUCH && !strcmp(g_cfg.role, "auto")) {
@@ -770,7 +790,9 @@ void app_main(void) {
         }
     }
     strings_set_lang(g_cfg.lang);
-    if (pending_init() != ESP_OK) {   // the attempts area unreadable: a pending payment may be in it, so nothing is sold
+    bool records = true;   // #4460: what an image on trial must read (ota_local_checks)
+    if (pending_init() != ESP_OK) {
+        records = false;   // the attempts area unreadable: a pending payment may be in it, so nothing is sold
         trace("the payment store cannot be read: nothing is sold until it is looked at");
         S.phase = PH_BLOCKED;
     }
@@ -782,7 +804,7 @@ void app_main(void) {
         device_pairing_payload(&s_device, BOARD_PROFILE, esp_app_get_description()->version, "", s_pairing, sizeof s_pairing);
         device_readable_code(&s_device, BOARD_PROFILE_CODE, s_readable);
         trace("device %.8s, code %s", s_device.id, s_device.fingerprint);
-    } else trace("the device identity cannot be read: the board shows no pairing code");
+    } else { records = false; trace("the device identity cannot be read: the board shows no pairing code"); }
     lv_init();
     static lv_color_t buf1[BOARD_LCD_W * BUF_LINES], buf2[BOARD_LCD_W * BUF_LINES];
     lv_disp_draw_buf_init(&s_draw, buf1, buf2, BOARD_LCD_W * BUF_LINES);
@@ -836,9 +858,9 @@ void app_main(void) {
     boot_button_init(&s_boot);
     lv_timer_create(boot_cb, 100, NULL);
     board_backlight(true);
-    // #4474: the screens are up, so this image works: an update that never got here is rolled back at the next start
-    esp_err_t valid = esp_ota_mark_app_valid_cancel_rollback();
-    if (valid != ESP_OK) trace("this image could not be marked as working: %s", esp_err_to_name(valid));
+    // #4474: the screens are up, so this image works: an update that never got here is rolled back at the next start.
+    // #4460: an image on trial also waits for the server's answer within bounded attempts (ota_update.h)
+    ota_local_checks(records, true, s_indev.read_cb != NULL);
     ESP_LOGI(TAG, "up (%s, %s): free heap %lu", g_cfg.role[0] ? g_cfg.role : "no settings", esp_app_get_description()->version,
              (unsigned long)esp_get_free_heap_size());
     for (;;) {
