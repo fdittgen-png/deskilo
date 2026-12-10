@@ -360,7 +360,8 @@ int api_tag(tag_item_t *out, char *why_reason, int reason_cap) {
         const cJSON *nm = cJSON_IsObject(it) ? cJSON_GetObjectItem(it, "name") : NULL;
         const cJSON *cur = cJSON_IsObject(it) ? cJSON_GetObjectItem(it, "currency") : NULL;
         int64_t price;
-        if (!cJSON_IsObject(it)) got = 0;
+        // #4472 -- no item: none chosen (0), or the chosen one is no longer sold (2), as the answer's `chosen` says
+        if (!cJSON_IsObject(it)) got = cJSON_IsTrue(cJSON_GetObjectItem(j, "chosen")) ? 2 : 0;
         else if (cJSON_IsString(nm) && cJSON_IsString(cur) && pay_minor_from_json(cJSON_GetObjectItem(it, "price_minor"), &price) && price >= 0) {
             utf8_copy(out->name, sizeof out->name, nm->valuestring);
             snprintf(out->currency, sizeof out->currency, "%s", cur->valuestring);

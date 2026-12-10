@@ -38771,6 +38771,67 @@ class AppLocalizationsEn extends AppLocalizations {
       'The lines and their VAT are carried over from the regrouped invoices; the VAT declaration counts the originals once.';
 
   @override
+  String get setupAdditionCarnets => 'Carnets';
+
+  @override
+  String get setupAdditionCarnetsDesc =>
+      'Prepaid carnets of visits, sold and used.';
+
+  @override
+  String setupAdditionConflict(String features) {
+    return 'It needs first: $features';
+  }
+
+  @override
+  String get setupAdditionCustom =>
+      'Custom: some of its features are on, some off; it stays as it is until you switch it.';
+
+  @override
+  String get setupAdditionDoorTablet => 'A tablet at the door';
+
+  @override
+  String get setupAdditionDoorTabletDesc =>
+      'Members sign in at the door with a badge, a QR code or their photo.';
+
+  @override
+  String get setupAdditionGuestPasses => 'Guest passes';
+
+  @override
+  String get setupAdditionGuestPassesDesc => 'Passes for guests of members.';
+
+  @override
+  String get setupAdditionPaymentReminders => 'Payment reminders';
+
+  @override
+  String get setupAdditionPaymentRemindersDesc =>
+      'Reminders for unpaid invoices, on a schedule, by e-mail.';
+
+  @override
+  String get setupAdditionReportDesign => 'Report design';
+
+  @override
+  String get setupAdditionReportDesignDesc =>
+      'Your own layouts and texts for invoices and letters.';
+
+  @override
+  String get setupAdditionStock => 'Stock';
+
+  @override
+  String get setupAdditionStockDesc =>
+      'Goods kept in stock: lots, counts, labels and deliveries.';
+
+  @override
+  String get setupAdditionSuggested =>
+      'Suggested with your invoices: switch it on if you need it.';
+
+  @override
+  String get setupAdditionUnsupported =>
+      'Not known to this version of the app: kept as it is.';
+
+  @override
+  String get setupAdditionsTitle => 'Additions';
+
+  @override
   String get setupAdvancedSettings => 'Advanced settings';
 
   @override

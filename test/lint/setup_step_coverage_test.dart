@@ -190,6 +190,8 @@ const _switches = <WorkspaceFeature>{
 Set<WorkspaceFeature> _levelled() => {
   for (final levels in setupLevels.values)
     for (final level in levels) ...level.features,
+  // #3704 -- a feature of an addition is a configured choice too
+  for (final a in setupAdditions) ...a.features,
 };
 
 Set<WorkspaceFeature> _withoutStep() => _levelled().difference({

@@ -435,6 +435,7 @@
   "setup.features.off": "Disattivare non cancella nulla",
   "setup.features.maturity": "Beta, Non valutata e la domanda prima di attivare",
   "setup.features.profiles": "Tre punti di partenza",
+  "setup.features.additions": "Aggiunte accanto ai livelli",
   "setup.features.profile-tiny": "Pochi posti condivisi",
   "setup.features.profile-association": "Un’associazione con una sala",
   "setup.features.profile-invoicing": "Un coworking che fattura",

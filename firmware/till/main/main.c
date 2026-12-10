@@ -361,6 +361,7 @@ static void tag_loop(void) {
         xSemaphoreTake(s_lock, portMAX_DELAY);
         if (got == 1) { S.tag = t; S.has_tag = true; S.tag_stale_min = -1; S.status[0] = 0; }
         else if (got == 0) { S.has_tag = false; S.tag_stale_min = -1; snprintf(S.status, sizeof S.status, "%s", T(S_ST_TAG_NONE)); }
+        else if (got == 2) { S.has_tag = false; S.tag_stale_min = -1; snprintf(S.status, sizeof S.status, "%s", T(S_ST_TAG_GONE)); }   // #4472
         else if (!strcmp(why, "purpose_till")) { S.has_tag = false; snprintf(S.status, sizeof S.status, "%s", T(S_ST_TAG_TILL)); }
         else if (S.has_tag) { S.tag_stale_min = stale; snprintf(S.status, sizeof S.status, T(S_ST_TAG_STALE), stale); }
         else snprintf(S.status, sizeof S.status, "%s", why);
