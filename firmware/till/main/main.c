@@ -817,7 +817,7 @@ void app_main(void) {
     bool calibrate = BOARD_HAS_TOUCH && board_boot_button();   // BOOT held at start on a touch board: calibrate first
     bool identity = device_identity(&s_device) == ESP_OK;
     // #4466 -- a board not set up offers its setup link with a new proof at every start; the QR carries it
-    bool offer_link = identity && !cfg_complete();
+    bool offer_link = identity && !cfg_complete() && prov_available();
     if (offer_link) {
         uint8_t raw[8];
         esp_fill_random(raw, sizeof raw);

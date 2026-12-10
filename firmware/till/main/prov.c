@@ -1,5 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include "prov.h"
+#include "sdkconfig.h"
+
+#if CONFIG_SOC_WIFI_SUPPORTED
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -112,3 +115,12 @@ esp_err_t prov_start(const char *service, const char *pop, void (*on_state)(prov
     if (e == ESP_OK) { trace("setup link open: %s", service); tell(PROV_OPEN); }
     return e;
 }
+
+bool prov_available(void) { return true; }
+
+#else
+// #4466 -- a board whose Wi-Fi is a companion chip (the CrowPanel P4's ESP32-C6 through esp_hosted) has no local
+// provisioning in this ESP-IDF: it offers no setup link and its QR names no proof (slice 2 measures Bluetooth there)
+bool prov_available(void) { return false; }
+esp_err_t prov_start(const char *service, const char *pop, void (*on_state)(prov_state_t s)) { return ESP_ERR_NOT_SUPPORTED; }
+#endif
