@@ -7826,6 +7826,14 @@
   "@blockedPeopleTitle": {
     "description": "Shown as a title in blocked people card (me)."
   },
+  "blockedUnblockFailed": "This person could not be unblocked. Try again.",
+  "@blockedUnblockFailed": {
+    "description": "#4810 error when unblocking a person failed."
+  },
+  "blockedUnnamed": "Unnamed person",
+  "@blockedUnnamed": {
+    "description": "#4810 a blocked person whose name is unknown, instead of their id."
+  },
   "boardCashierAsks": "Asks for a cashier",
   "@boardCashierAsks": {
     "description": "#4517 a cashier authorizes a till board"
@@ -21656,9 +21664,25 @@
   "@groupMakeAdmin": {
     "description": "workspace groups: rename, description, admins, info"
   },
+  "groupNameLabel": "Name",
+  "@groupNameLabel": {
+    "description": "#4810 the label of a group's name field."
+  },
+  "groupNameNeeded": "Give the group a name.",
+  "@groupNameNeeded": {
+    "description": "#4810 a group name left blank."
+  },
+  "groupNameTaken": "A group already has this name.",
+  "@groupNameTaken": {
+    "description": "#4810 a group name another group (one of mine, Favorites or Other) already has."
+  },
   "groupNeedsPeople": "Add at least one person.",
   "@groupNeedsPeople": {
     "description": "messenger: creating a group of people"
+  },
+  "groupNewTitle": "New group",
+  "@groupNewTitle": {
+    "description": "#4810 title of the dialog that creates one of my groups."
   },
   "groupPeople": "People in the group",
   "@groupPeople": {
@@ -32516,6 +32540,34 @@
   "@meCalendarFeedActive": {
     "description": "#4735 M2 the person has an address"
   },
+  "meCalendarFeedAskFullBody": "Anyone with your calendar address will read every titled date and the businesses' names.",
+  "@meCalendarFeedAskFullBody": {
+    "description": "#4808 what switching to full detail shows, and to whom."
+  },
+  "meCalendarFeedAskFullConfirm": "Show details",
+  "@meCalendarFeedAskFullConfirm": {
+    "description": "#4808 confirms switching the feed to full detail."
+  },
+  "meCalendarFeedAskFullTitle": "Show every detail?",
+  "@meCalendarFeedAskFullTitle": {
+    "description": "#4808 confirmation before an active feed switches from busy to full detail."
+  },
+  "meCalendarFeedAskRemoveBody": "Every calendar subscribed to it stops receiving your dates.",
+  "@meCalendarFeedAskRemoveBody": {
+    "description": "#4808 what removing the address breaks."
+  },
+  "meCalendarFeedAskRemoveTitle": "Remove the address?",
+  "@meCalendarFeedAskRemoveTitle": {
+    "description": "#4808 confirmation before the feed address is removed."
+  },
+  "meCalendarFeedAskRenewBody": "Calendars subscribed with the old address stop receiving your dates until they subscribe again with the new one.",
+  "@meCalendarFeedAskRenewBody": {
+    "description": "#4808 what renewing the address breaks."
+  },
+  "meCalendarFeedAskRenewTitle": "Make a new address?",
+  "@meCalendarFeedAskRenewTitle": {
+    "description": "#4808 confirmation before the feed address is renewed."
+  },
   "meCalendarFeedBusyWord": "Busy",
   "@meCalendarFeedBusyWord": {
     "description": "#4735 M2 the title every busy time carries in the other calendar"
@@ -33053,6 +33105,10 @@
   "@meMeetingDecline": {
     "description": "#4735 M3 the meeting sheet: a guest declines"
   },
+  "meMeetingEndDay": "Ends on",
+  "@meMeetingEndDay": {
+    "description": "#4805 the day a meeting ends, when it runs past midnight or over several days."
+  },
   "meMeetingEndsAfter": "A meeting ends after it starts, within a week.",
   "@meMeetingEndsAfter": {
     "description": "#4735 M3 the meeting form: the end is before the start or over a week later"
@@ -33078,9 +33134,9 @@
       }
     }
   },
-  "meMeetingGone": "This meeting is no longer in your calendar.",
+  "meMeetingGone": "This meeting is no longer there: it was called off or removed meanwhile.",
   "@meMeetingGone": {
-    "description": "#4735 M3 the meeting sheet: the meeting is not there for the person any more (a block, never theirs)"
+    "description": "#4806 refusal: the meeting was called off or removed meanwhile."
   },
   "meMeetingGuestSearch": "Search by name",
   "@meMeetingGuestSearch": {
@@ -33168,6 +33224,10 @@
   "meMeetingTooLong": "This is too long.",
   "@meMeetingTooLong": {
     "description": "#4735 M3 the meeting form: a field over its length"
+  },
+  "meMeetingTooMany": "You have as many meetings to come as can be kept. Remove one before adding another.",
+  "@meMeetingTooMany": {
+    "description": "#4806 refusal: the person has the most upcoming meetings the server keeps; retrying cannot help."
   },
   "meMeetingTooManyGuests": "At most 50 guests.",
   "@meMeetingTooManyGuests": {
@@ -33532,6 +33592,72 @@
   "meUtilityHelp": "Help and assistant",
   "@meUtilityHelp": {
     "description": "#2552 utility of the personal shell: the guide and the task assistant."
+  },
+  "meWaitingGiveUp": "Give up",
+  "@meWaitingGiveUp": {
+    "description": "#3634 Me Next up: the button that leaves the waiting list or declines an offered place"
+  },
+  "meWaitingGiveUpConfirm": "Give up your place for {what} at {business}, {when}?",
+  "@meWaitingGiveUpConfirm": {
+    "description": "#3634 Me Next up: the question before leaving a waiting list: the class, the business and its day and time",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      },
+      "business": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "meWaitingGivenUp": "You gave up your place for {what}",
+  "@meWaitingGivenUp": {
+    "description": "#3634 Me Next up: said once the person left a waiting list, naming the class",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "meWaitingOfferedUntil": "A place is held for you until {time}",
+  "@meWaitingOfferedUntil": {
+    "description": "#3634 Me Next up: a place offered to the person from the waiting list, held until a time of the business's day",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "meWaitingPosition": "No. {position} on the waiting list",
+  "@meWaitingPosition": {
+    "description": "#3634 Me Next up: a place on a class's waiting list; position is its rank, already written as a number",
+    "placeholders": {
+      "position": {
+        "type": "String"
+      }
+    }
+  },
+  "meWaitingTake": "Take the place",
+  "@meWaitingTake": {
+    "description": "#3634 Me Next up: the button that takes an offered place"
+  },
+  "meWaitingTaken": "Booked: {what} at {business}",
+  "@meWaitingTaken": {
+    "description": "#3634 Me Next up: said once an offered place is booked, naming the class and the business",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      },
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "meWaitingTitle": "Waiting for a place",
+  "@meWaitingTitle": {
+    "description": "#3634 Me Next up: the heading of the places the person waits for or is offered"
   },
   "meWelcomeSubtitle": "What are you looking for?",
   "@meWelcomeSubtitle": {
@@ -40851,6 +40977,10 @@
   "publicPersonUnavailable": "This profile is not public.",
   "@publicPersonUnavailable": {
     "description": "Shown as the title in public person screen (me)."
+  },
+  "publicProfileChangeFailed": "Your public profile could not be changed. Try again.",
+  "@publicProfileChangeFailed": {
+    "description": "#4810 error when publishing or withdrawing the public profile failed."
   },
   "publicProfileContacts": "Contact options",
   "@publicProfileContacts": {

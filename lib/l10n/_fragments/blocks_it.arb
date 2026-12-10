@@ -12,5 +12,7 @@
       }
     }
   },
-  "blockPersonDone": "Bloccata."
+  "blockPersonDone": "Bloccata.",
+  "blockedUnblockFailed": "Non è stato possibile sbloccare questa persona. Riprovi.",
+  "blockedUnnamed": "Persona senza nome"
 }

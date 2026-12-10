@@ -16,5 +16,12 @@
   "meCalendarFeedRotateDesc": "L'adresse actuelle cesse de fonctionner : abonnez-vous de nouveau avec la nouvelle.",
   "meCalendarFeedRevoke": "Supprimer l'adresse",
   "meCalendarFeedNoBackend": "Cette installation fonctionne sans serveur : il n'y a pas d'adresse à laquelle s'abonner.",
-  "meCalendarFeedBusyWord": "Occupé"
+  "meCalendarFeedBusyWord": "Occupé",
+  "meCalendarFeedAskFullTitle": "Afficher tous les détails ?",
+  "meCalendarFeedAskFullBody": "Toute personne qui a l’adresse de votre calendrier lira chaque date avec son titre et le nom des entreprises.",
+  "meCalendarFeedAskFullConfirm": "Afficher les détails",
+  "meCalendarFeedAskRenewTitle": "Créer une nouvelle adresse ?",
+  "meCalendarFeedAskRenewBody": "Les calendriers abonnés avec l’ancienne adresse ne reçoivent plus vos dates tant qu’ils ne se réabonnent pas avec la nouvelle.",
+  "meCalendarFeedAskRemoveTitle": "Supprimer l’adresse ?",
+  "meCalendarFeedAskRemoveBody": "Chaque calendrier qui y est abonné ne reçoit plus vos dates."
 }

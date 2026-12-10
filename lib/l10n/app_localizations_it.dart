@@ -5980,6 +5980,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get blockedPeopleTitle => 'Persone bloccate';
 
   @override
+  String get blockedUnblockFailed =>
+      'Non è stato possibile sbloccare questa persona. Riprovi.';
+
+  @override
+  String get blockedUnnamed => 'Persona senza nome';
+
+  @override
   String get boardCashierAsks => 'Chiede un cassiere';
 
   @override
@@ -16549,7 +16556,19 @@ class AppLocalizationsIt extends AppLocalizations {
   String get groupMakeAdmin => 'Nomina admin';
 
   @override
+  String get groupNameLabel => 'Nome';
+
+  @override
+  String get groupNameNeeded => 'Dia un nome al gruppo.';
+
+  @override
+  String get groupNameTaken => 'Un gruppo ha già questo nome.';
+
+  @override
   String get groupNeedsPeople => 'Aggiunga almeno una persona.';
+
+  @override
+  String get groupNewTitle => 'Nuovo gruppo';
 
   @override
   String get groupPeople => 'Persone del gruppo';
@@ -24941,6 +24960,30 @@ class AppLocalizationsIt extends AppLocalizations {
   String get meCalendarFeedActive => 'Il Suo indirizzo è attivo.';
 
   @override
+  String get meCalendarFeedAskFullBody =>
+      'Chiunque abbia l’indirizzo del suo calendario leggerà ogni data con il titolo e il nome delle attività.';
+
+  @override
+  String get meCalendarFeedAskFullConfirm => 'Mostra i dettagli';
+
+  @override
+  String get meCalendarFeedAskFullTitle => 'Mostrare tutti i dettagli?';
+
+  @override
+  String get meCalendarFeedAskRemoveBody =>
+      'Ogni calendario abbonato non riceve più le sue date.';
+
+  @override
+  String get meCalendarFeedAskRemoveTitle => 'Rimuovere l’indirizzo?';
+
+  @override
+  String get meCalendarFeedAskRenewBody =>
+      'I calendari abbonati con il vecchio indirizzo non ricevono più le sue date finché non si abbonano a quello nuovo.';
+
+  @override
+  String get meCalendarFeedAskRenewTitle => 'Creare un nuovo indirizzo?';
+
+  @override
   String get meCalendarFeedBusyWord => 'Occupato';
 
   @override
@@ -25345,6 +25388,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get meMeetingDecline => 'Rifiuti';
 
   @override
+  String get meMeetingEndDay => 'Termina il';
+
+  @override
   String get meMeetingEndsAfter =>
       'Una riunione finisce dopo l\'inizio, entro una settimana.';
 
@@ -25359,7 +25405,8 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get meMeetingGone => 'Questa riunione non è più nel Suo calendario.';
+  String get meMeetingGone =>
+      'Questa riunione non c’è più: è stata annullata o rimossa nel frattempo.';
 
   @override
   String get meMeetingGuestSearch => 'Cerchi per nome';
@@ -25430,6 +25477,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get meMeetingTooLong => 'È troppo lungo.';
+
+  @override
+  String get meMeetingTooMany =>
+      'Ha già il numero massimo di riunioni in programma. Ne rimuova una prima di aggiungerne un’altra.';
 
   @override
   String get meMeetingTooManyGuests => 'Al massimo 50 ospiti.';
@@ -25712,6 +25763,40 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get meUtilityHelp => 'Aiuto e assistente';
+
+  @override
+  String get meWaitingGiveUp => 'Rinuncia';
+
+  @override
+  String meWaitingGiveUpConfirm(String what, String business, String when) {
+    return 'Rinunciare al suo posto per $what presso $business, $when?';
+  }
+
+  @override
+  String meWaitingGivenUp(String what) {
+    return 'Ha rinunciato al suo posto per $what';
+  }
+
+  @override
+  String meWaitingOfferedUntil(String time) {
+    return 'Un posto è riservato per lei fino alle $time';
+  }
+
+  @override
+  String meWaitingPosition(String position) {
+    return 'N. $position nella lista d’attesa';
+  }
+
+  @override
+  String get meWaitingTake => 'Prendi il posto';
+
+  @override
+  String meWaitingTaken(String what, String business) {
+    return 'Prenotato: $what presso $business';
+  }
+
+  @override
+  String get meWaitingTitle => 'In attesa di un posto';
 
   @override
   String get meWelcomeSubtitle => 'Che cosa cerca?';
@@ -31418,6 +31503,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get publicPersonUnavailable => 'Questo profilo non è pubblico.';
+
+  @override
+  String get publicProfileChangeFailed =>
+      'Non è stato possibile modificare il suo profilo pubblico. Riprovi.';
 
   @override
   String get publicProfileContacts => 'Opzioni di contatto';

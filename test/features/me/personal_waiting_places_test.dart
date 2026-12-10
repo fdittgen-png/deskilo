@@ -1,0 +1,173 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #3634 PR 3b -- a waiting place is its own row under Next up, never a commitment: it names its class, business and
+// day; giving it up asks first, naming all three, and goes to the place's own host; an offered place can be taken for
+// the person's membership there; the rows stay readable at 320 and 390 wide.
+import 'package:deskilo/core/data/host_composition.dart';
+import 'package:deskilo/core/data/host_read.dart';
+import 'package:deskilo/core/i18n/app_format.dart';
+import 'package:deskilo/features/me/application/personal_commitments.dart';
+import 'package:deskilo/features/me/domain/personal_commitment.dart';
+import 'package:deskilo/features/me/presentation/personal_waiting_places.dart';
+import 'package:deskilo/features/sessions/domain/my_sessions.dart';
+import 'package:deskilo/features/sessions/domain/session_booking.dart';
+import 'package:deskilo/features/sessions/providers/my_sessions_providers.dart';
+import 'package:deskilo/l10n/app_localizations.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+final _now = DateTime.utc(2026, 12, 10, 9);
+const _studio = PersonalSource(installationId: 'inst-studio', workspaceIds: ['ws-studio'], labels: ['Studio Brighton']);
+const _format = AppFormat(locale: 'en', currencyCode: 'GBP');
+
+MySessionItem _row(String id, SessionBookingState state, {int? position, DateTime? offeredUntil, int inHours = 30}) =>
+    MySessionItem(
+      id: id,
+      workspaceId: 'ws-studio',
+      workspaceName: 'Studio Brighton',
+      sessionId: 'session-$id',
+      serviceId: 'service-yoga',
+      serviceName: 'Yoga Flow',
+      practitionerName: 'Dalia Okafor',
+      roomName: 'Studio A',
+      startsAt: _now.add(Duration(hours: inHours)),
+      endsAt: _now.add(Duration(hours: inHours + 1)),
+      state: state,
+      stateWire: state.wire,
+      canCheckIn: false,
+      memberId: 'member-bruno',
+      waitingPosition: position,
+      offeredUntil: offeredUntil,
+    );
+
+MySessionsComposition _composed(List<MySessionItem> items) => MySessionsComposition([
+  HostSlot.firstPage(_studio, MySessionsPage(items: items, next: null, hasMore: false, zones: const {'ws-studio': 'Europe/London'})),
+]);
+
+class _Port implements SessionBookingPort {
+  final calls = <String>[];
+
+  @override
+  Future<SessionBookingAnswer> cancel(String workspaceId, {required String requestId, required String bookingId}) async {
+    calls.add('cancel $workspaceId $bookingId');
+    return SessionBookingAnswer(bookingId: bookingId, state: SessionBookingState.cancelled);
+  }
+
+  @override
+  Future<SessionBookingAnswer> book(
+    String workspaceId, {
+    required String requestId,
+    required String sessionId,
+    required String memberId,
+  }) async {
+    calls.add('book $workspaceId $sessionId $memberId');
+    return const SessionBookingAnswer(bookingId: 'b', state: SessionBookingState.booked);
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+Future<(_Port, List<String>)> _pump(WidgetTester tester, List<PersonalWaitingPlace> places, {double width = 390}) async {
+  tester.view.physicalSize = Size(width, 800);
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+  final port = _Port();
+  final hosts = <String>[];
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [
+        mySessionBookingPortProvider.overrideWith((ref, source) {
+          hosts.add(source.installationId);
+          return port;
+        }),
+      ],
+      child: MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(
+          body: SingleChildScrollView(
+            child: PersonalWaitingPlaces(places: places, format: _format, afterChange: () {}),
+          ),
+        ),
+      ),
+    ),
+  );
+  return (port, hosts);
+}
+
+void main() {
+  group('the waiting places of the composition', () {
+    test('a waiting place and a holding offer are rows; a booked class, a lapsed offer and a past class are not', () {
+      final places = waitingPlacesOf(
+        _composed([
+          _row('booked', SessionBookingState.booked),
+          _row('waits', SessionBookingState.waiting, position: 2, inHours: 40),
+          _row('offer', SessionBookingState.offered, offeredUntil: _now.add(const Duration(hours: 2))),
+          _row('lapsed', SessionBookingState.offered, offeredUntil: _now.subtract(const Duration(minutes: 1))),
+          _row('past', SessionBookingState.waiting, position: 1, inHours: -2),
+        ]),
+        _now,
+      );
+      expect([for (final p in places) p.id], ['offer', 'waits']);
+      expect(places.first.offered, isTrue);
+      expect(places.last.position, 2);
+      expect(places.last.host, _studio);
+      expect(places.last.zone, 'Europe/London');
+    });
+
+    test('no sessions read: no waiting places', () {
+      expect(waitingPlacesOf(null, _now), isEmpty);
+    });
+  });
+
+  for (final width in [320.0, 390.0]) {
+    testWidgets('at $width wide a waiting place names its class, business and rank, and offers to give it up only', (
+      tester,
+    ) async {
+      await _pump(tester, waitingPlacesOf(_composed([_row('w1', SessionBookingState.waiting, position: 3)]), _now),
+          width: width);
+      expect(find.text('Waiting for a place'), findsOneWidget);
+      expect(find.text('Yoga Flow'), findsOneWidget);
+      expect(find.textContaining('Studio Brighton'), findsOneWidget);
+      expect(find.text('No. 3 on the waiting list'), findsOneWidget);
+      expect(find.byKey(const ValueKey('me-waiting-give-up-w1')), findsOneWidget);
+      expect(find.byKey(const ValueKey('me-waiting-take-w1')), findsNothing);
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  testWidgets('giving up asks first, naming the class and the business, then gives it back on its own host', (
+    tester,
+  ) async {
+    final (port, hosts) =
+        await _pump(tester, waitingPlacesOf(_composed([_row('w1', SessionBookingState.waiting, position: 1)]), _now));
+    await tester.tap(find.byKey(const ValueKey('me-waiting-give-up-w1')));
+    await tester.pumpAndSettle();
+    final question = tester.widget<Text>(find.byKey(const ValueKey('me-waiting-give-up-question'))).data!;
+    expect(question, contains('Yoga Flow'));
+    expect(question, contains('Studio Brighton'));
+    expect(port.calls, isEmpty, reason: 'nothing is given back before the person says so');
+    await tester.tap(find.byKey(const ValueKey('me-waiting-give-up-confirm')));
+    await tester.pumpAndSettle();
+    expect(port.calls, ['cancel ws-studio w1']);
+    expect(hosts.toSet(), {'inst-studio'});
+    expect(find.text('You gave up your place for Yoga Flow'), findsOneWidget);
+  });
+
+  testWidgets('an offered place is taken for the person\'s membership of that business', (tester) async {
+    final (port, _) = await _pump(
+      tester,
+      waitingPlacesOf(
+        _composed([_row('o1', SessionBookingState.offered, offeredUntil: _now.add(const Duration(hours: 1)))]),
+        _now,
+      ),
+    );
+    expect(find.textContaining('A place is held for you until'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('me-waiting-take-o1')));
+    await tester.pumpAndSettle();
+    expect(port.calls, ['book ws-studio session-o1 member-bruno']);
+    expect(find.text('Booked: Yoga Flow at Studio Brighton'), findsOneWidget);
+  });
+}

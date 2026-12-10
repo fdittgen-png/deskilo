@@ -5939,6 +5939,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get blockedPeopleTitle => 'Blocked people';
 
   @override
+  String get blockedUnblockFailed =>
+      'This person could not be unblocked. Try again.';
+
+  @override
+  String get blockedUnnamed => 'Unnamed person';
+
+  @override
   String get boardCashierAsks => 'Asks for a cashier';
 
   @override
@@ -16418,7 +16425,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get groupMakeAdmin => 'Make admin';
 
   @override
+  String get groupNameLabel => 'Name';
+
+  @override
+  String get groupNameNeeded => 'Give the group a name.';
+
+  @override
+  String get groupNameTaken => 'A group already has this name.';
+
+  @override
   String get groupNeedsPeople => 'Add at least one person.';
+
+  @override
+  String get groupNewTitle => 'New group';
 
   @override
   String get groupPeople => 'People in the group';
@@ -24725,6 +24744,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get meCalendarFeedActive => 'Your address is active.';
 
   @override
+  String get meCalendarFeedAskFullBody =>
+      'Anyone with your calendar address will read every titled date and the businesses\' names.';
+
+  @override
+  String get meCalendarFeedAskFullConfirm => 'Show details';
+
+  @override
+  String get meCalendarFeedAskFullTitle => 'Show every detail?';
+
+  @override
+  String get meCalendarFeedAskRemoveBody =>
+      'Every calendar subscribed to it stops receiving your dates.';
+
+  @override
+  String get meCalendarFeedAskRemoveTitle => 'Remove the address?';
+
+  @override
+  String get meCalendarFeedAskRenewBody =>
+      'Calendars subscribed with the old address stop receiving your dates until they subscribe again with the new one.';
+
+  @override
+  String get meCalendarFeedAskRenewTitle => 'Make a new address?';
+
+  @override
   String get meCalendarFeedBusyWord => 'Busy';
 
   @override
@@ -25124,6 +25167,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get meMeetingDecline => 'Decline';
 
   @override
+  String get meMeetingEndDay => 'Ends on';
+
+  @override
   String get meMeetingEndsAfter =>
       'A meeting ends after it starts, within a week.';
 
@@ -25138,7 +25184,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get meMeetingGone => 'This meeting is no longer in your calendar.';
+  String get meMeetingGone =>
+      'This meeting is no longer there: it was called off or removed meanwhile.';
 
   @override
   String get meMeetingGuestSearch => 'Search by name';
@@ -25209,6 +25256,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get meMeetingTooLong => 'This is too long.';
+
+  @override
+  String get meMeetingTooMany =>
+      'You have as many meetings to come as can be kept. Remove one before adding another.';
 
   @override
   String get meMeetingTooManyGuests => 'At most 50 guests.';
@@ -25489,6 +25540,40 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get meUtilityHelp => 'Help and assistant';
+
+  @override
+  String get meWaitingGiveUp => 'Give up';
+
+  @override
+  String meWaitingGiveUpConfirm(String what, String business, String when) {
+    return 'Give up your place for $what at $business, $when?';
+  }
+
+  @override
+  String meWaitingGivenUp(String what) {
+    return 'You gave up your place for $what';
+  }
+
+  @override
+  String meWaitingOfferedUntil(String time) {
+    return 'A place is held for you until $time';
+  }
+
+  @override
+  String meWaitingPosition(String position) {
+    return 'No. $position on the waiting list';
+  }
+
+  @override
+  String get meWaitingTake => 'Take the place';
+
+  @override
+  String meWaitingTaken(String what, String business) {
+    return 'Booked: $what at $business';
+  }
+
+  @override
+  String get meWaitingTitle => 'Waiting for a place';
 
   @override
   String get meWelcomeSubtitle => 'What are you looking for?';
@@ -31149,6 +31234,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get publicPersonUnavailable => 'This profile is not public.';
+
+  @override
+  String get publicProfileChangeFailed =>
+      'Your public profile could not be changed. Try again.';
 
   @override
   String get publicProfileContacts => 'Contact options';
