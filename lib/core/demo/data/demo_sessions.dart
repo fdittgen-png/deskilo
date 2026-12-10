@@ -22,6 +22,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 import '../../calendar/calendar_item.dart';
 import '../../codes/dk_code.dart';
 import '../../time/workspace_calendar.dart' show workspaceLocationOf;
+import '../demo_clock.dart' show demoAt, demoDateOf;
 import '../demo_table.dart';
 import '../seed/demo_session_seed.dart';
 import 'demo_money.dart';
@@ -181,20 +182,22 @@ const _selfCheckInMinutes = 15;
 @visibleForTesting
 class DemoSessionBooking implements SessionBookingPort {
   DemoSessionBooking(DateTime Function() now) : _now = now {
-    final day = DateTime(_now().year, _now().month, _now().day);
+    // #4816 -- the business's day and wall clock (#2327's demoAt), never the device's: a browser on another zone
+    // would draw a 09:00 class at 18:00 and an 18:00 one at 03:00
+    final day = demoDateOf(_now());
+    DateTime at(int d, int hour, [int minute = 0]) => demoAt(day.year, day.month, day.day + d, hour, minute);
     for (var d = 1; d <= 14; d++) {
-      final date = day.add(Duration(days: d));
       _session(
         'yoga-$d',
         'Yoga flow',
-        date.add(const Duration(hours: 9)),
+        at(d, 9),
         (capacity: 12, taken: 4 + d % 5, waiting: 0),
         at: _lumiere,
       );
       _session(
         'pilates-$d',
         'Pilates',
-        date.add(const Duration(hours: 18)),
+        at(d, 18),
         (capacity: 6, taken: 6, waiting: d % 3),
         at: _cabine,
       );
@@ -202,7 +205,7 @@ class DemoSessionBooking implements SessionBookingPort {
         _session(
           'barre-$d',
           'Barre',
-          date.add(const Duration(hours: 12, minutes: 30)),
+          at(d, 12, 30),
           (capacity: 8, taken: 2, waiting: 0),
           at: _lumiere,
         );

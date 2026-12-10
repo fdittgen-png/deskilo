@@ -135,9 +135,11 @@ class _ReservationDetailSheetState
               ),
               // Date + the range as humans read it — a full day says
               // 'Full day', never '00:00 – 00:00' (field report).
+              // #4815 -- on the business's clock, as the calendar draws it: a device on another zone (a personal
+              // surface reads the device's) moved a morning to 23:00 of the day before
               title: Text(
-                '${appFormatOf(context).dates(DateShape.weekdayMonthDay).format(appFormatOf(context).wall(r.startsAt))}'
-                ' · ${bookingRangeText(context, appFormatOf(context), l10n, r.startsAt, r.endsAt)}',
+                '${businessClockFormatOf(context).dates(DateShape.weekdayMonthDay).format(businessClockFormatOf(context).wall(r.startsAt))}'
+                ' · ${bookingRangeText(context, businessClockFormatOf(context), l10n, r.startsAt, r.endsAt)}',
               ),
               subtitle: _subtitle(context, r, target),
             ),
