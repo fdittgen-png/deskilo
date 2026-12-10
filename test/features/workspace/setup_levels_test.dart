@@ -20,8 +20,14 @@ void main() {
       }
     }
   }
+  // #3704 -- a feature belongs to exactly one level OR one addition
+  for (final a in setupAdditions) {
+    for (final f in a.features) {
+      (homes[f] ??= []).add('${a.process.name}+${a.id}');
+    }
+  }
 
-  test('every selectable feature belongs to exactly one level', () {
+  test('every selectable feature belongs to exactly one level or one addition', () {
     final missing = [
       for (final f in WorkspaceFeature.values)
         if (!homes.containsKey(f) && !internalCapabilities.containsKey(f))

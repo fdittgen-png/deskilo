@@ -28,7 +28,8 @@ bool api_offer(const char *nonce, char *status, int status_cap, char *why, int c
 // #4734 -- the purpose the owner chose for this board, as the last status answer named it ("till", "price_tag",
 // "seat_display", #4761 "kiosk"), or "" before one was read.
 const char *api_purpose(void);
-// #4472 a price tag's one item: 1 with it in [out], 0 when the owner chose none or it is no longer sold, -1 with the reason
+// #4472 a price tag's one item: 1 with it in [out], 0 when the owner chose none, 2 when the chosen item is no longer
+// sold, -1 with the reason
 int api_tag(tag_item_t *out, char *why_reason, int reason_cap);
 // #4473 a seat display's place: 1 with it in [out], 0 when the owner chose none or it was removed, -1 with the reason
 int api_seat(seat_state_t *out, char *why_reason, int reason_cap);

@@ -6,18 +6,13 @@
       "lib/core/help/help_anchors.dart": 503,
 
 
-      "lib/core/backend/backend_settings.dart": 572,
-
       "lib/core/backend/secondary_federation.dart": 528,
-
-      "lib/core/instance/mcp_readiness_checks.dart": 554,
 
       "lib/core/ui/canvas_controls.dart": 504,
 
 
       "lib/features/auth/presentation/screens/auth_screen.dart": 525,
 
-      "lib/features/calendar/presentation/screens/calendar_screen.dart": 576,
 
       "lib/features/directory/data/supabase_messenger_repository.dart": 507,
 
@@ -34,7 +29,6 @@
       "lib/features/task_recorder/export/docx/docx_writer.dart": 524,
 
 
-      "lib/features/task_recorder/presentation/screens/task_wizard_screen.dart": 567,
 
 
 
@@ -43,7 +37,6 @@
       "lib/features/workspace/presentation/screens/members_screen.dart": 540,
 
 
-      "lib/features/workspace/presentation/widgets/badge_manager_dialog.dart": 565,
 
       "lib/features/workspace/presentation/widgets/bi_charts.dart": 509,
 
@@ -51,7 +44,6 @@
 
       "lib/features/workspace/presentation/widgets/ref_picker_sheet.dart": 501,
 
-      "lib/features/workspace/presentation/widgets/template_gallery.dart": 559,
 
       "packages/deskilo_accounting_interchange/lib/src/fec_writer.dart": 529,
 
@@ -439,7 +431,9 @@
 
       "lib/features/workspace/presentation/screens/workspace_settings_screen.dart": 2,
 
-      "lib/features/workspace/presentation/widgets/badge_manager_dialog.dart": 6,
+      "lib/features/workspace/presentation/widgets/badge_manager/badge_sheet_pdf.dart": 1,
+
+      "lib/features/workspace/presentation/widgets/badge_manager_dialog.dart": 5,
 
       "lib/features/workspace/presentation/widgets/conversation_thread.dart": 1,
 
@@ -1007,7 +1001,6 @@
     {"id":"lib/core/i18n/country_names.dart#localizedCountryName(AppLocalizations l10n,String code)","cog":1,"cyc":37,"len":43,"params":2},
     {"id":"lib/core/instance/instance_builder.dart#InstanceBuilder.createProject({required String organizationId,required String name,required String region,required String databasePassword,Duration poll,int maxPolls,void Function(String status)? onStatus})","cog":0,"cyc":1,"len":20,"params":7},
     {"id":"lib/core/instance/mcp_pilot.dart#evaluateMcpPilot({required Map<String, Object?> catalogue,required String workspaceId,required Object? toolsList,required Object? call})","cog":37,"cyc":26,"len":140,"params":4},
-    {"id":"lib/core/instance/mcp_readiness_checks.dart#_runtime(McpTargetEvidence e,McpReleaseExpectation release,Map<String, Object?>? db,Map<String, Object?>? runtime)","cog":28,"cyc":25,"len":226,"params":4},
     {"id":"lib/core/l10n/lexicon_defaults.dart#lexiconDefault(AppLocalizations l10n,String key)","cog":1,"cyc":36,"len":50,"params":2},
     {"id":"lib/core/l10n/rights_labels.dart#rightsStatusLabel(AppLocalizations l10n,{required String status,required DateTime dueOn,required DateTime answerBy,required DateFormat date,String? extensionReason,String? refusalReason})","cog":1,"cyc":7,"len":19,"params":7},
     {"id":"lib/core/public_network/public_network_codec.dart#_decodeValue(String schema,String name,PublicField field,Object value)","cog":39,"cyc":45,"len":94,"params":4},
