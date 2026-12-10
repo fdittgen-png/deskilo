@@ -31368,7 +31368,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get publicProfileOn =>
-      'Wer den Link hat, liest Ihren Namen, Ihren Beruf und Ihre Vorstellung.';
+      'Wer den Link hat, liest Ihren Namen; Ihren Beruf und Ihre Vorstellung auch, solange „Über mich“ für „Alle Angemeldeten“ sichtbar ist.';
 
   @override
   String get publicProfileOverview => 'Überblick';
@@ -31378,7 +31378,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get publicProfilePublishBody =>
-      'Jede Person im Internet, angemeldet oder nicht, kann über Ihren Link Ihren Namen, Ihren Beruf und Ihre Vorstellung lesen. Kontaktdaten, Anwesenheit und Orte bleiben privat.';
+      'Jede Person im Internet, angemeldet oder nicht, kann über Ihren Link Ihren Namen lesen, und Ihren Beruf und Ihre Vorstellung, solange „Über mich“ für „Alle Angemeldeten“ sichtbar ist. Kontaktdaten, Anwesenheit und Orte bleiben privat.';
 
   @override
   String get publicProfilePublishTitle =>
@@ -51715,6 +51715,9 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get visibilityPreviewNothing =>
       'Diese Personen sehen nichts von Ihnen.';
+
+  @override
+  String get visibilityPreviewPublic => 'Alle, angemeldet oder nicht';
 
   @override
   String get visibilityPreviewSignedIn => 'Alle Angemeldeten';

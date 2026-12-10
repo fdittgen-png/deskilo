@@ -31273,7 +31273,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get publicProfileOn =>
-      'Cualquiera con el enlace lee su nombre, su profesión y su presentación.';
+      'Cualquiera con el enlace lee su nombre; también su profesión y su presentación mientras «Sobre mí» se muestre a «Cualquiera con sesión iniciada».';
 
   @override
   String get publicProfileOverview => 'Resumen';
@@ -31283,7 +31283,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get publicProfilePublishBody =>
-      'Cualquier persona en Internet, con sesión o sin ella, podrá leer su nombre, su profesión y su presentación en su enlace. Sus datos de contacto, su presencia y sus lugares siguen siendo privados.';
+      'Cualquier persona en Internet, con sesión o sin ella, podrá leer su nombre en su enlace, y su profesión y su presentación mientras «Sobre mí» se muestre a «Cualquiera con sesión iniciada». Sus datos de contacto, su presencia y sus lugares siguen siendo privados.';
 
   @override
   String get publicProfilePublishTitle => '¿Publicar un perfil público?';
@@ -51547,6 +51547,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get visibilityPreviewNothing => 'No ven nada de usted.';
+
+  @override
+  String get visibilityPreviewPublic => 'Cualquiera, con sesión o sin ella';
 
   @override
   String get visibilityPreviewSignedIn => 'Cualquiera con sesión iniciada';

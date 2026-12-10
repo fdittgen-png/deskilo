@@ -328,6 +328,8 @@ class FakeMeRepository implements MeRepository, WorkspaceAccessRepository {
         PreviewAudience.signedIn => _view(_me, const {}, signedIn: true),
         // Only me: everything, as I see myself.
         PreviewAudience.nobody => _view(_me, null, signedIn: true, owner: true),
+        // #4809 -- the preview reads the published card itself; never asked here.
+        PreviewAudience.public => const AccountView(),
       };
 
   @override
