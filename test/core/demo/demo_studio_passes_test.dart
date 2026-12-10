@@ -3,7 +3,6 @@
 // #3633 (studio S4, PR 4) -- the Demo person holds the three things of the reconciled Demo fixture: the ten-class pass part
 // used, the membership of two classes a week from its monthly subscription, and a trial used and over; each is one of the
 // products the reference business sells, as it was sold.
-import 'package:deskilo/core/demo/data/demo_sessions.dart';
 import 'package:deskilo/core/demo/seed/demo_session_seed.dart';
 import 'package:deskilo/features/sessions/domain/session_holdings.dart';
 import 'package:flutter_test/flutter_test.dart';

@@ -106,66 +106,6 @@ List<Override> demoSessionOverrides(
   }),
 ];
 
-/// #3633 -- what a person of the reference business holds on [today]: the ten-class pass part used, with a week frozen
-/// ahead; the membership of two classes a week, one used this week, from its monthly subscription billed to this month;
-/// and a trial class used and over.
-@visibleForTesting
-SessionHoldings demoSessionHoldings(DateTime today) {
-  DateTime day(int offset) => DateTime(today.year, today.month, today.day + offset);
-  final month = DateTime(today.year, today.month);
-  return SessionHoldings(
-    entitlements: [
-      HeldEntitlement(
-        id: 'demo-held-ten',
-        kind: SessionProductKind.sessionPass,
-        name: 'Carte 10 cours',
-        state: HeldState.active,
-        validFrom: day(-30),
-        validUntil: day(157),
-        sessions: 10,
-        sessionsLeft: 7,
-        freezes: [HeldFreeze(from: day(10), to: day(16))],
-        usedOn: [day(-21), day(-14), day(-7)],
-      ),
-      HeldEntitlement(
-        id: 'demo-held-membership',
-        kind: SessionProductKind.membership,
-        name: 'Deux cours par semaine',
-        state: HeldState.active,
-        validFrom: month,
-        validUntil: DateTime(today.year, today.month + 1, 0),
-        quotaPeriod: SessionQuotaPeriod.week,
-        quota: 2,
-        usedOn: [today],
-      ),
-      HeldEntitlement(
-        id: 'demo-held-trial',
-        kind: SessionProductKind.trial,
-        name: "Cours d'essai",
-        state: HeldState.active,
-        validFrom: day(-75),
-        validUntil: day(-45),
-        sessions: 1,
-        sessionsLeft: 0,
-        usedOn: [day(-70)],
-      ),
-    ],
-    subscriptions: [
-      HeldSubscription(
-        id: 'demo-subscription-membership',
-        name: 'Deux cours par semaine',
-        priceMinor: 5900,
-        currency: 'EUR',
-        startDate: DateTime(today.year, today.month - 2),
-        state: HeldSubscriptionState.active,
-        quotaPeriod: SessionQuotaPeriod.week,
-        quota: 2,
-        billed: {for (var i = -2; i <= 0; i++) billingMonth(DateTime(today.year, today.month + i))},
-      ),
-    ],
-  );
-}
-
 /// The room a Demo class is held in and the teacher who gives it.
 typedef _Where = ({String room, String practitionerId});
 
