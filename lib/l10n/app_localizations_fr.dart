@@ -25123,6 +25123,17 @@ class AppLocalizationsFr extends AppLocalizations {
   String get meCalendarTitle => 'Agenda';
 
   @override
+  String get meCommitmentBooked => 'Réservé';
+
+  @override
+  String meCommitmentCancelBy(String time) {
+    return 'Annulation sans frais jusqu’à $time';
+  }
+
+  @override
+  String get meCommitmentKindSession => 'Cours';
+
+  @override
   String get meContextPersonal => 'Personnel';
 
   @override

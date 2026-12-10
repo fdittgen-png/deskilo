@@ -14615,6 +14615,9 @@
   "@meCalendarTitle": {
     "description": "#4735 the Me calendar's page and menu entry"
   },
+  "meCommitmentBooked": "Prenotata",
+  "meCommitmentCancelBy": "Cancellazione gratuita fino alle {time}",
+  "meCommitmentKindSession": "Lezione",
   "meContextPersonal": "Personale",
   "meCreateSpace": "Crea un'attività",
   "meDataPersonalExport": "Esporta i dati personali",

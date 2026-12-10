@@ -25081,6 +25081,17 @@ class AppLocalizationsDe extends AppLocalizations {
   String get meCalendarTitle => 'Kalender';
 
   @override
+  String get meCommitmentBooked => 'Gebucht';
+
+  @override
+  String meCommitmentCancelBy(String time) {
+    return 'Kostenlose Stornierung bis $time';
+  }
+
+  @override
+  String get meCommitmentKindSession => 'Kurs';
+
+  @override
   String get meContextPersonal => 'Persönlich';
 
   @override

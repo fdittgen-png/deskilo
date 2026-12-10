@@ -33,6 +33,8 @@ class PersonalCommitment {
     required this.canCheckIn,
     required this.source,
     this.place,
+    this.cancelDeadline,
+    this.givenBy = '',
   });
 
   final String id;
@@ -57,6 +59,12 @@ class PersonalCommitment {
 
   /// The installation the commitment was read from.
   final String source;
+
+  /// #3634 -- until when it may be cancelled without losing what paid it, as its host says; null when it names none.
+  final DateTime? cancelDeadline;
+
+  /// #3634 -- who gives it (a session's practitioner); empty when nobody is named.
+  final String givenBy;
 
   /// Still to come or under way: what "Next up" is made of.
   bool get stands =>

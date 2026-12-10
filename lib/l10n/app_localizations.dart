@@ -39405,6 +39405,24 @@ abstract class AppLocalizations {
   /// **'Calendar'**
   String get meCalendarTitle;
 
+  /// #3634 Me Next up: the state chip of a class still to come that the person holds a place in
+  ///
+  /// In en, this message translates to:
+  /// **'Booked'**
+  String get meCommitmentBooked;
+
+  /// #3634 Me Next up: until when a class can be cancelled without losing what paid it (a day and time in the business's zone)
+  ///
+  /// In en, this message translates to:
+  /// **'Free cancellation until {time}'**
+  String meCommitmentCancelBy(String time);
+
+  /// #3634 Me Next up: the kind word of a class the person holds a place in, before its teacher and business
+  ///
+  /// In en, this message translates to:
+  /// **'Class'**
+  String get meCommitmentKindSession;
+
   /// #2552 the scope badge in the personal shell's header: this is the person's own layer, never a space.
   ///
   /// In en, this message translates to:
