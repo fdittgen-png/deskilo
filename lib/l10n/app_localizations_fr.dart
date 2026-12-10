@@ -25028,6 +25028,30 @@ class AppLocalizationsFr extends AppLocalizations {
   String get meCalendarFeedActive => 'Votre adresse est active.';
 
   @override
+  String get meCalendarFeedAskFullBody =>
+      'Toute personne qui a l’adresse de votre calendrier lira chaque date avec son titre et le nom des entreprises.';
+
+  @override
+  String get meCalendarFeedAskFullConfirm => 'Afficher les détails';
+
+  @override
+  String get meCalendarFeedAskFullTitle => 'Afficher tous les détails ?';
+
+  @override
+  String get meCalendarFeedAskRemoveBody =>
+      'Chaque calendrier qui y est abonné ne reçoit plus vos dates.';
+
+  @override
+  String get meCalendarFeedAskRemoveTitle => 'Supprimer l’adresse ?';
+
+  @override
+  String get meCalendarFeedAskRenewBody =>
+      'Les calendriers abonnés avec l’ancienne adresse ne reçoivent plus vos dates tant qu’ils ne se réabonnent pas avec la nouvelle.';
+
+  @override
+  String get meCalendarFeedAskRenewTitle => 'Créer une nouvelle adresse ?';
+
+  @override
   String get meCalendarFeedBusyWord => 'Occupé';
 
   @override
@@ -25801,6 +25825,40 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get meUtilityHelp => 'Aide et assistant';
+
+  @override
+  String get meWaitingGiveUp => 'Renoncer';
+
+  @override
+  String meWaitingGiveUpConfirm(String what, String business, String when) {
+    return 'Renoncer à votre place pour $what chez $business, $when ?';
+  }
+
+  @override
+  String meWaitingGivenUp(String what) {
+    return 'Vous avez renoncé à votre place pour $what';
+  }
+
+  @override
+  String meWaitingOfferedUntil(String time) {
+    return 'Une place vous est réservée jusqu’à $time';
+  }
+
+  @override
+  String meWaitingPosition(String position) {
+    return 'N° $position sur la liste d’attente';
+  }
+
+  @override
+  String get meWaitingTake => 'Prendre la place';
+
+  @override
+  String meWaitingTaken(String what, String business) {
+    return 'Réservé : $what chez $business';
+  }
+
+  @override
+  String get meWaitingTitle => 'En attente d’une place';
 
   @override
   String get meWelcomeSubtitle => 'Que cherchez-vous ?';

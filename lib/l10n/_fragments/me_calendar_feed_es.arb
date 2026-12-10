@@ -16,5 +16,12 @@
   "meCalendarFeedRotateDesc": "La dirección actual deja de funcionar: suscríbase de nuevo con la nueva.",
   "meCalendarFeedRevoke": "Eliminar la dirección",
   "meCalendarFeedNoBackend": "Esta instalación funciona sin servidor, así que no hay dirección a la que suscribirse.",
-  "meCalendarFeedBusyWord": "Ocupado"
+  "meCalendarFeedBusyWord": "Ocupado",
+  "meCalendarFeedAskFullTitle": "¿Mostrar todos los detalles?",
+  "meCalendarFeedAskFullBody": "Cualquiera con la dirección de su calendario leerá cada fecha con su título y el nombre de los negocios.",
+  "meCalendarFeedAskFullConfirm": "Mostrar detalles",
+  "meCalendarFeedAskRenewTitle": "¿Crear una dirección nueva?",
+  "meCalendarFeedAskRenewBody": "Los calendarios suscritos con la dirección antigua dejan de recibir sus fechas hasta que se suscriban con la nueva.",
+  "meCalendarFeedAskRemoveTitle": "¿Eliminar la dirección?",
+  "meCalendarFeedAskRemoveBody": "Cada calendario suscrito a ella deja de recibir sus fechas."
 }
