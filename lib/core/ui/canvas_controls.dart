@@ -3,24 +3,11 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
-import '../l10n/context_l10n.dart';
 import '../motion/motion.dart';
-import '../theme/app_radius.dart';
+import 'canvas_scrollbar.dart';
+import 'canvas_zoom_cluster.dart';
 
-/// Content-pixel fit rectangle from a plan's used-cell [bounds] and the
-/// canvas cell size — the box [CanvasControls.fitBounds] auto-fits to view.
-Rect? fitRectFromCells(
-  ({int x, int y, int w, int h})? bounds,
-  double cellSize,
-) {
-  if (bounds == null) return null;
-  return Rect.fromLTWH(
-    bounds.x * cellSize,
-    bounds.y * cellSize,
-    bounds.w * cellSize,
-    bounds.h * cellSize,
-  );
-}
+export 'canvas_fit.dart';
 
 /// Zoom buttons + draggable scrollbars overlaid on an [InteractiveViewer]
 /// that shares [controller]. Drop it in a Stack ABOVE the viewer, filling the
@@ -279,7 +266,7 @@ class _CanvasControlsState extends State<CanvasControls>
                 Positioned(
                   left: 0,
                   bottom: 0,
-                  child: _Scrollbar(
+                  child: CanvasScrollbar(
                     horizontal: true,
                     trackLength: hTrack,
                     thickness: _thickness,
@@ -300,7 +287,7 @@ class _CanvasControlsState extends State<CanvasControls>
                 Positioned(
                   top: 0,
                   right: 0,
-                  child: _Scrollbar(
+                  child: CanvasScrollbar(
                     horizontal: false,
                     trackLength: vTrack,
                     thickness: _thickness,
@@ -321,7 +308,7 @@ class _CanvasControlsState extends State<CanvasControls>
                 Positioned(
                   right: _thickness + 8,
                   bottom: _thickness + 8,
-                  child: _ZoomCluster(
+                  child: CanvasZoomCluster(
                     // #1183 — sideways the canvas is about 280 dp tall,
                     // and a 122 dp stack of buttons anchored to the
                     // bottom ran off the top of it: the + and − were
@@ -368,137 +355,5 @@ class _CanvasControlsState extends State<CanvasControls>
     final pos =
         (start / span * track).clamp(0.0, maxStart <= 0 ? 0.0 : maxStart);
     return (pos, len);
-  }
-}
-
-class _Scrollbar extends StatelessWidget {
-  const _Scrollbar({
-    required this.horizontal,
-    required this.trackLength,
-    required this.thickness,
-    required this.thumbStart,
-    required this.thumbLength,
-    required this.color,
-    required this.onDrag,
-  });
-
-  final bool horizontal;
-  final double trackLength;
-  final double thickness;
-  final double thumbStart;
-  final double thumbLength;
-  final Color color;
-  final ValueChanged<double> onDrag;
-
-  @override
-  Widget build(BuildContext context) {
-    final thumb = Positioned(
-      left: horizontal ? thumbStart : 0,
-      top: horizontal ? 0 : thumbStart,
-      child: GestureDetector(
-        onHorizontalDragUpdate:
-            horizontal ? (d) => onDrag(d.delta.dx) : null,
-        onVerticalDragUpdate: horizontal ? null : (d) => onDrag(d.delta.dy),
-        child: Container(
-          width: horizontal ? thumbLength : thickness,
-          height: horizontal ? thickness : thumbLength,
-          decoration: BoxDecoration(
-            color: color.withValues(alpha: 0.55),
-            borderRadius: AppRadius.smAll,
-          ),
-        ),
-      ),
-    );
-    return SizedBox(
-      width: horizontal ? trackLength : thickness,
-      height: horizontal ? thickness : trackLength,
-      child: Stack(children: [thumb]),
-    );
-  }
-}
-
-class _ZoomCluster extends StatelessWidget {
-  const _ZoomCluster({
-    required this.onIn,
-    required this.onOut,
-    required this.onReset,
-    required this.atMax,
-    required this.atMin,
-    this.horizontal = false,
-  });
-
-  final VoidCallback onIn;
-  final VoidCallback onOut;
-  final VoidCallback onReset;
-  final bool atMax;
-  final bool atMin;
-
-  /// Lay the three buttons along the canvas's long axis (#1183).
-  final bool horizontal;
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    final l10n = context.l10n;
-    // #1235 — three icon-only squares that a screen reader read out as
-    // "button", "button", "button". The name is what makes them usable.
-    Widget button(
-      IconData icon,
-      VoidCallback? onTap,
-      String key,
-      String label,
-    ) =>
-        Material(
-          color: scheme.surfaceContainerHighest,
-          child: InkWell(
-            key: ValueKey(key),
-            onTap: onTap,
-            child: Tooltip(
-              message: label,
-              child: SizedBox(
-              // #1235 — 48, the Android floor. These were 40, and a
-              // zoom control is exactly the kind of small square target
-              // somebody with an unsteady hand misses.
-                width: 48,
-                height: 48,
-                child: Icon(
-                  icon,
-                  size: 22,
-                  color: onTap == null
-                      ? scheme.onSurfaceVariant.withValues(alpha: 0.4)
-                      : scheme.onSurface,
-                ),
-              ),
-            ),
-          ),
-        );
-    return Container(
-      decoration: BoxDecoration(
-        borderRadius: AppRadius.lgAll,
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.15),
-            blurRadius: 6,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: Flex(
-        direction: horizontal ? Axis.horizontal : Axis.vertical,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          button(Icons.add, atMax ? null : onIn, 'canvas-zoom-in',
-              l10n.a11yZoomIn),
-          if (horizontal) VerticalDivider(width: 1, color: scheme.outlineVariant) else Divider(height: 1, color: scheme.outlineVariant),
-          button(Icons.remove, atMin ? null : onOut, 'canvas-zoom-out',
-              l10n.a11yZoomOut),
-          if (horizontal) VerticalDivider(width: 1, color: scheme.outlineVariant) else Divider(height: 1, color: scheme.outlineVariant),
-          button(Icons.center_focus_strong_outlined, onReset,
-              'canvas-zoom-reset',
-              l10n.a11yRecentre),
-        ],
-      ),
-    );
   }
 }
