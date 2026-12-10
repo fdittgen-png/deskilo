@@ -129,8 +129,7 @@ void main() {
     '#4796: a membership per week whose quota is cleared is refused under the quota, and nothing is stored',
     (tester) async {
       final repo = await _pump(tester);
-      await tester.tap(_key('session-product-add'));
-      await tester.pumpAndSettle();
+      await _tap(tester, _key('session-product-add'));
       await _tap(tester, _key('session-product-kind-membership'));
       await tester.enterText(_key('session-product-name'), 'Per week');
       await _tap(tester, _key('session-product-quota-week'));
