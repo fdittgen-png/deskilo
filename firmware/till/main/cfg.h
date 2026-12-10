@@ -34,3 +34,9 @@ esp_err_t cfg_set_tall(bool tall);
 // decides, and a board whose use changed starts again on the new one.
 void cfg_chosen_use(char *out, int cap);
 esp_err_t cfg_set_chosen_use(const char *use);
+// #4466 -- what the app handed over the local setup link (prov.h): the network, the installation, the language ("" keeps
+// the board's) and a use chosen in the app ("auto"); the owner's connection code is kept until the board presents it.
+esp_err_t cfg_save_setup(const wifi_net_t *net, const char *url, const char *anon, const char *lang, const char *code);
+// The connection code kept by the setup into [out]; false when none. It is forgotten once the server answered it.
+bool cfg_setup_code(char *out, int cap);
+void cfg_forget_setup_code(void);
