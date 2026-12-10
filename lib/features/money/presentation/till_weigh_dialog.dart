@@ -54,6 +54,11 @@ class _WeighDialogState extends State<_WeighDialog> {
 
   void _confirm() {
     if (!_byPrice) {
+      // #4874 -- no weight, or a weight of 0, is said here, beside the field, and the dialog stays open
+      if (tillQuantityOf(_weight.text) == null) {
+        setState(() => _error = context.l10n.tillWeighFirst);
+        return;
+      }
       Navigator.of(context).pop((typed: _weight.text, askedMinor: null));
       return;
     }

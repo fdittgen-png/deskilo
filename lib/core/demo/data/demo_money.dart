@@ -22,6 +22,8 @@ import 'package:deskilo_vat_declaration/deskilo_vat_declaration.dart';
 
 import '../../time/calendar_days.dart';
 import '../demo_space_ids.dart';
+import 'demo_stock_ledger.dart';
+import 'demo_stock_registry.dart';
 import 'event_repository.dart';
 import 'fixture_clock.dart';
 import 'money/demo_accounting_source_queries.dart';
@@ -378,6 +380,11 @@ class DemoMoney with DemoClaimsStore {
       priceCents: 20,
       active: true,
     ),
+    // #4874 -- the shop's goods are rows of the business's catalogue too, as on the server (one services table): the
+    // till prices its keys from here, so a weighed item may be sold by the amount asked
+    for (final i in DemoStockLedger.items)
+      if (DemoStockRegistry.catalogue[i.id] case final c?)
+        ServiceItem(id: i.id, workspaceId: 'ws-1', name: i.name, priceCents: c.$2, active: true),
   ];
 
   /// The workspace's rates (0072); empty models a workspace that has not
