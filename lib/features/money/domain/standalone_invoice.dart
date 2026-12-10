@@ -344,3 +344,7 @@ const lineUnitSquareMetre = 'm2';
 
 /// #4418 -- the business units' hour (0951), which the composer's own hour stands for.
 const lineUnitHour = 'h';
+
+/// #4817 -- the composer's own units by their code: its hour and its job (its piece is [lineUnitPiece]).
+const lineUnitComposerHour = 'hour';
+const lineUnitJob = 'job';

@@ -122,7 +122,8 @@
         "type": "String"
       },
       "amount": {
-        "type": "String"
+        "type": "String",
+        "description": "the money, arrives formatted"
       }
     }
   },
@@ -131,7 +132,8 @@
     "description": "#4817 the editor: the lines' sum before VAT, while the quote is edited (VAT is set when it is sent)",
     "placeholders": {
       "amount": {
-        "type": "String"
+        "type": "String",
+        "description": "the money, arrives formatted"
       }
     }
   },

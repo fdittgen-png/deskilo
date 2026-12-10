@@ -12,7 +12,8 @@ import '../../../../l10n/app_localizations.dart';
 import '../../application/receivables.dart' show InvoiceStatusKind;
 import '../../domain/billing_customer.dart';
 import '../../domain/customer_quote.dart';
-import '../../domain/standalone_invoice.dart' show StandaloneLine;
+import '../../domain/standalone_invoice.dart'
+    show StandaloneLine, lineUnitComposerHour, lineUnitHour, lineUnitJob, lineUnitPiece;
 import '../invoicing/invoicing_words.dart' show statusToneOf;
 
 /// The status a person reads: a sent quote past its validity says expired.
@@ -86,9 +87,9 @@ String quoteLineText(AppLocalizations l10n, AppFormat format, StandaloneLine lin
   final quantity = count == null
       ? line.quantity
       : switch (line.unitCode) {
-          'hour' => l10n.standaloneUnitHoursCount(count),
-          'piece' => l10n.standaloneUnitPiecesCount(count),
-          'job' => l10n.standaloneUnitJobsCount(count),
+          lineUnitComposerHour || lineUnitHour => l10n.standaloneUnitHoursCount(count),
+          lineUnitPiece => l10n.standaloneUnitPiecesCount(count),
+          lineUnitJob => l10n.standaloneUnitJobsCount(count),
           _ => '${format.quantity(ExactQuantity.parse(line.quantity))} ${line.unitLabel}'.trim(),
         };
   final price = _minorOf(line.unitPrice);
