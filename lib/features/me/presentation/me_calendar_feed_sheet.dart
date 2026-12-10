@@ -68,6 +68,49 @@ class _MeCalendarFeedSheetState extends ConsumerState<MeCalendarFeedSheet> {
     return agreed ?? false;
   }
 
+  /// The detail chosen; widening an active feed to every detail asks first.
+  Future<void> _detail(
+    MeCalendarFeed feed,
+    MeCalendarFeedDetail detail,
+    String busyWord,
+  ) async {
+    if (!feed.active) return setState(() => _choice = detail);
+    final l10n = context.l10n;
+    if (detail == MeCalendarFeedDetail.full &&
+        !await _ask(
+          l10n.meCalendarFeedAskFullTitle,
+          l10n.meCalendarFeedAskFullBody,
+          l10n.meCalendarFeedAskFullConfirm,
+        )) {
+      return;
+    }
+    await _run((c) => c.show(detail, busyWord: busyWord));
+  }
+
+  /// A new address: the subscribed calendars stop until they subscribe again, so it asks first.
+  Future<void> _renew(String busyWord) async {
+    final l10n = context.l10n;
+    if (await _ask(
+      l10n.meCalendarFeedAskRenewTitle,
+      l10n.meCalendarFeedAskRenewBody,
+      l10n.meCalendarFeedRotate,
+    )) {
+      await _run((c) => c.renew(busyWord: busyWord));
+    }
+  }
+
+  /// Removing the address ends every subscription, so it asks first.
+  Future<void> _remove() async {
+    final l10n = context.l10n;
+    if (await _ask(
+      l10n.meCalendarFeedAskRemoveTitle,
+      l10n.meCalendarFeedAskRemoveBody,
+      l10n.meCalendarFeedRevoke,
+    )) {
+      await _run((c) => c.remove());
+    }
+  }
+
   Future<void> _run(
     Future<MeCalendarFeed> Function(MeCalendarFeedCommands commands) change,
   ) async {
@@ -151,19 +194,7 @@ class _MeCalendarFeedSheetState extends ConsumerState<MeCalendarFeedSheet> {
           selected: {shown},
           onSelectionChanged: _busy
               ? null
-              : (s) async {
-                  if (!feed.active) return setState(() => _choice = s.first);
-                  // widening an active feed to every detail asks first
-                  if (s.first == MeCalendarFeedDetail.full &&
-                      !await _ask(
-                        l10n.meCalendarFeedAskFullTitle,
-                        l10n.meCalendarFeedAskFullBody,
-                        l10n.meCalendarFeedAskFullConfirm,
-                      )) {
-                    return;
-                  }
-                  await _run((c) => c.show(s.first, busyWord: busyWord));
-                },
+              : (s) => _detail(feed, s.first, busyWord),
         ),
         const SizedBox(height: AppSpacing.xs),
         Text(
@@ -206,15 +237,7 @@ class _MeCalendarFeedSheetState extends ConsumerState<MeCalendarFeedSheet> {
             key: const ValueKey('me-calendar-feed-rotate'),
             onPressed: _busy
                 ? null
-                : () async {
-                    if (await _ask(
-                      l10n.meCalendarFeedAskRenewTitle,
-                      l10n.meCalendarFeedAskRenewBody,
-                      l10n.meCalendarFeedRotate,
-                    )) {
-                      await _run((c) => c.renew(busyWord: busyWord));
-                    }
-                  },
+                : () => _renew(busyWord),
             child: Text(l10n.meCalendarFeedRotate),
           ),
           const SizedBox(height: AppSpacing.xs),
@@ -222,17 +245,7 @@ class _MeCalendarFeedSheetState extends ConsumerState<MeCalendarFeedSheet> {
           const SizedBox(height: AppSpacing.sm),
           TextButton(
             key: const ValueKey('me-calendar-feed-revoke'),
-            onPressed: _busy
-                ? null
-                : () async {
-                    if (await _ask(
-                      l10n.meCalendarFeedAskRemoveTitle,
-                      l10n.meCalendarFeedAskRemoveBody,
-                      l10n.meCalendarFeedRevoke,
-                    )) {
-                      await _run((c) => c.remove());
-                    }
-                  },
+            onPressed: _busy ? null : _remove,
             child: Text(l10n.meCalendarFeedRevoke),
           ),
         ],
