@@ -19,6 +19,7 @@ import '../../../core/time/personal_day.dart';
 import '../../../core/ui/app_date_picker.dart';
 import '../../../core/ui/dropdown_field.dart';
 import '../../../core/ui/form_kit.dart';
+import '../../../core/ui/kit/page_back_button.dart';
 import '../../../l10n/app_localizations.dart';
 import '../application/availability_search.dart';
 import '../domain/availability_answer.dart';
@@ -126,7 +127,11 @@ class _AvailabilitySearchScreenState
     final l = context.l10n;
     final hosts = ref.watch(availabilityHostsProvider);
     return Scaffold(
-      appBar: AppBar(title: Text(l.availabilitySearchTitle)),
+      appBar: AppBar(
+        // a page reached by a link has a way back
+        leading: PageBackButton.fallback(context),
+        title: Text(l.availabilitySearchTitle),
+      ),
       body: ListView(
         padding: AppSpacing.lgAll,
         children: hosts.isEmpty
