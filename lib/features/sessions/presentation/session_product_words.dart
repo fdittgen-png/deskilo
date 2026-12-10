@@ -13,7 +13,7 @@ String sessionProductKindName(AppLocalizations l10n, SessionProductKind kind) =>
   SessionProductKind.membership => l10n.sessionProductKindMembership,
 };
 
-/// What a product of [kind] gives, in one line: its [sessions] and how long they stay valid ([validityRule], with
+/// What a product of [kind] gives, in one line: its [sessions] and how long they stay valid ([validity], with
 /// [validityDays] or [validityMonths]), or a membership's [quota] per [quotaPeriod], or its [share] of the month's open
 /// half days (#4799: a formatted percent), unlimited without either.
 String sessionProductTerms(
@@ -24,17 +24,18 @@ String sessionProductTerms(
   SessionQuotaPeriod? quotaPeriod,
   int? quota,
   String? share,
-  String validityRule = 'days',
+  Validity validity = Validity.days,
   int? validityMonths,
 }) => switch ((kind, quotaPeriod, quota)) {
   (SessionProductKind.membership, _, _) when share != null => l10n.useCatalogueShare(share),
   (SessionProductKind.membership, SessionQuotaPeriod.week, final int q) => l10n.sessionProductTermsWeekly(q),
   (SessionProductKind.membership, SessionQuotaPeriod.month, final int q) => l10n.sessionProductTermsMonthly(q),
   (SessionProductKind.membership, _, _) => l10n.sessionProductTermsUnlimited,
-  _ => switch (validityRule) {
-    'months' => l10n.labelWithValue(l10n.priceUnitSessions(sessions ?? 0), l10n.useCatalogueValidMonths(validityMonths ?? 0)),
-    'calendar_month' => l10n.labelWithValue(l10n.priceUnitSessions(sessions ?? 0), l10n.useCatalogueValidMonth),
-    'none' => l10n.labelWithValue(l10n.priceUnitSessions(sessions ?? 0), l10n.useCatalogueNoEnd),
-    _ => l10n.sessionProductTermsCounted(sessions ?? 0, validityDays ?? 0),
+  _ => switch (validity) {
+    Validity.days => l10n.sessionProductTermsCounted(sessions ?? 0, validityDays ?? 0),
+    Validity.months =>
+      l10n.labelWithValue(l10n.priceUnitSessions(sessions ?? 0), l10n.useCatalogueValidMonths(validityMonths ?? 0)),
+    Validity.calendarMonth => l10n.labelWithValue(l10n.priceUnitSessions(sessions ?? 0), l10n.useCatalogueValidMonth),
+    Validity.none => l10n.labelWithValue(l10n.priceUnitSessions(sessions ?? 0), l10n.useCatalogueNoEnd),
   },
 };

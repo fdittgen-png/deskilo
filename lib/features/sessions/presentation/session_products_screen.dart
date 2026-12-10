@@ -97,7 +97,7 @@ class _Products extends ConsumerWidget {
         quotaPeriod: p.quotaPeriod,
         quota: p.quota,
         share: p.sharePct == null ? null : format.ratePercent(p.sharePct!),
-        validityRule: p.validityRule,
+        validity: p.validity,
         validityMonths: p.validityMonths,
       ),
       format.money(p.priceMinor, currency: p.currency),

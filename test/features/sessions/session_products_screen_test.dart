@@ -182,7 +182,7 @@ void main() {
         currency: 'EUR',
         quotaPeriod: SessionQuotaPeriod.month,
         unit: 'half_day',
-        validityRule: 'none',
+        validity: Validity.none,
         sharePct: 50,
         feeRule: 'share_band',
       );
@@ -193,7 +193,7 @@ void main() {
         sessions: 10,
         priceMinor: 12000,
         currency: 'EUR',
-        validityRule: 'months',
+        validity: Validity.months,
         validityMonths: 6,
       );
       await _pump(

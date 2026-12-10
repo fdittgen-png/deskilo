@@ -31,7 +31,7 @@ String _terms(SessionProduct p, AppLocalizations l10n) => sessionProductTerms(
   quotaPeriod: p.quotaPeriod,
   quota: p.quota,
   share: p.sharePct == null ? null : '${p.sharePct} %',
-  validityRule: p.validityRule,
+  validity: p.validity,
   validityMonths: p.validityMonths,
 );
 
@@ -43,8 +43,8 @@ void main() {
     () {
       final pass = SessionProduct.fromRow(_row({}))!;
       expect(
-        (pass.validityRule, pass.unit, pass.feeRule, pass.editableHere),
-        ('days', 'session', 'price', true),
+        (pass.validity, pass.unit, pass.feeRule, pass.editableHere),
+        (Validity.days, 'session', 'price', true),
       );
       expect(_terms(pass, l10n), '10 sessions, valid 180 days');
       final quota = SessionProduct.fromRow(
