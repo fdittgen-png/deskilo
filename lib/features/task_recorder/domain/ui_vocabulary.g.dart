@@ -8110,6 +8110,7 @@ const Set<String> uiRoutes = {
   '/me/account',
   '/me/account/connections',
   '/discover',
+  '/discover/availability',
   '/p/:id',
   '/connections',
   '/account-messages',
