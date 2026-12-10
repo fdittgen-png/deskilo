@@ -6527,6 +6527,7 @@ const List<String> uiKeyPatterns = [
   'invoice-preview-vat-{}',
   'invoice-process-step-{}',
   'invoice-quick-{}',
+  'invoice-remaining-{}',
   'invoice-reminder-evidence-{}',
   'invoice-share-{}',
   'invoice-template-doc-{}',
