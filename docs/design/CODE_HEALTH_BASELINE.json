@@ -7,8 +7,6 @@
 
       "lib/app/routes/money_routes.dart": 524,
 
-      "lib/core/backend/backend_settings.dart": 572,
-
       "lib/core/backend/secondary_federation.dart": 528,
 
       "lib/core/instance/mcp_readiness_checks.dart": 554,
@@ -42,7 +40,6 @@
       "lib/features/workspace/presentation/screens/members_screen.dart": 540,
 
 
-      "lib/features/workspace/presentation/widgets/badge_manager_dialog.dart": 565,
 
       "lib/features/workspace/presentation/widgets/bi_charts.dart": 509,
 
@@ -438,7 +435,9 @@
 
       "lib/features/workspace/presentation/screens/workspace_settings_screen.dart": 2,
 
-      "lib/features/workspace/presentation/widgets/badge_manager_dialog.dart": 6,
+      "lib/features/workspace/presentation/widgets/badge_manager/badge_sheet_pdf.dart": 1,
+
+      "lib/features/workspace/presentation/widgets/badge_manager_dialog.dart": 5,
 
       "lib/features/workspace/presentation/widgets/conversation_thread.dart": 1,
 

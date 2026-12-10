@@ -44,8 +44,8 @@ import '../../providers/workspace_providers.dart';
 import '../widgets/setup_choices_bar.dart';
 import '../widgets/setup_held_notes.dart';
 import '../widgets/setup_level_preview.dart';
+import '../widgets/setup_levels_advanced.dart';
 import '../widgets/setup_obligations_card.dart';
-import '../widgets/setup_process_choice.dart';
 import '../widgets/setup_question_group.dart';
 
 class SetupLevelsScreen extends ConsumerStatefulWidget {
@@ -84,6 +84,7 @@ class _SetupLevelsScreenState extends ConsumerState<SetupLevelsScreen> {
   /// Levels the owner set by hand or by a quick start; the rest follow
   /// the recommendation.
   final _chosen = <SetupProcess, String>{};
+  final _additions = <String, bool>{}; // #3704 the additions the owner switched
 
   /// Unresolved answers keep their previous value and cannot be applied.
   final _unknown = <String>{};
@@ -171,11 +172,14 @@ class _SetupLevelsScreenState extends ConsumerState<SetupLevelsScreen> {
       answered: _answered,
     );
     final (:vector, :held) = checked;
+    final asked = recommendSetupAdditions(_answers, vector);
+    final requested = {for (final id in asked.asked) if (_touched.contains(id)) id: true, ..._additions};
     final change = planSetupLevels(
       stored: stored,
       current: current,
       chosen: vector,
       country: country,
+      additions: requested,
     );
     final gaps = setupVectorGaps(vector);
     final nothingToApply = _nothingToApply(change, saved, vector);
@@ -228,7 +232,20 @@ class _SetupLevelsScreenState extends ConsumerState<SetupLevelsScreen> {
                     SetupObligationsCard(country: workspace.countryCode),
                   ],
                 ),
-                _advanced(l10n, vector, recommended, workspace.id),
+                SetupLevelsAdvanced(
+                  vector: vector,
+                  recommended: recommended,
+                  busy: _busy,
+                  chosenAny: _chosen.isNotEmpty,
+                  onPreset: _choose,
+                  onLevel: (p, level) => _edit(() => _chosen[p] = level),
+                  onSeeDemo: (route) => _seeDemo(route, workspace.id),
+                  additions: currentSetupAdditions(stored, country: country),
+                  requested: requested,
+                  suggested: asked.suggested,
+                  conflicts: change.conflicts,
+                  onAddition: (id, {required on}) => _edit(() => _additions[id] = on),
+                ),
                 for (final gap in gaps)
                   InlineBanner(
                     icon: Icons.link_off,
@@ -257,57 +274,19 @@ class _SetupLevelsScreenState extends ConsumerState<SetupLevelsScreen> {
     );
   }
 
-  Widget _advanced(
-    AppLocalizations l10n,
-    SetupLevelVector vector,
-    Map<SetupProcess, SetupRecommendation> recommended,
-    String workspaceId,
-  ) => ExpansionTile(
-    key: const ValueKey('setup-choices-advanced'),
-    title: Text(l10n.setupChoicesAdvanced),
-    children: [
-      Text(l10n.setupLevelsPresets),
-      Wrap(
-        spacing: AppSpacing.sm,
-        children: [
-          for (final preset in SetupPreset.values)
-            ActionChip(
-              key: ValueKey('setup-preset-${preset.name}'),
-              label: Text(l10n.setupPresetName(preset.name)),
-              onPressed: _busy ? null : () => _choose(setupPresets[preset]),
-            ),
-        ],
-      ),
-      if (_chosen.isNotEmpty) ...[
-        Text(l10n.setupChoicesManual),
-        TextButton(
-          key: const ValueKey('setup-choices-reset'),
-          onPressed: _busy ? null : () => _choose(null),
-          child: Text(l10n.setupChoicesReset),
-        ),
-      ],
-      for (final p in SetupProcess.values)
-        SetupProcessChoice(
-          key: ValueKey('setup-process-${p.name}'),
-          process: p,
-          level: vector[p]!,
-          reason: vector[p] == recommended[p]!.level
-              ? l10n.setupReason(recommended[p]!.reason)
-              : null,
-          onChanged: (level) {
-            if (!_busy) setState(() => _chosen[p] = level);
-          },
-          onSeeDemo: (route) async {
-            if (!_busy) await _seeDemo(route, workspaceId);
-          },
-        ),
-    ],
-  );
+  /// One choice of the advanced section: a level or an addition (never while saving).
+  void _edit(VoidCallback change) {
+    if (!_busy) setState(change);
+  }
 
   void _choose(SetupLevelVector? levels) => setState(() {
     _chosen
       ..clear()
       ..addAll(levels ?? {});
+    // #3704 -- a preset keeps the additions its levels carried; the way back drops the switched ones
+    _additions
+      ..clear()
+      ..addAll({if (levels != null) for (final id in setupLegacyAdditionsOf(levels)) id: true});
     if (levels == null) _answered = true;
     if (levels == null) _touched.addAll(setupQuestions);
   });
@@ -349,6 +328,9 @@ class _SetupLevelsScreenState extends ConsumerState<SetupLevelsScreen> {
         _unknown
           ..clear()
           ..addAll(held.unknown);
+        _additions
+          ..clear()
+          ..addAll(held.additions);
         WidgetsBinding.instance.addPostFrameCallback((_) {
           if (mounted) {
             ref.read(heldSetupChoicesControllerProvider.notifier).clear();
@@ -384,6 +366,7 @@ class _SetupLevelsScreenState extends ConsumerState<SetupLevelsScreen> {
                     answered: _answered,
                     chosen: Map.of(_chosen),
                     unknown: Set.of(_unknown),
+                    additions: Map.of(_additions),
                   ),
                 ),
     );
