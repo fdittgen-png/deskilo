@@ -58,11 +58,34 @@ Without a layout, or with one that sells nothing, the board shows its own screen
   fails either, or holds values no calibration gives, is not used, and the vendor's range applies until the board is
   calibrated again (Settings, or BOOT held at start).
 
-## Firmware that is not yet signed
+## Updates over the network
 
-The images are development firmware: not signed, settings not encrypted (E09, #4460). Two OTA slots are reserved; a
-new image marks itself as working once its screens are up, so an update that never gets there is rolled back. A task
-stuck past the watchdog restarts the board with its backtrace on the serial line.
+The images are development firmware: settings not encrypted (E09, #4460). Two OTA slots are reserved; a new image
+marks itself as working once its screens are up, so an update that never gets there is rolled back. A task stuck past
+the watchdog restarts the board with its backtrace on the serial line.
+
+A board takes an update only when its `manifest.json` is signed by a key of the board's trust list
+(`components/ota/update_trust.h`). No release key exists yet, so a normal build has an **empty** trust list and refuses
+every update. A development build may trust a development public key:
+
+```sh
+# a development key pair; the private half stays on this machine and signs tools/package_release.py's packages
+openssl ecparam -name prime256v1 -genkey -noout -out ~/.config/deskilo/till-dev-update.pem
+openssl ec -in ~/.config/deskilo/till-dev-update.pem -pubout -out ~/.config/deskilo/till-dev-update.pub
+# sdkconfig.defaults.dev (never committed):
+#   CONFIG_DESKILO_OTA_DEV_TRUST=y
+#   CONFIG_DESKILO_OTA_DEV_KEY="/Users/<you>/.config/deskilo/till-dev-update.pub"
+#   CONFIG_DESKILO_OTA_DEV_KEY_ID="deskilo-dev-local"
+#   CONFIG_DESKILO_OTA_MANIFEST_URL="https://<your host>/till/manifest.json"
+idf.py -B build-dev -D SDKCONFIG=sdkconfig.dev -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.dev" build
+```
+
+Such a board looks for the manifest a minute after its network is up, then every six hours. It writes an accepted
+image into the inactive slot while it works and checks its length and SHA-256. It restarts into the image only when no
+payment is sent or kept, and when no basket or payment screen is open. The new image is on trial until the server
+answers: six tries, 30 seconds apart. If its records, its screen or its input fail, or the server never answers, the
+board goes back to the image it came from. `package_release.py --production` refuses an image built with the
+development switch.
 
 ## Build, test and flash
 

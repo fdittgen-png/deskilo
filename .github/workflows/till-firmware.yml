@@ -73,21 +73,39 @@ jobs:
           idf.py -B build-ideaspark size > build-ideaspark/size-report.txt
           idf.py -B build-e32r28t size > build-e32r28t/size-report.txt
           git diff --exit-code -- dependencies.lock
-      # #4460 -- each image packaged as an update, signed with a key made for this run only (never kept): an image that
+      # #4460 -- the development switch: an E32R40T image that trusts the public half of a key made for this run only (the
+      # private half is never kept), so the trust list and the update task are compiled as a development build has them.
+      # The images above trust no key and refuse every update; this one is never uploaded.
+      - name: Build the E32R40T image with the development trust list
+        run: |
+          set -euo pipefail
+          export IDF_TOOLS_PATH="$RUNNER_TEMP/idf-tools"
+          . "$RUNNER_TEMP/esp-idf/export.sh"
+          key="$RUNNER_TEMP/dev-update-key.pem"
+          openssl ecparam -name prime256v1 -genkey -noout -out "$key"
+          openssl ec -in "$key" -pubout -out "$RUNNER_TEMP/dev-update-key.pub"
+          printf '%s\n' 'CONFIG_DESKILO_OTA_DEV_TRUST=y' "CONFIG_DESKILO_OTA_DEV_KEY=\"$RUNNER_TEMP/dev-update-key.pub\"" \
+            'CONFIG_DESKILO_OTA_DEV_KEY_ID="deskilo-dev-ci"' \
+            'CONFIG_DESKILO_OTA_MANIFEST_URL="https://updates.invalid/till/manifest.json"' > "$RUNNER_TEMP/devtrust.defaults"
+          cd firmware/till
+          idf.py -B build-devtrust -D SDKCONFIG="$RUNNER_TEMP/sdkconfig.devtrust" \
+            -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;$RUNNER_TEMP/devtrust.defaults" build
+          grep -q '^#define CONFIG_DESKILO_OTA_DEV_TRUST 1$' build-devtrust/config/sdkconfig.h
+          if grep -q 'DESKILO_OTA_DEV_TRUST' build/config/sdkconfig.h; then echo 'the uploaded image trusts a key'; exit 1; fi
+      # #4460 -- each image packaged as an update, signed with the key made for this run only (never kept): an image that
       # outgrows its update slot with the declared headroom fails here, on the final binary, and the room left is kept
       # beside the size reports. A development package: never a release.
       - name: Package each image as a development update
         run: |
           set -euo pipefail
           key="$RUNNER_TEMP/dev-update-key.pem"
-          openssl ecparam -name prime256v1 -genkey -noout -out "$key"
           cd firmware/till
-          for pair in build:lcdwiki_e32r40t_v1 build-ideaspark:ideaspark_st7789_v1 build-e32r28t:lcdwiki_e32r28t_v1; do
+          for pair in build:lcdwiki_e32r40t_v1 build-ideaspark:ideaspark_st7789_v1 build-e32r28t:lcdwiki_e32r28t_v1 build-devtrust:lcdwiki_e32r40t_v1; do
             dir="${pair%%:*}"
             python3 tools/package_release.py --image "$dir/deskilo_till.bin" --partitions partitions.csv \
               --profile "${pair##*:}" --chip esp32 --version "$(cat version.txt)" --min-version "$(cat version.txt)" \
               --commit "$GITHUB_SHA" --url-base https://updates.invalid/till --key "$key" --key-id deskilo-dev-ci \
-              --policy-seq 0 --out "$dir/update" | tee "$dir/update-size.txt"
+              --sdkconfig "$dir/config/sdkconfig.h" --policy-seq 0 --out "$dir/update" | tee "$dir/update-size.txt"
           done
           rm -f "$key"
       - name: Host tests of the screens in five languages
@@ -179,7 +197,7 @@ jobs:
           python3 tools/package_release.py --image build-crowpanel-p4/deskilo_till.bin --partitions partitions_p4.csv \
             --profile elecrow_p4_101_v1 --chip esp32p4 --version "$(cat version.txt)" --min-version "$(cat version.txt)" \
             --commit "$GITHUB_SHA" --url-base https://updates.invalid/till --key "$key" --key-id deskilo-dev-ci \
-            --policy-seq 0 --out build-crowpanel-p4/update | tee build-crowpanel-p4/update-size.txt
+            --sdkconfig build-crowpanel-p4/config/sdkconfig.h --policy-seq 0 --out build-crowpanel-p4/update | tee build-crowpanel-p4/update-size.txt
           rm -f "$key"
       - name: Keep the image
         uses: actions/upload-artifact@v4
