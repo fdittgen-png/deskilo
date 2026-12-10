@@ -35,6 +35,75 @@ SetupLevelVector currentSetupLevels(
     }(),
 };
 
+/// #3704 -- an addition as the stored features say: every feature on, none, or some (a custom choice, never collapsed).
+enum SetupAdditionState { on, off, partial }
+
+/// Each addition's state as the stored features [on] say; a feature the [country] does not offer does not count.
+Map<String, SetupAdditionState> currentSetupAdditions(
+  Set<WorkspaceFeature> on, {
+  String? country,
+}) => {
+  for (final a in setupAdditions)
+    a.id: () {
+      final offered = a.features.where((f) => _offered(f, country)).toList();
+      final have = offered.where(on.contains).length;
+      return have == 0
+          ? SetupAdditionState.off
+          : have == offered.length
+          ? SetupAdditionState.on
+          : SetupAdditionState.partial;
+    }(),
+};
+
+/// #3704 -- the additions the owner switched, added to [delta]: only one whose request differs from its state takes part,
+/// so an untouched or custom addition keeps every feature as stored; one switched on whose parent stays off is no change,
+/// its addition in conflict (the parents it needs first).
+({
+  Map<SetupAddition, bool> asked,
+  Map<String, List<WorkspaceFeature>> conflicts,
+})
+_additionsInto(
+  ({Set<WorkspaceFeature> on, Set<WorkspaceFeature> off}) delta, {
+  required Set<WorkspaceFeature> stored,
+  required Map<String, bool> additions,
+  String? country,
+}) {
+  final now = currentSetupAdditions(stored, country: country);
+  final asked = {
+    for (final MapEntry(key: id, value: want) in additions.entries)
+      if (setupAdditionOf(id) case final a?
+          when now[id] !=
+              (want ? SetupAdditionState.on : SetupAdditionState.off))
+        a: want,
+  };
+  for (final MapEntry(key: a, value: want) in asked.entries) {
+    (want ? delta.on : delta.off).addAll(a.features);
+  }
+  final after = {...stored, ...delta.on}..removeAll(delta.off);
+  final conflicts = <String, List<WorkspaceFeature>>{};
+  for (final a in [
+    for (final MapEntry(key: a, value: want) in asked.entries)
+      if (want) a,
+  ]) {
+    final missing = _missingParents(a, after);
+    if (missing.isEmpty) continue;
+    conflicts[a.id] = missing;
+    delta.on.removeAll(a.features.where((f) => !stored.contains(f)));
+  }
+  return (asked: asked, conflicts: conflicts);
+}
+
+/// The parents outside [a] its features need that [after] leaves off.
+List<WorkspaceFeature> _missingParents(
+  SetupAddition a,
+  Set<WorkspaceFeature> after,
+) => {
+  for (final f in a.features)
+    if (featureManifest[f]?.requires case final parent?
+        when !a.features.contains(parent) && !after.contains(parent))
+      parent,
+}.toList();
+
 /// What choosing [chosen] over [current] writes.
 class SetupLevelChange {
   const SetupLevelChange({
@@ -44,7 +113,16 @@ class SetupLevelChange {
     required this.flags,
     required this.expected,
     this.levels = const {},
+    this.additions = const {},
+    this.conflicts = const {},
   });
+
+  /// #3704 -- each addition the owner switched, on or off.
+  final Map<String, bool> additions;
+
+  /// #3704 -- each addition switched on whose feature needs a parent that stays off: shown, never applied
+  /// (addition id -> the features it would need first).
+  final Map<String, List<WorkspaceFeature>> conflicts;
 
   /// The processes whose level changes.
   final Set<SetupProcess> processes;
@@ -71,12 +149,19 @@ SetupLevelChange planSetupLevels({
   required SetupLevelVector current,
   required SetupLevelVector chosen,
   String? country,
+  Map<String, bool> additions = const {},
 }) {
   final changed = {
     for (final MapEntry(key: process, value: level) in chosen.entries)
       if (current[process] != level) process,
   };
   final delta = setupFeatureDelta({for (final p in changed) p: chosen[p]!});
+  final (:asked, :conflicts) = _additionsInto(
+    delta,
+    stored: stored,
+    additions: additions,
+    country: country,
+  );
   final on = [
     for (final f in WorkspaceFeature.values)
       if (delta.on.contains(f) && !stored.contains(f) && _offered(f, country))
@@ -95,6 +180,11 @@ SetupLevelChange planSetupLevels({
     },
     switchOn: on,
     switchOff: off,
+    additions: {
+      for (final MapEntry(key: a, value: want) in asked.entries)
+        if (!conflicts.containsKey(a.id)) a.id: want,
+    },
+    conflicts: conflicts,
     flags: {
       for (final f in on) f.dbKey: true,
       for (final f in off) f.dbKey: false,

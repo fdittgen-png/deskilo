@@ -25,6 +25,7 @@ class HeldSetupChoices {
     required this.answered,
     required this.chosen,
     required this.unknown,
+    this.additions = const {},
   });
 
   final String userId;
@@ -40,6 +41,9 @@ class HeldSetupChoices {
 
   /// The questions left at "not sure yet".
   final Set<String> unknown;
+
+  /// #3704 -- the additions switched by hand or by a quick start.
+  final Map<String, bool> additions;
 }
 
 @Riverpod(keepAlive: true)

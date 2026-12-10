@@ -469,6 +469,8 @@ fr sessionRosterParticipants
 fr settingUnitMinutes
 fr settingUnitPages
 fr settingsSectionAdministration
+fr setupAdditionCarnets
+fr setupAdditionStock
 fr setupPresetNameStandard
 fr setupStepTitleAssistant
 fr setupStepTitleNotifications

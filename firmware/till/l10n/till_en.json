@@ -102,5 +102,6 @@
   "kiosk_tap": "Tap a place, then scan it with the Deskilo app to check in or book",
   "kiosk_more": "More places on this level: see the Deskilo app",
   "st_kiosk_none": "No level chosen for this kiosk",
-  "st_kiosk_other": "This board is not a kiosk in Deskilo: choose Kiosk under Devices"
+  "st_kiosk_other": "This board is not a kiosk in Deskilo: choose Kiosk under Devices",
+  "st_tag_gone": "No longer for sale"
 }
