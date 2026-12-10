@@ -16,7 +16,6 @@ fileLength lib/features/kiosk/presentation/screens/kiosk_screen.dart // #1289 th
 fileLength packages/deskilo_accounting_interchange/lib/src/fec_writer.dart // #2494 buildFecFile (cognitive 109, 480 lines) became FecWriter, moved whole from fec.dart (547 lines there); the length falls when the invoice, expense and repartition books split into their own files
 fileLength lib/features/task_recorder/application/recorder_controller.dart // #2386 within the former 600-line budget; split when next changed
 fileLength lib/features/task_recorder/export/docx/docx_writer.dart // #2384 @visibleForTesting on the declarations only tests read, and its import
-fileLength lib/features/task_recorder/presentation/screens/task_wizard_screen.dart // #2386 within the former 600-line budget; #4418 +3 for the row menu's named choices (owner 2 Dec: a thumb rule); the guide list (_MyGuides, _GuideTile) is the split when the screen next grows
 fileLength lib/features/workspace/domain/workspace_feature.dart // #2566 the unchosen-flag predicate and the platform-on-by-default map (the resolver lives here). #4372 +1: the enum names counterTagSales, one value a line. #4561 +1: the enum names goodsDelivery, one value a line.
 fileLength lib/features/workspace/presentation/screens/members_screen.dart // #2313 every control keyed for the task recorder
 fileLength lib/features/workspace/presentation/widgets/badge_manager_dialog.dart // #2386 within the former 600-line budget; split when next changed
@@ -148,7 +147,6 @@ demoFeatureImports money // #4623 the Demo's sales orders are read per space thr
 demoFeatureImports money // #4720 the Demo's rentals (data/space_rental_repository.dart) count a rental's units as the server does through their new domain (money/domain/price_units.dart), once (owner, 1 Dec 2026: such a +1 is allowed)
 fileLength lib/features/workspace/domain/workspace_feature.dart // #4718 the enum names every feature, useCatalogue among them: one line per flag (577 -> 578)
 demoFeatureImports money // #4718 the Demo's catalogue (data/money/demo_use_catalogue.dart) imports its new domain (money/providers/use_catalogue_providers.dart), the port it implements: one import of a new domain, the owner's standing +1 (30 Nov)
-fileLength lib/features/task_recorder/presentation/screens/task_wizard_screen.dart // #4722 the import of the one modal gate (core/ui/open_modal.dart) its dialogs open through, one line; the file stood at 566
 
 fileLength lib/features/workspace/domain/workspace_feature.dart // #4731 the enum names every feature, performanceTraces among them: one line per flag (578 -> 579)
 fileLength lib/features/workspace/domain/workspace_feature.dart // #4735 the enum names every feature, meCalendar among them: one line per flag (579 -> 580)
