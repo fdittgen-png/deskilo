@@ -97,6 +97,9 @@ class DemoTillStore {
   final Set<String> piecesBack = {};
   final Map<String, DemoTillReceipt> book = {};
   final Map<String, String> tillOf = {};
+
+  /// #4867 -- the till each finalized sale was made on: its correction and refund are that till's.
+  final Map<String, String> soldOn = {};
   final List<DemoSoldLine> soldLines = [];
 
   /// The revision each card authorization was asked for.
