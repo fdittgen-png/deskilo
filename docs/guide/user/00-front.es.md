@@ -5,7 +5,7 @@
 <!-- anchor: user.guide.about -->
 ## Empresas independientes, personas conectadas
 
-DesKilo es un ERP configurable para autónomos, tiendas de alimentación, comercios, estudios de yoga y fitness, escuelas de idiomas, coworking, alquileres, aparcamientos y organizaciones internacionales. Un espacio de trabajo representa una empresa, con sedes y recursos opcionales. El espacio personal Me conecta actividades entre empresas sin fusionar sus datos ni permisos. Según la configuración, las empresas gestionan clases, reservas, compras, existencias, ventas en caja y finanzas.
+DesKilo es un ERP configurable para autónomos, tiendas de alimentación, comercios, estudios de yoga y fitness, escuelas de idiomas, coworking, alquileres, aparcamientos y pequeñas organizaciones con sedes en distintos países. Un espacio de trabajo representa una empresa, con sedes y recursos opcionales. El espacio personal Me conecta actividades entre empresas sin fusionar sus datos ni permisos. Según la configuración, las empresas gestionan clases, reservas, compras, existencias, ventas en caja y finanzas.
 
 - **Saber dónde sentarse.** Un plano vivo del espacio, reservas por medias jornadas o por horas, entrada y salida, un calendario compartido.
 - **Saber lo que se debe.** Una cuenta honesta por miembro: cuota, días extra, gastos comunes, pagos, extractos y facturas — las mismas cifras para el miembro y para quien dirige el espacio.
