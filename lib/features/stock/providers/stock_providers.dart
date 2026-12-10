@@ -3,6 +3,7 @@ import 'dart:async' as async show AsyncError;
 import 'dart:async' show FutureRecord2, ParallelWaitError;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show ProviderOrFamily;
 
 import '../../../core/settings/active_settings.dart';
 import '../../../core/settings/setting_defaults.g.dart';
@@ -294,6 +295,10 @@ final stockValuationProvider = FutureProvider.autoDispose.family<StockValuation,
   (ref, workspaceId) => ref.watch(stockTraceReaderProvider).valuation(workspaceId),
   retry: (_, _) => null,
 );
+
+/// #4870 -- the reads of the goods ledger (what is on hand, the movements, the stock's value): a sheet that moves goods
+/// asks them again when it moved some, so no page shows the quantities from before the move.
+final List<ProviderOrFamily> stockLedgerReads = [stockOnHandWalkProvider, stockMovementsWalkProvider, stockValuationProvider];
 
 /// #4171 -- receiving a delivery into stock: the put-away commands of the
 /// selected business. The Demo and the tests replace it.

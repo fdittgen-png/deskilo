@@ -232,8 +232,7 @@ class _Reversals extends ConsumerWidget {
     ),
     reads: [
       stockReversibleProvider((workspaceId: movement.workspaceId, movementId: movement.id)),
-      stockMovementsWalkProvider,
-      stockOnHandWalkProvider,
+      ...stockLedgerReads,
     ],
   );
 }
