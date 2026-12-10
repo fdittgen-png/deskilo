@@ -3304,6 +3304,8 @@
   "blockedPeopleEmpty": "Sie haben niemanden blockiert.",
   "blockedPeopleHint": "Eine blockierte Person kann Sie weder sehen noch Ihnen schreiben, und Sie können sie weder sehen noch erreichen.",
   "blockedPeopleTitle": "Blockierte Personen",
+  "blockedUnblockFailed": "Diese Person konnte nicht entsperrt werden. Versuchen Sie es erneut.",
+  "blockedUnnamed": "Person ohne Namen",
   "boardCashierAsks": "Bittet um einen Kassierer",
   "boardCashierAuthorized": "Das Terminal verkauft bis {time} in Ihrem Namen.",
   "boardCashierEnd": "Beenden",
@@ -9793,10 +9795,14 @@
   "@groupMakeAdmin": {
     "description": "workspace groups: rename, description, admins, info"
   },
+  "groupNameLabel": "Name",
+  "groupNameNeeded": "Geben Sie der Gruppe einen Namen.",
+  "groupNameTaken": "Eine Gruppe hat diesen Namen schon.",
   "groupNeedsPeople": "Fügen Sie mindestens eine Person hinzu.",
   "@groupNeedsPeople": {
     "description": "messenger: creating a group of people"
   },
+  "groupNewTitle": "Neue Gruppe",
   "groupPeople": "Personen der Gruppe",
   "@groupPeople": {
     "description": "messenger: creating a group of people"
@@ -17682,6 +17688,7 @@
   "publicPageHoursFollow": "Die Öffnungszeiten folgen der konfigurierten Verfügbarkeit und Zeitzone dieses Betriebs.",
   "publicPageHoursNoteHelp": "Beschreiben Sie die üblichen Zeiten in der Zeitzone des Betriebs. Leer lassen, wenn sie nicht veröffentlicht werden.",
   "publicPersonUnavailable": "Dieses Profil ist nicht öffentlich.",
+  "publicProfileChangeFailed": "Ihr öffentliches Profil konnte nicht geändert werden. Versuchen Sie es erneut.",
   "publicProfileContacts": "Kontaktmöglichkeiten",
   "publicProfileCopied": "Link kopiert.",
   "publicProfileCopy": "Link kopieren",

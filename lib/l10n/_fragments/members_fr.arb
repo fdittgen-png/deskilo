@@ -411,5 +411,9 @@
   "@creditMoveDone": {
     "description": "member profile money card: moving a payment booked on the wrong member (#2380)"
   },
-  "memberOriginGuest": "A acheté un pass invité à l'accueil"
+  "memberOriginGuest": "A acheté un pass invité à l'accueil",
+  "groupNewTitle": "Nouveau groupe",
+  "groupNameLabel": "Nom",
+  "groupNameNeeded": "Donnez un nom au groupe.",
+  "groupNameTaken": "Un groupe porte déjà ce nom."
 }
