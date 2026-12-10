@@ -256,6 +256,16 @@ sealed class WorkspaceEvent with _$WorkspaceEvent implements SystemStamped {
       ((type == EventType.payment || type == EventType.serviceCharge) &&
           actorIsSubject);
 
+  /// #4881 -- the subject's own say decides (as respond_to_event): a reservation someone else made for them, or a
+  /// payment, a service charge or a usage deletion someone else raised against them. Never their own request: the
+  /// owner's rule is that nobody approves their own request unless a rule of the business says so.
+  bool get subjectDecides =>
+      !actorIsSubject &&
+      (type == EventType.reservation ||
+          type == EventType.payment ||
+          type == EventType.serviceCharge ||
+          type == EventType.usageRecordDelete);
+
   /// Whether the server would accept a decision from [me] right now
   /// (#107, #130 quorum). Mirrors respond_to_event (migration 0086):
   ///  - the subject of an admin-initiated event decides (and must accept);
@@ -271,8 +281,8 @@ sealed class WorkspaceEvent with _$WorkspaceEvent implements SystemStamped {
   }) {
     if (!isPending || alreadyDecided) return false;
     if (me.status != MemberStatus.active) return false;
-    // (a) subject of an admin-initiated event.
-    if (!needsAdminDecider && subjectMemberId == me.id) return true;
+    // (a) the subject of someone else's action, where their say decides (#4881: never their own request).
+    if (subjectDecides && subjectMemberId == me.id) return true;
     // (b) owners always, (c) admins per policy.
     // #732 — the rule's SCOPE (mirrors respond_to_event, 0135).
     final inScope = switch (policy.validatorScope) {

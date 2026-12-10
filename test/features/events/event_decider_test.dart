@@ -109,6 +109,15 @@ void main() {
       );
     });
 
+    test('#4881 nobody approves their own request: a member\'s own reservation or whole-space booking is the '
+        'validators\' to decide, never theirs', () {
+      for (final type in [EventType.reservation, EventType.spaceReservation]) {
+        final own = event(type: type, actor: worker.id, subject: worker.id);
+        expect(own.isDecidedBy(worker, policy: noPolicy), isFalse, reason: type.name);
+        expect(own.isDecidedBy(admin, policy: noPolicy), isTrue, reason: type.name);
+      }
+    });
+
     test('admin-recorded payment is decided by the member', () {
       final e = event(
         type: EventType.payment,
