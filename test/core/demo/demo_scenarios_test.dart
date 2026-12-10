@@ -2109,6 +2109,13 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
   // platform's defaults), not a business's state; performable when the Demo
   // holds its own installation defaults.
   WorkspaceFeature.personalShell: _toggle('Me as five destinations'),
+  // #2833 — also the installation's answer (on in the Demo): the Demo's
+  // businesses answer the search with each outcome (demo_availability.dart,
+  // availability_search_screen_test.dart).
+  WorkspaceFeature.availabilitySearch: _toggle(
+    'search the listed businesses for a desk: two quotes compared, a list '
+    'price, an expired answer, one that does not answer',
+  ),
   WorkspaceFeature.memberAccountMenu: _state(
     _member,
     'a member sees "Account" instead of Settings, an owner and an admin do '

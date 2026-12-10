@@ -133,7 +133,7 @@ const List<RouteRule> routeRules = [
   RouteRule('/me/account/connections', RouteClass.nativeAccount),
   RouteRule('/discover', RouteClass.publicEntry),
   // #2833 — the availability search over the businesses Discover lists; opened from Discover.
-  RouteRule('/discover/availability', RouteClass.publicEntry, openedFrom: '/discover'),
+  RouteRule('/discover/availability', RouteClass.publicEntry, openedFrom: '/discover', measure: PageMeasure.form),
   // #2211 — a published public profile, readable signed in or not.
   RouteRule('/p/:id', RouteClass.publicEntry),
   RouteRule('/connections', RouteClass.nativeAccount),

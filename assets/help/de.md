@@ -1590,7 +1590,7 @@ Sie wollen wissen, welche der in Entdecken gelisteten Betriebe einen Arbeitsplat
 
 1. Suchen Sie in [Entdecken](app:/discover) die Betriebe, die Sie fragen wollen.
 2. Tippen Sie oben auf **Diese Betriebe nach Verfügbarkeit fragen**.
-3. Wählen Sie **Was**, **Für wie viele Personen** und **Daten wählen**, dann tippen Sie auf **Suchen**. Mit **Anhalten** behalten Sie nur, was bereits zurückkam.
+3. Wählen Sie **Was**, **Für wie viele Personen** und die Daten (morgen, wenn Sie sie nicht ändern), dann tippen Sie auf **Suchen**. Mit **Anhalten** behalten Sie nur, was bereits zurückkam.
 4. Lesen Sie die Antwort jedes Betriebs unter seinem Namen: **Verfügbar**, **Verfügbar, Listenpreis**, **Kein Platz an diesen Daten**, **Beantwortet diese Suche nicht**, **Hat nicht geantwortet** oder **Antwort abgelaufen: erneut suchen**.
 5. Tippen Sie neben einem Angebot auf **Öffnen**, um die Seite des Betriebs zu lesen und dort zu buchen.
 

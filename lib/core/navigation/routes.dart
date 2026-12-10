@@ -38,6 +38,7 @@ abstract final class Routes {
   static const deployment = '/deployment';
   static const developer = '/developer';
   static const discover = '/discover';
+  static const discoverAvailability = '/discover/availability';
   static const documents = '/documents';
   static const editor = '/editor';
   static const einvoiceConfig = '/einvoice-config';

@@ -2027,9 +2027,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get availabilitySearchResource => 'What';
 
   @override
-  String get availabilitySearchRun => 'Search';
-
-  @override
   String get availabilitySearchStop => 'Stop';
 
   @override
@@ -17859,6 +17856,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get inboxSourceWorkspaces => 'Your places\' messages';
+
+  @override
+  String get installationFeaturesIntro =>
+      'What this installation offers every person, whatever business they belong to. A business cannot switch these.';
+
+  @override
+  String get installationFeaturesTitle => 'Features of this installation';
 
   @override
   String get instanceAccessTitle => 'Assistant access';

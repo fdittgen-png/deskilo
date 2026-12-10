@@ -1659,7 +1659,7 @@ You want to know which of the businesses Discover lists has a desk, a meeting ro
 
 1. Search in [Discover](https://fdittgen-png.github.io/deskilo/#/discover) for the businesses you want to ask.
 2. Tap **Search these businesses for availability** at the top.
-3. Choose **What**, **For how many people** and **Choose the dates**, then tap **Search**. Tap **Stop** to keep only what has come back so far.
+3. Choose **What**, **For how many people** and the dates (tomorrow unless you change them), then tap **Search**. Tap **Stop** to keep only what has come back so far.
 4. Read each business's answer under its name: **Available**, **Available, list price**, **No room for these dates**, **Does not answer this search**, **Did not answer** or **Answer expired: search again**.
 5. Tap **Open** beside an offer to read that business's page and book there.
 

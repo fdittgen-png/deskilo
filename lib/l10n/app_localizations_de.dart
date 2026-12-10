@@ -2051,9 +2051,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get availabilitySearchResource => 'Was';
 
   @override
-  String get availabilitySearchRun => 'Suchen';
-
-  @override
   String get availabilitySearchStop => 'Anhalten';
 
   @override
@@ -18048,6 +18045,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get inboxSourceWorkspaces => 'Die Nachrichten Ihrer Orte';
+
+  @override
+  String get installationFeaturesIntro =>
+      'Was diese Installation jeder Person bietet, gleich zu welchem Unternehmen sie gehört. Ein Unternehmen kann sie nicht umschalten.';
+
+  @override
+  String get installationFeaturesTitle => 'Funktionen dieser Installation';
 
   @override
   String get instanceAccessTitle => 'Assistenten-Zugang';

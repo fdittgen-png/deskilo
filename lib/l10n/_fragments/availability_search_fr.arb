@@ -8,7 +8,6 @@
   "availabilitySearchPartyProblem": "Entre 1 et 1000 personnes",
   "availabilitySearchDates": "Dates",
   "availabilitySearchPickDates": "Choisir les dates",
-  "availabilitySearchRun": "Rechercher",
   "availabilitySearchStop": "Arrêter",
   "availabilitySearchNoHosts": "Recherchez d’abord dans l’annuaire : ce sont les entreprises qu’il liste qui sont interrogées.",
   "availabilitySearchNoneFound": "Aucune des entreprises qui ont répondu n’a de place à ces dates.",
@@ -28,5 +27,5 @@
   "availabilityApartEligibility": "non comparé : qui peut en profiter n’est pas indiqué",
   "availabilityApartFees": "non comparé : frais non indiqués",
   "availabilityApartExpired": "non comparé : le devis a expiré",
-  "availabilitySearchIncomplete": "{count, plural, one{1 entreprise n’a pas répondu : cette recherche est incomplète.} other{{count} entreprises n’ont pas répondu : cette recherche est incomplète.}}"
+  "availabilitySearchIncomplete": "{count, plural, one{{count} entreprise n’a pas répondu : cette recherche est incomplète.} other{{count} entreprises n’ont pas répondu : cette recherche est incomplète.}}"
 }

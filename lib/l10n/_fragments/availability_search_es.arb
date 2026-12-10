@@ -8,7 +8,6 @@
   "availabilitySearchPartyProblem": "Entre 1 y 1000 personas",
   "availabilitySearchDates": "Fechas",
   "availabilitySearchPickDates": "Elegir las fechas",
-  "availabilitySearchRun": "Buscar",
   "availabilitySearchStop": "Detener",
   "availabilitySearchNoHosts": "Busque primero en el directorio: se pregunta a los negocios que lista.",
   "availabilitySearchNoneFound": "Ninguno de los negocios que respondieron tiene sitio en esas fechas.",

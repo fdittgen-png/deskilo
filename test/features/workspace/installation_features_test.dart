@@ -10,9 +10,13 @@ import 'package:deskilo/features/me/providers/me_providers.dart';
 import 'package:deskilo/features/me/providers/personal_shell_providers.dart';
 import 'package:deskilo/features/workspace/domain/installation_features.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
+import 'package:deskilo/features/workspace/presentation/widgets/installation_features_sheet.dart';
 import 'package:deskilo/features/workspace/providers/instance_providers.dart';
+import 'package:deskilo/l10n/app_localizations.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+
 
 class _Installation implements InstallationFeaturesRepository {
   _Installation(this.flags, {this.fails = false});
@@ -20,9 +24,18 @@ class _Installation implements InstallationFeaturesRepository {
   final Map<String, bool> flags;
   final bool fails;
 
+  final switched = <String>[];
+
   @override
   Future<Map<String, bool>> read() async {
     if (fails) throw Exception('offline');
+    return {...flags};
+  }
+
+  @override
+  Future<Map<String, bool>> set(WorkspaceFeature feature, {required bool on}) async {
+    switched.add('${feature.dbKey}=$on');
+    flags[feature.dbKey] = on;
     return {...flags};
   }
 }
@@ -89,7 +102,7 @@ void main() {
       _Installation({'meCalendar': false, 'personalShell': false}),
     );
     expect(off.read(meCalendarEnabledProvider), isTrue);
-    expect(installationFeatures.map((f) => f.dbKey), ['personalShell']);
+    expect(installationFeatures.map((f) => f.dbKey), ['personalShell', 'availabilitySearch']);
   });
 
   test('the server decides the same flags for the installation as the app', () {
@@ -100,5 +113,27 @@ void main() {
       {for (final m in RegExp(r"'(\w+)'").allMatches(keys)) m.group(1)},
       {for (final f in installationFeatures) f.dbKey},
     );
+  });
+
+  testWidgets('#2833 the platform owner switches the availability search on under Features of this installation',
+      (tester) async {
+    final installation = _Installation({'personalShell': false, 'availabilitySearch': false});
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [installationFeaturesRepositoryProvider.overrideWithValue(installation)],
+        child: const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(body: InstallationFeaturesSheet()),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Search for availability'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('installation-feature-availabilitySearch')));
+    await tester.pumpAndSettle();
+    expect(installation.switched, ['availabilitySearch=true']);
+    final tile = tester.widget<SwitchListTile>(find.byKey(const ValueKey('installation-feature-availabilitySearch')));
+    expect(tile.value, isTrue);
   });
 }

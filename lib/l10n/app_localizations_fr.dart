@@ -2023,7 +2023,8 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other:
           '$count entreprises n’ont pas répondu : cette recherche est incomplète.',
-      one: '1 entreprise n’a pas répondu : cette recherche est incomplète.',
+      one:
+          '$count entreprise n’a pas répondu : cette recherche est incomplète.',
     );
     return '$_temp0';
   }
@@ -2054,9 +2055,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get availabilitySearchResource => 'Quoi';
-
-  @override
-  String get availabilitySearchRun => 'Rechercher';
 
   @override
   String get availabilitySearchStop => 'Arrêter';
@@ -18076,6 +18074,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get inboxSourceWorkspaces => 'Les messages de vos lieux';
+
+  @override
+  String get installationFeaturesIntro =>
+      'Ce que cette installation offre à chaque personne, quelle que soit son entreprise. Une entreprise ne peut pas les changer.';
+
+  @override
+  String get installationFeaturesTitle => 'Fonctions de cette installation';
 
   @override
   String get instanceAccessTitle => 'Accès aux assistants';

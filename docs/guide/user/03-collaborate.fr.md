@@ -493,7 +493,7 @@ Vous voulez savoir lesquelles des entreprises listées dans Découvrir ont un po
 
 1. Cherchez dans [Découvrir](app:/discover) les entreprises à interroger.
 2. Touchez **Rechercher des disponibilités chez ces entreprises** en haut.
-3. Choisissez **Quoi**, **Pour combien de personnes** et **Choisir les dates**, puis touchez **Rechercher**. Touchez **Arrêter** pour ne garder que ce qui est déjà revenu.
+3. Choisissez **Quoi**, **Pour combien de personnes** et les dates (demain si vous ne les changez pas), puis touchez **Rechercher**. Touchez **Arrêter** pour ne garder que ce qui est déjà revenu.
 4. Lisez la réponse de chaque entreprise sous son nom : **Disponible**, **Disponible, prix catalogue**, **Pas de place à ces dates**, **Ne répond pas à cette recherche**, **N’a pas répondu** ou **Réponse expirée : recherchez à nouveau**.
 5. Touchez **Ouvrir** à côté d’une offre pour lire la page de l’entreprise et y réserver.
 

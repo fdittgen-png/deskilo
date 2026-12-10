@@ -1983,7 +1983,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get availabilityOutcomeAvailable => 'Disponibile';
 
   @override
-  String get availabilityOutcomeExpired => 'Risposta scaduta: cercate di nuovo';
+  String get availabilityOutcomeExpired => 'Risposta scaduta: cerchi di nuovo';
 
   @override
   String get availabilityOutcomeIndicative => 'Disponibile, prezzo di listino';
@@ -2020,7 +2020,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get availabilitySearchNoHosts =>
-      'Cercate prima nell’elenco: vengono interpellate le attività che elenca.';
+      'Cerchi prima nell’elenco: vengono interpellate le attività che elenca.';
 
   @override
   String get availabilitySearchNoneFound =>
@@ -2028,7 +2028,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get availabilitySearchNotChecked =>
-      'Ogni attività conferma orari, regole e approvazione quando prenotate. Una ricerca non prenota nulla.';
+      'Ogni attività conferma orari, regole e approvazione quando prenota. Una ricerca non prenota nulla.';
 
   @override
   String get availabilitySearchOpenHost => 'Apri';
@@ -2044,9 +2044,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get availabilitySearchResource => 'Cosa';
-
-  @override
-  String get availabilitySearchRun => 'Cerca';
 
   @override
   String get availabilitySearchStop => 'Interrompi';
@@ -13800,7 +13797,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get featureAvailabilitySearchDesc =>
-      'Chiedete alle attività pubblicate se hanno una postazione, una sala, un posto auto o un ufficio libero per voi, e confrontate i loro prezzi fianco a fianco. Ogni attività risponde per sé; una ricerca non prenota nulla.';
+      'Chieda alle attività pubblicate se hanno una postazione, una sala, un posto auto o un ufficio libero per Lei, e ne confronti i prezzi fianco a fianco. Ogni attività risponde per sé; una ricerca non prenota nulla.';
 
   @override
   String get featureAvailabilitySearchTitle => 'Cerca disponibilità';
@@ -18003,6 +18000,13 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get inboxSourceWorkspaces => 'I messaggi dei Suoi posti';
+
+  @override
+  String get installationFeaturesIntro =>
+      'Ciò che questa installazione offre a ogni persona, qualunque sia la sua attività. Un\'attività non può cambiarle.';
+
+  @override
+  String get installationFeaturesTitle => 'Funzioni di questa installazione';
 
   @override
   String get instanceAccessTitle => 'Accesso agli assistenti';

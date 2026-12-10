@@ -11,6 +11,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/navigation/routes.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/ui/dropdown_field.dart';
 import '../../../core/ui/form_kit.dart';
@@ -106,7 +107,7 @@ class _AvailabilitySearchScreenState
 
   void _open(PublicWorkspace host) {
     ref.read(discoverySearchProvider.notifier).select(host);
-    context.go('/discover');
+    context.go(Routes.discover);
   }
 
   @override
@@ -181,7 +182,7 @@ class _AvailabilitySearchScreenState
           onPressed: _dates == null || _partySize == null
               ? null
               : () => _search(hosts),
-          child: Text(l.availabilitySearchRun),
+          child: Text(format.searchFieldLabel),
         ),
       const FormGap.large(),
     ];

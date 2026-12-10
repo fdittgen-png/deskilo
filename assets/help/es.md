@@ -1590,7 +1590,7 @@ Quiere saber cuáles de los negocios que lista Descubrir tienen un puesto, una s
 
 1. Busque en [Descubrir](app:/discover) los negocios a los que quiere preguntar.
 2. Toque **Buscar disponibilidad en estos negocios** arriba.
-3. Elija **Qué**, **Para cuántas personas** y **Elegir las fechas**, y toque **Buscar**. Toque **Detener** para quedarse solo con lo que ya ha llegado.
+3. Elija **Qué**, **Para cuántas personas** y las fechas (mañana si no las cambia), y toque **Buscar**. Toque **Detener** para quedarse solo con lo que ya ha llegado.
 4. Lea la respuesta de cada negocio bajo su nombre: **Disponible**, **Disponible, precio de lista**, **Sin sitio en esas fechas**, **No responde a esta búsqueda**, **No respondió** o **Respuesta caducada: busque de nuevo**.
 5. Toque **Abrir** junto a una oferta para leer la página del negocio y reservar allí.
 

@@ -35,10 +35,6 @@
   "@availabilitySearchPickDates": {
     "description": "#2833 button that opens the date range picker."
   },
-  "availabilitySearchRun": "Search",
-  "@availabilitySearchRun": {
-    "description": "#2833 starts the search."
-  },
   "availabilitySearchStop": "Stop",
   "@availabilitySearchStop": {
     "description": "#2833 stops a running search; what came back is kept."
