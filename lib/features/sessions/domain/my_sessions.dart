@@ -31,6 +31,7 @@ class MySessionItem implements HostRow {
     required this.state,
     required this.stateWire,
     required this.canCheckIn,
+    this.memberId,
     this.waitingPosition,
     this.offeredUntil,
     this.cancelDeadline,
@@ -55,6 +56,8 @@ class MySessionItem implements HostRow {
       stateWire: wire,
       // A state this build does not know offers nothing, whatever the host says.
       canCheckIn: state != SessionBookingState.unknown && r.isTrue('can_check_in'),
+      // 1146: the person's own membership of the business; a host of 1144 names none.
+      memberId: r.stringOrNull('member_id'),
       waitingPosition: r.intOrNull('waiting_position'),
       offeredUntil: r.dateTimeOrNull('offered_until')?.toUtc(),
       cancelDeadline: r.dateTimeOrNull('cancel_deadline')?.toUtc(),
@@ -86,6 +89,10 @@ class MySessionItem implements HostRow {
 
   /// The host opens the check-in now.
   final bool canCheckIn;
+
+  /// #3634 -- the person's membership of the business the booking is made for (1146); null from a host of 1144,
+  /// which then offers no taking of an offered place.
+  final String? memberId;
 
   /// The place in the waiting list, for a waiting booking.
   final int? waitingPosition;

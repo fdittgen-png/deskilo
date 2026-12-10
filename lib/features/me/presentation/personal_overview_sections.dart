@@ -28,6 +28,7 @@ import '../domain/personal_commitment.dart';
 import 'commitment_words.dart';
 import 'me_calendar_entry.dart' show MeCalendarEntry;
 import 'me_data_tab.dart';
+import 'personal_waiting_places.dart';
 
 /// One section of the Overview: a titled surface, never a button itself.
 class OverviewSection extends StatelessWidget {
@@ -200,6 +201,12 @@ class _NextBody extends ConsumerWidget {
             l10n.meOverviewNextNotYet,
             key: const ValueKey('me-overview-next-not-yet'),
           ),
+        // #3634 -- the places waited for or offered: their own rows, never the commitment above.
+        PersonalWaitingPlaces(
+          places: waitingPlacesOf(sessions, ref.watch(clockProvider).now()),
+          format: format,
+          onChanged: () => ref.invalidate(mySessionsComposerProvider(query)),
+        ),
       ],
     );
   }

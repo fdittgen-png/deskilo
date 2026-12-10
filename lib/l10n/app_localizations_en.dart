@@ -25373,6 +25373,40 @@ class AppLocalizationsEn extends AppLocalizations {
   String get meUtilityHelp => 'Help and assistant';
 
   @override
+  String get meWaitingGiveUp => 'Give up';
+
+  @override
+  String meWaitingGiveUpConfirm(String what, String business, String when) {
+    return 'Give up your place for $what at $business, $when?';
+  }
+
+  @override
+  String meWaitingGivenUp(String what) {
+    return 'You gave up your place for $what';
+  }
+
+  @override
+  String meWaitingOfferedUntil(String time) {
+    return 'A place is held for you until $time';
+  }
+
+  @override
+  String meWaitingPosition(String position) {
+    return 'No. $position on the waiting list';
+  }
+
+  @override
+  String get meWaitingTake => 'Take the place';
+
+  @override
+  String meWaitingTaken(String what, String business) {
+    return 'Booked: $what at $business';
+  }
+
+  @override
+  String get meWaitingTitle => 'Waiting for a place';
+
+  @override
   String get meWelcomeSubtitle => 'What are you looking for?';
 
   @override

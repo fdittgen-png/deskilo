@@ -7,6 +7,8 @@
 // feature that owns the source (`application/personal_commitments.dart`).
 import 'package:meta/meta.dart';
 
+import '../../../core/data/host_read.dart' show PersonalSource;
+
 /// What the commitment is.
 enum CommitmentKind { place, appointment, session, other }
 
@@ -69,4 +71,53 @@ class PersonalCommitment {
   /// Still to come or under way: what "Next up" is made of.
   bool get stands =>
       state == CommitmentState.upcoming || state == CommitmentState.ongoing;
+}
+
+/// #3634 -- a place the person waits for, or that is offered to them, in one business: its own row beside the
+/// commitments, never one of them (decision of 11 Nov) -- it offers no check-in and no calendar entry, only giving it
+/// back, or taking the place while it is offered. Keyed, like a commitment, by its host, business and record.
+@immutable
+class PersonalWaitingPlace {
+  const PersonalWaitingPlace({
+    required this.id,
+    required this.host,
+    required this.businessId,
+    required this.businessName,
+    required this.label,
+    required this.startsAt,
+    required this.zone,
+    required this.sessionId,
+    this.memberId,
+    this.position,
+    this.offeredUntil,
+  });
+
+  /// The booking's id on its host.
+  final String id;
+
+  /// The host it was read from, where it is given back or taken.
+  final PersonalSource host;
+  final String businessId;
+  final String businessName;
+
+  /// What is waited for (the class's service).
+  final String label;
+  final DateTime startsAt;
+
+  /// The IANA zone of the business; null when its host named none.
+  final String? zone;
+  final String sessionId;
+
+  /// The person's membership the place would be booked for; null when the host does not name it (it is then not
+  /// taken from here).
+  final String? memberId;
+
+  /// The place in the waiting list; null for an offered place.
+  final int? position;
+
+  /// Until when an offered place is held; null while still waiting.
+  final DateTime? offeredUntil;
+
+  /// The place is offered: it can be taken until [offeredUntil].
+  bool get offered => offeredUntil != null;
 }

@@ -17,8 +17,11 @@ import '../../../core/data/host_read_loop.dart';
 import '../../../core/data/host_read_rpc.dart';
 import '../../../core/lifecycle/app_foreground.dart';
 import '../../../core/session/session_source.dart';
+import '../application/session_booking_commands.dart';
 import '../data/host_my_sessions_repository.dart';
+import '../data/host_session_booking.dart';
 import '../domain/my_sessions.dart';
+import '../domain/session_booking.dart' show SessionBookingPort;
 
 /// The hosts the person's sessions are read from; none until Me names its account's.
 final mySessionsSourcesProvider = FutureProvider<List<PersonalSource>>((ref) async => const []);
@@ -36,6 +39,17 @@ final mySessionsHostProvider = Provider<Future<ResolvedWorkspaceHost> Function(P
 /// Where the person's sessions are read from; the Demo puts its own in its scope.
 final mySessionsRepositoryProvider = Provider<MySessionsRepository>(
   (ref) => HostMySessionsRepository(hostOf: (source) => ref.read(mySessionsHostProvider)(source)),
+);
+
+/// #3634 -- the booking port of one host the person's account names (its own verified client); the Demo puts its own.
+final mySessionBookingPortProvider = Provider.family<SessionBookingPort, PersonalSource>(
+  (ref, source) => HostSessionBooking(source, (s) => ref.read(mySessionsHostProvider)(s)),
+);
+
+/// #3634 -- taking an offered place and giving a place back from Me, on the place's own host, with the booking page's
+/// recovery after a lost answer (one request id per intent until the server answers).
+final mySessionCommandsProvider = Provider.family<SessionBookingCommands, PersonalSource>(
+  (ref, source) => SessionBookingCommands(ref.watch(mySessionBookingPortProvider(source))),
 );
 
 /// The composition of one window of the person's sessions: every source's first page read through the bounded reads,
