@@ -89,7 +89,10 @@ enum PreviewAudience {
   mySpaces('my_spaces'),
   signedIn('signed_in'),
   /// Only me: everything, as I alone see it (the server's `nobody`).
-  nobody('nobody');
+  nobody('nobody'),
+
+  /// #4809 -- anyone, signed in or not: the published public card, nothing else.
+  public('public');
 
   const PreviewAudience(this.wire);
 

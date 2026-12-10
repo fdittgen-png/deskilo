@@ -31427,7 +31427,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get publicProfileOn =>
-      'Chiunque abbia il link legge il suo nome, la sua professione e la sua presentazione.';
+      'Chiunque abbia il link legge il suo nome; anche la sua professione e la sua presentazione finché «Su di me» è mostrato a «Chiunque abbia effettuato l\'accesso».';
 
   @override
   String get publicProfileOverview => 'Panoramica';
@@ -31437,7 +31437,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get publicProfilePublishBody =>
-      'Chiunque su Internet, con o senza accesso, potrà leggere il suo nome, la sua professione e la sua presentazione tramite il suo link. Contatti, presenza e posti restano privati.';
+      'Chiunque su Internet, con o senza accesso, potrà leggere il suo nome tramite il suo link, e la sua professione e la sua presentazione finché «Su di me» è mostrato a «Chiunque abbia effettuato l\'accesso». Contatti, presenza e posti restano privati.';
 
   @override
   String get publicProfilePublishTitle => 'Pubblicare un profilo pubblico?';
@@ -51721,6 +51721,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get visibilityPreviewNothing => 'Non vedono nulla di Lei.';
+
+  @override
+  String get visibilityPreviewPublic => 'Chiunque, con o senza accesso';
 
   @override
   String get visibilityPreviewSignedIn =>
