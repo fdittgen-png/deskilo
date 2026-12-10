@@ -40539,6 +40539,54 @@ abstract class AppLocalizations {
   /// **'Help and assistant'**
   String get meUtilityHelp;
 
+  /// #3634 Me Next up: the button that leaves the waiting list or declines an offered place
+  ///
+  /// In en, this message translates to:
+  /// **'Give up'**
+  String get meWaitingGiveUp;
+
+  /// #3634 Me Next up: the question before leaving a waiting list: the class, the business and its day and time
+  ///
+  /// In en, this message translates to:
+  /// **'Give up your place for {what} at {business}, {when}?'**
+  String meWaitingGiveUpConfirm(String what, String business, String when);
+
+  /// #3634 Me Next up: said once the person left a waiting list, naming the class
+  ///
+  /// In en, this message translates to:
+  /// **'You gave up your place for {what}'**
+  String meWaitingGivenUp(String what);
+
+  /// #3634 Me Next up: a place offered to the person from the waiting list, held until a time of the business's day
+  ///
+  /// In en, this message translates to:
+  /// **'A place is held for you until {time}'**
+  String meWaitingOfferedUntil(String time);
+
+  /// #3634 Me Next up: a place on a class's waiting list; position is its rank, already written as a number
+  ///
+  /// In en, this message translates to:
+  /// **'No. {position} on the waiting list'**
+  String meWaitingPosition(String position);
+
+  /// #3634 Me Next up: the button that takes an offered place
+  ///
+  /// In en, this message translates to:
+  /// **'Take the place'**
+  String get meWaitingTake;
+
+  /// #3634 Me Next up: said once an offered place is booked, naming the class and the business
+  ///
+  /// In en, this message translates to:
+  /// **'Booked: {what} at {business}'**
+  String meWaitingTaken(String what, String business);
+
+  /// #3634 Me Next up: the heading of the places the person waits for or is offered
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for a place'**
+  String get meWaitingTitle;
+
   /// #3545 First visit: the line under the welcome heading.
   ///
   /// In en, this message translates to:

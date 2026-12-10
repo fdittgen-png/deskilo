@@ -25738,6 +25738,40 @@ class AppLocalizationsIt extends AppLocalizations {
   String get meUtilityHelp => 'Aiuto e assistente';
 
   @override
+  String get meWaitingGiveUp => 'Rinuncia';
+
+  @override
+  String meWaitingGiveUpConfirm(String what, String business, String when) {
+    return 'Rinunciare al suo posto per $what presso $business, $when?';
+  }
+
+  @override
+  String meWaitingGivenUp(String what) {
+    return 'Ha rinunciato al suo posto per $what';
+  }
+
+  @override
+  String meWaitingOfferedUntil(String time) {
+    return 'Un posto è riservato per lei fino alle $time';
+  }
+
+  @override
+  String meWaitingPosition(String position) {
+    return 'N. $position nella lista d’attesa';
+  }
+
+  @override
+  String get meWaitingTake => 'Prendi il posto';
+
+  @override
+  String meWaitingTaken(String what, String business) {
+    return 'Prenotato: $what presso $business';
+  }
+
+  @override
+  String get meWaitingTitle => 'In attesa di un posto';
+
+  @override
   String get meWelcomeSubtitle => 'Che cosa cerca?';
 
   @override
