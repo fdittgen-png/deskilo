@@ -2,19 +2,23 @@
 //
 // #4366 -- a sale at the Demo's till: a draft priced line by line, its finalize (the tenders summed, the passes it
 // sells written, the traced lines kept, the version-1 document frozen, the drawer told), and reading a sale back.
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show LineTrack;
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
+
 import '../../../codes/dk_code.dart';
 import '../demo_promotions.dart' show demoTillPrice;
 import '../demo_stock_registry.dart';
 import '../demo_till_lots.dart' show demoTracedLots;
 import '../demo_till_parts.dart';
 import 'demo_till_domain.dart';
+import 'demo_till_goods.dart';
 import 'demo_till_passes.dart';
 import 'demo_till_rules.dart';
 import 'demo_till_setup.dart';
 import 'demo_till_store.dart';
 
 class DemoTillSale {
-  DemoTillSale(this._t, this._s, this._approvals, this._passes, this._line);
+  DemoTillSale(this._t, this._s, this._approvals, this._passes, this._line, [this._goods]);
 
   final DemoTillSetup _t;
   final DemoTillStore _s;
@@ -23,6 +27,9 @@ class DemoTillSale {
 
   /// Throws while the Demo's connection is down.
   final void Function() _line;
+
+  /// #4811 -- the business's stock ledger a sale's goods leave; null where the Demo keeps no stock.
+  final DemoCounterGoods? Function()? _goods;
 
   Future<TillDraft> draft(
     String workspaceId, {
@@ -205,6 +212,26 @@ class DemoTillSale {
     if (sum != draft.totals.grossMinor) {
       throw demoTillRefused(DkCode.dkl06, 'tender_sum');
     }
+    // #4811 -- the goods leave the selling place with the sale: a line the store cannot serve refuses the whole sale
+    // before anything of it is written, as the server rolls it back (DKL07)
+    final goods = _goods?.call();
+    final goodsLines = <DemoCounterGoodsLine>[
+      if (goods != null && goods.mine(workspaceId))
+        for (final (i, l) in (_s.lines[receiptId] ?? const <TillLine>[]).indexed)
+          if (!l.returned && goods.sells(l.itemId))
+            (
+              n: i + 1,
+              itemId: l.itemId,
+              quantity:
+                  goods.inInventoryUnit(l.itemId, l.unit, ExactQuantity.parse(l.quantity)) ??
+                  ExactQuantity.parse(l.quantity),
+            ),
+    ];
+    if (goods != null &&
+        goodsLines.isNotEmpty &&
+        goods.shortLine([for (final g in goodsLines) (itemId: g.itemId, quantity: g.quantity)]) != null) {
+      throw demoTillRefused(DkCode.dkl07, 'not enough at the selling place', reason: 'not_enough');
+    }
     _passes.sold(workspaceId, rec.subjectId, receiptId, _s.lines[receiptId]);
     for (final t in tenders) {
       if (t.tenderId == null) {
@@ -219,9 +246,27 @@ class DemoTillSale {
         );
       }
     }
+    final took = goods == null || goodsLines.isEmpty
+        ? const <int, List<LineTrack>>{}
+        : await goods.sellAtCounter(receiptId, goodsLines);
+    final fromStock = {for (final g in goodsLines) g.n};
     final traced = [
+      // #4811 -- a line the ledger served names the lots it took (none for loose stock)
       for (final (i, l) in (_s.lines[receiptId] ?? const <TillLine>[]).indexed)
-        if (l.lot?.code ?? demoTracedLots[l.itemId] case final lot?)
+        if (fromStock.contains(i + 1))
+          ...[
+            if ((took[i + 1] ?? const <LineTrack>[]).isNotEmpty || l.pieces.isNotEmpty)
+              TillSoldLine(
+                lineNo: i + 1,
+                tracks: [
+                  for (final t in took[i + 1] ?? const <LineTrack>[])
+                    TillTrack(kind: 'lot', code: t.code, quantity: t.quantity),
+                  for (final tag in [...l.pieces]..sort())
+                    TillTrack(kind: 'piece', code: tag),
+                ],
+              ),
+          ]
+        else if (l.lot?.code ?? demoTracedLots[l.itemId] case final lot?)
           TillSoldLine(
             lineNo: i + 1,
             tracks: [
