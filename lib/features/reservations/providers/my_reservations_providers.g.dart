@@ -65,7 +65,7 @@ final class MyReservationsRepositoryProvider
 }
 
 String _$myReservationsRepositoryHash() =>
-    r'60d3230f898a88853a7a57cd3f31e1572b624df9';
+    r'19525fd17ea02cedaa87d23d8a5d1c6e1e5aa4c7';
 
 /// #2553 C3 -- View, Cancel and Check in of a row, each through the host
 /// the row was read from; View reads with the same strict adapter. Demo
@@ -124,7 +124,7 @@ final class MyReservationActionsProvider
 }
 
 String _$myReservationActionsHash() =>
-    r'e42a4b8ef1615c603180b13a3af15b1160e60b27';
+    r'20f124cbec7dcb644f289755ce794e8d3171121b';
 
 /// The personal home's limits for these reads; a registry without the
 /// rows fails typed.
@@ -432,7 +432,7 @@ final class MyReservationsComposerProvider
 }
 
 String _$myReservationsComposerHash() =>
-    r'4aa07db2e462acfb0e7562f26304dca9484370b5';
+    r'f218d59785faf2e828a3ce672b34d3ea3d480b57';
 
 /// The composition of one [MyReservationsQuery] (a window): every source's
 /// first page read through the bounded reads, each slot emitted as soon as
