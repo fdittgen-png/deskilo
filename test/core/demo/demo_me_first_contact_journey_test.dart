@@ -20,6 +20,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../features/me/me_app.dart';
 import '../../helpers/mock_providers.dart';
+import '../../helpers/no_my_sessions.dart';
 
 /// A host that has nothing booked: the first visit needs every source read.
 class _NoBookings implements MyReservationsRepository {
@@ -71,6 +72,7 @@ void main() {
       size: const Size(420, 2400),
       extraOverrides: <Override>[
         personalShellEnabledProvider.overrideWithValue(true),
+        noMySessions,
         myReservationsRepositoryProvider.overrideWithValue(_NoBookings()),
         myReservationsSourcesProvider.overrideWith((ref) async => const []),
         // The account's references follow what the directory took: the

@@ -17,6 +17,7 @@ import 'package:deskilo/core/backend/connected_target.dart';
 import 'package:deskilo/core/backend/connection_outcome.dart';
 import 'package:deskilo/core/backend/context_clients.dart';
 import 'package:deskilo/core/codes/pg_code.dart';
+import 'package:deskilo/core/data/host_read_rpc.dart';
 import 'package:deskilo/core/data/unreadable_rows.dart';
 import 'package:deskilo/core/settings/settings.dart';
 import 'package:deskilo/core/trace/trace_logger.dart';
@@ -404,11 +405,11 @@ void main() {
     });
 
     test('a refusal or a host answer is final; only a transport failure is tried twice', () {
-      expect(myReservationsRetry(0, const MyReservationsRefused(MyReservationsFailure.forbidden)), isNull);
-      expect(myReservationsRetry(0, const PostgrestException(message: 'x')), isNull);
-      expect(myReservationsRetry(0, StateError('socket')), const Duration(milliseconds: 200));
-      expect(myReservationsRetry(1, StateError('socket')), const Duration(milliseconds: 400));
-      expect(myReservationsRetry(2, StateError('socket')), isNull);
+      expect(personalReadRetry(0, const MyReservationsRefused(MyReservationsFailure.forbidden)), isNull);
+      expect(personalReadRetry(0, const PostgrestException(message: 'x')), isNull);
+      expect(personalReadRetry(0, StateError('socket')), const Duration(milliseconds: 200));
+      expect(personalReadRetry(1, StateError('socket')), const Duration(milliseconds: 400));
+      expect(personalReadRetry(2, StateError('socket')), isNull);
     });
   });
 
@@ -447,7 +448,7 @@ void main() {
         () async {
       final origins = <String?>[];
       var poolRead = false;
-      final host = await resolveMyReservationsHost(
+      final host = await resolvePersonalHost(
         const MyReservationsSource(installationId: _installation, workspaceIds: ['ws-1'], hostedHere: true),
         connected: () async {
           poolRead = true;
@@ -466,7 +467,7 @@ void main() {
     test('another installation\'s workspace is resolved through its connected origin', () async {
       final origins = <String?>[];
       final asked = <String>[];
-      await resolveMyReservationsHost(
+      await resolvePersonalHost(
         far,
         connected: () async => const [connectedFar],
         resolverFor: (origin) {
@@ -481,7 +482,7 @@ void main() {
     test('an installation not connected here is refused typed, no resolver asked', () async {
       var resolved = false;
       await expectLater(
-        resolveMyReservationsHost(
+        resolvePersonalHost(
           far,
           connected: () async => const [],
           resolverFor: (_) {

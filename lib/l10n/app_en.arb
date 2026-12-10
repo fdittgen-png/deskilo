@@ -32503,6 +32503,23 @@
   "@meCalendarTitle": {
     "description": "#4735 the Me calendar's page and menu entry"
   },
+  "meCommitmentBooked": "Booked",
+  "@meCommitmentBooked": {
+    "description": "#3634 Me Next up: the state chip of a class still to come that the person holds a place in"
+  },
+  "meCommitmentCancelBy": "Free cancellation until {time}",
+  "@meCommitmentCancelBy": {
+    "description": "#3634 Me Next up: until when a class can be cancelled without losing what paid it (a day and time in the business's zone)",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "meCommitmentKindSession": "Class",
+  "@meCommitmentKindSession": {
+    "description": "#3634 Me Next up: the kind word of a class the person holds a place in, before its teacher and business"
+  },
   "meContextPersonal": "Personal",
   "@meContextPersonal": {
     "description": "#2552 the scope badge in the personal shell's header: this is the person's own layer, never a space."
