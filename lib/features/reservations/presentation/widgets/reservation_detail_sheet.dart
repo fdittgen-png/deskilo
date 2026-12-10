@@ -34,6 +34,7 @@ import 'reservation_status_note.dart';
 
 export '../../application/bound_reservation.dart'
     show BoundReservation, StaleReservationContext;
+export 'reservation_deletion_dialog.dart' show removalRequestLabel; // #4815
 
 /// #4157 — the reservation commands of the workspace context on screen now,
 /// taken when a confirmation OPENS (before its first await), never when its
@@ -320,7 +321,7 @@ class _ReservationDetailSheetState
                 icon: const Icon(Icons.delete_outline),
                 onPressed: () => actions.requestDeletion(context, ref),
                 // The label says REQUEST — nothing is deleted here.
-                label: Text(l10n.reservationDeleteRequestButton),
+                label: Text(removalRequestLabel(l10n, completed: widget.reservation.status == ReservationStatus.completed)),
               ),
             ],
     ];
@@ -462,7 +463,7 @@ Future<bool> requestBookingDeletion(
   if (!context.mounted) return false;
   final events = ref.read(eventRepositoryProvider);
   final l10n = context.l10n;
-  final reason = await askDeletionReason(context);
+  final reason = await askDeletionReason(context, completed: reservation.status == ReservationStatus.completed);
   if (reason == null || !context.mounted) return false;
   // #4157 — the dialog was an await: the request is filed on the context the
   // booking was shown in, or not at all.

@@ -20452,6 +20452,7 @@
     "description": "Extend flow: picked time not after the current end (#574)"
   },
   "reservationLimitError": "Limite di prenotazioni raggiunto — ha già il numero massimo di prenotazioni aperte.",
+  "reservationNotUsedRequestButton": "Non utilizzata? Chiedi di toglierla dalla fattura",
   "reservationNoteCheckedOutAt": "Completata: uscita registrata alle {time}.",
   "@reservationNoteCheckedOutAt": {
     "placeholders": {

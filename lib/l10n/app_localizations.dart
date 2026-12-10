@@ -55767,6 +55767,12 @@ abstract class AppLocalizations {
   /// **'Reservation limit reached — you already hold the maximum number of open reservations.'**
   String get reservationLimitError;
 
+  /// #4815 the request on a completed booking that was never used (#492): it asks to take the booking off the bill, never to cancel a visit that is over
+  ///
+  /// In en, this message translates to:
+  /// **'Not used? Ask to take it off the bill'**
+  String get reservationNotUsedRequestButton;
+
   /// Reservation details: a completed stay and its check-out time
   ///
   /// In en, this message translates to:

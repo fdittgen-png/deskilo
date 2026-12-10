@@ -114,7 +114,10 @@ Future<MySeatAction?> showMySeatSheet(
               key: ValueKey('check-in-sheets-request-deletion-button-${granularity?.name}'),
               leading: const Icon(Icons.delete_outline),
               title: Text(
-                l10n.reservationDeleteRequestButton,
+                // #4815 -- as removalRequestLabel: a completed visit is asked off the bill, never "cancelled"
+                mine.status == ReservationStatus.completed
+                    ? l10n.reservationNotUsedRequestButton
+                    : l10n.reservationDeleteRequestButton,
               ),
               onTap: () => Navigator.of(context).pop(MySeatAction.requestDeletion),
             ),

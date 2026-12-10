@@ -35236,6 +35236,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Limite di prenotazioni raggiunto — ha già il numero massimo di prenotazioni aperte.';
 
   @override
+  String get reservationNotUsedRequestButton =>
+      'Non utilizzata? Chiedi di toglierla dalla fattura';
+
+  @override
   String reservationNoteCheckedOutAt(String time) {
     return 'Completata: uscita registrata alle $time.';
   }
