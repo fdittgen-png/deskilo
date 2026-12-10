@@ -54,6 +54,12 @@ Map<String, Object?> _demoPublicOffer(
           'price_minor': s.priceCents,
           'currency': workspace.currencyCode,
           'tax_treatment': _taxTreatment(workspace),
+          // #2833 -- the terms it is compared by, as public_workspace_offer names them
+          'unit': ?s.offerTerms.unit?.name,
+          'resource': ?s.offerTerms.resource,
+          'party_size': ?s.offerTerms.partySize,
+          'eligibility': ?s.offerTerms.eligibility,
+          'fees_minor': ?s.offerTerms.feesCents,
         },
     ],
     'takes_inquiries': effectiveFeatures(

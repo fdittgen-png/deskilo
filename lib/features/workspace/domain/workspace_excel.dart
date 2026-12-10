@@ -334,11 +334,11 @@ class _ExcelExport {
 
   XlsxSheet _servicecatalog() => XlsxSheet(name: 'Service catalog', rows: [
     ['id', 'name', 'price', 'currency', 'active', 'category', 'duration_minutes', 'description', 'is_public', 'sort_order', // #3552
-     'offered_as', 'usual_capacity', 'level', 'room_kind', 'delivery', ...ServiceSessionFacts.ruleColumns, 'promo_price', 'promo_from', 'promo_until'], // #3630, #3632, #4681
+     'offered_as', 'usual_capacity', 'level', 'room_kind', 'delivery', ...ServiceSessionFacts.ruleColumns, 'promo_price', 'promo_from', 'promo_until', 'offer_unit', 'offer_resource', 'offer_party_size', 'offer_eligibility', 'offer_fees'], // #3630, #3632, #4681, #2833
     for (final s in services)
       [s.id, s.name, major(s.priceCents), workspace.currencyCode, s.active, if (s.category.isEmpty) null else s.category, s.durationMinutes, if (s.description.isEmpty) null else s.description, s.isPublic, s.sortOrder,
        s.session.offeredAs?.wire, s.session.usualCapacity, if (s.session.level.isEmpty) null else s.session.level, if (s.session.roomKind.isEmpty) null else s.session.roomKind, s.session.delivery?.wire,
-       for (final c in ServiceSessionFacts.ruleColumns) s.session.ruleOverrides[c], if (s.promotion.priceCents case final p?) major(p) else null, if (s.promotion.from case final d?) isoDay(d) else null, if (s.promotion.until case final d?) isoDay(d) else null],
+       for (final c in ServiceSessionFacts.ruleColumns) s.session.ruleOverrides[c], if (s.promotion.priceCents case final p?) major(p) else null, if (s.promotion.from case final d?) isoDay(d) else null, if (s.promotion.until case final d?) isoDay(d) else null, s.offerTerms.unit?.name, s.offerTerms.resource, s.offerTerms.partySize, s.offerTerms.eligibility, if (s.offerTerms.feesCents case final f?) major(f) else null],
   ]);
 
   /// The member's structured identity cells: a managed profile's own, else

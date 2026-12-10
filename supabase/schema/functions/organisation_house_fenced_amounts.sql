@@ -6,7 +6,7 @@ CREATE OR REPLACE FUNCTION public.organisation_house_fenced_amounts()
  IMMUTABLE
  SET search_path TO 'public'
 AS $function$
-  select '{"services": ["price_cents", "default_sale_price_cents", "promo_price_cents"],
+  select '{"services": ["price_cents", "default_sale_price_cents", "promo_price_cents", "offer_fees_cents"],
            "packages": ["price_cents"],
            "validation_policies": ["min_amount_cents"],
            "closure_days": []}'::jsonb

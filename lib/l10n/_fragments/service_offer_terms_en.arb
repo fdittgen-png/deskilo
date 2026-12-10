@@ -1,0 +1,99 @@
+{
+  "serviceOfferTermsSection": "Terms for comparison",
+  "serviceOfferTermsHint": "Visitors can compare this price with other places only when every term below is stated. Leave one empty and the service is shown on its own.",
+  "serviceOfferNotStated": "Not stated",
+  "serviceOfferUnit": "Price per",
+  "serviceOfferUnitSession": "Session (its duration)",
+  "serviceOfferUnitDay": "Day",
+  "serviceOfferUnitMonth": "Month",
+  "serviceOfferResource": "What it offers",
+  "serviceOfferResourceDesk": "A desk",
+  "serviceOfferResourceOffice": "An office",
+  "serviceOfferResourceMeetingRoom": "A meeting room",
+  "serviceOfferResourceParking": "A parking space",
+  "serviceOfferResourceEventSpace": "An event space",
+  "serviceOfferResourceClass": "A class",
+  "serviceOfferResourceAppointment": "An appointment",
+  "serviceOfferPartySize": "For how many people",
+  "serviceOfferPartySizeProblem": "Between 1 and {max} people.",
+  "serviceOfferEligibility": "Who may take it",
+  "serviceOfferEligibilityAnyone": "Anyone",
+  "serviceOfferEligibilityMembers": "Members only",
+  "serviceOfferFees": "Fees on top",
+  "serviceOfferFeesHint": "Fees every visitor pays on top of the price; 0 if there are none.",
+  "serviceOfferFeesProblem": "An amount of 0 or more.",
+  "@serviceOfferTermsSection": {
+    "description": "#2833 the service sheet: the terms a public price is compared by"
+  },
+  "@serviceOfferTermsHint": {
+    "description": "#2833 the service sheet: the terms a public price is compared by"
+  },
+  "@serviceOfferNotStated": {
+    "description": "#2833 the service sheet: the terms a public price is compared by"
+  },
+  "@serviceOfferUnit": {
+    "description": "#2833 the service sheet: the terms a public price is compared by"
+  },
+  "@serviceOfferUnitSession": {
+    "description": "#2833 the service sheet: the terms a public price is compared by"
+  },
+  "@serviceOfferUnitDay": {
+    "description": "#2833 the service sheet: the terms a public price is compared by"
+  },
+  "@serviceOfferUnitMonth": {
+    "description": "#2833 the service sheet: the terms a public price is compared by"
+  },
+  "@serviceOfferResource": {
+    "description": "#2833 the service sheet: the terms a public price is compared by"
+  },
+  "@serviceOfferResourceDesk": {
+    "description": "#2833 the service sheet: the terms a public price is compared by"
+  },
+  "@serviceOfferResourceOffice": {
+    "description": "#2833 the service sheet: the terms a public price is compared by"
+  },
+  "@serviceOfferResourceMeetingRoom": {
+    "description": "#2833 the service sheet: the terms a public price is compared by"
+  },
+  "@serviceOfferResourceParking": {
+    "description": "#2833 the service sheet: the terms a public price is compared by"
+  },
+  "@serviceOfferResourceEventSpace": {
+    "description": "#2833 the service sheet: the terms a public price is compared by"
+  },
+  "@serviceOfferResourceClass": {
+    "description": "#2833 the service sheet: the terms a public price is compared by"
+  },
+  "@serviceOfferResourceAppointment": {
+    "description": "#2833 the service sheet: the terms a public price is compared by"
+  },
+  "@serviceOfferPartySize": {
+    "description": "#2833 the service sheet: the terms a public price is compared by"
+  },
+  "@serviceOfferPartySizeProblem": {
+    "description": "#2833 the service sheet: the terms a public price is compared by [not a count: max]",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "@serviceOfferEligibility": {
+    "description": "#2833 the service sheet: the terms a public price is compared by"
+  },
+  "@serviceOfferEligibilityAnyone": {
+    "description": "#2833 the service sheet: the terms a public price is compared by"
+  },
+  "@serviceOfferEligibilityMembers": {
+    "description": "#2833 the service sheet: the terms a public price is compared by"
+  },
+  "@serviceOfferFees": {
+    "description": "#2833 the service sheet: the terms a public price is compared by"
+  },
+  "@serviceOfferFeesHint": {
+    "description": "#2833 the service sheet: the terms a public price is compared by"
+  },
+  "@serviceOfferFeesProblem": {
+    "description": "#2833 the service sheet: the terms a public price is compared by"
+  }
+}

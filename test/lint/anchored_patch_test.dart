@@ -29,6 +29,10 @@ import 'lint_sources.dart';
 /// `function` re-created after being patched, each verified by hand.
 /// Recorded as `function@recreating-migration`.
 const _reviewed = {
+  // #2833 slice 2: 1142 restates public_workspace_offer from pg_get_functiondef on the dev project (10 Dec), carrying
+  // 1022's patch (a stockable item is a product, never on the page, and the page's order and limit); a line diff of the
+  // live body against 1142's is the five offer terms added to each service's card, nothing else. pgTAP 626 and 742 run.
+  'public_workspace_offer@1142',
   // #3704 C3 part 2: 1141 restates mcp_execute_v1 from pg_get_functiondef on the dev project (10 Dec), carrying every
   // anchored patch through 1104 (the DKK, DKI, DKN01 and DKP03..08 catch lists); a line diff of the live body against
   // 1141's is DKS02 added to the invalid_parameter_value branch, nothing else. pgTAP 259 answers the same before and after.

@@ -136,6 +136,12 @@ const _demoNeighbourZurich = PublicWorkspace('demo-zurich', kDemoServerOrigin, '
       'price_minor': 4500,
       'currency': 'CHF',
       'tax_treatment': 'included',
+      // #2833 -- every term stated: it compares with another day desk in francs
+      'unit': 'day',
+      'resource': 'desk',
+      'party_size': 1,
+      'eligibility': 'anyone',
+      'fees_minor': 0,
     },
     {
       'name': 'Meeting room',

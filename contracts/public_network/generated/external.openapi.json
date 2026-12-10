@@ -446,7 +446,7 @@
         }
       },
       "PublicService": {
-        "description": "#3553: a service the business offers, published only while it is active and marked public: its name, category and duration, and its price in minor units of its own currency with what that price means for tax (included: the price contains the tax; excluded: a tax is added at the sale; none: no tax applies). Nothing is converted.",
+        "description": "#3553: a service the business offers, published only while it is active and marked public: its name, category and duration, and its price in minor units of its own currency with what that price means for tax (included: the price contains the tax; excluded: a tax is added at the sale; none: no tax applies). Nothing is converted. #2833: the terms its price is compared by, each only when the business states it: the unit it is per (session, with duration_minutes; day; month), what it offers and for how many, who may take it, and the fees on top (0: none). A service that leaves one out is never ranked against another.",
         "type": "object",
         "additionalProperties": true,
         "required": [
@@ -483,6 +483,30 @@
               "excluded",
               "none"
             ]
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "session",
+              "day",
+              "month"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "party_size": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "eligibility": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "fees_minor": {
+            "type": "integer",
+            "minimum": 0
           }
         }
       },

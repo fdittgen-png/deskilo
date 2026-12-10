@@ -35,6 +35,11 @@ const Map<String, PublicSchema> publicNetworkSchemas = {
       'price_minor': PublicField(PublicFieldType.integer, required: true, min: 0),
       'currency': PublicField(PublicFieldType.currency, required: true),
       'tax_treatment': PublicField(PublicFieldType.enum_, required: true, values: ['included', 'excluded', 'none']),
+      'unit': PublicField(PublicFieldType.enum_, values: ['session', 'day', 'month']),
+      'resource': PublicField(PublicFieldType.text, maxLength: 40),
+      'party_size': PublicField(PublicFieldType.integer, min: 1),
+      'eligibility': PublicField(PublicFieldType.text, maxLength: 40),
+      'fees_minor': PublicField(PublicFieldType.integer, min: 0),
     },
   ),
   'PublicWorkspaceDocument': PublicSchema(

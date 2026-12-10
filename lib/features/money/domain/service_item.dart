@@ -4,9 +4,11 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import '../../../core/text/collation.dart';
 import 'item_promotion.dart';
+import 'service_offer_terms.dart';
 import 'service_session_facts.dart';
 
 export 'item_promotion.dart';
+export 'service_offer_terms.dart';
 export 'service_session_facts.dart';
 
 part 'service_item.freezed.dart';
@@ -51,6 +53,8 @@ sealed class ServiceItem with _$ServiceItem implements SystemStamped {
     @Default(ServiceSessionFacts.none) ServiceSessionFacts session,
     /// #4681 -- its promotional price and dates; [ItemPromotion.none] when it has none.
     @Default(ItemPromotion.none) ItemPromotion promotion,
+    /// #2833 -- the terms its public price is compared by; [ServiceOfferTerms.none] when none is stated.
+    @Default(ServiceOfferTerms.none) ServiceOfferTerms offerTerms,
     /// #992 — the server's stamp on this row.
     @Default(SystemColumns.none) SystemColumns system,
   }) = _ServiceItem;
@@ -96,6 +100,7 @@ class ServiceDetails {
     this.category = '',
     this.categoryId = '',
     this.isPublic = false,
+    this.offerTerms = ServiceOfferTerms.none,
   });
 
   /// The details [service] carries now.
@@ -105,6 +110,7 @@ class ServiceDetails {
     category: service.category,
     categoryId: service.categoryId,
     isPublic: service.isPublic,
+    offerTerms: service.offerTerms,
   );
 
   final String description;
@@ -115,8 +121,15 @@ class ServiceDetails {
   final String categoryId;
   final bool isPublic;
 
+  /// #2833 -- the terms its public price is compared by.
+  final ServiceOfferTerms offerTerms;
+
   /// The columns of public.services (0711, 1018); '' is stored as null.
-  Map<String, Object?> toRow() => {
+  Map<String, Object?> toRow() => {...toCreateRow(), ...offerTerms.toRow()};
+
+  /// The fields create_service_v1 takes (0888, 1018): everything but the offer terms, which are written to the row it
+  /// returns ([offerTerms]).
+  Map<String, Object?> toCreateRow() => {
     'description': description.trim().isEmpty ? null : description.trim(),
     'duration_minutes': durationMinutes,
     'category_id': categoryId.isEmpty ? null : categoryId,

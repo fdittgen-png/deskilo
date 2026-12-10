@@ -2667,6 +2667,11 @@ constraint services.services_label_template_lost_check CHECK ((char_length(label
 constraint services.services_level_check CHECK (((char_length(btrim(level)) >= 1) AND (char_length(btrim(level)) <= 40)))
 constraint services.services_min_age_check CHECK (((min_age >= 1) AND (min_age <= 120)))
 constraint services.services_name_check CHECK (((char_length(name) >= 1) AND (char_length(name) <= 80)))
+constraint services.services_offer_eligibility_check CHECK (((offer_eligibility IS NULL) OR (offer_eligibility ~ '^[a-z][a-z_]{0,39}$'::text)))
+constraint services.services_offer_fees_cents_check CHECK (((offer_fees_cents IS NULL) OR (offer_fees_cents >= 0)))
+constraint services.services_offer_party_size_check CHECK (((offer_party_size IS NULL) OR ((offer_party_size >= 1) AND (offer_party_size <= 1000))))
+constraint services.services_offer_resource_check CHECK (((offer_resource IS NULL) OR (offer_resource ~ '^[a-z][a-z_]{0,39}$'::text)))
+constraint services.services_offer_unit_check CHECK (((offer_unit IS NULL) OR (offer_unit = ANY (ARRAY['session'::text, 'day'::text, 'month'::text]))))
 constraint services.services_offered_as_check CHECK ((offered_as = ANY (ARRAY['class'::text, 'appointment'::text, 'course'::text])))
 constraint services.services_offered_has_duration CHECK (((offered_as IS NULL) OR (duration_minutes IS NOT NULL)))
 constraint services.services_offered_not_stocked CHECK (((offered_as IS NULL) OR (NOT stockable)))
@@ -5060,7 +5065,7 @@ routine public.operator_set_personal_home(p_kind text, p_url text, p_key text, p
 routine public.order_draft_guard() -> trigger | function | invoker | volatile | exec:service_role | body:8a1373052d3c
 routine public.organisation_feature_check(p_head uuid) -> void | function | definer | stable | exec:service_role | body:483b7fc7e5c7
 routine public.organisation_head_check(p_head uuid) -> void | function | definer | stable | exec:service_role | body:9879c021f6cb
-routine public.organisation_house_fenced_amounts() -> jsonb | function | invoker | immutable | exec:authenticated,service_role | body:b4d6cc3901cb
+routine public.organisation_house_fenced_amounts() -> jsonb | function | invoker | immutable | exec:authenticated,service_role | body:a55de5ac5e64
 routine public.organisation_overview_v1(p_organisation uuid, p_from text, p_to text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:09650c44eed6
 routine public.organisation_owner_check(p_workspace_id uuid) -> void | function | definer | stable | exec:service_role | body:53d89cd293f4
 routine public.organisation_owns(p_workspace_id uuid) -> boolean | function | definer | stable | exec:service_role | body:f2dc4841d55e
@@ -5204,7 +5209,7 @@ routine public.public_page_service_limit() -> integer | function | invoker | imm
 routine public.public_person_card_sync() -> trigger | function | definer | volatile | exec:service_role | body:542c705cbafa
 routine public.public_profile_facets_catalogue() -> jsonb | function | invoker | immutable | exec:service_role | body:89ecba154ea4
 routine public.public_workspace_document(p_workspace uuid) -> jsonb | function | definer | stable | exec:service_role | body:74f2586dfd0b
-routine public.public_workspace_offer(p_workspace uuid) -> jsonb | function | definer | stable | exec:service_role | body:e5a1d82880a0
+routine public.public_workspace_offer(p_workspace uuid) -> jsonb | function | definer | stable | exec:service_role | body:9052291f2b62
 routine public.public_workspace_setting_text(p_workspace uuid, p_key text) -> text | function | definer | stable | exec:service_role | body:e429ee221f9d
 routine public.public_workspace_tax_treatment(p_workspace uuid) -> text | function | definer | stable | exec:service_role | body:abbcb49cec6a
 routine public.publish_privacy_notice(p_workspace_id uuid, p_version text, p_manifest jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:3106b3db6eac

@@ -30,7 +30,13 @@ AS $function$
                        'duration_minutes', sv.duration_minutes,
                        'price_minor', sv.price_cents,
                        'currency', w.currency_code,
-                       'tax_treatment', public.public_workspace_tax_treatment(w.id))) as item
+                       'tax_treatment', public.public_workspace_tax_treatment(w.id),
+                       -- #2833 the terms an offer is compared by, each only when the owner states it
+                       'unit', sv.offer_unit,
+                       'resource', sv.offer_resource,
+                       'party_size', sv.offer_party_size,
+                       'eligibility', sv.offer_eligibility,
+                       'fees_minor', sv.offer_fees_cents)) as item
                 from public.services sv
                 join public.workspaces w on w.id = sv.workspace_id
                where sv.workspace_id = p_workspace and sv.active and sv.is_public and not sv.stockable
