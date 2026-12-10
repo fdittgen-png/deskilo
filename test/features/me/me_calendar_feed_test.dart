@@ -176,11 +176,31 @@ void main() {
         findsOneWidget,
       );
 
+      // #4808 -- widening asks first: cancelled, nothing changes
       await tester.tap(find.text('Every date in full'));
+      await _settle(tester);
+      expect(find.text('Show every detail?'), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('me-calendar-feed-ask-cancel')));
+      await _settle(tester);
+      expect((await repo.read()).detail, MeCalendarFeedDetail.busy);
+
+      await tester.tap(find.text('Every date in full'));
+      await _settle(tester);
+      await tester.tap(find.byKey(const ValueKey('me-calendar-feed-ask-confirm')));
       await _settle(tester);
       expect((await repo.read()).detail, MeCalendarFeedDetail.full);
 
+      // a new address asks first: cancelled, the address stays
       await tester.tap(find.byKey(const ValueKey('me-calendar-feed-rotate')));
+      await _settle(tester);
+      expect(find.text('Make a new address?'), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('me-calendar-feed-ask-cancel')));
+      await _settle(tester);
+      expect(_address(tester), first);
+
+      await tester.tap(find.byKey(const ValueKey('me-calendar-feed-rotate')));
+      await _settle(tester);
+      await tester.tap(find.byKey(const ValueKey('me-calendar-feed-ask-confirm')));
       await _settle(tester);
       expect(
         _address(tester),
@@ -193,7 +213,17 @@ void main() {
         reason: 'and keeps what it shows',
       );
 
+      // removing asks first: cancelled, the feed stays
       await tester.tap(find.byKey(const ValueKey('me-calendar-feed-revoke')));
+      await _settle(tester);
+      expect(find.text('Remove the address?'), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('me-calendar-feed-ask-cancel')));
+      await _settle(tester);
+      expect((await repo.read()).active, isTrue);
+
+      await tester.tap(find.byKey(const ValueKey('me-calendar-feed-revoke')));
+      await _settle(tester);
+      await tester.tap(find.byKey(const ValueKey('me-calendar-feed-ask-confirm')));
       await _settle(tester);
       expect((await repo.read()).active, isFalse);
       expect(

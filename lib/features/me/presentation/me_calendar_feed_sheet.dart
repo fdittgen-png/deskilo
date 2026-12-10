@@ -13,6 +13,7 @@ import '../../../core/trace/guarded.dart';
 import '../../../core/ui/app_sheet.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/async_read_body.dart';
+import '../../../core/ui/open_modal.dart';
 import '../application/me_calendar_feed_commands.dart';
 import '../domain/me_calendar_feed.dart';
 import '../providers/me_calendar_providers.dart';
@@ -42,6 +43,30 @@ class _MeCalendarFeedSheetState extends ConsumerState<MeCalendarFeedSheet> {
   /// The address just made: its secret is shown this once.
   MeCalendarFeed? _made;
   bool _busy = false;
+
+  /// #4808 -- what changes who reads the feed, or breaks the calendars subscribed to it, asks first.
+  Future<bool> _ask(String title, String body, String confirm) async {
+    final agreed = await showAppDialog<bool>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        title: Text(title),
+        content: Text(body),
+        actions: [
+          TextButton(
+            key: const ValueKey('me-calendar-feed-ask-cancel'),
+            onPressed: () => Navigator.of(dialog).pop(false),
+            child: Text(MaterialLocalizations.of(dialog).cancelButtonLabel),
+          ),
+          FilledButton(
+            key: const ValueKey('me-calendar-feed-ask-confirm'),
+            onPressed: () => Navigator.of(dialog).pop(true),
+            child: Text(confirm),
+          ),
+        ],
+      ),
+    );
+    return agreed ?? false;
+  }
 
   Future<void> _run(
     Future<MeCalendarFeed> Function(MeCalendarFeedCommands commands) change,
@@ -126,9 +151,19 @@ class _MeCalendarFeedSheetState extends ConsumerState<MeCalendarFeedSheet> {
           selected: {shown},
           onSelectionChanged: _busy
               ? null
-              : (s) => feed.active
-                    ? _run((c) => c.show(s.first, busyWord: busyWord))
-                    : setState(() => _choice = s.first),
+              : (s) async {
+                  if (!feed.active) return setState(() => _choice = s.first);
+                  // widening an active feed to every detail asks first
+                  if (s.first == MeCalendarFeedDetail.full &&
+                      !await _ask(
+                        l10n.meCalendarFeedAskFullTitle,
+                        l10n.meCalendarFeedAskFullBody,
+                        l10n.meCalendarFeedAskFullConfirm,
+                      )) {
+                    return;
+                  }
+                  await _run((c) => c.show(s.first, busyWord: busyWord));
+                },
         ),
         const SizedBox(height: AppSpacing.xs),
         Text(
@@ -171,7 +206,15 @@ class _MeCalendarFeedSheetState extends ConsumerState<MeCalendarFeedSheet> {
             key: const ValueKey('me-calendar-feed-rotate'),
             onPressed: _busy
                 ? null
-                : () => _run((c) => c.renew(busyWord: busyWord)),
+                : () async {
+                    if (await _ask(
+                      l10n.meCalendarFeedAskRenewTitle,
+                      l10n.meCalendarFeedAskRenewBody,
+                      l10n.meCalendarFeedRotate,
+                    )) {
+                      await _run((c) => c.renew(busyWord: busyWord));
+                    }
+                  },
             child: Text(l10n.meCalendarFeedRotate),
           ),
           const SizedBox(height: AppSpacing.xs),
@@ -179,7 +222,17 @@ class _MeCalendarFeedSheetState extends ConsumerState<MeCalendarFeedSheet> {
           const SizedBox(height: AppSpacing.sm),
           TextButton(
             key: const ValueKey('me-calendar-feed-revoke'),
-            onPressed: _busy ? null : () => _run((c) => c.remove()),
+            onPressed: _busy
+                ? null
+                : () async {
+                    if (await _ask(
+                      l10n.meCalendarFeedAskRemoveTitle,
+                      l10n.meCalendarFeedAskRemoveBody,
+                      l10n.meCalendarFeedRevoke,
+                    )) {
+                      await _run((c) => c.remove());
+                    }
+                  },
             child: Text(l10n.meCalendarFeedRevoke),
           ),
         ],

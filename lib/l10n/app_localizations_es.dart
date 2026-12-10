@@ -24902,6 +24902,30 @@ class AppLocalizationsEs extends AppLocalizations {
   String get meCalendarFeedActive => 'Su dirección está activa.';
 
   @override
+  String get meCalendarFeedAskFullBody =>
+      'Cualquiera con la dirección de su calendario leerá cada fecha con su título y el nombre de los negocios.';
+
+  @override
+  String get meCalendarFeedAskFullConfirm => 'Mostrar detalles';
+
+  @override
+  String get meCalendarFeedAskFullTitle => '¿Mostrar todos los detalles?';
+
+  @override
+  String get meCalendarFeedAskRemoveBody =>
+      'Cada calendario suscrito a ella deja de recibir sus fechas.';
+
+  @override
+  String get meCalendarFeedAskRemoveTitle => '¿Eliminar la dirección?';
+
+  @override
+  String get meCalendarFeedAskRenewBody =>
+      'Los calendarios suscritos con la dirección antigua dejan de recibir sus fechas hasta que se suscriban con la nueva.';
+
+  @override
+  String get meCalendarFeedAskRenewTitle => '¿Crear una dirección nueva?';
+
+  @override
   String get meCalendarFeedBusyWord => 'Ocupado';
 
   @override
