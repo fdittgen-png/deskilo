@@ -5980,6 +5980,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get blockedPeopleTitle => 'Personas bloqueadas';
 
   @override
+  String get blockedUnblockFailed =>
+      'No se pudo desbloquear a esta persona. Inténtelo de nuevo.';
+
+  @override
+  String get blockedUnnamed => 'Persona sin nombre';
+
+  @override
   String get boardCashierAsks => 'Pide un cajero';
 
   @override
@@ -16538,7 +16545,19 @@ class AppLocalizationsEs extends AppLocalizations {
   String get groupMakeAdmin => 'Hacer admin';
 
   @override
+  String get groupNameLabel => 'Nombre';
+
+  @override
+  String get groupNameNeeded => 'Dé un nombre al grupo.';
+
+  @override
+  String get groupNameTaken => 'Ya hay un grupo con este nombre.';
+
+  @override
   String get groupNeedsPeople => 'Añada al menos una persona.';
+
+  @override
+  String get groupNewTitle => 'Grupo nuevo';
 
   @override
   String get groupPeople => 'Personas del grupo';
@@ -25339,6 +25358,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get meMeetingDecline => 'Rechazar';
 
   @override
+  String get meMeetingEndDay => 'Termina el';
+
+  @override
   String get meMeetingEndsAfter =>
       'Una reunión termina después de empezar, dentro de una semana.';
 
@@ -25353,7 +25375,8 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get meMeetingGone => 'Esta reunión ya no está en su calendario.';
+  String get meMeetingGone =>
+      'Esta reunión ya no está: se canceló o se eliminó mientras tanto.';
 
   @override
   String get meMeetingGuestSearch => 'Buscar por nombre';
@@ -25424,6 +25447,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get meMeetingTooLong => 'Es demasiado largo.';
+
+  @override
+  String get meMeetingTooMany =>
+      'Tiene tantas reuniones próximas como es posible. Elimine una antes de añadir otra.';
 
   @override
   String get meMeetingTooManyGuests => 'Como máximo 50 invitados.';
@@ -31434,6 +31461,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get publicPersonUnavailable => 'Este perfil no es público.';
+
+  @override
+  String get publicProfileChangeFailed =>
+      'No se pudo cambiar su perfil público. Inténtelo de nuevo.';
 
   @override
   String get publicProfileContacts => 'Opciones de contacto';

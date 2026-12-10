@@ -35,5 +35,7 @@
   "meMeetingDecline": "Rifiuti",
   "meMeetingSaveFailed": "Non è stato possibile salvare la riunione. Riprovi.",
   "meMeetingActionFailed": "Non è andato a buon fine. Riprovi.",
-  "meMeetingGone": "Questa riunione non è più nel Suo calendario."
+  "meMeetingGone": "Questa riunione non c’è più: è stata annullata o rimossa nel frattempo.",
+  "meMeetingEndDay": "Termina il",
+  "meMeetingTooMany": "Ha già il numero massimo di riunioni in programma. Ne rimuova una prima di aggiungerne un’altra."
 }
