@@ -14,6 +14,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:meta/meta.dart';
 
 import '../../../core/data/host_composition.dart';
+import '../../../core/data/host_read.dart';
 import '../../../core/data/unreadable_rows.dart';
 import 'my_reservation_item.dart';
 
@@ -25,28 +26,8 @@ const String myReservationsArea = 'my_reservations';
 /// The one schema this reader understands.
 const int _schemaVersion = 1;
 
-/// Where the next page starts: the last row of the page before it.
-@immutable
-class MyReservationsCursor {
-  const MyReservationsCursor({required this.afterStart, required this.afterId});
-
-  factory MyReservationsCursor.fromJson(JsonReader r) => MyReservationsCursor(
-        afterStart: r.dateTime('after_start').toUtc(),
-        afterId: r.string('after_id'),
-      );
-
-  final DateTime afterStart;
-  final String afterId;
-
-  @override
-  bool operator ==(Object other) =>
-      other is MyReservationsCursor &&
-      other.afterStart == afterStart &&
-      other.afterId == afterId;
-
-  @override
-  int get hashCode => Object.hash(afterStart, afterId);
-}
+/// Where the next page starts (#3634: the one cursor of every host read).
+typedef MyReservationsCursor = HostCursor;
 
 /// Which way a page walks the person's bookings (#3634: the one direction of every host read).
 typedef MyReservationsDirection = HostDirection;
@@ -195,60 +176,11 @@ class MyReservationsPage implements HostPage<MyReservationItem, MyReservationsCu
       );
 }
 
-/// Why a read answered nothing usable. Each one is shown in its own words;
-/// none of them is a reason to read the window another way.
-enum MyReservationsFailure {
-  /// The host has no `my_reservations_page_v1`: an older installation.
-  unsupported,
+/// Why a read answered nothing usable (#3634: the reasons of every host read).
+typedef MyReservationsFailure = HostReadFailure;
 
-  /// The host refused the caller (anonymous, delegated, no right).
-  forbidden,
-
-  /// The host refused the question (window, direction, cursor).
-  invalid,
-
-  /// The host's registry lacks the personal settings the read needs.
-  misconfigured,
-
-  /// The answer did not have the shape this reader understands.
-  malformed,
-
-  /// The answer is of another schema version.
-  incompatible,
-
-  /// No workspace context: nobody signed in or no workspace selected.
-  noContext,
-
-  /// #2553 C2 -- the host of a source cannot be reached with its own
-  /// verified client here: not connected on this device, quarantined, or
-  /// it identified itself as another installation.
-  hostUnavailable,
-
-  /// #2553 C3 -- the host no longer lists the booking for me where it was:
-  /// moved, deleted, or not mine any more.
-  gone,
-}
-
-/// A typed refusal of the read, carrying the server's detail when one came.
-class MyReservationsRefused implements Exception, HostWithdrawal {
-  const MyReservationsRefused(this.failure, {this.detail});
-
-  final MyReservationsFailure failure;
-  final String? detail;
-
-  /// #2553 C4 -- it refused me, it cannot be reached with its own verified client (not connected here, quarantined,
-  /// another installation), or nobody is signed in. Anything else -- a lost network, a timeout, an answer this app
-  /// cannot read -- is an outage: what was read stays, marked stale.
-  @override
-  bool get withdraws => switch (failure) {
-    MyReservationsFailure.forbidden || MyReservationsFailure.hostUnavailable || MyReservationsFailure.noContext => true,
-    _ => false,
-  };
-
-  @override
-  String toString() =>
-      'MyReservationsRefused(${failure.name}${detail == null ? '' : ': $detail'})';
-}
+/// A typed refusal of the read (#3634: the refusal of every host read).
+typedef MyReservationsRefused = HostReadRefused;
 
 /// What the personal home lets a read be, as its platform registry says:
 /// the default span a person starts with and the longest one asked
