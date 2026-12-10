@@ -108,6 +108,10 @@ class StockLedger {
   /// What a retried request id answered.
   final Map<String, StockCommandResult> _answers = {};
 
+  /// #4871 -- the business's setting `stock.allow_negative`: when on, a place may give more of an untracked item than it
+  /// holds and shows a negative quantity until goods arrive (0847). A lot never goes below zero. Off unless set.
+  bool Function() allowNegative = () => false;
+
   final Map<String, ExactQuantity> _balances = {};
   final Map<String, _Key> _keys = {};
   final List<StockMovementRow> _movements = [];
@@ -231,10 +235,12 @@ class StockLedger {
   }
 
   /// Books [p]. A place that holds goods and holds less than asked refuses it, whole (0747 stock_movements_apply:
-  /// the balance never goes below zero, DKG03).
+  /// the balance never goes below zero, DKG03), unless the business lets stock go below zero and [p] names no lot
+  /// (#4871, 0847).
   StockMovementRow post(StockPost p) {
     final source = _places()[p.from];
-    if (source != null && _holds(source)) {
+    final mayGoNegative = p.lotId == null && allowNegative();
+    if (source != null && _holds(source) && !mayGoNegative) {
       final held = balance(p.item.id, p.from, lotId: p.lotId);
       if (held < p.quantity) throw StockNotEnough('${held.text} of ${p.quantity.text} are there');
     }
@@ -337,6 +343,8 @@ class StockLedger {
     }
     for (final e in need.entries) {
       final [item, place] = e.key.split('|');
+      // #4871 -- stock may go below zero when the business says so, for an item no lot of which is there (0847)
+      if (allowNegative() && lotsAt(item, place).isEmpty) continue;
       final held = balance(item, place);
       if (held < e.value) throw StockNotEnough('${held.text} of ${e.value.text} are there');
     }
