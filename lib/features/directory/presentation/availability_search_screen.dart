@@ -19,7 +19,7 @@ import '../../../core/time/personal_day.dart';
 import '../../../core/ui/app_date_picker.dart';
 import '../../../core/ui/dropdown_field.dart';
 import '../../../core/ui/form_kit.dart';
-import '../../../core/ui/kit/page_back_button.dart';
+import '../../../core/ui/kit/page_bar.dart';
 import '../../../l10n/app_localizations.dart';
 import '../application/availability_search.dart';
 import '../domain/availability_answer.dart';
@@ -127,11 +127,8 @@ class _AvailabilitySearchScreenState
     final l = context.l10n;
     final hosts = ref.watch(availabilityHostsProvider);
     return Scaffold(
-      appBar: AppBar(
-        // a page reached by a link has a way back
-        leading: PageBackButton.fallback(context),
-        title: Text(l.availabilitySearchTitle),
-      ),
+      // #4795 -- the kit's page bar, which gives a page reached by a link its way back
+      appBar: pageBar(context, title: l.availabilitySearchTitle),
       body: ListView(
         padding: AppSpacing.lgAll,
         children: hosts.isEmpty
