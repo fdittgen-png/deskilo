@@ -26,7 +26,7 @@ List<RouteBase> directoryRoutes(RouteEnv env) {
     ),
     // #2833 -- the person's search of the listed businesses' availability, while the installation offers it.
     GoRoute(
-      path: '/discover/availability',
+      path: '/discover-availability',
       redirect: (context, state) => env.ref.read(
             installationFeatureOnProvider(WorkspaceFeature.availabilitySearch),
           )

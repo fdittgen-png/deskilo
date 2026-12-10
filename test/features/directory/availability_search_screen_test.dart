@@ -4,8 +4,7 @@
 // with the cheaper named, a list price, an expired answer, a business that does not answer this search, and an
 // incomplete search said as such.
 import 'package:deskilo/core/demo/data/demo_availability.dart';
-import 'package:deskilo/features/directory/application/availability_search.dart';
-import 'package:deskilo/features/directory/domain/public_workspace.dart';
+import 'package:deskilo/features/directory/domain/availability_answer.dart';
 import 'package:deskilo/features/directory/presentation/availability_search_screen.dart';
 import 'package:deskilo/features/directory/providers/availability_search_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';

@@ -7,8 +7,6 @@ import 'dart:async';
 import 'package:deskilo/features/directory/application/availability_search.dart';
 import 'package:deskilo/features/directory/domain/availability_answer.dart';
 import 'package:deskilo/features/directory/domain/availability_outcome.dart';
-import 'package:deskilo/features/directory/domain/offer_comparison.dart';
-import 'package:deskilo/features/directory/domain/public_workspace.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 final now = DateTime.utc(2026, 12, 10, 9);
@@ -162,10 +160,12 @@ void main() {
       AvailabilitySearchCancel? cancel,
     }) => searchAvailability(
       hosts: hosts,
-      from: now.add(const Duration(days: 1)),
-      to: now.add(const Duration(days: 1, hours: 8)),
-      resource: 'desk',
-      partySize: 1,
+      query: AvailabilityQuery(
+        from: now.add(const Duration(days: 1)),
+        to: now.add(const Duration(days: 1, hours: 8)),
+        resource: 'desk',
+        partySize: 1,
+      ),
       ask: ask,
       now: () => now,
       perHost: perHost,

@@ -4,9 +4,8 @@
 // opens the search, each asked through the anonymous client of the public availability read.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../application/availability_search.dart';
 import '../data/public_availability_client.dart';
-import '../domain/public_workspace.dart';
+import '../domain/availability_answer.dart';
 
 /// Asks one host, anonymously, through its own origin and publishable key. The Demo overrides it.
 final availabilityAskProvider = Provider<AvailabilityAsk>((ref) {

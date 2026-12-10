@@ -12,19 +12,26 @@ import 'package:go_router/go_router.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/navigation/routes.dart';
+import '../../../core/theme/app_spacing.dart';
+import '../../../core/time/calendar_days.dart';
 import '../../../core/time/clock.dart';
+import '../../../core/time/personal_day.dart';
+import '../../../core/ui/app_date_picker.dart';
 import '../../../core/ui/dropdown_field.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';
 import '../application/availability_search.dart';
+import '../domain/availability_answer.dart';
 import '../domain/availability_outcome.dart';
 import '../domain/offer_comparison.dart';
-import '../domain/public_workspace.dart';
 import '../providers/availability_search_providers.dart';
 import '../providers/discovery_search_providers.dart';
 
 /// The resource types a business answers as places (the read's own set).
 const _resources = ['desk', 'meeting_room', 'parking', 'office'];
+
+/// How far ahead the dates may be chosen; each business still applies its own bounds.
+const _searchableDays = 365;
 
 class AvailabilitySearchScreen extends ConsumerStatefulWidget {
   const AvailabilitySearchScreen({super.key});
@@ -47,8 +54,10 @@ class _AvailabilitySearchScreenState
     super.initState();
     _party.addListener(() => _edit(() {}));
     // tomorrow, so a search can start at once; the person changes it
-    final now = ref.read(clockProvider).now();
-    final tomorrow = DateTime(now.year, now.month, now.day + 1);
+    final tomorrow = addCalendarDays(
+      personalDateOf(ref.read(clockProvider).now()),
+      1,
+    );
     _dates = DateTimeRange(start: tomorrow, end: tomorrow);
   }
 
@@ -69,11 +78,11 @@ class _AvailabilitySearchScreenState
   }
 
   Future<void> _pickDates() async {
-    final now = ref.read(clockProvider).now();
-    final picked = await showDateRangePicker(
+    final today = personalDateOf(ref.read(clockProvider).now());
+    final picked = await showAppDateRangePicker(
       context: context,
-      firstDate: DateTime(now.year, now.month, now.day),
-      lastDate: now.add(const Duration(days: 365)),
+      firstDate: today,
+      lastDate: addCalendarDays(today, _searchableDays),
       initialDateRange: _dates,
     );
     if (picked != null) _edit(() => _dates = picked);
@@ -91,10 +100,12 @@ class _AvailabilitySearchScreenState
     final clock = ref.read(clockProvider);
     final result = await searchAvailability(
       hosts: hosts,
-      from: dates.start,
-      to: dates.end.add(const Duration(days: 1)),
-      resource: _resource,
-      partySize: party,
+      query: AvailabilityQuery(
+        from: dates.start,
+        to: addCalendarDays(dates.end, 1),
+        resource: _resource,
+        partySize: party,
+      ),
       ask: ref.read(availabilityAskProvider),
       now: clock.now,
       cancel: cancel,
@@ -116,21 +127,14 @@ class _AvailabilitySearchScreenState
     final hosts = ref.watch(availabilityHostsProvider);
     return Scaffold(
       appBar: AppBar(title: Text(l.availabilitySearchTitle)),
-      body: Align(
-        alignment: Alignment.topCenter,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 760),
-          child: ListView(
-            padding: const EdgeInsets.all(16),
-            children: hosts.isEmpty
-                ? [Text(l.availabilitySearchNoHosts)]
-                : [
-                    ..._question(l, hosts),
-                    if (_result case final result?)
-                      ..._answers(l, hosts, result),
-                  ],
-          ),
-        ),
+      body: ListView(
+        padding: AppSpacing.lgAll,
+        children: hosts.isEmpty
+            ? [Text(l.availabilitySearchNoHosts)]
+            : [
+                ..._question(l, hosts),
+                if (_result case final result?) ..._answers(l, hosts, result),
+              ],
       ),
     );
   }
@@ -138,6 +142,7 @@ class _AvailabilitySearchScreenState
   List<Widget> _question(AppLocalizations l, List<PublicWorkspace> hosts) {
     final dates = _dates;
     final format = MaterialLocalizations.of(context);
+    final days = personalFormatOf(context);
     return [
       AppDropdownField<String>(
         key: const ValueKey('availability-resource'),
@@ -163,8 +168,7 @@ class _AvailabilitySearchScreenState
         label: Text(
           dates == null
               ? l.availabilitySearchPickDates
-              : '${format.formatMediumDate(dates.start)} – '
-                    '${format.formatMediumDate(dates.end)}',
+              : '${days.date(dates.start)} – ${days.date(dates.end)}',
         ),
       ),
       const FormGap(),
@@ -227,6 +231,7 @@ class _AvailabilitySearchScreenState
         trailing: host == null
             ? null
             : TextButton(
+                key: ValueKey('availability-open-${host.id}'),
                 onPressed: () => _open(host),
                 child: Text(l.availabilitySearchOpenHost),
               ),
@@ -238,7 +243,7 @@ class _AvailabilitySearchScreenState
         Card(
           key: const ValueKey('availability-incomplete'),
           child: Padding(
-            padding: const EdgeInsets.all(12),
+            padding: AppSpacing.mdAll,
             child: Text(l.availabilitySearchIncomplete(unanswered)),
           ),
         ),

@@ -3,10 +3,16 @@
 // #2833 slice 4 -- what the Demo's businesses answer an availability search, so each outcome is seen: the space and
 // the Quai each quote a day desk (comparable, the Quai cheaper), Zurich has room at its list price in its own
 // currency, Les Halles answered before the person last asked (expired), and the practice answers no desk search.
-import '../../../features/directory/application/availability_search.dart';
 import '../../../features/directory/domain/availability_answer.dart';
-import '../../../features/directory/domain/offer_comparison.dart';
-import '../../../features/directory/domain/public_workspace.dart';
+
+/// How long a Demo answer holds, as the read publishes it.
+const _answerTtl = Duration(minutes: 5);
+
+/// How long a Demo quote holds.
+const _quoteHolds = Duration(minutes: 30);
+
+/// How long ago Les Halles answered: past its answer's expiry.
+const _staleBy = Duration(minutes: 10);
 
 /// The Demo's answer to [question] from [host], at [now].
 AvailabilityAsk demoAvailabilityAsk(DateTime Function() now) =>
@@ -20,7 +26,7 @@ AvailabilityAsk demoAvailabilityAsk(DateTime Function() now) =>
       }) => AvailabilityAnswer(
         status: status,
         checkedAt: at.subtract(age),
-        expiresAt: at.subtract(age).add(const Duration(minutes: 5)),
+        expiresAt: at.subtract(age).add(_answerTtl),
         timeZone: zone,
         notChecked: const [
           'opening_hours',
@@ -48,7 +54,7 @@ AvailabilityAsk demoAvailabilityAsk(DateTime Function() now) =>
           eligibility: 'anyone',
           mandatoryFeesMinor: 0,
           validUntil: certainty == OfferCertainty.quoted
-              ? at.add(const Duration(minutes: 30))
+              ? at.add(_quoteHolds)
               : null,
         ),
       );
@@ -71,7 +77,7 @@ AvailabilityAsk demoAvailabilityAsk(DateTime Function() now) =>
         'demo-halles' => answer(
           AvailabilityStatus.available,
           offers: [desk(2000)],
-          age: const Duration(minutes: 10),
+          age: _staleBy,
         ),
         _ => answer(AvailabilityStatus.unsupported),
       };

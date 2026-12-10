@@ -10986,7 +10986,7 @@ window.SETUP_L10N={
    ],
    "availabilitySearch": [
     "Cerca disponibilità",
-    "Chiedete alle attività pubblicate se hanno una postazione, una sala, un posto auto o un ufficio libero per voi, e confrontate i loro prezzi fianco a fianco. Ogni attività risponde per sé; una ricerca non prenota nulla."
+    "Chieda alle attività pubblicate se hanno una postazione, una sala, un posto auto o un ufficio libero per Lei, e ne confronti i prezzi fianco a fianco. Ogni attività risponde per sé; una ricerca non prenota nulla."
    ]
   },
   "process": {

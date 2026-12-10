@@ -6,16 +6,10 @@
 // a host that did not answer. The answers are the hosts' own; the searcher only says which outcome each one is.
 import 'dart:async';
 
+import '../../../core/net/net_timeouts.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../domain/availability_answer.dart';
 import '../domain/availability_outcome.dart';
-import '../domain/public_workspace.dart';
-
-/// Asks one host one question (the data client's `read`, bound to the host's origin and key).
-typedef AvailabilityAsk = Future<AvailabilityAnswer> Function(
-  PublicWorkspace host,
-  AvailabilityQuestion question,
-);
 
 /// Lets the person stop a search; what came back until then is kept.
 class AvailabilitySearchCancel {
@@ -33,29 +27,17 @@ class AvailabilitySearchCancel {
 /// Searches [hosts] for one interval, resource type and party.
 Future<AvailabilitySearchResult> searchAvailability({
   required List<PublicWorkspace> hosts,
-  required DateTime from,
-  required DateTime to,
-  required String resource,
-  required int partySize,
+  required AvailabilityQuery query,
   required AvailabilityAsk ask,
   required DateTime Function() now,
-  Duration perHost = const Duration(seconds: 12),
+  Duration perHost = NetTimeouts.serverRead,
   AvailabilitySearchCancel? cancel,
 }) async {
   final answers = <int, AvailabilityAnswer?>{};
   Future<void> askOne(int i) async {
     final host = hosts[i];
     try {
-      answers[i] = await ask(
-        host,
-        AvailabilityQuestion(
-          workspaceId: host.id,
-          from: from,
-          to: to,
-          resource: resource,
-          partySize: partySize,
-        ),
-      ).timeout(perHost);
+      answers[i] = await ask(host, query.of(host.id)).timeout(perHost);
     } on Object catch (e, st) {
       // Not an answer: the host stays unreachable, the others go on.
       TraceLogger.instance.warn(

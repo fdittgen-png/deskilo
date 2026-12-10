@@ -14,6 +14,9 @@ import '../domain/account_rows_from_json.dart';
 import '../domain/discovery_paging.dart';
 import '../domain/public_workspace.dart';
 
+// #2833 -- the availability search's way of asking a host, which the Demo answers itself.
+export 'availability_search_providers.dart' show availabilityAskProvider;
+
 part 'directory_providers.g.dart';
 
 /// #1847 — participant actions: register an installation, ask to join.

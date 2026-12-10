@@ -11,8 +11,6 @@ import 'package:deskilo/core/public_network/public_network_codec.dart';
 import 'package:deskilo/core/public_network/public_network_negotiator.dart';
 import 'package:deskilo/features/directory/data/public_availability_client.dart';
 import 'package:deskilo/features/directory/domain/availability_answer.dart';
-import 'package:deskilo/features/directory/domain/offer_comparison.dart';
-import 'package:deskilo/features/directory/domain/public_workspace.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';

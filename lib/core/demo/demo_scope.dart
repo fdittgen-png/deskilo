@@ -56,7 +56,6 @@ import 'package:deskilo/core/demo/demo_workspace_exports.dart';
 import 'package:deskilo/core/demo/seed/demo_vat_numbers_seed.dart' show demoVatIdOf;
 import 'package:deskilo/core/instance/settings_bundle_asset.dart';
 import 'package:deskilo/core/session/session_source.dart';
-import 'package:deskilo/features/directory/providers/availability_search_providers.dart';
 import 'package:deskilo/features/directory/providers/directory_location_providers.dart';
 import 'package:deskilo/features/directory/providers/directory_providers.dart';
 import 'package:deskilo/features/directory/providers/discovery_view_providers.dart';
