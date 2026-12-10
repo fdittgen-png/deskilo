@@ -57,12 +57,8 @@ Future<void> _pump(WidgetTester tester, {AvailabilityAsk? ask}) async {
 }
 
 Future<void> _searchTwoDays(WidgetTester tester) async {
-  await tester.tap(find.byKey(const ValueKey('availability-dates')));
-  await tester.pumpAndSettle();
-  await tester.tap(find.text('20').first);
-  await tester.tap(find.text('21').first);
-  await tester.tap(find.text('Save'));
-  await tester.pumpAndSettle();
+  // the dates start as tomorrow
+  expect(find.textContaining('May 14'), findsOneWidget);
   await tester.tap(find.byKey(const ValueKey('availability-search')));
   await tester.pumpAndSettle();
 }

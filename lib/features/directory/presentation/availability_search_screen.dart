@@ -45,6 +45,10 @@ class _AvailabilitySearchScreenState
   void initState() {
     super.initState();
     _party.addListener(() => _edit(() {}));
+    // tomorrow, so a search can start at once; the person changes it
+    final now = ref.read(clockProvider).now();
+    final tomorrow = DateTime(now.year, now.month, now.day + 1);
+    _dates = DateTimeRange(start: tomorrow, end: tomorrow);
   }
 
   @override
