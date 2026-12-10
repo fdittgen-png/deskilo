@@ -6,13 +6,16 @@
 begin;
 select plan(11);
 
-create temp table t_ws on commit drop as
-  select id from public.workspaces where name ilike 'COWORKONTI%' order by name limit 1;
--- a space with bookings at simple and nothing of the tablet
-update public.workspaces w set feature_flags = coalesce(w.feature_flags, '{}'::jsonb)
-  || jsonb_build_object('placeBooking', true, 'kioskMode', false, 'qrBadges', false, 'nfcBadges', false,
-                        'badgeSignIn', false, 'kioskMemberPhotos', false, 'kioskEnrolment', false)
-  from t_ws where w.id = t_ws.id;
+-- its own business, never one found by name: the replay starts empty
+create temp table t_ws on commit drop as select '00000000-0000-4000-8000-000000370401'::uuid as id;
+insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
+values ('00000000-0000-4000-8000-000000370402', '00000000-0000-0000-0000-000000000000', 'authenticated',
+        'authenticated', 'c3704@deskilo.test', '', now(), now(), now());
+-- bookings at simple and nothing of the tablet
+insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, feature_flags)
+values ((select id from t_ws), 'C3 additions 3704', 'FR', 'EUR', 'Europe/Paris', '00000000-0000-4000-8000-000000370402',
+        '{"placeBooking": true, "kioskMode": false, "qrBadges": false, "nfcBadges": false, "badgeSignIn": false,
+          "kioskMemberPhotos": false, "kioskEnrolment": false}');
 
 select ok('door_tablet' = any (public.setup_level_arguments()), 'each addition is an argument');
 
