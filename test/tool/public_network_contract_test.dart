@@ -110,11 +110,11 @@ void main() {
   });
 
   // 7→8 (2026-10-02): #2086 publication.page.reset; 8→9 (2026-10-02): #1847 B network.descriptor.read.
-  test('the current catalogue: nine operations with stable, unique ids, '
+  test('the current catalogue: ten operations with stable, unique ids, '
       'and the generated adapter carries each', () {
     final ids = [for (final op in ops(source())) op['id'] as String];
     expect(ids.toSet(), hasLength(ids.length));
-    expect(ids, hasLength(9));
+    expect(ids, hasLength(10));
     for (final id in ids) {
       expect(id, matches(RegExp(r'^[a-z]+(\.[a-z_]+)+$')), reason: id);
     }

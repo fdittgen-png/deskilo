@@ -15,76 +15,10 @@ library;
 
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
-/// The context a conversation belongs to, on the wire `my_inbox` speaks.
-enum MessageContextKind {
-  /// A conversation inside a space (direct or group).
-  space('space'),
+import 'messenger_kinds.dart';
+import 'messenger_wire.dart';
 
-  /// Person to person, across servers.
-  account('account'),
-
-  /// A group of people (0384): members of one workspace, several or none.
-  accountGroup('account_group'),
-
-  /// An inquiry I wrote to a space.
-  inquiryOut('inquiry_out'),
-
-  /// An inquiry a person wrote to a space I host.
-  inquiryIn('inquiry_in');
-
-  const MessageContextKind(this.wire);
-  final String wire;
-
-  static MessageContextKind? fromWire(Object? value) =>
-      values.where((k) => k.wire == value).firstOrNull;
-
-  /// The message table behind the context — what `forward_message`,
-  /// `message_history` and the lock name as `p_kind`.
-  MessageKind get messageKind => switch (this) {
-    space => MessageKind.memberNote,
-    account => MessageKind.accountMessage,
-    accountGroup => MessageKind.groupMessage,
-    inquiryOut || inquiryIn => MessageKind.inquiryMessage,
-  };
-
-  /// What `forward_message` calls a conversation of this context.
-  String get targetWire => switch (this) {
-    space => 'conversation',
-    account => 'account_conversation',
-    accountGroup => 'account_group',
-    inquiryOut || inquiryIn => 'inquiry',
-  };
-
-  bool get isInquiry => this == inquiryOut || this == inquiryIn;
-}
-
-/// The three message tables, as the server names them.
-enum MessageKind {
-  memberNote('member_note'),
-  accountMessage('account_message'),
-  inquiryMessage('inquiry_message'),
-  groupMessage('group_message');
-
-  const MessageKind(this.wire);
-  final String wire;
-
-  static MessageKind? fromWire(Object? value) =>
-      values.where((k) => k.wire == value).firstOrNull;
-}
-
-DateTime _at(Object? value) {
-  if (value is String) {
-    final parsed = DateTime.tryParse(value);
-    if (parsed != null) return parsed.toUtc();
-  }
-  // The epoch sorts an unreadable stamp to the bottom of a newest-first
-  // list rather than over what somebody actually just wrote.
-  return DateTime.fromMillisecondsSinceEpoch(0, isUtc: true);
-}
-
-DateTime? _atOrNull(Object? value) => value == null ? null : _at(value);
-
-String _text(Object? value) => value is String ? value : '';
+export 'messenger_kinds.dart';
 
 /// One row of the unified inbox: a conversation on ONE server.
 class InboxEntry {
@@ -114,10 +48,10 @@ class InboxEntry {
       kind: kind,
       contextId: id,
       workspaceId: row['workspace_id'] as String?,
-      workspaceName: _text(row['workspace_name']),
-      title: _text(row['title']),
-      lastBody: _text(row['last_body']),
-      lastAt: _at(row['last_at']),
+      workspaceName: wireText(row['workspace_name']),
+      title: wireText(row['title']),
+      lastBody: wireText(row['last_body']),
+      lastAt: wireAt(row['last_at']),
       unread: (row['unread'] as num?)?.toInt() ?? 0,
       peerId: row['peer_id'] as String?,
       flags: row.containsKey('pinned')
@@ -220,9 +154,9 @@ class ForwardOrigin {
       kind: MessageKind.fromWire(map['kind']),
       messageId: map['message_id'] as String?,
       contextKind: MessageContextKind.fromWire(map['context_kind']),
-      contextLabel: _text(map['context_label']),
-      authorName: _text(map['author_name']),
-      sentAt: _atOrNull(map['sent_at']),
+      contextLabel: wireText(map['context_label']),
+      authorName: wireText(map['author_name']),
+      sentAt: wireAtOrNull(map['sent_at']),
     );
   }
 
@@ -257,8 +191,8 @@ class MessageNotice {
     if (kind == null) return null;
     return MessageNotice(
       kind: kind,
-      actorName: _text(value['actor_name']),
-      targetLabel: _text(value['target_label']),
+      actorName: wireText(value['actor_name']),
+      targetLabel: wireText(value['target_label']),
     );
   }
 
@@ -293,11 +227,11 @@ class ContextMessage implements SystemStamped {
     system: SystemColumns.fromRow(row),
     id: row['id'] as String,
     kind: kind,
-    body: _text(row['body']),
+    body: wireText(row['body']),
     mine: mine ?? row['is_mine'] == true,
-    authorName: _text(row['author_name']),
-    createdAt: _at(row['created_at']),
-    readAt: _atOrNull(row['read_at']),
+    authorName: wireText(row['author_name']),
+    createdAt: wireAt(row['created_at']),
+    readAt: wireAtOrNull(row['read_at']),
     noForward: row['no_forward'] == true,
     forwardedFrom: ForwardOrigin.fromJson(row['forwarded_from']),
     notice: MessageNotice.fromJson(row['notice']),
@@ -337,9 +271,9 @@ class MessageEvent {
   });
 
   factory MessageEvent.fromRow(Map<String, dynamic> row) => MessageEvent(
-    event: _text(row['event']),
-    at: _at(row['at']),
-    actorName: _text(row['actor_name']),
+    event: wireText(row['event']),
+    at: wireAt(row['at']),
+    actorName: wireText(row['actor_name']),
     detail: row['detail'] is Map
         ? Map<String, dynamic>.from(row['detail'] as Map)
         : const {},
@@ -354,7 +288,7 @@ class MessageEvent {
 
   /// The context a forward went to, from the event's detail.
   String get targetLabel =>
-      _text(detail['target_label'] ?? detail['context_label']);
+      wireText(detail['target_label'] ?? detail['context_label']);
 }
 
 /// Somebody who answers inquiries to a space — shown to the person
@@ -363,7 +297,7 @@ class HostRosterEntry {
   const HostRosterEntry({required this.name, required this.role});
 
   factory HostRosterEntry.fromRow(Map<String, dynamic> row) =>
-      HostRosterEntry(name: _text(row['name']), role: _text(row['role']));
+      HostRosterEntry(name: wireText(row['name']), role: wireText(row['role']));
 
   final String name;
 
@@ -391,11 +325,11 @@ class InquirySummary implements SystemStamped {
   factory InquirySummary.fromRow(Map<String, dynamic> row) => InquirySummary(
     system: SystemColumns.fromRow(row),
     id: row['id'] as String,
-    workspaceId: _text(row['workspace_id']),
-    workspaceName: _text(row['workspace_name']),
-    requesterName: _text(row['requester_name']),
-    lastBody: _text(row['last_body']),
-    lastAt: _at(row['last_at']),
+    workspaceId: wireText(row['workspace_id']),
+    workspaceName: wireText(row['workspace_name']),
+    requesterName: wireText(row['requester_name']),
+    lastBody: wireText(row['last_body']),
+    lastAt: wireAt(row['last_at']),
     unread: (row['unread'] as num?)?.toInt() ?? 0,
     closed: row['closed_at'] != null,
   );
@@ -437,34 +371,6 @@ List<InboxEntry> forwardTargets(
       entry,
 ];
 
-/// A refusal the server states in words a person can act on (0316),
-/// told apart from a fault so the thread can say WHY instead of "try
-/// again". Unknown messages stay faults.
-enum MessengerRefusal {
-  locked,
-  forwardingOff,
-  tooLong,
-  closed,
-  unavailable,
-  limit,
-  requestPending;
-
-  static MessengerRefusal? of(String? serverMessage) =>
-      switch (serverMessage?.trim()) {
-        'the author locked this message' ||
-        'a notice cannot be forwarded' => locked,
-        'forwarding is off in this space' => forwardingOff,
-        'message too long for this conversation' => tooLong,
-        'inquiry closed' => closed,
-        'inquiries unavailable' ||
-        'workspace not published' ||
-        'inquiry unavailable' => unavailable,
-        'message limit reached' => limit,
-        'request pending' => requestPending,
-        _ => null,
-      };
-}
-
 /// A first message from someone outside my reachability, held until I answer
 /// (0388): accept, ignore or block.
 class MessageRequest {
@@ -486,8 +392,8 @@ class MessageRequest {
     return MessageRequest(
       conversationId: id,
       userId: user,
-      name: _text(row['name']),
-      body: _text(row['body']),
+      name: wireText(row['name']),
+      body: wireText(row['body']),
     );
   }
 }
@@ -501,6 +407,6 @@ class BlockedAccount {
   static BlockedAccount? fromRow(Map<String, dynamic> row) {
     final id = row['user_id'];
     if (id is! String) return null;
-    return BlockedAccount(userId: id, name: _text(row['name']));
+    return BlockedAccount(userId: id, name: wireText(row['name']));
   }
 }
