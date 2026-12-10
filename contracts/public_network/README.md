@@ -46,3 +46,11 @@ Public-page content remains in the existing publication writer, separate from
 workspace configuration imports. No new configurable booking rule or feature
 flag is introduced; the availability editor and setup questionnaire continue
 to own the existing hours settings.
+
+## Availability and comparable offers (#2833)
+
+The contract for a host-answered availability read and for comparing published offers is
+[ADR 0055](../../docs/decisions/0055-public-availability-the-host-answers-the-searcher-never-guesses.md): the host is
+the only authority, the read is a capability the host advertises, and two prices stand side by side only under the
+full key of currency, unit and covered time, resource, party size, eligibility, tax and mandatory fees. No operation
+of this catalogue carries it yet.
