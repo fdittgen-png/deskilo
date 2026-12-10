@@ -100,6 +100,57 @@ void main() {
     );
   });
 
+  test('a unit item, a part of a litre and its deposit line: the goods leave, the deposit moves nothing', () async {
+    final ledger = _ledger();
+    final till = _till(ledger);
+    final mugs = ledger.balance('demo-item-mugs', _main);
+    final syrup = ledger.balance('demo-item-syrup', _main);
+    final bottles = ledger.balance('demo-item-bottle', _main);
+
+    final (receipt, _) = await _sell(till, const [
+      TillLine(
+        itemId: 'demo-item-mugs',
+        name: 'Mugs',
+        quantity: '2',
+        unit: 'piece',
+      ),
+      TillLine(
+        itemId: 'demo-item-syrup',
+        name: 'Syrup',
+        quantity: '0.5',
+        unit: 'l',
+      ),
+      TillLine(
+        itemId: 'demo-item-bottle',
+        name: 'Bottle deposit',
+        quantity: '1',
+        unit: 'piece',
+        depositFor: 'demo-item-syrup',
+      ),
+    ], id: 'deposit');
+
+    expect(
+      ledger.balance('demo-item-mugs', _main).text,
+      (mugs - ExactQuantity.parse('2')).text,
+    );
+    expect(
+      ledger.balance('demo-item-syrup', _main).text,
+      (syrup - ExactQuantity.parse('0.5')).text,
+    );
+    expect(
+      ledger.balance('demo-item-bottle', _main).text,
+      bottles.text,
+      reason: 'the deposit is a charge',
+    );
+    expect(
+      {
+        for (final m in ledger.movements)
+          if (m.causes['counter_receipt'] == receipt) m.itemId,
+      },
+      {'demo-item-mugs', 'demo-item-syrup'},
+    );
+  });
+
   test(
     'a line the main store cannot serve refuses the sale and moves nothing',
     () async {

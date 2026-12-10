@@ -218,7 +218,8 @@ class DemoTillSale {
     final goodsLines = <DemoCounterGoodsLine>[
       if (goods != null && goods.mine(workspaceId))
         for (final (i, l) in (_s.lines[receiptId] ?? const <TillLine>[]).indexed)
-          if (!l.returned && goods.sells(l.itemId))
+          // a deposit line is the container's charge: the Demo keeps no stock of its deposit bottles
+          if (!l.returned && l.depositFor == null && goods.sells(l.itemId))
             (
               n: i + 1,
               itemId: l.itemId,
