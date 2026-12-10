@@ -111,4 +111,4 @@ revoke execute on function public.my_sessions_page_v1(timestamptz, timestamptz, 
 grant execute on function public.my_sessions_page_v1(timestamptz, timestamptz, uuid, text, timestamptz, uuid)
   to authenticated;
 
-select public.set_deskilo_schema_version(1143);
+select public.set_deskilo_schema_version(1144);

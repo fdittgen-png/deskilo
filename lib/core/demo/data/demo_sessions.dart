@@ -27,8 +27,6 @@ import '../seed/demo_session_seed.dart';
 import 'demo_money.dart';
 import 'money/demo_use_catalogue.dart' show demoUseCatalogueOverride;
 
-export 'package:deskilo/features/sessions/providers/session_providers.dart'
-    show MySessionItem, MySessionsPage, MySessionsRepository, mySessionsRepositoryProvider;
 
 /// The overrides of the sessions in the business whose money is [money] and whose time zone is named by [zone].
 List<Override> demoSessionOverrides(
@@ -470,13 +468,24 @@ final _books = Expando<DemoSessionBooking>('demo session bookings');
 List<CalendarItem> demoSessionCalendar(DemoMoney money, String memberId) =>
     _demoSessionBookingOf(money, money.clock).calendarOf(memberId);
 
+/// #3634 -- Me's sessions in the Demo: [memberId]'s bookings of the reference business's classes ([workspaceId], whose
+/// money is [money]), named and zoned as its workspace row says.
+Override demoMySessionsOverride(DemoMoney money, String Function() memberId, String workspaceId, {
+  required String Function(String workspaceId) nameOf,
+  required String? Function(String workspaceId) zoneOf,
+}) => mySessionsRepositoryProvider.overrideWithValue(InMemoryMySessions(
+  items: () => _demoMySessions(money, memberId(), workspaceId: workspaceId, workspaceName: nameOf(workspaceId)),
+  zoneOf: zoneOf,
+));
+
 /// #3634 -- [memberId]'s bookings in the Demo business [workspaceId] whose money is [money], for Me.
-List<MySessionItem> demoMySessions(
+List<MySessionItem> _demoMySessions(
   DemoMoney money,
   String memberId, {
   required String workspaceId,
   required String workspaceName,
-}) => _demoSessionBookingOf(money, money.clock).mineOf(memberId, workspaceId: workspaceId, workspaceName: workspaceName);
+}) => _demoSessionBookingOf(money, money.clock)
+    .mineOf(memberId, workspaceId: workspaceId, workspaceName: workspaceName);
 
 /// The bookings of one Demo business ([owner], its money): one book for the session, on the Demo's clock.
 DemoSessionBooking _demoSessionBookingOf(

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #3634 PR 2 -- the person's sessions as a host answers them (`my_sessions_page_v1`, 1143): each booking of a session,
+// #3634 PR 2 -- the person's sessions as a host answers them (`my_sessions_page_v1`, 1144): each booking of a session,
 // in its own state, read from every host the account names the way the place bookings are (core/data/host_composition).
 // The host decides whether its check-in is open and until when it may be cancelled; the app never computes either.
 // A state this build does not know stays a readable row with no action offered (K3, #3730): it is never left out and

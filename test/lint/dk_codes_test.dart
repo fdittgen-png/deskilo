@@ -15,9 +15,6 @@ import 'lint_sources.dart';
 /// Codes the app does not read, each with its reason. A name here must be
 /// raised by some migration and read by no app file.
 const _notForTheApp = <String, String>{
-  'DKN02':
-      'the person\'s calendar refusing a period that is no period (an end before its start, more than 366 days): the app '
-      'only ever asks a week, a month or 30 days (1130)',
   'DKL03':
       'the server\'s guard that a finalized counter receipt, its lines and a tender\'s amount are never edited: '
       'no screen edits them, and a correction is a new receipt (0893); the same guard code for what only the server\'s '
@@ -64,7 +61,7 @@ const _notForTheApp = <String, String>{
 
 /// #4415 -- RATCHET: how many codes a person never meets in the app. A new
 /// refusal arrives with its words; this list only shortens.
-const _notForTheAppCeiling = 13; // #4623: DKQ01 is read by the order screens; #4735: DKN02, a guard of the calendar's period
+const _notForTheAppCeiling = 12; // #4623: DKQ01 is read by the order screens; #3634: DKN02 is read by my sessions
 
 final _raised = RegExp(
   r"errcode\s*=\s*'(DK[A-Z0-9]{3})'"

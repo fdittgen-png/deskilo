@@ -22,7 +22,7 @@ import '../storage/resume_place_store.dart';
 import 'data/bank_statement_repository.dart';
 import 'data/demo_booking_prices.dart';
 import 'data/demo_money.dart';
-import 'data/demo_my_sessions_repository.dart';
+import 'data/demo_sessions.dart' show demoMySessionsOverride;
 import 'data/demo_till_drawer.dart';
 import 'data/finance_kpi_repository.dart';
 import 'data/money/demo_invoice_issue_drafts.dart';
@@ -33,6 +33,7 @@ import 'data/workspace_repository.dart' show FakeWorkspaceMembership;
 import 'demo_app_seams.dart';
 import 'demo_finance_commands.dart';
 import 'demo_fixture.dart';
+import 'demo_space_ids.dart';
 import 'demo_space_pick.dart';
 import 'routing/demo_routing_features.dart';
 import 'routing/demo_space_money_ports.dart';
@@ -126,7 +127,13 @@ List<Override> demoSpaceOverrides(DemoFixture fixture) {
     // #2553 — the visitor's own bookings of both spaces, one installation.
     myReservationsRepositoryProvider.overrideWithValue(myReservations),
     // #3634 — the visitor's own classes, beside their bookings, for Me.
-    demoMySessionsOverride(fixture),
+    demoMySessionsOverride(
+      fixture.money,
+      () => fixture.actor.memberId,
+      demoFirstSpaceId,
+      nameOf: (id) => fixture.workspaces.workspaces.where((w) => w.id == id).firstOrNull?.name ?? id,
+      zoneOf: (id) => fixture.workspaces.workspaces.where((w) => w.id == id).firstOrNull?.timezone,
+    ),
     // Where the visitor was last stays inside the demonstration.
     resumePlaceStoreProvider.overrideWithValue(fixture.prefs.resumePlaces),
     // #2553 C3 — View, Check in and Cancel on the fixture's own spaces.

@@ -10,12 +10,12 @@
 // workspaces read from the same host, or a refusal the page can name.
 // The limits are the personal home's own platform settings: no selected
 // workspace decides how many hosts are read, how long, or how far.
-import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/backend/connected_target.dart';
 import '../../../core/backend/connection_outcome.dart';
 import '../../../core/backend/context_clients.dart';
+import '../../../core/backend/host_read_rpc.dart';
 import '../../../core/codes/pg_code.dart';
 import '../../../core/data/paged_fetch.dart';
 import '../../../core/data/server_names.dart';
@@ -159,32 +159,14 @@ class HostMyReservationsRepository implements MyReservationsRepository {
     SupabaseClient client,
     String installation,
     MyReservationsQuery query,
-  ) async {
-    final Object? raw;
-    try {
-      raw = await client.rpc<Object?>(
+  ) =>
+      hostReadRpc(
+        client,
         'my_reservations_page_v1',
-        params: query.toRpcParams(),
+        query.toRpcParams(),
+        refusalOf: _refusalOf,
+        decode: (raw) => MyReservationsPage.decode(raw, source: installation),
       );
-    } on PostgrestException catch (e, st) {
-      // trace-exempt: rethrown typed; the page says which refusal.
-      final failure = _refusalOf(e);
-      if (failure == null) rethrow;
-      Error.throwWithStackTrace(
-        MyReservationsRefused(failure, detail: e.message),
-        st,
-      );
-    }
-    try {
-      return MyReservationsPage.decode(raw, source: installation);
-    } on JsonShapeException catch (e, st) {
-      // trace-exempt: rethrown typed; a malformed answer is never shown as empty.
-      Error.throwWithStackTrace(
-        MyReservationsRefused(MyReservationsFailure.malformed, detail: '$e'),
-        st,
-      );
-    }
-  }
 
   /// The zone of each workspace [page] names, from the same host's own
   /// workspace rows. A failed read leaves the page without zones: its days

@@ -81,7 +81,8 @@ const _exceptionClassCeiling = <String, int>{
 
 /// Measured on 24 Nov 2026 (#4413). Only falls.
 const _sdkCatchCeiling = <String, int>{
-  'core/backend': 9,
+  // #3634: the personal host read's PostgrestException moved here from features/reservations (host_read_rpc.dart).
+  'core/backend': 10,
   'core/public_network': 1,
   'features/auth': 6,
   'features/directory': 3,
@@ -90,7 +91,7 @@ const _sdkCatchCeiling = <String, int>{
   'features/me': 4,
   'features/money': 33, // #4645 the books' writes answer through one helper
   'features/profile': 2,
-  'features/reservations': 3,
+  'features/reservations': 2,
   'features/stock': 1,
   'features/workspace': 29,
 };

@@ -147,14 +147,15 @@ int warnsWithoutError(String body) {
 
 /// `// trace-exempt:` markers per area. Down only.
 const _exemptCeiling = <String, int>{
-  'core': 51,
+  // #3634: three markers moved here from features/reservations with the shared host read (loop and rpc).
+  'core': 54,
   'features/auth': 3,
   'features/directory': 7,
   'features/help': 2,
   'features/mcp': 6,
   'features/me': 9,
   'features/money': 27, // #4645 the books' writes answer through one helper
-  'features/reservations': 13,
+  'features/reservations': 10,
   'features/workspace': 32,
   'packages/deskilo_task_recording': 2,
   'packages/deskilo_tax_reference': 2,

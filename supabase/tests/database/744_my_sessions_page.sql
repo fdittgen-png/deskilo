@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- #3634 (1143): my_sessions_page_v1 -- the person's own session bookings, read like their place bookings: a confirmed
+-- #3634 (1144): my_sessions_page_v1 -- the person's own session bookings, read like their place bookings: a confirmed
 -- class and a waiting one each as they stand, the check-in only where the host opens it, nobody else's row, nothing of a
 -- business whose sessions are off, and no read without a signed-in person. Rolled back.
 begin;
