@@ -211,7 +211,8 @@ class DemoLazySpaces {
   /// in no list and holds nothing. #3631 — so is the studio, until its link opens it.
   List<String> validateAllSpaces() => [
     for (final key in DemoSpaceKey.values)
-      if (!(key == DemoSpaceKey.house && listings.house.dormant) && !(key == DemoSpaceKey.studio && listings.studio.dormant))
+      if (!(key == DemoSpaceKey.house && listings.house.dormant) &&
+          !(key == DemoSpaceKey.studio && listings.studio.dormant))
         ...validateDemoFixture(
           workspaces: space(key).workspaces,
           plan: space(key).floorPlan,

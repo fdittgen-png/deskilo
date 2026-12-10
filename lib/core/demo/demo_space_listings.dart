@@ -39,7 +39,19 @@ import 'seed/demo_trade_city_seed.dart';
     studio: DemoStudioData.list(home: home),
   );
   final twin = DemoTwinData.list(home: home, productionPlan: floorPlan, productionRoles: roles);
-  for (final listing in [listings.leipzig, listings.london, listings.newYork, listings.zurich, listings.milan, listings.practice, listings.house, listings.freelancer, listings.shop, listings.studio, twin.listing]) {
+  for (final listing in [
+    listings.leipzig,
+    listings.london,
+    listings.newYork,
+    listings.zurich,
+    listings.milan,
+    listings.practice,
+    listings.house,
+    listings.freelancer,
+    listings.shop,
+    listings.studio,
+    twin.listing,
+  ]) {
     listing.viewAs(memberId);
   }
   return (listings, twin);

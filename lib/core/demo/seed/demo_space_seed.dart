@@ -110,7 +110,12 @@ DateTime _studioClosureDay(DateTime now) {
 
 /// #3631 — the studio's closure day, on its own business.
 void seedStudioClosure(FakeWorkspaceRepository space, DateTime now) => space.closureDays.add(
-  ClosureDay(id: 'demo-studio-closure', workspaceId: demoStudioSpaceId, day: _studioClosureDay(now), reason: 'Staff training'),
+  ClosureDay(
+    id: 'demo-studio-closure',
+    workspaceId: demoStudioSpaceId,
+    day: _studioClosureDay(now),
+    reason: 'Staff training',
+  ),
 );
 
 /// Two closure days ahead of "today" — a bank holiday and an
