@@ -134,7 +134,7 @@
   "@eventTypeReservationDelete": {
     "description": "Reservation deletion requests (#492)"
   },
-  "eventReservationDeleteLine": "{actor} asks to delete the booking of {date} ({state})",
+  "eventReservationDeleteLine": "{actor} asks to cancel the booking of {date} ({state})",
   "@eventReservationDeleteLine": {
     "description": "Reservation deletion requests (#492)",
     "placeholders": {
@@ -165,7 +165,7 @@
   "@reservationDeleteRequestButton": {
     "description": "Reservation deletion requests (#492)"
   },
-  "reservationDeleteRequestExplain": "Past or checked-in bookings are not deleted directly. An owner or admin will decide: was the check-in simply forgotten (the booking stays), or was it never used (it is removed)? Until they decide, the booking stays as it is; nothing is refunded or deleted automatically.",
+  "reservationDeleteRequestExplain": "Past or checked-in bookings are not cancelled directly. An owner or admin will decide: was the check-in simply forgotten (the booking stays), or was it never used (it is removed)? Until they decide, the booking stays as it is; nothing is refunded or deleted automatically.",
   "@reservationDeleteRequestExplain": {
     "description": "Reservation deletion requests (#492)"
   },
@@ -177,7 +177,7 @@
   "@reservationDeleteSubmit": {
     "description": "Reservation deletion requests (#492)"
   },
-  "reservationDeleteSubmitted": "Deletion requested — an owner or admin will decide.",
+  "reservationDeleteSubmitted": "Cancellation requested — an owner or admin will decide.",
   "@reservationDeleteSubmitted": {
     "description": "Reservation deletion requests (#492)"
   },
