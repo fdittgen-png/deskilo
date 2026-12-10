@@ -14,6 +14,7 @@ import '../../core/l10n/context_l10n.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/time/clock.dart';
 import '../../core/ui/kit/form_scroll.dart';
+import '../../core/ui/kit/record_pane_bar.dart';
 import '../../features/members/presentation/screens/member_page.dart';
 import '../../features/members/presentation/widgets/member_money_card.dart';
 import '../../features/plan/providers/floor_plan_providers.dart';
@@ -80,13 +81,12 @@ class MemberRecord extends ConsumerWidget {
           ('notes', l.membersTabNotes, _Notes(member: member, name: name)),
       ],
     ];
-    final bar = AppBar(
-      title: Text(name, overflow: TextOverflow.ellipsis),
-      automaticallyImplyLeading: onClose == null,
-      actions: [
-        if (onClose case final close?)
-          CloseButton(key: const ValueKey('member-close'), onPressed: close),
-      ],
+    // #4795 -- the kit's record-pane header
+    final bar = recordPaneBar(
+      context,
+      title: name,
+      onClose: onClose,
+      closeKey: const ValueKey('member-close'),
       bottom: TabBar(
         isScrollable: true,
         tabAlignment: TabAlignment.start,

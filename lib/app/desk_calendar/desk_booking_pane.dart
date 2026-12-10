@@ -23,6 +23,7 @@ import '../../core/time/clock.dart';
 import '../../core/ui/async_read_body.dart';
 import '../../core/ui/empty_state.dart';
 import '../../core/ui/inline_banner.dart';
+import '../../core/ui/kit/record_pane_bar.dart';
 import '../../core/ui/loading_view.dart';
 import '../../features/events/providers/event_providers.dart' show invalidateBookingData;
 import '../../features/reservations/domain/reservation.dart';
@@ -41,7 +42,6 @@ import '../../features/reservations/presentation/widgets/reservation_status_note
 import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/providers/workspace_providers.dart'
     show enabledFeaturesSyncProvider, myMemberProvider;
-
 import 'desk_calendar.dart';
 import 'desk_calendar_providers.dart';
 
@@ -108,18 +108,8 @@ class _DeskBookingPaneState extends ConsumerState<DeskBookingPane> {
         ? AsyncData<Reservation?>(known)
         : ref.watch(deskBookingByIdProvider(widget.bookingId));
     return Scaffold(
-      appBar: AppBar(
-        automaticallyImplyLeading: false,
-        title: Text(l10n.calendarDeskBooking),
-        actions: [
-          IconButton(
-            key: _deskPaneCloseKey,
-            tooltip: MaterialLocalizations.of(context).closeButtonLabel,
-            icon: const Icon(Icons.close),
-            onPressed: widget.onClose,
-          ),
-        ],
-      ),
+      // #4795 -- the kit's record-pane header
+      appBar: recordPaneBar(context, title: l10n.calendarDeskBooking, onClose: widget.onClose, closeKey: _deskPaneCloseKey),
       body: switch (booking) {
         AsyncData(value: final r?) => _body(context, r),
         AsyncData() => EmptyState(
