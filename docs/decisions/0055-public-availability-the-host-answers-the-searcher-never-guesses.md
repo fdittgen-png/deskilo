@@ -27,6 +27,16 @@ writes nothing and holds nothing. The booking flow revalidates everything on the
 asks it only of a host that advertises it. A host that does not is shown as **unsupported**, never as unavailable.
 Like every negotiated capability, it grants nothing: the host's grants and checks decide.
 
+The read is anonymous, so it checks no caller. Owner's decision of 10 December 2026: the only SECURITY DEFINER
+functions that `anon` may execute are the RPCs of operations that the public network catalogue marks both anonymous
+and a read. Such a function writes no table but its own counter table. One rule holds this in all three guards:
+
+- the definer lint (`test/lint/definer_caller_guard_test.dart`), which also keeps the next guard's list equal to the
+  catalogue;
+- the schema guarantee (`00_schema_guarantees`, test 3), which names the functions;
+- the instance doctor, which takes them from the generated operations, names them in its finding ("other than the
+  published anonymous reads: …") and raises its alarm for any other.
+
 ### 3. The question
 
 Anonymous. Arguments, all required:
@@ -48,7 +58,9 @@ One status, never a mix:
 - `available` — offers follow;
 - `unavailable` — the host checked and nothing of that type fits;
 - `unsupported` — the host does not answer this resource type, or this question;
-- `too_wide` — the interval is outside the host's published bounds.
+- `too_wide` — the interval is outside the host's published bounds;
+- `rate_limited` — the business was asked more often than its published reads per minute; `retry_after` says when to
+  ask again (added with slice 3, #2833).
 
 Always: `checked_at` and `expires_at` (the host's own clock), and the host's time zone.
 
