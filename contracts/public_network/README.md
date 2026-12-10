@@ -70,7 +70,8 @@ booking flow revalidates them. The descriptor lists the read with its `limits`:
 - `max_interval_days`;
 - `answer_ttl_seconds`;
 - `reads_per_minute`, per caller. The caller is the address the hosted edge names (`cf-connecting-ip`), else the last
-  `x-forwarded-for` hop the installation's gateway appends. Requests without an address share one caller;
+  `x-forwarded-for` hop the installation's gateway appends. An IPv6 caller is its /64 block. Requests without an
+  address share one caller;
 - `business_reads_per_minute`, for all callers of one business together. A caller over its own limit does not count
   toward it.
 

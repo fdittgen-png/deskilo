@@ -48,7 +48,9 @@ begin
   v_address := coalesce(nullif(btrim(v_headers ->> 'cf-connecting-ip'), ''),
                         nullif(btrim(regexp_replace(coalesce(v_headers ->> 'x-forwarded-for', ''), '^.*,', '')), ''));
   begin
-    v_address := host(v_address::inet);
+    -- an IPv6 caller is its /64, the block one subscriber holds: rotating addresses inside it is not another caller
+    v_address := case when family(v_address::inet) = 6 then network(set_masklen(v_address::inet, 64))::text
+                      else host(v_address::inet) end;
   exception when invalid_text_representation then
     v_address := null;
   end;
