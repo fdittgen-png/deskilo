@@ -69,9 +69,10 @@ booking flow revalidates them. The descriptor lists the read with its `limits`:
 
 - `max_interval_days`;
 - `answer_ttl_seconds`;
-- `reads_per_minute`, per caller, where the installation's gateway names the caller's address (the last
-  `x-forwarded-for` hop);
-- `business_reads_per_minute`, for all callers of one business together.
+- `reads_per_minute`, per caller. The caller is the address the hosted edge names (`cf-connecting-ip`), else the last
+  `x-forwarded-for` hop the installation's gateway appends. Requests without an address share one caller;
+- `business_reads_per_minute`, for all callers of one business together. A caller over its own limit does not count
+  toward it.
 
 A client asks within them. The answer never contains a booking, a name or a place id. A caller is counted under a
 token of the minute and its address, never the address itself, and the token is deleted after two minutes.

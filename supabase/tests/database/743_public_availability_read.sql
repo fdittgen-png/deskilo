@@ -1,11 +1,11 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- #2833 slice 3 (1144): directory.availability.read. Anyone may ask a published business whether a resource type is
+-- #2833 slice 3 (1143): directory.availability.read. Anyone may ask a published business whether a resource type is
 -- free for a party in an interval; the host answers one status from its own places and clock, its public services of
 -- that type as indicative offers, and never a booking, a name or a place id. A type it does not book or publish, or a
 -- business that is not published, is unsupported, never unavailable; an interval outside the published bounds is
 -- too_wide; asked too often, it is rate_limited. Rolled back.
 begin;
-select plan(18);
+select plan(21);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -101,6 +101,17 @@ begin
 end;
 $f$;
 grant execute on function pg_temp.ask_as(text) to anon;
+create or replace function pg_temp.ask_with(p_headers jsonb) returns text language plpgsql as $f$
+begin
+  perform set_config('request.headers', p_headers::text, true);
+  return public.public_availability_read(pg_temp.u(101), current_setting('t.from')::timestamptz,
+                                         current_setting('t.to')::timestamptz, 'desk', 1) ->> 'status';
+end;
+$f$;
+grant execute on function pg_temp.ask_with(jsonb) to anon;
+create or replace function pg_temp.business_reads() returns int language sql as $f$
+  select reads from public.public_availability_reads where workspace_id = pg_temp.u(101) and caller = '*'
+$f$;
 select is(pg_temp.ask_as('10.0.0.1'), 'available', 'caller A is answered');
 reset role;
 update public.public_availability_reads set reads = 20 where workspace_id = pg_temp.u(101) and caller <> '*';
@@ -109,6 +120,26 @@ select is(pg_temp.ask_as('10.0.0.1'), 'rate_limited', 'a caller asking more than
 select is(pg_temp.ask_as('198.51.100.7, 10.0.0.1'), 'rate_limited',
           'a value the client puts in front of the gateway''s hop does not make it another caller');
 select is(pg_temp.ask_as('10.0.0.2'), 'available', 'another caller of the same business is still answered');
+select is(pg_temp.ask_with('{"cf-connecting-ip": "10.0.0.1", "x-forwarded-for": "10.0.0.2"}'), 'rate_limited',
+          'the address the edge names wins over a forged x-forwarded-for');
+reset role;
+select set_config('t.business', pg_temp.business_reads()::text, true);
+set local role anon;
+select pg_temp.ask_as('10.0.0.1');
+reset role;
+select is(pg_temp.business_reads(), current_setting('t.business')::int,
+          'a caller over its own limit does not count toward the business');
+set local role anon;
+reset role;
+update public.public_availability_reads set reads = 20
+ where workspace_id = pg_temp.u(101) and caller = md5(date_trunc('minute', now())::text || '|unknown');
+insert into public.public_availability_reads (workspace_id, minute, caller, reads)
+select pg_temp.u(101), date_trunc('minute', now()), md5(date_trunc('minute', now())::text || '|unknown'), 20
+ where not exists (select 1 from public.public_availability_reads
+                    where caller = md5(date_trunc('minute', now())::text || '|unknown'));
+set local role anon;
+select is(pg_temp.ask_with('{"x-forwarded-for": "not an address"}'), 'rate_limited',
+          'requests without an address share one caller and its limit');
 select ok((select (set_config('request.headers', '{"x-forwarded-for": "10.0.0.1"}', true) is not null)
              and (public.public_availability_read(pg_temp.u(101), current_setting('t.from')::timestamptz,
                     current_setting('t.to')::timestamptz, 'desk', 1) ->> 'retry_after')::int between 1 and 60),

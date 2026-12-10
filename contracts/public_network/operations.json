@@ -576,7 +576,7 @@
       }
     },
     "OperationLimits": {
-      "description": "#2833: the bounds an installation applies to one operation, published so a client asks within them. The installation's own configuration, never constants of the protocol. reads_per_minute is per caller, where the installation's gateway names the caller's network address (the last x-forwarded-for hop); a request without it is limited by business_reads_per_minute alone, the ceiling for all callers of one business together.",
+      "description": "#2833: the bounds an installation applies to one operation, published so a client asks within them. The installation's own configuration, never constants of the protocol. reads_per_minute is per caller: the address the hosted edge names (cf-connecting-ip), else the last x-forwarded-for hop the installation's gateway appends; requests without an address share one caller. business_reads_per_minute is the ceiling for all callers of one business together; a caller over its own limit does not count toward it.",
       "fields": {
         "max_interval_days": {
           "type": "integer",
@@ -926,7 +926,7 @@
       ],
       "tests": [
         "test/features/directory/public_availability_client_test.dart",
-        "supabase/tests/database/744_public_availability_read.sql"
+        "supabase/tests/database/743_public_availability_read.sql"
       ]
     },
     {

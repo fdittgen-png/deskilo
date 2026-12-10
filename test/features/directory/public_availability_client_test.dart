@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #2833 slice 3 -- the client of directory.availability.read. The host's side is pinned by
-// supabase/tests/database/744_public_availability_read.sql; these answers have its shape.
+// supabase/tests/database/743_public_availability_read.sql; these answers have its shape.
 import 'dart:convert';
 import 'dart:io';
 

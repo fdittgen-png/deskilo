@@ -110,6 +110,7 @@ declare
   v_tz text;
   v_answer jsonb;
   v_minute timestamptz;
+  v_headers jsonb;
   v_address text;
   v_caller text;
   v_reads integer;
@@ -136,22 +137,32 @@ begin
     return v_answer || '{"status": "too_wide"}'::jsonb;
   end if;
 
-  -- counted for the caller and for the business; whichever is over its limit answers rate_limited
+  -- counted for the caller first, then, only while the caller is within its own limit, for the business
   v_minute := date_trunc('minute', v_now);
-  -- the caller is the last x-forwarded-for hop, the one this installation's own gateway appends (a client may prepend
-  -- any value, never choose that one); a request without it is limited by the business's ceiling alone
-  v_address := nullif(btrim(regexp_replace(
-                 coalesce(current_setting('request.headers', true)::jsonb ->> 'x-forwarded-for', ''), '^.*,', '')), '');
-  v_caller := case when v_address is not null then md5(v_minute::text || '|' || v_address) end;
+  -- the caller's address: cf-connecting-ip, which the hosted edge sets and overwrites, else the last x-forwarded-for
+  -- hop, the one this installation's own gateway appends (a client may prepend values, never choose that one). It
+  -- must be an address; without one, every such request shares the one caller 'unknown' and its limit.
+  v_headers := coalesce(nullif(current_setting('request.headers', true), '')::jsonb, '{}'::jsonb);
+  v_address := coalesce(nullif(btrim(v_headers ->> 'cf-connecting-ip'), ''),
+                        nullif(btrim(regexp_replace(coalesce(v_headers ->> 'x-forwarded-for', ''), '^.*,', '')), ''));
+  begin
+    v_address := host(v_address::inet);
+  exception when invalid_text_representation then
+    v_address := null;
+  end;
+  v_caller := md5(v_minute::text || '|' || coalesce(v_address, 'unknown'));
   delete from public.public_availability_reads where minute < v_minute - make_interval(mins => 2);
   insert into public.public_availability_reads as r (workspace_id, minute, caller, reads)
-  select p_workspace, v_minute, c, 1 from unnest(array['*', v_caller]) c where c is not null
-  on conflict (workspace_id, minute, caller) do update set reads = r.reads + 1;
-  select max(r.reads) filter (where r.caller = v_caller), max(r.reads) filter (where r.caller = '*')
-    into v_reads, v_business_reads
-    from public.public_availability_reads r
-   where r.workspace_id = p_workspace and r.minute = v_minute and r.caller in (v_caller, '*');
-  if coalesce(v_reads, 0) > (v_limits ->> 'reads_per_minute')::integer
+  values (p_workspace, v_minute, v_caller, 1)
+  on conflict (workspace_id, minute, caller) do update set reads = r.reads + 1
+  returning r.reads into v_reads;
+  if v_reads <= (v_limits ->> 'reads_per_minute')::integer then
+    insert into public.public_availability_reads as r (workspace_id, minute, caller, reads)
+    values (p_workspace, v_minute, '*', 1)
+    on conflict (workspace_id, minute, caller) do update set reads = r.reads + 1
+    returning r.reads into v_business_reads;
+  end if;
+  if v_reads > (v_limits ->> 'reads_per_minute')::integer
      or v_business_reads > (v_limits ->> 'business_reads_per_minute')::integer then
     return v_answer || jsonb_build_object('status', 'rate_limited',
       'retry_after', greatest(1, ceil(extract(epoch from v_minute + make_interval(mins => 1) - v_now))::integer));
@@ -185,4 +196,4 @@ grant execute on function public.public_availability_read(uuid, timestamptz, tim
   to anon, authenticated;
 
 notify pgrst, 'reload schema';
-select public.set_deskilo_schema_version(1144);
+select public.set_deskilo_schema_version(1143);
