@@ -8648,6 +8648,7 @@ In diesem Kapitel:
 - [Ausschalten löscht nichts](help:setup.features.off)
 - [Beta, Nicht bewertet und die Frage vor dem Einschalten](help:setup.features.maturity)
 - [Drei Ausgangspunkte](help:setup.features.profiles)
+- [Ergänzungen neben den Stufen](help:setup.features.additions)
 - [Die Reihenfolge beim Einschalten](help:setup.features.order)
 - [Eine Funktion sicher einschalten](help:setup.features.safely)
 - [Funktionen vermeiden, die sich widersprechen](help:setup.features.consistency)
@@ -8821,6 +8822,18 @@ Wählen Sie den Funktionsumfang mit den Fragen zu Buchungen, Geld und täglichem
 Sie möchten nicht hundert Dinge entscheiden. Hier sind drei realistische Ausgangspunkte; jeder nennt genau, was an ist. Wählen Sie den nächstliegenden und passen Sie ihn dann an.
 
 Der erste braucht keine Vorlage. Der zweite ist die fertige Vorlage der App. Der dritte wird aus den Funktionen selbst zusammengesetzt. Sie sind nach dem benannt, was sie bieten, nicht nach einer Größe.
+
+### Ergänzungen neben den Stufen
+
+**Zielgruppe:** Inhaber · Mitinhaber
+
+Eine Stufe ist ein Schritt innerhalb eines Prozesses; eine Ergänzung ist eine Fähigkeit, die Sie einzeln ein- oder ausschalten, sobald ihr Prozess die nötige Stufe erreicht hat. Es gibt sechs: **Ein Tablet am Eingang** (Buchungen, ab der einfachen Stufe), **Zahlungserinnerungen**, **Mehrfachkarten**, **Gästepässe** und **Dokumentgestaltung** (Geld, ab Rechnungen) sowie **Lager** (Einkauf, ab Ausgaben). Sie stehen im erweiterten Bereich, jeweils unter ihrem Prozess, mit eigenem Schalter und einem Satz dazu, was sie tun.
+
+- **Angepasst.** Sind nur einige Funktionen einer Ergänzung an, sagt sie das und bleibt so, bis Sie sie umschalten: Antworten oder eine geänderte Stufe berühren sie nie.
+- **Vorgeschlagen.** Wer Rechnungen stellt, bekommt die vier Geld-Ergänzungen vorgeschlagen; jede bleibt aus, bis Sie sie einschalten.
+- **Zuerst nötig.** Eine Ergänzung, deren übergeordnete Funktion aus bleibt, wird nicht angewendet; sie nennt, was zuerst nötig ist.
+- **Frühere Entscheidungen.** Ein Bereich, eine Datei oder eine Vorlage aus der Zeit vor den Ergänzungen behält alles: Ihre Stufen werden so gelesen, wie sie damals gemeint waren, samt ihrer Ergänzungen, und ein Schnellstart schaltet diese Ergänzungen mit den Stufen ein.
+- **Dateien.** Der Offline-Fragebogen schreibt den Zustand jeder Ergänzung in seine Datei; eine dieser App-Version unbekannte Ergänzung bleibt, wie sie ist.
 
 ### Ein paar gemeinsame Plätze
 

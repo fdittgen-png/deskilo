@@ -435,6 +435,7 @@
   "setup.features.off": "Désactiver ne supprime rien",
   "setup.features.maturity": "Bêta, non évaluée, et la question avant d’activer",
   "setup.features.profiles": "Trois points de départ",
+  "setup.features.additions": "Ajouts à côté des niveaux",
   "setup.features.profile-tiny": "Quelques places partagées",
   "setup.features.profile-association": "Une association avec une salle",
   "setup.features.profile-invoicing": "Un coworking qui facture",

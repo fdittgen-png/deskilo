@@ -27,21 +27,11 @@ const List<SetupLevel> moneyLevels = [
     'invoices',
     features: {
       // #3308 — selling passes at the desk needs the invoices it issues.
-      WorkspaceFeature.guestPasses,
       WorkspaceFeature.invoicing,
       WorkspaceFeature.workspaceStatus,
       WorkspaceFeature.usageReport,
-      WorkspaceFeature.reportDesignExchange,
-      WorkspaceFeature.reportTexts,
-      WorkspaceFeature.reportLayouts,
-      WorkspaceFeature.reportDesigner,
-      WorkspaceFeature.letterStandard,
-      WorkspaceFeature.paymentReminders,
-      // #3673 — reminders by e-mail, beside the reminders they send.
-      WorkspaceFeature.reminderEmail,
       // #3673 — invoices by e-mail, with the same sender.
       WorkspaceFeature.invoiceEmail,
-      WorkspaceFeature.carnets,
       WorkspaceFeature
           .useCatalogue, // #4718 the passes and memberships on one page
       WorkspaceFeature.adminInvoicing,
@@ -56,7 +46,6 @@ const List<SetupLevel> moneyLevels = [
       WorkspaceFeature.invoicingWizard,
       WorkspaceFeature.settlementFold,
       WorkspaceFeature.numberSequences,
-      WorkspaceFeature.dunning,
       WorkspaceFeature.memberPaymentTerms, WorkspaceFeature.paymentTermProfiles,
       WorkspaceFeature.invoicePdfTemplate,
       WorkspaceFeature.invoiceAddressWindow,

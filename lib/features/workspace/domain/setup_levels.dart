@@ -19,6 +19,7 @@ import 'setup_process.dart';
 import 'workspace_feature.dart';
 
 export 'levels/setup_level_table.dart' show setupLevels;
+export 'setup_addition.dart';
 export 'setup_level.dart';
 export 'setup_presets.dart';
 export 'setup_process.dart';

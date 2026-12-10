@@ -149,7 +149,9 @@ class SetupRule {
 /// the same rules (`tool/build_setup_l10n.dart` writes them out).
 const Map<SetupProcess, List<SetupRule>> setupRecommendationRules = {
   SetupProcess.bookings: [
-    SetupRule('measured', 'door_tablet', anyOf: {'door_tablet'}),
+    // #3704 -- a tablet at the door is an addition (door_tablet), no longer the `measured` level: it needs bookings at
+    // `simple`, with or without places, and asks for no meeting rooms, parking or sites.
+    SetupRule('simple', 'door_tablet', anyOf: {'door_tablet'}),
     SetupRule('resources', 'several_rooms', anyOf: {'several_rooms_or_sites'}),
     SetupRule('simple', 'shared_places', whenPlaces: true),
     // A business that books no places (its kind, or a choice already made)
@@ -245,7 +247,7 @@ setupQuestionEvidence = {
     process: SetupProcess.bookings,
     level: 'resources',
   ),
-  'door_tablet': (process: SetupProcess.bookings, level: 'measured'),
+  // #3704 -- the door tablet is an addition now: no level stands for it, so it is asked
   'public_page': (process: SetupProcess.presentation, level: 'public'),
   'organised': (process: SetupProcess.community, level: 'organised'),
 };
@@ -261,4 +263,16 @@ SetupAnswers setupAnswersFromLevels(SetupLevelVector now) {
     for (final MapEntry(key: question, value: e) in setupQuestionEvidence.entries)
       question: rank(e.process, now[e.process]) >= rank(e.process, e.level),
   });
+}
+
+/// #3704 -- the additions [answers] ask for (switched on with the levels) and those they suggest beside [levels] (shown
+/// with their own switch, left off until the owner switches them): a tablet at the door asks for `door_tablet`; money at
+/// `invoices` suggests the reminders, the carnets, the guest passes and the report design. Stock is never implied.
+({Set<String> asked, Set<String> suggested}) recommendSetupAdditions(SetupAnswers answers, SetupLevelVector levels) {
+  int rank(SetupProcess p, String? level) => setupLevels[p]!.indexWhere((l) => l.id == level);
+  final invoices = rank(SetupProcess.money, levels[SetupProcess.money]) >= rank(SetupProcess.money, 'invoices');
+  return (
+    asked: {if (answers.doorTablet) 'door_tablet'},
+    suggested: {if (invoices) ...{'payment_reminders', 'carnets', 'guest_passes', 'report_design'}},
+  );
 }

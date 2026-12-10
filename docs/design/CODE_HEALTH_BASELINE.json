@@ -7,7 +7,6 @@
 
       "lib/app/routes/money_routes.dart": 524,
 
-      "lib/core/backend/backend_settings.dart": 572,
 
       "lib/core/instance/mcp_readiness_checks.dart": 554,
 
@@ -16,7 +15,6 @@
 
       "lib/features/auth/presentation/screens/auth_screen.dart": 525,
 
-      "lib/features/calendar/presentation/screens/calendar_screen.dart": 576,
 
       "lib/features/directory/data/supabase_messenger_repository.dart": 507,
 
@@ -33,7 +31,6 @@
       "lib/features/task_recorder/export/docx/docx_writer.dart": 524,
 
 
-      "lib/features/task_recorder/presentation/screens/task_wizard_screen.dart": 567,
 
 
 
@@ -42,7 +39,6 @@
       "lib/features/workspace/presentation/screens/members_screen.dart": 540,
 
 
-      "lib/features/workspace/presentation/widgets/badge_manager_dialog.dart": 565,
 
       "lib/features/workspace/presentation/widgets/bi_charts.dart": 509,
 
@@ -438,7 +434,9 @@
 
       "lib/features/workspace/presentation/screens/workspace_settings_screen.dart": 2,
 
-      "lib/features/workspace/presentation/widgets/badge_manager_dialog.dart": 6,
+      "lib/features/workspace/presentation/widgets/badge_manager/badge_sheet_pdf.dart": 1,
+
+      "lib/features/workspace/presentation/widgets/badge_manager_dialog.dart": 5,
 
       "lib/features/workspace/presentation/widgets/conversation_thread.dart": 1,
 

@@ -61592,6 +61592,108 @@ abstract class AppLocalizations {
   /// **'The lines and their VAT are carried over from the regrouped invoices; the VAT declaration counts the originals once.'**
   String get settlementVatNote;
 
+  /// #3704 the carnets addition's name
+  ///
+  /// In en, this message translates to:
+  /// **'Carnets'**
+  String get setupAdditionCarnets;
+
+  /// #3704 its sentence
+  ///
+  /// In en, this message translates to:
+  /// **'Prepaid carnets of visits, sold and used.'**
+  String get setupAdditionCarnetsDesc;
+
+  /// #3704 an addition switched on whose parent feature is off: what it needs first
+  ///
+  /// In en, this message translates to:
+  /// **'It needs first: {features}'**
+  String setupAdditionConflict(String features);
+
+  /// #3704 an addition with some of its features on: kept as it is
+  ///
+  /// In en, this message translates to:
+  /// **'Custom: some of its features are on, some off; it stays as it is until you switch it.'**
+  String get setupAdditionCustom;
+
+  /// #3704 the door tablet addition's name
+  ///
+  /// In en, this message translates to:
+  /// **'A tablet at the door'**
+  String get setupAdditionDoorTablet;
+
+  /// #3704 the door tablet addition's sentence
+  ///
+  /// In en, this message translates to:
+  /// **'Members sign in at the door with a badge, a QR code or their photo.'**
+  String get setupAdditionDoorTabletDesc;
+
+  /// #3704 the guest passes addition's name
+  ///
+  /// In en, this message translates to:
+  /// **'Guest passes'**
+  String get setupAdditionGuestPasses;
+
+  /// #3704 its sentence
+  ///
+  /// In en, this message translates to:
+  /// **'Passes for guests of members.'**
+  String get setupAdditionGuestPassesDesc;
+
+  /// #3704 the payment reminders addition's name
+  ///
+  /// In en, this message translates to:
+  /// **'Payment reminders'**
+  String get setupAdditionPaymentReminders;
+
+  /// #3704 its sentence
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders for unpaid invoices, on a schedule, by e-mail.'**
+  String get setupAdditionPaymentRemindersDesc;
+
+  /// #3704 the report design addition's name
+  ///
+  /// In en, this message translates to:
+  /// **'Report design'**
+  String get setupAdditionReportDesign;
+
+  /// #3704 its sentence
+  ///
+  /// In en, this message translates to:
+  /// **'Your own layouts and texts for invoices and letters.'**
+  String get setupAdditionReportDesignDesc;
+
+  /// #3704 the stock addition's name
+  ///
+  /// In en, this message translates to:
+  /// **'Stock'**
+  String get setupAdditionStock;
+
+  /// #3704 its sentence
+  ///
+  /// In en, this message translates to:
+  /// **'Goods kept in stock: lots, counts, labels and deliveries.'**
+  String get setupAdditionStockDesc;
+
+  /// #3704 an addition suggested by the invoices, left off
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested with your invoices: switch it on if you need it.'**
+  String get setupAdditionSuggested;
+
+  /// #3704 an addition id this app version does not know: kept
+  ///
+  /// In en, this message translates to:
+  /// **'Not known to this version of the app: kept as it is.'**
+  String get setupAdditionUnsupported;
+
+  /// #3704 the setup screen: the additions section's title
+  ///
+  /// In en, this message translates to:
+  /// **'Additions'**
+  String get setupAdditionsTitle;
+
   /// #3282 the collapsed section of the setup guide with the workspace settings, the feature switches and the plan editor.
   ///
   /// In en, this message translates to:
