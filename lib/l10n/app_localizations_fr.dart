@@ -36609,6 +36609,79 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get serviceOfferEligibility => 'Qui peut en bénéficier';
+
+  @override
+  String get serviceOfferEligibilityAnyone => 'Tout le monde';
+
+  @override
+  String get serviceOfferEligibilityMembers => 'Membres uniquement';
+
+  @override
+  String get serviceOfferFees => 'Frais en plus';
+
+  @override
+  String get serviceOfferFeesHint =>
+      'Frais que chaque visiteur paie en plus du prix ; 0 s\'il n\'y en a pas.';
+
+  @override
+  String get serviceOfferFeesProblem => 'Un montant de 0 ou plus.';
+
+  @override
+  String get serviceOfferNotStated => 'Non indiqué';
+
+  @override
+  String get serviceOfferPartySize => 'Pour combien de personnes';
+
+  @override
+  String serviceOfferPartySizeProblem(int max) {
+    return 'Entre 1 et $max personnes.';
+  }
+
+  @override
+  String get serviceOfferResource => 'Ce qu\'il propose';
+
+  @override
+  String get serviceOfferResourceAppointment => 'Un rendez-vous';
+
+  @override
+  String get serviceOfferResourceClass => 'Un cours';
+
+  @override
+  String get serviceOfferResourceDesk => 'Un poste de travail';
+
+  @override
+  String get serviceOfferResourceEventSpace => 'Un espace événementiel';
+
+  @override
+  String get serviceOfferResourceMeetingRoom => 'Une salle de réunion';
+
+  @override
+  String get serviceOfferResourceOffice => 'Un bureau';
+
+  @override
+  String get serviceOfferResourceParking => 'Une place de parking';
+
+  @override
+  String get serviceOfferTermsHint =>
+      'Les visiteurs ne peuvent comparer ce prix avec d\'autres lieux que si toutes les conditions ci-dessous sont indiquées. Laissez-en une vide et le service est présenté seul.';
+
+  @override
+  String get serviceOfferTermsSection => 'Conditions de comparaison';
+
+  @override
+  String get serviceOfferUnit => 'Prix par';
+
+  @override
+  String get serviceOfferUnitDay => 'Jour';
+
+  @override
+  String get serviceOfferUnitMonth => 'Mois';
+
+  @override
+  String get serviceOfferUnitSession => 'Séance (sa durée)';
+
+  @override
   String get serviceOutOfStock => 'Épuisé';
 
   @override

@@ -35,6 +35,9 @@ void main() {
       await tester.ensureVisible(public);
       await tester.tap(public);
       await tester.pumpAndSettle();
+      // #2833 -- a public service shows its terms for comparison below the switch: the save is further down
+      await tester.ensureVisible(find.byKey(const ValueKey('services-save')));
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('services-save')));
       await tester.pumpAndSettle();
     }

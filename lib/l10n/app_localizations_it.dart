@@ -36500,6 +36500,79 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get serviceOfferEligibility => 'Chi può usufruirne';
+
+  @override
+  String get serviceOfferEligibilityAnyone => 'Chiunque';
+
+  @override
+  String get serviceOfferEligibilityMembers => 'Solo i membri';
+
+  @override
+  String get serviceOfferFees => 'Costi aggiuntivi';
+
+  @override
+  String get serviceOfferFeesHint =>
+      'Costi che ogni visitatore paga oltre al prezzo; 0 se non ce ne sono.';
+
+  @override
+  String get serviceOfferFeesProblem => 'Un importo di 0 o più.';
+
+  @override
+  String get serviceOfferNotStated => 'Non indicato';
+
+  @override
+  String get serviceOfferPartySize => 'Per quante persone';
+
+  @override
+  String serviceOfferPartySizeProblem(int max) {
+    return 'Tra 1 e $max persone.';
+  }
+
+  @override
+  String get serviceOfferResource => 'Cosa offre';
+
+  @override
+  String get serviceOfferResourceAppointment => 'Un appuntamento';
+
+  @override
+  String get serviceOfferResourceClass => 'Un corso';
+
+  @override
+  String get serviceOfferResourceDesk => 'Una postazione';
+
+  @override
+  String get serviceOfferResourceEventSpace => 'Uno spazio eventi';
+
+  @override
+  String get serviceOfferResourceMeetingRoom => 'Una sala riunioni';
+
+  @override
+  String get serviceOfferResourceOffice => 'Un ufficio';
+
+  @override
+  String get serviceOfferResourceParking => 'Un posto auto';
+
+  @override
+  String get serviceOfferTermsHint =>
+      'I visitatori possono confrontare questo prezzo con altri luoghi solo se tutte le condizioni qui sotto sono indicate. Se ne lascia una vuota, il servizio è mostrato a sé.';
+
+  @override
+  String get serviceOfferTermsSection => 'Condizioni di confronto';
+
+  @override
+  String get serviceOfferUnit => 'Prezzo per';
+
+  @override
+  String get serviceOfferUnitDay => 'Giorno';
+
+  @override
+  String get serviceOfferUnitMonth => 'Mese';
+
+  @override
+  String get serviceOfferUnitSession => 'Sessione (la sua durata)';
+
+  @override
   String get serviceOutOfStock => 'Esaurito';
 
   @override

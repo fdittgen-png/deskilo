@@ -42,8 +42,8 @@ Positions read: label, field label, field hint, field helper, field error, field
 | `lib/core/demo/seed/demo_money_seed.dart:239` | label | Reduced | core/demo | KEEP_NON_UI_LITERAL |
 | `lib/core/demo/seed/demo_money_seed.dart:245` | label | Exempt | core/demo | KEEP_NON_UI_LITERAL |
 | `lib/core/demo/seed/demo_money_seed.dart:261` | title | Cleaning service | core/demo | KEEP_NON_UI_LITERAL |
-| `lib/core/demo/seed/demo_network_seed.dart:447` | title | Occupancy | core/demo | KEEP_NON_UI_LITERAL |
-| `lib/core/demo/seed/demo_network_seed.dart:463` | title | Billing | core/demo | KEEP_NON_UI_LITERAL |
+| `lib/core/demo/seed/demo_network_seed.dart:453` | title | Occupancy | core/demo | KEEP_NON_UI_LITERAL |
+| `lib/core/demo/seed/demo_network_seed.dart:469` | title | Billing | core/demo | KEEP_NON_UI_LITERAL |
 | `lib/core/demo/seed/demo_new_york_seed.dart:203` | title | Branded tote bags · $period | core/demo | KEEP_NON_UI_LITERAL |
 | `lib/core/demo/seed/demo_new_york_seed.dart:207` | label | Branded tote bag | core/demo | KEEP_NON_UI_LITERAL |
 | `lib/core/demo/seed/demo_people_seed.dart:147` | label | Ada · QR | core/demo | KEEP_NON_UI_LITERAL |

@@ -168,6 +168,9 @@ const _mirrors = <Mirror>[
   // #1870 -- the exact range of an amount, on the edge money boundary.
   Mirror('maxSafeMinor (money.ts)', 'packages/deskilo_money_kernel/lib/src/accounting_amount.dart', 'maxSafeMinor',
       r'MAX_SAFE_MINOR = (\d+)n;', source: 'supabase/functions/_shared/money.ts'),
+  // #2833 -- the party a public price holds for, the check of 1142 on services
+  Mirror('ServiceOfferLimits.maxPartySize (1142)', _serviceOffer, 'maxPartySize',
+      r'offer_party_size between 1 and (\d+)', migration: '1142'),
   // #3630 -- how a service is offered as a session, the checks of 1065 on services
   Mirror('ServiceSessionFacts.maxUsualCapacity (1065)', _serviceSession, 'maxUsualCapacity',
       r'usual_capacity int check \(usual_capacity between 1 and (\d+)\)', migration: '1065'),
@@ -201,6 +204,7 @@ const _mirrors = <Mirror>[
 const _order = 'lib/features/money/domain/purchase_order.dart';
 const _sessions = 'lib/features/sessions/domain/session_resources.dart';
 const _serviceSession = 'lib/features/money/domain/service_session_facts.dart';
+const _serviceOffer = 'lib/features/money/domain/service_offer_terms.dart';
 const _timetable = 'lib/features/sessions/domain/session_timetable.dart';
 
 final _tsBound = RegExp(r'^\s*(?:export\s+)?const\s+(MAX_\w+|\w+_LIMIT)\s*=\s*[0-9]');
