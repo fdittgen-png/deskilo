@@ -61,7 +61,7 @@ static void unreadable(void) {
     CHECK(verdict("url", "\"http://releases.example/x.bin\"") == UM_UNREADABLE, "a download that is not https");
     CHECK(verdict("image_size", "0") == UM_UNREADABLE && verdict("image_size", "1.5") == UM_UNREADABLE, "a size that is no length");
     CHECK(verdict("image_size", "1e400") == UM_UNREADABLE && verdict("expires", "-1e400") == UM_UNREADABLE,
-          "a number past every range is refused before it is cast");
+          "a number outside every range is refused");
     CHECK(verdict("protocol_max", "0") == UM_UNREADABLE, "a protocol range that ends before it starts");
     CHECK(verdict("journal_read_min", "3") == UM_UNREADABLE, "a journal read newer than the one written");
     update_manifest_t m;
@@ -121,13 +121,27 @@ static void versions(void) {
     CHECK(update_version_cmp(a, b) > 0 && update_version_cmp(b, a) < 0 && update_version_cmp(a, a) == 0, "compared part by part");
 }
 
-int main(void) {
+// #4460 -- the manifest as tools/package_release.py writes it (its test checks the fixture is that spelling)
+static void packaged(const char *path) {
+    char json[2048];
+    FILE *f = fopen(path, "r");
+    size_t n = f ? fread(json, 1, sizeof json - 1, f) : 0;
+    if (f) fclose(f);
+    json[n] = 0;
+    update_manifest_t m;
+    CHECK(n > 0 && update_manifest_parse(json, &m), "the packager's manifest is read");
+    update_board_t b = board();
+    CHECK(update_manifest_check(&m, &b) == UM_OK && m.image_size == 1400000 && m.journal_schema == 2, "and accepted");
+}
+
+int main(int argc, char **argv) {
     accepted();
     unreadable();
     refused();
     journal();
     protocol();
     versions();
+    packaged(argc > 1 ? argv[1] : "fixtures/update_manifest.json");
     printf("manifest_validation: %d passed, %d failed\n", passed, failed);
     return failed ? 1 : 0;
 }

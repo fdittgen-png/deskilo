@@ -59,7 +59,9 @@ cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$here/../../main" -I"
 ota="$here/../../components/ota"
 cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$ota" -I"$idf/components/json/cJSON" \
   "$here/manifest_validation_test.c" "$ota/update_manifest.c" "$idf/components/json/cJSON/cJSON.c" -o "$out/manifest_validation_test"
-"$out/manifest_validation_test"
+"$out/manifest_validation_test" "$here/fixtures/update_manifest.json"
+# #4460 -- the release package: signature, slot sizes, release identity (keys made for the run only)
+python3 "$here/../../tools/package_release_test.py"
 cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$ota" \
   "$here/ota_activation_guard_test.c" "$ota/update_controller.c" -o "$out/ota_activation_guard_test"
 "$out/ota_activation_guard_test"
