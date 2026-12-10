@@ -6,7 +6,7 @@
 
 </div>
 
-> **The stack, versions and inventories below are a 2026-10-11 repository snapshot**, at migration 0406. Adding the [process actors and role prompts](#process-actors-and-role-prompts) does not refresh those older facts; that section follows the linked current delivery rules. Versions and counts must be checked against their source before use.
+> **The stack, versions and inventories below are a 2026-10-11 repository snapshot**, at migration 0406. Adding the [process actors and role prompts](#process-actors-and-role-prompts) does not refresh those older facts; that section follows the linked current delivery rules. For current feature scope use the [process catalogue](https://github.com/fdittgen-png/deskilo/blob/master/docs/design/process-catalogue.md) and [capability evidence](https://github.com/fdittgen-png/deskilo/blob/master/docs/product/CAPABILITIES.md); for data access use the [data-integrity contract](https://github.com/fdittgen-png/deskilo/blob/master/docs/domain/contracts/data-integrity.md). Versions and counts must be checked against their source before use.
 
 <table>
 <tr>
