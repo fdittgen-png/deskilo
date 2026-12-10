@@ -36,6 +36,10 @@ const demoShopProfile = {
   'stockScanning': true,
 };
 
+/// #3631 — the Demo studio's profile: no places, and the sessions given of its services. The studio kind's
+/// own proposal stays the no-places one until #3641's recipe.
+const demoStudioProfile = {...demoNoPlacesProfile, 'sessions': true};
+
 /// #4168 — the freelancer's profile: the money side of a one-person service
 /// business, no places, no provider, no messages, no public page.
 const demoFreelancerProfile = {

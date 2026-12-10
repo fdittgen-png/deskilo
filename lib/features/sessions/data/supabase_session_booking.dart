@@ -15,6 +15,10 @@ import '../domain/session_plan.dart';
 /// The most rows one read answers: two weeks of a business's sessions, or a person's bookings, stay far below it.
 const _rowCap = 1000;
 
+/// #3631 -- the session and booking tables, spelled once: the timetable reads how many of an entry's sessions are booked.
+const sessionsTable = 'sessions';
+const sessionBookingsTable = 'session_bookings';
+
 class SupabaseSessionBooking implements SessionBookingPort {
   SupabaseSessionBooking(this._client);
 
@@ -26,7 +30,7 @@ class SupabaseSessionBooking implements SessionBookingPort {
     final rows = await retryTransient(
       'sessions_upcoming',
       () => _client
-          .from('sessions')
+          .from(sessionsTable)
           .select('id, starts_at, ends_at, capacity, offered_price_minor, course_series_id, practitioner_id, services(name), session_rooms(name)')
           .eq('workspace_id', workspaceId)
           .eq('state', 'scheduled')
@@ -84,7 +88,7 @@ class SupabaseSessionBooking implements SessionBookingPort {
     final rows = await retryTransient(
       'session_bookings_mine',
       () => _client
-          .from('session_bookings')
+          .from(sessionBookingsTable)
           .select()
           .eq('workspace_id', workspaceId)
           .eq('member_id', memberId)
@@ -135,7 +139,7 @@ class SupabaseSessionPlan implements SessionPlanReader {
     final rows = await retryTransient(
       'session_plan_week',
       () => _client
-          .from('sessions')
+          .from(sessionsTable)
           .select(
             'id, service_id, practitioner_id, room_id, starts_at, ends_at, capacity, state, revision, entry_id, '
             'recurrence_date, services(name)',

@@ -23,9 +23,14 @@ class InMemorySessionTimetable implements SessionTimetableRepository {
     Map<String, List<TimetableEntry>> entries = const {},
     this.productWeeksAhead = 8,
     this.booked = const {},
+    Map<String, Map<DateTime, DateChange>> dates = const {},
   }) : _entries = {
          for (final e in entries.entries) e.key: [...e.value],
-       };
+       } {
+    for (final e in dates.entries) {
+      _dates[e.key] = {...e.value};
+    }
+  }
 
   final DateTime Function() today;
   final tz.Location Function() location;

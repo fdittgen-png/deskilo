@@ -24,3 +24,7 @@ const demoFreelancerSpaceId = 'ws-10';
 
 /// #4365 -- the Épicerie du Marché, a shop: no places to book, owned by Bruno, keeping stock.
 const demoShopSpaceId = 'ws-11';
+
+/// #3631 -- Studio Brighton, a studio without places (#3644's second Demo business): GB, pounds, owned by Ada. The one
+/// entry point to it; #3642 extends the business over this id.
+const demoStudioSpaceId = 'ws-12';

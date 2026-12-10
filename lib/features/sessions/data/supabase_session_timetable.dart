@@ -6,6 +6,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/data/paged_fetch.dart' show fetchAllPages;
 import '../domain/session_timetable.dart';
+import 'supabase_session_booking.dart' show sessionBookingsTable, sessionsTable;
 
 const _entries = 'session_timetable_entries';
 const _settings = 'session_settings';
@@ -54,7 +55,7 @@ class SupabaseSessionTimetable implements SessionTimetableRepository {
   @override
   Future<int> bookedAhead(String workspaceId, String entryId, DateTime from) async {
     final sessions = await _client
-        .from('sessions')
+        .from(sessionsTable)
         .select('id')
         .eq('workspace_id', workspaceId)
         .eq('entry_id', entryId)
@@ -63,7 +64,7 @@ class SupabaseSessionTimetable implements SessionTimetableRepository {
     final ids = [for (final row in sessions) row['id'] as String];
     if (ids.isEmpty) return 0;
     final bookings = await _client
-        .from('session_bookings')
+        .from(sessionBookingsTable)
         .select('session_id')
         .eq('workspace_id', workspaceId)
         .inFilter('session_id', ids)

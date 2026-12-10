@@ -437,7 +437,7 @@
       }
     }
   },
-  "sessionTimetableBookedKept": "{count, plural, one{1 séance réservée à venir garde son heure et sa salle.} other{{count} séances réservées à venir gardent leur heure et leur salle.}}",
+  "sessionTimetableBookedKept": "{count, plural, one{{count} séance réservée à venir garde son heure et sa salle.} other{{count} séances réservées à venir gardent leur heure et leur salle.}}",
   "@sessionTimetableBookedKept": {
     "description": "#3631 the timetable entry sheet: the booked sessions ahead of an edited entry keep their time and place (the save never moves or cancels a booked session)",
     "placeholders": {

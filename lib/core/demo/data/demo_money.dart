@@ -21,6 +21,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:deskilo_vat_declaration/deskilo_vat_declaration.dart';
 
 import '../../time/calendar_days.dart';
+import '../demo_space_ids.dart';
 import 'event_repository.dart';
 import 'fixture_clock.dart';
 import 'money/demo_accounting_source_queries.dart';
@@ -76,6 +77,40 @@ const demoStudioClass = ServiceItem(
     delivery: ServiceDelivery.onSite,
   ),
 );
+
+/// #3631 -- Studio Brighton's two classes, in pence: Yoga Flow for twelve, Pilates Mat for eight, in a studio room.
+const demoStudioYogaFlowId = 'demo-studio-yoga-flow';
+const demoStudioPilatesMatId = 'demo-studio-pilates-mat';
+const demoBrightonClasses = [
+  ServiceItem(
+    id: demoStudioYogaFlowId,
+    workspaceId: demoStudioSpaceId,
+    name: 'Yoga Flow',
+    priceCents: 1200,
+    active: true,
+    durationMinutes: 60,
+    session: ServiceSessionFacts(
+      offeredAs: ServiceOffer.klass,
+      usualCapacity: 12,
+      roomKind: 'Studio',
+      delivery: ServiceDelivery.onSite,
+    ),
+  ),
+  ServiceItem(
+    id: demoStudioPilatesMatId,
+    workspaceId: demoStudioSpaceId,
+    name: 'Pilates Mat',
+    priceCents: 1400,
+    active: true,
+    durationMinutes: 45,
+    session: ServiceSessionFacts(
+      offeredAs: ServiceOffer.klass,
+      usualCapacity: 8,
+      roomKind: 'Studio',
+      delivery: ServiceDelivery.onSite,
+    ),
+  ),
+];
 
 /// #4578 -- the studio's passes as the till sells them: a catalogue item each, priced as the pass (demo_session_seed.dart
 /// names them as the products' till items), added with the class.

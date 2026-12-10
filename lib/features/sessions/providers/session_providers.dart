@@ -27,6 +27,8 @@ export '../data/timetable_session_plan.dart' show TimetableSessionPlan;
 // #3632 -- what the Demo's book of bookings needs, through the one import the Demo makes of the sessions
 export '../domain/session_booking.dart';
 export '../domain/session_booking_refusal.dart' show SessionBookingRefusal;
+// #3631 -- what becomes of a single date of the timetable, as the Demo's seed writes it
+export '../domain/session_change_set.dart' show DateChange, DateMoved;
 // #3631 -- what the Demo's seed builds its rooms, practitioners and timetable from, through the same one import
 export '../domain/session_resources.dart' show SessionPractitioner, SessionRoom;
 export '../domain/session_roster.dart';

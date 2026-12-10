@@ -37610,7 +37610,7 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other:
           '$count séances réservées à venir gardent leur heure et leur salle.',
-      one: '1 séance réservée à venir garde son heure et sa salle.',
+      one: '$count séance réservée à venir garde son heure et sa salle.',
     );
     return '$_temp0';
   }

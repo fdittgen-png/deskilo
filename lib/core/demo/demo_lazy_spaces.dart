@@ -17,6 +17,7 @@ import 'demo_shop_space.dart';
 import 'demo_space_listing.dart';
 import 'demo_space_stores.dart';
 import 'demo_spaces.dart';
+import 'demo_studio_space.dart';
 import 'demo_trade_city_space.dart';
 import 'demo_twin_space.dart';
 import 'seed/demo_trade_city_seed.dart';
@@ -32,6 +33,7 @@ typedef DemoListings = ({
   DemoSpaceListing house,
   DemoSpaceListing freelancer,
   DemoSpaceListing shop,
+  DemoSpaceListing studio,
 });
 
 class DemoLazySpaces {
@@ -134,6 +136,17 @@ class DemoLazySpaces {
     ),
   );
 
+  /// #3631 — Studio Brighton: a studio, owned by Ada.
+  late final DemoStudioData studio = _space(
+    DemoSpaceKey.studio,
+    listings.studio,
+    () => DemoStudioData.build(
+      listing: listings.studio,
+      actor: () => activeMemberId,
+      now: _home.seededAt,
+    ),
+  );
+
   /// #4005 — the house abroad the Demo adds: empty, dormant until added.
   late final DemoHouseData house = _space(
     DemoSpaceKey.house,
@@ -176,6 +189,7 @@ class DemoLazySpaces {
     DemoSpaceKey.house => house,
     DemoSpaceKey.freelancer => freelancer,
     DemoSpaceKey.shop => shop,
+    DemoSpaceKey.studio => studio,
     DemoSpaceKey.twin => twin,
   });
 
@@ -194,10 +208,10 @@ class DemoLazySpaces {
   /// Every space's coherence problems (builds the spaces not yet built; a
   /// space is checked as it is built, and refused if it is not coherent).
   /// #4005 — the house abroad is checked once it is added: dormant, it is
-  /// in no list and holds nothing.
+  /// in no list and holds nothing. #3631 — so is the studio, until its link opens it.
   List<String> validateAllSpaces() => [
     for (final key in DemoSpaceKey.values)
-      if (key != DemoSpaceKey.house || !listings.house.dormant)
+      if (!(key == DemoSpaceKey.house && listings.house.dormant) && !(key == DemoSpaceKey.studio && listings.studio.dormant))
         ...validateDemoFixture(
           workspaces: space(key).workspaces,
           plan: space(key).floorPlan,
@@ -262,6 +276,7 @@ class DemoLazySpaces {
         DemoSpaceKey.house => listings.house,
         DemoSpaceKey.freelancer => listings.freelancer,
         DemoSpaceKey.shop => listings.shop,
+        DemoSpaceKey.studio => listings.studio,
         DemoSpaceKey.twin => _twinSource.listing,
       };
       return listing == null
