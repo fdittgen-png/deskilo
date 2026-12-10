@@ -7,6 +7,8 @@
 // A later business kind adds its own adapter beside this one.
 import '../../reservations/domain/my_reservations.dart';
 import '../../reservations/domain/reservation.dart';
+import '../../sessions/domain/my_sessions.dart';
+import '../../sessions/domain/session_booking.dart' show SessionBookingState;
 import '../domain/personal_commitment.dart';
 
 export '../../reservations/domain/my_reservations.dart'
@@ -16,6 +18,7 @@ export '../../reservations/providers/reservation_providers.dart'
         myReservationsComposerProvider,
         myReservationsLimitsProvider,
         myReservationsWindowControllerProvider;
+export '../../sessions/providers/my_sessions_providers.dart' show mySessionsComposerProvider;
 
 /// The commitment a reservation [item] is. [now] decides whether a check-in
 /// is open: the rule IS `Reservation.checkInWindowOpen`, without a
@@ -62,5 +65,39 @@ PersonalCommitment commitmentOfReservation(
       status: item.status,
     ).checkInWindowOpen(now),
     source: source,
+  );
+}
+
+/// #3634 -- the commitment a booking of a session [item] is, beside the place bookings: only a place the person holds
+/// (booked, held, attended) is one; a waiting place, an offer, a cancelled booking and a state this build does not know
+/// are not (a waiting place is its own row, decision of 11 Nov), and give null. Its check-in is the host's answer, never
+/// computed here; [now] only says whether it is under way.
+PersonalCommitment? commitmentOfSession(
+  MySessionItem item, {
+  required DateTime now,
+  String source = '',
+  String? zone,
+}) {
+  if (!item.state.confirmed) return null;
+  final started = !now.isBefore(item.startsAt);
+  final over = !now.isBefore(item.endsAt);
+  return PersonalCommitment(
+    id: item.id,
+    businessId: item.workspaceId,
+    businessName: item.workspaceName,
+    kind: CommitmentKind.session,
+    label: item.serviceName,
+    startsAt: item.startsAt,
+    endsAt: item.endsAt,
+    zone: zone,
+    state: over
+        ? CommitmentState.done
+        : started || item.state == SessionBookingState.attended
+        ? CommitmentState.ongoing
+        : CommitmentState.upcoming,
+    canCheckIn: item.canCheckIn,
+    source: source,
+    cancelDeadline: item.cancelDeadline,
+    givenBy: item.practitionerName,
   );
 }

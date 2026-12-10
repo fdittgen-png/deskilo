@@ -1,0 +1,111 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #3634 PR 3 -- the person's sessions composed across every host their account names, as their place bookings are:
+// the same host read loop (core/data/host_read_loop.dart), and the hosts, limits and verified clients the personal home
+// gives it -- Me wires them (`mySessionsFromMe`), so this feature reads nothing of another's. Unwired, there is no host
+// to read: no sessions, never a guess. A host that fails or is not reachable keeps its own state beside the others;
+// another account never sees what was read for this one.
+import 'dart:async';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../core/backend/bounded_reads.dart';
+import '../../../core/backend/context_clients.dart' show ResolvedWorkspaceHost;
+import '../../../core/data/host_composition.dart';
+import '../../../core/data/host_read.dart';
+import '../../../core/data/host_read_loop.dart';
+import '../../../core/data/host_read_rpc.dart';
+import '../../../core/lifecycle/app_foreground.dart';
+import '../../../core/session/session_source.dart';
+import '../data/host_my_sessions_repository.dart';
+import '../domain/my_sessions.dart';
+
+/// The hosts the person's sessions are read from; none until Me names its account's.
+final mySessionsSourcesProvider = FutureProvider<List<PersonalSource>>((ref) async => const []);
+
+/// The personal home's limits of a read; Me gives them (they are read only when there is a host).
+final mySessionsLimitsProvider = FutureProvider<PersonalReadLimits>(
+  (ref) => Future.error(const HostReadRefused(HostReadFailure.noContext)),
+);
+
+/// The verified client of a source; Me gives the personal home's resolver.
+final mySessionsHostProvider = Provider<Future<ResolvedWorkspaceHost> Function(PersonalSource source)>(
+  (ref) => (source) => Future.error(const HostReadRefused(HostReadFailure.hostUnavailable)),
+);
+
+/// Where the person's sessions are read from; the Demo puts its own in its scope.
+final mySessionsRepositoryProvider = Provider<MySessionsRepository>(
+  (ref) => HostMySessionsRepository(hostOf: (source) => ref.read(mySessionsHostProvider)(source)),
+);
+
+/// The composition of one window of the person's sessions: every source's first page read through the bounded reads,
+/// each slot shown as soon as its host answers; [MySessionsComposer.loadMore] and [MySessionsComposer.retry] per host.
+final mySessionsComposerProvider =
+    AsyncNotifierProvider.family<MySessionsComposer, MySessionsComposition, HostQuery>(
+      MySessionsComposer.new,
+      retry: personalReadRetry,
+    );
+
+class MySessionsComposer extends AsyncNotifier<MySessionsComposition> {
+  MySessionsComposer(this.query);
+
+  final HostQuery query;
+  int _generation = 0;
+  String? _principal;
+  HostReadLoop<PersonalSource, MySessionItem, HostCursor>? _loop;
+
+  @override
+  Future<MySessionsComposition> build() async {
+    final generation = ++_generation;
+    final principal = ref.watch(sessionStateProvider.select((s) => s.value));
+    // What this window showed before, only for the same account.
+    final shown = state.value;
+    final carried = shown != null && shown.principal == principal ? shown : null;
+    final sources = await ref.watch(mySessionsSourcesProvider.future);
+    if (sources.isEmpty) return MySessionsComposition(const [], direction: query.direction, principal: principal);
+    final limits = await ref.watch(mySessionsLimitsProvider.future);
+    final reads = BoundedReads(limits.concurrency);
+    ref.onDispose(reads.close);
+    if (!ref.read(appForegroundProvider)) reads.pause();
+    ref.listen<bool>(appForegroundProvider, (_, foreground) => foreground ? reads.resume() : reads.pause());
+    _principal = principal;
+    final loop = _loop = HostReadLoop(
+      reads: reads,
+      timeout: limits.timeout,
+      area: 'sessions',
+      view: HostViewOf(
+        current: _current,
+        built: () => future,
+        read: () => state.value,
+        write: (composition) => state = AsyncData(composition),
+      ),
+    );
+    final repository = ref.read(mySessionsRepositoryProvider);
+    for (final source in sources) {
+      unawaited(loop.read(generation, source, () => repository.page(source, query), first: true));
+    }
+    return MySessionsComposition(
+      List.unmodifiable([
+        for (final source in sources)
+          carried?.slotOf(source.installationId)?.carriedTo(source) ?? HostSlot.reading(source),
+      ]),
+      direction: query.direction,
+      principal: principal,
+    );
+  }
+
+  bool _current(int generation) =>
+      ref.mounted && generation == _generation && ref.read(sessionStateProvider).value == _principal;
+
+  /// The next page of every host that has one, or of host [only].
+  void loadMore({String? only}) {
+    final repository = ref.read(mySessionsRepositoryProvider);
+    _loop?.loadMore(_generation, (source, cursor) => repository.page(source, query.continuedAfter(cursor)), only: only);
+  }
+
+  /// The first page of the failed host [installationId] again; the other hosts' sessions stay.
+  void retry(String installationId) {
+    final repository = ref.read(mySessionsRepositoryProvider);
+    _loop?.retry(_generation, installationId, (source) => repository.page(source, query));
+  }
+}

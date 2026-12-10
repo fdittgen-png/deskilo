@@ -7,7 +7,6 @@
 # History of a number is in git, not here.
 fileLength lib/features/auth/presentation/screens/auth_screen.dart // #2459: +5 for the welcome link (import + the Wrap beside Discover); was 590 (2026-10-11 #2386: the budget fell 600→500; this file was within the old one).
 fileLength lib/features/directory/data/supabase_messenger_repository.dart // #2386 within the former 600-line budget; split when next changed
-fileLength lib/features/directory/domain/messenger.dart // #2386 within the former 600-line budget; split when next changed
 fileLength lib/features/kiosk/presentation/screens/kiosk_screen.dart // #1289 the kiosk plan paints the workspace's own room colours
 fileLength packages/deskilo_accounting_interchange/lib/src/fec_writer.dart // #2494 buildFecFile (cognitive 109, 480 lines) became FecWriter, moved whole from fec.dart (547 lines there); the length falls when the invoice, expense and repartition books split into their own files
 fileLength lib/features/task_recorder/application/recorder_controller.dart // #2386 within the former 600-line budget; split when next changed

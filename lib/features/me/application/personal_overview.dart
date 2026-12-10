@@ -6,9 +6,13 @@
 // requests, each record once, and the first spaces of My spaces. Nothing
 // here reads a server; a source that was not read is the caller's state to
 // say, never an empty list here.
+import '../../../core/data/host_composition.dart';
+import '../../../core/data/host_read.dart';
 import '../../directory/domain/messenger.dart';
+import '../../reservations/domain/my_reservations.dart' show MyReservationsSource;
 import '../../reservations/domain/my_reservations_composition.dart';
 import '../../reservations/domain/reservation.dart';
+import '../../sessions/domain/my_sessions.dart' show MySessionItem, MySessionsComposition;
 import '../domain/personal_commitment.dart';
 import '../domain/personal_workspace_refs.dart';
 import 'personal_commitments.dart';
@@ -48,14 +52,19 @@ class CommitmentSourceFailure {
 }
 
 /// A booking that still holds its place: what a person has to turn up for.
+bool _unsupported(Object? failure) => failure is HostReadRefused && failure.failure == HostReadFailure.unsupported;
+
 bool _stands(ReservationStatus status) =>
     status == ReservationStatus.reserved ||
     status == ReservationStatus.checkedIn;
 
+/// The earliest commitment of [composition] (the place bookings) and, #3634, of [sessions] (the classes the person
+/// holds a place in) that still stands at [now]; a host of either that is still read, has more or failed says so.
 NextCommitment nextCommitmentOf(
   MyReservationsComposition composition,
-  DateTime now,
-) {
+  DateTime now, {
+  MySessionsComposition? sessions,
+}) {
   PersonalCommitment? commitment;
   for (final e in composition.visible) {
     if (_stands(e.item.status) && e.item.endsAt.isAfter(now)) {
@@ -68,26 +77,34 @@ NextCommitment nextCommitmentOf(
       break;
     }
   }
+  for (final e in sessions?.visible ?? const <HostEntry<MySessionItem>>[]) {
+    final session = commitmentOfSession(e.item, now: now, source: e.source, zone: e.zone);
+    if (session == null || !session.stands) continue;
+    final earlier = commitment;
+    if (earlier == null || session.startsAt.isBefore(earlier.startsAt)) commitment = session;
+    break;
+  }
+  // A host of an older release has no sessions to read: it supplies none, it did not fail.
+  final slots = <HostSlot<MyReservationsSource, HostRow, Object?>>[
+    ...composition.slots,
+    for (final s in sessions?.slots ?? const <HostSlot<MyReservationsSource, MySessionItem, HostCursor>>[])
+      if (!_unsupported(s.failure)) s,
+  ];
   return NextCommitment(
     commitment: commitment,
-    reading: composition.reading,
-    complete: composition.slots.every(
-      (s) => s.state == MyReservationsSlotState.read && !s.hasMore,
-    ),
+    reading: composition.reading || (sessions?.reading ?? false),
+    complete: slots.every((s) => s.state == HostSlotState.read && !s.hasMore),
+    // A host that failed for both lists is named once.
     failed: [
-      for (final s in composition.failed)
-        CommitmentSourceFailure(
-          sourceId: s.installationId,
-          labels: s.source.labels,
-        ),
+      for (final s in {
+        for (final s in slots)
+          if (s.state == HostSlotState.failed) s.installationId: s,
+      }.values)
+        CommitmentSourceFailure(sourceId: s.installationId, labels: s.source.labels),
     ],
   );
 }
 
-/// One of my unpaid documents as the Overview needs it: which, where, what
-/// remains in its own currency and whether it is past its due day. Read
-/// from my own finance overview, production documents only; a reminder is
-/// the same debt as its invoice and is not a document of its own here.
 class OwedDocument {
   const OwedDocument({
     required this.id,

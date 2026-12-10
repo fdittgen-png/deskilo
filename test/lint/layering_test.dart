@@ -53,6 +53,9 @@ import 'lint_sources.dart';
 /// which any widget in it touching a repository fails.
 
 const Set<String> _knownPairs = {
+  // #3634 — Me composes the person's sessions beside their place bookings,
+  // and gives the sessions feature the personal home's hosts (mySessionsFromMe).
+  'me -> sessions',
   // #4171 — receiving into stock: the stock's put-away of a purchase-order
   // delivery reads the order and its deliveries (money's domain and providers)
   // and plugs into the order pane through money's own seam; money imports
