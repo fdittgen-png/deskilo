@@ -25369,6 +25369,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get meMeetingDecline => 'Rifiuti';
 
   @override
+  String get meMeetingEndDay => 'Termina il';
+
+  @override
   String get meMeetingEndsAfter =>
       'Una riunione finisce dopo l\'inizio, entro una settimana.';
 
@@ -25383,7 +25386,8 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get meMeetingGone => 'Questa riunione non è più nel Suo calendario.';
+  String get meMeetingGone =>
+      'Questa riunione non c’è più: è stata annullata o rimossa nel frattempo.';
 
   @override
   String get meMeetingGuestSearch => 'Cerchi per nome';
@@ -25454,6 +25458,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get meMeetingTooLong => 'È troppo lungo.';
+
+  @override
+  String get meMeetingTooMany =>
+      'Ha già il numero massimo di riunioni in programma. Ne rimuova una prima di aggiungerne un’altra.';
 
   @override
   String get meMeetingTooManyGuests => 'Al massimo 50 ospiti.';

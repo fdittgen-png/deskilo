@@ -38,7 +38,12 @@ Future<bool> showMeMeetingForm(
     _link: meeting?.link ?? '',
     _note: meeting?.note ?? '',
   });
-  final when = _When(DateTime(start.year, start.month, start.day), TimeOfDay.fromDateTime(start), TimeOfDay.fromDateTime(end));
+  final when = _When(
+    DateTime(start.year, start.month, start.day),
+    TimeOfDay.fromDateTime(start),
+    DateTime(end.year, end.month, end.day),
+    TimeOfDay.fromDateTime(end),
+  );
   var guests = [for (final g in meeting?.guests ?? const <MeMeetingPerson>[]) if (g.id.isNotEmpty) g];
   MeMeetingDraft draft() => MeMeetingDraft(
     id: meeting?.id,
@@ -67,6 +72,9 @@ Future<bool> showMeMeetingForm(
         return switch (saved) {
           MeMeetingSaved.saved => null,
           MeMeetingSaved.guestUnavailable => l10n.meMeetingGuestUnavailable,
+          MeMeetingSaved.tooMany => l10n.meMeetingTooMany,
+          MeMeetingSaved.past => l10n.meMeetingStartsFromNow,
+          MeMeetingSaved.gone => l10n.meMeetingGone,
           // validate() shows a broken rule under its field before this runs
           MeMeetingSaved.broken || MeMeetingSaved.failed => l10n.meMeetingSaveFailed,
         };
@@ -87,7 +95,21 @@ Future<bool> showMeMeetingForm(
           value: when.day,
           isRequired: true,
           onChanged: (read) {
-            if (read.date case final d?) when.day = d;
+            if (read.date case final d?) {
+              when.startOn(d);
+              refresh();
+            }
+          },
+        ),
+        const FormGap(),
+        // #4805 -- a meeting may end on another day (a week at most)
+        AppDateField(
+          key: const ValueKey('me-meeting-end-day'),
+          label: l10n.meMeetingEndDay,
+          value: when.endDay,
+          isRequired: true,
+          onChanged: (read) {
+            if (read.date case final d?) when.endDay = d;
           },
         ),
         const FormGap(),
@@ -108,6 +130,7 @@ Future<bool> showMeMeetingForm(
           fieldKey: _link,
           label: l10n.meMeetingLink,
           helper: l10n.meMeetingLinkHelp,
+          maxLength: meMeetingMaxLink,
           keyboardType: TextInputType.url,
           autofillHints: const [AutofillHints.url],
         ),
@@ -157,21 +180,32 @@ String _sentenceOf(AppLocalizations l10n, MeMeetingProblem p) => switch (p) {
 };
 
 /// The meeting's day and its start and end, in the person's own time.
+/// #4805 -- a start and an end, each on its own day: an end before the start is a problem the form shows, never the next
+/// day made up.
 class _When {
-  _When(this.day, this.from, this.to);
+  _When(this.day, this.from, this.endDay, this.to);
 
   DateTime day;
   TimeOfDay from;
+  DateTime endDay;
   TimeOfDay to;
 
-  DateTime _at(TimeOfDay t) => DateTime(day.year, day.month, day.day, t.hour, t.minute);
-  DateTime get start => _at(from);
+  static DateTime _on(DateTime d, TimeOfDay t) => DateTime(d.year, d.month, d.day, t.hour, t.minute);
+  DateTime get start => _on(day, from);
+  DateTime get end => _on(endDay, to);
 
-  /// An end at or before the start is the next day's (a meeting past midnight).
-  DateTime get end {
-    final at = _at(to);
-    return at.isAfter(start) ? at : DateTime(day.year, day.month, day.day + 1, to.hour, to.minute);
+  /// Moves the start to [next] (its day or its time); the meeting keeps its length.
+  void moveStart(DateTime next) {
+    final length = end.difference(start);
+    final moved = next.add(length);
+    day = DateTime(next.year, next.month, next.day);
+    from = TimeOfDay.fromDateTime(next);
+    endDay = DateTime(moved.year, moved.month, moved.day);
+    to = TimeOfDay.fromDateTime(moved);
   }
+
+  /// The start's day becomes [d].
+  void startOn(DateTime d) => moveStart(_on(d, from));
 }
 
 /// When the meeting starts and ends: two times, each opening the clock.
@@ -191,9 +225,7 @@ class _Times extends StatelessWidget {
       if (picked == null) return;
       if (start) {
         // the meeting keeps its length when its start moves
-        final length = when.end.difference(when.start);
-        when.from = picked;
-        when.to = TimeOfDay.fromDateTime(when.start.add(length));
+        when.moveStart(_When._on(when.day, picked));
       } else {
         when.to = picked;
       }
