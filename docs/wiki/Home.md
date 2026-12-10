@@ -6,7 +6,7 @@
 
 </div>
 
-> **DesKilo** is free, privacy-conscious, configurable open-source ERP software for freelancers, grocery stores, shops, studios, language schools, coworking, rentals, parking and international organizations. A workspace represents a business with optional sites and resources; Me Space connects personal activities across businesses. Commerce, stock, bookings, classes, finance and connected devices share configurable workflows. It runs on Android, iPhone, iPad, macOS, Windows and the browser, on a self-hosted backend or the reference deployment operated by Florian DITTGEN. Features and external validation vary; see the capability evidence below.
+> **DesKilo** is free, privacy-conscious, configurable open-source ERP software for freelancers, grocery stores, shops, studios, language schools, coworking, rentals, parking and small organizations with sites in different countries. A workspace represents a business with optional sites and resources; Me Space connects personal activities across businesses. Commerce, stock, bookings, classes, finance and connected devices share configurable workflows. It runs on Android, iPhone, iPad, macOS, Windows and the browser, on a self-hosted backend or the reference deployment operated by Florian DITTGEN. Features and external validation vary; see the capability evidence below.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/diagram-docs-map-dark.svg">
