@@ -8833,6 +8833,7 @@ Eine Stufe ist ein Schritt innerhalb eines Prozesses; eine Ergänzung ist eine F
 - **Vorgeschlagen.** Wer Rechnungen stellt, bekommt die vier Geld-Ergänzungen vorgeschlagen; jede bleibt aus, bis Sie sie einschalten.
 - **Zuerst nötig.** Eine Ergänzung, deren übergeordnete Funktion aus bleibt, wird nicht angewendet; sie nennt, was zuerst nötig ist.
 - **Frühere Entscheidungen.** Ein Bereich, eine Datei oder eine Vorlage aus der Zeit vor den Ergänzungen behält alles: Ihre Stufen werden so gelesen, wie sie damals gemeint waren, samt ihrer Ergänzungen, und ein Schnellstart schaltet diese Ergänzungen mit den Stufen ein.
+- **Der Assistent.** Ein verbundener Assistent kann eine Ergänzung ebenfalls umschalten, über ihren Namen; wie bei den Stufen bestätigen Sie die Änderung zuerst in der App.
 - **Dateien.** Der Offline-Fragebogen schreibt den Zustand jeder Ergänzung in seine Datei; eine dieser App-Version unbekannte Ergänzung bleibt, wie sie ist.
 
 ### Ein paar gemeinsame Plätze

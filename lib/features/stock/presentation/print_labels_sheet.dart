@@ -183,7 +183,7 @@ class _PrintLabelsDialogState extends ConsumerState<_PrintLabelsDialog> {
       title: Row(
         children: [
           Expanded(child: Text(l10n.printLabelsAction)),
-          HelpDot(l10n.printLabelsAction, anchor: HelpAnchor.moneyStockLabels),
+          HelpDot(l10n.printLabelsAction, anchor: MoneyHelpAnchor.moneyStockLabels),
         ],
       ),
       content: SizedBox(

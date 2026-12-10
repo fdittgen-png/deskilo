@@ -218,7 +218,7 @@ class _TillLayoutScreenState extends ConsumerState<TillLayoutScreen> {
               icon: const Icon(Icons.copy_all_outlined),
               onPressed: busy ? null : _copy,
             ),
-          HelpDot(l10n.tillLayoutTitle, anchor: HelpAnchor.moneyTillLayout),
+          HelpDot(l10n.tillLayoutTitle, anchor: MoneyHelpAnchor.moneyTillLayout),
         ],
       ),
       // save and publish sit at the bottom, where a phone has the width for both
@@ -385,7 +385,7 @@ class _Editor extends StatelessWidget {
                   ? null
                   : () => onTurn(size.orientation == TillOrientation.wide ? TillOrientation.tall : TillOrientation.wide),
             ),
-            HelpDot(l10n.tillLayoutCanvasHelp, anchor: HelpAnchor.moneyTillLayoutCanvas),
+            HelpDot(l10n.tillLayoutCanvasHelp, anchor: MoneyHelpAnchor.moneyTillLayoutCanvas),
           ],
         ),
         if (size != size.base && layout.pages[page].grids[size] == null)

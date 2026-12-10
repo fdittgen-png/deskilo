@@ -423,5 +423,8 @@ abstract interface class SessionTimetableRepository {
   /// How many weeks ahead the sessions are made.
   Future<int> weeksAhead(String workspaceId);
 
+  /// How many sessions of [entryId] starting from [from] on somebody booked: a change to the entry keeps them as they are.
+  Future<int> bookedAhead(String workspaceId, String entryId, DateTime from);
+
   Future<void> setWeeksAhead(String workspaceId, int weeks);
 }

@@ -21949,6 +21949,15 @@
   "sessionTimetableAdd": "Aggiungi una lezione alla settimana",
   "sessionTimetableAddOn": "Aggiungi una lezione il {day}",
   "sessionTimetableAddShort": "Aggiungi",
+  "sessionTimetableBookedKept": "{count, plural, one{1 sessione prenotata in arrivo mantiene orario e sala.} other{{count} sessioni prenotate in arrivo mantengono orario e sala.}}",
+  "@sessionTimetableBookedKept": {
+    "description": "#3631 the timetable entry sheet: the booked sessions ahead of an edited entry keep their time and place (the save never moves or cancels a booked session)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "sessionTimetableCapacity": "Posti",
   "sessionTimetableCapacityRange": "Posti da 1 a {max}.",
   "sessionTimetableChoosePractitioner": "Scegli un professionista.",

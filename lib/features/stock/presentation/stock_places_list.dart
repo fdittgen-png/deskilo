@@ -210,7 +210,7 @@ class _PlacesSheetState extends ConsumerState<StockPlacesBody> {
     final separator = ref.watch(stockAddressSeparatorProvider);
     return StockPageShell(
       title: l10n.stockPlacesTitle,
-      anchor: HelpAnchor.moneyStockPlaces,
+      anchor: MoneyHelpAnchor.moneyStockPlaces,
       helpTopic: l10n.permModuleStock,
       actions: (context, _) => [
         _printButton(context, all, separator),

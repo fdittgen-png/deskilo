@@ -118,7 +118,7 @@ class TillBasket extends StatelessWidget {
                 child: Row(
                   children: [
                     Expanded(child: Text(l10n.tillBasketTitle, style: theme.textTheme.titleMedium)),
-                    HelpDot(l10n.tillBasketTitle, anchor: HelpAnchor.moneyTillBasket),
+                    HelpDot(l10n.tillBasketTitle, anchor: MoneyHelpAnchor.moneyTillBasket),
                   ],
                 ),
               ),

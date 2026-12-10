@@ -83,7 +83,7 @@ class _State extends ConsumerState<StockTrackFind> {
             ),
             HelpDot(
               l10n.stockTrackFindTitle,
-              anchor: HelpAnchor.moneyStockWhereIs,
+              anchor: MoneyHelpAnchor.moneyStockWhereIs,
             ),
           ],
         ),

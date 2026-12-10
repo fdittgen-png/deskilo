@@ -248,7 +248,7 @@ class _LegalIdentityScreenState extends ConsumerState<LegalIdentityScreen> {
               controller: _vatId,
               textCapitalization: TextCapitalization.characters,
               label: l10n.legalIdentityVatId,
-              help: HelpDot(l10n.helpTopicVat, anchor: HelpAnchor.moneyVatNumber),
+              help: HelpDot(l10n.helpTopicVat, anchor: MoneyHelpAnchor.moneyVatNumber),
             )
           else
             AppTextField(
@@ -266,7 +266,7 @@ class _LegalIdentityScreenState extends ConsumerState<LegalIdentityScreen> {
             maxLines: 2,
             label: l10n.legalIdentityExemptionReason,
             helper: InvoiceLegal.isAssociationKind(_sellerKind) ? l10n.invoiceLegalAssociationReasonHint : null,
-            help: HelpDot(l10n.helpTopicVat, anchor: HelpAnchor.moneyVatExemptionReason),
+            help: HelpDot(l10n.helpTopicVat, anchor: MoneyHelpAnchor.moneyVatExemptionReason),
           ),
           ],
       ];

@@ -163,7 +163,7 @@ class _State extends ConsumerState<ServiceFulfilmentScreen> {
             final e? when DeskPlaceLabel.of(context) == null => engagementScopeLine(context, e.scope),
             _ => l10n.engagementsTitle,
           }),
-          actions: [HelpDot(l10n.engagementsTitle, anchor: HelpAnchor.moneyEngagements)],
+          actions: [HelpDot(l10n.engagementsTitle, anchor: MoneyHelpAnchor.moneyEngagements)],
         ),
       },
       body: workspace == null

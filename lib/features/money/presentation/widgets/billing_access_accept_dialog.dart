@@ -97,7 +97,7 @@ class _AcceptDialogState extends State<_AcceptDialog> {
       title: Row(
         children: [
           Expanded(child: Text(l10n.billingAccessEnterTitle)),
-          HelpDot(l10n.billingAccessEnter, anchor: HelpAnchor.moneyBilledToYou),
+          HelpDot(l10n.billingAccessEnter, anchor: MoneyHelpAnchor.moneyBilledToYou),
         ],
       ),
       content: SizedBox(

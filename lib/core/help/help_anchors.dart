@@ -3,6 +3,7 @@
 import 'help_anchor_index.dart';
 
 export 'help_anchors_availability.dart';
+export 'help_anchors_money.dart';
 
 /// #1016 — the identity a help symbol, a guide heading, a screenshot and its crops all share.
 ///
@@ -17,119 +18,6 @@ abstract final class HelpAnchor {
 
   /// #3549/#3550 — the kind of business and what it proposes.
   static const workspaceBusinessKind = 'user.workspace.settings.business-kind';
-
-  /// #4496 -- Master data › Bank accounts.
-  static const moneyBankAccounts = 'user.money.bank.accounts';
-
-  /// #4512 — the categories an expense is filed under; #4522 — the payment-term profiles; #4529 — the service categories: all kept on the Master data page.
-  static const moneyExpenseCategories = 'user.money.expense.categories';
-  static const moneyPaymentTermProfiles = 'user.money.payment.term.profiles';
-  static const moneyServiceCategories = 'user.money.service.categories'; static const moneyAccountingExportProfiles = 'user.money.accounting.export.profiles'; static const moneyVatFilingProfiles = 'user.money.vat.filing.profiles';
-  /// #4518 — the contacts of a supplier, their roles and the terms agreed with it.
-  static const moneySupplierContacts = 'user.money.supplier.contacts';
-  static const moneySupplierBalance = 'user.money.suppliers.balance'; static const moneyUseCatalogue = 'user.money.use.catalogue'; // #4718
-
-  /// #4164 — the billing customers: whom the business invoices, with or without an account.
-  static const moneyBillingCustomers = 'user.money.customers.billing';
-
-  /// #4164 B2 — a billing customer's access to their own invoices: the
-  /// seller's invitation and the account's code.
-  static const moneyBillingAccess = 'user.money.customers.access';
-
-  /// #4168 — a billing customer linked to the business it is: the id a
-  /// business gives a supplier, the supplier's request, and the answer.
-  static const moneyBillingLink = 'user.money.customers.link';
-  static const moneyBilledToYou = 'user.money.finances.billed';
-
-  /// #4165 — a customer invoice without a month: issued by the business, paid by the customer apart from monthly invoices.
-  static const moneyStandaloneInvoice = 'user.money.invoices.standalone';
-  static const moneyStandalonePayment = 'user.money.finances.standalone';
-
-  /// #4558 — the credit note of an issued invoice without a month, and how it differs from marking it erroneous.
-  static const moneyInvoiceCreditNote = 'user.money.invoices.credit-note';
-
-  /// #4166 — the customer quotes: an offer to a billing customer, sent and amended as revisions.
-  static const moneyQuotes = 'user.money.quotes';
-  static const moneyOrders = 'user.money.orders'; // #4623 — the sales orders: taken, confirmed, amended, never an invoice
-
-  /// #4510 — a line of a quote or an invoice picked from the service catalogue.
-  static const moneyLineService = 'user.money.lines.service';
-  static const moneyEngagements = 'user.money.engagements';
-  static const moneyStock = 'user.money.stock';
-  static const moneyStockPlaces = 'user.money.stock.places';
-  static const moneyStockReorder = 'user.money.stock.reorder';
-  static const moneyStockValue = 'user.money.stock.value';
-  static const moneyStockRegistry = 'user.money.stock.registry';
-  static const moneyStockItem = 'user.money.stock.item';
-
-  /// #4483 — acting on an item from the list: the phone's chips, the desk's toolbar.
-  static const moneyStockActions = 'user.money.stock.actions';
-  static const moneyStockGroups = 'user.money.stock.groups';
-  /// #4523 -- shelf labels and price tags: the formats and Print labels.
-  static const moneyStockLabels = 'user.money.stock.labels';
-  static const moneyStockReversals = 'user.money.stock.reversals';
-  static const moneyStockCycleCounts = 'user.money.stock.cycle';
-  static const moneyStockScanning = 'user.money.stock.scanning';
-  static const moneyStockNfc = 'user.money.stock.nfc';
-  static const moneyStockRfid = 'user.money.stock.rfid';
-  static const moneyStockWhereIs = 'user.money.stock.whereis';
-  static const moneyStockExpiry = 'user.money.stock.expiry';
-  static const moneyStockUnits = 'user.money.stock.units';
-  static const moneyStockBulkRead = 'user.money.stock.bulkread';
-  static const moneyTill = 'user.money.till';
-  static const moneyTillBasket = 'user.money.till.basket'; // #4366
-  static const moneyTillKeys = 'user.money.till.keys';
-  static const moneyTillWeighed = 'user.money.till.weighed';
-  static const moneyTillPay = 'user.money.till.pay';
-  static const moneyGoodsDelivery = 'user.money.goods-delivery'; // #4561 goods delivered apart from the invoice
-  static const moneyTillDrawer = 'user.money.till-drawer';
-  static const moneyTillDrawerOpen = 'user.money.till-drawer.open'; // #4367 the float
-  static const moneyTillDrawerCount = 'user.money.till-drawer.count';
-  static const moneyTillDrawerDifference = 'user.money.till-drawer.difference';
-  static const moneyTillDrawerDayClose = 'user.money.till-drawer.day-close';
-  static const moneyTillDrawerTse = 'user.money.till-drawer.tse'; // #4369 the German TSE
-  static const moneyTillJournal = 'user.money.till-journal'; // #4371 the French till journal
-  static const moneyTillLayout = 'user.money.till-layout';
-  static const moneyTillLayoutCanvas = 'user.money.till-layout.canvas';
-  static const moneyTillLayoutCatalogue = 'user.money.till-layout.catalogue';
-  static const moneyTillLayoutPreview = 'user.money.till-layout.preview';
-  static const moneyTillCategories = 'user.money.till-categories'; // #4530
-  static const moneyTillOffline = 'user.money.till-offline';
-  static const moneyTillPrinter = 'user.money.till-printer';
-  static const moneyTillReceipts = 'user.money.till.receipts';
-
-  /// #3527 — the Sales, Purchases and Cash pages.
-  static const moneySales = 'user.money.sales';
-  static const moneyPurchases = 'user.money.purchases';
-  static const moneyCash = 'user.money.cash';
-
-  /// #3470 — the business's accounting journals, every export's codes.
-  static const moneyAccountingJournals = 'user.money.accounting-journals';
-
-  /// #3527 — an expense's VAT: rate, deductible share, fixed asset and a
-  /// purchase from a supplier abroad.
-  static const moneyExpenseVat = 'user.money.expenses.vat';
-  // ── money · VAT ────────────────────────────────────────────────────
-  /// The rate table: names, percentages, groups, the default star.
-  static const moneyVatRates = 'user.money.vat.rates';
-
-  /// The fiscal group a rate carries and what falls in each.
-  static const moneyVatGroups = 'user.money.vat.groups';
-
-  /// The periodic declaration built from the period's invoices.
-  static const moneyVatDeclaration = 'user.money.vat.declaration';
-
-  /// Out of scope, exempt or charging — what the norm then demands.
-  static const moneyVatRegime = 'user.money.vat.regime';
-
-  /// The intra-community number, checked for its country's shape.
-  static const moneyVatNumber = 'user.money.vat.number';
-
-  /// The account collected VAT is posted to.
-  static const moneyVatAccount = 'user.money.vat.account';
-
-  /// The statutory sentence a seller who charges no VAT prints.
-  static const moneyVatExemptionReason = 'user.money.vat.exemption-reason';
 
   // ── money · legal identity and invoice mentions ────────────────────
   /// SIREN, SIRET, HRB, CIF — the seller's registration number.
@@ -240,7 +128,8 @@ abstract final class HelpAnchor {
   static const privacyErrorReports = 'user.privacy.error-reports';
 
   /// The error reports the installation's operator reads (#4416).
-  static const advancedErrorReports = 'user.advanced.error-reports'; static const advancedDiagnostics = 'user.advanced.diagnostics'; // #4731
+  static const advancedErrorReports = 'user.advanced.error-reports';
+  static const advancedDiagnostics = 'user.advanced.diagnostics'; // #4731
 
   /// Since when each app is available on each promised channel (#3732).
   static const advancedAppAvailability = 'user.advanced.app-availability';
@@ -391,7 +280,8 @@ abstract final class HelpAnchor {
   /// #4466 — Settings › Devices: a till board connected by its QR code or its typed code.
   static const settingsDevices = 'user.workspace.settings.devices';
   /// #4485 — the Master data page and its groups.
-  static const masterData = 'user.workspace.settings.master-data'; static const settingsPrivacyRecords = 'user.workspace.settings.privacy-records'; // #4534
+  static const masterData = 'user.workspace.settings.master-data';
+  static const settingsPrivacyRecords = 'user.workspace.settings.privacy-records'; // #4534
   static const masterDataMeasures = 'user.workspace.master-data.measures';
   static const masterDataCatalogue = 'user.workspace.master-data.catalogue';
   static const masterDataPlaces = 'user.workspace.master-data.places';

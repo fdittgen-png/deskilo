@@ -124,6 +124,9 @@ const Map<String, KnownRefusal> _codedRefusals = {
   DkCode.dkg30: KnownRefusal.changedMeanwhile,
   // #4674 (1087) — what was read changed since (0241's conflict, raised now by the billing rules too).
   DkCode.dk409: KnownRefusal.changedMeanwhile,
+  // #3704 -- DKS02: a setup choice the server does not know (a preset or level of another catalogue): only the
+  // assistant's setup levels raise it today; an app that met it reads that the choices changed meanwhile
+  DkCode.dks02: KnownRefusal.changedMeanwhile,
   DkCode.dkd01: KnownRefusal.alreadyDecided,
   DkCode.dkr01: KnownRefusal.personalHomeHostsNoWorkspace,
   // #3636 — the calendar's range (DKO12), and a member of another business (DKO13): this person may not read it.

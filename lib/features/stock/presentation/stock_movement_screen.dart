@@ -47,7 +47,7 @@ class StockMovementScreen extends ConsumerWidget {
         held.contains(WorkspacePermission.managePurchases);
     return StockPageShell(
       title: l10n.stockMovementTitle,
-      anchor: HelpAnchor.moneyStockReversals,
+      anchor: MoneyHelpAnchor.moneyStockReversals,
       helpTopic: l10n.permModuleStock,
       body: (context, ref, workspaceId) {
         final provider = stockMovementProvider((workspaceId: workspaceId, id: movementId));

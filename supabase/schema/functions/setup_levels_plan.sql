@@ -22,6 +22,12 @@ declare
   v_process text;
   v_changed boolean;
   v_rank int;
+  -- #3704 the additions named in the arguments: switched whole, after the levels
+  v_states jsonb;
+  v_want boolean;
+  v_add_on text[] := '{}';
+  v_add_off text[] := '{}';
+  a jsonb;
   p jsonb;
   l jsonb;
   i int;
@@ -30,7 +36,7 @@ begin
   select coalesce(feature_flags, '{}'::jsonb), country_code into v_flags, v_country
     from public.workspaces where id = p_workspace_id;
   if not found then
-    raise exception 'unknown workspace' using errcode = '22023';
+    perform public.refuse('DKS02', '{"reason": "workspace_unknown"}'::jsonb, 'unknown workspace');
   end if;
   select coalesce(jsonb_object_agg(e->>'process', e->>'level'), '{}'::jsonb) into v_current
     from jsonb_array_elements(public.setup_current_levels(v_flags, v_country)) e;
@@ -39,7 +45,8 @@ begin
     select pr->'levels' into v_preset from jsonb_array_elements(v_cat->'presets') pr
      where pr->>'preset' = p_args->>'preset';
     if v_preset is null then
-      raise exception 'unknown preset %', p_args->>'preset' using errcode = '22023';
+      perform public.refuse('DKS02', jsonb_build_object('reason', 'preset_unknown', 'preset', p_args->>'preset'),
+        'unknown preset');
     end if;
     select v_chosen || coalesce(jsonb_object_agg(e->>'process', e->>'level'), '{}'::jsonb) into v_chosen
       from jsonb_array_elements(v_preset) e;
@@ -48,7 +55,8 @@ begin
     v_process := p->>'process';
     if p_args ? v_process then
       if public.setup_level_rank(v_process, p_args->>v_process) < 0 then
-        raise exception 'unknown level % of %', p_args->>v_process, v_process using errcode = '22023';
+        perform public.refuse('DKS02', jsonb_build_object('reason', 'level_unknown', 'process', v_process,
+          'level', p_args->>v_process), 'unknown level');
       end if;
       v_chosen := v_chosen || jsonb_build_object(v_process, p_args->>v_process);
     end if;
@@ -79,6 +87,32 @@ begin
       end if;
     end loop;
   end loop;
+  -- #3704 -- an addition named true or false is switched whole, whatever the levels carried; one already so is no
+  -- change; one whose process stays below the level it needs is a gap, never applied; a value that is not a boolean
+  -- is a gap too.
+  select coalesce(jsonb_object_agg(e->>'addition', e->>'state'), '{}'::jsonb) into v_states
+    from jsonb_array_elements(public.setup_current_additions(v_flags, v_country)) e;
+  for a in select x from jsonb_array_elements(coalesce(v_cat->'additions', '[]'::jsonb)) x loop
+    continue when not p_args ? (a->>'addition');
+    if jsonb_typeof(p_args->(a->>'addition')) is distinct from 'boolean' then
+      v_gaps := v_gaps || jsonb_build_array(jsonb_build_object('addition', a->>'addition', 'needs', 'true or false'));
+      continue;
+    end if;
+    v_want := (p_args->>(a->>'addition'))::boolean;
+    if v_want and public.setup_level_rank(a->>'process', v_chosen->>(a->>'process'))
+                  < public.setup_level_rank(a->>'process', a->>'needs') then
+      v_gaps := v_gaps || jsonb_build_array(jsonb_build_object('addition', a->>'addition',
+        'needs', jsonb_build_object('process', a->>'process', 'level', a->>'needs')));
+      continue;
+    end if;
+    if v_want then
+      v_add_on := v_add_on || array(select jsonb_array_elements_text(a->'features'));
+    else
+      v_add_off := v_add_off || array(select jsonb_array_elements_text(a->'features'));
+    end if;
+  end loop;
+  v_on := array(select f from unnest(v_on) f where not f = any (v_add_off)) || v_add_on;
+  v_off := array(select f from unnest(v_off) f where not f = any (v_add_on)) || v_add_off;
   v_switch_on := array(select f from unnest(v_on) with ordinality u(f, o)
                         where not public.feature_raw(v_flags, f) and public.feature_available_in(v_country, f)
                         group by f order by min(o));

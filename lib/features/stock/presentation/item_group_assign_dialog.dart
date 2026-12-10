@@ -315,7 +315,7 @@ class _AssignDialogState extends ConsumerState<_AssignDialog> {
                   },
                 ),
               ),
-              HelpDot(l10n.itemGroupTagModeOwn, anchor: HelpAnchor.moneyStockRfid),
+              HelpDot(l10n.itemGroupTagModeOwn, anchor: MoneyHelpAnchor.moneyStockRfid),
             ],
           ),
         if (itemGroupVatParams.contains(p) && _vatChoices.isNotEmpty) _ownVat(l10n, p, param, revision),

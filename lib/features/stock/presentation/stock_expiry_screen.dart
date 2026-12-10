@@ -59,7 +59,7 @@ class _StockExpiryState extends ConsumerState<StockExpiryScreen> {
     final l10n = context.l10n;
     return StockPageShell(
       title: l10n.stockExpiryTitle,
-      anchor: HelpAnchor.moneyStockExpiry,
+      anchor: MoneyHelpAnchor.moneyStockExpiry,
       body: (context, ref, workspaceId) => ValueListenableBuilder<ExpiryQuery>(
         valueListenable: _query,
         builder: (context, query, _) => ListView(

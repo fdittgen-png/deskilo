@@ -39,4 +39,12 @@ const List<SettingVersion> demoSettingSeed = [
     value: 'grocery',
     validFrom: 'v1',
   ),
+  // #3631 — Studio Brighton is a studio.
+  SettingVersion(
+    scope: SettingScope.workspace,
+    workspaceId: demoStudioSpaceId,
+    key: businessKindKey,
+    value: 'studio',
+    validFrom: 'v1',
+  ),
 ];

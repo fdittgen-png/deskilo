@@ -228,7 +228,7 @@ class _State extends ConsumerState<StockCountTaskScreen> {
     final l10n = context.l10n;
     return StockPageShell(
       title: l10n.stockCycleTaskTitle,
-      anchor: HelpAnchor.moneyStockCycleCounts,
+      anchor: MoneyHelpAnchor.moneyStockCycleCounts,
       helpTopic: l10n.permModuleStock,
       body: _body,
     );

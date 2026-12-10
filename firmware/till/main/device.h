@@ -16,6 +16,9 @@ typedef struct {
 esp_err_t device_identity(device_t *out);
 // #4519 -- the secret as the board presents it to Deskilo (64 lower-case hex) into [out]; never shown, never traced.
 esp_err_t device_secret_hex(char out[65]);
+// #4466 -- the factory reset: the id and the secret are wiped, so the next start makes a new identity and shows a new
+// code; the server refuses the old one's enrollment. Nothing else of the `attempts` partition (a payment kept) is touched.
+esp_err_t device_forget(void);
 // #4466 -- the readable code of this board (XXXXX-XXXXX, readable_code.h): its short id, [profile] and the first 10
 // bits of its fingerprint; [out] holds READABLE_CODE_LEN.
 void device_readable_code(const device_t *d, int profile, char *out);

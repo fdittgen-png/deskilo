@@ -6,6 +6,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/data/paged_fetch.dart' show fetchAllPages;
 import '../domain/session_timetable.dart';
+import 'supabase_session_booking.dart' show sessionBookingsTable, sessionsTable;
 
 const _entries = 'session_timetable_entries';
 const _settings = 'session_settings';
@@ -47,6 +48,36 @@ class SupabaseSessionTimetable implements SessionTimetableRepository {
       },
     );
     return TimetableSaved.fromJson((answer as Map).cast<String, Object?>());
+  }
+
+  /// #3631 -- the sessions of the entry from [from] on, then those of them somebody holds a place in (a booking not
+  /// cancelled, as session_generate counts it): both tables are read by whoever manages the services.
+  @override
+  Future<int> bookedAhead(String workspaceId, String entryId, DateTime from) async {
+    final sessions = await fetchAllPages(
+      table: sessionsTable,
+      build: () => _client
+          .from(sessionsTable)
+          .select('id')
+          .eq('workspace_id', workspaceId)
+          .eq('entry_id', entryId)
+          .eq('state', 'scheduled')
+          .gte('starts_at', from.toUtc().toIso8601String())
+          .order('id', ascending: true),
+    );
+    final ids = [for (final row in sessions) row['id'] as String];
+    if (ids.isEmpty) return 0;
+    final bookings = await fetchAllPages(
+      table: sessionBookingsTable,
+      build: () => _client
+          .from(sessionBookingsTable)
+          .select('id, session_id')
+          .eq('workspace_id', workspaceId)
+          .inFilter('session_id', ids)
+          .neq('state', 'cancelled')
+          .order('id', ascending: true),
+    );
+    return {for (final row in bookings) row['session_id']}.length;
   }
 
   @override

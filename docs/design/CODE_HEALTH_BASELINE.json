@@ -3,12 +3,9 @@
   "budgets": {
     "partOfFiles": 6,
     "fileLength": {
-      "lib/core/help/help_anchors.dart": 503,
-
-      "lib/app/routes/money_routes.dart": 524,
 
 
-      "lib/core/ui/canvas_controls.dart": 504,
+
 
 
       "lib/features/auth/presentation/screens/auth_screen.dart": 525,

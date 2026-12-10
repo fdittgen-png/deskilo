@@ -49,7 +49,7 @@ class CustomerOrdersScreen extends ConsumerWidget {
               label: l10n.ordersNew,
               onPressed: () => context.go(Routes.moneyOrderNew),
             ),
-          HelpDot(l10n.ordersTitle, anchor: HelpAnchor.moneyOrders),
+          HelpDot(l10n.ordersTitle, anchor: MoneyHelpAnchor.moneyOrders),
         ],
       ),
       body: workspace == null ? const SizedBox.shrink() : _Body(workspaceId: workspace.id),
