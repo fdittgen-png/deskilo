@@ -34887,6 +34887,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get reportFieldMeaningCreditNote => 'Vrai sur un avoir';
 
   @override
+  String get reportFieldMeaningCredited =>
+      'Ce que les avoirs ont déduit, dès qu\'un avoir existe';
+
+  @override
   String get reportFieldMeaningCurrency =>
       'Le code ISO de la devise, par exemple EUR ou CAD';
 
@@ -34935,6 +34939,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get reportFieldMeaningNumber => 'Le numéro du document';
+
+  @override
+  String get reportFieldMeaningPaidSoFar =>
+      'Ce qui a déjà été payé, dès qu\'un paiement a eu lieu';
 
   @override
   String get reportFieldMeaningPaymentReference =>
@@ -35030,6 +35038,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get reportFieldMeaningRefundTotal => 'Le montant remboursé';
+
+  @override
+  String get reportFieldMeaningRemainingToPay =>
+      'Ce qui reste à payer, dès qu\'un paiement ou un avoir a eu lieu';
 
   @override
   String get reportFieldMeaningReplaces => 'Le numéro de la facture remplacée';

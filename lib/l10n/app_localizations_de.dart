@@ -34851,6 +34851,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get reportFieldMeaningCreditNote => 'Wahr auf einer Gutschrift';
 
   @override
+  String get reportFieldMeaningCredited =>
+      'Was die Gutschriften abgezogen haben, sobald etwas gutgeschrieben ist';
+
+  @override
   String get reportFieldMeaningCurrency =>
       'Der ISO-Code der Währung, etwa EUR oder CAD';
 
@@ -34897,6 +34901,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get reportFieldMeaningNumber => 'Die Nummer des Dokuments';
+
+  @override
+  String get reportFieldMeaningPaidSoFar =>
+      'Was bisher bezahlt wurde, sobald etwas bezahlt ist';
 
   @override
   String get reportFieldMeaningPaymentReference => 'Der Verwendungszweck';
@@ -34990,6 +34998,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get reportFieldMeaningRefundTotal => 'Der erstattete Betrag';
+
+  @override
+  String get reportFieldMeaningRemainingToPay =>
+      'Was noch zu zahlen ist, sobald etwas bezahlt oder gutgeschrieben ist';
 
   @override
   String get reportFieldMeaningReplaces => 'Die Nummer der ersetzten Rechnung';

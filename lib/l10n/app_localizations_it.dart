@@ -34781,6 +34781,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get reportFieldMeaningCreditNote => 'Vero su una nota di credito';
 
   @override
+  String get reportFieldMeaningCredited =>
+      'Quanto hanno detratto le note di credito, appena ce n\'è una';
+
+  @override
   String get reportFieldMeaningCurrency =>
       'Il codice ISO della valuta, ad esempio EUR o CAD';
 
@@ -34830,6 +34834,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get reportFieldMeaningNumber => 'Il numero del documento';
+
+  @override
+  String get reportFieldMeaningPaidSoFar =>
+      'Quanto pagato finora, appena è stato pagato qualcosa';
 
   @override
   String get reportFieldMeaningPaymentReference => 'La causale del pagamento';
@@ -34924,6 +34932,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get reportFieldMeaningRefundTotal => 'L\'importo rimborsato';
+
+  @override
+  String get reportFieldMeaningRemainingToPay =>
+      'Quanto resta da pagare, appena è stato pagato o accreditato qualcosa';
 
   @override
   String get reportFieldMeaningReplaces => 'Il numero della fattura sostituita';

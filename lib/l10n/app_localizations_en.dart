@@ -34491,6 +34491,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportFieldMeaningCreditNote => 'True on a credit note';
 
   @override
+  String get reportFieldMeaningCredited =>
+      'What the credit notes took off, once something was credited';
+
+  @override
   String get reportFieldMeaningCurrency =>
       'The ISO code of the currency, such as EUR or CAD';
 
@@ -34538,6 +34542,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportFieldMeaningNumber => 'The document\'s number';
+
+  @override
+  String get reportFieldMeaningPaidSoFar =>
+      'What was paid so far, once something was paid';
 
   @override
   String get reportFieldMeaningPaymentReference =>
@@ -34632,6 +34640,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportFieldMeaningRefundTotal => 'The amount refunded';
+
+  @override
+  String get reportFieldMeaningRemainingToPay =>
+      'What is still to pay, once something was paid or credited';
 
   @override
   String get reportFieldMeaningReplaces =>
