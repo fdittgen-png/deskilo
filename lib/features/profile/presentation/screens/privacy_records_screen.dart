@@ -119,9 +119,9 @@ abstract final class _Editor {
       _fPeriod: policy?.periodMonths?.toString() ?? '',
       _fText: policy?.basis ?? '',
     });
-    await showAppFormSheet(
+    await showScopedFormSheet(
       context,
-      AppFormSheet(
+      (ref) => AppFormSheet(
         title: policy == null ? l10n.retentionPolicyNewTitle : l10n.retentionPolicyEditTitle,
         submitLabel: MaterialLocalizations.of(context).saveButtonLabel,
         submitKey: const ValueKey('privacy-policy-save'),
@@ -161,9 +161,9 @@ abstract final class _Editor {
     var policyId = store?.policyId;
     // the active policies, and the one the store already names even when it was retired since
     final offered = [for (final p in all) if (!p.retired || p.id == policyId) p];
-    await showAppFormSheet(
+    await showScopedFormSheet(
       context,
-      AppFormSheet(
+      (ref) => AppFormSheet(
         title: store == null ? l10n.dataStoreNewTitle : l10n.dataStoreEditTitle,
         submitLabel: MaterialLocalizations.of(context).saveButtonLabel,
         submitKey: const ValueKey('privacy-store-save'),

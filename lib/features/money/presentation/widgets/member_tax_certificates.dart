@@ -179,6 +179,8 @@ class _CertificatesSheet extends ConsumerWidget {
       'to': '',
     });
     var kind = taxExemptionKinds.first;
+    // #4910 -- the sheet reads and saves through the app's providers, not the page under it, which may be built again.
+    final scope = ProviderScope.containerOf(context, listen: false);
     return showAppFormSheet(
       context,
       AppFormSheet(
@@ -199,7 +201,7 @@ class _CertificatesSheet extends ConsumerWidget {
         },
         onSubmit: () async {
           try {
-            await ref
+            await scope
                 .read(salesTaxCommandsProvider)
                 .saveCertificate(
                   TaxExemptionCertificateDraft(

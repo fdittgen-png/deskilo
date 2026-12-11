@@ -238,9 +238,9 @@ abstract final class _Editor {
     var endOfMonth = profile?.endOfMonth ?? false;
     var isDefault = profile?.isDefault ?? false;
     final clauses = profile?.clauses[_printedTerms] ?? '';
-    await showAppFormSheet(
+    await showScopedFormSheet(
       context,
-      AppFormSheet(
+      (ref) => AppFormSheet(
         title: profile == null
             ? l10n.paymentTermProfileNewTitle
             : l10n.paymentTermProfileEditTitle,

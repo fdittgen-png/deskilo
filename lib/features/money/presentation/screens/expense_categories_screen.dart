@@ -88,9 +88,9 @@ abstract final class _Editor {
     final l10n = context.l10n;
     final commands = ref.read(expenseCategoryCommandsProvider);
     final fields = FormControllers({'categoryName': category?.label ?? ''});
-    await showAppFormSheet(
+    await showScopedFormSheet(
       context,
-      AppFormSheet(
+      (ref) => AppFormSheet(
         title: category == null ? l10n.expenseCategoryNewTitle : l10n.expenseCategoryEditTitle,
         submitLabel: MaterialLocalizations.of(context).saveButtonLabel,
         submitKey: const ValueKey('expense-category-save'),

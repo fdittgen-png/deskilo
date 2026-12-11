@@ -284,9 +284,9 @@ class _GuestPassesScreenState extends ConsumerState<GuestPassesScreen> {
       };
     }
 
-    await showAppFormSheet(
+    await showScopedFormSheet(
       context,
-      AppFormSheet(
+      (ref) => AppFormSheet(
         title: offer == null ? l10n.guestPassAdd : l10n.guestPassEdit,
         submitLabel: l10n.commonSave,
         submitKey: const ValueKey('guest-pass-offer-save'),

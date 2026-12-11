@@ -229,9 +229,9 @@ abstract final class _Editor {
     final l10n = context.l10n;
     final commands = ref.read(vatFilingProfileCommandsProvider);
     final draft = _Draft(businessCountry: businessCountry, today: ref.read(clockProvider).now(), from: from?.facts, fromCountry: from?.countryCode);
-    await showAppFormSheet(
+    await showScopedFormSheet(
       context,
-      AppFormSheet(
+      (ref) => AppFormSheet(
         title: l10n.vatFilingProfileNewTitle,
         submitLabel: MaterialLocalizations.of(context).saveButtonLabel,
         submitKey: const ValueKey('vat-filer-save'),

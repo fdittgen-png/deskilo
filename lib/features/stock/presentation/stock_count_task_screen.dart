@@ -148,9 +148,9 @@ class _State extends ConsumerState<StockCountTaskScreen> {
     // what was counted, read in the member's format (1,5 or 1.5) and sent as the exact text the server reads
     String? observed() => stockQuantityOrNull(fields.text('observed'), locale: locale)?.text;
     CountLineResult? result;
-    final done = await showAppFormSheet(
+    final done = await showScopedFormSheet(
       context,
-      AppFormSheet(
+      (ref) => AppFormSheet(
         title: l10n.stockCycleCountTitle,
         submitLabel: l10n.stockEditSave,
         submitKey: const ValueKey('stock-cycle-count-save'),
@@ -189,9 +189,9 @@ class _State extends ConsumerState<StockCountTaskScreen> {
     final l10n = context.l10n;
     final fields = FormControllers({'reason': ''});
     final requestId = newRequestId();
-    final done = await showAppFormSheet(
+    final done = await showScopedFormSheet(
       context,
-      AppFormSheet(
+      (ref) => AppFormSheet(
         title: l10n.stockCycleSkipTitle,
         submitLabel: l10n.stockEditSave,
         submitKey: const ValueKey('stock-cycle-skip-save'),

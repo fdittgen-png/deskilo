@@ -188,9 +188,9 @@ class _RightsRequestsSheet extends ConsumerWidget {
     var kind = rightsRequestKinds.first;
     RightsRequest? sent;
     // #4660 -- a task with the kit's fields: a failed send keeps the form open, with what was typed
-    await showAppFormSheet(
+    await showScopedFormSheet(
       context,
-      AppFormSheet(
+      (ref) => AppFormSheet(
         title: l10n.rightsRequestAskSpace(space),
         submitLabel: l10n.rightsRequestSend,
         submitKey: const ValueKey('rights-request-send'),

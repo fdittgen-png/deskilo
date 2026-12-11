@@ -127,9 +127,9 @@ abstract final class PlannerEdits {
     final days = [
       for (final (i, h) in weekdayHeaders(format).indexed) (weekday: (first - 1 + i) % 7 + 1, name: h.full),
     ];
-    await showAppFormSheet(
+    await showScopedFormSheet(
       context,
-      AppFormSheet(
+      (ref) => AppFormSheet(
         title: l10n.sessionPlannerNew,
         submitLabel: l10n.sessionPlannerAddToDraft,
         submitKey: const ValueKey('planner-entry-add'),
@@ -273,9 +273,9 @@ class PlannerEditor {
     if (entry == null) return;
     final l10n = context.l10n;
     final form = _DateForm.of(session, week);
-    await showAppFormSheet(
+    await showScopedFormSheet(
       context,
-      AppFormSheet(
+      (ref) => AppFormSheet(
         title: l10n.sessionPlannerSessionTitle(
           session.serviceName,
           businessClockFormatOf(context).dates(DateShape.weekdayMonthDay).format(form.day),

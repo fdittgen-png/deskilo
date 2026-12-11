@@ -167,9 +167,9 @@ class GoodsDeliverySection extends ConsumerWidget {
     Map<String, String> typed() => {
       for (final r in open) r.lineId: fields[r.lineId].text,
     };
-    final done = await showAppFormSheet(
+    final done = await showScopedFormSheet(
       context,
-      AppFormSheet(
+      (ref) => AppFormSheet(
         title: l10n.goodsDeliverSheetTitle,
         submitLabel: l10n.goodsDeliverAction,
         submitKey: const ValueKey('goods-deliver-submit'),

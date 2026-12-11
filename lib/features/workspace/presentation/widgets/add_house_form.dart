@@ -84,9 +84,9 @@ abstract final class AddHouseForm {
       'language': language,
     });
     String? created;
-    final done = await showAppFormSheet(
+    final done = await showScopedFormSheet(
       context,
-      AppFormSheet(
+      (ref) => AppFormSheet(
         title: l10n.houseAddTitle,
         submitLabel: l10n.houseAddSubmit,
         submitKey: const ValueKey('house-add-submit'),

@@ -127,9 +127,9 @@ abstract final class _Editor {
       costCentre: fields.text(_fCost).trim(),
       voucherLinks: links,
     );
-    await showAppFormSheet(
+    await showScopedFormSheet(
       context,
-      AppFormSheet(
+      (ref) => AppFormSheet(
         title: profile == null ? l10n.accountingExportProfileNewTitle : l10n.accountingExportProfileEditTitle,
         submitLabel: MaterialLocalizations.of(context).saveButtonLabel,
         submitKey: const ValueKey('export-profile-save'),

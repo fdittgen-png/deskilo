@@ -6,7 +6,6 @@
 // never the customer's signature, and it invoices nothing. The server decides
 // (an offer past its validity cannot be accepted, whatever date is typed).
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/failure/app_failure.dart';
 import '../../../../core/l10n/context_l10n.dart';
@@ -68,13 +67,11 @@ abstract final class QuoteDecisionSheet {
     if (revision == null) return Future.value(false);
     final l10n = context.l10n;
     final state = _Answer();
-    // #4853 -- the sheet reads and saves through the app's providers, never through the page that opened it: the
-    // page under the panel may be built again while it is open (a window that changes size), and a reference to the
-    // page that went would fail the sheet's build and the save -- the answer lost, the panel a broken part.
-    final ref = ProviderScope.containerOf(context, listen: false);
-    return showAppFormSheet(
+    // #4853, #4910 -- the sheet reads and saves through its own ref, never through the page that opened it: the
+    // page under the panel may be built again while it is open (a window that changes size).
+    return showScopedFormSheet(
       context,
-      AppFormSheet(
+      (ref) => AppFormSheet(
         title: l10n.quoteRecordAnswer,
         submitLabel: l10n.quoteRecordAnswer,
         submitKey: const ValueKey('quote-decision-submit'),

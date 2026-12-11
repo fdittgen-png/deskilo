@@ -88,9 +88,9 @@ abstract final class _Editor {
     final l10n = context.l10n;
     final commands = ref.read(supplierContactCommandsProvider);
     final fields = FormControllers({'roleName': role?.label ?? ''});
-    await showAppFormSheet(
+    await showScopedFormSheet(
       context,
-      AppFormSheet(
+      (ref) => AppFormSheet(
         title: role == null ? l10n.supplierContactRoleNewTitle : l10n.supplierContactRoleEditTitle,
         submitLabel: MaterialLocalizations.of(context).saveButtonLabel,
         submitKey: const ValueKey('supplier-contact-role-save'),
