@@ -70,7 +70,7 @@ void main() {
     expect(SetupJourney.fromJson(null), isNull);
   });
 
-  test('a file from web/setup.html carries its profile; one without has '
+  test('a workspace file with <setup> carries its profile; one without has '
       'none', () {
     const file =
         '<deskilo-workspace version="3"><setup><profile preset="essentiel">'
