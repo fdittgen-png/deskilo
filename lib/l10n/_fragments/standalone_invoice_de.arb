@@ -72,6 +72,9 @@
     "description": "#4165 standalone invoice composer: standaloneUnitPiece"
   },
   "standaloneUnitJob": "Pauschale",
+  "standaloneUnitHoursCount": "{count, plural, one{{count} Stunde} other{{count} Stunden}}",
+  "standaloneUnitPiecesCount": "{count, plural, one{{count} Stück} other{{count} Stück}}",
+  "standaloneUnitJobsCount": "{count, plural, one{{count} Auftrag} other{{count} Aufträge}}",
   "@standaloneUnitJob": {
     "description": "#4165 standalone invoice composer: standaloneUnitJob"
   },

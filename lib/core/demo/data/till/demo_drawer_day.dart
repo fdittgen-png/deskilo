@@ -82,6 +82,27 @@ class DemoDrawerDay {
     return _s.answered[requestId] = report;
   }
 
+  /// #4867 -- the day's sales by tax rate, the highest rate first.
+  List<DayRate> _rates(List<DemoDrawerSession> sessions) {
+    final by = <int, ({int gross, int tax})>{};
+    for (final s in sessions) {
+      for (final e in s.byRate.entries) {
+        final r = by[e.key];
+        by[e.key] = (gross: (r?.gross ?? 0) + e.value.gross, tax: (r?.tax ?? 0) + e.value.tax);
+      }
+    }
+    return [
+      for (final e in by.entries.toList()..sort((a, b) => b.key.compareTo(a.key)))
+        DayRate(
+          percent: '${e.key}',
+          category: 'S',
+          grossMinor: e.value.gross,
+          netMinor: e.value.gross - e.value.tax,
+          taxMinor: e.value.tax,
+        ),
+    ];
+  }
+
   /// The numbered report of the closed [sessions] on [businessDate].
   DayReport _report(List<DemoDrawerSession> sessions, String businessDate) {
     final sold = sessions.fold<int>(0, (a, s) => a + s.cashSales);
@@ -105,13 +126,16 @@ class DemoDrawerDay {
           ),
       ],
       differencesMinor: sessions.fold(0, (a, s) => a + s.counted - s.expected),
-      salesByRate: const [],
+      salesByRate: _rates(sessions),
       salesByTender: {if (sold != 0) 'cash': sold, if (card != 0) 'card': card},
       salesTotalMinor: sold + card,
       firstReceipt: numbers.isEmpty ? '' : numbers.first,
       lastReceipt: numbers.isEmpty ? '' : numbers.last,
-      correctionsMinor: 0,
-      refunds: const {},
+      correctionsMinor: sessions.fold(0, (a, s) => a + s.corrections),
+      refunds: {
+        for (final kind in {for (final s in sessions) ...s.refunds.keys})
+          kind: sessions.fold(0, (a, s) => a + (s.refunds[kind] ?? 0)),
+      },
       paidInMinor: sessions.fold(0, (a, s) => a + s.sum('paid_in')),
       paidOutMinor: sessions.fold(0, (a, s) => a + s.sum('paid_out')),
     );

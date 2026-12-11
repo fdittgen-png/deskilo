@@ -88,16 +88,16 @@ class DemoStandaloneCredit {
     if (_issue.replay(key) case final known?) return known;
     final invoice = _creditable(workspaceId, invoiceId);
     final credited = _credited(invoice, lines, requestId);
-    final series = demoSeriesOf(_m, 'credit_note');
-    final counter = series.nextValue;
-    final id = 'inv-${_m.nextInvoiceNumber++}';
+    // #2356 / #4880 -- the credit-note series once the space has one, else the invoice series: no hole either way
+    final number = demoDrawNumber(_m, demoInvoiceJournal(_m, credit: true));
+    final id = 'inv-${_m.nextInvoiceId++}';
     final total = credited.fold<int>(0, (s, l) => s + l.amountCents);
     final credit = _b.frozenLocale(workspaceId, invoice.memberId);
     _m.invoices.insert(
       0,
       invoice.copyWith(
         id: id,
-        number: series.format(counter, _m.clock()),
+        number: number,
         issuedAt: _m.clock(),
         lines: credited,
         lineTracks: const {},
@@ -113,7 +113,6 @@ class DemoStandaloneCredit {
         settledByInvoiceId: null,
       ),
     );
-    _m.numberSequences['credit_note'] = series.copyWith(nextValue: counter + 1);
     await _returnGoods(id, invoiceId, credited);
     _m.invoiceReceipts[key] = id;
     return StandaloneIssued(

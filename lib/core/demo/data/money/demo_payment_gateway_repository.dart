@@ -326,7 +326,7 @@ class DemoPaymentGateway implements PaymentGatewayRepository {
         amountCents: amountCents,
         status: 'created',
         createdAt: now,
-        reference: 'PAY-${now.year}-${n.toString().padLeft(4, '0')}',
+        reference: demoDrawNumber(_m, 'payment'), // #4880 the space's one series
       ),
     );
     return PaymentOrderStart(

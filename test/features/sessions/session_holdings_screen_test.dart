@@ -7,7 +7,7 @@
 import 'dart:async';
 
 import 'package:deskilo/app/app.dart';
-import 'package:deskilo/core/demo/data/demo_sessions.dart' show demoSessionHoldings;
+import 'package:deskilo/core/demo/seed/demo_session_seed.dart' show demoSessionHoldings;
 import 'package:deskilo/features/sessions/providers/session_holding_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';

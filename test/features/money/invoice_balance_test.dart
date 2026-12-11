@@ -1,0 +1,236 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #4854, #4851, #4863 — what an invoice still owes has one definition
+// ([invoiceBalanceOf]): its total less what was paid and what its credit
+// notes credited. The invoice sheet calls the total the total and shows what
+// remains; the statement reads the same balance on the phone (390) and at the
+// desk (1440), so a paid month never reads "owed"; and a desk tile is a button
+// only where pressing it changes the table.
+import 'package:deskilo/features/money/domain/money_face.dart';
+import 'package:deskilo/features/money/domain/statement.dart';
+import 'package:deskilo/features/money/presentation/invoice_status.dart';
+import 'package:deskilo/features/money/presentation/widgets/bill_view.dart';
+import 'package:deskilo/features/money/presentation/widgets/invoice_detail_sections.dart';
+import 'package:deskilo/features/money/presentation/widgets/statement_desk.dart';
+import 'package:deskilo/l10n/app_localizations_en.dart';
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../../helpers/mock_providers.dart';
+import '../../helpers/read_probe.dart';
+
+Invoice _invoice(String id, int totalCents, {String? creditOf}) => Invoice(
+  id: id,
+  workspaceId: 'ws-1',
+  memberId: 'member-1',
+  number: 'U-$id',
+  issuedAt: kTestNow,
+  title: kTestPeriod,
+  period: creditOf == null ? kTestPeriod : null,
+  lines: const [],
+  totalCents: totalCents,
+  currency: 'EUR',
+  memberName: 'Chiara Rossi',
+  memberAddress: '',
+  workspaceName: 'Test Space',
+  workspaceAddress: '',
+  issuerName: 'Owner',
+  signature: 'sig',
+  creditOfInvoiceId: creditOf,
+);
+
+InvoiceMatch _match(String id, int paid, String resolution) => InvoiceMatch(
+  invoiceId: id,
+  paidCents: paid,
+  resolution: resolution,
+  matchedAt: kTestNow,
+);
+
+// The month's ledger reads owed (the payment that cleared the invoice is of
+// a later month, #3671): only the invoice can say the month is settled.
+final _statement = Statement(
+  period: kTestPeriod,
+  subscriptionPct: 100,
+  feeCents: 10080,
+  includedHalfDays: 18,
+  openDays: 21,
+  usedHalfDays: 9,
+  extraHalfDays: 0,
+  overageCents: 0,
+  creditsCents: 0,
+  balanceCents: -10080,
+);
+
+void main() {
+  final en = AppLocalizationsEn();
+
+  group('invoiceBalanceOf', () {
+    test('a partly paid invoice owes its total less what was paid', () {
+      final b = invoiceBalanceOf(
+        _invoice('i', 22655),
+        _match('i', 11327, 'under_accepted'),
+      );
+      expect((b.totalCents, b.paidCents, b.remainingCents), (22655, 11327, 11328));
+      expect(b.showsRemainder, isTrue);
+    });
+
+    test('a refunded credit note owes nothing; open, the workspace owes it', () {
+      final note = _invoice('av', -2000);
+      expect(invoiceBalanceOf(note, _match('av', 2000, 'refunded')).remainingCents, 0);
+      expect(invoiceBalanceOf(note, null).remainingCents, -2000);
+      expect(invoiceBalanceOf(note, null).showsRemainder, isFalse);
+    });
+
+    test('a credited invoice owes its total less what its live credit notes '
+        'gave back, never less than nothing', () {
+      final invoice = _invoice('i', 10000);
+      final all = [
+        invoice,
+        _invoice('cn', -648, creditOf: 'i'),
+        _invoice('other', -999, creditOf: 'x'),
+      ];
+      final open = invoiceBalanceOf(invoice, null, all: all);
+      expect((open.creditedCents, open.remainingCents), (648, 9352));
+      expect(open.showsRemainder, isTrue);
+      final partly = invoiceBalanceOf(
+        invoice,
+        _match('i', 5000, 'under_accepted'),
+        all: all,
+      );
+      expect(partly.remainingCents, 10000 - 5000 - 648);
+      final over = invoiceBalanceOf(
+        invoice,
+        null,
+        all: [invoice, _invoice('big', -12000, creditOf: 'i')],
+      );
+      expect(over.remainingCents, 0);
+      expect(invoiceBalanceOf(invoice, _match('i', 10000, 'exact'), all: all).remainingCents, 0);
+    });
+
+    test('the statement and the journey read the same balance', () {
+      final invoice = _invoice('i', 7000);
+      final match = _match('i', 3000, 'under_accepted');
+      final settlement = settlementOfPeriod(kTestPeriod, 'member-1', [invoice], {'i': match})!;
+      expect(settlement.balance.remainingCents, 4000);
+      expect(monthBalanceCents(-9999, settlement), -4000);
+      expect(monthBalanceCents(-9999, null), -9999);
+    });
+  });
+
+  testWidgets('the invoice sheet calls the total the total and shows what was '
+      'paid and what remains', (tester) async {
+    final invoice = _invoice('i', 22655);
+    final sections = InvoiceDetailSections(
+      invoice: invoice,
+      canIssue: true,
+      isEu: false,
+      reminder: null,
+      replacedByNumber: '',
+      transmission: null,
+      journey: null,
+      balance: invoiceBalanceOf(invoice, _match('i', 11327, 'under_accepted')),
+    );
+    await pumpStateScreen(
+      tester,
+      Scaffold(
+        body: Builder(
+          builder: (context) => ListView(
+            children: sections.amounts(context, association: false),
+          ),
+        ),
+      ),
+      overrides: standardTestOverrides(),
+    );
+    await tester.pump();
+    expect(find.text(en.invoiceBalance), findsNothing);
+    expect(find.text(en.billInvoiceTotal), findsOneWidget);
+    expect(find.text(en.billInvoicePaid), findsOneWidget);
+    final remaining = find.descendant(
+      of: find.byKey(const ValueKey('invoice-balance-remaining')),
+      matching: find.textContaining('113.28'),
+    );
+    expect(remaining, findsOneWidget);
+  });
+
+  for (final paid in [true, false]) {
+    final settlement = settlementOfPeriod(
+      kTestPeriod,
+      'member-1',
+      [_invoice('m', 10080)],
+      {if (paid) 'm': _match('m', 10080, 'exact')},
+    );
+    final expected = paid ? '€0.00' : '-€100.80';
+
+    testWidgets('${paid ? 'a paid' : 'an open'} month reads $expected on the '
+        'phone (390)', (tester) async {
+      await pumpStateScreen(
+        tester,
+        Scaffold(
+          body: SingleChildScrollView(
+            child: BillView(
+              statement: _statement,
+              ledger: const [],
+              pendingMoneyEvents: const [],
+              currencyCode: 'EUR',
+              memberId: 'member-1',
+              nowPeriod: kTestPeriod,
+              settlement: settlement,
+              face: MoneyFace.statement,
+            ),
+          ),
+        ),
+        overrides: standardTestOverrides(),
+        size: const Size(390, 844),
+      );
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(tester.takeException(), isNull);
+      expect(find.byKey(const ValueKey('bill-invoice-card')), findsOneWidget);
+      expect(find.text(expected), findsWidgets);
+      expect(find.text(en.billOutstanding), paid ? findsNothing : findsOneWidget);
+    });
+
+    testWidgets('${paid ? 'a paid' : 'an open'} month reads $expected at the '
+        'desk (1440) too, with its invoice', (tester) async {
+      await pumpStateScreen(
+        tester,
+        Scaffold(
+          body: StatementDesk(
+            statement: _statement,
+            currencyCode: 'EUR',
+            settlement: settlement,
+          ),
+        ),
+        overrides: standardTestOverrides(),
+        size: const Size(1440, 900),
+      );
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(tester.takeException(), isNull);
+      expect(
+        tester.widget<Text>(find.byKey(const ValueKey('statement-desk-balance'))).data,
+        expected,
+      );
+      expect(find.byKey(const ValueKey('bill-invoice-card')), findsOneWidget);
+      expect(
+        find.text(en.statementDeskBalanceOwed),
+        paid ? findsNothing : findsOneWidget,
+        reason: 'a paid month is never "owed"',
+      );
+    });
+  }
+
+  testWidgets('without a lines table no desk tile is a button', (tester) async {
+    await pumpStateScreen(
+      tester,
+      Scaffold(body: StatementDesk(statement: _statement, currencyCode: 'EUR')),
+      overrides: standardTestOverrides(),
+      size: const Size(1440, 900),
+    );
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.byKey(const ValueKey('statement-desk-no-movements')), findsOneWidget);
+    for (final key in ['overage', 'subscription', 'credits']) {
+      final tile = find.byKey(ValueKey('statement-desk-tile-$key'));
+      expect(tester.widget<InkWell>(tile).onTap, isNull, reason: key);
+    }
+  });
+}

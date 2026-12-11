@@ -61,7 +61,8 @@ double? deskFilterWidth(double room, {int count = 4}) {
   return each > KitMetrics.dropdownMaxWidth ? KitMetrics.dropdownMaxWidth : each;
 }
 
-String _kindWords(AppLocalizations l10n, ResourceKind kind) => switch (kind) {
+/// The word of a place's kind (#4815: also before a place named by a number alone).
+String deskKindWords(AppLocalizations l10n, ResourceKind kind) => switch (kind) {
   ResourceKind.seat => l10n.spaceKindSeat,
   ResourceKind.room => l10n.reserveMeetingRoom,
   ResourceKind.parking => l10n.reserveParkingStandard,
@@ -82,7 +83,7 @@ class _DeskFilters {
   Map<String, String> get _levels => {for (final l in levels) l.id: l.name};
 
   Map<ResourceKind, String> get _kinds => {
-    for (final k in ResourceKind.values) k: _kindWords(l10n, k),
+    for (final k in ResourceKind.values) k: deskKindWords(l10n, k),
   };
 
   Map<String, String> get _members {
@@ -177,7 +178,7 @@ class _DeskFilters {
     if (f.kind case final kind?)
       (
         name: 'kind',
-        words: l10n.calendarDeskFilterChip(l10n.calendarDeskFilterKind, _kindWords(l10n, kind)),
+        words: l10n.calendarDeskFilterChip(l10n.calendarDeskFilterKind, deskKindWords(l10n, kind)),
         cleared: f.withKind(null),
       ),
     if (f.memberId case final id?)

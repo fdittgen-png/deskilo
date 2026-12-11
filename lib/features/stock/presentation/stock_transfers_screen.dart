@@ -90,7 +90,7 @@ class StockTransfersScreen extends ConsumerWidget {
       places: choices.places,
       takeOut: takeOut,
     ),
-    reads: [openTransfersProvider(workspaceId)],
+    reads: [openTransfersProvider(workspaceId), ...stockLedgerReads],
   );
 }
 
@@ -193,7 +193,7 @@ class _TransferCard extends ConsumerWidget {
       places: choices.places,
       separator: choices.separator,
     ),
-    reads: [openTransfersProvider(workspaceId)],
+    reads: [openTransfersProvider(workspaceId), ...stockLedgerReads],
   );
 }
 

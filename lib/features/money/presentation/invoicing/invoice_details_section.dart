@@ -13,6 +13,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/kit/kit_card.dart';
 import '../../application/invoice_detail_facts.dart';
 import '../../providers/money_providers.dart';
+import '../invoice_status.dart';
 import '../period_label.dart';
 import '../widgets/invoice_detail_sections.dart';
 
@@ -52,6 +53,8 @@ class InvoiceDetailsSection extends ConsumerWidget {
       replacedByNumber: replacedByNumber,
       transmission: ref.watch(invoiceTransmissionsProvider).value?[invoice.id],
       journey: null,
+      balance: invoiceBalanceOf(invoice, match,
+          all: ref.watch(invoicesProvider).value ?? const []), // empty-ok: no credit note read yet credits nothing
     );
     final association = invoice.sellerIsAssociationOr(
       ref.watch(sellerIsAssociationProvider),
