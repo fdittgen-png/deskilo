@@ -21,6 +21,7 @@ import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/kit/form_scroll.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/loading_view.dart';
+import '../../../../core/ui/unsaved_changes_guard.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../providers/money_providers.dart';
@@ -83,6 +84,12 @@ class _SequenceCardState extends ConsumerState<NumberSequenceCard> {
   late final _suffix = TextEditingController(text: widget.sequence.suffix);
   bool _saving = false;
 
+  /// #4877 -- the series as last stored: leaving with anything else asks.
+  late NumberSequence _stored = _draft;
+
+  bool _dirty() =>
+      _draft.copyWith(prefix: _prefix.text.trim(), suffix: _suffix.text.trim()) != _stored;
+
   @override
   void dispose() {
     _prefix.dispose();
@@ -117,6 +124,7 @@ class _SequenceCardState extends ConsumerState<NumberSequenceCard> {
     setState(() => _saving = false);
     ref.invalidate(numberSequencesProvider);
     if (saved) {
+      _stored = draft;
       AppSnack.success(context, l10n.numberSequenceSaved);
     }
   }
@@ -133,7 +141,10 @@ class _SequenceCardState extends ConsumerState<NumberSequenceCard> {
         .copyWith(prefix: _prefix.text.trim(), suffix: _suffix.text.trim())
         .removesDateFrom(widget.sequence);
     final repairedPair = !widget.sequence.isValidPair;
-    return Card(
+    return UnsavedChangesGuard(
+      isDirty: _dirty,
+      refreshOn: Listenable.merge([_prefix, _suffix]),
+      child: Card(
       key: ValueKey('number-sequence-${_draft.journal}'),
       margin: const EdgeInsets.only(bottom: AppSpacing.md),
       child: Padding(
@@ -156,6 +167,7 @@ class _SequenceCardState extends ConsumerState<NumberSequenceCard> {
             ),
           ],
         ),
+      ),
       ),
     );
   }

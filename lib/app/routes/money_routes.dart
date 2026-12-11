@@ -183,6 +183,7 @@ List<RouteBase> _invoicingRoutes(RouteEnv env) {
     // #925 — how every journal numbers its documents, one screen.
     GoRoute(
       path: '/settings/number-sequences',
+      onExit: (_, _) => LeaveGuards.mayLeave(), // #4877 any way out asks as Back does
       redirect: env.guard(
         const RouteAccess(
           features: [WorkspaceFeature.numberSequences],
