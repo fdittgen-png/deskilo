@@ -2,11 +2,10 @@
 //
 // #4735 M3 -- what the person does with a meeting, decided here rather than in the sheets: who they may invite, a
 // meeting set (refused before it leaves when it breaks a rule), called off, accepted or declined.
-import 'dart:convert';
-
 import '../../../core/codes/dk_code.dart';
 import '../../../core/data/server_error.dart';
 import '../../../core/trace/trace_logger.dart';
+import '../data/me_meeting_refusal.dart';
 import '../domain/me_meeting.dart';
 
 /// How a save ended.
@@ -51,17 +50,6 @@ MeMeetingSaveResult _result(
   List<String> dropped = const [],
 }) => (outcome: outcome, guest: guest, dropped: dropped);
 
-/// The reason and the guest a refusal's detail names (1150), or nulls for an older server's word alone.
-({String? reason, String? guest}) _named(String? details) {
-  try {
-    final j = details == null ? null : jsonDecode(details);
-    if (j is Map) return (reason: j['reason'] as String?, guest: j['guest'] as String?);
-  } on FormatException catch (e, st) {
-    // an older server's detail is a word, not JSON
-    TraceLogger.instance.log(TraceLevel.debug, 'me', 'meeting refusal detail is a word', error: e, stackTrace: st);
-  }
-  return (reason: details, guest: null);
-}
 
 class MeMeetingCommands {
   const MeMeetingCommands(this._repository);
@@ -78,12 +66,12 @@ class MeMeetingCommands {
     try {
       id = await _repository.save(draft);
     } on Object catch (e, st) {
-      final named = _named(serverErrorDetails(e));
-      final refused = switch ((serverErrorCode(e), serverErrorDetails(e))) {
-        (DkCode.dkn03, _) when named.reason == 'guest_invitations_cap' => MeMeetingSaved.guestInvitationsCap,
+      final named = meMeetingRefusalOf(serverErrorDetails(e));
+      final refused = switch ((serverErrorCode(e), named.reason)) {
+        (DkCode.dkn03, MeMeetingRefusalReason.guestInvitationsCap) => MeMeetingSaved.guestInvitationsCap,
         (DkCode.dkn03, _) => MeMeetingSaved.guestUnavailable,
-        (DkCode.dkn02, 'meeting_count') => MeMeetingSaved.tooMany,
-        (DkCode.dkn02, 'meeting_past') => MeMeetingSaved.past,
+        (DkCode.dkn02, MeMeetingRefusalReason.meetingCount) => MeMeetingSaved.tooMany,
+        (DkCode.dkn02, MeMeetingRefusalReason.meetingPast) => MeMeetingSaved.past,
         (DkCode.dkn04, _) => MeMeetingSaved.gone,
         _ => null,
       };

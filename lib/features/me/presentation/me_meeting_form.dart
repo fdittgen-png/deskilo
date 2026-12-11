@@ -70,28 +70,8 @@ Future<bool> showMeMeetingForm(
       },
       onSubmit: () async {
         final saved = await commands.save(draft(), now: now(), keptTimes: kept());
-        // #4806 -- the guest a refusal names, by the name the form shows
-        String? nameOf(String? id) => guests.where((g) => g.id == id).firstOrNull?.name;
-        final named = nameOf(saved.guest);
-        if (saved.outcome == MeMeetingSaved.saved && saved.dropped.isNotEmpty && context.mounted) {
-          AppSnack.info(
-            context,
-            l10n.meMeetingGuestsDropped(
-              [for (final id in saved.dropped) nameOf(id) ?? id].join(', '),
-            ),
-          );
-        }
-        return switch (saved.outcome) {
-          MeMeetingSaved.saved => null,
-          MeMeetingSaved.guestUnavailable =>
-            named == null ? l10n.meMeetingGuestUnavailable : l10n.meMeetingGuestUnavailableNamed(named),
-          MeMeetingSaved.guestInvitationsCap => l10n.meMeetingGuestInvitationsCap(named ?? ''),
-          MeMeetingSaved.tooMany => l10n.meMeetingTooMany,
-          MeMeetingSaved.past => l10n.meMeetingStartsFromNow,
-          MeMeetingSaved.gone => l10n.meMeetingGone,
-          // validate() shows a broken rule under its field before this runs
-          MeMeetingSaved.broken || MeMeetingSaved.failed => l10n.meMeetingSaveFailed,
-        };
+        if (!context.mounted) return null;
+        return _afterSave(context, saved, guests);
       },
       builder: (context, refresh) => [
         AppTextField(
@@ -169,6 +149,31 @@ Future<bool> showMeMeetingForm(
       ],
     ),
   );
+}
+
+/// #4806 -- what a save says: null when saved (with a notice naming the guests the server left out), else the sentence
+/// of its refusal, naming the guest it concerns by the name the form shows.
+String? _afterSave(BuildContext context, MeMeetingSaveResult saved, List<MeMeetingPerson> guests) {
+  final l10n = context.l10n;
+  String? nameOf(String? id) => guests.where((g) => g.id == id).firstOrNull?.name;
+  final named = nameOf(saved.guest);
+  if (saved.outcome == MeMeetingSaved.saved && saved.dropped.isNotEmpty) {
+    AppSnack.info(
+      context,
+      l10n.meMeetingGuestsDropped([for (final id in saved.dropped) nameOf(id) ?? id].join(', ')),
+    );
+  }
+  return switch (saved.outcome) {
+    MeMeetingSaved.saved => null,
+    MeMeetingSaved.guestUnavailable =>
+      named == null ? l10n.meMeetingGuestUnavailable : l10n.meMeetingGuestUnavailableNamed(named),
+    MeMeetingSaved.guestInvitationsCap => l10n.meMeetingGuestInvitationsCap(named ?? ''),
+    MeMeetingSaved.tooMany => l10n.meMeetingTooMany,
+    MeMeetingSaved.past => l10n.meMeetingStartsFromNow,
+    MeMeetingSaved.gone => l10n.meMeetingGone,
+    // validate() shows a broken rule under its field before this runs
+    MeMeetingSaved.broken || MeMeetingSaved.failed => l10n.meMeetingSaveFailed,
+  };
 }
 
 /// The next whole hour after [wallNow] (the person's wall clock), on [day] when one is given and is not today.
