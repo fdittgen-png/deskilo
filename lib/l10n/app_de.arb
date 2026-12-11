@@ -5432,6 +5432,7 @@
   "@demoEntryUnavailable": {
     "description": "#3235 demo visit: demoEntryUnavailable"
   },
+  "demoNewVersion": "Seit dem Öffnen dieser Seite wurde eine neue Version von DesKilo veröffentlicht. Laden Sie die Seite neu, um die Demo zu öffnen.",
   "demoOrganisationBody": "Diese Demo ist eine Organisation: {organisation}, mit Häusern in {countries, plural, one{{countries} Land} other{{countries} Ländern}} und {currencies, plural, one{{currencies} Währung} other{{currencies} Währungen}}. Jedes Haus behält die Regeln seines Landes und seine eigene Währung; nichts wird über sie hinweg addiert.",
   "@demoOrganisationBody": {
     "description": "#4009 the Demo first-run card: the Demo is one organisation of houses in several countries and currencies.",
@@ -5480,6 +5481,7 @@
   "demoProviderPageNoAnswer": "Der Anbieter antwortet nicht",
   "demoProviderPagePay": "Bezahlen",
   "demoProviderPageTitle": "Zahlungsseite (Demonstration)",
+  "demoReloadPage": "Neu laden",
   "demoSessionBadge": "Demo",
   "@demoSessionBadge": {
     "description": "#1375 demo session: demoSessionBadge"

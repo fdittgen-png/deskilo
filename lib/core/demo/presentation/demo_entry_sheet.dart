@@ -145,8 +145,20 @@ Future<bool> _showDemoEntrySheet(
     TraceLogger.instance.log(TraceLevel.info, 'demo', 'demo_entry_sheet: Object handled', error: e, stackTrace: st);
     visit.cancel();
     if (context.mounted) {
+      // #4831 -- a build published since this page opened: say so, and reload to fetch it whole
+      final reload = demoNeedsReload(ref, e);
+      final page = ref.read(demoPageProvider);
       ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-        SnackBar(content: Text(l10n.demoEntryFailed)),
+        SnackBar(
+          content: Text(reload ? l10n.demoNewVersion : l10n.demoEntryFailed),
+          action: reload
+              ? SnackBarAction(
+                  key: const ValueKey('demo-entry-reload'),
+                  label: l10n.demoReloadPage,
+                  onPressed: page.reload,
+                )
+              : null,
+        ),
       );
     }
     return false;

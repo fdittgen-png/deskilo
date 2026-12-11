@@ -15093,6 +15093,12 @@ abstract class AppLocalizations {
   /// **'The demo is not available in this workspace.'**
   String get demoEntryUnavailable;
 
+  /// #4831 the demo cannot load because a new build was published since the page was opened.
+  ///
+  /// In en, this message translates to:
+  /// **'A new version of DesKilo was published since this page opened. Reload the page to open the demo.'**
+  String get demoNewVersion;
+
   /// #4009 the Demo first-run card: the Demo is one organisation of houses in several countries and currencies.
   ///
   /// In en, this message translates to:
@@ -15162,6 +15168,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Payment page (demonstration)'**
   String get demoProviderPageTitle;
+
+  /// #4831 reloads the page to fetch the published build.
+  ///
+  /// In en, this message translates to:
+  /// **'Reload'**
+  String get demoReloadPage;
 
   /// #1375 demo session: demoSessionBadge
   ///
