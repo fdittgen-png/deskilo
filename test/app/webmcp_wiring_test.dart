@@ -49,6 +49,8 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../helpers/until_true.dart';
+
 class _Registration implements WebMcpRegistration {
   _Registration(this.onUnregister);
   final void Function() onUnregister;
@@ -58,6 +60,9 @@ class _Registration implements WebMcpRegistration {
 
 class _Context implements WebMcpContext {
   final Map<String, WebMcpExecute> live = {};
+
+  /// Every registration so far: a newly armed registry is seen by its count.
+  int registrations = 0;
   @override
   bool get available => true;
   @override
@@ -69,6 +74,7 @@ class _Context implements WebMcpContext {
     required WebMcpExecute execute,
   }) {
     live[name] = execute;
+    registrations++;
     return _Registration(() => live.remove(name));
   }
 }
@@ -385,11 +391,19 @@ void main() {
     };
   });
 
-  Future<ProviderContainer> armed() async {
+  // [offers]: the tools are expected, so wait until they are registered; a
+  // caller expecting none lets the registry settle instead.
+  Future<ProviderContainer> armed({bool offers = true}) async {
+    final before = context.registrations;
     final c = container()..listen(webMcpRegistryProvider, (_, _) {});
     await c.read(currentWorkspaceProvider.future);
     await c.read(webMcpDeviceSwitchProvider.future);
-    await pumpEventQueue();
+    if (offers) {
+      await untilTrue(() => context.registrations > before,
+          reason: 'the registry offers its tools');
+    } else {
+      await pumpEventQueue();
+    }
     return c;
   }
 
@@ -435,13 +449,13 @@ void main() {
     'the device switch off, or the feature off: nothing is offered',
     () async {
       deviceSwitch.on = false;
-      await armed();
+      await armed(offers: false);
       expect(context.live, isEmpty);
 
       deviceSwitch.on = true;
       features = {WorkspaceFeature.mcpAccess, WorkspaceFeature.invoicing};
       context = _Context();
-      await armed();
+      await armed(offers: false);
       expect(context.live, isEmpty);
     },
   );
@@ -450,7 +464,8 @@ void main() {
     final c = await armed();
     expect(context.live, isNotEmpty);
     await c.read(webMcpDeviceSwitchProvider.notifier).set(on: false);
-    await pumpEventQueue();
+    await untilTrue(() => context.live.isEmpty,
+        reason: 'the switch withdraws the tools');
     expect(context.live, isEmpty);
   });
 

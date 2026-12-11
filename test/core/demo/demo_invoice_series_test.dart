@@ -9,6 +9,7 @@ import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_scope.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
 import 'package:deskilo/core/demo/demo_spaces.dart';
+import 'package:deskilo/core/demo/seed/demo_newcomers_seed.dart';
 import 'package:deskilo/core/failure/app_failure.dart';
 import 'package:deskilo/features/money/domain/customer_quote.dart';
 import 'package:deskilo/features/money/providers/customer_order_providers.dart';
@@ -16,6 +17,7 @@ import 'package:deskilo/features/money/providers/customer_quote_providers.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/money/providers/standalone_invoice_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -68,9 +70,34 @@ void main() {
     final next = await nextInvoiceNumber();
     expect(money.invoices.map((i) => i.number), isNot(contains(next)));
     final credit = money.invoices.firstWhere((i) => i.creditOfInvoiceId != null);
-    expect(credit.number, startsWith('INV-'), reason: 'until its own series is saved, a credit note takes the invoice series');
+    expect(credit.number, startsWith('AV-'), reason: 'the space holds the series its seeded credit note was numbered by');
     final payment = await money.numbering.previewDocumentNumber(demoFirstSpaceId, 'payment');
     expect(money.paymentIntents.map((p) => p.reference), isNot(contains(payment)));
+  });
+
+  test('#4860 the month close issues a negative month as a credit note of the credit-note series, never a negative '
+      'invoice', () async {
+    final now = money.clock();
+    final april = DateTime(now.year, now.month - 1);
+    final period = yearMonth(april.year, april.month);
+    final series = (await money.numbering.fetchNumberSequences(demoFirstSpaceId))
+        .singleWhere((s) => s.kind == NumberJournal.creditNote);
+    expect(series.prefix, 'AV-', reason: 'the series the seeded credit note AV-…-0001 was numbered by');
+    final expected = await money.numbering.previewDocumentNumber(demoFirstSpaceId, NumberJournal.creditNote.wire);
+    final nextInvoice = await nextInvoiceNumber();
+    final id = await money.invoiceCommands.createInvoice(
+      workspaceId: demoFirstSpaceId,
+      memberId: demoFaridHaddad,
+      period: period,
+      kind: InvoiceKind.usage,
+    );
+    final issued = money.invoices.singleWhere((i) => i.id == id);
+    expect(issued.totalCents, -demoReleasedPackCents, reason: 'the pack paid, then released and credited back');
+    expect(issued.isCreditNote, isTrue);
+    expect(issued.number, expected, reason: 'a negative month is numbered as a credit note');
+    expect(issued.number, isNot(startsWith('INV-')));
+    expect(await nextInvoiceNumber(), nextInvoice, reason: 'the invoice series lost no number to the credit note');
+    expect(money.invoices.where((i) => i.number == issued.number), hasLength(1));
   });
 
   test('#4869 saving a series changes its format and never moves its counter', () async {

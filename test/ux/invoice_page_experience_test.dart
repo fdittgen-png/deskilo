@@ -80,6 +80,7 @@ const _declaredFacts = (
     recordedForMemberCents: 0,
     registeredCents: 0,
     writeoffPending: false,
+    credits: <Invoice>[],
   ),
   declaration: null,
 );

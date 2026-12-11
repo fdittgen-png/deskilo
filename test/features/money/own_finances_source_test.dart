@@ -28,6 +28,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
 import '../../helpers/screens/my_finances_screen.dart' show invoice;
+import '../../helpers/until_true.dart';
 
 /// A repository that counts how often it was asked; its next read can be
 /// held open until the test answers it.
@@ -218,14 +219,22 @@ void main() {
     addTearDown(container.dispose);
     final sub = container.listen(financeOverviewProvider, (_, _) {});
     addTearDown(sub.close);
+    final signedIn = container.listen(sessionStateProvider, (_, _) {});
+    addTearDown(signedIn.close);
     // A selection belongs to the account that made it.
     Future<void> selectAs(String person) async {
       session.add(person);
-      await pumpEventQueue();
+      await untilTrue(
+        () => container.read(sessionStateProvider).value == person,
+        reason: 'the account signs in',
+      );
       container
           .read(selectedWorkspaceHostProvider.notifier)
           .select('ws-Remote Two', _remote);
-      await pumpEventQueue();
+      await untilTrue(
+        () => container.read(selectedWorkspaceHostProvider)?.source == _remote,
+        reason: 'the remote host is selected',
+      );
     }
 
     await selectAs('person-1');

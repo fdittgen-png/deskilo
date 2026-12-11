@@ -58,6 +58,8 @@ pw.Widget salesTaxTotals({
   required String Function(int cents) money,
   required int paymentsCents,
   required ({PdfColor ink, PdfColor muted, PdfColor accent}) palette,
+  // #4892 — the balance due, or the invoice's total once something was paid.
+  required String totalCaption,
 }) {
   final (:ink, :muted, :accent) = palette;
   pw.Widget row(String caption, String amount, {double top = 0}) => pw.Padding(
@@ -112,7 +114,7 @@ pw.Widget salesTaxTotals({
             pw.Row(
               mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
               children: [
-                pw.Text(strings.total, style: bold),
+                pw.Text(totalCaption, style: bold),
                 pw.Text(money(invoice.totalCents), style: bold),
               ],
             ),

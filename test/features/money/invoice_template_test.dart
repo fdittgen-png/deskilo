@@ -165,6 +165,8 @@ void main() {
         'receipt_note', 'receipt_customer',
         // #4373 — the tax by VAT rate.
         'receipt_tax_split',
+        // #4892 — what an invoice still owes once something was paid or credited.
+        'paid_so_far', 'credited', 'remaining_to_pay',
       ]);
     });
 

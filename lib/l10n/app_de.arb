@@ -19817,6 +19817,10 @@
   "@reportFieldMeaningCreditNote": {
     "description": "#966 report guide: meaning of credit_note"
   },
+  "reportFieldMeaningCredited": "Was die Gutschriften abgezogen haben, sobald etwas gutgeschrieben ist",
+  "@reportFieldMeaningCredited": {
+    "description": "#4892 report guide: meaning of credited"
+  },
   "reportFieldMeaningCurrency": "Der ISO-Code der Währung, etwa EUR oder CAD",
   "@reportFieldMeaningCurrency": {
     "description": "#3851 report guide: meaning of currency"
@@ -19873,6 +19877,10 @@
   "reportFieldMeaningNumber": "Die Nummer des Dokuments",
   "@reportFieldMeaningNumber": {
     "description": "#966 report guide: meaning of number"
+  },
+  "reportFieldMeaningPaidSoFar": "Was bisher bezahlt wurde, sobald etwas bezahlt ist",
+  "@reportFieldMeaningPaidSoFar": {
+    "description": "#4892 report guide: meaning of paid_so_far"
   },
   "reportFieldMeaningPaymentReference": "Der Verwendungszweck",
   "@reportFieldMeaningPaymentReference": {
@@ -19964,6 +19972,10 @@
   "reportFieldMeaningRefundTotal": "Der erstattete Betrag",
   "@reportFieldMeaningRefundTotal": {
     "description": "#966 report guide: meaning of refund_total"
+  },
+  "reportFieldMeaningRemainingToPay": "Was noch zu zahlen ist, sobald etwas bezahlt oder gutgeschrieben ist",
+  "@reportFieldMeaningRemainingToPay": {
+    "description": "#4892 report guide: meaning of remaining_to_pay"
   },
   "reportFieldMeaningReplaces": "Die Nummer der ersetzten Rechnung",
   "@reportFieldMeaningReplaces": {

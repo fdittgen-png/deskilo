@@ -19,6 +19,8 @@ import 'package:deskilo/features/reservations/providers/reservation_providers.da
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/until_true.dart';
+
 const _demo = MyReservationsSource(installationId: kDemoInstallationId, workspaceIds: [], hostedHere: true);
 
 void main() {
@@ -113,7 +115,8 @@ void main() {
     addTearDown(auth.close);
     final listened = container.listen(myReservationsSourcesProvider, (_, _) {});
     addTearDown(listened.close);
-    await pumpEventQueue();
+    await untilTrue(() => container.read(authStateProvider).value != null,
+        reason: 'the persona is signed in');
     expect(container.read(authStateProvider).value, isNotNull);
     final sources = await container.read(myReservationsSourcesProvider.future);
     expect(sources.map((s) => s.installationId), [kDemoInstallationId],

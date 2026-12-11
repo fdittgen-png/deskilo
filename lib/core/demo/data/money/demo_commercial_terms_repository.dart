@@ -9,6 +9,8 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
 import '../../../text/collation.dart';
 import '../demo_money.dart';
+import '../demo_stock_ledger.dart';
+import '../demo_stock_registry.dart';
 
 /// #2591 — the demo's fee bands, levels, services, packages and negotiations,
 /// answered from one space's in-memory money store ([DemoMoney]);
@@ -214,3 +216,12 @@ class DemoCommercialTerms implements CommercialTermsRepository {
             );
   }
 }
+
+/// #4874 -- the shop's goods as rows of the business's catalogue, at the prices this registry keeps: one services table,
+/// as on the server, so the till prices its keys from it and a weighed item may be sold by the amount asked.
+List<ServiceItem> demoShopServices(String workspaceId) => [
+  for (final i in DemoStockLedger.items)
+    if (DemoStockRegistry.catalogue[i.id] case final c?)
+      // stock managed: products (#4547), priced in the catalogue the till reads, listed under Stock, not among the services
+      ServiceItem(id: i.id, workspaceId: workspaceId, name: i.name, priceCents: c.$2, active: true, stockable: true),
+];

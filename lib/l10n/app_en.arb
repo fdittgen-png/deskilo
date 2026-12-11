@@ -45131,6 +45131,10 @@
   "@reportFieldMeaningCreditNote": {
     "description": "#966 report guide: meaning of credit_note"
   },
+  "reportFieldMeaningCredited": "What the credit notes took off, once something was credited",
+  "@reportFieldMeaningCredited": {
+    "description": "#4892 report guide: meaning of credited"
+  },
   "reportFieldMeaningCurrency": "The ISO code of the currency, such as EUR or CAD",
   "@reportFieldMeaningCurrency": {
     "description": "#3851 report guide: meaning of currency"
@@ -45190,6 +45194,10 @@
   "reportFieldMeaningNumber": "The document's number",
   "@reportFieldMeaningNumber": {
     "description": "#966 report guide: meaning of number"
+  },
+  "reportFieldMeaningPaidSoFar": "What was paid so far, once something was paid",
+  "@reportFieldMeaningPaidSoFar": {
+    "description": "#4892 report guide: meaning of paid_so_far"
   },
   "reportFieldMeaningPaymentReference": "The reference to quote when paying",
   "@reportFieldMeaningPaymentReference": {
@@ -45290,6 +45298,10 @@
   "reportFieldMeaningRefundTotal": "The amount refunded",
   "@reportFieldMeaningRefundTotal": {
     "description": "#966 report guide: meaning of refund_total"
+  },
+  "reportFieldMeaningRemainingToPay": "What is still to pay, once something was paid or credited",
+  "@reportFieldMeaningRemainingToPay": {
+    "description": "#4892 report guide: meaning of remaining_to_pay"
   },
   "reportFieldMeaningReplaces": "The number of the invoice this one replaces",
   "@reportFieldMeaningReplaces": {
