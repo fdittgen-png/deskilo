@@ -18950,6 +18950,7 @@
   },
   "refusalPayableHeld": "Cette facture est bloquée : elle diffère des marchandises acceptées. Une personne qui approuve les dépenses la débloque avant son paiement.",
   "refusalPayableRelease": "La facture bloquée n’a pas été débloquée : indiquez pourquoi elle peut être payée.",
+  "refusalPayableReleaseSelf": "Une autre personne débloque une facture bloquée que vous avez saisie ou envoyée en approbation.",
   "refusalPaymentTermProfile": "Ce profil de paiement ne peut pas être utilisé : choisissez un profil actif de l'entreprise.",
   "@refusalPaymentTermProfile": {
     "description": "#4522 payment-term profiles: refusalPaymentTermProfile"

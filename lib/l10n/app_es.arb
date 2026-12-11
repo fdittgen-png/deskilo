@@ -18950,6 +18950,7 @@
   },
   "refusalPayableHeld": "Esta factura está retenida: difiere de las mercancías aceptadas. Una persona que aprueba gastos la libera antes de pagarla.",
   "refusalPayableRelease": "La factura retenida no se ha liberado: indique por qué puede pagarse.",
+  "refusalPayableReleaseSelf": "Otra persona libera una factura retenida que usted registró o envió a aprobación.",
   "refusalPaymentTermProfile": "Este perfil de pago no se puede usar: elija uno activo de la empresa.",
   "@refusalPaymentTermProfile": {
     "description": "#4522 payment-term profiles: refusalPaymentTermProfile"

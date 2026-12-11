@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import '../../codes/dk_code.dart';
 import '../../time/calendar_days.dart';
 import 'purchase_exchange_rates.dart';
 import 'purchase_maker_tracking.dart';
@@ -209,6 +210,14 @@ class FakePurchaseRepository extends DemoPurchaseBook
     required String requestId,
   }) async {
     requireDemoDecisionAccess(workspaceId);
+    // four eyes, as the server: the maker of the bill releases it only below the single-approval amount
+    final i = row(obligationId);
+    if (i >= 0 && settled[requestId] == null) {
+      final o = payables[i].obligation;
+      if (isDemoMaker(o.purchaseId) && o.amountCents >= singleApprovalBelowUnits * 100) {
+        throw demoRefused(DkCode.dkx11, 'another person releases a bill you submitted');
+      }
+    }
     return _settlements.release(obligationId, revision: revision, reason: reason, requestId: requestId);
   }
 

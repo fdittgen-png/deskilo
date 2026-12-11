@@ -18,5 +18,6 @@
   "refusalReceiptQuantities": "Línea {line}: aceptados y rechazados juntos no superan lo que queda por recibir, y algo debe llegar.",
   "settingLabelPurchaseVarianceTolerance": "Tolerancia de desviación de facturas",
   "settingHintPurchaseVarianceTolerance": "Una factura de proveedor vinculada a un pedido se retiene cuando su importe sin IVA difiere de las mercancías aceptadas a los precios pedidos en más de este porcentaje. No se paga nada hasta que una persona que aprueba gastos la libera con un motivo. 0 retiene cualquier diferencia.",
-  "settingUnitPercent": "por ciento"
+  "settingUnitPercent": "por ciento",
+  "refusalPayableReleaseSelf": "Otra persona libera una factura retenida que usted registró o envió a aprobación."
 }

@@ -23,11 +23,13 @@ begin
   if v_order.id is null then return; end if;
   -- what the accepted goods leave to charge once the order's earlier approved bills are counted
   v_expected := greatest(public.purchase_order_expected_cents(v_order.id)
-    - coalesce((select sum(l.net_cents) from public.purchase_documents b
+    - coalesce((select sum(coalesce(l.net_cents, l.gross_cents - coalesce(l.tax_cents, 0))) from public.purchase_documents b
                   join public.purchase_lines l on l.purchase_id = b.id
                  where b.workspace_id = d.workspace_id and b.purchase_order_id = v_order.id
                    and b.kind = 'bill' and b.state = 'approved' and b.id <> d.id), 0), 0);
-  select coalesce(sum(l.net_cents), 0) into v_billed from public.purchase_lines l where l.purchase_id = d.id;
+  -- a line captured gross-only (net_cents null, 0461) counts its gross less its tax: it is never left out of either sum
+  select coalesce(sum(coalesce(l.net_cents, l.gross_cents - coalesce(l.tax_cents, 0))), 0) into v_billed
+    from public.purchase_lines l where l.purchase_id = d.id;
   v_tolerance := coalesce((public.setting_value(o.workspace_id, 'purchase.variance_tolerance_percent') #>> '{}')::numeric, 0);
   if v_order.currency = d.currency and abs(v_billed - v_expected) * 100 <= v_tolerance * v_expected then
     return;

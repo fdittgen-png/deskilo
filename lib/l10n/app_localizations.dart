@@ -53091,6 +53091,12 @@ abstract class AppLocalizations {
   /// **'The held bill was not released: say why it may be paid.'**
   String get refusalPayableRelease;
 
+  /// #4968 purchase controls
+  ///
+  /// In en, this message translates to:
+  /// **'Another person releases a held bill you captured or sent for approval.'**
+  String get refusalPayableReleaseSelf;
+
   /// #4522 payment-term profiles: refusalPaymentTermProfile
   ///
   /// In en, this message translates to:

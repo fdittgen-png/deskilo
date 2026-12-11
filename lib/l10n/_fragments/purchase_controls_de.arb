@@ -18,5 +18,6 @@
   "refusalReceiptQuantities": "Zeile {line}: angenommen und abgelehnt zusammen übersteigen nicht, was noch aussteht, und etwas muss ankommen.",
   "settingLabelPurchaseVarianceTolerance": "Toleranz für Rechnungsabweichungen",
   "settingHintPurchaseVarianceTolerance": "Eine Lieferantenrechnung zu einer Bestellung wird gesperrt, wenn ihr Nettobetrag um mehr als diesen Prozentsatz von der angenommenen Ware zu den bestellten Preisen abweicht. Nichts wird bezahlt, bis eine Person, die Ausgaben genehmigt, sie mit einer Begründung freigibt. 0 sperrt jede Abweichung.",
-  "settingUnitPercent": "Prozent"
+  "settingUnitPercent": "Prozent",
+  "refusalPayableReleaseSelf": "Eine andere Person gibt eine gesperrte Rechnung frei, die Sie erfasst oder zur Genehmigung gesendet haben."
 }

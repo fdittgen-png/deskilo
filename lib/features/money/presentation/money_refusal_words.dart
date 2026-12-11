@@ -58,12 +58,14 @@ String? _moneyWords(AppLocalizations l10n, String code, String? details) =>
 String? _purchaseControlWords(AppLocalizations l10n, String code, String? details) => switch (code) {
   DkCode.dkx09 => l10n.refusalSupplierReferenceTaken,
   DkCode.dkx10 => l10n.refusalPayableHeld,
-  DkCode.dkx11 => l10n.refusalPayableRelease,
+  DkCode.dkx11 =>
+    _detailOf(details)['problem'] == 'self' ? l10n.refusalPayableReleaseSelf : l10n.refusalPayableRelease,
   DkCode.dkx12 => _receiptLineWords(l10n, details),
   _ => null,
 };
 
-String _receiptLineWords(AppLocalizations l10n, String? details) {
+/// The refusal's JSON detail as a map; empty when there is none or it is not JSON.
+Map<String, Object?> _detailOf(String? details) {
   Object? said;
   try {
     said = details == null ? null : jsonDecode(details);
@@ -71,7 +73,11 @@ String _receiptLineWords(AppLocalizations l10n, String? details) {
     // trace-exempt: a detail that is not JSON is read as no detail
     said = null;
   }
-  final m = said is Map<String, Object?> ? said : const <String, Object?>{};
+  return said is Map<String, Object?> ? said : const <String, Object?>{};
+}
+
+String _receiptLineWords(AppLocalizations l10n, String? details) {
+  final m = _detailOf(details);
   final line = '${m['line_no'] ?? ''}';
   return ReceiptLineProblem.fromWire(m['problem'] as String?) == ReceiptLineProblem.reason
       ? l10n.refusalReceiptRejectionReason(line)

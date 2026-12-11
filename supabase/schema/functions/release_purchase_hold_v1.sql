@@ -11,6 +11,7 @@ declare
   v_digest text;
   v_done jsonb;
   o public.purchase_obligations;
+  d public.purchase_documents;
   v_result jsonb;
 begin
   if auth.uid() is null or public.mcp_is_delegated()
@@ -43,6 +44,14 @@ begin
   end if;
   if o.revision <> coalesce(p_revision, 0) then
     raise exception 'stale revision' using errcode = 'DK409', detail = jsonb_build_object('revision', o.revision)::text;
+  end if;
+  -- four eyes, as decide_purchase_v1: the person who captured or sent the bill does not release it, unless its gross
+  -- is below purchase.single_approval_below_units
+  select * into d from public.purchase_documents where id = o.purchase_id and workspace_id = p_workspace_id;
+  if (d.submitter_member_id = v_me or d.submitted_by_member_id = v_me)
+     and not ((select coalesce(sum(l.gross_cents), 0) from public.purchase_lines l where l.purchase_id = d.id)
+              < coalesce((public.setting_value(p_workspace_id, 'purchase.single_approval_below_units') #>> '{}')::bigint, 0) * 100) then
+    perform public.refuse('DKX11', '{"problem": "self"}'::jsonb, 'another person releases a bill you submitted');
   end if;
   update public.purchase_obligations
      set state = 'open', release_reason = left(btrim(p_reason), 300), released_by_member_id = v_me,

@@ -15,7 +15,9 @@
 --      ordered prices (less what earlier approved bills of the order charged) by more than the setting
 --      `purchase.variance_tolerance_percent` stands as a HELD payable (hold_reason 'variance', with the amount
 --      expected). No payment is recorded on it (DKX10) until a person who approves expenses releases it with a
---      reason (`release_purchase_hold_v1`, DKX11 for a release without its reason).
+--      reason (`release_purchase_hold_v1`, DKX11 for a release without its reason, or by the person who captured or
+--      sent the bill above `purchase.single_approval_below_units`, the four eyes of decide_purchase_v1). A line
+--      captured gross-only counts its gross less its tax in both the bill and the earlier bills, so it errs to a hold.
 --   3. A receipt line records the quantity accepted and the quantity rejected with its reason. Rejected goods are
 --      not counted as received, so they are not put away into stock (the put-away is bounded by the line's accepted
 --      quantity) and the amount a bill is matched against counts only accepted goods. Accepted plus rejected beyond
@@ -257,11 +259,13 @@ begin
   if v_order.id is null then return; end if;
   -- what the accepted goods leave to charge once the order's earlier approved bills are counted
   v_expected := greatest(public.purchase_order_expected_cents(v_order.id)
-    - coalesce((select sum(l.net_cents) from public.purchase_documents b
+    - coalesce((select sum(coalesce(l.net_cents, l.gross_cents - coalesce(l.tax_cents, 0))) from public.purchase_documents b
                   join public.purchase_lines l on l.purchase_id = b.id
                  where b.workspace_id = d.workspace_id and b.purchase_order_id = v_order.id
                    and b.kind = 'bill' and b.state = 'approved' and b.id <> d.id), 0), 0);
-  select coalesce(sum(l.net_cents), 0) into v_billed from public.purchase_lines l where l.purchase_id = d.id;
+  -- a line captured gross-only (net_cents null, 0461) counts its gross less its tax: it is never left out of either sum
+  select coalesce(sum(coalesce(l.net_cents, l.gross_cents - coalesce(l.tax_cents, 0))), 0) into v_billed
+    from public.purchase_lines l where l.purchase_id = d.id;
   v_tolerance := coalesce((public.setting_value(o.workspace_id, 'purchase.variance_tolerance_percent') #>> '{}')::numeric, 0);
   if v_order.currency = d.currency and abs(v_billed - v_expected) * 100 <= v_tolerance * v_expected then
     return;
@@ -318,6 +322,7 @@ declare
   v_digest text;
   v_done jsonb;
   o public.purchase_obligations;
+  d public.purchase_documents;
   v_result jsonb;
 begin
   if auth.uid() is null or public.mcp_is_delegated()
@@ -350,6 +355,14 @@ begin
   end if;
   if o.revision <> coalesce(p_revision, 0) then
     raise exception 'stale revision' using errcode = 'DK409', detail = jsonb_build_object('revision', o.revision)::text;
+  end if;
+  -- four eyes, as decide_purchase_v1: the person who captured or sent the bill does not release it, unless its gross
+  -- is below purchase.single_approval_below_units
+  select * into d from public.purchase_documents where id = o.purchase_id and workspace_id = p_workspace_id;
+  if (d.submitter_member_id = v_me or d.submitted_by_member_id = v_me)
+     and not ((select coalesce(sum(l.gross_cents), 0) from public.purchase_lines l where l.purchase_id = d.id)
+              < coalesce((public.setting_value(p_workspace_id, 'purchase.single_approval_below_units') #>> '{}')::bigint, 0) * 100) then
+    perform public.refuse('DKX11', '{"problem": "self"}'::jsonb, 'another person releases a bill you submitted');
   end if;
   update public.purchase_obligations
      set state = 'open', release_reason = left(btrim(p_reason), 300), released_by_member_id = v_me,

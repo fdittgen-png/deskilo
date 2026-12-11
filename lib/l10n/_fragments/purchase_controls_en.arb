@@ -108,5 +108,9 @@
   "settingUnitPercent": "percent",
   "@settingUnitPercent": {
     "description": "#4968 purchase controls"
+  },
+  "refusalPayableReleaseSelf": "Another person releases a held bill you captured or sent for approval.",
+  "@refusalPayableReleaseSelf": {
+    "description": "#4968 purchase controls"
   }
 }

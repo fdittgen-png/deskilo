@@ -18,5 +18,6 @@
   "refusalReceiptQuantities": "Riga {line}: accettati e respinti insieme non superano ciò che resta da ricevere, e qualcosa deve arrivare.",
   "settingLabelPurchaseVarianceTolerance": "Tolleranza di scostamento delle fatture",
   "settingHintPurchaseVarianceTolerance": "Una fattura fornitore legata a un ordine è bloccata quando il suo importo IVA esclusa differisce dalla merce accettata ai prezzi ordinati di più di questa percentuale. Nulla è pagato finché una persona che approva le spese non la sblocca con un motivo. 0 blocca ogni differenza.",
-  "settingUnitPercent": "per cento"
+  "settingUnitPercent": "per cento",
+  "refusalPayableReleaseSelf": "Un'altra persona sblocca una fattura bloccata che avete registrato o inviato in approvazione."
 }

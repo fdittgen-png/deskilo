@@ -9303,6 +9303,7 @@ Map<String, _Getter> _part18() => {
   'refusalBooksClosedPeriodDated': (l) => l.refusalBooksClosedPeriodDated,
   'refusalCalendarRange': (l) => l.refusalCalendarRange,
   'refusalMemberReturnsAsNew': (l) => l.refusalMemberReturnsAsNew,
+  'refusalPayableReleaseSelf': (l) => l.refusalPayableReleaseSelf,
   'refusalSessionRequestReused': (l) => l.refusalSessionRequestReused,
   'refusalSessionRosterClosed': (l) => l.refusalSessionRosterClosed,
   'refusalStockMove': (l) => l.refusalStockMove,

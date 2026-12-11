@@ -33703,6 +33703,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die gesperrte Rechnung wurde nicht freigegeben: geben Sie an, warum sie bezahlt werden darf.';
 
   @override
+  String get refusalPayableReleaseSelf =>
+      'Eine andere Person gibt eine gesperrte Rechnung frei, die Sie erfasst oder zur Genehmigung gesendet haben.';
+
+  @override
   String get refusalPaymentTermProfile =>
       'Dieses Zahlungsprofil kann nicht verwendet werden: wählen Sie ein aktives Profil des Unternehmens.';
 

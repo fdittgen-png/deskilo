@@ -94,6 +94,19 @@ void main() {
     expect(paid.remainingCents, 0);
   });
 
+  test('the person who made the held bill releases it only below the single-approval amount', () async {
+    final r = _repo()..billMaker['demo-bill-held'] = 'member-1';
+    await expectLater(
+      r.releaseHold('ws', obligationId: _held, revision: _claim(r).revision, reason: 'mine', requestId: 's1'),
+      throwsA(_code(DkCode.dkx11)),
+    );
+    expect(_claim(r).state, ObligationState.held);
+    r.singleApprovalBelowUnits = 100;
+    final released = await r.releaseHold(
+      'ws', obligationId: _held, revision: _claim(r).revision, reason: 'small, mine', requestId: 's2');
+    expect(released.state, ObligationState.open);
+  });
+
   test('a supplier invoice reference is recorded once per supplier', () async {
     final r = FakePurchaseRepository(workspaceId: 'ws');
     PurchaseBillDraft bill(String ref, {String supplier = 's1'}) => PurchaseBillDraft(
@@ -114,6 +127,7 @@ void main() {
     expect(words(DkCode.dkx09), en.refusalSupplierReferenceTaken);
     expect(words(DkCode.dkx10), en.refusalPayableHeld);
     expect(words(DkCode.dkx11), en.refusalPayableRelease);
+    expect(words(DkCode.dkx11, '{"problem": "self"}'), en.refusalPayableReleaseSelf);
     expect(words(DkCode.dkx12, '{"line_no": 2, "problem": "reason"}'), en.refusalReceiptRejectionReason('2'));
     expect(words(DkCode.dkx12, '{"line_no": 1, "problem": "more_than_ordered"}'), en.refusalReceiptQuantities('1'));
     expect(words(DkCode.dkx12, 'not json'), en.refusalReceiptQuantities(''));

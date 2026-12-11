@@ -74,6 +74,10 @@ int expectedPayableCents({required int acceptedCents, int billedBeforeCents = 0}
   return left > 0 ? left : 0;
 }
 
+/// What a bill line counts before VAT in the match: its net, or for a line captured gross-only its gross less its tax
+/// (never left out, so a bill errs to a hold). The server sums the same (1152, purchase_variance_hold).
+int lineNetCents({int? netCents, required int grossCents, int? taxCents}) => netCents ?? grossCents - (taxCents ?? 0);
+
 /// Whether a bill of [billedNetCents] matched against [expectedCents] is held: its difference is more than
 /// [tolerancePercent] of what was expected, or it is in another currency than the order and cannot be compared.
 bool varianceHeld({

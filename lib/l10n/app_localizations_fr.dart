@@ -33742,6 +33742,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'La facture bloquée n’a pas été débloquée : indiquez pourquoi elle peut être payée.';
 
   @override
+  String get refusalPayableReleaseSelf =>
+      'Une autre personne débloque une facture bloquée que vous avez saisie ou envoyée en approbation.';
+
+  @override
   String get refusalPaymentTermProfile =>
       'Ce profil de paiement ne peut pas être utilisé : choisissez un profil actif de l\'entreprise.';
 

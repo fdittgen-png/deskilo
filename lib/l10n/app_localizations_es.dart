@@ -33605,6 +33605,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'La factura retenida no se ha liberado: indique por qué puede pagarse.';
 
   @override
+  String get refusalPayableReleaseSelf =>
+      'Otra persona libera una factura retenida que usted registró o envió a aprobación.';
+
+  @override
   String get refusalPaymentTermProfile =>
       'Este perfil de pago no se puede usar: elija uno activo de la empresa.';
 

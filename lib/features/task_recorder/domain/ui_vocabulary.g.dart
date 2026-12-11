@@ -15767,6 +15767,7 @@ const Set<String> uiLabelKeys = {
   'refusalOpenStock',
   'refusalPayableHeld',
   'refusalPayableRelease',
+  'refusalPayableReleaseSelf',
   'refusalPaymentTermProfile',
   'refusalPermission',
   'refusalPersonalHomeHostsNoWorkspace',

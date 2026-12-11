@@ -33356,6 +33356,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The held bill was not released: say why it may be paid.';
 
   @override
+  String get refusalPayableReleaseSelf =>
+      'Another person releases a held bill you captured or sent for approval.';
+
+  @override
   String get refusalPaymentTermProfile =>
       'This payment-term profile cannot be used: pick an active one of the business.';
 

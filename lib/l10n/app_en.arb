@@ -43775,6 +43775,10 @@
   "@refusalPayableRelease": {
     "description": "#4968 purchase controls"
   },
+  "refusalPayableReleaseSelf": "Another person releases a held bill you captured or sent for approval.",
+  "@refusalPayableReleaseSelf": {
+    "description": "#4968 purchase controls"
+  },
   "refusalPaymentTermProfile": "This payment-term profile cannot be used: pick an active one of the business.",
   "@refusalPaymentTermProfile": {
     "description": "#4522 payment-term profiles: refusalPaymentTermProfile"

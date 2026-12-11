@@ -71,6 +71,12 @@ void main() {
     });
   });
 
+  test('a line captured gross-only counts its gross less its tax, never nothing', () {
+    expect(lineNetCents(netCents: 1000, grossCents: 1200, taxCents: 200), 1000);
+    expect(lineNetCents(grossCents: 1200, taxCents: 200), 1000);
+    expect(lineNetCents(grossCents: 1200), 1200);
+  });
+
   test('a difference beyond the tolerance, or another currency, holds the bill', () {
     expect(varianceHeld(billedNetCents: 1010, expectedCents: 1000, tolerancePercent: 2), isFalse);
     expect(varianceHeld(billedNetCents: 1020, expectedCents: 1000, tolerancePercent: 2), isFalse);
