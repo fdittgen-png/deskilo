@@ -54,6 +54,11 @@ class _WeighDialogState extends State<_WeighDialog> {
 
   void _confirm() {
     if (!_byPrice) {
+      // #4874 -- no weight, or a weight of 0, is said here, beside the field, and the dialog stays open
+      if (tillQuantityOf(_weight.text) == null) {
+        setState(() => _error = context.l10n.tillWeighFirst);
+        return;
+      }
       Navigator.of(context).pop((typed: _weight.text, askedMinor: null));
       return;
     }
@@ -106,6 +111,7 @@ class _WeighDialogState extends State<_WeighDialog> {
               controller: _weight,
               label: l10n.tillWeightTitle(unit),
               helper: l10n.tillWeightHint,
+              error: _error, // #4874 -- a missing or zero weight is said here
               keyboardType: const TextInputType.numberWithOptions(decimal: true),
               inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]'))],
               autofocus: true,

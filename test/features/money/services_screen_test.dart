@@ -195,6 +195,7 @@ void main() {
   testWidgets('a deactivated service can be reactivated, never deleted',
       (tester) async {
     final money = await pumpServices(tester);
+    final before = money.services.length;
 
     await tester.tap(find.text('Locker'));
     await tester.pumpAndSettle();
@@ -205,7 +206,7 @@ void main() {
 
     final updated = money.services.singleWhere((s) => s.name == 'Locker');
     expect(updated.active, isTrue);
-    expect(money.services.length, 3);
+    expect(money.services.length, before, reason: 'reactivated, nothing added or deleted');
     expect(find.text('Inactive'), findsNothing);
   });
 

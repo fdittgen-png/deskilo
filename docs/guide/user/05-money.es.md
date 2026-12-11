@@ -1173,7 +1173,7 @@ La **Cesta** lista lo que compra el cliente, en el orden en que se marca; vacía
 <!-- anchor: user.money.till.keys -->
 #### Teclas rápidas
 
-Cada artículo vendido en el mostrador es una tecla, del color que le da su grupo de artículos. Cuando los artículos tienen una categoría de caja, unas fichas encima de las teclas muestran una categoría a la vez; **Todos** muestra todas las teclas. Un lector escribe en **Escanear un código**: un código escaneado marca su artículo como una pulsación, y escanearlo otra vez añade uno más. Un código que no nombra nada, o un artículo que no es una tecla, se rechaza con palabras. En un teléfono o una tableta, el botón de la cámara junto al campo (**Escanear con la cámara**) lee los códigos de la misma forma y queda abierto para el siguiente; lo que la caja hace con cada código se dice bajo la cámara. Si la cámara no arranca, permita el acceso a la cámara para DesKilo en los ajustes del dispositivo.
+Cada artículo vendido en el mostrador es una tecla, del color que le da su grupo de artículos. Cuando los artículos tienen una categoría de caja, unas fichas encima de las teclas muestran una categoría a la vez; **Todos** muestra todas las teclas. Un lector escribe en **Escanear un código**: un código escaneado marca su artículo como una pulsación, y escanearlo otra vez añade uno más. Un código que no nombra nada, o un artículo que no es una tecla, se rechaza con palabras. En un teléfono o una tableta, el botón de la cámara junto al campo (**Escanear con la cámara**) lee los códigos de la misma forma y queda abierto para el siguiente; lo que la caja hace con cada código se dice bajo la cámara. Si la cámara no arranca, permita el acceso a la cámara para DesKilo en los ajustes del dispositivo. Una caja con las teclas dispuestas muestra las teclas que coloca su disposición; las fichas aparecen en una caja sin disposición.
 
 <!-- anchor: user.money.till.weighed -->
 #### Artículos pesados
@@ -1216,6 +1216,8 @@ Una caja nueva se configura en la misma ficha que una existente: su **Sede**, **
 **Tique tras una venta**, en la ficha de una caja, fija qué hace la caja con el tique una vez hecha la venta: **Imprimirlo** lo imprime por sí solo en la impresora de tiques de la caja, **Abrirlo para compartir** lo abre para compartirlo, **Nada por sí solo** lo deja al cajero. **Según la impresora de tiques de este dispositivo** sigue el ajuste **Impresora de tickets** del dispositivo. Sea cual sea la elección, el cajero puede seguir imprimiendo o mostrando el tique.
 
 **El cajón se abre con**, en la ficha de una caja, indica qué abre el cajón de la caja, una sola elección por caja para que una impresora y un terminal nunca abran el mismo cajón: **La impresora de tiques** lo abre tras una venta en efectivo, **El terminal de caja** lo deja al terminal de la caja y ninguna impresora lo abre, **Nada: se abre a mano** no lo abre nada. **Según la impresora de este dispositivo** lo deja al ajuste **Impresora de tickets** del dispositivo, como antes. La impresora y el terminal solo se ofrecen si la empresa los usa. La tecla **Abrir el cajón** lo indica cuando el cajón de la caja no es el de su impresora.
+
+**Consola del terminal**, en la misma página, muestra lo que un terminal de caja está registrando ahora: la venta abierta más reciente del negocio, línea por línea, con el precio, el impuesto y el total que le da Deskilo. Solo muestra la venta; allí no se vende ni se cobra nada. Si no hay ninguna venta abierta en un terminal, lo dice.
 
 <!-- anchor: user.money.till-drawer.open -->
 #### Abrir la caja
