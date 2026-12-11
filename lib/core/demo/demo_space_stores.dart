@@ -117,7 +117,7 @@ class DemoSpaceStores {
       fixture.space(key).money.standaloneInvoiceCommands,
     ),
     _ => FakeCustomerQuoteRepository(clock: () => fixture.seededAt),
-  };
+  }..invoicing ??= fixture.space(key).money.standaloneInvoiceCommands; // #4880 every space's quotes, its own money
 
   /// #3846 — the customer statement of the space's own money.
   late final CustomerStatementReader statement = demoCustomerStatementReader(

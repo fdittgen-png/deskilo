@@ -75,6 +75,36 @@
   "@standaloneUnitJob": {
     "description": "#4165 standalone invoice composer: standaloneUnitJob"
   },
+  "standaloneUnitHoursCount": "{count, plural, one{{count} hour} other{{count} hours}}",
+  "@standaloneUnitHoursCount": {
+    "description": "#4817 a quote or invoice line's quantity with its unit, as a person reads it (2 hours, 1.5 hours)",
+    "placeholders": {
+      "count": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "standaloneUnitPiecesCount": "{count, plural, one{{count} piece} other{{count} pieces}}",
+  "@standaloneUnitPiecesCount": {
+    "description": "#4817 a quote or invoice line's quantity with its unit, as a person reads it (2 hours, 1.5 hours)",
+    "placeholders": {
+      "count": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "standaloneUnitJobsCount": "{count, plural, one{{count} job} other{{count} jobs}}",
+  "@standaloneUnitJobsCount": {
+    "description": "#4817 a quote or invoice line's quantity with its unit, as a person reads it (2 hours, 1.5 hours)",
+    "placeholders": {
+      "count": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
   "standaloneInvoicePreview": "Check the invoice",
   "@standaloneInvoicePreview": {
     "description": "#4165 standalone invoice composer: standaloneInvoicePreview"

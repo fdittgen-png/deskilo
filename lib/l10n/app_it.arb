@@ -3032,6 +3032,10 @@
       }
     }
   },
+  "billInvoiceCredited": "Accreditato",
+  "@billInvoiceCredited": {
+    "description": "Invoice balance: what the credit notes citing the invoice gave back"
+  },
   "billInvoicePaid": "Già pagato",
   "@billInvoicePaid": {
     "description": "Bill invoice card: validated instalments on a partially paid invoice"
@@ -18600,10 +18604,14 @@
   "quoteFieldValidUntil": "Valido fino al",
   "quoteIncomplete": "Il preventivo non è ancora completo: {missing}.",
   "quoteIssuerRecordsNote": "Questa risposta viene registrata dall'emittente. Non è la firma del cliente e non fattura nulla.",
+  "quoteLineComesTo": "{line} = {amount}",
+  "quoteLineReading": "{quantity} × {price}",
+  "quoteLineWithDetail": "{description}: {detail}",
   "quoteMakeOrder": "Creare l'ordine",
   "@quoteMakeOrder": {
     "description": "sales orders: an order made from an accepted quote (#4623 SO2)"
   },
+  "quoteNetSoFar": "IVA esclusa: {amount}",
   "quoteNewTitle": "Nuovo preventivo",
   "quoteNoCustomers": "Aggiungere prima un cliente fatturato: un preventivo è rivolto a uno.",
   "quoteNotAllowedAction": "Non è consentito farlo con i preventivi di questa attività.",
@@ -18619,6 +18627,8 @@
   "quoteRevisionsTitle": "Revisioni",
   "quoteSaveDraft": "Salva bozza",
   "quoteSend": "Invia",
+  "quoteSendSavedBody": "Parte con queste righe:",
+  "quoteSendSavedTitle": "Inviare il preventivo come salvato l’ultima volta?",
   "quoteSentAs": "Inviato come {reference}. Questa revisione non cambia mai.",
   "quoteSourceEmail": "Per e-mail",
   "quoteSourceOther": "Altro",
@@ -20509,6 +20519,7 @@
     "description": "Extend flow: picked time not after the current end (#574)"
   },
   "reservationLimitError": "Limite di prenotazioni raggiunto — ha già il numero massimo di prenotazioni aperte.",
+  "reservationNotUsedRequestButton": "Non utilizzata? Chiedi di toglierla dalla fattura",
   "reservationNoteCheckedOutAt": "Completata: uscita registrata alle {time}.",
   "@reservationNoteCheckedOutAt": {
     "placeholders": {
@@ -21890,6 +21901,7 @@
   "sessionProductCategories": "Categorie di servizi coperte",
   "sessionProductCategoriesHint": "Nessuna scelta: tutti i servizi a sessione.",
   "sessionProductEdit": "Modifica il prodotto",
+  "sessionProductEditedInCatalogue": "le sue condizioni si cambiano nel catalogo di abbonamenti e carnet",
   "sessionProductItem": "Venduto in cassa come",
   "sessionProductItemNone": "Non venduto in cassa",
   "sessionProductItemTaken": "Un altro prodotto attivo è già venduto come questo articolo.",
@@ -24375,14 +24387,17 @@
   "@standaloneUnitHour": {
     "description": "#4165 standalone invoice composer: standaloneUnitHour"
   },
+  "standaloneUnitHoursCount": "{count, plural, one{{count} ora} other{{count} ore}}",
   "standaloneUnitJob": "forfait",
   "@standaloneUnitJob": {
     "description": "#4165 standalone invoice composer: standaloneUnitJob"
   },
+  "standaloneUnitJobsCount": "{count, plural, one{{count} lavoro} other{{count} lavori}}",
   "standaloneUnitPiece": "pezzo",
   "@standaloneUnitPiece": {
     "description": "#4165 standalone invoice composer: standaloneUnitPiece"
   },
+  "standaloneUnitPiecesCount": "{count, plural, one{{count} pezzo} other{{count} pezzi}}",
   "statementDeskBalanceCredit": "Credito: questo importo è a suo favore",
   "statementDeskBalanceOwed": "Dovuto: lei deve questo importo",
   "statementDeskBalanceSettled": "Saldato: non è dovuto nulla",

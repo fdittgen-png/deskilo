@@ -8310,6 +8310,12 @@ abstract class AppLocalizations {
   /// **'Invoice {number}'**
   String billInvoiceCard(String number);
 
+  /// Invoice balance: what the credit notes citing the invoice gave back
+  ///
+  /// In en, this message translates to:
+  /// **'Credited'**
+  String get billInvoiceCredited;
+
   /// Bill invoice card: validated instalments on a partially paid invoice
   ///
   /// In en, this message translates to:
@@ -51771,11 +51777,35 @@ abstract class AppLocalizations {
   /// **'You record this answer as the issuer. It is not the customer\'s signature, and it invoices nothing.'**
   String get quoteIssuerRecordsNote;
 
+  /// #4817 the editor: one line as entered and what it comes to before VAT (the amount arrives formatted)
+  ///
+  /// In en, this message translates to:
+  /// **'{line} = {amount}'**
+  String quoteLineComesTo(String line, String amount);
+
+  /// #4817 how a quote line reads: its quantity with its unit, times its unit price (both arrive formatted)
+  ///
+  /// In en, this message translates to:
+  /// **'{quantity} × {price}'**
+  String quoteLineReading(String quantity, String price);
+
+  /// #4817 a quote line's description and how it reads ("2 hours × 100.00 €"); both arrive formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{description}: {detail}'**
+  String quoteLineWithDetail(String description, String detail);
+
   /// sales orders: an order made from an accepted quote (#4623 SO2)
   ///
   /// In en, this message translates to:
   /// **'Create the order'**
   String get quoteMakeOrder;
+
+  /// #4817 the editor: the lines' sum before VAT, while the quote is edited (VAT is set when it is sent; the amount arrives formatted)
+  ///
+  /// In en, this message translates to:
+  /// **'Before VAT: {amount}'**
+  String quoteNetSoFar(String amount);
 
   /// customer quotes: the quotes list, editor and detail (#4166)
   ///
@@ -51848,6 +51878,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Send'**
   String get quoteSend;
+
+  /// #4817 under the send question: the lines that will go out follow
+  ///
+  /// In en, this message translates to:
+  /// **'It goes out with these lines:'**
+  String get quoteSendSavedBody;
+
+  /// #4817 the question before a quote is sent from its page: it goes out as it was last saved
+  ///
+  /// In en, this message translates to:
+  /// **'Send the quote as last saved?'**
+  String get quoteSendSavedTitle;
 
   /// customer quotes: the quotes list, editor and detail (#4166)
   ///
@@ -56109,6 +56151,12 @@ abstract class AppLocalizations {
   /// **'Reservation limit reached — you already hold the maximum number of open reservations.'**
   String get reservationLimitError;
 
+  /// #4815 the request on a completed booking that was never used (#492): it asks to take the booking off the bill, never to cancel a visit that is over
+  ///
+  /// In en, this message translates to:
+  /// **'Not used? Ask to take it off the bill'**
+  String get reservationNotUsedRequestButton;
+
   /// Reservation details: a completed stay and its check-out time
   ///
   /// In en, this message translates to:
@@ -59041,6 +59089,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Edit the product'**
   String get sessionProductEdit;
+
+  /// #4799 after a product's line on the studio's products page: its terms (a share of the month, a validity in months, a price by band) are edited in the use catalogue, so this page does not open it
+  ///
+  /// In en, this message translates to:
+  /// **'its terms are changed in the passes and memberships catalogue'**
+  String get sessionProductEditedInCatalogue;
 
   /// #3633 the session products editor
   ///
@@ -66625,17 +66679,35 @@ abstract class AppLocalizations {
   /// **'hour'**
   String get standaloneUnitHour;
 
+  /// #4817 a quote or invoice line's quantity with its unit, as a person reads it (2 hours, 1.5 hours)
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} hour} other{{count} hours}}'**
+  String standaloneUnitHoursCount(num count);
+
   /// #4165 standalone invoice composer: standaloneUnitJob
   ///
   /// In en, this message translates to:
   /// **'job'**
   String get standaloneUnitJob;
 
+  /// #4817 a quote or invoice line's quantity with its unit, as a person reads it (2 hours, 1.5 hours)
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} job} other{{count} jobs}}'**
+  String standaloneUnitJobsCount(num count);
+
   /// #4165 standalone invoice composer: standaloneUnitPiece
   ///
   /// In en, this message translates to:
   /// **'piece'**
   String get standaloneUnitPiece;
+
+  /// #4817 a quote or invoice line's quantity with its unit, as a person reads it (2 hours, 1.5 hours)
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} piece} other{{count} pieces}}'**
+  String standaloneUnitPiecesCount(num count);
 
   /// #4068 Note under the balance tile when the balance is positive (a credit).
   ///

@@ -6912,6 +6912,10 @@
       }
     }
   },
+  "billInvoiceCredited": "Credited",
+  "@billInvoiceCredited": {
+    "description": "Invoice balance: what the credit notes citing the invoice gave back"
+  },
   "billInvoicePaid": "Paid so far",
   "@billInvoicePaid": {
     "description": "Bill invoice card: validated instalments on a partially paid invoice"
@@ -42662,9 +42666,56 @@
   "@quoteIssuerRecordsNote": {
     "description": "customer quotes: the answer and the conversion (#4166)"
   },
+  "quoteLineComesTo": "{line} = {amount}",
+  "@quoteLineComesTo": {
+    "description": "#4817 the editor: one line as entered and what it comes to before VAT (the amount arrives formatted)",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String",
+        "description": "the money, arrives formatted"
+      }
+    }
+  },
+  "quoteLineReading": "{quantity} × {price}",
+  "@quoteLineReading": {
+    "description": "#4817 how a quote line reads: its quantity with its unit, times its unit price (both arrive formatted)",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "quoteLineWithDetail": "{description}: {detail}",
+  "@quoteLineWithDetail": {
+    "description": "#4817 a quote line's description and how it reads (\"2 hours × 100.00 €\"); both arrive formatted",
+    "placeholders": {
+      "description": {
+        "type": "String"
+      },
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
   "quoteMakeOrder": "Create the order",
   "@quoteMakeOrder": {
     "description": "sales orders: an order made from an accepted quote (#4623 SO2)"
+  },
+  "quoteNetSoFar": "Before VAT: {amount}",
+  "@quoteNetSoFar": {
+    "description": "#4817 the editor: the lines' sum before VAT, while the quote is edited (VAT is set when it is sent; the amount arrives formatted)",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "the money, arrives formatted"
+      }
+    }
   },
   "quoteNewTitle": "New quote",
   "@quoteNewTitle": {
@@ -42736,6 +42787,14 @@
   "quoteSend": "Send",
   "@quoteSend": {
     "description": "customer quotes: the quotes list, editor and detail (#4166)"
+  },
+  "quoteSendSavedBody": "It goes out with these lines:",
+  "@quoteSendSavedBody": {
+    "description": "#4817 under the send question: the lines that will go out follow"
+  },
+  "quoteSendSavedTitle": "Send the quote as last saved?",
+  "@quoteSendSavedTitle": {
+    "description": "#4817 the question before a quote is sent from its page: it goes out as it was last saved"
   },
   "quoteSentAs": "Sent as {reference}. This revision never changes.",
   "@quoteSentAs": {
@@ -45873,6 +45932,10 @@
   "@reservationLimitError": {
     "description": "Booking error when the enforce_reservation_limit trigger (0044) rejects a reservation beyond the member's cap"
   },
+  "reservationNotUsedRequestButton": "Not used? Ask to take it off the bill",
+  "@reservationNotUsedRequestButton": {
+    "description": "#4815 the request on a completed booking that was never used (#492): it asks to take the booking off the bill, never to cancel a visit that is over"
+  },
   "reservationNoteCheckedOutAt": "Completed: checked out at {time}.",
   "@reservationNoteCheckedOutAt": {
     "description": "Reservation details: a completed stay and its check-out time",
@@ -48370,6 +48433,10 @@
   "sessionProductEdit": "Edit the product",
   "@sessionProductEdit": {
     "description": "#3633 the session products editor"
+  },
+  "sessionProductEditedInCatalogue": "its terms are changed in the passes and memberships catalogue",
+  "@sessionProductEditedInCatalogue": {
+    "description": "#4799 after a product's line on the studio's products page: its terms (a share of the month, a validity in months, a price by band) are edited in the use catalogue, so this page does not open it"
   },
   "sessionProductItem": "Sold at the till as",
   "@sessionProductItem": {
@@ -54356,13 +54423,43 @@
   "@standaloneUnitHour": {
     "description": "#4165 standalone invoice composer: standaloneUnitHour"
   },
+  "standaloneUnitHoursCount": "{count, plural, one{{count} hour} other{{count} hours}}",
+  "@standaloneUnitHoursCount": {
+    "description": "#4817 a quote or invoice line's quantity with its unit, as a person reads it (2 hours, 1.5 hours)",
+    "placeholders": {
+      "count": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
   "standaloneUnitJob": "job",
   "@standaloneUnitJob": {
     "description": "#4165 standalone invoice composer: standaloneUnitJob"
   },
+  "standaloneUnitJobsCount": "{count, plural, one{{count} job} other{{count} jobs}}",
+  "@standaloneUnitJobsCount": {
+    "description": "#4817 a quote or invoice line's quantity with its unit, as a person reads it (2 hours, 1.5 hours)",
+    "placeholders": {
+      "count": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
   "standaloneUnitPiece": "piece",
   "@standaloneUnitPiece": {
     "description": "#4165 standalone invoice composer: standaloneUnitPiece"
+  },
+  "standaloneUnitPiecesCount": "{count, plural, one{{count} piece} other{{count} pieces}}",
+  "@standaloneUnitPiecesCount": {
+    "description": "#4817 a quote or invoice line's quantity with its unit, as a person reads it (2 hours, 1.5 hours)",
+    "placeholders": {
+      "count": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
   },
   "statementDeskBalanceCredit": "Credit: this amount is in your favour",
   "@statementDeskBalanceCredit": {

@@ -2,6 +2,7 @@
 //
 // #4166 (cut 2) -- the words of the quote screens that more than one of them
 // says: a status, a server refusal, the amount of a sent revision and a date.
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 import 'package:flutter/material.dart';
 
 import '../../../../core/i18n/app_format.dart';
@@ -11,6 +12,8 @@ import '../../../../l10n/app_localizations.dart';
 import '../../application/receivables.dart' show InvoiceStatusKind;
 import '../../domain/billing_customer.dart';
 import '../../domain/customer_quote.dart';
+import '../../domain/standalone_invoice.dart'
+    show StandaloneLine, lineUnitComposerHour, lineUnitHour, lineUnitJob, lineUnitPiece;
 import '../invoicing/invoicing_words.dart' show statusToneOf;
 
 /// The status a person reads: a sent quote past its validity says expired.
@@ -76,3 +79,29 @@ String quoteAmount(BuildContext context, QuoteTotals totals) =>
 Map<String, String> quoteCustomerNames(List<BillingParty> customers) => {
   for (final c in customers) c.subjectId: c.displayName,
 };
+
+/// #4817 -- a line as a person reads it: "2 hours × 100.00 €", the quantity with its unit in its plural and the unit
+/// price as money of [currency]; a unit of the business's own keeps its label after the quantity.
+String quoteLineText(AppLocalizations l10n, AppFormat format, StandaloneLine line, String currency) {
+  final count = line.quantityValue;
+  final quantity = count == null
+      ? line.quantity
+      : switch (line.unitCode) {
+          lineUnitComposerHour || lineUnitHour => l10n.standaloneUnitHoursCount(count),
+          lineUnitPiece => l10n.standaloneUnitPiecesCount(count),
+          lineUnitJob => l10n.standaloneUnitJobsCount(count),
+          _ => '${format.quantity(ExactQuantity.parse(line.quantity))} ${line.unitLabel}'.trim(),
+        };
+  final price = line.unitPriceMinor;
+  return l10n.quoteLineReading(quantity, price == null ? line.unitPrice : format.money(price, currency: currency));
+}
+
+
+/// #4817 -- what [line] comes to before VAT, in minor units, as entered: its quantity times its unit price (a price
+/// given with VAT included counts as entered); null while either is not a number yet.
+int? quoteLineNetMinor(StandaloneLine line) {
+  final quantity = line.quantityValue;
+  final price = line.unitPriceMinor;
+  if (quantity == null || price == null) return null;
+  return (quantity * price).round();
+}
