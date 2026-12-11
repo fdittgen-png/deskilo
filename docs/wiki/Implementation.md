@@ -15,7 +15,7 @@
 <td width="33%" valign="top">
 <img src="images/icon-roles.svg" width="44" alt=""><br>
 <b>The rules</b><br>
-Five hard rules, a coding standard and a flag lifetime rule, kept in <code>docs/AGENT_RULES.md</code>.
+Binding coding, feature, configuration and data-integrity rules in <code>docs/AGENT_RULES.md</code> and the domain contracts.
 </td>
 <td width="33%" valign="top">
 <img src="images/icon-server.svg" width="44" alt=""><br>
@@ -52,8 +52,8 @@ See [AI project architecture](AI-Project-Architecture) for the organizational pr
 | `supabase/tests/database/` | pgTAP files, run by CI against a replayed database |
 | `test/` | `lint/` (ratchets and registry pins), `features/`, `app/`, `core/`, `a11y/`, `property/`, `perf/`, `tool/`, with fakes in `helpers/` |
 | `integration_test/` | the boot test |
-| `tool/`, `scripts/` | generators (`build_*.dart`), checkers, and the shell steps CI calls |
-| `web/` | the browser target and the setup questionnaire (`setup.html`) |
+| `tool/`, `scripts/` | generators (`build_*.dart`), including process catalogue and help/guide generation, checkers, and the shell steps CI calls |
+| `web/` | the browser target and published guides |
 | `packages/` | `deskilo_push` (FCM) and `deskilo_push_foss` (no Google dependency) |
 | `assets/` | the instance bundle (`assets/instance/`), generated help, fonts |
 | `docs/` | `AGENT_RULES.md`, `decisions/` (ADRs), `guide/`, `guides/`, `design/`, `wiki/` |
@@ -71,7 +71,7 @@ The binding text is [`docs/AGENT_RULES.md`](https://github.com/fdittgen-png/desk
 2. **Never develop without a GitHub issue.** Large work is split into checkpoints the issue already names.
 3. **Clean codegen before push.** Generated files are committed and show zero drift.
 4. **Locale key parity.** A missing key in any locale fails CI.
-5. **The setup questionnaire never lags.** `web/setup.html` changes in the same PR as any configurable parameter.
+5. **The in-app setup guide never lags.** Update setup tasks, readiness checks and documentation with configurable parameters.
 
 Beyond those five:
 
@@ -146,7 +146,7 @@ Every functionality ships behind a `WorkspaceFeature`. *Enable a feature and you
 1. The enum value (appended at the end) and its `featureManifest` entry (`requires`, default) in `lib/features/workspace/domain/workspace_feature.dart`.
 2. Its name in `feature_names.dart` and its description on the Features screen.
 3. ARB fragments `featureXxx` and `featureXxxDesc`, in all five languages.
-4. The setup questionnaire: nothing to edit in `web/setup.html`. Its feature list and `REQUIRES` tree come from steps 1–3 through `dart run tool/build_setup_l10n.dart` (#2923); commit the regenerated `web/setup_l10n.js` and `web/setup_catalogue.js` (`setup_l10n_test` fails on any drift).
+4. Update the in-app setup guide and its readiness checks alongside feature registry changes; run the applicable generators and tests from the current binding rules.
 5. A primary subprocess (or an explicit internal reason) in `workspace_process.dart`; then `dart run tool/build_process_catalogue.dart`.
 6. Its assessment line in `feature_lifecycle.dart`.
 7. A migration carrying the output of `dart run tool/build_feature_registry_sql.dart`. A server gate calls `public.feature_effective(ws, 'key')`, never the raw flag.
@@ -218,7 +218,7 @@ A failure says **which discipline** regressed, because the run summary is one ta
 
 1. **Claim.** A GitHub issue exists. Run `git log origin/master --grep '#N'` first: issue bodies go stale and checkpoints may already be merged. Check open PRs and `.agent-work/*.json` for other people's claims, then write your own.
 2. **Worktree.** `git worktree add /private/tmp/deskilo-<issue> -b <branch> origin/master`, then `flutter pub get` inside it. One registry-touching branch at a time.
-3. **Build.** Write the failing test first. Land flags, strings, `setup.html`, docs and migrations together (see the checklists on this page).
+3. **Build.** Write the failing test first. Land flags, strings, in-app setup, docs and migrations together (see the checklists on this page).
 4. **Local gates.** `dart analyze --fatal-infos`, `flutter test test/lint` and the affected folders, and the generators `preflight --list` names.
 5. **Pull request.** Conventional title with the issue number, for example `feat(scope): … (#123)`. Body: what and why, how it was tested. **`Refs #N`** for a partial PR; **`Closes #N`** only when the PR meets the whole acceptance. Keep PRs small.
 6. **Required checks.** Wait for all three required contexts to complete successfully on the exact current head SHA before invoking merge or auto-merge. Missing, running, failed or cancelled checks block merge; auto-merge can merge immediately without branch protection. A new head invalidates earlier evidence.
@@ -251,7 +251,7 @@ gh workflow run web.yml -f ref=master -f deploy=true                     # publi
 - **Legs are independent.** A failed leg never stops the others; a report job opens an issue and names it.
 - **The input is the Play track.** Alpha is the closed test. Never use `alpha1`, the open track the project does not ship to.
 - **Shipping does not advance the Play production countdown.** That needs enough testers enrolled and continuous days, not a green train.
-- **Web publishing is opt-in.** Merging `web/setup.html` or the guides updates the repository copy; the live page moves only when the web workflow runs with `deploy=true`, or on a production train.
+- **Web publishing is opt-in.** Merging the guides updates the repository copy; the live page moves only when the web workflow runs with `deploy=true`, or on a production train.
 - **Store builds only use FCM.** The libre flavour has no push transport; notifications are local.
 - Details and the owner-held secrets: [`docs/guides/RELEASING.md`](https://github.com/fdittgen-png/deskilo/blob/master/docs/guides/RELEASING.md).
 
@@ -264,7 +264,7 @@ gh workflow run web.yml -f ref=master -f deploy=true                     # publi
 - [ ] The `WorkspaceFeature` ritual above, in one commit.
 - [ ] Strings as fragments in all five languages, then `build_arb.dart` and `flutter gen-l10n`; no literal in a `Text`.
 - [ ] A migration, if the server changes: RLS, revokes, system columns, version marker, harnessed on dev, applied, recorded, contract predicted, bundle rebuilt. The fake repository mirrors the server contract.
-- [ ] `web/setup.html` (field, XML export, XML import, five languages) in the same PR if anything is configurable.
+- [ ] In-app setup tasks, readiness checks and five-language documentation updated when configuration changes.
 - [ ] A guide section with an `<!-- anchor: … -->` for everything a user can see or configure, in five languages, and the help symbol beside it (skill `deskilo-documentation`).
 - [ ] An ADR in `docs/decisions/` if you decided something; a rule in `AGENT_RULES.md` if the next contributor must obey it.
 - [ ] Gates green: `dart analyze --fatal-infos`, `flutter test test/lint`, the affected folders, the generators `preflight --list` names.
