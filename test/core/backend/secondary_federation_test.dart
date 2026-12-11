@@ -193,6 +193,15 @@ class _Secrets extends MemorySecrets {
   }
 }
 
+/// #4900 -- the first [status] the federation reports, waited for as an event (a fixed number of event-loop turns is
+/// flaky under load); a flow that never reports it fails the test rather than hanging it.
+Future<SecondaryConnectEvent> _next(
+  Stream<SecondaryConnectEvent> events,
+  SecondaryConnectStatus status,
+) => events
+    .firstWhere((e) => e.status == status)
+    .timeout(const Duration(seconds: 10));
+
 void main() {
   test('the other server\'s own sign-in, its binding and the registry: '
       'connected, never this app\'s main session', () async {
@@ -207,12 +216,14 @@ void main() {
     expect(w.launched!.queryParameters['provider'], 'custom:deskilo');
 
     final callback = w.returnWith('target-code');
+    // #4900 -- wait for the event itself, never a fixed number of turns
+    final connected = _next(w.federation.events, SecondaryConnectStatus.connected);
     expect(
       w.dispatcher.call(callback),
       false,
       reason: 'the main client never exchanges a connect return',
     );
-    await pumpEventQueue();
+    await connected;
 
     expect(events.single.flow, flow);
     expect(events.single.status, SecondaryConnectStatus.connected);
@@ -384,8 +395,9 @@ void main() {
       expect(w.dispatcher.call(first), false, reason: 'replaced: refused');
       await pumpEventQueue();
       expect(w.requests.where((r) => r.url.path == '/auth/v1/token'), isEmpty);
+      final connected = _next(w.federation.events, SecondaryConnectStatus.connected);
       w.dispatcher.call(w.returnWith('second-code'));
-      await pumpEventQueue();
+      await connected;
       expect(events.map((e) => e.status), [
         SecondaryConnectStatus.cancelled,
         SecondaryConnectStatus.connected,
