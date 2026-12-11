@@ -25,7 +25,7 @@ Both languages share a floor: the same platform, ARB strings in five languages, 
 
 1. **Me is neutral to the business kind.** It speaks of a *place* and a *business*, never of a desk, a seat or a class as a category. The words of an item come composed by its business.
 2. **Money is per currency, each amount with its business, never summed** across currencies.
-3. **A failed source is said beside the results that did load.** Me never shows a blank screen, and a failed read never looks empty.
+3. **A failed source is said beside the results that did load.** Me never shows a blank screen, and a failed read never looks empty. Each source has its own state: loading, empty, stale (the last good data, kept only where allowed and marked as stale), offline, denied, retry. A missing answer is never shown as zero.
 4. **One obvious next step per surface.**
 5. **Private by default, and visibly so.** Wherever the person's own data is shown to others, Me says who can see it.
 6. **Me has no feature switches.** Each person hides the functions they do not use (#4758).
@@ -48,9 +48,9 @@ The owner set Me's character in five words: **modern, smooth, young, fun, intuit
 | P2 | **Touch the thing itself** | Direct manipulation everywhere it is safe: drag to create or move a meeting, drag a place into a group, swipe a Needs-you card on the phone, hover to peek. Every gesture has a keyboard and a menu equivalent. |
 | P3 | **Smooth and alive, never busy** | Motion explains where things come from and go to. The selection glides with a small overshoot, a card expands into its page, a dismissed item flies to where it went. Nothing loops, nothing moves while the person reads, and reduced motion removes it all without loss. |
 | P4 | **Quick to work** | A command bar (⌘K / Ctrl K) reaches any place, person, date or action. Single-key shortcuts work in lists. Optimistic updates come with an Undo. On the desktop no task needs more than two clicks from Today. |
-| P5 | **Fun at the right moments** | Small rewards when something is done: the Needs-you stack emptying, a meeting accepted, a first place joined. These moments are short and never in the way. |
+| P5 | **Fun at the right moments** | Small rewards when something is done: the Needs-you stack emptying, a meeting accepted, a first place joined. These moments are short and never in the way, and nothing celebrates by force. Liveliness (illustrations, the coloured "Up next" card) is for orienting and discovering; the rows where the person works stay quiet. |
 | P6 | **Depth shows focus** | Me uses soft elevation (§5.4). What is in front is what you are working on: the dock and the phone bar float, the peek floats above the canvas, and the canvas stays calm. |
-| P7 | **Honest and calm with money** | Amounts are tabular figures in pills, one per currency, and a due amount never turns into a shout. Red appears only for *overdue*, never for *to pay*. |
+| P7 | **Honest and calm with money** | Amounts are tabular figures in pills, one per currency, and a due amount never turns into a shout. Red appears only for *overdue*, never for *to pay*. *To pay* and *to receive* each have a tint **and** a direction arrow with a label. One eye hides amounts on every summary and attention surface at once (kept per device); opening a single document shows that document. A currency whose source did not answer says *Unavailable*, which is different from *Nothing due*. |
 | P8 | **A friendly voice** | Me speaks to the person, in the second person, with their first name where it helps ("Hey Ada", "Nothing needs you right now"). Sentences are short; the words come from the app's ARB strings in five languages. |
 
 ## 4. Layout: dock, canvas, peek
@@ -88,6 +88,8 @@ desktop ≥ 1200                                 840–1199                 < 84
 Every value in Me comes from these tokens: `MeTokens`, which extends today's `PersonalTheme` and `PersonalShellMetrics` and does not replace them. `me_tokens_test` keeps literals out of `lib/features/me/presentation`. No new font asset is added (F-Droid and the web size budget): Me uses the platform font with its own scale and tabular figures.
 
 ### 5.1 Colour
+
+**Roles.** The primary action of a surface is an **ink pill** (the text colour as the fill, the surface as its label). The **accent** marks selection, focus and liveliness: the dock's pill, today's date, the person's ring. Each business keeps its source hue. No colour carries a meaning alone.
 
 Each pair below was measured with the WCAG formula. The *fg/bg* columns give the contrast ratio.
 
