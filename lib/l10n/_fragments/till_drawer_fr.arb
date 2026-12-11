@@ -11,7 +11,7 @@
   "tillDrawerCloseAction": "Compter et fermer",
   "tillDrawerExpected": "Espèces attendues : {amount}",
   "tillDrawerExpectedHidden": "Les espèces attendues s'affichent après le comptage du tiroir.",
-  "tillDrawerBreakdown": "Fond {float}, ventes {sales}, entrées {paidIn}, sorties {paidOut}",
+  "tillDrawerBreakdown": "Fond {float}, ventes en espèces {sales}, entrées {paidIn}, sorties {paidOut}",
   "tillDrawerLoadFailed": "Les caisses n'ont pas pu être lues.",
   "tillDrawerTillNewTitle": "Nouvelle caisse",
   "tillDrawerTillName": "Nom de la caisse",

@@ -122,6 +122,10 @@
   "@counterSaleTenderOther": {
     "description": "#4185 the counter sale: card at the till, receipts, corrections, refunds, returns"
   },
+  "counterSaleRefundCardHint": "The sale was paid by card: give the money back on the payment terminal, then record it here as Other.",
+  "@counterSaleRefundCardHint": {
+    "description": "#4820 the refund sheet of a correction whose sale was paid by card: a card refund is made on the terminal and recorded as Other"
+  },
   "counterSaleStateRequested": "asked, no answer recorded",
   "@counterSaleStateRequested": {
     "description": "#4185 the counter sale: card at the till, receipts, corrections, refunds, returns"

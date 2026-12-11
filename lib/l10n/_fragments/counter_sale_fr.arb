@@ -18,6 +18,7 @@
   "counterSaleTotal": "Total {amount}",
   "counterSaleTax": "dont taxe {amount}",
   "counterSaleTenderCash": "Espèces",
+  "counterSaleRefundCardHint": "La vente a été payée par carte : rendez l'argent sur le terminal de paiement, puis enregistrez-le ici comme Autre.",
   "counterSaleTenderOther": "Autre",
   "counterSaleStateRequested": "demandée, aucune réponse enregistrée",
   "counterSaleStateUnknown": "réponse inconnue",

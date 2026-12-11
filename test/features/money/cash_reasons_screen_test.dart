@@ -4,6 +4,7 @@
 // its name and used where it was meant, an archived one no longer offered at the till, and the refusals said under
 // their fields.
 import 'package:deskilo/core/demo/data/demo_till_drawer.dart';
+import 'package:deskilo/core/ui/kit/records_table.dart';
 import 'package:deskilo/features/money/domain/cash_reason.dart';
 import 'package:deskilo/features/money/presentation/till_drawer/cash_reasons_screen.dart';
 import 'package:deskilo/features/money/providers/till_drawer_providers.dart';
@@ -76,6 +77,12 @@ void main() {
           await _tap(tester, 'cash-reason-use-paid_in');
           await _tap(tester, 'cash-reason-save');
           expect(find.text(_en.cashReasonsSaved), findsOneWidget);
+          // #4795 slice 8 -- the reasons are a records table: a phone builds the cards it shows, the new one last
+          await tester.dragUntilVisible(
+            find.byKey(const ValueKey('cash-reason-tips_gifts')),
+            find.descendant(of: find.byType(RecordsTable<CashReason>), matching: find.byType(ListView)),
+            const Offset(0, -200),
+          );
           expect(
             find.byKey(const ValueKey('cash-reason-tips_gifts')),
             findsOneWidget,
