@@ -5,6 +5,7 @@
 // three; the server still decides who may act.
 import 'package:go_router/go_router.dart';
 
+import '../../core/ui/unsaved_changes_guard.dart' show LeaveGuards;
 import '../../features/money/presentation/screens/customer_quote_editor_screen.dart';
 import '../../features/money/presentation/screens/customer_quote_screen.dart';
 import '../../features/money/presentation/screens/customer_quotes_screen.dart';
@@ -32,6 +33,7 @@ List<RouteBase> customerQuoteRoutes(RouteEnv env) {
     GoRoute(
       path: '/money/quotes/:id/edit',
       redirect: guard,
+      onExit: (_, _) => LeaveGuards.mayLeave(), // #4817 any way out asks as Back does
       builder: (context, state) =>
           CustomerQuoteEditorScreen(quoteId: state.pathParameters['id']!),
     ),

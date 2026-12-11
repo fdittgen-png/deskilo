@@ -19,6 +19,7 @@ import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
@@ -84,6 +85,29 @@ Future<void> _choose(WidgetTester tester, String key, String text) async {
 }
 
 void main() {
+  testWidgets('#4870: what is on hand, open beside the transfers, shows a move at once without Reload', (tester) async {
+    final w = _World();
+    await _open(tester, w, const Size(1440, 900));
+    final container = ProviderScope.containerOf(tester.element(find.byType(StockTransfersScreen)));
+    const filters = (workspaceId: 'ws-1', itemId: 'demo-item-mugs', locationId: 'demo-place-main');
+    final onHand = container.listen(stockOnHandWalkProvider(filters), (_, _) {});
+    addTearDown(onHand.close);
+    await _settle(tester);
+    String mainMugs() => onHand.read().rows.map((r) => r.quantity.text).join(',');
+    expect(mainMugs(), w.ledger.balance('demo-item-mugs', 'demo-place-main').text);
+
+    await tester.tap(find.byKey(const ValueKey('stock-move-open')));
+    await _settle(tester);
+    await _choose(tester, 'stock-move-item', 'Mugs');
+    await _choose(tester, 'stock-move-from', 'MAIN · Main store');
+    await _choose(tester, 'stock-move-to', 'MAIN-SHELF-A · Shelf A');
+    await tester.enterText(find.byKey(const ValueKey('stock-move-quantity')), '3');
+    await tester.tap(find.byKey(const ValueKey('stock-move-submit')));
+    await _settle(tester);
+
+    expect(mainMugs(), '33', reason: 'the 3 that moved are gone from MAIN on the page that was open');
+  });
+
   for (final (name, size) in [('phone', const Size(390, 844)), ('desk', const Size(1440, 900))]) {
     group('on a $name', () {
       testWidgets('the load that is on its way is visible, with what it still holds', (tester) async {
