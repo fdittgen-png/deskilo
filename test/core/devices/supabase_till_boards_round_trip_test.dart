@@ -68,13 +68,17 @@ void main() {
   test('the recorded run is the round trip: the board claims the code once, its second claim is refused, it reports a payment', () {
     final board = [
       for (final s in all)
-        if (s['by'] == 'board') (fn: s['fn'], answer: s['answer']! as Map<String, Object?>),
+        if (s['by'] == 'board')
+          (fn: s['fn'], answer: s['answer']! as Map<String, Object?>),
     ];
-    expect(board.map((b) => b.answer['ok'] == true ? b.answer['status'] ?? b.fn : b.answer['reason']), [
-      'pending_approval',
-      'pair_used',
-      'till_terminal_pending_report_v1',
-    ]);
+    expect(
+      board.map(
+        (b) => b.answer['ok'] == true
+            ? b.answer['status'] ?? b.fn
+            : b.answer['reason'],
+      ),
+      ['pending_approval', 'pair_used', 'till_terminal_pending_report_v1'],
+    );
   });
 
   test('the owner connects, approves and removes a board through the production adapter', () async {
@@ -133,7 +137,10 @@ void main() {
     final paired = (await boards.boards(ws)).single;
     expect(paired.status, TillBoardStatus.paired);
     final p = paired.pending!;
-    expect([p.amountMinor, p.currency, p.requestId], ['1250', 'EUR', '00000000-0000-4000-8000-445500000701']);
+    expect(
+      [p.amountMinor, p.currency, p.requestId],
+      ['1250', 'EUR', '00000000-0000-4000-8000-445500000701'],
+    );
     expect(paired.lastSeen, DateTime.utc(2026, 12, 3, 8, 2, 50, 504, 315));
     expect(waiting.pending, isNull, reason: 'before the report it kept none');
 
@@ -148,7 +155,11 @@ void main() {
       ),
       reason: 'another business\'s owner',
     );
-    expect(await boards.revoke(waiting.id), isTrue, reason: 'a board that keeps a payment stays removable');
+    expect(
+      await boards.revoke(waiting.id),
+      isTrue,
+      reason: 'a board that keeps a payment stays removable',
+    );
     expect(await boards.boards(ws), isEmpty);
     expect(
       await boards.revoke(waiting.id),

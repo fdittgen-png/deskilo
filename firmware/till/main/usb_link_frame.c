@@ -86,7 +86,7 @@ ulf_result_t ulf_decode(const uint8_t *in, size_t n, ulf_frame_t *out) {
     uint16_t c = (uint16_t)((body[ULF_HEADER + len] << 8) | body[ULF_HEADER + len + 1]);
     if (c != ulf_crc16(body, ULF_HEADER + len)) return ULF_E_CRC;
     if (body[0] != ULF_VERSION) return ULF_E_VERSION;
-    if (body[2] > ULF_ERROR) return ULF_E_KIND;
+    if (body[2] > ULF_ACCEPTED) return ULF_E_KIND;
     out->stream = body[1];
     out->kind = (ulf_kind_t)body[2];
     out->len = (uint16_t)len;

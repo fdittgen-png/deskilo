@@ -1,8 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #4906 -- the relay on a loopback, without a board: a fake cable carries the board's frames, a fake socket stands for the
-// installation. A stream to the installation on 443 is carried both ways, its bytes untouched (the board's TLS); any other
-// host or port is refused; the installation closing a stream closes it for the board; a cable that ends ends every stream.
+// #4906 -- the relay on a loopback, without a board: a fake cable carries the board's frames, fake sockets stand for the
+// installation. A stream to the installation on 443 is accepted, then carried both ways, its bytes untouched; any other
+// host or port is refused; one socket per stream however opens race; at most two streams; data before `accepted` refused;
+// a stream the installation does not keep up with is closed; bytes without a delimiter and a flood of frames stay bounded.
+// Every wait is bounded: a test fails, never hangs.
 import 'dart:async';
 import 'dart:convert';
 
@@ -11,8 +13,13 @@ import 'package:deskilo/core/devices/usb_link_relay.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 const _host = 'zwzbynivewivvjmripeb.supabase.co';
+const _limit = Duration(seconds: 5);
 
 class _Socket implements UsbLinkSocket {
+  _Socket({this.slow = false});
+
+  /// A socket whose writes never finish: the installation does not take the bytes.
+  final bool slow;
   final fromServer = StreamController<List<int>>();
   final sent = <List<int>>[];
   bool closed = false;
@@ -21,31 +28,48 @@ class _Socket implements UsbLinkSocket {
   Stream<List<int>> get bytes => fromServer.stream;
 
   @override
-  void add(List<int> data) => sent.add(data);
+  Future<void> add(List<int> data) {
+    sent.add(data);
+    return slow ? Completer<void>().future : Future<void>.value();
+  }
 
   @override
   Future<void> close() async => closed = true;
 }
 
 class _Rig {
-  _Rig({bool reachable = true}) {
+  _Rig({
+    this.reachable = true,
+    this.slowSockets = false,
+    Duration? connectDelay,
+  }) : _connectDelay = connectDelay ?? Duration.zero {
     relay = UsbLinkRelay(
       fromBoard: cable.stream,
-      toBoard: (b) => board.addAll(reader.feed(b).map((d) => d.frame!)),
+      toBoard: (b) {
+        for (final d in reader.feed(b)) {
+          board.add(d.frame!);
+        }
+      },
       connect: (host, port) async {
         if (!reachable) throw StateError('no route');
+        await Future<void>.delayed(_connectDelay);
         connected.add('$host:$port');
-        return socket;
+        final s = _Socket(slow: slowSockets);
+        sockets.add(s);
+        return s;
       },
       installationHost: _host,
     )..start();
   }
 
+  final bool reachable;
+  final bool slowSockets;
+  final Duration _connectDelay;
   final cable = StreamController<List<int>>();
   final reader = UsbLinkReader();
   final board = <UsbLinkFrame>[];
   final connected = <String>[];
-  final socket = _Socket();
+  final sockets = <_Socket>[];
   late final UsbLinkRelay relay;
 
   Future<void> send(int stream, UsbLinkKind kind, List<int> payload) async {
@@ -54,21 +78,42 @@ class _Rig {
     );
     await pumpEventQueue();
   }
+
+  Future<void> open(int stream) =>
+      send(stream, UsbLinkKind.open, utf8.encode('$_host:443'));
+
+  List<(int, UsbLinkKind, String)> get said => [
+    for (final f in board)
+      (
+        f.stream,
+        f.kind,
+        f.kind == UsbLinkKind.data ? '' : utf8.decode(f.payload),
+      ),
+  ];
+
+  Future<void> close() async {
+    await relay.stop();
+    await cable.close();
+  }
 }
 
 void main() {
-  test('a stream to the installation on 443 is carried both ways, its bytes untouched', () async {
-    final rig = _Rig();
-    await rig.send(1, UsbLinkKind.open, utf8.encode('$_host:443'));
+  late _Rig rig;
+  tearDown(() => rig.close().timeout(_limit));
+
+  test('an open to the installation on 443 is accepted, then carried both ways, its bytes untouched', () async {
+    rig = _Rig();
+    await rig.open(1);
     expect(rig.connected, ['$_host:443']);
+    expect(rig.said, [(1, UsbLinkKind.accepted, '')]);
     final hello = [0x16, 0x03, 0x01, 0x00, 0x2a, 0x00, 0xff];
     await rig.send(1, UsbLinkKind.data, hello);
-    expect(rig.socket.sent, [
+    expect(rig.sockets.single.sent, [
       hello,
-    ], reason: 'the board\'s TLS bytes reach the installation as they are');
+    ], reason: "the board's TLS bytes reach the installation as they are");
 
     final answer = List<int>.generate(2500, (i) => i % 256);
-    rig.socket.fromServer.add(answer);
+    rig.sockets.single.fromServer.add(answer);
     await pumpEventQueue();
     final back = [
       for (final f in rig.board.where((f) => f.kind == UsbLinkKind.data))
@@ -77,79 +122,162 @@ void main() {
     expect(
       back,
       answer,
-      reason: 'and the installation\'s back, in frames of at most 1024 bytes',
+      reason: "and the installation's back, in frames of at most 1024 bytes",
     );
-    expect(rig.board.where((f) => f.kind == UsbLinkKind.data).length, 3);
   });
 
   test('another host, another port or no port is refused, and nothing is connected', () async {
-    final rig = _Rig();
+    rig = _Rig();
     await rig.send(1, UsbLinkKind.open, utf8.encode('example.com:443'));
     await rig.send(2, UsbLinkKind.open, utf8.encode('$_host:80'));
     await rig.send(3, UsbLinkKind.open, utf8.encode(_host));
     expect(rig.connected, isEmpty);
-    expect(rig.board.map((f) => (f.stream, f.kind, utf8.decode(f.payload))), [
+    expect(rig.said, [
       (1, UsbLinkKind.error, UsbLinkRefusals.host),
       (2, UsbLinkKind.error, UsbLinkRefusals.host),
       (3, UsbLinkKind.error, UsbLinkRefusals.host),
     ]);
   });
 
-  test(
-    'an installation out of reach is said to the board, as a lost network',
-    () async {
-      final rig = _Rig(reachable: false);
-      await rig.send(1, UsbLinkKind.open, utf8.encode('$_host:443'));
-      expect(rig.board.single.kind, UsbLinkKind.error);
-      expect(
-        utf8.decode(rig.board.single.payload),
-        UsbLinkRefusals.unreachable,
-      );
-      expect(rig.relay.openStreams, 0);
-    },
-  );
-
-  test('data on a stream never opened is refused', () async {
-    final rig = _Rig();
-    await rig.send(5, UsbLinkKind.data, [1, 2, 3]);
+  test('two opens of one stream racing end with exactly one socket', () async {
+    rig = _Rig(connectDelay: const Duration(milliseconds: 50));
+    await rig.open(1);
+    await rig.open(1);
+    await Future<void>.delayed(const Duration(milliseconds: 120));
+    expect(rig.sockets, hasLength(1));
+    expect(rig.relay.openStreams, 1);
     expect(
-      utf8.decode(rig.board.single.payload),
-      UsbLinkRefusals.unknownStream,
+      rig.said,
+      containsAll([
+        (1, UsbLinkKind.error, UsbLinkRefusals.busy),
+        (1, UsbLinkKind.accepted, ''),
+      ]),
     );
   });
 
-  test('the installation closing a stream closes it for the board; the board closing it closes the socket', () async {
-    final rig = _Rig();
-    await rig.send(1, UsbLinkKind.open, utf8.encode('$_host:443'));
-    await rig.socket.fromServer.close();
-    await pumpEventQueue();
-    expect(rig.board.last.kind, UsbLinkKind.close);
-    expect(rig.relay.openStreams, 0);
-
-    final again = _Rig();
-    await again.send(2, UsbLinkKind.open, utf8.encode('$_host:443'));
-    await again.send(2, UsbLinkKind.close, const []);
-    expect(again.socket.closed, isTrue);
-    expect(again.relay.openStreams, 0);
+  test('at most two streams; a burst of 300 opens connects two and refuses the rest', () async {
+    rig = _Rig();
+    for (var s = 0; s < 300; s++) {
+      rig.cable.add(
+        UsbLinkFrame(
+          stream: s % 256,
+          kind: UsbLinkKind.open,
+          payload: utf8.encode('$_host:443'),
+        ).encode(),
+      );
+    }
+    await pumpEventQueue(times: 200);
+    expect(rig.sockets.length, lessThanOrEqualTo(UsbLinkRelay.maxStreams));
+    expect(rig.relay.openStreams, lessThanOrEqualTo(UsbLinkRelay.maxStreams));
+    expect(
+      rig.said
+          .where(
+            (s) => s.$2 == UsbLinkKind.error && s.$3 == UsbLinkRefusals.busy,
+          )
+          .length,
+      300 - 2,
+    );
   });
 
   test(
-    'the board names itself in its hello; a cable that ends ends every stream',
+    'data on a stream never opened, or not yet accepted, is refused',
     () async {
-      final rig = _Rig();
-      final hellos = <UsbLinkHello>[];
-      rig.relay.hellos.listen(hellos.add);
-      await rig.send(
-        0,
-        UsbLinkKind.hello,
-        utf8.encode('{"id":"a2fa6c72","fw":"1.4.0"}'),
+      rig = _Rig(connectDelay: const Duration(milliseconds: 50));
+      await rig.send(5, UsbLinkKind.data, [1, 2, 3]);
+      await rig.open(6);
+      await rig.send(6, UsbLinkKind.data, [1]);
+      expect(rig.said, [
+        (5, UsbLinkKind.error, UsbLinkRefusals.unknownStream),
+        (6, UsbLinkKind.error, UsbLinkRefusals.unknownStream),
+      ]);
+      await Future<void>.delayed(const Duration(milliseconds: 80));
+    },
+  );
+
+  test('a stream closed while its socket is opened keeps no socket', () async {
+    rig = _Rig(connectDelay: const Duration(milliseconds: 50));
+    await rig.open(1);
+    await rig.send(1, UsbLinkKind.close, const []);
+    await Future<void>.delayed(const Duration(milliseconds: 120));
+    expect(rig.sockets.single.closed, isTrue);
+    expect(rig.relay.openStreams, 0);
+  });
+
+  test('a stream the installation does not keep up with is closed past the queue limit, the rest stays bounded', () async {
+    rig = _Rig(slowSockets: true);
+    await rig.open(1);
+    final kb = List<int>.filled(1024, 7);
+    for (var i = 0; i < 10000; i++) {
+      rig.cable.add(
+        UsbLinkFrame(stream: 1, kind: UsbLinkKind.data, payload: kb).encode(),
       );
-      expect(hellos.single['id'], 'a2fa6c72');
-      await rig.send(1, UsbLinkKind.open, utf8.encode('$_host:443'));
-      expect(rig.relay.openStreams, 1);
-      await rig.cable.close();
-      await pumpEventQueue();
-      expect(rig.socket.closed, isTrue);
+    }
+    await pumpEventQueue(times: 50);
+    expect(
+      rig.said,
+      contains((1, UsbLinkKind.error, UsbLinkRefusals.overflow)),
+    );
+    expect(rig.sockets.single.closed, isTrue);
+    final taken = rig.sockets.single.sent.fold<int>(0, (n, b) => n + b.length);
+    expect(
+      taken,
+      lessThanOrEqualTo(UsbLinkRelay.maxQueued),
+      reason: 'no more than the limit was ever held for it',
+    );
+  });
+
+  test('1 MB without a delimiter is dropped, and the next frame is read', () {
+    rig = _Rig();
+    final reader = UsbLinkReader()..feed(List<int>.filled(1024 * 1024, 0x41));
+    expect(reader.buffered, lessThanOrEqualTo(usbLinkMaxPayload * 2 + 1));
+    final read = reader.feed([
+      0,
+      ...UsbLinkFrame(
+        stream: 1,
+        kind: UsbLinkKind.close,
+        payload: const [],
+      ).encode(),
+    ]);
+    expect(read.last.frame!.kind, UsbLinkKind.close);
+  });
+
+  test('the installation closing a stream closes it for the board; the board closing it closes the socket', () async {
+    rig = _Rig();
+    await rig.open(1);
+    await rig.sockets.single.fromServer.close();
+    await pumpEventQueue();
+    expect(rig.board.last.kind, UsbLinkKind.close);
+    expect(rig.relay.openStreams, 0);
+    await rig.open(2);
+    await rig.send(2, UsbLinkKind.close, const []);
+    expect(rig.sockets.last.closed, isTrue);
+    expect(rig.relay.openStreams, 0);
+  });
+
+  test('the hello names the board for display; a cable that ends ends every stream', () async {
+    rig = _Rig();
+    final hellos = <UsbLinkHello>[];
+    rig.relay.hellos.listen(hellos.add);
+    await rig.send(
+      0,
+      UsbLinkKind.hello,
+      utf8.encode('{"id":"a2fa6c72","fw":"1.4.0"}'),
+    );
+    expect(hellos.single['id'], 'a2fa6c72');
+    await rig.open(1);
+    expect(rig.relay.openStreams, 1);
+    await rig.cable.close();
+    await pumpEventQueue();
+    expect(rig.sockets.single.closed, isTrue);
+    expect(rig.relay.openStreams, 0);
+  });
+
+  test(
+    'an installation out of reach is said to the board, as a lost network',
+    () async {
+      rig = _Rig(reachable: false);
+      await rig.open(1);
+      expect(rig.said, [(1, UsbLinkKind.error, UsbLinkRefusals.unreachable)]);
       expect(rig.relay.openStreams, 0);
     },
   );

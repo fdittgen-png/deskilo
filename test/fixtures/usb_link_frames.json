@@ -6,7 +6,8 @@
   "open": 1,
   "data": 2,
   "close": 3,
-  "error": 4
+  "error": 4,
+  "accepted": 5
  },
  "valid": [
   {
@@ -57,6 +58,13 @@
    "kind": 2,
    "payload_hex": "",
    "wire_hex": "0401030201034ee100"
+  },
+  {
+   "name": "open accepted",
+   "stream": 1,
+   "kind": 5,
+   "payload_hex": "",
+   "wire_hex": "040101050103261900"
   },
   {
    "name": "longest payload",

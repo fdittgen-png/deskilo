@@ -6,7 +6,7 @@
 // format (firmware/till/main/usb_link_frame.c); test/fixtures/usb_link_frames.json holds the vectors both pass.
 import 'dart:typed_data';
 
-import 'package:meta/meta.dart' show immutable;
+import 'package:meta/meta.dart' show immutable, visibleForTesting;
 
 /// The format's version; a frame of another one is refused.
 const int usbLinkVersion = 1;
@@ -16,8 +16,9 @@ const int usbLinkMaxPayload = 1024;
 
 const int _header = 5;
 
-/// What a frame says: the board names itself, a stream is opened to the installation, bytes on it, its end, a refusal.
-enum UsbLinkKind { hello, open, data, close, error }
+/// What a frame says: the board names itself, a stream is opened to the installation, bytes on it, its end, a refusal,
+/// and the app's answer that it opened the stream (the board sends on a stream only after it).
+enum UsbLinkKind { hello, open, data, close, error, accepted }
 
 /// Why bytes between two delimiters are not a frame.
 enum UsbLinkRefusal { cobs, length, crc, version, kind }
@@ -147,6 +148,10 @@ Uint8List? _cobsDecode(List<int> input) {
 /// bytes that are not a frame (a start lost, a byte flipped) are reported once and skipped.
 class UsbLinkReader {
   final List<int> _pending = [];
+
+  /// The bytes held for the frame being read: never more than a frame can hold, whatever arrives without a delimiter.
+  @visibleForTesting
+  int get buffered => _pending.length;
 
   /// The frames and refusals that [bytes] completed, in order.
   List<UsbLinkDecoded> feed(List<int> bytes) {
