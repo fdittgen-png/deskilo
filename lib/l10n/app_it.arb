@@ -5848,6 +5848,7 @@
   "devicePairingLayoutOver": "Il layout della sua cassa è più grande di quanto mostra un terminale ({pages, plural, one{{pages} pagina} other{{pages} pagine}}, {keys, plural, one{{keys} tasto} other{{keys} tasti}} per pagina): il terminale tiene il suo ultimo layout.",
   "devicePairingNeedsFirmware": "Questo dispositivo ha bisogno del nuovo firmware prima di poter essere collegato.",
   "devicePairingNoContact": "Nessun contatto finora",
+  "devicePairingNoLink": "Questa scheda non può ancora raggiungere la Sua attività: non ha Wi-Fi, e una scheda collegata via USB non può ancora essere connessa. Non viene dato alcun codice di connessione, perché la scheda non potrebbe usarlo.",
   "devicePairingNoTill": "Aggiunga prima una cassa: un dispositivo serve una cassa.",
   "devicePairingNone": "Nessun terminale di cassa è ancora collegato a questa attività.",
   "devicePairingNotOwner": "Solo il titolare dell'attività collega, approva o rimuove un dispositivo.",

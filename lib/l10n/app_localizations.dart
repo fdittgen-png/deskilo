@@ -15823,6 +15823,12 @@ abstract class AppLocalizations {
   /// **'No contact yet'**
   String get devicePairingNoContact;
 
+  /// #4906 Settings › Devices: a scanned board of a kind with no link the app can use (no Wi-Fi; USB not available yet)
+  ///
+  /// In en, this message translates to:
+  /// **'This board cannot reach your business yet: it has no Wi-Fi, and a board connected by USB cannot be connected yet. No connection code is given, since the board could not use it.'**
+  String get devicePairingNoLink;
+
   /// #4454 Settings › Devices: the till boards stored, approved and removed, and the code that connects one
   ///
   /// In en, this message translates to:

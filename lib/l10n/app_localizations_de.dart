@@ -10112,6 +10112,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get devicePairingNoContact => 'Noch kein Kontakt';
 
   @override
+  String get devicePairingNoLink =>
+      'Diese Platine kann Ihr Unternehmen noch nicht erreichen: Sie hat kein WLAN, und eine per USB angeschlossene Platine kann noch nicht verbunden werden. Es wird kein Verbindungscode vergeben, da die Platine ihn nicht verwenden könnte.';
+
+  @override
   String get devicePairingNoTill =>
       'Legen Sie zuerst eine Kasse an: Ein Gerät dient einer Kasse.';
 

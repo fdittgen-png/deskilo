@@ -29,6 +29,7 @@
   "devicePairingWithdraw": "Retirar el código",
   "devicePairingScanToConnect": "Para conectar este dispositivo, escanee su código QR.",
   "devicePairingNeedsFirmware": "Este dispositivo necesita el nuevo firmware antes de poder conectarse.",
+  "devicePairingNoLink": "Esta placa todavía no puede llegar a su negocio: no tiene wifi, y una placa conectada por USB todavía no se puede conectar. No se da ningún código de conexión, ya que la placa no podría usarlo.",
   "devicePairingNotOwner": "Solo el propietario de la empresa conecta, aprueba o quita un dispositivo.",
   "devicePairingTillInactive": "Esta caja no está activa: elija otra.",
   "devicePairingWrongFingerprint": "La huella no corresponde a este dispositivo.",

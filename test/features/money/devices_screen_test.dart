@@ -656,6 +656,17 @@ void main() {
         expect(find.byKey(const ValueKey('device-pairing-needs-firmware')), findsOneWidget);
         expect(find.byKey(const ValueKey('device-pairing-get-code')), findsNothing);
       });
+
+      testWidgets('#4906 a board with no link the app can use is named, and no code is given it could not use', (tester) async {
+        late ValueChanged<String> emit;
+        await _pump(tester, size, camera: true, onCamera: (e) => emit = e, connect: true);
+        emit(_qr.replaceFirst('board=ideaspark_st7789_v1', 'board=elecrow_p4_101_v1'));
+        await tester.pumpAndSettle();
+        expect(find.byKey(const ValueKey('device-pairing-found')), findsOneWidget, reason: 'the board is named');
+        expect(find.text(_l10n.devicePairingNoLink), findsOneWidget);
+        expect(find.byKey(const ValueKey('device-pairing-get-code')), findsNothing);
+        expect(find.byKey(const ValueKey('device-pairing-till')), findsNothing, reason: 'no till is asked for');
+      });
     });
   }
 }

@@ -13281,6 +13281,10 @@
   "@devicePairingNoContact": {
     "description": "#4455 Settings › Devices: a till board the server has not heard from yet"
   },
+  "devicePairingNoLink": "This board cannot reach your business yet: it has no Wi-Fi, and a board connected by USB cannot be connected yet. No connection code is given, since the board could not use it.",
+  "@devicePairingNoLink": {
+    "description": "#4906 Settings › Devices: a scanned board of a kind with no link the app can use (no Wi-Fi; USB not available yet)"
+  },
   "devicePairingNoTill": "Add a till first: a board serves one till.",
   "@devicePairingNoTill": {
     "description": "#4454 Settings › Devices: the till boards stored, approved and removed, and the code that connects one"

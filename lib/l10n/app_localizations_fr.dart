@@ -10126,6 +10126,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get devicePairingNoContact => 'Aucun contact pour l\'instant';
 
   @override
+  String get devicePairingNoLink =>
+      'Cette carte ne peut pas encore joindre votre entreprise : elle n\'a pas de Wi-Fi, et une carte reliée en USB ne peut pas encore être connectée. Aucun code de connexion n\'est donné, puisque la carte ne pourrait pas l\'utiliser.';
+
+  @override
   String get devicePairingNoTill =>
       'Ajoutez d\'abord une caisse : un appareil sert une caisse.';
 

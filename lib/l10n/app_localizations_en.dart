@@ -10018,6 +10018,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get devicePairingNoContact => 'No contact yet';
 
   @override
+  String get devicePairingNoLink =>
+      'This board cannot reach your business yet: it has no Wi-Fi, and a board connected by USB cannot be connected yet. No connection code is given, since the board could not use it.';
+
+  @override
   String get devicePairingNoTill =>
       'Add a till first: a board serves one till.';
 

@@ -1,6 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:meta/meta.dart' show immutable;
 
+/// #4906 -- how a board reaches the server to claim its connection code and then work: its own Wi-Fi, or (to come) a USB
+/// cable to a computer that carries its traffic.
+enum BoardLink { wifi, usb }
+
 /// #4466 — the till boards this app knows, in the order of the profile number the readable code carries (the board's
 /// `BOARD_PROFILE_CODE`, firmware/till/main/board.h).
 enum BoardProfile {
@@ -11,9 +15,17 @@ enum BoardProfile {
   e32r28t('lcdwiki_e32r28t_v1', 'LCDwiki E32R28T', 320, 240),
   // #4675 -- the 10.1 in Elecrow CrowPanel Advance (ESP32-P4): the readable code's fourth and last profile value, so a fifth
   // board widens the code first
-  crowpanelP4('elecrow_p4_101_v1', 'Elecrow CrowPanel Advance 10.1', 1024, 600);
+  // #4906 -- no link the app can use yet: the owner's board has no working Wi-Fi, and a board on USB is not connected yet
+  crowpanelP4('elecrow_p4_101_v1', 'Elecrow CrowPanel Advance 10.1', 1024, 600, links: {});
 
-  const BoardProfile(this.key, this.model, this.screenWidth, this.screenHeight, {this.hasTouch = true});
+  const BoardProfile(
+    this.key,
+    this.model,
+    this.screenWidth,
+    this.screenHeight, {
+    this.hasTouch = true,
+    this.links = const {BoardLink.wifi},
+  });
 
   /// The profile's name in the QR (`board=`).
   final String key;
@@ -23,6 +35,10 @@ enum BoardProfile {
 
   /// #4600 -- its screen as the firmware holds it, in pixels (`BOARD_LCD_W` x `BOARD_LCD_H`, board.h): wide or tall.
   final int screenWidth, screenHeight;
+
+  /// #4906 -- the links this kind of board reaches the server by. None: no connection code is given to it, since nothing
+  /// on the board could claim one.
+  final Set<BoardLink> links;
 
   /// #4734 -- whether a connection code is typed on the board (`BOARD_HAS_TOUCH`); a board without a touchscreen
   /// claims the code by itself.

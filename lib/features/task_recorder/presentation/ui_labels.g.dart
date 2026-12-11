@@ -5163,6 +5163,7 @@ Map<String, _Getter> _part10() => {
   'deploymentToDev': (l) => l.deploymentToDev,
   'devicePairingApprove': (l) => l.devicePairingApprove,
   'devicePairingNoContact': (l) => l.devicePairingNoContact,
+  'devicePairingNoLink': (l) => l.devicePairingNoLink,
   'devicePairingPriceTagNoItem': (l) => l.devicePairingPriceTagNoItem,
   'devicesColContact': (l) => l.devicesColContact,
   'directoryApproximate': (l) => l.directoryApproximate,

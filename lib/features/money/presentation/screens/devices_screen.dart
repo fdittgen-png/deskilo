@@ -325,6 +325,8 @@ class _FoundState extends ConsumerState<_Found> {
     final l10n = context.l10n;
     if (code.id == null) return Text(l10n.devicePairingScanToConnect, key: const ValueKey('device-pairing-scan-to-connect'));
     if (!code.connectable) return Text(l10n.devicePairingNeedsFirmware, key: const ValueKey('device-pairing-needs-firmware'));
+    // #4906 -- a board with no link to the server could never claim a code: none is given, and it is said why
+    if (code.profile.links.isEmpty) return Text(l10n.devicePairingNoLink, key: const ValueKey('device-pairing-no-link'));
     if (workspaceId == null) return const SizedBox.shrink();
     if (_given case final given?) {
       return _GivenCode(

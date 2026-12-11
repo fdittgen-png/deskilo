@@ -10078,6 +10078,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get devicePairingNoContact => 'Aún sin contacto';
 
   @override
+  String get devicePairingNoLink =>
+      'Esta placa todavía no puede llegar a su negocio: no tiene wifi, y una placa conectada por USB todavía no se puede conectar. No se da ningún código de conexión, ya que la placa no podría usarlo.';
+
+  @override
   String get devicePairingNoTill =>
       'Añada primero una caja: un dispositivo sirve a una caja.';
 

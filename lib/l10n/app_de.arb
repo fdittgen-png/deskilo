@@ -5848,6 +5848,7 @@
   "devicePairingLayoutOver": "Das Layout seiner Kasse ist größer, als ein Terminal zeigt ({pages, plural, one{{pages} Seite} other{{pages} Seiten}}, {keys, plural, one{{keys} Taste} other{{keys} Tasten}} je Seite): das Terminal behält sein letztes Layout.",
   "devicePairingNeedsFirmware": "Dieses Gerät braucht die neue Firmware, bevor es verbunden werden kann.",
   "devicePairingNoContact": "Noch kein Kontakt",
+  "devicePairingNoLink": "Diese Platine kann Ihr Unternehmen noch nicht erreichen: Sie hat kein WLAN, und eine per USB angeschlossene Platine kann noch nicht verbunden werden. Es wird kein Verbindungscode vergeben, da die Platine ihn nicht verwenden könnte.",
   "devicePairingNoTill": "Legen Sie zuerst eine Kasse an: Ein Gerät dient einer Kasse.",
   "devicePairingNone": "Mit diesem Unternehmen ist noch kein Kassenterminal verbunden.",
   "devicePairingNotOwner": "Nur der Inhaber des Unternehmens verbindet, gibt frei oder entfernt ein Gerät.",

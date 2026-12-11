@@ -10083,6 +10083,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get devicePairingNoContact => 'Nessun contatto finora';
 
   @override
+  String get devicePairingNoLink =>
+      'Questa scheda non può ancora raggiungere la Sua attività: non ha Wi-Fi, e una scheda collegata via USB non può ancora essere connessa. Non viene dato alcun codice di connessione, perché la scheda non potrebbe usarlo.';
+
+  @override
   String get devicePairingNoTill =>
       'Aggiunga prima una cassa: un dispositivo serve una cassa.';
 

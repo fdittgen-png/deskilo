@@ -29,6 +29,7 @@
   "devicePairingWithdraw": "Code zurückziehen",
   "devicePairingScanToConnect": "Um dieses Gerät zu verbinden, scannen Sie seinen QR-Code.",
   "devicePairingNeedsFirmware": "Dieses Gerät braucht die neue Firmware, bevor es verbunden werden kann.",
+  "devicePairingNoLink": "Diese Platine kann Ihr Unternehmen noch nicht erreichen: Sie hat kein WLAN, und eine per USB angeschlossene Platine kann noch nicht verbunden werden. Es wird kein Verbindungscode vergeben, da die Platine ihn nicht verwenden könnte.",
   "devicePairingNotOwner": "Nur der Inhaber des Unternehmens verbindet, gibt frei oder entfernt ein Gerät.",
   "devicePairingTillInactive": "Diese Kasse ist nicht aktiv: Wählen Sie eine andere.",
   "devicePairingWrongFingerprint": "Der Fingerabdruck passt nicht zu diesem Gerät.",

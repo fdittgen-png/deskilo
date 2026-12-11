@@ -5848,6 +5848,7 @@
   "devicePairingLayoutOver": "El diseño de su caja es más grande de lo que muestra un terminal ({pages, plural, one{{pages} página} other{{pages} páginas}}, {keys, plural, one{{keys} tecla} other{{keys} teclas}} por página): el terminal conserva su último diseño.",
   "devicePairingNeedsFirmware": "Este dispositivo necesita el nuevo firmware antes de poder conectarse.",
   "devicePairingNoContact": "Aún sin contacto",
+  "devicePairingNoLink": "Esta placa todavía no puede llegar a su negocio: no tiene wifi, y una placa conectada por USB todavía no se puede conectar. No se da ningún código de conexión, ya que la placa no podría usarlo.",
   "devicePairingNoTill": "Añada primero una caja: un dispositivo sirve a una caja.",
   "devicePairingNone": "Todavía no hay ningún terminal de caja conectado a esta empresa.",
   "devicePairingNotOwner": "Solo el propietario de la empresa conecta, aprueba o quita un dispositivo.",

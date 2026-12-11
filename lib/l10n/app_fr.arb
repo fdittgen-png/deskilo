@@ -5848,6 +5848,7 @@
   "devicePairingLayoutOver": "La disposition de sa caisse est plus grande que ce qu'un terminal affiche ({pages, plural, one{{pages} page} other{{pages} pages}}, {keys, plural, one{{keys} touche} other{{keys} touches}} par page) : le terminal garde sa dernière disposition.",
   "devicePairingNeedsFirmware": "Cet appareil a besoin du nouveau micrologiciel avant de pouvoir être relié.",
   "devicePairingNoContact": "Aucun contact pour l'instant",
+  "devicePairingNoLink": "Cette carte ne peut pas encore joindre votre entreprise : elle n'a pas de Wi-Fi, et une carte reliée en USB ne peut pas encore être connectée. Aucun code de connexion n'est donné, puisque la carte ne pourrait pas l'utiliser.",
   "devicePairingNoTill": "Ajoutez d'abord une caisse : un appareil sert une caisse.",
   "devicePairingNone": "Aucun terminal de caisse n'est encore relié à cette entreprise.",
   "devicePairingNotOwner": "Seul le propriétaire de l'entreprise relie, approuve ou retire un appareil.",
