@@ -81,6 +81,11 @@ Set<Enum> tillShownOnEveryPage(TillLayout layout, {required double width, requir
         })
     .reduce((a, b) => a.intersection(b));
 
+/// #4820 -- whether some page of [layout] has a key of an item in [sold]. A layout whose category pages hold no such key
+/// sells (#4543) yet offers nothing to ring up.
+bool tillLayoutKeysAnItem(TillLayout layout, Set<String> sold) =>
+    layout.pages.any((p) => p.grids.values.any((g) => g.cells.any((c) => sold.contains(c.itemId))));
+
 /// Whether a page of [layout] has a scan cell, where the till's scan field goes instead of above the keys.
 bool tillLayoutHasScanCell(TillLayout layout) =>
     layout.pages.any((p) => p.grids.values.any((g) => g.cells.any((c) => c.kind == TillWidgetKind.scanField)));

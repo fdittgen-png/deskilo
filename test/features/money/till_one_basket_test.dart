@@ -12,7 +12,9 @@ import 'package:deskilo/core/demo/data/demo_till.dart';
 import 'package:deskilo/core/demo/data/demo_till_drawer.dart';
 import 'package:deskilo/core/demo/data/demo_till_layouts.dart';
 import 'package:deskilo/features/money/domain/service_item.dart';
-import 'package:deskilo/features/money/providers/money_providers.dart' show servicesProvider;
+import 'package:deskilo/features/money/domain/till_layout.dart';
+import 'package:deskilo/features/money/providers/money_providers.dart'
+    show servicesProvider;
 import 'package:deskilo/features/money/providers/till_drawer_providers.dart';
 import 'package:deskilo/features/money/providers/till_layout_providers.dart';
 import 'package:deskilo/features/money/providers/till_providers.dart';
@@ -46,7 +48,11 @@ Finder _key(String label) => find.descendant(
   matching: find.widgetWithText(FilledButton, label),
 );
 
-Future<void> _openFront(WidgetTester tester, Size size) async {
+Future<void> _openFront(
+  WidgetTester tester,
+  Size size, {
+  DemoTillLayouts? layouts,
+}) async {
   final drawer = DemoTillDrawer();
   await tester.runAsync(
     () => drawer.openSession(
@@ -77,12 +83,20 @@ Future<void> _openFront(WidgetTester tester, Size size) async {
       ),
       tillDrawerPortProvider.overrideWithValue(drawer),
       tillSessionsEnabledProvider.overrideWithValue(true),
-      tillLayoutPortProvider.overrideWithValue(DemoTillLayouts()..seed()),
+      tillLayoutPortProvider.overrideWithValue(
+        layouts ?? (DemoTillLayouts()..seed()),
+      ),
       tillLayoutsOnProvider.overrideWithValue(true),
       // the business's price of the mugs (#4874 adds the Demo's shop goods to its services)
       servicesProvider.overrideWith(
         (ref) async => const [
-          ServiceItem(id: 'demo-item-mugs', workspaceId: 'ws-1', name: 'Mugs', priceCents: 1200, active: true),
+          ServiceItem(
+            id: 'demo-item-mugs',
+            workspaceId: 'ws-1',
+            name: 'Mugs',
+            priceCents: 1200,
+            active: true,
+          ),
         ],
       ),
     ],
@@ -166,4 +180,61 @@ void main() {
       },
     );
   }
+
+  testWidgets(
+    'a layout whose category pages key no item says so, and where items and their keys are added',
+    (tester) async {
+      TillGrid grid(List<TillCell> cells) =>
+          TillGrid(cols: 4, rows: 8, cells: cells);
+      final bare = TillLayout(
+        name: 'Bare',
+        pages: [
+          TillPage(
+            name: 'Sale',
+            grids: {
+              TillLayoutSize.phone: grid([
+                TillCell(
+                  kindWire: TillWidgetKind.categoryKey.wire,
+                  col: 0,
+                  row: 0,
+                  params: tillCategoryKeyParams(1, 'Drinks'),
+                ),
+              ]),
+            },
+          ),
+          TillPage(
+            name: 'Drinks',
+            grids: {TillLayoutSize.phone: grid(const [])},
+          ),
+        ],
+      );
+      final layouts = DemoTillLayouts();
+      await tester.runAsync(() async {
+        final v = await layouts.save(
+          'ws-1',
+          requestId: 'bare-save',
+          tillId: 'demo-till-front',
+          layout: bare,
+          expectedVersion: 0,
+        );
+        await layouts.publish(
+          'ws-1',
+          requestId: 'bare-publish',
+          tillId: 'demo-till-front',
+          expectedVersion: v,
+        );
+      });
+      await _openFront(tester, const Size(390, 844), layouts: layouts);
+      expect(
+        find.byKey(const ValueKey('till-layout-keys')),
+        findsOneWidget,
+        reason: 'the layout sells by its category key',
+      );
+      expect(
+        find.text(_en.tillLayoutNothingToSell),
+        findsOneWidget,
+        reason: '#4820: said, with where to add',
+      );
+    },
+  );
 }

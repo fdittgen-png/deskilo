@@ -5310,6 +5310,7 @@ const Set<String> uiKeys = {
   'till-layout-laid-out',
   'till-layout-load-new',
   'till-layout-new',
+  'till-layout-nothing-to-sell',
   'till-layout-orientation',
   'till-layout-preview',
   'till-layout-preview-toggle',

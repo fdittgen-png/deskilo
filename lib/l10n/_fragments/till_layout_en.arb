@@ -395,6 +395,10 @@
   "@tillLayoutNewPublished": {
     "description": "#4448 part B: tillLayoutNewPublished — shown above the till keys once the sale is closed, when a newer layout is published."
   },
+  "tillLayoutNothingToSell": "No key of this till's layout sells an item. Add item keys to the layout (Till, then Layout), or add items in the stock.",
+  "@tillLayoutNothingToSell": {
+    "description": "#4820 above the till's keys: its published layout keys no item the business sells (its category pages hold none)"
+  },
   "tillLayoutLoadNew": "Load the new layout",
   "@tillLayoutLoadNew": {
     "description": "#4448 part B: tillLayoutLoadNew — shown above the till keys once the sale is closed, when a newer layout is published."

@@ -127,7 +127,9 @@ class _TillKeysOrLayoutState extends ConsumerState<TillKeysOrLayout> {
       laid ?? generated,
       scanInside: laid != null && tillLayoutHasScanCell(laid.layout),
       banner: !shown.offerNew
-          ? null
+          ? (laid != null && laid.extras.passes.isEmpty && !tillLayoutKeysAnItem(laid.layout, {for (final k in laid.items) k.id})
+              ? const TillLayoutNothingToSell()
+              : null)
           : MaterialBanner(
               key: const ValueKey('till-layout-new'),
               content: Text(context.l10n.tillLayoutNewPublished),
