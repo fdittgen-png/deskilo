@@ -10015,11 +10015,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'This board needs the new firmware before it can be connected.';
 
   @override
-  String get devicePairingNoContact => 'No contact yet';
+  String get devicePairingNetworkByUsb =>
+      'This board takes its Wi-Fi network only over its USB cable: if it is not on your network yet, connect it to a computer by USB and run the till setup tool first. The connection code works once the board is online.';
 
   @override
-  String get devicePairingNoLink =>
-      'This board cannot reach your business yet: it has no Wi-Fi, and a board connected by USB cannot be connected yet. No connection code is given, since the board could not use it.';
+  String get devicePairingNoContact => 'No contact yet';
 
   @override
   String get devicePairingNoTill =>
@@ -10216,6 +10216,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get devicePairingTypeHelper =>
       'The 10 characters beside the board\'s QR code, for example 3DNGP-UN9CG.';
+
+  @override
+  String get devicePairingUsbHost =>
+      'This board connects over USB, through the app on the computer it is plugged into. That connection is being built: no connection code is given until then, since the board could not use one.';
 
   @override
   String get devicePairingWithdraw => 'Withdraw the code';

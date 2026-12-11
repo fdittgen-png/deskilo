@@ -10080,11 +10080,11 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questo dispositivo ha bisogno del nuovo firmware prima di poter essere collegato.';
 
   @override
-  String get devicePairingNoContact => 'Nessun contatto finora';
+  String get devicePairingNetworkByUsb =>
+      'Questo terminale riceve la sua rete Wi-Fi solo tramite il cavo USB: se non è ancora sulla Sua rete, lo colleghi a un computer via USB ed esegua prima lo strumento di configurazione della cassa. Il codice di connessione funziona una volta che il terminale è online.';
 
   @override
-  String get devicePairingNoLink =>
-      'Questa scheda non può ancora raggiungere la Sua attività: non ha Wi-Fi, e una scheda collegata via USB non può ancora essere connessa. Non viene dato alcun codice di connessione, perché la scheda non potrebbe usarlo.';
+  String get devicePairingNoContact => 'Nessun contatto finora';
 
   @override
   String get devicePairingNoTill =>
@@ -10283,6 +10283,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get devicePairingTypeHelper =>
       'I 10 caratteri accanto al codice QR del terminale, per esempio 3DNGP-UN9CG.';
+
+  @override
+  String get devicePairingUsbHost =>
+      'Questo terminale si collega via USB, tramite l\'app del computer a cui è collegato. Questa connessione è in preparazione: fino ad allora non viene dato alcun codice di connessione, perché il terminale non potrebbe usarlo.';
 
   @override
   String get devicePairingWithdraw => 'Ritirare il codice';

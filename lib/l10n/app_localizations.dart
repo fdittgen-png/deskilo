@@ -15817,17 +15817,17 @@ abstract class AppLocalizations {
   /// **'This board needs the new firmware before it can be connected.'**
   String get devicePairingNeedsFirmware;
 
+  /// #4906 Settings › Devices: a scanned board whose network is set only over USB (no setup link yet); the code is claimed once it is online
+  ///
+  /// In en, this message translates to:
+  /// **'This board takes its Wi-Fi network only over its USB cable: if it is not on your network yet, connect it to a computer by USB and run the till setup tool first. The connection code works once the board is online.'**
+  String get devicePairingNetworkByUsb;
+
   /// #4455 Settings › Devices: a till board the server has not heard from yet
   ///
   /// In en, this message translates to:
   /// **'No contact yet'**
   String get devicePairingNoContact;
-
-  /// #4906 Settings › Devices: a scanned board of a kind with no link the app can use (no Wi-Fi; USB not available yet)
-  ///
-  /// In en, this message translates to:
-  /// **'This board cannot reach your business yet: it has no Wi-Fi, and a board connected by USB cannot be connected yet. No connection code is given, since the board could not use it.'**
-  String get devicePairingNoLink;
 
   /// #4454 Settings › Devices: the till boards stored, approved and removed, and the code that connects one
   ///
@@ -16106,6 +16106,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The 10 characters beside the board\'s QR code, for example 3DNGP-UN9CG.'**
   String get devicePairingTypeHelper;
+
+  /// #4906 Settings › Devices: a scanned board that connects over USB through the app on its computer (being built); no code is given
+  ///
+  /// In en, this message translates to:
+  /// **'This board connects over USB, through the app on the computer it is plugged into. That connection is being built: no connection code is given until then, since the board could not use one.'**
+  String get devicePairingUsbHost;
 
   /// #4454 Settings › Devices: the till boards stored, approved and removed, and the code that connects one
   ///
