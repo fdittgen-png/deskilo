@@ -25423,6 +25423,11 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questa riunione non c’è più: è stata annullata o rimossa nel frattempo.';
 
   @override
+  String meMeetingGuestInvitationsCap(String name) {
+    return '$name ha già il numero massimo di suoi inviti in attesa di risposta. Attenda le risposte prima di invitarlo/a di nuovo.';
+  }
+
+  @override
   String get meMeetingGuestSearch => 'Cerchi per nome';
 
   @override
@@ -25430,7 +25435,17 @@ class AppLocalizationsIt extends AppLocalizations {
       'Uno degli ospiti non può più essere invitato. Lo tolga e salvi di nuovo.';
 
   @override
+  String meMeetingGuestUnavailableNamed(String name) {
+    return '$name non può più essere invitato/a. La tolga e salvi di nuovo.';
+  }
+
+  @override
   String get meMeetingGuests => 'Ospiti';
+
+  @override
+  String meMeetingGuestsDropped(String names) {
+    return 'Salvato. Non più invitati, perché non accettano più inviti: $names.';
+  }
 
   @override
   String get meMeetingLink => 'Link per partecipare';
