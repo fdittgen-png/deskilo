@@ -27845,6 +27845,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get numberSequenceNext => 'Prossimo numero';
 
   @override
+  String get numberSequenceNextOnceSaved => 'Prossimo numero una volta salvata';
+
+  @override
   String get numberSequencePrefix => 'Prefisso';
 
   @override

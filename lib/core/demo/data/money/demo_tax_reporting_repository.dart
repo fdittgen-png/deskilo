@@ -119,7 +119,7 @@ class DemoTaxReporting implements TaxReportingRepository {
       submittedAt: at,
       submittedChannel: 'hmrc_mtd',
       submittedReceipt: receipt,
-      number: 'DECL-${d.periodEnd.year}-${(index + 1).toString().padLeft(4, '0')}',
+      number: demoDrawNumber(_m, 'vat_declaration'), // #4859 the space's one series
     );
   }
 
@@ -158,8 +158,7 @@ class DemoTaxReporting implements TaxReportingRepository {
       submittedAt: _m.clock(),
       submittedChannel: channel,
       submittedReceipt: receipt.trim(),
-      number:
-          'DECL-${_m.clock().year}-${(index + 1).toString().padLeft(4, '0')}',
+      number: demoDrawNumber(_m, 'vat_declaration'), // #4859 the space's one series
     );
   }
 

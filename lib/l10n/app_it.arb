@@ -15830,6 +15830,10 @@
   "@numberSequenceNext": {
     "description": "#925 number sequences: numberSequenceNext"
   },
+  "numberSequenceNextOnceSaved": "Prossimo numero una volta salvata",
+  "@numberSequenceNextOnceSaved": {
+    "description": "#4859 number sequences: the next-number label of a credit-note series not saved yet, which numbers nothing until it is"
+  },
   "numberSequencePrefix": "Prefisso",
   "@numberSequencePrefix": {
     "description": "#925 number sequences: numberSequencePrefix"

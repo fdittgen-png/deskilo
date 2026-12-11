@@ -8288,6 +8288,7 @@ Map<String, _Getter> _part16() => {
   'nfcConfigDeviceStatus': (l) => l.nfcConfigDeviceStatus,
   'nfcConfigDeviceUnavailable': (l) => l.nfcConfigDeviceUnavailable,
   'noteRefRefund': (l) => l.noteRefRefund,
+  'numberSequenceNextOnceSaved': (l) => l.numberSequenceNextOnceSaved,
   'numberSequenceReset': (l) => l.numberSequenceReset,
   'occurrenceConfirm': (l) => l.occurrenceConfirm,
   'onboardingCreateButton': (l) => l.onboardingCreateButton,

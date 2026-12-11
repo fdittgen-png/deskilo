@@ -3,7 +3,8 @@
 // #4880 -- every Demo path that issues an invoice takes its number from the ONE series the series page shows: the
 // seeds leave no hole and no next number that already exists (#4859), saving a series never moves its counter
 // (#4869), an invoice made from a quote or an order is drawn from that series, listed and found (#4852), and the
-// practice invoices its member under its own series (#4833).
+// practice invoices its member under its own series (#4833); the members and payments series follow the space's last
+// member and payment (#4859).
 import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_scope.dart';
@@ -73,6 +74,25 @@ void main() {
     expect(credit.number, startsWith('AV-'), reason: 'the space holds the series its seeded credit note was numbered by');
     final payment = await money.numbering.previewDocumentNumber(demoFirstSpaceId, 'payment');
     expect(money.paymentIntents.map((p) => p.reference), isNot(contains(payment)));
+  });
+
+  test('#4859 the members and payments series follow the space\'s last member and payment', () async {
+    final series = {for (final s in await money.numbering.fetchNumberSequences(demoFirstSpaceId)) s.journal: s};
+    final workspaces = fixture.space(DemoSpaceKey.home).workspaces;
+    final members = [workspaces.myMember, ...workspaces.otherMembers];
+    final member = series['member']!;
+    final numbered = [for (final m in members) ?member.counterOf(m.memberNumber)]..sort();
+    expect(numbered, [for (var n = 1; n <= members.length; n++) n], reason: 'each member holds a number, gapless');
+    expect(member.nextValue, members.length + 1, reason: 'the next member number follows the last member\'s');
+    final payment = series['payment']!;
+    final drawn = [
+      for (final p in money.paymentIntents) ?payment.counterOf(p.reference),
+      for (final e in fixture.events.events)
+        if (e.payload['reference'] case final String r) ?payment.counterOf(r),
+    ];
+    expect(drawn, isNotEmpty);
+    expect(payment.nextValue, greaterThan(drawn.reduce((a, b) => a > b ? a : b)),
+        reason: 'the next payment number follows every payment the space shows, its notices\' too');
   });
 
   test('#4860 the month close issues a negative month as a credit note of the credit-note series, never a negative '

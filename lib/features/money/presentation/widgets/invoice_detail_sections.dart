@@ -127,9 +127,10 @@ class InvoiceDetailSections {
       const Divider(),
       // What of the charges is tax (0072). Shown as an explanation
       // of the amount, never as an addition to it: the prices the
-      // member agreed to already include it.
+      // member agreed to already include it. #4859 a credit note's tax is
+      // negative, and stated as its invoice's is.
       for (final total in invoice.vatTotals)
-        if (total.vatCents > 0)
+        if (total.vatCents != 0)
           Padding(
             key: ValueKey('invoice-detail-vat-${total.percent}'),
             padding: const EdgeInsets.symmetric(vertical: 2),

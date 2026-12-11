@@ -43899,6 +43899,12 @@ abstract class AppLocalizations {
   /// **'Next number'**
   String get numberSequenceNext;
 
+  /// #4859 number sequences: the next-number label of a credit-note series not saved yet, which numbers nothing until it is
+  ///
+  /// In en, this message translates to:
+  /// **'Next number once saved'**
+  String get numberSequenceNextOnceSaved;
+
   /// #925 number sequences: numberSequencePrefix
   ///
   /// In en, this message translates to:

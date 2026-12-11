@@ -68,6 +68,7 @@ import 'seed/demo_decision_seed.dart';
 import 'seed/demo_flags.dart';
 import 'seed/demo_french_reporting_seed.dart';
 import 'seed/demo_history_seed.dart';
+import 'seed/demo_member_numbers_seed.dart';
 import 'seed/demo_money_finish.dart';
 import 'seed/demo_money_seed.dart';
 import 'seed/demo_network_seed.dart';
@@ -222,7 +223,7 @@ class DemoFixture implements DemoSpaceParts {
     seedDemoUseCases(workspaces: workspaces, floorPlan: floorPlan, money: money, now: today); // #3958
     seedDemoSites(workspaces, floorPlan);
     seedDemoEvents(events, today);
-    seedDemoAttemptNotice(events, today); // #4136
+    seedDemoAttemptNotice(events, money, today); // #4136
     seedDemoStockLow(events, today); // #4294
     seedDemoCycleCountOverdue(events, today); // #4295
     seedDemoDecisions(events, today);
@@ -254,6 +255,7 @@ class DemoFixture implements DemoSpaceParts {
       ..kioskUserId = demoCast[1].userId
       ..kioskMemberId = demoCast[1].memberId // #3293: their own booking is no conflict
       ..kioskName = demoCast[1].name;
+    numberDemoMembers(workspaces, money); // #4859 the cast as seeded, each with its member number
     final problems = validateDemoFixture(workspaces: workspaces, plan: floorPlan,
         reservations: reservations, money: money);
     if (problems.isNotEmpty) {

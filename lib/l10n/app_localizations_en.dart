@@ -27606,6 +27606,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get numberSequenceNext => 'Next number';
 
   @override
+  String get numberSequenceNextOnceSaved => 'Next number once saved';
+
+  @override
   String get numberSequencePrefix => 'Prefix';
 
   @override

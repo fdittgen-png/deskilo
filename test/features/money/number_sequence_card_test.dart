@@ -1,0 +1,59 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #4859 -- one series card says one thing: a credit-note series not saved yet numbers nothing, so its preview is the
+// number it starts at once saved, beside the note that credit notes take invoice numbers until then; a saved one is
+// the next number. "Gapless — guaranteed" states the series, never a box to tick: no checked or selected state.
+import 'package:deskilo/features/money/presentation/screens/number_sequences_screen.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../../helpers/demo_money.dart';
+import '../../helpers/mock_providers.dart';
+
+Future<void> _pumpCard(WidgetTester tester, NumberSequence sequence) async {
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: standardTestOverrides(
+        workspace: FakeWorkspaceRepository.withWorkspace(),
+        money: DemoMoney(),
+      ),
+      child: MaterialApp(
+        home: Scaffold(
+          body: SingleChildScrollView(child: NumberSequenceCard(sequence: sequence)),
+        ),
+      ),
+    ),
+  );
+  await tester.pump();
+}
+
+String _preview(WidgetTester tester, String journal) =>
+    tester.widget<Text>(find.byKey(ValueKey('number-sequence-preview-$journal'))).data!;
+
+void main() {
+  testWidgets('#4859 an unsaved credit-note series previews the number it starts at once saved', (tester) async {
+    await _pumpCard(tester, NumberSequence.defaultsFor('credit_note'));
+    expect(_preview(tester, 'credit_note'), startsWith('Next number once saved · CN-'));
+    expect(find.byKey(const ValueKey('number-sequence-credit-note-unsaved')), findsOneWidget);
+  });
+
+  testWidgets('#4859 a saved credit-note series previews its next number, with no caveat', (tester) async {
+    await _pumpCard(tester, NumberSequence.defaultsFor('credit_note').copyWith(stored: true, nextValue: 3));
+    expect(_preview(tester, 'credit_note'), matches(RegExp(r'^Next number · CN-\d{4}-0003$')));
+    expect(find.byKey(const ValueKey('number-sequence-credit-note-unsaved')), findsNothing);
+  });
+
+  testWidgets('#4859 "Gapless — guaranteed" is a statement, never an unticked box', (tester) async {
+    final semantics = tester.ensureSemantics();
+    await _pumpCard(tester, NumberSequence.defaultsFor('invoice'));
+    final label = find.byKey(const ValueKey('number-sequence-gapless-invoice'));
+    expect(label, findsOneWidget);
+    expect(find.byType(Chip), findsNothing);
+    final node = tester.getSemantics(find.text('Gapless — guaranteed'));
+    expect(node, isNot(isSemantics(hasCheckedState: true)));
+    expect(node, isNot(isSemantics(hasSelectedState: true)));
+    semantics.dispose();
+  });
+}

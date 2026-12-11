@@ -20,6 +20,7 @@ import 'demo_spaces.dart';
 import 'demo_studio_space.dart';
 import 'demo_trade_city_space.dart';
 import 'demo_twin_space.dart';
+import 'seed/demo_member_numbers_seed.dart';
 import 'seed/demo_trade_city_seed.dart';
 
 /// #3846 — the listings of the spaces beside the main one.
@@ -233,6 +234,7 @@ class DemoLazySpaces {
   ) {
     final made = seeded(key, () {
       final space = build();
+      numberDemoMembers(space.workspaces, space.money); // #4859 its members' numbers, from its own series
       // Fails closed, and says what is wrong (#1373): a space that points at a
       // member or a seat that does not exist looks fine until a screen opens it.
       final problems = validateDemoFixture(

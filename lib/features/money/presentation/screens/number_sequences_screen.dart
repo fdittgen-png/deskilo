@@ -20,6 +20,7 @@ import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/kit/form_scroll.dart';
 import '../../../../core/ui/kit/page_bar.dart';
+import '../../../../core/ui/kit/status_chip.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../workspace/providers/workspace_providers.dart';
@@ -171,18 +172,21 @@ class _SequenceCardState extends ConsumerState<NumberSequenceCard> {
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
           Text(numberJournalLabel(l10n, _draft.kind), style: theme.textTheme.titleMedium),
-          Chip(
-            label: Text(
-              l10n.numberSequenceGapless,
-            ),
-            visualDensity: VisualDensity.compact,
+          // #4859 -- a statement about the series, never a control: a Chip
+          // reads as an unticked box to a screen reader on the web.
+          StatusChip(
+            key: ValueKey('number-sequence-gapless-${_draft.journal}'),
+            label: l10n.numberSequenceGapless,
+            tone: StatusTone.ok,
           ),
         ],
       ),
       const SizedBox(height: AppSpacing.sm),
-      // The live preview is the reason the screen exists.
+      // The live preview is the reason the screen exists. #4859 -- a
+      // credit-note series not saved yet numbers nothing: its preview is
+      // the number it starts at once saved.
       Text(
-        '${l10n.numberSequenceNext} · $preview',
+        '${_creditNoteUnsaved ? l10n.numberSequenceNextOnceSaved : l10n.numberSequenceNext} · $preview',
         key: ValueKey('number-sequence-preview-${_draft.journal}'),
         style: theme.textTheme.titleLarge?.copyWith(
           fontFeatures: const [FontFeature.tabularFigures()],
@@ -190,7 +194,7 @@ class _SequenceCardState extends ConsumerState<NumberSequenceCard> {
       ),
       // #2356 — a credit note draws from its own series only once
       // the series was saved; until then it takes an invoice number.
-      if (_draft.kind == NumberJournal.creditNote && !widget.sequence.stored)
+      if (_creditNoteUnsaved)
         Padding(
           key: const ValueKey('number-sequence-credit-note-unsaved'),
           padding: const EdgeInsets.only(top: AppSpacing.xs),
@@ -200,6 +204,9 @@ class _SequenceCardState extends ConsumerState<NumberSequenceCard> {
           ),
         ),
     ];
+
+  bool get _creditNoteUnsaved =>
+      _draft.kind == NumberJournal.creditNote && !widget.sequence.stored;
 
   Widget _affixRow(AppLocalizations l10n) {
     return Row(
