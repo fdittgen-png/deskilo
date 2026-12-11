@@ -146,10 +146,12 @@ class _Receipt extends ConsumerWidget {
   }
 
   Future<void> _refund(BuildContext context, WidgetRef ref) async {
+    final sale = book.byId(receipt.correctsId ?? '');
     final ok = await showCounterRefundSheet(
       context,
       correction: receipt,
-      tillId: book.byId(receipt.correctsId ?? '')?.tillId,
+      tillId: sale?.tillId,
+      paidByCard: sale?.tenders.any((t) => t.kind == TenderKind.card.wire) ?? false,
       refund: (id, part) => _port(ref).refund(workspaceId, requestId: id, correctionId: receipt.id, parts: [part]),
     );
     if (ok && context.mounted) _done(context, ref, context.l10n.counterSaleRefundDone);

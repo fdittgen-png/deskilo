@@ -8774,6 +8774,10 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get counterSaleRefundCardHint =>
+      'La vendita è stata pagata con carta: restituisca il denaro sul terminale di pagamento, poi lo registri qui come Altro.';
+
+  @override
   String get counterSaleRefundDone => 'Rimborso registrato.';
 
   @override
@@ -48770,6 +48774,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get tillLayoutNewPublished =>
       'È pubblicato un nuovo layout per questa cassa.';
+
+  @override
+  String get tillLayoutNoItemKey =>
+      'Nessun tasto del layout di questa cassa vende un articolo. Aggiunga tasti articolo al layout (Cassa, poi Layout) o aggiunga articoli nel magazzino.';
 
   @override
   String get tillLayoutNoRoom =>

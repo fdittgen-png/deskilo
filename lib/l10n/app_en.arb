@@ -11440,6 +11440,10 @@
       }
     }
   },
+  "counterSaleRefundCardHint": "The sale was paid by card: give the money back on the payment terminal, then record it here as Other.",
+  "@counterSaleRefundCardHint": {
+    "description": "#4820 the refund sheet of a correction whose sale was paid by card: a card refund is made on the terminal and recorded as Other"
+  },
   "counterSaleRefundDone": "Money given back.",
   "@counterSaleRefundDone": {
     "description": "#4185 the counter sale: card at the till, receipts, corrections, refunds, returns"
@@ -62795,6 +62799,10 @@
   "tillLayoutNewPublished": "A new layout is published for this till.",
   "@tillLayoutNewPublished": {
     "description": "#4448 part B: tillLayoutNewPublished — shown above the till keys once the sale is closed, when a newer layout is published."
+  },
+  "tillLayoutNoItemKey": "No key of this till's layout sells an item. Add item keys to the layout (Till, then Layout), or add items in the stock.",
+  "@tillLayoutNoItemKey": {
+    "description": "#4820 above the till's keys: its published layout keys no item the business sells (its category pages hold none)"
   },
   "tillLayoutNoRoom": "There is no free place for this widget on this grid.",
   "@tillLayoutNoRoom": {

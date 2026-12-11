@@ -13635,6 +13635,12 @@ abstract class AppLocalizations {
   /// **'Amount (at most {left})'**
   String counterSaleRefundAmount(String left);
 
+  /// #4820 the refund sheet of a correction whose sale was paid by card: a card refund is made on the terminal and recorded as Other
+  ///
+  /// In en, this message translates to:
+  /// **'The sale was paid by card: give the money back on the payment terminal, then record it here as Other.'**
+  String get counterSaleRefundCardHint;
+
   /// #4185 the counter sale: card at the till, receipts, corrections, refunds, returns
   ///
   /// In en, this message translates to:
@@ -77181,6 +77187,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A new layout is published for this till.'**
   String get tillLayoutNewPublished;
+
+  /// #4820 above the till's keys: its published layout keys no item the business sells (its category pages hold none)
+  ///
+  /// In en, this message translates to:
+  /// **'No key of this till\'s layout sells an item. Add item keys to the layout (Till, then Layout), or add items in the stock.'**
+  String get tillLayoutNoItemKey;
 
   /// #4448 the till layout editor
   ///

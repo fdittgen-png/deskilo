@@ -8715,6 +8715,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get counterSaleRefundCardHint =>
+      'The sale was paid by card: give the money back on the payment terminal, then record it here as Other.';
+
+  @override
   String get counterSaleRefundDone => 'Money given back.';
 
   @override
@@ -48321,6 +48325,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get tillLayoutNewPublished =>
       'A new layout is published for this till.';
+
+  @override
+  String get tillLayoutNoItemKey =>
+      'No key of this till\'s layout sells an item. Add item keys to the layout (Till, then Layout), or add items in the stock.';
 
   @override
   String get tillLayoutNoRoom =>
