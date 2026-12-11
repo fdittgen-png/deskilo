@@ -1376,13 +1376,17 @@ jobs:
         continue-on-error: true
         env:
           DB_URL: ${{ steps.migrations.outputs.db-url }}
+          # The files that cannot wait on each other run four at a time, the
+          # rest serially after them (scripts/pgtap_run.sh says which). The
+          # nightly runs every file serially, so a leak between files shows.
+          PGTAP_JOBS: ${{ github.event_name == 'schedule' && '1' || '4' }}
         run: |
           # #1335 — without pipefail this step reported `tee`'s exit code,
           # so a failing pgTAP run could never turn it red.
           set -o pipefail
           # #1632 — the report names the commit it was produced at, so the
           # MCP coverage gate below can refuse evidence from another one.
-          { echo "# source $GITHUB_SHA"; supabase test db 2>&1; } | tee report-pgtap.log
+          { echo "# source $GITHUB_SHA"; bash scripts/pgtap_run.sh "$DB_URL" 2>&1; } | tee report-pgtap.log
           python3 -B scripts/workspace_alignment_check.py "$DB_URL" | tee report-alignment.log
 
       # #1313 — the policies the migrations actually build, read from the
