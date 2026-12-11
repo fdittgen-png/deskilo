@@ -5,9 +5,13 @@
 // no number and no amounts; sending the draft takes the next reference of the
 // series and freezes its amounts; an amendment is another revision; another
 // space starts with none.
+//
+// #4855 -- the business (France) has "Reverse charge for EU businesses" on: a quote to Nordlicht GmbH, a business in
+// Germany, charges no tax and is reverse-charged, and so is the invoice it becomes; with the switch off it is taxed.
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_scope.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
+import 'package:deskilo/core/demo/demo_spaces.dart';
 import 'package:deskilo/core/failure/app_failure.dart';
 import 'package:deskilo/features/money/domain/customer_order.dart';
 import 'package:deskilo/features/money/domain/customer_quote.dart';
@@ -15,14 +19,28 @@ import 'package:deskilo/features/money/providers/customer_order_providers.dart';
 import 'package:deskilo/features/money/providers/customer_quote_providers.dart';
 import 'package:deskilo/features/money/providers/goods_delivery_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show uncl5305ReverseCharge;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+const _nordlicht = 'demo-customer-nordlicht';
+
+const _workshop = StandaloneLine(
+  description: 'Workshop day',
+  quantity: '1',
+  unitCode: 'day',
+  unitLabel: 'd',
+  unEceCode: 'DAY',
+  unitPrice: '650',
+);
+
 void main() {
+  late DemoFixture fixture;
   late ProviderContainer container;
 
   setUp(() {
-    container = ProviderContainer(overrides: demoOverrides(DemoFixture.build()))
+    fixture = DemoFixture.build();
+    container = ProviderContainer(overrides: demoOverrides(fixture))
       ..listen(currentWorkspaceProvider, (_, _) {});
   });
   tearDown(() => container.dispose());
@@ -157,5 +175,72 @@ void main() {
     final monday = telephone.current!.orderedOn;
     expect(at.weekday == DateTime.thursday || at.difference(monday).inDays < 3, isTrue,
         reason: 'on the Thursday after the Monday it was ordered, or today when Thursday is still to come');
+  });
+
+  /// Turns the business's switch for EU businesses [on] or off.
+  void reverseCharge(String workspaceId, {required bool on}) {
+    final business = fixture.space(DemoSpaceKey.home).workspaces;
+    final i = business.workspaces.indexWhere((w) => w.id == workspaceId);
+    business.workspaces[i] = business.workspaces[i].copyWith(
+      invoiceLegal: {...business.workspaces[i].invoiceLegal, 'reverse_charge': on},
+    );
+  }
+
+  /// Sends a new quote for one workshop day to Nordlicht and reads it back.
+  Future<CustomerQuote> sendToNordlicht(String id) async {
+    final quotes = container.read(customerQuoteRepositoryProvider);
+    final saved = await quotes.saveDraft(
+      id,
+      input: const QuoteDraftInput(subjectId: _nordlicht, lines: [_workshop]),
+    );
+    await quotes.send(id, saved.quoteId, revision: saved.revision, version: saved.version);
+    return quotes.quote(id, saved.quoteId);
+  }
+
+  test('switch on: a quote sent to a business in another member state charges no tax and is reverse-charged',
+      () async {
+    final id = (await container.read(currentWorkspaceProvider.future))!.id;
+    final sent = await sendToNordlicht(id);
+    expect(sent.current!.totals!.totalCents, 65000);
+    expect(sent.current!.frozen.single.vatPercent, 0);
+    expect(sent.current!.frozen.single.vatCategory, uncl5305ReverseCharge);
+  });
+
+  test('switch off: the same quote is taxed at the business\'s rate', () async {
+    final id = (await container.read(currentWorkspaceProvider.future))!.id;
+    reverseCharge(id, on: false);
+    final sent = await sendToNordlicht(id);
+    expect(sent.current!.totals!.totalCents, 78000);
+    expect(sent.current!.frozen.single.vatCategory, isNot(uncl5305ReverseCharge));
+  });
+
+  test('the seeded accepted quote to Nordlicht and the invoice it becomes carry no tax and say reverse charge',
+      () async {
+    final id = (await container.read(currentWorkspaceProvider.future))!.id;
+    final quotes = await container.read(customerQuotesProvider(id).future);
+    final accepted = quotes.singleWhere((q) => q.subjectId == _nordlicht && q.status == QuoteStatus.accepted);
+    expect(accepted.current!.totals!.totalCents, 65000);
+    final commands = container.read(customerQuoteCommandProvider);
+    final today = DateTime(2026, 11, 21);
+    final prep = await commands.prepareConversion(
+      id,
+      accepted.id,
+      serviceDate: today,
+      dueOn: today.add(const Duration(days: 14)),
+    );
+    final preview = (prep as CommandDone<QuoteConversionPrep>).value;
+    expect(preview.wouldBeTotalCents, 65000);
+    expect(preview.contextChanged, isFalse);
+    final converted = await commands.convert(
+      id,
+      accepted.id,
+      draftRevision: preview.draftRevision,
+      requestId: 'reverse-charge-4855',
+    );
+    final invoiceId = (converted as CommandDone<QuoteConverted>).value.invoiceId;
+    final invoice = fixture.space(DemoSpaceKey.home).money.invoices.singleWhere((i) => i.id == invoiceId);
+    expect(invoice.totalCents, 65000);
+    expect(invoice.isReverseCharged, isTrue);
+    expect(invoice.vatTotals.single.vatCents, 0);
   });
 }
