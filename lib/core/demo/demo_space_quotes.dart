@@ -1,0 +1,45 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// #4166 / #4855 -- a Demo space's customer quotes for the session, frozen as its issuer freezes them: a line takes
+// the category its buyer decides (a billing customer of the space, the business's switch for EU businesses), the
+// same one the space's invoices take, and every quote is invoiced through the space's own money (#4880).
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show VatTreatment;
+
+import 'data/fake_billing_customers.dart';
+import 'data/fake_customer_quotes.dart';
+import 'demo_fixture.dart';
+import 'demo_space_ids.dart';
+import 'demo_spaces.dart';
+import 'seed/demo_customer_quote_seed.dart';
+import 'seed/demo_freelancer_seed.dart';
+
+/// The quotes of the space [key] of [fixture], whose buyers [billing] holds.
+FakeCustomerQuoteRepository demoSpaceQuotes(
+  DemoFixture fixture,
+  DemoSpaceKey key,
+  FakeBillingCustomerRepository billing,
+) {
+  final commands = fixture.space(key).money.standaloneInvoiceCommands;
+  final tax = commands.tax
+    ..customerOf ??= (workspaceId, subjectId) => switch (billing
+        .of(workspaceId)
+        .where((p) => p.subjectId == subjectId)
+        .firstOrNull) {
+      final p? => (country: p.draft.countryCode, capacity: p.capacity ?? 'unknown', treatment: VatTreatment.auto),
+      null => null,
+    };
+  final categoryOf = tax.categoryOf;
+  return switch (key) {
+    DemoSpaceKey.home => seedDemoCustomerQuotes(
+      demoFirstSpaceId,
+      now: fixture.seededAt,
+      vatCategoryOf: categoryOf,
+    ),
+    // #4168 — the freelancer's accepted quote; its conversion issues the real
+    // invoice into the business's own money.
+    DemoSpaceKey.freelancer => seedFreelancerQuotes(fixture.seededAt, commands),
+    _ => FakeCustomerQuoteRepository(clock: () => fixture.seededAt),
+  }
+    ..vatCategoryOf = categoryOf
+    ..invoicing ??= commands;
+}

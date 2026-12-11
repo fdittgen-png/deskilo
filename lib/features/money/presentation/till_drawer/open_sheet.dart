@@ -31,7 +31,7 @@ Future<bool> showOpenTillSheet(
   final fields = FormControllers();
   final rows = DenominationRows(values: tillCashValues(currency, till.denominations)); // #4511 the till's notes and coins
   final intent = SameIntent();
-  int? typed() => format.readAmount(fields.text('amount'), currency: currency, allowNegative: false).minor;
+  int? typed() => format.readAmount(fields.text('amount'), currency: currency, allowNegative: true).minor; // #4820 a sign typed is refused in words by the rules
   Denominations? counted() => byDenomination ? rows.read(context) : null;
   int? floatMinor() => byDenomination ? counted()?.totalMinor : typed();
   return showAppFormSheet(

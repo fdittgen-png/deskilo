@@ -8817,6 +8817,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get counterSaleRefundCardHint =>
+      'La vente a été payée par carte : rendez l\'argent sur le terminal de paiement, puis enregistrez-le ici comme Autre.';
+
+  @override
   String get counterSaleRefundDone => 'Remboursement enregistré.';
 
   @override
@@ -48049,11 +48053,19 @@ class AppLocalizationsFr extends AppLocalizations {
   String get tillCashExact => 'Compte juste';
 
   @override
+  String tillCashExactAmount(String amount) {
+    return 'Compte juste : $amount';
+  }
+
+  @override
   String get tillCashGiven => 'Espèces remises';
 
   @override
   String get tillCashInvalid =>
       'Saisissez le montant remis sous forme de nombre.';
+
+  @override
+  String get tillCashQuick => 'Montants rapides';
 
   @override
   String get tillCashReasonChange => 'Monnaie';
@@ -48389,7 +48401,7 @@ class AppLocalizationsFr extends AppLocalizations {
     String paidIn,
     String paidOut,
   ) {
-    return 'Fond $float, ventes $sales, entrées $paidIn, sorties $paidOut';
+    return 'Fond $float, ventes en espèces $sales, entrées $paidIn, sorties $paidOut';
   }
 
   @override
@@ -48848,6 +48860,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String tillKeyPrice(String amount, String unit) {
+    return '$amount par $unit';
+  }
+
+  @override
   String get tillKeysEmpty =>
       'Il n\'y a encore rien à vendre. Ajoutez d\'abord des articles dans le stock.';
 
@@ -49005,6 +49022,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get tillLayoutNewPublished =>
       'Une nouvelle disposition est publiée pour cette caisse.';
+
+  @override
+  String get tillLayoutNoItemKey =>
+      'Aucune touche de la disposition de cette caisse ne vend d\'article. Ajoutez des touches d\'article à la disposition (Caisse, puis Disposition), ou des articles dans le stock.';
 
   @override
   String get tillLayoutNoRoom =>

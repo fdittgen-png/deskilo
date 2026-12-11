@@ -18,6 +18,7 @@
   "counterSaleTotal": "Total {amount}",
   "counterSaleTax": "de los cuales impuestos {amount}",
   "counterSaleTenderCash": "Efectivo",
+  "counterSaleRefundCardHint": "La venta se pagó con tarjeta: devuelva el dinero en el terminal de pago y regístrelo aquí como Otro.",
   "counterSaleTenderOther": "Otro",
   "counterSaleStateRequested": "solicitada, sin respuesta registrada",
   "counterSaleStateUnknown": "respuesta desconocida",

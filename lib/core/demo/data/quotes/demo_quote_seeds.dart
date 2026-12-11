@@ -31,7 +31,7 @@ class DemoQuoteSeeds {
       );
     }
     for (final rev in q.revisions) {
-      _b.freeze(rev);
+      _b.freeze(workspaceId, q, rev);
       rev.superseded = rev != q.revisions.last;
     }
     q

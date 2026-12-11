@@ -54,7 +54,8 @@ class TillTotalTool extends StatelessWidget {
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.titleMedium,
             ),
-            if (money != null && change != null)
+            // #4820 -- change only when some is due: a card sale or an exact amount gives none back
+            if (money != null && change != null && change > 0)
               Text(
                 key: const ValueKey('till-layout-change'),
                 l10n.tillChangeDue(money.formatMinor(change)),
@@ -164,5 +165,17 @@ class TillCashNotesTool extends StatelessWidget {
         ),
       );
     },
+  );
+}
+
+/// #4820 -- above a layout that keys no item the business sells: says so, and where items and their keys are added.
+class TillLayoutNothingToSell extends StatelessWidget {
+  const TillLayoutNothingToSell({super.key});
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    key: const ValueKey('till-layout-nothing-to-sell'),
+    padding: const EdgeInsets.all(AppSpacing.md),
+    child: Text(context.l10n.tillLayoutNoItemKey, textAlign: TextAlign.center),
   );
 }

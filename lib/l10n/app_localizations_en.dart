@@ -8718,6 +8718,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get counterSaleRefundCardHint =>
+      'The sale was paid by card: give the money back on the payment terminal, then record it here as Other.';
+
+  @override
   String get counterSaleRefundDone => 'Money given back.';
 
   @override
@@ -47454,10 +47458,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tillCashExact => 'Exact amount';
 
   @override
+  String tillCashExactAmount(String amount) {
+    return 'Exact: $amount';
+  }
+
+  @override
   String get tillCashGiven => 'Cash given';
 
   @override
   String get tillCashInvalid => 'Enter the amount given as a number.';
+
+  @override
+  String get tillCashQuick => 'Quick amounts';
 
   @override
   String get tillCashReasonChange => 'Change';
@@ -47793,7 +47805,7 @@ class AppLocalizationsEn extends AppLocalizations {
     String paidIn,
     String paidOut,
   ) {
-    return 'Float $float, sales $sales, paid in $paidIn, paid out $paidOut';
+    return 'Float $float, cash sales $sales, paid in $paidIn, paid out $paidOut';
   }
 
   @override
@@ -48245,6 +48257,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String tillKeyPrice(String amount, String unit) {
+    return '$amount per $unit';
+  }
+
+  @override
   String get tillKeysEmpty =>
       'There is nothing to sell yet. Add items in the stock first.';
 
@@ -48401,6 +48418,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get tillLayoutNewPublished =>
       'A new layout is published for this till.';
+
+  @override
+  String get tillLayoutNoItemKey =>
+      'No key of this till\'s layout sells an item. Add item keys to the layout (Till, then Layout), or add items in the stock.';
 
   @override
   String get tillLayoutNoRoom =>

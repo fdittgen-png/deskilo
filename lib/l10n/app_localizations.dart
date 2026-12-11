@@ -13641,6 +13641,12 @@ abstract class AppLocalizations {
   /// **'Amount (at most {left})'**
   String counterSaleRefundAmount(String left);
 
+  /// #4820 the refund sheet of a correction whose sale was paid by card: a card refund is made on the terminal and recorded as Other
+  ///
+  /// In en, this message translates to:
+  /// **'The sale was paid by card: give the money back on the payment terminal, then record it here as Other.'**
+  String get counterSaleRefundCardHint;
+
   /// #4185 the counter sale: card at the till, receipts, corrections, refunds, returns
   ///
   /// In en, this message translates to:
@@ -75744,6 +75750,12 @@ abstract class AppLocalizations {
   /// **'Exact amount'**
   String get tillCashExact;
 
+  /// #4820 the cash window: the quick amount that is the total itself; the amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Exact: {amount}'**
+  String tillCashExactAmount(String amount);
+
   /// #4366 the till
   ///
   /// In en, this message translates to:
@@ -75755,6 +75767,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter the amount given as a number.'**
   String get tillCashInvalid;
+
+  /// #4820 the cash window: the caption over the amounts a customer often hands over, the exact one first
+  ///
+  /// In en, this message translates to:
+  /// **'Quick amounts'**
+  String get tillCashQuick;
 
   /// #4514 the built-in reason: change for the drawer
   ///
@@ -76280,7 +76298,7 @@ abstract class AppLocalizations {
   /// #4367 till sessions: the cash drawer
   ///
   /// In en, this message translates to:
-  /// **'Float {float}, sales {sales}, paid in {paidIn}, paid out {paidOut}'**
+  /// **'Float {float}, cash sales {sales}, paid in {paidIn}, paid out {paidOut}'**
   String tillDrawerBreakdown(
     String float,
     String sales,
@@ -77002,6 +77020,12 @@ abstract class AppLocalizations {
   /// **'{quantity} in stock'**
   String tillKeyInStock(String quantity);
 
+  /// #4820 on a till key: the item's price for one unit; the amount arrives formatted, the unit as the item names it
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} per {unit}'**
+  String tillKeyPrice(String amount, String unit);
+
   /// #4366 the till
   ///
   /// In en, this message translates to:
@@ -77247,6 +77271,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A new layout is published for this till.'**
   String get tillLayoutNewPublished;
+
+  /// #4820 above the till's keys: its published layout keys no item the business sells (its category pages hold none)
+  ///
+  /// In en, this message translates to:
+  /// **'No key of this till\'s layout sells an item. Add item keys to the layout (Till, then Layout), or add items in the stock.'**
+  String get tillLayoutNoItemKey;
 
   /// #4448 the till layout editor
   ///

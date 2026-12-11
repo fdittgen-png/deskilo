@@ -51,14 +51,17 @@ List<String> _lineMissing(
   return missing;
 }
 
-/// Line [n] frozen at [percent] in [currency], or the facts it lacks.
+/// Line [n] frozen at [rate] in [currency], or the facts it lacks; a [category] the buyer decides (#4855: reverse
+/// charge, export, exempt) freezes it at no tax, as the issuer does.
 ({Map<String, Object?>? line, List<String> missing}) demoStandaloneLine(
   int n,
   StandaloneLine l,
-  double percent, {
+  double rate, {
   required String currency,
   required DemoInvoiceGoods? goods,
+  String category = '',
 }) {
+  final percent = category.isEmpty ? rate : 0.0;
   final qty = parseCommercialDecimal(l.quantity);
   final price = parseCommercialDecimal(l.unitPrice, positive: false);
   final base = parseCommercialDecimal(l.baseQuantity);
@@ -89,7 +92,7 @@ List<String> _lineMissing(
       'quantity': 1,
       'amount_cents': gross,
       'vat_percent': percent,
-      'vat_category': 'S',
+      'vat_category': category.isEmpty ? 'S' : category,
       'supply': l.supply,
       if (sells) 'stock': {'item_id': l.itemId},
       'commercial': {
@@ -122,16 +125,16 @@ List<String> _lineMissing(
   );
 }
 
-/// The preview of the frozen [lines]: the lines, their totals per rate, the total.
+/// The preview of the frozen [lines]: the lines, their totals per rate and category, the total.
 Map<String, Object?> demoStandalonePreview(
   List<Map<String, Object?>> lines,
   String currency,
 ) {
-  final byRate = <double, List<int>>{};
+  final byRate = <(double, String), List<int>>{};
   for (final l in lines) {
     final a = (l['commercial']! as Map)['amounts']! as Map;
     final s = byRate.putIfAbsent(
-      (l['vat_percent']! as num).toDouble(),
+      ((l['vat_percent']! as num).toDouble(), l['vat_category']! as String),
       () => [0, 0],
     );
     s[0] += int.parse(a['net_minor']! as String);
@@ -142,8 +145,8 @@ Map<String, Object?> demoStandalonePreview(
     'vat_totals': [
       for (final e in byRate.entries)
         {
-          'percent': e.key,
-          'category': 'S',
+          'percent': e.key.$1,
+          'category': e.key.$2,
           'net_cents': e.value[0],
           'gross_cents': e.value[1],
           'vat_cents': e.value[1] - e.value[0],

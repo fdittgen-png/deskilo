@@ -9,6 +9,8 @@
 library;
 
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
+import 'package:deskilo_tax_reference/deskilo_tax_reference.dart' show TaxReferenceSet;
 import 'package:intl/intl.dart';
 
 import '../../../core/i18n/money_format.dart';
@@ -51,6 +53,20 @@ QuoteFormats quoteFormatsFor({
     percent: (percent) => rate.format(percent / 100),
   );
 }
+
+/// #4855 -- why [revision] charges no tax when its buyer self-assesses it (its frozen lines are reverse-charged): the
+/// mention an invoice prints, in the words of [sellerCountry] on the day it was issued; '' for any other revision.
+String quoteExemptionReason(
+  QuoteRevision revision, {
+  required String sellerCountry,
+  required TaxReferenceSet reference,
+}) => revision.frozen.any((l) => l.vatCategory == uncl5305ReverseCharge)
+    ? reverseChargeMention(
+        sellerCountry,
+        asOf: isoDay(revision.issuedOn),
+        reference: reference,
+      )
+    : '';
 
 /// The customer as the window and the address block print them.
 typedef QuoteCustomer = ({String name, String address});

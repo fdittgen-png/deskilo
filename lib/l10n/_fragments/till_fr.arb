@@ -21,6 +21,8 @@
   "tillPayCash": "Encaisser en espèces",
   "tillCashGiven": "Espèces remises",
   "tillCashExact": "Compte juste",
+  "tillCashExactAmount": "Compte juste : {amount}",
+  "tillCashQuick": "Montants rapides",
   "tillCashShort": "Les espèces remises sont inférieures au total.",
   "tillCashInvalid": "Saisissez le montant remis sous forme de nombre.",
   "tillSoldTitle": "Vendu",
