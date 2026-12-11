@@ -310,7 +310,7 @@ class _WorkspaceCodeScreenState extends ConsumerState<WorkspaceCodeScreen> {
                 ],
               ),
               const SizedBox(height: AppSpacing.md),
-              _ShareImageButton(demo: demo, onPressed: () => _sharePng(context, code, payload)),
+              _ShareImageButton(demo: demo, onPressed: () => _sharePng(context, code, payload)), // recorder-key-exempt: its button carries workspace-code-share-png
               if (isAdminInvite) ...[
                 const SizedBox(height: AppSpacing.md),
                 // Each admin invitation is single-use — mint the next
