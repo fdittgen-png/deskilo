@@ -80,6 +80,7 @@ String drawerProblemText(AppLocalizations l10n, Object problem) => drawerRefusal
 String _drawerFieldText(AppLocalizations l10n, DrawerProblem problem) => switch (problem) {
   DrawerProblem.nameMissing => l10n.tillDrawerNameMissing,
   DrawerProblem.amountInvalid => l10n.tillDrawerAmountInvalid,
+  DrawerProblem.amountNegative => l10n.amountFieldNegative,
   DrawerProblem.amountZero => l10n.tillDrawerAmountZero,
   DrawerProblem.reasonMissing => l10n.tillDrawerEntryReasonMissing,
   DrawerProblem.bankedAboveCounted => l10n.tillDrawerBankedAbove,
