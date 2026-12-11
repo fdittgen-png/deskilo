@@ -131,7 +131,7 @@ void main() {
     );
     expect(
       tester.widget<MeBar>(_key('me-bar')).selectedIndex,
-      MeTab.destinations.indexOf(MeTab.spaces),
+      MeTab.navigation.indexOf(MeTab.spaces),
     );
 
     await _tap(tester, _key(MeTab.messages.destinationKey));

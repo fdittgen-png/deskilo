@@ -198,14 +198,15 @@ class _MePersonalShellState extends ConsumerState<MePersonalShell>
     final focused = branch == MeTab.messages &&
         ref.watch(conversationSelectionProvider) != null &&
         !messengerSplits(body);
-    // The calendar brings its own header (its period and its actions).
-    final nested = MeTab.destinationOf(widget.path).path != widget.path || focused || branch == MeTab.calendar;
+    final nested = MeTab.destinationOf(widget.path).path != widget.path || focused;
+    // The calendar brings its own header (its period and its actions); the bar stays, it is a destination.
+    final ownHeader = branch == MeTab.calendar;
     final theme = Theme.of(context);
     final t = MeTokens.of(context);
     return Scaffold(
       key: const ValueKey('me-shell'),
       backgroundColor: t.canvas,
-      appBar: nested || docked
+      appBar: nested || docked || ownHeader
           ? null
           : AppBar(
               toolbarHeight: PersonalShellMetrics.headerHeightFor(layout, theme.platform),

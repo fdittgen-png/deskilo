@@ -124,7 +124,7 @@ void main() {
     }
     expect(
       tester.widget<MeBar>(_key('me-bar')).selectedIndex,
-      MeTab.destinations.indexOf(MeTab.discover),
+      MeTab.navigation.indexOf(MeTab.discover),
     );
     await _tap(tester, _key(MeTab.messages.destinationKey));
     expect(
@@ -155,17 +155,14 @@ void main() {
     expect(_composerText(tester), 'half written');
     await _tap(tester, _key(MeTab.home.destinationKey));
     expect(router.state.uri.path, MeTab.home.path);
-    expect(
-      tester.widget<ListTile>(_key(MeTab.home.destinationKey)).selected,
-      isTrue,
-    );
+    expect(tester.widget<MeDock>(find.byType(MeDock)).current, MeTab.home);
     await _resize(tester, _medium);
     expect(_key('me-rail'), findsOneWidget);
     expect(router.state.uri.path, MeTab.home.path);
     await _resize(tester, _phone);
     expect(
       tester.widget<MeBar>(_key('me-bar')).selectedIndex,
-      MeTab.destinations.indexOf(MeTab.home),
+      MeTab.navigation.indexOf(MeTab.home),
     );
 
     await _tap(tester, _key(MeTab.messages.destinationKey));

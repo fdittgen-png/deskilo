@@ -15,6 +15,8 @@ import 'package:deskilo/core/links/link_launcher.dart';
 import 'package:deskilo/core/storage/resume_place_store.dart';
 import 'package:deskilo/core/storage/space_prefs_store.dart';
 import 'package:deskilo/core/time/clock.dart';
+import 'package:deskilo/features/me/domain/me_calendar.dart';
+import 'package:deskilo/features/me/providers/me_providers.dart' show meCalendarRepositoryProvider;
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo/features/workspace/domain/workspace.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
@@ -104,6 +106,8 @@ Future<GoRouter> pumpMeApp(
         timeZoneMode: timeZoneMode ?? TimeZoneMode.workspace,
       )..addAll([
         if (launcher != null) linkLauncherProvider.overrideWithValue(launcher),
+        // #4921 -- Calendar is a destination of the shell: an empty calendar unless a test brings its own.
+        meCalendarRepositoryProvider.overrideWithValue(const _EmptyCalendar()),
         ...extraOverrides,
       ]),
       child: const DeskiloApp(),
@@ -147,4 +151,13 @@ Future<void> openMoreSharing(WidgetTester tester) async {
     return;
   }
   await tapIn(tester, 'me-account-list', find.byKey(const ValueKey('visibility-more')));
+}
+
+/// A calendar with no dates: what the shell's Calendar destination reads in a test that is not about it.
+class _EmptyCalendar implements MeCalendarRepository {
+  const _EmptyCalendar();
+
+  @override
+  Future<MeCalendarPage> page(DateTime from, DateTime to, {MeCalendarCursor? after, int limit = 200}) async =>
+      const MeCalendarPage([]);
 }
