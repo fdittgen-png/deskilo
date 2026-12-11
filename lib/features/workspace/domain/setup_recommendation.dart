@@ -8,6 +8,7 @@
 // answer). Legal obligations are not asked: they come from the tax
 // reference data (`setup_obligations.dart`).
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
+import 'package:meta/meta.dart';
 import 'setup_levels.dart';
 
 /// The plain questions, in the order they are asked. Each is a fact the
@@ -147,6 +148,7 @@ class SetupRule {
 /// Each process's rules, the first that holds wins; the last one of each
 /// process holds always. Data rather than code, so `web/setup.html` runs
 /// the same rules (`tool/build_setup_l10n.dart` writes them out).
+@visibleForTesting
 const Map<SetupProcess, List<SetupRule>> setupRecommendationRules = {
   SetupProcess.bookings: [
     // #3704 -- a tablet at the door is an addition (door_tablet), no longer the `measured` level: it needs bookings at

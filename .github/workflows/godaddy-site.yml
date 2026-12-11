@@ -4,8 +4,8 @@
 name: Publish · GoDaddy site package
 
 # Builds the web app and assembles the whole www.deskilo.org site as a Node.js package:
-# the app under /app/, with the welcome page, the user guide, the setup guide and the
-# setup questionnaire beside it, served by a dependency-free server.
+# the app under /app/, with the welcome page, the user guide and the setup guide
+# beside it, served by a dependency-free server.
 #
 #   gh workflow run godaddy-site.yml                    # build from master, update the branch
 #   gh workflow run godaddy-site.yml -f push=false      # build only: the zip as an artifact
