@@ -1,5 +1,8 @@
 **[Home](Home)**
 
+*How it fits together*
+- [Me space and organisations](Me-Space-and-Organisations)
+
 *User documentation* — on the guide site
 - [User guide](https://fdittgen-png.github.io/deskilo/guide/en.html) 🇬🇧
 - [Guide utilisateur](https://fdittgen-png.github.io/deskilo/guide/fr.html) 🇫🇷
