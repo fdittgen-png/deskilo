@@ -11,7 +11,7 @@ These rules are version-controlled so a fresh clone sees them. They mirror the s
 2. **Never develop without a GitHub issue.** Work larger than one PR is split into finite checkpoints that are already stated in the issue (or its approved breakdown); do not run a recursive decomposition pass. See [Ready, Done and closure](#ready-done-and-closure).
 3. **Clean codegen before push.** After touching any freezed class or `@riverpod` annotation: `dart run build_runner build --delete-conflicting-outputs` from clean; commit the generated files; zero drift on push.
 4. **Locale key parity.** The key-parity test fails CI if any locale is missing keys vs. `app_en.arb`.
-5. **The setup questionnaire never lags the app.** Any change to a configurable parameter updates `web/setup.html` — the field + its `<configuration>` mapping — in the SAME PR. Gated by `test/lint/setup_html_test.dart`; see the section below.
+5. **Every parameter has its point in the configurator.** A configurable parameter is not finished until the app's configurator reaches it — its settings screen and the setup step that opens that screen — in the SAME PR. Gated by `test/lint/setup_step_coverage_test.dart`; see the section below.
 
 ## Coding rules
 
@@ -79,7 +79,7 @@ The contract is [`docs/domain/contracts/data-integrity.md`](domain/contracts/dat
 - **A reference is an id or an immutable key, never a label, a percentage or a leaf code.** Two rows with the same label or the same percentage stay two rows; a match by text offers candidates, it never picks the first.
 - **A fault is an error in the trace once; an answer is a warning.** `Unreadable` and `Defect` are errors (they may be reported); a refusal the server worded, a lost connection and a held request are not. Catch through `runCommand`, `guardSave`, `guardRead` or `runGuarded`, which apply this; when a failure is thrown again, it is thrown with the stack of its first catch (`Error.throwWithStackTrace(e, st)`, `CommandRefused.stack`).
 - **Nothing proves a write did not commit except the server saying so.** A timeout, a lost answer or an answer that could not be read after the request left is unknown, never "refused": the same request id is reconciled (`IssueAttempt`), never a new one.
-- **Every door keeps the same rule.** A rule a Dart picker enforces is also the server's (a constraint or the command's own check), and holds through `web/setup.html`, an import and a direct call. A picker alone is not a fix.
+- **Every door keeps the same rule.** A rule a Dart picker enforces is also the server's (a constraint or the command's own check), and holds through the configurator, an import and a direct call. A picker alone is not a fix.
 
 ## Feature management (lifetime rule, #502)
 
@@ -363,55 +363,25 @@ Binding for every session and every agent.
 - Forbidden: direct commits to `master`, force-push to `master`, `--no-verify`, amending pushed commits.
 - A branch is brought up to date by merging `master` into it, never by resetting it onto `master`: the reset keeps the old tree and silently puts every file master changed back (`tool/stale_base_guard.dart` fails such a pull request, #3688).
 
-## The setup questionnaire (`web/setup.html`) — no exceptions
+## The configurator — every parameter has its point (#4792)
 
-**A change to a configurable parameter is not finished until `web/setup.html` carries it,
-in the same PR.** Not "soon", not a follow-up issue. (The page is split by concern, #2926:
-`setup_params.js` holds the options, `PARAM_META` and `HELP`, `setup_steps.js` the steps,
-`setup_xml.js` the file and `migrate()`; the page itself keeps the state and the chrome.)
-The questionnaire is what a new owner answers *before* opening the app, it is published at the URL all five guides link to, and
-an answer it collects has to be one the app can actually store.
+**A change to a configurable parameter is not finished until the app's configurator reaches it,
+in the same PR.** Not "soon", not a follow-up issue. Configuration lives only in the app: the
+setup guide asks the questions, and each setup step opens the screen that owns its parameters
+(the former web questionnaire left the project, #4792).
 
 A parameter change therefore lands as one commit touching all of:
 
-1. the domain class (`BookingPolicies`, the feature registry, …) and its settings screen,
-2. the five guides + regenerated `assets/help/*.md`,
-3. `web/setup.html` — the **field** (its `DEFAULTS` entry, its `PARAM_META` row and its
-   question in `setup_steps.js`) and its **`<configuration>` mapping**; the page's own
-   round trip needs nothing more, it writes and reads the whole answers object as one
-   typed `<answers>` tree (#2925)
-   (a new feature also goes into `workspaceProcesses`; `dart run tool/build_setup_l10n.dart`
-   then regenerates `web/setup_catalogue.js` — never edited by hand: the process grouping
-   the page shows (#1330) and, since #2923, the registries it reads: the features with
-   their defaults, `requires` and `availableIn`, the permissions and default matrix, the
-   validation domains with their gates, the invoicing countries and the country catalogue),
-4. the jsdom harness that drives the page.
+1. the domain class (`BookingPolicies`, the feature registry, …) and its settings screen, with
+   a help symbol on the field,
+2. the setup step that reaches it (`lib/features/workspace/domain/setup_steps.dart`, its reach
+   in `setup_step_reach.dart`), and its level when it is a feature,
+3. the five guides + regenerated `assets/help/*.md`.
 
-`test/lint/setup_html_test.dart` enforces the mechanical half: every `booking_rules` key
-the client writes must be carried by the XML, all four outside-hours modes and every
-granularity must be selectable; `test/lint/setup_l10n_test.dart` regenerates the catalogue
-in memory and pins what `SETUP_REGISTRY` means against the app's registries. It fails the build on drift and names the offender — it does not need a
-human to notice.
-
-What the gate cannot check is prose. When a rule changes meaning, the questionnaire's
-explanatory text and its behaviour matrix have to change with it; that part is on the
-author.
-
-**The questionnaire speaks five languages (#1366).** No user-facing literal lives in
-`web/setup.html` or its scripts: the page reads every word through `T(key)` from `web/setup_l10n.js`,
-generated by `dart run tool/build_setup_l10n.dart`. Feature, permission, validation-domain
-and country names come from the app's ARB; the page's own prose comes from
-`web/setup_l10n/setup_{en,fr,de,es,it}.json` — a new string goes into all five. Regenerate
-and commit after touching either source. `test/lint/setup_l10n_test.dart` gates drift, key
-parity and French literals left in the page; the step harness renders every locale and
-requires byte-identical XML for the same answers.
-
-**One write path, pure steps (#2924).** Every answer is written through `set()`/`setMany()`,
-and every repair the page applies to stored answers (a select's fallback, the numbering
-reset clamp, a card whose switch is off) lives in the pure `normalize()`, run on every save
-and every load. A step's `build()` only reads; `render()` never saves.
-
-The WebMCP tools (`web/setup_webmcp.js`, #2500) read the page's own parameter definitions: adding a parameter needs no tool change, only its `PARAM_META` row in `web/setup_params.js` (or a reasoned `PARAM_EXCLUDED` entry) — the step harness fails otherwise.
+`test/lint/setup_step_coverage_test.dart` fails the build when a parameter has no step that
+reaches it and names the offender; `setup_steps_contract_test.dart` pins the steps the server
+reads. What the gate cannot check is prose: when a rule changes meaning, the step's text and
+the guide change with it.
 
 The app's own WebMCP tools (`lib/core/webmcp/webmcp_tools.g.dart`, #2504) are generated from `contracts/mcp/operations.json`, like every other MCP rendering; they run through the app's own commands with the in-app confirmation (ADR 0042).
 
@@ -518,14 +488,13 @@ top level, per-case `begin/exception` subtransactions, and a final
 That harness has caught defects no unit test would have — always run it after applying a
 migration that changes an RPC.
 
-## Help symbols live in BOTH places (#763)
+## Every parameter carries a help symbol (#763)
 
-Every parameter and entry field carries a small help symbol in TWO
-places: the app's forms (`HelpDot` / `HelpDotTitle`, lib/core/help/
-help_dot.dart, `/help?topic=` jump, gated by `formHelpHints`) and the
-setup questionnaire (`helpIcon` in web/setup.html, wiki links). Adding,
-renaming or removing a parameter updates BOTH in the same PR — a field
-with a symbol on one surface and none on the other is a bug. Topics are
+Every parameter and entry field carries a small help symbol in the
+app's form (`HelpDot` / `HelpDotTitle`, lib/core/help/help_dot.dart,
+`/help?topic=` jump, gated by `formHelpHints`). Adding, renaming or
+removing a parameter updates its symbol and its guide anchor in the
+same PR. Topics are
 localized l10n getters pinned to guide headings by
 test/core/help/help_hint_test.dart.
 
@@ -551,7 +520,7 @@ rules for images:
   in-app help never regains giant image blocks.
 - **Every heading a help topic or setup anchor points at is pinned** by
   `test/core/help/help_hint_test.dart` (topics ×5 must match a guide
-  heading) and the anchor check against `web/setup.html` — rename a
+  heading) — rename a
   heading and the build, not the reader, breaks.
 - The five guides stay structurally parallel: same image names, same
   heading skeleton. Verify with per-name `<img` counts when editing.
@@ -687,8 +656,8 @@ A new server-side validation domain (`events_type_check` +
 `validation_policies` check) is not finished until the SAME PR carries:
 the client card in `validation_settings_screen.dart` (`_cardTypes` — the
 price-negotiation domain shipped server-side in #739 and stayed
-unconfigurable for weeks because this list lagged), the `setupValidationDomains`
-entry plus feature gate in `tool/build_setup_l10n.dart` (regenerated into `web/setup_catalogue.js`), and the guides' card count/list
+unconfigurable for weeks because this list lagged), the setup step that reaches the
+card, and the guides' card count/list
 ×5. The events feed line must give validators what they DECIDE on (a
 deviated amount shows the validated amount and the member's reason).
 
