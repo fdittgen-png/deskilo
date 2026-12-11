@@ -110,6 +110,13 @@ cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$ota" -I"$mbed/includ
   "$here/ota_fault_injection_test.c" "$ota/update_download.c" "$ota/update_controller.c" "$out/mbed/libmbedcrypto.a" \
   -o "$out/ota_fault_injection_test"
 "$out/ota_fault_injection_test"
+# #4906 -- TLS from the board over its USB link, against a real server: its own name on its CA's certificate only, no
+# request byte before the handshake (the certificates are made for the run only)
+bash "$here/usb_tls_certs.sh" "$out/usb_tls"
+cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$here/../../main" -I"$mbed/include" \
+  "$here/usb_tls_test.c" "$here/../../main/usb_tls.c" "$here/../../main/usb_link_mux.c" "$here/../../main/usb_link_frame.c" \
+  "$out/mbed/libmbedcrypto.a" -o "$out/usb_tls_test"
+"$out/usb_tls_test" "$out/usb_tls"
 # #4460 -- the release package: signature, slot sizes, release identity (keys made for the run only)
 python3 "$here/../../tools/package_release_test.py"
 cc -std=c11 -Wall -Wextra -Wno-unused-parameter -Werror -I"$ota" \
