@@ -52673,6 +52673,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get workspaceCodeCopy => 'Copier l\'ID';
 
   @override
+  String get workspaceCodeDemoNoQr =>
+      'Dans la démo, ce code ne fait rejoindre personne. Votre propre espace montre le code QR que vos coworkers scannent.';
+
+  @override
   String get workspaceCodeEdit => 'Changer l\'ID de l\'espace';
 
   @override

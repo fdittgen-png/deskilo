@@ -30503,6 +30503,7 @@
   "workspaceAddressLabel": "Dirección del espacio",
   "workspaceCodeCopied": "Copiado",
   "workspaceCodeCopy": "Copiar ID",
+  "workspaceCodeDemoNoQr": "En la demo, este código no hace unirse a nadie. Su propio espacio muestra el código QR que escanean sus coworkers.",
   "workspaceCodeEdit": "Cambiar el ID del espacio",
   "workspaceCodeExplainer": "Los coworkers escanean este código QR — o escriben el ID — para unirse a este espacio.",
   "workspaceCodeHint": "4–20 letras o dígitos, único",

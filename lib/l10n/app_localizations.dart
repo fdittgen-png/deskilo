@@ -83016,6 +83016,12 @@ abstract class AppLocalizations {
   /// **'Copy ID'**
   String get workspaceCodeCopy;
 
+  /// #4879 the workspace code page in the Demo: in place of the QR code, which would name a real server with a code that exists only in the Demo
+  ///
+  /// In en, this message translates to:
+  /// **'In the Demo, this code joins nobody. Your own workspace shows the QR code your coworkers scan.'**
+  String get workspaceCodeDemoNoQr;
+
   /// Shown as the title in workspace code screen (workspace), and 1 other place.
   ///
   /// In en, this message translates to:
