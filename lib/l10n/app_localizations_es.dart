@@ -5888,6 +5888,25 @@ class AppLocalizationsEs extends AppLocalizations {
   String get billingPackagesNone => 'Aún no hay ningún bono de días.';
 
   @override
+  String get billingPlaceChangeOnPlan => 'Cambiar en el plano';
+
+  @override
+  String billingPlaceHalfDay(String place) {
+    return '$place, medio día';
+  }
+
+  @override
+  String get billingPlacePrices => 'Precios propios de los espacios';
+
+  @override
+  String get billingPlacePricesHint =>
+      'Un espacio reservado entero se cobra al precio fijado en su plano, por medio día. Se lee aquí para comprobar una factura; se cambia en el plano.';
+
+  @override
+  String get billingPlacePricesNone =>
+      'Ningún espacio reservado entero tiene precio propio.';
+
+  @override
   String billingPricesVatHint(String rate) {
     return 'Los precios son brutos — el IVA $rate (tipo por defecto del espacio) está incluido.';
   }

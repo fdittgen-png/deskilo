@@ -5847,6 +5847,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get billingPackagesNone => 'No day package yet.';
 
   @override
+  String get billingPlaceChangeOnPlan => 'Change on the plan';
+
+  @override
+  String billingPlaceHalfDay(String place) {
+    return '$place, half day';
+  }
+
+  @override
+  String get billingPlacePrices => 'Places\' own prices';
+
+  @override
+  String get billingPlacePricesHint =>
+      'A place booked as a whole is charged at the price set on its plan, per half day. Read here to check an invoice; changed on the plan.';
+
+  @override
+  String get billingPlacePricesNone =>
+      'No place booked as a whole has a price of its own.';
+
+  @override
   String billingPricesVatHint(String rate) {
     return 'Prices are gross — VAT $rate (the workspace default rate) is included.';
   }

@@ -5902,6 +5902,25 @@ class AppLocalizationsDe extends AppLocalizations {
   String get billingPackagesNone => 'Noch kein Tagespaket.';
 
   @override
+  String get billingPlaceChangeOnPlan => 'Im Plan ändern';
+
+  @override
+  String billingPlaceHalfDay(String place) {
+    return '$place, halber Tag';
+  }
+
+  @override
+  String get billingPlacePrices => 'Eigene Preise der Plätze';
+
+  @override
+  String get billingPlacePricesHint =>
+      'Ein als Ganzes gebuchter Platz wird zum Preis aus seinem Plan berechnet, je halben Tag. Hier zum Prüfen einer Rechnung; geändert wird er im Plan.';
+
+  @override
+  String get billingPlacePricesNone =>
+      'Kein als Ganzes buchbarer Platz hat einen eigenen Preis.';
+
+  @override
   String billingPricesVatHint(String rate) {
     return 'Preise sind brutto — die USt $rate (Standardsatz des Space) ist enthalten.';
   }

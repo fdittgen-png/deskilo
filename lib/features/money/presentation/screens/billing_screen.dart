@@ -28,6 +28,7 @@ import '../widgets/billing_bands_table.dart';
 import '../widgets/billing_editor_sections.dart' show BillingVatHint;
 import '../widgets/billing_levels_table.dart';
 import '../widgets/billing_packages_section.dart';
+import '../widgets/billing_place_prices.dart';
 import '../widgets/carnets_editor.dart';
 import '../widgets/vat_rate_field.dart';
 
@@ -452,6 +453,15 @@ class _BillingEditorState extends ConsumerState<_BillingEditor> {
             ),
           ],
         ),
+        // #4916 -- each place's own price, read from its plan, so an invoice's line can be checked here.
+        if (features.contains(WorkspaceFeature.placeBooking))
+          PageSection(
+            id: 'place-prices',
+            title: l10n.billingPlacePrices,
+            description: l10n.billingPlacePricesHint,
+            padded: true,
+            children: [BillingPlacePrices(currencyCode: workspace?.currencyCode ?? WorkspaceCurrency.code)],
+          ),
         // #3863 -- a carnet is spent by place bookings, so only with places.
         if (features.contains(WorkspaceFeature.placeBooking) && features.contains(WorkspaceFeature.carnets))
           PageSection(

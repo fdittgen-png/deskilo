@@ -180,5 +180,10 @@
   "pricingSaved": "Prezzi salvati.",
   "@pricingSaved": {
     "description": "#4646 the pricing page: its Save done; the confirmation names what was saved"
-  }
+  },
+  "billingPlacePrices": "Prezzi propri degli spazi",
+  "billingPlacePricesHint": "Uno spazio prenotato per intero è addebitato al prezzo fissato sulla sua pianta, per mezza giornata. Letto qui per verificare una fattura; si modifica sulla pianta.",
+  "billingPlaceHalfDay": "{place}, mezza giornata",
+  "billingPlacePricesNone": "Nessuno spazio prenotato per intero ha un prezzo proprio.",
+  "billingPlaceChangeOnPlan": "Modifica sulla pianta"
 }

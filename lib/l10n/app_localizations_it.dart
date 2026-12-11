@@ -5888,6 +5888,25 @@ class AppLocalizationsIt extends AppLocalizations {
   String get billingPackagesNone => 'Ancora nessun pacchetto giornaliero.';
 
   @override
+  String get billingPlaceChangeOnPlan => 'Modifica sulla pianta';
+
+  @override
+  String billingPlaceHalfDay(String place) {
+    return '$place, mezza giornata';
+  }
+
+  @override
+  String get billingPlacePrices => 'Prezzi propri degli spazi';
+
+  @override
+  String get billingPlacePricesHint =>
+      'Uno spazio prenotato per intero è addebitato al prezzo fissato sulla sua pianta, per mezza giornata. Letto qui per verificare una fattura; si modifica sulla pianta.';
+
+  @override
+  String get billingPlacePricesNone =>
+      'Nessuno spazio prenotato per intero ha un prezzo proprio.';
+
+  @override
   String billingPricesVatHint(String rate) {
     return 'I prezzi sono lordi — l’IVA $rate (aliquota predefinita dello spazio) è inclusa.';
   }

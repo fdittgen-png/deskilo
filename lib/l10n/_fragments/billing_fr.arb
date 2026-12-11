@@ -180,5 +180,10 @@
   "pricingSaved": "Tarifs enregistrés.",
   "@pricingSaved": {
     "description": "#4646 the pricing page: its Save done; the confirmation names what was saved"
-  }
+  },
+  "billingPlacePrices": "Prix propres des espaces",
+  "billingPlacePricesHint": "Un espace réservé en entier est facturé au prix fixé sur son plan, par demi-journée. Lu ici pour vérifier une facture ; modifié sur le plan.",
+  "billingPlaceHalfDay": "{place}, demi-journée",
+  "billingPlacePricesNone": "Aucun espace réservé en entier n'a de prix propre.",
+  "billingPlaceChangeOnPlan": "Modifier sur le plan"
 }

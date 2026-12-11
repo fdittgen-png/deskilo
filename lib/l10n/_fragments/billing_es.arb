@@ -180,5 +180,10 @@
   "pricingSaved": "Precios guardados.",
   "@pricingSaved": {
     "description": "#4646 the pricing page: its Save done; the confirmation names what was saved"
-  }
+  },
+  "billingPlacePrices": "Precios propios de los espacios",
+  "billingPlacePricesHint": "Un espacio reservado entero se cobra al precio fijado en su plano, por medio día. Se lee aquí para comprobar una factura; se cambia en el plano.",
+  "billingPlaceHalfDay": "{place}, medio día",
+  "billingPlacePricesNone": "Ningún espacio reservado entero tiene precio propio.",
+  "billingPlaceChangeOnPlan": "Cambiar en el plano"
 }

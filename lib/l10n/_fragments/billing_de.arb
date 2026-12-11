@@ -180,5 +180,10 @@
   "pricingSaved": "Preise gespeichert.",
   "@pricingSaved": {
     "description": "#4646 the pricing page: its Save done; the confirmation names what was saved"
-  }
+  },
+  "billingPlacePrices": "Eigene Preise der Plätze",
+  "billingPlacePricesHint": "Ein als Ganzes gebuchter Platz wird zum Preis aus seinem Plan berechnet, je halben Tag. Hier zum Prüfen einer Rechnung; geändert wird er im Plan.",
+  "billingPlaceHalfDay": "{place}, halber Tag",
+  "billingPlacePricesNone": "Kein als Ganzes buchbarer Platz hat einen eigenen Preis.",
+  "billingPlaceChangeOnPlan": "Im Plan ändern"
 }

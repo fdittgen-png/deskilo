@@ -3245,6 +3245,11 @@
   "billingPackages": "Pacchetti di giorni",
   "billingPackagesHint": "I membri con piano a pacchetto li acquistano quando finiscono i giorni.",
   "billingPackagesNone": "Ancora nessun pacchetto giornaliero.",
+  "billingPlaceChangeOnPlan": "Modifica sulla pianta",
+  "billingPlaceHalfDay": "{place}, mezza giornata",
+  "billingPlacePrices": "Prezzi propri degli spazi",
+  "billingPlacePricesHint": "Uno spazio prenotato per intero è addebitato al prezzo fissato sulla sua pianta, per mezza giornata. Letto qui per verificare una fattura; si modifica sulla pianta.",
+  "billingPlacePricesNone": "Nessuno spazio prenotato per intero ha un prezzo proprio.",
   "billingPricesVatHint": "I prezzi sono lordi — l’IVA {rate} (aliquota predefinita dello spazio) è inclusa.",
   "@billingPricesVatHint": {
     "description": "Hint under the billing fee-band section under a VAT-charging regime (#537)",
