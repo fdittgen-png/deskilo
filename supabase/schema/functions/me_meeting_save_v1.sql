@@ -16,7 +16,7 @@ begin
      or p_starts_at is null or p_ends_at is null or p_ends_at <= p_starts_at
      or p_ends_at - p_starts_at > make_interval(days => 7)
      or char_length(coalesce(p_place, '')) > 200 or char_length(coalesce(p_note, '')) > 2000
-     or (coalesce(p_link, '') <> '' and (p_link !~ '^https://' or char_length(p_link) > 500))
+     or (coalesce(p_link, '') <> '' and (p_link !~ '^https://[^[:space:]/?#@]+([/?#][^[:space:]]*)?$' or char_length(p_link) > 500))
      or cardinality(v_guests) > 50 then
     raise exception 'a meeting has a title, ends after it starts within a week, and at most 50 guests'
       using errcode = 'DKN02', detail = 'meeting_fields';
@@ -51,13 +51,13 @@ begin
                                             where k.meeting_id = p_meeting and k.user_id = g)), '{}');
   foreach v_new in array v_guests loop
     if not public.me_meeting_may_invite(v_me, v_new) then
-      raise exception 'this person cannot be invited' using errcode = 'DKN03', detail = 'guest_unavailable';
+      raise exception 'this person cannot be invited' using errcode = 'DKN03', detail = json_build_object('reason', 'guest_unavailable', 'guest', v_new)::text;
     end if;
     -- a guest holds at most 20 open invitations from one organiser, those called off among them until they end
     if (select count(*) from public.me_meeting_guests k join public.me_meetings m on m.id = k.meeting_id
          where k.user_id = v_new and m.organiser = v_me and k.answer = 'pending'
            and m.ends_at > now() and m.id is distinct from p_meeting) >= 20 then
-      raise exception 'this person cannot be invited' using errcode = 'DKN03', detail = 'guest_unavailable';
+      raise exception 'this person cannot be invited' using errcode = 'DKN03', detail = json_build_object('reason', 'guest_invitations_cap', 'guest', v_new)::text;
     end if;
   end loop;
   if p_meeting is null then

@@ -30,6 +30,11 @@ class DemoQuoteBook {
   /// #4168 — when set, a conversion issues the REAL invoice into the space's money.
   StandaloneInvoiceCommands? invoicing;
 
+  /// #4855 -- the category a line a space sells to a subject takes (DemoLineTax.categoryOf); '' taxes it at the rate.
+  String Function(String workspaceId, String subjectId, String supply)
+  vatCategoryOf = _taxed;
+  static String _taxed(String _, String _, String _) => '';
+
   /// #4291 — how long a quote stays valid: the business's settings, else the default.
   QuoteValidity Function() validity = () => const QuoteValidity();
 
@@ -95,14 +100,19 @@ class DemoQuoteBook {
       if (l.lineId == null) l.withLineId('line-${_line++}') else l,
   ];
 
-  /// Freezes the revision as the issuer does: each line at the Demo seller's one rate (demoFrozenLine), the total
-  /// the sum of the lines.
-  void freeze(DemoQuoteRevision rev) {
+  /// Freezes the revision of [q] as the issuer does: each line at the Demo seller's one rate (demoFrozenLine) unless
+  /// the buyer's category decides it (#4855), the total the sum of the lines.
+  void freeze(String workspaceId, DemoQuote q, DemoQuoteRevision rev) {
     rev
       ..sent = true
       ..frozen = [
         for (final l in rev.lines)
-          demoFrozenLine(l, vatPercent: vatPercent, currency: currency),
+          demoFrozenLine(
+            l,
+            vatPercent: vatPercent,
+            currency: currency,
+            category: vatCategoryOf(workspaceId, q.subjectId, l.supply),
+          ),
       ];
     rev.totalCents = demoFrozenTotal(rev.frozen);
   }

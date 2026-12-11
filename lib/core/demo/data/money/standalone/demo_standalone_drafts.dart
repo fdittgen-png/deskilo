@@ -41,13 +41,13 @@ class DemoStandaloneDrafts {
     return StandaloneSaved(draftId: id, revision: revision, lines: lines);
   }
 
-  PreviewedDocument preview(String draftId, int revision) {
+  PreviewedDocument preview(String workspaceId, String draftId, int revision) {
     final d = _b.drafts[draftId];
     if (d == null) return const PreviewedDocument(missing: ['draft_unknown']);
     if (d.revision != revision) {
       return const PreviewedDocument(missing: ['draft_stale']);
     }
-    final built = _b.build(draftId);
+    final built = _b.build(workspaceId, draftId);
     return PreviewedDocument.fromJson({
       'missing': built.missing,
       'preview': built.preview,

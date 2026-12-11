@@ -9660,6 +9660,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Demo ist in diesem Bereich nicht verfügbar.';
 
   @override
+  String get demoNewVersion =>
+      'Seit dem Öffnen dieser Seite wurde eine neue Version von DesKilo veröffentlicht. Laden Sie die Seite neu, um die Demo zu öffnen.';
+
+  @override
   String demoOrganisationBody(
     String organisation,
     int countries,
@@ -9712,6 +9716,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get demoProviderPageTitle => 'Zahlungsseite (Demonstration)';
+
+  @override
+  String get demoReloadPage => 'Neu laden';
 
   @override
   String get demoSessionBadge => 'Demo';
@@ -25462,6 +25469,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieses Treffen gibt es nicht mehr: Es wurde inzwischen abgesagt oder entfernt.';
 
   @override
+  String meMeetingGuestInvitationsCap(String name) {
+    return '$name hat schon so viele Ihrer Einladungen offen, wie möglich. Warten Sie auf die Antworten, bevor Sie die Person erneut einladen.';
+  }
+
+  @override
   String get meMeetingGuestSearch => 'Nach Namen suchen';
 
   @override
@@ -25469,7 +25481,17 @@ class AppLocalizationsDe extends AppLocalizations {
       'Einer der Gäste kann nicht mehr eingeladen werden. Entfernen Sie ihn und speichern Sie erneut.';
 
   @override
+  String meMeetingGuestUnavailableNamed(String name) {
+    return '$name kann nicht mehr eingeladen werden. Entfernen Sie die Person und speichern Sie erneut.';
+  }
+
+  @override
   String get meMeetingGuests => 'Gäste';
+
+  @override
+  String meMeetingGuestsDropped(String names) {
+    return 'Gespeichert. Nicht mehr eingeladen, da sie keine Einladungen mehr annehmen: $names.';
+  }
 
   @override
   String get meMeetingLink => 'Link zum Teilnehmen';

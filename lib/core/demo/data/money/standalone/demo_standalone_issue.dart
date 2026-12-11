@@ -44,7 +44,7 @@ class DemoStandaloneIssue {
     final frozen = named == null
         ? null
         : await demoFrozenTerms(_b.business, workspaceId, named, _b.namedTerms);
-    final built = _b.build(draftId);
+    final built = _b.build(workspaceId, draftId);
     if (built.missing.isNotEmpty) throw _b.refused(built.missing.join(','));
     final p = built.preview!;
     final id = 'inv-${_m.nextInvoiceId++}';

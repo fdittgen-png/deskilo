@@ -5432,6 +5432,7 @@
   "@demoEntryUnavailable": {
     "description": "#3235 demo visit: demoEntryUnavailable"
   },
+  "demoNewVersion": "Da quando questa pagina è stata aperta è stata pubblicata una nuova versione di DesKilo. Ricarichi la pagina per aprire la demo.",
   "demoOrganisationBody": "Questa demo è un’organizzazione: {organisation}, con case in {countries, plural, one{{countries} paese} other{{countries} paesi}} e {currencies, plural, one{{currencies} valuta} other{{currencies} valute}}. Ogni casa conserva le regole del suo paese e la propria valuta; nulla viene sommato tra loro.",
   "@demoOrganisationBody": {
     "description": "#4009 the Demo first-run card: the Demo is one organisation of houses in several countries and currencies.",
@@ -5480,6 +5481,7 @@
   "demoProviderPageNoAnswer": "Il fornitore non risponde",
   "demoProviderPagePay": "Paga",
   "demoProviderPageTitle": "Pagina di pagamento (dimostrazione)",
+  "demoReloadPage": "Ricarica",
   "demoSessionBadge": "Demo",
   "@demoSessionBadge": {
     "description": "#1375 demo session: demoSessionBadge"
@@ -14733,9 +14735,12 @@
   "meMeetingEndsAt": "Fine {time}",
   "meMeetingFromTo": "{from} – {to}",
   "meMeetingGone": "Questa riunione non c’è più: è stata annullata o rimossa nel frattempo.",
+  "meMeetingGuestInvitationsCap": "{name} ha già il numero massimo di suoi inviti in attesa di risposta. Attenda le risposte prima di invitarlo/a di nuovo.",
   "meMeetingGuestSearch": "Cerchi per nome",
   "meMeetingGuestUnavailable": "Uno degli ospiti non può più essere invitato. Lo tolga e salvi di nuovo.",
+  "meMeetingGuestUnavailableNamed": "{name} non può più essere invitato/a. La tolga e salvi di nuovo.",
   "meMeetingGuests": "Ospiti",
+  "meMeetingGuestsDropped": "Salvato. Non più invitati, perché non accettano più inviti: {names}.",
   "meMeetingLink": "Link per partecipare",
   "meMeetingLinkHelp": "Un indirizzo che inizia con https://, oppure niente",
   "meMeetingLinkHttps": "Il link inizia con https://.",

@@ -13,6 +13,7 @@ import '../../workspace_repository.dart';
 import '../demo_document_language.dart';
 import '../demo_frozen_terms.dart';
 import 'demo_invoice_goods.dart';
+import 'demo_line_tax.dart';
 import 'demo_standalone_domain.dart';
 import 'demo_standalone_rules.dart';
 
@@ -52,6 +53,9 @@ class DemoStandaloneBook {
   FakeWorkspaceRepository? business;
   DemoNamedTerms? namedTerms; // #4715: a draft's named profile, frozen before the invoice takes its number
 
+  /// #4855 -- the category each line takes from the business and its buyer, the switch for EU businesses read.
+  late final DemoLineTax tax = DemoLineTax(() => business);
+
   /// The id a new draft takes.
   String nextDraftId() => 'demo-draft-${_next++}';
 
@@ -82,8 +86,9 @@ class DemoStandaloneBook {
     details: detail,
   );
 
-  /// The draft [draftId] priced as the server prices it, or the facts it lacks.
+  /// The draft [draftId] of [workspaceId] priced as the server prices it, or the facts it lacks.
   ({Map<String, Object?>? preview, List<String> missing}) build(
+    String workspaceId,
     String draftId,
   ) {
     final d = drafts[draftId]!.draft;
@@ -100,6 +105,7 @@ class DemoStandaloneBook {
         rate?.percent ?? money.defaultVatPercent,
         currency: currency,
         goods: goods,
+        category: tax.categoryOf(workspaceId, d.subjectMemberId, l.supply),
       );
       missing.addAll(built.missing);
       if (built.line case final line?) lines.add(line);

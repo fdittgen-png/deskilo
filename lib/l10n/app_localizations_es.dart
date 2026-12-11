@@ -9627,6 +9627,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'La demo no está disponible en este espacio.';
 
   @override
+  String get demoNewVersion =>
+      'Se ha publicado una nueva versión de DesKilo desde que se abrió esta página. Recargue la página para abrir la demo.';
+
+  @override
   String demoOrganisationBody(
     String organisation,
     int countries,
@@ -9679,6 +9683,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get demoProviderPageTitle => 'Página de pago (demostración)';
+
+  @override
+  String get demoReloadPage => 'Recargar';
 
   @override
   String get demoSessionBadge => 'Demo';
@@ -25386,6 +25393,11 @@ class AppLocalizationsEs extends AppLocalizations {
       'Esta reunión ya no está: se canceló o se eliminó mientras tanto.';
 
   @override
+  String meMeetingGuestInvitationsCap(String name) {
+    return '$name ya tiene tantas invitaciones suyas pendientes de respuesta como es posible. Espere sus respuestas antes de invitarle de nuevo.';
+  }
+
+  @override
   String get meMeetingGuestSearch => 'Buscar por nombre';
 
   @override
@@ -25393,7 +25405,17 @@ class AppLocalizationsEs extends AppLocalizations {
       'Uno de los invitados ya no puede ser invitado. Quítelo y guarde de nuevo.';
 
   @override
+  String meMeetingGuestUnavailableNamed(String name) {
+    return 'Ya no se puede invitar a $name. Quítela y guarde de nuevo.';
+  }
+
+  @override
   String get meMeetingGuests => 'Invitados';
+
+  @override
+  String meMeetingGuestsDropped(String names) {
+    return 'Guardado. Ya no están invitados, porque ya no aceptan invitaciones: $names.';
+  }
 
   @override
   String get meMeetingLink => 'Enlace para unirse';

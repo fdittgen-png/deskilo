@@ -18,7 +18,8 @@ const _appPolicy =
     "style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; "
     "font-src 'self'; "
     "connect-src 'self' https: wss: http://localhost:* http://127.0.0.1:* "
-    'http://[::1]:* ws://localhost:* ws://127.0.0.1:* ws://[::1]:*; '
+    // #4831 -- no `http://[::1]:*`: a browser rejects a bracketed IPv6 host with a port wildcard
+    'ws://localhost:* ws://127.0.0.1:*; '
     "manifest-src 'self'; object-src 'none'; base-uri 'self'; "
     "form-action 'self'";
 
