@@ -80,6 +80,22 @@ void main() {
         }
       });
 
+      testWidgets('#4873: the newest sale first, each with the day and hour it was issued', (tester) async {
+        final till = DemoTill(country: 'FR', currency: 'EUR', vatPercent: 20, clock: () => DateTime.utc(2026, 5, 13, 8))
+          ..seed();
+        final made = await tester.runAsync(
+          () => till.sellForCash('ws-1', 'now', itemId: 'demo-item-milk', name: 'Oat milk'),
+        );
+        await _open(tester, till, size);
+        final issued = find.byWidgetPredicate(
+          (w) => w.key is ValueKey<String> && (w.key! as ValueKey<String>).value.startsWith('counter-receipt-when-'),
+        );
+        expect(issued, findsWidgets);
+        expect((tester.widget(issued.first).key! as ValueKey<String>).value, 'counter-receipt-when-$made',
+            reason: 'the sale just made is the first issued');
+        expect(tester.widget<Text>(issued.first).data ?? '', contains('2026'), reason: 'dated on the Demo day');
+      });
+
       testWidgets('a book that cannot be read says so with a retry, and is never shown as empty', (tester) async {
         await _open(tester, _Broken(), size);
         expect(find.text(_en.counterSaleWaitingTitle), findsNothing);

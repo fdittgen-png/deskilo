@@ -26,7 +26,9 @@ import '../../../core/ui/kit/page_title.dart';
 import '../../../core/ui/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/counter_book.dart';
+import '../domain/till_drawer.dart' show DrawerTill;
 import '../providers/counter_book_providers.dart';
+import '../providers/till_drawer_providers.dart' show tillDrawerProvider;
 import 'counter_receipt_sheets.dart';
 import 'till_text.dart';
 
@@ -72,7 +74,9 @@ class _Book extends ConsumerWidget {
       );
     }
     final waiting = book.waiting;
-    final issued = book.issued;
+    // #4873 -- the newest first: the order a cashier looks for the sale just made in
+    final issued = [...book.issued]
+      ..sort((a, b) => (b.finalizedAt ?? DateTime(0)).compareTo(a.finalizedAt ?? DateTime(0)));
     return Center(
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: WindowClass.expandedMinWidth),
@@ -224,6 +228,9 @@ class _Receipt extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(_title(l10n, book, r, money), style: theme.textTheme.titleMedium),
+            // #4873 -- when and on which till it was issued
+            if (_issuedOn(context, ref, workspaceId, r) case final issuedOn?)
+              Text(key: ValueKey('counter-receipt-when-${r.id}'), issuedOn, style: theme.textTheme.bodySmall),
             Text('${l10n.counterSaleTotal(money.formatMinor(r.totalMinor))} · ${l10n.counterSaleTax(money.formatMinor(r.taxMinor))}'),
             if (r.reason.isNotEmpty) Text(l10n.tillDaySessionReason(r.reason)),
             const SizedBox(height: AppSpacing.sm),
@@ -283,4 +290,14 @@ class _Receipt extends ConsumerWidget {
       ),
     );
   }
+}
+
+/// #4873 -- the date and time [r] was issued and the till it was issued on, as one line; null before it was issued.
+String? _issuedOn(BuildContext context, WidgetRef ref, String workspaceId, CounterBookReceipt r) {
+  final at = r.finalizedAt;
+  if (at == null) return null;
+  final tills = ref.watch(tillDrawerProvider(workspaceId)).value ?? const <DrawerTill>[]; // empty-ok: the till is named when the tills are read
+  final till = tills.where((t) => t.id == r.tillId).firstOrNull?.name;
+  final when = appFormatOf(context).dateTime(at);
+  return till == null ? when : '$when · $till';
 }
