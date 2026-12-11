@@ -222,6 +222,6 @@ class DemoCommercialTerms implements CommercialTermsRepository {
 List<ServiceItem> demoShopServices(String workspaceId) => [
   for (final i in DemoStockLedger.items)
     if (DemoStockRegistry.catalogue[i.id] case final c?)
-      // stock managed: products (#4547), priced in the catalogue the till reads, never listed among the services
+      // stock managed: products (#4547), priced in the catalogue the till reads, listed under Stock, not among the services
       ServiceItem(id: i.id, workspaceId: workspaceId, name: i.name, priceCents: c.$2, active: true, stockable: true),
 ];

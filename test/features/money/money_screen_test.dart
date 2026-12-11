@@ -797,8 +797,8 @@ void main() {
     await tester.pumpAndSettle();
     // Locker is inactive and must not be offered.
     expect(find.textContaining('Locker'), findsNothing);
-    // #4874 -- the Demo shop's goods are products (stock managed): sold at the till, never billed as a consumption.
-    expect(find.textContaining('Oat milk'), findsNothing);
+    // #4874 -- a product (the Demo shop's oat milk, stock managed) is still offered, after the services.
+    expect(find.textContaining('Oat milk'), findsWidgets);
     await tester.tap(find.text('Printing — €0.20').last);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Submit for confirmation'));
