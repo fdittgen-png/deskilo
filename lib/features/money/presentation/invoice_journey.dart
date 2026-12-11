@@ -362,17 +362,8 @@ class InvoiceJourney {
   }
 }
 
-/// #1913 — what is still owed on [invoice]: the whole total while open or
-/// while a payment awaits validation (a pending payment does not make
-/// the balance disappear), the remainder after a confirmed partial
-/// payment, nothing once paid, cancelled or refunded. The journey, the
-/// reminder message and the server's `invoice_dunning_state` agree.
+/// #1913 — what is still owed on [invoice], as [invoiceBalanceOf] says it
+/// (#4854): the journey, the reminder message and the server's
+/// `invoice_dunning_state` agree.
 int invoiceRemainingCents(Invoice invoice, InvoiceMatch? match) =>
-    switch (invoiceLifecycleOf(invoice, match)) {
-      InvoiceLifecycle.open ||
-      InvoiceLifecycle.awaitingValidation =>
-        invoice.totalCents,
-      InvoiceLifecycle.partiallyPaid =>
-        invoice.totalCents - (match?.paidCents ?? 0),
-      _ => 0,
-    };
+    invoiceBalanceOf(invoice, match).remainingCents;

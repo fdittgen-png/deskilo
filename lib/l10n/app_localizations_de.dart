@@ -5332,6 +5332,9 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get billInvoiceCredited => 'Gutgeschrieben';
+
+  @override
   String get billInvoicePaid => 'Bereits bezahlt';
 
   @override
@@ -32826,7 +32829,27 @@ class AppLocalizationsDe extends AppLocalizations {
       'Sie halten diese Antwort als Aussteller fest. Sie ist nicht die Unterschrift des Kunden und berechnet nichts.';
 
   @override
+  String quoteLineComesTo(String line, String amount) {
+    return '$line = $amount';
+  }
+
+  @override
+  String quoteLineReading(String quantity, String price) {
+    return '$quantity × $price';
+  }
+
+  @override
+  String quoteLineWithDetail(String description, String detail) {
+    return '$description: $detail';
+  }
+
+  @override
   String get quoteMakeOrder => 'Auftrag anlegen';
+
+  @override
+  String quoteNetSoFar(String amount) {
+    return 'Vor MwSt.: $amount';
+  }
 
   @override
   String get quoteNewTitle => 'Neues Angebot';
@@ -32873,6 +32896,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get quoteSend => 'Senden';
+
+  @override
+  String get quoteSendSavedBody => 'Es geht mit diesen Positionen hinaus:';
+
+  @override
+  String get quoteSendSavedTitle =>
+      'Angebot im zuletzt gespeicherten Stand senden?';
 
   @override
   String quoteSentAs(String reference) {
@@ -35514,6 +35544,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get reservationLimitError =>
       'Reservierungslimit erreicht — Sie halten bereits die maximale Zahl offener Reservierungen.';
+
+  @override
+  String get reservationNotUsedRequestButton =>
+      'Nicht genutzt? Aus der Abrechnung nehmen lassen';
 
   @override
   String reservationNoteCheckedOutAt(String time) {
@@ -42401,10 +42435,55 @@ class AppLocalizationsDe extends AppLocalizations {
   String get standaloneUnitHour => 'Stunde';
 
   @override
+  String standaloneUnitHoursCount(num count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString Stunden',
+      one: '$countString Stunde',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get standaloneUnitJob => 'Pauschale';
 
   @override
+  String standaloneUnitJobsCount(num count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString Aufträge',
+      one: '$countString Auftrag',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get standaloneUnitPiece => 'Stück';
+
+  @override
+  String standaloneUnitPiecesCount(num count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString Stück',
+      one: '$countString Stück',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get statementDeskBalanceCredit =>

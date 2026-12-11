@@ -165,6 +165,10 @@
   "@reservationDeleteRequestButton": {
     "description": "Reservation deletion requests (#492)"
   },
+  "reservationNotUsedRequestButton": "Not used? Ask to take it off the bill",
+  "@reservationNotUsedRequestButton": {
+    "description": "#4815 the request on a completed booking that was never used (#492): it asks to take the booking off the bill, never to cancel a visit that is over"
+  },
   "reservationDeleteRequestExplain": "Past or checked-in bookings are not cancelled directly. An owner or admin will decide: was the check-in simply forgotten (the booking stays), or was it never used (it is removed)? Until they decide, the booking stays as it is; nothing is refunded or deleted automatically.",
   "@reservationDeleteRequestExplain": {
     "description": "Reservation deletion requests (#492)"

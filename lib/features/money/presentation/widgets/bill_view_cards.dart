@@ -10,6 +10,7 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../workspace/domain/overage_policy.dart';
 import '../../domain/bill_sections.dart';
 import '../../domain/invoice_line_text.dart';
@@ -40,9 +41,6 @@ class BillInvoiceCard extends StatelessWidget {
     final title = isCreditNote
         ? (l10n.billCreditNoteCard(invoice.number))
         : (l10n.billInvoiceCard(invoice.number));
-    final paid = settlement.match != null && !settlement.match!.pending
-        ? settlement.match!.paidCents
-        : 0;
     return Card(
       key: const ValueKey('bill-invoice-card'),
       child: Padding(
@@ -68,15 +66,7 @@ class BillInvoiceCard extends StatelessWidget {
               detail: appFormatOf(context).dates(DateShape.date).format(appFormatOf(context).wall(invoice.issuedAt)),
               value: money(invoice.totalCents),
             ),
-            if (paid != 0 &&
-                settlement.lifecycle == InvoiceLifecycle.partiallyPaid) ...[
-              BillLine(label: l10n.billInvoicePaid, value: money(paid)),
-              BillLine(
-                label: l10n.billInvoiceRemaining,
-                value: money(settlement.remainingCents),
-                emphasized: true,
-              ),
-            ],
+            ...invoiceBalanceLines(l10n, settlement.balance, money),
             if (isCreditNote) ...[
               const SizedBox(height: AppSpacing.xs),
               Text(
@@ -94,6 +84,36 @@ class BillInvoiceCard extends StatelessWidget {
     );
   }
 }
+
+/// #4854 — under an invoice's total, what was credited, what was paid and
+/// what remains, once any of it moved the balance; nothing otherwise. The
+/// bill's invoice card and the invoice sheet say it with these same lines.
+List<Widget> invoiceBalanceLines(
+  AppLocalizations l10n,
+  InvoiceBalance balance,
+  String Function(int cents) money,
+) => [
+  if (balance.showsRemainder) ...[
+    if (balance.creditedCents > 0)
+      BillLine(
+        key: const ValueKey('invoice-balance-credited'),
+        label: l10n.billInvoiceCredited,
+        value: money(-balance.creditedCents),
+      ),
+    if (balance.paidCents > 0)
+      BillLine(
+        key: const ValueKey('invoice-balance-paid'),
+        label: l10n.billInvoicePaid,
+        value: money(balance.paidCents),
+      ),
+    BillLine(
+      key: const ValueKey('invoice-balance-remaining'),
+      label: l10n.billInvoiceRemaining,
+      value: money(balance.remainingCents),
+      emphasized: true,
+    ),
+  ],
+];
 
 /// The prominent "this month" usage card: the days included in the
 /// subscription, how many are used, and how many are left — plus a
