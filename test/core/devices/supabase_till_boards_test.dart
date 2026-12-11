@@ -6,11 +6,7 @@ import 'package:deskilo/core/devices/data/supabase_device_boards.dart';
 import 'package:deskilo/core/devices/device_board.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-Map<String, Object?> _row({
-  Object? pending,
-  Object? lastSeen,
-  Map<String, Object?> more = const {},
-}) => {
+Map<String, Object?> _row({Object? pending, Object? lastSeen, Map<String, Object?> more = const {}}) => {
   'id': 'b1',
   'till_id': 't1',
   'till_name': 'Front counter',
@@ -40,15 +36,7 @@ void main() {
       ),
     )!;
     final p = b.pending!;
-    expect(
-      [p.requestId, p.amountMinor, p.currency, p.shortReceipt],
-      [
-        '00000000-0000-4000-8000-000000000701',
-        '9007199254740993',
-        'EUR',
-        'D3E0C4A1',
-      ],
-    );
+    expect([p.requestId, p.amountMinor, p.currency, p.shortReceipt], ['00000000-0000-4000-8000-000000000701', '9007199254740993', 'EUR', 'D3E0C4A1']);
     expect(p.since, DateTime.utc(2026, 12, 3, 9, 15));
   });
 
@@ -57,53 +45,22 @@ void main() {
   });
 
   test('when the server last heard from a board, or that it never did', () {
-    expect(
-      SupabaseTillBoards.boardOf(_row(lastSeen: '2026-12-03T09:15:00Z'))!
-          .lastSeen,
-      DateTime.utc(2026, 12, 3, 9, 15),
-    );
+    expect(SupabaseTillBoards.boardOf(_row(lastSeen: '2026-12-03T09:15:00Z'))!.lastSeen, DateTime.utc(2026, 12, 3, 9, 15));
     expect(SupabaseTillBoards.boardOf(_row())!.lastSeen, isNull);
   });
   test('#4472 a price tag and the item it shows; a row without a purpose is a till', () {
     final tag = SupabaseTillBoards.boardOf(
-      _row(
-        more: {
-          'purpose': 'price_tag',
-          'tag_item_id': 'i1',
-          'tag_item_name': 'Espresso',
-        },
-      ),
+      _row(more: {'purpose': 'price_tag', 'tag_item_id': 'i1', 'tag_item_name': 'Espresso'}),
     )!;
-    expect(
-      (tag.purpose, tag.tagItemId, tag.tagItemName),
-      (TillBoardPurpose.priceTag, 'i1', 'Espresso'),
-    );
+    expect((tag.purpose, tag.tagItemId, tag.tagItemName), (TillBoardPurpose.priceTag, 'i1', 'Espresso'));
     expect(SupabaseTillBoards.boardOf(_row())!.purpose, TillBoardPurpose.till);
-    expect(
-      SupabaseTillBoards.boardOf(_row(more: {'purpose': 'a_later_purpose'}))!
-          .purpose,
-      TillBoardPurpose.till,
-    );
+    expect(SupabaseTillBoards.boardOf(_row(more: {'purpose': 'a_later_purpose'}))!.purpose, TillBoardPurpose.till);
   });
   test('#4473 a seat display and the place it shows; a row without a place has none', () {
     final b = SupabaseTillBoards.boardOf(
-      _row(
-        more: {
-          'purpose': 'seat_display',
-          'place_kind': 'seat',
-          'place_id': 's1',
-          'place_name': 'Window seat',
-        },
-      ),
+      _row(more: {'purpose': 'seat_display', 'place_kind': 'seat', 'place_id': 's1', 'place_name': 'Window seat'}),
     )!;
-    expect(
-      (b.purpose, b.place?.kind, b.place?.id, b.place?.label),
-      (TillBoardPurpose.seatDisplay, 'seat', 's1', 'Window seat'),
-    );
-    expect(
-      SupabaseTillBoards.boardOf(_row(more: {'purpose': 'seat_display'}))!
-          .place,
-      isNull,
-    );
+    expect((b.purpose, b.place?.kind, b.place?.id, b.place?.label), (TillBoardPurpose.seatDisplay, 'seat', 's1', 'Window seat'));
+    expect(SupabaseTillBoards.boardOf(_row(more: {'purpose': 'seat_display'}))!.place, isNull);
   });
 }
