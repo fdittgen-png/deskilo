@@ -5,6 +5,7 @@
 // AEAD) are refused in the handshake, before any request byte; TLS 1.2 is the floor: a real server that speaks only
 // TLS 1.1 (openssl s_server, started by run.sh) is refused; a board without a name connects nowhere; without a trusted
 // clock only dates are waived. The certificates and keys are made for the run only (usb_tls_certs.sh).
+#define _POSIX_C_SOURCE 200809L   // sockets, nanosleep under -std=c11 on glibc
 #include <arpa/inet.h>
 #include <errno.h>
 #include <fcntl.h>
@@ -13,6 +14,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/socket.h>
+#include <time.h>
 #include <unistd.h>
 
 #include "mbedtls/ctr_drbg.h"
@@ -43,6 +45,11 @@ static uint8_t server_in[1 << 16];
 static size_t server_in_head, server_in_len;
 static uint8_t board_stream;   // the stream the board opened, as the app saw it
 static int opens_seen;
+static void pause_ms(long ms) {
+    struct timespec t = {.tv_sec = ms / 1000, .tv_nsec = (ms % 1000) * 1000000L};
+    nanosleep(&t, NULL);
+}
+
 static int g_sock = -1;   // a TLS server in another process (an old protocol): the app carries the frames to it
 
 static bool board_writes(void *ctx, const uint8_t *d, size_t n) {
@@ -98,11 +105,11 @@ static void old_protocol(int port) {
     static ut_t t;
     g_sock = socket(AF_INET, SOCK_STREAM, 0);
     struct sockaddr_in a = {.sin_family = AF_INET, .sin_port = htons((uint16_t)port)};
-    a.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
+    inet_pton(AF_INET, "127.0.0.1", &a.sin_addr);
     int up = -1;
     for (int i = 0; i < 50 && up != 0; i++) {   // the server may still be starting: 5 s at most
         up = connect(g_sock, (struct sockaddr *)&a, sizeof a);
-        if (up != 0) usleep(100000);
+        if (up != 0) pause_ms(100);
     }
     CHECK(up == 0, "the TLS 1.1 server is reachable (errno %d)", errno);
     if (up != 0) return;
@@ -115,7 +122,7 @@ static void old_protocol(int port) {
         app_pump();
         r = ut_handshake(&t);
         if (r == 0) break;
-        usleep(10000);
+        pause_ms(10);
     }
     CHECK(r != 0 && r != MBEDTLS_ERR_SSL_WANT_READ && r != MBEDTLS_ERR_SSL_WANT_WRITE,
           "a server that speaks only TLS 1.1 is refused (got -0x%04x)", -r);
