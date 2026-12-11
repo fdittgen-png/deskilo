@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4166 -- a line of a Demo quote or order frozen as the issuer freezes it (moved out of fake_customer_orders.dart).
-import '../../../../features/money/domain/standalone_invoice.dart' show StandaloneLine;
+import 'demo_quotes_domain.dart' show StandaloneLine;
 
 /// A line of a Demo quote or order as the issuer freezes it when the document
 /// is sent or confirmed: the invoice line snapshot (`label`, the exact facts in

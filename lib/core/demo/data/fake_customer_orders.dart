@@ -10,11 +10,11 @@
 // #4623 -- an accepted quote becomes one order (fromQuote, [quoteOf]); a confirmed order is invoiced once, its quote
 // converted ([quoteInvoiced]); its lines in force are what the Demo delivers (linesInForce).
 import '../../../features/money/domain/customer_order.dart';
-import '../../../features/money/domain/standalone_invoice.dart' show StandaloneDraft, StandaloneInvoiceCommands;
 import '../../time/calendar_days.dart';
 import '../demo_table.dart';
 import 'quotes/demo_frozen_line.dart';
 import 'quotes/demo_invoice_through_money.dart';
+import 'quotes/demo_quotes_domain.dart' show StandaloneDraft, StandaloneInvoiceCommands;
 
 /// #4623 SO5 -- the lines of an order's revision in force, as the Demo's deliveries read them.
 typedef DemoOrderLines = List<StandaloneLine> Function(String workspaceId, String orderId);
@@ -417,7 +417,9 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     ({int revision, String requestId, String? digest}) review,
   ) async {
     final commands = invoicing;
-    if (commands == null) return (id: 'demo-order-invoice-${o.id}', number: 'INV-${(_invoice++).toString().padLeft(4, '0')}');
+    if (commands == null) {
+      return (id: 'demo-order-invoice-${o.id}', number: 'INV-${(_invoice++).toString().padLeft(4, '0')}');
+    }
     final draftId = o.draft ?? (throw const OrderRefusal(OrderRefusalKind.state));
     if (o.digest.isNotEmpty && review.digest != o.digest) throw const OrderRefusal(OrderRefusalKind.needsReview);
     final issued = await commands.issue(

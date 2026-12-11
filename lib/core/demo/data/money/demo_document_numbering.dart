@@ -48,7 +48,7 @@ NumberSequence _at(NumberSequence s, int nextValue, String periodKey) =>
 /// Until the series is kept (saved, or drawn from once), what the seeds issued
 /// in this period counts as drawn, so its next number never repeats one; from
 /// then on its own counter is the truth, as the server's row is.
-NumberSequence demoSeriesOf(DemoMoney m, String journal) {
+NumberSequence _seriesOf(DemoMoney m, String journal) {
   final held =
       m.numberSequences[journal] ?? NumberSequence.defaultsFor(journal);
   final key = _periodKey(held, m.clock());
@@ -69,7 +69,7 @@ NumberSequence demoSeriesOf(DemoMoney m, String journal) {
 /// draws it: the next value of [journal]'s series, the series kept (the
 /// server inserts its row on the first draw) one further on.
 String demoDrawNumber(DemoMoney m, String journal) {
-  final s = demoSeriesOf(m, journal);
+  final s = _seriesOf(m, journal);
   final at = m.clock();
   m.numberSequences[journal] = _at(
     s.copyWith(stored: true),
@@ -98,7 +98,7 @@ class DemoDocumentNumbering implements DocumentNumbering {
   @override
   Future<List<NumberSequence>> fetchNumberSequences(String workspaceId) async =>
       [
-        for (final j in NumberSequence.journals) demoSeriesOf(_m, j),
+        for (final j in NumberSequence.journals) _seriesOf(_m, j),
       ];
 
   @override
@@ -106,7 +106,7 @@ class DemoDocumentNumbering implements DocumentNumbering {
     String workspaceId,
     String journal,
   ) async {
-    final s = demoSeriesOf(_m, journal);
+    final s = _seriesOf(_m, journal);
     return s.format(s.nextValue, _m.clock());
   }
 
@@ -122,7 +122,7 @@ class DemoDocumentNumbering implements DocumentNumbering {
     NumberSequence sequence, {
     int? raiseNextValueTo,
   }) async {
-    final current = demoSeriesOf(_m, sequence.journal);
+    final current = _seriesOf(_m, sequence.journal);
     if (raiseNextValueTo != null && raiseNextValueTo < current.nextValue) {
       throw StateError('a sequence never goes backwards');
     }

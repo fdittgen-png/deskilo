@@ -14,6 +14,7 @@ import 'package:deskilo/features/money/domain/customer_quote.dart';
 import 'package:deskilo/features/money/providers/customer_order_providers.dart';
 import 'package:deskilo/features/money/providers/customer_quote_providers.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
+import 'package:deskilo/features/money/providers/standalone_invoice_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -33,19 +34,24 @@ void main() {
     await container.read(currentWorkspaceProvider.future);
     container.read(activeWorkspaceIdProvider.notifier).activate(demoFirstSpaceId);
     money = fixture.space(DemoSpaceKey.home).money;
+    container.read(standaloneInvoiceCommandsProvider); // builds the space's goods, whose seeds issue
     // the goods seeds issue an invoice, its credit note and a second invoice
     await untilReal(
       () async => (await container.read(invoiceQueriesProvider).fetchInvoices(demoFirstSpaceId))
-          .where((i) => i.number.startsWith('INV-'))
+          .where((i) => i.source == 'standalone')
           .length >= 3,
       what: 'the seeded goods invoices',
     );
   });
   tearDown(() => container.dispose());
 
+  /// The space's invoice series, as the series page reads it.
+  Future<NumberSequence> invoiceSeries() async =>
+      (await money.numbering.fetchNumberSequences(demoFirstSpaceId)).singleWhere((s) => s.journal == 'invoice');
+
   /// The counters of the documents numbered by the space's invoice series in this period.
-  List<int> issuedCounters() {
-    final series = demoSeriesOf(money, 'invoice');
+  Future<List<int>> issuedCounters() async {
+    final series = await invoiceSeries();
     final year = '${money.clock().year}';
     return [
       for (final i in money.invoices)
@@ -57,7 +63,7 @@ void main() {
       money.numbering.previewDocumentNumber(demoFirstSpaceId, 'invoice');
 
   test('#4859 the seeded invoices and their credit note leave no hole, and no next number exists already', () async {
-    final counters = issuedCounters();
+    final counters = await issuedCounters();
     expect(counters, [for (var n = 1; n <= counters.length; n++) n], reason: 'one gapless series');
     final next = await nextInvoiceNumber();
     expect(money.invoices.map((i) => i.number), isNot(contains(next)));
@@ -68,10 +74,10 @@ void main() {
   });
 
   test('#4869 saving a series changes its format and never moves its counter', () async {
-    final before = demoSeriesOf(money, 'invoice');
+    final before = await invoiceSeries();
     expect(before.nextValue, greaterThan(1));
     await money.numbering.setNumberSequence(demoFirstSpaceId, before.copyWith(prefix: 'FA-', nextValue: 1));
-    expect(demoSeriesOf(money, 'invoice').nextValue, before.nextValue);
+    expect((await invoiceSeries()).nextValue, before.nextValue);
     await money.numbering.setNumberSequence(demoFirstSpaceId, before.copyWith(prefix: 'INV-', nextValue: 1));
     expect(await nextInvoiceNumber(), before.format(before.nextValue, money.clock()));
   });
@@ -105,7 +111,7 @@ void main() {
       (fromQuote.invoiceId, fromQuote.number),
       (fromOrder.invoiceId, fromOrder.number),
     ]));
-    final counters = issuedCounters();
+    final counters = await issuedCounters();
     expect(counters, [for (var n = 1; n <= counters.length; n++) n], reason: 'still one gapless series');
   });
 
