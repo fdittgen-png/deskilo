@@ -95,7 +95,7 @@ the real failing width and state in a regression test before changing layout.
       `dart run tool/recorder_vocabulary.dart`).
 - [ ] A help dot (and its anchor in the guides) on anything a person could misread
       (`deskilo-documentation`).
-- [ ] A workspace parameter? `web/setup.html` in the same PR (hard rule).
+- [ ] A workspace parameter? Its point in the configurator (setup step) in the same PR (hard rule).
 - [ ] New functionality behind a `WorkspaceFeature` (lifetime rule).
 - [ ] Keys on every control the recorder or a test drives (`recorder_keys_test`).
 - [ ] 48dp targets, a label on every field, the error under its field.

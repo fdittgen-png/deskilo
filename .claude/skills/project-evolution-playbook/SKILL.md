@@ -19,7 +19,7 @@ description: The project-agnostic method distilled from DesKilo, for carrying to
    (file lengths, hard-coded strings, wall clocks) is a ratchet that only
    goes down; a bump WITHOUT a dated reason is not allowed.
 4. **Producer and consumer ship together**, and docs ship with them:
-   wiki (every locale), the setup questionnaire, the ADR, the agent rules.
+   wiki (every locale), the configurator, the ADR, the agent rules.
 5. **Tests tap what they add.** A new affordance without a tapping test
    is not done. Lazy lists, queued snackbars and taller columns are the
    usual reasons a good feature fails its test — fix the harness, not

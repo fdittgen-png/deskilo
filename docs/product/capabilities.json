@@ -478,7 +478,7 @@
       "outcome": "A compatible browser can discover local tools on the public pages and use the signed-in web app's supported commands within its current workspace, with in-app confirmation where required.",
       "status": "shipped",
       "features": ["webMcp"],
-      "component": ["lib/core/webmcp/", "lib/app/webmcp_wiring.dart", "lib/app/webmcp_reads.dart", "lib/app/webmcp_writes.dart", "lib/app/webmcp_confirmed_writes.dart", "lib/app/webmcp_confirmations.dart", "lib/app/webmcp_confirmation_sheet.dart", "web/webmcp.js", "web/setup_webmcp.js", "web/product_webmcp.js", "web/welcome/welcome_webmcp.js"],
+      "component": ["lib/core/webmcp/", "lib/app/webmcp_wiring.dart", "lib/app/webmcp_reads.dart", "lib/app/webmcp_writes.dart", "lib/app/webmcp_confirmed_writes.dart", "lib/app/webmcp_confirmations.dart", "lib/app/webmcp_confirmation_sheet.dart", "web/webmcp.js", "web/product_webmcp.js", "web/welcome/welcome_webmcp.js"],
       "prerequisites": "A browser providing modelContext; app tools additionally require sign-in, effective mcpAccess and webMcp features, and the per-device switch. External MCP-server activation is independent.",
       "limitations": "Unsupported browsers register nothing; native clients have no WebMCP tools. Reads, output filtering, context withdrawal and confirmed writes are tested through fake modelContext. The 3 November Edge 156 browser run exercised public-page tools and signed-in reads/refusals, with no writes; the published app build SHA was not recorded. get_availability is intentionally not offered. No hosted external-MCP activation is implied.",
       "issues": [2500, 2504],

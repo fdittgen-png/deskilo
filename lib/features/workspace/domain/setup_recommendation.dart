@@ -2,12 +2,11 @@
 //
 // #2868 (ADR 0047 §3) — the plain questions the owner answers about the
 // space, and the rules that turn the answers into a level per process,
-// each with its reason. Data rather than code: the levels screen and
-// `web/setup.html` run the same rules (`tool/build_setup_l10n.dart` writes
-// them out, and setup_levels_web_test drives the page through every
-// answer). Legal obligations are not asked: they come from the tax
+// each with its reason. Data rather than code: one table the levels
+// screen reads. Legal obligations are not asked: they come from the tax
 // reference data (`setup_obligations.dart`).
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
+import 'package:meta/meta.dart';
 import 'setup_levels.dart';
 
 /// The plain questions, in the order they are asked. Each is a fact the
@@ -145,8 +144,8 @@ class SetupRule {
 }
 
 /// Each process's rules, the first that holds wins; the last one of each
-/// process holds always. Data rather than code, so `web/setup.html` runs
-/// the same rules (`tool/build_setup_l10n.dart` writes them out).
+/// process holds always. Data rather than code: a rule is a row.
+@visibleForTesting
 const Map<SetupProcess, List<SetupRule>> setupRecommendationRules = {
   SetupProcess.bookings: [
     // #3704 -- a tablet at the door is an addition (door_tablet), no longer the `measured` level: it needs bookings at
@@ -233,8 +232,7 @@ Set<SetupProcess> setupProcessesNaming(Iterable<String> questions) => {
 /// What a space already does that answers a question yes: the process and
 /// the lowest level that stands for it (#3076). A question with no such
 /// evidence in the levels (an association, approval before booking) is not
-/// listed and stays a no until the owner says otherwise. The web page reads
-/// this table too (`tool/build_setup_l10n.dart`).
+/// listed and stays a no until the owner says otherwise.
 const Map<String, ({SetupProcess process, String level})>
 setupQuestionEvidence = {
   'members_owe_money': (process: SetupProcess.money, level: 'statements'),

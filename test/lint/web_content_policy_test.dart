@@ -23,19 +23,13 @@ const _appPolicy =
     "manifest-src 'self'; object-src 'none'; base-uri 'self'; "
     "form-action 'self'";
 
-/// The setup questionnaire: its own files and no request at all (#3904).
-const _setupPolicy =
-    "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
-    "img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; "
-    "base-uri 'none'; form-action 'none'";
-
 String? _policyOf(String page) =>
     RegExp(r'<meta http-equiv="Content-Security-Policy" content="([^"]+)">')
         .firstMatch(page)
         ?.group(1);
 
 void main() {
-  final pages = {'web/index.html': _appPolicy, 'web/setup.html': _setupPolicy};
+  final pages = {'web/index.html': _appPolicy};
 
   for (final MapEntry(key: path, value: pinned) in pages.entries) {
     test('$path carries its pinned content policy', () {

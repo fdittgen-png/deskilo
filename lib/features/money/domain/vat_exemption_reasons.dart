@@ -2,7 +2,7 @@
 //
 // #4501 (FIN audit) -- the exemption reason of a VAT rate of category E or O is picked from the invoice model's VATEX
 // codes (vatRateExemptionCodes), never typed. What a rate stores is the code's legal wording in the business's
-// document language (EN 16931 BT-120), as the setup questionnaire exports it (#4497); a stored wording no code has
+// document language (EN 16931 BT-120), as a workspace file carries it (#4497); a stored wording no code has
 // stays as it is until a code is picked.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 

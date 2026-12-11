@@ -149,7 +149,7 @@ Vous voulez avoir les faits sous la main pour que la configuration prenne quelqu
 - Vous pouvez ouvrir sans l’identité légale ni les coordonnées bancaires ; il vous les faut avant la première facture.
 - Faites d’abord le croquis sur papier. L’application dessine des étages, des salles, des bureaux et des places ; il est plus rapide de saisir un plan que vous avez déjà pensé.
 
-**Voir aussi :** [Préparer un espace avec le questionnaire de configuration](help:user.start.questionnaire)
+**Voir aussi :** [Répondre aux questions de configuration dans l'application](help:setup.features.profiles)
 
 <!-- anchor: setup.before.permanent -->
 ### Les décisions difficiles à défaire
