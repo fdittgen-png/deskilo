@@ -6105,6 +6105,7 @@ const List<String> uiKeyPatterns = [
   'counter-correct-{}',
   'counter-readiness-{}',
   'counter-readiness-{}-not-certified',
+  'counter-receipt-when-{}',
   'counter-receipt-{}',
   'counter-reconcile-{}',
   'counter-refund-{}',

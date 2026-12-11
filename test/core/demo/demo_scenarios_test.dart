@@ -2342,9 +2342,10 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
       final book = await till.book(demoFirstSpaceId);
       final sale = book.receipts.firstWhere((r) => r.lines.any((l) => l.pieces.length == 2));
       final tags = sale.lines.single.pieces;
-      await till.correct(demoFirstSpaceId, requestId: 'scenario-baskets', originalId: sale.id,
+      final number = await till.correct(demoFirstSpaceId, requestId: 'scenario-baskets', originalId: sale.id,
           lines: [CounterBookQuantity(lineId: sale.lines.single.id, quantity: '1')], reason: 'The second basket came back');
-      final again = (await till.book(demoFirstSpaceId)).receipts.lastWhere((r) => r.isCorrection && r.correctsId == sale.id);
+      // the correction this scenario made, by its number (the book's order is by time, #4873)
+      final again = (await till.book(demoFirstSpaceId)).receipts.firstWhere((r) => r.number == number);
       var refused = false;
       try {
         await till.returnGoods(demoFirstSpaceId, requestId: 'scenario-baskets-twice', correctionId: again.id,
