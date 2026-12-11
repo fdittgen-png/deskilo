@@ -164,6 +164,11 @@ void main() {
         );
         expect(find.text(_en.tillCashQuick), findsOneWidget);
         await _tap(tester, exact);
+      expect(
+        find.byKey(const ValueKey('till-layout-change')),
+        findsNothing,
+        reason: '#4820: the exact amount gives no change, and none is said',
+      );
 
         expect(
           tester.widget<FilledButton>(_key(_en.tillPayCash)).onPressed,

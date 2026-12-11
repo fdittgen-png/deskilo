@@ -54,7 +54,8 @@ class TillTotalTool extends StatelessWidget {
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.titleMedium,
             ),
-            if (money != null && change != null)
+            // #4820 -- change only when some is due: a card sale or an exact amount gives none back
+            if (money != null && change != null && change > 0)
               Text(
                 key: const ValueKey('till-layout-change'),
                 l10n.tillChangeDue(money.formatMinor(change)),
