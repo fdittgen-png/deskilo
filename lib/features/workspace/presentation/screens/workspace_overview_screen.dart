@@ -390,7 +390,14 @@ class _IndicatorTile extends ConsumerWidget {
       label: view.title(l10n),
       figure: value,
       note: l10n.overviewThisMonth,
-      onTap: () => context.push(Routes.bi),
+      // #4924 -- the indicator chosen, asked as the tile asked it (this month):
+      // the page opens on that analysis, not on the whole dashboard.
+      onTap: () => context.push(
+        Uri(
+          path: Routes.bi,
+          queryParameters: const BiQueryContext().copyWith(cards: [module.id]).toQuery(),
+        ).toString(),
+      ),
     );
   }
 }
