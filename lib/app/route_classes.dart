@@ -321,11 +321,11 @@ const List<RouteRule> routeRules = [
   RouteRule('/till/layout/:tillId', RouteClass.workspace, namesRole: true, place: 'drawer-till-drawer', measure: PageMeasure.work), // #4448
   RouteRule('/till/receipts', RouteClass.workspace, namesRole: true, place: 'drawer-till', measure: PageMeasure.reading), // #4185
   RouteRule('/money/quotes', RouteClass.workspace, namesRole: true, place: 'drawer-quotes', measure: PageMeasure.work), // #4166, #4492: a records table
-  RouteRule('/money/quotes/:id', RouteClass.workspace, namesRole: true, place: 'drawer-quotes', measure: PageMeasure.reading), // #4166
-  RouteRule('/money/quotes/:id/edit', RouteClass.workspace, namesRole: true, place: 'drawer-quotes', measure: PageMeasure.reading), // #4166
+  RouteRule('/money/quotes/:id', RouteClass.workspace, namesRole: true, place: 'drawer-quotes', measure: PageMeasure.work), // #4166, #4795: beside its table
+  RouteRule('/money/quotes/:id/edit', RouteClass.workspace, namesRole: true, place: 'drawer-quotes', measure: PageMeasure.work), // #4166, #4795: a long task
   RouteRule('/money/orders', RouteClass.workspace, namesRole: true, place: 'drawer-orders', measure: PageMeasure.work), // #4623: a records table
-  RouteRule('/money/orders/:id', RouteClass.workspace, namesRole: true, place: 'drawer-orders', measure: PageMeasure.reading), // #4623
-  RouteRule('/money/orders/:id/edit', RouteClass.workspace, namesRole: true, place: 'drawer-orders', measure: PageMeasure.reading), // #4623
+  RouteRule('/money/orders/:id', RouteClass.workspace, namesRole: true, place: 'drawer-orders', measure: PageMeasure.work), // #4623, #4795: beside its table
+  RouteRule('/money/orders/:id/edit', RouteClass.workspace, namesRole: true, place: 'drawer-orders', measure: PageMeasure.work), // #4623, #4795: a long task
   RouteRule('/money/engagements', RouteClass.workspace, namesRole: true, place: 'drawer-engagements', measure: PageMeasure.work), // #4178, #4625: a records table
   RouteRule('/money/engagements/:id', RouteClass.workspace, namesRole: true, place: 'drawer-engagements', measure: PageMeasure.work), // #4178, #4625: beside its table
   RouteRule('/money/customers', RouteClass.workspace, namesRole: true, place: 'drawer-billing-customers', measure: PageMeasure.work), // #4164, #4625: a records table

@@ -179,6 +179,15 @@ void main() {
       testWidgets('Members offers the billing shortcut only with moneyTab; '
           'moneyTab=$money', (tester) async {
         await pumpMembers(tester, featureFlags: {'moneyTab': money});
+        // #4795 -- the shortcut is a line of the page's More, which draws nothing with no line to offer
+        final more = find.descendant(
+          of: find.byKey(const ValueKey('members-more')),
+          matching: find.byType(PopupMenuButton<String>),
+        );
+        if (more.evaluate().isNotEmpty) {
+          await tester.tap(more);
+          await tester.pumpAndSettle();
+        }
         expect(
           find.byKey(const ValueKey('members-billing-title')),
           money ? findsOneWidget : findsNothing,

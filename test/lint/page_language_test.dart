@@ -26,11 +26,11 @@ import 'lint_sources.dart';
 /// Scaffold of a full-screen dialog too, the insets every presentation file.)
 const _ceilings = <String, int>{
   'floatingActionButton': 25, // slice 8: the till's reasons, categories and layout
-  'rawAppBar': 82, // slice 1: the stock shell and the desk booking pane; slice 8: the till's back office
-  'popupMenuButton': 30,
+  'rawAppBar': 75, // slice 1: the stock shell and the desk booking pane; slice 8: the till's back office; slice 2: the quotes, orders, their editors and the members
+  'popupMenuButton': 25, // slice 2: the invoices' page menus (PageMoreMenu), their row and selection menus (RowMenu), the sort (a menu at its control)
   'rawProgress': 15,
   'rawTabBar': 4,
-  'numericEdgeInsets': 157,
+  'numericEdgeInsets': 156, // slice 2: the quote editor
   'tileListScreen': 38,
 };
 

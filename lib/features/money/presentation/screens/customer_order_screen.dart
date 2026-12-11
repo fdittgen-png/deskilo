@@ -8,6 +8,9 @@
 // the moment in the bottom bar (Confirm) and the corrections (amend, cancel,
 // discard) behind the worded More. Every action is the server's decision: a
 // refusal or a lost answer is said, and the order is read again.
+// #4795 -- the order is a record at its address: beside the orders table on a
+// large window, a page of its own below it; its action of the moment is the
+// bar's worded main action at the desk, the bottom bar's only on a phone.
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -20,9 +23,10 @@ import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/page_measures.dart';
 import '../../../../core/ui/async_read_body.dart';
-import '../../../../core/ui/kit/bottom_action_bar.dart';
+import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/page_more_menu.dart';
-import '../../../../core/ui/kit/page_title.dart';
+import '../../../../core/ui/kit/record_actions.dart';
+import '../../../../core/ui/kit/record_pane_bar.dart';
 import '../../application/customer_order_commands.dart';
 import '../../domain/customer_order.dart';
 import '../../domain/goods_delivery.dart';
@@ -37,9 +41,12 @@ import '../quotes/quote_text.dart';
 import 'money_view_data.dart';
 
 class CustomerOrderScreen extends ConsumerStatefulWidget {
-  const CustomerOrderScreen({super.key, required this.orderId});
+  const CustomerOrderScreen({super.key, required this.orderId, this.onClose});
 
   final String orderId;
+
+  /// Set when the order stands beside the orders table: its close.
+  final VoidCallback? onClose;
 
   @override
   ConsumerState<CustomerOrderScreen> createState() => _CustomerOrderScreenState();
@@ -116,7 +123,6 @@ class _CustomerOrderScreenState extends ConsumerState<CustomerOrderScreen> {
     ];
   }
 
-  /// What the issuer does now, the main action last: a draft is edited and confirmed.
   /// The invoicing sheet; the order is read again when it closes with something done.
   Future<void> _invoice(String workspaceId, CustomerOrder order) async {
     final done = await OrderInvoicing.show(context, workspaceId: workspaceId, order: order);
@@ -126,37 +132,39 @@ class _CustomerOrderScreenState extends ConsumerState<CustomerOrderScreen> {
       ..invalidate(customerOrderProvider((workspaceId: workspaceId, orderId: widget.orderId)));
   }
 
-  List<Widget> _actions(String workspaceId, CustomerOrder order) {
+  /// What the issuer does now, the main action last: a draft is edited and confirmed.
+  List<RecordPageAction> _actions(String workspaceId, CustomerOrder order) {
     final l10n = context.l10n;
     final draft = order.draft;
     // #4623 SO3 -- a confirmed order is invoiced; an invoiced one opens its invoice
     if (order.invoice case final invoice?) {
       return [
-        FilledButton(
+        RecordPageAction(
           key: const ValueKey('order-open-invoice'),
+          label: l10n.quoteConvertOpenInvoice,
           onPressed: () => context.go(Routes.invoice(invoice.id)),
-          child: Text(l10n.quoteConvertOpenInvoice, textAlign: TextAlign.center),
         ),
       ];
     }
     if (draft == null) {
       if (order.status != OrderStatus.confirmed) return const [];
       return [
-        FilledButton(
+        RecordPageAction(
           key: const ValueKey('order-invoice'),
+          label: l10n.orderInvoice,
           onPressed: _busy ? null : () => unawaited(_invoice(workspaceId, order)),
-          child: Text(l10n.orderInvoice, textAlign: TextAlign.center),
         ),
       ];
     }
     return [
-      OutlinedButton(
+      RecordPageAction(
         key: const ValueKey('order-edit'),
+        label: l10n.quoteEditDraft,
         onPressed: _busy ? null : () => context.go(Routes.moneyOrderEdit(order.id)),
-        child: Text(l10n.quoteEditDraft, textAlign: TextAlign.center),
       ),
-      FilledButton(
+      RecordPageAction(
         key: const ValueKey('order-confirm'),
+        label: l10n.orderConfirm,
         onPressed: _busy
             ? null
             : () => unawaited(
@@ -165,7 +173,6 @@ class _CustomerOrderScreenState extends ConsumerState<CustomerOrderScreen> {
                   (c) => c.confirm(workspaceId, order.id, revision: draft.revision, version: draft.draftVersion),
                 ),
               ),
-        child: Text(l10n.orderConfirm, textAlign: TextAlign.center),
       ),
     ];
   }
@@ -182,20 +189,34 @@ class _CustomerOrderScreenState extends ConsumerState<CustomerOrderScreen> {
     // #4414 kept: a guard on the actions, the failure is drawn by AsyncReadBody
     final order = read == null || read.hasError ? null : read.value;
     final acts = id != null && order != null && canIssue && (order.openForActions || order.invoice != null);
-    final actions = acts ? _actions(id, order) : const <Widget>[];
+    final actions = acts ? _actions(id, order) : const <RecordPageAction>[];
+    // An order never confirmed has no number yet.
+    final title = switch (order?.reference) {
+      final reference? => l10n.orderPageTitle(reference),
+      null => l10n.orderDocName,
+    };
+    // #4795 -- the action of the moment in the bar at the desk, under the order on a phone
+    final barActions = [
+      ...recordBarActions(context, actions),
+      if (acts)
+        PageMoreMenu(
+          key: const ValueKey('order-more'),
+          enabled: !_busy,
+          entries: [...recordMoreEntries(context, actions), ..._corrections(id, order)],
+        ),
+    ];
     return Scaffold(
-      appBar: AppBar(
-        title: switch (order?.reference) {
-          final reference? => PageTitle(l10n.orderPageTitle(reference), key: const ValueKey('order-title'), whenCut: reference),
-          // An order never confirmed has no number yet.
-          null => PageTitle(l10n.orderDocName, key: const ValueKey('order-title')),
-        },
-        leading: BackButton(key: const ValueKey('order-back'), onPressed: () => context.go(Routes.moneyOrders)),
-        actions: [
-          if (acts) PageMoreMenu(key: const ValueKey('order-more'), enabled: !_busy, entries: _corrections(id, order)),
-        ],
-      ),
-      bottomNavigationBar: actions.isEmpty ? null : BottomActionBar(maxWidth: kReadingColumnWidth, actions: actions),
+      appBar: switch (widget.onClose) {
+        // beside the orders table: the order's own header and its close
+        final close? => recordPaneBar(
+          context,
+          title: title,
+          onClose: close,
+          bottom: barActions.isEmpty ? null : recordPaneActionRow(barActions),
+        ),
+        null => pageBar(context, title: title, actions: barActions),
+      },
+      bottomNavigationBar: recordBottomBar(context, actions),
       body: id == null || read == null
           ? const SizedBox.shrink()
           : Center(

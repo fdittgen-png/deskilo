@@ -14,6 +14,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/ui/kit/kit_card.dart';
+import '../../../../core/ui/kit/page_more_menu.dart';
 import '../../../../core/ui/kit/status_chip.dart';
 import '../../application/receivables.dart';
 import '../../domain/invoice_line_text.dart';
@@ -424,53 +425,16 @@ class InvoiceMoreMenu extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final entries = _entries(context, ref);
-    return PopupMenuButton<String>(
+    // #4795 -- the page's other actions are the kit's worded More, its sections headed by the lines without an action
+    return PageMoreMenu(
       key: const ValueKey('invoice-page-more'),
-      tooltip: MaterialLocalizations.of(context).moreButtonTooltip,
-      // By the entry's key, read from the entries as they are NOW: the list
-      // depends on live reads, so a refresh while the menu is open must never
-      // run the neighbour's action. An entry that is gone does nothing.
-      onSelected: (key) {
-        for (final e in _entries(context, ref)) {
-          if (e.$1 == key) {
-            e.$3?.call();
-            return;
-          }
-        }
-      },
-      itemBuilder: (_) => [
+      entries: [
         for (final e in entries)
-          if (e.$3 == null)
-            PopupMenuItem<String>(
-              key: ValueKey(e.$1),
-              enabled: false,
-              height: 32,
-              child: Text(
-                e.$2!.toUpperCase(),
-                style: Theme.of(context).textTheme.labelSmall,
-              ),
-            )
+          if (e.$3 case final run?)
+            PageMoreEntry(key: ValueKey(e.$1), label: e.$2 ?? '', onSelected: run)
           else
-            PopupMenuItem<String>(
-              key: ValueKey(e.$1),
-              value: e.$1,
-              child: Text(e.$2!),
-            ),
+            PageMoreEntry.heading(key: ValueKey(e.$1), label: e.$2 ?? ''),
       ],
-      child: ConstrainedBox(
-        // The worded button is a whole target, not just its words.
-        constraints: const BoxConstraints(minHeight: 48),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(MaterialLocalizations.of(context).moreButtonTooltip),
-              const Icon(Icons.arrow_drop_down),
-            ],
-          ),
-        ),
-      ),
     );
   }
 }
