@@ -4,6 +4,8 @@
 // meeting room booked as a whole, a team desk, seat accessories, closure
 // days around the demo's "today". Every date follows the session's
 // seeded instant, never a literal.
+import 'package:meta/meta.dart';
+
 import '../../../features/plan/domain/desk.dart';
 import '../../../features/plan/domain/grid_geometry.dart';
 import '../../../features/plan/domain/level.dart';
@@ -24,6 +26,11 @@ abstract final class DemoSpace {
   static const teamDesk = 'demo-desk-team';
   static const studioSeats = ['demo-seat-s1', 'demo-seat-s2'];
 }
+
+/// #4860 — the meeting room's price per half day booked as a whole (0057):
+/// the tariff a half day of it is charged at.
+@visibleForTesting
+const demoMeetingRoomHalfDayCents = 4000;
 
 /// A second floor: a meeting room booked as a whole (with its price) and
 /// a studio whose team desk can be booked as a whole too.
@@ -47,7 +54,7 @@ void seedDemoSpace(FakeFloorPlanRepository plan) {
       name: 'Meeting room',
       color: 2,
       bookableAsWhole: true,
-      priceCents: 4000,
+      priceCents: demoMeetingRoomHalfDayCents,
       rect: GridRect(x: 0, y: 0, w: 14, h: 10),
     ),
     Office(

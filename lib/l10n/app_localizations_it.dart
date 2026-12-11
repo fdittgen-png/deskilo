@@ -21177,6 +21177,28 @@ class AppLocalizationsIt extends AppLocalizations {
   String get invoicingLegalNotes => 'Note legali';
 
   @override
+  String invoicingMonthCreditNotes(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count note di credito $amount',
+      one: '1 nota di credito $amount',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String invoicingMonthInvoices(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fatture $amount',
+      one: '1 fattura $amount',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get invoicingMoreHow => 'Come funziona la fatturazione';
 
   @override

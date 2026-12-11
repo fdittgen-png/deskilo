@@ -12311,6 +12311,8 @@
   "@invoicingLegalNotes": {
     "description": "#3587 the collapsed line holding the legal notices"
   },
+  "invoicingMonthCreditNotes": "{count, plural, one{{count} avoir {amount}} other{{count} avoirs {amount}}}",
+  "invoicingMonthInvoices": "{count, plural, one{{count} facture {amount}} other{{count} factures {amount}}}",
   "invoicingMoreHow": "Comment fonctionne la facturation",
   "@invoicingMoreHow": {
     "description": "#3587 More menu"
