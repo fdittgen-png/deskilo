@@ -15,6 +15,8 @@ import 'package:deskilo/core/privacy/switcher_cover.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/until_true.dart';
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   const channel = MethodChannel(SwitcherCover.channelName);
@@ -122,23 +124,36 @@ void main() {
     });
 
     /// Draws every pending frame, including those a drawn frame asked for.
-    Future<void> draw() async {
-      await pumpEventQueue();
+    /// With [until], each wait lasts until a frame is asked for or [until]
+    /// holds; without it (a frame that must NOT be acknowledged) the
+    /// controller is left to settle.
+    Future<void> draw({bool Function()? until}) async {
+      Future<void> next() => until == null
+          ? pumpEventQueue()
+          : untilTrue(
+              () => until() || frames.any((f) => !f.isCompleted),
+              reason: 'a frame to draw, or the awaited acknowledgement',
+            );
+      await next();
       while (frames.any((f) => !f.isCompleted)) {
         for (final f in frames) {
           if (!f.isCompleted) f.complete();
         }
-        await pumpEventQueue();
+        await next();
       }
     }
+
+    bool acked(int epoch) =>
+        trace().contains('foregroundReady:frameEpoch=$epoch');
+    int acks() => trace().where((t) => t.startsWith('foregroundReady')).length;
 
     test(
       'a settled frame is announced, then acknowledged once drawn',
       () async {
         unawaited(controller.show(p1));
-        await pumpEventQueue();
+        await untilTrue(() => trace().isNotEmpty, reason: 'the announcement');
         expect(trace(), ['setProtectedContext:protected=true,frameEpoch=1']);
-        await draw();
+        await draw(until: () => acked(1));
         expect(trace().last, 'foregroundReady:frameEpoch=1');
       },
     );
@@ -146,9 +161,9 @@ void main() {
     test('a workspace switch advances the frame epoch and the replaced '
         'frame is never acknowledged (XPRIV-epoch)', () async {
       unawaited(controller.show(wA));
-      await pumpEventQueue();
+      await untilTrue(() => trace().isNotEmpty, reason: 'W-A announced');
       unawaited(controller.show(wB));
-      await draw();
+      await draw(until: () => acked(2));
       expect(trace(), [
         'setProtectedContext:protected=true,frameEpoch=1',
         'setProtectedContext:protected=true,frameEpoch=2',
@@ -158,13 +173,13 @@ void main() {
 
     test('an account switch fences the old frame the same way', () async {
       unawaited(controller.show(p1));
-      await pumpEventQueue();
+      await untilTrue(() => trace().isNotEmpty, reason: 'p-1 announced');
       unawaited(
         controller.show(
           const DisplayFrame(personal: 'p-2', role: DisplaySourceRole.personal),
         ),
       );
-      await draw();
+      await draw(until: () => acked(2));
       expect(trace().where((t) => t.startsWith('foregroundReady')), [
         'foregroundReady:frameEpoch=2',
       ]);
@@ -194,11 +209,11 @@ void main() {
     test('every return to the foreground acknowledges the current frame, '
         'and an unchanged frame is not announced again', () async {
       unawaited(controller.show(wA));
-      await draw();
+      await draw(until: () => acks() == 1);
       unawaited(controller.show(wA));
-      await draw();
+      await draw(until: () => acks() == 2);
       unawaited(controller.resumed());
-      await draw();
+      await draw(until: () => acks() == 3);
       expect(trace(), [
         'setProtectedContext:protected=true,frameEpoch=1',
         'foregroundReady:frameEpoch=1',
@@ -209,7 +224,7 @@ void main() {
 
     test('signing out lifts the protection', () async {
       unawaited(controller.show(p1));
-      await draw();
+      await draw(until: () => acked(1));
       unawaited(
         controller.show(
           const DisplayFrame(
@@ -219,7 +234,11 @@ void main() {
           ),
         ),
       );
-      await draw();
+      await draw(
+        until: () => trace().contains(
+          'setProtectedContext:protected=false,frameEpoch=2',
+        ),
+      );
       expect(
         trace(),
         contains('setProtectedContext:protected=false,frameEpoch=2'),

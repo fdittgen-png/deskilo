@@ -20,6 +20,7 @@ import 'package:deskilo_task_recording/step_values.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/memory_recorder_log_backend.dart';
+import '../../helpers/until_true.dart';
 import 'fixtures/recording_fixtures.dart';
 
 void main() {
@@ -105,7 +106,10 @@ void main() {
         payload: {'date_relation': 'today'},
         values: date('2026-10-06'),
       );
-      await pumpEventQueue();
+      await untilTrue(
+        () => backend.logs.values.join().contains('2026-10-06'),
+        reason: 'the step is in the stored log',
+      );
       final stored = (await store.list()).single;
       expect(stored.recording, isNotNull);
       expect(stored.recording!.capturesValues, isTrue);
