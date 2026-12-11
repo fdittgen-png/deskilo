@@ -1,5 +1,5 @@
 ---
-description: The whole documentation lint — images against references, anchors against the app and the five languages, the generated help against the guides, the setup questionnaire's help links.
+description: The whole documentation lint — images against references, anchors against the app and the five languages, the generated help against the guides.
 ---
 # /doc-check — is the documentation honest?
 
@@ -18,10 +18,8 @@ Then report, as a short list, every one of these that is not true:
    topic needle is a substring of a heading line in all five (`help_hint_test`).
 4. The five guides are structurally parallel: same headings, same
    anchors, same image names.
-5. Every parameter with a help symbol in the app has one in
-   `web/setup.html`, pointing at an anchor that exists.
-6. `.media-workbench/index.md` covers every image and no image is
+5. `.media-workbench/index.md` covers every image and no image is
    described as "".
-7. `dart run tool/media.dart slots` — list the image slots still waiting.
+6. `dart run tool/media.dart slots` — list the image slots still waiting.
 
 Fix what is mechanical; list what needs a decision.

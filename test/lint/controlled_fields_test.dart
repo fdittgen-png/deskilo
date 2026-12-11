@@ -3,11 +3,7 @@
 // #4538 -- a field whose value comes from a declared reference (a country, a currency, a time zone, a locale or
 // language, a VAT rate, a unit, a category, a legal form) is picked from that reference, never typed. One registry
 // names each controlled field and its reference; a field of the registry built as free text fails, whether written
-// as a text field, through a helper that forwards its key to one, or as a 'text' answer of the setup page; the setup
-// page's currency list is the app's.
-import 'dart:io';
-
-import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
+// as a text field or through a helper that forwards its key to one.
 import 'package:flutter_test/flutter_test.dart';
 
 import 'lint_sources.dart';
@@ -54,12 +50,7 @@ RegExp _last(String names) =>
 String _plain(String id) => id.replaceAll(RegExp(r'[-_.]?\$\{?\w+\}?'), '');
 
 /// Free-text fields of the registry that are allowed, each with why (the issue that removes it, or the reason it stays) and the count.
-const _counted = <String, ({String why, int count})>{
-  "web/setup_params.js: 'mentions.legalForm'": (
-    why: 'legacy XML key: the text a country without a legal form list types, and the exports stay byte-identical',
-    count: 1,
-  ),
-};
+const _counted = <String, ({String why, int count})>{};
 
 final _widget = RegExp(r'\b(?:AppTextField|TextFormField|TextField)\(');
 final _identity = RegExp(
@@ -152,22 +143,6 @@ List<String> scanDart(String path, String text, Set<String> helpers) {
   return found;
 }
 
-/// The free-text controlled answers of a setup page script [text] at [path]: `['path','label','text'`.
-List<String> scanSetupJs(String path, String text) => [
-  for (final m in RegExp(r"\['([\w.]+)','\w+','text'").allMatches(text))
-    if (controlledBy(m.group(1)!.split('.').last) case final kind?)
-      "$path: '${m.group(1)}' ($kind)",
-];
-
-/// The codes of the setup page's `const CURRENCIES=[…]` in [text].
-List<String> setupCurrencies(String text) {
-  final list = RegExp(r'const CURRENCIES=\[([^\]]*)\]').firstMatch(text);
-  return [
-    for (final m in RegExp("'([A-Z]{3})'").allMatches(list?.group(1) ?? ''))
-      m.group(1)!,
-  ];
-}
-
 void main() {
   group('the scanner', () {
     test('a text field keyed by a controlled identity is found; a lookup, a search box and a read-only opener are not', () {
@@ -219,34 +194,9 @@ Widget _text(String id, TextEditingController c) => AppTextField(key: ValueKey('
       expect(scanDart('a.dart', "_text('category', c)", helpers), hasLength(1));
       expect(scanDart('a.dart', "_text('name', c)", helpers), isEmpty);
     });
-
-    test('a text answer of the setup page with a controlled path is found; an enum is not', () {
-      expect(
-        scanSetupJs(
-          's.js',
-          "['mentions.legalForm','mentionLegalForm','text'],",
-        ),
-        hasLength(1),
-      );
-      expect(
-        scanSetupJs(
-          's.js',
-          "['currency','identityCurrency','enum',()=>CURRENCIES.slice()],",
-        ),
-        isEmpty,
-      );
-      expect(scanSetupJs('s.js', "['city','fieldCity','text'],"), isEmpty);
-    });
-
-    test('the setup currencies are read from the page', () {
-      expect(setupCurrencies("const CURRENCIES=['CHF','EUR'];"), [
-        'CHF',
-        'EUR',
-      ]);
-    });
   });
 
-  test('no controlled field is free text, in lib or on the setup page; the counted ones only fall', () {
+  test('no controlled field is free text in lib; the counted ones only fall', () {
     final dart = handWrittenDartFiles('lib').toList();
     final helpers = {
       for (final f in dart) ...textFieldHelpers(f.readAsStringSync()),
@@ -258,12 +208,6 @@ Widget _text(String id, TextEditingController c) => AppTextField(key: ValueKey('
           f.readAsStringSync(),
           helpers,
         ),
-      for (final f in filesWithExtension('web', '.js'))
-        if (RegExp(r'setup\w*\.js$').hasMatch(f.path))
-          ...scanSetupJs(
-            'web/${f.uri.pathSegments.last}',
-            f.readAsStringSync(),
-          ),
     ];
     final counts = <String, int>{};
     for (final f in found) {
@@ -290,12 +234,5 @@ Widget _text(String id, TextEditingController c) => AppTextField(key: ValueKey('
       isEmpty,
       reason: 'a counted exception fell: lower or remove its entry',
     );
-  });
-
-  test('the setup page offers the currencies the app can select', () {
-    final page = setupCurrencies(
-      File('web/setup_params.js').readAsStringSync(),
-    );
-    expect(page.toSet(), Currencies.selectable.toSet());
   });
 }

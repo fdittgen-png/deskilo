@@ -40,7 +40,7 @@ Only one branch at a time touches a shared registry (feature flags, migrations, 
 2. **Issue-first development** (above).
 3. **Clean codegen before push.** After touching a freezed class or a `@riverpod` annotation, run `dart run build_runner build --delete-conflicting-outputs` from clean and commit the generated files.
 4. **Locale key parity.** Every locale carries every key; CI gates on it.
-5. **The setup questionnaire never lags the app.** A change to a configurable parameter updates `web/setup.html` (field, XML export, XML import) in the same PR.
+5. **Every parameter has its point in the configurator.** A change to a configurable parameter reaches the app's configurator (its settings screen and the setup step that opens it) in the same PR.
 6. **Every functionality ships behind a `WorkspaceFeature` flag**, for the lifetime of the project. Switched off, it degrades honestly: entry points disappear, stored data stays.
 
 The coding rules (Riverpod for shared state, no `print`, `AppRadius` tokens, UTC timestamps, locale-aware formatting, no third-party tracking, no GPL dependencies) are in [`docs/AGENT_RULES.md`](docs/AGENT_RULES.md).
@@ -70,7 +70,6 @@ DesKilo speaks five languages: **English (canonical), French, German, Spanish an
 
 - Strings live in `lib/l10n/` (ARB files and per-feature fragments under `lib/l10n/_fragments/`); never write a literal in a widget.
 - The key-parity test fails CI if any locale lacks a key that `app_en.arb` has.
-- The setup questionnaire has its own five files under `web/setup_l10n/`; regenerate `web/setup_l10n.js` with `dart run tool/build_setup_l10n.dart`.
 - The user guides exist in all five languages; a native proofreader is as welcome as a developer.
 
 ## Documentation

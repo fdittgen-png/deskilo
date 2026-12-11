@@ -2,8 +2,8 @@
 //
 // #1289 — the one place a brand seed arriving from outside is decided.
 //
-// A questionnaire's document, an imported workspace XML and (later) a
-// picker all hand over a colour somebody chose elsewhere. Before it is
+// An imported workspace XML, a template and (later) a picker all hand
+// over a colour somebody chose elsewhere. Before it is
 // stored it is measured, so a document cannot hand a space a palette its
 // members cannot read.
 //

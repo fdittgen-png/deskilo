@@ -1,6 +1,6 @@
 ---
 name: deskilo-ship-feature
-description: The DesKilo issue-to-merge ritual — claiming work beside other agents, one registry-touching branch at a time in its own worktree, the feature-flag checklist (enum, manifest, names, ARB fragments ×5, setup.html, process catalogue, server registry migration, featureAssessments), code rules, the local gates (dart analyze, lint tests, the shared suite lock, preflight --list), docs in the same PR, Refs vs Closes, and merging master once when it moves. Trigger at the start of any DesKilo issue (feature or fix), when adding a WorkspaceFeature, route, permission or validation domain, before any push, or when another agent's work overlaps yours.
+description: The DesKilo issue-to-merge ritual — claiming work beside other agents, one registry-touching branch at a time in its own worktree, the feature-flag checklist (enum, manifest, names, ARB fragments ×5, its setup step, process catalogue, server registry migration, featureAssessments), code rules, the local gates (dart analyze, lint tests, the shared suite lock, preflight --list), docs in the same PR, Refs vs Closes, and merging master once when it moves. Trigger at the start of any DesKilo issue (feature or fix), when adding a WorkspaceFeature, route, permission or validation domain, before any push, or when another agent's work overlaps yours.
 ---
 # Ship a feature in DesKilo
 
@@ -10,7 +10,7 @@ Migrations: `deskilo-supabase-migration`. After the push: `deskilo-ci-release`.
 **Essentials**
 1. Issue first; claim it; one registry-touching branch at a time, in your own worktree.
 2. Every functionality behind a `WorkspaceFeature` — the §1 checklist in ONE commit.
-3. Strings only in `lib/l10n/_fragments/*_{en,fr,de,es,it}.arb`; `web/setup.html` in the same PR.
+3. Strings only in `lib/l10n/_fragments/*_{en,fr,de,es,it}.arb`; every parameter has its point in the configurator in the same PR.
 4. Gates before push: `dart analyze --fatal-infos`, `flutter test test/lint` + the affected test folders (§3); the full suite runs in CI only.
 5. `Refs #N` unless the whole acceptance is met; no tool/AI mention anywhere; master moved → merge it ONCE (§5).
 
@@ -46,10 +46,8 @@ Edit ALL of these in the same commit:
    entries live in plain libraries beside it, in display order: `feature_manifest_early/mid/late.dart` (#2386, #4408): append to the late one (a stock flag to `feature_manifest_stock.dart`).
 2. `feature_names.dart` — label; `features_screen.dart` — description.
 3. ARB fragments: keys `featureXxx`, `featureXxxDesc` + the feature's strings (§2 Strings).
-4. `dart run tool/build_setup_l10n.dart` and commit `web/setup_l10n.js` AND
-   `web/setup_catalogue.js`: the questionnaire reads the feature, its default and
-   its parent from the generated registry (#2923) and its process grouping (#1330);
-   `web/setup.html` itself needs no line for a switch.
+4. Its setup level and reach: a feature belongs to a level (`setup_level_catalogue.dart`) and a
+   setup step reaches its screen (`setup_step_reach.dart`); `setup_step_coverage_test` stays at zero.
 5. `workspace_process.dart` — primary subprocess or explicit internal reason;
    `dart run tool/build_process_catalogue.dart`.
    The feature's Demo use case goes into the reference organisation: the head Atelier du Marché (`ws-1`), or the house of the country the feature is tied to, with the reason in `_elsewhere` of `demo_scenarios_test.dart` (a check reads only the business its scenario names).
