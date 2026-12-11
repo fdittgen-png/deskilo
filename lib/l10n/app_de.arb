@@ -27764,7 +27764,7 @@
   "tillDrawerBanked": "Zur Bank gebracht",
   "tillDrawerBankedAbove": "Der Bankbetrag darf das gezählte Bargeld nicht übersteigen.",
   "tillDrawerBankedHelp": "Der Teil des gezählten Bargelds, der zur Bank gebracht wird. Leer lassen, wenn nichts.",
-  "tillDrawerBreakdown": "Wechselgeld {float}, Verkäufe {sales}, Einlagen {paidIn}, Entnahmen {paidOut}",
+  "tillDrawerBreakdown": "Wechselgeld {float}, Barverkäufe {sales}, Einlagen {paidIn}, Entnahmen {paidOut}",
   "tillDrawerCashAction": "Einlage oder Entnahme",
   "tillDrawerChoose": "An welcher Kasse verkaufen?",
   "tillDrawerCloseAction": "Zählen und schließen",

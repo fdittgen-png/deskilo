@@ -27764,7 +27764,7 @@
   "tillDrawerBanked": "Portato in banca",
   "tillDrawerBankedAbove": "L'importo portato in banca non può superare i contanti contati.",
   "tillDrawerBankedHelp": "La parte dei contanti contati portata in banca. Lasciare vuoto se nessuna.",
-  "tillDrawerBreakdown": "Fondo cassa {float}, vendite {sales}, versamenti {paidIn}, prelievi {paidOut}",
+  "tillDrawerBreakdown": "Fondo cassa {float}, vendite in contanti {sales}, versamenti {paidIn}, prelievi {paidOut}",
   "tillDrawerCashAction": "Versamento o prelievo",
   "tillDrawerChoose": "Su quale cassa vendere?",
   "tillDrawerCloseAction": "Contare e chiudere",

@@ -27764,7 +27764,7 @@
   "tillDrawerBanked": "Déposé à la banque",
   "tillDrawerBankedAbove": "Le montant déposé ne peut pas dépasser les espèces comptées.",
   "tillDrawerBankedHelp": "La part des espèces comptées déposée à la banque. Laissez vide s'il n'y en a pas.",
-  "tillDrawerBreakdown": "Fond {float}, ventes {sales}, entrées {paidIn}, sorties {paidOut}",
+  "tillDrawerBreakdown": "Fond {float}, ventes en espèces {sales}, entrées {paidIn}, sorties {paidOut}",
   "tillDrawerCashAction": "Entrée ou sortie d'espèces",
   "tillDrawerChoose": "Vendre sur quelle caisse ?",
   "tillDrawerCloseAction": "Compter et fermer",

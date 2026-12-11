@@ -76214,7 +76214,7 @@ abstract class AppLocalizations {
   /// #4367 till sessions: the cash drawer
   ///
   /// In en, this message translates to:
-  /// **'Float {float}, sales {sales}, paid in {paidIn}, paid out {paidOut}'**
+  /// **'Float {float}, cash sales {sales}, paid in {paidIn}, paid out {paidOut}'**
   String tillDrawerBreakdown(
     String float,
     String sales,

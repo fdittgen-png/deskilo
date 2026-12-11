@@ -27764,7 +27764,7 @@
   "tillDrawerBanked": "Llevado al banco",
   "tillDrawerBankedAbove": "El importe al banco no puede superar el efectivo contado.",
   "tillDrawerBankedHelp": "La parte del efectivo contado que se lleva al banco. Déjelo vacío si no hay.",
-  "tillDrawerBreakdown": "Fondo {float}, ventas {sales}, entradas {paidIn}, salidas {paidOut}",
+  "tillDrawerBreakdown": "Fondo {float}, ventas en efectivo {sales}, entradas {paidIn}, salidas {paidOut}",
   "tillDrawerCashAction": "Entrada o salida de efectivo",
   "tillDrawerChoose": "¿En qué caja vender?",
   "tillDrawerCloseAction": "Contar y cerrar",

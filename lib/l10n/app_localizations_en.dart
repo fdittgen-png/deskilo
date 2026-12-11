@@ -47712,7 +47712,7 @@ class AppLocalizationsEn extends AppLocalizations {
     String paidIn,
     String paidOut,
   ) {
-    return 'Float $float, sales $sales, paid in $paidIn, paid out $paidOut';
+    return 'Float $float, cash sales $sales, paid in $paidIn, paid out $paidOut';
   }
 
   @override

@@ -48157,7 +48157,7 @@ class AppLocalizationsIt extends AppLocalizations {
     String paidIn,
     String paidOut,
   ) {
-    return 'Fondo cassa $float, vendite $sales, versamenti $paidIn, prelievi $paidOut';
+    return 'Fondo cassa $float, vendite in contanti $sales, versamenti $paidIn, prelievi $paidOut';
   }
 
   @override

@@ -48264,7 +48264,7 @@ class AppLocalizationsDe extends AppLocalizations {
     String paidIn,
     String paidOut,
   ) {
-    return 'Wechselgeld $float, Verkäufe $sales, Einlagen $paidIn, Entnahmen $paidOut';
+    return 'Wechselgeld $float, Barverkäufe $sales, Einlagen $paidIn, Entnahmen $paidOut';
   }
 
   @override
