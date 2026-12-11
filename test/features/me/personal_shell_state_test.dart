@@ -13,6 +13,7 @@
 import 'dart:async';
 
 import 'package:deskilo/features/directory/domain/messenger.dart';
+import 'package:deskilo/features/me/presentation/kit/me_dock.dart';
 import 'package:deskilo/features/me/presentation/me_shell.dart';
 import 'package:deskilo/features/me/providers/personal_shell_providers.dart';
 import 'package:flutter/material.dart';
@@ -122,7 +123,7 @@ void main() {
       );
     }
     expect(
-      tester.widget<NavigationBar>(_key('me-bar')).selectedIndex,
+      tester.widget<MeBar>(_key('me-bar')).selectedIndex,
       MeTab.destinations.indexOf(MeTab.discover),
     );
     await _tap(tester, _key(MeTab.messages.destinationKey));
@@ -163,7 +164,7 @@ void main() {
     expect(router.state.uri.path, MeTab.home.path);
     await _resize(tester, _phone);
     expect(
-      tester.widget<NavigationBar>(_key('me-bar')).selectedIndex,
+      tester.widget<MeBar>(_key('me-bar')).selectedIndex,
       MeTab.destinations.indexOf(MeTab.home),
     );
 

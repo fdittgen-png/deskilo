@@ -5,11 +5,10 @@
 // Me layer wears passes the app's contrast audit and carries Me's colours as the personal table; a business keeps its hue
 // on every device; and every motion token collapses to zero under reduced motion.
 import 'package:deskilo/app/theme.dart';
-import 'package:deskilo/core/motion/motion.dart';
 import 'package:deskilo/core/theme/contrast.dart';
 import 'package:deskilo/core/theme/contrast_audit.dart';
-import 'package:deskilo/core/theme/me_tokens.dart';
 import 'package:deskilo/core/theme/personal_theme.dart';
+import 'package:deskilo/features/me/presentation/kit/me_tokens.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

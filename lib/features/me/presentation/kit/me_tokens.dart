@@ -5,12 +5,12 @@
 // layer's semantic table (PersonalTheme): [MeTokens.personal] is that table in Me's colours, which the Me layer's theme
 // carries, so every Me page that already asks PersonalTheme.of gets Me's colours and a workspace page keeps its own.
 //
-// Every pair is measured, not hoped: test/core/theme/me_tokens_test runs the contrast audit over the text pairs, the
+// Every pair is measured, not hoped: test/features/me/kit/me_tokens_test runs the contrast audit over the text pairs, the
 // component pairs, the accent gradient and the eight source hues, in both schemes.
 import 'package:flutter/material.dart';
 
-import '../motion/motion.dart' show motionDuration;
-import 'personal_theme.dart';
+import '../../../../core/motion/motion.dart' show motionDuration;
+import '../../../../core/theme/personal_theme.dart';
 
 /// The Me layer's colours, light and dark (§5.1).
 @immutable

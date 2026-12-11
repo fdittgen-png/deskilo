@@ -9,10 +9,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/theme/me_tokens.dart';
 import '../../../profile/presentation/widgets/personal_avatar.dart';
 import '../../../profile/providers/profile_providers.dart' show myProfileProvider;
 import '../me_shell.dart' show MeTab;
+import 'me_tokens.dart';
 
 /// One entry of the avatar menu: its key, icon, label and what it does.
 typedef MeMenuEntry = ({String key, IconData icon, String label, VoidCallback onSelected});

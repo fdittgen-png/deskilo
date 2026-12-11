@@ -20,7 +20,6 @@ import 'package:go_router/go_router.dart';
 import '../../../app/shell/shell_drawer.dart';
 import '../../../core/help/guide_site.dart';
 import '../../../core/l10n/context_l10n.dart';
-import '../../../core/theme/me_tokens.dart';
 import '../../../core/theme/personal_theme.dart';
 import '../../../core/ui/kit/page_bar.dart';
 import '../../directory/presentation/messenger/conversation_pane.dart';
@@ -30,6 +29,7 @@ import '../../profile/presentation/widgets/personal_avatar.dart';
 import '../providers/me_providers.dart' show meHiddenFunctionsProvider;
 import '../providers/personal_return_providers.dart';
 import 'kit/me_dock.dart';
+import 'kit/me_tokens.dart';
 import 'me_account_tab.dart';
 import 'me_shell.dart';
 

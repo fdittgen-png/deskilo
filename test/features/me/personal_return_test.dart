@@ -9,6 +9,7 @@
 import 'package:deskilo/app/shell/shell_screen.dart';
 import 'package:deskilo/features/directory/domain/messenger.dart';
 import 'package:deskilo/features/me/domain/personal_workspace_refs.dart';
+import 'package:deskilo/features/me/presentation/kit/me_dock.dart';
 import 'package:deskilo/features/me/presentation/me_shell.dart';
 import 'package:deskilo/features/me/providers/personal_shell_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
@@ -129,7 +130,7 @@ void main() {
       reason: 'the destination the space was entered from',
     );
     expect(
-      tester.widget<NavigationBar>(_key('me-bar')).selectedIndex,
+      tester.widget<MeBar>(_key('me-bar')).selectedIndex,
       MeTab.destinations.indexOf(MeTab.spaces),
     );
 

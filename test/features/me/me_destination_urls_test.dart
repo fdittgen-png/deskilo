@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Me destination actions update the real route, direct links restore the
 // selected destination, and history changes retain visited inbox state.
+import 'package:deskilo/features/me/presentation/kit/me_dock.dart';
 import 'package:deskilo/features/me/presentation/me_shell.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -64,7 +65,7 @@ void main() {
       );
       expect(router.state.uri.queryParameters['tab'], tab.wire);
       expect(
-        tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
+        tester.widget<MeBar>(find.byType(MeBar)).selectedIndex,
         MeTab.legacy.indexOf(tab),
       );
     });
@@ -78,7 +79,7 @@ void main() {
     await goTo(tester, router, '/me?tab=unknown');
     expect(find.byKey(const ValueKey('me-home-empty')), findsOneWidget);
     expect(
-      tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
+      tester.widget<MeBar>(find.byType(MeBar)).selectedIndex,
       0,
     );
   });
