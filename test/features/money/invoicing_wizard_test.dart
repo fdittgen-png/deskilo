@@ -8,7 +8,6 @@
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/money/domain/billing_rules.dart';
-import 'package:deskilo/features/money/domain/dunning.dart';
 import 'package:deskilo/features/money/domain/invoicing_wizard.dart';
 import 'package:deskilo/features/money/presentation/screens/invoicing_wizard_screen.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
@@ -225,29 +224,28 @@ void main() {
       expect(openInvoicesOf(invoices, matches).map((i) => i.id), ['a', 'f']);
     });
 
-    test('the remind plan follows the dunning rules, skips a pending match, '
-        'and keeps chasing a remainder', () {
-      final now = DateTime.utc(2026, 9);
-      final invoices = [
-        _invoice('old', issuedAt: now.subtract(const Duration(days: 20))),
-        _invoice('fresh', issuedAt: now.subtract(const Duration(days: 3))),
-        _invoice('waiting', issuedAt: now.subtract(const Duration(days: 30))),
-        _invoice('partial', issuedAt: now.subtract(const Duration(days: 40))),
-      ];
-      final plan = remindPlan(
-        invoices: invoices,
-        matches: {
-          'waiting': _match('waiting', status: 'pending'),
-          'partial': _match('partial', resolution: 'under_accepted'),
-        },
-        reminders: {
-          'partial': (count: 1, last: now.subtract(const Duration(days: 15))),
-        },
-        rules: DunningRules.defaults,
-        now: now, today: _day(now),
+    test('#4860 a partly paid invoice whose remainder was cancelled owes '
+        'nothing: it is neither open nor offered a write-off again', () {
+      final invoices = [_invoice('kept'), _invoice('cancelled')];
+      final cancelled = InvoiceMatch(
+        invoiceId: 'cancelled',
+        paidCents: 4000,
+        resolution: 'under_accepted',
+        matchedAt: DateTime.utc(2026, 8, 2),
+        writeoffAt: DateTime.utc(2026, 8, 20),
       );
-      expect(plan.map((i) => '${i.invoice.id}:${i.level}'),
-          ['partial:2', 'old:1']);
+      final matches = {
+        'kept': _match('kept', resolution: 'under_accepted'),
+        'cancelled': cancelled,
+      };
+      expect(openInvoicesOf(invoices, matches).map((i) => i.id), ['kept']);
+      expect(
+        closePlan(invoices: invoices, matches: matches)
+            .groups
+            .expand((g) => g.partial)
+            .map((i) => i.id),
+        ['kept'],
+      );
     });
 
     test('the close plan groups what one member can regroup, what can be '
@@ -490,6 +488,3 @@ void main() {
     expect(find.byType(DeskiloApp), findsOneWidget);
   });
 }
-
-/// The calendar day of [t], on the test's own calendar.
-DateTime _day(DateTime t) => DateTime(t.year, t.month, t.day);

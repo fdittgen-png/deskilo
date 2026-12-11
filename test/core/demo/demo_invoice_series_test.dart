@@ -92,7 +92,7 @@ void main() {
       kind: InvoiceKind.usage,
     );
     final issued = money.invoices.singleWhere((i) => i.id == id);
-    expect(issued.totalCents, -demoReleasedPackCents, reason: 'the pack paid, then released and credited back');
+    expect(issued.totalCents, -demoReleasedPack.priceCents, reason: 'the pack paid, then released and credited back');
     expect(issued.isCreditNote, isTrue);
     expect(issued.number, expected, reason: 'a negative month is numbered as a credit note');
     expect(issued.number, isNot(startsWith('INV-')));
