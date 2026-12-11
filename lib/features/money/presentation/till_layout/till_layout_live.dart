@@ -176,6 +176,6 @@ class TillLayoutNothingToSell extends StatelessWidget {
   Widget build(BuildContext context) => Padding(
     key: const ValueKey('till-layout-nothing-to-sell'),
     padding: const EdgeInsets.all(AppSpacing.md),
-    child: Text(context.l10n.tillLayoutNothingToSell, textAlign: TextAlign.center),
+    child: Text(context.l10n.tillLayoutNoItemKey, textAlign: TextAlign.center),
   );
 }

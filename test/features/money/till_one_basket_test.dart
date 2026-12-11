@@ -236,7 +236,7 @@ void main() {
         reason: 'the layout sells by its category key',
       );
       expect(
-        find.text(_en.tillLayoutNothingToSell),
+        find.text(_en.tillLayoutNoItemKey),
         findsOneWidget,
         reason: '#4820: said, with where to add',
       );

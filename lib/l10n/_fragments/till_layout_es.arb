@@ -86,7 +86,7 @@
   "tillReturnNotDeposit": "Este artículo no es el envase de ningún artículo vendido.",
   "tillReturnedLabel": "Envase devuelto: {item}",
   "tillLayoutNewPublished": "Hay un nuevo diseño publicado para esta caja.",
-  "tillLayoutNothingToSell": "Ninguna tecla del diseño de esta caja vende un artículo. Añada teclas de artículo al diseño (Caja, luego Diseño) o añada artículos en el stock.",
+  "tillLayoutNoItemKey": "Ninguna tecla del diseño de esta caja vende un artículo. Añada teclas de artículo al diseño (Caja, luego Diseño) o añada artículos en el stock.",
   "tillLayoutLoadNew": "Cargar el nuevo diseño",
   "tillLayoutBasketLines": "{count, plural, =0{Ninguna línea todavía} one{{count} línea} other{{count} líneas}}",
   "tillNoteAdd": "Añadir una nota",

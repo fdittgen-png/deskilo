@@ -86,7 +86,7 @@
   "tillReturnNotDeposit": "Dieser Artikel ist kein Pfand eines verkauften Artikels.",
   "tillReturnedLabel": "Pfand zurück: {item}",
   "tillLayoutNewPublished": "Für diese Kasse ist ein neues Layout veröffentlicht.",
-  "tillLayoutNothingToSell": "Keine Taste im Layout dieser Kasse verkauft einen Artikel. Fügen Sie dem Layout Artikeltasten hinzu (Kasse, dann Layout) oder legen Sie Artikel im Lager an.",
+  "tillLayoutNoItemKey": "Keine Taste im Layout dieser Kasse verkauft einen Artikel. Fügen Sie dem Layout Artikeltasten hinzu (Kasse, dann Layout) oder legen Sie Artikel im Lager an.",
   "tillLayoutLoadNew": "Neues Layout laden",
   "tillLayoutBasketLines": "{count, plural, =0{Noch keine Position} one{{count} Position} other{{count} Positionen}}",
   "tillNoteAdd": "Notiz hinzufügen",
