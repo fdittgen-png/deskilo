@@ -1,13 +1,28 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // #4906 -- the HTTP/1.1 of the USB link (usb_http.h).
-#define _GNU_SOURCE   // strcasestr, on the host and in newlib
 #include "usb_http.h"
 
 #include <ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <strings.h>
+
+// Case-insensitive comparisons of our own: main/strings.h (the board's texts) shadows the system <strings.h> here.
+static bool same_word(const char *a, const char *b) {
+    for (; *a && *b; a++, b++)
+        if (tolower((unsigned char)*a) != tolower((unsigned char)*b)) return false;
+    return *a == *b;
+}
+
+static bool has_word(const char *hay, const char *word) {
+    size_t n = strlen(word);
+    for (; *hay; hay++) {
+        size_t i = 0;
+        while (i < n && hay[i] && tolower((unsigned char)hay[i]) == tolower((unsigned char)word[i])) i++;
+        if (i == n) return true;
+    }
+    return false;
+}
 
 enum { S_STATUS, S_HEADERS, S_BODY, S_CHUNK_SIZE, S_CHUNK_DATA, S_CHUNK_END, S_TRAILERS, S_DONE };
 
@@ -54,16 +69,16 @@ static uhp_result_t take_line(uhp_t *p) {
             *colon = 0;
             char *v = colon + 1;
             while (*v == ' ' || *v == '\t') v++;
-            if (!strcasecmp(l, "Content-Length")) {
+            if (same_word(l, "Content-Length")) {
                 char *end;
                 long n = strtol(v, &end, 10);
                 if (end == v || n < 0) return UHP_E_BAD;
                 if ((size_t)n >= p->cap) return UHP_E_TOO_LONG;   // never read in part: refused before its first byte
                 p->remaining = n;
-            } else if (!strcasecmp(l, "Transfer-Encoding")) {
-                if (strcasestr(v, "chunked")) p->chunked = true;
-            } else if (!strcasecmp(l, "Connection")) {
-                if (strcasestr(v, "close")) p->keep_alive = false;
+            } else if (same_word(l, "Transfer-Encoding")) {
+                if (has_word(v, "chunked")) p->chunked = true;
+            } else if (same_word(l, "Connection")) {
+                if (has_word(v, "close")) p->keep_alive = false;
             }
         }
         return UHP_MORE;
