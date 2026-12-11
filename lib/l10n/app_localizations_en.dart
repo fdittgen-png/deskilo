@@ -24759,6 +24759,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Could not save your address. Please try again.';
 
   @override
+  String get meAvatarMenu => 'Your account';
+
+  @override
   String get meBusinessSeesAdmins =>
       'Its administrators who invoice you or keep its member records: your name, company, address, phone, e-mail, VAT number, legal id and preferred language, which they need to invoice you, and your birthday if you gave it, for those who keep the member records.';
 
@@ -25015,6 +25018,14 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get meDemoSessionBadgeHint =>
       'You are exploring a demonstration business. Nothing here leaves this device.';
+
+  @override
+  String meDockHello(String name) {
+    return 'Hey $name';
+  }
+
+  @override
+  String get meDockHelloNoName => 'Hey there';
 
   @override
   String get meFinanceGlanceOwed => 'To pay:';
@@ -25586,6 +25597,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get meTabSpacesShort => 'Places';
+
+  @override
+  String get meTabToday => 'Today';
 
   @override
   String get meTestBusiness => 'Test business';

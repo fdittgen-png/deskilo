@@ -3,6 +3,28 @@
   "@meTabHome": {
     "description": "Me layer bottom tab: the person's home with their spaces."
   },
+  "meTabToday": "Today",
+  "@meTabToday": {
+    "description": "Me's first destination in the dock and the bar: today's personal overview across every business (#4921)."
+  },
+  "meAvatarMenu": "Your account",
+  "@meAvatarMenu": {
+    "description": "The person's avatar in the Me dock and header, which opens the menu with the account, my data and help (#4921)."
+  },
+  "meDockHello": "Hey {name}",
+  "@meDockHello": {
+    "description": "The greeting at the head of the Me dock, by the person's first name (#4921): friendly and short.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Ada"
+      }
+    }
+  },
+  "meDockHelloNoName": "Hey there",
+  "@meDockHelloNoName": {
+    "description": "The greeting at the head of the Me dock while the person has no name in their profile (#4921)."
+  },
   "meTabDiscover": "Discover",
   "@meTabDiscover": {
     "description": "Me layer bottom tab: find published spaces."

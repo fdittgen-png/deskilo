@@ -39273,6 +39273,12 @@ abstract class AppLocalizations {
   /// **'Could not save your address. Please try again.'**
   String get meAddressSaveFailed;
 
+  /// The person's avatar in the Me dock and header, which opens the menu with the account, my data and help (#4921).
+  ///
+  /// In en, this message translates to:
+  /// **'Your account'**
+  String get meAvatarMenu;
+
   /// #3594 what the administrators who invoice or keep the member records see
   ///
   /// In en, this message translates to:
@@ -39698,6 +39704,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You are exploring a demonstration business. Nothing here leaves this device.'**
   String get meDemoSessionBadgeHint;
+
+  /// The greeting at the head of the Me dock, by the person's first name (#4921): friendly and short.
+  ///
+  /// In en, this message translates to:
+  /// **'Hey {name}'**
+  String meDockHello(String name);
+
+  /// The greeting at the head of the Me dock while the person has no name in their profile (#4921).
+  ///
+  /// In en, this message translates to:
+  /// **'Hey there'**
+  String get meDockHelloNoName;
 
   /// The legacy home's line of what I owe, before the amounts (#2552: each amount is a private value shown after this text)
   ///
@@ -40628,6 +40646,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Places'**
   String get meTabSpacesShort;
+
+  /// Me's first destination in the dock and the bar: today's personal overview across every business (#4921).
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get meTabToday;
 
   /// Me, a business card: label of a test business (#3555: the development banner keeps uxTestSpace)
   ///

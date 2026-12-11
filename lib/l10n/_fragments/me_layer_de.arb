@@ -1,5 +1,9 @@
 {
   "meTabHome": "Start",
+  "meTabToday": "Heute",
+  "meAvatarMenu": "Ihr Konto",
+  "meDockHello": "Hey {name}",
+  "meDockHelloNoName": "Hey!",
   "meTabDiscover": "Entdecken",
   "meTabMe": "Ich",
   "meHomeTitle": "Start",

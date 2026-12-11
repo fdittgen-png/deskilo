@@ -5,8 +5,8 @@
 // the lists.
 //
 // The `personalShell` flag decides the route TABLE, not a redirect: on, Me is
-// one StatefulShellRoute with five branches — Overview, My spaces, Discover,
-// Messages, My data — each a route-owned destination with its own navigator,
+// one StatefulShellRoute with six branches — Today, Calendar, My spaces, Messages,
+// Discover, My data (the last opened from the avatar menu, #4921) — each a route-owned destination with its own navigator,
 // so a switch restores the branch's stack; off, `/me` is the four-tab shell
 // exactly as before (a plain route, so pushing Me over pages stacked above it
 // keeps working), and every other personal-shell address leads to the legacy
@@ -46,14 +46,12 @@ import 'me_adapters.dart';
 List<RouteBase> meRoutes(RouteEnv env) => [
       if (env.ref.watch(personalShellEnabledProvider))
         _personalShell(env)
-      else
+      else ...[
         ..._legacyMe(),
-      // #4735 — the person's own calendar, under either shell; #4758: always there unless the person hid it.
-      GoRoute(
-        path: MeCalendarEntry.path,
-        redirect: (context, state) => env.ref.read(meCalendarEnabledProvider) ? null : '/me',
-        builder: (context, state) => const MeCalendarScreen(openBusiness: _openMeBusiness),
-      ),
+        // #4735 — the person's own calendar, a page of its own under the legacy shell; #4921: a destination of the
+        // personal shell, below. #4758: always there unless the person hid it.
+        _calendarRoute(env),
+      ],
       GoRoute(
         path: '/p/:id',
         builder: (context, state) =>
@@ -128,6 +126,13 @@ List<RouteBase> _legacyMe() => [
 PersonalBranchStorage _kept(MeTab tab, Widget page) =>
     PersonalBranchStorage(branch: tab.wire, child: page);
 
+/// #4735 / #4921 -- the person's own calendar: gone (back to Me) while the person hides it.
+GoRoute _calendarRoute(RouteEnv env) => GoRoute(
+      path: MeCalendarEntry.path,
+      redirect: (context, state) => env.ref.read(meCalendarEnabledProvider) ? null : '/me',
+      builder: (context, state) => const MeCalendarScreen(openBusiness: _openMeBusiness),
+    );
+
 /// Me's bare home, reached again after a stay in a space, lands where the
 /// person entered the space from (personal_return_providers.dart).
 String? _resume(RouteEnv env, GoRouterState state) {
@@ -173,6 +178,8 @@ StatefulShellRoute _personalShell(RouteEnv env) =>
             ),
           ],
         ),
+        // #4921 -- Calendar, the second destination.
+        StatefulShellBranch(routes: [_calendarRoute(env)]),
         StatefulShellBranch(
           routes: [
             GoRoute(
@@ -188,22 +195,6 @@ StatefulShellRoute _personalShell(RouteEnv env) =>
                   builder: (context, state) => const ProfilesScreen(),
                 ),
               ],
-            ),
-          ],
-        ),
-        StatefulShellBranch(
-          routes: [
-            GoRoute(
-              path: MeTab.discover.path,
-              builder: (context, state) => _kept(
-                MeTab.discover,
-                DirectoryScreen(
-                  embedded: true,
-                  focusSearch: state.uri.queryParameters['focus'] == 'search',
-                  // #3554 — `?kind=` opens Discover narrowed to that kind.
-                  initialKind: state.uri.queryParameters['kind'],
-                ),
-              ),
             ),
           ],
         ),
@@ -242,6 +233,22 @@ StatefulShellRoute _personalShell(RouteEnv env) =>
                   ),
                 ),
               ],
+            ),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: MeTab.discover.path,
+              builder: (context, state) => _kept(
+                MeTab.discover,
+                DirectoryScreen(
+                  embedded: true,
+                  focusSearch: state.uri.queryParameters['focus'] == 'search',
+                  // #3554 — `?kind=` opens Discover narrowed to that kind.
+                  initialKind: state.uri.queryParameters['kind'],
+                ),
+              ),
             ),
           ],
         ),

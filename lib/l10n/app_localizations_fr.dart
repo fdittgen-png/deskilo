@@ -25060,6 +25060,9 @@ class AppLocalizationsFr extends AppLocalizations {
       'Impossible d\'enregistrer votre adresse. Veuillez réessayer.';
 
   @override
+  String get meAvatarMenu => 'Votre compte';
+
+  @override
   String get meBusinessSeesAdmins =>
       'Ses administrateurs qui vous facturent ou tiennent le registre des membres : votre nom, votre société, votre adresse, votre téléphone, votre e-mail, votre numéro de TVA, votre identifiant légal et votre langue préférée, dont ils ont besoin pour vous facturer, et votre date d’anniversaire si vous l’avez indiquée, pour ceux qui tiennent le registre des membres.';
 
@@ -25320,6 +25323,14 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get meDemoSessionBadgeHint =>
       'Vous explorez une entreprise de démonstration. Rien ici ne quitte cet appareil.';
+
+  @override
+  String meDockHello(String name) {
+    return 'Salut $name';
+  }
+
+  @override
+  String get meDockHelloNoName => 'Salut !';
 
   @override
   String get meFinanceGlanceOwed => 'À payer :';
@@ -25898,6 +25909,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get meTabSpacesShort => 'Lieux';
+
+  @override
+  String get meTabToday => 'Aujourd\'hui';
 
   @override
   String get meTestBusiness => 'Entreprise de test';
