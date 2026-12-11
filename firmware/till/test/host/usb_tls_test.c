@@ -1,12 +1,19 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // #4906 -- TLS from the board over its USB link, against a real TLS server behind an app that carries the frames: the
 // board's configured name on a certificate of its CA is accepted and only then does a request byte go; a certificate
-// for another name, a self-signed one, one signed with SHA-1 and a server offering only a weak suite (no ECDHE, no AEAD) are refused in the
-// handshake, before any request byte; TLS 1.2 is the floor (mbedTLS 3.6 has no 1.0/1.1 code at all, and the client
-// asks for 1.2 at least); a board without a name connects nowhere; without a trusted clock only dates are waived.
-// The certificates and keys are made for the run only (usb_tls_certs.sh).
+// for another name, a self-signed one, one signed with SHA-1 and a server offering only a weak suite (no ECDHE, no
+// AEAD) are refused in the handshake, before any request byte; TLS 1.2 is the floor: a real server that speaks only
+// TLS 1.1 (openssl s_server, started by run.sh) is refused; a board without a name connects nowhere; without a trusted
+// clock only dates are waived. The certificates and keys are made for the run only (usb_tls_certs.sh).
+#include <arpa/inet.h>
+#include <errno.h>
+#include <fcntl.h>
+#include <netinet/in.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
+#include <sys/socket.h>
+#include <unistd.h>
 
 #include "mbedtls/ctr_drbg.h"
 #include "mbedtls/entropy.h"
@@ -36,6 +43,7 @@ static uint8_t server_in[1 << 16];
 static size_t server_in_head, server_in_len;
 static uint8_t board_stream;   // the stream the board opened, as the app saw it
 static int opens_seen;
+static int g_sock = -1;   // a TLS server in another process (an old protocol): the app carries the frames to it
 
 static bool board_writes(void *ctx, const uint8_t *d, size_t n) {
     (void)ctx;
@@ -66,6 +74,8 @@ static void app_pump(void) {
                 opens_seen++;
                 board_stream = f.stream;
                 app_says(f.stream, ULF_ACCEPTED, NULL, 0);
+            } else if (f.kind == ULF_DATA && f.stream == board_stream && g_sock >= 0) {
+                if (send(g_sock, f.payload, f.len, 0) != (ssize_t)f.len) printf("the socket took less than a frame\n");
             } else if (f.kind == ULF_DATA && f.stream == board_stream) {
                 memcpy(server_in + server_in_head + server_in_len, f.payload, f.len);
                 server_in_len += f.len;
@@ -75,6 +85,45 @@ static void app_pump(void) {
     }
     memmove(to_app, to_app + start, to_app_len - start);
     to_app_len -= start;
+    if (g_sock >= 0) {
+        uint8_t buf[ULF_MAX_PAYLOAD];
+        ssize_t n;
+        while ((n = recv(g_sock, buf, sizeof buf, 0)) > 0) app_says(board_stream, ULF_DATA, buf, (size_t)n);
+        if (n == 0) { app_says(board_stream, ULF_CLOSE, NULL, 0); close(g_sock); g_sock = -1; }
+    }
+}
+
+// The board against a server on 127.0.0.1:[port] that speaks only TLS 1.1: refused in the handshake, nothing written
+static void old_protocol(int port) {
+    static ut_t t;
+    g_sock = socket(AF_INET, SOCK_STREAM, 0);
+    struct sockaddr_in a = {.sin_family = AF_INET, .sin_port = htons((uint16_t)port)};
+    a.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
+    int up = -1;
+    for (int i = 0; i < 50 && up != 0; i++) {   // the server may still be starting: 5 s at most
+        up = connect(g_sock, (struct sockaddr *)&a, sizeof a);
+        if (up != 0) usleep(100000);
+    }
+    CHECK(up == 0, "the TLS 1.1 server is reachable (errno %d)", errno);
+    if (up != 0) return;
+    fcntl(g_sock, F_SETFL, fcntl(g_sock, F_GETFL) | O_NONBLOCK);
+    to_app_len = 0;
+    ulm_init(&board, "till.example:443", board_writes, NULL);
+    int stream = ulm_open(&board);
+    int r = ut_start(&t, &board, stream, "till.example", host_trust, true);
+    for (int i = 0; i < 500 && (r == 0 || r == MBEDTLS_ERR_SSL_WANT_READ || r == MBEDTLS_ERR_SSL_WANT_WRITE); i++) {
+        app_pump();
+        r = ut_handshake(&t);
+        if (r == 0) break;
+        usleep(10000);
+    }
+    CHECK(r != 0 && r != MBEDTLS_ERR_SSL_WANT_READ && r != MBEDTLS_ERR_SSL_WANT_WRITE,
+          "a server that speaks only TLS 1.1 is refused (got -0x%04x)", -r);
+    CHECK(ut_write(&t, (const unsigned char *)"GET", 3) == MBEDTLS_ERR_SSL_BAD_INPUT_DATA,
+          "and nothing is written to it");
+    ut_free(&t);
+    if (g_sock >= 0) close(g_sock);
+    g_sock = -1;
 }
 
 static int srv_send(void *ctx, const unsigned char *buf, size_t n) {
@@ -170,7 +219,7 @@ out:
 }
 
 int main(int argc, char **argv) {
-    if (argc != 2) { printf("usage: usb_tls_test <dir of the run's certificates>\n"); return 2; }
+    if (argc != 3) { printf("usage: usb_tls_test <dir of the run's certificates> <port of a TLS 1.1 server>\n"); return 2; }
     g_dir = argv[1];
     psa_crypto_init();
     mbedtls_entropy_init(&g_entropy);
@@ -211,6 +260,8 @@ int main(int argc, char **argv) {
 
     o = run("good", NULL, MBEDTLS_SSL_VERSION_TLS1_3, "", true);
     CHECK(o.client == MBEDTLS_ERR_SSL_BAD_INPUT_DATA, "a board without a configured name connects nowhere");
+
+    old_protocol(atoi(argv[2]));
 
     uint32_t all = MBEDTLS_X509_BADCERT_EXPIRED | MBEDTLS_X509_BADCERT_FUTURE | MBEDTLS_X509_BADCERT_CN_MISMATCH
                    | MBEDTLS_X509_BADCERT_NOT_TRUSTED;
