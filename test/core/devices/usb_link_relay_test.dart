@@ -7,6 +7,7 @@
 // Every wait is bounded: a test fails, never hangs.
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:deskilo/core/devices/data/usb_link_hello.dart';
 import 'package:deskilo/core/devices/usb_link_frame.dart';
@@ -39,11 +40,19 @@ class _Socket implements UsbLinkSocket {
 }
 
 class _Rig {
-  _Rig({this.reachable = true, this.slowSockets = false, bool held = false})
-    : _gate = held ? Completer<void>() : null {
+  _Rig({
+    this.reachable = true,
+    this.slowSockets = false,
+    bool held = false,
+    bool stalledCable = false,
+    bool brokenCable = false,
+  }) : _gate = held ? Completer<void>() : null {
     relay = UsbLinkRelay(
       fromBoard: cable.stream,
       toBoard: (b) {
+        // a stalled cable takes no byte; a broken one fails every write
+        if (stalledCable) return Completer<void>().future;
+        if (brokenCable) throw const FileSystemException('cable gone');
         for (final d in reader.feed(b)) {
           board.add(d.frame!);
         }
@@ -51,7 +60,13 @@ class _Rig {
       connect: (host, port) async {
         if (!reachable) throw StateError('no route');
         // a held rig opens its sockets only once the test lets it: an open stays in progress as long as it holds
-        await _gate?.future;
+        inFlight++;
+        if (inFlight > maxInFlight) maxInFlight = inFlight;
+        try {
+          await _gate?.future;
+        } finally {
+          inFlight--;
+        }
         connected.add('$host:$port');
         final s = _Socket(slow: slowSockets);
         sockets.add(s);
@@ -75,6 +90,10 @@ class _Rig {
   final reader = UsbLinkReader();
   final board = <UsbLinkFrame>[];
   final connected = <String>[];
+
+  /// Connects started and not yet returned, now and at most.
+  int inFlight = 0;
+  int maxInFlight = 0;
   final sockets = <_Socket>[];
   late final UsbLinkRelay relay;
 
@@ -199,6 +218,36 @@ void main() {
       await rig.release();
     },
   );
+
+  test('a board looping open and close never has more connects in flight than streams', () async {
+    rig = _Rig(held: true);
+    for (var i = 0; i < 300; i++) {
+      await rig.open(1);
+      await rig.send(1, UsbLinkKind.close, const []);
+    }
+    expect(rig.maxInFlight, lessThanOrEqualTo(UsbLinkRelay.maxStreams));
+    await rig.release();
+    expect(rig.inFlight, 0);
+    expect(rig.relay.openStreams, 0);
+    expect(rig.sockets.every((s) => s.closed), isTrue);
+  });
+
+  test('refusals waiting for the cable are bounded', () async {
+    rig = _Rig(stalledCable: true);
+    for (var i = 0; i < 1000; i++) {
+      await rig.send(9, UsbLinkKind.data, [1]);
+    }
+    expect(
+      rig.relay.pendingOut,
+      lessThanOrEqualTo(UsbLinkRelay.maxPendingRefusals),
+    );
+  });
+
+  test('a cable that cannot be written ends the link', () async {
+    rig = _Rig(brokenCable: true);
+    await rig.send(9, UsbLinkKind.data, [1]);
+    await rig.relay.done.timeout(const Duration(seconds: 5));
+  });
 
   test('a stream closed while its socket is opened keeps no socket', () async {
     rig = _Rig(held: true);

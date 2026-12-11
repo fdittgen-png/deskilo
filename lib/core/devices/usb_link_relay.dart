@@ -9,6 +9,8 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:meta/meta.dart' show visibleForTesting;
+
 import '../trace/trace_logger.dart';
 import 'data/usb_link_hello.dart';
 import 'usb_link_frame.dart';
@@ -45,6 +47,10 @@ class UsbLinkRelay {
   /// The most streams open or opening at once: the board needs one, two at most.
   static const maxStreams = 2;
 
+  /// Refusal frames waiting for the cable, past which a further refusal is dropped: the board learns the same from
+  /// its stream's silence, and a board sending frames for streams it has not got cannot grow the app's queue.
+  static const maxPendingRefusals = 32;
+
   /// The most bytes of a stream waiting for the installation to take them; past it the stream is closed.
   static const maxQueued = 64 * 1024;
 
@@ -58,6 +64,9 @@ class UsbLinkRelay {
   final _reader = UsbLinkReader();
   final _sockets = <int, UsbLinkSocket>{};
   final _opening = <int>{};
+  // connects not yet returned, whatever became of their streams: a board looping open/close never starts more
+  var _connecting = 0;
+  var _pendingOut = 0;
   final _writes = <int, Future<void>>{};
   final _queued = <int, int>{};
   final _hello = StreamController<UsbLinkBoardHello>.broadcast();
@@ -71,6 +80,10 @@ class UsbLinkRelay {
 
   /// The streams open now.
   int get openStreams => _sockets.length;
+
+  /// Frames waiting for the cable.
+  @visibleForTesting
+  int get pendingOut => _pendingOut;
 
   /// Done when the relay stopped: its cable ended, or [stop] was called.
   Future<void> get done => _done.future;
@@ -121,24 +134,18 @@ class UsbLinkRelay {
     final port = at < 0 ? null : int.tryParse(target.substring(at + 1));
     // only the installation this app is signed in to, only on 443: the cable is no route to anywhere else
     if (host != _host || port != 443) {
-      return _send(
-        stream,
-        UsbLinkKind.error,
-        utf8.encode(UsbLinkRefusals.host),
-      );
+      return _refuse(stream, UsbLinkRefusals.host);
     }
     // one socket per stream, and few streams: an open while the stream is open or opening is refused, never raced
     if (_sockets.containsKey(stream) ||
         _opening.contains(stream) ||
-        _sockets.length + _opening.length >= maxStreams) {
-      return _send(
-        stream,
-        UsbLinkKind.error,
-        utf8.encode(UsbLinkRefusals.busy),
-      );
+        _sockets.length + _opening.length >= maxStreams ||
+        _connecting >= maxStreams) {
+      return _refuse(stream, UsbLinkRefusals.busy);
     }
     _opening.add(stream);
     final UsbLinkSocket socket;
+    _connecting++;
     try {
       socket = await connect(host, 443);
     } on Object catch (e, st) {
@@ -152,6 +159,8 @@ class UsbLinkRelay {
         );
       }
       return;
+    } finally {
+      _connecting--;
     }
     // the stream was closed, or the relay stopped, while the socket was being opened: it is not kept
     if (!_opening.remove(stream) || _stopped) {
@@ -196,11 +205,7 @@ class UsbLinkRelay {
   void _forward(int stream, List<int> data) {
     final socket = _sockets[stream];
     if (socket == null) {
-      return _send(
-        stream,
-        UsbLinkKind.error,
-        utf8.encode(UsbLinkRefusals.unknownStream),
-      );
+      return _refuse(stream, UsbLinkRefusals.unknownStream);
     }
     final queued = (_queued[stream] ?? 0) + data.length;
     if (queued > maxQueued) {
@@ -230,6 +235,24 @@ class UsbLinkRelay {
       kind: kind,
       payload: payload,
     ).encode();
-    _cableOut = _cableOut.then((_) => toBoard(bytes));
+    _pendingOut++;
+    _cableOut = _cableOut.then((_) async {
+      if (_stopped) return;
+      try {
+        await toBoard(bytes);
+      } on Object catch (e, st) {
+        // a cable that cannot be written is a lost cable: the link ends where it shows, not frame by frame unseen
+        TraceLogger.instance.warn('devices', 'the board cable could not be written', error: e, stackTrace: st);
+        unawaited(stop());
+      } finally {
+        _pendingOut--;
+      }
+    });
+  }
+
+  /// A refusal to the board, dropped when refusals already wait for the cable.
+  void _refuse(int stream, String why) {
+    if (_pendingOut >= maxPendingRefusals) return;
+    _send(stream, UsbLinkKind.error, utf8.encode(why));
   }
 }
