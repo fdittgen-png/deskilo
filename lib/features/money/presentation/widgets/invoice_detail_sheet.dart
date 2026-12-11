@@ -247,6 +247,8 @@ class _InvoiceDetailBody extends ConsumerWidget {
       replacedByNumber: replacedByNumber,
       transmission: transmission,
       journey: journey,
+      balance: invoiceBalanceOf(invoice, match,
+          all: ref.watch(invoicesProvider).value ?? const []), // empty-ok: no credit note read yet credits nothing
     );
     return SafeArea(
       child: ConstrainedBox(

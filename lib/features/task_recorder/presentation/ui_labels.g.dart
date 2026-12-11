@@ -7608,6 +7608,7 @@ Map<String, _Getter> _part15() => {
   'biSalesKindOverage': (l) => l.biSalesKindOverage,
   'biSalesServiceTitle': (l) => l.biSalesServiceTitle,
   'biVendorSpendDefinition': (l) => l.biVendorSpendDefinition,
+  'billInvoiceCredited': (l) => l.billInvoiceCredited,
   'billingAccessInvite': (l) => l.billingAccessInvite,
   'billingCustomerUnarchive': (l) => l.billingCustomerUnarchive,
   'billingPackageDays': (l) => l.billingPackageDays,
