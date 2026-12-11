@@ -119,6 +119,8 @@ class InvoiceEmailFlow {
         owedCents: invoiceRemainingCents(
           invoice,
           ref.read(invoiceMatchesProvider).value?[invoice.id],
+          // #4892 — less what its credit notes took off.
+          all: ref.read(invoicesProvider).requireValue,
         ),
         dueOn: invoiceDueAt(ref, invoice),
       ),

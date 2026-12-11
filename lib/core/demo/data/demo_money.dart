@@ -377,6 +377,7 @@ class DemoMoney with DemoClaimsStore {
       priceCents: 20,
       active: true,
     ),
+    ...demoShopServices('ws-1'), // #4874 the shop's goods, at their registry prices
   ];
 
   /// The workspace's rates (0072); empty models a workspace that has not

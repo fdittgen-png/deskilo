@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/federation_fixture.dart';
+import '../../helpers/until_true.dart';
 
 void main() {
   late FederationTarget target;
@@ -72,7 +73,12 @@ void main() {
       await target.deliver(target.returnFor({'code': 'target-code'})),
       true,
     );
-    await pumpEventQueue();
+    await untilTrue(
+      () =>
+          state().stage == null &&
+          target.active.auth.currentUser?.id == 'target-person',
+      reason: 'the sign-in completes',
+    );
     expect(stages.first, FederationStage.completing);
     expect(state().stage, isNull);
     expect(state().failure, isNull);
@@ -121,7 +127,8 @@ void main() {
     test('provider refusal: $name → its own next action', () async {
       await controller().start();
       expect(await target.deliver(target.returnFor(query)), true);
-      await pumpEventQueue();
+      await untilTrue(() => state().failure != null,
+          reason: 'the provider refusal');
       expect(state().failure, failure);
       expect(state().stage, isNull);
       expect(target.active.auth.currentUser, isNull);
@@ -161,7 +168,8 @@ void main() {
       arrange(target);
       await controller().start();
       await target.deliver(target.returnFor({'code': 'target-code'}));
-      await pumpEventQueue();
+      await untilTrue(() => state().failure != null,
+          reason: 'the verification failure');
       expect(state().failure, failure);
       expect(
         target.active.auth.currentUser,
@@ -207,7 +215,8 @@ void main() {
     await controller(c).start();
     now = now.add(const Duration(hours: 2));
     controller(c).resumed();
-    await pumpEventQueue();
+    await untilTrue(() => state(c).failure != null,
+        reason: 'the expired flow is reported');
     expect(state(c).failure, FederationFailure.expired);
     expect(slow.launches, hasLength(1));
     expect(await slow.deliver(slow.returnFor({'code': 'target-code'})), false);
@@ -241,7 +250,10 @@ void main() {
     expect(await other.deliver(returnA), false, reason: 'not B\'s callback');
     expect(await target.deliver(returnB), false, reason: 'not A\'s callback');
     expect(await target.deliver(returnA), true);
-    await pumpEventQueue();
+    await untilTrue(
+      () => target.active.auth.currentUser?.id == 'target-person',
+      reason: 'A completes on its own target',
+    );
     expect(target.active.auth.currentUser?.id, 'target-person');
     expect(other.active.auth.currentUser, isNull);
     expect(
@@ -264,7 +276,8 @@ void main() {
     controller(reopened).resumed();
     expect(target.launches, hasLength(1));
     expect(await target.deliver(returned), true);
-    await pumpEventQueue();
+    await untilTrue(() => state(reopened).stage == null,
+        reason: 'the restored flow completes');
     expect(state(reopened).stage, isNull);
     expect(target.active.auth.currentUser?.id, 'target-person');
   });

@@ -123,6 +123,10 @@ Future<void> _pump(
           (ref) async => InvoicePdfTemplate.empty,
         ),
         invoiceMatchesProvider.overrideWith((ref) async => const {}),
+        // #4892 — the archive a document's balance is read from.
+        invoicesProvider.overrideWith(
+          (ref) async => [invoice ?? _invoice],
+        ),
         currentWorkspaceProvider.overrideWith((ref) async => null),
       ],
       child: MaterialApp(

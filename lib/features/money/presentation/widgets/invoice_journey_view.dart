@@ -77,6 +77,10 @@ InvoiceJourney? _journey(
   final events = watch
       ? ref.watch(eventsProvider).value
       : ref.read(eventsProvider).value;
+  // #4892 — the archive the invoice's credit notes are read from.
+  final invoices = watch
+      ? ref.watch(invoicesProvider).value
+      : ref.read(invoicesProvider).value;
   // #3742 — no journey on the default rules: none until the business's own
   // are read.
   if (rules == null) return null;
@@ -86,7 +90,11 @@ InvoiceJourney? _journey(
     reminder: reminder,
     rules: rules,
     at: (now: now, today: dayOf(now)),
-    facts: journeyFactsOf(invoice, match, events ?? const []),
+    facts: withCredits(
+      journeyFactsOf(invoice, match, events ?? const []),
+      // empty-ok: until the archive is read, no credit note is known
+      invoices ?? const [],
+    ),
     replacedByNumber: replacedByNumber,
   );
 }

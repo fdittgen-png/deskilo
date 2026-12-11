@@ -112,7 +112,7 @@ void seedDemoMoneyStory(
       'demo-credit-ada',
       'member-1',
       'Ada Lindqvist',
-      'AV-${twoMonthsAgo.year}-0001',
+      _firstCreditNote(money, twoMonthsAgo), // #4860 its series held
       addCalendarDays(twoMonthsAgo, 5),
       before,
       -2000,
@@ -312,4 +312,20 @@ void alignDemoBandsWithPlans(DemoMoney money, DateTime now) {
       feeCents: demoMonthlyCents(base, now.year, now),
     );
   }
+}
+
+/// #4860 — the number of the space's first credit note, issued on [at], and
+/// the credit-note series it was numbered by (AV-YYYY-nnnn) held by the space
+/// as the owner set it up: every later credit note (a month that nets
+/// negative, a credited sale) counts on from it, never from the invoice series.
+String _firstCreditNote(DemoMoney money, DateTime at) {
+  final series = NumberSequence(
+    journal: NumberJournal.creditNote.wire,
+    prefix: 'AV-',
+    nextValue: 2,
+    periodKey: '${at.year}',
+    stored: true,
+  );
+  money.numberSequences[series.journal] = series;
+  return series.format(1, at);
 }

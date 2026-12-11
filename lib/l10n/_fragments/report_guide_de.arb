@@ -193,6 +193,18 @@
   "@reportFieldMeaningRefundTotal": {
     "description": "#966 report guide: meaning of refund_total"
   },
+  "reportFieldMeaningPaidSoFar": "Was bisher bezahlt wurde, sobald etwas bezahlt ist",
+  "@reportFieldMeaningPaidSoFar": {
+    "description": "#4892 report guide: meaning of paid_so_far"
+  },
+  "reportFieldMeaningCredited": "Was die Gutschriften abgezogen haben, sobald etwas gutgeschrieben ist",
+  "@reportFieldMeaningCredited": {
+    "description": "#4892 report guide: meaning of credited"
+  },
+  "reportFieldMeaningRemainingToPay": "Was noch zu zahlen ist, sobald etwas bezahlt oder gutgeschrieben ist",
+  "@reportFieldMeaningRemainingToPay": {
+    "description": "#4892 report guide: meaning of remaining_to_pay"
+  },
   "reportFieldMeaningIban": "Die IBAN des Kontos",
   "@reportFieldMeaningIban": {
     "description": "#966 report guide: meaning of iban"

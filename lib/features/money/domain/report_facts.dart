@@ -17,6 +17,7 @@ import '../../plan/domain/office.dart';
 import '../../workspace/domain/member.dart';
 import '../../workspace/domain/workspace.dart';
 import 'fee_band.dart';
+import 'invoice_balance.dart';
 import 'package.dart';
 import 'service_item.dart';
 import 'statement.dart';
@@ -60,6 +61,7 @@ class StatementFacts {
     required this.currencyCode,
     this.workspace,
     this.memberTerms,
+    this.settlement,
   });
 
   final Statement statement;
@@ -71,6 +73,10 @@ class StatementFacts {
 
   /// The member's own payment texts and the profile in force (`memberTermsFor`); null: the business's.
   final PaymentTerms? memberTerms;
+
+  /// #4892 — the invoice that covers the month and what it still owes
+  /// (`settlementOfPeriod`); null before one does: the ledger's balance.
+  final PeriodSettlement? settlement;
 }
 
 /// The monthly payments sheet (#494): what the member paid or declared.
@@ -136,11 +142,15 @@ class WorkspaceFacts {
 
 /// A reminder letter (#472/#474).
 class ReminderFacts {
-  const ReminderFacts({required this.now, this.workspace, this.memberTerms});
+  const ReminderFacts({required this.now, this.workspace, this.memberTerms, this.balance});
 
   final DateTime now;
   final Workspace? workspace;
   final PaymentTerms? memberTerms;
+
+  /// #4892 — what the reminded invoice still owes (`invoiceBalanceOf`); null
+  /// prints its total as the balance due.
+  final InvoiceBalance? balance;
 }
 
 /// The seller lines of a legal identity the owner is typing and has not

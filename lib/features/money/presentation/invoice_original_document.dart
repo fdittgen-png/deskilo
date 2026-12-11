@@ -323,6 +323,8 @@ class InvoiceDocumentFlow {
         colorProfile: icc,
         template: invoicePdfTemplateFor(ref),
         workspace: workspace,
+        // #4892 — a copy says what is still owed; the original is as issued.
+        balance: copy ? invoiceBalanceFor(ref, invoice) : null,
       ),
     );
     return (pdf: Uint8List.fromList(made.bytes), xml: xml);

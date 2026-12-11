@@ -150,6 +150,8 @@ class _ReminderQueueScreenState extends ConsumerState<ReminderQueueScreen> {
     final owed = invoiceRemainingCents(
       invoice,
       ref.read(invoiceMatchesProvider).value?[invoice.id],
+      // #4892 — less what its credit notes took off.
+      all: ref.read(invoicesProvider).requireValue,
     );
     final message =
         l10n.invoiceReminderMessage(invoice.number, money.formatMinor(owed));
