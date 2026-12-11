@@ -47,6 +47,11 @@ class _CashDialogState extends State<_CashDialog> {
       _error.value = context.l10n.tillCashInvalid;
       return;
     }
+    // #4874 -- less cash than the total is said here, and the dialog stays open for the right amount
+    if (minor < widget.totalMinor) {
+      _error.value = context.l10n.tillCashShort;
+      return;
+    }
     Navigator.of(context).pop(minor);
   }
 
