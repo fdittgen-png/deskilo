@@ -10569,7 +10569,7 @@ Quiere ver el producto terminado antes de tomar decisiones. El espacio de demost
 | Ejercicio | Resultado esperado |
 |---|---|
 | Abra la lista de miembros y lea la ficha de uno. | Ve su plan, su estado y su cuenta. |
-| Responda a una solicitud de gasto pendiente (por ejemplo, el papel de la impresora). Véase [Reglas de validación](help:user.validation.overview). | La solicitud sale de su lista y su estado cambia para quien la hizo. Otras solicitudes pueden necesitar también al propietario y siguen abiertas. |
+| Responda a la solicitud pendiente de otro miembro (por ejemplo, las medias jornadas adicionales de Bruno). Véase [Reglas de validación](help:user.validation.overview). | La solicitud sale de su lista y su estado cambia para quien la hizo. Una solicitud que usted mismo hizo, como el papel de la impresora, espera al propietario; otras pueden necesitar también al propietario y siguen abiertas. |
 | Abra el [Registro de facturas](app:/invoice-register) y lea una factura. | Ve las líneas, el estado y una marca de integridad. |
 
 *Como propietario*
@@ -10578,7 +10578,8 @@ Quiere ver el producto terminado antes de tomar decisiones. El espacio de demost
 |---|---|
 | Abra [Funciones](app:/features) y lea las tarjetas de dos procesos. Véase [Funciones y procesos](help:user.features.processes). | Ve qué capacidades están activadas, cuáles esperan un requisito previo y por qué. |
 | Abra [Roles](app:/roles) y compare **Administrador** con **Propietario**. | El propietario tiene todos los permisos; el administrador, una parte. |
-| Abra el editor de informes y mire la **Vista previa** de una factura. Véase [El editor de informes](help:user.money.reports.editor). | Ve una factura tal como la recibiría un miembro. |
+| Responda a la solicitud de gasto de la administradora por el papel de la impresora. Véase [Reglas de validación](help:user.validation.overview). | La solicitud sale de su lista y la administradora la ve validada por usted. |
+| Abra el editor de informes y abra la **Vista rápida** de una factura. Véase [El editor de informes](help:user.money.reports.editor). | Ve una factura compuesta con la plantilla que está editando. |
 
 *Ha terminado cuando*
 

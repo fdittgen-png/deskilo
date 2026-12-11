@@ -34,7 +34,7 @@ Sie möchten das fertige Produkt sehen, bevor Sie Entscheidungen treffen. Der De
 | Übung | Erwartetes Ergebnis |
 |---|---|
 | Öffnen Sie die Mitgliederliste und lesen Sie die Seite eines Mitglieds. | Sie sehen Tarif, Status und Konto. |
-| Beantworten Sie einen offenen Ausgabenantrag (zum Beispiel das Druckerpapier). Siehe [Validierungsregeln](help:user.validation.overview). | Der Antrag verschwindet aus Ihrer Liste, und sein Status ändert sich für die antragstellende Person. Andere Anträge brauchen vielleicht auch den Inhaber und bleiben offen. |
+| Beantworten Sie den offenen Antrag eines anderen Mitglieds (zum Beispiel Brunos zusätzliche Halbtage). Siehe [Validierungsregeln](help:user.validation.overview). | Der Antrag verschwindet aus Ihrer Liste, und sein Status ändert sich für die antragstellende Person. Ein Antrag, den Sie selbst gestellt haben, wie das Druckerpapier, wartet auf den Inhaber; andere brauchen vielleicht auch den Inhaber und bleiben offen. |
 | Öffnen Sie das [Rechnungsregister](app:/invoice-register) und lesen Sie eine Rechnung. | Sie sehen die Zeilen, den Status und ein Integritätszeichen. |
 
 *Als Inhaber*
@@ -43,7 +43,8 @@ Sie möchten das fertige Produkt sehen, bevor Sie Entscheidungen treffen. Der De
 |---|---|
 | Öffnen Sie [Funktionen](app:/features) und lesen Sie die Karten zweier Prozesse. Siehe [Funktionen und Prozesse](help:user.features.processes). | Sie sehen, welche Fähigkeiten an sind und welche auf eine Voraussetzung warten, und warum. |
 | Öffnen Sie [Rollen](app:/roles) und vergleichen Sie **Administrator** mit **Inhaber**. | Der Inhaber hält jede Berechtigung, der Administrator einen Teil davon. |
-| Öffnen Sie den Berichtseditor und sehen Sie sich die **Vorschau** einer Rechnung an. Siehe [Der Berichtseditor](help:user.money.reports.editor). | Sie sehen eine Rechnung so, wie ein Mitglied sie erhalten würde. |
+| Beantworten Sie den Ausgabenantrag der Administratorin für das Druckerpapier. Siehe [Validierungsregeln](help:user.validation.overview). | Der Antrag verschwindet aus Ihrer Liste, und die Administratorin sieht ihn von Ihnen bestätigt. |
+| Öffnen Sie den Berichtseditor und öffnen Sie die **Schnellvorschau** einer Rechnung. Siehe [Der Berichtseditor](help:user.money.reports.editor). | Sie sehen eine Rechnung, gesetzt mit der Vorlage, die Sie bearbeiten. |
 
 *Sie sind fertig, wenn*
 

@@ -2478,7 +2478,7 @@ Vuole vedere il prodotto finito prima di prendere decisioni. Lo spazio dimostrat
 | Esercizio | Risultato atteso |
 |---|---|
 | Apra l'elenco dei membri e legga la pagina di un membro. | Vede il suo piano, il suo stato e il suo conto. |
-| Risponda a una richiesta di spesa in attesa (per esempio la carta per la stampante). Vedi [Regole di convalida](Guida-utente#regole-di-convalida-ambito-per-ambito). | La richiesta lascia il Suo elenco e il suo stato cambia per chi l'ha fatta. Altre richieste possono richiedere anche il proprietario e restano aperte. |
+| Risponda alla richiesta in attesa di un altro membro (per esempio le mezze giornate aggiuntive di Bruno). Vedi [Regole di convalida](Guida-utente#regole-di-convalida-ambito-per-ambito). | La richiesta lascia il Suo elenco e il suo stato cambia per chi l'ha fatta. Una richiesta fatta da Lei, come la carta per la stampante, attende il proprietario; altre possono richiedere anche il proprietario e restano aperte. |
 | Apra il [Registro fatture](https://fdittgen-png.github.io/deskilo/#/invoice-register) e legga una fattura. | Vede le righe, lo stato e un contrassegno di integrità. |
 
 *Come proprietario*
@@ -2487,7 +2487,8 @@ Vuole vedere il prodotto finito prima di prendere decisioni. Lo spazio dimostrat
 |---|---|
 | Apra [Funzionalità](https://fdittgen-png.github.io/deskilo/#/features) e legga le schede di due processi. Vedi [Funzioni e processi](Guida-utente#attivare-o-disattivare-interi-processi). | Vede quali funzioni sono attive, quali attendono un prerequisito e perché. |
 | Apra [Ruoli](https://fdittgen-png.github.io/deskilo/#/roles) e confronti **Amministratore** con **Proprietario**. | Il proprietario possiede ogni permesso, l'amministratore una parte. |
-| Apra l'editor dei report e guardi l'**Anteprima** di una fattura. Vedi [L'editor dei report](Guida-utente#leditor-dei-report). | Vede una fattura come la riceverebbe un membro. |
+| Risponda alla richiesta di spesa dell'amministratrice per la carta per la stampante. Vedi [Regole di convalida](Guida-utente#regole-di-convalida-ambito-per-ambito). | La richiesta lascia il Suo elenco e l'amministratrice la vede convalidata da Lei. |
+| Apra l'editor dei report e apra l'**Anteprima rapida** di una fattura. Vedi [L'editor dei report](Guida-utente#leditor-dei-report). | Vede una fattura impaginata con il modello che sta modificando. |
 
 *Ha finito quando*
 

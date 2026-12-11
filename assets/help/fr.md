@@ -10569,7 +10569,7 @@ Vous voulez voir le produit terminé avant de prendre des décisions. L'espace d
 | Exercice | Résultat attendu |
 |---|---|
 | Ouvrez la liste des membres et lisez la fiche d'un membre. | Vous voyez sa formule, son statut et son compte. |
-| Répondez à une demande de note de frais en attente (par exemple le papier de l'imprimante). Voir [Règles de validation](help:user.validation.overview). | La demande quitte votre liste et son statut change pour son auteur. D'autres demandes peuvent aussi exiger le propriétaire et restent ouvertes. |
+| Répondez à la demande en attente d'un autre membre (par exemple les demi-journées supplémentaires de Bruno). Voir [Règles de validation](help:user.validation.overview). | La demande quitte votre liste et son statut change pour son auteur. Une demande que vous avez faite vous-même, comme le papier de l'imprimante, attend le propriétaire ; d'autres peuvent aussi exiger le propriétaire et restent ouvertes. |
 | Ouvrez le [Registre des factures](app:/invoice-register) et lisez une facture. | Vous voyez les lignes, le statut et une marque d'intégrité. |
 
 *En tant que propriétaire*
@@ -10578,7 +10578,8 @@ Vous voulez voir le produit terminé avant de prendre des décisions. L'espace d
 |---|---|
 | Ouvrez [Fonctionnalités](app:/features) et lisez les cartes de deux processus. Voir [Fonctionnalités et processus](help:user.features.processes). | Vous voyez quelles capacités sont activées, lesquelles attendent un prérequis, et pourquoi. |
 | Ouvrez [Rôles](app:/roles) et comparez **Administrateur** et **Propriétaire**. | Le propriétaire détient tous les droits, l'administrateur une partie d'entre eux. |
-| Ouvrez l'éditeur de rapports et regardez l'**Aperçu** d'une facture. Voir [L'éditeur de rapports](help:user.money.reports.editor). | Vous voyez une facture telle qu'un membre la recevrait. |
+| Répondez à la note de frais de l'administratrice pour le papier de l'imprimante. Voir [Règles de validation](help:user.validation.overview). | La demande quitte votre liste, et l'administratrice la voit validée par vous. |
+| Ouvrez l'éditeur de rapports et ouvrez l'**Aperçu rapide** d'une facture. Voir [L'éditeur de rapports](help:user.money.reports.editor). | Vous voyez une facture mise en page par le modèle que vous modifiez. |
 
 *C'est terminé quand*
 
