@@ -38,8 +38,11 @@ concurrency:
   # had failed — 12 of 30 commits on 11 Nov 2026. The next merge waits its
   # turn, and of several waiting merges only the newest runs, so merges in a
   # row still cost one run, not one each. The nightly and a dispatched run
-  # keep their own group and are never cancelled.
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  # keep their own group. A dispatched run on the same ref supersedes the one
+  # in flight (a train re-dispatched on its integration branch), except on
+  # master and milestone/*; the nightly is never cancelled. A pull request
+  # from a milestone/* branch finishes too: a train's run is not thrown away.
+  cancel-in-progress: ${{ (github.event_name == 'pull_request' && !startsWith(github.head_ref, 'milestone/')) || (github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/master' && !startsWith(github.ref, 'refs/heads/milestone/')) }}
 
 env:
   FLUTTER_VERSION: "3.47.5"
