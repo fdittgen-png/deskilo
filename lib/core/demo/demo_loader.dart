@@ -7,12 +7,15 @@
 // when the Demo is entered. On the other platforms a deferred library is
 // part of the binary and `loadLibrary()` completes at once, so tests need
 // no loader of their own.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/theme.dart';
 import '../../l10n/app_localizations.dart';
+import '../browser/page_reload.dart';
 import '../l10n/context_l10n.dart';
 import 'demo_persona.dart';
 import 'demo_runtime.dart' deferred as runtime;
@@ -41,6 +44,17 @@ Future<void> loadDemoLibrary() async {
 final demoLibraryLoaderProvider = Provider<Future<void> Function()>(
   (ref) => loadDemoLibrary,
 );
+
+/// #4831 -- the page as the Demo's loading sees it: whether the browser is online, and how to reload it. Tests override
+/// it.
+final demoPageProvider = Provider<({bool Function() online, bool Function() reload})>(
+  (ref) => (online: pageIsOnline, reload: reloadPage),
+);
+
+/// #4831 -- whether [error], a failed fetch of the Demo's library, comes from a build published since this page was
+/// loaded: the part is gone while the browser is online. A reload then fetches one build whole; offline, it would not.
+bool demoNeedsReload(WidgetRef ref, Object error) =>
+    error is DeferredLoadException && ref.read(demoPageProvider).online();
 
 /// Fetches the Demo's library, then builds the session's fixture, looking
 /// through [persona] when one is named. The entry sheet calls it before
@@ -89,6 +103,8 @@ class _DemoGateState extends ConsumerState<DemoGate> {
         );
       }
       if (snapshot.hasError) {
+        // #4831 -- a build published since this page opened: reloading fetches it whole; trying again would not
+        final reload = demoNeedsReload(ref, snapshot.error!);
         return _GateFrame(
           child: Builder(
             builder: (context) => Center(
@@ -99,14 +115,26 @@ class _DemoGateState extends ConsumerState<DemoGate> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(
-                      context.l10n.demoEntryFailed,
+                      reload
+                          ? context.l10n.demoNewVersion
+                          : context.l10n.demoEntryFailed,
                       textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: 16),
                     FilledButton(
                       key: DemoGate.retryKey,
-                      onPressed: _retry,
-                      child: Text(context.l10n.commonRetry),
+                      onPressed: reload
+                          ? () {
+                              if (!ref.read(demoPageProvider).reload()) {
+                                _retry();
+                              }
+                            }
+                          : _retry,
+                      child: Text(
+                        reload
+                            ? context.l10n.demoReloadPage
+                            : context.l10n.commonRetry,
+                      ),
                     ),
                   ],
                 ),

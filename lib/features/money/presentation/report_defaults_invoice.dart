@@ -56,7 +56,7 @@ ${l10n.invoicePdfBilledTo}
 |||
 ${l10n.vatPdfNet} | {{ net_total }}
 {% if has_vat %}{% for v in vat %}${l10n.vatPdfVat} {{ v.rate }} | {{ v.amount }}
-{% endfor %}{% endif %}= ${l10n.invoiceBalance} | {{ total }}{% unless total contains currency %}{{ ' ' | append: currency }}{% endunless %}
+{% endfor %}{% endif %}${reportBalanceLines(l10n)}
 :::''';
   const mentions = '''
 {% if exemption_reason != "" %}> {{ exemption_reason }}
@@ -97,7 +97,7 @@ ${l10n.invoicePdfPayments} | {{ payments }}
 ${l10n.vatPdfNet} | {{ net_total }}
 {% if has_vat %}{% for v in vat %}${l10n.vatPdfVat} {{ v.rate }} | {{ v.amount }}
 {% endfor %}${l10n.vatPdfVat} | {{ vat_total }}
-{% endif %}= ${l10n.invoiceBalance} | {{ total }}{% unless total contains currency %}{{ ' ' | append: currency }}{% endunless %}
+{% endif %}${reportBalanceLines(l10n)}
 :::
 $mentions''',
         footer: reportLegalFooter(l10n),

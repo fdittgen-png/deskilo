@@ -3477,7 +3477,7 @@ Le **Panier** liste ce que le client achète, dans l'ordre de saisie ; vide, il 
 
 #### Touches rapides
 
-Chaque article vendu au comptoir est une touche, dans la couleur que lui donne son groupe d'articles. Quand les articles ont une catégorie de caisse, des puces au-dessus des touches montrent une catégorie à la fois ; **Tous** montre toutes les touches. Un lecteur tape dans **Scanner un code** : un code scanné enregistre son article comme une touche, et le scanner de nouveau en ajoute un. Un code qui ne désigne rien, ou un article qui n'est pas une touche, est refusé en mots. Sur un téléphone ou une tablette, le bouton de la caméra à côté du champ (**Scanner avec la caméra**) lit les codes de la même façon et reste ouvert pour le suivant ; ce que la caisse fait de chaque code est dit sous la caméra. Si la caméra ne démarre pas, autorisez l'accès à la caméra pour DesKilo dans les réglages de l'appareil.
+Chaque article vendu au comptoir est une touche, dans la couleur que lui donne son groupe d'articles. Quand les articles ont une catégorie de caisse, des puces au-dessus des touches montrent une catégorie à la fois ; **Tous** montre toutes les touches. Un lecteur tape dans **Scanner un code** : un code scanné enregistre son article comme une touche, et le scanner de nouveau en ajoute un. Un code qui ne désigne rien, ou un article qui n'est pas une touche, est refusé en mots. Sur un téléphone ou une tablette, le bouton de la caméra à côté du champ (**Scanner avec la caméra**) lit les codes de la même façon et reste ouvert pour le suivant ; ce que la caisse fait de chaque code est dit sous la caméra. Si la caméra ne démarre pas, autorisez l'accès à la caméra pour DesKilo dans les réglages de l'appareil. Une caisse dont les touches sont disposées montre les touches que sa disposition place ; les pastilles apparaissent sur une caisse sans disposition.
 
 #### Articles pesés
 
@@ -3516,6 +3516,8 @@ Une nouvelle caisse se règle dans la même fiche qu’une caisse existante : so
 **Ticket après une vente**, dans la fiche d'une caisse, fixe ce que la caisse fait du ticket une fois la vente faite : **L'imprimer** l'imprime de lui-même sur l'imprimante de tickets de la caisse, **L'ouvrir pour le partager** l'ouvre pour être partagé, **Rien de lui-même** le laisse au caissier. **Selon l'imprimante de tickets de cet appareil** s'en remet au réglage **Imprimante de tickets** de l'appareil. Quel que soit le choix, le caissier peut toujours imprimer ou montrer le ticket.
 
 **Le tiroir s'ouvre par**, dans la fiche d'une caisse, désigne ce qui ouvre le tiroir de la caisse, un seul choix par caisse pour qu'une imprimante et un terminal n'ouvrent jamais le même tiroir : **L'imprimante de tickets** l'ouvre après une vente en espèces, **Le terminal de caisse** le laisse au terminal de la caisse et aucune imprimante ne l'ouvre, **Rien : il s'ouvre à la main** ne l'ouvre par rien. **Selon l'imprimante de cet appareil** le laisse au réglage **Imprimante de tickets** de l'appareil, comme avant. L'imprimante et le terminal ne sont proposés que si l'entreprise les utilise. La touche **Ouvrir le tiroir** le dit quand le tiroir de la caisse n'est pas celui de son imprimante.
+
+**Console du terminal**, sur la même page, montre ce qu'un terminal de caisse enregistre en ce moment : la vente ouverte la plus récente de l'entreprise, ligne par ligne, avec le prix, la taxe et le total que Deskilo lui donne. Elle ne fait que montrer la vente ; rien n'y est vendu ni payé. Sans vente ouverte sur un terminal, elle le dit.
 
 #### Ouvrir la caisse
 
@@ -4741,6 +4743,7 @@ Un terminal de caisse est le petit écran du comptoir qui encaisse. Vous le reli
 - Seul le propriétaire de l'entreprise obtient un code, approuve ou retire un terminal. Quiconque peut ouvrir les paramètres voit la liste.
 - **Retirer** met fin à la liaison d'un terminal avec l'entreprise. Pour l'utiliser à nouveau, reliez-le avec un nouveau code.
 - Saisir le code à côté du QR (là où il n'y a pas de caméra) indique de quel terminal il s'agit ; pour le relier, scannez son code QR. Un terminal dont le code QR n'est pas accepté pour la liaison a d'abord besoin du nouveau micrologiciel.
+- Un terminal qui se connecte en USB, par l'application de l'ordinateur auquel il est branché (pour l'instant l'Elecrow CrowPanel Advance 10.1), est nommé quand on le scanne et ne reçoit pas de code de connexion : cette connexion est en préparation, et le terminal ne pourrait pas utiliser de code d'ici là.
 - Un code présenté trop souvent par un mauvais terminal est épuisé (5 fois par défaut). Les deux nombres se trouvent dans les paramètres de l'entreprise : **Code de connexion d'un appareil : minutes** et **Code de connexion d'un appareil : essais**.
 - Un terminal ne vend que pour un caissier qui l'a autorisé, depuis sa propre connexion. **Caissier d'un appareil : minutes** (30 par défaut) fixe la durée d'une autorisation, jamais plus longue que la connexion du caissier ; se déconnecter y met fin.
 - **Vendre sur un terminal de caisse.** Dans **Caisses et tiroirs**, **Terminaux de caisse** liste les terminaux reliés pour toute personne qui peut vendre. Un terminal qui **Demande un caissier** propose **Vendre sur ce terminal en mon nom** : il vend dès lors à votre nom, jusqu'à l'heure indiquée (**Vous vendez dessus jusqu'à** …). **Terminer** l'arrête ; le terminal garde son panier et demande de nouveau un caissier. Dans **Appareils**, chaque terminal indique qui vend dessus et jusqu'à quand, et le propriétaire peut le **Terminer**.
@@ -5138,7 +5141,7 @@ Vous voulez que les membres pointent en approchant une carte, sans téléphone.
 - Le gestionnaire de badges permet aussi d'émettre un **Nouveau badge**, d'en **Révoquer** un et de l'**Enregistrer en PDF** pour l'imprimer. Un badge révoqué peut être supprimé définitivement.
 - **Me connecte** est désactivé par défaut : un badge qui vous pointe ne vous connecte pas tant que le membre ne le choisit pas.
 - Chaque membre peut aussi créer son propre badge dans ses réglages personnels.
-- Sécurité de la connexion par badge : les échecs de PIN de toutes les cartes de l’espace partagent un plafond, de 50 par défaut pendant la fenêtre de blocage (15 minutes par défaut). Dans les paramètres de l’espace → Sécurité, un propriétaire peut abaisser ce plafond entre 1 et 50. Lorsqu’il est atteint, la connexion par badge est suspendue jusqu’à la sortie des tentatives de cette fenêtre et les propriétaires reçoivent une alerte dans les événements. Les autres espaces restent disponibles. Le questionnaire conserve le plafond choisi comme réponse à saisir dans l’application.
+- Sécurité de la connexion par badge : les échecs de PIN de toutes les cartes de l’espace partagent un plafond, de 50 par défaut pendant la fenêtre de blocage (15 minutes par défaut). Dans les paramètres de l’espace → Sécurité, un propriétaire peut abaisser ce plafond entre 1 et 50. Lorsqu’il est atteint, la connexion par badge est suspendue jusqu’à la sortie des tentatives de cette fenêtre et les propriétaires reçoivent une alerte dans les événements. Les autres espaces restent disponibles.
 - Lorsque vous gérez les badges d’un membre, un avis demande de renouveler le PIN si sa longueur enregistrée est inférieure au minimum actuel ou inconnue parce qu’il a été créé avant le suivi de longueur. Les anciens PIN restent utilisables jusqu’à leur modification par leur propriétaire ; le gestionnaire ne révèle ni le PIN ni son empreinte.
 
 **Voir aussi:** [Une tablette murale pour le pointage](help:user.kiosk.mode)
@@ -8463,7 +8466,7 @@ Vous voulez avoir les faits sous la main pour que la configuration prenne quelqu
 - Vous pouvez ouvrir sans l’identité légale ni les coordonnées bancaires ; il vous les faut avant la première facture.
 - Faites d’abord le croquis sur papier. L’application dessine des étages, des salles, des bureaux et des places ; il est plus rapide de saisir un plan que vous avez déjà pensé.
 
-**Voir aussi :** [Préparer un espace avec le questionnaire de configuration](help:user.start.questionnaire)
+**Voir aussi :** [Répondre aux questions de configuration dans l'application](help:setup.features.profiles)
 
 ### Les décisions difficiles à défaire
 
@@ -8839,7 +8842,7 @@ Chaque ligne de **Interrupteurs** porte un badge de maturité, qui dit jusqu’o
 
 **Public:** Propriétaire · Copropriétaire
 
-Pour choisir ce que fait l’espace, répondez aux questions regroupées autour des réservations, de l’argent et du fonctionnement quotidien. Les commandes de vérification et d’application restent visibles pendant le défilement. Vérifiez le nombre de réglages qui changeraient et leurs effets concrets avant d’appliquer ; répondre ne modifie pas l’espace. Les niveaux détaillés et les démarrages rapides se trouvent dans la section avancée. Un niveau choisi volontairement est conservé lorsque vous répondez à d’autres questions ; l’action des niveaux conseillés rétablit les recommandations. « Je ne sais pas encore » conserve la réponse précédente et empêche l’application tant que vous ne l’avez pas précisée ; ce choix est enregistré avec vos réponses. Une réponse que vous n’avez pas donnée vous-même indique son origine sous sa question (supposée d’après ce que fait déjà l’entreprise, donnée avant que les réponses gardent leur origine, proposée par votre type d’entreprise, ou lue dans la fiche de l’entreprise) jusqu’à ce que vous la confirmiez ou la modifiiez. Une fois le régime de TVA enregistré sur la page de l’identité légale, c’est lui qui dit si l’entreprise est assujettie. Les réponses qu’apporte un fichier (celui du questionnaire hors ligne, par exemple) arrivent à confirmer, jamais comme les vôtres. Le questionnaire hors ligne suit la même règle et bloque l’export si une réponse reste incertaine.
+Pour choisir ce que fait l’espace, répondez aux questions regroupées autour des réservations, de l’argent et du fonctionnement quotidien. Les commandes de vérification et d’application restent visibles pendant le défilement. Vérifiez le nombre de réglages qui changeraient et leurs effets concrets avant d’appliquer ; répondre ne modifie pas l’espace. Les niveaux détaillés et les démarrages rapides se trouvent dans la section avancée. Un niveau choisi volontairement est conservé lorsque vous répondez à d’autres questions ; l’action des niveaux conseillés rétablit les recommandations. « Je ne sais pas encore » conserve la réponse précédente et empêche l’application tant que vous ne l’avez pas précisée ; ce choix est enregistré avec vos réponses. Une réponse que vous n’avez pas donnée vous-même indique son origine sous sa question (supposée d’après ce que fait déjà l’entreprise, donnée avant que les réponses gardent leur origine, proposée par votre type d’entreprise, ou lue dans la fiche de l’entreprise) jusqu’à ce que vous la confirmiez ou la modifiiez. Une fois le régime de TVA enregistré sur la page de l’identité légale, c’est lui qui dit si l’entreprise est assujettie. Les réponses qu’apporte un fichier (celui d’un espace importé, par exemple) arrivent à confirmer, jamais comme les vôtres.
 
 Vous ne voulez pas décider cent choses. Voici trois points de départ réalistes ; chacun liste exactement ce qui est activé. Choisissez le plus proche, puis ajustez.
 
@@ -8856,7 +8859,7 @@ Un niveau est une étape dans un processus ; un ajout est une capacité que vous
 - **Il faut d'abord.** Un ajout dont la fonction parente reste désactivée n'est pas appliqué ; il nomme ce qu'il faut d'abord.
 - **Choix antérieurs.** Un espace, un fichier ou un modèle créé avant les ajouts garde tout ce qu'il avait : ses niveaux sont lus comme ils l'étaient alors, ajouts compris, et un démarrage rapide active ces ajouts avec ses niveaux.
 - **L'assistant.** Un assistant connecté peut aussi activer ou désactiver un ajout, par son nom ; comme pour les niveaux, vous confirmez d'abord le changement dans l'application.
-- **Fichiers.** Le questionnaire hors ligne écrit l'état de chaque ajout dans son fichier ; un ajout inconnu de cette version de l'application est conservé tel quel.
+- **Fichiers.** Un fichier d'espace importé indique l'état de chaque ajout ; un ajout inconnu de cette application est conservé tel quel.
 
 ### Quelques places partagées
 
@@ -9822,7 +9825,7 @@ Vous voulez savoir ce que la TVA va vous demander avant de l'activer.
 - Le serveur calcule chaque déclaration à partir de vos factures, de vos encaissements et de l'exigibilité. Déposez-la vous-même auprès de l'administration fiscale, puis marquez-la déposée avec la référence de l'accusé de réception : l'application ne transmet rien.
 - Choisissez la périodicité sous **Périodicité de la déclaration de TVA** dans l'identité légale. Une période déposée est verrouillée : ce qui y change ensuite est déclaré en régularisation dans la déclaration suivante.
 - Le journal des déclarations a sa propre série de numéros.
-- Dans le questionnaire de mise en place, un taux de 0 % indique s'il est **Taux zéro**, **Exonéré** ou **Hors du champ de la TVA** ; un taux exonéré ou hors champ choisit son **Motif d'exonération** dans une liste ; chaque service choisit l'un des taux, et deux taux ne portent jamais le même nom. L'export attend que chaque service ait son taux.
+- Sur le taux de TVA, un taux de 0 % indique s'il est **Taux zéro**, **Exonéré** ou **Hors du champ de la TVA** ; un taux exonéré ou hors champ choisit son **Motif d'exonération** dans une liste ; chaque service choisit l'un des taux, et deux taux ne portent jamais le même nom.
 
 **Voir aussi:** [Régime de TVA](help:user.money.vat.regime) · [Quand la TVA devient exigible](help:user.money.vat.due)
 

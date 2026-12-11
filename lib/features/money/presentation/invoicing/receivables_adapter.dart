@@ -60,11 +60,15 @@ class ReceivablesReader {
     final numbers = {for (final i in invoices) i.id: i.number};
     return [
       for (final invoice in invoices)
-        if (invoice.totalCents != 0) _receivableOf(invoice, numbers),
+        if (invoice.totalCents != 0) _receivableOf(invoice, numbers, invoices),
     ];
   }
 
-  Receivable _receivableOf(Invoice invoice, Map<String, String> numbers) {
+  Receivable _receivableOf(
+    Invoice invoice,
+    Map<String, String> numbers,
+    Iterable<Invoice> all,
+  ) {
     final match = matches[invoice.id];
     final facts = eventFactsOf?.call(invoice, match);
     final journey = InvoiceJourney.of(
@@ -73,7 +77,8 @@ class ReceivablesReader {
       reminder: reminders[invoice.id],
       rules: rules,
       at: (now: now, today: dayOf(now)),
-      facts: facts?.journey ?? noJourneyFacts,
+      // #4892 — what the invoice's credit notes took off is not owed.
+      facts: withCredits(facts?.journey ?? noJourneyFacts, all),
     );
     final folded = fold && invoice.isFolded;
     final stage = folded

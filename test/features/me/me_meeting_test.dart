@@ -85,7 +85,7 @@ class _Calendar implements MeCalendarRepository {
       ]);
 }
 
-MeMeeting _meeting({bool mine = false}) => MeMeeting(
+MeMeeting _meeting({bool mine = false, List<MeMeetingPerson>? guests}) => MeMeeting(
   id: 'm-1',
   title: 'Coffee and planning',
   startsAt: DateTime(2026, 5, 13, 10),
@@ -93,7 +93,7 @@ MeMeeting _meeting({bool mine = false}) => MeMeeting(
   mine: mine,
   organiser: mine ? 'Me' : 'Ana Weber',
   answer: mine ? null : MeMeetingAnswer.pending,
-  guests: const [MeMeetingPerson(id: '', name: 'Ben Koch')],
+  guests: guests ?? const [MeMeetingPerson(id: '', name: 'Ben Koch')],
   otherGuests: 1,
 );
 
@@ -164,9 +164,9 @@ void main() {
     test('#4806 each refusal is its own outcome, never a "try again"', () async {
       final meetings = _Meetings(_meeting());
       final commands = MeMeetingCommands(meetings);
-      Future<MeMeetingSaved> refused(String code, String details) {
+      Future<MeMeetingSaved> refused(String code, String details) async {
         meetings.refuse = PostgrestException(message: 'refused', code: code, details: details);
-        return commands.save(_draft(), now: _now);
+        return (await commands.save(_draft(), now: _now)).outcome;
       }
 
       expect(await refused(DkCode.dkn02, 'meeting_count'), MeMeetingSaved.tooMany);
@@ -174,14 +174,40 @@ void main() {
       expect(await refused(DkCode.dkn04, 'meeting_not_found'), MeMeetingSaved.gone);
       expect(await refused(DkCode.dkn03, 'guest_unavailable'), MeMeetingSaved.guestUnavailable);
       expect(await refused('XX000', ''), MeMeetingSaved.failed);
+
+      // #4806 -- a refusal of 1150 names the guest, and the cap has its own outcome
+      meetings.refuse = const PostgrestException(
+        message: 'refused',
+        code: DkCode.dkn03,
+        details: '{"reason": "guest_invitations_cap", "guest": "u-ana"}',
+      );
+      final cap = await commands.save(_draft(), now: _now);
+      expect(cap.outcome, MeMeetingSaved.guestInvitationsCap);
+      expect(cap.guest, 'u-ana');
+      meetings.refuse = const PostgrestException(
+        message: 'refused',
+        code: DkCode.dkn03,
+        details: '{"reason": "guest_unavailable", "guest": "u-ana"}',
+      );
+      expect((await commands.save(_draft(), now: _now)).guest, 'u-ana');
+    });
+
+    test('#4806 a saved meeting names the guests the server left out', () async {
+      final meetings = _Meetings(
+        _meeting(guests: const [MeMeetingPerson(id: 'u-ana', name: 'Ana')]),
+      );
+      final commands = MeMeetingCommands(meetings);
+      final saved = await commands.save(_draft(guests: ['u-ana', 'u-gone']), now: _now);
+      expect(saved.outcome, MeMeetingSaved.saved);
+      expect(saved.dropped, ['u-gone'], reason: 'the meeting read back invites u-ana alone');
     });
 
     test('a draft that breaks a rule is not sent', () async {
       final meetings = _Meetings(_meeting());
       final commands = MeMeetingCommands(meetings);
-      expect(await commands.save(_draft(title: ''), now: _now), MeMeetingSaved.broken);
+      expect((await commands.save(_draft(title: ''), now: _now)).outcome, MeMeetingSaved.broken);
       expect(meetings.saved, isEmpty);
-      expect(await commands.save(_draft(), now: _now), MeMeetingSaved.saved);
+      expect((await commands.save(_draft(), now: _now)).outcome, MeMeetingSaved.saved);
     });
   });
 

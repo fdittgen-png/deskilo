@@ -73,6 +73,7 @@ class TillRoute extends ConsumerWidget {
                       depositItemId: i.depositItemId,
                       inStock: stock[i.id],
                       vatPercent: vat[i.id],
+                      currency: workspace?.currencyCode ?? '',
                     ),
               ]);
     return TillScreen(

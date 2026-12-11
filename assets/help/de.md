@@ -3477,7 +3477,7 @@ Der **Warenkorb** listet, was der Kunde kauft, in der Reihenfolge der Eingabe; l
 
 #### Schnelltasten
 
-Jeder an der Theke verkaufte Artikel ist eine Taste, in der Farbe, die ihm seine Artikelgruppe gibt. Haben Artikel eine Kassenkategorie, zeigen Chips über den Tasten jeweils eine Kategorie; **Alle** zeigt alle Tasten. Ein Scanner tippt in **Code scannen**: ein gescannter Code bucht seinen Artikel wie ein Tippen, ein erneuter Scan fügt einen weiteren hinzu. Ein Code, der nichts bezeichnet, oder ein Artikel, der keine Taste ist, wird in Worten abgelehnt. Auf einem Telefon oder Tablet liest die Kamerataste neben dem Feld (**Mit der Kamera scannen**) Codes auf dieselbe Weise und bleibt für den nächsten offen; was die Kasse aus jedem Code macht, steht unter der Kamera. Startet die Kamera nicht, erlauben Sie DesKilo den Kamerazugriff in den Einstellungen des Geräts.
+Jeder an der Theke verkaufte Artikel ist eine Taste, in der Farbe, die ihm seine Artikelgruppe gibt. Haben Artikel eine Kassenkategorie, zeigen Chips über den Tasten jeweils eine Kategorie; **Alle** zeigt alle Tasten. Ein Scanner tippt in **Code scannen**: ein gescannter Code bucht seinen Artikel wie ein Tippen, ein erneuter Scan fügt einen weiteren hinzu. Ein Code, der nichts bezeichnet, oder ein Artikel, der keine Taste ist, wird in Worten abgelehnt. Auf einem Telefon oder Tablet liest die Kamerataste neben dem Feld (**Mit der Kamera scannen**) Codes auf dieselbe Weise und bleibt für den nächsten offen; was die Kasse aus jedem Code macht, steht unter der Kamera. Startet die Kamera nicht, erlauben Sie DesKilo den Kamerazugriff in den Einstellungen des Geräts. Eine Kasse mit angeordneten Tasten zeigt die Tasten, die ihre Anordnung setzt; die Chips erscheinen bei einer Kasse ohne Anordnung.
 
 #### Gewogene Ware
 
@@ -3516,6 +3516,8 @@ Eine neue Kasse wird im selben Blatt eingerichtet wie eine bestehende: ihr **Sta
 **Beleg nach einem Verkauf** im Blatt einer Kasse legt fest, was die Kasse nach einem Verkauf mit dem Beleg tut: **Drucken** druckt ihn von selbst auf dem Bondrucker der Kasse, **Zum Teilen öffnen** öffnet ihn zum Teilen, **Nichts von selbst** überlässt ihn dem Kassierer. **Wie der Bondrucker dieses Geräts eingestellt ist** folgt der Einstellung **Bondrucker** des Geräts. Was auch gewählt ist, der Kassierer kann den Beleg weiterhin drucken oder zeigen.
 
 **Kassenlade öffnet über** im Blatt einer Kasse legt fest, was die Kassenlade öffnet, eine Wahl je Kasse, damit Drucker und Terminal nie dieselbe Lade öffnen: **Den Bondrucker** öffnet sie nach einem Barverkauf, **Das Kassenterminal** überlässt sie dem Terminal der Kasse und kein Drucker öffnet sie, **Nichts: sie wird von Hand geöffnet** öffnet sie durch nichts. **Wie der Drucker dieses Geräts eingestellt ist** überlässt es wie bisher der Einstellung **Bondrucker** des Geräts. Drucker und Terminal werden nur angeboten, wenn das Unternehmen sie nutzt. Die Taste **Schublade öffnen** sagt es, wenn die Lade der Kasse nicht an ihrem Drucker hängt.
+
+**Terminal-Konsole** auf derselben Seite zeigt, was ein Kassenterminal gerade bucht: den neuesten offenen Verkauf des Unternehmens, Zeile für Zeile, mit dem Preis, der Steuer und der Summe, die Deskilo ihm gibt. Sie zeigt den Verkauf nur; dort wird nichts verkauft oder bezahlt. Ist auf keinem Terminal ein Verkauf offen, sagt sie das.
 
 #### Kasse öffnen
 
@@ -4741,6 +4743,7 @@ Ein Kassenterminal ist der kleine Bildschirm an der Theke, der Zahlungen annimmt
 - Nur der Inhaber des Unternehmens erhält einen Code, gibt ein Terminal frei oder entfernt es. Wer die Einstellungen öffnen darf, sieht die Liste.
 - **Entfernen** beendet die Verbindung eines Terminals mit dem Unternehmen. Um es wieder zu nutzen, verbinden Sie es mit einem neuen Code.
 - Den Code neben dem QR-Code einzutippen (wo es keine Kamera gibt) zeigt, welches Terminal es ist; zum Verbinden scannen Sie seinen QR-Code. Ein Terminal, dessen QR-Code zum Verbinden nicht angenommen wird, braucht zuerst die neue Firmware.
+- Ein Terminal, das sich per USB über die App auf dem Computer verbindet, an den es angeschlossen ist (vorerst das Elecrow CrowPanel Advance 10.1), wird beim Scannen genannt und erhält keinen Verbindungscode: Diese Verbindung wird gerade gebaut, und bis dahin könnte das Terminal keinen Code verwenden.
 - Ein Code, den ein falsches Terminal zu oft vorlegt, ist verbraucht (standardmäßig 5-mal). Beide Zahlen stehen in den Einstellungen des Unternehmens: **Verbindungscode eines Geräts: Minuten** und **Verbindungscode eines Geräts: Versuche**.
 - Ein Terminal verkauft nur für einen Kassierer, der es in seiner eigenen Anmeldung freigegeben hat. **Kassierer eines Geräts: Minuten** (standardmäßig 30) legt fest, wie lange eine Freigabe gilt, nie länger als die Anmeldung des Kassierers; Abmelden beendet sie.
 - **Auf einem Kassenterminal verkaufen.** In **Kassen und Schubladen** listet **Kassenterminals** die verbundenen Terminals für alle, die verkaufen dürfen. Ein Terminal, das **Bittet um einen Kassierer**, bietet **Auf diesem Terminal in meinem Namen verkaufen** an: Von da an verkauft es in Ihrem Namen bis zur angezeigten Zeit (**Sie verkaufen darauf bis** …). **Beenden** hält es an; das Terminal behält seinen Warenkorb und bittet erneut um einen Kassierer. Unter **Geräte** sagt jedes Terminal, wer darauf verkauft und bis wann, und der Inhaber kann es **Beenden**.
@@ -5138,7 +5141,7 @@ Sie möchten, dass Mitglieder sich mit dem Antippen einer Karte einchecken, ohne
 - Die Badge-Verwaltung lässt Sie auch einen **Neuer Badge** ausstellen, einen **Widerrufen** und **Als PDF speichern** zum Drucken. Ein widerrufenes Badge lässt sich endgültig löschen.
 - **Meldet mich an** ist standardmäßig aus: Ein Badge, das Sie eincheckt, meldet Sie nicht an, bis das Mitglied es wählt.
 - Jedes Mitglied kann sein eigenes Badge auch in seinen persönlichen Einstellungen erstellen.
-- Sicherheit der Badge-Anmeldung: Fehlgeschlagene PIN-Versuche aller Karten eines Workspaces teilen ein Limit, standardmäßig 50 innerhalb des Sperrfensters (standardmäßig 15 Minuten). In den Workspace-Einstellungen → Sicherheit kann ein Eigentümer das Limit auf 1–50 senken. Sobald es erreicht ist, pausiert die Badge-Anmeldung, bis die Versuche aus dem Zeitfenster fallen; Eigentümer erhalten eine Warnung in den Ereignissen. Andere Workspaces bleiben verfügbar. Der Fragebogen hält das gewählte Limit als Antwort zur Eingabe in der App fest.
+- Sicherheit der Badge-Anmeldung: Fehlgeschlagene PIN-Versuche aller Karten eines Workspaces teilen ein Limit, standardmäßig 50 innerhalb des Sperrfensters (standardmäßig 15 Minuten). In den Workspace-Einstellungen → Sicherheit kann ein Eigentümer das Limit auf 1–50 senken. Sobald es erreicht ist, pausiert die Badge-Anmeldung, bis die Versuche aus dem Zeitfenster fallen; Eigentümer erhalten eine Warnung in den Ereignissen. Andere Workspaces bleiben verfügbar.
 - Beim Verwalten der Badges eines Mitglieds erscheint ein Hinweis zur PIN-Erneuerung, wenn die erfasste Länge unter dem aktuellen Minimum liegt oder unbekannt ist, weil die PIN vor der Längenerfassung gesetzt wurde. Ältere PINs bleiben bis zur Änderung durch ihren Inhaber gültig; die Verwaltung zeigt weder PIN noch Hash an.
 
 **Siehe auch:** [Ein Wand-Tablet für den Check-in](help:user.kiosk.mode)
@@ -8463,7 +8466,7 @@ Sie möchten die Fakten griffbereit haben, damit die Einrichtung Minuten statt T
 - Sie können ohne rechtliche Identität und Bankdaten öffnen; vor der ersten Rechnung brauchen Sie beides.
 - Zeichnen Sie die Skizze zuerst auf Papier. Die App zeichnet Etagen, Räume, Tische und Plätze; einen Plan, den Sie sich schon überlegt haben, geben Sie schneller ein.
 
-**Siehe auch:** [Einen Space mit dem Einrichtungsfragebogen vorbereiten](help:user.start.questionnaire)
+**Siehe auch:** [Die Einrichtungsfragen in der App beantworten](help:setup.features.profiles)
 
 ### Entscheidungen, die sich schwer rückgängig machen lassen
 
@@ -8839,7 +8842,7 @@ Zum Zeitpunkt dieses Textes stehen die meisten Funktionen auf **Nicht bewertet**
 
 **Zielgruppe:** Inhaber · Mitinhaber
 
-Wählen Sie den Funktionsumfang mit den Fragen zu Buchungen, Geld und täglichem Betrieb. Prüfen und Übernehmen bleiben beim Scrollen sichtbar. Prüfen Sie die Anzahl der betroffenen Einstellungen und ihre konkreten Folgen vor dem Übernehmen; allein das Antworten ändert den Arbeitsbereich nicht. Detaillierte Prozessstufen und Schnellstarts stehen im erweiterten Abschnitt. Eine bewusst gewählte Stufe bleibt beim Beantworten weiterer Fragen erhalten; mit der Aktion für empfohlene Stufen kehren Sie zu den Empfehlungen zurück. „Noch nicht sicher“ behält die bisherige Antwort bei und verhindert das Übernehmen, bis Sie sie geklärt haben; diese Wahl wird mit Ihren Antworten gespeichert. Eine Antwort, die Sie nicht selbst gegeben haben, nennt unter ihrer Frage ihre Herkunft (angenommen nach dem, was das Unternehmen schon tut, beantwortet, bevor Antworten ihre Herkunft behielten, vorgeschlagen von Ihrer Art von Unternehmen oder aus den eigenen Angaben des Unternehmens gelesen), bis Sie sie bestätigen oder ändern. Sobald Sie das Umsatzsteuerregime auf der Seite der rechtlichen Identität gespeichert haben, beantwortet es, ob das Unternehmen umsatzsteuerpflichtig ist. Antworten aus einer Datei (etwa aus dem Offline-Fragebogen) kommen zum Bestätigen an, nie als Ihre eigenen. Der Offline-Fragebogen verwendet dieselbe Regel und sperrt den Export bei ungeklärten Antworten.
+Wählen Sie den Funktionsumfang mit den Fragen zu Buchungen, Geld und täglichem Betrieb. Prüfen und Übernehmen bleiben beim Scrollen sichtbar. Prüfen Sie die Anzahl der betroffenen Einstellungen und ihre konkreten Folgen vor dem Übernehmen; allein das Antworten ändert den Arbeitsbereich nicht. Detaillierte Prozessstufen und Schnellstarts stehen im erweiterten Abschnitt. Eine bewusst gewählte Stufe bleibt beim Beantworten weiterer Fragen erhalten; mit der Aktion für empfohlene Stufen kehren Sie zu den Empfehlungen zurück. „Noch nicht sicher“ behält die bisherige Antwort bei und verhindert das Übernehmen, bis Sie sie geklärt haben; diese Wahl wird mit Ihren Antworten gespeichert. Eine Antwort, die Sie nicht selbst gegeben haben, nennt unter ihrer Frage ihre Herkunft (angenommen nach dem, was das Unternehmen schon tut, beantwortet, bevor Antworten ihre Herkunft behielten, vorgeschlagen von Ihrer Art von Unternehmen oder aus den eigenen Angaben des Unternehmens gelesen), bis Sie sie bestätigen oder ändern. Sobald Sie das Umsatzsteuerregime auf der Seite der rechtlichen Identität gespeichert haben, beantwortet es, ob das Unternehmen umsatzsteuerpflichtig ist. Antworten aus einer Datei (etwa aus einer importierten Workspace-Datei) kommen zum Bestätigen an, nie als Ihre eigenen.
 
 Sie möchten nicht hundert Dinge entscheiden. Hier sind drei realistische Ausgangspunkte; jeder nennt genau, was an ist. Wählen Sie den nächstliegenden und passen Sie ihn dann an.
 
@@ -8856,7 +8859,7 @@ Eine Stufe ist ein Schritt innerhalb eines Prozesses; eine Ergänzung ist eine F
 - **Zuerst nötig.** Eine Ergänzung, deren übergeordnete Funktion aus bleibt, wird nicht angewendet; sie nennt, was zuerst nötig ist.
 - **Frühere Entscheidungen.** Ein Bereich, eine Datei oder eine Vorlage aus der Zeit vor den Ergänzungen behält alles: Ihre Stufen werden so gelesen, wie sie damals gemeint waren, samt ihrer Ergänzungen, und ein Schnellstart schaltet diese Ergänzungen mit den Stufen ein.
 - **Der Assistent.** Ein verbundener Assistent kann eine Ergänzung ebenfalls umschalten, über ihren Namen; wie bei den Stufen bestätigen Sie die Änderung zuerst in der App.
-- **Dateien.** Der Offline-Fragebogen schreibt den Zustand jeder Ergänzung in seine Datei; eine dieser App-Version unbekannte Ergänzung bleibt, wie sie ist.
+- **Dateien.** Eine importierte Workspace-Datei nennt den Zustand jeder Ergänzung; eine dieser App unbekannte Ergänzung bleibt, wie sie ist.
 
 ### Ein paar gemeinsame Plätze
 
@@ -9822,7 +9825,7 @@ Sie möchten wissen, was die Umsatzsteuer von Ihnen verlangt, bevor Sie sie eins
 - Der Server berechnet jede Voranmeldung aus Ihren Rechnungen, Zahlungseingängen und Steuerzeitpunkten. Geben Sie sie selbst beim Finanzamt ab und markieren Sie sie dann mit der Referenz der Eingangsbestätigung als abgegeben: Die App übermittelt nichts.
 - Wählen Sie unter **Voranmeldungszeitraum** in der rechtlichen Identität, wie oft Sie melden. Ein abgegebener Zeitraum ist gesperrt: Was sich darin später ändert, wird in der nächsten Meldung als Berichtigung erklärt.
 - Das Journal der Voranmeldungen hat einen eigenen Nummernkreis.
-- Im Einrichtungsfragebogen sagt ein Satz von 0 %, ob er **Nullsatz**, **Steuerbefreit** oder **Nicht steuerbar** ist; ein befreiter oder nicht steuerbarer Satz wählt seinen **Befreiungsgrund** aus einer Liste; jede Leistung wählt einen der Sätze, und zwei Sätze tragen nie denselben Namen. Der Export wartet, bis jede Leistung ihren Satz hat.
+- Beim MwSt.-Satz sagt ein Satz von 0 %, ob er **Nullsatz**, **Steuerbefreit** oder **Nicht steuerbar** ist; ein befreiter oder nicht steuerbarer Satz wählt seinen **Befreiungsgrund** aus einer Liste; jede Leistung wählt einen der Sätze, und zwei Sätze tragen nie denselben Namen.
 
 **Siehe auch:** [Steuerregime](help:user.money.vat.regime) · [Wann die Umsatzsteuer fällig wird](help:user.money.vat.due)
 

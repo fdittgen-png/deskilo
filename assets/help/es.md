@@ -3477,7 +3477,7 @@ La **Cesta** lista lo que compra el cliente, en el orden en que se marca; vacía
 
 #### Teclas rápidas
 
-Cada artículo vendido en el mostrador es una tecla, del color que le da su grupo de artículos. Cuando los artículos tienen una categoría de caja, unas fichas encima de las teclas muestran una categoría a la vez; **Todos** muestra todas las teclas. Un lector escribe en **Escanear un código**: un código escaneado marca su artículo como una pulsación, y escanearlo otra vez añade uno más. Un código que no nombra nada, o un artículo que no es una tecla, se rechaza con palabras. En un teléfono o una tableta, el botón de la cámara junto al campo (**Escanear con la cámara**) lee los códigos de la misma forma y queda abierto para el siguiente; lo que la caja hace con cada código se dice bajo la cámara. Si la cámara no arranca, permita el acceso a la cámara para DesKilo en los ajustes del dispositivo.
+Cada artículo vendido en el mostrador es una tecla, del color que le da su grupo de artículos. Cuando los artículos tienen una categoría de caja, unas fichas encima de las teclas muestran una categoría a la vez; **Todos** muestra todas las teclas. Un lector escribe en **Escanear un código**: un código escaneado marca su artículo como una pulsación, y escanearlo otra vez añade uno más. Un código que no nombra nada, o un artículo que no es una tecla, se rechaza con palabras. En un teléfono o una tableta, el botón de la cámara junto al campo (**Escanear con la cámara**) lee los códigos de la misma forma y queda abierto para el siguiente; lo que la caja hace con cada código se dice bajo la cámara. Si la cámara no arranca, permita el acceso a la cámara para DesKilo en los ajustes del dispositivo. Una caja con las teclas dispuestas muestra las teclas que coloca su disposición; las fichas aparecen en una caja sin disposición.
 
 #### Artículos pesados
 
@@ -3516,6 +3516,8 @@ Una caja nueva se configura en la misma ficha que una existente: su **Sede**, **
 **Tique tras una venta**, en la ficha de una caja, fija qué hace la caja con el tique una vez hecha la venta: **Imprimirlo** lo imprime por sí solo en la impresora de tiques de la caja, **Abrirlo para compartir** lo abre para compartirlo, **Nada por sí solo** lo deja al cajero. **Según la impresora de tiques de este dispositivo** sigue el ajuste **Impresora de tickets** del dispositivo. Sea cual sea la elección, el cajero puede seguir imprimiendo o mostrando el tique.
 
 **El cajón se abre con**, en la ficha de una caja, indica qué abre el cajón de la caja, una sola elección por caja para que una impresora y un terminal nunca abran el mismo cajón: **La impresora de tiques** lo abre tras una venta en efectivo, **El terminal de caja** lo deja al terminal de la caja y ninguna impresora lo abre, **Nada: se abre a mano** no lo abre nada. **Según la impresora de este dispositivo** lo deja al ajuste **Impresora de tickets** del dispositivo, como antes. La impresora y el terminal solo se ofrecen si la empresa los usa. La tecla **Abrir el cajón** lo indica cuando el cajón de la caja no es el de su impresora.
+
+**Consola del terminal**, en la misma página, muestra lo que un terminal de caja está registrando ahora: la venta abierta más reciente del negocio, línea por línea, con el precio, el impuesto y el total que le da Deskilo. Solo muestra la venta; allí no se vende ni se cobra nada. Si no hay ninguna venta abierta en un terminal, lo dice.
 
 #### Abrir la caja
 
@@ -4741,6 +4743,7 @@ Un terminal de caja es la pequeña pantalla del mostrador que cobra. Lo conecta 
 - Solo el propietario de la empresa obtiene un código, aprueba un terminal o lo quita. Quien puede abrir la configuración ve la lista.
 - **Quitar** pone fin a la conexión de un terminal con la empresa. Para volver a usarlo, conéctelo con un código nuevo.
 - Escribir el código junto al QR (donde no hay cámara) muestra qué terminal es; para conectarlo, escanee su código QR. Un terminal cuyo código QR no se acepta para conectar necesita primero el nuevo firmware.
+- Un terminal que se conecta por USB, a través de la aplicación del ordenador al que está enchufado (por ahora el Elecrow CrowPanel Advance 10.1), se nombra al escanearlo y no recibe código de conexión: esa conexión se está preparando, y hasta entonces el terminal no podría usar un código.
 - Un código que un terminal equivocado presenta demasiadas veces se agota (5 veces por defecto). Ambos números están en la configuración de la empresa: **Código de conexión de un dispositivo: minutos** y **Código de conexión de un dispositivo: intentos**.
 - Un terminal solo vende para un cajero que lo autorizó desde su propia sesión. **Cajero de un dispositivo: minutos** (30 por defecto) fija cuánto dura una autorización, nunca más que la sesión del cajero; cerrar la sesión la termina.
 - **Vender en un terminal de caja.** En **Cajas y cajones**, **Terminales de caja** lista los terminales conectados para quien puede vender. Un terminal que **Pide un cajero** ofrece **Vender en este terminal a mi nombre**: desde entonces vende a su nombre hasta la hora indicada (**Usted vende en él hasta las** …). **Terminar** lo detiene; el terminal conserva su cesta y vuelve a pedir un cajero. En **Dispositivos**, cada terminal dice quién vende en él y hasta cuándo, y el propietario puede **Terminar**.
@@ -5138,7 +5141,7 @@ Usted quiere que los miembros registren su llegada acercando una tarjeta, sin te
 - El gestor de credenciales también permite emitir una **Nueva credencial**, **Revocar** una y **Guardar como PDF** para imprimir. Una credencial revocada puede eliminarse definitivamente.
 - **Inicia mi sesión** está desactivado por defecto: una credencial que registra la llegada no inicia la sesión hasta que el miembro lo decida.
 - Cada miembro también puede crear su propia credencial en sus ajustes personales.
-- Seguridad del acceso con credencial: los PIN fallidos de todas las tarjetas del espacio comparten un límite, 50 por defecto durante la ventana de bloqueo (15 minutos por defecto). En los ajustes del espacio → Seguridad, un propietario puede reducirlo a 1–50. Al alcanzarlo, se pausa el acceso con credencial hasta que los intentos salgan de esa ventana y los propietarios reciben una alerta en los eventos. Los demás espacios siguen disponibles. El cuestionario guarda el límite elegido como respuesta para introducir en la aplicación.
+- Seguridad del acceso con credencial: los PIN fallidos de todas las tarjetas del espacio comparten un límite, 50 por defecto durante la ventana de bloqueo (15 minutos por defecto). En los ajustes del espacio → Seguridad, un propietario puede reducirlo a 1–50. Al alcanzarlo, se pausa el acceso con credencial hasta que los intentos salgan de esa ventana y los propietarios reciben una alerta en los eventos. Los demás espacios siguen disponibles.
 - Al gestionar las credenciales de un miembro, un aviso pide renovar el PIN si su longitud registrada está por debajo del mínimo actual o se desconoce porque se creó antes del registro de longitud. Los PIN antiguos siguen funcionando hasta que su titular los cambie; el gestor no muestra el PIN ni su hash.
 
 **Véase también:** [Una tableta de pared para registrar la llegada](help:user.kiosk.mode)
@@ -8463,7 +8466,7 @@ Usted quiere tener los datos a mano para que configurar lleve minutos y no días
 - Puede abrir sin la identidad legal ni los datos bancarios; los necesitará antes de la primera factura.
 - Haga primero el croquis en papel. La aplicación dibuja plantas, salas, mesas y asientos; es más rápido introducir un plano que ya ha pensado.
 
-**Véase también:** [Preparar un espacio con el cuestionario de configuración](help:user.start.questionnaire)
+**Véase también:** [Responder a las preguntas de configuración en la aplicación](help:setup.features.profiles)
 
 ### Decisiones difíciles de deshacer
 
@@ -8839,7 +8842,7 @@ En el momento de escribir esto, la mayoría de las funciones figuran como **Sin 
 
 **Público:** Propietario · Copropietario
 
-Elija lo que hace el espacio con las preguntas agrupadas sobre reservas, dinero y funcionamiento diario. Los controles para revisar y aplicar permanecen visibles al desplazarse. Revise cuántos ajustes cambiarían y sus efectos concretos antes de aplicar; responder no modifica el espacio. Los niveles detallados y los inicios rápidos están en la sección avanzada. Un nivel elegido expresamente se conserva al responder otras preguntas; la acción de niveles recomendados permite volver a las sugerencias. «Aún no lo sé» conserva la respuesta anterior e impide aplicar hasta resolverla; esta elección se guarda con sus respuestas. Una respuesta que no dio usted mismo indica su origen bajo su pregunta (supuesta por lo que el negocio ya hace, respondida antes de que las respuestas guardaran su origen, propuesta por su tipo de negocio o leída de la ficha del negocio) hasta que la confirme o la cambie. Una vez guardado el régimen de IVA en la página de la identidad legal, es él quien dice si el negocio está registrado a efectos del IVA. Las respuestas que trae un archivo (el del cuestionario sin conexión, por ejemplo) llegan para confirmarlas, nunca como suyas. El cuestionario sin conexión sigue la misma regla y bloquea la exportación si queda una respuesta sin resolver.
+Elija lo que hace el espacio con las preguntas agrupadas sobre reservas, dinero y funcionamiento diario. Los controles para revisar y aplicar permanecen visibles al desplazarse. Revise cuántos ajustes cambiarían y sus efectos concretos antes de aplicar; responder no modifica el espacio. Los niveles detallados y los inicios rápidos están en la sección avanzada. Un nivel elegido expresamente se conserva al responder otras preguntas; la acción de niveles recomendados permite volver a las sugerencias. «Aún no lo sé» conserva la respuesta anterior e impide aplicar hasta resolverla; esta elección se guarda con sus respuestas. Una respuesta que no dio usted mismo indica su origen bajo su pregunta (supuesta por lo que el negocio ya hace, respondida antes de que las respuestas guardaran su origen, propuesta por su tipo de negocio o leída de la ficha del negocio) hasta que la confirme o la cambie. Una vez guardado el régimen de IVA en la página de la identidad legal, es él quien dice si el negocio está registrado a efectos del IVA. Las respuestas que trae un archivo (el de un espacio de trabajo importado, por ejemplo) llegan para confirmarlas, nunca como suyas.
 
 Usted no quiere decidir cien cosas. Aquí tiene tres puntos de partida realistas; cada uno enumera exactamente lo que está activado. Elija el más cercano y ajuste después.
 
@@ -8856,7 +8859,7 @@ Un nivel es un paso dentro de un proceso; un complemento es una capacidad que ac
 - **Necesita antes.** Un complemento cuya función principal sigue desactivada no se aplica; indica lo que necesita antes.
 - **Elecciones anteriores.** Un espacio, un archivo o una plantilla anterior a los complementos conserva todo lo que tenía: sus niveles se leen como se entendían entonces, con los complementos que incluían, y un inicio rápido activa esos complementos con sus niveles.
 - **El asistente.** Un asistente conectado también puede activar o desactivar un complemento, por su nombre; como con los niveles, usted confirma antes el cambio en la aplicación.
-- **Archivos.** El cuestionario sin conexión escribe el estado de cada complemento en su archivo; un complemento desconocido para esta versión de la aplicación se conserva tal cual.
+- **Archivos.** Un archivo de espacio de trabajo importado indica el estado de cada complemento; un complemento desconocido para esta aplicación se conserva tal cual.
 
 ### Unos pocos lugares compartidos
 
@@ -9822,7 +9825,7 @@ Quiere saber qué le pedirá el IVA antes de activarlo.
 - El servidor calcula cada declaración a partir de sus facturas, cobros y devengos. Preséntela usted mismo ante la administración tributaria y márquela como presentada con la referencia del justificante: la aplicación no transmite nada.
 - Elija con qué frecuencia declara en **Periodo de declaración del IVA**, en la identidad legal. Un periodo presentado queda bloqueado: lo que cambie en él después se declara como corrección en la declaración siguiente.
 - El diario de declaraciones tiene su propia serie de numeración.
-- En el cuestionario de configuración, un tipo del 0 % indica si es **Tipo cero**, **Exento** o **No sujeto al IVA**; un tipo exento o no sujeto elige su **Motivo de exención** de una lista; cada servicio elige uno de los tipos, y dos tipos nunca llevan el mismo nombre. La exportación espera a que cada servicio tenga su tipo.
+- En el tipo de IVA, un tipo del 0 % indica si es **Tipo cero**, **Exento** o **No sujeto al IVA**; un tipo exento o no sujeto elige su **Motivo de exención** de una lista; cada servicio elige uno de los tipos, y dos tipos nunca llevan el mismo nombre.
 
 **Véase también:** [Régimen de IVA](help:user.money.vat.regime) · [Cuándo se devenga el IVA](help:user.money.vat.due)
 

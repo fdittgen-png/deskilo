@@ -56,6 +56,10 @@ class LetterStrings {
     this.deliveredOn = 'Delivered on',
     this.deliveredFor = 'For',
     this.left = 'Left to deliver',
+    this.invoiceTotal = 'Invoice total',
+    this.paidSoFar = 'Paid so far',
+    this.credited = 'Credited',
+    this.remaining = 'Remaining to pay',
   });
 
   final String invoice, proforma, statement, agreement, payments, usage, status,
@@ -65,7 +69,9 @@ class LetterStrings {
       balance, regards, page, records, creditNote, replaces, net, vat, vatNumber,
       purchaseOrder, expectedOn, quote, validUntil, deliveryNote, deliveredOn, deliveredFor, left,
       // #4623 — the order confirmation
-      order, orderedOn, wantedBy, fromQuote;
+      order, orderedOn, wantedBy, fromQuote,
+      // #4892 — what an invoice still owes once something was paid or credited
+      invoiceTotal, paidSoFar, credited, remaining;
 }
 
 /// The kinds a person receives — the ones the standard binds.
@@ -109,6 +115,18 @@ String? resolveTillLayoutXml(InvoicePdfTemplate template, String kindId,
 /// (a symbol another currency shares is printed as the code).
 const String _codeBesideTotal =
     "{% unless total contains currency %}{{ ' ' | append: currency }}{% endunless %}";
+
+/// #4892 — the bottom row of an invoice or a reminder: the total as the
+/// [balance] due, or, once something was paid or credited, the invoice total,
+/// what was credited and paid, and the bold remainder.
+String _balanceRows(LetterStrings s, String balance) =>
+    '{% if remaining_to_pay != "" %}'
+    '<row><cell>${_esc(s.invoiceTotal)}</cell><cell>{{ total }}$_codeBesideTotal</cell></row>'
+    '{% if credited != "" %}<row><cell>${_esc(s.credited)}</cell><cell>{{ credited }}</cell></row>{% endif %}'
+    '{% if paid_so_far != "" %}<row><cell>${_esc(s.paidSoFar)}</cell><cell>{{ paid_so_far }}</cell></row>{% endif %}'
+    '<row bold="true"><cell>${_esc(s.remaining)}</cell><cell>{{ remaining_to_pay }}'
+    "{% unless remaining_to_pay contains currency %}{{ ' ' | append: currency }}{% endunless %}</cell></row>"
+    '{% else %}<row bold="true"><cell>$balance</cell><cell>{{ total }}$_codeBesideTotal</cell></row>{% endif %}';
 
 String _esc(String s) => s
     .replaceAll('&', '&amp;')
@@ -197,7 +215,7 @@ $linesTable
           <row><cell>${_esc(s.net)}</cell><cell>{{ net_total }}</cell></row>
           {% if has_vat %}<row><cell>${_esc(s.vat)}</cell><cell>{{ vat_total }}</cell></row>{% endif %}
           <row><cell>$payments</cell><cell>{{ payments }}</cell></row>
-          <row bold="true"><cell>$balance</cell><cell>{{ total }}$_codeBesideTotal</cell></row>
+          ${_balanceRows(s, balance)}
         </table>
       </column>
     </columns>
@@ -282,7 +300,7 @@ $linesTable
     <rule/>
     <table>
       <col w="70%"/><col w="30%" align="right"/>
-      <row bold="true"><cell>$balance</cell><cell>{{ total }}$_codeBesideTotal</cell></row>
+      ${_balanceRows(s, balance)}
     </table>
 $mentions''',
   };
@@ -379,6 +397,7 @@ $_valueColumns
       {% if has_vat %}{% for v in vat %}<row><cell>${_esc(s.vat)} {{ v.rate }}</cell><cell>{{ v.amount }}</cell></row>{% endfor %}{% endif %}
       <row bold="true"><cell>${_esc(s.total)}</cell><cell>{{ total }}$_codeBesideTotal</cell></row>
     </table>
+    {% if exemption_reason != "" %}<text style="small">{{ exemption_reason }}</text>{% endif %}
     {% if note != "" %}<spacer size="4mm"/><text>{{ note }}</text>{% endif %}
 $_quotePaymentClauses
     <spacer size="6mm"/>

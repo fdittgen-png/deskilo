@@ -132,6 +132,13 @@ void main() {
     expect(find.byKey(const ValueKey('records-row-member-2')), findsNothing);
   });
 
+  testWidgets('#4840 -- "What needs you" opens the list on the pending members',
+      (tester) async {
+    await _open(tester, owner: true, path: '/members?chip=pending');
+    expect(find.byKey(const ValueKey('records-row-member-3')), findsOneWidget);
+    expect(find.byKey(const ValueKey('records-row-member-2')), findsNothing);
+  });
+
   testWidgets('a member opens beside the table at their address, with tabs', (
     tester,
   ) async {

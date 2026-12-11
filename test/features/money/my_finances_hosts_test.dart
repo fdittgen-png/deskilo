@@ -28,6 +28,7 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
 import '../../helpers/screens/my_finances_screen.dart' show invoice;
+import '../../helpers/until_true.dart';
 
 /// The personal home, counting its reads.
 class _Home extends FakeAccountActivityRepository {
@@ -42,6 +43,17 @@ class _Home extends FakeAccountActivityRepository {
 
 /// The connected hosts, each answering for itself: an answer set by the
 /// test, a failure, or a read held open until the test completes it.
+bool _allAnswered(FinanceOverview? overview) =>
+    overview != null &&
+    overview.hosts.isNotEmpty &&
+    overview.hosts.every((h) => h.status == FinanceHostStatus.answered);
+
+Future<void> _signedInAs(ProviderContainer container, String person) =>
+    untilTrue(
+      () => container.read(sessionStateProvider).value == person,
+      reason: 'the account signs in',
+    );
+
 class _Reader implements FinanceHostReader {
   final answers = <String, FinanceOverview>{};
   final down = <String>{};
@@ -294,13 +306,17 @@ void main() {
     addTearDown(sub.close);
     await pumpEventQueue();
     await container.read(financeOverviewProvider.future);
-    await pumpEventQueue();
+    await untilTrue(() => reader.running == 1, reason: 'a host is read');
     expect(reader.running, 1);
     lyon.complete(const FinanceOverview());
-    await pumpEventQueue();
+    await untilTrue(() => reader.reads['inst-c'] == 1,
+        reason: 'the second host is read once the first answered');
     expect(reader.reads, {'inst-b': 1, 'inst-c': 1});
     nice.complete(const FinanceOverview());
-    await pumpEventQueue();
+    await untilTrue(
+      () => _allAnswered(container.read(financeOverviewProvider).value),
+      reason: 'both hosts answered',
+    );
     expect(reader.mostAtOnce, 1);
     final hosts = container.read(financeOverviewProvider).value!.hosts;
     expect(hosts.map((h) => h.status), [
@@ -347,17 +363,21 @@ void main() {
     addTearDown(container.dispose);
     final sub = container.listen(financeOverviewProvider, (_, _) {});
     addTearDown(sub.close);
+    final signedIn = container.listen(sessionStateProvider, (_, _) {});
+    addTearDown(signedIn.close);
     session.add('person-1');
-    await pumpEventQueue();
+    await _signedInAs(container, 'person-1');
     await container.read(financeOverviewProvider.future);
-    await pumpEventQueue();
+    await untilTrue(() => reader.reads['inst-b'] == 1,
+        reason: 'the first account\'s read is out');
 
     // Another account signs in; its read of the same host waits.
     final fresh = reader.hold('inst-b');
     session.add('person-2');
-    await pumpEventQueue();
+    await _signedInAs(container, 'person-2');
     await container.read(financeOverviewProvider.future);
-    await pumpEventQueue();
+    await untilTrue(() => reader.reads['inst-b'] == 2,
+        reason: 'the second account\'s read is out');
 
     stale.complete(FinanceOverview(invoices: [invoice('old', ws: 'Lyon')]));
     await pumpEventQueue();
@@ -370,7 +390,11 @@ void main() {
     );
 
     fresh.complete(FinanceOverview(invoices: [invoice('new', ws: 'Lyon')]));
-    await pumpEventQueue();
+    await untilTrue(
+      () => (container.read(financeOverviewProvider).value?.invoices ?? [])
+          .isNotEmpty,
+      reason: 'the second account\'s documents land',
+    );
     now = container.read(financeOverviewProvider).value!;
     expect(now.invoices.map((i) => i.id), ['new']);
   });
@@ -580,15 +604,19 @@ void main() {
       addTearDown(container.dispose);
       final sub = container.listen(financeOverviewProvider, (_, _) {});
       addTearDown(sub.close);
+      final signedIn = container.listen(sessionStateProvider, (_, _) {});
+      addTearDown(signedIn.close);
       session.add('person-1');
-      await pumpEventQueue();
+      await _signedInAs(container, 'person-1');
       await container.read(financeOverviewProvider.future);
-      await pumpEventQueue();
+      await untilTrue(() => reader.reads['inst-b'] == 1,
+          reason: 'the first account\'s read is out');
       final fresh = reader.hold('inst-b');
       session.add('person-2');
-      await pumpEventQueue();
+      await _signedInAs(container, 'person-2');
       await container.read(financeOverviewProvider.future);
-      await pumpEventQueue();
+      await untilTrue(() => reader.reads['inst-b'] == 2,
+          reason: 'the second account\'s read is out');
 
       stale.complete(
         FinanceOverview(
@@ -602,7 +630,11 @@ void main() {
       expect(now.reminders, isEmpty);
 
       fresh.complete(FinanceOverview(payments: [_payment('new', ws: 'Lyon')]));
-      await pumpEventQueue();
+      await untilTrue(
+        () => (container.read(financeOverviewProvider).value?.payments ?? [])
+            .isNotEmpty,
+        reason: 'the second account\'s payments land',
+      );
       now = container.read(financeOverviewProvider).value!;
       expect(now.payments.map((p) => p.id), ['new']);
     });

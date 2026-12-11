@@ -18,8 +18,7 @@ import '../../../../core/trace/guarded.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/adaptive/window_class.dart';
 import '../../../../core/ui/app_snack.dart';
-import '../../../../core/ui/kit/page_back_button.dart';
-import '../../../../core/ui/kit/page_title.dart';
+import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../domain/service_item.dart';
@@ -201,8 +200,9 @@ class _TillLayoutScreenState extends ConsumerState<TillLayoutScreen> {
     final boards = ref.watch(connectedTillBoardsProvider(widget.workspaceId)).value ?? const []; // empty-ok: boards not read (or not the reader's to see) are no board, and the board still refuses the layout itself
     final over = layout != null && boards.any((b) => b.tillId == widget.tillId) ? tillBoardOver(layout) : null;
     return Scaffold(
-      appBar: AppBar(leading: PageBackButton.fallback(context),
-        title: PageTitle(l10n.tillLayoutTitle),
+      appBar: pageBar(
+        context,
+        title: l10n.tillLayoutTitle,
         actions: [
           if (layout != null)
             IconButton(
@@ -217,6 +217,13 @@ class _TillLayoutScreenState extends ConsumerState<TillLayoutScreen> {
               tooltip: l10n.tillLayoutCopy,
               icon: const Icon(Icons.copy_all_outlined),
               onPressed: busy ? null : _copy,
+            ),
+          // #4795 slice 8 -- a key is added from the page's bar, its one worded action; the canvas keeps its room
+          if (layout != null)
+            pageBarAction(
+              key: const ValueKey('till-layout-add'),
+              label: l10n.tillLayoutAdd,
+              onPressed: busy ? null : _add,
             ),
           HelpDot(l10n.tillLayoutTitle, anchor: MoneyHelpAnchor.moneyTillLayout),
         ],
@@ -247,14 +254,6 @@ class _TillLayoutScreenState extends ConsumerState<TillLayoutScreen> {
                   ],
                 ),
               ),
-            ),
-      floatingActionButton: layout == null
-          ? null
-          : FloatingActionButton.extended(
-              key: const ValueKey('till-layout-add'),
-              onPressed: busy ? null : _add,
-              icon: const Icon(Icons.add),
-              label: Text(l10n.tillLayoutAdd),
             ),
       body: !_edit.loaded
           ? const LoadingView()

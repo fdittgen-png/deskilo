@@ -3032,6 +3032,10 @@
       }
     }
   },
+  "billInvoiceCredited": "Abonado",
+  "@billInvoiceCredited": {
+    "description": "Invoice balance: what the credit notes citing the invoice gave back"
+  },
   "billInvoicePaid": "Pagado hasta ahora",
   "@billInvoicePaid": {
     "description": "Bill invoice card: validated instalments on a partially paid invoice"
@@ -4813,6 +4817,7 @@
   "counterSaleReference": "Referencia del terminal {reference}",
   "counterSaleRefund": "Devolver dinero",
   "counterSaleRefundAmount": "Importe (como máximo {left})",
+  "counterSaleRefundCardHint": "La venta se pagó con tarjeta: devuelva el dinero en el terminal de pago y regístrelo aquí como Otro.",
   "counterSaleRefundDone": "Devolución registrada.",
   "counterSaleRefundInvalid": "Un importe mayor que cero.",
   "counterSaleRefundSubmit": "Devolver",
@@ -5427,6 +5432,7 @@
   "@demoEntryUnavailable": {
     "description": "#3235 demo visit: demoEntryUnavailable"
   },
+  "demoNewVersion": "Se ha publicado una nueva versión de DesKilo desde que se abrió esta página. Recargue la página para abrir la demo.",
   "demoOrganisationBody": "Esta demo es una organización: {organisation}, con casas en {countries, plural, one{{countries} país} other{{countries} países}} y {currencies, plural, one{{currencies} moneda} other{{currencies} monedas}}. Cada casa conserva las reglas de su país y su propia moneda; nada se suma entre ellas.",
   "@demoOrganisationBody": {
     "description": "#4009 the Demo first-run card: the Demo is one organisation of houses in several countries and currencies.",
@@ -5475,6 +5481,7 @@
   "demoProviderPageNoAnswer": "El proveedor no responde",
   "demoProviderPagePay": "Pagar",
   "demoProviderPageTitle": "Página de pago (demostración)",
+  "demoReloadPage": "Recargar",
   "demoSessionBadge": "Demo",
   "@demoSessionBadge": {
     "description": "#1375 demo session: demoSessionBadge"
@@ -5840,6 +5847,7 @@
   "devicePairingLastContact": "Último contacto: {when}",
   "devicePairingLayoutOver": "El diseño de su caja es más grande de lo que muestra un terminal ({pages, plural, one{{pages} página} other{{pages} páginas}}, {keys, plural, one{{keys} tecla} other{{keys} teclas}} por página): el terminal conserva su último diseño.",
   "devicePairingNeedsFirmware": "Este dispositivo necesita el nuevo firmware antes de poder conectarse.",
+  "devicePairingNetworkByUsb": "Este terminal recibe su red wifi solo por su cable USB: si aún no está en su red, conéctelo a un ordenador por USB y ejecute primero la herramienta de configuración de la caja. El código de conexión funciona una vez que el terminal está en línea.",
   "devicePairingNoContact": "Aún sin contacto",
   "devicePairingNoTill": "Añada primero una caja: un dispositivo sirve a una caja.",
   "devicePairingNone": "Todavía no hay ningún terminal de caja conectado a esta empresa.",
@@ -5886,6 +5894,7 @@
   "devicePairingTitle": "Dispositivos",
   "devicePairingType": "Escribir el código",
   "devicePairingTypeHelper": "Los 10 caracteres junto al código QR del terminal, por ejemplo 3DNGP-UN9CG.",
+  "devicePairingUsbHost": "Este terminal se conecta por USB, a través de la aplicación del ordenador al que está enchufado. Esa conexión se está preparando: hasta entonces no se da ningún código de conexión, ya que el terminal no podría usarlo.",
   "devicePairingWithdraw": "Retirar el código",
   "devicePairingWrongFingerprint": "La huella no corresponde a este dispositivo.",
   "devicesColBoard": "Placa",
@@ -12302,6 +12311,8 @@
   "@invoicingLegalNotes": {
     "description": "#3587 the collapsed line holding the legal notices"
   },
+  "invoicingMonthCreditNotes": "{count, plural, one{1 nota de crédito {amount}} other{{count} notas de crédito {amount}}}",
+  "invoicingMonthInvoices": "{count, plural, one{1 factura {amount}} other{{count} facturas {amount}}}",
   "invoicingMoreHow": "Cómo funciona la facturación",
   "@invoicingMoreHow": {
     "description": "#3587 More menu"
@@ -14728,9 +14739,12 @@
   "meMeetingEndsAt": "Termina {time}",
   "meMeetingFromTo": "{from} – {to}",
   "meMeetingGone": "Esta reunión ya no está: se canceló o se eliminó mientras tanto.",
+  "meMeetingGuestInvitationsCap": "{name} ya tiene tantas invitaciones suyas pendientes de respuesta como es posible. Espere sus respuestas antes de invitarle de nuevo.",
   "meMeetingGuestSearch": "Buscar por nombre",
   "meMeetingGuestUnavailable": "Uno de los invitados ya no puede ser invitado. Quítelo y guarde de nuevo.",
+  "meMeetingGuestUnavailableNamed": "Ya no se puede invitar a {name}. Quítela y guarde de nuevo.",
   "meMeetingGuests": "Invitados",
+  "meMeetingGuestsDropped": "Guardado. Ya no están invitados, porque ya no aceptan invitaciones: {names}.",
   "meMeetingLink": "Enlace para unirse",
   "meMeetingLinkHelp": "Una dirección que empieza por https://, o nada",
   "meMeetingLinkHttps": "El enlace empieza por https://.",
@@ -18600,10 +18614,14 @@
   "quoteFieldValidUntil": "Válido hasta",
   "quoteIncomplete": "El presupuesto aún no está completo: {missing}.",
   "quoteIssuerRecordsNote": "Usted registra esta respuesta como emisor. No es la firma del cliente y no factura nada.",
+  "quoteLineComesTo": "{line} = {amount}",
+  "quoteLineReading": "{quantity} × {price}",
+  "quoteLineWithDetail": "{description}: {detail}",
   "quoteMakeOrder": "Crear el pedido",
   "@quoteMakeOrder": {
     "description": "sales orders: an order made from an accepted quote (#4623 SO2)"
   },
+  "quoteNetSoFar": "Antes de IVA: {amount}",
   "quoteNewTitle": "Nuevo presupuesto",
   "quoteNoCustomers": "Añada primero un cliente facturado: un presupuesto se hace para uno.",
   "quoteNotAllowedAction": "No puede hacer esto con los presupuestos de este negocio.",
@@ -18619,6 +18637,8 @@
   "quoteRevisionsTitle": "Revisiones",
   "quoteSaveDraft": "Guardar borrador",
   "quoteSend": "Enviar",
+  "quoteSendSavedBody": "Se envía con estas líneas:",
+  "quoteSendSavedTitle": "¿Enviar el presupuesto tal como se guardó por última vez?",
   "quoteSentAs": "Enviado como {reference}. Esta revisión nunca cambia.",
   "quoteSourceEmail": "Por correo electrónico",
   "quoteSourceOther": "Otra",
@@ -19801,6 +19821,10 @@
   "@reportFieldMeaningCreditNote": {
     "description": "#966 report guide: meaning of credit_note"
   },
+  "reportFieldMeaningCredited": "Lo que han descontado las facturas rectificativas, en cuanto hay alguna",
+  "@reportFieldMeaningCredited": {
+    "description": "#4892 report guide: meaning of credited"
+  },
   "reportFieldMeaningCurrency": "El código ISO de la moneda, por ejemplo EUR o CAD",
   "@reportFieldMeaningCurrency": {
     "description": "#3851 report guide: meaning of currency"
@@ -19857,6 +19881,10 @@
   "reportFieldMeaningNumber": "El número del documento",
   "@reportFieldMeaningNumber": {
     "description": "#966 report guide: meaning of number"
+  },
+  "reportFieldMeaningPaidSoFar": "Lo pagado hasta ahora, en cuanto se ha pagado algo",
+  "@reportFieldMeaningPaidSoFar": {
+    "description": "#4892 report guide: meaning of paid_so_far"
   },
   "reportFieldMeaningPaymentReference": "La referencia a indicar al pagar",
   "@reportFieldMeaningPaymentReference": {
@@ -19948,6 +19976,10 @@
   "reportFieldMeaningRefundTotal": "El importe reembolsado",
   "@reportFieldMeaningRefundTotal": {
     "description": "#966 report guide: meaning of refund_total"
+  },
+  "reportFieldMeaningRemainingToPay": "Lo que queda por pagar, en cuanto se ha pagado o abonado algo",
+  "@reportFieldMeaningRemainingToPay": {
+    "description": "#4892 report guide: meaning of remaining_to_pay"
   },
   "reportFieldMeaningReplaces": "El número de la factura que esta reemplaza",
   "@reportFieldMeaningReplaces": {
@@ -20509,6 +20541,7 @@
     "description": "Extend flow: picked time not after the current end (#574)"
   },
   "reservationLimitError": "Límite de reservas alcanzado — ya tiene el máximo de reservas abiertas.",
+  "reservationNotUsedRequestButton": "¿No la usó? Pedir que se quite de la factura",
   "reservationNoteCheckedOutAt": "Completada: salida registrada a las {time}.",
   "@reservationNoteCheckedOutAt": {
     "placeholders": {
@@ -21890,6 +21923,7 @@
   "sessionProductCategories": "Categorías de servicios que cubre",
   "sessionProductCategoriesHint": "Ninguna elegida: todos los servicios por sesión.",
   "sessionProductEdit": "Editar el producto",
+  "sessionProductEditedInCatalogue": "sus condiciones se cambian en el catálogo de abonos y bonos",
   "sessionProductItem": "Vendido en caja como",
   "sessionProductItemNone": "No se vende en caja",
   "sessionProductItemTaken": "Otro producto activo ya se vende como este artículo.",
@@ -24375,14 +24409,17 @@
   "@standaloneUnitHour": {
     "description": "#4165 standalone invoice composer: standaloneUnitHour"
   },
+  "standaloneUnitHoursCount": "{count, plural, one{{count} hora} other{{count} horas}}",
   "standaloneUnitJob": "trabajo",
   "@standaloneUnitJob": {
     "description": "#4165 standalone invoice composer: standaloneUnitJob"
   },
+  "standaloneUnitJobsCount": "{count, plural, one{{count} trabajo} other{{count} trabajos}}",
   "standaloneUnitPiece": "unidad",
   "@standaloneUnitPiece": {
     "description": "#4165 standalone invoice composer: standaloneUnitPiece"
   },
+  "standaloneUnitPiecesCount": "{count, plural, one{{count} pieza} other{{count} piezas}}",
   "statementDeskBalanceCredit": "A favor: este importe es a su favor",
   "statementDeskBalanceOwed": "Debido: usted debe este importe",
   "statementDeskBalanceSettled": "Saldado: no se debe nada",
@@ -27655,8 +27692,10 @@
   "tillBasketEmpty": "Toque un artículo para empezar una venta.",
   "tillBasketTitle": "Cesta",
   "tillCashExact": "Importe exacto",
+  "tillCashExactAmount": "Exacto: {amount}",
   "tillCashGiven": "Efectivo entregado",
   "tillCashInvalid": "Introduzca el importe entregado como número.",
+  "tillCashQuick": "Importes rápidos",
   "tillCashReasonChange": "Cambio",
   "tillCashReasonCountDifference": "Diferencia de recuento",
   "tillCashReasonCountingError": "Error de recuento",
@@ -27760,7 +27799,7 @@
   "tillDrawerBanked": "Llevado al banco",
   "tillDrawerBankedAbove": "El importe al banco no puede superar el efectivo contado.",
   "tillDrawerBankedHelp": "La parte del efectivo contado que se lleva al banco. Déjelo vacío si no hay.",
-  "tillDrawerBreakdown": "Fondo {float}, ventas {sales}, entradas {paidIn}, salidas {paidOut}",
+  "tillDrawerBreakdown": "Fondo {float}, ventas en efectivo {sales}, entradas {paidIn}, salidas {paidOut}",
   "tillDrawerCashAction": "Entrada o salida de efectivo",
   "tillDrawerChoose": "¿En qué caja vender?",
   "tillDrawerCloseAction": "Contar y cerrar",
@@ -28010,6 +28049,7 @@
     "description": "#4371 the till journal screen"
   },
   "tillKeyInStock": "{quantity} en existencias",
+  "tillKeyPrice": "{amount} por {unit}",
   "tillKeysEmpty": "Todavía no hay nada que vender. Añada primero artículos en el stock.",
   "tillKeysTitle": "Teclas rápidas",
   "@tillKeysTitle": {
@@ -28085,6 +28125,7 @@
   "tillLayoutKindUnknown": "Un elemento que esta aplicación no conoce",
   "tillLayoutLoadNew": "Cargar el nuevo diseño",
   "tillLayoutNewPublished": "Hay un nuevo diseño publicado para esta caja.",
+  "tillLayoutNoItemKey": "Ninguna tecla del diseño de esta caja vende un artículo. Añada teclas de artículo al diseño (Caja, luego Diseño) o añada artículos en el stock.",
   "tillLayoutNoRoom": "No hay sitio libre para este elemento en esta cuadrícula.",
   "tillLayoutNothingToSell": "Este diseño no tiene ninguna tecla de artículo ni de categoría: la caja y su terminal conservan las teclas que crean a partir de sus artículos. ¿Publicarlo de todos modos?",
   "tillLayoutOrientationTall": "Vertical",
@@ -30464,6 +30505,7 @@
   "workspaceAddressLabel": "Dirección del espacio",
   "workspaceCodeCopied": "Copiado",
   "workspaceCodeCopy": "Copiar ID",
+  "workspaceCodeDemoNoQr": "En la demo, este código no hace unirse a nadie. Su propio espacio muestra el código QR que escanean sus coworkers.",
   "workspaceCodeEdit": "Cambiar el ID del espacio",
   "workspaceCodeExplainer": "Los coworkers escanean este código QR — o escriben el ID — para unirse a este espacio.",
   "workspaceCodeHint": "4–20 letras o dígitos, único",

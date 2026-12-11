@@ -3032,6 +3032,10 @@
       }
     }
   },
+  "billInvoiceCredited": "Gutgeschrieben",
+  "@billInvoiceCredited": {
+    "description": "Invoice balance: what the credit notes citing the invoice gave back"
+  },
   "billInvoicePaid": "Bereits bezahlt",
   "@billInvoicePaid": {
     "description": "Bill invoice card: validated instalments on a partially paid invoice"
@@ -4813,6 +4817,7 @@
   "counterSaleReference": "Terminal-Referenz {reference}",
   "counterSaleRefund": "Geld zurückgeben",
   "counterSaleRefundAmount": "Betrag (höchstens {left})",
+  "counterSaleRefundCardHint": "Der Verkauf wurde mit Karte bezahlt: Erstatten Sie das Geld am Zahlungsterminal und erfassen Sie es dann hier als Andere.",
   "counterSaleRefundDone": "Rückzahlung erfasst.",
   "counterSaleRefundInvalid": "Ein Betrag über null.",
   "counterSaleRefundSubmit": "Zurückgeben",
@@ -5427,6 +5432,7 @@
   "@demoEntryUnavailable": {
     "description": "#3235 demo visit: demoEntryUnavailable"
   },
+  "demoNewVersion": "Seit dem Öffnen dieser Seite wurde eine neue Version von DesKilo veröffentlicht. Laden Sie die Seite neu, um die Demo zu öffnen.",
   "demoOrganisationBody": "Diese Demo ist eine Organisation: {organisation}, mit Häusern in {countries, plural, one{{countries} Land} other{{countries} Ländern}} und {currencies, plural, one{{currencies} Währung} other{{currencies} Währungen}}. Jedes Haus behält die Regeln seines Landes und seine eigene Währung; nichts wird über sie hinweg addiert.",
   "@demoOrganisationBody": {
     "description": "#4009 the Demo first-run card: the Demo is one organisation of houses in several countries and currencies.",
@@ -5475,6 +5481,7 @@
   "demoProviderPageNoAnswer": "Der Anbieter antwortet nicht",
   "demoProviderPagePay": "Bezahlen",
   "demoProviderPageTitle": "Zahlungsseite (Demonstration)",
+  "demoReloadPage": "Neu laden",
   "demoSessionBadge": "Demo",
   "@demoSessionBadge": {
     "description": "#1375 demo session: demoSessionBadge"
@@ -5840,6 +5847,7 @@
   "devicePairingLastContact": "Letzter Kontakt: {when}",
   "devicePairingLayoutOver": "Das Layout seiner Kasse ist größer, als ein Terminal zeigt ({pages, plural, one{{pages} Seite} other{{pages} Seiten}}, {keys, plural, one{{keys} Taste} other{{keys} Tasten}} je Seite): das Terminal behält sein letztes Layout.",
   "devicePairingNeedsFirmware": "Dieses Gerät braucht die neue Firmware, bevor es verbunden werden kann.",
+  "devicePairingNetworkByUsb": "Dieses Terminal erhält sein WLAN nur über sein USB-Kabel: Ist es noch nicht in Ihrem Netzwerk, schließen Sie es per USB an einen Computer an und führen Sie zuerst das Einrichtungswerkzeug der Kasse aus. Der Verbindungscode funktioniert, sobald das Terminal online ist.",
   "devicePairingNoContact": "Noch kein Kontakt",
   "devicePairingNoTill": "Legen Sie zuerst eine Kasse an: Ein Gerät dient einer Kasse.",
   "devicePairingNone": "Mit diesem Unternehmen ist noch kein Kassenterminal verbunden.",
@@ -5886,6 +5894,7 @@
   "devicePairingTitle": "Geräte",
   "devicePairingType": "Code eintippen",
   "devicePairingTypeHelper": "Die 10 Zeichen neben dem QR-Code des Terminals, zum Beispiel 3DNGP-UN9CG.",
+  "devicePairingUsbHost": "Dieses Terminal verbindet sich per USB, über die App auf dem Computer, an den es angeschlossen ist. Diese Verbindung wird gerade gebaut: Bis dahin wird kein Verbindungscode vergeben, da das Terminal ihn nicht verwenden könnte.",
   "devicePairingWithdraw": "Code zurückziehen",
   "devicePairingWrongFingerprint": "Der Fingerabdruck passt nicht zu diesem Gerät.",
   "devicesColBoard": "Platine",
@@ -12302,6 +12311,8 @@
   "@invoicingLegalNotes": {
     "description": "#3587 the collapsed line holding the legal notices"
   },
+  "invoicingMonthCreditNotes": "{count, plural, one{1 Gutschrift {amount}} other{{count} Gutschriften {amount}}}",
+  "invoicingMonthInvoices": "{count, plural, one{1 Rechnung {amount}} other{{count} Rechnungen {amount}}}",
   "invoicingMoreHow": "So funktioniert die Abrechnung",
   "@invoicingMoreHow": {
     "description": "#3587 More menu"
@@ -14728,9 +14739,12 @@
   "meMeetingEndsAt": "Ende {time}",
   "meMeetingFromTo": "{from} – {to}",
   "meMeetingGone": "Dieses Treffen gibt es nicht mehr: Es wurde inzwischen abgesagt oder entfernt.",
+  "meMeetingGuestInvitationsCap": "{name} hat schon so viele Ihrer Einladungen offen, wie möglich. Warten Sie auf die Antworten, bevor Sie die Person erneut einladen.",
   "meMeetingGuestSearch": "Nach Namen suchen",
   "meMeetingGuestUnavailable": "Einer der Gäste kann nicht mehr eingeladen werden. Entfernen Sie ihn und speichern Sie erneut.",
+  "meMeetingGuestUnavailableNamed": "{name} kann nicht mehr eingeladen werden. Entfernen Sie die Person und speichern Sie erneut.",
   "meMeetingGuests": "Gäste",
+  "meMeetingGuestsDropped": "Gespeichert. Nicht mehr eingeladen, da sie keine Einladungen mehr annehmen: {names}.",
   "meMeetingLink": "Link zum Teilnehmen",
   "meMeetingLinkHelp": "Eine Adresse, die mit https:// beginnt, oder nichts",
   "meMeetingLinkHttps": "Der Link beginnt mit https://.",
@@ -18600,10 +18614,14 @@
   "quoteFieldValidUntil": "Gültig bis",
   "quoteIncomplete": "Das Angebot ist noch nicht vollständig: {missing}.",
   "quoteIssuerRecordsNote": "Sie halten diese Antwort als Aussteller fest. Sie ist nicht die Unterschrift des Kunden und berechnet nichts.",
+  "quoteLineComesTo": "{line} = {amount}",
+  "quoteLineReading": "{quantity} × {price}",
+  "quoteLineWithDetail": "{description}: {detail}",
   "quoteMakeOrder": "Auftrag anlegen",
   "@quoteMakeOrder": {
     "description": "sales orders: an order made from an accepted quote (#4623 SO2)"
   },
+  "quoteNetSoFar": "Vor MwSt.: {amount}",
   "quoteNewTitle": "Neues Angebot",
   "quoteNoCustomers": "Legen Sie zuerst einen Rechnungskunden an: ein Angebot gilt einem solchen.",
   "quoteNotAllowedAction": "Sie dürfen das mit Angeboten in diesem Unternehmen nicht tun.",
@@ -18619,6 +18637,8 @@
   "quoteRevisionsTitle": "Revisionen",
   "quoteSaveDraft": "Entwurf speichern",
   "quoteSend": "Senden",
+  "quoteSendSavedBody": "Es geht mit diesen Positionen hinaus:",
+  "quoteSendSavedTitle": "Angebot im zuletzt gespeicherten Stand senden?",
   "quoteSentAs": "Gesendet als {reference}. Diese Revision ändert sich nie.",
   "quoteSourceEmail": "Per E-Mail",
   "quoteSourceOther": "Sonstiges",
@@ -19801,6 +19821,10 @@
   "@reportFieldMeaningCreditNote": {
     "description": "#966 report guide: meaning of credit_note"
   },
+  "reportFieldMeaningCredited": "Was die Gutschriften abgezogen haben, sobald etwas gutgeschrieben ist",
+  "@reportFieldMeaningCredited": {
+    "description": "#4892 report guide: meaning of credited"
+  },
   "reportFieldMeaningCurrency": "Der ISO-Code der Währung, etwa EUR oder CAD",
   "@reportFieldMeaningCurrency": {
     "description": "#3851 report guide: meaning of currency"
@@ -19857,6 +19881,10 @@
   "reportFieldMeaningNumber": "Die Nummer des Dokuments",
   "@reportFieldMeaningNumber": {
     "description": "#966 report guide: meaning of number"
+  },
+  "reportFieldMeaningPaidSoFar": "Was bisher bezahlt wurde, sobald etwas bezahlt ist",
+  "@reportFieldMeaningPaidSoFar": {
+    "description": "#4892 report guide: meaning of paid_so_far"
   },
   "reportFieldMeaningPaymentReference": "Der Verwendungszweck",
   "@reportFieldMeaningPaymentReference": {
@@ -19948,6 +19976,10 @@
   "reportFieldMeaningRefundTotal": "Der erstattete Betrag",
   "@reportFieldMeaningRefundTotal": {
     "description": "#966 report guide: meaning of refund_total"
+  },
+  "reportFieldMeaningRemainingToPay": "Was noch zu zahlen ist, sobald etwas bezahlt oder gutgeschrieben ist",
+  "@reportFieldMeaningRemainingToPay": {
+    "description": "#4892 report guide: meaning of remaining_to_pay"
   },
   "reportFieldMeaningReplaces": "Die Nummer der ersetzten Rechnung",
   "@reportFieldMeaningReplaces": {
@@ -20509,6 +20541,7 @@
     "description": "Extend flow: picked time not after the current end (#574)"
   },
   "reservationLimitError": "Reservierungslimit erreicht — Sie halten bereits die maximale Zahl offener Reservierungen.",
+  "reservationNotUsedRequestButton": "Nicht genutzt? Aus der Abrechnung nehmen lassen",
   "reservationNoteCheckedOutAt": "Abgeschlossen: ausgecheckt um {time}.",
   "@reservationNoteCheckedOutAt": {
     "placeholders": {
@@ -21890,6 +21923,7 @@
   "sessionProductCategories": "Abgedeckte Leistungskategorien",
   "sessionProductCategoriesHint": "Keine gewählt: jede Terminleistung.",
   "sessionProductEdit": "Produkt bearbeiten",
+  "sessionProductEditedInCatalogue": "seine Bedingungen werden im Katalog der Mitgliedschaften und Karten geändert",
   "sessionProductItem": "An der Kasse verkauft als",
   "sessionProductItemNone": "Nicht an der Kasse verkauft",
   "sessionProductItemTaken": "Ein anderes aktives Produkt wird bereits als dieser Artikel verkauft.",
@@ -24375,14 +24409,17 @@
   "@standaloneUnitHour": {
     "description": "#4165 standalone invoice composer: standaloneUnitHour"
   },
+  "standaloneUnitHoursCount": "{count, plural, one{{count} Stunde} other{{count} Stunden}}",
   "standaloneUnitJob": "Pauschale",
   "@standaloneUnitJob": {
     "description": "#4165 standalone invoice composer: standaloneUnitJob"
   },
+  "standaloneUnitJobsCount": "{count, plural, one{{count} Auftrag} other{{count} Aufträge}}",
   "standaloneUnitPiece": "Stück",
   "@standaloneUnitPiece": {
     "description": "#4165 standalone invoice composer: standaloneUnitPiece"
   },
+  "standaloneUnitPiecesCount": "{count, plural, one{{count} Stück} other{{count} Stück}}",
   "statementDeskBalanceCredit": "Guthaben: dieser Betrag steht Ihnen zu",
   "statementDeskBalanceOwed": "Geschuldet: Sie schulden diesen Betrag",
   "statementDeskBalanceSettled": "Ausgeglichen: nichts ist offen",
@@ -27655,8 +27692,10 @@
   "tillBasketEmpty": "Tippen Sie auf einen Artikel, um einen Verkauf zu beginnen.",
   "tillBasketTitle": "Warenkorb",
   "tillCashExact": "Passend",
+  "tillCashExactAmount": "Passend: {amount}",
   "tillCashGiven": "Gegeben",
   "tillCashInvalid": "Geben Sie den gegebenen Betrag als Zahl ein.",
+  "tillCashQuick": "Schnellbeträge",
   "tillCashReasonChange": "Wechselgeld",
   "tillCashReasonCountDifference": "Zähldifferenz",
   "tillCashReasonCountingError": "Zählfehler",
@@ -27760,7 +27799,7 @@
   "tillDrawerBanked": "Zur Bank gebracht",
   "tillDrawerBankedAbove": "Der Bankbetrag darf das gezählte Bargeld nicht übersteigen.",
   "tillDrawerBankedHelp": "Der Teil des gezählten Bargelds, der zur Bank gebracht wird. Leer lassen, wenn nichts.",
-  "tillDrawerBreakdown": "Wechselgeld {float}, Verkäufe {sales}, Einlagen {paidIn}, Entnahmen {paidOut}",
+  "tillDrawerBreakdown": "Wechselgeld {float}, Barverkäufe {sales}, Einlagen {paidIn}, Entnahmen {paidOut}",
   "tillDrawerCashAction": "Einlage oder Entnahme",
   "tillDrawerChoose": "An welcher Kasse verkaufen?",
   "tillDrawerCloseAction": "Zählen und schließen",
@@ -28010,6 +28049,7 @@
     "description": "#4371 the till journal screen"
   },
   "tillKeyInStock": "{quantity} auf Lager",
+  "tillKeyPrice": "{amount} pro {unit}",
   "tillKeysEmpty": "Es gibt noch nichts zu verkaufen. Legen Sie zuerst Artikel im Lager an.",
   "tillKeysTitle": "Schnelltasten",
   "@tillKeysTitle": {
@@ -28085,6 +28125,7 @@
   "tillLayoutKindUnknown": "Ein Element, das diese App nicht kennt",
   "tillLayoutLoadNew": "Neues Layout laden",
   "tillLayoutNewPublished": "Für diese Kasse ist ein neues Layout veröffentlicht.",
+  "tillLayoutNoItemKey": "Keine Taste im Layout dieser Kasse verkauft einen Artikel. Fügen Sie dem Layout Artikeltasten hinzu (Kasse, dann Layout) oder legen Sie Artikel im Lager an.",
   "tillLayoutNoRoom": "Auf diesem Raster ist kein freier Platz für dieses Element.",
   "tillLayoutNothingToSell": "Dieses Layout hat keine Artikel- und keine Kategorietaste: Die Kasse und ihr Gerät behalten die Tasten, die sie aus Ihren Artikeln bilden. Trotzdem veröffentlichen?",
   "tillLayoutOrientationTall": "Hoch",
@@ -30464,6 +30505,7 @@
   "workspaceAddressLabel": "Adresse des Workspace",
   "workspaceCodeCopied": "Kopiert",
   "workspaceCodeCopy": "ID kopieren",
+  "workspaceCodeDemoNoQr": "In der Demo tritt mit diesem Code niemand bei. Ihr eigener Bereich zeigt den QR-Code, den Ihre Coworker scannen.",
   "workspaceCodeEdit": "Workspace-ID ändern",
   "workspaceCodeExplainer": "Coworker scannen diesen QR-Code — oder tippen die ID ein — um diesem Workspace beizutreten.",
   "workspaceCodeHint": "4–20 Buchstaben oder Ziffern, eindeutig",

@@ -898,6 +898,7 @@ A till board is the small screen at the counter that takes payments. You connect
 - Only the business's owner gets a code, approves a board or removes one. Whoever may open the settings sees the list.
 - **Remove** ends a board's connection to the business. To use it again, connect it with a new code.
 - Typing the code beside the QR (where there is no camera) shows which board it is; to connect it, scan its QR code. A board whose QR code is not accepted for connecting needs the new firmware first.
+- A board that connects over USB, through the app on the computer it is plugged into (the Elecrow CrowPanel Advance 10.1 for now), is named when it is scanned and gets no connection code: that connection is being built, and the board could not use a code until then.
 - A code a wrong board presents too often is used up (5 times by default). Both numbers are in the business settings: **Board connection code: minutes** and **Board connection code: attempts**.
 - A board sells only for a cashier who authorized it, in their own sign-in. **Board cashier: minutes** (30 by default) is how long one authorization lasts, never longer than the cashier's sign-in; signing out ends it.
 - **Sell on a till board.** In **Tills and drawers**, **Till boards** lists the connected boards for whoever may sell. A board that **Asks for a cashier** offers **Sell on this board as me**: from then on it sells in your name, until the time shown (**You sell on it until** …). **End** stops it; the board keeps its basket and asks for a cashier again. In **Devices**, each board says who sells on it and until when, and the owner can **End** it.
@@ -1312,7 +1313,7 @@ You want members to check in by tapping a card, with no phone.
 - The badge manager also lets you issue a **New badge**, **Revoke** one, and **Save as PDF** for printing. A revoked badge can be deleted for good.
 - **Signs me in** is off by default: a badge that checks you in does not log you in until the member chooses to.
 - Each member can also make their own badge in their personal settings.
-- Badge sign-in security: failed PIN attempts across all cards of the workspace share a ceiling, 50 by default during the badge lockout window (15 minutes by default). Workspace settings → Security lets an owner tighten the ceiling to 1–50. Reaching it pauses badge sign-in until attempts leave that window and sends the owners an alert in Events. Other workspaces keep working. The setup questionnaire records the chosen ceiling as an answer to enter in the app.
+- Badge sign-in security: failed PIN attempts across all cards of the workspace share a ceiling, 50 by default during the badge lockout window (15 minutes by default). Workspace settings → Security lets an owner tighten the ceiling to 1–50. Reaching it pauses badge sign-in until attempts leave that window and sends the owners an alert in Events. Other workspaces keep working.
 - When you manage a member’s badges, a notice asks for a PIN refresh if its recorded length is below the current minimum or its length is unknown because it was set before length tracking. Older PINs keep working until their owner changes them; the badge manager never reveals the PIN or its hash.
 
 **See also:** [A wall tablet for check-in](help:user.kiosk.mode)

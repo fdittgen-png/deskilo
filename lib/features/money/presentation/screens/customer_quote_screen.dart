@@ -19,6 +19,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/failure/app_failure.dart';
+import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -27,6 +28,7 @@ import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/kit/bottom_action_bar.dart';
 import '../../../../core/ui/kit/page_more_menu.dart';
 import '../../../../core/ui/kit/page_title.dart';
+import '../../../../core/ui/open_modal.dart';
 import '../../application/customer_quote_commands.dart';
 import '../../domain/customer_order.dart' show OrderRefusal;
 import '../../domain/customer_quote.dart';
@@ -116,7 +118,7 @@ class _CustomerQuoteScreenState extends ConsumerState<CustomerQuoteScreen> {
   }) async {
     final done = convert
         ? await QuoteConversion.show(context, workspaceId: workspaceId, quote: quote)
-        : await QuoteDecisionSheet.show(context, ref, workspaceId: workspaceId, quote: quote);
+        : await QuoteDecisionSheet.show(context, workspaceId: workspaceId, quote: quote);
     if (!done || !mounted) return;
     ref
       ..invalidate(customerQuotesProvider(workspaceId))
@@ -156,6 +158,43 @@ class _CustomerQuoteScreenState extends ConsumerState<CustomerQuoteScreen> {
     ];
   }
 
+  /// #4817 -- whether the person sends [draft] as last saved, having read the lines that go out.
+  Future<bool> _confirmSend(QuoteRevision draft) async {
+    final l10n = context.l10n;
+    final format = appFormatOf(context);
+    final currency = draft.totals?.currency ?? format.currencyCode;
+    final yes = await showAppDialog<bool>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        key: const ValueKey('quote-send-question'),
+        scrollable: true,
+        title: Text(l10n.quoteSendSavedTitle),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(l10n.quoteSendSavedBody),
+            for (final line in draft.lines)
+              Text(l10n.quoteLineWithDetail(line.description, quoteLineText(l10n, format, line, currency))),
+          ],
+        ),
+        actions: [
+          TextButton(
+            key: const ValueKey('quote-send-cancel'),
+            onPressed: () => Navigator.of(dialog).pop(false),
+            child: Text(MaterialLocalizations.of(dialog).cancelButtonLabel),
+          ),
+          FilledButton(
+            key: const ValueKey('quote-send-confirm'),
+            onPressed: () => Navigator.of(dialog).pop(true),
+            child: Text(l10n.quoteSend),
+          ),
+        ],
+      ),
+    );
+    return yes ?? false;
+  }
+
   /// What the issuer does now, the main action last: a draft is edited and
   /// sent, a sent quote gets its answer, an accepted one becomes an order or
   /// is invoiced, one with an order opens it, an invoiced one opens its invoice.
@@ -179,8 +218,10 @@ class _CustomerQuoteScreenState extends ConsumerState<CustomerQuoteScreen> {
         filled(
           'quote-send',
           l10n.quoteSend,
-          () => unawaited(
-            _run(
+          () => unawaited(() async {
+            // #4817 -- the page sends the draft as last saved: it says so, with the lines that go out
+            if (!await _confirmSend(draft)) return;
+            await _run(
               workspaceId,
               (c) => c.send(
                 workspaceId,
@@ -188,8 +229,8 @@ class _CustomerQuoteScreenState extends ConsumerState<CustomerQuoteScreen> {
                 revision: draft.revision,
                 version: draft.draftVersion,
               ),
-            ),
-          ),
+            );
+          }()),
         ),
       ],
       if (draft == null && quote.status == QuoteStatus.sent)

@@ -5322,6 +5322,9 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get billInvoiceCredited => 'Abonado';
+
+  @override
   String get billInvoicePaid => 'Pagado hasta ahora';
 
   @override
@@ -8771,6 +8774,10 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get counterSaleRefundCardHint =>
+      'La venta se pagó con tarjeta: devuelva el dinero en el terminal de pago y regístrelo aquí como Otro.';
+
+  @override
   String get counterSaleRefundDone => 'Devolución registrada.';
 
   @override
@@ -9620,6 +9627,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'La demo no está disponible en este espacio.';
 
   @override
+  String get demoNewVersion =>
+      'Se ha publicado una nueva versión de DesKilo desde que se abrió esta página. Recargue la página para abrir la demo.';
+
+  @override
   String demoOrganisationBody(
     String organisation,
     int countries,
@@ -9672,6 +9683,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get demoProviderPageTitle => 'Página de pago (demostración)';
+
+  @override
+  String get demoReloadPage => 'Recargar';
 
   @override
   String get demoSessionBadge => 'Demo';
@@ -10061,6 +10075,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Este dispositivo necesita el nuevo firmware antes de poder conectarse.';
 
   @override
+  String get devicePairingNetworkByUsb =>
+      'Este terminal recibe su red wifi solo por su cable USB: si aún no está en su red, conéctelo a un ordenador por USB y ejecute primero la herramienta de configuración de la caja. El código de conexión funciona una vez que el terminal está en línea.';
+
+  @override
   String get devicePairingNoContact => 'Aún sin contacto';
 
   @override
@@ -10260,6 +10278,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get devicePairingTypeHelper =>
       'Los 10 caracteres junto al código QR del terminal, por ejemplo 3DNGP-UN9CG.';
+
+  @override
+  String get devicePairingUsbHost =>
+      'Este terminal se conecta por USB, a través de la aplicación del ordenador al que está enchufado. Esa conexión se está preparando: hasta entonces no se da ningún código de conexión, ya que el terminal no podría usarlo.';
 
   @override
   String get devicePairingWithdraw => 'Retirar el código';
@@ -21138,6 +21160,28 @@ class AppLocalizationsEs extends AppLocalizations {
   String get invoicingLegalNotes => 'Avisos legales';
 
   @override
+  String invoicingMonthCreditNotes(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count notas de crédito $amount',
+      one: '1 nota de crédito $amount',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String invoicingMonthInvoices(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count facturas $amount',
+      one: '1 factura $amount',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get invoicingMoreHow => 'Cómo funciona la facturación';
 
   @override
@@ -25379,6 +25423,11 @@ class AppLocalizationsEs extends AppLocalizations {
       'Esta reunión ya no está: se canceló o se eliminó mientras tanto.';
 
   @override
+  String meMeetingGuestInvitationsCap(String name) {
+    return '$name ya tiene tantas invitaciones suyas pendientes de respuesta como es posible. Espere sus respuestas antes de invitarle de nuevo.';
+  }
+
+  @override
   String get meMeetingGuestSearch => 'Buscar por nombre';
 
   @override
@@ -25386,7 +25435,17 @@ class AppLocalizationsEs extends AppLocalizations {
       'Uno de los invitados ya no puede ser invitado. Quítelo y guarde de nuevo.';
 
   @override
+  String meMeetingGuestUnavailableNamed(String name) {
+    return 'Ya no se puede invitar a $name. Quítela y guarde de nuevo.';
+  }
+
+  @override
   String get meMeetingGuests => 'Invitados';
+
+  @override
+  String meMeetingGuestsDropped(String names) {
+    return 'Guardado. Ya no están invitados, porque ya no aceptan invitaciones: $names.';
+  }
 
   @override
   String get meMeetingLink => 'Enlace para unirse';
@@ -32723,7 +32782,27 @@ class AppLocalizationsEs extends AppLocalizations {
       'Usted registra esta respuesta como emisor. No es la firma del cliente y no factura nada.';
 
   @override
+  String quoteLineComesTo(String line, String amount) {
+    return '$line = $amount';
+  }
+
+  @override
+  String quoteLineReading(String quantity, String price) {
+    return '$quantity × $price';
+  }
+
+  @override
+  String quoteLineWithDetail(String description, String detail) {
+    return '$description: $detail';
+  }
+
+  @override
   String get quoteMakeOrder => 'Crear el pedido';
+
+  @override
+  String quoteNetSoFar(String amount) {
+    return 'Antes de IVA: $amount';
+  }
 
   @override
   String get quoteNewTitle => 'Nuevo presupuesto';
@@ -32770,6 +32849,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get quoteSend => 'Enviar';
+
+  @override
+  String get quoteSendSavedBody => 'Se envía con estas líneas:';
+
+  @override
+  String get quoteSendSavedTitle =>
+      '¿Enviar el presupuesto tal como se guardó por última vez?';
 
   @override
   String quoteSentAs(String reference) {
@@ -34715,6 +34801,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get reportFieldMeaningCreditNote => 'Verdadero en una nota de crédito';
 
   @override
+  String get reportFieldMeaningCredited =>
+      'Lo que han descontado las facturas rectificativas, en cuanto hay alguna';
+
+  @override
   String get reportFieldMeaningCurrency =>
       'El código ISO de la moneda, por ejemplo EUR o CAD';
 
@@ -34763,6 +34853,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get reportFieldMeaningNumber => 'El número del documento';
+
+  @override
+  String get reportFieldMeaningPaidSoFar =>
+      'Lo pagado hasta ahora, en cuanto se ha pagado algo';
 
   @override
   String get reportFieldMeaningPaymentReference =>
@@ -34856,6 +34950,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get reportFieldMeaningRefundTotal => 'El importe reembolsado';
+
+  @override
+  String get reportFieldMeaningRemainingToPay =>
+      'Lo que queda por pagar, en cuanto se ha pagado o abonado algo';
 
   @override
   String get reportFieldMeaningReplaces =>
@@ -35404,6 +35502,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get reservationLimitError =>
       'Límite de reservas alcanzado — ya tiene el máximo de reservas abiertas.';
+
+  @override
+  String get reservationNotUsedRequestButton =>
+      '¿No la usó? Pedir que se quite de la factura';
 
   @override
   String reservationNoteCheckedOutAt(String time) {
@@ -37378,6 +37480,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sessionProductEdit => 'Editar el producto';
+
+  @override
+  String get sessionProductEditedInCatalogue =>
+      'sus condiciones se cambian en el catálogo de abonos y bonos';
 
   @override
   String get sessionProductItem => 'Vendido en caja como';
@@ -42278,10 +42384,55 @@ class AppLocalizationsEs extends AppLocalizations {
   String get standaloneUnitHour => 'hora';
 
   @override
+  String standaloneUnitHoursCount(num count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString horas',
+      one: '$countString hora',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get standaloneUnitJob => 'trabajo';
 
   @override
+  String standaloneUnitJobsCount(num count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString trabajos',
+      one: '$countString trabajo',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get standaloneUnitPiece => 'unidad';
+
+  @override
+  String standaloneUnitPiecesCount(num count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString piezas',
+      one: '$countString pieza',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get statementDeskBalanceCredit =>
@@ -47748,10 +47899,18 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tillCashExact => 'Importe exacto';
 
   @override
+  String tillCashExactAmount(String amount) {
+    return 'Exacto: $amount';
+  }
+
+  @override
   String get tillCashGiven => 'Efectivo entregado';
 
   @override
   String get tillCashInvalid => 'Introduzca el importe entregado como número.';
+
+  @override
+  String get tillCashQuick => 'Importes rápidos';
 
   @override
   String get tillCashReasonChange => 'Cambio';
@@ -48086,7 +48245,7 @@ class AppLocalizationsEs extends AppLocalizations {
     String paidIn,
     String paidOut,
   ) {
-    return 'Fondo $float, ventas $sales, entradas $paidIn, salidas $paidOut';
+    return 'Fondo $float, ventas en efectivo $sales, entradas $paidIn, salidas $paidOut';
   }
 
   @override
@@ -48540,6 +48699,11 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String tillKeyPrice(String amount, String unit) {
+    return '$amount por $unit';
+  }
+
+  @override
   String get tillKeysEmpty =>
       'Todavía no hay nada que vender. Añada primero artículos en el stock.';
 
@@ -48697,6 +48861,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get tillLayoutNewPublished =>
       'Hay un nuevo diseño publicado para esta caja.';
+
+  @override
+  String get tillLayoutNoItemKey =>
+      'Ninguna tecla del diseño de esta caja vende un artículo. Añada teclas de artículo al diseño (Caja, luego Diseño) o añada artículos en el stock.';
 
   @override
   String get tillLayoutNoRoom =>
@@ -52305,6 +52473,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get workspaceCodeCopy => 'Copiar ID';
+
+  @override
+  String get workspaceCodeDemoNoQr =>
+      'En la demo, este código no hace unirse a nadie. Su propio espacio muestra el código QR que escanean sus coworkers.';
 
   @override
   String get workspaceCodeEdit => 'Cambiar el ID del espacio';

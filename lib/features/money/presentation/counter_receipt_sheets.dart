@@ -109,11 +109,13 @@ Future<String?> showCounterCorrectSheet(
 }
 
 /// Money given back against [correction]: an amount (never above what it still credits), in cash or another way.
+/// #4820 -- [paidByCard]: the sale was paid by card, so the money goes back on the terminal and is recorded as Other.
 Future<bool> showCounterRefundSheet(
   BuildContext context, {
   required CounterBookReceipt correction,
   required Future<void> Function(String requestId, CounterRefundPart part) refund,
   String? tillId,
+  bool paidByCard = false,
 }) {
   final l10n = context.l10n;
   final format = appFormatOf(context);
@@ -121,7 +123,7 @@ Future<bool> showCounterRefundSheet(
   final left = correction.refundLeftMinor;
   final fields = FormControllers({_amountField: ''});
   final ids = _RequestIds();
-  var kind = 'cash';
+  var kind = paidByCard ? 'other' : 'cash';
   return showAppFormSheet(
     context,
     AppFormSheet(
@@ -140,6 +142,10 @@ Future<bool> showCounterRefundSheet(
       },
       builder: (context, refresh) => [
         Text(l10n.counterSaleRefunded(money.formatMinor(correction.refundedMinor), money.formatMinor(correction.totalMinor))),
+        if (paidByCard) ...[
+          const FormGap.small(),
+          Text(l10n.counterSaleRefundCardHint, key: const ValueKey('counter-refund-card-hint')),
+        ],
         const FormGap(),
         AppChoiceChips<String>(
           key: const ValueKey('counter-refund-kind'),

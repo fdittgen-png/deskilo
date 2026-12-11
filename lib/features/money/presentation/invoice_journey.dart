@@ -103,6 +103,10 @@ typedef InvoiceJourneyFacts = ({
 
   /// Whether a write-off of the remainder is pending its quorum.
   bool writeoffPending,
+
+  /// #4892 — the documents the invoice's credit notes are read from (#4558):
+  /// what they credited is no longer owed, nor reminded.
+  Iterable<Invoice> credits,
 });
 
 /// The facts of an invoice no payment event mentions.
@@ -111,6 +115,19 @@ const InvoiceJourneyFacts noJourneyFacts = (
   recordedForMemberCents: 0,
   registeredCents: 0,
   writeoffPending: false,
+  credits: <Invoice>[],
+);
+
+/// [facts] with the documents [all] the invoice's credit notes are read from.
+InvoiceJourneyFacts withCredits(
+  InvoiceJourneyFacts facts,
+  Iterable<Invoice> all,
+) => (
+  declaredCents: facts.declaredCents,
+  recordedForMemberCents: facts.recordedForMemberCents,
+  registeredCents: facts.registeredCents,
+  writeoffPending: facts.writeoffPending,
+  credits: all,
 );
 
 /// Reads the [InvoiceJourneyFacts] of [invoice] out of the workspace's
@@ -165,6 +182,7 @@ InvoiceJourneyFacts journeyFactsOf(
     recordedForMemberCents: recordedForMember,
     registeredCents: registered,
     writeoffPending: writeoffPending,
+    credits: const <Invoice>[],
   );
 }
 
@@ -290,7 +308,7 @@ class InvoiceJourney {
     String replacedByNumber = '',
   }) {
     final lifecycle = invoiceLifecycleOf(invoice, match);
-    final remaining = invoiceRemainingCents(invoice, match);
+    final remaining = invoiceRemainingCents(invoice, match, all: facts.credits);
     final settled = invoice.settledByInvoiceId != null &&
         (lifecycle == InvoiceLifecycle.open ||
             lifecycle == InvoiceLifecycle.partiallyPaid);
@@ -362,17 +380,12 @@ class InvoiceJourney {
   }
 }
 
-/// #1913 — what is still owed on [invoice]: the whole total while open or
-/// while a payment awaits validation (a pending payment does not make
-/// the balance disappear), the remainder after a confirmed partial
-/// payment, nothing once paid, cancelled or refunded. The journey, the
-/// reminder message and the server's `invoice_dunning_state` agree.
-int invoiceRemainingCents(Invoice invoice, InvoiceMatch? match) =>
-    switch (invoiceLifecycleOf(invoice, match)) {
-      InvoiceLifecycle.open ||
-      InvoiceLifecycle.awaitingValidation =>
-        invoice.totalCents,
-      InvoiceLifecycle.partiallyPaid =>
-        invoice.totalCents - (match?.paidCents ?? 0),
-      _ => 0,
-    };
+/// #1913 — what is still owed on [invoice], as [invoiceBalanceOf] says it
+/// (#4854): the journey, the reminder message and the server's
+/// `invoice_dunning_state` agree. #4892 — [all] holds its credit notes: a
+/// credited part is not owed, and a fully credited invoice is not reminded.
+int invoiceRemainingCents(
+  Invoice invoice,
+  InvoiceMatch? match, {
+  Iterable<Invoice> all = const [],
+}) => invoiceBalanceOf(invoice, match, all: all).remainingCents;

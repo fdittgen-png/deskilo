@@ -13,4 +13,8 @@ Future<void> readDocumentPolicies(WidgetRef ref) async {
   await readPolicy(ref, invoicePdfTemplateProvider, invoicePdfTemplateProvider.future);
   await readPolicy(ref, dunningRulesProvider, dunningRulesProvider.future);
   await readPolicy(ref, documentPaymentTermProfilesProvider, documentPaymentTermProfilesProvider.future);
+  // #4892 — and the archive and its matches a document's balance is read
+  // from (`invoiceBalanceFor`): what was paid and credited is printed as read.
+  await readPolicy(ref, invoicesProvider, invoicesProvider.future);
+  await readPolicy(ref, invoiceMatchesProvider, invoiceMatchesProvider.future);
 }

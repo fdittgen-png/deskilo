@@ -26,6 +26,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/pump_app.dart';
 import '../../helpers/test_clock.dart';
+import '../../helpers/until_true.dart';
 
 final _l10n = lookupAppLocalizations(const Locale('en'));
 
@@ -154,6 +155,11 @@ Future<void> _show(
 
 ProviderContainer _container(WidgetTester tester) =>
     ProviderScope.containerOf(tester.element(find.byType(MyReservationsBody)));
+
+MyReservationsComposition? _shown(
+  ProviderContainer container,
+  MyReservationsQuery query,
+) => container.read(myReservationsComposerProvider(query)).value;
 
 void main() {
   final today9 = DateTime(kTestNow.year, kTestNow.month, kTestNow.day, 9);
@@ -407,7 +413,10 @@ void main() {
         hosts.failure['inst-a'] = TimeoutException('network down');
         container.invalidate(myReservationsComposerProvider(query));
         await container.read(myReservationsComposerProvider(query).future);
-        await pumpEventQueue();
+        await untilTrue(
+          () => _shown(container, query)?.slotOf('inst-a')?.state == MyReservationsSlotState.failed,
+          reason: 'the outage is shown',
+        );
         var slot = container
             .read(myReservationsComposerProvider(query))
             .value!
@@ -437,7 +446,10 @@ void main() {
           ['a1'],
           reason: 'what it showed stays while it is read again',
         );
-        await pumpEventQueue();
+        await untilTrue(
+          () => _shown(container, query)?.slotOf('inst-a')?.state == MyReservationsSlotState.read,
+          reason: 'the host is read again',
+        );
         slot = container
             .read(myReservationsComposerProvider(query))
             .value!
@@ -467,7 +479,10 @@ void main() {
       );
       container.invalidate(myReservationsComposerProvider(query));
       await container.read(myReservationsComposerProvider(query).future);
-      await pumpEventQueue();
+      await untilTrue(
+        () => _shown(container, query)?.slotOf('inst-a')?.state == MyReservationsSlotState.failed,
+        reason: 'the refusal is shown',
+      );
       final composition = container
           .read(myReservationsComposerProvider(query))
           .value!;
@@ -498,7 +513,8 @@ void main() {
         );
         addTearDown(sub.close);
         await container.read(myReservationsComposerProvider(query).future);
-        await pumpEventQueue();
+        await untilTrue(() => _shown(container, query)?.visible.length == 3,
+            reason: 'both hosts answered');
         expect(
           container.read(myReservationsComposerProvider(query)).value!.visible,
           hasLength(3),
@@ -513,7 +529,8 @@ void main() {
         hosts.held['inst-a'] = Completer();
         container.invalidate(myReservationsSourcesProvider);
         await container.read(myReservationsComposerProvider(query).future);
-        await pumpEventQueue();
+        await untilTrue(() => _shown(container, query)?.slotOf('inst-b') == null,
+            reason: 'the host no longer named leaves');
         final composition = container
             .read(myReservationsComposerProvider(query))
             .value!;
@@ -547,10 +564,20 @@ void main() {
           (_, _) {},
         );
         addTearDown(sub.close);
+        final signedIn = container.listen(sessionStateProvider, (_, _) {});
+        addTearDown(signedIn.close);
         session.add('person-1');
-        await pumpEventQueue();
+        await untilTrue(
+          () => container.read(sessionStateProvider).value == 'person-1',
+          reason: 'the first account signs in',
+        );
         await container.read(myReservationsComposerProvider(query).future);
-        await pumpEventQueue();
+        await untilTrue(
+          () =>
+              _shown(container, query)?.principal == 'person-1' &&
+              _shown(container, query)!.visible.length == 1,
+          reason: 'the first account\'s view',
+        );
         expect(
           container
               .read(myReservationsComposerProvider(query))
@@ -565,9 +592,13 @@ void main() {
 
         hosts.held['inst-a'] = Completer();
         session.add('person-2');
-        await pumpEventQueue();
+        await untilTrue(
+          () => container.read(sessionStateProvider).value == 'person-2',
+          reason: 'the second account signs in',
+        );
         await container.read(myReservationsComposerProvider(query).future);
-        await pumpEventQueue();
+        await untilTrue(() => _shown(container, query)?.principal == 'person-2',
+            reason: 'the second account\'s view');
         final composition = container
             .read(myReservationsComposerProvider(query))
             .value!;

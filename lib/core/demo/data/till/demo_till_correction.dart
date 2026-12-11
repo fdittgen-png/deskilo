@@ -107,8 +107,13 @@ class DemoTillCorrection {
           )
           ..state = 'finalized'
           ..number = _s.number()
-          ..finalizedAt = DateTime.utc(2026, 11, 23, 10, _s.sales);
+          ..finalizedAt = demoTillStamp(_t.clock, 10, _s.sales); // #4873
     _s.book[rec.id] = rec;
+    // #4867 -- the correction is in the day of the till the sale was made on
+    if (_s.soldOn[orig.id] case final till?) {
+      _s.soldOn[rec.id] = till;
+      _t.drawer?.recordCorrection(till, gross, number: rec.number);
+    }
     final sold = _s.frozen[orig.id];
     if (_t.tse != null && sold != null) {
       _s.frozen[rec.id] = _correctionFrozen(sold, orig, rec); // #4611
@@ -158,7 +163,7 @@ class DemoTillCorrection {
       },
       'tse': _t.tse!.sign(
         number: rec.number,
-        at: DateTime.utc(2026, 11, 23, 10, _s.sales),
+        at: demoTillStamp(_t.clock, 10, _s.sales),
         grossMinor: -t.grossMinor,
         currency: _t.currency,
       ),
@@ -183,6 +188,12 @@ class DemoTillCorrection {
       throw demoTillRefused(DkCode.dkl08, '{"reason":"refund_beyond"}');
     }
     rec.refunded += sum;
+    // #4868 -- the money given back leaves that till: cash out of its drawer
+    if (_s.soldOn[rec.id] case final till?) {
+      for (final p in parts) {
+        _t.drawer?.recordRefund(till, p.kind, p.amountMinor);
+      }
+    }
     _s.replayed[requestId] = true;
   }
 

@@ -1,7 +1,7 @@
 # DesKilo — read this first
 
 Binding rules for humans and agents live in `docs/AGENT_RULES.md` (hard
-rules, coding, feature-flag lifetime, testing, git, setup.html, reports,
+rules, coding, feature-flag lifetime, testing, git, the configurator, reports,
 identity form, one-branch-at-a-time). This file indexes the skills and execution entry points.
 
 ## Project skills (`.claude/skills/`)
@@ -68,6 +68,6 @@ optional commands supplement the execution loop; they do not replace its gates.
 
 Push every few commits, never leave work unpushed (`docs/AGENT_RULES.md` hard rule 0). One registry-touching branch at a time. Harness a migration before you apply it.
 Every user-facing string in ARB ×5. Every functionality behind a `WorkspaceFeature`. No hardcoded business value — configuration with a UI point (`docs/AGENT_RULES.md`).
-`web/setup.html` in the same PR as any parameter. Before a push: `dart analyze --fatal-infos`,
+Every parameter has its point in the configurator, in the same PR. Before a push: `dart analyze --fatal-infos`,
 `flutter test test/lint` and the affected test folders — the full suite runs in CI only. Never format whole directories. Never use the `alpha1`
 track — `alpha` is the closed test the testers are enrolled in, and the train ships to it.

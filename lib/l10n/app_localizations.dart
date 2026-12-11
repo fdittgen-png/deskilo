@@ -8310,6 +8310,12 @@ abstract class AppLocalizations {
   /// **'Invoice {number}'**
   String billInvoiceCard(String number);
 
+  /// Invoice balance: what the credit notes citing the invoice gave back
+  ///
+  /// In en, this message translates to:
+  /// **'Credited'**
+  String get billInvoiceCredited;
+
   /// Bill invoice card: validated instalments on a partially paid invoice
   ///
   /// In en, this message translates to:
@@ -13635,6 +13641,12 @@ abstract class AppLocalizations {
   /// **'Amount (at most {left})'**
   String counterSaleRefundAmount(String left);
 
+  /// #4820 the refund sheet of a correction whose sale was paid by card: a card refund is made on the terminal and recorded as Other
+  ///
+  /// In en, this message translates to:
+  /// **'The sale was paid by card: give the money back on the payment terminal, then record it here as Other.'**
+  String get counterSaleRefundCardHint;
+
   /// #4185 the counter sale: card at the till, receipts, corrections, refunds, returns
   ///
   /// In en, this message translates to:
@@ -15081,6 +15093,12 @@ abstract class AppLocalizations {
   /// **'The demo is not available in this workspace.'**
   String get demoEntryUnavailable;
 
+  /// #4831 the demo cannot load because a new build was published since the page was opened.
+  ///
+  /// In en, this message translates to:
+  /// **'A new version of DesKilo was published since this page opened. Reload the page to open the demo.'**
+  String get demoNewVersion;
+
   /// #4009 the Demo first-run card: the Demo is one organisation of houses in several countries and currencies.
   ///
   /// In en, this message translates to:
@@ -15150,6 +15168,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Payment page (demonstration)'**
   String get demoProviderPageTitle;
+
+  /// #4831 reloads the page to fetch the published build.
+  ///
+  /// In en, this message translates to:
+  /// **'Reload'**
+  String get demoReloadPage;
 
   /// #1375 demo session: demoSessionBadge
   ///
@@ -15793,6 +15817,12 @@ abstract class AppLocalizations {
   /// **'This board needs the new firmware before it can be connected.'**
   String get devicePairingNeedsFirmware;
 
+  /// #4906 Settings › Devices: a scanned board whose network is set only over USB (no setup link yet); the code is claimed once it is online
+  ///
+  /// In en, this message translates to:
+  /// **'This board takes its Wi-Fi network only over its USB cable: if it is not on your network yet, connect it to a computer by USB and run the till setup tool first. The connection code works once the board is online.'**
+  String get devicePairingNetworkByUsb;
+
   /// #4455 Settings › Devices: a till board the server has not heard from yet
   ///
   /// In en, this message translates to:
@@ -16076,6 +16106,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The 10 characters beside the board\'s QR code, for example 3DNGP-UN9CG.'**
   String get devicePairingTypeHelper;
+
+  /// #4906 Settings › Devices: a scanned board that connects over USB through the app on its computer (being built); no code is given
+  ///
+  /// In en, this message translates to:
+  /// **'This board connects over USB, through the app on the computer it is plugged into. That connection is being built: no connection code is given until then, since the board could not use one.'**
+  String get devicePairingUsbHost;
 
   /// #4454 Settings › Devices: the till boards stored, approved and removed, and the code that connects one
   ///
@@ -33216,6 +33252,18 @@ abstract class AppLocalizations {
   /// **'Legal notes'**
   String get invoicingLegalNotes;
 
+  /// #4860 — the month to invoice: the months that become credit notes (a negative total), their count and amount as a positive figure. {amount} arrives formatted: the amounts per currency, as the app formats money.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 credit note {amount}} other{{count} credit notes {amount}}}'**
+  String invoicingMonthCreditNotes(int count, String amount);
+
+  /// #4860 — the month to invoice: the months that become invoices, their count and amount, never netted with the credit notes. {amount} arrives formatted: the amounts per currency, as the app formats money.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 invoice {amount}} other{{count} invoices {amount}}}'**
+  String invoicingMonthInvoices(int count, String amount);
+
   /// #3587 More menu
   ///
   /// In en, this message translates to:
@@ -40023,6 +40071,12 @@ abstract class AppLocalizations {
   /// **'This meeting is no longer there: it was called off or removed meanwhile.'**
   String get meMeetingGone;
 
+  /// #4806 the guest holds the most open invitations from this organiser; removing them does not help.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} already has as many of your invitations waiting for an answer as can be. Wait for their answers before inviting them again.'**
+  String meMeetingGuestInvitationsCap(String name);
+
   /// #4735 M3 the guest search: the search field
   ///
   /// In en, this message translates to:
@@ -40035,11 +40089,23 @@ abstract class AppLocalizations {
   /// **'One of the guests can no longer be invited. Take them away and save again.'**
   String get meMeetingGuestUnavailable;
 
+  /// #4806 the refused guest named.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} can no longer be invited. Take them away and save again.'**
+  String meMeetingGuestUnavailableNamed(String name);
+
   /// #4735 M3 the meeting form and sheet: its guests
   ///
   /// In en, this message translates to:
   /// **'Guests'**
   String get meMeetingGuests;
+
+  /// #4806 after a save, the guests the server left out because they no longer accept invitations.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved. No longer invited, as they no longer accept invitations: {names}.'**
+  String meMeetingGuestsDropped(String names);
 
   /// #4735 M3 the meeting form: a web address to join at
   ///
@@ -51771,11 +51837,35 @@ abstract class AppLocalizations {
   /// **'You record this answer as the issuer. It is not the customer\'s signature, and it invoices nothing.'**
   String get quoteIssuerRecordsNote;
 
+  /// #4817 the editor: one line as entered and what it comes to before VAT (the amount arrives formatted)
+  ///
+  /// In en, this message translates to:
+  /// **'{line} = {amount}'**
+  String quoteLineComesTo(String line, String amount);
+
+  /// #4817 how a quote line reads: its quantity with its unit, times its unit price (both arrive formatted)
+  ///
+  /// In en, this message translates to:
+  /// **'{quantity} × {price}'**
+  String quoteLineReading(String quantity, String price);
+
+  /// #4817 a quote line's description and how it reads ("2 hours × 100.00 €"); both arrive formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{description}: {detail}'**
+  String quoteLineWithDetail(String description, String detail);
+
   /// sales orders: an order made from an accepted quote (#4623 SO2)
   ///
   /// In en, this message translates to:
   /// **'Create the order'**
   String get quoteMakeOrder;
+
+  /// #4817 the editor: the lines' sum before VAT, while the quote is edited (VAT is set when it is sent; the amount arrives formatted)
+  ///
+  /// In en, this message translates to:
+  /// **'Before VAT: {amount}'**
+  String quoteNetSoFar(String amount);
 
   /// customer quotes: the quotes list, editor and detail (#4166)
   ///
@@ -51848,6 +51938,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Send'**
   String get quoteSend;
+
+  /// #4817 under the send question: the lines that will go out follow
+  ///
+  /// In en, this message translates to:
+  /// **'It goes out with these lines:'**
+  String get quoteSendSavedBody;
+
+  /// #4817 the question before a quote is sent from its page: it goes out as it was last saved
+  ///
+  /// In en, this message translates to:
+  /// **'Send the quote as last saved?'**
+  String get quoteSendSavedTitle;
 
   /// customer quotes: the quotes list, editor and detail (#4166)
   ///
@@ -54891,6 +54993,12 @@ abstract class AppLocalizations {
   /// **'True on a credit note'**
   String get reportFieldMeaningCreditNote;
 
+  /// #4892 report guide: meaning of credited
+  ///
+  /// In en, this message translates to:
+  /// **'What the credit notes took off, once something was credited'**
+  String get reportFieldMeaningCredited;
+
   /// #3851 report guide: meaning of currency
   ///
   /// In en, this message translates to:
@@ -54980,6 +55088,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The document\'s number'**
   String get reportFieldMeaningNumber;
+
+  /// #4892 report guide: meaning of paid_so_far
+  ///
+  /// In en, this message translates to:
+  /// **'What was paid so far, once something was paid'**
+  String get reportFieldMeaningPaidSoFar;
 
   /// #966 report guide: meaning of payment_reference
   ///
@@ -55130,6 +55244,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The amount refunded'**
   String get reportFieldMeaningRefundTotal;
+
+  /// #4892 report guide: meaning of remaining_to_pay
+  ///
+  /// In en, this message translates to:
+  /// **'What is still to pay, once something was paid or credited'**
+  String get reportFieldMeaningRemainingToPay;
 
   /// #966 report guide: meaning of replaces
   ///
@@ -56108,6 +56228,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reservation limit reached — you already hold the maximum number of open reservations.'**
   String get reservationLimitError;
+
+  /// #4815 the request on a completed booking that was never used (#492): it asks to take the booking off the bill, never to cancel a visit that is over
+  ///
+  /// In en, this message translates to:
+  /// **'Not used? Ask to take it off the bill'**
+  String get reservationNotUsedRequestButton;
 
   /// Reservation details: a completed stay and its check-out time
   ///
@@ -59041,6 +59167,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Edit the product'**
   String get sessionProductEdit;
+
+  /// #4799 after a product's line on the studio's products page: its terms (a share of the month, a validity in months, a price by band) are edited in the use catalogue, so this page does not open it
+  ///
+  /// In en, this message translates to:
+  /// **'its terms are changed in the passes and memberships catalogue'**
+  String get sessionProductEditedInCatalogue;
 
   /// #3633 the session products editor
   ///
@@ -66625,17 +66757,35 @@ abstract class AppLocalizations {
   /// **'hour'**
   String get standaloneUnitHour;
 
+  /// #4817 a quote or invoice line's quantity with its unit, as a person reads it (2 hours, 1.5 hours)
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} hour} other{{count} hours}}'**
+  String standaloneUnitHoursCount(num count);
+
   /// #4165 standalone invoice composer: standaloneUnitJob
   ///
   /// In en, this message translates to:
   /// **'job'**
   String get standaloneUnitJob;
 
+  /// #4817 a quote or invoice line's quantity with its unit, as a person reads it (2 hours, 1.5 hours)
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} job} other{{count} jobs}}'**
+  String standaloneUnitJobsCount(num count);
+
   /// #4165 standalone invoice composer: standaloneUnitPiece
   ///
   /// In en, this message translates to:
   /// **'piece'**
   String get standaloneUnitPiece;
+
+  /// #4817 a quote or invoice line's quantity with its unit, as a person reads it (2 hours, 1.5 hours)
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} piece} other{{count} pieces}}'**
+  String standaloneUnitPiecesCount(num count);
 
   /// #4068 Note under the balance tile when the balance is positive (a credit).
   ///
@@ -75654,6 +75804,12 @@ abstract class AppLocalizations {
   /// **'Exact amount'**
   String get tillCashExact;
 
+  /// #4820 the cash window: the quick amount that is the total itself; the amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Exact: {amount}'**
+  String tillCashExactAmount(String amount);
+
   /// #4366 the till
   ///
   /// In en, this message translates to:
@@ -75665,6 +75821,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter the amount given as a number.'**
   String get tillCashInvalid;
+
+  /// #4820 the cash window: the caption over the amounts a customer often hands over, the exact one first
+  ///
+  /// In en, this message translates to:
+  /// **'Quick amounts'**
+  String get tillCashQuick;
 
   /// #4514 the built-in reason: change for the drawer
   ///
@@ -76190,7 +76352,7 @@ abstract class AppLocalizations {
   /// #4367 till sessions: the cash drawer
   ///
   /// In en, this message translates to:
-  /// **'Float {float}, sales {sales}, paid in {paidIn}, paid out {paidOut}'**
+  /// **'Float {float}, cash sales {sales}, paid in {paidIn}, paid out {paidOut}'**
   String tillDrawerBreakdown(
     String float,
     String sales,
@@ -76912,6 +77074,12 @@ abstract class AppLocalizations {
   /// **'{quantity} in stock'**
   String tillKeyInStock(String quantity);
 
+  /// #4820 on a till key: the item's price for one unit; the amount arrives formatted, the unit as the item names it
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} per {unit}'**
+  String tillKeyPrice(String amount, String unit);
+
   /// #4366 the till
   ///
   /// In en, this message translates to:
@@ -77157,6 +77325,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A new layout is published for this till.'**
   String get tillLayoutNewPublished;
+
+  /// #4820 above the till's keys: its published layout keys no item the business sells (its category pages hold none)
+  ///
+  /// In en, this message translates to:
+  /// **'No key of this till\'s layout sells an item. Add item keys to the layout (Till, then Layout), or add items in the stock.'**
+  String get tillLayoutNoItemKey;
 
   /// #4448 the till layout editor
   ///
@@ -82853,6 +83027,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Copy ID'**
   String get workspaceCodeCopy;
+
+  /// #4879 the workspace code page in the Demo: in place of the QR code, which would name a real server with a code that exists only in the Demo
+  ///
+  /// In en, this message translates to:
+  /// **'In the Demo, this code joins nobody. Your own workspace shows the QR code your coworkers scan.'**
+  String get workspaceCodeDemoNoQr;
 
   /// Shown as the title in workspace code screen (workspace), and 1 other place.
   ///

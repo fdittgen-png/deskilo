@@ -19,5 +19,17 @@
         "type": "String"
       }
     }
+  },
+  "tillKeyPrice": "{amount} per {unit}",
+  "@tillKeyPrice": {
+    "description": "#4820 on a till key: the item's price for one unit; the amount arrives formatted, the unit as the item names it",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
   }
 }

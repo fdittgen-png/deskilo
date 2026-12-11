@@ -34,6 +34,7 @@ import 'reservation_status_note.dart';
 
 export '../../application/bound_reservation.dart'
     show BoundReservation, StaleReservationContext;
+export 'reservation_deletion_dialog.dart' show removalRequestLabel; // #4815
 
 /// #4157 — the reservation commands of the workspace context on screen now,
 /// taken when a confirmation OPENS (before its first await), never when its
@@ -135,9 +136,11 @@ class _ReservationDetailSheetState
               ),
               // Date + the range as humans read it — a full day says
               // 'Full day', never '00:00 – 00:00' (field report).
+              // #4815 -- on the business's clock, as the calendar draws it: a device on another zone (a personal
+              // surface reads the device's) moved a morning to 23:00 of the day before
               title: Text(
-                '${appFormatOf(context).dates(DateShape.weekdayMonthDay).format(appFormatOf(context).wall(r.startsAt))}'
-                ' · ${bookingRangeText(context, appFormatOf(context), l10n, r.startsAt, r.endsAt)}',
+                '${businessClockFormatOf(context).dates(DateShape.weekdayMonthDay).format(businessClockFormatOf(context).wall(r.startsAt))}'
+                ' · ${bookingRangeText(context, businessClockFormatOf(context), l10n, r.startsAt, r.endsAt)}',
               ),
               subtitle: _subtitle(context, r, target),
             ),
@@ -321,7 +324,7 @@ class _ReservationDetailSheetState
                 icon: const Icon(Icons.delete_outline),
                 onPressed: () => actions.requestDeletion(context, ref),
                 // The label says REQUEST — nothing is deleted here.
-                label: Text(l10n.reservationDeleteRequestButton),
+                label: Text(removalRequestLabel(l10n, completed: widget.reservation.status == ReservationStatus.completed)),
               ),
             ],
     ];
@@ -467,7 +470,7 @@ Future<bool> requestBookingDeletion(
   if (!context.mounted) return false;
   final events = ref.read(eventRepositoryProvider);
   final l10n = context.l10n;
-  final reason = await askDeletionReason(context);
+  final reason = await askDeletionReason(context, completed: reservation.status == ReservationStatus.completed);
   if (reason == null || !context.mounted) return false;
   // #4157 — the dialog was an await: the request is filed on the context the
   // booking was shown in, or not at all.

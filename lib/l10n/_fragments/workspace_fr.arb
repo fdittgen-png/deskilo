@@ -497,5 +497,6 @@
   "paymentInstructionsSaved": "Instructions de paiement enregistrées.",
   "@paymentInstructionsSaved": {
     "description": "#4646 the payment instructions page: its Save done; the confirmation names what was saved"
-  }
+  },
+  "workspaceCodeDemoNoQr": "Dans la démo, ce code ne fait rejoindre personne. Votre propre espace montre le code QR que vos coworkers scannent."
 }

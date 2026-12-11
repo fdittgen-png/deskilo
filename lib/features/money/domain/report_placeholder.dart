@@ -158,7 +158,12 @@ enum ReportPlaceholder {
   // #4583 — the customer the sale was made to, with its word.
   receiptCustomer('receipt_customer', ReportFieldGroup.document, till: true),
   // #4373 — the tax by VAT rate under the tax, each a label and its amount; empty when one rate holds the whole tax.
-  receiptTaxSplit('receipt_tax_split', ReportFieldGroup.loops, fill: ReportPlaceholderFill.list, till: true);
+  receiptTaxSplit('receipt_tax_split', ReportFieldGroup.loops, fill: ReportPlaceholderFill.list, till: true),
+  // #4892 — what an invoice still owes once something was paid or credited:
+  // '' while the total is the balance due.
+  paidSoFar('paid_so_far', ReportFieldGroup.money),
+  credited('credited', ReportFieldGroup.money),
+  remainingToPay('remaining_to_pay', ReportFieldGroup.money);
 
   const ReportPlaceholder(this.key, this.group, {this.fill = ReportPlaceholderFill.text, this.till = false});
 

@@ -40,6 +40,8 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../helpers/until_true.dart';
+
 const _d1 = 'd1d1d1d1-0000-4000-8000-000000001632';
 const _d2 = 'd2d2d2d2-0000-4000-8000-000000001632';
 const _d3 = 'd3d3d3d3-0000-4000-8000-000000001632';
@@ -70,6 +72,9 @@ class _Server {
   String? mislabelAs;
 
   int count(String rpc) => calls.where((c) => c.$1 == rpc).length;
+
+  /// The answers held behind the gate right now.
+  int get held => _gates.length;
 
   /// Releases held answers, newest first.
   void releaseAll() {
@@ -235,7 +240,8 @@ Future<List<String>> _journey(
   // 1. A, B and D interleaved; the answers come back in reverse.
   d1.gated = d2.gated = true;
   final pending = [policy(a), policy(b), policy(d)];
-  await pumpEventQueue();
+  await untilTrue(() => d1.held + d2.held >= 3,
+      reason: 'the three reads are on the wire');
   d2.releaseAll();
   d1
     ..releaseAll()
@@ -300,7 +306,8 @@ Future<List<String>> _journey(
     answers.answer(confirmation.withScope(t1.instance), accept: true),
     answers.answer(confirmation.withScope(t1.instance), accept: true),
   ];
-  await pumpEventQueue();
+  await untilTrue(() => d1.held + d2.held >= 2,
+      reason: 'the read and the confirmation are on the wire');
   d1
     ..releaseAll()
     ..gated = false;
@@ -353,7 +360,8 @@ Future<List<String>> _journey(
   // 6. Revoking D1 discards its late answer and leaves D2 working.
   d1.gated = true;
   final late = policy(a);
-  await pumpEventQueue();
+  await untilTrue(() => d1.held + d2.held >= 1,
+      reason: 'A\'s read is on the wire');
   await registry.revokeTarget(_d1);
   d1
     ..releaseAll()
