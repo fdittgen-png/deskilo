@@ -35,7 +35,7 @@ void main() {
   }
 
   List<Object?> storedSales() {
-    final lanes = (jsonDecode(store.data!) as Map)['lanes'] as List;
+    final lanes = (jsonDecode(store.text!) as Map)['lanes'] as List;
     return [for (final l in lanes) ...((l as Map)['sales'] as List)];
   }
 

@@ -15,10 +15,10 @@ enum OfflineWriteFault {
 }
 
 class FaultyOfflineStore implements OfflineStore {
-  FaultyOfflineStore([this.data]);
+  FaultyOfflineStore([this.text]);
 
   /// What the store holds.
-  String? data;
+  String? text;
 
   /// The fault of each next write, taken in order; empty: writes succeed.
   final List<OfflineWriteFault> writeFaults = [];
@@ -27,22 +27,35 @@ class FaultyOfflineStore implements OfflineStore {
   bool readFails = false;
 
   int writes = 0;
+  int wipes = 0;
 
   @override
   Future<String?> read() async {
     if (readFails) throw StateError('storage unavailable');
-    return data;
+    return text;
   }
 
   @override
   Future<void> write(String json) async {
     writes++;
     final fault = writeFaults.isEmpty ? null : writeFaults.removeAt(0);
-    if (fault == OfflineWriteFault.afterCommit) data = json;
+    if (fault == OfflineWriteFault.afterCommit) text = json;
     if (fault != null) throw StateError('write failed');
-    data = json;
+    text = json;
+  }
+
+  // compares and writes in one step, as one device's store does; the write's faults are those of [write]
+  @override
+  Future<bool> writeIf(String? expected, String json) async {
+    if (readFails) throw StateError('storage unavailable');
+    if (text != expected) return false;
+    await write(json);
+    return true;
   }
 
   @override
-  Future<void> wipe() async => data = null;
+  Future<void> wipe() async {
+    text = null;
+    wipes++;
+  }
 }

@@ -139,9 +139,14 @@ final Override drawerSettingsFromApp = drawerSettingsProvider.overrideWith((ref)
   );
 });
 
-/// #4373 -- the offline state of a till is kept in the app's secure store, one entry per business.
-final Override tillOfflineStoreFromApp = tillOfflineStoreFactoryProvider.overrideWithValue(
-  (workspaceId) => SecureOfflineStore(const PlatformAuthSecretStore(), workspaceId: workspaceId),
+/// #4373 -- the offline state of a till is kept in the app's secure store, one entry per business (#4960: and per installation,
+/// the host of the server the business is on).
+final Override tillOfflineStoreFromApp = tillOfflineStoreFactoryProvider.overrideWith(
+  (ref) => (workspaceId) => SecureOfflineStore(
+    const PlatformAuthSecretStore(),
+    workspaceId: workspaceId,
+    installation: Uri.parse(ref.read(selectedWorkspaceClientProvider).rest.url).host,
+  ),
 );
 
 /// #4373 -- the till sells offline when the business runs till sessions and has the offline feature on.

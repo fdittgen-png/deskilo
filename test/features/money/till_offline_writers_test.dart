@@ -1,0 +1,273 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// #4960 -- two app instances over one device's offline store: whatever they interleave (a sale, a price refresh, a send), each
+// sale made stays queued or has its one server answer, numbers never repeat, and a writer that read before another wrote
+// never writes over it; the store is kept per installation and business, and a store kept before moves into it once.
+import 'dart:async';
+import 'dart:convert';
+
+import 'package:deskilo/core/backend/auth_secret_store.dart';
+import 'package:deskilo/features/money/data/secure_offline_store.dart';
+import 'package:deskilo/features/money/domain/till_offline.dart';
+import 'package:deskilo/features/money/domain/till_offline_queue.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../../helpers/offline_store_faults.dart';
+
+const _bread = OfflinePrice(
+  itemId: 'bread',
+  name: 'Baguette',
+  unit: 'piece',
+  grossMinor: 120,
+);
+const _flour = OfflinePrice(
+  itemId: 'flour',
+  name: 'Flour',
+  unit: 'kg',
+  grossMinor: 333,
+);
+const _basket = [OfflineBasketLine(itemId: 'bread', quantity: '1')];
+final _t0 = DateTime.utc(2026, 12, 11, 9);
+
+/// The server: answers every sale it is sent once it is let to.
+class _Port implements TillOfflinePort {
+  Completer<void>? gate;
+  final sent = <String>[];
+
+  @override
+  Future<OfflineSyncAnswer> sync(
+    String workspaceId, {
+    required String sessionId,
+    required DateTime offlineSince,
+    required List<OfflineSale> sales,
+    required int minorDigits,
+  }) async {
+    await gate?.future;
+    sent.addAll(sales.map((s) => s.requestId));
+    return OfflineSyncAnswer(
+      results: [
+        for (final s in sales)
+          OfflineSaleResult(
+            seq: s.seq,
+            requestId: s.requestId,
+            accepted: true,
+            reason: '',
+            number: 'R-${s.seq}',
+            replayed: false,
+          ),
+      ],
+      gaps: const [],
+    );
+  }
+
+  @override
+  Future<OfflineList> list(
+    String workspaceId, {
+    required String sessionId,
+  }) async => const OfflineList(sales: [], gaps: []);
+}
+
+class _Secrets implements AuthSecretStore {
+  final values = <String, String>{};
+
+  @override
+  Future<String?> read(String key) async => values[key];
+
+  @override
+  Future<void> write(String key, String value) async => values[key] = value;
+
+  @override
+  Future<void> delete(String key) async => values.remove(key);
+}
+
+void main() {
+  late FaultyOfflineStore store;
+  var ids = 0;
+
+  TillOfflineQueue make() =>
+      TillOfflineQueue(store: store, newRequestId: () => 'id-${++ids}');
+
+  Future<TillOfflineQueue> opened() async {
+    final q = make();
+    await q.cachePrices(const [_bread, _flour]);
+    await q.goOffline(sessionId: 's1', now: _t0);
+    return q;
+  }
+
+  Future<List<OfflineSale>> afterRestart() async {
+    final q = make();
+    await q.goOffline(sessionId: 's1', now: _t0);
+    return q.pending;
+  }
+
+  setUp(() {
+    store = FaultyOfflineStore();
+    ids = 0;
+  });
+
+  test('two instances that read the same state each keep their sale, numbered one after the other', () async {
+    final a = await opened();
+    final b = make();
+    await b.goOffline(sessionId: 's1', now: _t0);
+    final first = await a.record(
+      basket: _basket,
+      cashGivenMinor: 200,
+      now: _t0,
+      attemptId: 'a1',
+    );
+    final second = await b.record(
+      basket: _basket,
+      cashGivenMinor: 200,
+      now: _t0,
+      attemptId: 'b1',
+    );
+    expect([first.seq, second.seq], [1, 2]);
+    final kept = await afterRestart();
+    expect(kept.map((s) => s.requestId), ['a1', 'b1']);
+    expect(kept.map((s) => s.seq), [1, 2]);
+  });
+
+  test('sales made at the same time by both instances are both kept, without a number twice', () async {
+    final a = await opened();
+    final b = make();
+    await b.goOffline(sessionId: 's1', now: _t0);
+    await Future.wait([
+      for (var i = 0; i < 5; i++) ...[
+        a.record(
+          basket: _basket,
+          cashGivenMinor: 200,
+          now: _t0,
+          attemptId: 'a$i',
+        ),
+        b.record(
+          basket: _basket,
+          cashGivenMinor: 200,
+          now: _t0,
+          attemptId: 'b$i',
+        ),
+      ],
+    ]);
+    final kept = await afterRestart();
+    expect(kept.map((s) => s.requestId).toSet(), hasLength(10));
+    expect(kept.map((s) => s.seq).toList()..sort(), [
+      for (var i = 1; i <= 10; i++) i,
+    ]);
+  });
+
+  test(
+    'a price refresh in one instance does not drop a sale the other made',
+    () async {
+      final a = await opened();
+      final b = make();
+      await b.goOffline(sessionId: 's1', now: _t0);
+      await a.record(
+        basket: _basket,
+        cashGivenMinor: 200,
+        now: _t0,
+        attemptId: 'a1',
+      );
+      await b.cachePrices(const [_bread]);
+      expect((await afterRestart()).map((s) => s.requestId), ['a1']);
+      expect((jsonDecode(store.text!) as Map)['prices'], hasLength(1));
+    },
+  );
+
+  test('a send in one instance while the other sells: the sent sale leaves, the new one stays', () async {
+    final a = await opened();
+    final b = make();
+    await b.goOffline(sessionId: 's1', now: _t0);
+    await a.record(
+      basket: _basket,
+      cashGivenMinor: 200,
+      now: _t0,
+      attemptId: 'a1',
+    );
+    final port = _Port()..gate = Completer<void>();
+    final sending = a.sync(port, workspaceId: 'w', minorDigits: 2);
+    await pumpEventQueue();
+    await b.record(
+      basket: _basket,
+      cashGivenMinor: 200,
+      now: _t0,
+      attemptId: 'b1',
+    );
+    port.gate!.complete();
+    await sending;
+    expect(port.sent, ['a1']);
+    final kept = await afterRestart();
+    expect(kept.map((s) => s.requestId), ['b1']);
+    expect(kept.single.seq, 2);
+  });
+
+  test(
+    'a writer that read before its successor wrote never writes over it',
+    () async {
+      final stale = await opened();
+      final successor = make();
+      await successor.goOffline(sessionId: 's1', now: _t0);
+      await successor.record(
+        basket: _basket,
+        cashGivenMinor: 200,
+        now: _t0,
+        attemptId: 'n1',
+      );
+      await stale.goOffline(sessionId: 's2', now: _t0);
+      final q = make();
+      await q.load();
+      expect(q.pendingCount, 1);
+      expect(q.hasPending, isTrue);
+    },
+  );
+
+  group('the secure store', () {
+    test('two installations with the same business id keep apart', () async {
+      final secrets = _Secrets();
+      final one = SecureOfflineStore(
+        secrets,
+        workspaceId: 'w',
+        installation: 'one.example',
+      );
+      final two = SecureOfflineStore(
+        secrets,
+        workspaceId: 'w',
+        installation: 'two.example',
+      );
+      await one.write('{"v":2}');
+      expect(await two.read(), isNull);
+      expect(await one.read(), '{"v":2}');
+    });
+
+    test(
+      'a store kept before is read until the first write moves it',
+      () async {
+        final secrets = _Secrets()..values['till.offline.w'] = 'before';
+        final store = SecureOfflineStore(
+          secrets,
+          workspaceId: 'w',
+          installation: 'one.example',
+        );
+        expect(await store.read(), 'before');
+        expect(await store.writeIf('before', 'after'), isTrue);
+        expect(secrets.values, {'till.offline.one.example.w': 'after'});
+      },
+    );
+
+    test('of two writers that read the same state, one lands and the other is told', () async {
+      final secrets = _Secrets();
+      final a = SecureOfflineStore(
+        secrets,
+        workspaceId: 'w',
+        installation: 'one.example',
+      );
+      final b = SecureOfflineStore(
+        secrets,
+        workspaceId: 'w',
+        installation: 'one.example',
+      );
+      final landed = await Future.wait([
+        a.writeIf(null, 'a'),
+        b.writeIf(null, 'b'),
+      ]);
+      expect(landed.where((l) => l), hasLength(1));
+    });
+  });
+}

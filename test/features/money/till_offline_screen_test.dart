@@ -15,7 +15,6 @@ import 'package:deskilo/core/demo/data/demo_till.dart';
 import 'package:deskilo/core/demo/data/demo_till_drawer.dart';
 import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:deskilo/features/money/domain/till_offline.dart';
-import 'package:deskilo/features/money/domain/till_offline_queue.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart' show servicesProvider;
 import 'package:deskilo/features/money/providers/till_drawer_providers.dart';
 import 'package:deskilo/features/money/providers/till_providers.dart';
@@ -26,18 +25,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../helpers/mock_providers.dart';
+import '../../helpers/offline_store_faults.dart';
 import '../../helpers/pump_app.dart';
-
-class _Mem implements OfflineStore {
-  _Mem([this.text]);
-  String? text;
-  @override
-  Future<String?> read() async => text;
-  @override
-  Future<void> write(String json) async => text = json;
-  @override
-  Future<void> wipe() async => text = null;
-}
 
 /// A server that refuses the whole send, as it does for a session closed meanwhile.
 class _ClosedSession implements TillOfflinePort {
@@ -87,13 +76,13 @@ Future<void> _tap(WidgetTester tester, String key) async {
   await _settle(tester);
 }
 
-Future<DemoTill> _open(WidgetTester tester, Size size, {_Mem? store, TillOfflinePort? offlinePort}) async {
+Future<DemoTill> _open(WidgetTester tester, Size size, {FaultyOfflineStore? store, TillOfflinePort? offlinePort}) async {
   final drawer = DemoTillDrawer();
   await drawer.openSession('ws-1', requestId: 'o', tillId: 'demo-till-front', floatMinor: 1000);
   final till = DemoTill(country: 'FR', currency: 'EUR', vatPercent: 20, drawer: drawer);
   final config = DemoStockConfigCommands('ws-1');
   final ledger = DemoStockLedger('ws-1', config);
-  final memory = store ?? _Mem();
+  final memory = store ?? FaultyOfflineStore();
   await pumpApp(
     tester,
     const TillRoute(),
@@ -206,7 +195,7 @@ void main() {
       });
 
       testWidgets('offline data that cannot be read stops offline selling until it is dropped after a warning', (tester) async {
-        final store = _Mem('not our data');
+        final store = FaultyOfflineStore('not our data');
         await _open(tester, size, store: store);
         expect(find.byKey(const ValueKey('till-offline-unreadable')), findsOneWidget);
         await _tap(tester, 'till-offline-discard');

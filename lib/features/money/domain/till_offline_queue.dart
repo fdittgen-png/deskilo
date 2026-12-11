@@ -23,6 +23,10 @@ import 'till_quantity.dart';
 abstract interface class OfflineStore {
   Future<String?> read();
   Future<void> write(String json);
+
+  /// #4960 -- writes [json] only when the store still holds [expected] (null: nothing), in one step; false when another writer
+  /// of the same store (a second app instance) changed it since.
+  Future<bool> writeIf(String? expected, String json);
   Future<void> wipe();
 }
 
@@ -69,6 +73,9 @@ class TillOfflineQueue {
   static const int _version = 2;
   static const int _batch = 200;
 
+  // how often a change is made again on what another instance wrote before it is given up (as a failed write)
+  static const int _writerTries = 5;
+
   final OfflineStore store;
 
   /// A new random id as text (a request id, and the device's own name).
@@ -84,6 +91,7 @@ class TillOfflineQueue {
   String? _committed;
   // a write failed and the store could not be read back: what it holds is unknown until it is read again
   bool _uncertain = false;
+  Future<void> _turn = Future<void>.value();
 
   /// The till session being sold in, or null.
   String? get sessionId => _current;
@@ -173,17 +181,41 @@ class TillOfflineQueue {
     _loaded = false;
   }
 
-  /// #4940 -- writes the state just made, and only then is it the device's. A write that fails is read back: when the store holds
-  /// the new state it stands; otherwise the state goes back to what was kept and [OfflineStoreWriteFailed] is thrown.
-  Future<void> _save() async {
-    final next = _encode();
-    try {
-      await store.write(next);
-      _committed = next;
-      return;
-    } on Object catch (e, st) {
-      TraceLogger.instance.warn('money', 'the offline state could not be written', error: e, stackTrace: st);
+  /// #4940 -- makes a change and writes it, and only then is it the device's. [apply] makes the change on the state as the store
+  /// holds it; it may run again. #4960 -- when another writer of the store (a second app instance) wrote since this one read,
+  /// its state stands: it is read again and [apply] made on it, so neither instance's sales are written over and every number is
+  /// taken from what is stored. A write that fails is read back: when the store holds the new state it stands; otherwise the state
+  /// goes back to what was kept and [OfflineStoreWriteFailed] is thrown.
+  Future<void> _save(void Function() apply) {
+    // one change at a time in this instance: each is made on what the one before it kept
+    final turn = _turn.then((_) => _saveNow(apply));
+    _turn = turn.then<void>((_) {}, onError: (Object _, StackTrace _) {});   // a failed change does not stop the next
+    return turn;
+  }
+
+  Future<void> _saveNow(void Function() apply) async {
+    for (var tries = 1; ; tries++) {
+      apply();
+      final next = _encode();
+      final bool landed;
+      try {
+        landed = await store.writeIf(_committed, next);
+      } on Object catch (e, st) {
+        TraceLogger.instance.warn('money', 'the offline state could not be written', error: e, stackTrace: st);
+        return _readBack(next);
+      }
+      if (landed) {
+        _committed = next;
+        return;
+      }
+      // another instance wrote since: start again from what the store holds now
+      _forget();
+      await load();
+      if (tries == _writerTries) throw const OfflineStoreWriteFailed();
     }
+  }
+
+  Future<void> _readBack(String next) async {
     String? held;
     try {
       held = await store.read();
@@ -230,19 +262,21 @@ class TillOfflineQueue {
   /// The till is online: the prices it will fall back on are the ones it just read.
   Future<void> cachePrices(Iterable<OfflinePrice> prices) async {
     await load();
-    _prices
-      ..clear()
-      ..addEntries([for (final p in prices) MapEntry(p.itemId, p)]);
-    await _save();
+    await _save(() {
+      _prices
+        ..clear()
+        ..addEntries([for (final p in prices) MapEntry(p.itemId, p)]);
+    });
   }
 
   /// The till lost its connection in [sessionId] at [now]. Sales already waiting keep their numbers, in that session and in any
   /// other the device holds; a session the device has not sold in starts at 1.
   Future<void> goOffline({required String sessionId, required DateTime now}) async {
     await load();
-    _lanes.putIfAbsent(sessionId, () => _Lane(sessionId)).since ??= now.toUtc();
-    _current = sessionId;
-    await _save();
+    await _save(() {
+      _lanes.putIfAbsent(sessionId, () => _Lane(sessionId)).since ??= now.toUtc();
+      _current = sessionId;
+    });
   }
 
   /// Totals [basket] on the cached prices, or null when a line has no price or no valid quantity.
@@ -267,6 +301,13 @@ class TillOfflineQueue {
     String? attemptId,
   }) async {
     await load();
+    OfflineSale? made;
+    await _save(() => made = _make(basket, cashGivenMinor, now, attemptId));
+    return made!;
+  }
+
+  // the sale of [basket] on the state as it is now, or the one already kept under [attemptId]
+  OfflineSale _make(List<OfflineBasketLine> basket, int cashGivenMinor, DateTime now, String? attemptId) {
     if (attemptId != null) {
       for (final l in _lanes.values) {
         for (final s in l.pending) {
@@ -294,17 +335,17 @@ class TillOfflineQueue {
     );
     lane.nextSeq++;
     lane.pending.add(sale);
-    await _save();
     return sale;
   }
 
   /// The connection is back and nothing waits in a session: its offline period is over.
   Future<void> backOnline() async {
     await load();
-    for (final lane in _lanes.values) {
-      if (lane.pending.isEmpty) lane.since = null;
-    }
-    await _save();
+    await _save(() {
+      for (final lane in _lanes.values) {
+        if (lane.pending.isEmpty) lane.since = null;
+      }
+    });
   }
 
   /// Sends what waits, session by session and in order, [_batch] at a time. A connection that fails throws and leaves what was not
@@ -313,8 +354,7 @@ class TillOfflineQueue {
   /// thrown when every session has been tried. Returns the answers, or null when there was nothing to send.
   Future<OfflineSyncAnswer?> sync(TillOfflinePort port, {required String workspaceId, required int minorDigits}) async {
     await load();
-    final results = <OfflineSaleResult>[];
-    final gaps = <int>{};
+    final tally = _SyncTally();
     var sent = false;
     Object? failure;
     StackTrace? failureTrace;
@@ -322,7 +362,7 @@ class TillOfflineQueue {
       for (final lane in _lanes.values.where((l) => l.pending.isNotEmpty && l.since != null).toList()) {
         sent = true;
         try {
-          await _syncLane(lane, port, workspaceId, minorDigits, results, gaps);
+          await _syncLane(lane, port, workspaceId, minorDigits, tally);
         } on Object catch (e, st) {
           TraceLogger.instance.warn('money', 'the offline sales of a session could not be sent', error: e, stackTrace: st);
           failure ??= e;
@@ -331,26 +371,36 @@ class TillOfflineQueue {
       }
     } finally {
       // what the server answered has left the device even when a later batch failed; the rest goes again under its request ids
-      for (final lane in _lanes.values) {
-        if (lane.pending.isEmpty) lane.since = null;
-      }
-      await _save();
+      await _save(() {
+        for (final lane in _lanes.values) {
+          lane.pending.removeWhere((s) => tally.answered.contains(s.requestId));
+          if (lane.pending.isEmpty) lane.since = null;
+        }
+      });
     }
     if (failure != null) Error.throwWithStackTrace(failure, failureTrace!);
-    return sent ? OfflineSyncAnswer(results: results, gaps: gaps.toList()..sort()) : null;
+    return sent ? OfflineSyncAnswer(results: tally.results, gaps: tally.gaps.toList()..sort()) : null;
   }
 
-  Future<void> _syncLane(_Lane lane, TillOfflinePort port, String workspaceId, int minorDigits, List<OfflineSaleResult> results, Set<int> gaps) async {
+  Future<void> _syncLane(_Lane lane, TillOfflinePort port, String workspaceId, int minorDigits, _SyncTally tally) async {
     while (lane.pending.isNotEmpty) {
       final batch = lane.pending.take(_batch).toList();
       final answer = await port.sync(workspaceId, sessionId: lane.sessionId, offlineSince: lane.since!, sales: batch, minorDigits: minorDigits);
       final answered = {for (final r in answer.results) r.requestId};
       if (answered.isEmpty) break;
       lane.pending.removeWhere((s) => answered.contains(s.requestId));
-      results.addAll(answer.results);
-      gaps
+      tally.answered.addAll(answered);
+      tally.results.addAll(answer.results);
+      tally.gaps
         ..clear()
         ..addAll(answer.gaps);
     }
   }
+}
+
+/// What a send collected: the server's answers, the request ids it answered, and the gaps it saw.
+class _SyncTally {
+  final results = <OfflineSaleResult>[];
+  final answered = <String>{};
+  final gaps = <int>{};
 }
