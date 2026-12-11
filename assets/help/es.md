@@ -5138,7 +5138,7 @@ Usted quiere que los miembros registren su llegada acercando una tarjeta, sin te
 - El gestor de credenciales también permite emitir una **Nueva credencial**, **Revocar** una y **Guardar como PDF** para imprimir. Una credencial revocada puede eliminarse definitivamente.
 - **Inicia mi sesión** está desactivado por defecto: una credencial que registra la llegada no inicia la sesión hasta que el miembro lo decida.
 - Cada miembro también puede crear su propia credencial en sus ajustes personales.
-- Seguridad del acceso con credencial: los PIN fallidos de todas las tarjetas del espacio comparten un límite, 50 por defecto durante la ventana de bloqueo (15 minutos por defecto). En los ajustes del espacio → Seguridad, un propietario puede reducirlo a 1–50. Al alcanzarlo, se pausa el acceso con credencial hasta que los intentos salgan de esa ventana y los propietarios reciben una alerta en los eventos. Los demás espacios siguen disponibles. El cuestionario guarda el límite elegido como respuesta para introducir en la aplicación.
+- Seguridad del acceso con credencial: los PIN fallidos de todas las tarjetas del espacio comparten un límite, 50 por defecto durante la ventana de bloqueo (15 minutos por defecto). En los ajustes del espacio → Seguridad, un propietario puede reducirlo a 1–50. Al alcanzarlo, se pausa el acceso con credencial hasta que los intentos salgan de esa ventana y los propietarios reciben una alerta en los eventos. Los demás espacios siguen disponibles.
 - Al gestionar las credenciales de un miembro, un aviso pide renovar el PIN si su longitud registrada está por debajo del mínimo actual o se desconoce porque se creó antes del registro de longitud. Los PIN antiguos siguen funcionando hasta que su titular los cambie; el gestor no muestra el PIN ni su hash.
 
 **Véase también:** [Una tableta de pared para registrar la llegada](help:user.kiosk.mode)
@@ -8463,7 +8463,7 @@ Usted quiere tener los datos a mano para que configurar lleve minutos y no días
 - Puede abrir sin la identidad legal ni los datos bancarios; los necesitará antes de la primera factura.
 - Haga primero el croquis en papel. La aplicación dibuja plantas, salas, mesas y asientos; es más rápido introducir un plano que ya ha pensado.
 
-**Véase también:** [Preparar un espacio con el cuestionario de configuración](help:user.start.questionnaire)
+**Véase también:** [Responder a las preguntas de configuración en la aplicación](help:setup.features.profiles)
 
 ### Decisiones difíciles de deshacer
 
@@ -8839,7 +8839,7 @@ En el momento de escribir esto, la mayoría de las funciones figuran como **Sin 
 
 **Público:** Propietario · Copropietario
 
-Elija lo que hace el espacio con las preguntas agrupadas sobre reservas, dinero y funcionamiento diario. Los controles para revisar y aplicar permanecen visibles al desplazarse. Revise cuántos ajustes cambiarían y sus efectos concretos antes de aplicar; responder no modifica el espacio. Los niveles detallados y los inicios rápidos están en la sección avanzada. Un nivel elegido expresamente se conserva al responder otras preguntas; la acción de niveles recomendados permite volver a las sugerencias. «Aún no lo sé» conserva la respuesta anterior e impide aplicar hasta resolverla; esta elección se guarda con sus respuestas. Una respuesta que no dio usted mismo indica su origen bajo su pregunta (supuesta por lo que el negocio ya hace, respondida antes de que las respuestas guardaran su origen, propuesta por su tipo de negocio o leída de la ficha del negocio) hasta que la confirme o la cambie. Una vez guardado el régimen de IVA en la página de la identidad legal, es él quien dice si el negocio está registrado a efectos del IVA. Las respuestas que trae un archivo (el del cuestionario sin conexión, por ejemplo) llegan para confirmarlas, nunca como suyas. El cuestionario sin conexión sigue la misma regla y bloquea la exportación si queda una respuesta sin resolver.
+Elija lo que hace el espacio con las preguntas agrupadas sobre reservas, dinero y funcionamiento diario. Los controles para revisar y aplicar permanecen visibles al desplazarse. Revise cuántos ajustes cambiarían y sus efectos concretos antes de aplicar; responder no modifica el espacio. Los niveles detallados y los inicios rápidos están en la sección avanzada. Un nivel elegido expresamente se conserva al responder otras preguntas; la acción de niveles recomendados permite volver a las sugerencias. «Aún no lo sé» conserva la respuesta anterior e impide aplicar hasta resolverla; esta elección se guarda con sus respuestas. Una respuesta que no dio usted mismo indica su origen bajo su pregunta (supuesta por lo que el negocio ya hace, respondida antes de que las respuestas guardaran su origen, propuesta por su tipo de negocio o leída de la ficha del negocio) hasta que la confirme o la cambie. Una vez guardado el régimen de IVA en la página de la identidad legal, es él quien dice si el negocio está registrado a efectos del IVA. Las respuestas que trae un archivo (el de un espacio de trabajo importado, por ejemplo) llegan para confirmarlas, nunca como suyas.
 
 Usted no quiere decidir cien cosas. Aquí tiene tres puntos de partida realistas; cada uno enumera exactamente lo que está activado. Elija el más cercano y ajuste después.
 
@@ -8856,7 +8856,7 @@ Un nivel es un paso dentro de un proceso; un complemento es una capacidad que ac
 - **Necesita antes.** Un complemento cuya función principal sigue desactivada no se aplica; indica lo que necesita antes.
 - **Elecciones anteriores.** Un espacio, un archivo o una plantilla anterior a los complementos conserva todo lo que tenía: sus niveles se leen como se entendían entonces, con los complementos que incluían, y un inicio rápido activa esos complementos con sus niveles.
 - **El asistente.** Un asistente conectado también puede activar o desactivar un complemento, por su nombre; como con los niveles, usted confirma antes el cambio en la aplicación.
-- **Archivos.** El cuestionario sin conexión escribe el estado de cada complemento en su archivo; un complemento desconocido para esta versión de la aplicación se conserva tal cual.
+- **Archivos.** Un archivo de espacio de trabajo importado indica el estado de cada complemento; un complemento desconocido para esta aplicación se conserva tal cual.
 
 ### Unos pocos lugares compartidos
 
@@ -9822,7 +9822,7 @@ Quiere saber qué le pedirá el IVA antes de activarlo.
 - El servidor calcula cada declaración a partir de sus facturas, cobros y devengos. Preséntela usted mismo ante la administración tributaria y márquela como presentada con la referencia del justificante: la aplicación no transmite nada.
 - Elija con qué frecuencia declara en **Periodo de declaración del IVA**, en la identidad legal. Un periodo presentado queda bloqueado: lo que cambie en él después se declara como corrección en la declaración siguiente.
 - El diario de declaraciones tiene su propia serie de numeración.
-- En el cuestionario de configuración, un tipo del 0 % indica si es **Tipo cero**, **Exento** o **No sujeto al IVA**; un tipo exento o no sujeto elige su **Motivo de exención** de una lista; cada servicio elige uno de los tipos, y dos tipos nunca llevan el mismo nombre. La exportación espera a que cada servicio tenga su tipo.
+- En el tipo de IVA, un tipo del 0 % indica si es **Tipo cero**, **Exento** o **No sujeto al IVA**; un tipo exento o no sujeto elige su **Motivo de exención** de una lista; cada servicio elige uno de los tipos, y dos tipos nunca llevan el mismo nombre.
 
 **Véase también:** [Régimen de IVA](help:user.money.vat.regime) · [Cuándo se devenga el IVA](help:user.money.vat.due)
 

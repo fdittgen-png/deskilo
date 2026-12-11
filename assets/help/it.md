@@ -5138,7 +5138,7 @@ Vuole che i membri facciano il check-in avvicinando una tessera, senza telefono.
 - Il gestore dei badge permette anche di emettere un **Nuovo badge**, di ritirarne uno con **Revoca** e di usare **Salva come PDF** per stamparlo. Un badge revocato può essere eliminato definitivamente.
 - **Mi fa accedere** è disattivato per impostazione predefinita: un badge che registra il check-in non fa accedere finché il membro non lo sceglie.
 - Ogni membro può anche creare il proprio badge nelle sue impostazioni personali.
-- Sicurezza dell’accesso con badge: i PIN errati di tutte le carte dello spazio condividono un limite, 50 per impostazione predefinita nella finestra di blocco (15 minuti per impostazione predefinita). Nelle impostazioni dello spazio → Sicurezza un proprietario può ridurlo a 1–50. Quando viene raggiunto, l’accesso con badge si sospende finché i tentativi escono dalla finestra e i proprietari ricevono un avviso negli eventi. Gli altri spazi restano disponibili. Il questionario conserva il limite scelto come risposta da inserire nell’app.
+- Sicurezza dell’accesso con badge: i PIN errati di tutte le carte dello spazio condividono un limite, 50 per impostazione predefinita nella finestra di blocco (15 minuti per impostazione predefinita). Nelle impostazioni dello spazio → Sicurezza un proprietario può ridurlo a 1–50. Quando viene raggiunto, l’accesso con badge si sospende finché i tentativi escono dalla finestra e i proprietari ricevono un avviso negli eventi. Gli altri spazi restano disponibili.
 - Quando si gestiscono i badge di un membro, un avviso chiede di rinnovare il PIN se la lunghezza registrata è inferiore al minimo attuale o sconosciuta perché il PIN precede la registrazione della lunghezza. I vecchi PIN funzionano fino alla modifica da parte del titolare; la gestione non rivela né il PIN né il suo hash.
 
 **Vedi anche:** [Un tablet a muro per il check-in](help:user.kiosk.mode)
@@ -8463,7 +8463,7 @@ Vuole avere i dati a portata di mano, così che la configurazione richieda minut
 - Può aprire senza identità legale e senza coordinate bancarie; le servono prima della prima fattura.
 - Faccia prima lo schizzo su carta. L’app disegna piani, sale, scrivanie e posti; è più veloce inserire una pianta a cui ha già pensato.
 
-**Vedi anche:** [Preparare uno spazio con il questionario di configurazione](help:user.start.questionnaire)
+**Vedi anche:** [Rispondere alle domande di configurazione nell'app](help:setup.features.profiles)
 
 ### Decisioni difficili da annullare
 
@@ -8839,7 +8839,7 @@ Al momento in cui scriviamo, la maggior parte delle funzionalità risulta **Non 
 
 **Destinatari:** Proprietario · Comproprietario
 
-Scelga cosa fa lo spazio rispondendo alle domande raggruppate su prenotazioni, denaro e attività quotidiane. I comandi per verificare e applicare restano visibili durante lo scorrimento. Controlli quanti parametri cambierebbero e gli effetti concreti prima di applicare; rispondere non modifica lo spazio. I livelli dettagliati e gli avvii rapidi sono nella sezione avanzata. Un livello scelto esplicitamente resta invariato quando risponde ad altre domande; l’azione per i livelli consigliati ripristina le raccomandazioni. «Non so ancora» mantiene la risposta precedente e impedisce di applicare finché non la chiarisce; questa scelta viene salvata con le Sue risposte. Una risposta che non ha dato Lei stesso indica la sua origine sotto la domanda (supposta da ciò che l’attività già fa, data prima che le risposte conservassero la loro origine, proposta dal Suo tipo di attività o letta dalla scheda dell’attività) finché non la conferma o la cambia. Una volta salvato il regime IVA nella pagina dell’identità legale, è esso a dire se l’attività è soggetta a IVA. Le risposte portate da un file (quello del questionario offline, per esempio) arrivano da confermare, mai come Sue. Il questionario offline segue la stessa regola e blocca l’esportazione se una risposta resta incerta.
+Scelga cosa fa lo spazio rispondendo alle domande raggruppate su prenotazioni, denaro e attività quotidiane. I comandi per verificare e applicare restano visibili durante lo scorrimento. Controlli quanti parametri cambierebbero e gli effetti concreti prima di applicare; rispondere non modifica lo spazio. I livelli dettagliati e gli avvii rapidi sono nella sezione avanzata. Un livello scelto esplicitamente resta invariato quando risponde ad altre domande; l’azione per i livelli consigliati ripristina le raccomandazioni. «Non so ancora» mantiene la risposta precedente e impedisce di applicare finché non la chiarisce; questa scelta viene salvata con le Sue risposte. Una risposta che non ha dato Lei stesso indica la sua origine sotto la domanda (supposta da ciò che l’attività già fa, data prima che le risposte conservassero la loro origine, proposta dal Suo tipo di attività o letta dalla scheda dell’attività) finché non la conferma o la cambia. Una volta salvato il regime IVA nella pagina dell’identità legale, è esso a dire se l’attività è soggetta a IVA. Le risposte portate da un file (quello di uno spazio importato, per esempio) arrivano da confermare, mai come Sue.
 
 Non vuole decidere cento cose. Ecco tre punti di partenza realistici; ciascuno elenca esattamente che cosa è attivo. Scelga il più vicino, poi adatti.
 
@@ -8856,7 +8856,7 @@ Un livello è un passo dentro un processo; un'aggiunta è una capacità che si a
 - **Serve prima.** Un'aggiunta la cui funzione principale resta disattivata non viene applicata; indica ciò che serve prima.
 - **Scelte precedenti.** Uno spazio, un file o un modello creato prima delle aggiunte conserva tutto ciò che aveva: i suoi livelli sono letti come erano intesi allora, comprese le aggiunte che portavano, e un avvio rapido attiva quelle aggiunte con i suoi livelli.
 - **L'assistente.** Un assistente collegato può anch'esso attivare o disattivare un'aggiunta, con il suo nome; come per i livelli, Lei conferma prima la modifica nell'app.
-- **File.** Il questionario offline scrive lo stato di ogni aggiunta nel suo file; un'aggiunta sconosciuta a questa versione dell'app è conservata così com'è.
+- **File.** Un file di spazio importato indica lo stato di ogni aggiunta; un'aggiunta sconosciuta a quest'app è conservata così com'è.
 
 ### Pochi posti condivisi
 
@@ -9822,7 +9822,7 @@ Vuole sapere che cosa l'IVA Le chiederà prima di attivarla.
 - Il server calcola ogni dichiarazione dalle Sue fatture, dagli incassi e dall'esigibilità. La presenti Lei stesso all'amministrazione finanziaria, poi la segni come presentata con il riferimento della ricevuta: l'app non trasmette nulla.
 - Scelga la periodicità in **Periodicità della dichiarazione IVA** nell'identità legale. Un periodo presentato è bloccato: ciò che vi cambia in seguito è dichiarato come rettifica nella dichiarazione successiva.
 - Il giornale delle dichiarazioni ha una propria serie di numerazione.
-- Nel questionario di configurazione, un'aliquota dello 0 % dice se è **Aliquota zero**, **Esente** o **Fuori campo IVA**; un'aliquota esente o fuori campo sceglie il suo **Motivo dell'esenzione** da un elenco; ogni servizio sceglie una delle aliquote, e due aliquote non hanno mai lo stesso nome. L'esportazione attende che ogni servizio abbia la sua aliquota.
+- Sull'aliquota IVA, un'aliquota dello 0 % dice se è **Aliquota zero**, **Esente** o **Fuori campo IVA**; un'aliquota esente o fuori campo sceglie il suo **Motivo dell'esenzione** da un elenco; ogni servizio sceglie una delle aliquote, e due aliquote non hanno mai lo stesso nome.
 
 **Vedi anche:** [Regime IVA](help:user.money.vat.regime) · [Quando l'IVA diventa esigibile](help:user.money.vat.due)
 
