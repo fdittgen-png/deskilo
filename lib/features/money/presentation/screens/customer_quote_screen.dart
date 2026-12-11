@@ -118,7 +118,7 @@ class _CustomerQuoteScreenState extends ConsumerState<CustomerQuoteScreen> {
   }) async {
     final done = convert
         ? await QuoteConversion.show(context, workspaceId: workspaceId, quote: quote)
-        : await QuoteDecisionSheet.show(context, ref, workspaceId: workspaceId, quote: quote);
+        : await QuoteDecisionSheet.show(context, workspaceId: workspaceId, quote: quote);
     if (!done || !mounted) return;
     ref
       ..invalidate(customerQuotesProvider(workspaceId))

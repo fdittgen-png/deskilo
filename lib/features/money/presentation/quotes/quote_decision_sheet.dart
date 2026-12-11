@@ -54,15 +54,13 @@ abstract final class QuoteDecisionSheet {
   /// Opens the sheet over [quote]'s current sent revision; true when the
   /// answer was recorded.
   static Future<bool> show(
-    BuildContext context,
-    WidgetRef ref, {
+    BuildContext context, {
     required String workspaceId,
     required CustomerQuote quote,
-  }) => _open(context, ref, workspaceId, quote);
+  }) => _open(context, workspaceId, quote);
 
   static Future<bool> _open(
     BuildContext context,
-    WidgetRef ref,
     String workspaceId,
     CustomerQuote quote,
   ) {
@@ -70,6 +68,10 @@ abstract final class QuoteDecisionSheet {
     if (revision == null) return Future.value(false);
     final l10n = context.l10n;
     final state = _Answer();
+    // #4853 -- the sheet reads and saves through the app's providers, never through the page that opened it: the
+    // page under the panel may be built again while it is open (a window that changes size), and a reference to the
+    // page that went would fail the sheet's build and the save -- the answer lost, the panel a broken part.
+    final ref = ProviderScope.containerOf(context, listen: false);
     return showAppFormSheet(
       context,
       AppFormSheet(
