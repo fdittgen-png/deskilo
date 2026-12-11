@@ -3,6 +3,7 @@
 // #4168 / #4718 -- an accepted quote becomes its invoice: prepared (the real invoice of the accepted lines,
 // previewed against what was accepted, when the space's money issues it), then converted once, a replay answering
 // the same invoice. A quote with an order that stands is invoiced from that order, never here (1120).
+import 'demo_invoice_through_money.dart';
 import 'demo_quote_book.dart';
 import 'demo_quote_records.dart';
 import 'demo_quotes_domain.dart';
@@ -56,9 +57,10 @@ class DemoQuoteConversion {
     DemoQuoteRevision accepted,
     ({DateTime service, DateTime due}) on,
   ) async {
-    final saved = await commands.saveDraft(
-      workspaceId: workspaceId,
-      draft: StandaloneDraft(
+    final prepared = await demoPrepareInvoice(
+      commands,
+      workspaceId,
+      StandaloneDraft(
         draftId: q.conversionDraftId,
         revision: q.conversionRevision,
         subjectMemberId: q.subjectId,
@@ -69,27 +71,13 @@ class DemoQuoteConversion {
         lines: accepted.lines,
         terms: DocumentTerms(accepted.termsProfileId),
       ),
+      (totalCents: accepted.totalCents, currency: _b.currency, digestKey: q.id),
     );
     q
-      ..conversionDraftId = saved.draftId
-      ..conversionRevision = saved.revision;
-    final preview = await commands.preview(
-      workspaceId: workspaceId,
-      draftId: saved.draftId,
-      revision: saved.revision,
-    );
-    final changed =
-        preview.missing.isEmpty && preview.totalCents != accepted.totalCents;
-    q.conversionDigest = changed ? 'demo-${q.id}-${preview.totalCents}' : '';
-    return QuoteConversionPrep(
-      draftRevision: saved.revision,
-      missing: preview.missing,
-      acceptedTotalCents: accepted.totalCents,
-      wouldBeTotalCents: preview.totalCents,
-      currency: preview.currency.isEmpty ? _b.currency : preview.currency,
-      contextChanged: changed,
-      reviewDigest: q.conversionDigest ?? '',
-    );
+      ..conversionDraftId = prepared.draftId
+      ..conversionRevision = prepared.prep.draftRevision
+      ..conversionDigest = prepared.digest;
+    return prepared.prep;
   }
 
   Future<QuoteConverted> convert(
