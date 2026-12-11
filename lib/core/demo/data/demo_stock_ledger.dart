@@ -94,6 +94,8 @@ class DemoStockLedger implements DemoInvoiceGoods, DemoCounterGoods {
       clock: now ?? (() => _anchor),
       prefix: 'demo',
     );
+    // #4873 -- the seeded story is dated back from the Demo's day (its clock), never from a fixed month after it
+    final anchor = now?.call() ?? _anchor;
     for (final s in _stories.reversed) {
       core.book(
         DemoStockPost(
@@ -105,7 +107,7 @@ class DemoStockLedger implements DemoInvoiceGoods, DemoCounterGoods {
           from: s.from ?? DemoStockPlace.supplier,
           to: s.to,
           reason: s.reason,
-          at: _anchor.subtract(Duration(days: s.daysAgo)),
+          at: anchor.subtract(Duration(days: s.daysAgo)),
         ),
       );
     }
@@ -117,7 +119,7 @@ class DemoStockLedger implements DemoInvoiceGoods, DemoCounterGoods {
         toLocationId: DemoStockPlace.branch,
         toCode: 'BRANCH',
         status: 'loaded',
-        loadedAt: _anchor,
+        loadedAt: anchor,
         revision: 1,
         lines: [
           StockTransferLine(
