@@ -423,11 +423,15 @@ class TillKey {
     this.depositItemId,
     this.inStock,
     this.vatPercent,
+    this.currency = '',
   });
 
   final String id;
   final String name;
   final String unit;
+
+  /// #4820 -- the currency of [grossMinor], for the price the key shows; empty: the key shows no price.
+  final String currency;
 
   /// #4373 -- the item's price, gross, minor units of one unit, when the route knows it: what the till falls back on when it sells
   /// offline. The server prices every online sale; this is never used for one.

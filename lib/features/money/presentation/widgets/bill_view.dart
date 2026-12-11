@@ -155,9 +155,10 @@ class BillView extends StatelessWidget {
 
   /// What the member still has to pay for this month: the invoice
   /// remainder once a document covers it, the ledger deficit before.
-  int get _owedCents => settlement != null
-      ? (settlement!.remainingCents > 0 ? settlement!.remainingCents : 0)
-      : (statement.isSettled ? 0 : -statement.balanceCents);
+  int get _owedCents {
+    final balance = monthBalanceCents(statement.balanceCents, settlement);
+    return balance < 0 ? -balance : 0;
+  }
 }
 
 class _PackagesCard extends StatelessWidget {
@@ -354,9 +355,7 @@ class _BalanceFooter extends StatelessWidget {
     // Sign convention stays the statement's: negative = the member
     // owes. An open credit note reads as a positive balance — money the
     // workspace owes back — and never as outstanding.
-    final balanceCents = settlement != null
-        ? -settlement!.remainingCents
-        : statement.balanceCents;
+    final balanceCents = monthBalanceCents(statement.balanceCents, settlement);
     final isSettled = balanceCents >= 0;
     final color = isSettled ? scheme.primary : scheme.error;
     final style = Theme.of(context)

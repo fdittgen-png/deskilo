@@ -102,7 +102,8 @@ class DemoTillLayouts implements TillLayoutPort {
 /// The Demo's goods, as keys: what the counters sell.
 const _demoItems = [('demo-item-beans', 'Coffee beans'), ('demo-item-milk', 'Oat milk'), ('demo-item-mugs', 'Mugs'), ('demo-item-syrup', 'Syrup')];
 
-/// [layout] with a key for each of the Demo's goods on every grid of its first page, at the first free places.
+/// [layout] with a key for each of the Demo's goods on every grid of its first page, at the first free places (two
+/// columns wide on the tablet and the desk).
 TillLayout _withItems(TillLayout layout) {
   final page = layout.pages.first;
   final grids = <TillLayoutSize, TillGrid>{};
@@ -110,6 +111,8 @@ TillLayout _withItems(TillLayout layout) {
     var g = e.value;
     for (final (id, label) in _demoItems) {
       g = addCell(g, TillWidgetKind.itemKey, params: tillItemKeyParams(id, label)) ?? g;
+      // #4820 -- beyond the phone a key is two columns wide: its name, price and stock on their own lines
+      if (e.key != TillLayoutSize.phone) g = resizeCellTo(g, g.cells.length - 1, 2, 1) ?? g;
     }
     grids[e.key] = g;
   }

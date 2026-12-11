@@ -57,7 +57,7 @@
   "@tillDrawerExpectedHidden": {
     "description": "#4367 till sessions: the cash drawer"
   },
-  "tillDrawerBreakdown": "Float {float}, sales {sales}, paid in {paidIn}, paid out {paidOut}",
+  "tillDrawerBreakdown": "Float {float}, cash sales {sales}, paid in {paidIn}, paid out {paidOut}",
   "@tillDrawerBreakdown": {
     "description": "#4367 till sessions: the cash drawer",
     "placeholders": {

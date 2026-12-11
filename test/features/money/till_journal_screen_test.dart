@@ -59,6 +59,14 @@ void main() {
             findsOneWidget,
           );
           expect(find.text(_en.tillJournalSigned), findsOneWidget);
+          // #4820 -- the month is named as a reader names it, and once closed it is not offered again
+          expect(find.text('November 2026'), findsOneWidget);
+          expect(find.text(_en.tillJournalCloseMonth('November 2026')), findsOneWidget);
+          expect(find.text(_en.tillJournalCloseMonth('2026-11')), findsNothing);
+          expect(
+            tester.widget<FilledButton>(find.byKey(const ValueKey('journal-close-month'))).onPressed,
+            isNull,
+          );
 
           final close = (await journal.closes('ws-1')).single;
           picked = (await journal.archive('ws-1', close.entryId)).toBytes();

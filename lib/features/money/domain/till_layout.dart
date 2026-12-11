@@ -72,6 +72,24 @@ TillGrid tillWindowGrid(Map<TillLayoutSize, TillGrid> grids, {required double wi
   return grids[turned] ?? grids[size]!;
 }
 
+/// #4448 -- the function keys and the tools each page of [layout] shows on a window of [width] x [height]: what the till
+/// need not offer again beside the layout.
+Set<Enum> tillShownOnEveryPage(TillLayout layout, {required double width, required double height}) => layout.pages
+    .map((p) => <Enum>{
+          for (final c in tillWindowGrid(p.grids, width: width, height: height).cells)
+            if (c.kind != TillWidgetKind.functionKey) c.kind else ?c.function,
+        })
+    .reduce((a, b) => a.intersection(b));
+
+/// #4820 -- whether some page of [layout] has a key of an item in [sold]. A layout whose category pages hold no such key
+/// sells (#4543) yet offers nothing to ring up.
+bool tillLayoutKeysAnItem(TillLayout layout, Set<String> sold) =>
+    layout.pages.any((p) => p.grids.values.any((g) => g.cells.any((c) => sold.contains(c.itemId))));
+
+/// Whether a page of [layout] has a scan cell, where the till's scan field goes instead of above the keys.
+bool tillLayoutHasScanCell(TillLayout layout) =>
+    layout.pages.any((p) => p.grids.values.any((g) => g.cells.any((c) => c.kind == TillWidgetKind.scanField)));
+
 /// What a cell holds: a key or a tool. [minCols] x [minRows] is the smallest span it is usable at.
 enum TillWidgetKind {
   itemKey('item_key', 1, 1),

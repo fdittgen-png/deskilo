@@ -22,6 +22,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 import '../../calendar/calendar_item.dart';
 import '../../codes/dk_code.dart';
 import '../../time/workspace_calendar.dart' show workspaceLocationOf;
+import '../demo_clock.dart' show demoAt, demoDateOf;
 import '../demo_table.dart';
 import '../seed/demo_session_seed.dart';
 import 'demo_money.dart';
@@ -105,66 +106,6 @@ List<Override> demoSessionOverrides(
   }),
 ];
 
-/// #3633 -- what a person of the reference business holds on [today]: the ten-class pass part used, with a week frozen
-/// ahead; the membership of two classes a week, one used this week, from its monthly subscription billed to this month;
-/// and a trial class used and over.
-@visibleForTesting
-SessionHoldings demoSessionHoldings(DateTime today) {
-  DateTime day(int offset) => DateTime(today.year, today.month, today.day + offset);
-  final month = DateTime(today.year, today.month);
-  return SessionHoldings(
-    entitlements: [
-      HeldEntitlement(
-        id: 'demo-held-ten',
-        kind: SessionProductKind.sessionPass,
-        name: 'Carte 10 cours',
-        state: HeldState.active,
-        validFrom: day(-30),
-        validUntil: day(157),
-        sessions: 10,
-        sessionsLeft: 7,
-        freezes: [HeldFreeze(from: day(10), to: day(16))],
-        usedOn: [day(-21), day(-14), day(-7)],
-      ),
-      HeldEntitlement(
-        id: 'demo-held-membership',
-        kind: SessionProductKind.membership,
-        name: 'Deux cours par semaine',
-        state: HeldState.active,
-        validFrom: month,
-        validUntil: DateTime(today.year, today.month + 1, 0),
-        quotaPeriod: SessionQuotaPeriod.week,
-        quota: 2,
-        usedOn: [today],
-      ),
-      HeldEntitlement(
-        id: 'demo-held-trial',
-        kind: SessionProductKind.trial,
-        name: "Cours d'essai",
-        state: HeldState.active,
-        validFrom: day(-75),
-        validUntil: day(-45),
-        sessions: 1,
-        sessionsLeft: 0,
-        usedOn: [day(-70)],
-      ),
-    ],
-    subscriptions: [
-      HeldSubscription(
-        id: 'demo-subscription-membership',
-        name: 'Deux cours par semaine',
-        priceMinor: 5900,
-        currency: 'EUR',
-        startDate: DateTime(today.year, today.month - 2),
-        state: HeldSubscriptionState.active,
-        quotaPeriod: SessionQuotaPeriod.week,
-        quota: 2,
-        billed: {for (var i = -2; i <= 0; i++) billingMonth(DateTime(today.year, today.month + i))},
-      ),
-    ],
-  );
-}
-
 /// The room a Demo class is held in and the teacher who gives it.
 typedef _Where = ({String room, String practitionerId});
 
@@ -181,20 +122,22 @@ const _selfCheckInMinutes = 15;
 @visibleForTesting
 class DemoSessionBooking implements SessionBookingPort {
   DemoSessionBooking(DateTime Function() now) : _now = now {
-    final day = DateTime(_now().year, _now().month, _now().day);
+    // #4816 -- the business's day and wall clock (#2327's demoAt), never the device's: a browser on another zone
+    // would draw a 09:00 class at 18:00 and an 18:00 one at 03:00
+    final day = demoDateOf(_now());
+    DateTime at(int d, int hour, [int minute = 0]) => demoAt(day.year, day.month, day.day + d, hour, minute);
     for (var d = 1; d <= 14; d++) {
-      final date = day.add(Duration(days: d));
       _session(
         'yoga-$d',
         'Yoga flow',
-        date.add(const Duration(hours: 9)),
+        at(d, 9),
         (capacity: 12, taken: 4 + d % 5, waiting: 0),
         at: _lumiere,
       );
       _session(
         'pilates-$d',
         'Pilates',
-        date.add(const Duration(hours: 18)),
+        at(d, 18),
         (capacity: 6, taken: 6, waiting: d % 3),
         at: _cabine,
       );
@@ -202,7 +145,7 @@ class DemoSessionBooking implements SessionBookingPort {
         _session(
           'barre-$d',
           'Barre',
-          date.add(const Duration(hours: 12, minutes: 30)),
+          at(d, 12, 30),
           (capacity: 8, taken: 2, waiting: 0),
           at: _lumiere,
         );

@@ -35,6 +35,42 @@ class DemoDrawerCash {
     if (number.isNotEmpty) s.receipts.add(number);
   }
 
+  /// #4867 -- a sale of [grossMinor] (its tax [taxMinor] at [vatPercent]) on [tillId]'s open session, taken as
+  /// [cashMinor] in cash and the rest by card: the cash goes into the drawer, all of it into the day's sales.
+  void recordSale(
+    String tillId, {
+    required int grossMinor,
+    required int taxMinor,
+    required int vatPercent,
+    required int cashMinor,
+    String number = '',
+  }) {
+    final s = _s.openOn(tillId);
+    if (s == null) return;
+    final r = s.byRate[vatPercent];
+    s
+      ..cashSales += cashMinor
+      ..cardSales += grossMinor - cashMinor;
+    s.byRate[vatPercent] = (gross: (r?.gross ?? 0) + grossMinor, tax: (r?.tax ?? 0) + taxMinor);
+    if (number.isNotEmpty) s.receipts.add(number);
+  }
+
+  /// #4867 -- a correction of [grossMinor] of a sale made on [tillId], in the open session's day.
+  void recordCorrection(String tillId, int grossMinor, {String number = ''}) {
+    final s = _s.openOn(tillId);
+    if (s == null) return;
+    s.corrections += grossMinor;
+    if (number.isNotEmpty) s.receipts.add(number);
+  }
+
+  /// #4868 -- money given back on [tillId]: [amountMinor] by [kind]; cash leaves the drawer, so the expected cash falls.
+  void recordRefund(String tillId, String kind, int amountMinor) {
+    final s = _s.openOn(tillId);
+    if (s == null) return;
+    if (kind == 'cash') s.cashRefunds += amountMinor;
+    s.refunds[kind] = (s.refunds[kind] ?? 0) + amountMinor;
+  }
+
   /// #4373 -- whether [sessionId] is a session still open: an offline sale is sent into it, and a closed one takes nothing.
   bool sessionIsOpen(String sessionId) =>
       _s.sessions[sessionId]?.closed == false;

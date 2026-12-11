@@ -24,6 +24,7 @@ class InvoiceExposure {
     required this.open,
     required this.overdue,
     required this.dueCents,
+    this.overdueCents = 0,
     required this.currency,
     required this.termDays,
   });
@@ -31,6 +32,9 @@ class InvoiceExposure {
   final List<Invoice> open;
   final List<Invoice> overdue;
   final int dueCents;
+
+  /// #4854 — what the overdue invoices still owe, by [invoiceBalanceOf].
+  final int overdueCents;
   final String currency;
   final int termDays;
 
@@ -52,6 +56,8 @@ class InvoiceExposure {
     required String fallbackCurrency,
   }) {
     final open = <Invoice>[];
+    int owed(Invoice i) =>
+        invoiceBalanceOf(i, matches[i.id], all: invoices).remainingCents;
     for (final i in invoices) {
       if (i.totalCents <= 0) continue;
       // #831 — a settled source is owed through its settlement, once.
@@ -76,7 +82,8 @@ class InvoiceExposure {
     return InvoiceExposure(
       open: open,
       overdue: overdue,
-      dueCents: open.fold(0, (sum, i) => sum + i.totalCents),
+      dueCents: open.fold(0, (sum, i) => sum + owed(i)),
+      overdueCents: overdue.fold(0, (sum, i) => sum + owed(i)),
       currency: open.isEmpty ? fallbackCurrency : open.first.currency,
       termDays: rules.firstAfterDays,
     );
@@ -114,7 +121,7 @@ class OverdueBanner extends ConsumerWidget {
     final l10n = context.l10n;
     final scheme = Theme.of(context).colorScheme;
     final amount = appFormatOf(context).moneyIn(exposure.currency).formatMinor(
-      exposure.overdue.fold(0, (sum, i) => sum + i.totalCents),
+      exposure.overdueCents,
     );
     return Card(
       key: const ValueKey('money-overdue-banner'),
@@ -205,8 +212,7 @@ class InvoiceSummaryCard extends ConsumerWidget {
                     Text(
                       l10n.moneyOverdueBanner(
                             exposure.overdue.length,
-                            money.formatMinor(exposure.overdue
-                                .fold(0, (s, i) => s + i.totalCents)),
+                            money.formatMinor(exposure.overdueCents),
                           ),
                       style: TextStyle(color: theme.colorScheme.error),
                     ),

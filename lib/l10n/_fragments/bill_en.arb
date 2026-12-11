@@ -211,6 +211,10 @@
   "@billInvoiceRemaining": {
     "description": "Bill invoice card: what is still owed on a partially paid invoice"
   },
+  "billInvoiceCredited": "Credited",
+  "@billInvoiceCredited": {
+    "description": "Invoice balance: what the credit notes citing the invoice gave back"
+  },
   "billCreditNoteDue": "The workspace owes you this amount — nothing to pay on your side.",
   "@billCreditNoteDue": {
     "description": "Bill credit-note card: refund still due from the workspace"

@@ -104,7 +104,7 @@ void main() {
       final invoice = _invoice('i');
       int remaining(InvoiceMatch? m) => settlementOfPeriod(
               kTestPeriod, 'member-1', [invoice], {'i': ?m})!
-          .remainingCents;
+          .balance.remainingCents;
       expect(remaining(null), 7050);
       expect(remaining(_match('i', status: 'pending')), 7050);
       expect(
@@ -125,13 +125,13 @@ void main() {
       final note = _invoice('c', totalCents: -800);
       expect(
         settlementOfPeriod(kTestPeriod, 'member-1', [note], const {})!
-            .remainingCents,
+            .balance.remainingCents,
         -800,
       );
       expect(
         settlementOfPeriod(kTestPeriod, 'member-1', [note],
                 {'c': _match('c', paidCents: 800, resolution: 'refunded')})!
-            .remainingCents,
+            .balance.remainingCents,
         0,
       );
     });

@@ -17,6 +17,7 @@ import '../../../core/ui/adaptive/window_class.dart';
 import '../../../core/ui/open_modal.dart';
 import '../domain/counter_till.dart';
 import '../domain/till_drawer.dart';
+import '../domain/till_layout.dart' show TillWidgetKind;
 import '../domain/till_quantity.dart';
 import '../providers/till_providers.dart';
 import 'counter_receipt_view.dart';
@@ -29,6 +30,7 @@ import 'till_offline_panel.dart';
 import 'till_offline_report.dart';
 import 'till_prompts.dart';
 import 'till_scan.dart';
+import 'till_selection.dart' show tillLaidOutProvider;
 import 'till_session.dart';
 import 'till_weigh_dialog.dart';
 
@@ -313,6 +315,9 @@ class _TillCounterState extends ConsumerState<TillCounter> {
       ),
       child: LayoutBuilder(
         builder: (context, box) {
+          final basket = _basket();
+          // #4872 -- a layout with a basket cell shows the till's basket there and takes the whole room: one basket, and
+          // its total and pay keys where the layout placed them
           final keys = TillKeysOrLayout(
             key: const ValueKey('till-keys-area'),
             tillId: widget.till?.id,
@@ -323,8 +328,37 @@ class _TillCounterState extends ConsumerState<TillCounter> {
             scan: widget.scan == null
                 ? null
                 : TillScanField(onScan: _scanned, state: _session.state),
+            basket: basket,
           ); // above the keys, or in a layout's scan cell
-          final basket = ValueListenableBuilder<TillState>(
+          return ValueListenableBuilder<Set<Enum>>(
+            valueListenable: ref.read(tillLaidOutProvider),
+            builder: (context, laid, _) {
+              if (laid.contains(TillWidgetKind.basket)) return keys;
+              if (WindowClass.ofWidth(box.maxWidth).atLeast(WindowClass.medium)) {
+                return Row(
+                  children: [
+                    Expanded(flex: 3, child: keys),
+                    const VerticalDivider(width: 1),
+                    Expanded(flex: 2, child: basket),
+                  ],
+                );
+              }
+              return Column(
+                children: [
+                  Expanded(flex: 2, child: keys),
+                  const Divider(height: 1),
+                  Expanded(flex: 3, child: basket),
+                ],
+              );
+            },
+          );
+        },
+      ),
+    );
+  }
+
+  /// The till's basket: its lines, the payment, the sale sold and the card's answer.
+  Widget _basket() => ValueListenableBuilder<TillState>(
             valueListenable: _session.state,
             builder: (context, state, _) =>
                 ValueListenableBuilder<TillOfflineStatus>(
@@ -385,24 +419,4 @@ class _TillCounterState extends ConsumerState<TillCounter> {
                   ),
                 ),
           );
-          if (WindowClass.ofWidth(box.maxWidth).atLeast(WindowClass.medium)) {
-            return Row(
-              children: [
-                Expanded(flex: 3, child: keys),
-                const VerticalDivider(width: 1),
-                Expanded(flex: 2, child: basket),
-              ],
-            );
-          }
-          return Column(
-            children: [
-              Expanded(flex: 2, child: keys),
-              const Divider(height: 1),
-              Expanded(flex: 3, child: basket),
-            ],
-          );
-        },
-      ),
-    );
-  }
 }

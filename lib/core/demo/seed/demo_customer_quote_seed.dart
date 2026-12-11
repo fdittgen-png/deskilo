@@ -49,9 +49,13 @@ const _workshop = StandaloneLine(
 FakeCustomerQuoteRepository seedDemoCustomerQuotes(
   String workspaceId, {
   required DateTime now,
+  // #4855 -- the category each line takes from its buyer; none taxes every line at the rate
+  String Function(String workspaceId, String subjectId, String supply)? vatCategoryOf,
 }) {
   final today = DateTime(now.year, now.month, now.day);
-  return FakeCustomerQuoteRepository(clock: () => now)
+  final quotes = FakeCustomerQuoteRepository(clock: () => now);
+  if (vatCategoryOf != null) quotes.vatCategoryOf = vatCategoryOf;
+  return quotes
     ..seedSent(
       workspaceId,
       subjectId: 'demo-customer-lumi',

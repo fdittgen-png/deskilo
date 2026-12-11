@@ -11,18 +11,21 @@
 // quote's own page do, with what the last one answered above them: both stay
 // in view however long the lines grow.
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/failure/app_failure.dart';
+import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/kit/bottom_action_bar.dart';
 import '../../../../core/ui/kit/page_title.dart';
+import '../../../../core/ui/unsaved_changes_guard.dart';
 import '../../domain/billing_customer.dart';
 import '../../domain/customer_quote.dart';
 import '../../domain/standalone_invoice.dart';
@@ -96,6 +99,31 @@ class _QuoteForm extends ChangeNotifier {
     );
   }
 
+  /// #4817 -- what the form held when it was last loaded or saved: leaving with anything else asks first.
+  String _clean = '';
+
+  /// The draft as it stands, to compare (a line's identity, which a save hands out, is not an edit).
+  String _print(BuildContext context) {
+    final i = input(context, namesTerms: true);
+    if (i == null) return '';
+    return jsonEncode({
+      'subject': i.subjectId,
+      'issued': i.issuedOn?.toIso8601String(),
+      'until': i.validUntil?.toIso8601String(),
+      'reference': i.buyerReference,
+      'order': i.purchaseOrder,
+      'notes': i.notes,
+      'terms': i.terms?.profileId,
+      'lines': [for (final l in i.lines) {...l.toWire()}..remove('line_id')],
+    });
+  }
+
+  /// The form as it stands is what was loaded or saved.
+  void markClean(BuildContext context) => _clean = _print(context);
+
+  /// The form holds edits that were never saved.
+  bool dirty(BuildContext context) => _print(context) != _clean;
+
   @override
   void dispose() {
     doc.dispose();
@@ -136,6 +164,7 @@ class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
           ..revision = value.revision;
         final read = await commands.read(workspaceId, value.quoteId);
         _form.doc.takeLineIds(read?.draft?.lines ?? const <StandaloneLine>[]);
+        if (mounted) _form.markClean(context);
         ref.invalidate(customerQuotesProvider(workspaceId));
         return true;
       case CommandRefused(refusal: Refusal(cause: final QuoteRefusal refusal)):
@@ -217,7 +246,11 @@ class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
     // The working draft is taken before the page under it is built, so the
     // bar's actions and the fields say the same quote from the first frame.
     // #4414 kept: a guard on the draft taken, the failure is drawn below
-    if (read != null && read.hasValue && !read.hasError) _form.load(read.requireValue);
+    if (read != null && read.hasValue && !read.hasError) {
+      _form
+        ..load(read.requireValue)
+        ..markClean(context);
+    }
     Widget body;
     if (id == null) {
       body = const SizedBox.shrink();
@@ -234,7 +267,12 @@ class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
     } else {
       body = _body(context, id, null);
     }
-    return Scaffold(
+    // #4817 -- leaving with edits never saved asks first (Close, Back, a menu entry): the quote page's own Send would
+    // otherwise send the draft as it was last saved
+    return UnsavedChangesGuard(
+      isDirty: () => _form.dirty(context),
+      refreshOn: _form,
+      child: Scaffold(
       appBar: AppBar(
         title: PageTitle(_isNew ? l10n.quoteNewTitle : l10n.quoteEditTitle),
         leading: CloseButton(
@@ -251,6 +289,7 @@ class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
               builder: (context, _) => _actions(context, id),
             ),
       body: body,
+      ),
     );
   }
 
@@ -286,8 +325,41 @@ class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
     );
   }
 
+  /// #4817 -- each line as entered with what it comes to, and their sum before VAT; a line not yet a number is left out
+  /// of the sum, which is then not shown.
+  List<Widget> _amounts(BuildContext context) {
+    final l10n = context.l10n;
+    final format = appFormatOf(context);
+    final currency = format.currencyCode;
+    final lines = [
+      for (final line in _form.doc.toLines(context))
+        if (line.description.trim().isNotEmpty || line.quantity.isNotEmpty) line,
+    ];
+    final nets = [for (final line in lines) quoteLineNetMinor(line)];
+    return [
+      for (final (i, line) in lines.indexed)
+        if (nets[i] case final net?)
+          Text(
+            l10n.quoteLineComesTo(
+              l10n.quoteLineWithDetail(line.description, quoteLineText(l10n, format, line, currency)),
+              format.money(net, currency: currency),
+            ),
+            key: ValueKey('quote-line-amount-$i'),
+          ),
+      if (lines.isNotEmpty && !nets.contains(null))
+        Text(
+          l10n.quoteNetSoFar(format.money(nets.fold<int>(0, (a, b) => a + b!), currency: currency)),
+          key: const ValueKey('quote-net-so-far'),
+        ),
+    ];
+  }
+
   Widget _body(BuildContext context, String workspaceId, CustomerQuote? quote) {
-    if (quote != null && !_form.loaded) _form.load(quote);
+    if (quote != null && !_form.loaded) {
+      _form
+        ..load(quote)
+        ..markClean(context);
+    }
     return ListenableBuilder(
       listenable: _form,
       builder: (context, _) => _fields(context, workspaceId),
@@ -331,6 +403,8 @@ class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
           locked: locked,
           onChanged: _form.changed,
         ),
+        // #4817 -- the lines as entered and what they come to before VAT, while the quote is edited
+        ..._amounts(context),
         Text(l10n.quoteAmountsOnSend, key: const ValueKey('quote-amounts-on-send')),
       ],
     );

@@ -5346,6 +5346,9 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get billInvoiceCredited => 'Avoirs déduits';
+
+  @override
   String get billInvoicePaid => 'Déjà réglé';
 
   @override
@@ -8814,6 +8817,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get counterSaleRefundCardHint =>
+      'La vente a été payée par carte : rendez l\'argent sur le terminal de paiement, puis enregistrez-le ici comme Autre.';
+
+  @override
   String get counterSaleRefundDone => 'Remboursement enregistré.';
 
   @override
@@ -9669,6 +9676,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'La démo n\'est pas disponible dans cet espace.';
 
   @override
+  String get demoNewVersion =>
+      'Une nouvelle version de DesKilo a été publiée depuis l’ouverture de cette page. Rechargez la page pour ouvrir la démo.';
+
+  @override
   String demoOrganisationBody(
     String organisation,
     int countries,
@@ -9721,6 +9732,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get demoProviderPageTitle => 'Page de paiement (démonstration)';
+
+  @override
+  String get demoReloadPage => 'Recharger';
 
   @override
   String get demoSessionBadge => 'Démo';
@@ -25496,6 +25510,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cette réunion n’existe plus : elle a été annulée ou supprimée entre-temps.';
 
   @override
+  String meMeetingGuestInvitationsCap(String name) {
+    return '$name a déjà autant de vos invitations en attente de réponse que possible. Attendez ses réponses avant de l’inviter de nouveau.';
+  }
+
+  @override
   String get meMeetingGuestSearch => 'Chercher par nom';
 
   @override
@@ -25503,7 +25522,17 @@ class AppLocalizationsFr extends AppLocalizations {
       'L\'un des invités ne peut plus être invité. Retirez-le et enregistrez à nouveau.';
 
   @override
+  String meMeetingGuestUnavailableNamed(String name) {
+    return '$name ne peut plus être invité·e. Retirez cette personne et enregistrez à nouveau.';
+  }
+
+  @override
   String get meMeetingGuests => 'Invités';
+
+  @override
+  String meMeetingGuestsDropped(String names) {
+    return 'Enregistré. Ne sont plus invités, car ils n’acceptent plus d’invitations : $names.';
+  }
 
   @override
   String get meMeetingLink => 'Lien pour rejoindre';
@@ -32864,7 +32893,27 @@ class AppLocalizationsFr extends AppLocalizations {
       'Vous enregistrez cette réponse comme émetteur. Ce n\'est pas la signature du client, et elle ne facture rien.';
 
   @override
+  String quoteLineComesTo(String line, String amount) {
+    return '$line = $amount';
+  }
+
+  @override
+  String quoteLineReading(String quantity, String price) {
+    return '$quantity × $price';
+  }
+
+  @override
+  String quoteLineWithDetail(String description, String detail) {
+    return '$description : $detail';
+  }
+
+  @override
   String get quoteMakeOrder => 'Créer la commande';
+
+  @override
+  String quoteNetSoFar(String amount) {
+    return 'Hors TVA : $amount';
+  }
 
   @override
   String get quoteNewTitle => 'Nouveau devis';
@@ -32911,6 +32960,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get quoteSend => 'Envoyer';
+
+  @override
+  String get quoteSendSavedBody => 'Il part avec ces lignes :';
+
+  @override
+  String get quoteSendSavedTitle =>
+      'Envoyer le devis tel qu’enregistré en dernier ?';
 
   @override
   String quoteSentAs(String reference) {
@@ -35553,6 +35609,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Limite de réservations atteinte — vous détenez déjà le maximum de réservations ouvertes.';
 
   @override
+  String get reservationNotUsedRequestButton =>
+      'Non utilisée ? Demander à la retirer de la facture';
+
+  @override
   String reservationNoteCheckedOutAt(String time) {
     return 'Terminée : départ enregistré à $time.';
   }
@@ -37537,6 +37597,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get sessionProductEdit => 'Modifier le produit';
+
+  @override
+  String get sessionProductEditedInCatalogue =>
+      'ses conditions se modifient dans le catalogue des abonnements et carnets';
 
   @override
   String get sessionProductItem => 'Vendu en caisse comme';
@@ -42456,10 +42520,55 @@ class AppLocalizationsFr extends AppLocalizations {
   String get standaloneUnitHour => 'heure';
 
   @override
+  String standaloneUnitHoursCount(num count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString heures',
+      one: '$countString heure',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get standaloneUnitJob => 'forfait';
 
   @override
+  String standaloneUnitJobsCount(num count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString prestations',
+      one: '$countString prestation',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get standaloneUnitPiece => 'pièce';
+
+  @override
+  String standaloneUnitPiecesCount(num count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString pièces',
+      one: '$countString pièce',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get statementDeskBalanceCredit =>
@@ -47951,11 +48060,19 @@ class AppLocalizationsFr extends AppLocalizations {
   String get tillCashExact => 'Compte juste';
 
   @override
+  String tillCashExactAmount(String amount) {
+    return 'Compte juste : $amount';
+  }
+
+  @override
   String get tillCashGiven => 'Espèces remises';
 
   @override
   String get tillCashInvalid =>
       'Saisissez le montant remis sous forme de nombre.';
+
+  @override
+  String get tillCashQuick => 'Montants rapides';
 
   @override
   String get tillCashReasonChange => 'Monnaie';
@@ -48291,7 +48408,7 @@ class AppLocalizationsFr extends AppLocalizations {
     String paidIn,
     String paidOut,
   ) {
-    return 'Fond $float, ventes $sales, entrées $paidIn, sorties $paidOut';
+    return 'Fond $float, ventes en espèces $sales, entrées $paidIn, sorties $paidOut';
   }
 
   @override
@@ -48750,6 +48867,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String tillKeyPrice(String amount, String unit) {
+    return '$amount par $unit';
+  }
+
+  @override
   String get tillKeysEmpty =>
       'Il n\'y a encore rien à vendre. Ajoutez d\'abord des articles dans le stock.';
 
@@ -48907,6 +49029,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get tillLayoutNewPublished =>
       'Une nouvelle disposition est publiée pour cette caisse.';
+
+  @override
+  String get tillLayoutNoItemKey =>
+      'Aucune touche de la disposition de cette caisse ne vend d\'article. Ajoutez des touches d\'article à la disposition (Caisse, puis Disposition), ou des articles dans le stock.';
 
   @override
   String get tillLayoutNoRoom =>

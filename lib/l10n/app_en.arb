@@ -6912,6 +6912,10 @@
       }
     }
   },
+  "billInvoiceCredited": "Credited",
+  "@billInvoiceCredited": {
+    "description": "Invoice balance: what the credit notes citing the invoice gave back"
+  },
   "billInvoicePaid": "Paid so far",
   "@billInvoicePaid": {
     "description": "Bill invoice card: validated instalments on a partially paid invoice"
@@ -11440,6 +11444,10 @@
       }
     }
   },
+  "counterSaleRefundCardHint": "The sale was paid by card: give the money back on the payment terminal, then record it here as Other.",
+  "@counterSaleRefundCardHint": {
+    "description": "#4820 the refund sheet of a correction whose sale was paid by card: a card refund is made on the terminal and recorded as Other"
+  },
   "counterSaleRefundDone": "Money given back.",
   "@counterSaleRefundDone": {
     "description": "#4185 the counter sale: card at the till, receipts, corrections, refunds, returns"
@@ -12667,6 +12675,10 @@
   "@demoEntryUnavailable": {
     "description": "#3235 demo visit: demoEntryUnavailable"
   },
+  "demoNewVersion": "A new version of DesKilo was published since this page opened. Reload the page to open the demo.",
+  "@demoNewVersion": {
+    "description": "#4831 the demo cannot load because a new build was published since the page was opened."
+  },
   "demoOrganisationBody": "This demo is one organisation: {organisation}, with houses in {countries, plural, one{{countries} country} other{{countries} countries}} and {currencies, plural, one{{currencies} currency} other{{currencies} currencies}}. Each house keeps its own country's rules and its own currency; nothing is added across them.",
   "@demoOrganisationBody": {
     "description": "#4009 the Demo first-run card: the Demo is one organisation of houses in several countries and currencies.",
@@ -12726,6 +12738,10 @@
   "demoProviderPageTitle": "Payment page (demonstration)",
   "@demoProviderPageTitle": {
     "description": "#3961 the Demo stand-in for a payment provider page: demoProviderPageTitle"
+  },
+  "demoReloadPage": "Reload",
+  "@demoReloadPage": {
+    "description": "#4831 reloads the page to fetch the published build."
   },
   "demoSessionBadge": "Demo",
   "@demoSessionBadge": {
@@ -33138,6 +33154,15 @@
   "@meMeetingGone": {
     "description": "#4806 refusal: the meeting was called off or removed meanwhile."
   },
+  "meMeetingGuestInvitationsCap": "{name} already has as many of your invitations waiting for an answer as can be. Wait for their answers before inviting them again.",
+  "@meMeetingGuestInvitationsCap": {
+    "description": "#4806 the guest holds the most open invitations from this organiser; removing them does not help.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "meMeetingGuestSearch": "Search by name",
   "@meMeetingGuestSearch": {
     "description": "#4735 M3 the guest search: the search field"
@@ -33146,9 +33171,27 @@
   "@meMeetingGuestUnavailable": {
     "description": "#4735 M3 the meeting form: the server no longer lets a guest be invited"
   },
+  "meMeetingGuestUnavailableNamed": "{name} can no longer be invited. Take them away and save again.",
+  "@meMeetingGuestUnavailableNamed": {
+    "description": "#4806 the refused guest named.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "meMeetingGuests": "Guests",
   "@meMeetingGuests": {
     "description": "#4735 M3 the meeting form and sheet: its guests"
+  },
+  "meMeetingGuestsDropped": "Saved. No longer invited, as they no longer accept invitations: {names}.",
+  "@meMeetingGuestsDropped": {
+    "description": "#4806 after a save, the guests the server left out because they no longer accept invitations.",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
   },
   "meMeetingLink": "Link to join",
   "@meMeetingLink": {
@@ -42662,9 +42705,56 @@
   "@quoteIssuerRecordsNote": {
     "description": "customer quotes: the answer and the conversion (#4166)"
   },
+  "quoteLineComesTo": "{line} = {amount}",
+  "@quoteLineComesTo": {
+    "description": "#4817 the editor: one line as entered and what it comes to before VAT (the amount arrives formatted)",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String",
+        "description": "the money, arrives formatted"
+      }
+    }
+  },
+  "quoteLineReading": "{quantity} × {price}",
+  "@quoteLineReading": {
+    "description": "#4817 how a quote line reads: its quantity with its unit, times its unit price (both arrive formatted)",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "quoteLineWithDetail": "{description}: {detail}",
+  "@quoteLineWithDetail": {
+    "description": "#4817 a quote line's description and how it reads (\"2 hours × 100.00 €\"); both arrive formatted",
+    "placeholders": {
+      "description": {
+        "type": "String"
+      },
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
   "quoteMakeOrder": "Create the order",
   "@quoteMakeOrder": {
     "description": "sales orders: an order made from an accepted quote (#4623 SO2)"
+  },
+  "quoteNetSoFar": "Before VAT: {amount}",
+  "@quoteNetSoFar": {
+    "description": "#4817 the editor: the lines' sum before VAT, while the quote is edited (VAT is set when it is sent; the amount arrives formatted)",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "description": "the money, arrives formatted"
+      }
+    }
   },
   "quoteNewTitle": "New quote",
   "@quoteNewTitle": {
@@ -42736,6 +42826,14 @@
   "quoteSend": "Send",
   "@quoteSend": {
     "description": "customer quotes: the quotes list, editor and detail (#4166)"
+  },
+  "quoteSendSavedBody": "It goes out with these lines:",
+  "@quoteSendSavedBody": {
+    "description": "#4817 under the send question: the lines that will go out follow"
+  },
+  "quoteSendSavedTitle": "Send the quote as last saved?",
+  "@quoteSendSavedTitle": {
+    "description": "#4817 the question before a quote is sent from its page: it goes out as it was last saved"
   },
   "quoteSentAs": "Sent as {reference}. This revision never changes.",
   "@quoteSentAs": {
@@ -45873,6 +45971,10 @@
   "@reservationLimitError": {
     "description": "Booking error when the enforce_reservation_limit trigger (0044) rejects a reservation beyond the member's cap"
   },
+  "reservationNotUsedRequestButton": "Not used? Ask to take it off the bill",
+  "@reservationNotUsedRequestButton": {
+    "description": "#4815 the request on a completed booking that was never used (#492): it asks to take the booking off the bill, never to cancel a visit that is over"
+  },
   "reservationNoteCheckedOutAt": "Completed: checked out at {time}.",
   "@reservationNoteCheckedOutAt": {
     "description": "Reservation details: a completed stay and its check-out time",
@@ -48370,6 +48472,10 @@
   "sessionProductEdit": "Edit the product",
   "@sessionProductEdit": {
     "description": "#3633 the session products editor"
+  },
+  "sessionProductEditedInCatalogue": "its terms are changed in the passes and memberships catalogue",
+  "@sessionProductEditedInCatalogue": {
+    "description": "#4799 after a product's line on the studio's products page: its terms (a share of the month, a validity in months, a price by band) are edited in the use catalogue, so this page does not open it"
   },
   "sessionProductItem": "Sold at the till as",
   "@sessionProductItem": {
@@ -54356,13 +54462,43 @@
   "@standaloneUnitHour": {
     "description": "#4165 standalone invoice composer: standaloneUnitHour"
   },
+  "standaloneUnitHoursCount": "{count, plural, one{{count} hour} other{{count} hours}}",
+  "@standaloneUnitHoursCount": {
+    "description": "#4817 a quote or invoice line's quantity with its unit, as a person reads it (2 hours, 1.5 hours)",
+    "placeholders": {
+      "count": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
   "standaloneUnitJob": "job",
   "@standaloneUnitJob": {
     "description": "#4165 standalone invoice composer: standaloneUnitJob"
   },
+  "standaloneUnitJobsCount": "{count, plural, one{{count} job} other{{count} jobs}}",
+  "@standaloneUnitJobsCount": {
+    "description": "#4817 a quote or invoice line's quantity with its unit, as a person reads it (2 hours, 1.5 hours)",
+    "placeholders": {
+      "count": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
+  },
   "standaloneUnitPiece": "piece",
   "@standaloneUnitPiece": {
     "description": "#4165 standalone invoice composer: standaloneUnitPiece"
+  },
+  "standaloneUnitPiecesCount": "{count, plural, one{{count} piece} other{{count} pieces}}",
+  "@standaloneUnitPiecesCount": {
+    "description": "#4817 a quote or invoice line's quantity with its unit, as a person reads it (2 hours, 1.5 hours)",
+    "placeholders": {
+      "count": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
+    }
   },
   "statementDeskBalanceCredit": "Credit: this amount is in your favour",
   "@statementDeskBalanceCredit": {
@@ -61473,6 +61609,15 @@
   "@tillCashExact": {
     "description": "#4366 the till"
   },
+  "tillCashExactAmount": "Exact: {amount}",
+  "@tillCashExactAmount": {
+    "description": "#4820 the cash window: the quick amount that is the total itself; the amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "tillCashGiven": "Cash given",
   "@tillCashGiven": {
     "description": "#4366 the till"
@@ -61480,6 +61625,10 @@
   "tillCashInvalid": "Enter the amount given as a number.",
   "@tillCashInvalid": {
     "description": "#4366 the till"
+  },
+  "tillCashQuick": "Quick amounts",
+  "@tillCashQuick": {
+    "description": "#4820 the cash window: the caption over the amounts a customer often hands over, the exact one first"
   },
   "tillCashReasonChange": "Change",
   "@tillCashReasonChange": {
@@ -61967,7 +62116,7 @@
   "@tillDrawerBankedHelp": {
     "description": "#4367 till sessions: the cash drawer"
   },
-  "tillDrawerBreakdown": "Float {float}, sales {sales}, paid in {paidIn}, paid out {paidOut}",
+  "tillDrawerBreakdown": "Float {float}, cash sales {sales}, paid in {paidIn}, paid out {paidOut}",
   "@tillDrawerBreakdown": {
     "description": "#4367 till sessions: the cash drawer",
     "placeholders": {
@@ -62567,6 +62716,18 @@
       }
     }
   },
+  "tillKeyPrice": "{amount} per {unit}",
+  "@tillKeyPrice": {
+    "description": "#4820 on a till key: the item's price for one unit; the amount arrives formatted, the unit as the item names it",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
   "tillKeysEmpty": "There is nothing to sell yet. Add items in the stock first.",
   "@tillKeysEmpty": {
     "description": "#4366 the till"
@@ -62766,6 +62927,10 @@
   "tillLayoutNewPublished": "A new layout is published for this till.",
   "@tillLayoutNewPublished": {
     "description": "#4448 part B: tillLayoutNewPublished — shown above the till keys once the sale is closed, when a newer layout is published."
+  },
+  "tillLayoutNoItemKey": "No key of this till's layout sells an item. Add item keys to the layout (Till, then Layout), or add items in the stock.",
+  "@tillLayoutNoItemKey": {
+    "description": "#4820 above the till's keys: its published layout keys no item the business sells (its category pages hold none)"
   },
   "tillLayoutNoRoom": "There is no free place for this widget on this grid.",
   "@tillLayoutNoRoom": {

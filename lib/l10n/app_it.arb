@@ -3032,6 +3032,10 @@
       }
     }
   },
+  "billInvoiceCredited": "Accreditato",
+  "@billInvoiceCredited": {
+    "description": "Invoice balance: what the credit notes citing the invoice gave back"
+  },
   "billInvoicePaid": "Già pagato",
   "@billInvoicePaid": {
     "description": "Bill invoice card: validated instalments on a partially paid invoice"
@@ -4813,6 +4817,7 @@
   "counterSaleReference": "Riferimento del terminale {reference}",
   "counterSaleRefund": "Restituire denaro",
   "counterSaleRefundAmount": "Importo (al massimo {left})",
+  "counterSaleRefundCardHint": "La vendita è stata pagata con carta: restituisca il denaro sul terminale di pagamento, poi lo registri qui come Altro.",
   "counterSaleRefundDone": "Rimborso registrato.",
   "counterSaleRefundInvalid": "Un importo maggiore di zero.",
   "counterSaleRefundSubmit": "Restituire",
@@ -5427,6 +5432,7 @@
   "@demoEntryUnavailable": {
     "description": "#3235 demo visit: demoEntryUnavailable"
   },
+  "demoNewVersion": "Da quando questa pagina è stata aperta è stata pubblicata una nuova versione di DesKilo. Ricarichi la pagina per aprire la demo.",
   "demoOrganisationBody": "Questa demo è un’organizzazione: {organisation}, con case in {countries, plural, one{{countries} paese} other{{countries} paesi}} e {currencies, plural, one{{currencies} valuta} other{{currencies} valute}}. Ogni casa conserva le regole del suo paese e la propria valuta; nulla viene sommato tra loro.",
   "@demoOrganisationBody": {
     "description": "#4009 the Demo first-run card: the Demo is one organisation of houses in several countries and currencies.",
@@ -5475,6 +5481,7 @@
   "demoProviderPageNoAnswer": "Il fornitore non risponde",
   "demoProviderPagePay": "Paga",
   "demoProviderPageTitle": "Pagina di pagamento (dimostrazione)",
+  "demoReloadPage": "Ricarica",
   "demoSessionBadge": "Demo",
   "@demoSessionBadge": {
     "description": "#1375 demo session: demoSessionBadge"
@@ -14728,9 +14735,12 @@
   "meMeetingEndsAt": "Fine {time}",
   "meMeetingFromTo": "{from} – {to}",
   "meMeetingGone": "Questa riunione non c’è più: è stata annullata o rimossa nel frattempo.",
+  "meMeetingGuestInvitationsCap": "{name} ha già il numero massimo di suoi inviti in attesa di risposta. Attenda le risposte prima di invitarlo/a di nuovo.",
   "meMeetingGuestSearch": "Cerchi per nome",
   "meMeetingGuestUnavailable": "Uno degli ospiti non può più essere invitato. Lo tolga e salvi di nuovo.",
+  "meMeetingGuestUnavailableNamed": "{name} non può più essere invitato/a. La tolga e salvi di nuovo.",
   "meMeetingGuests": "Ospiti",
+  "meMeetingGuestsDropped": "Salvato. Non più invitati, perché non accettano più inviti: {names}.",
   "meMeetingLink": "Link per partecipare",
   "meMeetingLinkHelp": "Un indirizzo che inizia con https://, oppure niente",
   "meMeetingLinkHttps": "Il link inizia con https://.",
@@ -18600,10 +18610,14 @@
   "quoteFieldValidUntil": "Valido fino al",
   "quoteIncomplete": "Il preventivo non è ancora completo: {missing}.",
   "quoteIssuerRecordsNote": "Questa risposta viene registrata dall'emittente. Non è la firma del cliente e non fattura nulla.",
+  "quoteLineComesTo": "{line} = {amount}",
+  "quoteLineReading": "{quantity} × {price}",
+  "quoteLineWithDetail": "{description}: {detail}",
   "quoteMakeOrder": "Creare l'ordine",
   "@quoteMakeOrder": {
     "description": "sales orders: an order made from an accepted quote (#4623 SO2)"
   },
+  "quoteNetSoFar": "IVA esclusa: {amount}",
   "quoteNewTitle": "Nuovo preventivo",
   "quoteNoCustomers": "Aggiungere prima un cliente fatturato: un preventivo è rivolto a uno.",
   "quoteNotAllowedAction": "Non è consentito farlo con i preventivi di questa attività.",
@@ -18619,6 +18633,8 @@
   "quoteRevisionsTitle": "Revisioni",
   "quoteSaveDraft": "Salva bozza",
   "quoteSend": "Invia",
+  "quoteSendSavedBody": "Parte con queste righe:",
+  "quoteSendSavedTitle": "Inviare il preventivo come salvato l’ultima volta?",
   "quoteSentAs": "Inviato come {reference}. Questa revisione non cambia mai.",
   "quoteSourceEmail": "Per e-mail",
   "quoteSourceOther": "Altro",
@@ -20509,6 +20525,7 @@
     "description": "Extend flow: picked time not after the current end (#574)"
   },
   "reservationLimitError": "Limite di prenotazioni raggiunto — ha già il numero massimo di prenotazioni aperte.",
+  "reservationNotUsedRequestButton": "Non utilizzata? Chiedi di toglierla dalla fattura",
   "reservationNoteCheckedOutAt": "Completata: uscita registrata alle {time}.",
   "@reservationNoteCheckedOutAt": {
     "placeholders": {
@@ -21890,6 +21907,7 @@
   "sessionProductCategories": "Categorie di servizi coperte",
   "sessionProductCategoriesHint": "Nessuna scelta: tutti i servizi a sessione.",
   "sessionProductEdit": "Modifica il prodotto",
+  "sessionProductEditedInCatalogue": "le sue condizioni si cambiano nel catalogo di abbonamenti e carnet",
   "sessionProductItem": "Venduto in cassa come",
   "sessionProductItemNone": "Non venduto in cassa",
   "sessionProductItemTaken": "Un altro prodotto attivo è già venduto come questo articolo.",
@@ -24375,14 +24393,17 @@
   "@standaloneUnitHour": {
     "description": "#4165 standalone invoice composer: standaloneUnitHour"
   },
+  "standaloneUnitHoursCount": "{count, plural, one{{count} ora} other{{count} ore}}",
   "standaloneUnitJob": "forfait",
   "@standaloneUnitJob": {
     "description": "#4165 standalone invoice composer: standaloneUnitJob"
   },
+  "standaloneUnitJobsCount": "{count, plural, one{{count} lavoro} other{{count} lavori}}",
   "standaloneUnitPiece": "pezzo",
   "@standaloneUnitPiece": {
     "description": "#4165 standalone invoice composer: standaloneUnitPiece"
   },
+  "standaloneUnitPiecesCount": "{count, plural, one{{count} pezzo} other{{count} pezzi}}",
   "statementDeskBalanceCredit": "Credito: questo importo è a suo favore",
   "statementDeskBalanceOwed": "Dovuto: lei deve questo importo",
   "statementDeskBalanceSettled": "Saldato: non è dovuto nulla",
@@ -27655,8 +27676,10 @@
   "tillBasketEmpty": "Tocchi un articolo per iniziare una vendita.",
   "tillBasketTitle": "Carrello",
   "tillCashExact": "Importo esatto",
+  "tillCashExactAmount": "Esatto: {amount}",
   "tillCashGiven": "Contanti dati",
   "tillCashInvalid": "Inserisca l'importo dato come numero.",
+  "tillCashQuick": "Importi rapidi",
   "tillCashReasonChange": "Resto",
   "tillCashReasonCountDifference": "Differenza di conteggio",
   "tillCashReasonCountingError": "Errore di conteggio",
@@ -27760,7 +27783,7 @@
   "tillDrawerBanked": "Portato in banca",
   "tillDrawerBankedAbove": "L'importo portato in banca non può superare i contanti contati.",
   "tillDrawerBankedHelp": "La parte dei contanti contati portata in banca. Lasciare vuoto se nessuna.",
-  "tillDrawerBreakdown": "Fondo cassa {float}, vendite {sales}, versamenti {paidIn}, prelievi {paidOut}",
+  "tillDrawerBreakdown": "Fondo cassa {float}, vendite in contanti {sales}, versamenti {paidIn}, prelievi {paidOut}",
   "tillDrawerCashAction": "Versamento o prelievo",
   "tillDrawerChoose": "Su quale cassa vendere?",
   "tillDrawerCloseAction": "Contare e chiudere",
@@ -28010,6 +28033,7 @@
     "description": "#4371 the till journal screen"
   },
   "tillKeyInStock": "{quantity} in giacenza",
+  "tillKeyPrice": "{amount} per {unit}",
   "tillKeysEmpty": "Non c'è ancora nulla da vendere. Aggiunga prima degli articoli nel magazzino.",
   "tillKeysTitle": "Tasti rapidi",
   "@tillKeysTitle": {
@@ -28085,6 +28109,7 @@
   "tillLayoutKindUnknown": "Un elemento che questa app non conosce",
   "tillLayoutLoadNew": "Carichi il nuovo layout",
   "tillLayoutNewPublished": "È pubblicato un nuovo layout per questa cassa.",
+  "tillLayoutNoItemKey": "Nessun tasto del layout di questa cassa vende un articolo. Aggiunga tasti articolo al layout (Cassa, poi Layout) o aggiunga articoli nel magazzino.",
   "tillLayoutNoRoom": "Non c'è posto libero per questo elemento su questa griglia.",
   "tillLayoutNothingToSell": "Questo layout non ha tasti di articolo né di categoria: la cassa e il suo terminale mantengono i tasti generati dagli articoli. Pubblicarlo comunque?",
   "tillLayoutOrientationTall": "Verticale",

@@ -96,22 +96,21 @@ class DemoInvoiceCommands implements InvoiceCommands {
       }
       replacesNumber = _m.invoices[i].number;
     }
-    // #3292 — numbered by the space's invoice series and dated by its clock,
-    // exactly as the numbering preview reads them.
+    // #3292 / #4880 — numbered by the space's one series and dated by its
+    // clock, exactly as the numbering preview reads them.
     final buyer = _buyerOf(memberId);
-    final series = demoSeriesOf(_m, 'invoice');
-    final counter = series.nextValue;
+    final total = lines.fold(0, (sum, l) => sum + l.amountCents);
     final invoice = Invoice(
-      id: 'inv-${_m.nextInvoiceNumber}',
+      id: 'inv-${_m.nextInvoiceId++}',
       workspaceId: workspaceId,
       memberId: memberId,
-      number: series.format(counter, _m.clock()),
+      number: demoDrawNumber(_m, demoInvoiceJournal(_m, credit: total < 0)),
       issuedAt: _m.clock(),
       dueOn: demoDueOn(_m.clock()), // #4051 frozen at issue, as invoice_maturity_freeze does
       period: period,
       title: period,
       lines: lines,
-      totalCents: lines.fold(0, (sum, l) => sum + l.amountCents),
+      totalCents: total,
       currency: currency,
       memberName: buyer.name,
       memberAddress: buyer.address,
@@ -139,14 +138,6 @@ class DemoInvoiceCommands implements InvoiceCommands {
           : const [],
       attendance: detailed ? List.of(_m.attendanceSeed) : const [],
     );
-    // The counter moves past the number just issued (a series that already
-    // numbered further sets it), so no number is ever issued twice.
-    _m.nextInvoiceNumber =
-        (counter > _m.nextInvoiceNumber ? counter : _m.nextInvoiceNumber) + 1;
-    // A configured series counts on; the default one reads the counter.
-    if (series.stored) {
-      _m.numberSequences['invoice'] = series.copyWith(nextValue: counter + 1);
-    }
     _m.invoices.insert(0, invoice);
     return invoice.id;
   }

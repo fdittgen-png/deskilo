@@ -157,6 +157,16 @@ void main() {
         expect(find.text(_en.tillDrawerAmountInvalid), findsWidgets);
       });
 
+      testWidgets('#4820 a float below zero is refused as below zero, not as unreadable', (tester) async {
+        final drawer = DemoTillDrawer();
+        await _open(tester, drawer, size);
+        await _tap(tester, 'drawer-open-demo-till-front');
+        await _type(tester, 'drawer-float', '-5');
+        await _tap(tester, 'drawer-open-submit');
+        expect(find.text(_en.amountFieldNegative), findsWidgets);
+        expect(find.text(_en.tillDrawerAmountInvalid), findsNothing);
+      });
+
       // #4511 -- the till's notes and coins are listed; only how many of each is entered
       testWidgets('by denomination the till\'s notes and coins are listed and add up to the float', (tester) async {
         const settings = DrawerSettings(blindCount: true, byDenomination: true, paidOutLimitMinor: 0);
