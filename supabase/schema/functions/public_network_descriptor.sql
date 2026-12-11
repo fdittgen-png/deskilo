@@ -12,6 +12,7 @@ AS $function$
          'role_capabilities', coalesce((
            select jsonb_agg(c.capability order by c.ordinal)
              from (values (1, 'personal_home', 'personal@1'), (2, 'workspace_host', 'workspace@1')) as c (ordinal, role, capability)
-            where c.role = any (i.roles)), '[]'::jsonb))
+            where c.role = any (i.roles)), '[]'::jsonb),
+         'caller_address_header', i.caller_address_header)
     from public.installation_identity i
 $function$

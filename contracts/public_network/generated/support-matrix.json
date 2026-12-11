@@ -228,19 +228,19 @@
   ],
   "hashes": {
     "sources": {
-      "contracts/public_network/operations.json": "21335fbd0c3c5549cd16f2a99ab2dcdb53b7169b87de60f6dafcdc8b6a5f23d9",
+      "contracts/public_network/operations.json": "5da91daa57aaa12b65c9b038ca9df9669c43518538c093a931d41e47c6e23947",
       "contracts/public_network/support.json": "8457a89593641d6ef7fe028be57520f5884deb49ca28d69ba265f54b1cf85585"
     },
     "artifacts": {
-      "lib/core/public_network/public_network_operations.dart": "29e43918cc2e649bf497089308a92d29773c73aa1b3f06a67c730ea611ced202",
-      "public_network_descriptor()": "e8956ed8baf3be086e090dbd9dec7efb20d6602e7cb000b6ac9d808a5a13641a"
+      "lib/core/public_network/public_network_operations.dart": "f74f4903ca4ce23fe266d25df6bb20f2bfecc7bbec5c25dd3f318fd279db9eee",
+      "public_network_descriptor()": "18db4578994566f2d69ec38c8422ed101f26528930184ae6f5ed2421c450dbf2"
     },
     "evidence": {
       "supabase/tests/database/130_public_network_negotiation.sql": "1e9e84cc05cacff545b9e686c65d14066fdacf49fd15a48fd797c53fc953acb8",
       "test/core/public_network/public_network_codec_test.dart": "a446a0310f2b8f91be2fb2e729ffeabe6e4bfdd176f0a66d9f26dbc509697c02",
       "test/core/public_network/public_network_negotiation_test.dart": "a6459cc264e6fb44080fcdf360933155ff1eb9448820f091e3ebdc4353f2a2f8",
       "test/features/directory/participant_negotiation_test.dart": "d398b2c1e406a3acf86211a03380243883fc1705b65d79cb647a5b1b1c1e974e",
-      "test/fixtures/public_network/descriptor_current.json": "8367ab21b349210205ef979c32da67f6eae8942f42d824aadebe5d9fa25e2768",
+      "test/fixtures/public_network/descriptor_current.json": "2c3bede65fafeeec06ff1159f4dd0c942a8bff703b229564e4d938791cbba720",
       "test/fixtures/public_network/legacy_server_no_descriptor.json": "577eea25d7b5cd945504ed49c6eef95096155d8d46185587fab3efdbd86b9859",
       "test/fixtures/public_network/released_client_requests.json": "35192f11ad727121ab15c4f108efb99315afdcbd973506f01dab57d6c9cd42e0",
       "test/fixtures/public_network/synthetic_newer_server.json": "92c5f27107d9d09b21b8bf0e667508e822c31754f38c6a845f9ba053319cfdbf",

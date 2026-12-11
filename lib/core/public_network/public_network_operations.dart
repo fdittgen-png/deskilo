@@ -142,6 +142,7 @@ const Map<String, PublicSchema> publicNetworkSchemas = {
       'capabilities': PublicField(PublicFieldType.stringList),
       'roles': PublicField(PublicFieldType.stringList),
       'role_capabilities': PublicField(PublicFieldType.stringList),
+      'caller_address_header': PublicField(PublicFieldType.enum_, values: ['cf-connecting-ip', 'x-forwarded-for', 'none']),
       'operations': PublicField(PublicFieldType.array, required: true, schema: 'DescriptorOperation', maxItems: 200),
     },
     mustUnderstand: 'must_understand',
