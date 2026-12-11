@@ -3,7 +3,8 @@
 // #3626 (desk M7) — the week at the desk: places down, the seven days across,
 // filling the room the grid has. The place column stays; today is marked. A
 // day cell lists the bookings of that place on that day, each its own target;
-// an empty cell of a seat on an open day opens New booking for that day.
+// an empty cell of a seat on an open day not yet over opens New booking for
+// that day.
 import 'package:flutter/material.dart';
 
 import '../../core/i18n/app_format.dart';
@@ -37,6 +38,7 @@ class DeskWeekGrid extends StatelessWidget {
     required this.dayStart,
     required this.onOpen,
     required this.onFree,
+    this.bookableFrom,
     super.key,
   });
 
@@ -57,6 +59,10 @@ class DeskWeekGrid extends StatelessWidget {
 
   /// A free seat's cell on [day] was chosen.
   final void Function(DeskPlace place, DateTime day) onFree;
+
+  /// #4842 — the business's now: a day over before it offers no booking (null
+  /// when the workspace takes past bookings).
+  final DateTime? bookableFrom;
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
@@ -175,7 +181,11 @@ class DeskWeekGrid extends StatelessWidget {
         ).where((r) => r.startsAt.isBefore(to) && r.endsAt.isAfter(from)).toList()
           ..sort((a, b) => a.startsAt.compareTo(b.startsAt));
     final seat = place.seat;
-    final bookable = here.isEmpty && isOpen(day) && seat != null && !seat.isBlockedAt(from);
+    final over = switch (bookableFrom) {
+      final now? => !to.isAfter(now),
+      null => false,
+    };
+    final bookable = here.isEmpty && isOpen(day) && !over && seat != null && !seat.isBlockedAt(from);
     return DecoratedBox(
       decoration: BoxDecoration(
         color: day == today

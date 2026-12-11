@@ -12,8 +12,10 @@
 // This proves the decision itself, as a function, with a fake repository
 // and no widget tree. ADR 0024 is the argument; this is the second proof
 // after `book_seat_test.dart`.
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/features/reservations/application/act_on_space.dart';
 import 'package:deskilo/features/reservations/domain/reservation.dart';
+import 'package:deskilo/features/reservations/domain/reservation_refusal.dart';
 import 'package:deskilo/features/reservations/domain/space_act.dart';
 import 'package:deskilo/features/workspace/domain/booking_granularity.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -267,10 +269,7 @@ void main() {
         start: lastWeek,
         end: lastWeek.add(const Duration(hours: 2)),
       )),
-      throwsA(
-        isA<StateError>().having((e) => e.message, 'message',
-            contains('lies entirely in the past')),
-      ),
+      throwsA(isA<ReservationRefused>().having((e) => e.refusal.code, 'code', DkCode.dkk11)),
     );
   });
 }

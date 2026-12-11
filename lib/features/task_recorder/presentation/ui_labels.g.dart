@@ -3570,7 +3570,6 @@ Map<String, _Getter> _part7() => {
   'bookPeriodsReopen': (l) => l.bookPeriodsReopen,
   'bookReportCredit': (l) => l.bookReportCredit,
   'bookingNotAllowedError': (l) => l.bookingNotAllowedError,
-  'bookingOnePlace': (l) => l.bookingOnePlace,
   'bookingOutsideWalkUpError': (l) => l.bookingOutsideWalkUpError,
   'businessKindDescService': (l) => l.businessKindDescService,
   'businessKindNameSalon': (l) => l.businessKindNameSalon,
