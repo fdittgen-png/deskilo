@@ -53,6 +53,8 @@
   "masterDataSessionRoomsDesc": "Les salles des séances.",
   "masterDataSessionPractitionersDesc": "Qui donne les séances.",
   "sessionRoomNameTaken": "Une autre salle en service porte déjà ce nom.",
+  "sessionPractitionerNameTaken": "Un autre intervenant en activité porte déjà ce nom.",
+  "sessionPractitionerMemberTaken": "Ce membre est déjà intervenant du studio.",
   "sessionHoursWeekly": "Horaires de la semaine",
   "sessionHoursNone": "Pas encore d'horaires dans la semaine.",
   "sessionHoursAdd": "Ajouter des horaires",
