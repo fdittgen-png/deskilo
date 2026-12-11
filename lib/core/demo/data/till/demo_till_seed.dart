@@ -119,7 +119,8 @@ class DemoTillSeed {
           )
           ..state = 'finalized'
           ..number = _s.number()
-          ..finalizedAt = demoTillStamp(_t.clock, 8); // #4873: before the Demo's 10:00, so a sale made now is the newest
+          // #4873: before the Demo's 10:00, so a sale made now is the newest
+          ..finalizedAt = demoTillStamp(_t.clock, 8);
     cash.tenders.add(
       CounterBookTender(
         id: 'demo-tender-${++_s.tenderSeq}',

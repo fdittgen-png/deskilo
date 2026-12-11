@@ -37,8 +37,8 @@ class DemoTillSetup {
   bool get supported => ready && (demoTillRowFor(country)?.supported ?? false);
 }
 
-/// #4873 -- when a Demo till receipt is stamped: [hour]:[minute] on the Demo's day by its [clock] (its date, in UTC as a
-/// server row has it), or on the fixed day the till tests use when the till has no clock.
+/// #4873 -- when a Demo till receipt is stamped: [hour]:[minute] on the Demo's day by its [clock] (its date, in UTC
+/// as a server row has it), or on the fixed day the till tests use when the till has no clock.
 DateTime demoTillStamp(DateTime Function()? clock, int hour, [int minute = 0]) {
   final day = clock?.call();
   return day == null

@@ -298,6 +298,6 @@ String? _issuedOn(BuildContext context, WidgetRef ref, String workspaceId, Count
   if (at == null) return null;
   final tills = ref.watch(tillDrawerProvider(workspaceId)).value ?? const <DrawerTill>[]; // empty-ok: the till is named when the tills are read
   final till = tills.where((t) => t.id == r.tillId).firstOrNull?.name;
-  final when = appFormatOf(context).dateTime(at.toLocal());
+  final when = appFormatOf(context).dateTime(at);
   return till == null ? when : '$when · $till';
 }
