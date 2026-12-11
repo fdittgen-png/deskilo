@@ -42,6 +42,11 @@ void wireDecisionEffects(
     final m = rows.where((r) => r.id == id).firstOrNull;
     if (m != null && m.status == MemberStatus.pending) await workspaces.updateMemberStatus(m.id, to);
   }
+  // A refused request to join ends the wait: the person leaves.
+  Future<void> refusedJoin(WorkspaceEvent e) async {
+    if (e.type == EventType.memberJoin) await memberStatus(e.subjectMemberId, MemberStatus.exited);
+  }
+
 
   // #4840 -- approving a join decides its pending request, as the server does.
   workspaces.decideJoinRequest = (memberId, {required approve}) async {
@@ -82,7 +87,7 @@ void wireDecisionEffects(
       cancel(e.reservationId, const {ReservationStatus.reserved, ReservationStatus.checkedIn});
       // a refused declaration frees the invoices it named (0797)
       money.claims.remove(e.id);
-      if (e.type == EventType.memberJoin) await memberStatus(e.subjectMemberId, MemberStatus.exited);
+      await refusedJoin(e);
       return;
     }
     switch (e.type) {
@@ -102,17 +107,7 @@ void wireDecisionEffects(
         ledger(e, LedgerKind.credit, LedgerCategory.expense, intOf(e.payload['amount_cents']),
             e.payload['note'] as String? ?? (supply is Map ? '${supply['name']}' : ''));
       case EventType.quota:
-        // #4843 — as 0101 inserts into quota_extensions for the month asked.
-        final halfDays = intOf(e.payload['half_days']);
-        if (halfDays > 0) {
-          final at = now();
-          money.useCatalogue.extensions.add((
-            memberId: e.subjectMemberId,
-            period: e.payload['period'] as String? ?? yearMonth(at.year, at.month),
-            halfDays: halfDays,
-            lineId: null,
-          ));
-        }
+        _grantExtraHalfDays(e, money, now());
       case EventType.serviceCharge:
         // #2860 — 0016 writes a unit price; an older row carries the amount.
         final quantity = intOf(e.payload['quantity']);
@@ -149,4 +144,17 @@ Future<void> _applyDeclared(
     allocations: parts,
     note: note,
   );
+}
+
+/// #4843 — an accepted request for extra half-days, as 0101 inserts into
+/// quota_extensions for the month asked (this month when it names none).
+void _grantExtraHalfDays(WorkspaceEvent e, DemoMoney money, DateTime at) {
+  final halfDays = (e.payload['half_days'] as num?)?.toInt() ?? 0;
+  if (halfDays <= 0) return;
+  money.useCatalogue.extensions.add((
+    memberId: e.subjectMemberId,
+    period: e.payload['period'] as String? ?? yearMonth(at.year, at.month),
+    halfDays: halfDays,
+    lineId: null,
+  ));
 }
