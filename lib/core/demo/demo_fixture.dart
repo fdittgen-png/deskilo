@@ -20,6 +20,7 @@ import 'data/auth_repository.dart';
 import 'data/book_profile_repository.dart';
 import 'data/booking_right_reservations.dart';
 import 'data/calendar_repository.dart';
+import 'data/conversation_visibility.dart';
 import 'data/credit_repository.dart';
 import 'data/decision_effects.dart';
 import 'data/demo_money.dart';
@@ -288,7 +289,7 @@ class DemoFixture implements DemoSpaceParts {
           actingName: () => workspaces.memberNames[actor.memberId] ?? '',
         ),
         today,
-      ),
+      )..liveInboxRows = () => workspaces.inboxRowsAsSeenByMe('ws-1', demoSpaceName, workspaces.memberNames), // #4839
       biViews: demoBiViews(),
       files: FakeWorkspaceFiles(),
       imports: demoConfigurationImport(money, workspaces),

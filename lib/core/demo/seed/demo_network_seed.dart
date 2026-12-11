@@ -363,16 +363,10 @@ FakeMessengerRepository demoMessenger(
         createdAt: asked,
       ),
     ]
-    // Ada's unread conversations in each of her spaces, as Me lists them:
-    // each space's card on Me › Home counts its own.
+    // Ada's unread conversation in Leipzig, as Me lists it: each space's
+    // card on Me › Home counts its own. The Atelier's rows are read from
+    // its conversations (#4839, liveInboxRows).
     ..inboxRows.addAll([
-      _spaceRow(
-        ('ws-1', demoSpaceName),
-        'demo-conv-bruno',
-        demoCast[1].name,
-        'Thank you! I will bring the coffee.',
-        now.subtract(const Duration(hours: 2)),
-      ),
       _spaceRow(
         (demoSecondSpaceId, demoSecondSpaceName),
         'de-conv-jonas',

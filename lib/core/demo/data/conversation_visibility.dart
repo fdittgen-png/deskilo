@@ -3,6 +3,7 @@
 // #3293 — who the fake's conversations and notes are for: the rules of
 // my_conversations, send_conversation_message (0313) and
 // can_read_member_note, applied to whoever the Demo persona is.
+import 'package:deskilo/features/directory/domain/messenger_kinds.dart' show MessageContextKind;
 import 'package:deskilo/features/workspace/domain/conversation.dart';
 import 'package:deskilo/features/workspace/domain/member_note.dart';
 
@@ -73,5 +74,42 @@ extension DemoConversationVisibility on FakeConversations {
     }
     if (n.toMemberId == me) return true;
     return n.toMemberId == null && (myMember.isAdmin || myMember.isOwner);
+  }
+
+  /// #4839 — this space's conversations as `my_inbox` lists them for the
+  /// signed-in member: one row per thread they are in, with its newest
+  /// message they may read and the messages to them still unread, so a
+  /// thread one persona writes in is in both personas' lists.
+  List<Map<String, Object?>> inboxRowsAsSeenByMe(
+    String workspaceId,
+    String workspaceName,
+    Map<String, String> names,
+  ) => [
+    for (final c in conversations)
+      if (asSeenByMe(c) case final seen?) _inboxRow(seen, workspaceId, workspaceName, names),
+  ];
+
+  Map<String, Object?> _inboxRow(
+    Conversation c,
+    String workspaceId,
+    String workspaceName,
+    Map<String, String> names,
+  ) {
+    final me = myMember.id;
+    final readable = [
+      for (final n in conversationMessages[c.id] ?? const <MemberNote>[])
+        if (mayReadNote(n)) n,
+    ]..sort((a, b) => a.createdAt.compareTo(b.createdAt));
+    final last = readable.lastOrNull;
+    return {
+      'context_kind': MessageContextKind.space.wire,
+      'context_id': c.id,
+      'workspace_id': workspaceId,
+      'workspace_name': workspaceName,
+      'title': c.isGroup ? c.title ?? '' : names[c.otherMemberId] ?? '',
+      'last_body': last?.body ?? c.lastBody,
+      'last_at': (last?.createdAt ?? c.lastAt).toUtc().toIso8601String(),
+      'unread': readable.where((n) => n.toMemberId == me && n.readAt == null).length,
+    };
   }
 }
