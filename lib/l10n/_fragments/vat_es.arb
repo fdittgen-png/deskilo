@@ -15,6 +15,7 @@
   "vatRatesTile": "Tipos de IVA",
   "vatAccountField": "Cuenta de IVA",
   "vatAccountHint": "Cuenta donde la exportación contable registra el IVA recaudado. Vacío = 445710.",
+  "vatAccountHintOther": "Cuenta donde la exportación contable registra el IVA recaudado.",
   "vatServiceRate": "Tipo de IVA",
   "vatServiceRateDefault": "Tipo por defecto del espacio",
   "vatPdfNet": "Base",

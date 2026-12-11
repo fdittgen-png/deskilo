@@ -4,6 +4,7 @@
 // What does it: the spaces beside the main one, the stores each keeps for the
 // session, and the seeding that makes a space's data the same whenever it is
 // built. The fixture delegates to one of these (`DemoFixture.london` ...).
+import 'data/money/demo_issuing.dart';
 import 'demo_dataset.dart';
 import 'demo_fixture.dart';
 import 'demo_freelancer_space.dart';
@@ -233,6 +234,7 @@ class DemoLazySpaces {
   ) {
     final made = seeded(key, () {
       final space = build();
+      wireDemoParties(space.money, space.workspaces); // #4833 its own name, address, people
       // Fails closed, and says what is wrong (#1373): a space that points at a
       // member or a seat that does not exist looks fine until a screen opens it.
       final problems = validateDemoFixture(

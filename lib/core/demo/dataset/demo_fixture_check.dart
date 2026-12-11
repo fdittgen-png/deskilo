@@ -1,6 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #1374 / #4718 -- what is wrong with a seeded session, said at build time rather than on a visitor's screen.
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart'
+    show VatRegime, vatRegimeFromWire;
+
+import '../../../features/workspace/domain/workspace_feature.dart';
 import '../data/demo_money.dart';
 import '../data/floor_plan_repository.dart';
 import '../data/reservation_repository.dart';
@@ -75,5 +79,30 @@ List<String> validateDemoFixture({
     problems.add('the plan has no seat to book');
   }
   if (memberIds.length < 2) problems.add('a space of one is not a space');
-  return problems;
+  return [...problems, ...demoIssuingProblems(workspaces, money)];
+}
+
+/// #4833 -- what a document the space issues would get wrong: a party the
+/// session does not name (the test fake's placeholders would be printed), or
+/// an invoice its own legal-identity page forbids (registered for VAT, with
+/// no default rate in force).
+List<String> demoIssuingProblems(
+  FakeWorkspaceRepository workspaces,
+  DemoMoney money,
+) {
+  final parties = money.invoiceQueries.buyers;
+  final seller = parties.seller?.call();
+  final business = seller?.business;
+  return [
+    if (seller == null)
+      'no seller: its documents would name the test fixture\'s space and member',
+    if (parties.of == null)
+      'no buyer: its invoices would name the test fixture\'s customer',
+    if (business != null &&
+        vatRegimeFromWire(business.vatRegime) == VatRegime.vatRegistered &&
+        resolveEnabledFeatures(business.featureFlags)
+            .contains(WorkspaceFeature.invoicing) &&
+        !money.vatRates.any((r) => r.active && r.isDefault))
+      '${business.name} charges VAT and issues invoices with no default rate in force',
+  ];
 }

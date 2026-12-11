@@ -19942,6 +19942,14 @@ class AppLocalizationsEs extends AppLocalizations {
       'p. ej. RNA W123456789 · SIRET si está asignado';
 
   @override
+  String get invoiceLegalRegistrationHintDe =>
+      'p. ej. Amtsgericht Charlottenburg, HRB 123456';
+
+  @override
+  String get invoiceLegalRegistrationHintOther =>
+      'p. ej. el registro y el número con que está inscrita la empresa';
+
+  @override
   String get invoiceLegalSection => 'Menciones de facturación';
 
   @override
@@ -51050,6 +51058,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get vatAccountHint =>
       'Cuenta donde la exportación contable registra el IVA recaudado. Vacío = 445710.';
+
+  @override
+  String get vatAccountHintOther =>
+      'Cuenta donde la exportación contable registra el IVA recaudado.';
 
   @override
   String get vatAddRate => 'Añadir un tipo';

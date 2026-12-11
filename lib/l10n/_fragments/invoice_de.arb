@@ -479,6 +479,8 @@
   "@invoiceLegalRegistrationHint": {
     "description": "Legal invoice mentions (#480)"
   },
+  "invoiceLegalRegistrationHintDe": "z. B. Amtsgericht Charlottenburg, HRB 123456",
+  "invoiceLegalRegistrationHintOther": "z. B. das Register und die Nummer, unter der das Unternehmen eingetragen ist",
   "invoiceLegalPaymentTermsField": "Zahlungsbedingungen",
   "@invoiceLegalPaymentTermsField": {
     "description": "Legal invoice mentions (#480)"

@@ -20001,6 +20001,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'z. B. RNA W123456789 · SIRET falls vergeben';
 
   @override
+  String get invoiceLegalRegistrationHintDe =>
+      'z. B. Amtsgericht Charlottenburg, HRB 123456';
+
+  @override
+  String get invoiceLegalRegistrationHintOther =>
+      'z. B. das Register und die Nummer, unter der das Unternehmen eingetragen ist';
+
+  @override
   String get invoiceLegalSection => 'Rechnungsangaben';
 
   @override
@@ -51217,6 +51225,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get vatAccountHint =>
       'Konto, auf das der Buchhaltungsexport die vereinnahmte Steuer bucht. Leer = 445710.';
+
+  @override
+  String get vatAccountHintOther =>
+      'Konto, auf das der Buchhaltungsexport die vereinnahmte Steuer bucht.';
 
   @override
   String get vatAddRate => 'Satz hinzufügen';

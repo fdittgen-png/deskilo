@@ -7,6 +7,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
 import '../../demo_money.dart';
 import '../demo_frozen_terms.dart';
+import '../demo_issuing.dart';
 import 'demo_invoice_goods.dart';
 import 'demo_standalone_book.dart';
 import 'demo_standalone_domain.dart';
@@ -88,6 +89,7 @@ class DemoStandaloneIssue {
         _m.invoiceQueries.buyers.of?.call(draft.subjectMemberId) ??
         (name: draft.subjectMemberId, address: '');
     final locale = _b.frozenLocale(workspaceId, draft.subjectMemberId);
+    final seller = demoIssuerOf(_m); // #4833 the space's own row and the person acting
     return Invoice(
       id: id,
       workspaceId: workspaceId,
@@ -106,9 +108,9 @@ class DemoStandaloneIssue {
       currency: _b.currency,
       memberName: buyer.name,
       memberAddress: buyer.address,
-      workspaceName: 'Test Space',
-      workspaceAddress: '2 Place du Marché, 34120 Pézenas',
-      issuerName: 'Flo',
+      workspaceName: seller.name,
+      workspaceAddress: seller.address,
+      issuerName: seller.issuer,
       signature: 'f' * 64,
       keepsOriginal: true,
       source: 'standalone',

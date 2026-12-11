@@ -11365,6 +11365,8 @@
   "@invoiceLegalRegistrationHintAssociation": {
     "description": "Association invoicing + VAT regime gate (#484)"
   },
+  "invoiceLegalRegistrationHintDe": "ex. Amtsgericht Charlottenburg, HRB 123456",
+  "invoiceLegalRegistrationHintOther": "ex. le registre et le numéro sous lequel l'entreprise est inscrite",
   "invoiceLegalSection": "Mentions de facturation",
   "@invoiceLegalSection": {
     "description": "Legal invoice mentions (#480)"
@@ -29426,6 +29428,7 @@
   "valueInParens": "{value} ({note})",
   "vatAccountField": "Compte de TVA",
   "vatAccountHint": "Compte où l'export comptable enregistre la TVA collectée. Vide = 445710.",
+  "vatAccountHintOther": "Compte où l'export comptable enregistre la TVA collectée.",
   "vatAddRate": "Ajouter un taux",
   "vatAnnualSummaryBase": "Base",
   "@vatAnnualSummaryBase": {

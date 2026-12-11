@@ -72,10 +72,12 @@ class DemoPracticeData implements DemoSpaceParts {
       now: now,
       years: years,
       hourlyBookings: const [],
-      vatPercent: 19,
+      vatPercent: demoPracticeVatRates.firstWhere((r) => r.isDefault).percent, // #4833 its default rate in force
       siteRentals: const [],
     ), words: demoPracticeMoneyWords);
+    seedPracticeTaxes(money);
     seedPracticePublicServices(money);
+    seedPracticeNewClient(space, money, now); // #4833 last month's one invoice to issue
     money.accountQueries.statementSource = demoStatementSource(
       space,
       reservations,

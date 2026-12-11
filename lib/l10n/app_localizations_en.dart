@@ -19787,6 +19787,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'e.g. RNA W123456789 · SIRET if assigned';
 
   @override
+  String get invoiceLegalRegistrationHintDe =>
+      'e.g. Amtsgericht Charlottenburg, HRB 123456';
+
+  @override
+  String get invoiceLegalRegistrationHintOther =>
+      'e.g. the register and the number the business is entered under';
+
+  @override
   String get invoiceLegalSection => 'Invoice mentions';
 
   @override
@@ -50640,6 +50648,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get vatAccountHint =>
       'Where the accounting export books collected VAT. Empty = 445710.';
+
+  @override
+  String get vatAccountHintOther =>
+      'Where the accounting export books collected VAT.';
 
   @override
   String get vatAddRate => 'Add a rate';

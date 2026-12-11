@@ -25950,6 +25950,14 @@
   "@invoiceLegalRegistrationHintAssociation": {
     "description": "Association invoicing + VAT regime gate (#484)"
   },
+  "invoiceLegalRegistrationHintDe": "e.g. Amtsgericht Charlottenburg, HRB 123456",
+  "@invoiceLegalRegistrationHintDe": {
+    "description": "#4833 the trade register example for a business in Germany"
+  },
+  "invoiceLegalRegistrationHintOther": "e.g. the register and the number the business is entered under",
+  "@invoiceLegalRegistrationHintOther": {
+    "description": "#4833 the trade register hint for a business in a country without its own example"
+  },
   "invoiceLegalSection": "Invoice mentions",
   "@invoiceLegalSection": {
     "description": "Legal invoice mentions (#480)"
@@ -65745,6 +65753,10 @@
   "vatAccountHint": "Where the accounting export books collected VAT. Empty = 445710.",
   "@vatAccountHint": {
     "description": "Explains the VAT account and its default"
+  },
+  "vatAccountHintOther": "Where the accounting export books collected VAT.",
+  "@vatAccountHintOther": {
+    "description": "#4833 the VAT account hint outside France, where the export has no default account"
   },
   "vatAddRate": "Add a rate",
   "@vatAddRate": {

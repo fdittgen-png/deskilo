@@ -11365,6 +11365,8 @@
   "@invoiceLegalRegistrationHintAssociation": {
     "description": "Association invoicing + VAT regime gate (#484)"
   },
+  "invoiceLegalRegistrationHintDe": "z. B. Amtsgericht Charlottenburg, HRB 123456",
+  "invoiceLegalRegistrationHintOther": "z. B. das Register und die Nummer, unter der das Unternehmen eingetragen ist",
   "invoiceLegalSection": "Rechnungsangaben",
   "@invoiceLegalSection": {
     "description": "Legal invoice mentions (#480)"
@@ -29426,6 +29428,7 @@
   "valueInParens": "{value} ({note})",
   "vatAccountField": "Steuerkonto",
   "vatAccountHint": "Konto, auf das der Buchhaltungsexport die vereinnahmte Steuer bucht. Leer = 445710.",
+  "vatAccountHintOther": "Konto, auf das der Buchhaltungsexport die vereinnahmte Steuer bucht.",
   "vatAddRate": "Satz hinzufügen",
   "vatAnnualSummaryBase": "Bemessungsgrundlage",
   "@vatAnnualSummaryBase": {

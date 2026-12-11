@@ -479,6 +479,8 @@
   "@invoiceLegalRegistrationHint": {
     "description": "Legal invoice mentions (#480)"
   },
+  "invoiceLegalRegistrationHintDe": "ex. Amtsgericht Charlottenburg, HRB 123456",
+  "invoiceLegalRegistrationHintOther": "ex. le registre et le numéro sous lequel l'entreprise est inscrite",
   "invoiceLegalPaymentTermsField": "Modalités de règlement",
   "@invoiceLegalPaymentTermsField": {
     "description": "Legal invoice mentions (#480)"

@@ -15,6 +15,7 @@
   "vatRatesTile": "Aliquote IVA",
   "vatAccountField": "Conto IVA",
   "vatAccountHint": "Conto su cui l'esportazione contabile registra l'IVA incassata. Vuoto = 445710.",
+  "vatAccountHintOther": "Conto su cui l'esportazione contabile registra l'IVA incassata.",
   "vatServiceRate": "Aliquota IVA",
   "vatServiceRateDefault": "Predefinita dello spazio",
   "vatPdfNet": "Imponibile",
