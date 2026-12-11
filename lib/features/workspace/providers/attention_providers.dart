@@ -115,6 +115,9 @@ Future<List<Attention>> attention(Ref ref) async {
             .map<DateTime>((m) => m.joinedAt ?? now)
             .reduce((a, b) => a.isBefore(b) ? a : b),
         count: pending.length,
+        // #4840 -- one person waiting opens that person, Approve and Reject
+        // in view; several open the list showing only those waiting.
+        route: pending.length == 1 ? '/members/${pending.single.id}' : '/members?chip=pending',
       ),
     );
   }
