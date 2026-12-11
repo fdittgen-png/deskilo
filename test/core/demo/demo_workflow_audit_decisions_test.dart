@@ -127,8 +127,9 @@ void main() {
     test('#4840 -- accepting a join refreshes the members: the person is a member, '
         'and "What needs you" no longer asks to admit them', () async {
       await enter('ws-1');
-      container.listen(workspaceMembersProvider, (_, _) {});
-      container.listen(attentionProvider, (_, _) {}); // as the screen holds it
+      container
+        ..listen(workspaceMembersProvider, (_, _) {})
+        ..listen(attentionProvider, (_, _) {}); // as the screen holds it
       final before = await container.read(workspaceMembersProvider.future);
       expect(before.singleWhere((m) => m.id == 'member-4').status, MemberStatus.pending);
       final admit = (await container.read(attentionProvider.future))

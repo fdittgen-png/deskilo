@@ -11,6 +11,7 @@
 // (member_change_task.dart).
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../core/i18n/app_format.dart';
 import '../../core/i18n/format_controller.dart';
@@ -82,11 +83,7 @@ MembersDeskRights membersDeskRights(
 
 /// The members table, with the open member beside it.
 class MembersDesk extends ConsumerWidget {
-  const MembersDesk({super.key, this.chip});
-
-  /// #4840 -- the chip the list opens with (`/members?chip=pending` from
-  /// "What needs you"); none shows everyone.
-  final String? chip;
+  const MembersDesk({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => OpenRecord(
@@ -94,7 +91,7 @@ class MembersDesk extends ConsumerWidget {
     builder: (context, id) => ListDetailScaffold(
       id: 'members',
       paneStore: ref.watch(paneWidthStoreProvider),
-      list: _MembersTable(chip: chip),
+      list: _MembersTable(),
       selected: recordBesideList(context) ? id : null,
       onClose: () => closeRecord(context, membersPath),
       onMove: (id) => moveToRecord(context, membersPath, id),
@@ -108,10 +105,6 @@ class MembersDesk extends ConsumerWidget {
 }
 
 class _MembersTable extends ConsumerWidget {
-  const _MembersTable({this.chip});
-
-  final String? chip;
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final rights = membersDeskRights(
@@ -175,7 +168,8 @@ class _MembersTable extends ConsumerWidget {
       searchText: (m) => '${view.names[m.id] ?? ''} ${view.emails[m.id] ?? ''}',
       onOpen: (m) => openRecord(context, membersPath, m.id),
       empty: Center(child: Text(context.l10n.directoryEmpty)),
-      initialQuery: RecordsQuery(sortColumn: 'name', chip: chip),
+      initialQuery: RecordsQuery(
+          sortColumn: 'name', chip: GoRouterState.of(context).uri.queryParameters[recordsChipParameter]),
       chips: view.chips(),
       // The plan fees add up per currency, with the table's own totals.
       amountOf: view.bands == null ? null : view.feeAmount,

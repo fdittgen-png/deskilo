@@ -102,7 +102,7 @@ List<RouteBase> membersRoutes(RouteEnv env) {
       // limits and issue badges); owner-only controls gate inside.
       redirect: env.guard(_membersAccess),
       builder: (context, state) => MembersScreen(
-        desk: MembersDesk(chip: state.uri.queryParameters['chip']),
+        desk: const MembersDesk(),
         deskActions: [
           Consumer(
             builder: (context, ref, _) =>
