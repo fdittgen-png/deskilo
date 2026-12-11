@@ -1,6 +1,6 @@
 <div align="center">
 
-**How DesKilo is built: one Flutter client, one Postgres that enforces every rule.**
+**How DesKilo is built: one Flutter client, workspace-scoped Postgres backends and personal access across businesses.**
 
 [Home](Home) &nbsp;·&nbsp; **Architecture** &nbsp;·&nbsp; [Implementation](Implementation) &nbsp;·&nbsp; [Technical reference](Technical-Reference) &nbsp;·&nbsp; [User guide](https://fdittgen-png.github.io/deskilo/guide/en.html) &nbsp;·&nbsp; [Setup guide](https://fdittgen-png.github.io/deskilo/guide/setup-en.html)
 
@@ -23,7 +23,7 @@ Constraints, triggers and RPCs hold the invariants. The screens only ask, and hi
 <td width="33%" valign="top">
 <img src="images/icon-tune.svg" width="44" alt=""><br>
 <b>Every module is a flag</b><br>
-129 workspace features, each with its own switch. Off means no entry point, no route, and the stored data untouched.
+Workspace features are registered with switches and dependencies; see the [current process catalogue](https://github.com/fdittgen-png/deskilo/blob/master/docs/design/process-catalogue.md). Off means no entry point, no route, and the stored data untouched.
 </td>
 </tr>
 </table>
@@ -32,7 +32,7 @@ Constraints, triggers and RPCs hold the invariants. The screens only ask, and hi
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="images/diagram-system-overview-dark.svg"><img src="images/diagram-system-overview-light.svg" alt="System overview: Flutter clients on Android, iOS, web and desktop talk to a Supabase backend (Auth, Postgres with row level security and RPC functions, Storage, Realtime, Edge Functions), which calls external services (payment providers, push, e-invoicing, VIES, Photon geocoding). The backend is either self-hosted or the shared reference deployment." width="100%"></picture>
 
-There is no application server. Everything a server does is a Postgres function, a trigger, a policy or one of nine small Edge Functions. The client carries a server URL and a publishable key; **row level security is the boundary**, which is why the key can ship in every binary.
+There is no application server. Everything a server does is a Postgres function, a trigger, a policy or an Edge Function. The client carries a server URL and a publishable key; **row level security is the boundary**, which is why the key can ship in every binary.
 
 | Edge Function | What it does | Who may call it |
 |---|---|---|
@@ -54,7 +54,7 @@ There is no application server. Everything a server does is a Postgres function,
 | State | Riverpod 3 with code generation (`@riverpod`) | Compile-safe providers; no hand-wired `Provider` or `StateProvider` |
 | Models | `freezed` immutable classes | Value semantics, exhaustive matching |
 | Routing | `go_router` with a `StatefulShellRoute` shell | Redirects encode sign-in, role and feature gating |
-| Backend | Supabase: Auth, Postgres 17, Storage, Realtime, Edge Functions | One multi-user source of truth, self-hostable ([0002](https://github.com/fdittgen-png/deskilo/blob/master/docs/decisions/0002-supabase-backend.md)) |
+| Backend | Supabase: Auth, Postgres 17, Storage, Realtime, Edge Functions | Workspace-scoped source of truth, self-hostable ([0002](https://github.com/fdittgen-png/deskilo/blob/master/docs/decisions/0002-supabase-backend.md)) |
 | Networking | `supabase_flutter` (PostgREST, GoTrue, Realtime); `dio` and `http` for raw calls | |
 | Local data | `shared_preferences` stores, `flutter_secure_storage` for auth secrets, a scoped read cache (`core/cache`) | Offline-friendly reads; never a second source of truth |
 | i18n | ARB, English canonical + FR, DE, ES, IT | Every string translatable, lint-enforced ([0007](https://github.com/fdittgen-png/deskilo/blob/master/docs/decisions/0007-i18n-five-locales.md)) |
@@ -130,7 +130,7 @@ Roles are `owner`, `co-owner`, `admin` and `member`; a custom role is an additiv
 
 **Validation domains** are the second catalogue: each event type (a reservation for somebody else, a payment, an expense, a role change, an invoice issue or void, a refund, a status or subscription change, a matrix change…) can carry a policy that makes the act wait for confirmation. With no policy it applies at once and an *applied* event is recorded for the audit trail. Nobody validates their own event (0086).
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="images/diagram-permission-model-dark.svg"><img src="images/diagram-permission-model-light.svg" alt="The permission model: a feature flag must be on for a surface to exist; the member's role maps through the role-to-permission matrix to one of 31 permissions; the same permission is enforced three times, hiding the control in the screen, refusing in the SECURITY DEFINER function, and filtering rows in RLS. Some acts also need a confirmation by other people under a validation policy." width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="images/diagram-permission-model-dark.svg"><img src="images/diagram-permission-model-light.svg" alt="The permission model: a feature flag must be on for a surface to exist; the member's role maps through the role-to-permission matrix to one of the named permissions; the same permission is enforced three times, hiding the control in the screen, refusing in the SECURITY DEFINER function, and filtering rows in RLS. Some acts also need a confirmation by other people under a validation policy." width="100%"></picture>
 
 <p align="center"><img src="images/user-roles-matrix.en.b8fa17aa9.jpg" width="280" alt="The role matrix screen."></p>
 <p align="center"><em>The role matrix is a screen because the catalogue is data. <a href="https://fdittgen-png.github.io/deskilo/guide/en.html#user.roles.matrix">Read the guide</a>.</em></p>
