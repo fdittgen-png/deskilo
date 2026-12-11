@@ -3,7 +3,8 @@
 // The setup step "invoice numbering": the invoice series' own card from the
 // number sequences screen (format, live next number, Save), and beside it
 // the number the next invoice will carry, formatted by the series itself
-// from the stored next value. Nothing here draws a number: the database
+// from the stored next value. Below it, the credit-note series' card: until
+// it is saved, credit notes take invoice numbers (#2356, #4860). Nothing here draws a number: the database
 // takes one only when an invoice is issued. Saving names first what the
 // first invoice fixes: its number, a series that never goes back, a date
 // that stays unless the prefix or suffix changes with it.
@@ -33,10 +34,8 @@ class SetupNumberingStep extends ConsumerWidget {
         AsyncValue(hasValue: true, :final value) => _page(
           context,
           ref,
-          (value ?? const <NumberSequence>[])
-                  .where((s) => s.kind == NumberJournal.invoice)
-                  .firstOrNull ??
-              NumberSequence.defaultsFor(NumberJournal.invoice.wire),
+          _seriesOf(value, NumberJournal.invoice),
+          _seriesOf(value, NumberJournal.creditNote),
         ),
         AsyncError(:final error) => Padding(
           padding: AppSpacing.lgAll,
@@ -49,7 +48,22 @@ class SetupNumberingStep extends ConsumerWidget {
         _ => const LoadingView(),
       };
 
-  Widget _page(BuildContext context, WidgetRef ref, NumberSequence invoice) {
+  // #4860 — the stored series of a journal, else its default.
+  static NumberSequence _seriesOf(
+    List<NumberSequence>? stored,
+    NumberJournal journal,
+  ) =>
+      (stored ?? const <NumberSequence>[])
+          .where((s) => s.kind == journal)
+          .firstOrNull ??
+      NumberSequence.defaultsFor(journal.wire);
+
+  Widget _page(
+    BuildContext context,
+    WidgetRef ref,
+    NumberSequence invoice,
+    NumberSequence creditNote,
+  ) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     return SetupStepLayout(
@@ -74,6 +88,10 @@ class SetupNumberingStep extends ConsumerWidget {
               ),
             ),
           ),
+          // #4860 — credit notes take invoice numbers until their own
+          // series is saved (#2356); the guide proposes that choice here.
+          const FormGap.large(),
+          NumberSequenceCard(sequence: creditNote),
         ],
       ),
       preview: Column(

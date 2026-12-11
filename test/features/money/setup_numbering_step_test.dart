@@ -8,7 +8,9 @@
 // unchanged after all of it. Save first names what the first invoice
 // fixes, with the number it will carry; Cancel saves nothing. A change the
 // series can no longer take (its date, once numbers were issued with it)
-// says why and cannot be saved. One column on a phone.
+// says why and cannot be saved. One column on a phone. #4860 — the guide
+// proposes the credit-note series too: until it is saved, credit notes take
+// invoice numbers and the card says so; Save stores it.
 import 'package:deskilo/app/routes/setup_grow_pages.dart';
 import 'package:deskilo/features/workspace/presentation/screens/setup_step_screen.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
@@ -126,6 +128,30 @@ void main() {
     await tester.pump();
     expect(find.byKey(const ValueKey('lock-confirm-body')), findsNothing);
     expect(money.lastNumberSequence, isNull, reason: 'nothing saved');
+  });
+
+  testWidgets('the guide proposes the credit-note series: unsaved it says '
+      'credit notes take invoice numbers, and Save stores it', (tester) async {
+    final money = _money();
+    await _pump(tester, money);
+    final card = find.byKey(const ValueKey('number-sequence-credit_note'));
+    await tester.ensureVisible(card);
+    expect(card, findsOneWidget);
+    expect(
+      find.byKey(const ValueKey('number-sequence-credit-note-unsaved')),
+      findsOneWidget,
+    );
+    expect(money.numberSequences['credit_note']?.stored ?? false, isFalse);
+
+    final save = find.byKey(const ValueKey('number-sequence-save-credit_note'));
+    await tester.ensureVisible(save);
+    await tester.tap(save);
+    await tester.pumpAndSettle();
+    expect(money.numberSequences['credit_note']!.stored, isTrue);
+    expect(
+      find.byKey(const ValueKey('number-sequence-credit-note-unsaved')),
+      findsNothing,
+    );
   });
 
   testWidgets('one column on a phone', (tester) async {
