@@ -32,6 +32,7 @@ import '../../core/ui/inline_banner.dart';
 import '../../core/ui/kit/list_detail_scaffold.dart';
 import '../../core/ui/loading_view.dart';
 import '../../core/ui/open_modal.dart';
+import '../../features/plan/domain/level_labels.dart';
 import '../../features/reservations/domain/booking_price.dart';
 import '../../features/reservations/domain/reservation.dart';
 import '../../features/reservations/presentation/widgets/my_reservations_layout.dart' show myReservationStatusWords;
@@ -349,8 +350,7 @@ class _DeskCalendarBodyState extends ConsumerState<DeskCalendarBody> {
     List<DeskPlace> seats,
     Map<String, String> names,
   ) {
-    final levelNames = {for (final l in data.levels) l.id: l.name};
-    final entries = deskGridEntries(rows, levelNames);
+    final entries = deskGridEntries(rows, levelLabels(data.levels), noLevel: context.l10n.calendarDeskNoLevel);
     final selected = _address.reservationId;
     final today = _calendar.dateOf(ref.watch(clockProvider).now());
     final first = weekStartOf(ref.watch(appFormatProvider));

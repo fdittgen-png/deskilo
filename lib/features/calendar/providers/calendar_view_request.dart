@@ -3,6 +3,8 @@ import 'package:flutter/widgets.dart' show BuildContext, VoidCallback;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/ui/calendar/calendar_view.dart';
+
 /// A request to put the calendar hub on its Alerts view — made by the bell,
 /// the `/events` path and a tapped alert row, consumed by the hub.
 ///
@@ -22,40 +24,67 @@ class CalendarAlertsRequest extends Notifier<bool> {
 final calendarAlertsRequestProvider =
     NotifierProvider<CalendarAlertsRequest, bool>(CalendarAlertsRequest.new);
 
-/// #3065 — whether the address itself names the Alerts view
-/// (`/calendar?view=alerts`, where `/events` lands): a reload or a shared
-/// link opens the alerts, not the calendar's first view.
-bool _addressAsksAlerts(BuildContext context) =>
-    GoRouter.maybeOf(context)
-        ?.routeInformationProvider
-        .value
-        .uri
-        .queryParameters['view'] ==
-    'alerts';
+/// The words of the calendar's address (`/calendar?view=alerts`,
+/// `/calendar?view=week&mode=agenda`), read alike by the phone's hub and the
+/// desk.
+abstract final class CalendarAddressWords {
+  static const view = 'view';
+  static const mode = 'mode';
+  static const member = 'member';
 
-/// Puts the hub on its Alerts view when the address asks for it.
-void requestAlertsIfAddressAsks(BuildContext context, WidgetRef ref) {
-  if (_addressAsksAlerts(context)) {
-    ref.read(calendarAlertsRequestProvider.notifier).request();
-  }
+  /// The Alerts view (where `/events` lands), as a view or a desk mode.
+  static const alerts = 'alerts';
+
+  /// The desk's dated feed, the phone's Agenda.
+  static const agenda = 'agenda';
+
+  /// The desk's one-day view.
+  static const day = 'day';
 }
 
-/// #4069 — calls [onMember] with the member `/calendar?member=ID` names (a
-/// member's "All bookings"), now and each time a later address names one;
-/// returns how to stop listening. The hub sits in the shell's indexed
-/// stack, so it is told rather than rebuilt.
-VoidCallback listenForAddressedMember(
+/// What the address asks the phone's hub to show: its Alerts view, or one
+/// of its views ([view] null keeps the one on screen).
+typedef HubAddressView = ({bool alerts, CalendarView? view});
+
+/// #3065, #4848 — the view [query] names for the phone's hub, at any width;
+/// null when it names none. The desk's addresses read too: its Agenda mode
+/// is the Agenda, and its one-day view — which a phone has not — is the
+/// Month view, whose feed is the one selected day.
+HubAddressView? hubViewOfAddress(Map<String, String> query) {
+  final view = query[CalendarAddressWords.view];
+  final mode = query[CalendarAddressWords.mode];
+  if (view == CalendarAddressWords.alerts || mode == CalendarAddressWords.alerts) {
+    return (alerts: true, view: null);
+  }
+  if (mode == CalendarAddressWords.agenda) return (alerts: false, view: CalendarView.agenda);
+  if (view == CalendarAddressWords.day) return (alerts: false, view: CalendarView.month);
+  final named = CalendarView.values.asNameMap()[view];
+  return named == null ? null : (alerts: false, view: named);
+}
+
+/// #4069 — the member `/calendar?member=ID` names (a member's "All
+/// bookings"); null when it names none.
+String? memberOfAddress(Map<String, String> query) {
+  final id = query[CalendarAddressWords.member];
+  return id == null || id.isEmpty ? null : id;
+}
+
+/// Calls [on] with what [read] finds in the address, now and each time a
+/// later address finds something else; returns how to stop listening. The
+/// hub sits in the shell's indexed stack, so it is told rather than rebuilt:
+/// an address changed while it stays built (#4848) is followed too.
+VoidCallback listenForAddressed<T extends Object>(
   BuildContext context,
-  void Function(String memberId) onMember,
+  T? Function(Map<String, String> query) read,
+  void Function(T found) on,
 ) {
   final router = GoRouter.maybeOf(context);
   if (router == null) return () {};
-  String? last;
+  T? last;
   void take() {
-    final id = router.routeInformationProvider.value.uri.queryParameters['member'];
-    final named = id == null || id.isEmpty ? null : id;
-    if (named != null && named != last) onMember(named);
-    last = named;
+    final found = read(router.routeInformationProvider.value.uri.queryParameters);
+    if (found != null && found != last) on(found);
+    last = found;
   }
 
   take();

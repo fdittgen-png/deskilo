@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/edge_fade_scroll.dart';
 import '../../domain/level.dart';
+import '../../domain/level_labels.dart';
 
 /// The one horizontal level-chip selector (#187/#221 idiom), formerly
 /// copy-pasted across the day timeline, the week grid and the Reserve hub's
@@ -39,6 +40,7 @@ class LevelChipRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (levels.length < 2) return const SizedBox.shrink();
+    final labels = levelLabels(levels); // #4847 — two levels of one name told apart
     return SizedBox(
       height: kMinInteractiveDimension,
       child: EdgeFadeScroll.around(
@@ -64,7 +66,7 @@ class LevelChipRow extends StatelessWidget {
               padding: AppSpacing.xsH,
               child: ChoiceChip(
                 key: ValueKey('level-chip-row-choice-chip-2-${l.id}'),
-                label: Text(l.name),
+                label: Text(labels[l.id]!),
                 selected: !allLevelsSelected && l.id == selectedLevelId,
                 materialTapTargetSize: MaterialTapTargetSize.padded,
                 onSelected: (_) => onSelected(l.id),

@@ -76,6 +76,7 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> with Cale
   Set<CalendarKind>? _kinds;
   String? _memberId;
   VoidCallback? _stopMember;
+  VoidCallback? _stopView;
 
   /// The calendar is also where alerts and events live: this view shows the
   /// workspace's alert feed (what used to be the Alerts destination).
@@ -91,15 +92,22 @@ class _CalendarHubScreenState extends ConsumerState<CalendarHubScreen> with Cale
     _to = today;
     _selection = CalendarSelection(view: CalendarView.agenda, anchor: today, firstWeekday: weekStartOf(ref.read(appFormatProvider)));
     ref.listenManual(appFormatProvider, (_, f) => _selection = _selection.withFirstWeekday(weekStartOf(f)));
-    // #3065 — /calendar?view=alerts opens the alerts on reload or a link.
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) return; requestAlertsIfAddressAsks(context, ref);
-      _stopMember = listenForAddressedMember(context, (id) => _whose(id, {CalendarKind.reservation})); // #4069 — "All bookings"
+      if (!mounted) return;
+      // #3065, #4848 — the address' view, on a reload, a link or an address changed while the hub stays built; at
+      // the desk its own header reads it.
+      if (widget.deskAlerts == null) _stopView = listenForAddressed(context, hubViewOfAddress, _showAddressed);
+      _stopMember = listenForAddressed(context, memberOfAddress, (id) => _whose(id, {CalendarKind.reservation})); // #4069 — "All bookings"
     });
   }
 
   @override
-  void dispose() { _stopMember?.call(); super.dispose(); }
+  void dispose() { _stopMember?.call(); _stopView?.call(); super.dispose(); }
+
+  void _showAddressed(HubAddressView asked) => setState(() {
+        _alerts = asked.alerts;
+        if (asked.view case final view?) _selection = _selection.withView(view);
+      });
 
   /// Whose bookings and which kinds the calendar shows.
   void _whose(String? memberId, Set<CalendarKind>? kinds) => setState(() { _memberId = memberId; _kinds = kinds; });

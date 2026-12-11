@@ -14,6 +14,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/window_class.dart';
 import '../../../plan/domain/half_day_windows.dart';
 import '../../../plan/domain/level.dart';
+import '../../../plan/domain/level_labels.dart';
 import '../../../workspace/domain/booking_granularity.dart';
 
 /// Granularity-aware window picker, inline-compact: Morning/Afternoon/
@@ -228,6 +229,8 @@ class LevelSelector extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
+    final labels = levelLabels(levels); // #4847 — two levels of one name told apart
+    final currentLabel = labels[current.id] ?? current.name;
     return Card(
       elevation: 2,
       child: Column(
@@ -236,7 +239,7 @@ class LevelSelector extends StatelessWidget {
           PopupMenuButton<String>(
             key: ValueKey('$keyPrefix-level-menu'),
             enabled: levels.length > 1,
-            tooltip: current.name,
+            tooltip: currentLabel,
             onSelected: onSelected,
             itemBuilder: (context) => [
               for (final level in levels)
@@ -248,7 +251,7 @@ class LevelSelector extends StatelessWidget {
                       Icon(level.id == current.id ? Icons.check : null,
                           size: 18, color: scheme.primary),
                       const SizedBox(width: AppSpacing.sm),
-                      Expanded(child: Text(level.name)),
+                      Expanded(child: Text(labels[level.id]!)),
                     ],
                   ),
                 ),
@@ -263,7 +266,7 @@ class LevelSelector extends StatelessWidget {
                   children: [
                     const Icon(Icons.layers_outlined, size: 18),
                     const SizedBox(width: AppSpacing.xs),
-                    Flexible(child: Text(current.name,
+                    Flexible(child: Text(currentLabel,
                         maxLines: 2, overflow: TextOverflow.ellipsis)),
                     if (levels.length > 1)
                       const Icon(Icons.arrow_drop_down, size: 18),

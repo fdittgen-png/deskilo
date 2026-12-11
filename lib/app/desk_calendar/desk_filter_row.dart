@@ -21,6 +21,7 @@ import '../../core/ui/form_kit.dart';
 import '../../core/ui/kit/dashboard_grid.dart';
 import '../../core/ui/kit/kit_metrics.dart';
 import '../../features/plan/domain/level.dart';
+import '../../features/plan/domain/level_labels.dart';
 import '../../features/plan/domain/seat.dart';
 import '../../features/reservations/domain/reservation.dart';
 import '../../features/reservations/presentation/widgets/my_reservations_layout.dart' show myReservationStatusWords;
@@ -80,7 +81,7 @@ class _DeskFilters {
   final List<Level> levels;
   final Map<String, String> members;
 
-  Map<String, String> get _levels => {for (final l in levels) l.id: l.name};
+  Map<String, String> get _levels => levelLabels(levels); // #4847
 
   Map<ResourceKind, String> get _kinds => {
     for (final k in ResourceKind.values) k: deskKindWords(l10n, k),

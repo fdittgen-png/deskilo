@@ -4080,6 +4080,7 @@
   "calendarDeskModeTable": "Tutte le prenotazioni",
   "calendarDeskMore": "{count, plural, one{altra {count}} other{altre {count}}}",
   "calendarDeskNew": "Nuova prenotazione",
+  "calendarDeskNoLevel": "Senza livello",
   "calendarDeskRangeLabel": "Periodo",
   "calendarDeskRepeatedHour": "{time}, per la seconda volta: gli orologi sono tornati indietro",
   "calendarDeskViewLabel": "Vista",

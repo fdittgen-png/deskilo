@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:flutter/material.dart';
 
+import '../../../l10n/app_localizations.dart';
 import '../../l10n/context_l10n.dart';
 import '../../theme/app_spacing.dart';
 import 'calendar_view.dart';
@@ -43,8 +44,23 @@ class CalendarViewBar extends StatelessWidget {
   /// plus Material's own segment padding.
   static const double _labelWidth = 280;
 
+  /// #4848 — an icon-only segment: the 48 dp target, no label padding.
+  static const ButtonStyle _iconSegments = ButtonStyle(
+    padding: WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: AppSpacing.xs)),
+    minimumSize: WidgetStatePropertyAll(Size.square(kMinInteractiveDimension)),
+  );
+
   /// Four segments (the Alerts view is offered) need more room.
   static const double _labelWidthFour = 400;
+
+  /// The whole name of the view on screen.
+  String _nameOf(AppLocalizations l10n) => alertsSelected
+      ? l10n.calendarViewAlerts
+      : switch (view) {
+          CalendarView.agenda => l10n.calendarViewAgenda,
+          CalendarView.week => l10n.calendarViewWeek,
+          CalendarView.month => l10n.reserveMonthView,
+        };
 
   // ── flag ON: the views ─────────────────────────────────────────────
   @override
@@ -63,25 +79,27 @@ class CalendarViewBar extends StatelessWidget {
             // labels were never the affordance, the icons are.
             child: LayoutBuilder(
               builder: (context, constraints) {
-                // Room for every label: show them all. Otherwise only the
-                // selected view names itself and the others are icons —
-                // the way a compact segmented control reads on a phone.
+                // Room for every label: show them all. Otherwise every
+                // segment is its icon (with its tooltip) and the selected
+                // view says its whole name beside the switch. #4848 — a
+                // segmented button gives each segment the same width, so a
+                // label in one segment alone was cut to "Ag…" at 390 px.
                 final labelled = constraints.maxWidth >=
                     (alertsAvailable ? _labelWidthFour : _labelWidth);
-                final current = alertsSelected ? _alerts : view;
                 Widget? labelFor(Object value, String text) =>
-                    labelled || value == current
-                        ? Text(text, maxLines: 1, overflow: TextOverflow.ellipsis)
-                        : null;
+                    labelled ? Text(text, maxLines: 1, overflow: TextOverflow.ellipsis) : null;
                 // #3620 -- a segment with no label is still named: the icon
                 // carries the view's name for the control's own node.
                 Widget iconFor(Object value, IconData icon, String text) => Icon(
                       icon,
                       semanticLabel: labelFor(value, text) == null ? text : null,
                     );
-                return SegmentedButton<Object>(
+                final switcher = SegmentedButton<Object>(
                   key: const ValueKey('calendar-view-switch'),
                   showSelectedIcon: false,
+                  // Icons alone: each segment a 48 dp square, so the name
+                  // beside keeps the rest of the row.
+                  style: labelled ? null : _iconSegments,
                   segments: [
                     ButtonSegment(
                       value: CalendarView.agenda,
@@ -122,6 +140,22 @@ class CalendarViewBar extends StatelessWidget {
                     }
                   },
                 );
+                if (labelled) return switcher;
+                // The name keeps its whole width; the icons share the rest.
+                return Row(children: [
+                  Flexible(child: switcher),
+                  const SizedBox(width: AppSpacing.sm),
+                  ExcludeSemantics(
+                      // The selected segment already names itself to a
+                      // screen reader; this is its name for the eye.
+                      child: Text(
+                        _nameOf(l10n),
+                        key: const ValueKey('calendar-view-name'),
+                        maxLines: 1,
+                        style: Theme.of(context).textTheme.titleSmall,
+                      ),
+                  ),
+                ]);
               },
             ),
           ),

@@ -8,6 +8,7 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
 
 import '../../core/i18n/week_start.dart';
+import '../../features/calendar/providers/calendar_view_request.dart' show CalendarAddressWords, memberOfAddress;
 import '../../features/plan/domain/floor_plan.dart';
 import '../../features/plan/domain/seat.dart';
 import '../../features/reservations/domain/reservation.dart';
@@ -70,16 +71,16 @@ class DeskCalendarAddress {
   }) {
     final day = _dayOf(query['day']) ?? today;
     final res = query['res'];
-    final member = query['member'];
+    final member = memberOfAddress(query);
     return DeskCalendarAddress(
-      view: DeskView.values.asNameMap()[query['view']] ?? DeskView.week,
+      view: DeskView.values.asNameMap()[query[CalendarAddressWords.view]] ?? DeskView.week,
       day: day,
       // `/calendar?view=alerts` (where /events lands) is the hub's feed.
-      mode: query['view'] == 'alerts'
+      mode: query[CalendarAddressWords.view] == CalendarAddressWords.alerts
           ? DeskMode.alerts
-          : DeskMode.values.asNameMap()[query['mode']] ?? DeskMode.grid,
+          : DeskMode.values.asNameMap()[query[CalendarAddressWords.mode]] ?? DeskMode.grid,
       reservationId: res == null || res.isEmpty ? null : res,
-      memberId: member == null || member.isEmpty ? null : member,
+      memberId: member,
     );
   }
 
@@ -262,6 +263,11 @@ class DeskPlace {
 /// level and kind filters (a free seat is a row to click), then a row for each
 /// other place a booking names (an office, a desk, a level) so a booking is
 /// drawn once, never repeated on every seat of its office.
+///
+/// #4847 -- rows are grouped by their level's id, in the plans' order: a
+/// booked office stands with the seats of its level, not after every level
+/// (where it opened a second group of the same name). A place whose level is
+/// not among [plans] comes last.
 List<DeskPlace> deskPlaceRows({
   required List<FloorPlan> plans,
   required DeskFilter filter,
@@ -269,10 +275,11 @@ List<DeskPlace> deskPlaceRows({
   required Map<String, String> names,
   required Map<String, String> levelOf,
 }) {
-  final rows = <DeskPlace>[];
+  final seats = <String?, List<DeskPlace>>{};
   final taken = <String>{};
   for (final plan in plans) {
     if (filter.levelId != null && plan.levelId != filter.levelId) continue;
+    final rows = seats.putIfAbsent(plan.levelId, () => []);
     // #4815 -- in the order a person reads them: 2 before 10, never the plan's drawing order
     for (final seat in [...plan.seats]..sort((a, b) => _naturalCompare(a.name, b.name))) {
       if (filter.kind != null && seat.resourceKind != filter.kind) continue;
@@ -282,18 +289,18 @@ List<DeskPlace> deskPlaceRows({
       );
     }
   }
+  final others = <DeskPlace>[];
   for (final r in bookings) {
     final id = bookingTargetId(r);
     if (id.isEmpty || !taken.add(id)) continue;
-    rows.add(
-      DeskPlace(
-        id: id,
-        name: names[id] ?? r.spaceLabel ?? '',
-        levelId: r.levelId ?? levelOf[id],
-      ),
+    final place = DeskPlace(
+      id: id,
+      name: names[id] ?? r.spaceLabel ?? '',
+      levelId: r.levelId ?? levelOf[id],
     );
+    (seats[place.levelId] ?? others).add(place);
   }
-  return rows;
+  return [for (final rows in seats.values) ...rows, ...others];
 }
 
 /// [a] before [b] as a person reads names: numbers by their value ("2" before "10"), the rest by its letters.

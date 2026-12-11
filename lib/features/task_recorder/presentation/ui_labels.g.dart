@@ -589,6 +589,7 @@ Map<String, _Getter> _part1() => {
   'caQuickMethod': (l) => l.caQuickMethod,
   'calendarAllLevels': (l) => l.calendarAllLevels,
   'calendarDeskBooking': (l) => l.calendarDeskBooking,
+  'calendarDeskNoLevel': (l) => l.calendarDeskNoLevel,
   'capabilityStateEnabled': (l) => l.capabilityStateEnabled,
   'captureWebNotice': (l) => l.captureWebNotice,
   'carnetsTitle': (l) => l.carnetsTitle,

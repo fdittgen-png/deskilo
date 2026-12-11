@@ -2,6 +2,7 @@
   "calendarDeskNew": "Nueva reserva",
   "calendarDeskAll": "Todos",
   "calendarDeskFilterLevel": "Nivel",
+  "calendarDeskNoLevel": "Sin nivel",
   "calendarDeskFilterKind": "Tipo de plaza",
   "calendarDeskColumnMember": "Miembro",
   "calendarDeskColumnPlace": "Plaza",

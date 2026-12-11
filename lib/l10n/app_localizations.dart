@@ -11475,6 +11475,12 @@ abstract class AppLocalizations {
   /// **'New booking'**
   String get calendarDeskNew;
 
+  /// #4847 The desk calendar's heading over the places whose level is not known (a booking of a place on no level)
+  ///
+  /// In en, this message translates to:
+  /// **'Without a level'**
+  String get calendarDeskNoLevel;
+
   /// #4056 — the desk calendar's choice of range (day, week, month): calendarDeskRangeLabel.
   ///
   /// In en, this message translates to:

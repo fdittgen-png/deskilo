@@ -4080,6 +4080,7 @@
   "calendarDeskModeTable": "Todas las reservas",
   "calendarDeskMore": "{count, plural, one{{count} más} other{{count} más}}",
   "calendarDeskNew": "Nueva reserva",
+  "calendarDeskNoLevel": "Sin nivel",
   "calendarDeskRangeLabel": "Periodo",
   "calendarDeskRepeatedHour": "{time}, por segunda vez: los relojes se atrasaron",
   "calendarDeskViewLabel": "Vista",
