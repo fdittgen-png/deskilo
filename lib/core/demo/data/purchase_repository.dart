@@ -201,6 +201,26 @@ class FakePurchaseRepository extends DemoPurchaseBook
   );
 
   @override
+  Future<PurchaseObligation> releaseHold(
+    String workspaceId, {
+    required String obligationId,
+    required int revision,
+    required String reason,
+    required String requestId,
+  }) async {
+    requireDemoDecisionAccess(workspaceId);
+    return _settlements.release(obligationId, revision: revision, reason: reason, requestId: requestId);
+  }
+
+  /// #4968 -- a supplier bill the demo space approved against an order whose accepted goods it exceeds: its payable
+  /// stands held for the variance, [expectedCents] being what the goods came to.
+  void addHeldBill(PurchaseDetail bill, String supplierId, {required int expectedCents}) {
+    _documents.addApproved(bill, supplierId, const []);
+    final o = payables.first.obligation;
+    store(0, demoHeld(o, expectedCents));
+  }
+
+  @override
   Future<String> saveDraft(
     String workspaceId,
     String requestId,

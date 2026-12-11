@@ -462,6 +462,7 @@ class _PurchaseDetailView extends ConsumerWidget {
             workspaceId: workspaceId,
             claims: detail.obligations,
             canPay: canPay,
+            canRelease: canDecide,
           ),
         // #2573 — a received supplier invoice as its evidence.
         if (canCapture &&

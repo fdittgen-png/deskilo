@@ -12,6 +12,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/purchase_order.dart';
+import '../domain/purchase_order_receipt.dart';
 
 /// What the stock adds to the order pane.
 abstract interface class PurchaseOrderStockSeam {
@@ -52,10 +53,14 @@ class ReceiptDelivery {
     required this.delivered,
     required this.note,
     required this.requestId,
+    this.rejected = const {},
   });
 
   final DateTime receivedOn;
   final Map<int, double> delivered;
+
+  /// What each line rejected, with why: recorded with the delivery, never put away (#4968).
+  final Map<int, ReceiptRejection> rejected;
   final String note;
   final String requestId;
 }

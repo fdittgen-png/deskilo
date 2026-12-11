@@ -69,9 +69,7 @@ class SupabaseStockReceivingCommands implements StockReceivingCommands {
     'p_order_id': delivery.orderId,
     'p_revision': delivery.orderRevision,
     'p_received_on': delivery.receivedOn,
-    'p_lines': [
-      for (final l in delivery.lines) {'line_no': l.lineNo, 'quantity': l.quantity},
-    ],
+    'p_lines': delivery.wireLines,
     'p_note': delivery.note,
     'p_request_id': requestId,
     'p_allocations': [for (final a in allocations) a.toJson()],

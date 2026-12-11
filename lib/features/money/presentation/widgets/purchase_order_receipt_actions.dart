@@ -4,7 +4,8 @@
 // against what was ordered, and, for a buyer, "record a delivery" on a sent
 // or partly received order — the day it arrived (today by default, never
 // later), how much of each line (what is left by default) and a note. The
-// server records it and moves the order (0684).
+// server records it and moves the order (0684). #4968: a line also rejects
+// goods with a reason; they are not received, put away or charged.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -49,11 +50,14 @@ class PurchaseOrderReceiptActions extends ConsumerWidget {
         if (shown || order.lines.any((l) => l.receivedQuantity > 0))
           for (final l in order.lines)
             Text(
-              l10n.purchaseOrderLineReceived(
-                l.description,
-                _qty(l.receivedQuantity),
-                _qty(l.quantity),
-              ),
+              [
+                l10n.purchaseOrderLineReceived(
+                  l.description,
+                  _qty(l.receivedQuantity),
+                  _qty(l.quantity),
+                ),
+                if (l.rejectedQuantity > 0) l10n.purchaseOrderLineRejected(_qty(l.rejectedQuantity)),
+              ].join(' · '),
               key: ValueKey(
                 'purchase-order-received-${order.reference}-${l.lineNo}',
               ),
@@ -130,7 +134,13 @@ extension on _ReceiptSheet {
       l10n,
       workspaceId,
       order,
-      ReceiptDelivery(receivedOn: d.receivedOn, delivered: d.quantities, note: d.note, requestId: requestId),
+      ReceiptDelivery(
+        receivedOn: d.receivedOn,
+        delivered: d.quantities,
+        rejected: d.rejected,
+        note: d.note,
+        requestId: requestId,
+      ),
     );
     if (problem == null) {
       ref
@@ -164,19 +174,16 @@ class _ReceiptSheet {
         .read(purchaseOrderStockSeamProvider)
         ?.receiptPutAway(context, ref, workspaceId: workspaceId, order: order);
     if (!context.mounted) return;
+    // an empty field brings nothing; one that is not a number is refused as too many
+    double read(String key) =>
+        parseDecimalInput(fields.text(key), grouping: false)?.toDouble() ??
+        (fields.text(key).isEmpty ? 0 : -1);
     PurchaseOrderReceiptDraft draft() => PurchaseOrderReceiptDraft(
       order: order,
       receivedOn: day,
       note: fields.text('note'),
-      quantities: {
-        for (final l in order.lines)
-          l.lineNo:
-              parseDecimalInput(
-                fields.text('line-${l.lineNo}'),
-                grouping: false,
-              )?.toDouble() ??
-              (fields.text('line-${l.lineNo}').isEmpty ? 0 : -1),
-      },
+      quantities: {for (final l in order.lines) l.lineNo: read('line-${l.lineNo}')},
+      rejected: _rejections(order, fields, read),
     );
     await showAppFormSheet(
       context,
@@ -198,12 +205,7 @@ class _ReceiptSheet {
             else if (dayRead.date == null)
               'day': l10n.dateFieldRequired,
             ...?put?.validate(l10n, draft().quantities),
-            if (problems.contains(PurchaseOrderReceiptProblem.tooMany))
-              for (final l in order.lines)
-                'line-${l.lineNo}': l10n.purchaseOrderReceiveTooMany
-            else if (problems.contains(PurchaseOrderReceiptProblem.nothing))
-              'line-${order.lines.first.lineNo}':
-                  l10n.purchaseOrderReceiveNothing,
+            ..._lineErrors(l10n, draft(), problems),
           };
         },
         onSubmit: () => _submit(put, l10n, workspaceId, order, draft(), requestId),
@@ -222,7 +224,7 @@ class _ReceiptSheet {
               if (read.date case final date?) day = date;
             },
           ),
-          for (final l in order.lines)
+          for (final l in order.lines) ...[
             AppTextField(
               key: ValueKey('purchase-order-receive-line-${l.lineNo}'),
               controller: fields['line-${l.lineNo}'],
@@ -235,6 +237,8 @@ class _ReceiptSheet {
                 decimal: true,
               ),
             ),
+            if (l.remaining > 0) ..._rejectionFields(l10n, fields, l),
+          ],
           AppTextField(
             key: const ValueKey('purchase-order-receive-note'),
             controller: fields['note'],
@@ -248,3 +252,49 @@ class _ReceiptSheet {
     );
   }
 }
+
+/// #4968 -- what each line rejects, as the form holds it: a line with a rejected quantity, with its reason.
+Map<int, ReceiptRejection> _rejections(
+  PurchaseOrder order,
+  FormControllers fields,
+  double Function(String key) read,
+) => {
+  for (final l in order.lines)
+    if (read('rejected-${l.lineNo}') != 0)
+      l.lineNo: ReceiptRejection(quantity: read('rejected-${l.lineNo}'), reason: fields.text('reason-${l.lineNo}')),
+};
+
+/// The form's words for the lines' problems: too many on each line, nothing on the first, a missing reason on the
+/// line that rejects without one.
+Map<String, String> _lineErrors(
+  AppLocalizations l10n,
+  PurchaseOrderReceiptDraft d,
+  List<PurchaseOrderReceiptProblem> problems,
+) => {
+  if (problems.contains(PurchaseOrderReceiptProblem.tooMany))
+    for (final l in d.order.lines) 'line-${l.lineNo}': l10n.purchaseOrderReceiveTooMany
+  else if (problems.contains(PurchaseOrderReceiptProblem.nothing))
+    'line-${d.order.lines.first.lineNo}': l10n.purchaseOrderReceiveNothing,
+  if (problems.contains(PurchaseOrderReceiptProblem.rejectionReason))
+    for (final e in d.rejected.entries)
+      if (e.value.quantity > 0 && e.value.reason.trim().isEmpty)
+        'reason-${e.key}': l10n.purchaseOrderReceiveRejectionReasonNeeded,
+};
+
+/// #4968 -- what of the line is refused at the door, and why.
+List<Widget> _rejectionFields(AppLocalizations l10n, FormControllers fields, PurchaseOrderLine l) => [
+  AppTextField(
+    key: ValueKey('purchase-order-receive-rejected-${l.lineNo}'),
+    controller: fields['rejected-${l.lineNo}'],
+    fieldKey: 'rejected-${l.lineNo}',
+    label: l10n.purchaseOrderReceiveRejected(l.description),
+    keyboardType: const TextInputType.numberWithOptions(decimal: true),
+  ),
+  AppTextField(
+    key: ValueKey('purchase-order-receive-reason-${l.lineNo}'),
+    controller: fields['reason-${l.lineNo}'],
+    fieldKey: 'reason-${l.lineNo}',
+    label: l10n.purchaseOrderReceiveRejectionReason,
+    maxLength: TextLimits.goodsReceiptRejectionReason,
+  ),
+];

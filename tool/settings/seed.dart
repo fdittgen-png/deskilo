@@ -2835,6 +2835,25 @@ final List<({SettingSeed row, String since})> settingSeeds = [
       note: 'How many minutes after a session its attendance closes: whoever has not come is then a no-show.',
     ),
   ),
+  (
+    since: 'purchase_controls',
+    row: (
+      key: 'purchase.variance_tolerance_percent',
+      type: 'int',
+      defaultValue: 2,
+      min: 0,
+      max: 100,
+      unit: 'percent',
+      group: 'billing',
+      scopes: ['workspace'],
+      editPermission: 'manageBilling',
+      floor: null,
+      editable: true,
+      choices: null,
+      source: 'purchase_variance_hold (#4968)',
+      note: 'A supplier bill charged against a purchase order is held when its net amount differs from the goods accepted at the ordered prices by more than this percentage. Nothing is paid on a held bill until a person who approves expenses releases it with a reason. 0 holds every difference.',
+    ),
+  ),
 ];
 
 /// #4514 -- a setting a later migration removed: its row stays above for the block of the migration that created it,

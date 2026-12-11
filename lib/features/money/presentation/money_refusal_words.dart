@@ -3,9 +3,12 @@
 // #4413 -- the bank statement codes (0603, 0650, 0657, 0660) and the
 // accounting connection codes (#2370) with their words, registered with the
 // core table (lib/core/trace/feature_refusals.dart) at start.
+import 'dart:convert';
+
 import '../../../core/codes/dk_code.dart';
 import '../../../core/trace/feature_refusals.dart';
 import '../../../l10n/app_localizations.dart';
+import '../domain/purchase_match.dart';
 
 /// Registers the bank's and the accounting connection's words.
 void registerMoneyRefusals() => FeatureRefusals.register(_moneyWords);
@@ -47,5 +50,30 @@ String? _moneyWords(AppLocalizations l10n, String code, String? details) =>
       // #4533 (1038): a VAT return refused for its state (filed, overlapping a filed one, a period that is no period, a business not VAT
       // registered) or changed outside its commands; the detail names which.
       DkCode.dkv04 => l10n.refusalVatReturn,
-      _ => null,
+      _ => _purchaseControlWords(l10n, code, details),
     };
+
+/// #4968 (1152): a supplier invoice reference already held, a payable held for its variance, a release without its
+/// reason, and a receipt line refused (its detail names the line and the problem, purchase_match.dart).
+String? _purchaseControlWords(AppLocalizations l10n, String code, String? details) => switch (code) {
+  DkCode.dkx09 => l10n.refusalSupplierReferenceTaken,
+  DkCode.dkx10 => l10n.refusalPayableHeld,
+  DkCode.dkx11 => l10n.refusalPayableRelease,
+  DkCode.dkx12 => _receiptLineWords(l10n, details),
+  _ => null,
+};
+
+String _receiptLineWords(AppLocalizations l10n, String? details) {
+  Object? said;
+  try {
+    said = details == null ? null : jsonDecode(details);
+  } on FormatException {
+    // trace-exempt: a detail that is not JSON is read as no detail
+    said = null;
+  }
+  final m = said is Map<String, Object?> ? said : const <String, Object?>{};
+  final line = '${m['line_no'] ?? ''}';
+  return ReceiptLineProblem.fromWire(m['problem'] as String?) == ReceiptLineProblem.reason
+      ? l10n.refusalReceiptRejectionReason(line)
+      : l10n.refusalReceiptQuantities(line);
+}

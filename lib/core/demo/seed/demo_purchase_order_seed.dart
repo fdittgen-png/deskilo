@@ -4,7 +4,8 @@
 // last month in two deliveries, one partly received, one sent and awaited,
 // one draft being prepared, and one cancelled, so the list, the print, the
 // edit, a delivery and the cancellation can all be tried. Sending stays in
-// the Demo: nothing is e-mailed.
+// the Demo: nothing is e-mailed. #4968: the partly received order's delivery
+// rejected four bags of beans, torn, which are not received nor charged.
 import '../../../features/money/domain/purchase_order.dart';
 import '../../../features/money/domain/purchase_order_receipt.dart';
 import '../../time/calendar_days.dart';
@@ -40,6 +41,7 @@ void seedDemoPurchaseOrders(FakePurchaseOrderRepository orders, DateTime now) {
     DateTime? expected,
     DateTime? sent,
     Map<int, double> received = const {},
+    double rejected = 0,
   }) {
     final s = suppliers[supplier % suppliers.length];
     return PurchaseOrder(
@@ -71,6 +73,7 @@ void seedDemoPurchaseOrders(FakePurchaseOrderRepository orders, DateTime now) {
           unitPriceCents: 90,
           vatRatePercent: 20,
           receivedQuantity: received[1] ?? 0,
+          rejectedQuantity: rejected,
         ),
         PurchaseOrderLine(
           lineNo: 2,
@@ -126,6 +129,7 @@ void seedDemoPurchaseOrders(FakePurchaseOrderRepository orders, DateTime now) {
       expected: addCalendarDays(lastMonth, 20),
       sent: addCalendarDays(lastMonth, 15),
       received: {1: 20},
+      rejected: 4,
     ),
   ]);
   // What arrived: the first order in two deliveries, the fifth in one.
@@ -133,18 +137,20 @@ void seedDemoPurchaseOrders(FakePurchaseOrderRepository orders, DateTime now) {
     int n,
     int order,
     int days,
-    Map<int, double> lines,
-  ) => PurchaseOrderReceipt(
+    Map<int, double> lines, {
+    Map<int, ReceiptRejection> rejected = const {},
+  }) => PurchaseOrderReceipt(
     id: 'demo-receipt-$n',
     orderId: 'demo-order-${lastMonth.year}-$order',
     receivedOn: lastMonth.add(Duration(days: days)),
     lines: lines,
     lineIds: {for (final no in lines.keys) no: 'demo-receipt-$n:$no'},
+    rejected: rejected,
     note: n == 1 ? 'Towels short by six' : '',
   );
   orders.receipts.addAll([
     receipt(1, 1, 6, {1: 40, 2: 6}),
     receipt(2, 1, 9, {2: 6}),
-    receipt(3, 5, 22, {1: 20}),
+    receipt(3, 5, 22, {1: 20}, rejected: {1: const ReceiptRejection(quantity: 4, reason: 'Bags torn in transit')}),
   ]);
 }

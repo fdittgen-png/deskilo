@@ -43,7 +43,7 @@ String _rangeSettingLabel(AppLocalizations l10n, String key) => switch (key) {
       'assets.valuation_max_rows' => l10n.settingLabelAssetsValuationMaxRows,
       'bi.batch_max_requests' => l10n.settingLabelBiBatchMaxRequests,
       'purchase.single_approval_below_units' => l10n.settingLabelPurchaseSingleApproval,
-      'purchase.payment_checker_from_units' => l10n.settingLabelPurchasePaymentChecker,
+      'purchase.payment_checker_from_units' => l10n.settingLabelPurchasePaymentChecker, 'purchase.variance_tolerance_percent' => l10n.settingLabelPurchaseVarianceTolerance, // #4968
       'purchase.supplier_lookup_timeout_seconds' => l10n.settingLabelPurchaseSupplierLookupTimeoutSeconds,
       'purchase.supplier_lookup_per_minute' => l10n.settingLabelPurchaseSupplierLookupPerMinute,
       'mcp.read_range_days' => l10n.settingLabelMcpReadRangeDays,
@@ -232,7 +232,7 @@ String? _rangeSettingHint(AppLocalizations l10n, String key) => switch (key) {
       'assets.valuation_max_rows' => l10n.settingHintAssetsValuationMaxRows,
       'bi.batch_max_requests' => l10n.settingHintBiBatchMaxRequests,
       'purchase.single_approval_below_units' => l10n.settingHintPurchaseSingleApproval,
-      'purchase.payment_checker_from_units' => l10n.settingHintPurchasePaymentChecker,
+      'purchase.payment_checker_from_units' => l10n.settingHintPurchasePaymentChecker, 'purchase.variance_tolerance_percent' => l10n.settingHintPurchaseVarianceTolerance, // #4968
       'purchase.supplier_lookup_timeout_seconds' => l10n.settingHintPurchaseSupplierLookupTimeoutSeconds,
       'purchase.supplier_lookup_per_minute' => l10n.settingHintPurchaseSupplierLookupPerMinute,
       'mcp.read_range_days' => l10n.settingHintMcpReadRangeDays,
@@ -421,7 +421,7 @@ final Map<String, String Function(AppLocalizations)> _unitLabels = {
   'cards': (l) => l.settingUnitCards,
   'tags': (l) => l.settingUnitTags,
   'cells': (l) => l.settingUnitCells, 'spans': (l) => l.settingUnitSpans, // #4731 trace.timings_batch_max
-  'bytes': (l) => l.settingUnitBytes,
+  'bytes': (l) => l.settingUnitBytes, 'percent': (l) => l.settingUnitPercent, // #4968
   'url': (l) => l.settingUnitUrl,
   'url template': (l) => l.settingUnitUrlTemplate,
 };

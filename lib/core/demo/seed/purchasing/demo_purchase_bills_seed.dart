@@ -5,6 +5,7 @@
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
+import '../../../../features/money/domain/purchase_match.dart';
 import '../../../time/calendar_days.dart';
 import '../../data/purchase_repository.dart';
 import 'demo_purchase_documents.dart';
@@ -164,6 +165,20 @@ void _seedOwed(FakePurchaseRepository purchases, _Days d) {
           paidOn: d.ago(12),
         ),
       ],
+    )
+    // #4968 -- the roaster charged the 24 bags of the partly received order, 4 of which were rejected torn: the bill
+    // is 21.60 against the 18.00 the 20 accepted bags come to, beyond the tolerance, so it stands held until the
+    // owner releases it with a reason.
+    ..addHeldBill(
+      demoPurchaseDocument(
+        'demo-bill-beans-held',
+        _bill,
+        _draft,
+        demoMeta('TM-5512', d.ago(6), supplier: demoPurchaseSuppliers[3], dueOn: d.inDays(24)),
+        [demoBought(1, 'Coffee beans, 24 bags', 2592, 20)],
+      ),
+      'demo-supplier-coffee',
+      expectedCents: expectedPayableCents(acceptedCents: acceptedGoodsCents([(accepted: 20, unitPriceCents: 90)])),
     )
     // Approved and not paid yet: the first line of To pay.
     ..addApprovedBill(

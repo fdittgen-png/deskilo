@@ -142,6 +142,11 @@ class _ReceiptPutAway implements ReceiptPutAway {
               for (final e in delivery.delivered.entries)
                 if (e.value > 0) (lineNo: e.key, quantity: exactOfReceived(e.value).text),
             ],
+            rejected: [
+              for (final e in delivery.rejected.entries)
+                if (e.value.quantity > 0)
+                  (lineNo: e.key, quantity: exactOfReceived(e.value.quantity).text, reason: e.value.reason),
+            ],
             note: delivery.note.trim(),
           ),
           _draft.toAllocations(delivered: delivery.delivered),

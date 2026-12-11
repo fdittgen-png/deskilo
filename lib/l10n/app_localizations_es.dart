@@ -31758,6 +31758,11 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String purchaseOrderLineRejected(String rejected) {
+    return '$rejected rechazados';
+  }
+
+  @override
   String get purchaseOrderMailInvalid =>
       'Una dirección de remitente, un nombre sin < > ni comillas y, la primera vez, la clave de API';
 
@@ -31839,6 +31844,18 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get purchaseOrderReceiveNothing =>
       'Indique lo que llegó de al menos una línea';
+
+  @override
+  String purchaseOrderReceiveRejected(String description) {
+    return '$description: rechazados';
+  }
+
+  @override
+  String get purchaseOrderReceiveRejectionReason => 'Motivo del rechazo';
+
+  @override
+  String get purchaseOrderReceiveRejectionReasonNeeded =>
+      'Indique por qué se rechazan estas mercancías';
 
   @override
   String purchaseOrderReceiveTitle(String reference) {
@@ -32032,6 +32049,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get purchasesClaimHeld => 'En espera';
+
+  @override
+  String purchasesClaimHeldVariance(String expected) {
+    return 'Retenida: difiere de las mercancías aceptadas ($expected sin IVA)';
+  }
 
   @override
   String purchasesClaimOpen(String amount) {
@@ -32326,6 +32348,30 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get purchasesRejectedDone => 'Rechazada';
+
+  @override
+  String get purchasesReleaseAction => 'Liberar';
+
+  @override
+  String get purchasesReleaseReason => 'Por qué puede pagarse';
+
+  @override
+  String get purchasesReleaseReasonNeeded =>
+      'Indique por qué se libera la factura';
+
+  @override
+  String get purchasesReleaseRefused => 'La factura no se ha liberado';
+
+  @override
+  String get purchasesReleaseSaved => 'Liberada: la factura ya puede pagarse';
+
+  @override
+  String get purchasesReleaseTitle => 'Liberar la factura retenida';
+
+  @override
+  String purchasesReleasedBecause(String reason) {
+    return 'Liberada: $reason';
+  }
 
   @override
   String purchasesReversalLine(String amount) {
@@ -33551,6 +33597,14 @@ class AppLocalizationsEs extends AppLocalizations {
   String get refusalOpenStock => 'Abrir las existencias';
 
   @override
+  String get refusalPayableHeld =>
+      'Esta factura está retenida: difiere de las mercancías aceptadas. Una persona que aprueba gastos la libera antes de pagarla.';
+
+  @override
+  String get refusalPayableRelease =>
+      'La factura retenida no se ha liberado: indique por qué puede pagarse.';
+
+  @override
   String get refusalPaymentTermProfile =>
       'Este perfil de pago no se puede usar: elija uno activo de la empresa.';
 
@@ -33565,6 +33619,16 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get refusalPrivacyRecord =>
       'No se guardó nada: la política de conservación o el almacén de datos no es un registro activo de esta empresa, o uno de sus valores fue rechazado.';
+
+  @override
+  String refusalReceiptQuantities(String line) {
+    return 'Línea $line: aceptados y rechazados juntos no superan lo que queda por recibir, y algo debe llegar.';
+  }
+
+  @override
+  String refusalReceiptRejectionReason(String line) {
+    return 'Indique por qué se rechazan las mercancías de la línea $line.';
+  }
 
   @override
   String get refusalRetentionHold =>
@@ -33887,6 +33951,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get refusalSupplierContact =>
       'No se puede guardar este contacto de proveedor: compruebe su nombre, su rol y su correo electrónico, o pida al propietario que recupere un rol retirado.';
+
+  @override
+  String get refusalSupplierReferenceTaken =>
+      'Este número de factura ya está registrado para este proveedor, aunque esa factura se haya anulado o abonado.';
 
   @override
   String get refusalVatRateVersioned =>
@@ -38444,6 +38512,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Cuánto espera el servidor al registro de empresas (VIES) antes de que una búsqueda de proveedor se considere agotada. Se conserva lo que usted escribió y puede volver a intentarlo o continuar a mano.';
 
   @override
+  String get settingHintPurchaseVarianceTolerance =>
+      'Una factura de proveedor vinculada a un pedido se retiene cuando su importe sin IVA difiere de las mercancías aceptadas a los precios pedidos en más de este porcentaje. No se paga nada hasta que una persona que aprueba gastos la libera con un motivo. 0 retiene cualquier diferencia.';
+
+  @override
   String get settingHintQuoteDefaultValidity =>
       'Cuántos días permanece válido un presupuesto nuevo cuando su autor no indica fecha de fin. Nunca más que la validez máxima.';
 
@@ -39010,6 +39082,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Espera de la búsqueda de proveedores (segundos)';
 
   @override
+  String get settingLabelPurchaseVarianceTolerance =>
+      'Tolerancia de desviación de facturas';
+
+  @override
   String get settingLabelQuoteDefaultValidity =>
       'Validez predeterminada de un presupuesto';
 
@@ -39331,6 +39407,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settingUnitPerHour => 'por hora';
+
+  @override
+  String get settingUnitPercent => 'por ciento';
 
   @override
   String get settingUnitPlaceCode => 'código de ubicación';

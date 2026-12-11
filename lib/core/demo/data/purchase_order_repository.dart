@@ -17,6 +17,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 import '../../../features/money/domain/purchase_order.dart';
 import '../../../features/money/domain/purchase_order_receipt.dart';
 import '../../../features/money/domain/service_item.dart';
+import '../../codes/dk_code.dart';
 import '../../codes/pg_code.dart';
 import '../demo_table.dart';
 
@@ -350,6 +351,7 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
       order: o,
       receivedOn: draft.receivedOn,
       quantities: draft.quantities,
+      rejected: draft.rejected,
       note: draft.note,
     ).problemsOn(now());
     if (problems.contains(PurchaseOrderReceiptProblem.notReceivable)) {
@@ -358,7 +360,8 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
     if (o.revision != draft.order.revision) {
       throw _refused('stale revision', PgCode.serializationFailure);
     }
-    if (problems.isNotEmpty) throw _refused('invalid delivery');
+    // #4968: a line's quantities and its rejection are refused as the server refuses them
+    if (problems.isNotEmpty) throw _refused('invalid delivery', DkCode.dkx12);
     final lines = [
       for (final l in o.lines)
         PurchaseOrderLine(
@@ -373,6 +376,7 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
           receivedQuantity:
               l.receivedQuantity +
               (draft.quantities[l.lineNo] ?? 0).clamp(0, l.remaining),
+          rejectedQuantity: l.rejectedQuantity + (draft.rejected[l.lineNo]?.quantity ?? 0),
         ),
     ];
     receipts.add(
@@ -385,13 +389,17 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
           for (final e in draft.toLines())
             e['line_no']! as int: e['quantity']! as double,
         },
+        rejected: {
+          for (final e in draft.rejected.entries)
+            if (e.value.quantity > 0) e.key: e.value,
+        },
         lineIds: {
           for (final e in draft.toLines())
             e['line_no']! as int: 'demo-receipt-${receipts.length + 1}:${e['line_no']}',
         },
       ),
     );
-    final complete = lines.every((l) => l.receivedQuantity >= l.quantity);
+    final complete = lines.every((l) => l.remaining <= 0);
     return _requests[requestId] = orders[i] = _with(
       o,
       lines: lines,

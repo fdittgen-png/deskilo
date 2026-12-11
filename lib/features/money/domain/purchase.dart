@@ -436,6 +436,16 @@ abstract interface class PurchaseRepository {
     required String requestId,
   });
 
+  /// #4968 -- releases a supplier's payable held for a variance (a person who approves expenses, with a reason, at
+  /// its revision). Returns the payable as it now stands, open to its payments.
+  Future<PurchaseObligation> releaseHold(
+    String workspaceId, {
+    required String obligationId,
+    required int revision,
+    required String reason,
+    required String requestId,
+  });
+
   /// Creates or updates a draft. The same [requestId] with the same draft
   /// returns the committed result, so a retry never doubles it. Returns the
   /// purchase id.

@@ -92,6 +92,10 @@ class DemoStockReceivingCommands implements StockReceivingCommands {
           note: delivery.note,
           // the purchase order's own numbers (#4177): the one place a Demo quantity leaves the exact type
           quantities: {for (final l in delivery.lines) l.lineNo: num.parse(l.quantity).toDouble()},
+          rejected: {
+            for (final r in delivery.rejected)
+              r.lineNo: ReceiptRejection(quantity: num.parse(r.quantity).toDouble(), reason: r.reason),
+          },
         ),
       );
       final receipt = _orders.receipts.last;
